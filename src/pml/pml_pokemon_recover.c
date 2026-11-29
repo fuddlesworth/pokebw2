@@ -64,7 +64,7 @@ void PokemonParty_Recover(PartyPkm *pkm) {
     }
 }
 
-void PokemonParty_RecoverAll(PokeParty *party) {
+void PokemonParty_RecoverAll(PokemonParty *party) {
     int count = PokemonParty_GetPkmCount(party);
     int i;
     PartyPkm *pkm;

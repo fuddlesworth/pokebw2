@@ -84,7 +84,7 @@ typedef struct {
 typedef struct {
     u32 padding0;
     PaletteFade *paletteFade;
-    BlinkPalAnm *blinkAnim;
+    BlinkPaletteAnim *blinkAnim;
     BOOL blinkPaused;
     CellActorUnit *actorUnit;
     UIObjResource res[POKEDEX_AREA_LIST_RESOURCE_COUNT];
@@ -94,12 +94,12 @@ typedef struct {
     Font *font;
     PrintWindow printWindows[POKEDEX_AREA_LIST_WIN_COUNT];
     PrintQueue *printQueue;
-    BmpWin *windows[POKEDEX_AREA_LIST_WIN_COUNT];
+    BmpWindow *windows[POKEDEX_AREA_LIST_WIN_COUNT];
     u32 scrollTimer;
     u8 count;
     u32 shownRows;
     FrameList *list;
-    StrBuf *names[POKEDEX_AREA_LIST_NAME_MAX];
+    StringBuf *names[POKEDEX_AREA_LIST_NAME_MAX];
     PokedexHabitatSummary *areas;
     // What the marks of the rows drawn are set to, on the lower screen and on the upper one
     PokedexAreaListMark marks[POKEDEX_AREA_LIST_DRAWN_ROWS][POKEDEX_AREA_LIST_KINDS];
@@ -123,7 +123,7 @@ void PokedexAreaListView_StartFade(PokedexAreaListView *view, u8 start, u8 end);
 u32 PokedexAreaListView_IsFading(PokedexAreaListView *view);
 BOOL PokedexAreaListView_IsPrinted(PokedexAreaListView *view);
 // Prints a string into a POKEDEX_AREA_LIST_WIN_* after clearing the rectangle given
-void PokedexAreaListView_Print(u32 window, StrBuf *stringBuffer, PokedexAreaListView *view, s16 x, s16 y, u16 width,
+void PokedexAreaListView_Print(u32 window, StringBuf *stringBuffer, PokedexAreaListView *view, s16 x, s16 y, u16 width,
                                u16 height, u16 color);
 void PokedexAreaListView_FillWindow(u32 window, u8 color, PokedexAreaListView *view);
 CellActor *PokedexAreaListView_GetActor(PokedexAreaListView *view, u32 index);

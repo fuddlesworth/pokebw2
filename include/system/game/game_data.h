@@ -61,7 +61,7 @@ FieldStatus *GameData_GetFieldStatus(GameData *gameData);
 GimmickState *GameData_GetGimmickState(GameData *gameData);
 JoinAvenuePersonList **GameData_GetJoinAvenuePersonListPtr(GameData *gameData);
 u32 GameData_GetLastSubscreen(GameData *gameData);
-MMSys *GameData_GetMMSystem(GameData *gameData);
+MMSystem *GameData_GetMMSystem(GameData *gameData);
 CityState *GameData_GetMyCityState(GameData *gameData);
 // Adds seconds to the play time
 void GameData_UpdateTime(GameData *gameData, u32 seconds);
@@ -75,7 +75,7 @@ void GameData_SetCGearPowerRequest(GameData *gameData, u8 value);
 u8 GameData_GetFieldMenuItem(GameData *gameData);
 // Save block 0x39, the Battle Subway's scores
 BSubwayScoreData *GameData_GetBSubwayScoreData(GameData *gameData);
-BSubwayScrWork *GameData_GetBSubwayScriptWork(GameData *gameData);
+BSubwayScriptWork *GameData_GetBSubwayScriptWork(GameData *gameData);
 u8 GameData_GetCounter(GameData *gameData);
 // Adds one to a counter of the game data, to at most 99
 void GameData_IncCounter(GameData *gameData);
@@ -84,15 +84,15 @@ void GameData_CancelSave(GameData *gameData);
 // Starts saving, and runs the save, returning 2 once it ends
 void GameData_StartSave(GameData *gameData);
 int GameData_UpdateSave(GameData *gameData);
-PerapVoice *getChatterDataAddress(GameData *gameData);
+ChatotVoice *getChatterDataAddress(GameData *gameData);
 MusicalSave *getMusicalInfoBlkAddress(GameData *gameData);
 ZoneSpawnInfo *GameData_GetNextZone(GameData *gameData);
-PokeParty *GameData_GetParty(GameData *gameData);
+PokemonParty *GameData_GetParty(GameData *gameData);
 PlayerState *GameData_GetPlayerState(GameData *gameData);
 TimeSigSave *getTimeSigSaveBlock(GameData *gameData);
 PlayerState *GameData_GetPlayerStateByNetID(GameData *gameData, s32 index);
-PokeDexSave *GameData_GetPokedex(GameData *gameData);
-PalPadFriendList *GameData_GetPalettePadFriendList(GameData *gameData);
+PokemonDexSave *GameData_GetPokedex(GameData *gameData);
+PalettePadFriendList *GameData_GetPalettePadFriendList(GameData *gameData);
 // Whether the key item is registered to Y, and registers it or not
 BOOL GameData_IsShortcutRegistered(GameData *gameData, u32 item);
 void GameData_SetKeyItemRegistration(GameData *gameData, u32 item, BOOL registered);
@@ -124,7 +124,7 @@ u32 getCurrentHour(GameData *gameData);
 u32 getCurrentMinute(GameData *gameData);
 WifiList *GameData_GetWifiList(GameData *gameData);
 void GameData_InitEncounterTerrain(GameData *gameData, Field *field);
-EncountState *GameData_GetEncounterState(GameData *gameData);
+EncounterState *GameData_GetEncounterState(GameData *gameData);
 BOOL GameData_IsForceSeasonSync(GameData *gameData);
 BOOL GameData_IsLensFlareRequested(GameData *gameData);
 void GameData_RestoreCGearPowerRequest(GameData *gameData);
@@ -168,17 +168,17 @@ void GameData_SetBeaconNetID(GameData *gameData, u32 netId);
 BOOL GameData_IsCGearOn(GameData *gameData);
 void GameData_StartSaveBlock(GameData *gameData, u32 block);
 u32 GameData_UpdateSaveBlock(GameData *gameData, u32 block);
-void GameData_SetBSubwayScriptWork(GameData *gameData, BSubwayScrWork *bsw);
-// Where Pokéstar Studios keeps its PokewoodSystem while the player makes a movie
-PokewoodSystem **GameData_GetPokestarSystemPtr(GameData *gameData);
-// Where the Pokémon World Tournament keeps its WbtSystem while the player is at the tournament
-WbtSystem **GameData_GetWorldTournamentSystemPtr(GameData *gameData);
+void GameData_SetBSubwayScriptWork(GameData *gameData, BSubwayScriptWork *bsw);
+// Where Pokéstar Studios keeps its PokestarSystem while the player makes a movie
+PokestarSystem **GameData_GetPokestarSystemPtr(GameData *gameData);
+// Where the Pokémon World Tournament keeps its WorldTournamentSystem while the player is at the tournament
+WorldTournamentSystem **GameData_GetWorldTournamentSystemPtr(GameData *gameData);
 // The Pokémon World Tournament's save data
-WbtSave *GameData_GetWorldTournamentSave(GameData *gameData);
+WorldTournamentSave *GameData_GetWorldTournamentSave(GameData *gameData);
 // The save's play time
 PlayTime *GameData_GetPlayTime(GameData *gameData);
 void GameData_SetJoinAvenueSeason(GameData *gameData, u8 season);
-ResortWork *GameData_GetJoinAvenueWork(GameData *gameData);
+JoinAvenueWork *GameData_GetJoinAvenueWork(GameData *gameData);
 u32 GetScriptPluginNumber(GameData *gameData);
 void SetScriptPluginNumber(GameData *gameData, u32 pluginNumber);
 
@@ -191,7 +191,7 @@ BSubwayWifiData *GameData_GetBSubwayWifiData(GameData *gameData);
 // Where the Trial House work is kept
 TrialHouseWork **GetTrialHouseWorkPPtr(GameData *gameData);
 // The follower of field/pair_sys.h
-FieldFollowWk *GetFieldFollowerCfg(GameData *gameData);
+FieldFollowWork *GetFieldFollowerCfg(GameData *gameData);
 void GameData_ResetSkipFrame(GameData *gameData);
 void GameData_Set30FPSMode(GameData *gameData, BOOL enable);
 u8 GameData_Is30FPSSkipFrame(GameData *gameData);

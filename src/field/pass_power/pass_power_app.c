@@ -145,15 +145,15 @@ typedef struct {
     PassPowerParam *param;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *messageData[2];
+    MessageData *messageData[2];
     PrintWindow windows[WINDOW_COUNT];
     WordSet *wordSet;
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     GFLBitmap *labelBitmaps[BUTTON_COUNT];
     BmpOamActor *labels[BUTTON_COUNT];
-    AppTaskMenuWin *yesNoWins[2];
+    AppTaskMenuWindow *yesNoWins[2];
     AppTaskMenuItem yesNoItems[2];
-    AppTaskMenuRes *taskMenuResource;
+    AppTaskMenuResource *taskMenuResource;
     int seq;
     u32 flags;
     int cursor;
@@ -257,10 +257,10 @@ static void PassPowerApp_SetActorPalette(PassPowerApp *work, int type, int index
 static BOOL PassPowerApp_IsActorAnimActive(PassPowerApp *work, int type, int index);
 static void PassPowerApp_AddLabels(PassPowerApp *work, u32 vramType, const PassPowerAppLabelSetup *setups,
                                    u32 paletteResource);
-static void PassPowerApp_PrintLabel(PassPowerApp *work, int index, StrBuf *str, int x, int y);
+static void PassPowerApp_PrintLabel(PassPowerApp *work, int index, StringBuf *str, int x, int y);
 static void PassPowerApp_SetLabelVisible(PassPowerApp *work, int index, BOOL visible);
 static void PassPowerApp_InitWindows(PassPowerApp *work);
-static void PassPowerApp_PrintWindow(PassPowerApp *work, int index, u32 x, u32 y, StrBuf *str, u32 align, u16 color);
+static void PassPowerApp_PrintWindow(PassPowerApp *work, int index, u32 x, u32 y, StringBuf *str, u32 align, u16 color);
 static void PassPowerApp_FreeWindows(PassPowerApp *work);
 static void PassPowerApp_ClearWindow(PassPowerApp *work, int index, u32 color);
 static void PassPowerApp_UpdateSelect(PassPowerApp *work);
@@ -969,7 +969,7 @@ static void PassPowerApp_AddLabels(PassPowerApp *work, u32 vramType, const PassP
     }
 }
 
-static void PassPowerApp_PrintLabel(PassPowerApp *work, int index, StrBuf *str, int x, int y) {
+static void PassPowerApp_PrintLabel(PassPowerApp *work, int index, StringBuf *str, int x, int y) {
     if (index < BUTTON_COUNT) {
         const PassPowerAppLabelSetup *setup;
         u32 pos;
@@ -1015,7 +1015,8 @@ static void PassPowerApp_InitWindows(PassPowerApp *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void PassPowerApp_PrintWindow(PassPowerApp *work, int index, u32 x, u32 y, StrBuf *str, u32 align, u16 color) {
+static void PassPowerApp_PrintWindow(PassPowerApp *work, int index, u32 x, u32 y, StringBuf *str, u32 align,
+                                     u16 color) {
     PassPowerApp_ClearWindow(work, index, 0);
     PrintStringAligned(&work->windows[index], work->printQueue, x, y, str, work->font, color, align);
 }
@@ -1144,7 +1145,7 @@ static void PassPowerApp_UpdateSelect(PassPowerApp *work) {
 // Draws everything for mode 0; nothing changes after that
 static void PassPowerApp_Draw(PassPowerApp *work, int mode) {
     if (mode == 0) {
-        StrBuf *str =
+        StringBuf *str =
             GFL_MessageDataLoadStringBufferNew(work->messageData[0], sPassPowerAppMessages[MESSAGE_ACTIVE_POWERS]);
 
         PassPowerApp_PrintWindow(work, WINDOW_TITLE, 0, 4, str, PRINT_ALIGN_LEFT, COLOR_TEXT);
@@ -1166,7 +1167,7 @@ static void PassPowerApp_DrawActivePowers(PassPowerApp *work) {
     }
     count = work->param->powerCount;
     if (count == 0) {
-        StrBuf *str =
+        StringBuf *str =
             GFL_MessageDataLoadStringBufferNew(work->messageData[0], sPassPowerAppMessages[MESSAGE_NO_ACTIVE_POWER]);
 
         PassPowerApp_PrintWindow(work, WINDOW_ACTIVE_NAME, 0, 0, str, PRINT_ALIGN_LEFT, COLOR_TEXT);
@@ -1174,10 +1175,10 @@ static void PassPowerApp_DrawActivePowers(PassPowerApp *work) {
         return;
     }
     for (i = 0; i < count; i++) {
-        StrBuf *name = GFL_MessageDataLoadStringBufferNew(work->messageData[1], work->param->powers[i].id);
-        StrBuf *format;
-        StrBuf *number;
-        StrBuf *time;
+        StringBuf *name = GFL_MessageDataLoadStringBufferNew(work->messageData[1], work->param->powers[i].id);
+        StringBuf *format;
+        StringBuf *number;
+        StringBuf *time;
         int seconds;
 
         PassPowerApp_PrintWindow(work, WINDOW_ACTIVE_NAME + i, 0, 0, name, PRINT_ALIGN_LEFT, COLOR_TEXT);
@@ -1209,7 +1210,7 @@ static void PassPowerApp_DrawPowerButtons(PassPowerApp *work) {
     count = work->powerCount;
     if (count != 0) {
         for (i = 0; i < count; i++) {
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(work->messageData[1], work->param->highLinkIds[i]);
+            StringBuf *name = GFL_MessageDataLoadStringBufferNew(work->messageData[1], work->param->highLinkIds[i]);
 
             PassPowerApp_PrintLabel(work, i, name, 0, 0);
             PassPowerApp_SetLabelVisible(work, i, TRUE);
@@ -1229,7 +1230,7 @@ static void PassPowerApp_DrawEntralinkButton(PassPowerApp *work) {
     }
     PassPowerApp_SetLabelVisible(work, BUTTON_ENTRALINK, FALSE);
     if (enabled == TRUE) {
-        StrBuf *str =
+        StringBuf *str =
             GFL_MessageDataLoadStringBufferNew(work->messageData[0], sPassPowerAppMessages[MESSAGE_ENTRALINK]);
 
         PassPowerApp_PrintLabel(work, BUTTON_ENTRALINK, str, 0, 0);
@@ -1266,11 +1267,12 @@ static int PassPowerApp_CheckTouch(PassPowerApp *work) {
 static void PassPowerApp_PrintMessage(PassPowerApp *work, BOOL isShort) {
     PassPowerApp_ClearWindow(work, WINDOW_MESSAGE, 0);
     if (!isShort) {
-        StrBuf *format =
+        StringBuf *format =
             GFL_MessageDataLoadStringBufferNew(work->messageData[0], sPassPowerAppMessages[MESSAGE_CONFIRM]);
-        StrBuf *message = GFL_StringBufCreate(0x100, work->heapId);
-        StrBuf *name = GFL_MessageDataLoadStringBufferNew(work->messageData[1], work->param->highLinkIds[work->cursor]);
-        StrBuf *number;
+        StringBuf *message = GFL_StringBufCreate(0x100, work->heapId);
+        StringBuf *name =
+            GFL_MessageDataLoadStringBufferNew(work->messageData[1], work->param->highLinkIds[work->cursor]);
+        StringBuf *number;
 
         GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
         number = GFL_StringBufCreate(0x40, work->heapId);
@@ -1285,9 +1287,10 @@ static void PassPowerApp_PrintMessage(PassPowerApp *work, BOOL isShort) {
         GFL_StringBufFree(message);
         GFL_StringBufFree(number);
     } else {
-        StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sPassPowerAppMessages[MESSAGE_SHORT]);
-        StrBuf *message = GFL_StringBufCreate(0x100, work->heapId);
-        StrBuf *number = GFL_StringBufCreate(0x40, work->heapId);
+        StringBuf *format =
+            GFL_MessageDataLoadStringBufferNew(work->messageData[0], sPassPowerAppMessages[MESSAGE_SHORT]);
+        StringBuf *message = GFL_StringBufCreate(0x100, work->heapId);
+        StringBuf *number = GFL_StringBufCreate(0x40, work->heapId);
 
         GFL_WordSetFormatNumber(number, work->prices[work->cursor], 4, 1, TRUE);
         GFL_WordSetSetStringBuffer(work->wordSet, 0, number, 0, 1, 2);

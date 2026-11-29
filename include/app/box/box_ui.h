@@ -17,25 +17,25 @@
 #define CURSORMOVE_SCROLL_D 0xfffffff9
 #define CURSORMOVE_SCROLL_U 0xfffffff8
 
-void Box2Ui_CreateCursor(Box2SysWork *syswk);
-void Box2Ui_ChangeCursor(Box2SysWork *syswk, u32 id, u32 pos);
-void Box2Ui_PlaceCursorActor(Box2SysWork *syswk, u32 pos);
-void Box2Ui_DeleteCursor(Box2SysWork *syswk);
-u32 Box2Ui_UpdateCursor0(Box2SysWork *syswk);
-void Box2Ui_StartMoveToPartyPosition(Box2SysWork *syswk, u32 pos);
-void Box2Ui_StartMoveToCursor1(Box2SysWork *syswk, u32 pos);
-u32 Box2Ui_UpdateCursor2(Box2SysWork *syswk);
-u32 Box2Ui_UpdateCursor3(Box2SysWork *syswk);
+void Box2Ui_CreateCursor(Box2SystemWork *syswk);
+void Box2Ui_ChangeCursor(Box2SystemWork *syswk, u32 id, u32 pos);
+void Box2Ui_PlaceCursorActor(Box2SystemWork *syswk, u32 pos);
+void Box2Ui_DeleteCursor(Box2SystemWork *syswk);
+u32 Box2Ui_UpdateCursor0(Box2SystemWork *syswk);
+void Box2Ui_StartMoveToPartyPosition(Box2SystemWork *syswk, u32 pos);
+void Box2Ui_StartMoveToCursor1(Box2SystemWork *syswk, u32 pos);
+u32 Box2Ui_UpdateCursor2(Box2SystemWork *syswk);
+u32 Box2Ui_UpdateCursor3(Box2SystemWork *syswk);
 // The party's version of Box2Ui_UpdateCursor3
-u32 Box2Ui_UpdateCursor5(Box2SysWork *syswk);
-void Box2Ui_SetButtonStates(Box2SysWork *syswk, u32 pos);
-u32 Box2Ui_UpdateCursor4(Box2SysWork *syswk);
-u32 Box2Ui_UpdateCursor6(Box2SysWork *syswk);
-u32 Box2Ui_UpdateCursor7(Box2SysWork *syswk);
-u32 Box2Ui_UpdateCursor8(Box2SysWork *syswk);
-u32 Box2Ui_UpdateCursor13(Box2SysWork *syswk);
-u32 Box2Ui_UpdateCursor14(Box2SysWork *syswk);
-u32 Box2Ui_UpdateCursor15(Box2SysWork *syswk);
+u32 Box2Ui_UpdateCursor5(Box2SystemWork *syswk);
+void Box2Ui_SetButtonStates(Box2SystemWork *syswk, u32 pos);
+u32 Box2Ui_UpdateCursor4(Box2SystemWork *syswk);
+u32 Box2Ui_UpdateCursor6(Box2SystemWork *syswk);
+u32 Box2Ui_UpdateCursor7(Box2SystemWork *syswk);
+u32 Box2Ui_UpdateCursor8(Box2SystemWork *syswk);
+u32 Box2Ui_UpdateCursor13(Box2SystemWork *syswk);
+u32 Box2Ui_UpdateCursor14(Box2SystemWork *syswk);
+u32 Box2Ui_UpdateCursor15(Box2SystemWork *syswk);
 void Box2Ui_StartCursorMove(Box2AppWork *app, u32 pos, u32 curPos);
 // The position at a touch
 u32 Box2Ui_GetTrayPokemonAt(u32 x, u32 y);

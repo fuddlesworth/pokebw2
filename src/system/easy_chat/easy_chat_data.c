@@ -31,7 +31,7 @@ static const u16 sSentenceMessageFiles[EASY_CHAT_SENTENCE_TYPE_COUNT] = {
     TEXT_BANK_PMS_SENTENCE_TYPE_6,
 };
 
-void EasyChatData_Clear(PMSData *data) {
+void EasyChatData_Clear(EasyChatData *data) {
     int i;
 
     data->type = EASY_CHAT_WORD_NULL;
@@ -40,7 +40,7 @@ void EasyChatData_Clear(PMSData *data) {
     }
 }
 
-void EasyChatData_Init(PMSData *data, u16 type) {
+void EasyChatData_Init(EasyChatData *data, u16 type) {
     int i;
 
     data->type = type;
@@ -50,12 +50,12 @@ void EasyChatData_Init(PMSData *data, u16 type) {
     }
 }
 
-void EasyChatData_InitWithSentence(PMSData *data, u16 type, u16 id) {
+void EasyChatData_InitWithSentence(EasyChatData *data, u16 type, u16 id) {
     EasyChatData_Init(data, type);
     EasyChatData_SetSentence(data, type, id);
 }
 
-void EasyChatData_InitPreset(PMSData *data, u32 preset) {
+void EasyChatData_InitPreset(EasyChatData *data, u32 preset) {
     switch (preset) {
     case 0:
         EasyChatData_Init(data, 1);
@@ -80,22 +80,22 @@ void EasyChatData_InitPreset(PMSData *data, u32 preset) {
     }
 }
 
-void EasyChatData_InitGreeting(PMSData *data) {
+void EasyChatData_InitGreeting(EasyChatData *data) {
     EasyChatData_Init(data, 0);
     data->id = 1;
     data->words[0] = PMS_WORD_TRAINER_TRAINER;
 }
 
-StrBuf *EasyChatData_ToString(const PMSData *data, u32 heapId) {
+StringBuf *EasyChatData_ToString(const EasyChatData *data, u32 heapId) {
     return EasyChatData_ToStringWithWords(data, heapId, EASY_CHAT_SENTENCE_WORD_MAX);
 }
 
-StrBuf *EasyChatData_ToStringWithWords(const PMSData *data, u32 heapId, int wordCount) {
+StringBuf *EasyChatData_ToStringWithWords(const EasyChatData *data, u32 heapId, int wordCount) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     int i;
-    MsgData *messageData;
-    StrBuf *stringBuffer;
-    StrBuf *sentence;
+    MessageData *messageData;
+    StringBuf *stringBuffer;
+    StringBuf *sentence;
 
     for (i = 0; i < wordCount; i++) {
         if (data->words[i] != EASY_CHAT_WORD_NULL) {
@@ -118,20 +118,20 @@ StrBuf *EasyChatData_ToStringWithWords(const PMSData *data, u32 heapId, int word
     return stringBuffer;
 }
 
-StrBuf *EasyChatData_GetSentenceString(const PMSData *data, u32 heapId) {
-    MsgData *messageData =
+StringBuf *EasyChatData_GetSentenceString(const EasyChatData *data, u32 heapId) {
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[data->type], heapId);
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, data->id);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, data->id);
 
     GFL_MessageDataFree(messageData);
     return stringBuffer;
 }
 
-BOOL EasyChatData_IsNotEmpty(const PMSData *data) {
+BOOL EasyChatData_IsNotEmpty(const EasyChatData *data) {
     return data->type != EASY_CHAT_WORD_NULL;
 }
 
-BOOL EasyChatData_IsComplete(const PMSData *data, HeapID heapId) {
+BOOL EasyChatData_IsComplete(const EasyChatData *data, HeapID heapId) {
     u32 count = GetSentenceWordCount(data->type, data->id, heapId);
     u32 i;
 
@@ -144,8 +144,9 @@ BOOL EasyChatData_IsComplete(const PMSData *data, HeapID heapId) {
 }
 
 static u32 GetSentenceWordCount(u16 type, u16 id, HeapID heapId) {
-    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[type], heapId);
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, id);
+    MessageData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[type], heapId);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, id);
     u32 count;
 
     GFL_MessageDataFree(messageData);
@@ -154,7 +155,7 @@ static u32 GetSentenceWordCount(u16 type, u16 id, HeapID heapId) {
     return count;
 }
 
-u16 EasyChatData_GetWordIndex(const PMSData *data, u32 index) {
+u16 EasyChatData_GetWordIndex(const EasyChatData *data, u32 index) {
     u16 word = data->words[index];
 
     if (word == EASY_CHAT_WORD_NULL) {
@@ -163,11 +164,11 @@ u16 EasyChatData_GetWordIndex(const PMSData *data, u32 index) {
     return word & EASY_CHAT_WORD_INDEX_MASK;
 }
 
-u16 EasyChatData_GetWord(const PMSData *data, u32 index) {
+u16 EasyChatData_GetWord(const EasyChatData *data, u32 index) {
     return data->words[index];
 }
 
-BOOL EasyChatData_IsWordNumber(const PMSData *data, u32 index) {
+BOOL EasyChatData_IsWordNumber(const EasyChatData *data, u32 index) {
     return EasyChatWord_IsNumber(data->words[index]);
 }
 
@@ -182,15 +183,15 @@ int EasyChatWord_GetNumber(u16 word) {
     return word & EASY_CHAT_WORD_INDEX_MASK;
 }
 
-u16 EasyChatData_GetType(const PMSData *data) {
+u16 EasyChatData_GetType(const EasyChatData *data) {
     return data->type;
 }
 
-u16 EasyChatData_GetID(const PMSData *data) {
+u16 EasyChatData_GetID(const EasyChatData *data) {
     return data->id;
 }
 
-BOOL EasyChatData_Equals(const PMSData *data, const PMSData *other) {
+BOOL EasyChatData_Equals(const EasyChatData *data, const EasyChatData *other) {
     int i;
 
     if (data->type != other->type || data->id != other->id) {
@@ -204,7 +205,7 @@ BOOL EasyChatData_Equals(const PMSData *data, const PMSData *other) {
     return TRUE;
 }
 
-void EasyChatData_Copy(PMSData *dest, const PMSData *src) {
+void EasyChatData_Copy(EasyChatData *dest, const EasyChatData *src) {
     *dest = *src;
 }
 
@@ -215,18 +216,18 @@ u32 EasyChatData_GetSentenceCount(u32 type) {
     return 0;
 }
 
-void EasyChatData_SetSentence(PMSData *data, u32 type, u32 id) {
+void EasyChatData_SetSentence(EasyChatData *data, u32 type, u32 id) {
     data->type = type;
     data->id = id;
 }
 
-void EasyChatData_SetWord(PMSData *data, u32 index, u16 word) {
+void EasyChatData_SetWord(EasyChatData *data, u32 index, u16 word) {
     if (index < EASY_CHAT_SENTENCE_WORD_MAX) {
         data->words[index] = word;
     }
 }
 
-void EasyChatData_ClearUnusedWords(PMSData *data, HeapID heapId) {
+void EasyChatData_ClearUnusedWords(EasyChatData *data, HeapID heapId) {
     u32 i;
 
     for (i = GetSentenceWordCount(data->type, data->id, heapId); i < EASY_CHAT_SENTENCE_WORD_MAX; i++) {
@@ -234,7 +235,7 @@ void EasyChatData_ClearUnusedWords(PMSData *data, HeapID heapId) {
     }
 }
 
-BOOL EasyChatData_IsValid(const PMSData *data, u32 heapId) {
+BOOL EasyChatData_IsValid(const EasyChatData *data, u32 heapId) {
     u16 id;
     u32 count;
     u32 i;
@@ -266,7 +267,7 @@ BOOL EasyChatData_IsValid(const PMSData *data, u32 heapId) {
     return FALSE;
 }
 
-BOOL EasyChatData_Validate(PMSData *data, BOOL allowEmpty, HeapID heapId) {
+BOOL EasyChatData_Validate(EasyChatData *data, BOOL allowEmpty, HeapID heapId) {
     BOOL valid = TRUE;
     u32 count;
     u32 i;

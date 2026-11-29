@@ -59,7 +59,7 @@ enum {
 // two, updates them, starts a weather (WEATHER_MODE_ALONE, or WEATHER_MODE_CROSSFADE over the other task's) and ends
 // one, and asks whether one is fading
 WeatherTask *WeatherTask_Create(CellActorUnit *unit, FieldCamera *camera, FieldLight *light, FieldFog *fog,
-                                FieldFogCtrl *fogControl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
+                                FieldFogControl *fogControl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
                                 HeapID heapId);
 void WeatherTask_Delete(WeatherTask *task);
 void WeatherTask_Update(WeatherTask *task, HeapID heapId);
@@ -127,7 +127,7 @@ BOOL Sunny_Main(WeatherTask *task, u32 arg, HeapID heapId);
 BOOL Sunny_InitFadeOut(WeatherTask *task, u32 arg, HeapID heapId);
 BOOL Sunny_FadeOut(WeatherTask *task, u32 arg, HeapID heapId);
 BOOL Sunny_Exit(WeatherTask *task, u32 arg, HeapID heapId);
-FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldFog *fog, FieldFogCtrl *fogControl,
+FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldFog *fog, FieldFogControl *fogControl,
                                   FieldSound *sound, u16 season, HeapID heapId);
 void FieldWeather_Delete(FieldWeather *weather);
 void FieldWeather_Update(FieldWeather *weather, HeapID heapId);

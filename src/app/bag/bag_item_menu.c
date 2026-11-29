@@ -688,7 +688,7 @@ static u32 ItemMenu_GetFieldEffect(u16 item) {
 }
 
 static void ItemMenu_StateUseRepel(ItemMenuWork *work) {
-    EncountSave *encounter;
+    EncounterSave *encounter;
 
     if (ItemMenu_IsRepel(work->item)) {
         encounter = SaveControl_GetEncounterSave(GameData_GetSaveControl(work->gameData));
@@ -2758,7 +2758,7 @@ static void ItemMenu_StateOpenFilterMenu(ItemMenuWork *work) {
 static void ItemMenu_OpenFilterMenu(ItemMenuWork *work) {
     u8 actions[7] = { ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE,
                       ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE };
-    BmpWin *window;
+    BmpWindow *window;
     s32 i;
     s32 count;
 

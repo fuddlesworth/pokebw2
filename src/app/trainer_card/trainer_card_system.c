@@ -51,7 +51,7 @@ enum {
 typedef struct {
     u32 mode;
     u16 heapId;
-    StrBuf *name;
+    StringBuf *name;
     u16 medal;
     u16 medalCount;
     u8 rank;
@@ -309,7 +309,7 @@ static u32 TrainerCardSystem_SequenceOtherWait(TrainerCardSystemWork *work) {
 void TrainerCardData_FillExtras(TrainerCardData *data, GameData *gameData, HeapID heapId) {
     SaveControl *save;
     MedalBox *box;
-    WbtSave *worldTournament;
+    WorldTournamentSave *worldTournament;
     JoinAvenueInfo *avenue;
     GameRecords *records;
     FunfestSave *funfest;
@@ -423,7 +423,7 @@ void TrainerCardData_Fill(TrainerCardData *data, GameData *gameData, BOOL isSnap
     AdventureTime *adventureTime = getSaveAdventureTimeBlock(save);
     GameRecords *records = getTrainerCardInfoBlkAddress(save);
     CGearSave *cgear = CGearPhrases_GetBlock(save);
-    PokeDexSave *pokedex = GameData_GetPokedex(gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
     HighLinkSave *highLink;
     PassPowerData *passPowerData;
     u8 i;
@@ -560,8 +560,8 @@ u32 TrainerCard_CountStars(GameData *gameData) {
     BSubwayScoreData *battleSubway = GameData_GetBSubwayScoreData(gameData);
     MusicalSave *musical = getMusicalInfoBlkAddress(gameData);
     PassPowerLevel *levels = GameData_GetMyPassPowerLevels(gameData);
-    PokewoodSave *pokestar = PokestarSave_Get(gameData);
-    WbtSave *worldTournament = TrialHouseSave_GetWorldTournamentSave(save);
+    PokestarSave *pokestar = PokestarSave_Get(gameData);
+    WorldTournamentSave *worldTournament = TrialHouseSave_GetWorldTournamentSave(save);
 
     if (EventWork_FlagGet(GameData_GetEventWork(gameData), 0x960)) {
         stars++;

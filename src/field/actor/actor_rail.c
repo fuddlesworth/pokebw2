@@ -237,7 +237,7 @@ u32 RailActor_GetHitBitsDirection(FieldActor *actor, u16 dir, u32 *tile) {
 }
 
 static BOOL RailActor_CheckActorCollision(FieldActor *actor, const RailPosition *pos) {
-    MMSys *mmSystem = GetActorMModelSystem(actor);
+    MMSystem *mmSystem = GetActorMModelSystem(actor);
     FieldRailSystem *railSystem = FieldNoGridMapper_GetRailSystem(FieldActorSystem_GetNoGridMapper(mmSystem));
     FieldActor *other;
     u32 index = 0;
@@ -273,11 +273,11 @@ static BOOL RailActor_CheckActorCollision(FieldActor *actor, const RailPosition 
     return FALSE;
 }
 
-FieldActor *FindActorByRailPosition(MMSys *mmSystem, const RailPosition *pos, BOOL checkInit) {
+FieldActor *FindActorByRailPosition(MMSystem *mmSystem, const RailPosition *pos, BOOL checkInit) {
     return FindActorByRailPositionExcluding(mmSystem, pos, checkInit, NULL);
 }
 
-FieldActor *FindActorByRailPositionExcluding(MMSys *mmSystem, const RailPosition *pos, BOOL checkInit,
+FieldActor *FindActorByRailPositionExcluding(MMSystem *mmSystem, const RailPosition *pos, BOOL checkInit,
                                              FieldActor *exclude) {
     u32 index = 0;
     FieldRailSystem *railSystem;

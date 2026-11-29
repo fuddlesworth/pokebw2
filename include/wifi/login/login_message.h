@@ -32,7 +32,7 @@ enum {
 typedef struct {
     u32 style;
     AppTaskMenuItem items[2];
-    AppTaskMenuRes *res;
+    AppTaskMenuResource *res;
     AppTaskMenu *taskMenu;
     BmpMenu *dialog;
     // The confirm dialog's result, BMPMENU_NULL until picked
@@ -44,13 +44,13 @@ typedef struct WifiLoginMessage {
     u32 frameChars;
     u32 frameCharsOther;
     u8 padding8[0x14];
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     Font *font;
-    StrBuf *stringBuffer;
-    BmpWin *messageWindow;
-    BmpWin *noticeWindow;
-    BmpWin *titleWindow;
+    StringBuf *stringBuffer;
+    BmpWindow *messageWindow;
+    BmpWindow *noticeWindow;
+    BmpWindow *titleWindow;
     PrintStream *stream;
     AppPrintSystemCommon printSystem;
     TCBExManager *tcbManager;
@@ -67,7 +67,7 @@ void WifiLoginMessage_Free(WifiLoginMessage *msg);
 // Print a message of the loaded bank (WifiLoginMessage_PrintFrom: of msgData), and wait for it with
 // WifiLoginMessage_IsDone
 void WifiLoginMessage_Print(WifiLoginMessage *msg, u32 messageNumber);
-void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *messageData, u32 messageNumber);
+void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MessageData *messageData, u32 messageNumber);
 // The same, then with the wait icon on the window
 void WifiLoginMessage_PrintWaiting(WifiLoginMessage *msg, u32 messageNumber);
 BOOL WifiLoginMessage_IsDone(WifiLoginMessage *msg);

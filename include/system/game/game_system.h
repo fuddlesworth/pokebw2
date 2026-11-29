@@ -38,9 +38,9 @@ struct GameSystem {
     GameData *gameData;
     // NULL while the field map is down
     Field *field;
-    GameCommSys *comm;
+    GameCommSystem *comm;
     u32 padding28;
-    ISS *interactiveSound;
+    INTERACTIVE_SOUND *interactiveSound;
     LinkFestival *festival;
     // Set when a communication error is found, so that the field shows it, and cleared with the error
     u8 netErrorPending;
@@ -65,7 +65,7 @@ extern u32 g_AntiPiracyTaskCount;
 // Whether the field map is up, which Game Freak's asserts call GAMESYSTEM_CheckFieldMapWork
 BOOL GSYS_CheckField(GameSystem *gsys);
 PlayerState *GSYS_GetPlayerState(GameSystem *gsys);
-GameCommSys *GSYS_GetGameCommSystem(GameSystem *gsys);
+GameCommSystem *GSYS_GetGameCommSystem(GameSystem *gsys);
 GameData *GSYS_GetGameData(GameSystem *gsys);
 LinkFestival *GSYS_GetLinkFestival(GameSystem *gsys);
 BOOL GSYS_GetProcManagerState(GameSystem *gsys);
@@ -82,7 +82,7 @@ u8 GSYS_IsGameCommPaused(GameSystem *gsys);
 u32 GSYS_IsCGearOn(GameSystem *gsys);
 void GSYS_SetCGearOn(GameSystem *gsys, u32 value);
 BOOL GSYS_IsLowBatteryCGearOff(GameSystem *gsys);
-ISS *GameSystem_GetInteractiveSound(GameSystem *gsys);
+INTERACTIVE_SOUND *GameSystem_GetInteractiveSound(GameSystem *gsys);
 u32 getStatusOfFunfestMission(LinkFestival *festival);
 
 void GSYS_SetEventProvider(GameSystem *gsys, GameEventProvider provider, void *data);

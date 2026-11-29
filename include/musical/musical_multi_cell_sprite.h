@@ -36,31 +36,31 @@ typedef struct {
 // MusicalMultiCellSprite_Add
 typedef void (*MusicalMultiCellSpriteCellCallback)(u32 kind, MusicalMultiCellSpriteCellInfo *info, void *work);
 
-MusicalMcssSys *MusicalMultiCellSprite_InitSystem(u32 count, HeapID heapId);
-void MusicalMultiCellSprite_TermSystem(MusicalMcssSys *sys);
-void MusicalMultiCellSprite_UpdateSystem(MusicalMcssSys *sys);
-void MusicalMultiCellSprite_DrawSystem(MusicalMcssSys *sys, MusicalMultiCellSpriteCellCallback callback);
-MusicalMcss *MusicalMultiCellSprite_Add(MusicalMcssSys *sys, fx32 x, fx32 y, fx32 z, MultiCellSpriteLoadInfo *info,
-                                        void *work, BOOL loadAtVBlank);
-void MusicalMultiCellSprite_Del(MusicalMcssSys *sys, MusicalMcss *multiCellSprite);
+MusicalMultiCellSpriteSystem *MusicalMultiCellSprite_InitSystem(u32 count, HeapID heapId);
+void MusicalMultiCellSprite_TermSystem(MusicalMultiCellSpriteSystem *sys);
+void MusicalMultiCellSprite_UpdateSystem(MusicalMultiCellSpriteSystem *sys);
+void MusicalMultiCellSprite_DrawSystem(MusicalMultiCellSpriteSystem *sys, MusicalMultiCellSpriteCellCallback callback);
+MusicalMultiCellSprite *MusicalMultiCellSprite_Add(MusicalMultiCellSpriteSystem *sys, fx32 x, fx32 y, fx32 z,
+                                                   MultiCellSpriteLoadInfo *info, void *work, BOOL loadAtVBlank);
+void MusicalMultiCellSprite_Del(MusicalMultiCellSpriteSystem *sys, MusicalMultiCellSprite *multiCellSprite);
 // Draws the sprites with an orthographic projection of their own
-void MusicalMultiCellSprite_SetOrthoMode(MusicalMcssSys *sys);
+void MusicalMultiCellSprite_SetOrthoMode(MusicalMultiCellSpriteSystem *sys);
 // Where the sprites' characters and palettes go in texture VRAM
-void MusicalMultiCellSprite_SetTexBase(MusicalMcssSys *sys, u32 base);
-void MusicalMultiCellSprite_SetPlttBase(MusicalMcssSys *sys, u32 base);
-void MusicalMultiCellSprite_SetPosition(MusicalMcss *multiCellSprite, VecFx32 *pos);
-void MusicalMultiCellSprite_SetScale(MusicalMcss *multiCellSprite, VecFx32 *scale);
-void MusicalMultiCellSprite_SetRotation(MusicalMcss *multiCellSprite, u16 rotation);
-void MusicalMultiCellSprite_SetFlip(MusicalMcss *multiCellSprite);
-void MusicalMultiCellSprite_ResetFlip(MusicalMcss *multiCellSprite);
-void MusicalMultiCellSprite_StopAnim(MusicalMcss *multiCellSprite);
-void MusicalMultiCellSprite_StartAnim(MusicalMcss *multiCellSprite);
-void MusicalMultiCellSprite_ChangeAnim(MusicalMcss *multiCellSprite, u16 anim);
-BOOL MusicalMultiCellSprite_IsHidden(MusicalMcss *multiCellSprite);
-void MusicalMultiCellSprite_Hide(MusicalMcss *multiCellSprite);
-void MusicalMultiCellSprite_Show(MusicalMcss *multiCellSprite);
+void MusicalMultiCellSprite_SetTexBase(MusicalMultiCellSpriteSystem *sys, u32 base);
+void MusicalMultiCellSprite_SetPlttBase(MusicalMultiCellSpriteSystem *sys, u32 base);
+void MusicalMultiCellSprite_SetPosition(MusicalMultiCellSprite *multiCellSprite, VecFx32 *pos);
+void MusicalMultiCellSprite_SetScale(MusicalMultiCellSprite *multiCellSprite, VecFx32 *scale);
+void MusicalMultiCellSprite_SetRotation(MusicalMultiCellSprite *multiCellSprite, u16 rotation);
+void MusicalMultiCellSprite_SetFlip(MusicalMultiCellSprite *multiCellSprite);
+void MusicalMultiCellSprite_ResetFlip(MusicalMultiCellSprite *multiCellSprite);
+void MusicalMultiCellSprite_StopAnim(MusicalMultiCellSprite *multiCellSprite);
+void MusicalMultiCellSprite_StartAnim(MusicalMultiCellSprite *multiCellSprite);
+void MusicalMultiCellSprite_ChangeAnim(MusicalMultiCellSprite *multiCellSprite, u16 anim);
+BOOL MusicalMultiCellSprite_IsHidden(MusicalMultiCellSprite *multiCellSprite);
+void MusicalMultiCellSprite_Hide(MusicalMultiCellSprite *multiCellSprite);
+void MusicalMultiCellSprite_Show(MusicalMultiCellSprite *multiCellSprite);
 // Gives dst src's position, scale, flags and the rest of its placing
-void MusicalMultiCellSprite_CopyState(MusicalMcss *src, MusicalMcss *dst);
+void MusicalMultiCellSprite_CopyState(MusicalMultiCellSprite *src, MusicalMultiCellSprite *dst);
 
 // The files of a Pokémon's sprite in the musical's archive, as pokegra.c's GetPokemon*DataNo
 u32 MusicalMultiCellSprite_GetCharacterDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir,

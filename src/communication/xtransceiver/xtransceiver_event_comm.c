@@ -23,7 +23,7 @@ enum {
     STEP_END,
 };
 
-struct EventCommTvt {
+struct EventCommXtransceiver {
     GameSystem *gsys;
     GameData *gameData;
     SaveControl *save;
@@ -38,9 +38,9 @@ struct EventCommTvt {
 GameEventReturnCode EventCommXtransceiver_Callback(GameEvent *event, u32 *state, void *data);
 
 GameEventReturnCode EventCommXtransceiver_Callback(GameEvent *event, u32 *state, void *data) {
-    EventCommTvt *work = data;
+    EventCommXtransceiver *work = data;
     GameSystem *gsys = work->gsys;
-    GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
 
@@ -111,8 +111,8 @@ GameEventReturnCode EventCommXtransceiver_Callback(GameEvent *event, u32 *state,
 }
 
 GameEvent *EventCommXtransceiver_Create(GameSystem *gsys, void *args) {
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventCommXtransceiver_Callback, sizeof(EventCommTvt));
-    EventCommTvt *work = GameEvent_GetData(event);
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventCommXtransceiver_Callback, sizeof(EventCommXtransceiver));
+    EventCommXtransceiver *work = GameEvent_GetData(event);
 
     work->gameData = GSYS_GetGameData(gsys);
     work->save = GameData_GetSaveControl(work->gameData);

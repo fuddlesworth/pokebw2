@@ -8,11 +8,11 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-FieldSkillMapEff *Field_GetSkillMapEffect(Field *field);
-FieldFlash *FieldSkillMapEffect_GetFlash(FieldSkillMapEff *effect);
-FieldSkillMapEff *FieldSkillMapEffect_Create(u32 flashPerms, HeapID heapId);
-void FieldSkillMapEffect_Free(FieldSkillMapEff *effect);
-void FieldSkillMapEffect_Update(FieldSkillMapEff *effect);
-void FieldSkillMapEffect_Draw(FieldSkillMapEff *effect);
+FieldSkillMapEffect *Field_GetSkillMapEffect(Field *field);
+FieldFlash *FieldSkillMapEffect_GetFlash(FieldSkillMapEffect *effect);
+FieldSkillMapEffect *FieldSkillMapEffect_Create(u32 flashPerms, HeapID heapId);
+void FieldSkillMapEffect_Free(FieldSkillMapEffect *effect);
+void FieldSkillMapEffect_Update(FieldSkillMapEffect *effect);
+void FieldSkillMapEffect_Draw(FieldSkillMapEffect *effect);
 
 #endif // POKEBW2_FIELD_EFFECT_EFFECT_SKILL_MAP_EFFECT_H

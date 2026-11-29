@@ -13,19 +13,20 @@
 #define BLINK_PALANM_OBJ_SUB 0xffff
 
 // Animates count colors from offset in the palette
-BlinkPalAnm *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID heapId);
+BlinkPaletteAnim *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID heapId);
 // Loads the two sets of colors from offsets startPosition and endPosition of a palette file
-void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileId, u32 startPosition, u32 endPosition);
-void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u32 fileId, u32 startPosition,
+void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPaletteAnim *anm, u32 arcId, u32 fileId, u32 startPosition,
+                                          u32 endPosition);
+void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPaletteAnim *anm, ArcTool *arc, u32 fileId, u32 startPosition,
                                               u32 endPosition);
-void BlinkPaletteAnim_Free(BlinkPalAnm *anm);
+void BlinkPaletteAnim_Free(BlinkPaletteAnim *anm);
 // Steps the animation and queues the colors for the next V-blank
-void BlinkPaletteAnim_Main(BlinkPalAnm *anm);
+void BlinkPaletteAnim_Main(BlinkPaletteAnim *anm);
 // Restarts the fade from the start colors, or from a point of its cycle (0x10000 for a full cycle)
-void BlinkPaletteAnim_InitAnim(BlinkPalAnm *anm);
-void BlinkPaletteAnim_SetAnimCount(BlinkPalAnm *anm, u16 count);
+void BlinkPaletteAnim_InitAnim(BlinkPaletteAnim *anm);
+void BlinkPaletteAnim_SetAnimCount(BlinkPaletteAnim *anm, u16 count);
 // Starts blinking, and whether the blinking is over
-void BlinkPaletteAnim_StartBlink(BlinkPalAnm *anm);
-BOOL BlinkPaletteAnim_IsBlinkEnd(BlinkPalAnm *anm);
+void BlinkPaletteAnim_StartBlink(BlinkPaletteAnim *anm);
+BOOL BlinkPaletteAnim_IsBlinkEnd(BlinkPaletteAnim *anm);
 
 #endif // POKEBW2_SYSTEM_UI_UI_BLINK_PALETTE_ANIM_H

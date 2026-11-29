@@ -22,12 +22,12 @@ typedef struct EncounterEffectSpread {
 
 GameEvent *EncounterEffectSpread_Create(GameSystem *gsys, Field *field);
 GameEvent *EncounterEffectSpread_CreateGridEvent(GameSystem *gsys);
-void EncounterEffectSpread_Init(EncEffGrid *grid);
-void EncounterEffectSpread_Update(EncEffGrid *grid);
-BOOL EncounterEffectSpread_UpdateCell(EncEffCell *cell);
+void EncounterEffectSpread_Init(EncounterEffectGrid *grid);
+void EncounterEffectSpread_Update(EncounterEffectGrid *grid);
+BOOL EncounterEffectSpread_UpdateCell(EncounterEffectCell *cell);
 BOOL EncounterEffectSpread_IsCellNext(int cell, EncounterEffectSpread *spread);
-void EncounterEffectSpread_AddCell(EncEffGrid *grid, int column, int row);
-void EncounterEffectSpread_AddNeighbors(EncEffGrid *grid, int cell);
-void EncounterEffectSpread_ShowNextWave(EncEffGrid *grid);
+void EncounterEffectSpread_AddCell(EncounterEffectGrid *grid, int column, int row);
+void EncounterEffectSpread_AddNeighbors(EncounterEffectGrid *grid, int cell);
+void EncounterEffectSpread_ShowNextWave(EncounterEffectGrid *grid);
 
 #endif // POKEBW2_FIELD_ENCOUNTER_ENCOUNTER_EFFECT_SPREAD_H

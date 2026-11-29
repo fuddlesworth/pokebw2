@@ -37,7 +37,7 @@ enum {
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    WbtSystem *sys;
+    WorldTournamentSystem *sys;
     PokemonStatusParam summaryParam;
     PokemonListParam partyParam;
 } WorldTournamentPokemonSelectWork;
@@ -52,8 +52,8 @@ typedef struct {
 
 typedef struct {
     GameSystem *gsys;
-    WbtSystem *sys;
-    BtlSetup *setup;
+    WorldTournamentSystem *sys;
+    BattleSetup *setup;
 } WorldTournamentBattleWork;
 
 typedef struct {
@@ -103,7 +103,7 @@ static GameEventReturnCode EventWorldTournamentPokemonSelect_Callback(GameEvent 
 }
 
 GameEvent *EventWorldTournamentPokemonSelect_Create(GameSystem *gsys, void *args) {
-    WbtSystem *sys = args;
+    WorldTournamentSystem *sys = args;
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventWorldTournamentPokemonSelect_Callback,
@@ -160,7 +160,7 @@ static GameEventReturnCode EventWorldTournamentList_Callback(GameEvent *event, u
 static GameEventReturnCode EventWorldTournamentBattle_Callback(GameEvent *event, u32 *state, void *data) {
     WorldTournamentBattleWork *work = data;
     GameSystem *gsys = work->gsys;
-    WbtSystem *sys = work->sys;
+    WorldTournamentSystem *sys = work->sys;
     Field *field;
 
     switch (*state) {

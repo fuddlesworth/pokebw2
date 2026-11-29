@@ -135,14 +135,14 @@ struct IrcBattleMatch {
     // The MAC addresses of the infrared players, by net ID
     u8 macs[4][6];
     HeapID heapId;
-    BmpWin *messageWindow;
-    BmpWin *countWindow;
+    BmpWindow *messageWindow;
+    BmpWindow *countWindow;
     u32 padding284;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     Font *font;
-    StrBuf *stringBuffer;
-    StrBuf *stringBufferFormatted;
+    StringBuf *stringBuffer;
+    StringBuf *stringBufferFormatted;
     u32 padding29C[5];
     TCB *vblankTcb;
     CellActorUnit *actorUnit;
@@ -173,7 +173,7 @@ struct IrcBattleMatch {
     s32 linkChangeFrames;
     s32 scrollY;
     BOOL connectDone;
-    ButtonMan *buttonManager;
+    ButtonManager *buttonManager;
     u32 paddingCA8;
     s32 counter;
     u32 currentMessageId;
@@ -182,10 +182,10 @@ struct IrcBattleMatch {
     // Whether the menu has only the Back button
     BOOL backOnly;
     AppTaskMenu *menu;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenuItem menuItems[2];
-    AppTaskMenuWin *taskWindow0;
-    AppTaskMenuWin *taskWindow1;
+    AppTaskMenuWindow *taskWindow0;
+    AppTaskMenuWindow *taskWindow1;
     // The member count that the window shows
     s32 shownCount;
     BOOL palettePulse;

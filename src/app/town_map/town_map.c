@@ -196,19 +196,19 @@ typedef struct {
 
 typedef struct {
     GameData *gameData;
-    BmpWin *window;
-    StrBuf *stringBuffer;
+    BmpWindow *window;
+    StringBuf *stringBuffer;
     Font *font;
     WordSet *wordSet;
-    MsgData *placeNames;
-    MsgData *messageData;
+    MessageData *placeNames;
+    MessageData *messageData;
 } TownMapInfo;
 
 typedef struct {
-    BmpWin *window;
-    StrBuf *stringBuffer;
+    BmpWindow *window;
+    StringBuf *stringBuffer;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
 } TownMapMessageWindow;
 
 typedef struct {
@@ -244,8 +244,8 @@ typedef struct {
     TownMapPlaceName placeName;
     TownMapTouch touch;
     Font *font;
-    MsgData *placeNames;
-    MsgData *messageData;
+    MessageData *placeNames;
+    MessageData *messageData;
     TownMapParam *param;
     TownMapPlace *selected;
     BOOL zoomed;
@@ -322,20 +322,20 @@ static BOOL TownMapMap_IsMoving(const TownMapMap *map);
 static void TownMapMap_SetPosition(TownMapMap *map, const TownMapPoint *pos);
 static void TownMapMap_GetPosition(const TownMapMap *map, TownMapPoint *pos);
 static void TownMapMap_AddPosition(TownMapMap *map, const TownMapPoint *move);
-static void TownMapInfo_Init(TownMapInfo *info, u8 bg, Font *font, MsgData *placeNames, MsgData *messageData,
+static void TownMapInfo_Init(TownMapInfo *info, u8 bg, Font *font, MessageData *placeNames, MessageData *messageData,
                              GameData *gameData, HeapID heapId);
 static void TownMapInfo_Free(TownMapInfo *info);
 static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place);
 static void TownMapInfo_Clear(TownMapInfo *info);
-static void TownMapMessageWindow_Init(TownMapMessageWindow *messageWindow, u8 bg, Font *font, MsgData *messageData,
+static void TownMapMessageWindow_Init(TownMapMessageWindow *messageWindow, u8 bg, Font *font, MessageData *messageData,
                                       u8 x, u8 y, u8 width, u8 height, HeapID heapId);
 static void TownMapMessageWindow_Free(TownMapMessageWindow *messageWindow);
 static void TownMapMessageWindow_Print(TownMapMessageWindow *messageWindow, u32 messageId, u16 x, u16 y);
-static void TownMapMessageWindow_PrintStringBuf(TownMapMessageWindow *messageWindow, const StrBuf *stringBuffer, u16 x,
-                                                u16 y);
+static void TownMapMessageWindow_PrintStringBuf(TownMapMessageWindow *messageWindow, const StringBuf *stringBuffer,
+                                                u16 x, u16 y);
 static void TownMapMessageWindow_Clear(TownMapMessageWindow *messageWindow);
-static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font, MsgData *placeNames, CellActor *plate,
-                                  GameData *gameData, HeapID heapId);
+static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font, MessageData *placeNames,
+                                  CellActor *plate, GameData *gameData, HeapID heapId);
 static void TownMapPlaceName_Free(TownMapPlaceName *placeName);
 static void TownMapPlaceName_Main(TownMapPlaceName *placeName);
 static void TownMapPlaceName_SetPlace(TownMapPlaceName *placeName, TownMapPlace *place);
@@ -1293,8 +1293,8 @@ static void TownMapPlace_SetVisible(TownMapPlace *place, BOOL visible) {
 
 // Whether a point is in the place's capsule
 static BOOL TownMapPlace_IsHit(const TownMapPlace *place, const TownMapPoint *pos, const TownMapPoint *scroll) {
-    CalcSphere sphere;
-    CalcCapsule capsule;
+    CalculationSphere sphere;
+    CalculationCapsule capsule;
     VecFx32 start;
     VecFx32 end;
 
@@ -1574,7 +1574,7 @@ static void TownMapMap_AddPosition(TownMapMap *map, const TownMapPoint *move) {
     TownMapMap_SetPosition(map, &map->pos);
 }
 
-static void TownMapInfo_Init(TownMapInfo *info, u8 bg, Font *font, MsgData *placeNames, MsgData *messageData,
+static void TownMapInfo_Init(TownMapInfo *info, u8 bg, Font *font, MessageData *placeNames, MessageData *messageData,
                              GameData *gameData, HeapID heapId) {
     MI_CpuFill8(info, 0, sizeof(TownMapInfo));
     info->font = font;
@@ -1660,7 +1660,7 @@ static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place) {
             if (IsZoneJoinAvenue(zoneId)) {
                 // The right column's three messages take the avenue's rank, the shoppers served and its people
                 GameRecords *records = getTrainerCardInfoBlkAddress(save);
-                StrBuf *format;
+                StringBuf *format;
 
                 rank = JoinAvenue_GetParam(avenueInfo, JOIN_AVE_INFO_RANK, NULL);
                 record7F = RecordGet(records, 0x7f);
@@ -1725,13 +1725,13 @@ static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place) {
 }
 
 static void TownMapInfo_Clear(TownMapInfo *info) {
-    BmpWin *window = info->window;
+    BmpWindow *window = info->window;
 
     BmpWindow_ClearScreen(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
-static void TownMapMessageWindow_Init(TownMapMessageWindow *messageWindow, u8 bg, Font *font, MsgData *messageData,
+static void TownMapMessageWindow_Init(TownMapMessageWindow *messageWindow, u8 bg, Font *font, MessageData *messageData,
                                       u8 x, u8 y, u8 width, u8 height, HeapID heapId) {
     MI_CpuFill8(messageWindow, 0, sizeof(TownMapMessageWindow));
     messageWindow->font = font;
@@ -1754,8 +1754,8 @@ static void TownMapMessageWindow_Print(TownMapMessageWindow *messageWindow, u32 
     BmpWindow_Transfer(messageWindow->window);
 }
 
-static void TownMapMessageWindow_PrintStringBuf(TownMapMessageWindow *messageWindow, const StrBuf *stringBuffer, u16 x,
-                                                u16 y) {
+static void TownMapMessageWindow_PrintStringBuf(TownMapMessageWindow *messageWindow, const StringBuf *stringBuffer,
+                                                u16 x, u16 y) {
     GFL_BitmapFill(BmpWindow_GetBitmap(messageWindow->window), 0);
     GFL_StringBufCopy(messageWindow->stringBuffer, stringBuffer);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(messageWindow->window), x, y, messageWindow->stringBuffer,
@@ -1764,15 +1764,15 @@ static void TownMapMessageWindow_PrintStringBuf(TownMapMessageWindow *messageWin
 }
 
 static void TownMapMessageWindow_Clear(TownMapMessageWindow *messageWindow) {
-    BmpWin *window = messageWindow->window;
+    BmpWindow *window = messageWindow->window;
 
     BmpWindow_ClearScreen(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
 // The name of the selected place, on a plate in the middle of the lower screen
-static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font, MsgData *placeNames, CellActor *plate,
-                                  GameData *gameData, HeapID heapId) {
+static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font, MessageData *placeNames,
+                                  CellActor *plate, GameData *gameData, HeapID heapId) {
     CellActorPosition pos;
 
     MI_CpuFill8(placeName, 0, sizeof(TownMapPlaceName));
@@ -1810,7 +1810,7 @@ static void TownMapPlaceName_Main(TownMapPlaceName *placeName) {
         if (IsZoneJoinAvenue(zoneId)) {
             JoinAvenueInfo *avenueInfo =
                 JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(placeName->gameData)));
-            StrBuf *name = GFL_StringBufCreate(128, HEAPID_TOWNMAP);
+            StringBuf *name = GFL_StringBufCreate(128, HEAPID_TOWNMAP);
 
             GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(avenueInfo, JOIN_AVE_INFO_NAME, NULL));
             TownMapMessageWindow_PrintStringBuf(&placeName->messageWindow, name, 16, 2);

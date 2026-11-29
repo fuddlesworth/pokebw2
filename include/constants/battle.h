@@ -7,7 +7,8 @@
 #define BTL_STYLE_TRIPLE 2
 #define BTL_STYLE_ROTATION 3
 
-// Battle types, from BattleSetup_GetBattleType: which of the BtlSetup functions sets each, and how the server ends each
+// Battle types, from BattleSetup_GetBattleType: which of the BattleSetup functions sets each, and how the server ends
+// each
 #define BTL_TYPE_WILD 0
 #define BTL_TYPE_TRAINER 1
 // A trainer battle of a facility, as the Battle Subway's and the Trial House's

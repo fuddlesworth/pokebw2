@@ -160,9 +160,9 @@ struct PokedexInfo {
     /* 0x060 */ u32 delay;
     /* 0x064 */ u32 tick;
     /* 0x068 */ int windowEdge;
-    /* 0x06c */ BmpWin *windows[POKEDEX_INFO_WINDOW_COUNT];
+    /* 0x06c */ BmpWindow *windows[POKEDEX_INFO_WINDOW_COUNT];
     /* 0x07c */ BOOL flushed[POKEDEX_INFO_WINDOW_COUNT];
-    /* 0x08c */ BmpWin *labelWindows[2];
+    /* 0x08c */ BmpWindow *labelWindows[2];
     /* 0x094 */ u32 chars[2];
     /* 0x09c */ u32 palettes[2];
     /* 0x0a4 */ u32 cellAnims[2];
@@ -188,11 +188,11 @@ struct PokedexInfo {
     /* 0x1a0 */ u16 glowColorsA[5];
     /* 0x1aa */ u16 glowColorsB[5];
     /* 0x1b4 */ int scrollY;
-    /* 0x1b8 */ MsgData *givenMsgs[3];
+    /* 0x1b8 */ MessageData *givenMsgs[3];
     /* 0x1c4 */ ArcTool *arcs[POKEDEX_INFO_ARC_COUNT];
-    /* 0x1e0 */ MsgData *msgs[POKEDEX_INFO_MESSAGE_COUNT];
+    /* 0x1e0 */ MessageData *msgs[POKEDEX_INFO_MESSAGE_COUNT];
     /* 0x26c */ PersonalData *personal;
-    /* 0x270 */ StrBuf *labels[POKEDEX_INFO_STRING_BUFFER_COUNT];
+    /* 0x270 */ StringBuf *labels[POKEDEX_INFO_STRING_BUFFER_COUNT];
     /* 0x2b0 */ u16 *formNameTable;
 };
 
@@ -200,9 +200,10 @@ static void PokedexInfo_ClearDisplay(PokedexInfo *info);
 static void PokedexInfo_VBlankTask(TCB *tcb, void *data);
 static void PokedexInfo_InitWindows(PokedexInfo *info);
 static void PokedexInfo_FreeWindows(PokedexInfo *info);
-static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font,
-                                          StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
-static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *messageData, PrintQueue *printQueue,
+static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWindow *window, PrintQueue *printQueue, Font *font,
+                                          StringBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align,
+                                          WordSet *wordSet);
+static void PokedexInfo_PrintMessage(HeapID heapId, BmpWindow *window, MessageData *messageData, PrintQueue *printQueue,
                                      Font *font, u32 messageId, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
 static void PokedexInfo_PrintEntry(PokedexInfo *info);
 static void PokedexInfo_PrintEntryInLanguage(PokedexInfo *info, unsigned int language);
@@ -303,8 +304,8 @@ static const u16 sMessageBanks[POKEDEX_INFO_MESSAGE_COUNT] = {
 
 PokedexInfo *PokedexInfo_CreateForPartyPkm(HeapID heapId, PartyPkm *pkm, BOOL national, BOOL caught, u32 mode,
                                            u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
-                                           PrintQueue *printQueue, MsgData *messageData0, MsgData *messageData1,
-                                           MsgData *messageData2) {
+                                           PrintQueue *printQueue, MessageData *messageData0, MessageData *messageData1,
+                                           MessageData *messageData2) {
     u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     u16 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
     u8 sex = PokemonParty_GetSex(pkm);
@@ -317,8 +318,8 @@ PokedexInfo *PokedexInfo_CreateForPartyPkm(HeapID heapId, PartyPkm *pkm, BOOL na
 
 PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u16 rare, u32 personality, BOOL national,
                                 BOOL caught, u32 mode, u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
-                                PrintQueue *printQueue, MsgData *messageData0, MsgData *messageData1,
-                                MsgData *messageData2) {
+                                PrintQueue *printQueue, MessageData *messageData0, MessageData *messageData1,
+                                MessageData *messageData2) {
     PokedexInfo *info = GFL_HeapAllocate(heapId, sizeof(PokedexInfo), FALSE, "zukan_info.c", 1225);
     void *file;
     int x;
@@ -842,12 +843,13 @@ static void PokedexInfo_FreeWindows(PokedexInfo *info) {
 
 // Prints a string. x is where it starts, or where it ends for a right alignment; a centered one ignores it. With a
 // word set, the string is a format for it
-static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font,
-                                          StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
+static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWindow *window, PrintQueue *printQueue, Font *font,
+                                          StringBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align,
+                                          WordSet *wordSet) {
     u16 left;
     u16 width;
     GFLBitmap *bitmap = BmpWindow_GetBitmap(window);
-    StrBuf *formatted;
+    StringBuf *formatted;
 
     if (wordSet != NULL) {
         formatted = GFL_StringBufCreate(0x80, heapId);
@@ -876,26 +878,26 @@ static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWin *window, PrintQu
     }
 }
 
-static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *messageData, PrintQueue *printQueue,
+static void PokedexInfo_PrintMessage(HeapID heapId, BmpWindow *window, MessageData *messageData, PrintQueue *printQueue,
                                      Font *font, u32 messageId, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     PokedexInfo_PrintStringBuffer(heapId, window, printQueue, font, stringBuffer, x, y, color, align, wordSet);
     GFL_StringBufFree(stringBuffer);
 }
 
 static void PokedexInfo_PrintEntry(PokedexInfo *info) {
-    MsgData *labels = info->msgs[POKEDEX_INFO_MESSAGE_LABELS];
-    MsgData *categories = info->msgs[POKEDEX_INFO_MESSAGE_CATEGORIES];
-    MsgData *heights = info->msgs[POKEDEX_INFO_MESSAGE_HEIGHTS];
-    MsgData *weights = info->msgs[POKEDEX_INFO_MESSAGE_WEIGHTS];
-    MsgData *entries = info->msgs[POKEDEX_INFO_MESSAGE_ENTRIES];
+    MessageData *labels = info->msgs[POKEDEX_INFO_MESSAGE_LABELS];
+    MessageData *categories = info->msgs[POKEDEX_INFO_MESSAGE_CATEGORIES];
+    MessageData *heights = info->msgs[POKEDEX_INFO_MESSAGE_HEIGHTS];
+    MessageData *weights = info->msgs[POKEDEX_INFO_MESSAGE_WEIGHTS];
+    MessageData *entries = info->msgs[POKEDEX_INFO_MESSAGE_ENTRIES];
     u16 message = info->species;
     u16 n = 0;
     u8 i;
     u16 number;
     WordSet *wordSet;
-    StrBuf *name;
+    StringBuf *name;
     u32 messageId;
 
     // The messages of a form follow its species's through the table of next forms
@@ -976,12 +978,12 @@ static void PokedexInfo_PrintEntry(PokedexInfo *info) {
 }
 
 static void PokedexInfo_PrintEntryInLanguage(PokedexInfo *info, unsigned int language) {
-    MsgData *labels = info->msgs[POKEDEX_INFO_MESSAGE_LABELS];
-    MsgData *categories = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_CATEGORIES + language];
-    MsgData *heights = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_HEIGHTS + language];
-    MsgData *weights = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_WEIGHTS + language];
-    MsgData *entries = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_ENTRIES + language];
-    MsgData *names = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_NAMES + language];
+    MessageData *labels = info->msgs[POKEDEX_INFO_MESSAGE_LABELS];
+    MessageData *categories = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_CATEGORIES + language];
+    MessageData *heights = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_HEIGHTS + language];
+    MessageData *weights = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_WEIGHTS + language];
+    MessageData *entries = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_ENTRIES + language];
+    MessageData *names = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_NAMES + language];
     u16 message = info->species;
     u16 number;
     u16 messageId;

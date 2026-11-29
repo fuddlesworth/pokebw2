@@ -1,4 +1,4 @@
-# CtvtDraw function/data emission and relocated pointers match with per-function IPA
+# XtransceiverCommDraw function/data emission and relocated pointers match with per-function IPA
 # when its tables precede their first user; see docs/matching.md.
 [file_flags]
 "src/communication/xtransceiver/comm/comm_draw.c" = ["-ipa function"]

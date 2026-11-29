@@ -79,7 +79,7 @@ BOOL ScriptCommand_ProcField_CallPC(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     SaveControl *save = GameData_GetSaveControl(gameData);
-    PokeDexSave *pokedex = GameData_GetPokedex(gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
     Field *field = GSYS_GetField(gsys);
     u16 *result = ScriptReadVar(vm, env);
     u16 mode = ScriptReadAny(vm, env);
@@ -209,7 +209,8 @@ BOOL ScriptCommand_ProcField_CallXTransceiver(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(gsys);
     u16 scriptId = ScriptReadAny(vm, env);
     u16 swapPalette = VM_Read16(vm);
-    LocalTvtParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalTvtParam), TRUE, "scrcmd_proc_fld.c", 401);
+    LocalXtransceiverParam *param =
+        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalXtransceiverParam), TRUE, "scrcmd_proc_fld.c", 401);
 
     param->mode = LOCAL_XTRANSCEIVER_MODE_SCRIPT;
     param->swapPalette = swapPalette;
@@ -227,11 +228,11 @@ BOOL ScriptCommand_ProcField_CallXTransceiverSecret(VM *vm, FieldScriptEnv *env)
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
     u16 swapPalette;
-    LocalTvtParam *param;
+    LocalXtransceiverParam *param;
 
     getHollow_RivalBlk(GameData_GetSaveControl(GSYS_GetGameData(gsys)));
     swapPalette = ScriptReadAny(vm, env);
-    param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalTvtParam), TRUE, "scrcmd_proc_fld.c", 437);
+    param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalXtransceiverParam), TRUE, "scrcmd_proc_fld.c", 437);
     param->mode = LOCAL_XTRANSCEIVER_MODE_CALL_SECRET;
     param->swapPalette = swapPalette;
     param->gameData = FieldScriptEnv_GetGameData(env);

@@ -57,7 +57,7 @@ struct PartyPkm {
 // The party: its Pokémon, and a flag of each slot
 #define PARTY_SIZE 6
 
-struct PokeParty {
+struct PokemonParty {
     s32 capacity;
     s32 count;
     PartyPkm pkms[PARTY_SIZE];
@@ -130,7 +130,7 @@ typedef struct {
     u8 pokestarFame;
 } PkmBlockD;
 
-PokeParty *PokemonParty_Create(HeapID heapId);
+PokemonParty *PokemonParty_Create(HeapID heapId);
 void PokemonParty_CreateTempPkm(PartyPkm *pkm, u16 species, u16 level, u64 id);
 u32 PokemonParty_GetSaveDataSize(void);
 // How PML_GenPID treats shininess: never shiny, always shiny, or as the random value falls
@@ -161,7 +161,7 @@ void FriendshipManagerCalculationItem(PartyPkm *pkm, u16 item, u16 zoneId, HeapI
 // Whether a move's PP is below its maximum, and restoring amount of it
 u8 PokemonParty_CheckPPNeedsReplenish(PartyPkm *pkm, u32 slot);
 BOOL PokemonParty_AddPP(PartyPkm *pkm, u32 slot, u32 amount);
-void FriendshipManagerCalculationParty(PokeParty *party, u16 zoneId, HeapID heapId);
+void FriendshipManagerCalculationParty(PokemonParty *party, u16 zoneId, HeapID heapId);
 // Read and write a field of a Pokémon, PKM_PARAM_*. Fields that are not numbers go through the buffer
 // A field of a Pokémon, PKM_PARAM_*. The functions take it as an enum, swan's PkmField, and MWCC doesn't share a sum
 // that makes one between two calls, as it would an integer
@@ -250,14 +250,14 @@ void copyPartyPkm(const PartyPkm *src, PartyPkm *dest);
 // Resets the nickname to the species' name
 void setNicknameToNick(PartyPkm *pkm);
 u8 PML_UtilDerivePkmSex(u16 species, u16 form, u32 pid);
-void copyPkmIntoPartyBlk(PokeParty *party, u32 index, PartyPkm *pkm);
+void copyPkmIntoPartyBlk(PokemonParty *party, u32 index, PartyPkm *pkm);
 // Changes a Pokémon into another species, as evolution does
 void setChangedPkmSpecies(PartyPkm *pkm, u16 species);
 // Hatches an egg, recording where and by whom
 void hatchEgg(PartyPkm *pkm, PlayerInfo *playerInfo, u16 placeName, HeapID heapId);
-void PokemonParty_Init(PokeParty *party);
-void PokemonParty_Copy(const PokeParty *src, PokeParty *dest);
-void PokemonParty_InitCore(PokeParty *party, u32 capacity);
+void PokemonParty_Init(PokemonParty *party);
+void PokemonParty_Copy(const PokemonParty *src, PokemonParty *dest);
+void PokemonParty_InitCore(PokemonParty *party, u32 capacity);
 void PokemonParty_ClearPkm(PartyPkm *pkm);
 // Restores a Pokémon's HP and PP and cures its status
 void PokemonParty_Recover(PartyPkm *pkm);
@@ -269,11 +269,11 @@ u32 getExpForPkm_Wrapper(PartyPkm *pkm);
 BOOL canPkmLearnTM_Wrapper(PartyPkm *pkm, u8 tm);
 void setLevel(PartyPkm *pkm, u32 level);
 // Gives a Pokémon of the party Pokérus at random
-void pokerusHandler(PokeParty *party);
+void pokerusHandler(PokemonParty *party);
 // Counts down the Pokérus of the party's Pokémon by days
-void pokerusDecay(PokeParty *party, s32 days);
+void pokerusDecay(PokemonParty *party, s32 days);
 // Spreads Pokérus from the party's Pokémon to their neighbours at random
-void pokerusSpread(PokeParty *party);
+void pokerusSpread(PokemonParty *party);
 void PokemonParty_SetNature(PartyPkm *pkm, u32 nature);
 void setPkmBattleData(PartyPkm *pkm, u32 param, u32 value);
 // A Pokémon's icon in ARCID_POKEICON: its characters' file and its palette
@@ -293,28 +293,28 @@ u32 PokemonParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg);
 u8 PokemonIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg);
 // The level, 0 to 4, of a Pokémon's Pokéstar fame
 int PML_GetPokestarFameLevel(u8 fame);
-PartyPkm *PokemonParty_GetPkm(PokeParty *party, u32 index);
+PartyPkm *PokemonParty_GetPkm(PokemonParty *party, u32 index);
 // A flag of each slot, kept in the party
-BOOL PokemonParty_GetSlotExists(PokeParty *party, u32 slot);
-void PokemonParty_SetSlotExists(PokeParty *party, u32 slot, BOOL exists);
+BOOL PokemonParty_GetSlotExists(PokemonParty *party, u32 slot);
+void PokemonParty_SetSlotExists(PokemonParty *party, u32 slot, BOOL exists);
 BoxPkm *PokemonParty_ToBoxPkm(PartyPkm *pkm);
 // A new party Pokémon made from a box Pokémon, with its stats calculated
 PartyPkm *boxPkmRegenToPartyPkm(BoxPkm *pkm, HeapID heapId);
-int PokemonParty_GetPkmCount(PokeParty *party);
-u32 PokemonParty_GetFirstBattleReady(PokeParty *party);
-u32 isEggInParty(PokeParty *party);
-int howManyPartyPokesAreNotEggs(PokeParty *party);
-int howManyPokesAreAbleToFight(PokeParty *party);
-int countAllEggsInParty(PokeParty *party);
-int countSanityEggsInParty(PokeParty *party);
-int PokemonParty_GetCapacity(PokeParty *party);
-BOOL PokemonParty_AddPkm(PokeParty *party, PartyPkm *pkm);
+int PokemonParty_GetPkmCount(PokemonParty *party);
+u32 PokemonParty_GetFirstBattleReady(PokemonParty *party);
+u32 isEggInParty(PokemonParty *party);
+int howManyPartyPokesAreNotEggs(PokemonParty *party);
+int howManyPokesAreAbleToFight(PokemonParty *party);
+int countAllEggsInParty(PokemonParty *party);
+int countSanityEggsInParty(PokemonParty *party);
+int PokemonParty_GetCapacity(PokemonParty *party);
+BOOL PokemonParty_AddPkm(PokemonParty *party, PartyPkm *pkm);
 // Both return a constant: TRUE for the removal, FALSE for the swap
-BOOL PokemonParty_RemovePkm(PokeParty *party, u32 index);
-BOOL PokemonParty_SwapPkms(PokeParty *party, u32 indexA, u32 indexB, HeapID heapId);
+BOOL PokemonParty_RemovePkm(PokemonParty *party, u32 index);
+BOOL PokemonParty_SwapPkms(PokemonParty *party, u32 indexA, u32 indexB, HeapID heapId);
 // Reorders the party: order[i] is the index of the Pokémon that goes to position i
-void PokemonParty_Reorder(PokeParty *party, u32 *order, HeapID heapId);
-void PokemonParty_RecoverAll(PokeParty *party);
+void PokemonParty_Reorder(PokemonParty *party, u32 *order, HeapID heapId);
+void PokemonParty_RecoverAll(PokemonParty *party);
 // A Pokémon's icon in archive 7: its file, and the palette of the file PokemonIcon_GetPaletteFile returns that it uses.
 // The cells and animations depend on the sub engine's OBJ VRAM mapping: PokemonIcon_GetCellFile_Sub and
 // getOBJTileMapping_SubEng return them
@@ -361,10 +361,10 @@ void setNicknameToNick(PartyPkm *pkm);
 // Whether the Pokémon is in a form that it changed into, which it would lose in a box
 BOOL hasPokemonChangedForm(BoxPkm *pkm);
 // The number of Pokémon in the party that can battle: not fainted and not eggs
-int countActivePkms(PokeParty *party);
-BOOL CheckSpeciesInParty(PokeParty *party, u32 species);
+int countActivePkms(PokemonParty *party);
+BOOL CheckSpeciesInParty(PokemonParty *party, u32 species);
 PartyPkm *PokemonParty_NewPkm(u16 species, u16 level, u64 trainerId, s32 ivs, u64 pid, HeapID heapId);
-void TransformVsPokemonPartyBySeason(GameData *gameData, PokeParty *party, u8 season);
+void TransformVsPokemonPartyBySeason(GameData *gameData, PokemonParty *party, u8 season);
 
 BOOL IsTrainerOT(PartyPkm *pkm, PlayerInfo *player);
 // Whether a Pokémon's nature raises (1) or lowers (-1) a stat

@@ -37,7 +37,7 @@ typedef struct {
     u16 *result;
     u16 *result2;
     u16 *decided;
-    PMSIParam *easyChat;
+    EasyChatInputParam *easyChat;
     // Which of the C-Gear's phrases the select starts from and keeps, when it does
     u32 cgearIndex;
     BOOL useCGear;
@@ -56,7 +56,7 @@ BOOL ScriptCommand_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env) {
     u32 kind = EASY_CHAT_INPUT_MODE_WORD;
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPhraseSelect_Callback, sizeof(PhraseSelectEvent));
     PhraseSelectEvent *data = GameEvent_GetData(event);
-    PMSData sentence;
+    EasyChatData sentence;
 
     MI_CpuFill8(data, 0, sizeof(PhraseSelectEvent));
     data->mode = mode;
@@ -109,9 +109,9 @@ BOOL ScriptCommand_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env) {
 
 static GameEventReturnCode EventPhraseSelect_Callback(GameEvent *event, u32 *state, void *data_) {
     PhraseSelectEvent *data = GameEvent_GetData(event);
-    PMSIParam *easyChat = data->easyChat;
+    EasyChatInputParam *easyChat = data->easyChat;
     u16 words[2];
-    PMSData sentence;
+    EasyChatData sentence;
 
     switch (*state) {
     case PHRASE_SELECT_STEP_INPUT:

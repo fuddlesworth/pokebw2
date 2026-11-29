@@ -52,7 +52,7 @@ typedef struct {
 
 void MusicalCommWork_Create(ScriptWork *work, GameData *gameData);
 void MusicalCommWork_Free(MusicalCommWork *work, GameData *gameData);
-void MusicalCommWork_BootComm(MusicalCommWork *work, GameSystem *gsys, GameCommSys *comm, u16 value);
+void MusicalCommWork_BootComm(MusicalCommWork *work, GameSystem *gsys, GameCommSystem *comm, u16 value);
 void MusicalCommWork_QuitComm(MusicalCommWork *work);
 GameEventReturnCode MusicalCallEvent_Callback(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode MusicalDressUpEvent_Callback(GameEvent *event, u32 *state, void *data);
@@ -124,7 +124,7 @@ BOOL ScriptCommand_Musical_MusicalCallDressUp(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 slot;
     MusicalSave *save;
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
     GameEvent *event;
     MusicalDressUpEvent *data;
 
@@ -152,7 +152,7 @@ BOOL ScriptCommand_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
     u8 topIndex;
     u8 secondValue;
     u32 second;
-    PokeParty *party;
+    PokemonParty *party;
     u8 kind;
     u16 arg;
     u16 *result;
@@ -405,8 +405,8 @@ BOOL ScriptCommand_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
     u16 arg = ScriptReadAny(vm, env);
     MusicalSave *save;
     MusicalSave *musical;
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
     u8 i;
     u8 j;
     u8 next;
@@ -705,7 +705,7 @@ void MusicalCommWork_Free(MusicalCommWork *work, GameData *gameData) {
     GameData_SetMusicalCommWork(gameData, NULL);
 }
 
-void MusicalCommWork_BootComm(MusicalCommWork *work, GameSystem *gsys, GameCommSys *comm, u16 value) {
+void MusicalCommWork_BootComm(MusicalCommWork *work, GameSystem *gsys, GameCommSystem *comm, u16 value) {
     MusicalComm_Boot(HEAPID_GAMEEVENT, gsys, comm, value);
 }
 
@@ -727,7 +727,7 @@ enum {
 GameEventReturnCode MusicalCallEvent_Callback(GameEvent *event, u32 *state, void *arg) {
     MusicalCallEvent *data = arg;
     GameData *gameData = GSYS_GetGameData(GameEvent_GetGameSystem(event));
-    GameCommSys *comm;
+    GameCommSystem *comm;
 
     switch (*state) {
     case MUSICAL_CALL_STEP_CHAIN_EVENT:
@@ -919,7 +919,7 @@ BOOL ScriptNative_MusicalCommBootWait(VM *vm, void *arg) {
     FieldScriptEnv *env = arg;
     GameSystem *gsys;
     GameData *gameData;
-    GameCommSys *comm;
+    GameCommSystem *comm;
     MusicalCommWork *commWork;
 
     FieldScriptEnv_GetScriptWork(env);
@@ -938,7 +938,7 @@ BOOL ScriptNative_MusicalCommEndWait(VM *vm, void *arg) {
     FieldScriptEnv *env = arg;
     GameSystem *gsys;
     GameData *gameData;
-    GameCommSys *comm;
+    GameCommSystem *comm;
     MusicalCommWork *commWork;
 
     FieldScriptEnv_GetScriptWork(env);

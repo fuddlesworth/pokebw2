@@ -42,7 +42,7 @@ static const G3DSceneSetup sNightSceneSetup = { sNightResources, NELEMS(sNightRe
 
 void GimmickNuvema_Init(Field *field) {
     u32 period;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     s32 i;
     GimmickWork *work;
     FieldExpObjSystem *system;

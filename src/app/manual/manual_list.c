@@ -50,8 +50,8 @@ enum {
 struct ManualList {
     ManualListParam *param;
     ManualCommon *common;
-    AppTaskMenuRes *res;
-    AppTaskMenuWin *wins[WIN_COUNT];
+    AppTaskMenuResource *res;
+    AppTaskMenuWindow *wins[WIN_COUNT];
     BOOL shown[WIN_COUNT];
     u16 color;
     u32 chars;

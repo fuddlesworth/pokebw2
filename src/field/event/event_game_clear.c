@@ -39,7 +39,7 @@ GameEventReturnCode EventGameClear_Callback(GameEvent *event, u32 *state, void *
     GameData *gameData = work->gameData;
     SaveControl *save = GameData_GetSaveControl(gameData);
     Field *field = GSYS_GetField(work->gameSystem);
-    GameCommSys *comm = GSYS_GetGameCommSystem(work->gameSystem);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(work->gameSystem);
     VecFx32 positionA;
     VecFx32 positionB;
     u32 enabled;
@@ -290,7 +290,7 @@ void EventGameClear_GiveMonotypeMedals(GameClearWork *work) {
     GameData *gameData = GSYS_GetGameData(work->gameSystem);
     SaveControl *save = GameData_GetSaveControl(gameData);
     MedalBox *box = SaveControl_GetMedalBox(save);
-    PokeParty *party;
+    PokemonParty *party;
     int count;
     int eligible;
     int i;

@@ -390,7 +390,7 @@ BOOL ScriptCommand_Sound_PVWait(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_Sound_InteractiveSoundSwitchEnable(VM *vm, FieldScriptEnv *env) {
-    ISSSwitchSys *switchSystem =
+    InteractiveSoundSwitchSystem *switchSystem =
         InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(FieldScriptEnv_GetGameSystem(env)));
 
     InteractiveSoundSwitchSystem_RequestSwitchFadeIn(switchSystem, ScriptReadAny(vm, env));
@@ -398,7 +398,7 @@ BOOL ScriptCommand_Sound_InteractiveSoundSwitchEnable(VM *vm, FieldScriptEnv *en
 }
 
 BOOL ScriptCommand_Sound_InteractiveSoundSwitchDisable(VM *vm, FieldScriptEnv *env) {
-    ISSSwitchSys *switchSystem =
+    InteractiveSoundSwitchSystem *switchSystem =
         InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(FieldScriptEnv_GetGameSystem(env)));
 
     InteractiveSoundSwitchSystem_RequestSwitchFadeOut(switchSystem, ScriptReadAny(vm, env));
@@ -406,7 +406,7 @@ BOOL ScriptCommand_Sound_InteractiveSoundSwitchDisable(VM *vm, FieldScriptEnv *e
 }
 
 BOOL ScriptCommand_Sound_InteractiveSoundSwitchQuery(VM *vm, FieldScriptEnv *env) {
-    ISSSwitchSys *switchSystem =
+    InteractiveSoundSwitchSystem *switchSystem =
         InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(FieldScriptEnv_GetGameSystem(env)));
     u16 *result = ScriptReadVar(vm, env);
 

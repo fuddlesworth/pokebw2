@@ -50,7 +50,7 @@ typedef struct {
     EffectEncounterCandidate entries[121];
 } EffectEncounterCandidates;
 
-struct EffectEncountState {
+struct EffectEncounterState {
     FieldEffects *fieldEffects;
     EffectEncounterCandidates candidates;
     // The phenomenon's field effect
@@ -79,22 +79,24 @@ typedef struct {
     s16 maxZ;
 } EffectEncounterArea;
 
-void EffectEncounter_ConsumeSpot(EncountSystem *system);
-static void EffectEncounter_SuspendSpot(EncountSystem *system);
-static void EffectEncounter_ResumeSpot(EncountSystem *system, EffectEncountState *state);
-static BOOL EffectEncounter_UpdateStepCounter(EncountState *encounterState, EffectEncountState *state);
-static void setShakingSpotOff(EncountState *encounterState);
-static void EffectEncounter_GetSearchArea(EncountSystem *system, EffectEncountState *state, EffectEncounterArea *area);
-static void positionShakingSpot(EncountSystem *system, EffectEncountState *state, u8 kindMask);
-static void EffectEncounter_PlaceRandomCandidate(EncountSystem *system, EffectEncountState *state);
-static BOOL IsPositionOccupiedByActorAny(EncountSystem *system, s16 x, s16 y, s16 z, BOOL skipPlayer);
-static BOOL EncounterSystem_CancelPhenomenonIfActorHitCore(EncountSystem *system);
-static void EncounterSystem_CancelPhenomenonCore(EncountSystem *system, EffectEncountState *state);
-static void EffectEncounter_CreateSpotEffect(EncountSystem *system, EffectEncountState *state, RareEncounterSpot *spot);
-static void EffectEncounter_FreeSpotEffect(EffectEncountState *state);
+void EffectEncounter_ConsumeSpot(EncounterSystem *system);
+static void EffectEncounter_SuspendSpot(EncounterSystem *system);
+static void EffectEncounter_ResumeSpot(EncounterSystem *system, EffectEncounterState *state);
+static BOOL EffectEncounter_UpdateStepCounter(EncounterState *encounterState, EffectEncounterState *state);
+static void setShakingSpotOff(EncounterState *encounterState);
+static void EffectEncounter_GetSearchArea(EncounterSystem *system, EffectEncounterState *state,
+                                          EffectEncounterArea *area);
+static void positionShakingSpot(EncounterSystem *system, EffectEncounterState *state, u8 kindMask);
+static void EffectEncounter_PlaceRandomCandidate(EncounterSystem *system, EffectEncounterState *state);
+static BOOL IsPositionOccupiedByActorAny(EncounterSystem *system, s16 x, s16 y, s16 z, BOOL skipPlayer);
+static BOOL EncounterSystem_CancelPhenomenonIfActorHitCore(EncounterSystem *system);
+static void EncounterSystem_CancelPhenomenonCore(EncounterSystem *system, EffectEncounterState *state);
+static void EffectEncounter_CreateSpotEffect(EncounterSystem *system, EffectEncounterState *state,
+                                             RareEncounterSpot *spot);
+static void EffectEncounter_FreeSpotEffect(EffectEncounterState *state);
 static u16 EffectEncounter_GenDustCloudItem(u16 zoneId);
 static u16 GetRandomWingItemID(void);
-static GameEvent *CallGivePhenomenonItem(EncountSystem *system, u16 itemId);
+static GameEvent *CallGivePhenomenonItem(EncounterSystem *system, u16 itemId);
 
 // The steps between phenomena and their chance, for each setting of the zone's encounter data
 static const u8 sPhenomenonStepChances[3][2] = { { 20, 10 }, { 20, 10 }, { 5, 15 } };
@@ -135,27 +137,27 @@ static inline BOOL RareEncounterSpot_IsAt(const RareEncounterSpot *spot, const s
     return TRUE;
 }
 
-EffectEncountState *EffectEncounterState_Create(HeapID heapId) {
-    return GFL_HeapAllocate(heapId, sizeof(EffectEncountState), TRUE, "effect_encount.c", 132);
+EffectEncounterState *EffectEncounterState_Create(HeapID heapId) {
+    return GFL_HeapAllocate(heapId, sizeof(EffectEncounterState), TRUE, "effect_encount.c", 132);
 }
 
-void EffectEncounterState_Free(EffectEncountState *state) {
-    MI_CpuFill8(state, 0, sizeof(EffectEncountState));
+void EffectEncounterState_Free(EffectEncounterState *state) {
+    MI_CpuFill8(state, 0, sizeof(EffectEncounterState));
     GFL_HeapFree(state);
 }
 
-void PrepareFieldEncounterSystem(EncountSystem *system, EffectEncountState *state) {
+void PrepareFieldEncounterSystem(EncounterSystem *system, EffectEncounterState *state) {
     state->fieldEffects = Field_GetFieldEffects(system->field);
     EffectEncounter_LoadSetting(system, state);
     EffectEncounter_ResumeSpot(system, state);
 }
 
-void EffectEncounter_Exit(EncountSystem *system, EffectEncountState *state) {
+void EffectEncounter_Exit(EncounterSystem *system, EffectEncounterState *state) {
     EffectEncounter_SuspendSpot(system);
     EffectEncounter_FreeSpotEffect(state);
 }
 
-void EffectEncounter_LoadSetting(EncountSystem *system, EffectEncountState *state) {
+void EffectEncounter_LoadSetting(EncounterSystem *system, EffectEncounterState *state) {
     u8 setting = system->encounterData->flags;
 
     if (setting > 2) {
@@ -165,10 +167,10 @@ void EffectEncounter_LoadSetting(EncountSystem *system, EffectEncountState *stat
     state->chance = sPhenomenonStepChances[setting][1];
 }
 
-void UpdatePhenomenon(EncountSystem *system) {
+void UpdatePhenomenon(EncounterSystem *system) {
     u8 kindMask = 0;
-    EncountState *encounterState = GameData_GetEncounterState(system->gameData);
-    EffectEncountState *state;
+    EncounterState *encounterState = GameData_GetEncounterState(system->gameData);
+    EffectEncounterState *state;
     MapMatrix *matrix;
     u16 zoneId;
     VecFx32 pos;
@@ -226,16 +228,16 @@ void UpdatePhenomenon(EncountSystem *system) {
     }
 }
 
-void EncounterSystem_CancelPhenomenon(EncountSystem *system) {
+void EncounterSystem_CancelPhenomenon(EncounterSystem *system) {
     EncounterSystem_CancelPhenomenonCore(system, system->effectEncounterState);
 }
 
-BOOL EncounterSystem_CancelPhenomenonIfActorHit(EncountSystem *system) {
+BOOL EncounterSystem_CancelPhenomenonIfActorHit(EncounterSystem *system) {
     return EncounterSystem_CancelPhenomenonIfActorHitCore(system);
 }
 
-BOOL EncounterState_CheckSpecialEncounterPosition(EncountSystem *encounter, const s16 *gridPosition) {
-    EncountState *encounterState = GameData_GetEncounterState(encounter->gameData);
+BOOL EncounterState_CheckSpecialEncounterPosition(EncounterSystem *encounter, const s16 *gridPosition) {
+    EncounterState *encounterState = GameData_GetEncounterState(encounter->gameData);
 
     if (!encounterState->rareSpot.active) {
         return FALSE;
@@ -247,9 +249,9 @@ BOOL EncounterState_CheckSpecialEncounterPosition(EncountSystem *encounter, cons
     return TRUE;
 }
 
-GameEvent *CreateRandomPhenomenonEvent(EncountSystem *system) {
-    EffectEncountState *state = system->effectEncounterState;
-    EncountState *encounterState = GameData_GetEncounterState(system->gameData);
+GameEvent *CreateRandomPhenomenonEvent(EncounterSystem *system) {
+    EffectEncounterState *state = system->effectEncounterState;
+    EncounterState *encounterState = GameData_GetEncounterState(system->gameData);
     RareEncounterSpot *spot = &encounterState->rareSpot;
     BOOL gaveItem = FALSE;
     GameEvent *event;
@@ -308,7 +310,7 @@ GameEvent *CreateRandomPhenomenonEvent(EncountSystem *system) {
     return event;
 }
 
-BOOL EffectEncounter_GetSpotDistance(EncountSystem *system, u16 *distance) {
+BOOL EffectEncounter_GetSpotDistance(EncounterSystem *system, u16 *distance) {
     RareEncounterSpot *spot = &GameData_GetEncounterState(system->gameData)->rareSpot;
     GridPosition pos;
     s16 dx;
@@ -335,7 +337,7 @@ BOOL EffectEncounter_GetSpotDistance(EncountSystem *system, u16 *distance) {
     return TRUE;
 }
 
-void EffectEncounter_ConsumeSpot(EncountSystem *system) {
+void EffectEncounter_ConsumeSpot(EncounterSystem *system) {
     RareEncounterSpot *spot = &GameData_GetEncounterState(system->gameData)->rareSpot;
 
     if (spot->active) {
@@ -346,29 +348,29 @@ void EffectEncounter_ConsumeSpot(EncountSystem *system) {
     }
 }
 
-void EffectEncounter_SetEffectPaused(EncountSystem *system, u32 paused) {
-    EncountState *encounterState = GameData_GetEncounterState(system->gameData);
-    EffectEncountState *state = system->effectEncounterState;
+void EffectEncounter_SetEffectPaused(EncounterSystem *system, u32 paused) {
+    EncounterState *encounterState = GameData_GetEncounterState(system->gameData);
+    EffectEncounterState *state = system->effectEncounterState;
 
     if (encounterState->rareSpot.active && state->effect != NULL) {
         EncounterTask_SetPaused(state->effect, paused);
     }
 }
 
-void EffectEncounter_SetEffectHidden(EncountSystem *system, u32 hidden) {
-    EncountState *encounterState = GameData_GetEncounterState(system->gameData);
-    EffectEncountState *state = system->effectEncounterState;
+void EffectEncounter_SetEffectHidden(EncounterSystem *system, u32 hidden) {
+    EncounterState *encounterState = GameData_GetEncounterState(system->gameData);
+    EffectEncounterState *state = system->effectEncounterState;
 
     if (encounterState->rareSpot.active && state->effect != NULL) {
         EncounterTask_SetDrawHidden(state->effect, hidden);
     }
 }
 
-u16 EffectEncounter_GetItemId(EncountSystem *system) {
+u16 EffectEncounter_GetItemId(EncounterSystem *system) {
     return system->effectEncounterState->itemId;
 }
 
-static void EffectEncounter_SuspendSpot(EncountSystem *system) {
+static void EffectEncounter_SuspendSpot(EncounterSystem *system) {
     RareEncounterSpot *spot = &GameData_GetEncounterState(system->gameData)->rareSpot;
 
     if (spot->active) {
@@ -376,7 +378,7 @@ static void EffectEncounter_SuspendSpot(EncountSystem *system) {
     }
 }
 
-static void EffectEncounter_ResumeSpot(EncountSystem *system, EffectEncountState *state) {
+static void EffectEncounter_ResumeSpot(EncounterSystem *system, EffectEncounterState *state) {
     RareEncounterSpot *spot = &GameData_GetEncounterState(system->gameData)->rareSpot;
 
     if (spot->active && spot->suspended) {
@@ -392,7 +394,7 @@ static void EffectEncounter_ResumeSpot(EncountSystem *system, EffectEncountState
     }
 }
 
-static BOOL EffectEncounter_UpdateStepCounter(EncountState *encounterState, EffectEncountState *state) {
+static BOOL EffectEncounter_UpdateStepCounter(EncounterState *encounterState, EffectEncounterState *state) {
     u16 steps = state->steps;
     u32 *counter = &encounterState->phenomenonSteps;
 
@@ -405,11 +407,12 @@ static BOOL EffectEncounter_UpdateStepCounter(EncountState *encounterState, Effe
     return FALSE;
 }
 
-static void setShakingSpotOff(EncountState *encounterState) {
+static void setShakingSpotOff(EncounterState *encounterState) {
     encounterState->phenomenonSteps = 0;
 }
 
-static void EffectEncounter_GetSearchArea(EncountSystem *system, EffectEncountState *state, EffectEncounterArea *area) {
+static void EffectEncounter_GetSearchArea(EncounterSystem *system, EffectEncounterState *state,
+                                          EffectEncounterArea *area) {
     FieldActor *actor = FieldPlayer_GetActor(Field_GetPlayer(system->field));
     const s8 *offsets;
     s16 minX, maxX, minZ, maxZ;
@@ -450,7 +453,7 @@ static void EffectEncounter_GetSearchArea(EncountSystem *system, EffectEncountSt
 }
 
 // Finds the tiles around the player where a phenomenon of the kinds can appear
-static void positionShakingSpot(EncountSystem *system, EffectEncountState *state, u8 kindMask) {
+static void positionShakingSpot(EncounterSystem *system, EffectEncounterState *state, u8 kindMask) {
     VecFx32 pos;
     EffectEncounterArea area;
     MapTerrainBuf terrain;
@@ -491,10 +494,10 @@ static void positionShakingSpot(EncountSystem *system, EffectEncountState *state
 }
 
 // Puts a phenomenon on one of the tiles found, if nothing stands there
-static void EffectEncounter_PlaceRandomCandidate(EncountSystem *system, EffectEncountState *state) {
+static void EffectEncounter_PlaceRandomCandidate(EncounterSystem *system, EffectEncounterState *state) {
     u16 index = GFL_RandomLCAlt(state->candidates.count);
     EffectEncounterCandidate *candidate = &state->candidates.entries[index];
-    EncountState *encounterState = GameData_GetEncounterState(system->gameData);
+    EncounterState *encounterState = GameData_GetEncounterState(system->gameData);
     RareEncounterSpot *spot = &encounterState->rareSpot;
 
     candidate->y = (candidate->height >> 4) / FX32_ONE;
@@ -516,11 +519,11 @@ static void EffectEncounter_PlaceRandomCandidate(EncountSystem *system, EffectEn
     EffectEncounter_CreateSpotEffect(system, state, spot);
 }
 
-static BOOL IsPositionOccupiedByActorAny(EncountSystem *system, s16 x, s16 y, s16 z, BOOL skipPlayer) {
+static BOOL IsPositionOccupiedByActorAny(EncounterSystem *system, s16 x, s16 y, s16 z, BOOL skipPlayer) {
     GridPosition pos;
     FieldActor *actor;
     u32 index = 0;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     FieldActor *player;
 
     player = FieldPlayer_GetActor(Field_GetPlayer(system->field));
@@ -547,7 +550,7 @@ static BOOL IsPositionOccupiedByActorAny(EncountSystem *system, s16 x, s16 y, s1
     return FALSE;
 }
 
-static BOOL EncounterSystem_CancelPhenomenonIfActorHitCore(EncountSystem *system) {
+static BOOL EncounterSystem_CancelPhenomenonIfActorHitCore(EncounterSystem *system) {
     RareEncounterSpot *spot = &GameData_GetEncounterState(system->gameData)->rareSpot;
 
     if (!spot->active) {
@@ -560,14 +563,14 @@ static BOOL EncounterSystem_CancelPhenomenonIfActorHitCore(EncountSystem *system
     return FALSE;
 }
 
-static void EncounterSystem_CancelPhenomenonCore(EncountSystem *system, EffectEncountState *state) {
-    EncountState *encounterState = GameData_GetEncounterState(system->gameData);
+static void EncounterSystem_CancelPhenomenonCore(EncounterSystem *system, EffectEncounterState *state) {
+    EncounterState *encounterState = GameData_GetEncounterState(system->gameData);
 
     EffectEncounter_FreeSpotEffect(state);
     MI_CpuFill8(&encounterState->rareSpot, 0, sizeof(RareEncounterSpot));
 }
 
-static void EffectEncounter_CreateSpotEffect(EncountSystem *system, EffectEncountState *state,
+static void EffectEncounter_CreateSpotEffect(EncounterSystem *system, EffectEncounterState *state,
                                              RareEncounterSpot *spot) {
     if (state->effect == NULL) {
         state->effect = EncounterTask_Start(system, state->fieldEffects, spot->x, spot->z, spot->height, spot->kind);
@@ -577,7 +580,7 @@ static void EffectEncounter_CreateSpotEffect(EncountSystem *system, EffectEncoun
     }
 }
 
-static void EffectEncounter_FreeSpotEffect(EffectEncountState *state) {
+static void EffectEncounter_FreeSpotEffect(EffectEncounterState *state) {
     if (state->effect != NULL) {
         FieldEffects_DeleteObject(state->effect);
         state->effect = NULL;
@@ -611,7 +614,7 @@ static u16 GetRandomWingItemID(void) {
     return ITEM_PRETTY_WING;
 }
 
-static GameEvent *CallGivePhenomenonItem(EncountSystem *system, u16 itemId) {
+static GameEvent *CallGivePhenomenonItem(EncounterSystem *system, u16 itemId) {
     system->effectEncounterState->itemId = itemId;
     return EventScriptCall_Create(system->gsys, SCRID_PHENOMENON_ITEM, NULL, Field_GetHeapID(system->field));
 }

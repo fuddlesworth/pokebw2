@@ -170,7 +170,7 @@ static void AspertiaCity_FreeBG(GimmickWork *work) {
 // Loads the four models, hidden and with their animations stopped at their first frame
 static void AspertiaCity_LoadModels(GimmickWork *work) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int i;
     int j;
     int count;
@@ -203,7 +203,7 @@ static void AspertiaCity_StepAnimations(GimmickWork *work) {
 
 // Shows the season's model and plays its animations from their first frame
 static void AspertiaCity_ShowSeasonModel(FieldExpObjSystem *system, u8 season) {
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int count;
     int i;
 

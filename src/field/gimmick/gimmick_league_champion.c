@@ -194,7 +194,7 @@ static void GimmickChampion_StepAnimations(ChampionRoomWork *work) {
 // Places the model, with its animations set and paused
 static void GimmickChampion_InitModel(FieldExpObjSystem *expObj, u16 model, int animCount, BOOL hidden) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int i;
 
     matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, model);
@@ -215,7 +215,7 @@ static void GimmickChampion_InitModel(FieldExpObjSystem *expObj, u16 model, int 
 
 // Plays the animation from the frame
 static void GimmickChampion_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, fx32 frame, BOOL looped) {
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
     FieldExpObjAnim_SetPaused(animInfo, FALSE);
     FieldExpObjAnim_SetLooped(animInfo, looped);
@@ -225,7 +225,7 @@ static void GimmickChampion_PlayAnimation(FieldExpObjSystem *expObj, u16 model, 
 
 // Stops the animation at its first frame
 static void GimmickChampion_StopAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
     FieldExpObjAnim_SetPaused(animInfo, TRUE);
     FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);
@@ -254,7 +254,7 @@ static BOOL GimmickChampion_IsModel4Done(ChampionRoomWork *work) {
 
 // Shows model 4 at the end of its animations
 static void GimmickChampion_ShowModel4End(ChampionRoomWork *work) {
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     u32 i;
 
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_4, FALSE);

@@ -23,7 +23,7 @@ static inline u8 MakeHeader(u8 num, BattleRecordChunkType type, u8 chapter) {
 }
 
 // What a client records of the server's commands
-struct BtlRecorder {
+struct BattleRecorder {
     u16 size;
     u8 overflow;
     // Not used here
@@ -32,8 +32,8 @@ struct BtlRecorder {
     u32 capacity;
 };
 
-BtlRecorder *BattleRecorder_Create(HeapID heapId, u32 studioMode) {
-    BtlRecorder *recorder = GFL_HeapAllocate(heapId, sizeof(BtlRecorder), TRUE, "btl_rec.c", 0x67);
+BattleRecorder *BattleRecorder_Create(HeapID heapId, u32 studioMode) {
+    BattleRecorder *recorder = GFL_HeapAllocate(heapId, sizeof(BattleRecorder), TRUE, "btl_rec.c", 0x67);
     // A Pokéstar Studios movie records less
     if (studioMode == BTL_STUDIO_MODE_NONE) {
         recorder->capacity = sizeof(recorder->data);
@@ -43,11 +43,11 @@ BtlRecorder *BattleRecorder_Create(HeapID heapId, u32 studioMode) {
     return recorder;
 }
 
-void BattleRecorder_Delete(BtlRecorder *recorder) {
+void BattleRecorder_Delete(BattleRecorder *recorder) {
     GFL_HeapFree(recorder);
 }
 
-void BattleRecorder_AddData(BtlRecorder *recorder, const void *data, u32 size) {
+void BattleRecorder_AddData(BattleRecorder *recorder, const void *data, u32 size) {
     if (!recorder->overflow) {
         u32 end = recorder->size + (size - 1);
         if (end <= recorder->capacity) {
@@ -63,7 +63,7 @@ u8 BattleRecord_GetCommandCheckRequest(const void *data) {
     return *(const u8 *)data;
 }
 
-void *BattleRecorder_GetData(BtlRecorder *recorder, u32 *size) {
+void *BattleRecorder_GetData(BattleRecorder *recorder, u32 *size) {
     *size = recorder->size;
     return recorder->data;
 }

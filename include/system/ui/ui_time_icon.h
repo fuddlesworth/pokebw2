@@ -14,12 +14,12 @@ typedef struct WaitIcon WaitIcon;
 
 // Created with its bitmap only, and shown and stepped by a task of the manager once started
 WaitIcon *WaitIcon_Alloc(HeapID heapId);
-void WaitIcon_Start(WaitIcon *icon, TCBManager *tcbManager, BmpWin *window, u8 clearColor, u8 interval);
+void WaitIcon_Start(WaitIcon *icon, TCBManager *tcbManager, BmpWindow *window, u8 clearColor, u8 interval);
 void WaitIcon_Free(WaitIcon *icon);
 // Created shown, stepped by a task of the manager, or by its owner through WaitIcon_Main if the manager is NULL
-WaitIcon *WaitIcon_Create(TCBManager *tcbManager, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId);
+WaitIcon *WaitIcon_Create(TCBManager *tcbManager, BmpWindow *window, u8 clearColor, u8 interval, HeapID heapId);
 void WaitIcon_Main(WaitIcon *icon);
 // Created shown, as the data of a task of the manager
-WaitIcon *WaitIcon_CreateTCBEx(TCBExManager *tcbManager, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId);
+WaitIcon *WaitIcon_CreateTCBEx(TCBExManager *tcbManager, BmpWindow *window, u8 clearColor, u8 interval, HeapID heapId);
 
 #endif // POKEBW2_SYSTEM_UI_UI_TIME_ICON_H

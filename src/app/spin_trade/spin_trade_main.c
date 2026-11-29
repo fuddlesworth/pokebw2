@@ -388,14 +388,14 @@ typedef struct {
 typedef struct {
     int nameWindowCount;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    BmpWin *messageWindow;
-    BmpWin *nameWindows[SPIN_TRADE_MEMBER_MAX];
+    BmpWindow *messageWindow;
+    BmpWindow *nameWindows[SPIN_TRADE_MEMBER_MAX];
     PrintWindow messagePrint;
     PrintWindow namePrints[SPIN_TRADE_MEMBER_MAX];
     PrintQueue *queue;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 } SpinTradeMessageWork;
 
 typedef struct {
@@ -414,7 +414,7 @@ struct SpinTradeMainWork {
     // The net IDs whose Egg stopped on a bonus area
     u32 bonusBits;
     BOOL timeUp;
-    PokeParty *party;
+    PokemonParty *party;
     // The Egg that stopped in front of the player
     SpinTradeEgg *frontEgg;
     int position;
@@ -430,7 +430,7 @@ struct SpinTradeMainWork {
     SpinTradeResultData result;
     SpinTradePositionData positions[SPIN_TRADE_MEMBER_MAX];
     UnionAppMember *members[SPIN_TRADE_MEMBER_MAX];
-    StrBuf *names[SPIN_TRADE_MEMBER_MAX];
+    StringBuf *names[SPIN_TRADE_MEMBER_MAX];
     u8 sequenceWork[0x20];
     SpinTradeProcWork *g2p;
     SpinTradeCommWork *g2c;
@@ -579,8 +579,8 @@ static void SpinTradeMain_PrintItemMessage(SpinTradeMainWork *g2m, u32 messageId
 static void SpinTradeMain_ClearMessage(SpinTradeMainWork *g2m);
 static void SpinTradeMain_CreateNameWindows(SpinTradeMainWork *g2m, int count);
 static void SpinTradeMain_FreeNameWindows(SpinTradeMainWork *g2m);
-static void SpinTradeMain_PrintNameColor(SpinTradeMainWork *g2m, StrBuf *name, int index, u32 color);
-static void SpinTradeMain_PrintName(SpinTradeMainWork *g2m, StrBuf *name, int index, int netId);
+static void SpinTradeMain_PrintNameColor(SpinTradeMainWork *g2m, StringBuf *name, int index, u32 color);
+static void SpinTradeMain_PrintName(SpinTradeMainWork *g2m, StringBuf *name, int index, int netId);
 static void SpinTradeMain_ClearName(SpinTradeMainWork *g2m, int index);
 static void SpinTradeMain_FreeCamera(SpinTradeMainWork *g2m);
 static BOOL SpinTradeMain_IsButtonTouched(SpinTradeMainWork *g2m);
@@ -663,7 +663,7 @@ static BOOL SpinTradeMain_IsMember(SpinTradeMainWork *g2m, int netId);
 static void SpinTradeMain_TradeEgg(SpinTradeMainWork *g2m, int netId);
 static int SpinTradeMain_CountParties(SpinTradeMainWork *g2m);
 static BOOL SpinTradeMain_IsBonusAngle(SpinTradeMainWork *g2m, fx32 angle, int playerCount);
-static BOOL SpinTradeMain_PartyHasBadEgg(PokeParty *party);
+static BOOL SpinTradeMain_PartyHasBadEgg(PokemonParty *party);
 static BOOL SpinTradeMain_AnyPartyHasBadEgg(SpinTradeMainWork *g2m);
 static int SpinTradeMain_CountEggChecks(SpinTradeMainWork *g2m);
 static BOOL SpinTradeMain_IsBadEggFound(SpinTradeMainWork *g2m);
@@ -2153,7 +2153,7 @@ static void SpinTradeMain_FreeMessage(SpinTradeMainWork *g2m) {
 
 static void SpinTradeMain_PrintMessage(SpinTradeMainWork *g2m, u32 messageId) {
     SpinTradeMessageWork *msg = &g2m->msg;
-    BmpWin *window = msg->messageWindow;
+    BmpWindow *window = msg->messageWindow;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     BmpWindow_DrawFrame(window, 2, 1, 14);
@@ -2166,9 +2166,9 @@ static void SpinTradeMain_PrintMessage(SpinTradeMainWork *g2m, u32 messageId) {
 // Prints a message with the player's name and another member's
 static void SpinTradeMain_PrintEggMessage(SpinTradeMainWork *g2m, u32 messageId, UnionAppMember *member) {
     SpinTradeMessageWork *msg = &g2m->msg;
-    BmpWin *window = msg->messageWindow;
+    BmpWindow *window = msg->messageWindow;
     UnionApp *app = SpinTradeMain_GetUnionApp(g2m);
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     copyVarForText(msg->wordSet, 1, &UnionApp_GetMember(app, NetSystem_GetNetId())->info);
     copyVarForText(msg->wordSet, 2, &member->info);
@@ -2184,8 +2184,8 @@ static void SpinTradeMain_PrintEggMessage(SpinTradeMainWork *g2m, u32 messageId,
 
 static void SpinTradeMain_PrintItemMessage(SpinTradeMainWork *g2m, u32 messageId, u32 item) {
     SpinTradeMessageWork *msg = &g2m->msg;
-    BmpWin *window = msg->messageWindow;
-    StrBuf *stringBuffer;
+    BmpWindow *window = msg->messageWindow;
+    StringBuf *stringBuffer;
 
     loadItemNameToStringBuffer(msg->wordSet, 0, item);
     stringBuffer = GFL_StringBufCreate(0x100, HEAPID_SPIN_TRADE);
@@ -2199,7 +2199,7 @@ static void SpinTradeMain_PrintItemMessage(SpinTradeMainWork *g2m, u32 messageId
 }
 
 static void SpinTradeMain_ClearMessage(SpinTradeMainWork *g2m) {
-    BmpWin *window = g2m->msg.messageWindow;
+    BmpWindow *window = g2m->msg.messageWindow;
 
     BmpWindow_ClearFrame(window, 0);
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
@@ -2229,9 +2229,9 @@ static void SpinTradeMain_FreeNameWindows(SpinTradeMainWork *g2m) {
     }
 }
 
-static void SpinTradeMain_PrintNameColor(SpinTradeMainWork *g2m, StrBuf *name, int index, u32 color) {
+static void SpinTradeMain_PrintNameColor(SpinTradeMainWork *g2m, StringBuf *name, int index, u32 color) {
     SpinTradeMessageWork *msg = &g2m->msg;
-    BmpWin *window = msg->nameWindows[index];
+    BmpWindow *window = msg->nameWindows[index];
 
     BmpWindow_DrawFrame(window, 2, 1, 14);
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
@@ -2240,7 +2240,7 @@ static void SpinTradeMain_PrintNameColor(SpinTradeMainWork *g2m, StrBuf *name, i
 }
 
 // Prints a member's name in a name window, the player's own in another color
-static void SpinTradeMain_PrintName(SpinTradeMainWork *g2m, StrBuf *name, int index, int netId) {
+static void SpinTradeMain_PrintName(SpinTradeMainWork *g2m, StringBuf *name, int index, int netId) {
     u32 color = COLOR_NAME;
 
     if (netId == NetSystem_GetNetId()) {
@@ -2250,7 +2250,7 @@ static void SpinTradeMain_PrintName(SpinTradeMainWork *g2m, StrBuf *name, int in
 }
 
 static void SpinTradeMain_ClearName(SpinTradeMainWork *g2m, int index) {
-    BmpWin *window = g2m->msg.nameWindows[index];
+    BmpWindow *window = g2m->msg.nameWindows[index];
 
     BmpWindow_ClearFrame(window, 0);
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
@@ -3287,8 +3287,8 @@ static BOOL SpinTradeMain_IsMember(SpinTradeMainWork *g2m, int netId) {
 
 // Replaces the Egg the player put in with the one of the given member
 static void SpinTradeMain_TradeEgg(SpinTradeMainWork *g2m, int netId) {
-    PokeParty *party = g2m->party;
-    PokeParty *otherParty = SpinTradeComm_GetBlock(g2m->g2c, netId);
+    PokemonParty *party = g2m->party;
+    PokemonParty *otherParty = SpinTradeComm_GetBlock(g2m->g2c, netId);
     u32 otherIndex = g2m->partyIndices[netId];
     PartyPkm *pkm = PokemonParty_GetPkm(party, g2m->g2p->partyIndex);
     PartyPkm *otherPkm = PokemonParty_GetPkm(otherParty, otherIndex);
@@ -3351,7 +3351,7 @@ static BOOL SpinTradeMain_IsBonusAngle(SpinTradeMainWork *g2m, fx32 angle, int p
     return FALSE;
 }
 
-static BOOL SpinTradeMain_PartyHasBadEgg(PokeParty *party) {
+static BOOL SpinTradeMain_PartyHasBadEgg(PokemonParty *party) {
     int count = PokemonParty_GetPkmCount(party);
     int i;
 

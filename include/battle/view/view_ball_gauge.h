@@ -12,10 +12,10 @@ typedef struct {
     u32 side;       // 0x00  0: the player's, slides in from the right; 1: the opponent's, from the left
     u32 balls[6];   // 0x04  each ball's state, the column of its animations
     u32 studioMode; // 0x1c  BTL_STUDIO_MODE_*: a movie's playback shows nothing
-} BattleViewBGaugeParam;
+} BattleViewBallGaugeParam;
 
-BtlvBGauge *BattleViewBGauge_Create(const BattleViewBGaugeParam *param, HeapID heapId);
-void BattleViewBGauge_Delete(BtlvBGauge *work);
-BOOL BattleViewBGauge_IsBusy(BtlvBGauge *work);
+BattleViewBallGauge *BattleViewBallGauge_Create(const BattleViewBallGaugeParam *param, HeapID heapId);
+void BattleViewBallGauge_Delete(BattleViewBallGauge *work);
+BOOL BattleViewBallGauge_IsBusy(BattleViewBallGauge *work);
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_BALL_GAUGE_H

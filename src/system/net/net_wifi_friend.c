@@ -110,7 +110,7 @@ BOOL DWCFriend_UpdateFriendData(DWCFriendData *friendData) {
 
 static void setFriendInfo(WifiList *wifiList, PlayerInfo *info, u32 index, u32 heapId, BOOL setName) {
     if (setName) {
-        StrBuf *name = copyTrainerNameToNewStringBuffer(info->name, heapId);
+        StringBuf *name = copyTrainerNameToNewStringBuffer(info->name, heapId);
 
         WifiList_StoreFriendName(wifiList, index, name);
         GFL_StringBufFree(name);

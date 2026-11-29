@@ -32,7 +32,7 @@ typedef struct {
     InteractiveSoundDungeonData *data;
 } InteractiveSoundDungeonList;
 
-struct ISSDungeonSys {
+struct InteractiveSoundDungeonSystem {
     HeapID heapId;
     PlayerState *playerState;
     GameData *gameData;
@@ -52,10 +52,10 @@ static InteractiveSoundDungeonList *InteractiveSoundDungeonSystem_LoadArcData(He
 static void InteractiveSoundDungeonList_Free(InteractiveSoundDungeonList *list);
 static InteractiveSoundDungeonData *InteractiveSoundDungeonList_FindByZone(const InteractiveSoundDungeonList *list,
                                                                            u16 zoneId);
-static void InteractiveSoundDungeonSystem_Reset(ISSDungeonSys *sys);
-static void InteractiveSoundDungeonSystem_EnableCore(ISSDungeonSys *sys);
-static void InteractiveSoundDungeonSystem_DisableCore(ISSDungeonSys *sys);
-static void InteractiveSoundDungeonSystem_ChangeZone(ISSDungeonSys *sys, u16 zoneId);
+static void InteractiveSoundDungeonSystem_Reset(InteractiveSoundDungeonSystem *sys);
+static void InteractiveSoundDungeonSystem_EnableCore(InteractiveSoundDungeonSystem *sys);
+static void InteractiveSoundDungeonSystem_DisableCore(InteractiveSoundDungeonSystem *sys);
+static void InteractiveSoundDungeonSystem_ChangeZone(InteractiveSoundDungeonSystem *sys, u16 zoneId);
 
 static void InteractiveSoundDungeon_SetSeason(InteractiveSoundDungeonData *data, u8 season) {
     GFL_SoundBGMSetParams(SND_CHANNEL_MASK_ALL, data->tempo[season], -1, 0);
@@ -93,8 +93,10 @@ static InteractiveSoundDungeonData *InteractiveSoundDungeonList_FindByZone(const
     return NULL;
 }
 
-ISSDungeonSys *InteractiveSoundDungeonSystem_Create(GameData *gameData, PlayerState *playerState, HeapID heapId) {
-    ISSDungeonSys *sys = GFL_HeapAllocate(heapId, sizeof(ISSDungeonSys), FALSE, "iss_dungeon_sys.c", 266);
+InteractiveSoundDungeonSystem *InteractiveSoundDungeonSystem_Create(GameData *gameData, PlayerState *playerState,
+                                                                    HeapID heapId) {
+    InteractiveSoundDungeonSystem *sys =
+        GFL_HeapAllocate(heapId, sizeof(InteractiveSoundDungeonSystem), FALSE, "iss_dungeon_sys.c", 266);
 
     sys->heapId = heapId;
     sys->gameData = gameData;
@@ -108,36 +110,36 @@ ISSDungeonSys *InteractiveSoundDungeonSystem_Create(GameData *gameData, PlayerSt
     return sys;
 }
 
-void InteractiveSoundDungeonSystem_Free(ISSDungeonSys *sys) {
+void InteractiveSoundDungeonSystem_Free(InteractiveSoundDungeonSystem *sys) {
     InteractiveSoundDungeonSystem_Disable(sys);
     InteractiveSoundDungeonList_Free(sys->list);
     GFL_HeapFree(sys);
 }
 
-void InteractiveSoundDungeonSystem_Update(ISSDungeonSys *sys) {
+void InteractiveSoundDungeonSystem_Update(InteractiveSoundDungeonSystem *sys) {
     if (sys->enabled && sys->zoneId != sys->nextZoneId) {
         sys->zoneId = sys->nextZoneId;
         InteractiveSoundDungeonSystem_ChangeZone(sys, sys->zoneId);
     }
 }
 
-void InteractiveSoundDungeonSystem_RequestChangeZone(ISSDungeonSys *sys, u16 zoneId) {
+void InteractiveSoundDungeonSystem_RequestChangeZone(InteractiveSoundDungeonSystem *sys, u16 zoneId) {
     sys->nextZoneId = zoneId;
 }
 
-void InteractiveSoundDungeonSystem_Enable(ISSDungeonSys *sys) {
+void InteractiveSoundDungeonSystem_Enable(InteractiveSoundDungeonSystem *sys) {
     InteractiveSoundDungeonSystem_EnableCore(sys);
 }
 
-void InteractiveSoundDungeonSystem_Disable(ISSDungeonSys *sys) {
+void InteractiveSoundDungeonSystem_Disable(InteractiveSoundDungeonSystem *sys) {
     InteractiveSoundDungeonSystem_DisableCore(sys);
 }
 
-BOOL InteractiveSoundDungeonSystem_IsEnabled(ISSDungeonSys *sys) {
+BOOL InteractiveSoundDungeonSystem_IsEnabled(InteractiveSoundDungeonSystem *sys) {
     return sys->enabled;
 }
 
-BOOL InteractiveSoundDungeonSystem_IsZoneRegist(ISSDungeonSys *sys, u16 zoneId) {
+BOOL InteractiveSoundDungeonSystem_IsZoneRegist(InteractiveSoundDungeonSystem *sys, u16 zoneId) {
     if (sys->list == NULL) {
         return FALSE;
     }
@@ -147,7 +149,7 @@ BOOL InteractiveSoundDungeonSystem_IsZoneRegist(ISSDungeonSys *sys, u16 zoneId) 
     return FALSE;
 }
 
-static void InteractiveSoundDungeonSystem_Reset(ISSDungeonSys *sys) {
+static void InteractiveSoundDungeonSystem_Reset(InteractiveSoundDungeonSystem *sys) {
     int i;
 
     sys->defaultData.zoneId = 0xffff;
@@ -158,20 +160,20 @@ static void InteractiveSoundDungeonSystem_Reset(ISSDungeonSys *sys) {
     }
 }
 
-static void InteractiveSoundDungeonSystem_EnableCore(ISSDungeonSys *sys) {
+static void InteractiveSoundDungeonSystem_EnableCore(InteractiveSoundDungeonSystem *sys) {
     if (!sys->enabled) {
         sys->enabled = TRUE;
         InteractiveSoundDungeonSystem_ChangeZone(sys, sys->zoneId);
     }
 }
 
-static void InteractiveSoundDungeonSystem_DisableCore(ISSDungeonSys *sys) {
+static void InteractiveSoundDungeonSystem_DisableCore(InteractiveSoundDungeonSystem *sys) {
     if (sys->enabled) {
         sys->enabled = FALSE;
     }
 }
 
-static void InteractiveSoundDungeonSystem_ChangeZone(ISSDungeonSys *sys, u16 zoneId) {
+static void InteractiveSoundDungeonSystem_ChangeZone(InteractiveSoundDungeonSystem *sys, u16 zoneId) {
     sys->current = InteractiveSoundDungeonList_FindByZone(sys->list, zoneId);
     if (sys->current != NULL) {
         InteractiveSoundDungeon_SetSeason(sys->current, GameData_GetSeason(sys->gameData));

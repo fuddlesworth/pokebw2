@@ -38,7 +38,7 @@ int WorldTrade_Status_Init(WorldTradeWork *work, int seq) {
         status->dataType = PSTATUS_DATA_PARTY;
     } else {
         status->party =
-            (PokeParty *)WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber, 0);
+            (PokemonParty *)WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber, 0);
         status->dataType = PSTATUS_DATA_BOX;
     }
     QueueGameProc(work->procManager, OVERLAY_PSTATUS, &PSTATUS_PROC_FUNCTIONS, status);

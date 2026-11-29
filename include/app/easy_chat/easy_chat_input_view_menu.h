@@ -15,28 +15,29 @@ enum {
     EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_SUBMIT,
 };
 
-PMSIVMenu *EasyChatInputViewMenu_Create(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk);
-void EasyChatInputViewMenu_Delete(PMSIVMenu *work);
+EasyChatInputViewMenu *EasyChatInputViewMenu_Create(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                                    const EasyChatInputData *dwk);
+void EasyChatInputViewMenu_Delete(EasyChatInputViewMenu *work);
 // Runs every frame
-void EasyChatInputViewMenu_Main(PMSIVMenu *work);
+void EasyChatInputViewMenu_Main(EasyChatInputViewMenu *work);
 // The buttons of each part of the input
-void EasyChatInputViewMenu_SetupEditButtons(PMSIVMenu *work);
-void EasyChatInputViewMenu_SetupCategoryButtons(PMSIVMenu *work);
-void EasyChatInputViewMenu_SetupWordWindowButtons(PMSIVMenu *work);
-void EasyChatInputViewMenu_UpdateSentenceType(PMSIVMenu *work);
-void EasyChatInputViewMenu_UpdateEditButtons(PMSIVMenu *work);
-void EasyChatInputViewMenu_UpdateSearchButtons(PMSIVMenu *work);
-void EasyChatInputViewMenu_StartButton(PMSIVMenu *work, u32 button);
+void EasyChatInputViewMenu_SetupEditButtons(EasyChatInputViewMenu *work);
+void EasyChatInputViewMenu_SetupCategoryButtons(EasyChatInputViewMenu *work);
+void EasyChatInputViewMenu_SetupWordWindowButtons(EasyChatInputViewMenu *work);
+void EasyChatInputViewMenu_UpdateSentenceType(EasyChatInputViewMenu *work);
+void EasyChatInputViewMenu_UpdateEditButtons(EasyChatInputViewMenu *work);
+void EasyChatInputViewMenu_UpdateSearchButtons(EasyChatInputViewMenu *work);
+void EasyChatInputViewMenu_StartButton(EasyChatInputViewMenu *work, u32 button);
 // Selects the previous or next sentence arrow
-void EasyChatInputViewMenu_SetSentenceArrow(PMSIVMenu *work, u32 which);
-BOOL EasyChatInputViewMenu_WaitButton(PMSIVMenu *work, u32 button);
-void EasyChatInputViewMenu_EndButton(PMSIVMenu *work, u32 button);
-void EasyChatInputViewMenu_SetCursor(PMSIVMenu *work, u8 pos, BOOL active);
-void EasyChatInputViewMenu_FlashButton(PMSIVMenu *work, u8 pos, BOOL flash);
-BOOL EasyChatInputViewMenu_IsFlashFinished(PMSIVMenu *work, u8 pos);
+void EasyChatInputViewMenu_SetSentenceArrow(EasyChatInputViewMenu *work, u32 which);
+BOOL EasyChatInputViewMenu_WaitButton(EasyChatInputViewMenu *work, u32 button);
+void EasyChatInputViewMenu_EndButton(EasyChatInputViewMenu *work, u32 button);
+void EasyChatInputViewMenu_SetCursor(EasyChatInputViewMenu *work, u8 pos, BOOL active);
+void EasyChatInputViewMenu_FlashButton(EasyChatInputViewMenu *work, u8 pos, BOOL flash);
+BOOL EasyChatInputViewMenu_IsFlashFinished(EasyChatInputViewMenu *work, u8 pos);
 // Plays the return button's animation, if it is shown and still
-BOOL EasyChatInputViewMenu_StartReturn(PMSIVMenu *work);
-BOOL EasyChatInputViewMenu_WaitReturn(PMSIVMenu *work);
+BOOL EasyChatInputViewMenu_StartReturn(EasyChatInputViewMenu *work);
+BOOL EasyChatInputViewMenu_WaitReturn(EasyChatInputViewMenu *work);
 
 // Search button slots and matching touch rectangles; separate from the action IDs above.
 enum {

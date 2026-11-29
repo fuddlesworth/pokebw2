@@ -60,7 +60,7 @@ struct InfinityDungeonRoomChange {
     KeyDataSave *keyData;
     FieldG3DMapper *g3dMapper;
     FieldPropSystem *propSystem;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     InfinityDungeon *dungeon;
     u16 heapId;
     u8 mode;          // INFINITY_DUNGEON_CHANGE_*

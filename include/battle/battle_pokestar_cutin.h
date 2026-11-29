@@ -7,12 +7,12 @@
 #include "battle/battle_main.h"
 #include "struct_decls.h"
 
-PokewoodCutin *PokestarCutin_Create(HeapID heapId);
-void PokestarCutin_Delete(PokewoodCutin *cutin);
-void PokestarCutin_Main(PokewoodCutin *cutin);
-BOOL PokestarCutin_IsDone(PokewoodCutin *cutin);
-void PokestarCutin_Start(PokewoodCutin *cutin, const BattleScriptedRules *rules, s8 scene, u16 choice, u32 gender);
-void PokestarCutin_SetViewCore(PokewoodCutin *cutin, BtlvCore *viewCore);
+PokestarCutin *PokestarCutin_Create(HeapID heapId);
+void PokestarCutin_Delete(PokestarCutin *cutin);
+void PokestarCutin_Main(PokestarCutin *cutin);
+BOOL PokestarCutin_IsDone(PokestarCutin *cutin);
+void PokestarCutin_Start(PokestarCutin *cutin, const BattleScriptedRules *rules, s8 scene, u16 choice, u32 gender);
+void PokestarCutin_SetViewCore(PokestarCutin *cutin, BattleViewCore *viewCore);
 // unused is a debug flag the client passes, which the function ignores
 BOOL PokestarCutin_HasCutin(const BattleScriptedRules *rules, s8 scene, u8 result, u32 unused);
 

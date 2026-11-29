@@ -62,7 +62,7 @@ void ZoneChange_OnGameStart(GameData *gameData, u16 zoneId) {
 void ZoneChange_OnFieldLoad(GameData *gameData, u16 zoneId) {
 }
 
-void ZoneChange_ResetStrengthRocks(MMSys *system) {
+void ZoneChange_ResetStrengthRocks(MMSystem *system) {
     ResetStrengthRockSaveDataPosition(system, 0x1e5, 0);
     ResetStrengthRockSaveDataPosition(system, 0x1e5, 1);
     ResetStrengthRockSaveDataPosition(system, 0x1e5, 2);

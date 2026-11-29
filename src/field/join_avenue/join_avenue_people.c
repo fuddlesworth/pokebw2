@@ -18,10 +18,10 @@ typedef struct {
     JoinAvenuePersonData *data;
     u16 index;
     u32 zone;
-    MMSys *mmSystem;
-    ResortBinary *table;
-    ResortShopData *shops;
-    ResortBinary *positionOffsets;
+    MMSystem *mmSystem;
+    JoinAvenueBinary *table;
+    JoinAvenueShopData *shops;
+    JoinAvenueBinary *positionOffsets;
     u32 unk1c;
     BOOL fromSlots;
 } JoinAvenuePersonSetup;
@@ -38,19 +38,19 @@ struct JoinAvenueFieldPerson {
     u32 talking;
     BOOL visible;
     BOOL fromSlots;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     FieldActor *actor;
     JoinAvenuePersonData *data;
     const u16 *row;
     const JoinAvenuePersonType *funcs;
-    ResortShopData *shops;
-    ResortBinary *positionOffsets;
+    JoinAvenueShopData *shops;
+    JoinAvenueBinary *positionOffsets;
 };
 
 struct JoinAvenuePeople {
     JoinAvenuePeopleSetup setup;
     HeapID heapId;
-    ResortBinary *table;
+    JoinAvenueBinary *table;
     JoinAvenueFieldPerson *persons[];
 };
 

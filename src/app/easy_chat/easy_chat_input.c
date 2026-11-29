@@ -56,10 +56,10 @@ enum {
 #define WORDWIN_VISIBLE_WORDS 14
 #define WORDWIN_ROWS 6
 
-typedef BOOL (*EasyChatInputMainProc)(PMSInputWork *work, u32 *seq);
-typedef void (*EasyChatInputSubProc)(PMSInputWork *work, u32 *seq);
-typedef void (*EasyChatInputKTChangeFunction)(PMSInputWork *work, u32 *seq);
-typedef BOOL (*EasyChatInputCursorFunction)(PMSInputWork *work);
+typedef BOOL (*EasyChatInputMainProc)(EasyChatInputWork *work, u32 *seq);
+typedef void (*EasyChatInputSubProc)(EasyChatInputWork *work, u32 *seq);
+typedef void (*EasyChatInputKTChangeFunction)(EasyChatInputWork *work, u32 *seq);
+typedef BOOL (*EasyChatInputCursorFunction)(EasyChatInputWork *work);
 
 typedef struct {
     s16 type;
@@ -83,14 +83,14 @@ typedef struct {
     u8 max;
 } EasyChatInputMenu;
 
-struct PMSInputWork {
-    PMSIParam *param;
+struct EasyChatInputWork {
+    EasyChatInputParam *param;
     u32 inputMode;
-    PMSData sentence;
+    EasyChatData sentence;
     u16 words[EASY_CHAT_SENTENCE_WORD_MAX];
-    PMSInputView *vwk;
-    PMSInputData *dwk;
-    PMSISearch *search;
+    EasyChatInputView *vwk;
+    EasyChatInputData *dwk;
+    EasyChatInputSearch *search;
     int mainSequence;
     EasyChatInputMainProc mainProc;
     EasyChatInputMainProc nextProc;
@@ -103,7 +103,7 @@ struct PMSInputWork {
     u32 modeButton;
     // Never read or written
     u32 padding40;
-    ButtonMan *bmn;
+    ButtonManager *bmn;
     u16 buttonPosition;
     u16 editPosition;
     u16 categoryPosition;
@@ -122,71 +122,71 @@ struct PMSInputWork {
 };
 
 static void EasyChatInput_ButtonCallback(u32 button, u32 event, void *work);
-static PMSInputWork *EasyChatInput_ConstructWork(GameProc *proc, PMSIParam *param);
-static void EasyChatInput_SetupSentenceWork(EasyChatInputSentenceWork *swk, const PMSData *sentence);
-static void EasyChatInput_SentenceIncrement(EasyChatInputSentenceWork *swk, PMSData *sentence);
-static void EasyChatInput_SentenceDecrement(EasyChatInputSentenceWork *swk, PMSData *sentence);
-static void EasyChatInput_SentenceSetDirect(EasyChatInputSentenceWork *swk, PMSData *sentence, int type);
-static void EasyChatInput_DestructWork(PMSInputWork *work, GameProc *proc);
-static void EasyChatInput_ChangeMainProc(PMSInputWork *work, EasyChatInputMainProc proc);
-static BOOL EasyChatInput_KeyStatusChange(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_StartWordWindow(PMSInputWork *work);
-static BOOL EasyChatInput_MainProcEditArea(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_EditAreaKTChange(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_CategoryKTChange(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_WordWindowKTChange(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_WordKey(PMSInputWork *work, u32 *seq);
-static s32 EasyChatInput_WordTouchSingle(PMSInputWork *work);
-static s32 EasyChatInput_WordTouchDouble(PMSInputWork *work);
-static s32 EasyChatInput_SentenceTouchArea(PMSInputWork *work);
-static s32 EasyChatInput_SentenceTouchType(PMSInputWork *work);
-static BOOL EasyChatInput_WordTouch(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_MainProcWord(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_DoubleWordKey(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_MainProcDoubleWord(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_SentenceKey(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_SentenceTouch(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_MainProcSentence(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_MainProcCommandButton(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_MainProcCategory(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_CategoryKey(PMSInputWork *work, u32 *seq);
-static int EasyChatInput_CategoryTouchButtons(PMSInputWork *work);
-static s32 EasyChatInput_TouchReturnButton(PMSInputWork *work);
-static int EasyChatInput_CategoryTouchGroup(PMSInputWork *work);
-static s32 EasyChatInput_CategoryTouchSearchButtons(PMSInputWork *work);
-static int EasyChatInput_CategoryTouchInitial(PMSInputWork *work);
-static void EasyChatInput_CategoryTouch(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_CategoryInput(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_IsCategoryEnabled(PMSInputWork *work);
-static BOOL EasyChatInput_CategoryMoveCursor(PMSInputWork *work);
-static BOOL EasyChatInput_CategoryKeyGroup(PMSInputWork *work);
-static BOOL EasyChatInput_CategoryKeyInitial(PMSInputWork *work);
-static void EasyChatInput_SetupWordWindow(EasyChatInputWordWindow *ww, PMSInputWork *work);
+static EasyChatInputWork *EasyChatInput_ConstructWork(GameProc *proc, EasyChatInputParam *param);
+static void EasyChatInput_SetupSentenceWork(EasyChatInputSentenceWork *swk, const EasyChatData *sentence);
+static void EasyChatInput_SentenceIncrement(EasyChatInputSentenceWork *swk, EasyChatData *sentence);
+static void EasyChatInput_SentenceDecrement(EasyChatInputSentenceWork *swk, EasyChatData *sentence);
+static void EasyChatInput_SentenceSetDirect(EasyChatInputSentenceWork *swk, EasyChatData *sentence, int type);
+static void EasyChatInput_DestructWork(EasyChatInputWork *work, GameProc *proc);
+static void EasyChatInput_ChangeMainProc(EasyChatInputWork *work, EasyChatInputMainProc proc);
+static BOOL EasyChatInput_KeyStatusChange(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_StartWordWindow(EasyChatInputWork *work);
+static BOOL EasyChatInput_MainProcEditArea(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_EditAreaKTChange(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_CategoryKTChange(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_WordWindowKTChange(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_WordKey(EasyChatInputWork *work, u32 *seq);
+static s32 EasyChatInput_WordTouchSingle(EasyChatInputWork *work);
+static s32 EasyChatInput_WordTouchDouble(EasyChatInputWork *work);
+static s32 EasyChatInput_SentenceTouchArea(EasyChatInputWork *work);
+static s32 EasyChatInput_SentenceTouchType(EasyChatInputWork *work);
+static BOOL EasyChatInput_WordTouch(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_MainProcWord(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_DoubleWordKey(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_MainProcDoubleWord(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_SentenceKey(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_SentenceTouch(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_MainProcSentence(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_MainProcCommandButton(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_MainProcCategory(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_CategoryKey(EasyChatInputWork *work, u32 *seq);
+static int EasyChatInput_CategoryTouchButtons(EasyChatInputWork *work);
+static s32 EasyChatInput_TouchReturnButton(EasyChatInputWork *work);
+static int EasyChatInput_CategoryTouchGroup(EasyChatInputWork *work);
+static s32 EasyChatInput_CategoryTouchSearchButtons(EasyChatInputWork *work);
+static int EasyChatInput_CategoryTouchInitial(EasyChatInputWork *work);
+static void EasyChatInput_CategoryTouch(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_CategoryInput(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_IsCategoryEnabled(EasyChatInputWork *work);
+static BOOL EasyChatInput_CategoryMoveCursor(EasyChatInputWork *work);
+static BOOL EasyChatInput_CategoryKeyGroup(EasyChatInputWork *work);
+static BOOL EasyChatInput_CategoryKeyInitial(EasyChatInputWork *work);
+static void EasyChatInput_SetupWordWindow(EasyChatInputWordWindow *ww, EasyChatInputWork *work);
 static u32 EasyChatInput_WordWindowGetCursorPosition(const EasyChatInputWordWindow *ww);
 static int EasyChatInput_WordWindowGetPosition(const EasyChatInputWordWindow *ww);
 static int EasyChatInput_WordWindowGetScrollVector(const EasyChatInputWordWindow *ww);
 static u16 EasyChatInput_WordWindowGetTop(const EasyChatInputWordWindow *ww);
 static u16 EasyChatInput_WordWindowGetScrollMax(const EasyChatInputWordWindow *ww);
-static BOOL EasyChatInput_MainProcWordWindow(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_WordWindowKey(PMSInputWork *work, u32 *seq);
-static int EasyChatInput_WordWindowTouchWord(PMSInputWork *work);
-static BOOL EasyChatInput_WordWindowTouchScrollBar(PMSInputWork *work);
-static void EasyChatInput_WordWindowTouch(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_WordWindowInput(PMSInputWork *work, u32 *seq);
+static BOOL EasyChatInput_MainProcWordWindow(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_WordWindowKey(EasyChatInputWork *work, u32 *seq);
+static int EasyChatInput_WordWindowTouchWord(EasyChatInputWork *work);
+static BOOL EasyChatInput_WordWindowTouchScrollBar(EasyChatInputWork *work);
+static void EasyChatInput_WordWindowTouch(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_WordWindowInput(EasyChatInputWork *work, u32 *seq);
 static int EasyChatInput_WordWindowCheckKey(EasyChatInputWordWindow *ww, u16 key);
 static int EasyChatInput_WordWindowPageUp(EasyChatInputWordWindow *ww);
 static int EasyChatInput_WordWindowPageDown(EasyChatInputWordWindow *ww);
-static int EasyChatInput_WordWindowScrollBarUp(PMSInputView *vwk, EasyChatInputWordWindow *ww);
-static int EasyChatInput_WordWindowScrollBarDown(PMSInputView *vwk, EasyChatInputWordWindow *ww);
-static int EasyChatInput_WordWindowScrollBarMove(PMSInputView *vwk, EasyChatInputWordWindow *ww);
-static BOOL EasyChatInput_SetSelectWord(PMSInputWork *work);
-static BOOL EasyChatInput_MainProcQuit(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_SetSubProc(PMSInputWork *work, EasyChatInputSubProc proc);
-static void EasyChatInput_QuitSubProc(PMSInputWork *work);
-static void EasyChatInput_SubProcFadeIn(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_SubProcCommandOK(PMSInputWork *work, u32 *seq);
-static void EasyChatInput_SubProcCommandCancel(PMSInputWork *work, u32 *seq);
-static BOOL EasyChatInput_CheckInputComplete(PMSInputWork *work);
+static int EasyChatInput_WordWindowScrollBarUp(EasyChatInputView *vwk, EasyChatInputWordWindow *ww);
+static int EasyChatInput_WordWindowScrollBarDown(EasyChatInputView *vwk, EasyChatInputWordWindow *ww);
+static int EasyChatInput_WordWindowScrollBarMove(EasyChatInputView *vwk, EasyChatInputWordWindow *ww);
+static BOOL EasyChatInput_SetSelectWord(EasyChatInputWork *work);
+static BOOL EasyChatInput_MainProcQuit(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_SetSubProc(EasyChatInputWork *work, EasyChatInputSubProc proc);
+static void EasyChatInput_QuitSubProc(EasyChatInputWork *work);
+static void EasyChatInput_SubProcFadeIn(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_SubProcCommandOK(EasyChatInputWork *work, u32 *seq);
+static void EasyChatInput_SubProcCommandCancel(EasyChatInputWork *work, u32 *seq);
+static BOOL EasyChatInput_CheckInputComplete(EasyChatInputWork *work);
 static void EasyChatInput_InitMenuState(EasyChatInputMenu *menu, u8 max, u8 pos);
 
 const GameProcFunctions EASY_CHAT_INPUT_PROC_FUNCTIONS = {
@@ -202,7 +202,7 @@ enum {
 };
 
 BOOL EasyChatInput_Init(GameProc *proc, u32 *state, void *param, void *data) {
-    PMSInputWork *work;
+    EasyChatInputWork *work;
 
     switch (*state) {
     case EASY_CHAT_INPUT_INIT_STEP_CREATE:
@@ -239,7 +239,7 @@ BOOL EasyChatInput_Init(GameProc *proc, u32 *state, void *param, void *data) {
 }
 
 BOOL EasyChatInput_Main(GameProc *proc, u32 *state, void *param, void *data) {
-    PMSInputWork *work = data;
+    EasyChatInputWork *work = data;
     BOOL ret;
 
     work->keyTrg = GCTX_HIDGetPressedKeys();
@@ -262,7 +262,7 @@ enum {
 };
 
 static void EasyChatInput_ButtonCallback(u32 button, u32 event, void *data) {
-    PMSInputWork *work = data;
+    EasyChatInputWork *work = data;
 
     switch (event) {
     case BMN_EVENT_TOUCH:
@@ -288,14 +288,14 @@ BOOL EasyChatInput_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     return TRUE;
 }
 
-static PMSInputWork *EasyChatInput_ConstructWork(GameProc *proc, PMSIParam *param) {
+static EasyChatInputWork *EasyChatInput_ConstructWork(GameProc *proc, EasyChatInputParam *param) {
     // The mode button, whose touch the button manager follows
     static const TouchRect sEasyChatInputModeButtonRects[] = {
         { 168, 192, 0, 48 },
         { TOUCH_RECT_END, 0, 0, 0 },
     };
 
-    PMSInputWork *work = GFL_ProcInitSubsystem(proc, sizeof(PMSInputWork), HEAPID_EASY_CHAT_INPUT_SYSTEM);
+    EasyChatInputWork *work = GFL_ProcInitSubsystem(proc, sizeof(EasyChatInputWork), HEAPID_EASY_CHAT_INPUT_SYSTEM);
 
     work->param = param;
     work->inputMode = EasyChatInputParam_GetMode(param);
@@ -322,13 +322,13 @@ static PMSInputWork *EasyChatInput_ConstructWork(GameProc *proc, PMSIParam *para
     return work;
 }
 
-static void EasyChatInput_SetupSentenceWork(EasyChatInputSentenceWork *swk, const PMSData *sentence) {
+static void EasyChatInput_SetupSentenceWork(EasyChatInputSentenceWork *swk, const EasyChatData *sentence) {
     swk->type = EasyChatData_GetType(sentence);
     swk->count = EasyChatData_GetSentenceCount(swk->type);
     swk->id = EasyChatData_GetID(sentence);
 }
 
-static void EasyChatInput_SentenceIncrement(EasyChatInputSentenceWork *swk, PMSData *sentence) {
+static void EasyChatInput_SentenceIncrement(EasyChatInputSentenceWork *swk, EasyChatData *sentence) {
     swk->id++;
     if (swk->id >= swk->count) {
         swk->id = 0;
@@ -341,7 +341,7 @@ static void EasyChatInput_SentenceIncrement(EasyChatInputSentenceWork *swk, PMSD
     EasyChatData_SetSentence(sentence, swk->type, swk->id);
 }
 
-static void EasyChatInput_SentenceDecrement(EasyChatInputSentenceWork *swk, PMSData *sentence) {
+static void EasyChatInput_SentenceDecrement(EasyChatInputSentenceWork *swk, EasyChatData *sentence) {
     swk->id--;
     if (swk->id < 0) {
         swk->type--;
@@ -354,14 +354,14 @@ static void EasyChatInput_SentenceDecrement(EasyChatInputSentenceWork *swk, PMSD
     EasyChatData_SetSentence(sentence, swk->type, swk->id);
 }
 
-static void EasyChatInput_SentenceSetDirect(EasyChatInputSentenceWork *swk, PMSData *sentence, int type) {
+static void EasyChatInput_SentenceSetDirect(EasyChatInputSentenceWork *swk, EasyChatData *sentence, int type) {
     swk->id = 0;
     swk->type = type;
     swk->count = EasyChatData_GetSentenceCount(swk->type);
     EasyChatData_SetSentence(sentence, swk->type, swk->id);
 }
 
-static void EasyChatInput_DestructWork(PMSInputWork *work, GameProc *proc) {
+static void EasyChatInput_DestructWork(EasyChatInputWork *work, GameProc *proc) {
     EasyChatInputParam_SetUsingTouch(work->param, work->keyMode);
     GFL_BMN_Delete(work->bmn);
     EasyChatInputView_Delete(work->vwk);
@@ -372,7 +372,7 @@ static void EasyChatInput_DestructWork(PMSInputWork *work, GameProc *proc) {
     GFL_ProcReleaseSubsystem(proc);
 }
 
-static void EasyChatInput_ChangeMainProc(PMSInputWork *work, EasyChatInputMainProc proc) {
+static void EasyChatInput_ChangeMainProc(EasyChatInputWork *work, EasyChatInputMainProc proc) {
     work->mainProc = proc;
     work->mainSequence = 0;
     if (proc == EasyChatInput_MainProcEditArea) {
@@ -389,7 +389,7 @@ static void EasyChatInput_ChangeMainProc(PMSInputWork *work, EasyChatInputMainPr
     }
 }
 
-static BOOL EasyChatInput_KeyStatusChange(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_KeyStatusChange(EasyChatInputWork *work, u32 *seq) {
     if (work->keyMode == KEY_MODE_TOUCH) {
         if (GFL_HIDIsTouchHeld()) {
             return FALSE;
@@ -416,14 +416,14 @@ static BOOL EasyChatInput_KeyStatusChange(PMSInputWork *work, u32 *seq) {
     return FALSE;
 }
 
-static void EasyChatInput_StartWordWindow(PMSInputWork *work) {
+static void EasyChatInput_StartWordWindow(EasyChatInputWork *work) {
     GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     EasyChatInput_SetupWordWindow(&work->wordWindow, work);
     work->nextProc = EasyChatInput_MainProcWordWindow;
     EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CATEGORY_TO_WORDWIN);
 }
 
-static BOOL EasyChatInput_MainProcEditArea(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_MainProcEditArea(EasyChatInputWork *work, u32 *seq) {
     static const EasyChatInputMainProc sEasyChatInputEditAreaProcs[] = {
         EasyChatInput_MainProcWord,
         EasyChatInput_MainProcDoubleWord,
@@ -433,15 +433,15 @@ static BOOL EasyChatInput_MainProcEditArea(PMSInputWork *work, u32 *seq) {
     return sEasyChatInputEditAreaProcs[work->inputMode](work, seq);
 }
 
-static void EasyChatInput_EditAreaKTChange(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_EditAreaKTChange(EasyChatInputWork *work, u32 *seq) {
     EasyChatInputView_ChangeKTEditArea(work->vwk, work, work->dwk);
 }
 
-static void EasyChatInput_CategoryKTChange(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_CategoryKTChange(EasyChatInputWork *work, u32 *seq) {
     EasyChatInputView_ChangeKTCategory(work->vwk, work, work->dwk);
 }
 
-static void EasyChatInput_WordWindowKTChange(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_WordWindowKTChange(EasyChatInputWork *work, u32 *seq) {
     EasyChatInputView_ChangeKTWordWindow(work->vwk, work, work->dwk);
 }
 
@@ -455,7 +455,7 @@ enum {
     EASY_CHAT_INPUT_WORD_STEP_WAIT_COMMAND_BUTTON = 6,
 };
 
-static BOOL EasyChatInput_WordKey(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_WordKey(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_WORD_STEP_EDIT:
         if (!EasyChatInputView_WaitCommandAll(work->vwk)) {
@@ -556,7 +556,7 @@ enum {
     EASY_CHAT_INPUT_WORD_HIT_SECOND_WORD = 3,
 };
 
-static s32 EasyChatInput_WordTouchSingle(PMSInputWork *work) {
+static s32 EasyChatInput_WordTouchSingle(EasyChatInputWork *work) {
     // The edit area's OK and quit buttons, and its words
     static const TouchRect sEasyChatInputWordSingleRects[] = {
         { 144, 168, 184, 255 },
@@ -568,7 +568,7 @@ static s32 EasyChatInput_WordTouchSingle(PMSInputWork *work) {
     return GFL_HIDGetTouchPressedRect(sEasyChatInputWordSingleRects);
 }
 
-static s32 EasyChatInput_WordTouchDouble(PMSInputWork *work) {
+static s32 EasyChatInput_WordTouchDouble(EasyChatInputWork *work) {
     static const TouchRect sEasyChatInputWordDoubleRects[] = {
         { 144, 168, 184, 255 }, { 168, 192, 184, 255 },      { 16, 32, 24, 120 },
         { 16, 32, 136, 232 },   { TOUCH_RECT_END, 0, 0, 0 },
@@ -588,7 +588,7 @@ enum {
     EASY_CHAT_INPUT_SENTENCE_HIT_SECOND_WORD = 7,
 };
 
-static s32 EasyChatInput_SentenceTouchArea(PMSInputWork *work) {
+static s32 EasyChatInput_SentenceTouchArea(EasyChatInputWork *work) {
     s32 hit;
     int count, i;
     u32 x, y;
@@ -628,7 +628,7 @@ static s32 EasyChatInput_SentenceTouchArea(PMSInputWork *work) {
     return -1;
 }
 
-static s32 EasyChatInput_SentenceTouchType(PMSInputWork *work) {
+static s32 EasyChatInput_SentenceTouchType(EasyChatInputWork *work) {
     u32 x, y;
     s32 type;
 
@@ -644,7 +644,7 @@ static s32 EasyChatInput_SentenceTouchType(PMSInputWork *work) {
     return type;
 }
 
-static BOOL EasyChatInput_WordTouch(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_WordTouch(EasyChatInputWork *work, u32 *seq) {
     s32 hit;
 
     switch (*seq) {
@@ -698,7 +698,7 @@ static BOOL EasyChatInput_WordTouch(PMSInputWork *work, u32 *seq) {
     return FALSE;
 }
 
-static BOOL EasyChatInput_MainProcWord(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_MainProcWord(EasyChatInputWork *work, u32 *seq) {
     if (*seq <= EASY_CHAT_INPUT_WORD_STEP_BUTTON && EasyChatInput_KeyStatusChange(work, seq) &&
         work->keyMode == KEY_MODE_KEY) {
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
@@ -710,7 +710,7 @@ static BOOL EasyChatInput_MainProcWord(PMSInputWork *work, u32 *seq) {
     return EasyChatInput_WordTouch(work, seq);
 }
 
-static BOOL EasyChatInput_DoubleWordKey(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_DoubleWordKey(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_WORD_STEP_EDIT:
         if (!EasyChatInputView_WaitCommandAll(work->vwk)) {
@@ -816,7 +816,7 @@ static BOOL EasyChatInput_DoubleWordKey(PMSInputWork *work, u32 *seq) {
     return FALSE;
 }
 
-static BOOL EasyChatInput_MainProcDoubleWord(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_MainProcDoubleWord(EasyChatInputWork *work, u32 *seq) {
     if (*seq <= EASY_CHAT_INPUT_WORD_STEP_BUTTON && EasyChatInput_KeyStatusChange(work, seq) &&
         work->keyMode == KEY_MODE_KEY) {
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
@@ -840,7 +840,7 @@ enum {
     EASY_CHAT_INPUT_SENTENCE_STEP_WAIT_CATEGORY = 8,
 };
 
-static BOOL EasyChatInput_SentenceKey(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_SentenceKey(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_SENTENCE_STEP_INIT:
         work->sentenceEditPositionMax = EasyChatInputView_GetSentenceEditPositionMax(work->vwk);
@@ -980,7 +980,7 @@ static BOOL EasyChatInput_SentenceKey(PMSInputWork *work, u32 *seq) {
     return FALSE;
 }
 
-static BOOL EasyChatInput_SentenceTouch(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_SentenceTouch(EasyChatInputWork *work, u32 *seq) {
     s32 hit;
 
     switch (*seq) {
@@ -1075,7 +1075,7 @@ static BOOL EasyChatInput_SentenceTouch(PMSInputWork *work, u32 *seq) {
     return FALSE;
 }
 
-static BOOL EasyChatInput_MainProcSentence(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_MainProcSentence(EasyChatInputWork *work, u32 *seq) {
     if (*seq <= EASY_CHAT_INPUT_SENTENCE_STEP_BUTTON && EasyChatInput_KeyStatusChange(work, seq) &&
         work->keyMode == KEY_MODE_KEY) {
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
@@ -1096,7 +1096,7 @@ enum {
     EASY_CHAT_INPUT_COMMAND_STEP_WAIT_EDIT = 5,
 };
 
-static BOOL EasyChatInput_MainProcCommandButton(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_MainProcCommandButton(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_COMMAND_STEP_INPUT:
         if (!EasyChatInputView_WaitCommandAll(work->vwk)) {
@@ -1165,7 +1165,7 @@ enum {
     EASY_CHAT_INPUT_CATEGORY_STEP_WAIT_MODE_ENABLE = 4,
 };
 
-static BOOL EasyChatInput_MainProcCategory(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_MainProcCategory(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_CATEGORY_STEP_INPUT:
         if (EasyChatInputView_WaitCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_CATEGORY_CURSOR) &&
@@ -1205,7 +1205,7 @@ static BOOL EasyChatInput_MainProcCategory(PMSInputWork *work, u32 *seq) {
     return FALSE;
 }
 
-static void EasyChatInput_CategoryKey(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_CategoryKey(EasyChatInputWork *work, u32 *seq) {
     if ((work->keyTrg & PAD_BUTTON_START) && work->categoryMode == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
         work->categoryPosition = CATEGORY_POSITION_SEARCH;
         if (EasyChatInputSearch_Search(work->search)) {
@@ -1309,7 +1309,7 @@ enum {
     EASY_CHAT_INPUT_CATEGORY_HIT_MODE = 1,
 };
 
-static int EasyChatInput_CategoryTouchButtons(PMSInputWork *work) {
+static int EasyChatInput_CategoryTouchButtons(EasyChatInputWork *work) {
     // The categories' back and mode buttons
     static const TouchRect sEasyChatInputCategoryButtonRects[] = {
         { 168, 192, 232, 0 },
@@ -1334,7 +1334,7 @@ static int EasyChatInput_CategoryTouchButtons(PMSInputWork *work) {
     return EASY_CHAT_INPUT_CATEGORY_BUTTON_NONE;
 }
 
-static s32 EasyChatInput_TouchReturnButton(PMSInputWork *work) {
+static s32 EasyChatInput_TouchReturnButton(EasyChatInputWork *work) {
     static const TouchRect sEasyChatInputReturnButtonRects[] = {
         { 168, 191, 232, 255 },
         { TOUCH_RECT_END, 0, 0, 0 },
@@ -1343,7 +1343,7 @@ static s32 EasyChatInput_TouchReturnButton(PMSInputWork *work) {
     return GFL_HIDGetTouchPressedRect(sEasyChatInputReturnButtonRects);
 }
 
-static int EasyChatInput_CategoryTouchGroup(PMSInputWork *work) {
+static int EasyChatInput_CategoryTouchGroup(EasyChatInputWork *work) {
     u32 x, y;
     int row, col;
     TouchRect rects[2] = {
@@ -1369,7 +1369,7 @@ static int EasyChatInput_CategoryTouchGroup(PMSInputWork *work) {
     return -1;
 }
 
-static s32 EasyChatInput_CategoryTouchSearchButtons(PMSInputWork *work) {
+static s32 EasyChatInput_CategoryTouchSearchButtons(EasyChatInputWork *work) {
     TouchRect rects[4] = {
         { 168, 192, 40, 112 },
         { 168, 192, 112, 184 },
@@ -1380,7 +1380,7 @@ static s32 EasyChatInput_CategoryTouchSearchButtons(PMSInputWork *work) {
     return GFL_HIDGetTouchPressedRect(rects);
 }
 
-static int EasyChatInput_CategoryTouchInitial(PMSInputWork *work) {
+static int EasyChatInput_CategoryTouchInitial(EasyChatInputWork *work) {
     int count = EasyChatInputInitial_GetCount();
     int i;
 
@@ -1403,7 +1403,7 @@ static int EasyChatInput_CategoryTouchInitial(PMSInputWork *work) {
     return -1;
 }
 
-static void EasyChatInput_CategoryTouch(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_CategoryTouch(EasyChatInputWork *work, u32 *seq) {
     int pos;
 
     switch (EasyChatInput_CategoryTouchButtons(work)) {
@@ -1481,7 +1481,7 @@ static void EasyChatInput_CategoryTouch(PMSInputWork *work, u32 *seq) {
     }
 }
 
-static void EasyChatInput_CategoryInput(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_CategoryInput(EasyChatInputWork *work, u32 *seq) {
     if (EasyChatInput_KeyStatusChange(work, seq)) {
         if (work->categoryMode == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
             if (work->keyMode == KEY_MODE_KEY && !(GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
@@ -1502,14 +1502,14 @@ static void EasyChatInput_CategoryInput(PMSInputWork *work, u32 *seq) {
     }
 }
 
-static BOOL EasyChatInput_IsCategoryEnabled(PMSInputWork *work) {
+static BOOL EasyChatInput_IsCategoryEnabled(EasyChatInputWork *work) {
     if (EasyChatInputData_GetCategoryWordCount(work->dwk, work->categoryPosition)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL EasyChatInput_CategoryMoveCursor(PMSInputWork *work) {
+static BOOL EasyChatInput_CategoryMoveCursor(EasyChatInputWork *work) {
     static const EasyChatInputCursorFunction sEasyChatInputCategoryCursorFuncs[] = {
         EasyChatInput_CategoryKeyGroup,
         EasyChatInput_CategoryKeyInitial,
@@ -1518,7 +1518,7 @@ static BOOL EasyChatInput_CategoryMoveCursor(PMSInputWork *work) {
     return sEasyChatInputCategoryCursorFuncs[work->categoryMode](work);
 }
 
-static BOOL EasyChatInput_CategoryKeyGroup(PMSInputWork *work) {
+static BOOL EasyChatInput_CategoryKeyGroup(EasyChatInputWork *work) {
     // Where the cursor goes from each group, up, down, left and right
     static const u8 sEasyChatInputGroupCursorMoves[GROUP_COUNT][4] = {
         { 9, 3, 2, 1 }, { 10, 4, 0, 2 }, { 11, 5, 1, 0 }, { 0, 6, 5, 4 },   { 1, 7, 3, 5 },  { 2, 8, 4, 3 },
@@ -1563,7 +1563,7 @@ static BOOL EasyChatInput_CategoryKeyGroup(PMSInputWork *work) {
     return FALSE;
 }
 
-static BOOL EasyChatInput_CategoryKeyInitial(PMSInputWork *work) {
+static BOOL EasyChatInput_CategoryKeyInitial(EasyChatInputWork *work) {
     u16 pos = work->categoryPosition;
     int next;
 
@@ -1661,7 +1661,7 @@ static BOOL EasyChatInput_CategoryKeyInitial(PMSInputWork *work) {
     return FALSE;
 }
 
-static void EasyChatInput_SetupWordWindow(EasyChatInputWordWindow *ww, PMSInputWork *work) {
+static void EasyChatInput_SetupWordWindow(EasyChatInputWordWindow *ww, EasyChatInputWork *work) {
     ww->top = 0;
     ww->x = 0;
     ww->y = 0;
@@ -1704,7 +1704,7 @@ enum {
     EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC = 4,
 };
 
-static BOOL EasyChatInput_MainProcWordWindow(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_MainProcWordWindow(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_WORDWIN_STEP_INPUT:
         EasyChatInput_WordWindowInput(work, seq);
@@ -1735,7 +1735,7 @@ static BOOL EasyChatInput_MainProcWordWindow(PMSInputWork *work, u32 *seq) {
     return FALSE;
 }
 
-static void EasyChatInput_WordWindowKey(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_WordWindowKey(EasyChatInputWork *work, u32 *seq) {
     switch (EasyChatInput_WordWindowCheckKey(&work->wordWindow, work->keyRepeat)) {
     case WORDWIN_RESULT_CURSOR:
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
@@ -1778,7 +1778,7 @@ static void EasyChatInput_WordWindowKey(PMSInputWork *work, u32 *seq) {
     }
 }
 
-static int EasyChatInput_WordWindowTouchWord(PMSInputWork *work) {
+static int EasyChatInput_WordWindowTouchWord(EasyChatInputWork *work) {
     u32 x, y;
     int row, col;
     u16 pos;
@@ -1840,7 +1840,7 @@ static int EasyChatInput_WordWindowTouchWord(PMSInputWork *work) {
     return WORDWIN_RESULT_NONE;
 }
 
-static BOOL EasyChatInput_WordWindowTouchScrollBar(PMSInputWork *work) {
+static BOOL EasyChatInput_WordWindowTouchScrollBar(EasyChatInputWork *work) {
     u32 x, y;
 
     if (GFL_HIDGetTouchHeldPoint(&x, &y) == TRUE && work->scrollBarHeld == TRUE) {
@@ -1851,7 +1851,7 @@ static BOOL EasyChatInput_WordWindowTouchScrollBar(PMSInputWork *work) {
     return FALSE;
 }
 
-static void EasyChatInput_WordWindowTouch(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_WordWindowTouch(EasyChatInputWork *work, u32 *seq) {
     if (EasyChatInput_TouchReturnButton(work) == 0) {
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_CATEGORY);
@@ -1900,7 +1900,7 @@ static void EasyChatInput_WordWindowTouch(PMSInputWork *work, u32 *seq) {
     }
 }
 
-static void EasyChatInput_WordWindowInput(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_WordWindowInput(EasyChatInputWork *work, u32 *seq) {
     if (EasyChatInput_KeyStatusChange(work, seq) && work->keyMode == KEY_MODE_KEY &&
         !(GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
@@ -2030,7 +2030,7 @@ static int EasyChatInput_WordWindowPageDown(EasyChatInputWordWindow *ww) {
     return WORDWIN_RESULT_IGNORE;
 }
 
-static int EasyChatInput_WordWindowScrollBarUp(PMSInputView *vwk, EasyChatInputWordWindow *ww) {
+static int EasyChatInput_WordWindowScrollBarUp(EasyChatInputView *vwk, EasyChatInputWordWindow *ww) {
     if (ww->top != 0) {
         ww->top = EasyChatInputView_GetWordWindowScrollBarPosition(vwk, ww->scrollMax);
         ww->scrollVector = 0;
@@ -2043,7 +2043,7 @@ static int EasyChatInput_WordWindowScrollBarUp(PMSInputView *vwk, EasyChatInputW
     return WORDWIN_RESULT_IGNORE;
 }
 
-static int EasyChatInput_WordWindowScrollBarDown(PMSInputView *vwk, EasyChatInputWordWindow *ww) {
+static int EasyChatInput_WordWindowScrollBarDown(EasyChatInputView *vwk, EasyChatInputWordWindow *ww) {
     if (ww->top < ww->scrollMax) {
         ww->top = EasyChatInputView_GetWordWindowScrollBarPosition(vwk, ww->scrollMax);
         ww->scrollVector = 0;
@@ -2056,7 +2056,7 @@ static int EasyChatInput_WordWindowScrollBarDown(PMSInputView *vwk, EasyChatInpu
     return WORDWIN_RESULT_IGNORE;
 }
 
-static int EasyChatInput_WordWindowScrollBarMove(PMSInputView *vwk, EasyChatInputWordWindow *ww) {
+static int EasyChatInput_WordWindowScrollBarMove(EasyChatInputView *vwk, EasyChatInputWordWindow *ww) {
     u16 top = ww->top;
 
     ww->top = EasyChatInputView_GetWordWindowScrollBarPosition(vwk, ww->scrollMax);
@@ -2071,7 +2071,7 @@ static int EasyChatInput_WordWindowScrollBarMove(PMSInputView *vwk, EasyChatInpu
     return WORDWIN_RESULT_SCROLL_CURSOR;
 }
 
-static BOOL EasyChatInput_SetSelectWord(PMSInputWork *work) {
+static BOOL EasyChatInput_SetSelectWord(EasyChatInputWork *work) {
     u32 pos = work->wordWindow.selected;
     u16 word;
 
@@ -2102,7 +2102,7 @@ enum {
     EASY_CHAT_INPUT_QUIT_STEP_WAIT = 1,
 };
 
-static BOOL EasyChatInput_MainProcQuit(PMSInputWork *work, u32 *seq) {
+static BOOL EasyChatInput_MainProcQuit(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_QUIT_STEP_START:
         EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_QUIT);
@@ -2117,12 +2117,12 @@ static BOOL EasyChatInput_MainProcQuit(PMSInputWork *work, u32 *seq) {
     return FALSE;
 }
 
-static void EasyChatInput_SetSubProc(PMSInputWork *work, EasyChatInputSubProc proc) {
+static void EasyChatInput_SetSubProc(EasyChatInputWork *work, EasyChatInputSubProc proc) {
     work->subProc = proc;
     work->subSequence = 0;
 }
 
-static void EasyChatInput_QuitSubProc(PMSInputWork *work) {
+static void EasyChatInput_QuitSubProc(EasyChatInputWork *work) {
     work->subProc = NULL;
 }
 
@@ -2131,7 +2131,7 @@ enum {
     EASY_CHAT_INPUT_FADEIN_STEP_WAIT = 1,
 };
 
-static void EasyChatInput_SubProcFadeIn(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_SubProcFadeIn(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_FADEIN_STEP_START:
         EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_FADEIN);
@@ -2152,7 +2152,7 @@ enum {
     EASY_CHAT_INPUT_OK_STEP_WAIT_COMMANDS = 3,
 };
 
-static void EasyChatInput_SubProcCommandOK(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_SubProcCommandOK(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_OK_STEP_START:
         if (!EasyChatInputView_WaitCommandAll(work->vwk)) {
@@ -2202,7 +2202,7 @@ enum {
     EASY_CHAT_INPUT_CANCEL_STEP_WAIT_COMMANDS = 2,
 };
 
-static void EasyChatInput_SubProcCommandCancel(PMSInputWork *work, u32 *seq) {
+static void EasyChatInput_SubProcCommandCancel(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
     case EASY_CHAT_INPUT_CANCEL_STEP_START:
         EasyChatInput_InitMenuState(&work->menu, 1, 1);
@@ -2230,7 +2230,7 @@ static void EasyChatInput_SubProcCommandCancel(PMSInputWork *work, u32 *seq) {
     }
 }
 
-static BOOL EasyChatInput_CheckInputComplete(PMSInputWork *work) {
+static BOOL EasyChatInput_CheckInputComplete(EasyChatInputWork *work) {
     switch (work->inputMode) {
     case EASY_CHAT_INPUT_MODE_WORD:
         if (work->words[0] != EASY_CHAT_WORD_NULL) {
@@ -2253,57 +2253,57 @@ static void EasyChatInput_InitMenuState(EasyChatInputMenu *menu, u8 max, u8 pos)
     menu->max = max;
 }
 
-int *EasyChatInput_GetKeyModePtr(const PMSInputWork *work) {
+int *EasyChatInput_GetKeyModePtr(const EasyChatInputWork *work) {
     return (int *)&work->keyMode;
 }
 
-u32 EasyChatInput_GetInputMode(const PMSInputWork *work) {
+u32 EasyChatInput_GetInputMode(const EasyChatInputWork *work) {
     return work->inputMode;
 }
 
-u32 EasyChatInput_GetCategoryMode(const PMSInputWork *work) {
+u32 EasyChatInput_GetCategoryMode(const EasyChatInputWork *work) {
     return work->categoryMode;
 }
 
-u16 EasyChatInput_GetSentenceType(const PMSInputWork *work) {
+u16 EasyChatInput_GetSentenceType(const EasyChatInputWork *work) {
     return EasyChatData_GetType(&work->sentence);
 }
 
-u16 EasyChatInput_GetEditWord(const PMSInputWork *work, u32 index) {
+u16 EasyChatInput_GetEditWord(const EasyChatInputWork *work, u32 index) {
     if (work->inputMode == EASY_CHAT_INPUT_MODE_SENTENCE) {
         return EasyChatData_GetWord(&work->sentence, index);
     }
     return work->words[index];
 }
 
-StrBuf *EasyChatInput_GetEditSourceString(const PMSInputWork *work, HeapID heapId) {
+StringBuf *EasyChatInput_GetEditSourceString(const EasyChatInputWork *work, HeapID heapId) {
     return EasyChatData_GetSentenceString(&work->sentence, heapId);
 }
 
-u32 EasyChatInput_GetEditAreaCursorPosition(const PMSInputWork *work) {
+u32 EasyChatInput_GetEditAreaCursorPosition(const EasyChatInputWork *work) {
     return work->editPosition;
 }
 
-u32 EasyChatInput_GetButtonCursorPosition(const PMSInputWork *work) {
+u32 EasyChatInput_GetButtonCursorPosition(const EasyChatInputWork *work) {
     return work->buttonPosition;
 }
 
-u32 EasyChatInput_GetCategoryCursorPosition(const PMSInputWork *work) {
+u32 EasyChatInput_GetCategoryCursorPosition(const EasyChatInputWork *work) {
     return work->categoryPosition;
 }
 
-u32 EasyChatInput_GetCategoryPositionSaved(const PMSInputWork *work) {
+u32 EasyChatInput_GetCategoryPositionSaved(const EasyChatInputWork *work) {
     return work->categoryPositionSaved;
 }
 
-u32 EasyChatInput_GetCategoryWordMax(const PMSInputWork *work) {
+u32 EasyChatInput_GetCategoryWordMax(const EasyChatInputWork *work) {
     if (work->categoryMode == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
         return EasyChatInputData_GetCategoryWordCount(work->dwk, work->categoryPosition) + 2;
     }
     return EasyChatInputSearch_GetResultCount(work->search) + 2;
 }
 
-void EasyChatInput_GetCategoryWord(const PMSInputWork *work, u32 index, StrBuf *buf) {
+void EasyChatInput_GetCategoryWord(const EasyChatInputWork *work, u32 index, StringBuf *buf) {
     if (work->categoryMode == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
         EasyChatInputData_GetCategoryWord(work->dwk, work->categoryPosition, index, buf);
     } else {
@@ -2311,63 +2311,63 @@ void EasyChatInput_GetCategoryWord(const PMSInputWork *work, u32 index, StrBuf *
     }
 }
 
-u32 EasyChatInput_GetWordWindowCursorPosition(const PMSInputWork *work) {
+u32 EasyChatInput_GetWordWindowCursorPosition(const EasyChatInputWork *work) {
     if (work->wordWindow.onBack) {
         return -1;
     }
     return EasyChatInput_WordWindowGetCursorPosition(&work->wordWindow);
 }
 
-int EasyChatInput_GetWordWindowScrollVector(const PMSInputWork *work) {
+int EasyChatInput_GetWordWindowScrollVector(const EasyChatInputWork *work) {
     return EasyChatInput_WordWindowGetScrollVector(&work->wordWindow);
 }
 
-BOOL EasyChatInput_GetWordWindowTopLine(const PMSInputWork *work) {
+BOOL EasyChatInput_GetWordWindowTopLine(const EasyChatInputWork *work) {
     return EasyChatInput_WordWindowGetTop(&work->wordWindow);
 }
 
-BOOL EasyChatInput_GetWordWinScrollMax(const PMSInputWork *work) {
+BOOL EasyChatInput_GetWordWinScrollMax(const EasyChatInputWork *work) {
     return EasyChatInput_WordWindowGetScrollMax(&work->wordWindow);
 }
 
-BOOL EasyChatInput_HasStartSentence(const PMSInputWork *work) {
+BOOL EasyChatInput_HasStartSentence(const EasyChatInputWork *work) {
     return EasyChatInputParam_HasStartSentence(work->param);
 }
 
-TCBManager *EasyChatInput_GetTCBManager(const PMSInputWork *work) {
+TCBManager *EasyChatInput_GetTCBManager(const EasyChatInputWork *work) {
     return work->tcbManager;
 }
 
-void EasyChatInput_GetSearchInputString(const PMSInputWork *work, StrBuf *buf) {
+void EasyChatInput_GetSearchInputString(const EasyChatInputWork *work, StringBuf *buf) {
     EasyChatInputSearch_GetInputString(work->search, buf);
 }
 
-void EasyChatInput_ResetSearch(const PMSInputWork *work) {
+void EasyChatInput_ResetSearch(const EasyChatInputWork *work) {
     EasyChatInputSearch_Reset(work->search);
 }
 
-void EasyChatInput_GetWordWindowScroll(const PMSInputWork *work, u16 *top, u16 *scrollMax) {
+void EasyChatInput_GetWordWindowScroll(const EasyChatInputWork *work, u16 *top, u16 *scrollMax) {
     *top = work->wordWindow.top;
     *scrollMax = work->wordWindow.scrollMax;
 }
 
-u32 EasyChatInput_GetSearchResultCount(const PMSInputWork *work) {
+u32 EasyChatInput_GetSearchResultCount(const EasyChatInputWork *work) {
     return EasyChatInputSearch_GetResultCount(work->search);
 }
 
-u32 EasyChatInput_GetSearchInputLen(const PMSInputWork *work) {
+u32 EasyChatInput_GetSearchInputLen(const EasyChatInputWork *work) {
     return EasyChatInputSearch_GetInputLen(work->search);
 }
 
-void EasyChatInput_GetSearchResultString(const PMSInputWork *work, u32 index, StrBuf *buf) {
+void EasyChatInput_GetSearchResultString(const EasyChatInputWork *work, u32 index, StringBuf *buf) {
     EasyChatInputSearch_GetResultString(work->search, index, buf);
 }
 
-BOOL EasyChatInput_IsEditComplete(const PMSInputWork *work) {
-    return EasyChatInput_CheckInputComplete((PMSInputWork *)work);
+BOOL EasyChatInput_IsEditComplete(const EasyChatInputWork *work) {
+    return EasyChatInput_CheckInputComplete((EasyChatInputWork *)work);
 }
 
-void EasyChatInput_ResetCategoryPosition(PMSInputWork *work) {
+void EasyChatInput_ResetCategoryPosition(EasyChatInputWork *work) {
     work->categoryPosition = 0;
     work->categoryPositionPrevious = CATEGORY_POSITION_NONE;
     work->categoryPositionSaved = CATEGORY_POSITION_ERASE;

@@ -13,7 +13,7 @@
 
 typedef struct {
     GameData *gameData;
-    PokeParty *party;
+    PokemonParty *party;
     // The species to evolve into
     u16 species;
     u8 partyIndex;

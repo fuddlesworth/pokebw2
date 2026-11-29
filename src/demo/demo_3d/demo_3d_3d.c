@@ -45,7 +45,7 @@ typedef struct {
     u32 state;
     Demo3DGraphic *graphic;
     PrintQueue *printQueue;
-    MsgData *messageData;
+    MessageData *messageData;
     Demo3DEngine *engine;
     Demo3DExp *exp;
     u32 lastVBlank;

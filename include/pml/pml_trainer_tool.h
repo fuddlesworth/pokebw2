@@ -87,7 +87,7 @@ u32 TrainerData_GetParam(int trainerId, TrainerDataParam param);
 BOOL TrainerMessage_CheckExists(int trainerId, u32 messageId, HeapID heapId);
 // Loads the trainer's message of the type, or clears strbuf if it has none. Battle institution trainers only have types
 // 0 and 1, and any other type leaves strbuf as it was
-void TrainerMessage_Load(int trainerId, u32 messageId, StrBuf *stringBuffer, HeapID heapId);
+void TrainerMessage_Load(int trainerId, u32 messageId, StringBuf *stringBuffer, HeapID heapId);
 // 0 for a male class, 1 for a female one
 u8 TrainerClass_GetSex(u32 trainerClass);
 // The class's sprite in ARCID_TRSPRITE_FRONT, or with TRAINER_SPRITE_BACK in flags in ARCID_TRSPRITE_BACK
@@ -103,7 +103,7 @@ u32 GetTrainerClassBGMGroupId(u32 trainerClass);
 u32 GetTrainerClassBattlePedestal(u32 trainerClass);
 // The class's own battle background, or bg if it has none
 u32 CheckOverridenTrainerBattleBG(u32 trainerClass, u32 bg);
-void TrainerUtil_LoadTrainer(GameData *gameData, int trainerId, BtlSetupTrainer *trainer, HeapID heapId);
-void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId);
+void TrainerUtil_LoadTrainer(GameData *gameData, int trainerId, BattleSetupTrainer *trainer, HeapID heapId);
+void TrainerUtil_LoadParty(int trainerId, PokemonParty *party, HeapID heapId);
 
 #endif // POKEBW2_PML_PML_TRAINER_TOOL_H

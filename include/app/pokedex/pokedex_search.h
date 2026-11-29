@@ -19,7 +19,7 @@ enum {
 // What the search is given, 0x18 bytes: the criteria it edits, and the species it found
 typedef struct {
     GameData *gameData;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     PokedexSearchCriteria *criteria;
     // A POKEDEX_SEARCH_RESULT_*
     int result;

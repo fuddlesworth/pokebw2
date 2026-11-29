@@ -320,7 +320,7 @@ static void PokemonCenter_CheckSpecialMedal(u16 medal, unsigned int check, u32 t
 static BOOL PokemonCenter_CheckTypes(MedalCheckContext *ctx, GameData *gameData, HeapID heapId) {
     MedalTypeSpecies species[MEDAL_TYPE_SPECIES_COUNT];
     u16 i;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     MedalTypeSpecies *entry;
 
     if (ctx->typesDone == FALSE) {
@@ -418,7 +418,7 @@ static void PokemonCenter_CheckBoxPkm(BoxPkm *pkm, MedalCheckContext *ctx) {
 }
 
 static BOOL PokemonCenter_CheckParty(MedalCheckContext *ctx, GameData *gameData, HeapID heapId) {
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     int count = PokemonParty_GetPkmCount(party);
     PartyPkm *pkm;
     BOOL wasEncrypted;

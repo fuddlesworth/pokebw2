@@ -12,7 +12,7 @@
 
 typedef struct {
     GameData *gameData;
-    BtlSetup *setup;
+    BattleSetup *setup;
 } EventBattleReturnParam;
 
 extern const GameProcFunctions EVENT_BATTLE_RETURN_PROC_FUNCTIONS;

@@ -60,14 +60,14 @@ static void PokemonTradeSave_PrintSpeciesName(PartyPkm *pkm, GFLBitmap *bitmap, 
 static void PokemonTradeSave_PrintLevel(PartyPkm *pkm, GFLBitmap *bitmap, int x, int y, PokemonTradeWork *work);
 static void PokemonTradeSave_PrintGender(PartyPkm *pkm, GFLBitmap *bitmap, int x, int y, PokemonTradeWork *work,
                                          BOOL light, BOOL speciesName);
-static void PokemonTradeSave_PrintStatLabels(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work);
-static void PokemonTradeSave_PrintHeldItem(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work);
-static void PokemonTradeSave_PrintHpValues(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work);
-static void PokemonTradeSave_PrintStatValues(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work);
-static void PokemonTradeSave_PrintAbilityLabel(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work);
-static void PokemonTradeSave_PrintMoveNames(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work);
-static void PokemonTradeSave_PrintNatureName(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work);
-static void PokemonTradeSave_PrintExperience(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work);
+static void PokemonTradeSave_PrintStatLabels(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work);
+static void PokemonTradeSave_PrintHeldItem(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work);
+static void PokemonTradeSave_PrintHpValues(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work);
+static void PokemonTradeSave_PrintStatValues(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work);
+static void PokemonTradeSave_PrintAbilityLabel(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work);
+static void PokemonTradeSave_PrintMoveNames(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work);
+static void PokemonTradeSave_PrintNatureName(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work);
+static void PokemonTradeSave_PrintExperience(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work);
 static void PokemonTradeSave_DeleteTypeIcons(PokemonTradeWork *work);
 static void PokemonTradeSave_PrepareSummaryWindow(PokemonTradeWork *work, PartyPkm *pkm, int side, BOOL reload);
 static void PokemonTradeSave_CreateTypeIcons(PokemonTradeWork *work, PartyPkm *pkm, int *icons);
@@ -132,7 +132,7 @@ static void PokemonTradeSave_CreateStatusIconActor(PokemonTradeSprite *sprite, P
 
 // Opens the message window with wk->strbuf, printed a character at a time or all at once
 void PokemonTradeSave_OpenMessageWindow(PokemonTradeWork *work, BOOL instant, u32 x, u32 y, u32 width, u32 height) {
-    BmpWin *window;
+    BmpWindow *window;
     PokemonTradeSave_CloseMessageWindow(work);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, work->heapId);
     window = BmpWindow_CreateDynamic(6, x, y, width, height, 14, 0);
@@ -413,7 +413,7 @@ static void PokemonTradeSave_PrintGender(PartyPkm *pkm, GFLBitmap *bitmap, int x
 }
 
 // The labels of the stats
-static void PokemonTradeSave_PrintStatLabels(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
+static void PokemonTradeSave_PrintStatLabels(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work) {
     int i;
     for (i = 0; i < 6; i++) {
         GFL_MessageDataLoadStringBuffer(work->messageData, i + 30, work->drawString);
@@ -422,7 +422,7 @@ static void PokemonTradeSave_PrintStatLabels(PartyPkm *pkm, BmpWin *window, int 
 }
 
 // The held item
-static void PokemonTradeSave_PrintHeldItem(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
+static void PokemonTradeSave_PrintHeldItem(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work) {
     u32 item;
     GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_23, work->drawTemplate);
     item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
@@ -434,7 +434,7 @@ static void PokemonTradeSave_PrintHeldItem(PartyPkm *pkm, BmpWin *window, int x,
 }
 
 // The HP and the maximum
-static void PokemonTradeSave_PrintHpValues(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
+static void PokemonTradeSave_PrintHpValues(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work) {
     u32 hp, maxHp;
     GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_19, work->drawTemplate);
     hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
@@ -446,7 +446,7 @@ static void PokemonTradeSave_PrintHpValues(PartyPkm *pkm, BmpWin *window, int x,
 }
 
 // The other stats
-static void PokemonTradeSave_PrintStatValues(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
+static void PokemonTradeSave_PrintStatValues(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work) {
     int i = 0;
     u32 params[] = { PKM_PARAM_ATTACK, PKM_PARAM_DEFENSE, PKM_PARAM_SP_ATTACK, PKM_PARAM_SP_DEFENSE, PKM_PARAM_SPEED };
     for (; i < 5; i++) {
@@ -458,13 +458,13 @@ static void PokemonTradeSave_PrintStatValues(PartyPkm *pkm, BmpWin *window, int 
 }
 
 // The label of the moves
-static void PokemonTradeSave_PrintAbilityLabel(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
+static void PokemonTradeSave_PrintAbilityLabel(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work) {
     GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_MovesLearned, work->drawString);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y, work->drawString, work->font);
 }
 
 // The moves
-static void PokemonTradeSave_PrintMoveNames(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
+static void PokemonTradeSave_PrintMoveNames(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work) {
     int i;
     for (i = 0; i < 4; i++) {
         u32 move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
@@ -478,15 +478,15 @@ static void PokemonTradeSave_PrintMoveNames(PartyPkm *pkm, BmpWin *window, int x
 }
 
 // The nature
-static void PokemonTradeSave_PrintNatureName(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
-    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NATURES, work->heapId);
+static void PokemonTradeSave_PrintNatureName(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work) {
+    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NATURES, work->heapId);
     GFL_MessageDataLoadStringBuffer(messageData, PokemonParty_GetNature(pkm), work->drawString);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y, work->drawString, work->font);
     GFL_MessageDataFree(messageData);
 }
 
 // The ability
-static void PokemonTradeSave_PrintExperience(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
+static void PokemonTradeSave_PrintExperience(PartyPkm *pkm, BmpWindow *window, int x, int y, PokemonTradeWork *work) {
     GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_22, work->drawTemplate);
     loadAbilityNameToStringBuffer(work->wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL));
     GFL_WordSetFormatStringBuffer(work->wordSet, work->drawString, work->drawTemplate);
@@ -869,7 +869,7 @@ void PokemonTradeSave_DeletePartnerOfferCard(PokemonTradeWork *work, int side) {
 }
 
 // A button of the message msg at the bottom of the lower screen, in place of the touch bar's
-AppTaskMenuWin *PokemonTradeSave_OpenTaskMenuWindow(PokemonTradeWork *work, u32 msg) {
+AppTaskMenuWindow *PokemonTradeSave_OpenTaskMenuWindow(PokemonTradeWork *work, u32 msg) {
     work->menuItems[0].str = GFL_StringBufCreate(100, work->heapId);
     GFL_MessageDataLoadStringBuffer(work->messageData, msg, work->menuItems[0].str);
     work->menuItems[0].color = PRINT_COLOR(14, 15, 3);

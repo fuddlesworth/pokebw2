@@ -18,10 +18,10 @@ enum {
 
 // A face that floats up in the target game. Its scene is its member's, whose actors are the face as it is, as its
 // member hit it and as another hit it; scene 4 holds the effects of the hits
-struct CtvtGameTarget {
+struct XtransceiverCommGameTarget {
     BOOL active;
     TCB *tcb;
-    CtvtGame *game;
+    XtransceiverCommGame *game;
     G3DManager *g3d;
     u16 scene;
     SRTMatrix srt;
@@ -42,10 +42,10 @@ struct CtvtGameTarget {
     u8 hitPending;
 };
 
-void XtransceiverCommGameTarget_Init(CtvtGameTarget *target);
-void XtransceiverCommGameTarget_Delete(CtvtGameTarget *target);
+void XtransceiverCommGameTarget_Init(XtransceiverCommGameTarget *target);
+void XtransceiverCommGameTarget_Delete(XtransceiverCommGameTarget *target);
 // Moves the target for each of the host's frames since the last update, and deletes it once it has left the screen
-void XtransceiverCommGameTarget_Update(CtvtGameTarget *target);
-void XtransceiverCommGameTarget_Draw(CtvtGameTarget *target);
+void XtransceiverCommGameTarget_Update(XtransceiverCommGameTarget *target);
+void XtransceiverCommGameTarget_Draw(XtransceiverCommGameTarget *target);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_GAME_TARGET_H

@@ -27,13 +27,13 @@ u16 BattleInst_GetTrainerClassObjCode(u32 trainerClass);
 BOOL BattleInst_MakeRomTrainerAndTeam(BSubwayTrainer *trainer, u16 trainerId, u32 count, const u16 *species,
                                       const u16 *items, BSubwayTeamConfig *config, HeapID heapId);
 // A Trial House battle against one trainer, of levels between minLevel and maxLevel
-BtlSetup *SetupInfinityDungeonBattle(GameSystem *gsys, PokeParty *party, int partyCount, int mode, int count,
-                                     BSubwayTrainer *trainer, u32 a6, u32 trainerIdBase, u16 maxLevel, u16 minLevel,
-                                     u32 a10, u8 version, u32 bgType, Field *field, MATHRandContext32 *rand);
+BattleSetup *SetupInfinityDungeonBattle(GameSystem *gsys, PokemonParty *party, int partyCount, int mode, int count,
+                                        BSubwayTrainer *trainer, u32 a6, u32 trainerIdBase, u16 maxLevel, u16 minLevel,
+                                        u32 a10, u8 version, u32 bgType, Field *field, MATHRandContext32 *rand);
 // A battle with the player's rental Pokémon
-BtlSetup *BattleSetup_SetTrainerRental(GameSystem *gsys, PokeParty *party, int mode);
-BtlSetup *SetupTrialHouseBattle(GameSystem *gsys, PokeParty *party, u32 mode, BSubwayTrainer *trainers,
-                                BSubwayTrainer *partner, int count);
+BattleSetup *BattleSetup_SetTrainerRental(GameSystem *gsys, PokemonParty *party, int mode);
+BattleSetup *SetupTrialHouseBattle(GameSystem *gsys, PokemonParty *party, u32 mode, BSubwayTrainer *trainers,
+                                   BSubwayTrainer *partner, int count);
 // A file of the arc, loaded
 void *BattleInst_LoadTrainerData(u32 arcId, u16 file, HeapID heapId);
 BOOL BattleInst_MakeRomTeam(const u16 *trainerData, u16 trainerId, BSubwayPokemon *pkms, u8 count, u32 arcId,

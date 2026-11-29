@@ -22,12 +22,12 @@ typedef struct {
 typedef struct {
     u16 heapId;
     Field *field;
-    MsgData *messages;
-    MoneyWin *window;
-    MsgBGCursor *cursor;
+    MessageData *messages;
+    MoneyWindow *window;
+    MessageBGCursor *cursor;
     WordSet *wordSet;
-    StrBuf *first;
-    StrBuf *second;
+    StringBuf *first;
+    StringBuf *second;
     s32 count;
     PdwPostmanItem *items;
 } PdwPostmanItemWindow;

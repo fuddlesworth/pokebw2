@@ -24,8 +24,8 @@ u32 TrainerGameInfo_GetSize(void) {
 }
 
 void TrainerGameInfo_Init(TrainerGameInfoSave *info) {
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     MI_CpuFill8(info, 0, sizeof(TrainerGameInfoSave));
     TrainerGameInfo_ClearKeyboardTypes(info);
@@ -124,7 +124,7 @@ const u16 *TrainerGameInfo_GetGreeting(TrainerGameInfoSave *info) {
     return info->greeting;
 }
 
-void TrainerGameInfo_SetGreeting(TrainerGameInfoSave *info, StrBuf *name) {
+void TrainerGameInfo_SetGreeting(TrainerGameInfoSave *info, StringBuf *name) {
     GFL_StringBufStoreString(name, info->greeting, TRAINER_GAME_INFO_MESSAGE_LENGTH);
 }
 
@@ -132,7 +132,7 @@ const u16 *TrainerGameInfo_GetThanks(TrainerGameInfoSave *info) {
     return info->thanks;
 }
 
-void TrainerGameInfo_SetThanks(TrainerGameInfoSave *info, StrBuf *name) {
+void TrainerGameInfo_SetThanks(TrainerGameInfoSave *info, StringBuf *name) {
     GFL_StringBufStoreString(name, info->thanks, TRAINER_GAME_INFO_MESSAGE_LENGTH);
 }
 

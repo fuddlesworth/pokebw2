@@ -10,13 +10,13 @@
 #include "nitro/fx.h"
 #include "struct_decls.h"
 
-BtlvBg *BattleViewBg_Create(TCBManager *tcbManager, HeapID heapId);
-void BattleViewBg_Delete(BtlvBg *work);
-void BattleViewBg_SetOffsetRequest(BtlvBg *work, s32 x, s32 y);
+BattleViewBg *BattleViewBg_Create(TCBManager *tcbManager, HeapID heapId);
+void BattleViewBg_Delete(BattleViewBg *work);
+void BattleViewBg_SetOffsetRequest(BattleViewBg *work, s32 x, s32 y);
 // Moves BG 3 to x, y in the effect's movement mode, BTLV_EFFTOOL_MOVE_*: BATTLE_VIEW_EFFTOOL_MOVE_STEP relative to the
 // current offset, BATTLE_VIEW_EFFTOOL_MOVE_SCROLL by x, y each frame with x mirrored for an odd pos
-void BattleViewBg_StartMove(BtlvBg *work, u32 pos, u32 mode, s32 x, s32 y, s32 frames, s32 wait, s32 count);
-BOOL BattleViewBg_IsMoving(BtlvBg *work);
+void BattleViewBg_StartMove(BattleViewBg *work, u32 pos, u32 mode, s32 x, s32 y, s32 frames, s32 wait, s32 count);
+BOOL BattleViewBg_IsMoving(BattleViewBg *work);
 
 // The waves of BattleViewBg_StartWave: the lines shift horizontally (192 lines) or vertically (256)
 enum {
@@ -32,7 +32,8 @@ enum {
     BATTLE_VIEW_BG_WAVE_FADE_IN_OUT,
 };
 
-void BattleViewBg_StartWave(BtlvBg *work, u32 mode, fx32 amplitude, s32 step, s32 frames, u32 fadeMode, s32 fadeFrames);
-BOOL BattleViewBg_IsWaving(BtlvBg *work);
+void BattleViewBg_StartWave(BattleViewBg *work, u32 mode, fx32 amplitude, s32 step, s32 frames, u32 fadeMode,
+                            s32 fadeFrames);
+BOOL BattleViewBg_IsWaving(BattleViewBg *work);
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_BG_H

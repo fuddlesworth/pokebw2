@@ -16,10 +16,10 @@ typedef struct {
     FieldActor *actor;
 } FieldCommActorEntry;
 
-struct FldCommActSys {
+struct FieldCommActorSystem {
     u16 count;
     u16 allowRun;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     FieldCommActorEntry *entries;
 };
 
@@ -32,14 +32,14 @@ typedef struct {
 } FieldCommActorLink;
 
 static void FieldCommActor_Reset(FieldCommActorEntry *entry);
-static FieldActor *FieldCommActor_Add(FldCommActSys *sys, u16 modelId, const u16 *dir, const VecFx32 *pos,
+static FieldActor *FieldCommActor_Add(FieldCommActorSystem *sys, u16 modelId, const u16 *dir, const VecFx32 *pos,
                                       const u32 *hidden, FieldCommActorEntry *entry);
 static void FieldCommActor_SetMoveWork(FieldActor *actor, const u16 *dir, const VecFx32 *pos, const u32 *hidden,
                                        FieldCommActorEntry *entry);
 static u16 FieldCommActor_ConvertDirection(u16 dir);
 
-FldCommActSys *FieldCommActorSystem_Create(u8 count, MMSys *actorSystem, HeapID heapId, BOOL allowRun) {
-    FldCommActSys *sys = GFL_HeapAllocate(heapId, sizeof(FldCommActSys), TRUE, "field_comm_actor.c", 93);
+FieldCommActorSystem *FieldCommActorSystem_Create(u8 count, MMSystem *actorSystem, HeapID heapId, BOOL allowRun) {
+    FieldCommActorSystem *sys = GFL_HeapAllocate(heapId, sizeof(FieldCommActorSystem), TRUE, "field_comm_actor.c", 93);
 
     sys->count = count;
     sys->allowRun = allowRun;
@@ -48,7 +48,7 @@ FldCommActSys *FieldCommActorSystem_Create(u8 count, MMSys *actorSystem, HeapID 
     return sys;
 }
 
-void FieldCommActorSystem_Free(FldCommActSys *sys) {
+void FieldCommActorSystem_Free(FieldCommActorSystem *sys) {
     u16 i;
     FieldCommActorEntry *entry = sys->entries;
 
@@ -61,8 +61,8 @@ void FieldCommActorSystem_Free(FldCommActSys *sys) {
     GFL_HeapFree(sys);
 }
 
-void FieldCommActorSystem_CreateActor(FldCommActSys *sys, u32 netId, u16 modelId, const u16 *dir, const VecFx32 *pos,
-                                      const u32 *hidden) {
+void FieldCommActorSystem_CreateActor(FieldCommActorSystem *sys, u32 netId, u16 modelId, const u16 *dir,
+                                      const VecFx32 *pos, const u32 *hidden) {
     u16 i;
     FieldCommActorEntry *entry = sys->entries;
 
@@ -77,7 +77,7 @@ void FieldCommActorSystem_CreateActor(FldCommActSys *sys, u32 netId, u16 modelId
     }
 }
 
-void FieldCommActorSystem_DeleteActor(FldCommActSys *sys, u32 netId) {
+void FieldCommActorSystem_DeleteActor(FieldCommActorSystem *sys, u32 netId) {
     u16 i;
     FieldCommActorEntry *entry = sys->entries;
 
@@ -89,7 +89,7 @@ void FieldCommActorSystem_DeleteActor(FldCommActSys *sys, u32 netId) {
     }
 }
 
-BOOL FieldCommActorSystem_FindActor(FldCommActSys *sys, s16 x, s16 y, s16 z, u32 *netId, u32 *index) {
+BOOL FieldCommActorSystem_FindActor(FieldCommActorSystem *sys, s16 x, s16 y, s16 z, u32 *netId, u32 *index) {
     u16 count = sys->count;
     FieldCommActorEntry *entry;
 
@@ -133,9 +133,9 @@ static const ZoneNPC FIELD_COMM_ACTOR_NPC = {
     0xfc, 0, MOVE_CODE_COMM_ACTOR, ACTOR_EVENT_TYPE_NONE, 0, 0x7d0, 0, 0, 0, 0, 4, 4, FALSE, { { 0, 0, 0 } },
 };
 
-static FieldActor *FieldCommActor_Add(FldCommActSys *sys, u16 modelId, const u16 *dir, const VecFx32 *pos,
+static FieldActor *FieldCommActor_Add(FieldCommActorSystem *sys, u16 modelId, const u16 *dir, const VecFx32 *pos,
                                       const u32 *hidden, FieldCommActorEntry *entry) {
-    MMSys *actorSystem = sys->actorSystem;
+    MMSystem *actorSystem = sys->actorSystem;
     ZoneNPC npc = FIELD_COMM_ACTOR_NPC;
     FieldActor *actor;
 

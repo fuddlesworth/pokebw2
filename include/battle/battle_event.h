@@ -287,10 +287,10 @@ enum {
 
 // Checks whether an item's handlers are skipped for the item being run: the checking item, the server flow, the
 // checked item's factor type, the event, and the checked item's sub ID and mon
-typedef BOOL (*BattleEventSkipCheckFn)(BattleEventItem *item, BtlServerFlow *flow, u32 factorType, u32 event, u16 subId,
-                                       u8 monId);
+typedef BOOL (*BattleEventSkipCheckFn)(BattleEventItem *item, BattleServerFlow *flow, u32 factorType, u32 event,
+                                       u16 subId, u8 monId);
 // Called with the item, the server flow, the item's mon and its work
-typedef void (*BattleEventHandlerFn)(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+typedef void (*BattleEventHandlerFn)(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 
 struct BattleEventHandlerEntry {
     u32 event;
@@ -348,7 +348,7 @@ void BattleEvent_DebugPrintFactorList(void);
 BattleEventItem *BattleEvent_AddItem(u32 factorType, u16 subId, u32 priority, u32 subPriority, u8 monId,
                                      const BattleEventHandlerEntry *handlers, u16 numberHandlers);
 void BattleEvent_RemoveIsolatedItems(void);
-BOOL BattleEvent_CheckSkip(BtlServerFlow *flow, BattleEventItem *item, u32 event);
+BOOL BattleEvent_CheckSkip(BattleServerFlow *flow, BattleEventItem *item, u32 event);
 BattleEventItem *BattleEvent_GetNextItem(BattleEventItem *item);
 void BattleEvent_PausePersistentMoveItems(u8 monId);
 void BattleEvent_ResumeMoveItems(u8 monId);
@@ -379,11 +379,11 @@ u32 BattleEventItem_GetWorkValue(BattleEventItem *item, u32 index);
 void BattleEventItem_SetTempItemFlag(BattleEventItem *item);
 void BattleEventItem_SetRecallEnable(BattleEventItem *item);
 void BattleEventItem_SetWorkValue(BattleEventItem *item, u8 index, u32 value);
-void BattleEvent_CallHandlersCore(BtlServerFlow *flow, u32 event, u32 factorType, BOOL checkSkip);
-void BattleEvent_CallFactorHandlers(BtlServerFlow *flow, u32 event, u32 factorType);
-void BattleEvent_CallHandlersSub(BtlServerFlow *flow, u32 event, u32 factorType, BOOL checkSkip);
-void BattleEvent_ForceCallHandlers(BtlServerFlow *flow, u32 event);
-void BattleEvent_CallHandlers(BtlServerFlow *flow, u32 event);
+void BattleEvent_CallHandlersCore(BattleServerFlow *flow, u32 event, u32 factorType, BOOL checkSkip);
+void BattleEvent_CallFactorHandlers(BattleServerFlow *flow, u32 event, u32 factorType);
+void BattleEvent_CallHandlersSub(BattleServerFlow *flow, u32 event, u32 factorType, BOOL checkSkip);
+void BattleEvent_ForceCallHandlers(BattleServerFlow *flow, u32 event);
+void BattleEvent_CallHandlers(BattleServerFlow *flow, u32 event);
 void BattleEventItem_AttachSkipCheckHandler(BattleEventItem *item, BattleEventSkipCheckFn handler);
 void BattleEventItem_DetachSkipCheckHandler(BattleEventItem *item);
 BattleEventItem *BattleEvent_SeekItem(u32 type, u32 monId);

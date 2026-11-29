@@ -62,6 +62,6 @@ u32 BattleMonSet_CopyOpponents(BattleMonSet *set, BattleMon *mon, BattleMonSet *
 // Removes the fainted mons
 void BattleMonSet_RemoveFainted(BattleMonSet *set);
 // Sorts the set by speed, fastest first, with a coin flip for ties
-void SortBySpeed(BattleMonSet *set, BtlServerFlow *flow);
+void SortBySpeed(BattleMonSet *set, BattleServerFlow *flow);
 
 #endif // POKEBW2_BATTLE_RECORD_RECORD_BATTLE_POKEMON_SET_H

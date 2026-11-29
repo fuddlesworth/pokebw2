@@ -208,7 +208,7 @@ static void GimmickCaitlin_StepAnimations(CaitlinRoomWork *work) {
 // Places the model, hidden, with its animations set and paused
 static void GimmickCaitlin_InitModel(FieldExpObjSystem *expObj, u16 model, int animCount) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int i;
 
     matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, model);
@@ -227,7 +227,7 @@ static void GimmickCaitlin_InitModel(FieldExpObjSystem *expObj, u16 model, int a
 
 // Plays the animation from its first frame
 static void GimmickCaitlin_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
     FieldExpObjAnim_SetPaused(animInfo, FALSE);
     FieldExpObjAnim_SetLooped(animInfo, looped);
@@ -237,7 +237,7 @@ static void GimmickCaitlin_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u
 
 // Stops the animation at its first frame
 static void GimmickCaitlin_StopAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
     FieldExpObjAnim_SetPaused(animInfo, TRUE);
     FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);

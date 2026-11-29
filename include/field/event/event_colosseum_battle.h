@@ -18,7 +18,7 @@ typedef struct {
 } ColosseumPlayers;
 
 typedef struct {
-    PokeParty *party;
+    PokemonParty *party;
     u32 unk4;
     u32 unk8;
     u32 unkC;

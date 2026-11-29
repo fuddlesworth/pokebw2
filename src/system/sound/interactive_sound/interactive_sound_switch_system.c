@@ -31,36 +31,39 @@ typedef struct {
     u16 interval;
 } InteractiveSoundSwitchMasterVolumeChangeRequest;
 
-struct ISSSwitchSys {
+struct InteractiveSoundSwitchSystem {
     BOOL isEnabled;
     u8 setCount;
-    ISSSwitchSet **switchSets;
+    InteractiveSoundSwitchSet **switchSets;
     // The switch set of the BGM that is playing
-    ISSSwitchSet *nowSwitchSet;
+    InteractiveSoundSwitchSet *nowSwitchSet;
     InteractiveSoundSwitchMuteStateChangeRequest muteStateChangeRequests[INTERACTIVE_SOUND_SWITCH_MUTE_REQUEST_MAX];
     InteractiveSoundSwitchMasterVolumeChangeRequest volumeChangeRequest;
 };
 
-static void InteractiveSoundSwitchSystem_Reset(ISSSwitchSys *switchSystem);
-static ISSSwitchSys *InteractiveSoundSwitchSystem_Alloc(HeapID heapId);
-static void InteractiveSoundSwitchSystem_FreeCore(ISSSwitchSys *switchSystem);
-static void InteractiveSoundSwitchSystem_LoadArcData(ISSSwitchSys *switchSystem, HeapID heapId);
-static void InteractiveSoundSwitchSystem_FreeSwitchSets(ISSSwitchSys *switchSystem);
-static void InteractiveSoundSwitchSystem_UpdateSwitchSet(ISSSwitchSys *switchSystem);
-static void InteractiveSoundSwitchSystem_EnableCore(ISSSwitchSys *switchSystem);
-static void InteractiveSoundSwitchSystem_DisableCore(ISSSwitchSys *switchSystem);
-static void InteractiveSoundSwitchSystem_ChangeZoneCore(ISSSwitchSys *switchSystem, u16 zoneId);
-static u8 InteractiveSoundSwitchSystem_GetSwitchSetCount(ISSSwitchSys *switchSystem);
-static ISSSwitchSet *InteractiveSoundSwitchSystem_GetSwitchSet(ISSSwitchSys *switchSystem, u8 index);
-static ISSSwitchSet *InteractiveSoundSwitchSystem_GetNowSwitchSet(ISSSwitchSys *switchSystem);
-static BOOL InteractiveSoundSwitchSystem_IsZoneIDNoNeedSetup(ISSSwitchSys *switchSystem, u16 zoneId);
-static ISSSwitchSet *InteractiveSoundSwitchSystem_GetSwitchSetForBGM(ISSSwitchSys *switchSystem, u32 bgm);
-static BOOL InteractiveSoundSwitchSystem_ChangeSwitchSetForBGM(ISSSwitchSys *switchSystem, u32 bgm);
-static void InteractiveSoundSwitchSystem_CommitVolume(ISSSwitchSys *switchSystem);
+static void InteractiveSoundSwitchSystem_Reset(InteractiveSoundSwitchSystem *switchSystem);
+static InteractiveSoundSwitchSystem *InteractiveSoundSwitchSystem_Alloc(HeapID heapId);
+static void InteractiveSoundSwitchSystem_FreeCore(InteractiveSoundSwitchSystem *switchSystem);
+static void InteractiveSoundSwitchSystem_LoadArcData(InteractiveSoundSwitchSystem *switchSystem, HeapID heapId);
+static void InteractiveSoundSwitchSystem_FreeSwitchSets(InteractiveSoundSwitchSystem *switchSystem);
+static void InteractiveSoundSwitchSystem_UpdateSwitchSet(InteractiveSoundSwitchSystem *switchSystem);
+static void InteractiveSoundSwitchSystem_EnableCore(InteractiveSoundSwitchSystem *switchSystem);
+static void InteractiveSoundSwitchSystem_DisableCore(InteractiveSoundSwitchSystem *switchSystem);
+static void InteractiveSoundSwitchSystem_ChangeZoneCore(InteractiveSoundSwitchSystem *switchSystem, u16 zoneId);
+static u8 InteractiveSoundSwitchSystem_GetSwitchSetCount(InteractiveSoundSwitchSystem *switchSystem);
+static InteractiveSoundSwitchSet *InteractiveSoundSwitchSystem_GetSwitchSet(InteractiveSoundSwitchSystem *switchSystem,
+                                                                            u8 index);
+static InteractiveSoundSwitchSet *
+InteractiveSoundSwitchSystem_GetNowSwitchSet(InteractiveSoundSwitchSystem *switchSystem);
+static BOOL InteractiveSoundSwitchSystem_IsZoneIDNoNeedSetup(InteractiveSoundSwitchSystem *switchSystem, u16 zoneId);
+static InteractiveSoundSwitchSet *
+InteractiveSoundSwitchSystem_GetSwitchSetForBGM(InteractiveSoundSwitchSystem *switchSystem, u32 bgm);
+static BOOL InteractiveSoundSwitchSystem_ChangeSwitchSetForBGM(InteractiveSoundSwitchSystem *switchSystem, u32 bgm);
+static void InteractiveSoundSwitchSystem_CommitVolume(InteractiveSoundSwitchSystem *switchSystem);
 static u32 InteractiveSoundSwitchSystem_GetBGMID(void);
-static BOOL InteractiveSoundSwitchSystem_IsEnabled(ISSSwitchSys *switchSystem);
-static void InteractiveSoundSwitchSystem_ResetSwitchSetState(ISSSwitchSys *switchSystem);
-static void InteractiveSoundSwitch_RequestSwitchMuteStateChangeCore(ISSSwitchSys *switchSystem,
+static BOOL InteractiveSoundSwitchSystem_IsEnabled(InteractiveSoundSwitchSystem *switchSystem);
+static void InteractiveSoundSwitchSystem_ResetSwitchSetState(InteractiveSoundSwitchSystem *switchSystem);
+static void InteractiveSoundSwitch_RequestSwitchMuteStateChangeCore(InteractiveSoundSwitchSystem *switchSystem,
                                                                     InteractiveSoundSwitchIndex switchIndex,
                                                                     BOOL unmute, u32 bgm);
 static void InteractiveSoundSwitchMuteStateChangeRequest_Set(InteractiveSoundSwitchMuteStateChangeRequest *request,
@@ -69,11 +72,11 @@ static void InteractiveSoundSwitchMuteStateChangeRequest_Set(InteractiveSoundSwi
 static void InteractiveSoundSwitchMuteStateChangeRequest_Reset(InteractiveSoundSwitchMuteStateChangeRequest *request);
 static void
 InteractiveSoundSwitchSystem_ProcessMuteStateChangeRequest(InteractiveSoundSwitchMuteStateChangeRequest *request,
-                                                           ISSSwitchSys *switchSystem);
+                                                           InteractiveSoundSwitchSystem *switchSystem);
 static BOOL
 InteractiveSoundSwitchMuteStateChangeRequest_IsEnabled(InteractiveSoundSwitchMuteStateChangeRequest *request);
-static void InteractiveSoundSwitchSystem_RequestMasterVolumeChangeCore(ISSSwitchSys *switchSystem, int volume,
-                                                                       u16 frames, u32 bgm);
+static void InteractiveSoundSwitchSystem_RequestMasterVolumeChangeCore(InteractiveSoundSwitchSystem *switchSystem,
+                                                                       int volume, u16 frames, u32 bgm);
 static void
 InteractiveSoundSwitchMasterVolumeChangeRequest_Set(InteractiveSoundSwitchMasterVolumeChangeRequest *request,
                                                     int volume, u16 frames, u32 bgm);
@@ -81,24 +84,24 @@ static void
 InteractiveSoundSwitchMasterVolumeChangeRequest_Reset(InteractiveSoundSwitchMasterVolumeChangeRequest *request);
 static void
 InteractiveSoundSwitchSystem_ProcessMasterVolumeChangeRequest(InteractiveSoundSwitchMasterVolumeChangeRequest *request,
-                                                              ISSSwitchSys *switchSystem);
+                                                              InteractiveSoundSwitchSystem *switchSystem);
 static BOOL
 InteractiveSoundSwitchMasterVolumeChangeRequest_IsEnabled(InteractiveSoundSwitchMasterVolumeChangeRequest *request);
 
-ISSSwitchSys *InteractiveSoundSwitchSystem_Create(HeapID heapId) {
-    ISSSwitchSys *switchSystem = InteractiveSoundSwitchSystem_Alloc(heapId);
+InteractiveSoundSwitchSystem *InteractiveSoundSwitchSystem_Create(HeapID heapId) {
+    InteractiveSoundSwitchSystem *switchSystem = InteractiveSoundSwitchSystem_Alloc(heapId);
 
     InteractiveSoundSwitchSystem_Reset(switchSystem);
     InteractiveSoundSwitchSystem_LoadArcData(switchSystem, heapId);
     return switchSystem;
 }
 
-void InteractiveSoundSwitchSystem_Free(ISSSwitchSys *switchSystem) {
+void InteractiveSoundSwitchSystem_Free(InteractiveSoundSwitchSystem *switchSystem) {
     InteractiveSoundSwitchSystem_FreeSwitchSets(switchSystem);
     InteractiveSoundSwitchSystem_FreeCore(switchSystem);
 }
 
-void InteractiveSoundSwitchSystem_Update(ISSSwitchSys *switchSystem) {
+void InteractiveSoundSwitchSystem_Update(InteractiveSoundSwitchSystem *switchSystem) {
     InteractiveSoundSwitchMasterVolumeChangeRequest *volumeRequest;
     int i;
 
@@ -118,46 +121,48 @@ void InteractiveSoundSwitchSystem_Update(ISSSwitchSys *switchSystem) {
     }
 }
 
-void InteractiveSoundSwitchSystem_Enable(ISSSwitchSys *switchSystem) {
+void InteractiveSoundSwitchSystem_Enable(InteractiveSoundSwitchSystem *switchSystem) {
     InteractiveSoundSwitchSystem_EnableCore(switchSystem);
 }
 
-void InteractiveSoundSwitchSystem_Disable(ISSSwitchSys *switchSystem) {
+void InteractiveSoundSwitchSystem_Disable(InteractiveSoundSwitchSystem *switchSystem) {
     InteractiveSoundSwitchSystem_DisableCore(switchSystem);
 }
 
-void InteractiveSoundSwitchSystem_ChangeZone(ISSSwitchSys *switchSystem, u16 zoneId) {
+void InteractiveSoundSwitchSystem_ChangeZone(InteractiveSoundSwitchSystem *switchSystem, u16 zoneId) {
     InteractiveSoundSwitchSystem_ChangeZoneCore(switchSystem, zoneId);
 }
 
-void InteractiveSoundSwitchSystem_SequenceMasterVolumeFade(ISSSwitchSys *switchSystem, int volume, u16 frames) {
-    ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
+void InteractiveSoundSwitchSystem_SequenceMasterVolumeFade(InteractiveSoundSwitchSystem *switchSystem, int volume,
+                                                           u16 frames) {
+    InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
 
     if (set != NULL) {
         InteractiveSoundSwitchSet_SetMasterVolumeFade(set, volume, frames);
     }
 }
 
-void InteractiveSoundSwitchSystem_RequestSwitchFadeIn(ISSSwitchSys *switchSystem,
+void InteractiveSoundSwitchSystem_RequestSwitchFadeIn(InteractiveSoundSwitchSystem *switchSystem,
                                                       InteractiveSoundSwitchIndex switchIndex) {
-    ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
+    InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
 
     if (set != NULL) {
         InteractiveSoundSwitchSet_RequestSwitchFadeIn(set, switchIndex);
     }
 }
 
-void InteractiveSoundSwitchSystem_RequestSwitchFadeOut(ISSSwitchSys *switchSystem,
+void InteractiveSoundSwitchSystem_RequestSwitchFadeOut(InteractiveSoundSwitchSystem *switchSystem,
                                                        InteractiveSoundSwitchIndex switchIndex) {
-    ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
+    InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
 
     if (set != NULL) {
         InteractiveSoundSwitchSet_RequestSwitchFadeOut(set, switchIndex);
     }
 }
 
-BOOL InteractiveSoundSwitchSystem_IsSwitchOn(ISSSwitchSys *switchSystem, InteractiveSoundSwitchIndex switchIndex) {
-    ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
+BOOL InteractiveSoundSwitchSystem_IsSwitchOn(InteractiveSoundSwitchSystem *switchSystem,
+                                             InteractiveSoundSwitchIndex switchIndex) {
+    InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
 
     if (set != NULL) {
         return InteractiveSoundSwitchSet_IsSwitchOn(set, switchIndex);
@@ -165,17 +170,17 @@ BOOL InteractiveSoundSwitchSystem_IsSwitchOn(ISSSwitchSys *switchSystem, Interac
     return FALSE;
 }
 
-void InteractiveSoundSwitchSystem_ResetSwitches(ISSSwitchSys *switchSystem) {
+void InteractiveSoundSwitchSystem_ResetSwitches(InteractiveSoundSwitchSystem *switchSystem) {
     InteractiveSoundSwitchSystem_ResetSwitchSetState(switchSystem);
 }
 
-void InteractiveSoundSwitch_RequestSwitchMuteStateChange(ISSSwitchSys *switchSystem,
+void InteractiveSoundSwitch_RequestSwitchMuteStateChange(InteractiveSoundSwitchSystem *switchSystem,
                                                          InteractiveSoundSwitchIndex switchIndex, BOOL unmute,
                                                          u32 bgm) {
     InteractiveSoundSwitch_RequestSwitchMuteStateChangeCore(switchSystem, switchIndex, unmute, bgm);
 }
 
-void InteractiveSoundSwitchSystem_ResetMuteStateChangeRequests(ISSSwitchSys *switchSystem) {
+void InteractiveSoundSwitchSystem_ResetMuteStateChangeRequests(InteractiveSoundSwitchSystem *switchSystem) {
     int i;
 
     for (i = 0; i < INTERACTIVE_SOUND_SWITCH_MUTE_REQUEST_MAX; i++) {
@@ -183,16 +188,16 @@ void InteractiveSoundSwitchSystem_ResetMuteStateChangeRequests(ISSSwitchSys *swi
     }
 }
 
-void InteractiveSoundSwitchSystem_RequestMasterVolumeChange(ISSSwitchSys *switchSystem, int volume, u16 frames,
-                                                            u32 bgm) {
+void InteractiveSoundSwitchSystem_RequestMasterVolumeChange(InteractiveSoundSwitchSystem *switchSystem, int volume,
+                                                            u16 frames, u32 bgm) {
     InteractiveSoundSwitchSystem_RequestMasterVolumeChangeCore(switchSystem, volume, frames, bgm);
 }
 
-void InteractiveSoundSwitchSystem_ResetMasterVolumeChangeRequest(ISSSwitchSys *switchSystem) {
+void InteractiveSoundSwitchSystem_ResetMasterVolumeChangeRequest(InteractiveSoundSwitchSystem *switchSystem) {
     InteractiveSoundSwitchMasterVolumeChangeRequest_Reset(&switchSystem->volumeChangeRequest);
 }
 
-static void InteractiveSoundSwitchSystem_Reset(ISSSwitchSys *switchSystem) {
+static void InteractiveSoundSwitchSystem_Reset(InteractiveSoundSwitchSystem *switchSystem) {
     int i;
 
     switchSystem->isEnabled = FALSE;
@@ -205,29 +210,30 @@ static void InteractiveSoundSwitchSystem_Reset(ISSSwitchSys *switchSystem) {
     InteractiveSoundSwitchMasterVolumeChangeRequest_Reset(&switchSystem->volumeChangeRequest);
 }
 
-static ISSSwitchSys *InteractiveSoundSwitchSystem_Alloc(HeapID heapId) {
-    return GFL_HeapAllocate(heapId, sizeof(ISSSwitchSys), FALSE, "iss_switch_sys.c", 409);
+static InteractiveSoundSwitchSystem *InteractiveSoundSwitchSystem_Alloc(HeapID heapId) {
+    return GFL_HeapAllocate(heapId, sizeof(InteractiveSoundSwitchSystem), FALSE, "iss_switch_sys.c", 409);
 }
 
-static void InteractiveSoundSwitchSystem_FreeCore(ISSSwitchSys *switchSystem) {
+static void InteractiveSoundSwitchSystem_FreeCore(InteractiveSoundSwitchSystem *switchSystem) {
     GFL_HeapFree(switchSystem);
 }
 
-static void InteractiveSoundSwitchSystem_LoadArcData(ISSSwitchSys *switchSystem, HeapID heapId) {
+static void InteractiveSoundSwitchSystem_LoadArcData(InteractiveSoundSwitchSystem *switchSystem, HeapID heapId) {
     int count = GFL_ArcSystemGetDataMax(ARCID_ISS_SWITCH);
     int i;
 
     switchSystem->setCount = count;
-    switchSystem->switchSets = GFL_HeapAllocate(heapId, count * sizeof(ISSSwitchSet *), FALSE, "iss_switch_sys.c", 457);
+    switchSystem->switchSets =
+        GFL_HeapAllocate(heapId, count * sizeof(InteractiveSoundSwitchSet *), FALSE, "iss_switch_sys.c", 457);
     for (i = 0; i < count; i++) {
-        ISSSwitchSet *set = InteractiveSoundSwitchSet_Create(heapId);
+        InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSet_Create(heapId);
 
         InteractiveSoundSwitchSet_LoadArcData(set, i, heapId);
         switchSystem->switchSets[i] = set;
     }
 }
 
-static void InteractiveSoundSwitchSystem_FreeSwitchSets(ISSSwitchSys *switchSystem) {
+static void InteractiveSoundSwitchSystem_FreeSwitchSets(InteractiveSoundSwitchSystem *switchSystem) {
     int count = switchSystem->setCount;
     int i;
 
@@ -240,15 +246,15 @@ static void InteractiveSoundSwitchSystem_FreeSwitchSets(ISSSwitchSys *switchSyst
     switchSystem->nowSwitchSet = NULL;
 }
 
-static void InteractiveSoundSwitchSystem_UpdateSwitchSet(ISSSwitchSys *switchSystem) {
-    ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
+static void InteractiveSoundSwitchSystem_UpdateSwitchSet(InteractiveSoundSwitchSystem *switchSystem) {
+    InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
 
     if (set != NULL) {
         InteractiveSoundSwitchSet_Update(set);
     }
 }
 
-static void InteractiveSoundSwitchSystem_EnableCore(ISSSwitchSys *switchSystem) {
+static void InteractiveSoundSwitchSystem_EnableCore(InteractiveSoundSwitchSystem *switchSystem) {
     if (InteractiveSoundSwitchSystem_IsEnabled(switchSystem) == TRUE) {
         return;
     }
@@ -260,13 +266,13 @@ static void InteractiveSoundSwitchSystem_EnableCore(ISSSwitchSys *switchSystem) 
     }
 }
 
-static void InteractiveSoundSwitchSystem_DisableCore(ISSSwitchSys *switchSystem) {
+static void InteractiveSoundSwitchSystem_DisableCore(InteractiveSoundSwitchSystem *switchSystem) {
     if (InteractiveSoundSwitchSystem_IsEnabled(switchSystem)) {
         switchSystem->isEnabled = FALSE;
     }
 }
 
-static void InteractiveSoundSwitchSystem_ChangeZoneCore(ISSSwitchSys *switchSystem, u16 zoneId) {
+static void InteractiveSoundSwitchSystem_ChangeZoneCore(InteractiveSoundSwitchSystem *switchSystem, u16 zoneId) {
     if (InteractiveSoundSwitchSystem_IsEnabled(switchSystem) &&
         InteractiveSoundSwitchSystem_IsZoneIDNoNeedSetup(switchSystem, zoneId) == FALSE) {
         InteractiveSoundSwitchSystem_ResetSwitchSetState(switchSystem);
@@ -274,21 +280,23 @@ static void InteractiveSoundSwitchSystem_ChangeZoneCore(ISSSwitchSys *switchSyst
     }
 }
 
-static u8 InteractiveSoundSwitchSystem_GetSwitchSetCount(ISSSwitchSys *switchSystem) {
+static u8 InteractiveSoundSwitchSystem_GetSwitchSetCount(InteractiveSoundSwitchSystem *switchSystem) {
     return switchSystem->setCount;
 }
 
-static ISSSwitchSet *InteractiveSoundSwitchSystem_GetSwitchSet(ISSSwitchSys *switchSystem, u8 index) {
+static InteractiveSoundSwitchSet *InteractiveSoundSwitchSystem_GetSwitchSet(InteractiveSoundSwitchSystem *switchSystem,
+                                                                            u8 index) {
     return switchSystem->switchSets[index];
 }
 
-static ISSSwitchSet *InteractiveSoundSwitchSystem_GetNowSwitchSet(ISSSwitchSys *switchSystem) {
+static InteractiveSoundSwitchSet *
+InteractiveSoundSwitchSystem_GetNowSwitchSet(InteractiveSoundSwitchSystem *switchSystem) {
     return switchSystem->nowSwitchSet;
 }
 
 // Whether the BGM's switch set also plays in the zone
-static BOOL InteractiveSoundSwitchSystem_IsZoneIDNoNeedSetup(ISSSwitchSys *switchSystem, u16 zoneId) {
-    ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
+static BOOL InteractiveSoundSwitchSystem_IsZoneIDNoNeedSetup(InteractiveSoundSwitchSystem *switchSystem, u16 zoneId) {
+    InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
 
     if (set == NULL) {
         return FALSE;
@@ -296,12 +304,13 @@ static BOOL InteractiveSoundSwitchSystem_IsZoneIDNoNeedSetup(ISSSwitchSys *switc
     return InteractiveSoundSwitchSet_CheckHasZone(set, zoneId);
 }
 
-static ISSSwitchSet *InteractiveSoundSwitchSystem_GetSwitchSetForBGM(ISSSwitchSys *switchSystem, u32 bgm) {
+static InteractiveSoundSwitchSet *
+InteractiveSoundSwitchSystem_GetSwitchSetForBGM(InteractiveSoundSwitchSystem *switchSystem, u32 bgm) {
     int count = InteractiveSoundSwitchSystem_GetSwitchSetCount(switchSystem);
     int i;
 
     for (i = 0; i < count; i++) {
-        ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetSwitchSet(switchSystem, i);
+        InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetSwitchSet(switchSystem, i);
 
         if (bgm == InteractiveSoundSwitchSet_GetBGMId(set)) {
             return set;
@@ -311,9 +320,9 @@ static ISSSwitchSet *InteractiveSoundSwitchSystem_GetSwitchSetForBGM(ISSSwitchSy
 }
 
 // Returns whether the switch set changed
-static BOOL InteractiveSoundSwitchSystem_ChangeSwitchSetForBGM(ISSSwitchSys *switchSystem, u32 bgm) {
-    ISSSwitchSet *nowSet = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
-    ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetSwitchSetForBGM(switchSystem, bgm);
+static BOOL InteractiveSoundSwitchSystem_ChangeSwitchSetForBGM(InteractiveSoundSwitchSystem *switchSystem, u32 bgm) {
+    InteractiveSoundSwitchSet *nowSet = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
+    InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetSwitchSetForBGM(switchSystem, bgm);
 
     if (nowSet == set) {
         return FALSE;
@@ -322,8 +331,8 @@ static BOOL InteractiveSoundSwitchSystem_ChangeSwitchSetForBGM(ISSSwitchSys *swi
     return TRUE;
 }
 
-static void InteractiveSoundSwitchSystem_CommitVolume(ISSSwitchSys *switchSystem) {
-    ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
+static void InteractiveSoundSwitchSystem_CommitVolume(InteractiveSoundSwitchSystem *switchSystem) {
+    InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
 
     if (set != NULL) {
         InteractiveSoundSwitchSet_ApplyVolume(set);
@@ -334,19 +343,19 @@ static u32 InteractiveSoundSwitchSystem_GetBGMID(void) {
     return GFL_SoundBGMGetID();
 }
 
-static BOOL InteractiveSoundSwitchSystem_IsEnabled(ISSSwitchSys *switchSystem) {
+static BOOL InteractiveSoundSwitchSystem_IsEnabled(InteractiveSoundSwitchSystem *switchSystem) {
     return switchSystem->isEnabled;
 }
 
-static void InteractiveSoundSwitchSystem_ResetSwitchSetState(ISSSwitchSys *switchSystem) {
-    ISSSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
+static void InteractiveSoundSwitchSystem_ResetSwitchSetState(InteractiveSoundSwitchSystem *switchSystem) {
+    InteractiveSoundSwitchSet *set = InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem);
 
     if (set != NULL) {
         InteractiveSoundSwitchSet_ResetState(set);
     }
 }
 
-static void InteractiveSoundSwitch_RequestSwitchMuteStateChangeCore(ISSSwitchSys *switchSystem,
+static void InteractiveSoundSwitch_RequestSwitchMuteStateChangeCore(InteractiveSoundSwitchSystem *switchSystem,
                                                                     InteractiveSoundSwitchIndex switchIndex,
                                                                     BOOL unmute, u32 bgm) {
     int i;
@@ -377,8 +386,8 @@ static void InteractiveSoundSwitchMuteStateChangeRequest_Reset(InteractiveSoundS
 
 static void
 InteractiveSoundSwitchSystem_ProcessMuteStateChangeRequest(InteractiveSoundSwitchMuteStateChangeRequest *request,
-                                                           ISSSwitchSys *switchSystem) {
-    ISSSwitchSet *set;
+                                                           InteractiveSoundSwitchSystem *switchSystem) {
+    InteractiveSoundSwitchSet *set;
 
     if (request->enabled == FALSE || InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem) == NULL ||
         request->bgmId != InteractiveSoundSwitchSystem_GetBGMID()) {
@@ -402,8 +411,8 @@ InteractiveSoundSwitchMuteStateChangeRequest_IsEnabled(InteractiveSoundSwitchMut
     return request->enabled;
 }
 
-static void InteractiveSoundSwitchSystem_RequestMasterVolumeChangeCore(ISSSwitchSys *switchSystem, int volume,
-                                                                       u16 frames, u32 bgm) {
+static void InteractiveSoundSwitchSystem_RequestMasterVolumeChangeCore(InteractiveSoundSwitchSystem *switchSystem,
+                                                                       int volume, u16 frames, u32 bgm) {
     InteractiveSoundSwitchMasterVolumeChangeRequest *request = &switchSystem->volumeChangeRequest;
 
     if (InteractiveSoundSwitchMasterVolumeChangeRequest_IsEnabled(request) == FALSE) {
@@ -428,7 +437,7 @@ InteractiveSoundSwitchMasterVolumeChangeRequest_Reset(InteractiveSoundSwitchMast
 
 static void
 InteractiveSoundSwitchSystem_ProcessMasterVolumeChangeRequest(InteractiveSoundSwitchMasterVolumeChangeRequest *request,
-                                                              ISSSwitchSys *switchSystem) {
+                                                              InteractiveSoundSwitchSystem *switchSystem) {
     if (request->enabled == FALSE || InteractiveSoundSwitchSystem_GetNowSwitchSet(switchSystem) == NULL ||
         request->bgmId != InteractiveSoundSwitchSystem_GetBGMID()) {
         return;

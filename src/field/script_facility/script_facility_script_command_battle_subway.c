@@ -307,13 +307,13 @@ static BOOL ScriptNative_BSubwayTimingWait(VM *vm, void *env);
 static BOOL ScriptNative_BSubwayParentEntryMenuWait(VM *vm, void *env);
 static BOOL ScriptNative_BSubwayChildEntryMenuWait(VM *vm, void *env);
 static BOOL ScriptNative_BSubwayRecvWait(VM *vm, void *env);
-static GameEvent *EventBSubwayCommEnd_Create(GameSystem *gsys, BSubwayScrWork *bsw);
+static GameEvent *EventBSubwayCommEnd_Create(GameSystem *gsys, BSubwayScriptWork *bsw);
 static GameEvent *EventBSubwayMessageWindow_Create(GameSystem *gsys, FieldScriptEnv *env, u16 *var, u32 cursorRow);
-static void BSubway_PlacePassengers(BSubwayScrWork *bsw, GameData *gameData, MMSys *mmSystem, Field *field);
+static void BSubway_PlacePassengers(BSubwayScriptWork *bsw, GameData *gameData, MMSystem *mmSystem, Field *field);
 static u16 BSubway_GetPassengerMessageId(FieldActor *actor);
-static BOOL BSubwayCommand_HasPassengerGift(BSubwayScrWork *bsw, u16 index);
-static void BSubwayCommand_GetPassengerGiftInfo(BSubwayScrWork *bsw, u16 index, u16 *beforeMessage, u16 *afterMessage,
-                                                u16 *giftItem);
+static BOOL BSubwayCommand_HasPassengerGift(BSubwayScriptWork *bsw, u16 index);
+static void BSubwayCommand_GetPassengerGiftInfo(BSubwayScriptWork *bsw, u16 index, u16 *beforeMessage,
+                                                u16 *afterMessage, u16 *giftItem);
 static BOOL ScriptNative_BSubwayBattleRecordSaveWait(VM *vm, void *env);
 static u32 BSubway_GetModeRegulation(u32 mode);
 static u32 BSubway_GetZonePlayMode(Field *field);
@@ -355,7 +355,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(gsys);
     SaveControl *save = GameData_GetSaveControl(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
-    BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
+    BSubwayScriptWork *bsw = GameData_GetBSubwayScriptWork(gameData);
     BSubwayPlayData *playData = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_PLAY);
     u32 mode = BSubwayPlayData_GetData(playData, BATTLE_SUBWAY_PLAY_MODE, NULL);
     BSubwayScoreData *score = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_SCORE);
@@ -829,7 +829,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
     case BATTLE_SUBWAY_TOOL_SHOW_CAR_SWITCHES: {
         InteractiveSoundSwitchIndex i = 0;
         u16 count = BSubwayPlayData_GetRound(playData);
-        ISSSwitchSys *switchSystem;
+        InteractiveSoundSwitchSystem *switchSystem;
 
         if (count != 0) {
             switchSystem = InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(gsys));
@@ -856,10 +856,10 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         *retWork = bsw->useExistingNet;
         break;
     case BATTLE_SUBWAY_TOOL_CAN_PARTY_ENTER: {
-        PokeParty *party = NULL;
+        PokemonParty *party = NULL;
         u32 useBattleBox;
         Regulation *regulation;
-        PokeParty *checked;
+        PokemonParty *checked;
         u32 check;
 
         *retWork = 0;
@@ -977,7 +977,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
             u8 a = bsw->battleSetup->turnCount;
             u8 b = bsw->battleSetup->playerFaintedCount;
             int count;
-            PokeParty *party = bsw->battleSetup->party[0];
+            PokemonParty *party = bsw->battleSetup->party[0];
             int i;
             u32 hp;
             u32 hpSum;
@@ -1137,7 +1137,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptNative_BSubwaySendWait(VM *vm, void *env) {
-    BSubwayScrWork *bsw =
+    BSubwayScriptWork *bsw =
         GameData_GetBSubwayScriptWork(GSYS_GetGameData(ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env))));
 
     if (BSubwayComm_Send(bsw) == TRUE) {
@@ -1149,7 +1149,7 @@ static BOOL ScriptNative_BSubwaySendWait(VM *vm, void *env) {
 static BOOL ScriptNative_BSubwayTimingWait(VM *vm, void *env) {
     ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(data));
-    BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
+    BSubwayScriptWork *bsw = GameData_GetBSubwayScriptWork(gameData);
     u16 *var = ScriptWork_GetWorkAddr(data, gameData, bsw->resultVarId);
 
     if (GFL_NetErrCheck()) {
@@ -1169,7 +1169,7 @@ static BOOL ScriptNative_BSubwayParentEntryMenuWait(VM *vm, void *env) {
     GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(data));
     SaveControl *save = GameData_GetSaveControl(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
-    BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
+    BSubwayScriptWork *bsw = GameData_GetBSubwayScriptWork(gameData);
     u32 mode = BSubwayPlayData_GetData(SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_PLAY),
                                        BATTLE_SUBWAY_PLAY_MODE, NULL);
     BSubwayScoreData *score = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_SCORE);
@@ -1200,7 +1200,7 @@ static BOOL ScriptNative_BSubwayChildEntryMenuWait(VM *vm, void *env) {
     GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(data));
     SaveControl *save = GameData_GetSaveControl(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
-    BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
+    BSubwayScriptWork *bsw = GameData_GetBSubwayScriptWork(gameData);
     u32 mode = BSubwayPlayData_GetData(SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_PLAY),
                                        BATTLE_SUBWAY_PLAY_MODE, NULL);
     BSubwayScoreData *score = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_SCORE);
@@ -1225,7 +1225,7 @@ static BOOL ScriptNative_BSubwayChildEntryMenuWait(VM *vm, void *env) {
 static BOOL ScriptNative_BSubwayRecvWait(VM *vm, void *env) {
     ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(data));
-    BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
+    BSubwayScriptWork *bsw = GameData_GetBSubwayScriptWork(gameData);
 
     if (BSubwayComm_CheckRecv(bsw, ScriptWork_GetWorkAddr(data, gameData, bsw->resultVarId)) == TRUE) {
         return TRUE;
@@ -1240,7 +1240,7 @@ enum {
 };
 
 static GameEventReturnCode EventBSubwayCommEnd_Callback(GameEvent *event, u32 *state, void *data) {
-    BSubwayScrWork **bsw = data;
+    BSubwayScriptWork **bsw = data;
 
     switch (*state) {
     case STEP_REMOVE_COMMANDS:
@@ -1272,9 +1272,9 @@ static GameEventReturnCode EventBSubwayCommEnd_Callback(GameEvent *event, u32 *s
     return GAMEEVENT_CONTINUE;
 }
 
-static GameEvent *EventBSubwayCommEnd_Create(GameSystem *gsys, BSubwayScrWork *bsw) {
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventBSubwayCommEnd_Callback, sizeof(BSubwayScrWork *));
-    BSubwayScrWork **data = GameEvent_GetData(event);
+static GameEvent *EventBSubwayCommEnd_Create(GameSystem *gsys, BSubwayScriptWork *bsw) {
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventBSubwayCommEnd_Callback, sizeof(BSubwayScriptWork *));
+    BSubwayScriptWork **data = GameEvent_GetData(event);
 
     *data = bsw;
     return event;
@@ -1335,7 +1335,7 @@ static GameEvent *EventBSubwayMessageWindow_Create(GameSystem *gsys, FieldScript
 
 // Places the subway's passengers: in mode 4 the players of the records in block 0x3a, and otherwise the actors of the
 // stage the player has reached
-static void BSubway_PlacePassengers(BSubwayScrWork *bsw, GameData *gameData, MMSys *mmSystem, Field *field) {
+static void BSubway_PlacePassengers(BSubwayScriptWork *bsw, GameData *gameData, MMSystem *mmSystem, Field *field) {
     int i = 0;
     u32 zoneId = Field_GetPlayerStateZoneID(field);
     u16 id = 0x80;
@@ -1408,7 +1408,7 @@ static u16 BSubway_GetPassengerMessageId(FieldActor *actor) {
     return GetActorUserParam(actor, 1);
 }
 
-static BOOL BSubwayCommand_HasPassengerGift(BSubwayScrWork *bsw, u16 index) {
+static BOOL BSubwayCommand_HasPassengerGift(BSubwayScriptWork *bsw, u16 index) {
     const BSubwayActor *entry = &sActors[index];
 
     if (bsw->playMode == BATTLE_SUBWAY_MODE_WIFI) {
@@ -1420,8 +1420,8 @@ static BOOL BSubwayCommand_HasPassengerGift(BSubwayScrWork *bsw, u16 index) {
     return FALSE;
 }
 
-static void BSubwayCommand_GetPassengerGiftInfo(BSubwayScrWork *bsw, u16 index, u16 *beforeMessage, u16 *afterMessage,
-                                                u16 *giftItem) {
+static void BSubwayCommand_GetPassengerGiftInfo(BSubwayScriptWork *bsw, u16 index, u16 *beforeMessage,
+                                                u16 *afterMessage, u16 *giftItem) {
     const BSubwayActor *entry = &sActors[index];
 
     if (bsw->playMode == BATTLE_SUBWAY_MODE_WIFI) {
@@ -1443,7 +1443,7 @@ static void BSubwayCommand_GetPassengerGiftInfo(BSubwayScrWork *bsw, u16 index, 
 
 static BOOL ScriptNative_BSubwayBattleRecordSaveWait(VM *vm, void *env) {
     GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env)));
-    BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
+    BSubwayScriptWork *bsw = GameData_GetBSubwayScriptWork(gameData);
     u32 modeIndex = BATTLE_RECORD_MODE_BATTLE_SUBWAY_SINGLE;
     int count = bsw->videoCounter;
     u32 result;

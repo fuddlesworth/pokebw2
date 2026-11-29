@@ -38,8 +38,8 @@ typedef struct {
     u8 valid : 1;
     u8 gender1 : 1;
     u8 gender2 : 1;
-    StrBuf *name1;
-    StrBuf *name2;
+    StringBuf *name1;
+    StringBuf *name2;
 } GameCommLogEntry;
 
 // A ring of the last players met
@@ -49,7 +49,7 @@ typedef struct {
     u8 end;
 } GameCommLog;
 
-struct GameCommSys {
+struct GameCommSystem {
     GameData *gameData;
     // An exit requested while booting
     u8 exitRequest : 1;
@@ -80,10 +80,10 @@ typedef struct {
     void (*fieldDelete)(void *param, void *work, Field *field);
 } GameCommFuncs;
 
-static void GameCommSystem_ExitRequestCallback(GameCommSys *comm, GameCommExitCallback callback, void *callbackArg);
+static void GameCommSystem_ExitRequestCallback(GameCommSystem *comm, GameCommExitCallback callback, void *callbackArg);
 static void GameComm_SetSequence(GameCommSequence *seq, u8 next);
-static void GameCommSystem_ClearUnk24(GameCommSys *comm);
-static void GameCommSystem_LogPlayers(GameCommSys *comm, u32 netId1, u32 netId2, u32 beaconType);
+static void GameCommSystem_ClearUnk24(GameCommSystem *comm);
+static void GameCommSystem_LogPlayers(GameCommSystem *comm, u32 netId1, u32 netId2, u32 beaconType);
 
 static const GameCommFuncs sGameCommFuncs[GAME_COMM_NO_MAX] = {
     [GAME_COMM_NO_NULL] = { NULL, NULL, NULL, NULL, NULL, NULL, NULL },
@@ -126,8 +126,8 @@ static const GameCommFuncs sGameCommFuncs[GAME_COMM_NO_MAX] = {
     },
 };
 
-GameCommSys *GameCommSystem_Create(HeapID heapId, GameData *gameData) {
-    GameCommSys *comm = GFL_HeapAllocate(heapId, sizeof(GameCommSys), TRUE, "game_comm.c", 236);
+GameCommSystem *GameCommSystem_Create(HeapID heapId, GameData *gameData) {
+    GameCommSystem *comm = GFL_HeapAllocate(heapId, sizeof(GameCommSystem), TRUE, "game_comm.c", 236);
     int i;
     PlayerInfo *info;
     GameCommLog *log;
@@ -146,7 +146,7 @@ GameCommSys *GameCommSystem_Create(HeapID heapId, GameData *gameData) {
     return comm;
 }
 
-void FreeGameComm(GameCommSys *comm) {
+void FreeGameComm(GameCommSystem *comm) {
     int i;
     GameCommLog *log = &comm->log;
     GameCommLogEntry *entry;
@@ -159,7 +159,7 @@ void FreeGameComm(GameCommSys *comm) {
     GFL_HeapFree(comm);
 }
 
-void GameCommSystem_Main(GameCommSys *comm) {
+void GameCommSystem_Main(GameCommSystem *comm) {
     GameCommSequence *seq;
     const GameCommFuncs *funcs;
     GameCommExitCallback callback;
@@ -228,7 +228,7 @@ void GameCommSystem_Main(GameCommSys *comm) {
     }
 }
 
-void GameCommSystem_FieldCreate(GameCommSys *comm, Field *field) {
+void GameCommSystem_FieldCreate(GameCommSystem *comm, Field *field) {
     void (*fieldCreate)(void *param, void *work, Field *field);
 
     if (comm->seq.seq != GAME_COMM_SEQUENCE_END) {
@@ -239,7 +239,7 @@ void GameCommSystem_FieldCreate(GameCommSys *comm, Field *field) {
     }
 }
 
-void GameCommSystem_FieldDelete(GameCommSys *comm, Field *field) {
+void GameCommSystem_FieldDelete(GameCommSystem *comm, Field *field) {
     void (*fieldDelete)(void *param, void *work, Field *field);
 
     if (comm->seq.seq != GAME_COMM_SEQUENCE_END) {
@@ -250,7 +250,7 @@ void GameCommSystem_FieldDelete(GameCommSys *comm, Field *field) {
     }
 }
 
-void GameCommSystem_Boot(GameCommSys *comm, u8 commNumber, void *param) {
+void GameCommSystem_Boot(GameCommSystem *comm, u8 commNumber, void *param) {
     comm->param = param;
     comm->exitRequestAgain = FALSE;
     comm->commNumber = commNumber;
@@ -260,11 +260,11 @@ void GameCommSystem_Boot(GameCommSys *comm, u8 commNumber, void *param) {
     GameCommSystem_ClearUnk24(comm);
 }
 
-void GameCommSystem_ExitRequest(GameCommSys *comm) {
+void GameCommSystem_ExitRequest(GameCommSystem *comm) {
     GameCommSystem_ExitRequestCallback(comm, NULL, NULL);
 }
 
-static void GameCommSystem_ExitRequestCallback(GameCommSys *comm, GameCommExitCallback callback, void *callbackArg) {
+static void GameCommSystem_ExitRequestCallback(GameCommSystem *comm, GameCommExitCallback callback, void *callbackArg) {
     if (comm->seq.seq == GAME_COMM_SEQUENCE_MAIN) {
         GameComm_SetSequence(&comm->seq, GAME_COMM_SEQUENCE_EXIT);
         comm->exitCallback = callback;
@@ -283,37 +283,37 @@ static void GameCommSystem_ExitRequestCallback(GameCommSys *comm, GameCommExitCa
     }
 }
 
-u8 GameCommSystem_BootCheck(GameCommSys *comm) {
+u8 GameCommSystem_BootCheck(GameCommSystem *comm) {
     if (comm->commNumber != GAME_COMM_NO_NULL) {
         return comm->commNumber;
     }
     return GAME_COMM_NO_NULL;
 }
 
-BOOL GameCommSystem_IsTransitioning(GameCommSys *comm) {
+BOOL GameCommSystem_IsTransitioning(GameCommSystem *comm) {
     if (comm->commNumber != GAME_COMM_NO_NULL && comm->seq.seq != GAME_COMM_SEQUENCE_MAIN) {
         return TRUE;
     }
     return FALSE;
 }
 
-void *GameCommSystem_GetWork(GameCommSys *comm) {
+void *GameCommSystem_GetWork(GameCommSystem *comm) {
     return comm->work;
 }
 
-GameData *getBasePlayerBlk(GameCommSys *comm) {
+GameData *getBasePlayerBlk(GameCommSystem *comm) {
     return comm->gameData;
 }
 
-u8 GameCommSystem_GetLastCommNumber(GameCommSys *comm) {
+u8 GameCommSystem_GetLastCommNumber(GameCommSystem *comm) {
     return comm->lastCommNumber;
 }
 
-void GameCommSystem_ClearCounter(GameCommSys *comm) {
+void GameCommSystem_ClearCounter(GameCommSystem *comm) {
     comm->counter = 0;
 }
 
-u32 GameCommSystem_GetCounter(GameCommSys *comm) {
+u32 GameCommSystem_GetCounter(GameCommSystem *comm) {
     return comm->counter;
 }
 
@@ -322,26 +322,26 @@ static void GameComm_SetSequence(GameCommSequence *seq, u8 next) {
     seq->changed = TRUE;
 }
 
-void GameCommSystem_SetInResearchGraph(GameCommSys *comm, BOOL flag) {
+void GameCommSystem_SetInResearchGraph(GameCommSystem *comm, BOOL flag) {
     comm->inResearchGraph = flag;
 }
 
-void GameCommSystem_SetInFunfestMission(GameCommSys *comm, BOOL flag) {
+void GameCommSystem_SetInFunfestMission(GameCommSystem *comm, BOOL flag) {
     comm->inFunfestMission = flag;
 }
 
-BOOL GameCommSystem_IsInResearchGraphOrMission(GameCommSys *comm) {
+BOOL GameCommSystem_IsInResearchGraphOrMission(GameCommSystem *comm) {
     if (comm->inResearchGraph || comm->inFunfestMission) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void GameCommSystem_ClearUnk24(GameCommSys *comm) {
+static void GameCommSystem_ClearUnk24(GameCommSystem *comm) {
     MI_CpuFill8(comm->unk24, 0, sizeof(comm->unk24));
 }
 
-static void GameCommSystem_LogPlayers(GameCommSys *comm, u32 netId1, u32 netId2, u32 beaconType) {
+static void GameCommSystem_LogPlayers(GameCommSystem *comm, u32 netId1, u32 netId2, u32 beaconType) {
     GameCommLog *log = &comm->log;
     PlayerInfo *info1;
     PlayerInfo *info2;
@@ -382,13 +382,13 @@ static void GameCommSystem_LogPlayers(GameCommSys *comm, u32 netId1, u32 netId2,
     }
 }
 
-void GameCommSystem_LogPassPowerReceived(GameCommSys *comm, u32 netId1, u32 netId2) {
+void GameCommSystem_LogPassPowerReceived(GameCommSystem *comm, u32 netId1, u32 netId2) {
     u16 beaconType = netId1 == netId2 ? 0x27 : 0x26;
 
     GameCommSystem_LogPlayers(comm, netId1, netId2, beaconType);
 }
 
-void GameCommSystem_LogMissionJoined(GameCommSys *comm) {
+void GameCommSystem_LogMissionJoined(GameCommSystem *comm) {
     u32 netId = GameData_GetNetID(comm->gameData);
 
     GameCommSystem_LogPlayers(comm, netId, netId, 0x37);

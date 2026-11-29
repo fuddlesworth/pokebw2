@@ -110,8 +110,8 @@ extern const Field3DCiSoundKey FIELD_3D_CUTIN_SOUND_KEYS_03[7];
 extern const Field3DCiFadeKey FIELD_3D_CUTIN_FADE_KEYS_06[5];
 
 // fld3d_ci.c: the field effects
-Fld3DCi *Field3DCutin_Create(HeapID heapId, FieldParticle *particleSystem);
-void Field3DCutin_Free(Fld3DCi *ci);
-void Field3DCutin_Draw(Fld3DCi *ci);
+Field3DCutin *Field3DCutin_Create(HeapID heapId, FieldParticle *particleSystem);
+void Field3DCutin_Free(Field3DCutin *ci);
+void Field3DCutin_Draw(Field3DCutin *ci);
 
 #endif // POKEBW2_FIELD_EFFECT_EFFECT_PARTICLE_H

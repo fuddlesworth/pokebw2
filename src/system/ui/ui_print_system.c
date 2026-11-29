@@ -103,7 +103,7 @@ struct PrintStream {
     u32 state;
     // How a page break continues: scrolling the text up a line, or clearing the window
     u32 pageMode;
-    BmpWin *window;
+    BmpWindow *window;
     GFLBitmap *bitmap;
     TCBEx *task;
     const u16 *cursor;
@@ -135,10 +135,10 @@ struct PrintStream {
 GFLBitmap *g_TextRendererTempBitmap;
 TextRenderer g_TextRenderer;
 
-static void PrintQueue_PrintOrDraw(PrintQueue *queue, TextRenderer *renderer, const StrBuf *stringBuffer);
+static void PrintQueue_PrintOrDraw(PrintQueue *queue, TextRenderer *renderer, const StringBuf *stringBuffer);
 static void GFL_TextRndBind(TextRenderer *renderer, Font *font, GFLBitmap *bitmap, s16 x, s16 y);
 static void GFL_TextRndSetDefaultColor(TextRenderer *renderer, u16 color);
-static void GFL_TextRndDrawStringBuf(TextRenderer *renderer, const StrBuf *stringBuffer);
+static void GFL_TextRndDrawStringBuf(TextRenderer *renderer, const StringBuf *stringBuffer);
 static const u16 *GFL_TextRndDrawString(TextRenderer *renderer, const u16 *str, BOOL skipStreamCmds);
 static void GFL_TextRndDrawCharProc_IDX4(GFLBitmap *bitmap, int x, int y, Font *font, u16 c, GlyphInfo *info);
 static void GFL_TextRndDrawCharProc_IDX8(GFLBitmap *bitmap, int x, int y, Font *font, u16 c, GlyphInfo *info);
@@ -147,10 +147,10 @@ static const u16 *GFL_TextRndExecColorCommand(TextRenderer *renderer, const u16 
 static void PrintStream_GetWaitSteps(s32 wait, u8 *steps);
 static void PrintStream_Task(TCBEx *task, void *data);
 static void PrintStream_ExecStreamCommand(PrintStream *stream);
-static u32 PrintQueue_GetStringSize(const StrBuf *stringBuffer);
-static u32 PrintQueue_GetJobSize(const StrBuf *stringBuffer);
+static u32 PrintQueue_GetStringSize(const StringBuf *stringBuffer);
+static u32 PrintQueue_GetJobSize(const StringBuf *stringBuffer);
 static u32 PrintQueue_GetFreeSize(PrintQueue *queue);
-static void PrintQueue_Enqueue(PrintQueue *queue, TextRenderer *renderer, const StrBuf *stringBuffer);
+static void PrintQueue_Enqueue(PrintQueue *queue, TextRenderer *renderer, const StringBuf *stringBuffer);
 static void *PrintQueue_Write(PrintQueue *queue, const void *src, u16 size, u16 chunk);
 static TextRenderer *PrintQueue_GetNextJob(PrintQueue *queue, TextRenderer *job);
 
@@ -329,13 +329,13 @@ void PrintQueue_Clear(PrintQueue *queue) {
     queue->job = NULL;
 }
 
-void PrintQueue_Print(PrintQueue *queue, GFLBitmap *bitmap, s16 x, s16 y, const StrBuf *stringBuffer, Font *font) {
+void PrintQueue_Print(PrintQueue *queue, GFLBitmap *bitmap, s16 x, s16 y, const StringBuf *stringBuffer, Font *font) {
     GFL_TextRndBind(&g_TextRenderer, font, bitmap, x, y);
     PrintQueue_PrintOrDraw(queue, &g_TextRenderer, stringBuffer);
 }
 
-void PrintQueue_PrintColor(PrintQueue *queue, GFLBitmap *bitmap, s16 x, s16 y, const StrBuf *stringBuffer, Font *font,
-                           u16 color) {
+void PrintQueue_PrintColor(PrintQueue *queue, GFLBitmap *bitmap, s16 x, s16 y, const StringBuf *stringBuffer,
+                           Font *font, u16 color) {
     GFL_TextRndBind(&g_TextRenderer, font, bitmap, x, y);
     GFL_TextRndSetDefaultColor(&g_TextRenderer, color);
     PrintQueue_PrintOrDraw(queue, &g_TextRenderer, stringBuffer);
@@ -349,7 +349,7 @@ static inline BOOL PrintQueue_IsConnected(void) {
 }
 
 // Prints at once, unless connected, when the string goes in the queue if it fits
-static void PrintQueue_PrintOrDraw(PrintQueue *queue, TextRenderer *renderer, const StrBuf *stringBuffer) {
+static void PrintQueue_PrintOrDraw(PrintQueue *queue, TextRenderer *renderer, const StringBuf *stringBuffer) {
     if (!PrintQueue_IsConnected() && queue->queueAlways == 0) {
         GFL_TextRndDrawStringBuf(renderer, stringBuffer);
         return;
@@ -360,7 +360,7 @@ static void PrintQueue_PrintOrDraw(PrintQueue *queue, TextRenderer *renderer, co
 }
 
 // The renderer's address is held as an integer and cast back at each call, as BW1's version (another decomp) holds it
-void GFL_TextRendererDrawToBitmap(GFLBitmap *bitmap, s16 x, s16 y, const StrBuf *stringBuffer, Font *font) {
+void GFL_TextRendererDrawToBitmap(GFLBitmap *bitmap, s16 x, s16 y, const StringBuf *stringBuffer, Font *font) {
     uptr rendererAddress;
 
     GFL_StringBufGetStringPtr(stringBuffer);
@@ -369,7 +369,7 @@ void GFL_TextRendererDrawToBitmap(GFLBitmap *bitmap, s16 x, s16 y, const StrBuf 
     GFL_TextRndDrawStringBuf((TextRenderer *)rendererAddress, stringBuffer);
 }
 
-void GFL_TextRendererDrawToBitmapEx(GFLBitmap *bitmap, s16 x, s16 y, const StrBuf *stringBuffer, Font *font,
+void GFL_TextRendererDrawToBitmapEx(GFLBitmap *bitmap, s16 x, s16 y, const StringBuf *stringBuffer, Font *font,
                                     u16 color) {
     uptr rendererAddress;
 
@@ -409,7 +409,7 @@ static void GFL_TextRndSetDefaultColor(TextRenderer *renderer, u16 color) {
     renderer->colorState = TEXT_RND_COLOR_PENDING;
 }
 
-static void GFL_TextRndDrawStringBuf(TextRenderer *renderer, const StrBuf *stringBuffer) {
+static void GFL_TextRndDrawStringBuf(TextRenderer *renderer, const StringBuf *stringBuffer) {
     const u16 *str = GFL_StringBufGetStringPtr(stringBuffer);
     u8 restore;
     u8 savedLetter, savedShadow, savedBackground;
@@ -552,13 +552,13 @@ static const u16 *GFL_TextRndExecColorCommand(TextRenderer *renderer, const u16 
     return StringCommand_Skip(cmd);
 }
 
-PrintStream *PrintStream_Create(BmpWin *window, s16 x, s16 y, const StrBuf *stringBuffer, Font *font, s32 wait,
+PrintStream *PrintStream_Create(BmpWindow *window, s16 x, s16 y, const StringBuf *stringBuffer, Font *font, s32 wait,
                                 TCBExManager *tcbManager, u32 priority, HeapID heapId, u16 backgroundColor) {
     return PrintStream_CreateWithCallback(window, x, y, stringBuffer, font, wait, tcbManager, priority, heapId,
                                           backgroundColor, NULL);
 }
 
-PrintStream *PrintStream_CreateWithCallback(BmpWin *window, s16 x, s16 y, const StrBuf *stringBuffer, Font *font,
+PrintStream *PrintStream_CreateWithCallback(BmpWindow *window, s16 x, s16 y, const StringBuf *stringBuffer, Font *font,
                                             s32 wait, TCBExManager *tcbManager, u32 priority, HeapID heapId,
                                             u16 backgroundColor, PrintStreamCallback callback) {
     GFLBitmap *bitmap = BmpWindow_GetBitmap(window);
@@ -866,7 +866,7 @@ u32 GFL_FontGetLineWidth(const u16 *str, Font *font, u32 spacing, const u16 **en
     return width;
 }
 
-u32 GFL_FontGetLineCount(const StrBuf *stringBuffer) {
+u32 GFL_FontGetLineCount(const StringBuf *stringBuffer) {
     const u16 *str = GFL_StringBufGetStringPtr(stringBuffer);
     u32 lines = 1;
 
@@ -883,7 +883,7 @@ u32 GFL_FontGetLineCount(const StrBuf *stringBuffer) {
     return lines;
 }
 
-u32 GFL_FontGetBlockWidth(const StrBuf *stringBuffer, Font *font, u16 spacing) {
+u32 GFL_FontGetBlockWidth(const StringBuf *stringBuffer, Font *font, u16 spacing) {
     u32 width = 0;
     const u16 *str = GFL_StringBufGetStringPtr(stringBuffer);
 
@@ -898,7 +898,7 @@ u32 GFL_FontGetBlockWidth(const StrBuf *stringBuffer, Font *font, u16 spacing) {
 }
 
 // The width of each line, up to maxLines. Returns the count of lines
-u32 GFL_FontGetLineWidths(const StrBuf *stringBuffer, Font *font, u32 spacing, u32 *widths, u32 maxLines) {
+u32 GFL_FontGetLineWidths(const StringBuf *stringBuffer, Font *font, u32 spacing, u32 *widths, u32 maxLines) {
     const u16 *str = GFL_StringBufGetStringPtr(stringBuffer);
     u32 i;
 
@@ -912,7 +912,7 @@ u32 GFL_FontGetLineWidths(const StrBuf *stringBuffer, Font *font, u32 spacing, u
 }
 
 // Copies a line of the string, with its commands. Returns whether it has the line
-BOOL GFL_FontCopyLine(const StrBuf *stringBuffer, StrBuf *dest, u32 line) {
+BOOL GFL_FontCopyLine(const StringBuf *stringBuffer, StringBuf *dest, u32 line) {
     const u16 *str = GFL_StringBufGetStringPtr(stringBuffer);
 
     GFL_StringBufClear(dest);
@@ -948,7 +948,7 @@ BOOL GFL_FontCopyLine(const StrBuf *stringBuffer, StrBuf *dest, u32 line) {
     return FALSE;
 }
 
-u32 GFL_FontGetBlockHeight(const StrBuf *stringBuffer, Font *font) {
+u32 GFL_FontGetBlockHeight(const StringBuf *stringBuffer, Font *font) {
     const u16 *str = GFL_StringBufGetStringPtr(stringBuffer);
     u16 lines = 0;
 
@@ -965,7 +965,7 @@ u32 GFL_FontGetBlockHeight(const StrBuf *stringBuffer, Font *font) {
     return GFL_FontGetCharHeight(font) * (lines + 1);
 }
 
-u16 GFL_StringCommandGetWordSetCommandCount(const StrBuf *stringBuffer) {
+u16 GFL_StringCommandGetWordSetCommandCount(const StringBuf *stringBuffer) {
     const u16 *str;
     u16 count = 0;
 
@@ -984,7 +984,7 @@ u16 GFL_StringCommandGetWordSetCommandCount(const StrBuf *stringBuffer) {
     return count;
 }
 
-u8 GFL_StringCommandCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 index) {
+u8 GFL_StringCommandCountLinesUntilWordSetIndex(const StringBuf *stringBuffer, u8 index) {
     const u16 *str;
     u16 lines = 0;
 
@@ -1006,7 +1006,7 @@ u8 GFL_StringCommandCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 i
     return 0;
 }
 
-u8 GFL_StringCommandGetStringWidthUntilWordSetIndex(const StrBuf *stringBuffer, u8 index, Font *font, u32 spacing) {
+u8 GFL_StringCommandGetStringWidthUntilWordSetIndex(const StringBuf *stringBuffer, u8 index, Font *font, u32 spacing) {
     u32 width = 0;
     const u16 *str = GFL_StringBufGetStringPtr(stringBuffer);
 
@@ -1047,7 +1047,7 @@ u32 GFL_StringCommandGetCommandCategory(const u16 *cmd) {
     return 0xff;
 }
 
-void GFL_StringCommandBuild(StrBuf *stringBuffer, u32 category, u16 index, u8 paramCount, const u16 *params) {
+void GFL_StringCommandBuild(StringBuf *stringBuffer, u32 category, u16 index, u8 paramCount, const u16 *params) {
     u8 i;
 
     GFL_StringBufAppend(stringBuffer, STRCMD_CHAR);
@@ -1080,7 +1080,7 @@ const u16 *GFL_StringCommandSkipCommand(const u16 *cmd) {
 }
 
 // The size a string takes in the queue, in 4-byte steps, and with its renderer and link
-static u32 PrintQueue_GetStringSize(const StrBuf *stringBuffer) {
+static u32 PrintQueue_GetStringSize(const StringBuf *stringBuffer) {
     u32 size = (GFL_StringBufGetCharCount(stringBuffer) + 1) * 2;
 
     while (size & 3) {
@@ -1089,7 +1089,7 @@ static u32 PrintQueue_GetStringSize(const StrBuf *stringBuffer) {
     return size;
 }
 
-static u32 PrintQueue_GetJobSize(const StrBuf *stringBuffer) {
+static u32 PrintQueue_GetJobSize(const StringBuf *stringBuffer) {
     return PrintQueue_GetStringSize(stringBuffer) + sizeof(TextRenderer) + sizeof(TextRenderer *);
 }
 
@@ -1102,7 +1102,7 @@ static u32 PrintQueue_GetFreeSize(PrintQueue *queue) {
 }
 
 // Adds the string and a copy of the renderer, and links them after the last one
-static void PrintQueue_Enqueue(PrintQueue *queue, TextRenderer *renderer, const StrBuf *stringBuffer) {
+static void PrintQueue_Enqueue(PrintQueue *queue, TextRenderer *renderer, const StringBuf *stringBuffer) {
     const u16 *str = GFL_StringBufGetStringPtr(stringBuffer);
     const u16 *queued = PrintQueue_Write(queue, str, PrintQueue_GetStringSize(stringBuffer), sizeof(u16));
     TextRenderer *job = PrintQueue_Write(queue, renderer, sizeof(TextRenderer), sizeof(TextRenderer));

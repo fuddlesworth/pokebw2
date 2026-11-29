@@ -54,10 +54,10 @@ typedef struct {
 // The list of the videos and the icons of their Pokémon
 typedef struct {
     ListMenuOption *p_list_data;
-    BrList *p_list;
+    BattleRecorderList *p_list;
     WordSet *p_word;
-    BrBallEffect *ballMain;
-    BrBallEffect *ballSub;
+    BattleRecorderBallEffect *ballMain;
+    BattleRecorderBallEffect *ballSub;
     u16 plt;
     u16 cel;
     // The icons' graphics, a ring of rows that starts at characterTop
@@ -68,15 +68,15 @@ typedef struct {
 } BattleRecorderBattleVideoRankList;
 
 typedef struct {
-    BmpOamSys *bmpoam;
-    BrBtn *button;
-    BrMsgWin *captionWindow;
-    BrMsgWin *titleWindow;
-    BrSeq *seq;
+    BmpOamSystem *bmpoam;
+    BattleRecorderButton *button;
+    BattleRecorderMessageWindow *captionWindow;
+    BattleRecorderMessageWindow *titleWindow;
+    BattleRecorderSequence *seq;
     PrintQueue *que;
     HeapID heapId;
-    BrBallEffect *ballEffect[2];
-    BrMsgWin *text;
+    BattleRecorderBallEffect *ballEffect[2];
+    BattleRecorderMessageWindow *text;
     BattleRecorderBattleVideoRankList list;
     u32 cnt;
     BOOL isListCreated;
@@ -87,18 +87,27 @@ typedef struct {
 static BOOL BattleRecorderBattleVideoRank_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoRank_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoRank_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderBattleVideoRank_SequenceCreate(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoRank_SequenceDelete(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoRank_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoRank_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoRank_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoRank_SequenceConnect(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoRank_SequenceDownloadEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBattleVideoRank_SequenceCreate(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs);
+static void BattleRecorderBattleVideoRank_SequenceDelete(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs);
+static void BattleRecorderBattleVideoRank_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs);
+static void BattleRecorderBattleVideoRank_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs);
+static void BattleRecorderBattleVideoRank_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs);
+static void BattleRecorderBattleVideoRank_SequenceDownload(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                           void *p_work_adrs);
+static void BattleRecorderBattleVideoRank_SequenceConnect(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs);
+static void BattleRecorderBattleVideoRank_SequenceDownloadEnd(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                              void *p_work_adrs);
 static void BattleRecorderBattleVideoRankList_Init(BattleRecorderBattleVideoRankList *p_work,
-                                                   BattleRecorderOutlineData *p_outline, BrRes *res,
-                                                   CellActorUnit *unit, BrBallEffect *ballMain, BrBallEffect *ballSub,
-                                                   BattleRecorderListPosition *pos, HeapID heapId);
+                                                   BattleRecorderOutlineData *p_outline, BattleRecorderResource *res,
+                                                   CellActorUnit *unit, BattleRecorderBallEffect *ballMain,
+                                                   BattleRecorderBallEffect *ballSub, BattleRecorderListPosition *pos,
+                                                   HeapID heapId);
 static void BattleRecorderBattleVideoRankList_Exit(BattleRecorderBattleVideoRankList *p_work);
 static void BattleRecorderBattleVideoRankList_Main(BattleRecorderBattleVideoRankList *p_work, HeapID heapId);
 static u32 BattleRecorderBattleVideoRankList_GetSelect(const BattleRecorderBattleVideoRankList *cp_work);
@@ -220,10 +229,11 @@ static BOOL BattleRecorderBattleVideoRank_ProcMain(GameProc *proc, u32 *state, v
 }
 
 // Makes the list, the return button and the windows
-static void BattleRecorderBattleVideoRank_SequenceCreate(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoRank_SequenceCreate(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs) {
     BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     BOOL ret;
@@ -266,7 +276,8 @@ static void BattleRecorderBattleVideoRank_SequenceCreate(BrSeq *p_seqwk, u32 *p_
     BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoRank_SequenceFadeIn);
 }
 
-static void BattleRecorderBattleVideoRank_SequenceDelete(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoRank_SequenceDelete(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs) {
     BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
 
     BattleRecorderBattleVideoRankList_Exit(&p_work->list);
@@ -288,7 +299,8 @@ static void BattleRecorderBattleVideoRank_SequenceDelete(BrSeq *p_seqwk, u32 *p_
     BattleRecorderSequence_End(p_seqwk);
 }
 
-static void BattleRecorderBattleVideoRank_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoRank_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
@@ -313,7 +325,8 @@ static void BattleRecorderBattleVideoRank_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_
     }
 }
 
-static void BattleRecorderBattleVideoRank_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoRank_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -338,7 +351,8 @@ static void BattleRecorderBattleVideoRank_SequenceFadeOut(BrSeq *p_seqwk, u32 *p
     }
 }
 
-static void BattleRecorderBattleVideoRank_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoRank_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs) {
     BattleRecorderBattleVideoRankWork *p_work = p_work_adrs;
     u32 x;
     u32 y;
@@ -377,7 +391,8 @@ static void BattleRecorderBattleVideoRank_SequenceMain(BrSeq *p_seqwk, u32 *p_se
 }
 
 // Downloads the list. Without one, a message stays until the screen is touched and the screen ends
-static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoRank_SequenceDownload(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                           void *p_work_adrs) {
     enum {
         SEQUENCE_DOWNLOAD_START,
         SEQUENCE_DOWNLOAD_WAIT,
@@ -508,7 +523,8 @@ static void BattleRecorderBattleVideoRank_SequenceDownload(BrSeq *p_seqwk, u32 *
 }
 
 // Shows the message of the download
-static void BattleRecorderBattleVideoRank_SequenceConnect(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoRank_SequenceConnect(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs) {
     enum {
         SEQUENCE_INIT,
         SEQUENCE_FADEIN_START,
@@ -553,7 +569,8 @@ static void BattleRecorderBattleVideoRank_SequenceConnect(BrSeq *p_seqwk, u32 *p
 }
 
 // Fades the message of the download out to show the list
-static void BattleRecorderBattleVideoRank_SequenceDownloadEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoRank_SequenceDownloadEnd(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                              void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -580,11 +597,12 @@ static void BattleRecorderBattleVideoRank_SequenceDownloadEnd(BrSeq *p_seqwk, u3
 
 // Makes the list, an item for each video with its place and its player's name, and the icons of the first videos
 static void BattleRecorderBattleVideoRankList_Init(BattleRecorderBattleVideoRankList *p_work,
-                                                   BattleRecorderOutlineData *p_outline, BrRes *res,
-                                                   CellActorUnit *unit, BrBallEffect *ballMain, BrBallEffect *ballSub,
-                                                   BattleRecorderListPosition *pos, HeapID heapId) {
+                                                   BattleRecorderOutlineData *p_outline, BattleRecorderResource *res,
+                                                   CellActorUnit *unit, BattleRecorderBallEffect *ballMain,
+                                                   BattleRecorderBallEffect *ballSub, BattleRecorderListPosition *pos,
+                                                   HeapID heapId) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     int i;
 
     font = BattleRecorderResource_GetFont(res);
@@ -603,9 +621,9 @@ static void BattleRecorderBattleVideoRankList_Init(BattleRecorderBattleVideoRank
 
     {
         BattleRecorderListParam param = sBattleRecorderBattleVideoRankListParam;
-        StrBuf *rank;
-        StrBuf *src;
-        StrBuf *name;
+        StringBuf *rank;
+        StringBuf *src;
+        StringBuf *name;
 
         param.cp_list = (const BattleRecorderListItem *)p_work->p_list_data;
         param.list_max = p_outline->data_num;

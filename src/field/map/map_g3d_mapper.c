@@ -780,7 +780,7 @@ void FieldG3DMapper_SetupBlackCityWhiteForest(FieldG3DMapper *mapper, CityState 
     FieldBlackCityWhiteForest_Setup(mapper->blackCityWhiteForest, city, isOther, mapper->heapId);
 }
 
-ResortMapCreateWork *FieldG3DMapper_GetJoinAvenueMap(FieldG3DMapper *mapper) {
+JoinAvenueMapCreateWork *FieldG3DMapper_GetJoinAvenueMap(FieldG3DMapper *mapper) {
     return mapper->joinAvenueMap;
 }
 
@@ -814,7 +814,7 @@ FieldPropSystem *FieldChunkContext_GetPropSystem(FieldChunkContext *context) {
     return context->propSystem;
 }
 
-ResortMapCreateWork *FieldChunkContext_GetJoinAvenueMap(FieldChunkContext *context) {
+JoinAvenueMapCreateWork *FieldChunkContext_GetJoinAvenueMap(FieldChunkContext *context) {
     return context->joinAvenueMap;
 }
 

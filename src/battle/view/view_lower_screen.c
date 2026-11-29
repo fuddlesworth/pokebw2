@@ -79,11 +79,11 @@ typedef struct BattleViewLowerScreenTargetList {
     u8 pos[6];
 } BattleViewLowerScreenTargetList;
 
-struct BtlvScd {
+struct BattleViewLowerScreen {
     u8 unk00[8];
     Font *font;                            // 0x08
-    StrBuf *stringBuffer;                  // 0x0C 0x80 characters, never used
-    BtlClient *client;                     // 0x10
+    StringBuf *stringBuffer;               // 0x0C 0x80 characters, never used
+    BattleClient *client;                  // 0x10
     PrintQueue *printQueue;                // 0x14
     u8 unk18[8];                           // 0x18
     BattleViewSubProc procs[NUMBER_PROCS]; // 0x20 a stack of the procedures that are running; the last one runs
@@ -94,31 +94,31 @@ struct BtlvScd {
     BattleAction *action;               // 0x70 the choice of the player
     u32 unk74;                          // 0x74 only cleared
     u8 unk78[4];
-    BtlvSelectTargetParam *targetParam;      // 0x7C the mons of a rotation battle
-    BattleViewLowerScreenTargetList targets; // 0x80
-    u8 targetChosen;                         // 0x89
-    u8 moveRange;                            // 0x8A the move's target type
-    u8 slot;                                 // 0x8B the number of the mon choosing this turn
-    s8 fadeFrom;                             // 0x8C the fade's brightness, which nothing reads
-    s8 fadeTo;                               // 0x8D
-    s8 fadeStep;                             // 0x8E
-    u8 keyCursorFlag;                        // 0x8F set by the input when the player uses the keys
-    u8 lowerScreenState;                     // 0x90
-    u8 shooterEnergy;                        // 0x91 the Wonder Launcher's points
-    u8 step : 7;                             // 0x92 the step of the forced quit
-    u8 forceQuit : 1;                        //      set while it runs
-    u8 yesNoSequence;                        // 0x93
-    u8 typeCount;                            // 0x94
-    u32 typeMask;                            // 0x98
-    u32 answer;                              // 0x9C the answer of the yes/no screen
-    BOOL noCancel;                           // 0xA0
-    u32 result;                              // 0xA4 the command, or the demo's end
-    BtlvCore *core;                          // 0xA8 only stored
-    BtlMainModule *mainModule;               // 0xAC
-    BtlPokeCon *pokemonCon;                  // 0xB0
-    BattleParty *party;                      // 0xB4 the client's own
-    HeapID heapId;                           // 0xB8
-    BtlvInput *input;                        // 0xBC
+    BattleViewSelectTargetParam *targetParam; // 0x7C the mons of a rotation battle
+    BattleViewLowerScreenTargetList targets;  // 0x80
+    u8 targetChosen;                          // 0x89
+    u8 moveRange;                             // 0x8A the move's target type
+    u8 slot;                                  // 0x8B the number of the mon choosing this turn
+    s8 fadeFrom;                              // 0x8C the fade's brightness, which nothing reads
+    s8 fadeTo;                                // 0x8D
+    s8 fadeStep;                              // 0x8E
+    u8 keyCursorFlag;                         // 0x8F set by the input when the player uses the keys
+    u8 lowerScreenState;                      // 0x90
+    u8 shooterEnergy;                         // 0x91 the Wonder Launcher's points
+    u8 step : 7;                              // 0x92 the step of the forced quit
+    u8 forceQuit : 1;                         //      set while it runs
+    u8 yesNoSequence;                         // 0x93
+    u8 typeCount;                             // 0x94
+    u32 typeMask;                             // 0x98
+    u32 answer;                               // 0x9C the answer of the yes/no screen
+    BOOL noCancel;                            // 0xA0
+    u32 result;                               // 0xA4 the command, or the demo's end
+    BattleViewCore *core;                     // 0xA8 only stored
+    BattleMainModule *mainModule;             // 0xAC
+    BattlePokemonCon *pokemonCon;             // 0xB0
+    BattleParty *party;                       // 0xB4 the client's own
+    HeapID heapId;                            // 0xB8
+    BattleViewInput *input;                   // 0xBC
 }; // size 0xC0
 
 // The screens' buttons (the command screen's, the move screen's, its Shift variant for the side mons of a triple
@@ -127,66 +127,66 @@ struct BtlvScd {
 // the battle, the range (as MOVE_TARGET_*: Single flashes each panel alone, Distant is TARGET_RANGE_DISTANT) and the
 // user's place on the player's side, Left, Center or Right, where they differ by it. They are declared in the order
 // that makes MWCC's size sort lay .rodata out as the game's
-static const BtlvInputKeyStop sTargetStopsTripleAll[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleAll[2] = {
     { { 5, 1, 0, 4, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 5, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleUserOrAlly[3] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleUserOrAlly[3] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 0, 4 },
     { { 2, 2, 2, 2, -1, -1 }, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE, 2, 4 },
     { { 4, 4, 4, 4, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleUserSide[2] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleUserSide[2] = {
     { { 0, 2, 0, 2, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
     { { 4, 4, 4, 4, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleAllyCenter[3] = {
+static const BattleViewInputKeyStop sTargetStopsTripleAllyCenter[3] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 0, 6 },
     { { 4, 4, 4, 4, -1, -1 }, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE, 4, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleAllAdjacentCenter[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleAllAdjacentCenter[2] = {
     { { 5, 1, 0, 4, 4, 0 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 5, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleFoes[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleFoes[2] = {
     { { 5, 1, 5, 1, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 5, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleFoeLeft[3] = {
+static const BattleViewInputKeyStop sTargetStopsTripleFoeLeft[3] = {
     { { 5, 5, 5, 5, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 5, 6 },
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE, 3, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleAllAdjacentRight[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleAllAdjacentRight[2] = {
     { { 3, 1, 2, 2, -1, 1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 3, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleFoeCenter[4] = {
+static const BattleViewInputKeyStop sTargetStopsTripleFoeCenter[4] = {
     { { 5, 5, 5, 5, -1, -1 }, KEY_CURSOR_NONE, 3, KEY_CURSOR_NONE, 1, 5, 6 },
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 3, 0, 2, 3, 6 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 3, 1, KEY_CURSOR_NONE, 1, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sCommandStops[4] = {
+static const BattleViewInputKeyStop sCommandStops[4] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -1, 1, 2, 0, -3 },
     { { 1, 1, 1, 1, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 3, 1, -3 },
     { { 2, 2, 2, 2, -1, -1 }, 0, KEY_CURSOR_NONE, 3, KEY_CURSOR_NONE, 2, -3 },
     { { 3, 3, 3, 3, -1, -1 }, 0, KEY_CURSOR_NONE, 1, 2, 3, -3 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleUserSide[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleUserSide[2] = {
     { { 0, 4, 0, 4, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleLeft[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleLeft[2] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleAdjacentFoesRight[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleAdjacentFoesRight[2] = {
     { { 3, 1, 3, 1, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 3, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleAdjacentFoesLeft[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleAdjacentFoesLeft[2] = {
     { { 5, 3, 5, 3, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 5, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
@@ -202,49 +202,49 @@ static const TouchRect sTargetRectsDouble[6] = {
     { 0x58, 0x80, 0x00, 0x80 }, { 0x20, 0x58, 0x80, 0xff }, { 0x58, 0x80, 0x80, 0xff },
     { 0x20, 0x58, 0x00, 0x80 }, { 0x90, 0xc0, 0xb0, 0xff }, { TOUCH_RECT_END, 0x00, 0x00, 0x00 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleSelectedLeft[4] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleSelectedLeft[4] = {
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 3, KEY_CURSOR_NONE, 1, 3, 4 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE, 1, 4 },
     { { 2, 2, 2, 2, -1, -1 }, 1, 3, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 2, 4 },
     { { 4, 4, 4, 4, -1, -1 }, -2, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleAllAdjacentLeft[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleAllAdjacentLeft[2] = {
     { { 5, 3, 5, 2, 2, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 5, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
 static const s32 sTargetFlashRowsTripleSingle[7] = { 0x400, 0x200, 0x800, 0x100, 0x1000, 0x80, 0x10 };
 static const s32 sTargetFlashRowsTripleAllAdjacentLeft[7] = { 0x980, 0x980, 0x980, 0x980, 0x980, 0x980, 0x10 };
 static const s32 sTargetFlashRowsTripleAllAdjacentCenter[7] = { 0x1780, 0x1780, 0x1780, 0x1780, 0x1780, 0x1780, 0x10 };
-static const BtlvInputKeyStop sTargetStopsTripleCenter[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleCenter[2] = {
     { { 2, 2, 2, 2, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 2, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleFoes[2] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleFoes[2] = {
     { { 3, 1, 3, 1, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 3, 4 },
     { { 4, 4, 4, 4, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleRight[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleRight[2] = {
     { { 4, 4, 4, 4, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleSelectedRight[4] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleSelectedRight[4] = {
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 3, 4 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 3, 0, KEY_CURSOR_NONE, 1, 4 },
     { { 0, 0, 0, 0, -1, -1 }, 0, 3, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
     { { 4, 4, 4, 4, -1, -1 }, -2, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleUserOrAllyLeft[3] = {
+static const BattleViewInputKeyStop sTargetStopsTripleUserOrAllyLeft[3] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 0, 6 },
     { { 2, 2, 2, 2, -1, -1 }, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE, 2, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleSelectedLeft[4] = {
+static const BattleViewInputKeyStop sTargetStopsTripleSelectedLeft[4] = {
     { { 5, 5, 5, 5, -1, -1 }, KEY_CURSOR_NONE, 3, KEY_CURSOR_NONE, 1, 5, 6 },
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE, 3, 6 },
     { { 2, 2, 2, 2, -1, -1 }, 1, 3, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 2, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -2, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sYesNoStops[2] = {
+static const BattleViewInputKeyStop sYesNoStops[2] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 1 },
     { { 1, 1, 1, 1, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 1, 1 },
 };
@@ -271,42 +271,42 @@ static const TouchRect sTargetRectsTriple[8] = {
     { 0x20, 0x58, 0x58, 0xa8 }, { 0x58, 0x80, 0xa8, 0xf8 },           { 0x20, 0x58, 0x08, 0x58 },
     { 0x90, 0xc0, 0xb0, 0xff }, { TOUCH_RECT_END, 0x00, 0x00, 0x00 },
 };
-static const BtlvInputKeyStop sMoveStops[5] = {
+static const BattleViewInputKeyStop sMoveStops[5] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 0, 4 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 3, 0, KEY_CURSOR_NONE, 1, 4 },
     { { 2, 2, 2, 2, -1, -1 }, 0, 4, KEY_CURSOR_NONE, 3, 2, 4 },
     { { 3, 3, 3, 3, -1, -1 }, 1, 4, 2, KEY_CURSOR_NONE, 3, 4 },
     { { 4, 4, 4, 4, -1, -1 }, -2, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleAllAdjacentRight[2] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleAllAdjacentRight[2] = {
     { { 3, 1, 0, 1, -1, 0 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 3, 4 },
     { { 4, 4, 4, 4, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleFoe[3] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleFoe[3] = {
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 3, 4 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE, 1, 4 },
     { { 4, 4, 4, 4, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleLeft[2] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleLeft[2] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
     { { 4, 4, 4, 4, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleAllyOuter[2] = {
+static const BattleViewInputKeyStop sTargetStopsTripleAllyOuter[2] = {
     { { 2, 2, 2, 2, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 2, 6 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleSelectedRight[4] = {
+static const BattleViewInputKeyStop sTargetStopsTripleSelectedRight[4] = {
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 3, 6 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 3, 0, KEY_CURSOR_NONE, 1, 6 },
     { { 2, 2, 2, 2, -1, -1 }, 0, 3, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 2, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleUserOrAllyRight[3] = {
+static const BattleViewInputKeyStop sTargetStopsTripleUserOrAllyRight[3] = {
     { { 2, 2, 2, 2, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 2, 6 },
     { { 4, 4, 4, 4, -1, -1 }, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE, 4, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleSelectedCenter[6] = {
+static const BattleViewInputKeyStop sTargetStopsTripleSelectedCenter[6] = {
     { { 5, 5, 5, 5, -1, -1 }, KEY_CURSOR_NONE, 3, KEY_CURSOR_NONE, 1, 5, 6 },
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 5, 0, 2, 3, 6 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 4, 1, KEY_CURSOR_NONE, 1, 6 },
@@ -314,15 +314,15 @@ static const BtlvInputKeyStop sTargetStopsTripleSelectedCenter[6] = {
     { { 4, 4, 4, 4, -1, -1 }, 2, 5, 3, KEY_CURSOR_NONE, 4, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleAllAdjacentLeft[2] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleAllAdjacentLeft[2] = {
     { { 3, 1, 3, 2, 2, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 3, 4 },
     { { 4, 4, 4, 4, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleRight[2] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleRight[2] = {
     { { 2, 2, 2, 2, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 2, 4 },
     { { 4, 4, 4, 4, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sMoveStopsShift[6] = {
+static const BattleViewInputKeyStop sMoveStopsShift[6] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 0, 4 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 3, 0, KEY_CURSOR_NONE, 1, 4 },
     { { 2, 2, 2, 2, -1, -1 }, 0, 5, KEY_CURSOR_NONE, 3, 2, 4 },
@@ -330,7 +330,7 @@ static const BtlvInputKeyStop sMoveStopsShift[6] = {
     { { 4, 4, 4, 4, -1, -1 }, 3, KEY_CURSOR_NONE, 5, KEY_CURSOR_NONE, 4, 4 },
     { { 5, 5, 5, 5, -1, -1 }, 2, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 5, 4 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleDistantLeft[6] = {
+static const BattleViewInputKeyStop sTargetStopsTripleDistantLeft[6] = {
     { { 5, 5, 5, 5, -1, -1 }, KEY_CURSOR_NONE, 5, KEY_CURSOR_NONE, 1, 5, 6 },
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 3, 0, 2, 3, 6 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 4, 1, KEY_CURSOR_NONE, 1, 6 },
@@ -338,13 +338,13 @@ static const BtlvInputKeyStop sTargetStopsTripleDistantLeft[6] = {
     { { 4, 4, 4, 4, -1, -1 }, 2, 5, 3, KEY_CURSOR_NONE, 4, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleUserOrAllyCenter[4] = {
+static const BattleViewInputKeyStop sTargetStopsTripleUserOrAllyCenter[4] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 3, KEY_CURSOR_NONE, 1, 0, 6 },
     { { 2, 2, 2, 2, -1, -1 }, KEY_CURSOR_NONE, 3, 0, 2, 2, 6 },
     { { 4, 4, 4, 4, -1, -1 }, KEY_CURSOR_NONE, 3, 1, KEY_CURSOR_NONE, 4, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleDistantRight[6] = {
+static const BattleViewInputKeyStop sTargetStopsTripleDistantRight[6] = {
     { { 5, 5, 5, 5, -1, -1 }, KEY_CURSOR_NONE, 3, KEY_CURSOR_NONE, 1, 5, 6 },
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 4, 0, 2, 3, 6 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 5, 1, KEY_CURSOR_NONE, 1, 6 },
@@ -352,16 +352,16 @@ static const BtlvInputKeyStop sTargetStopsTripleDistantRight[6] = {
     { { 2, 2, 2, 2, -1, -1 }, 2, 5, 3, KEY_CURSOR_NONE, 2, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsTripleFoeRight[3] = {
+static const BattleViewInputKeyStop sTargetStopsTripleFoeRight[3] = {
     { { 3, 3, 3, 3, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 3, 6 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE, 1, 6 },
     { { 6, 6, 6, 6, -1, -1 }, -1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 6, 6 },
 };
-static const BtlvInputKeyStop sTargetStopsDoubleAll[2] = {
+static const BattleViewInputKeyStop sTargetStopsDoubleAll[2] = {
     { { 3, 1, 0, 2, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 3, 4 },
     { { 4, 4, 4, 4, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 4 },
 };
-static const BtlvInputKeyStop sRecorderStops[3] = {
+static const BattleViewInputKeyStop sRecorderStops[3] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 2, 0, KEY_CURSOR_NONE },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE },
     { { 2, 2, 2, 2, -1, -1 }, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 1, 2, KEY_CURSOR_NONE },
@@ -419,7 +419,7 @@ const u8 BATTLE_VIEW_LOWER_SCREEN_TARGET_STOP_COUNTS_TRIPLE[3][15] = {
     { 4, 3, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6 },
 };
 static const u8 sTargetButtonViewPosition[6] = { 2, 3, 4, 5, 6, 7 };
-const BtlvInputKeyStop *BATTLE_VIEW_LOWER_SCREEN_TARGET_STOPS_DOUBLE[2][15] = {
+const BattleViewInputKeyStop *BATTLE_VIEW_LOWER_SCREEN_TARGET_STOPS_DOUBLE[2][15] = {
     { sTargetStopsDoubleSelectedLeft, sTargetStopsDoubleUserOrAlly, sTargetStopsDoubleRight, sTargetStopsDoubleFoe,
       sTargetStopsDoubleAllAdjacentLeft, sTargetStopsDoubleFoes, sTargetStopsDoubleUserSide, sTargetStopsDoubleLeft,
       sTargetStopsDoubleAll, sTargetStopsDoubleLeft, sTargetStopsDoubleAll, sTargetStopsDoubleFoes,
@@ -466,7 +466,7 @@ static const BattleViewInputButtonSet *sTargetButtonSetsTriple[3][15] = {
       &sTargetButtonsTripleAll, &sTargetButtonsTripleFoes, &sTargetButtonsTripleUserSide, &sTargetButtonsTripleSingle,
       &sTargetButtonsTripleSingle },
 };
-const BtlvInputKeyStop *BATTLE_VIEW_LOWER_SCREEN_TARGET_STOPS_TRIPLE[3][15] = {
+const BattleViewInputKeyStop *BATTLE_VIEW_LOWER_SCREEN_TARGET_STOPS_TRIPLE[3][15] = {
     { sTargetStopsTripleSelectedLeft, sTargetStopsTripleUserOrAllyLeft, sTargetStopsTripleAllyOuter,
       sTargetStopsTripleFoeLeft, sTargetStopsTripleAllAdjacentLeft, sTargetStopsTripleAdjacentFoesLeft,
       sTargetStopsTripleUserSide, sTargetStopsTripleLeft, sTargetStopsTripleAll, sTargetStopsTripleLeft,
@@ -496,10 +496,11 @@ static const BattleViewInputButtonSet *sTargetButtonSetsDouble[2][15] = {
       &sTargetButtonsDoubleSingle },
 };
 
-static void BattleViewLowerScreen_Nop(BtlvScd *lowerScreen);
-static void BattleViewLowerScreen_ClearProcs(BtlvScd *lowerScreen);
-static void BattleViewLowerScreen_PushProc(BtlvScd *lowerScreen, BattleViewSubProcFn init, BattleViewSubProcFn main);
-static BOOL BattleViewLowerScreen_RunProcs(BtlvScd *lowerScreen);
+static void BattleViewLowerScreen_Nop(BattleViewLowerScreen *lowerScreen);
+static void BattleViewLowerScreen_ClearProcs(BattleViewLowerScreen *lowerScreen);
+static void BattleViewLowerScreen_PushProc(BattleViewLowerScreen *lowerScreen, BattleViewSubProcFn init,
+                                           BattleViewSubProcFn main);
+static BOOL BattleViewLowerScreen_RunProcs(BattleViewLowerScreen *lowerScreen);
 static BOOL BattleViewLowerScreen_CommandInit(s32 *seq, void *arg);
 static BOOL BattleViewLowerScreen_CommandMain(s32 *seq, void *arg);
 static BOOL BattleViewLowerScreen_FingerDemoMain(s32 *seq, void *arg);
@@ -508,26 +509,30 @@ static BOOL BattleViewLowerScreen_MoveMain(s32 *seq, void *arg);
 static BOOL BattleViewLowerScreen_RotationInit(s32 *seq, void *arg);
 static BOOL BattleViewLowerScreen_RotationMain(s32 *seq, void *arg);
 static void BattleViewLowerScreen_ClearTargetList(BattleViewLowerScreenTargetList *list);
-static void BattleViewLowerScreen_FillSelectTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+static void BattleViewLowerScreen_FillSelectTargets(BattleViewLowerScreenTargetList *list, BattleMainModule *mainModule,
                                                     u16 positionFlags);
-static void BattleViewLowerScreen_FillGroupTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+static void BattleViewLowerScreen_FillGroupTargets(BattleViewLowerScreenTargetList *list, BattleMainModule *mainModule,
                                                    u16 positionFlags);
-static void BattleViewLowerScreen_FillSideTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+static void BattleViewLowerScreen_FillSideTargets(BattleViewLowerScreenTargetList *list, BattleMainModule *mainModule,
                                                   u16 positionFlags);
-static void BattleViewLowerScreen_AddFarTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+static void BattleViewLowerScreen_AddFarTargets(BattleViewLowerScreenTargetList *list, BattleMainModule *mainModule,
                                                 u16 move, u8 pos);
 static BOOL BattleViewLowerScreen_GetTargetPosition(BattleViewLowerScreenTargetList *list, u32 button,
-                                                    BtlMainModule *mainModule, u8 *outPosition);
-static void BattleViewLowerScreen_SetTargetScreen(const u8 *positions, u8 count, u32 kind, BtlvScd *lowerScreen);
-static void BattleViewLowerScreen_ShowTargetScreen(BattleViewLowerScreenTargetList *list, BtlvScd *lowerScreen);
+                                                    BattleMainModule *mainModule, u8 *outPosition);
+static void BattleViewLowerScreen_SetTargetScreen(const u8 *positions, u8 count, u32 kind,
+                                                  BattleViewLowerScreen *lowerScreen);
+static void BattleViewLowerScreen_ShowTargetScreen(BattleViewLowerScreenTargetList *list,
+                                                   BattleViewLowerScreen *lowerScreen);
 static BOOL BattleViewLowerScreen_TargetInit(s32 *seq, void *arg);
 static BOOL BattleViewLowerScreen_TargetMain(s32 *seq, void *arg);
-static void BattleViewLowerScreen_BuildTargetList(BattleViewLowerScreenTargetList *list, BtlvScd *lowerScreen);
+static void BattleViewLowerScreen_BuildTargetList(BattleViewLowerScreenTargetList *list,
+                                                  BattleViewLowerScreen *lowerScreen);
 
-BtlvScd *BattleViewLowerScreen_Create(BtlvCore *core, BtlMainModule *mainModule, BtlPokeCon *pokemonCon,
-                                      TCBExManager *tcbManager, Font *font, BtlClient *client, u32 lowerScreenState,
-                                      HeapID heapId) {
-    BtlvScd *lowerScreen = GFL_HeapAllocate(heapId, sizeof(BtlvScd), TRUE, "btlv_scd.c", 204);
+BattleViewLowerScreen *BattleViewLowerScreen_Create(BattleViewCore *core, BattleMainModule *mainModule,
+                                                    BattlePokemonCon *pokemonCon, TCBExManager *tcbManager, Font *font,
+                                                    BattleClient *client, u32 lowerScreenState, HeapID heapId) {
+    BattleViewLowerScreen *lowerScreen =
+        GFL_HeapAllocate(heapId, sizeof(BattleViewLowerScreen), TRUE, "btlv_scd.c", 204);
 
     lowerScreen->core = core;
     lowerScreen->mainModule = mainModule;
@@ -551,7 +556,7 @@ BtlvScd *BattleViewLowerScreen_Create(BtlvCore *core, BtlMainModule *mainModule,
     return lowerScreen;
 }
 
-void BattleViewLowerScreen_CreateInput(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_CreateInput(BattleViewLowerScreen *lowerScreen) {
     GameData *gameData = GetGameData(lowerScreen->mainModule);
     u32 rule = BattleSetup_GetBattleStyle(lowerScreen->mainModule);
     u32 battleType = BattleSetup_GetBattleType(lowerScreen->mainModule);
@@ -567,57 +572,57 @@ void BattleViewLowerScreen_CreateInput(BtlvScd *lowerScreen) {
     BattleViewLowerScreen_Nop(lowerScreen);
 }
 
-void BattleViewLowerScreen_StartFadeOut(BtlvScd *lowerScreen, u32 mode) {
+void BattleViewLowerScreen_StartFadeOut(BattleViewLowerScreen *lowerScreen, u32 mode) {
     lowerScreen->fadeFrom = 0;
     lowerScreen->fadeTo = -16;
     lowerScreen->fadeStep = -1;
     BattleViewInput_StartPaletteFade(lowerScreen->input, mode);
 }
 
-void BattleViewLowerScreen_StartFadeIn(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_StartFadeIn(BattleViewLowerScreen *lowerScreen) {
     lowerScreen->fadeFrom = -16;
     lowerScreen->fadeTo = 0;
     lowerScreen->fadeStep = 1;
     BattleViewInput_StartFadeInWithGraphics(lowerScreen->input);
 }
 
-BOOL BattleViewLowerScreen_IsFadeDone(BtlvScd *lowerScreen) {
+BOOL BattleViewLowerScreen_IsFadeDone(BattleViewLowerScreen *lowerScreen) {
     if (!BattleViewInput_IsFading(lowerScreen->input)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BattleViewLowerScreen_OnFadeOutDone(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_OnFadeOutDone(BattleViewLowerScreen *lowerScreen) {
 }
 
-void BattleViewLowerScreen_OnFadeInStart(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_OnFadeInStart(BattleViewLowerScreen *lowerScreen) {
     BattleViewLowerScreen_Nop(lowerScreen);
 }
 
-static void BattleViewLowerScreen_Nop(BtlvScd *lowerScreen) {
+static void BattleViewLowerScreen_Nop(BattleViewLowerScreen *lowerScreen) {
 }
 
-void BattleViewLowerScreen_ResetScreenIfShown(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_ResetScreenIfShown(BattleViewLowerScreen *lowerScreen) {
     if (BattleViewInput_GetScreen(lowerScreen->input) != BATTLE_VIEW_INPUT_SCREEN_STANDBY) {
         BattleViewLowerScreen_ResetScreen(lowerScreen);
     }
 }
 
-void BattleViewLowerScreen_ResetScreen(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_ResetScreen(BattleViewLowerScreen *lowerScreen) {
     BattleViewInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_STANDBY, NULL);
     BattleViewEffect_GaugeAction(8);
     BattleViewEffect_StopIdleEffect();
 }
 
-BOOL BattleViewLowerScreen_IsIdle(BtlvScd *lowerScreen) {
+BOOL BattleViewLowerScreen_IsIdle(BattleViewLowerScreen *lowerScreen) {
     if (!BattleViewInput_IsBusy(lowerScreen->input)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BattleViewLowerScreen_Delete(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_Delete(BattleViewLowerScreen *lowerScreen) {
     GameData_SetBattleKeyCursorFlag(GetGameData(lowerScreen->mainModule), lowerScreen->keyCursorFlag);
     PrintQueue_Free(lowerScreen->printQueue);
     GFL_StringBufFree(lowerScreen->stringBuffer);
@@ -625,7 +630,7 @@ void BattleViewLowerScreen_Delete(BtlvScd *lowerScreen) {
     GFL_HeapFree(lowerScreen);
 }
 
-static void BattleViewLowerScreen_ClearProcs(BtlvScd *lowerScreen) {
+static void BattleViewLowerScreen_ClearProcs(BattleViewLowerScreen *lowerScreen) {
     int i;
 
     for (i = 0; i < NUMBER_PROCS; i++) {
@@ -637,7 +642,8 @@ static void BattleViewLowerScreen_ClearProcs(BtlvScd *lowerScreen) {
     lowerScreen->numberProcs = 0;
 }
 
-static void BattleViewLowerScreen_PushProc(BtlvScd *lowerScreen, BattleViewSubProcFn init, BattleViewSubProcFn main) {
+static void BattleViewLowerScreen_PushProc(BattleViewLowerScreen *lowerScreen, BattleViewSubProcFn init,
+                                           BattleViewSubProcFn main) {
     BattleViewSubProc *proc = &lowerScreen->procs[lowerScreen->numberProcs++];
 
     proc->init = init;
@@ -647,7 +653,7 @@ static void BattleViewLowerScreen_PushProc(BtlvScd *lowerScreen, BattleViewSubPr
 }
 
 // Runs the procedure on top of the stack, and returns TRUE only when there is none
-static BOOL BattleViewLowerScreen_RunProcs(BtlvScd *lowerScreen) {
+static BOOL BattleViewLowerScreen_RunProcs(BattleViewLowerScreen *lowerScreen) {
     BattleViewSubProc *proc;
     BOOL done;
 
@@ -681,8 +687,8 @@ static BOOL BattleViewLowerScreen_RunProcs(BtlvScd *lowerScreen) {
     return TRUE;
 }
 
-void BattleViewLowerScreen_StartCommandSelect(BtlvScd *lowerScreen, BattleMon *mon, u8 slot, u8 shooterEnergy,
-                                              BattleAction *action) {
+void BattleViewLowerScreen_StartCommandSelect(BattleViewLowerScreen *lowerScreen, BattleMon *mon, u8 slot,
+                                              u8 shooterEnergy, BattleAction *action) {
     lowerScreen->mon = mon;
     lowerScreen->action = action;
     lowerScreen->result = BATTLE_VIEW_COMMAND_NONE;
@@ -691,7 +697,8 @@ void BattleViewLowerScreen_StartCommandSelect(BtlvScd *lowerScreen, BattleMon *m
     BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_CommandInit, BattleViewLowerScreen_CommandMain);
 }
 
-void BattleViewLowerScreen_StartCommandDemo(BtlvScd *lowerScreen, BattleMon *mon, u8 slot, BattleAction *action) {
+void BattleViewLowerScreen_StartCommandDemo(BattleViewLowerScreen *lowerScreen, BattleMon *mon, u8 slot,
+                                            BattleAction *action) {
     lowerScreen->mon = mon;
     lowerScreen->action = action;
     lowerScreen->result = BATTLE_VIEW_COMMAND_NONE;
@@ -700,14 +707,14 @@ void BattleViewLowerScreen_StartCommandDemo(BtlvScd *lowerScreen, BattleMon *mon
                                    BattleViewLowerScreen_FingerDemoMain);
 }
 
-u32 BattleViewLowerScreen_GetCommandResult(BtlvScd *lowerScreen) {
+u32 BattleViewLowerScreen_GetCommandResult(BattleViewLowerScreen *lowerScreen) {
     if (BattleViewLowerScreen_RunProcs(lowerScreen)) {
         return lowerScreen->result;
     }
     return BATTLE_VIEW_COMMAND_NONE;
 }
 
-void BattleViewLowerScreen_StartMoveSelect(BtlvScd *lowerScreen, BattleMon *mon, BattleAction *action) {
+void BattleViewLowerScreen_StartMoveSelect(BattleViewLowerScreen *lowerScreen, BattleMon *mon, BattleAction *action) {
     lowerScreen->mon = mon;
     lowerScreen->action = action;
     lowerScreen->result = 0;
@@ -715,7 +722,7 @@ void BattleViewLowerScreen_StartMoveSelect(BtlvScd *lowerScreen, BattleMon *mon,
     BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_MoveInit, BattleViewLowerScreen_MoveMain);
 }
 
-void BattleViewLowerScreen_StartRotationSelect(BtlvScd *lowerScreen, BtlvSelectTargetParam *param,
+void BattleViewLowerScreen_StartRotationSelect(BattleViewLowerScreen *lowerScreen, BattleViewSelectTargetParam *param,
                                                BattleAction *action) {
     lowerScreen->result = 0;
     lowerScreen->targetParam = param;
@@ -727,38 +734,38 @@ void BattleViewLowerScreen_StartRotationSelect(BtlvScd *lowerScreen, BtlvSelectT
     BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_RotationInit, BattleViewLowerScreen_RotationMain);
 }
 
-BOOL BattleViewLowerScreen_IsDone(BtlvScd *lowerScreen) {
+BOOL BattleViewLowerScreen_IsDone(BattleViewLowerScreen *lowerScreen) {
     return BattleViewLowerScreen_RunProcs(lowerScreen);
 }
 
-void BattleViewLowerScreen_ResumeMoveSelect(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_ResumeMoveSelect(BattleViewLowerScreen *lowerScreen) {
     BattleViewLowerScreen_PushProc(lowerScreen, NULL, lowerScreen->moveSelectMain);
 }
 
-void BattleViewLowerScreen_StartMoveDemo(BtlvScd *lowerScreen, BattleMon *mon, BattleAction *action) {
+void BattleViewLowerScreen_StartMoveDemo(BattleViewLowerScreen *lowerScreen, BattleMon *mon, BattleAction *action) {
     lowerScreen->mon = mon;
     lowerScreen->action = action;
     lowerScreen->result = 0;
     BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_MoveInit, BattleViewLowerScreen_FingerDemoMain);
 }
 
-void BattleViewLowerScreen_StartTargetSelect(BtlvScd *lowerScreen, BattleMon *mon, BattleAction *action) {
+void BattleViewLowerScreen_StartTargetSelect(BattleViewLowerScreen *lowerScreen, BattleMon *mon, BattleAction *action) {
     lowerScreen->mon = mon;
     lowerScreen->action = action;
     BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_TargetInit, BattleViewLowerScreen_TargetMain);
 }
 
-BOOL BattleViewLowerScreen_IsTargetSelectDone(BtlvScd *lowerScreen) {
+BOOL BattleViewLowerScreen_IsTargetSelectDone(BattleViewLowerScreen *lowerScreen) {
     return BattleViewLowerScreen_RunProcs(lowerScreen);
 }
 
-void BattleViewLowerScreen_CancelProcs(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_CancelProcs(BattleViewLowerScreen *lowerScreen) {
     BattleViewLowerScreen_ClearProcs(lowerScreen);
 }
 
 // Sets up the command screen: which of the mons on the field can battle, and the party icons
 static BOOL BattleViewLowerScreen_CommandInit(s32 *seq, void *arg) {
-    BtlvScd *lowerScreen = arg;
+    BattleViewLowerScreen *lowerScreen = arg;
     BattleViewInputCommandParam param;
     BattleParty *parties[2] = { NULL, NULL };
     u16 counts[2] = { 0, 0 };
@@ -899,7 +906,7 @@ static BOOL BattleViewLowerScreen_CommandInit(s32 *seq, void *arg) {
 }
 
 static BOOL BattleViewLowerScreen_CommandMain(s32 *seq, void *arg) {
-    BtlvScd *lowerScreen = arg;
+    BattleViewLowerScreen *lowerScreen = arg;
     s32 input;
 
     switch (*seq) {
@@ -928,7 +935,7 @@ static BOOL BattleViewLowerScreen_CommandMain(s32 *seq, void *arg) {
 }
 
 static BOOL BattleViewLowerScreen_FingerDemoMain(s32 *seq, void *arg) {
-    BtlvScd *lowerScreen = arg;
+    BattleViewLowerScreen *lowerScreen = arg;
     BOOL done = BattleViewInput_FingerDemoMain(lowerScreen->input);
 
     if (done == TRUE) {
@@ -938,7 +945,7 @@ static BOOL BattleViewLowerScreen_FingerDemoMain(s32 *seq, void *arg) {
 }
 
 static BOOL BattleViewLowerScreen_MoveInit(s32 *seq, void *arg) {
-    BtlvScd *lowerScreen = arg;
+    BattleViewLowerScreen *lowerScreen = arg;
     BattleViewInputMoveParam param;
     u16 count;
     u16 i;
@@ -965,9 +972,9 @@ static BOOL BattleViewLowerScreen_MoveInit(s32 *seq, void *arg) {
 }
 
 static BOOL BattleViewLowerScreen_MoveMain(s32 *seq, void *arg) {
-    BtlvScd *lowerScreen = arg;
+    BattleViewLowerScreen *lowerScreen = arg;
     const BattleViewInputButtonSet *set;
-    const BtlvInputKeyStop *stops;
+    const BattleViewInputKeyStop *stops;
     s32 input;
     u8 pos;
     BOOL flagged;
@@ -1011,7 +1018,7 @@ static BOOL BattleViewLowerScreen_MoveMain(s32 *seq, void *arg) {
 }
 
 static BOOL BattleViewLowerScreen_RotationInit(s32 *seq, void *arg) {
-    BtlvScd *lowerScreen = arg;
+    BattleViewLowerScreen *lowerScreen = arg;
     BattleViewInputRotationParam param;
     int i;
     int j;
@@ -1027,7 +1034,7 @@ static BOOL BattleViewLowerScreen_RotationInit(s32 *seq, void *arg) {
 }
 
 static BOOL BattleViewLowerScreen_RotationMain(s32 *seq, void *arg) {
-    BtlvScd *lowerScreen = arg;
+    BattleViewLowerScreen *lowerScreen = arg;
     u8 slot;
     s32 button;
     u16 move;
@@ -1065,25 +1072,25 @@ static void BattleViewLowerScreen_ClearTargetList(BattleViewLowerScreenTargetLis
     MI_CpuFill8(list, 0, sizeof(*list));
 }
 
-static void BattleViewLowerScreen_FillSelectTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+static void BattleViewLowerScreen_FillSelectTargets(BattleViewLowerScreenTargetList *list, BattleMainModule *mainModule,
                                                     u16 positionFlags) {
     list->selectCount = ExpandPositionFlags(mainModule, positionFlags, list->pos);
 }
 
-static void BattleViewLowerScreen_FillGroupTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+static void BattleViewLowerScreen_FillGroupTargets(BattleViewLowerScreenTargetList *list, BattleMainModule *mainModule,
                                                    u16 positionFlags) {
     list->count = ExpandPositionFlags(mainModule, positionFlags, list->pos);
     list->kind = TARGETS_GROUP;
 }
 
-static void BattleViewLowerScreen_FillSideTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+static void BattleViewLowerScreen_FillSideTargets(BattleViewLowerScreenTargetList *list, BattleMainModule *mainModule,
                                                   u16 positionFlags) {
     list->count = ExpandPositionFlags(mainModule, positionFlags, list->pos);
     list->kind = TARGETS_SIDE;
 }
 
 // Adds the far positions that a move of a triple battle reaches
-static void BattleViewLowerScreen_AddFarTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+static void BattleViewLowerScreen_AddFarTargets(BattleViewLowerScreenTargetList *list, BattleMainModule *mainModule,
                                                 u16 move, u8 pos) {
     u8 far;
 
@@ -1096,7 +1103,7 @@ static void BattleViewLowerScreen_AddFarTargets(BattleViewLowerScreenTargetList 
 
 // Whether the target screen's button is one of the targets, and its position
 static BOOL BattleViewLowerScreen_GetTargetPosition(BattleViewLowerScreenTargetList *list, u32 button,
-                                                    BtlMainModule *mainModule, u8 *outPosition) {
+                                                    BattleMainModule *mainModule, u8 *outPosition) {
     u8 i;
 
     if (list->selectCount != 0) {
@@ -1113,7 +1120,8 @@ static BOOL BattleViewLowerScreen_GetTargetPosition(BattleViewLowerScreenTargetL
 }
 
 // The callers pass the list's kind, which the code doesn't read
-static void BattleViewLowerScreen_SetTargetScreen(const u8 *positions, u8 count, u32 kind, BtlvScd *lowerScreen) {
+static void BattleViewLowerScreen_SetTargetScreen(const u8 *positions, u8 count, u32 kind,
+                                                  BattleViewLowerScreen *lowerScreen) {
     BattleViewInputTargetParam param;
     u16 move = lowerScreen->action->bits.move;
 
@@ -1158,7 +1166,8 @@ static void BattleViewLowerScreen_SetTargetScreen(const u8 *positions, u8 count,
     BattleViewInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_TARGET, &param);
 }
 
-static void BattleViewLowerScreen_ShowTargetScreen(BattleViewLowerScreenTargetList *list, BtlvScd *lowerScreen) {
+static void BattleViewLowerScreen_ShowTargetScreen(BattleViewLowerScreenTargetList *list,
+                                                   BattleViewLowerScreen *lowerScreen) {
     if (list->selectCount != 0) {
         BattleViewLowerScreen_SetTargetScreen(list->pos, list->selectCount, TARGETS_SELECT, lowerScreen);
     } else if (list->kind == TARGETS_GROUP) {
@@ -1168,12 +1177,12 @@ static void BattleViewLowerScreen_ShowTargetScreen(BattleViewLowerScreenTargetLi
     }
 }
 
-BOOL BattleViewLowerScreen_IsTargetChosen(BtlvScd *lowerScreen) {
+BOOL BattleViewLowerScreen_IsTargetChosen(BattleViewLowerScreen *lowerScreen) {
     return lowerScreen->targetChosen;
 }
 
 static BOOL BattleViewLowerScreen_TargetInit(s32 *seq, void *arg) {
-    BtlvScd *lowerScreen = arg;
+    BattleViewLowerScreen *lowerScreen = arg;
 
     BattleViewLowerScreen_BuildTargetList(&lowerScreen->targets, lowerScreen);
     if (BattleSetup_GetBattleStyle(lowerScreen->mainModule) == BTL_STYLE_TRIPLE) {
@@ -1197,9 +1206,9 @@ static BOOL BattleViewLowerScreen_TargetInit(s32 *seq, void *arg) {
 }
 
 static BOOL BattleViewLowerScreen_TargetMain(s32 *seq, void *arg) {
-    BtlvScd *lowerScreen = arg;
+    BattleViewLowerScreen *lowerScreen = arg;
     const BattleViewInputButtonSet *set;
-    const BtlvInputKeyStop *stops;
+    const BattleViewInputKeyStop *stops;
     u8 pos;
     u8 index;
     u8 range;
@@ -1243,7 +1252,8 @@ static BOOL BattleViewLowerScreen_TargetMain(s32 *seq, void *arg) {
     return FALSE;
 }
 
-static void BattleViewLowerScreen_BuildTargetList(BattleViewLowerScreenTargetList *list, BtlvScd *lowerScreen) {
+static void BattleViewLowerScreen_BuildTargetList(BattleViewLowerScreenTargetList *list,
+                                                  BattleViewLowerScreen *lowerScreen) {
     u16 move = lowerScreen->action->bits.move;
     u32 range = PML_MoveGetParam(move, MOVE_PARAM_TARGET);
     u8 pos = MonIDToBattlePosition(lowerScreen->mainModule, lowerScreen->pokemonCon, GetMonID(lowerScreen->mon));
@@ -1304,11 +1314,11 @@ static void BattleViewLowerScreen_BuildTargetList(BattleViewLowerScreenTargetLis
     }
 }
 
-void BattleViewLowerScreen_ShowRotationScreen(BtlvScd *lowerScreen, BattleViewInputRotationParam *param) {
+void BattleViewLowerScreen_ShowRotationScreen(BattleViewLowerScreen *lowerScreen, BattleViewInputRotationParam *param) {
     BattleViewInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_ROTATION, param);
 }
 
-BOOL BattleViewLowerScreen_PollRotationInput(BtlvScd *lowerScreen, u8 *button) {
+BOOL BattleViewLowerScreen_PollRotationInput(BattleViewLowerScreen *lowerScreen, u8 *button) {
     s32 input = BattleViewInput_CheckInput(lowerScreen->input, NULL, NULL);
 
     if (input != -1) {
@@ -1318,18 +1328,18 @@ BOOL BattleViewLowerScreen_PollRotationInput(BtlvScd *lowerScreen, u8 *button) {
     return FALSE;
 }
 
-void BattleViewLowerScreen_HideRotationScreen(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_HideRotationScreen(BattleViewLowerScreen *lowerScreen) {
     BattleViewInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_STANDBY, NULL);
     BattleViewEffect_GaugeAction(8);
     BattleViewEffect_StopIdleEffect();
 }
 
-void BattleViewLowerScreen_ShowYesNumber(BtlvScd *lowerScreen, void *param) {
+void BattleViewLowerScreen_ShowYesNumber(BattleViewLowerScreen *lowerScreen, void *param) {
     BattleViewInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_YES_NUMBER, param);
     lowerScreen->yesNoSequence = YES_NO_SEQUENCE_SELECT;
 }
 
-BOOL BattleViewLowerScreen_PollYesNumber(BtlvScd *lowerScreen, u32 *answer) {
+BOOL BattleViewLowerScreen_PollYesNumber(BattleViewLowerScreen *lowerScreen, u32 *answer) {
     s32 input;
 
     switch (lowerScreen->yesNoSequence) {
@@ -1351,18 +1361,18 @@ BOOL BattleViewLowerScreen_PollYesNumber(BtlvScd *lowerScreen, u32 *answer) {
     return FALSE;
 }
 
-u8 *BattleViewLowerScreen_GetKeyCursorFlag(BtlvScd *lowerScreen) {
+u8 *BattleViewLowerScreen_GetKeyCursorFlag(BattleViewLowerScreen *lowerScreen) {
     return &lowerScreen->keyCursorFlag;
 }
 
-void BattleViewLowerScreen_ForceQuitInput(BtlvScd *lowerScreen) {
+void BattleViewLowerScreen_ForceQuitInput(BattleViewLowerScreen *lowerScreen) {
     if (!lowerScreen->forceQuit) {
         lowerScreen->step = FORCE_QUIT_STEP_WAIT_INPUT;
         lowerScreen->forceQuit = TRUE;
     }
 }
 
-BOOL BattleViewLowerScreen_IsForceQuitInputDone(BtlvScd *lowerScreen) {
+BOOL BattleViewLowerScreen_IsForceQuitInputDone(BattleViewLowerScreen *lowerScreen) {
     switch (lowerScreen->step) {
     case FORCE_QUIT_STEP_WAIT_INPUT:
         if (!BattleViewInput_IsBusy(lowerScreen->input)) {
@@ -1387,22 +1397,23 @@ BOOL BattleViewLowerScreen_IsForceQuitInputDone(BtlvScd *lowerScreen) {
     return FALSE;
 }
 
-void BattleViewLowerScreen_ShowRecorderScreen(BtlvScd *lowerScreen, void *param) {
+void BattleViewLowerScreen_ShowRecorderScreen(BattleViewLowerScreen *lowerScreen, void *param) {
     BattleViewInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_RECORDER, param);
 }
 
-u32 BattleViewLowerScreen_CheckRecorderInput(BtlvScd *lowerScreen) {
+u32 BattleViewLowerScreen_CheckRecorderInput(BattleViewLowerScreen *lowerScreen) {
     return BattleViewInput_CheckInput(lowerScreen->input, &sRecorderButtons, sRecorderStops);
 }
 
-void BattleViewLowerScreen_SetTypeIconVisible(BtlvScd *lowerScreen, BOOL visible, int index, int sequence) {
+void BattleViewLowerScreen_SetTypeIconVisible(BattleViewLowerScreen *lowerScreen, BOOL visible, int index,
+                                              int sequence) {
     BattleViewInput_SetTypeIconVisible(lowerScreen->input, visible, index, sequence);
 }
 
-u32 BattleViewLowerScreen_GetTypeMask(BtlvScd *lowerScreen) {
+u32 BattleViewLowerScreen_GetTypeMask(BattleViewLowerScreen *lowerScreen) {
     return BattleViewInput_GetTypeMask(lowerScreen->input);
 }
 
-void BattleViewLowerScreen_StartTypeIconAnim(BtlvScd *lowerScreen, int index) {
+void BattleViewLowerScreen_StartTypeIconAnim(BattleViewLowerScreen *lowerScreen, int index) {
     BattleViewInput_StartTypeIconAnim(lowerScreen->input, index);
 }

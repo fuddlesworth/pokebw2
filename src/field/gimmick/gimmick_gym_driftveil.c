@@ -398,7 +398,7 @@ void DriftveilGym_PrepareFreight(GameSystem *gsys) {
 static void DriftveilGym_InitObjects(DriftveilGymWork *work) {
     u8 i;
     u16 actor;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     SRTMatrix *matrix;
 
     LoadFieldExpandObjData(work->expObj, &sGymDriftveilSceneSetup, 0);
@@ -633,7 +633,7 @@ static u8 DriftveilGym_FindPad(s16 x, s16 z, u32 direction) {
 
 // The pad's model tilts the way the player slides
 static void DriftveilGym_StartPadAnimation(FieldExpObjSystem *expObj, u32 pad, u32 direction) {
-    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 0, pad >> 1, ANIM_MAIN);
+    FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(expObj, 0, pad >> 1, ANIM_MAIN);
     fx32 step;
 
     if (FieldExpObjAnim_IsPaused(anm) == 1) {
@@ -654,7 +654,7 @@ static void DriftveilGym_StartPadAnimation(FieldExpObjSystem *expObj, u32 pad, u
 }
 
 static void DriftveilGym_StopPadAnimation(FieldExpObjSystem *expObj, u32 pad) {
-    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 0, pad >> 1, ANIM_MAIN);
+    FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(expObj, 0, pad >> 1, ANIM_MAIN);
 
     if (!FieldExpObjAnim_IsPaused(anm)) {
         FieldExpObjAnim_SetPaused(anm, TRUE);
@@ -665,7 +665,7 @@ static void DriftveilGym_StopPadAnimation(FieldExpObjSystem *expObj, u32 pad) {
 static void DriftveilGym_ShowPressedSwitches(DriftveilGymWork *work) {
     u8 i;
     u16 actor;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     for (i = 0; i < SWITCH_COUNT; i++) {
         if (work->pressed[i] == 1) {
@@ -683,7 +683,7 @@ static void DriftveilGym_ShowPressedSwitches(DriftveilGymWork *work) {
 
 static void DriftveilGym_PressSwitch(DriftveilGymWork *work, u32 index) {
     u16 actor;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     if (work->pressed[index] != 1) {
         work->pressed[index] = TRUE;
@@ -732,7 +732,7 @@ static GameEventReturnCode DriftveilGym_ElevatorEventCallback(GameEvent *event, 
     DriftveilGymWork *work = Field_GetGimmickWorkBlock(ev->field, GIMMICK_WORK_ID);
     FieldCamera *camera = Field_GetCameraSystem(ev->field);
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(ev->field);
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     switch (*state) {
     case ELEVATOR_STEP_START:
@@ -831,7 +831,7 @@ static GameEvent *DriftveilGym_CreateFreight(GameEvent *parent, GameSystem *gsys
     GameEvent *event =
         GameEvent_Create(gsys, parent, DriftveilGym_FreightEventCallback, sizeof(DriftveilGymFreightEvent));
     DriftveilGymFreightEvent *ev = GameEvent_GetData(event);
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     u32 model = ACTOR_FREIGHT_RIDER;
 

@@ -7,8 +7,8 @@
 // overlay 285's cursor. The file name is our guess, after the ROM's b_plist_main.c and b_plist_anm.c and the
 // b_plist_* files of the earlier games.
 
-static void BattlePartyListCursor_SetVisible(BPlistWork *work, BOOL visible);
-static void BattlePartyListCursor_Put(BPlistWork *work, int pos);
+static void BattlePartyListCursor_SetVisible(BattlePartyListWork *work, BOOL visible);
+static void BattlePartyListCursor_Put(BattlePartyListWork *work, int pos);
 static void BattlePartyListCursor_CallbackCursorOn(void *work, int pos, int previousPosition);
 static void BattlePartyListCursor_CallbackCursorOff(void *work, int pos, int previousPosition);
 static void BattlePartyListCursor_CallbackTouch(void *work, int pos, int previousPosition);
@@ -431,7 +431,7 @@ static const CursorMoveCallbacks sBattlePartyListCursorCallbacks = {
     BattlePartyListCursor_CallbackTouch,
 };
 
-void BattlePartyListCursor_Create(BPlistWork *work, u8 page, int pos) {
+void BattlePartyListCursor_Create(BattlePartyListWork *work, u8 page, int pos) {
     work->cursorMove = CursorMove_Create(sBattlePartyListPageCursorPositions[page], &sBattlePartyListCursorCallbacks,
                                          work, work->cursorVisible, pos, work->param->heapId);
     CursorMove_SetHideOnTouch(work->cursorMove);
@@ -439,21 +439,21 @@ void BattlePartyListCursor_Create(BPlistWork *work, u8 page, int pos) {
     BattlePartyListCursor_Put(work, pos);
 }
 
-void BattlePartyListCursor_Delete(BPlistWork *work) {
+void BattlePartyListCursor_Delete(BattlePartyListWork *work) {
     CursorMove_Delete(work->cursorMove);
 }
 
-void BattlePartyListCursor_ChangePage(BPlistWork *work, u8 page, int pos) {
+void BattlePartyListCursor_ChangePage(BattlePartyListWork *work, u8 page, int pos) {
     BattlePartyListCursor_Delete(work);
     BattlePartyListCursor_Create(work, page, pos);
 }
 
-static void BattlePartyListCursor_SetVisible(BPlistWork *work, BOOL visible) {
+static void BattlePartyListCursor_SetVisible(BattlePartyListWork *work, BOOL visible) {
     work->cursorVisible = visible;
     BattleAppCursor_SetVisible(work->cursor, visible);
 }
 
-static void BattlePartyListCursor_Put(BPlistWork *work, int pos) {
+static void BattlePartyListCursor_Put(BattlePartyListWork *work, int pos) {
     BattleAppCursor_SetPosition(work->cursor, CursorMove_GetData(work->cursorMove, pos));
 }
 

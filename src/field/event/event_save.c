@@ -11,7 +11,7 @@
 #include "system/game/game_event.h"
 #include "system/game/game_system.h"
 
-GameEvent *EventSave_Create(GameSystem *gsys, Field *field, u16 heapId, FieldMsgBG *messageBgSystem, u32 screenId,
+GameEvent *EventSave_Create(GameSystem *gsys, Field *field, u16 heapId, FieldMessageBG *messageBgSystem, u32 screenId,
                             u32 *result) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventSave_Callback, sizeof(EventSaveWork));
     EventSaveWork *work = GameEvent_GetData(event);
@@ -72,7 +72,7 @@ enum {
 GameEventReturnCode EventPrepareResidentActors_Callback(GameEvent *event, u32 *state, void *data) {
     PrepareResidentActorsWork *work = data;
     Field *field = work->field;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     FieldActor *player;
     FieldActor *actor;
     FieldActor *third;

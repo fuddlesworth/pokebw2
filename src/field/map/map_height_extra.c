@@ -136,7 +136,7 @@ enum {
 
 GameEventReturnCode EventCommError_RunCommExit(GameEvent *event, u32 *state, void *data) {
     GameSystem *gsys = GameEvent_GetGameSystem(event);
-    GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
     void *work;
 
     switch (*state) {

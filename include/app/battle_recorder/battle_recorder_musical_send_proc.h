@@ -9,12 +9,12 @@
 // BATTLE_RECORDER_PROCID_MUSICAL_SEND. The name is a guess: the ROM gives none
 
 typedef struct {
-    BrFade *fade;
-    BrSidebar *sidebar;
-    BrGraphic *graphic;
-    BrRes *res;
-    BrProcSys *procSystem;
-    BrNet *net;
+    BattleRecorderFade *fade;
+    BattleRecorderSidebar *sidebar;
+    BattleRecorderGraphic *graphic;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
+    BattleRecorderNet *net;
     GameData *gameData;
     // TRUE if the player chose to send the photo, FALSE if they went back, which makes the menu fade in differently
     BOOL isSend;

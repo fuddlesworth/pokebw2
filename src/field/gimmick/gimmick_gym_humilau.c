@@ -307,7 +307,7 @@ GameEvent *GymHumilau_CheckRide(GameSystem *gsys) {
 
 void GymHumilau_PlayLeaderSplash(GameSystem *gsys) {
     Field *field = GSYS_GetField(gsys);
-    MMSys *mmSystem = Field_GetActorSystem(field);
+    MMSystem *mmSystem = Field_GetActorSystem(field);
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
     VecFx32 pos;
     SRTMatrix *matrix;
@@ -319,7 +319,7 @@ void GymHumilau_PlayLeaderSplash(GameSystem *gsys) {
     matrix->translation.z = pos.z;
     FieldExpObj_SetActorHidden(expObj, 0, ACTOR_LEADER_SPLASH, FALSE);
     for (i = 0; i < 2; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 0, ACTOR_LEADER_SPLASH, i);
+        FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(expObj, 0, ACTOR_LEADER_SPLASH, i);
 
         FieldExpObj_SetAnim(expObj, 0, ACTOR_LEADER_SPLASH, i, TRUE);
         FieldExpObj_SetAnimFrame(expObj, 0, ACTOR_LEADER_SPLASH, i, 0);
@@ -330,7 +330,7 @@ void GymHumilau_PlayLeaderSplash(GameSystem *gsys) {
 
 void GymHumilau_PlayLeaderWaves(GameSystem *gsys) {
     Field *field = GSYS_GetField(gsys);
-    MMSys *mmSystem = Field_GetActorSystem(field);
+    MMSystem *mmSystem = Field_GetActorSystem(field);
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
     VecFx32 pos;
     SRTMatrix *matrix;
@@ -342,7 +342,7 @@ void GymHumilau_PlayLeaderWaves(GameSystem *gsys) {
     matrix->translation.z = pos.z;
     FieldExpObj_SetActorHidden(expObj, 0, ACTOR_LEADER_WAVES, FALSE);
     for (i = 0; i < 3; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 0, ACTOR_LEADER_WAVES, i);
+        FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(expObj, 0, ACTOR_LEADER_WAVES, i);
 
         FieldExpObj_SetAnim(expObj, 0, ACTOR_LEADER_WAVES, i, TRUE);
         FieldExpObj_SetAnimFrame(expObj, 0, ACTOR_LEADER_WAVES, i, 0);
@@ -357,7 +357,7 @@ static void GymHumilau_SetupObjects(HumilauGymWork *work) {
     u8 actor;
     u16 splash;
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     fx32 x, z;
     int j;
 
@@ -996,7 +996,7 @@ static void GymHumilau_StartTilt(HumilauGymWork *work, u8 slot) {
     };
     u16 *rotation = rotations[FieldPlayer_GetFaceDirection(player)];
     SRTMatrix *matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, platform);
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     MAT3_RotationEulerZYX(rotation[0], rotation[1], rotation[2], &matrix->rotation);
     anm = FieldExpObj_GetAnimInfo(work->expObj, 0, platform, ANIM_FLOAT);
@@ -1020,7 +1020,7 @@ static BOOL GymHumilau_IsTiltFinished(HumilauGymWork *work) {
 static void GymHumilau_EndTilt(HumilauGymWork *work) {
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(work->field);
     u16 platform = work->tiltPlatform;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     anm = FieldExpObj_GetAnimInfo(work->expObj, 0, platform, ANIM_TILT);
     FieldExpObj_SetAnim(expObj, 0, platform, ANIM_TILT, FALSE);
@@ -1080,7 +1080,7 @@ static void GymHumilau_PlaySplash(HumilauGymRideEvent *ev, int kind) {
     }
     FieldExpObj_SetActorHidden(expObj, 0, actor, FALSE);
     for (i = 0; i < 2; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 0, actor, i);
+        FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(expObj, 0, actor, i);
 
         FieldExpObj_SetAnim(expObj, 0, actor, i, TRUE);
         FieldExpObj_SetAnimFrame(expObj, 0, actor, i, 0);
@@ -1123,7 +1123,7 @@ static void GymHumilau_PlayWake(HumilauGymRideEvent *ev, u16 platform) {
         }
         FieldExpObj_SetActorHidden(expObj, 0, wake, FALSE);
         for (i = 0; i < 2; i++) {
-            FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 0, wake, i);
+            FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(expObj, 0, wake, i);
 
             FieldExpObj_SetAnim(expObj, 0, wake, i, TRUE);
             FieldExpObj_SetAnimFrame(expObj, 0, wake, i, 0);
@@ -1148,7 +1148,7 @@ static void GymHumilau_PlayStopSplash(HumilauGymRideEvent *ev, u16 platform, BOO
     matrix->translation.y = PLATFORM_Y;
     FieldExpObj_SetActorHidden(expObj, 0, actor, FALSE);
     for (i = 0; i < 2; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 0, actor, i);
+        FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(expObj, 0, actor, i);
 
         FieldExpObj_SetAnim(expObj, 0, actor, i, TRUE);
         FieldExpObj_SetAnimFrame(expObj, 0, actor, i, 0);
@@ -1243,7 +1243,7 @@ static void GymHumilau_EffectTask(TCB *tcb, void *data) {
     if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(effect->expObj, 0, effect->actor, 0))) {
         FieldExpObj_SetActorHidden(effect->expObj, 0, effect->actor, TRUE);
         for (; i < effect->animCount; i++) {
-            FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(effect->expObj, 0, effect->actor, i);
+            FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(effect->expObj, 0, effect->actor, i);
 
             FieldExpObj_SetAnim(effect->expObj, 0, effect->actor, i, FALSE);
             FieldExpObjAnim_SetPaused(anm, TRUE);

@@ -147,10 +147,10 @@ static void Box_PokemonIconDraw(WorldTradeWork *work);
 static void Box_PokemonIconSet(BoxPkm *pkm, CellActor *icon, CellActor *itemActor, u16 *no, int pos, ArcTool *handle,
                                Dpw_Tr_PokemonDataSimple *data, WorldTradePokemonBuf *pbuf);
 static void Box_NowBoxPageInfoGet(WorldTradeWork *work, int now);
-static BOOL Box_CheckPocket(PokeParty *party, BoxSaveAccessor *box, int tray, int pos);
+static BOOL Box_CheckPocket(PokemonParty *party, BoxSaveAccessor *box, int tray, int pos);
 static u32 Box_PokemonRibbonCheck(BoxPkm *pkm);
 static BOOL Box_PokemonNewItemCheck(BoxPkm *pkm);
-static int Box_PokemonCheck(PokeParty *party, BoxSaveAccessor *box, int tray, int pos);
+static int Box_PokemonCheck(PokemonParty *party, BoxSaveAccessor *box, int tray, int pos);
 static BOOL Box_CompareSearchData(Dpw_Tr_PokemonDataSimple *pokemon, Dpw_Tr_PokemonSearchData *search);
 static BOOL Box_WantPokemonCheck(BoxPkm *pkm, Dpw_Tr_PokemonSearchData *want);
 static void Box_MakeExchangePokemonData(Dpw_Tr_Data *dtd, WorldTradeWork *work);
@@ -458,7 +458,7 @@ static void Box_DelCellActor(WorldTradeWork *work) {
 }
 
 static void Box_BmpWindowInit(WorldTradeWork *work) {
-    BmpWin *win;
+    BmpWindow *win;
 
     work->subWindow = BmpWindow_CreateDynamic(3, 4, 0, 13, 3, 13, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->subWindow), 0);
@@ -1072,8 +1072,8 @@ static int Box_SubSequenceMessageClearWait(WorldTradeWork *work) {
 
 static void Box_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data,
                                         int winFlag) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageManager, messageNumber);
-    BmpWin *win;
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageManager, messageNumber);
+    BmpWindow *win;
 
     GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, str);
     if (winFlag == 0) {
@@ -1241,7 +1241,7 @@ BOOL WorldTrade_GetPPorPPP(int tray) {
     return FALSE;
 }
 
-BoxPkm *WorldTrade_GetPokemonPtr(PokeParty *party, BoxSaveAccessor *box, int tray, int pos) {
+BoxPkm *WorldTrade_GetPokemonPtr(PokemonParty *party, BoxSaveAccessor *box, int tray, int pos) {
     if (WorldTrade_GetPPorPPP(tray)) {
         if (pos > PokemonParty_GetPkmCount(party) - 1) {
             return NULL;
@@ -1251,7 +1251,7 @@ BoxPkm *WorldTrade_GetPokemonPtr(PokeParty *party, BoxSaveAccessor *box, int tra
     return BoxSaveAccessor_GetPkm(box, tray, pos);
 }
 
-int WorldTrade_GetBoxPokemonNumber(PokeParty *party, BoxSaveAccessor *box, int tray) {
+int WorldTrade_GetBoxPokemonNumber(PokemonParty *party, BoxSaveAccessor *box, int tray) {
     if (WorldTrade_GetPPorPPP(tray)) {
         return PokemonParty_GetPkmCount(party);
     }
@@ -1259,7 +1259,7 @@ int WorldTrade_GetBoxPokemonNumber(PokeParty *party, BoxSaveAccessor *box, int t
 }
 
 // Whether the Pokémon may leave: not the party's last one
-static BOOL Box_CheckPocket(PokeParty *party, BoxSaveAccessor *box, int tray, int pos) {
+static BOOL Box_CheckPocket(PokemonParty *party, BoxSaveAccessor *box, int tray, int pos) {
     if (WorldTrade_GetPPorPPP(tray) && PokemonParty_GetPkmCount(party) < 2) {
         return FALSE;
     }
@@ -1295,7 +1295,7 @@ static BOOL Box_PokemonNewItemCheck(BoxPkm *pkm) {
 }
 
 // 0 for no Pokémon, 2 for an egg, 1 for a Pokémon
-static int Box_PokemonCheck(PokeParty *party, BoxSaveAccessor *box, int tray, int pos) {
+static int Box_PokemonCheck(PokemonParty *party, BoxSaveAccessor *box, int tray, int pos) {
     BoxPkm *pkm = WorldTrade_GetPokemonPtr(party, box, tray, pos);
 
     if (pkm == NULL) {

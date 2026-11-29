@@ -9,27 +9,27 @@
 #include "system/join_avenue/join_avenue_layout.h"
 #include "system/zone/zone_data.h"
 
-ResortMapCreateWork *JoinAvenueMapCreate_Create(HeapID heapId) {
-    ResortMapCreateWork *work;
+JoinAvenueMapCreateWork *JoinAvenueMapCreate_Create(HeapID heapId) {
+    JoinAvenueMapCreateWork *work;
 
-    work = GFL_HeapAllocate(heapId, sizeof(ResortMapCreateWork), TRUE, "resort_mapcreate.c", 73);
+    work = GFL_HeapAllocate(heapId, sizeof(JoinAvenueMapCreateWork), TRUE, "resort_mapcreate.c", 73);
     work->heapId = heapId;
     work->zoneId = 0xffff;
     return work;
 }
 
-void JoinAvenueMapCreate_Free(ResortMapCreateWork *work) {
+void JoinAvenueMapCreate_Free(JoinAvenueMapCreateWork *work) {
     GFL_HeapFree(work);
 }
 
-void JoinAvenueMapCreate_Setup(ResortMapCreateWork *work, u16 zoneId, JoinAvenueInfo *info,
+void JoinAvenueMapCreate_Setup(JoinAvenueMapCreateWork *work, u16 zoneId, JoinAvenueInfo *info,
                                JoinAvenueOccupants *occupants) {
     work->zoneId = zoneId;
     work->info = info;
     work->occupants = occupants;
 }
 
-u32 JoinAvenueMapCreate_PatchChunk(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
+u32 JoinAvenueMapCreate_PatchChunk(JoinAvenueMapCreateWork *work, void *map, FieldPropSystem *propSystem,
                                    FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId) {
     if (IsZoneJoinAvenue(work->zoneId)) {
         return JoinAvenueMapCreate_PatchShops(work, map, propSystem, fieldChunk, propCount, chunkIndex, heapId);
@@ -37,10 +37,10 @@ u32 JoinAvenueMapCreate_PatchChunk(ResortMapCreateWork *work, void *map, FieldPr
     return propCount;
 }
 
-u32 JoinAvenueMapCreate_PatchShops(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
+u32 JoinAvenueMapCreate_PatchShops(JoinAvenueMapCreateWork *work, void *map, FieldPropSystem *propSystem,
                                    FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId) {
-    ResortShopData *shops = JoinAvenueShopData_Load(HEAPID_TAIL(work->heapId));
-    ResortBinary *table = JoinAvenueBinary_Load(3, 4, HEAPID_TAIL(work->heapId));
+    JoinAvenueShopData *shops = JoinAvenueShopData_Load(HEAPID_TAIL(work->heapId));
+    JoinAvenueBinary *table = JoinAvenueBinary_Load(3, 4, HEAPID_TAIL(work->heapId));
     s32 i;
     u16 column;
     u16 row;
@@ -93,9 +93,9 @@ u32 JoinAvenueMapCreate_PatchShops(ResortMapCreateWork *work, void *map, FieldPr
     return propCount;
 }
 
-void JoinAvenueMapCreate_MoveShopEntities(ResortMapCreateWork *work, EventData *eventData) {
-    ResortShopData *shops = JoinAvenueShopData_Load(HEAPID_TAIL(work->heapId));
-    ResortBinary *table = JoinAvenueBinary_Load(3, 4, HEAPID_TAIL(work->heapId));
+void JoinAvenueMapCreate_MoveShopEntities(JoinAvenueMapCreateWork *work, EventData *eventData) {
+    JoinAvenueShopData *shops = JoinAvenueShopData_Load(HEAPID_TAIL(work->heapId));
+    JoinAvenueBinary *table = JoinAvenueBinary_Load(3, 4, HEAPID_TAIL(work->heapId));
     s32 i;
     JoinAvenuePerson *person;
     u16 entity;

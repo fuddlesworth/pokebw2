@@ -98,7 +98,7 @@ typedef struct {
     int glowPhase;
     BOOL glowStart;
     Font *font;
-    MsgData *messageData[3];
+    MessageData *messageData[3];
 } PokedexDetailInfoWork;
 
 static BOOL PokedexDetailInfo_Init(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
@@ -212,7 +212,7 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSystem *sys, int *seq, void 
     switch (*seq) {
     case INFO_SEQUENCE_INIT: {
         u8 bg;
-        PokeDexSave *pokedex;
+        PokemonDexSave *pokedex;
         CellActorUnit *unit;
         BOOL national;
         u16 species;
@@ -667,7 +667,7 @@ static void PokedexDetailInfo_ResetButtons(PokedexDetailInfoParam *param, Pokede
 static void PokedexDetailInfo_GetPokemon(PokedexDetailInfoParam *param, PokedexDetailInfoWork *work,
                                          PokedexDetailCommon *common, u16 *species, u16 *form, u16 *sex, u16 *rare,
                                          u32 *personality, BOOL *caught, BOOL *languages) {
-    PokeDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
+    PokemonDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
     u16 shown = PokedexDetailCommon_GetSpecies(common);
     u32 shownForm;
     u32 shownSex;

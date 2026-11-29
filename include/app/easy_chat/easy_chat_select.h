@@ -14,7 +14,7 @@ typedef struct {
     // Set when the player backs out, and result is NULL
     BOOL cancel;
     // The phrase chosen
-    PMSData *result;
+    EasyChatData *result;
 } EasyChatSelectParam;
 
 extern const GameProcFunctions EASY_CHAT_SELECT_PROC_FUNCTIONS;

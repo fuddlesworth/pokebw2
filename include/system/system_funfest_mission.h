@@ -14,7 +14,7 @@
 #define FUNFEST_MISSION_SCORE_MAX 9999
 #define FUNFEST_MISSION_SECONDS_MAX 3599
 
-// The part of a Funfest mission that its beacons send, the first 0x14 bytes of a FestMissionConfig, packed
+// The part of a Funfest mission that its beacons send, the first 0x14 bytes of a FunfestMissionConfig, packed
 typedef struct {
     // FUNFEST_MISSION_NONE when there is no mission
     u32 index : 7;
@@ -58,7 +58,7 @@ typedef struct {
 // A Funfest mission at a level: what fest_mission_data.c's FunfestMission_Load fills from the missions' archive, and
 // the config that the festival keeps of the mission it runs (GetFunfestMissionCfg). A mission's beacons send its first
 // 0x14 bytes
-struct FestMissionConfig {
+struct FunfestMissionConfig {
     // words[0] and seed together tell one mission from another
     union {
         FunfestMissionInfo info;
@@ -78,28 +78,28 @@ struct FestMissionConfig {
     s64 startSeconds;
 }; // size: 0x2c
 
-FestMissionConfig *allocateForFunfestMission(HeapID heapId);
-void ClearFunfestMissionCfg(FestMissionConfig *config);
+FunfestMissionConfig *allocateForFunfestMission(HeapID heapId);
+void ClearFunfestMissionCfg(FunfestMissionConfig *config);
 // Copies a mission to start it, or to join it when joined is set
-void FunfestMissionConfig_Start(FestMissionConfig *config, const FestMissionConfig *src, u8 joined);
+void FunfestMissionConfig_Start(FunfestMissionConfig *config, const FunfestMissionConfig *src, u8 joined);
 // Starts the mission's time
-void FunfestMissionConfig_StartTimer(FestMissionConfig *config);
-void FunfestMissionConfig_Clear(FestMissionConfig *config);
-void UpdateFunfestMissionConfigSecondsTime(FestMissionConfig *config);
+void FunfestMissionConfig_StartTimer(FunfestMissionConfig *config);
+void FunfestMissionConfig_Clear(FunfestMissionConfig *config);
+void UpdateFunfestMissionConfigSecondsTime(FunfestMissionConfig *config);
 // The mission's seconds left
-u32 FunfestMissionConfig_GetSecondsLeft(FestMissionConfig *config);
+u32 FunfestMissionConfig_GetSecondsLeft(FunfestMissionConfig *config);
 // Whether the mission has 30 seconds left
-BOOL FunfestMissionConfig_HasTimeLeft(FestMissionConfig *config);
-BOOL isFunfestMissionAvailable(FestMissionConfig *config);
+BOOL FunfestMissionConfig_HasTimeLeft(FunfestMissionConfig *config);
+BOOL isFunfestMissionAvailable(FunfestMissionConfig *config);
 // Whether a log entry of this kind and value is of the mission's target
-BOOL FunfestMissionConfig_IsTarget(FestMissionConfig *config, u32 kind, u32 value);
+BOOL FunfestMissionConfig_IsTarget(FunfestMissionConfig *config, u32 kind, u32 value);
 // Adds count to the score when the entry is of the mission's target
-BOOL FunfestMissionConfig_AddScore(FestMissionConfig *config, u32 kind, u32 value, int count);
+BOOL FunfestMissionConfig_AddScore(FunfestMissionConfig *config, u32 kind, u32 value, int count);
 // Gives the mission more time, gain times, and returns the seconds given
-u32 FunfestMissionConfig_AddSeconds(FestMissionConfig *config, u16 gain);
+u32 FunfestMissionConfig_AddSeconds(FunfestMissionConfig *config, u16 gain);
 // Whether the two are the same mission
-BOOL FunfestMissionConfig_IsSame(const FestMissionConfig *config, const FestMissionConfig *other);
+BOOL FunfestMissionConfig_IsSame(const FunfestMissionConfig *config, const FunfestMissionConfig *other);
 // The mission of a beacon; FALSE when the beacon's type has none
-BOOL FunfestMissionConfig_FromBeacon(FestMissionConfig *config, const GameBeacon *beacon);
+BOOL FunfestMissionConfig_FromBeacon(FunfestMissionConfig *config, const GameBeacon *beacon);
 
 #endif // POKEBW2_SYSTEM_SYSTEM_FUNFEST_MISSION_H

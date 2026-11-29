@@ -26,11 +26,11 @@ int FunfestMissionLogFV_PushEntry(FunfestMissionLog *log, FunfestMissionLogEntry
 BOOL FunfestMissionLogFV_GetEntry(FunfestMissionLog *log, FunfestMissionLogEntry *dest, int offset);
 // The next Pass Power to offer the player, the player's own first, or PASS_POWER_NONE. `name` gets who gave it and
 // *received whether a beacon did
-u16 FunfestMissionLogFV_GetPassPower(FunfestMissionPassPowers *passPowers, StrBuf *name, int *received);
+u16 FunfestMissionLogFV_GetPassPower(FunfestMissionPassPowers *passPowers, StringBuf *name, int *received);
 // Drops the Pass Power that FunfestMissionLogFV_GetPassPower gave
 void FunfestMissionLogFV_RemovePassPower(FunfestMissionPassPowers *passPowers, BOOL received);
 
-void FunfestMissionLogEntryFV_GetText(FunfestMissionLogEntry *entry, StrBuf *dest);
+void FunfestMissionLogEntryFV_GetText(FunfestMissionLogEntry *entry, StringBuf *dest);
 // The player's look, from 8 on for a girl
 u8 FunfestMissionLogEntryFV_GetLook(FunfestMissionLogEntry *entry);
 u8 FunfestMissionLogEntryFV_GetGender(FunfestMissionLogEntry *entry);

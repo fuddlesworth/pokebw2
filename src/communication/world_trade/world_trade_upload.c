@@ -392,7 +392,7 @@ static void Upload_BgGraphicSet(WorldTradeWork *work) {
 }
 
 static void Upload_BmpWindowInit(WorldTradeWork *work) {
-    BmpWin *win;
+    BmpWindow *win;
 
     work->messageWindow = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0);
@@ -560,7 +560,7 @@ static int Upload_SubSequenceEvilCheckResult(WorldTradeWork *work) {
 }
 
 static int Upload_SubSequenceNameCheckStart(WorldTradeWork *work) {
-    StrBuf *name = GFL_StringBufCreate(8, HEAPID_WORLDTRADE);
+    StringBuf *name = GFL_StringBufCreate(8, HEAPID_WORLDTRADE);
     const u16 *str;
     u32 i;
 
@@ -598,9 +598,9 @@ static int Upload_SubSequenceNameCheckWait(WorldTradeWork *work) {
         if (bad) {
             // A bad name is replaced with the version's default
             u16 *dest = work->uploadPokemonData.name;
-            MsgData *messageData =
+            MessageData *messageData =
                 GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_WORLDTRADE);
-            StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
+            StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
             const u16 *src;
             int i;
 
@@ -1635,9 +1635,9 @@ static BOOL Upload_DuplicateCheck(WorldTradeWork *work) {
 // Replaces the original trainer's name, on the Pokémon and its mail, with the version's default, and resets the
 // nickname
 static void Upload_ReplaceBadName(PartyPkm *pkm, HeapID heapId) {
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_TAIL(heapId));
-    StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
+    StringBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
 
     GFL_MessageDataFree(messageData);
     setNicknameToNick(pkm);

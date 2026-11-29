@@ -97,15 +97,15 @@ typedef struct {
 } TitleSystem;
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     GFLBitmap *bitmap;
     PrintWindow print;
     BOOL unk10;
     Font *font;
     PrintQueue *printQueue;
     u32 unk1C;
-    MsgData *messageData;
-    StrBuf *stringBuffer;
+    MessageData *messageData;
+    StringBuf *stringBuffer;
     // Scrolls sub BG 2, one way in Black 2 and the other in White 2
     s32 scroll;
 } TitleBG;

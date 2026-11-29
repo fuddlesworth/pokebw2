@@ -52,7 +52,7 @@ enum {
 // The message of the musical's system messages that the communication waits with
 #define MUSICAL_SHOT_INFO_SYNC_ID 71
 
-struct MusShotInfo {
+struct MusicalShotInfo {
     HeapID heapId;
     u32 state;
     // Frames until the background scrolls again
@@ -62,17 +62,17 @@ struct MusShotInfo {
     MusicalShot *shot;
     MusicalSave *save;
     TCBExManager *tcbManager;
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     Font *font;
     PrintStream *stream;
-    MsgData *messageData;
-    StrBuf *messageString;
+    MessageData *messageData;
+    StringBuf *messageString;
     // Whether a message is in the print queue, to show the wait icon once it is printed
     BOOL printing;
     WaitIcon *waitIcon;
     PrintQueue *printQueue;
     AppTaskMenu *menu;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     // Overlay 211's communication work, or NULL
     MusCommWork *comm;
     CellActorUnit *cellActorUnit;
@@ -82,13 +82,13 @@ struct MusShotInfo {
     CellActor *returnButton;
 };
 
-static void MusicalShotInfo_InitGraphics(MusShotInfo *info);
+static void MusicalShotInfo_InitGraphics(MusicalShotInfo *info);
 static void MusicalShotInfo_InitBG(const BGSetup *setup, u8 bg, u8 mode);
-static void MusicalShotInfo_InitMessage(MusShotInfo *info);
-static void MusicalShotInfo_ExitMessage(MusShotInfo *info);
-static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 messageId);
-static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 messageId);
-static void MusicalShotInfo_CreateMenu(MusShotInfo *info);
+static void MusicalShotInfo_InitMessage(MusicalShotInfo *info);
+static void MusicalShotInfo_ExitMessage(MusicalShotInfo *info);
+static void MusicalShotInfo_PrintMessage(MusicalShotInfo *info, u32 messageId);
+static void MusicalShotInfo_PrintMessageNow(MusicalShotInfo *info, u32 messageId);
+static void MusicalShotInfo_CreateMenu(MusicalShotInfo *info);
 
 static const TouchRect MUSICAL_SHOT_INFO_RETURN_RECT[] = {
     { 168, 192, 232, 255 },
@@ -143,9 +143,9 @@ static const BGSetup MUSICAL_SHOT_INFO_BG7_SETUP = {
     FALSE,
 };
 
-MusShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave, MusCommWork *comm,
-                                    HeapID heapId) {
-    MusShotInfo *info = GFL_HeapAllocate(heapId, sizeof(MusShotInfo), TRUE, "mus_shot_info.c", 141);
+MusicalShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave, MusCommWork *comm,
+                                        HeapID heapId) {
+    MusicalShotInfo *info = GFL_HeapAllocate(heapId, sizeof(MusicalShotInfo), TRUE, "mus_shot_info.c", 141);
 
     info->heapId = heapId;
     info->askSave = askSave;
@@ -167,7 +167,7 @@ MusShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL a
     return info;
 }
 
-void MusicalShotInfo_Delete(MusShotInfo *info) {
+void MusicalShotInfo_Delete(MusicalShotInfo *info) {
     AppTaskMenuResource_Free(info->menuResource);
     if (info->askSave == FALSE) {
         CellActorSystem_FreePltt(info->returnPalette);
@@ -183,7 +183,7 @@ void MusicalShotInfo_Delete(MusShotInfo *info) {
     GFL_HeapFree(info);
 }
 
-void MusicalShotInfo_Main(MusShotInfo *info) {
+void MusicalShotInfo_Main(MusicalShotInfo *info) {
     u8 pos;
 
     switch (info->state) {
@@ -271,14 +271,14 @@ void MusicalShotInfo_Main(MusShotInfo *info) {
     }
 }
 
-BOOL MusicalShotInfo_IsFinished(MusShotInfo *info) {
+BOOL MusicalShotInfo_IsFinished(MusicalShotInfo *info) {
     if (info->state == MUSICAL_SHOT_INFO_STATE_END) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void MusicalShotInfo_InitGraphics(MusShotInfo *info) {
+static void MusicalShotInfo_InitGraphics(MusicalShotInfo *info) {
     ArcTool *arc;
 
     MusicalShotInfo_InitBG(&MUSICAL_SHOT_INFO_BG4_SETUP, 4, 0);
@@ -328,7 +328,7 @@ static void MusicalShotInfo_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
     GFL_BGSystemLoadScript(bg);
 }
 
-static void MusicalShotInfo_InitMessage(MusShotInfo *info) {
+static void MusicalShotInfo_InitMessage(MusicalShotInfo *info) {
     info->messageWindow = BmpWindow_CreateDynamic(4, 1, 1, 30, 4, 10, TRUE);
     BmpWindow_FlushChar(info->messageWindow);
     BmpWindow_FlushMap(info->messageWindow);
@@ -346,7 +346,7 @@ static void MusicalShotInfo_InitMessage(MusShotInfo *info) {
     info->printQueue = PrintQueue_CreateDefault(info->heapId);
 }
 
-static void MusicalShotInfo_ExitMessage(MusShotInfo *info) {
+static void MusicalShotInfo_ExitMessage(MusicalShotInfo *info) {
     PrintQueue_Clear(info->printQueue);
     PrintQueue_Free(info->printQueue);
     if (info->waitIcon != NULL) {
@@ -365,7 +365,7 @@ static void MusicalShotInfo_ExitMessage(MusShotInfo *info) {
     GFL_TCBExManagerFree(info->tcbManager);
 }
 
-static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 messageId) {
+static void MusicalShotInfo_PrintMessage(MusicalShotInfo *info, u32 messageId) {
     if (info->stream != NULL) {
         PrintStream_Delete(info->stream);
         info->stream = NULL;
@@ -381,7 +381,7 @@ static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 messageId) {
     BmpWindow_DrawFrame(info->messageWindow, TRUE, 1, 11);
 }
 
-static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 messageId) {
+static void MusicalShotInfo_PrintMessageNow(MusicalShotInfo *info, u32 messageId) {
     if (info->messageString != NULL) {
         GFL_StringBufFree(info->messageString);
         info->messageString = NULL;
@@ -393,7 +393,7 @@ static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 messageId) {
     BmpWindow_DrawFrame(info->messageWindow, TRUE, 1, 11);
 }
 
-static void MusicalShotInfo_CreateMenu(MusShotInfo *info) {
+static void MusicalShotInfo_CreateMenu(MusicalShotInfo *info) {
     AppTaskMenuItem items[2];
     AppTaskMenuInit init;
 

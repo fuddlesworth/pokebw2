@@ -37,7 +37,7 @@ struct WipeScreen {
     s32 seq;
     s32 screen;
     void *work;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
     WipeHBlank *hblank;
     u32 heapId;
     u16 color;

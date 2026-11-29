@@ -172,7 +172,7 @@ BOOL ScriptCommand_Menu_ListMenuAdd(VM *vm, FieldScriptEnv *env) {
     u16 messageId = VM_Read16(vm);
     u16 descriptionId = VM_Read16(vm);
     u16 value = ScriptReadAny(vm, env);
-    StrBuf *expanded = ScriptWork_GetMainStringBuf(work);
+    StringBuf *expanded = ScriptWork_GetMainStringBuf(work);
 
     AddItemToListMenu(env, messageId, descriptionId, value, expanded, ScriptWork_GetAltStringBuf(work));
     return FALSE;

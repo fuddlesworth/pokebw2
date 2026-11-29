@@ -24,7 +24,7 @@ static const BattleBagButton sBattleBagButtonLayouts[BATTLE_BAG_BUTTON_MAX] = {
     { 9, 16, 6 }, { 9, 16, 6 }, { 9, 16, 6 }, { 12, 5, 5 }, { 10, 5, 5 }, { 11, 5, 5 }, { 13, 25, 5 },
 };
 
-void BattleBagAnim_CreateButtons(BBagWork *work) {
+void BattleBagAnim_CreateButtons(BattleBagWork *work) {
     ArcTool *arc;
     u32 i;
 
@@ -52,12 +52,12 @@ void BattleBagAnim_CreateButtons(BBagWork *work) {
     BGWindowFrame_Put(work->buttons, BATTLE_BAG_BUTTON_NEXT_PAGE, 37, 19);
 }
 
-void BattleBagAnim_DeleteButtons(BBagWork *work) {
+void BattleBagAnim_DeleteButtons(BattleBagWork *work) {
     BGWindowFrame_Delete(work->buttons);
 }
 
 // Shows the buttons of a page, each in its palette row: 1 or 4 normal, 3 or 6 disabled
-void BattleBagAnim_PutPageButtons(BBagWork *work, u8 page) {
+void BattleBagAnim_PutPageButtons(BattleBagWork *work, u8 page) {
     u32 i;
 
     for (i = 0; i < BATTLE_BAG_BUTTON_MAX; i++) {
@@ -129,7 +129,7 @@ void BattleBagAnim_PutPageButtons(BBagWork *work, u8 page) {
     }
 }
 
-void BattleBagAnim_StartButtonAnim(BBagWork *work, u8 button) {
+void BattleBagAnim_StartButtonAnim(BattleBagWork *work, u8 button) {
     work->animSequence = BATTLE_BAG_BUTTON_ANIM_PRESS;
     work->animCount = 0;
     work->animButton = button;
@@ -138,7 +138,7 @@ void BattleBagAnim_StartButtonAnim(BBagWork *work, u8 button) {
 
 // Draws the pressed button in the pressed palette row (2, or 5 for the pockets and items) for 5 frames, then in the
 // normal one for 2
-void BattleBagAnim_MainButtonAnim(BBagWork *work) {
+void BattleBagAnim_MainButtonAnim(BattleBagWork *work) {
     u8 palette;
 
     if (work->animActive == FALSE) {

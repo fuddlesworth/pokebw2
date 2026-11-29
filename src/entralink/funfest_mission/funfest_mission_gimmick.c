@@ -21,24 +21,24 @@
 
 static BOOL FunfestMissionGimmick_IsInList(u16 value, const u16 *list, int count);
 static u16 FunfestMissionGimmick_RandomNotInList(u16 max, const u16 *list, int count);
-static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FunfestMissionWork *work);
-static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FunfestMissionWork *work, int index,
+static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FunfestGimmick *gimmick, FunfestMissionWork *work);
+static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FunfestGimmick *gimmick, FunfestMissionWork *work, int index,
                                                      const VecFx32 *position);
-static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FunfestMissionWork *work, int index,
+static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FunfestGimmick *gimmick, FunfestMissionWork *work, int index,
                                                      const RailPosition *position);
 static void FunfestMissionGimmick_DeletePersonActor(FunfestMissionWork *work, int index);
 
-void FunfestMissionGimmick_LoadActorResource(FesGimmick *gimmick, FunfestMissionWork *work) {
+void FunfestMissionGimmick_LoadActorResource(FunfestGimmick *gimmick, FunfestMissionWork *work) {
     FieldActorSystem_LoadStaticBillboardActor(gimmick->actors, FunfestMissionPeople_GetObjCode(work, gimmick->mission));
 }
 
-void FunfestMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FunfestMissionWork *work) {
+void FunfestMissionGimmick_RemoveBlockedPeople(FunfestGimmick *gimmick, FunfestMissionWork *work) {
     if (work->actorCount != 0) {
         FunfestMissionGimmick_DeleteBlockedPeople(gimmick, work);
     }
 }
 
-void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FunfestMissionWork *work, u16 zoneId, int index) {
+void FunfestMissionGimmick_RemovePerson(FunfestGimmick *gimmick, FunfestMissionWork *work, u16 zoneId, int index) {
     if (work->actorCount != 0) {
         FunfestMissionPeople_GetZone(work, zoneId)->removed[index] = TRUE;
         SetActorHidden(work->actors[index], TRUE);
@@ -46,7 +46,7 @@ void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FunfestMissionWork 
     }
 }
 
-BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FunfestMissionWork *work) {
+BOOL FunfestMissionGimmick_End(FunfestGimmick *gimmick, FunfestMissionWork *work) {
     BOOL result = TRUE;
     int i;
 
@@ -62,7 +62,7 @@ BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FunfestMissionWork *work) {
     return result;
 }
 
-void FunfestMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party) {
+void FunfestMissionGimmick_BoostPartyLevels(FunfestGimmick *gimmick, PokemonParty *party) {
     int count;
     int bonus;
     int i;
@@ -91,8 +91,8 @@ void FunfestMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *part
     }
 }
 
-void FunfestMissionGimmick_GetItemExchangeInfo(FesGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1, u16 *item0,
-                                               u16 *item1) {
+void FunfestMissionGimmick_GetItemExchangeInfo(FunfestGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1,
+                                               u16 *item0, u16 *item1) {
     const FunfestMissionAnswers *answers;
 
     if (gimmick->mission->info.target != FUNFEST_MISSION_TARGET_ITEM_EXCHANGE) {
@@ -105,7 +105,7 @@ void FunfestMissionGimmick_GetItemExchangeInfo(FesGimmick *gimmick, FieldActor *
     *item1 = answers->values[GetActorUserParam(actor, 1)][slot1];
 }
 
-void FunfestMissionGimmick_GetItemSaleInfo(FesGimmick *gimmick, FieldActor *actor, u16 *item, u16 *price) {
+void FunfestMissionGimmick_GetItemSaleInfo(FunfestGimmick *gimmick, FieldActor *actor, u16 *item, u16 *price) {
     u8 onSale = FunfestMissionPeople_IsOnSale(gimmick->mission);
     int value;
 
@@ -127,7 +127,7 @@ void FunfestMissionGimmick_GetItemSaleInfo(FesGimmick *gimmick, FieldActor *acto
     *price = value;
 }
 
-void FunfestMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 *answer, u16 *answerChoice) {
+void FunfestMissionGimmick_MakePokemonQuiz(FunfestGimmick *gimmick, u16 *count, u16 *answer, u16 *answerChoice) {
     u16 picked[10];
     u8 order[10];
     FunfestMissionQuiz *quiz = &gimmick->quiz;
@@ -184,11 +184,11 @@ void FunfestMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 
     *answerChoice = quiz->answerChoice;
 }
 
-u16 FunfestMissionGimmick_GetQuizSpecies(FesGimmick *gimmick, u8 index) {
+u16 FunfestMissionGimmick_GetQuizSpecies(FunfestGimmick *gimmick, u8 index) {
     return gimmick->quiz.species[index];
 }
 
-u16 FunfestMissionGimmick_GetQuizChoice(FesGimmick *gimmick, u8 index) {
+u16 FunfestMissionGimmick_GetQuizChoice(FunfestGimmick *gimmick, u8 index) {
     return gimmick->quiz.choices[index];
 }
 
@@ -212,7 +212,7 @@ static u16 FunfestMissionGimmick_RandomNotInList(u16 max, const u16 *list, int c
     return value;
 }
 
-static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FunfestMissionWork *work) {
+static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FunfestGimmick *gimmick, FunfestMissionWork *work) {
     FunfestMissionZone *zone = FunfestMissionPeople_GetZone(work, work->zoneId);
     int i;
 
@@ -242,7 +242,7 @@ static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, Funfe
     return TRUE;
 }
 
-static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FunfestMissionWork *work, int index,
+static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FunfestGimmick *gimmick, FunfestMissionWork *work, int index,
                                                      const VecFx32 *position) {
     BOOL result;
 
@@ -257,7 +257,7 @@ static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, Funfes
     return result;
 }
 
-static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FunfestMissionWork *work, int index,
+static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FunfestGimmick *gimmick, FunfestMissionWork *work, int index,
                                                      const RailPosition *position) {
     BOOL result = FALSE;
 

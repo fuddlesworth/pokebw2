@@ -76,7 +76,7 @@ static void PokedexHabitatGraphic_LoadIcon(PokedexHabitatGraphic *graphic, u8 ce
 static void PokedexHabitatGraphic_GetCellPosition(u8 cell, CellActorPosition *pos);
 static void PokedexHabitatGraphic_UpdateGlow(PokedexHabitatGraphic *graphic);
 static void PokedexHabitatGraphic_StartGlow(PokedexHabitatGraphic *graphic);
-static BmpWin *PokedexHabitatGraphic_GetWindow(PokedexHabitatGraphic *graphic, u8 window);
+static BmpWindow *PokedexHabitatGraphic_GetWindow(PokedexHabitatGraphic *graphic, u8 window);
 static void PokedexHabitatGraphic_ReloadBlink(PokedexHabitatGraphic *graphic, u32 type);
 static void PokedexHabitatGraphic_CreatePlaces(PokedexHabitatGraphic *graphic);
 
@@ -729,14 +729,14 @@ BOOL PokedexHabitatGraphic_IsPrinted(PokedexHabitatGraphic *graphic) {
     return graphic->printed;
 }
 
-void PokedexHabitatGraphic_Print(u8 window, StrBuf *stringBuffer, PokedexHabitatGraphic *graphic, s16 x, s16 y,
+void PokedexHabitatGraphic_Print(u8 window, StringBuf *stringBuffer, PokedexHabitatGraphic *graphic, s16 x, s16 y,
                                  u16 width, u16 height, u16 color) {
     GFL_BitmapFillArea(BmpWindow_GetBitmap(PokedexHabitatGraphic_GetWindow(graphic, window)), x, y, width, height, 0);
     PrintWindow_Print(&graphic->prints[window], graphic->printQueue, x, y, stringBuffer, graphic->font, color);
 }
 
 void PokedexHabitatGraphic_ClearArea(u8 window, PokedexHabitatGraphic *graphic, s16 x, s16 y, u16 width, u16 height) {
-    BmpWin *win = PokedexHabitatGraphic_GetWindow(graphic, window);
+    BmpWindow *win = PokedexHabitatGraphic_GetWindow(graphic, window);
 
     GFL_BitmapFillArea(BmpWindow_GetBitmap(win), x, y, width, height, 0);
     BmpWindow_FlushChar(win);
@@ -897,8 +897,8 @@ void PokedexHabitatGraphic_CreateMessageWindow(PokedexHabitatGraphic *graphic, u
                      graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE]);
 }
 
-void PokedexHabitatGraphic_StartMessage(StrBuf *stringBuffer, PokedexHabitatGraphic *graphic) {
-    BmpWin *win = PokedexHabitatGraphic_GetWindow(graphic, POKEDEX_HABITAT_WINDOW_MESSAGE);
+void PokedexHabitatGraphic_StartMessage(StringBuf *stringBuffer, PokedexHabitatGraphic *graphic) {
+    BmpWindow *win = PokedexHabitatGraphic_GetWindow(graphic, POKEDEX_HABITAT_WINDOW_MESSAGE);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 15);
     BmpWindow_FlushMap(win);
@@ -913,7 +913,7 @@ void PokedexHabitatGraphic_StartMessage(StrBuf *stringBuffer, PokedexHabitatGrap
 }
 
 void PokedexHabitatGraphic_CloseMessage(PokedexHabitatGraphic *graphic) {
-    BmpWin *win = PokedexHabitatGraphic_GetWindow(graphic, POKEDEX_HABITAT_WINDOW_MESSAGE);
+    BmpWindow *win = PokedexHabitatGraphic_GetWindow(graphic, POKEDEX_HABITAT_WINDOW_MESSAGE);
 
     PrintStream_Delete(graphic->stream);
     BmpWindow_ClearFrame(win, TRUE);
@@ -932,7 +932,7 @@ void PokedexHabitatGraphic_WaitMessage(PokedexHabitatGraphic *graphic) {
     graphic->messageWaiting = TRUE;
 }
 
-static BmpWin *PokedexHabitatGraphic_GetWindow(PokedexHabitatGraphic *graphic, u8 window) {
+static BmpWindow *PokedexHabitatGraphic_GetWindow(PokedexHabitatGraphic *graphic, u8 window) {
     switch (window) {
     case POKEDEX_HABITAT_WINDOW_MAIN:
         return graphic->windows[POKEDEX_HABITAT_WINDOW_MAIN];

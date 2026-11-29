@@ -138,7 +138,7 @@ void TwoChoiceMenu_Free(TwoChoiceMenu *menu) {
     GFL_HeapFree(menu);
 }
 
-void TwoChoiceMenu_Open(TwoChoiceMenu *menu, StrBuf *first, StrBuf *second) {
+void TwoChoiceMenu_Open(TwoChoiceMenu *menu, StringBuf *first, StringBuf *second) {
     u8 i;
     u32 width;
     u16 x;

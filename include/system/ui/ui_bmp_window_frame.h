@@ -34,10 +34,10 @@ u32 LoadCursorImageEndOfHeap(u8 bg, u8 framePalette, u8 type, HeapID heapId);
 // Frees the characters LoadCursorImageEndOfHeap loaded
 void FreeCursorImageEndOfHeap(u32 bg, u32 chars);
 // Draws the frame at frameChar around the window, and copies the screen as transfer says
-void BmpWindow_DrawFrame(BmpWin *window, u8 transfer, u16 frameChar, u8 framePalette);
+void BmpWindow_DrawFrame(BmpWindow *window, u8 transfer, u16 frameChar, u8 framePalette);
 // BmpWindow_DrawFrame for a frame LoadCursorImageEndOfHeap loaded
-void BmpWindow_DrawFrameEndOfHeap(BmpWin *window, u8 transfer, u32 chars, u8 framePalette);
+void BmpWindow_DrawFrameEndOfHeap(BmpWindow *window, u8 transfer, u32 chars, u8 framePalette);
 // Clears the frame around the window
-void BmpWindow_ClearFrame(BmpWin *window, u8 transfer);
+void BmpWindow_ClearFrame(BmpWindow *window, u8 transfer);
 
 #endif // POKEBW2_SYSTEM_UI_UI_BMP_WINDOW_FRAME_H

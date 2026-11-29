@@ -39,8 +39,8 @@ enum {
 struct ManualTop {
     ManualTopParam *param;
     ManualCommon *common;
-    AppTaskMenuRes *res;
-    AppTaskMenuWin *wins[BUTTON_COUNT];
+    AppTaskMenuResource *res;
+    AppTaskMenuWindow *wins[BUTTON_COUNT];
     TCB *vblankTask;
     u32 state;
     // Counts down to the end once the screen is left

@@ -43,7 +43,7 @@ static inline PartyPkm *Mystery_CreateGiftPokemon(const MysteryGift *gift, HeapI
     u8 stats[6];
     u16 moves[4];
     PartyPkm *pkm;
-    StrBuf *name;
+    StringBuf *name;
     int i;
     u32 bit;
     u16 move;

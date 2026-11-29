@@ -72,15 +72,15 @@ typedef struct {
     u8 page;
     // Whether the page's text is still being printed
     BOOL printing;
-    BmpWin *textWindow;
-    BmpWin *titleWindow;
+    BmpWindow *textWindow;
+    BmpWindow *titleWindow;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *printQueue;
-    AppTaskMenuRes *taskMenuResource;
-    AppTaskMenuWin *previousButton;
-    AppTaskMenuWin *nextButton;
-    AppTaskMenuWin *quitButton;
+    AppTaskMenuResource *taskMenuResource;
+    AppTaskMenuWindow *previousButton;
+    AppTaskMenuWindow *nextButton;
+    AppTaskMenuWindow *quitButton;
     CellActorUnit *cellActorUnit;
     u32 palette;
     u32 chars[ACTOR_COUNT];
@@ -475,8 +475,8 @@ static void CGHelp_HandleInput(CGHelp *help) {
 }
 
 static void CGHelp_DrawPage(CGHelp *help, u8 page) {
-    StrBuf *title;
-    StrBuf *text;
+    StringBuf *title;
+    StringBuf *text;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(help->titleWindow), 1);
     GFL_BitmapFill(BmpWindow_GetBitmap(help->textWindow), 0);

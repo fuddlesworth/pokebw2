@@ -6,7 +6,7 @@ builds the archive from it, which the build does.
     funfest_mission_data.py pack res/funfest ARCHIVE
 
 - missions.json is the FEST_MISSION_COUNT missions, each its FunfestMissionHeader of file 0 and its FunfestMissionParams of
-  file 1 (field/fest_mission_data.h), which FunfestMission_Load copies into a FestMissionConfig: its messages, of
+  file 1 (field/fest_mission_data.h), which FunfestMission_Load copies into a FunfestMissionConfig: its messages, of
   res/text/system/funfest_missions.txt by ID, its target, items and flag by their constants, and what
   each of its four levels asks.
 - species_lists.json is files 2 to 21, the species that a people mission picks from (FunfestMissionPeople_LoadSpecies):

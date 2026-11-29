@@ -113,7 +113,7 @@ typedef struct {
     u8 unk3[2];
     u8 button;
     int printing;
-    FestMissionConfig config;
+    FunfestMissionConfig config;
     u32 unk38[4];
     BeaconViewWork *work;
     int *pending;
@@ -149,7 +149,7 @@ typedef struct {
 
 static BOOL BeaconView_IsRepdigit(u32 number);
 static void BeaconView_ExpandMessage(BeaconViewWork *work, u8 messageId);
-static void BeaconView_PrintMessage(BeaconViewWork *work, const StrBuf *stringBuffer, int *pending);
+static void BeaconView_PrintMessage(BeaconViewWork *work, const StringBuf *stringBuffer, int *pending);
 static void BeaconView_ClearTotal(BeaconViewWork *work);
 static void BeaconView_SetButtonsVisible(BeaconViewWork *work, BOOL visible);
 static void BeaconView_SetBarPosition(BeaconViewWork *work, int y);
@@ -161,7 +161,7 @@ static void BeaconViewPanel_SetTrainer(BeaconViewWork *work, BeaconViewPanel *pa
 static void BeaconViewPanel_SetIcon(BeaconViewWork *work, BeaconViewPanel *panel, u8 icon);
 static u8 BeaconViewPanel_GetColorSet(BeaconViewPanel *panel);
 static void BeaconViewPanel_SetColors(BeaconViewWork *work, BeaconViewPanel *panel, const GameBeacon *beacon);
-static void BeaconViewPanel_PrintText(BeaconViewWork *work, BeaconViewPanel *panel, const StrBuf *stringBuffer,
+static void BeaconViewPanel_PrintText(BeaconViewWork *work, BeaconViewPanel *panel, const StringBuf *stringBuffer,
                                       int *pending);
 static void BeaconViewPanel_PrintName(BeaconViewWork *work, BeaconViewPanel *panel, BOOL force, int *pending);
 static void BeaconViewPanel_SetRank(BeaconViewWork *work, BeaconViewPanel *panel, const GameBeacon *beacon);
@@ -176,19 +176,19 @@ static void BeaconViewPanel_StartMove(BeaconViewWork *work, BeaconViewPanel *pan
 static void BeaconViewPanel_MoveTask(TCBEx *task, void *data);
 static void BeaconView_JumpTask(TCBEx *task, void *data);
 static void BeaconView_ShowTypeMessage(BeaconViewWork *work, const GameBeacon *beacon);
-static void BeaconView_StartMessage(BeaconViewWork *work, const StrBuf *stringBuffer, int *pending);
+static void BeaconView_StartMessage(BeaconViewWork *work, const StringBuf *stringBuffer, int *pending);
 static void BeaconView_MessageTask(TCBEx *task, void *data);
 static BOOL BeaconView_TakePassPower(BeaconViewWork *work, const GameBeacon *beacon, BOOL gift);
 static void BeaconView_PassPowerTask(TCBEx *task, void *data);
 static void BeaconView_MissionTask(TCBEx *task, void *data);
-static u32 BeaconView_CheckMissionRefusal(BeaconViewWork *work, FestMissionConfig *config, int button);
+static u32 BeaconView_CheckMissionRefusal(BeaconViewWork *work, FunfestMissionConfig *config, int button);
 static void BeaconViewPanel_StartIcon(BeaconViewWork *work, BeaconViewPanel *panel, const GameBeacon *beacon,
                                       BOOL greeting);
 static void BeaconViewPanel_IconTask(TCBEx *task, void *data);
 static void BeaconViewPanel_StartFlash(BeaconViewWork *work, BeaconViewPanel *panel, int *pending);
 static void BeaconViewPanel_FlashTask(TCBEx *task, void *data);
-static void BeaconViewPanel_Print(BeaconViewWork *work, BeaconViewPanel *panel, const StrBuf *stringBuffer, u16 color,
-                                  int *pending);
+static void BeaconViewPanel_Print(BeaconViewWork *work, BeaconViewPanel *panel, const StringBuf *stringBuffer,
+                                  u16 color, int *pending);
 static void BeaconViewPanel_StartPrintTask(BeaconViewWork *work, BeaconViewPanel *panel, int *pending);
 static void BeaconViewPanel_PrintTask(TCBEx *task, void *data);
 
@@ -407,7 +407,7 @@ static void BeaconView_ExpandMessage(BeaconViewWork *work, u8 messageId) {
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringExpand, work->stringTemplate);
 }
 
-static void BeaconView_PrintMessage(BeaconViewWork *work, const StrBuf *stringBuffer, int *pending) {
+static void BeaconView_PrintMessage(BeaconViewWork *work, const StringBuf *stringBuffer, int *pending) {
     BeaconViewWindow_Print(&work->wins[BEACON_VIEW_WINDOW_MESSAGE].win, stringBuffer, 0, 0, 9, 0x449, pending,
                            work->printNow);
 }
@@ -587,7 +587,7 @@ static void BeaconViewPanel_SetColors(BeaconViewWork *work, BeaconViewPanel *pan
     PaletteFade_LoadData(work->paletteFade, colors, 3, (panel->id + 4) * 16 + 1, sizeof(colors));
 }
 
-static void BeaconViewPanel_PrintText(BeaconViewWork *work, BeaconViewPanel *panel, const StrBuf *stringBuffer,
+static void BeaconViewPanel_PrintText(BeaconViewWork *work, BeaconViewPanel *panel, const StringBuf *stringBuffer,
                                       int *pending) {
     BeaconViewPanel_Print(work, panel, stringBuffer, sBeaconViewTextColors[panel->colorSet], pending);
 }
@@ -1046,7 +1046,7 @@ void BeaconView_ShowMessage(BeaconViewWork *work, u8 messageId) {
 }
 
 // Slides the message window in with a string, and out again after a while or a touch
-static void BeaconView_StartMessage(BeaconViewWork *work, const StrBuf *stringBuffer, int *pending) {
+static void BeaconView_StartMessage(BeaconViewWork *work, const StringBuf *stringBuffer, int *pending) {
     BeaconViewMessageTask *data = GFL_TCBExGetData(
         GFL_TCBExManagerAddTask(work->tcbManager, BeaconView_MessageTask, sizeof(BeaconViewMessageTask), 0));
 
@@ -1228,7 +1228,7 @@ static void BeaconView_PassPowerTask(TCBEx *task, void *data) {
 }
 
 // Asks whether to join a Funfest mission, with buttons to see it, to join and to decline
-void BeaconView_OfferMission(BeaconViewWork *work, const FestMissionConfig *config, int *pending) {
+void BeaconView_OfferMission(BeaconViewWork *work, const FunfestMissionConfig *config, int *pending) {
     BeaconViewMissionTask *data = GFL_TCBExGetData(
         GFL_TCBExManagerAddTask(work->tcbManager, BeaconView_MissionTask, sizeof(BeaconViewMissionTask), 0));
 
@@ -1352,7 +1352,7 @@ static void BeaconView_MissionTask(TCBEx *task, void *data) {
 }
 
 // Why the mission can't be joined: 0 when it can, 1 or 2 when it is out of time, 3 when its flag is not set
-static u32 BeaconView_CheckMissionRefusal(BeaconViewWork *work, FestMissionConfig *config, int button) {
+static u32 BeaconView_CheckMissionRefusal(BeaconViewWork *work, FunfestMissionConfig *config, int button) {
     EventWork *eventWork = GameData_GetEventWork(work->gameData);
 
     if (!FunfestMissionConfig_HasTimeLeft(config)) {
@@ -1453,8 +1453,8 @@ static void BeaconViewPanel_FlashTask(TCBEx *task, void *data) {
 }
 
 // Prints a string on the line's plate, at once or through the queue with a task that waits for it
-static void BeaconViewPanel_Print(BeaconViewWork *work, BeaconViewPanel *panel, const StrBuf *stringBuffer, u16 color,
-                                  int *pending) {
+static void BeaconViewPanel_Print(BeaconViewWork *work, BeaconViewPanel *panel, const StringBuf *stringBuffer,
+                                  u16 color, int *pending) {
     BeaconViewOam *oam = &panel->oam;
 
     GFL_BitmapFill(oam->bitmap, 0);

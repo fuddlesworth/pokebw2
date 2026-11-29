@@ -13,7 +13,7 @@
 
 // What ScriptWork_GetFieldWork returns: the field's message BG system and the field, or NULLs outside the field
 typedef struct {
-    FieldMsgBG *messageBGSystem;
+    FieldMessageBG *messageBGSystem;
     Field *field;
 } ScriptFieldWork;
 
@@ -36,8 +36,8 @@ struct ScriptWork {
     u32 reducedFeatureLevel;
     u32 featureLevel;
     WordSet *wordSet;
-    StrBuf *mainStringBuf;
-    StrBuf *altStringBuf;
+    StringBuf *mainStringBuf;
+    StringBuf *altStringBuf;
     // The font of a sign written in another font, which closing the sign frees
     Font *signFont;
     void *userHeap;
@@ -46,7 +46,7 @@ struct ScriptWork {
     u8 pad41[3];
     TrainerClashSlot trainerState[2];
     u16 localWork[0x62];
-    FieldActorAnmProc *actorAnimProc;
+    FieldActorAnimProc *actorAnimProc;
     StadiumTrainerEntry *stadiumTrainers;
     ScriptSubwork *subwork;
 };
@@ -63,11 +63,11 @@ typedef struct {
     u16 *result;
     WordSet *wordSet;
     BOOL ownsMessageData;
-    MsgData *messageData;
+    MessageData *messageData;
     ListMenuOption *options;
     ListMenuUI *ui;
     // What the description window shows for each option
-    StrBuf *descriptions[32];
+    StringBuf *descriptions[32];
 } ScriptListMenu;
 
 // What actorWork holds: the actor that a message balloon is over, and where the balloon goes
@@ -85,13 +85,13 @@ struct ScriptSubwork {
     ScriptWork *work;
     GameSystem *gsys;
     GameData *gameData;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     TCB *playerGridEventTCB;
-    FieldAcmdTCB *actionCommandTasks[8];
+    FieldActionCommandTCB *actionCommandTasks[8];
     ScriptListMenu listMenu;
     ScriptActorWork actorWork;
-    // The message window open, which the registered sub-event says the kind of: a FieldMsgWin (the system message
-    // window), InfoMsgWin, SignMsgWin, CheckerMsgWin or ActorMsgWin
+    // The message window open, which the registered sub-event says the kind of: a FieldMessageWindow (the system
+    // message window), InfoMessageWindow, SignMessageWindow, CheckerMessageWindow or ActorMessageWindow
     void *mapDisplayInfo;
     WaitIcon *specialMessageIcon;
     u8 actorMessagePositionActual;
@@ -113,7 +113,7 @@ struct FieldScriptEnv {
     HeapID heapId;
     u16 pad02;
     FieldScriptEnvArgs args;
-    MsgData *messageData;
+    MessageData *messageData;
     u16 messageFileNumber;
     u8 vmIndex;
     u8 pad1B;
@@ -153,18 +153,19 @@ enum {
 // A list menu item without a description: the scripts pass 0xffff as ListMenuAdd's description
 #define LIST_MENU_DESCRIPTION_NONE 0xffff
 void InitListMenu(FieldScriptEnv *env, u16 x, u16 y, u16 cursor, u16 flags, u32 align, u16 *result, WordSet *wordSet,
-                  MsgData *messageData);
-void AddItemToListMenu(FieldScriptEnv *env, u32 messageId, u32 descriptionId, u32 value, StrBuf *expanded,
-                       StrBuf *temp);
+                  MessageData *messageData);
+void AddItemToListMenu(FieldScriptEnv *env, u32 messageId, u32 descriptionId, u32 value, StringBuf *expanded,
+                       StringBuf *temp);
 void FieldScriptEnv_ShowListMenu(FieldScriptEnv *env);
 void FreeListMenuWork(ScriptListMenu *menu);
 BOOL FieldScriptEnv_UpdateListMenu(FieldScriptEnv *env);
 BOOL FieldScriptEnv_UpdateListMenuEx(FieldScriptEnv *env);
 void ListMenu_ShowDescription(BmpMenuList *list, s32 value, u8 init);
-FieldMsgBG *FieldScriptEnv_GetMessageBGSystem(FieldScriptEnv *env);
-MsgData *GetFieldScriptMessageData(FieldScriptEnv *env);
+FieldMessageBG *FieldScriptEnv_GetMessageBGSystem(FieldScriptEnv *env);
+MessageData *GetFieldScriptMessageData(FieldScriptEnv *env);
 u16 GetFieldScriptMessageFileNumber(FieldScriptEnv *env);
-// The script's open message window, a FieldMsgWin, InfoMsgWin, SignMsgWin, CheckerMsgWin or ActorMsgWin
+// The script's open message window, a FieldMessageWindow, InfoMessageWindow, SignMessageWindow, CheckerMessageWindow or
+// ActorMessageWindow
 void setMapDisplayInfoPtr(FieldScriptEnv *env, void *info);
 void *getMapDisplayInfoPtr(FieldScriptEnv *env);
 void SetSpecialMessageIconPtr(FieldScriptEnv *env, WaitIcon *icon);
@@ -368,8 +369,8 @@ u16 GetScriptEnvZoneID(FieldScriptEnv *env);
 ScriptWork *FieldScriptEnv_GetScriptWork(FieldScriptEnv *env);
 void FieldScriptEnv_SetPlayerGridEventTCB(FieldScriptEnv *env, TCB *task);
 TCB *FieldScriptEnv_GetPlayerGridEventTCB(FieldScriptEnv *env);
-FieldActorAnmProc *ScriptWork_GetActorAnimProc(ScriptWork *work);
-void ScriptWork_SetActorAnimProc(ScriptWork *work, FieldActorAnmProc *proc);
+FieldActorAnimProc *ScriptWork_GetActorAnimProc(ScriptWork *work);
+void ScriptWork_SetActorAnimProc(ScriptWork *work, FieldActorAnimProc *proc);
 void ScriptWork_SetStadiumTrainers(ScriptWork *work, StadiumTrainerEntry *trainers);
 StadiumTrainerEntry *ScriptWork_GetStadiumTrainers(ScriptWork *work);
 TrainerClashSlot *ScriptWork_GetTrainerState(ScriptWork *work, int index);
@@ -413,11 +414,11 @@ void FieldScriptEnv_Save(FieldScriptEnv *env);
 void FieldScriptEnv_Restore(FieldScriptEnv *env);
 void SetScriptEnvVMIndex(FieldScriptEnv *env, u32 index);
 u8 FieldScriptEnv_GetVMIndex(FieldScriptEnv *env);
-void FieldScriptEnv_AddActionCommandTask(FieldScriptEnv *env, FieldAcmdTCB *task);
+void FieldScriptEnv_AddActionCommandTask(FieldScriptEnv *env, FieldActionCommandTCB *task);
 BOOL FieldScriptEnv_CheckActionCommandQueueRunning(FieldScriptEnv *env);
 GameSystem *ScriptWork_GetGameSystem(ScriptWork *work);
-StrBuf *ScriptWork_GetMainStringBuf(ScriptWork *work);
-StrBuf *ScriptWork_GetAltStringBuf(ScriptWork *work);
+StringBuf *ScriptWork_GetMainStringBuf(ScriptWork *work);
+StringBuf *ScriptWork_GetAltStringBuf(ScriptWork *work);
 void ScriptWork_SetSignFont(ScriptWork *work, Font *font);
 Font *ScriptWork_GetSignFont(ScriptWork *work);
 FieldActor *ScriptWork_GetParentActor(ScriptWork *work);
@@ -430,6 +431,6 @@ void *ScriptWork_CreateVarCopy(ScriptWork *work);
 void ScriptWork_RestoreVarCopy(ScriptWork *work, void *copy);
 u16 *ScriptWork_GetLocalWork(ScriptWork *work, u16 id);
 WordSet *ScriptWork_GetWordSet(ScriptWork *work);
-MMSys *GetScriptEnvActorSystem(FieldScriptEnv *env);
+MMSystem *GetScriptEnvActorSystem(FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_H

@@ -49,8 +49,8 @@ typedef struct HallOfFameSave {
 
 // A Pokémon of a team, as HallOfFameSave_GetPokemon copies it out. The names are loaded into the caller's buffers
 typedef struct {
-    StrBuf *nickname;
-    StrBuf *trainerName;
+    StringBuf *nickname;
+    StringBuf *trainerName;
     u32 personality;
     u32 trainerId;
     u16 species;
@@ -66,7 +66,7 @@ u32 HallOfFameTeam_GetSize(void);
 void HallOfFameSave_Init(HallOfFameSave *save);
 void HallOfFameTeam_Init(HallOfFameTeam *team);
 // Adds a team to the Hall of Fame, dated date, with its strings in the heap
-void HallOfFameSave_AddTeam(HallOfFameSave *save, PokeParty *party, const RTCDate *date, HeapID heapId);
+void HallOfFameSave_AddTeam(HallOfFameSave *save, PokemonParty *party, const RTCDate *date, HeapID heapId);
 // A team's number of Pokémon, one of its Pokémon and its date
 s32 HallOfFameTeam_GetPokemonCount(HallOfFameTeam *team);
 void HallOfFameTeam_GetPokemon(const HallOfFameTeam *team, s32 slot, HallOfFamePokemon *pokemon);

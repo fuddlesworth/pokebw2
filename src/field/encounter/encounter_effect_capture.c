@@ -38,20 +38,20 @@ enum {
 };
 
 static GameEventReturnCode EncounterEffectCaptureFlash_Callback(GameEvent *event, u32 *state, void *data);
-static void EncounterEffectCapture_StartCapture(EncEffCaptureWork *work);
+static void EncounterEffectCapture_StartCapture(EncounterEffectCaptureWork *work);
 static void EncounterEffectCapture_CaptureTask(TCB *tcb, void *data);
 static NNSGfdTexKey EncounterEffectCapture_GetTexKey(void);
 static GameEventReturnCode EncounterEffectCapture_Callback(GameEvent *event, u32 *state, void *data);
 
 GameEvent *EncounterEffectCapture_CreateFlashEvent(GameSystem *gsys, const VecFx32 *pos,
                                                    GameEvent *(*init)(GameSystem *gsys),
-                                                   void (*render)(EncEffGrid *grid)) {
+                                                   void (*render)(EncounterEffectGrid *grid)) {
     GameEvent *event;
-    EncEffCaptureWork *work;
+    EncounterEffectCaptureWork *work;
 
-    event = GameEvent_Create(gsys, NULL, EncounterEffectCaptureFlash_Callback, sizeof(EncEffCaptureWork));
+    event = GameEvent_Create(gsys, NULL, EncounterEffectCaptureFlash_Callback, sizeof(EncounterEffectCaptureWork));
     work = GameEvent_GetData(event);
-    MI_CpuFill8(work, 0, sizeof(EncEffCaptureWork));
+    MI_CpuFill8(work, 0, sizeof(EncounterEffectCaptureWork));
     work->camPos = *pos;
     work->init = init;
     work->render = render;
@@ -59,13 +59,14 @@ GameEvent *EncounterEffectCapture_CreateFlashEvent(GameSystem *gsys, const VecFx
 }
 
 GameEvent *EncounterEffectCapture_CreateEvent(GameSystem *gsys, const VecFx32 *pos,
-                                              GameEvent *(*init)(GameSystem *gsys), void (*render)(EncEffGrid *grid)) {
+                                              GameEvent *(*init)(GameSystem *gsys),
+                                              void (*render)(EncounterEffectGrid *grid)) {
     GameEvent *event;
-    EncEffCaptureWork *work;
+    EncounterEffectCaptureWork *work;
 
-    event = GameEvent_Create(gsys, NULL, EncounterEffectCapture_Callback, sizeof(EncEffCaptureWork));
+    event = GameEvent_Create(gsys, NULL, EncounterEffectCapture_Callback, sizeof(EncounterEffectCaptureWork));
     work = GameEvent_GetData(event);
-    MI_CpuFill8(work, 0, sizeof(EncEffCaptureWork));
+    MI_CpuFill8(work, 0, sizeof(EncounterEffectCaptureWork));
     work->camPos = *pos;
     work->init = init;
     work->render = render;
@@ -73,7 +74,7 @@ GameEvent *EncounterEffectCapture_CreateEvent(GameSystem *gsys, const VecFx32 *p
 }
 
 // Sets up the camera and the captured screen's texture, then calls the effect's render function
-void EncounterEffectCapture_Draw(EncEffCaptureWork *work) {
+void EncounterEffectCapture_Draw(EncounterEffectCaptureWork *work) {
     G3i_PerspectiveW_(FX_SinIdx(DEG_TO_IDX(20)), FX_CosIdx(DEG_TO_IDX(20)), FX32_ONE * 4 / 3, FX32_ONE,
                       FX32_CONST(1024), FX32_ONE, TRUE, NULL);
     G3X_Reset();
@@ -90,7 +91,7 @@ void EncounterEffectCapture_Draw(EncEffCaptureWork *work) {
 }
 
 static GameEventReturnCode EncounterEffectCaptureFlash_Callback(GameEvent *event, u32 *state, void *data) {
-    EncEffCaptureWork *work = data;
+    EncounterEffectCaptureWork *work = data;
     GameSystem *gsys;
     Field *field;
     GameEvent *next;
@@ -161,7 +162,7 @@ static GameEventReturnCode EncounterEffectCaptureFlash_Callback(GameEvent *event
 }
 
 // Turns bank D over to the LCDC and captures the 3D screen to it at the next V-blank
-static void EncounterEffectCapture_StartCapture(EncEffCaptureWork *work) {
+static void EncounterEffectCapture_StartCapture(EncounterEffectCaptureWork *work) {
     work->captured = FALSE;
     GX_SetBankForLCDC(GX_VRAM_D);
     GFL_VBlankTCBAdd(EncounterEffectCapture_CaptureTask, &work->captured, 0);
@@ -210,7 +211,7 @@ static NNSGfdTexKey EncounterEffectCapture_GetTexKey(void) {
 }
 
 static GameEventReturnCode EncounterEffectCapture_Callback(GameEvent *event, u32 *state, void *data) {
-    EncEffCaptureWork *work = data;
+    EncounterEffectCaptureWork *work = data;
     GameSystem *gsys;
     Field *field;
     GameEvent *next;

@@ -124,7 +124,7 @@ static const u8 sResolvedControllerTypes[4] = { FIELD_MAP_CONTROL_TYPE_GRID, FIE
 // and the size of its heap
 typedef struct {
     FieldG3DMapperConfig mapperConfig;
-    const FieldmapCtrlVTable *controlVTable;
+    const FieldMapControlVTable *controlVTable;
     BOOL useMapMatrix;
     u32 heapSize;
 } FieldMapConfig;
@@ -256,7 +256,7 @@ Field *Field_Create(GameSystem *gsys, HeapID heapId) {
     } else if (AreaData_IsJoinAvenue(areaId)) {
         season = GameData_GetJoinAvenueSeason(field->gameData);
     } else if (AreaData_IsWorldTournament(areaId)) {
-        WbtSystem **worldTournament = GameData_GetWorldTournamentSystemPtr(field->gameData);
+        WorldTournamentSystem **worldTournament = GameData_GetWorldTournamentSystemPtr(field->gameData);
 
         if (worldTournament != NULL && *worldTournament != NULL) {
             season = GetPWTSeason(*worldTournament);
@@ -707,7 +707,7 @@ BOOL Field_ToggleCycling(Field *field) {
     return changed;
 }
 
-FieldMsgBG *Field_GetMessageBGSystem(Field *field) {
+FieldMessageBG *Field_GetMessageBGSystem(Field *field) {
     return field->messageBGSystem;
 }
 
@@ -727,7 +727,7 @@ FieldFog *Field_GetFog(Field *field) {
     return field->fog;
 }
 
-FieldFogCtrl *Field_GetFogControl(Field *field) {
+FieldFogControl *Field_GetFogControl(Field *field) {
     return field->fogControl;
 }
 
@@ -739,7 +739,7 @@ u32 Field_GetWeatherForZone(Field *field, u16 zoneId) {
     return GetWeatherAll(field->gameSystem, zoneId);
 }
 
-MMSys *Field_GetActorSystem(Field *field) {
+MMSystem *Field_GetActorSystem(Field *field) {
     return field->actorSystem;
 }
 
@@ -799,7 +799,7 @@ UnionEffect *Field_GetUnionEffect(Field *field) {
     return field->unionEffect;
 }
 
-EncountSystem *Field_GetEncounterSystem(Field *field) {
+EncounterSystem *Field_GetEncounterSystem(Field *field) {
     return field->encounterSystem;
 }
 
@@ -819,7 +819,7 @@ PlaceName *Field_GetPlaceName(Field *field) {
     return field->placeName;
 }
 
-FesGimmick *Field_GetFunfestGimmick(Field *field) {
+FunfestGimmick *Field_GetFunfestGimmick(Field *field) {
     return field->funfestGimmick;
 }
 
@@ -843,11 +843,11 @@ void Field_SetPlayerPositionPtr(Field *field, VecFx32 *position) {
     field->playerPositionPtr = position;
 }
 
-MoneyWin *Field_GetMoneyWindow(Field *field) {
+MoneyWindow *Field_GetMoneyWindow(Field *field) {
     return field->moneyWindow;
 }
 
-void Field_SetMoneyWindow(Field *field, MoneyWin *moneyWindow) {
+void Field_SetMoneyWindow(Field *field, MoneyWindow *moneyWindow) {
     field->moneyWindow = moneyWindow;
 }
 
@@ -890,7 +890,7 @@ void FieldG2D_Prepare3DSurfaceDelayed(Field *field) {
     MessageBGPrinter_SetupBgDelayed(field->messageBGSystem);
 }
 
-FieldDispControl *FieldG2D_GetDisplayControl(Field *field) {
+FieldDisplayControl *FieldG2D_GetDisplayControl(Field *field) {
     return field->displayControl;
 }
 
@@ -1041,7 +1041,7 @@ void Field_LoadEdgeColorTable(AreaData *area, u16 zoneId) {
 void Field_LoadActorMatColorPreset(Field *field) {
     HeapID heapId = HEAPID_TAIL(field->heapId);
     u32 presetId = AreaData_GetActorMatColorID(field->areaData);
-    FldActMatColorPreset *preset = FieldActorMatColorPreset_Create(heapId);
+    FieldActorMatColorPreset *preset = FieldActorMatColorPreset_Create(heapId);
 
     FieldActorMatColorPreset_Load(preset, presetId);
     FieldActorMatColorPreset_Apply(preset, BillboardActorSystem_GetScene(field->actorBillboardActor));
@@ -1050,7 +1050,7 @@ void Field_LoadActorMatColorPreset(Field *field) {
 
 void Field_InitActorSystem(Field *field) {
     GameData *gameData = GSYS_GetGameData(field->gameSystem);
-    MMSys *actorSystem = GameData_GetMMSystem(gameData);
+    MMSystem *actorSystem = GameData_GetMMSystem(gameData);
 
     field->actorSystem = actorSystem;
     FieldActorSystem_AttachField(actorSystem, field->heapId, gameData, field, field->g3DMapper, field->noGridMapper,
@@ -1122,7 +1122,7 @@ void Field_SwapZoneByMatrix(Field *field) {
     ZoneSpawnInfo *zoneState = &field->playerZoneState;
     GameData *gameData = GSYS_GetGameData(field->gameSystem);
     EventData *eventData = GameData_GetEventData(gameData);
-    MMSys *actorSystem = field->actorSystem;
+    MMSystem *actorSystem = field->actorSystem;
     MapMatrix *matrix = GetMapMatrixSystem(field->gameData);
     VecFx32 pos;
     u32 zoneId;
@@ -1160,7 +1160,8 @@ void Field_SwapZoneByMatrix(Field *field) {
     Intrude_OnZoneChange(GSYS_GetGameCommSystem(field->gameSystem));
 }
 
-void Field_HotswapSpawnActors(Field *field, GameData *gameData, MMSys *actorSystem, EventData *eventData, u32 zoneId) {
+void Field_HotswapSpawnActors(Field *field, GameData *gameData, MMSystem *actorSystem, EventData *eventData,
+                              u32 zoneId) {
     u32 count = GetZoneNPCsCount(eventData);
 
     if (count != 0) {
@@ -1172,7 +1173,7 @@ void Field_HotswapSpawnActors(Field *field, GameData *gameData, MMSys *actorSyst
 
 void Field_SwapZoneBGM(Field *field, u32 zoneId) {
     GameData *gameData = GSYS_GetGameData(field->gameSystem);
-    ISS *interactiveSound = GameSystem_GetInteractiveSound(field->gameSystem);
+    INTERACTIVE_SOUND *interactiveSound = GameSystem_GetInteractiveSound(field->gameSystem);
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
     u32 exState = FieldPlayerState_GetExState(GameData_GetPlayerState(gameData));
 
@@ -1246,7 +1247,7 @@ void Field_LoadBlackCityWhiteForest(GameData *gameData, Field *field, u32 zoneId
 }
 
 void Field_LoadJoinAvenue(GameData *gameData, Field *field, u32 zoneId) {
-    ResortMapCreateWork *joinAvenueMap = FieldG3DMapper_GetJoinAvenueMap(field->g3DMapper);
+    JoinAvenueMapCreateWork *joinAvenueMap = FieldG3DMapper_GetJoinAvenueMap(field->g3DMapper);
     JoinAvenueSave *joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData));
     JoinAvenueInfo *info = JoinAvenue_GetInfo(joinAvenue);
     JoinAvenueOccupants *occupants = getAddressOfBeginningOfOccupants(joinAvenue);
@@ -1279,7 +1280,7 @@ void Field_LoadSceneArea(Field *field, u32 zoneId) {
     }
 }
 
-u32 Field_GetCommKind(GameCommSys *comm) {
+u32 Field_GetCommKind(GameCommSystem *comm) {
     u32 state = GameCommSystem_BootCheck(comm);
 
     switch (state) {
@@ -1296,7 +1297,7 @@ u32 Field_GetCommKind(GameCommSys *comm) {
     return GAME_COMM_NO_INTRUDE;
 }
 
-BOOL Field_CheckCommExit(GameCommSys *comm) {
+BOOL Field_CheckCommExit(GameCommSystem *comm) {
     if (GameCommSystem_BootCheck(comm) == GAME_COMM_NO_NULL) {
         return TRUE;
     }
@@ -1417,15 +1418,15 @@ void Field_SetRenderMode(Field *field, u32 mode) {
     field->renderMode = mode;
 }
 
-Fld3DCi *Field_Get3DCi(Field *field) {
+Field3DCutin *Field_Get3DCi(Field *field) {
     return field->g3dCutin;
 }
 
-EncEff *Field_GetEncounterEffect(Field *field) {
+EncounterEffect *Field_GetEncounterEffect(Field *field) {
     return field->encounterEffect;
 }
 
-FieldSkillMapEff *Field_GetSkillMapEffect(Field *field) {
+FieldSkillMapEffect *Field_GetSkillMapEffect(Field *field) {
     return field->skillMapEffect;
 }
 
@@ -1577,7 +1578,7 @@ void SetupLoadZoneMapTypeData(u16 zoneId, AreaData *area, FieldG3DMapperConfig *
     config->terrainAnimInfo.patAnimId = AreaData_GetPatAnimID(area);
 }
 
-const FieldmapCtrlVTable *GetZoneFieldMapControlVTable(u16 zoneId) {
+const FieldMapControlVTable *GetZoneFieldMapControlVTable(u16 zoneId) {
     return MAP_CONFIGS[GetZoneMapType2(zoneId)].controlVTable;
 }
 

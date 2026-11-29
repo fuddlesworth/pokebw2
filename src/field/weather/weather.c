@@ -87,7 +87,7 @@ static WeatherTransitionFunction WEATHER_TRANSITION_FUNCS[2] = {
     FieldWeather_UpdateCrossfade,
 };
 
-FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldFog *fog, FieldFogCtrl *fogControl,
+FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldFog *fog, FieldFogControl *fogControl,
                                   FieldSound *sound, u16 season, HeapID heapId) {
     FieldWeather *weather;
     CellActorRenderer *renderer;

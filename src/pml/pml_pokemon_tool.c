@@ -2210,7 +2210,7 @@ static void PML_PkmSetParamCore(BoxPkm *pkm, PkmField field, u32 value) {
         blockB->spareWord = value;
         break;
     case PKM_PARAM_NICKNAME:
-        GFL_StringBufStoreString((const StrBuf *)value, blockC->nickname, 11);
+        GFL_StringBufStoreString((const StringBuf *)value, blockC->nickname, 11);
         blockB->isNicknamed = PML_PkmIsNicknamed(pkm);
         break;
     case PKM_PARAM_NICKNAME_RAW:
@@ -2218,7 +2218,7 @@ static void PML_PkmSetParamCore(BoxPkm *pkm, PkmField field, u32 value) {
         blockB->isNicknamed = PML_PkmIsNicknamed(pkm);
         break;
     case PKM_PARAM_NICKNAME_KEEP_FLAG:
-        GFL_StringBufStoreString((const StrBuf *)value, blockC->nickname, 11);
+        GFL_StringBufStoreString((const StringBuf *)value, blockC->nickname, 11);
         break;
     case PKM_PARAM_NICKNAME_RAW_KEEP_FLAG:
         wcharsncpy((const u16 *)value, blockC->nickname, 11);
@@ -2258,7 +2258,7 @@ static void PML_PkmSetParamCore(BoxPkm *pkm, PkmField field, u32 value) {
         }
         break;
     case PKM_PARAM_OT_NAME:
-        GFL_StringBufStoreString((const StrBuf *)value, blockD->otName, 8);
+        GFL_StringBufStoreString((const StringBuf *)value, blockD->otName, 8);
         break;
     case PKM_PARAM_OT_NAME_RAW:
         wcharsncpy((const u16 *)value, blockD->otName, 8);

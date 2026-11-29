@@ -188,12 +188,12 @@ struct MysteryCardView {
     MysteryAlbum *albums[CARD_SLOTS];
     // The card whose Pokémon was brought out by a touch
     MysteryAlbum *opened;
-    MysteryCardRes *res;
+    MysteryCardResource *res;
     MysteryTextLine *pageLine;
-    MysteryTextWin *textWindow;
-    MysteryMsgWin *messageWindow;
-    MysteryYesNo *yesNumber;
-    MysterySeq *seq;
+    MysteryTextWindow *textWindow;
+    MysteryMessageWindow *messageWindow;
+    MysteryYesNumber *yesNumber;
+    MysterySequence *seq;
     int page;
     int cursor;
     // Which half of the 512-pixel BG shows the page
@@ -215,7 +215,7 @@ struct MysteryCardView {
     u32 cellAnims;
     u32 palette;
     // The date windows of the cards, for both halves of the BG
-    BmpWin *windows[CARDS_PER_PAGE * 2];
+    BmpWindow *windows[CARDS_PER_PAGE * 2];
     CellActor *icons[CARDS_PER_PAGE * 2];
     u32 iconChars[CARDS_PER_PAGE * 2];
     u32 iconCellAnims[CARDS_PER_PAGE * 2];
@@ -225,8 +225,8 @@ struct MysteryCardView {
     MysteryPaletteFade fades[2];
 };
 
-struct MysteryCardRes {
-    MysteryTextWin *textWindow;
+struct MysteryCardResource {
+    MysteryTextWindow *textWindow;
     u32 palette;
     u32 chars;
     u32 cellAnims;
@@ -257,7 +257,7 @@ struct MysteryAlbum {
     u32 voice;
     MysteryAlbumShake shake;
     HeapID heapId;
-    MysteryCardRes *res;
+    MysteryCardResource *res;
     MysteryGift *gift;
     GameData *gameData;
     TCB *tcb;
@@ -267,7 +267,7 @@ struct MysteryAlbum {
     NNSG2dCharacterData *chars;
     void *paletteBuf;
     NNSG2dPaletteData *palette;
-    MysteryTextWinCopy *textCopy;
+    MysteryTextWindowCopy *textCopy;
 };
 
 static void MysteryCardView_LoadGraphics(MysteryCardView *view, HeapID heapId);
@@ -298,23 +298,23 @@ static MysteryGift *MysteryCard_GetGift(MysteryCard *card);
 static BOOL MysteryCard_IsDelivered(MysteryCard *card);
 static u32 MysteryCard_GetFramePalette(MysteryCard *card);
 static u32 MysteryCard_GetBgPalette(MysteryCard *card);
-static void MysteryCardView_SequenceMain(MysterySeq *seq, u32 *state, void *work);
-static void MysteryCardView_SequenceMenu(MysterySeq *seq, u32 *state, void *work);
-static void MysteryCardView_SequenceThrowAway(MysterySeq *seq, u32 *state, void *work);
-static void MysteryCardView_SequenceMove(MysterySeq *seq, u32 *state, void *work);
-static void MysteryCardView_SequenceExit(MysterySeq *seq, u32 *state, void *work);
-static void MysteryCardView_SequenceFull(MysterySeq *seq, u32 *state, void *work);
+static void MysteryCardView_SequenceMain(MysterySequence *seq, u32 *state, void *work);
+static void MysteryCardView_SequenceMenu(MysterySequence *seq, u32 *state, void *work);
+static void MysteryCardView_SequenceThrowAway(MysterySequence *seq, u32 *state, void *work);
+static void MysteryCardView_SequenceMove(MysterySequence *seq, u32 *state, void *work);
+static void MysteryCardView_SequenceExit(MysterySequence *seq, u32 *state, void *work);
+static void MysteryCardView_SequenceFull(MysterySequence *seq, u32 *state, void *work);
 static void MysteryPaletteFade_Init(MysteryPaletteFade *fade, ArcTool *arc, u32 fileId, u8 to, u8 from, HeapID heapId);
 static void MysteryPaletteFade_Update(MysteryPaletteFade *fade, u32 type, u32 palette, u16 angle);
-static void MysteryCardResource_Update(MysteryCardRes *res);
+static void MysteryCardResource_Update(MysteryCardResource *res);
 static void Mystery_SetBlendAlphaMain(int eva, int evb);
 static void Mystery_SetBlendAlphaSub(int eva, int evb);
 static void MysteryCardResource_LoadBg(const MysteryCardResourceSetup *setup, MysteryCard *card, HeapID heapId);
 static void MysteryCardResource_LoadBgPalette(const MysteryCardResourceSetup *setup, MysteryCard *card, HeapID heapId);
-static void MysteryAlbum_LoadIcon(MysteryAlbum *album, MysteryCardRes *res, HeapID heapId);
+static void MysteryAlbum_LoadIcon(MysteryAlbum *album, MysteryCardResource *res, HeapID heapId);
 static void MysteryAlbum_Close(MysteryAlbum *album);
 static void MysteryAlbum_VBlank(TCB *tcb, void *work);
-static void MysteryCardResource_Clear(MysteryCardRes *res);
+static void MysteryCardResource_Clear(MysteryCardResource *res);
 static void MysteryAlbumShake_Init(MysteryAlbumShake *shake, u16 rotation, s32 x, s32 y);
 static BOOL MysteryAlbumShake_Update(MysteryAlbumShake *shake, u16 *rotation, MysteryAlbumPosition *pos);
 
@@ -617,8 +617,8 @@ static void MysteryCardView_FreeGraphics(MysteryCardView *view) {
 // in from the left or the right
 static void MysteryCardView_DrawPage(MysteryCardView *view, BOOL shown, BOOL left, u32 page, HeapID heapId) {
     int i;
-    StrBuf *str;
-    StrBuf *fmt;
+    StringBuf *str;
+    StringBuf *fmt;
 
     for (i = 0; i < CARDS_PER_PAGE; i++) {
         MysteryCardView_DrawCard(view, shown, left, page, i, heapId);
@@ -918,8 +918,8 @@ static u32 MysteryCardView_GetCardCount(MysteryCardView *view) {
 static void MysteryCard_Init(MysteryCard *card, const MysteryGift *gift, const MysteryCardViewSetup *setup,
                              HeapID heapId) {
     s32 date;
-    StrBuf *str;
-    StrBuf *fmt;
+    StringBuf *str;
+    StringBuf *fmt;
     s16 x;
     s16 y;
 
@@ -1060,7 +1060,7 @@ static u32 MysteryCard_GetBgPalette(MysteryCard *card) {
 }
 
 // Moves the cursor and turns the pages
-static void MysteryCardView_SequenceMain(MysterySeq *seq, u32 *state, void *work) {
+static void MysteryCardView_SequenceMain(MysterySequence *seq, u32 *state, void *work) {
     MysteryCardView *view = work;
     u32 typed;
     int dir;
@@ -1286,7 +1286,7 @@ static void MysteryCardView_SequenceMain(MysterySeq *seq, u32 *state, void *work
 }
 
 // The menu of a card: move it, throw it away or cancel
-static void MysteryCardView_SequenceMenu(MysterySeq *seq, u32 *state, void *work) {
+static void MysteryCardView_SequenceMenu(MysterySequence *seq, u32 *state, void *work) {
     MysteryCardView *view = work;
     CellActorPosition pos;
     MysteryYesNoSetup setup;
@@ -1395,7 +1395,7 @@ static void MysteryCardView_SequenceMenu(MysterySeq *seq, u32 *state, void *work
 }
 
 // Throws the card under the cursor away
-static void MysteryCardView_SequenceThrowAway(MysterySeq *seq, u32 *state, void *work) {
+static void MysteryCardView_SequenceThrowAway(MysterySequence *seq, u32 *state, void *work) {
     MysteryCardView *view = work;
     u32 slot = view->cursor + view->page * 4;
     MysteryYesNoSetup setup;
@@ -1507,7 +1507,7 @@ static void MysteryCardView_SequenceThrowAway(MysterySeq *seq, u32 *state, void 
 }
 
 // Puts the card being moved where the cursor is, swapping it with the card there
-static void MysteryCardView_SequenceMove(MysterySeq *seq, u32 *state, void *work) {
+static void MysteryCardView_SequenceMove(MysterySequence *seq, u32 *state, void *work) {
     MysteryCardView *view = work;
     u32 slot = MysteryCardView_GetSlot(view);
 
@@ -1611,7 +1611,7 @@ static void MysteryCardView_SequenceMove(MysterySeq *seq, u32 *state, void *work
 }
 
 // Leaves the album, asking first when it is still full, and saves it when it changed
-static void MysteryCardView_SequenceExit(MysterySeq *seq, u32 *state, void *work) {
+static void MysteryCardView_SequenceExit(MysterySequence *seq, u32 *state, void *work) {
     MysteryCardView *view = work;
     MysteryYesNoSetup setup;
     u32 result;
@@ -1724,7 +1724,7 @@ static void MysteryCardView_SequenceExit(MysterySeq *seq, u32 *state, void *work
 }
 
 // The album full: says so before the album
-static void MysteryCardView_SequenceFull(MysterySeq *seq, u32 *state, void *work) {
+static void MysteryCardView_SequenceFull(MysterySequence *seq, u32 *state, void *work) {
     MysteryCardView *view = work;
 
     switch (*state) {
@@ -1772,8 +1772,8 @@ static void MysteryPaletteFade_Update(MysteryPaletteFade *fade, u32 type, u32 pa
     MysteryPalette_Blend(type, fade->colors, angle, palette, fade->from, fade->to);
 }
 
-MysteryCardRes *MysteryCardResource_Create(const MysteryCardResourceSetup *setup, HeapID heapId) {
-    MysteryCardRes *res = GFL_HeapAllocate(heapId, sizeof(MysteryCardRes), FALSE, "mystery_album.c", 3329);
+MysteryCardResource *MysteryCardResource_Create(const MysteryCardResourceSetup *setup, HeapID heapId) {
+    MysteryCardResource *res = GFL_HeapAllocate(heapId, sizeof(MysteryCardResource), FALSE, "mystery_album.c", 3329);
     ArcTool *arc;
     ArcTool *pokemonArc;
     CellActorSetup iconSetup;
@@ -1836,7 +1836,7 @@ MysteryCardRes *MysteryCardResource_Create(const MysteryCardResourceSetup *setup
     return res;
 }
 
-void MysteryCardResource_Delete(MysteryCardRes *res) {
+void MysteryCardResource_Delete(MysteryCardResource *res) {
     CellActor_Delete(res->pokemon);
     CellActorSystem_FreeChars(res->pokemonChars);
     CellActorSystem_FreeCellAnims(res->pokemonCellAnims);
@@ -1849,11 +1849,12 @@ void MysteryCardResource_Delete(MysteryCardRes *res) {
     GFL_HeapFree(res);
 }
 
-static void MysteryCardResource_Update(MysteryCardRes *res) {
+static void MysteryCardResource_Update(MysteryCardResource *res) {
     MysteryTextWindow_Update(res->textWindow);
 }
 
-MysteryAlbum *MysteryAlbum_CreateReceived(MysteryGift *gift, MysteryCardRes *res, GameData *gameData, HeapID heapId) {
+MysteryAlbum *MysteryAlbum_CreateReceived(MysteryGift *gift, MysteryCardResource *res, GameData *gameData,
+                                          HeapID heapId) {
     MysteryAlbum *album = GFL_HeapAllocate(heapId, sizeof(MysteryAlbum), FALSE, "mystery_album.c", 3542);
     MysteryCardViewSetup setup;
 
@@ -1879,7 +1880,7 @@ MysteryAlbum *MysteryAlbum_CreateReceived(MysteryGift *gift, MysteryCardRes *res
             { TRUE, 0, NULL, 0, 0, 0, PRINT_COLOR(15, 2, 0) },
         };
         u16 messageId;
-        StrBuf *fmt;
+        StringBuf *fmt;
         s32 date;
 
         updates[1].str = GFL_StringBufCreate(37, HEAPID_TAIL(heapId));
@@ -1943,7 +1944,7 @@ void MysteryAlbum_Delete(MysteryAlbum *album) {
 }
 
 void MysteryAlbum_Main(MysteryAlbum *album) {
-    MysteryCardRes *res = album->res;
+    MysteryCardResource *res = album->res;
     void (*setBlend)(int eva, int evb);
     u32 type;
     BOOL done;
@@ -2077,7 +2078,7 @@ static void MysteryCardResource_LoadBgPalette(const MysteryCardResourceSetup *se
 }
 
 // Loads the gift's icon, and a Pokémon gift's Pokémon, hidden in the card
-static void MysteryAlbum_LoadIcon(MysteryAlbum *album, MysteryCardRes *res, HeapID heapId) {
+static void MysteryAlbum_LoadIcon(MysteryAlbum *album, MysteryCardResource *res, HeapID heapId) {
     ArcTool *arc = MysteryCard_OpenIconArc(&album->card, heapId);
     void *buf;
     NNSG2dPaletteData *palette;
@@ -2210,7 +2211,7 @@ void MysteryAlbum_SetVisible(MysteryAlbum *album, BOOL paletteOnly) {
 }
 
 // Hides the card on the top screen
-static void MysteryCardResource_Clear(MysteryCardRes *res) {
+static void MysteryCardResource_Clear(MysteryCardResource *res) {
     CellActorPosition pos;
 
     GFL_BGSystemClearScript(4);

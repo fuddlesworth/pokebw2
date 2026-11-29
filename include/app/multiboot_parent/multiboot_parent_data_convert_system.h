@@ -43,7 +43,7 @@ BOOL MBDataConv_Request(MBDataConv *conv, u32 request);
 // Whether the last request has finished
 BOOL MBDataConv_IsIdle(MBDataConv *conv);
 // The name and the introduction of the program that the children see
-void MBDataConv_SetGameInfo(MBDataConv *conv, StrBuf *name, StrBuf *intro);
+void MBDataConv_SetGameInfo(MBDataConv *conv, StringBuf *name, StringBuf *intro);
 u32 MBDataConv_GetResult(MBDataConv *conv);
 // The save data that the child sent back
 void *MBDataConv_GetReceivedData(MBDataConv *conv);

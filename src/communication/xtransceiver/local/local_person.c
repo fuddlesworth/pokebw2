@@ -33,23 +33,24 @@ enum {
 // asks what to talk about and talks about the topic the player picks, until a topic ends the call. What a person
 // says is in its own file
 
-struct LocalTvtPerson {
+struct LocalXtransceiverPerson {
     u16 heapId;
-    LocalTvtPersonFuncs funcs;
-    LocalTvtPersonSetup setup;
-    LocalTvtSeq *seq;
-    LocalTvtMenu *menu;
+    LocalXtransceiverPersonFuncs funcs;
+    LocalXtransceiverPersonSetup setup;
+    LocalXtransceiverSequence *seq;
+    LocalXtransceiverMenu *menu;
     u32 selected;
     u32 timer;
 };
 
-static void LocalXtransceiverPerson_SequenceGreet(LocalTvtSeq *seq, int *step, void *work);
-static void LocalXtransceiverPerson_SequenceMenu(LocalTvtSeq *seq, int *step, void *work);
-static void LocalXtransceiverPerson_SequenceTopic(LocalTvtSeq *seq, int *step, void *work);
+static void LocalXtransceiverPerson_SequenceGreet(LocalXtransceiverSequence *seq, int *step, void *work);
+static void LocalXtransceiverPerson_SequenceMenu(LocalXtransceiverSequence *seq, int *step, void *work);
+static void LocalXtransceiverPerson_SequenceTopic(LocalXtransceiverSequence *seq, int *step, void *work);
 
-LocalTvtPerson *LocalXtransceiverPerson_Create(const LocalTvtPersonFuncs *funcs, const LocalTvtPersonSetup *setup,
-                                               HeapID heapId) {
-    LocalTvtPerson *person = GFL_HeapAllocate(heapId, sizeof(LocalTvtPerson), TRUE, "local_tvt_person.c", 79);
+LocalXtransceiverPerson *LocalXtransceiverPerson_Create(const LocalXtransceiverPersonFuncs *funcs,
+                                                        const LocalXtransceiverPersonSetup *setup, HeapID heapId) {
+    LocalXtransceiverPerson *person =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverPerson), TRUE, "local_tvt_person.c", 79);
 
     person->heapId = heapId;
     person->funcs = *funcs;
@@ -58,7 +59,7 @@ LocalTvtPerson *LocalXtransceiverPerson_Create(const LocalTvtPersonFuncs *funcs,
     return person;
 }
 
-void LocalXtransceiverPerson_Free(LocalTvtPerson *person) {
+void LocalXtransceiverPerson_Free(LocalXtransceiverPerson *person) {
     LocalXtransceiverSequence_Free(person->seq);
     if (person->funcs.free != NULL) {
         person->funcs.free(person, &person->setup, person->funcs.work);
@@ -66,20 +67,20 @@ void LocalXtransceiverPerson_Free(LocalTvtPerson *person) {
     GFL_HeapFree(person);
 }
 
-void LocalXtransceiverPerson_Main(LocalTvtPerson *person) {
+void LocalXtransceiverPerson_Main(LocalXtransceiverPerson *person) {
     LocalXtransceiverSequence_Main(person->seq);
 }
 
-BOOL LocalXtransceiverPerson_IsEnd(LocalTvtPerson *person) {
+BOOL LocalXtransceiverPerson_IsEnd(LocalXtransceiverPerson *person) {
     return LocalXtransceiverSequence_IsEnd(person->seq);
 }
 
-void LocalXtransceiverPerson_End(LocalTvtPerson *person) {
+void LocalXtransceiverPerson_End(LocalXtransceiverPerson *person) {
     LocalXtransceiverSequence_End(person->seq);
 }
 
-static void LocalXtransceiverPerson_SequenceGreet(LocalTvtSeq *seq, int *step, void *work) {
-    LocalTvtPerson *person = work;
+static void LocalXtransceiverPerson_SequenceGreet(LocalXtransceiverSequence *seq, int *step, void *work) {
+    LocalXtransceiverPerson *person = work;
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_PERSON_GREET_GREET:
@@ -93,10 +94,10 @@ static void LocalXtransceiverPerson_SequenceGreet(LocalTvtSeq *seq, int *step, v
     }
 }
 
-static void LocalXtransceiverPerson_SequenceMenu(LocalTvtSeq *seq, int *step, void *work) {
-    LocalTvtPerson *person = work;
+static void LocalXtransceiverPerson_SequenceMenu(LocalXtransceiverSequence *seq, int *step, void *work) {
+    LocalXtransceiverPerson *person = work;
     u32 i = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(person->setup.character, 0);
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(person->setup.character, 0);
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_PERSON_MENU_PROMPT:
@@ -115,7 +116,7 @@ static void LocalXtransceiverPerson_SequenceMenu(LocalTvtSeq *seq, int *step, vo
         }
         break;
     case LOCAL_XTRANSCEIVER_PERSON_MENU_CREATE_MENU: {
-        LocalTvtMenuSetup setup;
+        LocalXtransceiverMenuSetup setup;
 
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.message = person->setup.message;
@@ -144,8 +145,8 @@ static void LocalXtransceiverPerson_SequenceMenu(LocalTvtSeq *seq, int *step, vo
     }
 }
 
-static void LocalXtransceiverPerson_SequenceTopic(LocalTvtSeq *seq, int *step, void *work) {
-    LocalTvtPerson *person = work;
+static void LocalXtransceiverPerson_SequenceTopic(LocalXtransceiverSequence *seq, int *step, void *work) {
+    LocalXtransceiverPerson *person = work;
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_PERSON_TOPIC_TOPIC:

@@ -29,7 +29,7 @@ enum {
 GameEventReturnCode EventEntralinkWarpReturn_Callback(GameEvent *event, u32 *state, void *data) {
     EntralinkWarpReturnWork *work;
     GameSystem *gsys;
-    GameCommSys *comm;
+    GameCommSystem *comm;
     GameData *gameData;
     Field *field;
     GameEvent *next;
@@ -76,7 +76,7 @@ BOOL EventEntralinkWarpIn_CheckAllowed(GameSystem *gsys) {
     EventData *eventData;
     ZoneNPC *npcs;
     Field *field;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     ZoneNPCGridPosition *npcPosition;
     s32 npcCount;
     ZoneNPCRailPosition *npcRail;

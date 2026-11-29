@@ -79,19 +79,22 @@ typedef struct {
 } BattleRecorderButtonData;
 
 typedef struct {
-    BrRecordInfo *recordInfo;
+    BattleRecorderRecordInfo *recordInfo;
 } BattleRecorderButtonDataSetup;
 
-BrBtnDataSys *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup *cp_setup, HeapID heapId);
-void BattleRecorderButtonData_Exit(BrBtnDataSys *p_work);
-const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BrBtnDataSys *cp_work, int menuID, u16 buttonID);
+BattleRecorderButtonDataSystem *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup *cp_setup,
+                                                              HeapID heapId);
+void BattleRecorderButtonData_Exit(BattleRecorderButtonDataSystem *p_work);
+const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BattleRecorderButtonDataSystem *cp_work,
+                                                                 int menuID, u16 buttonID);
 // The number of buttons of a menu, and the most any menu has
-u16 BattleRecorderButtonData_GetNumber(const BrBtnDataSys *cp_work, int menuID);
-u32 BattleRecorderButtonData_GetMaxNumber(const BrBtnDataSys *cp_work);
+u16 BattleRecorderButtonData_GetNumber(const BattleRecorderButtonDataSystem *cp_work, int menuID);
+u32 BattleRecorderButtonData_GetMaxNumber(const BattleRecorderButtonDataSystem *cp_work);
 u16 BattleRecorderButtonData_GetParam(const BattleRecorderButtonData *cp_data, int paramID);
 // The button's label, with the player's name for a saved video
-StrBuf *BattleRecorderButtonData_CreateString(const BrBtnDataSys *cp_work, const BattleRecorderButtonData *cp_data,
-                                              MsgData *msg, HeapID heapId);
+StringBuf *BattleRecorderButtonData_CreateString(const BattleRecorderButtonDataSystem *cp_work,
+                                                 const BattleRecorderButtonData *cp_data, MessageData *msg,
+                                                 HeapID heapId);
 
 enum {
     BATTLE_RECORDER_BUTTON_INVALID_TYPE_NONE = 0,

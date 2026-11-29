@@ -32,12 +32,12 @@ static const WorldTournamentDownloadSaveBlock
         { SAVE_EXTRA_ID_TOURNAMENT_2, 0 },
     };
 
-static BOOL WorldTournamentDownloadSave_LoadSlot(TDownloadWork *work, int slot);
-static int WorldTournamentDownloadSave_LoadReceived(TDownloadWork *work);
-static BOOL WorldTournamentDownloadSave_IsCaught(TDownloadWork *work, int species);
-static void WorldTournamentDownloadSave_CopyToSlot(TDownloadWork *work);
+static BOOL WorldTournamentDownloadSave_LoadSlot(WorldTournamentDownloadWork *work, int slot);
+static int WorldTournamentDownloadSave_LoadReceived(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownloadSave_IsCaught(WorldTournamentDownloadWork *work, int species);
+static void WorldTournamentDownloadSave_CopyToSlot(WorldTournamentDownloadWork *work);
 
-int WorldTournamentDownloadSave_LoadSaved(TDownloadWork *work) {
+int WorldTournamentDownloadSave_LoadSaved(WorldTournamentDownloadWork *work) {
     int i;
     int count = 0;
 
@@ -51,7 +51,7 @@ int WorldTournamentDownloadSave_LoadSaved(TDownloadWork *work) {
     return count;
 }
 
-static BOOL WorldTournamentDownloadSave_LoadSlot(TDownloadWork *work, int slot) {
+static BOOL WorldTournamentDownloadSave_LoadSlot(WorldTournamentDownloadWork *work, int slot) {
     SaveControl *save;
     BOOL loaded = FALSE;
     u32 block;
@@ -71,7 +71,7 @@ static BOOL WorldTournamentDownloadSave_LoadSlot(TDownloadWork *work, int slot) 
     return loaded;
 }
 
-void WorldTournamentDownloadSave_FreeSaved(TDownloadWork *work) {
+void WorldTournamentDownloadSave_FreeSaved(WorldTournamentDownloadWork *work) {
     int i;
 
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS; i++) {
@@ -82,12 +82,13 @@ void WorldTournamentDownloadSave_FreeSaved(TDownloadWork *work) {
     }
 }
 
-int WorldTournamentDownloadSave_LoadDownloaded(TDownloadWork *work) {
+int WorldTournamentDownloadSave_LoadDownloaded(WorldTournamentDownloadWork *work) {
     return WorldTournamentDownloadSave_LoadReceived(work);
 }
 
-void WorldTournamentDownloadSave_LoadString(TDownloadWork *work, const WorldTournamentDownloadNetData *data, int kind,
-                                            StrBuf *stringBuffer) {
+void WorldTournamentDownloadSave_LoadString(WorldTournamentDownloadWork *work,
+                                            const WorldTournamentDownloadNetData *data, int kind,
+                                            StringBuf *stringBuffer) {
     if (kind == WORLD_TOURNAMENT_DOWNLOAD_STRING_NAME) {
         GFL_StringBufLoadFixedString(stringBuffer, data->name, WORLD_TOURNAMENT_DOWNLOAD_NET_NAME_LENGTH);
     } else if (kind == WORLD_TOURNAMENT_DOWNLOAD_STRING_AUTHOR) {
@@ -97,8 +98,8 @@ void WorldTournamentDownloadSave_LoadString(TDownloadWork *work, const WorldTour
     }
 }
 
-int WorldTournamentDownloadSave_CountEntries(TDownloadWork *work, const WorldTournamentDownloadNetData *data,
-                                             int kind) {
+int WorldTournamentDownloadSave_CountEntries(WorldTournamentDownloadWork *work,
+                                             const WorldTournamentDownloadNetData *data, int kind) {
     int i, j;
     int count = 0;
     const u8 *bits;
@@ -136,8 +137,8 @@ int WorldTournamentDownloadSave_CountEntries(TDownloadWork *work, const WorldTou
     return count;
 }
 
-u32 WorldTournamentDownloadSave_GetEntry(TDownloadWork *work, const WorldTournamentDownloadNetData *data, int kind,
-                                         int number) {
+u32 WorldTournamentDownloadSave_GetEntry(WorldTournamentDownloadWork *work, const WorldTournamentDownloadNetData *data,
+                                         int kind, int number) {
     int i, j;
     int count;
     const u8 *bits;
@@ -182,7 +183,7 @@ u32 WorldTournamentDownloadSave_GetEntry(TDownloadWork *work, const WorldTournam
     return 0;
 }
 
-void WorldTournamentDownloadSave_StartSave(TDownloadWork *work, int src, int dest) {
+void WorldTournamentDownloadSave_StartSave(WorldTournamentDownloadWork *work, int src, int dest) {
     GameData *gameData;
     SaveControl *save;
     u32 block;
@@ -203,7 +204,7 @@ void WorldTournamentDownloadSave_StartSave(TDownloadWork *work, int src, int des
     }
 }
 
-BOOL WorldTournamentDownloadSave_UpdateSave(TDownloadWork *work) {
+BOOL WorldTournamentDownloadSave_UpdateSave(WorldTournamentDownloadWork *work) {
     BOOL saving = TRUE;
     GameData *gameData;
     SaveControl *save;
@@ -228,29 +229,29 @@ BOOL WorldTournamentDownloadSave_UpdateSave(TDownloadWork *work) {
     return saving;
 }
 
-void WorldTournamentDownloadSave_CreateWaitIcon(TDownloadWork *work) {
+void WorldTournamentDownloadSave_CreateWaitIcon(WorldTournamentDownloadWork *work) {
     work->waitIcon = WaitIcon_CreateTCBEx(work->tcbEx, work->windows[WORLD_TOURNAMENT_DOWNLOAD_WINDOW_MESSAGE].window,
                                           15, 16, work->heapId);
 }
 
-void WorldTournamentDownloadSave_UpdateWaitIcon(TDownloadWork *work) {
+void WorldTournamentDownloadSave_UpdateWaitIcon(WorldTournamentDownloadWork *work) {
     if (work->waitIcon != NULL) {
         WaitIcon_Main(work->waitIcon);
     }
 }
 
-void WorldTournamentDownloadSave_FreeWaitIcon(TDownloadWork *work) {
+void WorldTournamentDownloadSave_FreeWaitIcon(WorldTournamentDownloadWork *work) {
     if (work->waitIcon != NULL) {
         WaitIcon_Free(work->waitIcon);
         work->waitIcon = NULL;
     }
 }
 
-int WorldTournamentDownloadSave_FindFreeSlot(TDownloadWork *work) {
+int WorldTournamentDownloadSave_FindFreeSlot(WorldTournamentDownloadWork *work) {
     return WorldTournamentDownloadSave_FindSlot(work, 1);
 }
 
-BOOL WorldTournamentDownloadSave_IsSaved(TDownloadWork *work, int index) {
+BOOL WorldTournamentDownloadSave_IsSaved(WorldTournamentDownloadWork *work, int index) {
     BOOL found = FALSE;
     u16 id = work->receivedData[index]->id;
     s16 i;
@@ -266,7 +267,7 @@ BOOL WorldTournamentDownloadSave_IsSaved(TDownloadWork *work, int index) {
     return found;
 }
 
-static void WorldTournamentDownloadSave_CopyToSlot(TDownloadWork *work) {
+static void WorldTournamentDownloadSave_CopyToSlot(WorldTournamentDownloadWork *work) {
     int i;
     int count;
 
@@ -286,7 +287,7 @@ static void WorldTournamentDownloadSave_CopyToSlot(TDownloadWork *work) {
     work->slotCount = count;
 }
 
-static BOOL WorldTournamentDownloadSave_IsCaught(TDownloadWork *work, int species) {
+static BOOL WorldTournamentDownloadSave_IsCaught(WorldTournamentDownloadWork *work, int species) {
     return PokemonDex_IsCaught(GameData_GetPokedex(GSYS_GetGameData(work->param->gsys)), species);
 }
 
@@ -325,7 +326,7 @@ static inline BOOL WorldTournamentDownloadSave_IsValid(WorldTournamentDownloadNe
     return FALSE;
 }
 
-static int WorldTournamentDownloadSave_LoadReceived(TDownloadWork *work) {
+static int WorldTournamentDownloadSave_LoadReceived(WorldTournamentDownloadWork *work) {
     int i;
     int count = 0;
     WorldTournamentDownloadNetData *data;
@@ -342,7 +343,7 @@ static int WorldTournamentDownloadSave_LoadReceived(TDownloadWork *work) {
     return count;
 }
 
-int WorldTournamentDownloadSave_FindSlot(TDownloadWork *work, int findFree) {
+int WorldTournamentDownloadSave_FindSlot(WorldTournamentDownloadWork *work, int findFree) {
     int i;
 
     if (findFree == 0) {
@@ -361,7 +362,7 @@ int WorldTournamentDownloadSave_FindSlot(TDownloadWork *work, int findFree) {
     return -1;
 }
 
-int WorldTournamentDownloadSave_NextSlot(TDownloadWork *work, BOOL down, int pos) {
+int WorldTournamentDownloadSave_NextSlot(WorldTournamentDownloadWork *work, BOOL down, int pos) {
     if (down == FALSE) {
         if (pos == 1) {
             if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(0)) {

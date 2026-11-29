@@ -7,7 +7,7 @@
 #include "nitro/fx.h"
 #include "struct_decls.h"
 
-// The kinds of controller, a FieldmapCtrlVTable's typeId
+// The kinds of controller, a FieldMapControlVTable's typeId
 enum {
     FIELD_MAP_CONTROL_TYPE_GRID,
     FIELD_MAP_CONTROL_TYPE_NO_GRID,
@@ -15,7 +15,7 @@ enum {
 };
 
 // What a kind of map's controller does: its type, making, updating and freeing it, and where its player is
-struct FieldmapCtrlVTable {
+struct FieldMapControlVTable {
     u32 typeId;
     void (*create)(Field *field, VecFx32 *pos, u16 dir);
     void (*update)(Field *field, VecFx32 *pos);
@@ -25,9 +25,9 @@ struct FieldmapCtrlVTable {
 
 // The three kinds of controller, which fieldmap.c's table of map kinds lists: fieldmap_ctrl_grid.c's, and
 // fieldmap_ctrl_nogrid_work.c's for the rail and the hybrid maps
-extern const FieldmapCtrlVTable FIELD_MAP_CONTROL_GRID;
-extern const FieldmapCtrlVTable FIELD_MAP_CONTROL_NO_GRID;
-extern const FieldmapCtrlVTable FIELD_MAP_CONTROL_HYBRID;
+extern const FieldMapControlVTable FIELD_MAP_CONTROL_GRID;
+extern const FieldMapControlVTable FIELD_MAP_CONTROL_NO_GRID;
+extern const FieldMapControlVTable FIELD_MAP_CONTROL_HYBRID;
 
 // The field's controller: a FieldMapControlGrid, FieldMapControlNoGrid or FieldMapControlHybrid, by the kind of map
 void *Field_GetController(Field *field);

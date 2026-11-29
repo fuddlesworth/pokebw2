@@ -257,7 +257,7 @@ static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelect
 
 static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *work, PokemonStatusParam *status) {
     SaveControl *save = GameData_GetSaveControl(param->gameData);
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
 
     GetGameDataPlayerInfo(param->gameData);
     pokedex = GameData_GetPokedex(param->gameData);

@@ -26,7 +26,7 @@
 #include "system/save_data/save_data_box.h"
 #include "system/sound/sound_system.h"
 
-void setPartyLv50(PokeParty *party) {
+void setPartyLv50(PokemonParty *party) {
     int i;
 
     for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
@@ -38,7 +38,7 @@ void battleBoxToLv50Party(BOOL useBattleBox, EventIRCWork *work) {
     int i;
     BattleBoxSave *battleBox;
     PartyPkm *pkm;
-    PokeParty *party;
+    PokemonParty *party;
 
     battleBox = getBattleBox(work->save);
     if (!useBattleBox) {
@@ -58,7 +58,7 @@ void battleBoxToLv50Party(BOOL useBattleBox, EventIRCWork *work) {
     setPartyLv50(work->party);
 }
 
-void TrimPartyTo3Members(PokeParty *party) {
+void TrimPartyTo3Members(PokemonParty *party) {
     s32 i;
     s32 count = PokemonParty_GetPkmCount(party);
 

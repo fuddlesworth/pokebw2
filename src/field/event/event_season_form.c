@@ -8,8 +8,8 @@
 #include "system/save_data/save_data_pokedex.h"
 #include "system/zone/zone_season.h"
 
-void TransformVsPokemonPartyBySeason(GameData *gameData, PokeParty *party, u8 season) {
-    PokeDexSave *pokedex = GameData_GetPokedex(gameData);
+void TransformVsPokemonPartyBySeason(GameData *gameData, PokemonParty *party, u8 season) {
+    PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
     int count;
     u32 deerlingForm;
     u32 sawsbuckForm;

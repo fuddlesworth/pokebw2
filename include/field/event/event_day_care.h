@@ -19,12 +19,12 @@ typedef struct {
 
 DayCare *Field_GetDayCare(Field *field);
 BOOL DayCare_CheckSpawnFlag(DayCare *dayCare);
-void DayCare_Breed(DayCare *dayCare, PokeParty *party);
+void DayCare_Breed(DayCare *dayCare, PokemonParty *party);
 void DayCare_CheckResetSeed(DayCare *dayCare);
 GameEvent *EventDayCarePokemonSelect_Create(GameSystem *gsys, Field *field, u16 *result);
 GameEventReturnCode EventDayCarePokemonSelect_Callback(GameEvent *event, u32 *state, void *data);
-void DayCare_AddPkm(DayCare *dayCare, PokeParty *party, u32 slot);
-void DayCare_RemovePkm(DayCare *dayCare, u32 slot, PokeParty *party);
+void DayCare_AddPkm(DayCare *dayCare, PokemonParty *party, u32 slot);
+void DayCare_RemovePkm(DayCare *dayCare, u32 slot, PokemonParty *party);
 u8 DayCare_GetPkmCount(DayCare *dayCare);
 u32 DayCare_CalculationEggSpawnChance(DayCare *dayCare);
 PartyPkm *DayCare_GetPkm(DayCare *dayCare, u32 slot);

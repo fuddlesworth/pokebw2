@@ -151,7 +151,7 @@ static inline u32 DigitalCardCheck_PackBytes(u32 high, u32 middle, u32 low) {
 
 struct DigitalCardCheck {
     // The messages of the digital card (event_fishing.h's)
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     WifiBattleMatchCard *card;
     WifiBattleMatchMenu *menu;

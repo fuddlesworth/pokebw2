@@ -71,72 +71,72 @@ enum {
 
 #define TM_INDEX_NONE 0xff
 
-static void PokemonList_UpdateGlow(PokeListWork *work);
+static void PokemonList_UpdateGlow(PokemonListWork *work);
 static void PokemonList_VBlank(TCB *tcb, void *data);
-static void PokemonList_InitGraphics(PokeListWork *work);
-static void PokemonList_ExitGraphics(PokeListWork *work);
+static void PokemonList_InitGraphics(PokemonListWork *work);
+static void PokemonList_ExitGraphics(PokemonListWork *work);
 static void PokemonList_CreateBG(const BGSetup *setup, u8 bg, u8 mode);
-static void PokemonList_CreateActors(PokeListWork *work);
-static void PokemonList_FreeActors(PokeListWork *work);
-static void PokemonList_InitText(PokeListWork *work);
-static void PokemonList_ExitText(PokeListWork *work);
-static void PokemonList_LoadResources(PokeListWork *work);
-static void PokemonList_FreeResources(PokeListWork *work);
-static void PokemonList_InitMode(PokeListWork *work);
-static void PokemonList_ShowModeMessage(PokeListWork *work);
-static void PokemonList_SelectPokemon(PokeListWork *work);
-static void PokemonList_OpenMenu(PokeListWork *work);
-static void PokemonList_UpdateSelect(PokeListWork *work);
-static void PokemonList_RefreshCursor(PokeListWork *work);
-static void PokemonList_HandleSelectionInput(PokeListWork *work);
-static void PokemonList_HandleSwapSelection(PokeListWork *work);
-static int PokemonList_CheckFusionPartner(PokeListWork *work, u8 pos);
-static void PokemonList_HandleFusionSelection(PokeListWork *work);
-static void PokemonList_HandleHpShareSelection(PokeListWork *work);
-static void PokemonList_ConfirmBattleTeam(PokeListWork *work);
-static void PokemonList_MoveHeldItem(PokeListWork *work, PartyPkm *from, PartyPkm *to, u16 item);
-static void PokemonList_SwapHeldItems(PokeListWork *work, PartyPkm *pkmA, PartyPkm *pkmB, u16 itemA, u16 itemB);
+static void PokemonList_CreateActors(PokemonListWork *work);
+static void PokemonList_FreeActors(PokemonListWork *work);
+static void PokemonList_InitText(PokemonListWork *work);
+static void PokemonList_ExitText(PokemonListWork *work);
+static void PokemonList_LoadResources(PokemonListWork *work);
+static void PokemonList_FreeResources(PokemonListWork *work);
+static void PokemonList_InitMode(PokemonListWork *work);
+static void PokemonList_ShowModeMessage(PokemonListWork *work);
+static void PokemonList_SelectPokemon(PokemonListWork *work);
+static void PokemonList_OpenMenu(PokemonListWork *work);
+static void PokemonList_UpdateSelect(PokemonListWork *work);
+static void PokemonList_RefreshCursor(PokemonListWork *work);
+static void PokemonList_HandleSelectionInput(PokemonListWork *work);
+static void PokemonList_HandleSwapSelection(PokemonListWork *work);
+static int PokemonList_CheckFusionPartner(PokemonListWork *work, u8 pos);
+static void PokemonList_HandleFusionSelection(PokemonListWork *work);
+static void PokemonList_HandleHpShareSelection(PokemonListWork *work);
+static void PokemonList_ConfirmBattleTeam(PokemonListWork *work);
+static void PokemonList_MoveHeldItem(PokemonListWork *work, PartyPkm *from, PartyPkm *to, u16 item);
+static void PokemonList_SwapHeldItems(PokemonListWork *work, PartyPkm *pkmA, PartyPkm *pkmB, u16 itemA, u16 itemB);
 static void PokemonList_UpdateSwappedItemForms(PartyPkm *pkmA, PartyPkm *pkmB);
-static void PokemonList_ShowItemSwapError(PokeListWork *work, u32 messageId);
-static void PokemonList_HandleItemSwapSelection(PokeListWork *work);
-static void PokemonList_ReadSelectionInput(PokeListWork *work);
-static void PokemonList_HandleConfirmKey(PokeListWork *work);
-static void PokemonList_ReadCursorKeys(PokeListWork *work);
-static void PokemonList_HandleTouch(PokeListWork *work);
-static void PokemonList_ShowCursor(PokeListWork *work, s32 pos);
-static void PokemonList_ShowSubCursor(PokeListWork *work, s32 pos);
-static void PokemonList_UpdateMenu(PokeListWork *work);
-static void PokemonList_BeginMenu(PokeListWork *work);
-static void PokemonList_EndMenu(PokeListWork *work);
-static void PokemonList_DoMenuItem(PokeListWork *work);
-static void PokemonList_WaitMessage(PokeListWork *work);
-static void PokemonList_UpdateSubMenu(PokeListWork *work);
-static void PokemonList_OpenSubMenu(PokeListWork *work, void (*func)(PokeListWork *work, u32 item));
-static void PokemonList_UpdateSwap(PokeListWork *work);
-static void PokemonList_StartSwap(PokeListWork *work);
-static void PokemonList_EndSwap(PokeListWork *work);
-static void PokemonList_AnswerReplaceMove(PokeListWork *work, u32 item);
-static void PokemonList_AskCancelLearning(PokeListWork *work);
-static void PokemonList_AnswerCancelLearning(PokeListWork *work, u32 item);
-static void PokemonList_AnswerSwapItem(PokeListWork *work, u32 item);
-static void PokemonList_ShareHpEnd(PokeListWork *work);
-static void PokemonList_AnswerTakeMail(PokeListWork *work, u32 item);
-static void PokemonList_AskDeleteMail(PokeListWork *work);
-static void PokemonList_AnswerDeleteMail(PokeListWork *work, u32 item);
-static void PokemonList_SetMove(PokeListWork *work, PartyPkm *pkm, u8 slot);
-static void PokemonList_SubFromBag(PokeListWork *work, u16 item);
-static void PokemonList_AddToBag(PokeListWork *work, u16 item);
-static BOOL PokemonList_HasBattleCancelButton(PokeListWork *work);
-static BOOL PokemonList_HasBackButton(PokeListWork *work);
-static void PokemonList_LearnMove(PokeListWork *work, PartyPkm *pkm);
-static void PokemonList_RaiseFriendship(PokeListWork *work, PartyPkm *pkm);
-static void PokemonList_LearnInSlot(PokeListWork *work);
-static void PokemonList_AskSwapItem(PokeListWork *work);
-static void PokemonList_ShareHpDone(PokeListWork *work);
-static void PokemonList_AskTakeMail(PokeListWork *work);
-static void PokemonList_MessageDoneDemo(PokeListWork *work);
-static void PokemonList_SetHeldItem(PokeListWork *work, PartyPkm *pkm, u16 item);
-static u16 PokemonList_GetBagCount(PokeListWork *work, u16 item);
+static void PokemonList_ShowItemSwapError(PokemonListWork *work, u32 messageId);
+static void PokemonList_HandleItemSwapSelection(PokemonListWork *work);
+static void PokemonList_ReadSelectionInput(PokemonListWork *work);
+static void PokemonList_HandleConfirmKey(PokemonListWork *work);
+static void PokemonList_ReadCursorKeys(PokemonListWork *work);
+static void PokemonList_HandleTouch(PokemonListWork *work);
+static void PokemonList_ShowCursor(PokemonListWork *work, s32 pos);
+static void PokemonList_ShowSubCursor(PokemonListWork *work, s32 pos);
+static void PokemonList_UpdateMenu(PokemonListWork *work);
+static void PokemonList_BeginMenu(PokemonListWork *work);
+static void PokemonList_EndMenu(PokemonListWork *work);
+static void PokemonList_DoMenuItem(PokemonListWork *work);
+static void PokemonList_WaitMessage(PokemonListWork *work);
+static void PokemonList_UpdateSubMenu(PokemonListWork *work);
+static void PokemonList_OpenSubMenu(PokemonListWork *work, void (*func)(PokemonListWork *work, u32 item));
+static void PokemonList_UpdateSwap(PokemonListWork *work);
+static void PokemonList_StartSwap(PokemonListWork *work);
+static void PokemonList_EndSwap(PokemonListWork *work);
+static void PokemonList_AnswerReplaceMove(PokemonListWork *work, u32 item);
+static void PokemonList_AskCancelLearning(PokemonListWork *work);
+static void PokemonList_AnswerCancelLearning(PokemonListWork *work, u32 item);
+static void PokemonList_AnswerSwapItem(PokemonListWork *work, u32 item);
+static void PokemonList_ShareHpEnd(PokemonListWork *work);
+static void PokemonList_AnswerTakeMail(PokemonListWork *work, u32 item);
+static void PokemonList_AskDeleteMail(PokemonListWork *work);
+static void PokemonList_AnswerDeleteMail(PokemonListWork *work, u32 item);
+static void PokemonList_SetMove(PokemonListWork *work, PartyPkm *pkm, u8 slot);
+static void PokemonList_SubFromBag(PokemonListWork *work, u16 item);
+static void PokemonList_AddToBag(PokemonListWork *work, u16 item);
+static BOOL PokemonList_HasBattleCancelButton(PokemonListWork *work);
+static BOOL PokemonList_HasBackButton(PokemonListWork *work);
+static void PokemonList_LearnMove(PokemonListWork *work, PartyPkm *pkm);
+static void PokemonList_RaiseFriendship(PokemonListWork *work, PartyPkm *pkm);
+static void PokemonList_LearnInSlot(PokemonListWork *work);
+static void PokemonList_AskSwapItem(PokemonListWork *work);
+static void PokemonList_ShareHpDone(PokemonListWork *work);
+static void PokemonList_AskTakeMail(PokemonListWork *work);
+static void PokemonList_MessageDoneDemo(PokemonListWork *work);
+static void PokemonList_SetHeldItem(PokemonListWork *work, PartyPkm *pkm, u16 item);
+static u16 PokemonList_GetBagCount(PokemonListWork *work, u16 item);
 
 // BG 0's setup, which PokemonList_CreateBG0 builds, again after plist_demo.c's 3D demo. The other BGs' setups are
 // statics of PokemonList_InitGraphics; this one is declared ahead of them, and its place there sets its place in
@@ -149,7 +149,7 @@ static const u16 sHMMoves[] = {
     MOVE_DIG, MOVE_SWEET_SCENT, MOVE_CHATTER,   MOVE_DIVE,     MOVE_MILK_DRINK, MOVE_SOFTBOILED,
 };
 
-BOOL PokemonList_Init(PokeListWork *work) {
+BOOL PokemonList_Init(PokemonListWork *work) {
     u8 count = PokemonParty_GetPkmCount(work->param->party);
     u8 i;
 
@@ -231,7 +231,7 @@ BOOL PokemonList_Init(PokeListWork *work) {
     return TRUE;
 }
 
-BOOL PokemonList_Exit(PokeListWork *work) {
+BOOL PokemonList_Exit(PokemonListWork *work) {
     u8 i;
 
     GFL_TCBRemove(work->vblankTask);
@@ -273,7 +273,7 @@ BOOL PokemonList_Exit(PokeListWork *work) {
     return TRUE;
 }
 
-BOOL PokemonList_Main(PokeListWork *work) {
+BOOL PokemonList_Main(PokemonListWork *work) {
     u8 i;
 
     switch (work->state) {
@@ -398,7 +398,7 @@ BOOL PokemonList_Main(PokeListWork *work) {
 }
 
 // Blends the plates' palettes toward white while a plate flashes, and makes the cursor's plate glow
-static void PokemonList_UpdateGlow(PokeListWork *work) {
+static void PokemonList_UpdateGlow(PokemonListWork *work) {
     MIi_CpuCopy16(work->baseColors, work->colors, sizeof(work->colors));
     if (work->flashTimer != 0) {
         u8 level;
@@ -470,7 +470,7 @@ static void PokemonList_UpdateGlow(PokeListWork *work) {
 }
 
 static void PokemonList_VBlank(TCB *tcb, void *data) {
-    PokeListWork *work = data;
+    PokemonListWork *work = data;
 
     if (work->glowPaused == TRUE) {
         GX_SetVisibleWnd(GX_WNDMASK_W0);
@@ -480,7 +480,7 @@ static void PokemonList_VBlank(TCB *tcb, void *data) {
     CellActorSystem_VBlank();
 }
 
-static void PokemonList_InitGraphics(PokeListWork *work) {
+static void PokemonList_InitGraphics(PokemonListWork *work) {
     static const BGSystemLCDConfig sLCDConfig = { 1, 0, 0, 0 };
     static const BGSetup sBG1Setup = { 0, 0, 0x1000, 0, 3, GX_BG_COLORMODE_16, 0xa, 2, 0x8000, 0, 1, 0, 0 };
     static const BGSetup sBG2Setup = { 0, 0, 0x1000, 0, 3, GX_BG_COLORMODE_16, 0xc, 4, 0x8000, 0, 2, 1, 0 };
@@ -534,12 +534,12 @@ static void PokemonList_InitGraphics(PokeListWork *work) {
     NNS_GfdClearVramTransferManagerTask();
 }
 
-void PokemonList_CreateBG0(PokeListWork *work) {
+void PokemonList_CreateBG0(PokemonListWork *work) {
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
     PokemonList_CreateBG(&sBG0Setup, 0, 0);
 }
 
-void PokemonList_Init3D(PokeListWork *work) {
+void PokemonList_Init3D(PokemonListWork *work) {
     static const VecFx32 sCameraPosition = { 0, 0, FX32_CONST(128) };
     static const VecFx32 sCameraUp = { 0, FX32_ONE, 0 };
     static const VecFx32 sCameraTarget = { 0, 0, 0 };
@@ -561,7 +561,7 @@ void PokemonList_Init3D(PokeListWork *work) {
     Particle_Init(work->heapId);
 }
 
-static void PokemonList_ExitGraphics(PokeListWork *work) {
+static void PokemonList_ExitGraphics(PokemonListWork *work) {
     NNS_GfdClearVramTransferManagerTask();
     CellActorSystem_Delete();
     PokemonList_ReleaseBG0(work);
@@ -576,11 +576,11 @@ static void PokemonList_ExitGraphics(PokeListWork *work) {
     GFL_BGSystemFree();
 }
 
-void PokemonList_ReleaseBG0(PokeListWork *work) {
+void PokemonList_ReleaseBG0(PokemonListWork *work) {
     GFL_BGSystemReleaseBG(0);
 }
 
-void PokemonList_Exit3D(PokeListWork *work) {
+void PokemonList_Exit3D(PokemonListWork *work) {
     Particle_Free();
     GFL_G3DCameraFree(work->camera);
     GFL_G3DSystemFree();
@@ -595,7 +595,7 @@ static void PokemonList_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
     GFL_BGSystemLoadScript(bg);
 }
 
-static void PokemonList_CreateActors(PokeListWork *work) {
+static void PokemonList_CreateActors(PokemonListWork *work) {
     CellActorSetup cursorSetup;
     CellActorSetup setup;
 
@@ -640,7 +640,7 @@ static void PokemonList_CreateActors(PokeListWork *work) {
     CellActor_SetAutoAnim(work->shortcutMark, TRUE);
 }
 
-static void PokemonList_FreeActors(PokeListWork *work) {
+static void PokemonList_FreeActors(PokemonListWork *work) {
     CellActor_Delete(work->backButton);
     CellActor_Delete(work->closeButton);
     CellActor_Delete(work->shortcutMark);
@@ -649,7 +649,7 @@ static void PokemonList_FreeActors(PokeListWork *work) {
     CellActorUnit_Delete(work->actorUnit);
 }
 
-static void PokemonList_InitText(PokeListWork *work) {
+static void PokemonList_InitText(PokemonListWork *work) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, work->heapId);
     work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PARTY_LIST, work->heapId);
@@ -659,7 +659,7 @@ static void PokemonList_InitText(PokeListWork *work) {
     GFL_TextRndResetColorIndexLUT();
 }
 
-static void PokemonList_ExitText(PokeListWork *work) {
+static void PokemonList_ExitText(PokemonListWork *work) {
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
     GFL_MessageDataFree(work->messageData);
@@ -667,7 +667,7 @@ static void PokemonList_ExitText(PokeListWork *work) {
     GFL_FontFree(work->font);
 }
 
-static void PokemonList_LoadResources(PokeListWork *work) {
+static void PokemonList_LoadResources(PokemonListWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PLIST, work->heapId);
     ArcTool *iconArc;
     ArcTool *commonArc;
@@ -737,7 +737,7 @@ static void PokemonList_LoadResources(PokeListWork *work) {
     MIi_CpuCopy16((void *)(HW_BG_PLTT + 0xc0), work->baseColors, sizeof(work->baseColors));
 }
 
-static void PokemonList_FreeResources(PokeListWork *work) {
+static void PokemonList_FreeResources(PokemonListWork *work) {
     u8 i;
 
     GFL_HeapFree(work->plateScreenFile);
@@ -758,7 +758,7 @@ static void PokemonList_FreeResources(PokeListWork *work) {
     }
 }
 
-static void PokemonList_InitMode(PokeListWork *work) {
+static void PokemonList_InitMode(PokemonListWork *work) {
     switch (work->param->mode) {
     case PARTY_LIST_MODE_BATTLE_TEAM:
         work->buttons[0] = PokemonListMenu_CreateButton(work, work->menu, PartyList_Text_Confirm, 22, 21, 0);
@@ -931,7 +931,7 @@ static void PokemonList_InitMode(PokeListWork *work) {
     }
 }
 
-static void PokemonList_ShowModeMessage(PokeListWork *work) {
+static void PokemonList_ShowModeMessage(PokemonListWork *work) {
     GFL_BGSystemLoadScript(0);
     switch (work->param->mode) {
     case PARTY_LIST_MODE_FIELD:
@@ -991,7 +991,7 @@ static void PokemonList_ShowModeMessage(PokeListWork *work) {
 }
 
 // A Pokémon was picked: what happens depends on the mode
-static void PokemonList_SelectPokemon(PokeListWork *work) {
+static void PokemonList_SelectPokemon(PokemonListWork *work) {
     if (work->param->forceExit == TRUE) {
         work->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
         return;
@@ -1190,7 +1190,7 @@ static void PokemonList_SelectPokemon(PokeListWork *work) {
 }
 
 // Opens the menu of what to do with the Pokémon picked
-static void PokemonList_OpenMenu(PokeListWork *work) {
+static void PokemonList_OpenMenu(PokemonListWork *work) {
     u32 items[8];
 
     GFL_BGSystemLoadScript(0);
@@ -1309,7 +1309,7 @@ static void PokemonList_OpenMenu(PokeListWork *work) {
     PokemonListMenu_Open(work, work->menu, items);
 }
 
-static void PokemonList_UpdateSelect(PokeListWork *work) {
+static void PokemonList_UpdateSelect(PokemonListWork *work) {
     switch (work->subState) {
     case PARTY_LIST_SUBSTATE_INIT:
         work->subState = PARTY_LIST_SUBSTATE_READ_INPUT;
@@ -1340,7 +1340,7 @@ static void PokemonList_UpdateSelect(PokeListWork *work) {
     }
 }
 
-static void PokemonList_RefreshCursor(PokeListWork *work) {
+static void PokemonList_RefreshCursor(PokemonListWork *work) {
     work->cursorPos = work->param->index;
     work->subState = PARTY_LIST_SUBSTATE_INIT;
     work->menuItem = PARTY_LIST_MENU_NONE;
@@ -1378,7 +1378,7 @@ static void PokemonList_RefreshCursor(PokeListWork *work) {
     }
 }
 
-static void PokemonList_HandleSelectionInput(PokeListWork *work) {
+static void PokemonList_HandleSelectionInput(PokemonListWork *work) {
     u8 i;
 
     PokemonListMessage_Close(work, work->message);
@@ -1447,7 +1447,7 @@ static void PokemonList_HandleSelectionInput(PokeListWork *work) {
     }
 }
 
-static void PokemonList_HandleSwapSelection(PokeListWork *work) {
+static void PokemonList_HandleSwapSelection(PokemonListWork *work) {
     PokemonListMessage_Close(work, work->message);
     if (work->input == PARTY_LIST_INPUT_SELECT_POKEMON && work->cursorPos == work->selectPosition) {
         work->input = PARTY_LIST_INPUT_CANCEL;
@@ -1470,7 +1470,7 @@ static void PokemonList_HandleSwapSelection(PokeListWork *work) {
     }
 }
 
-static int PokemonList_CheckFusionPartner(PokeListWork *work, u8 pos) {
+static int PokemonList_CheckFusionPartner(PokemonListWork *work, u8 pos) {
     PartyPkm *pkm = PokemonParty_GetPkm(work->param->party, pos);
     u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     u16 hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
@@ -1494,7 +1494,7 @@ static int PokemonList_CheckFusionPartner(PokeListWork *work, u8 pos) {
     return PARTY_LIST_FUSION_PARTNER_WRONG_SPECIES;
 }
 
-static void PokemonList_HandleFusionSelection(PokeListWork *work) {
+static void PokemonList_HandleFusionSelection(PokemonListWork *work) {
     PokemonListMessage_Close(work, work->message);
     if (work->input != PARTY_LIST_INPUT_SELECT_POKEMON || work->cursorPos == work->selectPosition) {
         work->pkm = NULL;
@@ -1528,7 +1528,7 @@ static void PokemonList_HandleFusionSelection(PokeListWork *work) {
 }
 
 // Shares a fifth of the user's HP with the Pokémon picked, as Soft-Boiled and Milk Drink do outside battle
-static void PokemonList_HandleHpShareSelection(PokeListWork *work) {
+static void PokemonList_HandleHpShareSelection(PokemonListWork *work) {
     PokemonListMessage_Close(work, work->message);
     if (work->input == PARTY_LIST_INPUT_SELECT_POKEMON) {
         u32 hp;
@@ -1586,7 +1586,7 @@ static void PokemonList_HandleHpShareSelection(PokeListWork *work) {
 }
 
 // Decides the team in a battle's selection, if the regulation allows it
-static void PokemonList_ConfirmBattleTeam(PokeListWork *work) {
+static void PokemonList_ConfirmBattleTeam(PokemonListWork *work) {
     Regulation *regulation = work->param->regulation;
 
     if (work->cursorPos != PARTY_LIST_CURSOR_CONFIRM) {
@@ -1641,7 +1641,7 @@ static void PokemonList_ConfirmBattleTeam(PokeListWork *work) {
 }
 
 // Moves an item from one Pokémon to another, with its mail
-static void PokemonList_MoveHeldItem(PokeListWork *work, PartyPkm *from, PartyPkm *to, u16 item) {
+static void PokemonList_MoveHeldItem(PokemonListWork *work, PartyPkm *from, PartyPkm *to, u16 item) {
     if (PML_ItemIsMail(item) == FALSE) {
         PokemonList_SetHeldItem(work, from, 0);
         PokemonList_SetHeldItem(work, to, item);
@@ -1660,7 +1660,7 @@ static void PokemonList_MoveHeldItem(PokeListWork *work, PartyPkm *from, PartyPk
 }
 
 // Swaps the items of two Pokémon, with their mail
-static void PokemonList_SwapHeldItems(PokeListWork *work, PartyPkm *pkmA, PartyPkm *pkmB, u16 itemA, u16 itemB) {
+static void PokemonList_SwapHeldItems(PokemonListWork *work, PartyPkm *pkmA, PartyPkm *pkmB, u16 itemA, u16 itemB) {
     MailData *mailA = CreateMailData(work->heapId);
     MailData *mailB = CreateMailData(work->heapId);
     MailData *blank = CreateMailData(work->heapId);
@@ -1715,7 +1715,7 @@ static void PokemonList_UpdateSwappedItemForms(PartyPkm *pkmA, PartyPkm *pkmB) {
     }
 }
 
-static void PokemonList_ShowItemSwapError(PokeListWork *work, u32 messageId) {
+static void PokemonList_ShowItemSwapError(PokemonListWork *work, u32 messageId) {
     GFL_SoundSEPlay(SEQ_SE_BEEP);
     PokemonList_ShowCursor(work, work->cursorPos);
     PokemonListPlate_SetSelected(work, work->plates[work->selectPosition], FALSE);
@@ -1725,7 +1725,7 @@ static void PokemonList_ShowItemSwapError(PokeListWork *work, u32 messageId) {
 }
 
 // Gives the item of the Pokémon picked first to the one picked now, swapping their items
-static void PokemonList_HandleItemSwapSelection(PokeListWork *work) {
+static void PokemonList_HandleItemSwapSelection(PokemonListWork *work) {
     if (work->input == PARTY_LIST_INPUT_SELECT_POKEMON) {
         PartyPkm *src = PokemonParty_GetPkm(work->param->party, work->selectPosition);
         PartyPkm *dst = PokemonParty_GetPkm(work->param->party, work->cursorPos);
@@ -1787,7 +1787,7 @@ static void PokemonList_HandleItemSwapSelection(PokeListWork *work) {
     }
 }
 
-static void PokemonList_ReadSelectionInput(PokeListWork *work) {
+static void PokemonList_ReadSelectionInput(PokemonListWork *work) {
     PokemonList_ReadCursorKeys(work);
     if (work->input == PARTY_LIST_INPUT_NONE) {
         PokemonList_HandleTouch(work);
@@ -1802,7 +1802,7 @@ static void PokemonList_ReadSelectionInput(PokeListWork *work) {
 }
 
 // A was pressed
-static void PokemonList_HandleConfirmKey(PokeListWork *work) {
+static void PokemonList_HandleConfirmKey(PokemonListWork *work) {
     if (work->cursorPos == PARTY_LIST_CURSOR_CONFIRM) {
         work->input = PARTY_LIST_INPUT_CONFIRM;
     } else if (work->cursorPos == PARTY_LIST_CURSOR_CANCEL) {
@@ -1817,7 +1817,7 @@ static void PokemonList_HandleConfirmKey(PokeListWork *work) {
 }
 
 // Moves the cursor with the keys, and takes A, B, X and Y
-static void PokemonList_ReadCursorKeys(PokeListWork *work) {
+static void PokemonList_ReadCursorKeys(PokemonListWork *work) {
     static const u8 sUpFromButtons[] = { 0, 1, 1, 3, 3, 5 };
     static const u8 sUpFromButtonsTwo[] = { 0, 0, 2, 2, 4, 4 };
     u32 trg = GCTX_HIDGetPressedKeys();
@@ -1956,7 +1956,7 @@ static void PokemonList_ReadCursorKeys(PokeListWork *work) {
 }
 
 // Takes a touch of a plate or a button
-static void PokemonList_HandleTouch(PokeListWork *work) {
+static void PokemonList_HandleTouch(PokemonListWork *work) {
     u8 slots[PARTY_LIST_PLATE_COUNT];
     TouchRect plateRects[PARTY_LIST_PLATE_COUNT + 1];
     u8 count = 0;
@@ -2065,7 +2065,7 @@ static void PokemonList_HandleTouch(PokeListWork *work) {
 }
 
 // Shows the cursor on a plate
-static void PokemonList_ShowCursor(PokeListWork *work, s32 pos) {
+static void PokemonList_ShowCursor(PokemonListWork *work, s32 pos) {
     CellActorPosition actorPosition;
 
     PokemonListPlate_GetCursorPosition(work, work->plates[pos], &actorPosition);
@@ -2080,7 +2080,7 @@ static void PokemonList_ShowCursor(PokeListWork *work, s32 pos) {
 }
 
 // Shows the second cursor on a plate, which marks the Pokémon picked first
-static void PokemonList_ShowSubCursor(PokeListWork *work, s32 pos) {
+static void PokemonList_ShowSubCursor(PokemonListWork *work, s32 pos) {
     CellActorPosition actorPosition;
 
     PokemonListPlate_GetCursorPosition(work, work->plates[pos], &actorPosition);
@@ -2094,7 +2094,7 @@ static void PokemonList_ShowSubCursor(PokeListWork *work, s32 pos) {
     }
 }
 
-static void PokemonList_UpdateMenu(PokeListWork *work) {
+static void PokemonList_UpdateMenu(PokemonListWork *work) {
     switch (work->subState) {
     case PARTY_LIST_SUBSTATE_INIT:
         PokemonList_BeginMenu(work);
@@ -2122,7 +2122,7 @@ static void PokemonList_UpdateMenu(PokeListWork *work) {
 }
 
 // Dims the screen but the menu, for the menu to open
-static void PokemonList_BeginMenu(PokeListWork *work) {
+static void PokemonList_BeginMenu(PokemonListWork *work) {
     work->state = PARTY_LIST_STATE_MENU;
     work->subState = PARTY_LIST_SUBSTATE_INIT;
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ,
@@ -2140,7 +2140,7 @@ static void PokemonList_BeginMenu(PokeListWork *work) {
     GCTX_HIDSetUsingTouch(work->touch);
 }
 
-static void PokemonList_EndMenu(PokeListWork *work) {
+static void PokemonList_EndMenu(PokemonListWork *work) {
     PokemonListMenu_Close(work, work->menu);
     PokemonListMessage_Close(work, work->message);
     if (PokemonList_IsBattle(work) == TRUE || PokemonList_HasBackButton(work) == FALSE) {
@@ -2157,7 +2157,7 @@ static void PokemonList_EndMenu(PokeListWork *work) {
 }
 
 // Does what the menu item picked does
-static void PokemonList_DoMenuItem(PokeListWork *work) {
+static void PokemonList_DoMenuItem(PokemonListWork *work) {
     if (work->param->forceExit == TRUE) {
         work->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
         return;
@@ -2439,7 +2439,7 @@ static void PokemonList_DoMenuItem(PokeListWork *work) {
 }
 
 // Waits for the message to be read
-static void PokemonList_WaitMessage(PokeListWork *work) {
+static void PokemonList_WaitMessage(PokemonListWork *work) {
     if (PokemonListMessage_IsDone(work, work->message) == TRUE) {
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
             work->touch = FALSE;
@@ -2451,8 +2451,8 @@ static void PokemonList_WaitMessage(PokeListWork *work) {
     }
 }
 
-void PokemonList_ShowMessage(PokeListWork *work, u32 messageId, BOOL waitInput,
-                             void (*doneFunction)(PokeListWork *work)) {
+void PokemonList_ShowMessage(PokemonListWork *work, u32 messageId, BOOL waitInput,
+                             void (*doneFunction)(PokemonListWork *work)) {
     work->state = PARTY_LIST_STATE_MESSAGE;
     work->messageWaitInput = waitInput;
     work->messageDoneFunction = doneFunction;
@@ -2463,7 +2463,7 @@ void PokemonList_ShowMessage(PokeListWork *work, u32 messageId, BOOL waitInput,
     CellActor_SetVisible(work->shortcutMark, FALSE);
 }
 
-static void PokemonList_UpdateSubMenu(PokeListWork *work) {
+static void PokemonList_UpdateSubMenu(PokemonListWork *work) {
     u32 item;
 
     PokemonListMenu_Update(work, work->menu);
@@ -2474,14 +2474,14 @@ static void PokemonList_UpdateSubMenu(PokeListWork *work) {
     }
 }
 
-static void PokemonList_OpenSubMenu(PokeListWork *work, void (*func)(PokeListWork *work, u32 item)) {
+static void PokemonList_OpenSubMenu(PokemonListWork *work, void (*func)(PokemonListWork *work, u32 item)) {
     work->state = PARTY_LIST_STATE_SUBMENU;
     work->menuFunction = func;
     PokemonListMenu_OpenYesNumber(work, work->menu);
 }
 
 // Slides the plates of the two Pokémon being swapped out, swaps them, and slides them back in
-static void PokemonList_UpdateSwap(PokeListWork *work) {
+static void PokemonList_UpdateSwap(PokemonListWork *work) {
     switch (work->subState) {
     case PARTY_LIST_SUBSTATE_SWAP_OUT:
         PokemonListPlate_ClearSlid(work, work->plates[work->cursorPos], work->swapStep);
@@ -2512,7 +2512,7 @@ static void PokemonList_UpdateSwap(PokeListWork *work) {
     }
 }
 
-static void PokemonList_StartSwap(PokeListWork *work) {
+static void PokemonList_StartSwap(PokemonListWork *work) {
     work->state = PARTY_LIST_STATE_SWAP;
     work->subState = PARTY_LIST_SUBSTATE_SWAP_OUT;
     work->swapStep = 0;
@@ -2521,7 +2521,7 @@ static void PokemonList_StartSwap(PokeListWork *work) {
     CellActor_SetVisible(work->subCursor, FALSE);
 }
 
-static void PokemonList_EndSwap(PokeListWork *work) {
+static void PokemonList_EndSwap(PokemonListWork *work) {
     work->pkm = NULL;
     work->state = PARTY_LIST_STATE_SELECT;
     PokemonList_ShowCursor(work, work->cursorPos);
@@ -2565,7 +2565,7 @@ u32 PokemonList_GetHMResult(PartyPkm *pkm, u8 slot) {
     return PARTY_LIST_RESULT_DONE;
 }
 
-BOOL PokemonList_IsBattle(PokeListWork *work) {
+BOOL PokemonList_IsBattle(PokemonListWork *work) {
     if (work->param->mode == PARTY_LIST_MODE_BATTLE_TEAM || work->param->mode == PARTY_LIST_MODE_BATTLE_TEAM_CANCEL ||
         work->param->mode == PARTY_LIST_MODE_BATTLE_INSTITUTE) {
         return TRUE;
@@ -2574,14 +2574,14 @@ BOOL PokemonList_IsBattle(PokeListWork *work) {
 }
 
 // Whether the cancel button is shown next to the battle's decide button
-static BOOL PokemonList_HasBattleCancelButton(PokeListWork *work) {
+static BOOL PokemonList_HasBattleCancelButton(PokemonListWork *work) {
     if (work->param->mode == PARTY_LIST_MODE_BATTLE_TEAM) {
         return FALSE;
     }
     return TRUE;
 }
 
-static BOOL PokemonList_HasBackButton(PokeListWork *work) {
+static BOOL PokemonList_HasBackButton(PokemonListWork *work) {
     if (work->param->mode == PARTY_LIST_MODE_SELECT_EGG) {
         return FALSE;
     }
@@ -2590,7 +2590,7 @@ static BOOL PokemonList_HasBackButton(PokeListWork *work) {
 
 // Whether a Pokémon can learn the move to teach: 0 into an empty slot, 1 in place of a move, 2 not at all, and 3 if
 // it knows it already
-u32 PokemonList_CheckLearnMove(PokeListWork *work, PartyPkm *pkm, u8 pos) {
+u32 PokemonList_CheckLearnMove(PokemonListWork *work, PartyPkm *pkm, u8 pos) {
     u8 i;
     BOOL hasEmptySlot = FALSE;
     u32 ret;
@@ -2659,36 +2659,36 @@ u32 PokemonList_CheckLearnMove(PokeListWork *work, PartyPkm *pkm, u8 pos) {
     return ret;
 }
 
-BOOL PokemonList_CanEvolveWithItem(PokeListWork *work, PartyPkm *pkm, u16 item) {
+BOOL PokemonList_CanEvolveWithItem(PokemonListWork *work, PartyPkm *pkm, u16 item) {
     return CheckEvolveSpecies(work->param->party, pkm, EVO_CHECK_ITEM, item, work->param->season, NULL, work->heapId);
 }
 
-void PokemonList_PrintString(PokeListWork *work, BmpWin *window, u16 messageId, u16 x, s16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonList_PrintString(PokemonListWork *work, BmpWindow *window, u16 messageId, u16 x, s16 y, u16 color) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(window), x, y, str, work->font, color);
     GFL_StringBufFree(str);
 }
 
-void PokemonList_PrintStringSmall(PokeListWork *work, BmpWin *window, u32 messageId, int x, s16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonList_PrintStringSmall(PokemonListWork *work, BmpWindow *window, u32 messageId, int x, s16 y, u16 color) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(window), x, y, str, work->smallFont, color);
     GFL_StringBufFree(str);
 }
 
 // Draws a string at once, without the print queue
-void PokemonList_DrawStringSmall(PokeListWork *work, BmpWin *window, u32 messageId, int x, s16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonList_DrawStringSmall(PokemonListWork *work, BmpWindow *window, u32 messageId, int x, s16 y, u16 color) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), x, y, str, work->smallFont, color);
     GFL_StringBufFree(str);
 }
 
-void PokemonList_PrintWordSetString(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x, s16 y,
-                                    u16 color) {
-    StrBuf *buf = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonList_PrintWordSetString(PokemonListWork *work, BmpWindow *window, WordSet *wordSet, u32 messageId, s16 x,
+                                    s16 y, u16 color) {
+    StringBuf *buf = GFL_StringBufCreate(16, work->heapId);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_WordSetFormatStringBuffer(wordSet, buf, str);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(window), x, y, buf, work->font, color);
@@ -2696,10 +2696,10 @@ void PokemonList_PrintWordSetString(PokeListWork *work, BmpWin *window, WordSet 
     GFL_StringBufFree(buf);
 }
 
-void PokemonList_PrintWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x,
-                                         s16 y, u16 color) {
-    StrBuf *buf = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonList_PrintWordSetStringSmall(PokemonListWork *work, BmpWindow *window, WordSet *wordSet, u32 messageId,
+                                         s16 x, s16 y, u16 color) {
+    StringBuf *buf = GFL_StringBufCreate(16, work->heapId);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_WordSetFormatStringBuffer(wordSet, buf, str);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(window), x, y, buf, work->smallFont, color);
@@ -2707,10 +2707,10 @@ void PokemonList_PrintWordSetStringSmall(PokeListWork *work, BmpWin *window, Wor
     GFL_StringBufFree(buf);
 }
 
-void PokemonList_DrawWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x,
-                                        s16 y, u16 color) {
-    StrBuf *buf = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonList_DrawWordSetStringSmall(PokemonListWork *work, BmpWindow *window, WordSet *wordSet, u32 messageId,
+                                        s16 x, s16 y, u16 color) {
+    StringBuf *buf = GFL_StringBufCreate(16, work->heapId);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_WordSetFormatStringBuffer(wordSet, buf, str);
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), x, y, buf, work->smallFont, color);
@@ -2719,19 +2719,19 @@ void PokemonList_DrawWordSetStringSmall(PokeListWork *work, BmpWin *window, Word
 }
 
 // Called once a message is read: back to picking a Pokémon
-void PokemonList_MessageDoneSelect(PokeListWork *work) {
+void PokemonList_MessageDoneSelect(PokemonListWork *work) {
     PokemonListMessage_Close(work, work->message);
     work->state = PARTY_LIST_STATE_SELECT;
     PokemonList_ShowModeMessage(work);
 }
 
 // Called once a message is read: the list ends
-void PokemonList_MessageDoneExit(PokeListWork *work) {
+void PokemonList_MessageDoneExit(PokemonListWork *work) {
     work->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
 }
 
 // Called once a message about using an item is read: back to picking a Pokémon, if there are items left
-void PokemonList_MessageDoneItem(PokeListWork *work) {
+void PokemonList_MessageDoneItem(PokemonListWork *work) {
     if (PokemonList_GetBagCount(work, work->param->item)) {
         PokemonListMessage_Close(work, work->message);
         work->state = PARTY_LIST_STATE_SELECT;
@@ -2746,11 +2746,11 @@ void PokemonList_MessageDoneItem(PokeListWork *work) {
 }
 
 // Asks whether to replace an old move with the new one
-void PokemonList_AskReplaceMove(PokeListWork *work) {
+void PokemonList_AskReplaceMove(PokemonListWork *work) {
     PokemonList_OpenSubMenu(work, PokemonList_AnswerReplaceMove);
 }
 
-static void PokemonList_AnswerReplaceMove(PokeListWork *work, u32 item) {
+static void PokemonList_AnswerReplaceMove(PokemonListWork *work, u32 item) {
     PokemonListMessage_Close(work, work->message);
     if (item == PARTY_LIST_MENU_YES) {
         if (work->param->mode == PARTY_LIST_MODE_USE_ITEM || work->param->mode == PARTY_LIST_MODE_REPLACE_LEVEL_MOVE) {
@@ -2768,11 +2768,11 @@ static void PokemonList_AnswerReplaceMove(PokeListWork *work, u32 item) {
 }
 
 // Asks whether to give up learning the new move
-static void PokemonList_AskCancelLearning(PokeListWork *work) {
+static void PokemonList_AskCancelLearning(PokemonListWork *work) {
     PokemonList_OpenSubMenu(work, PokemonList_AnswerCancelLearning);
 }
 
-static void PokemonList_AnswerCancelLearning(PokeListWork *work, u32 item) {
+static void PokemonList_AnswerCancelLearning(PokemonListWork *work, u32 item) {
     PokemonListMessage_Close(work, work->message);
     if (item == PARTY_LIST_MENU_YES) {
         work->param->result = PARTY_LIST_RESULT_ITEM_DONE;
@@ -2795,7 +2795,7 @@ static void PokemonList_AnswerCancelLearning(PokeListWork *work, u32 item) {
 }
 
 // The move was forgotten: the new one takes its slot
-static void PokemonList_LearnInSlot(PokeListWork *work) {
+static void PokemonList_LearnInSlot(PokemonListWork *work) {
     PokemonListMessage_Close(work, work->message);
     PokemonListMessage_CreateWordSet(work, work->message);
     PokemonListMessage_SetPkmName(work, work->message, 0, work->pkm);
@@ -2812,11 +2812,11 @@ static void PokemonList_LearnInSlot(PokeListWork *work) {
 }
 
 // Asks whether to swap the item held for the one given
-static void PokemonList_AskSwapItem(PokeListWork *work) {
+static void PokemonList_AskSwapItem(PokemonListWork *work) {
     PokemonList_OpenSubMenu(work, PokemonList_AnswerSwapItem);
 }
 
-static void PokemonList_AnswerSwapItem(PokeListWork *work, u32 item) {
+static void PokemonList_AnswerSwapItem(PokemonListWork *work, u32 item) {
     if (item == PARTY_LIST_MENU_YES) {
         u32 heldItem = PokemonParty_GetParam(work->pkm, PKM_PARAM_ITEM, NULL);
 
@@ -2888,7 +2888,7 @@ static void PokemonList_AnswerSwapItem(PokeListWork *work, u32 item) {
 }
 
 // The user's HP has gone down: the HP it shares is given to the Pokémon picked, whose HP goes up next
-static void PokemonList_ShareHpDone(PokeListWork *work) {
+static void PokemonList_ShareHpDone(PokemonListWork *work) {
     PartyPkm *user = PokemonParty_GetPkm(work->param->party, work->selectPosition2);
     // Read but not used
     u32 userHp = PokemonParty_GetParam(user, PKM_PARAM_HP, NULL);
@@ -2908,7 +2908,7 @@ static void PokemonList_ShareHpDone(PokeListWork *work) {
     work->playHealSe = TRUE;
 }
 
-static void PokemonList_ShareHpEnd(PokeListWork *work) {
+static void PokemonList_ShareHpEnd(PokemonListWork *work) {
     u16 hp = PokemonListPlate_GetHp(work, work->plates[work->param->index]);
 
     work->cursorPos = work->param->index;
@@ -2922,11 +2922,11 @@ static void PokemonList_ShareHpEnd(PokeListWork *work) {
 }
 
 // Asks whether to take the mail
-static void PokemonList_AskTakeMail(PokeListWork *work) {
+static void PokemonList_AskTakeMail(PokemonListWork *work) {
     PokemonList_OpenSubMenu(work, PokemonList_AnswerTakeMail);
 }
 
-static void PokemonList_AnswerTakeMail(PokeListWork *work, u32 item) {
+static void PokemonList_AnswerTakeMail(PokemonListWork *work, u32 item) {
     PokemonListMessage_Close(work, work->message);
     if (item == PARTY_LIST_MENU_YES) {
         s32 slot = MailBox_GetFreeSlot(work->param->mailbox, 0);
@@ -2949,11 +2949,11 @@ static void PokemonList_AnswerTakeMail(PokeListWork *work, u32 item) {
 }
 
 // Asks whether to take the mail anyway, which loses its message
-static void PokemonList_AskDeleteMail(PokeListWork *work) {
+static void PokemonList_AskDeleteMail(PokemonListWork *work) {
     PokemonList_OpenSubMenu(work, PokemonList_AnswerDeleteMail);
 }
 
-static void PokemonList_AnswerDeleteMail(PokeListWork *work, u32 item) {
+static void PokemonList_AnswerDeleteMail(PokemonListWork *work, u32 item) {
     PokemonListMessage_Close(work, work->message);
     if (item == PARTY_LIST_MENU_YES) {
         u32 heldItem = PokemonParty_GetParam(work->pkm, PKM_PARAM_ITEM, NULL);
@@ -2974,13 +2974,13 @@ static void PokemonList_AnswerDeleteMail(PokeListWork *work, u32 item) {
 }
 
 // Called once a message is read: the form change is shown
-static void PokemonList_MessageDoneDemo(PokeListWork *work) {
+static void PokemonList_MessageDoneDemo(PokemonListWork *work) {
     PokemonListMessage_Close(work, work->message);
     work->state = PARTY_LIST_STATE_DEMO_START;
 }
 
 // The time to pick a team ran out
-void PokemonList_TimeUp(PokeListWork *work) {
+void PokemonList_TimeUp(PokemonListWork *work) {
     if (work->timeUp == FALSE && work->state != PARTY_LIST_STATE_EXIT_WAIT_BUTTON &&
         work->state != PARTY_LIST_STATE_EXIT_WAIT_WIPE && work->state != PARTY_LIST_STATE_FADE_IN &&
         work->state != PARTY_LIST_STATE_WAIT_WIPE) {
@@ -3011,7 +3011,7 @@ void PokemonList_TimeUp(PokeListWork *work) {
     }
 }
 
-static void PokemonList_LearnMove(PokeListWork *work, PartyPkm *pkm) {
+static void PokemonList_LearnMove(PokemonListWork *work, PartyPkm *pkm) {
     if (work->param->mode == PARTY_LIST_MODE_USE_ITEM || work->param->mode == PARTY_LIST_MODE_REPLACE_LEVEL_MOVE) {
         PokemonParty_LearnMove(pkm, work->param->move);
     } else {
@@ -3019,7 +3019,7 @@ static void PokemonList_LearnMove(PokeListWork *work, PartyPkm *pkm) {
     }
 }
 
-static void PokemonList_SetMove(PokeListWork *work, PartyPkm *pkm, u8 slot) {
+static void PokemonList_SetMove(PokemonListWork *work, PartyPkm *pkm, u8 slot) {
     if (work->param->mode == PARTY_LIST_MODE_USE_ITEM || work->param->mode == PARTY_LIST_MODE_REPLACE_LEVEL_MOVE) {
         PokemonParty_SetMove(pkm, work->param->move, slot);
     } else {
@@ -3027,12 +3027,12 @@ static void PokemonList_SetMove(PokeListWork *work, PartyPkm *pkm, u8 slot) {
     }
 }
 
-static void PokemonList_RaiseFriendship(PokeListWork *work, PartyPkm *pkm) {
+static void PokemonList_RaiseFriendship(PokemonListWork *work, PartyPkm *pkm) {
     FriendshipManagerCalculation(pkm, 7, work->param->zoneId, work->heapId);
 }
 
 // Gives a Pokémon an item from the bag, putting the item it held back in the bag
-static void PokemonList_SetHeldItem(PokeListWork *work, PartyPkm *pkm, u16 item) {
+static void PokemonList_SetHeldItem(PokemonListWork *work, PartyPkm *pkm, u16 item) {
     u32 heldItem = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
 
     if (heldItem != 0) {
@@ -3044,14 +3044,14 @@ static void PokemonList_SetHeldItem(PokeListWork *work, PartyPkm *pkm, u16 item)
     }
 }
 
-static u16 PokemonList_GetBagCount(PokeListWork *work, u16 item) {
+static u16 PokemonList_GetBagCount(PokemonListWork *work, u16 item) {
     return BagSave_GetItemCountByID(work->param->bag, item, work->heapId);
 }
 
-static void PokemonList_SubFromBag(PokeListWork *work, u16 item) {
+static void PokemonList_SubFromBag(PokemonListWork *work, u16 item) {
     BagSave_SubItem(work->param->bag, item, 1, work->heapId);
 }
 
-static void PokemonList_AddToBag(PokeListWork *work, u16 item) {
+static void PokemonList_AddToBag(PokemonListWork *work, u16 item) {
     BagSave_AddItem(work->param->bag, item, 1, work->heapId);
 }

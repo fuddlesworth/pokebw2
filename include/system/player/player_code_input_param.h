@@ -18,7 +18,7 @@ enum {
     CODE_INPUT_MODE_RANK,
 };
 
-struct CodeInParam {
+struct CodeInputParam {
     // CODEIN_MODE_*
     u32 mode;
     // How many digits the code has
@@ -28,11 +28,11 @@ struct CodeInParam {
     // The largest number accepted, in the modes other than the Friend Code's
     int max;
     // The code typed, length characters
-    StrBuf *str;
+    StringBuf *str;
 };
 
 // blocks holds the number of digits of each group
-CodeInParam *CodeInputParam_Create(u32 heapId, u32 mode, u32 max, u32 length, const int *blocks);
-void CodeInputParam_Free(CodeInParam *param);
+CodeInputParam *CodeInputParam_Create(u32 heapId, u32 mode, u32 max, u32 length, const int *blocks);
+void CodeInputParam_Free(CodeInputParam *param);
 
 #endif // POKEBW2_SYSTEM_PLAYER_PLAYER_CODE_INPUT_PARAM_H

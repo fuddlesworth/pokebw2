@@ -15,7 +15,7 @@ typedef struct {
     IntroParam *param;
     IntroGraphic *graphic;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     IntroCommand *cmd;
     IntroMultiCellSprite *multiCellSprite;
     IntroG3d *g3d;

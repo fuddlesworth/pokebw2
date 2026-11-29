@@ -58,7 +58,7 @@ enum {
 };
 
 typedef struct {
-    BmpWin *windows[MONOLITH_MISSION_INFO_WINDOW_COUNT];
+    BmpWindow *windows[MONOLITH_MISSION_INFO_WINDOW_COUNT];
     PrintWindow prints[MONOLITH_MISSION_INFO_WINDOW_COUNT];
     FestivalText *funfestText;
     ArcTool *arc;
@@ -291,7 +291,7 @@ static void MonolithMissionInfo_DrawAll(MonolithScreenParam *screen, MonolithWor
 
     for (i = 0; i < MONOLITH_MISSION_INFO_WINDOW_COUNT; i++) {
         if (i != MONOLITH_MISSION_INFO_WINDOW_TITLE && sMonolithMissionInfoTexts[i].y != -1) {
-            StrBuf *str =
+            StringBuf *str =
                 GFL_MessageDataLoadStringBufferNew(work->messageMonolith, sMonolithMissionInfoTexts[i].messageId);
 
             PrintWindow_PrintNoColor(&miw->prints[i], work->printQueue, 0, sMonolithMissionInfoTexts[i].y, str,
@@ -319,7 +319,7 @@ static void MonolithMissionInfo_FreeMissions(MonolithMissionInfoWork *miw) {
 }
 
 static void MonolithMissionInfo_DrawTitle(MonolithWork *work, MonolithMissionInfoWork *miw) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, 55);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, 55);
 
     PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_TITLE], work->printQueue, 0, 4, str, work->font);
     GFL_StringBufFree(str);
@@ -327,8 +327,8 @@ static void MonolithMissionInfo_DrawTitle(MonolithWork *work, MonolithMissionInf
 
 static void MonolithMissionInfo_DrawDescription(MonolithWork *work, MonolithMissionInfoWork *miw, int mission,
                                                 int level) {
-    FestMissionConfig data;
-    StrBuf *str;
+    FunfestMissionConfig data;
+    StringBuf *str;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(miw->prints[MONOLITH_MISSION_INFO_WINDOW_DESCRIPTION].window), 0);
     FestivalText_LoadMission(miw->funfestText, mission, level, &data);
@@ -342,9 +342,9 @@ static void MonolithMissionInfo_DrawDescription(MonolithWork *work, MonolithMiss
 // Draws the time limit or what the mission asks for, right-aligned in a window
 static void MonolithMissionInfo_DrawValue(MonolithWork *work, MonolithMissionInfoWork *miw, int mission, int level,
                                           int window) {
-    StrBuf *str;
+    StringBuf *str;
     u16 width;
-    StrBuf *format;
+    StringBuf *format;
     PrintQueue *queue;
     u8 kind;
     u16 minutes;
@@ -386,10 +386,10 @@ static void MonolithMissionInfo_DrawValue(MonolithWork *work, MonolithMissionInf
 static void MonolithMissionInfo_DrawRecords(MonolithScreenParam *screen, MonolithMissionInfoWork *miw, int mission) {
     BOOL unplayed = FALSE;
     FunfestSave *records = FunfestRecords_GetFromSave(GameData_GetSaveControl(GSYS_GetGameData(screen->param->gsys)));
-    FestMissionConfig data;
+    FunfestMissionConfig data;
     MonolithMissionInfoRecord record;
-    StrBuf *str;
-    StrBuf *format;
+    StringBuf *str;
+    StringBuf *format;
     u32 width;
     s16 messageId;
 

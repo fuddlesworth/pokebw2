@@ -11,12 +11,12 @@
 #include "system/zone/zone_area_data.h"
 #include "system/zone/zone_data.h"
 
-RivalEntry *RivalSelect_GetEntry(FesGimmick *gimmick, u32 id) {
+RivalEntry *RivalSelect_GetEntry(FunfestGimmick *gimmick, u32 id) {
     RivalEntry *entries = LinkFestival_GetMissionWork(gimmick->festival)->hollows;
     return &entries[RivalSelect_FindEntryIndex(gimmick, id)];
 }
 
-void RivalSelect_SelectOtherRandom(FesGimmick *gimmick, u32 id) {
+void RivalSelect_SelectOtherRandom(FunfestGimmick *gimmick, u32 id) {
     u8 choices[FUNFEST_MISSION_HOLLOW_ENTRY_COUNT];
     int i;
     u8 current = RivalSelect_FindEntryIndex(gimmick, id);
@@ -38,14 +38,14 @@ void RivalSelect_SelectOtherRandom(FesGimmick *gimmick, u32 id) {
     entries[choice].selected = 1;
 }
 
-BOOL RivalSelect_RemoveHollowActorIfMission(FesGimmick *gimmick) {
+BOOL RivalSelect_RemoveHollowActorIfMission(FunfestGimmick *gimmick) {
     if (FunfestMissionHollow_IsActive(gimmick)) {
         RivalSelect_RemoveHollowActor(gimmick);
     }
     return FALSE;
 }
 
-BOOL RivalSelect_RemoveHollowActor(FesGimmick *gimmick) {
+BOOL RivalSelect_RemoveHollowActor(FunfestGimmick *gimmick) {
     u8 rival;
     FieldActor *actor;
 
@@ -62,7 +62,7 @@ BOOL RivalSelect_RemoveHollowActor(FesGimmick *gimmick) {
     return FALSE;
 }
 
-BOOL RivalSelect_IsSelectedAndActive(FesGimmick *gimmick, u32 id) {
+BOOL RivalSelect_IsSelectedAndActive(FunfestGimmick *gimmick, u32 id) {
     RivalEntry *entries = LinkFestival_GetMissionWork(gimmick->festival)->hollows;
     int i;
     for (i = 0; i < FUNFEST_MISSION_HOLLOW_ENTRY_COUNT; i++) {
@@ -73,7 +73,7 @@ BOOL RivalSelect_IsSelectedAndActive(FesGimmick *gimmick, u32 id) {
     return FALSE;
 }
 
-void RivalSelect_SetActive(FesGimmick *gimmick, u32 id) {
+void RivalSelect_SetActive(FunfestGimmick *gimmick, u32 id) {
     RivalEntry *entries = LinkFestival_GetMissionWork(gimmick->festival)->hollows;
     int i;
     for (i = 0; i < FUNFEST_MISSION_HOLLOW_ENTRY_COUNT; i++) {
@@ -83,7 +83,7 @@ void RivalSelect_SetActive(FesGimmick *gimmick, u32 id) {
     }
 }
 
-u8 RivalSelect_FindEntryIndex(FesGimmick *gimmick, u32 id) {
+u8 RivalSelect_FindEntryIndex(FunfestGimmick *gimmick, u32 id) {
     RivalEntry *entries = LinkFestival_GetMissionWork(gimmick->festival)->hollows;
     int i;
     for (i = 0; i < FUNFEST_MISSION_HOLLOW_ENTRY_COUNT; i++) {

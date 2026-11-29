@@ -22,22 +22,22 @@
 
 // A partner's team, shown beside the player's in a multi battle's selection
 typedef struct {
-    PokeParty *party;
+    PokemonParty *party;
     u16 *name;
     u8 gender;
 } PokemonListPartnerParam;
 
 // 0xa8 bytes, which PokemonListParam_Setup (plist_data_setup.c) fills in
 typedef struct {
-    PokeParty *party;
+    PokemonParty *party;
     BagSave *bag;
     MailData *mailbox;
     TrainerDataSave *trainerData;
     // The Pokémon fused with Kyurem (getReshiramZekromBlkAddress)
-    ReshZekSave *reshiramZekrom;
+    ReshiramZekromSave *reshiramZekrom;
     Regulation *regulation;
     void *extraRule;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     ShortcutSave *shortcut;
     TrainerCardSave *trainerCard;
     PlayerInfo *playerInfo;
@@ -408,7 +408,7 @@ enum {
 };
 #define PARTY_LIST_CELL_RESOURCE_COUNT 23
 #define CELL_RESOURCE_NONE 0xffffffff
-// The palettes, characters and cell animations in PokeListWork's clResources
+// The palettes, characters and cell animations in PokemonListWork's clResources
 #define CELL_RESOURCE_PLTT(i) (i)
 #define CELL_RESOURCE_CHAR(i) (8 + (i))
 #define CELL_RESOURCE_CELL(i) (15 + (i))
@@ -417,7 +417,7 @@ enum {
 #define CELL_RESOURCE_CELL_COUNT 8
 
 // The list's work, which every file of the overlay shares
-struct PokeListWork {
+struct PokemonListWork {
     u16 heapId;
     TCB *vblankTask;
     BOOL touch;
@@ -450,7 +450,7 @@ struct PokeListWork {
     u16 glowAngle;
     u8 swapStep;
     u8 enteredCount;
-    AppTaskMenuWin *buttons[2];
+    AppTaskMenuWindow *buttons[2];
     u16 unk114;
     u16 padding116;
     u8 waitTimer;
@@ -458,24 +458,24 @@ struct PokeListWork {
     u16 previousHp;
     s8 hpStep;
     // Called once a plate's HP is done changing
-    void (*hpDoneFunction)(PokeListWork *work);
+    void (*hpDoneFunction)(PokemonListWork *work);
     // The stats before a level up
     u16 previousStats[6];
-    BmpWin *statsWindow;
-    MsgData *messageData;
+    BmpWindow *statsWindow;
+    MessageData *messageData;
     Font *font;
     Font *smallFont;
     PrintQueue *printQueue;
     BOOL messageWaitInput;
     // Called once a message is done
-    void (*messageDoneFunction)(PokeListWork *work);
+    void (*messageDoneFunction)(PokemonListWork *work);
     // Called with the item picked in the menu
-    void (*menuFunction)(PokeListWork *work, u32 item);
-    PokeListMessage *message;
-    PokeListMenu *menu;
+    void (*menuFunction)(PokemonListWork *work, u32 item);
+    PokemonListMessage *message;
+    PokemonListMenu *menu;
     void *plateScreenFile;
     NNSG2dScreenData *plateScreen;
-    PokeListPlate *plates[PARTY_LIST_PLATE_COUNT];
+    PokemonListPlate *plates[PARTY_LIST_PLATE_COUNT];
     // Palettes, then characters, then cell animations
     u32 clResources[PARTY_LIST_CELL_RESOURCE_COUNT];
     CellActorUnit *actorUnit;
@@ -486,8 +486,8 @@ struct PokeListWork {
     CellActor *shortcutMark;
     CellActor *pressedButton;
     CellActorUnit *partnerUnit;
-    PokeListPartner *partners[3];
-    BmpWin *timerWindows[2];
+    PokemonListPartner *partners[3];
+    BmpWindow *timerWindows[2];
     BOOL timerWindowDirty[2];
     u8 shownBattleMessage;
     u8 shownTime;
@@ -495,7 +495,7 @@ struct PokeListWork {
     u16 timerColors[16];
     u16 timerBlink;
     BOOL timeUp;
-    AppTaskMenuRes *taskMenuResource;
+    AppTaskMenuResource *taskMenuResource;
     G3DCamera *camera;
     void *particleHeaps[2];
     ParticleSystem *particles[2];
@@ -515,144 +515,145 @@ struct PokeListWork {
 
 extern GameProcFunctions PARTY_LIST_PROC_FUNCTIONS;
 
-void PokemonListParam_Setup(PokemonListParam *param, GameData *gameData, u32 mode, PokeParty *party);
+void PokemonListParam_Setup(PokemonListParam *param, GameData *gameData, u32 mode, PokemonParty *party);
 // Allocates the parameters and fills them in with PokemonListParam_Setup
-PokemonListParam *PokemonListParam_Create(GameData *gameData, u32 mode, PokeParty *party, HeapID heapId);
+PokemonListParam *PokemonListParam_Create(GameData *gameData, u32 mode, PokemonParty *party, HeapID heapId);
 GameEvent *EventPokemonList_Create(GameSystem *gsys, Field *field, PokemonListParam *param,
                                    PokemonStatusParam *summaryParam);
 
 // plist_sys.c
-BOOL PokemonList_Init(PokeListWork *work);
-BOOL PokemonList_Exit(PokeListWork *work);
-BOOL PokemonList_Main(PokeListWork *work);
+BOOL PokemonList_Init(PokemonListWork *work);
+BOOL PokemonList_Exit(PokemonListWork *work);
+BOOL PokemonList_Main(PokemonListWork *work);
 // BG 0 as a text BG, or as the 3D BG with the camera and particles of plist_demo.c's form changes
-void PokemonList_CreateBG0(PokeListWork *work);
-void PokemonList_Init3D(PokeListWork *work);
-void PokemonList_ReleaseBG0(PokeListWork *work);
-void PokemonList_Exit3D(PokeListWork *work);
-void PokemonList_ShowMessage(PokeListWork *work, u32 messageId, BOOL waitInput,
-                             void (*doneFunction)(PokeListWork *work));
+void PokemonList_CreateBG0(PokemonListWork *work);
+void PokemonList_Init3D(PokemonListWork *work);
+void PokemonList_ReleaseBG0(PokemonListWork *work);
+void PokemonList_Exit3D(PokemonListWork *work);
+void PokemonList_ShowMessage(PokemonListWork *work, u32 messageId, BOOL waitInput,
+                             void (*doneFunction)(PokemonListWork *work));
 u32 PokemonList_GetHMResult(PartyPkm *pkm, u8 slot);
-BOOL PokemonList_IsBattle(PokeListWork *work);
-u32 PokemonList_CheckLearnMove(PokeListWork *work, PartyPkm *pkm, u8 pos);
-BOOL PokemonList_CanEvolveWithItem(PokeListWork *work, PartyPkm *pkm, u16 item);
-void PokemonList_PrintString(PokeListWork *work, BmpWin *window, u16 messageId, u16 x, s16 y, u16 color);
-void PokemonList_PrintStringSmall(PokeListWork *work, BmpWin *window, u32 messageId, int x, s16 y, u16 color);
-void PokemonList_DrawStringSmall(PokeListWork *work, BmpWin *window, u32 messageId, int x, s16 y, u16 color);
-void PokemonList_PrintWordSetString(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x, s16 y,
-                                    u16 color);
-void PokemonList_PrintWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x,
-                                         s16 y, u16 color);
-void PokemonList_DrawWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x,
-                                        s16 y, u16 color);
-void PokemonList_MessageDoneSelect(PokeListWork *work);
-void PokemonList_MessageDoneExit(PokeListWork *work);
-void PokemonList_MessageDoneItem(PokeListWork *work);
-void PokemonList_AskReplaceMove(PokeListWork *work);
-void PokemonList_TimeUp(PokeListWork *work);
+BOOL PokemonList_IsBattle(PokemonListWork *work);
+u32 PokemonList_CheckLearnMove(PokemonListWork *work, PartyPkm *pkm, u8 pos);
+BOOL PokemonList_CanEvolveWithItem(PokemonListWork *work, PartyPkm *pkm, u16 item);
+void PokemonList_PrintString(PokemonListWork *work, BmpWindow *window, u16 messageId, u16 x, s16 y, u16 color);
+void PokemonList_PrintStringSmall(PokemonListWork *work, BmpWindow *window, u32 messageId, int x, s16 y, u16 color);
+void PokemonList_DrawStringSmall(PokemonListWork *work, BmpWindow *window, u32 messageId, int x, s16 y, u16 color);
+void PokemonList_PrintWordSetString(PokemonListWork *work, BmpWindow *window, WordSet *wordSet, u32 messageId, s16 x,
+                                    s16 y, u16 color);
+void PokemonList_PrintWordSetStringSmall(PokemonListWork *work, BmpWindow *window, WordSet *wordSet, u32 messageId,
+                                         s16 x, s16 y, u16 color);
+void PokemonList_DrawWordSetStringSmall(PokemonListWork *work, BmpWindow *window, WordSet *wordSet, u32 messageId,
+                                        s16 x, s16 y, u16 color);
+void PokemonList_MessageDoneSelect(PokemonListWork *work);
+void PokemonList_MessageDoneExit(PokemonListWork *work);
+void PokemonList_MessageDoneItem(PokemonListWork *work);
+void PokemonList_AskReplaceMove(PokemonListWork *work);
+void PokemonList_TimeUp(PokemonListWork *work);
 
 // plist_plate.c
-PokeListPlate *PokemonListPlate_Create(PokeListWork *work, u8 index, PartyPkm *pkm);
-PokeListPlate *PokemonListPlate_CreateEmpty(PokeListWork *work, u8 index);
-void PokemonListPlate_Free(PokeListWork *work, PokeListPlate *plate);
-BOOL PokemonListPlate_IsPrinting(PokeListPlate *plate);
-void PokemonListPlate_Update(PokeListWork *work, PokeListPlate *plate);
-void PokemonListPlate_SetSelected(PokeListWork *work, PokeListPlate *plate, BOOL selected);
-void PokemonListPlate_SetPalette(PokeListWork *work, PokeListPlate *plate, u32 palette);
-void PokemonListPlate_DrawSlid(PokeListWork *work, PokeListPlate *plate, int step);
-void PokemonListPlate_ClearSlid(PokeListWork *work, PokeListPlate *plate, int step);
-void PokemonListPlate_SetPkm(PokeListWork *work, PokeListPlate *plate, PartyPkm *pkm, int step);
-void PokemonListPlate_Redraw(PokeListWork *work, PokeListPlate *plate);
-void PokemonListPlate_StartHpChange(PokeListWork *work, PokeListPlate *plate);
-BOOL PokemonListPlate_UpdateHpChange(PokeListWork *work, PokeListPlate *plate);
-BOOL PokemonListPlate_IsValid(PokeListWork *work, PokeListPlate *plate);
-void PokemonListPlate_GetCursorPosition(PokeListWork *work, PokeListPlate *plate, CellActorPosition *pos);
-void PokemonListPlate_GetTouchRect(PokeListWork *work, PokeListPlate *plate, TouchRect *rect);
-int PokemonListPlate_GetEntry(PokeListPlate *plate);
-void PokemonListPlate_SetEntry(PokeListWork *work, PokeListPlate *plate, int entry);
-u16 PokemonListPlate_GetHp(PokeListWork *work, PokeListPlate *plate);
-BOOL PokemonListPlate_IsEgg(PokeListWork *work, PokeListPlate *plate);
-u32 PokemonListPlate_CheckEntry(PokeListWork *work, PokeListPlate *plate);
+PokemonListPlate *PokemonListPlate_Create(PokemonListWork *work, u8 index, PartyPkm *pkm);
+PokemonListPlate *PokemonListPlate_CreateEmpty(PokemonListWork *work, u8 index);
+void PokemonListPlate_Free(PokemonListWork *work, PokemonListPlate *plate);
+BOOL PokemonListPlate_IsPrinting(PokemonListPlate *plate);
+void PokemonListPlate_Update(PokemonListWork *work, PokemonListPlate *plate);
+void PokemonListPlate_SetSelected(PokemonListWork *work, PokemonListPlate *plate, BOOL selected);
+void PokemonListPlate_SetPalette(PokemonListWork *work, PokemonListPlate *plate, u32 palette);
+void PokemonListPlate_DrawSlid(PokemonListWork *work, PokemonListPlate *plate, int step);
+void PokemonListPlate_ClearSlid(PokemonListWork *work, PokemonListPlate *plate, int step);
+void PokemonListPlate_SetPkm(PokemonListWork *work, PokemonListPlate *plate, PartyPkm *pkm, int step);
+void PokemonListPlate_Redraw(PokemonListWork *work, PokemonListPlate *plate);
+void PokemonListPlate_StartHpChange(PokemonListWork *work, PokemonListPlate *plate);
+BOOL PokemonListPlate_UpdateHpChange(PokemonListWork *work, PokemonListPlate *plate);
+BOOL PokemonListPlate_IsValid(PokemonListWork *work, PokemonListPlate *plate);
+void PokemonListPlate_GetCursorPosition(PokemonListWork *work, PokemonListPlate *plate, CellActorPosition *pos);
+void PokemonListPlate_GetTouchRect(PokemonListWork *work, PokemonListPlate *plate, TouchRect *rect);
+int PokemonListPlate_GetEntry(PokemonListPlate *plate);
+void PokemonListPlate_SetEntry(PokemonListWork *work, PokemonListPlate *plate, int entry);
+u16 PokemonListPlate_GetHp(PokemonListWork *work, PokemonListPlate *plate);
+BOOL PokemonListPlate_IsEgg(PokemonListWork *work, PokemonListPlate *plate);
+u32 PokemonListPlate_CheckEntry(PokemonListWork *work, PokemonListPlate *plate);
 
 // plist_message.c
-PokeListMessage *PokemonListMessage_Create(PokeListWork *work);
-void PokemonListMessage_Free(PokeListWork *work, PokeListMessage *msg);
-void PokemonListMessage_Update(PokeListWork *work, PokeListMessage *msg);
+PokemonListMessage *PokemonListMessage_Create(PokemonListWork *work);
+void PokemonListMessage_Free(PokemonListWork *work, PokemonListMessage *msg);
+void PokemonListMessage_Update(PokemonListWork *work, PokemonListMessage *msg);
 // windowType is a POKELIST_MESSAGE_WINDOW_*
-void PokemonListMessage_Open(PokeListWork *work, PokeListMessage *msg, u32 windowType);
-void PokemonListMessage_Close(PokeListWork *work, PokeListMessage *msg);
-BOOL PokemonListMessage_IsOpen(PokeListWork *work, PokeListMessage *msg);
-void PokemonListMessage_Print(PokeListWork *work, PokeListMessage *msg, u32 messageId);
-void PokemonListMessage_PrintStream(PokeListWork *work, PokeListMessage *msg, u32 messageId, BOOL waitInput);
-BOOL PokemonListMessage_IsDone(PokeListWork *work, PokeListMessage *msg);
+void PokemonListMessage_Open(PokemonListWork *work, PokemonListMessage *msg, u32 windowType);
+void PokemonListMessage_Close(PokemonListWork *work, PokemonListMessage *msg);
+BOOL PokemonListMessage_IsOpen(PokemonListWork *work, PokemonListMessage *msg);
+void PokemonListMessage_Print(PokemonListWork *work, PokemonListMessage *msg, u32 messageId);
+void PokemonListMessage_PrintStream(PokemonListWork *work, PokemonListMessage *msg, u32 messageId, BOOL waitInput);
+BOOL PokemonListMessage_IsDone(PokemonListWork *work, PokemonListMessage *msg);
 // The word set that the messages printed are expanded with, and its words
-void PokemonListMessage_CreateWordSet(PokeListWork *work, PokeListMessage *msg);
-void PokemonListMessage_FreeWordSet(PokeListWork *work, PokeListMessage *msg);
-void PokemonListMessage_SetPkmName(PokeListWork *work, PokeListMessage *msg, u32 index, PartyPkm *pkm);
-void PokemonListMessage_SetItemName(PokeListWork *work, PokeListMessage *msg, u32 index, u16 item);
-void PokemonListMessage_SetItemTextName(PokeListWork *work, PokeListMessage *msg, u32 index, u16 item);
-void PokemonListMessage_SetMoveName(PokeListWork *work, PokeListMessage *msg, u32 index, u16 move);
-void PokemonListMessage_SetStatName(PokeListWork *work, PokeListMessage *msg, u32 index, u32 stat);
-void PokemonListMessage_SetNumber(PokeListWork *work, PokeListMessage *msg, u32 index, u16 number, u8 digits);
-void PokemonListMessage_SetString(PokeListWork *work, PokeListMessage *msg, u32 index, const StrBuf *str, u32 gender);
-void PokemonListMessage_LoadFrame(PokeListWork *work, PokeListMessage *msg);
-void PokemonListMessage_ShowWaitIcon(PokeListWork *work, PokeListMessage *msg);
-void PokemonListMessage_DrawKeyCursor(PokeListWork *work, PokeListMessage *msg);
+void PokemonListMessage_CreateWordSet(PokemonListWork *work, PokemonListMessage *msg);
+void PokemonListMessage_FreeWordSet(PokemonListWork *work, PokemonListMessage *msg);
+void PokemonListMessage_SetPkmName(PokemonListWork *work, PokemonListMessage *msg, u32 index, PartyPkm *pkm);
+void PokemonListMessage_SetItemName(PokemonListWork *work, PokemonListMessage *msg, u32 index, u16 item);
+void PokemonListMessage_SetItemTextName(PokemonListWork *work, PokemonListMessage *msg, u32 index, u16 item);
+void PokemonListMessage_SetMoveName(PokemonListWork *work, PokemonListMessage *msg, u32 index, u16 move);
+void PokemonListMessage_SetStatName(PokemonListWork *work, PokemonListMessage *msg, u32 index, u32 stat);
+void PokemonListMessage_SetNumber(PokemonListWork *work, PokemonListMessage *msg, u32 index, u16 number, u8 digits);
+void PokemonListMessage_SetString(PokemonListWork *work, PokemonListMessage *msg, u32 index, const StringBuf *str,
+                                  u32 gender);
+void PokemonListMessage_LoadFrame(PokemonListWork *work, PokemonListMessage *msg);
+void PokemonListMessage_ShowWaitIcon(PokemonListWork *work, PokemonListMessage *msg);
+void PokemonListMessage_DrawKeyCursor(PokemonListWork *work, PokemonListMessage *msg);
 
 // plist_menu.c
-PokeListMenu *PokemonListMenu_Create(PokeListWork *work);
-void PokemonListMenu_Free(PokeListWork *work, PokeListMenu *menu);
-void PokemonListMenu_Open(PokeListWork *work, PokeListMenu *menu, const u32 *items);
-void PokemonListMenu_OpenYesNumber(PokeListWork *work, PokeListMenu *menu);
-void PokemonListMenu_Close(PokeListWork *work, PokeListMenu *menu);
-void PokemonListMenu_Update(PokeListWork *work, PokeListMenu *menu);
-u32 PokemonListMenu_GetPicked(PokeListWork *work, PokeListMenu *menu);
-AppTaskMenuWin *PokemonListMenu_CreateButton(PokeListWork *work, PokeListMenu *menu, u32 messageId, u8 x, u8 y,
-                                             BOOL isBack);
-void PokemonListMenu_FreeButton(AppTaskMenuWin *button);
-void PokemonListMenu_UpdateButton(AppTaskMenuWin *button);
-void PokemonListMenu_SetButtonActive(AppTaskMenuWin *button, BOOL active);
-void PokemonListMenu_SetButtonPressed(AppTaskMenuWin *button, BOOL pressed);
+PokemonListMenu *PokemonListMenu_Create(PokemonListWork *work);
+void PokemonListMenu_Free(PokemonListWork *work, PokemonListMenu *menu);
+void PokemonListMenu_Open(PokemonListWork *work, PokemonListMenu *menu, const u32 *items);
+void PokemonListMenu_OpenYesNumber(PokemonListWork *work, PokemonListMenu *menu);
+void PokemonListMenu_Close(PokemonListWork *work, PokemonListMenu *menu);
+void PokemonListMenu_Update(PokemonListWork *work, PokemonListMenu *menu);
+u32 PokemonListMenu_GetPicked(PokemonListWork *work, PokemonListMenu *menu);
+AppTaskMenuWindow *PokemonListMenu_CreateButton(PokemonListWork *work, PokemonListMenu *menu, u32 messageId, u8 x, u8 y,
+                                                BOOL isBack);
+void PokemonListMenu_FreeButton(AppTaskMenuWindow *button);
+void PokemonListMenu_UpdateButton(AppTaskMenuWindow *button);
+void PokemonListMenu_SetButtonActive(AppTaskMenuWindow *button, BOOL active);
+void PokemonListMenu_SetButtonPressed(AppTaskMenuWindow *button, BOOL pressed);
 
 // plist_item.c
-BOOL PokemonList_IsItemForMove(PokeListWork *work, u16 item);
-BOOL PokemonList_IsItemForParty(PokeListWork *work, u16 item);
-s32 PokemonList_FindItemTarget(PokeListWork *work);
-u32 PokemonList_GetItemMenuMessage(PokeListWork *work, u16 item);
-void PokemonList_UpdateArceusForm(PokeListWork *work, PartyPkm *pkm, u16 item);
-void PokemonList_UpdateGenesectForm(PokeListWork *work, PartyPkm *pkm, u16 item);
-void PokemonList_ShowItemUselessExit(PokeListWork *work);
-void PokemonList_ShowItemUseless(PokeListWork *work);
-void PokemonList_ShowItemMessageSelect(PokeListWork *work, u32 offset);
-u32 PokemonList_ShowItemResult(PokeListWork *work, u32 move);
-void PokemonList_LearnMessageDone(PokeListWork *work);
-void PokemonList_UpdateLevelUp(PokeListWork *work);
+BOOL PokemonList_IsItemForMove(PokemonListWork *work, u16 item);
+BOOL PokemonList_IsItemForParty(PokemonListWork *work, u16 item);
+s32 PokemonList_FindItemTarget(PokemonListWork *work);
+u32 PokemonList_GetItemMenuMessage(PokemonListWork *work, u16 item);
+void PokemonList_UpdateArceusForm(PokemonListWork *work, PartyPkm *pkm, u16 item);
+void PokemonList_UpdateGenesectForm(PokemonListWork *work, PartyPkm *pkm, u16 item);
+void PokemonList_ShowItemUselessExit(PokemonListWork *work);
+void PokemonList_ShowItemUseless(PokemonListWork *work);
+void PokemonList_ShowItemMessageSelect(PokemonListWork *work, u32 offset);
+u32 PokemonList_ShowItemResult(PokemonListWork *work, u32 move);
+void PokemonList_LearnMessageDone(PokemonListWork *work);
+void PokemonList_UpdateLevelUp(PokemonListWork *work);
 
 // plist_battle.c
-void PokemonListBattle_Init(PokeListWork *work);
-void PokemonListBattle_Exit(PokeListWork *work);
-void PokemonListBattle_Update(PokeListWork *work);
-void PokemonListBattle_ShowMessage(PokeListWork *work);
+void PokemonListBattle_Init(PokemonListWork *work);
+void PokemonListBattle_Exit(PokemonListWork *work);
+void PokemonListBattle_Update(PokemonListWork *work);
+void PokemonListBattle_ShowMessage(PokemonListWork *work);
 
 // plist_demo.c
 // The form change shown, wk->demo: 1 Giratina's Origin Forme, 2 its Altered Forme, 3 Shaymin's Sky Forme, 4 Kyurem
 // fusing, 5 Kyurem separating, 6 the Therian or Incarnate Forme of Tornadus, Thundurus or Landorus
-void PokemonListDemo_Start(PokeListWork *work);
-void PokemonListDemo_End(PokeListWork *work);
-void PokemonListDemo_Update(PokeListWork *work);
-BOOL PokemonListDemo_CanBecomeOrigin(PokeListWork *work, PartyPkm *pkm);
-void PokemonListDemo_SetOrigin(PokeListWork *work, PartyPkm *pkm);
-BOOL PokemonListDemo_CanBecomeAltered(PokeListWork *work, PartyPkm *pkm);
-void PokemonListDemo_SetAltered(PokeListWork *work, PartyPkm *pkm);
-BOOL PokemonListDemo_CanBecomeSky(PokeListWork *work, PartyPkm *pkm);
-void PokemonListDemo_SetSky(PokeListWork *work, PartyPkm *pkm);
+void PokemonListDemo_Start(PokemonListWork *work);
+void PokemonListDemo_End(PokemonListWork *work);
+void PokemonListDemo_Update(PokemonListWork *work);
+BOOL PokemonListDemo_CanBecomeOrigin(PokemonListWork *work, PartyPkm *pkm);
+void PokemonListDemo_SetOrigin(PokemonListWork *work, PartyPkm *pkm);
+BOOL PokemonListDemo_CanBecomeAltered(PokemonListWork *work, PartyPkm *pkm);
+void PokemonListDemo_SetAltered(PokemonListWork *work, PartyPkm *pkm);
+BOOL PokemonListDemo_CanBecomeSky(PokemonListWork *work, PartyPkm *pkm);
+void PokemonListDemo_SetSky(PokemonListWork *work, PartyPkm *pkm);
 // 0 if the DNA Splicers can fuse the Pokémon, 2 if it isn't Kyurem, 3 if it has fainted and 4 if it is fused
-u32 PokemonListDemo_CheckFuse(PokeListWork *work, PartyPkm *pkm);
+u32 PokemonListDemo_CheckFuse(PokemonListWork *work, PartyPkm *pkm);
 // 1 if the DNA Splicers can separate the Pokémon, 2 if it isn't Kyurem, 4 if it isn't fused and 5 if the party is
 // full
-u32 PokemonListDemo_CheckSeparate(PokeListWork *work, PartyPkm *pkm);
-BOOL PokemonListDemo_CanBecomeTherian(PokeListWork *work, PartyPkm *pkm);
-void PokemonListDemo_ToggleTherian(PokeListWork *work, PartyPkm *pkm);
+u32 PokemonListDemo_CheckSeparate(PokemonListWork *work, PartyPkm *pkm);
+BOOL PokemonListDemo_CanBecomeTherian(PokemonListWork *work, PartyPkm *pkm);
+void PokemonListDemo_ToggleTherian(PokemonListWork *work, PartyPkm *pkm);
 
 // status_rcv.c
 // Whether the item would do anything to the Pokémon, pos being the move slot for items that act on one move

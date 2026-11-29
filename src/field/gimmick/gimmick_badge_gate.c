@@ -245,8 +245,8 @@ void BadgeGate_InitActors(BadgeGateWork *work) {
     s32 i;
     s32 j;
     BadgeGateActor *actor;
-    FieldExpObjAnm *anim0;
-    FieldExpObjAnm *anim1;
+    FieldExpObjAnim *anim0;
+    FieldExpObjAnim *anim1;
 
     for (i = 0; i < 8; i++) {
         actor = &work->actors0[i];
@@ -354,7 +354,7 @@ GameEventReturnCode BadgeGate_CheckEvent(GameEvent *event, u32 *state, void *arg
     BadgeGateActor *entry0;
     BadgeGateActor *entry1;
     BadgeGateActor *entry2;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     fx32 frame;
 
     data = arg;
@@ -420,7 +420,7 @@ void BadgeGate_SetAnimPaused(BadgeGateActor *actor, u16 anm, BOOL paused) {
 fx32 BadgeGate_GetOpenAnimFrame(BadgeGateWork *work) {
     s32 i;
     BadgeGateActor *entry;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     for (i = 0; i < 8; i++) {
         entry = BadgeGate_GetActor(work, i, GATE_SCENE_OPEN);
@@ -590,7 +590,7 @@ void BadgeGate_PlayLastGateSounds(BadgeGateLastEventData *data) {
 }
 
 void BadgeGate_AddLastGateScene(BadgeGateActor *actor, FieldExpObjSystem *system) {
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     SRTMatrix *matrix;
 
     FieldExpObj_AddScene(system, &sScene3, 3);

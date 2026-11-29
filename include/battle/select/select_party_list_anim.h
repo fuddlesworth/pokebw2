@@ -4,12 +4,12 @@
 #include "types.h"
 #include "struct_decls.h"
 
-void BattlePartyListAnim_CutButtonScrn(BPlistWork *work, const void *scrn);
-void BattlePartyListAnim_CutPageScrn(BPlistWork *work, const void *scrn);
-void BattlePartyListAnim_StartButtonAnim(BPlistWork *work, u8 button);
-void BattlePartyListAnim_MainButtonAnim(BPlistWork *work);
-void BattlePartyListAnim_PutPageButtons(BPlistWork *work, u8 page);
-void BattlePartyListAnim_RestorePalette(BPlistWork *work, u8 page);
-void BattlePartyListAnim_PutReturnButton(BPlistWork *work);
+void BattlePartyListAnim_CutButtonScrn(BattlePartyListWork *work, const void *scrn);
+void BattlePartyListAnim_CutPageScrn(BattlePartyListWork *work, const void *scrn);
+void BattlePartyListAnim_StartButtonAnim(BattlePartyListWork *work, u8 button);
+void BattlePartyListAnim_MainButtonAnim(BattlePartyListWork *work);
+void BattlePartyListAnim_PutPageButtons(BattlePartyListWork *work, u8 page);
+void BattlePartyListAnim_RestorePalette(BattlePartyListWork *work, u8 page);
+void BattlePartyListAnim_PutReturnButton(BattlePartyListWork *work);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_PARTY_LIST_ANIM_H

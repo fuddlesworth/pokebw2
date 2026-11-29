@@ -118,11 +118,11 @@ typedef struct {
     CellActor *actors[ACTOR_COUNT];
     PrintStream *printStream;
     TCBExManager *tcbManager;
-    BmpWin *window;
-    BmpWin *blankWindow;
+    BmpWindow *window;
+    BmpWindow *blankWindow;
     u32 frameChars;
-    MsgData *messageData;
-    StrBuf *message;
+    MessageData *messageData;
+    StringBuf *message;
     // Enables BG 1 at the next VBlank
     BOOL showBG1;
     ConfirmDialogSetup dialogSetup;
@@ -217,10 +217,10 @@ static BOOL EggDemo_Main(GameProc *proc, u32 *state, void *param, void *data) {
     EggDemoWork *work = data;
     PlayerState *playerState;
     PlayerInfo *playerInfo;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     TrainerGameInfoSave *gameInfo;
-    StrBuf *name;
-    StrBuf *oldName;
+    StringBuf *name;
+    StringBuf *oldName;
     BOOL procRunning;
     u32 answer;
 
@@ -649,7 +649,7 @@ static void EggDemo_UpdateMessage(EggDemoParam *param, EggDemoWork *work) {
 }
 
 static void EggDemo_ShowWindow(EggDemoParam *param, EggDemoWork *work) {
-    BmpWin *window;
+    BmpWindow *window;
 
     BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_NOW, CHAR_POSITION(work->frameChars), 2);
     window = work->window;
@@ -660,7 +660,7 @@ static void EggDemo_ShowWindow(EggDemoParam *param, EggDemoWork *work) {
 
 // Prints a message with the Pokémon's species name
 static void EggDemo_Print(EggDemoParam *param, EggDemoWork *work, u32 messageId) {
-    StrBuf *format;
+    StringBuf *format;
     WordSet *wordSet;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);

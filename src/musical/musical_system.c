@@ -37,9 +37,9 @@ BOOL MusicalSystem_CanJoin(PartyPkm *pkm) {
     return result;
 }
 
-MusicalPoke *MusicalSystem_InitPokemonFromPkm(PartyPkm *pkm, HeapID heapId) {
+MusicalPokemon *MusicalSystem_InitPokemonFromPkm(PartyPkm *pkm, HeapID heapId) {
     int i;
-    MusicalPoke *pokemon = GFL_HeapAllocate(heapId, sizeof(MusicalPoke), TRUE, "musical_system.c", 147);
+    MusicalPokemon *pokemon = GFL_HeapAllocate(heapId, sizeof(MusicalPokemon), TRUE, "musical_system.c", 147);
 
     pokemon->owner = MUSICAL_POKEMON_OWNER_NONE;
     pokemon->pkm = pkm;
@@ -57,9 +57,9 @@ MusicalPoke *MusicalSystem_InitPokemonFromPkm(PartyPkm *pkm, HeapID heapId) {
     return pokemon;
 }
 
-MusicalPoke *MusicalSystem_InitPokemon(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId) {
+MusicalPokemon *MusicalSystem_InitPokemon(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId) {
     int i;
-    MusicalPoke *pokemon = GFL_HeapAllocate(heapId, sizeof(MusicalPoke), TRUE, "musical_system.c", 171);
+    MusicalPokemon *pokemon = GFL_HeapAllocate(heapId, sizeof(MusicalPokemon), TRUE, "musical_system.c", 171);
 
     pokemon->owner = MUSICAL_POKEMON_OWNER_NONE;
     pokemon->pkm = NULL;
@@ -111,7 +111,7 @@ void MusicalSystem_FreeProgramData(Ov210Work *work) {
 }
 
 void MusicalSystem_LoadProgramData(Ov210Work *work, SaveControl *save, GameData *gameData, u8 program, HeapID heapId) {
-    MusicalDistWork *download;
+    MusicalDistributionWork *download;
     ArcTool *arc;
     u32 sequenceSize;
     u32 bankSize;

@@ -101,7 +101,7 @@ void PdwPostman_DeleteListWindow(PdwPostmanItemWindow *work) {
 }
 
 void PdwPostman_PrintListWindow(PdwPostmanItemWindow *work) {
-    MsgData *messages;
+    MessageData *messages;
     s32 i;
 
     messages = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_NAMES, HEAPID_TAIL(work->heapId));
@@ -129,7 +129,7 @@ enum {
 
 GameEventReturnCode PdwPostman_ListEvent(GameEvent *unused, u32 *state, void *data) {
     PdwPostmanItemEvent *event;
-    BmpWin *bitmapWindow;
+    BmpWindow *bitmapWindow;
     u16 remaining;
 
     event = data;
@@ -417,7 +417,7 @@ u16 IsMysteryGiftDeliveryManActorAvailable(Field *field) {
 FieldActor *FindMysteryGiftDeliveryManActor(Field *field) {
     u32 index = 0;
     FieldActor *actor;
-    MMSys *actorSystem = Field_GetActorSystem(field);
+    MMSystem *actorSystem = Field_GetActorSystem(field);
 
     while (NextActor(actorSystem, &actor, &index) == TRUE) {
         if (FieldActor_GetObjCode(actor) == MYSTERY_GIFT_DELIVERY_MAN_OBJ_CODE) {
@@ -492,7 +492,7 @@ BOOL doesPartyHaveSpace(FieldScriptEnv *env, GameData *gameData, MysteryGift *gi
 }
 
 void ScriptCommandPokemonField_ReceiveGiftMon(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
-    PokeParty *party;
+    PokemonParty *party;
     PartyPkm *pkm;
 
     party = GameData_GetParty(gameData);

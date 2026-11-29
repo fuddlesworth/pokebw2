@@ -346,7 +346,7 @@ static void GimmickShauntal_StepAnimations(ShauntalRoomWork *work) {
 // Places the model, hidden, with its animations set and paused
 static void GimmickShauntal_InitModel(FieldExpObjSystem *expObj, u16 model, int animCount) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int i;
 
     matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, model);
@@ -365,7 +365,7 @@ static void GimmickShauntal_InitModel(FieldExpObjSystem *expObj, u16 model, int 
 
 // Plays the animation from its first frame
 static void GimmickShauntal_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
     FieldExpObjAnim_SetPaused(animInfo, FALSE);
     FieldExpObjAnim_SetLooped(animInfo, looped);
@@ -375,7 +375,7 @@ static void GimmickShauntal_PlayAnimation(FieldExpObjSystem *expObj, u16 model, 
 
 // Stops the animation at its first frame
 static void GimmickShauntal_StopAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
     FieldExpObjAnim_SetPaused(animInfo, TRUE);
     FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);
@@ -409,7 +409,7 @@ static void GimmickShauntal_PlayModel0Finale(ShauntalRoomWork *work) {
 
 // Shows model 0 with its animation 5 at its last frame
 static void GimmickShauntal_ShowModel0End(ShauntalRoomWork *work) {
-    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, 5);
+    FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, 5);
     fx32 lastFrame;
 
     FieldExpObj_SetAnim(work->expObj, 0, MODEL_0, 5, TRUE);

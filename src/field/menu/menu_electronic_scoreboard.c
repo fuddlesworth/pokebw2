@@ -9,7 +9,7 @@
 // A texture or palette offset for which no resource was created
 #define ELECTRONIC_SCOREBOARD_OFFSET_NONE (-1)
 
-struct ElScoreboard {
+struct ElectronicScoreboard {
     u32 unk0;
     u16 widthIndex;
     u16 heightIndex;
@@ -20,7 +20,7 @@ struct ElScoreboard {
     u32 frame;
 };
 
-struct ElScoreboardPaletteTarget {
+struct ElectronicScoreboardPaletteTarget {
     u32 plttVramKey;
     u32 vramOffset;
 };
@@ -34,12 +34,12 @@ static const u16 sScoreboardPalette0[4] = { 0x0000, 0x2108, 0x0df3, 0x031f };
 static const u16 *sScoreboardPalettes[4] = { sScoreboardPalette3, sScoreboardPalette2, sScoreboardPalette1,
                                              sScoreboardPalette0 };
 
-void ElectronicScoreboard_UploadPalette(ElScoreboardPaletteTarget *target, s32 frame);
+void ElectronicScoreboard_UploadPalette(ElectronicScoreboardPaletteTarget *target, s32 frame);
 
-ElScoreboard *ElectronicScoreboard_Create(G3DResource *texture, const char *texName, const char *plName,
-                                          const StrBuf *text, u16 x, u16 y, HeapID heapId) {
+ElectronicScoreboard *ElectronicScoreboard_Create(G3DResource *texture, const char *texName, const char *plName,
+                                                  const StringBuf *text, u16 x, u16 y, HeapID heapId) {
     G3DTextDrawResource resource;
-    ElScoreboard *board = GFL_HeapAllocate(heapId, sizeof(ElScoreboard), TRUE, "el_scoreboard.c", 412);
+    ElectronicScoreboard *board = GFL_HeapAllocate(heapId, sizeof(ElectronicScoreboard), TRUE, "el_scoreboard.c", 412);
 
     board->unk0 = 0;
     board->widthIndex = G3DTextDraw_GetTexDimCount() - 1;
@@ -58,12 +58,12 @@ ElScoreboard *ElectronicScoreboard_Create(G3DResource *texture, const char *texN
     return board;
 }
 
-void ElectronicScoreboard_Free(ElScoreboard *board) {
+void ElectronicScoreboard_Free(ElectronicScoreboard *board) {
     GFL_HeapFree(board);
 }
 
-void ElectronicScoreboard_Update(ElScoreboard *board) {
-    ElScoreboardPaletteTarget target;
+void ElectronicScoreboard_Update(ElectronicScoreboard *board) {
+    ElectronicScoreboardPaletteTarget target;
 
     board->frame++;
     if (board->plttOffset != ELECTRONIC_SCOREBOARD_OFFSET_NONE) {
@@ -73,7 +73,7 @@ void ElectronicScoreboard_Update(ElScoreboard *board) {
     }
 }
 
-void ElectronicScoreboard_UploadPalette(ElScoreboardPaletteTarget *target, s32 frame) {
+void ElectronicScoreboard_UploadPalette(ElectronicScoreboardPaletteTarget *target, s32 frame) {
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_3D_TEX_PLTT, target->vramOffset + (u16)target->plttVramKey * 8,
                                        sScoreboardPalettes[(frame & 0x1f) / 8], 8);
 }

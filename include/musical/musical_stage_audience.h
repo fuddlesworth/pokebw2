@@ -28,10 +28,10 @@ typedef struct {
     u8 y;
 } StageAudienceMember;
 
-struct StaActAudience {
+struct StageAudience {
     HeapID heapId;
     u8 unk2[0x1e6];
-    StaActing *stage;
+    StageActing *stage;
     // Whether each Pokémon is being cheered for
     BOOL cheer[4];
     // The light everyone looks at, or STAGE_AUDIENCE_NONE
@@ -41,11 +41,11 @@ struct StaActAudience {
     StageAudienceMember members[STAGE_AUDIENCE_COUNT];
 };
 
-StaActAudience *StageAudience_InitSystem(HeapID heapId, StaActing *stage, MusicalStageParam *param);
-void StageAudience_TermSystem(StaActAudience *sys);
-void StageAudience_UpdateSystem(StaActAudience *sys);
-void StageAudience_SetCheerPokemon(StaActAudience *sys, u8 pos, BOOL cheer);
-void StageAudience_SetLookLight(StaActAudience *sys, u8 light);
-void StageAudience_SetScrollOffset(StaActAudience *sys, int scroll);
+StageAudience *StageAudience_InitSystem(HeapID heapId, StageActing *stage, MusicalStageParam *param);
+void StageAudience_TermSystem(StageAudience *sys);
+void StageAudience_UpdateSystem(StageAudience *sys);
+void StageAudience_SetCheerPokemon(StageAudience *sys, u8 pos, BOOL cheer);
+void StageAudience_SetLookLight(StageAudience *sys, u8 light);
+void StageAudience_SetScrollOffset(StageAudience *sys, int scroll);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_AUDIENCE_H

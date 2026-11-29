@@ -188,7 +188,7 @@ static void MarineTube_StepAnimations(MarineTubeWork *work) {
 // Places the model, hidden, with its animations set looping and paused
 static void MarineTube_InitModel(FieldExpObjSystem *expObj, u16 model, int animCount, VecFx32 pos) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int i;
     fx32 z = pos.z;
     fx32 y = pos.y;
@@ -210,7 +210,7 @@ static void MarineTube_InitModel(FieldExpObjSystem *expObj, u16 model, int animC
 // Shows the model with its animations playing in a loop
 static void MarineTube_ShowModel(FieldExpObjSystem *expObj, u16 model) {
     int animCount = sAnimationCounts[model];
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int i;
 
     FieldExpObj_SetActorHidden(expObj, 0, model, FALSE);

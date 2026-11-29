@@ -263,7 +263,7 @@ static const MyPokemonWindowPosition sMyPokemonInfoWindowPosition[MY_POKEMON_INF
 };
 
 static void MyPokemon_BmpWindowInit(WorldTradeWork *work) {
-    BmpWin *win;
+    BmpWindow *win;
     int i;
 
     work->messageWindow = BmpWindow_CreateDynamic(2, 2, 21, 27, 2, 13, TRUE);
@@ -436,8 +436,8 @@ static int MyPokemon_SubSequenceMessage1MinWait(WorldTradeWork *work) {
 
 static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data,
                                               PartyPkm *pkm) {
-    StrBuf *str;
-    BmpWin *win;
+    StringBuf *str;
+    BmpWindow *win;
 
     setPartyPokemonSpeciesNameToStringBuffer(work->wordSet, 0, pkm);
     str = GFL_MessageDataLoadStringBufferNew(work->messageManager, messageNumber);
@@ -465,16 +465,17 @@ static u16 MyPokemon_SexMarkColor(int sex) {
     return 0;
 }
 
-void WorldTrade_MyPokemonInfoPrint(MsgData *messageManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
-                                   BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *post, WorldTradePrint *print) {
-    StrBuf *stringBuffer;
-    StrBuf *sexbuf;
-    StrBuf *levelLabel;
-    StrBuf *levelbuf;
-    StrBuf *itemLabel;
-    StrBuf *nameLabel;
-    StrBuf *namebuf = GFL_StringBufCreate(26, HEAPID_WORLDTRADE);
-    StrBuf *itembuf = GFL_StringBufCreate(38, HEAPID_WORLDTRADE);
+void WorldTrade_MyPokemonInfoPrint(MessageData *messageManager, MessageData *monsNameManager, WordSet *wordSet,
+                                   BmpWindow **win, BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *post,
+                                   WorldTradePrint *print) {
+    StringBuf *stringBuffer;
+    StringBuf *sexbuf;
+    StringBuf *levelLabel;
+    StringBuf *levelbuf;
+    StringBuf *itemLabel;
+    StringBuf *nameLabel;
+    StringBuf *namebuf = GFL_StringBufCreate(26, HEAPID_WORLDTRADE);
+    StringBuf *itembuf = GFL_StringBufCreate(38, HEAPID_WORLDTRADE);
     int sex;
     int level;
     int itemNumber;
@@ -523,12 +524,12 @@ void WorldTrade_MyPokemonInfoPrint(MsgData *messageManager, MsgData *monsNameMan
     GFL_StringBufFree(nameLabel);
 }
 
-void WorldTrade_PokemonInfoPrint2(MsgData *messageManager, BmpWin **win, u16 *name, PartyPkm *pkm, BmpWin **oyaWindow,
-                                  WorldTradePrint *print) {
-    StrBuf *ownerbuf;
-    StrBuf *ownerLabel;
-    StrBuf *oyaLabel;
-    StrBuf *oyabuf;
+void WorldTrade_PokemonInfoPrint2(MessageData *messageManager, BmpWindow **win, u16 *name, PartyPkm *pkm,
+                                  BmpWindow **oyaWindow, WorldTradePrint *print) {
+    StringBuf *ownerbuf;
+    StringBuf *ownerLabel;
+    StringBuf *oyaLabel;
+    StringBuf *oyabuf;
 
     ownerbuf = GFL_StringBufCreate(34, HEAPID_WORLDTRADE);
     oyabuf = GFL_StringBufCreate(34, HEAPID_WORLDTRADE);

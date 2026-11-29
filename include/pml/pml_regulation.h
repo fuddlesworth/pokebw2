@@ -99,7 +99,7 @@ TournamentTeam *TournamentBlock_GetTeam(TournamentBlock *block, u32 index);
 // A field (a TOURNAMENT_TEAM_*) of the team's Pokémon number index
 u32 TournamentTeam_GetField(TournamentTeam *team, u32 field, u8 index);
 // Fills a team's record from a party
-void TournamentTeam_SetFromParty(TournamentTeam *team, PokeParty *party);
+void TournamentTeam_SetFromParty(TournamentTeam *team, PokemonParty *party);
 void clearTournamentBlock(void *block);
 TournamentBlock *getTournamentBlockAddress(SaveControl *save);
 // Clears the player's VS data

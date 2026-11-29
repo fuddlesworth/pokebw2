@@ -110,7 +110,7 @@ static NetHandle *NetHandle_Init(int netId) {
     return handle;
 }
 
-void NetHandle_InitAll(GFLNetSys *sys) {
+void NetHandle_InitAll(GFLNetSystem *sys) {
     GFLNetInitData *ini = GFL_NetGetInitData();
     int i;
 
@@ -122,7 +122,7 @@ void NetHandle_InitAll(GFLNetSys *sys) {
     _pBaseWork = GFL_HeapAllocate(ini->heapId, sizeof(NetHandleBaseWork), TRUE, "net_handle.c", 229);
 }
 
-void NetHandle_FreeAll(GFLNetSys *sys) {
+void NetHandle_FreeAll(GFLNetSystem *sys) {
     NetHandle *handle;
     int i;
 
@@ -143,7 +143,7 @@ void NetHandle_FreeAll(GFLNetSys *sys) {
 }
 
 NetHandle *NetHandle_Get(int netId) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys != NULL) {
         if (netId == GFL_NET_NETID_SERVER) {
@@ -179,7 +179,7 @@ u8 NetHandle_GetState(NetHandle *handle) {
 
 int NetHandle_CountNegotiated(void) {
     int i;
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     int count = 0;
 
     if (sys != NULL) {
@@ -422,7 +422,7 @@ void NetHandle_RecvNegotiation(int netId, int size, u8 *data, void *work, NetHan
 }
 
 static void NetHandle_Reject(NetHandle *handle) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->rejectNegotiated == 0) {
         if (handle->state != NET_HANDLE_STATE_NEGOTIATED) {

@@ -254,11 +254,11 @@ struct LiveBattleMatchFlow {
     WifiBattleMatchPartnerCard *partnerCard;
     WifiBattleMatchTeamList *teamList;
     WifiBattleMatchLinkIcon *linkIcon;
-    MsgData *messageMain;
-    MsgData *messageCard;
+    MessageData *messageMain;
+    MessageData *messageCard;
     Font *font;
     WordSet *wordSet;
-    PokeParty *party;
+    PokemonParty *party;
     LiveMatchData *record;
     TournamentEntry *entry;
     // The competition data that the infrared delivery brings
@@ -301,7 +301,7 @@ static void LiveBattleMatchFlow_TeamListCreate(LiveBattleMatchFlow *work);
 static void LiveBattleMatchFlow_TeamListDelete(LiveBattleMatchFlow *work);
 static BOOL LiveBattleMatchFlow_TeamListIsReady(LiveBattleMatchFlow *work);
 static BOOL LiveBattleMatchFlow_TeamListIsDone(LiveBattleMatchFlow *work);
-static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *work, PokeParty *dest);
+static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *work, PokemonParty *dest);
 static void LiveBattleMatchFlow_FillPlayerData(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *work);
 static void LiveBattleMatchFlow_SetEntryField2(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *work);
 static u32 LiveBattleMatchFlow_GetResultMessageId(LiveBattleMatchFlow *work);
@@ -794,7 +794,7 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
         SaveControl *save = GameData_GetSaveControl(work->param.gameData);
         BattleBoxSave *battleBox = getBattleBox(save);
         TournamentTeam *records = TournamentBlock_GetTeam(getTournamentBlockAddress(save), 1);
-        PokeParty *party = convertBoxedPokemonSetToParty(battleBox, HEAPID_LIVEBATTLEMATCH_TEAM);
+        PokemonParty *party = convertBoxedPokemonSetToParty(battleBox, HEAPID_LIVEBATTLEMATCH_TEAM);
 
         BattleBoxSave_SetFlags(battleBox, 2);
         TournamentEntry_SetField(work->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, 2);
@@ -1698,8 +1698,8 @@ static BOOL LiveBattleMatchFlow_TeamListIsDone(LiveBattleMatchFlow *work) {
 }
 
 // Copies the team of the battle box into dest
-static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *work, PokeParty *dest) {
-    PokeParty *party =
+static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *work, PokemonParty *dest) {
+    PokemonParty *party =
         convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(work->param.gameData)), work->heapId);
 
     MI_CpuCopy8(party, dest, PokemonParty_GetSaveDataSize());
@@ -1709,7 +1709,7 @@ static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *work, PokeParty *d
 // Fills what is sent to the other player
 static void LiveBattleMatchFlow_FillPlayerData(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *work) {
     GameData *gameData = work->param.gameData;
-    PokeParty *party;
+    PokemonParty *party;
 
     data->battleRecordVersion = 100;
     MI_CpuCopy8(GetGameDataPlayerInfo(gameData), data, PlayerInfo_GetSize());
@@ -1748,9 +1748,9 @@ static u32 LiveBattleMatchFlow_GetResultMessageId(LiveBattleMatchFlow *work) {
 }
 
 static void LiveBattleMatchFlow_PrintResult(LiveBattleMatchFlow *work) {
-    StrBuf *format =
+    StringBuf *format =
         GFL_MessageDataLoadStringBufferNew(work->messageMain, LiveBattleMatchFlow_GetResultMessageId(work));
-    StrBuf *text = GFL_StringBufCreate(GFL_StringBufGetCharCount(format) + 0x40, work->heapId);
+    StringBuf *text = GFL_StringBufCreate(GFL_StringBufGetCharCount(format) + 0x40, work->heapId);
     WifiBattleMatchBattleResult *matchResult = work->param.matchResult;
     PlayerInfo *info = GetGameDataPlayerInfo(work->param.gameData);
     WifiBattleMatchPlayer *partnerData = work->param.partnerData;

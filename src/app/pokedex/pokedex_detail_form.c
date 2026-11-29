@@ -289,13 +289,13 @@ struct PokedexDetailFormWork {
     u16 rareCount;
     u16 cur;
     u16 next;
-    BmpWin *windows[WINDOW_COUNT];
+    BmpWindow *windows[WINDOW_COUNT];
     BOOL flushPending[WINDOW_COUNT];
     PrintQueue *printQueues[WINDOW_COUNT];
-    MsgData *messageData;
+    MessageData *messageData;
     u16 *formNameTable;
-    MsgData *formMessageData;
-    StrBuf *strbufs[STRING_BUFFER_COUNT];
+    MessageData *formMessageData;
+    StringBuf *strbufs[STRING_BUFFER_COUNT];
     u32 bgChars;
     PokedexDetailBackground *backgroundMain;
     PokedexDetailBackground *backgroundSub;
@@ -343,8 +343,8 @@ static void PokedexDetailForm_Draw(PokedexDetailProcSystem *sys, int *seq, void 
                                    PokedexDetailCommon *common);
 static void PokedexDetailForm_VBlank(TCB *tcb, void *data);
 static void PokedexDetailForm_GetEntryText(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
-                                           PokedexDetailCommon *common, StrBuf **name, StrBuf **color, BOOL *freeName,
-                                           BOOL *freeColor, u16 index);
+                                           PokedexDetailCommon *common, StringBuf **name, StringBuf **color,
+                                           BOOL *freeName, BOOL *freeColor, u16 index);
 static void PokedexDetailForm_CreateText(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
                                          PokedexDetailCommon *common);
 static void PokedexDetailForm_FreeText(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
@@ -361,7 +361,7 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
                                         PokedexDetailCommon *common);
 static void PokedexDetailForm_PrintEntry(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
                                          PokedexDetailCommon *common, u8 window, PrintQueue *printQueue,
-                                         BmpWin *bmpWindow, BOOL *flushPending, u16 index);
+                                         BmpWindow *bmpWindow, BOOL *flushPending, u16 index);
 static void PokedexDetailForm_PrintCur(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
                                        PokedexDetailCommon *common);
 static void PokedexDetailForm_PrintNext(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
@@ -1202,10 +1202,10 @@ static void PokedexDetailForm_VBlank(TCB *tcb, void *data) {
 }
 
 static void PokedexDetailForm_GetEntryText(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
-                                           PokedexDetailCommon *common, StrBuf **name, StrBuf **color, BOOL *freeName,
-                                           BOOL *freeColor, u16 index) {
-    StrBuf *nameString = NULL;
-    StrBuf *colorString = NULL;
+                                           PokedexDetailCommon *common, StringBuf **name, StringBuf **color,
+                                           BOOL *freeName, BOOL *freeColor, u16 index) {
+    StringBuf *nameString = NULL;
+    StringBuf *colorString = NULL;
     BOOL nameNew = FALSE;
     BOOL colorNew = FALSE;
     u16 species = PokedexDetailCommon_GetSpecies(common);
@@ -1213,7 +1213,7 @@ static void PokedexDetailForm_GetEntryText(PokedexDetailFormParam *param, Pokede
     switch (work->entries[index].name) {
     case ENTRY_NAME_SPECIES: {
         WordSet *wordSet = GFL_WordSetSystemCreateDefault(param->heapId);
-        StrBuf *template = work->strbufs[STRING_BUFFER_SPECIES];
+        StringBuf *template = work->strbufs[STRING_BUFFER_SPECIES];
 
         nameString = GFL_StringBufCreate(64, param->heapId);
         WordSet_LoadSpeciesName(wordSet, 0, species);
@@ -1271,8 +1271,8 @@ static void PokedexDetailForm_CreateText(PokedexDetailFormParam *param, PokedexD
         { 2, 0, 1, 16, 4, 0, 1 },  { 2, 16, 1, 16, 4, 0, 1 },
     };
     u32 size;
-    StrBuf *stringBuffer2;
-    StrBuf *stringBuffer1;
+    StringBuf *stringBuffer2;
+    StringBuf *stringBuffer1;
     GFLBitmap *bitmap;
     u8 i;
 
@@ -1377,7 +1377,7 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
     {
         u16 species = PokedexDetailCommon_GetSpecies(common);
         GFLBitmap *bitmap = BmpWindow_GetBitmap(work->windows[WINDOW_NAME]);
-        StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, species);
+        StringBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, species);
         u16 width = GFL_FontGetBlockWidth(name, work->font, 0);
         int windowWidth = GFL_BitmapGetWidth(bitmap);
         u16 x = (windowWidth - width) / 2;
@@ -1392,8 +1392,8 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
 
         {
             WordSet *wordSet = GFL_WordSetSystemCreateDefault(param->heapId);
-            StrBuf *template = work->strbufs[STRING_BUFFER_FORM_COUNT];
-            StrBuf *stringBuffer = GFL_StringBufCreate(8, param->heapId);
+            StringBuf *template = work->strbufs[STRING_BUFFER_FORM_COUNT];
+            StringBuf *stringBuffer = GFL_StringBufCreate(8, param->heapId);
 
             WordSetNumber(wordSet, 0, work->nameCount, 2, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, template);
@@ -1404,8 +1404,8 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
         }
         {
             WordSet *wordSet = GFL_WordSetSystemCreateDefault(param->heapId);
-            StrBuf *template = work->strbufs[STRING_BUFFER_RARE_COUNT];
-            StrBuf *stringBuffer = GFL_StringBufCreate(8, param->heapId);
+            StringBuf *template = work->strbufs[STRING_BUFFER_RARE_COUNT];
+            StringBuf *stringBuffer = GFL_StringBufCreate(8, param->heapId);
 
             WordSetNumber(wordSet, 0, work->rareCount, 2, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, template);
@@ -1424,11 +1424,11 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
 
 static void PokedexDetailForm_PrintEntry(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
                                          PokedexDetailCommon *common, u8 window, PrintQueue *printQueue,
-                                         BmpWin *bmpWindow, BOOL *flushPending, u16 index) {
+                                         BmpWindow *bmpWindow, BOOL *flushPending, u16 index) {
     GFLBitmap *bitmap = BmpWindow_GetBitmap(bmpWindow);
     int windowWidth = GFL_BitmapGetWidth(bitmap);
-    StrBuf *name;
-    StrBuf *color;
+    StringBuf *name;
+    StringBuf *color;
     BOOL freeName;
     BOOL freeColor;
     EntryLine y;
@@ -1718,7 +1718,7 @@ static void PokedexDetailForm_GatherEntries(PokedexDetailFormParam *param, Poked
     u32 shownRare;
     u32 shownForm;
     u16 species = PokedexDetailCommon_GetSpecies(common);
-    PokeDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
+    PokemonDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
     u32 sexRatio;
     u16 shownEntry;
     u8 i;
@@ -2877,7 +2877,7 @@ static void PokedexDetailForm_UpdateSelect(PokedexDetailFormParam *param, Pokede
                 PokedexDetailForm_UpdateColorMarks(param, work, common);
                 {
                     u16 species = PokedexDetailCommon_GetSpecies(common);
-                    PokeDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
+                    PokemonDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
                     u8 sex = work->entries[work->cur].sex;
                     BOOL rare = work->entries[work->cur].rare ? TRUE : FALSE;
 
@@ -3088,7 +3088,7 @@ static void PokedexDetailForm_UpdateSlide(PokedexDetailFormParam *param, Pokedex
         PokedexDetailForm_UpdateColorMarks(param, work, common);
         {
             u16 species = PokedexDetailCommon_GetSpecies(common);
-            PokeDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
+            PokemonDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
             u8 sex = work->entries[work->cur].sex;
 
             if (work->entries[work->cur].rare) {

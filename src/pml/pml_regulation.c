@@ -18,7 +18,7 @@
 
 #define REGULATION_NAME_STRING_BUFFER_SIZE 26
 
-static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *stringBuffer);
+static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StringBuf *stringBuffer);
 static void TournamentTeam_SetField(TournamentTeam *team, u32 field, u8 index, u32 value);
 
 u32 getSizeofTourneyBlock(void) {
@@ -37,16 +37,16 @@ Regulation *TournamentEntry_GetRegulation(TournamentEntry *entry) {
     return &entry->regulation;
 }
 
-static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *stringBuffer) {
-    MsgData *messageData =
+static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StringBuf *stringBuffer) {
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_TYPE_NAMES, HEAPID_USER);
 
     GFL_MessageDataLoadStringBuffer(messageData, regulation->name, stringBuffer);
     GFL_MessageDataFree(messageData);
 }
 
-StrBuf *makeStringBufferLoadBattleTypeText(Regulation *regulation, HeapID heapId) {
-    StrBuf *stringBuffer = GFL_StringBufCreate(REGULATION_NAME_STRING_BUFFER_SIZE, heapId);
+StringBuf *makeStringBufferLoadBattleTypeText(Regulation *regulation, HeapID heapId) {
+    StringBuf *stringBuffer = GFL_StringBufCreate(REGULATION_NAME_STRING_BUFFER_SIZE, heapId);
 
     loadBattleTypeTextToStringBuffer(regulation, stringBuffer);
     return stringBuffer;
@@ -395,7 +395,7 @@ static void TournamentTeam_SetField(TournamentTeam *team, u32 field, u8 index, u
     }
 }
 
-void TournamentTeam_SetFromParty(TournamentTeam *team, PokeParty *party) {
+void TournamentTeam_SetFromParty(TournamentTeam *team, PokemonParty *party) {
     s32 i;
 
     TournamentTeam_Clear(team);

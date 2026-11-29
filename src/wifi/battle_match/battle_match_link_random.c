@@ -312,7 +312,7 @@ typedef struct {
     WifiBattleMatchResource *res;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     WifiBattleMatchCard *card;
     WifiBattleMatchPartnerCard *partnerCard;
@@ -953,8 +953,8 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
                 }
             }
             if (noTerminator) {
-                MsgData *messageData;
-                StrBuf *name;
+                MessageData *messageData;
+                StringBuf *name;
 
                 fixCount++;
                 messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH,
@@ -1767,8 +1767,8 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
                 }
             }
             if (noTerminator) {
-                MsgData *messageData;
-                StrBuf *name;
+                MessageData *messageData;
+                StringBuf *name;
 
                 messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH,
                                                         HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH_LINK));
@@ -2552,7 +2552,7 @@ static u32 WifiBattleMatchLink_UpdateSubTask(WifiBattleMatchLinkRandom *link) {
 
 static BOOL WifiBattleMatchLink_CheckSignature(WifiBattleMatchPlayer *player, HeapID heapId) {
     int i;
-    PokeParty *party = (PokeParty *)player->partyData;
+    PokemonParty *party = (PokemonParty *)player->partyData;
     void *array;
     BOOL result;
 

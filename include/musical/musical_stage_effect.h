@@ -17,27 +17,27 @@ typedef struct {
     VecFx32 pos;
 } StageEffectEmitter;
 
-struct StaActEffect {
+struct StageEffect {
     BOOL active;
     u8 ptcWork[0x4800];
     ParticleSystem *ptc;
     StageEffectEmitter emitters[STAGE_EFFECT_EMITTER_MAX];
 };
 
-struct StaActEffectSys {
+struct StageEffectSystem {
     HeapID heapId;
-    StaActEffect effects[STAGE_EFFECT_MAX];
+    StageEffect effects[STAGE_EFFECT_MAX];
 };
 
-StaActEffectSys *StageEffect_InitSystem(HeapID heapId);
-void StageEffect_TermSystem(StaActEffectSys *sys);
-void StageEffect_UpdateSystem(StaActEffectSys *sys);
-void StageEffect_DrawSystem(StaActEffectSys *sys);
+StageEffectSystem *StageEffect_InitSystem(HeapID heapId);
+void StageEffect_TermSystem(StageEffectSystem *sys);
+void StageEffect_UpdateSystem(StageEffectSystem *sys);
+void StageEffect_DrawSystem(StageEffectSystem *sys);
 // Adds an effect with the particle resource of ARCID_MUSICAL's file fileId
-StaActEffect *StageEffect_AddEffect(StaActEffectSys *sys, u32 fileId);
-void StageEffect_DelEffect(StaActEffectSys *sys, StaActEffect *effect);
-void StageEffect_CreateEmitter(StaActEffect *effect, u16 emitterNumber, VecFx32 *pos);
-void StageEffect_DeleteEmitter(StaActEffect *effect, u16 emitterNumber);
-void StageEffect_SetPosition(StaActEffect *effect, u16 emitterNumber, VecFx32 *pos);
+StageEffect *StageEffect_AddEffect(StageEffectSystem *sys, u32 fileId);
+void StageEffect_DelEffect(StageEffectSystem *sys, StageEffect *effect);
+void StageEffect_CreateEmitter(StageEffect *effect, u16 emitterNumber, VecFx32 *pos);
+void StageEffect_DeleteEmitter(StageEffect *effect, u16 emitterNumber);
+void StageEffect_SetPosition(StageEffect *effect, u16 emitterNumber, VecFx32 *pos);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_EFFECT_H

@@ -7,7 +7,7 @@
 #include "system/game/game_event.h"
 
 // Partial layout for the healing machine's animation state.
-struct EventPokeCenHealData {
+struct EventPokemonCenterHealData {
     u16 heapId;
     u16 pad02;
     Field *field;
@@ -20,14 +20,14 @@ struct EventPokeCenHealData {
     FieldChunkPropHolder *centerProp;
 };
 
-GameEvent *EventPokemonCenHeal_Create(GameSystem *gsys, GameEvent *parent, u8 ballCount);
-GameEventReturnCode EventPokemonCenHeal_Callback(GameEvent *event, u32 *state, void *data);
-void EventPokemonCenHeal_Init(EventPokeCenHealData *work, GameSystem *gsys, u8 ballCount);
-void EventPokemonCenHeal_End(EventPokeCenHealData *work);
-void EventPokemonCenHeal_ChangeState(EventPokeCenHealData *work, u32 *state, u32 newState);
-void EventPokemonCenHeal_SpawnMonsBall(EventPokeCenHealData *work);
-void EventPokemonCenHeal_StartAnimations(EventPokeCenHealData *work);
-void EventPokemonCenHeal_PauseAnimation(EventPokeCenHealData *work);
-BOOL EventPokemonCenHeal_IsAnimationDone(EventPokeCenHealData *work);
+GameEvent *EventPokemonCenterHeal_Create(GameSystem *gsys, GameEvent *parent, u8 ballCount);
+GameEventReturnCode EventPokemonCenterHeal_Callback(GameEvent *event, u32 *state, void *data);
+void EventPokemonCenterHeal_Init(EventPokemonCenterHealData *work, GameSystem *gsys, u8 ballCount);
+void EventPokemonCenterHeal_End(EventPokemonCenterHealData *work);
+void EventPokemonCenterHeal_ChangeState(EventPokemonCenterHealData *work, u32 *state, u32 newState);
+void EventPokemonCenterHeal_SpawnMonsBall(EventPokemonCenterHealData *work);
+void EventPokemonCenterHeal_StartAnimations(EventPokemonCenterHealData *work);
+void EventPokemonCenterHeal_PauseAnimation(EventPokemonCenterHealData *work);
+BOOL EventPokemonCenterHeal_IsAnimationDone(EventPokemonCenterHealData *work);
 
 #endif // POKEBW2_FIELD_EVENT_EVENT_POKEMON_CENTER_H

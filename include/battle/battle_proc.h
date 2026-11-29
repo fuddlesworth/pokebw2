@@ -14,7 +14,7 @@
 #define OVERLAY_BATTLE_SELECT OVERLAY_ID(213)
 
 typedef struct {
-    PokeParty *party;
+    PokemonParty *party;
     PlayerInfo *info;
     u8 padding08;
     // BATTLE_RECORD_VERSION, which the other player's game must share to record the battle
@@ -37,7 +37,7 @@ typedef struct {
 // What overlay 10's battle proc runs: the party select, the battle and overlay 306's screen after it
 typedef struct {
     GameData *gameData;
-    BtlSetup *setup;
+    BattleSetup *setup;
     BattlePlayers *players;
     u32 rule;
     // The battle video's counter, passed to overlay 306's screen (BattleRecHeader.counter)

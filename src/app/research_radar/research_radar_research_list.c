@@ -177,7 +177,7 @@ struct ResearchList {
     ResearchListRecovery *recovery;
     HeapID heapId;
     Font *font;
-    MsgData *messageData[MESSAGE_DATA_COUNT];
+    MessageData *messageData[MESSAGE_DATA_COUNT];
     Queue *queue;
     u32 seq;
     u32 sequenceState;
@@ -207,13 +207,13 @@ struct ResearchList {
     TouchRect listRects[LIST_RECT_COUNT];
     TouchRect scrollRects[SCROLL_RECT_COUNT];
     PaletteFade *paletteFade;
-    PaletteAnime *animes[ANIM_COUNT];
+    PaletteAnim *animes[ANIM_COUNT];
     BGFont *itemFonts[SURVEY_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
     u32 objResource[OBJ_RESOURCE_COUNT];
     CellActorUnit *units[UNIT_COUNT];
     CellActor *actors[ACTOR_COUNT];
-    BmpOamSys *bmpOamSystem;
+    BmpOamSystem *bmpOamSystem;
     BmpOamActor *bmpOamActors[BMP_COUNT];
     GFLBitmap *bitmaps[BMP_COUNT];
     TCBManager *tcbManager;
@@ -2642,7 +2642,7 @@ static void ResearchList_DrawBitmaps(ResearchList *work) {
         if (entry->hasBase) {
             GFLBitmap *base = GFL_G2DIOLoadBitmap(entry->arcId, entry->fileId, FALSE, work->heapId);
             u16 color;
-            StrBuf *str;
+            StringBuf *str;
 
             GFL_BitmapCopyArea(base, work->bitmaps[i], 0, 0, 0, 0, entry->width * 8, entry->height * 8,
                                entry->backColor);
@@ -2666,7 +2666,7 @@ static void ResearchList_DrawYesButton(ResearchList *work) {
     int x, y;
     GFLBitmap *base;
     u16 color;
-    StrBuf *str;
+    StringBuf *str;
 
     base = GFL_G2DIOLoadBitmap(entry->arcId, entry->fileId, FALSE, work->heapId);
     for (y = 0; y < 3; y++) {
@@ -2693,7 +2693,7 @@ static void ResearchList_DrawNoButton(ResearchList *work) {
     int x, y;
     GFLBitmap *base;
     u16 color;
-    StrBuf *str;
+    StringBuf *str;
 
     base = GFL_G2DIOLoadBitmap(entry->arcId, entry->fileId, FALSE, work->heapId);
     for (y = 0; y < 3; y++) {

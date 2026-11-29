@@ -12,10 +12,10 @@
 // shot at it
 
 // ctvt_game.c starts and stops them through active, and runs them in its own tasks through tcb
-struct CtvtGameBalloon {
+struct XtransceiverCommGameBalloon {
     BOOL active;
     TCB *tcb;
-    CtvtGame *game;
+    XtransceiverCommGame *game;
     G3DManager *g3d;
     u16 netId;
     SRTMatrix srt;
@@ -41,11 +41,11 @@ struct CtvtGameBalloon {
     BOOL wobbling;
 };
 
-struct CtvtGameShot {
+struct XtransceiverCommGameShot {
     BOOL active;
     BOOL hit;
     TCB *tcb;
-    CtvtGame *game;
+    XtransceiverCommGame *game;
     G3DManager *g3d;
     u16 scene;
     SRTMatrix srt;
@@ -59,21 +59,22 @@ struct CtvtGameShot {
 };
 
 // The balloon of the member with the net ID, which is also its models' scene. pos places the balloons of the others
-CtvtGameBalloon *XtransceiverCommGameBalloon_Create(CtvtGame *game, u16 netId, u8 pos, BOOL active, HeapID heapId);
-void XtransceiverCommGameBalloon_Delete(CtvtGameBalloon *balloon);
-void XtransceiverCommGameBalloon_Update(CtvtGameBalloon *balloon);
-void XtransceiverCommGameBalloon_Draw(CtvtGameBalloon *balloon);
+XtransceiverCommGameBalloon *XtransceiverCommGameBalloon_Create(XtransceiverCommGame *game, u16 netId, u8 pos,
+                                                                BOOL active, HeapID heapId);
+void XtransceiverCommGameBalloon_Delete(XtransceiverCommGameBalloon *balloon);
+void XtransceiverCommGameBalloon_Update(XtransceiverCommGameBalloon *balloon);
+void XtransceiverCommGameBalloon_Draw(XtransceiverCommGameBalloon *balloon);
 // Pumps the balloon, and returns whether it popped
-BOOL XtransceiverCommGameBalloon_Pump(CtvtGameBalloon *balloon);
-BOOL XtransceiverCommGameBalloon_IsIdle(CtvtGameBalloon *balloon);
-void XtransceiverCommGameBalloon_Wobble(CtvtGameBalloon *balloon);
-BOOL XtransceiverCommGameBalloon_IsBusy(CtvtGameBalloon *balloon);
+BOOL XtransceiverCommGameBalloon_Pump(XtransceiverCommGameBalloon *balloon);
+BOOL XtransceiverCommGameBalloon_IsIdle(XtransceiverCommGameBalloon *balloon);
+void XtransceiverCommGameBalloon_Wobble(XtransceiverCommGameBalloon *balloon);
+BOOL XtransceiverCommGameBalloon_IsBusy(XtransceiverCommGameBalloon *balloon);
 
 // A puff of air from the column x that rises until topY. vanishOnHit drops it as soon as it gets there
-CtvtGameShot *XtransceiverCommGameShot_Create(CtvtGame *game, u16 scene, int x, u8 vanishOnHit, fx32 topY,
-                                              HeapID heapId);
-void XtransceiverCommGameShot_Delete(CtvtGameShot *shot);
-void XtransceiverCommGameShot_Update(CtvtGameShot *shot);
-void XtransceiverCommGameShot_Draw(CtvtGameShot *shot);
+XtransceiverCommGameShot *XtransceiverCommGameShot_Create(XtransceiverCommGame *game, u16 scene, int x, u8 vanishOnHit,
+                                                          fx32 topY, HeapID heapId);
+void XtransceiverCommGameShot_Delete(XtransceiverCommGameShot *shot);
+void XtransceiverCommGameShot_Update(XtransceiverCommGameShot *shot);
+void XtransceiverCommGameShot_Draw(XtransceiverCommGameShot *shot);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_GAME_BALLOON_H

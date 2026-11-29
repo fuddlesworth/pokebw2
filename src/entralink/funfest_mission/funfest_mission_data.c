@@ -61,11 +61,11 @@ FunfestMissionData *FestivalText_LoadAllMissions(FestivalText *text, HeapID heap
     return FunfestMissionData_LoadAll(text->archive, heapId);
 }
 
-void FunfestMission_Load(ArcTool *arc, u8 index, u32 level, FestMissionConfig *mission) {
+void FunfestMission_Load(ArcTool *arc, u8 index, u32 level, FunfestMissionConfig *mission) {
     FunfestMissionData data;
     FunfestMissionParams *params;
 
-    MI_CpuFill8(mission, 0, sizeof(FestMissionConfig));
+    MI_CpuFill8(mission, 0, sizeof(FunfestMissionConfig));
     FunfestMissionData_Load(arc, index, &data);
     params = &data.params;
     mission->info.index = index;
@@ -92,13 +92,14 @@ void FunfestMission_Load(ArcTool *arc, u8 index, u32 level, FestMissionConfig *m
     mission->header = data.header;
 }
 
-void FestivalText_LoadMission(FestivalText *text, u8 index, u32 level, FestMissionConfig *mission) {
+void FestivalText_LoadMission(FestivalText *text, u8 index, u32 level, FunfestMissionConfig *mission) {
     FunfestMission_Load(text->archive, index, level, mission);
 }
 
-void FunfestMission_GetMessage(FestivalText *text, StrBuf *dest, const FestMissionConfig *mission, HeapID heapId) {
+void FunfestMission_GetMessage(FestivalText *text, StringBuf *dest, const FunfestMissionConfig *mission,
+                               HeapID heapId) {
     WordSet *wordSet = GFL_WordSetSystemCreate(2, 0x49, HEAPID_TAIL(heapId));
-    StrBuf *message = GFL_StringBufCreate(0x25, HEAPID_TAIL(heapId));
+    StringBuf *message = GFL_StringBufCreate(0x25, HEAPID_TAIL(heapId));
 
     FunfestMission_SetTargetWord(wordSet, message, 0, gFunfestMissionTargetWordKinds[mission->header.kind],
                                  mission->info.target);
@@ -109,10 +110,10 @@ void FunfestMission_GetMessage(FestivalText *text, StrBuf *dest, const FestMissi
     GFL_WordSetSystemFree(wordSet);
 }
 
-void FunfestMission_GetResultMessage(FestivalText *text, StrBuf *dest, const FestMissionConfig *mission,
+void FunfestMission_GetResultMessage(FestivalText *text, StringBuf *dest, const FunfestMissionConfig *mission,
                                      HeapID heapId) {
     WordSet *wordSet = GFL_WordSetSystemCreate(2, 0x49, HEAPID_TAIL(heapId));
-    StrBuf *message = GFL_StringBufCreate(0xa1, HEAPID_TAIL(heapId));
+    StringBuf *message = GFL_StringBufCreate(0xa1, HEAPID_TAIL(heapId));
 
     FunfestMission_SetTargetWord(wordSet, message, 0, gFunfestMissionTargetWordKinds[mission->header.kind],
                                  mission->info.target);
@@ -123,7 +124,7 @@ void FunfestMission_GetResultMessage(FestivalText *text, StrBuf *dest, const Fes
     GFL_WordSetSystemFree(wordSet);
 }
 
-void FunfestMission_SetTargetWord(WordSet *wordSet, StrBuf *unused, u32 index, u32 kind, u32 target) {
+void FunfestMission_SetTargetWord(WordSet *wordSet, StringBuf *unused, u32 index, u32 kind, u32 target) {
     switch (kind) {
     case FUNFEST_TARGET_SPECIES:
         WordSet_LoadSpeciesName(wordSet, index, (u16)target);

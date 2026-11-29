@@ -20,6 +20,6 @@ BOOL IsSideEffectSet(u8 side, u32 effect);
 // Removes a side effect, and returns whether it was set
 BOOL ServerDisplay_RemoveSideEffect(u8 side, u32 effect);
 // Counts a turn of every timed side effect, and removes the ones that run out, calling the function with each
-void SideEffectsEndTurn(void (*callback)(u8 side, u32 effect, BtlServerFlow *flow), BtlServerFlow *flow);
+void SideEffectsEndTurn(void (*callback)(u8 side, u32 effect, BattleServerFlow *flow), BattleServerFlow *flow);
 
 #endif // POKEBW2_BATTLE_HANDLER_HANDLER_SIDE_HANDLERS_H

@@ -47,7 +47,7 @@ typedef struct {
 
 // One sentence, with an actor for each word that may be an icon
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     // Whether the text is still in the print queue
     u8 printing;
     CellActor *icons[EASY_CHAT_SENTENCE_WORD_MAX];
@@ -61,7 +61,7 @@ typedef struct {
     BOOL isIcon[EASY_CHAT_SENTENCE_WORD_MAX];
 } EasyChatDrawSlot;
 
-struct PMSDraw {
+struct EasyChatDraw {
     u16 heapId;
     Font *font;
     PrintQueue *queue;
@@ -74,7 +74,7 @@ struct PMSDraw {
     u8 backColor;
 };
 
-static void EasyChatDraw_GetIconPosition(BmpWin *window, u32 width, u32 lines, const EasyChatDrawPosition *offset,
+static void EasyChatDraw_GetIconPosition(BmpWindow *window, u32 width, u32 lines, const EasyChatDrawPosition *offset,
                                          EasyChatDrawPosition *pos);
 static u32 EasyChatDraw_GetIconCellFile(u32 vramType);
 static u32 EasyChatDraw_GetIconAnimFile(u32 vramType);
@@ -82,24 +82,24 @@ static u32 EasyChatDraw_GetIconCharFile(u32 vramType);
 static void EasyChatDrawResource_Load(EasyChatDrawResource *res, u8 palette, HeapID heapId);
 static void EasyChatDrawResource_Free(EasyChatDrawResource *res);
 static CellActor *EasyChatDrawResource_CreateIcon(EasyChatDrawResource *res, HeapID heapId);
-static void EasyChatDraw_SetIcon(CellActor *icon, BmpWin *window, u32 width, u32 lines, u32 word,
+static void EasyChatDraw_SetIcon(CellActor *icon, BmpWindow *window, u32 width, u32 lines, u32 word,
                                  const EasyChatDrawPosition *offset);
 static void EasyChatDrawSlot_Init(EasyChatDrawSlot *slot, EasyChatDrawResource *res, HeapID heapId);
 static void EasyChatDrawSlot_Delete(EasyChatDrawSlot *slot);
 static BOOL EasyChatDrawSlot_Main(EasyChatDrawSlot *slot, PrintQueue *queue, BOOL followScroll);
-static void EasyChatDrawSlot_Print(EasyChatDrawSlot *slot, PrintQueue *queue, Font *font, BmpWin *window,
-                                   const PMSData *sentence, const EasyChatDrawPosition *offset, u16 color, u8 backColor,
-                                   HeapID heapId);
+static void EasyChatDrawSlot_Print(EasyChatDrawSlot *slot, PrintQueue *queue, Font *font, BmpWindow *window,
+                                   const EasyChatData *sentence, const EasyChatDrawPosition *offset, u16 color,
+                                   u8 backColor, HeapID heapId);
 static void EasyChatDrawSlot_Clear(EasyChatDrawSlot *slot, BOOL clearScreen);
 static void EasyChatDrawSlot_SetVisible(EasyChatDrawSlot *slot, BOOL visible);
 static u32 EasyChatDraw_GetSurface(u32 bg);
 
-PMSDraw *EasyChatDraw_Create(CellActorUnit *unit, u32 vramType, PrintQueue *queue, Font *font, u8 palette, u8 count,
-                             HeapID heapId) {
+EasyChatDraw *EasyChatDraw_Create(CellActorUnit *unit, u32 vramType, PrintQueue *queue, Font *font, u8 palette,
+                                  u8 count, HeapID heapId) {
     int i;
-    PMSDraw *draw = GFL_HeapAllocate(heapId, sizeof(PMSDraw), TRUE, "pms_draw.c", 130);
+    EasyChatDraw *draw = GFL_HeapAllocate(heapId, sizeof(EasyChatDraw), TRUE, "pms_draw.c", 130);
 
-    MI_CpuFill8(draw, 0, sizeof(PMSDraw));
+    MI_CpuFill8(draw, 0, sizeof(EasyChatDraw));
     draw->heapId = heapId;
     draw->queue = queue;
     draw->font = font;
@@ -118,7 +118,7 @@ PMSDraw *EasyChatDraw_Create(CellActorUnit *unit, u32 vramType, PrintQueue *queu
     return draw;
 }
 
-void EasyChatDraw_Main(PMSDraw *draw) {
+void EasyChatDraw_Main(EasyChatDraw *draw) {
     int i;
 
     draw->printEnd = TRUE;
@@ -129,7 +129,7 @@ void EasyChatDraw_Main(PMSDraw *draw) {
     }
 }
 
-void EasyChatDraw_Delete(PMSDraw *draw) {
+void EasyChatDraw_Delete(EasyChatDraw *draw) {
     int i;
 
     for (i = 0; i < draw->count; i++) {
@@ -140,42 +140,42 @@ void EasyChatDraw_Delete(PMSDraw *draw) {
     GFL_HeapFree(draw);
 }
 
-void EasyChatDraw_Print(PMSDraw *draw, BmpWin *window, const PMSData *sentence, u8 slot) {
+void EasyChatDraw_Print(EasyChatDraw *draw, BmpWindow *window, const EasyChatData *sentence, u8 slot) {
     EasyChatDrawPosition offset = { 0, 0 };
 
     EasyChatDraw_PrintEx(draw, window, sentence, slot, &offset);
 }
 
-void EasyChatDraw_PrintEx(PMSDraw *draw, BmpWin *window, const PMSData *sentence, u8 slot,
+void EasyChatDraw_PrintEx(EasyChatDraw *draw, BmpWindow *window, const EasyChatData *sentence, u8 slot,
                           const EasyChatDrawPosition *pos) {
     EasyChatDrawSlot_Print(&draw->slots[slot], draw->queue, draw->font, window, sentence, pos, draw->color,
                            draw->backColor, draw->heapId);
     draw->printEnd = FALSE;
 }
 
-BOOL EasyChatDraw_IsPrintEnd(PMSDraw *draw) {
+BOOL EasyChatDraw_IsPrintEnd(EasyChatDraw *draw) {
     return draw->printEnd;
 }
 
-void EasyChatDraw_Clear(PMSDraw *draw, u8 slot, BOOL clearScreen) {
+void EasyChatDraw_Clear(EasyChatDraw *draw, u8 slot, BOOL clearScreen) {
     EasyChatDrawSlot_Clear(&draw->slots[slot], clearScreen);
 }
 
-void EasyChatDraw_SetVisible(PMSDraw *draw, u8 slot, BOOL visible) {
+void EasyChatDraw_SetVisible(EasyChatDraw *draw, u8 slot, BOOL visible) {
     EasyChatDrawSlot_SetVisible(&draw->slots[slot], visible);
 }
 
-BOOL EasyChatDraw_IsDrawn(PMSDraw *draw, u8 slot) {
+BOOL EasyChatDraw_IsDrawn(EasyChatDraw *draw, u8 slot) {
     return draw->slots[slot].drawn;
 }
 
-void EasyChatDraw_SetIconVisible(PMSDraw *draw, u8 slot, BOOL visible) {
+void EasyChatDraw_SetIconVisible(EasyChatDraw *draw, u8 slot, BOOL visible) {
     if (EasyChatDraw_IsDrawn(draw, slot)) {
         draw->slots[slot].showIcons = visible;
     }
 }
 
-void EasyChatDraw_SetObjMode(PMSDraw *draw, u8 slot, u32 mode) {
+void EasyChatDraw_SetObjMode(EasyChatDraw *draw, u8 slot, u32 mode) {
     int i;
 
     for (i = 0; i < EASY_CHAT_SENTENCE_WORD_MAX; i++) {
@@ -183,7 +183,7 @@ void EasyChatDraw_SetObjMode(PMSDraw *draw, u8 slot, u32 mode) {
     }
 }
 
-void EasyChatDraw_Copy(PMSDraw *draw, u8 src, u8 dest) {
+void EasyChatDraw_Copy(EasyChatDraw *draw, u8 src, u8 dest) {
     int i;
     CellActorPosition pos;
     EasyChatDrawSlot *srcSlot = &draw->slots[src];
@@ -211,20 +211,20 @@ void EasyChatDraw_Copy(PMSDraw *draw, u8 src, u8 dest) {
     }
 }
 
-void EasyChatDraw_SetBackColor(PMSDraw *draw, u8 color) {
+void EasyChatDraw_SetBackColor(EasyChatDraw *draw, u8 color) {
     draw->backColor = color;
 }
 
-void EasyChatDraw_SetColor(PMSDraw *draw, u16 color) {
+void EasyChatDraw_SetColor(EasyChatDraw *draw, u16 color) {
     draw->color = color;
 }
 
-void EasyChatDraw_SetFollowScroll(PMSDraw *draw, BOOL follow) {
+void EasyChatDraw_SetFollowScroll(EasyChatDraw *draw, BOOL follow) {
     draw->followScroll = follow;
 }
 
 // Where an icon goes on the screen: after width pixels of text on line lines of the sentence
-static void EasyChatDraw_GetIconPosition(BmpWin *window, u32 width, u32 lines, const EasyChatDrawPosition *offset,
+static void EasyChatDraw_GetIconPosition(BmpWindow *window, u32 width, u32 lines, const EasyChatDrawPosition *offset,
                                          EasyChatDrawPosition *pos) {
     pos->x = offset->x + (width + BmpWindow_GetPositionX(window) * 8);
     pos->y = offset->y + (lines * EASY_CHAT_DRAW_LINE_HEIGHT + BmpWindow_GetPositionY(window) * 8);
@@ -328,7 +328,7 @@ static CellActor *EasyChatDrawResource_CreateIcon(EasyChatDrawResource *res, Hea
     return icon;
 }
 
-static void EasyChatDraw_SetIcon(CellActor *icon, BmpWin *window, u32 width, u32 lines, u32 word,
+static void EasyChatDraw_SetIcon(CellActor *icon, BmpWindow *window, u32 width, u32 lines, u32 word,
                                  const EasyChatDrawPosition *offset) {
     EasyChatDrawPosition pos;
     CellActorPosition actorPosition;
@@ -407,15 +407,15 @@ static BOOL EasyChatDrawSlot_Main(EasyChatDrawSlot *slot, PrintQueue *queue, BOO
     return printing;
 }
 
-static void EasyChatDrawSlot_Print(EasyChatDrawSlot *slot, PrintQueue *queue, Font *font, BmpWin *window,
-                                   const PMSData *sentence, const EasyChatDrawPosition *offset, u16 color, u8 backColor,
-                                   HeapID heapId) {
+static void EasyChatDrawSlot_Print(EasyChatDrawSlot *slot, PrintQueue *queue, Font *font, BmpWindow *window,
+                                   const EasyChatData *sentence, const EasyChatDrawPosition *offset, u16 color,
+                                   u8 backColor, HeapID heapId) {
     int wordCount;
     int i;
-    StrBuf *format;
-    StrBuf *str;
+    StringBuf *format;
+    StringBuf *str;
     BOOL isEmpty[EASY_CHAT_SENTENCE_WORD_MAX] = { FALSE, FALSE };
-    PMSData data;
+    EasyChatData data;
 
     // Draws a valid copy of the sentence, leaving the caller's as it is
     EasyChatData_Copy(&data, sentence);

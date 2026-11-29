@@ -19,10 +19,10 @@ typedef struct {
 } BattlePartyListButtonRect;
 
 static void BattlePartyListAnim_CopyScrnRect(u16 *dst, const u16 *src, u8 x, u8 y, u8 width, u8 height);
-static u16 *BattlePartyListAnim_GetButtonScrn(BPlistWork *work, u8 button, u8 state, u8 mode);
-static void BattlePartyListAnim_MakeButtonScrn(BPlistWork *work, u16 *buf, u8 button, u8 state, u8 mode);
-static void BattlePartyListAnim_PutButton(BPlistWork *work, u8 button, u8 state, u8 mode);
-static u8 BattlePartyListAnim_CanSwitch(BPlistWork *work);
+static u16 *BattlePartyListAnim_GetButtonScrn(BattlePartyListWork *work, u8 button, u8 state, u8 mode);
+static void BattlePartyListAnim_MakeButtonScrn(BattlePartyListWork *work, u16 *buf, u8 button, u8 state, u8 mode);
+static void BattlePartyListAnim_PutButton(BattlePartyListWork *work, u8 button, u8 state, u8 mode);
+static u8 BattlePartyListAnim_CanSwitch(BattlePartyListWork *work);
 
 static const BattlePartyListButtonRect sBattlePartyListButtonRects[32] = {
     { 0x00, 0x00, 0x10, 0x06 }, { 0x10, 0x01, 0x10, 0x06 }, { 0x00, 0x06, 0x10, 0x06 }, { 0x10, 0x07, 0x10, 0x06 },
@@ -35,7 +35,7 @@ static const BattlePartyListButtonRect sBattlePartyListButtonRects[32] = {
     { 0x0b, 0x13, 0x05, 0x02 }, { 0x10, 0x13, 0x05, 0x02 }, { 0x0b, 0x15, 0x05, 0x02 }, { 0x10, 0x15, 0x05, 0x02 },
 };
 
-void BattlePartyListAnim_CutButtonScrn(BPlistWork *work, const void *scrn) {
+void BattlePartyListAnim_CutButtonScrn(BattlePartyListWork *work, const void *scrn) {
     BattlePartyListAnim_CopyScrnRect(
         work->plateScrn[BATTLE_PARTY_LIST_PLATE_IN_BATTLE][BATTLE_PARTY_LIST_BUTTON_NORMAL], scrn, 0, 0, 16, 6);
     BattlePartyListAnim_CopyScrnRect(
@@ -76,7 +76,7 @@ void BattlePartyListAnim_CutButtonScrn(BPlistWork *work, const void *scrn) {
     BattlePartyListAnim_CopyScrnRect(work->button28Scrn[BATTLE_PARTY_LIST_BUTTON_SELECTED], scrn, 10, 59, 5, 2);
 }
 
-void BattlePartyListAnim_CutPageScrn(BPlistWork *work, const void *scrn) {
+void BattlePartyListAnim_CutPageScrn(BattlePartyListWork *work, const void *scrn) {
     BattlePartyListAnim_CopyScrnRect(work->button7Scrn[BATTLE_PARTY_LIST_BUTTON_NORMAL], scrn, 0, 0, 30, 17);
     BattlePartyListAnim_CopyScrnRect(work->button7Scrn[BATTLE_PARTY_LIST_BUTTON_PRESSED], scrn, 0, 17, 30, 17);
     BattlePartyListAnim_CopyScrnRect(work->button7Scrn[BATTLE_PARTY_LIST_BUTTON_SELECTED], scrn, 0, 34, 30, 17);
@@ -97,7 +97,7 @@ static void BattlePartyListAnim_CopyScrnRect(u16 *dst, const u16 *src, u8 x, u8 
     }
 }
 
-static u16 *BattlePartyListAnim_GetButtonScrn(BPlistWork *work, u8 button, u8 state, u8 mode) {
+static u16 *BattlePartyListAnim_GetButtonScrn(BattlePartyListWork *work, u8 button, u8 state, u8 mode) {
     switch (button) {
     case BATTLE_PARTY_LIST_BUTTON_PARTY_0:
     case BATTLE_PARTY_LIST_BUTTON_PARTY_1:
@@ -147,7 +147,7 @@ static u16 *BattlePartyListAnim_GetButtonScrn(BPlistWork *work, u8 button, u8 st
     return NULL;
 }
 
-static void BattlePartyListAnim_MakeButtonScrn(BPlistWork *work, u16 *buf, u8 button, u8 state, u8 mode) {
+static void BattlePartyListAnim_MakeButtonScrn(BattlePartyListWork *work, u16 *buf, u8 button, u8 state, u8 mode) {
     u16 *src;
     u8 width;
     int size;
@@ -192,7 +192,7 @@ static void BattlePartyListAnim_MakeButtonScrn(BPlistWork *work, u16 *buf, u8 bu
     }
 }
 
-static void BattlePartyListAnim_PutButton(BPlistWork *work, u8 button, u8 state, u8 mode) {
+static void BattlePartyListAnim_PutButton(BattlePartyListWork *work, u8 button, u8 state, u8 mode) {
     u16 *buf =
         GFL_HeapAllocate(HEAPID_TAIL(work->param->heapId),
                          sBattlePartyListButtonRects[button].width * sBattlePartyListButtonRects[button].height * 2,
@@ -206,7 +206,7 @@ static void BattlePartyListAnim_PutButton(BPlistWork *work, u8 button, u8 state,
     GFL_HeapFree(buf);
 }
 
-void BattlePartyListAnim_StartButtonAnim(BPlistWork *work, u8 button) {
+void BattlePartyListAnim_StartButtonAnim(BattlePartyListWork *work, u8 button) {
     work->animMode = BATTLE_PARTY_LIST_PLATE_IN_BATTLE;
     if (button <= BATTLE_PARTY_LIST_BUTTON_PARTY_5 &&
         BattlePartyListMain_CheckPosition(work, button) == BATTLE_PARTY_LIST_POSITION_RESERVE) {
@@ -224,7 +224,7 @@ enum {
     STEP_BUTTON_END,
 };
 
-void BattlePartyListAnim_MainButtonAnim(BPlistWork *work) {
+void BattlePartyListAnim_MainButtonAnim(BattlePartyListWork *work) {
     if (!work->animActive) {
         return;
     }
@@ -255,7 +255,7 @@ void BattlePartyListAnim_MainButtonAnim(BPlistWork *work) {
     }
 }
 
-void BattlePartyListAnim_PutPageButtons(BPlistWork *work, u8 page) {
+void BattlePartyListAnim_PutPageButtons(BattlePartyListWork *work, u8 page) {
     u16 i;
     int state;
 
@@ -409,13 +409,13 @@ void BattlePartyListAnim_PutPageButtons(BPlistWork *work, u8 page) {
 }
 
 // The caller passes the page, which this does not use
-void BattlePartyListAnim_RestorePalette(BPlistWork *work, u8 page) {
+void BattlePartyListAnim_RestorePalette(BattlePartyListWork *work, u8 page) {
     PaletteFade_LoadData(work->paletteFade, work->savedPalette, PALFADE_BUFFER_SUB_BG, 0xc0,
                          sizeof(work->savedPalette));
 }
 
 // Whether at least two of the party can fight
-static u8 BattlePartyListAnim_CanSwitch(BPlistWork *work) {
+static u8 BattlePartyListAnim_CanSwitch(BattlePartyListWork *work) {
     u16 i;
     u16 count = 0;
 
@@ -427,7 +427,7 @@ static u8 BattlePartyListAnim_CanSwitch(BPlistWork *work) {
     return count >= 2;
 }
 
-void BattlePartyListAnim_PutReturnButton(BPlistWork *work) {
+void BattlePartyListAnim_PutReturnButton(BattlePartyListWork *work) {
     u8 position1, pos2;
 
     if (BattlePartyListMain_PopSwap(work, &position1, &pos2, FALSE) == TRUE) {

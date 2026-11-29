@@ -17,16 +17,16 @@
 // How many words a search lists
 #define EASY_CHAT_INPUT_SEARCH_RESULT_MAX 264
 
-struct PMSISearch {
-    const PMSInputWork *mwk;
-    const PMSInputData *dwk;
+struct EasyChatInputSearch {
+    const EasyChatInputWork *mwk;
+    const EasyChatInputData *dwk;
     u16 heapId;
     // The names of the words of each initial
-    MsgData *messageData[EASY_CHAT_INPUT_INITIAL_COUNT];
+    MessageData *messageData[EASY_CHAT_INPUT_INITIAL_COUNT];
     MessageSearch *search;
     MessageSearchResult results[EASY_CHAT_INPUT_SEARCH_RESULT_MAX];
     u16 words[EASY_CHAT_INPUT_SEARCH_RESULT_MAX + 2];
-    StrBuf *inputString;
+    StringBuf *inputString;
     u16 input[EASY_CHAT_INPUT_SEARCH_INPUT_MAX + 1];
     u8 inputLen;
     u8 resultCount;
@@ -42,11 +42,12 @@ static const u16 sEasyChatInputSearchInitialMessageFiles[EASY_CHAT_INPUT_INITIAL
     127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139,
 };
 
-PMSISearch *EasyChatInputSearch_Create(const PMSInputWork *mwk, const PMSInputData *dwk, HeapID heapId) {
+EasyChatInputSearch *EasyChatInputSearch_Create(const EasyChatInputWork *mwk, const EasyChatInputData *dwk,
+                                                HeapID heapId) {
     int i;
-    PMSISearch *ss;
+    EasyChatInputSearch *ss;
 
-    ss = GFL_HeapAllocate(heapId, sizeof(PMSISearch), TRUE, "pmsi_search.c", 137);
+    ss = GFL_HeapAllocate(heapId, sizeof(EasyChatInputSearch), TRUE, "pmsi_search.c", 137);
     ss->mwk = mwk;
     ss->dwk = dwk;
     ss->heapId = heapId;
@@ -60,7 +61,7 @@ PMSISearch *EasyChatInputSearch_Create(const PMSInputWork *mwk, const PMSInputDa
     return ss;
 }
 
-void EasyChatInputSearch_Delete(PMSISearch *ss) {
+void EasyChatInputSearch_Delete(EasyChatInputSearch *ss) {
     int i;
 
     GFL_StringBufFree(ss->inputString);
@@ -71,7 +72,7 @@ void EasyChatInputSearch_Delete(PMSISearch *ss) {
     GFL_HeapFree(ss);
 }
 
-void EasyChatInputSearch_AddChar(PMSISearch *ss, u16 initial) {
+void EasyChatInputSearch_AddChar(EasyChatInputSearch *ss, u16 initial) {
     int len;
 
     ss->input[ss->inputLen] = initial;
@@ -80,7 +81,7 @@ void EasyChatInputSearch_AddChar(PMSISearch *ss, u16 initial) {
         len > EASY_CHAT_INPUT_SEARCH_INPUT_MAX - 1 ? EASY_CHAT_INPUT_SEARCH_INPUT_MAX - 1 : (len < 0 ? 0 : len);
 }
 
-BOOL EasyChatInputSearch_DelChar(PMSISearch *ss) {
+BOOL EasyChatInputSearch_DelChar(EasyChatInputSearch *ss) {
     if (ss->inputLen == 0) {
         return FALSE;
     }
@@ -91,11 +92,11 @@ BOOL EasyChatInputSearch_DelChar(PMSISearch *ss) {
     return TRUE;
 }
 
-u8 EasyChatInputSearch_GetInputLen(PMSISearch *ss) {
+u8 EasyChatInputSearch_GetInputLen(EasyChatInputSearch *ss) {
     return ss->inputLen;
 }
 
-void EasyChatInputSearch_Reset(PMSISearch *ss) {
+void EasyChatInputSearch_Reset(EasyChatInputSearch *ss) {
     int i;
 
     for (i = 0; i < EASY_CHAT_INPUT_SEARCH_INPUT_MAX; i++) {
@@ -105,7 +106,7 @@ void EasyChatInputSearch_Reset(PMSISearch *ss) {
     ss->resultCount = 0;
 }
 
-void EasyChatInputSearch_GetInputString(PMSISearch *ss, StrBuf *buf) {
+void EasyChatInputSearch_GetInputString(EasyChatInputSearch *ss, StringBuf *buf) {
     u16 str[EASY_CHAT_INPUT_SEARCH_INPUT_MAX + 1];
     int i;
 
@@ -120,7 +121,7 @@ void EasyChatInputSearch_GetInputString(PMSISearch *ss, StrBuf *buf) {
     GFL_StringBufLoadString(buf, str);
 }
 
-BOOL EasyChatInputSearch_Search(PMSISearch *ss) {
+BOOL EasyChatInputSearch_Search(EasyChatInputSearch *ss) {
     u32 count;
     u32 initial;
     u32 i;
@@ -178,14 +179,14 @@ BOOL EasyChatInputSearch_Search(PMSISearch *ss) {
     }
 }
 
-u8 EasyChatInputSearch_GetResultCount(PMSISearch *ss) {
+u8 EasyChatInputSearch_GetResultCount(EasyChatInputSearch *ss) {
     return ss->resultCount;
 }
 
-void EasyChatInputSearch_GetResultString(PMSISearch *ss, u8 index, StrBuf *buf) {
+void EasyChatInputSearch_GetResultString(EasyChatInputSearch *ss, u8 index, StringBuf *buf) {
     EasyChatInputData_GetWordString(ss->dwk, ss->words[index], buf);
 }
 
-u16 EasyChatInputSearch_GetResultWord(PMSISearch *ss, u32 index) {
+u16 EasyChatInputSearch_GetResultWord(EasyChatInputSearch *ss, u32 index) {
     return ss->words[index];
 }

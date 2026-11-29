@@ -124,9 +124,9 @@ const WorldTournamentTournamentInfo *GetPWTTournamentInfo(s32 tournament) {
     return &PWT_TOURNAMENT_INFO[tournament - 1];
 }
 
-void LoadPWTTournamentTypeText(HeapID heapId, u32 tournament, StrBuf *stringBuffer) {
+void LoadPWTTournamentTypeText(HeapID heapId, u32 tournament, StringBuf *stringBuffer) {
     u16 name = GetPWTTournamentInfo(tournament)->name;
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
 
     if (messageData != NULL) {
@@ -135,13 +135,13 @@ void LoadPWTTournamentTypeText(HeapID heapId, u32 tournament, StrBuf *stringBuff
     }
 }
 
-u8 GetPWTSeason(const WbtSystem *worldTournament) {
+u8 GetPWTSeason(const WorldTournamentSystem *worldTournament) {
     return worldTournament->season;
 }
 
 BOOL ScriptCommand_Leaves_PokemonDexCheckHabitatList(VM *vm, FieldScriptEnv *env) {
     HeapID heapId;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     GameSystem *gsys;
     u16 time;
     s32 i;
@@ -173,7 +173,7 @@ BOOL ScriptCommand_Leaves_PokemonDexCheckHabitatList(VM *vm, FieldScriptEnv *env
     return FALSE;
 }
 
-BOOL CheckHabitatList(const HabitatList *list, PokeDexSave *pokedex, u8 time, u32 caught) {
+BOOL CheckHabitatList(const HabitatList *list, PokemonDexSave *pokedex, u8 time, u32 caught) {
     s32 i;
     u8 j;
     BOOL registered;
@@ -209,7 +209,7 @@ BOOL ScriptCommand_Leaves_KeyInfoGetMyCityProgress(VM *vm, FieldScriptEnv *env) 
 }
 
 BOOL ScriptCommand_Leaves_WorldTournamentIsTrainerBeaten(VM *vm, FieldScriptEnv *env) {
-    WbtSave *block = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
+    WorldTournamentSave *block = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
     u16 index = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
 
@@ -392,7 +392,7 @@ void DiscoverInitialMedals(MedalBox *box, HeapID heapId) {
 
 void CheckResetKeldeoOrdinaryForme(GameSystem *gsys) {
     GameData *gameData;
-    PokeParty *party;
+    PokemonParty *party;
     PartyPkm *pkm;
     s32 count;
     s32 index;

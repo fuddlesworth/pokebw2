@@ -17,24 +17,24 @@ typedef struct ConditionCureMessage {
     s16 messageAlt;
 } ConditionCureMessage;
 
-static void ConditionEndTurnActive(BtlServerFlow *flow, BattleMon *mon, u8 monId, s32 condition);
-static void ConditionEndTurnPerishSong(BtlServerFlow *flow, BattleMon *mon, u8 monId);
-static void ConditionEndTurnLeechSeed(BtlServerFlow *flow, BattleMon *mon, u8 monId);
-static void ConditionEndTurnIngrain(BtlServerFlow *flow, BattleMon *mon, u8 monId);
-static void ConditionEndTurnBind(BtlServerFlow *flow, BattleMon *mon, u8 monId);
-static void ConditionEndTurnAquaRing(BtlServerFlow *flow, BattleMon *mon, u8 monId);
-static void ConditionEndTurnEncore(BtlServerFlow *flow, BattleMon *mon, u8 monId);
-static void ConditionCured(BtlServerFlow *flow, BattleMon *mon, u8 monId, u32 condition, BattleCondition cont);
-static void ConditionCuredYawn(BtlServerFlow *flow, BattleMon *mon);
-static void ConditionCuredPerishSong(BtlServerFlow *flow, BattleMon *mon);
-static void PerishSongMessage(BtlServerFlow *flow, BattleMon *mon, u8 turns);
-static void ConditionCuredEmbargo(BtlServerFlow *flow, BattleMon *mon);
-static void ConditionCuredHealBlock(BtlServerFlow *flow, BattleMon *mon);
+static void ConditionEndTurnActive(BattleServerFlow *flow, BattleMon *mon, u8 monId, s32 condition);
+static void ConditionEndTurnPerishSong(BattleServerFlow *flow, BattleMon *mon, u8 monId);
+static void ConditionEndTurnLeechSeed(BattleServerFlow *flow, BattleMon *mon, u8 monId);
+static void ConditionEndTurnIngrain(BattleServerFlow *flow, BattleMon *mon, u8 monId);
+static void ConditionEndTurnBind(BattleServerFlow *flow, BattleMon *mon, u8 monId);
+static void ConditionEndTurnAquaRing(BattleServerFlow *flow, BattleMon *mon, u8 monId);
+static void ConditionEndTurnEncore(BattleServerFlow *flow, BattleMon *mon, u8 monId);
+static void ConditionCured(BattleServerFlow *flow, BattleMon *mon, u8 monId, u32 condition, BattleCondition cont);
+static void ConditionCuredYawn(BattleServerFlow *flow, BattleMon *mon);
+static void ConditionCuredPerishSong(BattleServerFlow *flow, BattleMon *mon);
+static void PerishSongMessage(BattleServerFlow *flow, BattleMon *mon, u8 turns);
+static void ConditionCuredEmbargo(BattleServerFlow *flow, BattleMon *mon);
+static void ConditionCuredHealBlock(BattleServerFlow *flow, BattleMon *mon);
 static s32 GetConditionAddMessage(s32 condition, BattleCondition value);
 static s32 GetConditionCureMessage(u32 condition, BOOL alt);
 static s32 GetConditionDamageMessage(u32 condition);
 
-void Condition_EndTurnEffect(BattleMon *mon, u32 condition, BattleCondition prev, BOOL cured, BtlServerFlow *flow) {
+void Condition_EndTurnEffect(BattleMon *mon, u32 condition, BattleCondition prev, BOOL cured, BattleServerFlow *flow) {
     u8 monId = GetMonID(mon);
 
     if (cured) {
@@ -44,7 +44,7 @@ void Condition_EndTurnEffect(BattleMon *mon, u32 condition, BattleCondition prev
     }
 }
 
-static void ConditionEndTurnActive(BtlServerFlow *flow, BattleMon *mon, u8 monId, s32 condition) {
+static void ConditionEndTurnActive(BattleServerFlow *flow, BattleMon *mon, u8 monId, s32 condition) {
     u32 damage;
 
     if (IsFainted(mon)) {
@@ -101,7 +101,7 @@ static s32 GetConditionDamageMessage(u32 condition) {
 }
 
 // Counts down the turns of Perish Song
-static void ConditionEndTurnPerishSong(BtlServerFlow *flow, BattleMon *mon, u8 monId) {
+static void ConditionEndTurnPerishSong(BattleServerFlow *flow, BattleMon *mon, u8 monId) {
     BattleCondition cont;
     s32 turns;
 
@@ -114,7 +114,7 @@ static void ConditionEndTurnPerishSong(BtlServerFlow *flow, BattleMon *mon, u8 m
     }
 }
 
-static void ConditionEndTurnLeechSeed(BtlServerFlow *flow, BattleMon *mon, u8 monId) {
+static void ConditionEndTurnLeechSeed(BattleServerFlow *flow, BattleMon *mon, u8 monId) {
     BattleHandlerDamageParam *damage;
     BattleHandlerDrainParam *drain;
     BattleCondition cont;
@@ -157,7 +157,7 @@ static void ConditionEndTurnLeechSeed(BtlServerFlow *flow, BattleMon *mon, u8 mo
 }
 
 // Recovers a sixteenth of the HP of a Pokemon with Ingrain
-static void ConditionEndTurnIngrain(BtlServerFlow *flow, BattleMon *mon, u8 monId) {
+static void ConditionEndTurnIngrain(BattleServerFlow *flow, BattleMon *mon, u8 monId) {
     BattleHandlerDrainParam *drain;
 
     if (!IsMonFullHP(mon)) {
@@ -172,7 +172,7 @@ static void ConditionEndTurnIngrain(BtlServerFlow *flow, BattleMon *mon, u8 monI
 }
 
 // Damages a Pokemon that a move like Bind holds
-static void ConditionEndTurnBind(BtlServerFlow *flow, BattleMon *mon, u8 monId) {
+static void ConditionEndTurnBind(BattleServerFlow *flow, BattleMon *mon, u8 monId) {
     BattleHandlerDamageParam *damage;
     BattleCondition cont;
     s32 move;
@@ -226,7 +226,7 @@ static void ConditionEndTurnBind(BtlServerFlow *flow, BattleMon *mon, u8 monId) 
 }
 
 // Recovers a sixteenth of the HP of a Pokemon with Aqua Ring
-static void ConditionEndTurnAquaRing(BtlServerFlow *flow, BattleMon *mon, u8 monId) {
+static void ConditionEndTurnAquaRing(BattleServerFlow *flow, BattleMon *mon, u8 monId) {
     BattleHandlerDrainParam *drain;
 
     if (!IsMonFullHP(mon) && !IsFainted(mon)) {
@@ -241,7 +241,7 @@ static void ConditionEndTurnAquaRing(BtlServerFlow *flow, BattleMon *mon, u8 mon
 }
 
 // Cures the condition of a Pokemon whose move is gone
-static void ConditionEndTurnEncore(BtlServerFlow *flow, BattleMon *mon, u8 monId) {
+static void ConditionEndTurnEncore(BattleServerFlow *flow, BattleMon *mon, u8 monId) {
     BattleHandlerCureConditionParam *cure;
     u32 condition = CONDITION_ENCORE;
 
@@ -254,7 +254,7 @@ static void ConditionEndTurnEncore(BtlServerFlow *flow, BattleMon *mon, u8 monId
     }
 }
 
-static void ConditionCured(BtlServerFlow *flow, BattleMon *mon, u8 monId, u32 condition, BattleCondition cont) {
+static void ConditionCured(BattleServerFlow *flow, BattleMon *mon, u8 monId, u32 condition, BattleCondition cont) {
     BattleHandlerMessageParam *message;
     BattleHandlerString string;
 
@@ -280,7 +280,7 @@ static void ConditionCured(BtlServerFlow *flow, BattleMon *mon, u8 monId, u32 co
 }
 
 // Yawn puts the Pokemon to sleep for a few turns if it has no status condition
-static void ConditionCuredYawn(BtlServerFlow *flow, BattleMon *mon) {
+static void ConditionCuredYawn(BattleServerFlow *flow, BattleMon *mon) {
     BattleHandlerAddConditionParam *add;
     u8 monId;
     s32 turns;
@@ -300,7 +300,7 @@ static void ConditionCuredYawn(BtlServerFlow *flow, BattleMon *mon) {
 }
 
 // Faints the Pokemon when the Perish Song count reaches 0
-static void ConditionCuredPerishSong(BtlServerFlow *flow, BattleMon *mon) {
+static void ConditionCuredPerishSong(BattleServerFlow *flow, BattleMon *mon) {
     BattleHandlerFaintParam *faint;
     u8 monId;
 
@@ -311,7 +311,7 @@ static void ConditionCuredPerishSong(BtlServerFlow *flow, BattleMon *mon) {
     BattleHandler_PopWork(flow, faint);
 }
 
-static void PerishSongMessage(BtlServerFlow *flow, BattleMon *mon, u8 turns) {
+static void PerishSongMessage(BattleServerFlow *flow, BattleMon *mon, u8 turns) {
     BattleHandlerMessageParam *message;
     u8 monId;
 
@@ -324,7 +324,7 @@ static void PerishSongMessage(BtlServerFlow *flow, BattleMon *mon, u8 turns) {
 }
 
 // Checks the held item again when Embargo ends
-static void ConditionCuredEmbargo(BtlServerFlow *flow, BattleMon *mon) {
+static void ConditionCuredEmbargo(BattleServerFlow *flow, BattleMon *mon) {
     BattleHandlerCheckHeldItemParam *check;
 
     check = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHECK_HELD_ITEM, GetMonID(mon));
@@ -334,7 +334,7 @@ static void ConditionCuredEmbargo(BtlServerFlow *flow, BattleMon *mon) {
 }
 
 // Checks the held item again when Heal Block ends
-static void ConditionCuredHealBlock(BtlServerFlow *flow, BattleMon *mon) {
+static void ConditionCuredHealBlock(BattleServerFlow *flow, BattleMon *mon) {
     BattleHandlerCheckHeldItemParam *check;
 
     check = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHECK_HELD_ITEM, GetMonID(mon));
@@ -475,7 +475,7 @@ BOOL Condition_SetCureMessage(u32 condition, BattleCondition cont, BattleMon *mo
     return FALSE;
 }
 
-void Condition_CheckTypeImmunity(BtlServerFlow *flow, BattleMon *target) {
+void Condition_CheckTypeImmunity(BattleServerFlow *flow, BattleMon *target) {
     BattleCondition cont;
     u8 pos;
 
@@ -498,13 +498,13 @@ void Condition_CheckTypeImmunity(BtlServerFlow *flow, BattleMon *target) {
     }
 }
 
-void Condition_CheckTrapped(BtlServerFlow *flow, BattleMon *mon) {
+void Condition_CheckTrapped(BattleServerFlow *flow, BattleMon *mon) {
     if (CheckCondition(mon, CONDITION_MEAN_LOOK) || CheckCondition(mon, CONDITION_BIND)) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, TRUE);
     }
 }
 
-void Condition_CheckFloating(BtlServerFlow *flow, BattleMon *mon) {
+void Condition_CheckFloating(BattleServerFlow *flow, BattleMon *mon) {
     if (CheckCondition(mon, CONDITION_INGRAIN)) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, TRUE);
     }
@@ -516,7 +516,7 @@ void Condition_CheckFloating(BtlServerFlow *flow, BattleMon *mon) {
     }
 }
 
-void Condition_CheckIngrainForceSwitch(BtlServerFlow *flow, BattleMon *mon) {
+void Condition_CheckIngrainForceSwitch(BattleServerFlow *flow, BattleMon *mon) {
     BattleHandlerMessageParam *message;
     u8 monId;
 

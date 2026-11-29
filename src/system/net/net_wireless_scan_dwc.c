@@ -53,7 +53,7 @@ typedef struct {
     u8 padding900[0x100];
 } WifiConfig;
 
-struct WihDwcWork {
+struct WirelessScanDwcWork {
     WMBssDesc bss[_ALLBEACON_MAX];
     void *parseWork;
     WifiConfig *config;
@@ -74,16 +74,16 @@ static BOOL isFreeSpot(WMBssDesc *bss);
 static BOOL isLocked(WMBssDesc *bss);
 
 static WifiConfig *_localcfg;
-static WihDwcWork *_localWork;
+static WirelessScanDwcWork *_localWork;
 
-WihDwcWork *WirelessScanDwc_Create(int num, HeapID heapId) {
-    WihDwcWork *data;
+WirelessScanDwcWork *WirelessScanDwc_Create(int num, HeapID heapId) {
+    WirelessScanDwcWork *data;
 
     GFL_ASSERT(num <= _ALLBEACON_MAX);
     // clang-format off
     GFL_ASSERT(_localWork==NULL);
     // clang-format on
-    data = allocConfigDSSoftwareFeature(heapId, sizeof(WihDwcWork), "wih_dwc.c", 73);
+    data = allocConfigDSSoftwareFeature(heapId, sizeof(WirelessScanDwcWork), "wih_dwc.c", 73);
     data->num = num;
     data->parseWork = allocConfigDSSoftwareFeature(heapId, DWCi_GetBssDescParseWorkSize(), "wih_dwc.c", 76);
     WH_SetScanInfoCallback(scanInfoCallback);
@@ -93,7 +93,7 @@ WihDwcWork *WirelessScanDwc_Create(int num, HeapID heapId) {
     return data;
 }
 
-void WirelessScanDwc_Destroy(WihDwcWork *work) {
+void WirelessScanDwc_Destroy(WirelessScanDwcWork *work) {
     GFL_ASSERT(_localWork);
     WH_SetScanInfoCallback(NULL);
     GFL_NetFreeAligned32(work->parseWork);

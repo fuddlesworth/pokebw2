@@ -146,7 +146,7 @@ typedef struct {
     u8 equips[2];
     u32 value;
     // The Pokémon and the data it comes with, which is the id of the musical, the trainer data and the Pokémon
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
     u16 *musicalId;
     PlayerInfo *info;
     BoxPkm *pkm;
@@ -169,13 +169,13 @@ struct MusCommWork {
     // MUS_COMM_ROLE_*
     s32 role;
     s32 state;
-    GameCommSys *comm;
+    GameCommSystem *comm;
     GameSystem *gsys;
     GameData *gameData;
     PlayerInfo *playerInfo;
     MusicalCommPlayer players[MUSICAL_COMM_PLAYER_MAX];
     // The Pokémon this machine sends, and a buffer holding it for sending
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
     u8 *pokemonData;
     // The Pokémon of every player, as the parent sends them
     u8 *allPokemonData;
@@ -227,7 +227,7 @@ static void *MusicalComm_GetPlayerDataBuffer(int netId, void *work, int size);
 static BOOL MusicalComm_SendAllPlayerData(MusCommWork *work);
 static void MusicalComm_RecvAllPlayerData(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void *MusicalComm_GetAllPlayerDataBuffer(int netId, void *work, int size);
-static BOOL MusicalComm_SendPokemon(MusCommWork *work, MusicalPoke *pokemon);
+static BOOL MusicalComm_SendPokemon(MusCommWork *work, MusicalPokemon *pokemon);
 static void MusicalComm_RecvPokemon(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void *MusicalComm_GetPokemonBuffer(int netId, void *work, int size);
 static BOOL MusicalComm_SendAllPokes(MusCommWork *work);
@@ -308,7 +308,7 @@ static GFLNetInitData sMusicalCommInitData = {
 
 // clang-format on
 
-void MusicalComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSys *comm, u16 value) {
+void MusicalComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSystem *comm, u16 value) {
     MusCommWork *work = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusCommWork), TRUE, "mus_comm_func.c", 332);
 
     work->netMode = value;
@@ -433,7 +433,7 @@ void MusicalComm_RegisterCommands(MusCommWork *comm) {
     }
 }
 
-void MusicalComm_SetUp(MusCommWork *comm, PlayerInfo *info, BoxPkm *pkm, GameCommSys *gameComm, Ov210Work *ov210,
+void MusicalComm_SetUp(MusCommWork *comm, PlayerInfo *info, BoxPkm *pkm, GameCommSystem *gameComm, Ov210Work *ov210,
                        HeapID heapId) {
     MusicalSave *musical = getMusicalInfoBlkAddress(comm->gameData);
     u8 i;
@@ -451,11 +451,11 @@ void MusicalComm_SetUp(MusCommWork *comm, PlayerInfo *info, BoxPkm *pkm, GameCom
         comm->players[i].equipRequested = FALSE;
         comm->players[i].equipRequest = MUSICAL_COMM_EQUIP_NONE;
         comm->players[i].equipUsed = MUSICAL_COMM_EQUIP_NONE;
-        comm->players[i].pokemon = GFL_HeapAllocate(comm->heapId, PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke),
+        comm->players[i].pokemon = GFL_HeapAllocate(comm->heapId, PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon),
                                                     FALSE, "mus_comm_func.c", 526);
         comm->players[i].data = GFL_HeapAllocate(comm->heapId, PlayerInfo_GetSize() + 4 + PML_GetPkmRawSize(), FALSE,
                                                  "mus_comm_func.c", 527);
-        pokemonSize = PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke);
+        pokemonSize = PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon);
         MI_CpuFill8(comm->players[i].pokemon, 0, pokemonSize);
         dataSize = PlayerInfo_GetSize() + 4 + PML_GetPkmRawSize();
         MI_CpuFill8(comm->players[i].data, 0, dataSize);
@@ -471,7 +471,7 @@ void MusicalComm_SetUp(MusCommWork *comm, PlayerInfo *info, BoxPkm *pkm, GameCom
     comm->pkm = pkm;
     comm->playerData = NULL;
     comm->pokemonData = NULL;
-    comm->allPokemonData = GFL_HeapAllocate(comm->heapId, (PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke)) * 4,
+    comm->allPokemonData = GFL_HeapAllocate(comm->heapId, (PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon)) * 4,
                                             FALSE, "mus_comm_func.c", 545);
     comm->allPlayerData = GFL_HeapAllocate(comm->heapId, (PlayerInfo_GetSize() + 4 + PML_GetPkmRawSize()) * 4, FALSE,
                                            "mus_comm_func.c", 546);
@@ -984,20 +984,20 @@ static void *MusicalComm_GetAllPlayerDataBuffer(int netId, void *work, int size)
     return comm->allPlayerData;
 }
 
-static BOOL MusicalComm_SendPokemon(MusCommWork *work, MusicalPoke *pokemon) {
+static BOOL MusicalComm_SendPokemon(MusCommWork *work, MusicalPokemon *pokemon) {
     u8 *data;
 
     if (work->pokemonData != NULL) {
         GFL_HeapFree(work->pokemonData);
     }
-    data = GFL_HeapAllocate(work->heapId, PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke), FALSE, "mus_comm_func.c",
-                            1470);
+    data = GFL_HeapAllocate(work->heapId, PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon), FALSE,
+                            "mus_comm_func.c", 1470);
     work->pokemonData = data;
-    MI_CpuCopy8(pokemon, data, sizeof(MusicalPoke));
-    MI_CpuCopy8(pokemon->pkm, data + sizeof(MusicalPoke), PokemonParty_GetPkmRawSize());
+    MI_CpuCopy8(pokemon, data, sizeof(MusicalPokemon));
+    MI_CpuCopy8(pokemon->pkm, data + sizeof(MusicalPokemon), PokemonParty_GetPkmRawSize());
     return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, MUSICAL_COMM_COMMAND_POKEMON,
-                                       PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke), work->pokemonData, 1, FALSE,
-                                       TRUE);
+                                       PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon), work->pokemonData, 1,
+                                       FALSE, TRUE);
 }
 
 static void MusicalComm_RecvPokemon(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -1018,14 +1018,14 @@ static BOOL MusicalComm_SendAllPokes(MusCommWork *work) {
     u8 i;
 
     for (i = 0; i < MUSICAL_COMM_PLAYER_MAX; i++) {
-        u8 *dest = work->allPokemonData + i * (PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke));
-        u32 size = PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke);
+        u8 *dest = work->allPokemonData + i * (PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon));
+        u32 size = PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon);
 
         MI_CpuCopy8(work->players[i].pokemon, dest, size);
     }
     return GFL_NetSendCommandToMachine(NetHandle_Get(0xff), 0xff, MUSICAL_COMM_COMMAND_ALL_POKES,
-                                       (PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke)) * 4, work->allPokemonData,
-                                       1, FALSE, TRUE);
+                                       (PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon)) * 4,
+                                       work->allPokemonData, 1, FALSE, TRUE);
 }
 
 static void MusicalComm_RecvAllPokes(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -1035,8 +1035,8 @@ static void MusicalComm_RecvAllPokes(int netId, int size, const void *data, void
     for (i = 0; i < MUSICAL_COMM_PLAYER_MAX; i++) {
 
         if (PlayerInfo_IsNameEmpty(comm->players[i].info) == 0) {
-            u8 *src = comm->allPokemonData + i * (PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke));
-            u32 pokemonSize = PokemonParty_GetPkmRawSize() + sizeof(MusicalPoke);
+            u8 *src = comm->allPokemonData + i * (PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon));
+            u32 pokemonSize = PokemonParty_GetPkmRawSize() + sizeof(MusicalPokemon);
 
             MI_CpuCopy8(src, comm->players[i].pokemon, pokemonSize);
             comm->players[i].pokemon->pkm = (PartyPkm *)(comm->players[i].pokemon + 1);
@@ -1059,7 +1059,7 @@ static void *MusicalComm_GetAllPokesBuffer(int netId, void *work, int size) {
     return comm->allPokemonData;
 }
 
-MusicalPoke *MusicalComm_GetPokemonByPosition(MusCommWork *comm, u8 index) {
+MusicalPokemon *MusicalComm_GetPokemonByPosition(MusCommWork *comm, u8 index) {
     u8 i;
 
     for (i = 0; i < MUSICAL_COMM_PLAYER_MAX; i++) {
@@ -1300,7 +1300,7 @@ void MusicalComm_BeginProgramTiming(MusCommWork *comm) {
     comm->state = MUSICAL_COMM_STATE_PROGRAM_TIMING;
 }
 
-void MusicalComm_BeginSendPokemon(MusCommWork *comm, MusicalPoke *pokemon) {
+void MusicalComm_BeginSendPokemon(MusCommWork *comm, MusicalPokemon *pokemon) {
     comm->state = MUSICAL_COMM_STATE_SEND_POKEMON;
     comm->pokemon = pokemon;
 }

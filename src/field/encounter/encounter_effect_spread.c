@@ -11,7 +11,7 @@ GameEvent *EncounterEffectSpread_Create(GameSystem *gsys, Field *field) {
 }
 
 GameEvent *EncounterEffectSpread_CreateGridEvent(GameSystem *gsys) {
-    EncEffGridParam param;
+    EncounterEffectGridParam param;
 
     param.cellWidth = 2;
     param.cellHeight = 2;
@@ -22,7 +22,7 @@ GameEvent *EncounterEffectSpread_CreateGridEvent(GameSystem *gsys) {
 }
 
 // Starts the waves at three cells
-void EncounterEffectSpread_Init(EncEffGrid *grid) {
+void EncounterEffectSpread_Init(EncounterEffectGrid *grid) {
     EncounterEffectSpread *spread = (EncounterEffectSpread *)grid->effectWork;
 
     spread->nextCount = 0;
@@ -36,7 +36,7 @@ void EncounterEffectSpread_Init(EncEffGrid *grid) {
 }
 
 // Shows the next wave every other frame
-void EncounterEffectSpread_Update(EncEffGrid *grid) {
+void EncounterEffectSpread_Update(EncounterEffectGrid *grid) {
     s32 *work = grid->work;
     EncounterEffectSpread *spread = (EncounterEffectSpread *)grid->effectWork;
     int i;
@@ -55,7 +55,7 @@ void EncounterEffectSpread_Update(EncEffGrid *grid) {
 }
 
 // Flies off to the right, faster each frame, while turning half a turn
-BOOL EncounterEffectSpread_UpdateCell(EncEffCell *cell) {
+BOOL EncounterEffectSpread_UpdateCell(EncounterEffectCell *cell) {
     if (cell->pos.x < FX32_CONST(256)) {
         cell->pos.z = FX32_ONE;
         cell->pos.x += cell->speed;
@@ -84,7 +84,7 @@ BOOL EncounterEffectSpread_IsCellNext(int cell, EncounterEffectSpread *spread) {
 }
 
 // Adds a cell to the next wave, unless it is shown or already there
-void EncounterEffectSpread_AddCell(EncEffGrid *grid, int column, int row) {
+void EncounterEffectSpread_AddCell(EncounterEffectGrid *grid, int column, int row) {
     EncounterEffectSpread *spread = (EncounterEffectSpread *)grid->effectWork;
     int cell = column + row * grid->columns;
 
@@ -95,7 +95,7 @@ void EncounterEffectSpread_AddCell(EncEffGrid *grid, int column, int row) {
 }
 
 // Adds the cells above, right of, below and left of a cell to the next wave
-void EncounterEffectSpread_AddNeighbors(EncEffGrid *grid, int cell) {
+void EncounterEffectSpread_AddNeighbors(EncounterEffectGrid *grid, int cell) {
     int column = cell % grid->columns;
     int row = cell / grid->columns;
 
@@ -114,13 +114,13 @@ void EncounterEffectSpread_AddNeighbors(EncEffGrid *grid, int cell) {
 }
 
 // Shows the next wave's cells and makes it the last wave
-void EncounterEffectSpread_ShowNextWave(EncEffGrid *grid) {
+void EncounterEffectSpread_ShowNextWave(EncounterEffectGrid *grid) {
     int i;
     s32 *work = grid->work;
     EncounterEffectSpread *spread = (EncounterEffectSpread *)grid->effectWork;
 
     for (i = 0; i < spread->nextCount; i++) {
-        EncEffCell *cell = &grid->cells[spread->next[i]];
+        EncounterEffectCell *cell = &grid->cells[spread->next[i]];
 
         if (!cell->visible) {
             cell->visible = TRUE;

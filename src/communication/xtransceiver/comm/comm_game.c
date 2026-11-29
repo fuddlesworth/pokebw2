@@ -130,15 +130,15 @@ typedef struct {
     s8 shakeFrame;
     u8 shakeWait;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *queue;
-    BmpWin *nameWindow;
-    BmpWin *scoreWindow;
+    BmpWindow *nameWindow;
+    BmpWindow *scoreWindow;
     BOOL namePending;
     BOOL scorePending;
-    StrBuf *name;
-    StrBuf *scoreFormat;
-    StrBuf *scoreString;
+    StringBuf *name;
+    StringBuf *scoreFormat;
+    StringBuf *scoreString;
     u8 slideWait;
     int unk48;
     BOOL sliding;
@@ -147,7 +147,7 @@ typedef struct {
     CellActor *frame;
 } XtransceiverCommGamePlayer;
 
-struct CtvtGame {
+struct XtransceiverCommGame {
     u16 heapId;
     int type;
     GameRecords *records;
@@ -158,11 +158,11 @@ struct CtvtGame {
     BOOL replay;
     // The others in the call
     XtransceiverCommGameMember members[3];
-    CtvtGameCam *cam;
-    CtvtGameCamTask *cameraTask;
+    XtransceiverCommGameCamera *cam;
+    XtransceiverCommGameCameraTask *cameraTask;
     TCBManager *tcbManager;
     void *tcbBuffer;
-    CtvtGameTarget targets[8];
+    XtransceiverCommGameTarget targets[8];
     // What the last target was launched with, which the next avoids
     u8 lastColumn;
     u8 lastAngle;
@@ -170,7 +170,7 @@ struct CtvtGame {
     // Which of XtransceiverCommGame_NextFace's orders the faces come up in, and where in it
     u8 faceOrder;
     u8 faceOrderPosition;
-    CtvtGameBalloon *balloons[4];
+    XtransceiverCommGameBalloon *balloons[4];
     u8 pumps[4];
     u8 stages[4];
     u8 wobbleCooldown;
@@ -180,10 +180,10 @@ struct CtvtGame {
     // In seconds
     u16 timeLeft;
     u32 lastTick;
-    BmpWin *timeWindow;
-    BmpWin *titleWindow;
+    BmpWindow *timeWindow;
+    BmpWindow *titleWindow;
     BOOL titlePending;
-    BmpWin *infoWindow;
+    BmpWindow *infoWindow;
     BOOL infoPending;
     u16 introFrame;
     TCBManager *playerTcbManager;
@@ -191,16 +191,16 @@ struct CtvtGame {
     XtransceiverCommGamePlayer *players[4];
     // Whether the scores slide out and back in their new order
     BOOL sorting;
-    CtvtGameShot *shots[4];
+    XtransceiverCommGameShot *shots[4];
     void *paletteFile;
     NNSG2dPaletteData *palette;
     u8 paletteFrame;
     u16 resultTimer;
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     BOOL messagePending;
     u16 exitWait;
     u16 menuFrame;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     AppTaskMenu *yesNoMenu;
     // What the others said in the menu to play again: the host sees a child quit, the children see the host quit,
@@ -250,77 +250,79 @@ struct CtvtGame {
     TCB *vblankTcb;
 };
 
-static BOOL XtransceiverCommGame_AreAllJoined(CommTvtWork *sys, CtvtGame *game);
-static BOOL XtransceiverCommGame_AreAllReady(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_InitPlay(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_FreePlay(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_Abort(CommTvtWork *sys, CtvtGame *game);
-static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_InitCommon(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game);
-static BOOL XtransceiverCommGame_UpdateIntro(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_StartTargets(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_StartBalloons(CommTvtWork *sys, CtvtGame *game);
-static BOOL XtransceiverCommGame_UpdateTargets(CommTvtWork *sys, CtvtGame *game);
-static BOOL XtransceiverCommGame_UpdateBalloonStart(CommTvtWork *sys, CtvtGame *game);
-static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game);
-static BOOL XtransceiverCommGame_UpdateResults(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_FreeCommon(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_FreeTargets(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_FreeBalloons(CommTvtWork *sys, CtvtGame *game);
-static BOOL XtransceiverCommGame_CheckError(CommTvtWork *sys, CtvtGame *game);
+static BOOL XtransceiverCommGame_AreAllJoined(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_AreAllReady(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_InitPlay(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_FreePlay(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_Abort(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_UpdatePlay(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_InitCommon(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_InitTargets(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_InitBalloons(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_UpdateIntro(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_StartTargets(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_StartBalloons(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_UpdateTargets(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_UpdateBalloonStart(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_UpdateBalloons(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_InitResults(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_UpdateResults(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_FreeCommon(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_FreeTargets(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_FreeBalloons(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_CheckError(CommXtransceiverWork *sys, XtransceiverCommGame *game);
 static u32 XtransceiverCommGame_Rand(u32 max);
-static void XtransceiverCommGame_InitGraphics(CtvtGame *game, HeapID heapId);
-static void XtransceiverCommGame_FreeGraphics(CtvtGame *game);
-static void XtransceiverCommGame_DrawTargets3D(CtvtGame *game);
-static void XtransceiverCommGame_Draw3D(CtvtGame *game);
+static void XtransceiverCommGame_InitGraphics(XtransceiverCommGame *game, HeapID heapId);
+static void XtransceiverCommGame_FreeGraphics(XtransceiverCommGame *game);
+static void XtransceiverCommGame_DrawTargets3D(XtransceiverCommGame *game);
+static void XtransceiverCommGame_Draw3D(XtransceiverCommGame *game);
 static void XtransceiverCommGame_VBlank(TCB *tcb, void *data);
 static void XtransceiverCommGame_DeleteActor(CellActor *actor);
-static void XtransceiverCommGame_InitBGs(CtvtGame *game, HeapID heapId);
-static void XtransceiverCommGame_FreeBGs(CtvtGame *game);
+static void XtransceiverCommGame_InitBGs(XtransceiverCommGame *game, HeapID heapId);
+static void XtransceiverCommGame_FreeBGs(XtransceiverCommGame *game);
 static void XtransceiverCommGame_InitBG(const BGSetup *setup, u8 bg, u8 mode);
-static void XtransceiverCommGame_Init3D(CtvtGame *game, HeapID heapId);
-static void XtransceiverCommGame_Free3D(CtvtGame *game);
-static void XtransceiverCommGame_LoadTargetResources(CtvtGame *game, HeapID heapId, ArcTool *arc);
-static void XtransceiverCommGame_FreeTargetResources(CtvtGame *game);
-static void XtransceiverCommGame_LoadBalloonResources(CtvtGame *game, HeapID heapId, ArcTool *arc);
-static void XtransceiverCommGame_FreeBalloonResources(CtvtGame *game);
-static void XtransceiverCommGame_LoadResultScenes(CtvtGame *game, HeapID heapId);
-static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, u32 messageId);
-static void XtransceiverCommGame_DrawTimeBar(CtvtGame *game);
-static BOOL XtransceiverCommGame_CheckQuit(CommTvtWork *sys, CtvtGame *game);
-static AppTaskMenu *XtransceiverCommGame_CreateReplayMenu(CommTvtWork *sys, CtvtGame *game);
-static AppTaskMenu *XtransceiverCommGame_CreateCancelMenu(CommTvtWork *sys, CtvtGame *game);
-static void XtransceiverCommGame_LaunchTarget(CtvtGame *game, CtvtGameTarget *target, u16 scene);
-static BOOL XtransceiverCommGame_AreTargetsGone(CtvtGame *game);
-static u8 XtransceiverCommGame_NextFace(CtvtGame *game);
-static BOOL XtransceiverCommGame_FindFreeTarget(CtvtGame *game, u8 *index);
+static void XtransceiverCommGame_Init3D(XtransceiverCommGame *game, HeapID heapId);
+static void XtransceiverCommGame_Free3D(XtransceiverCommGame *game);
+static void XtransceiverCommGame_LoadTargetResources(XtransceiverCommGame *game, HeapID heapId, ArcTool *arc);
+static void XtransceiverCommGame_FreeTargetResources(XtransceiverCommGame *game);
+static void XtransceiverCommGame_LoadBalloonResources(XtransceiverCommGame *game, HeapID heapId, ArcTool *arc);
+static void XtransceiverCommGame_FreeBalloonResources(XtransceiverCommGame *game);
+static void XtransceiverCommGame_LoadResultScenes(XtransceiverCommGame *game, HeapID heapId);
+static void XtransceiverCommGame_PrintMessage(CommXtransceiverWork *sys, XtransceiverCommGame *game, u32 messageId);
+static void XtransceiverCommGame_DrawTimeBar(XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_CheckQuit(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static AppTaskMenu *XtransceiverCommGame_CreateReplayMenu(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static AppTaskMenu *XtransceiverCommGame_CreateCancelMenu(CommXtransceiverWork *sys, XtransceiverCommGame *game);
+static void XtransceiverCommGame_LaunchTarget(XtransceiverCommGame *game, XtransceiverCommGameTarget *target,
+                                              u16 scene);
+static BOOL XtransceiverCommGame_AreTargetsGone(XtransceiverCommGame *game);
+static u8 XtransceiverCommGame_NextFace(XtransceiverCommGame *game);
+static BOOL XtransceiverCommGame_FindFreeTarget(XtransceiverCommGame *game, u8 *index);
 static void XtransceiverCommGame_TargetTask(TCB *tcb, void *data);
 static void XtransceiverCommGame_BalloonTask(TCB *tcb, void *data);
 static void XtransceiverCommGame_ShotTask(TCB *tcb, void *data);
-static BOOL XtransceiverCommGame_FindTouchedTarget(CtvtGame *game, u16 frame, int x, int y, u16 *index);
-static void XtransceiverCommGame_SeparateTargets(CtvtGame *game);
+static BOOL XtransceiverCommGame_FindTouchedTarget(XtransceiverCommGame *game, u16 frame, int x, int y, u16 *index);
+static void XtransceiverCommGame_SeparateTargets(XtransceiverCommGame *game);
 static void XtransceiverCommGame_Separate(fx32 *x0, fx32 *y0, fx32 *x1, fx32 *y1, fx32 minDistance, u8 mode);
-static void XtransceiverCommGame_DrawResults3D(CtvtGame *game);
-static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommTvtWork *sys, CtvtGame *game, u8 netId,
-                                                                     u8 pos);
-static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_CreateAbsent(CommTvtWork *sys, CtvtGame *game, u8 netId);
+static void XtransceiverCommGame_DrawResults3D(XtransceiverCommGame *game);
+static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommXtransceiverWork *sys,
+                                                                     XtransceiverCommGame *game, u8 netId, u8 pos);
+static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_CreateAbsent(CommXtransceiverWork *sys,
+                                                                           XtransceiverCommGame *game, u8 netId);
 static void XtransceiverCommGamePlayer_Delete(XtransceiverCommGamePlayer *player);
-static void XtransceiverCommGame_UpdatePlayers(CtvtGame *game);
-static void XtransceiverCommGamePlayer_Show(CommTvtWork *sys, XtransceiverCommGamePlayer *player);
+static void XtransceiverCommGame_UpdatePlayers(XtransceiverCommGame *game);
+static void XtransceiverCommGamePlayer_Show(CommXtransceiverWork *sys, XtransceiverCommGamePlayer *player);
 #ifdef BUGFIX
-static void XtransceiverCommGame_SetScore(CtvtGame *game, u8 netId, u16 score);
+static void XtransceiverCommGame_SetScore(XtransceiverCommGame *game, u8 netId, u16 score);
 #else
-static void XtransceiverCommGame_SetScore(CtvtGame *game, u8 netId, u8 score);
+static void XtransceiverCommGame_SetScore(XtransceiverCommGame *game, u8 netId, u8 score);
 #endif
-static void XtransceiverCommGame_StartSort(CtvtGame *game, BOOL hurry);
-static void XtransceiverCommGame_Rank(CtvtGame *game);
+static void XtransceiverCommGame_StartSort(XtransceiverCommGame *game, BOOL hurry);
+static void XtransceiverCommGame_Rank(XtransceiverCommGame *game);
 static BOOL XtransceiverCommGamePlayer_Slide(XtransceiverCommGamePlayer *player, int dx);
 static void XtransceiverCommGamePlayer_PlaceAtRank(XtransceiverCommGamePlayer *player);
 static void XtransceiverCommGamePlayer_Task(TCB *tcb, void *data);
-static void XtransceiverCommGamePlayer_InitResult(CommTvtWork *sys, XtransceiverCommGamePlayer *player);
+static void XtransceiverCommGamePlayer_InitResult(CommXtransceiverWork *sys, XtransceiverCommGamePlayer *player);
 static void XtransceiverCommGamePlayer_ResultTask(TCB *tcb, void *data);
 
 static MATHRandContext32 sXtransceiverCommGameRand;
@@ -553,22 +555,22 @@ static const BGSetup sXtransceiverCommGameBG7Setup = {
 // The width and height of the targets that a touch hits, by their depth
 static const u8 sHitSizes[3][2] = { { 15, 23 }, { 18, 28 }, { 26, 39 } };
 
-CtvtGame *XtransceiverCommGame_Create(CommTvtWork *sys, HeapID heapId) {
-    CtvtGame *game = GFL_HeapAllocate(heapId, sizeof(CtvtGame), TRUE, "ctvt_game.c", 697);
+XtransceiverCommGame *XtransceiverCommGame_Create(CommXtransceiverWork *sys, HeapID heapId) {
+    XtransceiverCommGame *game = GFL_HeapAllocate(heapId, sizeof(XtransceiverCommGame), TRUE, "ctvt_game.c", 697);
 
     game->heapId = heapId;
     game->records = GameData_GetRecords(CommXtransceiver_GetParam(sys)->gameData);
     return game;
 }
 
-void XtransceiverCommGame_Delete(CommTvtWork *sys, CtvtGame *game) {
+void XtransceiverCommGame_Delete(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     GFL_HeapFree(game);
 }
 
-void XtransceiverCommGame_Enter(CommTvtWork *sys, CtvtGame *game) {
+void XtransceiverCommGame_Enter(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     HeapID heapId = game->heapId;
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
-    CtvtComm *comm = CommXtransceiver_GetComm(sys);
+    XtransceiverCommComm *comm = CommXtransceiver_GetComm(sys);
     u8 memberCount = GFL_NetGetNegotiatedCount();
     u8 slot = 0;
     u8 netId;
@@ -614,7 +616,7 @@ void XtransceiverCommGame_Enter(CommTvtWork *sys, CtvtGame *game) {
     GFL_NetSetIconScreen(TRUE, heapId);
 }
 
-void XtransceiverCommGame_Leave(CommTvtWork *sys, CtvtGame *game) {
+void XtransceiverCommGame_Leave(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 i;
     u8 j;
 
@@ -636,7 +638,7 @@ void XtransceiverCommGame_Leave(CommTvtWork *sys, CtvtGame *game) {
     }
 }
 
-int XtransceiverCommGame_Main(CommTvtWork *sys, CtvtGame *game) {
+int XtransceiverCommGame_Main(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     HeapID heapId = game->heapId;
 
     switch (game->state) {
@@ -738,47 +740,47 @@ int XtransceiverCommGame_Main(CommTvtWork *sys, CtvtGame *game) {
     return COMM_XTRANSCEIVER_MODE_GAME;
 }
 
-void XtransceiverCommGame_SetType(CtvtGame *game, int type) {
+void XtransceiverCommGame_SetType(XtransceiverCommGame *game, int type) {
     game->type = type;
 }
 
-int XtransceiverCommGame_GetType(CtvtGame *game) {
+int XtransceiverCommGame_GetType(XtransceiverCommGame *game) {
     return game->type;
 }
 
-G3DManager *XtransceiverCommGame_GetG3DManager(CtvtGame *game) {
+G3DManager *XtransceiverCommGame_GetG3DManager(XtransceiverCommGame *game) {
     return game->g3d;
 }
 
-BOOL XtransceiverCommGame_IsPlaying(CtvtGame *game) {
+BOOL XtransceiverCommGame_IsPlaying(XtransceiverCommGame *game) {
     return game->playing;
 }
 
-void XtransceiverCommGame_SetChildQuit(CtvtGame *game, BOOL value) {
+void XtransceiverCommGame_SetChildQuit(XtransceiverCommGame *game, BOOL value) {
     game->childQuit = value;
 }
 
-void XtransceiverCommGame_SetHostQuit(CtvtGame *game, BOOL value) {
+void XtransceiverCommGame_SetHostQuit(XtransceiverCommGame *game, BOOL value) {
     game->hostQuit = value;
 }
 
-void XtransceiverCommGame_SetAllJoined(CtvtGame *game, BOOL value) {
+void XtransceiverCommGame_SetAllJoined(XtransceiverCommGame *game, BOOL value) {
     game->allJoined = value;
 }
 
-void XtransceiverCommGame_SetReplayStarted(CtvtGame *game, BOOL value) {
+void XtransceiverCommGame_SetReplayStarted(XtransceiverCommGame *game, BOOL value) {
     game->replayStarted = value;
 }
 
-void XtransceiverCommGame_SetJoined(CtvtGame *game, u8 netId) {
+void XtransceiverCommGame_SetJoined(XtransceiverCommGame *game, u8 netId) {
     game->joinedMask |= 1 << netId;
 }
 
-void XtransceiverCommGame_SetReady(CtvtGame *game, u8 netId) {
+void XtransceiverCommGame_SetReady(XtransceiverCommGame *game, u8 netId) {
     game->readyMask |= 1 << netId;
 }
 
-static BOOL XtransceiverCommGame_AreAllJoined(CommTvtWork *sys, CtvtGame *game) {
+static BOOL XtransceiverCommGame_AreAllJoined(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 memberCount = CommXtransceiver_GetMemberCount(sys);
     u8 i;
     u8 count = 0;
@@ -794,7 +796,7 @@ static BOOL XtransceiverCommGame_AreAllJoined(CommTvtWork *sys, CtvtGame *game) 
     return FALSE;
 }
 
-static BOOL XtransceiverCommGame_AreAllReady(CommTvtWork *sys, CtvtGame *game) {
+static BOOL XtransceiverCommGame_AreAllReady(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 memberCount = CommXtransceiver_GetMemberCount(sys);
     u8 i;
     u8 count = 0;
@@ -810,7 +812,7 @@ static BOOL XtransceiverCommGame_AreAllReady(CommTvtWork *sys, CtvtGame *game) {
     return FALSE;
 }
 
-void XtransceiverCommGame_LoadBalloonPictures(CtvtGame *game, u8 netId, u8 color) {
+void XtransceiverCommGame_LoadBalloonPictures(XtransceiverCommGame *game, u8 netId, u8 color) {
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 slot = 0;
     u8 i;
@@ -836,7 +838,7 @@ void XtransceiverCommGame_LoadBalloonPictures(CtvtGame *game, u8 netId, u8 color
     }
 }
 
-BOOL XtransceiverCommGame_SpawnTarget(CtvtGame *game, u8 index) {
+BOOL XtransceiverCommGame_SpawnTarget(XtransceiverCommGame *game, u8 index) {
     u8 i;
     u8 rand;
     u8 scene;
@@ -880,25 +882,25 @@ BOOL XtransceiverCommGame_SpawnTarget(CtvtGame *game, u8 index) {
     return FALSE;
 }
 
-void XtransceiverCommGame_SetSeed(CtvtGame *game, u32 seed) {
+void XtransceiverCommGame_SetSeed(XtransceiverCommGame *game, u32 seed) {
     game->seed = seed;
 }
 
-void XtransceiverCommGame_SetFrame(CtvtGame *game, u16 frame) {
+void XtransceiverCommGame_SetFrame(XtransceiverCommGame *game, u16 frame) {
     game->frame = frame;
     game->frameReceived = TRUE;
 }
 
-u16 XtransceiverCommGame_GetFrame(CtvtGame *game) {
+u16 XtransceiverCommGame_GetFrame(XtransceiverCommGame *game) {
     return game->frame;
 }
 
-u16 XtransceiverCommGame_GetHostFrame(CtvtGame *game) {
+u16 XtransceiverCommGame_GetHostFrame(XtransceiverCommGame *game) {
     return game->hostFrame;
 }
 
-void XtransceiverCommGame_CheckTouch(CtvtComm *comm, CtvtGame *game, const XtransceiverCommGamePacket *packet,
-                                     int netId) {
+void XtransceiverCommGame_CheckTouch(XtransceiverCommComm *comm, XtransceiverCommGame *game,
+                                     const XtransceiverCommGamePacket *packet, int netId) {
     u16 index;
 
     if (XtransceiverCommGame_FindTouchedTarget(game, packet->frame, packet->touchX, packet->touchY, &index) == TRUE) {
@@ -912,7 +914,7 @@ void XtransceiverCommGame_CheckTouch(CtvtComm *comm, CtvtGame *game, const Xtran
     }
 }
 
-void XtransceiverCommGame_ApplyHits(CtvtGame *game, const XtransceiverCommGamePacket *packet, u8 mask) {
+void XtransceiverCommGame_ApplyHits(XtransceiverCommGame *game, const XtransceiverCommGamePacket *packet, u8 mask) {
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 i;
     u8 index;
@@ -966,7 +968,7 @@ void XtransceiverCommGame_ApplyHits(CtvtGame *game, const XtransceiverCommGamePa
     }
 }
 
-void XtransceiverCommGame_SetScores(CtvtGame *game, const XtransceiverCommGameData *data) {
+void XtransceiverCommGame_SetScores(XtransceiverCommGame *game, const XtransceiverCommGameData *data) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -974,7 +976,7 @@ void XtransceiverCommGame_SetScores(CtvtGame *game, const XtransceiverCommGameDa
     }
 }
 
-void XtransceiverCommGame_CountPump(CtvtComm *comm, CtvtGame *game, BOOL big, int netId) {
+void XtransceiverCommGame_CountPump(XtransceiverCommComm *comm, XtransceiverCommGame *game, BOOL big, int netId) {
     // The pumps that pop a balloon at its last stage, read as an immediate. It is the 30 among the time bar's
     // constants at the head of the file's .rodata; which function holds it is a guess from the value, since
     // XtransceiverCommGame_InitCommon and XtransceiverCommGame_InitResults use 30 too
@@ -1008,7 +1010,7 @@ void XtransceiverCommGame_CountPump(CtvtComm *comm, CtvtGame *game, BOOL big, in
     }
 }
 
-void XtransceiverCommGame_PumpBalloons(CtvtGame *game, u8 mask) {
+void XtransceiverCommGame_PumpBalloons(XtransceiverCommGame *game, u8 mask) {
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 i;
 
@@ -1034,7 +1036,7 @@ void XtransceiverCommGame_PumpBalloons(CtvtGame *game, u8 mask) {
     }
 }
 
-static void XtransceiverCommGame_InitPlay(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_InitPlay(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     HeapID heapId = game->heapId;
     ArcTool *arc;
     u8 i;
@@ -1089,7 +1091,7 @@ static void XtransceiverCommGame_InitPlay(CommTvtWork *sys, CtvtGame *game) {
     GFL_NetSetIconScreen(TRUE, heapId);
 }
 
-static void XtransceiverCommGame_FreePlay(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_FreePlay(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     switch (XtransceiverCommGame_GetType(game)) {
     case XTRANSCEIVER_COMM_GAME_TYPE_TARGETS:
         XtransceiverCommGame_FreeTargetResources(game);
@@ -1101,7 +1103,7 @@ static void XtransceiverCommGame_FreePlay(CommTvtWork *sys, CtvtGame *game) {
     XtransceiverCommGame_FreeGraphics(game);
 }
 
-static void XtransceiverCommGame_Abort(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_Abort(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     int type;
 
     switch (game->state) {
@@ -1125,13 +1127,13 @@ static void XtransceiverCommGame_Abort(CommTvtWork *sys, CtvtGame *game) {
     }
 }
 
-static inline void XtransceiverCommGame_ClearWindow(BmpWin *window) {
+static inline void XtransceiverCommGame_ClearWindow(BmpWindow *window) {
     BmpWindow_ClearScreen(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 }
 
-static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
-    CtvtComm *comm;
+static BOOL XtransceiverCommGame_UpdatePlay(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
+    XtransceiverCommComm *comm;
     u8 selfNetId;
     int type;
     u8 i;
@@ -1526,7 +1528,7 @@ static BOOL XtransceiverCommGame_UpdatePlay(CommTvtWork *sys, CtvtGame *game) {
     return FALSE;
 }
 
-static void XtransceiverCommGame_InitCommon(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_InitCommon(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     HeapID heapId = game->heapId;
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 memberCount = CommXtransceiver_GetMemberCount(sys);
@@ -1591,17 +1593,17 @@ static void XtransceiverCommGame_InitCommon(CommTvtWork *sys, CtvtGame *game) {
     game->introFrame = 0;
 }
 
-static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_InitTargets(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     HeapID heapId = game->heapId;
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 memberCount = CommXtransceiver_GetMemberCount(sys);
     u8 i;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *queue;
-    StrBuf *str;
-    StrBuf *format;
-    StrBuf *name;
+    StringBuf *str;
+    StringBuf *format;
+    StringBuf *name;
     WordSet *wordSet;
     u8 width;
     NNSSndHeapHandle soundHeap;
@@ -1697,7 +1699,7 @@ static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
     NNS_SndArcLoadGroup(1, soundHeap);
 }
 
-static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_InitBalloons(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 selfNetId;
     HeapID heapId = game->heapId;
     u8 memberCount;
@@ -1707,9 +1709,9 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     u8 i;
     u8 pos;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *queue;
-    StrBuf *str;
+    StringBuf *str;
     u8 width;
     NNSSndHeapHandle soundHeap;
     CellActorSetup setup;
@@ -1843,7 +1845,7 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     NNS_SndArcLoadGroup(2, soundHeap);
 }
 
-static BOOL XtransceiverCommGame_UpdateIntro(CommTvtWork *sys, CtvtGame *game) {
+static BOOL XtransceiverCommGame_UpdateIntro(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 frame;
 
     game->introFrame++;
@@ -1870,7 +1872,7 @@ static BOOL XtransceiverCommGame_UpdateIntro(CommTvtWork *sys, CtvtGame *game) {
     return FALSE;
 }
 
-static void XtransceiverCommGame_StartTargets(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_StartTargets(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 i;
 
     for (i = 0; i < 3; i++) {
@@ -1885,7 +1887,7 @@ static void XtransceiverCommGame_StartTargets(CommTvtWork *sys, CtvtGame *game) 
     loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 21, 1, 0, 0, FALSE, game->heapId);
 }
 
-static void XtransceiverCommGame_StartBalloons(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_StartBalloons(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 i;
 
     for (i = 0; i < 3; i++) {
@@ -1900,8 +1902,8 @@ static void XtransceiverCommGame_StartBalloons(CommTvtWork *sys, CtvtGame *game)
     loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_CTVT_GAME, 22, 1, 0, 0, FALSE, game->heapId);
 }
 
-static BOOL XtransceiverCommGame_UpdateTargets(CommTvtWork *sys, CtvtGame *game) {
-    CtvtComm *comm = CommXtransceiver_GetComm(sys);
+static BOOL XtransceiverCommGame_UpdateTargets(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
+    XtransceiverCommComm *comm = CommXtransceiver_GetComm(sys);
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u32 x;
     u32 y;
@@ -1970,7 +1972,7 @@ static BOOL XtransceiverCommGame_UpdateTargets(CommTvtWork *sys, CtvtGame *game)
     return FALSE;
 }
 
-static BOOL XtransceiverCommGame_UpdateBalloonStart(CommTvtWork *sys, CtvtGame *game) {
+static BOOL XtransceiverCommGame_UpdateBalloonStart(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     CellActorPosition pos;
 
     if (CellActor_GetSequence(game->startSign) == 47) {
@@ -1991,7 +1993,7 @@ static BOOL XtransceiverCommGame_UpdateBalloonStart(CommTvtWork *sys, CtvtGame *
     return FALSE;
 }
 
-static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game) {
+static BOOL XtransceiverCommGame_UpdateBalloons(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     // Where the pump's handle is touched: the first four while it is up, the last four while it is down. The first of
     // each, its knob, makes a big pump
     static const TouchRect sPumpRects[] = {
@@ -1999,7 +2001,7 @@ static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game
         { 155, 192, 48, 64 },   { 168, 172, 232, 236 }, { 142, 192, 208, 255 },
         { 155, 192, 192, 207 }, { 129, 144, 217, 255 }, { TOUCH_RECT_END, 0, 0, 0 },
     };
-    CtvtComm *comm = CommXtransceiver_GetComm(sys);
+    XtransceiverCommComm *comm = CommXtransceiver_GetComm(sys);
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u16 pullSequence;
     u16 pushSequence;
@@ -2140,12 +2142,12 @@ static BOOL XtransceiverCommGame_UpdateBalloons(CommTvtWork *sys, CtvtGame *game
     return FALSE;
 }
 
-static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_InitResults(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     HeapID heapId = game->heapId;
     int type = XtransceiverCommGame_GetType(game);
     NNSSndHeapHandle soundHeap;
     u8 slot;
-    BmpWin *window;
+    BmpWindow *window;
     u8 selfNetId;
     u8 netId;
     u8 i;
@@ -2382,7 +2384,7 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
     game->resultTimer = 0;
 }
 
-static BOOL XtransceiverCommGame_UpdateResults(CommTvtWork *sys, CtvtGame *game) {
+static BOOL XtransceiverCommGame_UpdateResults(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 memberCount = CommXtransceiver_GetMemberCount(sys);
     u8 i;
@@ -2492,7 +2494,7 @@ static BOOL XtransceiverCommGame_UpdateResults(CommTvtWork *sys, CtvtGame *game)
     return FALSE;
 }
 
-static void XtransceiverCommGame_FreeCommon(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_FreeCommon(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     NNSSndHeapHandle soundHeap = GFL_SoundGetHeap();
     int level = NNS_SndHeapGetCurrentLevel(soundHeap);
@@ -2606,7 +2608,7 @@ static void XtransceiverCommGame_FreeCommon(CommTvtWork *sys, CtvtGame *game) {
     }
 }
 
-static void XtransceiverCommGame_FreeTargets(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_FreeTargets(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 i;
 
     for (i = 0; i < 8; i++) {
@@ -2614,7 +2616,7 @@ static void XtransceiverCommGame_FreeTargets(CommTvtWork *sys, CtvtGame *game) {
     }
 }
 
-static void XtransceiverCommGame_FreeBalloons(CommTvtWork *sys, CtvtGame *game) {
+static void XtransceiverCommGame_FreeBalloons(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -2628,7 +2630,7 @@ static void XtransceiverCommGame_FreeBalloons(CommTvtWork *sys, CtvtGame *game) 
     }
 }
 
-static BOOL XtransceiverCommGame_CheckError(CommTvtWork *sys, CtvtGame *game) {
+static BOOL XtransceiverCommGame_CheckError(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     CommXtransceiver_GetComm(sys);
     if (CommXtransceiver_IsErrorShown(sys) == TRUE) {
         GFL_NetErrRecordWifi(14);
@@ -2645,7 +2647,7 @@ static u32 XtransceiverCommGame_Rand(u32 max) {
     return MATH_Rand32(&sXtransceiverCommGameRand, max);
 }
 
-static void XtransceiverCommGame_InitGraphics(CtvtGame *game, HeapID heapId) {
+static void XtransceiverCommGame_InitGraphics(XtransceiverCommGame *game, HeapID heapId) {
     static const BGSystemVRAMConfig sXtransceiverCommGameVRAMConfig = {
         GX_VRAM_BG_128_A, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
         GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
@@ -2674,7 +2676,7 @@ static void XtransceiverCommGame_InitGraphics(CtvtGame *game, HeapID heapId) {
     game->g3dActive = TRUE;
 }
 
-static void XtransceiverCommGame_FreeGraphics(CtvtGame *game) {
+static void XtransceiverCommGame_FreeGraphics(XtransceiverCommGame *game) {
     GFL_TCBRemove(game->vblankTcb);
     CellActorUnit_Delete(game->cellActorUnit);
     CellActorSystem_Delete();
@@ -2683,7 +2685,7 @@ static void XtransceiverCommGame_FreeGraphics(CtvtGame *game) {
     game->g3dActive = FALSE;
 }
 
-static void XtransceiverCommGame_DrawTargets3D(CtvtGame *game) {
+static void XtransceiverCommGame_DrawTargets3D(XtransceiverCommGame *game) {
     u8 i;
     int j;
     u16 first;
@@ -2712,7 +2714,7 @@ static void XtransceiverCommGame_DrawTargets3D(CtvtGame *game) {
     }
 }
 
-static void XtransceiverCommGame_Draw3D(CtvtGame *game) {
+static void XtransceiverCommGame_Draw3D(XtransceiverCommGame *game) {
     if (game->g3dActive) {
         GFL_G3DSystemReset();
         GFL_G3DCameraFlush(game->camera);
@@ -2737,7 +2739,7 @@ static void XtransceiverCommGame_DeleteActor(CellActor *actor) {
     }
 }
 
-static void XtransceiverCommGame_InitBGs(CtvtGame *game, HeapID heapId) {
+static void XtransceiverCommGame_InitBGs(XtransceiverCommGame *game, HeapID heapId) {
     GFL_BGSystemCreate(heapId);
     BmpWindow_InitAllocator(heapId);
     {
@@ -2771,7 +2773,7 @@ static void XtransceiverCommGame_InitBGs(CtvtGame *game, HeapID heapId) {
     GFL_BGSystemSetBGEnabled(7, TRUE);
 }
 
-static void XtransceiverCommGame_FreeBGs(CtvtGame *game) {
+static void XtransceiverCommGame_FreeBGs(XtransceiverCommGame *game) {
     GFL_BGSystemReleaseBG(0);
     GFL_BGSystemReleaseBG(1);
     GFL_BGSystemReleaseBG(2);
@@ -2791,7 +2793,7 @@ static void XtransceiverCommGame_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
     GFL_BGSystemLoadScript(bg);
 }
 
-static void XtransceiverCommGame_Init3D(CtvtGame *game, HeapID heapId) {
+static void XtransceiverCommGame_Init3D(XtransceiverCommGame *game, HeapID heapId) {
     static const VecFx32 sXtransceiverCommGameCameraPosition = { 0, 0, FX32_CONST(250) };
     static const VecFx32 sXtransceiverCommGameCameraTarget = { 0, 0, 0 };
     GFL_G3DSystemCreate(FALSE, 1, FALSE, 1, 0, heapId, NULL);
@@ -2812,12 +2814,12 @@ static void XtransceiverCommGame_Init3D(CtvtGame *game, HeapID heapId) {
     GFL_G3DCameraFlush(game->camera);
 }
 
-static void XtransceiverCommGame_Free3D(CtvtGame *game) {
+static void XtransceiverCommGame_Free3D(XtransceiverCommGame *game) {
     GFL_G3DCameraFree(game->camera);
     GFL_G3DSystemFree();
 }
 
-static void XtransceiverCommGame_LoadTargetResources(CtvtGame *game, HeapID heapId, ArcTool *arc) {
+static void XtransceiverCommGame_LoadTargetResources(XtransceiverCommGame *game, HeapID heapId, ArcTool *arc) {
     u8 i;
     u8 scene;
     int j;
@@ -2851,7 +2853,7 @@ static void XtransceiverCommGame_LoadTargetResources(CtvtGame *game, HeapID heap
     }
 }
 
-static void XtransceiverCommGame_FreeTargetResources(CtvtGame *game) {
+static void XtransceiverCommGame_FreeTargetResources(XtransceiverCommGame *game) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
@@ -2869,7 +2871,7 @@ static void XtransceiverCommGame_FreeTargetResources(CtvtGame *game) {
     GFL_G3DManagerFree(game->g3d);
 }
 
-static void XtransceiverCommGame_LoadBalloonResources(CtvtGame *game, HeapID heapId, ArcTool *arc) {
+static void XtransceiverCommGame_LoadBalloonResources(XtransceiverCommGame *game, HeapID heapId, ArcTool *arc) {
     u8 i;
     G3DActor *actor;
 
@@ -2888,7 +2890,7 @@ static void XtransceiverCommGame_LoadBalloonResources(CtvtGame *game, HeapID hea
     GFL_G3DActorBindAnim(actor, 1);
 }
 
-static void XtransceiverCommGame_FreeBalloonResources(CtvtGame *game) {
+static void XtransceiverCommGame_FreeBalloonResources(XtransceiverCommGame *game) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
@@ -2906,7 +2908,7 @@ static void XtransceiverCommGame_FreeBalloonResources(CtvtGame *game) {
     GFL_G3DManagerFree(game->g3d);
 }
 
-static void XtransceiverCommGame_LoadResultScenes(CtvtGame *game, HeapID heapId) {
+static void XtransceiverCommGame_LoadResultScenes(XtransceiverCommGame *game, HeapID heapId) {
     u8 i;
     G3DActor *actor;
 
@@ -2922,15 +2924,15 @@ static void XtransceiverCommGame_LoadResultScenes(CtvtGame *game, HeapID heapId)
     GFL_G3DActorBindAnim(actor, 0);
 }
 
-static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, u32 messageId) {
+static void XtransceiverCommGame_PrintMessage(CommXtransceiverWork *sys, XtransceiverCommGame *game, u32 messageId) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
+    MessageData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    StrBuf *str = GFL_StringBufCreate(128, heapId);
-    StrBuf *format;
-    StrBuf *name;
+    StringBuf *str = GFL_StringBufCreate(128, heapId);
+    StringBuf *format;
+    StringBuf *name;
 
     PrintQueue_Clear(queue);
     GFL_BitmapFill(BmpWindow_GetBitmap(game->messageWindow), 15);
@@ -2949,7 +2951,7 @@ static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, 
     game->messagePending = TRUE;
 }
 
-static void XtransceiverCommGame_DrawTimeBar(CtvtGame *game) {
+static void XtransceiverCommGame_DrawTimeBar(XtransceiverCommGame *game) {
     // The bar's frame, read as immediates. A function-local static const is emitted even when its reads fold:
     // these four and XtransceiverCommGame_CountPump's 30 are the bytes b1 1e 0c 01 00 at the head of the file's
     // .rodata, in the order these declarations sort to. That they are this call's is inferred from its arguments
@@ -2973,7 +2975,7 @@ static void XtransceiverCommGame_DrawTimeBar(CtvtGame *game) {
     BmpWindow_TransferNow(game->timeWindow);
 }
 
-static BOOL XtransceiverCommGame_CheckQuit(CommTvtWork *sys, CtvtGame *game) {
+static BOOL XtransceiverCommGame_CheckQuit(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     BOOL cancelled = FALSE;
 
     if (game->childQuit == TRUE && CommXtransceiver_GetSelfIndex(sys) == 0) {
@@ -2998,10 +3000,10 @@ static BOOL XtransceiverCommGame_CheckQuit(CommTvtWork *sys, CtvtGame *game) {
     return cancelled;
 }
 
-static AppTaskMenu *XtransceiverCommGame_CreateReplayMenu(CommTvtWork *sys, CtvtGame *game) {
+static AppTaskMenu *XtransceiverCommGame_CreateReplayMenu(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     AppTaskMenuInit init = { 0 };
     AppTaskMenuItem items[2] = { 0 };
-    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
+    MessageData *messageData = CommXtransceiver_GetMessageData(sys);
     AppTaskMenu *menu;
 
     items[0].str = GFL_MessageDataLoadStringBufferNew(messageData, 34);
@@ -3024,7 +3026,7 @@ static AppTaskMenu *XtransceiverCommGame_CreateReplayMenu(CommTvtWork *sys, Ctvt
     return menu;
 }
 
-static AppTaskMenu *XtransceiverCommGame_CreateCancelMenu(CommTvtWork *sys, CtvtGame *game) {
+static AppTaskMenu *XtransceiverCommGame_CreateCancelMenu(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     AppTaskMenuInit init = { 0 };
     AppTaskMenuItem items[1] = { 0 };
     AppTaskMenu *menu;
@@ -3045,7 +3047,8 @@ static AppTaskMenu *XtransceiverCommGame_CreateCancelMenu(CommTvtWork *sys, Ctvt
     return menu;
 }
 
-static void XtransceiverCommGame_LaunchTarget(CtvtGame *game, CtvtGameTarget *target, u16 scene) {
+static void XtransceiverCommGame_LaunchTarget(XtransceiverCommGame *game, XtransceiverCommGameTarget *target,
+                                              u16 scene) {
     u16 x;
     fx32 speed;
     u16 angle;
@@ -3078,7 +3081,7 @@ static void XtransceiverCommGame_LaunchTarget(CtvtGame *game, CtvtGameTarget *ta
     target->velocity.y += FX32_CONST(0.75);
 }
 
-static BOOL XtransceiverCommGame_AreTargetsGone(CtvtGame *game) {
+static BOOL XtransceiverCommGame_AreTargetsGone(XtransceiverCommGame *game) {
     u8 i;
 
     for (i = 0; i < 8; i++) {
@@ -3089,7 +3092,7 @@ static BOOL XtransceiverCommGame_AreTargetsGone(CtvtGame *game) {
     return TRUE;
 }
 
-static u8 XtransceiverCommGame_NextFace(CtvtGame *game) {
+static u8 XtransceiverCommGame_NextFace(XtransceiverCommGame *game) {
     // The orders that the members' faces come up in: every permutation of the four in order, except that the
     // last two rows are swapped
     static const u8 sFaceOrders[24][4] = {
@@ -3108,7 +3111,7 @@ static u8 XtransceiverCommGame_NextFace(CtvtGame *game) {
     return scene;
 }
 
-static BOOL XtransceiverCommGame_FindFreeTarget(CtvtGame *game, u8 *index) {
+static BOOL XtransceiverCommGame_FindFreeTarget(XtransceiverCommGame *game, u8 *index) {
     u8 i;
 
     for (i = 0; i < 8; i++) {
@@ -3121,7 +3124,7 @@ static BOOL XtransceiverCommGame_FindFreeTarget(CtvtGame *game, u8 *index) {
 }
 
 static void XtransceiverCommGame_TargetTask(TCB *tcb, void *data) {
-    CtvtGameTarget *target = data;
+    XtransceiverCommGameTarget *target = data;
 
     XtransceiverCommGameTarget_Update(target);
     if (target->active == TRUE) {
@@ -3130,7 +3133,7 @@ static void XtransceiverCommGame_TargetTask(TCB *tcb, void *data) {
 }
 
 static void XtransceiverCommGame_BalloonTask(TCB *tcb, void *data) {
-    CtvtGameBalloon *balloon = data;
+    XtransceiverCommGameBalloon *balloon = data;
 
     if (balloon->active == TRUE) {
         XtransceiverCommGameBalloon_Update(balloon);
@@ -3139,13 +3142,13 @@ static void XtransceiverCommGame_BalloonTask(TCB *tcb, void *data) {
 }
 
 static void XtransceiverCommGame_ShotTask(TCB *tcb, void *data) {
-    CtvtGameShot *shot = data;
+    XtransceiverCommGameShot *shot = data;
 
     XtransceiverCommGameShot_Update(shot);
     XtransceiverCommGameShot_Draw(shot);
 }
 
-static BOOL XtransceiverCommGame_FindTouchedTarget(CtvtGame *game, u16 frame, int x, int y, u16 *index) {
+static BOOL XtransceiverCommGame_FindTouchedTarget(XtransceiverCommGame *game, u16 frame, int x, int y, u16 *index) {
     BOOL hit = FALSE;
     u8 bestDepth = 0;
     u8 i;
@@ -3184,7 +3187,7 @@ static BOOL XtransceiverCommGame_FindTouchedTarget(CtvtGame *game, u16 frame, in
     return hit;
 }
 
-static void XtransceiverCommGame_SeparateTargets(CtvtGame *game) {
+static void XtransceiverCommGame_SeparateTargets(XtransceiverCommGame *game) {
     u8 i;
     u8 j;
 
@@ -3246,7 +3249,7 @@ static void XtransceiverCommGame_Separate(fx32 *x0, fx32 *y0, fx32 *x1, fx32 *y1
     }
 }
 
-static void XtransceiverCommGame_DrawResults3D(CtvtGame *game) {
+static void XtransceiverCommGame_DrawResults3D(XtransceiverCommGame *game) {
     int i;
 
     GFL_G3DSystemReset();
@@ -3263,8 +3266,8 @@ static void XtransceiverCommGame_DrawResults3D(CtvtGame *game) {
     GFL_G3DSystemRequestSwapBuffers();
 }
 
-static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommTvtWork *sys, CtvtGame *game, u8 netId,
-                                                                     u8 pos) {
+static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommXtransceiverWork *sys,
+                                                                     XtransceiverCommGame *game, u8 netId, u8 pos) {
     CellActorSetup setup;
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 x;
@@ -3323,7 +3326,8 @@ static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommTvtWork
     return player;
 }
 
-static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_CreateAbsent(CommTvtWork *sys, CtvtGame *game, u8 netId) {
+static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_CreateAbsent(CommXtransceiverWork *sys,
+                                                                           XtransceiverCommGame *game, u8 netId) {
     XtransceiverCommGamePlayer *player =
         GFL_HeapAllocate(game->heapId, sizeof(XtransceiverCommGamePlayer), TRUE, "ctvt_game.c", 7094);
 
@@ -3357,7 +3361,7 @@ static void XtransceiverCommGamePlayer_Delete(XtransceiverCommGamePlayer *player
     }
 }
 
-static void XtransceiverCommGame_UpdatePlayers(CtvtGame *game) {
+static void XtransceiverCommGame_UpdatePlayers(XtransceiverCommGame *game) {
     u8 i;
     u8 done = 0;
     u8 count = 0;
@@ -3392,9 +3396,9 @@ static void XtransceiverCommGame_UpdatePlayers(CtvtGame *game) {
     GFL_TCBManagerUpdate(game->playerTcbManager);
 }
 
-static void XtransceiverCommGamePlayer_Show(CommTvtWork *sys, XtransceiverCommGamePlayer *player) {
+static void XtransceiverCommGamePlayer_Show(CommXtransceiverWork *sys, XtransceiverCommGamePlayer *player) {
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *queue;
     u8 y;
     WordSet *wordSet;
@@ -3430,15 +3434,15 @@ static void XtransceiverCommGamePlayer_Show(CommTvtWork *sys, XtransceiverCommGa
 // so a player who hits the targets with their own face can pass 255. The u8 then shows the score modulo 256 until
 // the results, which take the scores as they are
 #ifdef BUGFIX
-static void XtransceiverCommGame_SetScore(CtvtGame *game, u8 netId, u16 score) {
+static void XtransceiverCommGame_SetScore(XtransceiverCommGame *game, u8 netId, u16 score) {
 #else
-static void XtransceiverCommGame_SetScore(CtvtGame *game, u8 netId, u8 score) {
+static void XtransceiverCommGame_SetScore(XtransceiverCommGame *game, u8 netId, u8 score) {
 #endif
     XtransceiverCommGamePlayer *player = NULL;
     u8 i;
     PrintQueue *queue;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     u8 y;
     WordSet *wordSet;
 
@@ -3466,7 +3470,7 @@ static void XtransceiverCommGame_SetScore(CtvtGame *game, u8 netId, u8 score) {
     player->scorePending = TRUE;
 }
 
-static void XtransceiverCommGame_StartSort(CtvtGame *game, BOOL hurry) {
+static void XtransceiverCommGame_StartSort(XtransceiverCommGame *game, BOOL hurry) {
     u8 count = 0;
     u8 i;
 
@@ -3495,7 +3499,7 @@ static void XtransceiverCommGame_StartSort(CtvtGame *game, BOOL hurry) {
     }
 }
 
-static void XtransceiverCommGame_Rank(CtvtGame *game) {
+static void XtransceiverCommGame_Rank(XtransceiverCommGame *game) {
     u8 ranks[4] = { 1, 2, 3, 4 };
     u8 scores[4] = { 0 };
     u8 i;
@@ -3563,7 +3567,7 @@ static void XtransceiverCommGamePlayer_PlaceAtRank(XtransceiverCommGamePlayer *p
     CellActorPosition pos;
     s16 x;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *queue;
     u8 y;
     WordSet *wordSet;
@@ -3673,16 +3677,16 @@ static void XtransceiverCommGamePlayer_Task(TCB *tcb, void *data) {
     }
 }
 
-static void XtransceiverCommGamePlayer_InitResult(CommTvtWork *sys, XtransceiverCommGamePlayer *player) {
+static void XtransceiverCommGamePlayer_InitResult(CommXtransceiverWork *sys, XtransceiverCommGamePlayer *player) {
     u8 i;
-    CtvtGame *game = CommXtransceiver_GetGame(sys);
+    XtransceiverCommGame *game = CommXtransceiver_GetGame(sys);
     u8 x;
     u8 y;
     Font *font;
     PrintQueue *queue;
-    StrBuf *name;
+    StringBuf *name;
     u8 width;
-    BmpWin *window;
+    BmpWindow *window;
     CellActorSetup setup;
     CellActorSetup digitSetup;
 

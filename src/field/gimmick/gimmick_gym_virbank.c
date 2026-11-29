@@ -26,7 +26,7 @@
 // The music: its switches follow the event variables and its volume where the player stands
 typedef struct {
     Field *field;
-    ISSSwitchSys *switchSystem;
+    InteractiveSoundSwitchSystem *switchSystem;
     // Which of the volumes the music has now, or 0xff before the first one
     u8 volumeIndex;
 } VirbankMusic;
@@ -142,7 +142,7 @@ void GymVirbank_Update(Field *field) {
 void GymVirbank_StopModelAnimations(GameSystem *gsys, int model) {
     VirbankWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
     u16 modelId = model;
-    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, modelId, 0);
+    FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, modelId, 0);
 
     FieldExpObj_SetAnim(work->expObj, 0, modelId, 0, FALSE);
     FieldExpObj_SetAnim(work->expObj, 0, modelId, 1, FALSE);
@@ -159,7 +159,7 @@ void GymVirbank_SetActorFlag(GameSystem *gsys, int actorId) {
 // Places the models and plays their animations, looping and paused
 static void GymVirbank_PlaceModels(VirbankWork *work, BOOL hidden) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     u8 i = 0;
 
     LoadFieldExpandObjData(work->expObj, &sSceneSetup, 0);
@@ -202,7 +202,7 @@ static void GymVirbank_InitMusic(VirbankMusic *music, Field *field) {
     u16 *switch4Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4003);
     BOOL unmuteSwitch2;
     u8 i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     u32 volumeIndex;
 
     music->field = field;

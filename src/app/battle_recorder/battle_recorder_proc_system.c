@@ -25,7 +25,7 @@ typedef struct {
     u32 procID;
 } BattleRecorderProcStack;
 
-struct BrProcSys {
+struct BattleRecorderProcSystem {
     GameProcManager *procManager;
     const BattleRecorderProcData *tbl;
     u16 table_max;
@@ -47,13 +47,14 @@ static void BattleRecorderProcSystem_SetStack(BattleRecorderProcStack *p_stack, 
                                               const BattleRecorderProcData *cp_data);
 static void BattleRecorderProcSystem_ClearStack(BattleRecorderProcStack *p_stack);
 
-BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcData *tbl, u16 table_max, void *data,
-                                         BattleRecorderProcSystemRecovery *recovery, HeapID heapId) {
-    BrProcSys *p_work;
+BattleRecorderProcSystem *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcData *tbl, u16 table_max,
+                                                        void *data, BattleRecorderProcSystemRecovery *recovery,
+                                                        HeapID heapId) {
+    BattleRecorderProcSystem *p_work;
     u32 i = 0;
 
-    p_work = GFL_HeapAllocate(heapId, sizeof(BrProcSys), FALSE, "br_proc_sys.c", 119);
-    MI_CpuFill8(p_work, 0, sizeof(BrProcSys));
+    p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderProcSystem), FALSE, "br_proc_sys.c", 119);
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderProcSystem));
     p_work->heapId = heapId;
     p_work->table_max = table_max;
     p_work->work = data;
@@ -76,12 +77,12 @@ BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcDat
     return p_work;
 }
 
-void BattleRecorderProcSystem_Exit(BrProcSys *p_work) {
+void BattleRecorderProcSystem_Exit(BattleRecorderProcSystem *p_work) {
     FreeGameProcManager(p_work->procManager);
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderProcSystem_Main(BrProcSys *p_work) {
+void BattleRecorderProcSystem_Main(BattleRecorderProcSystem *p_work) {
     BattleRecorderProcStack *p_now = &p_work->now;
     BattleRecorderProcStack *p_previous = &p_work->prev;
     BattleRecorderProcStack *p_next = &p_work->next;
@@ -140,15 +141,15 @@ void BattleRecorderProcSystem_Main(BrProcSys *p_work) {
     }
 }
 
-BOOL BattleRecorderProcSystem_IsEnd(BrProcSys *p_work) {
+BOOL BattleRecorderProcSystem_IsEnd(BattleRecorderProcSystem *p_work) {
     return p_work->isEnd;
 }
 
-HeapID BattleRecorderProcSystem_GetHeapID(BrProcSys *p_work) {
+HeapID BattleRecorderProcSystem_GetHeapID(BattleRecorderProcSystem *p_work) {
     return p_work->heapId;
 }
 
-void BattleRecorderProcSystem_Pop(BrProcSys *p_work) {
+void BattleRecorderProcSystem_Pop(BattleRecorderProcSystem *p_work) {
     BattleRecorderProcStack stack;
 
     if (p_work->stack_number != 0) {
@@ -166,7 +167,7 @@ void BattleRecorderProcSystem_Pop(BrProcSys *p_work) {
     }
 }
 
-void BattleRecorderProcSystem_Push(BrProcSys *p_work, u16 procID) {
+void BattleRecorderProcSystem_Push(BattleRecorderProcSystem *p_work, u16 procID) {
     BattleRecorderProcStack stack;
     const BattleRecorderProcData *cp_data = &p_work->tbl[procID];
 
@@ -185,13 +186,13 @@ void BattleRecorderProcSystem_Push(BrProcSys *p_work, u16 procID) {
     p_work->next = stack;
 }
 
-void BattleRecorderProcSystem_Interrupt(BrProcSys *p_work) {
+void BattleRecorderProcSystem_Interrupt(BattleRecorderProcSystem *p_work) {
     MI_CpuCopy8(p_work->stack, p_work->recovery->stack, sizeof(p_work->stack));
     p_work->recovery->stack_number = p_work->stack_number;
     BattleRecorderProcSystem_Abort(p_work);
 }
 
-void BattleRecorderProcSystem_Abort(BrProcSys *p_work) {
+void BattleRecorderProcSystem_Abort(BattleRecorderProcSystem *p_work) {
     while (p_work->stack_number != 0) {
         BattleRecorderProcSystem_Pop(p_work);
     }

@@ -42,7 +42,7 @@ enum {
 };
 
 struct UnionColosseum {
-    CommPlayerSys *commPlayer; // from CommPlayer_Init
+    CommPlayerSystem *commPlayer; // from CommPlayer_Init
     // The player's own position, from CommPlayer_GetMyStatus, which union_comm.c sends when it changed
     CommPlayerStatus myStatus;
     ColosseumMember members[COLOSSEUM_MEMBER_MAX];
@@ -71,7 +71,7 @@ struct UnionColosseum {
     TrainerCardData *card[COLOSSEUM_MEMBER_MAX];      // where a player's card arrives
     TrainerCardData *cardCheck[COLOSSEUM_MEMBER_MAX]; // the same cards, which the receive checks
     u8 cardReady[4];
-    PokeParty *party[COLOSSEUM_MEMBER_MAX];
+    PokemonParty *party[COLOSSEUM_MEMBER_MAX];
     u8 partyReady[4];
     // Each player's entry spot, which the parent sends from the votes; bit 0 of a spot is its team
     u8 positions[4];
@@ -96,7 +96,7 @@ BOOL Colosseum_SendCard(const TrainerCardData *card);
 BOOL Colosseum_SendCardHead(const TrainerCardData *card);
 BOOL Colosseum_SendChoice(const ColosseumChoice *choice);
 BOOL Colosseum_SendVote(UnionColosseum *colosseum);
-BOOL Colosseum_SendParty(const PokeParty *party);
+BOOL Colosseum_SendParty(const PokemonParty *party);
 BOOL Colosseum_SendPositions(const void *result);
 BOOL Colosseum_SendReady(void);
 BOOL Colosseum_SendReadyCancel(void);

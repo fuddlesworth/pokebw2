@@ -24,7 +24,7 @@ typedef struct {
     u32 evolveMethod;
     GameData *gameData;
     GtsNegotiationParam *negotiation;
-    PokeParty *party;
+    PokemonParty *party;
     // Not used by the trade, the events keep the evolution demo's parameter here
     EvolutionDemoParam *evolution;
     void *buffer;

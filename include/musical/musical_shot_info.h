@@ -9,10 +9,10 @@
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_save_control.h"
 
-MusShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave, MusCommWork *comm,
-                                    HeapID heapId);
-void MusicalShotInfo_Delete(MusShotInfo *info);
-void MusicalShotInfo_Main(MusShotInfo *info);
-BOOL MusicalShotInfo_IsFinished(MusShotInfo *info);
+MusicalShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave, MusCommWork *comm,
+                                        HeapID heapId);
+void MusicalShotInfo_Delete(MusicalShotInfo *info);
+void MusicalShotInfo_Main(MusicalShotInfo *info);
+BOOL MusicalShotInfo_IsFinished(MusicalShotInfo *info);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_SHOT_INFO_H

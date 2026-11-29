@@ -21,7 +21,7 @@ typedef struct {
 static NetDevWifiWork *sNetDevWifiWork;
 
 static void NetDevWifi_Prepare(int heapId, int unused);
-static BOOL NetDevWifi_Init(HeapID heapId, GFLNetSys *sys, BOOL (*callback)(BOOL success), void *work);
+static BOOL NetDevWifi_Init(HeapID heapId, GFLNetSystem *sys, BOOL (*callback)(BOOL success), void *work);
 static BOOL NetDevWifi_Start(void (*callback)(BOOL ok));
 static int NetDevWifi_Update(u16 connectBits);
 static BOOL NetDevWifi_Disconnect(int requestClose, int unused);
@@ -78,7 +78,7 @@ static void NetDevWifi_Prepare(int heapId, int unused) {
     DWCRapCommon_StartLibrary(heapId);
 }
 
-static BOOL NetDevWifi_Init(HeapID heapId, GFLNetSys *sys, BOOL (*callback)(BOOL success), void *work) {
+static BOOL NetDevWifi_Init(HeapID heapId, GFLNetSystem *sys, BOOL (*callback)(BOOL success), void *work) {
     GFLNetInitData *pNetInit;
 
     if (sNetDevWifiWork != NULL) {

@@ -243,7 +243,7 @@ BOOL ScriptCommand_PhraseInput_SetWifiFriendNameWord(VM *vm, FieldScriptEnv *env
     u16 input;
     u16 index;
     u16 *phrase;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     work = FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);

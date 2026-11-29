@@ -26,12 +26,12 @@ typedef struct {
     const BattleRecorderButtonLink *cp_link;
 } BattleRecorderButtonDataTable;
 
-struct BrBtnDataSys {
+struct BattleRecorderButtonDataSystem {
     BattleRecorderButtonDataSetup setup;
     BattleRecorderButtonData data[];
 };
 
-static void BattleRecorderButtonData_Load(BrBtnDataSys *p_work);
+static void BattleRecorderButtonData_Load(BattleRecorderButtonDataSystem *p_work);
 
 // Declared in the order that gives the ROM's layout, which MWCC sorts by size
 static const BattleRecorderButtonLink sc_link_menu00[] = {
@@ -261,8 +261,9 @@ static const BattleRecorderButtonDataTable sc_button_data_table[BATTLE_RECORDER_
     { NELEMS(sc_button_menu11), sc_button_menu11, sc_link_menu11 },
 };
 
-BrBtnDataSys *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup *cp_setup, HeapID heapId) {
-    BrBtnDataSys *p_work;
+BattleRecorderButtonDataSystem *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup *cp_setup,
+                                                              HeapID heapId) {
+    BattleRecorderButtonDataSystem *p_work;
     u32 size;
     u32 num = 0;
     int i;
@@ -270,7 +271,7 @@ BrBtnDataSys *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup 
     for (i = 0; i < BATTLE_RECORDER_MENUID_MAX; i++) {
         num += sc_button_data_table[i].max;
     }
-    size = sizeof(BrBtnDataSys) + sizeof(BattleRecorderButtonData) * num;
+    size = sizeof(BattleRecorderButtonDataSystem) + sizeof(BattleRecorderButtonData) * num;
     p_work = GFL_HeapAllocate(heapId, size, FALSE, "br_btn_data.c", 1065);
     MI_CpuFill8(p_work, 0, size);
     p_work->setup = *cp_setup;
@@ -278,13 +279,13 @@ BrBtnDataSys *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup 
     return p_work;
 }
 
-void BattleRecorderButtonData_Exit(BrBtnDataSys *p_work) {
+void BattleRecorderButtonData_Exit(BattleRecorderButtonDataSystem *p_work) {
     GFL_HeapFree(p_work);
 }
 
 // Copies the buttons and marks those of saved videos and photos valid when they are saved
-static void BattleRecorderButtonData_Load(BrBtnDataSys *p_work) {
-    const BrRecordInfo *cp_info = p_work->setup.recordInfo;
+static void BattleRecorderButtonData_Load(BattleRecorderButtonDataSystem *p_work) {
+    const BattleRecorderRecordInfo *cp_info = p_work->setup.recordInfo;
     int i;
     u32 j;
     int idx = 0;
@@ -324,8 +325,8 @@ static void BattleRecorderButtonData_Load(BrBtnDataSys *p_work) {
     }
 }
 
-const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BrBtnDataSys *cp_work, int menuID,
-                                                                 u16 buttonID) {
+const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BattleRecorderButtonDataSystem *cp_work,
+                                                                 int menuID, u16 buttonID) {
     int i;
     u32 idx;
 
@@ -346,7 +347,7 @@ const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BrBtnData
     return &cp_work->data[idx + buttonID];
 }
 
-u16 BattleRecorderButtonData_GetNumber(const BrBtnDataSys *cp_work, int menuID) {
+u16 BattleRecorderButtonData_GetNumber(const BattleRecorderButtonDataSystem *cp_work, int menuID) {
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_MENUID_MAX
     // (BR_MENUID_MAX)
     if (!(menuID < BATTLE_RECORDER_MENUID_MAX)) {
@@ -355,7 +356,7 @@ u16 BattleRecorderButtonData_GetNumber(const BrBtnDataSys *cp_work, int menuID) 
     return sc_button_data_table[menuID].max;
 }
 
-u32 BattleRecorderButtonData_GetMaxNumber(const BrBtnDataSys *cp_work) {
+u32 BattleRecorderButtonData_GetMaxNumber(const BattleRecorderButtonDataSystem *cp_work) {
     u32 max = 0;
     int i;
 
@@ -376,10 +377,11 @@ u16 BattleRecorderButtonData_GetParam(const BattleRecorderButtonData *cp_data, i
     return cp_data->param[paramID];
 }
 
-StrBuf *BattleRecorderButtonData_CreateString(const BrBtnDataSys *cp_work, const BattleRecorderButtonData *cp_data,
-                                              MsgData *msg, HeapID heapId) {
-    StrBuf *str;
-    StrBuf *src;
+StringBuf *BattleRecorderButtonData_CreateString(const BattleRecorderButtonDataSystem *cp_work,
+                                                 const BattleRecorderButtonData *cp_data, MessageData *msg,
+                                                 HeapID heapId) {
+    StringBuf *str;
+    StringBuf *src;
     WordSet *wordSet;
     int validType = BattleRecorderButtonData_GetParam(cp_data, BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID_TYPE);
     BOOL isName = FALSE;

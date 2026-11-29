@@ -36,7 +36,7 @@
 #include "system/sound/sound_system.h"
 #include "system/ui/ui_palette_anim.h"
 
-struct BtlvEffvm {
+struct BattleViewEffectVM {
     u32 flipSides : 1;   // bit 0   swaps the sides of the positions; nothing in the file sets it
     u32 cameraReset : 1; // bit 1   the camera returns to its default with the effect's end
     u32 seDelayed : 1;   // bit 2   a delayed sound effect waits (BattleViewEffectVM_PlaySEAt)
@@ -142,38 +142,38 @@ typedef struct {
 
 // BattleViewEffectVM_PlaySEAt's delayed sound effect, 0x24 bytes
 typedef struct {
-    BtlvEffvm *work; // 0x00
-    u32 se;          // 0x04
-    u32 player;      // 0x08
-    int pan;         // 0x0c
-    int wait;        // 0x10
-    int pitch;       // 0x14
-    int volume;      // 0x18
-    int modDepth;    // 0x1c
-    int modSpeed;    // 0x20
+    BattleViewEffectVM *work; // 0x00
+    u32 se;                   // 0x04
+    u32 player;               // 0x08
+    int pan;                  // 0x0c
+    int wait;                 // 0x10
+    int pitch;                // 0x14
+    int volume;               // 0x18
+    int modDepth;             // 0x1c
+    int modSpeed;             // 0x20
 } BattleViewEffectVMSeWork;
 
 // BattleViewEffectVM_SlideSE's move of a sound player's parameter, 0x38 bytes
 typedef struct {
-    BtlvEffvm *work;   // 0x00
-    u32 player;        // 0x04
-    u32 type;          // 0x08  0: once, 1: back and forth
-    u32 param;         // 0x0c  0, 1 or 2: which parameter
-    int start;         // 0x10
-    int end;           // 0x14
-    fx32 value;        // 0x18
-    fx32 step;         // 0x1c
-    int delay;         // 0x20
-    int frames;        // 0x24
-    int framesReset;   // 0x28
-    int stepWait;      // 0x2c
-    int stepWaitReset; // 0x30
-    int count;         // 0x34
+    BattleViewEffectVM *work; // 0x00
+    u32 player;               // 0x04
+    u32 type;                 // 0x08  0: once, 1: back and forth
+    u32 param;                // 0x0c  0, 1 or 2: which parameter
+    int start;                // 0x10
+    int end;                  // 0x14
+    fx32 value;               // 0x18
+    fx32 step;                // 0x1c
+    int delay;                // 0x20
+    int frames;               // 0x24
+    int framesReset;          // 0x28
+    int stepWait;             // 0x2c
+    int stepWaitReset;        // 0x30
+    int count;                // 0x34
 } BattleViewEffectVMSeMoveWork;
 
 // BattleViewEffectVM_CommandParticleLoad's work for loading a particle resource in the V-blank, 0xc bytes
 typedef struct {
-    BtlvEffvm *work;          // 0x0
+    BattleViewEffectVM *work; // 0x0
     ParticleSystem *particle; // 0x4
     void *resource;           // 0x8
 } BattleViewEffectVMParticleVBlankWork;
@@ -200,65 +200,65 @@ typedef struct {
 // BattleViewEffectVM_CommandBgPaletteAnim's palette animation of BG 3 from archive 231, stepped by
 // BattleViewEffectVM_PaletteAnimTask; 0x18c bytes, allocated at line 3435
 typedef struct {
-    BtlvEffvm *work;    // 0x000
-    u8 palettes[128];   // 0x004  the palette of each frame, from the file's list ended by 0xff
-    u16 durations[128]; // 0x084  frames each one shows, from the list at 0x80 ended by 0xff98
-    u8 count;           // 0x184
-    u8 fileId;          // 0x185  the NCLR's file
-    u8 timer;           // 0x186
-    u8 state;           // 0x187
-    u8 index;           // 0x188
-    u8 loops;           // 0x189
+    BattleViewEffectVM *work; // 0x000
+    u8 palettes[128];         // 0x004  the palette of each frame, from the file's list ended by 0xff
+    u16 durations[128];       // 0x084  frames each one shows, from the list at 0x80 ended by 0xff98
+    u8 count;                 // 0x184
+    u8 fileId;                // 0x185  the NCLR's file
+    u8 timer;                 // 0x186
+    u8 state;                 // 0x187
+    u8 index;                 // 0x188
+    u8 loops;                 // 0x189
 } BattleViewEffectVMPaletteAnimWork;
 
 // BattleViewEffect_QueueCommands' window work, stepped by BattleViewEffectVM_WindowTask; 0x28 bytes, allocated at line
 // 3659
 typedef struct {
-    BtlvEffvm *work; // 0x00
-    u32 state;       // 0x04
-    u32 dir;         // 0x08
-    int windowH;     // 0x0c
-    int windowV;     // 0x10
-    int windowInOut; // 0x14
-    u32 count;       // 0x18
-    u32 wait;        // 0x1c
-    u32 waitReload;  // 0x20
-    u32 keepWindow;  // 0x24
+    BattleViewEffectVM *work; // 0x00
+    u32 state;                // 0x04
+    u32 dir;                  // 0x08
+    int windowH;              // 0x0c
+    int windowV;              // 0x10
+    int windowInOut;          // 0x14
+    u32 count;                // 0x18
+    u32 wait;                 // 0x1c
+    u32 waitReload;           // 0x20
+    u32 keepWindow;           // 0x24
 } BattleViewEffectVMWindowWork;
 
 // BattleViewEffectVM_CommandPlayCry's delayed cry, played by BattleViewEffectVM_CryDelayTask; 0x20 bytes, allocated at
 // line 4551
 typedef struct {
-    BtlvEffvm *work;  // 0x00
-    int pos;          // 0x04
-    int speed;        // 0x08  the five arguments of BattleViewMultiCellSprite_PlayCry
-    int volume;       // 0x0c
-    int chorusVolume; // 0x10
-    int chorusSpeed;  // 0x14
-    int reverse;      // 0x18
-    int delay;        // 0x1c
+    BattleViewEffectVM *work; // 0x00
+    int pos;                  // 0x04
+    int speed;                // 0x08  the five arguments of BattleViewMultiCellSprite_PlayCry
+    int volume;               // 0x0c
+    int chorusVolume;         // 0x10
+    int chorusSpeed;          // 0x14
+    int reverse;              // 0x18
+    int delay;                // 0x1c
 } BattleViewEffectVMCryWork;
 
 // The work of BattleViewEffectVM_CryWaitTask, which waits for the cries; 4 bytes, allocated at lines 4540 and 8044
 typedef struct {
-    BtlvEffvm *work; // 0x0
+    BattleViewEffectVM *work; // 0x0
 } BattleViewEffectVMCryWaitWork;
 
 // BattleViewEffectVM_CommandWaitSide's work, stepped by BattleViewEffectVM_SideResetTask; 0xc bytes, allocated at line
 // 4883
 typedef struct {
-    BtlvEffvm *work; // 0x0
-    u32 side;        // 0x4
-    u32 doneMask;    // 0x8
+    BattleViewEffectVM *work; // 0x0
+    u32 side;                 // 0x4
+    u32 doneMask;             // 0x8
 } BattleViewEffectVMSideWork;
 
 // BattleViewEffectVM_StartBgmFade's fade of the BGM's volume, stepped by BattleViewEffectVM_BgmFadeTask; 0x10 bytes,
 // allocated at line 7799
 typedef struct {
-    BtlvEffvm *work; // 0x0
-    fx32 volume;     // 0x4
-    fx32 target;     // 0x8
-    fx32 step;       // 0xc
+    BattleViewEffectVM *work; // 0x0
+    fx32 volume;              // 0x4
+    fx32 target;              // 0x8
+    fx32 step;                // 0xc
 } BattleViewEffectVMBgmFadeWork;
 
 // The window task initializes the masks once, then adjusts its bounds.
@@ -374,35 +374,35 @@ static BOOL BattleViewEffectVM_WaitNative(VM *vm, void *env);
 static BOOL BattleViewEffectVM_WaitTimerNative(VM *vm, void *env);
 static BOOL BattleViewEffectVM_WaitResumeNative(VM *vm, void *env);
 static BOOL BattleViewEffectVM_WaitParticleLoadNative(VM *vm, void *env);
-static int BattleViewEffectVM_GetTargetPositions(BtlvEffvm *work, int code, int *positions);
-static int BattleViewEffectVM_GetDefenderPositions(BtlvEffvm *work, int unusedCode, int *positions);
+static int BattleViewEffectVM_GetTargetPositions(BattleViewEffectVM *work, int code, int *positions);
+static int BattleViewEffectVM_GetDefenderPositions(BattleViewEffectVM *work, int unusedCode, int *positions);
 static int BattleViewEffectVM_GetTargetPosition(VM *vm, int code);
-static int BattleViewEffectVM_CheckPosition(BtlvEffvm *work, int pos);
+static int BattleViewEffectVM_CheckPosition(BattleViewEffectVM *work, int pos);
 static int BattleViewEffectVM_SwapSide(VM *vm, int pos);
 static int BattleViewEffectVM_GetDefenderForEmitter(VM *vm, int *pos);
-static BOOL BattleViewEffectVM_FindOrAddParticleId(BtlvEffvm *work, u32 id, int *index);
-static void BattleViewEffectVM_SetEmitterCount(BtlvEffvm *work, int index, void *resource);
-static int BattleViewEffectVM_FindParticleId(BtlvEffvm *work, u32 id);
-static u32 BattleViewEffectVM_GetEmitterCount(BtlvEffvm *work, int index);
+static BOOL BattleViewEffectVM_FindOrAddParticleId(BattleViewEffectVM *work, u32 id, int *index);
+static void BattleViewEffectVM_SetEmitterCount(BattleViewEffectVM *work, int index, void *resource);
+static int BattleViewEffectVM_FindParticleId(BattleViewEffectVM *work, u32 id);
+static u32 BattleViewEffectVM_GetEmitterCount(BattleViewEffectVM *work, int index);
 static void BattleViewEffectVM_InitEmitter(SPLEmitter *emitter);
 static void BattleViewEffectVM_MoveEmitterArc(SPLEmitter *emitter, u32 type);
 static void BattleViewEffectVM_InitCircleEmitter(SPLEmitter *emitter);
 static void BattleViewEffectVM_MoveCircleEmitter(SPLEmitter *emitter, u32 type);
 static void BattleViewEffectVM_DeleteParticle(ParticleSystem *particle);
-static void BattleViewEffectVM_ResetMultiCellSprite(BtlvEffvm *work);
+static void BattleViewEffectVM_ResetMultiCellSprite(BattleViewEffectVM *work);
 static void BattleViewEffectVM_PlaySENow(u32 se, u32 player, int pan, int pitch, int volume, int modDepth,
                                          int modSpeed);
-static u32 BattleViewEffectVM_GetVariable(BtlvEffvm *work, int id);
-static void BattleViewEffectVM_AddEmitters(BtlvEffvm *work, BattleViewEffectVMEmitParam *param, int index,
+static u32 BattleViewEffectVM_GetVariable(BattleViewEffectVM *work, int id);
+static void BattleViewEffectVM_AddEmitters(BattleViewEffectVM *work, BattleViewEffectVMEmitParam *param, int index,
                                            int resourceId);
-static BOOL BattleViewEffectVM_AddCircleEmitter(VM *vm, BtlvEffvm *work, BOOL ortho);
+static BOOL BattleViewEffectVM_AddCircleEmitter(VM *vm, BattleViewEffectVM *work, BOOL ortho);
 static void BattleViewEffectVM_ProjectToScreen(VecFx32 *pos, const VecFx32 *offset);
 static void BattleViewEffectVM_MulVec44(const VecFx32 *src, const MtxFx44 *mtx, VecFx32 *dest, fx32 *w);
-static u32 BattleViewEffectVM_GetBallParticleId(BtlvEffvm *work, u32 id);
-static void BattleViewEffectVM_StartBgmFade(BtlvEffvm *work, fx32 start, fx32 end, int frames);
-static int BattleViewEffectVM_GetFreeVoiceSlot(BtlvEffvm *work);
-static void BattleViewEffectVM_ResetMultiCellSpriteAll(BtlvEffvm *work);
-static void BattleViewEffectVM_ClearMultiCellSpriteFlagAll(BtlvEffvm *work);
+static u32 BattleViewEffectVM_GetBallParticleId(BattleViewEffectVM *work, u32 id);
+static void BattleViewEffectVM_StartBgmFade(BattleViewEffectVM *work, fx32 start, fx32 end, int frames);
+static int BattleViewEffectVM_GetFreeVoiceSlot(BattleViewEffectVM *work);
+static void BattleViewEffectVM_ResetMultiCellSpriteAll(BattleViewEffectVM *work);
+static void BattleViewEffectVM_ClearMultiCellSpriteFlagAll(BattleViewEffectVM *work);
 static void BattleViewEffectVM_SeWaitTask(TCB *tcb, void *data);
 static void BattleViewEffectVM_SeWaitTaskRemove(TCB *tcb);
 static void BattleViewEffectVM_SeMoveTask(TCB *tcb, void *data);
@@ -558,7 +558,7 @@ static VecFx32 sCameraPositionTriple[6] = { { FX32_CONST(1.7), FX32_CONST(6.2), 
                                             { 0x2994, FX32_CONST(6.95), 0x6e79 } };
 
 VM *BattleViewEffectVM_Create(TCBManager *tcbManager, HeapID heapId) {
-    BtlvEffvm *work = GFL_HeapAllocate(heapId, sizeof(BtlvEffvm), TRUE, "btlv_effvm.c", 718);
+    BattleViewEffectVM *work = GFL_HeapAllocate(heapId, sizeof(BattleViewEffectVM), TRUE, "btlv_effvm.c", 718);
     VM *vm;
     int i;
 
@@ -582,7 +582,7 @@ VM *BattleViewEffectVM_Create(TCBManager *tcbManager, HeapID heapId) {
 
 BOOL BattleViewEffectVM_Main(VM *vm) {
     BOOL running = VM_Run(vm);
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
 
     if (work->paused) {
         return FALSE;
@@ -599,7 +599,7 @@ BOOL BattleViewEffectVM_Main(VM *vm) {
 }
 
 void BattleViewEffectVM_Delete(VM *vm) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
 
     BattleViewEffectVM_Stop(vm);
     GFL_HeapFree(work);
@@ -607,7 +607,7 @@ void BattleViewEffectVM_Delete(VM *vm) {
 }
 
 void BattleViewEffectVM_Start(VM *vm, u32 attacker, u32 defender, u16 move, BattleViewEffectVMParam *param) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
     u32 offset;
     BOOL visible;
     void *script;
@@ -695,7 +695,7 @@ void BattleViewEffectVM_Start(VM *vm, u32 attacker, u32 defender, u16 move, Batt
 }
 
 void BattleViewEffectVM_Stop(VM *vm) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
 
     if (work->script != NULL) {
         BattleViewEffectVM_CommandEnd(vm, VM_GetEnv(vm));
@@ -705,13 +705,13 @@ void BattleViewEffectVM_Stop(VM *vm) {
 }
 
 void BattleViewEffectVM_Resume(VM *vm) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
 
     work->paused = FALSE;
 }
 
 s32 BattleViewEffectVM_GetScriptKind(VM *vm) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
     s32 ret = -1;
 
     if (work->script != NULL) {
@@ -732,7 +732,7 @@ void BattleViewEffectVMParam_Clear(BattleViewEffectVMParam *param) {
 
 void BattleViewEffectVM_PlaySEAt(VM *vm, u32 se, u32 player, u32 pan, int pitch, int volume, int modDepth, int modSpeed,
                                  int wait) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
     BattleViewEffectVMSeWork *data;
 
     if (BattleViewEffect_GetMuteSE() == TRUE) {
@@ -773,7 +773,7 @@ void BattleViewEffectVM_PlaySEAt(VM *vm, u32 se, u32 player, u32 pan, int pitch,
 
 void BattleViewEffectVM_SlideSE(VM *vm, u32 player, u32 type, u32 param, int start, int end, int delay, int frames,
                                 int stepWait, int count) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
     BattleViewEffectVMSeMoveWork *data =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMSeMoveWork), FALSE, "btlv_effvm.c", 1204);
 
@@ -800,7 +800,7 @@ void BattleViewEffectVM_SlideSE(VM *vm, u32 player, u32 type, u32 param, int sta
 }
 
 void BattleViewEffectVM_ReleaseVoices(VM *vm) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
     int i;
 
     for (i = 0; i < EFFECT_VM_VOICE_CAPACITY; i++) {
@@ -811,14 +811,14 @@ void BattleViewEffectVM_ReleaseVoices(VM *vm) {
 }
 
 void BattleViewEffectVM_ClearLastEffect(VM *vm) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
 
     work->lastMove = 0;
     work->lastAttacker = 0;
 }
 
 static BOOL BattleViewEffectVM_CommandCameraMovePreset(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     VecFx32 pos;
     VecFx32 target;
     int moveType = VM_Read32(vm);
@@ -1079,7 +1079,7 @@ static BOOL BattleViewEffectVM_CommandCameraMovePreset(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCameraMove(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int moveType = VM_Read32(vm);
     VecFx32 pos;
     VecFx32 target;
@@ -1117,7 +1117,7 @@ static BOOL BattleViewEffectVM_CommandCameraMove(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCameraRotate(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int moveType = VM_Read32(vm);
     s32 pitch = VM_Read32(vm);
     s32 yaw = VM_Read32(vm);
@@ -1141,7 +1141,7 @@ static BOOL BattleViewEffectVM_CommandCameraRotate(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCameraShake(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int dir = VM_Read32(vm);
     fx32 amplitude = VM_Read32(vm);
     int unused = VM_Read32(vm);
@@ -1154,7 +1154,7 @@ static BOOL BattleViewEffectVM_CommandCameraShake(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteCameraMode(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int type = VM_Read32(vm);
     int count;
     int i;
@@ -1179,7 +1179,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteCameraMode(VM *vm, void *en
 }
 
 static BOOL BattleViewEffectVM_CommandCameraSave(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->cameraSaved = TRUE;
     BattleViewCamera_GetPositionTarget(BattleViewEffect_GetCamera(), &work->camPos, &work->camTarget);
@@ -1187,7 +1187,7 @@ static BOOL BattleViewEffectVM_CommandCameraSave(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandParticleLoad(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 fileId = BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm));
     int index;
     void *data;
@@ -1227,7 +1227,7 @@ static BOOL BattleViewEffectVM_CommandParticleLoad(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandEmitterAdd(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMEmitParam *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMEmitParam), TRUE, "btlv_effvm.c", 1965);
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
@@ -1256,7 +1256,7 @@ static BOOL BattleViewEffectVM_CommandEmitterAdd(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandEmitterAddAt(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMEmitParam *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMEmitParam), TRUE, "btlv_effvm.c", 2016);
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
@@ -1292,7 +1292,7 @@ static BOOL BattleViewEffectVM_CommandEmitterAddAt(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandEmitterAddOrtho(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMEmitParam *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMEmitParam), TRUE, "btlv_effvm.c", 2073);
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
@@ -1342,7 +1342,7 @@ static BOOL BattleViewEffectVM_CommandEmitterAddOrtho(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandEmitterAddAll(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMEmitParam *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMEmitParam), TRUE, "btlv_effvm.c", 2146);
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
@@ -1396,7 +1396,7 @@ static BOOL BattleViewEffectVM_CommandEmitterAddAll(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandParticleDelete(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
 
     if (index != EFFECT_VM_PARTICLE_CAPACITY) {
@@ -1408,7 +1408,7 @@ static BOOL BattleViewEffectVM_CommandParticleDelete(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandEmitterMove(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMEmitParam *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMEmitParam), TRUE, "btlv_effvm.c", 2251);
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
@@ -1443,7 +1443,7 @@ static BOOL BattleViewEffectVM_CommandEmitterMove(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandEmitterMoveFrom(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMEmitParam *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMEmitParam), TRUE, "btlv_effvm.c", 2309);
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
@@ -1481,7 +1481,7 @@ static BOOL BattleViewEffectVM_CommandEmitterMoveFrom(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandEmitterMoveOrtho(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMEmitParam *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMEmitParam), TRUE, "btlv_effvm.c", 2371);
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
@@ -1535,7 +1535,7 @@ static BOOL BattleViewEffectVM_CommandEmitterMoveOrtho(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandEmitterMoveFromOrtho(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMEmitParam *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMEmitParam), TRUE, "btlv_effvm.c", 2448);
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
@@ -1596,7 +1596,7 @@ static BOOL BattleViewEffectVM_CommandOrbitEmittersAlt(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteMoveXY(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int type = VM_Read32(vm);
@@ -1622,7 +1622,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteMoveXY(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteCircle(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewMultiCellSpriteCircle circle;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
@@ -1646,7 +1646,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteCircle(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteShake(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewMultiCellSpriteShake shake;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
@@ -1672,7 +1672,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteShake(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteScale(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     VecFx32 dest;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
@@ -1698,7 +1698,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteScale(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteRotate(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int type = VM_Read32(vm);
@@ -1724,7 +1724,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteRotate(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteAlpha(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int type = VM_Read32(vm);
@@ -1744,7 +1744,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteAlpha(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteMosaic(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int type = VM_Read32(vm);
@@ -1764,7 +1764,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteMosaic(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteBlink(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int type = VM_Read32(vm);
@@ -1784,7 +1784,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteBlink(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteSetVanish(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int mode = VM_Read32(vm);
@@ -1799,7 +1799,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteSetVanish(VM *vm, void *env
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpritePaletteFade(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int startEvy = VM_Read32(vm);
@@ -1818,7 +1818,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpritePaletteFade(VM *vm, void *e
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteSetMode(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int mode = VM_Read32(vm);
@@ -1835,7 +1835,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteSetMode(VM *vm, void *env) 
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteSetValue(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int value = VM_Read32(vm);
@@ -1850,7 +1850,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteSetValue(VM *vm, void *env)
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteScaleTo(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     VecFx32 dest;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
@@ -1876,7 +1876,7 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteScaleTo(VM *vm, void *env) 
 }
 
 static BOOL BattleViewEffectVM_CommandGaugeHide(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int i;
@@ -1890,7 +1890,7 @@ static BOOL BattleViewEffectVM_CommandGaugeHide(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandSetTrainer(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 trainerType = VM_Read32(vm);
     u32 pos = BattleViewEffectVM_GetTargetPosition(vm, VM_Read32(vm));
     u32 x = VM_Read32(vm);
@@ -1905,7 +1905,7 @@ static BOOL BattleViewEffectVM_CommandSetTrainer(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandTrainerMove(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int pos = BattleViewEffect_GetTrainerIndex(VM_Read32(vm));
     int type = VM_Read32(vm);
     VecFx32 dest;
@@ -1928,7 +1928,7 @@ static BOOL BattleViewEffectVM_CommandTrainerMove(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpritePlayAnim(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int pos = VM_Read32(vm);
     int anim = VM_Read32(vm);
 
@@ -1940,14 +1940,14 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpritePlayAnim(VM *vm, void *env)
 }
 
 static BOOL BattleViewEffectVM_CommandDeleteMultiCellSprite(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     BattleViewEffect_DelTrainer(VM_Read32(vm));
     return work->ret;
 }
 
 static BOOL BattleViewEffectVM_CommandLoadBg(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 fileId = VM_Read32(vm);
 
     GFL_BGSystemSetBGPriority(3, 1);
@@ -1963,7 +1963,7 @@ static BOOL BattleViewEffectVM_CommandLoadBg(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandBgMove(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 mode = VM_Read32(vm);
     s32 x = VM_Read32(vm);
     s32 y = VM_Read32(vm);
@@ -1977,7 +1977,7 @@ static BOOL BattleViewEffectVM_CommandBgMove(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandBgWave(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 mode = VM_Read32(vm);
     fx32 amplitude = VM_Read32(vm);
     s32 step = VM_Read32(vm);
@@ -1990,7 +1990,7 @@ static BOOL BattleViewEffectVM_CommandBgWave(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandBgPaletteAnim(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMPaletteAnimWork *arg = GFL_HeapAllocate(
         HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMPaletteAnimWork), TRUE, "btlv_effvm.c", 3435);
     u32 fileId = VM_Read32(vm);
@@ -2025,7 +2025,7 @@ static BOOL BattleViewEffectVM_CommandBgPaletteAnim(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandBgSetPriority(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     GFL_BGSystemSetBGPriority(3, (u8)VM_Read32(vm));
     work->bgMoved = TRUE;
@@ -2033,7 +2033,7 @@ static BOOL BattleViewEffectVM_CommandBgSetPriority(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandSetAlphaBlend(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int alpha;
 
     VM_Read32(vm);
@@ -2058,7 +2058,7 @@ static BOOL BattleViewEffectVM_CommandSetAlphaBlend(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandPaletteFade(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 target = VM_Read32(vm);
     u32 evy = VM_Read32(vm);
     u32 targetEvy = VM_Read32(vm);
@@ -2070,7 +2070,7 @@ static BOOL BattleViewEffectVM_CommandPaletteFade(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandSetVanish(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 target = VM_Read32(vm);
     u32 hide = VM_Read32(vm);
 
@@ -2079,7 +2079,7 @@ static BOOL BattleViewEffectVM_CommandSetVanish(VM *vm, void *env) {
 }
 
 BOOL BattleViewEffect_QueueCommands(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMWindowWork *data =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMWindowWork), TRUE, "btlv_effvm.c", 3659);
 
@@ -2100,7 +2100,7 @@ BOOL BattleViewEffect_QueueCommands(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCellActorAdd(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int index = VM_Read32(vm);
     u32 fileId = VM_Read32(vm);
     int pos = BattleViewEffectVM_GetTargetPosition(vm, VM_Read32(vm));
@@ -2122,7 +2122,7 @@ static BOOL BattleViewEffectVM_CommandCellActorAdd(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCellActorMove(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int index = VM_Read32(vm);
     int type = VM_Read32(vm);
     CellActorPosition pos;
@@ -2141,7 +2141,7 @@ static BOOL BattleViewEffectVM_CommandCellActorMove(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCellActorScale(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int index = VM_Read32(vm);
     int type = VM_Read32(vm);
     VecFx32 scale;
@@ -2161,7 +2161,7 @@ static BOOL BattleViewEffectVM_CommandCellActorScale(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCellActorSetAnim(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int index = VM_Read32(vm);
     int sequence = VM_Read32(vm);
 
@@ -2170,7 +2170,7 @@ static BOOL BattleViewEffectVM_CommandCellActorSetAnim(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCellActorPaletteFade(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int index = VM_Read32(vm);
     int start = VM_Read32(vm);
     int end = VM_Read32(vm);
@@ -2183,7 +2183,7 @@ static BOOL BattleViewEffectVM_CommandCellActorPaletteFade(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCellActorDelete(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int index = VM_Read32(vm);
 
     BattleViewCellActor_DeleteActor(BattleViewEffect_GetCellActor(), work->cellActorIndexes[index]);
@@ -2192,7 +2192,7 @@ static BOOL BattleViewEffectVM_CommandCellActorDelete(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandGauge(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 mode = VM_Read32(vm);
     int target = VM_Read32(vm);
     int targets[8];
@@ -2275,7 +2275,7 @@ static BOOL BattleViewEffectVM_CommandGauge(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandPlaySE(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 se = VM_Read32(vm);
     u32 player = VM_Read32(vm);
     int pan = VM_Read32(vm);
@@ -2291,7 +2291,7 @@ static BOOL BattleViewEffectVM_CommandPlaySE(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandStopSE(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     s32 player = VM_Read32(vm);
 
     if (player == EFFECT_VM_SE_STOP_ALL) {
@@ -2303,7 +2303,7 @@ static BOOL BattleViewEffectVM_CommandStopSE(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandPanSE(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     BattleViewEffectVMSeMoveWork *data =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMSeMoveWork), FALSE, "btlv_effvm.c", 4058);
     int from;
@@ -2334,7 +2334,7 @@ static BOOL BattleViewEffectVM_CommandPanSE(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMoveSE(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 player = VM_Read32(vm);
     u32 type = VM_Read32(vm);
     u32 param = VM_Read32(vm);
@@ -2350,7 +2350,7 @@ static BOOL BattleViewEffectVM_CommandMoveSE(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandWait(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->waitKind = VM_Read32(vm);
     VM_SetNativeCallback(vm, BattleViewEffectVM_WaitNative);
@@ -2359,7 +2359,7 @@ static BOOL BattleViewEffectVM_CommandWait(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandWaitFrames(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->waitTimer = VM_Read32(vm);
     VM_SetNativeCallback(vm, BattleViewEffectVM_WaitTimerNative);
@@ -2368,14 +2368,14 @@ static BOOL BattleViewEffectVM_CommandWaitFrames(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandSetYield(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->ret = VM_Read32(vm);
     return work->ret;
 }
 
 static BOOL BattleViewEffectVM_CommandIfVarConst(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int value = BattleViewEffectVM_GetVariable(work, VM_Read32(vm));
     int cond = VM_Read32(vm);
     int target = VM_Read32(vm);
@@ -2386,7 +2386,7 @@ static BOOL BattleViewEffectVM_CommandIfVarConst(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandIfVarVar(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int value = BattleViewEffectVM_GetVariable(work, VM_Read32(vm));
     int cond = VM_Read32(vm);
     int target = BattleViewEffectVM_GetVariable(work, VM_Read32(vm));
@@ -2437,7 +2437,7 @@ static void BattleViewEffectVM_JumpIf(VM *vm, int value, int target, int cond, i
 }
 
 static BOOL BattleViewEffectVM_CommandIfPokemonExists(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int pos = VM_Read32(vm);
     int value = VM_Read32(vm);
     int offset = VM_Read32(vm);
@@ -2449,21 +2449,21 @@ static BOOL BattleViewEffectVM_CommandIfPokemonExists(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandSetValue(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->value = VM_Read32(vm);
     return work->ret;
 }
 
 static BOOL BattleViewEffectVM_CommandLoadVar(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->value = BattleViewEffectVM_GetVariable(work, VM_Read32(vm));
     return work->ret;
 }
 
 static BOOL BattleViewEffectVM_CommandSetVar(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int id = VM_Read32(vm);
     int value = VM_Read32(vm);
 
@@ -2506,7 +2506,7 @@ static BOOL BattleViewEffectVM_CommandSetVar(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteEffect(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int type = VM_Read32(vm);
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
@@ -2522,14 +2522,14 @@ static BOOL BattleViewEffectVM_CommandMultiCellSpriteEffect(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteSwap(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     BattleViewMultiCellSprite_Transform(BattleViewEffect_GetMultiCellSprite(), work->defender, work->attacker);
     return work->ret;
 }
 
 static BOOL BattleViewEffectVM_CommandPlayCry(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int positions[8];
     int count = BattleViewEffectVM_GetTargetPositions(work, VM_Read32(vm), positions);
     int speed = VM_Read32(vm);
@@ -2583,14 +2583,14 @@ static BOOL BattleViewEffectVM_CommandPlayCry(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandSetBallSource(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->ballSource = VM_Read32(vm);
     return work->ret;
 }
 
 static BOOL BattleViewEffectVM_CommandBallAdd(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int index = VM_Read32(vm);
     int pos = BattleViewEffectVM_GetTargetPosition(vm, VM_Read32(vm));
     fx32 offsetX = VM_Read32(vm);
@@ -2620,7 +2620,7 @@ static BOOL BattleViewEffectVM_CommandBallAdd(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandCall(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 effect = VM_Read32(vm);
     u32 attacker = VM_Read32(vm);
     u32 defender = VM_Read32(vm);
@@ -2644,7 +2644,7 @@ static BOOL BattleViewEffectVM_CommandCall(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandReturn(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->callDepth--;
     GFL_HeapFree(work->script);
@@ -2657,7 +2657,7 @@ static BOOL BattleViewEffectVM_CommandReturn(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandJump(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int offset = VM_Read32(vm);
 
     VM_Jump(vm, vm->pc + offset);
@@ -2665,7 +2665,7 @@ static BOOL BattleViewEffectVM_CommandJump(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandWaitExternal(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->paused = TRUE;
     VM_SetNativeCallback(vm, BattleViewEffectVM_WaitResumeNative);
@@ -2674,7 +2674,7 @@ static BOOL BattleViewEffectVM_CommandWaitExternal(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandChangeScript(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int effect = VM_Read32(vm);
     void *script;
 
@@ -2692,7 +2692,7 @@ static BOOL BattleViewEffectVM_CommandChangeScript(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandWaitSide(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     u32 side = VM_Read32(vm);
     BattleViewEffectVMSideWork *data =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewEffectVMSideWork), FALSE, "btlv_effvm.c", 4883);
@@ -2706,14 +2706,14 @@ static BOOL BattleViewEffectVM_CommandWaitSide(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_CommandMultiCellSpriteReset(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     BattleViewEffect_SetPokemonReverse(VM_Read32(vm));
     return work->ret;
 }
 
 static BOOL BattleViewEffectVM_CommandEnd(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int i;
     BOOL visible;
 
@@ -2743,7 +2743,7 @@ static BOOL BattleViewEffectVM_CommandEnd(VM *vm, void *env) {
     VM_Halt(vm);
     work->ret = TRUE;
     if (work->bgMoved) {
-        BtlvScu *upperScreen = BattleViewEffect_GetUpperScreen();
+        BattleViewUpperScreen *upperScreen = BattleViewEffect_GetUpperScreen();
 
         if (upperScreen != NULL) {
             BattleViewUpperScreen_RestoreBG3(upperScreen);
@@ -2824,7 +2824,7 @@ static BOOL BattleViewEffectVM_CommandEnd(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_WaitNative(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
     int i;
     BattleViewMultiCellSpritePosition pos;
 
@@ -2940,14 +2940,14 @@ static BOOL BattleViewEffectVM_WaitNative(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_WaitTimerNative(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     work->waitTimer--;
     return work->waitTimer <= 0;
 }
 
 static BOOL BattleViewEffectVM_WaitResumeNative(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     if (work->paused) {
         return FALSE;
@@ -2956,7 +2956,7 @@ static BOOL BattleViewEffectVM_WaitResumeNative(VM *vm, void *env) {
 }
 
 static BOOL BattleViewEffectVM_WaitParticleLoadNative(VM *vm, void *env) {
-    BtlvEffvm *work = env;
+    BattleViewEffectVM *work = env;
 
     if (work->particleLoading) {
         return FALSE;
@@ -2964,7 +2964,7 @@ static BOOL BattleViewEffectVM_WaitParticleLoadNative(VM *vm, void *env) {
     return TRUE;
 }
 
-static int BattleViewEffectVM_GetTargetPositions(BtlvEffvm *work, int code, int *positions) {
+static int BattleViewEffectVM_GetTargetPositions(BattleViewEffectVM *work, int code, int *positions) {
     int count = 1;
     int rule;
     int i;
@@ -3162,7 +3162,7 @@ static int BattleViewEffectVM_GetTargetPositions(BtlvEffvm *work, int code, int 
     return count;
 }
 
-static int BattleViewEffectVM_GetDefenderPositions(BtlvEffvm *work, int unusedCode, int *positions) {
+static int BattleViewEffectVM_GetDefenderPositions(BattleViewEffectVM *work, int unusedCode, int *positions) {
     int count = 1;
     int rule;
     int i;
@@ -3281,7 +3281,7 @@ static int BattleViewEffectVM_GetDefenderPositions(BtlvEffvm *work, int unusedCo
 }
 
 static int BattleViewEffectVM_GetTargetPosition(VM *vm, int code) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
     int pos;
 
     switch (code) {
@@ -3361,7 +3361,7 @@ static int BattleViewEffectVM_GetTargetPosition(VM *vm, int code) {
     return BattleViewEffectVM_SwapSide(vm, pos);
 }
 
-static int BattleViewEffectVM_CheckPosition(BtlvEffvm *work, int pos) {
+static int BattleViewEffectVM_CheckPosition(BattleViewEffectVM *work, int pos) {
     if (BattleViewEffect_CheckExist(pos) == TRUE) {
         if (work->flipSides) {
             pos ^= 1;
@@ -3373,7 +3373,7 @@ static int BattleViewEffectVM_CheckPosition(BtlvEffvm *work, int pos) {
 }
 
 static int BattleViewEffectVM_SwapSide(VM *vm, int pos) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
 
     if (work->flipSides) {
         pos ^= 1;
@@ -3382,7 +3382,7 @@ static int BattleViewEffectVM_SwapSide(VM *vm, int pos) {
 }
 
 static int BattleViewEffectVM_GetDefenderForEmitter(VM *vm, int *pos) {
-    BtlvEffvm *work = VM_GetEnv(vm);
+    BattleViewEffectVM *work = VM_GetEnv(vm);
     int ret = BattleViewEffect_GetBattleStyle();
 
     *pos = work->defender;
@@ -3426,7 +3426,7 @@ static int BattleViewEffectVM_GetDefenderForEmitter(VM *vm, int *pos) {
     return ret;
 }
 
-static BOOL BattleViewEffectVM_FindOrAddParticleId(BtlvEffvm *work, u32 id, int *index) {
+static BOOL BattleViewEffectVM_FindOrAddParticleId(BattleViewEffectVM *work, u32 id, int *index) {
     int i;
     BOOL isNew = TRUE;
 
@@ -3448,11 +3448,11 @@ static BOOL BattleViewEffectVM_FindOrAddParticleId(BtlvEffvm *work, u32 id, int 
     return isNew;
 }
 
-static void BattleViewEffectVM_SetEmitterCount(BtlvEffvm *work, int index, void *resource) {
+static void BattleViewEffectVM_SetEmitterCount(BattleViewEffectVM *work, int index, void *resource) {
     work->emitterCounts[index] = ((u16 *)resource)[4];
 }
 
-static int BattleViewEffectVM_FindParticleId(BtlvEffvm *work, u32 id) {
+static int BattleViewEffectVM_FindParticleId(BattleViewEffectVM *work, u32 id) {
     int i;
 
     for (i = 0; i < EFFECT_VM_PARTICLE_CAPACITY; i++) {
@@ -3463,7 +3463,7 @@ static int BattleViewEffectVM_FindParticleId(BtlvEffvm *work, u32 id) {
     return i;
 }
 
-static u32 BattleViewEffectVM_GetEmitterCount(BtlvEffvm *work, int index) {
+static u32 BattleViewEffectVM_GetEmitterCount(BattleViewEffectVM *work, int index) {
     return work->emitterCounts[index];
 }
 
@@ -3623,7 +3623,7 @@ static void BattleViewEffectVM_InitEmitter(SPLEmitter *emitter) {
     }
     to.y += param->offset.y;
     if (param->motionType != EFFECT_VM_EMITTER_STILL) {
-        BtlvEffvm *work = VM_GetEnv(param->vm);
+        BattleViewEffectVM *work = VM_GetEnv(param->vm);
         BattleViewEffectVMEmitterMotionWork *data;
 
         work->allocs[work->allocCount] = GFL_HeapAllocate(
@@ -3868,7 +3868,7 @@ static void BattleViewEffectVM_DeleteParticle(ParticleSystem *particle) {
     GFL_HeapFree(data);
 }
 
-static void BattleViewEffectVM_ResetMultiCellSprite(BtlvEffvm *work) {
+static void BattleViewEffectVM_ResetMultiCellSprite(BattleViewEffectVM *work) {
     if (work->multiCellSpriteCameraMode == EFFECT_VM_MULTI_CELL_SPRITE_CAMERA_DEPTH) {
         BattleViewMultiCellSprite_ClearFlatAll(BattleViewEffect_GetMultiCellSprite());
     } else {
@@ -3894,7 +3894,7 @@ static void BattleViewEffectVM_PlaySENow(u32 se, u32 player, int pan, int pitch,
 }
 
 // A script variable; an unknown id returns whatever r0 holds, as the original does
-static u32 BattleViewEffectVM_GetVariable(BtlvEffvm *work, int id) {
+static u32 BattleViewEffectVM_GetVariable(BattleViewEffectVM *work, int id) {
     switch (id) {
     case EFFECT_VM_VAR_WEIGHT:
     case EFFECT_VM_VAR_WEIGHT + 1:
@@ -4032,7 +4032,7 @@ static u32 BattleViewEffectVM_GetVariable(BtlvEffvm *work, int id) {
     }
 }
 
-static void BattleViewEffectVM_AddEmitters(BtlvEffvm *work, BattleViewEffectVMEmitParam *param, int index,
+static void BattleViewEffectVM_AddEmitters(BattleViewEffectVM *work, BattleViewEffectVMEmitParam *param, int index,
                                            int resourceId) {
     int i;
     BattleViewEffectVMEmitParam *emit;
@@ -4109,7 +4109,7 @@ static void BattleViewEffectVM_AddEmitters(BtlvEffvm *work, BattleViewEffectVMEm
     }
 }
 
-static BOOL BattleViewEffectVM_AddCircleEmitter(VM *vm, BtlvEffvm *work, BOOL ortho) {
+static BOOL BattleViewEffectVM_AddCircleEmitter(VM *vm, BattleViewEffectVM *work, BOOL ortho) {
     int index = BattleViewEffectVM_FindParticleId(work, BattleViewEffectVM_GetBallParticleId(work, VM_Read32(vm)));
     int resourceId = VM_Read32(vm);
     int pos = 0;
@@ -4215,7 +4215,7 @@ static void BattleViewEffectVM_MulVec44(const VecFx32 *src, const MtxFx44 *mtx, 
     *w = (fx32)(sum >> FX32_SHIFT) + mtx->m[3][3];
 }
 
-static u32 BattleViewEffectVM_GetBallParticleId(BtlvEffvm *work, u32 id) {
+static u32 BattleViewEffectVM_GetBallParticleId(BattleViewEffectVM *work, u32 id) {
     u32 ball;
     u32 source = work->ballSource;
 
@@ -4252,7 +4252,7 @@ static u32 BattleViewEffectVM_GetBallParticleId(BtlvEffvm *work, u32 id) {
     return id;
 }
 
-static void BattleViewEffectVM_StartBgmFade(BtlvEffvm *work, fx32 start, fx32 end, int frames) {
+static void BattleViewEffectVM_StartBgmFade(BattleViewEffectVM *work, fx32 start, fx32 end, int frames) {
     BattleViewEffectVMBgmFadeWork *data;
 
     if (start > end) {
@@ -4274,7 +4274,7 @@ static void BattleViewEffectVM_StartBgmFade(BtlvEffvm *work, fx32 start, fx32 en
                              BATTLE_VIEW_EFFECT_TASK_SCRIPT);
 }
 
-static int BattleViewEffectVM_GetFreeVoiceSlot(BtlvEffvm *work) {
+static int BattleViewEffectVM_GetFreeVoiceSlot(BattleViewEffectVM *work) {
     int i;
 
     for (i = 0; i < EFFECT_VM_VOICE_CAPACITY; i++) {
@@ -4288,7 +4288,7 @@ static int BattleViewEffectVM_GetFreeVoiceSlot(BtlvEffvm *work) {
     return i;
 }
 
-static void BattleViewEffectVM_ResetMultiCellSpriteAll(BtlvEffvm *work) {
+static void BattleViewEffectVM_ResetMultiCellSpriteAll(BattleViewEffectVM *work) {
     BattleViewMultiCellSpritePosition i;
 
     for (i = BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_FIRST; i < BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_TRAINER; i++) {
@@ -4298,7 +4298,7 @@ static void BattleViewEffectVM_ResetMultiCellSpriteAll(BtlvEffvm *work) {
     }
 }
 
-static void BattleViewEffectVM_ClearMultiCellSpriteFlagAll(BtlvEffvm *work) {
+static void BattleViewEffectVM_ClearMultiCellSpriteFlagAll(BattleViewEffectVM *work) {
     BattleViewMultiCellSpritePosition i;
 
     for (i = BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_FIRST; i < BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_TRAINER; i++) {

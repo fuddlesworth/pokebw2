@@ -45,7 +45,7 @@ enum {
 };
 
 // The beacon of this machine, which the machines that scan see
-struct CtvtCommBeacon {
+struct XtransceiverCommCommBeacon {
     PlayerInfo player;
     u8 memberCount;
     u8 cameraEnabled : 1;
@@ -56,7 +56,7 @@ struct CtvtCommBeacon {
 
 // What each member tells the others about itself. The player's info is a copy of its bytes, so this is sent
 // without padding
-struct CtvtCommMemberInfo {
+struct XtransceiverCommCommMemberInfo {
     u8 playerInfo[sizeof(PlayerInfo)];
     u8 cameraEnabled;
     u8 canExchangePhotos;
@@ -124,48 +124,51 @@ typedef struct {
     u32 data[4];
 } XtransceiverCommGameData;
 
-CtvtComm *XtransceiverCommComm_Create(CommTvtWork *sys, HeapID heapId);
-void XtransceiverCommComm_Delete(CommTvtWork *sys, CtvtComm *comm);
-void XtransceiverCommComm_Update(CommTvtWork *sys, CtvtComm *comm);
-void XtransceiverCommComm_Disconnect(CommTvtWork *sys, CtvtComm *comm);
-BOOL XtransceiverCommComm_IsDone(CommTvtWork *sys, CtvtComm *comm);
-void XtransceiverCommComm_SetNextConnectType(CommTvtWork *sys, CtvtComm *comm, int type);
-int XtransceiverCommComm_GetConnectType(CommTvtWork *sys, CtvtComm *comm);
-void XtransceiverCommComm_SetParentMac(CommTvtWork *sys, CtvtComm *comm, const u8 *mac);
-BOOL XtransceiverCommComm_IsConnected(CommTvtWork *sys, CtvtComm *comm);
+XtransceiverCommComm *XtransceiverCommComm_Create(CommXtransceiverWork *sys, HeapID heapId);
+void XtransceiverCommComm_Delete(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+void XtransceiverCommComm_Update(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+void XtransceiverCommComm_Disconnect(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+BOOL XtransceiverCommComm_IsDone(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+void XtransceiverCommComm_SetNextConnectType(CommXtransceiverWork *sys, XtransceiverCommComm *comm, int type);
+int XtransceiverCommComm_GetConnectType(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+void XtransceiverCommComm_SetParentMac(CommXtransceiverWork *sys, XtransceiverCommComm *comm, const u8 *mac);
+BOOL XtransceiverCommComm_IsConnected(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
 // Whether mac is one of the machines the beacon invites
-BOOL XtransceiverCommComm_IsInvited(const CtvtCommBeacon *beacon, const u8 *mac);
-void XtransceiverCommComm_SendZoom(CommTvtWork *sys, CtvtComm *comm, BOOL zoomed);
-BOOL XtransceiverCommComm_SendPacket(CommTvtWork *sys, CtvtComm *comm, u8 type, u32 value);
-BOOL XtransceiverCommComm_SendPacketAll(CommTvtWork *sys, CtvtComm *comm, u8 type, u32 value);
-BOOL XtransceiverCommComm_SendPacketData(CommTvtWork *sys, CtvtComm *comm, u8 type, const void *value);
-BOOL XtransceiverCommComm_SendVoice(CommTvtWork *sys, CtvtComm *comm, XtransceiverCommVoicePacket *packet);
-void XtransceiverCommComm_QueueGameCommand(CommTvtWork *sys, CtvtComm *comm, u16 command);
-void XtransceiverCommComm_QueueGamePacket(CtvtComm *comm, XtransceiverCommGamePacket packet, u8 type);
-void XtransceiverCommComm_QueueGameData(CtvtComm *comm, XtransceiverCommGameData data);
-void XtransceiverCommComm_ScanInvited(CommTvtWork *sys, CtvtComm *comm);
-void XtransceiverCommComm_ScanAll(CommTvtWork *sys, CtvtComm *comm);
-void XtransceiverCommComm_ScanNone(CommTvtWork *sys, CtvtComm *comm);
-void XtransceiverCommComm_ResetSession(CommTvtWork *sys, CtvtComm *comm);
-void XtransceiverCommComm_StartSync(CommTvtWork *sys, CtvtComm *comm, int no);
-BOOL XtransceiverCommComm_IsSynced(CommTvtWork *sys, CtvtComm *comm, int no);
-u8 XtransceiverCommComm_GetSelfNetId(CommTvtWork *sys, CtvtComm *comm);
+BOOL XtransceiverCommComm_IsInvited(const XtransceiverCommCommBeacon *beacon, const u8 *mac);
+void XtransceiverCommComm_SendZoom(CommXtransceiverWork *sys, XtransceiverCommComm *comm, BOOL zoomed);
+BOOL XtransceiverCommComm_SendPacket(CommXtransceiverWork *sys, XtransceiverCommComm *comm, u8 type, u32 value);
+BOOL XtransceiverCommComm_SendPacketAll(CommXtransceiverWork *sys, XtransceiverCommComm *comm, u8 type, u32 value);
+BOOL XtransceiverCommComm_SendPacketData(CommXtransceiverWork *sys, XtransceiverCommComm *comm, u8 type,
+                                         const void *value);
+BOOL XtransceiverCommComm_SendVoice(CommXtransceiverWork *sys, XtransceiverCommComm *comm,
+                                    XtransceiverCommVoicePacket *packet);
+void XtransceiverCommComm_QueueGameCommand(CommXtransceiverWork *sys, XtransceiverCommComm *comm, u16 command);
+void XtransceiverCommComm_QueueGamePacket(XtransceiverCommComm *comm, XtransceiverCommGamePacket packet, u8 type);
+void XtransceiverCommComm_QueueGameData(XtransceiverCommComm *comm, XtransceiverCommGameData data);
+void XtransceiverCommComm_ScanInvited(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+void XtransceiverCommComm_ScanAll(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+void XtransceiverCommComm_ScanNone(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+void XtransceiverCommComm_ResetSession(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+void XtransceiverCommComm_StartSync(CommXtransceiverWork *sys, XtransceiverCommComm *comm, int no);
+BOOL XtransceiverCommComm_IsSynced(CommXtransceiverWork *sys, XtransceiverCommComm *comm, int no);
+u8 XtransceiverCommComm_GetSelfNetId(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
 // The member talking, or XTRANSCEIVER_COMM_COMM_NONE
-u8 XtransceiverCommComm_GetTalker(CommTvtWork *sys, CtvtComm *comm);
-u8 XtransceiverCommComm_GetGameCharacter(CommTvtWork *sys, CtvtComm *comm, u8 index);
-BOOL XtransceiverCommComm_IsVoiceBusy(CommTvtWork *sys, CtvtComm *comm);
-CtvtCommBeacon *XtransceiverCommComm_GetBeacon(CommTvtWork *sys, CtvtComm *comm);
-XtransceiverCommVoicePacket *XtransceiverCommComm_GetVoicePacket(CommTvtWork *sys, CtvtComm *comm);
-BOOL XtransceiverCommComm_IsMemberInfoReceived(CommTvtWork *sys, CtvtComm *comm, u8 member);
-CtvtCommMemberInfo *XtransceiverCommComm_GetMemberInfo(CommTvtWork *sys, CtvtComm *comm, u8 member);
-CtvtCommMemberInfo *XtransceiverCommComm_GetSelfInfo(CommTvtWork *sys, CtvtComm *comm);
-BOOL XtransceiverCommComm_IsMemberActive(CommTvtWork *sys, CtvtComm *comm, u8 member);
-BOOL XtransceiverCommComm_HasMemberCamera(CommTvtWork *sys, CtvtComm *comm, u8 member);
-BOOL XtransceiverCommComm_CanMemberExchangePhotos(CommTvtWork *sys, CtvtComm *comm, u8 member);
-DrawCommand *XtransceiverCommComm_GetDrawSlot(CommTvtWork *sys, CtvtComm *comm, BOOL *full);
-void XtransceiverCommComm_CommitDrawSlot(CommTvtWork *sys, CtvtComm *comm);
-void XtransceiverCommComm_StartInviteTimer(CommTvtWork *sys, CtvtComm *comm);
-BOOL XtransceiverCommComm_IsInviteTimerDone(CommTvtWork *sys, CtvtComm *comm);
-BOOL XtransceiverCommComm_CanSendVoice(CommTvtWork *sys, CtvtComm *comm);
+u8 XtransceiverCommComm_GetTalker(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+u8 XtransceiverCommComm_GetGameCharacter(CommXtransceiverWork *sys, XtransceiverCommComm *comm, u8 index);
+BOOL XtransceiverCommComm_IsVoiceBusy(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+XtransceiverCommCommBeacon *XtransceiverCommComm_GetBeacon(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+XtransceiverCommVoicePacket *XtransceiverCommComm_GetVoicePacket(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+BOOL XtransceiverCommComm_IsMemberInfoReceived(CommXtransceiverWork *sys, XtransceiverCommComm *comm, u8 member);
+XtransceiverCommCommMemberInfo *XtransceiverCommComm_GetMemberInfo(CommXtransceiverWork *sys,
+                                                                   XtransceiverCommComm *comm, u8 member);
+XtransceiverCommCommMemberInfo *XtransceiverCommComm_GetSelfInfo(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+BOOL XtransceiverCommComm_IsMemberActive(CommXtransceiverWork *sys, XtransceiverCommComm *comm, u8 member);
+BOOL XtransceiverCommComm_HasMemberCamera(CommXtransceiverWork *sys, XtransceiverCommComm *comm, u8 member);
+BOOL XtransceiverCommComm_CanMemberExchangePhotos(CommXtransceiverWork *sys, XtransceiverCommComm *comm, u8 member);
+DrawCommand *XtransceiverCommComm_GetDrawSlot(CommXtransceiverWork *sys, XtransceiverCommComm *comm, BOOL *full);
+void XtransceiverCommComm_CommitDrawSlot(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+void XtransceiverCommComm_StartInviteTimer(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+BOOL XtransceiverCommComm_IsInviteTimerDone(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
+BOOL XtransceiverCommComm_CanSendVoice(CommXtransceiverWork *sys, XtransceiverCommComm *comm);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_H

@@ -23,7 +23,7 @@ typedef struct {
     CellActorUnit *unit;
 } XtransceiverCommGameCameraCellActor;
 
-struct CtvtGameCamGraphic {
+struct XtransceiverCommGameCameraGraphic {
     XtransceiverCommGameCameraBG bg;
     XtransceiverCommGameCameraCellActor cellActor;
     u32 unk8;
@@ -97,11 +97,11 @@ static const XtransceiverCommGameCameraBGSetup sXtransceiverCommGameCameraBGSetu
       TRUE },
 };
 
-CtvtGameCamGraphic *XtransceiverCommGameCameraGraphic_Create(u32 layout, HeapID heapId) {
-    CtvtGameCamGraphic *graphic =
-        GFL_HeapAllocate(heapId, sizeof(CtvtGameCamGraphic), FALSE, "ctvt_game_cam_graphic.c", 436);
+XtransceiverCommGameCameraGraphic *XtransceiverCommGameCameraGraphic_Create(u32 layout, HeapID heapId) {
+    XtransceiverCommGameCameraGraphic *graphic =
+        GFL_HeapAllocate(heapId, sizeof(XtransceiverCommGameCameraGraphic), FALSE, "ctvt_game_cam_graphic.c", 436);
 
-    MI_CpuFill8(graphic, 0, sizeof(CtvtGameCamGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(XtransceiverCommGameCameraGraphic));
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GFL_BGSystemInitVRAM(GX_VRAM_NONE);
@@ -116,7 +116,7 @@ CtvtGameCamGraphic *XtransceiverCommGameCameraGraphic_Create(u32 layout, HeapID 
     return graphic;
 }
 
-void XtransceiverCommGameCameraGraphic_Free(CtvtGameCamGraphic *graphic) {
+void XtransceiverCommGameCameraGraphic_Free(XtransceiverCommGameCameraGraphic *graphic) {
     XtransceiverCommGameCameraCellActor_Free(&graphic->cellActor);
     XtransceiverCommGameCameraBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
@@ -124,11 +124,11 @@ void XtransceiverCommGameCameraGraphic_Free(CtvtGameCamGraphic *graphic) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    MI_CpuFill8(graphic, 0, sizeof(CtvtGameCamGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(XtransceiverCommGameCameraGraphic));
     GFL_HeapFree(graphic);
 }
 
-CellActorUnit *XtransceiverCommGameCameraGraphic_GetCellActorUnit(CtvtGameCamGraphic *graphic) {
+CellActorUnit *XtransceiverCommGameCameraGraphic_GetCellActorUnit(XtransceiverCommGameCameraGraphic *graphic) {
     return XtransceiverCommGameCameraCellActor_GetUnit(&graphic->cellActor);
 }
 

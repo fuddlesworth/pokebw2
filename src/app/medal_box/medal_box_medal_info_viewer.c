@@ -125,13 +125,13 @@ struct MedalInfoViewer {
     u16 state;
     u16 subState;
     PrintQueue *printQueue;
-    BmpWin *window;
+    BmpWindow *window;
     PrintWindow printWindow;
     Font *fontText;
     Font *fontLabel;
-    MsgData *messageMain;
-    MsgData *messageMedalNames;
-    MsgData *messageDescriptions;
+    MessageData *messageMain;
+    MessageData *messageMedalNames;
+    MessageData *messageDescriptions;
     // Whether the window's text is still being printed
     BOOL printing;
     // The scroll of the background, in fixed point
@@ -642,8 +642,8 @@ static void MedalInfoViewer_PrintQueueExit(MedalInfoViewer *viewer) {
 // Prints the title, the medal count, the medal's name and description, and for a Join Avenue visitor the date
 static void MedalInfoViewer_PrintMedal(MedalInfoViewer *viewer) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(viewer->heapId);
-    StrBuf *buf = GFL_StringBufCreate(49, viewer->heapId);
-    StrBuf *fmt = GFL_MessageDataLoadStringBufferNew(viewer->messageMain, MedalInfoViewer_Text_SMedalRally);
+    StringBuf *buf = GFL_StringBufCreate(49, viewer->heapId);
+    StringBuf *fmt = GFL_MessageDataLoadStringBufferNew(viewer->messageMain, MedalInfoViewer_Text_SMedalRally);
 
     GFL_WordSetSetStringBuffer(wordSet, 0, viewer->entry->name, 0, 1, 2);
     GFL_WordSetFormatStringBuffer(wordSet, buf, fmt);
@@ -702,8 +702,8 @@ static void MedalInfoViewer_PrintMedal(MedalInfoViewer *viewer) {
 // Prints the title and the medal count of an entry with no medal
 static void MedalInfoViewer_PrintNoMedal(MedalInfoViewer *viewer) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(viewer->heapId);
-    StrBuf *buf = GFL_StringBufCreate(49, viewer->heapId);
-    StrBuf *fmt = GFL_MessageDataLoadStringBufferNew(viewer->messageMain, MedalInfoViewer_Text_SMedalRally);
+    StringBuf *buf = GFL_StringBufCreate(49, viewer->heapId);
+    StringBuf *fmt = GFL_MessageDataLoadStringBufferNew(viewer->messageMain, MedalInfoViewer_Text_SMedalRally);
 
     GFL_WordSetSetStringBuffer(wordSet, 0, viewer->entry->name, 0, 1, 2);
     GFL_WordSetFormatStringBuffer(wordSet, buf, fmt);

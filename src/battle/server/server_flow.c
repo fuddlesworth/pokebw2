@@ -75,11 +75,12 @@ enum {
     BATTLE_TURN_CHECK_SEQUENCE_DONE = 6,
 };
 
-BtlServerFlow *BattleServerFlow_Create(BtlServer *server, BtlMainModule *mainModule, BtlPokeCon *pokemonCon,
-                                       BtlServerCmdQueue *queue, u32 commCompetitor, HeapID heapId) {
-    BtlServerFlow *flow;
+BattleServerFlow *BattleServerFlow_Create(BattleServer *server, BattleMainModule *mainModule,
+                                          BattlePokemonCon *pokemonCon, BattleServerCommandQueue *queue,
+                                          u32 commCompetitor, HeapID heapId) {
+    BattleServerFlow *flow;
 
-    flow = GFL_HeapAllocate(heapId, sizeof(BtlServerFlow), TRUE, "btl_server_flow.c", 583);
+    flow = GFL_HeapAllocate(heapId, sizeof(BattleServerFlow), TRUE, "btl_server_flow.c", 583);
     flow->server = server;
     flow->pokemonCon = pokemonCon;
     flow->mainModule = mainModule;
@@ -94,11 +95,11 @@ BtlServerFlow *BattleServerFlow_Create(BtlServer *server, BtlMainModule *mainMod
     return flow;
 }
 
-void BattleServerFlow_ResetSystem(BtlServerFlow *flow) {
+void BattleServerFlow_ResetSystem(BattleServerFlow *flow) {
     BattleServerFlow_InitWork(flow);
 }
 
-void BattleServerFlow_InitWork(BtlServerFlow *flow) {
+void BattleServerFlow_InitWork(BattleServerFlow *flow) {
     BattleEvent_Init();
     FieldStatusInit(0);
     BattleMoveRecord_Init(&flow->moveRecord);
@@ -130,13 +131,13 @@ void BattleServerFlow_InitWork(BtlServerFlow *flow) {
     flow->reservedFlag6 = 0;
 }
 
-void BattleServerFlow_Delete(BtlServerFlow *flow) {
+void BattleServerFlow_Delete(BattleServerFlow *flow) {
     GFL_ArcToolFree(flow->evolutionData);
     GFL_HeapFree(flow);
 }
 
-BOOL BattleServerFlow_StartBattle(BtlServerFlow *flow) {
-    BtlServerCmdQueue *queue;
+BOOL BattleServerFlow_StartBattle(BattleServerFlow *flow) {
+    BattleServerCommandQueue *queue;
     u8 weather;
     u32 clientId;
     BOOL result;
@@ -177,12 +178,12 @@ BOOL BattleServerFlow_StartBattle(BtlServerFlow *flow) {
     return result;
 }
 
-void BattleServerFlow_PrepareTurn(BtlServerFlow *flow) {
+void BattleServerFlow_PrepareTurn(BattleServerFlow *flow) {
     flow->runStarted = 0;
     flow->nextAction = 0;
 }
 
-u32 BattleServerFlow_RunTurn(BtlServerFlow *flow, BattleClientActions *clientActions) {
+u32 BattleServerFlow_RunTurn(BattleServerFlow *flow, BattleClientActions *clientActions) {
     u32 i;
 
     flow->result = BATTLE_FLOW_RESULT_NONE;
@@ -204,7 +205,7 @@ u32 BattleServerFlow_RunTurn(BtlServerFlow *flow, BattleClientActions *clientAct
     return flow->result;
 }
 
-void ServerControl_ClearRechargeFlags(BtlServerFlow *flow) {
+void ServerControl_ClearRechargeFlags(BattleServerFlow *flow) {
     BattleFlowMonIter iter;
     BattleMon *mon;
 
@@ -216,11 +217,11 @@ void ServerControl_ClearRechargeFlags(BtlServerFlow *flow) {
     }
 }
 
-void BattleServerFlow_PrepareMidTurnSwitch(BtlServerFlow *flow) {
+void BattleServerFlow_PrepareMidTurnSwitch(BattleServerFlow *flow) {
     flow->runStarted = 0;
 }
 
-u32 BattleServerFlow_RunMidTurnSwitch(BtlServerFlow *flow, BattleClientActions *clientActions) {
+u32 BattleServerFlow_RunMidTurnSwitch(BattleServerFlow *flow, BattleClientActions *clientActions) {
     flow->result = BATTLE_FLOW_RESULT_NONE;
     BattleServerCommandQueue_Init(flow->queue);
     if (flow->runStarted == 0) {
@@ -237,11 +238,11 @@ u32 BattleServerFlow_RunMidTurnSwitch(BtlServerFlow *flow, BattleClientActions *
     return flow->result;
 }
 
-void BattleServerFlow_PrepareFaintSwitch(BtlServerFlow *flow) {
+void BattleServerFlow_PrepareFaintSwitch(BattleServerFlow *flow) {
     flow->runStarted = 0;
 }
 
-u32 BattleServerFlow_RunFaintSwitch(BtlServerFlow *flow, BattleClientActions *clientActions) {
+u32 BattleServerFlow_RunFaintSwitch(BattleServerFlow *flow, BattleClientActions *clientActions) {
     u32 i;
     u32 sideEffects;
 
@@ -293,7 +294,7 @@ u32 BattleServerFlow_RunFaintSwitch(BtlServerFlow *flow, BattleClientActions *cl
     return BATTLE_FLOW_RESULT_BATTLE_END;
 }
 
-u32 ActionOrder_Run(BtlServerFlow *flow, u32 i) {
+u32 ActionOrder_Run(BattleServerFlow *flow, u32 i) {
     u8 fainted;
     u32 previousAction;
     u32 action;
@@ -360,7 +361,7 @@ static inline u16 ActionOrder_GetMove(const ActionOrderEntry *entry) {
     return BattleAction_GetMove(&entry->action);
 }
 
-void ActionOrder_RecalcAndSort(BtlServerFlow *flow, ActionOrderEntry *order, u32 count) {
+void ActionOrder_RecalcAndSort(BattleServerFlow *flow, ActionOrderEntry *order, u32 count) {
     u32 i;
     u32 action;
     u16 move;
@@ -390,7 +391,7 @@ void ActionOrder_RecalcAndSort(BtlServerFlow *flow, ActionOrderEntry *order, u32
     ActionOrder_Sort(order, count);
 }
 
-BOOL ServerControl_MidTurnSwitchIn(BtlServerFlow *flow, BattleClientActions *clientActions) {
+BOOL ServerControl_MidTurnSwitchIn(BattleServerFlow *flow, BattleClientActions *clientActions) {
     u32 clientId;
     u32 count;
     u32 i;
@@ -411,7 +412,7 @@ BOOL ServerControl_MidTurnSwitchIn(BtlServerFlow *flow, BattleClientActions *cli
     return ServerControl_CheckExpGain(flow);
 }
 
-BOOL ServerControl_CheckMatchup(BtlServerFlow *flow) {
+BOOL ServerControl_CheckMatchup(BattleServerFlow *flow) {
     u8 hasMons[2];
     u32 i;
     BattleParty *party;
@@ -444,7 +445,7 @@ BOOL ServerControl_CheckMatchup(BtlServerFlow *flow) {
     return FALSE;
 }
 
-BOOL ServerControl_PlayerSideHasMons(BtlServerFlow *flow) {
+BOOL ServerControl_PlayerSideHasMons(BattleServerFlow *flow) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -458,7 +459,7 @@ BOOL ServerControl_PlayerSideHasMons(BtlServerFlow *flow) {
     return FALSE;
 }
 
-u32 BattleServerFlow_TryEscape(BtlServerFlow *flow) {
+u32 BattleServerFlow_TryEscape(BattleServerFlow *flow) {
     BattleMon *mon;
     u32 result;
 
@@ -471,7 +472,7 @@ u32 BattleServerFlow_TryEscape(BtlServerFlow *flow) {
     return result;
 }
 
-BOOL ServerControl_RunBagModeSetup(BtlServerFlow *flow) {
+BOOL ServerControl_RunBagModeSetup(BattleServerFlow *flow) {
     BOOL result;
 
     result = FALSE;
@@ -483,7 +484,7 @@ BOOL ServerControl_RunBagModeSetup(BtlServerFlow *flow) {
     return result;
 }
 
-void ServerControl_PushBagModePositions(BtlServerFlow *flow) {
+void ServerControl_PushBagModePositions(BattleServerFlow *flow) {
     u32 i;
     u32 count;
     u8 clientIds[4];
@@ -502,7 +503,7 @@ void ServerControl_PushBagModePositions(BtlServerFlow *flow) {
     }
 }
 
-void ServerControl_Rotation(BtlServerFlow *flow, u8 clientId, u8 slot) {
+void ServerControl_Rotation(BattleServerFlow *flow, u8 clientId, u8 slot) {
     BattleParty *party;
     BattleMon *outMon;
     BattleMon *inMon;
@@ -530,7 +531,7 @@ void ServerControl_Rotation(BtlServerFlow *flow, u8 clientId, u8 slot) {
     }
 }
 
-BOOL ServerControl_RequestChangeForEmptyPosition(BtlServerFlow *flow, BattleFlowClientList *list) {
+BOOL ServerControl_RequestChangeForEmptyPosition(BattleServerFlow *flow, BattleFlowClientList *list) {
     BOOL result;
     u8 clientId;
     u8 count;
@@ -552,15 +553,15 @@ BOOL ServerControl_RequestChangeForEmptyPosition(BtlServerFlow *flow, BattleFlow
     return result;
 }
 
-BattleClientIDList *BattleServerFlow_GetClientIDList(BtlServerFlow *flow) {
+BattleClientIDList *BattleServerFlow_GetClientIDList(BattleServerFlow *flow) {
     return &flow->clientIdList;
 }
 
-u8 ServerControl_GetChosenSlot(BtlServerFlow *flow) {
+u8 ServerControl_GetChosenSlot(BattleServerFlow *flow) {
     return flow->capturePosition;
 }
 
-void ServerControl_BeforeFirstFight(BtlServerFlow *flow) {
+void ServerControl_BeforeFirstFight(BattleServerFlow *flow) {
     u32 state;
     u32 i;
     u16 move;
@@ -580,7 +581,7 @@ void ServerControl_BeforeFirstFight(BtlServerFlow *flow) {
     PopState(&flow->actionState, state, 0x5aa);
 }
 
-u8 ActionOrder_Build(BtlServerFlow *flow, BattleClientActions *clientActions, ActionOrderEntry *order, u8 max) {
+u8 ActionOrder_Build(BattleServerFlow *flow, BattleClientActions *clientActions, ActionOrderEntry *order, u8 max) {
     u16 speed;
     BattleMon *mon;
     u32 state;
@@ -714,7 +715,7 @@ void ActionOrder_Sort(ActionOrderEntry *order, u32 count) {
     }
 }
 
-u8 ServerEvent_GetMovePriority(BtlServerFlow *flow, u16 move, BattleMon *mon) {
+u8 ServerEvent_GetMovePriority(BattleServerFlow *flow, u16 move, BattleMon *mon) {
     u8 priority;
 
     priority = PML_MoveGetParam(move, MOVE_PARAM_PRIORITY) + 7;
@@ -728,7 +729,7 @@ u8 ServerEvent_GetMovePriority(BtlServerFlow *flow, u16 move, BattleMon *mon) {
     return priority;
 }
 
-u16 ServerEvent_CalculateSpeed(BtlServerFlow *flow, BattleMon *mon, BOOL flag) {
+u16 ServerEvent_CalculateSpeed(BattleServerFlow *flow, BattleMon *mon, BOOL flag) {
     u32 speed;
 
     speed = GetBattleMonStat(mon, BATTLEMON_SPEED);
@@ -754,7 +755,7 @@ u16 ServerEvent_CalculateSpeed(BtlServerFlow *flow, BattleMon *mon, BOOL flag) {
 }
 
 // Function name from swan.
-ActionOrderEntry *ActionOrder_SearchByMonID(BtlServerFlow *flow, u8 monId) {
+ActionOrderEntry *ActionOrder_SearchByMonID(BattleServerFlow *flow, u8 monId) {
     u32 i;
 
     for (i = 0; i < flow->actionOrderCount; i++) {
@@ -765,7 +766,7 @@ ActionOrderEntry *ActionOrder_SearchByMonID(BtlServerFlow *flow, u8 monId) {
     return NULL;
 }
 
-ActionOrderEntry *ActionOrder_SearchNextByMonID(BtlServerFlow *flow, ActionOrderEntry *after, u8 monId) {
+ActionOrderEntry *ActionOrder_SearchNextByMonID(BattleServerFlow *flow, ActionOrderEntry *after, u8 monId) {
     u32 i;
 
     for (i = 0; i < flow->actionOrderCount; i++) {
@@ -782,7 +783,7 @@ ActionOrderEntry *ActionOrder_SearchNextByMonID(BtlServerFlow *flow, ActionOrder
     return NULL;
 }
 
-ActionOrderEntry *ActionOrder_SearchByMoveID(BtlServerFlow *flow, u16 moveId, u8 start) {
+ActionOrderEntry *ActionOrder_SearchByMoveID(BattleServerFlow *flow, u16 moveId, u8 start) {
     u32 i;
 
     for (i = start; i < flow->actionOrderCount; i++) {
@@ -794,7 +795,7 @@ ActionOrderEntry *ActionOrder_SearchByMoveID(BtlServerFlow *flow, u16 moveId, u8
     return NULL;
 }
 
-ActionOrderEntry *ActionOrder_SearchAllyByMove(BtlServerFlow *flow, u16 move, u8 monId, u8 target) {
+ActionOrderEntry *ActionOrder_SearchAllyByMove(BattleServerFlow *flow, u16 move, u8 monId, u8 target) {
     ActionOrderEntry *entry;
 
     entry = ActionOrder_SearchByMoveID(flow, move, 0);
@@ -807,7 +808,7 @@ ActionOrderEntry *ActionOrder_SearchAllyByMove(BtlServerFlow *flow, u16 move, u8
     return NULL;
 }
 
-u8 ActionOrder_GetIndex(BtlServerFlow *flow, ActionOrderEntry *entry) {
+u8 ActionOrder_GetIndex(BattleServerFlow *flow, ActionOrderEntry *entry) {
     s32 i;
 
     for (i = 0; i < flow->actionOrderCount; i++) {
@@ -818,7 +819,7 @@ u8 ActionOrder_GetIndex(BtlServerFlow *flow, ActionOrderEntry *entry) {
     return flow->actionOrderCount;
 }
 
-s32 ActionOrderTool_Interrupt(BtlServerFlow *flow, ActionOrderEntry *entry, s32 start) {
+s32 ActionOrderTool_Interrupt(BattleServerFlow *flow, ActionOrderEntry *entry, s32 start) {
     s32 from;
     s32 to;
     s32 i;
@@ -850,7 +851,7 @@ s32 ActionOrderTool_Interrupt(BtlServerFlow *flow, ActionOrderEntry *entry, s32 
     return -1;
 }
 
-void ActionOrderTool_SendToLast(BtlServerFlow *flow, ActionOrderEntry *entry) {
+void ActionOrderTool_SendToLast(BattleServerFlow *flow, ActionOrderEntry *entry) {
     s32 from;
     s32 i;
 
@@ -870,7 +871,7 @@ void ActionOrderTool_SendToLast(BtlServerFlow *flow, ActionOrderEntry *entry) {
     }
 }
 
-u32 ActionOrder_Proc(BtlServerFlow *flow, ActionOrderEntry *entry) {
+u32 ActionOrder_Proc(BattleServerFlow *flow, ActionOrderEntry *entry) {
     BattleMon *mon;
     BattleAction action;
     u32 state;
@@ -946,7 +947,7 @@ u32 ActionOrder_Proc(BtlServerFlow *flow, ActionOrderEntry *entry) {
     return 0;
 }
 
-void ServerControl_ActionStart(BtlServerFlow *flow, BattleMon *mon, u32 action) {
+void ServerControl_ActionStart(BattleServerFlow *flow, BattleMon *mon, u32 action) {
     u32 state;
 
     state = PushState(&flow->actionState, 0x85e);
@@ -954,7 +955,7 @@ void ServerControl_ActionStart(BtlServerFlow *flow, BattleMon *mon, u32 action) 
     PopState(&flow->actionState, state, 0x861);
 }
 
-void ServerEvent_ActionStart(BtlServerFlow *flow, BattleMon *mon, u32 action) {
+void ServerEvent_ActionStart(BattleServerFlow *flow, BattleMon *mon, u32 action) {
     BattleEventVar_Push(0x86e);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_ACTION, action);
@@ -962,7 +963,7 @@ void ServerEvent_ActionStart(BtlServerFlow *flow, BattleMon *mon, u32 action) {
     BattleEventVar_Pop(0x872);
 }
 
-void ServerEvent_ActionEnd(BtlServerFlow *flow, BattleMon *mon, u32 action) {
+void ServerEvent_ActionEnd(BattleServerFlow *flow, BattleMon *mon, u32 action) {
     BattleEventVar_Push(0x87e);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_ACTION, action);
@@ -970,7 +971,7 @@ void ServerEvent_ActionEnd(BtlServerFlow *flow, BattleMon *mon, u32 action) {
     BattleEventVar_Pop(0x882);
 }
 
-u32 ServerControl_CheckObedience(BtlServerFlow *flow, BattleMon *mon) {
+u32 ServerControl_CheckObedience(BattleServerFlow *flow, BattleMon *mon) {
     PartyPkm *src;
     PlayerInfo *player;
     u32 badges;
@@ -1014,7 +1015,7 @@ u32 ServerControl_CheckObedience(BtlServerFlow *flow, BattleMon *mon) {
     return OBEDIENCE_OBEYS;
 }
 
-BOOL ServerEvent_CheckSleepPrevented(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerEvent_CheckSleepPrevented(BattleServerFlow *flow, BattleMon *mon) {
     BOOL result;
 
     BattleEventVar_Push(0x8e0);
@@ -1026,7 +1027,7 @@ BOOL ServerEvent_CheckSleepPrevented(BtlServerFlow *flow, BattleMon *mon) {
     return result;
 }
 
-BOOL ActionOrder_InterruptProc(BtlServerFlow *flow, u8 monId, u8 targetId) {
+BOOL ActionOrder_InterruptProc(BattleServerFlow *flow, u8 monId, u8 targetId) {
     ActionOrderEntry *entry;
 
     entry = ActionOrder_SearchByMonID(flow, monId);
@@ -1050,7 +1051,7 @@ BOOL ActionOrder_InterruptProc(BtlServerFlow *flow, u8 monId, u8 targetId) {
 }
 
 // Function names from swan.
-BOOL ActionOrder_InterruptReserve(BtlServerFlow *flow, u8 monId) {
+BOOL ActionOrder_InterruptReserve(BattleServerFlow *flow, u8 monId) {
     ActionOrderEntry *entry;
 
     entry = ActionOrder_SearchByMonID(flow, monId);
@@ -1060,7 +1061,7 @@ BOOL ActionOrder_InterruptReserve(BtlServerFlow *flow, u8 monId) {
     return FALSE;
 }
 
-BOOL ActionOrder_InterruptReserveByMove(BtlServerFlow *flow, u16 moveId) {
+BOOL ActionOrder_InterruptReserveByMove(BattleServerFlow *flow, u16 moveId) {
     u32 start;
     BOOL didInterrupt;
     ActionOrderEntry *entry;
@@ -1081,7 +1082,7 @@ BOOL ActionOrder_InterruptReserveByMove(BtlServerFlow *flow, u16 moveId) {
     return didInterrupt;
 }
 
-BOOL ActionOrder_SendToLast(BtlServerFlow *flow, u8 monId) {
+BOOL ActionOrder_SendToLast(BattleServerFlow *flow, u8 monId) {
     ActionOrderEntry *entry;
 
     entry = ActionOrder_SearchByMonID(flow, monId);
@@ -1092,7 +1093,7 @@ BOOL ActionOrder_SendToLast(BtlServerFlow *flow, u8 monId) {
     return FALSE;
 }
 
-void ActionOrder_ForceDone(BtlServerFlow *flow, u8 monId) {
+void ActionOrder_ForceDone(BattleServerFlow *flow, u8 monId) {
     ActionOrderEntry *entry;
 
     entry = ActionOrder_SearchByMonID(flow, monId);
@@ -1110,7 +1111,7 @@ void BattleMoveEffectState_Init(BattleMoveEffectState *targets) {
     targets->animShown = 0;
 }
 
-void BattleMoveEffectState_SetTargets(BattleMoveEffectState *targets, BtlServerFlow *flow, BattleMon *mon,
+void BattleMoveEffectState_SetTargets(BattleMoveEffectState *targets, BattleServerFlow *flow, BattleMon *mon,
                                       BattleMonSet *monSet) {
     u32 count;
 
@@ -1124,7 +1125,7 @@ void BattleMoveEffectState_SetTargets(BattleMoveEffectState *targets, BtlServerF
     }
 }
 
-void BattleFlowMonIter_Init(BattleFlowMonIter *iter, BtlServerFlow *flow) {
+void BattleFlowMonIter_Init(BattleFlowMonIter *iter, BattleServerFlow *flow) {
     u8 clientId;
     BattleServerClient *client;
     u8 i;
@@ -1149,13 +1150,13 @@ void BattleFlowMonIter_Init(BattleFlowMonIter *iter, BtlServerFlow *flow) {
     }
 }
 
-void BattleFlowMonIter_SetRotation(BattleFlowMonIter *iter, BtlServerFlow *flow) {
+void BattleFlowMonIter_SetRotation(BattleFlowMonIter *iter, BattleServerFlow *flow) {
     if (BattleSetup_GetBattleStyle(flow->mainModule) == BTL_STYLE_ROTATION) {
         iter->rotation = TRUE;
     }
 }
 
-BOOL BattleFlowMonIter_Next(BattleFlowMonIter *iter, BtlServerFlow *flow, BattleMon **mon) {
+BOOL BattleFlowMonIter_Next(BattleFlowMonIter *iter, BattleServerFlow *flow, BattleMon **mon) {
     BattleServerClient *client;
     u8 count;
 
@@ -1181,7 +1182,7 @@ BOOL BattleFlowMonIter_Next(BattleFlowMonIter *iter, BtlServerFlow *flow, Battle
     return TRUE;
 }
 
-void ServerControl_TripleShift(BtlServerFlow *flow, BattleMon *mon) {
+void ServerControl_TripleShift(BattleServerFlow *flow, BattleMon *mon) {
     u8 clientId;
     s32 slot;
 
@@ -1194,7 +1195,7 @@ void ServerControl_TripleShift(BtlServerFlow *flow, BattleMon *mon) {
     }
 }
 
-void ServerControl_MoveCore(BtlServerFlow *handler, u8 clientId, u8 firstSlot, u8 secondSlot, u32 flag) {
+void ServerControl_MoveCore(BattleServerFlow *handler, u8 clientId, u8 firstSlot, u8 secondSlot, u32 flag) {
     BattleParty *party;
     u8 firstPosition;
     u8 secondPosition;
@@ -1219,7 +1220,7 @@ void ServerControl_MoveCore(BtlServerFlow *handler, u8 clientId, u8 firstSlot, u
     }
 }
 
-void ServerControl_AfterMove(BtlServerFlow *handler, u8 clientId, u8 firstSlot, u8 secondSlot) {
+void ServerControl_AfterMove(BattleServerFlow *handler, u8 clientId, u8 firstSlot, u8 secondSlot) {
     BattleParty *party;
     BattleMon *first;
     BattleMon *second;
@@ -1231,7 +1232,7 @@ void ServerControl_AfterMove(BtlServerFlow *handler, u8 clientId, u8 firstSlot, 
     ServerControl_AfterMoveCore(handler, second);
 }
 
-void ServerControl_AfterMoveCore(BtlServerFlow *flow, BattleMon *mon) {
+void ServerControl_AfterMoveCore(BattleServerFlow *flow, BattleMon *mon) {
     u32 state;
 
     if (!IsFainted(mon)) {
@@ -1241,14 +1242,14 @@ void ServerControl_AfterMoveCore(BtlServerFlow *flow, BattleMon *mon) {
     }
 }
 
-void ServerEvent_AfterMove(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_AfterMove(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0xaa8);
     BattleEventVar_SetValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_AFTER_MOVE);
     BattleEventVar_Pop(0xaab);
 }
 
-BOOL ServerControl_Escape(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerControl_Escape(BattleServerFlow *flow, BattleMon *mon) {
     u8 clientId;
     u8 playerClientId;
     BOOL result;
@@ -1274,7 +1275,7 @@ BOOL ServerControl_Escape(BtlServerFlow *flow, BattleMon *mon) {
     return result;
 }
 
-BOOL ServerControl_EscapeSub(BtlServerFlow *handler, BattleMon *mon, u32 flag) {
+BOOL ServerControl_EscapeSub(BattleServerFlow *handler, BattleMon *mon, u32 flag) {
     BOOL result;
     BattleMon *enemy;
     u16 speed;
@@ -1312,7 +1313,7 @@ BOOL ServerControl_EscapeSub(BtlServerFlow *handler, BattleMon *mon, u32 flag) {
     return ServerControl_EscapeCore(handler, mon, result, FALSE);
 }
 
-BOOL ServerEvent_CheckSureEscape(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerEvent_CheckSureEscape(BattleServerFlow *flow, BattleMon *mon) {
     BOOL result;
 
     if (!IsFainted(mon)) {
@@ -1327,7 +1328,7 @@ BOOL ServerEvent_CheckSureEscape(BtlServerFlow *flow, BattleMon *mon) {
     return FALSE;
 }
 
-BOOL ServerControl_EscapeCore(BtlServerFlow *flow, BattleMon *mon, BOOL sureEscape, BOOL noMessage) {
+BOOL ServerControl_EscapeCore(BattleServerFlow *flow, BattleMon *mon, BOOL sureEscape, BOOL noMessage) {
     u8 clientId;
     u8 isEnemy;
     BOOL result;
@@ -1374,7 +1375,7 @@ BOOL ServerControl_EscapeCore(BtlServerFlow *flow, BattleMon *mon, BOOL sureEsca
     return TRUE;
 }
 
-BOOL ServerEvent_CheckEscapeBlocked(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerEvent_CheckEscapeBlocked(BattleServerFlow *flow, BattleMon *mon) {
     BOOL result;
 
     BattleEventVar_Push(0xb9d);
@@ -1387,7 +1388,7 @@ BOOL ServerEvent_CheckEscapeBlocked(BtlServerFlow *flow, BattleMon *mon) {
     return result;
 }
 
-BOOL ServerEvent_EscapeMessage(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerEvent_EscapeMessage(BattleServerFlow *flow, BattleMon *mon) {
     BOOL result;
 
     BattleEventVar_Push(0xbb3);
@@ -1399,7 +1400,7 @@ BOOL ServerEvent_EscapeMessage(BtlServerFlow *flow, BattleMon *mon) {
     return result;
 }
 
-void ServerControl_SwitchInCore(BtlServerFlow *flow, u8 clientId, u8 pos, u8 slot) {
+void ServerControl_SwitchInCore(BattleServerFlow *flow, u8 clientId, u8 pos, u8 slot) {
     BattleParty *party;
     BattleMon *mon;
     u8 monId;
@@ -1427,12 +1428,12 @@ void ServerControl_SwitchInCore(BtlServerFlow *flow, u8 clientId, u8 pos, u8 slo
                                  monId, flow->pokemonCon);
 }
 
-void ServerControl_SwitchInFillSlot(BtlServerFlow *handler, u8 target, u8 slot, u8 slotAgain, BOOL flag) {
+void ServerControl_SwitchInFillSlot(BattleServerFlow *handler, u8 target, u8 slot, u8 slotAgain, BOOL flag) {
     ServerControl_SwitchInCore(handler, target, slot, slotAgain);
     BattleServerCommandQueue_Put(handler->queue, SC_SEND_OUT, target, slot, slotAgain, (u8)flag);
 }
 
-BOOL ServerControl_AfterSwitchIn(BtlServerFlow *handler) {
+BOOL ServerControl_AfterSwitchIn(BattleServerFlow *handler) {
     BOOL result;
     BattleFlowMonIter iter;
     BattleMon *mon;
@@ -1476,33 +1477,33 @@ BOOL ServerControl_AfterSwitchIn(BtlServerFlow *handler) {
     return result;
 }
 
-void ServerEvent_MemberIn(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_MemberIn(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0xc53);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_MEMBER_IN);
     BattleEventVar_Pop(0xc56);
 }
 
-void ServerEvent_AbilityMemberIn(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_AbilityMemberIn(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0xc65);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallFactorHandlers(flow, BATTLE_EVENT_MEMBER_IN, BATTLE_EVENT_FACTOR_ABILITY);
     BattleEventVar_Pop(0xc68);
 }
 
-void ServerEvent_MemberInPrevious(BtlServerFlow *flow) {
+void ServerEvent_MemberInPrevious(BattleServerFlow *flow) {
     BattleEventVar_Push(0xc75);
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_MEMBER_IN_PREVIOUS);
     BattleEventVar_Pop(0xc77);
 }
 
-void ServerEvent_MemberInComplete(BtlServerFlow *flow) {
+void ServerEvent_MemberInComplete(BattleServerFlow *flow) {
     BattleEventVar_Push(0xc83);
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_MEMBER_IN_COMPLETE);
     BattleEventVar_Pop(0xc85);
 }
 
-void ServerControl_RotationIn(BtlServerFlow *flow) {
+void ServerControl_RotationIn(BattleServerFlow *flow) {
     u32 state;
 
     state = PushState(&flow->actionState, 0xc92);
@@ -1510,20 +1511,20 @@ void ServerControl_RotationIn(BtlServerFlow *flow) {
     PopState(&flow->actionState, state, 0xc94);
 }
 
-void ServerEvent_RotationIn(BtlServerFlow *flow) {
+void ServerEvent_RotationIn(BattleServerFlow *flow) {
     BattleEventVar_Push(0xca1);
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_ROTATION_IN);
     BattleEventVar_Pop(0xca3);
 }
 
-void ServerDisplay_RecallMessage(BtlServerFlow *flow, BattleMon *mon) {
+void ServerDisplay_RecallMessage(BattleServerFlow *flow, BattleMon *mon) {
     u8 monId;
 
     monId = GetMonID(mon);
     BattleServerCommandQueue_Put(flow->queue, SC_RECALL_MESSAGE, GetClientIDFromMonID(monId), monId);
 }
 
-void ServerControl_ChangePokemon(BtlServerFlow *flow, BattleMon *mon, u8 slot) {
+void ServerControl_ChangePokemon(BattleServerFlow *flow, BattleMon *mon, u8 slot) {
     u8 clientId;
     u8 index;
 
@@ -1539,7 +1540,7 @@ void ServerControl_ChangePokemon(BtlServerFlow *flow, BattleMon *mon, u8 slot) {
     }
 }
 
-BOOL ServerControl_SwitchOut(BtlServerFlow *handler, BattleMon *mon, u8 flag) {
+BOOL ServerControl_SwitchOut(BattleServerFlow *handler, BattleMon *mon, u8 flag) {
     u32 count;
     u32 i;
 
@@ -1563,7 +1564,7 @@ BOOL ServerControl_SwitchOut(BtlServerFlow *handler, BattleMon *mon, u8 flag) {
     return FALSE;
 }
 
-void ServerControl_SwitchOutCore(BtlServerFlow *flow, BattleMon *mon, u32 effect) {
+void ServerControl_SwitchOutCore(BattleServerFlow *flow, BattleMon *mon, u32 effect) {
     u8 monId;
     u8 pos;
     u32 state;
@@ -1583,7 +1584,7 @@ void ServerControl_SwitchOutCore(BtlServerFlow *flow, BattleMon *mon, u32 effect
     BattlePositionPokemon_RemoveMon(&flow->positionPokemon, monId);
 }
 
-void ServerControl_SwitchOutConfirm(BtlServerFlow *flow, BattleMon *mon) {
+void ServerControl_SwitchOutConfirm(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0xd24);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_SWITCH_OUT);
@@ -1602,7 +1603,7 @@ u16 GetEncoreReplacementMove(BattleMon *mon, BattleAction *action) {
     return 0;
 }
 
-void ServerControl_Fight(BtlServerFlow *flow, BattleMon *mon, BattleAction *action, u32 key) {
+void ServerControl_Fight(BattleServerFlow *flow, BattleMon *mon, BattleAction *action, u32 key) {
     BattleFlowFightWork work;
     u8 target;
     u32 previousStatus;
@@ -1736,7 +1737,7 @@ void ServerControl_Fight(BtlServerFlow *flow, BattleMon *mon, BattleAction *acti
     ServerControl_ReflectMoves(flow, actualMove);
 }
 
-BOOL ServerControl_CheckDelegateMoveFail(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
+BOOL ServerControl_CheckDelegateMoveFail(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
     u16 move;
     u32 condition;
 
@@ -1754,7 +1755,7 @@ BOOL ServerControl_CheckDelegateMoveFail(BtlServerFlow *flow, BattleMon *mon, Ba
     return FALSE;
 }
 
-void ServerControl_ReflectMoves(BtlServerFlow *flow, u16 move) {
+void ServerControl_ReflectMoves(BattleServerFlow *flow, u16 move) {
     u32 i;
     BattleMon *mon;
     BattleMon *target;
@@ -1797,7 +1798,7 @@ void BattleFlowReactionList_Add(BattleFlowReactionList *list, u8 monId, u8 targe
     }
 }
 
-void ServerControl_StealMove(BtlServerFlow *flow, BattleMon *attacker, u16 move, BattleMonSet *targets) {
+void ServerControl_StealMove(BattleServerFlow *flow, BattleMon *attacker, u16 move, BattleMonSet *targets) {
     BattleMon *mon;
     u32 state;
 
@@ -1818,7 +1819,7 @@ void ServerControl_StealMove(BtlServerFlow *flow, BattleMon *attacker, u16 move,
     }
 }
 
-void ServerEvent_RewriteMoveType(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
+void ServerEvent_RewriteMoveType(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
     BattleEventVar_Push(0xebb);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, param->move);
@@ -1828,7 +1829,7 @@ void ServerEvent_RewriteMoveType(BtlServerFlow *flow, BattleMon *mon, BattleFlow
     BattleEventVar_Pop(0xec1);
 }
 
-void ServerControl_CallMoveEvent(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 event) {
+void ServerControl_CallMoveEvent(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 event) {
     u32 state;
 
     state = PushState(&flow->actionState, 0xece);
@@ -1836,7 +1837,7 @@ void ServerControl_CallMoveEvent(BtlServerFlow *flow, BattleMon *mon, BattleFlow
     PopState(&flow->actionState, state, 0xed2);
 }
 
-void ServerEvent_CallMoveEvent(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 event) {
+void ServerEvent_CallMoveEvent(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 event) {
     BattleEventVar_Push(0xedf);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, param->move);
@@ -1848,7 +1849,7 @@ void ServerEvent_CallMoveEvent(BtlServerFlow *flow, BattleMon *mon, BattleFlowMo
 // Moves that combine with each other when allies use them in the same turn
 static const u16 sPledgeMoves[3] = { MOVE_FIRE_PLEDGE, MOVE_WATER_PLEDGE, MOVE_GRASS_PLEDGE };
 
-BOOL ServerControl_CheckPledgeCombo(BtlServerFlow *flow, BattleMon *mon, u16 move, u8 target) {
+BOOL ServerControl_CheckPledgeCombo(BattleServerFlow *flow, BattleMon *mon, u16 move, u8 target) {
     u32 i;
     u32 count;
     u8 monId;
@@ -1908,7 +1909,8 @@ enum {
     BATTLE_HANDLER_RESULT_SUCCEEDED = 2,
 };
 
-BOOL ServerControl_CheckDelayMove(BtlServerFlow *flow, BattleMon *mon, u16 move, u8 target, BattleFlowFightWork *work) {
+BOOL ServerControl_CheckDelayMove(BattleServerFlow *flow, BattleMon *mon, u16 move, u8 target,
+                                  BattleFlowFightWork *work) {
     u32 state;
     BOOL result;
     u8 pos;
@@ -1930,7 +1932,7 @@ BOOL ServerControl_CheckDelayMove(BtlServerFlow *flow, BattleMon *mon, u16 move,
     return result;
 }
 
-BOOL ServerEvent_CheckDelayMove(BtlServerFlow *flow, BattleMon *mon, u8 target) {
+BOOL ServerEvent_CheckDelayMove(BattleServerFlow *flow, BattleMon *mon, u8 target) {
     BOOL result;
 
     BattleEventVar_Push(0xf6b);
@@ -1943,7 +1945,7 @@ BOOL ServerEvent_CheckDelayMove(BtlServerFlow *flow, BattleMon *mon, u8 target) 
     return result;
 }
 
-void ServerControl_DelayMoveDecide(BtlServerFlow *flow, BattleMon *mon) {
+void ServerControl_DelayMoveDecide(BattleServerFlow *flow, BattleMon *mon) {
     u32 state;
 
     state = PushState(&flow->actionState, 0xf7f);
@@ -1951,14 +1953,14 @@ void ServerControl_DelayMoveDecide(BtlServerFlow *flow, BattleMon *mon) {
     PopState(&flow->actionState, state, 0xf84);
 }
 
-void ServerEvent_DelayMoveDecide(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_DelayMoveDecide(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0xf90);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_DELAY_MOVE_DECIDE);
     BattleEventVar_Pop(0xf93);
 }
 
-void ServerControl_MoveSequenceStart(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerControl_MoveSequenceStart(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     u32 state;
 
     state = PushState(&flow->actionState, 0xfa1);
@@ -1966,7 +1968,7 @@ void ServerControl_MoveSequenceStart(BtlServerFlow *flow, BattleMon *mon, u16 mo
     PopState(&flow->actionState, state, 0xfa3);
 }
 
-void ServerEvent_MoveSequenceStart(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerEvent_MoveSequenceStart(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     BattleEventVar_Push(0xfb0);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, move);
@@ -1974,7 +1976,7 @@ void ServerEvent_MoveSequenceStart(BtlServerFlow *flow, BattleMon *mon, u16 move
     BattleEventVar_Pop(0xfb4);
 }
 
-void ServerControl_MoveSequenceEnd(BtlServerFlow *flow, BattleMon *mon, u16 move, u8 result) {
+void ServerControl_MoveSequenceEnd(BattleServerFlow *flow, BattleMon *mon, u16 move, u8 result) {
     u32 state;
 
     state = PushState(&flow->actionState, 0xfc1);
@@ -1982,7 +1984,7 @@ void ServerControl_MoveSequenceEnd(BtlServerFlow *flow, BattleMon *mon, u16 move
     PopState(&flow->actionState, state, 0xfc3);
 }
 
-void ServerEvent_MoveSequenceEnd(BtlServerFlow *flow, BattleMon *mon, u16 move, u8 result) {
+void ServerEvent_MoveSequenceEnd(BattleServerFlow *flow, BattleMon *mon, u16 move, u8 result) {
     BattleEventVar_Push(0xfd0);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, move);
@@ -1991,7 +1993,7 @@ void ServerEvent_MoveSequenceEnd(BtlServerFlow *flow, BattleMon *mon, u16 move, 
     BattleEventVar_Pop(0xfd5);
 }
 
-void ServerEvent_StealMove(BtlServerFlow *flow, BattleMon *mon, BattleMon *attacker, u16 move) {
+void ServerEvent_StealMove(BattleServerFlow *flow, BattleMon *mon, BattleMon *attacker, u16 move) {
     BattleEventVar_Push(0xfe3);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(attacker));
@@ -2000,7 +2002,7 @@ void ServerEvent_StealMove(BtlServerFlow *flow, BattleMon *mon, BattleMon *attac
     BattleEventVar_Pop(0xfe8);
 }
 
-void ServerEvent_ReflectMove(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
+void ServerEvent_ReflectMove(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
     BattleEventVar_Push(0xff5);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(target));
@@ -2010,7 +2012,7 @@ void ServerEvent_ReflectMove(BtlServerFlow *flow, BattleMon *mon, BattleMon *tar
     BattleEventVar_Pop(0xffb);
 }
 
-BOOL ServerControl_CheckMoveSteal(BtlServerFlow *flow, BattleMon *mon, u16 move, BattleMonSet *targets,
+BOOL ServerControl_CheckMoveSteal(BattleServerFlow *flow, BattleMon *mon, u16 move, BattleMonSet *targets,
                                   BattleFlowReactionList *list) {
     u8 monId;
     u8 target;
@@ -2027,7 +2029,7 @@ BOOL ServerControl_CheckMoveSteal(BtlServerFlow *flow, BattleMon *mon, u16 move,
     return FALSE;
 }
 
-BOOL ServerEvent_CheckMoveSteal(BtlServerFlow *flow, BattleMon *mon, u16 move, BattleMonSet *targets, u8 *monId,
+BOOL ServerEvent_CheckMoveSteal(BattleServerFlow *flow, BattleMon *mon, u16 move, BattleMonSet *targets, u8 *monId,
                                 u8 *target) {
     u32 count;
     u32 i;
@@ -2052,20 +2054,20 @@ BOOL ServerEvent_CheckMoveSteal(BtlServerFlow *flow, BattleMon *mon, u16 move, B
     return FALSE;
 }
 
-void ServerDisplay_MoveAnimation(BtlServerFlow *flow, BattleMon *mon, u16 move, u8 target) {
+void ServerDisplay_MoveAnimation(BattleServerFlow *flow, BattleMon *mon, u16 move, u8 target) {
     BattleServerCommandQueue_Put(flow->queue, SC_MOVE_ANIM,
                                  MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, GetMonID(mon)), target, move,
                                  0);
 }
 
-BOOL IsPlayerMon(BtlServerFlow *flow, BattleMon *mon) {
+BOOL IsPlayerMon(BattleServerFlow *flow, BattleMon *mon) {
     if (GetClientIDFromMonID(GetMonID(mon)) == GetPlayerClientID(flow->mainModule)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void ServerControl_RecordMoveUse(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerControl_RecordMoveUse(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     if (IsPlayerMon(flow, mon)) {
         if (move == MOVE_SPLASH) {
             IncRecord(flow->mainModule, 0x49);
@@ -2090,7 +2092,7 @@ enum {
     BATTLE_CHARGE_RELEASED = 4,
 };
 
-BOOL ServerControl_ExecuteMove(BtlServerFlow *flow, BattleMon *mon, u16 move, BattleMonSet *targets) {
+BOOL ServerControl_ExecuteMove(BattleServerFlow *flow, BattleMon *mon, u16 move, BattleMonSet *targets) {
     s32 quality;
     u8 monId;
     BOOL success;
@@ -2234,7 +2236,7 @@ BOOL ServerControl_ExecuteMove(BtlServerFlow *flow, BattleMon *mon, u16 move, Ba
     return success;
 }
 
-void ServerControl_RemoveOutOfRangeTargets(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_RemoveOutOfRangeTargets(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                            BattleMonSet *targets) {
     BattleMon *target;
 
@@ -2248,7 +2250,7 @@ void ServerControl_RemoveOutOfRangeTargets(BtlServerFlow *flow, BattleFlowMovePa
     }
 }
 
-void ServerControl_RemoveSelfTarget(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *targets,
+void ServerControl_RemoveSelfTarget(BattleServerFlow *flow, BattleMon *mon, BattleMonSet *targets,
                                     BattleFlowMoveParam *param, BOOL flag) {
     BattleMon *target;
 
@@ -2261,7 +2263,7 @@ void ServerControl_RemoveSelfTarget(BtlServerFlow *flow, BattleMon *mon, BattleM
     }
 }
 
-BOOL ServerEvent_CheckTypeImmunityEnabled(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon) {
+BOOL ServerEvent_CheckTypeImmunityEnabled(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon) {
     BOOL result;
 
     BattleEventVar_Push(0x11a4);
@@ -2274,7 +2276,7 @@ BOOL ServerEvent_CheckTypeImmunityEnabled(BtlServerFlow *flow, BattleFlowMovePar
     return result;
 }
 
-void ServerControl_RemoveSubstituteTargets(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_RemoveSubstituteTargets(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                            BattleMonSet *targets, BOOL flag) {
     BattleMon *target;
 
@@ -2286,7 +2288,7 @@ void ServerControl_RemoveSubstituteTargets(BtlServerFlow *flow, BattleFlowMovePa
     }
 }
 
-void ServerControl_MoveExecuteEffective(BtlServerFlow *flow, u8 monId, u16 move) {
+void ServerControl_MoveExecuteEffective(BattleServerFlow *flow, u8 monId, u16 move) {
     u32 state;
 
     state = PushState(&flow->actionState, 0x11f7);
@@ -2294,7 +2296,7 @@ void ServerControl_MoveExecuteEffective(BtlServerFlow *flow, u8 monId, u16 move)
     PopState(&flow->actionState, state, 0x11f9);
 }
 
-void ServerControl_MoveExecuteNoEffect(BtlServerFlow *flow, u8 monId, u16 move) {
+void ServerControl_MoveExecuteNoEffect(BattleServerFlow *flow, u8 monId, u16 move) {
     u32 state;
 
     state = PushState(&flow->actionState, 0x1206);
@@ -2302,7 +2304,7 @@ void ServerControl_MoveExecuteNoEffect(BtlServerFlow *flow, u8 monId, u16 move) 
     PopState(&flow->actionState, state, 0x1208);
 }
 
-void ServerControl_MoveExecuteEnd(BtlServerFlow *flow, u8 monId, u16 move) {
+void ServerControl_MoveExecuteEnd(BattleServerFlow *flow, u8 monId, u16 move) {
     u32 state;
 
     state = PushState(&flow->actionState, 0x1215);
@@ -2310,7 +2312,7 @@ void ServerControl_MoveExecuteEnd(BtlServerFlow *flow, u8 monId, u16 move) {
     PopState(&flow->actionState, state, 0x1217);
 }
 
-void ServerEvent_MoveExecuteEvent(BtlServerFlow *flow, u8 monId, u16 move, u32 event) {
+void ServerEvent_MoveExecuteEvent(BattleServerFlow *flow, u8 monId, u16 move, u32 event) {
     BattleEventVar_Push(0x1224);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, monId);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, move);
@@ -2318,7 +2320,7 @@ void ServerEvent_MoveExecuteEvent(BtlServerFlow *flow, u8 monId, u16 move, u32 e
     BattleEventVar_Pop(0x1228);
 }
 
-BOOL IsGuaranteedHit(BtlServerFlow *flow, BattleMon *attacker, BattleMon *defender) {
+BOOL IsGuaranteedHit(BattleServerFlow *flow, BattleMon *attacker, BattleMon *defender) {
     u8 lockedId;
 
     if (BattlePositionPokemon_IsMonAtActivePosition(&flow->positionPokemon, flow->mainModule, GetMonID(attacker)) &&
@@ -2341,7 +2343,7 @@ BOOL IsGuaranteedHit(BtlServerFlow *flow, BattleMon *attacker, BattleMon *defend
     return FALSE;
 }
 
-void ServerControl_RemoveTypeImmuneTargets(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_RemoveTypeImmuneTargets(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                            BattleMonSet *targets, u32 *data) {
     BattleMon *target;
     BOOL hit;
@@ -2361,7 +2363,7 @@ void ServerControl_RemoveTypeImmuneTargets(BtlServerFlow *flow, BattleFlowMovePa
     }
 }
 
-void ServerControl_RemoveNoEffectTargets(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_RemoveNoEffectTargets(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                          BattleMonSet *targets, u32 *data) {
     BattleMon *target;
 
@@ -2396,7 +2398,7 @@ void ServerControl_RemoveNoEffectTargets(BtlServerFlow *flow, BattleFlowMovePara
     }
 }
 
-BOOL ServerControl_CheckNoEffect(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, BattleMon *target,
+BOOL ServerControl_CheckNoEffect(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, BattleMon *target,
                                  u32 *data, u32 event) {
     u32 state;
     BOOL result;
@@ -2418,7 +2420,7 @@ BOOL ServerControl_CheckNoEffect(BtlServerFlow *flow, BattleFlowMoveParam *param
     return result;
 }
 
-BOOL ServerEvent_CheckNoEffect(BtlServerFlow *flow, BattleFlowMoveParam *param, u32 event, BattleMon *mon,
+BOOL ServerEvent_CheckNoEffect(BattleServerFlow *flow, BattleFlowMoveParam *param, u32 event, BattleMon *mon,
                                BattleMon *target, u32 *data, BattleHandlerString *string, BOOL *silent) {
     u32 value;
     BOOL result;
@@ -2442,7 +2444,7 @@ BOOL ServerEvent_CheckNoEffect(BtlServerFlow *flow, BattleFlowMoveParam *param, 
     return result;
 }
 
-void ServerControl_RemoveHiddenTargets(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_RemoveHiddenTargets(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                        BattleMonSet *targets) {
     BattleMon *target;
 
@@ -2455,7 +2457,7 @@ void ServerControl_RemoveHiddenTargets(BtlServerFlow *flow, BattleFlowMoveParam 
     }
 }
 
-void ServerControl_RemoveMissedTargets(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_RemoveMissedTargets(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                        BattleMonSet *targets) {
     BattleMon *target;
 
@@ -2471,7 +2473,8 @@ void ServerControl_RemoveMissedTargets(BtlServerFlow *flow, BattleFlowMoveParam 
     }
 }
 
-BOOL ServerEvent_SkipAccuracyCheck(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, BattleFlowMoveParam *param) {
+BOOL ServerEvent_SkipAccuracyCheck(BattleServerFlow *flow, BattleMon *mon, BattleMon *target,
+                                   BattleFlowMoveParam *param) {
     BOOL result;
 
     BattleEventVar_Push(0x1351);
@@ -2485,7 +2488,7 @@ BOOL ServerEvent_SkipAccuracyCheck(BtlServerFlow *flow, BattleMon *mon, BattleMo
     return result;
 }
 
-BOOL IsTargetOutOfRange(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
+BOOL IsTargetOutOfRange(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
     if (BattleSetup_GetBattleStyle(flow->mainModule) == BTL_STYLE_TRIPLE) {
         u8 position1, pos2;
         if (move != 0 && getMoveFlag(move, 0xb)) {
@@ -2500,7 +2503,7 @@ BOOL IsTargetOutOfRange(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, 
     return FALSE;
 }
 
-BOOL ServerEvent_CheckHit(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, BattleFlowMoveParam *param) {
+BOOL ServerEvent_CheckHit(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, BattleFlowMoveParam *param) {
     u8 ignore;
     s8 accuracy;
     u32 base;
@@ -2557,7 +2560,7 @@ BOOL ServerEvent_CheckHit(BtlServerFlow *flow, BattleMon *mon, BattleMon *target
     return BattleRandom(100) < (u8)chance;
 }
 
-void ServerControl_PutMoveAnimation(BtlServerFlow *flow, u16 move, BattleMoveEffectState *effect, u32 reserved) {
+void ServerControl_PutMoveAnimation(BattleServerFlow *flow, u16 move, BattleMoveEffectState *effect, u32 reserved) {
     u32 shown = effect->animMove ? effect->animMove : move;
     BattleServerCommandQueue_PutReserved(flow->queue, (u16)reserved, SC_MOVE_ANIM, effect->position1, effect->pos2,
                                          shown, effect->index);
@@ -2565,7 +2568,7 @@ void ServerControl_PutMoveAnimation(BtlServerFlow *flow, u16 move, BattleMoveEff
     effect->animShown = 1;
 }
 
-u32 ServerControl_CheckChargeTurn(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *targets, u16 move) {
+u32 ServerControl_CheckChargeTurn(BattleServerFlow *flow, BattleMon *mon, BattleMonSet *targets, u16 move) {
     u32 state;
     u32 result;
 
@@ -2598,7 +2601,7 @@ u32 ServerControl_CheckChargeTurn(BtlServerFlow *flow, BattleMon *mon, BattleMon
     return result ? BATTLE_CHARGE_RELEASED : BATTLE_CHARGE_RELEASE_FAILED;
 }
 
-BOOL ServerControl_StartChargeTurn(BtlServerFlow *flow, BattleMon *mon, u8 pos, BattleMonSet *targets, u16 move) {
+BOOL ServerControl_StartChargeTurn(BattleServerFlow *flow, BattleMon *mon, u8 pos, BattleMonSet *targets, u16 move) {
     u32 state;
     BOOL result;
     BOOL failed = FALSE;
@@ -2630,7 +2633,7 @@ BOOL ServerControl_StartChargeTurn(BtlServerFlow *flow, BattleMon *mon, u8 pos, 
     return result;
 }
 
-void ServerControl_ClearChargeState(BtlServerFlow *flow, BattleMon *mon) {
+void ServerControl_ClearChargeState(BattleServerFlow *flow, BattleMon *mon) {
     u32 flag;
     if (CheckCondition(mon, CONDITION_CHARGE)) {
         ServerControl_CureCondition(flow, mon, CONDITION_CHARGE, 0);
@@ -2641,7 +2644,7 @@ void ServerControl_ClearChargeState(BtlServerFlow *flow, BattleMon *mon) {
     }
 }
 
-BOOL ServerControl_SkyDropCatch(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, BOOL *failed) {
+BOOL ServerControl_SkyDropCatch(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, BOOL *failed) {
     *failed = FALSE;
     if (!IsFainted(target) && !IsSubstituteActive(target) && !IsSemiInvulnMove(target)) {
         if (!GetTurnFlag(target, 7)) {
@@ -2661,7 +2664,7 @@ BOOL ServerControl_SkyDropCatch(BtlServerFlow *flow, BattleMon *attacker, Battle
     return FALSE;
 }
 
-void ServerControl_SkyDropCheckRelease(BtlServerFlow *flow, BattleMon *mon, BOOL flag) {
+void ServerControl_SkyDropCheckRelease(BattleServerFlow *flow, BattleMon *mon, BOOL flag) {
     u8 targetId = BattleFlow_GetSkyDropTarget(mon);
 
     if (targetId != BATTLE_MONID_NONE) {
@@ -2681,7 +2684,7 @@ void ServerControl_SkyDropCheckRelease(BtlServerFlow *flow, BattleMon *mon, BOOL
     }
 }
 
-BOOL ServerControl_CheckMoveFail(BtlServerFlow *flow, BattleMon *mon, u16 move, u8 flag) {
+BOOL ServerControl_CheckMoveFail(BattleServerFlow *flow, BattleMon *mon, u16 move, u8 flag) {
     u32 status;
     BOOL thawedByMove = FALSE;
     u32 cause = 0;
@@ -2791,7 +2794,7 @@ BOOL ServerControl_CheckMoveFail(BtlServerFlow *flow, BattleMon *mon, u16 move, 
     return FALSE;
 }
 
-BOOL ServerControl_CheckMoveFailLate(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+BOOL ServerControl_CheckMoveFailLate(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     u32 cause;
     if (move != MOVE_STRUGGLE) {
         cause = ServerEvent_CheckMoveFail(flow, mon, move, BATTLE_EVENT_CHECK_MOVE_FAIL_LATE);
@@ -2803,7 +2806,7 @@ BOOL ServerControl_CheckMoveFailLate(BtlServerFlow *flow, BattleMon *mon, u16 mo
     return FALSE;
 }
 
-BOOL ServerEvent_CanUseMoveAsleep(BtlServerFlow *flow, BattleMon *mon, u16 move, u32 status) {
+BOOL ServerEvent_CanUseMoveAsleep(BattleServerFlow *flow, BattleMon *mon, u16 move, u32 status) {
     BOOL result;
     BattleEventVar_Push(0x15b1);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
@@ -2816,7 +2819,7 @@ BOOL ServerEvent_CanUseMoveAsleep(BtlServerFlow *flow, BattleMon *mon, u16 move,
     return result;
 }
 
-u32 ServerEvent_CheckMoveFail(BtlServerFlow *flow, BattleMon *mon, u16 move, u32 event) {
+u32 ServerEvent_CheckMoveFail(BattleServerFlow *flow, BattleMon *mon, u16 move, u32 event) {
     u32 cause;
     BattleEventVar_Push(0x15cb);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, move);
@@ -2828,7 +2831,7 @@ u32 ServerEvent_CheckMoveFail(BtlServerFlow *flow, BattleMon *mon, u16 move, u32
     return cause;
 }
 
-BOOL ServerControl_CheckConfusion(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerControl_CheckConfusion(BattleServerFlow *flow, BattleMon *mon) {
     if (flow->obedience == OBEDIENCE_HURTS_ITSELF) {
         BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, 0xbc, GetMonID(mon), SC_MESSAGE_ARG_END);
         return TRUE;
@@ -2845,7 +2848,7 @@ BOOL ServerControl_CheckConfusion(BtlServerFlow *flow, BattleMon *mon) {
     return FALSE;
 }
 
-BOOL ServerControl_CheckAttract(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerControl_CheckAttract(BattleServerFlow *flow, BattleMon *mon) {
     if (CheckCondition(mon, CONDITION_ATTRACT)) {
         ServerDisplay_InLove(flow, mon);
         if (RollEffectChance(0x32)) {
@@ -2855,14 +2858,14 @@ BOOL ServerControl_CheckAttract(BtlServerFlow *flow, BattleMon *mon) {
     return FALSE;
 }
 
-void ServerControl_CheckWakeUp(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerControl_CheckWakeUp(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     u32 status = GetBattleMonStatus(mon);
     if (status == CONDITION_SLEEP && BattleMon_TickSleep(mon)) {
         ServerControl_CureStatus(flow, mon, status, TRUE);
     }
 }
 
-BOOL ServerControl_CheckThaw(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+BOOL ServerControl_CheckThaw(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     u32 status = GetBattleMonStatus(mon);
     BOOL thawed = FALSE;
     BOOL thawedByMove = FALSE;
@@ -2879,7 +2882,7 @@ BOOL ServerControl_CheckThaw(BtlServerFlow *flow, BattleMon *mon, u16 move) {
     return thawedByMove;
 }
 
-void ServerControl_MoveFail(BtlServerFlow *flow, BattleMon *mon, u16 move, s32 cause) {
+void ServerControl_MoveFail(BattleServerFlow *flow, BattleMon *mon, u16 move, s32 cause) {
     u32 state;
 
     if (cause == 5) {
@@ -2913,7 +2916,7 @@ void ServerControl_MoveFail(BtlServerFlow *flow, BattleMon *mon, u16 move, s32 c
     PopState(&flow->actionState, state, 0x1672);
 }
 
-void ServerDisplay_MoveFailMessage(BtlServerFlow *flow, BattleMon *mon, u16 move, u32 cause) {
+void ServerDisplay_MoveFailMessage(BattleServerFlow *flow, BattleMon *mon, u16 move, u32 cause) {
     u8 monId = GetMonID(mon);
 
     // The move-fail causes, in the game's own numbering: this file's checks write most of the cases (1, 2, 3, 4, 6,
@@ -2992,17 +2995,17 @@ void ServerDisplay_MoveFailMessage(BtlServerFlow *flow, BattleMon *mon, u16 move
     }
 }
 
-void ServerControl_SetMonCounter(BtlServerFlow *flow, BattleMon *mon, u32 counter, u8 value) {
+void ServerControl_SetMonCounter(BattleServerFlow *flow, BattleMon *mon, u32 counter, u8 value) {
     BattleServerCommandQueue_Put(flow->queue, SC_OP_SET_COUNTER, GetMonID(mon), (u8)counter, value);
     COUNTER_Set(mon, counter, value);
 }
 
-void ServerControl_ConsumePP(BtlServerFlow *flow, BattleMon *mon, u16 move, u8 moveSlot, BattleMonSet *targets) {
+void ServerControl_ConsumePP(BattleServerFlow *flow, BattleMon *mon, u16 move, u8 moveSlot, BattleMonSet *targets) {
     u8 amount = ServerEvent_CalculationPPDecrement(flow, mon, moveSlot, move, targets);
     ServerControl_DecrementPP(flow, mon, moveSlot, amount);
 }
 
-u32 ServerEvent_CalculationPPDecrement(BtlServerFlow *flow, BattleMon *mon, u8 moveSlot, u16 move,
+u32 ServerEvent_CalculationPPDecrement(BattleServerFlow *flow, BattleMon *mon, u8 moveSlot, u16 move,
                                        BattleMonSet *targets) {
     u32 amount;
     BattleMon *target;
@@ -3025,7 +3028,7 @@ u32 ServerEvent_CalculationPPDecrement(BtlServerFlow *flow, BattleMon *mon, u8 m
     return amount;
 }
 
-BOOL ServerControl_DecrementPP(BtlServerFlow *flow, BattleMon *mon, u8 moveIndex, u8 amount) {
+BOOL ServerControl_DecrementPP(BattleServerFlow *flow, BattleMon *mon, u8 moveIndex, u8 amount) {
     u8 pp = GetMovePP(mon, moveIndex);
     if (amount >= pp) {
         amount = pp;
@@ -3037,7 +3040,7 @@ BOOL ServerControl_DecrementPP(BtlServerFlow *flow, BattleMon *mon, u8 moveIndex
     return FALSE;
 }
 
-void ServerControl_DecrementPPCore(BtlServerFlow *flow, BattleMon *mon, u8 moveIndex, u8 amount) {
+void ServerControl_DecrementPPCore(BattleServerFlow *flow, BattleMon *mon, u8 moveIndex, u8 amount) {
     if (!ReturnZero(flow->mainModule, 5)) {
         u8 monId = GetMonID(mon);
         Move_DecrementPP(mon, moveIndex, amount);
@@ -3047,7 +3050,7 @@ void ServerControl_DecrementPPCore(BtlServerFlow *flow, BattleMon *mon, u8 moveI
     }
 }
 
-void ServerControl_DamageMove(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, BattleMonSet *targets,
+void ServerControl_DamageMove(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, BattleMonSet *targets,
                               u32 *data, u32 delayed) {
     u32 reserved;
     u32 damage = 0;
@@ -3078,7 +3081,7 @@ void ServerControl_DamageMove(BtlServerFlow *flow, BattleFlowMoveParam *param, B
     }
 }
 
-void ServerControl_CalculationDamageList(BtlServerFlow *flow, BattleMon *attacker, BattleMonSet *targets,
+void ServerControl_CalculationDamageList(BattleServerFlow *flow, BattleMon *attacker, BattleMonSet *targets,
                                          const BattleFlowMoveParam *param, u32 *effectiveness, u32 ratio,
                                          BattleFlowDamageList *list) {
     u16 damage;
@@ -3124,7 +3127,7 @@ u32 BattleFlowDamageList_GetCount(const BattleFlowDamageList *list) {
     return list->total;
 }
 
-u32 BattleFlowDamageList_GetSubstituteHits(BtlServerFlow *flow, const BattleFlowDamageList *list, BattleMon **mons,
+u32 BattleFlowDamageList_GetSubstituteHits(BattleServerFlow *flow, const BattleFlowDamageList *list, BattleMon **mons,
                                            u16 *damages, u32 *effectiveness, u8 *critical) {
     u32 i;
     u32 count;
@@ -3141,7 +3144,7 @@ u32 BattleFlowDamageList_GetSubstituteHits(BtlServerFlow *flow, const BattleFlow
     return count;
 }
 
-u32 BattleFlowDamageList_GetMons(BtlServerFlow *flow, const BattleFlowDamageList *list, BattleMon **mons) {
+u32 BattleFlowDamageList_GetMons(BattleServerFlow *flow, const BattleFlowDamageList *list, BattleMon **mons) {
     u32 i;
     for (i = 0; i < list->total; i++) {
         mons[i] = GetPokemonParam(flow->pokemonCon, list->entries[i].monId);
@@ -3149,7 +3152,7 @@ u32 BattleFlowDamageList_GetMons(BtlServerFlow *flow, const BattleFlowDamageList
     return list->total;
 }
 
-u32 BattleFlowDamageList_GetDirectHits(BtlServerFlow *flow, const BattleFlowDamageList *list, BattleMon **mons,
+u32 BattleFlowDamageList_GetDirectHits(BattleServerFlow *flow, const BattleFlowDamageList *list, BattleMon **mons,
                                        u16 *damages, u32 *effectiveness, u8 *critical, u8 *endureCauses) {
     u32 i;
     u32 count;
@@ -3176,7 +3179,7 @@ u32 BattleFlowDamageList_GetTotalDamage(const BattleFlowDamageList *list) {
     return total;
 }
 
-u32 ServerControl_DamageAllTargets(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
+u32 ServerControl_DamageAllTargets(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
                                    BattleMonSet *targets, u32 *data, u32 *reserved, u32 delayed) {
     BattleFlowDamageFlags flags;
     u32 ratio;
@@ -3209,7 +3212,7 @@ u32 ServerControl_DamageAllTargets(BtlServerFlow *flow, BattleFlowMoveParam *par
     return damage;
 }
 
-u32 ServerControl_DamageMultiHit(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
+u32 ServerControl_DamageMultiHit(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
                                  BattleMonSet *targets, u32 *data) {
     u32 hit;
     u32 hits;
@@ -3288,8 +3291,8 @@ void BattleFlowHitWork_SetEffectiveness(BattleFlowHitWork *hitWork, u32 value) {
     }
 }
 
-u32 ServerControl_DamageList(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker, BattleMonSet *monSet,
-                             BattleFlowDamageList *list, BattleFlowHitWork *hitWork, u32 ratio,
+u32 ServerControl_DamageList(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
+                             BattleMonSet *monSet, BattleFlowDamageList *list, BattleFlowHitWork *hitWork, u32 ratio,
                              BattleFlowDamageFlags flags) {
     u8 total = BattleFlowDamageList_GetCount(list);
     if (total) {
@@ -3300,7 +3303,7 @@ u32 ServerControl_DamageList(BtlServerFlow *flow, BattleFlowMoveParam *param, Ba
     return 0;
 }
 
-u32 ServerControl_DamageListCore(BtlServerFlow *flow, BattleMon *attacker, BattleMonSet *monSet,
+u32 ServerControl_DamageListCore(BattleServerFlow *flow, BattleMon *attacker, BattleMonSet *monSet,
                                  BattleFlowDamageList *list, BattleFlowMoveParam *param, BattleFlowHitWork *hitWork,
                                  u32 ratio, BattleFlowDamageFlags flags) {
     int i;
@@ -3365,7 +3368,7 @@ u32 ServerControl_DamageListCore(BtlServerFlow *flow, BattleMon *attacker, Battl
     return total;
 }
 
-void ServerControl_CheckDamageToRecover(BtlServerFlow *flow, BattleMon *attacker, BattleFlowMoveParam *param,
+void ServerControl_CheckDamageToRecover(BattleServerFlow *flow, BattleMon *attacker, BattleFlowMoveParam *param,
                                         BattleMonSet *targets) {
     BattleMon *target;
 
@@ -3387,7 +3390,7 @@ void ServerControl_CheckDamageToRecover(BtlServerFlow *flow, BattleMon *attacker
     }
 }
 
-void ServerDisplay_EffectivenessMessage(BtlServerFlow *flow, s32 effectiveness) {
+void ServerDisplay_EffectivenessMessage(BattleServerFlow *flow, s32 effectiveness) {
     if (effectiveness < 3) {
         BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, 0x4f, SC_MESSAGE_ARG_END);
     } else if (effectiveness > 3) {
@@ -3403,14 +3406,14 @@ u32 ClampDamageToHP(BattleMon *mon, u32 damage) {
     return damage;
 }
 
-void ServerControl_DamageDetermine(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target,
+void ServerControl_DamageDetermine(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target,
                                    BattleFlowMoveParam *param) {
     u32 state = PushState(&flow->actionState, 0x19ba);
     ServerEvent_DamageDetermine(flow, attacker, target, param);
     PopState(&flow->actionState, state, 0x19be);
 }
 
-void ServerEvent_DamageDetermine(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target,
+void ServerEvent_DamageDetermine(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target,
                                  BattleFlowMoveParam *param) {
     BattleEventVar_Push(0x19cd);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(attacker));
@@ -3421,7 +3424,7 @@ void ServerEvent_DamageDetermine(BtlServerFlow *flow, BattleMon *attacker, Battl
     BattleEventVar_Pop(0x19d4);
 }
 
-u32 ServerEvent_CheckEndure(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, u32 byMove, u16 *damage) {
+u32 ServerEvent_CheckEndure(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, u32 byMove, u16 *damage) {
     u32 cause;
     int hp = GetBattleMonStat(target, BATTLEMON_HP);
 
@@ -3451,7 +3454,7 @@ enum {
     BATTLE_ENDURE_CAUSE_STURDY = 4,
 };
 
-void ServerControl_Endure(BtlServerFlow *flow, BattleMon *mon, u32 cause) {
+void ServerControl_Endure(BattleServerFlow *flow, BattleMon *mon, u32 cause) {
     u32 state;
     u8 monId = GetMonID(mon);
 
@@ -3468,21 +3471,21 @@ void ServerControl_Endure(BtlServerFlow *flow, BattleMon *mon, u32 cause) {
     }
 }
 
-void ServerEvent_EndureUsed(BtlServerFlow *flow, BattleMon *mon, u32 cause) {
+void ServerEvent_EndureUsed(BattleServerFlow *flow, BattleMon *mon, u32 cause) {
     BattleEventVar_Push(0x1a27);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_ENDURE_USED);
     BattleEventVar_Pop(0x1a2a);
 }
 
-void ServerControl_BeforeDamageDisplay(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker, u8 count,
-                                       BattleMon **mons) {
+void ServerControl_BeforeDamageDisplay(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
+                                       u8 count, BattleMon **mons) {
     u32 state = PushState(&flow->actionState, 0x1a39);
     ServerEvent_BeforeDamageDisplay(flow, param, attacker, count, mons);
     PopState(&flow->actionState, state, 0x1a3e);
 }
 
-void ServerEvent_BeforeDamageDisplay(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker, u8 count,
+void ServerEvent_BeforeDamageDisplay(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker, u8 count,
                                      BattleMon **mons) {
     u32 i;
 
@@ -3496,7 +3499,7 @@ void ServerEvent_BeforeDamageDisplay(BtlServerFlow *flow, BattleFlowMoveParam *p
     BattleEventVar_Pop(0x1a57);
 }
 
-void ServerControl_RecordDamage(BtlServerFlow *flow, u8 attackerPosition, BattleMon *attacker, BattleMon *target,
+void ServerControl_RecordDamage(BattleServerFlow *flow, u8 attackerPosition, BattleMon *attacker, BattleMon *target,
                                 BattleFlowMoveParam *param, u16 damage) {
     u8 attackerId = GetMonID(attacker);
     u8 targetId = GetMonID(target);
@@ -3508,7 +3511,7 @@ void ServerControl_RecordDamage(BtlServerFlow *flow, u8 attackerPosition, Battle
                                  param->type, param->move, damage);
 }
 
-void ServerControl_DamageAdditionalEffect(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
+void ServerControl_DamageAdditionalEffect(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
                                           BattleMon *target, u16 damage, BOOL flag) {
     switch (PML_MoveGetQuality(param->move)) {
     case MOVE_QUALITY_DAMAGE_USER_STAT_CHANGE:
@@ -3527,13 +3530,13 @@ void ServerControl_DamageAdditionalEffect(BtlServerFlow *flow, BattleFlowMovePar
     }
 }
 
-void ServerControl_AfterDamage(BtlServerFlow *flow, BattleMon *attacker, BattleFlowMoveParam *param, u32 damage) {
+void ServerControl_AfterDamage(BattleServerFlow *flow, BattleMon *attacker, BattleFlowMoveParam *param, u32 damage) {
     u32 state = PushState(&flow->actionState, 0x1aa2);
     ServerEvent_AfterDamage(flow, attacker, param, damage);
     PopState(&flow->actionState, state, 0x1aa5);
 }
 
-void ServerEvent_AfterDamage(BtlServerFlow *flow, BattleMon *attacker, BattleFlowMoveParam *param, u32 damage) {
+void ServerEvent_AfterDamage(BattleServerFlow *flow, BattleMon *attacker, BattleFlowMoveParam *param, u32 damage) {
     BattleEventVar_Push(0x1ab7);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(attacker));
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, param->move);
@@ -3543,7 +3546,7 @@ void ServerEvent_AfterDamage(BtlServerFlow *flow, BattleMon *attacker, BattleFlo
     BattleEventVar_Pop(0x1abd);
 }
 
-void ServerControl_CheckItemReaction(BtlServerFlow *flow, BattleMon *mon, u32 reaction) {
+void ServerControl_CheckItemReaction(BattleServerFlow *flow, BattleMon *mon, u32 reaction) {
     if (GetBattleMonHeldItem(mon) != 0) {
         u32 state = PushState(&flow->actionState, 0x1acc);
         ServerEvent_CheckItemReaction(flow, mon, reaction);
@@ -3551,7 +3554,7 @@ void ServerControl_CheckItemReaction(BtlServerFlow *flow, BattleMon *mon, u32 re
     }
 }
 
-void ServerEvent_CheckItemReaction(BtlServerFlow *flow, BattleMon *mon, u32 reaction) {
+void ServerEvent_CheckItemReaction(BattleServerFlow *flow, BattleMon *mon, u32 reaction) {
     BattleEventVar_Push(0x1adf);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_ITEM_REACTION, reaction);
@@ -3559,13 +3562,13 @@ void ServerEvent_CheckItemReaction(BtlServerFlow *flow, BattleMon *mon, u32 reac
     BattleEventVar_Pop(0x1ae3);
 }
 
-void ServerControl_DamageProcessStart(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
+void ServerControl_DamageProcessStart(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
     u32 state = PushState(&flow->actionState, 0x1aea);
     ServerEvent_DamageProcessStart(flow, mon, param);
     PopState(&flow->actionState, state, 0x1aec);
 }
 
-void ServerEvent_DamageProcessStart(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
+void ServerEvent_DamageProcessStart(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
     BattleEventVar_Push(0x1afa);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, param->move);
@@ -3574,7 +3577,7 @@ void ServerEvent_DamageProcessStart(BtlServerFlow *flow, BattleMon *mon, BattleF
     BattleEventVar_Pop(0x1b01);
 }
 
-void ServerControl_DamageProcessEnd(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_DamageProcessEnd(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                     BattleMonSet *monSet, u32 damage, u32 delayed) {
     u32 state;
     BattleMon *target;
@@ -3594,7 +3597,7 @@ void ServerControl_DamageProcessEnd(BtlServerFlow *flow, BattleFlowMoveParam *pa
     PopState(&flow->actionState, state, 0x1b2b);
 }
 
-void ServerEvent_DamageProcessEndSub(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *monSet,
+void ServerEvent_DamageProcessEndSub(BattleServerFlow *flow, BattleMon *mon, BattleMonSet *monSet,
                                      BattleFlowMoveParam *param, u32 delayed, BOOL flag, u32 event) {
     u32 value;
     u32 total;
@@ -3638,8 +3641,8 @@ void ServerEvent_DamageProcessEndSub(BtlServerFlow *flow, BattleMon *mon, Battle
     BattleEventVar_Pop(0x1b62);
 }
 
-void ServerEvent_DamageProcessEnd(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *monSet, BattleFlowMoveParam *param,
-                                  u32 delayed) {
+void ServerEvent_DamageProcessEnd(BattleServerFlow *flow, BattleMon *mon, BattleMonSet *monSet,
+                                  BattleFlowMoveParam *param, u32 delayed) {
     BattleEventVar_Push(0x1b71);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_DELAYED_FLAG, delayed);
@@ -3648,12 +3651,12 @@ void ServerEvent_DamageProcessEnd(BtlServerFlow *flow, BattleMon *mon, BattleMon
     BattleEventVar_Pop(0x1b76);
 }
 
-void ServerControl_DamageFlinch(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
+void ServerControl_DamageFlinch(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
                                 BattleMon *target) {
     ServerControl_FlinchCore(flow, target, ServerEvent_GetFlinchChance(flow, param->move, attacker));
 }
 
-void ServerControl_CheckFireThaw(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_CheckFireThaw(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                  BattleMonSet *monSet) {
     BattleMon *target;
 
@@ -3667,7 +3670,7 @@ void ServerControl_CheckFireThaw(BtlServerFlow *flow, BattleFlowMoveParam *param
     }
 }
 
-BOOL ServerControl_FlinchCore(BtlServerFlow *flow, BattleMon *mon, u32 chance) {
+BOOL ServerControl_FlinchCore(BattleServerFlow *flow, BattleMon *mon, u32 chance) {
     if (GetTurnFlag(mon, 5)) {
         BattleMon_SetTurnFlag(mon, 6);
         return TRUE;
@@ -3684,8 +3687,8 @@ BOOL ServerControl_FlinchCore(BtlServerFlow *flow, BattleMon *mon, u32 chance) {
     return FALSE;
 }
 
-void ServerControl_DamageDrain(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker, BattleMon *target,
-                               u32 damage) {
+void ServerControl_DamageDrain(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
+                               BattleMon *target, u32 damage) {
     if (PML_MoveGetQuality(param->move) == MOVE_QUALITY_DAMAGE_DRAIN) {
         if (ServerControl_DrainCore(flow, attacker, target,
                                     MultiplyValueByRatio(damage, PML_MoveGetParam(param->move, MOVE_PARAM_DRAIN)))) {
@@ -3694,7 +3697,7 @@ void ServerControl_DamageDrain(BtlServerFlow *flow, BattleFlowMoveParam *param, 
     }
 }
 
-BOOL ServerControl_DrainCore(BtlServerFlow *flow, BattleMon *mon, BattleMon *source, u16 amount) {
+BOOL ServerControl_DrainCore(BattleServerFlow *flow, BattleMon *mon, BattleMon *source, u16 amount) {
     u32 state;
     BOOL result;
 
@@ -3708,7 +3711,7 @@ BOOL ServerControl_DrainCore(BtlServerFlow *flow, BattleMon *mon, BattleMon *sou
     return result;
 }
 
-BOOL ServerEvent_CalculationDamage(BtlServerFlow *flow, BattleMon *attacker, BattleMon *defender,
+BOOL ServerEvent_CalculationDamage(BattleServerFlow *flow, BattleMon *attacker, BattleMon *defender,
                                    const BattleFlowMoveParam *param, u32 effectiveness, u32 ratio, BOOL critical,
                                    BOOL fixedRoll, u16 *damage) {
     u32 attack;
@@ -3785,7 +3788,7 @@ BOOL ServerEvent_CalculationDamage(BtlServerFlow *flow, BattleMon *attacker, Bat
     return fixed;
 }
 
-void ServerControl_CalculationRecoil(BtlServerFlow *flow, BattleMon *mon, u16 move, u32 damage) {
+void ServerControl_CalculationRecoil(BattleServerFlow *flow, BattleMon *mon, u16 move, u32 damage) {
     BOOL forced;
 
     if (!IsFainted(mon)) {
@@ -3800,14 +3803,14 @@ void ServerControl_CalculationRecoil(BtlServerFlow *flow, BattleMon *mon, u16 mo
     }
 }
 
-BOOL ServerControl_CheckSimpleDamageEnabled(BtlServerFlow *flow, BattleMon *mon, u32 damage) {
+BOOL ServerControl_CheckSimpleDamageEnabled(BattleServerFlow *flow, BattleMon *mon, u32 damage) {
     if (ServerEvent_CheckSimpleDamageEnabled(flow, mon, damage)) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL ServerControl_SimpleDamageCore(BtlServerFlow *flow, BattleMon *mon, u32 damage, BattleHandlerString *string) {
+BOOL ServerControl_SimpleDamageCore(BattleServerFlow *flow, BattleMon *mon, u32 damage, BattleHandlerString *string) {
     s32 change = -damage;
     if (change != 0) {
         ServerDisplay_SimpleHP(flow, mon, change, TRUE);
@@ -3826,7 +3829,7 @@ BOOL ServerControl_SimpleDamageCore(BtlServerFlow *flow, BattleMon *mon, u32 dam
     return FALSE;
 }
 
-BOOL ServerControl_UseHeldItem(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerControl_UseHeldItem(BattleServerFlow *flow, BattleMon *mon) {
     u32 item = GetBattleMonHeldItem(mon);
     BOOL result = FALSE;
 
@@ -3858,7 +3861,7 @@ BOOL ServerControl_UseHeldItem(BtlServerFlow *flow, BattleMon *mon) {
     return result;
 }
 
-BOOL ServerEvent_CheckHeldItemFail(BtlServerFlow *flow, BattleMon *mon, u16 item) {
+BOOL ServerEvent_CheckHeldItemFail(BattleServerFlow *flow, BattleMon *mon, u16 item) {
     BOOL failed;
     BattleEventVar_Push(0x1d29);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
@@ -3870,7 +3873,7 @@ BOOL ServerEvent_CheckHeldItemFail(BtlServerFlow *flow, BattleMon *mon, u16 item
     return failed;
 }
 
-void ServerControl_ChangeHeldItem(BtlServerFlow *flow, BattleMon *mon, u16 item, BOOL consume) {
+void ServerControl_ChangeHeldItem(BattleServerFlow *flow, BattleMon *mon, u16 item, BOOL consume) {
     u32 state;
     u16 oldItem;
     u8 monId;
@@ -3900,12 +3903,12 @@ void ServerControl_ChangeHeldItem(BtlServerFlow *flow, BattleMon *mon, u16 item,
     }
 }
 
-void ServerControl_FaintPokemon(BtlServerFlow *flow, BattleMon *mon) {
+void ServerControl_FaintPokemon(BattleServerFlow *flow, BattleMon *mon) {
     ServerDisplay_FaintPokemon(flow, mon, 0);
     ServerControl_CheckFainted(flow, mon);
 }
 
-void ServerControl_DamageAddCondition(BtlServerFlow *flow, const BattleFlowMoveParam *param, BattleMon *attacker,
+void ServerControl_DamageAddCondition(BattleServerFlow *flow, const BattleFlowMoveParam *param, BattleMon *attacker,
                                       BattleMon *target) {
     BattleCondition value;
     u32 condition = ServerEvent_CheckMoveAddCondition(flow, param->move, attacker, target, &value);
@@ -3914,7 +3917,7 @@ void ServerControl_DamageAddCondition(BtlServerFlow *flow, const BattleFlowMoveP
     }
 }
 
-u32 ServerEvent_CheckMoveAddCondition(BtlServerFlow *flow, u16 move, BattleMon *attacker, BattleMon *target,
+u32 ServerEvent_CheckMoveAddCondition(BattleServerFlow *flow, u16 move, BattleMon *attacker, BattleMon *target,
                                       BattleCondition *value) {
     u32 condition;
     MoveConditionParam param;
@@ -3957,7 +3960,7 @@ u32 ServerEvent_CheckMoveAddCondition(BtlServerFlow *flow, u16 move, BattleMon *
     return 0;
 }
 
-void ServerControl_SimpleCondition(BtlServerFlow *flow, u16 move, BattleMon *mon, BattleMonSet *targets) {
+void ServerControl_SimpleCondition(BattleServerFlow *flow, u16 move, BattleMon *mon, BattleMonSet *targets) {
     u32 condition;
     MoveConditionParam param;
     BOOL success;
@@ -3987,7 +3990,7 @@ void ServerControl_SimpleCondition(BtlServerFlow *flow, u16 move, BattleMon *mon
     }
 }
 
-BOOL ServerControl_MoveConditionCore(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, u16 move,
+BOOL ServerControl_MoveConditionCore(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, u16 move,
                                      u32 condition, BattleCondition value, BOOL flag) {
     BOOL defaultMessage;
 
@@ -4012,7 +4015,7 @@ BOOL ServerControl_MoveConditionCore(BtlServerFlow *flow, BattleMon *attacker, B
     return FALSE;
 }
 
-u32 ServerEvent_DecideSpecialMoveCondition(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target,
+u32 ServerEvent_DecideSpecialMoveCondition(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target,
                                            BattleHandlerString *string) {
     u32 condition;
     BattleEventVar_Push(0x1e11);
@@ -4026,7 +4029,7 @@ u32 ServerEvent_DecideSpecialMoveCondition(BtlServerFlow *flow, BattleMon *attac
     return condition;
 }
 
-void ServerEvent_AddMoveConditionString(BtlServerFlow *flow, u32 condition, BattleMon *attacker, BattleMon *target,
+void ServerEvent_AddMoveConditionString(BattleServerFlow *flow, u32 condition, BattleMon *attacker, BattleMon *target,
                                         BattleHandlerString *string) {
     BattleEventVar_Push(0x1e28);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(attacker));
@@ -4037,7 +4040,7 @@ void ServerEvent_AddMoveConditionString(BtlServerFlow *flow, u32 condition, Batt
     BattleEventVar_Pop(0x1e2e);
 }
 
-void ServerEvent_MoveConditionContinue(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, u32 condition,
+void ServerEvent_MoveConditionContinue(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, u32 condition,
                                        BattleCondition *value) {
     BattleEventVar_Push(0x1e3e);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(attacker));
@@ -4049,7 +4052,7 @@ void ServerEvent_MoveConditionContinue(BtlServerFlow *flow, BattleMon *attacker,
     BattleEventVar_Pop(0x1e45);
 }
 
-BOOL ServerEvent_AddCondition(BtlServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition,
+BOOL ServerEvent_AddCondition(BattleServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition,
                               BattleCondition value, BOOL flag, BOOL defaultMessage) {
     if (!ServerControl_AddConditionCheckFail(flow, target, attacker, condition, value, 0, flag)) {
         ServerControl_AddCondition(flow, target, attacker, condition, value, defaultMessage, FALSE, NULL);
@@ -4058,7 +4061,7 @@ BOOL ServerEvent_AddCondition(BtlServerFlow *flow, BattleMon *target, BattleMon 
     return FALSE;
 }
 
-BOOL ServerControl_AddConditionCheckFail(BtlServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition,
+BOOL ServerControl_AddConditionCheckFail(BattleServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition,
                                          BattleCondition value, u8 overwrite, BOOL showFail) {
     u32 state;
     BOOL failed;
@@ -4091,7 +4094,7 @@ enum {
     BATTLE_ADD_CONDITION_FAIL_BLOCKED = 3,
 };
 
-u32 AddConditionCheckFailOverwrite(BtlServerFlow *flow, BattleMon *mon, s32 condition, BattleCondition value,
+u32 AddConditionCheckFailOverwrite(BattleServerFlow *flow, BattleMon *mon, s32 condition, BattleCondition value,
                                    u8 overwrite) {
     if (CheckCondition(mon, condition) && overwrite != 2) {
         return BATTLE_ADD_CONDITION_FAIL_PRESENT;
@@ -4126,7 +4129,7 @@ u32 AddConditionCheckFailOverwrite(BtlServerFlow *flow, BattleMon *mon, s32 cond
     return 0;
 }
 
-void ServerControl_AddCondition(BtlServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition,
+void ServerControl_AddCondition(BattleServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition,
                                 BattleCondition value, BOOL showMessage, BOOL skipItemReaction,
                                 const BattleHandlerString *string) {
     u32 state;
@@ -4187,7 +4190,7 @@ void ServerControl_AddCondition(BtlServerFlow *flow, BattleMon *target, BattleMo
     }
 }
 
-u8 ServerEvent_GetWeather(BtlServerFlow *flow) {
+u8 ServerEvent_GetWeather(BattleServerFlow *flow) {
     u8 weather;
     BOOL suppressed;
 
@@ -4203,7 +4206,7 @@ u8 ServerEvent_GetWeather(BtlServerFlow *flow) {
     return weather;
 }
 
-fx32 ServerEvent_GetWeightRatio(BtlServerFlow *flow, BattleMon *mon) {
+fx32 ServerEvent_GetWeightRatio(BattleServerFlow *flow, BattleMon *mon) {
     fx32 ratio;
     BattleEventVar_Push(0x1f4d);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
@@ -4214,7 +4217,7 @@ fx32 ServerEvent_GetWeightRatio(BtlServerFlow *flow, BattleMon *mon) {
     return ratio;
 }
 
-BOOL ServerEvent_MoveConditionCheckFail(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, u32 condition) {
+BOOL ServerEvent_MoveConditionCheckFail(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, u32 condition) {
     BOOL failed;
     BattleEventVar_Push(0x1f65);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, attacker != NULL ? GetMonID(attacker) : BATTLE_MONID_NONE);
@@ -4227,7 +4230,7 @@ BOOL ServerEvent_MoveConditionCheckFail(BtlServerFlow *flow, BattleMon *attacker
     return failed;
 }
 
-void ServerEvent_AddConditionFailed(BtlServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition) {
+void ServerEvent_AddConditionFailed(BattleServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition) {
     BattleEventVar_Push(0x1f7a);
     BattleEventVar_SetValue(BATTLE_EVAR_DEFENDER, GetMonID(target));
     BattleEventVar_SetValue(BATTLE_EVAR_ATTACKER, GetMonID(attacker));
@@ -4236,7 +4239,7 @@ void ServerEvent_AddConditionFailed(BtlServerFlow *flow, BattleMon *target, Batt
     BattleEventVar_Pop(0x1f7f);
 }
 
-void ServerEvent_ConditionConfirmed(BtlServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition,
+void ServerEvent_ConditionConfirmed(BattleServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition,
                                     BattleCondition value) {
     BattleEventVar_Push(0x1f8e);
     BattleEventVar_SetConstValue(BATTLE_EVAR_DEFENDER, GetMonID(target));
@@ -4247,7 +4250,7 @@ void ServerEvent_ConditionConfirmed(BtlServerFlow *flow, BattleMon *target, Batt
     BattleEventVar_Pop(0x1f97);
 }
 
-void ServerEvent_MoveStatusConfirmed(BtlServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition) {
+void ServerEvent_MoveStatusConfirmed(BattleServerFlow *flow, BattleMon *target, BattleMon *attacker, u32 condition) {
     BattleEventVar_Push(0x1fa5);
     BattleEventVar_SetConstValue(BATTLE_EVAR_DEFENDER, GetMonID(target));
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, (u8)(attacker != NULL ? GetMonID(attacker) : BATTLE_MONID_NONE));
@@ -4256,21 +4259,21 @@ void ServerEvent_MoveStatusConfirmed(BtlServerFlow *flow, BattleMon *target, Bat
     BattleEventVar_Pop(0x1fad);
 }
 
-void ServerEvent_GastroAcidConfirmed(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_GastroAcidConfirmed(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0x1fb9);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_ForceCallHandlers(flow, BATTLE_EVENT_GASTRO_ACID_CONFIRMED);
     BattleEventVar_Pop(0x1fbc);
 }
 
-void ServerEvent_DamageAddEffect(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
+void ServerEvent_DamageAddEffect(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
                                  BattleMon *target) {
     if (!IsFainted(target) && ServerEvent_RollStatDropEffectChance(flow, param, attacker, target)) {
         ServerControl_ApplyMoveStatChanges(flow, param, attacker, target, 0);
     }
 }
 
-BOOL ServerEvent_RollStatDropEffectChance(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
+BOOL ServerEvent_RollStatDropEffectChance(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *attacker,
                                           BattleMon *target) {
     BOOL hit;
     u8 failed;
@@ -4301,7 +4304,7 @@ BOOL ServerEvent_RollStatDropEffectChance(BtlServerFlow *flow, BattleFlowMovePar
     return FALSE;
 }
 
-void ServerControl_SimpleEffect(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_SimpleEffect(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                 BattleMonSet *targets) {
     BattleMon *target;
 
@@ -4316,7 +4319,7 @@ void ServerControl_SimpleEffect(BtlServerFlow *flow, BattleFlowMoveParam *param,
     }
 }
 
-u32 ServerControl_NextSerial(BtlServerFlow *flow) {
+u32 ServerControl_NextSerial(BattleServerFlow *flow) {
     flow->serial++;
     if (flow->serial == 0) {
         flow->serial = 1;
@@ -4324,7 +4327,7 @@ u32 ServerControl_NextSerial(BtlServerFlow *flow) {
     return flow->serial;
 }
 
-BOOL ServerControl_ApplyMoveStatChanges(BtlServerFlow *flow, const BattleFlowMoveParam *param, BattleMon *attacker,
+BOOL ServerControl_ApplyMoveStatChanges(BattleServerFlow *flow, const BattleFlowMoveParam *param, BattleMon *attacker,
                                         BattleMon *target, BOOL showFail) {
     MoveStatChangeStat stat;
     s32 change;
@@ -4366,7 +4369,7 @@ BOOL ServerControl_ApplyMoveStatChanges(BtlServerFlow *flow, const BattleFlowMov
     return result;
 }
 
-void ServerEvent_GetMoveStatChangeValue(BtlServerFlow *flow, u16 move, u32 index, BattleMon *attacker,
+void ServerEvent_GetMoveStatChangeValue(BattleServerFlow *flow, u16 move, u32 index, BattleMon *attacker,
                                         BattleMon *target, MoveStatChangeStat *stat, s32 *change) {
     u8 multiplier;
 
@@ -4390,7 +4393,7 @@ void ServerEvent_GetMoveStatChangeValue(BtlServerFlow *flow, u16 move, u32 index
     }
 }
 
-BOOL ServerControl_StatChangeCore(BtlServerFlow *flow, u8 monId, BattleMon *mon, MoveStatChangeStat stat, s32 change,
+BOOL ServerControl_StatChangeCore(BattleServerFlow *flow, u8 monId, BattleMon *mon, MoveStatChangeStat stat, s32 change,
                                   u8 attackerId, u16 context, u32 serial, BOOL showFail, BOOL flag) {
     BOOL result;
 
@@ -4429,7 +4432,7 @@ BOOL ServerControl_StatChangeCore(BtlServerFlow *flow, u8 monId, BattleMon *mon,
     return result;
 }
 
-s32 ServerEvent_CheckSubstituteInteraction(BtlServerFlow *flow, BattleMon *mon, u32 stat, u8 attackerId, u16 context,
+s32 ServerEvent_CheckSubstituteInteraction(BattleServerFlow *flow, BattleMon *mon, u32 stat, u8 attackerId, u16 context,
                                            s32 change) {
     BattleEventVar_Push(0x20d1);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
@@ -4442,7 +4445,7 @@ s32 ServerEvent_CheckSubstituteInteraction(BtlServerFlow *flow, BattleMon *mon, 
     return change;
 }
 
-void ServerControl_StatChangeAndCondition(BtlServerFlow *flow, const BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_StatChangeAndCondition(BattleServerFlow *flow, const BattleFlowMoveParam *param, BattleMon *mon,
                                           BattleMonSet *targets) {
     u32 condition;
     MoveConditionParam conditionParam;
@@ -4471,7 +4474,7 @@ void ServerControl_StatChangeAndCondition(BtlServerFlow *flow, const BattleFlowM
     }
 }
 
-void ServerControl_SimpleRecover(BtlServerFlow *flow, u16 move, BattleMon *mon, BattleMonSet *targets) {
+void ServerControl_SimpleRecover(BattleServerFlow *flow, u16 move, BattleMon *mon, BattleMonSet *targets) {
     BattleMon *target;
 
     BattleMonSet_ResetIndex(targets);
@@ -4492,7 +4495,7 @@ void ServerControl_SimpleRecover(BtlServerFlow *flow, u16 move, BattleMon *mon, 
     }
 }
 
-BOOL ServerControl_RecoverHP(BtlServerFlow *flow, BattleMon *mon, u16 amount, BOOL flag) {
+BOOL ServerControl_RecoverHP(BattleServerFlow *flow, BattleMon *mon, u16 amount, BOOL flag) {
     if (!ServerControl_RecoverHPCheckFailSpecial(flow, mon, flag)) {
         ServerControl_RecoverHPCore(flow, mon, amount);
         return TRUE;
@@ -4500,7 +4503,7 @@ BOOL ServerControl_RecoverHP(BtlServerFlow *flow, BattleMon *mon, u16 amount, BO
     return FALSE;
 }
 
-BOOL ServerControl_RecoverHPCheckFail(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerControl_RecoverHPCheckFail(BattleServerFlow *flow, BattleMon *mon) {
     if (!CanPokemonBattle(mon)) {
         return TRUE;
     }
@@ -4510,7 +4513,7 @@ BOOL ServerControl_RecoverHPCheckFail(BtlServerFlow *flow, BattleMon *mon) {
     return FALSE;
 }
 
-BOOL ServerControl_RecoverHPCheckFailSpecial(BtlServerFlow *flow, BattleMon *mon, BOOL showMessage) {
+BOOL ServerControl_RecoverHPCheckFailSpecial(BattleServerFlow *flow, BattleMon *mon, BOOL showMessage) {
     if (CheckCondition(mon, CONDITION_HEAL_BLOCK)) {
         if (showMessage) {
             BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, 0x377, GetMonID(mon), SC_MESSAGE_ARG_END);
@@ -4521,7 +4524,7 @@ BOOL ServerControl_RecoverHPCheckFailSpecial(BtlServerFlow *flow, BattleMon *mon
     return FALSE;
 }
 
-void ServerControl_RecoverHPCore(BtlServerFlow *flow, BattleMon *mon, u16 amount) {
+void ServerControl_RecoverHPCore(BattleServerFlow *flow, BattleMon *mon, u16 amount) {
     u8 pos = GetBattlePosition(&flow->positionPokemon, GetMonID(mon));
     if (pos != BATTLE_POSITION_NONE) {
         BattleServerCommandQueue_Put(flow->queue, SC_EFFECT_BY_POSITION, pos, 0x263);
@@ -4529,7 +4532,7 @@ void ServerControl_RecoverHPCore(BtlServerFlow *flow, BattleMon *mon, u16 amount
     ServerDisplay_SimpleHP(flow, mon, amount, TRUE);
 }
 
-void ServerControl_OHKO(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, BattleMonSet *targets) {
+void ServerControl_OHKO(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, BattleMonSet *targets) {
     u32 i = 0;
     u8 attackerLevel = GetBattleMonStat(mon, BATTLEMON_LEVEL);
     BattleMon *target;
@@ -4605,7 +4608,7 @@ void ServerControl_OHKO(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleM
     }
 }
 
-void ServerControl_OHKOSuccess(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 critical) {
+void ServerControl_OHKOSuccess(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 critical) {
     u8 monId = GetMonID(mon);
     HPZero(mon);
     BattleServerCommandQueue_Put(flow->queue, SC_OP_ZERO_HP, monId);
@@ -4613,7 +4616,7 @@ void ServerControl_OHKOSuccess(BtlServerFlow *flow, BattleMon *mon, BattleFlowMo
     BattleServerCommandQueue_Put(flow->queue, SC_ONE_HIT_KO, monId);
 }
 
-void ServerControl_OHKOSurvived(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 critical,
+void ServerControl_OHKOSurvived(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 critical,
                                 u32 cause, u16 damage) {
     u16 move;
     u8 monId;
@@ -4625,7 +4628,7 @@ void ServerControl_OHKOSurvived(BtlServerFlow *flow, BattleMon *mon, BattleFlowM
     ServerControl_Endure(flow, mon, cause);
 }
 
-u16 ServerControl_OHKOSubstitute(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 critical) {
+u16 ServerControl_OHKOSubstitute(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u32 critical) {
     u16 damage;
     u8 monId;
 
@@ -4637,7 +4640,7 @@ u16 ServerControl_OHKOSubstitute(BtlServerFlow *flow, BattleMon *mon, BattleFlow
     return damage;
 }
 
-void ServerControl_ForceSwitch(BtlServerFlow *flow, u16 move, BattleMon *mon, BattleMonSet *targets) {
+void ServerControl_ForceSwitch(BattleServerFlow *flow, u16 move, BattleMon *mon, BattleMonSet *targets) {
     BOOL failed = FALSE;
     BattleMon *target;
 
@@ -4654,7 +4657,7 @@ void ServerControl_ForceSwitch(BtlServerFlow *flow, u16 move, BattleMon *mon, Ba
     }
 }
 
-BOOL ServerControl_ForceSwitchCore(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, BOOL forced,
+BOOL ServerControl_ForceSwitchCore(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, BOOL forced,
                                    BOOL *failed, u16 effect, BOOL ignoreLevel, const BattleHandlerString *string) {
     u8 clientPosition[2];
     u8 pos;
@@ -4723,7 +4726,7 @@ BOOL ServerControl_ForceSwitchCore(BtlServerFlow *flow, BattleMon *attacker, Bat
     return TRUE;
 }
 
-u32 ServerControl_GetForceSwitchMode(BtlServerFlow *flow) {
+u32 ServerControl_GetForceSwitchMode(BattleServerFlow *flow) {
     u32 style = BattleSetup_GetBattleStyle(flow->mainModule);
     u32 type = BattleSetup_GetBattleType(flow->mainModule);
     if (style == BTL_STYLE_SINGLE) {
@@ -4737,7 +4740,7 @@ u32 ServerControl_GetForceSwitchMode(BtlServerFlow *flow) {
     return 1;
 }
 
-s32 ServerControl_GetRandomSwitchSlot(BtlServerFlow *flow, BattleServerClient *client) {
+s32 ServerControl_GetRandomSwitchSlot(BattleServerFlow *flow, BattleServerClient *client) {
     u8 slots[6];
     u32 count = GetNumberMonsInParty(client->party);
     u32 i = GetClientBenchStart(flow->mainModule, client->clientId);
@@ -4754,7 +4757,7 @@ s32 ServerControl_GetRandomSwitchSlot(BtlServerFlow *flow, BattleServerClient *c
     return -1;
 }
 
-BOOL ServerEvent_CheckForceSwitchBlocked(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target) {
+BOOL ServerEvent_CheckForceSwitchBlocked(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target) {
     BOOL blocked;
     BattleEventVar_Push(0x22bd);
     BattleEventVar_SetRewriteOnceValue(BATTLE_EVAR_FAIL_FLAG, 0);
@@ -4766,7 +4769,7 @@ BOOL ServerEvent_CheckForceSwitchBlocked(BtlServerFlow *flow, BattleMon *attacke
     return blocked;
 }
 
-void ServerControl_FieldEffect(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon) {
+void ServerControl_FieldEffect(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon) {
     u8 weather = GetMoveWeather(param->move);
 
     if (weather != 0) {
@@ -4795,7 +4798,7 @@ void ServerControl_FieldEffect(BtlServerFlow *flow, BattleFlowMoveParam *param, 
     }
 }
 
-BOOL ServerControl_ChangeWeather(BtlServerFlow *flow, u8 weather, u8 turns) {
+BOOL ServerControl_ChangeWeather(BattleServerFlow *flow, u8 weather, u8 turns) {
     if (ServerControl_ChangeWeatherCheck(flow, weather, turns)) {
         ServerControl_ChangeWeatherCore(flow, weather, turns);
         return TRUE;
@@ -4803,7 +4806,7 @@ BOOL ServerControl_ChangeWeather(BtlServerFlow *flow, u8 weather, u8 turns) {
     return FALSE;
 }
 
-BOOL ServerControl_ChangeWeatherCheck(BtlServerFlow *flow, u8 weather, u8 duration) {
+BOOL ServerControl_ChangeWeatherCheck(BattleServerFlow *flow, u8 weather, u8 duration) {
     if (weather >= 5) {
         return FALSE;
     }
@@ -4814,19 +4817,19 @@ BOOL ServerControl_ChangeWeatherCheck(BtlServerFlow *flow, u8 weather, u8 durati
     return TRUE;
 }
 
-void ServerControl_ChangeWeatherCore(BtlServerFlow *flow, u8 weather, u8 duration) {
+void ServerControl_ChangeWeatherCore(BattleServerFlow *flow, u8 weather, u8 duration) {
     FieldStatusSetWeather(weather, duration);
     BattleServerCommandQueue_Put(flow->queue, SC_WEATHER_START, weather, duration);
     ServerControl_ChangeWeatherAfter(flow, weather);
 }
 
-void ServerControl_ChangeWeatherAfter(BtlServerFlow *flow, u8 weather) {
+void ServerControl_ChangeWeatherAfter(BattleServerFlow *flow, u8 weather) {
     u32 state = PushState(&flow->actionState, 0x2313);
     ServerEvent_AfterWeatherChange(flow, weather);
     PopState(&flow->actionState, state, 0x2315);
 }
 
-u8 ServerEvent_IncreaseMoveWeatherTurns(BtlServerFlow *flow, u8 weather, BattleMon *mon) {
+u8 ServerEvent_IncreaseMoveWeatherTurns(BattleServerFlow *flow, u8 weather, BattleMon *mon) {
     u8 turns;
     BattleEventVar_Push(0x2327);
     BattleEventVar_SetConstValue(BATTLE_EVAR_WEATHER, weather);
@@ -4838,7 +4841,7 @@ u8 ServerEvent_IncreaseMoveWeatherTurns(BtlServerFlow *flow, u8 weather, BattleM
     return turns;
 }
 
-BOOL ServerControl_FieldEffectCore(BtlServerFlow *flow, u32 effect, BattleCondition value, u8 dependPokemon) {
+BOOL ServerControl_FieldEffectCore(BattleServerFlow *flow, u32 effect, BattleCondition value, u8 dependPokemon) {
     if (FieldStatusAddEffect(effect, value)) {
         BattleServerCommandQueue_Put(flow->queue, SC_OP_ADD_FIELD_EFFECT, (u8)effect, value.raw);
         return TRUE;
@@ -4854,7 +4857,7 @@ BOOL ServerControl_FieldEffectCore(BtlServerFlow *flow, u32 effect, BattleCondit
     return FALSE;
 }
 
-void ServerEvent_FieldEffectMove(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerEvent_FieldEffectMove(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     BattleEventVar_Push(0x2370);
     BattleEventVar_SetValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEventVar_SetValue(BATTLE_EVAR_MOVE, move);
@@ -4862,7 +4865,7 @@ void ServerEvent_FieldEffectMove(BtlServerFlow *flow, BattleMon *mon, u16 move) 
     BattleEventVar_Pop(0x2374);
 }
 
-void ServerControl_UncategorizedMove(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+void ServerControl_UncategorizedMove(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                      BattleMonSet *targets) {
     if (!BattleMonSet_IsEmptyAfterTargeting(targets)) {
         switch (param->move) {
@@ -4903,7 +4906,7 @@ void ServerControl_UncategorizedMove(BtlServerFlow *flow, BattleFlowMoveParam *p
     }
 }
 
-void ServerControl_SkillSwap(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *targets) {
+void ServerControl_SkillSwap(BattleServerFlow *flow, BattleMon *mon, BattleMonSet *targets) {
     u32 state2;
     u32 state;
     BattleMon *target;
@@ -4963,7 +4966,7 @@ void ServerControl_SkillSwap(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *
     }
 }
 
-void ServerControl_UnnerveAction(BtlServerFlow *flow, BattleMon *mon) {
+void ServerControl_UnnerveAction(BattleServerFlow *flow, BattleMon *mon) {
     BattleFlowMonIter iter;
     BattleMon *target;
     u8 monId = GetMonID(mon);
@@ -4976,7 +4979,7 @@ void ServerControl_UnnerveAction(BtlServerFlow *flow, BattleMon *mon) {
     }
 }
 
-BOOL ServerControl_Substitute(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerControl_Substitute(BattleServerFlow *flow, BattleMon *mon) {
     if (!IsSubstituteActive(mon)) {
         s32 cost = DivideMaxHPZeroCheck(mon, 4);
         if ((s32)GetBattleMonStat(mon, BATTLEMON_HP) > cost) {
@@ -4999,7 +5002,7 @@ BOOL ServerControl_Substitute(BtlServerFlow *flow, BattleMon *mon) {
     return FALSE;
 }
 
-u16 ServerControl_DamageSubstitute(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, u16 damage,
+u16 ServerControl_DamageSubstitute(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, u16 damage,
                                    u32 effectiveness, u8 critical, BattleFlowMoveParam *param) {
     BattleServerCommand_Put54(flow->queue, GetMonID(target), effectiveness, param->move);
     ServerDisplay_SkyDropTargetAppear(flow, target, 0x317);
@@ -5014,7 +5017,7 @@ u16 ServerControl_DamageSubstitute(BtlServerFlow *flow, BattleMon *attacker, Bat
     return damage;
 }
 
-void ServerControl_BreakSubstitute(BtlServerFlow *flow, BattleMon *mon) {
+void ServerControl_BreakSubstitute(BattleServerFlow *flow, BattleMon *mon) {
     u8 monId = GetMonID(mon);
     u8 pos = GetBattlePosition(&flow->positionPokemon, monId);
     ServerDisplay_SkyDropTargetAppear(flow, mon, 0x31a);
@@ -5023,7 +5026,7 @@ void ServerControl_BreakSubstitute(BtlServerFlow *flow, BattleMon *mon) {
     BattleServerCommandQueue_Put(flow->queue, SC_SUBSTITUTE_DELETE, pos);
 }
 
-void ServerControl_DamageReaction(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target,
+void ServerControl_DamageReaction(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target,
                                   BattleFlowMoveParam *param, u32 effectiveness, u32 damage, u32 critical,
                                   BOOL substitute) {
     u32 state = PushState(&flow->actionState, 0x246e);
@@ -5031,8 +5034,9 @@ void ServerControl_DamageReaction(BtlServerFlow *flow, BattleMon *attacker, Batt
     PopState(&flow->actionState, state, 0x2471);
 }
 
-void ServerEvent_DamageReaction(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, BattleFlowMoveParam *param,
-                                u32 effectiveness, u32 damage, u32 critical, BOOL substitute) {
+void ServerEvent_DamageReaction(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target,
+                                BattleFlowMoveParam *param, u32 effectiveness, u32 damage, u32 critical,
+                                BOOL substitute) {
     u8 targetId = GetMonID(target);
 
     BattleEventVar_Push(0x2487);
@@ -5053,7 +5057,7 @@ void ServerEvent_DamageReaction(BtlServerFlow *flow, BattleMon *attacker, Battle
     BattleEventVar_Pop(0x2498);
 }
 
-BOOL ServerEvent_UncategorizedMove(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
+BOOL ServerEvent_UncategorizedMove(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon,
                                    BattleMonSet *targets, BOOL *showFail) {
     u8 realCount;
     u8 count;
@@ -5084,7 +5088,7 @@ BOOL ServerEvent_UncategorizedMove(BtlServerFlow *flow, BattleFlowMoveParam *par
     return FALSE;
 }
 
-void StoreBattleMonsSpeedOrder(BtlServerFlow *flow, BattleMonSet *monSet) {
+void StoreBattleMonsSpeedOrder(BattleServerFlow *flow, BattleMonSet *monSet) {
     BattleFlowMonIter iter;
     BattleMon *mon;
 
@@ -5096,7 +5100,7 @@ void StoreBattleMonsSpeedOrder(BtlServerFlow *flow, BattleMonSet *monSet) {
     SortBySpeed(monSet, flow);
 }
 
-BOOL ServerControl_TurnCheck(BtlServerFlow *flow) {
+BOOL ServerControl_TurnCheck(BattleServerFlow *flow) {
     BattleMonSet *monSet = flow->liveTargets;
     BOOL result = FALSE;
     BattleMon *mon;
@@ -5170,7 +5174,7 @@ BOOL ServerControl_TurnCheck(BtlServerFlow *flow) {
     return result;
 }
 
-void ServerControl_TripleBattleShiftToCenter(BtlServerFlow *flow) {
+void ServerControl_TripleBattleShiftToCenter(BattleServerFlow *flow) {
     if (BattleSetup_GetBattleStyle(flow->mainModule) == BTL_STYLE_TRIPLE) {
         u8 playerClient = GetPlayerClientID(flow->mainModule);
         u8 firstClient = playerClient;
@@ -5208,7 +5212,7 @@ void ServerControl_TripleBattleShiftToCenter(BtlServerFlow *flow) {
     }
 }
 
-void ServerControl_CommPlayerSupportHeal(BtlServerFlow *flow) {
+void ServerControl_CommPlayerSupportHeal(BattleServerFlow *flow) {
     CommPlayerSupport *passPower = GetCommPlayerSupport(flow->mainModule);
 
     if (passPower != NULL) {
@@ -5243,7 +5247,7 @@ void ServerControl_CommPlayerSupportHeal(BtlServerFlow *flow) {
     }
 }
 
-BOOL ServerControl_TurnCheckEvent(BtlServerFlow *flow, BattleMonSet *monSet, u32 event) {
+BOOL ServerControl_TurnCheckEvent(BattleServerFlow *flow, BattleMonSet *monSet, u32 event) {
     u32 state;
     BattleMon *mon;
 
@@ -5265,14 +5269,14 @@ BOOL ServerControl_TurnCheckEvent(BtlServerFlow *flow, BattleMonSet *monSet, u32
     return ServerControl_CheckExpGain(flow);
 }
 
-void ServerEvent_TurnCheck(BtlServerFlow *flow, u8 monId, u32 event) {
+void ServerEvent_TurnCheck(BattleServerFlow *flow, u8 monId, u32 event) {
     BattleEventVar_Push(0x25d3);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, monId);
     BattleEvent_CallHandlers(flow, event);
     BattleEventVar_Pop(0x25d6);
 }
 
-BOOL ServerControl_TurnCheckConditions(BtlServerFlow *flow, BattleMonSet *monSet) {
+BOOL ServerControl_TurnCheckConditions(BattleServerFlow *flow, BattleMonSet *monSet) {
     u8 monIds[6] = { 0, 0, 0, 0, 3, 0 };
     BattleCondition prev;
     BOOL cured;
@@ -5308,7 +5312,7 @@ BOOL ServerControl_TurnCheckConditions(BtlServerFlow *flow, BattleMonSet *monSet
     return ServerControl_CheckExpGain(flow);
 }
 
-void ServerControl_ConditionDamage(BtlServerFlow *flow, BattleMon *mon, u32 condition, u32 damage) {
+void ServerControl_ConditionDamage(BattleServerFlow *flow, BattleMon *mon, u32 condition, u32 damage) {
     u32 state = PushState(&flow->actionState, 0x2624);
     u32 amount = ServerEvent_ConditionDamage(flow, mon, condition, damage);
 
@@ -5334,7 +5338,7 @@ void ServerControl_ConditionDamage(BtlServerFlow *flow, BattleMon *mon, u32 cond
     PopState(&flow->actionState, state, 0x2644);
 }
 
-u32 ServerEvent_ConditionDamage(BtlServerFlow *flow, BattleMon *mon, u32 condition, u32 damage) {
+u32 ServerEvent_ConditionDamage(BattleServerFlow *flow, BattleMon *mon, u32 condition, u32 damage) {
     u32 result;
     BattleEventVar_Push(0x2652);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
@@ -5346,15 +5350,15 @@ u32 ServerEvent_ConditionDamage(BtlServerFlow *flow, BattleMon *mon, u32 conditi
     return result;
 }
 
-void ServerControl_TurnCheckSideEffects(BtlServerFlow *flow) {
+void ServerControl_TurnCheckSideEffects(BattleServerFlow *flow) {
     SideEffectsEndTurn(ServerControl_SideEffectEndMessage, flow);
 }
 
-void ServerControl_SideEffectEndMessage(u8 side, u32 effect, BtlServerFlow *flow) {
+void ServerControl_SideEffectEndMessage(u8 side, u32 effect, BattleServerFlow *flow) {
     ServerDisplay_SideEffectEnd(flow, effect, side);
 }
 
-void ServerDisplay_SideEffectEnd(BtlServerFlow *flow, u32 effect, u32 side) {
+void ServerDisplay_SideEffectEnd(BattleServerFlow *flow, u32 effect, u32 side) {
     s32 message = -1;
 
     switch (effect) {
@@ -5400,16 +5404,16 @@ void ServerDisplay_SideEffectEnd(BtlServerFlow *flow, u32 effect, u32 side) {
     }
 }
 
-void ServerControl_TurnCheckFieldEffects(BtlServerFlow *flow) {
+void ServerControl_TurnCheckFieldEffects(BattleServerFlow *flow) {
     FieldStatusTurnCheck(ServerControl_FieldEffectEndCallback, flow);
     BattleServerCommandQueue_Put(flow->queue, SC_OP_FIELD_TURN_CHECK, 0);
 }
 
-void ServerControl_FieldEffectEndCallback(u32 effect, BtlServerFlow *flow) {
+void ServerControl_FieldEffectEndCallback(u32 effect, BattleServerFlow *flow) {
     ServerControl_FieldEffectEnd(flow, effect);
 }
 
-void ServerControl_FieldEffectEnd(BtlServerFlow *flow, u32 effect) {
+void ServerControl_FieldEffectEnd(BattleServerFlow *flow, u32 effect) {
     s32 message = -1;
 
     switch (effect) {
@@ -5443,7 +5447,7 @@ void ServerControl_FieldEffectEnd(BtlServerFlow *flow, u32 effect) {
     }
 }
 
-BOOL ServerControl_TurnCheckWeather(BtlServerFlow *flow, BattleMonSet *monSet) {
+BOOL ServerControl_TurnCheckWeather(BattleServerFlow *flow, BattleMonSet *monSet) {
     u8 ended = FieldStatusDecWeatherTurns();
     u32 weather;
     BOOL damaged;
@@ -5477,7 +5481,7 @@ BOOL ServerControl_TurnCheckWeather(BtlServerFlow *flow, BattleMonSet *monSet) {
     return ServerControl_CheckExpGain(flow);
 }
 
-s32 ServerEvent_CheckWeatherDamage(BtlServerFlow *flow, BattleMon *mon, u32 weather, s32 damage) {
+s32 ServerEvent_CheckWeatherDamage(BattleServerFlow *flow, BattleMon *mon, u32 weather, s32 damage) {
     u8 cancel;
     s32 value;
     s32 result;
@@ -5498,7 +5502,7 @@ s32 ServerEvent_CheckWeatherDamage(BtlServerFlow *flow, BattleMon *mon, u32 weat
     return result;
 }
 
-void ServerControl_WeatherDamage(BtlServerFlow *flow, BattleMon *mon, u32 weather, s32 damage) {
+void ServerControl_WeatherDamage(BattleServerFlow *flow, BattleMon *mon, u32 weather, s32 damage) {
     u8 monId = GetMonID(mon);
 
     switch (weather) {
@@ -5525,7 +5529,7 @@ void ServerControl_WeatherDamage(BtlServerFlow *flow, BattleMon *mon, u32 weathe
     }
 }
 
-BOOL ServerControl_CheckFainted(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerControl_CheckFainted(BattleServerFlow *flow, BattleMon *mon) {
     u8 monId = GetMonID(mon);
 
     if (!flow->faintRecorded[monId] && IsFainted(mon)) {
@@ -5565,7 +5569,7 @@ BOOL ServerControl_CheckFainted(BtlServerFlow *flow, BattleMon *mon) {
     return FALSE;
 }
 
-u32 GetEnemyMaxLevel(BtlServerFlow *flow) {
+u32 GetEnemyMaxLevel(BattleServerFlow *flow) {
     u32 maxLevel = 1;
     u32 positionMax = GetValidPositionMax(flow->mainModule);
     u8 playerClient = GetPlayerClientID(flow->mainModule);
@@ -5585,7 +5589,7 @@ u32 GetEnemyMaxLevel(BtlServerFlow *flow) {
     return maxLevel;
 }
 
-void ServerControl_ClearMonDependentEffects(BtlServerFlow *flow, BattleMon *mon, BOOL rotation) {
+void ServerControl_ClearMonDependentEffects(BattleServerFlow *flow, BattleMon *mon, BOOL rotation) {
     BattleFlowMonIter iter;
     BattleMon *other;
     u8 monId = GetMonID(mon);
@@ -5614,14 +5618,14 @@ void ServerControl_ClearMonDependentEffects(BtlServerFlow *flow, BattleMon *mon,
     }
 }
 
-void ServerEvent_BeforeFaint(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_BeforeFaint(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0x27e8);
     BattleEventVar_SetValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_BEFORE_FAINT);
     BattleEventVar_Pop(0x27eb);
 }
 
-BOOL ServerControl_CheckExpGain(BtlServerFlow *flow) {
+BOOL ServerControl_CheckExpGain(BattleServerFlow *flow) {
     BOOL result = FALSE;
 
     BattleMon_IsHp41(GetPokemonParam(flow->pokemonCon, 0));
@@ -5650,7 +5654,7 @@ BOOL ServerControl_CheckExpGain(BtlServerFlow *flow) {
     return result;
 }
 
-BOOL ServerControl_GainExpFromFainted(BtlServerFlow *flow, BattleMon *mon) {
+BOOL ServerControl_GainExpFromFainted(BattleServerFlow *flow, BattleMon *mon) {
     if (GetSideFromMonID(GetMonID(mon)) == 1) {
         BattleParty *party = GetPartyData(flow->pokemonCon, GetPlayerClientID(flow->mainModule));
         AddExpAndEVs(flow, party, mon, flow->expEntries);
@@ -5665,7 +5669,7 @@ BOOL ServerControl_GainExpFromFainted(BtlServerFlow *flow, BattleMon *mon) {
     return FALSE;
 }
 
-BOOL ServerControl_GiveExp(BtlServerFlow *flow, BattleParty *party, const BattleFlowExpEntry *entries) {
+BOOL ServerControl_GiveExp(BattleServerFlow *flow, BattleParty *party, const BattleFlowExpEntry *entries) {
     u32 remaining;
     u32 i;
     u8 monId;
@@ -5700,7 +5704,7 @@ BOOL ServerControl_GiveExp(BtlServerFlow *flow, BattleParty *party, const Battle
     return result;
 }
 
-BOOL ServerControl_HideTurnCancel(BtlServerFlow *flow, BattleMon *mon, u32 flag) {
+BOOL ServerControl_HideTurnCancel(BattleServerFlow *flow, BattleMon *mon, u32 flag) {
     if (GetAdditionalConditionFlag(mon, flag)) {
         u8 monId = GetMonID(mon);
         scPut_ResetContFlag(flow, mon, flag);
@@ -5718,36 +5722,36 @@ void ServerControl_ClearPendingCounter(BattleFlowEventParamBuf *work) {
     work->pendingCounter = 0;
 }
 
-void ServerDisplay_AddEffectAtPosition(BtlServerFlow *flow, BattleMon *mon, u32 effect) {
+void ServerDisplay_AddEffectAtPosition(BattleServerFlow *flow, BattleMon *mon, u32 effect) {
     u8 pos = GetBattlePosition(&flow->positionPokemon, GetMonID(mon));
     if (pos != BATTLE_POSITION_NONE) {
         BattleServerCommandQueue_Put(flow->queue, SC_EFFECT_BY_POSITION, pos, effect);
     }
 }
 
-void ServerDisplay_MustRecharge(BtlServerFlow *flow, BattleMon *mon) {
+void ServerDisplay_MustRecharge(BattleServerFlow *flow, BattleMon *mon) {
     ServerDisplay_SkyDropTargetAppear(flow, mon, 0x350);
 }
 
-void ServerDisplay_Confused(BtlServerFlow *flow, BattleMon *mon) {
+void ServerDisplay_Confused(BattleServerFlow *flow, BattleMon *mon) {
     ServerDisplay_AddEffectAtPosition(flow, mon, 0x25b);
     BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, 0x15c, GetMonID(mon), SC_MESSAGE_ARG_END);
 }
 
-void ServerDisplay_InLove(BtlServerFlow *flow, BattleMon *mon) {
+void ServerDisplay_InLove(BattleServerFlow *flow, BattleMon *mon) {
     u8 move = GetDisabledMove(mon, CONDITION_ATTRACT);
     ServerDisplay_AddEffectAtPosition(flow, mon, 0x25c);
     BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, 0x14d, GetMonID(mon), move, SC_MESSAGE_ARG_END);
 }
 
-void ServerDisplay_ConfusionDamage(BtlServerFlow *flow, BattleMon *mon, u32 damage) {
+void ServerDisplay_ConfusionDamage(BattleServerFlow *flow, BattleMon *mon, u32 damage) {
     u8 monId = GetMonID(mon);
     BattleServerCommandQueue_Put(flow->queue, SC_CONFUSION_DAMAGE, monId);
     ServerDisplay_SimpleHP(flow, mon, -damage, TRUE);
     BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, 0x50, monId, SC_MESSAGE_ARG_END);
 }
 
-void ServerControl_CureStatus(BtlServerFlow *flow, BattleMon *mon, u32 status, BOOL flag) {
+void ServerControl_CureStatus(BattleServerFlow *flow, BattleMon *mon, u32 status, BOOL flag) {
     u8 monId = GetMonID(mon);
 
     CureCondition(mon);
@@ -5768,11 +5772,11 @@ void ServerControl_CureStatus(BtlServerFlow *flow, BattleMon *mon, u32 status, B
     }
 }
 
-void ServerDisplay_MoveMessage(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerDisplay_MoveMessage(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     BattleServerCommandQueue_Put(flow->queue, SC_MOVE_MESSAGE, GetMonID(mon), move);
 }
 
-void ServerControl_CureCondition(BtlServerFlow *flow, BattleMon *mon, s32 condition, BattleCondition *prev) {
+void ServerControl_CureCondition(BattleServerFlow *flow, BattleMon *mon, s32 condition, BattleCondition *prev) {
     if (condition != 0) {
         u8 monId = GetMonID(mon);
         if (prev != NULL) {
@@ -5833,23 +5837,23 @@ s32 ConvertConditionCode(BattleMon *mon, s32 *condition) {
     return result;
 }
 
-void ServerDisplay_MoveFailed(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerDisplay_MoveFailed(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, 0x47, SC_MESSAGE_ARG_END);
 }
 
-void ServerDisplay_MoveAvoided(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerDisplay_MoveAvoided(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, 0xd5, GetMonID(mon), SC_MESSAGE_ARG_END);
 }
 
-void ServerDisplay_DoesntAffect(BtlServerFlow *flow, BattleMon *mon) {
+void ServerDisplay_DoesntAffect(BattleServerFlow *flow, BattleMon *mon) {
     BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, 0xd2, GetMonID(mon), SC_MESSAGE_ARG_END);
 }
 
-void ServerDisplay_Unaffected(BtlServerFlow *flow, BattleMon *mon) {
+void ServerDisplay_Unaffected(BattleServerFlow *flow, BattleMon *mon) {
     BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, 0xd8, GetMonID(mon), SC_MESSAGE_ARG_END);
 }
 
-void ServerDisplay_Damage(BtlServerFlow *flow, BattleFlowMoveParam *param, u32 count, u32 *effectiveness,
+void ServerDisplay_Damage(BattleServerFlow *flow, BattleFlowMoveParam *param, u32 count, u32 *effectiveness,
                           BattleMon **mons, u16 *damages, u8 *critical, BOOL multipleTargets) {
     u8 superEffective;
     u8 notVeryEffective;
@@ -5889,7 +5893,7 @@ enum {
     BATTLE_EFFECTIVENESS_MON_COUNT_3 = 3,
 };
 
-void ServerDisplay_EffectivenessMessageMulti(BtlServerFlow *flow, u32 count, u32 *effectiveness, BattleMon **mons,
+void ServerDisplay_EffectivenessMessageMulti(BattleServerFlow *flow, u32 count, u32 *effectiveness, BattleMon **mons,
                                              BOOL multipleTargets) {
     u8 monIds[3];
     u8 notVeryEffective;
@@ -5957,7 +5961,7 @@ void ServerDisplay_EffectivenessMessageMulti(BtlServerFlow *flow, u32 count, u32
     }
 }
 
-void ServerDisplay_CriticalHitMessage(BtlServerFlow *flow, u32 count, BattleMon **mons, u8 *critical,
+void ServerDisplay_CriticalHitMessage(BattleServerFlow *flow, u32 count, BattleMon **mons, u8 *critical,
                                       BOOL multipleTargets) {
     u32 i;
 
@@ -5974,15 +5978,15 @@ void ServerDisplay_CriticalHitMessage(BtlServerFlow *flow, u32 count, BattleMon 
 }
 
 // Function names from swan.
-void ServerDisplay_AbilityPopupAdd(BtlServerFlow *handler, BattleMon *mon) {
+void ServerDisplay_AbilityPopupAdd(BattleServerFlow *handler, BattleMon *mon) {
     BattleServerCommandQueue_Put(handler->queue, SC_ABILITY_POPUP_IN, GetMonID(mon));
 }
 
-void ServerDisplay_AbilityPopupRemove(BtlServerFlow *handler, BattleMon *mon) {
+void ServerDisplay_AbilityPopupRemove(BattleServerFlow *handler, BattleMon *mon) {
     BattleServerCommandQueue_Put(handler->queue, SC_ABILITY_POPUP_OUT, GetMonID(mon));
 }
 
-void ServerDisplay_StatChangeLimit(BtlServerFlow *flow, BattleMon *mon, u32 stat, s32 change) {
+void ServerDisplay_StatChangeLimit(BattleServerFlow *flow, BattleMon *mon, u32 stat, s32 change) {
     u8 monId = GetMonID(mon);
     if (change > 0) {
         BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, 0x99, monId, stat, SC_MESSAGE_ARG_END);
@@ -5991,7 +5995,7 @@ void ServerDisplay_StatChangeLimit(BtlServerFlow *flow, BattleMon *mon, u32 stat
     }
 }
 
-void ServerDisplay_StatChange(BtlServerFlow *flow, BattleMon *mon, u32 stat, s32 change, u16 context, BOOL flag) {
+void ServerDisplay_StatChange(BattleServerFlow *flow, BattleMon *mon, u32 stat, s32 change, u16 context, BOOL flag) {
     u8 monId = GetMonID(mon);
 
     if (change > 0) {
@@ -6015,7 +6019,7 @@ void ServerDisplay_StatChange(BtlServerFlow *flow, BattleMon *mon, u32 stat, s32
     }
 }
 
-void ServerDisplay_SimpleHP(BtlServerFlow *flow, BattleMon *mon, s32 amount, BOOL show) {
+void ServerDisplay_SimpleHP(BattleServerFlow *flow, BattleMon *mon, s32 amount, BOOL show) {
     u8 monId = GetMonID(mon);
 
     if (amount > 0) {
@@ -6029,7 +6033,7 @@ void ServerDisplay_SimpleHP(BtlServerFlow *flow, BattleMon *mon, s32 amount, BOO
     }
 }
 
-void ServerDisplay_FaintPokemon(BtlServerFlow *flow, BattleMon *mon, u32 flag) {
+void ServerDisplay_FaintPokemon(BattleServerFlow *flow, BattleMon *mon, u32 flag) {
     u32 hp = GetBattleMonStat(mon, BATTLEMON_HP);
     u8 monId = GetMonID(mon);
 
@@ -6038,7 +6042,7 @@ void ServerDisplay_FaintPokemon(BtlServerFlow *flow, BattleMon *mon, u32 flag) {
     BattleServerCommandQueue_Put(flow->queue, SC_FAINT_HP_GAUGE, monId, flag);
 }
 
-void ServerDisplay_AddCondition(BtlServerFlow *flow, BattleMon *mon, s32 condition, BattleCondition value) {
+void ServerDisplay_AddCondition(BattleServerFlow *flow, BattleMon *mon, s32 condition, BattleCondition value) {
     u8 monId = GetMonID(mon);
 
     SetMoveCondition(mon, condition, value);
@@ -6052,7 +6056,7 @@ void ServerDisplay_AddCondition(BtlServerFlow *flow, BattleMon *mon, s32 conditi
     }
 }
 
-void AddConditionCheckFailStandard(BtlServerFlow *flow, BattleMon *mon, u32 cause, u32 condition) {
+void AddConditionCheckFailStandard(BattleServerFlow *flow, BattleMon *mon, u32 cause, u32 condition) {
     u8 monId = GetMonID(mon);
 
     switch (cause) {
@@ -6099,7 +6103,7 @@ void AddConditionCheckFailStandard(BtlServerFlow *flow, BattleMon *mon, u32 caus
     }
 }
 
-void ServerDisplay_SkyDropTargetAppear(BtlServerFlow *flow, BattleMon *mon, u16 message) {
+void ServerDisplay_SkyDropTargetAppear(BattleServerFlow *flow, BattleMon *mon, u16 message) {
     BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, message, GetMonID(mon), SC_MESSAGE_ARG_END);
 }
 
@@ -6111,7 +6115,7 @@ enum {
     BATTLE_MESSAGE_ARGS_4 = 4,
 };
 
-void ServerDisplay_StandardMessage(BtlServerFlow *flow, u16 message, u32 count, const u32 *args) {
+void ServerDisplay_StandardMessage(BattleServerFlow *flow, u16 message, u32 count, const u32 *args) {
     switch (count) {
     default:
         BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, message, SC_MESSAGE_ARG_END);
@@ -6133,7 +6137,7 @@ void ServerDisplay_StandardMessage(BtlServerFlow *flow, u16 message, u32 count, 
     }
 }
 
-void ServerDisplay_StandardMessageEx(BtlServerFlow *flow, u16 message, u16 soundEffect, u32 count, const u32 *args) {
+void ServerDisplay_StandardMessageEx(BattleServerFlow *flow, u16 message, u16 soundEffect, u32 count, const u32 *args) {
     switch (count) {
     default:
         BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD_SE, message, soundEffect, SC_MESSAGE_ARG_END);
@@ -6157,7 +6161,7 @@ void ServerDisplay_StandardMessageEx(BtlServerFlow *flow, u16 message, u16 sound
     }
 }
 
-void ServerDisplay_SetMessage(BtlServerFlow *flow, u16 message, u32 count, const u32 *args) {
+void ServerDisplay_SetMessage(BattleServerFlow *flow, u16 message, u32 count, const u32 *args) {
     switch (count) {
     default:
         BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, message, SC_MESSAGE_ARG_END);
@@ -6179,7 +6183,7 @@ void ServerDisplay_SetMessage(BtlServerFlow *flow, u16 message, u32 count, const
     }
 }
 
-void ServerDisplay_SetMessageEx(BtlServerFlow *flow, u16 message, u16 soundEffect, u32 count, const u32 *args) {
+void ServerDisplay_SetMessageEx(BattleServerFlow *flow, u16 message, u16 soundEffect, u32 count, const u32 *args) {
     switch (count) {
     default:
         BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET_SE, message, soundEffect, SC_MESSAGE_ARG_END);
@@ -6203,14 +6207,14 @@ void ServerDisplay_SetMessageEx(BtlServerFlow *flow, u16 message, u16 soundEffec
     }
 }
 
-void ServerDisplay_DecreaseHP(BtlServerFlow *flow, BattleMon *mon, u32 damage) {
+void ServerDisplay_DecreaseHP(BattleServerFlow *flow, BattleMon *mon, u32 damage) {
     if (!ReturnZero(flow->mainModule, 4)) {
         HPSub(mon, damage);
         BattleServerCommandQueue_Put(flow->queue, SC_OP_SUBTRACT_HP, GetMonID(mon), (u16)damage);
     }
 }
 
-void ServerDisplay_RecoverPP(BtlServerFlow *flow, BattleMon *mon, u8 slot, u8 amount, BOOL original) {
+void ServerDisplay_RecoverPP(BattleServerFlow *flow, BattleMon *mon, u8 slot, u8 amount, BOOL original) {
     u8 monId = GetMonID(mon);
 
     if (original) {
@@ -6222,27 +6226,27 @@ void ServerDisplay_RecoverPP(BtlServerFlow *flow, BattleMon *mon, u8 slot, u8 am
     }
 }
 
-void ServerDisplay_UseHeldItem(BtlServerFlow *flow, BattleMon *mon) {
+void ServerDisplay_UseHeldItem(BattleServerFlow *flow, BattleMon *mon) {
     BattleServerCommandQueue_Put(flow->queue, SC_USE_HELD_ITEM, GetMonID(mon));
 }
 
 // Function names from swan.
-void scPut_SetContFlag(BtlServerFlow *handler, BattleMon *mon, u32 flag) {
+void scPut_SetContFlag(BattleServerFlow *handler, BattleMon *mon, u32 flag) {
     BattleMon_SetConditionFlag(mon, flag);
     BattleServerCommandQueue_Put(handler->queue, SC_OP_SET_CONDITION_FLAG, GetMonID(mon), flag);
 }
 
-void scPut_ResetContFlag(BtlServerFlow *handler, BattleMon *mon, u32 flag) {
+void scPut_ResetContFlag(BattleServerFlow *handler, BattleMon *mon, u32 flag) {
     BattleMon_ClearConditionFlag(mon, flag);
     BattleServerCommandQueue_Put(handler->queue, SC_OP_CLEAR_CONDITION_FLAG, GetMonID(mon), flag);
 }
 
-void ServerDisplay_SetTurnFlag(BtlServerFlow *handler, BattleMon *mon, u32 flag) {
+void ServerDisplay_SetTurnFlag(BattleServerFlow *handler, BattleMon *mon, u32 flag) {
     BattleMon_SetTurnFlag(mon, flag);
     BattleServerCommandQueue_Put(handler->queue, SC_OP_SET_TURN_FLAG, GetMonID(mon), flag);
 }
 
-void ServerControl_UpdateIllusion(BtlServerFlow *flow, BattleFlowClientList *list) {
+void ServerControl_UpdateIllusion(BattleServerFlow *flow, BattleFlowClientList *list) {
     u32 i;
     BattleParty *party;
 
@@ -6253,7 +6257,7 @@ void ServerControl_UpdateIllusion(BtlServerFlow *flow, BattleFlowClientList *lis
     }
 }
 
-u32 ServerEvent_InterruptSwitch(BtlServerFlow *flow, BattleMon *mon) {
+u32 ServerEvent_InterruptSwitch(BattleServerFlow *flow, BattleMon *mon) {
     u32 i;
     u16 move;
 
@@ -6285,7 +6289,8 @@ u32 ServerEvent_InterruptSwitch(BtlServerFlow *flow, BattleMon *mon) {
     return flow->interruptCount;
 }
 
-BOOL ServerEvent_GetCalledMove(BtlServerFlow *flow, BattleMon *mon, u16 move, u8 target, BattleFlowCalledMove *called) {
+BOOL ServerEvent_GetCalledMove(BattleServerFlow *flow, BattleMon *mon, u16 move, u8 target,
+                               BattleFlowCalledMove *called) {
     BOOL failed;
 
     BattleEventVar_Push(0x2c5e);
@@ -6302,7 +6307,7 @@ BOOL ServerEvent_GetCalledMove(BtlServerFlow *flow, BattleMon *mon, u16 move, u8
     return !failed;
 }
 
-u8 ServerEvent_CheckSpecialPriority(BtlServerFlow *flow, BattleMon *mon) {
+u8 ServerEvent_CheckSpecialPriority(BattleServerFlow *flow, BattleMon *mon) {
     u8 result;
 
     BattleEventVar_Push(0x2c7c);
@@ -6314,7 +6319,7 @@ u8 ServerEvent_CheckSpecialPriority(BtlServerFlow *flow, BattleMon *mon) {
     return result;
 }
 
-void ServerEvent_BeforeFight(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerEvent_BeforeFight(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     BattleEventVar_Push(0x2c91);
     BattleEventVar_SetValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetValue(BATTLE_EVAR_MOVE, move);
@@ -6323,7 +6328,7 @@ void ServerEvent_BeforeFight(BtlServerFlow *flow, BattleMon *mon, u16 move) {
 }
 
 // A confused mon hurts itself, with a typeless 40 power physical attack on itself
-u16 ServerControl_ConfusionDamage(BtlServerFlow *flow, BattleMon *mon) {
+u16 ServerControl_ConfusionDamage(BattleServerFlow *flow, BattleMon *mon) {
     u32 attack;
     u32 defense;
     u32 cause;
@@ -6344,7 +6349,7 @@ u16 ServerControl_ConfusionDamage(BtlServerFlow *flow, BattleMon *mon) {
     return damage;
 }
 
-BOOL ServerEvent_SetMoveMessage(BtlServerFlow *flow, BattleMon *mon, u16 move, u16 actualMove,
+BOOL ServerEvent_SetMoveMessage(BattleServerFlow *flow, BattleMon *mon, u16 move, u16 actualMove,
                                 BattleHandlerString *string) {
     BOOL result;
 
@@ -6360,7 +6365,7 @@ BOOL ServerEvent_SetMoveMessage(BtlServerFlow *flow, BattleMon *mon, u16 move, u
     return result;
 }
 
-void ServerEvent_GetMoveParam(BtlServerFlow *flow, u16 move, BattleMon *mon, BattleFlowMoveParam *param) {
+void ServerEvent_GetMoveParam(BattleServerFlow *flow, u16 move, BattleMon *mon, BattleFlowMoveParam *param) {
     BattleEventVar_Push(0x2ce7);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetRewriteOnceValue(BATTLE_EVAR_MOVE_TYPE, PML_MoveGetType(move));
@@ -6382,7 +6387,7 @@ void ServerEvent_GetMoveParam(BtlServerFlow *flow, u16 move, BattleMon *mon, Bat
     BattleEventVar_Pop(0x2d04);
 }
 
-void ServerEvent_MoveExecuteFail(BtlServerFlow *flow, BattleMon *mon, u16 move, u32 cause) {
+void ServerEvent_MoveExecuteFail(BattleServerFlow *flow, BattleMon *mon, u16 move, u32 cause) {
     BattleEventVar_Push(0x2d13);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, move);
@@ -6391,7 +6396,7 @@ void ServerEvent_MoveExecuteFail(BtlServerFlow *flow, BattleMon *mon, u16 move, 
     BattleEventVar_Pop(0x2d18);
 }
 
-u32 ServerEvent_MoveExecuteStart(BtlServerFlow *flow, BattleMon *mon, u16 move, BattleMonSet *targets) {
+u32 ServerEvent_MoveExecuteStart(BattleServerFlow *flow, BattleMon *mon, u16 move, BattleMonSet *targets) {
     u32 count;
     u32 i;
     u32 result;
@@ -6417,7 +6422,7 @@ u32 ServerEvent_MoveExecuteStart(BtlServerFlow *flow, BattleMon *mon, u16 move, 
     return result;
 }
 
-BOOL ServerEvent_CheckProtectBreak(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
+BOOL ServerEvent_CheckProtectBreak(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
     BOOL result;
 
     BattleEventVar_Push(0x2d55);
@@ -6429,7 +6434,7 @@ BOOL ServerEvent_CheckProtectBreak(BtlServerFlow *flow, BattleMon *mon, BattleMo
     return result;
 }
 
-BOOL ServerEvent_CheckChargeFail(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *targets) {
+BOOL ServerEvent_CheckChargeFail(BattleServerFlow *flow, BattleMon *mon, BattleMonSet *targets) {
     BattleMon *target;
     BOOL result;
 
@@ -6444,7 +6449,7 @@ BOOL ServerEvent_CheckChargeFail(BtlServerFlow *flow, BattleMon *mon, BattleMonS
     return result;
 }
 
-BOOL ServerEvent_CheckChargeSkip(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+BOOL ServerEvent_CheckChargeSkip(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     BOOL result;
 
     BattleEventVar_Push(0x2d85);
@@ -6457,7 +6462,7 @@ BOOL ServerEvent_CheckChargeSkip(BtlServerFlow *flow, BattleMon *mon, u16 move) 
     return result;
 }
 
-BOOL ServerEvent_ChargeStart(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *targets, u16 move, u8 *monId,
+BOOL ServerEvent_ChargeStart(BattleServerFlow *flow, BattleMon *mon, BattleMonSet *targets, u16 move, u8 *monId,
                              BOOL *failed) {
     u32 count;
     u32 i;
@@ -6489,21 +6494,21 @@ BOOL ServerEvent_ChargeStart(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *
     return stopped ? FALSE : TRUE;
 }
 
-void ServerEvent_ChargeStartFixed(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_ChargeStartFixed(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0x2dcb);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_CHARGE_START_FIXED);
     BattleEventVar_Pop(0x2dce);
 }
 
-void ServerEvent_ChargeSkipFixed(BtlServerFlow *flow, BattleMon *mon, u16 move) {
+void ServerEvent_ChargeSkipFixed(BattleServerFlow *flow, BattleMon *mon, u16 move) {
     BattleEventVar_Push(0x2ddc);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_CHARGE_SKIP_FIXED);
     BattleEventVar_Pop(0x2ddf);
 }
 
-u32 ServerEvent_ChargeRelease(BtlServerFlow *flow, BattleMon *mon, BattleMonSet *targets, u16 move) {
+u32 ServerEvent_ChargeRelease(BattleServerFlow *flow, BattleMon *mon, BattleMonSet *targets, u16 move) {
     u32 count;
     u32 i;
     u8 failed;
@@ -6522,7 +6527,7 @@ u32 ServerEvent_ChargeRelease(BtlServerFlow *flow, BattleMon *mon, BattleMonSet 
     return failed ? FALSE : TRUE;
 }
 
-BOOL ServerEvent_CheckSemiInvulnAvoid(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
+BOOL ServerEvent_CheckSemiInvulnAvoid(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
     BOOL result = FALSE;
     u32 status;
 
@@ -6542,7 +6547,7 @@ BOOL ServerEvent_CheckSemiInvulnAvoid(BtlServerFlow *flow, BattleMon *mon, Battl
     return result;
 }
 
-BOOL ServerEvent_CheckAlwaysHit(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
+BOOL ServerEvent_CheckAlwaysHit(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, u16 move) {
     BOOL result;
 
     result = PML_MoveIsAlwaysHit(move);
@@ -6557,7 +6562,7 @@ BOOL ServerEvent_CheckAlwaysHit(BtlServerFlow *flow, BattleMon *mon, BattleMon *
     return result;
 }
 
-u32 ServerEvent_GetMoveAccuracy(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, BattleFlowMoveParam *param) {
+u32 ServerEvent_GetMoveAccuracy(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, BattleFlowMoveParam *param) {
     u32 accuracy;
     u32 ratio;
 
@@ -6578,7 +6583,7 @@ u32 ServerEvent_GetMoveAccuracy(BtlServerFlow *flow, BattleMon *mon, BattleMon *
 
 // Whether a one-hit KO move hits: never a mon of a higher level, and more likely for each level the attacker has
 // over the target
-BOOL ServerEvent_CheckOHKOHit(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, u16 move) {
+BOOL ServerEvent_CheckOHKOHit(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, u16 move) {
     u8 attackerLevel;
     u8 targetLevel;
     u8 accuracy;
@@ -6613,7 +6618,7 @@ BOOL ServerEvent_CheckOHKOHit(BtlServerFlow *flow, BattleMon *attacker, BattleMo
     return result;
 }
 
-BOOL ServerEvent_CheckDamageToRecover(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target,
+BOOL ServerEvent_CheckDamageToRecover(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target,
                                       BattleFlowMoveParam *param) {
     BOOL result;
 
@@ -6628,7 +6633,7 @@ BOOL ServerEvent_CheckDamageToRecover(BtlServerFlow *flow, BattleMon *attacker, 
     return result;
 }
 
-void ServerEvent_ApplyDamageToRecover(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target) {
+void ServerEvent_ApplyDamageToRecover(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target) {
     BattleEventVar_Push(0x2eb7);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(attacker));
     BattleEventVar_SetConstValue(BATTLE_EVAR_DEFENDER, GetMonID(target));
@@ -6637,7 +6642,7 @@ void ServerEvent_ApplyDamageToRecover(BtlServerFlow *flow, BattleMon *attacker, 
 }
 
 // Whether a move lands a critical hit
-BOOL ServerEvent_CheckCritical(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, u16 move) {
+BOOL ServerEvent_CheckCritical(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, u16 move) {
     u16 stage;
     BOOL critical;
     s32 value;
@@ -6679,7 +6684,7 @@ enum {
     BATTLE_RECOIL_MAX_HP = 2,
 };
 
-s32 ServerEvent_CalculationRecoil(BtlServerFlow *flow, BattleMon *mon, u16 move, s32 damage, BOOL *forced) {
+s32 ServerEvent_CalculationRecoil(BattleServerFlow *flow, BattleMon *mon, u16 move, s32 damage, BOOL *forced) {
     u8 monId;
     u8 ratio;
     u8 bonus;
@@ -6737,14 +6742,14 @@ s32 ServerEvent_CalculationRecoil(BtlServerFlow *flow, BattleMon *mon, u16 move,
     return 0;
 }
 
-void ServerEvent_EquipItem(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_EquipItem(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0x2f4c);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_USE_ITEM);
     BattleEventVar_Pop(0x2f4f);
 }
 
-void ServerEvent_EquipTempItem(BtlServerFlow *flow, BattleMon *mon, u8 monIndex) {
+void ServerEvent_EquipTempItem(BattleServerFlow *flow, BattleMon *mon, u8 monIndex) {
     BattleEventVar_Push(0x2f5c);
     BattleEventVar_SetValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetValue(BATTLE_EVAR_ATTACKER, monIndex);
@@ -6753,7 +6758,7 @@ void ServerEvent_EquipTempItem(BtlServerFlow *flow, BattleMon *mon, u8 monIndex)
 }
 
 // The effectiveness of a move against a target's types, counting Ground moves against a floating target
-u32 ServerControl_CheckMoveEffectiveness(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target,
+u32 ServerControl_CheckMoveEffectiveness(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target,
                                          BattleFlowMoveParam *param, BOOL flag) {
     BOOL floating = FALSE;
     PokemonTypePair types;
@@ -6792,14 +6797,14 @@ u32 ServerControl_CheckMoveEffectiveness(BtlServerFlow *flow, BattleMon *attacke
     return effectiveness;
 }
 
-BOOL ServerControl_CheckFloating(BtlServerFlow *flow, BattleMon *mon, BOOL flag) {
+BOOL ServerControl_CheckFloating(BattleServerFlow *flow, BattleMon *mon, BOOL flag) {
     if (!IsFieldEffectActive(FIELD_CONDITION_GRAVITY) && ServerEvent_CheckFloating(flow, mon, flag)) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL ServerEvent_CheckFloating(BtlServerFlow *flow, BattleMon *mon, BOOL flag) {
+BOOL ServerEvent_CheckFloating(BattleServerFlow *flow, BattleMon *mon, BOOL flag) {
     u8 floating;
     u8 failed;
 
@@ -6819,7 +6824,7 @@ BOOL ServerEvent_CheckFloating(BtlServerFlow *flow, BattleMon *mon, BOOL flag) {
     return floating;
 }
 
-void ServerControl_FloatingImmune(BtlServerFlow *flow, BattleMon *mon) {
+void ServerControl_FloatingImmune(BattleServerFlow *flow, BattleMon *mon) {
     u32 state;
 
     state = PushState(&flow->actionState, 0x2ff5);
@@ -6830,14 +6835,14 @@ void ServerControl_FloatingImmune(BtlServerFlow *flow, BattleMon *mon) {
     PopState(&flow->actionState, state, 0x2ffc);
 }
 
-void ServerEvent_FloatingImmune(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_FloatingImmune(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0x3008);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_FLOATING_IMMUNE);
     BattleEventVar_Pop(0x300b);
 }
 
-u32 ServerEvent_CheckTypeEffectiveness(BtlServerFlow *flow, BattleMon *attacker, BattleMon *target, u8 moveType,
+u32 ServerEvent_CheckTypeEffectiveness(BattleServerFlow *flow, BattleMon *attacker, BattleMon *target, u8 moveType,
                                        u8 defenseType) {
     BOOL ignoreImmunity;
     BOOL forceNormal;
@@ -6875,7 +6880,7 @@ enum {
     BATTLE_VIEW_EFFECT_POSITION_BETWEEN = 2,
 };
 
-void ServerControl_ViewEffect(BtlServerFlow *flow, u16 effect, u8 position1, u8 pos2, BOOL reserved, u32 reserve) {
+void ServerControl_ViewEffect(BattleServerFlow *flow, u16 effect, u8 position1, u8 pos2, BOOL reserved, u32 reserve) {
     u32 positionCount;
 
     if (pos2 != BATTLE_POSITION_NONE) {
@@ -6914,7 +6919,7 @@ void ServerControl_ViewEffect(BtlServerFlow *flow, u16 effect, u8 position1, u8 
     }
 }
 
-BOOL ServerEvent_DecrementPP(BtlServerFlow *flow, BattleMon *mon, u8 moveIndex) {
+BOOL ServerEvent_DecrementPP(BattleServerFlow *flow, BattleMon *mon, u8 moveIndex) {
     BOOL result;
 
     BattleEventVar_Push(0x308e);
@@ -6927,7 +6932,7 @@ BOOL ServerEvent_DecrementPP(BtlServerFlow *flow, BattleMon *mon, u8 moveIndex) 
     return result;
 }
 
-BOOL ServerEvent_CheckMultihitHits(BtlServerFlow *flow, BattleMon *mon, u16 move, BattleFlowHitWork *hitWork) {
+BOOL ServerEvent_CheckMultihitHits(BattleServerFlow *flow, BattleMon *mon, u16 move, BattleFlowHitWork *hitWork) {
     u8 maxHits;
     u32 hits;
 
@@ -6960,7 +6965,7 @@ BOOL ServerEvent_CheckMultihitHits(BtlServerFlow *flow, BattleMon *mon, u16 move
     return FALSE;
 }
 
-u16 ServerEvent_GetMovePower(BtlServerFlow *flow, BattleMon *attacker, BattleMon *defender,
+u16 ServerEvent_GetMovePower(BattleServerFlow *flow, BattleMon *attacker, BattleMon *defender,
                              const BattleFlowMoveParam *param) {
     u16 power;
     u32 ratio;
@@ -6982,7 +6987,7 @@ u16 ServerEvent_GetMovePower(BtlServerFlow *flow, BattleMon *attacker, BattleMon
     return fixed_round(power, ratio);
 }
 
-BOOL ServerEvent_CheckSimpleDamageEnabled(BtlServerFlow *flow, BattleMon *mon, u32 damage) {
+BOOL ServerEvent_CheckSimpleDamageEnabled(BattleServerFlow *flow, BattleMon *mon, u32 damage) {
     BOOL result;
 
     BattleEventVar_Push(0x3108);
@@ -6994,7 +6999,7 @@ BOOL ServerEvent_CheckSimpleDamageEnabled(BtlServerFlow *flow, BattleMon *mon, u
     return result;
 }
 
-u16 ServerEvent_GetAttackPower(BtlServerFlow *flow, BattleMon *attacker, BattleMon *defender,
+u16 ServerEvent_GetAttackPower(BattleServerFlow *flow, BattleMon *attacker, BattleMon *defender,
                                const BattleFlowMoveParam *param, BOOL critical) {
     u32 stat;
     u8 monId;
@@ -7031,7 +7036,7 @@ u16 ServerEvent_GetAttackPower(BtlServerFlow *flow, BattleMon *attacker, BattleM
     return power;
 }
 
-u16 ServerEvent_GetTargetDefenses(BtlServerFlow *flow, BattleMon *attacker, BattleMon *defender,
+u16 ServerEvent_GetTargetDefenses(BattleServerFlow *flow, BattleMon *attacker, BattleMon *defender,
                                   const BattleFlowMoveParam *param, BOOL critical) {
     u32 stat;
     u32 category;
@@ -7090,7 +7095,7 @@ u16 ServerEvent_GetTargetDefenses(BtlServerFlow *flow, BattleMon *attacker, Batt
     return fixed_round(defense, ratio);
 }
 
-fx32 ServerEvent_SameTypeAttackBonus(BtlServerFlow *flow, BattleMon *attacker, u8 type) {
+fx32 ServerEvent_SameTypeAttackBonus(BattleServerFlow *flow, BattleMon *attacker, u8 type) {
     BOOL stab;
     fx32 ratio;
 
@@ -7113,7 +7118,7 @@ fx32 ServerEvent_SameTypeAttackBonus(BtlServerFlow *flow, BattleMon *attacker, u
 }
 
 // The chance that a move makes its target flinch
-u32 ServerEvent_GetFlinchChance(BtlServerFlow *flow, u16 move, BattleMon *attacker) {
+u32 ServerEvent_GetFlinchChance(BattleServerFlow *flow, u16 move, BattleMon *attacker) {
     BOOL failed;
     BOOL doubled;
     u32 bonus;
@@ -7143,7 +7148,7 @@ u32 ServerEvent_GetFlinchChance(BtlServerFlow *flow, u16 move, BattleMon *attack
     return chance;
 }
 
-BOOL ServerEvent_CheckFlinch(BtlServerFlow *flow, BattleMon *mon, u32 chance) {
+BOOL ServerEvent_CheckFlinch(BattleServerFlow *flow, BattleMon *mon, u32 chance) {
     BOOL failed;
     BOOL result;
     u32 rate;
@@ -7172,14 +7177,14 @@ BOOL ServerEvent_CheckFlinch(BtlServerFlow *flow, BattleMon *mon, u32 chance) {
     return result;
 }
 
-void ServerEvent_FlinchFail(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_FlinchFail(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0x320b);
     BattleEventVar_SetValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_FLINCH_FAIL);
     BattleEventVar_Pop(0x320e);
 }
 
-BOOL ServerEvent_CheckStatChange(BtlServerFlow *flow, BattleMon *mon, u32 stat, u8 monId, s32 change, u32 serial) {
+BOOL ServerEvent_CheckStatChange(BattleServerFlow *flow, BattleMon *mon, u32 stat, u8 monId, s32 change, u32 serial) {
     BOOL failed;
 
     BattleEventVar_Push(0x3222);
@@ -7195,7 +7200,7 @@ BOOL ServerEvent_CheckStatChange(BtlServerFlow *flow, BattleMon *mon, u32 stat, 
     return !failed;
 }
 
-void ServerEvent_StatChangeFailed(BtlServerFlow *flow, BattleMon *mon, u32 serial) {
+void ServerEvent_StatChangeFailed(BattleServerFlow *flow, BattleMon *mon, u32 serial) {
     BattleEventVar_Push(0x323b);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_STAT_CHANGE_SERIAL, serial);
@@ -7203,7 +7208,7 @@ void ServerEvent_StatChangeFailed(BtlServerFlow *flow, BattleMon *mon, u32 seria
     BattleEventVar_Pop(0x323f);
 }
 
-void ServerEvent_StatChangeApplied(BtlServerFlow *flow, u8 monId, BattleMon *mon, u32 stat, s32 change) {
+void ServerEvent_StatChangeApplied(BattleServerFlow *flow, u8 monId, BattleMon *mon, u32 stat, s32 change) {
     BattleEventVar_Push(0x324f);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, monId);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
@@ -7213,7 +7218,7 @@ void ServerEvent_StatChangeApplied(BtlServerFlow *flow, u8 monId, BattleMon *mon
     BattleEventVar_Pop(0x3255);
 }
 
-void ServerEvent_MoveStatChangeApplied(BtlServerFlow *flow, BattleMon *mon, u16 move, u32 stat, s32 change) {
+void ServerEvent_MoveStatChangeApplied(BattleServerFlow *flow, BattleMon *mon, u16 move, u32 stat, s32 change) {
     BattleEventVar_Push(0x3265);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, move);
@@ -7223,7 +7228,7 @@ void ServerEvent_MoveStatChangeApplied(BtlServerFlow *flow, BattleMon *mon, u16 
     BattleEventVar_Pop(0x326b);
 }
 
-u16 ServerEvent_CalculationDrainAmount(BtlServerFlow *flow, BattleMon *mon, BattleMon *source, u16 amount) {
+u16 ServerEvent_CalculationDrainAmount(BattleServerFlow *flow, BattleMon *mon, BattleMon *source, u16 amount) {
     u8 sourceId;
     u32 ratio;
 
@@ -7246,7 +7251,7 @@ u16 ServerEvent_CalculationDrainAmount(BtlServerFlow *flow, BattleMon *mon, Batt
     return amount;
 }
 
-void ServerEvent_AfterWeatherChange(BtlServerFlow *flow, u8 weather) {
+void ServerEvent_AfterWeatherChange(BattleServerFlow *flow, u8 weather) {
     BattleEventVar_Push(0x32a3);
     BattleEventVar_SetConstValue(BATTLE_EVAR_WEATHER, weather);
     BattleEventVar_SetRewriteOnceValue(BATTLE_EVAR_FAIL_FLAG, FALSE);
@@ -7257,7 +7262,7 @@ void ServerEvent_AfterWeatherChange(BtlServerFlow *flow, u8 weather) {
     BattleEventVar_Pop(0x32ab);
 }
 
-u32 ServerEvent_CalculationMoveHealAmount(BtlServerFlow *flow, u16 move, BattleMon *mon) {
+u32 ServerEvent_CalculationMoveHealAmount(BattleServerFlow *flow, u16 move, BattleMon *mon) {
     u32 ratio;
     fx32 multiplier;
     u32 maxHP;
@@ -7285,7 +7290,7 @@ u32 ServerEvent_CalculationMoveHealAmount(BtlServerFlow *flow, u16 move, BattleM
     return amount;
 }
 
-u32 ServerEvent_CheckItemSet(BtlServerFlow *flow, BattleMon *mon, u16 item) {
+u32 ServerEvent_CheckItemSet(BattleServerFlow *flow, BattleMon *mon, u16 item) {
     u32 failed;
 
     BattleEventVar_Push(0x32e5);
@@ -7298,14 +7303,14 @@ u32 ServerEvent_CheckItemSet(BtlServerFlow *flow, BattleMon *mon, u16 item) {
     return failed;
 }
 
-void ServerEvent_ItemSetFailed(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_ItemSetFailed(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0x32fa);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_ITEM_SET_FAILED);
     BattleEventVar_Pop(0x32fd);
 }
 
-void ServerEvent_ItemSetDecide(BtlServerFlow *flow, BattleMon *mon, u16 item) {
+void ServerEvent_ItemSetDecide(BattleServerFlow *flow, BattleMon *mon, u16 item) {
     BattleEventVar_Push(0x330a);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEventVar_SetConstValue(BATTLE_EVAR_ITEM, item);
@@ -7313,14 +7318,14 @@ void ServerEvent_ItemSetDecide(BtlServerFlow *flow, BattleMon *mon, u16 item) {
     BattleEventVar_Pop(0x330e);
 }
 
-void ServerEvent_ItemSetFixed(BtlServerFlow *flow, BattleMon *mon) {
+void ServerEvent_ItemSetFixed(BattleServerFlow *flow, BattleMon *mon) {
     BattleEventVar_Push(0x331b);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, GetMonID(mon));
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_ITEM_SET_FIXED);
     BattleEventVar_Pop(0x331e);
 }
 
-void ServerEvent_ChangeAbilityBefore(BtlServerFlow *flow, u8 monIndex, u16 oldAbility, u16 newAbility) {
+void ServerEvent_ChangeAbilityBefore(BattleServerFlow *flow, u8 monIndex, u16 oldAbility, u16 newAbility) {
     BattleEventVar_Push(0x332d);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, monIndex);
     BattleEventVar_SetConstValue(BATTLE_EVAR_OLD_ABILITY, oldAbility);
@@ -7329,14 +7334,14 @@ void ServerEvent_ChangeAbilityBefore(BtlServerFlow *flow, u8 monIndex, u16 oldAb
     BattleEventVar_Pop(0x3332);
 }
 
-void ServerEvent_ChangeAbilityAfter(BtlServerFlow *flow, u8 monIndex) {
+void ServerEvent_ChangeAbilityAfter(BattleServerFlow *flow, u8 monIndex) {
     BattleEventVar_Push(0x333e);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, monIndex);
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_CHANGE_ABILITY_AFTER);
     BattleEventVar_Pop(0x3341);
 }
 
-void ServerEvent_CheckSideEffectParam(BtlServerFlow *flow, u8 monId, u32 effect, u8 side, BattleCondition *cont) {
+void ServerEvent_CheckSideEffectParam(BattleServerFlow *flow, u8 monId, u32 effect, u8 side, BattleCondition *cont) {
     BattleEventVar_Push(0x334f);
     BattleEventVar_SetConstValue(BATTLE_EVAR_MON, monId);
     BattleEventVar_SetConstValue(BATTLE_EVAR_SIDE, side);
@@ -7347,7 +7352,7 @@ void ServerEvent_CheckSideEffectParam(BtlServerFlow *flow, u8 monId, u32 effect,
     BattleEventVar_Pop(0x3356);
 }
 
-void ServerEvent_NotifyAirLock(BtlServerFlow *flow) {
+void ServerEvent_NotifyAirLock(BattleServerFlow *flow) {
     BattleEventVar_Push(0x3364);
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_NOTIFY_AIR_LOCK);
     BattleEventVar_Pop(0x3366);
@@ -7358,7 +7363,7 @@ void BattleServerFlow_ClearEffectivenessCounts(u16 *counts) {
 }
 
 // Counts the effectiveness of the hits between the player's mons and their opponents', for the records
-void BattleServerFlow_CountEffectiveness(u16 *counts, BtlServerFlow *flow, BattleMon *mon, BattleMon *target,
+void BattleServerFlow_CountEffectiveness(u16 *counts, BattleServerFlow *flow, BattleMon *mon, BattleMon *target,
                                          s32 effectiveness) {
     u8 monId;
     u8 targetId;
@@ -7400,31 +7405,31 @@ void BattleServerFlow_CountEffectiveness(u16 *counts, BtlServerFlow *flow, Battl
     }
 }
 
-u16 BattleServerFlow_GetPlayerImmuneHitCount(BtlServerFlow *flow) {
+u16 BattleServerFlow_GetPlayerImmuneHitCount(BattleServerFlow *flow) {
     return flow->effectivenessCounts[0];
 }
 
-u16 BattleServerFlow_GetPlayerSuperEffectiveHitCount(BtlServerFlow *flow) {
+u16 BattleServerFlow_GetPlayerSuperEffectiveHitCount(BattleServerFlow *flow) {
     return flow->effectivenessCounts[1];
 }
 
-u16 BattleServerFlow_GetPlayerNotVeryEffectiveHitCount(BtlServerFlow *flow) {
+u16 BattleServerFlow_GetPlayerNotVeryEffectiveHitCount(BattleServerFlow *flow) {
     return flow->effectivenessCounts[2];
 }
 
-u16 BattleServerFlow_GetFoeImmuneHitCount(BtlServerFlow *flow) {
+u16 BattleServerFlow_GetFoeImmuneHitCount(BattleServerFlow *flow) {
     return flow->effectivenessCounts[3];
 }
 
-u16 BattleServerFlow_GetFoeNotVeryEffectiveHitCount(BtlServerFlow *flow) {
+u16 BattleServerFlow_GetFoeNotVeryEffectiveHitCount(BattleServerFlow *flow) {
     return flow->effectivenessCounts[5];
 }
 
-BattleMon *GetBattleMon(BtlServerFlow *flow, u8 monId) {
+BattleMon *GetBattleMon(BattleServerFlow *flow, u8 monId) {
     return GetPokemonParam(flow->pokemonCon, monId);
 }
 
-u8 BattleServerFlow_GetMonBattlePosition(BtlServerFlow *flow, u8 monId) {
+u8 BattleServerFlow_GetMonBattlePosition(BattleServerFlow *flow, u8 monId) {
     u8 pos;
 
     pos = GetBattlePosition(&flow->positionPokemon, monId);
@@ -7434,16 +7439,16 @@ u8 BattleServerFlow_GetMonBattlePosition(BtlServerFlow *flow, u8 monId) {
     return pos;
 }
 
-u8 BattleServerFlow_GetPositionOfMon(BtlServerFlow *flow, u8 monId) {
+u8 BattleServerFlow_GetPositionOfMon(BattleServerFlow *flow, u8 monId) {
     return BattlePositionPokemon_GetPositionOfMon(&flow->positionPokemon, monId);
 }
 
-u8 BattleServerFlow_GetMonIDAtPosition(BtlServerFlow *flow, u8 pos) {
+u8 BattleServerFlow_GetMonIDAtPosition(BattleServerFlow *flow, u8 pos) {
     return GetExistPokemonID(&flow->positionPokemon, pos);
 }
 
 // The IDs of the mons in battle that are on the other side from a mon
-u8 BattleServerFlow_GetOpposingMonIDs(BtlServerFlow *flow, u8 monId, u8 *monIds) {
+u8 BattleServerFlow_GetOpposingMonIDs(BattleServerFlow *flow, u8 monId, u8 *monIds) {
     BattleFlowMonIter iter;
     BattleMon *mon;
     u8 count = 0;
@@ -7457,7 +7462,7 @@ u8 BattleServerFlow_GetOpposingMonIDs(BtlServerFlow *flow, u8 monId, u8 *monIds)
     return count;
 }
 
-u32 CalculationMoveEffectiveness(BtlServerFlow *flow, u8 attackerId, u8 defenderId, u16 move) {
+u32 CalculationMoveEffectiveness(BattleServerFlow *flow, u8 attackerId, u8 defenderId, u16 move) {
     BattleMon *attacker;
     BattleMon *defender;
     BattleFlowMoveParam param;
@@ -7475,7 +7480,7 @@ u32 CalculationMoveEffectiveness(BtlServerFlow *flow, u8 attackerId, u8 defender
     return effectiveness;
 }
 
-u32 AICalculationDamage(BtlServerFlow *flow, u8 attackerId, u8 defenderId, u16 move, BOOL withEffectiveness,
+u32 AICalculationDamage(BattleServerFlow *flow, u8 attackerId, u8 defenderId, u16 move, BOOL withEffectiveness,
                         u32 damageRoll) {
     BattleMon *attacker;
     BattleMon *defender;
@@ -7505,26 +7510,26 @@ u32 AICalculationDamage(BtlServerFlow *flow, u8 attackerId, u8 defenderId, u16 m
 }
 
 // Whether the flow is only simulating a move, for the AI
-BOOL BattleServerFlow_IsSimulating(BtlServerFlow *flow) {
+BOOL BattleServerFlow_IsSimulating(BattleServerFlow *flow) {
     return flow->simulationDepth != 0 ? TRUE : FALSE;
 }
 
-u8 BattleServerFlow_GetChatterEffect(BtlServerFlow *flow, u8 monId) {
+u8 BattleServerFlow_GetChatterEffect(BattleServerFlow *flow, u8 monId) {
     return GetClientChatterEffect(flow->mainModule, GetClientIDFromMonID(monId));
 }
 
-u8 BattleServerFlow_GetClientCoverPositionCount(BtlServerFlow *flow, u8 monId) {
+u8 BattleServerFlow_GetClientCoverPositionCount(BattleServerFlow *flow, u8 monId) {
     return BattleServer_GetClient(flow->server, GetClientIDFromMonID(monId))->numberCoverPosition;
 }
 
-u8 BattleServerFlow_GetClientFrontSlotCount(BtlServerFlow *flow, u8 monId) {
+u8 BattleServerFlow_GetClientFrontSlotCount(BattleServerFlow *flow, u8 monId) {
     if (BattleSetup_GetBattleStyle(flow->mainModule) != BTL_STYLE_ROTATION) {
         return BattleServerFlow_GetClientCoverPositionCount(flow, monId);
     }
     return 3;
 }
 
-BOOL BattleServerFlow_HasReserveMon(BtlServerFlow *flow, u8 monId) {
+BOOL BattleServerFlow_HasReserveMon(BattleServerFlow *flow, u8 monId) {
     BattleParty *party;
 
     party = BattleServerFlow_GetMonParty(flow, monId);
@@ -7535,7 +7540,7 @@ BOOL BattleServerFlow_HasReserveMon(BtlServerFlow *flow, u8 monId) {
 }
 
 // Sets a flag that can only be set once, and returns whether this call set it
-BOOL ServerControl_TrySetOnceFlag(BtlServerFlow *flow) {
+BOOL ServerControl_TrySetOnceFlag(BattleServerFlow *flow) {
     if (flow->onceFlag) {
         return FALSE;
     }
@@ -7543,7 +7548,7 @@ BOOL ServerControl_TrySetOnceFlag(BtlServerFlow *flow) {
     return TRUE;
 }
 
-u8 HandlerGetAlivePartyCount(BtlServerFlow *flow, u16 code, u8 *monIds) {
+u8 HandlerGetAlivePartyCount(BattleServerFlow *flow, u16 code, u8 *monIds) {
     u8 positions[6];
     u8 numberPositions;
     u8 count;
@@ -7560,11 +7565,11 @@ u8 HandlerGetAlivePartyCount(BtlServerFlow *flow, u16 code, u8 *monIds) {
     return count;
 }
 
-BattleParty *BattleServerFlow_GetMonParty(BtlServerFlow *flow, u8 monId) {
+BattleParty *BattleServerFlow_GetMonParty(BattleServerFlow *flow, u8 monId) {
     return GetClientParty(flow->pokemonCon, GetClientIDFromMonID(monId));
 }
 
-BattleParty *BattleServerFlow_GetAllyParty(BtlServerFlow *flow, u8 monId) {
+BattleParty *BattleServerFlow_GetAllyParty(BattleServerFlow *flow, u8 monId) {
     u8 clientId;
 
     clientId = GetAllyClientID(flow->mainModule, GetClientIDFromMonID(monId));
@@ -7574,20 +7579,20 @@ BattleParty *BattleServerFlow_GetAllyParty(BtlServerFlow *flow, u8 monId) {
     return NULL;
 }
 
-u8 BattleServerFlow_MonIDToPosition(BtlServerFlow *flow, u8 monId) {
+u8 BattleServerFlow_MonIDToPosition(BattleServerFlow *flow, u8 monId) {
     return MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, monId);
 }
 
-u8 BattleServerFlow_PositionToMonID(BtlServerFlow *flow, u8 pos) {
+u8 BattleServerFlow_PositionToMonID(BattleServerFlow *flow, u8 pos) {
     return GetMonID(PokemonCon_GetPositionMonInner(flow->pokemonCon, pos));
 }
 
-u8 BattleServerFlow_GetMoveTargetPosition(BtlServerFlow *flow, u8 monId, u16 move) {
+u8 BattleServerFlow_GetMoveTargetPosition(BattleServerFlow *flow, u8 monId, u16 move) {
     return DecideMoveTargetAuto(flow->mainModule, flow->pokemonCon, GetPokemonParam(flow->pokemonCon, monId), move);
 }
 
 // The action a mon still has to take this turn
-BOOL BattleServerFlow_GetPendingAction(BtlServerFlow *flow, u8 monId, BattleAction *action) {
+BOOL BattleServerFlow_GetPendingAction(BattleServerFlow *flow, u8 monId, BattleAction *action) {
     u32 i;
 
     for (i = 0; i < flow->actionOrderCount; i++) {
@@ -7601,7 +7606,7 @@ BOOL BattleServerFlow_GetPendingAction(BtlServerFlow *flow, u8 monId, BattleActi
 }
 
 // Whether every other mon has taken its action this turn
-BOOL BattleServerFlow_IsLastToActor(BtlServerFlow *flow, u8 monId) {
+BOOL BattleServerFlow_IsLastToActor(BattleServerFlow *flow, u8 monId) {
     u32 i;
     u32 others;
     u32 done;
@@ -7619,53 +7624,53 @@ BOOL BattleServerFlow_IsLastToActor(BtlServerFlow *flow, u8 monId) {
     return others == done ? TRUE : FALSE;
 }
 
-u16 BattleServerFlow_GetLastUsedMove(BtlServerFlow *flow) {
+u16 BattleServerFlow_GetLastUsedMove(BattleServerFlow *flow) {
     return flow->lastUsedMove;
 }
 
 // A work buffer that the event handlers share, of at least size bytes
-u8 *BattleServerFlow_GetHandlerWork(BtlServerFlow *flow, u32 size) {
+u8 *BattleServerFlow_GetHandlerWork(BattleServerFlow *flow, u32 size) {
     return flow->handlerWork;
 }
 
-BattleMoveRecord *BattleServerFlow_GetMoveRecord(BtlServerFlow *flow) {
+BattleMoveRecord *BattleServerFlow_GetMoveRecord(BattleServerFlow *flow) {
     return &flow->moveRecord;
 }
 
-BattleFaintRecord *BattleServerFlow_GetFaintRecord(BtlServerFlow *flow) {
+BattleFaintRecord *BattleServerFlow_GetFaintRecord(BattleServerFlow *flow) {
     return &flow->faintRecord;
 }
 
-u16 GetTurnCounter(BtlServerFlow *flow) {
+u16 GetTurnCounter(BattleServerFlow *flow) {
     return flow->turnCount;
 }
 
-u8 BattleServerFlow_GetSwitchCount(BtlServerFlow *flow, u32 index) {
+u8 BattleServerFlow_GetSwitchCount(BattleServerFlow *flow, u32 index) {
     return flow->switchCounts[index];
 }
 
-BOOL BattleServerFlow_IsMonInBattle(BtlServerFlow *flow, u8 monId) {
+BOOL BattleServerFlow_IsMonInBattle(BattleServerFlow *flow, u8 monId) {
     return DoesBattleMonExist(&flow->positionPokemon, monId);
 }
 
-u32 BattleServerFlow_GetBattleStyle(BtlServerFlow *flow) {
+u32 BattleServerFlow_GetBattleStyle(BattleServerFlow *flow) {
     return BattleSetup_GetBattleStyle(flow->mainModule);
 }
 
-u32 BattleServerFlow_GetBattleType(BtlServerFlow *flow) {
+u32 BattleServerFlow_GetBattleType(BattleServerFlow *flow) {
     return BattleSetup_GetBattleType(flow->mainModule);
 }
 
-u32 GetBattleTerrain(BtlServerFlow *flow) {
+u32 GetBattleTerrain(BattleServerFlow *flow) {
     return GetFieldEffectData(flow->mainModule)->env.terrain;
 }
 
-u32 BattleServerFlow_GetFrontPositionCount(BtlServerFlow *flow) {
+u32 BattleServerFlow_GetFrontPositionCount(BattleServerFlow *flow) {
     return GetActivePositionCount(flow->mainModule);
 }
 
 // Whether a mon's species can evolve
-BOOL CheckEvolution(BtlServerFlow *flow, u8 monId) {
+BOOL CheckEvolution(BattleServerFlow *flow, u8 monId) {
     u16 species;
     u16 i;
 
@@ -7678,12 +7683,12 @@ BOOL CheckEvolution(BtlServerFlow *flow, u8 monId) {
     return FALSE;
 }
 
-u16 BattleServerFlow_CalculationSpeed(BtlServerFlow *flow, BattleMon *mon, BOOL flag) {
+u16 BattleServerFlow_CalculationSpeed(BattleServerFlow *flow, BattleMon *mon, BOOL flag) {
     return ServerEvent_CalculateSpeed(flow, mon, flag);
 }
 
 // How many mons in battle are faster than a mon
-u32 BattleServerFlow_CountFasterMons(BtlServerFlow *flow, BattleMon *mon, BOOL flag) {
+u32 BattleServerFlow_CountFasterMons(BattleServerFlow *flow, BattleMon *mon, BOOL flag) {
     u16 speed;
     u8 monId;
     BattleFlowMonIter iter;
@@ -7702,12 +7707,12 @@ u32 BattleServerFlow_CountFasterMons(BtlServerFlow *flow, BattleMon *mon, BOOL f
     return count;
 }
 
-BOOL BattleServerFlow_IsFloating(BtlServerFlow *flow, u8 monId) {
+BOOL BattleServerFlow_IsFloating(BattleServerFlow *flow, u8 monId) {
     return ServerControl_CheckFloating(flow, GetPokemonParam(flow->pokemonCon, monId), TRUE);
 }
 
 // Whether a mon can use its held item: not with Klutz, under Embargo or in Magic Room
-BOOL BattleServerFlow_CanUseHeldItem(BtlServerFlow *flow, u8 monId) {
+BOOL BattleServerFlow_CanUseHeldItem(BattleServerFlow *flow, u8 monId) {
     BattleMon *mon;
 
     mon = GetPokemonParam(flow->pokemonCon, monId);
@@ -7723,53 +7728,53 @@ BOOL BattleServerFlow_CanUseHeldItem(BtlServerFlow *flow, u8 monId) {
     return TRUE;
 }
 
-u8 GetWeather(BtlServerFlow *flow) {
+u8 GetWeather(BattleServerFlow *flow) {
     return ServerEvent_GetWeather(flow);
 }
 
-BOOL BattleServerFlow_IsTargetOutOfRange(BtlServerFlow *flow, u8 attackerId, u8 defenderId, u16 move) {
+BOOL BattleServerFlow_IsTargetOutOfRange(BattleServerFlow *flow, u8 attackerId, u8 defenderId, u16 move) {
     BattleMon *attacker;
 
     attacker = GetPokemonParam(flow->pokemonCon, attackerId);
     return IsTargetOutOfRange(flow, attacker, GetPokemonParam(flow->pokemonCon, defenderId), move);
 }
 
-BOOL BattleServerFlow_CheckDebugFlag(BtlServerFlow *flow, u32 value) {
+BOOL BattleServerFlow_CheckDebugFlag(BattleServerFlow *flow, u32 value) {
     return ReturnZero(flow->mainModule, value);
 }
 
-BOOL BattleServerFlow_IsSideEffectSet(BtlServerFlow *flow, u8 side, u32 sideEffect) {
+BOOL BattleServerFlow_IsSideEffectSet(BattleServerFlow *flow, u8 side, u32 sideEffect) {
     return IsSideEffectSet(side, sideEffect);
 }
 
-u32 BattleServerFlow_GetSideEffectLayers(BtlServerFlow *flow, u8 pos, u32 sideEffect) {
+u32 BattleServerFlow_GetSideEffectLayers(BattleServerFlow *flow, u8 pos, u32 sideEffect) {
     return GetSideEffectLayers(GetPositionSide(pos), sideEffect);
 }
 
-BOOL BattleServerFlow_IsPositionEffectFree(BtlServerFlow *flow, u8 pos, u32 effect) {
+BOOL BattleServerFlow_IsPositionEffectFree(BattleServerFlow *flow, u8 pos, u32 effect) {
     return IsPositionEffectFree(effect, pos);
 }
 
-u8 BattleServerFlow_GetAllyClientID(BtlServerFlow *flow, u8 clientId) {
+u8 BattleServerFlow_GetAllyClientID(BattleServerFlow *flow, u8 clientId) {
     return GetAllyClientID(flow->mainModule, clientId);
 }
 
-BOOL IsMonSwitchingOut(BtlServerFlow *flow) {
+BOOL IsMonSwitchingOut(BattleServerFlow *flow) {
     return flow->monSwitchingOut;
 }
 
-void AddSwitchOutInterrupt(BtlServerFlow *flow, u8 monId) {
+void AddSwitchOutInterrupt(BattleServerFlow *flow, u8 monId) {
     if (flow->interruptCount < 6) {
         flow->interruptMonIds[flow->interruptCount++] = monId;
     }
 }
 
-BOOL BattleServerFlow_IsSemiInvuln(BtlServerFlow *flow, u8 monId) {
+BOOL BattleServerFlow_IsSemiInvuln(BattleServerFlow *flow, u8 monId) {
     return IsSemiInvulnMove(GetPokemonParam(flow->pokemonCon, monId));
 }
 
 // Whether a mon is carrying another off with Sky Drop
-BOOL BattleServerFlow_IsSkyDropAttacker(BtlServerFlow *flow, u8 monId) {
+BOOL BattleServerFlow_IsSkyDropAttacker(BattleServerFlow *flow, u8 monId) {
     if (BattleFlow_GetSkyDropTarget(GetPokemonParam(flow->pokemonCon, monId)) != BATTLE_MONID_NONE) {
         return TRUE;
     }
@@ -7777,7 +7782,7 @@ BOOL BattleServerFlow_IsSkyDropAttacker(BtlServerFlow *flow, u8 monId) {
 }
 
 // Whether a mon is either side of a Sky Drop
-BOOL BattleServerFlow_IsInSkyDrop(BtlServerFlow *flow, u8 monId) {
+BOOL BattleServerFlow_IsInSkyDrop(BattleServerFlow *flow, u8 monId) {
     if (BattleServerFlow_IsSkyDropAttacker(flow, monId)) {
         return TRUE;
     }
@@ -7787,7 +7792,7 @@ BOOL BattleServerFlow_IsInSkyDrop(BtlServerFlow *flow, u8 monId) {
     return FALSE;
 }
 
-s32 BattleServerFlow_GetMonWeight(BtlServerFlow *flow, u8 monId) {
+s32 BattleServerFlow_GetMonWeight(BattleServerFlow *flow, u8 monId) {
     BattleMon *mon;
     fx32 ratio;
     u32 weight;
@@ -7801,20 +7806,20 @@ s32 BattleServerFlow_GetMonWeight(BtlServerFlow *flow, u8 monId) {
     return weight;
 }
 
-u32 BattleServerFlow_GetNextSerial(BtlServerFlow *flow) {
+u32 BattleServerFlow_GetNextSerial(BattleServerFlow *flow) {
     return ServerControl_NextSerial(flow);
 }
 
-BOOL BattleServerFlow_CheckMatchup(BtlServerFlow *flow) {
+BOOL BattleServerFlow_CheckMatchup(BattleServerFlow *flow) {
     return ServerControl_CheckMatchup(flow);
 }
 
-void SetMoveEffectIndex(BtlServerFlow *flow, u8 index) {
+void SetMoveEffectIndex(BattleServerFlow *flow, u8 index) {
     flow->moveEffect->index = index;
 }
 
 // Pay Day's money, in the battles that give it
-BOOL BattleServerFlow_AddPayDayMoney(BtlServerFlow *flow, u32 money, u8 monId) {
+BOOL BattleServerFlow_AddPayDayMoney(BattleServerFlow *flow, u32 money, u8 monId) {
     if (BattleSetup_GetBattleType(flow->mainModule) <= BTL_TYPE_TRAINER) {
         BattleServer_AddPayDayMoney(flow->server, money);
         return TRUE;
@@ -7822,7 +7827,7 @@ BOOL BattleServerFlow_AddPayDayMoney(BtlServerFlow *flow, u32 money, u8 monId) {
     return FALSE;
 }
 
-void BattleServerFlow_DoublePrizeMoney(BtlServerFlow *flow, u8 monId) {
+void BattleServerFlow_DoublePrizeMoney(BattleServerFlow *flow, u8 monId) {
     u32 type;
     u8 clientId;
 
@@ -7833,22 +7838,22 @@ void BattleServerFlow_DoublePrizeMoney(BtlServerFlow *flow, u8 monId) {
     }
 }
 
-void BattleServerFlow_AddMagicCoatReflect(BtlServerFlow *flow, u8 monId, u8 targetId) {
+void BattleServerFlow_AddMagicCoatReflect(BattleServerFlow *flow, u8 monId, u8 targetId) {
     BattleFlowReactionList_Add(flow->reflectList, monId, targetId, GetBattlePosition(&flow->positionPokemon, targetId));
 }
 
-BOOL BattleServerFlow_StartSkyDrop(BtlServerFlow *flow, u8 attackerId, u8 targetId, BOOL *failed) {
+BOOL BattleServerFlow_StartSkyDrop(BattleServerFlow *flow, u8 attackerId, u8 targetId, BOOL *failed) {
     BattleMon *attacker;
 
     attacker = GetPokemonParam(flow->pokemonCon, attackerId);
     return ServerControl_SkyDropCatch(flow, attacker, GetPokemonParam(flow->pokemonCon, targetId), failed);
 }
 
-void BattleServerFlow_SkyDropRelease(BtlServerFlow *flow, u8 monId) {
+void BattleServerFlow_SkyDropRelease(BattleServerFlow *flow, u8 monId) {
     ServerControl_SkyDropCheckRelease(flow, GetPokemonParam(flow->pokemonCon, monId), TRUE);
 }
 
-BOOL BattleServerFlow_UseHeldItem(BtlServerFlow *flow, BattleMon *mon, u8 *flag) {
+BOOL BattleServerFlow_UseHeldItem(BattleServerFlow *flow, BattleMon *mon, u8 *flag) {
     BOOL result;
 
     flow->healBlockMessageShown = 0;
@@ -7857,23 +7862,23 @@ BOOL BattleServerFlow_UseHeldItem(BtlServerFlow *flow, BattleMon *mon, u8 *flag)
     return result;
 }
 
-void BattleServerFlow_TriggerAbility(BtlServerFlow *flow, BattleMon *mon) {
+void BattleServerFlow_TriggerAbility(BattleServerFlow *flow, BattleMon *mon) {
     ServerEvent_AbilityMemberIn(flow, mon);
 }
 
-u32 BattleServerFlow_GetBattleResult(BtlServerFlow *flow) {
+u32 BattleServerFlow_GetBattleResult(BattleServerFlow *flow) {
     return CalculationBattleResult(flow);
 }
 
-void BattleServerFlow_NotifyRevive(BtlServerFlow *flow, u8 monId) {
+void BattleServerFlow_NotifyRevive(BattleServerFlow *flow, u8 monId) {
     BattleServerFlow_AddRevivedMon(flow, monId);
 }
 
-void BattleServerFlow_ClearRevivedMons(BtlServerFlow *flow) {
+void BattleServerFlow_ClearRevivedMons(BattleServerFlow *flow) {
     flow->revivedCount = 0;
 }
 
-void BattleServerFlow_AddRevivedMon(BtlServerFlow *flow, u8 monId) {
+void BattleServerFlow_AddRevivedMon(BattleServerFlow *flow, u8 monId) {
     u32 i;
 
     for (i = 0; i < flow->revivedCount; i++) {
@@ -7887,7 +7892,7 @@ void BattleServerFlow_AddRevivedMon(BtlServerFlow *flow, u8 monId) {
     }
 }
 
-BOOL BattleServerFlow_CheckRevivedSwitchIn(BtlServerFlow *flow) {
+BOOL BattleServerFlow_CheckRevivedSwitchIn(BattleServerFlow *flow) {
     u32 i;
     u8 positions[3];
 
@@ -7900,19 +7905,19 @@ BOOL BattleServerFlow_CheckRevivedSwitchIn(BtlServerFlow *flow) {
     return FALSE;
 }
 
-void BattleServerFlow_ResetFrames(BtlServerFlow *flow) {
+void BattleServerFlow_ResetFrames(BattleServerFlow *flow) {
     flow->frameDepth = 0;
     BattleServerFlow_SetFrame(flow, 0, TRUE);
 }
 
-void BattleServerFlow_PushFrame(BtlServerFlow *flow) {
+void BattleServerFlow_PushFrame(BattleServerFlow *flow) {
     if (flow->frameDepth < 6) {
         flow->frameDepth++;
         BattleServerFlow_SetFrame(flow, flow->frameDepth, TRUE);
     }
 }
 
-void BattleServerFlow_PopFrame(BtlServerFlow *flow) {
+void BattleServerFlow_PopFrame(BattleServerFlow *flow) {
     if (flow->frameDepth != 0) {
         flow->frameDepth--;
         BattleServerFlow_SetFrame(flow, flow->frameDepth, FALSE);
@@ -7920,7 +7925,7 @@ void BattleServerFlow_PopFrame(BtlServerFlow *flow) {
 }
 
 // Points the flow at one level of its work, clearing it when the level is entered
-void BattleServerFlow_SetFrame(BtlServerFlow *flow, u32 depth, BOOL clear) {
+void BattleServerFlow_SetFrame(BattleServerFlow *flow, u32 depth, BOOL clear) {
     BattleFlowWorkFrame *frame = &flow->frames[depth];
 
     flow->targets = &frame->monSets[0];
@@ -7995,24 +8000,24 @@ void BattleHandler_AddSoundEffect(BattleHandlerString *string, u32 soundEffect) 
     }
 }
 
-void *BattleHandler_PushWork(BtlServerFlow *flow, u32 command, u32 monId) {
+void *BattleHandler_PushWork(BattleServerFlow *flow, u32 command, u32 monId) {
     return PushWork(&flow->actionState, command, monId);
 }
 
-void BattleHandler_PushRun(BtlServerFlow *flow, u32 command, u32 monId) {
+void BattleHandler_PushRun(BattleServerFlow *flow, u32 command, u32 monId) {
     void *work;
 
     work = BattleHandler_PushWork(flow, command, monId);
     BattleHandler_PopWork(flow, work);
 }
 
-void BattleHandler_PopWork(BtlServerFlow *flow, void *work) {
+void BattleHandler_PopWork(BattleServerFlow *flow, void *work) {
     BattleHandler_Execute(flow, work);
     PopWork(&flow->actionState, work);
 }
 
-u32 BattleHandler_Result(BtlServerFlow *handler) {
-    BtlActionState *state;
+u32 BattleHandler_Result(BattleServerFlow *handler) {
+    BattleActionState *state;
 
     state = &handler->actionState;
     if (IsUsed(state)) {
@@ -8024,12 +8029,12 @@ u32 BattleHandler_Result(BtlServerFlow *handler) {
     return 0;
 }
 
-u32 BattleServerFlow_GetHandlerResult(BtlServerFlow *flow) {
+u32 BattleServerFlow_GetHandlerResult(BattleServerFlow *flow) {
     return BattleHandler_Result(flow);
 }
 
 // Function name from swan.
-void BattleHandler_Execute(BtlServerFlow *flow, void *work) {
+void BattleHandler_Execute(BattleServerFlow *flow, void *work) {
     BattleHandlerHeader *header = work;
     u16 itemId;
     u8 result;
@@ -8226,7 +8231,7 @@ void BattleHandler_Execute(BtlServerFlow *flow, void *work) {
     SetResult(&flow->actionState, result);
 }
 
-u8 BattleHandler_UseItemAnim(BtlServerFlow *handler, BattleHandlerHeader *param) {
+u8 BattleHandler_UseItemAnim(BattleServerFlow *handler, BattleHandlerHeader *param) {
     if (DoesBattleMonExist(&handler->positionPokemon, param->monId)) {
         ServerDisplay_UseHeldItem(handler, GetPokemonParam(handler->pokemonCon, param->monId));
         return TRUE;
@@ -8235,7 +8240,7 @@ u8 BattleHandler_UseItemAnim(BtlServerFlow *handler, BattleHandlerHeader *param)
 }
 
 // Function name from swan.
-u8 BattleHandler_AbilityPopupAdd(BtlServerFlow *handler, BattleHandlerHeader *param) {
+u8 BattleHandler_AbilityPopupAdd(BattleServerFlow *handler, BattleHandlerHeader *param) {
     if (DoesBattleMonExist(&handler->positionPokemon, param->monId)) {
         ServerDisplay_AbilityPopupAdd(handler, GetPokemonParam(handler->pokemonCon, param->monId));
         return TRUE;
@@ -8244,14 +8249,14 @@ u8 BattleHandler_AbilityPopupAdd(BtlServerFlow *handler, BattleHandlerHeader *pa
 }
 
 // Function name from swan.
-u8 BattleHandler_AbilityPopupRemove(BtlServerFlow *handler, BattleHandlerPopupParam *param) {
+u8 BattleHandler_AbilityPopupRemove(BattleServerFlow *handler, BattleHandlerPopupParam *param) {
     BattleMon *mon = GetPokemonParam(handler->pokemonCon, param->monId);
     ServerDisplay_AbilityPopupRemove(handler, mon);
     return TRUE;
 }
 
 // Function name from swan.
-u8 BattleHandler_RecoverHP(BtlServerFlow *handler, const BattleHandlerRecoverHPParam *param, u16 itemId) {
+u8 BattleHandler_RecoverHP(BattleServerFlow *handler, const BattleHandlerRecoverHPParam *param, u16 itemId) {
     BattleMon *mon;
     BattleMon *target;
     u8 result = FALSE;
@@ -8284,7 +8289,7 @@ u8 BattleHandler_RecoverHP(BtlServerFlow *handler, const BattleHandlerRecoverHPP
 }
 
 // Function name from swan.
-u8 BattleHandler_Drain(BtlServerFlow *handler, BattleHandlerDrainParam *param, u16 itemId) {
+u8 BattleHandler_Drain(BattleServerFlow *handler, BattleHandlerDrainParam *param, u16 itemId) {
     BattleMon *source;
     BattleMon *mon;
 
@@ -8307,7 +8312,7 @@ u8 BattleHandler_Drain(BtlServerFlow *handler, BattleHandlerDrainParam *param, u
 }
 
 // Function name from swan.
-u8 BattleHandler_Damage(BtlServerFlow *handler, BattleHandlerDamageParam *param) {
+u8 BattleHandler_Damage(BattleServerFlow *handler, BattleHandlerDamageParam *param) {
     BattleMon *mon;
     BattleMon *source;
 
@@ -8339,7 +8344,7 @@ u8 BattleHandler_Damage(BtlServerFlow *handler, BattleHandlerDamageParam *param)
 }
 
 // Function name from swan.
-u8 BattleHandler_ChangeHP(BtlServerFlow *handler, BattleHandlerChangeHPParam *param) {
+u8 BattleHandler_ChangeHP(BattleServerFlow *handler, BattleHandlerChangeHPParam *param) {
     u8 result;
     u32 i;
     BattleMon *mon;
@@ -8361,7 +8366,7 @@ u8 BattleHandler_ChangeHP(BtlServerFlow *handler, BattleHandlerChangeHPParam *pa
 }
 
 // Function name from swan.
-u8 BattleHandler_RecoverPP(BtlServerFlow *handler, const BattleHandlerPPParam *param, u16 itemId) {
+u8 BattleHandler_RecoverPP(BattleServerFlow *handler, const BattleHandlerPPParam *param, u16 itemId) {
     BattleMon *user;
     BattleMon *mon;
     BOOL original;
@@ -8380,7 +8385,7 @@ u8 BattleHandler_RecoverPP(BtlServerFlow *handler, const BattleHandlerPPParam *p
 }
 
 // Function name from swan.
-u8 BattleHandler_DecrementPP(BtlServerFlow *handler, BattleHandlerPPParam *param, u16 itemId) {
+u8 BattleHandler_DecrementPP(BattleServerFlow *handler, BattleHandlerPPParam *param, u16 itemId) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -8397,7 +8402,7 @@ u8 BattleHandler_DecrementPP(BtlServerFlow *handler, BattleHandlerPPParam *param
 }
 
 // Function name from swan.
-u8 BattleHandler_CureCondition(BtlServerFlow *handler, const struct BattleHandlerCureConditionParam *param,
+u8 BattleHandler_CureCondition(BattleServerFlow *handler, const struct BattleHandlerCureConditionParam *param,
                                u16 context) {
     BattleMon *target;
     u8 changed;
@@ -8441,7 +8446,7 @@ u8 BattleHandler_CureCondition(BtlServerFlow *handler, const struct BattleHandle
 }
 
 // Function name from swan.
-u8 BattleHandler_AddCondition(BtlServerFlow *handler, const BattleHandlerAddConditionParam *param) {
+u8 BattleHandler_AddCondition(BattleServerFlow *handler, const BattleHandlerAddConditionParam *param) {
     BattleMon *mon;
     u8 showMessage;
     BattleMon *target;
@@ -8468,7 +8473,7 @@ u8 BattleHandler_AddCondition(BtlServerFlow *handler, const BattleHandlerAddCond
 }
 
 // Function name from swan.
-u8 BattleHandler_StatChange(BtlServerFlow *handler, const struct BattleHandlerStatChangeParam *param, u16 context) {
+u8 BattleHandler_StatChange(BattleServerFlow *handler, const struct BattleHandlerStatChangeParam *param, u16 context) {
     BattleMon *popupMon;
     BattleMon *mon;
     BOOL valid;
@@ -8511,7 +8516,7 @@ u8 BattleHandler_StatChange(BtlServerFlow *handler, const struct BattleHandlerSt
 }
 
 // Function name from swan.
-u8 BattleHandler_SetStatStage(BtlServerFlow *handler, const BattleHandlerSetStatStageParam *param) {
+u8 BattleHandler_SetStatStage(BattleServerFlow *handler, const BattleHandlerSetStatStageParam *param) {
     BattleMon *mon;
 
     if (DoesBattleMonExist(&handler->positionPokemon, param->monIndex)) {
@@ -8534,7 +8539,7 @@ u8 BattleHandler_SetStatStage(BtlServerFlow *handler, const BattleHandlerSetStat
 }
 
 // Function names from swan.
-u8 BattleHandler_RecoverStatStage(BtlServerFlow *handler, BattleHandlerRecoverStatStageParam *param) {
+u8 BattleHandler_RecoverStatStage(BattleServerFlow *handler, BattleHandlerRecoverStatStageParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -8545,7 +8550,7 @@ u8 BattleHandler_RecoverStatStage(BtlServerFlow *handler, BattleHandlerRecoverSt
     return FALSE;
 }
 
-u8 BattleHandler_ResetStatStage(BtlServerFlow *handler, BattleHandlerResetStatStageParam *param) {
+u8 BattleHandler_ResetStatStage(BattleServerFlow *handler, BattleHandlerResetStatStageParam *param) {
     u32 i;
     u8 result;
     BattleMon *mon;
@@ -8563,7 +8568,7 @@ u8 BattleHandler_ResetStatStage(BtlServerFlow *handler, BattleHandlerResetStatSt
 }
 
 // Function name from swan.
-u8 BattleHandler_SetStatus(BtlServerFlow *handler, const BattleHandlerSetStatusParam *param) {
+u8 BattleHandler_SetStatus(BattleServerFlow *handler, const BattleHandlerSetStatusParam *param) {
     BattleMon *mon;
 
     if (DoesBattleMonExist(&handler->positionPokemon, param->monIndex)) {
@@ -8597,7 +8602,7 @@ u8 BattleHandler_SetStatus(BtlServerFlow *handler, const BattleHandlerSetStatusP
 }
 
 // Function name from swan.
-u8 BattleHandler_Faint(BtlServerFlow *handler, BattleHandlerFaintParam *param) {
+u8 BattleHandler_Faint(BattleServerFlow *handler, BattleHandlerFaintParam *param) {
     BattleMon *mon;
 
     if (DoesBattleMonExist(&handler->positionPokemon, param->monIndex)) {
@@ -8612,7 +8617,7 @@ u8 BattleHandler_Faint(BtlServerFlow *handler, BattleHandlerFaintParam *param) {
 }
 
 // Function name from swan.
-u8 BattleHandler_ChangeType(BtlServerFlow *handler, BattleHandlerChangeTypeParam *param) {
+u8 BattleHandler_ChangeType(BattleServerFlow *handler, BattleHandlerChangeTypeParam *param) {
     BattleMon *mon;
 
     if (DoesBattleMonExist(&handler->positionPokemon, param->monIndex)) {
@@ -8630,7 +8635,7 @@ u8 BattleHandler_ChangeType(BtlServerFlow *handler, BattleHandlerChangeTypeParam
     return FALSE;
 }
 
-u8 BattleHandler_Message(BtlServerFlow *handler, BattleHandlerMessageParam *param) {
+u8 BattleHandler_Message(BattleServerFlow *handler, BattleHandlerMessageParam *param) {
     BattleMon *mon;
 
     mon = NULL;
@@ -8647,7 +8652,7 @@ u8 BattleHandler_Message(BtlServerFlow *handler, BattleHandlerMessageParam *para
     return TRUE;
 }
 
-u8 BattleHandler_SetTurnFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param) {
+u8 BattleHandler_SetTurnFlag(BattleServerFlow *handler, BattleHandlerFlagParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -8658,7 +8663,7 @@ u8 BattleHandler_SetTurnFlag(BtlServerFlow *handler, BattleHandlerFlagParam *par
     return FALSE;
 }
 
-u8 BattleHandler_ResetTurnFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param) {
+u8 BattleHandler_ResetTurnFlag(BattleServerFlow *handler, BattleHandlerFlagParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -8669,7 +8674,7 @@ u8 BattleHandler_ResetTurnFlag(BtlServerFlow *handler, BattleHandlerFlagParam *p
     return FALSE;
 }
 
-u8 BattleHandler_SetContinueFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param) {
+u8 BattleHandler_SetContinueFlag(BattleServerFlow *handler, BattleHandlerFlagParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -8680,7 +8685,7 @@ u8 BattleHandler_SetContinueFlag(BtlServerFlow *handler, BattleHandlerFlagParam 
     return FALSE;
 }
 
-u8 BattleHandler_ResetContinueFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param) {
+u8 BattleHandler_ResetContinueFlag(BattleServerFlow *handler, BattleHandlerFlagParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -8692,7 +8697,7 @@ u8 BattleHandler_ResetContinueFlag(BtlServerFlow *handler, BattleHandlerFlagPara
 }
 
 // Function name from swan.
-u8 BattleHandler_AddSideEffect(BtlServerFlow *handler, const BattleHandlerAddSideEffectParam *param) {
+u8 BattleHandler_AddSideEffect(BattleServerFlow *handler, const BattleHandlerAddSideEffectParam *param) {
     BattleCondition cont = param->cont;
 
     ServerEvent_CheckSideEffectParam(handler, param->header.monId, param->effect, param->side, &cont);
@@ -8704,7 +8709,7 @@ u8 BattleHandler_AddSideEffect(BtlServerFlow *handler, const BattleHandlerAddSid
 }
 
 // Function name from swan.
-u8 BattleHandler_RemoveSideEffectCore(BtlServerFlow *handler, const BattleHandlerRemoveSideEffectParam *param) {
+u8 BattleHandler_RemoveSideEffectCore(BattleServerFlow *handler, const BattleHandlerRemoveSideEffectParam *param) {
     u8 removed = FALSE;
     u32 i;
 
@@ -8717,7 +8722,7 @@ u8 BattleHandler_RemoveSideEffectCore(BtlServerFlow *handler, const BattleHandle
     return removed;
 }
 
-u8 BattleHandler_AddFieldEffect(BtlServerFlow *handler, BattleHandlerAddFieldEffectParam *param) {
+u8 BattleHandler_AddFieldEffect(BattleServerFlow *handler, BattleHandlerAddFieldEffectParam *param) {
     if (ServerControl_FieldEffectCore(handler, param->effect, param->value, param->duration)) {
         BattleHandler_SetString(handler, &param->string);
         return TRUE;
@@ -8725,7 +8730,7 @@ u8 BattleHandler_AddFieldEffect(BtlServerFlow *handler, BattleHandlerAddFieldEff
     return FALSE;
 }
 
-u8 BattleHandler_RemoveFieldEffect(BtlServerFlow *handler, BattleHandlerRemoveFieldEffectParam *param) {
+u8 BattleHandler_RemoveFieldEffect(BattleServerFlow *handler, BattleHandlerRemoveFieldEffectParam *param) {
     if (FieldStatusRemoveEffect(param->effect)) {
         ServerControl_FieldEffectEnd(handler, param->effect);
         return TRUE;
@@ -8733,7 +8738,7 @@ u8 BattleHandler_RemoveFieldEffect(BtlServerFlow *handler, BattleHandlerRemoveFi
     return FALSE;
 }
 
-u8 BattleHandler_ChangeWeather(BtlServerFlow *handler, BattleHandlerChangeWeatherParam *param) {
+u8 BattleHandler_ChangeWeather(BattleServerFlow *handler, BattleHandlerChangeWeatherParam *param) {
     BattleMon *mon;
     u32 result;
     u32 state;
@@ -8777,7 +8782,7 @@ enum {
 };
 
 // Function name from swan.
-BOOL BattleHandler_SetString(BtlServerFlow *handler, const BattleHandlerString *string) {
+BOOL BattleHandler_SetString(BattleServerFlow *handler, const BattleHandlerString *string) {
     u16 soundEffect;
     u32 flags;
 
@@ -8807,13 +8812,13 @@ BOOL BattleHandler_SetString(BtlServerFlow *handler, const BattleHandlerString *
 }
 
 // Adds an effect that waits at a position, as Wish and Future Sight do
-u8 BattleHandler_AddPositionEffect(BtlServerFlow *handler, const BattleHandlerPosEffectParam *param) {
+u8 BattleHandler_AddPositionEffect(BattleServerFlow *handler, const BattleHandlerPositionEffectParam *param) {
     return PositionEventAdd(param->effect, param->pos, param->header.monId, param->args, param->argCount) ? TRUE
                                                                                                           : FALSE;
 }
 
 // Function name from swan.
-u8 BattleHandler_AbilityChange(BtlServerFlow *handler, BattleHandlerAbilityChangeParam *param) {
+u8 BattleHandler_AbilityChange(BattleServerFlow *handler, BattleHandlerAbilityChangeParam *param) {
     BattleMon *mon;
     u16 oldAbility;
     u32 state;
@@ -8862,7 +8867,7 @@ u8 BattleHandler_AbilityChange(BtlServerFlow *handler, BattleHandlerAbilityChang
 }
 
 // Function name from swan.
-u8 BattleHandler_SetItem(BtlServerFlow *handler, BattleHandlerSetItemParam *param) {
+u8 BattleHandler_SetItem(BattleServerFlow *handler, BattleHandlerSetItemParam *param) {
     BattleMon *mon;
     u8 result;
     u32 state;
@@ -8900,7 +8905,7 @@ u8 BattleHandler_SetItem(BtlServerFlow *handler, BattleHandlerSetItemParam *para
 }
 
 // Function name from swan.
-u8 BattleHandler_SwapItem(BtlServerFlow *handler, BattleHandlerSwapItemParam *param) {
+u8 BattleHandler_SwapItem(BattleServerFlow *handler, BattleHandlerSwapItemParam *param) {
     BattleMon *first;
     BattleMon *second;
     u16 firstItem;
@@ -8938,7 +8943,7 @@ u8 BattleHandler_SwapItem(BtlServerFlow *handler, BattleHandlerSwapItemParam *pa
 }
 
 // Function name from swan.
-u8 BattleHandler_CheckHeldItem(BtlServerFlow *handler, BattleHandlerCheckHeldItemParam *param) {
+u8 BattleHandler_CheckHeldItem(BattleServerFlow *handler, BattleHandlerCheckHeldItemParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -8947,7 +8952,7 @@ u8 BattleHandler_CheckHeldItem(BtlServerFlow *handler, BattleHandlerCheckHeldIte
 }
 
 // Function name from swan.
-u8 BattleHandler_UseHeldItem(BtlServerFlow *handler, BattleHandlerUseHeldItemParam *param) {
+u8 BattleHandler_UseHeldItem(BattleServerFlow *handler, BattleHandlerUseHeldItemParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -8963,7 +8968,7 @@ u8 BattleHandler_UseHeldItem(BtlServerFlow *handler, BattleHandlerUseHeldItemPar
 }
 
 // Function name from swan.
-u8 BattleHandler_ForceUseItem(BtlServerFlow *handler, BattleHandlerForceUseItemParam *param) {
+u8 BattleHandler_ForceUseItem(BattleServerFlow *handler, BattleHandlerForceUseItemParam *param) {
     BattleMon *mon;
     BattleEventItem *temp;
     u32 reserve;
@@ -8988,7 +8993,7 @@ u8 BattleHandler_ForceUseItem(BtlServerFlow *handler, BattleHandlerForceUseItemP
 }
 
 // Function name from swan.
-u8 BattleHandler_ConsumeItem(BtlServerFlow *handler, BattleHandlerConsumeItemParam *param) {
+u8 BattleHandler_ConsumeItem(BattleServerFlow *handler, BattleHandlerConsumeItemParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -9001,7 +9006,7 @@ u8 BattleHandler_ConsumeItem(BtlServerFlow *handler, BattleHandlerConsumeItemPar
 }
 
 // Function name from swan.
-u8 BattleHandler_UpdateMove(BtlServerFlow *handler, const BattleHandlerUpdateMoveParam *param) {
+u8 BattleHandler_UpdateMove(BattleServerFlow *handler, const BattleHandlerUpdateMoveParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -9012,7 +9017,7 @@ u8 BattleHandler_UpdateMove(BtlServerFlow *handler, const BattleHandlerUpdateMov
 }
 
 // Function name from swan.
-u8 BattleHandler_SetCounter(BtlServerFlow *handler, BattleHandlerSetCounterParam *param) {
+u8 BattleHandler_SetCounter(BattleServerFlow *handler, BattleHandlerSetCounterParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -9021,7 +9026,7 @@ u8 BattleHandler_SetCounter(BtlServerFlow *handler, BattleHandlerSetCounterParam
 }
 
 // Function name from swan.
-u8 BattleHandler_DelayMoveDamage(BtlServerFlow *handler, const BattleHandlerDelayMoveDamageParam *param) {
+u8 BattleHandler_DelayMoveDamage(BattleServerFlow *handler, const BattleHandlerDelayMoveDamageParam *param) {
     BattleMon *attacker;
     BattleMon *target;
     BattleFlowMoveParam moveParam;
@@ -9059,7 +9064,7 @@ u8 BattleHandler_DelayMoveDamage(BtlServerFlow *handler, const BattleHandlerDela
 }
 
 // Function name from swan.
-u8 BattleHandler_QuitBattle(BtlServerFlow *handler, BattleHandlerQuitBattleParam *param) {
+u8 BattleHandler_QuitBattle(BattleServerFlow *handler, BattleHandlerQuitBattleParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -9071,7 +9076,7 @@ u8 BattleHandler_QuitBattle(BtlServerFlow *handler, BattleHandlerQuitBattleParam
 }
 
 // Function name from swan.
-u8 BattleHandler_Switch(BtlServerFlow *handler, BattleHandlerSwitchParam *param) {
+u8 BattleHandler_Switch(BattleServerFlow *handler, BattleHandlerSwitchParam *param) {
     BattleMon *mon;
     u8 pos;
 
@@ -9091,7 +9096,7 @@ u8 BattleHandler_Switch(BtlServerFlow *handler, BattleHandlerSwitchParam *param)
 }
 
 // Function name from swan.
-u8 BattleHandler_BatonPass(BtlServerFlow *handler, BattleHandlerBatonPassParam *param) {
+u8 BattleHandler_BatonPass(BattleServerFlow *handler, BattleHandlerBatonPassParam *param) {
     BattleMon *source;
     BattleMon *target;
     u8 pos;
@@ -9111,7 +9116,7 @@ u8 BattleHandler_BatonPass(BtlServerFlow *handler, BattleHandlerBatonPassParam *
 }
 
 // Function name from swan.
-u8 BattleHandler_Flinch(BtlServerFlow *handler, BattleHandlerFlinchParam *param) {
+u8 BattleHandler_Flinch(BattleServerFlow *handler, BattleHandlerFlinchParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -9122,7 +9127,7 @@ u8 BattleHandler_Flinch(BtlServerFlow *handler, BattleHandlerFlinchParam *param)
 }
 
 // Function name from swan.
-u8 BattleHandler_Revive(BtlServerFlow *handler, BattleHandlerReviveParam *param) {
+u8 BattleHandler_Revive(BattleServerFlow *handler, BattleHandlerReviveParam *param) {
     BattleMon *mon;
     u8 pos;
     u8 target;
@@ -9144,7 +9149,7 @@ u8 BattleHandler_Revive(BtlServerFlow *handler, BattleHandlerReviveParam *param)
 }
 
 // Function name from swan.
-u8 BattleHandler_SetWeight(BtlServerFlow *handler, BattleHandlerSetWeightParam *param) {
+u8 BattleHandler_SetWeight(BattleServerFlow *handler, BattleHandlerSetWeightParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -9155,7 +9160,7 @@ u8 BattleHandler_SetWeight(BtlServerFlow *handler, BattleHandlerSetWeightParam *
 }
 
 // Function name from swan.
-u8 BattleHandler_ForceSwitch(BtlServerFlow *handler, const BattleHandlerForceSwitchParam *param) {
+u8 BattleHandler_ForceSwitch(BattleServerFlow *handler, const BattleHandlerForceSwitchParam *param) {
     BattleMon *target;
     BOOL failed;
 
@@ -9167,7 +9172,7 @@ u8 BattleHandler_ForceSwitch(BtlServerFlow *handler, const BattleHandlerForceSwi
 }
 
 // Function names from swan.
-u8 BattleHandler_InterruptAction(BtlServerFlow *handler, BattleHandlerInterruptParam *param) {
+u8 BattleHandler_InterruptAction(BattleServerFlow *handler, BattleHandlerInterruptParam *param) {
     if (ActionOrder_InterruptReserve(handler, param->monId)) {
         BattleHandler_SetString(handler, &param->string);
         return TRUE;
@@ -9175,11 +9180,11 @@ u8 BattleHandler_InterruptAction(BtlServerFlow *handler, BattleHandlerInterruptP
     return FALSE;
 }
 
-u8 BattleHandler_InterruptMove(BtlServerFlow *handler, BattleHandlerInterruptParam *param) {
+u8 BattleHandler_InterruptMove(BattleServerFlow *handler, BattleHandlerInterruptParam *param) {
     return ActionOrder_InterruptReserveByMove(handler, param->moveId) != 0;
 }
 
-u8 BattleHandler_SendLast(BtlServerFlow *handler, BattleHandlerInterruptParam *param) {
+u8 BattleHandler_SendLast(BattleServerFlow *handler, BattleHandlerInterruptParam *param) {
     if (ActionOrder_SendToLast(handler, param->monId)) {
         BattleHandler_SetString(handler, &param->string);
         return TRUE;
@@ -9187,7 +9192,7 @@ u8 BattleHandler_SendLast(BtlServerFlow *handler, BattleHandlerInterruptParam *p
     return FALSE;
 }
 
-u8 BattleHandler_SwapPokemon(BtlServerFlow *handler, BattleHandlerSwapPokeParam *param) {
+u8 BattleHandler_SwapPokemon(BattleServerFlow *handler, BattleHandlerSwapPokemonParam *param) {
     u8 clientId;
     BattleMon *first;
     BattleMon *second;
@@ -9216,7 +9221,7 @@ u8 BattleHandler_SwapPokemon(BtlServerFlow *handler, BattleHandlerSwapPokeParam 
     return FALSE;
 }
 
-u8 BattleHandler_Transform(BtlServerFlow *handler, BattleHandlerTransformParam *param) {
+u8 BattleHandler_Transform(BattleServerFlow *handler, BattleHandlerTransformParam *param) {
     BattleMon *mon;
     BattleMon *target;
     u16 oldAbility;
@@ -9253,7 +9258,7 @@ u8 BattleHandler_Transform(BtlServerFlow *handler, BattleHandlerTransformParam *
     return FALSE;
 }
 
-u8 BattleHandler_IllusionBreak(BtlServerFlow *handler, BattleHandlerIllusionBreakParam *param) {
+u8 BattleHandler_IllusionBreak(BattleServerFlow *handler, BattleHandlerIllusionBreakParam *param) {
     BattleMon *mon;
 
     if (DoesBattleMonExist(&handler->positionPokemon, param->monIndex)) {
@@ -9268,7 +9273,7 @@ u8 BattleHandler_IllusionBreak(BtlServerFlow *handler, BattleHandlerIllusionBrea
     return FALSE;
 }
 
-u8 BattleHandler_GravityCheck(BtlServerFlow *handler, BattleHandlerGravityCheckParam *param) {
+u8 BattleHandler_GravityCheck(BattleServerFlow *handler, BattleHandlerGravityCheckParam *param) {
     u8 monIds[6];
     u8 count;
     u8 i;
@@ -9305,7 +9310,7 @@ u8 BattleHandler_GravityCheck(BtlServerFlow *handler, BattleHandlerGravityCheckP
     return TRUE;
 }
 
-u8 BattleHandler_HideTurnCancel(BtlServerFlow *handler, BattleHandlerHideTurnParam *param) {
+u8 BattleHandler_HideTurnCancel(BattleServerFlow *handler, BattleHandlerHideTurnParam *param) {
     BattleMon *mon;
 
     mon = GetPokemonParam(handler->pokemonCon, param->monIndex);
@@ -9317,7 +9322,7 @@ u8 BattleHandler_HideTurnCancel(BtlServerFlow *handler, BattleHandlerHideTurnPar
 }
 
 // Function name from swan.
-u8 BattleHandler_EffectAtPosition(BtlServerFlow *handler, const BattleHandlerEffectAtPosParam *param) {
+u8 BattleHandler_EffectAtPosition(BattleServerFlow *handler, const BattleHandlerEffectAtPositionParam *param) {
     if (param->hideMessageWindow) {
         BattleServerCommandQueue_Put(handler->queue, SC_HIDE_MESSAGE_WINDOW, 0);
     }
@@ -9327,13 +9332,13 @@ u8 BattleHandler_EffectAtPosition(BtlServerFlow *handler, const BattleHandlerEff
 }
 
 // Function name from swan.
-u8 BattleHandler_RemoveMessageWindow(BtlServerFlow *handler, BattleHandlerHeader *header) {
+u8 BattleHandler_RemoveMessageWindow(BattleServerFlow *handler, BattleHandlerHeader *header) {
     BattleServerCommandQueue_Put(handler->queue, SC_HIDE_MESSAGE_WINDOW, 0);
     return TRUE;
 }
 
 // Function name from swan.
-u8 BattleHandler_ChangeForm(BtlServerFlow *handler, BattleHandlerChangeFormParam *param) {
+u8 BattleHandler_ChangeForm(BattleServerFlow *handler, BattleHandlerChangeFormParam *param) {
     BattleMon *mon;
     u8 currentForm;
 
@@ -9356,22 +9361,22 @@ u8 BattleHandler_ChangeForm(BtlServerFlow *handler, BattleHandlerChangeFormParam
     return FALSE;
 }
 
-u8 BattleHandler_SetMoveEffectIndex(BtlServerFlow *handler, BattleHandlerMoveEffectParam *param) {
+u8 BattleHandler_SetMoveEffectIndex(BattleServerFlow *handler, BattleHandlerMoveEffectParam *param) {
     handler->moveEffect->index = param->index;
     return TRUE;
 }
 
-u8 BattleHandler_SetMoveEffectEnable(BtlServerFlow *handler, BattleHandlerHeader *header) {
+u8 BattleHandler_SetMoveEffectEnable(BattleServerFlow *handler, BattleHandlerHeader *header) {
     if (!handler->moveEffect->enabled) {
         handler->moveEffect->enabled = 1;
     }
     return TRUE;
 }
 
-BOOL BattleServerFlow_UsesDamageRoll(BtlServerFlow *flow) {
+BOOL BattleServerFlow_UsesDamageRoll(BattleServerFlow *flow) {
     return !GetStudioMode(flow->mainModule);
 }
 
-u32 BattleServerFlow_GetScriptedRulesOutcome(BtlServerFlow *flow) {
+u32 BattleServerFlow_GetScriptedRulesOutcome(BattleServerFlow *flow) {
     return flow->scriptedRulesOutcome;
 }

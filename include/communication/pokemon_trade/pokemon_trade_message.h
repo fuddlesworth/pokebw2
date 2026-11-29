@@ -29,7 +29,7 @@ void PokemonTradeSave_DeleteOfferListWindows(PokemonTradeWork *work);
 void PokemonTradeSave_SetupWindowRegsSummary(PokemonTradeWork *work);
 void PokemonTradeSave_DrawPartnerOfferCard(PokemonTradeWork *work, int side, PartyPkm *pkm);
 void PokemonTradeSave_DeletePartnerOfferCard(PokemonTradeWork *work, int side);
-AppTaskMenuWin *PokemonTradeSave_OpenTaskMenuWindow(PokemonTradeWork *work, u32 msg);
+AppTaskMenuWindow *PokemonTradeSave_OpenTaskMenuWindow(PokemonTradeWork *work, u32 msg);
 void PokemonTradeSave_CloseTaskMenuWindow(PokemonTradeWork *work, BOOL showActor, BOOL showButton);
 BOOL PokemonTradeSave_IsTouchOutsideArea(PokemonTradeWork *work);
 

@@ -403,7 +403,7 @@ typedef struct {
     Font *font;
     Font *smallFont;
     PrintQueue *printQueue;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     WifiBattleMatchCard *card;
     WifiBattleMatchPartnerCard *partnerCard;
@@ -423,7 +423,7 @@ typedef struct {
     u32 idleTimer;
     u32 exchangeResult;
     u32 exchangeDone;
-    PokeParty *party;
+    PokemonParty *party;
     BOOL hadExchangeResult;
     WifiBattleMatchLinkParam *param;
     TournamentEntry *entry;
@@ -482,9 +482,9 @@ static void WifiBattleMatchLink_CompetitionFillPlayer(WifiBattleMatchPlayer *pla
                                                       WifiBattleMatchLinkCompetition *link);
 static void WifiBattleMatchLink_CompetitionCopySignature(WifiBattleMatchPlayer *player,
                                                          WifiBattleMatchNetCheck *signature);
-static BOOL WifiBattleMatchLink_CompetitionCheckSignature(WifiBattleMatchPlayer *player, PokeParty *party,
+static BOOL WifiBattleMatchLink_CompetitionCheckSignature(WifiBattleMatchPlayer *player, PokemonParty *party,
                                                           HeapID heapId);
-static BOOL WifiBattleMatchLink_CompetitionCompareParties(PokeParty *party, PokeParty *otherParty);
+static BOOL WifiBattleMatchLink_CompetitionCompareParties(PokemonParty *party, PokemonParty *otherParty);
 static u32 WifiBattleMatchLink_CompetitionUpdateCancel(WifiBattleMatchLinkCompetition *link, BOOL canCancel,
                                                        BOOL canDisconnect);
 static void WifiBattleMatchLink_CompetitionResetCancel(WifiBattleMatchLinkCompetition *link);
@@ -1245,7 +1245,7 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
     WifiBattleMatchLinkParam *param = link->param;
     WifiBattleMatchPlayer *player;
     Regulation *regulation;
-    PokeParty *party;
+    PokemonParty *party;
     SaveControl *save;
     BattleBoxSave *battleBox;
     TournamentTeam *previous;
@@ -1359,14 +1359,14 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
     case COMPETITION_REGISTER_CHECK_TEAM:
         player = param->player;
         WifiBattleMatchLink_CompetitionFillBattleBoxParty(player, link);
-        if (howManyPokesAreAbleToFight((PokeParty *)player->partyData) == 0) {
+        if (howManyPokesAreAbleToFight((PokemonParty *)player->partyData) == 0) {
             *seq = COMPETITION_REGISTER_SHOW_EMPTY_TEAM;
             break;
         }
         invalidFlags = 0;
         regulation = TournamentEntry_GetRegulation(link->entry);
-        invalid = PokemonRegulation_CheckParty(regulation, (PokeParty *)player->partyData, &invalidFlags);
-        otherInvalid = PokemonRegulation_PartyHasEgg(regulation, (PokeParty *)player->partyData);
+        invalid = PokemonRegulation_CheckParty(regulation, (PokemonParty *)player->partyData, &invalidFlags);
+        otherInvalid = PokemonRegulation_PartyHasEgg(regulation, (PokemonParty *)player->partyData);
         if (invalid == 0 && otherInvalid == 0) {
             *seq = COMPETITION_REGISTER_HIDE_CHECKED_TEAM;
         } else {
@@ -1406,7 +1406,7 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
     case COMPETITION_REGISTER_WAIT_SERVER_CHECK:
         ret = WifiBattleMatchNet_PokemonCheckMain(link->net, &link->signature);
         if (ret == WBM_NET_SUCCESS) {
-            count = PokemonParty_GetPkmCount((PokeParty *)param->player->partyData);
+            count = PokemonParty_GetPkmCount((PokemonParty *)param->player->partyData);
             zeroCount = 0;
             for (i = 0; i < count; i++) {
                 if (link->signature.result[i] == WBM_POKEMON_VALIDATION_OK) {
@@ -1684,7 +1684,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
     char otherName[8];
     WifiBattleMatchPlayer *player;
     WifiBattleMatchPlayer *otherPlayer;
-    PokeParty *party;
+    PokemonParty *party;
     TournamentEntry *entry;
     Regulation *regulation;
     BOOL countIdle = FALSE;
@@ -1880,8 +1880,8 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
                 }
             }
             if (noTerminator) {
-                MsgData *messageData;
-                StrBuf *name;
+                MessageData *messageData;
+                StringBuf *name;
 
                 fixCount++;
                 messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH,
@@ -1919,13 +1919,13 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
     case COMPETITION_MATCH_CHECK_COMPETITION_ID:
         player = param->player;
         StringUnicodeToSjis(player->info.name, ownName, 8);
-        party = (PokeParty *)player->partyData;
+        party = (PokemonParty *)player->partyData;
         for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
             PokemonParty_GetPkm(party, i);
         }
         otherPlayer = param->otherPlayer;
         StringUnicodeToSjis(otherPlayer->info.name, otherName, 8);
-        party = (PokeParty *)otherPlayer->partyData;
+        party = (PokemonParty *)otherPlayer->partyData;
         for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
             PokemonParty_GetPkm(party, i);
         }
@@ -1939,7 +1939,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
     case COMPETITION_MATCH_CHECK_OPPONENT_TEAM:
         flags = 0;
         regulation = TournamentEntry_GetRegulation(link->entry);
-        if (PokemonRegulation_CheckParty(regulation, (PokeParty *)param->otherPlayer->partyData, &flags) == 0) {
+        if (PokemonRegulation_CheckParty(regulation, (PokemonParty *)param->otherPlayer->partyData, &flags) == 0) {
             *seq = COMPETITION_MATCH_DOWNLOAD_OPPONENT_TEAM;
         } else {
             link->opponentValidationErrors++;
@@ -1998,11 +1998,11 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_VERIFY_OPPONENT_TEAM:
         if (!WifiBattleMatchLink_CompetitionCompareParties(link->party,
-                                                           (PokeParty *)link->param->otherPlayer->partyData)) {
+                                                           (PokemonParty *)link->param->otherPlayer->partyData)) {
             link->opponentValidationErrors++;
         }
         if (!WifiBattleMatchLink_CompetitionCheckSignature(link->param->otherPlayer,
-                                                           (PokeParty *)link->param->otherPlayer->partyData,
+                                                           (PokemonParty *)link->param->otherPlayer->partyData,
                                                            HEAPID_WIFIBATTLEMATCH_LINK)) {
             link->opponentValidationErrors++;
         }
@@ -3289,12 +3289,12 @@ static u32 WifiBattleMatchLink_CompetitionUpdateSubTask(WifiBattleMatchLinkCompe
 
 static void WifiBattleMatchLink_CompetitionFillBattleBoxParty(WifiBattleMatchPlayer *player,
                                                               WifiBattleMatchLinkCompetition *link) {
-    PokeParty *party;
+    PokemonParty *party;
 
     MI_CpuFill8(player, 0, sizeof(WifiBattleMatchPlayer));
     party = convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(link->param->param->gameData)),
                                           HEAPID_WIFIBATTLEMATCH_LINK);
-    PokemonParty_Init((PokeParty *)player->partyData);
+    PokemonParty_Init((PokemonParty *)player->partyData);
     MI_CpuCopy8(party, player->partyData, PokemonParty_GetSaveDataSize());
     GFL_HeapFree(party);
     player->battleRecordVersion = 100;
@@ -3324,7 +3324,7 @@ static void WifiBattleMatchLink_CompetitionCopySignature(WifiBattleMatchPlayer *
     MI_CpuCopy8(signature->signature, player->signature, sizeof(player->signature));
 }
 
-static BOOL WifiBattleMatchLink_CompetitionCheckSignature(WifiBattleMatchPlayer *player, PokeParty *party,
+static BOOL WifiBattleMatchLink_CompetitionCheckSignature(WifiBattleMatchPlayer *player, PokemonParty *party,
                                                           HeapID heapId) {
     void *array;
     int i;
@@ -3343,7 +3343,7 @@ static BOOL WifiBattleMatchLink_CompetitionCheckSignature(WifiBattleMatchPlayer 
     return result;
 }
 
-static BOOL WifiBattleMatchLink_CompetitionCompareParties(PokeParty *party, PokeParty *otherParty) {
+static BOOL WifiBattleMatchLink_CompetitionCompareParties(PokemonParty *party, PokemonParty *otherParty) {
     u32 count = PokemonParty_GetPkmCount(party);
     u32 i;
 

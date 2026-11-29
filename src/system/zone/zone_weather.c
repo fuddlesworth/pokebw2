@@ -98,7 +98,7 @@ void UpdateWeatherToDefault(GameData *gameData, u32 zoneId) {
 // The Entralink's forest zones take the weather of the connected game, White's or Black's, in one of two kinds
 static u32 GetEntralinkWeatherIfApplicable(GameSystem *gsys, GameData *gameData, u32 zoneId) {
     EventWork *eventWork = GameData_GetEventWork(gameData);
-    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *commSystem = GSYS_GetGameCommSystem(gsys);
     u32 i;
 
     if (GetZoneIsEntralinkAny(zoneId) && commSystem != NULL) {

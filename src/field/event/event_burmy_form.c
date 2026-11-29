@@ -26,7 +26,7 @@ static const BurmyForm BURMY_FORMS[35] = {
 // clang-format on
 
 void burmyTransform(GameData *gameData, PartyPkm *pkm, u32 terrain) {
-    PokeDexSave *pokedex = GameData_GetPokedex(gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
     u32 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     int i;
 

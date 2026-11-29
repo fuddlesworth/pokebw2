@@ -46,7 +46,7 @@ GameEvent *EventFieldMenuReturn_Create(GameSystem *gsys, Field *field, u32 scree
 static GameEventReturnCode EventFieldMenuReturn_Callback(GameEvent *event, u32 *state, void *data) {
     EventFieldMenuReturn *work = data;
     GameData *gameData;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
 
     switch (work->seq) {
     case MENU_RETURN_CHANGE_SCREEN:

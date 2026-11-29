@@ -130,7 +130,7 @@ struct WifiBattleMatchResource {
 
 struct WifiBattleMatchCard {
     u32 windowCount;
-    BmpWin *windows[CARD_WINDOW_MAX];
+    BmpWindow *windows[CARD_WINDOW_MAX];
     PrintWindow printWindows[CARD_WINDOW_MAX];
     CellActor *actors[CARD_ACTOR_COUNT];
     u32 iconChars[CARD_PARTY_COUNT];
@@ -159,11 +159,11 @@ struct WifiBattleMatchCard {
 
 struct WifiBattleMatchPartnerCard {
     BOOL shown;
-    BmpWin *windows[PARTNER_WINDOW_COUNT];
+    BmpWindow *windows[PARTNER_WINDOW_COUNT];
     PrintWindow printWindows[PARTNER_WINDOW_COUNT];
     CellActor *badge;
     CellActor *stars[CARD_STAR_MAX];
-    PMSDraw *easyChatDraw;
+    EasyChatDraw *easyChatDraw;
     u16 badgePalette;
     u16 badgeChars;
     u16 badgeCells;
@@ -186,7 +186,7 @@ struct WifiBattleMatchTeamList {
     u32 itemChars;
     u32 itemCells;
     CellActor *actors[TEAM_ACTOR_COUNT];
-    BmpWin *windows[CARD_PARTY_COUNT];
+    BmpWindow *windows[CARD_PARTY_COUNT];
     PrintWindow printWindows[CARD_PARTY_COUNT];
     u32 slideCount;
     s16 slideX[TEAM_ACTOR_COUNT];
@@ -199,15 +199,15 @@ static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue
                                             u32 count2, HeapID heapId);
 static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 titleMessage,
                                                 const WifiBattleMatchRankInfo *info, PlayerInfo *playerInfo, Font *font,
-                                                PrintQueue *printQueue, MsgData *messageData, WordSet *wordSet,
+                                                PrintQueue *printQueue, MessageData *messageData, WordSet *wordSet,
                                                 u32 colorKind, HeapID heapId);
 static void WifiBattleMatchView_WifiCardWindows(WifiBattleMatchCard *card, u32 ratio,
                                                 const WifiBattleMatchWifiCardInfo *info, PlayerInfo *playerInfo,
-                                                Font *font, PrintQueue *printQueue, MsgData *messageData,
+                                                Font *font, PrintQueue *printQueue, MessageData *messageData,
                                                 WordSet *wordSet, HeapID heapId);
 static void WifiBattleMatchView_LiveCardWindows(WifiBattleMatchCard *card, const WifiBattleMatchLiveCardInfo *info,
                                                 PlayerInfo *playerInfo, Font *font, PrintQueue *printQueue,
-                                                MsgData *messageData, WordSet *wordSet, HeapID heapId);
+                                                MessageData *messageData, WordSet *wordSet, HeapID heapId);
 static BOOL WifiBattleMatchView_CardFlush(WifiBattleMatchCard *card, PrintQueue *printQueue);
 static void WifiBattleMatchView_CardFreeWindows(WifiBattleMatchCard *card);
 static void WifiBattleMatchView_CardLoadIcons(WifiBattleMatchCard *card, CellActorUnit *unit, TournamentTeam *records,
@@ -222,7 +222,7 @@ static void WifiBattleMatchView_CardLoadStars(WifiBattleMatchCard *card, const W
                                               CellActorUnit *unit, WifiBattleMatchResource *res, HeapID heapId);
 static void WifiBattleMatchView_CardFreeStars(WifiBattleMatchCard *card);
 static void WifiBattleMatchView_PartnerWindows(WifiBattleMatchPartnerCard *card, const WifiBattleMatchPlayer *data,
-                                               Font *font, PrintQueue *printQueue, MsgData *messageData,
+                                               Font *font, PrintQueue *printQueue, MessageData *messageData,
                                                WordSet *wordSet, u32 colorKind, HeapID heapId);
 static BOOL WifiBattleMatchView_PartnerFlush(WifiBattleMatchPartnerCard *card, PrintQueue *printQueue);
 static void WifiBattleMatchView_PartnerFreeWindows(WifiBattleMatchPartnerCard *card);
@@ -384,15 +384,15 @@ static void WifiBattleMatchView_BlendColor(NNS_GFD_DST_TYPE type, u16 *dst, cons
 // Prints two numbers with a message between them, ending at the right of the window
 static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue *queue, Font *font, u32 count1,
                                             u32 count2, HeapID heapId) {
-    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
+    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    StrBuf *text = GFL_StringBufCreate(0x20, heapId);
+    StringBuf *text = GFL_StringBufCreate(0x20, heapId);
     u16 right = BmpWindow_GetSizeX(printWindow->window) * 8;
     // Where the second number and the message between the numbers start
     int count2X;
     int middleX;
     u16 width;
-    StrBuf *format;
+    StringBuf *format;
 
     format = GFL_MessageDataLoadStringBufferNew(messageData, 2);
     WordSetNumber(wordSet, 0, count2, 8, 0, TRUE);
@@ -422,7 +422,7 @@ static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue
 WifiBattleMatchCard *WifiBattleMatchRankCard_Create(const WifiBattleMatchRankInfo *info, u32 titleMessage,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
                                                     WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
-                                                    MsgData *messageData, WordSet *wordSet, HeapID heapId) {
+                                                    MessageData *messageData, WordSet *wordSet, HeapID heapId) {
     WifiBattleMatchCard *card =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchCard), FALSE, "wifibattlematch_view.c", 553);
     CellActorPosition pos;
@@ -466,7 +466,7 @@ void WifiBattleMatchRankCard_Free(WifiBattleMatchCard *card) {
 WifiBattleMatchCard *WifiBattleMatchWifiCard_Create(const WifiBattleMatchWifiCardInfo *info, u32 ratio,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
                                                     WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
-                                                    MsgData *messageData, WordSet *wordSet, TournamentTeam *records,
+                                                    MessageData *messageData, WordSet *wordSet, TournamentTeam *records,
                                                     BOOL main, HeapID heapId) {
     WifiBattleMatchCard *card =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchCard), FALSE, "wifibattlematch_view.c", 639);
@@ -525,12 +525,12 @@ void WifiBattleMatchWifiCard_Free(WifiBattleMatchCard *card) {
     GFL_HeapFree(card);
 }
 
-void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgData *messageData, PrintQueue *printQueue,
-                                      Font *font, HeapID heapId) {
+void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MessageData *messageData,
+                                      PrintQueue *printQueue, Font *font, HeapID heapId) {
 #ifdef BUGFIX
-    StrBuf *text = NULL;
+    StringBuf *text = NULL;
 #else
-    StrBuf *text;
+    StringBuf *text;
 #endif
     CellActorPosition pos;
     s32 x;
@@ -608,7 +608,7 @@ void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgDa
 
 WifiBattleMatchCard *WifiBattleMatchLiveCard_Create(const WifiBattleMatchLiveCardInfo *info, PlayerInfo *playerInfo,
                                                     CellActorUnit *unit, WifiBattleMatchResource *res, Font *font,
-                                                    PrintQueue *printQueue, MsgData *messageData, WordSet *wordSet,
+                                                    PrintQueue *printQueue, MessageData *messageData, WordSet *wordSet,
                                                     TournamentTeam *records, BOOL main, HeapID heapId) {
     WifiBattleMatchCard *card =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchCard), FALSE, "wifibattlematch_view.c", 852);
@@ -667,12 +667,12 @@ void WifiBattleMatchLiveCard_Free(WifiBattleMatchCard *card) {
     GFL_HeapFree(card);
 }
 
-void WifiBattleMatchLiveCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgData *messageData, PrintQueue *printQueue,
-                                      Font *font, HeapID heapId) {
+void WifiBattleMatchLiveCard_ShowPage(WifiBattleMatchCard *card, u32 page, MessageData *messageData,
+                                      PrintQueue *printQueue, Font *font, HeapID heapId) {
 #ifdef BUGFIX
-    StrBuf *text = NULL;
+    StringBuf *text = NULL;
 #else
-    StrBuf *text;
+    StringBuf *text;
 #endif
     CellActorPosition pos;
     s32 x;
@@ -826,15 +826,15 @@ BOOL WifiBattleMatchCard_SlideOut(WifiBattleMatchCard *card) {
 
 static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 titleMessage,
                                                 const WifiBattleMatchRankInfo *info, PlayerInfo *playerInfo, Font *font,
-                                                PrintQueue *printQueue, MsgData *messageData, WordSet *wordSet,
+                                                PrintQueue *printQueue, MessageData *messageData, WordSet *wordSet,
                                                 u32 colorKind, HeapID heapId) {
-    StrBuf *format;
-    StrBuf *text;
+    StringBuf *format;
+    StringBuf *text;
     u32 i;
     int j;
     BOOL draw;
     u16 color;
-    BmpWin *window;
+    BmpWindow *window;
 
     card->windowCount = RANK_WINDOW_COUNT;
     for (i = 0; i < card->windowCount; i++) {
@@ -921,15 +921,15 @@ static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 t
 
 static void WifiBattleMatchView_WifiCardWindows(WifiBattleMatchCard *card, u32 ratio,
                                                 const WifiBattleMatchWifiCardInfo *info, PlayerInfo *playerInfo,
-                                                Font *font, PrintQueue *printQueue, MsgData *messageData,
+                                                Font *font, PrintQueue *printQueue, MessageData *messageData,
                                                 WordSet *wordSet, HeapID heapId) {
-    StrBuf *format;
-    StrBuf *text;
+    StringBuf *format;
+    StringBuf *text;
     u32 i;
     int j;
     BOOL draw;
     u16 color;
-    BmpWin *window;
+    BmpWindow *window;
 
     card->windowCount = WIFI_CARD_WINDOW_COUNT;
     for (i = 0; i < card->windowCount; i++) {
@@ -1011,14 +1011,14 @@ static void WifiBattleMatchView_WifiCardWindows(WifiBattleMatchCard *card, u32 r
 
 static void WifiBattleMatchView_LiveCardWindows(WifiBattleMatchCard *card, const WifiBattleMatchLiveCardInfo *info,
                                                 PlayerInfo *playerInfo, Font *font, PrintQueue *printQueue,
-                                                MsgData *messageData, WordSet *wordSet, HeapID heapId) {
-    StrBuf *format;
-    StrBuf *text;
+                                                MessageData *messageData, WordSet *wordSet, HeapID heapId) {
+    StringBuf *format;
+    StringBuf *text;
     u32 i;
     int j;
     BOOL draw;
     u16 color;
-    BmpWin *window;
+    BmpWindow *window;
 
     card->windowCount = LIVE_CARD_WINDOW_COUNT;
     for (i = 0; i < card->windowCount; i++) {
@@ -1291,7 +1291,7 @@ static void WifiBattleMatchView_CardFreeStars(WifiBattleMatchCard *card) {
 
 WifiBattleMatchPartnerCard *WifiBattleMatchPartnerCard_Create(const WifiBattleMatchPlayer *data, CellActorUnit *unit,
                                                               WifiBattleMatchResource *res, Font *font,
-                                                              PrintQueue *printQueue, MsgData *messageData,
+                                                              PrintQueue *printQueue, MessageData *messageData,
                                                               WordSet *wordSet, u32 kind, u32 shown, u32 variant,
                                                               HeapID heapId) {
     WifiBattleMatchPartnerCard *card =
@@ -1414,15 +1414,15 @@ BOOL WifiBattleMatchPartnerCard_SlideIn(WifiBattleMatchPartnerCard *card) {
 }
 
 static void WifiBattleMatchView_PartnerWindows(WifiBattleMatchPartnerCard *card, const WifiBattleMatchPlayer *data,
-                                               Font *font, PrintQueue *printQueue, MsgData *messageData,
+                                               Font *font, PrintQueue *printQueue, MessageData *messageData,
                                                WordSet *wordSet, u32 colorKind, HeapID heapId) {
-    StrBuf *format;
-    StrBuf *text;
+    StringBuf *format;
+    StringBuf *text;
     int i;
     int j;
     u16 color;
     BOOL draw;
-    BmpWin *window;
+    BmpWindow *window;
 
     for (i = 0; i < PARTNER_WINDOW_COUNT; i++) {
         card->windows[i] = BmpWindow_CreateDynamic(1, sPartnerCardRects[i][0], sPartnerCardRects[i][1],
@@ -1665,10 +1665,11 @@ void WifiBattleMatchLinkIcon_SetShown(WifiBattleMatchLinkIcon *icon, BOOL shown)
 
 WifiBattleMatchTeamList *WifiBattleMatchTeamList_Create(BattleBoxSave *battleBox, CellActorUnit *unit,
                                                         WifiBattleMatchResource *res, Font *font,
-                                                        PrintQueue *printQueue, MsgData *messageData, HeapID heapId) {
+                                                        PrintQueue *printQueue, MessageData *messageData,
+                                                        HeapID heapId) {
     WifiBattleMatchTeamList *list =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchTeamList), FALSE, "wifibattlematch_view.c", 3210);
-    PokeParty *party;
+    PokemonParty *party;
     ArcTool *arc;
     CellActorSetup setup;
     CellActorSetup itemSetup;
@@ -1676,10 +1677,10 @@ WifiBattleMatchTeamList *WifiBattleMatchTeamList_Create(BattleBoxSave *battleBox
     u8 x;
     u8 level;
     WordSet *wordSet;
-    StrBuf *text;
-    StrBuf *levelFormat;
-    StrBuf *maleText;
-    StrBuf *femaleText;
+    StringBuf *text;
+    StringBuf *levelFormat;
+    StringBuf *maleText;
+    StringBuf *femaleText;
     PartyPkm *pkm;
     int i;
 
@@ -1740,7 +1741,7 @@ WifiBattleMatchTeamList *WifiBattleMatchTeamList_Create(BattleBoxSave *battleBox
     for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
         pkm = PokemonParty_GetPkm(party, i);
         if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
-            BmpWin *window;
+            BmpWindow *window;
 
             list->windows[i] = BmpWindow_CreateDynamic(1, i * 5 + 1, 4, 5, 6, 15, TRUE);
             window = list->windows[i];

@@ -8,18 +8,18 @@
 
 // The Join Avenue's values that GameData keeps. Our names
 
-ResortWork *JoinAvenueWork_Create(HeapID heapId, SaveControl *save) {
-    ResortWork *work = GFL_HeapAllocate(heapId, sizeof(ResortWork), TRUE, "resort_work.c", 50);
+JoinAvenueWork *JoinAvenueWork_Create(HeapID heapId, SaveControl *save) {
+    JoinAvenueWork *work = GFL_HeapAllocate(heapId, sizeof(JoinAvenueWork), TRUE, "resort_work.c", 50);
 
     JoinAvenueWork_UpdateRecords(work, save);
     return work;
 }
 
-void JoinAvenueWork_Free(ResortWork *work) {
+void JoinAvenueWork_Free(JoinAvenueWork *work) {
     GFL_HeapFree(work);
 }
 
-void JoinAvenueWork_UpdateRecords(ResortWork *work, SaveControl *save) {
+void JoinAvenueWork_UpdateRecords(JoinAvenueWork *work, SaveControl *save) {
     GameRecords *records = getTrainerCardInfoBlkAddress(save);
     TrainerCardSave *trainerCard = getTrainerCardData_wrapper(save);
     u64 sum;
@@ -49,10 +49,10 @@ void JoinAvenueWork_UpdateRecords(ResortWork *work, SaveControl *save) {
     work->values[7] = RecordGet(records, 9);
 }
 
-u32 JoinAvenueWork_Get(ResortWork *work, u32 index) {
+u32 JoinAvenueWork_Get(JoinAvenueWork *work, u32 index) {
     return work->values[index];
 }
 
-void JoinAvenueWork_Set(ResortWork *work, u32 index, u32 value) {
+void JoinAvenueWork_Set(JoinAvenueWork *work, u32 index, u32 value) {
     work->values[index] = value;
 }

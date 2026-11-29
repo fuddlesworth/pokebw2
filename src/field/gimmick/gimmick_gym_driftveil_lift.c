@@ -70,7 +70,7 @@ void DriftveilLift_Init(Field *field) {
     VecFx32 lift0Position = { FX32_CONST(120), 0, FX32_CONST(72) };
     VecFx32 lift1Position = { FX32_CONST(120), 0, FX32_CONST(72) };
     FieldExpObjSystem *system;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     system = Field_GetExpObjSystem(field);
     Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(LiftWork));

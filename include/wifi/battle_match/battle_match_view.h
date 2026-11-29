@@ -101,7 +101,7 @@ void WifiBattleMatchResource_Update(WifiBattleMatchResource *res);
 WifiBattleMatchCard *WifiBattleMatchRankCard_Create(const WifiBattleMatchRankInfo *info, u32 titleMessage,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
                                                     WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
-                                                    MsgData *messageData, WordSet *wordSet, HeapID heapId);
+                                                    MessageData *messageData, WordSet *wordSet, HeapID heapId);
 void WifiBattleMatchRankCard_Free(WifiBattleMatchCard *card);
 
 // The digital card. The first of each pair is for the Wi-Fi competition's, the second for the live one's. ratio says
@@ -110,19 +110,19 @@ void WifiBattleMatchRankCard_Free(WifiBattleMatchCard *card);
 WifiBattleMatchCard *WifiBattleMatchWifiCard_Create(const WifiBattleMatchWifiCardInfo *info, u32 ratio,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
                                                     WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
-                                                    MsgData *messageData, WordSet *wordSet, TournamentTeam *records,
+                                                    MessageData *messageData, WordSet *wordSet, TournamentTeam *records,
                                                     BOOL main, HeapID heapId);
 WifiBattleMatchCard *WifiBattleMatchLiveCard_Create(const WifiBattleMatchLiveCardInfo *info, PlayerInfo *playerInfo,
                                                     CellActorUnit *unit, WifiBattleMatchResource *res, Font *font,
-                                                    PrintQueue *printQueue, MsgData *messageData, WordSet *wordSet,
+                                                    PrintQueue *printQueue, MessageData *messageData, WordSet *wordSet,
                                                     TournamentTeam *records, BOOL main, HeapID heapId);
 void WifiBattleMatchWifiCard_Free(WifiBattleMatchCard *card);
 void WifiBattleMatchLiveCard_Free(WifiBattleMatchCard *card);
 // Shows a page of the card: its Pokémon, then two other pages that hide them
-void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgData *messageData, PrintQueue *printQueue,
-                                      Font *font, HeapID heapId);
-void WifiBattleMatchLiveCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgData *messageData, PrintQueue *printQueue,
-                                      Font *font, HeapID heapId);
+void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MessageData *messageData,
+                                      PrintQueue *printQueue, Font *font, HeapID heapId);
+void WifiBattleMatchLiveCard_ShowPage(WifiBattleMatchCard *card, u32 page, MessageData *messageData,
+                                      PrintQueue *printQueue, Font *font, HeapID heapId);
 // Is TRUE once everything of the card is printed
 BOOL WifiBattleMatchCard_Flush(WifiBattleMatchCard *card, PrintQueue *printQueue);
 // Slide the card in and out, each frame, and return TRUE once it is done
@@ -132,7 +132,7 @@ BOOL WifiBattleMatchCard_SlideOut(WifiBattleMatchCard *card);
 // The other player's card
 WifiBattleMatchPartnerCard *WifiBattleMatchPartnerCard_Create(const WifiBattleMatchPlayer *data, CellActorUnit *unit,
                                                               WifiBattleMatchResource *res, Font *font,
-                                                              PrintQueue *printQueue, MsgData *messageData,
+                                                              PrintQueue *printQueue, MessageData *messageData,
                                                               WordSet *wordSet, u32 kind, u32 shown, u32 variant,
                                                               HeapID heapId);
 void WifiBattleMatchPartnerCard_Free(WifiBattleMatchPartnerCard *card);
@@ -149,7 +149,8 @@ void WifiBattleMatchLinkIcon_SetShown(WifiBattleMatchLinkIcon *icon, BOOL shown)
 // The list of the team
 WifiBattleMatchTeamList *WifiBattleMatchTeamList_Create(BattleBoxSave *battleBox, CellActorUnit *unit,
                                                         WifiBattleMatchResource *res, Font *font,
-                                                        PrintQueue *printQueue, MsgData *messageData, HeapID heapId);
+                                                        PrintQueue *printQueue, MessageData *messageData,
+                                                        HeapID heapId);
 void WifiBattleMatchTeamList_Free(WifiBattleMatchTeamList *list);
 BOOL WifiBattleMatchTeamList_SlideIn(WifiBattleMatchTeamList *list);
 BOOL WifiBattleMatchTeamList_SlideOut(WifiBattleMatchTeamList *list);

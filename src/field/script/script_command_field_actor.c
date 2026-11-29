@@ -100,7 +100,7 @@ static const u32 ACTION_COMMAND_QUEUE_TURN_E_8F[2] = { ACTION_COMMAND(ACTION_COM
 
 static FieldActor *FindScriptActor(FieldScriptEnv *env, u16 id) {
     FieldActor *actor;
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
 
     if (id == SCRIPT_ACTOR_FOLLOWER) {
         actor = FindActorByMoveCode(mmSystem, MOVE_CODE_FOLLOW_PLAYER);
@@ -472,7 +472,7 @@ BOOL ScriptCommand_FieldActor_ActorCommandWait(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_FieldActor_ActorGetMoveCode(VM *vm, FieldScriptEnv *env) {
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     u16 *result = ScriptReadVar(vm, env);
 
     *result = 0;
@@ -481,7 +481,7 @@ BOOL ScriptCommand_FieldActor_ActorGetMoveCode(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_FieldActor_ActorSetMoveCode(VM *vm, FieldScriptEnv *env) {
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     u16 id = ScriptReadAny(vm, env);
     u16 moveCode = ScriptReadAny(vm, env);
 
@@ -490,7 +490,7 @@ BOOL ScriptCommand_FieldActor_ActorSetMoveCode(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_FieldActor_ActorGetGPosition(VM *vm, FieldScriptEnv *env) {
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     FieldActor *actor = FindFieldActor(mmSystem, ScriptReadAny(vm, env));
     u16 *x = ScriptReadVar(vm, env);
     u16 *z = ScriptReadVar(vm, env);
@@ -528,7 +528,7 @@ BOOL ScriptCommand_FieldActor_ActorNew(VM *vm, FieldScriptEnv *env) {
     u16 objCode = ScriptReadAny(vm, env);
     u16 moveCode = ScriptReadAny(vm, env);
     u16 zoneId = Field_GetPlayerStateZoneID(fieldWork->field);
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     FieldActor *actor = CreateNewActorByParam(
         mmSystem, x, z, dir, id,
         ResolvePossibleWKOBJCODE(GameData_GetEventWork(FieldScriptEnv_GetGameData(env)), objCode), moveCode, zoneId);
@@ -540,7 +540,7 @@ BOOL ScriptCommand_FieldActor_ActorNew(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_FieldActor_ActorDelete(VM *vm, FieldScriptEnv *env) {
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     FieldActor *actor = FindFieldActor(mmSystem, ScriptReadAny(vm, env));
 
     if (actor != NULL) {
@@ -550,7 +550,7 @@ BOOL ScriptCommand_FieldActor_ActorDelete(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_FieldActor_ActorAdd(VM *vm, FieldScriptEnv *env) {
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     EventData *eventData = GameData_GetEventData(gameData);
     u32 count = GetZoneNPCsCount(eventData);
@@ -620,7 +620,7 @@ static BOOL WaitAndDisableEventMovement(VM *vm, void *data) {
     FieldScriptEnv *env = data;
     FieldActor *parent = ScriptWork_GetParentActor(FieldScriptEnv_GetScriptWork(env));
     FieldActor *actor = FindScriptEnvPlayerActor(env);
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
 
     if ((g_ScriptEventActorFlags & EVENT_ACTOR_PLAYER) && FieldActor_CheckActionCommandEnd(actor) == TRUE) {
         DisableActorMovement(actor);
@@ -656,7 +656,7 @@ static BOOL WaitAndDisableEventMovement(VM *vm, void *data) {
 // finish their moves
 static BOOL DisableAllButEventActorsMovement(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     FieldActor *parent = ScriptWork_GetParentActor(work);
     FieldActor *player = FindScriptEnvPlayerActor(env);
     FieldActor *follower = FindActorByMoveCode(mmSystem, MOVE_CODE_FOLLOW_PLAYER);
@@ -698,7 +698,7 @@ static BOOL WaitAndDisableFollowerMovement(VM *vm, void *data) {
 
 BOOL PauseEventMModels(VM *vm, FieldScriptEnv *env) {
     if (ScriptWork_GetParentActor(FieldScriptEnv_GetScriptWork(env)) == NULL) {
-        MMSys *mmSystem = GetScriptEnvActorSystem(env);
+        MMSystem *mmSystem = GetScriptEnvActorSystem(env);
         FieldActor *follower;
 
         DisableAllActorsMovement(mmSystem);
@@ -927,7 +927,7 @@ BOOL ScriptCommand_FieldActor_ActorJumpToGPosition(VM *vm, FieldScriptEnv *env) 
     u16 x = ScriptReadAny(vm, env);
     u16 y = ScriptReadAny(vm, env);
     u16 z = ScriptReadAny(vm, env);
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     FieldActor *actor = FindFieldActor(mmSystem, id);
 
@@ -987,7 +987,7 @@ BOOL ScriptCommand_FieldActor_PlayerGetRailPosition(VM *vm, FieldScriptEnv *env)
 }
 
 BOOL ScriptCommand_FieldActor_ActorGetRailPosition(VM *vm, FieldScriptEnv *env) {
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     FieldActor *actor = FindFieldActor(mmSystem, ScriptReadAny(vm, env));
     u16 *lineIndex = ScriptReadVar(vm, env);
     u16 *front = ScriptReadVar(vm, env);
@@ -1000,7 +1000,7 @@ BOOL ScriptCommand_FieldActor_ActorGetRailPosition(VM *vm, FieldScriptEnv *env) 
 BOOL ScriptCommand_FieldActor_ActorPlayRailSlipdown(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     FieldActor *actor = FindFieldActor(mmSystem, ScriptReadAny(vm, env));
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
 
@@ -1024,7 +1024,7 @@ BOOL ScriptCommand_FieldActor_PlayerSetRailPosition(VM *vm, FieldScriptEnv *env)
 
 BOOL ScriptCommand_FieldActor_ActorSetRailPosition(VM *vm, FieldScriptEnv *env) {
     RailPosition railPosition;
-    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    MMSystem *mmSystem = GetScriptEnvActorSystem(env);
     FieldActor *actor = FindFieldActor(mmSystem, ScriptReadAny(vm, env));
     u16 lineIndex = ScriptReadAny(vm, env);
     u16 front = ScriptReadAny(vm, env);

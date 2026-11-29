@@ -88,7 +88,7 @@ BOOL DressUpFittingItemList_IsFull(DressUpFittingItemList *list) {
     return FALSE;
 }
 
-DressUpFittingItemNode *DressUpFittingItemNode_Create(HeapID heapId, MusItemDrawSys *sys,
+DressUpFittingItemNode *DressUpFittingItemNode_Create(HeapID heapId, MusicalItemDrawSystem *sys,
                                                       DressUpFittingItemEntry *entry, const VecFx32 *pos) {
     DressUpFittingItemNode *node =
         GFL_HeapAllocate(heapId, sizeof(DressUpFittingItemNode), FALSE, "dup_fitting_item.c", 204);
@@ -101,12 +101,12 @@ DressUpFittingItemNode *DressUpFittingItemNode_Create(HeapID heapId, MusItemDraw
     return node;
 }
 
-void DressUpFittingItemNode_Delete(DressUpFittingItemNode *node, MusItemDrawSys *sys) {
+void DressUpFittingItemNode_Delete(DressUpFittingItemNode *node, MusicalItemDrawSystem *sys) {
     MusicalItemDraw_DelItem(sys, node->draw);
     GFL_HeapFree(node);
 }
 
-void DressUpFittingItemNode_ChangeEntry(DressUpFittingItemNode *node, MusItemDrawSys *sys,
+void DressUpFittingItemNode_ChangeEntry(DressUpFittingItemNode *node, MusicalItemDrawSystem *sys,
                                         DressUpFittingItemEntry *entry) {
     node->entry = entry;
     MusicalItemDraw_ChangeItem(sys, node->draw, entry->itemId, entry->material);

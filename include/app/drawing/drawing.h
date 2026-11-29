@@ -204,10 +204,10 @@ typedef struct DrawingWork {
     TCB *vblankTcb;
     Font *font;
     WordSet *wordSet;
-    MsgData *messageData;
-    StrBuf *nameBufs[DRAWING_MEMBER_MAX];
-    StrBuf *endBuf;
-    StrBuf *messageBuf;
+    MessageData *messageData;
+    StringBuf *nameBufs[DRAWING_MEMBER_MAX];
+    StringBuf *endBuf;
+    StringBuf *messageBuf;
     u32 padding34;
     CellActorUnit *actorUnit;
     DrawingResource resources[DRAWING_RESOURCE_COUNT];
@@ -219,9 +219,9 @@ typedef struct DrawingWork {
     u8 unkAC[0x24];
     CellActor *buttons[DRAWING_BUTTON_COUNT];
     CellActor *endButton;
-    BmpWin *nameWindows[DRAWING_MEMBER_MAX];
-    BmpWin *drawWindow;
-    BmpWin *messageWindow;
+    BmpWindow *nameWindows[DRAWING_MEMBER_MAX];
+    BmpWindow *drawWindow;
+    BmpWindow *messageWindow;
     u8 padding120[0xc];
     PrintWindow namePrint[DRAWING_MEMBER_MAX];
     u8 padding154[8];
@@ -230,7 +230,7 @@ typedef struct DrawingWork {
     PrintQueue *printQueue;
     PrintStream *stream;
     TCBExManager *tcbManager;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     AppTaskMenuItem menuItems[2];
     // The proc's sequence, an DRAWING_PROC_SEQ_*

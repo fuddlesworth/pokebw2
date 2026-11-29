@@ -542,7 +542,7 @@ BOOL ShortcutMenu_GetActionFromKeyItem(s32 item, u32 *action, u32 *invalid) {
 void ShortcutMenu_Open(u32 mode, ShortcutMenuWork *work) {
     GameData *gameData;
     ShortcutMenuPosition *listPosition;
-    FieldMsgBG *messageBGSystem;
+    FieldMessageBG *messageBGSystem;
 
     if (work->app == NULL && work->done == 0) {
         GFL_BGSystemSetBGEnabled(1, 0);
@@ -674,7 +674,7 @@ GameEvent *EventFieldItemUseBlock_Create(GameSystem *gsys, u32 message, u32 item
 
 BOOL CheckAnyRibbon(ShortcutMenuWork *work) {
     GameData *gameData = GSYS_GetGameData(work->gameSystem);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     int i;
 
     for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {

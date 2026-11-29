@@ -76,13 +76,13 @@ struct IrcMenuWork {
     int mode;
     u32 choice;
     u16 heapId;
-    BmpWin *buttonWins[IRC_MENU_BUTTON_WIN_MAX];
-    ButtonMan *buttonManager;
-    MsgData *messageData;
+    BmpWindow *buttonWins[IRC_MENU_BUTTON_WIN_MAX];
+    ButtonManager *buttonManager;
+    MessageData *messageData;
     Font *font;
     GameData *gameData;
     u32 unk34;
-    StrBuf *stringBuf;
+    StringBuf *stringBuf;
     // The message window's frame, as LoadCursorImageEndOfHeap gives it
     u32 frameChars;
     // The sub screen BG's characters
@@ -100,14 +100,14 @@ struct IrcMenuWork {
     KeyCursor *keyCursor;
     // The scroll of the sub screen's background
     s32 bgScroll;
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     PrintStream *printStream;
     TCBExManager *tcbManager;
     PrintQueue *printQueue;
     AppTaskMenu *yesNoMenu;
     AppTaskMenuItem yesNoItems[2];
-    AppTaskMenuRes *menuResource;
-    AppTaskMenuWin *menuWindow;
+    AppTaskMenuResource *menuResource;
+    AppTaskMenuWindow *menuWindow;
     EventIRCWork *param;
     WaitIcon *waitIcon;
     // The sub screen's palettes kept while they are dimmed
@@ -1191,7 +1191,7 @@ static BOOL IrcMenu_UpdateMessage(IrcMenuWork *work) {
 
 // Prints stringBuf in the message window, a character at a time or at once
 static void IrcMenu_PrintMessage(IrcMenuWork *work, BOOL instant) {
-    BmpWin *win;
+    BmpWindow *win;
 
     if (work->messageWindow == NULL) {
         work->messageWindow = BmpWindow_CreateDynamic(5, 1, 3, 30, 4, 11, TRUE);

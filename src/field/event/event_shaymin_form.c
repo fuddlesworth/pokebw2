@@ -10,7 +10,7 @@
 
 #define SHAYMIN_FORM_SKY 1
 
-static void RevertPartyShaymin(GameData *gameData, PokeParty *party) {
+static void RevertPartyShaymin(GameData *gameData, PokemonParty *party) {
     int count = PokemonParty_GetPkmCount(party);
     int i;
     PartyPkm *pkm;
@@ -27,7 +27,8 @@ static void RevertPartyShaymin(GameData *gameData, PokeParty *party) {
     }
 }
 
-BOOL ShayminForm_CheckNightPassed(GameData *gameData, PokeParty *party, s32 minutes, const RTCTime *time, u32 season) {
+BOOL ShayminForm_CheckNightPassed(GameData *gameData, PokemonParty *party, s32 minutes, const RTCTime *time,
+                                  u32 season) {
     int nightStart = GetLightChangeHoursForSeasons(season, 3);
     int morning = GetLightChangeHoursForSeasons(season, 0);
     int hour;
@@ -54,7 +55,7 @@ BOOL ShayminForm_CheckNightPassed(GameData *gameData, PokeParty *party, s32 minu
     return FALSE;
 }
 
-BOOL ShayminForm_CheckNight(GameData *gameData, PokeParty *party, const RTCTime *time, u8 season) {
+BOOL ShayminForm_CheckNight(GameData *gameData, PokemonParty *party, const RTCTime *time, u8 season) {
     int nightStart = GetLightChangeHoursForSeasons(season, 3);
     int morning = GetLightChangeHoursForSeasons(season, 0);
     BOOL night = FALSE;
@@ -66,9 +67,9 @@ BOOL ShayminForm_CheckNight(GameData *gameData, PokeParty *party, const RTCTime 
     return night;
 }
 
-void ShayminForm_RevertPartyAndRegister(GameData *gameData, PokeParty *party) {
+void ShayminForm_RevertPartyAndRegister(GameData *gameData, PokemonParty *party) {
     int count;
-    PokeDexSave *pokedex = GameData_GetPokedex(gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
     BOOL registered = FALSE;
     int i;
     PartyPkm *pkm;

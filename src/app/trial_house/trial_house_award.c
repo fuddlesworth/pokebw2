@@ -107,8 +107,8 @@ typedef struct {
     u8 iconCount;
     TrialHouseAwardIconResource icons[ICON_COUNT];
     CellActor *iconActors[ICON_COUNT];
-    MsgData *messageData;
-    BmpWin *windows[WINDOW_COUNT];
+    MessageData *messageData;
+    BmpWindow *windows[WINDOW_COUNT];
     BOOL printed[WINDOW_COUNT];
     BOOL transferred;
     u8 rankIconCount;
@@ -473,13 +473,13 @@ static void TrialHouseAward_FreeRankIcons(TrialHouseAwardWork *work) {
 static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
     TrialHouseRecord *record;
     const u16 *name;
-    StrBuf *kind;
-    StrBuf *label;
+    StringBuf *kind;
+    StringBuf *label;
     WordSet *wordSet;
-    StrBuf *format;
-    StrBuf *pointsLabel;
-    StrBuf *pointsText;
-    StrBuf *rank;
+    StringBuf *format;
+    StringBuf *pointsLabel;
+    StringBuf *pointsText;
+    StringBuf *rank;
     u16 kindWidth;
     u16 pointsWidth;
     u16 labelWidth;

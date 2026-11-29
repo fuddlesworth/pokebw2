@@ -23,7 +23,7 @@ enum {
 
 struct FestivalText {
     ArcTool *archive;
-    MsgData *message;
+    MessageData *message;
 };
 
 // A mission's entry in file 0 of the missions' archive
@@ -96,12 +96,13 @@ void FunfestMissionData_Load(ArcTool *arc, u8 index, FunfestMissionData *dest);
 // All the missions
 FunfestMissionData *FunfestMissionData_LoadAll(ArcTool *arc, HeapID heapId);
 FunfestMissionData *FestivalText_LoadAllMissions(FestivalText *text, HeapID heapId);
-// A mission at a level, as the festival keeps it (FestMissionConfig, system/system_funfest_mission.h)
-void FunfestMission_Load(ArcTool *arc, u8 index, u32 level, FestMissionConfig *mission);
-void FestivalText_LoadMission(FestivalText *text, u8 index, u32 level, FestMissionConfig *mission);
+// A mission at a level, as the festival keeps it (FunfestMissionConfig, system/system_funfest_mission.h)
+void FunfestMission_Load(ArcTool *arc, u8 index, u32 level, FunfestMissionConfig *mission);
+void FestivalText_LoadMission(FestivalText *text, u8 index, u32 level, FunfestMissionConfig *mission);
 // The mission's message and result message, with its target and count
-void FunfestMission_GetMessage(FestivalText *text, StrBuf *dest, const FestMissionConfig *mission, HeapID heapId);
-void FunfestMission_GetResultMessage(FestivalText *text, StrBuf *dest, const FestMissionConfig *mission, HeapID heapId);
-void FunfestMission_SetTargetWord(WordSet *wordSet, StrBuf *unused, u32 index, u32 kind, u32 target);
+void FunfestMission_GetMessage(FestivalText *text, StringBuf *dest, const FunfestMissionConfig *mission, HeapID heapId);
+void FunfestMission_GetResultMessage(FestivalText *text, StringBuf *dest, const FunfestMissionConfig *mission,
+                                     HeapID heapId);
+void FunfestMission_SetTargetWord(WordSet *wordSet, StringBuf *unused, u32 index, u32 kind, u32 target);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_DATA_H

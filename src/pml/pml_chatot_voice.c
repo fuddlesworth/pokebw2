@@ -12,38 +12,38 @@
 // The Chatot's recorded cry (Perap is Chatot's Japanese name). The name is the ROM's string. Block 0x24.
 
 u32 ChatotVoice_GetSize(void) {
-    return sizeof(PerapVoice);
+    return sizeof(ChatotVoice);
 }
 
-void initChatotChatter(PerapVoice *chatter) {
-    MIi_CpuClear32(0, chatter, sizeof(PerapVoice));
+void initChatotChatter(ChatotVoice *chatter) {
+    MIi_CpuClear32(0, chatter, sizeof(ChatotVoice));
     chatter->exists = FALSE;
 }
 
-PerapVoice *allocChatotChatterBlk(HeapID heapId) {
-    PerapVoice *chatter = GFL_HeapAllocate(heapId, sizeof(PerapVoice), TRUE, "perapvoice.c", 87);
+ChatotVoice *allocChatotChatterBlk(HeapID heapId) {
+    ChatotVoice *chatter = GFL_HeapAllocate(heapId, sizeof(ChatotVoice), TRUE, "perapvoice.c", 87);
 
     initChatotChatter(chatter);
     return chatter;
 }
 
-PerapVoice *getChatterBlockAddress(SaveControl *save) {
+ChatotVoice *getChatterBlockAddress(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_CHATTER);
 }
 
-BOOL doesChatotExist(PerapVoice *chatter) {
+BOOL doesChatotExist(ChatotVoice *chatter) {
     return chatter->exists;
 }
 
-void setChatotNotPresent(PerapVoice *chatter) {
+void setChatotNotPresent(ChatotVoice *chatter) {
     chatter->exists = FALSE;
 }
 
-void setChatotPresent(PerapVoice *chatter) {
+void setChatotPresent(ChatotVoice *chatter) {
     chatter->exists = TRUE;
 }
 
-void *getChatterVoice(PerapVoice *chatter) {
+void *getChatterVoice(ChatotVoice *chatter) {
     return chatter->voice;
 }
 
@@ -74,7 +74,7 @@ void ChatotVoice_Decode(s8 *dest, const s8 *src) {
     }
 }
 
-void ChatotVoice_Encode(PerapVoice *chatter, const s8 *src) {
+void ChatotVoice_Encode(ChatotVoice *chatter, const s8 *src) {
     int i;
     int pos = 0;
     s8 sample;
@@ -91,11 +91,11 @@ void ChatotVoice_Encode(PerapVoice *chatter, const s8 *src) {
     }
 }
 
-void moveChatter(PerapVoice *dest, const PerapVoice *src) {
-    MI_CpuCopy8(src, dest, sizeof(PerapVoice));
+void moveChatter(ChatotVoice *dest, const ChatotVoice *src) {
+    MI_CpuCopy8(src, dest, sizeof(ChatotVoice));
 }
 
-void checkChatotInParty(PerapVoice *chatter, PokeParty *party) {
+void checkChatotInParty(ChatotVoice *chatter, PokemonParty *party) {
     int i;
     int count = PokemonParty_GetPkmCount(party);
 
@@ -107,7 +107,7 @@ void checkChatotInParty(PerapVoice *chatter, PokeParty *party) {
     setChatotNotPresent(chatter);
 }
 
-u8 ChatotVoice_GetChatterEffect(PerapVoice *chatter) {
+u8 ChatotVoice_GetChatterEffect(ChatotVoice *chatter) {
     u8 value;
 
     if (doesChatotExist(chatter) == TRUE) {

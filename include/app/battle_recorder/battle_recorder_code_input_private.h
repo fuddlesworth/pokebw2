@@ -131,11 +131,11 @@ struct BattleRecorderCodeInputWork {
     u32 padding278[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
     u32 cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
     u32 padding290;
-    ButtonMan *buttons;
+    ButtonManager *buttons;
     TouchRect rects[BATTLE_RECORDER_CODE_INPUT_RECT_COUNT + 1];
     // Set at the start and never cleared: there is no input by keys
     BOOL touchMode;
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     BmpOamActor *buttonText[BATTLE_RECORDER_CODE_INPUT_BUTTON_COUNT];
     u32 padding30C;
     Font *font;

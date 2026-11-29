@@ -36,7 +36,7 @@ enum {
 typedef void (*WorldTournamentSubscreenFunction)(WorldTournamentSubscreen *work);
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     u32 unused;
 } WorldTournamentSubscreenWindow;
 
@@ -88,7 +88,7 @@ static void WorldTournamentSubscreen_InitBG(WorldTournamentSubscreen *work);
 static void WorldTournamentSubscreen_LoadGraphics(WorldTournamentSubscreen *work);
 static void WorldTournamentSubscreen_CreateWindows(WorldTournamentSubscreen *work);
 static void WorldTournamentSubscreen_PrintCentered(WorldTournamentSubscreen *work, u32 window, s32 x, s32 y,
-                                                   StrBuf *stringBuffer);
+                                                   StringBuf *stringBuffer);
 static void WorldTournamentSubscreen_FreeWindows(WorldTournamentSubscreen *work);
 static void WorldTournamentSubscreen_PrintTournament(WorldTournamentSubscreen *work);
 static void WorldTournamentSubscreen_InitWirelessIcons(WorldTournamentSubscreen *work);
@@ -254,7 +254,7 @@ static void WorldTournamentSubscreen_CreateWindows(WorldTournamentSubscreen *wor
 
 // Prints a string centered on x
 static void WorldTournamentSubscreen_PrintCentered(WorldTournamentSubscreen *work, u32 window, s32 x, s32 y,
-                                                   StrBuf *stringBuffer) {
+                                                   StringBuf *stringBuffer) {
     u32 halfWidth = GFL_FontGetBlockWidth(stringBuffer, work->font, 0) / 2;
 
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(work->windows[window].window), x - halfWidth, y, stringBuffer,
@@ -274,8 +274,8 @@ static void WorldTournamentSubscreen_FreeWindows(WorldTournamentSubscreen *work)
 }
 
 static void WorldTournamentSubscreen_PrintTournament(WorldTournamentSubscreen *work) {
-    StrBuf *stringBuffer;
-    WbtSystem **sys = GameData_GetWorldTournamentSystemPtr(GSYS_GetGameData(work->gsys));
+    StringBuf *stringBuffer;
+    WorldTournamentSystem **sys = GameData_GetWorldTournamentSystemPtr(GSYS_GetGameData(work->gsys));
 
     if (sys == NULL || *sys == NULL) {
         return;

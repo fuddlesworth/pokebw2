@@ -134,7 +134,7 @@ static void LeagueCenter_FreeBG(GimmickWork *work) {
 // Loads the model, at its place, with its animations stopped at their first frame
 static void LeagueCenter_LoadModel(GimmickWork *work) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     u32 i;
 
     LoadFieldExpandObjData(work->expObj, &sSceneSetup, 0);
@@ -162,7 +162,7 @@ static void LeagueCenter_StepAnimations(GimmickWork *work) {
 
 // Plays the actor's animations from their first frame
 static void LeagueCenter_PlayActor(FieldExpObjSystem *system, u16 actor) {
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     s32 i;
 
     FieldExpObj_SetActorHidden(system, 0, actor, FALSE);

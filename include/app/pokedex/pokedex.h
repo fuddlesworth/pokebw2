@@ -30,7 +30,7 @@ enum {
 
 typedef struct {
     GameData *gameData;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     PlayerInfo *playerInfo;
     // A POKEDEX_START_*
     u16 start;

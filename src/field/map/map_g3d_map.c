@@ -126,7 +126,7 @@ void FieldChunk_UnbindMapTextures(FieldChunk *chunk) {
     chunk->mapTextures = NULL;
 }
 
-void FieldChunk_BindPropResourceInstanceBank(FieldChunk *chunk, FieldPropResBank *bank) {
+void FieldChunk_BindPropResourceInstanceBank(FieldChunk *chunk, FieldPropResourceBank *bank) {
     chunk->propResourceBank = bank;
 }
 
@@ -315,7 +315,7 @@ BOOL FieldChunk_RenderMap(FieldChunk *chunk) {
 }
 
 void FieldChunk_RenderProps(FieldChunk *chunk, G3DCamera *camera) {
-    FieldPropResInstanceHandle *handles = chunk->propResourceBank->handles;
+    FieldPropResourceInstanceHandle *handles = chunk->propResourceBank->handles;
     u32 count = chunk->propResourceBank->count;
     s32 i;
     u32 resourceIndex;

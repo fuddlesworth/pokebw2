@@ -248,10 +248,10 @@ static void BoxSearch_FreeWindows(BoxSearchWork *work);
 static void BoxSearch_LoadObjs(BoxSearchWork *work, CellActorUnit *unit, HeapID heapId);
 static void BoxSearch_FreeObjs(BoxSearchWork *work);
 static void BoxSearch_PrintInfo(BoxSearchWork *work, int mode);
-static void BoxSearch_PushWindowScreen(BmpWin *window);
+static void BoxSearch_PushWindowScreen(BmpWindow *window);
 static void BoxSearch_PrintMainMenu(BoxSearchWork *work);
 static void BoxSearch_PrintListTitle(BoxSearchWork *work, u32 index);
-static void BoxSearch_PrintChoice(BoxSearchWork *work, MsgData *messageData, u32 messageId);
+static void BoxSearch_PrintChoice(BoxSearchWork *work, MessageData *messageData, u32 messageId);
 static void BoxSearch_ShowMainMenu(BoxSearchWork *work);
 static void BoxSearch_HideMainMenu(BoxSearchWork *work);
 static void BoxSearch_SetMainMenuActorsVisible(BoxSearchWork *work, BOOL visible);
@@ -321,12 +321,12 @@ static void AbilityList_Scroll(void *work, s16 delta);
 static void SexList_PrintRow(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void ItemList_PrintRow(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void MarkingList_PrintRow(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
-static void PrintCenteredMessage(BoxSearchWork *work, PrintWindow *window, PrintQueue *queue, MsgData *messageData,
+static void PrintCenteredMessage(BoxSearchWork *work, PrintWindow *window, PrintQueue *queue, MessageData *messageData,
                                  u32 messageId, u16 color, int y);
-static void PrintListMessage(BoxSearchWork *work, PrintWindow *window, PrintQueue *queue, MsgData *messageData,
+static void PrintListMessage(BoxSearchWork *work, PrintWindow *window, PrintQueue *queue, MessageData *messageData,
                              u32 messageId);
-static void PrintListRow(BoxSearchWork *work, u32 index, PrintWindow *window, MsgData *messageData);
-static void PrintListRowGray(BoxSearchWork *work, u32 index, PrintWindow *window, MsgData *messageData);
+static void PrintListRow(BoxSearchWork *work, u32 index, PrintWindow *window, MessageData *messageData);
+static void PrintListRowGray(BoxSearchWork *work, u32 index, PrintWindow *window, MessageData *messageData);
 static int GetSpeciesGroupSize(int letter, int group);
 static void CountCaughtSpecies(BoxSearchWork *work);
 static int GetCaughtGroupCount(BoxSearchWork *work, int letter, int group);
@@ -883,7 +883,7 @@ static void BoxSearch_PrintInfo(BoxSearchWork *work, int mode) {
     BoxSearch_PushWindowScreen(work->windows[BOX_SEARCH_WINDOW_INFO]);
 }
 
-static void BoxSearch_PushWindowScreen(BmpWin *window) {
+static void BoxSearch_PushWindowScreen(BmpWindow *window) {
     BmpWindow_FlushMap(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
@@ -907,7 +907,7 @@ static void BoxSearch_PrintListTitle(BoxSearchWork *work, u32 index) {
     BoxSearch_PushWindowScreen(work->windows[BOX_SEARCH_WINDOW_LIST_TITLE]);
 }
 
-static void BoxSearch_PrintChoice(BoxSearchWork *work, MsgData *messageData, u32 messageId) {
+static void BoxSearch_PrintChoice(BoxSearchWork *work, MessageData *messageData, u32 messageId) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[BOX_SEARCH_WINDOW_CHOICE]), 0);
     PrintCenteredMessage(work, &work->printWindows[BOX_SEARCH_WINDOW_CHOICE], work->printQueue, messageData, messageId,
                          PRINT_COLOR(15, 2, 0), 0);
@@ -939,7 +939,7 @@ static void BoxSearch_HideMainMenu(BoxSearchWork *work) {
         CellActor_SetVisible(work->actors[i], FALSE);
     }
     for (i = BOX_SEARCH_WINDOW_SPECIES_BUTTON; i <= BOX_SEARCH_WINDOW_MARKING_BUTTON; i++) {
-        BmpWin *window = work->windows[i];
+        BmpWindow *window = work->windows[i];
 
         BmpWindow_ClearScreen(window);
         GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
@@ -2036,7 +2036,7 @@ static void BoxSearch_PrintString(BoxSearchWork *work, u32 win, u32 string, int 
 }
 
 static void BoxSearch_PrintMessage(BoxSearchWork *work, u32 win, u32 messageId, int x, int y) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     PrintWindow_Print(&work->printWindows[win], work->printQueue, x, y, str, work->font, sWindowData[win]->color);
     GFL_StringBufFree(str);
@@ -2109,7 +2109,7 @@ static void NatureList_PrintRow(void *data, u32 index, PrintWindow *window, s16 
     int width, windowWidth;
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
     u32 nature = FrameList_GetValue(work->list, index);
-    StrBuf *str;
+    StringBuf *str;
 
     if (nature == 0) {
         str = work->strings[BOX_SEARCH_STRING_ANY];
@@ -2129,7 +2129,7 @@ static void NatureList_PrintRow(void *data, u32 index, PrintWindow *window, s16 
 
 static void NatureList_Move(void *data, u32 index, BOOL moved) {
     BoxSearchWork *work = data;
-    StrBuf *str;
+    StringBuf *str;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[BOX_SEARCH_WINDOW_INFO]), 0);
     if (index != 0) {
@@ -2196,9 +2196,9 @@ static void MarkingList_PrintRow(void *data, u32 index, PrintWindow *window, s16
 }
 
 // Prints a message centered in a list's row
-static void PrintCenteredMessage(BoxSearchWork *work, PrintWindow *window, PrintQueue *queue, MsgData *messageData,
+static void PrintCenteredMessage(BoxSearchWork *work, PrintWindow *window, PrintQueue *queue, MessageData *messageData,
                                  u32 messageId, u16 color, int y) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     int width = GFL_FontGetBlockWidth(str, work->font, 0);
     int windowWidth = BmpWindow_GetSizeX(window->window) * 8;
 
@@ -2206,19 +2206,19 @@ static void PrintCenteredMessage(BoxSearchWork *work, PrintWindow *window, Print
     GFL_StringBufFree(str);
 }
 
-static void PrintListMessage(BoxSearchWork *work, PrintWindow *window, PrintQueue *queue, MsgData *messageData,
+static void PrintListMessage(BoxSearchWork *work, PrintWindow *window, PrintQueue *queue, MessageData *messageData,
                              u32 messageId) {
     PrintCenteredMessage(work, window, queue, messageData, messageId, PRINT_COLOR(15, 14, 0), 4);
 }
 
-static void PrintListRow(BoxSearchWork *work, u32 index, PrintWindow *window, MsgData *messageData) {
+static void PrintListRow(BoxSearchWork *work, u32 index, PrintWindow *window, MessageData *messageData) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
     PrintListMessage(work, window, queue, messageData, FrameList_GetValue(work->list, index));
 }
 
 // Prints an item grayed out
-static void PrintListRowGray(BoxSearchWork *work, u32 index, PrintWindow *window, MsgData *messageData) {
+static void PrintListRowGray(BoxSearchWork *work, u32 index, PrintWindow *window, MessageData *messageData) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
     PrintCenteredMessage(work, window, queue, messageData, FrameList_GetValue(work->list, index),
@@ -2269,8 +2269,8 @@ static int GetAbilityGroupSize(int letter, int group) {
 
 // Prints an ability's name and explanation
 static void PrintAbilityInfo(BoxSearchWork *work, u32 ability) {
-    StrBuf *fmt;
-    StrBuf *str;
+    StringBuf *fmt;
+    StringBuf *str;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[BOX_SEARCH_WINDOW_INFO]), 0);
     fmt = GFL_MessageDataLoadStringBufferNew(work->messageData, Box_Text_PleaseChooseAbilityAbility);
@@ -2291,7 +2291,7 @@ static void PrintSpeciesInfo(BoxSearchWork *work, u32 species) {
     PersonalData *personal = PML_PersonalLoad(species, 0, work->heapId);
     u32 type1 = PML_PersonalGetParam(personal, PERSONAL_TYPE_1);
     u32 type2 = PML_PersonalGetParam(personal, PERSONAL_TYPE_2);
-    StrBuf *fmt;
+    StringBuf *fmt;
 
     PML_PersonalFree(personal);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[BOX_SEARCH_WINDOW_INFO]), 0);

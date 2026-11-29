@@ -212,7 +212,7 @@ static const VecFx32 sActorPositions[6] = {
 
 // Sets up an animation of a scene 0 actor to start paused and not looping, at its first frame
 static inline void SpecialPokemonGimmick_InitAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
-    FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(system, 0, actor, anm);
+    FieldExpObjAnim *info = FieldExpObj_GetAnimInfo(system, 0, actor, anm);
 
     FieldExpObjAnim_SetLooped(info, FALSE);
     FieldExpObjAnim_SetPaused(info, TRUE);
@@ -328,7 +328,7 @@ void SpecialPokemonGimmickB_Update(Field *field) {
                 CopyActorWPosition(curve->actor, &FieldExpObj_GetActorMatrixPtr(system, 0, 2)->translation);
                 FieldExpObj_SetActorHidden(system, 0, 2, FALSE);
                 for (i = 0; i < 2; i++) {
-                    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(system, 0, 2, i);
+                    FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(system, 0, 2, i);
 
                     FieldExpObjAnim_SetLooped(anm, FALSE);
                     FieldExpObjAnim_SetPaused(anm, FALSE);
@@ -514,7 +514,7 @@ static void SpecialPokemonGimmick_InitScene(SpecialPokemonGimmickWork *work) {
         FieldExpObj_SetActorCulling(work->system, 0, actor, 1);
         FieldExpObj_SetActorHidden(work->system, 0, actor, TRUE);
         for (anm = 0; anm < animCount; anm++) {
-            FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(work->system, 0, actor, anm);
+            FieldExpObjAnim *info = FieldExpObj_GetAnimInfo(work->system, 0, actor, anm);
 
             FieldExpObjAnim_SetLooped(info, FALSE);
             FieldExpObjAnim_SetPaused(info, TRUE);
@@ -533,7 +533,7 @@ static void SpecialPokemonGimmick_StepAnimations(SpecialPokemonGimmickWork *work
 
 // Starts an animation at its first frame, played once
 static void SpecialPokemonGimmick_PlayAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
-    FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(system, 0, actor, anm);
+    FieldExpObjAnim *info = FieldExpObj_GetAnimInfo(system, 0, actor, anm);
 
     FieldExpObjAnim_SetLooped(info, FALSE);
     FieldExpObjAnim_SetPaused(info, FALSE);

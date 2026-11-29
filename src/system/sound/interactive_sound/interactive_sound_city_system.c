@@ -28,82 +28,83 @@ enum {
     INTERACTIVE_SOUND_CITY_STATE_EMITTER_MASTER_DOWN,
 };
 
-struct ISSCitySys {
+struct InteractiveSoundCitySystem {
     PlayerState *player;
     BOOL enabled;
     u32 state;
     // The volume at the player's position, from the unit
     int emitterVolume;
     int masterVolume;
-    ISSCityUnit **units;
+    InteractiveSoundCityUnit **units;
     u8 unitCount;
     u8 nowUnitIndex;
 };
 
-static void InteractiveSoundCitySystem_Init(ISSCitySys *sys, HeapID heapId, PlayerState *player);
-static void InteractiveSoundCitySystem_LoadUnits(ISSCitySys *sys, HeapID heapId);
-static void InteractiveSoundCitySystem_UnloadUnits(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_LoadUnitsCore(ISSCitySys *sys, HeapID heapId);
-static void InteractiveSoundCitySystem_UnloadUnitsCore(ISSCitySys *sys);
-static u32 InteractiveSoundCitySystem_GetState(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_SetState(ISSCitySys *sys, u32 state);
-static void InteractiveSoundCitySystem_EnableCore(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_DisableCore(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_ChangeZoneCore(ISSCitySys *sys, u16 zoneId);
-static u16 InteractiveSoundCitySystem_GetNowZoneID(ISSCitySys *sys);
-static BOOL InteractiveSoundCitySystem_IsEnabled(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_UpdateCore(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_UpdateState_EmitterOnly(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_UpdateState_EmitterMasterUp(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_UpdateState_EmitterMasterDown(ISSCitySys *sys);
-static ISSCityUnit *InteractiveSoundCitySystem_GetNowUnit(ISSCitySys *sys);
-static u8 InteractiveSoundCitySystem_GetNowUnitIndex(ISSCitySys *sys);
-static BOOL InteractiveSoundCitySystem_IsUnitBound(ISSCitySys *sys);
-static BOOL InteractiveSoundCitySystem_IsZoneRegist(ISSCitySys *sys, u16 zoneId);
-static BOOL InteractiveSoundCitySystem_SetUnitByZone(ISSCitySys *sys, u16 zoneId);
-static u8 InteractiveSoundCitySystem_FindUnitByZone(ISSCitySys *sys, u16 zoneId);
-static int InteractiveSoundCitySystem_GetMasterVolume(ISSCitySys *sys);
-static BOOL InteractiveSoundCitySystem_RaiseVolume(ISSCitySys *sys);
-static BOOL InteractiveSoundCitySystem_LowerVolume(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_SetMasterVolume(ISSCitySys *sys, int volume);
-static int InteractiveSoundCitySystem_GetNowEmitterVolume(ISSCitySys *sys);
-static BOOL InteractiveSoundCitySystem_UpdateEmitter(ISSCitySys *sys);
-static u8 InteractiveSoundCitySystem_CalculationEmitterVolume(ISSCitySys *sys);
-static void InteractiveSoundCitySystem_SetNowEmitterVolume(ISSCitySys *sys, int volume);
-static void InteractiveSoundCitySystem_CommitVolume(ISSCitySys *sys);
-static int InteractiveSoundCitySystem_CalculationVolume(ISSCitySys *sys);
+static void InteractiveSoundCitySystem_Init(InteractiveSoundCitySystem *sys, HeapID heapId, PlayerState *player);
+static void InteractiveSoundCitySystem_LoadUnits(InteractiveSoundCitySystem *sys, HeapID heapId);
+static void InteractiveSoundCitySystem_UnloadUnits(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_LoadUnitsCore(InteractiveSoundCitySystem *sys, HeapID heapId);
+static void InteractiveSoundCitySystem_UnloadUnitsCore(InteractiveSoundCitySystem *sys);
+static u32 InteractiveSoundCitySystem_GetState(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_SetState(InteractiveSoundCitySystem *sys, u32 state);
+static void InteractiveSoundCitySystem_EnableCore(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_DisableCore(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_ChangeZoneCore(InteractiveSoundCitySystem *sys, u16 zoneId);
+static u16 InteractiveSoundCitySystem_GetNowZoneID(InteractiveSoundCitySystem *sys);
+static BOOL InteractiveSoundCitySystem_IsEnabled(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_UpdateCore(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_UpdateState_EmitterOnly(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_UpdateState_EmitterMasterUp(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_UpdateState_EmitterMasterDown(InteractiveSoundCitySystem *sys);
+static InteractiveSoundCityUnit *InteractiveSoundCitySystem_GetNowUnit(InteractiveSoundCitySystem *sys);
+static u8 InteractiveSoundCitySystem_GetNowUnitIndex(InteractiveSoundCitySystem *sys);
+static BOOL InteractiveSoundCitySystem_IsUnitBound(InteractiveSoundCitySystem *sys);
+static BOOL InteractiveSoundCitySystem_IsZoneRegist(InteractiveSoundCitySystem *sys, u16 zoneId);
+static BOOL InteractiveSoundCitySystem_SetUnitByZone(InteractiveSoundCitySystem *sys, u16 zoneId);
+static u8 InteractiveSoundCitySystem_FindUnitByZone(InteractiveSoundCitySystem *sys, u16 zoneId);
+static int InteractiveSoundCitySystem_GetMasterVolume(InteractiveSoundCitySystem *sys);
+static BOOL InteractiveSoundCitySystem_RaiseVolume(InteractiveSoundCitySystem *sys);
+static BOOL InteractiveSoundCitySystem_LowerVolume(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_SetMasterVolume(InteractiveSoundCitySystem *sys, int volume);
+static int InteractiveSoundCitySystem_GetNowEmitterVolume(InteractiveSoundCitySystem *sys);
+static BOOL InteractiveSoundCitySystem_UpdateEmitter(InteractiveSoundCitySystem *sys);
+static u8 InteractiveSoundCitySystem_CalculationEmitterVolume(InteractiveSoundCitySystem *sys);
+static void InteractiveSoundCitySystem_SetNowEmitterVolume(InteractiveSoundCitySystem *sys, int volume);
+static void InteractiveSoundCitySystem_CommitVolume(InteractiveSoundCitySystem *sys);
+static int InteractiveSoundCitySystem_CalculationVolume(InteractiveSoundCitySystem *sys);
 
-ISSCitySys *InteractiveSoundCitySystem_Create(PlayerState *player, HeapID heapId) {
-    ISSCitySys *sys = GFL_HeapAllocate(heapId, sizeof(ISSCitySys), FALSE, "iss_city_sys.c", 147);
+InteractiveSoundCitySystem *InteractiveSoundCitySystem_Create(PlayerState *player, HeapID heapId) {
+    InteractiveSoundCitySystem *sys =
+        GFL_HeapAllocate(heapId, sizeof(InteractiveSoundCitySystem), FALSE, "iss_city_sys.c", 147);
     InteractiveSoundCitySystem_Init(sys, heapId, player);
     InteractiveSoundCitySystem_LoadUnits(sys, heapId);
     return sys;
 }
 
-void InteractiveSoundCitySystem_Free(ISSCitySys *sys) {
+void InteractiveSoundCitySystem_Free(InteractiveSoundCitySystem *sys) {
     InteractiveSoundCitySystem_UnloadUnits(sys);
     GFL_HeapFree(sys);
 }
 
-void InteractiveSoundCitySystem_Update(ISSCitySys *sys) {
+void InteractiveSoundCitySystem_Update(InteractiveSoundCitySystem *sys) {
     if (InteractiveSoundCitySystem_IsEnabled(sys)) {
         InteractiveSoundCitySystem_UpdateCore(sys);
     }
 }
 
-void InteractiveSoundCitySystem_Enable(ISSCitySys *sys) {
+void InteractiveSoundCitySystem_Enable(InteractiveSoundCitySystem *sys) {
     InteractiveSoundCitySystem_EnableCore(sys);
 }
 
-void InteractiveSoundCitySystem_Disable(ISSCitySys *sys) {
+void InteractiveSoundCitySystem_Disable(InteractiveSoundCitySystem *sys) {
     InteractiveSoundCitySystem_DisableCore(sys);
 }
 
-void InteractiveSoundCitySystem_ChangeZone(ISSCitySys *sys, u16 zoneId) {
+void InteractiveSoundCitySystem_ChangeZone(InteractiveSoundCitySystem *sys, u16 zoneId) {
     InteractiveSoundCitySystem_ChangeZoneCore(sys, zoneId);
 }
 
-static void InteractiveSoundCitySystem_Init(ISSCitySys *sys, HeapID heapId, PlayerState *player) {
+static void InteractiveSoundCitySystem_Init(InteractiveSoundCitySystem *sys, HeapID heapId, PlayerState *player) {
     sys->player = player;
     sys->enabled = FALSE;
     sys->state = INTERACTIVE_SOUND_CITY_STATE_EMITTER_ONLY;
@@ -114,26 +115,26 @@ static void InteractiveSoundCitySystem_Init(ISSCitySys *sys, HeapID heapId, Play
     sys->nowUnitIndex = INTERACTIVE_SOUND_CITY_UNIT_NONE;
 }
 
-static void InteractiveSoundCitySystem_LoadUnits(ISSCitySys *sys, HeapID heapId) {
+static void InteractiveSoundCitySystem_LoadUnits(InteractiveSoundCitySystem *sys, HeapID heapId) {
     InteractiveSoundCitySystem_LoadUnitsCore(sys, heapId);
 }
 
-static void InteractiveSoundCitySystem_UnloadUnits(ISSCitySys *sys) {
+static void InteractiveSoundCitySystem_UnloadUnits(InteractiveSoundCitySystem *sys) {
     InteractiveSoundCitySystem_UnloadUnitsCore(sys);
 }
 
-static void InteractiveSoundCitySystem_LoadUnitsCore(ISSCitySys *sys, HeapID heapId) {
+static void InteractiveSoundCitySystem_LoadUnitsCore(InteractiveSoundCitySystem *sys, HeapID heapId) {
     int i;
     int count = GFL_ArcSystemGetDataMax(ARCID_ISS_CITY);
 
     sys->unitCount = count;
-    sys->units = GFL_HeapAllocate(heapId, count * sizeof(ISSCityUnit *), FALSE, "iss_city_sys.c", 334);
+    sys->units = GFL_HeapAllocate(heapId, count * sizeof(InteractiveSoundCityUnit *), FALSE, "iss_city_sys.c", 334);
     for (i = 0; i < count; i++) {
         sys->units[i] = InteractiveSoundCityUnit_Create(heapId, i);
     }
 }
 
-static void InteractiveSoundCitySystem_UnloadUnitsCore(ISSCitySys *sys) {
+static void InteractiveSoundCitySystem_UnloadUnitsCore(InteractiveSoundCitySystem *sys) {
     int i;
     int count = sys->unitCount;
 
@@ -144,15 +145,15 @@ static void InteractiveSoundCitySystem_UnloadUnitsCore(ISSCitySys *sys) {
     sys->units = NULL;
 }
 
-static u32 InteractiveSoundCitySystem_GetState(ISSCitySys *sys) {
+static u32 InteractiveSoundCitySystem_GetState(InteractiveSoundCitySystem *sys) {
     return sys->state;
 }
 
-static void InteractiveSoundCitySystem_SetState(ISSCitySys *sys, u32 state) {
+static void InteractiveSoundCitySystem_SetState(InteractiveSoundCitySystem *sys, u32 state) {
     sys->state = state;
 }
 
-static void InteractiveSoundCitySystem_EnableCore(ISSCitySys *sys) {
+static void InteractiveSoundCitySystem_EnableCore(InteractiveSoundCitySystem *sys) {
     if (InteractiveSoundCitySystem_IsEnabled(sys)) {
         return;
     }
@@ -167,13 +168,13 @@ static void InteractiveSoundCitySystem_EnableCore(ISSCitySys *sys) {
     }
 }
 
-static void InteractiveSoundCitySystem_DisableCore(ISSCitySys *sys) {
+static void InteractiveSoundCitySystem_DisableCore(InteractiveSoundCitySystem *sys) {
     if (InteractiveSoundCitySystem_IsEnabled(sys)) {
         sys->enabled = FALSE;
     }
 }
 
-static void InteractiveSoundCitySystem_ChangeZoneCore(ISSCitySys *sys, u16 zoneId) {
+static void InteractiveSoundCitySystem_ChangeZoneCore(InteractiveSoundCitySystem *sys, u16 zoneId) {
     if (!InteractiveSoundCitySystem_IsEnabled(sys)) {
         return;
     }
@@ -192,15 +193,15 @@ static void InteractiveSoundCitySystem_ChangeZoneCore(ISSCitySys *sys, u16 zoneI
     }
 }
 
-static u16 InteractiveSoundCitySystem_GetNowZoneID(ISSCitySys *sys) {
+static u16 InteractiveSoundCitySystem_GetNowZoneID(InteractiveSoundCitySystem *sys) {
     return PlayerState_GetZoneID(sys->player);
 }
 
-static BOOL InteractiveSoundCitySystem_IsEnabled(ISSCitySys *sys) {
+static BOOL InteractiveSoundCitySystem_IsEnabled(InteractiveSoundCitySystem *sys) {
     return sys->enabled;
 }
 
-static void InteractiveSoundCitySystem_UpdateCore(ISSCitySys *sys) {
+static void InteractiveSoundCitySystem_UpdateCore(InteractiveSoundCitySystem *sys) {
     switch (InteractiveSoundCitySystem_GetState(sys)) {
     case INTERACTIVE_SOUND_CITY_STATE_EMITTER_ONLY:
         InteractiveSoundCitySystem_UpdateState_EmitterOnly(sys);
@@ -214,13 +215,13 @@ static void InteractiveSoundCitySystem_UpdateCore(ISSCitySys *sys) {
     }
 }
 
-static void InteractiveSoundCitySystem_UpdateState_EmitterOnly(ISSCitySys *sys) {
+static void InteractiveSoundCitySystem_UpdateState_EmitterOnly(InteractiveSoundCitySystem *sys) {
     if (InteractiveSoundCitySystem_UpdateEmitter(sys)) {
         InteractiveSoundCitySystem_CommitVolume(sys);
     }
 }
 
-static void InteractiveSoundCitySystem_UpdateState_EmitterMasterUp(ISSCitySys *sys) {
+static void InteractiveSoundCitySystem_UpdateState_EmitterMasterUp(InteractiveSoundCitySystem *sys) {
     BOOL masterChanged = InteractiveSoundCitySystem_RaiseVolume(sys);
     BOOL emitterChanged = InteractiveSoundCitySystem_UpdateEmitter(sys);
 
@@ -232,7 +233,7 @@ static void InteractiveSoundCitySystem_UpdateState_EmitterMasterUp(ISSCitySys *s
     }
 }
 
-static void InteractiveSoundCitySystem_UpdateState_EmitterMasterDown(ISSCitySys *sys) {
+static void InteractiveSoundCitySystem_UpdateState_EmitterMasterDown(InteractiveSoundCitySystem *sys) {
     BOOL masterChanged = InteractiveSoundCitySystem_LowerVolume(sys);
     BOOL emitterChanged = InteractiveSoundCitySystem_UpdateEmitter(sys);
 
@@ -244,29 +245,29 @@ static void InteractiveSoundCitySystem_UpdateState_EmitterMasterDown(ISSCitySys 
     }
 }
 
-static ISSCityUnit *InteractiveSoundCitySystem_GetNowUnit(ISSCitySys *sys) {
+static InteractiveSoundCityUnit *InteractiveSoundCitySystem_GetNowUnit(InteractiveSoundCitySystem *sys) {
     return sys->units[InteractiveSoundCitySystem_GetNowUnitIndex(sys)];
 }
 
-static u8 InteractiveSoundCitySystem_GetNowUnitIndex(ISSCitySys *sys) {
+static u8 InteractiveSoundCitySystem_GetNowUnitIndex(InteractiveSoundCitySystem *sys) {
     return sys->nowUnitIndex;
 }
 
-static BOOL InteractiveSoundCitySystem_IsUnitBound(ISSCitySys *sys) {
+static BOOL InteractiveSoundCitySystem_IsUnitBound(InteractiveSoundCitySystem *sys) {
     if (InteractiveSoundCitySystem_GetNowUnitIndex(sys) == INTERACTIVE_SOUND_CITY_UNIT_NONE) {
         return FALSE;
     }
     return TRUE;
 }
 
-static BOOL InteractiveSoundCitySystem_IsZoneRegist(ISSCitySys *sys, u16 zoneId) {
+static BOOL InteractiveSoundCitySystem_IsZoneRegist(InteractiveSoundCitySystem *sys, u16 zoneId) {
     if (InteractiveSoundCitySystem_FindUnitByZone(sys, zoneId) == INTERACTIVE_SOUND_CITY_UNIT_NONE) {
         return FALSE;
     }
     return TRUE;
 }
 
-static BOOL InteractiveSoundCitySystem_SetUnitByZone(ISSCitySys *sys, u16 zoneId) {
+static BOOL InteractiveSoundCitySystem_SetUnitByZone(InteractiveSoundCitySystem *sys, u16 zoneId) {
     u8 nowIndex = InteractiveSoundCitySystem_GetNowUnitIndex(sys);
     u8 index = InteractiveSoundCitySystem_FindUnitByZone(sys, zoneId);
 
@@ -277,7 +278,7 @@ static BOOL InteractiveSoundCitySystem_SetUnitByZone(ISSCitySys *sys, u16 zoneId
     return TRUE;
 }
 
-static u8 InteractiveSoundCitySystem_FindUnitByZone(ISSCitySys *sys, u16 zoneId) {
+static u8 InteractiveSoundCitySystem_FindUnitByZone(InteractiveSoundCitySystem *sys, u16 zoneId) {
     int i;
     int count = sys->unitCount;
 
@@ -289,11 +290,11 @@ static u8 InteractiveSoundCitySystem_FindUnitByZone(ISSCitySys *sys, u16 zoneId)
     return INTERACTIVE_SOUND_CITY_UNIT_NONE;
 }
 
-static int InteractiveSoundCitySystem_GetMasterVolume(ISSCitySys *sys) {
+static int InteractiveSoundCitySystem_GetMasterVolume(InteractiveSoundCitySystem *sys) {
     return sys->masterVolume;
 }
 
-static BOOL InteractiveSoundCitySystem_RaiseVolume(ISSCitySys *sys) {
+static BOOL InteractiveSoundCitySystem_RaiseVolume(InteractiveSoundCitySystem *sys) {
     int volume = InteractiveSoundCitySystem_GetMasterVolume(sys) + INTERACTIVE_SOUND_CITY_FADE_STEP;
 
     if (volume >= SND_VOLUME_MAX) {
@@ -306,7 +307,7 @@ static BOOL InteractiveSoundCitySystem_RaiseVolume(ISSCitySys *sys) {
     return TRUE;
 }
 
-static BOOL InteractiveSoundCitySystem_LowerVolume(ISSCitySys *sys) {
+static BOOL InteractiveSoundCitySystem_LowerVolume(InteractiveSoundCitySystem *sys) {
     int volume = InteractiveSoundCitySystem_GetMasterVolume(sys) - INTERACTIVE_SOUND_CITY_FADE_STEP;
 
     if (volume <= 0) {
@@ -319,15 +320,15 @@ static BOOL InteractiveSoundCitySystem_LowerVolume(ISSCitySys *sys) {
     return TRUE;
 }
 
-static void InteractiveSoundCitySystem_SetMasterVolume(ISSCitySys *sys, int volume) {
+static void InteractiveSoundCitySystem_SetMasterVolume(InteractiveSoundCitySystem *sys, int volume) {
     sys->masterVolume = volume;
 }
 
-static int InteractiveSoundCitySystem_GetNowEmitterVolume(ISSCitySys *sys) {
+static int InteractiveSoundCitySystem_GetNowEmitterVolume(InteractiveSoundCitySystem *sys) {
     return sys->emitterVolume;
 }
 
-static BOOL InteractiveSoundCitySystem_UpdateEmitter(ISSCitySys *sys) {
+static BOOL InteractiveSoundCitySystem_UpdateEmitter(InteractiveSoundCitySystem *sys) {
     int volume;
 
     if (InteractiveSoundCitySystem_IsUnitBound(sys) == FALSE) {
@@ -341,20 +342,20 @@ static BOOL InteractiveSoundCitySystem_UpdateEmitter(ISSCitySys *sys) {
     return TRUE;
 }
 
-static u8 InteractiveSoundCitySystem_CalculationEmitterVolume(ISSCitySys *sys) {
-    ISSCityUnit *unit = InteractiveSoundCitySystem_GetNowUnit(sys);
+static u8 InteractiveSoundCitySystem_CalculationEmitterVolume(InteractiveSoundCitySystem *sys) {
+    InteractiveSoundCityUnit *unit = InteractiveSoundCitySystem_GetNowUnit(sys);
     return InteractiveSoundCityUnit_CalculationEmitterVolume(unit, PlayerState_GetWPosition(sys->player));
 }
 
-static void InteractiveSoundCitySystem_SetNowEmitterVolume(ISSCitySys *sys, int volume) {
+static void InteractiveSoundCitySystem_SetNowEmitterVolume(InteractiveSoundCitySystem *sys, int volume) {
     sys->emitterVolume = volume;
 }
 
-static void InteractiveSoundCitySystem_CommitVolume(ISSCitySys *sys) {
+static void InteractiveSoundCitySystem_CommitVolume(InteractiveSoundCitySystem *sys) {
     GFL_SoundBGMSetVolume(INTERACTIVE_SOUND_CITY_TRACK_MASK, InteractiveSoundCitySystem_CalculationVolume(sys));
 }
 
-static int InteractiveSoundCitySystem_CalculationVolume(ISSCitySys *sys) {
+static int InteractiveSoundCitySystem_CalculationVolume(InteractiveSoundCitySystem *sys) {
     return InteractiveSoundCitySystem_GetNowEmitterVolume(sys) * InteractiveSoundCitySystem_GetMasterVolume(sys) /
            SND_VOLUME_MAX;
 }

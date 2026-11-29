@@ -13,7 +13,7 @@ WordSet *GFL_WordSetSystemCreateDefault(HeapID heapId);
 WordSet *GFL_WordSetSystemCreate(u32 count, u32 length, HeapID heapId);
 void GFL_WordSetSystemFree(WordSet *wordSet);
 void GFL_WordSetClearAll(WordSet *wordSet);
-void GFL_WordSetFormatStringBuffer(WordSet *wordSet, StrBuf *dest, const StrBuf *src);
+void GFL_WordSetFormatStringBuffer(WordSet *wordSet, StringBuf *dest, const StringBuf *src);
 void GFL_WordSetLoadString(WordSet *wordSet, u32 index, const u16 *str);
 void WordSet_LoadSpeciesName(WordSet *wordSet, u32 index, u32 species);
 void loadCountryToStringBuffer(WordSet *wordSet, u32 index, u32 country);
@@ -37,7 +37,7 @@ void copyVarForText(WordSet *wordSet, u32 index, PlayerInfo *playerInfo);
 // Puts a place name, from the place names' message file, in a word set
 void loadLocationNameToStringBuffer(WordSet *wordSet, u32 index, u32 placeNameId);
 void loadMonthToStringBuffer(WordSet *wordSet, u32 index, u32 month);
-void GFL_WordSetSetStringBuffer(WordSet *wordSet, u32 index, const StrBuf *stringBuffer, u32 gender, u32 singular,
+void GFL_WordSetSetStringBuffer(WordSet *wordSet, u32 index, const StringBuf *stringBuffer, u32 gender, u32 singular,
                                 u32 language);
 
 // Formats a number as GFL_WordSetFormatNumber does

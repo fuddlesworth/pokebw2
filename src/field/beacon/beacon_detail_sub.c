@@ -148,8 +148,8 @@ static void BeaconDetailSub_SetActorPosition(CellActor *actor, s16 x, s16 y, u16
 static void BeaconDetailSub_FormatMessage(BeaconDetailWork *work, u8 messageId);
 static void BeaconDetailSub_SetMapTrainer(BeaconDetailWork *work, u8 view);
 static void BeaconDetailSub_DrawLabels(BeaconDetailWork *work);
-static void BeaconDetailSub_DrawRow(BeaconDetailWork *work, BeaconDetailWindow *window, StrBuf *stringBuffer, u8 clearX,
-                                    u8 x, u8 width, u8 height, u8 style);
+static void BeaconDetailSub_DrawRow(BeaconDetailWork *work, BeaconDetailWindow *window, StringBuf *stringBuffer,
+                                    u8 clearX, u8 x, u8 width, u8 height, u8 style);
 static void BeaconDetailSub_SetPanelVisible(BeaconDetailWork *work, u8 page, BOOL visible);
 static void BeaconDetailSub_ScrollPanel(BeaconDetailPanel *panel, s16 y);
 static void BeaconDetailSub_DrawPanel(BeaconDetailWork *work, GameBeacon *beacon, u16 time, u8 page);
@@ -166,7 +166,7 @@ static void BeaconDetailSub_TurnPage(BeaconDetailWork *work, u8 direction);
 static void BeaconDetailSub_StartPageTask(BeaconDetailWork *work, u8 direction, int *taskCount);
 static void BeaconDetailSub_PageTask(TCBEx *task, void *data);
 static void BeaconDetailSub_Print(BeaconDetailWork *work, BeaconDetailWindow *window, s16 x, s16 y,
-                                  StrBuf *stringBuffer, u16 color);
+                                  StringBuf *stringBuffer, u16 color);
 static void BeaconDetailSub_StartFlushTask(BeaconDetailWork *work, BeaconDetailWindow *window, int *taskCount);
 static void BeaconDetailSub_FlushTask(TCBEx *task, void *data);
 static BOOL BeaconDetailSub_IsOffMap(const GameBeacon *beacon);
@@ -410,8 +410,8 @@ static void BeaconDetailSub_DrawLabels(BeaconDetailWork *work) {
 }
 
 // Clears a window from a column on, width by height characters, and prints a string there
-static void BeaconDetailSub_DrawRow(BeaconDetailWork *work, BeaconDetailWindow *window, StrBuf *stringBuffer, u8 clearX,
-                                    u8 x, u8 width, u8 height, u8 style) {
+static void BeaconDetailSub_DrawRow(BeaconDetailWork *work, BeaconDetailWindow *window, StringBuf *stringBuffer,
+                                    u8 clearX, u8 x, u8 width, u8 height, u8 style) {
     GFL_BitmapFillArea(window->bitmap, clearX * 8, 0, width * 8, height * 8, sBeaconDetailRowStyles[style].background);
     BeaconDetailSub_Print(work, window, x, 0, stringBuffer, sBeaconDetailRowStyles[style].color);
     BmpWindow_TransferNow(window->window);
@@ -440,7 +440,7 @@ static void BeaconDetailSub_ScrollPanel(BeaconDetailPanel *panel, s16 y) {
 static void BeaconDetailSub_DrawPanel(BeaconDetailWork *work, GameBeacon *beacon, u16 time, u8 page) {
     BeaconDetailPanel *panel = &work->panels[page];
     u16 colors[2];
-    PMSData record;
+    EasyChatData record;
     u16 hours;
     u16 minutes;
     int palette;
@@ -796,7 +796,7 @@ static void BeaconDetailSub_PageTask(TCBEx *task, void *data) {
 
 // Prints into a window through the queue, with a task that sends the window to VRAM once it is printed
 static void BeaconDetailSub_Print(BeaconDetailWork *work, BeaconDetailWindow *window, s16 x, s16 y,
-                                  StrBuf *stringBuffer, u16 color) {
+                                  StringBuf *stringBuffer, u16 color) {
     PrintWindow_Print(&window->print, work->printQueue, x, y, stringBuffer, work->font, color);
     BeaconDetailSub_StartFlushTask(work, window, &work->taskCount);
 }

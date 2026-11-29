@@ -9,15 +9,15 @@
 #include "nitro/mi.h"
 
 struct MessageSearch {
-    StrBuf *line;
+    StringBuf *line;
     u32 count;
-    MsgData *files[];
+    MessageData *files[];
 };
 
-static BOOL StartsWith(const StrBuf *str, const StrBuf *prefix, u32 length);
+static BOOL StartsWith(const StringBuf *str, const StringBuf *prefix, u32 length);
 
-MessageSearch *MessageSearch_Create(MsgData **files, u32 count, HeapID heapId) {
-    u32 size = sizeof(MessageSearch) + count * sizeof(MsgData *);
+MessageSearch *MessageSearch_Create(MessageData **files, u32 count, HeapID heapId) {
+    u32 size = sizeof(MessageSearch) + count * sizeof(MessageData *);
     MessageSearch *search = GFL_HeapAllocate(heapId, size, FALSE, "msgsearch.c", 64);
     u32 i;
 
@@ -35,13 +35,13 @@ void MessageSearch_Free(MessageSearch *search) {
     GFL_HeapFree(search);
 }
 
-u32 MessageSearch_Find(MessageSearch *search, u32 file, u32 unused, StrBuf *prefix, MessageSearchResult *results,
+u32 MessageSearch_Find(MessageSearch *search, u32 file, u32 unused, StringBuf *prefix, MessageSearchResult *results,
                        u32 max) {
     u32 found = 0;
     u32 line;
     u32 stored;
     u32 lineCount;
-    MsgData *messageData;
+    MessageData *messageData;
     u32 length = GFL_StringBufGetCharCount(prefix);
 
     MIi_CpuClear32(0xffffffff, results, max * sizeof(MessageSearchResult));
@@ -69,7 +69,7 @@ u32 MessageSearch_Find(MessageSearch *search, u32 file, u32 unused, StrBuf *pref
     return found;
 }
 
-static BOOL StartsWith(const StrBuf *str, const StrBuf *prefix, u32 length) {
+static BOOL StartsWith(const StringBuf *str, const StringBuf *prefix, u32 length) {
     const u16 *a;
     const u16 *b;
     u32 i;

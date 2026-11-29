@@ -50,25 +50,25 @@ struct MBUtilMsg {
     // Whether the messages wait for the keys too
     BOOL useKeys;
     TCBExManager *tcbManager;
-    BmpWin *window;
-    BmpWin *subWindow;
+    BmpWindow *window;
+    BmpWindow *subWindow;
     Font *font;
     PrintStream *stream;
-    MsgData *messageData;
-    StrBuf *stringBuffer;
+    MessageData *messageData;
+    StringBuf *stringBuffer;
     WordSet *wordSet;
     AppPrintSystemCommon printCommon;
     PrintQueue *queue;
     BOOL queued;
     BOOL mapShown;
-    BmpWin *queuedSubWindow;
+    BmpWindow *queuedSubWindow;
     u8 subQueued;
     AppTaskMenu *menu;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     KeyCursor *cursor;
     ConfirmDialogSetup confirmSetup;
     BmpMenu *confirm;
-    TalkMsgWinSys *talkWindow;
+    TalkMessageWindowSystem *talkWindow;
     // Whether to show the wait icon once the queued message is printed
     BOOL showWaitIcon;
     WaitIcon *waitIcon;
@@ -253,7 +253,7 @@ void MBUtilMsg_Print(MBUtilMsg *msg, u32 messageId, s32 wait) {
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
     msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msg->messageData, messageId);
     if (msg->wordSet != NULL) {
-        StrBuf *stringBuffer = GFL_StringBufCreate(379, msg->heapId);
+        StringBuf *stringBuffer = GFL_StringBufCreate(379, msg->heapId);
 
         GFL_WordSetFormatStringBuffer(msg->wordSet, stringBuffer, msg->stringBuffer);
         GFL_StringBufFree(msg->stringBuffer);
@@ -289,7 +289,7 @@ void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 messageId) {
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
     msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msg->messageData, messageId);
     if (msg->wordSet != NULL) {
-        StrBuf *stringBuffer = GFL_StringBufCreate(379, msg->heapId);
+        StringBuf *stringBuffer = GFL_StringBufCreate(379, msg->heapId);
 
         GFL_WordSetFormatStringBuffer(msg->wordSet, stringBuffer, msg->stringBuffer);
         GFL_StringBufFree(msg->stringBuffer);
@@ -415,7 +415,7 @@ int MBUtilMsg_UpdateConfirm(MBUtilMsg *msg) {
 }
 
 void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, msg->heapId);
 
     if (msg->stream != NULL) {
@@ -442,7 +442,7 @@ void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
     }
 }
 
-MsgData *MBUtilMsg_GetMsgData(MBUtilMsg *msg) {
+MessageData *MBUtilMsg_GetMsgData(MBUtilMsg *msg) {
     return msg->messageData;
 }
 

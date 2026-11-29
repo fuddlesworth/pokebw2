@@ -57,7 +57,7 @@ static BOOL CodeInput_ProcInit(GameProc *proc, u32 *state, void *param, void *da
     MI_CpuFill8(work, 0, sizeof(CodeInputWork));
     if (param == NULL) {
         int blocks[CODE_INPUT_BLOCK_COUNT];
-        CodeInParam *friendCode;
+        CodeInputParam *friendCode;
 
         blocks[0] = CODE_INPUT_FRIEND_CODE_BLOCK;
         blocks[1] = CODE_INPUT_FRIEND_CODE_BLOCK;
@@ -67,7 +67,7 @@ static BOOL CodeInput_ProcInit(GameProc *proc, u32 *state, void *param, void *da
         work->param = *friendCode;
         GFL_HeapFree(friendCode);
     } else {
-        work->param = *(CodeInParam *)param;
+        work->param = *(CodeInputParam *)param;
     }
     GFL_BGSystemDisableAllA();
     GFL_BGSystemDisableAllB();

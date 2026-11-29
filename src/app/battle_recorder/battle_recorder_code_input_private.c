@@ -273,7 +273,7 @@ static void BattleRecorderCodeInput_Confirm(BattleRecorderCodeInputWork *work) {
     int i;
     int block = 0;
     int blockCount = 0;
-    StrBuf *digit = GFL_StringBufCreate(100, work->heapId);
+    StringBuf *digit = GFL_StringBufCreate(100, work->heapId);
 
     work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].state = 1;
     work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].move.wait = 0;

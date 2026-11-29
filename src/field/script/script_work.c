@@ -90,11 +90,11 @@ WordSet *ScriptWork_GetWordSet(ScriptWork *work) {
     return work->wordSet;
 }
 
-StrBuf *ScriptWork_GetMainStringBuf(ScriptWork *work) {
+StringBuf *ScriptWork_GetMainStringBuf(ScriptWork *work) {
     return work->mainStringBuf;
 }
 
-StrBuf *ScriptWork_GetAltStringBuf(ScriptWork *work) {
+StringBuf *ScriptWork_GetAltStringBuf(ScriptWork *work) {
     return work->altStringBuf;
 }
 
@@ -201,11 +201,11 @@ void ScriptWork_RestoreVarCopy(ScriptWork *work, void *copy) {
     GFL_HeapFree(copy);
 }
 
-void ScriptWork_SetActorAnimProc(ScriptWork *work, FieldActorAnmProc *proc) {
+void ScriptWork_SetActorAnimProc(ScriptWork *work, FieldActorAnimProc *proc) {
     work->actorAnimProc = proc;
 }
 
-FieldActorAnmProc *ScriptWork_GetActorAnimProc(ScriptWork *work) {
+FieldActorAnimProc *ScriptWork_GetActorAnimProc(ScriptWork *work) {
     return work->actorAnimProc;
 }
 

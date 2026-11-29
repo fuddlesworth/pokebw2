@@ -744,9 +744,9 @@ BOOL PokedexAreaListView_IsPrinted(PokedexAreaListView *view) {
     return view->printed;
 }
 
-void PokedexAreaListView_Print(u32 window, StrBuf *stringBuffer, PokedexAreaListView *view, s16 x, s16 y, u16 width,
+void PokedexAreaListView_Print(u32 window, StringBuf *stringBuffer, PokedexAreaListView *view, s16 x, s16 y, u16 width,
                                u16 height, u16 color) {
-    BmpWin *bmpWindow;
+    BmpWindow *bmpWindow;
 
     switch (window) {
     case POKEDEX_AREA_LIST_WINDOW_MAIN:
@@ -765,7 +765,7 @@ static void PokedexAreaListView_Blink(PokedexAreaListView *view) {
 }
 
 void PokedexAreaListView_FillWindow(u32 window, u8 color, PokedexAreaListView *view) {
-    BmpWin *bmpWindow;
+    BmpWindow *bmpWindow;
 
     switch (window) {
     case POKEDEX_AREA_LIST_WINDOW_MAIN:
@@ -786,7 +786,7 @@ void PokedexAreaListView_InitList(PokedexAreaListView *view, u32 count, PokedexH
                                   u16 cursorPos) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_AREA_LIST);
     FrameListSetup setup = sPokedexAreaListSetup;
-    MsgData *messageData;
+    MessageData *messageData;
     u32 i;
 
     setup.count = POKEDEX_AREA_LIST_NAME_MAX;

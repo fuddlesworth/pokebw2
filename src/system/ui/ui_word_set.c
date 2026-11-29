@@ -40,7 +40,7 @@ typedef struct {
 
 typedef struct {
     WordSetAttribute attr;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 } WordSetBuf;
 
 struct WordSet {
@@ -48,12 +48,12 @@ struct WordSet {
     u32 heapId;
     WordSetBuf *bufs;
     // A buffer that each word is loaded to before it is copied
-    StrBuf *tmp;
+    StringBuf *tmp;
 };
 
 static void GFL_WordSetClearBufFlags(WordSetAttribute *attr);
 static void GFL_WordSetClearBuf(WordSet *wordSet, u32 index);
-static void GFL_WordSetCopyStringBuffer(WordSet *wordSet, u32 index, const StrBuf *stringBuffer,
+static void GFL_WordSetCopyStringBuffer(WordSet *wordSet, u32 index, const StringBuf *stringBuffer,
                                         const WordSetAttribute *attr);
 static void GFL_WordSetLoadMessage(WordSet *wordSet, u32 index, u32 fileId, u32 messageId);
 
@@ -117,7 +117,7 @@ static void GFL_WordSetClearBuf(WordSet *wordSet, u32 index) {
     GFL_StringBufClear(wordSet->bufs[index].stringBuffer);
 }
 
-static void GFL_WordSetCopyStringBuffer(WordSet *wordSet, u32 index, const StrBuf *stringBuffer,
+static void GFL_WordSetCopyStringBuffer(WordSet *wordSet, u32 index, const StringBuf *stringBuffer,
                                         const WordSetAttribute *attr) {
     if (index < wordSet->count) {
         if (attr != NULL) {
@@ -130,7 +130,7 @@ static void GFL_WordSetCopyStringBuffer(WordSet *wordSet, u32 index, const StrBu
 }
 
 static void GFL_WordSetLoadMessage(WordSet *wordSet, u32 index, u32 fileId, u32 messageId) {
-    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
+    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
 
     if (messageData != NULL) {
         GFL_MessageDataLoadStringBuffer(messageData, messageId, wordSet->tmp);
@@ -139,7 +139,7 @@ static void GFL_WordSetLoadMessage(WordSet *wordSet, u32 index, u32 fileId, u32 
     }
 }
 
-void GFL_WordSetSetStringBuffer(WordSet *wordSet, u32 index, const StrBuf *stringBuffer, u32 gender, u32 singular,
+void GFL_WordSetSetStringBuffer(WordSet *wordSet, u32 index, const StringBuf *stringBuffer, u32 gender, u32 singular,
                                 u32 language) {
     WordSetAttribute attr;
 
@@ -251,7 +251,7 @@ void GFL_WordSetLoadString(WordSet *wordSet, u32 index, const u16 *str) {
 }
 
 void loadCountryToStringBuffer(WordSet *wordSet, u32 index, u32 country) {
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, wordSet->heapId);
 
     if (messageData != NULL) {
@@ -269,7 +269,7 @@ void loadCountryAreaToStringBuffer(WordSet *wordSet, u32 index, u32 country, u32
     u32 fileId = fetchFileNumberOfDividedCountry(country);
 
     if (fileId != 0 && area != 0) {
-        MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
 
         if (messageData != NULL) {
             if (area < GFL_MessageDataGetLineCount(messageData)) {
@@ -349,7 +349,7 @@ void loadJobAnswerToStringBuffer(WordSet *wordSet, u32 index, u8 job) {
 }
 
 void loadBattleInstituteMessageForDisplay(WordSet *wordSet, u32 index, u32 rank) {
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, wordSet->heapId);
 
     GFL_WordSetClearBuf(wordSet, index);
@@ -399,7 +399,7 @@ void WordSet_LoadPWTTournamentType(WordSet *wordSet, u32 index, u32 tournament) 
 }
 
 void WordSet_LoadFestivalMission(WordSet *wordSet, u32 index, u8 mission, s32 level) {
-    FestMissionConfig *buffer;
+    FunfestMissionConfig *buffer;
     FestivalText *text;
 
     if (mission >= FEST_MISSION_COUNT) {
@@ -427,7 +427,7 @@ void loadMonthToStringBuffer(WordSet *wordSet, u32 index, u32 month) {
     GFL_WordSetLoadMessage(wordSet, index, TEXT_BANK_MONTHS, month - 1);
 }
 
-void GFL_WordSetFormatStringBuffer(WordSet *wordSet, StrBuf *dest, const StrBuf *src) {
+void GFL_WordSetFormatStringBuffer(WordSet *wordSet, StringBuf *dest, const StringBuf *src) {
     const u16 *str = GFL_StringBufGetStringPtr(src);
     u32 eom;
     u32 commandChar;

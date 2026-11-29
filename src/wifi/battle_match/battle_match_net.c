@@ -1846,9 +1846,9 @@ static void WifiBattleMatchNet_OnPersonReceived(int netId, int size, const void 
 
         JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_ARRIVAL_METHOD, JOIN_AVE_ARRIVAL_RANDOM_MATCHUP);
         if (p_work->opponentNameRejected != 0) {
-            MsgData *messageData =
+            MessageData *messageData =
                 GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, p_work->messageHeapId);
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, WBM_DEFAULT_NAME);
+            StringBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, WBM_DEFAULT_NAME);
 
             GFL_MessageDataFree(messageData);
             JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_NAME, (u32)GFL_StringBufGetStringPtr(name));
@@ -2451,7 +2451,7 @@ BOOL WifiBattleMatchNet_TakePlayerInfo(WifiBattleMatchNet *p_work, void **out) {
     return flag;
 }
 
-BOOL WifiBattleMatchNet_SendParty(WifiBattleMatchNet *p_work, PokeParty *party) {
+BOOL WifiBattleMatchNet_SendParty(WifiBattleMatchNet *p_work, PokemonParty *party) {
     BOOL toServer = GFL_NetGetHandleNetId(NetHandle_GetOwn()) == 0;
     NetHandle *handle = NetHandle_GetOwn();
 
@@ -2459,7 +2459,7 @@ BOOL WifiBattleMatchNet_SendParty(WifiBattleMatchNet *p_work, PokeParty *party) 
                                        TRUE, TRUE, TRUE);
 }
 
-BOOL WifiBattleMatchNet_TakeParty(WifiBattleMatchNet *p_work, PokeParty *party) {
+BOOL WifiBattleMatchNet_TakeParty(WifiBattleMatchNet *p_work, PokemonParty *party) {
     u32 flag = p_work->flagPartyReceived;
 
     if (flag != 0) {
@@ -2922,7 +2922,7 @@ u32 WifiBattleMatchNet_PostRequestMain(WifiBattleMatchNet *p_work) {
 }
 
 void WifiBattleMatchNet_StartNameCheck(WifiBattleMatchNet *p_work, PlayerInfo *info, u16 heapId) {
-    StrBuf *name;
+    StringBuf *name;
     const u16 *chars;
     u32 i;
 
@@ -2952,9 +2952,9 @@ BOOL WifiBattleMatchNet_NameCheckMain(WifiBattleMatchNet *p_work, u32 *out) {
         *out = p_work->nameCheck.badWordCount > 0;
     }
     if (done == 1 && *out == 1) {
-        MsgData *messageData =
+        MessageData *messageData =
             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, p_work->messageHeapId);
-        StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, WBM_DEFAULT_NAME);
+        StringBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, WBM_DEFAULT_NAME);
 
         GFL_MessageDataFree(messageData);
         copyTrainerNameFromStringBuffer(p_work->namePlayerInfo, name);
@@ -2974,7 +2974,7 @@ void WifiBattleMatchNet_StartPokemonCheck(WifiBattleMatchNet *p_work, void *data
         p_work->checkPokemonCount = 1;
         break;
     case WBM_POKEMON_CHECK_PARTY: {
-        PokeParty *party = data;
+        PokemonParty *party = data;
         u32 size = PokemonParty_GetPkmRawSize();
         int i;
 

@@ -36,7 +36,7 @@ struct FestivalEventWork {
     u32 mode;
     // The Funfest's beacon search was paused for the screen
     u32 searchPaused;
-    GameCommSys *comm;
+    GameCommSystem *comm;
 };
 
 GameEventReturnCode EventFestival_Callback(GameEvent *event, u32 *state, void *data);

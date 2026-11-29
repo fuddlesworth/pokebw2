@@ -35,7 +35,7 @@ typedef struct {
 // What the sparkles start from
 typedef struct {
     FieldEffectFunfestSparkle *effect;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     u32 unk08;
 } FunfestSparkleTaskParams;
 

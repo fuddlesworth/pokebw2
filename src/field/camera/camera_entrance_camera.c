@@ -161,7 +161,7 @@ GameEventReturnCode EventWarpSequenceOut_RunGroundAnim(GameEvent *event, u32 *st
 }
 
 static void EventWarpSequence_StartWalkTask(WarpSequence *warp) {
-    MMSys *mmSystem = Field_GetActorSystem(warp->field);
+    MMSystem *mmSystem = Field_GetActorSystem(warp->field);
     FieldActor *player = FieldPlayer_GetActor(Field_GetPlayer(warp->field));
     FieldActor *pair;
 
@@ -336,7 +336,8 @@ static BOOL EventWarpSequenceOut_ShouldKeepBGM(WarpOutData *out) {
 
 static BOOL EventWarpSequenceOut_CheckInteractiveSoundPersist(WarpOutData *out) {
     WarpSequence *warp = out->warp;
-    ISSDungeonSys *dungeonSystem = InteractiveSound_GetDungeonSystem(GameSystem_GetInteractiveSound(warp->gsys));
+    InteractiveSoundDungeonSystem *dungeonSystem =
+        InteractiveSound_GetDungeonSystem(GameSystem_GetInteractiveSound(warp->gsys));
 
     if (InteractiveSoundDungeonSystem_IsEnabled(dungeonSystem) &&
         InteractiveSoundDungeonSystem_IsZoneRegist(dungeonSystem, warp->zoneId) &&

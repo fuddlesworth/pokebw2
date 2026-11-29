@@ -84,7 +84,7 @@ struct FieldBillboardActor {
     BillboardActorSystem *sys;
     u16 firstMat;
     u32 unkC;
-    MMSys *system;
+    MMSystem *system;
     MatCache cache;
     AsyncLoader *loader;
     UnloadEntry *unloader;
@@ -93,12 +93,12 @@ struct FieldBillboardActor {
 static u32 BillboardActorSystem_LoadSingleUseTexMaterial(BillboardActorSystem *sys, G3DResource *resource, u32 sizeIdx,
                                                          u32 atlasIdx);
 static void FieldBillboardActor_FreeSingleUseMaterial(BillboardActorSystem *sys, u32 texMat);
-static u16 FieldActorSystem_AddBillboardActorDefault(MMSys *system, VecFx32 *pos, u32 sizeIdx, u32 controlType,
+static u16 FieldActorSystem_AddBillboardActorDefault(MMSystem *system, VecFx32 *pos, u32 sizeIdx, u32 controlType,
                                                      u16 mat);
-static u16 FieldActorSystem_AddBillboardActor(MMSys *system, VecFx32 *pos, u32 sizeIdx, u32 controlType, u16 mat,
+static u16 FieldActorSystem_AddBillboardActor(MMSystem *system, VecFx32 *pos, u32 sizeIdx, u32 controlType, u16 mat,
                                               u32 lights);
 static u16 FieldActor_InitBillboardActorWithMat(FieldActor *actor, u16 mat);
-static u16 FieldActorSystem_AddBillboardActorWithPalette(MMSys *system, VecFx32 *pos, u32 sizeIdx, u32 controlType,
+static u16 FieldActorSystem_AddBillboardActorWithPalette(MMSystem *system, VecFx32 *pos, u32 sizeIdx, u32 controlType,
                                                          u16 mat, u16 paletteMat);
 static u16 FieldActor_InitBillboardActorWithPalette(FieldActor *actor, u16 mat, u16 paletteMat);
 static u16 FieldActor_InitBillboardActorExistMat(FieldActor *actor, u16 objCode);
@@ -192,7 +192,7 @@ static void FieldBillboardActor_FreeSingleUseMaterial(BillboardActorSystem *sys,
     BillboardActorScene_FreeMaterialVram(scene, material);
 }
 
-void FieldActorSystem_InitBillboardActor(MMSys *system, BillboardActorSystem *sys, u32 count) {
+void FieldActorSystem_InitBillboardActor(MMSystem *system, BillboardActorSystem *sys, u32 count) {
     FieldBillboardActor *billboardActor = GFL_HeapAllocate(FieldActorSystem_GetFieldHeapID(system),
                                                            sizeof(FieldBillboardActor), TRUE, "fldmmdl_blact.c", 364);
     BillboardActorScene *scene;
@@ -213,7 +213,7 @@ void FieldActorSystem_InitBillboardActor(MMSys *system, BillboardActorSystem *sy
     BillboardActorScene_SetBasePolyID(scene, &polyId);
 }
 
-void FieldBillboardActor_Exit(MMSys *system) {
+void FieldBillboardActor_Exit(MMSystem *system) {
     FieldBillboardActor *billboardActor = FieldActorSystem_GetFieldBillboardActor(system);
 
     FieldBillboardActor_FreeUnloader(billboardActor);
@@ -223,7 +223,7 @@ void FieldBillboardActor_Exit(MMSys *system) {
     FieldActorSystem_BindFieldBillboardActor(system, NULL);
 }
 
-void FieldActorSystem_UpdateResourceLoader(MMSys *system) {
+void FieldActorSystem_UpdateResourceLoader(MMSystem *system) {
     FieldBillboardActor *billboardActor = FieldActorSystem_GetFieldBillboardActor(system);
 
     if (billboardActor != NULL) {
@@ -236,11 +236,11 @@ void FieldActorSystem_UpdateResourceLoader(MMSys *system) {
     }
 }
 
-void FieldActorSystem_FinishAsyncMatLoad(MMSys *system) {
+void FieldActorSystem_FinishAsyncMatLoad(MMSystem *system) {
     FieldBillboardActor_FinishAsyncMatLoad(FieldActorSystem_GetFieldBillboardActor(system));
 }
 
-BOOL FieldActorSystem_IsAsyncLoadPending(MMSys *system) {
+BOOL FieldActorSystem_IsAsyncLoadPending(MMSystem *system) {
     if (FieldBillboardActor_IsAsyncLoadPending(FieldActorSystem_GetFieldBillboardActor(system)) == TRUE) {
         return TRUE;
     }
@@ -253,7 +253,7 @@ u8 FieldBillboardActor_GetEntryHookFlag(FieldActor *actor) {
     return billboardActor->callbackFlag;
 }
 
-void FieldActorSystem_LoadStaticBillboardActor(MMSys *system, u16 objCode) {
+void FieldActorSystem_LoadStaticBillboardActor(MMSystem *system, u16 objCode) {
     FieldBillboardActor *billboardActor = FieldActorSystem_GetFieldBillboardActor(system);
     FieldActorConfig config;
 
@@ -261,7 +261,7 @@ void FieldActorSystem_LoadStaticBillboardActor(MMSys *system, u16 objCode) {
     FieldBillboardActor_LoadConfigMaterial(billboardActor, &config, 0);
 }
 
-void FieldActorSystem_LoadCachedBillboardActor(MMSys *system) {
+void FieldActorSystem_LoadCachedBillboardActor(MMSystem *system) {
     FieldBillboardActor *billboardActor = FieldActorSystem_GetFieldBillboardActor(system);
     int count = GetMMSystemMdlInfoCacheEntryCount(system);
     int i;
@@ -273,12 +273,12 @@ void FieldActorSystem_LoadCachedBillboardActor(MMSys *system) {
     }
 }
 
-static u16 FieldActorSystem_AddBillboardActorDefault(MMSys *system, VecFx32 *pos, u32 sizeIdx, u32 controlType,
+static u16 FieldActorSystem_AddBillboardActorDefault(MMSystem *system, VecFx32 *pos, u32 sizeIdx, u32 controlType,
                                                      u16 mat) {
     return FieldActorSystem_AddBillboardActor(system, pos, sizeIdx, controlType, mat, 1);
 }
 
-static u16 FieldActorSystem_AddBillboardActor(MMSys *system, VecFx32 *pos, u32 sizeIdx, u32 controlType, u16 mat,
+static u16 FieldActorSystem_AddBillboardActor(MMSystem *system, VecFx32 *pos, u32 sizeIdx, u32 controlType, u16 mat,
                                               u32 lights) {
     FieldBillboardActor *billboardActor = FieldActorSystem_GetFieldBillboardActor(system);
     BillboardActorRequest request;
@@ -308,7 +308,7 @@ static u16 FieldActorSystem_AddBillboardActor(MMSys *system, VecFx32 *pos, u32 s
 }
 
 static u16 FieldActor_InitBillboardActorWithMat(FieldActor *actor, u16 mat) {
-    MMSys *system = GetActorMModelSystem(actor);
+    MMSystem *system = GetActorMModelSystem(actor);
     const FieldActorConfig *config = GetActorMdlInfo(actor);
     VecFx32 pos;
 
@@ -317,7 +317,7 @@ static u16 FieldActor_InitBillboardActorWithMat(FieldActor *actor, u16 mat) {
                                                      mat);
 }
 
-static u16 FieldActorSystem_AddBillboardActorWithPalette(MMSys *system, VecFx32 *pos, u32 sizeIdx, u32 controlType,
+static u16 FieldActorSystem_AddBillboardActorWithPalette(MMSystem *system, VecFx32 *pos, u32 sizeIdx, u32 controlType,
                                                          u16 mat, u16 paletteMat) {
     u16 actor = FieldActorSystem_AddBillboardActorDefault(system, pos, sizeIdx, controlType, mat);
 
@@ -328,7 +328,7 @@ static u16 FieldActorSystem_AddBillboardActorWithPalette(MMSys *system, VecFx32 
 }
 
 static u16 FieldActor_InitBillboardActorWithPalette(FieldActor *actor, u16 mat, u16 paletteMat) {
-    MMSys *system = GetActorMModelSystem(actor);
+    MMSystem *system = GetActorMModelSystem(actor);
     const FieldActorConfig *config = GetActorMdlInfo(actor);
     VecFx32 pos;
 
@@ -391,7 +391,7 @@ void FieldBillboardActor_DeleteFieldActor(FieldActor *actor, u32 index) {
     }
 }
 
-BOOL FieldBillboardActor_AddActorPositionOrReserve(MMSys *system, const FieldActorConfig *config, u16 *out,
+BOOL FieldBillboardActor_AddActorPositionOrReserve(MMSystem *system, const FieldActorConfig *config, u16 *out,
                                                    VecFx32 *pos, void (*callback)(u16 index, void *data),
                                                    void *callbackData, u32 lights) {
     FieldBillboardActor *billboardActor = FieldActorSystem_GetFieldBillboardActor(system);
@@ -408,7 +408,7 @@ BOOL FieldBillboardActor_AddActorPositionOrReserve(MMSys *system, const FieldAct
     return FALSE;
 }
 
-void FieldBillboardActor_DeleteActorPosition(MMSys *system, u16 *out) {
+void FieldBillboardActor_DeleteActorPosition(MMSystem *system, u16 *out) {
     FieldBillboardActor *billboardActor = FieldActorSystem_GetFieldBillboardActor(system);
 
     if (out[1] != BILLBOARD_ACTOR_NONE) {

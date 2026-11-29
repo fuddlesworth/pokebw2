@@ -34,7 +34,7 @@ struct PlayerSave {
     u16 happinessStepCounter;
     u16 abyssalRuinsStepCounter;
     SaveLocation location;
-    // What FieldFollowWk keeps of the follower
+    // What FieldFollowWork keeps of the follower
     u8 followIndex;
     u8 followOriginActorId;
     u16 followObjCode : 15;
@@ -63,8 +63,8 @@ void PlayerSave_SaveSeason(PlayerSave *playerSave, u8 season);
 void PlayerSave_LoadSeason(PlayerSave *playerSave, u8 *season);
 void PlayerSave_SaveWeather(PlayerSave *playerSave, u8 weather);
 void PlayerSave_LoadWeather(PlayerSave *playerSave, u8 *weather);
-void PlayerSave_SaveFollowWork(PlayerSave *playerSave, const FieldFollowWk *work);
-void PlayerSave_LoadFollowWork(PlayerSave *playerSave, FieldFollowWk *work);
+void PlayerSave_SaveFollowWork(PlayerSave *playerSave, const FieldFollowWork *work);
+void PlayerSave_LoadFollowWork(PlayerSave *playerSave, FieldFollowWork *work);
 void PlayerSave_SetEggCycleSubsteps(PlayerSave *playerSave, u32 substeps);
 void PlayerSave_GetEggCycleSubsteps(PlayerSave *playerSave, u32 *substeps);
 u16 PlayerSave_GetHappinesStepCounter(PlayerSave *playerSave);

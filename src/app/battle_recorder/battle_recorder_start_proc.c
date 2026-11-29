@@ -19,23 +19,23 @@
 #include "system/ui/ui_print_system.h"
 
 typedef struct {
-    BrSeq *seq;
+    BattleRecorderSequence *seq;
     HeapID heapId;
-    BrMsgWin *messageWindow;
+    BattleRecorderMessageWindow *messageWindow;
     PrintQueue *que;
     u32 cnt;
     // For the main and the sub screen
-    BrBallEffect *ballEffect[2];
+    BattleRecorderBallEffect *ballEffect[2];
     BattleRecorderStartProcParam *param;
 } BattleRecorderStartWork;
 
 static BOOL BattleRecorderStart_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderStart_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderStart_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderStart_SequenceOpen(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderStart_SequenceClose(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderStart_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderStart_SequenceEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderStart_SequenceOpen(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderStart_SequenceClose(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderStart_SequenceReturn(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderStart_SequenceEnd(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 
 const GameProcFunctions BATTLE_RECORDER_START_PROC_FUNCTIONS = {
     BattleRecorderStart_ProcInit,
@@ -98,7 +98,7 @@ static BOOL BattleRecorderStart_ProcMain(GameProc *proc, u32 *state, void *param
 
 // Starts the Battle Recorder up: the balls gather, the start-up message waits for a touch, then the sidebars open and
 // the menu follows
-static void BattleRecorderStart_SequenceOpen(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderStart_SequenceOpen(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
         SEQUENCE_BALL_MAIN_START,
         SEQUENCE_BALL_MAIN_WAIT,
@@ -151,7 +151,7 @@ static void BattleRecorderStart_SequenceOpen(BrSeq *p_seqwk, u32 *p_sequence, vo
         break;
     case SEQUENCE_MESSAGE_FADEIN_START: {
         Font *font;
-        MsgData *msg;
+        MessageData *msg;
 
         work->messageWindow = BattleRecorderMessageWindow_Init(4, 8, 16, 16, 2, 14, work->que, work->heapId);
         font = BattleRecorderResource_GetFont(work->param->res);
@@ -229,7 +229,7 @@ static void BattleRecorderStart_SequenceOpen(BrSeq *p_seqwk, u32 *p_sequence, vo
 }
 
 // Closes the sidebars and leaves the Battle Recorder
-static void BattleRecorderStart_SequenceClose(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderStart_SequenceClose(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
         SEQUENCE_INIT,
         SEQUENCE_CLOSE_START,
@@ -272,7 +272,7 @@ static void BattleRecorderStart_SequenceClose(BrSeq *p_seqwk, u32 *p_sequence, v
 }
 
 // Opens the menu at once, with the sidebars already open
-static void BattleRecorderStart_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderStart_SequenceReturn(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -300,6 +300,6 @@ static void BattleRecorderStart_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, 
     }
 }
 
-static void BattleRecorderStart_SequenceEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderStart_SequenceEnd(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     BattleRecorderSequence_End(p_seqwk);
 }

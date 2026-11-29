@@ -72,9 +72,9 @@ struct PlaceName {
     PrintQueue *printQueue;
     u16 heapId;
     ArcTool *arc;
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
-    StrBuf *name;
+    StringBuf *name;
     u8 charCount;
     u8 season;
     u16 shownZoneId;
@@ -82,7 +82,7 @@ struct PlaceName {
     u32 chars;
     u32 cellAnims;
     u32 palettes[2];
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     CellActorUnit *cellActorUnit;
     CellActorRenderer *renderer;
     u32 mode;
@@ -185,7 +185,7 @@ void PlaceName_LoadZoneFromSave(PlaceName *work);
 void PlaceName_SaveZoneToSave(PlaceName *work);
 u16 PlaceName_GetRequestZoneID(PlaceName *work);
 void SetPlaceNameDisplayZone(PlaceName *work, u16 zoneId);
-StrBuf *PlaceName_GetName(PlaceName *work);
+StringBuf *PlaceName_GetName(PlaceName *work);
 BOOL CheckPopupPlaceNameDisplayAuto(u16 zoneId, BOOL continued);
 
 static const CellActorSurfaceSetup sPlaceNameSurfaceSetup = { 0, 0, 256, 192, 0, 1 };
@@ -199,7 +199,7 @@ BOOL isGameVerWhite2(void) {
     return FALSE;
 }
 
-PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMsgBG *messageBGSystem) {
+PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMessageBG *messageBGSystem) {
     PlaceName *work = FieldPlaceName_Alloc(heapId);
     PlaceName_InitWork(work, gsys);
     PlaceName_LoadZoneFromSave(work);
@@ -942,7 +942,7 @@ void SetPlaceNameDisplayZone(PlaceName *work, u16 zoneId) {
     work->requestZoneId = zoneId;
 }
 
-StrBuf *PlaceName_GetName(PlaceName *work) {
+StringBuf *PlaceName_GetName(PlaceName *work) {
     return work->name;
 }
 

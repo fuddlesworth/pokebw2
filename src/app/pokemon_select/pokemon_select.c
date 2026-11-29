@@ -208,14 +208,14 @@ typedef struct {
     int ball;
     // Set when the picked Pokémon reaches the front
     BOOL pokemonArrived;
-    MsgData *messageData;
-    BmpWin *win[3];
+    MessageData *messageData;
+    BmpWindow *win[3];
     BOOL windowDone[3];
     PrintStream *stream;
     TCBExManager *tcbManager;
-    StrBuf *stringBuffer;
-    AppTaskMenuRes *menuResource;
-    AppTaskMenuWin *button;
+    StringBuf *stringBuffer;
+    AppTaskMenuResource *menuResource;
+    AppTaskMenuWindow *button;
     AppTaskMenu *yesNumber;
     u16 unk264;
     // The sub screen's BG palettes of the three Pokémon and of no choice, the one the fade started from and the shown
@@ -1344,7 +1344,7 @@ static BOOL PokemonSelectText_Flush(PokemonSelectWork *work) {
 
 // Starts a message in the message window, centered
 static void PokemonSelectText_StartStream(PokemonSelectWork *work, u32 messageId) {
-    BmpWin *win = work->win[1];
+    BmpWindow *win = work->win[1];
     s16 x = 0;
     s16 y = 0;
     u16 width;
@@ -1422,12 +1422,12 @@ static void PokemonSelectText_ClearStream(PokemonSelectWork *work) {
 
 // Prints the type and name of a ball's Pokémon on the sub screen
 static void PokemonSelectText_PrintType(PokemonSelectWork *work, s32 ball) {
-    BmpWin *win = work->win[2];
+    BmpWindow *win = work->win[2];
     BOOL *done = &work->windowDone[2];
     u16 y = 0;
     WordSet *wordSet;
-    StrBuf *src;
-    StrBuf *str;
+    StringBuf *src;
+    StringBuf *str;
     u16 height;
     u16 windowHeight;
 

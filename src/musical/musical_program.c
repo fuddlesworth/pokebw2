@@ -20,7 +20,7 @@ typedef struct {
     // The third byte of the performer's personality
     u8 personalityByte2;
     u8 form;
-    // When the performer uses a hand prop, MusicalPoke.handPropUse
+    // When the performer uses a hand prop, MusicalPokemon.handPropUse
     u16 handPropUse;
     // The photos the player must have taken before the performer appears
     u16 minShots;
@@ -134,7 +134,7 @@ void MusicalProgram_CalculationPoints(HeapID heapId, MusicalProgram *program, Mu
         totals[j] = 0;
     }
     for (i = 0; i < 4; i++) {
-        MusicalPoke *pokemon = stage->pokes[i];
+        MusicalPokemon *pokemon = stage->pokes[i];
         u8 slot;
 
         for (slot = 0; slot < 9; slot++) {
@@ -150,7 +150,7 @@ void MusicalProgram_CalculationPoints(HeapID heapId, MusicalProgram *program, Mu
         program->propPoints[i] = program->points[i] / totals[i];
     }
     for (i = 0; i < 4; i++) {
-        MusicalPoke *pokemon = stage->pokes[i];
+        MusicalPokemon *pokemon = stage->pokes[i];
 
         for (j = 0; j < 4; j++) {
             u8 value = program->propPoints[j] * counts[i][j];

@@ -33,27 +33,27 @@
 #define BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_LOOK_BUTTON 6
 
 typedef struct {
-    BrPokeSearch *search;
-    BrMsgWin *text;
+    BattleRecorderPokemonSearch *search;
+    BattleRecorderMessageWindow *text;
     // The species picked in the search
     u16 species;
     u16 cnt;
     // The photo shown, in recv
     u16 idx;
-    BrProfile *profile;
-    MusShotPhoto *photo;
-    BrBtn *button;
+    BattleRecorderProfile *profile;
+    MusicalShotPhoto *photo;
+    BattleRecorderButton *button;
     // The sub screen's text, which says whether the button shows the photo or the profile
-    BrMsgWin *messageWindow;
+    BattleRecorderMessageWindow *messageWindow;
     // TRUE while the photo is shown, FALSE while its sender's profile is
     BOOL isPhoto;
-    BrSeq *seq;
-    BmpOamSys *bmpoam;
+    BattleRecorderSequence *seq;
+    BmpOamSystem *bmpoam;
     PrintQueue *que;
     HeapID heapId;
     BattleRecorderMusicalLookProcParam *param;
     // For the main and the sub screen
-    BrBallEffect *ballEffect[2];
+    BattleRecorderBallEffect *ballEffect[2];
     BattleRecorderMusicalShotRecv *recv[RECV_MAX];
     int recvNumber;
 } BattleRecorderMusicalLookWork;
@@ -61,17 +61,28 @@ typedef struct {
 static BOOL BattleRecorderMusicalLook_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderMusicalLook_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderMusicalLook_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderMusicalLook_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceSearch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceTouch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceShowPhoto(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceReturnSearch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceDownloadEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceStartDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceChangePhoto(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_SequenceChangeView(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceReturn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceSearch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceTouch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceDownload(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceShowPhoto(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                        void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceReturnSearch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                           void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceDownloadEnd(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceStartDownload(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                            void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceChangePhoto(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs);
+static void BattleRecorderMusicalLook_SequenceChangeView(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs);
 static void BattleRecorderMusicalLook_CreatePhoto(BattleRecorderMusicalLookWork *work,
                                                   BattleRecorderMusicalLookProcParam *param);
 static void BattleRecorderMusicalLook_DeletePhoto(BattleRecorderMusicalLookWork *work,
@@ -191,7 +202,8 @@ static BOOL BattleRecorderMusicalLook_ProcMain(GameProc *proc, u32 *state, void 
 }
 
 // Waits for the search's text, fades in, then lets the player search
-static void BattleRecorderMusicalLook_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
     enum {
         SEQUENCE_PRINT_WAIT,
         SEQUENCE_FADEIN_WAIT,
@@ -219,7 +231,8 @@ static void BattleRecorderMusicalLook_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequ
 }
 
 // Fades out and goes back to the menu
-static void BattleRecorderMusicalLook_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceReturn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -246,7 +259,8 @@ static void BattleRecorderMusicalLook_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequ
 }
 
 // Runs the search until the player picks a Pokémon or goes back
-static void BattleRecorderMusicalLook_SequenceSearch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceSearch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
     BattleRecorderMusicalLookWork *work = p_work_adrs;
     u16 species;
     u32 select;
@@ -267,7 +281,8 @@ static void BattleRecorderMusicalLook_SequenceSearch(BrSeq *p_seqwk, u32 *p_sequ
 }
 
 // Waits for the player to touch the return button, the button that swaps the photo and the profile, or the arrows
-static void BattleRecorderMusicalLook_SequenceTouch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceTouch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs) {
     BattleRecorderMusicalLookWork *work = p_work_adrs;
     u32 x;
     u32 y;
@@ -302,7 +317,8 @@ static void BattleRecorderMusicalLook_SequenceTouch(BrSeq *p_seqwk, u32 *p_seque
 }
 
 // Downloads the photos with the Pokémon, then shows them or the result
-static void BattleRecorderMusicalLook_SequenceDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceDownload(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs) {
     enum {
         SEQUENCE_DOWNLOAD_START,
         SEQUENCE_DOWNLOAD_WAIT,
@@ -369,7 +385,8 @@ static void BattleRecorderMusicalLook_SequenceDownload(BrSeq *p_seqwk, u32 *p_se
 }
 
 // Shows the first photo and the button
-static void BattleRecorderMusicalLook_SequenceShowPhoto(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceShowPhoto(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                        void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -415,7 +432,8 @@ static void BattleRecorderMusicalLook_SequenceShowPhoto(BrSeq *p_seqwk, u32 *p_s
 }
 
 // Leaves the photos for the search again
-static void BattleRecorderMusicalLook_SequenceReturnSearch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceReturnSearch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                           void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -471,7 +489,8 @@ static void BattleRecorderMusicalLook_SequenceReturnSearch(BrSeq *p_seqwk, u32 *
 }
 
 // Goes back to the search after the download's result
-static void BattleRecorderMusicalLook_SequenceDownloadEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceDownloadEnd(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -517,7 +536,8 @@ static void BattleRecorderMusicalLook_SequenceDownloadEnd(BrSeq *p_seqwk, u32 *p
 }
 
 // Leaves the search for the download's screen
-static void BattleRecorderMusicalLook_SequenceStartDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceStartDownload(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                            void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -568,7 +588,8 @@ static void BattleRecorderMusicalLook_SequenceStartDownload(BrSeq *p_seqwk, u32 
 }
 
 // Shows the next or the previous photo, or its sender's profile
-static void BattleRecorderMusicalLook_SequenceChangePhoto(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceChangePhoto(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -629,7 +650,8 @@ static void BattleRecorderMusicalLook_SequenceChangePhoto(BrSeq *p_seqwk, u32 *p
 }
 
 // Swaps the photo and its sender's profile
-static void BattleRecorderMusicalLook_SequenceChangeView(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalLook_SequenceChangeView(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -654,7 +676,7 @@ static void BattleRecorderMusicalLook_SequenceChangeView(BrSeq *p_seqwk, u32 *p_
     case SEQUENCE_CHANGE_SCREEN: {
         BOOL isPhoto = work->photo != NULL;
         Font *font;
-        MsgData *msg;
+        MessageData *msg;
         u32 messageID;
 
         if (isPhoto) {
@@ -723,7 +745,7 @@ static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork
                                                    BattleRecorderMusicalLookProcParam *param) {
     CellActorUnit *unit;
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     BOOL ret;
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
@@ -767,7 +789,7 @@ static void BattleRecorderMusicalLook_DeleteButton(BattleRecorderMusicalLookWork
 static void BattleRecorderMusicalLook_CreateProfile(BattleRecorderMusicalLookWork *work,
                                                     BattleRecorderMusicalLookProcParam *param) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
 
     if (work->profile == NULL) {
         font = BattleRecorderResource_GetFont(param->res);

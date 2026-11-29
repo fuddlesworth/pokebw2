@@ -435,7 +435,7 @@ void ActorTerrainEffect_Reflection(FieldActor *actor, ActorTerrainEffectParam *p
     u32 nextTileType;
     u32 tileClass;
     u32 kind;
-    MMSys *system;
+    MMSystem *system;
 
     if (param->config->enableReflections && FieldActor_CheckReflectingFlag(actor) == FALSE) {
         tileType = TILE_TYPE_NONE;
@@ -563,7 +563,7 @@ static inline BOOL CheckAreaOverActor(FieldActor *actor, const GPositionXYZ *pos
 }
 
 BOOL CheckActorNewPositionOtherActorCollision(const FieldActor *actor, s16 x, s16 y, s16 z) {
-    const MMSys *system = actor->actorSystem;
+    const MMSystem *system = actor->actorSystem;
     u32 ignoreFlags;
     s16 maxX;
     s16 minZ;
@@ -676,7 +676,7 @@ BOOL CheckBlockedCollPathToPosition(FieldActor *actor, u16 dir, VecFx32 position
 }
 
 BOOL GetTerrainAtPositionByActor(FieldActor *actor, const VecFx32 *position, MapTerrainBuf *terrain) {
-    MMSys *system;
+    MMSystem *system;
     FieldG3DMapper *mapper;
 
     system = GetActorMModelSystem(actor);

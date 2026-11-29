@@ -41,7 +41,7 @@ void CalculationPlayerActionPossibilities(Field *field, PlayerActionPossibilitie
     FieldPlayer *player;
     FieldActor *actor;
     u16 objCode;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     VecFx32 position;
     u32 direction;
     u32 tileInFront;

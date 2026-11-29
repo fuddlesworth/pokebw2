@@ -658,7 +658,7 @@ static void CygnusFlow_SequenceShowLegend(KeySystemSequence *seq, int *state, vo
     PartyPkm *pkm;
     u32 species;
     CygnusEntryType type;
-    StrBuf *str;
+    StringBuf *str;
 
     switch (*state) {
     case LEGEND_SEQUENCE_LOAD:
@@ -1277,7 +1277,7 @@ static u32 CygnusData_GetCount(const CygnusData *data) {
 // Puts the Pokémon in the boxes and the items in the bag
 static void CygnusData_Receive(CygnusData *data, HeapID heapId) {
     BoxSaveAccessor *boxes = GameData_GetBoxSaveAccessor(data->gameData);
-    PokeDexSave *pokedex = GameData_GetPokedex(data->gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(data->gameData);
     BagSave *bag;
     u32 i;
     u8 quantity;

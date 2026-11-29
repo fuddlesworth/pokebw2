@@ -57,7 +57,7 @@
 #define COMM_XTRANSCEIVER_PALETTE_FRAMES 10
 #define COMM_XTRANSCEIVER_OBJ_RESOURCES 11
 
-struct CommTvtWork {
+struct CommXtransceiverWork {
     HeapID heapId;
     TCB *vblankTask;
     u32 mode;
@@ -89,42 +89,43 @@ struct CommTvtWork {
     // A bit for each member whose name is printed, and for each window that is to be copied
     u8 namesPrinted;
     u8 namesPending;
-    BmpWin *nameWindows[COMM_XTRANSCEIVER_MEMBERS];
+    BmpWindow *nameWindows[COMM_XTRANSCEIVER_MEMBERS];
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *printQueue;
-    AppTaskMenuRes *taskMenuResource;
+    AppTaskMenuResource *taskMenuResource;
     TCBExManager *tcbEx;
     WaitIcon *waitIcon;
-    CtvtCamera *camera;
-    CtvtComm *comm;
-    CtvtTalk *talk;
-    CtvtDraw *draw;
-    CtvtCall *call;
-    CtvtGame *game;
+    XtransceiverCommCamera *camera;
+    XtransceiverCommComm *comm;
+    XtransceiverCommTalk *talk;
+    XtransceiverCommDraw *draw;
+    XtransceiverCommCall *call;
+    XtransceiverCommGame *game;
     // The game frees the rest of the system while it runs
     BOOL inGame;
     DrawSystem *drawSystem;
-    CommTvtParam *param;
+    CommXtransceiverParam *param;
 };
 
-static void CommXtransceiver_Init(CommTvtWork *sys);
-static void CommXtransceiver_Resume(CommTvtWork *sys);
-static void CommXtransceiver_Free(CommTvtWork *sys);
-static void CommXtransceiver_Suspend(CommTvtWork *sys);
-static void CommXtransceiver_FreeSuspended(CommTvtWork *sys);
-static BOOL CommXtransceiver_Main(CommTvtWork *sys);
+static void CommXtransceiver_Init(CommXtransceiverWork *sys);
+static void CommXtransceiver_Resume(CommXtransceiverWork *sys);
+static void CommXtransceiver_Free(CommXtransceiverWork *sys);
+static void CommXtransceiver_Suspend(CommXtransceiverWork *sys);
+static void CommXtransceiver_FreeSuspended(CommXtransceiverWork *sys);
+static BOOL CommXtransceiver_Main(CommXtransceiverWork *sys);
 static void CommXtransceiver_VBlank(TCB *tcb, void *data);
-static void CommXtransceiver_InitGraphics(CommTvtWork *sys);
-static void CommXtransceiver_FreeGraphics(CommTvtWork *sys);
+static void CommXtransceiver_InitGraphics(CommXtransceiverWork *sys);
+static void CommXtransceiver_FreeGraphics(CommXtransceiverWork *sys);
 static void CommXtransceiver_CreateBG(const BGSetup *setup, u8 bg, u8 mode);
-static void CommXtransceiver_LoadResources(CommTvtWork *sys);
-static void CommXtransceiver_FreeResources(CommTvtWork *sys);
-static void CommXtransceiver_InitMessages(CommTvtWork *sys);
-static void CommXtransceiver_FreeMessages(CommTvtWork *sys);
-static void CommXtransceiver_ChangeMode(CommTvtWork *sys);
-static void CommXtransceiver_UpdateNames(CommTvtWork *sys);
-static void CommXtransceiver_PrintName(CommTvtWork *sys, const CtvtCommMemberInfo *info, BmpWin *window);
+static void CommXtransceiver_LoadResources(CommXtransceiverWork *sys);
+static void CommXtransceiver_FreeResources(CommXtransceiverWork *sys);
+static void CommXtransceiver_InitMessages(CommXtransceiverWork *sys);
+static void CommXtransceiver_FreeMessages(CommXtransceiverWork *sys);
+static void CommXtransceiver_ChangeMode(CommXtransceiverWork *sys);
+static void CommXtransceiver_UpdateNames(CommXtransceiverWork *sys);
+static void CommXtransceiver_PrintName(CommXtransceiverWork *sys, const XtransceiverCommCommMemberInfo *info,
+                                       BmpWindow *window);
 static BOOL CommXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL CommXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL CommXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
@@ -235,7 +236,7 @@ static const BGSetup sCommXtransceiverBG1Setup = {
     FALSE,
 };
 
-static inline void CommXtransceiver_CreateNameWindows(CommTvtWork *sys) {
+static inline void CommXtransceiver_CreateNameWindows(CommXtransceiverWork *sys) {
     u8 i;
 
     sys->nameWindows[0] = BmpWindow_CreateDynamic(0, 2, 10, 12, 2, 10, TRUE);
@@ -249,7 +250,7 @@ static inline void CommXtransceiver_CreateNameWindows(CommTvtWork *sys) {
     sys->namesPending = 0;
 }
 
-static void CommXtransceiver_Init(CommTvtWork *sys) {
+static void CommXtransceiver_Init(CommXtransceiverWork *sys) {
     DrawSystemParam drawParam;
 
     sys->memberCount = 1;
@@ -316,7 +317,7 @@ static void CommXtransceiver_Init(CommTvtWork *sys) {
 }
 
 // Makes again what CommXtransceiver_Suspend freed for the game
-static void CommXtransceiver_Resume(CommTvtWork *sys) {
+static void CommXtransceiver_Resume(CommXtransceiverWork *sys) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
 
     sys->zoomed = FALSE;
@@ -346,7 +347,7 @@ static void CommXtransceiver_Resume(CommTvtWork *sys) {
     GFL_SoundBGMPlay(SEQ_BGM_SILENCE_FIELD, 0xffff);
 }
 
-static void CommXtransceiver_Free(CommTvtWork *sys) {
+static void CommXtransceiver_Free(CommXtransceiverWork *sys) {
     u8 i;
 
     for (i = 0; i < COMM_XTRANSCEIVER_MEMBERS; i++) {
@@ -368,7 +369,7 @@ static void CommXtransceiver_Free(CommTvtWork *sys) {
 }
 
 // Frees the screens and resources for the game, which has its own
-static void CommXtransceiver_Suspend(CommTvtWork *sys) {
+static void CommXtransceiver_Suspend(CommXtransceiverWork *sys) {
     u8 i;
 
     for (i = 0; i < COMM_XTRANSCEIVER_MEMBERS; i++) {
@@ -387,7 +388,7 @@ static void CommXtransceiver_Suspend(CommTvtWork *sys) {
 }
 
 // CommXtransceiver_Free for an exit during the game
-static void CommXtransceiver_FreeSuspended(CommTvtWork *sys) {
+static void CommXtransceiver_FreeSuspended(CommXtransceiverWork *sys) {
     DrawSystem_Delete(sys->drawSystem);
     XtransceiverCommCall_Delete(sys, sys->call);
     XtransceiverCommDraw_Delete(sys, sys->draw);
@@ -398,7 +399,7 @@ static void CommXtransceiver_FreeSuspended(CommTvtWork *sys) {
     CommXtransceiver_FreeMessages(sys);
 }
 
-static BOOL CommXtransceiver_Main(CommTvtWork *sys) {
+static BOOL CommXtransceiver_Main(CommXtransceiverWork *sys) {
     XtransceiverCommComm_Update(sys, sys->comm);
     switch (sys->mode) {
     case COMM_XTRANSCEIVER_MODE_NONE:
@@ -469,7 +470,7 @@ static BOOL CommXtransceiver_Main(CommTvtWork *sys) {
 }
 
 static void CommXtransceiver_VBlank(TCB *tcb, void *data) {
-    CommTvtWork *sys = data;
+    CommXtransceiverWork *sys = data;
 
     if (sys->mode != COMM_XTRANSCEIVER_MODE_GAME) {
         XtransceiverCommCamera_Draw(sys, sys->camera);
@@ -479,7 +480,7 @@ static void CommXtransceiver_VBlank(TCB *tcb, void *data) {
     }
 }
 
-static void CommXtransceiver_InitGraphics(CommTvtWork *sys) {
+static void CommXtransceiver_InitGraphics(CommXtransceiverWork *sys) {
     CellActorSystemSetup cellActorSetup;
 
     GFL_BGSystemEnableEngines();
@@ -527,7 +528,7 @@ static void CommXtransceiver_InitGraphics(CommTvtWork *sys) {
     G2_SetWnd1Position(128, 0, 0, 192);
 }
 
-static void CommXtransceiver_FreeGraphics(CommTvtWork *sys) {
+static void CommXtransceiver_FreeGraphics(CommXtransceiverWork *sys) {
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     CellActorUnit_Delete(sys->cellActorUnit);
     CellActorSystem_Delete();
@@ -548,7 +549,7 @@ static void CommXtransceiver_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
     GFL_BGSystemLoadScript(bg);
 }
 
-static void CommXtransceiver_LoadResources(CommTvtWork *sys) {
+static void CommXtransceiver_LoadResources(CommXtransceiverWork *sys) {
     PlayerInfo *player = GetGameDataPlayerInfo(sys->param->gameData);
     ArcTool *arc;
     CellActorSetup setup;
@@ -613,7 +614,7 @@ static void CommXtransceiver_LoadResources(CommTvtWork *sys) {
     GFL_HeapFree(file);
 }
 
-static void CommXtransceiver_FreeResources(CommTvtWork *sys) {
+static void CommXtransceiver_FreeResources(CommXtransceiverWork *sys) {
     u8 i;
 
     CellActor_Delete(sys->talkerCursor);
@@ -629,7 +630,7 @@ static void CommXtransceiver_FreeResources(CommTvtWork *sys) {
     GFL_ArcToolFree(sys->arc);
 }
 
-static void CommXtransceiver_InitMessages(CommTvtWork *sys) {
+static void CommXtransceiver_InitMessages(CommXtransceiverWork *sys) {
     sys->font = GFL_FontCreate(23, 0, 0, FALSE, sys->heapId);
     sys->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_VIDEO_CHAT, sys->heapId);
     sys->printQueue = PrintQueue_Create(0x800, sys->heapId);
@@ -642,7 +643,7 @@ static void CommXtransceiver_InitMessages(CommTvtWork *sys) {
     sys->waitIcon = NULL;
 }
 
-static void CommXtransceiver_FreeMessages(CommTvtWork *sys) {
+static void CommXtransceiver_FreeMessages(CommXtransceiverWork *sys) {
     if (sys->waitIcon != NULL) {
         WaitIcon_Free(sys->waitIcon);
         sys->waitIcon = NULL;
@@ -655,7 +656,7 @@ static void CommXtransceiver_FreeMessages(CommTvtWork *sys) {
     GFL_FontFree(sys->font);
 }
 
-static void CommXtransceiver_ChangeMode(CommTvtWork *sys) {
+static void CommXtransceiver_ChangeMode(CommXtransceiverWork *sys) {
     switch (sys->mode) {
     case COMM_XTRANSCEIVER_MODE_NONE:
         break;
@@ -707,7 +708,7 @@ static void CommXtransceiver_ChangeMode(CommTvtWork *sys) {
     }
 }
 
-static void CommXtransceiver_UpdateNames(CommTvtWork *sys) {
+static void CommXtransceiver_UpdateNames(CommXtransceiverWork *sys) {
     BOOL copied = FALSE;
     u8 i;
 
@@ -724,7 +725,7 @@ static void CommXtransceiver_UpdateNames(CommTvtWork *sys) {
                 int bit = 1 << i;
 
                 if (!(sys->namesPrinted & bit)) {
-                    const CtvtCommMemberInfo *info = XtransceiverCommComm_GetMemberInfo(sys, sys->comm, i);
+                    const XtransceiverCommCommMemberInfo *info = XtransceiverCommComm_GetMemberInfo(sys, sys->comm, i);
                     u8 window;
 
                     // With two members, the video is split across the top and bottom halves
@@ -764,8 +765,9 @@ static void CommXtransceiver_UpdateNames(CommTvtWork *sys) {
 }
 
 // Prints the name centered, with a border of the shadow's color
-static void CommXtransceiver_PrintName(CommTvtWork *sys, const CtvtCommMemberInfo *info, BmpWin *window) {
-    StrBuf *name = copyTrainerNameToNewStringBuffer((const u16 *)info->playerInfo, sys->heapId);
+static void CommXtransceiver_PrintName(CommXtransceiverWork *sys, const XtransceiverCommCommMemberInfo *info,
+                                       BmpWindow *window) {
+    StringBuf *name = copyTrainerNameToNewStringBuffer((const u16 *)info->playerInfo, sys->heapId);
     int x = (96 - (u8)GFL_FontGetBlockWidth(name, sys->font, 0)) / 2;
 
     PrintQueue_PrintColor(sys->printQueue, BmpWindow_GetBitmap(window), x + 1, 1, name, sys->font, 0x400);
@@ -776,103 +778,103 @@ static void CommXtransceiver_PrintName(CommTvtWork *sys, const CtvtCommMemberInf
     GFL_StringBufFree(name);
 }
 
-CtvtCamera *CommXtransceiver_GetCamera(CommTvtWork *sys) {
+XtransceiverCommCamera *CommXtransceiver_GetCamera(CommXtransceiverWork *sys) {
     return sys->camera;
 }
 
-CtvtComm *CommXtransceiver_GetComm(CommTvtWork *sys) {
+XtransceiverCommComm *CommXtransceiver_GetComm(CommXtransceiverWork *sys) {
     return sys->comm;
 }
 
-CtvtTalk *CommXtransceiver_GetTalk(CommTvtWork *sys) {
+XtransceiverCommTalk *CommXtransceiver_GetTalk(CommXtransceiverWork *sys) {
     return sys->talk;
 }
 
-CtvtMic *CommXtransceiver_GetMicrophone(CommTvtWork *sys) {
+XtransceiverCommMicrophone *CommXtransceiver_GetMicrophone(CommXtransceiverWork *sys) {
     return XtransceiverCommTalk_GetMicrophone(sys, sys->talk);
 }
 
-DrawSystem *CommXtransceiver_GetDrawSystem(CommTvtWork *sys) {
+DrawSystem *CommXtransceiver_GetDrawSystem(CommXtransceiverWork *sys) {
     return sys->drawSystem;
 }
 
-CtvtGame *CommXtransceiver_GetGame(CommTvtWork *sys) {
+XtransceiverCommGame *CommXtransceiver_GetGame(CommXtransceiverWork *sys) {
     return sys->game;
 }
 
-CtvtCall *CommXtransceiver_GetCall(CommTvtWork *sys) {
+XtransceiverCommCall *CommXtransceiver_GetCall(CommXtransceiverWork *sys) {
     return sys->call;
 }
 
-CommTvtParam *CommXtransceiver_GetParam(CommTvtWork *sys) {
+CommXtransceiverParam *CommXtransceiver_GetParam(CommXtransceiverWork *sys) {
     return sys->param;
 }
 
-HeapID CommXtransceiver_GetHeapId(CommTvtWork *sys) {
+HeapID CommXtransceiver_GetHeapId(CommXtransceiverWork *sys) {
     return sys->heapId;
 }
 
-ArcTool *CommXtransceiver_GetArc(CommTvtWork *sys) {
+ArcTool *CommXtransceiver_GetArc(CommXtransceiverWork *sys) {
     return sys->arc;
 }
 
-u32 CommXtransceiver_GetObjResource(CommTvtWork *sys, int index) {
+u32 CommXtransceiver_GetObjResource(CommXtransceiverWork *sys, int index) {
     return sys->objResources[index];
 }
 
-CellActorUnit *CommXtransceiver_GetCellActorUnit(CommTvtWork *sys) {
+CellActorUnit *CommXtransceiver_GetCellActorUnit(CommXtransceiverWork *sys) {
     return sys->cellActorUnit;
 }
 
-BOOL CommXtransceiver_GetFadeInBoth(CommTvtWork *sys) {
+BOOL CommXtransceiver_GetFadeInBoth(CommXtransceiverWork *sys) {
     return sys->fadeInBoth;
 }
 
-void CommXtransceiver_SetFadeInBoth(CommTvtWork *sys, BOOL value) {
+void CommXtransceiver_SetFadeInBoth(CommXtransceiverWork *sys, BOOL value) {
     sys->fadeInBoth = value;
 }
 
-Font *CommXtransceiver_GetFont(CommTvtWork *sys) {
+Font *CommXtransceiver_GetFont(CommXtransceiverWork *sys) {
     return sys->font;
 }
 
-MsgData *CommXtransceiver_GetMessageData(CommTvtWork *sys) {
+MessageData *CommXtransceiver_GetMessageData(CommXtransceiverWork *sys) {
     return sys->messageData;
 }
 
-PrintQueue *CommXtransceiver_GetPrintQueue(CommTvtWork *sys) {
+PrintQueue *CommXtransceiver_GetPrintQueue(CommXtransceiverWork *sys) {
     return sys->printQueue;
 }
 
-AppTaskMenuRes *CommXtransceiver_GetTaskMenuResource(CommTvtWork *sys) {
+AppTaskMenuResource *CommXtransceiver_GetTaskMenuResource(CommXtransceiverWork *sys) {
     return sys->taskMenuResource;
 }
 
-u8 CommXtransceiver_GetMode(CommTvtWork *sys) {
+u8 CommXtransceiver_GetMode(CommXtransceiverWork *sys) {
     return sys->mode;
 }
 
-u8 CommXtransceiver_GetNextMode(CommTvtWork *sys) {
+u8 CommXtransceiver_GetNextMode(CommXtransceiverWork *sys) {
     return sys->nextMode;
 }
 
-void CommXtransceiver_SetErrorShown(CommTvtWork *sys) {
+void CommXtransceiver_SetErrorShown(CommXtransceiverWork *sys) {
     sys->errorShown = TRUE;
 }
 
-BOOL CommXtransceiver_IsErrorShown(CommTvtWork *sys) {
+BOOL CommXtransceiver_IsErrorShown(CommXtransceiverWork *sys) {
     return sys->errorShown;
 }
 
-u8 CommXtransceiver_GetMemberCount(CommTvtWork *sys) {
+u8 CommXtransceiver_GetMemberCount(CommXtransceiverWork *sys) {
     return sys->memberCount;
 }
 
-void CommXtransceiver_SetMemberCount(CommTvtWork *sys, u8 count) {
+void CommXtransceiver_SetMemberCount(CommXtransceiverWork *sys, u8 count) {
     sys->memberCount = count;
 }
 
-int CommXtransceiver_GetDisplayMode(CommTvtWork *sys) {
+int CommXtransceiver_GetDisplayMode(CommXtransceiverWork *sys) {
     u8 count = CommXtransceiver_GetMemberCount(sys);
 
     if (count == 1) {
@@ -884,82 +886,82 @@ int CommXtransceiver_GetDisplayMode(CommTvtWork *sys) {
     return CTDM_QUAD;
 }
 
-BOOL CommXtransceiver_IsZoomed(CommTvtWork *sys) {
+BOOL CommXtransceiver_IsZoomed(CommXtransceiverWork *sys) {
     return sys->zoomed;
 }
 
-void CommXtransceiver_SendZoom(CommTvtWork *sys, BOOL zoomed) {
+void CommXtransceiver_SendZoom(CommXtransceiverWork *sys, BOOL zoomed) {
     XtransceiverCommComm_SendZoom(sys, sys->comm, zoomed);
 }
 
-void CommXtransceiver_ToggleZoom(CommTvtWork *sys) {
+void CommXtransceiver_ToggleZoom(CommXtransceiverWork *sys) {
     CommXtransceiver_SendZoom(sys, sys->zoomed == FALSE ? TRUE : FALSE);
 }
 
-void CommXtransceiver_SetZoomed(CommTvtWork *sys, BOOL zoomed) {
+void CommXtransceiver_SetZoomed(CommXtransceiverWork *sys, BOOL zoomed) {
     sys->zoomed = zoomed;
 }
 
-u8 CommXtransceiver_GetSelfIndex(CommTvtWork *sys) {
+u8 CommXtransceiver_GetSelfIndex(CommXtransceiverWork *sys) {
     return sys->selfIndex;
 }
 
-void CommXtransceiver_SetSelfIndex(CommTvtWork *sys, u8 index) {
+void CommXtransceiver_SetSelfIndex(CommXtransceiverWork *sys, u8 index) {
     sys->selfIndex = index;
 }
 
-BOOL CommXtransceiver_IsEnding(CommTvtWork *sys) {
+BOOL CommXtransceiver_IsEnding(CommXtransceiverWork *sys) {
     return sys->ending;
 }
 
-void CommXtransceiver_SetEnding(CommTvtWork *sys, BOOL value) {
+void CommXtransceiver_SetEnding(CommXtransceiverWork *sys, BOOL value) {
     sys->ending = value;
 }
 
-BOOL CommXtransceiver_GetViewSwapped(CommTvtWork *sys) {
+BOOL CommXtransceiver_GetViewSwapped(CommXtransceiverWork *sys) {
     return sys->viewSwapped;
 }
 
-void CommXtransceiver_ToggleViewSwapped(CommTvtWork *sys) {
+void CommXtransceiver_ToggleViewSwapped(CommXtransceiverWork *sys) {
     sys->viewSwapped = sys->viewSwapped == FALSE ? TRUE : FALSE;
 }
 
-BOOL CommXtransceiver_GetInputLocked(CommTvtWork *sys) {
+BOOL CommXtransceiver_GetInputLocked(CommXtransceiverWork *sys) {
     return sys->inputLocked;
 }
 
-void CommXtransceiver_SetInputLocked(CommTvtWork *sys, BOOL value) {
+void CommXtransceiver_SetInputLocked(CommXtransceiverWork *sys, BOOL value) {
     sys->inputLocked = value;
 }
 
-BOOL CommXtransceiver_GetEndRequested(CommTvtWork *sys) {
+BOOL CommXtransceiver_GetEndRequested(CommXtransceiverWork *sys) {
     return sys->endRequested;
 }
 
-void CommXtransceiver_SetEndRequested(CommTvtWork *sys, BOOL value) {
+void CommXtransceiver_SetEndRequested(CommXtransceiverWork *sys, BOOL value) {
     sys->endRequested = value;
 }
 
-BOOL CommXtransceiver_IsLaunchModeCall(CommTvtWork *sys) {
+BOOL CommXtransceiver_IsLaunchModeCall(CommXtransceiverWork *sys) {
     if (sys->param->startMode == COMM_XTRANSCEIVER_START_EXISTING) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL CommXtransceiver_CanExchangePhotos(CommTvtWork *sys) {
+BOOL CommXtransceiver_CanExchangePhotos(CommXtransceiverWork *sys) {
     return sys->canExchangePhotos;
 }
 
-void CommXtransceiver_ClearCanExchangePhotos(CommTvtWork *sys) {
+void CommXtransceiver_ClearCanExchangePhotos(CommXtransceiverWork *sys) {
     sys->canExchangePhotos = FALSE;
 }
 
-BOOL CommXtransceiver_IsPictureLocked(CommTvtWork *sys) {
+BOOL CommXtransceiver_IsPictureLocked(CommXtransceiverWork *sys) {
     return sys->pictureLocked;
 }
 
-void CommXtransceiver_SetPictureLocked(CommTvtWork *sys, BOOL value) {
+void CommXtransceiver_SetPictureLocked(CommXtransceiverWork *sys, BOOL value) {
     sys->pictureLocked = value;
 }
 
@@ -970,7 +972,7 @@ BOOL CommXtransceiver_IsCameraEnabled(void) {
     return FALSE;
 }
 
-AppTaskMenu *CommXtransceiver_OpenConfirmMenu(CommTvtWork *sys) {
+AppTaskMenu *CommXtransceiver_OpenConfirmMenu(CommXtransceiverWork *sys) {
     AppTaskMenuInit init = { 0 };
     AppTaskMenuItem items[2] = { 0 };
     AppTaskMenu *menu;
@@ -995,7 +997,7 @@ AppTaskMenu *CommXtransceiver_OpenConfirmMenu(CommTvtWork *sys) {
     return menu;
 }
 
-AppTaskMenu *CommXtransceiver_OpenConfirmMenuAt(CommTvtWork *sys, u8 right, u8 bottom) {
+AppTaskMenu *CommXtransceiver_OpenConfirmMenuAt(CommXtransceiverWork *sys, u8 right, u8 bottom) {
     AppTaskMenuInit init = { 0 };
     AppTaskMenuItem items[2] = { 0 };
     AppTaskMenu *menu;
@@ -1020,7 +1022,7 @@ AppTaskMenu *CommXtransceiver_OpenConfirmMenuAt(CommTvtWork *sys, u8 right, u8 b
     return menu;
 }
 
-AppTaskMenu *CommXtransceiver_OpenCancelMenu(CommTvtWork *sys, u8 right, u8 bottom) {
+AppTaskMenu *CommXtransceiver_OpenCancelMenu(CommXtransceiverWork *sys, u8 right, u8 bottom) {
     AppTaskMenuInit init = { 0 };
     AppTaskMenuItem item = { 0 };
     AppTaskMenu *menu;
@@ -1041,7 +1043,7 @@ AppTaskMenu *CommXtransceiver_OpenCancelMenu(CommTvtWork *sys, u8 right, u8 bott
     return menu;
 }
 
-void CommXtransceiver_ClearNameWindows(CommTvtWork *sys) {
+void CommXtransceiver_ClearNameWindows(CommXtransceiverWork *sys) {
     u8 i;
 
     sys->namesPrinted = 0;
@@ -1054,7 +1056,7 @@ void CommXtransceiver_ClearNameWindows(CommTvtWork *sys) {
     }
 }
 
-void CommXtransceiver_ClearAndTransferNameWindows(CommTvtWork *sys) {
+void CommXtransceiver_ClearAndTransferNameWindows(CommXtransceiverWork *sys) {
     u8 i;
 
     for (i = 0; i < COMM_XTRANSCEIVER_MEMBERS; i++) {
@@ -1064,7 +1066,7 @@ void CommXtransceiver_ClearAndTransferNameWindows(CommTvtWork *sys) {
 }
 
 // Points the cursor at the talker's name
-void CommXtransceiver_PlaceSlotMarker(CommTvtWork *sys, u8 talker) {
+void CommXtransceiver_PlaceSlotMarker(CommXtransceiverWork *sys, u8 talker) {
     int displayMode = CommXtransceiver_GetDisplayMode(sys);
     u8 window = talker;
 
@@ -1083,7 +1085,7 @@ void CommXtransceiver_PlaceSlotMarker(CommTvtWork *sys, u8 talker) {
         u8 cursorX[COMM_XTRANSCEIVER_MEMBERS] = { 72, 200, 72, 200 };
         u8 cursorY[COMM_XTRANSCEIVER_MEMBERS] = { 88, 88, 184, 184 };
         CellActorPosition pos;
-        StrBuf *name = copyTrainerNameToNewStringBuffer(
+        StringBuf *name = copyTrainerNameToNewStringBuffer(
             (const u16 *)XtransceiverCommComm_GetMemberInfo(sys, sys->comm, talker)->playerInfo, sys->heapId);
         u8 width = GFL_FontGetBlockWidth(name, sys->font, 0);
 
@@ -1096,23 +1098,23 @@ void CommXtransceiver_PlaceSlotMarker(CommTvtWork *sys, u8 talker) {
     }
 }
 
-void CommXtransceiver_HideSlotMarker(CommTvtWork *sys) {
+void CommXtransceiver_HideSlotMarker(CommXtransceiverWork *sys) {
     CellActor_SetVisible(sys->talkerCursor, FALSE);
 }
 
-void CommXtransceiver_SavePeerRecord(CommTvtWork *sys, const CtvtCommMemberInfo *info) {
+void CommXtransceiver_SavePeerRecord(CommXtransceiverWork *sys, const XtransceiverCommCommMemberInfo *info) {
     Misc_AddMetTrainer(getHollow_RivalData(GameData_GetSaveControl(sys->param->gameData)),
                        getIDAsUInt((PlayerInfo *)info->playerInfo));
 }
 
-void CommXtransceiver_CreateTimeIcon(CommTvtWork *sys, BmpWin *window) {
+void CommXtransceiver_CreateTimeIcon(CommXtransceiverWork *sys, BmpWindow *window) {
     if (sys->waitIcon != NULL) {
         CommXtransceiver_DeleteTimeIcon(sys);
     }
     sys->waitIcon = WaitIcon_CreateTCBEx(sys->tcbEx, window, 15, 16, sys->heapId);
 }
 
-void CommXtransceiver_DeleteTimeIcon(CommTvtWork *sys) {
+void CommXtransceiver_DeleteTimeIcon(CommXtransceiverWork *sys) {
     if (sys->waitIcon != NULL) {
         WaitIcon_Free(sys->waitIcon);
         sys->waitIcon = NULL;
@@ -1120,18 +1122,18 @@ void CommXtransceiver_DeleteTimeIcon(CommTvtWork *sys) {
 }
 
 static BOOL CommXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    CommTvtWork *sys;
+    CommXtransceiverWork *sys;
 
-    if (param != NULL && ((CommTvtParam *)param)->startMode == COMM_XTRANSCEIVER_START_EXISTING) {
+    if (param != NULL && ((CommXtransceiverParam *)param)->startMode == COMM_XTRANSCEIVER_START_EXISTING) {
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_XTRANSCEIVER, 0xd0000);
     } else {
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_XTRANSCEIVER, 0x130000);
     }
-    sys = GFL_ProcInitSubsystem(proc, sizeof(CommTvtWork), HEAPID_COMM_XTRANSCEIVER);
+    sys = GFL_ProcInitSubsystem(proc, sizeof(CommXtransceiverWork), HEAPID_COMM_XTRANSCEIVER);
     sys->heapId = HEAPID_COMM_XTRANSCEIVER;
     if (param == NULL) {
         // Started on its own, for debugging: R calls, X answers
-        sys->param = GFL_HeapAllocate(HEAPID_USER, sizeof(CommTvtParam), TRUE, "comm_tvt_sys.c", 1656);
+        sys->param = GFL_HeapAllocate(HEAPID_USER, sizeof(CommXtransceiverParam), TRUE, "comm_tvt_sys.c", 1656);
         sys->param->gameData = GameData_Create(HEAPID_USER);
         sys->param->startMode = COMM_XTRANSCEIVER_START_WAIT;
         if (GCTX_HIDGetHeldKeys() & PAD_BUTTON_R) {
@@ -1149,7 +1151,7 @@ static BOOL CommXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, v
 }
 
 static BOOL CommXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    CommTvtWork *sys = work;
+    CommXtransceiverWork *sys = work;
 
     if (sys->inGame == FALSE) {
         CommXtransceiver_Free(sys);
@@ -1165,7 +1167,7 @@ static BOOL CommXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, v
 }
 
 static BOOL CommXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    CommTvtWork *sys = work;
+    CommXtransceiverWork *sys = work;
 
     if (GFL_NetErrCheck() && sys->errorShown == FALSE) {
         GFL_NetErrMarkShown();

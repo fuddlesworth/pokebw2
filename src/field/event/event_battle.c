@@ -91,7 +91,7 @@ enum {
 typedef struct {
     GameSystem *gsys;
     GameData *gameData;
-    BtlSetup *setup;
+    BattleSetup *setup;
     EventBattleReturnParam battleReturnParam;
     // Whether the caller returns to the field itself
     u32 callerReturns;
@@ -108,7 +108,7 @@ typedef struct {
 // The work of EventWildBattleCall_Callback
 typedef struct {
     GameSystem *gsys;
-    BtlSetup *setup;
+    BattleSetup *setup;
     // Whether the caller returns to the field itself, and handles a loss
     u8 callerReturns;
     u8 specialIndex;
@@ -120,12 +120,12 @@ typedef struct {
 
 static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state, void *work);
 static void EventBattleCall_BroadcastTrainerBattle(u16 trainerId, u32 kind);
-static void EventBattleCall_BroadcastWildBattle(BtlSetup *setup, u32 kind);
+static void EventBattleCall_BroadcastWildBattle(BattleSetup *setup, u32 kind);
 static void EventBattleCall_BroadcastBattleResult(EventBattleCallWork *work);
 static void EventBattleCall_RecordEnemyFled(EventBattleCallWork *work);
 static BOOL EventBattleCall_IsResultDefeat(EventBattleCallWork *work);
 static void EventBattleCall_SyncGameDataOnReturn(EventBattleCallWork *work, GameData *gameData);
-static void EventBattleCall_Setup(EventBattleCallWork *work, GameSystem *gsys, BtlSetup *setup);
+static void EventBattleCall_Setup(EventBattleCallWork *work, GameSystem *gsys, BattleSetup *setup);
 static void EventBattleCall_ReleaseBattleSetup(EventBattleCallWork *work);
 static void *EventBattleCall_DSProtTamper1(void *seed, void *work);
 static void *EventBattleCall_DSProtNop1(void *seed, void *work);
@@ -204,7 +204,7 @@ static GameEventReturnCode EventWildBattleCall_Callback(GameEvent *event, u32 *s
         BOOL defeat = IsBattleResultDefeat(result, 0);
 
         if (result == BATTLE_RESULT_CAPTURE && work->specialIndex != N_POKEMON_NONE) {
-            EncountSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
+            EncounterSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
 
             SetNPokemonCaught(save, work->specialIndex);
         }
@@ -242,7 +242,7 @@ static GameEventReturnCode EventWildBattleCall_Callback(GameEvent *event, u32 *s
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventWildBattleCall_CreateCore(GameSystem *gsys, Field *field, BtlSetup *setup, u8 callerReturns,
+GameEvent *EventWildBattleCall_CreateCore(GameSystem *gsys, Field *field, BattleSetup *setup, u8 callerReturns,
                                           u32 encounterMode, u8 specialIndex) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventWildBattleCall_Callback, sizeof(EventWildBattleCallWork));
     EventWildBattleCallWork *data = GameEvent_GetData(event);
@@ -262,7 +262,7 @@ GameEvent *EventWildBattleCall_CreateCore(GameSystem *gsys, Field *field, BtlSet
     return event;
 }
 
-GameEvent *EventWildBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup, u8 callerReturns,
+GameEvent *EventWildBattleCall_Create(GameSystem *gsys, Field *field, BattleSetup *setup, u8 callerReturns,
                                       u32 encounterMode) {
     return EventWildBattleCall_CreateCore(gsys, field, setup, callerReturns, encounterMode, N_POKEMON_NONE);
 }
@@ -271,10 +271,10 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
                                          u32 trainerId2, u32 flags) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleCall_Callback, sizeof(EventBattleCallWork));
     EventBattleCallWork *data = GameEvent_GetData(event);
-    EncountSystem *encounterSystem;
+    EncounterSystem *encounterSystem;
     GameData *gameData;
     GameRecords *records;
-    BtlSetup *setup;
+    BattleSetup *setup;
 
     data->flags = flags;
     encounterSystem = Field_GetEncounterSystem(field);
@@ -293,7 +293,7 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
         data->noBlackout = TRUE;
     }
     if (flags & 4) {
-        PokeParty *party = BattleSetup_GetParty(setup, 1);
+        PokemonParty *party = BattleSetup_GetParty(setup, 1);
 
         FunfestGimmick_BoostPartyLevels(Field_GetFunfestGimmick(field), party);
     }
@@ -313,7 +313,7 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
     return event;
 }
 
-GameEvent *EventBSubwayBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup) {
+GameEvent *EventBSubwayBattleCall_Create(GameSystem *gsys, Field *field, BattleSetup *setup) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleCall_Callback, sizeof(EventBattleCallWork));
     EventBattleCallWork *data = GameEvent_GetData(event);
 
@@ -326,7 +326,7 @@ GameEvent *EventBSubwayBattleCall_Create(GameSystem *gsys, Field *field, BtlSetu
     return event;
 }
 
-GameEvent *CreateTrialHouseBattleEvent(GameSystem *gsys, Field *field, BtlSetup *setup) {
+GameEvent *CreateTrialHouseBattleEvent(GameSystem *gsys, Field *field, BattleSetup *setup) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleCall_Callback, sizeof(EventBattleCallWork));
     EventBattleCallWork *data = GameEvent_GetData(event);
 
@@ -340,7 +340,7 @@ GameEvent *CreateTrialHouseBattleEvent(GameSystem *gsys, Field *field, BtlSetup 
     return event;
 }
 
-GameEvent *EventInfinityDungeonBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup) {
+GameEvent *EventInfinityDungeonBattleCall_Create(GameSystem *gsys, Field *field, BattleSetup *setup) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleCall_Callback, sizeof(EventBattleCallWork));
     EventBattleCallWork *data;
 
@@ -358,7 +358,7 @@ GameEvent *EventInfinityDungeonBattleCall_Create(GameSystem *gsys, Field *field,
     return event;
 }
 
-GameEvent *EventWorldTournamentBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup) {
+GameEvent *EventWorldTournamentBattleCall_Create(GameSystem *gsys, Field *field, BattleSetup *setup) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleCall_Callback, sizeof(EventBattleCallWork));
     EventBattleCallWork *data = GameEvent_GetData(event);
 
@@ -374,11 +374,11 @@ GameEvent *EventWorldTournamentBattleCall_Create(GameSystem *gsys, Field *field,
 GameEvent *EventCaptureDemo_Create(GameSystem *gsys, Field *field, HeapID heapId) {
     HeapID tempHeapId = HEAPID_TAIL(heapId);
     GameData *gameData = GSYS_GetGameData(gsys);
-    BtlSetup *setup = BattleSetup_Create(heapId);
-    PokeParty *party = PokemonParty_Create(tempHeapId);
-    PokeParty *enemyParty = PokemonParty_Create(tempHeapId);
+    BattleSetup *setup = BattleSetup_Create(heapId);
+    PokemonParty *party = PokemonParty_Create(tempHeapId);
+    PokemonParty *enemyParty = PokemonParty_Create(tempHeapId);
     PartyPkm *pkm = GFL_HeapAllocate(tempHeapId, PokemonParty_GetPkmRawSize(), TRUE, "event_battle.c", 673);
-    BtlFieldStatus status;
+    BattleFieldStatus status;
     GameEvent *event;
     EventBattleCallWork *data;
 
@@ -604,7 +604,7 @@ static void EventBattleCall_BroadcastTrainerBattle(u16 trainerId, u32 kind) {
     TRAINER_BATTLE_BEACONS[EventBattleCall_GetTrainerBeaconKind(trainerId)][kind](trainerId);
 }
 
-static void EventBattleCall_BroadcastWildBattle(BtlSetup *setup, u32 kind) {
+static void EventBattleCall_BroadcastWildBattle(BattleSetup *setup, u32 kind) {
     u16 species =
         PokemonParty_GetParam(PokemonParty_GetPkm(BattleSetup_GetParty(setup, 1), 0), PKM_PARAM_SPECIES, NULL);
 
@@ -622,13 +622,13 @@ static void EventBattleCall_BroadcastWildBattle(BtlSetup *setup, u32 kind) {
 }
 
 static void EventBattleCall_BroadcastBattleResult(EventBattleCallWork *data) {
-    BtlSetup *setup = data->setup;
-    PokeParty *party = GameData_GetParty(data->gameData);
+    BattleSetup *setup = data->setup;
+    PokemonParty *party = GameData_GetParty(data->gameData);
     PartyPkm *pkm = PokemonParty_GetPkm(party, isEggInParty(party));
 
     if (setup->result != BATTLE_RESULT_DEFEAT && setup->result != BATTLE_RESULT_DRAW) {
         u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        StrBuf *name = GFL_StringBufCreate(12, HEAPID_TAIL(4));
+        StringBuf *name = GFL_StringBufCreate(12, HEAPID_TAIL(4));
         u16 hp, maxHp;
         int i;
 
@@ -671,7 +671,7 @@ static void EventBattleCall_BroadcastBattleResult(EventBattleCallWork *data) {
 }
 
 static void EventBattleCall_RecordEnemyFled(EventBattleCallWork *data) {
-    BtlSetup *setup = data->setup;
+    BattleSetup *setup = data->setup;
     GameRecords *records = GameData_GetRecords(GSYS_GetGameData(data->gsys));
 
     if (setup->battleType == BTL_TYPE_WILD && setup->result == BATTLE_RESULT_FLEE_FOE) {
@@ -709,7 +709,7 @@ static void EventBattleCall_SyncGameDataOnReturn(EventBattleCallWork *data, Game
     ResetWeather(data->gsys, PlayerState_GetZoneID(GameData_GetPlayerState(gameData)));
 }
 
-static void EventBattleCall_Setup(EventBattleCallWork *data, GameSystem *gsys, BtlSetup *setup) {
+static void EventBattleCall_Setup(EventBattleCallWork *data, GameSystem *gsys, BattleSetup *setup) {
     MIi_CpuClear32(0, data, sizeof(EventBattleCallWork));
     data->gsys = gsys;
     data->gameData = GSYS_GetGameData(gsys);

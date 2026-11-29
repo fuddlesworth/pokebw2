@@ -25,7 +25,7 @@
 FieldTradeInput *FieldTradeInput_Create(u32 heapId, u32 offerIndex) {
     u16 name[0x80];
     FieldTradeInput *input;
-    StrBuf *nameBuf;
+    StringBuf *nameBuf;
 
     input = GFL_HeapAllocate(heapId, sizeof(FieldTradeInput), TRUE, "fld_trade.c", 0x5f);
     input->heapId = heapId;
@@ -61,9 +61,9 @@ u32 FieldTradeInput_GetWantedSex(FieldTradeInput *input) {
     return input->offerData->wantedSex;
 }
 
-StrBuf *FieldTradeInput_LoadName(u32 heapId, u32 messageId) {
-    MsgData *messageData;
-    StrBuf *name;
+StringBuf *FieldTradeInput_LoadName(u32 heapId, u32 messageId) {
+    MessageData *messageData;
+    StringBuf *name;
 
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRADE_NAMES, heapId);
     name = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
@@ -75,7 +75,7 @@ void EventFieldTrade_CreatePkm(GameData *gameData, HeapID heapId, PartyPkm *pkm,
                                u32 offerIndex) {
     u32 sexMode = offer->sex;
     u32 pid;
-    StrBuf *name;
+    StringBuf *name;
 
     if (sexMode == FIELD_TRADE_VALUE_RANDOM) {
         sexMode = 2;
@@ -185,10 +185,10 @@ GameEventReturnCode EventFieldTrade_Callback(GameEvent *event, u32 *state, void 
     EventFieldTradeWork *work;
     GameSystem *gsys;
     GameData *gameData;
-    PokeParty *party;
+    PokemonParty *party;
     Field *field;
     PartyPkm *pkm;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     EvolutionDemoParam *evolutionParam;
     u32 species;
     u32 method;
@@ -259,7 +259,7 @@ GameEventReturnCode EventFieldTrade_Callback(GameEvent *event, u32 *state, void 
 
 GameEvent *EventFieldTrade_Create(GameSystem *gsys, u8 offerIndex, u8 partyIndex) {
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFieldTrade_Callback, sizeof(EventFieldTradeWork));
     EventFieldTradeWork *work = GameEvent_GetData(event);
 

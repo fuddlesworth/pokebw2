@@ -72,7 +72,7 @@ void PokedexSearchBmp_Update(PokedexSearchWork *work) {
 }
 
 static void PokedexSearchBmp_Print(PokedexSearchWork *work, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
 
     PrintStringAligned(&work->windows[window], work->printQueue, x, y, stringBuffer, work->font, color, align);
     GFL_StringBufFree(stringBuffer);
@@ -142,7 +142,7 @@ void PokedexSearchBmp_PutMain(PokedexSearchWork *work) {
                                PRINT_ALIGN_CENTER);
     } else {
         // Two types, on either side of a separator
-        StrBuf *stringBuffer;
+        StringBuf *stringBuffer;
         u8 width;
         u8 x;
 
@@ -313,7 +313,7 @@ void PokedexSearchBmp_PutShape(PokedexSearchWork *work) {
     PokedexSearchBmp_PutWindow(&work->windows[POKEDEX_SEARCH_WINDOW_TOP_LABEL]);
 }
 
-void PokedexSearchBmp_PrintItem(PokedexSearchWork *work, PrintWindow *window, StrBuf *stringBuffer) {
+void PokedexSearchBmp_PrintItem(PokedexSearchWork *work, PrintWindow *window, StringBuf *stringBuffer) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->frameList);
 
     PrintStringAligned(window, queue, BmpWindow_GetSizeX(window->window) * 8 / 2, 4, stringBuffer, work->font,

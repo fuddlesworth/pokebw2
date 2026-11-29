@@ -98,7 +98,7 @@ typedef struct {
 Regulation *Regulation_Create(HeapID heapId);
 void Regulation_Copy(const Regulation *src, Regulation *dest);
 // The regulation's name
-StrBuf *makeStringBufferLoadBattleTypeText(Regulation *regulation, HeapID heapId);
+StringBuf *makeStringBufferLoadBattleTypeText(Regulation *regulation, HeapID heapId);
 // A parameter of the regulation, which is 0 for the bit arrays
 u32 Regulation_GetParam(Regulation *regulation, u32 param);
 // Whether a bit of one of the regulation's bit arrays is set
@@ -150,10 +150,10 @@ typedef struct {
 
 // The rules of a regulation as text (PokemonRegulation_CreatePrintMessage): the message data and, for each of the six
 // rules, its name and its value. The Union Room's system keeps one in alloc.rpm
-struct RegulationPrintMsg {
-    MsgData *messageData;
-    StrBuf *rule[6];
-    StrBuf *value[6];
+struct RegulationPrintMessage {
+    MessageData *messageData;
+    StringBuf *rule[6];
+    StringBuf *value[6];
     // Whether the Wonder Launcher is on
     u8 launcher;
 };
@@ -161,29 +161,29 @@ struct RegulationPrintMsg {
 // Checks a Pokémon against the regulation and the extra rule, returning the REGULATION_FAIL_* bits, 0 if it may join
 u32 PokemonRegulation_CheckPokemonExtraRule(Regulation *regulation, RegulationExtraRule *rule, PartyPkm *pkm);
 // Checks the Pokémon picked from a party, by their slots from 1, against the regulation
-u32 PokemonRegulation_CheckPicked(Regulation *regulation, PokeParty *party, const u8 *picked);
+u32 PokemonRegulation_CheckPicked(Regulation *regulation, PokemonParty *party, const u8 *picked);
 // Whether a team that the regulation allows can be picked from the party: REGULATION_RESULT_OK,
 // REGULATION_RESULT_COUNT or REGULATION_RESULT_LEVEL_TOTAL
-u32 PokemonRegulation_CheckPartyCanEnter(Regulation *regulation, PokeParty *party);
+u32 PokemonRegulation_CheckPartyCanEnter(Regulation *regulation, PokemonParty *party);
 // Checks a whole party against the regulation, setting the REGULATION_FAIL_* bits of every reason it fails by
-u32 PokemonRegulation_CheckParty(Regulation *regulation, PokeParty *party, u32 *flags);
+u32 PokemonRegulation_CheckParty(Regulation *regulation, PokemonParty *party, u32 *flags);
 // Sets the level of the party's Pokémon that the regulation changes the level of
-void PokemonRegulation_ApplyLevelToParty(Regulation *regulation, PokeParty *party);
+void PokemonRegulation_ApplyLevelToParty(Regulation *regulation, PokemonParty *party);
 // Gives the party's Pokémon their species' names unless the regulation allows nicknames
-void PokemonRegulation_ApplyNicknamesToParty(Regulation *regulation, PokeParty *party, HeapID heapId);
+void PokemonRegulation_ApplyNicknamesToParty(Regulation *regulation, PokemonParty *party, HeapID heapId);
 // Whether the party has an egg
-BOOL PokemonRegulation_PartyHasEgg(Regulation *regulation, PokeParty *party);
+BOOL PokemonRegulation_PartyHasEgg(Regulation *regulation, PokemonParty *party);
 // Allocates a regulation read from arc 106
 Regulation *PokemonRegulation_LoadNew(u32 fileId, HeapID heapId);
 // Reads a regulation from arc 106
 void PokemonRegulation_Load(u32 fileId, Regulation *regulation);
-// The regulation's rules as text (a RegulationPrintMsg). launcher is used when the regulation leaves the Wonder
+// The regulation's rules as text (a RegulationPrintMessage). launcher is used when the regulation leaves the Wonder
 // Launcher to the players
-RegulationPrintMsg *PokemonRegulation_CreatePrintMessage(Regulation *regulation, WordSet *wordSet, HeapID heapId,
-                                                         BOOL launcher);
-void PokemonRegulation_FreePrintMessage(RegulationPrintMsg *printMessage);
+RegulationPrintMessage *PokemonRegulation_CreatePrintMessage(Regulation *regulation, WordSet *wordSet, HeapID heapId,
+                                                             BOOL launcher);
+void PokemonRegulation_FreePrintMessage(RegulationPrintMessage *printMessage);
 // Picks Pokémon of a party that the regulation allows, by their slots from 1, and returns whether it found a team
-BOOL PokemonRegulation_PickTeam(Regulation *regulation, PokeParty *party, u8 *picked);
+BOOL PokemonRegulation_PickTeam(Regulation *regulation, PokemonParty *party, u8 *picked);
 // Values out of the parameter's range are ignored
 void Regulation_SetParam(Regulation *regulation, u32 param, int value);
 

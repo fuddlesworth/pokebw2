@@ -22,12 +22,12 @@
 #include "system/sound/sound_system.h"
 
 typedef struct {
-    BrGraphic *graphic;
-    BrRes *res;
-    BrProcSys *procSystem;
-    BrFade *fade;
-    BrSidebar *sidebar;
-    BrNet *net;
+    BattleRecorderGraphic *graphic;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
+    BattleRecorderFade *fade;
+    BattleRecorderSidebar *sidebar;
+    BattleRecorderNet *net;
     BattleRecorderCoreParam *param;
 } BattleRecorderCoreWork;
 
@@ -60,7 +60,8 @@ static void BattleRecorderCore_MusicalLookBefore(void *param, void *work, const 
 static void BattleRecorderCore_MusicalLookAfter(void *param, void *work);
 static void BattleRecorderCore_MusicalSendBefore(void *param, void *work, const void *preParam, u32 preID);
 static void BattleRecorderCore_MusicalSendAfter(void *param, void *work);
-static void BattleRecorderCore_LoadRecordInfo(BrRecordInfo *info, BOOL keepLoaded, GameData *gameData, HeapID heapId);
+static void BattleRecorderCore_LoadRecordInfo(BattleRecorderRecordInfo *info, BOOL keepLoaded, GameData *gameData,
+                                              HeapID heapId);
 
 const GameProcFunctions BATTLE_RECORDER_CORE_PROC_FUNCTIONS = {
     BattleRecorderCore_ProcInit,
@@ -643,7 +644,8 @@ static void BattleRecorderCore_MusicalSendAfter(void *param, void *data) {
 }
 
 // Loads the names and numbers of the saved videos, unless keepLoaded is set and they are loaded already
-static void BattleRecorderCore_LoadRecordInfo(BrRecordInfo *info, BOOL keepLoaded, GameData *gameData, HeapID heapId) {
+static void BattleRecorderCore_LoadRecordInfo(BattleRecorderRecordInfo *info, BOOL keepLoaded, GameData *gameData,
+                                              HeapID heapId) {
     BOOL load = TRUE;
     SaveControl *save;
     int i;
@@ -662,7 +664,7 @@ static void BattleRecorderCore_LoadRecordInfo(BrRecordInfo *info, BOOL keepLoade
                 }
             }
         }
-        MI_CpuFill8(info, 0, sizeof(BrRecordInfo));
+        MI_CpuFill8(info, 0, sizeof(BattleRecorderRecordInfo));
 
         for (i = 0; i < BATTLE_RECORDER_RECORD_NUMBER; i++) {
             BattleRecord_LoadToCurrent(save, HEAPID_TAIL(heapId), &result, i);

@@ -78,26 +78,26 @@ enum {
 struct CGearPowerOnOff {
     u16 heapId;
     GameSystem *gsys;
-    GameCommSys *comm;
+    GameCommSystem *comm;
     FieldSubscreen *subscreen;
     // The characters of BG 6 that the background takes, as GFL_BGSystemLoadArcNCGRDynamic returns them
     u32 bgChars;
     // The window frame's characters
     u32 frameChars;
     // The question, at the top
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     // The explanation below it
-    BmpWin *explanationWindow;
+    BmpWindow *explanationWindow;
     TCBExManager *tcbExManager;
     // Never set, but freed with its string if it were
     PrintStream *printStream;
-    StrBuf *printString;
+    StringBuf *printString;
     u32 unk_2c;
     KeyCursor *keyCursor;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *printQueue;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *yesNoMenu;
     u16 mode;
     u16 seq;
@@ -116,8 +116,8 @@ static void CGearPowerOnOff_CreateMenuResource(CGearPowerOnOff *work, HeapID hea
 static void CGearPowerOnOff_FreeMenuResource(CGearPowerOnOff *work);
 static void CGearPowerOnOff_CreateWindows(CGearPowerOnOff *work, HeapID heapId);
 static void CGearPowerOnOff_FreeWindows(CGearPowerOnOff *work);
-static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, u32 messageId);
-static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *window, u32 messageId, u32 height);
+static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWindow *window, u32 messageId);
+static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWindow *window, u32 messageId, u32 height);
 static void CGearPowerOnOff_CreateYesNumber(CGearPowerOnOff *work, HeapID heapId);
 static void CGearPowerOnOff_FreeYesNumber(CGearPowerOnOff *work);
 static void CGearPowerOnOff_UpdateYesNumber(CGearPowerOnOff *work);
@@ -335,8 +335,8 @@ static void CGearPowerOnOff_FreeWindows(CGearPowerOnOff *work) {
     FreeCursorImageEndOfHeap(5, work->frameChars);
 }
 
-static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, u32 messageId) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWindow *window, u32 messageId) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, str, work->font);
     BmpWindow_DrawFrameEndOfHeap(window, FALSE, work->frameChars, 2);
@@ -345,8 +345,8 @@ static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, 
 }
 
 // Prints the message in the window at a new height, clearing its old frame first
-static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *window, u32 messageId, u32 height) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWindow *window, u32 messageId, u32 height) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     BmpWindow_SetHeight2(window, height);
     GFL_BitmapFill(BmpWindow_GetBitmap(window), WINDOW_BG_COLOR);

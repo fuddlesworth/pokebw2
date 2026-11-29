@@ -78,7 +78,7 @@ GameData *FieldScriptEnv_GetGameData(FieldScriptEnv *env) {
     return env->subwork->gameData;
 }
 
-MMSys *GetScriptEnvActorSystem(FieldScriptEnv *env) {
+MMSystem *GetScriptEnvActorSystem(FieldScriptEnv *env) {
     return env->subwork->mmSystem;
 }
 
@@ -86,11 +86,11 @@ ScriptWork *FieldScriptEnv_GetScriptWork(FieldScriptEnv *env) {
     return env->subwork->work;
 }
 
-FieldMsgBG *FieldScriptEnv_GetMessageBGSystem(FieldScriptEnv *env) {
+FieldMessageBG *FieldScriptEnv_GetMessageBGSystem(FieldScriptEnv *env) {
     return ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env))->messageBGSystem;
 }
 
-MsgData *GetFieldScriptMessageData(FieldScriptEnv *env) {
+MessageData *GetFieldScriptMessageData(FieldScriptEnv *env) {
     return env->messageData;
 }
 
@@ -170,7 +170,7 @@ void FieldScriptEnv_SetElevatorTable(FieldScriptEnv *env, ElevatorFloor *table) 
     env->subwork->elevatorTable = table;
 }
 
-void FieldScriptEnv_AddActionCommandTask(FieldScriptEnv *env, FieldAcmdTCB *task) {
+void FieldScriptEnv_AddActionCommandTask(FieldScriptEnv *env, FieldActionCommandTCB *task) {
     int i;
 
     for (i = 0; i < 8; i++) {
@@ -221,7 +221,7 @@ static const ListMenuRequest sListMenuRequest = {
 };
 
 void InitListMenu(FieldScriptEnv *env, u16 x, u16 y, u16 cursor, u16 flags, u32 align, u16 *result, WordSet *wordSet,
-                  MsgData *messageData) {
+                  MessageData *messageData) {
     ScriptSubwork *subwork = env->subwork;
     ScriptListMenu *menu = &subwork->listMenu;
 
@@ -243,8 +243,8 @@ void InitListMenu(FieldScriptEnv *env, u16 x, u16 y, u16 cursor, u16 flags, u32 
     menu->options = InitListMenuOptionHeap(32, env->heapId);
 }
 
-void AddItemToListMenu(FieldScriptEnv *env, u32 messageId, u32 descriptionId, u32 value, StrBuf *expanded,
-                       StrBuf *temp) {
+void AddItemToListMenu(FieldScriptEnv *env, u32 messageId, u32 descriptionId, u32 value, StringBuf *expanded,
+                       StringBuf *temp) {
     ScriptListMenu *menu = &env->subwork->listMenu;
     u32 index;
 
@@ -266,7 +266,7 @@ void FieldScriptEnv_ShowListMenu(FieldScriptEnv *env) {
     u32 width;
     ScriptListMenu *menu = &env->subwork->listMenu;
     ListMenuRequest request = sListMenuRequest;
-    FieldMsgBG *messageBGSystem = FieldScriptEnv_GetMessageBGSystem(env);
+    FieldMessageBG *messageBGSystem = FieldScriptEnv_GetMessageBGSystem(env);
     u32 count;
     u32 rows;
     BOOL scrolls;
@@ -338,7 +338,7 @@ void ListMenu_ShowDescription(BmpMenuList *list, s32 value, u8 init) {
     u16 index = 0;
     FieldScriptEnv *env = BmpMenuList_GetWork(list);
     ScriptListMenu *menu = &env->subwork->listMenu;
-    FieldMsgWin *window;
+    FieldMessageWindow *window;
 
     BmpMenuList_GetCursorIndex(list, &index);
     if (menu->descriptions[index] == NULL) {

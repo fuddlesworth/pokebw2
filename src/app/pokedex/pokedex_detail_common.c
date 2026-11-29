@@ -101,7 +101,7 @@ u16 PokedexDetailCommon_GetSpecies(PokedexDetailCommon *common) {
 // Moves to the next Pokémon of the list that has been seen, wrapping around
 void PokedexDetailCommon_GoNext(PokedexDetailCommon *common) {
     u16 start = *common->index;
-    PokeDexSave *pokedex = GameData_GetPokedex(common->gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(common->gameData);
 
     do {
         (*common->index)++;
@@ -113,7 +113,7 @@ void PokedexDetailCommon_GoNext(PokedexDetailCommon *common) {
 
 void PokedexDetailCommon_GoPrevious(PokedexDetailCommon *common) {
     u16 start = *common->index;
-    PokeDexSave *pokedex = GameData_GetPokedex(common->gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(common->gameData);
 
     do {
         if (*common->index == 0) {

@@ -9,7 +9,7 @@
 
 u32 EasyChatInputInitial_GetCount(void);
 // The initial's letter
-void EasyChatInputInitial_GetString(u32 initial, StrBuf *buf);
+void EasyChatInputInitial_GetString(u32 initial, StringBuf *buf);
 u16 EasyChatInputInitial_GetCode(u32 initial);
 // Where the initial's button is
 void EasyChatInputInitial_GetPosition(u32 initial, u32 *x, u32 *y);

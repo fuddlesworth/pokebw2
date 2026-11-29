@@ -64,8 +64,8 @@ void FieldSound_FadeInImmediate(FieldSound *fieldSound, GameData *gameData);
 // Changes to the BGM for the player's new state (walking, cycling or surfing)
 void FieldSound_SetBGMOnPlayerExStateChange(FieldSound *fieldSound, GameData *gameData, u16 zoneId);
 // Silences the 3D sound and lowers the BGM, such as for a menu over the field
-void FieldSound_DuckVolume(FieldSound *fieldSound, ISS *interactiveSound);
-void FieldSound_RestoreVolume(FieldSound *fieldSound, ISS *interactiveSound);
+void FieldSound_DuckVolume(FieldSound *fieldSound, INTERACTIVE_SOUND *interactiveSound);
+void FieldSound_RestoreVolume(FieldSound *fieldSound, INTERACTIVE_SOUND *interactiveSound);
 u32 GetMapBGMIDByPlayerState2(GameData *gameData, s32 zoneId, u8 season);
 u32 GameData_GetNowBGM(GameData *gameData);
 // Whether an event flag or the Funfest puts another BGM on the zone

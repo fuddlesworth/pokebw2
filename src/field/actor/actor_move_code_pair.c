@@ -338,7 +338,7 @@ FieldActor *FindPairedTrainerActor(FieldActor *actor) {
     u32 index = 0;
     u16 evType = GetActorEvType(actor);
     u16 zoneId = GetActorZoneID(actor);
-    MMSys *mmSystem = GetActorMModelSystem(actor);
+    MMSystem *mmSystem = GetActorMModelSystem(actor);
     u16 trainerId = GetNPCTrainerID(actor);
 
     switch (evType) {
@@ -366,7 +366,7 @@ static BOOL FieldActorMove_UpdateFellowTracking(FieldActor *actor, ActorFollowWo
     u16 trainerId;
     u32 index;
     FieldActor *other;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
 
     mmSystem = GetActorMModelSystem(actor);
     index = 0;

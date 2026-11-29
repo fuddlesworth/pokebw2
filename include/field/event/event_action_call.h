@@ -30,15 +30,15 @@ struct EventActionCallWork {
     u16 actorId;
     u16 padE;
     const u32 *action;
-    FieldAcmdTCB *tasks[8];
+    FieldActionCommandTCB *tasks[8];
 };
 
 GameEventReturnCode EventActionCall_Callback(GameEvent *event, u32 *state, void *data);
 GameEvent *EventActionCall_Create(GameSystem *gsys, Field *field, u16 actorId, const u32 *action);
 GameEvent *CallMoveOneTileFrontEvent(GameSystem *gsys, Field *field);
-FieldActor *EventActionCall_FindActor(MMSys *mmSystem, u16 actorId);
+FieldActor *EventActionCall_FindActor(MMSystem *mmSystem, u16 actorId);
 void EventActionCall_ClearTCBs(EventActionCallWork *work);
-void EventActionCall_AddTCB(EventActionCallWork *work, FieldAcmdTCB *task);
+void EventActionCall_AddTCB(EventActionCallWork *work, FieldActionCommandTCB *task);
 BOOL EventActionCall_UpdateTCBs(EventActionCallWork *work);
 
 #endif // POKEBW2_FIELD_EVENT_EVENT_ACTION_CALL_H

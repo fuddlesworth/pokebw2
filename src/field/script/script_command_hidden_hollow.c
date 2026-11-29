@@ -80,7 +80,7 @@ typedef struct {
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    MMSys *actors;
+    MMSystem *actors;
     RivalDataSave *rival;
     EventWork *eventWork;
     u8 hollow;
@@ -100,9 +100,9 @@ static const u8 HOLLOW_MISSION_LEVELS[HIDDEN_HOLLOW_COUNT] = { 15, 25, 25, 30, 3
 static void CreateHiddenHollowWarpPositionVec(VecFx32 *pos, u32 x, u32 y, u32 z);
 static void SetupHiddenHollowEvents(HollowEventWork *work);
 static void CreateGenericHiddenHollowPokemonActor(HollowEventWork *work);
-static void CreateHiddenHollowPokemonActor(MMSys *actors, u16 species, u16 sex, u16 form, u32 moves, u32 heapId);
+static void CreateHiddenHollowPokemonActor(MMSystem *actors, u16 species, u16 sex, u16 form, u32 moves, u32 heapId);
 static BOOL isFoongusAmoongus(u16 species);
-static void CreateHiddenHollowItemActor(MMSys *actors);
+static void CreateHiddenHollowItemActor(MMSystem *actors);
 static GameEventReturnCode EventHiddenHollowWarpIn_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode EventHiddenHollowWarpOut_Callback(GameEvent *event, u32 *state, void *data);
 static HollowSlot *getSlotFilePtr(HollowFile *file, u32 slot);
@@ -111,7 +111,7 @@ static void ActivateHiddenHollowMission(HollowEventWork *work);
 static u32 GetHiddenHollowMissionLevel(u32 hollow);
 
 BOOL ScriptCommand_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env) {
-    FesGimmick *gimmick;
+    FunfestGimmick *gimmick;
     Field *field;
     u8 slot;
     RivalDataSave *rival;
@@ -214,7 +214,7 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowReset(VM *vm, FieldScriptEnv *env) {
     RivalDataSave *rival;
     u32 hollow;
     BOOL mission;
-    FesGimmick *gimmick;
+    FunfestGimmick *gimmick;
 
     gameData = FieldScriptEnv_GetGameData(env);
     field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
@@ -297,7 +297,7 @@ static void CreateHiddenHollowWarpPositionVec(VecFx32 *pos, u32 x, u32 y, u32 z)
 
 static void SetupHiddenHollowEvents(HollowEventWork *work) {
     u32 type = getTypeOfFilledSlot(work->rival, work->hollow);
-    FesGimmick *gimmick = Field_GetFunfestGimmick(work->field);
+    FunfestGimmick *gimmick = Field_GetFunfestGimmick(work->field);
 
     if (!hollowFunfestMissions(gimmick, work->hollow)) {
         switch (type) {
@@ -338,11 +338,11 @@ static void CreateGenericHiddenHollowPokemonActor(HollowEventWork *work) {
                                    HEAPID_FIELD_MAP);
 }
 
-static void CreateHiddenHollowPokemonActor(MMSys *actors, u16 species, u16 sex, u16 form, u32 moves, u32 heapId) {
+static void CreateHiddenHollowPokemonActor(MMSystem *actors, u16 species, u16 sex, u16 form, u32 moves, u32 heapId) {
     FieldActor *actor;
 
     if (!isFoongusAmoongus(species)) {
-        TPokeData *data = LoadWalkingPokemonData(HEAPID_FIELD_MAP);
+        WalkingPokemonData *data = LoadWalkingPokemonData(HEAPID_FIELD_MAP);
         u16 objCode = GetPokemonFieldOBJCODE(data, species, sex, form);
         FreeWalkingPokemonData(data);
         actor = CreateNewActorByParam(actors, 0xf, 0xc, 1, 0xe0, objCode, MOVE_CODE_NONE, ZONE_HIDDEN_GROTTO);
@@ -362,7 +362,7 @@ static BOOL isFoongusAmoongus(u16 species) {
     return TRUE;
 }
 
-static void CreateHiddenHollowItemActor(MMSys *actors) {
+static void CreateHiddenHollowItemActor(MMSystem *actors) {
     FieldActor *actor =
         CreateNewActorByParam(actors, 0xf, 0xc, 1, 0xe0, OBJ_CODE_110, MOVE_CODE_NONE, ZONE_HIDDEN_GROTTO);
 
@@ -450,14 +450,14 @@ BOOL ScriptCommand_HiddenHollow_HiddenHollowSet(VM *vm, FieldScriptEnv *env) {
 }
 
 static void CreateMissionHiddenHollowPokemonActor(HollowEventWork *work) {
-    FesGimmick *gimmick = Field_GetFunfestGimmick(work->field);
+    FunfestGimmick *gimmick = Field_GetFunfestGimmick(work->field);
     RivalEntry *entry = RivalSelect_GetEntry(gimmick, work->hollow);
 
     CreateHiddenHollowPokemonActor(work->actors, entry->species, entry->female, entry->form, TRUE, HEAPID_FIELD_MAP);
 }
 
 static void ActivateHiddenHollowMission(HollowEventWork *work) {
-    FesGimmick *gimmick;
+    FunfestGimmick *gimmick;
 
     getTypeOfFilledSlot(work->rival, work->hollow);
     gimmick = Field_GetFunfestGimmick(work->field);

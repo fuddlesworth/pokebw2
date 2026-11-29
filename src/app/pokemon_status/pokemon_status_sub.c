@@ -71,14 +71,14 @@ typedef struct {
     u32 dir;
 } PokemonStatusSubGesture;
 
-struct PStaSubWork {
+struct PokemonStatusSubWork {
     MULTI_CELL_SPRITE *multiCellSprite[2];
     u32 state;
     BOOL frontShown;
     BOOL noBounce;
     u32 weight;
-    BmpWin *nameWindow;
-    BmpWin *itemWindow;
+    BmpWindow *nameWindow;
+    BmpWindow *itemWindow;
     CellActor *ballIcon;
     // The six markings, the shiny star and the Pokérus mark
     CellActor *icons[PSTA_SUB_ICON_COUNT];
@@ -105,8 +105,8 @@ struct PStaSubWork {
     u8 turnTimer;
 };
 
-static void PokemonStatusSub_PrintInfo(PStatusWork *work, PStaSubWork *sub, BoxPkm *pkm);
-static void PokemonStatusSub_UpdateAnim(PStatusWork *work, PStaSubWork *sub);
+static void PokemonStatusSub_PrintInfo(PokemonStatusWork *work, PokemonStatusSubWork *sub, BoxPkm *pkm);
+static void PokemonStatusSub_UpdateAnim(PokemonStatusWork *work, PokemonStatusSubWork *sub);
 // The steps of the swipe: out to the right and back, then out to the left and back
 enum {
     SWIPE_RIGHT_OUT,
@@ -115,25 +115,27 @@ enum {
     SWIPE_LEFT_BACK,
 };
 
-static void PokemonStatusSub_StartAnim(PStatusWork *work, PStaSubWork *sub);
-static BOOL PokemonStatusSub_CheckGesture(PStatusWork *work, PStaSubWork *sub, PokemonStatusSubGesture *gesture);
-static BOOL PokemonStatusSub_AnimSwipeX(PStatusWork *work, PStaSubWork *sub);
-static BOOL PokemonStatusSub_AnimSwipeY(PStatusWork *work, PStaSubWork *sub);
-static BOOL PokemonStatusSub_AnimCircle(PStatusWork *work, PStaSubWork *sub, BOOL spinning);
-static void PokemonStatusSub_HandleTouch(PStatusWork *work, PStaSubWork *sub);
-static void PokemonStatusSub_HandleMarkings(PStatusWork *work, PStaSubWork *sub);
-static void PokemonStatusSub_TrackGestures(PStatusWork *work, PStaSubWork *sub);
+static void PokemonStatusSub_StartAnim(PokemonStatusWork *work, PokemonStatusSubWork *sub);
+static BOOL PokemonStatusSub_CheckGesture(PokemonStatusWork *work, PokemonStatusSubWork *sub,
+                                          PokemonStatusSubGesture *gesture);
+static BOOL PokemonStatusSub_AnimSwipeX(PokemonStatusWork *work, PokemonStatusSubWork *sub);
+static BOOL PokemonStatusSub_AnimSwipeY(PokemonStatusWork *work, PokemonStatusSubWork *sub);
+static BOOL PokemonStatusSub_AnimCircle(PokemonStatusWork *work, PokemonStatusSubWork *sub, BOOL spinning);
+static void PokemonStatusSub_HandleTouch(PokemonStatusWork *work, PokemonStatusSubWork *sub);
+static void PokemonStatusSub_HandleMarkings(PokemonStatusWork *work, PokemonStatusSubWork *sub);
+static void PokemonStatusSub_TrackGestures(PokemonStatusWork *work, PokemonStatusSubWork *sub);
 static void PokemonStatusSub_ResetGesture(PokemonStatusSubGesture *gesture, u32 x, u32 y);
 static void PokemonStatusSub_AdvanceGesture(PokemonStatusSubGesture *gesture, u32 x, u32 y, u32 dir);
-static void PokemonStatusSub_CountLap(PStatusWork *work, PStaSubWork *sub, BOOL lap);
-static void PokemonStatusSub_CreateSprites(PStatusWork *work, PStaSubWork *sub, BoxPkm *pkm);
-static void PokemonStatusSub_RemoveSprites(PStatusWork *work, PStaSubWork *sub);
-static void PokemonStatusSub_SetBounce(PStatusWork *work, PStaSubWork *sub, fx32 bounce);
-static void PokemonStatusSub_SetSpritePosition(PStatusWork *work, PStaSubWork *sub, const VecFx32 *pos);
-static void PokemonStatusSub_AdjustForSpecies(PStatusWork *work, PStaSubWork *sub, VecFx32 *size, VecFx32 *scale);
+static void PokemonStatusSub_CountLap(PokemonStatusWork *work, PokemonStatusSubWork *sub, BOOL lap);
+static void PokemonStatusSub_CreateSprites(PokemonStatusWork *work, PokemonStatusSubWork *sub, BoxPkm *pkm);
+static void PokemonStatusSub_RemoveSprites(PokemonStatusWork *work, PokemonStatusSubWork *sub);
+static void PokemonStatusSub_SetBounce(PokemonStatusWork *work, PokemonStatusSubWork *sub, fx32 bounce);
+static void PokemonStatusSub_SetSpritePosition(PokemonStatusWork *work, PokemonStatusSubWork *sub, const VecFx32 *pos);
+static void PokemonStatusSub_AdjustForSpecies(PokemonStatusWork *work, PokemonStatusSubWork *sub, VecFx32 *size,
+                                              VecFx32 *scale);
 
-PStaSubWork *PokemonStatusSub_Create(PStatusWork *work) {
-    PStaSubWork *sub = GFL_HeapAllocate(work->heapId, sizeof(PStaSubWork), TRUE, "p_sta_sub.c", 280);
+PokemonStatusSubWork *PokemonStatusSub_Create(PokemonStatusWork *work) {
+    PokemonStatusSubWork *sub = GFL_HeapAllocate(work->heapId, sizeof(PokemonStatusSubWork), TRUE, "p_sta_sub.c", 280);
 
     sub->multiCellSprite[0] = NULL;
     sub->multiCellSprite[1] = NULL;
@@ -144,11 +146,11 @@ PStaSubWork *PokemonStatusSub_Create(PStatusWork *work) {
     return sub;
 }
 
-void PokemonStatusSub_Free(PStatusWork *work, PStaSubWork *sub) {
+void PokemonStatusSub_Free(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     GFL_HeapFree(sub);
 }
 
-void PokemonStatusSub_Main(PStatusWork *work, PStaSubWork *sub) {
+void PokemonStatusSub_Main(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     if (sub->state == PSTA_SUB_FRONT || sub->state == PSTA_SUB_BACK) {
         PokemonStatusSub_HandleTouch(work, sub);
         PokemonStatusSub_HandleMarkings(work, sub);
@@ -211,11 +213,11 @@ void PokemonStatusSub_Main(PStatusWork *work, PStaSubWork *sub) {
     }
 }
 
-void PokemonStatusSub_LoadResources(PStatusWork *work, PStaSubWork *sub, ArcTool *arc) {
+void PokemonStatusSub_LoadResources(PokemonStatusWork *work, PokemonStatusSubWork *sub, ArcTool *arc) {
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 64, 2, 0, 0, FALSE, work->heapId);
 }
 
-void PokemonStatusSub_FreeResources(PStatusWork *work, PStaSubWork *sub) {
+void PokemonStatusSub_FreeResources(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     PokemonStatusSub_Unload(work, sub);
 }
 
@@ -223,7 +225,7 @@ void PokemonStatusSub_FreeResources(PStatusWork *work, PStaSubWork *sub) {
 static const u8 sIconXs[PSTA_SUB_ICON_COUNT] = { 179, 190, 201, 212, 223, 234, 152, 160 };
 static const u8 sIconSequences[PSTA_SUB_ICON_COUNT] = { 0, 2, 4, 6, 8, 10, 12, 13 };
 
-void PokemonStatusSub_CreateActors(PStatusWork *work, PStaSubWork *sub) {
+void PokemonStatusSub_CreateActors(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     static const u8 iconY = 127;
     static const u8 defaultSequence = 0;
     CellActorSetup ballSetup;
@@ -272,7 +274,7 @@ void PokemonStatusSub_CreateActors(PStatusWork *work, PStaSubWork *sub) {
     CellActor_SetVisible(sub->statusIcon, FALSE);
 }
 
-void PokemonStatusSub_FreeActors(PStatusWork *work, PStaSubWork *sub) {
+void PokemonStatusSub_FreeActors(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     u8 i;
 
     CellActor_Delete(sub->statusIcon);
@@ -283,7 +285,7 @@ void PokemonStatusSub_FreeActors(PStatusWork *work, PStaSubWork *sub) {
     CellActor_Delete(sub->ballIcon);
 }
 
-void PokemonStatusSub_Load(PStatusWork *work, PStaSubWork *sub) {
+void PokemonStatusSub_Load(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u32 species;
     PersonalData *personal;
@@ -312,10 +314,10 @@ void PokemonStatusSub_Load(PStatusWork *work, PStaSubWork *sub) {
     PokemonStatusSub_PrintInfo(work, sub, pkm);
 }
 
-void PokemonStatusSub_Draw(PStatusWork *work, PStaSubWork *sub) {
+void PokemonStatusSub_Draw(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     BoxPkm *boxPkm = PokemonStatus_GetBoxPkm(work);
     PartyPkm *pkm = PokemonStatus_GetPartyPkm(work);
-    BmpWin *window;
+    BmpWindow *window;
     u32 ball;
     void *file;
     NNSG2dPaletteData *palette;
@@ -417,7 +419,7 @@ void PokemonStatusSub_Draw(PStatusWork *work, PStaSubWork *sub) {
     sub->circle.frames = 0;
 }
 
-void PokemonStatusSub_Unload(PStatusWork *work, PStaSubWork *sub) {
+void PokemonStatusSub_Unload(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     if (work->param->dataType == PSTATUS_DATA_PARTY) {
         PokemonParty_SetSlotExists(work->param->party, work->shownPartyIndex, sub->frontShown);
     }
@@ -425,16 +427,16 @@ void PokemonStatusSub_Unload(PStatusWork *work, PStaSubWork *sub) {
     BmpWindow_Free(sub->nameWindow);
 }
 
-void PokemonStatusSub_Clear(PStatusWork *work, PStaSubWork *sub) {
+void PokemonStatusSub_Clear(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     PokemonStatusSub_RemoveSprites(work, sub);
     CellActor_SetVisible(sub->ballIcon, FALSE);
 }
 
-static void PokemonStatusSub_PrintInfo(PStatusWork *work, PStaSubWork *sub, BoxPkm *pkm) {
+static void PokemonStatusSub_PrintInfo(PokemonStatusWork *work, PokemonStatusSubWork *sub, BoxPkm *pkm) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    StrBuf *str = GFL_StringBufCreate(32, work->heapId);
-    StrBuf *name = GFL_StringBufCreate(32, work->heapId);
-    StrBuf *format;
+    StringBuf *str = GFL_StringBufCreate(32, work->heapId);
+    StringBuf *name = GFL_StringBufCreate(32, work->heapId);
+    StringBuf *format;
     u32 sex;
 
     PML_PkmGetParam(pkm, PKM_PARAM_NICKNAME, name);
@@ -493,7 +495,7 @@ static void PokemonStatusSub_PrintInfo(PStatusWork *work, PStaSubWork *sub, BoxP
     GFL_WordSetSystemFree(wordSet);
 }
 
-static void PokemonStatusSub_UpdateAnim(PStatusWork *work, PStaSubWork *sub) {
+static void PokemonStatusSub_UpdateAnim(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     switch (sub->anim) {
     case PSTA_SUB_ANIM_NONE:
         if (sub->swipeX.count > 10) {
@@ -546,7 +548,7 @@ static void PokemonStatusSub_UpdateAnim(PStatusWork *work, PStaSubWork *sub) {
     }
 }
 
-static void PokemonStatusSub_StartAnim(PStatusWork *work, PStaSubWork *sub) {
+static void PokemonStatusSub_StartAnim(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     sub->gestureDone = TRUE;
     sub->animStep = SWIPE_RIGHT_OUT;
     sub->spinTarget = 0;
@@ -555,7 +557,8 @@ static void PokemonStatusSub_StartAnim(PStatusWork *work, PStaSubWork *sub) {
     sub->animTimeout = 0;
 }
 
-static BOOL PokemonStatusSub_CheckGesture(PStatusWork *work, PStaSubWork *sub, PokemonStatusSubGesture *gesture) {
+static BOOL PokemonStatusSub_CheckGesture(PokemonStatusWork *work, PokemonStatusSubWork *sub,
+                                          PokemonStatusSubGesture *gesture) {
     if (gesture->count < 10) {
         sub->animTimeout++;
         if (sub->animTimeout > 24) {
@@ -567,7 +570,7 @@ static BOOL PokemonStatusSub_CheckGesture(PStatusWork *work, PStaSubWork *sub, P
     return TRUE;
 }
 
-static BOOL PokemonStatusSub_AnimSwipeX(PStatusWork *work, PStaSubWork *sub) {
+static BOOL PokemonStatusSub_AnimSwipeX(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     VecFx32 pos = { FX32_CONST(216), FX32_CONST(72), 0 };
     VecFx32 offset = { 0, 0, 0 };
     s16 sin;
@@ -612,7 +615,7 @@ static BOOL PokemonStatusSub_AnimSwipeX(PStatusWork *work, PStaSubWork *sub) {
     return FALSE;
 }
 
-static BOOL PokemonStatusSub_AnimSwipeY(PStatusWork *work, PStaSubWork *sub) {
+static BOOL PokemonStatusSub_AnimSwipeY(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     VecFx32 offset = { 0, 0, 0 };
     s16 sin;
 
@@ -630,7 +633,7 @@ static BOOL PokemonStatusSub_AnimSwipeY(PStatusWork *work, PStaSubWork *sub) {
     return FALSE;
 }
 
-static BOOL PokemonStatusSub_AnimCircle(PStatusWork *work, PStaSubWork *sub, BOOL spinning) {
+static BOOL PokemonStatusSub_AnimCircle(PokemonStatusWork *work, PokemonStatusSubWork *sub, BOOL spinning) {
     static const u16 spinRange = 0x1800;
     VecFx32 offset = { 0, 0, 0 };
     u32 lap;
@@ -684,7 +687,7 @@ static BOOL PokemonStatusSub_AnimCircle(PStatusWork *work, PStaSubWork *sub, BOO
     return FALSE;
 }
 
-static void PokemonStatusSub_HandleTouch(PStatusWork *work, PStaSubWork *sub) {
+static void PokemonStatusSub_HandleTouch(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     TouchRect rects[3] = {
         { 0, 120, 160, 255 },
         { 0, 120, 120, 255 },
@@ -746,7 +749,7 @@ static void PokemonStatusSub_HandleTouch(PStatusWork *work, PStaSubWork *sub) {
     }
 }
 
-static void PokemonStatusSub_HandleMarkings(PStatusWork *work, PStaSubWork *sub) {
+static void PokemonStatusSub_HandleMarkings(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     TouchRect rects[7] = {
         { 127, 143, 179, 189 }, { 127, 143, 190, 200 }, { 127, 143, 201, 211 },      { 127, 143, 212, 222 },
         { 127, 143, 223, 233 }, { 127, 143, 234, 244 }, { TOUCH_RECT_END, 0, 0, 0 },
@@ -779,7 +782,7 @@ static void PokemonStatusSub_HandleMarkings(PStatusWork *work, PStaSubWork *sub)
     }
 }
 
-static void PokemonStatusSub_TrackGestures(PStatusWork *work, PStaSubWork *sub) {
+static void PokemonStatusSub_TrackGestures(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     u32 x;
     u32 y;
     s8 dx;
@@ -882,7 +885,7 @@ static void PokemonStatusSub_AdvanceGesture(PokemonStatusSubGesture *gesture, u3
     gesture->startY = y;
 }
 
-static void PokemonStatusSub_CountLap(PStatusWork *work, PStaSubWork *sub, BOOL lap) {
+static void PokemonStatusSub_CountLap(PokemonStatusWork *work, PokemonStatusSubWork *sub, BOOL lap) {
     if (lap == TRUE) {
         sub->lapFrames[sub->lapIndex] = sub->lapTimer;
         sub->lapTimer = 0;
@@ -894,7 +897,7 @@ static void PokemonStatusSub_CountLap(PStatusWork *work, PStaSubWork *sub, BOOL 
     sub->lapTimer++;
 }
 
-static void PokemonStatusSub_CreateSprites(PStatusWork *work, PStaSubWork *sub, BoxPkm *boxPkm) {
+static void PokemonStatusSub_CreateSprites(PokemonStatusWork *work, PokemonStatusSubWork *sub, BoxPkm *boxPkm) {
     VecFx32 size = { FX32_CONST(16), FX32_CONST(16), FX32_ONE };
     VecFx32 scale = { FX32_ONE, FX32_CONST(2.2), FX32_ONE };
     VecFx32 backScale = { FX32_CONST(1.8), FX32_CONST(2.5), FX32_ONE };
@@ -927,7 +930,7 @@ static void PokemonStatusSub_CreateSprites(PStatusWork *work, PStaSubWork *sub, 
     }
 }
 
-static void PokemonStatusSub_RemoveSprites(PStatusWork *work, PStaSubWork *sub) {
+static void PokemonStatusSub_RemoveSprites(PokemonStatusWork *work, PokemonStatusSubWork *sub) {
     MultiCellSprite_Hide(sub->multiCellSprite[0]);
     MultiCellSprite_Hide(sub->multiCellSprite[1]);
     MultiCellSpriteSystem_Remove(work->multiCellSpriteSystem, sub->multiCellSprite[0]);
@@ -936,7 +939,7 @@ static void PokemonStatusSub_RemoveSprites(PStatusWork *work, PStaSubWork *sub) 
     sub->multiCellSprite[1] = NULL;
 }
 
-static void PokemonStatusSub_SetBounce(PStatusWork *work, PStaSubWork *sub, fx32 bounce) {
+static void PokemonStatusSub_SetBounce(PokemonStatusWork *work, PokemonStatusSubWork *sub, fx32 bounce) {
     VecFx32 pos = { FX32_CONST(4.7), 0, FX32_CONST(-32) };
 
     sub->bounceOffset.x = FX_Mul(FX_SinIdx(DEG_TO_IDX(300)), bounce);
@@ -945,7 +948,7 @@ static void PokemonStatusSub_SetBounce(PStatusWork *work, PStaSubWork *sub, fx32
     PokemonStatusSub_SetSpritePosition(work, sub, &pos);
 }
 
-static void PokemonStatusSub_SetSpritePosition(PStatusWork *work, PStaSubWork *sub, const VecFx32 *pos) {
+static void PokemonStatusSub_SetSpritePosition(PokemonStatusWork *work, PokemonStatusSubWork *sub, const VecFx32 *pos) {
     VecFx32 sum;
 
     VEC_Add(pos, &sub->bounceOffset, &sum);
@@ -953,7 +956,8 @@ static void PokemonStatusSub_SetSpritePosition(PStatusWork *work, PStaSubWork *s
     MultiCellSprite_SetShadowOffset(sub->multiCellSprite[1], &sum);
 }
 
-static void PokemonStatusSub_AdjustForSpecies(PStatusWork *work, PStaSubWork *sub, VecFx32 *size, VecFx32 *scale) {
+static void PokemonStatusSub_AdjustForSpecies(PokemonStatusWork *work, PokemonStatusSubWork *sub, VecFx32 *size,
+                                              VecFx32 *scale) {
     u32 species = PML_PkmGetParam(PokemonStatus_GetBoxPkm(work), PKM_PARAM_SPECIES, NULL);
 
     if (species == SPECIES_CHARMELEON) {

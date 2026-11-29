@@ -52,7 +52,7 @@ typedef struct FieldActorSave {
 u32 ActorSave_GetBlockSize(void);
 void ActorSave_Init(FieldActorSave *save);
 // Saves the system's actors, but for those with movement flag 0x100000, and makes the system's actors those of a save
-void ActorSave_Save(MMSys *system, FieldActorSave *save);
-void ActorSave_Load(MMSys *system, FieldActorSave *save);
+void ActorSave_Save(MMSystem *system, FieldActorSave *save);
+void ActorSave_Load(MMSystem *system, FieldActorSave *save);
 
 #endif // POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_FIELD_ACTOR_H

@@ -34,12 +34,12 @@ typedef struct {
     FunfestSparkleZone zones[6];
 } FunfestSparkleWork;
 
-void FunfestSparkle_Show(FesGimmick *gimmick, FunfestSparkleWork *work);
-BOOL FunfestSparkle_End(FesGimmick *gimmick, FunfestSparkleWork *work);
+void FunfestSparkle_Show(FunfestGimmick *gimmick, FunfestSparkleWork *work);
+BOOL FunfestSparkle_End(FunfestGimmick *gimmick, FunfestSparkleWork *work);
 // The event of picking up a sparkle at a grid or a rail position, or NULL
-GameEvent *FunfestSparkle_CheckPickUpGrid(FesGimmick *gimmick, const VecFx32 *position);
-GameEvent *FunfestSparkle_CheckPickUpRail(FesGimmick *gimmick, const RailPosition *position);
+GameEvent *FunfestSparkle_CheckPickUpGrid(FunfestGimmick *gimmick, const VecFx32 *position);
+GameEvent *FunfestSparkle_CheckPickUpRail(FunfestGimmick *gimmick, const RailPosition *position);
 // Whether a sparkle not yet found is on the tile, within 20 units of height
-BOOL FunfestSparkle_IsOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height);
+BOOL FunfestSparkle_IsOnTile(FunfestGimmick *gimmick, u16 x, u16 z, fx32 height);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_SPARKLE_H

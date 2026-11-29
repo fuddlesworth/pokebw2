@@ -195,7 +195,7 @@ void GimmickD06_Setup(Field *field) {
             InitStoneAt(work, &work->stones[i], positions->x, positions->z);
         }
     } else {
-        MMSys *actorSystem;
+        MMSystem *actorSystem;
         u32 index = 0;
         FieldActor *actor;
 
@@ -484,7 +484,7 @@ static void StopMark(Field *field, u32 index) {
 }
 
 static FieldActor *CreateStone(Field *field, int x, int z) {
-    MMSys *actorSystem = Field_GetActorSystem(field);
+    MMSystem *actorSystem = Field_GetActorSystem(field);
 
     return CreateNewActorByParam(actorSystem, x, z, 0, STONE_ACTOR_ID, 0, MOVE_CODE_NONE,
                                  Field_GetPlayerStateZoneID(field));

@@ -53,7 +53,7 @@ static GameEventReturnCode GymIcirrus_SwitchAnimEvent(GameEvent *event, u32 *sta
 static GameEventReturnCode GymIcirrus_FlipSwitchEvent(GameEvent *event, u32 *state, void *data);
 
 // The animation of a model
-static inline FieldExpObjAnm *GetAnimation(FieldExpObjSystem *expObj, u8 model, u8 animation) {
+static inline FieldExpObjAnim *GetAnimation(FieldExpObjSystem *expObj, u8 model, u8 animation) {
     return FieldExpObj_GetAnimInfo(expObj, 0, model, animation);
 }
 
@@ -102,7 +102,7 @@ void GymIcirrus_Init(Field *field) {
     int j;
     int model;
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     Field_AllocGimmickWorkBlock(field, GIMMICK_WORK_ID, Field_GetHeapID(field), sizeof(IcirrusGymWork));
     LoadFieldExpandObjData(expObj, &sSceneSetup, 0);

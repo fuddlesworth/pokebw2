@@ -9,13 +9,13 @@
 #include "nitro/fx.h"
 #include "struct_decls.h"
 
-FldCommActSys *FieldCommActorSystem_Create(u8 count, MMSys *actorSystem, HeapID heapId, BOOL allowRun);
-void FieldCommActorSystem_Free(FldCommActSys *sys);
-void FieldCommActorSystem_CreateActor(FldCommActSys *sys, u32 netId, u16 modelId, const u16 *dir, const VecFx32 *pos,
-                                      const u32 *hidden);
-void FieldCommActorSystem_DeleteActor(FldCommActSys *sys, u32 netId);
+FieldCommActorSystem *FieldCommActorSystem_Create(u8 count, MMSystem *actorSystem, HeapID heapId, BOOL allowRun);
+void FieldCommActorSystem_Free(FieldCommActorSystem *sys);
+void FieldCommActorSystem_CreateActor(FieldCommActorSystem *sys, u32 netId, u16 modelId, const u16 *dir,
+                                      const VecFx32 *pos, const u32 *hidden);
+void FieldCommActorSystem_DeleteActor(FieldCommActorSystem *sys, u32 netId);
 // Whether an actor is at a grid position, with its network ID; *index is the entry to look from, and moves past it
-BOOL FieldCommActorSystem_FindActor(FldCommActSys *sys, s16 x, s16 y, s16 z, u32 *netId, u32 *index);
+BOOL FieldCommActorSystem_FindActor(FieldCommActorSystem *sys, s16 x, s16 y, s16 z, u32 *netId, u32 *index);
 // The init, delete and update functions of the move code of these actors, which follow their player's direction,
 // position and visibility
 void FieldCommActor_MoveInit(FieldActor *actor);

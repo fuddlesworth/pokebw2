@@ -125,15 +125,15 @@ struct CommXtransceiverFieldWork {
     // What the screen leaves to do: 0 to wait, 1 to start the video chat
     int mode;
     HeapID heapId;
-    BmpWin *windows[WINDOW_COUNT];
-    BmpWin *nameWindow;
-    ButtonMan *buttonManager;
-    MsgData *messageData;
+    BmpWindow *windows[WINDOW_COUNT];
+    BmpWindow *nameWindow;
+    ButtonManager *buttonManager;
+    MessageData *messageData;
     WordSet *wordSet;
     Font *font;
-    StrBuf *formatBuffer;
-    StrBuf *textBuffer;
-    StrBuf *callerName;
+    StringBuf *formatBuffer;
+    StringBuf *textBuffer;
+    StringBuf *callerName;
     u32 frameChars;
     u32 backgroundChars;
     CommXtransceiverFieldRoomBeacon roomBeacons[ROOM_BEACON_COUNT];
@@ -146,18 +146,18 @@ struct CommXtransceiverFieldWork {
     CellActorUnit *unit;
     TCB *vblankTask;
     // A window freed on exit, never created here
-    BmpWin *bmpWindow;
+    BmpWindow *bmpWindow;
     PrintStream *stream;
     TCBExManager *tcbManager;
     PrintQueue *queue;
     AppTaskMenu *taskMenu;
-    StrBuf *unusedMessage;
+    StringBuf *unusedMessage;
     // The status text's color, set but never read
     u16 statusColor;
     // The status text's flags, set but never read
     int statusFlags;
     u8 padding334[0xc];
-    AppTaskMenuRes *taskMenuResource;
+    AppTaskMenuResource *taskMenuResource;
     CommXtransceiverFieldParam *param;
     int windowCount;
     u8 padding34C[4];
@@ -681,7 +681,7 @@ static void CommXtransceiverField_StartPress(CommXtransceiverFieldWork *work) {
 }
 
 static BOOL CommXtransceiverField_OnButton(u32 button, CommXtransceiverFieldWork *work) {
-    GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(work->gsys);
 
     work->selected = button;
     switch (button) {
@@ -733,7 +733,7 @@ static void CommXtransceiverField_DrawWindowText(u32 index, u32 messageId, BOOL 
 static void CommXtransceiverField_UpdateStatus(CommXtransceiverFieldWork *work) {
     BOOL changed = FALSE;
     int newIndex = 0;
-    GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(work->gsys);
     u32 state = Intrude_GetAlertState(comm);
 
     if (work->newBeaconSeen == 0) {
@@ -886,7 +886,7 @@ static void CommXtransceiverField_UpdateCalls(CommXtransceiverFieldWork *work) {
 
     if (found != -1) {
         void *beacon = GFL_NetGetBeaconData(found);
-        StrBuf *name = GFL_StringBufCreate(200, work->heapId);
+        StringBuf *name = GFL_StringBufCreate(200, work->heapId);
 
         GFL_StringBufLoadFixedString(name, XtransceiverCommBeacon_GetPlayerName(beacon), 8);
         if (!CellActor_IsVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR])) {

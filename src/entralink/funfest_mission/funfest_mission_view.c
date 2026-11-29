@@ -165,7 +165,7 @@ static BOOL FunfestMissionView_AddNewEntry(FunfestMissionView *view);
 static BOOL FunfestMissionView_Quit(FunfestMissionView *view);
 static int FunfestMissionView_GetTouchedButton(FunfestMissionView *view, FunfestMissionViewTouch *touch);
 static void FunfestMissionView_LoadMessage(FunfestMissionView *view, u8 messageId);
-static void FunfestMissionView_PrintMessage(FunfestMissionView *view, StrBuf *stringBuffer, int *pending);
+static void FunfestMissionView_PrintMessage(FunfestMissionView *view, StringBuf *stringBuffer, int *pending);
 static void FunfestMissionView_DrawMission(FunfestMissionView *view);
 static void FunfestMissionView_DrawMemberCount(FunfestMissionView *view, int *pending);
 static void FunfestMissionView_SetButtonsVisible(FunfestMissionView *view, BOOL visible);
@@ -193,10 +193,10 @@ static void FunfestMissionView_AddPanel(FunfestMissionView *view, FunfestMission
                                         BOOL mark);
 static void FunfestMissionView_PanelTask(TCBEx *task, void *data);
 static void FunfestMissionView_ShowMessage(FunfestMissionView *view, u8 messageId);
-static void FunfestMissionView_StartMessage(FunfestMissionView *view, StrBuf *stringBuffer, int *pending);
+static void FunfestMissionView_StartMessage(FunfestMissionView *view, StringBuf *stringBuffer, int *pending);
 static void FunfestMissionView_MessageTask(TCBEx *task, void *data);
 static BOOL FunfestMissionView_OfferEntryPassPower(FunfestMissionView *view, FunfestMissionLogEntry *entry);
-static BOOL FunfestMissionView_OfferPassPower(FunfestMissionView *view, u32 passPower, StrBuf *name, int received);
+static BOOL FunfestMissionView_OfferPassPower(FunfestMissionView *view, u32 passPower, StringBuf *name, int received);
 static BOOL FunfestMissionView_StartPassPower(FunfestMissionView *view, u32 passPower, int received, int *pending);
 static void FunfestMissionView_PassPowerTask(TCBEx *task, void *data);
 static void FunfestMissionView_StartQuit(FunfestMissionView *view);
@@ -706,7 +706,7 @@ static void FunfestMissionView_LoadMessage(FunfestMissionView *view, u8 messageI
     GFL_WordSetFormatStringBuffer(view->wordSet, view->message, view->tmpString);
 }
 
-static void FunfestMissionView_PrintMessage(FunfestMissionView *view, StrBuf *stringBuffer, int *pending) {
+static void FunfestMissionView_PrintMessage(FunfestMissionView *view, StringBuf *stringBuffer, int *pending) {
     BeaconViewWindow_Print(&view->wins[FUNFEST_MISSION_VIEW_WINDOW_MESSAGE].win, stringBuffer, 0, 0, 9,
                            PRINT_COLOR(1, 2, 9), pending, view->printNow);
 }
@@ -1104,7 +1104,7 @@ static void FunfestMissionView_ShowMessage(FunfestMissionView *view, u8 messageI
     FunfestMissionView_StartMessage(view, view->message, &view->pending);
 }
 
-static void FunfestMissionView_StartMessage(FunfestMissionView *view, StrBuf *stringBuffer, int *pending) {
+static void FunfestMissionView_StartMessage(FunfestMissionView *view, StringBuf *stringBuffer, int *pending) {
     FunfestMissionViewMessageTask *data = GFL_TCBExGetData(GFL_TCBExManagerAddTask(
         view->tcbManager, FunfestMissionView_MessageTask, sizeof(FunfestMissionViewMessageTask), 0));
 
@@ -1160,7 +1160,7 @@ static BOOL FunfestMissionView_OfferEntryPassPower(FunfestMissionView *view, Fun
     return FunfestMissionView_StartPassPower(view, passPower, FALSE, &view->pending);
 }
 
-static BOOL FunfestMissionView_OfferPassPower(FunfestMissionView *view, u32 passPower, StrBuf *name, int received) {
+static BOOL FunfestMissionView_OfferPassPower(FunfestMissionView *view, u32 passPower, StringBuf *name, int received) {
     GFL_WordSetSetStringBuffer(view->wordSet, 0, name, 2, 1, 2);
     return FunfestMissionView_StartPassPower(view, passPower, received, &view->pending);
 }

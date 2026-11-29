@@ -22,8 +22,8 @@ struct BeaconStatus {
     u8 records[BEACON_STATUS_RECORD_MAX];
     // The Pass Power that a beacon gave and its giver's name
     u32 givenPassPower;
-    StrBuf *givenName;
-    StrBuf *greeting;
+    StringBuf *givenName;
+    StringBuf *greeting;
 };
 
 BeaconStatus *BeaconStatus_Create(HeapID heapId, HeapID messageHeapId);
@@ -33,7 +33,7 @@ void BeaconStatus_Free(BeaconStatus *status);
 GameBeaconInfoTable *BeaconStatus_GetInfoTable(BeaconStatus *status);
 u8 BeaconStatus_GetLogTop(BeaconStatus *status);
 void BeaconStatus_SetLogTop(BeaconStatus *status, u8 value);
-StrBuf *BeaconStatus_GetGreeting(BeaconStatus *status);
+StringBuf *BeaconStatus_GetGreeting(BeaconStatus *status);
 u8 *BeaconStatus_GetGreetingChanged(BeaconStatus *status);
 
 #endif // POKEBW2_SYSTEM_NET_NET_BEACON_STATUS_H

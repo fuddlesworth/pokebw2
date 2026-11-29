@@ -30,8 +30,8 @@ typedef struct {
     HeapID heapId;
     TCB *vblankTcb;
     MusicalShotParam *param;
-    MusShotPhoto *photo;
-    MusShotInfo *info;
+    MusicalShotPhoto *photo;
+    MusicalShotInfo *info;
 } MusicalShotSystem;
 
 static BOOL MusicalShotSystem_Init(GameProc *proc, u32 *state, void *param, void *work);

@@ -16,34 +16,35 @@
 // Not referenced
 extern const u32 EASY_CHAT_INPUT_VIEW_CATEGORY_UNK_7198[3];
 
-PMSIVCategory *EasyChatInputViewCategory_Create(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk);
-void EasyChatInputViewCategory_Delete(PMSIVCategory *work);
-void EasyChatInputViewCategory_SetupGraphicDatas(PMSIVCategory *work, ArcTool *arc);
-void EasyChatInputViewCategory_VisibleCursor(PMSIVCategory *work, BOOL visible);
-void EasyChatInputViewCategory_MoveCursor(PMSIVCategory *work, u32 pos);
+EasyChatInputViewCategory *EasyChatInputViewCategory_Create(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                                            const EasyChatInputData *dwk);
+void EasyChatInputViewCategory_Delete(EasyChatInputViewCategory *work);
+void EasyChatInputViewCategory_SetupGraphicDatas(EasyChatInputViewCategory *work, ArcTool *arc);
+void EasyChatInputViewCategory_VisibleCursor(EasyChatInputViewCategory *work, BOOL visible);
+void EasyChatInputViewCategory_MoveCursor(EasyChatInputViewCategory *work, u32 pos);
 // Brightens the categories, and darkens them again
-void EasyChatInputViewCategory_StartEnableBG(PMSIVCategory *work);
-BOOL EasyChatInputViewCategory_WaitEnableBG(PMSIVCategory *work);
-void EasyChatInputViewCategory_StartDisableBG(PMSIVCategory *work);
-BOOL EasyChatInputViewCategory_WaitDisableBG(PMSIVCategory *work);
-void EasyChatInputViewCategory_SetDisableBG(PMSIVCategory *work);
-void EasyChatInputViewCategory_StartBrightDown(PMSIVCategory *work);
-BOOL EasyChatInputViewCategory_WaitBrightDown(PMSIVCategory *work);
+void EasyChatInputViewCategory_StartEnableBG(EasyChatInputViewCategory *work);
+BOOL EasyChatInputViewCategory_WaitEnableBG(EasyChatInputViewCategory *work);
+void EasyChatInputViewCategory_StartDisableBG(EasyChatInputViewCategory *work);
+BOOL EasyChatInputViewCategory_WaitDisableBG(EasyChatInputViewCategory *work);
+void EasyChatInputViewCategory_SetDisableBG(EasyChatInputViewCategory *work);
+void EasyChatInputViewCategory_StartBrightDown(EasyChatInputViewCategory *work);
+BOOL EasyChatInputViewCategory_WaitBrightDown(EasyChatInputViewCategory *work);
 // Fades the categories out and in, for the word window
-void EasyChatInputViewCategory_StartFadeOut(PMSIVCategory *work);
-BOOL EasyChatInputViewCategory_WaitFadeOut(PMSIVCategory *work);
-void EasyChatInputViewCategory_StartFadeIn(PMSIVCategory *work);
-BOOL EasyChatInputViewCategory_WaitFadeIn(PMSIVCategory *work);
+void EasyChatInputViewCategory_StartFadeOut(EasyChatInputViewCategory *work);
+BOOL EasyChatInputViewCategory_WaitFadeOut(EasyChatInputViewCategory *work);
+void EasyChatInputViewCategory_StartFadeIn(EasyChatInputViewCategory *work);
+BOOL EasyChatInputViewCategory_WaitFadeIn(EasyChatInputViewCategory *work);
 // Shows the groups or the initials, by the input's category mode
-void EasyChatInputViewCategory_ChangeModeBG(PMSIVCategory *work);
-void EasyChatInputViewCategory_ChangeModeScreen(PMSIVCategory *work);
-BOOL EasyChatInputViewCategory_WaitModeChange(PMSIVCategory *work);
-void EasyChatInputViewCategory_PrintSearchInput(PMSIVCategory *work);
+void EasyChatInputViewCategory_ChangeModeBG(EasyChatInputViewCategory *work);
+void EasyChatInputViewCategory_ChangeModeScreen(EasyChatInputViewCategory *work);
+BOOL EasyChatInputViewCategory_WaitModeChange(EasyChatInputViewCategory *work);
+void EasyChatInputViewCategory_PrintSearchInput(EasyChatInputViewCategory *work);
 // Scrolls the search's results in, printed, or out
-void EasyChatInputViewCategory_StartResultList(PMSIVCategory *work, BOOL show);
-BOOL EasyChatInputViewCategory_WaitResultList(PMSIVCategory *work, BOOL show);
+void EasyChatInputViewCategory_StartResultList(EasyChatInputViewCategory *work, BOOL show);
+BOOL EasyChatInputViewCategory_WaitResultList(EasyChatInputViewCategory *work, BOOL show);
 // Plays the cursor's animation of a category chosen
-void EasyChatInputViewCategory_StartCursorDecide(PMSIVCategory *work, u32 pos);
-BOOL EasyChatInputViewCategory_WaitCursorDecide(PMSIVCategory *work);
+void EasyChatInputViewCategory_StartCursorDecide(EasyChatInputViewCategory *work, u32 pos);
+BOOL EasyChatInputViewCategory_WaitCursorDecide(EasyChatInputViewCategory *work);
 
 #endif // POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_VIEW_CATEGORY_H

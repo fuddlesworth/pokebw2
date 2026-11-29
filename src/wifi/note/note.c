@@ -258,8 +258,8 @@ typedef struct {
     u8 lrEnabled;
     WifiNoteFriends friends;
     // The name and the Friend Code entered
-    StrBuf *name;
-    StrBuf *code;
+    StringBuf *name;
+    StringBuf *code;
     // The name that the name entry starts with
     const u16 *oldName;
     BOOL hasOldName;
@@ -273,13 +273,13 @@ typedef struct {
 
 typedef struct {
     WordSet *wordSet;
-    MsgData *messageData;
+    MessageData *messageData;
     ArcTool *arc;
     PrintWindow title;
-    StrBuf *titleString;
-    StrBuf *titleTemp;
-    StrBuf *str;
-    StrBuf *temp;
+    StringBuf *titleString;
+    StringBuf *titleTemp;
+    StringBuf *str;
+    StringBuf *temp;
     u32 padding24;
     TCBExManager *tcbManager;
     PrintStream *stream;
@@ -302,7 +302,7 @@ typedef struct {
     Font *font;
     u16 heapId;
     // The cursor's and the page tabs' blinking palettes
-    BlinkPalAnm *blink[2];
+    BlinkPaletteAnim *blink[2];
 } WifiNoteDraw;
 
 typedef struct {
@@ -316,9 +316,9 @@ typedef struct {
     NNSG2dScreenData *screen;
     PrintWindow messageWindow;
     u32 padding24[2];
-    StrBuf *messageString;
+    StringBuf *messageString;
     AppTaskMenuItem yesNoItems[2];
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
 } WifiNoteModeSelect;
 
@@ -353,12 +353,12 @@ typedef struct {
     u16 scrollDirection;
     WIFI_2DCSYS *charSystem;
     PrintWindow messageWindow;
-    StrBuf *messageString;
+    StringBuf *messageString;
     u32 padding114;
     // The menus of a friend met, and of one only registered by code
     AppTaskMenuItem menuItems[2][4];
     AppTaskMenuItem yesNoItems[2];
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     u32 menuType;
     s32 wait;
@@ -370,7 +370,7 @@ typedef struct {
 typedef struct {
     GameProcManager *procManager;
     NameEntryParam *nameParam;
-    CodeInParam *codeParam;
+    CodeInputParam *codeParam;
 } WifiNoteCodeInput;
 
 typedef struct {
@@ -495,8 +495,8 @@ static void WifiNote_CreateWindow(WifiNoteDraw *draw, PrintWindow *window, u8 bg
 static void WifiNoteData_Init(WifiNoteData *data, WifiNoteParam *param, HeapID heapId);
 static void WifiNoteData_Exit(WifiNoteData *data, WifiNoteParam *param);
 static void WifiNoteData_SetNext(WifiNoteData *data, u8 mode, u8 seq);
-static void WifiNoteData_SetEntered(WifiNoteData *data, const StrBuf *name, const StrBuf *code);
-static u32 WifiNoteData_AddFriend(WifiNoteData *data, StrBuf *code, StrBuf *name);
+static void WifiNoteData_SetEntered(WifiNoteData *data, const StringBuf *name, const StringBuf *code);
+static u32 WifiNoteData_AddFriend(WifiNoteData *data, StringBuf *code, StringBuf *name);
 static void WifiNoteData_SetOldName(WifiNoteData *data, const u16 *name);
 static void WifiNoteData_SetFriendPosition(WifiNoteData *data, s32 pos);
 static void WifiNoteData_MakeFriends(WifiNoteData *data);
@@ -526,7 +526,8 @@ static void WifiNoteDraw_ExitActors(WifiNoteDraw *draw);
 static void WifiNoteDraw_SetArrowsVisible(WifiNoteDraw *draw, BOOL visible);
 static void WifiNoteDraw_SetArrowsAnimating(WifiNoteDraw *draw, BOOL animating);
 static void WifiNoteDraw_StartArrowAnim(WifiNoteDraw *draw, u32 arrow, u16 sequence);
-static AppTaskMenu *WifiNote_CreateYesNoMenu(AppTaskMenuItem *items, AppTaskMenuRes **res, BOOL low, HeapID heapId);
+static AppTaskMenu *WifiNote_CreateYesNoMenu(AppTaskMenuItem *items, AppTaskMenuResource **res, BOOL low,
+                                             HeapID heapId);
 static s32 WifiNote_UpdateMenu(AppTaskMenu *menu);
 static void WifiNoteModeSelect_Init(WifiNoteModeSelect *select, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId);
 static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId);
@@ -657,7 +658,7 @@ static void WifiNoteInfoArea_Hide(WifiNoteInfoArea *area, WifiNoteDraw *draw);
 static void WifiNote_ClearScreenArea(WifiNoteDraw *draw, const WifiNoteScreenArea *area);
 static void WifiNoteFriendInfo_Print(PrintWindow *window, WifiNoteData *data, WifiNoteDraw *draw, u32 msg, u32 x, u32 y,
                                      u32 color);
-static u64 WifiNote_StringToFriendKey(const StrBuf *str, BOOL *valid);
+static u64 WifiNote_StringToFriendKey(const StringBuf *str, BOOL *valid);
 static BOOL WifiNote_IsNextPressed(WifiNoteData *data);
 static void WifiNoteDraw_InitBlink(WifiNoteDraw *draw, HeapID heapId);
 static void WifiNoteDraw_ExitBlink(WifiNoteDraw *draw);
@@ -681,7 +682,7 @@ static void WifiNoteDraw_ShowTitle(WifiNoteDraw *draw);
 static void WifiNoteDraw_ClearPrintWindows(WifiNoteDraw *draw);
 static void WifiNoteDraw_AddPrintWindow(WifiNoteDraw *draw, PrintWindow *window);
 static void WifiNoteDraw_FlushPrintWindows(WifiNoteDraw *draw);
-static void WifiNote_ShowWindow(BmpWin *window);
+static void WifiNote_ShowWindow(BmpWindow *window);
 static void WifiNoteFriendInfo_FreeTrainer(WifiNoteFriendInfo *info);
 
 // The most digits that WifiNote_StringToFriendKey reads. The compiler folds it into the code, but only a table is
@@ -896,12 +897,12 @@ static const WifiNoteWindowRect *sWifiNoteFriendInfoRects[8] = {
     sWifiNoteFriendInfoRects4, sWifiNoteFriendInfoRects5, sWifiNoteFriendInfoRects6, sWifiNoteFriendInfoRects7,
 };
 
-static inline void WifiNote_HideWindow(BmpWin *window) {
+static inline void WifiNote_HideWindow(BmpWindow *window) {
     BmpWindow_ClearScreen(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
-static inline void WifiNote_ShowWindowNow(BmpWin *window) {
+static inline void WifiNote_ShowWindowNow(BmpWindow *window) {
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
@@ -1040,7 +1041,7 @@ static void WifiNoteData_SetNext(WifiNoteData *data, u8 mode, u8 seq) {
     data->nextSequence = seq;
 }
 
-static void WifiNoteData_SetEntered(WifiNoteData *data, const StrBuf *name, const StrBuf *code) {
+static void WifiNoteData_SetEntered(WifiNoteData *data, const StringBuf *name, const StringBuf *code) {
     if (name != NULL) {
         GFL_StringBufCopy(data->name, name);
     }
@@ -1051,7 +1052,7 @@ static void WifiNoteData_SetEntered(WifiNoteData *data, const StrBuf *name, cons
 
 // Registers a friend by Friend Code in the first free place of the Wi-Fi list. Returns 0, or 1 when the code is
 // wrong and 2 when it is in the list already
-static u32 WifiNoteData_AddFriend(WifiNoteData *data, StrBuf *code, StrBuf *name) {
+static u32 WifiNoteData_AddFriend(WifiNoteData *data, StringBuf *code, StringBuf *name) {
     int i;
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
     u64 myKey = DWC_CreateFriendKey(WifiList_GetMyUserData(wifiList));
@@ -1326,7 +1327,7 @@ static void WifiNoteDraw_SetFriendCode(WifiNoteDraw *draw, u64 code) {
 static void WifiNoteDraw_SetFriendName(WifiNoteDraw *draw, WifiNoteData *data, u32 index, HeapID heapId) {
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
     PlayerInfo *playerInfo = PlayerInfo_Create(heapId);
-    StrBuf *name = GFL_StringBufCreate(10, heapId);
+    StringBuf *name = GFL_StringBufCreate(10, heapId);
 
     GFL_StringBufLoadString(name, WifiList_GetFriendName(wifiList, index));
     copyTrainerNameFromStringBuffer(playerInfo, name);
@@ -1407,7 +1408,8 @@ static void WifiNoteDraw_StartArrowAnim(WifiNoteDraw *draw, u32 arrow, u16 seque
 }
 
 // A yes/no menu at the bottom right, above the message window if low
-static AppTaskMenu *WifiNote_CreateYesNoMenu(AppTaskMenuItem *items, AppTaskMenuRes **res, BOOL low, HeapID heapId) {
+static AppTaskMenu *WifiNote_CreateYesNoMenu(AppTaskMenuItem *items, AppTaskMenuResource **res, BOOL low,
+                                             HeapID heapId) {
     AppTaskMenuInit init;
 
     init.heapId = heapId;
@@ -1592,8 +1594,8 @@ static void WifiNoteModeSelect_Exit(WifiNoteModeSelect *select, WifiNoteData *da
 static void WifiNoteModeSelect_InitDraw(WifiNoteModeSelect *select, WifiNoteData *data, WifiNoteDraw *draw,
                                         HeapID heapId) {
     int i;
-    StrBuf *str;
-    StrBuf *temp;
+    StringBuf *str;
+    StringBuf *temp;
 
     WifiNote_CreateWindow(draw, &select->menuWindow, 3, 4, 5, 24, 20, 10, 1, 0);
     WifiNote_CreateWindow(draw, &select->messageWindow, 1, 2, 19, 27, 4, 10, 172, 0);
@@ -1739,7 +1741,7 @@ static void WifiNoteModeSelect_Hide(WifiNoteModeSelect *select, WifiNoteDraw *dr
 }
 
 static void WifiNoteModeSelect_StartMessage(WifiNoteModeSelect *select, WifiNoteDraw *draw, u32 msg, HeapID heapId) {
-    StrBuf *temp;
+    StringBuf *temp;
 
     if (draw->stream != NULL) {
         PrintStream_Delete(draw->stream);
@@ -2523,7 +2525,7 @@ static void WifiNoteFriendList_RequestScroll(WifiNoteFriendList *list, WifiNoteD
 }
 
 static void WifiNoteFriendList_StartMessage(WifiNoteFriendList *list, WifiNoteDraw *draw, u32 msg, HeapID heapId) {
-    StrBuf *temp;
+    StringBuf *temp;
 
     if (draw->stream != NULL) {
         PrintStream_Delete(draw->stream);
@@ -2689,7 +2691,7 @@ static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WIFI_2DCSYS *cha
     u16 colors[3];
     u32 view;
     u32 gender;
-    StrBuf *name;
+    StringBuf *name;
     u32 pos = friendPosition;
 
     colors[0] = 0x14c0;
@@ -2908,7 +2910,8 @@ static s32 WifiNoteMyCode_Input(WifiNoteMyCode *myCode, WifiNoteData *data) {
 }
 
 // Prints a Friend Code's twelve digits from the right, one digit to a tile, in groups of four
-static inline void WifiNoteMyCode_PrintCode(PrintWindow *window, StrBuf *str, u64 code, PrintQueue *queue, Font *font) {
+static inline void WifiNoteMyCode_PrintCode(PrintWindow *window, StringBuf *str, u64 code, PrintQueue *queue,
+                                            Font *font) {
     u16 digits[10] = { L'0', L'1', L'2', L'3', L'4', L'5', L'6', L'7', L'8', L'9' };
     int gap = 0;
     u8 width = BmpWindow_GetSizeX(window->window);
@@ -2927,8 +2930,8 @@ static inline void WifiNoteMyCode_PrintCode(PrintWindow *window, StrBuf *str, u6
 }
 
 static void WifiNoteMyCode_InitDraw(WifiNoteMyCode *myCode, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId) {
-    StrBuf *str;
-    StrBuf *temp;
+    StringBuf *str;
+    StringBuf *temp;
     u64 code;
 
     WifiNote_CreateWindow(draw, &myCode->messageWindow, 3, 2, 10, 30, 8, 10, 1, 0);
@@ -3523,7 +3526,7 @@ static void WifiNoteFriendInfo_Print(PrintWindow *window, WifiNoteData *data, Wi
 }
 
 // Reads a Friend Code of ASCII or full-width digits. valid is whether the whole string was read
-static u64 WifiNote_StringToFriendKey(const StrBuf *str, BOOL *valid) {
+static u64 WifiNote_StringToFriendKey(const StringBuf *str, BOOL *valid) {
     u16 terminator = GFL_StringBufGetTerminator();
     const u16 *chars = GFL_StringBufGetStringPtr(str);
     u64 key = 0;
@@ -3805,7 +3808,7 @@ static void WifiNoteDraw_FlushPrintWindows(WifiNoteDraw *draw) {
     }
 }
 
-static void WifiNote_ShowWindow(BmpWin *window) {
+static void WifiNote_ShowWindow(BmpWindow *window) {
     BmpWindow_FlushMap(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }

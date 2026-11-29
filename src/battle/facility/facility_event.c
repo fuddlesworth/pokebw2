@@ -31,15 +31,15 @@ typedef struct {
     u32 *result;
     u32 *choice;
     u8 *picked;
-    PokeParty *party;
-    PokeParty *entered;
+    PokemonParty *party;
+    PokemonParty *entered;
 } BattleInstPokemonSelectWork;
 
 typedef struct {
     GameSystem *gsys;
     VecFx32 pos;
-    ActorMsgWin *messageWindow;
-    StrBuf *stringBuffer;
+    ActorMessageWindow *messageWindow;
+    StringBuf *stringBuffer;
     u32 unk18;
 } BattleInstTrainerMessageWork;
 
@@ -47,8 +47,8 @@ static GameEventReturnCode EventBattleInstPokemonSelect_Callback(GameEvent *even
 static GameEventReturnCode EventBattleInstTrainerMessage_Callback(GameEvent *event, u32 *state, void *data);
 
 GameEvent *EventBattleInstPokemonSelect_Create(GameSystem *gsys, u32 battleType, u32 mode, u32 regulationId,
-                                               PokeParty *party, u8 *picked, u32 *choice, u32 *result,
-                                               PokeParty *entered) {
+                                               PokemonParty *party, u8 *picked, u32 *choice, u32 *result,
+                                               PokemonParty *entered) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventBattleInstPokemonSelect_Callback, sizeof(BattleInstPokemonSelectWork));
@@ -56,7 +56,7 @@ GameEvent *EventBattleInstPokemonSelect_Create(GameSystem *gsys, u32 battleType,
     PokemonListParam *partyParam;
     PokemonStatusParam *summaryParam;
     GameData *gameData;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
 
     work->gsys = gsys;
     work->field = field;
@@ -135,14 +135,14 @@ static GameEventReturnCode EventBattleInstPokemonSelect_Callback(GameEvent *even
 GameEvent *EventBattleInstTrainerMessage_Create(GameSystem *gsys, BSubwayTrainer *trainers, u32 index, u16 actorId) {
     GameEvent *event;
     GameData *gameData = GSYS_GetGameData(gsys);
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(GSYS_GetField(gsys));
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(GSYS_GetField(gsys));
     BattleInstTrainerMessageWork *work;
 
     event = GameEvent_Create(gsys, NULL, EventBattleInstTrainerMessage_Callback, sizeof(BattleInstTrainerMessageWork));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     if (trainers->message.type == 0xffff) {
-        MsgData *messageData;
+        MessageData *messageData;
 
         work->stringBuffer = GFL_StringBufCreate(0x5c, HEAPID_GAMEEVENT);
         messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES,

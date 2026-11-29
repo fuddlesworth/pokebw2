@@ -13,7 +13,7 @@ news. Each file is a list of its archive's members, in order:
 - news.json: the news that a board shows while its event flag is set, a GimmickGateBoardEntry each, which
   GimmickGate_FindBoardEntry and GimmickGate_FindListEntry search.
 Zones are their ZONE_* constants, directions DIR_*, versions VERSION_* (null for both) and flags their constants of
-generated/flags.txt; messages are numbers of the system text bank 0x2b, which the boards' ElboardMessageArg names.
+generated/flags.txt; messages are numbers of the system text bank 0x2b, which the boards' ElectronicBoardMessageArg names.
 
 Both versions have the same files. gate_boards.schema.json describes the fields.
 """

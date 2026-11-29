@@ -12,13 +12,14 @@ void MAT2_SetScaleRot(MtxFx22 *mtx, u16 rotation, fx32 scaleX, fx32 scaleY, u8 r
     MTX_ScaleApply22(mtx, mtx, FX_Inv(scaleX), FX_Inv(scaleY));
 }
 
-void CalculationSphere_Set(CalcSphere *sphere, const VecFx32 *center, fx32 radius) {
+void CalculationSphere_Set(CalculationSphere *sphere, const VecFx32 *center, fx32 radius) {
     sphere->center = *center;
     sphere->radius = radius;
 }
 
-BOOL CalculationCapsule_HitSphere(const CalcCapsule *capsule, const CalcSphere *sphere, CalcHitResult *result) {
-    CalcHitResult hit;
+BOOL CalculationCapsule_HitSphere(const CalculationCapsule *capsule, const CalculationSphere *sphere,
+                                  CalculationHitResult *result) {
+    CalculationHitResult hit;
     VecFx32 segment;
     VecFx32 toCenter;
     VecFx32 diff;
@@ -57,7 +58,7 @@ BOOL CalculationCapsule_HitSphere(const CalcCapsule *capsule, const CalcSphere *
     return hit.hit;
 }
 
-void CalculationCapsule_Set(CalcCapsule *capsule, const VecFx32 *start, const VecFx32 *end, fx32 radius) {
+void CalculationCapsule_Set(CalculationCapsule *capsule, const VecFx32 *start, const VecFx32 *end, fx32 radius) {
     capsule->start = *start;
     capsule->end = *end;
     capsule->radius = radius;

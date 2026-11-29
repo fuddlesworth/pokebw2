@@ -355,7 +355,7 @@ static void FunfestMissionAppDraw_InitWindows(FunfestMissionApp *work, u32 mode)
     GFL_ArcToolFree(arc);
 }
 
-void FunfestMissionAppDraw_Print(FunfestMissionApp *work, int window, u32 x, u32 y, StrBuf *stringBuffer, u32 align,
+void FunfestMissionAppDraw_Print(FunfestMissionApp *work, int window, u32 x, u32 y, StringBuf *stringBuffer, u32 align,
                                  u16 color) {
     PrintStringAligned(&work->windows[window], work->printQueue, x, y, stringBuffer, work->font, color, align);
 }
@@ -685,10 +685,10 @@ static void FunfestMissionAppDraw_StartMessage(FunfestMissionApp *work, int wind
     }
     if (message == FUNFEST_MISSION_APP_MESSAGE_ITEM) {
         PlayerInfo *playerInfo = GetGameDataPlayerInfo(work->param->gameData);
-        StrBuf *name = GFL_StringBufCreate(64, work->heapId);
+        StringBuf *name = GFL_StringBufCreate(64, work->heapId);
         int count;
         int room;
-        StrBuf *format;
+        StringBuf *format;
 
         textCopy(playerInfo->name, name);
         GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
@@ -705,7 +705,7 @@ static void FunfestMissionAppDraw_StartMessage(FunfestMissionApp *work, int wind
         GFL_StringBufFree(format);
         BagSave_AddItem(GameData_GetBag(work->param->gameData), work->result.item, count, work->heapId);
     } else if (message == FUNFEST_MISSION_APP_MESSAGE_ITEM_NO_ROOM) {
-        StrBuf *format;
+        StringBuf *format;
 
         loadItemsNameToStringBuffer(work->wordSet, 0, work->result.item);
         work->message = GFL_StringBufCreate(256, work->heapId);
@@ -714,10 +714,10 @@ static void FunfestMissionAppDraw_StartMessage(FunfestMissionApp *work, int wind
         GFL_StringBufFree(format);
     } else if (message == FUNFEST_MISSION_APP_MESSAGE_ITEM2) {
         PlayerInfo *playerInfo = GetGameDataPlayerInfo(work->param->gameData);
-        StrBuf *name = GFL_StringBufCreate(64, work->heapId);
+        StringBuf *name = GFL_StringBufCreate(64, work->heapId);
         int count;
         int room;
-        StrBuf *format;
+        StringBuf *format;
 
         textCopy(playerInfo->name, name);
         GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
@@ -734,7 +734,7 @@ static void FunfestMissionAppDraw_StartMessage(FunfestMissionApp *work, int wind
         GFL_StringBufFree(format);
         BagSave_AddItem(GameData_GetBag(work->param->gameData), work->result.item2, count, work->heapId);
     } else if (message == FUNFEST_MISSION_APP_MESSAGE_ITEM2_NO_ROOM) {
-        StrBuf *format;
+        StringBuf *format;
 
         loadItemsNameToStringBuffer(work->wordSet, 0, work->result.item2);
         work->message = GFL_StringBufCreate(256, work->heapId);
@@ -743,9 +743,9 @@ static void FunfestMissionAppDraw_StartMessage(FunfestMissionApp *work, int wind
         GFL_StringBufFree(format);
     } else if (message == FUNFEST_MISSION_APP_MESSAGE_LEVEL_ALONE) {
         PlayerInfo *playerInfo = GetGameDataPlayerInfo(work->param->gameData);
-        StrBuf *name = GFL_StringBufCreate(64, work->heapId);
-        StrBuf *side;
-        StrBuf *format;
+        StringBuf *name = GFL_StringBufCreate(64, work->heapId);
+        StringBuf *side;
+        StringBuf *format;
 
         textCopy(playerInfo->name, name);
         GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
@@ -761,10 +761,10 @@ static void FunfestMissionAppDraw_StartMessage(FunfestMissionApp *work, int wind
         GFL_StringBufFree(side);
         GFL_StringBufFree(format);
     } else if (message == FUNFEST_MISSION_APP_MESSAGE_LEVEL) {
-        StrBuf *side = GFL_MessageDataLoadStringBufferNew(
+        StringBuf *side = GFL_MessageDataLoadStringBufferNew(
             work->messageData[0],
             sFunfestMissionAppDrawMessages[work->result.isBlack + FUNFEST_MISSION_APP_MESSAGE_WHITE]);
-        StrBuf *format;
+        StringBuf *format;
 
         GFL_WordSetSetStringBuffer(work->wordSet, 0, side, 0, 1, 2);
         WordSetNumber(work->wordSet, 1, work->result.levels, 3, 0, TRUE);
@@ -800,7 +800,7 @@ void FunfestMissionAppDraw_ShowMessage(FunfestMissionApp *work, int window, int 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[window].window), 15);
     BmpWindow_FlushChar(work->windows[window].window);
     if (!stream) {
-        StrBuf *stringBuffer =
+        StringBuf *stringBuffer =
             GFL_MessageDataLoadStringBufferNew(work->messageData[0], sFunfestMissionAppDrawMessages[message]);
 
         FunfestMissionAppDraw_Print(work, window, 120, 0, stringBuffer, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));

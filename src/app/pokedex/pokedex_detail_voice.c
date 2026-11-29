@@ -119,14 +119,14 @@ typedef struct {
     CellActorUnit *unit;
     Font *font;
     PrintQueue *printQueue;
-    BmpWin *nameWindow;
+    BmpWindow *nameWindow;
     BOOL nameFlushPending;
     // The wave's window's screen, its scroll within a column and the column at its left edge
     u16 *waveScreen;
     s16 waveScroll;
     s16 waveColumn;
     BOOL waveScreenPending;
-    BmpWin *waveWindow;
+    BmpWindow *waveWindow;
     u8 waveWait;
     // The Pokémon whose cry the wave shows
     u16 waveSpecies;
@@ -686,7 +686,7 @@ static void PokedexDetailVoice_CreatePokemon(PokedexDetailVoiceParam *param, Pok
                                              PokedexDetailCommon *common, int index) {
     u16 species = PokedexDetailCommon_GetSpecies(common);
     u32 personality = 0;
-    PokeDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
+    PokemonDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
     u32 sex;
     u32 rare;
     u32 form;
@@ -823,7 +823,7 @@ static void PokedexDetailVoice_FreeName(PokedexDetailVoiceParam *param, PokedexD
 
 static void PokedexDetailVoice_PrintName(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *work,
                                          PokedexDetailCommon *common) {
-    StrBuf *name =
+    StringBuf *name =
         GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, PokedexDetailCommon_GetSpecies(common));
     u16 width = GFL_FontGetBlockWidth(name, work->font, 0);
     int windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->nameWindow));
@@ -954,7 +954,7 @@ static void PokedexDetailVoice_CheckInput(PokedexDetailVoiceParam *param, Pokede
     }
 
     if (play) {
-        PokeDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
+        PokemonDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
         u16 species = PokedexDetailCommon_GetSpecies(common);
         u32 form;
         u32 sex;

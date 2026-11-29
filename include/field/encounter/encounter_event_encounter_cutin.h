@@ -7,7 +7,7 @@
 #include "struct_decls.h"
 #include "system/game/game_event.h"
 
-GameEvent *EventFieldEffect_CreateBattleCutin(GameSystem *gsys, Fld3DCi *ci, u32 selection, u32 param);
+GameEvent *EventFieldEffect_CreateBattleCutin(GameSystem *gsys, Field3DCutin *ci, u32 selection, u32 param);
 
 // The encounter effects' create functions, called with the field
 GameEvent *EventEncounterEffectCutin_Create01(GameSystem *gsys, Field *field, u32 param);

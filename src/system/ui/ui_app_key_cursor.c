@@ -85,7 +85,7 @@ void KeyCursor_Draw(KeyCursor *cursor, GFLBitmap *bitmap, u16 bgColor) {
     GFL_BitmapCopyArea(cursor->bitmap, bitmap, 0, 2, x, y + cursor->frame, CURSOR_WIDTH, CURSOR_HEIGHT, 0);
 }
 
-void KeyCursor_Update(KeyCursor *cursor, PrintStream *stream, BmpWin *window) {
+void KeyCursor_Update(KeyCursor *cursor, PrintStream *stream, BmpWindow *window) {
     BOOL pressed;
 
     switch (PrintStream_GetState(stream)) {
@@ -120,7 +120,7 @@ void KeyCursor_Update(KeyCursor *cursor, PrintStream *stream, BmpWin *window) {
     }
 }
 
-BOOL KeyCursor_UpdateWait(KeyCursor *cursor, BmpWin *window) {
+BOOL KeyCursor_UpdateWait(KeyCursor *cursor, BmpWindow *window) {
     BOOL pressed = FALSE;
 
     if (cursor->keys) {

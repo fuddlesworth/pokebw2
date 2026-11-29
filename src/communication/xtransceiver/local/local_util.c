@@ -94,34 +94,34 @@ enum {
 #define PARTY_COLUMNS 2
 
 // The return button of the touch bar
-struct LocalTvtReturnIcon {
+struct LocalXtransceiverReturnIcon {
     CellActor *actor;
     u32 palette;
     u32 chars;
     u32 cellAnims;
 };
 
-struct LocalTvtBG {
+struct LocalXtransceiverBG {
     TCB *vblankTask;
 };
 
-struct LocalTvtReturnBar {
-    LocalTvtReturnIcon icon;
+struct LocalXtransceiverReturnBar {
+    LocalXtransceiverReturnIcon icon;
     BOOL active;
     BOOL pressed;
     u32 chars;
 };
 
-struct LocalTvtSeq {
+struct LocalXtransceiverSequence {
     LocalXtransceiverSequenceFunction func;
     int step;
     void *work;
     u32 unk0c;
 };
 
-struct LocalTvtMenu {
-    LocalTvtMenuSetup setup;
-    BmpWin *windows[LOCAL_XTRANSCEIVER_TOPIC_MAX];
+struct LocalXtransceiverMenu {
+    LocalXtransceiverMenuSetup setup;
+    BmpWindow *windows[LOCAL_XTRANSCEIVER_TOPIC_MAX];
     int selected;
     int seq;
     BOOL end;
@@ -131,15 +131,15 @@ struct LocalTvtMenu {
     u16 paletteAnim[16];
     u16 timer;
     u16 angle;
-    LocalTvtReturnIcon icon;
-    LocalTvtKeyTouch *input;
+    LocalXtransceiverReturnIcon icon;
+    LocalXtransceiverKeyTouch *input;
 };
 
-struct LocalTvtPokeSelect {
-    LocalTvtPokeSelectSetup setup;
+struct LocalXtransceiverPokemonSelect {
+    LocalXtransceiverPokemonSelectSetup setup;
     // LOCAL_TVT_POKE_SELECT_*
     u32 result;
-    LocalTvtReturnBar *returnBar;
+    LocalXtransceiverReturnBar *returnBar;
     u32 chars;
     u16 palette[16];
     u16 paletteSelected[16];
@@ -152,8 +152,8 @@ struct LocalTvtPokeSelect {
     BOOL active;
     // The player touched an egg, which shows the cursor on it for half a pulse
     BOOL touched;
-    LocalTvtKeyTouch *input;
-    BmpWin *windows[PARTY_MAX];
+    LocalXtransceiverKeyTouch *input;
+    BmpWindow *windows[PARTY_MAX];
     CellActor *icons[PARTY_MAX];
     u16 iconCellAnims;
     u16 iconPalette;
@@ -164,20 +164,20 @@ struct LocalTvtPokeSelect {
     BOOL show;
 };
 
-struct LocalTvtKeyTouch {
+struct LocalXtransceiverKeyTouch {
     u32 unk00;
     BOOL touchMode;
     BOOL decided;
-    LocalTvtKeyTouchSetup setup;
+    LocalXtransceiverKeyTouchSetup setup;
 };
 
 static void LocalXtransceiverBG_VBlank(TCB *tcb, void *data);
-static void LocalXtransceiverReturnBar_SetVisible(LocalTvtReturnBar *bar, BOOL visible);
-static void LocalXtransceiverReturnBar_SetActive(LocalTvtReturnBar *bar, BOOL active);
+static void LocalXtransceiverReturnBar_SetVisible(LocalXtransceiverReturnBar *bar, BOOL visible);
+static void LocalXtransceiverReturnBar_SetActive(LocalXtransceiverReturnBar *bar, BOOL active);
 static int LocalXtransceiverMenu_Touch(void *work);
 static int LocalXtransceiverMenu_Key(void *work);
 static void LocalXtransceiverMenu_Draw(void *work, BOOL touchMode);
-static void LocalXtransceiverPokemonSelect_DrawPanels(LocalTvtPokeSelect *select, BOOL cursor);
+static void LocalXtransceiverPokemonSelect_DrawPanels(LocalXtransceiverPokemonSelect *select, BOOL cursor);
 static void LocalXtransceiverPokemonSelect_GetGridPosition(int index, s16 *row, s16 *column);
 static void LocalXtransceiverPokemonSelect_GetGridSize(int index, u32 count, s16 *rows, s16 *columns);
 static int LocalXtransceiverPokemonSelect_Touch(void *work);
@@ -186,13 +186,13 @@ static void LocalXtransceiverPokemonSelect_Draw(void *work, BOOL touchMode);
 static void LocalXtransceiverPokemonSelect_VBlank(TCB *tcb, void *data);
 static void LocalXtransceiverUtil_BlendPalette(NNS_GFD_DST_TYPE type, u16 *dest, u16 angle, u32 palette,
                                                const u16 *from, const u16 *to);
-static void LocalXtransceiverReturnIcon_Init(LocalTvtReturnIcon *icon, CellActorUnit *unit, HeapID heapId);
-static void LocalXtransceiverReturnIcon_Exit(LocalTvtReturnIcon *icon);
-static CellActor *LocalXtransceiverReturnIcon_GetActor(LocalTvtReturnIcon *icon);
-static void LocalXtransceiverKeyTouch_Reset(LocalTvtKeyTouch *input);
-static int LocalXtransceiverKeyTouch_CallTouch(LocalTvtKeyTouch *input);
-static int LocalXtransceiverKeyTouch_CallKey(LocalTvtKeyTouch *input);
-static void LocalXtransceiverKeyTouch_CallDraw(LocalTvtKeyTouch *input);
+static void LocalXtransceiverReturnIcon_Init(LocalXtransceiverReturnIcon *icon, CellActorUnit *unit, HeapID heapId);
+static void LocalXtransceiverReturnIcon_Exit(LocalXtransceiverReturnIcon *icon);
+static CellActor *LocalXtransceiverReturnIcon_GetActor(LocalXtransceiverReturnIcon *icon);
+static void LocalXtransceiverKeyTouch_Reset(LocalXtransceiverKeyTouch *input);
+static int LocalXtransceiverKeyTouch_CallTouch(LocalXtransceiverKeyTouch *input);
+static int LocalXtransceiverKeyTouch_CallKey(LocalXtransceiverKeyTouch *input);
+static void LocalXtransceiverKeyTouch_CallDraw(LocalXtransceiverKeyTouch *input);
 
 static const TouchRect sLocalXtransceiverReturnBarRects[] = {
     { 168, 192, 224, 248 },
@@ -237,8 +237,8 @@ u32 LocalXtransceiverUtil_GetTime(GameData *gameData) {
     return LOCAL_XTRANSCEIVER_TIME_NIGHT;
 }
 
-LocalTvtBG *LocalXtransceiverBG_Create(GameData *gameData, HeapID heapId, u32 swapPalette) {
-    LocalTvtBG *bg = GFL_HeapAllocate(heapId, sizeof(LocalTvtBG), TRUE, "local_tvt_util.c", 126);
+LocalXtransceiverBG *LocalXtransceiverBG_Create(GameData *gameData, HeapID heapId, u32 swapPalette) {
+    LocalXtransceiverBG *bg = GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverBG), TRUE, "local_tvt_util.c", 126);
     BOOL isMale = TRUE;
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TVT, heapId);
@@ -264,7 +264,7 @@ LocalTvtBG *LocalXtransceiverBG_Create(GameData *gameData, HeapID heapId, u32 sw
     return bg;
 }
 
-void LocalXtransceiverBG_Free(LocalTvtBG *bg) {
+void LocalXtransceiverBG_Free(LocalXtransceiverBG *bg) {
     GFL_TCBRemove(bg->vblankTask);
     GFL_HeapFree(bg);
 }
@@ -275,8 +275,9 @@ static void LocalXtransceiverBG_VBlank(TCB *tcb, void *data) {
     GFL_BGSystemMoveBG(BG_MAIN_NOISE, BG_MOVE_SET_Y, GFL_RandomLCAlt(256));
 }
 
-LocalTvtReturnBar *LocalXtransceiverReturnBar_Create(CellActorUnit *unit, HeapID heapId) {
-    LocalTvtReturnBar *bar = GFL_HeapAllocate(heapId, sizeof(LocalTvtReturnBar), TRUE, "local_tvt_util.c", 226);
+LocalXtransceiverReturnBar *LocalXtransceiverReturnBar_Create(CellActorUnit *unit, HeapID heapId) {
+    LocalXtransceiverReturnBar *bar =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverReturnBar), TRUE, "local_tvt_util.c", 226);
     ArcTool *arc;
     NNSG2dScreenData *screen;
     void *file;
@@ -300,7 +301,7 @@ LocalTvtReturnBar *LocalXtransceiverReturnBar_Create(CellActorUnit *unit, HeapID
     return bar;
 }
 
-void LocalXtransceiverReturnBar_Free(LocalTvtReturnBar *bar) {
+void LocalXtransceiverReturnBar_Free(LocalXtransceiverReturnBar *bar) {
     GFL_BGSystemFreeCharMemory(BG_SUB_PANEL, (u16)bar->chars, (u16)(bar->chars >> 16));
     LocalXtransceiverReturnIcon_Exit(&bar->icon);
     GFL_BGSystemClearBG(BG_SUB_PANEL);
@@ -308,7 +309,7 @@ void LocalXtransceiverReturnBar_Free(LocalTvtReturnBar *bar) {
     GFL_HeapFree(bar);
 }
 
-void LocalXtransceiverReturnBar_Main(LocalTvtReturnBar *bar) {
+void LocalXtransceiverReturnBar_Main(LocalXtransceiverReturnBar *bar) {
     if (bar->active) {
         int touched = GFL_HIDGetTouchPressedRect(sLocalXtransceiverReturnBarRects);
         BOOL pressed = FALSE;
@@ -328,20 +329,20 @@ void LocalXtransceiverReturnBar_Main(LocalTvtReturnBar *bar) {
     }
 }
 
-static void LocalXtransceiverReturnBar_SetVisible(LocalTvtReturnBar *bar, BOOL visible) {
+static void LocalXtransceiverReturnBar_SetVisible(LocalXtransceiverReturnBar *bar, BOOL visible) {
     CellActor_SetVisible(LocalXtransceiverReturnIcon_GetActor(&bar->icon), visible);
     GFL_BGSystemSetBGEnabled(BG_SUB_PANEL, visible);
 }
 
-BOOL LocalXtransceiverReturnBar_IsPressed(LocalTvtReturnBar *bar) {
+BOOL LocalXtransceiverReturnBar_IsPressed(LocalXtransceiverReturnBar *bar) {
     return bar->pressed;
 }
 
-BOOL LocalXtransceiverReturnBar_IsAnimEnd(LocalTvtReturnBar *bar) {
+BOOL LocalXtransceiverReturnBar_IsAnimEnd(LocalXtransceiverReturnBar *bar) {
     return !CellActor_IsAnimActive(LocalXtransceiverReturnIcon_GetActor(&bar->icon));
 }
 
-static void LocalXtransceiverReturnBar_SetActive(LocalTvtReturnBar *bar, BOOL active) {
+static void LocalXtransceiverReturnBar_SetActive(LocalXtransceiverReturnBar *bar, BOOL active) {
     bar->active = active;
     if (active) {
         CellActor_SetSequence(LocalXtransceiverReturnIcon_GetActor(&bar->icon), RETURN_SEQUENCE_ACTIVE);
@@ -350,45 +351,48 @@ static void LocalXtransceiverReturnBar_SetActive(LocalTvtReturnBar *bar, BOOL ac
     }
 }
 
-LocalTvtSeq *LocalXtransceiverSequence_Create(void *work, LocalXtransceiverSequenceFunction func, HeapID heapId) {
-    LocalTvtSeq *seq = GFL_HeapAllocate(heapId, sizeof(LocalTvtSeq), TRUE, "local_tvt_util.c", 428);
+LocalXtransceiverSequence *LocalXtransceiverSequence_Create(void *work, LocalXtransceiverSequenceFunction func,
+                                                            HeapID heapId) {
+    LocalXtransceiverSequence *seq =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverSequence), TRUE, "local_tvt_util.c", 428);
 
     seq->work = work;
     LocalXtransceiverSequence_SetNext(seq, func);
     return seq;
 }
 
-void LocalXtransceiverSequence_Free(LocalTvtSeq *seq) {
+void LocalXtransceiverSequence_Free(LocalXtransceiverSequence *seq) {
     GFL_HeapFree(seq);
 }
 
-void LocalXtransceiverSequence_Main(LocalTvtSeq *seq) {
+void LocalXtransceiverSequence_Main(LocalXtransceiverSequence *seq) {
     if (seq->func != NULL) {
         seq->func(seq, &seq->step, seq->work);
     }
 }
 
-BOOL LocalXtransceiverSequence_IsEnd(LocalTvtSeq *seq) {
+BOOL LocalXtransceiverSequence_IsEnd(LocalXtransceiverSequence *seq) {
     return seq->func == NULL;
 }
 
-void LocalXtransceiverSequence_SetNext(LocalTvtSeq *seq, LocalXtransceiverSequenceFunction func) {
+void LocalXtransceiverSequence_SetNext(LocalXtransceiverSequence *seq, LocalXtransceiverSequenceFunction func) {
     seq->func = func;
     seq->step = 0;
 }
 
-void LocalXtransceiverSequence_End(LocalTvtSeq *seq) {
+void LocalXtransceiverSequence_End(LocalXtransceiverSequence *seq) {
     LocalXtransceiverSequence_SetNext(seq, NULL);
 }
 
-LocalTvtMenu *LocalXtransceiverMenu_Create(const LocalTvtMenuSetup *setup, HeapID heapId) {
-    LocalTvtMenu *menu = GFL_HeapAllocate(heapId, sizeof(LocalTvtMenu), TRUE, "local_tvt_util.c", 545);
+LocalXtransceiverMenu *LocalXtransceiverMenu_Create(const LocalXtransceiverMenuSetup *setup, HeapID heapId) {
+    LocalXtransceiverMenu *menu =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverMenu), TRUE, "local_tvt_util.c", 545);
     ArcTool *arc;
     NNSG2dPaletteData *paletteData;
     void *file;
     const u16 *colors;
     CellActorPosition pos;
-    LocalTvtKeyTouchSetup inputSetup;
+    LocalXtransceiverKeyTouchSetup inputSetup;
     int i;
 
     menu->setup = *setup;
@@ -430,7 +434,7 @@ LocalTvtMenu *LocalXtransceiverMenu_Create(const LocalTvtMenuSetup *setup, HeapI
     return menu;
 }
 
-void LocalXtransceiverMenu_Free(LocalTvtMenu *menu) {
+void LocalXtransceiverMenu_Free(LocalXtransceiverMenu *menu) {
     int i;
 
     LocalXtransceiverKeyTouch_Free(menu->input);
@@ -443,7 +447,7 @@ void LocalXtransceiverMenu_Free(LocalTvtMenu *menu) {
     GFL_HeapFree(menu);
 }
 
-void LocalXtransceiverMenu_Main(LocalTvtMenu *menu) {
+void LocalXtransceiverMenu_Main(LocalXtransceiverMenu *menu) {
     int i;
 
     switch (menu->seq) {
@@ -456,7 +460,7 @@ void LocalXtransceiverMenu_Main(LocalTvtMenu *menu) {
             GFL_BGSystemUploadStdPalette(BG_SUB_WINDOW, menu->paletteSelected, sizeof(menu->paletteSelected),
                                          PALETTE_SELECTED * 0x20);
             for (i = 0; i < menu->setup.count; i++) {
-                BmpWin *window = menu->windows[i];
+                BmpWindow *window = menu->windows[i];
                 u8 x = BmpWindow_GetPositionX(window) - 1;
                 u8 y = BmpWindow_GetPositionY(window) - 1;
                 u8 width = BmpWindow_GetSizeX(window) + 2;
@@ -475,7 +479,7 @@ void LocalXtransceiverMenu_Main(LocalTvtMenu *menu) {
                                            menu->palette, menu->paletteSelected);
         break;
     case LOCAL_XTRANSCEIVER_MENU_FLASH: {
-        BmpWin *window = menu->windows[menu->selected];
+        BmpWindow *window = menu->windows[menu->selected];
         u8 x = BmpWindow_GetPositionX(window) - 1;
         u8 y = BmpWindow_GetPositionY(window) - 1;
         u8 width = BmpWindow_GetSizeX(window) + 2;
@@ -500,16 +504,16 @@ void LocalXtransceiverMenu_Main(LocalTvtMenu *menu) {
     }
 }
 
-BOOL LocalXtransceiverMenu_IsEnd(LocalTvtMenu *menu) {
+BOOL LocalXtransceiverMenu_IsEnd(LocalXtransceiverMenu *menu) {
     return menu->end;
 }
 
-u32 LocalXtransceiverMenu_GetSelected(LocalTvtMenu *menu) {
+u32 LocalXtransceiverMenu_GetSelected(LocalXtransceiverMenu *menu) {
     return menu->selected;
 }
 
 static int LocalXtransceiverMenu_Touch(void *work) {
-    LocalTvtMenu *menu = work;
+    LocalXtransceiverMenu *menu = work;
     int index = GFL_HIDGetTouchPressedRect(sLocalXtransceiverMenuRects);
 
     if (index != TOUCH_RECT_NONE && index < menu->setup.count) {
@@ -522,7 +526,7 @@ static int LocalXtransceiverMenu_Touch(void *work) {
 
 // The B button picks the last topic, which says goodbye
 static int LocalXtransceiverMenu_Key(void *work) {
-    LocalTvtMenu *menu = work;
+    LocalXtransceiverMenu *menu = work;
     BOOL moved = FALSE;
     BOOL decided = FALSE;
     int i;
@@ -551,7 +555,7 @@ static int LocalXtransceiverMenu_Key(void *work) {
     if (moved) {
         for (i = 0; i < menu->setup.count; i++) {
             u8 palette = PALETTE_SELECTED;
-            BmpWin *window;
+            BmpWindow *window;
             u8 x;
             u8 y;
             u8 width;
@@ -580,12 +584,12 @@ static int LocalXtransceiverMenu_Key(void *work) {
 }
 
 static void LocalXtransceiverMenu_Draw(void *work, BOOL touchMode) {
-    LocalTvtMenu *menu = work;
+    LocalXtransceiverMenu *menu = work;
     int i;
 
     if (touchMode == TRUE) {
         for (i = 0; i < menu->setup.count; i++) {
-            BmpWin *window = menu->windows[i];
+            BmpWindow *window = menu->windows[i];
             u8 x = BmpWindow_GetPositionX(window) - 1;
             u8 y = BmpWindow_GetPositionY(window) - 1;
             u8 width = BmpWindow_GetSizeX(window) + 2;
@@ -595,7 +599,7 @@ static void LocalXtransceiverMenu_Draw(void *work, BOOL touchMode) {
         }
         GFL_BGSystemQueueScriptLoad(BG_SUB_WINDOW);
     } else {
-        BmpWin *window = menu->windows[menu->selected];
+        BmpWindow *window = menu->windows[menu->selected];
         u8 x = BmpWindow_GetPositionX(window) - 1;
         u8 y = BmpWindow_GetPositionY(window) - 1;
         u8 width = BmpWindow_GetSizeX(window) + 2;
@@ -606,13 +610,15 @@ static void LocalXtransceiverMenu_Draw(void *work, BOOL touchMode) {
     }
 }
 
-LocalTvtPokeSelect *LocalXtransceiverPokemonSelect_Create(const LocalTvtPokeSelectSetup *setup, HeapID heapId) {
-    LocalTvtPokeSelect *select = GFL_HeapAllocate(heapId, sizeof(LocalTvtPokeSelect), TRUE, "local_tvt_util.c", 1076);
+LocalXtransceiverPokemonSelect *LocalXtransceiverPokemonSelect_Create(const LocalXtransceiverPokemonSelectSetup *setup,
+                                                                      HeapID heapId) {
+    LocalXtransceiverPokemonSelect *select =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverPokemonSelect), TRUE, "local_tvt_util.c", 1076);
     ArcTool *arc;
     NNSG2dPaletteData *paletteData;
     void *file;
     const u16 *colors;
-    LocalTvtKeyTouchSetup inputSetup;
+    LocalXtransceiverKeyTouchSetup inputSetup;
     int i;
 
     select->setup = *setup;
@@ -687,7 +693,7 @@ LocalTvtPokeSelect *LocalXtransceiverPokemonSelect_Create(const LocalTvtPokeSele
     return select;
 }
 
-void LocalXtransceiverPokemonSelect_Free(LocalTvtPokeSelect *select) {
+void LocalXtransceiverPokemonSelect_Free(LocalXtransceiverPokemonSelect *select) {
     int i;
 
     GFL_TCBRemove(select->vblankTask);
@@ -718,7 +724,7 @@ void LocalXtransceiverPokemonSelect_Free(LocalTvtPokeSelect *select) {
     GFL_HeapFree(select);
 }
 
-void LocalXtransceiverPokemonSelect_Main(LocalTvtPokeSelect *select) {
+void LocalXtransceiverPokemonSelect_Main(LocalXtransceiverPokemonSelect *select) {
     if (!select->active) {
         return;
     }
@@ -794,7 +800,7 @@ void LocalXtransceiverPokemonSelect_Main(LocalTvtPokeSelect *select) {
 
 // The list darkens while a face talks. The windows keep the touch bar, and the communication icon at the top
 // right when it shows, as they are
-void LocalXtransceiverPokemonSelect_SetActive(LocalTvtPokeSelect *select, BOOL active) {
+void LocalXtransceiverPokemonSelect_SetActive(LocalXtransceiverPokemonSelect *select, BOOL active) {
     select->active = active;
     if (active) {
         G2x_SetBlendBrightness_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_ALL, 0);
@@ -813,22 +819,22 @@ void LocalXtransceiverPokemonSelect_SetActive(LocalTvtPokeSelect *select, BOOL a
     }
 }
 
-void LocalXtransceiverPokemonSelect_Restart(LocalTvtPokeSelect *select) {
+void LocalXtransceiverPokemonSelect_Restart(LocalXtransceiverPokemonSelect *select) {
     select->result = LOCAL_XTRANSCEIVER_POKEMON_SELECT_NONE;
     select->seq = LOCAL_XTRANSCEIVER_PARTY_INPUT;
     LocalXtransceiverKeyTouch_Reset(select->input);
 }
 
-u32 LocalXtransceiverPokemonSelect_GetResult(LocalTvtPokeSelect *select) {
+u32 LocalXtransceiverPokemonSelect_GetResult(LocalXtransceiverPokemonSelect *select) {
     return select->result;
 }
 
-PartyPkm *LocalXtransceiverPokemonSelect_GetPkm(LocalTvtPokeSelect *select) {
+PartyPkm *LocalXtransceiverPokemonSelect_GetPkm(LocalXtransceiverPokemonSelect *select) {
     return PokemonParty_GetPkm(select->setup.party, select->cursor);
 }
 
 // Colors the panels: none where the party has no Pokémon, and the cursor's with the color that pulses
-static void LocalXtransceiverPokemonSelect_DrawPanels(LocalTvtPokeSelect *select, BOOL cursor) {
+static void LocalXtransceiverPokemonSelect_DrawPanels(LocalXtransceiverPokemonSelect *select, BOOL cursor) {
     u8 x;
     u8 y;
     u8 width;
@@ -890,7 +896,7 @@ static void LocalXtransceiverPokemonSelect_GetGridSize(int index, u32 count, s16
 
 // An egg cannot be picked: the touch only shows the cursor on it
 static int LocalXtransceiverPokemonSelect_Touch(void *work) {
-    LocalTvtPokeSelect *select = work;
+    LocalXtransceiverPokemonSelect *select = work;
     int index = GFL_HIDGetTouchPressedRect(sLocalXtransceiverPokemonSelectRects);
 
     if (index != TOUCH_RECT_NONE && index < PokemonParty_GetPkmCount(select->setup.party)) {
@@ -913,7 +919,7 @@ static int LocalXtransceiverPokemonSelect_Touch(void *work) {
 }
 
 static int LocalXtransceiverPokemonSelect_Key(void *work) {
-    LocalTvtPokeSelect *select = work;
+    LocalXtransceiverPokemonSelect *select = work;
     BOOL moved = FALSE;
     BOOL decided = FALSE;
     int cursor = select->cursor;
@@ -981,7 +987,7 @@ static int LocalXtransceiverPokemonSelect_Key(void *work) {
 }
 
 static void LocalXtransceiverPokemonSelect_Draw(void *work, BOOL touchMode) {
-    LocalTvtPokeSelect *select = work;
+    LocalXtransceiverPokemonSelect *select = work;
 
     if (touchMode == TRUE) {
         if (!select->touched) {
@@ -995,7 +1001,7 @@ static void LocalXtransceiverPokemonSelect_Draw(void *work, BOOL touchMode) {
 
 // Shows the list once it is drawn, with the upper screen's face showing through the panels
 static void LocalXtransceiverPokemonSelect_VBlank(TCB *tcb, void *data) {
-    LocalTvtPokeSelect *select = data;
+    LocalXtransceiverPokemonSelect *select = data;
     int i;
 
     if (select->show) {
@@ -1044,11 +1050,11 @@ static void LocalXtransceiverUtil_BlendPalette(NNS_GFD_DST_TYPE type, u16 *dest,
     NNS_GfdRegisterNewVramTransferTask(type, palette * 0x20, dest, 0x20);
 }
 
-static void LocalXtransceiverReturnIcon_Init(LocalTvtReturnIcon *icon, CellActorUnit *unit, HeapID heapId) {
+static void LocalXtransceiverReturnIcon_Init(LocalXtransceiverReturnIcon *icon, CellActorUnit *unit, HeapID heapId) {
     ArcTool *arc;
     CellActorSetup setup;
 
-    MI_CpuFill8(icon, 0, sizeof(LocalTvtReturnIcon));
+    MI_CpuFill8(icon, 0, sizeof(LocalXtransceiverReturnIcon));
     arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
     icon->palette =
         CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), 1, 11 * 0x20, 0, 3, heapId);
@@ -1064,20 +1070,22 @@ static void LocalXtransceiverReturnIcon_Init(LocalTvtReturnIcon *icon, CellActor
     CellActor_SetAutoAnim(icon->actor, TRUE);
 }
 
-static void LocalXtransceiverReturnIcon_Exit(LocalTvtReturnIcon *icon) {
+static void LocalXtransceiverReturnIcon_Exit(LocalXtransceiverReturnIcon *icon) {
     CellActor_Delete(icon->actor);
     CellActorSystem_FreePltt(icon->palette);
     CellActorSystem_FreeChars(icon->chars);
     CellActorSystem_FreeCellAnims(icon->cellAnims);
-    MI_CpuFill8(icon, 0, sizeof(LocalTvtReturnIcon));
+    MI_CpuFill8(icon, 0, sizeof(LocalXtransceiverReturnIcon));
 }
 
-static CellActor *LocalXtransceiverReturnIcon_GetActor(LocalTvtReturnIcon *icon) {
+static CellActor *LocalXtransceiverReturnIcon_GetActor(LocalXtransceiverReturnIcon *icon) {
     return icon->actor;
 }
 
-LocalTvtKeyTouch *LocalXtransceiverKeyTouch_Create(const LocalTvtKeyTouchSetup *setup, HeapID heapId) {
-    LocalTvtKeyTouch *input = GFL_HeapAllocate(heapId, sizeof(LocalTvtKeyTouch), TRUE, "local_tvt_util.c", 1991);
+LocalXtransceiverKeyTouch *LocalXtransceiverKeyTouch_Create(const LocalXtransceiverKeyTouchSetup *setup,
+                                                            HeapID heapId) {
+    LocalXtransceiverKeyTouch *input =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverKeyTouch), TRUE, "local_tvt_util.c", 1991);
 
     input->setup = *setup;
     input->touchMode = GCTX_HIDIsUsingTouch();
@@ -1085,12 +1093,12 @@ LocalTvtKeyTouch *LocalXtransceiverKeyTouch_Create(const LocalTvtKeyTouchSetup *
     return input;
 }
 
-void LocalXtransceiverKeyTouch_Free(LocalTvtKeyTouch *input) {
+void LocalXtransceiverKeyTouch_Free(LocalXtransceiverKeyTouch *input) {
     GFL_HeapFree(input);
 }
 
 // With the touch screen in use, any key brings the cursor back; with the keys, a touch hides it
-void LocalXtransceiverKeyTouch_Main(LocalTvtKeyTouch *input) {
+void LocalXtransceiverKeyTouch_Main(LocalXtransceiverKeyTouch *input) {
     if (input->touchMode == TRUE) {
         if (GCTX_HIDGetPressedKeys()) {
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
@@ -1120,31 +1128,31 @@ void LocalXtransceiverKeyTouch_Main(LocalTvtKeyTouch *input) {
     }
 }
 
-BOOL LocalXtransceiverKeyTouch_IsDecided(LocalTvtKeyTouch *input) {
+BOOL LocalXtransceiverKeyTouch_IsDecided(LocalXtransceiverKeyTouch *input) {
     return input->decided;
 }
 
-static void LocalXtransceiverKeyTouch_Reset(LocalTvtKeyTouch *input) {
+static void LocalXtransceiverKeyTouch_Reset(LocalXtransceiverKeyTouch *input) {
     input->decided = FALSE;
     input->touchMode = GCTX_HIDIsUsingTouch();
     LocalXtransceiverKeyTouch_CallDraw(input);
 }
 
-static int LocalXtransceiverKeyTouch_CallTouch(LocalTvtKeyTouch *input) {
+static int LocalXtransceiverKeyTouch_CallTouch(LocalXtransceiverKeyTouch *input) {
     if (input->setup.touch != NULL) {
         return input->setup.touch(input->setup.work);
     }
     return LOCAL_XTRANSCEIVER_INPUT_NONE;
 }
 
-static int LocalXtransceiverKeyTouch_CallKey(LocalTvtKeyTouch *input) {
+static int LocalXtransceiverKeyTouch_CallKey(LocalXtransceiverKeyTouch *input) {
     if (input->setup.key != NULL) {
         return input->setup.key(input->setup.work);
     }
     return LOCAL_XTRANSCEIVER_INPUT_NONE;
 }
 
-static void LocalXtransceiverKeyTouch_CallDraw(LocalTvtKeyTouch *input) {
+static void LocalXtransceiverKeyTouch_CallDraw(LocalXtransceiverKeyTouch *input) {
     if (input->setup.draw != NULL) {
         input->setup.draw(input->setup.work, input->touchMode);
     }

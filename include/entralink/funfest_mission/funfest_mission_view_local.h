@@ -153,7 +153,7 @@ typedef struct {
     CellActor *markActor;
     CellActor *icon;
     BeaconViewOam lines[FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT];
-    StrBuf *strs[FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT];
+    StringBuf *strs[FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT];
     // The task that takes the mark away again
     TCBEx *markTask;
     PrintQueue *queue;
@@ -170,13 +170,13 @@ struct FunfestMissionView {
     GameData *gameData;
     Field *field;
     FieldSubscreen *subscreen;
-    FieldDispControl *displayControl;
+    FieldDisplayControl *displayControl;
     TrainerCardSave *trainerCard;
     BagSave *bag;
-    GameCommSys *commSystem;
+    GameCommSystem *commSystem;
     WifiList *wifiList;
     LinkFestival *festival;
-    FestMissionConfig *config;
+    FunfestMissionConfig *config;
     PassPowerData *passPowerData;
     FestivalText *funfestText;
     // The Pass Power of the player's first slot
@@ -250,11 +250,11 @@ struct FunfestMissionView {
     KeyCursor *keyCursor;
     BeaconViewMenu *menu;
     WordSet *wordSet;
-    MsgData *messageData;
-    StrBuf *tmpString;
-    StrBuf *message;
-    StrBuf *messageCopy;
-    BmpOamSys *bmpOam;
+    MessageData *messageData;
+    StringBuf *tmpString;
+    StringBuf *message;
+    StringBuf *messageCopy;
+    BmpOamSystem *bmpOam;
     CellActorUnit *cellUnit;
     CellActorRenderer *renderer;
     u32 unk120;

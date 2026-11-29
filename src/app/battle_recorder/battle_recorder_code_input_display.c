@@ -390,8 +390,8 @@ void BattleRecorderCodeInputDisplay_AddButtonTexts(BattleRecorderCodeInputWork *
 static void BattleRecorderCodeInputDisplay_AddButtonText(BattleRecorderCodeInputWork *work, int button, int x, int y,
                                                          int unused) {
     BmpOamActorSetup setup;
-    MsgData *messageData = BattleRecorderResource_GetMessageData(work->param.res);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, sBattleRecorderCodeInputButtonMessages[button]);
+    MessageData *messageData = BattleRecorderResource_GetMessageData(work->param.res);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, sBattleRecorderCodeInputButtonMessages[button]);
     GFLBitmap *bitmap = GFL_BitmapCreate(10, 2, 0x20, work->heapId);
     int left;
     int top;

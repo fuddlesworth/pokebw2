@@ -20,13 +20,13 @@
 
 // The party list's message window, at the bottom of the screen, which prints at once or a character at a time
 
-struct PokeListMessage {
+struct PokemonListMessage {
     // POKELIST_MESSAGE_WINDOW_*, or PARTY_LIST_MESSAGE_WINDOW_NONE
     u32 windowType;
-    BmpWin *window;
+    BmpWindow *window;
     TCBExManager *tcbManager;
     PrintStream *stream;
-    StrBuf *str;
+    StringBuf *str;
     KeyCursor *keyCursor;
     AppPrintSystemCommon printWait;
     BOOL waitInput;
@@ -39,10 +39,10 @@ struct PokeListMessage {
 };
 
 static BOOL PokemonListMessage_StreamCallback(u32 event);
-static void PokemonListMessage_Clear(PokeListWork *work, PokeListMessage *msg);
+static void PokemonListMessage_Clear(PokemonListWork *work, PokemonListMessage *msg);
 
-PokeListMessage *PokemonListMessage_Create(PokeListWork *work) {
-    PokeListMessage *msg = GFL_HeapAllocate(work->heapId, sizeof(PokeListMessage), FALSE, "plist_message.c", 100);
+PokemonListMessage *PokemonListMessage_Create(PokemonListWork *work) {
+    PokemonListMessage *msg = GFL_HeapAllocate(work->heapId, sizeof(PokemonListMessage), FALSE, "plist_message.c", 100);
 
     LoadSystemMessageBox(0, 1, 12, 0, work->heapId);
     msg->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
@@ -58,7 +58,7 @@ PokeListMessage *PokemonListMessage_Create(PokeListWork *work) {
     return msg;
 }
 
-void PokemonListMessage_Free(PokeListWork *work, PokeListMessage *msg) {
+void PokemonListMessage_Free(PokemonListWork *work, PokemonListMessage *msg) {
     if (msg->windowType != PARTY_LIST_MESSAGE_WINDOW_NONE) {
         PokemonListMessage_Close(work, msg);
     }
@@ -76,7 +76,7 @@ void PokemonListMessage_Free(PokeListWork *work, PokeListMessage *msg) {
     GFL_HeapFree(msg);
 }
 
-void PokemonListMessage_Update(PokeListWork *work, PokeListMessage *msg) {
+void PokemonListMessage_Update(PokemonListWork *work, PokemonListMessage *msg) {
     GFL_TCBExManagerUpdate(msg->tcbManager);
     if (msg->stream != NULL) {
         KeyCursor_Update(msg->keyCursor, msg->stream, msg->window);
@@ -106,7 +106,7 @@ void PokemonListMessage_Update(PokeListWork *work, PokeListMessage *msg) {
     PrintQueue_Main(msg->printQueue);
 }
 
-void PokemonListMessage_Open(PokeListWork *work, PokeListMessage *msg, u32 windowType) {
+void PokemonListMessage_Open(PokemonListWork *work, PokemonListMessage *msg, u32 windowType) {
     msg->windowType = windowType;
     switch (windowType) {
     case PARTY_LIST_MESSAGE_WINDOW_SHORT:
@@ -126,7 +126,7 @@ void PokemonListMessage_Open(PokeListWork *work, PokeListMessage *msg, u32 windo
     PokemonListMessage_Clear(work, msg);
 }
 
-void PokemonListMessage_Close(PokeListWork *work, PokeListMessage *msg) {
+void PokemonListMessage_Close(PokemonListWork *work, PokemonListMessage *msg) {
     if (msg->windowType != PARTY_LIST_MESSAGE_WINDOW_NONE) {
         if (msg->waitIcon != NULL) {
             WaitIcon_Free(msg->waitIcon);
@@ -139,7 +139,7 @@ void PokemonListMessage_Close(PokeListWork *work, PokeListMessage *msg) {
     }
 }
 
-BOOL PokemonListMessage_IsOpen(PokeListWork *work, PokeListMessage *msg) {
+BOOL PokemonListMessage_IsOpen(PokemonListWork *work, PokemonListMessage *msg) {
     if (msg->windowType == PARTY_LIST_MESSAGE_WINDOW_NONE) {
         return FALSE;
     }
@@ -147,11 +147,11 @@ BOOL PokemonListMessage_IsOpen(PokeListWork *work, PokeListMessage *msg) {
 }
 
 // Prints a message at once, expanded with the word set if there is one
-void PokemonListMessage_Print(PokeListWork *work, PokeListMessage *msg, u32 messageId) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonListMessage_Print(PokemonListWork *work, PokemonListMessage *msg, u32 messageId) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     if (msg->wordSet != NULL) {
-        StrBuf *expanded = GFL_StringBufCreate(256, work->heapId);
+        StringBuf *expanded = GFL_StringBufCreate(256, work->heapId);
 
         GFL_WordSetFormatStringBuffer(msg->wordSet, expanded, str);
         GFL_StringBufFree(str);
@@ -165,11 +165,11 @@ void PokemonListMessage_Print(PokeListWork *work, PokeListMessage *msg, u32 mess
 }
 
 // Prints a message a character at a time, and waits for A, B or a touch at its end if waitInput is set
-void PokemonListMessage_PrintStream(PokeListWork *work, PokeListMessage *msg, u32 messageId, BOOL waitInput) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonListMessage_PrintStream(PokemonListWork *work, PokemonListMessage *msg, u32 messageId, BOOL waitInput) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     if (msg->wordSet != NULL) {
-        StrBuf *expanded = GFL_StringBufCreate(256, work->heapId);
+        StringBuf *expanded = GFL_StringBufCreate(256, work->heapId);
 
         GFL_WordSetFormatStringBuffer(msg->wordSet, expanded, str);
         GFL_StringBufFree(str);
@@ -189,7 +189,7 @@ void PokemonListMessage_PrintStream(PokeListWork *work, PokeListMessage *msg, u3
                                        msg->tcbManager, 0, work->heapId, 15, PokemonListMessage_StreamCallback);
 }
 
-BOOL PokemonListMessage_IsDone(PokeListWork *work, PokeListMessage *msg) {
+BOOL PokemonListMessage_IsDone(PokemonListWork *work, PokemonListMessage *msg) {
     if (msg->stream == NULL && msg->dirty == FALSE) {
         return TRUE;
     }
@@ -220,58 +220,59 @@ static BOOL PokemonListMessage_StreamCallback(u32 event) {
     return FALSE;
 }
 
-void PokemonListMessage_CreateWordSet(PokeListWork *work, PokeListMessage *msg) {
+void PokemonListMessage_CreateWordSet(PokemonListWork *work, PokemonListMessage *msg) {
     msg->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
 }
 
-void PokemonListMessage_FreeWordSet(PokeListWork *work, PokeListMessage *msg) {
+void PokemonListMessage_FreeWordSet(PokemonListWork *work, PokemonListMessage *msg) {
     GFL_WordSetSystemFree(msg->wordSet);
     msg->wordSet = NULL;
 }
 
-void PokemonListMessage_SetPkmName(PokeListWork *work, PokeListMessage *msg, u32 index, PartyPkm *pkm) {
+void PokemonListMessage_SetPkmName(PokemonListWork *work, PokemonListMessage *msg, u32 index, PartyPkm *pkm) {
     loadPokemonNicknameToStringBuffer(msg->wordSet, index, pkm);
 }
 
-void PokemonListMessage_SetItemName(PokeListWork *work, PokeListMessage *msg, u32 index, u16 item) {
+void PokemonListMessage_SetItemName(PokemonListWork *work, PokemonListMessage *msg, u32 index, u16 item) {
     loadItemNameToStringBuffer(msg->wordSet, index, item);
 }
 
-void PokemonListMessage_SetItemTextName(PokeListWork *work, PokeListMessage *msg, u32 index, u16 item) {
+void PokemonListMessage_SetItemTextName(PokemonListWork *work, PokemonListMessage *msg, u32 index, u16 item) {
     loadItemTextNameToStringBuffer(msg->wordSet, index, item);
 }
 
-void PokemonListMessage_SetMoveName(PokeListWork *work, PokeListMessage *msg, u32 index, u16 move) {
+void PokemonListMessage_SetMoveName(PokemonListWork *work, PokemonListMessage *msg, u32 index, u16 move) {
     loadMoveNameToStringBuffer(msg->wordSet, index, move);
 }
 
-void PokemonListMessage_SetStatName(PokeListWork *work, PokeListMessage *msg, u32 index, u32 stat) {
+void PokemonListMessage_SetStatName(PokemonListWork *work, PokemonListMessage *msg, u32 index, u32 stat) {
     loadStatNameToStringBuffer(msg->wordSet, index, stat);
 }
 
-void PokemonListMessage_SetNumber(PokeListWork *work, PokeListMessage *msg, u32 index, u16 number, u8 digits) {
+void PokemonListMessage_SetNumber(PokemonListWork *work, PokemonListMessage *msg, u32 index, u16 number, u8 digits) {
     WordSetNumber(msg->wordSet, index, number, digits, 0, TRUE);
 }
 
-void PokemonListMessage_SetString(PokeListWork *work, PokeListMessage *msg, u32 index, const StrBuf *str, u32 gender) {
+void PokemonListMessage_SetString(PokemonListWork *work, PokemonListMessage *msg, u32 index, const StringBuf *str,
+                                  u32 gender) {
     GFL_WordSetSetStringBuffer(msg->wordSet, index, str, gender, 1, 2);
 }
 
-static void PokemonListMessage_Clear(PokeListWork *work, PokeListMessage *msg) {
+static void PokemonListMessage_Clear(PokemonListWork *work, PokemonListMessage *msg) {
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
     BmpWindow_Transfer(msg->window);
 }
 
-void PokemonListMessage_LoadFrame(PokeListWork *work, PokeListMessage *msg) {
+void PokemonListMessage_LoadFrame(PokemonListWork *work, PokemonListMessage *msg) {
     LoadSystemMessageBox(0, 1, 12, 0, work->heapId);
 }
 
 // Shows the wait icon in the window once the message is printed
-void PokemonListMessage_ShowWaitIcon(PokeListWork *work, PokeListMessage *msg) {
+void PokemonListMessage_ShowWaitIcon(PokemonListWork *work, PokemonListMessage *msg) {
     msg->wantWaitIcon = TRUE;
 }
 
-void PokemonListMessage_DrawKeyCursor(PokeListWork *work, PokeListMessage *msg) {
+void PokemonListMessage_DrawKeyCursor(PokemonListWork *work, PokemonListMessage *msg) {
     KeyCursor_Erase(msg->keyCursor, BmpWindow_GetBitmap(msg->window), 15);
     BmpWindow_FlushChar(msg->window);
 }

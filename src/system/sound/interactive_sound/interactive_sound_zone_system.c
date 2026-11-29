@@ -20,7 +20,7 @@ typedef struct {
     u16 fadeTime;
 } InteractiveSoundZoneConfig;
 
-struct ISSZoneSys {
+struct InteractiveSoundZoneSystem {
     BOOL isEnabled;
     u8 zoneCount;
     InteractiveSoundZoneConfig *zones;
@@ -34,15 +34,16 @@ struct ISSZoneSys {
     u16 counter;
 };
 
-static void InteractiveSoundZoneSystem_LoadArcData(ISSZoneSys *sys, HeapID heapId);
-static void InteractiveSoundZoneSystem_EnableCore(ISSZoneSys *sys, u16 zoneId);
-static void InteractiveSoundZoneSystem_DisableCore(ISSZoneSys *sys);
-static void InteractiveSoundZoneSystem_ChangeZoneCore(ISSZoneSys *sys, u16 zoneId);
-static u8 InteractiveSoundZoneSystem_FindZoneDesc(const ISSZoneSys *sys, u16 zoneId);
-static void InteractiveSoundZoneSystem_UpdateCore(ISSZoneSys *sys);
+static void InteractiveSoundZoneSystem_LoadArcData(InteractiveSoundZoneSystem *sys, HeapID heapId);
+static void InteractiveSoundZoneSystem_EnableCore(InteractiveSoundZoneSystem *sys, u16 zoneId);
+static void InteractiveSoundZoneSystem_DisableCore(InteractiveSoundZoneSystem *sys);
+static void InteractiveSoundZoneSystem_ChangeZoneCore(InteractiveSoundZoneSystem *sys, u16 zoneId);
+static u8 InteractiveSoundZoneSystem_FindZoneDesc(const InteractiveSoundZoneSystem *sys, u16 zoneId);
+static void InteractiveSoundZoneSystem_UpdateCore(InteractiveSoundZoneSystem *sys);
 
-ISSZoneSys *InteractiveSoundZoneSystem_Create(HeapID heapId) {
-    ISSZoneSys *sys = GFL_HeapAllocate(heapId, sizeof(ISSZoneSys), FALSE, "iss_zone_sys.c", 85);
+InteractiveSoundZoneSystem *InteractiveSoundZoneSystem_Create(HeapID heapId) {
+    InteractiveSoundZoneSystem *sys =
+        GFL_HeapAllocate(heapId, sizeof(InteractiveSoundZoneSystem), FALSE, "iss_zone_sys.c", 85);
 
     sys->isEnabled = FALSE;
     sys->zoneCount = 0;
@@ -56,34 +57,34 @@ ISSZoneSys *InteractiveSoundZoneSystem_Create(HeapID heapId) {
     return sys;
 }
 
-void InteractiveSoundZoneSystem_Free(ISSZoneSys *sys) {
+void InteractiveSoundZoneSystem_Free(InteractiveSoundZoneSystem *sys) {
     if (sys->zones != NULL) {
         GFL_HeapFree(sys->zones);
     }
     GFL_HeapFree(sys);
 }
 
-void InteractiveSoundZoneSystem_Update(ISSZoneSys *sys) {
+void InteractiveSoundZoneSystem_Update(InteractiveSoundZoneSystem *sys) {
     if (sys->isEnabled) {
         InteractiveSoundZoneSystem_UpdateCore(sys);
     }
 }
 
-void InteractiveSoundZoneSystem_ChangeZone(ISSZoneSys *sys, u16 zoneId) {
+void InteractiveSoundZoneSystem_ChangeZone(InteractiveSoundZoneSystem *sys, u16 zoneId) {
     if (sys->isEnabled) {
         InteractiveSoundZoneSystem_ChangeZoneCore(sys, zoneId);
     }
 }
 
-void InteractiveSoundZoneSystem_Enable(ISSZoneSys *sys, u16 zoneId) {
+void InteractiveSoundZoneSystem_Enable(InteractiveSoundZoneSystem *sys, u16 zoneId) {
     InteractiveSoundZoneSystem_EnableCore(sys, zoneId);
 }
 
-void InteractiveSoundZoneSystem_Disable(ISSZoneSys *sys) {
+void InteractiveSoundZoneSystem_Disable(InteractiveSoundZoneSystem *sys) {
     InteractiveSoundZoneSystem_DisableCore(sys);
 }
 
-static void InteractiveSoundZoneSystem_LoadArcData(ISSZoneSys *sys, HeapID heapId) {
+static void InteractiveSoundZoneSystem_LoadArcData(InteractiveSoundZoneSystem *sys, HeapID heapId) {
     ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_ISS_ZONE, HEAPID_TAIL(heapId));
     int count = GFL_ArcToolGetDataMax(handle);
     int i;
@@ -96,7 +97,7 @@ static void InteractiveSoundZoneSystem_LoadArcData(ISSZoneSys *sys, HeapID heapI
     GFL_ArcToolFree(handle);
 }
 
-static void InteractiveSoundZoneSystem_EnableCore(ISSZoneSys *sys, u16 zoneId) {
+static void InteractiveSoundZoneSystem_EnableCore(InteractiveSoundZoneSystem *sys, u16 zoneId) {
     u8 index;
 
     if (sys->isEnabled) {
@@ -114,13 +115,13 @@ static void InteractiveSoundZoneSystem_EnableCore(ISSZoneSys *sys, u16 zoneId) {
     sys->counter = 0;
 }
 
-static void InteractiveSoundZoneSystem_DisableCore(ISSZoneSys *sys) {
+static void InteractiveSoundZoneSystem_DisableCore(InteractiveSoundZoneSystem *sys) {
     if (sys->isEnabled) {
         sys->isEnabled = FALSE;
     }
 }
 
-static void InteractiveSoundZoneSystem_ChangeZoneCore(ISSZoneSys *sys, u16 zoneId) {
+static void InteractiveSoundZoneSystem_ChangeZoneCore(InteractiveSoundZoneSystem *sys, u16 zoneId) {
     u8 lastIndex = sys->lastZoneDesc;
     u8 index = InteractiveSoundZoneSystem_FindZoneDesc(sys, zoneId);
     InteractiveSoundZoneConfig *zones = sys->zones;
@@ -135,7 +136,7 @@ static void InteractiveSoundZoneSystem_ChangeZoneCore(ISSZoneSys *sys, u16 zoneI
     }
 }
 
-static u8 InteractiveSoundZoneSystem_FindZoneDesc(const ISSZoneSys *sys, u16 zoneId) {
+static u8 InteractiveSoundZoneSystem_FindZoneDesc(const InteractiveSoundZoneSystem *sys, u16 zoneId) {
     u8 i;
 
     for (i = 0; i < sys->zoneCount; i++) {
@@ -146,7 +147,7 @@ static u8 InteractiveSoundZoneSystem_FindZoneDesc(const ISSZoneSys *sys, u16 zon
     return INTERACTIVE_SOUND_ZONE_NONE;
 }
 
-static void InteractiveSoundZoneSystem_UpdateCore(ISSZoneSys *sys) {
+static void InteractiveSoundZoneSystem_UpdateCore(InteractiveSoundZoneSystem *sys) {
     if (sys->fadeTime > sys->counter) {
         sys->counter++;
         if (sys->trackMaskIn != 0) {

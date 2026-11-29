@@ -22,15 +22,15 @@ enum {
     STAGE_AUDIENCE_LOOK_RIGHT,
 };
 
-static void StageAudience_InitGraphic(StaActAudience *sys);
-static void StageAudience_TermGraphic(StaActAudience *sys);
-static void StageAudience_InitMembers(StaActAudience *sys, MusicalStageParam *param);
-static void StageAudience_TermMembers(StaActAudience *sys);
-static void StageAudience_UpdateMembers(StaActAudience *sys);
-static void StageAudience_UpdateMember(StaActAudience *sys, StageAudienceMember *member);
-static void StageAudience_DrawMember(StaActAudience *sys, StageAudienceMember *member, u8 look);
-static void StageAudience_SetCheerTargets(StaActAudience *sys);
-static void StageAudience_ClearTargets(StaActAudience *sys);
+static void StageAudience_InitGraphic(StageAudience *sys);
+static void StageAudience_TermGraphic(StageAudience *sys);
+static void StageAudience_InitMembers(StageAudience *sys, MusicalStageParam *param);
+static void StageAudience_TermMembers(StageAudience *sys);
+static void StageAudience_UpdateMembers(StageAudience *sys);
+static void StageAudience_UpdateMember(StageAudience *sys, StageAudienceMember *member);
+static void StageAudience_DrawMember(StageAudience *sys, StageAudienceMember *member, u8 look);
+static void StageAudience_SetCheerTargets(StageAudience *sys);
+static void StageAudience_ClearTargets(StageAudience *sys);
 
 // The last column of a spectator's four, which StageAudience_DrawMember counts back from to mirror one. The
 // read is folded, so no code refers to the table, but only a referenced static lies in the section of
@@ -40,9 +40,9 @@ static const u16 STAGE_AUDIENCE_LAST_COLUMN[] = { 3 };
 // The first character of each type's spectator
 static const u16 STAGE_AUDIENCE_CHARS[] = { 0x10, 0x90, 0x08, 0x88 };
 
-StaActAudience *StageAudience_InitSystem(HeapID heapId, StaActing *stage, MusicalStageParam *param) {
+StageAudience *StageAudience_InitSystem(HeapID heapId, StageActing *stage, MusicalStageParam *param) {
     u8 i;
-    StaActAudience *sys = GFL_HeapAllocate(heapId, sizeof(StaActAudience), FALSE, "sta_act_audience.c", 115);
+    StageAudience *sys = GFL_HeapAllocate(heapId, sizeof(StageAudience), FALSE, "sta_act_audience.c", 115);
 
     sys->heapId = heapId;
     StageAudience_InitGraphic(sys);
@@ -56,13 +56,13 @@ StaActAudience *StageAudience_InitSystem(HeapID heapId, StaActing *stage, Musica
     return sys;
 }
 
-void StageAudience_TermSystem(StaActAudience *sys) {
+void StageAudience_TermSystem(StageAudience *sys) {
     StageAudience_TermMembers(sys);
     StageAudience_TermGraphic(sys);
     GFL_HeapFree(sys);
 }
 
-void StageAudience_UpdateSystem(StaActAudience *sys) {
+void StageAudience_UpdateSystem(StageAudience *sys) {
     if (StageActing_GetCurtainOffset(sys->stage) == 0) {
         if (GFL_RandomLCAlt(10) == 0) {
             u8 i;
@@ -83,13 +83,13 @@ void StageAudience_UpdateSystem(StaActAudience *sys) {
     }
 }
 
-static void StageAudience_InitGraphic(StaActAudience *sys) {
+static void StageAudience_InitGraphic(StageAudience *sys) {
 }
 
-static void StageAudience_TermGraphic(StaActAudience *sys) {
+static void StageAudience_TermGraphic(StageAudience *sys) {
 }
 
-static void StageAudience_InitMembers(StaActAudience *sys, MusicalStageParam *param) {
+static void StageAudience_InitMembers(StageAudience *sys, MusicalStageParam *param) {
     u8 y;
     u8 i;
     u8 j;
@@ -150,10 +150,10 @@ static void StageAudience_InitMembers(StaActAudience *sys, MusicalStageParam *pa
     }
 }
 
-static void StageAudience_TermMembers(StaActAudience *sys) {
+static void StageAudience_TermMembers(StageAudience *sys) {
 }
 
-static void StageAudience_UpdateMembers(StaActAudience *sys) {
+static void StageAudience_UpdateMembers(StageAudience *sys) {
     u8 i;
 
     for (i = 0; i < STAGE_AUDIENCE_COUNT; i++) {
@@ -161,7 +161,7 @@ static void StageAudience_UpdateMembers(StaActAudience *sys) {
     }
 }
 
-static void StageAudience_UpdateMember(StaActAudience *sys, StageAudienceMember *member) {
+static void StageAudience_UpdateMember(StageAudience *sys, StageAudienceMember *member) {
     if (member->timer != 0) {
         member->timer--;
     }
@@ -185,11 +185,11 @@ static void StageAudience_UpdateMember(StaActAudience *sys, StageAudienceMember 
             StageActing_GetScrollOffset(sys->stage);
             memberX = (member->x * 32 - 64) * 4 / 3;
             if (member->target != STAGE_AUDIENCE_NONE) {
-                StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+                StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
 
                 StagePokemon_GetPosition(pokemonSystem, StageActing_GetPokemon(sys->stage, member->target), &pos);
             } else {
-                StaActLightSys *lightSystem = StageActing_GetLightSystem(sys->stage);
+                StageLightSystem *lightSystem = StageActing_GetLightSystem(sys->stage);
 
                 StageLight_GetPosition(lightSystem, StageActing_GetLight(sys->stage, sys->lookTarget), &pos);
             }
@@ -208,7 +208,7 @@ static void StageAudience_UpdateMember(StaActAudience *sys, StageAudienceMember 
     }
 }
 
-static void StageAudience_DrawMember(StaActAudience *sys, StageAudienceMember *member, u8 look) {
+static void StageAudience_DrawMember(StageAudience *sys, StageAudienceMember *member, u8 look) {
     u16 base;
     BOOL flip = FALSE;
     u8 x;
@@ -246,7 +246,7 @@ static void StageAudience_DrawMember(StaActAudience *sys, StageAudienceMember *m
     GFL_BGSystemQueueScriptLoad(6);
 }
 
-static void StageAudience_SetCheerTargets(StaActAudience *sys) {
+static void StageAudience_SetCheerTargets(StageAudience *sys) {
     u8 count = 0;
     u8 i;
     u8 targets[4] = { 0, 0, 0, 0 };
@@ -267,7 +267,7 @@ static void StageAudience_SetCheerTargets(StaActAudience *sys) {
     }
 }
 
-static void StageAudience_ClearTargets(StaActAudience *sys) {
+static void StageAudience_ClearTargets(StageAudience *sys) {
     u8 i;
 
     for (i = 0; i < STAGE_AUDIENCE_COUNT; i++) {
@@ -276,17 +276,17 @@ static void StageAudience_ClearTargets(StaActAudience *sys) {
     }
 }
 
-void StageAudience_SetCheerPokemon(StaActAudience *sys, u8 pos, BOOL cheer) {
+void StageAudience_SetCheerPokemon(StageAudience *sys, u8 pos, BOOL cheer) {
     sys->cheer[pos] = cheer;
     sys->refresh = TRUE;
 }
 
-void StageAudience_SetLookLight(StaActAudience *sys, u8 light) {
+void StageAudience_SetLookLight(StageAudience *sys, u8 light) {
     sys->lookTarget = light;
     sys->refresh = TRUE;
 }
 
-void StageAudience_SetScrollOffset(StaActAudience *sys, int scroll) {
+void StageAudience_SetScrollOffset(StageAudience *sys, int scroll) {
     u16 bgX = scroll * 128 / 256 + 64;
 
     GFL_BGSystemMoveBG(4, BG_MOVE_SET_X, bgX);

@@ -193,7 +193,7 @@ enum {
 #define WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SAVING 0x1
 #define WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT_SHIFT 4
 
-struct TDownloadWork {
+struct WorldTournamentDownloadWork {
     HeapID heapId;
     // The cell resources: the touch bar's characters, palette and cells, then the screen's own
     u32 res[6];
@@ -203,17 +203,17 @@ struct TDownloadWork {
     WorldTournamentOv326Param2 *param;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *messageData[2];
+    MessageData *messageData[2];
     PrintWindow windows[WORLD_TOURNAMENT_DOWNLOAD_WINDOW_COUNT];
     PrintStream *stream;
     TCBExManager *tcbEx;
-    StrBuf *streamString;
+    StringBuf *streamString;
     KeyCursor *keyCursor;
     AppPrintSystemCommon printWait;
     WordSet *wordSet;
     AppTaskMenu *taskMenu;
     AppTaskMenuItem menuItems[3];
-    AppTaskMenuRes *taskMenuResource;
+    AppTaskMenuResource *taskMenuResource;
     WaitIcon *waitIcon;
     // The step of the screen's sequence, and the screen
     int seq;

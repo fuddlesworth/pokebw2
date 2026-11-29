@@ -21,10 +21,10 @@
 typedef struct {
     BattleRecorderCodeInputParam *codeInputParam;
     BattleRecorderCodeInputWork *codeInput;
-    BrMsgWin *text;
+    BattleRecorderMessageWindow *text;
     PrintQueue *que;
     HeapID heapId;
-    BrBallEffect *ballEffect;
+    BattleRecorderBallEffect *ballEffect;
 } BattleRecorderCodeInputProcWork;
 
 static BOOL BattleRecorderCodeInputProc_Init(GameProc *proc, u32 *state, void *param, void *work);

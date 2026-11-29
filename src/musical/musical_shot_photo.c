@@ -31,32 +31,32 @@
 // Overlay 209's mus_shot_photo.c: the photo of a musical's finale on the main screen, the four Pokémon in the props
 // they wore, under spotlights, with the date and the program's title
 
-struct MusShotPhoto {
+struct MusicalShotPhoto {
     HeapID heapId;
     MusicalShot *shot;
-    MusicalPoke *pokes[4];
+    MusicalPokemon *pokes[4];
     G3DCamera *camera;
     BillboardActorScene *billboardActor;
-    MusPokeDrawSys *pokemonDraw;
-    MusItemDrawSys *itemDraw;
-    StaActBg *bg;
-    StaActPokeSys *staPokemon;
-    StaActPoke *pokemonActs[4];
-    StaActLightSys *lightSystem;
-    StaActLight *lights[4];
-    BmpWin *dateWindow;
-    BmpWin *titleWindow;
+    MusicalPokemonDrawSystem *pokemonDraw;
+    MusicalItemDrawSystem *itemDraw;
+    StageBg *bg;
+    StagePokemonSystem *staPokemon;
+    StagePokemon *pokemonActs[4];
+    StageLightSystem *lightSystem;
+    StageLight *lights[4];
+    BmpWindow *dateWindow;
+    BmpWindow *titleWindow;
     Font *dateFont;
     Font *titleFont;
 };
 
-static void MusicalShotPhoto_InitGraphics(MusShotPhoto *photo);
+static void MusicalShotPhoto_InitGraphics(MusicalShotPhoto *photo);
 static void MusicalShotPhoto_InitBG(const BGSetup *setup, u8 bg, u8 mode);
-static void MusicalShotPhoto_ExitGraphics(MusShotPhoto *photo);
-static void MusicalShotPhoto_InitPokes(MusShotPhoto *photo);
-static fx32 MusicalShotPhoto_GetPokemonX(MusShotPhoto *photo, u8 pos, u16 species);
-static void MusicalShotPhoto_InitText(MusShotPhoto *photo);
-static void MusicalShotPhoto_Debug(MusShotPhoto *photo);
+static void MusicalShotPhoto_ExitGraphics(MusicalShotPhoto *photo);
+static void MusicalShotPhoto_InitPokes(MusicalShotPhoto *photo);
+static fx32 MusicalShotPhoto_GetPokemonX(MusicalShotPhoto *photo, u8 pos, u16 species);
+static void MusicalShotPhoto_InitText(MusicalShotPhoto *photo);
+static void MusicalShotPhoto_Debug(MusicalShotPhoto *photo);
 
 static const BGSetup MUSICAL_SHOT_PHOTO_BG2_SETUP = {
     0,
@@ -111,9 +111,9 @@ static const BGSetup MUSICAL_SHOT_PHOTO_BG1_SETUP = {
     FALSE,
 };
 
-MusShotPhoto *MusicalShotPhoto_Create(MusicalShot *shot, HeapID heapId) {
+MusicalShotPhoto *MusicalShotPhoto_Create(MusicalShot *shot, HeapID heapId) {
     u8 i, j;
-    MusShotPhoto *photo = GFL_HeapAllocate(heapId, sizeof(MusShotPhoto), TRUE, "mus_shot_photo.c", 133);
+    MusicalShotPhoto *photo = GFL_HeapAllocate(heapId, sizeof(MusicalShotPhoto), TRUE, "mus_shot_photo.c", 133);
 
     photo->heapId = heapId;
     photo->shot = shot;
@@ -140,7 +140,7 @@ MusShotPhoto *MusicalShotPhoto_Create(MusicalShot *shot, HeapID heapId) {
     return photo;
 }
 
-void MusicalShotPhoto_Delete(MusShotPhoto *photo) {
+void MusicalShotPhoto_Delete(MusicalShotPhoto *photo) {
     u8 i;
 
     StageLight_TermSystem(photo->lightSystem);
@@ -159,7 +159,7 @@ void MusicalShotPhoto_Delete(MusShotPhoto *photo) {
     GFL_HeapFree(photo);
 }
 
-void MusicalShotPhoto_Main(MusShotPhoto *photo) {
+void MusicalShotPhoto_Main(MusicalShotPhoto *photo) {
     StagePokemon_UpdateSystem(photo->staPokemon);
     MusicalPokemonDraw_UpdateSystem(photo->pokemonDraw);
     StageLight_UpdateSystem(photo->lightSystem);
@@ -175,7 +175,7 @@ void MusicalShotPhoto_Main(MusShotPhoto *photo) {
     GFL_G3DSystemRequestSwapBuffers();
 }
 
-static void MusicalShotPhoto_InitGraphics(MusShotPhoto *photo) {
+static void MusicalShotPhoto_InitGraphics(MusicalShotPhoto *photo) {
     ArcTool *arc;
 
     GFL_G3DSystemCreate(FALSE, 2, FALSE, 4, 0, photo->heapId, NULL);
@@ -225,7 +225,7 @@ static void MusicalShotPhoto_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
     GFL_BGSystemLoadScript(bg);
 }
 
-static void MusicalShotPhoto_ExitGraphics(MusShotPhoto *photo) {
+static void MusicalShotPhoto_ExitGraphics(MusicalShotPhoto *photo) {
     GFL_BGSystemReleaseBG(3);
     GFL_BGSystemReleaseBG(1);
     GFL_BGSystemReleaseBG(2);
@@ -235,7 +235,7 @@ static void MusicalShotPhoto_ExitGraphics(MusShotPhoto *photo) {
     GFL_BGSystemReleaseBG(0);
 }
 
-static void MusicalShotPhoto_InitPokes(MusShotPhoto *photo) {
+static void MusicalShotPhoto_InitPokes(MusicalShotPhoto *photo) {
     VecFx32 pos = { FX32_CONST(64), FX32_CONST(155), FX32_CONST(170) };
     VecFx32 lightPosition = { FX32_CONST(64), FX32_CONST(128), FX32_CONST(200) };
     fx32 z = FX32_CONST(80);
@@ -304,18 +304,18 @@ static void MusicalShotPhoto_InitPokes(MusShotPhoto *photo) {
     }
 }
 
-static fx32 MusicalShotPhoto_GetPokemonX(MusShotPhoto *photo, u8 pos, u16 species) {
+static fx32 MusicalShotPhoto_GetPokemonX(MusicalShotPhoto *photo, u8 pos, u16 species) {
     fx32 xs[4] = { FX32_CONST(160), FX32_CONST(224), FX32_CONST(288), FX32_CONST(352) };
 
     return xs[pos];
 }
 
-static void MusicalShotPhoto_InitText(MusShotPhoto *photo) {
-    StrBuf *str;
+static void MusicalShotPhoto_InitText(MusicalShotPhoto *photo) {
+    StringBuf *str;
     WordSet *wordSet;
-    MsgData *messageData;
-    StrBuf *format;
-    StrBuf *title;
+    MessageData *messageData;
+    StringBuf *format;
+    StringBuf *title;
 
     photo->dateWindow = BmpWindow_CreateDynamic(1, 24, 22, 8, 2, 10, TRUE);
     photo->titleWindow = BmpWindow_CreateDynamic(1, 1, 1, 30, 2, 10, TRUE);
@@ -355,5 +355,5 @@ static void MusicalShotPhoto_InitText(MusShotPhoto *photo) {
 // Nothing reads it; perhaps a step of the debug controls that MusicalShotPhoto_Debug lost in the release build
 const fx32 MUSICAL_SHOT_PHOTO_UNUSED = 0x33333;
 
-static void MusicalShotPhoto_Debug(MusShotPhoto *photo) {
+static void MusicalShotPhoto_Debug(MusicalShotPhoto *photo) {
 }

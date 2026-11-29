@@ -22,7 +22,7 @@
 #define STAGE_SCRIPT_FLAG_OWN_FILE 0x8
 
 typedef struct {
-    StaActScriptSys *sys;
+    StageScriptSystem *sys;
     VM *vm;
     const void *data;
     void *file;
@@ -43,24 +43,24 @@ typedef struct {
     TCB *tcb;
 } StageScriptTask;
 
-struct StaActScriptSys {
+struct StageScriptSystem {
     HeapID heapId;
     TCBManager *tcbManager;
     void *tcbWork;
     StageScript *scripts[STAGE_SCRIPT_MAX];
-    StaActing *stage;
+    StageActing *stage;
     NNSFndList tasks;
 };
 
-StaActScriptSys *StageScript_InitSystem(HeapID heapId, StaActing *stage);
-void StageScript_TermSystem(StaActScriptSys *sys);
-void StageScript_UpdateSystem(StaActScriptSys *sys);
-StageScript *StageScript_CreateScript(StaActScriptSys *sys, const void *data, BOOL sync);
+StageScriptSystem *StageScript_InitSystem(HeapID heapId, StageActing *stage);
+void StageScript_TermSystem(StageScriptSystem *sys);
+void StageScript_UpdateSystem(StageScriptSystem *sys);
+StageScript *StageScript_CreateScript(StageScriptSystem *sys, const void *data, BOOL sync);
 // Runs the script at an index of a file of scripts, a table of their offsets, which the script frees
-void StageScript_CreateScriptFile(StaActScriptSys *sys, u32 *file, u32 index, u8 pokemonNumber);
-u8 StageScript_GetScriptNumber(StaActScriptSys *sys);
-StageScriptTask *StageScript_AddTask(StaActScriptSys *sys, TCBFunction func, void *work, u32 priority);
-void StageScript_DelTask(StaActScriptSys *sys, StageScriptTask *task);
+void StageScript_CreateScriptFile(StageScriptSystem *sys, u32 *file, u32 index, u8 pokemonNumber);
+u8 StageScript_GetScriptNumber(StageScriptSystem *sys);
+StageScriptTask *StageScript_AddTask(StageScriptSystem *sys, TCBFunction func, void *work, u32 priority);
+void StageScript_DelTask(StageScriptSystem *sys, StageScriptTask *task);
 
 // script_command.c's commands
 extern VMCommand STAGE_SCRIPT_COMMANDS[];

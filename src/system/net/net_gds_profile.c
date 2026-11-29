@@ -83,8 +83,8 @@ void GdsProfile_SetFromGameData(GdsProfile *profile, GameData *gameData) {
     profile->crc = getCRC16(profile, offsetof(GdsProfile, crc));
 }
 
-StrBuf *GdsProfile_CreateNameStringBuf(GdsProfile *profile, u32 heapId) {
-    StrBuf *name = GFL_StringBufCreate(15, heapId);
+StringBuf *GdsProfile_CreateNameStringBuf(GdsProfile *profile, u32 heapId) {
+    StringBuf *name = GFL_StringBufCreate(15, heapId);
 
     GFL_StringBufLoadFixedString(name, profile->name, 15);
     return name;
@@ -133,7 +133,7 @@ u32 GdsProfile_GetRegion(GdsProfile *profile) {
     return Country_GetValidRegion(profile->country, profile->region, getValidLanguage(profile));
 }
 
-StrBuf *GdsProfile_GetIntroduction(GdsProfile *profile, PMSData *easyChat, u32 heapId) {
+StringBuf *GdsProfile_GetIntroduction(GdsProfile *profile, EasyChatData *easyChat, u32 heapId) {
     int errors = 0;
 
     if (!profile->introductionIsText) {
@@ -160,7 +160,7 @@ StrBuf *GdsProfile_GetIntroduction(GdsProfile *profile, PMSData *easyChat, u32 h
         }
         return NULL;
     } else {
-        StrBuf *text = GFL_StringBufCreate(GDS_PROFILE_INTRODUCTION_LENGTH, heapId);
+        StringBuf *text = GFL_StringBufCreate(GDS_PROFILE_INTRODUCTION_LENGTH, heapId);
 
         GFL_StringBufLoadFixedString(text, profile->introduction.text, GDS_PROFILE_INTRODUCTION_LENGTH);
         return text;

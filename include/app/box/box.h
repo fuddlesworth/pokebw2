@@ -27,7 +27,7 @@ enum {
 typedef struct {
     GameData *gameData;
     BoxSaveAccessor *boxes;
-    PokeParty *party;
+    PokemonParty *party;
     BagSave *bag;
     PlayerInfo *playerInfo;
     // The Battle Box's team is locked: its Pokémon can't be moved and their markings can't change

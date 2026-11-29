@@ -64,7 +64,7 @@ enum {
 
 // A window with its bitmap, printed into through the print queue
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     GFLBitmap *bitmap;
     PrintWindow print;
 } BeaconDetailWindow;
@@ -90,7 +90,7 @@ typedef struct {
 typedef struct {
     BeaconDetailWindow windows[BEACON_DETAIL_WINDOW_COUNT];
     // The sender's C-Gear record
-    BmpWin *recordWindow;
+    BmpWindow *recordWindow;
     CellActor *rankActor;
     CellActor *trainerActor;
     u8 trainerView;
@@ -138,15 +138,15 @@ typedef struct {
     TouchBar *touchBar;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *messageData;
-    MsgData *countryMessageData;
+    MessageData *messageData;
+    MessageData *countryMessageData;
     WordSet *wordSet;
-    StrBuf *formatBuf;
-    StrBuf *textBuf;
-    StrBuf *unk144;
+    StringBuf *formatBuf;
+    StringBuf *textBuf;
+    StringBuf *unk144;
     // What the sender was doing and when the beacon came, over the map
     BeaconDetailWindow infoWindow;
-    PMSDraw *easyChatDraw;
+    EasyChatDraw *easyChatDraw;
     BeaconDetailPanel panels[BEACON_DETAIL_PANEL_COUNT];
     // Where the sender is on the map, when the map has the place
     s16 markerX;

@@ -39,9 +39,9 @@ static void WorldTournamentMatch_Play(WorldTournamentMatch *match, MATHRandConte
                                       WorldTournamentEntrant *first, WorldTournamentEntrant *second);
 static u8 WorldTournamentMatch_GetTypeEffectiveness(u32 attackType, u32 defenseType);
 
-WbtSystem *WorldTournamentSystem_Create(HeapID heapId, BOOL clearOpponentSlots) {
+WorldTournamentSystem *WorldTournamentSystem_Create(HeapID heapId, BOOL clearOpponentSlots) {
     int i;
-    WbtSystem *sys = GFL_HeapAllocate(heapId, sizeof(WbtSystem), TRUE, "wbt_system.c", 51);
+    WorldTournamentSystem *sys = GFL_HeapAllocate(heapId, sizeof(WorldTournamentSystem), TRUE, "wbt_system.c", 51);
 
     sys->heapId = heapId;
     sys->clearOpponentSlots = clearOpponentSlots;
@@ -62,7 +62,7 @@ WbtSystem *WorldTournamentSystem_Create(HeapID heapId, BOOL clearOpponentSlots) 
     return sys;
 }
 
-void WorldTournamentSystem_Free(WbtSystem *sys) {
+void WorldTournamentSystem_Free(WorldTournamentSystem *sys) {
     int i;
 
     WorldTournamentTrainers_Free(sys->trainers);
@@ -78,88 +78,88 @@ void WorldTournamentSystem_Free(WbtSystem *sys) {
     GFL_HeapFree(sys);
 }
 
-void WorldTournamentSystem_SetTournament(WbtSystem *sys, u32 tournament) {
+void WorldTournamentSystem_SetTournament(WorldTournamentSystem *sys, u32 tournament) {
     sys->tournament = tournament;
 }
 
-u32 WorldTournamentSystem_GetTournament(WbtSystem *sys) {
+u32 WorldTournamentSystem_GetTournament(WorldTournamentSystem *sys) {
     return sys->tournament;
 }
 
-void WorldTournamentSystem_SetStyle(WbtSystem *sys, u32 style) {
+void WorldTournamentSystem_SetStyle(WorldTournamentSystem *sys, u32 style) {
     sys->style = style;
 }
 
-u32 WorldTournamentSystem_GetStyle(WbtSystem *sys) {
+u32 WorldTournamentSystem_GetStyle(WorldTournamentSystem *sys) {
     return sys->style;
 }
 
-void WorldTournamentSystem_SetType(WbtSystem *sys, u8 type) {
+void WorldTournamentSystem_SetType(WorldTournamentSystem *sys, u8 type) {
     sys->type = type;
 }
 
-u8 WorldTournamentSystem_GetType(WbtSystem *sys) {
+u8 WorldTournamentSystem_GetType(WorldTournamentSystem *sys) {
     return sys->type;
 }
 
-void WorldTournamentSystem_SetCategory(WbtSystem *sys, u32 value) {
+void WorldTournamentSystem_SetCategory(WorldTournamentSystem *sys, u32 value) {
     sys->category = value;
 }
 
-u32 WorldTournamentSystem_GetCategory(WbtSystem *sys) {
+u32 WorldTournamentSystem_GetCategory(WorldTournamentSystem *sys) {
     return sys->category;
 }
 
-void WorldTournamentSystem_SetRound(WbtSystem *sys, u32 round) {
+void WorldTournamentSystem_SetRound(WorldTournamentSystem *sys, u32 round) {
     sys->round = round;
 }
 
-u32 WorldTournamentSystem_GetRound(WbtSystem *sys) {
+u32 WorldTournamentSystem_GetRound(WorldTournamentSystem *sys) {
     return sys->round;
 }
 
-u64 WorldTournamentSystem_GetSeed(WbtSystem *sys) {
+u64 WorldTournamentSystem_GetSeed(WorldTournamentSystem *sys) {
     return sys->seed;
 }
 
-void WorldTournamentSystem_SetDownloadSlot(WbtSystem *sys, u8 value) {
+void WorldTournamentSystem_SetDownloadSlot(WorldTournamentSystem *sys, u8 value) {
     sys->downloadSlot = value;
 }
 
-u8 WorldTournamentSystem_GetDownloadSlot(WbtSystem *sys) {
+u8 WorldTournamentSystem_GetDownloadSlot(WorldTournamentSystem *sys) {
     return sys->downloadSlot;
 }
 
-void WorldTournamentSystem_SetResultVar(WbtSystem *sys, u16 *var) {
+void WorldTournamentSystem_SetResultVar(WorldTournamentSystem *sys, u16 *var) {
     sys->resultVar = var;
 }
 
-u16 *WorldTournamentSystem_GetResultVar(WbtSystem *sys) {
+u16 *WorldTournamentSystem_GetResultVar(WorldTournamentSystem *sys) {
     return sys->resultVar;
 }
 
-void WorldTournamentSystem_SetUseBattleBox(WbtSystem *sys, u8 value) {
+void WorldTournamentSystem_SetUseBattleBox(WorldTournamentSystem *sys, u8 value) {
     sys->useBattleBox = value;
 }
 
-void WorldTournamentSystem_SetPartyList(WbtSystem *sys, WbtPartyList *list) {
+void WorldTournamentSystem_SetPartyList(WorldTournamentSystem *sys, WorldTournamentPartyList *list) {
     sys->partyList = list;
 }
 
-WbtPartyList *WorldTournamentSystem_GetPartyList(WbtSystem *sys) {
+WorldTournamentPartyList *WorldTournamentSystem_GetPartyList(WorldTournamentSystem *sys) {
     return sys->partyList;
 }
 
-void WorldTournamentSystem_SetRentalMode(WbtSystem *sys, u32 value) {
+void WorldTournamentSystem_SetRentalMode(WorldTournamentSystem *sys, u32 value) {
     sys->rentalMode = value;
 }
 
-WorldTournamentEntrant *WorldTournamentSystem_GetEntrant(WbtSystem *sys, u32 index) {
+WorldTournamentEntrant *WorldTournamentSystem_GetEntrant(WorldTournamentSystem *sys, u32 index) {
     return &sys->entrants[index];
 }
 
 // The player's entrant
-WorldTournamentEntrant *WorldTournamentSystem_GetPlayerEntrant(WbtSystem *sys) {
+WorldTournamentEntrant *WorldTournamentSystem_GetPlayerEntrant(WorldTournamentSystem *sys) {
     int i;
 
     for (i = 0; i < 8; i++) {
@@ -170,7 +170,7 @@ WorldTournamentEntrant *WorldTournamentSystem_GetPlayerEntrant(WbtSystem *sys) {
     return sys->entrants;
 }
 
-void WorldTournamentSystem_LoadTournamentName(WbtSystem *sys, u32 tournament, StrBuf *stringBuffer) {
+void WorldTournamentSystem_LoadTournamentName(WorldTournamentSystem *sys, u32 tournament, StringBuf *stringBuffer) {
     if (tournament == WORLD_TOURNAMENT_TOURNAMENT_DOWNLOADED) {
         GFL_StringBufLoadFixedString(stringBuffer, sys->download.name, NELEMS(sys->download.name));
     } else {
@@ -178,15 +178,15 @@ void WorldTournamentSystem_LoadTournamentName(WbtSystem *sys, u32 tournament, St
     }
 }
 
-PokeParty *WorldTournamentSystem_GetPlayerParty(WbtSystem *sys) {
+PokemonParty *WorldTournamentSystem_GetPlayerParty(WorldTournamentSystem *sys) {
     return sys->playerParty;
 }
 
-PokeParty *WorldTournamentSystem_GetOpponentParty(WbtSystem *sys) {
+PokemonParty *WorldTournamentSystem_GetOpponentParty(WorldTournamentSystem *sys) {
     return sys->opponentParty;
 }
 
-u32 WorldTournamentSystem_GetEntryCount(WbtSystem *sys) {
+u32 WorldTournamentSystem_GetEntryCount(WorldTournamentSystem *sys) {
     return WorldTournamentStyle_GetPokemonCount(sys->style);
 }
 
@@ -235,7 +235,7 @@ u32 WorldTournamentEntrant_GetKind(WorldTournamentEntrant *entrant) {
     return entrant->kind;
 }
 
-void WorldTournamentEntrant_GetName(const WorldTournamentEntrant *entrant, StrBuf *dest) {
+void WorldTournamentEntrant_GetName(const WorldTournamentEntrant *entrant, StringBuf *dest) {
     GFL_StringBufCopy(dest, entrant->name);
 }
 
@@ -244,9 +244,9 @@ u32 WorldTournamentEntrant_HasSpecialPokemon(WorldTournamentEntrant *entrant) {
 }
 
 // Copies the Pokémon picked for the tournament into its parties
-void WorldTournamentSystem_SetPickedParty(WbtSystem *sys, GameData *gameData) {
-    PokeParty *party = PokemonParty_Create(HEAPID_TAIL(sys->heapId));
-    PokeParty *src;
+void WorldTournamentSystem_SetPickedParty(WorldTournamentSystem *sys, GameData *gameData) {
+    PokemonParty *party = PokemonParty_Create(HEAPID_TAIL(sys->heapId));
+    PokemonParty *src;
     PartyPkm *copy;
     HeapID heapId;
     u32 count;
@@ -287,7 +287,7 @@ static const u8 sUnrestrictedRegulations[] = { 29, 30, 31, 32 };
 static const u8 sRestrictedRegulations[] = { 33, 34, 35, 36 };
 
 // The tournament's regulation, in arc 106
-u8 WorldTournamentSystem_GetRegulationId(WbtSystem *sys) {
+u8 WorldTournamentSystem_GetRegulationId(WorldTournamentSystem *sys) {
     const u8 *regulations;
 
     if (sys->tournament == WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL_FIRST) {
@@ -308,7 +308,7 @@ u8 WorldTournamentSystem_GetRegulationId(WbtSystem *sys) {
     return regulations[sys->style];
 }
 
-Regulation *WorldTournamentSystem_GetRegulation(WbtSystem *sys) {
+Regulation *WorldTournamentSystem_GetRegulation(WorldTournamentSystem *sys) {
     if (sys->tournament == WORLD_TOURNAMENT_TOURNAMENT_DOWNLOADED) {
         WorldTournamentDownloadNetRules *downloaded = &sys->download.rules;
         int i;
@@ -338,7 +338,7 @@ Regulation *WorldTournamentSystem_GetRegulation(WbtSystem *sys) {
     return &sys->regulation;
 }
 
-RegulationExtraRule *WorldTournamentSystem_GetExtraRule(WbtSystem *sys) {
+RegulationExtraRule *WorldTournamentSystem_GetExtraRule(WorldTournamentSystem *sys) {
     u8 type = TYPE_NULL;
     u16 move = MOVE_NONE;
 
@@ -376,7 +376,7 @@ static const u32 sSecondMatches[] = { 1, 1, 0, 0, 3, 3, 2, 2 };
 static const u32 sThirdMatches[] = { 1, 1, 1, 1, 0, 0, 0, 0 };
 
 // The seat of the player's opponent in the current round
-u32 WorldTournamentSystem_GetOpponentSeat(WbtSystem *sys) {
+u32 WorldTournamentSystem_GetOpponentSeat(WorldTournamentSystem *sys) {
     u8 firstWinners[4];
     u8 secondWinners[2];
     WorldTournamentMatch *matches;
@@ -470,7 +470,7 @@ static void WorldTournamentMatch_Play(WorldTournamentMatch *match, MATHRandConte
 }
 
 // Plays the first two rounds of the bracket
-void WorldTournamentSystem_PlayFirstRounds(WbtSystem *sys, MATHRandContext32 *rand) {
+void WorldTournamentSystem_PlayFirstRounds(WorldTournamentSystem *sys, MATHRandContext32 *rand) {
     WorldTournamentEntrant *entrants[2];
     WorldTournamentMatch *match;
     int i;

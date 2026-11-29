@@ -35,12 +35,12 @@ struct PokedexDetailHeadbar {
     // The title shown, from POKEDEX_DETAIL_HEADBAR_TITLE_COUNT for none
     int title;
     u8 wait;
-    BmpWin *window;
+    BmpWindow *window;
     // The bar's characters with the title printed on them, and where they are in the BG's characters
     GFLBitmap *bitmap;
     u32 charPosition;
     u32 charSize;
-    MsgData *messageData;
+    MessageData *messageData;
     TCB *vblankTcb;
     PrintQueue *printQueue;
     BOOL transferPending;
@@ -172,7 +172,7 @@ static void PokedexDetailHeadbar_PrintTitle(PokedexDetailHeadbar *headbar) {
         // The palette of each title's bar
         u32 palettes[POKEDEX_DETAIL_HEADBAR_TITLE_COUNT] = { 0, 2, 1, 3, 3 };
         GFLBitmap *bitmap;
-        StrBuf *stringBuffer;
+        StringBuf *stringBuffer;
 
         GFL_G2DIOLoadArcNCLR(arc, 4, PALTYPE_SUB_BG, palettes[headbar->title] * 32, 13 * 32, 32, headbar->heapId);
         GFL_ArcToolFree(arc);

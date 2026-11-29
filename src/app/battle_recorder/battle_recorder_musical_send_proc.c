@@ -36,13 +36,13 @@ enum {
 #define BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_SEND_BUTTON 6
 
 typedef struct {
-    MusShotPhoto *photo;
-    BrBtn *button[BUTTON_MAX];
-    BrSeq *seq;
-    BrMsgWin *text;
+    MusicalShotPhoto *photo;
+    BattleRecorderButton *button[BUTTON_MAX];
+    BattleRecorderSequence *seq;
+    BattleRecorderMessageWindow *text;
     // For the main and the sub screen
-    BrBallEffect *ballEffect[2];
-    BmpOamSys *bmpoam;
+    BattleRecorderBallEffect *ballEffect[2];
+    BmpOamSystem *bmpoam;
     PrintQueue *que;
     HeapID heapId;
     MusicalShot *shot;
@@ -53,10 +53,13 @@ typedef struct {
 static BOOL BattleRecorderMusicalSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderMusicalSend_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderMusicalSend_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderMusicalSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalSend_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalSend_SequenceTouch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalSend_SequenceSend(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderMusicalSend_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderMusicalSend_SequenceReturn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderMusicalSend_SequenceTouch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs);
+static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderMusicalSend_CreatePhoto(BattleRecorderMusicalSendWork *work,
                                                   BattleRecorderMusicalSendProcParam *param);
 static void BattleRecorderMusicalSend_DeletePhoto(BattleRecorderMusicalSendWork *work,
@@ -154,7 +157,8 @@ static BOOL BattleRecorderMusicalSend_ProcMain(GameProc *proc, u32 *state, void 
 }
 
 // Fades in, then waits for a button
-static void BattleRecorderMusicalSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalSend_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
@@ -180,7 +184,8 @@ static void BattleRecorderMusicalSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequ
 }
 
 // Fades out and goes back to the menu
-static void BattleRecorderMusicalSend_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalSend_SequenceReturn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -207,7 +212,8 @@ static void BattleRecorderMusicalSend_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequ
 }
 
 // Waits for the player to touch a button
-static void BattleRecorderMusicalSend_SequenceTouch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalSend_SequenceTouch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs) {
     BattleRecorderMusicalSendWork *work = p_work_adrs;
     u32 x;
     u32 y;
@@ -237,7 +243,8 @@ static void BattleRecorderMusicalSend_SequenceTouch(BrSeq *p_seqwk, u32 *p_seque
 }
 
 // Sends the photo, shows the result and goes back to the menu
-static void BattleRecorderMusicalSend_SequenceSend(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                   void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -379,7 +386,7 @@ static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWor
                                                     BattleRecorderMusicalSendProcParam *param) {
     CellActorUnit *unit;
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     int i;
     u32 messageID;
     CellActorSetup setup;

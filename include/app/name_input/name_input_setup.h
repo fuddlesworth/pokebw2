@@ -50,16 +50,16 @@ typedef struct {
     // The Pokémon's form, and its sex in the high byte
     u16 sexAndForm;
     PartyPkm *pkm;
-    // A StrBuf that the Pokémon name entry formats and prints once the name is given, if not NULL, and the box data and
-    // the number of the box, which it names
-    StrBuf *boxMessage;
+    // A StringBuf that the Pokémon name entry formats and prints once the name is given, if not NULL, and the box data
+    // and the number of the box, which it names
+    StringBuf *boxMessage;
     BoxSaveAccessor *boxes;
     u32 box;
     u32 maxLength;
     // Set when the name is to be left as it was, unchanged or empty (NameEntryParam_IsCanceled)
     u32 canceled;
     // The name, which starts as a default
-    StrBuf *name;
+    StringBuf *name;
     // The save data that the new game creates in the background
     SaveControlInterrupt *saveTask;
     TrainerGameInfoSave *gameInfo;
@@ -73,20 +73,20 @@ typedef struct {
 
 // Overlay 12's name_input_setup.c
 // The name starts as a copy of name, if given
-NameEntryParam *setupNameEntry(HeapID heapId, u32 mode, u32 gender, u32 sexAndForm, u32 maxLength, const StrBuf *name,
-                               TrainerGameInfoSave *gameInfo);
+NameEntryParam *setupNameEntry(HeapID heapId, u32 mode, u32 gender, u32 sexAndForm, u32 maxLength,
+                               const StringBuf *name, TrainerGameInfoSave *gameInfo);
 // The name entry for a Pokémon's nickname
-NameEntryParam *setupPokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLength, const StrBuf *name,
+NameEntryParam *setupPokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLength, const StringBuf *name,
                                       TrainerGameInfoSave *gameInfo);
-NameEntryParam *pokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLength, const StrBuf *name, StrBuf *boxMessage,
-                                 BoxSaveAccessor *boxes, u32 box, TrainerGameInfoSave *gameInfo);
+NameEntryParam *pokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLength, const StringBuf *name,
+                                 StringBuf *boxMessage, BoxSaveAccessor *boxes, u32 box, TrainerGameInfoSave *gameInfo);
 void NameEntryParam_Free(NameEntryParam *param);
 // Copies the entered name, and compares it with a string
-void NameEntryParam_GetName(NameEntryParam *param, StrBuf *dest);
+void NameEntryParam_GetName(NameEntryParam *param, StringBuf *dest);
 BOOL NameEntryParam_IsCanceled(NameEntryParam *param);
-BOOL NameEntryParam_CompareName(NameEntryParam *param, const StrBuf *str);
+BOOL NameEntryParam_CompareName(NameEntryParam *param, const StringBuf *str);
 // Overlay 12
-void GameBeacon_BroadcastPhrase(StrBuf *name, u8 value);
+void GameBeacon_BroadcastPhrase(StringBuf *name, u8 value);
 
 // The keyboard that each mode last used, a byte of the trainer's info save (not declared in save_control.h)
 u8 TrainerGameInfo_GetKeyboardType(TrainerGameInfoSave *info, u32 index);

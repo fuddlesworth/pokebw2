@@ -101,7 +101,7 @@ enum {
 static void CreateCellActorSystem(Box2AppWork *app);
 static void LoadResources(Box2AppWork *app);
 static void FreeResources(Box2AppWork *app);
-static void CreateActors(Box2SysWork *syswk);
+static void CreateActors(Box2SystemWork *syswk);
 static CellActor *CreateActor(Box2AppWork *app, const Box2ActorData *data);
 static void DeleteBoxActor(Box2AppWork *app, u32 id);
 static void DeleteBoxActors(Box2AppWork *app);
@@ -115,29 +115,29 @@ static void LoadPokemonIconResources(Box2AppWork *app);
 static void CreatePokemonIconActors(Box2AppWork *app);
 static void *ReadPokemonIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterData **character);
 static BOOL MatchesSearch(Box2SearchParam *search, BoxPkm *pkm);
-static u32 GetPokemonIconPalette(Box2SysWork *syswk, BoxPkm *pkm);
+static u32 GetPokemonIconPalette(Box2SystemWork *syswk, BoxPkm *pkm);
 static void TransferIconChar(Box2AppWork *app, void *character, u32 id, u32 palette);
-static void SetPokemonIcon(Box2SysWork *syswk, BoxPkm *pkm, u32 id);
-static void SetIconsBlend(Box2SysWork *syswk, BOOL blend, u32 start, u32 end, BOOL check);
-static void SetIconBlendChecked(Box2SysWork *syswk, u32 pos);
+static void SetPokemonIcon(Box2SystemWork *syswk, BoxPkm *pkm, u32 id);
+static void SetIconsBlend(Box2SystemWork *syswk, BOOL blend, u32 start, u32 end, BOOL check);
+static void SetIconBlendChecked(Box2SystemWork *syswk, u32 pos);
 static void ClearPokemonGraphicResources(Box2AppWork *app);
 static void LoadInfoResources(Box2AppWork *app);
 static void CreateTypeIconActors(Box2AppWork *app);
 static void ShowTypeIcons(Box2AppWork *app, u32 type1, u32 type2);
 static void LoadItemIconPalette(Box2AppWork *app);
-static void CreateFixedActors(Box2SysWork *syswk);
+static void CreateFixedActors(Box2SystemWork *syswk);
 static void CreateTrayIconActors(Box2AppWork *app);
-static void PlaceTrayIcons(Box2SysWork *syswk);
-static void SetTrayIconChar(Box2SysWork *syswk, u32 tray, u32 id);
-static void RefreshTrayIconRow(Box2SysWork *syswk, u32 tray, u32 row);
-static void ReplaceTrayIconColor(Box2SysWork *syswk, u8 *character, u32 wallpaper, u32 color, u32 size);
-static void DrawTrayIconPokes(Box2SysWork *syswk, u32 tray, u8 *character);
-static void PutBoxNameFrame(Box2SysWork *syswk, u32 index);
+static void PlaceTrayIcons(Box2SystemWork *syswk);
+static void SetTrayIconChar(Box2SystemWork *syswk, u32 tray, u32 id);
+static void RefreshTrayIconRow(Box2SystemWork *syswk, u32 tray, u32 row);
+static void ReplaceTrayIconColor(Box2SystemWork *syswk, u8 *character, u32 wallpaper, u32 color, u32 size);
+static void DrawTrayIconPokes(Box2SystemWork *syswk, u32 tray, u8 *character);
+static void PutBoxNameFrame(Box2SystemWork *syswk, u32 index);
 static void CreateFontOams(Box2AppWork *app);
 static void DeleteFontOams(Box2AppWork *app);
-static void InitRangeSelect(Box2SysWork *syswk);
+static void InitRangeSelect(Box2SystemWork *syswk);
 static void SortPair(s32 *a, s32 *b);
-static void SetRangeRect(Box2SysWork *syswk, s32 left, s32 top, s32 right, s32 bottom);
+static void SetRangeRect(Box2SystemWork *syswk, s32 left, s32 top, s32 right, s32 bottom);
 static s32 Min4(s32 a, s32 b, s32 c, s32 d);
 static s32 Max4(s32 a, s32 b, s32 c, s32 d);
 static void GetTrayPokemonRect(int pos, Box2Rect *rect);
@@ -145,7 +145,7 @@ static void GetPartyPokemonRect(int pos, Box2Rect *rect);
 static void GetPartyPokemonRectCompact(int pos, Box2Rect *rect);
 static void GetTrayRangeCorners(int start, int end, s32 *x1, s32 *y1, s32 *x2, s32 *y2);
 static void GetPartyRangeCorners(int start, int end, s32 *x1, s32 *y1, s32 *x2, s32 *y2);
-static BOOL IsInPickedRange(Box2SysWork *syswk, u32 pos);
+static BOOL IsInPickedRange(Box2SystemWork *syswk, u32 pos);
 
 // Where the copies of the held item's icon that outline it are, around the icon
 static const s8 sItemOutlineX[8] = { 1, -1, 0, 0, 1, 1, -1, -1 };
@@ -243,7 +243,7 @@ static const Box2ActorData sActorData[32] = {
 
 // clang-format on
 
-void Box2Obj_Init(Box2SysWork *syswk) {
+void Box2Obj_Init(Box2SystemWork *syswk) {
     CreateCellActorSystem(syswk->app);
     LoadResources(syswk->app);
     CreateActors(syswk);
@@ -296,7 +296,7 @@ static void FreeResources(Box2AppWork *app) {
     }
 }
 
-static void CreateActors(Box2SysWork *syswk) {
+static void CreateActors(Box2SystemWork *syswk) {
     syswk->app->clunit = CellActorUnit_Create(233, 0, HEAPID_BOX2_APP);
     CreateTrayIconActors(syswk->app);
     CreatePokemonIconActors(syswk->app);
@@ -475,7 +475,7 @@ static void *ReadPokemonIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterD
                                    HEAPID_BOX2_APP);
 }
 
-void Box2Obj_LoadTrayPokemonIcons(Box2SysWork *syswk, u32 tray) {
+void Box2Obj_LoadTrayPokemonIcons(Box2SystemWork *syswk, u32 tray) {
     BoxPkm *pkm;
     void *buf;
     NNSG2dCharacterData *character;
@@ -547,7 +547,7 @@ static BOOL MatchesSearch(Box2SearchParam *search, BoxPkm *pkm) {
     return TRUE;
 }
 
-static u32 GetPokemonIconPalette(Box2SysWork *syswk, BoxPkm *pkm) {
+static u32 GetPokemonIconPalette(Box2SystemWork *syswk, BoxPkm *pkm) {
     if (MatchesSearch(&syswk->search, pkm)) {
         return PokemonIcon_GetPaletteOfPkm(pkm);
     }
@@ -559,7 +559,7 @@ static void TransferIconChar(Box2AppWork *app, void *character, u32 id, u32 pale
     CellActor_SetPalette(app->actors[id], (u8)palette, 1);
 }
 
-static void SetPokemonIcon(Box2SysWork *syswk, BoxPkm *pkm, u32 id) {
+static void SetPokemonIcon(Box2SystemWork *syswk, BoxPkm *pkm, u32 id) {
     NNSG2dCharacterData *character;
     void *buf = ReadPokemonIconChar(syswk->app, pkm, &character);
 
@@ -567,7 +567,7 @@ static void SetPokemonIcon(Box2SysWork *syswk, BoxPkm *pkm, u32 id) {
     GFL_HeapFree(buf);
 }
 
-void Box2Obj_SetTrayPokemonIcon(Box2SysWork *syswk, u32 tray, u32 pos, u32 id) {
+void Box2Obj_SetTrayPokemonIcon(Box2SystemWork *syswk, u32 tray, u32 pos, u32 id) {
     Box2AppWork *app = syswk->app;
 
     Box2Obj_SetVisible(app, id, FALSE);
@@ -577,7 +577,7 @@ void Box2Obj_SetTrayPokemonIcon(Box2SysWork *syswk, u32 tray, u32 pos, u32 id) {
     }
 }
 
-void Box2Obj_SetTrayPokemonIcons(Box2SysWork *syswk) {
+void Box2Obj_SetTrayPokemonIcons(Box2SystemWork *syswk) {
     u32 i;
 
     for (i = 0; i < BOX2_TRAY_POKEMON_MAX; i++) {
@@ -585,7 +585,7 @@ void Box2Obj_SetTrayPokemonIcons(Box2SysWork *syswk) {
     }
 }
 
-void Box2Obj_SetPartyPokemonIcons(Box2SysWork *syswk) {
+void Box2Obj_SetPartyPokemonIcons(Box2SystemWork *syswk) {
     u32 count = PokemonParty_GetPkmCount(syswk->param->party);
     u32 i;
 
@@ -610,7 +610,7 @@ void Box2Obj_GetIconPosition(u32 pos, s16 *x, s16 *y, u32 mode) {
     }
 }
 
-void Box2Obj_PutPartyIconsLeftBelow(Box2SysWork *syswk, BOOL hideGet) {
+void Box2Obj_PutPartyIconsLeftBelow(Box2SystemWork *syswk, BOOL hideGet) {
     u32 count = PokemonParty_GetPkmCount(syswk->param->party);
     u32 i;
 
@@ -628,7 +628,7 @@ void Box2Obj_PutPartyIconsLeftBelow(Box2SysWork *syswk, BOOL hideGet) {
     }
 }
 
-void Box2Obj_HidePartyRangeIcons(Box2SysWork *syswk) {
+void Box2Obj_HidePartyRangeIcons(Box2SystemWork *syswk) {
     u32 i;
     u32 pos;
     u32 x;
@@ -645,7 +645,7 @@ void Box2Obj_HidePartyRangeIcons(Box2SysWork *syswk) {
     }
 }
 
-void Box2Obj_PutPartyIconsRightBelow(Box2SysWork *syswk) {
+void Box2Obj_PutPartyIconsRightBelow(Box2SystemWork *syswk) {
     u32 count = PokemonParty_GetPkmCount(syswk->param->party);
     u32 i;
 
@@ -663,7 +663,7 @@ void Box2Obj_PutPartyIconsRightBelow(Box2SysWork *syswk) {
     }
 }
 
-void Box2Obj_PutPartyIconsLeft(Box2SysWork *syswk) {
+void Box2Obj_PutPartyIconsLeft(Box2SystemWork *syswk) {
     u32 count = PokemonParty_GetPkmCount(syswk->param->party);
     u32 i;
 
@@ -681,7 +681,7 @@ void Box2Obj_PutPartyIconsLeft(Box2SysWork *syswk) {
     }
 }
 
-void Box2Obj_PutPartyIconsRight(Box2SysWork *syswk) {
+void Box2Obj_PutPartyIconsRight(Box2SystemWork *syswk) {
     u32 count = PokemonParty_GetPkmCount(syswk->param->party);
     u32 i;
 
@@ -731,7 +731,7 @@ void Box2Obj_SetIconPriorityAt(Box2AppWork *app, u32 iconPosition, u32 pos, BOOL
     }
 }
 
-void Box2Obj_ScrollTrayIcons(Box2SysWork *syswk, s32 mv) {
+void Box2Obj_ScrollTrayIcons(Box2SystemWork *syswk, s32 mv) {
     s16 start;
     int end;
     s16 x;
@@ -763,7 +763,7 @@ void Box2Obj_ScrollTrayIcons(Box2SysWork *syswk, s32 mv) {
     }
 }
 
-void Box2Obj_MovePartyIconsWithFrame(Box2SysWork *syswk) {
+void Box2Obj_MovePartyIconsWithFrame(Box2SystemWork *syswk) {
     s8 x;
     s8 y;
     s16 px;
@@ -842,7 +842,7 @@ void Box2PokemonFree_ResetActor(Box2PokemonFreeWork *work) {
     CellActor_SetAffineMode(work->cap, NNS_G2D_RND_AFFINE_OVERWRITE_NONE);
 }
 
-static void SetIconsBlend(Box2SysWork *syswk, BOOL blend, u32 start, u32 end, BOOL check) {
+static void SetIconsBlend(Box2SystemWork *syswk, BOOL blend, u32 start, u32 end, BOOL check) {
     u32 i;
 
     if (check == TRUE) {
@@ -871,7 +871,7 @@ static void SetIconsBlend(Box2SysWork *syswk, BOOL blend, u32 start, u32 end, BO
     }
 }
 
-void Box2Obj_SetIconsBlend(Box2SysWork *syswk, u32 flags, BOOL blend) {
+void Box2Obj_SetIconsBlend(Box2SystemWork *syswk, u32 flags, BOOL blend) {
     BOOL check;
 
     if (flags & BOX2_ICON_CHECK_ELIGIBILITY) {
@@ -891,11 +891,11 @@ void Box2Obj_SetIconBlend(Box2AppWork *app, u32 iconPosition, BOOL blend) {
     SetBlend(app, app->pokemonIconId[iconPosition], blend);
 }
 
-static void SetIconBlendChecked(Box2SysWork *syswk, u32 pos) {
+static void SetIconBlendChecked(Box2SystemWork *syswk, u32 pos) {
     SetIconsBlend(syswk, TRUE, pos, pos + 1, TRUE);
 }
 
-void Box2Obj_PickUpRangeIcons(Box2SysWork *syswk, u32 pos, int width, int height) {
+void Box2Obj_PickUpRangeIcons(Box2SystemWork *syswk, u32 pos, int width, int height) {
     int i;
     int j;
     Box2AppWork *app;
@@ -950,7 +950,7 @@ void Box2Obj_PutDownRangeIcons(Box2AppWork *app, u32 pos, int width, int height)
     }
 }
 
-void Box2Obj_MoveHeldIcons(Box2SysWork *syswk) {
+void Box2Obj_MoveHeldIcons(Box2SystemWork *syswk) {
     s16 x;
     s16 y;
     int j;
@@ -987,7 +987,7 @@ void Box2Obj_MoveHeldIcons(Box2SysWork *syswk) {
     }
 }
 
-void Box2Obj_UpdatePokemonIconPalette(Box2SysWork *syswk, u32 tray, u32 pos) {
+void Box2Obj_UpdatePokemonIconPalette(Box2SystemWork *syswk, u32 tray, u32 pos) {
     u32 palette = GetPokemonIconPalette(syswk, Box2Main_GetBoxPkm(syswk, tray, pos));
 
     if (pos < BOX2_TRAY_POKEMON_MAX) {
@@ -1005,7 +1005,7 @@ static void ClearPokemonGraphicResources(Box2AppWork *app) {
     app->cellResource[BOX2_CELL_POKEMON_GRAPHIC_SECOND] = BOX2_RESOURCE_NONE;
 }
 
-void Box2Obj_ShowPokemonGraphic(Box2SysWork *syswk, Box2PokemonInfo *info, u32 id) {
+void Box2Obj_ShowPokemonGraphic(Box2SystemWork *syswk, Box2PokemonInfo *info, u32 id) {
     u32 *character;
     u32 *palette;
     u32 *cell;
@@ -1245,7 +1245,7 @@ void Box2Obj_MoveItemOutline(Box2AppWork *app) {
     }
 }
 
-static void CreateFixedActors(Box2SysWork *syswk) {
+static void CreateFixedActors(Box2SystemWork *syswk) {
     Box2AppWork *app = syswk->app;
     u32 i;
 
@@ -1284,7 +1284,7 @@ static void CreateFixedActors(Box2SysWork *syswk) {
     Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, TRUE);
 }
 
-void Box2Obj_SetToolButtons(Box2SysWork *syswk, unsigned int set, BOOL visible) {
+void Box2Obj_SetToolButtons(Box2SystemWork *syswk, unsigned int set, BOOL visible) {
     int i;
 
     if (syswk->param->mode != BOX2_MODE_MOVE_POKEMON && syswk->param->mode != BOX2_MODE_BATTLE_BOX &&
@@ -1303,7 +1303,7 @@ void Box2Obj_SetToolButtons(Box2SysWork *syswk, unsigned int set, BOOL visible) 
     }
 }
 
-void Box2Obj_SetCursorAnim(Box2SysWork *syswk, u32 anim) {
+void Box2Obj_SetCursorAnim(Box2SystemWork *syswk, u32 anim) {
     if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE) {
         anim += 4;
     } else if (syswk->moveMode == BOX2_MOVE_MODE_RANGE) {
@@ -1312,7 +1312,7 @@ void Box2Obj_SetCursorAnim(Box2SysWork *syswk, u32 anim) {
     Box2Obj_SetAnim(syswk->app, BOX2_ACTOR_CURSOR, anim);
 }
 
-void Box2Obj_ShowCursor(Box2SysWork *syswk, BOOL show) {
+void Box2Obj_ShowCursor(Box2SystemWork *syswk, BOOL show) {
     if (show == TRUE) {
         if (CursorMove_IsCursorVisible(syswk->app->cursorMove) == TRUE) {
             Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, TRUE);
@@ -1322,11 +1322,11 @@ void Box2Obj_ShowCursor(Box2SysWork *syswk, BOOL show) {
     }
 }
 
-void Box2Obj_PutPokemonOutline(Box2SysWork *syswk) {
+void Box2Obj_PutPokemonOutline(Box2SystemWork *syswk) {
     Box2Obj_PutPokemonOutlineAt(syswk, syswk->pos);
 }
 
-void Box2Obj_PutPokemonOutlineAt(Box2SysWork *syswk, u32 pos) {
+void Box2Obj_PutPokemonOutlineAt(Box2SystemWork *syswk, u32 pos) {
     Box2ActorData data;
     NNSG2dImageProxy proxy;
     s16 x;
@@ -1371,7 +1371,7 @@ void Box2Obj_PutPokemonOutlineAt(Box2SysWork *syswk, u32 pos) {
     }
 }
 
-void Box2Obj_ShowPokemonOutline(Box2SysWork *syswk, BOOL visible) {
+void Box2Obj_ShowPokemonOutline(Box2SystemWork *syswk, BOOL visible) {
     u32 i;
     u32 id;
 
@@ -1388,7 +1388,7 @@ void Box2Obj_ShowPokemonOutline(Box2SysWork *syswk, BOOL visible) {
     }
 }
 
-void Box2Obj_UpdateOutlinePriority(Box2SysWork *syswk, u32 pos) {
+void Box2Obj_UpdateOutlinePriority(Box2SystemWork *syswk, u32 pos) {
     u32 id = syswk->app->pokemonIconId[pos];
     u32 priority = CellActor_GetPriority(syswk->app->actors[id]);
     u32 bgPriority = CellActor_GetBgPriority(syswk->app->actors[id]);
@@ -1434,7 +1434,7 @@ void Box2Obj_ShowScrollArrows(Box2AppWork *app, BOOL visible) {
     Box2Obj_SetVisible(app, BOX2_ACTOR_SCROLL_RIGHT, visible);
 }
 
-void Box2Obj_MoveMarkIcons(Box2SysWork *syswk) {
+void Box2Obj_MoveMarkIcons(Box2SystemWork *syswk) {
     s8 x;
     s8 y;
     s16 px;
@@ -1449,12 +1449,12 @@ void Box2Obj_MoveMarkIcons(Box2SysWork *syswk) {
     }
 }
 
-void Box2Obj_ResetBoxList(Box2SysWork *syswk) {
+void Box2Obj_ResetBoxList(Box2SystemWork *syswk) {
     Box2Obj_MakeTrayIconChar(syswk, syswk->tray);
     PlaceTrayIcons(syswk);
 }
 
-void Box2Obj_ScrollBoxListX(Box2SysWork *syswk, s32 mv) {
+void Box2Obj_ScrollBoxListX(Box2SystemWork *syswk, s32 mv) {
     s16 x;
     s16 y;
     u32 i;
@@ -1473,7 +1473,7 @@ void Box2Obj_HideTrayHighlight(Box2AppWork *app) {
     Box2Obj_SetPosition(app, BOX2_ACTOR_TRAY_HIGHLIGHT, 300, 34, CELL_ACTOR_SURFACE_MAIN);
 }
 
-static void PlaceTrayIcons(Box2SysWork *syswk) {
+static void PlaceTrayIcons(Box2SystemWork *syswk) {
     Box2ActorData data;
     Box2ActorData base = sTrayIconData;
     u32 tray;
@@ -1504,7 +1504,7 @@ void Box2Obj_GetTrayIconPosition(Box2AppWork *app, u32 row, s16 *x, s16 *y) {
     *y = 0;
 }
 
-void Box2Obj_MakeTrayIconChar(Box2SysWork *syswk, u32 tray) {
+void Box2Obj_MakeTrayIconChar(Box2SystemWork *syswk, u32 tray) {
     NNSG2dCharacterData *character;
     void *buf = GFL_G2DIOReadOBJNCGR(ARCID_BOX2, 71, TRUE, &character, HEAPID_BOX2_APP);
 
@@ -1514,7 +1514,7 @@ void Box2Obj_MakeTrayIconChar(Box2SysWork *syswk, u32 tray) {
     DrawTrayIconPokes(syswk, tray, syswk->app->trayIconChar[tray]);
 }
 
-void Box2Obj_MakeAllTrayIconChars(Box2SysWork *syswk) {
+void Box2Obj_MakeAllTrayIconChars(Box2SystemWork *syswk) {
     u32 i;
 
     for (i = 0; i < BOX2_TRAY_MAX; i++) {
@@ -1522,7 +1522,7 @@ void Box2Obj_MakeAllTrayIconChars(Box2SysWork *syswk) {
     }
 }
 
-void Box2Obj_RefreshTrayIcon(Box2SysWork *syswk, u32 tray) {
+void Box2Obj_RefreshTrayIcon(Box2SystemWork *syswk, u32 tray) {
     s16 i;
 
     for (i = 0; i < BOX2_BOX_LIST_DRAW_ROWS; i++) {
@@ -1535,14 +1535,14 @@ void Box2Obj_RefreshTrayIcon(Box2SysWork *syswk, u32 tray) {
     }
 }
 
-static void SetTrayIconChar(Box2SysWork *syswk, u32 tray, u32 id) {
+static void SetTrayIconChar(Box2SystemWork *syswk, u32 tray, u32 id) {
     Box2AppWork *app = syswk->app;
 
     CellActorSystem_WriteCharData(CellActor_GetCharIdx(app->actors[id]), app->trayIconChar[tray], 0x400, 0,
                                   CELL_ACTOR_VRAM_MAIN);
 }
 
-static void RefreshTrayIconRow(Box2SysWork *syswk, u32 tray, u32 row) {
+static void RefreshTrayIconRow(Box2SystemWork *syswk, u32 tray, u32 row) {
     s16 x;
     s16 y;
     u32 i;
@@ -1558,7 +1558,7 @@ static void RefreshTrayIconRow(Box2SysWork *syswk, u32 tray, u32 row) {
     }
 }
 
-static void ReplaceTrayIconColor(Box2SysWork *syswk, u8 *character, u32 wallpaper, u32 color, u32 size) {
+static void ReplaceTrayIconColor(Box2SystemWork *syswk, u8 *character, u32 wallpaper, u32 color, u32 size) {
     u32 i;
 
     for (i = 0; i < size; i++) {
@@ -1568,7 +1568,7 @@ static void ReplaceTrayIconColor(Box2SysWork *syswk, u8 *character, u32 wallpape
     }
 }
 
-static void DrawTrayIconPokes(Box2SysWork *syswk, u32 tray, u8 *character) {
+static void DrawTrayIconPokes(Box2SystemWork *syswk, u32 tray, u8 *character) {
     BoxPkm *pkm;
     BOOL encrypted;
     u8 j;
@@ -1613,7 +1613,7 @@ static void DrawTrayIconPokes(Box2SysWork *syswk, u32 tray, u8 *character) {
     }
 }
 
-void Box2Obj_ScrollBoxListY(Box2SysWork *syswk, s16 mv) {
+void Box2Obj_ScrollBoxListY(Box2SystemWork *syswk, s16 mv) {
     s16 x;
     s16 y;
     s16 fx;
@@ -1656,7 +1656,7 @@ void Box2Obj_ScrollBoxListY(Box2SysWork *syswk, s16 mv) {
     }
 }
 
-void Box2Obj_StartHighlightScroll(Box2SysWork *syswk, s32 mv) {
+void Box2Obj_StartHighlightScroll(Box2SystemWork *syswk, s32 mv) {
     s16 x;
     s16 y;
 
@@ -1671,7 +1671,7 @@ void Box2Obj_StartHighlightScroll(Box2SysWork *syswk, s32 mv) {
     }
 }
 
-void Box2Obj_PlaceTrayHighlight(Box2SysWork *syswk) {
+void Box2Obj_PlaceTrayHighlight(Box2SystemWork *syswk) {
     s16 x;
     s16 y;
     u32 i;
@@ -1687,7 +1687,7 @@ void Box2Obj_PlaceTrayHighlight(Box2SysWork *syswk) {
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, FALSE);
 }
 
-static void PutBoxNameFrame(Box2SysWork *syswk, u32 index) {
+static void PutBoxNameFrame(Box2SystemWork *syswk, u32 index) {
     s16 y = sBoxNameY[index];
 
     Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_BOX_NAME_FRAME, 206, y, CELL_ACTOR_SURFACE_MAIN);
@@ -1696,7 +1696,7 @@ static void PutBoxNameFrame(Box2SysWork *syswk, u32 index) {
     BmpOam_ActorSetDrawEnable(syswk->app->fontOam[BOX2_FONT_OAM_BOX_NAME].oam, TRUE);
 }
 
-void Box2Obj_ShowBoxNameFrame(Box2SysWork *syswk, u32 index, BOOL show) {
+void Box2Obj_ShowBoxNameFrame(Box2SystemWork *syswk, u32 index, BOOL show) {
     if (show == TRUE) {
         Box2Bmp_DrawScrolledTrayName(syswk, index);
         PutBoxNameFrame(syswk, index);
@@ -1706,7 +1706,7 @@ void Box2Obj_ShowBoxNameFrame(Box2SysWork *syswk, u32 index, BOOL show) {
     }
 }
 
-void Box2Obj_SetButtons(Box2SysWork *syswk, u8 backButtonState, u8 closeButtonState, u8 summaryButtonState,
+void Box2Obj_SetButtons(Box2SystemWork *syswk, u8 backButtonState, u8 closeButtonState, u8 summaryButtonState,
                         u8 searchButtonState) {
     syswk->closeButtonState = closeButtonState;
     syswk->summaryButtonState = summaryButtonState;
@@ -1750,7 +1750,7 @@ void Box2Obj_SetButtons(Box2SysWork *syswk, u8 backButtonState, u8 closeButtonSt
     }
 }
 
-void Box2Obj_HideButtons(Box2SysWork *syswk) {
+void Box2Obj_HideButtons(Box2SystemWork *syswk) {
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_BACK_BUTTON, FALSE);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CLOSE_BUTTON, FALSE);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_SUMMARY_BUTTON, FALSE);
@@ -1844,16 +1844,16 @@ void Box2Obj_ScrollFontOams(Box2AppWork *app, s32 mv) {
     }
 }
 
-static void InitRangeSelect(Box2SysWork *syswk) {
+static void InitRangeSelect(Box2SystemWork *syswk) {
     MI_CpuFill8(&syswk->app->rangeSelect, 0, sizeof(Box2RangeSelect));
     syswk->app->rangeSelect.animMax = 384;
 }
 
-void Box2Obj_SetRangeAnim(Box2SysWork *syswk, u32 anm) {
+void Box2Obj_SetRangeAnim(Box2SystemWork *syswk, u32 anm) {
     syswk->app->rangeSelect.anm = anm;
 }
 
-void Box2Obj_UpdateRangeDots(Box2SysWork *syswk) {
+void Box2Obj_UpdateRangeDots(Box2SystemWork *syswk) {
     s16 x;
     s16 y;
     s32 length;
@@ -1930,7 +1930,7 @@ static void SortPair(s32 *a, s32 *b) {
     }
 }
 
-static void SetRangeRect(Box2SysWork *syswk, s32 left, s32 top, s32 right, s32 bottom) {
+static void SetRangeRect(Box2SystemWork *syswk, s32 left, s32 top, s32 right, s32 bottom) {
     Box2RangeSelect *rs = &syswk->app->rangeSelect;
 
     SortPair(&left, &right);
@@ -2004,7 +2004,7 @@ static void GetPartyPokemonRectCompact(int pos, Box2Rect *rect) {
     rect->bottom = y + 22;
 }
 
-void Box2Obj_SetRangeRect(Box2SysWork *syswk, int start, int end, u32 mode) {
+void Box2Obj_SetRangeRect(Box2SystemWork *syswk, int start, int end, u32 mode) {
     Box2Rect rect1;
     Box2Rect rect2;
     s32 left;
@@ -2096,7 +2096,7 @@ void Box2Obj_ResetRangeIconPriority(Box2AppWork *app, u32 pos, u32 width, u32 he
     }
 }
 
-static BOOL IsInPickedRange(Box2SysWork *syswk, u32 pos) {
+static BOOL IsInPickedRange(Box2SystemWork *syswk, u32 pos) {
     u32 j;
 
     if (syswk->pos >= BOX2_TRAY_POKEMON_MAX) {
@@ -2120,7 +2120,7 @@ void Box2Obj_PutRangeCount(Box2AppWork *app, s16 x, s16 y) {
     BmpOam_ActorSetPosition(app->fontOam[BOX2_FONT_OAM_RANGE_COUNT].oam, x - 16, y - 16);
 }
 
-void Box2Obj_ShowRangeIcons(Box2SysWork *syswk, BOOL visible) {
+void Box2Obj_ShowRangeIcons(Box2SystemWork *syswk, BOOL visible) {
     u32 rowWidth;
     u16 j;
     u16 i;

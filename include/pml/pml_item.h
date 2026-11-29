@@ -199,8 +199,8 @@ ArcTool *PML_ItemArcHandleCreate(HeapID heapId);
 ItemData *PML_ItemArcHandleReadFile(ArcTool *handle, u16 item, HeapID heapId);
 // Reads one of an item's ITEM_FILE_* files into a new allocation
 void *PML_ItemReadDataFile(u16 item, u32 type, HeapID heapId);
-void setItemNameToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId);
-void setItemDescriptionTextToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId);
+void setItemNameToStringBuffer(StringBuf *stringBuffer, u16 item, HeapID heapId);
+void setItemDescriptionTextToStringBuffer(StringBuf *stringBuffer, u16 item, HeapID heapId);
 // An ITEM_PARAM_* of an item, read from its file
 s32 GetItemParam(u16 item, u32 param, HeapID heapId);
 s32 PML_ItemGetParam(ItemData *data, u32 param);

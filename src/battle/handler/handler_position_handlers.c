@@ -15,15 +15,15 @@ typedef struct PositionEventAddEntry {
 
 static BOOL IsPositionEffectFreeCore(u32 effect, u8 pos);
 static const BattleEventHandlerEntry *EventAddPositionWish(u32 *numberHandlers);
-static void HandlerPositionWish(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work);
+static void HandlerPositionWish(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work);
 static const BattleEventHandlerEntry *EventAddPositionLunarDance(u32 *numberHandlers);
-static void HandlerPositionLunarDance(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work);
+static void HandlerPositionLunarDance(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work);
 static const BattleEventHandlerEntry *EventAddPositionHealingWish(u32 *numberHandlers);
-static void HandlerPositionHealingWish(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work);
+static void HandlerPositionHealingWish(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work);
 static const BattleEventHandlerEntry *EventAddPositionFutureSight(u32 *numberHandlers);
-static void HandlerPositionFutureSight(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work);
+static void HandlerPositionFutureSight(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work);
 static const BattleEventHandlerEntry *EventAddPositionBatonPass(u32 *numberHandlers);
-static void HandlerPositionBatonPass(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work);
+static void HandlerPositionBatonPass(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work);
 
 // Each position effect and the function that returns its handlers
 static const PositionEventAddEntry sPositionEventAddTable[] = {
@@ -83,7 +83,7 @@ static const BattleEventHandlerEntry *EventAddPositionWish(u32 *numberHandlers) 
     return sHandlersPositionWish;
 }
 
-static void HandlerPositionWish(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work) {
+static void HandlerPositionWish(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work) {
     BattleMon *wisher;
     BattleHandlerRecoverHPParam *recover;
     u8 wisherId;
@@ -122,7 +122,7 @@ static const BattleEventHandlerEntry *EventAddPositionLunarDance(u32 *numberHand
     return sHandlersPositionLunarDance;
 }
 
-static void HandlerPositionLunarDance(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work) {
+static void HandlerPositionLunarDance(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work) {
     u8 monId;
     BattleMon *mon;
     BOOL needsHeal;
@@ -130,7 +130,7 @@ static void HandlerPositionLunarDance(BattleEventItem *item, BtlServerFlow *flow
     u32 j;
     u32 moveCount;
     u32 ppUsed;
-    BattleHandlerEffectAtPosParam *effect;
+    BattleHandlerEffectAtPositionParam *effect;
     BattleHandlerRecoverHPParam *recover;
     BattleHandlerCureConditionParam *cure;
     BattleHandlerPPParam *pp;
@@ -201,11 +201,11 @@ static const BattleEventHandlerEntry *EventAddPositionHealingWish(u32 *numberHan
     return sHandlersPositionHealingWish;
 }
 
-static void HandlerPositionHealingWish(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work) {
+static void HandlerPositionHealingWish(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work) {
     u8 monId;
     BattleMon *mon;
     BOOL needsHeal;
-    BattleHandlerEffectAtPosParam *effect;
+    BattleHandlerEffectAtPositionParam *effect;
     BattleHandlerRecoverHPParam *recover;
     BattleHandlerCureConditionParam *cure;
 
@@ -256,7 +256,7 @@ static const BattleEventHandlerEntry *EventAddPositionFutureSight(u32 *numberHan
     return sHandlersPositionFutureSight;
 }
 
-static void HandlerPositionFutureSight(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work) {
+static void HandlerPositionFutureSight(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work) {
     u8 turn;
     u8 targetId;
     u8 attackerId;
@@ -295,7 +295,7 @@ static const BattleEventHandlerEntry *EventAddPositionBatonPass(u32 *numberHandl
     return sHandlersPositionBatonPass;
 }
 
-static void HandlerPositionBatonPass(BattleEventItem *item, BtlServerFlow *flow, u8 pos, s32 *work) {
+static void HandlerPositionBatonPass(BattleEventItem *item, BattleServerFlow *flow, u8 pos, s32 *work) {
     u8 monId;
     BattleHandlerBatonPassParam *param;
 

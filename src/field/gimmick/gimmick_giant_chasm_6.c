@@ -216,7 +216,7 @@ void GimmickGC6_PlayModel23(GameSystem *gsys, BOOL which) {
 // Places the model, hidden, with its animations set and paused
 static inline void GimmickGC6_InitModel(GiantChasm6Work *work, u16 model, fx32 x, fx32 z) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     u32 i;
 
     matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, model);
@@ -250,7 +250,7 @@ static void GimmickGC6_StepAnimations(GiantChasm6Work *work) {
 
 // Shows the model and plays its animations once from the start
 static void GimmickGC6_PlayModel(FieldExpObjSystem *expObj, u16 model) {
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int count = sAnimationCounts[model];
     int i;
 

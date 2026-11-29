@@ -12,19 +12,19 @@
 
 // battleStyle is BTL_STYLE_*. stageId and variant pick the grounds from file 2 of archive 151; a studioMode
 // (BTL_STUDIO_MODE_*) other than none picks stage 27 instead
-BtlvStage *BattleViewStage_Create(u32 battleStyle, u32 stageId, u8 variant, HeapID heapId, u32 studioMode);
-void BattleViewStage_Delete(BtlvStage *stage);
-void BattleViewStage_Main(BtlvStage *stage);
-void BattleViewStage_Draw(BtlvStage *stage);
-void BattleViewStage_StartPaletteFade(BtlvStage *stage, u8 startEvy, u8 targetEvy, u8 wait, u16 color);
-BOOL BattleViewStage_IsPaletteFading(BtlvStage *stage);
+BattleViewStage *BattleViewStage_Create(u32 battleStyle, u32 stageId, u8 variant, HeapID heapId, u32 studioMode);
+void BattleViewStage_Delete(BattleViewStage *stage);
+void BattleViewStage_Main(BattleViewStage *stage);
+void BattleViewStage_Draw(BattleViewStage *stage);
+void BattleViewStage_StartPaletteFade(BattleViewStage *stage, u8 startEvy, u8 targetEvy, u8 wait, u16 color);
+BOOL BattleViewStage_IsPaletteFading(BattleViewStage *stage);
 // The side BattleViewStage_SetVanish takes for both grounds
 #define BATTLE_VIEW_STAGE_SIDE_BOTH 2
 
 // side 0 or 1, or BATTLE_VIEW_STAGE_SIDE_BOTH
-void BattleViewStage_SetVanish(BtlvStage *stage, u32 side, BOOL hide);
-void BattleViewStage_StartAnimation(BtlvStage *stage, u32 side, u32 anm, fx32 speed, s32 frames);
-BOOL BattleViewStage_IsAnimating(BtlvStage *stage);
+void BattleViewStage_SetVanish(BattleViewStage *stage, u32 side, BOOL hide);
+void BattleViewStage_StartAnimation(BattleViewStage *stage, u32 side, u32 anm, fx32 speed, s32 frames);
+BOOL BattleViewStage_IsAnimating(BattleViewStage *stage);
 
 // An absent model or animation in the stage resource table.
 #define BATTLE_VIEW_STAGE_RESOURCE_NONE 0xffff

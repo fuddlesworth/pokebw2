@@ -15,7 +15,7 @@
 // The event that keeps a movie's results and writes the Pokewood block to its slot
 typedef struct {
     GameData *gameData;
-    PokewoodSystem *sys;
+    PokestarSystem *sys;
     u32 slot;
     u16 state;
     // Set to 1 when the save ends with 2, and 0 when it ends with 3
@@ -37,7 +37,7 @@ enum {
 PokestarBookParam *PokestarSetup_CreateBookParam(HeapID heapId, GameSystem *gsys, u16 *var) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
-    PokewoodSave *save = PokestarSave_Get(gameData);
+    PokestarSave *save = PokestarSave_Get(gameData);
     PokestarBookParam *param = GFL_HeapAllocate(heapId, sizeof(PokestarBookParam), TRUE, "pokewood_setup.c", 75);
 
     param->playerInfo = playerInfo;
@@ -54,7 +54,7 @@ void PokestarSetup_FreeBookParam(PokestarBookParam *param) {
 PokestarSelectScreenParam *PokestarSetup_CreateMenuParam(HeapID heapId, GameSystem *gsys, u16 mode, u16 *var) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
-    PokewoodSave *save = PokestarSave_Get(gameData);
+    PokestarSave *save = PokestarSave_Get(gameData);
     SaveControl *saveControl = GameData_GetSaveControl(gameData);
     PokestarSelectScreenParam *param =
         GFL_HeapAllocate(heapId, sizeof(PokestarSelectScreenParam), TRUE, "pokewood_setup.c", 111);
@@ -74,7 +74,7 @@ void PokestarSetup_FreeMenuParam(PokestarSelectScreenParam *param) {
 PokestarRecordMonitorParam *PokestarSetup_CreateRecordMonitorParam(HeapID heapId, GameSystem *gsys) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
-    PokewoodSave *save = PokestarSave_Get(gameData);
+    PokestarSave *save = PokestarSave_Get(gameData);
     PokestarRecordMonitorParam *param =
         GFL_HeapAllocate(heapId, sizeof(PokestarRecordMonitorParam), TRUE, "pokewood_setup.c", 189);
 
@@ -87,7 +87,7 @@ void PokestarSetup_FreeRecordMonitorParam(PokestarRecordMonitorParam *param) {
     GFL_HeapFree(param);
 }
 
-static void Pokestar_KeepMovieResults(PokewoodSystem *sys, GameData *gameData, PokewoodSave *save, u32 slot) {
+static void Pokestar_KeepMovieResults(PokestarSystem *sys, GameData *gameData, PokestarSave *save, u32 slot) {
     PokestarSave_SetMovieFilmed(save, PokestarSystem_GetMovie(sys));
     PokestarSave_SetSlotWatched(save, slot, 0);
     PokestarSystem_PushLastSeries(gameData, sys, slot);
@@ -100,7 +100,7 @@ static void Pokestar_KeepMovieResults(PokewoodSystem *sys, GameData *gameData, P
 
 static GameEventReturnCode EventPokestarSave_Callback(GameEvent *event, u32 *state, void *data) {
     PokestarSaveEvent *work = data;
-    PokewoodSave *save = PokestarSave_Get(work->gameData);
+    PokestarSave *save = PokestarSave_Get(work->gameData);
 
     switch (*state) {
     case STEP_KEEP_RESULTS:

@@ -59,16 +59,16 @@ typedef struct {
     GameSystem *gsys;
     GameData *gameData;
     Field *field;
-    FieldMsgBG *messageBGSystem;
-    MoneyWin *listWindow;
-    MMSys *actorSystem;
-    FieldMsgWin *messageWindow;
+    FieldMessageBG *messageBGSystem;
+    MoneyWindow *listWindow;
+    MMSystem *actorSystem;
+    FieldMessageWindow *messageWindow;
     u32 unk24;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     PassPowerData *passPowerData;
-    StrBuf *stringBuffer;
-    StrBuf *formatted;
+    StringBuf *stringBuffer;
+    StringBuf *formatted;
 } PassPowerListWork;
 
 static void PassPowerList_Init(PassPowerListWork *work, GameSystem *gsys, Field *field);
@@ -76,7 +76,7 @@ static void PassPowerList_Exit(PassPowerListWork *work);
 static GameEventReturnCode EventPassPowerFlash_Callback(GameEvent *event, u32 *state, void *data);
 static void PassPower_ApplyInstant(GameSystem *gsys, WordSet *wordSet, u32 effect);
 static GameEventReturnCode EventPassPowerList_Callback(GameEvent *event, u32 *state, void *data);
-static void PassPowerList_PrintRow(PassPowerListWork *work, StrBuf *format, u8 passPower, u16 seconds, u8 row);
+static void PassPowerList_PrintRow(PassPowerListWork *work, StringBuf *format, u8 passPower, u16 seconds, u8 row);
 static void PassPowerList_Print(PassPowerListWork *work);
 
 GameEvent *EventPassPowerActivate_Create(GameSystem *gsys, void *args) {
@@ -192,7 +192,7 @@ static GameEventReturnCode EventPassPowerFlash_Callback(GameEvent *event, u32 *s
 
 // Puts the first Pokémon able to battle in the word set, and applies the pass powers that act at once
 static void PassPower_ApplyInstant(GameSystem *gsys, WordSet *wordSet, u32 effect) {
-    PokeParty *party = GameData_GetParty(GSYS_GetGameData(gsys));
+    PokemonParty *party = GameData_GetParty(GSYS_GetGameData(gsys));
     u8 slot = PokemonParty_GetFirstBattleReady(party);
 
     loadPokemonNicknameToStringBuffer(wordSet, 1, PokemonParty_GetPkm(party, slot));
@@ -243,7 +243,7 @@ static GameEventReturnCode EventPassPowerList_Callback(GameEvent *event, u32 *st
 }
 
 // Prints a pass power's name and the minutes and seconds it has left on a row of the list
-static void PassPowerList_PrintRow(PassPowerListWork *work, StrBuf *format, u8 passPower, u16 seconds, u8 row) {
+static void PassPowerList_PrintRow(PassPowerListWork *work, StringBuf *format, u8 passPower, u16 seconds, u8 row) {
     loadPassPowerToStringBuffer(work->wordSet, 0, passPower);
     WordSetNumber(work->wordSet, 1, seconds / 60, 2, NUMBER_PAD_SPACE, TRUE);
     WordSetNumber(work->wordSet, 2, seconds % 60, 2, NUMBER_PAD_ZERO, TRUE);

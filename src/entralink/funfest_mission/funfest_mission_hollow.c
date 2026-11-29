@@ -14,8 +14,8 @@ typedef struct {
     u8 form;
 } FunfestMissionHollowPerson;
 
-static u16 FunfestMissionHollow_GetPersonSpecies(FesGimmick *gimmick);
-static u8 FunfestMissionHollow_GetPersonForm(FesGimmick *gimmick);
+static u16 FunfestMissionHollow_GetPersonSpecies(FunfestGimmick *gimmick);
+static u8 FunfestMissionHollow_GetPersonForm(FunfestGimmick *gimmick);
 static void FunfestMissionHollow_Shuffle(u8 *list, int count, MATHRandContext32 *rand);
 
 // clang-format off
@@ -31,8 +31,8 @@ static const FunfestMissionHollowPerson sFunfestMissionHollowPeople[] = {
 
 // clang-format on
 
-void FunfestMissionHollow_Setup(FesGimmick *gimmick) {
-    FestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
+void FunfestMissionHollow_Setup(FunfestGimmick *gimmick) {
+    FunfestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
     RivalEntry *entries = LinkFestival_GetMissionWork(gimmick->festival)->hollows;
     MATHRandContext32 rand;
     u8 hollows[20];
@@ -64,13 +64,13 @@ void FunfestMissionHollow_Setup(FesGimmick *gimmick) {
     }
 }
 
-static u16 FunfestMissionHollow_GetPersonSpecies(FesGimmick *gimmick) {
-    FestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
+static u16 FunfestMissionHollow_GetPersonSpecies(FunfestGimmick *gimmick) {
+    FunfestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
     return sFunfestMissionHollowPeople[mission->info.targetVariant].species;
 }
 
-static u8 FunfestMissionHollow_GetPersonForm(FesGimmick *gimmick) {
-    FestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
+static u8 FunfestMissionHollow_GetPersonForm(FunfestGimmick *gimmick) {
+    FunfestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
     return sFunfestMissionHollowPeople[mission->info.targetVariant].form;
 }
 
@@ -86,8 +86,8 @@ static void FunfestMissionHollow_Shuffle(u8 *list, int count, MATHRandContext32 
     }
 }
 
-BOOL FunfestMissionHollow_IsActive(FesGimmick *gimmick) {
-    FestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
+BOOL FunfestMissionHollow_IsActive(FunfestGimmick *gimmick) {
+    FunfestMissionConfig *mission = GetFunfestMissionCfg(gimmick->festival);
     if (mission->info.target == FUNFEST_MISSION_TARGET_HOLLOW && mission->info.targetVariant != 0) {
         return TRUE;
     }

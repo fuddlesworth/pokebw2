@@ -67,7 +67,7 @@ typedef int (*TrainerLineOfSightFunction)(s16 range, const GridPosition *trainer
 typedef BOOL (*EventTrainerEyeRoutine)(EventTrainerEyeWork *work);
 
 static BOOL EventTrainerEye_FindClashActor(Field *field, FieldActor *exclude, TrainerClashData *data);
-static int EventTrainerEye_CheckActorClash(EncountSystem *encounter, FieldActor *actor, FieldActor *player,
+static int EventTrainerEye_CheckActorClash(EncounterSystem *encounter, FieldActor *actor, FieldActor *player,
                                            u16 *directionOut);
 static int EventTrainerEye_CalculationLineOfSight(u16 dir, s16 range, const GridPosition *trainer,
                                                   const GridPosition *player);
@@ -96,7 +96,7 @@ static BOOL EventTrainerEyeSub_Finish(EventTrainerEyeWork *work);
 static BOOL EventTrainerEye_Update(EventTrainerEyeWork *work);
 static GameEventReturnCode EventTrainerEye_Callback(GameEvent *event, u32 *state, void *data);
 static u16 EventTrainerEye_GetSightType(FieldActor *actor);
-static BOOL EventTrainerEye_CheckPathObstacle(FieldActor *actor, u16 dir, int range, EncountSystem *encounter);
+static BOOL EventTrainerEye_CheckPathObstacle(FieldActor *actor, u16 dir, int range, EncounterSystem *encounter);
 static u16 EventTrainerEye_UsesSpecialScript(FieldActor *actor);
 static BOOL CheckTrainerAlreadyDefeated(Field *field, FieldActor *actor);
 static void InitFieldScriptTrainerSetup(TrainerClashData *data, FieldActor *actor, int range, u16 dir);
@@ -189,7 +189,7 @@ GameEvent *EventTrainerEye_CheckAll(Field *field) {
     return event;
 }
 
-int EventTrainerEyeSub_GetPlayerDistance(FieldActor *actor, u16 dir, int range, EncountSystem *encounter) {
+int EventTrainerEyeSub_GetPlayerDistance(FieldActor *actor, u16 dir, int range, EncounterSystem *encounter) {
     GridPosition pos;
     GridPosition playerPosition;
     int distance;
@@ -213,9 +213,9 @@ static BOOL EventTrainerEye_FindClashActor(Field *field, FieldActor *exclude, Tr
     u32 index;
     u16 dir;
     int distance;
-    EncountSystem *encounter = Field_GetEncounterSystem(field);
+    EncounterSystem *encounter = Field_GetEncounterSystem(field);
     FieldActor *player = FieldPlayer_GetActor(Field_GetPlayer(field));
-    MMSys *actorSystem = Field_GetActorSystem(field);
+    MMSystem *actorSystem = Field_GetActorSystem(field);
 
     actor = NULL;
     index = 0;
@@ -233,7 +233,7 @@ static BOOL EventTrainerEye_FindClashActor(Field *field, FieldActor *exclude, Tr
 }
 
 // How far a Trainer sees the player, facing its way or, for one that looks around, any way; -1 if it doesn't
-static int EventTrainerEye_CheckActorClash(EncountSystem *encounter, FieldActor *actor, FieldActor *player,
+static int EventTrainerEye_CheckActorClash(EncounterSystem *encounter, FieldActor *actor, FieldActor *player,
                                            u16 *directionOut) {
     GridPosition pos;
     GridPosition playerPosition;
@@ -533,7 +533,7 @@ static u16 EventTrainerEye_GetSightType(FieldActor *actor) {
 }
 
 // Whether anything stands between the Trainer and the tile range tiles away in dir
-static BOOL EventTrainerEye_CheckPathObstacle(FieldActor *actor, u16 dir, int range, EncountSystem *encounter) {
+static BOOL EventTrainerEye_CheckPathObstacle(FieldActor *actor, u16 dir, int range, EncounterSystem *encounter) {
     GridPosition pos;
     int i;
     s16 dx;
@@ -604,7 +604,7 @@ static void InitFieldScriptTrainerSetup(TrainerClashData *data, FieldActor *acto
 static FieldActor *EventTrainerEye_FindPairedTrainer(FieldActor *trainer, u16 trainerId) {
     FieldActor *actor;
     u32 index = 0;
-    MMSys *actorSystem = GetActorMModelSystem(trainer);
+    MMSystem *actorSystem = GetActorMModelSystem(trainer);
     u16 eyeType;
 
     while (NextActor(actorSystem, &actor, &index) == TRUE) {

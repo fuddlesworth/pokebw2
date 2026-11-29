@@ -11,7 +11,7 @@
 
 // Function names from swan.
 // Only the fields needed by the current C accessors are known.
-struct FieldActorAnmProc {
+struct FieldActorAnimProc {
     FieldActor *actor;
     u8 curveBuffer[0x180]; // where the animation's curve is loaded
     G3DCurve *curve;
@@ -24,10 +24,10 @@ struct FieldActorAnmProc {
     HeapID heapId;
 };
 
-FieldActorAnmProc *FieldActorAnimProc_Create(Field *field, u16 actorId, const VecFx32 *pos, HeapID heapId);
-void FieldActorAnimProc_Free(FieldActorAnmProc *proc);
-void FieldActorAnimProc_Play(FieldActorAnmProc *proc, u16 animation);
-BOOL FieldActorAnimProc_IsFinished(FieldActorAnmProc *proc);
+FieldActorAnimProc *FieldActorAnimProc_Create(Field *field, u16 actorId, const VecFx32 *pos, HeapID heapId);
+void FieldActorAnimProc_Free(FieldActorAnimProc *proc);
+void FieldActorAnimProc_Play(FieldActorAnimProc *proc, u16 animation);
+BOOL FieldActorAnimProc_IsFinished(FieldActorAnimProc *proc);
 void FieldActorAnimProc_Update(FieldAsyncProc *asyncProc, Field *field, void *data);
 void FieldActorAnimProc_Draw(FieldAsyncProc *asyncProc, Field *field, void *data);
 void FieldActorAnimProc_CommitTransform(G3DCurve *curve, FieldActor *actor, VecFx32 *pos);

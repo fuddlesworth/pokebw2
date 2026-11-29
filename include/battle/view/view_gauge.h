@@ -27,36 +27,37 @@ typedef enum {
 #define BATTLE_VIEW_GAUGE_STATUS_NONE 8
 
 // studioMode is BTL_STUDIO_MODE_*: a movie's playback shows no gauges and only keeps the statuses
-BtlvGauge *BattleViewGauge_Create(Font *font, u32 studioMode, HeapID heapId);
-void BattleViewGauge_Delete(BtlvGauge *gauge);
-void BattleViewGauge_Update(BtlvGauge *gauge);
+BattleViewGauge *BattleViewGauge_Create(Font *font, u32 studioMode, HeapID heapId);
+void BattleViewGauge_Delete(BattleViewGauge *gauge);
+void BattleViewGauge_Update(BattleViewGauge *gauge);
 // type is the battle's style, BTL_STYLE_*; index the gauge, by view position, even for the player's side
-void BattleViewGauge_SetBattleMon(BtlvGauge *gauge, BtlMainModule *mainModule, BattleMon *mon, u32 type, int index);
-void BattleViewGauge_SetPartyPkm(BtlvGauge *gauge, PokeDexSave *pokedex, PartyPkm *pkm, u32 type, int index);
+void BattleViewGauge_SetBattleMon(BattleViewGauge *gauge, BattleMainModule *mainModule, BattleMon *mon, u32 type,
+                                  int index);
+void BattleViewGauge_SetPartyPkm(BattleViewGauge *gauge, PokemonDexSave *pokedex, PartyPkm *pkm, u32 type, int index);
 u32 BattleViewGauge_PaletteFile(void);
-void BattleViewGauge_Hide(BtlvGauge *gauge, int index);
-void BattleViewGauge_SetPosition(BtlvGauge *gauge, int index, const CellActorPosition *offset);
-void BattleViewGauge_StartHpChange(BtlvGauge *gauge, int index, s32 hp);
-void BattleViewGauge_SetHpAtOnce(BtlvGauge *gauge, int index, s32 hp);
-void BattleViewGauge_StartExpGain(BtlvGauge *gauge, int index, s32 exp);
-void BattleViewGauge_StartLevelUp(BtlvGauge *gauge, BattleMon *mon, int index);
-BOOL BattleViewGauge_IsBusy(BtlvGauge *gauge);
+void BattleViewGauge_Hide(BattleViewGauge *gauge, int index);
+void BattleViewGauge_SetPosition(BattleViewGauge *gauge, int index, const CellActorPosition *offset);
+void BattleViewGauge_StartHpChange(BattleViewGauge *gauge, int index, s32 hp);
+void BattleViewGauge_SetHpAtOnce(BattleViewGauge *gauge, int index, s32 hp);
+void BattleViewGauge_StartExpGain(BattleViewGauge *gauge, int index, s32 exp);
+void BattleViewGauge_StartLevelUp(BattleViewGauge *gauge, BattleMon *mon, int index);
+BOOL BattleViewGauge_IsBusy(BattleViewGauge *gauge);
 // side 2 is both sides
-void BattleViewGauge_SetSideVisible(BtlvGauge *gauge, BOOL visible, u32 side);
-void BattleViewGauge_SetVisible(BtlvGauge *gauge, BOOL visible, int index);
-BOOL BattleViewGauge_IsShown(BtlvGauge *gauge, int index);
-BOOL BattleViewGauge_CheckChanged(BtlvGauge *gauge, int index);
-void BattleViewGauge_SetStatus(BtlvGauge *gauge, u32 status, int index);
+void BattleViewGauge_SetSideVisible(BattleViewGauge *gauge, BOOL visible, u32 side);
+void BattleViewGauge_SetVisible(BattleViewGauge *gauge, BOOL visible, int index);
+BOOL BattleViewGauge_IsShown(BattleViewGauge *gauge, int index);
+BOOL BattleViewGauge_CheckChanged(BattleViewGauge *gauge, int index);
+void BattleViewGauge_SetStatus(BattleViewGauge *gauge, u32 status, int index);
 // index 8 stops every gauge's shake without starting one
-void BattleViewGauge_StartShake(BtlvGauge *gauge, int index);
-BOOL BattleViewGauge_IsPinch(BtlvGauge *gauge);
-void BattleViewGauge_SetPinch(BtlvGauge *gauge, BOOL pinch);
-void BattleViewGauge_SetBgm(BtlvGauge *gauge, u32 bgm);
-void BattleViewGauge_SetBgmReplayed(BtlvGauge *gauge, BOOL replayed);
-void BattleViewGauge_SetNoPinchBgm(BtlvGauge *gauge, BOOL noPinchBgm);
-BOOL BattleViewGauge_GetStatus(BtlvGauge *gauge, int index, u32 *color, u32 *status);
-void BattleViewGauge_RequestNumberToggle(BtlvGauge *gauge);
-void BattleViewGauge_HideStatus(BtlvGauge *gauge, int index);
+void BattleViewGauge_StartShake(BattleViewGauge *gauge, int index);
+BOOL BattleViewGauge_IsPinch(BattleViewGauge *gauge);
+void BattleViewGauge_SetPinch(BattleViewGauge *gauge, BOOL pinch);
+void BattleViewGauge_SetBgm(BattleViewGauge *gauge, u32 bgm);
+void BattleViewGauge_SetBgmReplayed(BattleViewGauge *gauge, BOOL replayed);
+void BattleViewGauge_SetNoPinchBgm(BattleViewGauge *gauge, BOOL noPinchBgm);
+BOOL BattleViewGauge_GetStatus(BattleViewGauge *gauge, int index, u32 *color, u32 *status);
+void BattleViewGauge_RequestNumberToggle(BattleViewGauge *gauge);
+void BattleViewGauge_HideStatus(BattleViewGauge *gauge, int index);
 
 // The separate icon used for badly poisoned Pokemon (condition code6).
 #define BATTLE_VIEW_GAUGE_STATUS_BAD_POISON 7

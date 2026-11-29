@@ -64,7 +64,7 @@ enum {
 };
 
 typedef struct {
-    BmpWin *windows[MONOLITH_RECORD_WINDOW_COUNT];
+    BmpWindow *windows[MONOLITH_RECORD_WINDOW_COUNT];
     PrintWindow prints[MONOLITH_RECORD_WINDOW_COUNT];
     MonolithReturnButton returnButton;
 } MonolithRecordWork;
@@ -81,7 +81,7 @@ static void MonolithRecord_Draw(MonolithScreenParam *screen, MonolithWork *work,
 static void MonolithRecord_CreateReturnButton(MonolithScreenParam *screen, MonolithRecordWork *rw);
 static void MonolithRecord_DeleteReturnButton(MonolithRecordWork *rw);
 static void MonolithRecord_UpdateReturnButton(MonolithRecordWork *rw);
-static u16 MonolithRecord_GetAlignOffset(StrBuf *str, Font *font, int align);
+static u16 MonolithRecord_GetAlignOffset(StringBuf *str, Font *font, int align);
 
 static const TouchRect sMonolithRecordTouchRects[] = {
     { 172, 188, 232, 248 },
@@ -264,8 +264,8 @@ static void MonolithRecord_FreeWindows(MonolithRecordWork *rw) {
 
 static void MonolithRecord_Draw(MonolithScreenParam *screen, MonolithWork *work, MonolithRecordWork *rw) {
     FunfestSave *records;
-    StrBuf *str;
-    StrBuf *expanded;
+    StringBuf *str;
+    StringBuf *expanded;
     u32 value;
     u16 width;
 
@@ -339,7 +339,7 @@ static void MonolithRecord_UpdateReturnButton(MonolithRecordWork *rw) {
 }
 
 // How far from the left a string's start goes for an alignment, or how far from the right
-static u16 MonolithRecord_GetAlignOffset(StrBuf *str, Font *font, int align) {
+static u16 MonolithRecord_GetAlignOffset(StringBuf *str, Font *font, int align) {
     if (align == MONOLITH_ALIGN_RIGHT) {
         return GFL_FontGetBlockWidth(str, font, 0);
     }

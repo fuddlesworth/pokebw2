@@ -33,17 +33,17 @@ typedef struct {
 } PokemonDexEvaluation;
 
 static BOOL PML_PkmIsBadMonsNumber(u16 species);
-static void PokemonDex_SetLanguageSeen(PokeDexSave *pokedex, u32 species, u32 language);
+static void PokemonDex_SetLanguageSeen(PokemonDexSave *pokedex, u32 species, u32 language);
 static BOOL PML_PkmIsNationalDexExclude(u16 species);
 static BOOL PML_PkmIsRegionalDexExclude(u16 species);
 static int getIndexPokemonWithForms(u16 species);
 static int getIndexNumberOfPkmForm(u16 species);
-static void PokemonDex_SetSeenSex(PokeDexSave *pokedex, u32 species, u32 sex, BOOL rare);
-static void getForm(PokeDexSave *pokedex, u32 species, u32 sex, BOOL rare, u32 form);
-static u16 PokemonDex_GetCaughtNumber(PokeDexSave *pokedex, HeapID heapId);
-static u16 PokemonDex_GetCaughtNoPermissive(PokeDexSave *pokedex);
-static u16 PokemonDex_GetCaughtNoUnovaPermissive(PokeDexSave *pokedex, HeapID heapId);
-static u16 PokemonDex_GetSeenNoUnovaPermissive(PokeDexSave *pokedex, HeapID heapId);
+static void PokemonDex_SetSeenSex(PokemonDexSave *pokedex, u32 species, u32 sex, BOOL rare);
+static void getForm(PokemonDexSave *pokedex, u32 species, u32 sex, BOOL rare, u32 form);
+static u16 PokemonDex_GetCaughtNumber(PokemonDexSave *pokedex, HeapID heapId);
+static u16 PokemonDex_GetCaughtNoPermissive(PokemonDexSave *pokedex);
+static u16 PokemonDex_GetCaughtNoUnovaPermissive(PokemonDexSave *pokedex, HeapID heapId);
+static u16 PokemonDex_GetSeenNoUnovaPermissive(PokemonDexSave *pokedex, HeapID heapId);
 static u16 PokemonDex_LookupEvaluation(const PokemonDexEvaluation *table, int count);
 
 static const u16 UNOVA_DEX_COMPLETION_EXCLUSIONS[] = {
@@ -111,19 +111,19 @@ static inline BOOL CheckSpeciesBit(const u8 *bits, u16 species) {
 }
 
 // The list of the species seen of a kind
-static inline const u8 *SeenList(const PokeDexSave *pokedex, u16 kind) {
+static inline const u8 *SeenList(const PokemonDexSave *pokedex, u16 kind) {
     return pokedex->seen + kind * POKEDEX_SPECIES_BYTES;
 }
 
-static inline void SetSeen(PokeDexSave *pokedex, u16 kind, u16 species) {
+static inline void SetSeen(PokemonDexSave *pokedex, u16 kind, u16 species) {
     SetSpeciesBit(pokedex->seen + kind * POKEDEX_SPECIES_BYTES, species);
 }
 
-static inline BOOL CheckSeen(const PokeDexSave *pokedex, u16 kind, u16 species) {
+static inline BOOL CheckSeen(const PokemonDexSave *pokedex, u16 kind, u16 species) {
     return CheckSpeciesBit(SeenList(pokedex, kind), species);
 }
 
-static inline BOOL CheckShown(const PokeDexSave *pokedex, u16 kind, u16 species) {
+static inline BOOL CheckShown(const PokemonDexSave *pokedex, u16 kind, u16 species) {
     return CheckSpeciesBit(pokedex->shown + kind * POKEDEX_SPECIES_BYTES, species);
 }
 
@@ -135,7 +135,7 @@ static BOOL PML_PkmIsBadMonsNumber(u16 species) {
 }
 
 // Adds a language to the ones a species was caught in
-static void PokemonDex_SetLanguageSeen(PokeDexSave *pokedex, u32 species, u32 language) {
+static void PokemonDex_SetLanguageSeen(PokemonDexSave *pokedex, u32 species, u32 language) {
     if (language > LANGUAGE_KOREAN || language == 6 || language == 0) {
         return;
     }
@@ -200,7 +200,7 @@ static int getIndexNumberOfPkmForm(u16 species) {
 }
 
 // Sets a species as seen in a sex and shininess
-static void PokemonDex_SetSeenSex(PokeDexSave *pokedex, u32 species, u32 sex, BOOL rare) {
+static void PokemonDex_SetSeenSex(PokemonDexSave *pokedex, u32 species, u32 sex, BOOL rare) {
     if (sex == GENDER_MALE) {
         if (rare == TRUE) {
             SetSeen(pokedex, POKEDEX_KIND_RARE_MALE, species);
@@ -223,7 +223,7 @@ static void PokemonDex_SetSeenSex(PokeDexSave *pokedex, u32 species, u32 sex, BO
 }
 
 // Sets a form of a species as seen, and all the forms of the species that change form in battle
-static void getForm(PokeDexSave *pokedex, u32 species, u32 sex, BOOL rare, u32 form) {
+static void getForm(PokemonDexSave *pokedex, u32 species, u32 sex, BOOL rare, u32 form) {
     int index = getIndexPokemonWithForms(species);
     u32 count;
     u16 i;
@@ -261,65 +261,65 @@ static void getForm(PokeDexSave *pokedex, u32 species, u32 sex, BOOL rare, u32 f
 }
 
 u32 getSizeofPokedexData(void) {
-    return sizeof(PokeDexSave);
+    return sizeof(PokemonDexSave);
 }
 
-void initPokedex(PokeDexSave *pokedex) {
-    MI_CpuFill8(pokedex, 0, sizeof(PokeDexSave));
+void initPokedex(PokemonDexSave *pokedex) {
+    MI_CpuFill8(pokedex, 0, sizeof(PokemonDexSave));
     pokedex->magic = POKEDEX_MAGIC;
     givePlayerPokedex(pokedex);
 }
 
-PokeDexSave *getPokedexSaveAddress(SaveControl *save) {
+PokemonDexSave *getPokedexSaveAddress(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_POKEDEX);
 }
 
-PokeDexSave *GameData_GetPokedex(GameData *gameData) {
+PokemonDexSave *GameData_GetPokedex(GameData *gameData) {
     return getPokedexSaveAddress(GameData_GetSaveControl(gameData));
 }
 
-void PokemonDex_SetNationalObtained(PokeDexSave *pokedex) {
+void PokemonDex_SetNationalObtained(PokemonDexSave *pokedex) {
     pokedex->nationalObtained = TRUE;
 }
 
-BOOL PokemonDex_IsNationalObtained(PokeDexSave *pokedex) {
+BOOL PokemonDex_IsNationalObtained(PokemonDexSave *pokedex) {
     return pokedex->nationalObtained;
 }
 
-void PokemonDex_EnableHabitatList(PokeDexSave *pokedex) {
+void PokemonDex_EnableHabitatList(PokemonDexSave *pokedex) {
     pokedex->habitatListEnabled = TRUE;
 }
 
-BOOL PokemonDex_IsHabitatListEnabled(PokeDexSave *pokedex) {
+BOOL PokemonDex_IsHabitatListEnabled(PokemonDexSave *pokedex) {
     return pokedex->habitatListEnabled;
 }
 
-void givePlayerPokedex(PokeDexSave *pokedex) {
+void givePlayerPokedex(PokemonDexSave *pokedex) {
     pokedex->given = 1;
 }
 
-u32 PokemonDex_IsGiven(PokeDexSave *pokedex) {
+u32 PokemonDex_IsGiven(PokemonDexSave *pokedex) {
     return pokedex->given;
 }
 
-void PokemonDex_SetMode(PokeDexSave *pokedex, u32 mode) {
+void PokemonDex_SetMode(PokemonDexSave *pokedex, u32 mode) {
     pokedex->mode = mode;
 }
 
-u32 PokemonDex_GetMode(PokeDexSave *pokedex) {
+u32 PokemonDex_GetMode(PokemonDexSave *pokedex) {
     return pokedex->mode;
 }
 
-void PokemonDex_SetLastSpecies(PokeDexSave *pokedex, u16 species) {
+void PokemonDex_SetLastSpecies(PokemonDexSave *pokedex, u16 species) {
     pokedex->lastSpecies = species;
 }
 
-u16 PokemonDex_GetLastSpecies(PokeDexSave *pokedex) {
+u16 PokemonDex_GetLastSpecies(PokemonDexSave *pokedex) {
     return pokedex->lastSpecies;
 }
 
 // Each shown list is passed through a cast to its own type, as BW1's version (another decomp) passes it
-void addToDex(PokeDexSave *pokedex, u16 species, u32 sex, BOOL rare, u32 form) {
+void addToDex(PokemonDexSave *pokedex, u16 species, u32 sex, BOOL rare, u32 form) {
     u32 i;
     u32 j;
     u32 index;
@@ -379,7 +379,8 @@ u16 getNumberOfForms(u16 species) {
     return 1;
 }
 
-void PokemonDex_GetShownSexRareForm(PokeDexSave *pokedex, u16 species, u32 *sex, u32 *rare, u32 *form, HeapID heapId) {
+void PokemonDex_GetShownSexRareForm(PokemonDexSave *pokedex, u16 species, u32 *sex, u32 *rare, u32 *form,
+                                    HeapID heapId) {
     int entry = getIndexNumberOfPkmForm(species);
     PersonalData *personal;
 
@@ -432,7 +433,7 @@ void PokemonDex_GetShownSexRareForm(PokeDexSave *pokedex, u16 species, u32 *sex,
     PML_PersonalFree(personal);
 }
 
-void addPkmToDex(PokeDexSave *pokedex, PartyPkm *pkm) {
+void addPkmToDex(PokemonDexSave *pokedex, PartyPkm *pkm) {
     BOOL wasEncrypted = PokemonParty_DecryptPkm(pkm);
     BOOL rare;
     u32 personality;
@@ -467,21 +468,21 @@ void addPkmToDex(PokeDexSave *pokedex, PartyPkm *pkm) {
     SetSpeciesBit(pokedex->caught, species);
 }
 
-BOOL PokemonDex_IsCaught(PokeDexSave *pokedex, u16 species) {
+BOOL PokemonDex_IsCaught(PokemonDexSave *pokedex, u16 species) {
     if (PML_PkmIsBadMonsNumber(species)) {
         return FALSE;
     }
     return CheckSpeciesBit(pokedex->caught, species);
 }
 
-static u16 PokemonDex_GetCaughtNumber(PokeDexSave *pokedex, HeapID heapId) {
+static u16 PokemonDex_GetCaughtNumber(PokemonDexSave *pokedex, HeapID heapId) {
     if (PokemonDex_IsNationalObtained(pokedex)) {
         return PokemonDex_GetCaughtNoNational(pokedex);
     }
     return PokemonDex_GetCaughtNoUnova(pokedex, heapId);
 }
 
-u16 PokemonDex_GetCaughtNoNational(PokeDexSave *pokedex) {
+u16 PokemonDex_GetCaughtNoNational(PokemonDexSave *pokedex) {
     int count = 0;
     int i;
 
@@ -493,7 +494,7 @@ u16 PokemonDex_GetCaughtNoNational(PokeDexSave *pokedex) {
     return count;
 }
 
-u16 PokemonDex_GetCaughtNoUnova(PokeDexSave *pokedex, HeapID heapId) {
+u16 PokemonDex_GetCaughtNoUnova(PokemonDexSave *pokedex, HeapID heapId) {
     u16 i;
     u16 count = 0;
     u16 *table = PML_PersonalLoadRegionalDexTable(heapId, NULL);
@@ -507,7 +508,7 @@ u16 PokemonDex_GetCaughtNoUnova(PokeDexSave *pokedex, HeapID heapId) {
     return count;
 }
 
-void PokemonDex_RegistPkm(PokeDexSave *pokedex, PartyPkm *pkm) {
+void PokemonDex_RegistPkm(PokemonDexSave *pokedex, PartyPkm *pkm) {
     BOOL wasEncrypted = PokemonParty_DecryptPkm(pkm);
     BOOL rare;
     u32 personality;
@@ -538,7 +539,7 @@ void PokemonDex_RegistPkm(PokeDexSave *pokedex, PartyPkm *pkm) {
     getForm(pokedex, species, sex, rare, form);
 }
 
-BOOL PokemonDex_IsSeen(PokeDexSave *pokedex, u16 species) {
+BOOL PokemonDex_IsSeen(PokemonDexSave *pokedex, u16 species) {
     u32 i;
 
     if (PML_PkmIsBadMonsNumber(species)) {
@@ -552,14 +553,14 @@ BOOL PokemonDex_IsSeen(PokeDexSave *pokedex, u16 species) {
     return FALSE;
 }
 
-u32 countSeenDexPokes(PokeDexSave *pokedex, HeapID heapId) {
+u32 countSeenDexPokes(PokemonDexSave *pokedex, HeapID heapId) {
     if (PokemonDex_IsNationalObtained(pokedex)) {
         return PokemonDex_GetSeenNoNational(pokedex);
     }
     return PokemonDex_GetSeenNoUnova(pokedex, heapId);
 }
 
-u16 PokemonDex_GetSeenNoNational(PokeDexSave *pokedex) {
+u16 PokemonDex_GetSeenNoNational(PokemonDexSave *pokedex) {
     int count = 0;
     int i;
 
@@ -571,7 +572,7 @@ u16 PokemonDex_GetSeenNoNational(PokeDexSave *pokedex) {
     return count;
 }
 
-u16 PokemonDex_GetSeenNoUnova(PokeDexSave *pokedex, HeapID heapId) {
+u16 PokemonDex_GetSeenNoUnova(PokemonDexSave *pokedex, HeapID heapId) {
     u16 i;
     u16 count = 0;
     u16 *table = PML_PersonalLoadRegionalDexTable(heapId, NULL);
@@ -585,7 +586,7 @@ u16 PokemonDex_GetSeenNoUnova(PokeDexSave *pokedex, HeapID heapId) {
     return count;
 }
 
-BOOL PokemonDex_HasSeenVariant(PokeDexSave *pokedex, u16 species, u32 sex, BOOL rare, u32 form) {
+BOOL PokemonDex_HasSeenVariant(PokemonDexSave *pokedex, u16 species, u32 sex, BOOL rare, u32 form) {
     int index;
 
     if (PML_PkmIsBadMonsNumber(species)) {
@@ -622,28 +623,28 @@ BOOL PokemonDex_HasSeenVariant(PokeDexSave *pokedex, u16 species, u32 sex, BOOL 
     return FALSE;
 }
 
-u32 PokemonDex_GetSpindaPersonality(PokeDexSave *pokedex, u32 index) {
+u32 PokemonDex_GetSpindaPersonality(PokemonDexSave *pokedex, u32 index) {
     if (index == 0) {
         return pokedex->spindaPersonality;
     }
     return 0;
 }
 
-BOOL PokemonDex_IsCompleteNational(PokeDexSave *pokedex) {
+BOOL PokemonDex_IsCompleteNational(PokemonDexSave *pokedex) {
     if (PokemonDex_GetCaughtNoPermissive(pokedex) >= NATIONAL_DEX_COMPLETE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL PokemonDex_IsCompleteUnova(PokeDexSave *pokedex, HeapID heapId) {
+BOOL PokemonDex_IsCompleteUnova(PokemonDexSave *pokedex, HeapID heapId) {
     if (PokemonDex_GetCaughtNoUnovaPermissive(pokedex, heapId) >= UNOVA_DEX_COMPLETE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL PokemonDex_IsSeenAllUnova(PokeDexSave *pokedex, HeapID heapId) {
+BOOL PokemonDex_IsSeenAllUnova(PokemonDexSave *pokedex, HeapID heapId) {
     if (PokemonDex_GetSeenNoUnovaPermissive(pokedex, heapId) >= UNOVA_DEX_COMPLETE) {
         return TRUE;
     }
@@ -651,7 +652,7 @@ BOOL PokemonDex_IsSeenAllUnova(PokeDexSave *pokedex, HeapID heapId) {
 }
 
 // The counts without the mythical species, which the Pokédex is complete without
-static u16 PokemonDex_GetCaughtNoPermissive(PokeDexSave *pokedex) {
+static u16 PokemonDex_GetCaughtNoPermissive(PokemonDexSave *pokedex) {
     int i;
     u16 count = 0;
 
@@ -663,7 +664,7 @@ static u16 PokemonDex_GetCaughtNoPermissive(PokeDexSave *pokedex) {
     return count;
 }
 
-static u16 PokemonDex_GetCaughtNoUnovaPermissive(PokeDexSave *pokedex, HeapID heapId) {
+static u16 PokemonDex_GetCaughtNoUnovaPermissive(PokemonDexSave *pokedex, HeapID heapId) {
     u16 i;
     u16 count = 0;
     u16 *table = PML_PersonalLoadRegionalDexTable(heapId, NULL);
@@ -678,7 +679,7 @@ static u16 PokemonDex_GetCaughtNoUnovaPermissive(PokeDexSave *pokedex, HeapID he
     return count;
 }
 
-static u16 PokemonDex_GetSeenNoUnovaPermissive(PokeDexSave *pokedex, HeapID heapId) {
+static u16 PokemonDex_GetSeenNoUnovaPermissive(PokemonDexSave *pokedex, HeapID heapId) {
     u16 i;
     u16 count = 0;
     u16 *table = PML_PersonalLoadRegionalDexTable(heapId, NULL);
@@ -693,7 +694,7 @@ static u16 PokemonDex_GetSeenNoUnovaPermissive(PokeDexSave *pokedex, HeapID heap
     return count;
 }
 
-BOOL PokemonDex_HasLanguage(PokeDexSave *pokedex, u16 species, u32 language) {
+BOOL PokemonDex_HasLanguage(PokemonDexSave *pokedex, u16 species, u32 language) {
     if (language > LANGUAGE_KOREAN || language == 6 || language == 0) {
         return FALSE;
     }
@@ -719,7 +720,7 @@ static u16 PokemonDex_LookupEvaluation(const PokemonDexEvaluation *table, int co
     }
 }
 
-void PokemonDex_GetEvaluationParams(PokeDexSave *pokedex, u16 mode, HeapID heapId, u16 *message, u16 *count,
+void PokemonDex_GetEvaluationParams(PokemonDexSave *pokedex, u16 mode, HeapID heapId, u16 *message, u16 *count,
                                     u16 *jingle) {
     static const PokemonDexEvaluation unovaJingles[] = {
         { 39, SEQ_ME_HYOUKA1 },  { 99, SEQ_ME_HYOUKA2 },  { 159, SEQ_ME_HYOUKA3 },

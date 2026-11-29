@@ -85,8 +85,8 @@ typedef struct {
     Font *font;
     PrintQueue *printQueue;
     TCB *vblankTask;
-    MsgData *messageData;
-    BmpWin *windows[WINDOW_COUNT];
+    MessageData *messageData;
+    BmpWindow *windows[WINDOW_COUNT];
     BOOL printed[WINDOW_COUNT];
     u8 slideWait;
     u32 chars;
@@ -308,8 +308,8 @@ static void RegionalPokedexAward_Unused(RegionalPokedexAwardWork *work) {
 static void RegionalPokedexAward_InitText(RegionalPokedexAwardWork *work) {
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(work->param->gameData);
     WordSet *wordSet;
-    StrBuf *format;
-    StrBuf *stringBuffer;
+    StringBuf *format;
+    StringBuf *stringBuffer;
     u8 i;
 
     work->messageData = NULL;

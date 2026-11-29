@@ -22,7 +22,7 @@ struct WaitIcon {
     TCB *tcb;
     TCBEx *tcbEx;
     // The 2x2 tile window the icon shows in, at the bottom right of the owner's window
-    BmpWin *window;
+    BmpWindow *window;
     GFLBitmap *bitmap;
     HeapID heapId;
     u8 clearColor;
@@ -33,11 +33,11 @@ struct WaitIcon {
     BOOL active;
 };
 
-static void WaitIcon_Init(WaitIcon *icon, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId);
+static void WaitIcon_Init(WaitIcon *icon, BmpWindow *window, u8 clearColor, u8 interval, HeapID heapId);
 static void WaitIcon_TCBFunction(TCB *tcb, void *data);
 static void WaitIcon_TCBExFunction(TCBEx *tcbEx, void *data);
 
-WaitIcon *WaitIcon_Create(TCBManager *tcbManager, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId) {
+WaitIcon *WaitIcon_Create(TCBManager *tcbManager, BmpWindow *window, u8 clearColor, u8 interval, HeapID heapId) {
     WaitIcon *icon = GFL_HeapAllocate(heapId, sizeof(WaitIcon), FALSE, "time_icon.c", 73);
 
     WaitIcon_Init(icon, window, clearColor, interval, heapId);
@@ -51,7 +51,7 @@ WaitIcon *WaitIcon_Create(TCBManager *tcbManager, BmpWin *window, u8 clearColor,
     return icon;
 }
 
-WaitIcon *WaitIcon_CreateTCBEx(TCBExManager *tcbManager, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId) {
+WaitIcon *WaitIcon_CreateTCBEx(TCBExManager *tcbManager, BmpWindow *window, u8 clearColor, u8 interval, HeapID heapId) {
     TCBEx *tcbEx = GFL_TCBExManagerAddTask(tcbManager, WaitIcon_TCBExFunction, sizeof(WaitIcon), 0);
     WaitIcon *icon = GFL_TCBExGetData(tcbEx);
 
@@ -62,7 +62,7 @@ WaitIcon *WaitIcon_CreateTCBEx(TCBExManager *tcbManager, BmpWin *window, u8 clea
     return icon;
 }
 
-static void WaitIcon_Init(WaitIcon *icon, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId) {
+static void WaitIcon_Init(WaitIcon *icon, BmpWindow *window, u8 clearColor, u8 interval, HeapID heapId) {
     icon->heapId = heapId;
     icon->wait = 0;
     icon->clearColor = clearColor;
@@ -87,7 +87,7 @@ WaitIcon *WaitIcon_Alloc(HeapID heapId) {
     return icon;
 }
 
-void WaitIcon_Start(WaitIcon *icon, TCBManager *tcbManager, BmpWin *window, u8 clearColor, u8 interval) {
+void WaitIcon_Start(WaitIcon *icon, TCBManager *tcbManager, BmpWindow *window, u8 clearColor, u8 interval) {
     icon->wait = 0;
     icon->clearColor = clearColor;
     icon->interval = interval;

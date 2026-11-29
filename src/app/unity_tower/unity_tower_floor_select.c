@@ -101,16 +101,16 @@ enum {
 typedef struct {
     HeapID heapId;
     TCBExManager *tcbManager;
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     PrintQueue *printQueue;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
-    StrBuf *expanded;
+    StringBuf *stringBuffer;
+    StringBuf *expanded;
     PrintStream *stream;
-    BmpWin *messageWindow;
-    BmpWin *titleWindow;
-    StrBuf *names[UNITY_TOWER_FLOOR_SELECT_FLOOR_COUNT];
+    BmpWindow *messageWindow;
+    BmpWindow *titleWindow;
+    StringBuf *names[UNITY_TOWER_FLOOR_SELECT_FLOOR_COUNT];
 } UnityTowerFloorSelectMessage;
 
 typedef struct {
@@ -120,7 +120,7 @@ typedef struct {
     u32 unk0C;
     u32 unk10;
     u32 unk14;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     UnityTowerFloorSelectParam *param;
     UIScene *scene;
@@ -156,7 +156,8 @@ static void UnityTowerFloorSelect_LoadBG(UnityTowerFloorSelectWork *work, HeapID
 static TouchBar *UnityTowerFloorSelect_CreateTouchBar(CellActorUnit *unit, HeapID heapId);
 static void UnityTowerFloorSelect_FreeTouchBar(TouchBar *touchBar);
 static void UnityTowerFloorSelect_UpdateTouchBar(TouchBar *touchBar);
-static AppTaskMenu *UnityTowerFloorSelect_CreateYesNumber(AppTaskMenuRes *res, MsgData *messageData, HeapID heapId);
+static AppTaskMenu *UnityTowerFloorSelect_CreateYesNumber(AppTaskMenuResource *res, MessageData *messageData,
+                                                          HeapID heapId);
 static void UnityTowerFloorSelect_FreeMenu(AppTaskMenu *menu);
 static void UnityTowerFloorSelect_UpdateMenu(AppTaskMenu *menu);
 static void UnityTowerFloorSelect_StartDim(void);
@@ -171,7 +172,7 @@ static BOOL UnityTowerFloorSelectMessage_Wait(UnityTowerFloorSelectMessage *msg)
 static void UnityTowerFloorSelectMessage_ClearFrame(UnityTowerFloorSelectMessage *msg);
 static Font *UnityTowerFloorSelectMessage_GetFont(UnityTowerFloorSelectMessage *msg);
 static PrintQueue *UnityTowerFloorSelectMessage_GetPrintQueue(UnityTowerFloorSelectMessage *msg);
-static MsgData *UnityTowerFloorSelectMessage_GetMessageData(UnityTowerFloorSelectMessage *msg);
+static MessageData *UnityTowerFloorSelectMessage_GetMessageData(UnityTowerFloorSelectMessage *msg);
 static void UnityTowerFloorSelect_PrintItem(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void UnityTowerFloorSelect_SelectItem(void *work, u32 index, BOOL moved);
 static void UnityTowerFloorSelect_ScrollList(void *work, s16 delta);
@@ -428,7 +429,8 @@ static void UnityTowerFloorSelect_UpdateTouchBar(TouchBar *touchBar) {
     TouchBar_Main(touchBar);
 }
 
-static AppTaskMenu *UnityTowerFloorSelect_CreateYesNumber(AppTaskMenuRes *res, MsgData *messageData, HeapID heapId) {
+static AppTaskMenu *UnityTowerFloorSelect_CreateYesNumber(AppTaskMenuResource *res, MessageData *messageData,
+                                                          HeapID heapId) {
     AppTaskMenuInit init;
     AppTaskMenuItem items[2];
     AppTaskMenu *menu;
@@ -479,7 +481,7 @@ static UnityTowerFloorSelectMessage *UnityTowerFloorSelectMessage_Create(HeapID 
     static const u8 backColor = 15;
     UnityTowerFloorSelectMessage *msg =
         GFL_HeapAllocate(heapId, sizeof(UnityTowerFloorSelectMessage), TRUE, "un_select.c", 972);
-    BmpWin *window;
+    BmpWindow *window;
 
     msg->heapId = heapId;
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 14 * 0x20, 0x20, heapId);
@@ -546,7 +548,7 @@ static void UnityTowerFloorSelectMessage_PrintItem(UnityTowerFloorSelectMessage 
 static void UnityTowerFloorSelectMessage_Print(UnityTowerFloorSelectMessage *msg, u32 messageId) {
     static const u8 backColor = 15;
     s32 wait = TextSpeed_GetCurrentWait();
-    BmpWin *window = msg->messageWindow;
+    BmpWindow *window = msg->messageWindow;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(window), backColor);
     GFL_TextRndUpdateColorIndexLUT(1, 2, backColor);
@@ -596,7 +598,7 @@ static PrintQueue *UnityTowerFloorSelectMessage_GetPrintQueue(UnityTowerFloorSel
     return msg->printQueue;
 }
 
-static MsgData *UnityTowerFloorSelectMessage_GetMessageData(UnityTowerFloorSelectMessage *msg) {
+static MessageData *UnityTowerFloorSelectMessage_GetMessageData(UnityTowerFloorSelectMessage *msg) {
     return msg->messageData;
 }
 
@@ -640,7 +642,7 @@ static void UnityTowerFloorSelect_CreateList(UnityTowerFloorSelectWork *work) {
     int i;
     int floor;
     ArcTool *arc;
-    MsgData *messageData;
+    MessageData *messageData;
 
     sUnityTowerFloorSelectListSetup.work = work;
     floor = work->param->floor;

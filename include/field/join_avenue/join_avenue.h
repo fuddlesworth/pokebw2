@@ -243,16 +243,16 @@ typedef struct {
 
 // What the people are created with
 typedef struct {
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     JoinAvenueSlots *slots;
     JoinAvenuePersonData **datas;
     // The number of people
     u32 count;
     // The index of the avenue's zone, which is also the row of the slots
     u32 zone;
-    ResortShopData *shops;
+    JoinAvenueShopData *shops;
     // A table whose columns 1 and 2 are added to a person's x and z, by the person's index
-    ResortBinary *positionOffsets;
+    JoinAvenueBinary *positionOffsets;
 } JoinAvenuePeopleSetup;
 
 // A data and the zone of the person it makes
@@ -269,13 +269,13 @@ typedef struct {
 
 // What the avenue's NPCs are created with
 typedef struct {
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     u32 unk4;
     // The index of the avenue's zone, for JoinAvenueLayout_GetZoneId
     u32 zone;
     JoinAvenueInfo *info;
     // The NPCs' table, of JoinAvenueBinary_Load
-    ResortBinary *table;
+    JoinAvenueBinary *table;
 } JoinAvenueNPCSetup;
 
 // The gimmick of the avenue's main zone, which the field sets up, ends and updates, and its parts
@@ -350,7 +350,7 @@ JoinAvenuePersonData *JoinAvenueSlots_GetData(JoinAvenueSlots *slots, u32 row, u
 u32 JoinAvenueSlots_FindEmpty(JoinAvenueSlots *slots, u32 row);
 // The item that a raffle at the avenue's rank gives the person, from the raffle table (JoinAvenueSystem_GetRaffles) and
 // the ranks' table, or 0
-u16 JoinAvenueData_RaffleShopItem(JoinAvenuePersonData *data, ResortBinary *raffles, ResortBinary *ranks,
+u16 JoinAvenueData_RaffleShopItem(JoinAvenuePersonData *data, JoinAvenueBinary *raffles, JoinAvenueBinary *ranks,
                                   JoinAvenueInfo *info);
 // person is a JoinAvenuePerson, JoinAvenueRecord or JoinAvenueEntry, by the kind
 JoinAvenuePersonData *JoinAvenueData_Create(HeapID heapId, void *person, u32 kind, u16 index);
@@ -398,16 +398,16 @@ u16 JoinAvenueNPC_GetTextEntry(JoinAvenueNPC *npc, u32 row, u32 column);
 u16 JoinAvenueNPC_GetTextRow(JoinAvenueNPC *npc, u32 row);
 
 // resort_sys.c
-JoinAvenueSystem *JoinAvenueSystem_Create(const JoinAvenueSystemSetup *setup, ResortWork *joinAvenueWork,
+JoinAvenueSystem *JoinAvenueSystem_Create(const JoinAvenueSystemSetup *setup, JoinAvenueWork *joinAvenueWork,
                                           HeapID heapId);
 void JoinAvenueSystem_Free(JoinAvenueSystem *sys);
 // The Join Avenue's tables of the system: the shops, and the binaries of its ranks, texts and the like
-ResortShopData *JoinAvenueSystem_GetShopData(JoinAvenueSystem *sys);
-ResortBinary *JoinAvenueSystem_GetRanks(JoinAvenueSystem *sys);
-ResortBinary *JoinAvenueSystem_GetPositionOffsets(JoinAvenueSystem *sys);
-ResortBinary *JoinAvenueSystem_GetRaffles(JoinAvenueSystem *sys);
-ResortBinary *JoinAvenueSystem_GetTexts(JoinAvenueSystem *sys);
-ResortBinary *JoinAvenueSystem_GetShopOpenings(JoinAvenueSystem *sys);
+JoinAvenueShopData *JoinAvenueSystem_GetShopData(JoinAvenueSystem *sys);
+JoinAvenueBinary *JoinAvenueSystem_GetRanks(JoinAvenueSystem *sys);
+JoinAvenueBinary *JoinAvenueSystem_GetPositionOffsets(JoinAvenueSystem *sys);
+JoinAvenueBinary *JoinAvenueSystem_GetRaffles(JoinAvenueSystem *sys);
+JoinAvenueBinary *JoinAvenueSystem_GetTexts(JoinAvenueSystem *sys);
+JoinAvenueBinary *JoinAvenueSystem_GetShopOpenings(JoinAvenueSystem *sys);
 JoinAvenuePersonData **JoinAvenueSystem_GetDatas(JoinAvenueSystem *sys);
 JoinAvenueSlots *JoinAvenueSystem_GetSlots(JoinAvenueSystem *sys);
 JoinAvenueOccupants *JoinAvenueSystem_GetOccupants(JoinAvenueSystem *sys);
@@ -415,7 +415,7 @@ JoinAvenuePersonList *JoinAvenueSystem_GetList(JoinAvenueSystem *sys);
 JoinAvenuePersonList *JoinAvenueSystem_GetList2(JoinAvenueSystem *sys);
 JoinAvenueEntryList *JoinAvenueSystem_GetEntries(JoinAvenueSystem *sys);
 JoinAvenueInfo *JoinAvenueSystem_GetInfo(JoinAvenueSystem *sys);
-ResortWork *JoinAvenueSystem_GetWork(JoinAvenueSystem *sys);
+JoinAvenueWork *JoinAvenueSystem_GetWork(JoinAvenueSystem *sys);
 // The answer to a question of the scripts: a message of SCRIPT_TEXT_GLOBAL_10685 for the person, or a number
 u16 JoinAvenueSystem_GetScriptValue(u32 query, JoinAvenueSystem *sys, JoinAvenuePersonData *data, GameData *gameData,
                                     WordSet *wordSet, HeapID heapId);
@@ -431,19 +431,20 @@ u32 JoinAvenueSystem_GetMaxLevelWeek(JoinAvenueSystem *sys);
 BOOL JoinAvenueSystem_AreAllShopsMaxLevel(JoinAvenueSystem *sys);
 void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex, JoinAvenueSystem *sys,
                                     JoinAvenueFieldPerson *person, WordSet *wordSet, GameData *gameData, HeapID heapId);
-MoneyWin *JoinAvenueRecords_CreateWindow(FieldMsgBG *messageBGSystem, HeapID heapId);
-void JoinAvenueRecords_PrintPage(MoneyWin *window, JoinAvenueOccupants *occupants, FieldMsgBG *messageBGSystem,
+MoneyWindow *JoinAvenueRecords_CreateWindow(FieldMessageBG *messageBGSystem, HeapID heapId);
+void JoinAvenueRecords_PrintPage(MoneyWindow *window, JoinAvenueOccupants *occupants, FieldMessageBG *messageBGSystem,
                                  WordSet *wordSet, GameData *gameData, u32 page, HeapID heapId);
 u32 JoinAvenueSystem_GetUnlock(JoinAvenueSystem *sys, GameData *gameData);
 u32 JoinAvenueSystem_GetUnlockForRank(JoinAvenueSystem *sys, GameData *gameData, u32 rank);
-u32 JoinAvenueSystem_GetTrainerTypeText(ResortBinary *texts, JoinAvenuePersonData *data, u32 column);
+u32 JoinAvenueSystem_GetTrainerTypeText(JoinAvenueBinary *texts, JoinAvenuePersonData *data, u32 column);
 void JoinAvenueSystem_HideOverlappingActors(JoinAvenuePeople *people, JoinAvenueNPC *npc, Field *field,
                                             JoinAvenueFieldPerson *person, u32 mode);
 JoinAvenueSystem *JoinAvenueSystem_Get(Field *field);
 // The person of the script's actor
 JoinAvenueFieldPerson *JoinAvenueSystem_GetScriptPerson(FieldScriptEnv *env, JoinAvenuePeople *people);
 u32 JoinAvenueSystem_MakeData(JoinAvenueSystem *sys, JoinAvenuePersonData *data, u32 kind);
-StrBuf *JoinAvenueSystem_FormatShopText(ResortShopData *shops, JoinAvenuePersonData *data, u16 shopId, HeapID heapId);
+StringBuf *JoinAvenueSystem_FormatShopText(JoinAvenueShopData *shops, JoinAvenuePersonData *data, u16 shopId,
+                                           HeapID heapId);
 void JoinAvenueSystem_MakeShopEntry(JoinAvenueSystem *sys, GameData *gameData, JoinAvenueEntry *entry, u32 shopKind,
                                     u32 salt, HeapID heapId);
 // Adds an entry (mode 1) or a record (mode 3) of a kind of shop

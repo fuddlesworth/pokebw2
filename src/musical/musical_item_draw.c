@@ -19,8 +19,8 @@
 
 static u16 MusicalItemDraw_GetTexFileId(int itemId);
 static void MusicalItemDraw_GetFaceSize(MusicalItemDraw *item, u8 *width, u8 *height);
-static u16 MusicalItemDraw_GetFreeIndex(MusItemDrawSys *sys);
-static MusicalItemDraw *MusicalItemDraw_InitActor(MusItemDrawSys *sys, u16 index, const VecFx32 *pos, s16 scaleX,
+static u16 MusicalItemDraw_GetFreeIndex(MusicalItemDrawSystem *sys);
+static MusicalItemDraw *MusicalItemDraw_InitActor(MusicalItemDrawSystem *sys, u16 index, const VecFx32 *pos, s16 scaleX,
                                                   s16 scaleY);
 
 // Nothing reads these
@@ -29,9 +29,9 @@ const BOOL MUSICAL_ITEM_DRAW_UNUSED_1 = TRUE;
 
 static const BOOL MUSICAL_ITEM_DRAW_SHOW = TRUE;
 
-MusItemDrawSys *MusicalItemDraw_InitSystem(BillboardActorScene *billboardActor, u16 count, HeapID heapId) {
+MusicalItemDrawSystem *MusicalItemDraw_InitSystem(BillboardActorScene *billboardActor, u16 count, HeapID heapId) {
     int i;
-    MusItemDrawSys *sys = GFL_HeapAllocate(heapId, sizeof(MusItemDrawSys), FALSE, "mus_item_draw.c", 85);
+    MusicalItemDrawSystem *sys = GFL_HeapAllocate(heapId, sizeof(MusicalItemDrawSystem), FALSE, "mus_item_draw.c", 85);
 
     sys->items = GFL_HeapAllocate(heapId, sizeof(MusicalItemDraw) * count, FALSE, "mus_item_draw.c", 87);
     sys->heapId = heapId;
@@ -48,7 +48,7 @@ MusItemDrawSys *MusicalItemDraw_InitSystem(BillboardActorScene *billboardActor, 
     return sys;
 }
 
-void MusicalItemDraw_TermSystem(MusItemDrawSys *sys) {
+void MusicalItemDraw_TermSystem(MusicalItemDrawSystem *sys) {
     int i;
 
     NNS_GfdClearVramTransferManagerTask();
@@ -62,7 +62,7 @@ void MusicalItemDraw_TermSystem(MusItemDrawSys *sys) {
     GFL_HeapFree(sys);
 }
 
-void MusicalItemDraw_UpdateSystem(MusItemDrawSys *sys) {
+void MusicalItemDraw_UpdateSystem(MusicalItemDrawSystem *sys) {
     int i;
 
     for (i = 0; i < sys->count; i++) {
@@ -103,7 +103,7 @@ void MusicalItemDraw_UpdateSystem(MusItemDrawSys *sys) {
     }
 }
 
-void MusicalItemDraw_DrawSystem(MusItemDrawSys *sys) {
+void MusicalItemDraw_DrawSystem(MusicalItemDrawSystem *sys) {
 }
 
 static u16 MusicalItemDraw_GetTexFileId(int itemId) {
@@ -126,11 +126,11 @@ BOOL MusicalItemDraw_CanEquipPosition(MusicalItemDraw *item, s32 pos) {
     return MusicalItemData_CanEquipAtPosition(item->data, pos);
 }
 
-BOOL MusicalItemDraw_ItemCanEquipPosition(MusItemDrawSys *sys, u16 itemId, s32 pos) {
+BOOL MusicalItemDraw_ItemCanEquipPosition(MusicalItemDrawSystem *sys, u16 itemId, s32 pos) {
     return MusicalItemData_CanEquipInGroup(MusicalItemData_GetItem(sys->itemData, itemId), pos);
 }
 
-BOOL MusicalItemDraw_IsItemOfPosition(MusItemDrawSys *sys, u16 itemId, s32 pos) {
+BOOL MusicalItemDraw_IsItemOfPosition(MusicalItemDrawSystem *sys, u16 itemId, s32 pos) {
     return MusicalItemData_IsCategoryOfGroup(MusicalItemData_GetItem(sys->itemData, itemId), pos);
 }
 
@@ -150,7 +150,7 @@ void MusicalItemDraw_FreeTexResource(G3DResource *resource) {
     GFL_G3DResourceFree(resource);
 }
 
-static u16 MusicalItemDraw_GetFreeIndex(MusItemDrawSys *sys) {
+static u16 MusicalItemDraw_GetFreeIndex(MusicalItemDrawSystem *sys) {
     int i;
 
     for (i = 0; i < sys->count; i++) {
@@ -164,7 +164,7 @@ static u16 MusicalItemDraw_GetFreeIndex(MusItemDrawSys *sys) {
     return i;
 }
 
-MusicalItemDraw *MusicalItemDraw_AddItem(MusItemDrawSys *sys, u16 itemId, G3DResource *texResource,
+MusicalItemDraw *MusicalItemDraw_AddItem(MusicalItemDrawSystem *sys, u16 itemId, G3DResource *texResource,
                                          const VecFx32 *pos) {
     int index = MusicalItemDraw_GetFreeIndex(sys);
     u32 size;
@@ -182,7 +182,7 @@ MusicalItemDraw *MusicalItemDraw_AddItem(MusItemDrawSys *sys, u16 itemId, G3DRes
     return &sys->items[index];
 }
 
-MusicalItemDraw *MusicalItemDraw_AddItemWithMaterial(MusItemDrawSys *sys, u16 itemId, u32 material,
+MusicalItemDraw *MusicalItemDraw_AddItemWithMaterial(MusicalItemDrawSystem *sys, u16 itemId, u32 material,
                                                      const VecFx32 *pos) {
     int index = MusicalItemDraw_GetFreeIndex(sys);
     u8 width;
@@ -198,7 +198,7 @@ MusicalItemDraw *MusicalItemDraw_AddItemWithMaterial(MusItemDrawSys *sys, u16 it
     return &sys->items[index];
 }
 
-static MusicalItemDraw *MusicalItemDraw_InitActor(MusItemDrawSys *sys, u16 index, const VecFx32 *pos, s16 scaleX,
+static MusicalItemDraw *MusicalItemDraw_InitActor(MusicalItemDrawSystem *sys, u16 index, const VecFx32 *pos, s16 scaleX,
                                                   s16 scaleY) {
     sys->items[index].actor = BillboardActorScene_AddNewActor(sys->billboardActor, sys->items[index].material, FX32_ONE,
                                                               FX32_ONE, pos, 31, 0, 0);
@@ -216,7 +216,7 @@ static MusicalItemDraw *MusicalItemDraw_InitActor(MusItemDrawSys *sys, u16 index
     return &sys->items[index];
 }
 
-void MusicalItemDraw_DelItem(MusItemDrawSys *sys, MusicalItemDraw *item) {
+void MusicalItemDraw_DelItem(MusicalItemDrawSystem *sys, MusicalItemDraw *item) {
     BillboardActorScene_ClearActorMaterial(sys->billboardActor, item->actor);
     if (item->ownMaterial == TRUE) {
         BillboardActorScene_FreeMaterialVramIfTex(sys->billboardActor, item->material);
@@ -225,7 +225,7 @@ void MusicalItemDraw_DelItem(MusItemDrawSys *sys, MusicalItemDraw *item) {
     item->update = FALSE;
 }
 
-void MusicalItemDraw_ChangeItem(MusItemDrawSys *sys, MusicalItemDraw *item, u16 itemId, u16 material) {
+void MusicalItemDraw_ChangeItem(MusicalItemDrawSystem *sys, MusicalItemDraw *item, u16 itemId, u16 material) {
     item->texFileId = MusicalItemDraw_GetTexFileId(itemId);
     item->data = MusicalItemData_GetItem(sys->itemData, itemId);
     item->shadow = FALSE;
@@ -239,7 +239,7 @@ void MusicalItemDraw_ChangeItem(MusItemDrawSys *sys, MusicalItemDraw *item, u16 
     item->update = TRUE;
 }
 
-void MusicalItemDraw_SetShadowPalette(MusItemDrawSys *sys, MusicalItemDraw *item, G3DResource *texResource) {
+void MusicalItemDraw_SetShadowPalette(MusicalItemDrawSystem *sys, MusicalItemDraw *item, G3DResource *texResource) {
     if (item->shadow == FALSE) {
         u32 plttAddr;
         NNSGfdPlttKey plttKey;
@@ -252,7 +252,7 @@ void MusicalItemDraw_SetShadowPalette(MusItemDrawSys *sys, MusicalItemDraw *item
     }
 }
 
-void MusicalItemDraw_CopyShadowPosition(MusItemDrawSys *sys, MusicalItemDraw *item, MusicalItemDraw *shadow) {
+void MusicalItemDraw_CopyShadowPosition(MusicalItemDrawSystem *sys, MusicalItemDraw *item, MusicalItemDraw *shadow) {
     shadow->pos.x = item->pos.x + FX32_CONST(2);
     shadow->pos.y = item->pos.y + FX32_CONST(2);
     shadow->pos.z = item->pos.z - FX32_CONST(0.5);
@@ -262,49 +262,49 @@ void MusicalItemDraw_CopyShadowPosition(MusItemDrawSys *sys, MusicalItemDraw *it
     shadow->useOffset = item->useOffset;
 }
 
-void MusicalItemDraw_SetVisible(MusItemDrawSys *sys, MusicalItemDraw *item, BOOL visible) {
+void MusicalItemDraw_SetVisible(MusicalItemDrawSystem *sys, MusicalItemDraw *item, BOOL visible) {
     BillboardActorScene_SetActorHidden(sys->billboardActor, item->actor, &visible);
     item->update = TRUE;
 }
 
-void MusicalItemDraw_SetPosition(MusItemDrawSys *sys, MusicalItemDraw *item, const VecFx32 *pos) {
+void MusicalItemDraw_SetPosition(MusicalItemDrawSystem *sys, MusicalItemDraw *item, const VecFx32 *pos) {
     item->pos.x = pos->x;
     item->pos.y = pos->y;
     item->pos.z = pos->z;
     item->update = TRUE;
 }
 
-void MusicalItemDraw_GetPosition(MusItemDrawSys *sys, MusicalItemDraw *item, VecFx32 *pos) {
+void MusicalItemDraw_GetPosition(MusicalItemDrawSystem *sys, MusicalItemDraw *item, VecFx32 *pos) {
     pos->x = item->pos.x;
     pos->y = item->pos.y;
     pos->z = item->pos.z;
 }
 
-void MusicalItemDraw_SetSize(MusItemDrawSys *sys, MusicalItemDraw *item, s16 scaleX, s16 scaleY) {
+void MusicalItemDraw_SetSize(MusicalItemDrawSystem *sys, MusicalItemDraw *item, s16 scaleX, s16 scaleY) {
     item->scaleX = scaleX;
     item->scaleY = scaleY;
     item->update = TRUE;
 }
 
-void MusicalItemDraw_GetSize(MusItemDrawSys *sys, MusicalItemDraw *item, s16 *scaleX, s16 *scaleY) {
+void MusicalItemDraw_GetSize(MusicalItemDrawSystem *sys, MusicalItemDraw *item, s16 *scaleX, s16 *scaleY) {
     *scaleX = item->scaleX;
     *scaleY = item->scaleY;
 }
 
-void MusicalItemDraw_SetRotation(MusItemDrawSys *sys, MusicalItemDraw *item, u16 rotation) {
+void MusicalItemDraw_SetRotation(MusicalItemDrawSystem *sys, MusicalItemDraw *item, u16 rotation) {
     item->rotation = rotation;
     item->update = TRUE;
 }
 
-void MusicalItemDraw_GetRotation(MusItemDrawSys *sys, MusicalItemDraw *item, u16 *rotation) {
+void MusicalItemDraw_GetRotation(MusicalItemDrawSystem *sys, MusicalItemDraw *item, u16 *rotation) {
     *rotation = item->rotation;
 }
 
-void MusicalItemDraw_SetUseOffset(MusItemDrawSys *sys, MusicalItemDraw *item, BOOL useOffset) {
+void MusicalItemDraw_SetUseOffset(MusicalItemDrawSystem *sys, MusicalItemDraw *item, BOOL useOffset) {
     item->useOffset = useOffset;
 }
 
-BOOL MusicalItemDraw_GetUseOffset(MusItemDrawSys *sys, MusicalItemDraw *item) {
+BOOL MusicalItemDraw_GetUseOffset(MusicalItemDrawSystem *sys, MusicalItemDraw *item) {
     return item->useOffset;
 }
 
@@ -312,6 +312,6 @@ void MusicalItemDraw_GetItemOffset(MusicalItemDraw *item, s32 *offset) {
     MusicalItemData_GetOffset(item->data, offset);
 }
 
-MusicalItemTable *MusicalItemDraw_GetItemData(MusItemDrawSys *sys) {
+MusicalItemTable *MusicalItemDraw_GetItemData(MusicalItemDrawSystem *sys) {
     return sys->itemData;
 }

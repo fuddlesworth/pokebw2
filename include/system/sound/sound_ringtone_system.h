@@ -9,12 +9,12 @@
 // players silenced, and follows the lid: closing it while nothing rings sets the master volume to 0.
 // RingtoneSystem_Create is swan's (https://github.com/ds-pokemon-hacking/swan, GPL-3.0); the other names are ours
 
-RingtoneSys *RingtoneSystem_Create(HeapID heapId, PlayerVolumeFader *fader);
-void RingtoneSystem_Free(RingtoneSys *sys);
+RingtoneSystem *RingtoneSystem_Create(HeapID heapId, PlayerVolumeFader *fader);
+void RingtoneSystem_Free(RingtoneSystem *sys);
 // Called every frame: stops the ringtone once it has rung its time
-void RingtoneSystem_Update(RingtoneSys *sys);
-void RingtoneSystem_Ring(RingtoneSys *sys);
-void RingtoneSystem_Stop(RingtoneSys *sys);
+void RingtoneSystem_Update(RingtoneSystem *sys);
+void RingtoneSystem_Ring(RingtoneSystem *sys);
+void RingtoneSystem_Stop(RingtoneSystem *sys);
 // Sets the lid callbacks back to the ringtone's, after something else replaced them
 void RingtoneSystem_RestoreLidCallbacks(void);
 

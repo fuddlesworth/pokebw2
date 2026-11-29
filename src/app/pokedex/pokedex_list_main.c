@@ -489,13 +489,13 @@ void PokedexListMain_InitList(PokedexListWork *work) {
 
     for (i = 0; i < work->param->count; i++) {
         if (PokemonDex_IsCaught(work->param->pokedex, work->param->list[i]) == TRUE) {
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, work->param->list[i]);
+            StringBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, work->param->list[i]);
 
             work->names[i] = GFL_StringBufClone(name, HEAPID_POKEDEX_LIST);
             GFL_StringBufFree(name);
             FrameList_AddItem(work->frameList, 0, work->param->list[i] | POKEDEX_LIST_ITEM_CAUGHT);
         } else if (PokemonDex_IsSeen(work->param->pokedex, work->param->list[i]) == TRUE) {
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, work->param->list[i]);
+            StringBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, work->param->list[i]);
 
             work->names[i] = GFL_StringBufClone(name, HEAPID_POKEDEX_LIST);
             GFL_StringBufFree(name);

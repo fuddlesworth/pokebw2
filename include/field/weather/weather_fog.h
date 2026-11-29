@@ -28,17 +28,17 @@ FieldFog *FieldFog_Create(HeapID heapId);
 void FieldFog_Free(FieldFog *fog);
 void FieldFog_Update(FieldFog *fog);
 // field_zonefog.c: loads the zone's fog file, delay frames after a request
-FieldFogCtrl *FieldFogControl_Create(HeapID heapId);
-void FieldFogControl_Free(FieldFogCtrl *ctrl);
-void FieldFogControl_Update(FieldFogCtrl *ctrl, HeapID heapId);
-void FieldFogControl_RequestLoad(FieldFogCtrl *ctrl, u32 fileId, u32 staticLightIndex, s8 delay);
+FieldFogControl *FieldFogControl_Create(HeapID heapId);
+void FieldFogControl_Free(FieldFogControl *ctrl);
+void FieldFogControl_Update(FieldFogControl *ctrl, HeapID heapId);
+void FieldFogControl_RequestLoad(FieldFogControl *ctrl, u32 fileId, u32 staticLightIndex, s8 delay);
 // Whether a load is waiting for its delay
-u8 FieldFogControl_IsLoadRequest(FieldFogCtrl *ctrl);
-void FieldFogControl_Reset(FieldFogCtrl *ctrl);
-BOOL FieldFogControl_CheckArc(FieldFogCtrl *ctrl);
-BOOL FieldFogControl_IsStaticLightExists(FieldFogCtrl *ctrl);
-u32 FieldFogControl_GetFogParam0(FieldFogCtrl *ctrl);
-u32 FieldFogControl_GetFogParam1(FieldFogCtrl *ctrl);
-u32 FieldFogControl_GetStaticLightIndex(FieldFogCtrl *ctrl);
+u8 FieldFogControl_IsLoadRequest(FieldFogControl *ctrl);
+void FieldFogControl_Reset(FieldFogControl *ctrl);
+BOOL FieldFogControl_CheckArc(FieldFogControl *ctrl);
+BOOL FieldFogControl_IsStaticLightExists(FieldFogControl *ctrl);
+u32 FieldFogControl_GetFogParam0(FieldFogControl *ctrl);
+u32 FieldFogControl_GetFogParam1(FieldFogControl *ctrl);
+u32 FieldFogControl_GetStaticLightIndex(FieldFogControl *ctrl);
 
 #endif // POKEBW2_FIELD_WEATHER_WEATHER_FOG_H

@@ -47,7 +47,7 @@ typedef struct {
     s32 pos;                            // 0x48  0xff for none
     u32 flipVLocked : 1;                // 0x4c  the flipV flag is locked
     u32 statusAnim : 1;                 //       a status condition's animation runs
-    u32 flat : 1;                       //       BtlvMcss.flat when added
+    u32 flat : 1;                       //       BattleViewMultiCellSprite.flat when added
     u32 idleCount : 2; //       the chance of an idle animation when the animation ends goes up as it counts down
     u32 hidden : 1;    //       hidden by BattleViewMultiCellSprite_SetVanish's mode 3, shown back by mode 4
     u32 moved : 1;     //       BattleViewMultiCellSprite_ResetPosition put the sprite back
@@ -56,7 +56,7 @@ typedef struct {
     u32 changed : 1;   //       BattleViewMultiCellSprite_ChangePokemon changed the Pokémon
     u32 vanished : 1;  //       saved by BattleViewMultiCellSprite_SaveVanish
     u32 animEnded : 1; //       restart the animation next frame
-    u32 shadow : 1;    //       BtlvMcss.shadows when added
+    u32 shadow : 1;    //       BattleViewMultiCellSprite.shadows when added
     s32 statusEvy;     // 0x50  the status condition's palette blend, swinging between 0 and 12
     s32 statusEvyStep; // 0x54
     s32 statusTimer;   // 0x58  frames until the next step
@@ -64,7 +64,7 @@ typedef struct {
 
 // The sprites' work, 0x5b4 bytes. Each kind of task keeps a mask of the positions it runs on, and a counter by position
 // that a new task of the kind bumps, so that an older task on the position stops
-struct BtlvMcss {
+struct BattleViewMultiCellSprite {
     TCBManager *tcbManager;                       // 0x000
     MultiCellSpriteSystem *multiCellSpriteSystem; // 0x004
     BattleViewMultiCellSpriteEntry
@@ -97,23 +97,23 @@ struct BtlvMcss {
 
 // A move of a value of a sprite toward a goal, or a swing, or a blink, 0x54 bytes
 typedef struct {
-    BtlvMcss *work;                // 0x00
-    s32 pos;                       // 0x04
-    VecFx32 value;                 // 0x08
-    BattleViewEffectToolMove move; // 0x14
-    u32 seq;                       // 0x50
+    BattleViewMultiCellSprite *work; // 0x00
+    s32 pos;                         // 0x04
+    VecFx32 value;                   // 0x08
+    BattleViewEffectToolMove move;   // 0x14
+    u32 seq;                         // 0x50
 } BattleViewMultiCellSpriteMove;
 
 // The rotation of a side in a rotation battle, 0x24 bytes
 typedef struct {
-    BtlvMcss *work; // 0x00
-    u32 seq : 31;   // 0x04
-    u32 playSe : 1; //
-    s32 side;       // 0x08
-    s32 dir;        // 0x0c
-    s32 angle[3];   // 0x10
-    s32 frames;     // 0x1c
-    s32 speed;      // 0x20
+    BattleViewMultiCellSprite *work; // 0x00
+    u32 seq : 31;                    // 0x04
+    u32 playSe : 1;                  //
+    s32 side;                        // 0x08
+    s32 dir;                         // 0x0c
+    s32 angle[3];                    // 0x10
+    s32 frames;                      // 0x1c
+    s32 speed;                       // 0x20
 } BattleViewMultiCellSpriteRotate;
 
 // The idle animation of a sprite, 0xc bytes
@@ -147,15 +147,15 @@ enum {
     MULTI_CELL_SPRITE_ROTATION_FINISH = 2,
 };
 
-static void BattleViewMultiCellSprite_SetFlipVMode(BtlvMcss *work, int pos, int mode);
-static BOOL BattleViewMultiCellSprite_IsAnimStopped(BtlvMcss *work, int pos);
-static void BattleViewMultiCellSprite_SetPaletteBlend(BtlvMcss *work, int pos, u8 evy, GXRgb color);
-static void BattleViewMultiCellSprite_ResetPaletteBlend(BtlvMcss *work, int pos);
-static void BattleViewMultiCellSprite_SetLevel(BtlvMcss *work, int pos, int level);
+static void BattleViewMultiCellSprite_SetFlipVMode(BattleViewMultiCellSprite *work, int pos, int mode);
+static BOOL BattleViewMultiCellSprite_IsAnimStopped(BattleViewMultiCellSprite *work, int pos);
+static void BattleViewMultiCellSprite_SetPaletteBlend(BattleViewMultiCellSprite *work, int pos, u8 evy, GXRgb color);
+static void BattleViewMultiCellSprite_ResetPaletteBlend(BattleViewMultiCellSprite *work, int pos);
+static void BattleViewMultiCellSprite_SetLevel(BattleViewMultiCellSprite *work, int pos, int level);
 static void BattleViewMultiCellSprite_SetupTrainerLoadInfo(u32 trainerType, MultiCellSpriteLoadInfo *info, int pos);
-static void BattleViewMultiCellSprite_UpdateScale(BtlvMcss *work, int pos);
-static void BattleViewMultiCellSprite_StartMoveTask(BtlvMcss *work, int pos, int type, VecFx32 *start, VecFx32 *end,
-                                                    s32 frames, s32 wait, s32 count, TCBFunction func,
+static void BattleViewMultiCellSprite_UpdateScale(BattleViewMultiCellSprite *work, int pos);
+static void BattleViewMultiCellSprite_StartMoveTask(BattleViewMultiCellSprite *work, int pos, int type, VecFx32 *start,
+                                                    VecFx32 *end, s32 frames, s32 wait, s32 count, TCBFunction func,
                                                     void (*endFunction)(TCB *tcb), BOOL mirror, u8 seq);
 static void BattleViewMultiCellSprite_MoveTask_Position(TCB *tcb, void *data);
 static void BattleViewMultiCellSprite_MoveTaskEnd_Position(TCB *tcb);
@@ -184,9 +184,9 @@ static void BattleViewMultiCellSprite_OnAnimationEnd(u32 index, fx32 frame);
 static BOOL BattleViewMultiCellSprite_IdleNodeCallback(u32 param, const NNSG2dMultiCellHierarchyData *node,
                                                        NNSG2dCellAnimation *cellAnim, u16 nodeIdx);
 static void BattleViewMultiCellSprite_OnSetAnimationEnd(u32 index, fx32 frame);
-static void BattleViewMultiCellSprite_GetDefaultPositionImpl(BtlvMcss *work, VecFx32 *out, int pos);
-static fx32 BattleViewMultiCellSprite_GetDefaultScaleImpl(BtlvMcss *work, int pos, BOOL flat);
-static int BattleViewMultiCellSprite_GetIndex(BtlvMcss *work, int pos);
+static void BattleViewMultiCellSprite_GetDefaultPositionImpl(BattleViewMultiCellSprite *work, VecFx32 *out, int pos);
+static fx32 BattleViewMultiCellSprite_GetDefaultScaleImpl(BattleViewMultiCellSprite *work, int pos, BOOL flat);
+static int BattleViewMultiCellSprite_GetIndex(BattleViewMultiCellSprite *work, int pos);
 static BOOL BattleViewMultiCellSprite_GetShadowOffset(u32 species, int pos, VecFx32 *offset, u16 *rotZ, BOOL *shadow);
 
 // The cries' pan, the sprites' scale and their positions, by position: singles from 0, doubles, triples and rotation
@@ -254,8 +254,9 @@ static const BattleViewMultiCellSpriteShadow SPECIES_SHADOWS[] = {
 // The frames an idle animation waits for
 static u8 sIdleWaits[] = { 0x30, 0x38, 0x40 };
 
-BtlvMcss *BattleViewMultiCellSprite_Create(u32 battleStyle, TCBManager *tcbManager, HeapID heapId) {
-    BtlvMcss *work = GFL_HeapAllocate(heapId, sizeof(BtlvMcss), TRUE, "btlv_mcss.c", 0x186);
+BattleViewMultiCellSprite *BattleViewMultiCellSprite_Create(u32 battleStyle, TCBManager *tcbManager, HeapID heapId) {
+    BattleViewMultiCellSprite *work =
+        GFL_HeapAllocate(heapId, sizeof(BattleViewMultiCellSprite), TRUE, "btlv_mcss.c", 0x186);
     int i;
 
     work->multiCellSpriteSystem = MultiCellSpriteSystem_Create(BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX, heapId);
@@ -274,7 +275,7 @@ BtlvMcss *BattleViewMultiCellSprite_Create(u32 battleStyle, TCBManager *tcbManag
     return work;
 }
 
-void BattleViewMultiCellSprite_Delete(BtlvMcss *work) {
+void BattleViewMultiCellSprite_Delete(BattleViewMultiCellSprite *work) {
     BattleViewMultiCellSpritePosition pos;
 
     for (pos = BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_FIRST; pos < BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX; pos++) {
@@ -286,7 +287,7 @@ void BattleViewMultiCellSprite_Delete(BtlvMcss *work) {
     GFL_HeapFree(work);
 }
 
-void BattleViewMultiCellSprite_Main(BtlvMcss *work) {
+void BattleViewMultiCellSprite_Main(BattleViewMultiCellSprite *work) {
     BattleViewMultiCellSpritePosition pos;
     int index;
     u32 hpColor;
@@ -414,11 +415,11 @@ void BattleViewMultiCellSprite_Main(BtlvMcss *work) {
     }
 }
 
-void BattleViewMultiCellSprite_Draw(BtlvMcss *work) {
+void BattleViewMultiCellSprite_Draw(BattleViewMultiCellSprite *work) {
     MultiCellSpriteSystem_Draw(work->multiCellSpriteSystem);
 }
 
-void BattleViewMultiCellSprite_AddPokemon(BtlvMcss *work, PartyPkm *pkm, int pos) {
+void BattleViewMultiCellSprite_AddPokemon(BattleViewMultiCellSprite *work, PartyPkm *pkm, int pos) {
     int index;
     BOOL shadow;
     u16 rotZ;
@@ -483,7 +484,7 @@ void BattleViewMultiCellSprite_AddPokemon(BtlvMcss *work, PartyPkm *pkm, int pos
                                             BattleViewMultiCellSprite_OnAnimationEnd, 1);
 }
 
-void BattleViewMultiCellSprite_AddTrainer(BtlvMcss *work, u32 trainerType, int pos) {
+void BattleViewMultiCellSprite_AddTrainer(BattleViewMultiCellSprite *work, u32 trainerType, int pos) {
     int index;
     MultiCellSpriteLoadInfo info;
     VecFx32 position3d;
@@ -506,7 +507,7 @@ void BattleViewMultiCellSprite_AddTrainer(BtlvMcss *work, u32 trainerType, int p
     }
 }
 
-void BattleViewMultiCellSprite_Remove(BtlvMcss *work, int pos) {
+void BattleViewMultiCellSprite_Remove(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     MultiCellSpriteSystem_Remove(work->multiCellSpriteSystem, work->entries[index].multiCellSprite);
@@ -518,12 +519,12 @@ void BattleViewMultiCellSprite_Remove(BtlvMcss *work, int pos) {
     }
 }
 
-void BattleViewMultiCellSprite_SetSideScale(BtlvMcss *work, fx32 scaleNear, fx32 scaleFar) {
+void BattleViewMultiCellSprite_SetSideScale(BattleViewMultiCellSprite *work, fx32 scaleNear, fx32 scaleFar) {
     work->scaleNear = scaleNear;
     work->scaleFar = scaleFar;
 }
 
-void BattleViewMultiCellSprite_SetPosition(BtlvMcss *work, int pos, fx32 x, fx32 y, fx32 z) {
+void BattleViewMultiCellSprite_SetPosition(BattleViewMultiCellSprite *work, int pos, fx32 x, fx32 y, fx32 z) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 position3d;
 
@@ -533,7 +534,7 @@ void BattleViewMultiCellSprite_SetPosition(BtlvMcss *work, int pos, fx32 x, fx32
     MultiCellSprite_SetPosition(work->entries[index].multiCellSprite, &position3d);
 }
 
-void BattleViewMultiCellSprite_SetFlatAll(BtlvMcss *work) {
+void BattleViewMultiCellSprite_SetFlatAll(BattleViewMultiCellSprite *work) {
     int pos;
     int index;
 
@@ -548,7 +549,7 @@ void BattleViewMultiCellSprite_SetFlatAll(BtlvMcss *work) {
     }
 }
 
-void BattleViewMultiCellSprite_ClearFlatAll(BtlvMcss *work) {
+void BattleViewMultiCellSprite_ClearFlatAll(BattleViewMultiCellSprite *work) {
     int pos;
     int index;
 
@@ -563,7 +564,7 @@ void BattleViewMultiCellSprite_ClearFlatAll(BtlvMcss *work) {
     }
 }
 
-void BattleViewMultiCellSprite_SetFlat(BtlvMcss *work, int pos) {
+void BattleViewMultiCellSprite_SetFlat(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index != -1) {
@@ -573,7 +574,7 @@ void BattleViewMultiCellSprite_SetFlat(BtlvMcss *work, int pos) {
     }
 }
 
-void BattleViewMultiCellSprite_ClearFlat(BtlvMcss *work, int pos) {
+void BattleViewMultiCellSprite_ClearFlat(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index != -1) {
@@ -583,7 +584,7 @@ void BattleViewMultiCellSprite_ClearFlat(BtlvMcss *work, int pos) {
     }
 }
 
-static void BattleViewMultiCellSprite_SetFlipVMode(BtlvMcss *work, int pos, int mode) {
+static void BattleViewMultiCellSprite_SetFlipVMode(BattleViewMultiCellSprite *work, int pos, int mode) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -608,7 +609,7 @@ static void BattleViewMultiCellSprite_SetFlipVMode(BtlvMcss *work, int pos, int 
     }
 }
 
-static BOOL BattleViewMultiCellSprite_IsAnimStopped(BtlvMcss *work, int pos) {
+static BOOL BattleViewMultiCellSprite_IsAnimStopped(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1) {
@@ -620,7 +621,7 @@ static BOOL BattleViewMultiCellSprite_IsAnimStopped(BtlvMcss *work, int pos) {
     return MultiCellSprite_IsPaused(work->entries[index].multiCellSprite);
 }
 
-void BattleViewMultiCellSprite_SetAnimPause(BtlvMcss *work, int pos, int mode) {
+void BattleViewMultiCellSprite_SetAnimPause(BattleViewMultiCellSprite *work, int pos, int mode) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -637,7 +638,7 @@ void BattleViewMultiCellSprite_SetAnimPause(BtlvMcss *work, int pos, int mode) {
     }
 }
 
-BOOL BattleViewMultiCellSprite_GetVanish(BtlvMcss *work, int pos) {
+BOOL BattleViewMultiCellSprite_GetVanish(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1) {
@@ -649,7 +650,7 @@ BOOL BattleViewMultiCellSprite_GetVanish(BtlvMcss *work, int pos) {
     return MultiCellSprite_IsHidden(work->entries[index].multiCellSprite);
 }
 
-void BattleViewMultiCellSprite_SetVanish(BtlvMcss *work, int pos, int mode) {
+void BattleViewMultiCellSprite_SetVanish(BattleViewMultiCellSprite *work, int pos, int mode) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -681,11 +682,12 @@ void BattleViewMultiCellSprite_SetVanish(BtlvMcss *work, int pos, int mode) {
     }
 }
 
-void BattleViewMultiCellSprite_GetDefaultPosition(BtlvMcss *work, VecFx32 *out, int pos) {
+void BattleViewMultiCellSprite_GetDefaultPosition(BattleViewMultiCellSprite *work, VecFx32 *out, int pos) {
     BattleViewMultiCellSprite_GetDefaultPositionImpl(work, out, pos);
 }
 
-void BattleViewMultiCellSprite_GetDefaultPositionForStyle(BtlvMcss *work, VecFx32 *out, int pos, u32 battleStyle) {
+void BattleViewMultiCellSprite_GetDefaultPositionForStyle(BattleViewMultiCellSprite *work, VecFx32 *out, int pos,
+                                                          u32 battleStyle) {
     const VecFx32 *src;
 
     switch (pos) {
@@ -719,17 +721,17 @@ void BattleViewMultiCellSprite_GetDefaultPositionForStyle(BtlvMcss *work, VecFx3
     out->z = src->z;
 }
 
-fx32 BattleViewMultiCellSprite_GetDefaultScale(BtlvMcss *work, int pos, BOOL flat) {
+fx32 BattleViewMultiCellSprite_GetDefaultScale(BattleViewMultiCellSprite *work, int pos, BOOL flat) {
     return BattleViewMultiCellSprite_GetDefaultScaleImpl(work, pos, flat);
 }
 
-void BattleViewMultiCellSprite_SetShadows(BtlvMcss *work, BOOL shadows) {
+void BattleViewMultiCellSprite_SetShadows(BattleViewMultiCellSprite *work, BOOL shadows) {
     if (work != NULL) {
         work->shadows = shadows;
     }
 }
 
-void BattleViewMultiCellSprite_SetShadowVanish(BtlvMcss *work, int pos, u8 value) {
+void BattleViewMultiCellSprite_SetShadowVanish(BattleViewMultiCellSprite *work, int pos, u8 value) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -741,7 +743,7 @@ void BattleViewMultiCellSprite_SetShadowVanish(BtlvMcss *work, int pos, u8 value
     MultiCellSprite_SetNoShadow(work->entries[index].multiCellSprite, value);
 }
 
-void BattleViewMultiCellSprite_SetAnimSpeed(BtlvMcss *work, int pos, fx32 speed) {
+void BattleViewMultiCellSprite_SetAnimSpeed(BattleViewMultiCellSprite *work, int pos, fx32 speed) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -750,8 +752,8 @@ void BattleViewMultiCellSprite_SetAnimSpeed(BtlvMcss *work, int pos, fx32 speed)
     MultiCellSprite_SetAnimSpeed(work->entries[index].multiCellSprite, speed);
 }
 
-void BattleViewMultiCellSprite_MovePosition(BtlvMcss *work, int pos, int type, VecFx32 *dest, s32 frames, s32 wait,
-                                            s32 count) {
+void BattleViewMultiCellSprite_MovePosition(BattleViewMultiCellSprite *work, int pos, int type, VecFx32 *dest,
+                                            s32 frames, s32 wait, s32 count) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 start;
 
@@ -787,8 +789,8 @@ void BattleViewMultiCellSprite_MovePosition(BtlvMcss *work, int pos, int type, V
     work->moveTasks |= BattleViewEffect_PositionBit(pos);
 }
 
-void BattleViewMultiCellSprite_MoveScaleOffset(BtlvMcss *work, int pos, int type, VecFx32 *dest, s32 frames, s32 wait,
-                                               s32 count) {
+void BattleViewMultiCellSprite_MoveScaleOffset(BattleViewMultiCellSprite *work, int pos, int type, VecFx32 *dest,
+                                               s32 frames, s32 wait, s32 count) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 start;
 
@@ -803,8 +805,8 @@ void BattleViewMultiCellSprite_MoveScaleOffset(BtlvMcss *work, int pos, int type
     work->scaleOffsetTasks |= BattleViewEffect_PositionBit(pos);
 }
 
-void BattleViewMultiCellSprite_MoveScale(BtlvMcss *work, int pos, int type, VecFx32 *dest, s32 frames, s32 wait,
-                                         s32 count) {
+void BattleViewMultiCellSprite_MoveScale(BattleViewMultiCellSprite *work, int pos, int type, VecFx32 *dest, s32 frames,
+                                         s32 wait, s32 count) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 start;
 
@@ -819,8 +821,8 @@ void BattleViewMultiCellSprite_MoveScale(BtlvMcss *work, int pos, int type, VecF
     work->scaleTasks |= BattleViewEffect_PositionBit(pos);
 }
 
-void BattleViewMultiCellSprite_MoveShadowScaleOffset(BtlvMcss *work, int pos, int type, VecFx32 *dest, s32 frames,
-                                                     s32 wait, s32 count) {
+void BattleViewMultiCellSprite_MoveShadowScaleOffset(BattleViewMultiCellSprite *work, int pos, int type, VecFx32 *dest,
+                                                     s32 frames, s32 wait, s32 count) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 start;
 
@@ -841,8 +843,8 @@ void BattleViewMultiCellSprite_MoveShadowScaleOffset(BtlvMcss *work, int pos, in
     work->shadowScaleTasks |= BattleViewEffect_PositionBit(pos);
 }
 
-void BattleViewMultiCellSprite_MoveRotation(BtlvMcss *work, int pos, int type, VecFx32 *dest, s32 frames, s32 wait,
-                                            s32 count) {
+void BattleViewMultiCellSprite_MoveRotation(BattleViewMultiCellSprite *work, int pos, int type, VecFx32 *dest,
+                                            s32 frames, s32 wait, s32 count) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 start;
 
@@ -857,7 +859,7 @@ void BattleViewMultiCellSprite_MoveRotation(BtlvMcss *work, int pos, int type, V
     work->rotationTasks |= BattleViewEffect_PositionBit(pos);
 }
 
-void BattleViewMultiCellSprite_SwapPositions(BtlvMcss *work, int position1, int pos2) {
+void BattleViewMultiCellSprite_SwapPositions(BattleViewMultiCellSprite *work, int position1, int pos2) {
     int pos[2];
     int index[2];
     VecFx32 dest;
@@ -884,7 +886,7 @@ void BattleViewMultiCellSprite_SwapPositions(BtlvMcss *work, int position1, int 
     }
 }
 
-void BattleViewMultiCellSprite_Blink(BtlvMcss *work, int pos, int type, s32 wait, s32 count) {
+void BattleViewMultiCellSprite_Blink(BattleViewMultiCellSprite *work, int pos, int type, s32 wait, s32 count) {
     BattleViewMultiCellSpriteMove *task;
 
     switch (type) {
@@ -913,8 +915,8 @@ void BattleViewMultiCellSprite_Blink(BtlvMcss *work, int pos, int type, s32 wait
     }
 }
 
-void BattleViewMultiCellSprite_MoveAlpha(BtlvMcss *work, int pos, int type, int alpha, s32 frames, s32 wait,
-                                         s32 count) {
+void BattleViewMultiCellSprite_MoveAlpha(BattleViewMultiCellSprite *work, int pos, int type, int alpha, s32 frames,
+                                         s32 wait, s32 count) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 start;
     VecFx32 end;
@@ -935,7 +937,7 @@ void BattleViewMultiCellSprite_MoveAlpha(BtlvMcss *work, int pos, int type, int 
     work->alphaTasks |= BattleViewEffect_PositionBit(pos);
 }
 
-void BattleViewMultiCellSprite_MoveCircle(BtlvMcss *work, BattleViewMultiCellSpriteCircle *param) {
+void BattleViewMultiCellSprite_MoveCircle(BattleViewMultiCellSprite *work, BattleViewMultiCellSpriteCircle *param) {
     BattleViewMultiCellSpriteCircle *task = GFL_HeapAllocate(
         HEAPID_TAIL(work->heapId), sizeof(BattleViewMultiCellSpriteCircle), FALSE, "btlv_mcss.c", 0x671);
 
@@ -972,7 +974,7 @@ void BattleViewMultiCellSprite_MoveCircle(BtlvMcss *work, BattleViewMultiCellSpr
     work->moveTasks |= BattleViewEffect_PositionBit(task->pos);
 }
 
-void BattleViewMultiCellSprite_Shake(BtlvMcss *work, BattleViewMultiCellSpriteShake *param) {
+void BattleViewMultiCellSprite_Shake(BattleViewMultiCellSprite *work, BattleViewMultiCellSpriteShake *param) {
     BattleViewMultiCellSpriteShake *task = GFL_HeapAllocate(
         HEAPID_TAIL(work->heapId), sizeof(BattleViewMultiCellSpriteShake), FALSE, "btlv_mcss.c", 0x6aa);
     int index = BattleViewMultiCellSprite_GetIndex(work, param->pos);
@@ -990,8 +992,8 @@ void BattleViewMultiCellSprite_Shake(BtlvMcss *work, BattleViewMultiCellSpriteSh
     work->moveTasks |= BattleViewEffect_PositionBit(task->pos);
 }
 
-void BattleViewMultiCellSprite_MoveLevel(BtlvMcss *work, int pos, int type, int level, s32 frames, s32 wait,
-                                         s32 count) {
+void BattleViewMultiCellSprite_MoveLevel(BattleViewMultiCellSprite *work, int pos, int type, int level, s32 frames,
+                                         s32 wait, s32 count) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 start;
     VecFx32 end;
@@ -1012,7 +1014,7 @@ void BattleViewMultiCellSprite_MoveLevel(BtlvMcss *work, int pos, int type, int 
     work->levelTasks |= BattleViewEffect_PositionBit(pos);
 }
 
-BOOL BattleViewMultiCellSprite_IsBusy(BtlvMcss *work, int pos) {
+BOOL BattleViewMultiCellSprite_IsBusy(BattleViewMultiCellSprite *work, int pos) {
     BOOL fading = FALSE;
 
     if (BattleViewMultiCellSprite_Exists(work, pos)) {
@@ -1031,7 +1033,7 @@ BOOL BattleViewMultiCellSprite_IsBusy(BtlvMcss *work, int pos) {
     return FALSE;
 }
 
-BOOL BattleViewMultiCellSprite_IsAnyBusy(BtlvMcss *work) {
+BOOL BattleViewMultiCellSprite_IsAnyBusy(BattleViewMultiCellSprite *work) {
     BattleViewMultiCellSpritePosition pos;
 
     for (pos = BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_FIRST; pos < BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_TRAINER;
@@ -1043,14 +1045,15 @@ BOOL BattleViewMultiCellSprite_IsAnyBusy(BtlvMcss *work) {
     return FALSE;
 }
 
-BOOL BattleViewMultiCellSprite_Exists(BtlvMcss *work, int pos) {
+BOOL BattleViewMultiCellSprite_Exists(BattleViewMultiCellSprite *work, int pos) {
     if (BattleViewMultiCellSprite_GetIndex(work, pos) != -1) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BattleViewMultiCellSprite_StartPaletteFade(BtlvMcss *work, int pos, u8 startEvy, u8 endEvy, u8 wait, u32 color) {
+void BattleViewMultiCellSprite_StartPaletteFade(BattleViewMultiCellSprite *work, int pos, u8 startEvy, u8 endEvy,
+                                                u8 wait, u32 color) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -1061,7 +1064,7 @@ void BattleViewMultiCellSprite_StartPaletteFade(BtlvMcss *work, int pos, u8 star
     work->entries[index].fading = TRUE;
 }
 
-static void BattleViewMultiCellSprite_SetPaletteBlend(BtlvMcss *work, int pos, u8 evy, GXRgb color) {
+static void BattleViewMultiCellSprite_SetPaletteBlend(BattleViewMultiCellSprite *work, int pos, u8 evy, GXRgb color) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -1070,7 +1073,7 @@ static void BattleViewMultiCellSprite_SetPaletteBlend(BtlvMcss *work, int pos, u
     MultiCellSprite_BlendPalette(work->multiCellSpriteSystem, work->entries[index].multiCellSprite, evy, color);
 }
 
-static void BattleViewMultiCellSprite_ResetPaletteBlend(BtlvMcss *work, int pos) {
+static void BattleViewMultiCellSprite_ResetPaletteBlend(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -1079,7 +1082,7 @@ static void BattleViewMultiCellSprite_ResetPaletteBlend(BtlvMcss *work, int pos)
     MultiCellSprite_ResetPalette(work->multiCellSpriteSystem, work->entries[index].multiCellSprite);
 }
 
-void BattleViewMultiCellSprite_ChangePokemon(BtlvMcss *work, int pos, PartyPkm *pkm) {
+void BattleViewMultiCellSprite_ChangePokemon(BattleViewMultiCellSprite *work, int pos, PartyPkm *pkm) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     u32 hp;
 
@@ -1103,7 +1106,7 @@ void BattleViewMultiCellSprite_ChangePokemon(BtlvMcss *work, int pos, PartyPkm *
     work->entries[index].changed = TRUE;
 }
 
-u16 BattleViewMultiCellSprite_GetWeight(BtlvMcss *work, int pos) {
+u16 BattleViewMultiCellSprite_GetWeight(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1) {
@@ -1115,7 +1118,7 @@ u16 BattleViewMultiCellSprite_GetWeight(BtlvMcss *work, int pos) {
     return work->entries[index].mon.weight;
 }
 
-u32 BattleViewMultiCellSprite_GetFlags(BtlvMcss *work, int pos) {
+u32 BattleViewMultiCellSprite_GetFlags(BattleViewMultiCellSprite *work, int pos) {
     int index;
 
     if (pos == BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_NONE) {
@@ -1131,7 +1134,7 @@ u32 BattleViewMultiCellSprite_GetFlags(BtlvMcss *work, int pos) {
     return work->entries[index].flags;
 }
 
-BOOL BattleViewMultiCellSprite_IsNoBounce(BtlvMcss *work, int pos) {
+BOOL BattleViewMultiCellSprite_IsNoBounce(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1) {
@@ -1147,7 +1150,7 @@ BOOL BattleViewMultiCellSprite_IsNoBounce(BtlvMcss *work, int pos) {
     return FALSE;
 }
 
-u8 BattleViewMultiCellSprite_GetStopCellFlags(BtlvMcss *work, int pos) {
+u8 BattleViewMultiCellSprite_GetStopCellFlags(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1) {
@@ -1159,7 +1162,8 @@ u8 BattleViewMultiCellSprite_GetStopCellFlags(BtlvMcss *work, int pos) {
     return MultiCellSpriteSystem_GetStopCellFlags(work->entries[index].multiCellSprite);
 }
 
-void BattleViewMultiCellSprite_SetSubstitute(BtlvMcss *work, int pos, BOOL substitute, BOOL updateActiveFlag) {
+void BattleViewMultiCellSprite_SetSubstitute(BattleViewMultiCellSprite *work, int pos, BOOL substitute,
+                                             BOOL updateActiveFlag) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     MultiCellSpriteLoadInfo info;
 
@@ -1195,7 +1199,7 @@ void BattleViewMultiCellSprite_SetSubstitute(BtlvMcss *work, int pos, BOOL subst
     }
 }
 
-static void BattleViewMultiCellSprite_SetLevel(BtlvMcss *work, int pos, int level) {
+static void BattleViewMultiCellSprite_SetLevel(BattleViewMultiCellSprite *work, int pos, int level) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -1205,7 +1209,7 @@ static void BattleViewMultiCellSprite_SetLevel(BtlvMcss *work, int pos, int leve
     MultiCellSprite_SetMosaic(work->multiCellSpriteSystem, work->entries[index].multiCellSprite, level);
 }
 
-void BattleViewMultiCellSprite_Transform(BtlvMcss *work, int targetPosition, int pos) {
+void BattleViewMultiCellSprite_Transform(BattleViewMultiCellSprite *work, int targetPosition, int pos) {
     int target = BattleViewMultiCellSprite_GetIndex(work, targetPosition);
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     MultiCellSpriteLoadInfo *dst;
@@ -1233,7 +1237,8 @@ void BattleViewMultiCellSprite_Transform(BtlvMcss *work, int targetPosition, int
     MultiCellSprite_Reload(work->multiCellSpriteSystem, work->entries[index].multiCellSprite, dst);
 }
 
-void BattleViewMultiCellSprite_ReloadSprite(BtlvMcss *work, int pos, const MultiCellSpriteLoadInfo *info) {
+void BattleViewMultiCellSprite_ReloadSprite(BattleViewMultiCellSprite *work, int pos,
+                                            const MultiCellSpriteLoadInfo *info) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     MultiCellSpriteLoadInfo *dst = &work->entries[index].info;
 
@@ -1242,11 +1247,11 @@ void BattleViewMultiCellSprite_ReloadSprite(BtlvMcss *work, int pos, const Multi
     MultiCellSprite_Reload(work->multiCellSpriteSystem, work->entries[index].multiCellSprite, dst);
 }
 
-u32 BattleViewMultiCellSprite_PlayCry(BtlvMcss *work, int pos, int speed, int volume, int chorusVolume, int chorusSpeed,
-                                      int reverse) {
+u32 BattleViewMultiCellSprite_PlayCry(BattleViewMultiCellSprite *work, int pos, int speed, int volume, int chorusVolume,
+                                      int chorusSpeed, int reverse) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     s32 pan;
-    BtlMainModule *mainModule;
+    BattleMainModule *mainModule;
     PokemonVoiceChatterInfo chatter;
     PokemonVoiceChatterInfo *chatterInfo;
     BOOL chorus;
@@ -1308,7 +1313,7 @@ u32 BattleViewMultiCellSprite_PlayCry(BtlvMcss *work, int pos, int speed, int vo
     return handle;
 }
 
-void BattleViewMultiCellSprite_StartRotation(BtlvMcss *work, int side, int dir, BOOL playSe) {
+void BattleViewMultiCellSprite_StartRotation(BattleViewMultiCellSprite *work, int side, int dir, BOOL playSe) {
     BattleViewMultiCellSpriteRotate *task = GFL_HeapAllocate(
         HEAPID_TAIL(work->heapId), sizeof(BattleViewMultiCellSpriteRotate), FALSE, "btlv_mcss.c", 0x94a);
 
@@ -1322,7 +1327,7 @@ void BattleViewMultiCellSprite_StartRotation(BtlvMcss *work, int side, int dir, 
                              BattleViewMultiCellSprite_RotationTaskEnd, BATTLE_VIEW_EFFECT_TASK_MULTI_CELL_SPRITE);
 }
 
-u32 BattleViewMultiCellSprite_GetBall(BtlvMcss *work, int pos) {
+u32 BattleViewMultiCellSprite_GetBall(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1) {
@@ -1334,8 +1339,8 @@ u32 BattleViewMultiCellSprite_GetBall(BtlvMcss *work, int pos) {
     return work->entries[index].ball;
 }
 
-void BattleViewMultiCellSprite_SetupPokemonLoadInfo(BtlvMcss *work, PartyPkm *pkm, MultiCellSpriteLoadInfo *info,
-                                                    int pos) {
+void BattleViewMultiCellSprite_SetupPokemonLoadInfo(BattleViewMultiCellSprite *work, PartyPkm *pkm,
+                                                    MultiCellSpriteLoadInfo *info, int pos) {
     BOOL back = TRUE;
 
     if (pos & 1) {
@@ -1346,7 +1351,7 @@ void BattleViewMultiCellSprite_SetupPokemonLoadInfo(BtlvMcss *work, PartyPkm *pk
                                                 PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL));
 }
 
-BOOL BattleViewMultiCellSprite_SetAnimation(BtlvMcss *work, int pos, int anim) {
+BOOL BattleViewMultiCellSprite_SetAnimation(BattleViewMultiCellSprite *work, int pos, int anim) {
     BOOL set = FALSE;
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
@@ -1364,7 +1369,7 @@ BOOL BattleViewMultiCellSprite_SetAnimation(BtlvMcss *work, int pos, int anim) {
     return set;
 }
 
-void BattleViewMultiCellSprite_WatchAnimationEnd(BtlvMcss *work, int pos) {
+void BattleViewMultiCellSprite_WatchAnimationEnd(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
@@ -1374,7 +1379,7 @@ void BattleViewMultiCellSprite_WatchAnimationEnd(BtlvMcss *work, int pos) {
                                             BattleViewMultiCellSprite_OnSetAnimationEnd, 1);
 }
 
-BOOL BattleViewMultiCellSprite_IsAnimationSet(BtlvMcss *work, int pos) {
+BOOL BattleViewMultiCellSprite_IsAnimationSet(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
     if (index == -1) {
@@ -1386,7 +1391,7 @@ BOOL BattleViewMultiCellSprite_IsAnimationSet(BtlvMcss *work, int pos) {
     return work->entries[index].animSet;
 }
 
-void BattleViewMultiCellSprite_ResetPosition(BtlvMcss *work, int pos) {
+void BattleViewMultiCellSprite_ResetPosition(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 home;
     VecFx32 cur;
@@ -1410,7 +1415,7 @@ void BattleViewMultiCellSprite_ResetPosition(BtlvMcss *work, int pos) {
     }
 }
 
-void BattleViewMultiCellSprite_SetReverse(BtlvMcss *work, int pos, BOOL byPosition) {
+void BattleViewMultiCellSprite_SetReverse(BattleViewMultiCellSprite *work, int pos, BOOL byPosition) {
     BOOL flag = FALSE;
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
@@ -1448,7 +1453,7 @@ void BattleViewMultiCellSprite_SetReverse(BtlvMcss *work, int pos, BOOL byPositi
     MultiCellSprite_SetReverse(work->entries[index].multiCellSprite, flag);
 }
 
-BOOL BattleViewMultiCellSprite_CheckChanged(BtlvMcss *work, int pos) {
+BOOL BattleViewMultiCellSprite_CheckChanged(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     BOOL changed;
 
@@ -1463,7 +1468,7 @@ BOOL BattleViewMultiCellSprite_CheckChanged(BtlvMcss *work, int pos) {
     return changed;
 }
 
-void BattleViewMultiCellSprite_SaveVanish(BtlvMcss *work) {
+void BattleViewMultiCellSprite_SaveVanish(BattleViewMultiCellSprite *work) {
     BattleViewMultiCellSpritePosition pos;
     int index;
 
@@ -1476,7 +1481,7 @@ void BattleViewMultiCellSprite_SaveVanish(BtlvMcss *work) {
     }
 }
 
-void BattleViewMultiCellSprite_RestoreVanish(BtlvMcss *work) {
+void BattleViewMultiCellSprite_RestoreVanish(BattleViewMultiCellSprite *work) {
     BattleViewMultiCellSpritePosition pos;
     int index;
 
@@ -1499,7 +1504,7 @@ static void BattleViewMultiCellSprite_SetupTrainerLoadInfo(u32 trainerType, Mult
     GetTrainerSpriteResourceIDs(trainerType, info, back);
 }
 
-static void BattleViewMultiCellSprite_UpdateScale(BtlvMcss *work, int pos) {
+static void BattleViewMultiCellSprite_UpdateScale(BattleViewMultiCellSprite *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     VecFx32 scale;
     fx32 value;
@@ -1524,8 +1529,8 @@ static void BattleViewMultiCellSprite_UpdateScale(BtlvMcss *work, int pos) {
     MultiCellSprite_SetShadowScale(work->entries[index].multiCellSprite, &scale);
 }
 
-static void BattleViewMultiCellSprite_StartMoveTask(BtlvMcss *work, int pos, int type, VecFx32 *start, VecFx32 *end,
-                                                    s32 frames, s32 wait, s32 count, TCBFunction func,
+static void BattleViewMultiCellSprite_StartMoveTask(BattleViewMultiCellSprite *work, int pos, int type, VecFx32 *start,
+                                                    VecFx32 *end, s32 frames, s32 wait, s32 count, TCBFunction func,
                                                     void (*endFunction)(TCB *tcb), BOOL mirror, u8 seq) {
     BattleViewMultiCellSpriteMove *task =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewMultiCellSpriteMove), FALSE, "btlv_mcss.c", 0xaa6);
@@ -1572,7 +1577,7 @@ static void BattleViewMultiCellSprite_StartMoveTask(BtlvMcss *work, int pos, int
 
 static void BattleViewMultiCellSprite_MoveTask_Position(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteMove *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
     int index = BattleViewMultiCellSprite_GetIndex(work, task->pos);
     VecFx32 value;
     BOOL done;
@@ -1607,7 +1612,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_Position(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_MoveTask_ScaleOffset(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteMove *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
     int index = BattleViewMultiCellSprite_GetIndex(work, task->pos);
     VecFx32 value;
     BOOL done;
@@ -1642,7 +1647,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_ScaleOffset(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_MoveTask_Scale(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteMove *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
     int index = BattleViewMultiCellSprite_GetIndex(work, task->pos);
     VecFx32 value;
     BOOL done;
@@ -1677,7 +1682,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_Scale(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_MoveTask_ShadowScaleOffset(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteMove *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
     int index = BattleViewMultiCellSprite_GetIndex(work, task->pos);
     VecFx32 value;
     BOOL done;
@@ -1712,7 +1717,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_ShadowScaleOffset(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_MoveTask_Rotation(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteMove *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
     int index = BattleViewMultiCellSprite_GetIndex(work, task->pos);
     VecFx32 value;
     BOOL done;
@@ -1747,7 +1752,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_Rotation(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_MoveTask_Blink(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteMove *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
 
     if (!BattleViewMultiCellSprite_Exists(work, task->pos) || task->seq != work->blinkSequence[task->pos]) {
         BattleViewEffect_EndTask(tcb);
@@ -1775,7 +1780,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_Blink(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_MoveTask_Alpha(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteMove *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
     int index = BattleViewMultiCellSprite_GetIndex(work, task->pos);
     BOOL done;
 
@@ -1808,7 +1813,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_Alpha(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_MoveTask_Circle(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteCircle *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
     VecFx32 offset = { 0, 0, 0 };
     int index = BattleViewMultiCellSprite_GetIndex(work, task->pos);
     int idx;
@@ -1903,7 +1908,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_Circle(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_MoveTask_Shake(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteShake *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
     VecFx32 offset = { 0, 0, 0 };
     int index = BattleViewMultiCellSprite_GetIndex(work, task->pos);
     fx16 sin;
@@ -1950,7 +1955,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_Shake(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_MoveTask_Level(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteMove *task = data;
-    BtlvMcss *work = task->work;
+    BattleViewMultiCellSprite *work = task->work;
     int index = BattleViewMultiCellSprite_GetIndex(work, task->pos);
     BOOL done;
 
@@ -1985,7 +1990,7 @@ static void BattleViewMultiCellSprite_MoveTaskEnd_Level(TCB *tcb) {
 
 static void BattleViewMultiCellSprite_IdleTask(TCB *tcb, void *data) {
     BattleViewMultiCellSpriteIdle *idle = data;
-    BtlvMcss *work = BattleViewEffect_GetMultiCellSprite();
+    BattleViewMultiCellSprite *work = BattleViewEffect_GetMultiCellSprite();
     int index = idle->index;
 
     if (index == -1) {
@@ -2127,7 +2132,7 @@ static void BattleViewMultiCellSprite_RotationTaskEnd(TCB *tcb) {
 }
 
 static void BattleViewMultiCellSprite_OnAnimationEnd(u32 index, fx32 frame) {
-    BtlvMcss *work = BattleViewEffect_GetMultiCellSprite();
+    BattleViewMultiCellSprite *work = BattleViewEffect_GetMultiCellSprite();
     BattleViewMultiCellSpriteIdle *idle;
     u32 count;
     u64 value;
@@ -2168,7 +2173,7 @@ static void BattleViewMultiCellSprite_OnAnimationEnd(u32 index, fx32 frame) {
 
 static BOOL BattleViewMultiCellSprite_IdleNodeCallback(u32 param, const NNSG2dMultiCellHierarchyData *node,
                                                        NNSG2dCellAnimation *cellAnim, u16 nodeIdx) {
-    BtlvMcss *work = BattleViewEffect_GetMultiCellSprite();
+    BattleViewMultiCellSprite *work = BattleViewEffect_GetMultiCellSprite();
     u16 index = param;
     BOOL found;
     int count;
@@ -2200,12 +2205,12 @@ static BOOL BattleViewMultiCellSprite_IdleNodeCallback(u32 param, const NNSG2dMu
 }
 
 static void BattleViewMultiCellSprite_OnSetAnimationEnd(u32 index, fx32 frame) {
-    BtlvMcss *work = BattleViewEffect_GetMultiCellSprite();
+    BattleViewMultiCellSprite *work = BattleViewEffect_GetMultiCellSprite();
 
     work->entries[index].animSet = FALSE;
 }
 
-static void BattleViewMultiCellSprite_GetDefaultPositionImpl(BtlvMcss *work, VecFx32 *out, int pos) {
+static void BattleViewMultiCellSprite_GetDefaultPositionImpl(BattleViewMultiCellSprite *work, VecFx32 *out, int pos) {
     const VecFx32 *src;
 
     switch (pos) {
@@ -2247,7 +2252,7 @@ static void BattleViewMultiCellSprite_GetDefaultPositionImpl(BtlvMcss *work, Vec
     out->z = src->z;
 }
 
-static fx32 BattleViewMultiCellSprite_GetDefaultScaleImpl(BtlvMcss *work, int pos, BOOL flat) {
+static fx32 BattleViewMultiCellSprite_GetDefaultScaleImpl(BattleViewMultiCellSprite *work, int pos, BOOL flat) {
     if (!flat) {
         switch (pos) {
         case BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_SINGLE_PLAYER:
@@ -2288,7 +2293,7 @@ static fx32 BattleViewMultiCellSprite_GetDefaultScaleImpl(BtlvMcss *work, int po
     }
 }
 
-static int BattleViewMultiCellSprite_GetIndex(BtlvMcss *work, int pos) {
+static int BattleViewMultiCellSprite_GetIndex(BattleViewMultiCellSprite *work, int pos) {
     int i;
 
     for (i = 0; i < BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX; i++) {

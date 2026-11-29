@@ -78,8 +78,8 @@ struct GtsNegotiationDisplay {
     u32 res[GTS_NEGOTIATION_RESOURCE_COUNT];
     CellActor *arrows[GTS_NEGOTIATION_ARROW_COUNT];
     HeapID heapId;
-    BlinkPalAnm *blinkMain;
-    BlinkPalAnm *blinkSub;
+    BlinkPaletteAnim *blinkMain;
+    BlinkPaletteAnim *blinkSub;
     // The list of people is scrolled in the V-blank: where it is, the way it goes and where it stops
     BOOL scrollPending;
     int listScroll;
@@ -671,7 +671,7 @@ static GtsNegotiationCursorPosition sGtsNegotiationDisplayCursors[] = {
     { 0, 0, 0, 0 },      // GTS_NEGOTIATION_CURSOR_NONE
 };
 
-void GtsNegotiationDisplay_SetCursor(GtsNegotiationDisplay *disp, AppTaskMenuWin *button, int cursor) {
+void GtsNegotiationDisplay_SetCursor(GtsNegotiationDisplay *disp, AppTaskMenuWindow *button, int cursor) {
     CellActorPosition pos;
 
     switch (cursor) {

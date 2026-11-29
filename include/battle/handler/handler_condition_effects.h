@@ -12,7 +12,7 @@
 
 // What a condition does at the end of a turn, or when it is cured: the damage or recovery, the countdown and the
 // messages. A cured condition gets its own message
-void Condition_EndTurnEffect(BattleMon *mon, u32 condition, BattleCondition prev, BOOL cured, BtlServerFlow *flow);
+void Condition_EndTurnEffect(BattleMon *mon, u32 condition, BattleCondition prev, BOOL cured, BattleServerFlow *flow);
 // Sets the message of the damage of a condition (poison, burn, Curse and Nightmare). Always returns 0
 BOOL Condition_SetDamageMessage(BattleHandlerString *string, BattleMon *mon, u32 condition);
 // Sets the message of a condition that was inflicted, or clears the string when it has none
@@ -22,12 +22,12 @@ void Condition_SetAddMessage(u32 condition, BattleCondition value, BattleMon *mo
 BOOL Condition_SetCureMessage(u32 condition, BattleCondition cont, BattleMon *mon, u16 count,
                               BattleHandlerString *string);
 // Whether the condition of a Pokemon keeps it from being switched out, in the event
-void Condition_CheckTrapped(BtlServerFlow *flow, BattleMon *mon);
+void Condition_CheckTrapped(BattleServerFlow *flow, BattleMon *mon);
 // Whether the conditions of a Pokemon ground it, or give it a type chart check, in the event
-void Condition_CheckFloating(BtlServerFlow *flow, BattleMon *mon);
-void Condition_CheckTypeImmunity(BtlServerFlow *flow, BattleMon *target);
+void Condition_CheckFloating(BattleServerFlow *flow, BattleMon *mon);
+void Condition_CheckTypeImmunity(BattleServerFlow *flow, BattleMon *target);
 // Ingrain stops a Pokemon from being forced out, with its message
-void Condition_CheckIngrainForceSwitch(BtlServerFlow *flow, BattleMon *mon);
+void Condition_CheckIngrainForceSwitch(BattleServerFlow *flow, BattleMon *mon);
 // Whether Baton Pass passes a condition on
 BOOL Condition_IsPassedByBatonPass(u32 condition);
 

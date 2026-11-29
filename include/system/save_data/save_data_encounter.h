@@ -46,7 +46,7 @@ typedef struct {
     u8 spawned;
 } RoamingPkm;
 
-struct EncountSave {
+struct EncounterSave {
     RoamingPkm roamingPkm[ENCOUNTER_SAVE_ROAMING_COUNT];
     // Each roaming Pokémon's place in ROAMING_POKEMON_ZONES
     u8 roamingZoneClocks[ENCOUNTER_SAVE_ROAMING_COUNT];
@@ -64,28 +64,28 @@ struct EncountSave {
 
 // The size of the block
 u32 EncounterSave_GetBlockSize(void);
-void EncounterSave_Init(EncountSave *save);
+void EncounterSave_Init(EncounterSave *save);
 void EncounterSave_RerollSwarmLocation(SaveControl *save);
 // The swarm's location, an index of overlay 36's swarm table
-u8 EncounterSave_GetSwarmLocation(EncountSave *save);
-u8 EncounterSave_GetEntryState(EncountSave *save, u8 index);
-u8 EncounterSave_GetRoamingPkmZoneClock(EncountSave *save, u8 slot);
+u8 EncounterSave_GetSwarmLocation(EncounterSave *save);
+u8 EncounterSave_GetEntryState(EncounterSave *save, u8 index);
+u8 EncounterSave_GetRoamingPkmZoneClock(EncounterSave *save, u8 slot);
 // The roaming Pokémon of the slot, whether it roams, and its parameters
-BOOL EncounterSave_GetRoamingPkmStatus(EncountSave *save, u8 slot);
-RoamingPkm *EncounterSave_GetRoamingPkm(EncountSave *save, u8 slot);
+BOOL EncounterSave_GetRoamingPkmStatus(EncounterSave *save, u8 slot);
+RoamingPkm *EncounterSave_GetRoamingPkm(EncounterSave *save, u8 slot);
 u32 EncounterSave_GetRoamingPkmParam(const RoamingPkm *roamingPkm, u32 param);
-void EncounterSave_SetRepelSteps(EncountSave *save, u8 steps);
+void EncounterSave_SetRepelSteps(EncounterSave *save, u8 steps);
 // Takes a step off the repel, and returns whether that was its last
-BOOL EncounterSave_DecrementRepelSteps(EncountSave *save);
+BOOL EncounterSave_DecrementRepelSteps(EncounterSave *save);
 // Whether the repel has run out
-BOOL EncounterSave_IsRepelDepleted(EncountSave *save);
+BOOL EncounterSave_IsRepelDepleted(EncounterSave *save);
 // Sets the repel that was used last
-void EncounterSave_SetUsedRepelItemID(EncountSave *save, u16 item);
+void EncounterSave_SetUsedRepelItemID(EncounterSave *save, u16 item);
 // The Repel that was used last
-u16 EncounterSave_GetUsedRepelItemID(EncountSave *save);
-int GetAlreadyCaughtNPokemonCount(EncountSave *save);
-BOOL IsNPokemonAlreadyCaught(EncountSave *save, u8 index);
+u16 EncounterSave_GetUsedRepelItemID(EncounterSave *save);
+int GetAlreadyCaughtNPokemonCount(EncounterSave *save);
+BOOL IsNPokemonAlreadyCaught(EncounterSave *save, u8 index);
 // Marks the special Pokémon of the index caught
-void SetNPokemonCaught(EncountSave *save, u8 index);
+void SetNPokemonCaught(EncounterSave *save, u8 index);
 
 #endif // POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_ENCOUNTER_H

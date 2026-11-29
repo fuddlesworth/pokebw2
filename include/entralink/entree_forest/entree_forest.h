@@ -25,7 +25,7 @@ typedef union {
 } EntreeForestPokemon;
 
 typedef struct {
-    TPokeData *pokemonData;
+    WalkingPokemonData *pokemonData;
     Field *field;
     u32 actorIdBase;
 } EntreeForestSpawnContext;

@@ -242,9 +242,9 @@ typedef struct {
     u32 palettes[OBJ_RESOURCE_COUNT];
     u32 cellAnims[OBJ_RESOURCE_COUNT];
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     PrintQueue *printQueue;
     PrintStream *printStream;
     TCBExManager *tcbManager;
@@ -257,8 +257,8 @@ typedef struct {
     PrintWindow notice;
     u16 *itemScreens[ITEM_COUNT];
     // Makes a screen for each item from the window with its name, which BG 1 shows
-    BGWinFrame *textScreens;
-    BlinkPalAnm *selectionPaletteAnim;
+    BGWindowFrame *textScreens;
+    BlinkPaletteAnim *selectionPaletteAnim;
     u8 items[ITEM_COUNT];
     u8 cursor;
     u8 selection;
@@ -1149,13 +1149,13 @@ static void StartMenu_FreeMessage(StartMenuWork *work) {
 
 static void StartMenu_InitWindows(StartMenuWork *work) {
     u32 i;
-    StrBuf *str;
-    StrBuf *fmt;
+    StringBuf *str;
+    StringBuf *fmt;
     BOOL joinAvenue;
     ZoneSpawnInfo *spawn;
     SaveLocation location;
     JoinAvenueInfo *joinAvenueInfo;
-    StrBuf *name;
+    StringBuf *name;
     PlayTime *time;
     u32 row;
     u32 msg;
@@ -1742,7 +1742,7 @@ static void StartMenu_ClearFrame(u8 x, u8 y, u8 width, u8 height, u8 bg) {
 // The notice goes on the main engine's BG 0 over a frame on the part of BGs 1 and 2 past the items, which they are
 // scrolled to
 static void StartMenu_OpenNewGameWarning(StartMenuWork *work) {
-    StrBuf *str;
+    StringBuf *str;
 
     work->notice.window = BmpWindow_CreateDynamic(0, 2, 2, 30, 20, 5, 1);
     str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Warning_2);
@@ -1786,7 +1786,7 @@ static void StartMenu_CloseNotice(StartMenuWork *work, BOOL leaving) {
 
 // The warning about wireless communications on the sub screen, over the saved game
 static void StartMenu_OpenCGearWarning(StartMenuWork *work) {
-    StrBuf *str;
+    StringBuf *str;
 
     work->notice.window = BmpWindow_CreateDynamic(4, 2, 3, 30, 19, 5, 1);
     str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Warning);
@@ -1805,9 +1805,9 @@ static void StartMenu_CloseCGearWarning(StartMenuWork *work) {
 }
 
 static void StartMenu_OpenDSiNotice(StartMenuWork *work) {
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_TAIL(HEAPID_STARTMENU));
-    StrBuf *str;
+    StringBuf *str;
 
     work->notice.window = BmpWindow_CreateDynamic(0, 2, 2, 30, 20, 5, 1);
     str = GFL_MessageDataLoadStringBufferNew(messageData, WifiError_Text_PleaseConfigureConnectionSettings);
@@ -1825,7 +1825,7 @@ static void StartMenu_OpenDSiNotice(StartMenuWork *work) {
 }
 
 static void StartMenu_Print(StartMenuWork *work, u32 messageId) {
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->stringBuffer);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_MESSAGE].window), 15);

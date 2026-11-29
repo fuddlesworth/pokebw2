@@ -45,40 +45,40 @@
 // The pages are 0 the pockets, 1 a pocket's items and 2 one item.
 
 static void BattleBagMain_Task(TCB *tcb, void *data);
-static int BattleBagMain_StateInit(BBagWork *work);
-static int BattleBagMain_StateInitLauncher(BBagWork *work);
-static int BattleBagMain_StateStartWipe(BBagWork *work);
-static int BattleBagMain_StateWaitWipe(BBagWork *work);
-static int BattleBagMain_StatePocketPage(BBagWork *work);
-static int BattleBagMain_StateItemPage(BBagWork *work);
-static int BattleBagMain_StateStepPage(BBagWork *work);
-static int BattleBagMain_StateWaitStepPage(BBagWork *work);
-static int BattleBagMain_StateUsePage(BBagWork *work);
-static int BattleBagMain_CheckUse(BBagWork *work);
-static int BattleBagMain_StateToPocketPage(BBagWork *work);
-static int BattleBagMain_StateToItemPage(BBagWork *work);
-static int BattleBagMain_StateToUsePage(BBagWork *work);
-static int BattleBagMain_StateWaitPagePrint(BBagWork *work);
-static int BattleBagMain_StateCloseMessage(BBagWork *work);
-static int BattleBagMain_StatePrintMessage(BBagWork *work);
-static int BattleBagMain_StateWaitMessageKey(BBagWork *work);
-static int BattleBagMain_StateWaitButtonAnim(BBagWork *work);
-static int BattleBagMain_StateStartExit(BBagWork *work);
-static int BattleBagMain_StateWaitFadeOut(BBagWork *work);
-static BOOL BattleBagMain_Exit(TCB *tcb, BBagWork *work);
-static int BattleBagMain_StateDemo(BBagWork *work);
-static void BattleBagMain_InitBG(BBagWork *work);
+static int BattleBagMain_StateInit(BattleBagWork *work);
+static int BattleBagMain_StateInitLauncher(BattleBagWork *work);
+static int BattleBagMain_StateStartWipe(BattleBagWork *work);
+static int BattleBagMain_StateWaitWipe(BattleBagWork *work);
+static int BattleBagMain_StatePocketPage(BattleBagWork *work);
+static int BattleBagMain_StateItemPage(BattleBagWork *work);
+static int BattleBagMain_StateStepPage(BattleBagWork *work);
+static int BattleBagMain_StateWaitStepPage(BattleBagWork *work);
+static int BattleBagMain_StateUsePage(BattleBagWork *work);
+static int BattleBagMain_CheckUse(BattleBagWork *work);
+static int BattleBagMain_StateToPocketPage(BattleBagWork *work);
+static int BattleBagMain_StateToItemPage(BattleBagWork *work);
+static int BattleBagMain_StateToUsePage(BattleBagWork *work);
+static int BattleBagMain_StateWaitPagePrint(BattleBagWork *work);
+static int BattleBagMain_StateCloseMessage(BattleBagWork *work);
+static int BattleBagMain_StatePrintMessage(BattleBagWork *work);
+static int BattleBagMain_StateWaitMessageKey(BattleBagWork *work);
+static int BattleBagMain_StateWaitButtonAnim(BattleBagWork *work);
+static int BattleBagMain_StateStartExit(BattleBagWork *work);
+static int BattleBagMain_StateWaitFadeOut(BattleBagWork *work);
+static BOOL BattleBagMain_Exit(TCB *tcb, BattleBagWork *work);
+static int BattleBagMain_StateDemo(BattleBagWork *work);
+static void BattleBagMain_InitBG(BattleBagWork *work);
 static void BattleBagMain_ExitBG(void);
-static void BattleBagMain_LoadGraphics(BBagWork *work);
-static void BattleBagMain_InitText(BBagWork *work);
-static void BattleBagMain_ExitText(BBagWork *work);
-static void BattleBagMain_ScrollPage(BBagWork *work, u8 page);
-static void BattleBagMain_ChangePage(BBagWork *work, u8 page);
-static BOOL BattleBagMain_CheckQuit(BBagWork *work);
-static void BattleBagMain_PlaySE(BBagWork *work, u32 se);
-static void BattleBagMain_PlayMessageSE(BBagWork *work, u32 se);
+static void BattleBagMain_LoadGraphics(BattleBagWork *work);
+static void BattleBagMain_InitText(BattleBagWork *work);
+static void BattleBagMain_ExitText(BattleBagWork *work);
+static void BattleBagMain_ScrollPage(BattleBagWork *work, u8 page);
+static void BattleBagMain_ChangePage(BattleBagWork *work, u8 page);
+static BOOL BattleBagMain_CheckQuit(BattleBagWork *work);
+static void BattleBagMain_PlaySE(BattleBagWork *work, u32 se);
+static void BattleBagMain_PlayMessageSE(BattleBagWork *work, u32 se);
 
-static int (*const sBattleBagStateFuncs[])(BBagWork *work) = {
+static int (*const sBattleBagStateFuncs[])(BattleBagWork *work) = {
     BattleBagMain_StateInit,           BattleBagMain_StateInitLauncher,   BattleBagMain_StateStartWipe,
     BattleBagMain_StateWaitWipe,       BattleBagMain_StatePocketPage,     BattleBagMain_StateItemPage,
     BattleBagMain_StateUsePage,        BattleBagMain_StateToPocketPage,   BattleBagMain_StateToItemPage,
@@ -89,7 +89,7 @@ static int (*const sBattleBagStateFuncs[])(BBagWork *work) = {
 };
 
 void BattleBagMain_Start(BattleBagParam *param) {
-    BBagWork *work = GFL_HeapAllocate(param->heapId, sizeof(BBagWork), TRUE, "b_bag_main.c", 177);
+    BattleBagWork *work = GFL_HeapAllocate(param->heapId, sizeof(BattleBagWork), TRUE, "b_bag_main.c", 177);
     u32 i;
 
     GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleBagMain_Task, work, 100);
@@ -125,7 +125,7 @@ void BattleBagMain_Start(BattleBagParam *param) {
 }
 
 static void BattleBagMain_Task(TCB *tcb, void *data) {
-    BBagWork *work = data;
+    BattleBagWork *work = data;
 
     if (work->param->abort == 1) {
         work->param->item = ITEM_NONE;
@@ -144,7 +144,7 @@ static void BattleBagMain_Task(TCB *tcb, void *data) {
     BattleBagBmp_FlushWindows(work);
 }
 
-static int BattleBagMain_StateInit(BBagWork *work) {
+static int BattleBagMain_StateInit(BattleBagWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
     work->tcbExManager = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
@@ -185,7 +185,7 @@ static int BattleBagMain_StateInit(BBagWork *work) {
     return BATTLE_BAG_STATE_START_WIPE;
 }
 
-static int BattleBagMain_StateInitLauncher(BBagWork *work) {
+static int BattleBagMain_StateInitLauncher(BattleBagWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
     work->tcbExManager = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
@@ -216,7 +216,7 @@ static int BattleBagMain_StateInitLauncher(BBagWork *work) {
     return BATTLE_BAG_STATE_START_WIPE;
 }
 
-static int BattleBagMain_StateStartWipe(BBagWork *work) {
+static int BattleBagMain_StateStartWipe(BattleBagWork *work) {
     if (PrintQueue_IsEmpty(work->printQueue) == TRUE) {
         GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, work->param->heapId);
         return BATTLE_BAG_STATE_WAIT_WIPE;
@@ -224,7 +224,7 @@ static int BattleBagMain_StateStartWipe(BBagWork *work) {
     return BATTLE_BAG_STATE_START_WIPE;
 }
 
-static int BattleBagMain_StateWaitWipe(BBagWork *work) {
+static int BattleBagMain_StateWaitWipe(BattleBagWork *work) {
     if (GFL_WipeIsFinished() == TRUE) {
         if (work->param->mode == BATTLE_BAG_MODE_CAPTURE_DEMO) {
             return BATTLE_BAG_STATE_DEMO;
@@ -240,7 +240,7 @@ static int BattleBagMain_StateWaitWipe(BBagWork *work) {
     return BATTLE_BAG_STATE_WAIT_WIPE;
 }
 
-static int BattleBagMain_StatePocketPage(BBagWork *work) {
+static int BattleBagMain_StatePocketPage(BattleBagWork *work) {
     u32 ret;
 
     if (PaletteFade_GetActiveMask(work->paletteFade) == 0) {
@@ -295,7 +295,7 @@ static int BattleBagMain_StatePocketPage(BBagWork *work) {
     return BATTLE_BAG_STATE_POCKET_PAGE;
 }
 
-static int BattleBagMain_StateItemPage(BBagWork *work) {
+static int BattleBagMain_StateItemPage(BattleBagWork *work) {
     u32 ret;
 
     if (PaletteFade_GetActiveMask(work->paletteFade) == 0) {
@@ -391,7 +391,7 @@ static int BattleBagMain_StateItemPage(BBagWork *work) {
     return BATTLE_BAG_STATE_ITEM_PAGE;
 }
 
-static int BattleBagMain_StateStepPage(BBagWork *work) {
+static int BattleBagMain_StateStepPage(BattleBagWork *work) {
     s8 page = work->param->pages[work->pocket];
 
     page += work->pageStep;
@@ -407,7 +407,7 @@ static int BattleBagMain_StateStepPage(BBagWork *work) {
     return BATTLE_BAG_STATE_WAIT_STEP_PAGE;
 }
 
-static int BattleBagMain_StateWaitStepPage(BBagWork *work) {
+static int BattleBagMain_StateWaitStepPage(BattleBagWork *work) {
     if (PrintQueue_IsEmpty(work->printQueue) == TRUE) {
         BattleBagBmp_TransferPage(work);
         BattleBagObj_SetPage(work, work->page);
@@ -417,7 +417,7 @@ static int BattleBagMain_StateWaitStepPage(BBagWork *work) {
     return BATTLE_BAG_STATE_WAIT_STEP_PAGE;
 }
 
-static int BattleBagMain_StateUsePage(BBagWork *work) {
+static int BattleBagMain_StateUsePage(BattleBagWork *work) {
     if (BattleBagMain_CheckQuit(work) == TRUE) {
         return BATTLE_BAG_STATE_START_EXIT;
     }
@@ -459,7 +459,7 @@ static int BattleBagMain_StateUsePage(BBagWork *work) {
 
 // The refusals of USE: the Launcher's energy, why a Poké Ball can't be thrown, and an escape item outside a wild
 // battle. Each prints its message and returns to the item page
-static int BattleBagMain_CheckUse(BBagWork *work) {
+static int BattleBagMain_CheckUse(BattleBagWork *work) {
     BattleBagParam *param = work->param;
 
     if (param->mode == BATTLE_BAG_MODE_SHOOTER && param->shooterEnergy < BattleBagItem_GetShooterCost(param->item)) {
@@ -510,28 +510,28 @@ static int BattleBagMain_CheckUse(BBagWork *work) {
     return BATTLE_BAG_STATE_START_EXIT;
 }
 
-static int BattleBagMain_StateToPocketPage(BBagWork *work) {
+static int BattleBagMain_StateToPocketPage(BattleBagWork *work) {
     BattleBagBmp_DrawPage(work, BATTLE_BAG_PAGE_POCKETS);
     work->page = BATTLE_BAG_PAGE_POCKETS;
     work->nextSequence = BATTLE_BAG_STATE_POCKET_PAGE;
     return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
 }
 
-static int BattleBagMain_StateToItemPage(BBagWork *work) {
+static int BattleBagMain_StateToItemPage(BattleBagWork *work) {
     BattleBagBmp_DrawPage(work, BATTLE_BAG_PAGE_ITEMS);
     work->page = BATTLE_BAG_PAGE_ITEMS;
     work->nextSequence = BATTLE_BAG_STATE_ITEM_PAGE;
     return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
 }
 
-static int BattleBagMain_StateToUsePage(BBagWork *work) {
+static int BattleBagMain_StateToUsePage(BattleBagWork *work) {
     BattleBagBmp_DrawPage(work, BATTLE_BAG_PAGE_USE);
     work->page = BATTLE_BAG_PAGE_USE;
     work->nextSequence = BATTLE_BAG_STATE_USE_PAGE;
     return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
 }
 
-static int BattleBagMain_StateWaitPagePrint(BBagWork *work) {
+static int BattleBagMain_StateWaitPagePrint(BattleBagWork *work) {
     if (PrintQueue_IsEmpty(work->printQueue) == TRUE) {
         BattleBagMain_ChangePage(work, work->page);
         return work->nextSequence;
@@ -539,12 +539,12 @@ static int BattleBagMain_StateWaitPagePrint(BBagWork *work) {
     return BATTLE_BAG_STATE_WAIT_PAGE_PRINT;
 }
 
-static int BattleBagMain_StateCloseMessage(BBagWork *work) {
+static int BattleBagMain_StateCloseMessage(BattleBagWork *work) {
     BmpWindow_ClearFrame(work->messageWindow, 0);
     return BATTLE_BAG_STATE_USE_PAGE;
 }
 
-static int BattleBagMain_StatePrintMessage(BBagWork *work) {
+static int BattleBagMain_StatePrintMessage(BattleBagWork *work) {
     switch (PrintStream_GetState(work->printStream)) {
     case PRINT_STREAM_RUNNING:
         if (GFL_HIDIsTouchPressed() == TRUE || (GCTX_HIDGetHeldKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
@@ -569,7 +569,7 @@ static int BattleBagMain_StatePrintMessage(BBagWork *work) {
     return BATTLE_BAG_STATE_PRINT_MESSAGE;
 }
 
-static int BattleBagMain_StateWaitMessageKey(BBagWork *work) {
+static int BattleBagMain_StateWaitMessageKey(BattleBagWork *work) {
     if (BattleBagMain_CheckQuit(work) == TRUE) {
         return BATTLE_BAG_STATE_START_EXIT;
     }
@@ -579,26 +579,26 @@ static int BattleBagMain_StateWaitMessageKey(BBagWork *work) {
     return BATTLE_BAG_STATE_WAIT_MESSAGE_KEY;
 }
 
-static int BattleBagMain_StateWaitButtonAnim(BBagWork *work) {
+static int BattleBagMain_StateWaitButtonAnim(BattleBagWork *work) {
     if (work->animActive == FALSE) {
         return work->nextSequence;
     }
     return BATTLE_BAG_STATE_WAIT_BUTTON_ANIM;
 }
 
-static int BattleBagMain_StateStartExit(BBagWork *work) {
+static int BattleBagMain_StateStartExit(BattleBagWork *work) {
     PaletteFade_StartFade(work->paletteFade, 0xa, 0xffff, 0, 0, 16, 0, BattleViewEffect_GetTCBManager());
     return BATTLE_BAG_STATE_WAIT_FADE_OUT;
 }
 
-static int BattleBagMain_StateWaitFadeOut(BBagWork *work) {
+static int BattleBagMain_StateWaitFadeOut(BattleBagWork *work) {
     if (PaletteFade_GetActiveMask(work->paletteFade) == 0) {
         return BATTLE_BAG_STATE_EXIT;
     }
     return BATTLE_BAG_STATE_WAIT_FADE_OUT;
 }
 
-static BOOL BattleBagMain_Exit(TCB *tcb, BBagWork *work) {
+static BOOL BattleBagMain_Exit(TCB *tcb, BattleBagWork *work) {
     if (work->initialized == TRUE) {
         if (PrintQueue_IsEmpty(work->printQueue) == FALSE) {
             if (work->param->abort == 1) {
@@ -637,7 +637,7 @@ static BOOL BattleBagMain_Exit(TCB *tcb, BBagWork *work) {
     return TRUE;
 }
 
-static int BattleBagMain_StateDemo(BBagWork *work) {
+static int BattleBagMain_StateDemo(BattleBagWork *work) {
     switch (work->demoSequence) {
     case BATTLE_BAG_DEMO_WAIT_POCKET_TOUCH:
         if (BattleViewFingerCursor_IsTouched(work->fingerCursor) == TRUE) {
@@ -694,7 +694,7 @@ static int BattleBagMain_StateDemo(BBagWork *work) {
     return BATTLE_BAG_STATE_DEMO;
 }
 
-static void BattleBagMain_InitBG(BBagWork *work) {
+static void BattleBagMain_InitBG(BattleBagWork *work) {
     {
         BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
@@ -794,7 +794,7 @@ static void BattleBagMain_ExitBG(void) {
     GFL_BGSystemReleaseBG(7);
 }
 
-static void BattleBagMain_LoadGraphics(BBagWork *work) {
+static void BattleBagMain_LoadGraphics(BattleBagWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_B_BAG, HEAPID_TAIL(work->param->heapId));
 
     GFL_BGSystemLoadArcNCGRStatic(arc, 0, 6, 0, 0, TRUE, work->param->heapId);
@@ -811,7 +811,7 @@ static void BattleBagMain_LoadGraphics(BBagWork *work) {
     PaletteFade_LoadNCLR(work->paletteFade, ARCID_FONT, 5, work->param->heapId, PALFADE_BUFFER_SUB_BG, 0x20, 0xc0);
 }
 
-static void BattleBagMain_InitText(BBagWork *work) {
+static void BattleBagMain_InitText(BattleBagWork *work) {
     work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_BAG, work->param->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->param->heapId);
@@ -819,14 +819,14 @@ static void BattleBagMain_InitText(BBagWork *work) {
     work->stringBuf = GFL_StringBufCreate(0x200, work->param->heapId);
 }
 
-static void BattleBagMain_ExitText(BBagWork *work) {
+static void BattleBagMain_ExitText(BattleBagWork *work) {
     GFL_MessageDataFree(work->messageData);
     GFL_WordSetSystemFree(work->wordSet);
     PrintQueue_Free(work->printQueue);
     GFL_StringBufFree(work->stringBuf);
 }
 
-static void BattleBagMain_ScrollPage(BBagWork *work, u8 page) {
+static void BattleBagMain_ScrollPage(BattleBagWork *work, u8 page) {
     switch (page) {
     case BATTLE_BAG_PAGE_POCKETS:
         GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_X, 0);
@@ -843,7 +843,7 @@ static void BattleBagMain_ScrollPage(BBagWork *work, u8 page) {
     }
 }
 
-static void BattleBagMain_ChangePage(BBagWork *work, u8 page) {
+static void BattleBagMain_ChangePage(BattleBagWork *work, u8 page) {
     BattleBagMain_ScrollPage(work, page);
     GFL_BGSystemFillScriptAsync(4, 0);
     GFL_BGSystemFillScriptAsync(5, 0);
@@ -853,7 +853,7 @@ static void BattleBagMain_ChangePage(BBagWork *work, u8 page) {
     BattleBagObj_SetPage(work, page);
 }
 
-static BOOL BattleBagMain_CheckQuit(BBagWork *work) {
+static BOOL BattleBagMain_CheckQuit(BattleBagWork *work) {
     if (work->param->quit == 1) {
         work->param->item = ITEM_NONE;
         work->param->cost = 0;
@@ -862,13 +862,13 @@ static BOOL BattleBagMain_CheckQuit(BBagWork *work) {
     return FALSE;
 }
 
-static void BattleBagMain_PlaySE(BBagWork *work, u32 se) {
+static void BattleBagMain_PlaySE(BattleBagWork *work, u32 se) {
     if (work->param->playSound == 1) {
         GFL_SoundSEPlay(se);
     }
 }
 
-static void BattleBagMain_PlayMessageSE(BBagWork *work, u32 se) {
+static void BattleBagMain_PlayMessageSE(BattleBagWork *work, u32 se) {
     if (work->param->playSound == 1) {
         GFL_SoundSEPlay(se);
     }

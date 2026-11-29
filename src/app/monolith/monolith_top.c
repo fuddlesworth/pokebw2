@@ -67,9 +67,9 @@ typedef struct {
     u32 mode;
     MonolithReturnButton returnButton;
     // A message window, which nothing in the ROM prints into: MONOLITH_TOP_SEQUENCE_MESSAGE is never reached
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     PrintStream *print_stream;
-    StrBuf *messageString;
+    StringBuf *messageString;
 } MonolithTopWork;
 
 // An item: its frame's width, its position and its text

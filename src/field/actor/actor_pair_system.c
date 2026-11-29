@@ -18,18 +18,18 @@
 // The follower's actor ID
 #define FOLLOWER_ACTOR_ID 0xfe
 
-static void ClearFollowNpcData(FieldFollowWk *work);
+static void ClearFollowNpcData(FieldFollowWork *work);
 
-FieldFollowWk *InitFieldFollowWork(HeapID heapId) {
-    FieldFollowWk *work = GFL_HeapAllocate(heapId, sizeof(FieldFollowWk), TRUE, "pair_sys.c", 39);
+FieldFollowWork *InitFieldFollowWork(HeapID heapId) {
+    FieldFollowWork *work = GFL_HeapAllocate(heapId, sizeof(FieldFollowWork), TRUE, "pair_sys.c", 39);
 
     work->heapId = heapId;
     ClearFollowNpcData(work);
     return work;
 }
 
-void FreeFieldFollowWork(FieldFollowWk *work) {
-    MI_CpuFill8(work, 0, sizeof(FieldFollowWk));
+void FreeFieldFollowWork(FieldFollowWork *work) {
+    MI_CpuFill8(work, 0, sizeof(FieldFollowWork));
     GFL_HeapFree(work);
 }
 
@@ -39,7 +39,7 @@ BOOL GameData_CheckPairFlag(GameData *gameData) {
 
 static BOOL setupNpcFollower(GameData *gameData, u8 index, u8 isPersistent, u32 originActorId, u16 objCode,
                              u16 scriptId, u16 trainerId) {
-    FieldFollowWk *work = GetFieldFollowerCfg(gameData);
+    FieldFollowWork *work = GetFieldFollowerCfg(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
 
     if (GameData_CheckPairFlag(gameData)) {
@@ -61,7 +61,7 @@ static BOOL setupNpcFollower(GameData *gameData, u8 index, u8 isPersistent, u32 
 }
 
 void ShutdownFollowWork(GameData *gameData) {
-    FieldFollowWk *work = GetFieldFollowerCfg(gameData);
+    FieldFollowWork *work = GetFieldFollowerCfg(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
 
     if (GameData_CheckPairFlag(gameData)) {
@@ -72,9 +72,9 @@ void ShutdownFollowWork(GameData *gameData) {
 }
 
 void TryRespawnFollowActor(GameData *gameData, u32 behind) {
-    FieldFollowWk *work = GetFieldFollowerCfg(gameData);
+    FieldFollowWork *work = GetFieldFollowerCfg(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
-    MMSys *mmSystem = GameData_GetMMSystem(gameData);
+    MMSystem *mmSystem = GameData_GetMMSystem(gameData);
     FieldActor *player;
     FieldActor *actor;
     s16 x, z;
@@ -109,7 +109,7 @@ void TryRespawnFollowActor(GameData *gameData, u32 behind) {
 
 void updateFollowerModel(GameData *gameData) {
     EventWork *eventWork;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     FieldActor *actor;
 
     GetFieldFollowerCfg(gameData);
@@ -145,7 +145,7 @@ static u16 getFollowFlagStatus(GameData *gameData) {
 
 u16 GetNowFollowerAllyTrainerID(GameData *gameData) {
     u16 status = getFollowFlagStatus(gameData);
-    FieldFollowWk *work = GetFieldFollowerCfg(gameData);
+    FieldFollowWork *work = GetFieldFollowerCfg(gameData);
 
     if (status == FOLLOWER_INDEX_NONE) {
         return 0;
@@ -161,7 +161,7 @@ static BOOL GetFollowWorkIsPersistent(GameData *gameData) {
     return GetFieldFollowerCfg(gameData)->isPersistent;
 }
 
-static void ClearFollowNpcData(FieldFollowWk *work) {
+static void ClearFollowNpcData(FieldFollowWork *work) {
     work->index = FOLLOWER_INDEX_NONE;
     work->isPersistent = FALSE;
     work->originActorId = 0;

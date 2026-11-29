@@ -8,9 +8,10 @@
 #include "struct_decls.h"
 
 // Whether the night came within the minutes passed up to the time, turning the party's Shaymin back if so
-BOOL ShayminForm_CheckNightPassed(GameData *gameData, PokeParty *party, s32 minutes, const RTCTime *time, u32 season);
+BOOL ShayminForm_CheckNightPassed(GameData *gameData, PokemonParty *party, s32 minutes, const RTCTime *time,
+                                  u32 season);
 // Whether it is night at the time, turning the party's Shaymin back and registering the first in the Pokédex if so
-BOOL ShayminForm_CheckNight(GameData *gameData, PokeParty *party, const RTCTime *time, u8 season);
-void ShayminForm_RevertPartyAndRegister(GameData *gameData, PokeParty *party);
+BOOL ShayminForm_CheckNight(GameData *gameData, PokemonParty *party, const RTCTime *time, u8 season);
+void ShayminForm_RevertPartyAndRegister(GameData *gameData, PokemonParty *party);
 
 #endif // POKEBW2_FIELD_EVENT_EVENT_SHAYMIN_FORM_H

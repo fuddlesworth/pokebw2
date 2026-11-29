@@ -101,11 +101,11 @@ struct UnionSubDisplay {
     UnionSubDisplayFlash flash[LINE_COUNT];
     PrintQueue *queue;
     Font *font;
-    MsgData *messageData;
-    BmpWin *windows[LINE_COUNT];
+    MessageData *messageData;
+    BmpWindow *windows[LINE_COUNT];
     u32 content[LINE_COUNT];
     PrintWindow print[LINE_COUNT];
-    PMSDraw *easyChatDraw;
+    EasyChatDraw *easyChatDraw;
 };
 
 static void UnionSubDisplay_InitUnit(UnionSubDisplay *work);
@@ -174,7 +174,7 @@ static inline void UnionSubDisplay_ShowSelected(const UnionSubDisplay *work) {
 }
 
 UnionSubDisplay *UnionSubDisplay_Create(GameSystem *gsys) {
-    GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
     UnionSystem *sys;
     ArcTool *arc;
     UnionSubDisplay *work = GFL_HeapAllocate(HEAPID_FIELD_MAP, sizeof(UnionSubDisplay), TRUE, "union_subdisp.c", 271);
@@ -263,7 +263,7 @@ void UnionSubDisplay_Update(UnionSubDisplay *work, BOOL active) {
 }
 
 void UnionSubDisplay_UpdateAltFrame(UnionSubDisplay *work, BOOL active) {
-    GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(work->gsys);
     UnionSystem *sys = GameCommSystem_GetWork(comm);
 
     if (sys != NULL) {
@@ -551,9 +551,9 @@ static void UnionSubDisplay_DrawLine(UnionSubDisplay *work, UnionVisitor *chat, 
     u16 *screen = GFL_BGSystemIsScriptHeapExists(BG_LINES);
     u16 *row = screen + SCREEN_ROW_WORDS * line;
     int palette = chat->gender == GENDER_MALE ? LINE_PALETTE_MALE : LINE_PALETTE_FEMALE;
-    BmpWin **window;
-    StrBuf *stringBuffer;
-    StrBuf *name;
+    BmpWindow **window;
+    StringBuf *stringBuffer;
+    StringBuf *name;
 
     MI_CpuCopy8(screen, row, SCREEN_ROW_SIZE);
     GFL_BGSystemSetScriptPaletteNumber(BG_LINES, 0, LINE_TILES * line, 32, LINE_TILES, palette);
@@ -567,7 +567,7 @@ static void UnionSubDisplay_DrawLine(UnionSubDisplay *work, UnionVisitor *chat, 
                 EasyChatDraw_Clear(work->easyChatDraw, line, TRUE);
             }
         } else if (content[line] == CONTENT_MESSAGE) {
-            BmpWin **windows = work->windows;
+            BmpWindow **windows = work->windows;
 
             GFL_BitmapFill(BmpWindow_GetBitmap(windows[line]), 0);
             BmpWindow_FlushChar(windows[line]);
@@ -577,7 +577,7 @@ static void UnionSubDisplay_DrawLine(UnionSubDisplay *work, UnionVisitor *chat, 
             EasyChatDraw_PrintEx(work->easyChatDraw, work->windows[line], &chat->sentence, line, &pos);
             content[line] = CONTENT_SENTENCE;
         } else {
-            BmpWin **windows;
+            BmpWindow **windows;
 
             switch (chat->kind) {
             case UNION_CHAT_KIND_ENTERED:

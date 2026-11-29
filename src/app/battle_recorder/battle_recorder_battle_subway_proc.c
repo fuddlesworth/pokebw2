@@ -100,14 +100,14 @@ typedef struct {
 } BattleRecorderBattleSubwayBp;
 
 typedef struct {
-    BmpOamSys *bmpoam;
+    BmpOamSystem *bmpoam;
     PrintQueue *que;
     BattleRecorderBattleSubwayBp bp;
-    BrMsgWin *text;
-    BrBtn *button;
-    BrMsgWin *menuWindow[BATTLE_RECORDER_BTLSUBWAY_MENU_MAX];
-    BrMsgWin *messageWindow[BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX];
-    BrBallEffect *ballEffect;
+    BattleRecorderMessageWindow *text;
+    BattleRecorderButton *button;
+    BattleRecorderMessageWindow *menuWindow[BATTLE_RECORDER_BTLSUBWAY_MENU_MAX];
+    BattleRecorderMessageWindow *messageWindow[BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX];
+    BattleRecorderBallEffect *ballEffect;
     u32 select;
     HeapID heapId;
 } BattleRecorderBattleSubwayWork;
@@ -403,7 +403,7 @@ static BOOL BattleRecorderBattleSubway_ProcMain(GameProc *proc, u32 *state, void
 static void BattleRecorderBattleSubway_CreateTop(BattleRecorderBattleSubwayWork *work,
                                                  BattleRecorderBattleSubwayProcParam *p) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     int i;
     u32 bp;
     BattleRecorderResourceObjData obj;
@@ -439,11 +439,11 @@ static inline int MATH_IMin(int a, int b) {
 static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWork *work,
                                                     BattleRecorderBattleSubwayProcParam *p) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
     u32 mode;
     int i;
-    StrBuf *str;
+    StringBuf *str;
     u32 bp;
     BattleRecorderResourceObjData obj;
 
@@ -475,7 +475,7 @@ static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWo
             break;
         case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_STREAK_VALUE: {
             int streak = MATH_IMin(BSubwayScoreData_GetStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
-            StrBuf *src;
+            StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             str = GFL_StringBufCreate(0x80, work->heapId);
@@ -486,7 +486,7 @@ static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWo
         }
         case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_RECORD_VALUE: {
             int streak = MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
-            StrBuf *src;
+            StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             str = GFL_StringBufCreate(0x80, work->heapId);
@@ -512,11 +512,11 @@ static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWo
 static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWork *work,
                                                     BattleRecorderBattleSubwayProcParam *p) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
     u32 mode;
     int i;
-    StrBuf *str;
+    StringBuf *str;
     u32 bp;
     BattleRecorderResourceObjData obj;
 
@@ -548,7 +548,7 @@ static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWo
             break;
         case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_STREAK_VALUE: {
             int streak = MATH_IMin(BSubwayScoreData_GetStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
-            StrBuf *src;
+            StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             str = GFL_StringBufCreate(0x80, work->heapId);
@@ -559,7 +559,7 @@ static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWo
         }
         case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_RECORD_VALUE: {
             int streak = MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
-            StrBuf *src;
+            StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             str = GFL_StringBufCreate(0x80, work->heapId);
@@ -585,12 +585,12 @@ static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWo
 static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWork *work,
                                                    BattleRecorderBattleSubwayProcParam *p) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
     u32 mode;
     u32 commMode;
     int i;
-    StrBuf *str;
+    StringBuf *str;
     u32 bp;
     BattleRecorderResourceObjData obj;
 
@@ -624,7 +624,7 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
             break;
         case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_STREAK_VALUE: {
             int streak = MATH_IMin(BSubwayScoreData_GetStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
-            StrBuf *src;
+            StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             str = GFL_StringBufCreate(0x80, work->heapId);
@@ -635,7 +635,7 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
         }
         case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_RECORD_VALUE: {
             int streak = MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
-            StrBuf *src;
+            StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             str = GFL_StringBufCreate(0x80, work->heapId);
@@ -650,7 +650,7 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
         case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_STREAK_VALUE: {
             int streak =
                 MATH_IMin(BSubwayScoreData_GetStreak(p->score, commMode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
-            StrBuf *src;
+            StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             str = GFL_StringBufCreate(0x80, work->heapId);
@@ -662,7 +662,7 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
         case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_RECORD_VALUE: {
             int streak =
                 MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, commMode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
-            StrBuf *src;
+            StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             str = GFL_StringBufCreate(0x80, work->heapId);
@@ -688,9 +688,9 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
 static void BattleRecorderBattleSubway_CreateWifi(BattleRecorderBattleSubwayWork *work,
                                                   BattleRecorderBattleSubwayProcParam *p) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
-    StrBuf *str;
+    StringBuf *str;
     int i;
     u32 bp;
     BattleRecorderResourceObjData obj;
@@ -707,7 +707,7 @@ static void BattleRecorderBattleSubway_CreateWifi(BattleRecorderBattleSubwayWork
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
         if (i == BATTLE_RECORDER_BTLSUBWAY_WIFI_ROW_RANK_VALUE) {
             u32 rank = BSubwayScoreData_GetWifiRank(p->score);
-            StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
+            StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
 
             str = GFL_StringBufCreate(0x80, work->heapId);
             WordSetNumber(wordSet, 0, rank, 2, 1, TRUE);
@@ -747,7 +747,7 @@ static void BattleRecorderBattleSubway_DeletePage(BattleRecorderBattleSubwayWork
 static void BattleRecorderBattleSubway_CreateMenu(BattleRecorderBattleSubwayWork *work,
                                                   BattleRecorderBattleSubwayProcParam *p) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     int i;

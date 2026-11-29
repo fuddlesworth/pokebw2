@@ -165,7 +165,7 @@ typedef struct {
     PrintQueue *printQueue;
     PartyPkm *pkm;
     // The nickname before evolving
-    StrBuf *nickname;
+    StringBuf *nickname;
     u16 forgetMove;
     u8 slot;
     u16 move;
@@ -183,17 +183,17 @@ typedef struct {
     BOOL actorsCreated;
     PrintStream *printStream;
     TCBExManager *tcbExManager;
-    BmpWin *window;
-    BmpWin *blankWindow;
+    BmpWindow *window;
+    BmpWindow *blankWindow;
     u32 frameChars;
-    MsgData *messageData;
-    MsgData *moveMessageData;
-    StrBuf *message;
+    MessageData *messageData;
+    MessageData *moveMessageData;
+    StringBuf *message;
     KeyCursor *keyCursor;
     u32 bg1Request;
     BOOL windowShown;
-    MsgData *menuMessageData;
-    StrBuf *choices[2];
+    MessageData *menuMessageData;
+    StringBuf *choices[2];
     TwoChoiceMenu *menu;
     TCBManager *tcbManager;
     void *tcbBuffer;
@@ -244,7 +244,7 @@ static void EvolutionDemo_InitMessage(EvolutionDemoParam *param, EvolutionDemoWo
 static void EvolutionDemo_FreeMessage(EvolutionDemoParam *param, EvolutionDemoWork *work);
 static void EvolutionDemo_UpdateMessage(EvolutionDemoParam *param, EvolutionDemoWork *work);
 static BOOL EvolutionDemo_OnPrintEvent(u32 event);
-static void EvolutionDemo_Print(EvolutionDemoWork *work, MsgData *messageData, u32 messageId,
+static void EvolutionDemo_Print(EvolutionDemoWork *work, MessageData *messageData, u32 messageId,
                                 PrintStreamCallback callback, u32 type0, void *word0, u32 type1, void *word1);
 static BOOL EvolutionDemo_IsPrintDone(EvolutionDemoWork *work);
 static BOOL EvolutionDemo_WaitButton(EvolutionDemoWork *work);
@@ -252,11 +252,11 @@ static void EvolutionDemo_ClearWindow(EvolutionDemoWork *work, u8 color);
 static void EvolutionDemo_ShowWindow(EvolutionDemoParam *param, EvolutionDemoWork *work, BOOL show);
 static void EvolutionDemo_InitMenu(EvolutionDemoParam *param, EvolutionDemoWork *work);
 static void EvolutionDemo_FreeMenu(EvolutionDemoParam *param, EvolutionDemoWork *work);
-static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *work, MsgData *messageData0, u32 messageId0, u32 type00,
-                                         void *word00, u32 type10, void *word10, MsgData *messageData1, u32 messageId1,
-                                         u32 type01, void *word01, u32 type11, void *word11);
-static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *messageData, u32 messageId, u32 type0, void *word0,
-                                           u32 type1, void *word1);
+static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *work, MessageData *messageData0, u32 messageId0, u32 type00,
+                                         void *word00, u32 type10, void *word10, MessageData *messageData1,
+                                         u32 messageId1, u32 type01, void *word01, u32 type11, void *word11);
+static StringBuf *EvolutionDemo_FormatMessage(HeapID heapId, MessageData *messageData, u32 messageId, u32 type0,
+                                              void *word0, u32 type1, void *word1);
 static void EvolutionDemo_MakeShedinja(EvolutionDemoParam *param, EvolutionDemoWork *work);
 static void EvolutionDemo_RemoveHeldItem(EvolutionDemoParam *param, EvolutionDemoWork *work);
 
@@ -320,7 +320,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *da
     BOOL procRunning;
     u32 keys;
     u32 result;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     GameRecords *records;
     SaveControl *save;
 
@@ -1128,7 +1128,7 @@ static void EvolutionDemo_VBlank(TCB *tcb, void *data) {
 }
 
 static void EvolutionDemo_InitMessage(EvolutionDemoParam *param, EvolutionDemoWork *work) {
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x20, 0x20, work->graphicHeapId);
     work->blankWindow = BmpWindow_CreateDynamic(1, 0, 0, 1, 1, 1, 0);
@@ -1188,7 +1188,7 @@ static BOOL EvolutionDemo_OnPrintEvent(u32 event) {
 }
 
 // Prints a message with up to two words, WORD_*
-static void EvolutionDemo_Print(EvolutionDemoWork *work, MsgData *messageData, u32 messageId,
+static void EvolutionDemo_Print(EvolutionDemoWork *work, MessageData *messageData, u32 messageId,
                                 PrintStreamCallback callback, u32 type0, void *word0, u32 type1, void *word1) {
     EvolutionDemo_ClearWindow(work, 15);
     work->message =
@@ -1244,7 +1244,7 @@ static BOOL EvolutionDemo_WaitButton(EvolutionDemoWork *work) {
 }
 
 static void EvolutionDemo_ClearWindow(EvolutionDemoWork *work, u8 color) {
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->window), color);
     window = work->window;
@@ -1263,7 +1263,7 @@ static void EvolutionDemo_ClearWindow(EvolutionDemoWork *work, u8 color) {
 
 // Draws the message window, or hides it at the next VBlank
 static void EvolutionDemo_ShowWindow(EvolutionDemoParam *param, EvolutionDemoWork *work, BOOL show) {
-    BmpWin *window;
+    BmpWindow *window;
 
     if (show) {
         BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_NOW, CHAR_POSITION(work->frameChars), 2);
@@ -1299,9 +1299,9 @@ static void EvolutionDemo_FreeMenu(EvolutionDemoParam *param, EvolutionDemoWork 
     GFL_MessageDataFree(work->menuMessageData);
 }
 
-static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *work, MsgData *messageData0, u32 messageId0, u32 type00,
-                                         void *word00, u32 type10, void *word10, MsgData *messageData1, u32 messageId1,
-                                         u32 type01, void *word01, u32 type11, void *word11) {
+static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *work, MessageData *messageData0, u32 messageId0, u32 type00,
+                                         void *word00, u32 type10, void *word10, MessageData *messageData1,
+                                         u32 messageId1, u32 type01, void *word01, u32 type11, void *word11) {
     if (work->choices[0] != NULL) {
         GFL_StringBufFree(work->choices[0]);
     }
@@ -1314,10 +1314,10 @@ static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *work, MsgData *messa
         EvolutionDemo_FormatMessage(work->graphicHeapId, messageData1, messageId1, type01, word01, type11, word11);
 }
 
-static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *messageData, u32 messageId, u32 type0, void *word0,
-                                           u32 type1, void *word1) {
-    StrBuf *message;
-    StrBuf *format;
+static StringBuf *EvolutionDemo_FormatMessage(HeapID heapId, MessageData *messageData, u32 messageId, u32 type0,
+                                              void *word0, u32 type1, void *word1) {
+    StringBuf *message;
+    StringBuf *format;
     WordSet *wordSet;
     MessageWord words[2];
     u32 i;
@@ -1359,9 +1359,9 @@ static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *messageData, 
 static void EvolutionDemo_MakeShedinja(EvolutionDemoParam *param, EvolutionDemoWork *work) {
     BagSave *bag = GameData_GetBag(param->gameData);
     PartyPkm *shedinja;
-    StrBuf *name;
+    StringBuf *name;
     MailData *mail;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     GameRecords *records;
     int i;
 

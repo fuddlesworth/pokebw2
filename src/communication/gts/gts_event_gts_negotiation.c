@@ -28,7 +28,7 @@ typedef struct {
     PokemonTradeParam trade;
     WifiLoginParam login;
     WifiLogoutParam logout;
-    PokeParty *party;
+    PokemonParty *party;
     u32 unk3B0;
 } EventGtsNegotiation;
 

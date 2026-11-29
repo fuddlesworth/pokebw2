@@ -111,18 +111,18 @@ static u16 Pokestar_GetMovieField(u32 movie, u32 field) {
     return value;
 }
 
-static PokewoodSave *Pokestar_GetSave(FieldScriptEnv *env) {
+static PokestarSave *Pokestar_GetSave(FieldScriptEnv *env) {
     return PokestarSave_Get(FieldScriptEnv_GetGameData(env));
 }
 
-static PokewoodSystem *Pokestar_GetSystem(FieldScriptEnv *env) {
+static PokestarSystem *Pokestar_GetSystem(FieldScriptEnv *env) {
     return *GameData_GetPokestarSystemPtr(FieldScriptEnv_GetGameData(env));
 }
 
 static BOOL ScriptCommand_Pokestar_Create(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    PokewoodSave *save = PokestarSave_Get(gameData);
-    PokewoodSystem **sys = GameData_GetPokestarSystemPtr(gameData);
+    PokestarSave *save = PokestarSave_Get(gameData);
+    PokestarSystem **sys = GameData_GetPokestarSystemPtr(gameData);
 
     *sys = PokestarSystem_Create(HEAPID_GAMEEVENT);
     GFL_OvlLoad(OVERLAY_EVENT_POKESTAR);
@@ -132,7 +132,7 @@ static BOOL ScriptCommand_Pokestar_Create(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_Pokestar_Free(VM *vm, FieldScriptEnv *env) {
-    PokewoodSystem **sys = GameData_GetPokestarSystemPtr(FieldScriptEnv_GetGameData(env));
+    PokestarSystem **sys = GameData_GetPokestarSystemPtr(FieldScriptEnv_GetGameData(env));
 
     PokestarSystem_Free(*sys);
     *sys = NULL;
@@ -140,7 +140,7 @@ static BOOL ScriptCommand_Pokestar_Free(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_Pokestar_Film(VM *vm, FieldScriptEnv *env) {
-    PokewoodSystem *sys = Pokestar_GetSystem(env);
+    PokestarSystem *sys = Pokestar_GetSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u32 args[2];
@@ -157,7 +157,7 @@ static BOOL ScriptCommand_Pokestar_SelectCast(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = ScriptWork_GetGameSystem(work);
     u16 *var = ScriptReadVar(vm, env);
-    PokewoodSystem *sys = Pokestar_GetSystem(env);
+    PokestarSystem *sys = Pokestar_GetSystem(env);
 
     ScriptWork_CallEvent(
         work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateCastSelectEvent, sys));
@@ -168,7 +168,7 @@ static BOOL ScriptCommand_Pokestar_SelectCast(VM *vm, FieldScriptEnv *env) {
 static BOOL ScriptCommand_Pokestar_SetUsePlayerCast(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
-    PokewoodSystem *sys = Pokestar_GetSystem(env);
+    PokestarSystem *sys = Pokestar_GetSystem(env);
 
     PokestarSystem_SetUsePlayerCast(sys, ScriptReadAny(vm, env));
     return TRUE;
@@ -180,7 +180,7 @@ static BOOL ScriptCommand_Pokestar_WatchSlot(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(gsys);
     u32 arg = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
-    PokewoodSystem *sys = Pokestar_GetSystem(env);
+    PokestarSystem *sys = Pokestar_GetSystem(env);
 
     ScriptWork_CallEvent(
         work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateWatchSlotEvent, &arg));
@@ -192,7 +192,7 @@ static BOOL ScriptCommand_Pokestar_WatchBlock(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokewoodSystem *sys = Pokestar_GetSystem(env);
+    PokestarSystem *sys = Pokestar_GetSystem(env);
 
     ScriptWork_CallEvent(
         work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateWatchBlockEvent, NULL));
@@ -206,7 +206,7 @@ static BOOL ScriptCommand_Pokestar_PickMovie(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(gsys);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u16 *var = ScriptReadVar(vm, env);
-    PokewoodSystem **sys = GameData_GetPokestarSystemPtr(gameData);
+    PokestarSystem **sys = GameData_GetPokestarSystemPtr(gameData);
     PokestarBookParam *param = PokestarSetup_CreateBookParam(heapId, gsys, var);
     GameEvent *event =
         GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateMoviePickerEvent, param);
@@ -313,8 +313,8 @@ static BOOL ScriptCommand_Pokestar_SetMessageWord(VM *vm, FieldScriptEnv *env) {
     u16 message = ScriptReadAny(vm, env);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u32 messageId = message + 42;
-    StrBuf *stringBuffer = ScriptWork_GetAltStringBuf(work);
-    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, POKESTAR_MESSAGE_FILE, heapId);
+    StringBuf *stringBuffer = ScriptWork_GetAltStringBuf(work);
+    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, POKESTAR_MESSAGE_FILE, heapId);
 
     if (messageData != NULL) {
         GFL_MessageDataLoadStringBuffer(messageData, messageId, stringBuffer);
@@ -325,7 +325,7 @@ static BOOL ScriptCommand_Pokestar_SetMessageWord(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_Pokestar_GetMovieFlag(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
     u16 list = ScriptReadAny(vm, env);
     u16 movie = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
@@ -335,7 +335,7 @@ static BOOL ScriptCommand_Pokestar_GetMovieFlag(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_Pokestar_SetMovieFlag(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
     u16 list = ScriptReadAny(vm, env);
     u16 movie = ScriptReadAny(vm, env);
 
@@ -344,7 +344,7 @@ static BOOL ScriptCommand_Pokestar_SetMovieFlag(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_Pokestar_CountMovieFlags(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
     u16 list = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
@@ -360,7 +360,7 @@ static BOOL ScriptCommand_Pokestar_CountDownloadedMovies(VM *vm, FieldScriptEnv 
 }
 
 static BOOL ScriptCommand_Pokestar_GetNewUnlockKind(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
     u16 movie = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
     u16 *doneVar = ScriptReadVar(vm, env);
@@ -403,7 +403,7 @@ static BOOL ScriptCommand_Pokestar_GetNewUnlockKind(VM *vm, FieldScriptEnv *env)
 
 static BOOL ScriptCommand_Pokestar_TestAndSetLevelBit(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
     u32 level = PokestarSave_GetLevelOfPoints(PokestarSave_GetLevelPoints(save));
 
     *var = PokestarSave_GetLevelBit(save, level);
@@ -412,7 +412,7 @@ static BOOL ScriptCommand_Pokestar_TestAndSetLevelBit(VM *vm, FieldScriptEnv *en
 }
 
 static BOOL ScriptCommand_Pokestar_GetSlotFlag(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
     u16 slot = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
@@ -421,14 +421,14 @@ static BOOL ScriptCommand_Pokestar_GetSlotFlag(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_Pokestar_SetSlotFlag(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
 
     PokestarSave_SetSlotWatched(save, ScriptReadAny(vm, env), 1);
     return FALSE;
 }
 
 static BOOL ScriptCommand_Pokestar_GetDownloadedMovieStudioCast(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
     u16 slot = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
@@ -450,11 +450,11 @@ static BOOL ScriptCommand_Pokestar_GetMovieActorObjCodes(VM *vm, FieldScriptEnv 
 }
 
 static BOOL ScriptCommand_Pokestar_SetSaveSlot(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    PokewoodSystem *sys = Pokestar_GetSystem(env);
+    PokestarSystem *sys = Pokestar_GetSystem(env);
 
     PokestarSystem_SetSaveSlot(sys, ScriptReadAny(vm, env));
     return TRUE;
@@ -469,7 +469,7 @@ static BOOL ScriptCommand_Pokestar_GetMovieDirector(VM *vm, FieldScriptEnv *env)
 }
 
 static BOOL ScriptCommand_Pokestar_HasAllHitEndings(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokestar_GetSave(env);
+    PokestarSave *save = Pokestar_GetSave(env);
     u16 *var = ScriptReadVar(vm, env);
 
     if (PokestarSave_CountFlags(save, POKESTAR_FLAG_LIST_HIT_ENDING) == POKESTAR_MOVIE_COUNT) {
@@ -486,7 +486,7 @@ static BOOL ScriptCommand_Pokestar_OpenRecordMonitor(VM *vm, FieldScriptEnv *env
     GameData *gameData = GSYS_GetGameData(gsys);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u16 *var = ScriptReadVar(vm, env);
-    PokewoodSystem **sys = GameData_GetPokestarSystemPtr(gameData);
+    PokestarSystem **sys = GameData_GetPokestarSystemPtr(gameData);
     PokestarRecordMonitorParam *param = PokestarSetup_CreateRecordMonitorParam(heapId, gsys);
     GameEvent *event =
         GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateScreenEvent, param);

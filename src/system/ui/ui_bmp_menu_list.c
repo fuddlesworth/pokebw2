@@ -43,7 +43,7 @@ struct BmpMenuList {
     u32 padding4C;
 };
 
-static void BmpMenuList_PrintOption(BmpMenuList *list, const StrBuf *text, u8 x, u8 y, BOOL useQueue);
+static void BmpMenuList_PrintOption(BmpMenuList *list, const StringBuf *text, u8 x, u8 y, BOOL useQueue);
 static void BmpMenuList_PrintOptions(BmpMenuList *list, u16 index, u16 row, u16 count, BOOL withPrevious);
 static void BmpMenuList_DrawCursor(BmpMenuList *list);
 static void BmpMenuList_EraseCursor(BmpMenuList *list, u16 row);
@@ -53,7 +53,7 @@ static BOOL BmpMenuList_CycleCursor(BmpMenuList *list, u8 redraw, u8 count, u8 m
 static void BmpMenuList_CallCursorCallback(BmpMenuList *list, u8 init);
 static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u16 size);
 static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u16 size);
-static void BmpWindow_ScrollChars(BmpWin *window, u8 dir, u8 distance, u8 fill, u16 tiles);
+static void BmpWindow_ScrollChars(BmpWindow *window, u8 dir, u8 distance, u8 fill, u16 tiles);
 
 // The y of a row of the window
 static inline u16 RowY(BmpMenuList *list, u16 row) {
@@ -274,7 +274,7 @@ s32 BmpMenuList_GetParam(BmpMenuList *list, u8 param) {
     return -1;
 }
 
-static void BmpMenuList_PrintOption(BmpMenuList *list, const StrBuf *text, u8 x, u8 y, BOOL useQueue) {
+static void BmpMenuList_PrintOption(BmpMenuList *list, const StringBuf *text, u8 x, u8 y, BOOL useQueue) {
     if (text == NULL) {
         return;
     }
@@ -644,7 +644,7 @@ static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u1
 }
 
 // Scrolls the window's characters, tiles of them or all for 0
-static void BmpWindow_ScrollChars(BmpWin *window, u8 dir, u8 distance, u8 fill, u16 tiles) {
+static void BmpWindow_ScrollChars(BmpWindow *window, u8 dir, u8 distance, u8 fill, u16 tiles) {
     u8 bg = BmpWindow_GetBGIndex(window);
     GFLBitmap *bitmap = BmpWindow_GetBitmap(window);
 

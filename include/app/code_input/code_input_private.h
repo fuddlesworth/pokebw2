@@ -141,21 +141,21 @@ typedef struct {
     u32 unk278[CODE_INPUT_RESOURCE_COUNT]; // never accessed
     u32 cellAnimResource[CODE_INPUT_RESOURCE_COUNT];
     PaletteFade *fade;
-    ButtonMan *buttons;
+    ButtonManager *buttons;
     TouchRect rects[CODE_INPUT_RECT_COUNT + 1];
     // Whether the touch screen was used last, which hides the keys' cursor
     BOOL touchMode;
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     BmpOamActor *buttonText[CODE_INPUT_BUTTON_COUNT];
     u32 buttonTextPltt;
-    BmpWin *window;
+    BmpWindow *window;
     Font *font;
     TCB *vblankTask;
     // CODEIN_NEXT_*, its group or digit, and whether the cursor goes to the group's last digit
     int next;
     int nextWork;
     BOOL nextLast;
-    CodeInParam param;
+    CodeInputParam param;
 } CodeInputWork;
 
 // codein_pv.c
@@ -184,9 +184,9 @@ void CodeInputDisplay_SetCodePositions(CodeInputWork *work, BOOL move);
 void CodeInputDisplay_UpdateCodeRects(CodeInputWork *work);
 void CodeInputDisplay_InitBmpOam(CodeInputWork *work);
 void CodeInputDisplay_AddButtonTexts(CodeInputWork *work);
-void CodeInputDisplay_CreateMessageWindow(BmpWin **window, u32 messageId, int bg, int x, int y, int width, int height,
-                                          Font *font, int number);
-void CodeInputDisplay_DrawMessage(BmpWin *window, u32 messageId, Font *font, int number);
-void CodeInputDisplay_DrawErrorMessage(BmpWin *window, u32 mode, Font *font, int number);
+void CodeInputDisplay_CreateMessageWindow(BmpWindow **window, u32 messageId, int bg, int x, int y, int width,
+                                          int height, Font *font, int number);
+void CodeInputDisplay_DrawMessage(BmpWindow *window, u32 messageId, Font *font, int number);
+void CodeInputDisplay_DrawErrorMessage(BmpWindow *window, u32 mode, Font *font, int number);
 
 #endif // POKEBW2_APP_CODE_INPUT_CODE_INPUT_PRIVATE_H

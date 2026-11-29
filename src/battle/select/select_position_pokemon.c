@@ -3,14 +3,14 @@
 #include "battle/battle_main.h"
 #include "battle/battle_pokemon_param.h"
 
-static void BattlePositionPokemon_SetupPosition(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
-                                                BtlPokeCon *pokemonCon, u8 pos);
+static void BattlePositionPokemon_SetupPosition(BattlePositionPokemon *positionPokemon, BattleMainModule *mainModule,
+                                                BattlePokemonCon *pokemonCon, u8 pos);
 static void BattlePositionPokemon_RecordOpponents(BattlePositionPokemon *positionPokemon, u8 pos,
-                                                  BtlPokeCon *pokemonCon);
+                                                  BattlePokemonCon *pokemonCon);
 static void BattlePositionPokemon_UpdatePositionOfMon(BattlePositionPokemon *positionPokemon, u8 pos);
 
-void BattlePositionPokemon_Init(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
-                                BtlPokeCon *pokemonCon, u32 battleStyle) {
+void BattlePositionPokemon_Init(BattlePositionPokemon *positionPokemon, BattleMainModule *mainModule,
+                                BattlePokemonCon *pokemonCon, u32 battleStyle) {
     u32 i;
     u32 numberPosition;
     u32 pos;
@@ -28,8 +28,8 @@ void BattlePositionPokemon_Init(BattlePositionPokemon *positionPokemon, BtlMainM
     }
 }
 
-static void BattlePositionPokemon_SetupPosition(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
-                                                BtlPokeCon *pokemonCon, u8 pos) {
+static void BattlePositionPokemon_SetupPosition(BattlePositionPokemon *positionPokemon, BattleMainModule *mainModule,
+                                                BattlePokemonCon *pokemonCon, u8 pos) {
     u8 clientId;
     u8 index;
     BattleMon *mon;
@@ -59,14 +59,15 @@ void BattlePositionPokemon_RemoveMon(BattlePositionPokemon *positionPokemon, u8 
     }
 }
 
-void BattlePositionPokemon_SetMon(BattlePositionPokemon *positionPokemon, u8 pos, u8 monId, BtlPokeCon *pokemonCon) {
+void BattlePositionPokemon_SetMon(BattlePositionPokemon *positionPokemon, u8 pos, u8 monId,
+                                  BattlePokemonCon *pokemonCon) {
     positionPokemon->entries[pos].monId = monId;
     positionPokemon->positionOfMon[monId] = pos;
     BattlePositionPokemon_RecordOpponents(positionPokemon, pos, pokemonCon);
 }
 
 void BattlePositionPokemon_Rotate(BattlePositionPokemon *positionPokemon, u8 slot, u8 clientId, BattleMon *mon,
-                                  BtlPokeCon *pokemonCon) {
+                                  BattlePokemonCon *pokemonCon) {
     u8 positions[5];
     u32 i;
     u32 count;
@@ -104,7 +105,7 @@ void BattlePositionPokemon_Rotate(BattlePositionPokemon *positionPokemon, u8 slo
 }
 
 static void BattlePositionPokemon_RecordOpponents(BattlePositionPokemon *positionPokemon, u8 pos,
-                                                  BtlPokeCon *pokemonCon) {
+                                                  BattlePokemonCon *pokemonCon) {
     u32 i;
     u8 monId = positionPokemon->entries[pos].monId;
 
@@ -158,7 +159,7 @@ BOOL DoesBattleMonExist(BattlePositionPokemon *positionPokemon, u8 monId) {
     return FALSE;
 }
 
-BOOL BattlePositionPokemon_IsMonAtActivePosition(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
+BOOL BattlePositionPokemon_IsMonAtActivePosition(BattlePositionPokemon *positionPokemon, BattleMainModule *mainModule,
                                                  u8 monId) {
     u8 pos = GetBattlePosition(positionPokemon, monId);
 

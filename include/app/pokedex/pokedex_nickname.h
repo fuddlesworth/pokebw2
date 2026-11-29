@@ -22,7 +22,7 @@ enum {
 };
 
 // boxMessage is the message about the box (see PokedexRegistrationParam), or NULL for none
-PokedexNickname *PokedexNickname_Create(HeapID heapId, PartyPkm *pkm, StrBuf *boxMessage, BoxSaveAccessor *boxes,
+PokedexNickname *PokedexNickname_Create(HeapID heapId, PartyPkm *pkm, StringBuf *boxMessage, BoxSaveAccessor *boxes,
                                         u32 box, CellActorUnit *unit, Font *font, PrintQueue *printQueue,
                                         GameData *gameData);
 void PokedexNickname_Free(PokedexNickname *nickname);

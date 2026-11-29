@@ -17,7 +17,7 @@ struct MailData {
     u16 unk18[3];
     // The word of the mail's stamp, 0xffff when there is none
     u16 stampWord;
-    PMSData message[3];
+    EasyChatData message[3];
 };
 
 #define MAIL_COUNT 20
@@ -44,8 +44,8 @@ u8 MailData_GetRegion(const MailData *mail);
 u8 MailData_GetGameVersion(const MailData *mail);
 u16 MailData_GetStampWord(const MailData *mail);
 void MailData_SetStampWord(MailData *mail, u16 value);
-PMSData *MailData_GetMessage(MailData *mail, u8 index);
-void MailData_SetMessage(MailData *mail, const PMSData *src, u8 index);
+EasyChatData *MailData_GetMessage(MailData *mail, u8 index);
+void MailData_SetMessage(MailData *mail, const EasyChatData *src, u8 index);
 // The save block of mail, and its size
 MailData *MailBox_GetFromGameData(GameData *gameData);
 u32 MailBox_GetSize(void);

@@ -41,10 +41,10 @@ enum {
 typedef struct {
     NameEntryParam *nameEntry;
     // The player's name, then the nickname
-    StrBuf *name;
+    StringBuf *name;
     PokedexRegistrationParam dex;
     // Where the Pokémon goes when the party is full
-    StrBuf *boxMessage;
+    StringBuf *boxMessage;
     u32 box;
     u16 heapId;
     GameProcManager *procManager;
@@ -104,17 +104,17 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *d
     EventPdcReturnWork *work = data;
     EventPdcReturnParam *prm = param;
     BOOL procRunning;
-    PokeParty *party;
+    PokemonParty *party;
     PlayerInfo *playerInfo;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     BoxSaveAccessor *boxes;
     GameRecords *records;
     BOOL nationalDex;
-    MsgData *messageData;
+    MessageData *messageData;
     BOOL firstCatch;
     int box;
     int slot;
-    StrBuf *oldName;
+    StringBuf *oldName;
     BOOL nickname;
 
     procRunning = GFL_ProcManagerUpdate(work->procManager);

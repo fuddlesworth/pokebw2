@@ -139,7 +139,7 @@ void CreateRespawnZoneChangeData(ZoneSpawnInfo *spawn, u16 zoneId, u32 unused, u
 
 u32 GetActualRespawnZoneIdx(u32 index) {
     if (!RangeCheckTeleportZone(index)) {
-        index = GetLeaguePokemonCenReturnLocationIdx();
+        index = GetLeaguePokemonCenterReturnLocationIdx();
     }
     return index - 1;
 }

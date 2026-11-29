@@ -14,20 +14,21 @@
 // No letter
 #define EASY_CHAT_INPUT_SEARCH_INPUT_NONE 0xff
 
-PMSISearch *EasyChatInputSearch_Create(const PMSInputWork *mwk, const PMSInputData *dwk, HeapID heapId);
-void EasyChatInputSearch_Delete(PMSISearch *ss);
+EasyChatInputSearch *EasyChatInputSearch_Create(const EasyChatInputWork *mwk, const EasyChatInputData *dwk,
+                                                HeapID heapId);
+void EasyChatInputSearch_Delete(EasyChatInputSearch *ss);
 // Types the letter of an initial
-void EasyChatInputSearch_AddChar(PMSISearch *ss, u16 initial);
+void EasyChatInputSearch_AddChar(EasyChatInputSearch *ss, u16 initial);
 // Erases the last letter, or returns FALSE if there is none
-BOOL EasyChatInputSearch_DelChar(PMSISearch *ss);
-u8 EasyChatInputSearch_GetInputLen(PMSISearch *ss);
-void EasyChatInputSearch_Reset(PMSISearch *ss);
+BOOL EasyChatInputSearch_DelChar(EasyChatInputSearch *ss);
+u8 EasyChatInputSearch_GetInputLen(EasyChatInputSearch *ss);
+void EasyChatInputSearch_Reset(EasyChatInputSearch *ss);
 // The letters typed
-void EasyChatInputSearch_GetInputString(PMSISearch *ss, StrBuf *buf);
+void EasyChatInputSearch_GetInputString(EasyChatInputSearch *ss, StringBuf *buf);
 // Lists the words that start with the letters typed, and returns whether there are any
-BOOL EasyChatInputSearch_Search(PMSISearch *ss);
-u8 EasyChatInputSearch_GetResultCount(PMSISearch *ss);
-void EasyChatInputSearch_GetResultString(PMSISearch *ss, u8 index, StrBuf *buf);
-u16 EasyChatInputSearch_GetResultWord(PMSISearch *ss, u32 index);
+BOOL EasyChatInputSearch_Search(EasyChatInputSearch *ss);
+u8 EasyChatInputSearch_GetResultCount(EasyChatInputSearch *ss);
+void EasyChatInputSearch_GetResultString(EasyChatInputSearch *ss, u8 index, StringBuf *buf);
+u16 EasyChatInputSearch_GetResultWord(EasyChatInputSearch *ss, u32 index);
 
 #endif // POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_SEARCH_H

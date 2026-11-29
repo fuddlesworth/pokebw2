@@ -32,29 +32,29 @@ enum {
 // How many frames a prop's effect lasts
 #define STAGE_POKEMON_ITEM_FRAMES 180
 
-static void StagePokemon_UpdatePokemon(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_UpdateItems(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_DrawPokemon(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_SetScaleBySpecies(StaActPokeSys *sys, StaActPoke *pokemon, u16 species);
-static void StagePokemon_ItemSpinInit(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_ItemSpin(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_ItemParticleInit(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_ItemParticle(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_ItemFallInit(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_ItemFall(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_ItemThrowInit(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_ItemThrow(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_ItemPulseInit(StaActPokeSys *sys, StaActPoke *pokemon);
-static void StagePokemon_ItemPulse(StaActPokeSys *sys, StaActPoke *pokemon);
+static void StagePokemon_UpdatePokemon(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_UpdateItems(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_DrawPokemon(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_SetScaleBySpecies(StagePokemonSystem *sys, StagePokemon *pokemon, u16 species);
+static void StagePokemon_ItemSpinInit(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_ItemSpin(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_ItemParticleInit(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_ItemParticle(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_ItemFallInit(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_ItemFall(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_ItemThrowInit(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_ItemThrow(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_ItemPulseInit(StagePokemonSystem *sys, StagePokemon *pokemon);
+static void StagePokemon_ItemPulse(StagePokemonSystem *sys, StagePokemon *pokemon);
 
 static const u32 STAGE_POKEMON_ITEM_SE[] = {
     SEQ_SE_MSCL_16, SEQ_SE_MSCL_17, SEQ_SE_MSCL_18, SEQ_SE_W319_02, SEQ_SE_MSCL_19,
 };
 
-StaActPokeSys *StagePokemon_InitSystem(HeapID heapId, StaActing *stage, MusPokeDrawSys *pokemonDraw,
-                                       MusItemDrawSys *itemDraw, BillboardActorScene *billboardActor) {
+StagePokemonSystem *StagePokemon_InitSystem(HeapID heapId, StageActing *stage, MusicalPokemonDrawSystem *pokemonDraw,
+                                            MusicalItemDrawSystem *itemDraw, BillboardActorScene *billboardActor) {
     u8 i;
-    StaActPokeSys *sys = GFL_HeapAllocate(heapId, sizeof(StaActPokeSys), FALSE, "sta_act_poke.c", 147);
+    StagePokemonSystem *sys = GFL_HeapAllocate(heapId, sizeof(StagePokemonSystem), FALSE, "sta_act_poke.c", 147);
 
     sys->heapId = heapId;
     sys->stage = stage;
@@ -72,7 +72,7 @@ StaActPokeSys *StagePokemon_InitSystem(HeapID heapId, StaActing *stage, MusPokeD
     return sys;
 }
 
-void StagePokemon_TermSystem(StaActPokeSys *sys) {
+void StagePokemon_TermSystem(StagePokemonSystem *sys) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -84,7 +84,7 @@ void StagePokemon_TermSystem(StaActPokeSys *sys) {
     GFL_HeapFree(sys);
 }
 
-void StagePokemon_UpdateSystem(StaActPokeSys *sys) {
+void StagePokemon_UpdateSystem(StagePokemonSystem *sys) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -94,7 +94,7 @@ void StagePokemon_UpdateSystem(StaActPokeSys *sys) {
     }
 }
 
-void StagePokemon_UpdateSystem_Item(StaActPokeSys *sys) {
+void StagePokemon_UpdateSystem_Item(StagePokemonSystem *sys) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -114,7 +114,7 @@ void StagePokemon_UpdateSystem_Item(StaActPokeSys *sys) {
     MusicalItemDraw_UpdateSystem(sys->itemDraw);
 }
 
-static void StagePokemon_UpdatePokemon(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_UpdatePokemon(StagePokemonSystem *sys, StagePokemon *pokemon) {
     VecFx32 *mark4 = MusicalPokemonDraw_GetMarkPosition4(pokemon->draw);
     VecFx32 *mark5 = MusicalPokemonDraw_GetMarkPosition5(pokemon->draw);
     VecFx32 pos;
@@ -155,7 +155,7 @@ static void StagePokemon_UpdatePokemon(StaActPokeSys *sys, StaActPoke *pokemon) 
     }
 }
 
-static void StagePokemon_UpdateItems(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_UpdateItems(StagePokemonSystem *sys, StagePokemon *pokemon) {
     int i;
     VecFx32 pos;
 
@@ -230,7 +230,7 @@ static void StagePokemon_UpdateItems(StaActPokeSys *sys, StaActPoke *pokemon) {
     BillboardActorScene_SetActorPosition(sys->billboardActor, pokemon->shadowActor, &pos);
 }
 
-void StagePokemon_DrawSystem(StaActPokeSys *sys) {
+void StagePokemon_DrawSystem(StagePokemonSystem *sys) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -240,10 +240,10 @@ void StagePokemon_DrawSystem(StaActPokeSys *sys) {
     }
 }
 
-static void StagePokemon_DrawPokemon(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_DrawPokemon(StagePokemonSystem *sys, StagePokemon *pokemon) {
 }
 
-void StagePokemon_SetScrollOffset(StaActPokeSys *sys, u16 scroll) {
+void StagePokemon_SetScrollOffset(StagePokemonSystem *sys, u16 scroll) {
     u8 i;
 
     sys->scroll = scroll;
@@ -259,9 +259,9 @@ void StagePokemon_SetScrollOffset(StaActPokeSys *sys, u16 scroll) {
     }
 }
 
-StaActPoke *StagePokemon_CreatePokemon(StaActPokeSys *sys, MusicalPoke *musicalPokemon) {
+StagePokemon *StagePokemon_CreatePokemon(StagePokemonSystem *sys, MusicalPokemon *musicalPokemon) {
     u8 i;
-    StaActPoke *pokemon;
+    StagePokemon *pokemon;
     PersonalData *personal;
     BOOL show;
 
@@ -328,7 +328,7 @@ StaActPoke *StagePokemon_CreatePokemon(StaActPokeSys *sys, MusicalPoke *musicalP
     return pokemon;
 }
 
-void StagePokemon_DeletePokemon(StaActPokeSys *sys, StaActPoke *pokemon) {
+void StagePokemon_DeletePokemon(StagePokemonSystem *sys, StagePokemon *pokemon) {
     u8 i;
 
     BillboardActorScene_ClearActorMaterial(sys->billboardActor, pokemon->shadowActor);
@@ -345,7 +345,7 @@ void StagePokemon_DeletePokemon(StaActPokeSys *sys, StaActPoke *pokemon) {
 }
 
 // The species whose sprites are drawn a little narrower, wider or shorter
-static void StagePokemon_SetScaleBySpecies(StaActPokeSys *sys, StaActPoke *pokemon, u16 species) {
+static void StagePokemon_SetScaleBySpecies(StagePokemonSystem *sys, StagePokemon *pokemon, u16 species) {
     if (species == SPECIES_DONPHAN) {
         pokemon->scale.x = 0xfb3;
     } else if (species == SPECIES_GROTLE || species == SPECIES_STOUTLAND) {
@@ -384,7 +384,7 @@ static void StagePokemon_SetScaleBySpecies(StaActPokeSys *sys, StaActPoke *pokem
     }
 }
 
-void StagePokemon_StartItemEffect(StaActPokeSys *sys, StaActPoke *pokemon, u32 pos) {
+void StagePokemon_StartItemEffect(StagePokemonSystem *sys, StagePokemon *pokemon, u32 pos) {
     if (pokemon->items[pos] != NULL && pokemon->itemFunction == NULL) {
         u8 type = MusicalItemData_GetEffect(MusicalItemDraw_GetItemData(sys->itemDraw), pokemon->equips[pos]->itemId);
 
@@ -418,17 +418,17 @@ void StagePokemon_StartItemEffect(StaActPokeSys *sys, StaActPoke *pokemon, u32 p
     }
 }
 
-BOOL StagePokemon_IsItemEffect(StaActPokeSys *sys, StaActPoke *pokemon) {
+BOOL StagePokemon_IsItemEffect(StagePokemonSystem *sys, StagePokemon *pokemon) {
     if (pokemon->itemFunction != NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void StagePokemon_ItemSpinInit(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemSpinInit(StagePokemonSystem *sys, StagePokemon *pokemon) {
 }
 
-static void StagePokemon_ItemSpin(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemSpin(StagePokemonSystem *sys, StagePokemon *pokemon) {
     StagePokemonItemWork *work = &pokemon->itemWork;
     pokemon->equips[work->pos]->rotation += 0x1000;
     work->timer++;
@@ -441,10 +441,10 @@ static void StagePokemon_ItemSpin(StaActPokeSys *sys, StaActPoke *pokemon) {
     }
 }
 
-static void StagePokemon_ItemParticleInit(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemParticleInit(StagePokemonSystem *sys, StagePokemon *pokemon) {
     StagePokemonItemWork *work = &pokemon->itemWork;
     VecFx32 pos;
-    StaActEffectSys *effectSystem = StageActing_GetEffectSystem(sys->stage);
+    StageEffectSystem *effectSystem = StageActing_GetEffectSystem(sys->stage);
     MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(pokemon->draw, pokemon->itemWork.pos);
 
     work->effect = StageEffect_AddEffect(effectSystem, 53);
@@ -462,7 +462,7 @@ static void StagePokemon_ItemParticleInit(StaActPokeSys *sys, StaActPoke *pokemo
     StageEffect_CreateEmitter(work->effect, 0, &pos);
 }
 
-static void StagePokemon_ItemParticle(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemParticle(StagePokemonSystem *sys, StagePokemon *pokemon) {
     StagePokemonItemWork *work = &pokemon->itemWork;
     VecFx32 pos;
     MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(pokemon->draw, pokemon->itemWork.pos);
@@ -481,7 +481,7 @@ static void StagePokemon_ItemParticle(StaActPokeSys *sys, StaActPoke *pokemon) {
     StageEffect_SetPosition(work->effect, 0, &pos);
     work->timer++;
     if (work->timer >= STAGE_POKEMON_ITEM_FRAMES) {
-        StaActEffectSys *effectSystem = StageActing_GetEffectSystem(sys->stage);
+        StageEffectSystem *effectSystem = StageActing_GetEffectSystem(sys->stage);
 
         StageEffect_DeleteEmitter(work->effect, 0);
         StageEffect_DelEffect(effectSystem, work->effect);
@@ -493,7 +493,7 @@ static void StagePokemon_ItemParticle(StaActPokeSys *sys, StaActPoke *pokemon) {
     }
 }
 
-static void StagePokemon_ItemFallInit(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemFallInit(StagePokemonSystem *sys, StagePokemon *pokemon) {
     StagePokemonItemWork *work = &pokemon->itemWork;
     MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(pokemon->draw, pokemon->itemWork.pos);
 
@@ -510,7 +510,7 @@ static void StagePokemon_ItemFallInit(StaActPokeSys *sys, StaActPoke *pokemon) {
     MusicalItemDraw_SetSize(sys->itemDraw, pokemon->items[work->pos], FX32_ONE / 4, FX32_ONE / 4);
 }
 
-static void StagePokemon_ItemFall(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemFall(StagePokemonSystem *sys, StagePokemon *pokemon) {
     StagePokemonItemWork *work = &pokemon->itemWork;
     u16 timer = work->timer;
     fx16 sin = FX_SinIdx((timer * 0x200) % 0x10000);
@@ -532,7 +532,7 @@ static void StagePokemon_ItemFall(StaActPokeSys *sys, StaActPoke *pokemon) {
     }
 }
 
-static void StagePokemon_ItemThrowInit(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemThrowInit(StagePokemonSystem *sys, StagePokemon *pokemon) {
     StagePokemonItemWork *work = &pokemon->itemWork;
     MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(pokemon->draw, pokemon->itemWork.pos);
 
@@ -549,7 +549,7 @@ static void StagePokemon_ItemThrowInit(StaActPokeSys *sys, StaActPoke *pokemon) 
     MusicalItemDraw_SetSize(sys->itemDraw, pokemon->items[work->pos], FX32_ONE / 4, FX32_ONE / 4);
 }
 
-static void StagePokemon_ItemThrow(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemThrow(StagePokemonSystem *sys, StagePokemon *pokemon) {
     StagePokemonItemWork *work = &pokemon->itemWork;
     VecFx32 pos;
     s16 scaleX;
@@ -576,10 +576,10 @@ static void StagePokemon_ItemThrow(StaActPokeSys *sys, StaActPoke *pokemon) {
     }
 }
 
-static void StagePokemon_ItemPulseInit(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemPulseInit(StagePokemonSystem *sys, StagePokemon *pokemon) {
 }
 
-static void StagePokemon_ItemPulse(StaActPokeSys *sys, StaActPoke *pokemon) {
+static void StagePokemon_ItemPulse(StagePokemonSystem *sys, StagePokemon *pokemon) {
     StagePokemonItemWork *work = &pokemon->itemWork;
     u16 idx = (work->timer * 0x800) % 0x10000;
 
@@ -596,20 +596,20 @@ static void StagePokemon_ItemPulse(StaActPokeSys *sys, StaActPoke *pokemon) {
     }
 }
 
-void StagePokemon_GetPosition(StaActPokeSys *sys, StaActPoke *pokemon, VecFx32 *pos) {
+void StagePokemon_GetPosition(StagePokemonSystem *sys, StagePokemon *pokemon, VecFx32 *pos) {
     pos->x = pokemon->pos.x;
     pos->y = pokemon->pos.y;
     pos->z = pokemon->pos.z;
 }
 
-void StagePokemon_SetPosition(StaActPokeSys *sys, StaActPoke *pokemon, VecFx32 *pos) {
+void StagePokemon_SetPosition(StagePokemonSystem *sys, StagePokemon *pokemon, VecFx32 *pos) {
     pokemon->pos.x = pos->x;
     pokemon->pos.y = pos->y;
     pokemon->pos.z = pos->z;
     pokemon->update = TRUE;
 }
 
-void StagePokemon_SetRotate(StaActPokeSys *sys, StaActPoke *pokemon, u16 rotation) {
+void StagePokemon_SetRotate(StagePokemonSystem *sys, StagePokemon *pokemon, u16 rotation) {
     pokemon->rotation = rotation;
     if (pokemon->noBounce == TRUE) {
         pokemon->rotation = 0;
@@ -617,7 +617,7 @@ void StagePokemon_SetRotate(StaActPokeSys *sys, StaActPoke *pokemon, u16 rotatio
     pokemon->update = TRUE;
 }
 
-void StagePokemon_SetPositionOffset(StaActPokeSys *sys, StaActPoke *pokemon, VecFx32 *offset) {
+void StagePokemon_SetPositionOffset(StagePokemonSystem *sys, StagePokemon *pokemon, VecFx32 *offset) {
     pokemon->offset.x = offset->x;
     pokemon->offset.y = offset->y;
     pokemon->offset.z = offset->z;
@@ -627,22 +627,22 @@ void StagePokemon_SetPositionOffset(StaActPokeSys *sys, StaActPoke *pokemon, Vec
     pokemon->update = TRUE;
 }
 
-void StagePokemon_StartAnim(StaActPokeSys *sys, StaActPoke *pokemon) {
+void StagePokemon_StartAnim(StagePokemonSystem *sys, StagePokemon *pokemon) {
     MusicalPokemonDraw_StartAnim(pokemon->draw);
     pokemon->animating = TRUE;
 }
 
-void StagePokemon_StopAnim(StaActPokeSys *sys, StaActPoke *pokemon) {
+void StagePokemon_StopAnim(StagePokemonSystem *sys, StagePokemon *pokemon) {
     MusicalPokemonDraw_StopAnim(pokemon->draw);
     pokemon->animating = FALSE;
     MusicalPokemonDraw_SetFlip(pokemon->draw, FALSE);
 }
 
-void StagePokemon_ChangeAnim(StaActPokeSys *sys, StaActPoke *pokemon, u8 anim) {
+void StagePokemon_ChangeAnim(StagePokemonSystem *sys, StagePokemon *pokemon, u8 anim) {
     MusicalPokemonDraw_ChangeAnim(pokemon->draw, anim);
 }
 
-void StagePokemon_SetShowFlag(StaActPokeSys *sys, StaActPoke *pokemon, const BOOL show) {
+void StagePokemon_SetShowFlag(StagePokemonSystem *sys, StagePokemon *pokemon, const BOOL show) {
     int i;
 
     MusicalPokemonDraw_SetVisible(pokemon->draw, show);
@@ -654,11 +654,11 @@ void StagePokemon_SetShowFlag(StaActPokeSys *sys, StaActPoke *pokemon, const BOO
     BillboardActorScene_SetActorHidden(sys->billboardActor, pokemon->shadowActor, &show);
 }
 
-BOOL StagePokemon_GetShowFlag(StaActPokeSys *sys, StaActPoke *pokemon) {
+BOOL StagePokemon_GetShowFlag(StagePokemonSystem *sys, StagePokemon *pokemon) {
     return MusicalPokemonDraw_IsVisible(pokemon->draw);
 }
 
-void StagePokemon_SetFlip(StaActPokeSys *sys, StaActPoke *pokemon, BOOL flip) {
+void StagePokemon_SetFlip(StagePokemonSystem *sys, StagePokemon *pokemon, BOOL flip) {
     if (pokemon->noFlip == TRUE) {
         pokemon->flip = FALSE;
     } else {
@@ -667,13 +667,13 @@ void StagePokemon_SetFlip(StaActPokeSys *sys, StaActPoke *pokemon, BOOL flip) {
     pokemon->update = TRUE;
 }
 
-void StagePokemon_SetFront(StaActPokeSys *sys, StaActPoke *pokemon, BOOL front) {
+void StagePokemon_SetFront(StagePokemonSystem *sys, StagePokemon *pokemon, BOOL front) {
     pokemon->isFront = front;
     MusicalPokemonDraw_SetFront(pokemon->draw, front);
     pokemon->update = TRUE;
 }
 
-void StagePokemon_SetShowItem(StaActPokeSys *sys, StaActPoke *pokemon, BOOL show) {
+void StagePokemon_SetShowItem(StagePokemonSystem *sys, StagePokemon *pokemon, BOOL show) {
     pokemon->showItems = show;
     pokemon->update = TRUE;
 }

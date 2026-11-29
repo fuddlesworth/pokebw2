@@ -55,7 +55,7 @@ enum {
 #define TEXT_X 10
 #define TEXT_Y 6
 
-struct AppTaskMenuRes {
+struct AppTaskMenuResource {
     u16 bg;
     u16 palette;
     NNSG2dCharacterData *character;
@@ -74,14 +74,14 @@ struct AppTaskMenu {
     BOOL isDecided;
     BOOL isLocked;
     u32 flashSpeed;
-    BmpWin **windows;
+    BmpWindow **windows;
     AppTaskMenuItem *items;
     AppTaskMenuInit init;
-    AppTaskMenuRes *res;
+    AppTaskMenuResource *res;
 };
 
-struct AppTaskMenuWin {
-    BmpWin *window;
+struct AppTaskMenuWindow {
+    BmpWindow *window;
     u32 padding4;
     BOOL isFlashing;
     BOOL isUpdatingText;
@@ -89,29 +89,30 @@ struct AppTaskMenuWin {
     u16 flashSpeed;
     u16 pulseAngle;
     GXRgb pulseColor;
-    AppTaskMenuRes *res;
+    AppTaskMenuResource *res;
     GXRgb color1;
     GXRgb color2;
 };
 
-static void AppTaskMenu_CreateWindows(AppTaskMenu *menu, AppTaskMenuRes *res);
-static void AppTaskMenu_SetWindowActive(BmpWin *window, AppTaskMenuRes *res, BOOL active);
+static void AppTaskMenu_CreateWindows(AppTaskMenu *menu, AppTaskMenuResource *res);
+static void AppTaskMenu_SetWindowActive(BmpWindow *window, AppTaskMenuResource *res, BOOL active);
 static void AppTaskMenu_PulseCursorColor(u16 *angle, GXRgb *color, u8 bg, u8 palette);
 static void AppTaskMenuWindow_PulseColor(u16 *angle, GXRgb *color, u8 bg, u8 palette, GXRgb color1, GXRgb color2);
 static void AppTaskMenu_UpdateKeys(AppTaskMenu *menu);
 static void AppTaskMenu_UpdateTouch(AppTaskMenu *menu);
-static AppTaskMenuWin *AppTaskMenuWindow_CreateCore(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y,
-                                                    u8 width, u8 height, u32 fastFlash, BOOL centered, HeapID heapId);
-static void AppTaskMenuWindow_FreeCore(AppTaskMenuWin *win);
-static void AppTaskMenu_DrawFrame(BmpWin *window, AppTaskMenuRes *res, u32 type);
+static AppTaskMenuWindow *AppTaskMenuWindow_CreateCore(AppTaskMenuResource *res, const AppTaskMenuItem *item, u8 x,
+                                                       u8 y, u8 width, u8 height, u32 fastFlash, BOOL centered,
+                                                       HeapID heapId);
+static void AppTaskMenuWindow_FreeCore(AppTaskMenuWindow *win);
+static void AppTaskMenu_DrawFrame(BmpWindow *window, AppTaskMenuResource *res, u32 type);
 
-AppTaskMenu *AppTaskMenu_Create(AppTaskMenuInit *init, AppTaskMenuRes *res) {
+AppTaskMenu *AppTaskMenu_Create(AppTaskMenuInit *init, AppTaskMenuResource *res) {
     AppTaskMenu *menu = GFL_HeapAllocate(init->heapId, sizeof(AppTaskMenu), FALSE, "app_taskmenu.c", 162);
 
     menu->init = *init;
     menu->res = res;
     menu->windows =
-        GFL_HeapAllocate(menu->init.heapId, menu->init.itemCount * sizeof(BmpWin *), FALSE, "app_taskmenu.c", 168);
+        GFL_HeapAllocate(menu->init.heapId, menu->init.itemCount * sizeof(BmpWindow *), FALSE, "app_taskmenu.c", 168);
     menu->items = GFL_HeapAllocate(menu->init.heapId, menu->init.itemCount * sizeof(AppTaskMenuItem), FALSE,
                                    "app_taskmenu.c", 169);
     MIi_CpuCopy16(menu->init.items, menu->items, menu->init.itemCount * sizeof(AppTaskMenuItem));
@@ -132,7 +133,7 @@ AppTaskMenu *AppTaskMenu_Create(AppTaskMenuInit *init, AppTaskMenuRes *res) {
     return menu;
 }
 
-AppTaskMenu *AppTaskMenu_CreateFastFlash(AppTaskMenuInit *init, AppTaskMenuRes *res) {
+AppTaskMenu *AppTaskMenu_CreateFastFlash(AppTaskMenuInit *init, AppTaskMenuResource *res) {
     AppTaskMenu *menu = AppTaskMenu_Create(init, res);
     menu->flashSpeed = 2;
     return menu;
@@ -213,7 +214,7 @@ BOOL AppTaskMenu_IsDecided(AppTaskMenu *menu) {
     return menu->isDecided;
 }
 
-static void AppTaskMenu_CreateWindows(AppTaskMenu *menu, AppTaskMenuRes *res) {
+static void AppTaskMenu_CreateWindows(AppTaskMenu *menu, AppTaskMenuResource *res) {
     u8 i;
     u8 x;
     u8 y;
@@ -236,7 +237,7 @@ static void AppTaskMenu_CreateWindows(AppTaskMenu *menu, AppTaskMenuRes *res) {
     }
 }
 
-static void AppTaskMenu_SetWindowActive(BmpWin *window, AppTaskMenuRes *res, BOOL active) {
+static void AppTaskMenu_SetWindowActive(BmpWindow *window, AppTaskMenuResource *res, BOOL active) {
     if (active == TRUE) {
         BmpWindow_SetPalette(window, res->palette);
     } else if (active == FALSE) {
@@ -420,11 +421,11 @@ static void AppTaskMenu_UpdateTouch(AppTaskMenu *menu) {
     }
 }
 
-AppTaskMenuRes *AppTaskMenuResource_Create(u8 bg, u8 palette, Font *font, PrintQueue *queue, HeapID heapId) {
-    AppTaskMenuRes *res = GFL_HeapAllocate(heapId, sizeof(AppTaskMenuRes), FALSE, "app_taskmenu.c", 716);
+AppTaskMenuResource *AppTaskMenuResource_Create(u8 bg, u8 palette, Font *font, PrintQueue *queue, HeapID heapId) {
+    AppTaskMenuResource *res = GFL_HeapAllocate(heapId, sizeof(AppTaskMenuResource), FALSE, "app_taskmenu.c", 716);
     u32 paletteType = PALTYPE_MAIN_BG;
 
-    MI_CpuFill8(res, 0, sizeof(AppTaskMenuRes));
+    MI_CpuFill8(res, 0, sizeof(AppTaskMenuResource));
     res->bg = bg;
     res->palette = palette;
     res->font = font;
@@ -438,37 +439,38 @@ AppTaskMenuRes *AppTaskMenuResource_Create(u8 bg, u8 palette, Font *font, PrintQ
     return res;
 }
 
-void AppTaskMenuResource_Free(AppTaskMenuRes *res) {
+void AppTaskMenuResource_Free(AppTaskMenuResource *res) {
     GFL_HeapFree(res->characterFile);
     GFL_HeapFree(res);
 }
 
-AppTaskMenuWin *AppTaskMenuWindow_Create(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y, u8 width,
-                                         HeapID heapId) {
+AppTaskMenuWindow *AppTaskMenuWindow_Create(AppTaskMenuResource *res, const AppTaskMenuItem *item, u8 x, u8 y, u8 width,
+                                            HeapID heapId) {
     return AppTaskMenuWindow_CreateEx(res, item, x, y, width, DEFAULT_HEIGHT, FALSE, FALSE, heapId);
 }
 
-AppTaskMenuWin *AppTaskMenuWindow_CreateEx(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y, u8 width,
-                                           u8 height, u32 fastFlash, BOOL centered, HeapID heapId) {
-    AppTaskMenuWin *win = AppTaskMenuWindow_CreateCore(res, item, x, y, width, height, fastFlash, centered, heapId);
+AppTaskMenuWindow *AppTaskMenuWindow_CreateEx(AppTaskMenuResource *res, const AppTaskMenuItem *item, u8 x, u8 y,
+                                              u8 width, u8 height, u32 fastFlash, BOOL centered, HeapID heapId) {
+    AppTaskMenuWindow *win = AppTaskMenuWindow_CreateCore(res, item, x, y, width, height, fastFlash, centered, heapId);
     BmpWindow_Transfer(win->window);
     return win;
 }
 
-AppTaskMenuWin *AppTaskMenuWindow_CreateExNoChar(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y, u8 width,
-                                                 u8 height, u32 fastFlash, BOOL centered, HeapID heapId) {
-    AppTaskMenuWin *win = AppTaskMenuWindow_CreateCore(res, item, x, y, width, height, fastFlash, centered, heapId);
+AppTaskMenuWindow *AppTaskMenuWindow_CreateExNoChar(AppTaskMenuResource *res, const AppTaskMenuItem *item, u8 x, u8 y,
+                                                    u8 width, u8 height, u32 fastFlash, BOOL centered, HeapID heapId) {
+    AppTaskMenuWindow *win = AppTaskMenuWindow_CreateCore(res, item, x, y, width, height, fastFlash, centered, heapId);
     BmpWindow_FlushMap(win->window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win->window));
     return win;
 }
 
-static AppTaskMenuWin *AppTaskMenuWindow_CreateCore(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y,
-                                                    u8 width, u8 height, u32 fastFlash, BOOL centered, HeapID heapId) {
+static AppTaskMenuWindow *AppTaskMenuWindow_CreateCore(AppTaskMenuResource *res, const AppTaskMenuItem *item, u8 x,
+                                                       u8 y, u8 width, u8 height, u32 fastFlash, BOOL centered,
+                                                       HeapID heapId) {
     u8 textX = 2;
-    AppTaskMenuWin *win = GFL_HeapAllocate(heapId, sizeof(AppTaskMenuWin), FALSE, "app_taskmenu.c", 829);
+    AppTaskMenuWindow *win = GFL_HeapAllocate(heapId, sizeof(AppTaskMenuWindow), FALSE, "app_taskmenu.c", 829);
 
-    MI_CpuFill8(win, 0, sizeof(AppTaskMenuWin));
+    MI_CpuFill8(win, 0, sizeof(AppTaskMenuWindow));
     win->res = res;
     win->isUpdatingText = TRUE;
     win->flashSpeed = fastFlash + 1;
@@ -484,21 +486,21 @@ static AppTaskMenuWin *AppTaskMenuWindow_CreateCore(AppTaskMenuRes *res, const A
     return win;
 }
 
-void AppTaskMenuWindow_Free(AppTaskMenuWin *win) {
+void AppTaskMenuWindow_Free(AppTaskMenuWindow *win) {
     BmpWindow_ClearScreen(win->window);
     AppTaskMenuWindow_FreeCore(win);
 }
 
-void AppTaskMenuWindow_FreeKeepScreen(AppTaskMenuWin *win) {
+void AppTaskMenuWindow_FreeKeepScreen(AppTaskMenuWindow *win) {
     AppTaskMenuWindow_FreeCore(win);
 }
 
-static void AppTaskMenuWindow_FreeCore(AppTaskMenuWin *win) {
+static void AppTaskMenuWindow_FreeCore(AppTaskMenuWindow *win) {
     BmpWindow_Free(win->window);
     GFL_HeapFree(win);
 }
 
-void AppTaskMenuWindow_Update(AppTaskMenuWin *win) {
+void AppTaskMenuWindow_Update(AppTaskMenuWindow *win) {
     if (win->isUpdatingText) {
         if (PrintQueue_IsBitmapPending(win->res->queue, BmpWindow_GetBitmap(win->window)) == FALSE) {
             BmpWindow_Transfer(win->window);
@@ -517,27 +519,27 @@ void AppTaskMenuWindow_Update(AppTaskMenuWin *win) {
                                  win->color2);
 }
 
-void AppTaskMenuWindow_SetActive(AppTaskMenuWin *win, BOOL active) {
+void AppTaskMenuWindow_SetActive(AppTaskMenuWindow *win, BOOL active) {
     win->pulseAngle = 0;
     AppTaskMenu_SetWindowActive(win->window, win->res, active);
 }
 
-void AppTaskMenuWindow_SetFlashing(AppTaskMenuWin *win, BOOL flashing) {
+void AppTaskMenuWindow_SetFlashing(AppTaskMenuWindow *win, BOOL flashing) {
     win->isFlashing = flashing;
 }
 
-BOOL AppTaskMenuWindow_IsFlashing(AppTaskMenuWin *win) {
+BOOL AppTaskMenuWindow_IsFlashing(AppTaskMenuWindow *win) {
     return win->isFlashing;
 }
 
-BOOL AppTaskMenuWindow_IsFlashFinished(AppTaskMenuWin *win) {
+BOOL AppTaskMenuWindow_IsFlashFinished(AppTaskMenuWindow *win) {
     if (win->flashCount >= 16 / win->flashSpeed) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL AppTaskMenuWindow_IsTouched(AppTaskMenuWin *win) {
+BOOL AppTaskMenuWindow_IsTouched(AppTaskMenuWindow *win) {
     u32 x;
     u32 y;
 
@@ -559,12 +561,13 @@ BOOL AppTaskMenuWindow_IsTouched(AppTaskMenuWin *win) {
     return FALSE;
 }
 
-void AppTaskMenuWindow_ResetFlash(AppTaskMenuWin *win) {
+void AppTaskMenuWindow_ResetFlash(AppTaskMenuWindow *win) {
     win->isFlashing = FALSE;
     win->flashCount = 0;
 }
 
-void AppTaskMenuWindow_SetPalette(AppTaskMenuWin *win, AppTaskMenuRes *res, u16 palette, u16 color1, u16 color2) {
+void AppTaskMenuWindow_SetPalette(AppTaskMenuWindow *win, AppTaskMenuResource *res, u16 palette, u16 color1,
+                                  u16 color2) {
     res->palette = palette;
     win->color1 = color1;
     win->color2 = color2;
@@ -573,7 +576,7 @@ void AppTaskMenuWindow_SetPalette(AppTaskMenuWin *win, AppTaskMenuRes *res, u16 
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win->window));
 }
 
-static void AppTaskMenu_DrawFrame(BmpWin *window, AppTaskMenuRes *res, u32 type) {
+static void AppTaskMenu_DrawFrame(BmpWindow *window, AppTaskMenuResource *res, u32 type) {
     u8 x;
     u8 y;
     u32 offset;
@@ -613,16 +616,16 @@ static void AppTaskMenu_DrawFrame(BmpWin *window, AppTaskMenuRes *res, u32 type)
     }
 }
 
-void AppTaskMenuWindow_ClearScreen(AppTaskMenuWin *win) {
+void AppTaskMenuWindow_ClearScreen(AppTaskMenuWindow *win) {
     BmpWindow_ClearScreen(win->window);
     GFL_BGSystemQueueScriptLoad(win->res->bg);
 }
 
-void AppTaskMenuWindow_FlushMap(AppTaskMenuWin *win) {
+void AppTaskMenuWindow_FlushMap(AppTaskMenuWindow *win) {
     BmpWindow_FlushMap(win->window);
     GFL_BGSystemQueueScriptLoad(win->res->bg);
 }
 
-BOOL AppTaskMenuWindow_IsUpdatingText(AppTaskMenuWin *win) {
+BOOL AppTaskMenuWindow_IsUpdatingText(AppTaskMenuWindow *win) {
     return win->isUpdatingText;
 }

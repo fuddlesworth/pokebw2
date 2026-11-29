@@ -129,10 +129,10 @@ enum {
 };
 
 // Runs the current sequence; FALSE once the box is done
-BOOL Box2Sequence_Main(Box2SysWork *syswk, u32 *seq);
-int Box2Sequence_WipeOut(Box2SysWork *syswk, int nextSequence);
-int Box2Sequence_RunVFunction(Box2SysWork *syswk, Box2VFunction func, int nextSequence);
-void Box2Sequence_PutPartyLeft(Box2SysWork *syswk);
-void Box2Sequence_OpenItemMenu(Box2SysWork *syswk, s16 item);
+BOOL Box2Sequence_Main(Box2SystemWork *syswk, u32 *seq);
+int Box2Sequence_WipeOut(Box2SystemWork *syswk, int nextSequence);
+int Box2Sequence_RunVFunction(Box2SystemWork *syswk, Box2VFunction func, int nextSequence);
+void Box2Sequence_PutPartyLeft(Box2SystemWork *syswk);
+void Box2Sequence_OpenItemMenu(Box2SystemWork *syswk, s16 item);
 
 #endif // POKEBW2_APP_BOX_BOX_SEQUENCE_H

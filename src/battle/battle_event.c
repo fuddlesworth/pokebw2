@@ -187,19 +187,19 @@ void BattleEventItem_SetWorkValue(BattleEventItem *item, u8 index, u32 value) {
     item->work[index] = value;
 }
 
-void BattleEvent_ForceCallHandlers(BtlServerFlow *flow, u32 event) {
+void BattleEvent_ForceCallHandlers(BattleServerFlow *flow, u32 event) {
     BattleEvent_CallHandlersCore(flow, event, BATTLE_EVENT_FACTOR_ALL, FALSE);
 }
 
-void BattleEvent_CallHandlers(BtlServerFlow *flow, u32 event) {
+void BattleEvent_CallHandlers(BattleServerFlow *flow, u32 event) {
     BattleEvent_CallHandlersCore(flow, event, BATTLE_EVENT_FACTOR_ALL, TRUE);
 }
 
-void BattleEvent_CallFactorHandlers(BtlServerFlow *flow, u32 event, u32 factorType) {
+void BattleEvent_CallFactorHandlers(BattleServerFlow *flow, u32 event, u32 factorType) {
     BattleEvent_CallHandlersCore(flow, event, factorType, TRUE);
 }
 
-void BattleEvent_CallHandlersCore(BtlServerFlow *flow, u32 event, u32 factorType, BOOL checkSkip) {
+void BattleEvent_CallHandlersCore(BattleServerFlow *flow, u32 event, u32 factorType, BOOL checkSkip) {
     BattleEventItem *item;
 
     g_BattleEventList.depth++;
@@ -216,7 +216,7 @@ void BattleEvent_CallHandlersCore(BtlServerFlow *flow, u32 event, u32 factorType
 }
 
 // Calls the handlers of the event of every item of the factor type, or every item for 7
-void BattleEvent_CallHandlersSub(BtlServerFlow *flow, u32 event, u32 factorType, BOOL checkSkip) {
+void BattleEvent_CallHandlersSub(BattleServerFlow *flow, u32 event, u32 factorType, BOOL checkSkip) {
     BattleEventItem *item = g_BattleEventList.first;
     const BattleEventHandlerEntry *handlers;
     u32 i;
@@ -264,7 +264,7 @@ void BattleEvent_CallHandlersSub(BtlServerFlow *flow, u32 event, u32 factorType,
 
 // Whether an item's handlers are skipped: its mon's ability is suppressed, its held item can't be used, or another
 // item's skip check skips it
-BOOL BattleEvent_CheckSkip(BtlServerFlow *flow, BattleEventItem *item, u32 event) {
+BOOL BattleEvent_CheckSkip(BattleServerFlow *flow, BattleEventItem *item, u32 event) {
     BattleMon *mon = NULL;
     BattleEventItem *other;
     BattleMon *otherMon;

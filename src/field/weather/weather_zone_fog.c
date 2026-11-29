@@ -12,7 +12,7 @@
 
 #define FOG_NONE 0xfffffff
 
-struct FieldFogCtrl {
+struct FieldFogControl {
     u8 loadRequested;
     s8 loadDelay;
     u16 fileId;
@@ -21,21 +21,21 @@ struct FieldFogCtrl {
     ArcTool *arc;
 };
 
-FieldFogCtrl *FieldFogControl_Create(HeapID heapId) {
-    FieldFogCtrl *ctrl = GFL_HeapAllocate(heapId, sizeof(FieldFogCtrl), TRUE, "field_zonefog.c", 81);
+FieldFogControl *FieldFogControl_Create(HeapID heapId) {
+    FieldFogControl *ctrl = GFL_HeapAllocate(heapId, sizeof(FieldFogControl), TRUE, "field_zonefog.c", 81);
 
     ctrl->staticLightIndex = FOG_NONE;
     ctrl->arc = GFL_ArcSystemCreateFileHandle(ARCID_ZONE_FOG_TABLE, heapId);
     return ctrl;
 }
 
-void FieldFogControl_Free(FieldFogCtrl *ctrl) {
+void FieldFogControl_Free(FieldFogControl *ctrl) {
     GFL_ArcToolFree(ctrl->arc);
     FieldFogControl_Reset(ctrl);
     GFL_HeapFree(ctrl);
 }
 
-void FieldFogControl_Update(FieldFogCtrl *ctrl, HeapID heapId) {
+void FieldFogControl_Update(FieldFogControl *ctrl, HeapID heapId) {
     if (ctrl->loadRequested == TRUE) {
         ctrl->loadDelay--;
         if (ctrl->loadDelay <= 0) {
@@ -45,7 +45,7 @@ void FieldFogControl_Update(FieldFogCtrl *ctrl, HeapID heapId) {
     }
 }
 
-void FieldFogControl_RequestLoad(FieldFogCtrl *ctrl, u32 fileId, u32 staticLightIndex, s8 delay) {
+void FieldFogControl_RequestLoad(FieldFogControl *ctrl, u32 fileId, u32 staticLightIndex, s8 delay) {
     if (fileId != FOG_NONE && fileId != ctrl->fileId) {
         ctrl->loadRequested = TRUE;
         ctrl->fileId = fileId;
@@ -54,11 +54,11 @@ void FieldFogControl_RequestLoad(FieldFogCtrl *ctrl, u32 fileId, u32 staticLight
     ctrl->staticLightIndex = staticLightIndex;
 }
 
-u8 FieldFogControl_IsLoadRequest(FieldFogCtrl *ctrl) {
+u8 FieldFogControl_IsLoadRequest(FieldFogControl *ctrl) {
     return ctrl->loadRequested;
 }
 
-void FieldFogControl_Reset(FieldFogCtrl *ctrl) {
+void FieldFogControl_Reset(FieldFogControl *ctrl) {
     if (ctrl->fogData != NULL) {
         GFL_HeapFree(ctrl->fogData);
         ctrl->fogData = NULL;
@@ -69,28 +69,28 @@ void FieldFogControl_Reset(FieldFogCtrl *ctrl) {
     }
 }
 
-BOOL FieldFogControl_CheckArc(FieldFogCtrl *ctrl) {
+BOOL FieldFogControl_CheckArc(FieldFogControl *ctrl) {
     return ctrl->fogData != NULL;
 }
 
-BOOL FieldFogControl_IsStaticLightExists(FieldFogCtrl *ctrl) {
+BOOL FieldFogControl_IsStaticLightExists(FieldFogControl *ctrl) {
     return ctrl->staticLightIndex != FOG_NONE;
 }
 
-u32 FieldFogControl_GetFogParam0(FieldFogCtrl *ctrl) {
+u32 FieldFogControl_GetFogParam0(FieldFogControl *ctrl) {
     if (ctrl->fogData != NULL) {
         return ctrl->fogData[0];
     }
     return FOG_NONE;
 }
 
-u32 FieldFogControl_GetFogParam1(FieldFogCtrl *ctrl) {
+u32 FieldFogControl_GetFogParam1(FieldFogControl *ctrl) {
     if (ctrl->fogData != NULL) {
         return ctrl->fogData[1];
     }
     return FOG_NONE;
 }
 
-u32 FieldFogControl_GetStaticLightIndex(FieldFogCtrl *ctrl) {
+u32 FieldFogControl_GetStaticLightIndex(FieldFogControl *ctrl) {
     return ctrl->staticLightIndex;
 }

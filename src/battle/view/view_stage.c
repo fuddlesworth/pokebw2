@@ -39,7 +39,7 @@ typedef struct {
 } BattleViewStageData;
 
 // The stage's work, 0xc4 bytes
-struct BtlvStage {
+struct BattleViewStage {
     G3DResource *models[2];         // 0x00  the grounds' model resources, with their textures
     u16 animCount;                  // 0x08
     u16 animResourceCount;          // 0x0a  how many of animResources were allocated
@@ -55,7 +55,7 @@ struct BtlvStage {
 };
 
 static u32 BattleViewStage_CountAnimations(const BattleViewStageData *data, u32 stageId, u32 variant);
-static void BattleViewStage_InitSRT(BtlvStage *stage, u32 side, fx32 scale);
+static void BattleViewStage_InitSRT(BattleViewStage *stage, u32 side, fx32 scale);
 
 // Where each ground stands
 static const VecFx32 GROUND_POSITIONS[2] = {
@@ -75,7 +75,7 @@ static u32 BattleViewStage_CountAnimations(const BattleViewStageData *data, u32 
     return count;
 }
 
-static void BattleViewStage_InitSRT(BtlvStage *stage, u32 side, fx32 scale) {
+static void BattleViewStage_InitSRT(BattleViewStage *stage, u32 side, fx32 scale) {
     stage->srt[side].translation.x = GROUND_POSITIONS[side].x;
     stage->srt[side].translation.y = GROUND_POSITIONS[side].y;
     stage->srt[side].translation.z = GROUND_POSITIONS[side].z;
@@ -85,15 +85,15 @@ static void BattleViewStage_InitSRT(BtlvStage *stage, u32 side, fx32 scale) {
     MTX_Identity33_(&stage->srt[side].rotation);
 }
 
-BtlvStage *BattleViewStage_Create(u32 battleStyle, u32 stageId, u8 variant, HeapID heapId, u32 studioMode) {
-    BtlvStage *stage;
+BattleViewStage *BattleViewStage_Create(u32 battleStyle, u32 stageId, u8 variant, HeapID heapId, u32 studioMode) {
+    BattleViewStage *stage;
     BattleViewStageData *data;
     int anm;
     int i, j;
     u32 size;
     fx32 scale;
 
-    stage = GFL_HeapAllocate(heapId, sizeof(BtlvStage), TRUE, "btlv_stage.c", 0x9c);
+    stage = GFL_HeapAllocate(heapId, sizeof(BattleViewStage), TRUE, "btlv_stage.c", 0x9c);
     data = GFL_ArcSystemReadHeapNew(ARCID_BATTLE_BG_DATA, 2, HEAPID_TAIL(heapId));
     stage->heapId = heapId;
     // Pokéstar Studios' movies have their own stage
@@ -195,7 +195,7 @@ BtlvStage *BattleViewStage_Create(u32 battleStyle, u32 stageId, u8 variant, Heap
     return stage;
 }
 
-void BattleViewStage_Delete(BtlvStage *stage) {
+void BattleViewStage_Delete(BattleViewStage *stage) {
     int i, j;
 
     if (stage->animCount != 0) {
@@ -231,7 +231,7 @@ void BattleViewStage_Delete(BtlvStage *stage) {
     GFL_HeapFree(stage);
 }
 
-void BattleViewStage_Main(BtlvStage *stage) {
+void BattleViewStage_Main(BattleViewStage *stage) {
     int i, j;
     fx32 speed;
 
@@ -262,7 +262,7 @@ void BattleViewStage_Main(BtlvStage *stage) {
     BattleViewEffect_UpdateTexPaletteFade(&stage->fade);
 }
 
-void BattleViewStage_Draw(BtlvStage *stage) {
+void BattleViewStage_Draw(BattleViewStage *stage) {
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -272,7 +272,7 @@ void BattleViewStage_Draw(BtlvStage *stage) {
     }
 }
 
-void BattleViewStage_StartPaletteFade(BtlvStage *stage, u8 startEvy, u8 targetEvy, u8 wait, u16 color) {
+void BattleViewStage_StartPaletteFade(BattleViewStage *stage, u8 startEvy, u8 targetEvy, u8 wait, u16 color) {
     stage->fade.active = TRUE;
     stage->fade.evy = startEvy;
     stage->fade.targetEvy = targetEvy;
@@ -281,14 +281,14 @@ void BattleViewStage_StartPaletteFade(BtlvStage *stage, u8 startEvy, u8 targetEv
     stage->fade.color = color;
 }
 
-BOOL BattleViewStage_IsPaletteFading(BtlvStage *stage) {
+BOOL BattleViewStage_IsPaletteFading(BattleViewStage *stage) {
     if (stage->fade.active) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BattleViewStage_SetVanish(BtlvStage *stage, u32 side, BOOL hide) {
+void BattleViewStage_SetVanish(BattleViewStage *stage, u32 side, BOOL hide) {
     if (side == BATTLE_VIEW_STAGE_SIDE_BOTH) {
         if (hide) {
             stage->hidden = 3;
@@ -302,7 +302,7 @@ void BattleViewStage_SetVanish(BtlvStage *stage, u32 side, BOOL hide) {
     }
 }
 
-void BattleViewStage_StartAnimation(BtlvStage *stage, u32 side, u32 anm, fx32 speed, s32 frames) {
+void BattleViewStage_StartAnimation(BattleViewStage *stage, u32 side, u32 anm, fx32 speed, s32 frames) {
     if (stage->anms[side][anm].mode == STAGE_ANIM_ON_START) {
         stage->anms[side][anm].active = TRUE;
         stage->anms[side][anm].speed = speed;
@@ -310,7 +310,7 @@ void BattleViewStage_StartAnimation(BtlvStage *stage, u32 side, u32 anm, fx32 sp
     }
 }
 
-BOOL BattleViewStage_IsAnimating(BtlvStage *stage) {
+BOOL BattleViewStage_IsAnimating(BattleViewStage *stage) {
     int i;
 
     for (i = 0; i < stage->animCount; i++) {

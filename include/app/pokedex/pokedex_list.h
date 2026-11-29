@@ -22,7 +22,7 @@ enum {
 // What the list is given, 0x14 bytes
 typedef struct {
     GameData *gameData;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     // Whether the list is a search's
     u16 searched;
     u16 count;

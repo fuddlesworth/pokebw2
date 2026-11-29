@@ -47,23 +47,23 @@ enum {
 #define EASY_CHAT_INPUT_VIEW_EDIT_MESSAGE_FILE TEXT_BANK_PMS_INPUT
 
 typedef struct {
-    StrBuf *str;
+    StringBuf *str;
     const u16 *cur;
     u32 state;
     u16 param;
 } EasyChatInputViewEditParser;
 
-struct PMSIVEdit {
-    PMSInputView *vwk;
-    const PMSInputWork *mwk;
-    const PMSInputData *dwk;
+struct EasyChatInputViewEdit {
+    EasyChatInputView *vwk;
+    const EasyChatInputWork *mwk;
+    const EasyChatInputData *dwk;
     // The area's window on each screen
-    BmpWin *win[2];
+    BmpWindow *win[2];
     CellActor *cursor[2];
     // The actors that show number words, for each word place on each screen
     CellActor *numberActor[2][2];
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
     BmpCursor *bmpCursor;
     CellActorPosition wordPosition[2];
     u16 wordIndex[2];
@@ -80,31 +80,33 @@ struct PMSIVEdit {
     u32 padding1A8;
     u32 padding1AC;
     TCB *vblankTask;
-    BGWinFrame *frames;
+    BGWindowFrame *frames;
     BOOL framesDirty;
 };
 
 static void EasyChatInputViewEdit_HBlankTask(TCB *tcb, void *data);
 static void EasyChatInputViewEdit_VBlankTask(TCB *tcb, void *data);
-static void EasyChatInputViewEdit_SetupPalette(PMSIVEdit *work, ArcTool *arc);
-static void EasyChatInputViewEdit_UpdatePalette(PMSIVEdit *work);
-static void EasyChatInputViewEdit_SetupWordPosition(PMSIVEdit *work);
-static void EasyChatInputViewEdit_SetupWordActors(PMSIVEdit *work);
-static void EasyChatInputViewEdit_SetupCursorActors(PMSIVEdit *work);
-static u32 EasyChatInputViewEdit_PrintSentence(PMSIVEdit *work, BmpWin *win, u8 lcd);
-static void EasyChatInputViewEdit_ParserInit(EasyChatInputViewEditParser *parser, PMSIVEdit *work);
+static void EasyChatInputViewEdit_SetupPalette(EasyChatInputViewEdit *work, ArcTool *arc);
+static void EasyChatInputViewEdit_UpdatePalette(EasyChatInputViewEdit *work);
+static void EasyChatInputViewEdit_SetupWordPosition(EasyChatInputViewEdit *work);
+static void EasyChatInputViewEdit_SetupWordActors(EasyChatInputViewEdit *work);
+static void EasyChatInputViewEdit_SetupCursorActors(EasyChatInputViewEdit *work);
+static u32 EasyChatInputViewEdit_PrintSentence(EasyChatInputViewEdit *work, BmpWindow *win, u8 lcd);
+static void EasyChatInputViewEdit_ParserInit(EasyChatInputViewEditParser *parser, EasyChatInputViewEdit *work);
 static void EasyChatInputViewEdit_ParserEnd(EasyChatInputViewEditParser *parser);
-static u32 EasyChatInputViewEdit_ParserNext(EasyChatInputViewEditParser *parser, StrBuf *buf);
+static u32 EasyChatInputViewEdit_ParserNext(EasyChatInputViewEditParser *parser, StringBuf *buf);
 static void EasyChatInputViewEdit_GetWordRectPosition(const CellActorPosition *pos, CellActorPosition *out);
 static void EasyChatInputViewEdit_GetWordCursorPosition(const CellActorPosition *pos, CellActorPosition *out);
-static void EasyChatInputViewEdit_ClearWord(BmpWin *win, const CellActorPosition *pos);
-static void EasyChatInputViewEdit_PrintWord(PMSIVEdit *work, BmpWin *win, const CellActorPosition *pos, u16 word,
-                                            CellActor *numberActor);
-static void EasyChatInputViewEdit_SetCursorActive(PMSIVEdit *work, BOOL active);
+static void EasyChatInputViewEdit_ClearWord(BmpWindow *win, const CellActorPosition *pos);
+static void EasyChatInputViewEdit_PrintWord(EasyChatInputViewEdit *work, BmpWindow *win, const CellActorPosition *pos,
+                                            u16 word, CellActor *numberActor);
+static void EasyChatInputViewEdit_SetCursorActive(EasyChatInputViewEdit *work, BOOL active);
 static u32 EasyChatInputViewEdit_GetBGEngine(u32 bg);
 
-PMSIVEdit *EasyChatInputViewEdit_Create(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
-    PMSIVEdit *work = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(PMSIVEdit), TRUE, "pmsiv_edit.c", 211);
+EasyChatInputViewEdit *EasyChatInputViewEdit_Create(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                                    const EasyChatInputData *dwk) {
+    EasyChatInputViewEdit *work =
+        GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(EasyChatInputViewEdit), TRUE, "pmsiv_edit.c", 211);
 
     work->vwk = vwk;
     work->mwk = mwk;
@@ -126,7 +128,7 @@ PMSIVEdit *EasyChatInputViewEdit_Create(PMSInputView *vwk, const PMSInputWork *m
     return work;
 }
 
-void EasyChatInputViewEdit_Delete(PMSIVEdit *work) {
+void EasyChatInputViewEdit_Delete(EasyChatInputViewEdit *work) {
     BGWindowFrame_Delete(work->frames);
     if (work->vblankTask) {
         GFL_TCBRemove(work->vblankTask);
@@ -154,7 +156,7 @@ void EasyChatInputViewEdit_Delete(PMSIVEdit *work) {
     GFL_HeapFree(work);
 }
 
-void EasyChatInputViewEdit_SetupGraphicDatas(PMSIVEdit *work, ArcTool *arc) {
+void EasyChatInputViewEdit_SetupGraphicDatas(EasyChatInputViewEdit *work, ArcTool *arc) {
     EasyChatInputViewEdit_SetupPalette(work, arc);
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 25, 0, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 25, 4, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
@@ -183,7 +185,7 @@ static void EasyChatInputViewEdit_HBlankTask(TCB *tcb, void *data) {
 }
 
 static void EasyChatInputViewEdit_VBlankTask(TCB *tcb, void *data) {
-    PMSIVEdit *work = data;
+    EasyChatInputViewEdit *work = data;
 
     work->padding1A8 = 0;
     work->padding1AC = 0;
@@ -195,7 +197,7 @@ static void EasyChatInputViewEdit_VBlankTask(TCB *tcb, void *data) {
     }
 }
 
-void EasyChatInputViewEdit_ScrollSet(PMSIVEdit *work, BOOL up) {
+void EasyChatInputViewEdit_ScrollSet(EasyChatInputViewEdit *work, BOOL up) {
     work->scrollCount = 0;
     work->scrollUp = up;
     if (work->hblankTask) {
@@ -210,7 +212,7 @@ void EasyChatInputViewEdit_ScrollSet(PMSIVEdit *work, BOOL up) {
     work->vblankTask = GFL_VBlankTCBAdd(EasyChatInputViewEdit_VBlankTask, work, 1);
 }
 
-BOOL EasyChatInputViewEdit_ScrollWait(PMSIVEdit *work) {
+BOOL EasyChatInputViewEdit_ScrollWait(EasyChatInputViewEdit *work) {
     int step;
     int i, j;
     s16 y;
@@ -246,7 +248,7 @@ BOOL EasyChatInputViewEdit_ScrollWait(PMSIVEdit *work) {
     return FALSE;
 }
 
-static void EasyChatInputViewEdit_SetupPalette(PMSIVEdit *work, ArcTool *arc) {
+static void EasyChatInputViewEdit_SetupPalette(EasyChatInputViewEdit *work, ArcTool *arc) {
     NNSG2dPaletteData *palette;
     void *buf;
 
@@ -258,7 +260,7 @@ static void EasyChatInputViewEdit_SetupPalette(PMSIVEdit *work, ArcTool *arc) {
     GFL_HeapFree(buf);
 }
 
-static void EasyChatInputViewEdit_UpdatePalette(PMSIVEdit *work) {
+static void EasyChatInputViewEdit_UpdatePalette(EasyChatInputViewEdit *work) {
     if (EasyChatInput_GetInputMode(work->mwk) == EASY_CHAT_INPUT_MODE_SENTENCE &&
         EasyChatInput_GetSentenceType(work->mwk) < 5) {
         u32 offset = (EasyChatInput_GetSentenceType(work->mwk) + 1) * 16;
@@ -271,7 +273,7 @@ static void EasyChatInputViewEdit_UpdatePalette(PMSIVEdit *work) {
     }
 }
 
-static void EasyChatInputViewEdit_SetupWordPosition(PMSIVEdit *work) {
+static void EasyChatInputViewEdit_SetupWordPosition(EasyChatInputViewEdit *work) {
     switch (EasyChatInput_GetInputMode(work->mwk)) {
     case EASY_CHAT_INPUT_MODE_WORD:
         work->wordPosition[0].x = 104;
@@ -291,7 +293,7 @@ static void EasyChatInputViewEdit_SetupWordPosition(PMSIVEdit *work) {
     }
 }
 
-static void EasyChatInputViewEdit_SetupWordActors(PMSIVEdit *work) {
+static void EasyChatInputViewEdit_SetupWordActors(EasyChatInputViewEdit *work) {
     EasyChatInputViewObjResource res;
     int i, j;
 
@@ -304,7 +306,7 @@ static void EasyChatInputViewEdit_SetupWordActors(PMSIVEdit *work) {
     }
 }
 
-static void EasyChatInputViewEdit_SetupCursorActors(PMSIVEdit *work) {
+static void EasyChatInputViewEdit_SetupCursorActors(EasyChatInputViewEdit *work) {
     EasyChatInputViewObjResource res;
     CellActorPosition pos;
 
@@ -323,7 +325,7 @@ static void EasyChatInputViewEdit_SetupCursorActors(PMSIVEdit *work) {
     EasyChatInputViewEdit_SetCursorActive(work, TRUE);
 }
 
-void EasyChatInputViewEdit_UpdateEditArea(PMSIVEdit *work) {
+void EasyChatInputViewEdit_UpdateEditArea(EasyChatInputViewEdit *work) {
     int lcd, i;
 
     EasyChatInputViewEdit_UpdatePalette(work);
@@ -358,15 +360,15 @@ void EasyChatInputViewEdit_UpdateEditArea(PMSIVEdit *work) {
     GFL_BGSystemQueueScriptLoad(4);
 }
 
-void EasyChatInputViewEdit_GetWordArea(PMSIVEdit *work, TouchRect *rect, u32 index) {
+void EasyChatInputViewEdit_GetWordArea(EasyChatInputViewEdit *work, TouchRect *rect, u32 index) {
     rect->left = work->wordPosition[index].x - 24;
     rect->right = rect->left + 96;
     rect->top = work->wordPosition[index].y;
     rect->bottom = rect->top + 16;
 }
 
-static u32 EasyChatInputViewEdit_PrintSentence(PMSIVEdit *work, BmpWin *win, u8 lcd) {
-    StrBuf *str;
+static u32 EasyChatInputViewEdit_PrintSentence(EasyChatInputViewEdit *work, BmpWindow *win, u8 lcd) {
+    StringBuf *str;
     u16 index;
     BOOL loop;
     Font *font;
@@ -414,7 +416,7 @@ static u32 EasyChatInputViewEdit_PrintSentence(PMSIVEdit *work, BmpWin *win, u8 
     return count;
 }
 
-static void EasyChatInputViewEdit_ParserInit(EasyChatInputViewEditParser *parser, PMSIVEdit *work) {
+static void EasyChatInputViewEdit_ParserInit(EasyChatInputViewEditParser *parser, EasyChatInputViewEdit *work) {
     parser->str = EasyChatInput_GetEditSourceString(work->mwk, HEAPID_EASY_CHAT_INPUT);
     parser->cur = GFL_StringBufGetStringPtr(parser->str);
     if (*parser->cur == CHAR_COMMAND) {
@@ -428,7 +430,7 @@ static void EasyChatInputViewEdit_ParserEnd(EasyChatInputViewEditParser *parser)
     GFL_StringBufFree(parser->str);
 }
 
-static u32 EasyChatInputViewEdit_ParserNext(EasyChatInputViewEditParser *parser, StrBuf *buf) {
+static u32 EasyChatInputViewEdit_ParserNext(EasyChatInputViewEditParser *parser, StringBuf *buf) {
     const u16 *start = parser->cur;
     u32 type;
 
@@ -492,15 +494,15 @@ static void EasyChatInputViewEdit_GetWordCursorPosition(const CellActorPosition 
     out->y = pos->y + 8;
 }
 
-static void EasyChatInputViewEdit_ClearWord(BmpWin *win, const CellActorPosition *pos) {
+static void EasyChatInputViewEdit_ClearWord(BmpWindow *win, const CellActorPosition *pos) {
     CellActorPosition rectPosition;
 
     EasyChatInputViewEdit_GetWordRectPosition(pos, &rectPosition);
     GFL_BitmapFillArea(BmpWindow_GetBitmap(win), rectPosition.x, rectPosition.y, 96, 16, 14);
 }
 
-static void EasyChatInputViewEdit_PrintWord(PMSIVEdit *work, BmpWin *win, const CellActorPosition *pos, u16 word,
-                                            CellActor *numberActor) {
+static void EasyChatInputViewEdit_PrintWord(EasyChatInputViewEdit *work, BmpWindow *win, const CellActorPosition *pos,
+                                            u16 word, CellActor *numberActor) {
     Font *font = EasyChatInputView_GetFont(work->vwk);
     CellActorPosition rectPosition;
     CellActorPosition actorPosition;
@@ -529,7 +531,7 @@ static void EasyChatInputViewEdit_PrintWord(PMSIVEdit *work, BmpWin *win, const 
     }
 }
 
-static void EasyChatInputViewEdit_SetCursorActive(PMSIVEdit *work, BOOL active) {
+static void EasyChatInputViewEdit_SetCursorActive(EasyChatInputViewEdit *work, BOOL active) {
     if (work->wordCount) {
         if (active) {
             CellActor_SetSequence(work->cursor[0], 0);
@@ -552,35 +554,35 @@ static u32 EasyChatInputViewEdit_GetBGEngine(u32 bg) {
     return BGSYS_ENGINE_MAIN;
 }
 
-u32 EasyChatInputViewEdit_GetWordCount(PMSIVEdit *work) {
+u32 EasyChatInputViewEdit_GetWordCount(EasyChatInputViewEdit *work) {
     return work->wordCount;
 }
 
-u16 EasyChatInputViewEdit_GetWordIndex(PMSIVEdit *work, u32 index) {
+u16 EasyChatInputViewEdit_GetWordIndex(EasyChatInputViewEdit *work, u32 index) {
     return work->wordIndex[index];
 }
 
-void EasyChatInputViewEdit_StopCursor(PMSIVEdit *work) {
+void EasyChatInputViewEdit_StopCursor(EasyChatInputViewEdit *work) {
     EasyChatInputViewEdit_SetCursorActive(work, FALSE);
 }
 
-void EasyChatInputViewEdit_ActiveCursor(PMSIVEdit *work) {
+void EasyChatInputViewEdit_ActiveCursor(EasyChatInputViewEdit *work) {
     EasyChatInputViewEdit_SetCursorActive(work, TRUE);
 }
 
-void EasyChatInputViewEdit_VisibleCursor(PMSIVEdit *work, BOOL visible) {
+void EasyChatInputViewEdit_VisibleCursor(EasyChatInputViewEdit *work, BOOL visible) {
     CellActor_SetVisible(work->cursor[0], visible);
     CellActor_SetVisible(work->cursor[1], visible);
     EasyChatInputViewEdit_SetCursorActive(work, TRUE);
 }
 
-void EasyChatInputViewEdit_StopArrow(PMSIVEdit *work) {
+void EasyChatInputViewEdit_StopArrow(EasyChatInputViewEdit *work) {
 }
 
-void EasyChatInputViewEdit_ActiveArrow(PMSIVEdit *work) {
+void EasyChatInputViewEdit_ActiveArrow(EasyChatInputViewEdit *work) {
 }
 
-void EasyChatInputViewEdit_MoveCursor(PMSIVEdit *work, u32 pos) {
+void EasyChatInputViewEdit_MoveCursor(EasyChatInputViewEdit *work, u32 pos) {
     CellActorPosition actorPosition;
     CellActorPosition cursorPos;
 

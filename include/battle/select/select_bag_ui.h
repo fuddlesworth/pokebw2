@@ -24,8 +24,8 @@ enum {
     BATTLE_BAG_UI_USE_CANCEL = 1,
 };
 
-void BattleBagUi_CreateCursor(BBagWork *work, u8 page, int pos);
-void BattleBagUi_DeleteCursor(BBagWork *work);
-void BattleBagUi_ChangeCursorPage(BBagWork *work, u8 page, int pos);
+void BattleBagUi_CreateCursor(BattleBagWork *work, u8 page, int pos);
+void BattleBagUi_DeleteCursor(BattleBagWork *work);
+void BattleBagUi_ChangeCursorPage(BattleBagWork *work, u8 page, int pos);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_BAG_UI_H

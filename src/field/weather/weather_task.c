@@ -72,7 +72,7 @@ struct WeatherTask {
     FieldFog *fog;
     FieldLight *light;
     FieldSound *fieldSound;
-    FieldFogCtrl *fogControl;
+    FieldFogControl *fogControl;
     FieldCamera *camera;
     Field3DBg **bgs;
     u16 season;
@@ -166,7 +166,7 @@ static void WeatherTask_PlaySound(WeatherSound *sound, FieldSound *fieldSound, u
 static void WeatherTask_StopSound(WeatherSound *sound, FieldSound *fieldSound);
 
 WeatherTask *WeatherTask_Create(CellActorUnit *unit, FieldCamera *camera, FieldLight *light, FieldFog *fog,
-                                FieldFogCtrl *fogControl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
+                                FieldFogControl *fogControl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
                                 HeapID heapId) {
     WeatherTask *task = GFL_HeapAllocate(heapId, sizeof(WeatherTask), TRUE, "weather_task.c", 0x17e);
     task->unit = unit;
@@ -660,7 +660,7 @@ void WeatherTask_SetParticlePosition(WeatherObj *obj, const CellActorPosition *p
 static void WeatherTask_Reset(WeatherTask *task) {
     CellActorUnit *unit = task->unit;
     FieldFog *fog = task->fog;
-    FieldFogCtrl *fogControl = task->fogControl;
+    FieldFogControl *fogControl = task->fogControl;
     FieldLight *light = task->light;
     Field3DBg **bgs = task->bgs;
     FieldCamera *camera = task->camera;

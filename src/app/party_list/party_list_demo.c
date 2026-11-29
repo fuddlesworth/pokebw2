@@ -29,13 +29,13 @@
 // The form changes that items make on the party list, with their particles, and the checks for them. Named after
 // the ROM's string "plist_demo.c"
 
-static void PokemonListDemo_CreateParticles(PokeListWork *work, int slot, int type, int plate);
-static void PokemonListDemo_Setup(PokeListWork *work);
-static void PokemonListDemo_FreeParticles(PokeListWork *work);
-static BOOL PokemonListDemo_UpdateForm(PokeListWork *work);
-static BOOL PokemonListDemo_UpdateFusion(PokeListWork *work);
-static void PokemonListDemo_Fuse(PokeListWork *work, int form, int kyuremPosition, int partnerPosition);
-static void PokemonListDemo_Separate(PokeListWork *work, PartyPkm *kyurem);
+static void PokemonListDemo_CreateParticles(PokemonListWork *work, int slot, int type, int plate);
+static void PokemonListDemo_Setup(PokemonListWork *work);
+static void PokemonListDemo_FreeParticles(PokemonListWork *work);
+static BOOL PokemonListDemo_UpdateForm(PokemonListWork *work);
+static BOOL PokemonListDemo_UpdateFusion(PokemonListWork *work);
+static void PokemonListDemo_Fuse(PokemonListWork *work, int form, int kyuremPosition, int partnerPosition);
+static void PokemonListDemo_Separate(PokemonListWork *work, PartyPkm *kyurem);
 static void PokemonListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to);
 
 // The moves that change with Kyurem's form: Normal, White (fused with Reshiram) and Black (fused with Zekrom)
@@ -49,7 +49,7 @@ static const u8 sParticleResources[8][2] = {
     { 0x1b, 3 }, { 0x20, 2 }, { 0x1e, 4 }, { 0x1f, 3 }, { 0x22, 3 }, { 0x1c, 6 }, { 0x1d, 6 }, { 0x21, 3 },
 };
 
-void PokemonListDemo_Start(PokeListWork *work) {
+void PokemonListDemo_Start(PokemonListWork *work) {
     work->demoTimer = 0;
     GFL_BGSystemSetBGEnabled(0, FALSE);
     PokemonList_ReleaseBG0(work);
@@ -59,8 +59,8 @@ void PokemonListDemo_Start(PokeListWork *work) {
     work->demoStep = PARTY_LIST_DEMO_STEP_START;
 }
 
-void PokemonListDemo_End(PokeListWork *work) {
-    void (*doneFunction)(PokeListWork *work) = PokemonList_MessageDoneExit;
+void PokemonListDemo_End(PokemonListWork *work) {
+    void (*doneFunction)(PokemonListWork *work) = PokemonList_MessageDoneExit;
 
     PokemonListDemo_FreeParticles(work);
     PokemonList_Exit3D(work);
@@ -87,7 +87,7 @@ void PokemonListDemo_End(PokeListWork *work) {
     }
 }
 
-void PokemonListDemo_Update(PokeListWork *work) {
+void PokemonListDemo_Update(PokemonListWork *work) {
     BOOL done = FALSE;
 
     switch (work->demo) {
@@ -113,7 +113,7 @@ void PokemonListDemo_Update(PokeListWork *work) {
 }
 
 // Starts particle effect type in particle slot 0 or 1, over the plate's Pokémon
-static void PokemonListDemo_CreateParticles(PokeListWork *work, int slot, int type, int plate) {
+static void PokemonListDemo_CreateParticles(PokemonListWork *work, int slot, int type, int plate) {
     const u8 *res = sParticleResources[type];
     void *resource = Particle_ReadResource(0x4b, res[0], work->heapId);
     CellActorPosition pos;
@@ -136,7 +136,7 @@ static void PokemonListDemo_CreateParticles(PokeListWork *work, int slot, int ty
     }
 }
 
-static void PokemonListDemo_Setup(PokeListWork *work) {
+static void PokemonListDemo_Setup(PokemonListWork *work) {
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -188,7 +188,7 @@ static void PokemonListDemo_Setup(PokeListWork *work) {
     }
 }
 
-static void PokemonListDemo_FreeParticles(PokeListWork *work) {
+static void PokemonListDemo_FreeParticles(PokemonListWork *work) {
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -202,7 +202,7 @@ static void PokemonListDemo_FreeParticles(PokeListWork *work) {
 }
 
 // A form change on one plate: the effect, the new form, then the cry
-static BOOL PokemonListDemo_UpdateForm(PokeListWork *work) {
+static BOOL PokemonListDemo_UpdateForm(PokemonListWork *work) {
     switch (work->demoStep) {
     case PARTY_LIST_FORM_STEP_START:
         GFL_BGSystemSetBGEnabled(0, TRUE);
@@ -235,7 +235,7 @@ static BOOL PokemonListDemo_UpdateForm(PokeListWork *work) {
 }
 
 // Kyurem fusing or separating: the effect, a white wipe while the party changes, then the cry
-static BOOL PokemonListDemo_UpdateFusion(PokeListWork *work) {
+static BOOL PokemonListDemo_UpdateFusion(PokemonListWork *work) {
     int i;
 
     switch (work->demoStep) {
@@ -340,7 +340,7 @@ static BOOL PokemonListDemo_UpdateFusion(PokeListWork *work) {
 
 // The Griseous Orb given to a Giratina in its Altered Forme. Like the other checks but the Reveal Glass's, this one
 // checks wk->pkm, not pkm
-BOOL PokemonListDemo_CanBecomeOrigin(PokeListWork *work, PartyPkm *pkm) {
+BOOL PokemonListDemo_CanBecomeOrigin(PokemonListWork *work, PartyPkm *pkm) {
     BOOL result = FALSE;
 
     if (PokemonParty_GetParam(work->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_GIRATINA) {
@@ -355,13 +355,13 @@ BOOL PokemonListDemo_CanBecomeOrigin(PokeListWork *work, PartyPkm *pkm) {
     return result;
 }
 
-void PokemonListDemo_SetOrigin(PokeListWork *work, PartyPkm *pkm) {
+void PokemonListDemo_SetOrigin(PokemonListWork *work, PartyPkm *pkm) {
     PokemonParty_ChangeForme(pkm, 1);
     addPkmToDex(work->param->pokedex, pkm);
 }
 
 // The Griseous Orb taken from a Giratina in its Origin Forme
-BOOL PokemonListDemo_CanBecomeAltered(PokeListWork *work, PartyPkm *pkm) {
+BOOL PokemonListDemo_CanBecomeAltered(PokemonListWork *work, PartyPkm *pkm) {
     BOOL result = FALSE;
 
     if (PokemonParty_GetParam(work->pkm, PKM_PARAM_ITEM, NULL) == ITEM_GRISEOUS_ORB) {
@@ -376,13 +376,13 @@ BOOL PokemonListDemo_CanBecomeAltered(PokeListWork *work, PartyPkm *pkm) {
     return result;
 }
 
-void PokemonListDemo_SetAltered(PokeListWork *work, PartyPkm *pkm) {
+void PokemonListDemo_SetAltered(PokemonListWork *work, PartyPkm *pkm) {
     PokemonParty_ChangeForme(pkm, 0);
     addPkmToDex(work->param->pokedex, pkm);
 }
 
 // The Gracidea, used on a Shaymin in its Land Forme that has met the player in a fateful encounter, in the day
-BOOL PokemonListDemo_CanBecomeSky(PokeListWork *work, PartyPkm *pkm) {
+BOOL PokemonListDemo_CanBecomeSky(PokemonListWork *work, PartyPkm *pkm) {
     BOOL result = FALSE;
     u8 start;
     u8 end;
@@ -416,12 +416,12 @@ BOOL PokemonListDemo_CanBecomeSky(PokeListWork *work, PartyPkm *pkm) {
     return TRUE;
 }
 
-void PokemonListDemo_SetSky(PokeListWork *work, PartyPkm *pkm) {
+void PokemonListDemo_SetSky(PokemonListWork *work, PartyPkm *pkm) {
     PokemonParty_ChangeForme(pkm, 1);
     addPkmToDex(work->param->pokedex, pkm);
 }
 
-u32 PokemonListDemo_CheckFuse(PokeListWork *work, PartyPkm *pkm) {
+u32 PokemonListDemo_CheckFuse(PokemonListWork *work, PartyPkm *pkm) {
     u32 result = PARTY_LIST_FUSION_CHECK_CAN_FUSE;
 
     if (PokemonParty_GetParam(work->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_KYUREM) {
@@ -436,7 +436,7 @@ u32 PokemonListDemo_CheckFuse(PokeListWork *work, PartyPkm *pkm) {
     return result;
 }
 
-u32 PokemonListDemo_CheckSeparate(PokeListWork *work, PartyPkm *pkm) {
+u32 PokemonListDemo_CheckSeparate(PokemonListWork *work, PartyPkm *pkm) {
     u32 result = PARTY_LIST_FUSION_CHECK_PARTY_FULL;
 
     if (PokemonParty_GetParam(work->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_KYUREM) {
@@ -452,7 +452,7 @@ u32 PokemonListDemo_CheckSeparate(PokeListWork *work, PartyPkm *pkm) {
 }
 
 // Kyurem takes form 1 (White) or 2 (Black) from the partner, which leaves the party for the save
-static void PokemonListDemo_Fuse(PokeListWork *work, int form, int kyuremPosition, int partnerPosition) {
+static void PokemonListDemo_Fuse(PokemonListWork *work, int form, int kyuremPosition, int partnerPosition) {
     PartyPkm *kyurem = PokemonParty_GetPkm(work->param->party, kyuremPosition);
 
     ReshiramZekromSave_SetPkm(work->param->reshiramZekrom, PokemonParty_GetPkm(work->param->party, partnerPosition));
@@ -465,7 +465,7 @@ static void PokemonListDemo_Fuse(PokeListWork *work, int form, int kyuremPositio
     ShortcutSave_SwitchDNASplicers(work->param->shortcut, 7);
 }
 
-static void PokemonListDemo_Separate(PokeListWork *work, PartyPkm *kyurem) {
+static void PokemonListDemo_Separate(PokemonListWork *work, PartyPkm *kyurem) {
     PokemonListDemo_ChangeKyuremMoves(kyurem, PokemonParty_GetParam(kyurem, PKM_PARAM_FORM, NULL), 0);
     PokemonParty_ChangeForme(kyurem, 0);
     PokemonParty_AddPkm(work->param->party, ReshiramZekromSave_GetPkm(work->param->reshiramZekrom));
@@ -502,7 +502,7 @@ static void PokemonListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to) {
 }
 
 // The Reveal Glass, used on Tornadus, Thundurus or Landorus
-BOOL PokemonListDemo_CanBecomeTherian(PokeListWork *work, PartyPkm *pkm) {
+BOOL PokemonListDemo_CanBecomeTherian(PokemonListWork *work, PartyPkm *pkm) {
     BOOL result = FALSE;
     u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
 
@@ -512,7 +512,7 @@ BOOL PokemonListDemo_CanBecomeTherian(PokeListWork *work, PartyPkm *pkm) {
     return TRUE;
 }
 
-void PokemonListDemo_ToggleTherian(PokeListWork *work, PartyPkm *pkm) {
+void PokemonListDemo_ToggleTherian(PokemonListWork *work, PartyPkm *pkm) {
     u16 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
 
     PokemonParty_ChangeForme(pkm, form ^ 1);

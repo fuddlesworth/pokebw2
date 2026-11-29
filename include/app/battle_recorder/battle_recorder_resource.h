@@ -34,25 +34,27 @@ typedef struct {
 } BattleRecorderResourceObjData;
 
 // isUseColor is FALSE in the Global Link's modes, which have their own color
-BrRes *BattleRecorderResource_Init(u32 color, BOOL isUseColor, HeapID heapId);
-void BattleRecorderResource_Exit(BrRes *p_work);
-void BattleRecorderResource_LoadBG(BrRes *p_work, u32 bgID, HeapID heapId);
-void BattleRecorderResource_UnloadBG(BrRes *p_work, u32 bgID);
-void BattleRecorderResource_LoadOBJ(BrRes *p_work, u32 objID, HeapID heapId);
-void BattleRecorderResource_UnloadOBJ(BrRes *p_work, u32 objID);
+BattleRecorderResource *BattleRecorderResource_Init(u32 color, BOOL isUseColor, HeapID heapId);
+void BattleRecorderResource_Exit(BattleRecorderResource *p_work);
+void BattleRecorderResource_LoadBG(BattleRecorderResource *p_work, u32 bgID, HeapID heapId);
+void BattleRecorderResource_UnloadBG(BattleRecorderResource *p_work, u32 bgID);
+void BattleRecorderResource_LoadOBJ(BattleRecorderResource *p_work, u32 objID, HeapID heapId);
+void BattleRecorderResource_UnloadOBJ(BattleRecorderResource *p_work, u32 objID);
 // Whether the resource is loaded, and if it is, its data
-BOOL BattleRecorderResource_GetObjData(const BrRes *p_work, u32 objID, BattleRecorderResourceObjData *p_data);
+BOOL BattleRecorderResource_GetObjData(const BattleRecorderResource *p_work, u32 objID,
+                                       BattleRecorderResourceObjData *p_data);
 // The palettes of the player's color, for CELL_ACTOR_VRAM_MAIN or CELL_ACTOR_VRAM_SUB
-void BattleRecorderResource_LoadCommonPltt(BrRes *p_work, u32 vramType, HeapID heapId);
-void BattleRecorderResource_UnloadCommonPltt(BrRes *p_work, u32 vramType);
-Font *BattleRecorderResource_GetFont(const BrRes *p_work);
-MsgData *BattleRecorderResource_GetMessageData(const BrRes *p_work);
-WordSet *BattleRecorderResource_GetWordSet(const BrRes *p_work);
+void BattleRecorderResource_LoadCommonPltt(BattleRecorderResource *p_work, u32 vramType, HeapID heapId);
+void BattleRecorderResource_UnloadCommonPltt(BattleRecorderResource *p_work, u32 vramType);
+Font *BattleRecorderResource_GetFont(const BattleRecorderResource *p_work);
+MessageData *BattleRecorderResource_GetMessageData(const BattleRecorderResource *p_work);
+WordSet *BattleRecorderResource_GetWordSet(const BattleRecorderResource *p_work);
 // The fade color of the player's color
-u16 BattleRecorderResource_GetFadeColor(const BrRes *p_work);
-void BattleRecorderResource_SetColor(BrRes *p_work, u32 color);
-u32 BattleRecorderResource_GetColor(const BrRes *p_work);
-void BattleRecorderResource_LoadColorPlttToFade(BrRes *p_work, BrFade *fade, HeapID heapId);
+u16 BattleRecorderResource_GetFadeColor(const BattleRecorderResource *p_work);
+void BattleRecorderResource_SetColor(BattleRecorderResource *p_work, u32 color);
+u32 BattleRecorderResource_GetColor(const BattleRecorderResource *p_work);
+void BattleRecorderResource_LoadColorPlttToFade(BattleRecorderResource *p_work, BattleRecorderFade *fade,
+                                                HeapID heapId);
 
 #define BATTLE_RECORDER_POKESEARCH_BG_LETTER 0x14
 

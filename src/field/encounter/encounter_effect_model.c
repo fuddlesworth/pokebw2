@@ -99,7 +99,7 @@ GameEvent *EncounterEffectModel_Create(GameSystem *gsys, Field *field, u32 model
     return event;
 }
 
-void EncounterEffectModel_Render(EncEff *effect) {
+void EncounterEffectModel_Render(EncounterEffect *effect) {
     EncounterModelWork *work = EncounterEffect_GetWorkArea(effect);
 
     GFL_G3DAnimMdlDrawHeadless(work->actor);

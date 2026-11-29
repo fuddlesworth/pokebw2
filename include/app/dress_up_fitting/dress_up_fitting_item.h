@@ -70,11 +70,11 @@ DressUpFittingItemNode *DressUpFittingItemList_GetHead(DressUpFittingItemList *l
 u16 DressUpFittingItemList_GetCount(DressUpFittingItemList *list);
 BOOL DressUpFittingItemList_IsFull(DressUpFittingItemList *list);
 // Makes a node that shows an entry's prop at a position of the scene
-DressUpFittingItemNode *DressUpFittingItemNode_Create(HeapID heapId, MusItemDrawSys *sys,
+DressUpFittingItemNode *DressUpFittingItemNode_Create(HeapID heapId, MusicalItemDrawSystem *sys,
                                                       DressUpFittingItemEntry *entry, const VecFx32 *pos);
-void DressUpFittingItemNode_Delete(DressUpFittingItemNode *node, MusItemDrawSys *sys);
+void DressUpFittingItemNode_Delete(DressUpFittingItemNode *node, MusicalItemDrawSystem *sys);
 // Shows another entry's prop
-void DressUpFittingItemNode_ChangeEntry(DressUpFittingItemNode *node, MusItemDrawSys *sys,
+void DressUpFittingItemNode_ChangeEntry(DressUpFittingItemNode *node, MusicalItemDrawSystem *sys,
                                         DressUpFittingItemEntry *entry);
 DressUpFittingItemNode *DressUpFittingItemNode_GetNext(DressUpFittingItemNode *node);
 DressUpFittingItemEntry *DressUpFittingItemNode_GetEntry(DressUpFittingItemNode *node);

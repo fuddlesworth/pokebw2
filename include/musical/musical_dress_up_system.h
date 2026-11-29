@@ -12,11 +12,11 @@
 typedef struct {
     // Overlay 211's communication work, or NULL
     MusCommWork *comm;
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
     MusicalSave *save;
 } MusicalDressUpParam;
 
-MusicalDressUpParam *MusicalDressUpParam_Create(HeapID heapId, MusicalPoke *pokemon, SaveControl *save);
+MusicalDressUpParam *MusicalDressUpParam_Create(HeapID heapId, MusicalPokemon *pokemon, SaveControl *save);
 void MusicalDressUpParam_Free(MusicalDressUpParam *param);
 
 extern GameProcFunctions MUSICAL_DRESS_UP_PROC_FUNCTIONS;

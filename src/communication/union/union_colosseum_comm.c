@@ -179,7 +179,7 @@ static void Colosseum_RecvParty(int netId, int size, const void *data, void *wor
     }
 }
 
-BOOL Colosseum_SendParty(const PokeParty *party) {
+BOOL Colosseum_SendParty(const PokemonParty *party) {
     NetHandle *handle = NetHandle_GetOwn();
 
     return GFL_NetSendCommandToMachine(handle, GFL_NET_NETID_SERVER, COLOSSEUM_COMMAND_PARTY,

@@ -14,7 +14,7 @@
 #include "nitro/os.h"
 
 // A BG of either engine
-struct BGSysBG {
+struct BGSystemBG {
     // The screen buffer, which is copied to VRAM at screenOffset map entries, or NULL
     void *screen;
     u32 screenSize;
@@ -33,15 +33,15 @@ struct BGSysBG {
     int centerY;
 };
 
-struct BGSys {
+struct BGSystem {
     HeapID heapId;
     u16 unused;
     // The BGs, as bits, whose transform or screen buffer is sent at the next update
     u16 transformRequests;
     u16 screenRequests;
-    BGSysBG bgs[BGSYS_BG_COUNT];
+    BGSystemBG bgs[BGSYS_BG_COUNT];
     // The characters allocated in each engine's BG VRAM, in blocks of 0x20 bytes, which hold the screens too
-    AreaMan *charAreas[2];
+    AreaManager *charAreas[2];
     // Where each BG's characters and screen are in VRAM, in bytes, and the size of its characters
     u32 charBase[BGSYS_BG_COUNT];
     u32 screenBase[BGSYS_BG_COUNT];
@@ -50,7 +50,7 @@ struct BGSys {
 
 static u8 GFL_BGSystemCalculationScreenSizeMode(u8 resolution, u8 mode);
 static void GFL_BGSystemGetTileDimensions(u8 resolution, u8 *width, u8 *height);
-static void GFL_BGSystemAdjustBGMoveCoord(BGSysBG *bg, u32 op, int value);
+static void GFL_BGSystemAdjustBGMoveCoord(BGSystemBG *bg, u32 op, int value);
 static void GFL_BGSystemSetBGTransformIdentity(u8 bg);
 static void GFL_BGSystemTransferUncomp(const void *src, void *dest, u32 size);
 static void GFL_BGSystemUploadScript(u8 bg, const void *src, u32 offset, u32 size);
@@ -58,31 +58,31 @@ static void GFL_BGSystemLoadCharCore(u8 bg, const void *src, u32 size, u32 offse
 static void GFL_BGSystemUploadChar(u8 bg, const void *src, u32 offset, u32 size);
 static u16 GFL_BGSystemConvCoordsToTileIndex(u8 x, u8 y, u8 resolution);
 static u16 GFL_BGSystemConvCoordsToTileIndexEx(u8 x, u8 y, u8 width, u8 height);
-static void GFL_BGSystemLoadScriptArea_TEXT(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
+static void GFL_BGSystemLoadScriptArea_TEXT(BGSystemBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
                                             u8 srcY, u8 srcWidth, u8 srcHeight, u8 large);
-static void GFL_BGSystemLoadScriptArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u8 *src, u8 srcX,
+static void GFL_BGSystemLoadScriptArea_AFFINE(BGSystemBG *bg, u8 x, u8 y, u8 width, u8 height, const u8 *src, u8 srcX,
                                               u8 srcY, u8 srcWidth, u8 srcHeight, u8 large);
-static void GFL_BGSystemLoadScriptArea_EXTENDED(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
-                                                u8 srcY, u8 srcWidth, u8 srcHeight, u8 large);
-static void GFL_BGSystemFillScriptArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
-static void GFL_BGSystemFillScriptArea_AFFINE(BGSysBG *bg, u8 tile, u8 x, u8 y, u8 width, u8 height);
-static void GFL_BGSystemFillScriptArea_EXTENDED(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
+static void GFL_BGSystemLoadScriptArea_EXTENDED(BGSystemBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src,
+                                                u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 large);
+static void GFL_BGSystemFillScriptArea_TEXT(BGSystemBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
+static void GFL_BGSystemFillScriptArea_AFFINE(BGSystemBG *bg, u8 tile, u8 x, u8 y, u8 width, u8 height);
+static void GFL_BGSystemFillScriptArea_EXTENDED(BGSystemBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
 static void GFL_BGSystemAllocScreen(u8 bg, u32 offset, u32 size);
 static void GFL_BGSystemFreeScreenMemory(u8 bg, u32 offset, u32 size);
 static void GFL_BGSystemFlipTile(u8 flip, u8 *tile, u32 heapId);
-static void GFL_BGSystemAdjustBGRotateCoord(BGSysBG *bg, u32 op, u16 value);
-static void GFL_BGSystemAdjustBGScaleCoord(BGSysBG *bg, u32 op, fx32 value);
-static void GFL_BGSystemAdjustBGOriginCoord(BGSysBG *bg, u32 op, int value);
+static void GFL_BGSystemAdjustBGRotateCoord(BGSystemBG *bg, u32 op, u16 value);
+static void GFL_BGSystemAdjustBGScaleCoord(BGSystemBG *bg, u32 op, fx32 value);
+static void GFL_BGSystemAdjustBGOriginCoord(BGSystemBG *bg, u32 op, int value);
 static void GFL_BGSystemFlushTransform(void);
 static void GFL_BGSystemLoadQueuedScreens(void);
 
-static BGSys *sBGSystem;
+static BGSystem *sBGSystem;
 
 void GFL_BGSystemCreate(HeapID heapId) {
     int i;
 
-    sBGSystem = GFL_HeapAllocate(heapId, sizeof(BGSys), FALSE, "bg_sys.c", 134);
-    MI_CpuFill8(sBGSystem, 0, sizeof(BGSys));
+    sBGSystem = GFL_HeapAllocate(heapId, sizeof(BGSystem), FALSE, "bg_sys.c", 134);
+    MI_CpuFill8(sBGSystem, 0, sizeof(BGSystem));
     sBGSystem->heapId = heapId;
     sBGSystem->transformRequests = 0;
     sBGSystem->screenRequests = 0;
@@ -113,7 +113,7 @@ u32 GFL_BGSystemAllocChar(u32 bg, u32 size, u32 fromEnd) {
     u32 count;
     u32 partial;
     u32 tiles;
-    AreaMan *area;
+    AreaManager *area;
     u32 pos;
 
     tileSize = GFL_BGSystemGetBGBytesPerTile(bg);
@@ -136,7 +136,7 @@ u32 GFL_BGSystemAllocChar(u32 bg, u32 size, u32 fromEnd) {
 BOOL GFL_BGSystemAllocCharAt(u32 bg, u32 pos, u32 size) {
     u32 tileSize = GFL_BGSystemGetBGBytesPerTile(bg);
     u32 start = sBGSystem->charBase[bg] / tileSize;
-    AreaMan *area =
+    AreaManager *area =
         bg < BGSYS_BG_SUB ? sBGSystem->charAreas[BGSYS_ENGINE_MAIN] : sBGSystem->charAreas[BGSYS_ENGINE_SUB];
 
     return GFL_AreaManagerSetBits(area, start + pos, size);
@@ -1193,7 +1193,7 @@ static void GFL_BGSystemGetTileDimensions(u8 resolution, u8 *width, u8 *height) 
     }
 }
 
-static void GFL_BGSystemAdjustBGMoveCoord(BGSysBG *bg, u32 op, int value) {
+static void GFL_BGSystemAdjustBGMoveCoord(BGSystemBG *bg, u32 op, int value) {
     switch (op) {
     case BG_MOVE_SET_X:
         bg->x = value;
@@ -1296,7 +1296,7 @@ static void GFL_BGSystemUploadChar(u8 bg, const void *src, u32 offset, u32 size)
     }
 }
 
-static void GFL_BGSystemLoadScriptArea_TEXT(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
+static void GFL_BGSystemLoadScriptArea_TEXT(BGSystemBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
                                             u8 srcY, u8 srcWidth, u8 srcHeight, u8 large) {
     u16 *screen = bg->screen;
     u8 tilesX;
@@ -1335,7 +1335,7 @@ static void GFL_BGSystemLoadScriptArea_TEXT(BGSysBG *bg, u8 x, u8 y, u8 width, u
     }
 }
 
-static void GFL_BGSystemLoadScriptArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u8 *src, u8 srcX,
+static void GFL_BGSystemLoadScriptArea_AFFINE(BGSystemBG *bg, u8 x, u8 y, u8 width, u8 height, const u8 *src, u8 srcX,
                                               u8 srcY, u8 srcWidth, u8 srcHeight, u8 large) {
     u8 *screen = bg->screen;
     u8 tilesX;
@@ -1376,8 +1376,8 @@ static void GFL_BGSystemLoadScriptArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width,
     }
 }
 
-static void GFL_BGSystemLoadScriptArea_EXTENDED(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
-                                                u8 srcY, u8 srcWidth, u8 srcHeight, u8 large) {
+static void GFL_BGSystemLoadScriptArea_EXTENDED(BGSystemBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src,
+                                                u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 large) {
     u16 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1414,7 +1414,7 @@ static void GFL_BGSystemLoadScriptArea_EXTENDED(BGSysBG *bg, u8 x, u8 y, u8 widt
     }
 }
 
-static void GFL_BGSystemFillScriptArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette) {
+static void GFL_BGSystemFillScriptArea_TEXT(BGSystemBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette) {
     u16 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1446,7 +1446,7 @@ static void GFL_BGSystemFillScriptArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u
     }
 }
 
-static void GFL_BGSystemFillScriptArea_AFFINE(BGSysBG *bg, u8 tile, u8 x, u8 y, u8 width, u8 height) {
+static void GFL_BGSystemFillScriptArea_AFFINE(BGSystemBG *bg, u8 tile, u8 x, u8 y, u8 width, u8 height) {
     u8 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1470,7 +1470,7 @@ static void GFL_BGSystemFillScriptArea_AFFINE(BGSysBG *bg, u8 tile, u8 x, u8 y, 
     }
 }
 
-static void GFL_BGSystemFillScriptArea_EXTENDED(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette) {
+static void GFL_BGSystemFillScriptArea_EXTENDED(BGSystemBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette) {
     u16 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1597,7 +1597,7 @@ static void GFL_BGSystemFlipTile(u8 flip, u8 *tile, u32 heapId) {
     GFL_HeapFree(buf);
 }
 
-static void GFL_BGSystemAdjustBGRotateCoord(BGSysBG *bg, u32 op, u16 value) {
+static void GFL_BGSystemAdjustBGRotateCoord(BGSystemBG *bg, u32 op, u16 value) {
     switch (op) {
     case BG_ROTATE_SET:
         bg->rotation = value;
@@ -1611,7 +1611,7 @@ static void GFL_BGSystemAdjustBGRotateCoord(BGSysBG *bg, u32 op, u16 value) {
     }
 }
 
-static void GFL_BGSystemAdjustBGScaleCoord(BGSysBG *bg, u32 op, fx32 value) {
+static void GFL_BGSystemAdjustBGScaleCoord(BGSystemBG *bg, u32 op, fx32 value) {
     switch (op) {
     case BG_SCALE_SET_X:
         bg->scaleX = value;
@@ -1634,7 +1634,7 @@ static void GFL_BGSystemAdjustBGScaleCoord(BGSysBG *bg, u32 op, fx32 value) {
     }
 }
 
-static void GFL_BGSystemAdjustBGOriginCoord(BGSysBG *bg, u32 op, int value) {
+static void GFL_BGSystemAdjustBGOriginCoord(BGSystemBG *bg, u32 op, int value) {
     switch (op) {
     case BG_CENTER_SET_X:
         bg->centerX = value;

@@ -51,7 +51,7 @@ typedef struct {
 
 struct BeaconSearchWork {
     GameData *gameData;
-    GameCommSys *commSystem;
+    GameCommSystem *commSystem;
     // 0 once the network ended, 1 once it started, 2 once the scan is set up
     int state;
     // Set by the network's error callback
@@ -62,7 +62,7 @@ struct BeaconSearchWork {
     u32 timer;
     BeaconSearchBeacon beacon;
     BeaconSearchFound found;
-    WihDwcWork *wirelessScanDwc;
+    WirelessScanDwcWork *wirelessScanDwc;
 };
 
 static void GameBeaconSearch_OnNetInit(void *work);
@@ -70,7 +70,7 @@ static void GameBeaconSearch_OnNetExit(void *work);
 static BeaconSearchFound *GameBeaconSearch_ScanBeacons(BeaconSearchWork *work, int *index);
 static BeaconSearchBeacon *GameBeaconSearch_FindJoinableBeacon(BeaconSearchWork *work, int *index);
 static void *GameBeaconSearch_GetSendBeacon(void *work);
-static void GameBeaconSearch_SetupBeacon(BeaconSearchBeacon *beacon, GameData *gameData, GameCommSys *commSystem);
+static void GameBeaconSearch_SetupBeacon(BeaconSearchBeacon *beacon, GameData *gameData, GameCommSystem *commSystem);
 static int GameBeaconSearch_GetBeaconSize(void *work);
 static BOOL GameBeaconSearch_AcceptAnyBeacon(u32 a, u32 b);
 static void GameBeaconSearch_OnNetError(NetHandle *handle, int error, void *work);
@@ -121,7 +121,7 @@ static const GFLNetInitData sGameBeaconSearchNetInit = {
 void *GameBeaconSearch_Init(u32 *seq, void *param) {
     GameSystem *gsys = param;
     GameData *gameData = GSYS_GetGameData(gsys);
-    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *commSystem = GSYS_GetGameCommSystem(gsys);
     BeaconSearchWork *work =
         GFL_HeapAllocate(HEAPID_TRIAL_HOUSE, sizeof(BeaconSearchWork), TRUE, "game_beacon_search.c", 157);
 
@@ -193,7 +193,7 @@ static void GameBeaconSearch_OnNetExit(void *work) {
 void GameBeaconSearch_Main(u32 *seq, void *param, void *work) {
     GameSystem *gsys = param;
     BeaconSearchWork *search = work;
-    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *commSystem = GSYS_GetGameCommSystem(gsys);
     GameData *gameData = GSYS_GetGameData(gsys);
     int index = 0;
     BeaconSearchFound *found;
@@ -305,7 +305,7 @@ static void *GameBeaconSearch_GetSendBeacon(void *work) {
     return &search->beacon;
 }
 
-static void GameBeaconSearch_SetupBeacon(BeaconSearchBeacon *beacon, GameData *gameData, GameCommSys *commSystem) {
+static void GameBeaconSearch_SetupBeacon(BeaconSearchBeacon *beacon, GameData *gameData, GameCommSystem *commSystem) {
     BOOL lidOpen = FALSE;
     BOOL flag;
 

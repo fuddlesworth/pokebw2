@@ -87,7 +87,7 @@ void GtsNegotiationDisplay_CreateTouchBar(GtsNegotiationDisplay *disp, u32 objPa
 TouchBar *GtsNegotiationDisplay_GetTouchBar(GtsNegotiationDisplay *disp);
 void GtsNegotiationDisplay_FreeTouchBar(GtsNegotiationDisplay *disp);
 // Puts the cursor at a GTSNEGO_CURSOR_*, the search button being lit instead of it
-void GtsNegotiationDisplay_SetCursor(GtsNegotiationDisplay *disp, AppTaskMenuWin *button, int cursor);
+void GtsNegotiationDisplay_SetCursor(GtsNegotiationDisplay *disp, AppTaskMenuWindow *button, int cursor);
 // Plays the cursor's animation of a press, and whether it has ended
 BOOL GtsNegotiationDisplay_PressCursor(GtsNegotiationDisplay *disp, int cursor);
 BOOL GtsNegotiationDisplay_IsCursorPressDone(GtsNegotiationDisplay *disp);
@@ -164,7 +164,7 @@ void GtsNegotiationMessage_SetMyKind(GtsNegotiationMessage *msg, int kind);
 void GtsNegotiationMessage_SetWantKind(GtsNegotiationMessage *msg, int kind);
 void GtsNegotiationMessage_HideMenu(GtsNegotiationMessage *msg);
 // A button at the bottom of the lower screen
-AppTaskMenuWin *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u32 messageNumber);
+AppTaskMenuWindow *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u32 messageNumber);
 void GtsNegotiationMessage_PrintHeading(GtsNegotiationMessage *msg, u32 messageNumber);
 void GtsNegotiationMessage_PrintLocation(GtsNegotiationMessage *msg, PlayerInfo *partner);
 void GtsNegotiationMessage_ClearLocation(GtsNegotiationMessage *msg);
@@ -182,7 +182,7 @@ void GtsNegotiationMessage_FreeMenu(AppTaskMenu *menu);
 // The partner's greeting
 void GtsNegotiationMessage_CreateEasyChatDraw(GtsNegotiationMessage *msg, GtsNegotiationDisplay *disp);
 void GtsNegotiationMessage_FreeEasyChatDraw(GtsNegotiationMessage *msg);
-void GtsNegotiationMessage_PrintPhrase(GtsNegotiationMessage *msg, PMSData *phrase);
+void GtsNegotiationMessage_PrintPhrase(GtsNegotiationMessage *msg, EasyChatData *phrase);
 void GtsNegotiationMessage_PrintTitle(GtsNegotiationMessage *msg, u32 messageNumber);
 // The search's cancel button
 void GtsNegotiationMessage_CreateCancelButton(GtsNegotiationMessage *msg, ButtonManagerCallback callback, void *work);

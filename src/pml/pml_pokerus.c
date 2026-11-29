@@ -12,9 +12,9 @@
 #define POKERUS_DAYS_MASK 0xf
 #define POKERUS_STRAIN_MASK 0xf0
 
-static u32 pokerusBitmaskForPartyPKM(PokeParty *party);
+static u32 pokerusBitmaskForPartyPKM(PokemonParty *party);
 
-void pokerusHandler(PokeParty *party) {
+void pokerusHandler(PokemonParty *party) {
     u32 count = PokemonParty_GetPkmCount(party);
     u16 chance = GFL_RandomMTRange(0x10000);
     u32 infected = pokerusBitmaskForPartyPKM(party);
@@ -44,7 +44,7 @@ void pokerusHandler(PokeParty *party) {
     }
 }
 
-void pokerusDecay(PokeParty *party, s32 days) {
+void pokerusDecay(PokemonParty *party, s32 days) {
     PartyPkm *pkm;
     int i;
     int count = PokemonParty_GetPkmCount(party);
@@ -69,7 +69,7 @@ void pokerusDecay(PokeParty *party, s32 days) {
     }
 }
 
-void pokerusSpread(PokeParty *party) {
+void pokerusSpread(PokemonParty *party) {
     int count = PokemonParty_GetPkmCount(party);
     int i;
 
@@ -101,7 +101,7 @@ void pokerusSpread(PokeParty *party) {
 }
 
 // A bit for each Pokémon of the party that has, or has had, Pokérus
-static u32 pokerusBitmaskForPartyPKM(PokeParty *party) {
+static u32 pokerusBitmaskForPartyPKM(PokemonParty *party) {
     int i;
     u32 mask = 0;
     int count = PokemonParty_GetPkmCount(party);

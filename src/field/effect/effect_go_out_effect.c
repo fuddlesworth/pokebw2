@@ -78,7 +78,7 @@ void FieldLensFlare_Free(FieldLensFlare *lensFlare) {
 
 void FieldLensFlare_Update(FieldLensFlare *lensFlare, FieldCamera *camera) {
     s32 i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     BOOL finished;
 
     if (lensFlare->effectId == LENS_FLARE_NONE) {

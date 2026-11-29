@@ -138,7 +138,7 @@ GameEvent *GimmickHumilau_CreateJumpEvent(GameSystem *gsys, u16 actorId, u16 x, 
 
 static void GimmickHumilau_LoadSplash(GimmickWork *work) {
     u32 i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     SRTMatrix *matrix;
 
     LoadFieldExpandObjData(work->system, &sSceneSetup, 0);
@@ -167,7 +167,7 @@ static void GimmickHumilau_StepAnimations(GimmickWork *work) {
 // Shows an actor and plays its animations once from the start
 static void GimmickHumilau_PlayActor(FieldExpObjSystem *system, u16 actor) {
     u32 i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     FieldExpObj_SetActorHidden(system, 0, actor, FALSE);
     for (i = 0; i < NELEMS(sAnimations); i++) {

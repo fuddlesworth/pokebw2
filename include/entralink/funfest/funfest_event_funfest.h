@@ -12,15 +12,15 @@
 #define OVERLAY_FUNFEST_MISSION OVERLAY_ID(157)
 
 // What the start, the message and the mission's window are given, built by ov033's event_funfest_mission.c
-struct FestMissionEventArgs {
-    FestMissionConfig config;
+struct FunfestMissionEventArgs {
+    FunfestMissionConfig config;
     // Nonzero when the player joins another's mission, 0 when the player hosts it
     u32 joined;
     // Which message EventFunfestMissionMessage_Create shows, from message 4
     u32 messageType;
 };
 
-// GameEventProviders. args is a FestMissionEventArgs for the start, the message and the mission's window
+// GameEventProviders. args is a FunfestMissionEventArgs for the start, the message and the mission's window
 GameEvent *EventFunfestMissionStart_Create(GameSystem *gsys, void *args);
 GameEvent *EventFunfestMissionMessage_Create(GameSystem *gsys, void *args);
 // args is the field

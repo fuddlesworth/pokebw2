@@ -270,7 +270,7 @@ void KeySystemFlow_Exit(KeySystemWork *work) {
 
 void KeySystemFlow_SequenceGameClear(KeySystemSequence *seq, int *state, void *data) {
     KeySystemWork *work = data;
-    StrBuf *str;
+    StringBuf *str;
     BOOL enabled;
     u16 messageId;
 

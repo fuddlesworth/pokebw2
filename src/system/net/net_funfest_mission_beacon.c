@@ -99,7 +99,7 @@ void FunfestMissionLogEntry_Clear(FunfestMissionLogEntry *entry) {
     MIi_CpuClear16(terminator, entry->text, sizeof(entry->text));
 }
 
-void FunfestMissionLogEntry_GetName(const FunfestMissionLogEntry *entry, StrBuf *dest) {
+void FunfestMissionLogEntry_GetName(const FunfestMissionLogEntry *entry, StringBuf *dest) {
     GFL_StringBufLoadFixedString(dest, entry->name, 8);
 }
 
@@ -258,7 +258,7 @@ void FunfestMissionOffers_DropExpired(LinkFestival *festival) {
     }
 }
 
-void FunfestMissionOffers_Remove(LinkFestival *festival, FestMissionConfig *config) {
+void FunfestMissionOffers_Remove(LinkFestival *festival, FunfestMissionConfig *config) {
     int i;
     FunfestMissionOffers *offers = &festival->offers;
     int last;
@@ -289,7 +289,7 @@ u8 FunfestMission_GetLogCategory(u32 kind) {
 }
 
 BOOL FunfestMission_IsBeaconInvalid(LinkFestival *festival, const GameBeacon *beacon) {
-    FestMissionConfig config;
+    FunfestMissionConfig config;
     FunfestMissionInfo *info = &config.info;
     FunfestMissionHeader *header;
     u8 kind;
@@ -473,7 +473,7 @@ static BOOL FunfestMissionLogEntry_FromBeacon(LinkFestival *festival, FunfestMis
 // FUNFEST_MISSION_OFFER_NEW, or FUNFEST_MISSION_OFFER_REJECT
 static int FunfestMissionOffers_Find(LinkFestival *festival, const GameBeacon *beacon) {
     FunfestMissionOffers *offers = &festival->offers;
-    FestMissionConfig config;
+    FunfestMissionConfig config;
     int i;
 
     FunfestMissionConfig_FromBeacon(&config, beacon);

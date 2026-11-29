@@ -140,7 +140,7 @@ typedef struct {
     u16 heapId;
     PokestarSelectScreenBG bg;
     PokestarSelectScreenParam *param;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     PokestarSelectScreenGraphic *graphic;
     TouchBar *touchBar;
     PokestarSelectScreenActorResource touchBarResource;
@@ -148,14 +148,14 @@ typedef struct {
     WordSet *wordSet;
     PrintQueue *printQueue;
     PrintStream *stream;
-    MsgData *messageData;
+    MessageData *messageData;
     TCBExManager *tcbManager;
     u32 state;
     u32 nextState;
     TCB *vblankTask;
     // Set to have the VBlank load the poster of the movie under the cursor
     BOOL posterDirty;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     PokestarSelectScreenActorResource newResource;
     // The marks of the screens whose movie has not been watched
@@ -168,7 +168,7 @@ typedef struct {
     s16 lastCursor;
     // Whether the cursor was put by a touch, which the keys take back to the first screen
     BOOL touched;
-    BlinkPalAnm *blinks[PAGE_SIZE];
+    BlinkPaletteAnim *blinks[PAGE_SIZE];
     u32 page;
     // Never read or written
     u32 unkE4;
@@ -227,7 +227,8 @@ static TouchBar *PokestarSelectScreen_CreateTouchBar(PokestarSelectScreenWork *w
                                                      HeapID heapId);
 static void PokestarSelectScreen_FreeTouchBar(PokestarSelectScreenWork *work);
 static void PokestarSelectScreen_UpdateTouchBar(TouchBar *touchBar);
-static AppTaskMenu *PokestarSelectScreen_CreateMenu(AppTaskMenuRes *res, MsgData *messageData, HeapID heapId, u32 kind);
+static AppTaskMenu *PokestarSelectScreen_CreateMenu(AppTaskMenuResource *res, MessageData *messageData, HeapID heapId,
+                                                    u32 kind);
 static void PokestarSelectScreen_FreeMenu(AppTaskMenu *menu);
 static void PokestarSelectScreen_UpdateMenu(AppTaskMenu *menu);
 static void PokestarSelectScreen_LoadNewMarkResource(PokestarSelectScreenWork *work);
@@ -251,7 +252,7 @@ static s32 PokestarSelectScreen_ReadKeys(PokestarSelectScreenWork *work);
 static void PokestarSelectScreen_InitText(PokestarSelectScreenWork *work);
 static void PokestarSelectScreen_FreeText(PokestarSelectScreenWork *work);
 static void PokestarSelectScreen_PrintScreens(PokestarSelectScreenWork *work);
-static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *queue, StrBuf *stringBuffer, s32 y,
+static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *queue, StringBuf *stringBuffer, s32 y,
                                                Font *font, u16 color);
 static void PokestarSelectScreen_PrintMovie(PokestarSelectScreenWork *work, s32 screen);
 static void PokestarSelectScreen_SetBlink(PokestarSelectScreenWork *work, s32 cursor);
@@ -646,7 +647,7 @@ static void PokestarSelectScreen_UpdateTouchBar(TouchBar *touchBar) {
 }
 
 // Creates a menu at the bottom right
-static AppTaskMenu *PokestarSelectScreen_CreateMenu(AppTaskMenuRes *res, MsgData *messageData, HeapID heapId,
+static AppTaskMenu *PokestarSelectScreen_CreateMenu(AppTaskMenuResource *res, MessageData *messageData, HeapID heapId,
                                                     u32 kind) {
     AppTaskMenuInit init;
     AppTaskMenuItem items[MENU_ITEM_MAX];
@@ -938,7 +939,7 @@ static void PokestarSelectScreen_FreeText(PokestarSelectScreenWork *work) {
 
 // Prints the page's rows: the screen's name and the title of its movie
 static void PokestarSelectScreen_PrintScreens(PokestarSelectScreenWork *work) {
-    StrBuf *stringBuffer = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
+    StringBuf *stringBuffer = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
     s32 i;
 
     for (i = 0; i < PAGE_SIZE; i++) {
@@ -959,7 +960,7 @@ static void PokestarSelectScreen_PrintScreens(PokestarSelectScreenWork *work) {
     GFL_StringBufFree(stringBuffer);
 }
 
-static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *queue, StrBuf *stringBuffer, s32 y,
+static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *queue, StringBuf *stringBuffer, s32 y,
                                                Font *font, u16 color) {
     s32 textWidth = GFL_FontGetBlockWidth(stringBuffer, font, 0);
     s32 width = BmpWindow_GetSizeX(window->window) * 8;
@@ -969,8 +970,8 @@ static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *
 
 // Prints the upper screen's text for the movie of a screen: its title, tagline and release date
 static void PokestarSelectScreen_PrintMovie(PokestarSelectScreenWork *work, s32 screen) {
-    StrBuf *stringBuffer = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
-    StrBuf *formatted = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
+    StringBuf *stringBuffer = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
+    StringBuf *formatted = GFL_StringBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
     u32 gender = getTrainerGender(work->param->playerInfo);
     BOOL empty = FALSE;
 
@@ -1056,7 +1057,7 @@ static void PokestarSelectScreen_UpdateCursor(PokestarSelectScreenWork *work) {
 // Opens the message window and starts printing a message in it
 static void PokestarSelectScreen_PrintMessage(PokestarSelectScreenWork *work, u32 messageId) {
     const PokestarSelectScreenWindowSetup *setup = &sPokestarSelectScreenWindows[WINDOW_MESSAGE];
-    BmpWin *window =
+    BmpWindow *window =
         BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
 
     work->windows[WINDOW_MESSAGE].window = window;
@@ -1071,13 +1072,13 @@ static void PokestarSelectScreen_PrintMessage(PokestarSelectScreenWork *work, u3
 // Opens the details of a screen's movie: its cast, its box office gross and its summary
 static void PokestarSelectScreen_PrintDetails(PokestarSelectScreenWork *work, int screen) {
     const PokestarSelectScreenWindowSetup *setup = &sPokestarSelectScreenWindows[WINDOW_DETAILS];
-    BmpWin *window =
+    BmpWindow *window =
         BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
-    StrBuf *featuring;
-    StrBuf *grosses;
-    StrBuf *summary;
-    StrBuf *summaryText;
-    StrBuf *gross;
+    StringBuf *featuring;
+    StringBuf *grosses;
+    StringBuf *summary;
+    StringBuf *summaryText;
+    StringBuf *gross;
     s32 width;
     s32 i;
 
@@ -1115,7 +1116,8 @@ static void PokestarSelectScreen_PrintDetails(PokestarSelectScreenWork *work, in
                              work->font);
     for (i = 0; i < CAST_COUNT; i++) {
         if (work->sorted[screen]->cast[i] != 0) {
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, work->sorted[screen]->cast[i]);
+            StringBuf *name =
+                GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, work->sorted[screen]->cast[i]);
 
             PrintWindow_PrintNoColor(&work->windows[WINDOW_DETAILS], work->printQueue,
                                      sPokestarSelectScreenCastPosition[i].x, sPokestarSelectScreenCastPosition[i].y,

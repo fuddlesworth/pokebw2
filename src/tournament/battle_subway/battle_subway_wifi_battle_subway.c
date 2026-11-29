@@ -239,12 +239,12 @@ typedef struct {
     u8 countryCode;
     u8 localCode;
     u8 playerId[4];
-    u8 leaderMessage[sizeof(PMSData)];
+    u8 leaderMessage[sizeof(EasyChatData)];
     u8 ngName : 1;
     u8 gender : 1;
     u8 : 6;
     u8 trainerType;
-    u8 messages[PLAYER_MESSAGE_COUNT][sizeof(PMSData)];
+    u8 messages[PLAYER_MESSAGE_COUNT][sizeof(EasyChatData)];
     u16 result;
 } Dpw_Bt_Player;
 
@@ -286,17 +286,17 @@ typedef struct {
     HeapID heapId;
     WifiBSubwayGraphic *graphic;
     WifiBSubwayPaletteCycle cycle;
-    BmpWin *window;
+    BmpWindow *window;
     BmpMenu *yesNumber;
     // The frames' characters, of the message window's BG and of the yes/no menu's
     u32 messageFrameChars;
     u32 yesNoFrameChars;
     WaitIcon *waitIcon;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     Font *font;
-    StrBuf *message;
-    StrBuf *expanded;
+    StringBuf *message;
+    StringBuf *expanded;
     PrintStream *stream;
     TCBExManager *tcbManager;
 } WifiBSubwayView;
@@ -367,7 +367,7 @@ typedef struct {
     WifiBSubwayRoom room;
     WifiBSubwayUpload upload;
     WifiBSubwayError error;
-    CodeInParam *codeInput;
+    CodeInputParam *codeInput;
     GameData *gameData;
     AdventureSave *adventure;
     WifiList *wifiList;
@@ -766,7 +766,7 @@ static void WifiBSubwayUpload_Free(WifiBSubwayUpload *upload) {
 
 // Copies the player's profile and asks the server whether the name is a bad word
 static void WifiBSubwayUpload_CheckName(WifiBSubwayUpload *upload, GameData *gameData, HeapID heapId) {
-    StrBuf *name;
+    StringBuf *name;
     const u16 *chars;
     u32 i;
 
@@ -801,8 +801,8 @@ static u32 WifiBSubwayUpload_WaitCheckName(WifiBSubwayUpload *upload, HeapID hea
         return NAME_CHECK_WAIT;
     }
     if (done == TRUE && bad == TRUE) {
-        MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, heapId);
-        StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, heapId);
+        StringBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
 
         GFL_MessageDataFree(messageData);
         copyTrainerNameFromStringBuffer(upload->playerInfo, name);
@@ -856,9 +856,9 @@ static void WifiBSubwayUpload_FillPlayer(Dpw_Bt_Player *player, GameData *gameDa
     player->trainerType = PlayerInfo_GetUnionView(playerInfo);
     player->trainerType = UnionView_GetTrainerClass(player->trainerType);
     for (i = 0; i < PLAYER_MESSAGE_COUNT; i++) {
-        CGearPhrases_Get(cgear, i + 1, (PMSData *)player->messages[i]);
+        CGearPhrases_Get(cgear, i + 1, (EasyChatData *)player->messages[i]);
     }
-    CGearPhrases_Get(cgear, 4, (PMSData *)player->leaderMessage);
+    CGearPhrases_Get(cgear, 4, (EasyChatData *)player->leaderMessage);
     player->result = BSubwayScoreData_GetWifiScore(score);
     BSubwayScoreData_GetTeam(score, 1, player->pokemon);
 }

@@ -52,7 +52,7 @@ enum {
 typedef struct BattleRecorderButtonWork {
     BOOL is_use;
     u32 display;
-    BrBtn *button;
+    BattleRecorderButton *button;
     const BattleRecorderButtonData *data;
     BOOL (*moveFunction)(struct BattleRecorderButtonWork *p_work);
     BattleRecorderPoint target;
@@ -64,18 +64,18 @@ typedef struct BattleRecorderButtonWork {
     u32 objID;
     // Kept at the button's position while it moves, for the ball effect
     BattleRecorderPoint *follow;
-    BrRes *res;
+    BattleRecorderResource *res;
     HeapID heapId;
     CellActorUnit *unit;
-    BmpOamSys *bmpoam;
-    StrBuf *str;
+    BmpOamSystem *bmpoam;
+    StringBuf *str;
 } BattleRecorderButtonWork;
 
-struct BrBtnSys {
+struct BattleRecorderButtonSystem {
     HeapID heapId;
-    BrRes *res;
+    BattleRecorderResource *res;
     CellActorUnit *unit;
-    BrSeq *seq;
+    BattleRecorderSequence *seq;
     u32 objID;
     // FALSE while the menu waits for a button
     BOOL isBusy;
@@ -92,13 +92,13 @@ struct BrBtnSys {
     u8 button_stack_number;
     BattleRecorderButtonWork *button_stack;
     BattleRecorderButtonWork *button;
-    BrBtnDataSys *buttonData;
-    BmpOamSys *bmpoam;
+    BattleRecorderButtonDataSystem *buttonData;
+    BmpOamSystem *bmpoam;
     PrintQueue *que;
-    BrMsgWin *text;
+    BattleRecorderMessageWindow *text;
     // Copied to the outer result on menu exit; current producers only set 0.
     u32 exitResult;
-    BrBallEffect *ballEffect;
+    BattleRecorderBallEffect *ballEffect;
     BattleRecorderButtonRecovery *recovery;
 };
 
@@ -110,35 +110,48 @@ static const BattleRecorderPoint sc_stack_position[] = {
     { 42, 121 },
 };
 
-static void BattleRecorderButtonSystem_PushStack(BrBtnSys *p_work, const BattleRecorderButtonWork *cp_button,
-                                                 u32 display);
-static BOOL BattleRecorderButtonSystem_PopStack(BrBtnSys *p_work, BattleRecorderButtonWork *p_button);
-static void BattleRecorderButtonSystem_LoadMenu(BrBtnSys *p_work, u32 menuID, const BattleRecorderPoint *cp_position);
+static void BattleRecorderButtonSystem_PushStack(BattleRecorderButtonSystem *p_work,
+                                                 const BattleRecorderButtonWork *cp_button, u32 display);
+static BOOL BattleRecorderButtonSystem_PopStack(BattleRecorderButtonSystem *p_work, BattleRecorderButtonWork *p_button);
+static void BattleRecorderButtonSystem_LoadMenu(BattleRecorderButtonSystem *p_work, u32 menuID,
+                                                const BattleRecorderPoint *cp_position);
 static void BattleRecorderButtonRecovery_Push(BattleRecorderButtonRecovery *p_work, u16 menuID, u16 buttonID);
 static void BattleRecorderButtonRecovery_Pop(BattleRecorderButtonRecovery *p_work);
-static void BattleRecorderButtonSystem_SetStackPalette(BrBtnSys *p_work, u32 mode);
-static void BattleRecorderButtonSystem_Sequence_Start(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Main(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Hide(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Change(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Show(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Return(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Stack(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Unstack(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_End(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Info(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Open(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderButtonSystem_Sequence_Close(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_SetStackPalette(BattleRecorderButtonSystem *p_work, u32 mode);
+static void BattleRecorderButtonSystem_Sequence_Start(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Main(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Hide(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Change(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Show(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Return(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Stack(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Unstack(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                        void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_End(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Info(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Open(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Close(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs);
 static void BattleRecorderButtonWork_Init(BattleRecorderButtonWork *p_work, const BattleRecorderButtonData *cp_data,
-                                          CellActorUnit *unit, BmpOamSys *bmpoam, BrRes *res, const StrBuf *str,
-                                          u32 objID, HeapID heapId);
+                                          CellActorUnit *unit, BmpOamSystem *bmpoam, BattleRecorderResource *res,
+                                          const StringBuf *str, u32 objID, HeapID heapId);
 static void BattleRecorderButtonWork_Exit(BattleRecorderButtonWork *p_work);
 static BOOL BattleRecorderButtonWork_GetTrg(const BattleRecorderButtonWork *cp_work, u32 x, u32 y);
 static void BattleRecorderButtonWork_StartMove(BattleRecorderButtonWork *p_work, u32 type,
                                                const BattleRecorderPoint *cp_position);
 static BOOL BattleRecorderButtonWork_MainMove(BattleRecorderButtonWork *p_work);
 static void BattleRecorderButtonWork_ChangeDisplay(BattleRecorderButtonWork *p_work, u32 display);
-static void BattleRecorderButtonWork_Copy(const BrBtnSys *cp_system, BattleRecorderButtonWork *p_dst,
+static void BattleRecorderButtonWork_Copy(const BattleRecorderButtonSystem *cp_system, BattleRecorderButtonWork *p_dst,
                                           const BattleRecorderButtonWork *cp_src, u32 display);
 static void BattleRecorderButtonWork_SetStackPosition(BattleRecorderButtonWork *p_work, u16 idx);
 static void BattleRecorderButtonWork_GetPosition(const BattleRecorderButtonWork *cp_work,
@@ -154,18 +167,20 @@ static BOOL BattleRecorderButtonWork_Move_Return(BattleRecorderButtonWork *p_wor
 static BOOL BattleRecorderButtonWork_Move_ToMain(BattleRecorderButtonWork *p_work);
 static BOOL BattleRecorderButtonWork_Move_ToSub(BattleRecorderButtonWork *p_work);
 static BOOL BattleRecorderButtonWork_Move_TargetSlow(BattleRecorderButtonWork *p_work);
-static void BattleRecorderButton_SetPosition(BrBtn *p_work, s16 x, s16 y);
-static void BattleRecorderButton_GetPosition(const BrBtn *cp_work, s16 *p_x, s16 *p_y);
-static void BattleRecorderButton_SetSoftPriority(BrBtn *p_work, u8 priority);
-static u8 BattleRecorderButton_GetSoftPriority(const BrBtn *cp_work);
-static void BattleRecorderButton_SetBgPriority(BrBtn *p_work, u8 priority);
-static u8 BattleRecorderButton_GetBgPriority(const BrBtn *cp_work);
-static void BattleRecorderButton_SetPalette(BrBtn *p_work, u32 plt);
+static void BattleRecorderButton_SetPosition(BattleRecorderButton *p_work, s16 x, s16 y);
+static void BattleRecorderButton_GetPosition(const BattleRecorderButton *cp_work, s16 *p_x, s16 *p_y);
+static void BattleRecorderButton_SetSoftPriority(BattleRecorderButton *p_work, u8 priority);
+static u8 BattleRecorderButton_GetSoftPriority(const BattleRecorderButton *cp_work);
+static void BattleRecorderButton_SetBgPriority(BattleRecorderButton *p_work, u8 priority);
+static u8 BattleRecorderButton_GetBgPriority(const BattleRecorderButton *cp_work);
+static void BattleRecorderButton_SetPalette(BattleRecorderButton *p_work, u32 plt);
 
-BrBtnSys *BattleRecorderButtonSystem_Init(int menuID, CellActorUnit *unit, BrRes *res, BrRecordInfo *recordInfo,
-                                          BattleRecorderButtonRecovery *recovery, BrBallEffect *ballEffect,
-                                          HeapID heapId) {
-    BrBtnSys *p_work;
+BattleRecorderButtonSystem *BattleRecorderButtonSystem_Init(int menuID, CellActorUnit *unit,
+                                                            BattleRecorderResource *res,
+                                                            BattleRecorderRecordInfo *recordInfo,
+                                                            BattleRecorderButtonRecovery *recovery,
+                                                            BattleRecorderBallEffect *ballEffect, HeapID heapId) {
+    BattleRecorderButtonSystem *p_work;
     int i;
 
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_MENUID_MAX
@@ -173,8 +188,8 @@ BrBtnSys *BattleRecorderButtonSystem_Init(int menuID, CellActorUnit *unit, BrRes
     if (!(menuID < BATTLE_RECORDER_MENUID_MAX)) {
         GFL_DebugAssertFail("", 0, "menuID < BR_MENUID_MAX");
     }
-    p_work = GFL_HeapAllocate(heapId, sizeof(BrBtnSys), FALSE, "br_btn.c", 318);
-    MI_CpuFill8(p_work, 0, sizeof(BrBtnSys));
+    p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderButtonSystem), FALSE, "br_btn.c", 318);
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderButtonSystem));
     p_work->res = res;
     p_work->unit = unit;
     p_work->heapId = heapId;
@@ -213,12 +228,13 @@ BrBtnSys *BattleRecorderButtonSystem_Init(int menuID, CellActorUnit *unit, BrRes
     p_work->seq = BattleRecorderSequence_Init(p_work, BattleRecorderButtonSystem_Sequence_Start, heapId);
 
     if (p_work->recovery->stack_number != 0) {
-        MsgData *msg = BattleRecorderResource_GetMessageData(res);
+        MessageData *msg = BattleRecorderResource_GetMessageData(res);
 
         for (i = 0; i < p_work->recovery->stack_number; i++) {
             const BattleRecorderButtonData *cp_data = BattleRecorderButtonData_GetData(
                 p_work->buttonData, p_work->recovery->stack[i].menuID, p_work->recovery->stack[i].buttonID);
-            StrBuf *str = BattleRecorderButtonData_CreateString(p_work->buttonData, cp_data, msg, HEAPID_TAIL(heapId));
+            StringBuf *str =
+                BattleRecorderButtonData_CreateString(p_work->buttonData, cp_data, msg, HEAPID_TAIL(heapId));
             BattleRecorderButtonWork button;
 
             MI_CpuFill8(&button, 0, sizeof(BattleRecorderButtonWork));
@@ -232,12 +248,13 @@ BrBtnSys *BattleRecorderButtonSystem_Init(int menuID, CellActorUnit *unit, BrRes
         BattleRecorderSequence_SetNext(p_work->seq, BattleRecorderButtonSystem_Sequence_Unstack);
         p_work->buttonType = BATTLE_RECORDER_BUTTON_TYPE_RETURN;
     } else {
-        MsgData *msg = BattleRecorderResource_GetMessageData(res);
+        MessageData *msg = BattleRecorderResource_GetMessageData(res);
 
         p_work->button_number = BattleRecorderButtonData_GetNumber(p_work->buttonData, menuID);
         for (i = 0; i < p_work->button_number; i++) {
             const BattleRecorderButtonData *cp_data = BattleRecorderButtonData_GetData(p_work->buttonData, menuID, i);
-            StrBuf *str = BattleRecorderButtonData_CreateString(p_work->buttonData, cp_data, msg, HEAPID_TAIL(heapId));
+            StringBuf *str =
+                BattleRecorderButtonData_CreateString(p_work->buttonData, cp_data, msg, HEAPID_TAIL(heapId));
 
             BattleRecorderButtonWork_Init(&p_work->button[i], cp_data, unit, p_work->bmpoam, res, str, p_work->objID,
                                           heapId);
@@ -251,7 +268,7 @@ BrBtnSys *BattleRecorderButtonSystem_Init(int menuID, CellActorUnit *unit, BrRes
     return p_work;
 }
 
-void BattleRecorderButtonSystem_Exit(BrBtnSys *p_work) {
+void BattleRecorderButtonSystem_Exit(BattleRecorderButtonSystem *p_work) {
     int i;
 
     BattleRecorderSequence_Exit(p_work->seq);
@@ -275,7 +292,7 @@ void BattleRecorderButtonSystem_Exit(BrBtnSys *p_work) {
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderButtonSystem_Main(BrBtnSys *p_work) {
+void BattleRecorderButtonSystem_Main(BattleRecorderButtonSystem *p_work) {
     BattleRecorderSequence_Main(p_work->seq);
     PrintQueue_Main(p_work->que);
     if (p_work->text != NULL) {
@@ -283,7 +300,7 @@ void BattleRecorderButtonSystem_Main(BrBtnSys *p_work) {
     }
 }
 
-u32 BattleRecorderButtonSystem_GetInput(const BrBtnSys *cp_work, u32 *p_data1, u32 *p_data2) {
+u32 BattleRecorderButtonSystem_GetInput(const BattleRecorderButtonSystem *cp_work, u32 *p_data1, u32 *p_data2) {
     if (p_data1 != NULL) {
         *p_data1 = cp_work->data1;
     }
@@ -293,16 +310,16 @@ u32 BattleRecorderButtonSystem_GetInput(const BrBtnSys *cp_work, u32 *p_data1, u
     return cp_work->input;
 }
 
-BOOL BattleRecorderButtonSystem_IsBusy(const BrBtnSys *cp_work) {
+BOOL BattleRecorderButtonSystem_IsBusy(const BattleRecorderButtonSystem *cp_work) {
     return cp_work->isBusy;
 }
 
-u32 BattleRecorderButtonSystem_GetExitResult(const BrBtnSys *cp_work) {
+u32 BattleRecorderButtonSystem_GetExitResult(const BattleRecorderButtonSystem *cp_work) {
     return cp_work->exitResult;
 }
 
-static void BattleRecorderButtonSystem_PushStack(BrBtnSys *p_work, const BattleRecorderButtonWork *cp_button,
-                                                 u32 display) {
+static void BattleRecorderButtonSystem_PushStack(BattleRecorderButtonSystem *p_work,
+                                                 const BattleRecorderButtonWork *cp_button, u32 display) {
     int i;
 
     // GFL_ASSERT written out: the game prints the names this code had before, for button_stack_max (btn_stack_max),
@@ -318,7 +335,8 @@ static void BattleRecorderButtonSystem_PushStack(BrBtnSys *p_work, const BattleR
     }
 }
 
-static BOOL BattleRecorderButtonSystem_PopStack(BrBtnSys *p_work, BattleRecorderButtonWork *p_button) {
+static BOOL BattleRecorderButtonSystem_PopStack(BattleRecorderButtonSystem *p_work,
+                                                BattleRecorderButtonWork *p_button) {
     if (p_work->button_stack_number != 0) {
         p_work->button_stack_number--;
         *p_button = p_work->button_stack[p_work->button_stack_number];
@@ -328,9 +346,10 @@ static BOOL BattleRecorderButtonSystem_PopStack(BrBtnSys *p_work, BattleRecorder
     return FALSE;
 }
 
-static void BattleRecorderButtonSystem_LoadMenu(BrBtnSys *p_work, u32 menuID, const BattleRecorderPoint *cp_position) {
+static void BattleRecorderButtonSystem_LoadMenu(BattleRecorderButtonSystem *p_work, u32 menuID,
+                                                const BattleRecorderPoint *cp_position) {
     int i;
-    MsgData *msg;
+    MessageData *msg;
 
     for (i = 0; i < p_work->button_max; i++) {
         BattleRecorderButtonWork_Exit(&p_work->button[i]);
@@ -340,7 +359,7 @@ static void BattleRecorderButtonSystem_LoadMenu(BrBtnSys *p_work, u32 menuID, co
     p_work->button_number = BattleRecorderButtonData_GetNumber(p_work->buttonData, menuID);
     for (i = 0; i < p_work->button_number; i++) {
         const BattleRecorderButtonData *cp_data = BattleRecorderButtonData_GetData(p_work->buttonData, menuID, i);
-        StrBuf *str =
+        StringBuf *str =
             BattleRecorderButtonData_CreateString(p_work->buttonData, cp_data, msg, HEAPID_TAIL(p_work->heapId));
 
         BattleRecorderButtonWork_Init(&p_work->button[i], cp_data, p_work->unit, p_work->bmpoam, p_work->res, str,
@@ -376,7 +395,7 @@ enum {
     BATTLE_RECORDER_BUTTON_STACK_ACTIVE_TOP_TWO = 1,
 };
 
-static void BattleRecorderButtonSystem_SetStackPalette(BrBtnSys *p_work, u32 mode) {
+static void BattleRecorderButtonSystem_SetStackPalette(BattleRecorderButtonSystem *p_work, u32 mode) {
     int i;
     BOOL isActive;
 
@@ -397,12 +416,14 @@ static void BattleRecorderButtonSystem_SetStackPalette(BrBtnSys *p_work, u32 mod
     }
 }
 
-static void BattleRecorderButtonSystem_Sequence_Start(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderButtonSystem_Sequence_Start(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs) {
     BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Main);
 }
 
-static void BattleRecorderButtonSystem_Sequence_Main(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Main(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
     BOOL isTrg = FALSE;
     u32 x, y;
     int i;
@@ -487,8 +508,9 @@ enum {
     BATTLE_RECORDER_BUTTON_HIDE_STEP_CHANGE = 2,
 };
 
-static void BattleRecorderButtonSystem_Sequence_Hide(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Hide(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -527,8 +549,9 @@ static void BattleRecorderButtonSystem_Sequence_Hide(BrSeq *p_seqwk, u32 *p_sequ
     }
 }
 
-static void BattleRecorderButtonSystem_Sequence_Change(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Change(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
     int i;
 
     if (p_work->buttonType <= BATTLE_RECORDER_BUTTON_TYPE_MENU) {
@@ -592,8 +615,9 @@ enum {
     BATTLE_RECORDER_BUTTON_SHOW_STEP_NEXT = 2,
 };
 
-static void BattleRecorderButtonSystem_Sequence_Show(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Show(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -637,8 +661,9 @@ enum {
     BATTLE_RECORDER_BUTTON_RETURN_STEP_UNSTACK = 2,
 };
 
-static void BattleRecorderButtonSystem_Sequence_Return(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Return(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -676,8 +701,9 @@ enum {
     BATTLE_RECORDER_BUTTON_STACK_STEP_NEXT = 3,
 };
 
-static void BattleRecorderButtonSystem_Sequence_Stack(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Stack(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -738,8 +764,9 @@ enum {
     BATTLE_RECORDER_BUTTON_UNSTACK_STEP_CHANGE = 2,
 };
 
-static void BattleRecorderButtonSystem_Sequence_Unstack(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Unstack(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                        void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -786,8 +813,9 @@ enum {
     BATTLE_RECORDER_BUTTON_END_STEP_REPORT_INPUT = 0,
 };
 
-static void BattleRecorderButtonSystem_Sequence_End(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_End(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
 
     switch (*p_sequence) {
     case BATTLE_RECORDER_BUTTON_END_STEP_REPORT_INPUT:
@@ -816,8 +844,9 @@ enum {
     BATTLE_RECORDER_BUTTON_INFO_STEP_RETURN_TO_INPUT = 2,
 };
 
-static void BattleRecorderButtonSystem_Sequence_Info(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Info(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
 
     switch (*p_sequence) {
     case BATTLE_RECORDER_BUTTON_INFO_STEP_PRINT: {
@@ -846,8 +875,9 @@ enum {
     BATTLE_RECORDER_BUTTON_OPEN_STEP_START = 2,
 };
 
-static void BattleRecorderButtonSystem_Sequence_Open(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Open(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -884,8 +914,9 @@ enum {
     BATTLE_RECORDER_BUTTON_CLOSE_STEP_END = 2,
 };
 
-static void BattleRecorderButtonSystem_Sequence_Close(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBtnSys *p_work = p_work_adrs;
+static void BattleRecorderButtonSystem_Sequence_Close(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs) {
+    BattleRecorderButtonSystem *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -917,8 +948,8 @@ static void BattleRecorderButtonSystem_Sequence_Close(BrSeq *p_seqwk, u32 *p_seq
 }
 
 static void BattleRecorderButtonWork_Init(BattleRecorderButtonWork *p_work, const BattleRecorderButtonData *cp_data,
-                                          CellActorUnit *unit, BmpOamSys *bmpoam, BrRes *res, const StrBuf *str,
-                                          u32 objID, HeapID heapId) {
+                                          CellActorUnit *unit, BmpOamSystem *bmpoam, BattleRecorderResource *res,
+                                          const StringBuf *str, u32 objID, HeapID heapId) {
     // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
     if (!(p_work->is_use == FALSE)) {
         GFL_DebugAssertFail("", 0, "p_wk->is_use == FALSE");
@@ -1044,7 +1075,7 @@ static void BattleRecorderButtonWork_ChangeDisplay(BattleRecorderButtonWork *p_w
     }
 }
 
-static void BattleRecorderButtonWork_Copy(const BrBtnSys *cp_system, BattleRecorderButtonWork *p_dst,
+static void BattleRecorderButtonWork_Copy(const BattleRecorderButtonSystem *cp_system, BattleRecorderButtonWork *p_dst,
                                           const BattleRecorderButtonWork *cp_src, u32 display) {
     GFL_ASSERT(p_dst->is_use == FALSE);
     GFL_ASSERT(cp_src->is_use == TRUE);
@@ -1372,23 +1403,25 @@ static BOOL BattleRecorderButtonWork_Move_TargetSlow(BattleRecorderButtonWork *p
     return FALSE;
 }
 
-BrBtn *BattleRecorderButton_InitEx(const CellActorSetup *setup, u16 messageID, u16 width, u32 display,
-                                   CellActorUnit *unit, BmpOamSys *bmpoam, Font *font, MsgData *msg,
-                                   const BattleRecorderResourceObjData *obj, HeapID heapId) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(msg, messageID);
-    BrBtn *p_work = BattleRecorderButton_Init(setup, str, width, display, unit, bmpoam, font, obj, heapId);
+BattleRecorderButton *BattleRecorderButton_InitEx(const CellActorSetup *setup, u16 messageID, u16 width, u32 display,
+                                                  CellActorUnit *unit, BmpOamSystem *bmpoam, Font *font,
+                                                  MessageData *msg, const BattleRecorderResourceObjData *obj,
+                                                  HeapID heapId) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(msg, messageID);
+    BattleRecorderButton *p_work =
+        BattleRecorderButton_Init(setup, str, width, display, unit, bmpoam, font, obj, heapId);
 
     GFL_StringBufFree(str);
     return p_work;
 }
 
-BrBtn *BattleRecorderButton_Init(const CellActorSetup *setup, const StrBuf *str, u16 width, u32 display,
-                                 CellActorUnit *unit, BmpOamSys *bmpoam, Font *font,
-                                 const BattleRecorderResourceObjData *obj, HeapID heapId) {
-    BrBtn *p_work = GFL_HeapAllocate(heapId, sizeof(BrBtn), FALSE, "br_btn.c", 2618);
+BattleRecorderButton *BattleRecorderButton_Init(const CellActorSetup *setup, const StringBuf *str, u16 width,
+                                                u32 display, CellActorUnit *unit, BmpOamSystem *bmpoam, Font *font,
+                                                const BattleRecorderResourceObjData *obj, HeapID heapId) {
+    BattleRecorderButton *p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderButton), FALSE, "br_btn.c", 2618);
     BmpOamActorSetup actorSetup;
 
-    MI_CpuFill8(p_work, 0, sizeof(BrBtn));
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderButton));
     p_work->width = width;
     p_work->display = display;
     p_work->cellActorWork = CellActor_Create(unit, obj->character, obj->plt, obj->cell, setup, display, heapId);
@@ -1412,14 +1445,14 @@ BrBtn *BattleRecorderButton_Init(const CellActorSetup *setup, const StrBuf *str,
     return p_work;
 }
 
-void BattleRecorderButton_Exit(BrBtn *p_work) {
+void BattleRecorderButton_Exit(BattleRecorderButton *p_work) {
     BmpOam_ActorDel(p_work->oam);
     GFL_BitmapFree(p_work->bmp);
     CellActor_Delete(p_work->cellActorWork);
     GFL_HeapFree(p_work);
 }
 
-BOOL BattleRecorderButton_GetTrg(const BrBtn *cp_work, u32 x, u32 y) {
+BOOL BattleRecorderButton_GetTrg(const BattleRecorderButton *cp_work, u32 x, u32 y) {
     BOOL ret = BattleRecorderButton_GetHit(cp_work, x, y);
 
     if (ret) {
@@ -1429,7 +1462,7 @@ BOOL BattleRecorderButton_GetTrg(const BrBtn *cp_work, u32 x, u32 y) {
 }
 
 // Whether the point is on the button, each range tested as one unsigned comparison
-BOOL BattleRecorderButton_GetHit(const BrBtn *cp_work, u32 x, u32 y) {
+BOOL BattleRecorderButton_GetHit(const BattleRecorderButton *cp_work, u32 x, u32 y) {
     CellActorPosition pos;
     s32 left, right, top, bottom;
 
@@ -1441,7 +1474,7 @@ BOOL BattleRecorderButton_GetHit(const BrBtn *cp_work, u32 x, u32 y) {
     return ((u32)(x - left) <= (u32)(right - left)) & ((u32)(y - top) <= (u32)(bottom - top));
 }
 
-static void BattleRecorderButton_SetPosition(BrBtn *p_work, s16 x, s16 y) {
+static void BattleRecorderButton_SetPosition(BattleRecorderButton *p_work, s16 x, s16 y) {
     CellActorPosition pos;
 
     pos.x = x;
@@ -1450,7 +1483,7 @@ static void BattleRecorderButton_SetPosition(BrBtn *p_work, s16 x, s16 y) {
     BmpOam_ActorSetPosition(p_work->oam, pos.x + 32, pos.y - 8);
 }
 
-static void BattleRecorderButton_GetPosition(const BrBtn *cp_work, s16 *p_x, s16 *p_y) {
+static void BattleRecorderButton_GetPosition(const BattleRecorderButton *cp_work, s16 *p_x, s16 *p_y) {
     CellActorPosition pos;
 
     CellActor_GetSurfacePosition(cp_work->cellActorWork, &pos, cp_work->display);
@@ -1462,25 +1495,25 @@ static void BattleRecorderButton_GetPosition(const BrBtn *cp_work, s16 *p_x, s16
     }
 }
 
-static void BattleRecorderButton_SetSoftPriority(BrBtn *p_work, u8 priority) {
+static void BattleRecorderButton_SetSoftPriority(BattleRecorderButton *p_work, u8 priority) {
     CellActor_SetPriority(p_work->cellActorWork, priority);
     BmpOam_ActorSetPriority(p_work->oam, priority - 1);
 }
 
-static u8 BattleRecorderButton_GetSoftPriority(const BrBtn *cp_work) {
+static u8 BattleRecorderButton_GetSoftPriority(const BattleRecorderButton *cp_work) {
     return CellActor_GetPriority(cp_work->cellActorWork);
 }
 
-static void BattleRecorderButton_SetBgPriority(BrBtn *p_work, u8 priority) {
+static void BattleRecorderButton_SetBgPriority(BattleRecorderButton *p_work, u8 priority) {
     CellActor_SetBgPriority(p_work->cellActorWork, priority);
     BmpOam_ActorSetBgPriority(p_work->oam, priority);
 }
 
-static u8 BattleRecorderButton_GetBgPriority(const BrBtn *cp_work) {
+static u8 BattleRecorderButton_GetBgPriority(const BattleRecorderButton *cp_work) {
     return CellActor_GetBgPriority(cp_work->cellActorWork);
 }
 
-static void BattleRecorderButton_SetPalette(BrBtn *p_work, u32 plt) {
+static void BattleRecorderButton_SetPalette(BattleRecorderButton *p_work, u32 plt) {
     CellActor_SetPalette(p_work->cellActorWork, (u8)plt, 0);
     BmpOam_ActorSetPaletteOffset(p_work->oam, (u8)(plt + 1));
 }

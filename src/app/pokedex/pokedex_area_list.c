@@ -646,7 +646,7 @@ static void PokedexAreaList_SetListResult(PokedexAreaListWork *work, s32 result)
 }
 
 static void PokedexAreaList_PrintHeading(PokedexAreaListWork *work) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexHabitat_Text_HabitatList);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexHabitat_Text_HabitatList);
 
     PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_SUB, stringBuffer, &work->view, 8, 4, 256, 16,
                               PRINT_COLOR(14, 15, 0));
@@ -655,7 +655,7 @@ static void PokedexAreaList_PrintHeading(PokedexAreaListWork *work) {
 
 // Prints the names of the buttons at the left: the habitats' at the bottom, and above it the Pokédex's lists
 static void PokedexAreaList_PrintModes(PokedexAreaListWork *work) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexHabitat_Text_Habitat);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexHabitat_Text_Habitat);
 
     PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &work->view, 2, 149, 40, 16,
                               PRINT_COLOR(15, 2, 1));

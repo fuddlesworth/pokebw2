@@ -59,7 +59,7 @@ typedef struct {
 } BattleViewInputActor;
 
 // The lower screen's work, 0x36c bytes
-struct BtlvInput {
+struct BattleViewInput {
     TCBManager *tcbManager;                              // 0x000
     void *tcbManagerBuf;                                 // 0x004
     TCB *tasks[INPUT_TASK_CAPACITY];                     // 0x008
@@ -69,8 +69,8 @@ struct BtlvInput {
     u32 rule;                                            // 0x050  BTL_STYLE_*
     u32 battleType;                                      // 0x054  BTL_TYPE_*
     u32 screen;                                          // 0x058  0..7
-    MsgData *messageData;                                // 0x05c
-    BtlvFingerCursor *fingerCursor;                      // 0x060
+    MessageData *messageData;                            // 0x05c
+    BattleViewFingerCursor *fingerCursor;                // 0x060
     PaletteFade *paletteFade;                            // 0x064
     // 0x068
     u32 busy : 1;           // bit 0: a screen change runs
@@ -133,9 +133,9 @@ struct BtlvInput {
     s32 typeAnimRepeat;                               // 0x2a0
     BOOL typePaletteLoaded;                           // 0x2a4
     Font *font;                                       // 0x2a8
-    BmpWin *messageWindow;                            // 0x2ac
+    BmpWindow *messageWindow;                         // 0x2ac
     GFLBitmap *messageBitmap;                         // 0x2b0
-    BmpWin *subWindow;                                // 0x2b4
+    BmpWindow *subWindow;                             // 0x2b4
     GFLBitmap *subBitmap;                             // 0x2b8
     TCB *coreTask;                                    // 0x2bc
     BOOL inBattle;                                    // 0x2c0
@@ -169,30 +169,30 @@ struct BtlvInput {
 
 // The work of a screen task, 0x24 bytes; the fields past seq are set by the task's starter
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
     s32 seq;
     u32 pos;     // the battle position
     u32 mapFile; // the BG 4 map of the screen, BattleViewInput_ChooseButtonMap's or BattleViewInput_DrawTargetPanels's
     s32 x;       // the recorder's BG 4 scroll
     s32 y;
     s32 wait;
-    StrBuf *stringBuffer; // the recorder's message
-    u32 previousScreen;   // other to standby
+    StringBuf *stringBuffer; // the recorder's message
+    u32 previousScreen;      // other to standby
 } BattleViewInputScreenTask;
 
 // The work of a task that needs at most one value
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
     int value;
 } BattleViewInputSimpleTask;
 
 // The work of a task that needs only the lower screen's work
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
 } BattleViewInputWorkTask;
 
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
     fx32 scale;
     fx32 target;
     fx32 step;
@@ -200,7 +200,7 @@ typedef struct {
 } BattleViewInputBallScale;
 
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
     int state;
     int x;
     int y;
@@ -209,25 +209,25 @@ typedef struct {
 } BattleViewInputButtonRise;
 
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
     int step;
     int dir;
     int wait;
 } BattleViewInputFieldFrames;
 
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
     CellActorUnit *unit;
     CellActor *actors[6];
 } BattleViewInputTileAnim;
 
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
     int dir;
 } BattleViewInputActorSlide;
 
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
     int bg;
     int x;
     int y;
@@ -239,7 +239,7 @@ typedef struct {
 
 // The press flash's task
 typedef struct {
-    BtlvInput *work;
+    BattleViewInput *work;
     s32 seq;
     u32 rows;
     BOOL objOnly; // flashes the OBJ palette, for Struggle
@@ -488,7 +488,7 @@ static const BattleViewInputButtonSet MOVE_BUTTONS = { MOVE_TOUCH_RECTS, MOVE_BU
 // The scroll of BG 4 for the button rise of each slot
 static const BattleViewInputScroll BUTTON_RISE_SCROLLS[4] = { { 256, 448 }, { 256, 192 }, { 0, 192 }, { 0, 448 } };
 // The key cursor's stops of the move screen, without a usable move and with one, per slot
-static const BtlvInputKeyStop NO_MOVE_KEY_STOPS_1[6] = {
+static const BattleViewInputKeyStop NO_MOVE_KEY_STOPS_1[6] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -5, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -5, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -5, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
@@ -496,7 +496,7 @@ static const BtlvInputKeyStop NO_MOVE_KEY_STOPS_1[6] = {
     { { 4, 4, 4, 4, -1, -1 }, 0, KEY_CURSOR_NONE, 5, KEY_CURSOR_NONE, 4, 4 },
     { { 5, 5, 5, 5, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 5, 4 },
 };
-static const BtlvInputKeyStop NO_MOVE_KEY_STOPS_2[6] = {
+static const BattleViewInputKeyStop NO_MOVE_KEY_STOPS_2[6] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -5, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -5, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -5, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
@@ -504,7 +504,7 @@ static const BtlvInputKeyStop NO_MOVE_KEY_STOPS_2[6] = {
     { { 4, 4, 4, 4, -1, -1 }, 0, KEY_CURSOR_NONE, 5, KEY_CURSOR_NONE, 4, 4 },
     { { 6, 6, 6, 6, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 6, 4 },
 };
-static const BtlvInputKeyStop MOVE_KEY_STOPS_1[6] = {
+static const BattleViewInputKeyStop MOVE_KEY_STOPS_1[6] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 0, 4 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 3, 0, KEY_CURSOR_NONE, 1, 4 },
     { { 2, 2, 2, 2, -1, -1 }, 0, 5, KEY_CURSOR_NONE, 3, 2, 4 },
@@ -512,7 +512,7 @@ static const BtlvInputKeyStop MOVE_KEY_STOPS_1[6] = {
     { { 4, 4, 4, 4, -1, -1 }, 3, KEY_CURSOR_NONE, 5, KEY_CURSOR_NONE, 4, 4 },
     { { 5, 5, 5, 5, -1, -1 }, 2, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 5, 4 },
 };
-static const BtlvInputKeyStop MOVE_KEY_STOPS_2[6] = {
+static const BattleViewInputKeyStop MOVE_KEY_STOPS_2[6] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 0, 4 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 3, 0, KEY_CURSOR_NONE, 1, 4 },
     { { 2, 2, 2, 2, -1, -1 }, 0, 5, KEY_CURSOR_NONE, 3, 2, 4 },
@@ -520,7 +520,7 @@ static const BtlvInputKeyStop MOVE_KEY_STOPS_2[6] = {
     { { 4, 4, 4, 4, -1, -1 }, 3, KEY_CURSOR_NONE, 5, KEY_CURSOR_NONE, 4, 4 },
     { { 6, 6, 6, 6, -1, -1 }, 2, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 4, 6, 4 },
 };
-static const BtlvInputKeyStop NO_MOVE_KEY_STOPS_0[7] = {
+static const BattleViewInputKeyStop NO_MOVE_KEY_STOPS_0[7] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -5, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -5, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, -5, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 4 },
@@ -536,7 +536,7 @@ static const BattleViewInputTypeIconPosition TYPE_ICON_POSITION[BATTLE_VIEW_INPU
     { 0x50, 0xa8, 1 }, { 0x80, 0xa8, 1 }, { 0xb0, 0xa8, 1 }, { 0xe0, 0xa8, 1 }, { 0x08, 0xc8, 0 }, { 0x38, 0xc8, 0 },
     { 0x68, 0xc8, 0 }, { 0x98, 0xc8, 0 }, { 0xc8, 0xc8, 0 }, { 0xf8, 0xc8, 0 },
 };
-static const BtlvInputKeyStop MOVE_KEY_STOPS_0[7] = {
+static const BattleViewInputKeyStop MOVE_KEY_STOPS_0[7] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 2, KEY_CURSOR_NONE, 1, 0, 4 },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, 3, 0, KEY_CURSOR_NONE, 1, 4 },
     { { 2, 2, 2, 2, -1, -1 }, 0, KEY_CURSOR_LAST | 5, KEY_CURSOR_NONE, 3, 2, 4 },
@@ -576,24 +576,25 @@ static const u32 TARGET_MAPS[2][3][15] = {
     },
 };
 // The key cursor's stops of the move screen of each slot, without a usable move and with one
-static const BtlvInputKeyStop *NO_MOVE_KEY_STOPS[3] = { NO_MOVE_KEY_STOPS_0, NO_MOVE_KEY_STOPS_1, NO_MOVE_KEY_STOPS_2 };
+static const BattleViewInputKeyStop *NO_MOVE_KEY_STOPS[3] = { NO_MOVE_KEY_STOPS_0, NO_MOVE_KEY_STOPS_1,
+                                                              NO_MOVE_KEY_STOPS_2 };
 // The palette lists of the type icons' animations
 static const s16 *TYPE_ANIM_PALETTE_LISTS[3] = { TYPE_ANIM_PALETTES_0, TYPE_ANIM_PALETTES_1, TYPE_ANIM_PALETTES_2 };
-static const BtlvInputKeyStop *MOVE_KEY_STOPS[3] = { MOVE_KEY_STOPS_0, MOVE_KEY_STOPS_1, MOVE_KEY_STOPS_2 };
+static const BattleViewInputKeyStop *MOVE_KEY_STOPS[3] = { MOVE_KEY_STOPS_0, MOVE_KEY_STOPS_1, MOVE_KEY_STOPS_2 };
 
-static BtlvInput *BattleViewInput_Create(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
-                                         Font *font, u8 *keyCursorFlag, u32 lowerScreenState, BOOL inBattle,
-                                         u8 multiMode, u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel,
-                                         HeapID heapId);
+static BattleViewInput *BattleViewInput_Create(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
+                                               Font *font, u8 *keyCursorFlag, u32 lowerScreenState, BOOL inBattle,
+                                               u8 multiMode, u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel,
+                                               HeapID heapId);
 static void BattleViewInput_CoreTask(TCB *tcb, void *data);
-static void BattleViewInput_InitGraphics(BtlvInput *work);
-static void BattleViewInput_FreeGraphics(BtlvInput *work);
-static void BattleViewInput_CreateBGs(BtlvInput *work);
+static void BattleViewInput_InitGraphics(BattleViewInput *work);
+static void BattleViewInput_FreeGraphics(BattleViewInput *work);
+static void BattleViewInput_CreateBGs(BattleViewInput *work);
 static void BattleViewInput_ReleaseBGs(void);
-static s32 BattleViewInput_CheckRecorderInput(BtlvInput *work, const BattleViewInputButtonSet *set, s32 unused);
-static s32 BattleViewInput_CheckRecorderCancel(BtlvInput *work, const BattleViewInputButtonSet *set, s32 unused);
-static u32 BattleViewInput_FileId(u32 fileId, BtlvInput *work);
-static void BattleViewInput_LoadGraphics(BtlvInput *work);
+static s32 BattleViewInput_CheckRecorderInput(BattleViewInput *work, const BattleViewInputButtonSet *set, s32 unused);
+static s32 BattleViewInput_CheckRecorderCancel(BattleViewInput *work, const BattleViewInputButtonSet *set, s32 unused);
+static u32 BattleViewInput_FileId(u32 fileId, BattleViewInput *work);
+static void BattleViewInput_LoadGraphics(BattleViewInput *work);
 static void BattleViewInput_StandbyToCommandTask(TCB *tcb, void *data);
 static void BattleViewInput_StandbyToMovesTask(TCB *tcb, void *data);
 static void BattleViewInput_CommandToMovesTask(TCB *tcb, void *data);
@@ -605,122 +606,125 @@ static void BattleViewInput_OtherToStandbyTask(TCB *tcb, void *data);
 static void BattleViewInput_YesNoTask(TCB *tcb, void *data);
 static void BattleViewInput_StandbyToMovesSlotTask(TCB *tcb, void *data);
 static void BattleViewInput_StandbyToMessageTask(TCB *tcb, void *data);
-static void BattleViewInput_LoadTypeIcons(BtlvInput *work);
-static void BattleViewInput_FreeTypeIcons(BtlvInput *work);
+static void BattleViewInput_LoadTypeIcons(BattleViewInput *work);
+static void BattleViewInput_FreeTypeIcons(BattleViewInput *work);
 static BOOL BattleViewInput_TestTypeBit(u32 mask, int bit);
 static void BattleViewInput_SetTypeBit(u32 *mask, int bit);
-static void BattleViewInput_ApplyTypeMask(BtlvInput *work);
-static void BattleViewInput_ShowTypeScreen(BtlvInput *work);
-static void BattleViewInput_LoadTypePalettes(BtlvInput *work);
-static void BattleViewInput_LoadTypePalette(BtlvInput *work, int palette);
-static void BattleViewInput_UpdateTypePaletteAnim(BtlvInput *work);
-static void BattleViewInput_SetTypeAnimIndex(BtlvInput *work, int index);
-static int BattleViewInput_PickTypeAnimIndex(BtlvInput *work, int current);
-static u32 BattleViewInput_Random(BtlvInput *work, u32 max);
+static void BattleViewInput_ApplyTypeMask(BattleViewInput *work);
+static void BattleViewInput_ShowTypeScreen(BattleViewInput *work);
+static void BattleViewInput_LoadTypePalettes(BattleViewInput *work);
+static void BattleViewInput_LoadTypePalette(BattleViewInput *work, int palette);
+static void BattleViewInput_UpdateTypePaletteAnim(BattleViewInput *work);
+static void BattleViewInput_SetTypeAnimIndex(BattleViewInput *work, int index);
+static int BattleViewInput_PickTypeAnimIndex(BattleViewInput *work, int current);
+static u32 BattleViewInput_Random(BattleViewInput *work, u32 max);
 static void BattleViewInput_RecorderOpenTask(TCB *tcb, void *data);
 static void BattleViewInput_RotationScreenTask(TCB *tcb, void *data);
 static void BattleViewInput_RotationSwitchTask(TCB *tcb, void *data);
 static void BattleViewInput_ScreenTaskEnd(TCB *tcb);
-static void BattleViewInput_StartBallScale(BtlvInput *work, fx32 from, fx32 to, fx32 step, int y);
+static void BattleViewInput_StartBallScale(BattleViewInput *work, fx32 from, fx32 to, fx32 step, int y);
 static void BattleViewInput_BallScaleTask(TCB *tcb, void *data);
 static void BattleViewInput_BallScaleEnd(TCB *tcb);
-static void BattleViewInput_StartButtonRise(BtlvInput *work, int x, int y, int step, int count);
+static void BattleViewInput_StartButtonRise(BattleViewInput *work, int x, int y, int step, int count);
 static void BattleViewInput_ButtonRiseTask(TCB *tcb, void *data);
 static void BattleViewInput_ButtonRiseEnd(TCB *tcb);
-static void BattleViewInput_StartFieldFrames(BtlvInput *work, int unused, int dir);
+static void BattleViewInput_StartFieldFrames(BattleViewInput *work, int unused, int dir);
 static void BattleViewInput_FieldFramesTask(TCB *tcb, void *data);
 static void BattleViewInput_FieldFramesEnd(TCB *tcb);
-static void BattleViewInput_StartTileAnim(BtlvInput *work, int set, int which);
+static void BattleViewInput_StartTileAnim(BattleViewInput *work, int set, int which);
 static void BattleViewInput_TileAnimTask(TCB *tcb, void *data);
 static void BattleViewInput_TileAnimEnd(TCB *tcb);
-static void BattleViewInput_StartActorSlide(BtlvInput *work, int dir);
+static void BattleViewInput_StartActorSlide(BattleViewInput *work, int dir);
 static void BattleViewInput_ActorSlideTask(TCB *tcb, void *data);
 static void BattleViewInput_ActorSlideEnd(TCB *tcb);
-static void BattleViewInput_StartSetLayers(BtlvInput *work, int bg, int x, int y, int bg4, int bg5, int bg6, int bg7);
+static void BattleViewInput_StartSetLayers(BattleViewInput *work, int bg, int x, int y, int bg4, int bg5, int bg6,
+                                           int bg7);
 static void BattleViewInput_SetLayersTask(TCB *tcb, void *data);
 static void BattleViewInput_FadeWaitTask(TCB *tcb, void *data);
 static void BattleViewInput_FadeWaitEnd(TCB *tcb);
 static void BattleViewInput_SlideActorsLeftTask(TCB *tcb, void *data);
 static void BattleViewInput_SlideActorsLeftEnd(TCB *tcb);
-static void BattleViewInput_StartRotationSwitch(BtlvInput *work, int button);
+static void BattleViewInput_StartRotationSwitch(BattleViewInput *work, int button);
 static void BattleViewInput_SetLowerScreenStateTask(TCB *tcb, void *data);
 static void BattleViewInput_WindowDarkenTask(TCB *tcb, void *data);
 static void BattleViewInput_WindowClearTask(TCB *tcb, void *data);
-static void BattleViewInput_StartClearBlend(BtlvInput *work);
+static void BattleViewInput_StartClearBlend(BattleViewInput *work);
 static void BattleViewInput_ClearBlendTask(TCB *tcb, void *data);
-static void BattleViewInput_GetStringWidth(const StrBuf *stringBuffer, Font *font, int *width, int *blocks);
-static void BattleViewInput_DrawMoveTiles(BtlvInput *work, const BattleViewInputMoveParam *param);
-static void BattleViewInput_DrawTargetPanels(BtlvInput *work, BattleViewInputScreenTask *task,
+static void BattleViewInput_GetStringWidth(const StringBuf *stringBuffer, Font *font, int *width, int *blocks);
+static void BattleViewInput_DrawMoveTiles(BattleViewInput *work, const BattleViewInputMoveParam *param);
+static void BattleViewInput_DrawTargetPanels(BattleViewInput *work, BattleViewInputScreenTask *task,
                                              const BattleViewInputTargetParam *param);
-static void BattleViewInput_DrawYesNumber(BtlvInput *work, const BattleViewInputYesNoParam *param);
-static void BattleViewInput_SetupMoveScreen(BtlvInput *work);
-static void BattleViewInput_DrawRecorderCount(BtlvInput *work, const BattleViewInputRecorderParam *param);
-static void BattleViewInput_ClearScreen(BtlvInput *work);
+static void BattleViewInput_DrawYesNumber(BattleViewInput *work, const BattleViewInputYesNoParam *param);
+static void BattleViewInput_SetupMoveScreen(BattleViewInput *work);
+static void BattleViewInput_DrawRecorderCount(BattleViewInput *work, const BattleViewInputRecorderParam *param);
+static void BattleViewInput_ClearScreen(BattleViewInput *work);
 static s32 BattleViewInput_GetPPColor(s32 pp, s32 maxPP);
-static void BattleViewInput_CreatePartyIcons(BtlvInput *work, const BattleViewInputCommandParam *param);
-static void BattleViewInput_DeletePartyIcons(BtlvInput *work);
-static void BattleViewInput_SetPartyIconsActive(BtlvInput *work, BOOL active);
-static void BattleViewInput_CreateBallSlideActors(BtlvInput *work, int index);
-static void BattleViewInput_DeleteBallSlideActors(BtlvInput *work);
-static void BattleViewInput_CreatePokemonListIcons(BtlvInput *work, int side);
-static void BattleViewInput_DeletePokemonListIcons(BtlvInput *work);
-static void BattleViewInput_CreateCursorActors(BtlvInput *work);
-static void BattleViewInput_DeleteCursorActors(BtlvInput *work);
-static void BattleViewInput_DeleteMoveTypeIcons(BtlvInput *work);
-static void BattleViewInput_CreateStruggleActor(BtlvInput *work);
-static void BattleViewInput_DeleteStruggleActor(BtlvInput *work);
-static s32 BattleViewInput_KeyInput(BtlvInput *work, const BattleViewInputButtonSet *set, const BtlvInputKeyStop *stops,
-                                    const u8 *lastStops, s32 result, BOOL noMoveInfo);
-static s32 BattleViewInput_YesNoKeyInput(BtlvInput *work);
-static void BattleViewInput_UpdateKeyCursorActors(BtlvInput *work, const TouchRect *rects,
-                                                  const BtlvInputKeyStop *stops);
-static s32 BattleViewInput_StartPressFlash(BtlvInput *work, s32 index, s32 rows);
+static void BattleViewInput_CreatePartyIcons(BattleViewInput *work, const BattleViewInputCommandParam *param);
+static void BattleViewInput_DeletePartyIcons(BattleViewInput *work);
+static void BattleViewInput_SetPartyIconsActive(BattleViewInput *work, BOOL active);
+static void BattleViewInput_CreateBallSlideActors(BattleViewInput *work, int index);
+static void BattleViewInput_DeleteBallSlideActors(BattleViewInput *work);
+static void BattleViewInput_CreatePokemonListIcons(BattleViewInput *work, int side);
+static void BattleViewInput_DeletePokemonListIcons(BattleViewInput *work);
+static void BattleViewInput_CreateCursorActors(BattleViewInput *work);
+static void BattleViewInput_DeleteCursorActors(BattleViewInput *work);
+static void BattleViewInput_DeleteMoveTypeIcons(BattleViewInput *work);
+static void BattleViewInput_CreateStruggleActor(BattleViewInput *work);
+static void BattleViewInput_DeleteStruggleActor(BattleViewInput *work);
+static s32 BattleViewInput_KeyInput(BattleViewInput *work, const BattleViewInputButtonSet *set,
+                                    const BattleViewInputKeyStop *stops, const u8 *lastStops, s32 result,
+                                    BOOL noMoveInfo);
+static s32 BattleViewInput_YesNoKeyInput(BattleViewInput *work);
+static void BattleViewInput_UpdateKeyCursorActors(BattleViewInput *work, const TouchRect *rects,
+                                                  const BattleViewInputKeyStop *stops);
+static s32 BattleViewInput_StartPressFlash(BattleViewInput *work, s32 index, s32 rows);
 static void BattleViewInput_PressFlashTask(TCB *tcb, void *data);
 static void BattleViewInput_PressFlashEnd(TCB *tcb);
-static void BattleViewInput_PrintLauncherPoints(BtlvInput *work, BattleViewInputCommandParam *param);
-static void BattleViewInput_StartFingerCursor(BtlvInput *work);
-static void BattleViewInput_ForgetCursorOnPokemonChange(BtlvInput *work);
-static void BattleViewInput_AddTask(BtlvInput *work, TCB *task, void (*endFunction)(TCB *tcb));
-static int BattleViewInput_FindTask(BtlvInput *work, TCB *task);
-static void BattleViewInput_EndTask(BtlvInput *work, TCB *task);
-static int BattleViewInput_FreeTaskSlot(BtlvInput *work);
-static void BattleViewInput_EndAllTasks(BtlvInput *work);
-static BOOL BattleViewInput_IsCancelButton(BtlvInput *work, const BattleViewInputButtonSet *set, u32 index);
-static void BattleViewInput_RestoreKeyCursor(BtlvInput *work);
-static void BattleViewInput_LoadDarkPalette(BtlvInput *work);
-static void BattleViewInput_RestoreSavedPalette(BtlvInput *work);
-static u32 BattleViewInput_ChooseButtonMap(BtlvInput *work);
-static BOOL BattleViewInput_SoundsEnabled(BtlvInput *work);
-static void BattleViewInput_PlayOpenSE(BtlvInput *work);
-static void BattleViewInput_PlayCursorSE(BtlvInput *work);
-static void BattleViewInput_PlayDecideSE(BtlvInput *work);
-static void BattleViewInput_PlayCancelSE(BtlvInput *work);
-static void BattleViewInput_PlayRotationSE(BtlvInput *work);
-static void BattleViewInput_PlayDecideSE2(BtlvInput *work);
-static void BattleViewInput_PlayBeepSE(BtlvInput *work);
+static void BattleViewInput_PrintLauncherPoints(BattleViewInput *work, BattleViewInputCommandParam *param);
+static void BattleViewInput_StartFingerCursor(BattleViewInput *work);
+static void BattleViewInput_ForgetCursorOnPokemonChange(BattleViewInput *work);
+static void BattleViewInput_AddTask(BattleViewInput *work, TCB *task, void (*endFunction)(TCB *tcb));
+static int BattleViewInput_FindTask(BattleViewInput *work, TCB *task);
+static void BattleViewInput_EndTask(BattleViewInput *work, TCB *task);
+static int BattleViewInput_FreeTaskSlot(BattleViewInput *work);
+static void BattleViewInput_EndAllTasks(BattleViewInput *work);
+static BOOL BattleViewInput_IsCancelButton(BattleViewInput *work, const BattleViewInputButtonSet *set, u32 index);
+static void BattleViewInput_RestoreKeyCursor(BattleViewInput *work);
+static void BattleViewInput_LoadDarkPalette(BattleViewInput *work);
+static void BattleViewInput_RestoreSavedPalette(BattleViewInput *work);
+static u32 BattleViewInput_ChooseButtonMap(BattleViewInput *work);
+static BOOL BattleViewInput_SoundsEnabled(BattleViewInput *work);
+static void BattleViewInput_PlayOpenSE(BattleViewInput *work);
+static void BattleViewInput_PlayCursorSE(BattleViewInput *work);
+static void BattleViewInput_PlayDecideSE(BattleViewInput *work);
+static void BattleViewInput_PlayCancelSE(BattleViewInput *work);
+static void BattleViewInput_PlayRotationSE(BattleViewInput *work);
+static void BattleViewInput_PlayDecideSE2(BattleViewInput *work);
+static void BattleViewInput_PlayBeepSE(BattleViewInput *work);
 
-BtlvInput *BattleViewInput_CreateSimple(GameData *gameData, u32 rule, PaletteFade *paletteFade, Font *font,
-                                        u8 *keyCursorFlag, HeapID heapId) {
+BattleViewInput *BattleViewInput_CreateSimple(GameData *gameData, u32 rule, PaletteFade *paletteFade, Font *font,
+                                              u8 *keyCursorFlag, HeapID heapId) {
     return BattleViewInput_Create(gameData, rule, 0, paletteFade, font, keyCursorFlag, 0, FALSE, 0, 0, 0, 0, FALSE,
                                   heapId);
 }
 
-BtlvInput *BattleViewInput_CreateForBattle(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
-                                           Font *font, u8 *keyCursorFlag, u32 lowerScreenState, u8 multiMode,
-                                           u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel, HeapID heapId) {
+BattleViewInput *BattleViewInput_CreateForBattle(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
+                                                 Font *font, u8 *keyCursorFlag, u32 lowerScreenState, u8 multiMode,
+                                                 u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel,
+                                                 HeapID heapId) {
     return BattleViewInput_Create(gameData, rule, battleType, paletteFade, font, keyCursorFlag, lowerScreenState, TRUE,
                                   multiMode, studioMode, typeCount, typeMask, noCancel, heapId);
 }
 
-static BtlvInput *BattleViewInput_Create(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
-                                         Font *font, u8 *keyCursorFlag, u32 lowerScreenState, BOOL inBattle,
-                                         u8 multiMode, u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel,
-                                         HeapID heapId) {
-    BtlvInput *work;
+static BattleViewInput *BattleViewInput_Create(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
+                                               Font *font, u8 *keyCursorFlag, u32 lowerScreenState, BOOL inBattle,
+                                               u8 multiMode, u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel,
+                                               HeapID heapId) {
+    BattleViewInput *work;
     BattleViewInputSimpleTask *coreTask;
     int i;
 
-    work = GFL_HeapAllocate(heapId, sizeof(BtlvInput), TRUE, "btlv_input.c", 0x409);
+    work = GFL_HeapAllocate(heapId, sizeof(BattleViewInput), TRUE, "btlv_input.c", 0x409);
     work->heapId = heapId;
     work->tcbManagerBuf = GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(INPUT_TASK_CAPACITY), TRUE,
                                            "btlv_input.c", 0x40d);
@@ -775,7 +779,7 @@ static BtlvInput *BattleViewInput_Create(GameData *gameData, u32 rule, u32 battl
     return work;
 }
 
-void BattleViewInput_Delete(BtlvInput *work) {
+void BattleViewInput_Delete(BattleViewInput *work) {
     if (work != NULL) {
         BattleViewInput_EndAllTasks(work);
         BattleViewInput_FreeGraphics(work);
@@ -789,20 +793,20 @@ void BattleViewInput_Delete(BtlvInput *work) {
     }
 }
 
-void BattleViewInput_Update(BtlvInput *work) {
+void BattleViewInput_Update(BattleViewInput *work) {
     GFL_TCBManagerUpdate(work->tcbManager);
     InfoWindow_Update();
 }
 
 static void BattleViewInput_CoreTask(TCB *tcb, void *data) {
-    BtlvInput *work = data;
+    BattleViewInput *work = data;
 
     GFL_TCBManagerUpdate(work->tcbManager);
     InfoWindow_Update();
     BattleViewInput_UpdateTypePaletteAnim(work);
 }
 
-static void BattleViewInput_InitGraphics(BtlvInput *work) {
+static void BattleViewInput_InitGraphics(BattleViewInput *work) {
     GFL_BGSystemSetLCDConfigForEngine(&LCD_CONFIG, BGSYS_ENGINE_SUB);
     work->arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, work->heapId);
     work->moveUnit = CellActorUnit_Create(4, 2, work->heapId);
@@ -839,7 +843,7 @@ static void BattleViewInput_InitGraphics(BtlvInput *work) {
     BattleViewInput_SetScreen(work, BATTLE_VIEW_INPUT_SCREEN_STANDBY, NULL);
 }
 
-static void BattleViewInput_FreeGraphics(BtlvInput *work) {
+static void BattleViewInput_FreeGraphics(BattleViewInput *work) {
     int i;
 
     BattleViewInput_DeleteMoveTypeIcons(work);
@@ -941,7 +945,7 @@ static void BattleViewInput_FreeGraphics(BtlvInput *work) {
     work->screen = BATTLE_VIEW_INPUT_SCREEN_STANDBY;
 }
 
-static void BattleViewInput_CreateBGs(BtlvInput *work) {
+static void BattleViewInput_CreateBGs(BattleViewInput *work) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -961,7 +965,7 @@ static void BattleViewInput_ReleaseBGs(void) {
     }
 }
 
-void BattleViewInput_StartPaletteFade(BtlvInput *work, u32 mode) {
+void BattleViewInput_StartPaletteFade(BattleViewInput *work, u32 mode) {
     BattleViewInputWorkTask *task;
 
     task = GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputWorkTask), FALSE, "btlv_input.c", 0x58d);
@@ -976,7 +980,7 @@ void BattleViewInput_StartPaletteFade(BtlvInput *work, u32 mode) {
                             BattleViewInput_FadeWaitEnd);
 }
 
-void BattleViewInput_StartFadeInWithGraphics(BtlvInput *work) {
+void BattleViewInput_StartFadeInWithGraphics(BattleViewInput *work) {
     BattleViewInputWorkTask *task;
 
     task = GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputWorkTask), FALSE, "btlv_input.c", 0x5a2);
@@ -992,14 +996,14 @@ void BattleViewInput_StartFadeInWithGraphics(BtlvInput *work) {
                             BattleViewInput_FadeWaitEnd);
 }
 
-BOOL BattleViewInput_IsFading(BtlvInput *work) {
+BOOL BattleViewInput_IsFading(BattleViewInput *work) {
     if (work->fadeMode != BATTLE_VIEW_INPUT_FADE_NONE) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BattleViewInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
+void BattleViewInput_SetScreen(BattleViewInput *work, u32 screen, void *param) {
     BattleViewInput_ClearScreen(work);
     work->fingerSequence = INPUT_FINGER_DEMO_START;
     work->canCancel = TRUE;
@@ -1209,7 +1213,7 @@ void BattleViewInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
     case BATTLE_VIEW_INPUT_SCREEN_RECORDER: {
         BattleViewInputScreenTask *task;
         const BattleViewInputRecorderParam *recorder = param;
-        StrBuf *stringBuffer = NULL;
+        StringBuf *stringBuffer = NULL;
         // A Pokestar Studios movie's playback shows this screen without its count and animation
         BOOL studioPlayback = FALSE;
         int i;
@@ -1288,7 +1292,7 @@ void BattleViewInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
     work->screen = screen;
 }
 
-static s32 BattleViewInput_CheckRecorderInput(BtlvInput *work, const BattleViewInputButtonSet *set, s32 unused) {
+static s32 BattleViewInput_CheckRecorderInput(BattleViewInput *work, const BattleViewInputButtonSet *set, s32 unused) {
     s32 button = GFL_HIDGetTouchPressedRect(set->rects);
 
     if (button != -1) {
@@ -1308,7 +1312,7 @@ static s32 BattleViewInput_CheckRecorderInput(BtlvInput *work, const BattleViewI
     return button;
 }
 
-static s32 BattleViewInput_CheckRecorderCancel(BtlvInput *work, const BattleViewInputButtonSet *set, s32 unused) {
+static s32 BattleViewInput_CheckRecorderCancel(BattleViewInput *work, const BattleViewInputButtonSet *set, s32 unused) {
     u32 keys = GCTX_HIDGetTypedKeys();
     s32 button = -1;
 
@@ -1319,7 +1323,8 @@ static s32 BattleViewInput_CheckRecorderCancel(BtlvInput *work, const BattleView
     return button;
 }
 
-s32 BattleViewInput_CheckInput(BtlvInput *work, const BattleViewInputButtonSet *set, const BtlvInputKeyStop *stops) {
+s32 BattleViewInput_CheckInput(BattleViewInput *work, const BattleViewInputButtonSet *set,
+                               const BattleViewInputKeyStop *stops) {
     s32 button;
     s32 touched;
     u32 keys;
@@ -1374,7 +1379,7 @@ s32 BattleViewInput_CheckInput(BtlvInput *work, const BattleViewInputButtonSet *
                 case BATTLE_VIEW_INPUT_SCREEN_TARGET: {
                     u32 index = 0;
                     u8 count;
-                    const BtlvInputKeyStop *targetStops;
+                    const BattleViewInputKeyStop *targetStops;
                     int i;
 
                     if (work->rule != BTL_STYLE_TRIPLE) {
@@ -1414,7 +1419,7 @@ s32 BattleViewInput_CheckInput(BtlvInput *work, const BattleViewInputButtonSet *
 }
 
 // Runs the finger cursor's demonstration of the move buttons; returns TRUE when it has ended
-BOOL BattleViewInput_FingerDemoMain(BtlvInput *work) {
+BOOL BattleViewInput_FingerDemoMain(BattleViewInput *work) {
     BOOL done = FALSE;
 
     switch (work->fingerSequence) {
@@ -1442,7 +1447,7 @@ BOOL BattleViewInput_FingerDemoMain(BtlvInput *work) {
 }
 
 // Reads the move screen's input; returns TRUE when a button was chosen, with the slot and the button
-BOOL BattleViewInput_MoveScreenMain(BtlvInput *work, u8 *outSlot, s32 *outButton) {
+BOOL BattleViewInput_MoveScreenMain(BattleViewInput *work, u8 *outSlot, s32 *outButton) {
     s32 button;
     s32 touch;
     BOOL transformed;
@@ -1536,19 +1541,19 @@ BOOL BattleViewInput_MoveScreenMain(BtlvInput *work, u8 *outSlot, s32 *outButton
 }
 
 // Whether a screen change, a palette fade or a lock blocks the input
-BOOL BattleViewInput_IsBusy(BtlvInput *work) {
+BOOL BattleViewInput_IsBusy(BattleViewInput *work) {
     if (work->busy || PaletteFade_GetActiveMask(work->paletteFade) != 0 || work->inputLocked) {
         return TRUE;
     }
     return FALSE;
 }
 
-u32 BattleViewInput_GetScreen(BtlvInput *work) {
+u32 BattleViewInput_GetScreen(BattleViewInput *work) {
     return work->screen;
 }
 
 // Archive 11's Pokéstar Studios set of the lower screen's files follows the first
-static u32 BattleViewInput_FileId(u32 fileId, BtlvInput *work) {
+static u32 BattleViewInput_FileId(u32 fileId, BattleViewInput *work) {
     if (work->studioMode != BTL_STUDIO_MODE_NONE) {
         fileId += 0x86;
     }
@@ -1556,7 +1561,7 @@ static u32 BattleViewInput_FileId(u32 fileId, BtlvInput *work) {
 }
 
 // Loads the lower screen's characters, maps and palettes, and the button and move type actors' resources
-static void BattleViewInput_LoadGraphics(BtlvInput *work) {
+static void BattleViewInput_LoadGraphics(BattleViewInput *work) {
     ArcTool *arc;
     u32 paletteFile;
     s32 i;
@@ -2022,7 +2027,7 @@ static void BattleViewInput_StandbyToMessageTask(TCB *tcb, void *data) {
 }
 
 // Loads the type icons' actors
-static void BattleViewInput_LoadTypeIcons(BtlvInput *work) {
+static void BattleViewInput_LoadTypeIcons(BattleViewInput *work) {
     NNSG2dCharacterData *character;
     void *buf;
     CellActorSetup s;
@@ -2053,7 +2058,7 @@ static void BattleViewInput_LoadTypeIcons(BtlvInput *work) {
 }
 
 // Frees them
-static void BattleViewInput_FreeTypeIcons(BtlvInput *work) {
+static void BattleViewInput_FreeTypeIcons(BattleViewInput *work) {
     int i;
 
     for (i = 0; i < BATTLE_VIEW_INPUT_TYPE_COUNT; i++) {
@@ -2075,7 +2080,7 @@ static void BattleViewInput_SetTypeBit(u32 *mask, int bit) {
 }
 
 // Hides the type icons the mask leaves out, after setting every type's bit when it is empty
-static void BattleViewInput_ApplyTypeMask(BtlvInput *work) {
+static void BattleViewInput_ApplyTypeMask(BattleViewInput *work) {
     int i;
 
     if (work->typeMask == 0) {
@@ -2091,7 +2096,7 @@ static void BattleViewInput_ApplyTypeMask(BtlvInput *work) {
 }
 
 // Shows the type icon screen
-static void BattleViewInput_ShowTypeScreen(BtlvInput *work) {
+static void BattleViewInput_ShowTypeScreen(BattleViewInput *work) {
     if (work->studioMode != BTL_STUDIO_MODE_PLAYBACK || work->typeLoaded == TRUE) {
         return;
     }
@@ -2111,7 +2116,7 @@ static void BattleViewInput_ShowTypeScreen(BtlvInput *work) {
 }
 
 // Shows or hides one type icon, with its animation
-void BattleViewInput_SetTypeIconVisible(BtlvInput *work, BOOL visible, int index, int sequence) {
+void BattleViewInput_SetTypeIconVisible(BattleViewInput *work, BOOL visible, int index, int sequence) {
     CellActor_SetVisible(work->typeActors[index], visible);
     if (visible) {
         CellActor_SetSequence(work->typeActors[index], sequence);
@@ -2120,16 +2125,16 @@ void BattleViewInput_SetTypeIconVisible(BtlvInput *work, BOOL visible, int index
     }
 }
 
-void BattleViewInput_StartTypeIconAnim(BtlvInput *work, int index) {
+void BattleViewInput_StartTypeIconAnim(BattleViewInput *work, int index) {
     CellActor_SetAutoAnim(work->typeActors[index], TRUE);
 }
 
-u32 BattleViewInput_GetTypeMask(BtlvInput *work) {
+u32 BattleViewInput_GetTypeMask(BattleViewInput *work) {
     return work->typeMask;
 }
 
 // Keeps copies of the type icons' palettes for their animation
-static void BattleViewInput_LoadTypePalettes(BtlvInput *work) {
+static void BattleViewInput_LoadTypePalettes(BattleViewInput *work) {
     NNSG2dPaletteData *palette;
     NNSG2dPaletteData *palette2;
     void *buf;
@@ -2149,7 +2154,7 @@ static void BattleViewInput_LoadTypePalettes(BtlvInput *work) {
 }
 
 // Loads one of the copied palettes into the fade buffers
-static void BattleViewInput_LoadTypePalette(BtlvInput *work, int palette) {
+static void BattleViewInput_LoadTypePalette(BattleViewInput *work, int palette) {
     const u8 *src;
 
     src = work->typePaletteBuf;
@@ -2162,7 +2167,7 @@ static void BattleViewInput_LoadTypePalette(BtlvInput *work, int palette) {
 
 // Animates the type icons' palettes: every 5 frames the next palette of the current step, a new random step when
 // it has repeated enough
-static void BattleViewInput_UpdateTypePaletteAnim(BtlvInput *work) {
+static void BattleViewInput_UpdateTypePaletteAnim(BattleViewInput *work) {
     int index;
 
     if (work->studioMode != BTL_STUDIO_MODE_PLAYBACK || !work->typePaletteLoaded) {
@@ -2186,14 +2191,14 @@ static void BattleViewInput_UpdateTypePaletteAnim(BtlvInput *work) {
     BattleViewInput_LoadTypePalette(work, TYPE_ANIM_PALETTE_LISTS[work->typeAnimIndex][work->typeAnimCounter]);
 }
 
-static void BattleViewInput_SetTypeAnimIndex(BtlvInput *work, int index) {
+static void BattleViewInput_SetTypeAnimIndex(BattleViewInput *work, int index) {
     work->typeAnimIndex = index;
     work->typeAnimFrame = 0;
     work->typeAnimCounter = 0;
 }
 
 // A random step other than the current one, the next one when ten tries fail
-static int BattleViewInput_PickTypeAnimIndex(BtlvInput *work, int current) {
+static int BattleViewInput_PickTypeAnimIndex(BattleViewInput *work, int current) {
     BOOL found = FALSE;
     int i;
     int index;
@@ -2214,7 +2219,7 @@ static int BattleViewInput_PickTypeAnimIndex(BtlvInput *work, int current) {
     return index;
 }
 
-static u32 BattleViewInput_Random(BtlvInput *work, u32 max) {
+static u32 BattleViewInput_Random(BattleViewInput *work, u32 max) {
     return GFL_RandomLC(max);
 }
 
@@ -2329,7 +2334,7 @@ static void BattleViewInput_ScreenTaskEnd(TCB *tcb) {
 }
 
 // Scales the ball picture of BG 7 from one scale to another, moving it by two pixels a frame
-static void BattleViewInput_StartBallScale(BtlvInput *work, fx32 from, fx32 to, fx32 step, int y) {
+static void BattleViewInput_StartBallScale(BattleViewInput *work, fx32 from, fx32 to, fx32 step, int y) {
     BattleViewInputBallScale *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputBallScale), FALSE, "btlv_input.c", 3819);
     param->work = work;
@@ -2366,7 +2371,7 @@ static void BattleViewInput_BallScaleEnd(TCB *tcb) {
 }
 
 // Scrolls BG 4 to (x, y), then by step for count frames
-static void BattleViewInput_StartButtonRise(BtlvInput *work, int x, int y, int step, int count) {
+static void BattleViewInput_StartButtonRise(BattleViewInput *work, int x, int y, int step, int count) {
     BattleViewInputButtonRise *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputButtonRise), FALSE, "btlv_input.c", 3881);
     param->work = work;
@@ -2403,7 +2408,7 @@ static void BattleViewInput_ButtonRiseEnd(TCB *tcb) {
 }
 
 // Scrolls BG 5 through the two positions of a table, one every two frames
-static void BattleViewInput_StartFieldFrames(BtlvInput *work, int unused, int dir) {
+static void BattleViewInput_StartFieldFrames(BattleViewInput *work, int unused, int dir) {
     BattleViewInputFieldFrames *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputFieldFrames), FALSE, "btlv_input.c", 3940);
     param->work = work;
@@ -2436,7 +2441,7 @@ static void BattleViewInput_FieldFramesEnd(TCB *tcb) {
 }
 
 // Plays the grow (which 0) or shrink (1) animation on an actor at each tile of the set
-static void BattleViewInput_StartTileAnim(BtlvInput *work, int set, int which) {
+static void BattleViewInput_StartTileAnim(BattleViewInput *work, int set, int which) {
     BattleViewInputTileAnim *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputTileAnim), FALSE, "btlv_input.c", 4007);
     CellActorSetup setup = { 0, 0, 0, 0, 2 };
@@ -2487,7 +2492,7 @@ static void BattleViewInput_TileAnimEnd(TCB *tcb) {
 }
 
 // Slides the party icons to the row's height for the direction, four pixels a frame
-static void BattleViewInput_StartActorSlide(BtlvInput *work, int dir) {
+static void BattleViewInput_StartActorSlide(BattleViewInput *work, int dir) {
     BattleViewInputActorSlide *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputActorSlide), FALSE, "btlv_input.c", 4125);
     param->work = work;
@@ -2538,7 +2543,8 @@ static void BattleViewInput_ActorSlideEnd(TCB *tcb) {
 }
 
 // Next frame, scrolls a BG (none with -1) and switches BGs 4 to 7 on (TRUE), off (FALSE) or leaves them (2)
-static void BattleViewInput_StartSetLayers(BtlvInput *work, int bg, int x, int y, int bg4, int bg5, int bg6, int bg7) {
+static void BattleViewInput_StartSetLayers(BattleViewInput *work, int bg, int x, int y, int bg4, int bg5, int bg6,
+                                           int bg7) {
     BattleViewInputSetLayers *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputSetLayers), FALSE, "btlv_input.c", 4209);
     param->work = work;
@@ -2613,7 +2619,7 @@ static void BattleViewInput_SlideActorsLeftEnd(TCB *tcb) {
 }
 
 // Starts the rotation switch for rotate button 5 or 6, which rotates another mon to the front
-static void BattleViewInput_StartRotationSwitch(BtlvInput *work, int button) {
+static void BattleViewInput_StartRotationSwitch(BattleViewInput *work, int button) {
     BattleViewInputScreenTask *task =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputScreenTask), TRUE, "btlv_input.c", 4320);
     int slot = work->pokemonSlot;
@@ -2663,7 +2669,7 @@ static void BattleViewInput_WindowClearTask(TCB *tcb, void *data) {
 }
 
 // Clears the sub screen's blend next frame
-static void BattleViewInput_StartClearBlend(BtlvInput *work) {
+static void BattleViewInput_StartClearBlend(BattleViewInput *work) {
     BattleViewInputSimpleTask *param =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewInputSimpleTask), FALSE, "btlv_input.c", 4504);
     param->work = work;
@@ -2678,7 +2684,7 @@ static void BattleViewInput_ClearBlendTask(TCB *tcb, void *data) {
 }
 
 // A string's width in pixels and in 8-pixel blocks
-static void BattleViewInput_GetStringWidth(const StrBuf *stringBuffer, Font *font, int *width, int *blocks) {
+static void BattleViewInput_GetStringWidth(const StringBuf *stringBuffer, Font *font, int *width, int *blocks) {
     int w = GFL_FontGetBlockWidth(stringBuffer, font, 0);
     int b = w / 8;
 
@@ -2707,12 +2713,12 @@ static inline u8 BattleViewInput_ColorBackground(s32 color) {
 // The heap ID that allocates from the tail of the heap, for temporary buffers. A getter rather than HEAPID_TAIL in the
 // arguments: in BattleViewInput_DrawMoveTiles the original computes it and spills it before the getUINarcIdx call of an
 // earlier argument, as an inline argument is
-static inline HeapID BattleViewInput_TempHeapId(const BtlvInput *work) {
+static inline HeapID BattleViewInput_TempHeapId(const BattleViewInput *work) {
     return HEAPID_TAIL(work->heapId);
 }
 
 // Draws the four move tiles' text and type icons
-static void BattleViewInput_DrawMoveTiles(BtlvInput *work, const BattleViewInputMoveParam *param) {
+static void BattleViewInput_DrawMoveTiles(BattleViewInput *work, const BattleViewInputMoveParam *param) {
     const s32 ppLabelPosition[4][2] = { { 53, 26 }, { 181, 26 }, { 53, 74 }, { 181, 74 } };
     const s32 ppPosition[4][2] = { { 90, 26 }, { 218, 26 }, { 90, 74 }, { 218, 74 } };
     NNSG2dImageProxy proxy;
@@ -2725,11 +2731,11 @@ static void BattleViewInput_DrawMoveTiles(BtlvInput *work, const BattleViewInput
     u8 background;
     WordSet *wordSet;
     u32 palette;
-    StrBuf *nameBuf;
-    StrBuf *nameFmt;
-    StrBuf *ppBuf;
-    StrBuf *ppFmt;
-    StrBuf *ppLabel;
+    StringBuf *nameBuf;
+    StringBuf *nameFmt;
+    StringBuf *ppBuf;
+    StringBuf *ppFmt;
+    StringBuf *ppLabel;
     void *charBuf;
     void *paletteBuf;
     s32 type;
@@ -2804,7 +2810,7 @@ static void BattleViewInput_DrawMoveTiles(BtlvInput *work, const BattleViewInput
 }
 
 // Draws the target panels' names, picks the screen's layout and loads the panel palettes
-static void BattleViewInput_DrawTargetPanels(BtlvInput *work, BattleViewInputScreenTask *task,
+static void BattleViewInput_DrawTargetPanels(BattleViewInput *work, BattleViewInputScreenTask *task,
                                              const BattleViewInputTargetParam *param) {
     s32 width;
     s32 blocks;
@@ -2812,8 +2818,8 @@ static void BattleViewInput_DrawTargetPanels(BtlvInput *work, BattleViewInputScr
     u8 letter;
     u8 shadow;
     u8 background;
-    StrBuf *buf;
-    StrBuf *fmt;
+    StringBuf *buf;
+    StringBuf *fmt;
     WordSet *wordSet;
     void *paletteBuf;
     int count;
@@ -2863,7 +2869,7 @@ static void BattleViewInput_DrawTargetPanels(BtlvInput *work, BattleViewInputScr
 }
 
 // Draws the two strings of the Yes / No screen and loads its BG screen
-static void BattleViewInput_DrawYesNumber(BtlvInput *work, const BattleViewInputYesNoParam *param) {
+static void BattleViewInput_DrawYesNumber(BattleViewInput *work, const BattleViewInputYesNoParam *param) {
     s32 width;
     s32 blocks;
 
@@ -2879,7 +2885,7 @@ static void BattleViewInput_DrawYesNumber(BtlvInput *work, const BattleViewInput
 }
 
 // Draws the move screen for the current mon and starts its fade
-static void BattleViewInput_SetupMoveScreen(BtlvInput *work) {
+static void BattleViewInput_SetupMoveScreen(BattleViewInput *work) {
     BattleViewInputMoveParam param;
     BattleMon *mon;
     int i;
@@ -2920,14 +2926,14 @@ static void BattleViewInput_SetupMoveScreen(BtlvInput *work) {
 }
 
 // Draws the recorder screen's count line, the target chapter / the last one, in red when it isn't the chapter played
-static void BattleViewInput_DrawRecorderCount(BtlvInput *work, const BattleViewInputRecorderParam *param) {
+static void BattleViewInput_DrawRecorderCount(BattleViewInput *work, const BattleViewInputRecorderParam *param) {
     u8 letter;
     u8 shadow;
     u8 background;
-    StrBuf *buf;
+    StringBuf *buf;
     WordSet *wordSet;
-    StrBuf *fmt;
-    StrBuf *label;
+    StringBuf *fmt;
+    StringBuf *label;
 
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     buf = GFL_StringBufCreate(8, work->heapId);
@@ -2957,7 +2963,7 @@ static void BattleViewInput_DrawRecorderCount(BtlvInput *work, const BattleViewI
 }
 
 // Clears the screen's text, buttons and actors and fades its palettes out
-static void BattleViewInput_ClearScreen(BtlvInput *work) {
+static void BattleViewInput_ClearScreen(BattleViewInput *work) {
     int i;
 
     work->selectionLocked = FALSE;
@@ -3010,7 +3016,7 @@ static s32 BattleViewInput_GetPPColor(s32 pp, s32 maxPP) {
 }
 
 // Creates the party icons of the mons on the field, with windows around the ones not selected
-static void BattleViewInput_CreatePartyIcons(BtlvInput *work, const BattleViewInputCommandParam *param) {
+static void BattleViewInput_CreatePartyIcons(BattleViewInput *work, const BattleViewInputCommandParam *param) {
     int count;
     ArcTool *arc;
     int i;
@@ -3072,7 +3078,7 @@ static void BattleViewInput_CreatePartyIcons(BtlvInput *work, const BattleViewIn
 }
 
 // Frees the party icons and their resources; a task clears their windows when any was freed
-static void BattleViewInput_DeletePartyIcons(BtlvInput *work) {
+static void BattleViewInput_DeletePartyIcons(BattleViewInput *work) {
     BattleViewInputSimpleTask *data;
     BOOL none;
     int i;
@@ -3104,12 +3110,12 @@ static void BattleViewInput_DeletePartyIcons(BtlvInput *work) {
 }
 
 // Shows or hides the party icons
-static void BattleViewInput_SetPartyIconsActive(BtlvInput *work, BOOL active) {
+static void BattleViewInput_SetPartyIconsActive(BattleViewInput *work, BOOL active) {
     CellActorUnit_SetActive(work->iconUnit, active);
 }
 
 // Creates the two actors of the ball count's slide for the ball index and starts its task
-static void BattleViewInput_CreateBallSlideActors(BtlvInput *work, int index) {
+static void BattleViewInput_CreateBallSlideActors(BattleViewInput *work, int index) {
     const u32 palettes[5] = { 0, 1, 3, 2, 1 };
     const u32 xs[5] = { 5, 5, 1, 1, 1 };
     const u32 ys[5] = { -12, -12, -8, -8, -12 };
@@ -3142,7 +3148,7 @@ static void BattleViewInput_CreateBallSlideActors(BtlvInput *work, int index) {
 }
 
 // Frees the slide's actors
-static void BattleViewInput_DeleteBallSlideActors(BtlvInput *work) {
+static void BattleViewInput_DeleteBallSlideActors(BattleViewInput *work) {
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -3154,7 +3160,7 @@ static void BattleViewInput_DeleteBallSlideActors(BtlvInput *work) {
 }
 
 // Creates the six party icons of one side of the party screen, in a row
-static void BattleViewInput_CreatePokemonListIcons(BtlvInput *work, int side) {
+static void BattleViewInput_CreatePokemonListIcons(BattleViewInput *work, int side) {
     BattleViewInputActor *actors;
     CellActorPosition pos;
     int step;
@@ -3185,7 +3191,7 @@ static void BattleViewInput_CreatePokemonListIcons(BtlvInput *work, int side) {
 }
 
 // Frees both sides' party icons
-static void BattleViewInput_DeletePokemonListIcons(BtlvInput *work) {
+static void BattleViewInput_DeletePokemonListIcons(BattleViewInput *work) {
     BattleViewInputActor *actors;
     int side;
     int i;
@@ -3202,7 +3208,7 @@ static void BattleViewInput_DeletePokemonListIcons(BtlvInput *work) {
 }
 
 // Creates the six hidden cursor actors
-static void BattleViewInput_CreateCursorActors(BtlvInput *work) {
+static void BattleViewInput_CreateCursorActors(BattleViewInput *work) {
     const u32 sequences[6] = { 0, 2, 1, 3, 1, 3 };
     int i;
 
@@ -3216,7 +3222,7 @@ static void BattleViewInput_CreateCursorActors(BtlvInput *work) {
 }
 
 // Frees the cursor actors
-static void BattleViewInput_DeleteCursorActors(BtlvInput *work) {
+static void BattleViewInput_DeleteCursorActors(BattleViewInput *work) {
     int i;
 
     for (i = 0; i < 6; i++) {
@@ -3228,7 +3234,7 @@ static void BattleViewInput_DeleteCursorActors(BtlvInput *work) {
 }
 
 // Frees the move tiles' type icons
-static void BattleViewInput_DeleteMoveTypeIcons(BtlvInput *work) {
+static void BattleViewInput_DeleteMoveTypeIcons(BattleViewInput *work) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -3239,13 +3245,13 @@ static void BattleViewInput_DeleteMoveTypeIcons(BtlvInput *work) {
     }
 }
 
-static void BattleViewInput_CreateStruggleActor(BtlvInput *work) {
+static void BattleViewInput_CreateStruggleActor(BattleViewInput *work) {
     CellActorPosition pos;
     NNSG2dImageProxy proxy;
     u8 letter, shadow, background;
     s32 width, tiles;
-    StrBuf *stringBuffer;
-    StrBuf *src;
+    StringBuf *stringBuffer;
+    StringBuf *src;
     WordSet *wordSet;
     GFLBitmap *bitmap;
     u8 *pixels;
@@ -3296,7 +3302,7 @@ static void BattleViewInput_CreateStruggleActor(BtlvInput *work) {
     GFL_BitmapFree(bitmap);
 }
 
-static void BattleViewInput_DeleteStruggleActor(BtlvInput *work) {
+static void BattleViewInput_DeleteStruggleActor(BattleViewInput *work) {
     if (work->struggleActor != NULL) {
         CellActor_Delete(work->struggleActor);
         work->struggleActor = NULL;
@@ -3306,8 +3312,9 @@ static void BattleViewInput_DeleteStruggleActor(BtlvInput *work) {
 // Reads the keys for a screen: moves the cursor along its stops and returns the stop's result when A or B is
 // pressed, or result as it came in. lastStops lists the stops the cursor may come back to. noMoveInfo says that a
 // move's information can't be shown with L held
-static s32 BattleViewInput_KeyInput(BtlvInput *work, const BattleViewInputButtonSet *set, const BtlvInputKeyStop *stops,
-                                    const u8 *lastStops, s32 result, BOOL noMoveInfo) {
+static s32 BattleViewInput_KeyInput(BattleViewInput *work, const BattleViewInputButtonSet *set,
+                                    const BattleViewInputKeyStop *stops, const u8 *lastStops, s32 result,
+                                    BOOL noMoveInfo) {
     int pressed = GCTX_HIDGetPressedKeys();
     u32 held = GCTX_HIDGetHeldKeys();
     BOOL decided = FALSE;
@@ -3332,7 +3339,7 @@ static s32 BattleViewInput_KeyInput(BtlvInput *work, const BattleViewInputButton
 
     if (pressed != 0) {
         if (*work->keyCursorFlag != 0) {
-            const BtlvInputKeyStop *stop;
+            const BattleViewInputKeyStop *stop;
 
             next = KEY_CURSOR_NONE;
             stop = &stops[work->cursor];
@@ -3447,7 +3454,7 @@ static s32 BattleViewInput_KeyInput(BtlvInput *work, const BattleViewInputButton
 }
 
 // Keys of the yes / no screen: 0 for left, 1 for right, 2 for B
-static s32 BattleViewInput_YesNoKeyInput(BtlvInput *work) {
+static s32 BattleViewInput_YesNoKeyInput(BattleViewInput *work) {
     u32 keys = GCTX_HIDGetTypedKeys();
 
     if (keys & PAD_BUTTON_B) {
@@ -3466,8 +3473,8 @@ static s32 BattleViewInput_YesNoKeyInput(BtlvInput *work) {
 }
 
 // Puts the cursor actors on the corners of the current stop's rectangles
-static void BattleViewInput_UpdateKeyCursorActors(BtlvInput *work, const TouchRect *rects,
-                                                  const BtlvInputKeyStop *stops) {
+static void BattleViewInput_UpdateKeyCursorActors(BattleViewInput *work, const TouchRect *rects,
+                                                  const BattleViewInputKeyStop *stops) {
     CellActorPosition pos;
     int i;
 
@@ -3513,7 +3520,7 @@ static void BattleViewInput_UpdateKeyCursorActors(BtlvInput *work, const TouchRe
 
 // Starts the flash of a pressed button and locks the input until it ends. Returns -1, or index when there are no
 // rows to flash
-static s32 BattleViewInput_StartPressFlash(BtlvInput *work, s32 index, s32 rows) {
+static s32 BattleViewInput_StartPressFlash(BattleViewInput *work, s32 index, s32 rows) {
     BattleViewInputFlashWork *flash;
     TCB *task;
     BOOL lock;
@@ -3585,12 +3592,12 @@ static void BattleViewInput_PressFlashEnd(TCB *tcb) {
 }
 
 // Prints the Wonder Launcher's points, from the command's parameter, into the small window
-static void BattleViewInput_PrintLauncherPoints(BtlvInput *work, BattleViewInputCommandParam *param) {
+static void BattleViewInput_PrintLauncherPoints(BattleViewInput *work, BattleViewInputCommandParam *param) {
     u8 letter, shadow, background;
     s32 width, tiles;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
-    StrBuf *src;
+    StringBuf *stringBuffer;
+    StringBuf *src;
 
     if (!BattleViewEffect_IsShooterEnabled()) {
         return;
@@ -3610,13 +3617,13 @@ static void BattleViewInput_PrintLauncherPoints(BtlvInput *work, BattleViewInput
     GFL_StringBufFree(stringBuffer);
 }
 
-static void BattleViewInput_StartFingerCursor(BtlvInput *work) {
+static void BattleViewInput_StartFingerCursor(BattleViewInput *work) {
     BattleViewEffect_RestartIdleEffect(BATTLE_VIEW_IDLE_EFFECT_COMMAND);
     BattleViewEffect_ZoomCamera(work->pokemonPosition, BATTLE_VIEW_EFFECT_ZOOM_MOVE, 10, 0, 8);
 }
 
 // Forgets the Pokémon's cursor stops when it changed
-static void BattleViewInput_ForgetCursorOnPokemonChange(BtlvInput *work) {
+static void BattleViewInput_ForgetCursorOnPokemonChange(BattleViewInput *work) {
     BOOL changed = BattleViewGauge_CheckChanged(BattleViewEffect_GetGauge(), work->pokemonPosition);
 
     if ((changed | BattleViewMultiCellSprite_CheckChanged(BattleViewEffect_GetMultiCellSprite(),
@@ -3629,14 +3636,14 @@ static void BattleViewInput_ForgetCursorOnPokemonChange(BtlvInput *work) {
     }
 }
 
-static void BattleViewInput_AddTask(BtlvInput *work, TCB *task, void (*endFunction)(TCB *tcb)) {
+static void BattleViewInput_AddTask(BattleViewInput *work, TCB *task, void (*endFunction)(TCB *tcb)) {
     int slot = BattleViewInput_FreeTaskSlot(work);
 
     work->tasks[slot] = task;
     work->taskEndFuncs[slot] = endFunction;
 }
 
-static int BattleViewInput_FindTask(BtlvInput *work, TCB *task) {
+static int BattleViewInput_FindTask(BattleViewInput *work, TCB *task) {
     int i;
 
     for (i = 0; i < INPUT_TASK_CAPACITY; i++) {
@@ -3647,7 +3654,7 @@ static int BattleViewInput_FindTask(BtlvInput *work, TCB *task) {
     return i;
 }
 
-static void BattleViewInput_EndTask(BtlvInput *work, TCB *task) {
+static void BattleViewInput_EndTask(BattleViewInput *work, TCB *task) {
     int slot = BattleViewInput_FindTask(work, task);
     void *data;
 
@@ -3667,7 +3674,7 @@ static void BattleViewInput_EndTask(BtlvInput *work, TCB *task) {
 }
 
 // A free slot, ending the first task when there is none
-static int BattleViewInput_FreeTaskSlot(BtlvInput *work) {
+static int BattleViewInput_FreeTaskSlot(BattleViewInput *work) {
     int i;
 
     for (i = 0; i < INPUT_TASK_CAPACITY; i++) {
@@ -3682,7 +3689,7 @@ static int BattleViewInput_FreeTaskSlot(BtlvInput *work) {
     return i;
 }
 
-static void BattleViewInput_EndAllTasks(BtlvInput *work) {
+static void BattleViewInput_EndAllTasks(BattleViewInput *work) {
     int i;
 
     for (i = 0; i < INPUT_TASK_CAPACITY; i++) {
@@ -3693,7 +3700,7 @@ static void BattleViewInput_EndAllTasks(BtlvInput *work) {
 }
 
 // Whether a rectangle is a cancel, which forgets the cursor stop of a later Pokémon's command screen
-static BOOL BattleViewInput_IsCancelButton(BtlvInput *work, const BattleViewInputButtonSet *set, u32 index) {
+static BOOL BattleViewInput_IsCancelButton(BattleViewInput *work, const BattleViewInputButtonSet *set, u32 index) {
     BOOL cancel;
 
     if (!work->laterPokemon || work->screen != BATTLE_VIEW_INPUT_SCREEN_COMMAND) {
@@ -3707,7 +3714,7 @@ static BOOL BattleViewInput_IsCancelButton(BtlvInput *work, const BattleViewInpu
 }
 
 // Puts the cursor on the stop remembered for the screen
-static void BattleViewInput_RestoreKeyCursor(BtlvInput *work) {
+static void BattleViewInput_RestoreKeyCursor(BattleViewInput *work) {
     switch (work->screen) {
     case BATTLE_VIEW_INPUT_SCREEN_MOVES:
         if (work->lastMove[work->pokemonIndex] != work->moves[work->lastCursor[work->pokemonIndex][work->screen]]) {
@@ -3733,7 +3740,7 @@ static void BattleViewInput_RestoreKeyCursor(BtlvInput *work) {
 }
 
 // Loads the saved palette row darkened when the bag can't be used, except in the capture demo
-static void BattleViewInput_LoadDarkPalette(BtlvInput *work) {
+static void BattleViewInput_LoadDarkPalette(BattleViewInput *work) {
     u16 colors[16];
 
     if (BattleSetup_GetBattleType(BattleViewEffect_GetMainModule()) != BTL_TYPE_CAPTURE_DEMO &&
@@ -3743,7 +3750,7 @@ static void BattleViewInput_LoadDarkPalette(BtlvInput *work) {
     }
 }
 
-static void BattleViewInput_RestoreSavedPalette(BtlvInput *work) {
+static void BattleViewInput_RestoreSavedPalette(BattleViewInput *work) {
     if (work->inBattle == 1) {
         PaletteFade_LoadData(BattleViewEffect_GetPaletteFade(), work->savedPalette, PALFADE_BUFFER_SUB_BG, 0x20, 0x20);
     }
@@ -3751,7 +3758,7 @@ static void BattleViewInput_RestoreSavedPalette(BtlvInput *work) {
 
 // The command screen's button map: with a back button for a later Pokémon, with SHIFT on a triple battle's side
 // position, with LAUNCHER when the Wonder Launcher is on
-static u32 BattleViewInput_ChooseButtonMap(BtlvInput *work) {
+static u32 BattleViewInput_ChooseButtonMap(BattleViewInput *work) {
     if (!work->laterPokemon) {
         if (work->rule == BTL_STYLE_TRIPLE) {
             if (BattleViewEffect_GetState() == 1) {
@@ -3783,7 +3790,7 @@ static u32 BattleViewInput_ChooseButtonMap(BtlvInput *work) {
 }
 
 // Whether sounds play
-static BOOL BattleViewInput_SoundsEnabled(BtlvInput *work) {
+static BOOL BattleViewInput_SoundsEnabled(BattleViewInput *work) {
     if (work->screen != BATTLE_VIEW_INPUT_SCREEN_RECORDER && work->battleType == BTL_TYPE_COMM) {
         if (work->multiMode == BATTLE_MULTI_MODE_NET_VS_AI) {
             return TRUE;
@@ -3793,43 +3800,43 @@ static BOOL BattleViewInput_SoundsEnabled(BtlvInput *work) {
     return TRUE;
 }
 
-static void BattleViewInput_PlayOpenSE(BtlvInput *work) {
+static void BattleViewInput_PlayOpenSE(BattleViewInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
         GFL_SoundSEPlay(SEQ_SE_OPEN2);
     }
 }
 
-static void BattleViewInput_PlayCursorSE(BtlvInput *work) {
+static void BattleViewInput_PlayCursorSE(BattleViewInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
     }
 }
 
-static void BattleViewInput_PlayDecideSE(BtlvInput *work) {
+static void BattleViewInput_PlayDecideSE(BattleViewInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
         GFL_SoundSEPlay(SEQ_SE_DECIDE2);
     }
 }
 
-static void BattleViewInput_PlayCancelSE(BtlvInput *work) {
+static void BattleViewInput_PlayCancelSE(BattleViewInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
         GFL_SoundSEPlay(SEQ_SE_CANCEL2);
     }
 }
 
-static void BattleViewInput_PlayRotationSE(BtlvInput *work) {
+static void BattleViewInput_PlayRotationSE(BattleViewInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
         GFL_SoundSEPlay(SEQ_SE_ROTATION_S);
     }
 }
 
-static void BattleViewInput_PlayDecideSE2(BtlvInput *work) {
+static void BattleViewInput_PlayDecideSE2(BattleViewInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
         GFL_SoundSEPlay(SEQ_SE_DECIDE2);
     }
 }
 
-static void BattleViewInput_PlayBeepSE(BtlvInput *work) {
+static void BattleViewInput_PlayBeepSE(BattleViewInput *work) {
     if (BattleViewInput_SoundsEnabled(work)) {
         GFL_SoundSEPlay(SEQ_SE_BEEP);
     }

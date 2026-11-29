@@ -240,7 +240,7 @@ BOOL ScriptCommand_Proc_MoveReminderCallMoveSelect(VM *vm, FieldScriptEnv *env) 
 
 BOOL ScriptCommand_Proc_CallMonolith(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
-    GameCommSys *commSystem;
+    GameCommSystem *commSystem;
     GameData *gameData;
     MonolithParam *param;
     u8 *saveBytes;

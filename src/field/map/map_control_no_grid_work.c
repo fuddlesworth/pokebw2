@@ -28,12 +28,12 @@ static FieldMapControlNoGrid *FieldMapControlNoGrid_CreateWork(Field *field, Hea
 static void FieldMapControlNoGrid_FreeWork(FieldMapControlNoGrid *controller);
 static void FieldMapControlNoGrid_MovePlayer(FieldMapControlNoGrid *controller);
 
-const FieldmapCtrlVTable FIELD_MAP_CONTROL_NO_GRID = {
+const FieldMapControlVTable FIELD_MAP_CONTROL_NO_GRID = {
     FIELD_MAP_CONTROL_TYPE_NO_GRID, FieldMapControlNoGrid_Create,      FieldMapControlNoGrid_Update,
     FieldMapControlNoGrid_Free,     FieldMapControlNoGrid_GetPosition,
 };
 
-const FieldmapCtrlVTable FIELD_MAP_CONTROL_HYBRID = {
+const FieldMapControlVTable FIELD_MAP_CONTROL_HYBRID = {
     FIELD_MAP_CONTROL_TYPE_HYBRID, FieldMapControlHybrid_Create,      FieldMapControlHybrid_Update,
     FieldMapControlHybrid_Free,    FieldMapControlHybrid_GetPosition,
 };

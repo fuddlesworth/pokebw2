@@ -22,8 +22,8 @@ static u32 getNameSize(void) {
 }
 
 void CGearName_Init(u16 *name) {
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     MI_CpuFill8(name, 0, getNameSize());
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13,
@@ -40,7 +40,7 @@ u16 *CGearName_GetFromSave(SaveControl *save) {
     return cgear->name;
 }
 
-void CGearName_Set(u16 *dest, StrBuf *name) {
+void CGearName_Set(u16 *dest, StringBuf *name) {
     GFL_StringBufStoreString(name, dest, CGEAR_NAME_LENGTH);
 }
 

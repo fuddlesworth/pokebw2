@@ -30,7 +30,7 @@ typedef struct {
     SaveControl *saveControl;
     // The screen of the picked movie, or POKESTAR_SELECTSCREEN_CANCEL
     u16 *result;
-    PokewoodSave *save;
+    PokestarSave *save;
     u32 mode;
 } PokestarSelectScreenParam;
 

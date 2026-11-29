@@ -28,10 +28,10 @@ static void GameBeacon_FillPokedexComplete(GameBeacon *info);
 static void GameBeacon_FillThankedCount(GameBeacon *info, u32 value);
 static void GameBeacon_FillUnionRoomReception(GameBeacon *info);
 static void GameBeacon_FillBattleEscape(GameBeacon *info);
-static void GameBeacon_FillLowHP(GameBeacon *info, const StrBuf *name);
-static void GameBeacon_FillLowPP(GameBeacon *info, const StrBuf *name);
-static void GameBeacon_FillFainted(GameBeacon *info, const StrBuf *name);
-static void GameBeacon_FillStatusCondition(GameBeacon *info, const StrBuf *name);
+static void GameBeacon_FillLowHP(GameBeacon *info, const StringBuf *name);
+static void GameBeacon_FillLowPP(GameBeacon *info, const StringBuf *name);
+static void GameBeacon_FillFainted(GameBeacon *info, const StringBuf *name);
+static void GameBeacon_FillStatusCondition(GameBeacon *info, const StringBuf *name);
 static void GameBeacon_FillFieldMove(GameBeacon *info, u16 value);
 static void GameBeacon_FillEggReceived(GameBeacon *info);
 static void GameBeacon_FillEggHatched(GameBeacon *info, u16 species);
@@ -43,10 +43,10 @@ static void GameBeacon_FillBattleInstituteChallenge(GameBeacon *info);
 static void GameBeacon_FillBattleInstituteRank(GameBeacon *info, u8 value);
 static void GameBeacon_FillFerrisWheel(GameBeacon *info);
 static void GameBeacon_FillPokemonTransfer(GameBeacon *info);
-static void GameBeacon_FillMusical(GameBeacon *info, const StrBuf *name);
+static void GameBeacon_FillMusical(GameBeacon *info, const StringBuf *name);
 static void GameBeacon_FillReceivedPassPower(GameBeacon *info, u32 passPower);
 static void GameBeacon_FillThanks(GameBeacon *info, GameData *gameData, u16 value);
-static void GameBeacon_FillPhrase(GameBeacon *info, const StrBuf *name, u8 value);
+static void GameBeacon_FillPhrase(GameBeacon *info, const StringBuf *name, u8 value);
 static void GameBeacon_FillPokestar(GameBeacon *info, u8 value, u16 type);
 static void GameBeacon_FillTournament(GameBeacon *info, u16 value, u8 extra, u32 type);
 static void GameBeacon_FillJoinAvenueShopping(GameBeacon *info);
@@ -323,7 +323,7 @@ static void GameBeacon_FillBattleEscape(GameBeacon *info) {
     GameBeacon_ClearRecent(info);
 }
 
-void GameBeacon_BroadcastLowHP(u16 value, const StrBuf *name) {
+void GameBeacon_BroadcastLowHP(u16 value, const StringBuf *name) {
     if (GameBeaconSystem_AddMissionScore(0x2b, value)) {
         GameBeaconSendSlot_SetMission(&gGameBeaconSystem->mine, 0x65, value);
     } else if (GameBeaconSystem_CanSendType(0x1f)) {
@@ -332,13 +332,13 @@ void GameBeacon_BroadcastLowHP(u16 value, const StrBuf *name) {
     }
 }
 
-static void GameBeacon_FillLowHP(GameBeacon *info, const StrBuf *name) {
+static void GameBeacon_FillLowHP(GameBeacon *info, const StringBuf *name) {
     info->type = 0x1f;
     GameBeacon_StoreText(name, info->payload.text);
     GameBeacon_ClearRecent(info);
 }
 
-void GameBeacon_BroadcastLowPP(u16 value, const StrBuf *name) {
+void GameBeacon_BroadcastLowPP(u16 value, const StringBuf *name) {
     if (GameBeaconSystem_AddMissionScore(0x2c, value)) {
         GameBeaconSendSlot_SetMission(&gGameBeaconSystem->mine, 0x66, value);
     } else if (GameBeaconSystem_CanSendType(0x20)) {
@@ -347,13 +347,13 @@ void GameBeacon_BroadcastLowPP(u16 value, const StrBuf *name) {
     }
 }
 
-static void GameBeacon_FillLowPP(GameBeacon *info, const StrBuf *name) {
+static void GameBeacon_FillLowPP(GameBeacon *info, const StringBuf *name) {
     info->type = 0x20;
     GameBeacon_StoreText(name, info->payload.text);
     GameBeacon_ClearRecent(info);
 }
 
-void GameBeacon_BroadcastFainted(u16 value, const StrBuf *name) {
+void GameBeacon_BroadcastFainted(u16 value, const StringBuf *name) {
     if (GameBeaconSystem_AddMissionScore(0x2a, value)) {
         GameBeaconSendSlot_SetMission(&gGameBeaconSystem->mine, 0x64, value);
     } else if (GameBeaconSystem_CanSendType(0x21)) {
@@ -362,20 +362,20 @@ void GameBeacon_BroadcastFainted(u16 value, const StrBuf *name) {
     }
 }
 
-static void GameBeacon_FillFainted(GameBeacon *info, const StrBuf *name) {
+static void GameBeacon_FillFainted(GameBeacon *info, const StringBuf *name) {
     info->type = 0x21;
     GameBeacon_StoreText(name, info->payload.text);
     GameBeacon_ClearRecent(info);
 }
 
-void GameBeacon_BroadcastStatusCondition(const StrBuf *name) {
+void GameBeacon_BroadcastStatusCondition(const StringBuf *name) {
     if (GameBeaconSystem_CanSendType(0x22)) {
         GameBeaconSendSlot_Reset(&gGameBeaconSystem->mine);
         GameBeacon_FillStatusCondition(&gGameBeaconSystem->mine.beacon, name);
     }
 }
 
-static void GameBeacon_FillStatusCondition(GameBeacon *info, const StrBuf *name) {
+static void GameBeacon_FillStatusCondition(GameBeacon *info, const StringBuf *name) {
     info->type = 0x22;
     GameBeacon_StoreText(name, info->payload.text);
     GameBeacon_ClearRecent(info);
@@ -528,14 +528,14 @@ static void GameBeacon_FillPokemonTransfer(GameBeacon *info) {
     GameBeacon_ClearRecent(info);
 }
 
-void GameBeacon_BroadcastMusical(const StrBuf *name) {
+void GameBeacon_BroadcastMusical(const StringBuf *name) {
     if (GameBeaconSystem_CanSendType(0x2f)) {
         GameBeaconSendSlot_Reset(&gGameBeaconSystem->mine);
         GameBeacon_FillMusical(&gGameBeaconSystem->mine.beacon, name);
     }
 }
 
-static void GameBeacon_FillMusical(GameBeacon *info, const StrBuf *name) {
+static void GameBeacon_FillMusical(GameBeacon *info, const StringBuf *name) {
     info->type = 0x2f;
     GameBeacon_StoreText(name, info->payload.text);
     GameBeacon_ClearRecent(info);
@@ -573,7 +573,7 @@ static void GameBeacon_FillThanks(GameBeacon *info, GameData *gameData, u16 valu
     GameBeacon_ClearRecent(info);
 }
 
-void GameBeacon_BroadcastPhrase(StrBuf *name, u8 value) {
+void GameBeacon_BroadcastPhrase(StringBuf *name, u8 value) {
     if (GameBeaconSystem_AddMissionScore(0x2d, 0)) {
         GameBeaconSendSlot_SetMissionEx(&gGameBeaconSystem->mine, 0x67, (u32)name, value);
     } else if (GameBeaconSystem_CanSendType(GAME_BEACON_TYPE_PHRASE)) {
@@ -582,7 +582,7 @@ void GameBeacon_BroadcastPhrase(StrBuf *name, u8 value) {
     }
 }
 
-static void GameBeacon_FillPhrase(GameBeacon *info, const StrBuf *name, u8 value) {
+static void GameBeacon_FillPhrase(GameBeacon *info, const StringBuf *name, u8 value) {
     GFL_StringBufStoreString(name, info->payload.namedByte.name, 9);
     info->payload.namedByte.value = value;
     info->type = GAME_BEACON_TYPE_PHRASE;

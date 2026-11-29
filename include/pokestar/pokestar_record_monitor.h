@@ -17,7 +17,7 @@
 
 typedef struct {
     PlayerInfo *playerInfo;
-    PokewoodSave *save;
+    PokestarSave *save;
 } PokestarRecordMonitorParam;
 
 extern const GameProcFunctions POKESTAR_RECORD_MONITOR_PROC_FUNCTIONS;

@@ -86,7 +86,7 @@ typedef struct {
     u32 showBattleTest : 1;
     u32 padding68_5 : 27;
     // The phrase the player greets with, which is also the C-Gear's
-    PMSData greeting;
+    EasyChatData greeting;
     // The signature, as TimeSigSave_GetSignature keeps it
     u8 signature[0x600];
     u32 padding674;

@@ -128,7 +128,7 @@ static inline void GrimsleyRoom_InitGroupModels(GrimsleyRoomWork *work, u8 index
     u16 model;
     u16 anim;
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     for (; index < GROUP_MODEL_COUNT; index++) {
         model = index + 1;
@@ -151,7 +151,7 @@ static inline void GrimsleyRoom_InitGroupModels(GrimsleyRoomWork *work, u8 index
 static void GrimsleyRoom_Init(GrimsleyRoomWork *work) {
     u8 i;
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     LoadFieldExpandObjData(work->expObj, &sSceneSetup, 0);
     matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, MODEL_0);
@@ -181,7 +181,7 @@ static void GrimsleyRoom_StepAnimations(GrimsleyRoomWork *work) {
 static void GrimsleyRoom_ShowSavedState(GrimsleyRoomWork *work) {
     BOOL group0Played = GrimsleyRoom_GetGroup0Played(work->state);
     BOOL group1Played = GrimsleyRoom_GetGroup1Played(work->state);
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     if (group0Played == TRUE) {
         GrimsleyRoom_ShowGroup(&work->playback, 0, 1);
@@ -226,7 +226,7 @@ static BOOL GrimsleyRoom_IsGroupFinished(GroupPlayback *playback) {
     int lastModel = sGroupLastModels[playback->group];
     u8 model;
     u8 anim;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     for (model = sGroupFirstModels[playback->group]; model <= lastModel; model++) {
         for (anim = 0; anim <= 1; anim++) {
@@ -248,7 +248,7 @@ static void GrimsleyRoom_ShowGroup(GroupPlayback *playback, int group, u8 mode) 
     int lastModel = sGroupLastModels[group];
     u8 model;
     u8 anim;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     for (model = firstModel; model <= lastModel; model++) {
         FieldExpObj_SetActorHidden(expObj, 0, model, FALSE);
@@ -283,7 +283,7 @@ static void GrimsleyRoom_ShowGroup(GroupPlayback *playback, int group, u8 mode) 
 // Plays one of model 0's animations and pauses the other
 static void GrimsleyRoom_PlayModel0Animation(GrimsleyRoomWork *work, u16 animation) {
     u32 i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     for (i = 0; i < 2; i++) {
         anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_0, i);

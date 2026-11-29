@@ -94,7 +94,7 @@ static void PokestarPoster_StepAnimations(GimmickWork *work) {
 
 static void PokestarPoster_LoadPoster(GimmickWork *work, u32 poster) {
     HeapID heapId = HEAPID_TAIL(Field_GetHeapID(work->field));
-    PokewoodSave *save = PokestarSave_Get(GSYS_GetGameData(Field_GetGameSystem(work->field)));
+    PokestarSave *save = PokestarSave_Get(GSYS_GetGameData(Field_GetGameSystem(work->field)));
     G3DResource *texResource = GFL_G3DMdlGetTexResource(GFL_G3DActorGetMdl(FieldExpObj_GetActor(work->expObj, 0, 0)));
     int series = PokestarSave_GetLastSeries(save, poster);
 

@@ -40,7 +40,7 @@ enum {
     PARTY_BALL_ANIM_SELECTED = 1,
 };
 
-struct PokeListPlate {
+struct PokemonListPlate {
     PartyPkm *pkm;
     u8 index;
     // The HP shown, which moves toward targetHp
@@ -53,7 +53,7 @@ struct PokeListPlate {
     BOOL nameDirty;
     // The Pokémon's place in the battle's order from 0, POKELIST_ENTRY_* otherwise
     int entry;
-    BmpWin *window;
+    BmpWindow *window;
     CellActorRenderer *renderer;
     CellActorUnit *unit;
     u32 iconChars;
@@ -66,17 +66,17 @@ struct PokeListPlate {
     u8 bounceTimer;
 };
 
-static PokeListPlate *PokemonListPlate_CreateCore(PokeListWork *work, u8 index, PartyPkm *pkm);
-static void PokemonListPlate_CreateActors(PokeListWork *work, PokeListPlate *plate);
-static void PokemonListPlate_CreateIcon(PokeListWork *work, PokeListPlate *plate);
-static void PokemonListPlate_Draw(PokeListWork *work, PokeListPlate *plate, BOOL numbersOnly);
-static void PokemonListPlate_DrawInfo(PokeListWork *work, PokeListPlate *plate, BOOL numbersOnly);
-static void PokemonListPlate_DrawHpBar(PokeListWork *work, PokeListPlate *plate);
-static void PokemonListPlate_DrawEgg(PokeListWork *work, PokeListPlate *plate);
-static void PokemonListPlate_RedrawNumbers(PokeListWork *work, PokeListPlate *plate);
-static void PokemonListPlate_UpdateEntry(PokeListWork *work, PokeListPlate *plate);
-static u8 PokemonListPlate_GetHpColor(PokeListPlate *plate);
-static void PokemonListPlate_GetIconPosition(PokeListPlate *plate, int x, int y, CellActorPosition *pos);
+static PokemonListPlate *PokemonListPlate_CreateCore(PokemonListWork *work, u8 index, PartyPkm *pkm);
+static void PokemonListPlate_CreateActors(PokemonListWork *work, PokemonListPlate *plate);
+static void PokemonListPlate_CreateIcon(PokemonListWork *work, PokemonListPlate *plate);
+static void PokemonListPlate_Draw(PokemonListWork *work, PokemonListPlate *plate, BOOL numbersOnly);
+static void PokemonListPlate_DrawInfo(PokemonListWork *work, PokemonListPlate *plate, BOOL numbersOnly);
+static void PokemonListPlate_DrawHpBar(PokemonListWork *work, PokemonListPlate *plate);
+static void PokemonListPlate_DrawEgg(PokemonListWork *work, PokemonListPlate *plate);
+static void PokemonListPlate_RedrawNumbers(PokemonListWork *work, PokemonListPlate *plate);
+static void PokemonListPlate_UpdateEntry(PokemonListWork *work, PokemonListPlate *plate);
+static u8 PokemonListPlate_GetHpColor(PokemonListPlate *plate);
+static void PokemonListPlate_GetIconPosition(PokemonListPlate *plate, int x, int y, CellActorPosition *pos);
 
 // The tile that each plate's top left corner is at
 static const u8 sPlatePosition[PARTY_LIST_PLATE_COUNT][2] = {
@@ -89,19 +89,19 @@ static const u8 sPlateScreenPosition[2][2] = {
     { 16, 2 },
 };
 
-static PokeListPlate *PokemonListPlate_CreateCore(PokeListWork *work, u8 index, PartyPkm *pkm) {
+static PokemonListPlate *PokemonListPlate_CreateCore(PokemonListWork *work, u8 index, PartyPkm *pkm) {
     u8 i;
     u8 x = sPlatePosition[index][0];
     u8 y = sPlatePosition[index][1];
     int windowX;
     BOOL isEmpty;
-    PokeListPlate *plate;
+    PokemonListPlate *plate;
     u8 screenX;
     u8 screenY;
     CellActorSurfaceSetup surfaceSetup;
     CellActorPosition pos;
 
-    plate = GFL_HeapAllocate(work->heapId, sizeof(PokeListPlate), FALSE, "plist_plate.c", 175);
+    plate = GFL_HeapAllocate(work->heapId, sizeof(PokemonListPlate), FALSE, "plist_plate.c", 175);
     plate->index = index;
     plate->pkm = pkm;
     isEmpty = FALSE;
@@ -157,15 +157,15 @@ static PokeListPlate *PokemonListPlate_CreateCore(PokeListWork *work, u8 index, 
     return plate;
 }
 
-PokeListPlate *PokemonListPlate_Create(PokeListWork *work, u8 index, PartyPkm *pkm) {
+PokemonListPlate *PokemonListPlate_Create(PokemonListWork *work, u8 index, PartyPkm *pkm) {
     return PokemonListPlate_CreateCore(work, index, pkm);
 }
 
-PokeListPlate *PokemonListPlate_CreateEmpty(PokeListWork *work, u8 index) {
+PokemonListPlate *PokemonListPlate_CreateEmpty(PokemonListWork *work, u8 index) {
     return PokemonListPlate_CreateCore(work, index, NULL);
 }
 
-void PokemonListPlate_Free(PokeListWork *work, PokeListPlate *plate) {
+void PokemonListPlate_Free(PokemonListWork *work, PokemonListPlate *plate) {
     BmpWindow_Free(plate->window);
     CellActor_Delete(plate->icon);
     CellActor_Delete(plate->ball);
@@ -176,11 +176,11 @@ void PokemonListPlate_Free(PokeListWork *work, PokeListPlate *plate) {
     GFL_HeapFree(plate);
 }
 
-BOOL PokemonListPlate_IsPrinting(PokeListPlate *plate) {
+BOOL PokemonListPlate_IsPrinting(PokemonListPlate *plate) {
     return plate->nameDirty;
 }
 
-void PokemonListPlate_Update(PokeListWork *work, PokeListPlate *plate) {
+void PokemonListPlate_Update(PokemonListWork *work, PokemonListPlate *plate) {
     if (plate->isEmpty == FALSE) {
         if (plate->nameDirty == TRUE &&
             PrintQueue_IsBitmapPending(work->printQueue, BmpWindow_GetBitmap(plate->window)) == FALSE) {
@@ -203,7 +203,7 @@ void PokemonListPlate_Update(PokeListWork *work, PokeListPlate *plate) {
     }
 }
 
-static void PokemonListPlate_CreateActors(PokeListWork *work, PokeListPlate *plate) {
+static void PokemonListPlate_CreateActors(PokemonListWork *work, PokemonListPlate *plate) {
     CellActorSetup ballSetup;
     CellActorSetup hpBarSetup;
     CellActorSetup itemSetup;
@@ -247,7 +247,7 @@ static void PokemonListPlate_CreateActors(PokeListWork *work, PokeListPlate *pla
     CellActor_SetVisible(plate->statusIcon, FALSE);
 }
 
-static void PokemonListPlate_CreateIcon(PokeListWork *work, PokeListPlate *plate) {
+static void PokemonListPlate_CreateIcon(PokemonListWork *work, PokemonListPlate *plate) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(work->heapId));
     u32 file;
     u8 palette;
@@ -276,7 +276,7 @@ static void PokemonListPlate_CreateIcon(PokeListWork *work, PokeListPlate *plate
     CellActor_SetVisible(plate->icon, plate->pkm != NULL ? TRUE : FALSE);
 }
 
-static void PokemonListPlate_Draw(PokeListWork *work, PokeListPlate *plate, BOOL numbersOnly) {
+static void PokemonListPlate_Draw(PokemonListWork *work, PokemonListPlate *plate, BOOL numbersOnly) {
     if (plate->isEgg == FALSE) {
         PokemonListPlate_DrawInfo(work, plate, numbersOnly);
         PokemonListPlate_DrawHpBar(work, plate);
@@ -287,7 +287,7 @@ static void PokemonListPlate_Draw(PokeListWork *work, PokeListPlate *plate, BOOL
 
 // Prints the name, sex and level, and the HP or what the Pokémon can do in the mode; numbersOnly draws the numbers
 // at once, as the HP changes
-static void PokemonListPlate_DrawInfo(PokeListWork *work, PokeListPlate *plate, BOOL numbersOnly) {
+static void PokemonListPlate_DrawInfo(PokemonListWork *work, PokemonListPlate *plate, BOOL numbersOnly) {
     BOOL showLearn = FALSE;
     u32 item;
 
@@ -442,7 +442,7 @@ static void PokemonListPlate_DrawInfo(PokeListWork *work, PokeListPlate *plate, 
     plate->nameDirty = TRUE;
 }
 
-static void PokemonListPlate_DrawHpBar(PokeListWork *work, PokeListPlate *plate) {
+static void PokemonListPlate_DrawHpBar(PokemonListWork *work, PokemonListPlate *plate) {
     if (PokemonList_IsBattle(work) == FALSE && work->param->mode != PARTY_LIST_MODE_TEACH_TM) {
         u8 color = PokemonListPlate_GetHpColor(plate);
         u8 width = HPGauge_GetFill(plate->hp, PokemonParty_GetParam(plate->pkm, PKM_PARAM_MAX_HP, NULL), 48);
@@ -466,9 +466,9 @@ static void PokemonListPlate_DrawHpBar(PokeListWork *work, PokeListPlate *plate)
     }
 }
 
-static void PokemonListPlate_DrawEgg(PokeListWork *work, PokeListPlate *plate) {
+static void PokemonListPlate_DrawEgg(PokemonListWork *work, PokemonListPlate *plate) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, SPECIES_EGG);
+    StringBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, SPECIES_EGG);
 
     GFL_WordSetSetStringBuffer(wordSet, 0, name, 0, 1, 2);
     PokemonList_PrintWordSetString(work, plate->window, wordSet, PartyList_Text_Empty, 41, 9, 0x440);
@@ -479,7 +479,7 @@ static void PokemonListPlate_DrawEgg(PokeListWork *work, PokeListPlate *plate) {
     plate->nameDirty = TRUE;
 }
 
-void PokemonListPlate_SetSelected(PokeListWork *work, PokeListPlate *plate, BOOL selected) {
+void PokemonListPlate_SetSelected(PokemonListWork *work, PokemonListPlate *plate, BOOL selected) {
     if (selected == TRUE) {
         CellActorPosition pos;
 
@@ -515,7 +515,7 @@ void PokemonListPlate_SetSelected(PokeListWork *work, PokeListPlate *plate, BOOL
 }
 
 // The palette of a plate: the fainted ones' palette follows each of 3 and 6
-void PokemonListPlate_SetPalette(PokeListWork *work, PokeListPlate *plate, u32 palette) {
+void PokemonListPlate_SetPalette(PokemonListWork *work, PokemonListPlate *plate, u32 palette) {
     if (palette == PARTY_LIST_PLATE_PALETTE_NORMAL && PokemonListPlate_GetHpColor(plate) == HP_GAUGE_COLOR_NONE) {
         GFL_BGSystemSetScriptPaletteNumber(2, sPlatePosition[plate->index][0] + 16, sPlatePosition[plate->index][1], 16,
                                            6, PARTY_LIST_PLATE_PALETTE_FAINTED);
@@ -531,7 +531,7 @@ void PokemonListPlate_SetPalette(PokeListWork *work, PokeListPlate *plate, u32 p
 }
 
 // Draws the plate offset by a step of its slide, to the left for the left column and to the right for the right
-void PokemonListPlate_DrawSlid(PokeListWork *work, PokeListPlate *plate, int step) {
+void PokemonListPlate_DrawSlid(PokemonListWork *work, PokemonListPlate *plate, int step) {
     u8 x = sPlatePosition[plate->index][0];
     u8 y = sPlatePosition[plate->index][1];
     CellActorPosition pos;
@@ -553,7 +553,7 @@ void PokemonListPlate_DrawSlid(PokeListWork *work, PokeListPlate *plate, int ste
 }
 
 // Clears where the plate is drawn at a step of its slide
-void PokemonListPlate_ClearSlid(PokeListWork *work, PokeListPlate *plate, int step) {
+void PokemonListPlate_ClearSlid(PokemonListWork *work, PokemonListPlate *plate, int step) {
     u8 x = sPlatePosition[plate->index][0];
     u8 y = sPlatePosition[plate->index][1];
     u32 left;
@@ -567,7 +567,7 @@ void PokemonListPlate_ClearSlid(PokeListWork *work, PokeListPlate *plate, int st
 }
 
 // Shows another Pokémon on the plate, as swapping two does
-void PokemonListPlate_SetPkm(PokeListWork *work, PokeListPlate *plate, PartyPkm *pkm, int step) {
+void PokemonListPlate_SetPkm(PokemonListWork *work, PokemonListPlate *plate, PartyPkm *pkm, int step) {
     u8 x = sPlatePosition[plate->index][0];
     u8 y = sPlatePosition[plate->index][1];
     CellActorPosition origin;
@@ -596,18 +596,18 @@ void PokemonListPlate_SetPkm(PokeListWork *work, PokeListPlate *plate, PartyPkm 
     PokemonListPlate_Draw(work, plate, FALSE);
 }
 
-void PokemonListPlate_Redraw(PokeListWork *work, PokeListPlate *plate) {
+void PokemonListPlate_Redraw(PokemonListWork *work, PokemonListPlate *plate) {
     GFL_BitmapFill(BmpWindow_GetBitmap(plate->window), 0);
     PokemonListPlate_Draw(work, plate, FALSE);
 }
 
-static void PokemonListPlate_RedrawNumbers(PokeListWork *work, PokeListPlate *plate) {
+static void PokemonListPlate_RedrawNumbers(PokemonListWork *work, PokemonListPlate *plate) {
     GFL_BitmapFillArea(BmpWindow_GetBitmap(plate->window), 0, 26, 128, 22, 0);
     PokemonListPlate_Draw(work, plate, TRUE);
 }
 
 // Starts moving the HP shown toward the Pokémon's HP, by a hundredth of the change each frame
-void PokemonListPlate_StartHpChange(PokeListWork *work, PokeListPlate *plate) {
+void PokemonListPlate_StartHpChange(PokemonListWork *work, PokemonListPlate *plate) {
     plate->targetHp = PokemonParty_GetParam(plate->pkm, PKM_PARAM_HP, NULL);
     work->hpStep = (plate->targetHp - plate->hp) / 100;
     if (plate->targetHp > plate->hp) {
@@ -618,7 +618,7 @@ void PokemonListPlate_StartHpChange(PokeListWork *work, PokeListPlate *plate) {
 }
 
 // Moves the HP shown, and returns TRUE once it is the Pokémon's
-BOOL PokemonListPlate_UpdateHpChange(PokeListWork *work, PokeListPlate *plate) {
+BOOL PokemonListPlate_UpdateHpChange(PokemonListWork *work, PokemonListPlate *plate) {
     if (plate->hp < plate->targetHp) {
         if (plate->hp == 0) {
             PokemonListPlate_SetPalette(work, plate, PARTY_LIST_PLATE_PALETTE_SELECTED);
@@ -643,7 +643,7 @@ BOOL PokemonListPlate_UpdateHpChange(PokeListWork *work, PokeListPlate *plate) {
     return TRUE;
 }
 
-BOOL PokemonListPlate_IsValid(PokeListWork *work, PokeListPlate *plate) {
+BOOL PokemonListPlate_IsValid(PokemonListWork *work, PokemonListPlate *plate) {
     if (plate->isEmpty == TRUE) {
         return FALSE;
     }
@@ -651,23 +651,23 @@ BOOL PokemonListPlate_IsValid(PokeListWork *work, PokeListPlate *plate) {
 }
 
 // Where the cursor is shown on the plate
-void PokemonListPlate_GetCursorPosition(PokeListWork *work, PokeListPlate *plate, CellActorPosition *pos) {
+void PokemonListPlate_GetCursorPosition(PokemonListWork *work, PokemonListPlate *plate, CellActorPosition *pos) {
     pos->x = (sPlatePosition[plate->index][0] + 8) * 8;
     pos->y = (sPlatePosition[plate->index][1] + 3) * 8;
 }
 
-void PokemonListPlate_GetTouchRect(PokeListWork *work, PokeListPlate *plate, TouchRect *rect) {
+void PokemonListPlate_GetTouchRect(PokemonListWork *work, PokemonListPlate *plate, TouchRect *rect) {
     rect->left = sPlatePosition[plate->index][0] * 8;
     rect->top = sPlatePosition[plate->index][1] * 8;
     rect->right = (sPlatePosition[plate->index][0] + 16) * 8;
     rect->bottom = (sPlatePosition[plate->index][1] + 6) * 8;
 }
 
-int PokemonListPlate_GetEntry(PokeListPlate *plate) {
+int PokemonListPlate_GetEntry(PokemonListPlate *plate) {
     return plate->entry;
 }
 
-void PokemonListPlate_SetEntry(PokeListWork *work, PokeListPlate *plate, int entry) {
+void PokemonListPlate_SetEntry(PokemonListWork *work, PokemonListPlate *plate, int entry) {
     if (plate->entry != entry) {
         if (entry < PARTY_LIST_ENTRY_ABLE) {
             plate->entry = entry;
@@ -678,15 +678,15 @@ void PokemonListPlate_SetEntry(PokeListWork *work, PokeListPlate *plate, int ent
     }
 }
 
-u16 PokemonListPlate_GetHp(PokeListWork *work, PokeListPlate *plate) {
+u16 PokemonListPlate_GetHp(PokemonListWork *work, PokemonListPlate *plate) {
     return plate->hp;
 }
 
-BOOL PokemonListPlate_IsEgg(PokeListWork *work, PokeListPlate *plate) {
+BOOL PokemonListPlate_IsEgg(PokemonListWork *work, PokemonListPlate *plate) {
     return plate->isEgg;
 }
 
-static void PokemonListPlate_UpdateEntry(PokeListWork *work, PokeListPlate *plate) {
+static void PokemonListPlate_UpdateEntry(PokemonListWork *work, PokemonListPlate *plate) {
     if (PokemonList_IsBattle(work) == FALSE) {
         plate->entry = PARTY_LIST_ENTRY_EMPTY;
     } else if (PokemonRegulation_CheckPokemonExtraRule(work->param->regulation, work->param->extraRule, plate->pkm) ==
@@ -699,7 +699,7 @@ static void PokemonListPlate_UpdateEntry(PokeListWork *work, PokeListPlate *plat
 
 // Whether the Pokémon can join the battle's order: 0 if it can, 1 if the regulation bars it, 2 for a species and 3
 // for an item already in the order, and 4 for a full order
-u32 PokemonListPlate_CheckEntry(PokeListWork *work, PokeListPlate *plate) {
+u32 PokemonListPlate_CheckEntry(PokemonListWork *work, PokemonListPlate *plate) {
     u32 species;
     u32 item;
     u8 i;
@@ -733,12 +733,12 @@ u32 PokemonListPlate_CheckEntry(PokeListWork *work, PokeListPlate *plate) {
     return PARTY_LIST_ENTRY_CHECK_ALLOWED;
 }
 
-static u8 PokemonListPlate_GetHpColor(PokeListPlate *plate) {
+static u8 PokemonListPlate_GetHpColor(PokemonListPlate *plate) {
     return HPGauge_GetColor(plate->hp, PokemonParty_GetParam(plate->pkm, PKM_PARAM_MAX_HP, NULL));
 }
 
 // Where the icon goes for a point of the plate
-static void PokemonListPlate_GetIconPosition(PokeListPlate *plate, int x, int y, CellActorPosition *pos) {
+static void PokemonListPlate_GetIconPosition(PokemonListPlate *plate, int x, int y, CellActorPosition *pos) {
     CellActorPosition surfacePosition;
 
     CellActorRenderer_GetSurfacePosition(plate->renderer, 0, &surfacePosition);

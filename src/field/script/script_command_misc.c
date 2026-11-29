@@ -103,7 +103,7 @@ BOOL ScriptCommand_Misc_ElevatorRegisterBirthdayEntry(VM *vm, FieldScriptEnv *en
     u32 gender;
     const u16 *name;
     WordSet *wordSet;
-    StrBuf *stringBuf;
+    StringBuf *stringBuf;
     GameData *gameData = FieldScriptEnv_GetGameData(env);
 
     wordIndex = ScriptReadAny(vm, env);
@@ -168,8 +168,8 @@ BOOL ScriptCommand_Misc_ElevatorSetTablePtr(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_Misc_ElevatorBuildListMenu(VM *vm, FieldScriptEnv *env) {
     ElevatorFloor *table = FieldScriptEnv_GetElevatorTable(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    StrBuf *expanded = ScriptWork_GetMainStringBuf(work);
-    StrBuf *temp = ScriptWork_GetAltStringBuf(work);
+    StringBuf *expanded = ScriptWork_GetMainStringBuf(work);
+    StringBuf *temp = ScriptWork_GetAltStringBuf(work);
     u16 zoneId = GetScriptEnvZoneID(env);
     u32 count = ElevatorTable_CountEntries(table);
     u32 i;

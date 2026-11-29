@@ -249,7 +249,7 @@ GameEvent *BeaconView_CreateEvent(BeaconViewWork *work, BOOL enabled) {
         event = BeaconView_CreateWaitEvent(work, event, EVENT_WAIT_BUTTON, BEACON_VIEW_ACTOR_GREETING);
         break;
     case BEACON_VIEW_EVENT_MISSION_START: {
-        FestMissionEventArgs args;
+        FunfestMissionEventArgs args;
 
         MI_CpuFill8(&args, 0, sizeof(args));
         args.config = work->mission;
@@ -262,7 +262,7 @@ GameEvent *BeaconView_CreateEvent(BeaconViewWork *work, BOOL enabled) {
         break;
     }
     case BEACON_VIEW_EVENT_MISSION_MESSAGE: {
-        FestMissionEventArgs args;
+        FunfestMissionEventArgs args;
 
         MI_CpuFill8(&args, 0, sizeof(args));
         args.config = work->mission;
@@ -363,7 +363,7 @@ enum {
 };
 
 static BOOL BeaconView_WaitMenuButton(BeaconViewWork *work, BeaconViewEvent *event) {
-    AppTaskMenuWin *win = (AppTaskMenuWin *)event->param;
+    AppTaskMenuWindow *win = (AppTaskMenuWindow *)event->param;
 
     switch (event->seq) {
     case STEP_START_FLASH:
@@ -627,7 +627,7 @@ static void BeaconView_FreeActors(BeaconViewWork *work) {
 
 static void BeaconView_InitWindow(BeaconViewWork *work, BeaconViewWindowSlot *slot, u8 bg, u8 palette, u8 x, u8 y,
                                   u8 width, u8 height) {
-    BmpWin *window;
+    BmpWindow *window;
 
     slot->win.font = work->font;
     slot->win.queue = work->printQueue;

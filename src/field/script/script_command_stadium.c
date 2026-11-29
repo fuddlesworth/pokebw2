@@ -149,8 +149,8 @@ u32 FindStadiumTrainerIndex(StadiumTrainerEntry *trainers, u16 a, u16 b) {
     return 0;
 }
 
-BOOL IsReturnLocationNonLeaguePokemonCen(GameData *gameData) {
-    u32 leagueIdx = GetLeaguePokemonCenReturnLocationIdx();
+BOOL IsReturnLocationNonLeaguePokemonCenter(GameData *gameData) {
+    u32 leagueIdx = GetLeaguePokemonCenterReturnLocationIdx();
     u16 returnIdx = GetReturnLocationIdx(gameData);
     BOOL isLeague;
 

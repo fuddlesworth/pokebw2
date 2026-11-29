@@ -31,7 +31,7 @@ struct TrialHouseSave {
     u8 examinationName[0x22];
     u8 padding5A[2];
     // The Pokémon World Tournament's part (wbt_savedata.c)
-    WbtSave worldTournament;
+    WorldTournamentSave worldTournament;
 }; // size: 0xa8
 
 u32 BattleExamination_GetSize(void);
@@ -46,7 +46,7 @@ u32 TrialHouseSave_GetSize(void);
 void TrialHouseSave_Init(TrialHouseSave *save);
 TrialHouseSave *TrialHouseSave_Get(SaveControl *save);
 // Of wbt_savedata.c: clears the Pokémon World Tournament's part
-void WorldTournamentSave_Init(WbtSave *worldTournament);
+void WorldTournamentSave_Init(WorldTournamentSave *worldTournament);
 void BattleExamination_SetUsed(BattleExaminationSave *extraSave);
 
 // Extra save block 5, a downloaded battle examination, which the Trial House plays

@@ -33,9 +33,9 @@ void ActorMessageWindow_GetBalloonOffset(const VecFx32 *pos, VecFx32 *offset, G3
 void ActorMessageWindow_GetBalloonTailParams(u32 windowPosition, u32 *type, u32 *tail);
 u8 ActorMessageWindow_CalculationWindowPositionAuto(FieldActor *player, const VecFx32 *pos);
 // Show a message, and have the script wait for it
-BOOL CallFieldActorMessageDisplayStringBuf(VM *vm, FieldScriptEnv *env, StrBuf *message, u16 actorId, u16 pos,
+BOOL CallFieldActorMessageDisplayStringBuf(VM *vm, FieldScriptEnv *env, StringBuf *message, u16 actorId, u16 pos,
                                            u32 frameType);
-BOOL loadMessageBox(VM *vm, FieldScriptEnv *env, StrBuf *message, u32 frameType, u8 pos);
+BOOL loadMessageBox(VM *vm, FieldScriptEnv *env, StringBuf *message, u32 frameType, u8 pos);
 
 BOOL ScriptCommand_Message_SystemMessage(VM *vm, FieldScriptEnv *env);
 BOOL ScriptCommand_Message_SystemMessageAsync(VM *vm, FieldScriptEnv *env);

@@ -5,7 +5,7 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-// VRAM managers (vman.c): an AreaMan over VRAM banks in blocks of characters, for BG or OBJ
+// VRAM managers (vman.c): an AreaManager over VRAM banks in blocks of characters, for BG or OBJ
 
 enum {
     VRAM_MANAGER_TYPE_BG,
@@ -22,14 +22,14 @@ struct VRAMAlloc {
 u32 GFL_VRAMManagerCalculationBankSizeBytes(u32 banks);
 // Manages the banks after offset bytes. OBJ blocks are as large as the OBJ character mapping objMode
 // (GXOBJVRamModeChar) can address, BG blocks one character
-VRAMMan *GFL_VRAMManagerCreate(HeapID heapId, u32 type, u32 banks, u32 offset, u32 objMode);
-void GFL_VRAMManagerFree(VRAMMan *man);
+VRAMManager *GFL_VRAMManagerCreate(HeapID heapId, u32 type, u32 banks, u32 offset, u32 objMode);
+void GFL_VRAMManagerFree(VRAMManager *man);
 u32 GFL_VRAMManagerGetObjTileMappingBoundary(u32 objMode);
 void GFL_VRAMManagerAllocInit(VRAMAlloc *alloc);
 BOOL GFL_VRAMManagerAllocIsInvalid(const VRAMAlloc *alloc);
-BOOL GFL_VRAMManagerAlloc(VRAMMan *man, u32 size, VRAMAlloc *alloc);
-void GFL_VRAMManagerDeAlloc(VRAMMan *man, VRAMAlloc *alloc);
+BOOL GFL_VRAMManagerAlloc(VRAMManager *man, u32 size, VRAMAlloc *alloc);
+void GFL_VRAMManagerDeAlloc(VRAMManager *man, VRAMAlloc *alloc);
 // The offset into VRAM of an allocation
-u32 GFL_VRAMManagerGetAllocAddress(const VRAMMan *man, const VRAMAlloc *alloc);
+u32 GFL_VRAMManagerGetAllocAddress(const VRAMManager *man, const VRAMAlloc *alloc);
 
 #endif // POKEBW2_GFL_GRAPHICS_GRAPHICS_VRAM_MANAGER_H

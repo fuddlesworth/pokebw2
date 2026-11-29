@@ -20,13 +20,13 @@
 
 #define BATTLE_RECORDER_RESOURCE_COLOR_MAX 8
 
-struct BrRes {
+struct BattleRecorderResource {
     // The palette of the buttons and other common cell actors, for each screen
     u32 common_obj_plt[2];
     BattleRecorderResourceObjData obj[BATTLE_RECORDER_RESOURCE_OBJ_MAX];
     BOOL obj_flag[BATTLE_RECORDER_RESOURCE_OBJ_MAX];
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordset;
     // Whether the player's color is used, or the Global Link's
     BOOL isUseColor;
@@ -49,10 +49,10 @@ static const u32 sc_common_font_plt[BATTLE_RECORDER_RESOURCE_COLOR_MAX] = { 0x40
 static const u32 sc_fade_color[BATTLE_RECORDER_RESOURCE_COLOR_MAX] = { 0x1642, 0x7e05, 0x357f, 0x3def,
                                                                        0x031f, 0x00bc, 0x0131, 0x023f };
 
-BrRes *BattleRecorderResource_Init(u32 color, BOOL isUseColor, HeapID heapId) {
-    BrRes *p_work = GFL_HeapAllocate(heapId, sizeof(BrRes), FALSE, "br_res.c", 96);
+BattleRecorderResource *BattleRecorderResource_Init(u32 color, BOOL isUseColor, HeapID heapId) {
+    BattleRecorderResource *p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderResource), FALSE, "br_res.c", 96);
 
-    MI_CpuFill8(p_work, 0, sizeof(BrRes));
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderResource));
     p_work->isUseColor = isUseColor;
     if (p_work->isUseColor) {
         p_work->color = color;
@@ -72,7 +72,7 @@ BrRes *BattleRecorderResource_Init(u32 color, BOOL isUseColor, HeapID heapId) {
     return p_work;
 }
 
-void BattleRecorderResource_Exit(BrRes *p_work) {
+void BattleRecorderResource_Exit(BattleRecorderResource *p_work) {
     BattleRecorderResource_UnloadCommonPltt(p_work, CELL_ACTOR_VRAM_MAIN);
     BattleRecorderResource_UnloadCommonPltt(p_work, CELL_ACTOR_VRAM_SUB);
     GFL_WordSetSystemFree(p_work->wordset);
@@ -81,7 +81,7 @@ void BattleRecorderResource_Exit(BrRes *p_work) {
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderResource_LoadBG(BrRes *p_work, u32 bgID, HeapID heapId) {
+void BattleRecorderResource_LoadBG(BattleRecorderResource *p_work, u32 bgID, HeapID heapId) {
     ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
 
     switch (bgID) {
@@ -215,7 +215,7 @@ void BattleRecorderResource_LoadBG(BrRes *p_work, u32 bgID, HeapID heapId) {
     GFL_ArcToolFree(handle);
 }
 
-void BattleRecorderResource_UnloadBG(BrRes *p_work, u32 bgID) {
+void BattleRecorderResource_UnloadBG(BattleRecorderResource *p_work, u32 bgID) {
     switch (bgID) {
     case BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_LIST:
         GFL_BGSystemClearScript(2);
@@ -270,7 +270,7 @@ void BattleRecorderResource_UnloadBG(BrRes *p_work, u32 bgID) {
     }
 }
 
-void BattleRecorderResource_LoadOBJ(BrRes *p_work, u32 objID, HeapID heapId) {
+void BattleRecorderResource_LoadOBJ(BattleRecorderResource *p_work, u32 objID, HeapID heapId) {
     BattleRecorderResourceObjData *p_data = &p_work->obj[objID];
     ArcTool *handle;
 
@@ -385,7 +385,7 @@ void BattleRecorderResource_LoadOBJ(BrRes *p_work, u32 objID, HeapID heapId) {
 }
 
 // The sidebars' objects are only marked unloaded; their graphics stay in VRAM
-void BattleRecorderResource_UnloadOBJ(BrRes *p_work, u32 objID) {
+void BattleRecorderResource_UnloadOBJ(BattleRecorderResource *p_work, u32 objID) {
     BattleRecorderResourceObjData *p_data = &p_work->obj[objID];
 
     switch (objID) {
@@ -412,14 +412,15 @@ void BattleRecorderResource_UnloadOBJ(BrRes *p_work, u32 objID) {
     p_work->obj_flag[objID] = FALSE;
 }
 
-BOOL BattleRecorderResource_GetObjData(const BrRes *p_work, u32 objID, BattleRecorderResourceObjData *p_data) {
+BOOL BattleRecorderResource_GetObjData(const BattleRecorderResource *p_work, u32 objID,
+                                       BattleRecorderResourceObjData *p_data) {
     if (p_work->obj_flag[objID]) {
         *p_data = p_work->obj[objID];
     }
     return p_work->obj_flag[objID];
 }
 
-void BattleRecorderResource_LoadCommonPltt(BrRes *p_work, u32 vramType, HeapID heapId) {
+void BattleRecorderResource_LoadCommonPltt(BattleRecorderResource *p_work, u32 vramType, HeapID heapId) {
     ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
 
     p_work->common_obj_plt[vramType] = CellActorSystem_LoadPlttRange(
@@ -436,37 +437,38 @@ void BattleRecorderResource_LoadCommonPltt(BrRes *p_work, u32 vramType, HeapID h
     GFL_ArcToolFree(handle);
 }
 
-void BattleRecorderResource_UnloadCommonPltt(BrRes *p_work, u32 vramType) {
+void BattleRecorderResource_UnloadCommonPltt(BattleRecorderResource *p_work, u32 vramType) {
     CellActorSystem_FreePltt(p_work->common_obj_plt[vramType]);
     p_work->common_obj_plt[vramType] = 0xffffffff;
 }
 
-Font *BattleRecorderResource_GetFont(const BrRes *p_work) {
+Font *BattleRecorderResource_GetFont(const BattleRecorderResource *p_work) {
     return p_work->font;
 }
 
-MsgData *BattleRecorderResource_GetMessageData(const BrRes *p_work) {
+MessageData *BattleRecorderResource_GetMessageData(const BattleRecorderResource *p_work) {
     return p_work->msg;
 }
 
-WordSet *BattleRecorderResource_GetWordSet(const BrRes *p_work) {
+WordSet *BattleRecorderResource_GetWordSet(const BattleRecorderResource *p_work) {
     return p_work->wordset;
 }
 
-u16 BattleRecorderResource_GetFadeColor(const BrRes *p_work) {
+u16 BattleRecorderResource_GetFadeColor(const BattleRecorderResource *p_work) {
     return BattleRecorderResource_GetFadeColorByColor(p_work->color);
 }
 
-void BattleRecorderResource_SetColor(BrRes *p_work, u32 color) {
+void BattleRecorderResource_SetColor(BattleRecorderResource *p_work, u32 color) {
     p_work->color = color;
 }
 
-u32 BattleRecorderResource_GetColor(const BrRes *p_work) {
+u32 BattleRecorderResource_GetColor(const BattleRecorderResource *p_work) {
     return p_work->color;
 }
 
 // Loads the palettes of the color into the fade's buffers, to change the color with a fade
-void BattleRecorderResource_LoadColorPlttToFade(BrRes *p_work, BrFade *fade, HeapID heapId) {
+void BattleRecorderResource_LoadColorPlttToFade(BattleRecorderResource *p_work, BattleRecorderFade *fade,
+                                                HeapID heapId) {
     ArcTool *handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
 
     BattleRecorderFade_LoadPlttArc(fade, handle, BattleRecorderResource_GetCommonObjPltt(p_work->color), 2, 0, 0x1c0,

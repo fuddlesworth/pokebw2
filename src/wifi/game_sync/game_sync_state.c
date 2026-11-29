@@ -139,17 +139,17 @@ typedef struct {
 struct GameSyncWork {
     HeapID heapId;
     u8 request[4];
-    GSyncDownload *download;
+    GameSyncDownload *download;
     PartyPkm *pkm;
     NHttpRap *http;
-    GSyncDisp *disp;
-    GSyncMessage *msg;
+    GameSyncDisplay *disp;
+    GameSyncMessage *msg;
     AppTaskMenu *yesNumber;
     EventGameSync *param;
     BoxSaveAccessor *boxes;
     SaveControl *save;
     GameData *gameData;
-    MusicalDistWork *musical;
+    MusicalDistributionWork *musical;
     void *dreamWorldCopy;
     GameSyncResult *result;
     void *pokedexSkin;
@@ -957,7 +957,7 @@ static void GameSync_AddForestPokemon(GameSyncWork *work, DreamWorldSave *dreamW
     u8 forestActorType = actorType;
 
     if (species != SPECIES_NONE && species <= SPECIES_GENESECT) {
-        TPokeData *data = LoadWalkingPokemonData(work->heapId);
+        WalkingPokemonData *data = LoadWalkingPokemonData(work->heapId);
         int kind = SYMBOL_KIND_FREE_SMALL;
         u8 sanitized = PML_PkmSanitizeForme(species, form);
         u32 sexRatio = PML_PersonalGetParamSingle(species, sanitized, PERSONAL_SEX_RATIO);

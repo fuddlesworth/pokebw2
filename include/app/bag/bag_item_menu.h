@@ -132,11 +132,11 @@ struct ItemMenuWork {
     // Whether the message was resumed after a pause
     BOOL streamResumed;
     KeyCursor *keyCursor;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
-    StrBuf *expandBuf;
-    StrBuf *tempBuf;
+    StringBuf *stringBuffer;
+    StringBuf *expandBuf;
+    StringBuf *tempBuf;
     Font *font;
     u8 unk538[0x14];
     u16 heapId;
@@ -172,7 +172,7 @@ struct ItemMenuWork {
     CellActor *rowNames[ITEM_MENU_ROW_OBJS];
     u32 rowMarkTypes[ITEM_MENU_ROW_OBJS];
     CellActor *rowMarks[ITEM_MENU_ROW_OBJS];
-    ButtonMan *buttonManager;
+    ButtonManager *buttonManager;
     TCB *vblankTask;
     CellActorUnit *actorUnit;
     CellActor *selectIcon;
@@ -197,7 +197,7 @@ struct ItemMenuWork {
     PrintWindow menuTitleWindow;
     AppTaskMenu *taskMenu;
     AppTaskMenuItem menuItems[APP_TASKMENU_ITEM_MAX];
-    AppTaskMenuRes *taskMenuResource;
+    AppTaskMenuResource *taskMenuResource;
     u8 padding804[8];
     u32 quantityMode;
     s32 quantityRepeat;
@@ -226,7 +226,7 @@ struct ItemMenuWork {
     u32 result;
     u32 menuAction;
     s32 item;
-    BlinkPalAnm *paletteAnim;
+    BlinkPaletteAnim *paletteAnim;
     PaletteFade *paletteFade;
     BOOL buttonsActive;
     BOOL touchHeld;

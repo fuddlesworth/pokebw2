@@ -73,15 +73,15 @@ enum {
 #define BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR 0x3da0
 
 typedef struct {
-    BrMsgWin *menuWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX];
-    BrBtn *button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX];
+    BattleRecorderMessageWindow *menuWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX];
+    BattleRecorderButton *button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX];
     ListMenuOption *p_list_data;
-    BrList *p_list;
-    BrPokeSearch *p_search;
-    BrMsgWin *messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX];
-    BrMsgWin *text;
-    BrBallEffect *ballEffect[2];
-    BmpOamSys *bmpoam;
+    BattleRecorderList *p_list;
+    BattleRecorderPokemonSearch *p_search;
+    BattleRecorderMessageWindow *messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX];
+    BattleRecorderMessageWindow *text;
+    BattleRecorderBallEffect *ballEffect[2];
+    BmpOamSystem *bmpoam;
     PrintQueue *que;
     u32 page;
     int nextPage;
@@ -380,7 +380,7 @@ static BOOL BattleRecorderBattleVideoSearch_ProcMain(GameProc *proc, u32 *state,
 static BOOL BattleRecorderBattleVideoSearch_MenuInit(BattleRecorderBattleVideoSearchWork *p_work,
                                                      BattleRecorderBattleVideoSearchProcParam *p_param) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     int i;
@@ -560,7 +560,7 @@ static BOOL BattleRecorderBattleVideoSearch_MenuMain(BattleRecorderBattleVideoSe
 static BOOL BattleRecorderBattleVideoSearch_ModeInit(BattleRecorderBattleVideoSearchWork *p_work,
                                                      BattleRecorderBattleVideoSearchProcParam *p_param) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     BattleRecorderListParam param;
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
@@ -697,13 +697,13 @@ static BOOL BattleRecorderBattleVideoSearch_PokemonMain(BattleRecorderBattleVide
 static BOOL BattleRecorderBattleVideoSearch_AreaInit(BattleRecorderBattleVideoSearchWork *p_work,
                                                      BattleRecorderBattleVideoSearchProcParam *p_param) {
     Font *font;
-    MsgData *msg;
-    StrBuf *str;
+    MessageData *msg;
+    StringBuf *str;
     PlayerInfo *player;
     u32 country;
     u32 area;
     WordSet *wordSet;
-    StrBuf *src;
+    StringBuf *src;
     BattleRecorderListParam param;
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
@@ -819,7 +819,7 @@ static BOOL BattleRecorderBattleVideoSearch_AreaMain(BattleRecorderBattleVideoSe
 static void BattleRecorderBattleVideoSearch_CreateMainDisplay(BattleRecorderBattleVideoSearchWork *p_work,
                                                               BattleRecorderBattleVideoSearchProcParam *p_param) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     int i;
 
     font = BattleRecorderResource_GetFont(p_param->res);
@@ -857,7 +857,7 @@ static void BattleRecorderBattleVideoSearch_PrintMainDisplay(BattleRecorderBattl
                                                              BattleRecorderBattleVideoSearchProcParam *p_param,
                                                              u32 menu) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
 
     font = BattleRecorderResource_GetFont(p_param->res);
     msg = BattleRecorderResource_GetMessageData(p_param->res);
@@ -894,8 +894,8 @@ static void BattleRecorderBattleVideoSearch_PrintMainDisplay(BattleRecorderBattl
                 BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
         } else {
             WordSet *wordSet = BattleRecorderResource_GetWordSet(p_param->res);
-            StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, 0x18);
-            StrBuf *str = GFL_StringBufCreate(0x80, p_work->heapId);
+            StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg, 0x18);
+            StringBuf *str = GFL_StringBufCreate(0x80, p_work->heapId);
 
             if (!CountryHasProvinces(p_param->search.country)) {
                 loadCountryToStringBuffer(wordSet, 0, p_param->search.country);

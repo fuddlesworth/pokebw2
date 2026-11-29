@@ -61,7 +61,7 @@ static void GimmickFunfestLevels_InitState(FunfestLevelsWork *work, Field *field
 static void GimmickFunfestLevels_HideLevels(FieldExpObjSystem *expObj);
 static int GetLevelSteps(u16 level);
 static u8 GimmickFunfestLevels_ShowLevels(GameData *gameData, FieldExpObjSystem *expObj, EntralinkCommWork *commWork);
-static EntralinkCommWork *GetCommWork(GameCommSys *comm);
+static EntralinkCommWork *GetCommWork(GameCommSystem *comm);
 static void GimmickFunfestLevels_ShowEffect0(FunfestLevelsWork *work);
 static void GimmickFunfestLevels_PlayEffect1(FunfestLevelsWork *work);
 static void GimmickFunfestLevels_ShowStartEffect(FunfestLevelsWork *work);
@@ -178,7 +178,7 @@ void GimmickFunfestLevels_PlayLeaveEffect(GameSystem *gsys) {
 // Places the models, hidden, with the effects' animations set and paused
 static void GimmickFunfestLevels_InitModels(FunfestLevelsWork *work) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int model;
     int i;
     int count;
@@ -219,7 +219,7 @@ static void GimmickFunfestLevels_StepAnimations(FunfestLevelsWork *work) {
 
 // Plays the animation of the model from its start
 static void GimmickFunfestLevels_PlayAnimation(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
+    FieldExpObjAnim *info = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
     FieldExpObjAnim_SetPaused(info, FALSE);
     FieldExpObjAnim_SetLooped(info, looped);
@@ -291,7 +291,7 @@ static u8 GimmickFunfestLevels_ShowLevels(GameData *gameData, FieldExpObjSystem 
     return netId;
 }
 
-static EntralinkCommWork *GetCommWork(GameCommSys *comm) {
+static EntralinkCommWork *GetCommWork(GameCommSystem *comm) {
     if (GameCommSystem_BootCheck(comm) == GAME_COMM_NO_INTRUDE) {
         return GameCommSystem_GetWork(comm);
     }

@@ -28,7 +28,7 @@ typedef struct {
     u16 femaleFilmTrainerClass;
 } PokestarMovie;
 
-struct PokewoodSystem {
+struct PokestarSystem {
     HeapID heapId;
     u8 unk2[6];
     // The party slots, from 1, of the Pokémon picked for the movie
@@ -52,30 +52,30 @@ struct PokewoodSystem {
 };
 
 // pokewood_system.c
-PokewoodSystem *PokestarSystem_Create(HeapID heapId);
-void PokestarSystem_Free(PokewoodSystem *sys);
-void PokestarSystem_SetCastFromPokemonList(PokewoodSystem *sys, const PokemonListParam *param);
-void PokestarSystem_SetupPokemonList(PokewoodSystem *sys, GameData *gameData, PokemonListParam *param);
-void PokestarSystem_SetupPokemonStatus(PokewoodSystem *sys, GameData *gameData, PokemonStatusParam *param);
-void PokestarSystem_SetResultVar(PokewoodSystem *sys, u16 *var);
-u16 *PokestarSystem_GetResultVar(PokewoodSystem *sys);
-void PokestarSystem_SetUsePlayerCast(PokewoodSystem *sys, u16 value);
-u16 PokestarSystem_GetUsePlayerCast(PokewoodSystem *sys);
-void PokestarSystem_SetMovie(PokewoodSystem *sys, int movie);
-u16 PokestarSystem_GetMovie(PokewoodSystem *sys);
-void PokestarSystem_SetSaveSlot(PokewoodSystem *sys, u16 value);
-u16 PokestarSystem_GetSaveSlot(PokewoodSystem *sys);
-PokestarBlock *PokestarSystem_GetPokestarBlk(PokewoodSystem *sys);
-void PokestarSystem_CopyCast(PokewoodSystem *sys, GameData *gameData, PokeParty *party);
-void PokestarSystem_SetResultFlag(PokewoodSystem *sys, GameData *gameData, u32 movie, u32 result);
+PokestarSystem *PokestarSystem_Create(HeapID heapId);
+void PokestarSystem_Free(PokestarSystem *sys);
+void PokestarSystem_SetCastFromPokemonList(PokestarSystem *sys, const PokemonListParam *param);
+void PokestarSystem_SetupPokemonList(PokestarSystem *sys, GameData *gameData, PokemonListParam *param);
+void PokestarSystem_SetupPokemonStatus(PokestarSystem *sys, GameData *gameData, PokemonStatusParam *param);
+void PokestarSystem_SetResultVar(PokestarSystem *sys, u16 *var);
+u16 *PokestarSystem_GetResultVar(PokestarSystem *sys);
+void PokestarSystem_SetUsePlayerCast(PokestarSystem *sys, u16 value);
+u16 PokestarSystem_GetUsePlayerCast(PokestarSystem *sys);
+void PokestarSystem_SetMovie(PokestarSystem *sys, int movie);
+u16 PokestarSystem_GetMovie(PokestarSystem *sys);
+void PokestarSystem_SetSaveSlot(PokestarSystem *sys, u16 value);
+u16 PokestarSystem_GetSaveSlot(PokestarSystem *sys);
+PokestarBlock *PokestarSystem_GetPokestarBlk(PokestarSystem *sys);
+void PokestarSystem_CopyCast(PokestarSystem *sys, GameData *gameData, PokemonParty *party);
+void PokestarSystem_SetResultFlag(PokestarSystem *sys, GameData *gameData, u32 movie, u32 result);
 void Pokestar_CheckMedals(GameData *gameData);
-void PokestarSystem_SetRecord(PokewoodSystem *sys, const BtlSetup *setup, u32 movie);
-void PokestarSystem_KeepBestRecord(GameData *gameData, PokewoodSystem *sys);
-void PokestarSystem_RecordScore(GameData *gameData, PokewoodSystem *sys);
-void PokestarSystem_AddGradePoints(GameData *gameData, PokewoodSystem *sys, u32 result, u32 slot);
-void PokestarSystem_UpdateCastFame(GameData *gameData, PokewoodSystem *sys);
-void PokestarSystem_PushLastSeries(GameData *gameData, PokewoodSystem *sys, u32 slot);
-void PokestarSystem_SetSlotInfo(PokewoodSystem *sys, const u8 *src);
+void PokestarSystem_SetRecord(PokestarSystem *sys, const BattleSetup *setup, u32 movie);
+void PokestarSystem_KeepBestRecord(GameData *gameData, PokestarSystem *sys);
+void PokestarSystem_RecordScore(GameData *gameData, PokestarSystem *sys);
+void PokestarSystem_AddGradePoints(GameData *gameData, PokestarSystem *sys, u32 result, u32 slot);
+void PokestarSystem_UpdateCastFame(GameData *gameData, PokestarSystem *sys);
+void PokestarSystem_PushLastSeries(GameData *gameData, PokestarSystem *sys, u32 slot);
+void PokestarSystem_SetSlotInfo(PokestarSystem *sys, const u8 *src);
 
 // pokewood_setup.c: the parameters of overlay 23's events, which the caller frees once the event has them
 PokestarBookParam *PokestarSetup_CreateBookParam(HeapID heapId, GameSystem *gsys, u16 *var);

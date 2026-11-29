@@ -24,13 +24,16 @@ enum {
     BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER,
 };
 
-BrMsgWin *BattleRecorderMessageWindow_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8 plt, PrintQueue *que, HeapID heapId);
-void BattleRecorderMessageWindow_Exit(BrMsgWin *p_work);
-void BattleRecorderMessageWindow_Print(BrMsgWin *p_work, MsgData *msg, u32 stringID, Font *font, u16 color);
-void BattleRecorderMessageWindow_PrintBuf(BrMsgWin *p_work, const StrBuf *str, Font *font, u16 color);
+BattleRecorderMessageWindow *BattleRecorderMessageWindow_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8 plt,
+                                                              PrintQueue *que, HeapID heapId);
+void BattleRecorderMessageWindow_Exit(BattleRecorderMessageWindow *p_work);
+void BattleRecorderMessageWindow_Print(BattleRecorderMessageWindow *p_work, MessageData *msg, u32 stringID, Font *font,
+                                       u16 color);
+void BattleRecorderMessageWindow_PrintBuf(BattleRecorderMessageWindow *p_work, const StringBuf *str, Font *font,
+                                          u16 color);
 // TRUE once the text is printed
-BOOL BattleRecorderMessageWindow_Main(BrMsgWin *p_work);
-void BattleRecorderMessageWindow_SetPosition(BrMsgWin *p_work, s32 x, s32 y, u32 type);
+BOOL BattleRecorderMessageWindow_Main(BattleRecorderMessageWindow *p_work);
+void BattleRecorderMessageWindow_SetPosition(BattleRecorderMessageWindow *p_work, s32 x, s32 y, u32 type);
 
 // A list of strings in a window, scrolled by touch or with a cursor
 enum {
@@ -42,7 +45,7 @@ enum {
 
 typedef struct {
     // NULL for an item whose bitmap BattleRecorderList_SetBmp gives
-    const StrBuf *str;
+    const StringBuf *str;
     u32 param;
 } BattleRecorderListItem;
 
@@ -64,10 +67,10 @@ typedef struct {
     // The height of an item, in characters
     u8 string_line;
     u32 type;
-    BrRes *res;
+    BattleRecorderResource *res;
     CellActorUnit *unit;
-    BrBallEffect *ballCursor;
-    BrBallEffect *ballDecide;
+    BattleRecorderBallEffect *ballCursor;
+    BattleRecorderBallEffect *ballDecide;
     BattleRecorderListPosition *pos;
 } BattleRecorderListParam;
 
@@ -79,23 +82,24 @@ enum {
     BATTLE_RECORDER_LIST_PARAM_LISTMAX,
 };
 
-BrList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID heapId);
-void BattleRecorderList_Exit(BrList *p_work);
-void BattleRecorderList_Main(BrList *p_work);
-BOOL BattleRecorderList_IsMove(BrList *p_work);
+BattleRecorderList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID heapId);
+void BattleRecorderList_Exit(BattleRecorderList *p_work);
+void BattleRecorderList_Main(BattleRecorderList *p_work);
+BOOL BattleRecorderList_IsMove(BattleRecorderList *p_work);
 // The selected item's param, or BATTLE_RECORDER_LIST_SELECT_NONE
-u32 BattleRecorderList_GetSelect(const BrList *cp_work);
-void BattleRecorderList_SetBmp(BrList *p_work, u32 idx, GFLBitmap *bmp);
-GFLBitmap *BattleRecorderList_GetBmp(const BrList *cp_work, u32 idx);
-u32 BattleRecorderList_GetParam(const BrList *cp_work, u32 paramID);
-void BattleRecorderList_Write(BrList *p_work);
+u32 BattleRecorderList_GetSelect(const BattleRecorderList *cp_work);
+void BattleRecorderList_SetBmp(BattleRecorderList *p_work, u32 idx, GFLBitmap *bmp);
+GFLBitmap *BattleRecorderList_GetBmp(const BattleRecorderList *cp_work, u32 idx);
+u32 BattleRecorderList_GetParam(const BattleRecorderList *cp_work, u32 paramID);
+void BattleRecorderList_Write(BattleRecorderList *p_work);
 
 // The message window of the main screen's info text
-BrMsgWin *BattleRecorderText_Init(BrRes *res, PrintQueue *que, HeapID heapId);
-void BattleRecorderText_Exit(BrMsgWin *p_work, BrRes *res);
-void BattleRecorderText_Print(BrMsgWin *p_work, BrRes *res, u32 messageID);
-void BattleRecorderText_PrintBuf(BrMsgWin *p_work, BrRes *res, const StrBuf *str);
-BOOL BattleRecorderText_Main(BrMsgWin *p_work);
+BattleRecorderMessageWindow *BattleRecorderText_Init(BattleRecorderResource *res, PrintQueue *que, HeapID heapId);
+void BattleRecorderText_Exit(BattleRecorderMessageWindow *p_work, BattleRecorderResource *res);
+void BattleRecorderText_Print(BattleRecorderMessageWindow *p_work, BattleRecorderResource *res, u32 messageID);
+void BattleRecorderText_PrintBuf(BattleRecorderMessageWindow *p_work, BattleRecorderResource *res,
+                                 const StringBuf *str);
+BOOL BattleRecorderText_Main(BattleRecorderMessageWindow *p_work);
 
 // The profile of a video's player: the name, birthday, home, introduction, Pokémon and trainer
 enum {
@@ -103,22 +107,24 @@ enum {
     BATTLE_RECORDER_PROFILE_TYPE_UNION,
 };
 
-BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *unit, PrintQueue *que,
-                                      u32 type, HeapID heapId);
-void BattleRecorderProfile_Exit(BrProfile *p_work);
+BattleRecorderProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BattleRecorderResource *res,
+                                                  CellActorUnit *unit, PrintQueue *que, u32 type, HeapID heapId);
+void BattleRecorderProfile_Exit(BattleRecorderProfile *p_work);
 // TRUE once everything is printed
-BOOL BattleRecorderProfile_Main(BrProfile *p_work);
+BOOL BattleRecorderProfile_Main(BattleRecorderProfile *p_work);
 
 // A step of a sequence, which runs every frame until it sets the next one
-typedef void (*BattleRecorderSequenceFunction)(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+typedef void (*BattleRecorderSequenceFunction)(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 
-BrSeq *BattleRecorderSequence_Init(void *p_work_adrs, BattleRecorderSequenceFunction sequence_function, HeapID heapId);
-void BattleRecorderSequence_Exit(BrSeq *p_work);
-void BattleRecorderSequence_Main(BrSeq *p_work);
-BOOL BattleRecorderSequence_IsEnd(const BrSeq *cp_work);
-void BattleRecorderSequence_SetNext(BrSeq *p_work, BattleRecorderSequenceFunction sequence_function);
-void BattleRecorderSequence_End(BrSeq *p_work);
-BOOL BattleRecorderSequence_IsComp(const BrSeq *cp_work, BattleRecorderSequenceFunction sequence_function);
+BattleRecorderSequence *BattleRecorderSequence_Init(void *p_work_adrs, BattleRecorderSequenceFunction sequence_function,
+                                                    HeapID heapId);
+void BattleRecorderSequence_Exit(BattleRecorderSequence *p_work);
+void BattleRecorderSequence_Main(BattleRecorderSequence *p_work);
+BOOL BattleRecorderSequence_IsEnd(const BattleRecorderSequence *cp_work);
+void BattleRecorderSequence_SetNext(BattleRecorderSequence *p_work, BattleRecorderSequenceFunction sequence_function);
+void BattleRecorderSequence_End(BattleRecorderSequence *p_work);
+BOOL BattleRecorderSequence_IsComp(const BattleRecorderSequence *cp_work,
+                                   BattleRecorderSequenceFunction sequence_function);
 
 // The balls that circle a touch or a cursor
 enum {
@@ -133,12 +139,13 @@ enum {
     BATTLE_RECORDER_BALL_EFFECT_RING,
 };
 
-BrBallEffect *BattleRecorderBallEffect_Init(CellActorUnit *unit, BrRes *res, u32 display, HeapID heapId);
-void BattleRecorderBallEffect_Exit(BrBallEffect *p_work);
-void BattleRecorderBallEffect_Main(BrBallEffect *p_work);
+BattleRecorderBallEffect *BattleRecorderBallEffect_Init(CellActorUnit *unit, BattleRecorderResource *res, u32 display,
+                                                        HeapID heapId);
+void BattleRecorderBallEffect_Exit(BattleRecorderBallEffect *p_work);
+void BattleRecorderBallEffect_Main(BattleRecorderBallEffect *p_work);
 // Starts an effect at pos, which the balls follow if the effect moves back to it
-void BattleRecorderBallEffect_Start(BrBallEffect *p_work, u32 type, const BattleRecorderPoint *pos);
-BOOL BattleRecorderBallEffect_IsEnd(const BrBallEffect *cp_work);
-void BattleRecorderBallEffect_SetAnimSequence(BrBallEffect *p_work, u32 seq);
+void BattleRecorderBallEffect_Start(BattleRecorderBallEffect *p_work, u32 type, const BattleRecorderPoint *pos);
+BOOL BattleRecorderBallEffect_IsEnd(const BattleRecorderBallEffect *cp_work);
+void BattleRecorderBallEffect_SetAnimSequence(BattleRecorderBallEffect *p_work, u32 seq);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_UTIL_H

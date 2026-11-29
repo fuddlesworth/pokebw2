@@ -104,7 +104,7 @@ static void midnight(GameData *gameData, s32 days) {
 }
 
 static void minutesPassed(GameData *gameData, s32 minutes, const RTCTime *time) {
-    PokeParty *party = SaveControl_GetPokemonPartySave(GameData_GetSaveControl(gameData));
+    PokemonParty *party = SaveControl_GetPokemonPartySave(GameData_GetSaveControl(gameData));
 
     ShayminForm_CheckNightPassed(gameData, party, minutes, time, GameData_GetSeason(gameData));
     TrainerGameInfo_SubHallOfFameMinutes(getTrainerGameInfoAddress(GameData_GetSaveControl(gameData)), minutes);

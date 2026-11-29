@@ -31,9 +31,9 @@
 #define ENCOUNTER_EFFECT_OVERLAYS 3
 #define MAX_TRAINER_IDS 50
 
-struct EncEff {
+struct EncounterEffect {
     void *eventData;
-    void (*render)(EncEff *effect);
+    void (*render)(EncounterEffect *effect);
     Field *field;
     u32 overlays[ENCOUNTER_EFFECT_OVERLAYS];
     s32 overlayCount;
@@ -59,9 +59,9 @@ enum {
     COUNT_TRAINERS_STATE_BATTLE_BOX,
 };
 
-static void EncounterEffect_FreeWorkArea(EncEff *encounterEffect);
-static void EncounterEffect_LoadSubOvl(EncEff *encounterEffect, u32 overlayId);
-static void EncounterEffect_UnloadAllSubOverlays(EncEff *encounterEffect);
+static void EncounterEffect_FreeWorkArea(EncounterEffect *encounterEffect);
+static void EncounterEffect_LoadSubOvl(EncounterEffect *encounterEffect, u32 overlayId);
+static void EncounterEffect_UnloadAllSubOverlays(EncounterEffect *encounterEffect);
 static GameEventReturnCode CountTrainersEvent_Callback(GameEvent *event, u32 *state, void *data);
 static int CountTrainersEvent_ScanParty(u32 playerId, GameData *gameData, TrainerIdList *ids);
 static int CountTrainersEvent_ScanBox(u32 playerId, GameData *gameData, u32 box, TrainerIdList *ids);
@@ -80,21 +80,21 @@ static const u8 SPECIAL_TRAINER_ENCOUNTER_EFFECT[32] = { 0x0b, 0x0c, 0x0d, 0x0e,
                                                          0x19, 0x1a, 0x1a, 0x1a, 0x1a, 0x17, 0x1b, 0x1e,
                                                          0x1f, 0x05, 0x05, 0x09, 0x09, 0x00, 0x00, 0x00 };
 
-EncEff *EncounterEffect_Create(HeapID heapId, Field *field) {
-    EncEff *encounterEffect = GFL_HeapAllocate(heapId, sizeof(EncEff), TRUE, "enceff.c", 110);
+EncounterEffect *EncounterEffect_Create(HeapID heapId, Field *field) {
+    EncounterEffect *encounterEffect = GFL_HeapAllocate(heapId, sizeof(EncounterEffect), TRUE, "enceff.c", 110);
 
     encounterEffect->field = field;
     encounterEffect->overlayCount = 0;
     return encounterEffect;
 }
 
-void EncounterEffect_Free(EncEff *encounterEffect) {
+void EncounterEffect_Free(EncounterEffect *encounterEffect) {
     EncounterEffect_FreeWorkArea(encounterEffect);
     EncounterEffect_UnloadAllSubOverlays(encounterEffect);
     GFL_HeapFree(encounterEffect);
 }
 
-void EncounterEffect_StartEvent(EncEff *encounterEffect, GameEvent *event, s32 effect) {
+void EncounterEffect_StartEvent(EncounterEffect *encounterEffect, GameEvent *event, s32 effect) {
     GameEvent *effectEvent;
     GameSystem *gsys;
     Field *field = encounterEffect->field;
@@ -116,47 +116,47 @@ void EncounterEffect_StartEvent(EncEff *encounterEffect, GameEvent *event, s32 e
     encounterEffect->render = ENCOUNTER_EFFECT_CONTROLLERS[effect].render;
 }
 
-void *EncounterEffect_GetEventData(EncEff *encounterEffect) {
+void *EncounterEffect_GetEventData(EncounterEffect *encounterEffect) {
     return encounterEffect->eventData;
 }
 
-void EncounterEffect_CallRenderFunction(EncEff *encounterEffect) {
+void EncounterEffect_CallRenderFunction(EncounterEffect *encounterEffect) {
     if (encounterEffect->render != NULL) {
         encounterEffect->render(encounterEffect);
     }
 }
 
-void *EncounterEffect_AllocWorkArea(EncEff *encounterEffect, u32 size, HeapID heapId) {
+void *EncounterEffect_AllocWorkArea(EncounterEffect *encounterEffect, u32 size, HeapID heapId) {
     encounterEffect->workArea = GFL_HeapAllocate(heapId, size, TRUE, "enceff.c", 229);
     return encounterEffect->workArea;
 }
 
-static void EncounterEffect_FreeWorkArea(EncEff *encounterEffect) {
+static void EncounterEffect_FreeWorkArea(EncounterEffect *encounterEffect) {
     if (encounterEffect->workArea != NULL) {
         GFL_HeapFree(encounterEffect->workArea);
         encounterEffect->workArea = NULL;
     }
 }
 
-void *EncounterEffect_GetWorkArea(EncEff *encounterEffect) {
+void *EncounterEffect_GetWorkArea(EncounterEffect *encounterEffect) {
     return encounterEffect->workArea;
 }
 
-static void EncounterEffect_LoadSubOvl(EncEff *encounterEffect, u32 overlayId) {
+static void EncounterEffect_LoadSubOvl(EncounterEffect *encounterEffect, u32 overlayId) {
     GFL_OvlLoad(overlayId);
     encounterEffect->overlays[encounterEffect->overlayCount++] = overlayId;
 }
 
-void EncounterEffect_LoadCaptureGridSubOvls(EncEff *encounterEffect) {
+void EncounterEffect_LoadCaptureGridSubOvls(EncounterEffect *encounterEffect) {
     EncounterEffect_LoadSubOvl(encounterEffect, OVERLAY_ID(148));
     EncounterEffect_LoadSubOvl(encounterEffect, OVERLAY_ID(150));
 }
 
-void EncounterEffect_LoadCaptureSubOvl(EncEff *encounterEffect) {
+void EncounterEffect_LoadCaptureSubOvl(EncounterEffect *encounterEffect) {
     EncounterEffect_LoadSubOvl(encounterEffect, OVERLAY_ID(148));
 }
 
-static void EncounterEffect_UnloadAllSubOverlays(EncEff *encounterEffect) {
+static void EncounterEffect_UnloadAllSubOverlays(EncounterEffect *encounterEffect) {
     s32 i = encounterEffect->overlayCount;
 
     if (i > 0) {
@@ -389,7 +389,7 @@ static GameEventReturnCode CountTrainersEvent_Callback(GameEvent *event, u32 *st
 }
 
 static int CountTrainersEvent_ScanParty(u32 playerId, GameData *gameData, TrainerIdList *ids) {
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     int partyCount = PokemonParty_GetPkmCount(party);
     int added = 0;
     int i;

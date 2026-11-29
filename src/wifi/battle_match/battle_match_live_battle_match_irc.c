@@ -288,7 +288,7 @@ BOOL LiveBattleMatchIrc_TakePlayerData(LiveBattleMatchIrc *irc, void **data) {
     return arrived;
 }
 
-BOOL LiveBattleMatchIrc_SendParty(LiveBattleMatchIrc *irc, PokeParty *party) {
+BOOL LiveBattleMatchIrc_SendParty(LiveBattleMatchIrc *irc, PokemonParty *party) {
     u8 partnerId = GFL_NetGetHandleNetId(NetHandle_GetOwn()) ? 0 : 1;
     NetHandle *handle = NetHandle_GetOwn();
 
@@ -296,7 +296,7 @@ BOOL LiveBattleMatchIrc_SendParty(LiveBattleMatchIrc *irc, PokeParty *party) {
                                        PokemonParty_GetSaveDataSize(), party, TRUE, TRUE, TRUE);
 }
 
-BOOL LiveBattleMatchIrc_TakeParty(LiveBattleMatchIrc *irc, PokeParty *party) {
+BOOL LiveBattleMatchIrc_TakeParty(LiveBattleMatchIrc *irc, PokemonParty *party) {
     BOOL arrived = irc->partyArrived;
 
     if (arrived) {

@@ -141,7 +141,7 @@ FrameList *FrameList_Create(const FrameListSetup *setup, HeapID heapId) {
     list->printWindows =
         GFL_HeapAllocate(list->heapId, list->rowCount * sizeof(PrintWindow), FALSE, "frame_list.c", 284);
     for (i = 0; i < list->rowCount; i++) {
-        BmpWin *window;
+        BmpWindow *window;
 
         if (list->setup.layout.bg2 != FRAMELIST_BG_NONE && list->rowsPerBG <= i) {
             BGWindowFrame_InitFrame(list->frames, i, list->setup.layout.bg2, list->setup.layout.width,
@@ -1189,7 +1189,7 @@ static u8 GetBgNumber(u8 bg) {
 
 // Draws an item's frame, with its text, into the row's window
 static void DrawItemFrame(FrameList *list, int item, int row) {
-    BmpWin *window = list->printWindows[row].window;
+    BmpWindow *window = list->printWindows[row].window;
     u16 *screen = list->screens[list->items[item].screen];
     u8 *pixels;
     u8 *tiles;
@@ -1425,6 +1425,6 @@ u32 FrameList_GetScrollFrames(FrameList *list) {
     return list->scrollFrames;
 }
 
-BlinkPalAnm *FrameList_GetBlinkAnim(FrameList *list) {
+BlinkPaletteAnim *FrameList_GetBlinkAnim(FrameList *list) {
     return list->blinkAnim;
 }

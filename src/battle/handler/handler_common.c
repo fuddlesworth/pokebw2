@@ -25,7 +25,7 @@ BOOL IsEventTargetMon(u32 monId) {
     return FALSE;
 }
 
-BOOL IsMonLastInTurnOrder(BtlServerFlow *flow, u8 monId) {
+BOOL IsMonLastInTurnOrder(BattleServerFlow *flow, u8 monId) {
     if (BattleServerFlow_IsLastToActor(flow, monId)) {
         return TRUE;
     }
@@ -56,7 +56,7 @@ BOOL GiratinaArceusGenesectItemCheck(u16 species, u16 item) {
 
 // Whether a mon's item can't be taken away from it
 // Whether a mon's item can't be taken away from it
-BOOL IsItemUnremovable(BtlServerFlow *flow, u8 monId) {
+BOOL IsItemUnremovable(BattleServerFlow *flow, u8 monId) {
     BattleMon *mon = GetBattleMon(flow, monId);
     u16 species = GetBattleMonSpecies(mon);
     u16 item = GetBattleMonHeldItem(mon);
@@ -67,7 +67,7 @@ BOOL IsItemUnremovable(BtlServerFlow *flow, u8 monId) {
     return FALSE;
 }
 
-BOOL IsWildOpponent(BtlServerFlow *flow, u8 monId) {
+BOOL IsWildOpponent(BattleServerFlow *flow, u8 monId) {
     if (BattleServerFlow_GetBattleType(flow) == 0) {
         u32 client = GetClientIDFromMonID(monId);
 
@@ -82,7 +82,7 @@ BOOL IsWildOpponent(BtlServerFlow *flow, u8 monId) {
 
 // Whether two mons' items can't be swapped
 // Whether two mons' items can't be swapped
-BOOL IsItemSwapBlocked(BtlServerFlow *flow, u8 monId, u8 otherId) {
+BOOL IsItemSwapBlocked(BattleServerFlow *flow, u8 monId, u8 otherId) {
     BattleMon *mon;
     BattleMon *other;
     u16 species;
@@ -105,7 +105,7 @@ BOOL IsItemSwapBlocked(BtlServerFlow *flow, u8 monId, u8 otherId) {
 }
 
 // Magic Coat and Magic Bounce: bounce a status move that can be reflected back at its user
-void CommonMagicCoatCheckMoveEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void CommonMagicCoatCheckMoveEffect(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 attacker = BattleEventVar_GetValue(BATTLE_EVAR_MON);
 
     if (!IsAllyMonID(attacker, monId)) {
@@ -118,7 +118,7 @@ void CommonMagicCoatCheckMoveEffect(BattleEventItem *item, BtlServerFlow *flow, 
     }
 }
 
-void CommonMagicCoatWait(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void CommonMagicCoatWait(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (monId == BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) &&
         BattleEventVar_GetValue(BATTLE_EVAR_REFLECTED_FLAG) == 0 && !IsSemiInvulnMove(GetBattleMon(flow, monId)) &&
         getMoveFlag(BattleEventVar_GetValue(BATTLE_EVAR_MOVE), 4) &&
@@ -131,7 +131,7 @@ void CommonMagicCoatWait(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s
 }
 
 // The message that a mon is protected from a move
-void CommonMoveProtectedMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void CommonMoveProtectedMessage(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerMessageParam *param;
 
     if (monId == BattleEventVar_GetValue(BATTLE_EVAR_MON) && !IsSemiInvulnMove(GetBattleMon(flow, monId))) {
@@ -148,13 +148,13 @@ void MultiplyBasePower(u32 factor) {
     BattleEventVar_RewriteValue(BATTLE_EVAR_POWER, factor);
 }
 
-void CommonRunCalculationSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void CommonRunCalculationSkip(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (IsAllyMonID(BattleEventVar_GetValue(BATTLE_EVAR_MON), monId)) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
     }
 }
 
-BOOL CommonCheckRunMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId) {
+BOOL CommonCheckRunMessage(BattleEventItem *item, BattleServerFlow *flow, u8 monId) {
     if (IsAllyMonID(BattleEventVar_GetValue(BATTLE_EVAR_MON), monId) &&
         BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1)) {
         return TRUE;

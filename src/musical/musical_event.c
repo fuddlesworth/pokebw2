@@ -46,7 +46,7 @@ struct MusicalEventWork {
     BOOL online;
     PartyPkm *pkm;
     SaveControl *save;
-    GameCommSys *gameComm;
+    GameCommSystem *gameComm;
     Ov210Work *ov210;
     // Overlay 211's communication work
     MusCommWork *comm;
@@ -54,7 +54,7 @@ struct MusicalEventWork {
     MusicalStageParam *stage;
     MusicalShotParam *shot;
     MusicalProgram *program;
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
     MusicalSave *musicalSave;
     // The stage position of each Pokémon, in entry order
     u8 order[4];
@@ -147,7 +147,7 @@ static const u8 sProgramGiftProps[7][40] = {
 GameEvent *MusicalEvent_Create(GameSystem *gsys, GameData *gameData, u8 slot, BOOL online, MusicalCommWork *comm) {
     GameEvent *event;
     MusicalEventWork *work;
-    StrBuf *name;
+    StringBuf *name;
     u16 shots;
     u8 i;
     u8 j;
@@ -438,7 +438,7 @@ static void MusicalEvent_SendPokemon(MusicalEventWork *work) {
 static void MusicalEvent_CreateStageParam(MusicalEventWork *work) {
     u8 i;
     u8 cpu;
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
 
     work->stage = MusicalStageParam_Create(HEAPID_GAMEEVENT, work->comm);
     if (work->online == FALSE) {
@@ -472,7 +472,7 @@ static void MusicalEvent_AddLikedPropPoints(MusicalEventWork *work) {
     u8 j;
     u8 slot;
     u8 kind;
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
     void *items;
 
     if (work->online == TRUE) {
@@ -504,11 +504,11 @@ static void MusicalEvent_TakeShot(MusicalEventWork *work) {
     RTCDate date;
     u8 points[4];
     MusicalShot *shot;
-    StrBuf *str;
-    MsgData *messageData;
+    StringBuf *str;
+    MessageData *messageData;
     u32 messageId;
     PlayerInfo *info;
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
     u8 max = 0;
     u8 value;
     u8 i;
@@ -611,7 +611,7 @@ static void MusicalEvent_RecordShow(MusicalEventWork *work) {
     u8 points;
     u8 topPoints;
     void *items;
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
     GameRecords *records;
     u16 zoneId;
 
@@ -893,9 +893,9 @@ u8 MusicalEvent_GetTopPropKind(MusicalEventWork *work) {
     return MusicalProgram_GetTopKind(work->program);
 }
 
-StrBuf *MusicalEvent_GetProgramTitle(MusicalEventWork *work, HeapID heapId) {
-    MsgData *messageData = GFL_MessageDataCreateFromHandle(work->ov210->messageArc, heapId);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, 0);
+StringBuf *MusicalEvent_GetProgramTitle(MusicalEventWork *work, HeapID heapId) {
+    MessageData *messageData = GFL_MessageDataCreateFromHandle(work->ov210->messageArc, heapId);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, 0);
 
     GFL_MessageDataFree(messageData);
     return str;
@@ -943,7 +943,7 @@ u8 MusicalEvent_GetBestPropKind(MusicalEventWork *work, u8 pos) {
     u8 i;
     u8 max;
     BOOL tie;
-    MusicalPoke *pokemon;
+    MusicalPokemon *pokemon;
 
     max = 0;
     best = 0;
@@ -988,8 +988,8 @@ void MusicalEvent_WordSetOwnerName(MusicalEventWork *work, u8 pos, WordSet *word
     u8 index = MusicalEvent_GetEntryIndex(work, pos);
     PlayerInfo *info;
     u32 messageId;
-    MsgData *messageData;
-    StrBuf *name;
+    MessageData *messageData;
+    StringBuf *name;
 
     if (pos == work->playerPosition) {
         copyVarForText(wordSet, wordIndex, GetGameDataPlayerInfo(work->gameData));
@@ -1017,8 +1017,8 @@ void MusicalEvent_WordSetPokemonName(MusicalEventWork *work, u8 pos, WordSet *wo
     u8 index = MusicalEvent_GetEntryIndex(work, pos);
     BoxPkm *pkm;
     u32 messageId;
-    MsgData *messageData;
-    StrBuf *name;
+    MessageData *messageData;
+    StringBuf *name;
 
     if (pos == work->playerPosition) {
         GetGameDataPlayerInfo(work->gameData);

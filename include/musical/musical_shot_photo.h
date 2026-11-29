@@ -9,8 +9,8 @@
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_save_control.h"
 
-MusShotPhoto *MusicalShotPhoto_Create(MusicalShot *shot, HeapID heapId);
-void MusicalShotPhoto_Delete(MusShotPhoto *photo);
-void MusicalShotPhoto_Main(MusShotPhoto *photo);
+MusicalShotPhoto *MusicalShotPhoto_Create(MusicalShot *shot, HeapID heapId);
+void MusicalShotPhoto_Delete(MusicalShotPhoto *photo);
+void MusicalShotPhoto_Main(MusicalShotPhoto *photo);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_SHOT_PHOTO_H

@@ -123,15 +123,15 @@ typedef struct {
     BattleRecordPkm pkm[6];
 } BattleRecordParty;
 
-// A BtlSetupTrainer as a recording keeps it, with the name as characters
+// A BattleSetupTrainer as a recording keeps it, with the name as characters
 typedef struct {
     u32 aiFlags;
     u16 trainerId;
     u16 trainerClass;
     u16 items[4];
     u16 name[16];
-    PMSData windowWords;
-    PMSData loseWords;
+    EasyChatData windowWords;
+    EasyChatData loseWords;
 } BattleRecordTrainer;
 
 enum {
@@ -159,7 +159,7 @@ typedef struct {
     u16 bgm;
     // The music that plays when the battle is won
     u16 windowBgm;
-    // The still-opaque BtlSetup.resultCount value, separate from the trainer's win words. The recorder copies it to
+    // The still-opaque BattleSetup.resultCount value, separate from the trainer's win words. The recorder copies it to
     // and from that field, and a link battle's sync data carries it, but no code gives either a value.
     u16 unk30;
     u8 battleType : 5;

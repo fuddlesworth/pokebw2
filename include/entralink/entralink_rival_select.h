@@ -17,14 +17,14 @@ struct RivalEntry {
 
 u8 getHollowNumber(RivalDataSave *save);
 
-RivalEntry *RivalSelect_GetEntry(FesGimmick *gimmick, u32 id);
-void RivalSelect_SelectOtherRandom(FesGimmick *gimmick, u32 id);
-BOOL RivalSelect_RemoveHollowActorIfMission(FesGimmick *gimmick);
-BOOL RivalSelect_RemoveHollowActor(FesGimmick *gimmick);
-BOOL RivalSelect_IsSelectedAndActive(FesGimmick *gimmick, u32 id);
-void RivalSelect_SetActive(FesGimmick *gimmick, u32 id);
+RivalEntry *RivalSelect_GetEntry(FunfestGimmick *gimmick, u32 id);
+void RivalSelect_SelectOtherRandom(FunfestGimmick *gimmick, u32 id);
+BOOL RivalSelect_RemoveHollowActorIfMission(FunfestGimmick *gimmick);
+BOOL RivalSelect_RemoveHollowActor(FunfestGimmick *gimmick);
+BOOL RivalSelect_IsSelectedAndActive(FunfestGimmick *gimmick, u32 id);
+void RivalSelect_SetActive(FunfestGimmick *gimmick, u32 id);
 // The index of the mission's entry for id among its 10, or RIVAL_ENTRY_NONE when none has it
 #define RIVAL_ENTRY_NONE 10
-u8 RivalSelect_FindEntryIndex(FesGimmick *gimmick, u32 id);
+u8 RivalSelect_FindEntryIndex(FunfestGimmick *gimmick, u32 id);
 
 #endif // POKEBW2_ENTRALINK_ENTRALINK_RIVAL_SELECT_H

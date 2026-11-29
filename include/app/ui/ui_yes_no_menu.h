@@ -45,8 +45,8 @@ struct TwoChoiceMenu {
     // The three palettes of the art that the choice flashes between
     u16 palettes[3][16];
     u32 frameChars;
-    BmpWin *firstWindow;
-    BmpWin *secondWindow;
+    BmpWindow *firstWindow;
+    BmpWindow *secondWindow;
     // Whether the text of each window has been sent
     BOOL firstSent;
     BOOL secondSent;
@@ -75,7 +75,7 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
                                     CellActorUnit *unit, Font *font, PrintQueue *queue, u32 a8);
 void TwoChoiceMenu_Free(TwoChoiceMenu *menu);
 // Opens the menu with the two choices
-void TwoChoiceMenu_Open(TwoChoiceMenu *menu, StrBuf *first, StrBuf *second);
+void TwoChoiceMenu_Open(TwoChoiceMenu *menu, StringBuf *first, StringBuf *second);
 void TwoChoiceMenu_Close(TwoChoiceMenu *menu);
 void TwoChoiceMenu_Main(TwoChoiceMenu *menu);
 u32 TwoChoiceMenu_GetResult(TwoChoiceMenu *menu);

@@ -43,7 +43,7 @@ static const u16 SPECIAL_COMPRESSED_CHAR_TABLE[] = {
 
 // Not in the ROM: MWCC leaves out static functions that nothing calls, but the global tables they read stay. These are
 // reconstructed from those tables, as GFL_WordSetFormatNumber for unsigned decimal and for hexadecimal numbers
-static void FormatDecimal(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad, BOOL ascii) {
+static void FormatDecimal(StringBuf *stringBuffer, u32 number, u32 digits, u32 pad, BOOL ascii) {
     const u16 *chars = ascii == FALSE ? digitsMono : digitsAscii;
     u32 div;
 
@@ -64,7 +64,7 @@ static void FormatDecimal(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad,
     }
 }
 
-static void FormatHex(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad, BOOL ascii) {
+static void FormatHex(StringBuf *stringBuffer, u32 number, u32 digits, u32 pad, BOOL ascii) {
     const u16 *chars = ascii == FALSE ? hexDigitsMono : hexDigitsAscii;
     u32 div;
 
@@ -92,7 +92,7 @@ static void FormatHex(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad, BOO
 #define COMPRESSED_SPECIAL_START 0x100
 #define COMPRESSED_SPECIAL_END (COMPRESSED_SPECIAL_START + NELEMS(SPECIAL_COMPRESSED_CHAR_TABLE))
 
-void GFL_WordSetFormatNumber(StrBuf *stringBuffer, s32 number, u32 digits, u32 pad, BOOL ascii) {
+void GFL_WordSetFormatNumber(StringBuf *stringBuffer, s32 number, u32 digits, u32 pad, BOOL ascii) {
     const u16 *chars = ascii == FALSE ? mono_0_9_Q : ascii_0_9_Q;
     u32 div;
     u16 negative;
@@ -172,7 +172,7 @@ u16 GFL_StringCharRemoveAccents(u16 c) {
     return c;
 }
 
-BOOL GFL_StringBufCmpIgnoreAccents(const StrBuf *a, const StrBuf *b) {
+BOOL GFL_StringBufCmpIgnoreAccents(const StringBuf *a, const StringBuf *b) {
     u16 eom = GFL_StringBufGetTerminator();
     const u16 *stringA = GFL_StringBufGetStringPtr(a);
     const u16 *stringB = GFL_StringBufGetStringPtr(b);
@@ -191,7 +191,7 @@ BOOL GFL_StringBufCmpIgnoreAccents(const StrBuf *a, const StrBuf *b) {
     return TRUE;
 }
 
-BOOL GFL_StringBufIsCompressed(const StrBuf *stringBuffer) {
+BOOL GFL_StringBufIsCompressed(const StringBuf *stringBuffer) {
     if (GFL_StringBufGetCharCount(stringBuffer) != 0 &&
         *GFL_StringBufGetStringPtr(stringBuffer) == COMPRESSED_STRING_MARK) {
         return TRUE;
@@ -200,7 +200,7 @@ BOOL GFL_StringBufIsCompressed(const StrBuf *stringBuffer) {
 }
 
 // A compressed string is its mark, then 9-bit characters, from the bottom bits of each character on
-void GFL_StringBufUncompress(StrBuf *dest, const StrBuf *src) {
+void GFL_StringBufUncompress(StringBuf *dest, const StringBuf *src) {
     if (GFL_StringBufIsCompressed(src)) {
         const u16 *str = GFL_StringBufGetStringPtr(src) + 1;
         int shift = 0;

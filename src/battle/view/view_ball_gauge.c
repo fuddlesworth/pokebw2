@@ -25,27 +25,27 @@ typedef struct {
     u32 sequence;          // 0x10  its animation once it stopped
     s32 wait;              // 0x14  frames before it starts
     CellActorPosition pos; // 0x18
-} BattleViewBGaugeBall;
+} BattleViewBallGaugeBall;
 
-struct BtlvBGauge {
-    CellActorUnit *unit;           // 0x00
-    u32 chars;                     // 0x04
-    u32 cellAnims;                 // 0x08
-    u32 palette;                   // 0x0c
-    BattleViewBGaugeBall balls[7]; // 0x10  the frame last
-    s32 seq;                       // 0xd4  SLIDE_SEQ_*
-    BOOL busy;                     // 0xd8
-    s32 sePlayer;                  // 0xdc  alternates between 0 and 1
-    HeapID heapId;                 // 0xe0
-    BOOL loaded;                   // 0xe4
-    BattleViewBGaugeParam param;   // 0xe8
+struct BattleViewBallGauge {
+    CellActorUnit *unit;              // 0x00
+    u32 chars;                        // 0x04
+    u32 cellAnims;                    // 0x08
+    u32 palette;                      // 0x0c
+    BattleViewBallGaugeBall balls[7]; // 0x10  the frame last
+    s32 seq;                          // 0xd4  SLIDE_SEQ_*
+    BOOL busy;                        // 0xd8
+    s32 sePlayer;                     // 0xdc  alternates between 0 and 1
+    HeapID heapId;                    // 0xe0
+    BOOL loaded;                      // 0xe4
+    BattleViewBallGaugeParam param;   // 0xe8
 };
 
 typedef struct {
-    BtlvBGauge *gauge;
-} BattleViewBGaugeTask;
+    BattleViewBallGauge *gauge;
+} BattleViewBallGaugeTask;
 
-// The steps of BattleViewBGauge_SlideTask: the balls slide in past their place, then bounce back to it
+// The steps of BattleViewBallGauge_SlideTask: the balls slide in past their place, then bounce back to it
 enum {
     SLIDE_SEQUENCE_SLIDE,
     SLIDE_SEQUENCE_BOUNCE,
@@ -57,7 +57,7 @@ typedef struct {
     s16 ballY;
     s16 frameX;
     s16 frameY;
-} BattleViewBGaugePosition;
+} BattleViewBallGaugePosition;
 
 // Ball-gauge animations selected by the empty state and each side frame.
 enum {
@@ -66,58 +66,58 @@ enum {
     BALL_SEQUENCE_PLAYER_FRAME = 11,
 };
 
-static void BattleViewBGauge_LoadResources(BtlvBGauge *work);
-static void BattleViewBGauge_FreeResources(BtlvBGauge *work);
-static void BattleViewBGauge_SlideTask(TCB *tcb, void *data);
-static void BattleViewBGauge_SlideTaskEnd(TCB *tcb);
+static void BattleViewBallGauge_LoadResources(BattleViewBallGauge *work);
+static void BattleViewBallGauge_FreeResources(BattleViewBallGauge *work);
+static void BattleViewBallGauge_SlideTask(TCB *tcb, void *data);
+static void BattleViewBallGauge_SlideTaskEnd(TCB *tcb);
 
-static const BattleViewBGaugePosition SIDE_POSITIONS[2] = { { 166, 112, 184, 120 }, { 90, 40, 56, 48 } };
+static const BattleViewBallGaugePosition SIDE_POSITIONS[2] = { { 166, 112, 184, 120 }, { 90, 40, 56, 48 } };
 
 // The animations by ball state: a ball's while it slides on each side, then once it stopped; column 4 is the frame's
 static const u32 BALL_SEQUENCES[3][5] = { { BALL_SEQUENCE_EMPTY, 3, 5, 4, BALL_SEQUENCE_PLAYER_FRAME },
                                           { BALL_SEQUENCE_EMPTY, 0, 2, 1, BALL_SEQUENCE_ENEMY_FRAME },
                                           { BALL_SEQUENCE_EMPTY, 6, 8, 7, BALL_SEQUENCE_ENEMY_FRAME } };
 
-BtlvBGauge *BattleViewBGauge_Create(const BattleViewBGaugeParam *param, HeapID heapId) {
-    BtlvBGauge *work;
-    BattleViewBGaugeTask *task;
+BattleViewBallGauge *BattleViewBallGauge_Create(const BattleViewBallGaugeParam *param, HeapID heapId) {
+    BattleViewBallGauge *work;
+    BattleViewBallGaugeTask *task;
 
-    work = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BtlvBGauge), TRUE, "btlv_b_gauge.c", 0x7e);
+    work = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BattleViewBallGauge), TRUE, "btlv_b_gauge.c", 0x7e);
     work->param = *param;
     work->heapId = HEAPID_TAIL(heapId);
     work->unit = CellActorUnit_Create(7, 0, work->heapId);
     if (param->studioMode != BTL_STUDIO_MODE_PLAYBACK) {
-        BattleViewBGauge_LoadResources(work);
+        BattleViewBallGauge_LoadResources(work);
     }
 
-    task = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BattleViewBGaugeTask), FALSE, "btlv_b_gauge.c", 0x8b);
+    task = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BattleViewBallGaugeTask), FALSE, "btlv_b_gauge.c", 0x8b);
     task->gauge = work;
     BattleViewEffect_AddTask(
-        GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleViewBGauge_SlideTask, task, 0),
-        BattleViewBGauge_SlideTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
+        GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleViewBallGauge_SlideTask, task, 0),
+        BattleViewBallGauge_SlideTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
     work->busy = TRUE;
     GFL_SoundSEPlay(SEQ_SE_TB_START);
     return work;
 }
 
-void BattleViewBGauge_Delete(BtlvBGauge *work) {
-    BattleViewBGauge_FreeResources(work);
+void BattleViewBallGauge_Delete(BattleViewBallGauge *work) {
+    BattleViewBallGauge_FreeResources(work);
     CellActorUnit_Delete(work->unit);
     GFL_HeapFree(work);
 }
 
-BOOL BattleViewBGauge_IsBusy(BtlvBGauge *work) {
+BOOL BattleViewBallGauge_IsBusy(BattleViewBallGauge *work) {
     if (work->busy) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void BattleViewBGauge_LoadResources(BtlvBGauge *work) {
+static void BattleViewBallGauge_LoadResources(BattleViewBallGauge *work) {
     ArcTool *arc;
     int i;
     int x;
-    BattleViewBGaugeParam *param;
+    BattleViewBallGaugeParam *param;
 
     arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(work->heapId));
     work->loaded = TRUE;
@@ -164,7 +164,7 @@ static void BattleViewBGauge_LoadResources(BtlvBGauge *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void BattleViewBGauge_FreeResources(BtlvBGauge *work) {
+static void BattleViewBallGauge_FreeResources(BattleViewBallGauge *work) {
     int i;
 
     if (work->loaded == TRUE) {
@@ -178,8 +178,8 @@ static void BattleViewBGauge_FreeResources(BtlvBGauge *work) {
     }
 }
 
-static void BattleViewBGauge_SlideTask(TCB *tcb, void *data) {
-    BattleViewBGaugeTask *task = data;
+static void BattleViewBallGauge_SlideTask(TCB *tcb, void *data) {
+    BattleViewBallGaugeTask *task = data;
     BOOL moving = FALSE;
     int i;
     u32 se;
@@ -259,7 +259,7 @@ static void BattleViewBGauge_SlideTask(TCB *tcb, void *data) {
     }
 }
 
-static void BattleViewBGauge_SlideTaskEnd(TCB *tcb) {
-    BattleViewBGaugeTask *task = GFL_TCBGetData(tcb);
+static void BattleViewBallGauge_SlideTaskEnd(TCB *tcb) {
+    BattleViewBallGaugeTask *task = GFL_TCBGetData(tcb);
     task->gauge->busy = FALSE;
 }

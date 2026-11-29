@@ -498,10 +498,10 @@ void *FieldAppCall_CreatePokemonStatusParam(FieldAppCallWork *work, s32 appParam
         GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), TRUE, "event_field_proclink.c", 1362);
     GameData *gameData = GSYS_GetGameData(work->input->gameSystem);
     SaveControl *save = GameData_GetSaveControl(gameData);
-    PokeDexSave *pokedex = GameData_GetPokedex(gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
     const PokemonListParam *partyParam;
     s32 i;
-    PokeParty *party;
+    PokemonParty *party;
     PartyPkm *pkm;
 
     param->dataType = PSTATUS_DATA_PARTY;
@@ -509,7 +509,7 @@ void *FieldAppCall_CreatePokemonStatusParam(FieldAppCallWork *work, s32 appParam
     param->forceExit = FALSE;
     param->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     if (previousAppId == FIELD_APP_PARTY_LIST) {
-        PokeParty *listParty;
+        PokemonParty *listParty;
         TrainerDataSave *trainerData;
 
         partyParam = previousParam;
@@ -870,7 +870,7 @@ void *FieldAppCall_CreateMailParam(FieldAppCallWork *work, s32 appParam, s32 pre
     GameData *gameData = GSYS_GetGameData(work->input->gameSystem);
     const PokemonListParam *partyParam;
     const BagProcessData *bag;
-    PokeParty *party;
+    PokemonParty *party;
     void *param;
     u32 slot;
     u32 item;
@@ -947,7 +947,7 @@ void *script_evo(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const 
     GameData *gameData = GSYS_GetGameData(work->input->gameSystem);
     EvolutionDemoParam *param = NULL;
     const PokemonListParam *partyParam = previousParam;
-    PokeParty *party;
+    PokemonParty *party;
     PartyPkm *pkm;
     PlayerState *playerState;
     u32 species;
@@ -1027,8 +1027,8 @@ u32 FieldAppCall_GetBattleRecorderResult(FieldAppCallWork *work, void *data) {
 
 void *FieldAppCall_CreateXtransceiverParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
                                            const void *previousParam) {
-    LocalTvtParam *param =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalTvtParam), TRUE, "event_field_proclink.c", 2417);
+    LocalXtransceiverParam *param =
+        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalXtransceiverParam), TRUE, "event_field_proclink.c", 2417);
 
     param->mode = LOCAL_XTRANSCEIVER_MODE_CALL;
     param->scriptId = 4;

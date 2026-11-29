@@ -73,7 +73,7 @@ enum {
 // An item of the menu
 typedef struct {
     BOOL active;
-    BmpWin *win;
+    BmpWindow *win;
     u32 itemId;
     u32 chars;
     u32 cellAnims;
@@ -89,7 +89,7 @@ struct FieldMenu {
     Field *field;
     FieldSubscreen *subscreen;
     u32 state;
-    FieldMsgBG *messageBGSystem;
+    FieldMessageBG *messageBGSystem;
     EventWork *eventWork;
     PlayerInfo *playerInfo;
     u16 zoneId;
@@ -131,7 +131,7 @@ typedef struct {
     u8 windowY;
     u8 iconX;
     u8 iconY;
-    StrBuf *name;
+    StringBuf *name;
     ArcTool *arc;
     u32 charFile;
     u32 cellFile;
@@ -158,7 +158,7 @@ static inline GXRgb FieldMenu_InterpolateCursorColor(const FieldMenuCursorColor 
 static void FieldMenu_RestoreSubscreenOnCancel(FieldMenu *menu);
 static void FieldMenu_EnableBGs(void);
 static void FieldMenu_ScrollActors(FieldMenu *menu);
-static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, FieldMsgBG *messageBGSystem);
+static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, FieldMessageBG *messageBGSystem);
 static int FieldMenu_CountItems(u8 menuType);
 static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType);
 static void FieldMenu_PulseCursorTCB(TCB *tcb, void *data);
@@ -488,7 +488,7 @@ void FieldMenu_UpdateScroll(FieldMenu *menu) {
     }
 }
 
-static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, FieldMsgBG *messageBGSystem) {
+static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, FieldMessageBG *messageBGSystem) {
     static const BGSetup sFieldMenuBG6Setup = { 0, 0, 0x1000, 0, 2, 0, 0xc, 0, 0x5800, 0, 1, 0, 0 };
     static const BGSetup sFieldMenuBG7Setup = { 0, 0, 0x800, 0, 1, 0, 0xa, 0, 0x5800, 0, 3, 0, 0 };
     // An unused background setup retained in the menu's resources.
@@ -598,7 +598,7 @@ static int FieldMenu_CountItems(u8 menuType) {
 
 static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType) {
     FieldMenuItemSetup setup;
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FIELD_MENU, menu->tmpHeapId);
     const u32 *items;
     u8 i;

@@ -18,19 +18,19 @@ static void (*FIELD_DISPLAY_CONTROL_PROCS[])(const u32 *params, u32 screen) = {
     FieldDisplayControlProc_AdjustBrightness,
 };
 
-FieldDispControl *FieldDisplayControl_Create(HeapID heapId) {
-    FieldDispControl *control;
+FieldDisplayControl *FieldDisplayControl_Create(HeapID heapId) {
+    FieldDisplayControl *control;
 
-    control = GFL_HeapAllocate(heapId, sizeof(FieldDispControl), TRUE, "fld_vreq.c", 128);
+    control = GFL_HeapAllocate(heapId, sizeof(FieldDisplayControl), TRUE, "fld_vreq.c", 128);
     MI_CpuFill8(control->bgEnabled, FIELD_DISPLAY_BG_UNCHANGED, sizeof(control->bgEnabled));
     return control;
 }
 
-void FieldDisplayControl_Free(FieldDispControl *control) {
+void FieldDisplayControl_Free(FieldDisplayControl *control) {
     GFL_HeapFree(control);
 }
 
-void FieldDisplayControl_Update(FieldDispControl *control) {
+void FieldDisplayControl_Update(FieldDisplayControl *control) {
     void (*proc)(const u32 *, u32);
     s32 i;
 
@@ -63,11 +63,11 @@ void FieldDisplayControl_Update(FieldDispControl *control) {
     }
 }
 
-void FieldDisplayControl_RequestSetBGEnabled(FieldDispControl *control, u32 bgId, BOOL enabled) {
+void FieldDisplayControl_RequestSetBGEnabled(FieldDisplayControl *control, u32 bgId, BOOL enabled) {
     control->bgEnabled[bgId] = enabled;
 }
 
-void FieldDisplayControl_RequestSetAlphaA(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask,
+void FieldDisplayControl_RequestSetAlphaA(FieldDisplayControl *control, u32 alpha, u32 beta, u32 planeMask,
                                           u32 complement) {
     control->requestA = FIELD_DISPLAY_REQUEST_SET_ALPHA;
     control->alphaA = alpha;
@@ -76,8 +76,8 @@ void FieldDisplayControl_RequestSetAlphaA(FieldDispControl *control, u32 alpha, 
     control->complementA = complement;
 }
 
-void FieldDisplayControl_RequestSetAllA(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask, u32 complement,
-                                        u32 all) {
+void FieldDisplayControl_RequestSetAllA(FieldDisplayControl *control, u32 alpha, u32 beta, u32 planeMask,
+                                        u32 complement, u32 all) {
     control->requestA = FIELD_DISPLAY_REQUEST_SET_ALL;
     control->alphaA = alpha;
     control->betaA = beta;
@@ -86,13 +86,13 @@ void FieldDisplayControl_RequestSetAllA(FieldDispControl *control, u32 alpha, u3
     control->allA = all;
 }
 
-void FieldDisplayControl_RequestAdjustAlphaA(FieldDispControl *control, u32 alpha, u32 complement) {
+void FieldDisplayControl_RequestAdjustAlphaA(FieldDisplayControl *control, u32 alpha, u32 complement) {
     control->requestA = FIELD_DISPLAY_REQUEST_ADJUST_ALPHA;
     control->alphaA = alpha;
     control->betaA = complement;
 }
 
-void FieldDisplayControl_RequestSetAlphaB(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask,
+void FieldDisplayControl_RequestSetAlphaB(FieldDisplayControl *control, u32 alpha, u32 beta, u32 planeMask,
                                           u32 complement) {
     control->requestB = FIELD_DISPLAY_REQUEST_SET_ALPHA;
     control->alphaB = alpha;

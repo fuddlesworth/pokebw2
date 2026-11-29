@@ -42,7 +42,7 @@
 #include "wifi/net/net_sync.h"
 
 void UnionMain_Boot(GameSystem *gsys) {
-    GameCommSys *game_comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *game_comm = GSYS_GetGameCommSystem(gsys);
     GameData *gameData = GSYS_GetGameData(gsys);
     UnionBootParam *param;
 
@@ -59,7 +59,7 @@ void UnionMain_Boot(GameSystem *gsys) {
     GameCommSystem_Boot(game_comm, GAME_COMM_NO_UNION, param);
 }
 
-void UnionMain_Update(GameCommSys *comm, Field *field) {
+void UnionMain_Update(GameCommSystem *comm, Field *field) {
     UnionSystem *unisys;
     u8 activity;
 

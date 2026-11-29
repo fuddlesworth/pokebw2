@@ -8,7 +8,7 @@
 #include "types.h"
 #include "struct_decls.h"
 
-struct BtlActionState {
+struct BattleActionState {
     union {
         u32 raw;
         struct {
@@ -26,16 +26,16 @@ struct BtlActionState {
     u8 work[500];
 };
 
-void InitState(BtlActionState *state);
-u32 PushState(BtlActionState *state, u32 command);
-u32 PushStateUseItem(BtlActionState *state, u16 item, u32 command);
-void PopState(BtlActionState *state, u32 value, u32 command);
-u16 GetUseItemNumber(BtlActionState *state);
-BOOL IsUsed(BtlActionState *state);
-void SetResult(BtlActionState *state, BOOL result);
-BOOL GetPreviousResult(BtlActionState *state);
-BOOL GetResult(BtlActionState *state);
-void *PushWork(BtlActionState *state, u32 command, u32 monId);
-void PopWork(BtlActionState *state, void *work);
+void InitState(BattleActionState *state);
+u32 PushState(BattleActionState *state, u32 command);
+u32 PushStateUseItem(BattleActionState *state, u16 item, u32 command);
+void PopState(BattleActionState *state, u32 value, u32 command);
+u16 GetUseItemNumber(BattleActionState *state);
+BOOL IsUsed(BattleActionState *state);
+void SetResult(BattleActionState *state, BOOL result);
+BOOL GetPreviousResult(BattleActionState *state);
+BOOL GetResult(BattleActionState *state);
+void *PushWork(BattleActionState *state, u32 command, u32 monId);
+void PopWork(BattleActionState *state, void *work);
 
 #endif // POKEBW2_BATTLE_SERVER_SERVER_HANDLER_WORK_H

@@ -34,7 +34,7 @@ struct PdwAccWork {
     HeapID heapId;
     void *unk4;
     NHttpRap *http;
-    PdwAccDisp *disp;
+    PdwAccDisplay *disp;
     PdwAccMessage *msg;
     AppTaskMenu *yesNumber;
     u32 unk18;

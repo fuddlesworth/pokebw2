@@ -10,9 +10,9 @@
 #include "system/ui/ui_word_set.h"
 #include "text/system/fraction.h"
 
-static u16 GetStringWidthForAlign(const StrBuf *stringBuffer, Font *font, u32 align);
+static u16 GetStringWidthForAlign(const StringBuf *stringBuffer, Font *font, u32 align);
 
-void PrintStringAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const StrBuf *stringBuffer, Font *font,
+void PrintStringAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const StringBuf *stringBuffer, Font *font,
                         u16 color, u32 align) {
     x -= GetStringWidthForAlign(stringBuffer, font, align);
     PrintWindow_Print(window, queue, x, y, stringBuffer, font, color);
@@ -21,12 +21,12 @@ void PrintStringAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, co
 // Prints "number1/number2" with the slash centered at x
 void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u16 y, u16 color, s32 number1,
                    s32 number2, HeapID heapId) {
-    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
+    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    StrBuf *buf = GFL_StringBufCreate(10, heapId);
-    StrBuf *label = GFL_MessageDataLoadStringBufferNew(messageData, Fraction_Text_Slash);
+    StringBuf *buf = GFL_StringBufCreate(10, heapId);
+    StringBuf *label = GFL_MessageDataLoadStringBufferNew(messageData, Fraction_Text_Slash);
     u16 width = GFL_FontGetBlockWidth(label, font, 0);
-    StrBuf *numberFormat;
+    StringBuf *numberFormat;
 
     PrintStringAligned(window, queue, x, y, label, font, color, PRINT_ALIGN_CENTER);
     x -= GetStringWidthForAlign(label, font, PRINT_ALIGN_CENTER);
@@ -50,7 +50,7 @@ void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u1
 }
 
 // The offset to subtract from x: the whole width to align right, half of it to center
-static u16 GetStringWidthForAlign(const StrBuf *stringBuffer, Font *font, u32 align) {
+static u16 GetStringWidthForAlign(const StringBuf *stringBuffer, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
         return GFL_FontGetBlockWidth(stringBuffer, font, 0);
     }

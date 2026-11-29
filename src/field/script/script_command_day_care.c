@@ -26,7 +26,7 @@ BOOL ScriptCommand_DayCare_DayCareCheckSpawnFlag(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_DayCare_DayCareBreed(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
     DayCare_Breed(dayCare, party);
     return FALSE;
@@ -53,7 +53,7 @@ BOOL ScriptCommand_DayCare_DayCareCallPokemonSelect(VM *vm, FieldScriptEnv *env)
 
 BOOL ScriptCommand_DayCare_DayCareDeposit(VM *vm, FieldScriptEnv *env) {
     u16 slot = ScriptReadAny(vm, env);
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
     DayCare_AddPkm(dayCare, party, slot);
@@ -62,7 +62,7 @@ BOOL ScriptCommand_DayCare_DayCareDeposit(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_DayCare_DayCareWithdraw(VM *vm, FieldScriptEnv *env) {
     u16 slot = ScriptReadAny(vm, env);
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
     DayCare_RemovePkm(dayCare, slot, party);
@@ -227,8 +227,8 @@ GameEventReturnCode EventDayCarePokemonSelect_Callback(GameEvent *event, u32 *st
 
 GameEvent *EventDayCarePokemonSelect_Create(GameSystem *gsys, Field *field, u16 *result) {
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokeParty *party = GameData_GetParty(gameData);
-    PokeDexSave *pokedex = GameData_GetPokedex(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
     PokemonListParam *partyParam = PokemonListParam_Create(gameData, 0x12, party, HEAPID_GAMEEVENT);
     PokemonStatusParam *summaryParam =
         GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), FALSE, "scrcmd_sodateya.c", 0x22e);

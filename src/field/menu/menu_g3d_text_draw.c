@@ -31,14 +31,14 @@ static const TexDimension TEX_DIM_LUT[TEX_DIM_COUNT] = {
 };
 
 static void G3DTextDraw_PrepareBitmap(GFLBitmap *bitmap);
-static void G3DTextDraw_RenderBitmap(const StrBuf *text, u16 x, u16 y, u16 color, GFLBitmap *bitmap, Font *font);
+static void G3DTextDraw_RenderBitmap(const StringBuf *text, u16 x, u16 y, u16 color, GFLBitmap *bitmap, Font *font);
 static void G3DTextDraw_BitmapTiledToLinear(GFLBitmap *tiled, GFLBitmap *linear);
-static void G3DTextDraw_StringToTexture(G3DTextDrawWork *work, const StrBuf *text, u16 x, u16 y, u16 color,
+static void G3DTextDraw_StringToTexture(G3DTextDrawWork *work, const StringBuf *text, u16 x, u16 y, u16 color,
                                         HeapID heapId);
 static void G3DTextDraw_ConvertPalette(G3DTextDrawWork *work, const void *palette);
 
 BOOL G3DTextDraw_CreateResource(G3DResource *texture, const char *texName, u32 palette, const char *plName,
-                                const StrBuf *text, u16 x, u16 y, u16 color, HeapID heapId,
+                                const StringBuf *text, u16 x, u16 y, u16 color, HeapID heapId,
                                 G3DTextDrawResource *resource) {
     G3DTextDrawResource res;
     NNSG3dResName texResourceName;
@@ -137,7 +137,7 @@ static void G3DTextDraw_PrepareBitmap(GFLBitmap *bitmap) {
     }
 }
 
-static void G3DTextDraw_RenderBitmap(const StrBuf *text, u16 x, u16 y, u16 color, GFLBitmap *bitmap, Font *font) {
+static void G3DTextDraw_RenderBitmap(const StringBuf *text, u16 x, u16 y, u16 color, GFLBitmap *bitmap, Font *font) {
     G3DTextDraw_PrepareBitmap(bitmap);
     GFL_TextRendererDrawToBitmapEx(bitmap, x, y, text, font, color);
 }
@@ -160,7 +160,7 @@ static void G3DTextDraw_BitmapTiledToLinear(GFLBitmap *tiled, GFLBitmap *linear)
     }
 }
 
-static void G3DTextDraw_StringToTexture(G3DTextDrawWork *work, const StrBuf *text, u16 x, u16 y, u16 color,
+static void G3DTextDraw_StringToTexture(G3DTextDrawWork *work, const StringBuf *text, u16 x, u16 y, u16 color,
                                         HeapID heapId) {
     u16 width = TEX_DIM_LUT[work->resource.widthIndex].size;
     u16 height = TEX_DIM_LUT[work->resource.heightIndex].size;

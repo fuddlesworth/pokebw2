@@ -30,7 +30,7 @@ static GameEventReturnCode EventCGearPowerOn_Callback(GameEvent *event, u32 *sta
     CGearPowerOnData *data = work;
     GameSystem *gsys = data->gsys;
     FieldSubscreen *subscreen = Field_GetSubscreen(GSYS_GetField(gsys));
-    GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
 
     switch (*state) {
     case CGEAR_POWER_ON_STEP_STOP_COMM:

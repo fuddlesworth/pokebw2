@@ -243,7 +243,7 @@ static void MarshalRoom_StepAnims(MarshalRoomWork *work) {
 // Places the model, hidden, with its animations set and paused
 static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int animCount) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int i;
 
     matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, model);
@@ -262,7 +262,7 @@ static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int anim
 
 // Plays the animation from its first frame
 static void MarshalRoom_PlayAnim(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
     FieldExpObjAnim_SetPaused(animInfo, FALSE);
     FieldExpObjAnim_SetLooped(animInfo, looped);
@@ -272,7 +272,7 @@ static void MarshalRoom_PlayAnim(FieldExpObjSystem *expObj, u16 model, u16 anm, 
 
 // Stops the animation at its first frame
 static void MarshalRoom_StopAnim(FieldExpObjSystem *expObj, u16 model, u16 anm) {
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, model, anm);
 
     FieldExpObjAnim_SetPaused(animInfo, TRUE);
     FieldExpObj_SetAnim(expObj, 0, model, anm, FALSE);
@@ -281,7 +281,7 @@ static void MarshalRoom_StopAnim(FieldExpObjSystem *expObj, u16 model, u16 anm) 
 
 // Shows model 0 at the end of its animations
 static void MarshalRoom_ShowModel0End(MarshalRoomWork *work) {
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     u32 i;
 
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_0, FALSE);
@@ -294,7 +294,7 @@ static void MarshalRoom_ShowModel0End(MarshalRoomWork *work) {
 
 // Shows model 1 at the end of its animations
 static void MarshalRoom_ShowModel1End(MarshalRoomWork *work) {
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     u32 i;
 
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_1, FALSE);
@@ -317,7 +317,7 @@ static void MarshalRoom_PlayModel3SecondAnim(MarshalRoomWork *work) {
 
 // Shows model 3 at the end of its first animation
 static void MarshalRoom_ShowModel3End(MarshalRoomWork *work) {
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     fx32 frame;
 
     anm = FieldExpObj_GetAnimInfo(work->expObj, 0, MODEL_3, 0);

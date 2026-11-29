@@ -66,7 +66,7 @@ enum {
     SECRET_CALL_4,
 };
 
-struct LocalTvtSecret {
+struct LocalXtransceiverSecret {
     int step;
     int talkStep;
     BOOL chatted;
@@ -78,7 +78,7 @@ struct LocalTvtSecret {
     u8 *surveyAnswers;
 };
 
-struct LocalTvtSecretStage {
+struct LocalXtransceiverSecretStage {
     int callCountMin;
     int callCountMax;
     u32 callType;
@@ -88,25 +88,33 @@ struct LocalTvtSecretStage {
     u32 ringCount;
 };
 
-static LocalTvtSecret *LocalXtransceiverSecret_Create(GameData *gameData, BOOL unk, HeapID heapId);
-static void LocalXtransceiverSecret_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverSecret_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverSecret_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverSecret_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverSecret_TalkGreeting(LocalTvtPerson *person, const LocalTvtPersonSetup *setup,
-                                                 LocalTvtSecret *secret, int *step);
-static BOOL LocalXtransceiverSecret_TalkChat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup,
-                                             LocalTvtSecret *secret, int *step);
-static BOOL LocalXtransceiverSecret_TalkBye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup,
-                                            LocalTvtSecret *secret, int *step);
-static BOOL LocalXtransceiverSecret_ShortCall(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverSecret_WholeCall(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static u32 LocalXtransceiverSecret_GetMeeting(LocalTvtCallData *data);
-static u32 LocalXtransceiverSecret_GetChatMessage(u8 *surveyAnswers, LocalTvtCallData *data, LocalTvtMessage *message);
-static void LocalXtransceiverSecret_SetWords(LocalTvtCallData *data, LocalTvtMessage *message, u32 callCount,
-                                             u32 answerMessage, BOOL answered);
-static u16 LocalXtransceiverSecret_GetSurveyChatMessage(LocalTvtCallData *data, u16 person, BOOL answered);
-static u32 LocalXtransceiverSecret_GetRandomChatMessage(LocalTvtCallData *data, u32 callCount);
+static LocalXtransceiverSecret *LocalXtransceiverSecret_Create(GameData *gameData, BOOL unk, HeapID heapId);
+static void LocalXtransceiverSecret_Free(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work);
+static BOOL LocalXtransceiverSecret_Greet(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                          void *work);
+static BOOL LocalXtransceiverSecret_Chat(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work);
+static BOOL LocalXtransceiverSecret_Bye(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                        void *work);
+static BOOL LocalXtransceiverSecret_TalkGreeting(LocalXtransceiverPerson *person,
+                                                 const LocalXtransceiverPersonSetup *setup,
+                                                 LocalXtransceiverSecret *secret, int *step);
+static BOOL LocalXtransceiverSecret_TalkChat(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                             LocalXtransceiverSecret *secret, int *step);
+static BOOL LocalXtransceiverSecret_TalkBye(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                            LocalXtransceiverSecret *secret, int *step);
+static BOOL LocalXtransceiverSecret_ShortCall(LocalXtransceiverPerson *person,
+                                              const LocalXtransceiverPersonSetup *setup, void *work);
+static BOOL LocalXtransceiverSecret_WholeCall(LocalXtransceiverPerson *person,
+                                              const LocalXtransceiverPersonSetup *setup, void *work);
+static u32 LocalXtransceiverSecret_GetMeeting(LocalXtransceiverCallData *data);
+static u32 LocalXtransceiverSecret_GetChatMessage(u8 *surveyAnswers, LocalXtransceiverCallData *data,
+                                                  LocalXtransceiverMessage *message);
+static void LocalXtransceiverSecret_SetWords(LocalXtransceiverCallData *data, LocalXtransceiverMessage *message,
+                                             u32 callCount, u32 answerMessage, BOOL answered);
+static u16 LocalXtransceiverSecret_GetSurveyChatMessage(LocalXtransceiverCallData *data, u16 person, BOOL answered);
+static u32 LocalXtransceiverSecret_GetRandomChatMessage(LocalXtransceiverCallData *data, u32 callCount);
 static void LocalXtransceiverSecret_GetSurveyAnswer(u8 *surveyAnswers, u8 callCount, u32 *answerMessage, BOOL *answered,
                                                     BOOL *asked);
 static u32 LocalXtransceiverSecret_GetStageCallType(u32 stage);
@@ -121,7 +129,7 @@ static const u32 sLocalXtransceiverStarterTypes[] = { TYPE_GRASS, TYPE_FIRE, TYP
 static const u32 sLocalXtransceiverSecretQuestions[SECRET_SURVEY_CALLS] = { 1, 25, 28, 20, 7, 19, 2, 12 };
 
 // clang-format off
-static const LocalTvtSecretStage sLocalXtransceiverSecretStages[] = {
+static const LocalXtransceiverSecretStage sLocalXtransceiverSecretStages[] = {
     { 0, 8, SECRET_CALL_SURVEY, 0, 0, FALSE, 2 },   { 9, 9, SECRET_CALL_4, 0, 3, FALSE, 2 },
     { 10, 28, SECRET_CALL_TOPICS, 1, 0, TRUE, 2 },  { 29, 29, SECRET_CALL_TOPICS, 3, 1, TRUE, 2 },
     { 30, 38, SECRET_CALL_RANDOM, 3, 2, TRUE, 2 },  { 39, 39, SECRET_CALL_TOPICS, 0, 0, TRUE, 4 },
@@ -131,12 +139,12 @@ static const LocalTvtSecretStage sLocalXtransceiverSecretStages[] = {
 
 // clang-format on
 
-void LocalXtransceiverSecret_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData,
-                                   LocalTvtCallData *callData, BOOL unk, HeapID heapId) {
+void LocalXtransceiverSecret_Setup(LocalXtransceiverPersonFuncs *funcs, MessageData *messageData, GameData *gameData,
+                                   LocalXtransceiverCallData *callData, BOOL unk, HeapID heapId) {
     u32 callType;
     BOOL male;
 
-    MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
+    MI_CpuFill8(funcs, 0, sizeof(LocalXtransceiverPersonFuncs));
     funcs->work = LocalXtransceiverSecret_Create(gameData, unk, heapId);
     funcs->free = LocalXtransceiverSecret_Free;
     callType = LocalXtransceiverSecret_GetStageCallType(LocalXtransceiverSecret_GetStage(
@@ -163,7 +171,7 @@ void LocalXtransceiverSecret_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageD
     funcs->messageData = messageData;
 }
 
-u16 LocalXtransceiverSecret_GetFacePerson(LocalTvtCallData *data) {
+u16 LocalXtransceiverSecret_GetFacePerson(LocalXtransceiverCallData *data) {
     BOOL male = LocalXtransceiverCallData_IsPlayerMale(data);
     u16 person;
 
@@ -195,7 +203,7 @@ u16 LocalXtransceiverSecret_GetFacePerson(LocalTvtCallData *data) {
     return person;
 }
 
-u16 LocalXtransceiverSecret_GetNameMessage(LocalTvtCallData *data) {
+u16 LocalXtransceiverSecret_GetNameMessage(LocalXtransceiverCallData *data) {
     BOOL male = LocalXtransceiverCallData_IsPlayerMale(data);
     u16 messageId;
 
@@ -209,8 +217,9 @@ u16 LocalXtransceiverSecret_GetNameMessage(LocalTvtCallData *data) {
     return messageId;
 }
 
-static LocalTvtSecret *LocalXtransceiverSecret_Create(GameData *gameData, BOOL unk, HeapID heapId) {
-    LocalTvtSecret *secret = GFL_HeapAllocate(heapId, sizeof(LocalTvtSecret), TRUE, "local_tvt_person_secret.c", 248);
+static LocalXtransceiverSecret *LocalXtransceiverSecret_Create(GameData *gameData, BOOL unk, HeapID heapId) {
+    LocalXtransceiverSecret *secret =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverSecret), TRUE, "local_tvt_person_secret.c", 248);
 
     secret->heapId = heapId;
     secret->gameData = gameData;
@@ -219,18 +228,21 @@ static LocalTvtSecret *LocalXtransceiverSecret_Create(GameData *gameData, BOOL u
     return secret;
 }
 
-static void LocalXtransceiverSecret_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
+static void LocalXtransceiverSecret_Free(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work) {
     GFL_HeapFree(work);
 }
 
-static BOOL LocalXtransceiverSecret_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtSecret *secret = work;
+static BOOL LocalXtransceiverSecret_Greet(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                          void *work) {
+    LocalXtransceiverSecret *secret = work;
 
     return LocalXtransceiverSecret_TalkGreeting(person, setup, secret, &secret->step);
 }
 
-static BOOL LocalXtransceiverSecret_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtSecret *secret = work;
+static BOOL LocalXtransceiverSecret_Chat(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work) {
+    LocalXtransceiverSecret *secret = work;
 
     switch (secret->step) {
     case LOCAL_XTRANSCEIVER_SECRET_CHAT_CHAT:
@@ -250,20 +262,22 @@ static BOOL LocalXtransceiverSecret_Chat(LocalTvtPerson *person, const LocalTvtP
     return FALSE;
 }
 
-static BOOL LocalXtransceiverSecret_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtSecret *secret = work;
+static BOOL LocalXtransceiverSecret_Bye(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                        void *work) {
+    LocalXtransceiverSecret *secret = work;
 
     return LocalXtransceiverSecret_TalkBye(person, setup, secret, &secret->step);
 }
 
-static BOOL LocalXtransceiverSecret_TalkGreeting(LocalTvtPerson *person, const LocalTvtPersonSetup *setup,
-                                                 LocalTvtSecret *secret, int *step) {
+static BOOL LocalXtransceiverSecret_TalkGreeting(LocalXtransceiverPerson *person,
+                                                 const LocalXtransceiverPersonSetup *setup,
+                                                 LocalXtransceiverSecret *secret, int *step) {
     u32 messageId = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_SECRET_TALK_START: {
-        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MessageData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         BOOL male = LocalXtransceiverCallData_IsPlayerMale(setup->callData);
 
         messageId = LocalXtransceiverCallData_GetGreetingMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SECRET);
@@ -287,14 +301,14 @@ static BOOL LocalXtransceiverSecret_TalkGreeting(LocalTvtPerson *person, const L
     return FALSE;
 }
 
-static BOOL LocalXtransceiverSecret_TalkChat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup,
-                                             LocalTvtSecret *secret, int *step) {
+static BOOL LocalXtransceiverSecret_TalkChat(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                             LocalXtransceiverSecret *secret, int *step) {
     BOOL male = FALSE;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_SECRET_TALK_START: {
-        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MessageData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         u32 messageId;
 
         male = LocalXtransceiverCallData_IsPlayerMale(setup->callData);
@@ -325,13 +339,13 @@ static BOOL LocalXtransceiverSecret_TalkChat(LocalTvtPerson *person, const Local
     return FALSE;
 }
 
-static BOOL LocalXtransceiverSecret_TalkBye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup,
-                                            LocalTvtSecret *secret, int *step) {
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+static BOOL LocalXtransceiverSecret_TalkBye(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                            LocalXtransceiverSecret *secret, int *step) {
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_SECRET_TALK_START: {
-        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MessageData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         BOOL male = LocalXtransceiverCallData_IsPlayerMale(setup->callData);
         u16 messageId = LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SECRET);
         u32 meeting = LocalXtransceiverSecret_GetMeeting(setup->callData);
@@ -376,14 +390,15 @@ static BOOL LocalXtransceiverSecret_TalkBye(LocalTvtPerson *person, const LocalT
 }
 
 // A call that is over after one message
-static BOOL LocalXtransceiverSecret_ShortCall(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtSecret *secret = work;
+static BOOL LocalXtransceiverSecret_ShortCall(LocalXtransceiverPerson *person,
+                                              const LocalXtransceiverPersonSetup *setup, void *work) {
+    LocalXtransceiverSecret *secret = work;
     u32 messageId = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (secret->step) {
     case LOCAL_XTRANSCEIVER_SECRET_TALK_START: {
-        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MessageData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         BOOL male = LocalXtransceiverCallData_IsPlayerMale(setup->callData);
 
         messageId = LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SECRET);
@@ -409,8 +424,9 @@ static BOOL LocalXtransceiverSecret_ShortCall(LocalTvtPerson *person, const Loca
 }
 
 // A call without a menu: the greeting, the chat and the goodbye
-static BOOL LocalXtransceiverSecret_WholeCall(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtSecret *secret = work;
+static BOOL LocalXtransceiverSecret_WholeCall(LocalXtransceiverPerson *person,
+                                              const LocalXtransceiverPersonSetup *setup, void *work) {
+    LocalXtransceiverSecret *secret = work;
 
     switch (secret->step) {
     case LOCAL_XTRANSCEIVER_SECRET_WHOLE_CALL_GREETING:
@@ -435,7 +451,7 @@ static BOOL LocalXtransceiverSecret_WholeCall(LocalTvtPerson *person, const Loca
     return FALSE;
 }
 
-static u32 LocalXtransceiverSecret_GetMeeting(LocalTvtCallData *data) {
+static u32 LocalXtransceiverSecret_GetMeeting(LocalXtransceiverCallData *data) {
     u32 meeting = LocalXtransceiverSecret_GetStageMeeting(
         LocalXtransceiverSecret_GetStage(LocalXtransceiverCallData_GetCallCount(data, LOCAL_XTRANSCEIVER_CALL_SECRET)));
 
@@ -445,7 +461,8 @@ static u32 LocalXtransceiverSecret_GetMeeting(LocalTvtCallData *data) {
     return meeting;
 }
 
-static u32 LocalXtransceiverSecret_GetChatMessage(u8 *surveyAnswers, LocalTvtCallData *data, LocalTvtMessage *message) {
+static u32 LocalXtransceiverSecret_GetChatMessage(u8 *surveyAnswers, LocalXtransceiverCallData *data,
+                                                  LocalXtransceiverMessage *message) {
     u32 callCount;
     u32 callType;
     u32 meeting;
@@ -478,8 +495,8 @@ static u32 LocalXtransceiverSecret_GetChatMessage(u8 *surveyAnswers, LocalTvtCal
     }
 }
 
-static void LocalXtransceiverSecret_SetWords(LocalTvtCallData *data, LocalTvtMessage *message, u32 callCount,
-                                             u32 answerMessage, BOOL answered) {
+static void LocalXtransceiverSecret_SetWords(LocalXtransceiverCallData *data, LocalXtransceiverMessage *message,
+                                             u32 callCount, u32 answerMessage, BOOL answered) {
     GameData *gameData = LocalXtransceiverCallData_GetGameData(data);
 
     LocalXtransceiverMessage_SetPlayerName(message, gameData);
@@ -487,8 +504,8 @@ static void LocalXtransceiverSecret_SetWords(LocalTvtCallData *data, LocalTvtMes
         LocalXtransceiverMessage_SetNumber(message, LocalXtransceiverCallData_GetBadgeCount(data), 1, 1);
     } else if (callCount == SECRET_CALL_STARTER) {
         u16 *starter = EventWork_GetWorkPtr(GameData_GetEventWork(gameData), EVENT_WORK_0x4030);
-        MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TYPE_NAMES,
-                                                         HEAPID_TAIL(HEAPID_LOCAL_XTRANSCEIVER));
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TYPE_NAMES,
+                                                             HEAPID_TAIL(HEAPID_LOCAL_XTRANSCEIVER));
 
         LocalXtransceiverMessage_SetWord(message, messageData, sLocalXtransceiverStarterTypes[*starter], 1);
         GFL_MessageDataFree(messageData);
@@ -498,7 +515,7 @@ static void LocalXtransceiverSecret_SetWords(LocalTvtCallData *data, LocalTvtMes
 }
 
 // The message after the one of the question if the player hasn't answered it
-static u16 LocalXtransceiverSecret_GetSurveyChatMessage(LocalTvtCallData *data, u16 person, BOOL answered) {
+static u16 LocalXtransceiverSecret_GetSurveyChatMessage(LocalXtransceiverCallData *data, u16 person, BOOL answered) {
     u16 messageId = LocalXtransceiverCallData_GetChatMessage(data, LOCAL_XTRANSCEIVER_CALL_SECRET);
 
     if (!answered) {
@@ -507,7 +524,7 @@ static u16 LocalXtransceiverSecret_GetSurveyChatMessage(LocalTvtCallData *data, 
     return messageId;
 }
 
-static u32 LocalXtransceiverSecret_GetRandomChatMessage(LocalTvtCallData *data, u32 callCount) {
+static u32 LocalXtransceiverSecret_GetRandomChatMessage(LocalXtransceiverCallData *data, u32 callCount) {
     if (GFL_RandomLC(2) != 0) {
         return GFL_RandomLC(9) + 223;
     }
@@ -535,7 +552,7 @@ static void LocalXtransceiverSecret_GetSurveyAnswer(u8 *surveyAnswers, u8 callCo
     *answered = TRUE;
 }
 
-u32 LocalXtransceiverSecret_GetRingCount(LocalTvtCallData *data) {
+u32 LocalXtransceiverSecret_GetRingCount(LocalXtransceiverCallData *data) {
     return LocalXtransceiverSecret_GetStageRingCount(
         LocalXtransceiverSecret_GetStage(LocalXtransceiverCallData_GetCallCount(data, LOCAL_XTRANSCEIVER_CALL_SECRET)));
 }
@@ -547,7 +564,7 @@ u32 LocalXtransceiverSecret_GetStage(int callCount) {
         return NELEMS(sLocalXtransceiverSecretStages) - 1;
     }
     for (i = 0; i < NELEMS(sLocalXtransceiverSecretStages); i++) {
-        const LocalTvtSecretStage *stage = &sLocalXtransceiverSecretStages[i];
+        const LocalXtransceiverSecretStage *stage = &sLocalXtransceiverSecretStages[i];
 
         if (stage->callCountMin <= callCount && callCount <= stage->callCountMax) {
             return i;

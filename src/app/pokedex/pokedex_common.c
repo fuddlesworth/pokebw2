@@ -27,13 +27,13 @@
 #define FLAG_CONDITION_1 EVENT_FLAG_0x0987
 #define FLAG_CONDITION_2 EVENT_FLAG_0x0985
 
-static BOOL PokedexCommon_IsInHabitat(PokeDexSave *pokedex, const PokedexHabitatFileEntry *entry, u8 type, u8 season,
+static BOOL PokedexCommon_IsInHabitat(PokemonDexSave *pokedex, const PokedexHabitatFileEntry *entry, u8 type, u8 season,
                                       u32 bySeason);
-static void PokedexCommon_GetHabitatStates(u32 *states, const PokedexHabitatFile *file, PokeDexSave *pokedex);
+static void PokedexCommon_GetHabitatStates(u32 *states, const PokedexHabitatFile *file, PokemonDexSave *pokedex);
 static BOOL PokedexCommon_IsAreaShown(const PokedexHabitatFile *file, const PokedexHabitatConditions *conditions);
 static void PokedexCommon_GetConditions(PokedexHabitatConditions *conditions, EventWork *eventWork);
 static int PokedexCommon_GetAreaFile(u16 zone);
-static u16 *PokedexCommon_CreateSpeciesList(const PokedexHabitatFile *file, PokeDexSave *pokedex, u8 type, u8 season,
+static u16 *PokedexCommon_CreateSpeciesList(const PokedexHabitatFile *file, PokemonDexSave *pokedex, u8 type, u8 season,
                                             u16 *total, HeapID heapId);
 static u32 PokedexCommon_CountAreas(EventWork *eventWork, ArcTool *arc, const PokedexHabitatConditions *conditions);
 
@@ -98,7 +98,7 @@ static const PokedexHabitatTableEntry sPokedexHabitats[POKEDEX_HABITAT_COUNT] = 
     { EVENT_FLAG_0x09ef, ZONE_P2_LABORATORY, 33, 0 },
 };
 
-u32 PokedexCommon_CreateList(PokeDexSave *pokedex, u16 **list, HeapID heapId) {
+u32 PokedexCommon_CreateList(PokemonDexSave *pokedex, u16 **list, HeapID heapId) {
     u16 *species;
     u32 count;
     u32 last;
@@ -119,7 +119,7 @@ u32 PokedexCommon_CreateList(PokeDexSave *pokedex, u16 **list, HeapID heapId) {
     return last;
 }
 
-static BOOL PokedexCommon_IsInHabitat(PokeDexSave *pokedex, const PokedexHabitatFileEntry *entry, u8 type, u8 season,
+static BOOL PokedexCommon_IsInHabitat(PokemonDexSave *pokedex, const PokedexHabitatFileEntry *entry, u8 type, u8 season,
                                       u32 bySeason) {
     if (PokemonDex_IsCaught(pokedex, entry->species) == 1 || PokemonDex_IsSeen(pokedex, entry->species) == 1) {
         if (bySeason == 1) {
@@ -136,7 +136,7 @@ static BOOL PokedexCommon_IsInHabitat(PokeDexSave *pokedex, const PokedexHabitat
 // What no species found yet is
 #define NO_SPECIES 0xffff
 
-void PokedexCommon_SelectSeen(PokeDexSave *pokedex, const u16 *list, u16 count) {
+void PokedexCommon_SelectSeen(PokemonDexSave *pokedex, const u16 *list, u16 count) {
     u16 first = NO_SPECIES;
     u16 current = PokemonDex_GetLastSpecies(pokedex);
     u16 i;
@@ -156,7 +156,7 @@ void PokedexCommon_SelectSeen(PokeDexSave *pokedex, const u16 *list, u16 count) 
     }
 }
 
-BOOL PokedexCommon_IsFirstShown(PokeDexSave *pokedex) {
+BOOL PokedexCommon_IsFirstShown(PokemonDexSave *pokedex) {
     if (PokemonDex_GetMode(pokedex) == 1) {
         return TRUE;
     }
@@ -166,7 +166,7 @@ BOOL PokedexCommon_IsFirstShown(PokeDexSave *pokedex) {
     return FALSE;
 }
 
-void PokedexCommon_InitCriteria(PokeDexSave *pokedex, PokedexSearchCriteria *criteria) {
+void PokedexCommon_InitCriteria(PokemonDexSave *pokedex, PokedexSearchCriteria *criteria) {
     if (PokemonDex_GetMode(pokedex) == 1) {
         criteria->regional = 0;
     } else {
@@ -205,7 +205,8 @@ CellActor *PokedexCommon_CreateActor(CellActorUnit *unit, const PokedexActorTemp
                             template->surface, heapId);
 }
 
-u32 PokedexCommon_LoadHabitatSpecies(PokeDexSave *pokedex, PokedexHabitatSave *habitat, u16 **outList, HeapID heapId) {
+u32 PokedexCommon_LoadHabitatSpecies(PokemonDexSave *pokedex, PokedexHabitatSave *habitat, u16 **outList,
+                                     HeapID heapId) {
     u16 total;
     PokedexHabitatFile file;
     u16 zone;
@@ -241,7 +242,7 @@ u32 PokedexCommon_LoadHabitatSpecies(PokeDexSave *pokedex, PokedexHabitatSave *h
 }
 
 void PokedexCommon_BuildHabitatList(PokedexHabitatSave *habitat, PokedexHabitatListParam *param, BOOL current) {
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     PokedexHabitatConditions conditions;
     int habitatIndex;
     EventWork *eventWork = GameData_GetEventWork(param->gameData);
@@ -324,7 +325,7 @@ void PokedexCommon_BuildHabitatList(PokedexHabitatSave *habitat, PokedexHabitatL
 
 void PokedexCommon_BuildHabitatSummary(PokedexHabitatSave *habitat, PokedexHabitatSummaryParam *param) {
     PokedexHabitatConditions conditions;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     EventWork *eventWork = GameData_GetEventWork(param->gameData);
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_HABITAT, HEAPID_POKEDEX);
     int habitatIndex;
@@ -405,7 +406,7 @@ void PokedexCommon_BuildHabitatSummary(PokedexHabitatSave *habitat, PokedexHabit
     GFL_ArcToolFree(arc);
 }
 
-static void PokedexCommon_GetHabitatStates(u32 *states, const PokedexHabitatFile *file, PokeDexSave *pokedex) {
+static void PokedexCommon_GetHabitatStates(u32 *states, const PokedexHabitatFile *file, PokemonDexSave *pokedex) {
     int i;
     u8 present[3];
     u8 j;
@@ -463,7 +464,7 @@ static int PokedexCommon_GetAreaFile(u16 zone) {
     return FILE_NONE;
 }
 
-static u16 *PokedexCommon_CreateSpeciesList(const PokedexHabitatFile *file, PokeDexSave *pokedex, u8 type, u8 season,
+static u16 *PokedexCommon_CreateSpeciesList(const PokedexHabitatFile *file, PokemonDexSave *pokedex, u8 type, u8 season,
                                             u16 *total, HeapID heapId) {
     int i = 0;
 

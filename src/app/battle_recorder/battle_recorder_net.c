@@ -19,17 +19,18 @@
 
 typedef struct BattleRecorderNetSequence BattleRecorderNetSequence;
 
-typedef void (*BattleRecorderNetSequenceFunction)(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net);
+typedef void (*BattleRecorderNetSequenceFunction)(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                                  BattleRecorderNet *net);
 
 // A step of a request, which runs every frame until it sets the next one
 struct BattleRecorderNetSequence {
     BattleRecorderNetSequenceFunction func;
     u32 seq;
-    BrNet *net;
+    BattleRecorderNet *net;
     u32 unusedC;
 };
 
-struct BrNet {
+struct BattleRecorderNet {
     // The GDS client's work
     GdsWrapperWork gdsrap;
     BOOL isOpen;
@@ -51,30 +52,35 @@ struct BrNet {
     GameData *gameData;
 };
 
-static void BattleRecorderNet_SequenceIdle(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net);
-static void BattleRecorderNet_SequenceWaitEnd(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net);
+static void BattleRecorderNet_SequenceIdle(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BattleRecorderNet *net);
+static void BattleRecorderNet_SequenceWaitEnd(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                              BattleRecorderNet *net);
 static void BattleRecorderNet_SequenceUploadMusicalShot(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                        BrNet *net);
+                                                        BattleRecorderNet *net);
 static void BattleRecorderNet_SequenceDownloadMusicalShot(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                          BrNet *net);
-static void BattleRecorderNet_SequenceUploadVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net);
-static void BattleRecorderNet_SequenceDownloadVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net);
-static void BattleRecorderNet_SequenceSearchVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net);
+                                                          BattleRecorderNet *net);
+static void BattleRecorderNet_SequenceUploadVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                                  BattleRecorderNet *net);
+static void BattleRecorderNet_SequenceDownloadVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                                    BattleRecorderNet *net);
+static void BattleRecorderNet_SequenceSearchVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                                  BattleRecorderNet *net);
 static void BattleRecorderNet_SequenceDownloadVideoList1(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                         BrNet *net);
+                                                         BattleRecorderNet *net);
 static void BattleRecorderNet_SequenceDownloadVideoList3(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                         BrNet *net);
+                                                         BattleRecorderNet *net);
 static void BattleRecorderNet_SequenceDownloadVideoList2(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                         BrNet *net);
-static void BattleRecorderNet_SequenceFavoriteVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net);
+                                                         BattleRecorderNet *net);
+static void BattleRecorderNet_SequenceFavoriteVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                                    BattleRecorderNet *net);
 static void BattleRecorderNet_OnUploadMusicalShotEnd(void *work, const GdsWrapperResult *result);
 static void BattleRecorderNet_OnDownloadMusicalShotEnd(void *work, const GdsWrapperResult *result);
 static void BattleRecorderNet_OnUploadVideoEnd(void *work, const GdsWrapperResult *result);
 static void BattleRecorderNet_OnDownloadVideoListEnd(void *work, const GdsWrapperResult *result);
 static void BattleRecorderNet_OnDownloadVideoEnd(void *work, const GdsWrapperResult *result);
 static void BattleRecorderNet_OnFavoriteVideoEnd(void *work, const GdsWrapperResult *result);
-static BattleRecorderNetSequence *BattleRecorderNetSequence_Init(BrNet *net, BattleRecorderNetSequenceFunction func,
-                                                                 HeapID heapId);
+static BattleRecorderNetSequence *BattleRecorderNetSequence_Init(BattleRecorderNet *net,
+                                                                 BattleRecorderNetSequenceFunction func, HeapID heapId);
 static void BattleRecorderNetSequence_Exit(BattleRecorderNetSequence *p_work);
 static void BattleRecorderNetSequence_Main(BattleRecorderNetSequence *p_work);
 static void BattleRecorderNetSequence_SetNext(BattleRecorderNetSequence *p_work,
@@ -83,13 +89,13 @@ static BOOL BattleRecorderNetSequence_IsComp(const BattleRecorderNetSequence *cp
                                              BattleRecorderNetSequenceFunction func);
 static u32 BattleRecorderNet_EventFunction(void *work, int code, int errorType, int error);
 
-BrNet *BattleRecorderNet_Init(GameData *gameData, u32 loginBuffer, HeapID heapId) {
-    BrNet *net;
+BattleRecorderNet *BattleRecorderNet_Init(GameData *gameData, u32 loginBuffer, HeapID heapId) {
+    BattleRecorderNet *net;
     GdsWrapperInit init;
 
     GFL_OvlLoad(OVERLAY_ID(201));
-    net = GFL_HeapAllocate(heapId, sizeof(BrNet), FALSE, "br_net.c", 151);
-    MI_CpuFill8(net, 0, sizeof(BrNet));
+    net = GFL_HeapAllocate(heapId, sizeof(BattleRecorderNet), FALSE, "br_net.c", 151);
+    MI_CpuFill8(net, 0, sizeof(BattleRecorderNet));
     net->gameData = gameData;
 
     MI_CpuFill8(&init, 0, sizeof(GdsWrapperInit));
@@ -114,7 +120,7 @@ BrNet *BattleRecorderNet_Init(GameData *gameData, u32 loginBuffer, HeapID heapId
     return net;
 }
 
-void BattleRecorderNet_Exit(BrNet *net) {
+void BattleRecorderNet_Exit(BattleRecorderNet *net) {
     DWCRap_SetEventFunc(NULL, NULL);
     BattleRecorderNetSequence_Exit(net->seq);
     GdsProfile_Free(net->profile);
@@ -126,14 +132,14 @@ void BattleRecorderNet_Exit(BrNet *net) {
     GFL_OvlUnload(OVERLAY_ID(201));
 }
 
-void BattleRecorderNet_Main(BrNet *net) {
+void BattleRecorderNet_Main(BattleRecorderNet *net) {
     if (net->isOpen) {
         BattleRecorderNetSequence_Main(net->seq);
         GdsWrapper_Main(&net->gdsrap);
     }
 }
 
-void BattleRecorderNet_StartRequest(BrNet *net, int type, const BattleRecorderNetRequestParam *param) {
+void BattleRecorderNet_StartRequest(BattleRecorderNet *net, int type, const BattleRecorderNetRequestParam *param) {
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_NET_REQUEST_MAX
     // (BR_NET_REQUEST_MAX)
     if (!(type < BATTLE_RECORDER_NET_REQUEST_MAX)) {
@@ -179,11 +185,11 @@ void BattleRecorderNet_StartRequest(BrNet *net, int type, const BattleRecorderNe
     }
 }
 
-BOOL BattleRecorderNet_IsRequestEnd(BrNet *net) {
+BOOL BattleRecorderNet_IsRequestEnd(BattleRecorderNet *net) {
     return BattleRecorderNetSequence_IsComp(net->seq, BattleRecorderNet_SequenceIdle);
 }
 
-BOOL BattleRecorderNet_GetDownloadMusicalShot(BrNet *net, BattleRecorderMusicalShotRecv **tbl, int tableMax,
+BOOL BattleRecorderNet_GetDownloadMusicalShot(BattleRecorderNet *net, BattleRecorderMusicalShotRecv **tbl, int tableMax,
                                               int *recvNumber) {
     BOOL isEnd = net->downloadMusicalShotEnd;
 
@@ -193,7 +199,7 @@ BOOL BattleRecorderNet_GetDownloadMusicalShot(BrNet *net, BattleRecorderMusicalS
     return isEnd;
 }
 
-BOOL BattleRecorderNet_GetUploadVideoNumber(BrNet *net, u64 *number) {
+BOOL BattleRecorderNet_GetUploadVideoNumber(BattleRecorderNet *net, u64 *number) {
     BOOL isEnd = net->uploadVideoEnd;
 
     if (isEnd) {
@@ -202,7 +208,7 @@ BOOL BattleRecorderNet_GetUploadVideoNumber(BrNet *net, u64 *number) {
     return isEnd;
 }
 
-BOOL BattleRecorderNet_GetDownloadVideo(BrNet *net, BattleRecVideo **video, u32 *value) {
+BOOL BattleRecorderNet_GetDownloadVideo(BattleRecorderNet *net, BattleRecVideo **video, u32 *value) {
     BOOL isEnd = net->downloadVideoEnd;
 
     if (isEnd) {
@@ -211,7 +217,7 @@ BOOL BattleRecorderNet_GetDownloadVideo(BrNet *net, BattleRecVideo **video, u32 
     return isEnd;
 }
 
-BOOL BattleRecorderNet_GetDownloadVideoListA(BrNet *net, void *list, int listMax, int *num) {
+BOOL BattleRecorderNet_GetDownloadVideoListA(BattleRecorderNet *net, void *list, int listMax, int *num) {
     BOOL isEnd = net->downloadVideoListEnd;
 
     if (isEnd) {
@@ -220,7 +226,7 @@ BOOL BattleRecorderNet_GetDownloadVideoListA(BrNet *net, void *list, int listMax
     return *num != 0 && isEnd;
 }
 
-BOOL BattleRecorderNet_GetDownloadVideoListB(BrNet *net, void *list, int listMax, int *num) {
+BOOL BattleRecorderNet_GetDownloadVideoListB(BattleRecorderNet *net, void *list, int listMax, int *num) {
     BOOL isEnd = net->downloadVideoListEnd;
 
     if (isEnd) {
@@ -229,7 +235,7 @@ BOOL BattleRecorderNet_GetDownloadVideoListB(BrNet *net, void *list, int listMax
     return *num != 0 && isEnd;
 }
 
-BOOL BattleRecorderNet_GetDownloadVideoListC(BrNet *net, void *list, int listMax, int *num) {
+BOOL BattleRecorderNet_GetDownloadVideoListC(BattleRecorderNet *net, void *list, int listMax, int *num) {
     BOOL isEnd = net->downloadVideoListEnd;
 
     if (isEnd) {
@@ -238,7 +244,7 @@ BOOL BattleRecorderNet_GetDownloadVideoListC(BrNet *net, void *list, int listMax
     return *num != 0 && isEnd;
 }
 
-BOOL BattleRecorderNet_GetResultMessage(BrNet *net, u32 *messageID) {
+BOOL BattleRecorderNet_GetResultMessage(BattleRecorderNet *net, u32 *messageID) {
     GdsWrapperResult *result;
     BOOL ret;
 
@@ -341,7 +347,7 @@ BOOL BattleRecorderNet_GetResultMessage(BrNet *net, u32 *messageID) {
     return BATTLE_RECORDER_NET_RESULT_NONE;
 }
 
-u32 BattleRecorderNet_CheckError(BrNet *net) {
+u32 BattleRecorderNet_CheckError(BattleRecorderNet *net) {
     BOOL ret;
 
     if (net == NULL) {
@@ -366,21 +372,23 @@ u32 BattleRecorderNet_CheckError(BrNet *net) {
     return BATTLE_RECORDER_NET_ERROR_NONE;
 }
 
-BOOL BattleRecorderNet_IsFailed(BrNet *net) {
+BOOL BattleRecorderNet_IsFailed(BattleRecorderNet *net) {
     return net->isFailed;
 }
 
-static void BattleRecorderNet_SequenceIdle(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net) {
+static void BattleRecorderNet_SequenceIdle(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                           BattleRecorderNet *net) {
 }
 
-static void BattleRecorderNet_SequenceWaitEnd(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net) {
+static void BattleRecorderNet_SequenceWaitEnd(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                              BattleRecorderNet *net) {
     if (GdsWrapper_IsIdle(&net->gdsrap)) {
         BattleRecorderNetSequence_SetNext(p_seqwk, BattleRecorderNet_SequenceIdle);
     }
 }
 
 static void BattleRecorderNet_SequenceUploadMusicalShot(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                        BrNet *net) {
+                                                        BattleRecorderNet *net) {
     BOOL ret = GdsWrapper_SendMusicalShotUpload(&net->gdsrap, net->profile, net->param.data);
 
     GFL_ASSERT(ret);
@@ -388,28 +396,31 @@ static void BattleRecorderNet_SequenceUploadMusicalShot(BattleRecorderNetSequenc
 }
 
 static void BattleRecorderNet_SequenceDownloadMusicalShot(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                          BrNet *net) {
+                                                          BattleRecorderNet *net) {
     BOOL ret = GdsWrapper_SendMusicalShotDownload(&net->gdsrap, net->param.species);
 
     GFL_ASSERT(ret);
     BattleRecorderNetSequence_SetNext(p_seqwk, BattleRecorderNet_SequenceWaitEnd);
 }
 
-static void BattleRecorderNet_SequenceUploadVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net) {
+static void BattleRecorderNet_SequenceUploadVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                                  BattleRecorderNet *net) {
     BOOL ret = GdsWrapper_SendBattleVideoUpload(&net->gdsrap, net->profile);
 
     GFL_ASSERT(ret);
     BattleRecorderNetSequence_SetNext(p_seqwk, BattleRecorderNet_SequenceWaitEnd);
 }
 
-static void BattleRecorderNet_SequenceDownloadVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net) {
+static void BattleRecorderNet_SequenceDownloadVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                                    BattleRecorderNet *net) {
     BOOL ret = GdsWrapper_SendBattleVideoDownload(&net->gdsrap, net->param.dataNumber);
 
     GFL_ASSERT(ret);
     BattleRecorderNetSequence_SetNext(p_seqwk, BattleRecorderNet_SequenceWaitEnd);
 }
 
-static void BattleRecorderNet_SequenceSearchVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net) {
+static void BattleRecorderNet_SequenceSearchVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                                  BattleRecorderNet *net) {
     BOOL ret = GdsWrapper_SendBattleVideoSearch(&net->gdsrap, net->param.searchSpecies, net->param.searchMode,
                                                 net->param.country, net->param.area);
 
@@ -418,7 +429,7 @@ static void BattleRecorderNet_SequenceSearchVideo(BattleRecorderNetSequence *p_s
 }
 
 static void BattleRecorderNet_SequenceDownloadVideoList1(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                         BrNet *net) {
+                                                         BattleRecorderNet *net) {
     BOOL ret = GdsWrapper_SendBattleVideoList1(&net->gdsrap);
 
     GFL_ASSERT(ret);
@@ -426,7 +437,7 @@ static void BattleRecorderNet_SequenceDownloadVideoList1(BattleRecorderNetSequen
 }
 
 static void BattleRecorderNet_SequenceDownloadVideoList3(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                         BrNet *net) {
+                                                         BattleRecorderNet *net) {
     BOOL ret = GdsWrapper_SendBattleVideoList3(&net->gdsrap);
 
     GFL_ASSERT(ret);
@@ -434,14 +445,15 @@ static void BattleRecorderNet_SequenceDownloadVideoList3(BattleRecorderNetSequen
 }
 
 static void BattleRecorderNet_SequenceDownloadVideoList2(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
-                                                         BrNet *net) {
+                                                         BattleRecorderNet *net) {
     BOOL ret = GdsWrapper_SendBattleVideoList2(&net->gdsrap);
 
     GFL_ASSERT(ret);
     BattleRecorderNetSequence_SetNext(p_seqwk, BattleRecorderNet_SequenceWaitEnd);
 }
 
-static void BattleRecorderNet_SequenceFavoriteVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence, BrNet *net) {
+static void BattleRecorderNet_SequenceFavoriteVideo(BattleRecorderNetSequence *p_seqwk, u32 *p_sequence,
+                                                    BattleRecorderNet *net) {
     BOOL ret = GdsWrapper_SendBattleVideoFavorite(&net->gdsrap, net->param.dataNumber);
 
     GFL_ASSERT(ret);
@@ -449,43 +461,43 @@ static void BattleRecorderNet_SequenceFavoriteVideo(BattleRecorderNetSequence *p
 }
 
 static void BattleRecorderNet_OnUploadMusicalShotEnd(void *data, const GdsWrapperResult *result) {
-    BrNet *net = data;
+    BattleRecorderNet *net = data;
 
     net->uploadMusicalShotEnd = TRUE;
 }
 
 static void BattleRecorderNet_OnDownloadMusicalShotEnd(void *data, const GdsWrapperResult *result) {
-    BrNet *net = data;
+    BattleRecorderNet *net = data;
 
     net->downloadMusicalShotEnd = TRUE;
 }
 
 static void BattleRecorderNet_OnUploadVideoEnd(void *data, const GdsWrapperResult *result) {
-    BrNet *net = data;
+    BattleRecorderNet *net = data;
 
     net->uploadVideoEnd = TRUE;
 }
 
 static void BattleRecorderNet_OnDownloadVideoListEnd(void *data, const GdsWrapperResult *result) {
-    BrNet *net = data;
+    BattleRecorderNet *net = data;
 
     net->downloadVideoListEnd = TRUE;
 }
 
 static void BattleRecorderNet_OnDownloadVideoEnd(void *data, const GdsWrapperResult *result) {
-    BrNet *net = data;
+    BattleRecorderNet *net = data;
 
     net->downloadVideoEnd = TRUE;
 }
 
 static void BattleRecorderNet_OnFavoriteVideoEnd(void *data, const GdsWrapperResult *result) {
-    BrNet *net = data;
+    BattleRecorderNet *net = data;
 
     net->favoriteVideoEnd = TRUE;
 }
 
-static BattleRecorderNetSequence *BattleRecorderNetSequence_Init(BrNet *net, BattleRecorderNetSequenceFunction func,
-                                                                 HeapID heapId) {
+static BattleRecorderNetSequence *
+BattleRecorderNetSequence_Init(BattleRecorderNet *net, BattleRecorderNetSequenceFunction func, HeapID heapId) {
     BattleRecorderNetSequence *p_work =
         GFL_HeapAllocate(heapId, sizeof(BattleRecorderNetSequence), FALSE, "br_net.c", 1103);
 
@@ -517,7 +529,7 @@ static BOOL BattleRecorderNetSequence_IsComp(const BattleRecorderNetSequence *cp
 }
 
 static u32 BattleRecorderNet_EventFunction(void *data, int code, int errorType, int error) {
-    BrNet *net = data;
+    BattleRecorderNet *net = data;
 
     if (GameData_CheckEventsPaused(net->gameData)) {
         return TRUE;

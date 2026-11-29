@@ -6,8 +6,8 @@
 // The battle bag's key cursor: a CursorMove on the page's table of positions, whose callbacks move and show overlay
 // 285's cursor. The file name is our guess, after the ROM's b_bag_main.c and Diamond and Pearl's b_bag_* files.
 
-static void BattleBagUi_SetCursorVisible(BBagWork *work, BOOL visible);
-static void BattleBagUi_PutCursor(BBagWork *work, int pos);
+static void BattleBagUi_SetCursorVisible(BattleBagWork *work, BOOL visible);
+static void BattleBagUi_PutCursor(BattleBagWork *work, int pos);
 static void BattleBagUi_CallbackCursorOn(void *work, int pos, int previousPosition);
 static void BattleBagUi_CallbackCursorOff(void *work, int pos, int previousPosition);
 static void BattleBagUi_CallbackTouch(void *work, int pos, int previousPosition);
@@ -167,7 +167,7 @@ static const CursorMoveCallbacks *const sBattleBagPageCursorCallbacks[BATTLE_BAG
     &sBattleBagUseCursorCallbacks,
 };
 
-void BattleBagUi_CreateCursor(BBagWork *data, u8 page, int pos) {
+void BattleBagUi_CreateCursor(BattleBagWork *data, u8 page, int pos) {
     data->cursorMove = CursorMove_Create(sBattleBagPageCursorData[page], sBattleBagPageCursorCallbacks[page], data,
                                          data->cursorVisible, pos, data->param->heapId);
     CursorMove_SetHideOnTouch(data->cursorMove);
@@ -175,11 +175,11 @@ void BattleBagUi_CreateCursor(BBagWork *data, u8 page, int pos) {
     BattleBagUi_PutCursor(data, pos);
 }
 
-void BattleBagUi_DeleteCursor(BBagWork *data) {
+void BattleBagUi_DeleteCursor(BattleBagWork *data) {
     CursorMove_Delete(data->cursorMove);
 }
 
-void BattleBagUi_ChangeCursorPage(BBagWork *data, u8 page, int pos) {
+void BattleBagUi_ChangeCursorPage(BattleBagWork *data, u8 page, int pos) {
     if (data->cursorVisible == FALSE) {
         pos = 0;
     } else {
@@ -199,12 +199,12 @@ void BattleBagUi_ChangeCursorPage(BBagWork *data, u8 page, int pos) {
     BattleBagUi_CreateCursor(data, page, pos);
 }
 
-static void BattleBagUi_SetCursorVisible(BBagWork *data, BOOL visible) {
+static void BattleBagUi_SetCursorVisible(BattleBagWork *data, BOOL visible) {
     data->cursorVisible = visible;
     BattleAppCursor_SetVisible(data->cursor, visible);
 }
 
-static void BattleBagUi_PutCursor(BBagWork *data, int pos) {
+static void BattleBagUi_PutCursor(BattleBagWork *data, int pos) {
     BattleAppCursor_SetPosition(data->cursor, CursorMove_GetData(data->cursorMove, pos));
 }
 
@@ -227,7 +227,7 @@ static void BattleBagUi_CallbackMove(void *data, int pos, int previousPosition) 
 
 // On the items page, the cursor shown on a page arrow goes to the first item
 static void BattleBagUi_CallbackItemsCursorOn(void *work, int pos, int previousPosition) {
-    BBagWork *data = work;
+    BattleBagWork *data = work;
 
     if (pos == BATTLE_BAG_UI_ITEM_PREVIOUS_PAGE || pos == BATTLE_BAG_UI_ITEM_NEXT_PAGE) {
         CursorMove_SetPosition(data->cursorMove, 0);

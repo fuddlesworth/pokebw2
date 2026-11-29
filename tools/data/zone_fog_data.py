@@ -5,7 +5,7 @@
     zone_fog_data.py dump extract/b2_us/files res/field/fog
     zone_fog_data.py pack res/field/fog ARCHIVE
 
-The archive's files are the fogs, two words each that FieldFogCtrl loads (field_zonefog.c) and the sunny weather sets
+The archive's files are the fogs, two words each that FieldFogControl loads (field_zonefog.c) and the sunny weather sets
 the fog with (weather_sunny.c): its offset, the depth where it starts, and its slope, WeatherTask_InitFog's depth
 shift. Its last file, ZONE_FOG_TABLE_FILE in zonedata.c, is the table of the zones that have a fog, a ZoneValue each,
 the zone and its fog's file, which GetZoneFogIndex searches. The fog.json file has the fogs in order, numbered by

@@ -80,7 +80,7 @@ struct MBDataConv {
 
 static BOOL MBDataConv_Distribute(MBDataConv *conv, u32 *seq);
 static BOOL MBDataConv_Connect(MBDataConv *conv, u32 *seq);
-static MBGameRegistry *MBDataConv_CreateRegistry(StrBuf *name, StrBuf *intro, HeapID heapId);
+static MBGameRegistry *MBDataConv_CreateRegistry(StringBuf *name, StringBuf *intro, HeapID heapId);
 static void MBDataConv_FreeRegistry(MBGameRegistry *registry);
 static int MBDataConv_UpdateEntry(MBDataConv *conv);
 static BOOL MBDataConv_OnWirelessDone(BOOL success);
@@ -145,7 +145,7 @@ BOOL MBDataConv_IsIdle(MBDataConv *conv) {
     return FALSE;
 }
 
-void MBDataConv_SetGameInfo(MBDataConv *conv, StrBuf *name, StrBuf *intro) {
+void MBDataConv_SetGameInfo(MBDataConv *conv, StringBuf *name, StringBuf *intro) {
     conv->registry = MBDataConv_CreateRegistry(name, intro, conv->heapId);
 }
 
@@ -303,7 +303,7 @@ static BOOL MBDataConv_Connect(MBDataConv *conv, u32 *seq) {
     return FALSE;
 }
 
-static MBGameRegistry *MBDataConv_CreateRegistry(StrBuf *name, StrBuf *intro, HeapID heapId) {
+static MBGameRegistry *MBDataConv_CreateRegistry(StringBuf *name, StringBuf *intro, HeapID heapId) {
     MBGameRegistry *registry = GFL_HeapAllocate(heapId, sizeof(MBGameRegistry), FALSE, "mb_parent_dataconv_sys.c", 530);
     u16 length;
     int i;

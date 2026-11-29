@@ -26,13 +26,13 @@ enum {
     CELL_MAPPING_COUNT,
 };
 
-struct PStaOam {
+struct PokemonStatusOam {
     CellActorUnit *unit;
     HeapID heapId;
     u32 cellAnims[CELL_MAPPING_COUNT];
 };
 
-struct PStaOamActor {
+struct PokemonStatusOamActor {
     GFLBitmap *bitmap;
     CellActor *actors[OAM_CELL_COUNT];
     u32 vramType;
@@ -42,11 +42,11 @@ struct PStaOamActor {
     u8 rows;
 };
 
-static u32 PokemonStatusOam_LoadCellAnims(PStaOam *oam, u32 vramType, ArcTool *arc);
-static void PokemonStatusOam_FreeCellAnims(PStaOam *oam);
+static u32 PokemonStatusOam_LoadCellAnims(PokemonStatusOam *oam, u32 vramType, ArcTool *arc);
+static void PokemonStatusOam_FreeCellAnims(PokemonStatusOam *oam);
 
-PStaOam *PokemonStatusOam_Create(HeapID heapId, CellActorUnit *unit) {
-    PStaOam *oam = GFL_HeapAllocate(heapId, sizeof(PStaOam), TRUE, "p_sta_oam.c", 93);
+PokemonStatusOam *PokemonStatusOam_Create(HeapID heapId, CellActorUnit *unit) {
+    PokemonStatusOam *oam = GFL_HeapAllocate(heapId, sizeof(PokemonStatusOam), TRUE, "p_sta_oam.c", 93);
     int i;
 
     oam->heapId = heapId;
@@ -57,14 +57,15 @@ PStaOam *PokemonStatusOam_Create(HeapID heapId, CellActorUnit *unit) {
     return oam;
 }
 
-void PokemonStatusOam_Free(PStaOam *oam) {
+void PokemonStatusOam_Free(PokemonStatusOam *oam) {
     PokemonStatusOam_FreeCellAnims(oam);
     GFL_HeapFree(oam);
 }
 
-PStaOamActor *PokemonStatusOam_CreateActor(PStaOam *oam, const PokemonStatusOamSetup *setup) {
+PokemonStatusOamActor *PokemonStatusOam_CreateActor(PokemonStatusOam *oam, const PokemonStatusOamSetup *setup) {
     CellActorSetup actorSetup = { 0, 0, 0, 0, 0 };
-    PStaOamActor *actor = GFL_HeapAllocate(oam->heapId, sizeof(PStaOamActor), TRUE, "p_sta_oam.c", 138);
+    PokemonStatusOamActor *actor =
+        GFL_HeapAllocate(oam->heapId, sizeof(PokemonStatusOamActor), TRUE, "p_sta_oam.c", 138);
     u8 cols;
     u8 rows;
     u8 row;
@@ -106,7 +107,7 @@ PStaOamActor *PokemonStatusOam_CreateActor(PStaOam *oam, const PokemonStatusOamS
     return actor;
 }
 
-void PokemonStatusOam_FreeActor(PStaOamActor *actor) {
+void PokemonStatusOam_FreeActor(PokemonStatusOamActor *actor) {
     u8 row;
     u8 col;
 
@@ -119,7 +120,7 @@ void PokemonStatusOam_FreeActor(PStaOamActor *actor) {
     GFL_HeapFree(actor);
 }
 
-void PokemonStatusOam_SetVisible(PStaOamActor *actor, BOOL visible) {
+void PokemonStatusOam_SetVisible(PokemonStatusOamActor *actor, BOOL visible) {
     u8 row;
     u8 col;
 
@@ -130,7 +131,7 @@ void PokemonStatusOam_SetVisible(PStaOamActor *actor, BOOL visible) {
     }
 }
 
-void PokemonStatusOam_Upload(PStaOamActor *actor) {
+void PokemonStatusOam_Upload(PokemonStatusOamActor *actor) {
     u8 *pixels = GFL_BitmapGetPixelData(actor->bitmap);
     int col;
     int row;
@@ -176,7 +177,7 @@ void PokemonStatusOam_Upload(PStaOamActor *actor) {
     }
 }
 
-void PokemonStatusOam_SetPosition(PStaOamActor *actor, s16 x, s16 y) {
+void PokemonStatusOam_SetPosition(PokemonStatusOamActor *actor, s16 x, s16 y) {
     int row;
     int col;
     CellActorPosition pos;
@@ -190,14 +191,14 @@ void PokemonStatusOam_SetPosition(PStaOamActor *actor, s16 x, s16 y) {
     }
 }
 
-void PokemonStatusOam_SwapBitmaps(PStaOamActor *a, PStaOamActor *b) {
+void PokemonStatusOam_SwapBitmaps(PokemonStatusOamActor *a, PokemonStatusOamActor *b) {
     GFLBitmap *bitmap = a->bitmap;
 
     a->bitmap = b->bitmap;
     b->bitmap = bitmap;
 }
 
-static u32 PokemonStatusOam_LoadCellAnims(PStaOam *oam, u32 vramType, ArcTool *arc) {
+static u32 PokemonStatusOam_LoadCellAnims(PokemonStatusOam *oam, u32 vramType, ArcTool *arc) {
     u32 mapping;
     GXOBJVRamModeChar mode;
 
@@ -227,7 +228,7 @@ static u32 PokemonStatusOam_LoadCellAnims(PStaOam *oam, u32 vramType, ArcTool *a
     return mapping;
 }
 
-static void PokemonStatusOam_FreeCellAnims(PStaOam *oam) {
+static void PokemonStatusOam_FreeCellAnims(PokemonStatusOam *oam) {
     int i;
 
     for (i = 0; i < CELL_MAPPING_COUNT; i++) {

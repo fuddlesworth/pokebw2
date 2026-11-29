@@ -50,10 +50,10 @@ typedef struct {
     CellActor *plate;
     CellActor *typeIcon;
     GFLBitmap *bitmap;
-    PStaOamActor *oam;
+    PokemonStatusOamActor *oam;
 } SkillPlate;
 
-struct PStaSkillWork {
+struct PokemonStatusSkillWork {
     BOOL isShown;
     BOOL redrawStats;
     BOOL redrawDetail;
@@ -73,46 +73,47 @@ struct PStaSkillWork {
     u32 dragStartX;
     u32 dragStartY;
     PokemonStatusScreen screens[5];
-    BmpWin *windows[SKILL_WINDOW_COUNT];
+    BmpWindow *windows[SKILL_WINDOW_COUNT];
     // The stats' frame, the move category, a cursor that is never shown, the held move and the touched move
     CellActor *actors[5];
-    PStaOam *oam;
+    PokemonStatusOam *oam;
     GFLBitmap *forgetBitmap;
-    PStaOamActor *forgetOam;
+    PokemonStatusOamActor *forgetOam;
     SkillPlate plates[PLATE_COUNT];
 };
 
-static void PokemonStatusSkill_PrintStats(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_DrawStats(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_PrintDetail(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_DrawDetail(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_PrintStatValues(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_DrawHpBar(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_PrintMoveDetail(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_HandleInput(PStatusWork *work, PStaSkillWork *skill);
-static BOOL PokemonStatusSkill_HandleKeys(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_HandleTouch(PStatusWork *work, PStaSkillWork *skill);
-static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_MoveCursor(PStatusWork *work, PStaSkillWork *skill);
-static void PokemonStatusSkill_SelectMove(PStatusWork *work, PStaSkillWork *skill, u8 slot, BOOL force);
-static void PokemonStatusSkill_SwapMoves(PStatusWork *work, PStaSkillWork *skill, u8 slotA, u8 slotB);
-static void PokemonStatusSkill_ShowForgetPrompt(PStatusWork *work, PStaSkillWork *skill, BOOL show);
-static void PokemonStatusSkill_ShowHmMessage(PStatusWork *work, PStaSkillWork *skill, BOOL isHm);
-static u16 PokemonStatusSkill_GetStatColor(PStatusWork *work, PStaSkillWork *skill, u8 nature, u32 stat);
-static void PokemonStatusSkill_CreatePlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate, u8 slot);
-static void PokemonStatusSkill_FreePlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate);
-static void PokemonStatusSkill_UpdatePlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate);
-static void PokemonStatusSkill_LoadPlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate);
-static void PokemonStatusSkill_DrawPlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate);
-static void PokemonStatusSkill_UnloadPlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate);
-static void PokemonStatusSkill_HidePlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate);
+static void PokemonStatusSkill_PrintStats(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_DrawStats(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_PrintDetail(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_DrawDetail(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_PrintStatValues(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_DrawHpBar(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_PrintMoveDetail(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_HandleInput(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static BOOL PokemonStatusSkill_HandleKeys(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_HandleTouch(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static BOOL PokemonStatusSkill_HandleForgetKeys(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_HandleForgetTouch(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_MoveCursor(PokemonStatusWork *work, PokemonStatusSkillWork *skill);
+static void PokemonStatusSkill_SelectMove(PokemonStatusWork *work, PokemonStatusSkillWork *skill, u8 slot, BOOL force);
+static void PokemonStatusSkill_SwapMoves(PokemonStatusWork *work, PokemonStatusSkillWork *skill, u8 slotA, u8 slotB);
+static void PokemonStatusSkill_ShowForgetPrompt(PokemonStatusWork *work, PokemonStatusSkillWork *skill, BOOL show);
+static void PokemonStatusSkill_ShowHmMessage(PokemonStatusWork *work, PokemonStatusSkillWork *skill, BOOL isHm);
+static u16 PokemonStatusSkill_GetStatColor(PokemonStatusWork *work, PokemonStatusSkillWork *skill, u8 nature, u32 stat);
+static void PokemonStatusSkill_CreatePlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate,
+                                           u8 slot);
+static void PokemonStatusSkill_FreePlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate);
+static void PokemonStatusSkill_UpdatePlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate);
+static void PokemonStatusSkill_LoadPlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate);
+static void PokemonStatusSkill_DrawPlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate);
+static void PokemonStatusSkill_UnloadPlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate);
+static void PokemonStatusSkill_HidePlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate);
 static void PokemonStatusSkill_GetPlateRect(SkillPlate *plate, TouchRect *rect);
 static void PokemonStatusSkill_GetPlatePosition(SkillPlate *plate, CellActorPosition *pos);
 static void PokemonStatusSkill_SetPlateAnim(SkillPlate *plate, u32 anim);
 
 // The Pokémon's move in a slot
-static inline u32 PokemonStatusSkill_GetMove(PStatusWork *work, u32 slot) {
+static inline u32 PokemonStatusSkill_GetMove(PokemonStatusWork *work, u32 slot) {
     return PML_PkmGetParam(PokemonStatus_GetBoxPkm(work), PKM_PARAM_MOVE1 + slot, NULL);
 }
 
@@ -124,8 +125,9 @@ static const PokemonStatusWindowSetup sSkillWindows[SKILL_WINDOW_COUNT] = {
     { 10, 10, 14, 2 }, { 1, 13, 30, 6 }, { 4, 20, 24, 4 },
 };
 
-PStaSkillWork *PokemonStatusSkill_Create(PStatusWork *work) {
-    PStaSkillWork *skill = GFL_HeapAllocate(work->heapId, sizeof(PStaSkillWork), FALSE, "p_sta_skill.c", 334);
+PokemonStatusSkillWork *PokemonStatusSkill_Create(PokemonStatusWork *work) {
+    PokemonStatusSkillWork *skill =
+        GFL_HeapAllocate(work->heapId, sizeof(PokemonStatusSkillWork), FALSE, "p_sta_skill.c", 334);
     u8 i;
 
     skill->isShown = FALSE;
@@ -149,14 +151,14 @@ PStaSkillWork *PokemonStatusSkill_Create(PStatusWork *work) {
     return skill;
 }
 
-void PokemonStatusSkill_Free(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_Free(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     GFL_HeapFree(skill);
 }
 
-void PokemonStatusSkill_Main(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_Main(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
     BOOL done;
-    BmpWin *window;
+    BmpWindow *window;
 
     if (skill->redrawStats == FALSE && skill->redrawDetail == FALSE && skill->isSwapPending == FALSE &&
         skill->isExiting == FALSE) {
@@ -238,7 +240,7 @@ void PokemonStatusSkill_Main(PStatusWork *work, PStaSkillWork *skill) {
     }
 }
 
-void PokemonStatusSkill_LoadResources(PStatusWork *work, PStaSkillWork *skill, ArcTool *arc) {
+void PokemonStatusSkill_LoadResources(PokemonStatusWork *work, PokemonStatusSkillWork *skill, ArcTool *arc) {
     skill->screens[0].file = GFL_G2DIOReadNSCRArc(arc, 74, FALSE, &skill->screens[0].screen, work->heapId);
     skill->screens[1].file = GFL_G2DIOReadNSCRArc(arc, 75, FALSE, &skill->screens[1].screen, work->heapId);
     skill->screens[2].file = GFL_G2DIOReadNSCRArc(arc, 76, FALSE, &skill->screens[2].screen, work->heapId);
@@ -247,7 +249,7 @@ void PokemonStatusSkill_LoadResources(PStatusWork *work, PStaSkillWork *skill, A
     skill->oam = PokemonStatusOam_Create(work->heapId, work->actorUnit);
 }
 
-void PokemonStatusSkill_FreeResources(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_FreeResources(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     if (skill->isShown == TRUE) {
         if (work->param->mode == PSTATUS_MODE_FORGET_MOVE) {
             PokemonStatusSkill_UnloadForget(work, skill);
@@ -263,7 +265,7 @@ void PokemonStatusSkill_FreeResources(PStatusWork *work, PStaSkillWork *skill) {
     GFL_HeapFree(skill->screens[4].file);
 }
 
-void PokemonStatusSkill_CreateActors(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_CreateActors(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     CellActorSetup setup;
     u8 i;
 
@@ -307,7 +309,7 @@ void PokemonStatusSkill_CreateActors(PStatusWork *work, PStaSkillWork *skill) {
     }
 }
 
-void PokemonStatusSkill_FreeActors(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_FreeActors(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
 
     for (i = 0; i < skill->moveCount; i++) {
@@ -320,7 +322,7 @@ void PokemonStatusSkill_FreeActors(PStatusWork *work, PStaSkillWork *skill) {
     CellActor_Delete(skill->actors[4]);
 }
 
-void PokemonStatusSkill_Load(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_Load(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
 
     for (i = 0; i < SKILL_WINDOW_COUNT; i++) {
@@ -338,7 +340,7 @@ void PokemonStatusSkill_Load(PStatusWork *work, PStaSkillWork *skill) {
     skill->exitTimer = 0;
 }
 
-void PokemonStatusSkill_Draw(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_Draw(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
 
     GFL_BGSystemLoadScriptArea(2, 0, 0, 32, 24, skill->screens[0].screen->rawData, 0, 0, 32, 32);
@@ -350,7 +352,7 @@ void PokemonStatusSkill_Draw(PStatusWork *work, PStaSkillWork *skill) {
     CellActor_SetSequence(work->buttons[PSTA_BUTTON_SKILL], 4);
 }
 
-void PokemonStatusSkill_Unload(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_Unload(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
 
     for (i = 0; i < skill->moveCount; i++) {
@@ -362,7 +364,7 @@ void PokemonStatusSkill_Unload(PStatusWork *work, PStaSkillWork *skill) {
     skill->isShown = FALSE;
 }
 
-void PokemonStatusSkill_Clear(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_Clear(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
 
     for (i = 0; i < skill->moveCount; i++) {
@@ -379,14 +381,14 @@ void PokemonStatusSkill_Clear(PStatusWork *work, PStaSkillWork *skill) {
     CellActor_SetSequence(work->buttons[PSTA_BUTTON_SKILL], 1);
 }
 
-static void PokemonStatusSkill_PrintStats(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_PrintStats(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     PokemonStatusSkill_PrintStatValues(work, skill);
     PokemonStatusSkill_DrawHpBar(work, skill);
 }
 
-static void PokemonStatusSkill_DrawStats(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_DrawStats(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_BGSystemFillScriptAsync(4, 0);
     for (i = 0; i <= 7; i++) {
@@ -405,13 +407,13 @@ static void PokemonStatusSkill_DrawStats(PStatusWork *work, PStaSkillWork *skill
     CellActor_SetVisible(work->typeIcons[1], FALSE);
 }
 
-static void PokemonStatusSkill_PrintDetail(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_PrintDetail(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     PokemonStatusSkill_PrintMoveDetail(work, skill);
 }
 
-static void PokemonStatusSkill_DrawDetail(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_DrawDetail(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
-    BmpWin *window;
+    BmpWindow *window;
     BoxPkm *pkm;
     u32 type1;
     u32 type2;
@@ -461,13 +463,13 @@ static void PokemonStatusSkill_DrawDetail(PStatusWork *work, PStaSkillWork *skil
     }
 }
 
-static void PokemonStatusSkill_PrintStatValues(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_PrintStatValues(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     PartyPkm *pkm = PokemonStatus_GetPartyPkm(work);
     u32 nature = PokemonParty_GetParam(pkm, PKM_PARAM_NATURE, NULL);
     WordSet *wordSet;
     u32 ability;
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     PokemonStatus_PrintToWindow(work, skill->windows[0], 0x6e, 25, 1, PRINT_COLOR(15, 2, 0));
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
@@ -528,7 +530,7 @@ static void PokemonStatusSkill_PrintStatValues(PStatusWork *work, PStaSkillWork 
     skill->redrawStats = TRUE;
 }
 
-static void PokemonStatusSkill_DrawHpBar(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_DrawHpBar(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     PartyPkm *pkm = PokemonStatus_GetPartyPkm(work);
     u16 maxHp = PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
     u16 hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
@@ -552,7 +554,7 @@ static void PokemonStatusSkill_DrawHpBar(PStatusWork *work, PStaSkillWork *skill
     GFL_BitmapFillArea(bitmap, 0, 4, width, 1, bottom);
 }
 
-static void PokemonStatusSkill_PrintMoveDetail(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_PrintMoveDetail(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u8 i;
     u32 move;
@@ -560,8 +562,8 @@ static void PokemonStatusSkill_PrintMoveDetail(PStatusWork *work, PStaSkillWork 
     u32 power;
     WordSet *wordSet;
     u32 accuracy;
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
     NNSG2dImageProxy proxy;
 
     for (i = 8; i <= 11; i++) {
@@ -613,7 +615,7 @@ static void PokemonStatusSkill_PrintMoveDetail(PStatusWork *work, PStaSkillWork 
     skill->redrawDetail = TRUE;
 }
 
-void PokemonStatusSkill_LoadForget(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_LoadForget(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
     PokemonStatusOamSetup setup;
 
@@ -647,7 +649,7 @@ void PokemonStatusSkill_LoadForget(PStatusWork *work, PStaSkillWork *skill) {
     skill->exitTimer = 0;
 }
 
-void PokemonStatusSkill_DrawForget(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_DrawForget(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
 
     GFL_BGSystemLoadScriptArea(2, 0, 0, 32, 24, skill->screens[0].screen->rawData, 0, 0, 32, 32);
@@ -666,7 +668,7 @@ void PokemonStatusSkill_DrawForget(PStatusWork *work, PStaSkillWork *skill) {
     PokemonStatusSkill_SelectMove(work, skill, skill->cursor, FALSE);
 }
 
-void PokemonStatusSkill_UnloadForget(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_UnloadForget(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
 
     if (skill->moveCount == PLATE_COUNT) {
@@ -682,7 +684,7 @@ void PokemonStatusSkill_UnloadForget(PStatusWork *work, PStaSkillWork *skill) {
     skill->isShown = FALSE;
 }
 
-void PokemonStatusSkill_ClearForget(PStatusWork *work, PStaSkillWork *skill) {
+void PokemonStatusSkill_ClearForget(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     u8 i;
 
     for (i = 0; i < skill->moveCount; i++) {
@@ -699,7 +701,7 @@ void PokemonStatusSkill_ClearForget(PStatusWork *work, PStaSkillWork *skill) {
     CellActor_SetSequence(work->buttons[PSTA_BUTTON_SKILL], 1);
 }
 
-static void PokemonStatusSkill_HandleInput(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_HandleInput(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     if (work->param->mode != PSTATUS_MODE_FORGET_MOVE) {
         if (PokemonStatusSkill_HandleKeys(work, skill) == FALSE) {
             PokemonStatusSkill_HandleTouch(work, skill);
@@ -712,7 +714,7 @@ static void PokemonStatusSkill_HandleInput(PStatusWork *work, PStaSkillWork *ski
     }
 }
 
-static BOOL PokemonStatusSkill_HandleKeys(PStatusWork *work, PStaSkillWork *skill) {
+static BOOL PokemonStatusSkill_HandleKeys(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     CellActorPosition pos;
 
     if (skill->isDragging == TRUE) {
@@ -783,7 +785,7 @@ static BOOL PokemonStatusSkill_HandleKeys(PStatusWork *work, PStaSkillWork *skil
     return FALSE;
 }
 
-static void PokemonStatusSkill_HandleTouch(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_HandleTouch(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     CellActorPosition touchPosition;
     CellActorPosition heldPosition;
     TouchRect rects[PLATE_COUNT + 1];
@@ -893,7 +895,7 @@ static void PokemonStatusSkill_HandleTouch(PStatusWork *work, PStaSkillWork *ski
     }
 }
 
-static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *work, PStaSkillWork *skill) {
+static BOOL PokemonStatusSkill_HandleForgetKeys(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     BOOL isHm;
     CellActorPosition pos;
 
@@ -983,7 +985,7 @@ static BOOL PokemonStatusSkill_HandleForgetKeys(PStatusWork *work, PStaSkillWork
     return FALSE;
 }
 
-static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_HandleForgetTouch(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     CellActorPosition pos;
     TouchRect rects[PLATE_COUNT + 1];
     u8 i;
@@ -1085,7 +1087,7 @@ static void PokemonStatusSkill_HandleForgetTouch(PStatusWork *work, PStaSkillWor
     }
 }
 
-static void PokemonStatusSkill_MoveCursor(PStatusWork *work, PStaSkillWork *skill) {
+static void PokemonStatusSkill_MoveCursor(PokemonStatusWork *work, PokemonStatusSkillWork *skill) {
     BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     int cursor = skill->cursor;
     int dir;
@@ -1113,7 +1115,7 @@ static void PokemonStatusSkill_MoveCursor(PStatusWork *work, PStaSkillWork *skil
     PokemonStatusSkill_SelectMove(work, skill, cursor, FALSE);
 }
 
-static void PokemonStatusSkill_SelectMove(PStatusWork *work, PStaSkillWork *skill, u8 slot, BOOL force) {
+static void PokemonStatusSkill_SelectMove(PokemonStatusWork *work, PokemonStatusSkillWork *skill, u8 slot, BOOL force) {
     CellActorPosition pos;
 
     if (work->isTouch == FALSE) {
@@ -1137,7 +1139,7 @@ static void PokemonStatusSkill_SelectMove(PStatusWork *work, PStaSkillWork *skil
     }
 }
 
-static void PokemonStatusSkill_SwapMoves(PStatusWork *work, PStaSkillWork *skill, u8 slotA, u8 slotB) {
+static void PokemonStatusSkill_SwapMoves(PokemonStatusWork *work, PokemonStatusSkillWork *skill, u8 slotA, u8 slotB) {
     BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u32 moveA;
     u32 ppA;
@@ -1167,7 +1169,7 @@ static void PokemonStatusSkill_SwapMoves(PStatusWork *work, PStaSkillWork *skill
     skill->isSwapPending = TRUE;
 }
 
-static void PokemonStatusSkill_ShowForgetPrompt(PStatusWork *work, PStaSkillWork *skill, BOOL show) {
+static void PokemonStatusSkill_ShowForgetPrompt(PokemonStatusWork *work, PokemonStatusSkillWork *skill, BOOL show) {
     SkillPlate *plate = &skill->plates[PLATE_NEW];
 
     if (show == TRUE) {
@@ -1188,7 +1190,7 @@ static void PokemonStatusSkill_ShowForgetPrompt(PStatusWork *work, PStaSkillWork
     }
 }
 
-static void PokemonStatusSkill_ShowHmMessage(PStatusWork *work, PStaSkillWork *skill, BOOL isHm) {
+static void PokemonStatusSkill_ShowHmMessage(PokemonStatusWork *work, PokemonStatusSkillWork *skill, BOOL isHm) {
     skill->redrawMessage = TRUE;
     GFL_BitmapFill(BmpWindow_GetBitmap(skill->windows[12]), 0);
     if (isHm == TRUE) {
@@ -1197,7 +1199,8 @@ static void PokemonStatusSkill_ShowHmMessage(PStatusWork *work, PStaSkillWork *s
     GFL_SoundSEPlay(SEQ_SE_BEEP);
 }
 
-static u16 PokemonStatusSkill_GetStatColor(PStatusWork *work, PStaSkillWork *skill, u8 nature, u32 stat) {
+static u16 PokemonStatusSkill_GetStatColor(PokemonStatusWork *work, PokemonStatusSkillWork *skill, u8 nature,
+                                           u32 stat) {
     switch (statAffectedByNature(nature, stat)) {
     case NATURE_STAT_RAISED:
         return PRINT_COLOR(15, 9, 0);
@@ -1209,7 +1212,8 @@ static u16 PokemonStatusSkill_GetStatColor(PStatusWork *work, PStaSkillWork *ski
     }
 }
 
-static void PokemonStatusSkill_CreatePlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate, u8 slot) {
+static void PokemonStatusSkill_CreatePlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate,
+                                           u8 slot) {
     CellActorSetup setup;
 
     plate->isDirty = FALSE;
@@ -1234,22 +1238,22 @@ static void PokemonStatusSkill_CreatePlate(PStatusWork *work, PStaSkillWork *ski
     CellActor_SetVisible(plate->typeIcon, FALSE);
 }
 
-static void PokemonStatusSkill_FreePlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate) {
+static void PokemonStatusSkill_FreePlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate) {
     CellActor_Delete(plate->plate);
     CellActor_Delete(plate->typeIcon);
     plate->slot = CURSOR_NONE;
 }
 
-static void PokemonStatusSkill_UpdatePlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate) {
+static void PokemonStatusSkill_UpdatePlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate) {
 }
 
-static void PokemonStatusSkill_LoadPlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate) {
+static void PokemonStatusSkill_LoadPlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate) {
     BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u32 move;
     u32 pp;
     u32 maxPp;
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
     WordSet *ppWordSet;
     WordSet *maxPpWordSet;
     PokemonStatusOamSetup setup;
@@ -1295,7 +1299,7 @@ static void PokemonStatusSkill_LoadPlate(PStatusWork *work, PStaSkillWork *skill
     plate->isDirty = TRUE;
 }
 
-static void PokemonStatusSkill_DrawPlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate) {
+static void PokemonStatusSkill_DrawPlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate) {
     BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u32 move;
     u8 type;
@@ -1322,12 +1326,12 @@ static void PokemonStatusSkill_DrawPlate(PStatusWork *work, PStaSkillWork *skill
     }
 }
 
-static void PokemonStatusSkill_UnloadPlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate) {
+static void PokemonStatusSkill_UnloadPlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate) {
     GFL_BitmapFree(plate->bitmap);
     PokemonStatusOam_FreeActor(plate->oam);
 }
 
-static void PokemonStatusSkill_HidePlate(PStatusWork *work, PStaSkillWork *skill, SkillPlate *plate) {
+static void PokemonStatusSkill_HidePlate(PokemonStatusWork *work, PokemonStatusSkillWork *skill, SkillPlate *plate) {
     CellActor_SetVisible(plate->plate, FALSE);
     CellActor_SetVisible(plate->typeIcon, FALSE);
 }

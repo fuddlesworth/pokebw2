@@ -102,8 +102,8 @@ struct MicrophoneTestSequence {
 };
 
 typedef struct {
-    BmpWin *windows[WINDOW_COUNT];
-    MsgData *messageData;
+    BmpWindow *windows[WINDOW_COUNT];
+    MessageData *messageData;
     Font *font;
 } MicrophoneTestBG;
 
@@ -602,8 +602,8 @@ static void MicrophoneTest_CreateWindows(MicrophoneTestBG *bg, u32 heapId) {
     for (i = 0; i < WINDOW_COUNT; i++) {
         const MicrophoneTestWindowSetup *setup = &sMicrophoneTestWindowSetups[i];
         GFLBitmap *bitmap;
-        StrBuf *str;
-        BmpWin *window;
+        StringBuf *str;
+        BmpWindow *window;
 
         bg->windows[i] = BmpWindow_CreateStatic(setup->bg, setup->x, setup->y, setup->width, setup->height,
                                                 setup->palette, setup->charPosition);

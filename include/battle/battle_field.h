@@ -18,25 +18,26 @@ BOOL FieldStatusAddEffect(u32 effect, BattleCondition value);
 BOOL FieldStatusRemoveEffect(u32 effect);
 BOOL FieldStatusAddDependPokemon(u32 effect, u8 monId);
 void FieldStatusRemoveDependPokemon(u8 monId);
-BOOL FieldStatusCheckImprison(BtlPokeCon *pokemonCon, BattleMon *mon, u16 move);
-void FieldStatusTurnCheck(void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow);
+BOOL FieldStatusCheckImprison(BattlePokemonCon *pokemonCon, BattleMon *mon, u16 move);
+void FieldStatusTurnCheck(void (*callback)(u32 effect, BattleServerFlow *flow), BattleServerFlow *flow);
 u32 IsFieldEffectActive(u32 fieldEffect);
 
 // A field status of the main module's, which the clients keep up to date
-BtlField *BattleField_Create(HeapID heapId);
-void BattleField_Delete(BtlField *field);
-u8 BattleField_GetWeather(BtlField *field);
-void BattleField_SetWeather(BtlField *field, u8 weather, u16 turns);
-void BattleField_ClearWeather(BtlField *field);
-BOOL FieldStatusaddEffectCore(BtlField *field, unsigned int effect, BattleCondition value, BOOL addEvent);
-BOOL BattleField_RemoveEffect(BtlField *field, u32 effect);
-BOOL BattleField_AddDependPokemon(BtlField *field, u32 effect, u8 monId);
-void BattleField_RemoveDependPokemon(BtlField *field, u8 monId);
-BOOL CheckImprison(BtlField *field, BtlPokeCon *pokemonCon, BattleMon *mon, u16 move);
-void BattleField_TurnCheck(BtlField *field, void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow);
-BOOL CheckFieldEffect(BtlField *field, u32 effect);
+BattleField *BattleField_Create(HeapID heapId);
+void BattleField_Delete(BattleField *field);
+u8 BattleField_GetWeather(BattleField *field);
+void BattleField_SetWeather(BattleField *field, u8 weather, u16 turns);
+void BattleField_ClearWeather(BattleField *field);
+BOOL FieldStatusaddEffectCore(BattleField *field, unsigned int effect, BattleCondition value, BOOL addEvent);
+BOOL BattleField_RemoveEffect(BattleField *field, u32 effect);
+BOOL BattleField_AddDependPokemon(BattleField *field, u32 effect, u8 monId);
+void BattleField_RemoveDependPokemon(BattleField *field, u8 monId);
+BOOL CheckImprison(BattleField *field, BattlePokemonCon *pokemonCon, BattleMon *mon, u16 move);
+void BattleField_TurnCheck(BattleField *field, void (*callback)(u32 effect, BattleServerFlow *flow),
+                           BattleServerFlow *flow);
+BOOL CheckFieldEffect(BattleField *field, u32 effect);
 
 // btl_server_flow.c's
-u8 GetWeather(BtlServerFlow *serverFlow);
+u8 GetWeather(BattleServerFlow *serverFlow);
 
 #endif // POKEBW2_BATTLE_BATTLE_FIELD_H

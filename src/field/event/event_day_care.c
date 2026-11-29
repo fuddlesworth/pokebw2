@@ -111,7 +111,7 @@ static u32 DayCare_CalculationBaseEggSpawnChance(PartyPkm *pkm1, PartyPkm *pkm2)
 static u32 DayCare_CalculationBaseEggSpawnChanceCore(PartyPkm *pkm1, PartyPkm *pkm2);
 static BOOL DayCare_CheckEggSpawn(DayCare *dayCare);
 static void DayCare_CreateChildPkm(DayCare *dayCare, PartyPkm *egg);
-static void updateChatotPartyStatus(Field *field, PokeParty *party);
+static void updateChatotPartyStatus(Field *field, PokemonParty *party);
 static void breeding(GameSystem *gsys, HeapID heapId, PlayerInfo *info, u16 place, PartyPkm *pkm1, PartyPkm *pkm2,
                      PartyPkm *out, EggRandom *rnd);
 static void genderSort(EggParents *parents);
@@ -163,7 +163,7 @@ void DayCare_Free(DayCare *dayCare) {
     GFL_HeapFree(dayCare);
 }
 
-void DayCare_AddPkm(DayCare *dayCare, PokeParty *party, u32 slot) {
+void DayCare_AddPkm(DayCare *dayCare, PokemonParty *party, u32 slot) {
     int count = DayCareSave_GetPkmCount(dayCare->save);
     PartyPkm *pkm = PokemonParty_GetPkm(party, slot);
 
@@ -186,7 +186,7 @@ static void shayminTransform(PartyPkm *pkm) {
     }
 }
 
-void DayCare_RemovePkm(DayCare *dayCare, u32 slot, PokeParty *party) {
+void DayCare_RemovePkm(DayCare *dayCare, u32 slot, PokemonParty *party) {
     if (DayCareSave_GetPkmStatus(dayCare->save, slot) == TRUE) {
         PartyPkm *pkm = DayCareSave_GetPkm(dayCare->save, slot);
         u32 steps = DayCareSave_GetPkmStepCounter(dayCare->save, slot);
@@ -200,14 +200,14 @@ void DayCare_RemovePkm(DayCare *dayCare, u32 slot, PokeParty *party) {
 }
 
 static void DayCare_SyncPokedex(DayCare *dayCare, PartyPkm *pkm) {
-    PokeDexSave *pokedex = GameData_GetPokedex(GSYS_GetGameData(Field_GetGameSystem(dayCare->field)));
+    PokemonDexSave *pokedex = GameData_GetPokedex(GSYS_GetGameData(Field_GetGameSystem(dayCare->field)));
 
     if (!PokemonDex_IsCaught(pokedex, PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL))) {
         addPkmToDex(pokedex, pkm);
     }
 }
 
-void DayCare_Breed(DayCare *dayCare, PokeParty *party) {
+void DayCare_Breed(DayCare *dayCare, PokemonParty *party) {
     PartyPkm *egg = PokemonParty_NewTempPkm(1, 1, 1, dayCare->heapId);
 
     if (DayCareSave_CheckSpawnFlag(dayCare->save) == TRUE) {
@@ -244,7 +244,7 @@ BOOL DayCare_Update(DayCare *dayCare) {
 static void setPartyHasSpaceToConst(Field *field) {
     GameData *gameData = GSYS_GetGameData(Field_GetGameSystem(field));
     EventWork *eventWork = GameData_GetEventWork(gameData);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
 
     if (PokemonParty_GetPkmCount(party) < PokemonParty_GetCapacity(party)) {
         *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x417f) = 1;
@@ -506,7 +506,7 @@ static void DayCare_CreateChildPkm(DayCare *dayCare, PartyPkm *egg) {
     breeding(gsys, dayCare->heapId, info, 0xea62, pkm1, pkm2, egg, &rnd);
 }
 
-static void updateChatotPartyStatus(Field *field, PokeParty *party) {
+static void updateChatotPartyStatus(Field *field, PokemonParty *party) {
     checkChatotInParty(getChatterDataAddress(GSYS_GetGameData(Field_GetGameSystem(field))), party);
 }
 
@@ -1021,7 +1021,7 @@ static void PushEggPkmMove(EggData *egg, int move) {
 
 static void createEggPkm(PartyPkm *pkm, const EggData *egg, PlayerInfo *info, u32 place, HeapID heapId) {
     DayCareStatParamTable ivParams = sEggIVParams;
-    StrBuf *name;
+    StringBuf *name;
     int i;
 
     PokemonParty_CreatePkm(pkm, egg->species, egg->level, egg->trainerId, -1, egg->pid);

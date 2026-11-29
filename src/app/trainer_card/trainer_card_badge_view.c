@@ -165,14 +165,14 @@ typedef struct {
 typedef struct {
     ArcTool *arc;
     Font *font;
-    BmpWin *win;
+    BmpWindow *win;
     PrintWindow printWindow;
     PrintQueue *queue;
     u8 padding18[8];
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *expandBuf;
-    StrBuf *strs[7];
+    StringBuf *expandBuf;
+    StringBuf *strs[7];
     CellActorUnit *unit;
     CellActor *actors[BADGE_ACTOR_COUNT];
     u32 res[BADGE_RESOURCE_COUNT];
@@ -288,7 +288,7 @@ static BOOL BadgeView_SequenceMain(BadgeViewWork *work);
 static BOOL BadgeView_SequenceButton(BadgeViewWork *work);
 static BOOL BadgeView_SequenceFadeOutStart(BadgeViewWork *work);
 static BOOL BadgeView_SequenceFadeOut(BadgeViewWork *work);
-static void BadgeView_PrintLeaderLine(BadgeViewWork *work, int message, int line, int badge, StrBuf *stringBuffer);
+static void BadgeView_PrintLeaderLine(BadgeViewWork *work, int message, int line, int badge, StringBuf *stringBuffer);
 static void BadgeView_DrawMessage(BadgeViewWork *work, int kind, int badge, int page);
 static int BadgeView_Input(BadgeViewWork *work);
 static void BadgeView_HandleHit(BadgeViewWork *work, int hit, BOOL key);
@@ -860,7 +860,7 @@ static void BadgeView_SetMessageVisible(BadgeViewWork *work, int visible) {
 }
 
 static void BadgeView_FlushWindow(BadgeViewWork *work) {
-    BmpWin *win = work->win;
+    BmpWindow *win = work->win;
 
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
@@ -948,14 +948,14 @@ static BOOL BadgeView_SequenceFadeOut(BadgeViewWork *work) {
     return TRUE;
 }
 
-static void BadgeView_PrintLeaderLine(BadgeViewWork *work, int message, int line, int badge, StrBuf *stringBuffer) {
+static void BadgeView_PrintLeaderLine(BadgeViewWork *work, int message, int line, int badge, StringBuf *stringBuffer) {
     GFL_MessageDataLoadStringBuffer(work->messageData, message + sBadgeViewLeaderMessages[badge], stringBuffer);
     PrintWindow_Print(&work->printWindow, work->queue, 0, line * 40, stringBuffer, work->font, BADGE_PRINT_COLOR);
 }
 
 // A badge's message, with the date it was obtained on, or a Gym Leader's: the name and one of two lines
 static void BadgeView_DrawMessage(BadgeViewWork *work, int kind, int badge, int page) {
-    StrBuf *stringBuffer = GFL_StringBufCreate(104, HEAPID_TRAINER_CARD_SCREEN);
+    StringBuf *stringBuffer = GFL_StringBufCreate(104, HEAPID_TRAINER_CARD_SCREEN);
     int i;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win), 0);

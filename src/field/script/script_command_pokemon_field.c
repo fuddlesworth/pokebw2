@@ -29,7 +29,7 @@ static BOOL ScriptCommandPokemonField_FindBoxedLegend(GameData *gameData, u16 sp
 // the one that holds it
 void ScriptCommandPokemonField_SwapPartyMonWithBoxedLegend(FieldScriptEnv *env, u32 partyIdx) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     u16 box, slot;
 
     if (ScriptCommandPokemonField_FindBoxedLegend(gameData, VERSION_DRAGON, &box, &slot)) {
@@ -103,7 +103,7 @@ static BOOL ScriptCommandPokemonField_FindBoxedLegend(GameData *gameData, u16 sp
 
 void ScriptCommandPokemonField_MoveLegendToFront(FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     int idx = GetOTZekromPartyIdx(gameData);
 
     if (idx >= 0) {
@@ -112,7 +112,7 @@ void ScriptCommandPokemonField_MoveLegendToFront(FieldScriptEnv *env) {
 }
 
 int GetOTZekromPartyIdx(GameData *gameData) {
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     PlayerInfo *player = GetGameDataPlayerInfo(gameData);
     int count = PokemonParty_GetPkmCount(party);
     u32 id = getIDAsUInt(player);

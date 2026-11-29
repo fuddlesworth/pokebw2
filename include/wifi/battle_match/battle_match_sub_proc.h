@@ -21,14 +21,14 @@ enum {
 // What overlay 290 fills in for the team selection
 typedef struct {
     Regulation *regulation;
-    PokeParty *party;
+    PokemonParty *party;
     u16 *otherName;
     u8 otherGender;
-    PokeParty *otherParty;
+    PokemonParty *otherParty;
     GameData *gameData;
     u32 padding18;
     // Gets the Pokémon picked
-    PokeParty *selected;
+    PokemonParty *selected;
     // 0 once the team is picked, 1 or 3 if the Wi-Fi connection was lost, 2 if the network failed
     u32 result;
 } WifiBattleMatchListParam;
@@ -56,9 +56,9 @@ typedef struct {
     // 0 once the teams are exchanged, 1 or 3 if the Wi-Fi connection was lost, 2 if the network failed
     u32 result;
     // The team picked, to send
-    PokeParty *party;
+    PokemonParty *party;
     // Gets the other player's team
-    PokeParty *otherParty;
+    PokemonParty *otherParty;
     WifiBattleMatchNetData *netData;
     u32 *recordSaveIndex;
 } WifiBattleMatchExchangeParam;

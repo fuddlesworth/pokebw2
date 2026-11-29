@@ -6,9 +6,9 @@
 
 // The parameters of the code input screen. Our names
 
-CodeInParam *CodeInputParam_Create(u32 heapId, u32 mode, u32 max, u32 length, const int *blocks) {
+CodeInputParam *CodeInputParam_Create(u32 heapId, u32 mode, u32 max, u32 length, const int *blocks) {
     int i;
-    CodeInParam *param = GFL_HeapAllocate(heapId, sizeof(CodeInParam), FALSE, "codein_param.c", 55);
+    CodeInputParam *param = GFL_HeapAllocate(heapId, sizeof(CodeInputParam), FALSE, "codein_param.c", 55);
 
     param->mode = mode;
     param->length = length;
@@ -21,7 +21,7 @@ CodeInParam *CodeInputParam_Create(u32 heapId, u32 mode, u32 max, u32 length, co
     return param;
 }
 
-void CodeInputParam_Free(CodeInParam *param) {
+void CodeInputParam_Free(CodeInputParam *param) {
     GFL_StringBufFree(param->str);
     GFL_HeapFree(param);
 }

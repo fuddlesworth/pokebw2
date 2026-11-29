@@ -60,7 +60,7 @@ typedef enum {
 } FieldPropAnimControllerType;
 
 // Partial resource layouts inferred from the Swan-named overlay 36 helpers.
-struct FieldPropResAnmHeader {
+struct FieldPropResourceAnimHeader {
     u8 controllerType; // FieldPropAnimControllerType
     u8 unk1;
     u8 ambientAnimationCount;
@@ -70,13 +70,13 @@ struct FieldPropResAnmHeader {
 
 // How a prop's animations play, by its animation header's controllerType: static, ambient, dynamic or by the time of
 // day
-struct FieldPropAnmController {
-    void (*init)(FieldPropSystem *system, FieldPropResInstance *instance);
-    void (*update)(FieldPropSystem *system, FieldPropResInstance *instance);
-    void (*command)(FieldPropResInstance *instance, u32 animation, u32 command);
+struct FieldPropAnimController {
+    void (*init)(FieldPropSystem *system, FieldPropResourceInstance *instance);
+    void (*update)(FieldPropSystem *system, FieldPropResourceInstance *instance);
+    void (*command)(FieldPropResourceInstance *instance, u32 animation, u32 command);
 };
 
-struct FieldPropResBundle {
+struct FieldPropResourceBundle {
     u8 unk0[2];
     u8 countFlags;
     u8 unk3;
@@ -84,7 +84,7 @@ struct FieldPropResBundle {
 };
 
 // Field names from swan's field_static_prop.h.
-struct FieldPropResInfo {
+struct FieldPropResourceInfo {
     u16 resourceId;
     u16 type;
     u16 doorResourceId;
@@ -93,12 +93,12 @@ struct FieldPropResInfo {
     s16 doorZ;
     u16 unk0c;
     u16 unk0e;
-    FieldPropResAnmHeader animationHeader;
+    FieldPropResourceAnimHeader animationHeader;
 };
 
 // A prop's loaded resources, 0x18 bytes. Layout from swan.
 struct FieldPropResource {
-    FieldPropResInfo *info;
+    FieldPropResourceInfo *info;
     G3DResource *model;
     G3DResource *animations[4];
 };
@@ -133,14 +133,14 @@ struct FieldPropRTCState {
     u8 padding[2];
 };
 
-struct FieldPropResInstanceHandle {
+struct FieldPropResourceInstanceHandle {
     G3DActor *actor;
     u32 unk4;
 };
 
 // The props' actors, which the mapper reads. Swan has the first two fields; the rest is cleared and freed with them
-struct FieldPropResBank {
-    FieldPropResInstanceHandle *handles;
+struct FieldPropResourceBank {
+    FieldPropResourceInstanceHandle *handles;
     u32 count;
     void *unk08;
     u32 unk0C;
@@ -153,20 +153,20 @@ struct FieldPropSystem {
     u16 heapId;
     FieldG3DMapper *mapper;
     FieldPropRTCState rtcState;
-    FieldPropResBundle *resourceBundle;
+    FieldPropResourceBundle *resourceBundle;
     u8 resourceIdToIndex[0x200];
     u32 resourceInfoCount;
-    FieldPropResBank resourceBank;
+    FieldPropResourceBank resourceBank;
     u32 resourceCount;
     FieldPropResource *resources;
     G3DResource *textureResource;
     u32 resourceInstanceCount;
-    FieldPropResInstance *resourceInstances;
+    FieldPropResourceInstance *resourceInstances;
     FieldPropHandle *handles[7];
     FieldChunkPropHolder chunkPropHolders[0x120];
 };
 
-struct FieldPropResInstance {
+struct FieldPropResourceInstance {
     G3DActor *actor;
     FieldPropResource *resource;
     u32 animationState[4];
@@ -176,26 +176,26 @@ struct FieldPropHandle {
     FieldPropSystem *system;
     u32 animation;
     FieldChunkPropHolder *holder;
-    FieldPropResInstance instance;
+    FieldPropResourceInstance instance;
     SRTMatrix transform;
 };
 
-u32 FieldPropResourceAnimHeader_GetAnimCount(const FieldPropResAnmHeader *header);
-FieldPropResAnmHeader *FieldPropResourceInfo_GetAnimHeader(FieldPropResInfo *resourceInfo);
-u8 FieldPropResourceInfo_GetTypeConv(const FieldPropResInfo *resourceInfo);
+u32 FieldPropResourceAnimHeader_GetAnimCount(const FieldPropResourceAnimHeader *header);
+FieldPropResourceAnimHeader *FieldPropResourceInfo_GetAnimHeader(FieldPropResourceInfo *resourceInfo);
+u8 FieldPropResourceInfo_GetTypeConv(const FieldPropResourceInfo *resourceInfo);
 u32 FieldPropSystem_ConvResourceIDToIndex(const FieldPropSystem *system, u32 resourceId);
-void *FieldPropResourceBundle_GetResourceInfo(FieldPropResBundle *bundle, u32 index);
-void *FieldPropResourceBundle_GetModelData(FieldPropResBundle *bundle, u32 index);
-void *FieldPropResourceAnimHeader_GetAnimData(FieldPropResAnmHeader *header, u32 index);
-FieldPropResInfo *FieldPropSystem_FindResourceInfo(FieldPropSystem *system, u32 resourceId);
-FieldPropResInfo *FieldPropSystem_GetResourceInfo(FieldPropSystem *system, u32 index);
-FieldPropResBank *FieldPropSystem_GetResourceBank(FieldPropSystem *system);
+void *FieldPropResourceBundle_GetResourceInfo(FieldPropResourceBundle *bundle, u32 index);
+void *FieldPropResourceBundle_GetModelData(FieldPropResourceBundle *bundle, u32 index);
+void *FieldPropResourceAnimHeader_GetAnimData(FieldPropResourceAnimHeader *header, u32 index);
+FieldPropResourceInfo *FieldPropSystem_FindResourceInfo(FieldPropSystem *system, u32 resourceId);
+FieldPropResourceInfo *FieldPropSystem_GetResourceInfo(FieldPropSystem *system, u32 index);
+FieldPropResourceBank *FieldPropSystem_GetResourceBank(FieldPropSystem *system);
 FieldPropSystem *FieldPropSystem_Create(HeapID heapId, FieldG3DMapper *mapper, u16 season);
 // Loads the props of the area, and recolors their textures with the field's color post-FX
 void FieldPropSystem_LoadArea(FieldPropSystem *system, u16 zoneId, AreaData *area, FieldColorPostFX *postFx);
 void FieldPropSystem_LoadTextures(FieldPropSystem *system, u16 arcId, u32 fileId, FieldColorPostFX *postFx);
 void FieldPropSystem_InitResources(FieldPropSystem *system, FieldColorPostFX *postFx);
-void FieldPropSystem_InstantiateResources(FieldPropSystem *system, FieldPropResBank *bank);
+void FieldPropSystem_InstantiateResources(FieldPropSystem *system, FieldPropResourceBank *bank);
 void FieldPropSystem_InitResource(FieldPropSystem *system, FieldPropResource *resource, u32 index,
                                   FieldColorPostFX *postFx);
 void FieldPropResource_Free(FieldPropResource *resource);
@@ -203,16 +203,16 @@ void FieldPropSystem_LoadResourceBundle(FieldPropSystem *system, u16 arcId, u32 
 void FieldPropSystem_FreeResourceBundle(FieldPropSystem *system);
 void FieldPropSystem_BuildResourceIDLUT(FieldPropSystem *system, u32 defaultResourceId);
 void FieldPropSystem_FreeTextures(FieldPropSystem *system);
-void FieldPropResourceInstance_CallAnimCommand(FieldPropResInstance *instance, u32 animation, u32 command);
-BOOL FieldPropResourceInstance_IsAnimIdle(FieldPropResInstance *instance, u32 animation);
-void FieldPropResourceInstance_Free(FieldPropResInstance *instance);
-void FieldPropResourceInstance_Init(FieldPropSystem *system, FieldPropResInstance *instance,
+void FieldPropResourceInstance_CallAnimCommand(FieldPropResourceInstance *instance, u32 animation, u32 command);
+BOOL FieldPropResourceInstance_IsAnimIdle(FieldPropResourceInstance *instance, u32 animation);
+void FieldPropResourceInstance_Free(FieldPropResourceInstance *instance);
+void FieldPropResourceInstance_Init(FieldPropSystem *system, FieldPropResourceInstance *instance,
                                     FieldPropResource *resource);
 void FieldPropSystem_DeleteHandle(FieldPropSystem *system, FieldPropHandle *handle);
 void FieldPropSystem_RegistHandle(FieldPropSystem *system, FieldPropHandle *handle);
 u16 FieldPropSystem_GetHandleID(FieldPropSystem *system, FieldPropHandle *handle);
 FieldPropHandle *FieldPropSystem_FindHandleByID(FieldPropSystem *system, u32 id);
-void FieldPropSystem_UpdateResourceInstance(FieldPropSystem *system, FieldPropResInstance *instance);
+void FieldPropSystem_UpdateResourceInstance(FieldPropSystem *system, FieldPropResourceInstance *instance);
 void FieldPropSystem_Update(FieldPropSystem *system);
 void FieldPropSystem_DrawAllHandles(FieldPropSystem *system);
 void FieldPropSystem_UnlinkChunk(FieldPropSystem *system, FieldChunk *chunk);
@@ -222,7 +222,7 @@ BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resourc
                                             u32 *resourceIndex);
 void FieldPropSystem_InstantiateFromInfo(FieldPropSystem *system, FieldChunk *chunk, const FieldPropSourceInfo *info,
                                          u32 propIndex);
-void FieldPropSystem_FreeResourceInstances(FieldPropSystem *system, FieldPropResBank *bank);
+void FieldPropSystem_FreeResourceInstances(FieldPropSystem *system, FieldPropResourceBank *bank);
 void FieldPropSystem_FreeResources(FieldPropSystem *system);
 void FieldPropSystem_Free(FieldPropSystem *system);
 void FieldPropSystem_InstantiateProp(FieldChunk *chunk, FieldPropInstance *instance, u32 propIndex);
@@ -237,20 +237,20 @@ u8 FieldChunkPropHolder_GetPropType(FieldPropSystem *system, FieldChunkPropHolde
 void FieldChunkPropHolder_SetVisible(FieldChunkPropHolder *holder, BOOL visible);
 void FieldChunkPropHolder_ChangeResourceID(FieldPropSystem *system, FieldChunkPropHolder *holder, u32 resourceId);
 void FieldPropRTCState_Init(FieldPropRTCState *state, u8 season);
-void FieldPropAnimController_Static_Update(FieldPropSystem *system, FieldPropResInstance *instance);
-void FieldPropAnimController_Static_Init(FieldPropSystem *system, FieldPropResInstance *instance);
-void FieldPropAnimController_Ambient_Init(FieldPropSystem *system, FieldPropResInstance *instance);
-void FieldPropAnimController_RTC_Init(FieldPropSystem *system, FieldPropResInstance *instance);
-void FieldPropAnimController_Static_ExecCommand(FieldPropResInstance *instance, u32 animation, u32 command);
-void FieldPropAnimController_Ambient_Update(FieldPropSystem *system, FieldPropResInstance *instance);
-void FieldPropAnimController_RTC_Update(FieldPropSystem *system, FieldPropResInstance *instance);
-void FieldPropAnimController_Dynamic_Update(FieldPropSystem *system, FieldPropResInstance *instance);
-void FieldPropAnimController_Dynamic_ExecCommand(FieldPropResInstance *instance, u32 animation, u32 command);
-void FieldPropResourceInstance_AnimStopAll(FieldPropResInstance *instance);
-void FieldPropResourceInstance_AnimSetPlay(FieldPropResInstance *instance, u32 animation);
-void FieldPropResourceInstance_AnimSetPlayLoop(FieldPropResInstance *instance, u32 animation);
-void FieldPropResourceInstance_AnimSetPlayInv(FieldPropResInstance *instance, u32 animation);
-void FieldPropResourceInstance_AnimSetPause(FieldPropResInstance *instance, u32 animation);
+void FieldPropAnimController_Static_Update(FieldPropSystem *system, FieldPropResourceInstance *instance);
+void FieldPropAnimController_Static_Init(FieldPropSystem *system, FieldPropResourceInstance *instance);
+void FieldPropAnimController_Ambient_Init(FieldPropSystem *system, FieldPropResourceInstance *instance);
+void FieldPropAnimController_RTC_Init(FieldPropSystem *system, FieldPropResourceInstance *instance);
+void FieldPropAnimController_Static_ExecCommand(FieldPropResourceInstance *instance, u32 animation, u32 command);
+void FieldPropAnimController_Ambient_Update(FieldPropSystem *system, FieldPropResourceInstance *instance);
+void FieldPropAnimController_RTC_Update(FieldPropSystem *system, FieldPropResourceInstance *instance);
+void FieldPropAnimController_Dynamic_Update(FieldPropSystem *system, FieldPropResourceInstance *instance);
+void FieldPropAnimController_Dynamic_ExecCommand(FieldPropResourceInstance *instance, u32 animation, u32 command);
+void FieldPropResourceInstance_AnimStopAll(FieldPropResourceInstance *instance);
+void FieldPropResourceInstance_AnimSetPlay(FieldPropResourceInstance *instance, u32 animation);
+void FieldPropResourceInstance_AnimSetPlayLoop(FieldPropResourceInstance *instance, u32 animation);
+void FieldPropResourceInstance_AnimSetPlayInv(FieldPropResourceInstance *instance, u32 animation);
+void FieldPropResourceInstance_AnimSetPause(FieldPropResourceInstance *instance, u32 animation);
 void FieldPropRTCState_Update(FieldPropRTCState *state);
 BOOL FieldPropRTCState_HasDayPartChanged(FieldPropRTCState *state);
 u8 FieldPropRTCState_GetPlayAnimIndex(FieldPropRTCState *state);

@@ -317,7 +317,7 @@ struct GameBeaconSystem {
     u8 avenueVisitorPending;
     // Whether the beacon is sent to Black 2 and White 2 only
     BOOL b2w2Only;
-    StrBuf *nameBuf;
+    StringBuf *nameBuf;
     JoinAvenueVisitor *avenueWork;
 };
 
@@ -353,7 +353,7 @@ u16 GameBeaconSystem_GetAge(u16 trainerId);
 // Refresh the beacon's header for a new type, sent to all versions or to Black 2 and White 2 only
 void GameBeaconSendSlot_Reset(GameBeaconSendSlot *slot);
 void GameBeaconSendSlot_ResetB2W2Only(GameBeaconSendSlot *slot);
-// Set a Funfest mission beacon of type, if its priority allows; for type 0x67, value is a StrBuf and extra is the
+// Set a Funfest mission beacon of type, if its priority allows; for type 0x67, value is a StringBuf and extra is the
 // phrase's preset index
 void GameBeaconSendSlot_SetMission(GameBeaconSendSlot *slot, u16 type, u32 value);
 void GameBeaconSendSlot_SetMissionEx(GameBeaconSendSlot *slot, u16 type, u32 value, u32 extra);
@@ -367,14 +367,14 @@ u32 GameBeaconSystem_AddMissionScore(u32 kind, u16 value);
 BOOL GameBeaconSystem_CanSendType(u16 type);
 // Whether species is one of the special Pokémon (legendaries and such)
 BOOL GameBeacon_IsSpecialSpecies(u16 species);
-void GameBeacon_StoreText(const StrBuf *str, u16 *dest);
+void GameBeacon_StoreText(const StringBuf *str, u16 *dest);
 // Whether a received beacon changed the survey's results since the last call
 u8 GameBeaconSystem_PopSurveyUpdated(void);
 void GameBeaconSystem_SetSurveyAnswers(const u8 *answers);
 void GameBeaconSystem_SetCountryRegion(u8 country, u8 region);
 void GameBeaconSystem_SetSurveyRank(u8 rank);
 // Sets the C-Gear record, a sentence (CGearPhrases_Get)
-void GameBeaconSystem_SetCGearRecord(const PMSData *record);
+void GameBeaconSystem_SetCGearRecord(const EasyChatData *record);
 void GameBeaconSystem_SetTrainerView(u32 trainerView);
 // Sets the greeting from the save, after the player changed it
 void GameBeaconSystem_UpdateGreeting(void);
@@ -386,8 +386,8 @@ void GameBeaconSystem_SendCapture(u16 species, BOOL effectEncounter, BOOL disgui
 // Sends a Funfest mission beacon for a defeated species, of an effect encounter or a disguised Pokémon
 void GameBeaconSystem_SendDefeatMission(u16 species, BOOL effectEncounter, BOOL disguised);
 // Sends a beacon of type 0x10 with a battle Pokémon's nickname
-void GameBeaconSystem_SendNickname(const StrBuf *nickname);
-void GameBeaconSystem_SendEvolution(u16 species, const StrBuf *nickname);
+void GameBeaconSystem_SendNickname(const StringBuf *nickname);
+void GameBeaconSystem_SendEvolution(u16 species, const StringBuf *nickname);
 // Sends a beacon of type 0x23 with an item, or the Funfest mission's
 void GameBeaconSystem_SendItemUse(u16 item);
 void GameBeacon_SetZone(u16 zoneId, GameData *gameData);
@@ -451,8 +451,8 @@ GameBeaconInfoTable *GameBeaconInfoTable_Alloc(HeapID heapId);
 BOOL GameBeacon_IsInvalid(const GameBeacon *beacon);
 // Whether the beacon's type is one of a distribution, 0x19, 0x1a, 0x1b or 0x32
 BOOL GameBeacon_IsGiftType(const GameBeacon *beacon);
-// Loads the beacon's trainer name into a StrBuf
-void GameBeacon_GetName(const GameBeacon *beacon, StrBuf *dest);
+// Loads the beacon's trainer name into a StringBuf
+void GameBeacon_GetName(const GameBeacon *beacon, StringBuf *dest);
 // The game version of the beacon's sender
 u32 GameBeacon_GetVersion(const GameBeacon *beacon);
 u32 GameBeacon_GetLanguage(const GameBeacon *beacon);
@@ -462,7 +462,7 @@ u8 GameBeacon_GetRegion(const GameBeacon *beacon);
 u8 GameBeacon_GetJob(GameBeacon *beacon);
 u8 GameBeacon_GetHobby(GameBeacon *beacon);
 // The sender's C-Gear record
-void GameBeacon_GetCGearRecord(const GameBeacon *beacon, PMSData *dest);
+void GameBeacon_GetCGearRecord(const GameBeacon *beacon, EasyChatData *dest);
 u8 GameBeacon_GetSurveyRank(const GameBeacon *beacon);
 // The color of OS_GetFavoriteColorTable's table that the sender's favorite color is shown in
 void GameBeacon_GetFavoriteColorRGB(u16 *dest, const GameBeacon *beacon);
@@ -480,10 +480,10 @@ u32 GameBeacon_GetPasserbyCount(const GameBeacon *beacon);
 // The beacon's sender's favorite medal, or 0xff, and how many medals it has
 u8 GameBeacon_GetFavoriteMedal(const GameBeacon *beacon);
 u8 GameBeacon_GetMedalCount(const GameBeacon *beacon);
-void GameBeacon_GetGreeting(const GameBeacon *beacon, StrBuf *dest);
+void GameBeacon_GetGreeting(const GameBeacon *beacon, StringBuf *dest);
 // The message of a beacon of type 0x18 and the text of one of type 0x31; empty for other types
-void GameBeacon_GetMessage(const GameBeacon *beacon, StrBuf *dest);
-void GameBeacon_GetTextMessage(const GameBeacon *beacon, StrBuf *dest);
+void GameBeacon_GetMessage(const GameBeacon *beacon, StringBuf *dest);
+void GameBeacon_GetTextMessage(const GameBeacon *beacon, StringBuf *dest);
 // The beacon's recent event: its kind, GAME_BEACON_RECENT_NONE when invalid, its trainer (kinds 2 to 4) and its
 // species (kinds 0 and 1)
 u32 GameBeacon_GetRecentKind(const GameBeacon *beacon);

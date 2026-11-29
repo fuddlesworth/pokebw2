@@ -65,26 +65,26 @@ enum {
 };
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     // Set while the print queue has yet to draw into the window
     u8 printing;
 } ReportWindow;
 
 struct ReportWork {
     TCBExManager *tcbManager;
-    MsgData *messageData;
+    MessageData *messageData;
     ReportWindow window;
     PrintStream *stream;
     PrintQueue *printQueue;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     KeyCursor *cursor;
     // Set once the player has continued a paused message
     u32 continued;
     AppTaskMenuItem items[2];
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     WaitIcon *waitIcon;
-    FieldSaveAnime *effect;
+    FieldSaveAnim *effect;
     u32 timer;
 };
 
@@ -110,7 +110,7 @@ static void Report_EndSaveIcon(EventSaveWork *work);
 
 u32 EventSave_Update(EventSaveWork *work, u32 *state) {
     WordSet *wordSet;
-    StrBuf *str;
+    StringBuf *str;
 
     switch (*state) {
     case REPORT_STATE_OPEN_SUBSCREEN:
@@ -313,7 +313,7 @@ static void Report_PrintMessage(EventSaveWork *work, u32 messageId) {
 
 static void Report_StartStream(EventSaveWork *work) {
     ReportWork *report;
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->report->window.window), 15);
     BmpWindow_DrawFrame(work->report->window.window, 2, 1, 13);
@@ -363,11 +363,11 @@ static BOOL Report_UpdateMessage(EventSaveWork *work) {
 }
 
 static void Report_PrintMessageInstant(EventSaveWork *work, u32 messageId) {
-    StrBuf *str;
+    StringBuf *str;
     ReportWindow *reportWindow;
     PrintQueue *queue;
     Font *font;
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->report->window.window), 15);
     BmpWindow_DrawFrame(work->report->window.window, 2, 1, 13);
@@ -397,7 +397,7 @@ static BOOL Report_UpdatePrintQueue(EventSaveWork *work) {
 }
 
 static void Report_CreateYesNoResource(EventSaveWork *work) {
-    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, work->heapId);
+    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, work->heapId);
 
     work->report->items[0].str = GFL_MessageDataLoadStringBufferNew(messageData, Report_Text_Yes);
     work->report->items[0].color = 0x39e3;

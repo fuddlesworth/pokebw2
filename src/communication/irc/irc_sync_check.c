@@ -219,15 +219,15 @@ typedef struct {
 
 typedef struct {
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *queue;
     WordSet *wordSet;
 } IrcSyncCheckText;
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     PrintWindow printWindow;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     u16 color;
 } IrcSyncCheckWindow;
 
@@ -315,7 +315,7 @@ static void IrcSyncCheckText_Free(IrcSyncCheckText *text);
 static BOOL IrcSyncCheckText_Update(IrcSyncCheckText *text);
 static Font *IrcSyncCheckText_GetFont(IrcSyncCheckText *text);
 static PrintQueue *IrcSyncCheckText_GetQueue(IrcSyncCheckText *text);
-static MsgData *IrcSyncCheckText_GetMessageData(IrcSyncCheckText *text);
+static MessageData *IrcSyncCheckText_GetMessageData(IrcSyncCheckText *text);
 static WordSet *IrcSyncCheckText_GetWordSet(IrcSyncCheckText *text);
 static void IrcSyncCheckWindow_Init(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                     HeapID heapId);
@@ -869,7 +869,7 @@ static PrintQueue *IrcSyncCheckText_GetQueue(IrcSyncCheckText *text) {
     return text->queue;
 }
 
-static MsgData *IrcSyncCheckText_GetMessageData(IrcSyncCheckText *text) {
+static MessageData *IrcSyncCheckText_GetMessageData(IrcSyncCheckText *text) {
     return text->messageData;
 }
 
@@ -912,7 +912,7 @@ static BOOL IrcSyncCheckWindow_Flush(IrcSyncCheckWindow *win, IrcSyncCheckText *
 
 static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId, int x,
                                             s16 y) {
-    MsgData *messageData = IrcSyncCheckText_GetMessageData(text);
+    MessageData *messageData = IrcSyncCheckText_GetMessageData(text);
     PrintQueue *queue = IrcSyncCheckText_GetQueue(text);
     Font *font = IrcSyncCheckText_GetFont(text);
 
@@ -923,7 +923,7 @@ static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncChec
 }
 
 static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId) {
-    MsgData *messageData = IrcSyncCheckText_GetMessageData(text);
+    MessageData *messageData = IrcSyncCheckText_GetMessageData(text);
     PrintQueue *queue = IrcSyncCheckText_GetQueue(text);
     Font *font = IrcSyncCheckText_GetFont(text);
     u16 x;
@@ -944,8 +944,8 @@ static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSy
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
-    MsgData *messageData;
-    StrBuf *format;
+    MessageData *messageData;
+    StringBuf *format;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcSyncCheckText_GetWordSet(text);

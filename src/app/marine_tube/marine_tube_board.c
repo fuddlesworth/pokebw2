@@ -45,7 +45,7 @@ typedef struct {
     MarineTubeBoardMessageWindow messageWindow;
     MarineTubeBoardPrinter printer;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *printQueue;
     WordSet *wordSet;
 } MarineTubeBoardWork;

@@ -98,10 +98,10 @@ struct FrameList {
     FrameListSetup setup;
     FrameListItem *items;
     TouchRect *touchRects;
-    BlinkPalAnm *blinkAnim;
+    BlinkPaletteAnim *blinkAnim;
     PrintQueue *printQueue;
     PrintWindow *printWindows;
-    BGWinFrame *frames;
+    BGWindowFrame *frames;
     u16 **screens;
     u8 rowCount;
     u8 rowsPerBG;
@@ -188,6 +188,6 @@ void FrameList_SetShownRows(FrameList *list, int shownRows);
 void FrameList_SetKeyMask(FrameList *list, u32 keyMask);
 void FrameList_ScrollBlocking(FrameList *list, int count);
 u32 FrameList_GetScrollFrames(FrameList *list);
-BlinkPalAnm *FrameList_GetBlinkAnim(FrameList *list);
+BlinkPaletteAnim *FrameList_GetBlinkAnim(FrameList *list);
 
 #endif // POKEBW2_APP_UI_UI_FRAME_LIST_H

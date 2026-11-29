@@ -61,8 +61,8 @@ typedef struct {
     GameSystem *gsys;
     u32 unk04;
     VecFx32 pos;
-    ActorMsgWin *messageWindow;
-    StrBuf *stringBuffer;
+    ActorMessageWindow *messageWindow;
+    StringBuf *stringBuffer;
     u16 actorId;
     u8 unk1E[0xca];
 } BSubwayTrainerMessageData;
@@ -79,13 +79,13 @@ typedef struct {
 
 typedef struct {
     GameData *gameData;
-    BtlSetup *setup;
+    BattleSetup *setup;
     void *nameInputEncounterWork;
 } BSubwayCommBattleParam;
 
 typedef struct {
     GameSystem *gsys;
-    BtlSetup *setup;
+    BattleSetup *setup;
     void *nameInputEncounterWork;
     BSubwayCommBattleParam param;
     u8 unk18[0x24];
@@ -94,7 +94,7 @@ typedef struct {
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    BtlSetup *setup;
+    BattleSetup *setup;
     void *nameInputEncounterWork;
 } BSubwayBattleData;
 
@@ -102,8 +102,8 @@ typedef struct {
     GameSystem *gsys;
     u32 unk04;
     VecFx32 pos;
-    ActorMsgWin *messageWindow;
-    StrBuf *stringBuffer;
+    ActorMessageWindow *messageWindow;
+    StringBuf *stringBuffer;
 } BSubwayLeaderMessageData;
 
 static BOOL BSubwayCommBattleProc_Init(GameProc *proc, u32 *state, void *param, void *work);
@@ -116,7 +116,7 @@ static const GameProcFunctions BATTLE_SUBWAY_COMM_BATTLE_PROC_FUNCTIONS = {
     BSubwayCommBattleProc_Exit,
 };
 
-static GameEvent *EventBSubwayCommBattle_CreateFromScriptWork(BSubwayScrWork *bsw, GameSystem *gsys, Field *field);
+static GameEvent *EventBSubwayCommBattle_CreateFromScriptWork(BSubwayScriptWork *bsw, GameSystem *gsys, Field *field);
 
 // EventBSubwayPokemonSelect_Callback's steps: the field's fade out and close, the party screen, the field's opening and
 // fade in, which read the picks and result, and the end
@@ -166,9 +166,9 @@ static GameEventReturnCode EventBSubwayPokemonSelect_Callback(GameEvent *event, 
     return GAMEEVENT_CONTINUE;
 }
 
-static inline void InitSummaryParam(BSubwayPokemonSelectData *data, PokeParty *party, GameData *gameData) {
+static inline void InitSummaryParam(BSubwayPokemonSelectData *data, PokemonParty *party, GameData *gameData) {
     PokemonStatusParam *param = &data->summaryParam;
-    PokeDexSave *pokedex = GameData_GetPokedex(gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
 
     MI_CpuFill8(param, 0, sizeof(PokemonStatusParam));
     param->party = party;
@@ -180,12 +180,12 @@ static inline void InitSummaryParam(BSubwayPokemonSelectData *data, PokeParty *p
     param->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
 }
 
-GameEvent *EventBSubwayPokemonSelect_Create(BSubwayScrWork *bsw, GameSystem *gsys, u8 rental) {
+GameEvent *EventBSubwayPokemonSelect_Create(BSubwayScriptWork *bsw, GameSystem *gsys, u8 rental) {
     Field *field;
     GameEvent *event;
     GameData *gameData;
     BSubwayPokemonSelectData *data;
-    PokeParty *party;
+    PokemonParty *party;
     u32 regulationId;
     PokemonListParam *partyParam;
     u32 mode;
@@ -228,7 +228,7 @@ GameEvent *EventBSubwayPokemonSelect_Create(BSubwayScrWork *bsw, GameSystem *gsy
     return event;
 }
 
-GameEvent *EventBSubwayBattle_Create(BSubwayScrWork *bsw, GameSystem *gsys, Field *field) {
+GameEvent *EventBSubwayBattle_Create(BSubwayScriptWork *bsw, GameSystem *gsys, Field *field) {
     BattleRecord_Init(HEAPID_GAMEEVENT);
     bsw->battleSetup = BattleSubwayScript_CreateBattleSetup(bsw, gsys);
     if (bsw->playMode == BATTLE_SUBWAY_MODE_COMM_MULTI || bsw->playMode == BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI) {
@@ -272,15 +272,15 @@ static GameEventReturnCode EventBSubwayTrainerMessage_Callback(GameEvent *event,
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gsys, int index, u16 actorId,
+GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScriptWork *bsw, GameSystem *gsys, int index, u16 actorId,
                                              u8 windowPosition) {
     GameEvent *event;
     GameData *gameData;
-    FieldMsgBG *messageBGSystem;
+    FieldMessageBG *messageBGSystem;
     Field *field;
     BSubwayTrainerMessageData *data;
-    PMSData *message;
-    MsgData *messageData;
+    EasyChatData *message;
+    MessageData *messageData;
     u16 messageId;
     FieldCamera *camera;
     VecFx32 offset;
@@ -454,7 +454,8 @@ static GameEventReturnCode EventBSubwayCommBattleProc_Callback(GameEvent *event,
     return GAMEEVENT_CONTINUE;
 }
 
-static GameEvent *EventBSubwayCommBattleProc_Create(GameSystem *gsys, BtlSetup *setup, void *nameInputEncounterWork) {
+static GameEvent *EventBSubwayCommBattleProc_Create(GameSystem *gsys, BattleSetup *setup,
+                                                    void *nameInputEncounterWork) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBSubwayCommBattleProc_Callback, sizeof(BSubwayCommBattleData));
     BSubwayCommBattleData *data = GameEvent_GetData(event);
 
@@ -531,7 +532,7 @@ static GameEventReturnCode EventBSubwayCommBattle_Callback(GameEvent *event, u32
     return GAMEEVENT_CONTINUE;
 }
 
-static GameEvent *EventBSubwayCommBattle_Create(GameSystem *gsys, Field *field, BtlSetup *setup,
+static GameEvent *EventBSubwayCommBattle_Create(GameSystem *gsys, Field *field, BattleSetup *setup,
                                                 void *nameInputEncounterWork) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBSubwayCommBattle_Callback, sizeof(BSubwayBattleData));
     BSubwayBattleData *data = GameEvent_GetData(event);
@@ -543,7 +544,7 @@ static GameEvent *EventBSubwayCommBattle_Create(GameSystem *gsys, Field *field, 
     return event;
 }
 
-static GameEvent *EventBSubwayCommBattle_CreateFromScriptWork(BSubwayScrWork *bsw, GameSystem *gsys, Field *field) {
+static GameEvent *EventBSubwayCommBattle_CreateFromScriptWork(BSubwayScriptWork *bsw, GameSystem *gsys, Field *field) {
     return EventBSubwayCommBattle_Create(gsys, field, bsw->battleSetup,
                                          BattleSubwayScript_GetNameInputEncounterWork(bsw));
 }
@@ -576,11 +577,11 @@ static GameEventReturnCode EventBSubwayLeaderMessage_Callback(GameEvent *event, 
 GameEvent *EventBSubwayLeaderMessage_Create(GameSystem *gsys, u16 index, u16 actorId) {
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventBSubwayLeaderMessage_Callback, sizeof(BSubwayLeaderMessageData));
     BSubwayLeaderMessageData *data = GameEvent_GetData(event);
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     FieldActor *player;
     u8 windowPosition;
     FieldCamera *camera;

@@ -15,15 +15,15 @@
 typedef struct PdcWork PdcWork;
 
 // Overlay 172
-PdcWork *PdcWork_Create(GameData *gameData, PartyPkm *pkm, BtlFieldStatus *status, PlayerInfo *playerInfo, BagSave *bag,
-                        TrainerDataSave *trainerData, PokeDexSave *pokedex, HeapID heapId);
+PdcWork *PdcWork_Create(GameData *gameData, PartyPkm *pkm, BattleFieldStatus *status, PlayerInfo *playerInfo,
+                        BagSave *bag, TrainerDataSave *trainerData, PokemonDexSave *pokedex, HeapID heapId);
 GameData *PdcWork_GetGameData(const PdcWork *work);
 PartyPkm *PdcWork_GetPkm(const PdcWork *work);
-BtlFieldStatus *PdcWork_GetFieldStatus(const PdcWork *work);
+BattleFieldStatus *PdcWork_GetFieldStatus(const PdcWork *work);
 PlayerInfo *PdcWork_GetPlayerInfo(const PdcWork *work);
 BagSave *PdcWork_GetBag(const PdcWork *work);
 TrainerDataSave *PdcWork_GetTrainerData(const PdcWork *work);
-PokeDexSave *PdcWork_GetPokedex(const PdcWork *work);
+PokemonDexSave *PdcWork_GetPokedex(const PdcWork *work);
 // Whether the Pokémon was caught
 BOOL PdcWork_IsCaught(const PdcWork *work);
 

@@ -13,7 +13,7 @@
 
 // What the name's part is created with: the OAM system of its text, the text's palette and the print queue
 typedef struct {
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     u16 palette;
     PrintQueue *printQueue;
 } PlaceNameTextSetup;
@@ -29,7 +29,7 @@ typedef struct {
 typedef struct {
     Font *font;
     u16 zoneId;
-    StrBuf *name;
+    StringBuf *name;
 } PlaceNameTextParam;
 
 // The parts, by type

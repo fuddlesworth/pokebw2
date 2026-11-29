@@ -111,8 +111,9 @@ static int Deposit_SubSequenceMessageWait(WorldTradeWork *work);
 static u16 Deposit_GetSexBaseColor(int sex);
 static u16 Deposit_GetSexColor(int sex, u16 color);
 static void Deposit_DepositPokemonDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *work);
-static int Deposit_PokemonNameSortListMake(ListMenuOption **menuList, MsgData *monsNameManager, MsgData *messageManager,
-                                           u16 *table, u8 *sinnoh, int num, int select, PokeDexSave *dex);
+static int Deposit_PokemonNameSortListMake(ListMenuOption **menuList, MessageData *monsNameManager,
+                                           MessageData *messageManager, u16 *table, u8 *sinnoh, int num, int select,
+                                           PokemonDexSave *dex);
 static u32 Deposit_BmpListMain(BmpMenuList *list, u16 *positionBackup);
 
 static int (*sDepositSubSequenceTable[])(WorldTradeWork *work) = {
@@ -226,8 +227,8 @@ int WorldTrade_Deposit_End(WorldTradeWork *work, int seq) {
 }
 
 static void Deposit_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageManager, messageNumber);
-    BmpWin *win;
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageManager, messageNumber);
+    BmpWindow *win;
 
     GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, str);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
@@ -347,7 +348,7 @@ static void Deposit_BgGraphicSet(WorldTradeWork *work) {
 }
 
 static void Deposit_BmpWindowInit(WorldTradeWork *work) {
-    BmpWin *win;
+    BmpWindow *win;
     int i;
 
     work->messageWindow = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
@@ -689,9 +690,9 @@ static u16 Deposit_GetSexBaseColor(int sex) {
     return 0;
 }
 
-void WorldTrade_PokemonNamePrint(BmpWin *win, MsgData *nameManager, int monsno, int flag, int y, u16 color,
+void WorldTrade_PokemonNamePrint(BmpWindow *win, MessageData *nameManager, int monsno, int flag, int y, u16 color,
                                  WorldTradePrint *print) {
-    StrBuf *str;
+    StringBuf *str;
 
     if (monsno != 0) {
         str = GFL_MessageDataLoadStringBufferNew(nameManager, monsno);
@@ -700,9 +701,9 @@ void WorldTrade_PokemonNamePrint(BmpWin *win, MsgData *nameManager, int monsno, 
     }
 }
 
-void WorldTrade_PokemonNamePrintNoPut(BmpWin *win, MsgData *nameManager, int monsno, int y, u16 color,
+void WorldTrade_PokemonNamePrintNoPut(BmpWindow *win, MessageData *nameManager, int monsno, int y, u16 color,
                                       WorldTradePrint *print) {
-    StrBuf *str;
+    StringBuf *str;
 
     if (monsno != 0) {
         str = GFL_MessageDataLoadStringBufferNew(nameManager, monsno);
@@ -711,9 +712,9 @@ void WorldTrade_PokemonNamePrintNoPut(BmpWin *win, MsgData *nameManager, int mon
     }
 }
 
-void WorldTrade_CountryPrint(BmpWin *win, MsgData *nameManager, MsgData *messageManager, int countryCode, int flag,
-                             int y, u16 color, WorldTradePrint *print) {
-    StrBuf *str;
+void WorldTrade_CountryPrint(BmpWindow *win, MessageData *nameManager, MessageData *messageManager, int countryCode,
+                             int flag, int y, u16 color, WorldTradePrint *print) {
+    StringBuf *str;
 
     if (countryCode != 0) {
         str = GFL_MessageDataLoadStringBufferNew(nameManager, countryCode);
@@ -736,9 +737,9 @@ static u16 Deposit_GetSexColor(int sex, u16 color) {
     return color;
 }
 
-void WorldTrade_SexPrint(BmpWin *win, MsgData *messageManager, int sex, int flag, int y, int printFlag, u16 color,
-                         WorldTradePrint *print) {
-    StrBuf *str;
+void WorldTrade_SexPrint(BmpWindow *win, MessageData *messageManager, int sex, int flag, int y, int printFlag,
+                         u16 color, WorldTradePrint *print) {
+    StringBuf *str;
 
     if (flag == 0 && sex == SEARCH_GENDER_ANY) {
         return;
@@ -753,9 +754,9 @@ void WorldTrade_SexPrint(BmpWin *win, MsgData *messageManager, int sex, int flag
     GFL_StringBufFree(str);
 }
 
-void WorldTrade_SexPrintNoPut(BmpWin *win, MsgData *messageManager, int sex, int flag, int x, int y, u16 color,
+void WorldTrade_SexPrintNoPut(BmpWindow *win, MessageData *messageManager, int sex, int flag, int x, int y, u16 color,
                               WorldTradePrint *print) {
-    StrBuf *str;
+    StringBuf *str;
 
     if (flag == 0 && sex == SEARCH_GENDER_ANY) {
         return;
@@ -765,7 +766,7 @@ void WorldTrade_SexPrintNoPut(BmpWin *win, MsgData *messageManager, int sex, int
     GFL_StringBufFree(str);
 }
 
-void WorldTrade_WantLevelPrint(BmpWin *win, MsgData *messageManager, int level, int flag, int y, u16 color,
+void WorldTrade_WantLevelPrint(BmpWindow *win, MessageData *messageManager, int level, int flag, int y, u16 color,
                                int tableSelect, WorldTradePrint *print) {
     WorldTrade_WantLevelPrint_XY(win, messageManager, level, flag, 0, y, color, tableSelect, print);
 }
@@ -788,9 +789,9 @@ static const WorldTradeLevelTerm sLevelMinMaxTable[LEVEL_SELECT_NUMBER] = {
     { 0x8c, 50, 0 }, { 0x8d, 60, 0 }, { 0x8e, 70, 0 }, { 0x8f, 80, 0 }, { 0x90, 90, 0 }, { 0x91, 100, 100 },
 };
 
-void WorldTrade_WantLevelPrint_XY(BmpWin *win, MsgData *messageManager, int level, int flag, int x, int y, u16 color,
-                                  int tableSelect, WorldTradePrint *print) {
-    StrBuf *str;
+void WorldTrade_WantLevelPrint_XY(BmpWindow *win, MessageData *messageManager, int level, int flag, int x, int y,
+                                  u16 color, int tableSelect, WorldTradePrint *print) {
+    StringBuf *str;
     const WorldTradeLevelTerm *table;
 
     if (level == -1) {
@@ -805,9 +806,9 @@ void WorldTrade_WantLevelPrint_XY(BmpWin *win, MsgData *messageManager, int leve
     GFL_StringBufFree(str);
 }
 
-void WorldTrade_PokemonWantPrint(MsgData *messageManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
-                                 int monsno, int sex, int level, WorldTradePrint *print) {
-    StrBuf *str;
+void WorldTrade_PokemonWantPrint(MessageData *messageManager, MessageData *monsNameManager, WordSet *wordSet,
+                                 BmpWindow **win, int monsno, int sex, int level, WorldTradePrint *print) {
+    StringBuf *str;
     BOOL printSex = TRUE;
     int i;
 
@@ -832,9 +833,9 @@ void WorldTrade_PokemonWantPrint(MsgData *messageManager, MsgData *monsNameManag
     GFL_StringBufFree(str);
 }
 
-void WorldTrade_MyPokemonWantPrint(MsgData *messageManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
-                                   int monsno, int sex, int level, WorldTradePrint *print) {
-    StrBuf *str;
+void WorldTrade_MyPokemonWantPrint(MessageData *messageManager, MessageData *monsNameManager, WordSet *wordSet,
+                                   BmpWindow **win, int monsno, int sex, int level, WorldTradePrint *print) {
+    StringBuf *str;
     BOOL printSex = TRUE;
     int i;
 
@@ -858,12 +859,12 @@ void WorldTrade_MyPokemonWantPrint(MsgData *messageManager, MsgData *monsNameMan
     GFL_StringBufFree(str);
 }
 
-void WorldTrade_PokemonInfoPrint(MsgData *messageManager, WordSet *wordSet, BmpWin **win, BoxPkm *pkm,
+void WorldTrade_PokemonInfoPrint(MessageData *messageManager, WordSet *wordSet, BmpWindow **win, BoxPkm *pkm,
                                  Dpw_Tr_PokemonDataSimple *post, WorldTradePrint *print) {
-    StrBuf *title;
-    StrBuf *levelString;
-    StrBuf *name = GFL_StringBufCreate(11, HEAPID_WORLDTRADE);
-    StrBuf *sexString = GFL_StringBufCreate(11, HEAPID_WORLDTRADE);
+    StringBuf *title;
+    StringBuf *levelString;
+    StringBuf *name = GFL_StringBufCreate(11, HEAPID_WORLDTRADE);
+    StringBuf *sexString = GFL_StringBufCreate(11, HEAPID_WORLDTRADE);
     u32 showSex;
     int level;
     int sex;
@@ -980,8 +981,9 @@ static void Deposit_DepositPokemonDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *wor
     dtd->wantSimple = work->want;
 }
 
-static int Deposit_PokemonNameSortListMake(ListMenuOption **menuList, MsgData *monsNameManager, MsgData *messageManager,
-                                           u16 *table, u8 *sinnoh, int num, int select, PokeDexSave *dex) {
+static int Deposit_PokemonNameSortListMake(ListMenuOption **menuList, MessageData *monsNameManager,
+                                           MessageData *messageManager, u16 *table, u8 *sinnoh, int num, int select,
+                                           PokemonDexSave *dex) {
     int count = 0;
     int start = sNameHeadTable[select];
     int max = sNameHeadTable[select + 1] - start;
@@ -1003,9 +1005,9 @@ static int Deposit_PokemonNameSortListMake(ListMenuOption **menuList, MsgData *m
     return count + 1;
 }
 
-BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *work, ListMenuOption **menuList, BmpWin *win,
-                                            MsgData *messageManager, MsgData *monsNameManager,
-                                            WorldTradeDepositWork *dw, PokeDexSave *dex) {
+BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *work, ListMenuOption **menuList, BmpWindow *win,
+                                            MessageData *messageManager, MessageData *monsNameManager,
+                                            WorldTradeDepositWork *dw, PokemonDexSave *dex) {
     BmpMenuListHeader header;
     int head;
     int num;
@@ -1022,7 +1024,7 @@ BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *work, ListMenuOption
                               work->selectListPosition.namePosition[head], HEAPID_WORLDTRADE);
 }
 
-int WorldTrade_LevelListAdd(ListMenuOption **menuList, MsgData *messageManager, int tableSelect) {
+int WorldTrade_LevelListAdd(ListMenuOption **menuList, MessageData *messageManager, int tableSelect) {
     int i;
     int num;
     const WorldTradeLevelTerm *table;
@@ -1103,7 +1105,7 @@ int WorldTrade_NationSortListNumberGet(int start, int *number) {
     return 0;
 }
 
-int WorldTrade_NationSortListMake(ListMenuOption **menuList, MsgData *countryNameManager, int start) {
+int WorldTrade_NationSortListMake(ListMenuOption **menuList, MessageData *countryNameManager, int start) {
     int first;
     int num = WorldTrade_NationSortListNumberGet(start, &first);
     int i;

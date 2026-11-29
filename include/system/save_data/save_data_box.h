@@ -46,8 +46,8 @@ void saveLastOpenedBoxIdx(BoxSaveAccessor *boxes, u32 box);
 u32 getBoxNumberFromIdx(BoxSaveAccessor *boxes, u32 box);
 void BoxSaveAccessor_SetWallpaper(BoxSaveAccessor *boxes, u32 box, u32 wallpaper);
 // Copies a box's name into a string, and back
-void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 box, StrBuf *str);
-void getBoxNameFromStringBuffer(BoxSaveAccessor *boxes, u32 box, StrBuf *name);
+void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 box, StringBuf *str);
+void getBoxNameFromStringBuffer(BoxSaveAccessor *boxes, u32 box, StringBuf *name);
 u32 howManyPokesInGeneralAreInBox(BoxSaveAccessor *boxes, u32 box);
 u32 howManyTotalPokesAreInBoxes(BoxSaveAccessor *boxes);
 // Without the eggs
@@ -92,9 +92,9 @@ u32 BattleBoxSave_GetSize(void);
 void BattleBoxSave_Init(BattleBoxSave *battleBox);
 BattleBoxSave *getBattleBox(SaveControl *save);
 // Allocates a party of the battle box's Pokémon
-PokeParty *convertBoxedPokemonSetToParty(BattleBoxSave *battleBox, HeapID heapId);
+PokemonParty *convertBoxedPokemonSetToParty(BattleBoxSave *battleBox, HeapID heapId);
 // Store the party in the Battle Box
-void copySelectedPkmToBattleBlk(BattleBoxSave *battleBox, PokeParty *party);
+void copySelectedPkmToBattleBlk(BattleBoxSave *battleBox, PokemonParty *party);
 // Whether the battle box has a Pokémon
 BOOL BattleBoxSave_HasPkm(BattleBoxSave *battleBox);
 // Sets the flags of the mask in the battle box, and clears them

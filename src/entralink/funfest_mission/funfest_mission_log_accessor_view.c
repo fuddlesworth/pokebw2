@@ -83,7 +83,7 @@ BOOL FunfestMissionLogFV_GetEntry(FunfestMissionLog *log, FunfestMissionLogEntry
     return TRUE;
 }
 
-u16 FunfestMissionLogFV_GetPassPower(FunfestMissionPassPowers *passPowers, StrBuf *name, int *received) {
+u16 FunfestMissionLogFV_GetPassPower(FunfestMissionPassPowers *passPowers, StringBuf *name, int *received) {
     if (passPowers->own.passPower != PASS_POWER_NONE) {
         GFL_StringBufLoadFixedString(name, passPowers->own.name, NELEMS(passPowers->own.name));
         *received = passPowers->own.received;
@@ -109,7 +109,7 @@ void FunfestMissionLogFV_RemovePassPower(FunfestMissionPassPowers *passPowers, B
     }
 }
 
-void FunfestMissionLogEntryFV_GetText(FunfestMissionLogEntry *entry, StrBuf *dest) {
+void FunfestMissionLogEntryFV_GetText(FunfestMissionLogEntry *entry, StringBuf *dest) {
     GFL_StringBufLoadFixedString(dest, entry->text, NELEMS(entry->text));
 }
 
@@ -141,7 +141,7 @@ u16 FunfestMissionLogEntryFV_GetScore(FunfestMissionLogEntry *entry) {
 }
 
 void FunfestMissionLogEntryFV_SetWords(FunfestMissionLogEntry *entry, WordSet *wordSet, HeapID heapId) {
-    StrBuf *name;
+    StringBuf *name;
 
     GFL_WordSetClearAll(wordSet);
     name = GFL_StringBufCreate(11, HEAPID_TAIL(heapId));

@@ -20,31 +20,31 @@
 // The proc of the Xtransceiver's calls with the game's characters, named after the ROM's "local_tvt_sys.c": it makes
 // the parts every mode shares and runs the mode the parameters ask for
 
-struct LocalTvtSys {
+struct LocalXtransceiverSystem {
     u16 heapId;
-    LocalTvtScriptMode *scriptMode;
-    LocalTvtCallMode *callMode;
-    LocalTvtParam *param;
-    LocalTvtGraphic *graphic;
-    LocalTvtChara *character;
-    LocalTvtMessage *message;
-    LocalTvtBG *bg;
-    void (*initMode)(LocalTvtSys *sys);
-    BOOL (*mainMode)(LocalTvtSys *sys);
-    void (*exitMode)(LocalTvtSys *sys);
+    LocalXtransceiverScriptMode *scriptMode;
+    LocalXtransceiverCallMode *callMode;
+    LocalXtransceiverParam *param;
+    LocalXtransceiverGraphic *graphic;
+    LocalXtransceiverCharacter *character;
+    LocalXtransceiverMessage *message;
+    LocalXtransceiverBG *bg;
+    void (*initMode)(LocalXtransceiverSystem *sys);
+    BOOL (*mainMode)(LocalXtransceiverSystem *sys);
+    void (*exitMode)(LocalXtransceiverSystem *sys);
 };
 
 static BOOL LocalXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL LocalXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL LocalXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void LocalXtransceiverSystem_SetMode(LocalTvtSys *sys, u32 mode);
-static void LocalXtransceiverSystem_InitScriptMode(LocalTvtSys *sys);
-static BOOL LocalXtransceiverSystem_MainScriptMode(LocalTvtSys *sys);
-static void LocalXtransceiverSystem_ExitScriptMode(LocalTvtSys *sys);
-static void LocalXtransceiverSystem_InitCallMode(LocalTvtSys *sys);
-static void LocalXtransceiverSystem_InitCallSecretMode(LocalTvtSys *sys);
-static BOOL LocalXtransceiverSystem_MainCallMode(LocalTvtSys *sys);
-static void LocalXtransceiverSystem_ExitCallMode(LocalTvtSys *sys);
+static void LocalXtransceiverSystem_SetMode(LocalXtransceiverSystem *sys, u32 mode);
+static void LocalXtransceiverSystem_InitScriptMode(LocalXtransceiverSystem *sys);
+static BOOL LocalXtransceiverSystem_MainScriptMode(LocalXtransceiverSystem *sys);
+static void LocalXtransceiverSystem_ExitScriptMode(LocalXtransceiverSystem *sys);
+static void LocalXtransceiverSystem_InitCallMode(LocalXtransceiverSystem *sys);
+static void LocalXtransceiverSystem_InitCallSecretMode(LocalXtransceiverSystem *sys);
+static BOOL LocalXtransceiverSystem_MainCallMode(LocalXtransceiverSystem *sys);
+static void LocalXtransceiverSystem_ExitCallMode(LocalXtransceiverSystem *sys);
 
 const GameProcFunctions XTRANSCEIVER_PROC_FUNCTIONS = {
     LocalXtransceiver_ProcInit,
@@ -53,17 +53,17 @@ const GameProcFunctions XTRANSCEIVER_PROC_FUNCTIONS = {
 };
 
 static BOOL LocalXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    LocalTvtSys *sys;
-    LocalTvtParam *xtransceiverParam = param;
-    LocalTvtCharaSetup characterSetup;
+    LocalXtransceiverSystem *sys;
+    LocalXtransceiverParam *xtransceiverParam = param;
+    LocalXtransceiverCharacterSetup characterSetup;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_LOCAL_XTRANSCEIVER, 0x40000);
-    sys = GFL_ProcInitSubsystem(proc, sizeof(LocalTvtSys), HEAPID_LOCAL_XTRANSCEIVER);
+    sys = GFL_ProcInitSubsystem(proc, sizeof(LocalXtransceiverSystem), HEAPID_LOCAL_XTRANSCEIVER);
     // Without parameters it runs on its own, as a debug start would
     if (xtransceiverParam == NULL) {
         InitZoneDataSystem(HEAPID_USER);
         xtransceiverParam =
-            GFL_HeapAllocate(HEAPID_LOCAL_XTRANSCEIVER, sizeof(LocalTvtParam), FALSE, "local_tvt_sys.c", 104);
+            GFL_HeapAllocate(HEAPID_LOCAL_XTRANSCEIVER, sizeof(LocalXtransceiverParam), FALSE, "local_tvt_sys.c", 104);
         xtransceiverParam->gameData = GameData_Create(HEAPID_USER);
         xtransceiverParam->scriptId = 1;
         if (GCTX_HIDGetHeldKeys() & PAD_BUTTON_R) {
@@ -90,7 +90,7 @@ static BOOL LocalXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, 
 }
 
 static BOOL LocalXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    LocalTvtSys *sys = work;
+    LocalXtransceiverSystem *sys = work;
 
     sys->exitMode(sys);
     LocalXtransceiverBG_Free(sys->bg);
@@ -108,7 +108,7 @@ static BOOL LocalXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, 
 }
 
 static BOOL LocalXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    LocalTvtSys *sys = work;
+    LocalXtransceiverSystem *sys = work;
     BOOL finished = sys->mainMode(sys);
 
     LocalXtransceiverMessage_Update(sys->message);
@@ -117,7 +117,7 @@ static BOOL LocalXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, 
     return finished == TRUE ? TRUE : FALSE;
 }
 
-static void LocalXtransceiverSystem_SetMode(LocalTvtSys *sys, u32 mode) {
+static void LocalXtransceiverSystem_SetMode(LocalXtransceiverSystem *sys, u32 mode) {
     switch (mode) {
     case LOCAL_XTRANSCEIVER_MODE_SCRIPT:
         sys->initMode = LocalXtransceiverSystem_InitScriptMode;
@@ -137,21 +137,21 @@ static void LocalXtransceiverSystem_SetMode(LocalTvtSys *sys, u32 mode) {
     }
 }
 
-static void LocalXtransceiverSystem_InitScriptMode(LocalTvtSys *sys) {
+static void LocalXtransceiverSystem_InitScriptMode(LocalXtransceiverSystem *sys) {
     sys->scriptMode = LocalXtransceiverScriptMode_Create(sys->heapId, sys->param->gsys, sys->param->gameData,
                                                          sys->param->scriptId, sys->character);
 }
 
-static BOOL LocalXtransceiverSystem_MainScriptMode(LocalTvtSys *sys) {
+static BOOL LocalXtransceiverSystem_MainScriptMode(LocalXtransceiverSystem *sys) {
     return LocalXtransceiverScriptMode_Main(sys->scriptMode);
 }
 
-static void LocalXtransceiverSystem_ExitScriptMode(LocalTvtSys *sys) {
+static void LocalXtransceiverSystem_ExitScriptMode(LocalXtransceiverSystem *sys) {
     LocalXtransceiverScriptMode_Free(sys->scriptMode);
 }
 
-static void LocalXtransceiverSystem_InitCallMode(LocalTvtSys *sys) {
-    LocalTvtCallModeSetup setup;
+static void LocalXtransceiverSystem_InitCallMode(LocalXtransceiverSystem *sys) {
+    LocalXtransceiverCallModeSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.gameData = sys->param->gameData;
@@ -163,8 +163,8 @@ static void LocalXtransceiverSystem_InitCallMode(LocalTvtSys *sys) {
     sys->callMode = LocalXtransceiverCallMode_Create(&setup, sys->heapId);
 }
 
-static void LocalXtransceiverSystem_InitCallSecretMode(LocalTvtSys *sys) {
-    LocalTvtCallModeSetup setup;
+static void LocalXtransceiverSystem_InitCallSecretMode(LocalXtransceiverSystem *sys) {
+    LocalXtransceiverCallModeSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.gameData = sys->param->gameData;
@@ -176,10 +176,10 @@ static void LocalXtransceiverSystem_InitCallSecretMode(LocalTvtSys *sys) {
     sys->callMode = LocalXtransceiverCallMode_Create(&setup, sys->heapId);
 }
 
-static BOOL LocalXtransceiverSystem_MainCallMode(LocalTvtSys *sys) {
+static BOOL LocalXtransceiverSystem_MainCallMode(LocalXtransceiverSystem *sys) {
     return LocalXtransceiverCallMode_Main(sys->callMode);
 }
 
-static void LocalXtransceiverSystem_ExitCallMode(LocalTvtSys *sys) {
+static void LocalXtransceiverSystem_ExitCallMode(LocalXtransceiverSystem *sys) {
     LocalXtransceiverCallMode_Free(sys->callMode);
 }

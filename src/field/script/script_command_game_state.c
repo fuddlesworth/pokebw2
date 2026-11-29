@@ -301,7 +301,7 @@ BOOL ScriptCommand_GameState_MapReplaceIsEventSet(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_GameState_PokemonDexRegist(VM *vm, FieldScriptEnv *env) {
-    PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
+    PokemonDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u16 kind = ScriptReadAny(vm, env);
     u16 species = ScriptReadAny(vm, env);
@@ -320,7 +320,7 @@ BOOL ScriptCommand_GameState_PokemonDexRegist(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_GameState_PokemonDexIsRegist(VM *vm, FieldScriptEnv *env) {
-    PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
+    PokemonDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     u16 kind = ScriptReadAny(vm, env);
     u16 species = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
@@ -340,7 +340,7 @@ BOOL ScriptCommand_GameState_PokemonDexIsRegist(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_GameState_PokemonDexGetCount(VM *vm, FieldScriptEnv *env) {
-    PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
+    PokemonDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     u16 kind = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
 
@@ -359,7 +359,7 @@ BOOL ScriptCommand_GameState_PokemonDexGetCount(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_GameState_PokemonDexGiveNational(VM *vm, FieldScriptEnv *env) {
-    PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
+    PokemonDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     PokemonDex_EnableHabitatList(pokedex);
     PokemonDex_SetNationalObtained(pokedex);
     return FALSE;
@@ -367,19 +367,19 @@ BOOL ScriptCommand_GameState_PokemonDexGiveNational(VM *vm, FieldScriptEnv *env)
 
 BOOL ScriptCommand_GameState_PokemonDexHaveNational(VM *vm, FieldScriptEnv *env) {
     u16 *value = ScriptReadVar(vm, env);
-    PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
+    PokemonDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     *value = PokemonDex_IsNationalObtained(pokedex);
     return FALSE;
 }
 
 BOOL ScriptCommand_GameState_PokemonDexEnable(VM *vm, FieldScriptEnv *env) {
-    PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
+    PokemonDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     givePlayerPokedex(pokedex);
     return FALSE;
 }
 
 BOOL ScriptCommand_GameState_PokemonDexEnableHabitatList(VM *vm, FieldScriptEnv *env) {
-    PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
+    PokemonDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     PokemonDex_EnableHabitatList(pokedex);
     return FALSE;
 }

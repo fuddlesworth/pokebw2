@@ -39,7 +39,7 @@ BOOL ScriptCommand_Buildmodel_PokecenPlayHealingSequence(VM *vm, FieldScriptEnv 
     u16 ballCount = ScriptReadAny(vm, env);
 
     Field_GetPlayer(GSYS_GetField(gsys));
-    ScriptWork_CallEvent(work, EventPokemonCenHeal_Create(gsys, ScriptWork_GetEvent(work), ballCount));
+    ScriptWork_CallEvent(work, EventPokemonCenterHeal_Create(gsys, ScriptWork_GetEvent(work), ballCount));
     return TRUE;
 }
 

@@ -216,7 +216,7 @@ struct ResearchGraph {
     ResearchCommon *common;
     HeapID heapId;
     Font *font;
-    MsgData *messageData[MESSAGE_DATA_COUNT];
+    MessageData *messageData[MESSAGE_DATA_COUNT];
     WordSet *wordSet;
     Queue *queue;
     u32 seq;
@@ -240,12 +240,12 @@ struct ResearchGraph {
     u8 percentageCount;
     u8 percentagesShown;
     TouchRect touchRects[TOUCH_RECT_COUNT];
-    PaletteAnime *animes[ANIM_COUNT];
+    PaletteAnim *animes[ANIM_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
     u32 objResource[OBJ_RESOURCE_COUNT];
     CellActorUnit *units[UNIT_COUNT];
     CellActor *actors[ACTOR_COUNT];
-    BmpOamSys *bmpOamSystem;
+    BmpOamSystem *bmpOamSystem;
     BmpOamActor *bmpOamActors[BMP_COUNT];
     GFLBitmap *bitmaps[BMP_COUNT];
     PaletteFade *paletteFade;
@@ -2063,9 +2063,9 @@ static void ResearchGraph_PrintAnswer(ResearchGraph *work) {
     u8 index;
     u32 total;
     u8 percent;
-    StrBuf *format;
-    StrBuf *name;
-    StrBuf *str;
+    StringBuf *format;
+    StringBuf *name;
+    StringBuf *str;
 
     if (!work->resultsShown || work->updating == TRUE) {
         BGFont_SetVisible(bgFont, FALSE);
@@ -2097,9 +2097,9 @@ static void ResearchGraph_PrintAnswer(ResearchGraph *work) {
 
 static void ResearchGraph_PrintPlayerAnswer(ResearchGraph *work) {
     u8 answerId;
-    StrBuf *format;
-    StrBuf *name;
-    StrBuf *str;
+    StringBuf *format;
+    StringBuf *name;
+    StringBuf *str;
 
     if (!work->resultsShown || !ResearchGraph_GetQuestionTotal(work)) {
         BGFont_SetVisible(work->bgFonts[BG_FONT_PLAYER_ANSWER], FALSE);
@@ -2124,8 +2124,8 @@ static void ResearchGraph_PrintTotal(ResearchGraph *work) {
     u32 stringId;
     u32 total;
     WordSet *wordSet;
-    StrBuf *format;
-    StrBuf *str;
+    StringBuf *format;
+    StringBuf *str;
 
     if (work->resultsShown) {
         switch (work->mode) {
@@ -3068,7 +3068,7 @@ static void ResearchGraph_DrawBitmaps(ResearchGraph *work) {
         if (entry->hasBase) {
             GFLBitmap *base = GFL_G2DIOLoadBitmap(entry->arcId, entry->fileId, FALSE, work->heapId);
             u16 color;
-            StrBuf *str;
+            StringBuf *str;
 
             GFL_BitmapCopyArea(base, work->bitmaps[i], 0, 0, 0, 0, entry->width * 8, entry->height * 8,
                                entry->backColor);
@@ -3092,7 +3092,7 @@ static void ResearchGraph_DrawButton(ResearchGraph *work) {
     int x, y;
     GFLBitmap *base;
     u16 color;
-    StrBuf *str;
+    StringBuf *str;
 
     base = GFL_G2DIOLoadBitmap(entry->arcId, entry->fileId, FALSE, work->heapId);
     for (y = 0; y < 3; y++) {
@@ -3237,7 +3237,7 @@ static u8 ResearchGraph_ClampU8(int value) {
 
 // Asks the beacon communication to end, so that it starts again
 static void ResearchGraph_RequestCommRestart(ResearchGraph *work) {
-    GameCommSys *comm = GSYS_GetGameCommSystem(ResearchGraph_GetGameSystem(work));
+    GameCommSystem *comm = GSYS_GetGameCommSystem(ResearchGraph_GetGameSystem(work));
 
     GameCommSystem_SetInResearchGraph(comm, TRUE);
     if (GameCommSystem_BootCheck(comm) == GAME_COMM_NO_INTRUDE) {

@@ -14,7 +14,7 @@
 
 struct BmpCursor {
     u32 type;
-    StrBuf *string;
+    StringBuf *string;
     GFLBitmap *bitmap;
 };
 

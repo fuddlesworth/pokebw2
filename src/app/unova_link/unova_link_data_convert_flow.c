@@ -377,7 +377,7 @@ static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, voi
     KeySystemWork *work = data;
     s32 result;
     BOOL hasSave;
-    StrBuf *str;
+    StringBuf *str;
 
     switch (*state) {
     case MEMORY_WIRELESS_STEP_CHECK_WIRELESS:
@@ -1456,8 +1456,8 @@ static void DataConvert_LinkSceneInit(void *data, HeapID heapId) {
                                             KeySystem_Text_PleaseInsertPokemonBlack_2, KEY_SYSTEM_MESSAGE_PRINT);
     } else {
         PlayerInfo *player = GetGameDataPlayerInfo(work->param->gameData);
-        StrBuf *src = GFL_MessageDataLoadStringBufferNew(work->messageData, KeySystem_Text_PleaseInsertPokemonBlack);
-        StrBuf *dest = GFL_StringBufCreate(337, heapId);
+        StringBuf *src = GFL_MessageDataLoadStringBufferNew(work->messageData, KeySystem_Text_PleaseInsertPokemonBlack);
+        StringBuf *dest = GFL_StringBufCreate(337, heapId);
 
         WordSetNumber(work->wordSet, 0, getTrainerID(player), 5, 2, TRUE);
         GFL_WordSetFormatStringBuffer(work->wordSet, dest, src);

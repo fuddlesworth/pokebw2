@@ -36,7 +36,7 @@ struct ResearchCommon {
     CellActorUnit *units[UNIT_COUNT];
     CellActor *actors[ACTOR_COUNT];
     PaletteFade *paletteFade;
-    PaletteAnime *animes[ANIM_COUNT];
+    PaletteAnim *animes[ANIM_COUNT];
     u32 previousSequence;
     u32 seq;
     BOOL touchMode;

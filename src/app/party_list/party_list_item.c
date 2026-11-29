@@ -35,13 +35,13 @@
 
 static u32 PokemonList_GetItemEffect(u16 item);
 static BOOL PokemonList_HasEffort(PartyPkm *pkm, u32 param, u16 item);
-static void PokemonList_ShowItemMessage(PokeListWork *work, u32 offset, void (*doneFunction)(PokeListWork *work));
-static void PokemonList_ItemHealDone(PokeListWork *work);
-static void PokemonList_ItemReviveDone(PokeListWork *work);
-static void PokemonList_ItemReviveNext(PokeListWork *work);
-static void PokemonList_ShowPkmMessage(PokeListWork *work, u32 messageId);
-static void PokemonList_ShowStatMessage(PokeListWork *work, u32 messageId, u16 stat);
-static void PokemonList_LevelUpMessageDone(PokeListWork *work);
+static void PokemonList_ShowItemMessage(PokemonListWork *work, u32 offset, void (*doneFunction)(PokemonListWork *work));
+static void PokemonList_ItemHealDone(PokemonListWork *work);
+static void PokemonList_ItemReviveDone(PokemonListWork *work);
+static void PokemonList_ItemReviveNext(PokemonListWork *work);
+static void PokemonList_ShowPkmMessage(PokemonListWork *work, u32 messageId);
+static void PokemonList_ShowStatMessage(PokemonListWork *work, u32 messageId, u16 stat);
+static void PokemonList_LevelUpMessageDone(PokemonListWork *work);
 
 // The stats in the order the level up shows them
 static const u16 sStatParams[] = {
@@ -195,7 +195,7 @@ static u32 PokemonList_GetItemEffect(u16 item) {
 }
 
 // Whether the item is used on one of the Pokémon's moves, which the menu picks
-BOOL PokemonList_IsItemForMove(PokeListWork *work, u16 item) {
+BOOL PokemonList_IsItemForMove(PokemonListWork *work, u16 item) {
     switch (PokemonList_GetItemEffect(item)) {
     case PARTY_LIST_ITEM_EFFECT_PP_UP:
         return TRUE;
@@ -210,7 +210,7 @@ BOOL PokemonList_IsItemForMove(PokeListWork *work, u16 item) {
 }
 
 // Whether the item is used on the whole party at once, as Sacred Ash is
-BOOL PokemonList_IsItemForParty(PokeListWork *work, u16 item) {
+BOOL PokemonList_IsItemForParty(PokemonListWork *work, u16 item) {
     if (GetItemParam(item, ITEM_PARAM_REVIVE_ALL, work->heapId)) {
         return TRUE;
     }
@@ -218,7 +218,7 @@ BOOL PokemonList_IsItemForParty(PokeListWork *work, u16 item) {
 }
 
 // The first Pokémon of the party that the item can be used on, or -1
-s32 PokemonList_FindItemTarget(PokeListWork *work) {
+s32 PokemonList_FindItemTarget(PokemonListWork *work) {
     u8 count = PokemonParty_GetPkmCount(work->param->party);
     u8 i;
 
@@ -233,7 +233,7 @@ s32 PokemonList_FindItemTarget(PokeListWork *work) {
 }
 
 // The message of the menu that picks a move for the item
-u32 PokemonList_GetItemMenuMessage(PokeListWork *work, u16 item) {
+u32 PokemonList_GetItemMenuMessage(PokemonListWork *work, u16 item) {
     switch (PokemonList_GetItemEffect(item)) {
     case PARTY_LIST_ITEM_EFFECT_PP_UP:
     case PARTY_LIST_ITEM_EFFECT_PP_MAX:
@@ -245,7 +245,7 @@ u32 PokemonList_GetItemMenuMessage(PokeListWork *work, u16 item) {
 }
 
 // Changes Arceus's type to the plate it holds
-void PokemonList_UpdateArceusForm(PokeListWork *work, PartyPkm *pkm, u16 item) {
+void PokemonList_UpdateArceusForm(PokemonListWork *work, PartyPkm *pkm, u16 item) {
     if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_ARCEUS) {
         u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         u16 type = _getTypeForPlate(item);
@@ -257,7 +257,7 @@ void PokemonList_UpdateArceusForm(PokeListWork *work, PartyPkm *pkm, u16 item) {
 }
 
 // Changes Genesect's form to the drive it holds
-void PokemonList_UpdateGenesectForm(PokeListWork *work, PartyPkm *pkm, u16 item) {
+void PokemonList_UpdateGenesectForm(PokemonListWork *work, PartyPkm *pkm, u16 item) {
     if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_GENESECT) {
         u32 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         u32 driveForm = PML_ItemGetGenesectDriveForme(item);
@@ -269,7 +269,8 @@ void PokemonList_UpdateGenesectForm(PokeListWork *work, PartyPkm *pkm, u16 item)
 }
 
 // Shows message 0x52 + offset with the item's name
-static void PokemonList_ShowItemMessage(PokeListWork *work, u32 offset, void (*doneFunction)(PokeListWork *work)) {
+static void PokemonList_ShowItemMessage(PokemonListWork *work, u32 offset,
+                                        void (*doneFunction)(PokemonListWork *work)) {
     work->param->result = PARTY_LIST_RESULT_ITEM_DONE;
     PokemonListMessage_CreateWordSet(work, work->message);
     PokemonListMessage_SetItemName(work, work->message, 0, work->param->item);
@@ -278,20 +279,20 @@ static void PokemonList_ShowItemMessage(PokeListWork *work, u32 offset, void (*d
 }
 
 // The item had no effect: the list ends
-void PokemonList_ShowItemUselessExit(PokeListWork *work) {
+void PokemonList_ShowItemUselessExit(PokemonListWork *work) {
     PokemonList_ShowItemMessage(work, PARTY_LIST_ITEM_MESSAGE_NO_EFFECT, PokemonList_MessageDoneExit);
 }
 
-void PokemonList_ShowItemUseless(PokeListWork *work) {
+void PokemonList_ShowItemUseless(PokemonListWork *work) {
     PokemonList_ShowItemMessage(work, PARTY_LIST_ITEM_MESSAGE_NO_EFFECT, PokemonList_MessageDoneSelect);
 }
 
-void PokemonList_ShowItemMessageSelect(PokeListWork *work, u32 offset) {
+void PokemonList_ShowItemMessageSelect(PokemonListWork *work, u32 offset) {
     PokemonList_ShowItemMessage(work, offset, PokemonList_MessageDoneSelect);
 }
 
 // Shows what the item did, and returns its effect
-u32 PokemonList_ShowItemResult(PokeListWork *work, u32 move) {
+u32 PokemonList_ShowItemResult(PokemonListWork *work, u32 move) {
     u32 effect = PokemonList_GetItemEffect(work->param->item);
 
     switch (effect) {
@@ -302,7 +303,7 @@ u32 PokemonList_ShowItemResult(PokeListWork *work, u32 move) {
         break;
     case PARTY_LIST_ITEM_EFFECT_LEVEL_UP: {
         u32 level = PokemonParty_GetLevel(work->pkm);
-        StrBuf *name;
+        StringBuf *name;
         u8 i;
 
         PokemonListMessage_CreateWordSet(work, work->message);
@@ -384,7 +385,7 @@ u32 PokemonList_ShowItemResult(PokeListWork *work, u32 move) {
     return effect;
 }
 
-static void PokemonList_ItemHealDone(PokeListWork *work) {
+static void PokemonList_ItemHealDone(PokemonListWork *work) {
     u16 hp = PokemonListPlate_GetHp(work, work->plates[work->cursorPos]);
 
     work->param->result = PARTY_LIST_RESULT_ITEM_DONE;
@@ -399,7 +400,7 @@ static void PokemonList_ItemHealDone(PokeListWork *work) {
     PokemonListMessage_FreeWordSet(work, work->message);
 }
 
-static void PokemonList_ItemReviveDone(PokeListWork *work) {
+static void PokemonList_ItemReviveDone(PokemonListWork *work) {
     work->param->result = PARTY_LIST_RESULT_ITEM_DONE;
     PokemonListMessage_CreateWordSet(work, work->message);
     PokemonListMessage_SetPkmName(work, work->message, 0, work->pkm);
@@ -412,7 +413,7 @@ static void PokemonList_ItemReviveDone(PokeListWork *work) {
 }
 
 // Revives the next fainted Pokémon, for an item used on the whole party
-static void PokemonList_ItemReviveNext(PokeListWork *work) {
+static void PokemonList_ItemReviveNext(PokemonListWork *work) {
     s32 pos = PokemonList_FindItemTarget(work);
 
     PokemonListMessage_Close(work, work->message);
@@ -425,7 +426,7 @@ static void PokemonList_ItemReviveNext(PokeListWork *work) {
     GFL_SoundSEPlay(SEQ_SE_RECOVERY);
 }
 
-static void PokemonList_LevelUpMessageDone(PokeListWork *work) {
+static void PokemonList_LevelUpMessageDone(PokemonListWork *work) {
     work->state = PARTY_LIST_STATE_LEVEL_UP;
     work->subState = PARTY_LIST_LEVELUP_DRAW_GAINS;
     work->param->learnIndex = 0;
@@ -433,14 +434,14 @@ static void PokemonList_LevelUpMessageDone(PokeListWork *work) {
 }
 
 // Called once the message of a move learned is read: on to the next move
-void PokemonList_LearnMessageDone(PokeListWork *work) {
+void PokemonList_LearnMessageDone(PokemonListWork *work) {
     work->state = PARTY_LIST_STATE_LEVEL_UP;
     work->subState = PARTY_LIST_LEVELUP_LEARN_MOVES;
 }
 
 // The level up: shows the stats' gains, then the stats, then teaches the moves learned at the level, and checks for
 // an evolution
-void PokemonList_UpdateLevelUp(PokeListWork *work) {
+void PokemonList_UpdateLevelUp(PokemonListWork *work) {
     switch (work->subState) {
     case PARTY_LIST_LEVELUP_DRAW_GAINS: {
         BOOL bigGain = FALSE;
@@ -453,9 +454,9 @@ void PokemonList_UpdateLevelUp(PokeListWork *work) {
         BmpWindow_Transfer(work->statsWindow);
         for (i = 0; i < 6; i++) {
             u32 gain = PokemonParty_GetParam(work->pkm, sStatParams[i], NULL) - work->previousStats[i];
-            StrBuf *name;
-            StrBuf *format;
-            StrBuf *str;
+            StringBuf *name;
+            StringBuf *format;
+            StringBuf *str;
             WordSet *wordSet;
             u16 width;
 
@@ -480,7 +481,7 @@ void PokemonList_UpdateLevelUp(PokeListWork *work) {
         }
         for (row = 0; row < 6; row++) {
             u8 x = bigGain == TRUE ? 72 : 80;
-            StrBuf *plus = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_51);
+            StringBuf *plus = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_51);
 
             PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->statsWindow), x, row * 16, plus,
                                   work->font, 0x440);
@@ -508,8 +509,8 @@ void PokemonList_UpdateLevelUp(PokeListWork *work) {
         GFL_BitmapFillArea(BmpWindow_GetBitmap(work->statsWindow), 80, 0, 32, 96, 15);
         for (i = 0; i < 6; i++) {
             u32 stat = PokemonParty_GetParam(work->pkm, sStatParams[i], NULL);
-            StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_52);
-            StrBuf *str = GFL_StringBufCreate(32, work->heapId);
+            StringBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_52);
+            StringBuf *str = GFL_StringBufCreate(32, work->heapId);
             WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
             u16 width;
 
@@ -595,7 +596,7 @@ static BOOL PokemonList_HasEffort(PartyPkm *pkm, u32 param, u16 item) {
     return result;
 }
 
-static void PokemonList_ShowPkmMessage(PokeListWork *work, u32 messageId) {
+static void PokemonList_ShowPkmMessage(PokemonListWork *work, u32 messageId) {
     work->param->result = PARTY_LIST_RESULT_ITEM_DONE;
     PokemonListMessage_CreateWordSet(work, work->message);
     PokemonListMessage_SetPkmName(work, work->message, 0, work->pkm);
@@ -603,7 +604,7 @@ static void PokemonList_ShowPkmMessage(PokeListWork *work, u32 messageId) {
     PokemonListMessage_FreeWordSet(work, work->message);
 }
 
-static void PokemonList_ShowStatMessage(PokeListWork *work, u32 messageId, u16 stat) {
+static void PokemonList_ShowStatMessage(PokemonListWork *work, u32 messageId, u16 stat) {
     work->param->result = PARTY_LIST_RESULT_ITEM_DONE;
     PokemonListMessage_CreateWordSet(work, work->message);
     PokemonListMessage_SetPkmName(work, work->message, 0, work->pkm);

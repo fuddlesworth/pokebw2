@@ -242,7 +242,7 @@ static void BattleRecorderMain_CoreFreeParam(void *param, void *data) {
 
 static void *BattleRecorderMain_BattleCreateParam(HeapID heapId, void *data, u32 preID) {
     BattleRecorderMainWork *work = data;
-    BtlSetup *setup = BattleSetup_Create(heapId);
+    BattleSetup *setup = BattleSetup_Create(heapId);
 
     BattleSetup_InitForRecord(setup, work->param->gameData, heapId);
     BattleRecord_LoadToolOverlay();
@@ -256,7 +256,7 @@ static void *BattleRecorderMain_BattleCreateParam(HeapID heapId, void *data, u32
 }
 
 static void BattleRecorderMain_BattleFreeParam(void *param, void *data) {
-    BtlSetup *setup = param;
+    BattleSetup *setup = param;
     BattleRecorderMainWork *work = data;
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(work->param->gameData);
 

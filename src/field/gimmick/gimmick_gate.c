@@ -98,7 +98,7 @@ struct GimmickGateWork {
     GameData *gameData;
     GameSystem *gameSystem;
     u32 initialized;
-    Elboard *board;
+    ElectronicBoard *board;
     u32 boardTime;
     GimmickGateZoneData *zoneData;
     GimmickGateBoardEntry *boardEntries;
@@ -127,7 +127,7 @@ void GimmickGate_FreeBoardEntries(GimmickGateWork *work);
 GimmickGateBoardEntry *GimmickGate_FindBoardEntry(GimmickGateWork *work);
 GimmickGateBoardEntry *GimmickGate_FindListEntry(GimmickGateWork *work);
 u32 GimmickGate_HasBoardEntry(GimmickGateWork *work);
-void GimmickGate_AddBoardMessage(GimmickGateWork *work, ElboardMessageArg *message, u32 kind,
+void GimmickGate_AddBoardMessage(GimmickGateWork *work, ElectronicBoardMessageArg *message, u32 kind,
                                  GimmickGateBoardEntry *entry);
 void GimmickGate_SetupMessages(GimmickGateWork *work);
 void GimmickGate_SetupDefaultMessages(GimmickGateWork *work);
@@ -358,7 +358,7 @@ GimmickGateWork *GimmickGate_CreateWork(Field *field) {
     u16 heapId;
     FieldExpObjSystem *system;
     GimmickGateWork *work;
-    ElboardInit init;
+    ElectronicBoardInit init;
 
     heapId = Field_GetHeapID(field);
     system = Field_GetExpObjSystem(field);
@@ -617,7 +617,7 @@ u32 GimmickGate_HasBoardEntry(GimmickGateWork *work) {
     return FALSE;
 }
 
-void GimmickGate_AddBoardMessage(GimmickGateWork *work, ElboardMessageArg *message, u32 kind,
+void GimmickGate_AddBoardMessage(GimmickGateWork *work, ElectronicBoardMessageArg *message, u32 kind,
                                  GimmickGateBoardEntry *entry) {
     ElectronicBoard_AddMessage(work->board, message);
     if (kind == GIMMICK_GATE_MESSAGE_ENTRY) {
@@ -677,7 +677,7 @@ void GimmickGate_SetupEntryMessages(GimmickGateWork *work) {
 
 void GimmickGate_AddDateMessage(GimmickGateWork *work) {
     WordSet *wordSet;
-    ElboardMessageArg arg;
+    ElectronicBoardMessageArg arg;
     RTCDate date;
 
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
@@ -697,17 +697,17 @@ void GimmickGate_AddDateMessage(GimmickGateWork *work) {
 }
 
 void GimmickGate_AddWeatherMessage(GimmickGateWork *work) {
-    ElboardMessageArg arg;
+    ElectronicBoardMessageArg arg;
     GimmickGateZoneList list;
     u32 message;
     WordSet *wordSet;
     WordSet *formatSet;
-    MsgData *placeMessages;
-    MsgData *weatherMessages;
-    StrBuf *placeName;
-    StrBuf *weatherName;
-    StrBuf *template;
-    StrBuf *formatted;
+    MessageData *placeMessages;
+    MessageData *weatherMessages;
+    StringBuf *placeName;
+    StringBuf *weatherName;
+    StringBuf *template;
+    StringBuf *formatted;
     s32 i;
     u8 weather;
 
@@ -765,9 +765,9 @@ void GimmickGate_AddWeatherMessage(GimmickGateWork *work) {
 void GimmickGate_AddSwarmMessage(GimmickGateWork *work) {
     u16 zone;
     WordSet *wordSet;
-    MsgData *messageData;
-    StrBuf *zoneName;
-    ElboardMessageArg arg;
+    MessageData *messageData;
+    StringBuf *zoneName;
+    ElectronicBoardMessageArg arg;
 
     zone = getSwarmLevelRangeFromData(work->gameData);
     if (zone == GIMMICK_GATE_ZONE_NONE ||
@@ -792,7 +792,7 @@ void GimmickGate_AddSwarmMessage(GimmickGateWork *work) {
 }
 
 void GimmickGate_AddWeekdayMessage3(GimmickGateWork *work) {
-    ElboardMessageArg arg;
+    ElectronicBoardMessageArg arg;
     RTCDate date;
 
     RTC_GetDate(&date);
@@ -829,7 +829,7 @@ void GimmickGate_AddWeekdayMessage3(GimmickGateWork *work) {
 }
 
 void GimmickGate_AddWeekdayMessage4(GimmickGateWork *work) {
-    ElboardMessageArg arg;
+    ElectronicBoardMessageArg arg;
     RTCDate date;
 
     RTC_GetDate(&date);
@@ -866,7 +866,7 @@ void GimmickGate_AddWeekdayMessage4(GimmickGateWork *work) {
 }
 
 void GimmickGate_AddWeekdayMessage5(GimmickGateWork *work) {
-    ElboardMessageArg arg;
+    ElectronicBoardMessageArg arg;
     RTCDate date;
 
     RTC_GetDate(&date);
@@ -903,7 +903,7 @@ void GimmickGate_AddWeekdayMessage5(GimmickGateWork *work) {
 }
 
 void GimmickGate_AddWeekdayMessage6(GimmickGateWork *work) {
-    ElboardMessageArg arg;
+    ElectronicBoardMessageArg arg;
     RTCDate date;
 
     RTC_GetDate(&date);
@@ -941,7 +941,7 @@ void GimmickGate_AddWeekdayMessage6(GimmickGateWork *work) {
 
 void GimmickGate_AddHallOfFameMessage(GimmickGateWork *work) {
     s32 count;
-    ElboardMessageArg arg;
+    ElectronicBoardMessageArg arg;
     u32 species[6];
     WordSet *wordSet;
     u32 message;
@@ -999,7 +999,7 @@ void GimmickGate_AddEntryMessages(GimmickGateWork *work) {
 }
 
 void GimmickGate_AddEntryMessage(GimmickGateWork *work, GimmickGateBoardEntry *entry, u32 index) {
-    ElboardMessageArg arg;
+    ElectronicBoardMessageArg arg;
 
     arg.animation = sMessageAnimations[index];
     arg.name = sBoardNames[index];
@@ -1110,7 +1110,7 @@ void GimmickGate_GetReportedWeatherZones(GimmickGateWork *work, GimmickGateZoneL
 }
 
 void GimmickGate_GetRoamerZones(GimmickGateWork *work, GimmickGateZoneList *list) {
-    EncountSave *save;
+    EncounterSave *save;
     u32 version;
     u32 slot;
     u32 weather;

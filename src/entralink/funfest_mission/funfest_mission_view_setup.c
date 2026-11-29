@@ -78,7 +78,7 @@ typedef struct {
     FunfestMissionView *view;
     GameEvent *next;
     int type;
-    // A FMISSION_VIEW_BUTTON_ for CALL_BUTTON, an AppTaskMenuWin for CALL_MENU_BUTTON
+    // A FMISSION_VIEW_BUTTON_ for CALL_BUTTON, an AppTaskMenuWindow for CALL_MENU_BUTTON
     u32 param;
 } FunfestMissionViewCallEvent;
 
@@ -346,7 +346,7 @@ enum {
 };
 
 static BOOL FunfestMissionViewSetup_CallMenuButton(FunfestMissionView *view, FunfestMissionViewCallEvent *call) {
-    AppTaskMenuWin *button = (AppTaskMenuWin *)call->param;
+    AppTaskMenuWindow *button = (AppTaskMenuWindow *)call->param;
 
     switch (call->seq) {
     case STEP_START_FLASH:

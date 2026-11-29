@@ -355,11 +355,11 @@ u8 GSYS_IsNetErrorPending(GameSystem *gsys) {
     return gsys->netErrorPending;
 }
 
-ISS *GameSystem_GetInteractiveSound(GameSystem *gsys) {
+INTERACTIVE_SOUND *GameSystem_GetInteractiveSound(GameSystem *gsys) {
     return gsys->interactiveSound;
 }
 
-GameCommSys *GSYS_GetGameCommSystem(GameSystem *gsys) {
+GameCommSystem *GSYS_GetGameCommSystem(GameSystem *gsys) {
     return gsys->comm;
 }
 
@@ -380,7 +380,7 @@ void GSYS_SetCGearOn(GameSystem *gsys, u32 value) {
 }
 
 static BOOL GSYS_CanBootGameComm(GameSystem *gsys) {
-    GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
     u16 zoneId = PlayerState_GetZoneID(GSYS_GetPlayerState(gsys));
 
     if (gsys->gameCommPaused == 0 && !IsZoneGameCommDisabled(zoneId) && !GFL_NetErrCheck() &&
@@ -393,7 +393,7 @@ static BOOL GSYS_CanBootGameComm(GameSystem *gsys) {
 }
 
 BOOL GSYS_TryBootGameComm(GameSystem *gsys) {
-    GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
 
     if (!GFL_NetIsInitialized() && !GameCommSystem_BootCheck(comm) && GSYS_CanBootGameComm(gsys) == TRUE) {
         GameCommSystem_Boot(comm, GAME_COMM_NO_BEACON_SEARCH, gsys);

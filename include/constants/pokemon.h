@@ -77,7 +77,7 @@
 #define PKM_PARAM_HIDDEN_ABILITY 0x71
 // The spare word of the data, which Gen 5 leaves unused
 #define PKM_PARAM_SPARE_WORD 0x72
-// The nickname, copied to or from a StrBuf
+// The nickname, copied to or from a StringBuf
 #define PKM_PARAM_NICKNAME 0x73
 // The nickname, copied to or from a u16 array
 #define PKM_PARAM_NICKNAME_RAW 0x74
@@ -138,7 +138,7 @@
 #define PKM_PARAM_NIDORAN_NICKNAME 0xad
 #define PKM_PARAM_TYPE1 0xae
 #define PKM_PARAM_TYPE2 0xaf
-// Not from swan: the nickname, set from a StrBuf and from a u16 array without changing whether the Pokémon has a
+// Not from swan: the nickname, set from a StringBuf and from a u16 array without changing whether the Pokémon has a
 // nickname
 #define PKM_PARAM_NICKNAME_KEEP_FLAG 0xb0
 #define PKM_PARAM_NICKNAME_RAW_KEEP_FLAG 0xb1

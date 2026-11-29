@@ -102,7 +102,7 @@ int MapReplace_GetEventByCond(u8 condition) {
 
 void MapReplace_LoadVariables(MapReplaceVariables *variables, GameSystem *gsys) {
     EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(gsys));
-    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *commSystem = GSYS_GetGameCommSystem(gsys);
     u8 season = GameSystem_GetSeason(gsys);
     s32 i;
 
@@ -167,6 +167,6 @@ BOOL GameData_IsMapReplaceEventSet(GameData *gameData, u16 uid) {
     return FALSE;
 }
 
-u32 GetLeaguePokemonCenReturnLocationIdx(void) {
+u32 GetLeaguePokemonCenterReturnLocationIdx(void) {
     return 1;
 }

@@ -64,7 +64,7 @@ static void BmpWindow_DrawFrameCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 p
     GFL_BGSystemFillScriptArea(bg, frameChar + 8, x + width, y + height, 1, 1, palette);
 }
 
-void BmpWindow_DrawFrame(BmpWin *window, u8 transfer, u16 frameChar, u8 framePalette) {
+void BmpWindow_DrawFrame(BmpWindow *window, u8 transfer, u16 frameChar, u8 framePalette) {
     u8 bg = BmpWindow_GetBGIndex(window);
 
     BmpWindow_DrawFrameCore(bg, BmpWindow_GetPositionX(window), BmpWindow_GetPositionY(window),
@@ -76,11 +76,11 @@ void BmpWindow_DrawFrame(BmpWin *window, u8 transfer, u16 frameChar, u8 framePal
     }
 }
 
-void BmpWindow_DrawFrameEndOfHeap(BmpWin *window, u8 transfer, u32 chars, u8 framePalette) {
+void BmpWindow_DrawFrameEndOfHeap(BmpWindow *window, u8 transfer, u32 chars, u8 framePalette) {
     BmpWindow_DrawFrame(window, transfer, CHAR_POSITION(chars), framePalette);
 }
 
-void BmpWindow_ClearFrame(BmpWin *window, u8 transfer) {
+void BmpWindow_ClearFrame(BmpWindow *window, u8 transfer) {
     u8 bg = BmpWindow_GetBGIndex(window);
 
     GFL_BGSystemFillScriptArea(bg, 0, BmpWindow_GetPositionX(window) - 1, BmpWindow_GetPositionY(window) - 1,

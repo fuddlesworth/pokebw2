@@ -94,8 +94,8 @@ typedef struct {
     Font *font;
     PrintQueue *printQueue;
     TCB *vblankTask;
-    MsgData *messageData;
-    BmpWin *windows[WINDOW_COUNT];
+    MessageData *messageData;
+    BmpWindow *windows[WINDOW_COUNT];
     BOOL printed[WINDOW_COUNT];
     u8 slideWait;
     u32 chars;
@@ -322,11 +322,11 @@ static void NationalPokedexAward_Unused(NationalPokedexAwardWork *work) {
 static void NationalPokedexAward_InitText(NationalPokedexAwardWork *work) {
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(work->param->gameData);
     u32 kanji = Config_GetKanji((Config *)getTrainerDataBlkAddress(GameData_GetSaveControl(work->param->gameData)));
-    StrBuf *stringBuffer;
-    StrBuf *certifies;
-    StrBuf *staff;
+    StringBuf *stringBuffer;
+    StringBuf *certifies;
+    StringBuf *staff;
     WordSet *wordSet;
-    StrBuf *format;
+    StringBuf *format;
     u16 textWidth;
     u16 windowWidth;
     s16 x;

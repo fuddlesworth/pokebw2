@@ -16,7 +16,7 @@
 typedef struct {
     u32 padding0;
     u32 movie;
-    StrBuf *title;
+    StringBuf *title;
     u32 gender;
 } PokestarTitleParam;
 

@@ -56,7 +56,7 @@ static void WorldTournamentPartyChoices_Pick(u16 *dest, WorldTournamentPartyChoi
                                              HeapID heapId);
 static void WorldTournamentParty_GetRentalFileRange(u32 tournament, u32 group, u16 *first, u16 *last);
 static u16 *WorldTournamentParty_CreateRentalFiles(u32 tournament, u32 group, HeapID heapId, u16 *count);
-static void WorldTournamentParty_MakeParty(WbtSystem *sys, PokeParty *party, u32 id, u8 iv, u8 count,
+static void WorldTournamentParty_MakeParty(WorldTournamentSystem *sys, PokemonParty *party, u32 id, u8 iv, u8 count,
                                            const u16 *species);
 
 // A random number below 0x10000, from rand, or from GFL_RandomLC without it
@@ -295,7 +295,7 @@ void WorldTournamentParty_PickFiles(u16 *dest, WorldTournamentPartyFilter *filte
     OS_GetTick();
 }
 
-static void WorldTournamentParty_MakeParty(WbtSystem *sys, PokeParty *party, u32 id, u8 iv, u8 count,
+static void WorldTournamentParty_MakeParty(WorldTournamentSystem *sys, PokemonParty *party, u32 id, u8 iv, u8 count,
                                            const u16 *species) {
     HeapID heapId = HEAPID_TAIL(sys->heapId);
     WorldTournamentPartyFilter *filter = WorldTournamentPartyFilter_Create(heapId, sys->tournament);
@@ -347,10 +347,11 @@ static void WorldTournamentParty_MakeParty(WbtSystem *sys, PokeParty *party, u32
 }
 
 // Makes the rental party
-void WorldTournamentParty_MakeRentalParty(WbtSystem *sys, u32 rentalMode, PlayerInfo *playerInfo, u16 placeName) {
+void WorldTournamentParty_MakeRentalParty(WorldTournamentSystem *sys, u32 rentalMode, PlayerInfo *playerInfo,
+                                          u16 placeName) {
     HeapID heapId;
-    StrBuf *name;
-    MsgData *messageData;
+    StringBuf *name;
+    MessageData *messageData;
     PartyPkm *pkm;
     int i;
 
@@ -373,7 +374,7 @@ void WorldTournamentParty_MakeRentalParty(WbtSystem *sys, u32 rentalMode, Player
 }
 
 // Makes the party of the player's opponent, without the species of the player's party
-void WorldTournamentParty_MakeOpponentParty(WbtSystem *sys) {
+void WorldTournamentParty_MakeOpponentParty(WorldTournamentSystem *sys) {
     u32 count = WorldTournamentSystem_GetEntryCount(sys);
     int n = PokemonParty_GetPkmCount(sys->playerParty);
     u8 iv = WorldTournamentEntrant_GetIv(WorldTournamentBattle_GetOpponent(sys));

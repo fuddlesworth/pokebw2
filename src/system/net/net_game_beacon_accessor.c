@@ -60,7 +60,7 @@ static u16 GameBeacon_GetItem(const GameBeacon *beacon);
 static u16 GameBeacon_GetMove(const GameBeacon *beacon);
 static u16 GameBeacon_GetGiftSpecies(const GameBeacon *beacon);
 static u16 GameBeacon_GetGiftItem(const GameBeacon *beacon);
-static void GameBeacon_GetNickname(const GameBeacon *beacon, StrBuf *dest);
+static void GameBeacon_GetNickname(const GameBeacon *beacon, StringBuf *dest);
 static u16 GameBeacon_GetTrainerID(const GameBeacon *beacon);
 static u32 GameBeacon_GetNumber3Long(const GameBeacon *beacon);
 static u16 GameBeacon_GetNumber3(const GameBeacon *beacon);
@@ -316,7 +316,7 @@ BOOL GameBeacon_IsGiftType(const GameBeacon *beacon) {
     return FALSE;
 }
 
-void GameBeacon_GetName(const GameBeacon *beacon, StrBuf *dest) {
+void GameBeacon_GetName(const GameBeacon *beacon, StringBuf *dest) {
     GFL_StringBufLoadFixedString(dest, beacon->name, 8);
 }
 
@@ -354,7 +354,7 @@ u8 GameBeacon_GetHobby(GameBeacon *beacon) {
     return answer;
 }
 
-void GameBeacon_GetCGearRecord(const GameBeacon *beacon, PMSData *dest) {
+void GameBeacon_GetCGearRecord(const GameBeacon *beacon, EasyChatData *dest) {
     dest->type = beacon->cgear0;
     dest->id = beacon->cgear1;
     dest->words[0] = beacon->cgear2;
@@ -424,12 +424,12 @@ u8 GameBeacon_GetMedalCount(const GameBeacon *beacon) {
     return beacon->medalCount;
 }
 
-void GameBeacon_GetGreeting(const GameBeacon *beacon, StrBuf *dest) {
+void GameBeacon_GetGreeting(const GameBeacon *beacon, StringBuf *dest) {
     GFL_StringBufClear(dest);
     GFL_StringBufLoadFixedString(dest, beacon->greeting, 9);
 }
 
-void GameBeacon_GetMessage(const GameBeacon *beacon, StrBuf *dest) {
+void GameBeacon_GetMessage(const GameBeacon *beacon, StringBuf *dest) {
     if (beacon->type != GAME_BEACON_TYPE_THANKS) {
         GFL_StringBufClear(dest);
         return;
@@ -437,7 +437,7 @@ void GameBeacon_GetMessage(const GameBeacon *beacon, StrBuf *dest) {
     GFL_StringBufLoadString(dest, beacon->payload.message.text);
 }
 
-void GameBeacon_GetTextMessage(const GameBeacon *beacon, StrBuf *dest) {
+void GameBeacon_GetTextMessage(const GameBeacon *beacon, StringBuf *dest) {
     if (beacon->type != GAME_BEACON_TYPE_PHRASE) {
         GFL_StringBufClear(dest);
         return;
@@ -549,7 +549,7 @@ u16 GameBeacon_GetGiftPassPower(const GameBeacon *beacon) {
 // Loads the nickname of the types that send one. The switch does nothing; its cases are the types whose format has
 // a nickname, and GAME_BEACON_TYPE_UNION_ROOM_RECEPTION is a guess, since the code only shows that the types from
 // GAME_BEACON_TYPE_LEVEL_UP to GAME_BEACON_TYPE_EGG_HATCHED are dense
-static void GameBeacon_GetNickname(const GameBeacon *beacon, StrBuf *dest) {
+static void GameBeacon_GetNickname(const GameBeacon *beacon, StringBuf *dest) {
     GFL_StringBufClear(dest);
     GFL_StringBufLoadFixedString(dest, beacon->payload.text, GAME_BEACON_TEXT_LEN + 1);
     switch (beacon->type) {
@@ -670,7 +670,7 @@ u8 GameBeacon_GetTypeIcon(int type) {
 }
 
 void GameBeacon_SetMessageWords(const GameBeacon *beacon, WordSet *wordSet, HeapID heapId) {
-    StrBuf *str;
+    StringBuf *str;
     u32 format;
     u8 tournament;
     u8 round;

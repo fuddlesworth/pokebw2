@@ -86,12 +86,12 @@ typedef struct {
     int fadeNextSequence;
     PrintWindow windows[POKEDEX_LIST_WIN_COUNT];
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     PrintQueue *printQueue;
     // The names of the list's items
-    StrBuf *names[POKEDEX_LIST_SPECIES_COUNT];
+    StringBuf *names[POKEDEX_LIST_SPECIES_COUNT];
     CellActorUnit *actorUnit;
     CellActor *actors[POKEDEX_LIST_OBJ_COUNT];
     u32 charResource[POKEDEX_LIST_CHAR_RESOURCE_COUNT];
@@ -116,7 +116,7 @@ typedef struct {
     // The touch bar's slide: the pixels left and the pixels a frame
     u16 frameMoveLeft;
     s16 frameMoveSpeed;
-    BlinkPalAnm *blinkAnim;
+    BlinkPaletteAnim *blinkAnim;
     BOOL blinkStopped;
 } PokedexListWork;
 

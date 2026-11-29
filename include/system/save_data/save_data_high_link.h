@@ -139,8 +139,8 @@ int PassPower_ApplyBefriend(int friendship);
 u32 PassPower_ApplyBargain(u32 price);
 // The pass powers that act at once: they restore the HP or PP of the first Pokémon able to battle, and return its
 // place in the party (0 when the whole party was healed), or 0xff without the pass power
-u32 PassPower_ApplyHPRestore(PokeParty *party);
-u32 PassPower_ApplyPPRestore(PokeParty *party);
+u32 PassPower_ApplyHPRestore(PokemonParty *party);
+u32 PassPower_ApplyPPRestore(PokemonParty *party);
 u32 PassPower_ApplyEXP(u32 exp);
 u32 PassPower_ApplyPrizeMoney(u32 money);
 u32 PassPower_ApplyCapture(s32 rate);

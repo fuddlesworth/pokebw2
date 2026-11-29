@@ -113,7 +113,7 @@ FieldPlayerCore *FieldPlayerCore_Create(PlayerState *state, Field *field, const 
     FieldPlayerCore *core = GFL_HeapAllocate(heapId, sizeof(FieldPlayerCore), TRUE, "field_player_core.c", 151);
     u16 objCode;
     FieldActor *actor;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
 
     core->playerState = state;
     core->field = field;
@@ -374,7 +374,7 @@ FieldEffectTask *FieldPlayerCore_GetTerrainEffectTCB(FieldPlayerCore *core) {
 
 static void FieldPlayerCore_ChangeObjCode(FieldPlayerCore *core, u16 objCode) {
     FieldActor *actor = FieldPlayerCore_GetActor(core);
-    MMSys *mmSystem = GetActorMModelSystem(actor);
+    MMSystem *mmSystem = GetActorMModelSystem(actor);
     u16 currentObjCode = FieldActor_GetObjCode(actor);
 
     if (objCode == OBJ_CODE_HERO || objCode == OBJ_CODE_HEROINE || currentObjCode == OBJ_CODE_HERO ||
@@ -733,7 +733,7 @@ static BOOL FieldPlayerCore_FormStepSlot8Done(FieldPlayerCore *core) {
     if (core->sequenceDone == 1 && FieldPlayerCore_GetExState(core) == FIELD_PLAYER_EXSTATE_SURF) {
         BOOL blocked = FALSE;
         FieldActor *actor = FieldPlayerCore_GetActor(core);
-        MMSys *mmSystem = GetActorMModelSystem(actor);
+        MMSystem *mmSystem = GetActorMModelSystem(actor);
         s16 x;
         s16 z;
 

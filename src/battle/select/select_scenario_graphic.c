@@ -95,7 +95,7 @@ typedef struct {
     u8 chars;
 } BattleScenarioActorSetup;
 
-static u16 BattleScenarioGraphic_GetAlignOffset(StrBuf *str, Font *font, u32 align);
+static u16 BattleScenarioGraphic_GetAlignOffset(StringBuf *str, Font *font, u32 align);
 static void BattleScenarioGraphic_LoadTypeResources(BattleScenarioWork *work);
 static void BattleScenarioGraphic_LoadIconResources(BattleScenarioWork *work);
 static void BattleScenarioGraphic_LoadCursorResources(BattleScenarioWork *work);
@@ -331,8 +331,8 @@ void BattleScenarioGraphic_CreateWindows(BattleScenarioWork *work, int page) {
     }
 }
 
-void BattleScenarioGraphic_Print(BattleScenarioWork *work, u32 window, int x, int y, StrBuf *str, u32 align, u16 color,
-                                 BOOL smallFont, BOOL keep) {
+void BattleScenarioGraphic_Print(BattleScenarioWork *work, u32 window, int x, int y, StringBuf *str, u32 align,
+                                 u16 color, BOOL smallFont, BOOL keep) {
     if (!keep) {
         BattleScenarioGraphic_ClearWindow(work, window);
     }
@@ -355,7 +355,7 @@ void BattleScenarioGraphic_Print(BattleScenarioWork *work, u32 window, int x, in
 
 void BattleScenarioGraphic_PrintNumber(BattleScenarioWork *work, u32 window, int x, int y, int number, u32 digits,
                                        u32 align, BOOL smallFont) {
-    StrBuf *str = GFL_StringBufCreate(0x80, work->param->heapId);
+    StringBuf *str = GFL_StringBufCreate(0x80, work->param->heapId);
 
     GFL_WordSetFormatNumber(str, number, digits, 2, TRUE);
     BattleScenarioGraphic_Print(work, window, x, y, str, align, TEXT_COLOR, smallFont, FALSE);
@@ -415,7 +415,7 @@ void BattleScenarioGraphic_UpdatePrint(BattleScenarioWork *work) {
     }
 }
 
-static u16 BattleScenarioGraphic_GetAlignOffset(StrBuf *str, Font *font, u32 align) {
+static u16 BattleScenarioGraphic_GetAlignOffset(StringBuf *str, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
         return GFL_FontGetBlockWidth(str, font, 0);
     }

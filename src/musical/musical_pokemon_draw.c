@@ -13,11 +13,12 @@
 // back, and the places of its props, which the sprite's marker cells give as it is drawn
 
 static void MusicalPokemonDraw_CellCallback(u32 kind, MusicalMultiCellSpriteCellInfo *info, void *work);
-static void MusicalPokemonDraw_GetLoadInfo(MusicalPoke *musicalPokemon, MultiCellSpriteLoadInfo *info, BOOL back);
+static void MusicalPokemonDraw_GetLoadInfo(MusicalPokemon *musicalPokemon, MultiCellSpriteLoadInfo *info, BOOL back);
 
-MusPokeDrawSys *MusicalPokemonDraw_InitSystem(HeapID heapId) {
+MusicalPokemonDrawSystem *MusicalPokemonDraw_InitSystem(HeapID heapId) {
     int i;
-    MusPokeDrawSys *sys = GFL_HeapAllocate(heapId, sizeof(MusPokeDrawSys), FALSE, "mus_poke_draw.c", 77);
+    MusicalPokemonDrawSystem *sys =
+        GFL_HeapAllocate(heapId, sizeof(MusicalPokemonDrawSystem), FALSE, "mus_poke_draw.c", 77);
 
     sys->heapId = heapId;
     sys->multiCellSpriteSystem = MusicalMultiCellSprite_InitSystem(8, heapId);
@@ -28,7 +29,7 @@ MusPokeDrawSys *MusicalPokemonDraw_InitSystem(HeapID heapId) {
     return sys;
 }
 
-void MusicalPokemonDraw_TermSystem(MusPokeDrawSys *sys) {
+void MusicalPokemonDraw_TermSystem(MusicalPokemonDrawSystem *sys) {
     int i;
 
     for (i = 0; i < 8; i++) {
@@ -40,15 +41,16 @@ void MusicalPokemonDraw_TermSystem(MusPokeDrawSys *sys) {
     GFL_HeapFree(sys);
 }
 
-void MusicalPokemonDraw_UpdateSystem(MusPokeDrawSys *sys) {
+void MusicalPokemonDraw_UpdateSystem(MusicalPokemonDrawSystem *sys) {
     MusicalMultiCellSprite_UpdateSystem(sys->multiCellSpriteSystem);
 }
 
-void MusicalPokemonDraw_DrawSystem(MusPokeDrawSys *sys) {
+void MusicalPokemonDraw_DrawSystem(MusicalPokemonDrawSystem *sys) {
     MusicalMultiCellSprite_DrawSystem(sys->multiCellSpriteSystem, MusicalPokemonDraw_CellCallback);
 }
 
-MusicalPokemonDraw *MusicalPokemonDraw_AddPokemon(MusPokeDrawSys *sys, MusicalPoke *musicalPokemon, BOOL withBack) {
+MusicalPokemonDraw *MusicalPokemonDraw_AddPokemon(MusicalPokemonDrawSystem *sys, MusicalPokemon *musicalPokemon,
+                                                  BOOL withBack) {
     int i;
     int j;
     MusicalPokemonDraw *pokemon;
@@ -92,7 +94,7 @@ MusicalPokemonDraw *MusicalPokemonDraw_AddPokemon(MusPokeDrawSys *sys, MusicalPo
     return &sys->pokes[i];
 }
 
-void MusicalPokemonDraw_DelPokemon(MusPokeDrawSys *sys, MusicalPokemonDraw *pokemon) {
+void MusicalPokemonDraw_DelPokemon(MusicalPokemonDrawSystem *sys, MusicalPokemonDraw *pokemon) {
     if (pokemon->back != NULL) {
         MusicalMultiCellSprite_Del(sys->multiCellSpriteSystem, pokemon->back);
     }
@@ -173,11 +175,11 @@ void MusicalPokemonDraw_SetFlip(MusicalPokemonDraw *pokemon, BOOL flip) {
     }
 }
 
-void MusicalPokemonDraw_SetTexBase(MusPokeDrawSys *sys, u32 base) {
+void MusicalPokemonDraw_SetTexBase(MusicalPokemonDrawSystem *sys, u32 base) {
     MusicalMultiCellSprite_SetTexBase(sys->multiCellSpriteSystem, base);
 }
 
-void MusicalPokemonDraw_SetPlttBase(MusPokeDrawSys *sys, u32 base) {
+void MusicalPokemonDraw_SetPlttBase(MusicalPokemonDrawSystem *sys, u32 base) {
     MusicalMultiCellSprite_SetPlttBase(sys->multiCellSpriteSystem, base);
 }
 
@@ -225,7 +227,7 @@ static void MusicalPokemonDraw_CellCallback(u32 kind, MusicalMultiCellSpriteCell
     }
 }
 
-static void MusicalPokemonDraw_GetLoadInfo(MusicalPoke *musicalPokemon, MultiCellSpriteLoadInfo *info, BOOL back) {
+static void MusicalPokemonDraw_GetLoadInfo(MusicalPokemon *musicalPokemon, MultiCellSpriteLoadInfo *info, BOOL back) {
     u32 species;
     u32 sex;
     u32 form;

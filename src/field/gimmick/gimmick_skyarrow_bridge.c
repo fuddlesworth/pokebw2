@@ -69,7 +69,7 @@ typedef struct {
 
 typedef struct {
     u16 heapId;
-    ISS3DSoundSys *soundSystem;
+    InteractiveSound3DSoundSystem *soundSystem;
     FieldSoundEmitter *emitters[OBJ_COUNT];
     s32 waits[OBJ_COUNT];
     s32 waitMin[OBJ_COUNT];
@@ -116,7 +116,7 @@ static G3DSceneSetup sSceneSetup = { sResources, NELEMS(sResources), sActors, NE
 void SkyarrowBridge_Setup(Field *field) {
     u16 heapId;
     FieldExpObjSystem *system;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     GimmickWork *work;
 
     heapId = Field_GetHeapID(field);

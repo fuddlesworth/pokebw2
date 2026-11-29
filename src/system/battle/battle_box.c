@@ -21,7 +21,7 @@ u32 BattleBoxSave_GetSize(void) {
 
 void BattleBoxSave_Init(BattleBoxSave *battleBox) {
     u32 i;
-    MsgData *messageData;
+    MessageData *messageData;
 
     MI_CpuFill8(battleBox, 0, sizeof(BattleBoxSave));
     for (i = 0; i < BATTLE_BOX_SLOTS; i++) {
@@ -42,9 +42,9 @@ static void copyPkmIntoBattleBox(BattleBoxSave *battleBox, u32 box, u32 slot, co
     battleBox->pkm[box][slot] = *pkm;
 }
 
-PokeParty *convertBoxedPokemonSetToParty(BattleBoxSave *battleBox, HeapID heapId) {
+PokemonParty *convertBoxedPokemonSetToParty(BattleBoxSave *battleBox, HeapID heapId) {
     u32 i;
-    PokeParty *party = PokemonParty_Create(heapId);
+    PokemonParty *party = PokemonParty_Create(heapId);
 
     PokemonParty_InitCore(party, BATTLE_BOX_SLOTS);
     for (i = 0; i < BATTLE_BOX_SLOTS; i++) {
@@ -61,7 +61,7 @@ PokeParty *convertBoxedPokemonSetToParty(BattleBoxSave *battleBox, HeapID heapId
     return party;
 }
 
-void copySelectedPkmToBattleBlk(BattleBoxSave *battleBox, PokeParty *party) {
+void copySelectedPkmToBattleBlk(BattleBoxSave *battleBox, PokemonParty *party) {
     u32 i;
 
     for (i = 0; i < BATTLE_BOX_SLOTS; i++) {

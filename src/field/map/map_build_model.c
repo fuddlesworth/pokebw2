@@ -26,7 +26,7 @@ typedef struct {
 // The tables' names are swan's
 static const u8 FIELD_PROP_ANIM_IDX_FOR_DAY_PART[DAY_PERIOD_COUNT] = { 0, 1, 2, 3, 3 };
 
-static const FieldPropAnmController FIELD_PROP_ANMCNT_VTABLES[FIELD_PROP_ANMCNT_COUNT] = {
+static const FieldPropAnimController FIELD_PROP_ANMCNT_VTABLES[FIELD_PROP_ANMCNT_COUNT] = {
     { FieldPropAnimController_Static_Init, FieldPropAnimController_Static_Update,
       FieldPropAnimController_Static_ExecCommand },
     { FieldPropAnimController_Ambient_Init, FieldPropAnimController_Ambient_Update,
@@ -132,18 +132,18 @@ void FieldPropSystem_LoadArea(FieldPropSystem *system, u16 zoneId, AreaData *are
     FieldPropSystem_InstantiateResources(system, &system->resourceBank);
 }
 
-FieldPropResInfo *FieldPropSystem_FindResourceInfo(FieldPropSystem *system, u32 resourceId) {
+FieldPropResourceInfo *FieldPropSystem_FindResourceInfo(FieldPropSystem *system, u32 resourceId) {
     u32 index = FieldPropSystem_ConvResourceIDToIndex(system, resourceId);
     return FieldPropResourceBundle_GetResourceInfo(system->resourceBundle, index);
 }
 
-FieldPropResInfo *FieldPropSystem_GetResourceInfo(FieldPropSystem *system, u32 index) {
+FieldPropResourceInfo *FieldPropSystem_GetResourceInfo(FieldPropSystem *system, u32 index) {
     return FieldPropResourceBundle_GetResourceInfo(system->resourceBundle, index);
 }
 
 BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resourceId, VecFx32 *position,
                                             u32 *resourceIndex) {
-    FieldPropResInfo *info;
+    FieldPropResourceInfo *info;
 
     info = FieldPropSystem_FindResourceInfo(system, resourceId);
     if (info->doorResourceId == FIELD_PROP_DOOR_NONE) {
@@ -248,7 +248,7 @@ u16 FieldPropSystem_GetHandleID(FieldPropSystem *system, FieldPropHandle *handle
     return 0;
 }
 
-FieldPropResBank *FieldPropSystem_GetResourceBank(FieldPropSystem *system) {
+FieldPropResourceBank *FieldPropSystem_GetResourceBank(FieldPropSystem *system) {
     return &system->resourceBank;
 }
 
@@ -278,7 +278,7 @@ void FieldPropSystem_BuildResourceIDLUT(FieldPropSystem *system, u32 defaultReso
     u8 i;
     u8 defaultIndex;
     s32 j;
-    FieldPropResInfo *info;
+    FieldPropResourceInfo *info;
 
     MI_CpuFill8(system->resourceIdToIndex, FIELD_PROP_RESOURCE_INFO_MAX, 0x200);
     for (i = 0; i < system->resourceInfoCount; i++) {
@@ -306,18 +306,18 @@ u32 FieldPropSystem_ConvResourceIDToIndex(const FieldPropSystem *system, u32 res
     return index;
 }
 
-void *FieldPropResourceBundle_GetResourceInfo(FieldPropResBundle *bundle, u32 index) {
+void *FieldPropResourceBundle_GetResourceInfo(FieldPropResourceBundle *bundle, u32 index) {
     return (u8 *)bundle + bundle->offsets[index];
 }
 
-void *FieldPropResourceBundle_GetModelData(FieldPropResBundle *bundle, u32 index) {
+void *FieldPropResourceBundle_GetModelData(FieldPropResourceBundle *bundle, u32 index) {
     u32 count;
 
     count = (u32)bundle->countFlags >> 1;
     return (u8 *)bundle + bundle->offsets[count + index];
 }
 
-void *FieldPropResourceAnimHeader_GetAnimData(FieldPropResAnmHeader *header, u32 index) {
+void *FieldPropResourceAnimHeader_GetAnimData(FieldPropResourceAnimHeader *header, u32 index) {
     return (u8 *)header + header->animationIds[index];
 }
 
@@ -339,7 +339,7 @@ void FieldPropSystem_FreeTextures(FieldPropSystem *system) {
     }
 }
 
-u32 FieldPropResourceAnimHeader_GetAnimCount(const FieldPropResAnmHeader *header) {
+u32 FieldPropResourceAnimHeader_GetAnimCount(const FieldPropResourceAnimHeader *header) {
     u32 i = 0;
     u32 count = 0;
 
@@ -351,11 +351,11 @@ u32 FieldPropResourceAnimHeader_GetAnimCount(const FieldPropResAnmHeader *header
     return count;
 }
 
-FieldPropResAnmHeader *FieldPropResourceInfo_GetAnimHeader(FieldPropResInfo *resourceInfo) {
+FieldPropResourceAnimHeader *FieldPropResourceInfo_GetAnimHeader(FieldPropResourceInfo *resourceInfo) {
     return &resourceInfo->animationHeader;
 }
 
-u8 FieldPropResourceInfo_GetTypeConv(const FieldPropResInfo *resourceInfo) {
+u8 FieldPropResourceInfo_GetTypeConv(const FieldPropResourceInfo *resourceInfo) {
     const u8 lut[16] = { 0, 1, 1, 1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 1, 1, 1 };
     u16 type = resourceInfo->type;
 
@@ -413,18 +413,18 @@ void FieldPropSystem_FreeResources(FieldPropSystem *system) {
     }
 }
 
-void FieldPropSystem_InstantiateResources(FieldPropSystem *system, FieldPropResBank *bank) {
+void FieldPropSystem_InstantiateResources(FieldPropSystem *system, FieldPropResourceBank *bank) {
     u32 count = system->resourceInfoCount;
     u32 i;
-    FieldPropResInstance *instance;
+    FieldPropResourceInstance *instance;
 
     if (count != 0) {
         bank->count = count;
-        bank->handles = GFL_HeapAllocate(system->heapId, count * sizeof(FieldPropResInstanceHandle), TRUE,
+        bank->handles = GFL_HeapAllocate(system->heapId, count * sizeof(FieldPropResourceInstanceHandle), TRUE,
                                          "field_buildmodel.c", 1148);
         system->resourceInstanceCount = count;
-        system->resourceInstances =
-            GFL_HeapAllocate(system->heapId, count * sizeof(FieldPropResInstance), TRUE, "field_buildmodel.c", 1152);
+        system->resourceInstances = GFL_HeapAllocate(system->heapId, count * sizeof(FieldPropResourceInstance), TRUE,
+                                                     "field_buildmodel.c", 1152);
         for (i = 0; i < system->resourceInstanceCount; i++) {
             instance = system->resourceInstances;
             FieldPropResourceInstance_Init(system, &instance[i], &system->resources[i]);
@@ -434,7 +434,7 @@ void FieldPropSystem_InstantiateResources(FieldPropSystem *system, FieldPropResB
     }
 }
 
-void FieldPropSystem_FreeResourceInstances(FieldPropSystem *system, FieldPropResBank *bank) {
+void FieldPropSystem_FreeResourceInstances(FieldPropSystem *system, FieldPropResourceBank *bank) {
     u32 i;
 
     if (bank->handles != NULL) {
@@ -457,7 +457,7 @@ void FieldPropSystem_FreeResourceInstances(FieldPropSystem *system, FieldPropRes
 
 void FieldPropSystem_InitResource(FieldPropSystem *system, FieldPropResource *resource, u32 index,
                                   FieldColorPostFX *postFx) {
-    FieldPropResAnmHeader *header;
+    FieldPropResourceAnimHeader *header;
     s32 count;
     s32 i;
 
@@ -492,9 +492,9 @@ void FieldPropResource_Free(FieldPropResource *resource) {
     }
 }
 
-void FieldPropResourceInstance_Init(FieldPropSystem *system, FieldPropResInstance *instance,
+void FieldPropResourceInstance_Init(FieldPropSystem *system, FieldPropResourceInstance *instance,
                                     FieldPropResource *resource) {
-    FieldPropResAnmHeader *header = FieldPropResourceInfo_GetAnimHeader(resource->info);
+    FieldPropResourceAnimHeader *header = FieldPropResourceInfo_GetAnimHeader(resource->info);
     G3DModel *model = GFL_G3DMdlCreate(resource->model, 0, system->textureResource);
     G3DAnimation *animations[4];
     s32 i;
@@ -513,7 +513,7 @@ void FieldPropResourceInstance_Init(FieldPropSystem *system, FieldPropResInstanc
     FIELD_PROP_ANMCNT_VTABLES[type].init(system, instance);
 }
 
-void FieldPropAnimController_Static_Init(FieldPropSystem *system, FieldPropResInstance *instance) {
+void FieldPropAnimController_Static_Init(FieldPropSystem *system, FieldPropResourceInstance *instance) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -521,8 +521,8 @@ void FieldPropAnimController_Static_Init(FieldPropSystem *system, FieldPropResIn
     }
 }
 
-void FieldPropAnimController_Ambient_Init(FieldPropSystem *system, FieldPropResInstance *instance) {
-    FieldPropResAnmHeader *header;
+void FieldPropAnimController_Ambient_Init(FieldPropSystem *system, FieldPropResourceInstance *instance) {
+    FieldPropResourceAnimHeader *header;
     u32 count;
     s32 i;
 
@@ -538,7 +538,7 @@ void FieldPropAnimController_Ambient_Init(FieldPropSystem *system, FieldPropResI
     }
 }
 
-void FieldPropAnimController_RTC_Init(FieldPropSystem *system, FieldPropResInstance *instance) {
+void FieldPropAnimController_RTC_Init(FieldPropSystem *system, FieldPropResourceInstance *instance) {
     u32 animation;
     s32 i;
 
@@ -555,7 +555,7 @@ void FieldPropAnimController_RTC_Init(FieldPropSystem *system, FieldPropResInsta
     }
 }
 
-void FieldPropResourceInstance_Free(FieldPropResInstance *instance) {
+void FieldPropResourceInstance_Free(FieldPropResourceInstance *instance) {
     G3DModel *model;
     G3DAnimation *animation;
     s32 count;
@@ -577,8 +577,8 @@ void FieldPropResourceInstance_Free(FieldPropResInstance *instance) {
     }
 }
 
-void FieldPropSystem_UpdateResourceInstance(FieldPropSystem *system, FieldPropResInstance *instance) {
-    FieldPropResAnmHeader *header;
+void FieldPropSystem_UpdateResourceInstance(FieldPropSystem *system, FieldPropResourceInstance *instance) {
+    FieldPropResourceAnimHeader *header;
     FieldPropAnimControllerType type;
 
     header = FieldPropResourceInfo_GetAnimHeader(instance->resource->info);
@@ -588,10 +588,10 @@ void FieldPropSystem_UpdateResourceInstance(FieldPropSystem *system, FieldPropRe
     }
 }
 
-void FieldPropAnimController_Static_Update(FieldPropSystem *system, FieldPropResInstance *instance) {
+void FieldPropAnimController_Static_Update(FieldPropSystem *system, FieldPropResourceInstance *instance) {
 }
 
-void FieldPropAnimController_RTC_Update(FieldPropSystem *system, FieldPropResInstance *instance) {
+void FieldPropAnimController_RTC_Update(FieldPropSystem *system, FieldPropResourceInstance *instance) {
     u32 animation;
 
     animation = FieldPropRTCState_GetPlayAnimIndex(&system->rtcState);
@@ -605,7 +605,7 @@ void FieldPropAnimController_RTC_Update(FieldPropSystem *system, FieldPropResIns
     }
 }
 
-void FieldPropAnimController_Ambient_Update(FieldPropSystem *system, FieldPropResInstance *instance) {
+void FieldPropAnimController_Ambient_Update(FieldPropSystem *system, FieldPropResourceInstance *instance) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -613,7 +613,7 @@ void FieldPropAnimController_Ambient_Update(FieldPropSystem *system, FieldPropRe
     }
 }
 
-void FieldPropAnimController_Dynamic_Update(FieldPropSystem *system, FieldPropResInstance *instance) {
+void FieldPropAnimController_Dynamic_Update(FieldPropSystem *system, FieldPropResourceInstance *instance) {
     fx32 step;
     s32 i;
 
@@ -648,8 +648,8 @@ void FieldPropAnimController_Dynamic_Update(FieldPropSystem *system, FieldPropRe
     }
 }
 
-void FieldPropResourceInstance_AnimSetPlay(FieldPropResInstance *instance, u32 animation) {
-    FieldPropResAnmHeader *header;
+void FieldPropResourceInstance_AnimSetPlay(FieldPropResourceInstance *instance, u32 animation) {
+    FieldPropResourceAnimHeader *header;
     s32 count;
     s32 i;
     u32 offset;
@@ -666,8 +666,8 @@ void FieldPropResourceInstance_AnimSetPlay(FieldPropResInstance *instance, u32 a
     }
 }
 
-void FieldPropResourceInstance_AnimSetPlayLoop(FieldPropResInstance *instance, u32 animation) {
-    FieldPropResAnmHeader *header;
+void FieldPropResourceInstance_AnimSetPlayLoop(FieldPropResourceInstance *instance, u32 animation) {
+    FieldPropResourceAnimHeader *header;
     s32 count;
     s32 i;
     u32 offset;
@@ -684,8 +684,8 @@ void FieldPropResourceInstance_AnimSetPlayLoop(FieldPropResInstance *instance, u
     }
 }
 
-void FieldPropResourceInstance_AnimSetPlayInv(FieldPropResInstance *instance, u32 animation) {
-    FieldPropResAnmHeader *header;
+void FieldPropResourceInstance_AnimSetPlayInv(FieldPropResourceInstance *instance, u32 animation) {
+    FieldPropResourceAnimHeader *header;
     s32 count;
     s32 i;
     u32 offset;
@@ -708,8 +708,8 @@ void FieldPropResourceInstance_AnimSetPlayInv(FieldPropResInstance *instance, u3
     }
 }
 
-void FieldPropResourceInstance_AnimSetPause(FieldPropResInstance *instance, u32 animation) {
-    FieldPropResAnmHeader *header;
+void FieldPropResourceInstance_AnimSetPause(FieldPropResourceInstance *instance, u32 animation) {
+    FieldPropResourceAnimHeader *header;
     s32 count;
     s32 i;
     u32 offset;
@@ -724,7 +724,7 @@ void FieldPropResourceInstance_AnimSetPause(FieldPropResInstance *instance, u32 
     }
 }
 
-void FieldPropResourceInstance_AnimStopAll(FieldPropResInstance *instance) {
+void FieldPropResourceInstance_AnimStopAll(FieldPropResourceInstance *instance) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -735,8 +735,8 @@ void FieldPropResourceInstance_AnimStopAll(FieldPropResInstance *instance) {
     }
 }
 
-void FieldPropResourceInstance_CallAnimCommand(FieldPropResInstance *instance, u32 animation, u32 command) {
-    FieldPropResAnmHeader *header;
+void FieldPropResourceInstance_CallAnimCommand(FieldPropResourceInstance *instance, u32 animation, u32 command) {
+    FieldPropResourceAnimHeader *header;
     u8 index;
     FieldPropAnimControllerType type;
 
@@ -749,7 +749,7 @@ void FieldPropResourceInstance_CallAnimCommand(FieldPropResInstance *instance, u
     FIELD_PROP_ANMCNT_VTABLES[type].command(instance, index, command);
 }
 
-void FieldPropAnimController_Dynamic_ExecCommand(FieldPropResInstance *instance, u32 animation, u32 command) {
+void FieldPropAnimController_Dynamic_ExecCommand(FieldPropResourceInstance *instance, u32 animation, u32 command) {
     switch (command) {
     case FIELD_PROP_ANIM_COMMAND_PLAY:
         FieldPropResourceInstance_AnimStopAll(instance);
@@ -772,10 +772,10 @@ void FieldPropAnimController_Dynamic_ExecCommand(FieldPropResInstance *instance,
     }
 }
 
-void FieldPropAnimController_Static_ExecCommand(FieldPropResInstance *instance, u32 animation, u32 command) {
+void FieldPropAnimController_Static_ExecCommand(FieldPropResourceInstance *instance, u32 animation, u32 command) {
 }
 
-BOOL FieldPropResourceInstance_IsAnimIdle(FieldPropResInstance *instance, u32 animation) {
+BOOL FieldPropResourceInstance_IsAnimIdle(FieldPropResourceInstance *instance, u32 animation) {
     u8 index;
 
     index = animation;

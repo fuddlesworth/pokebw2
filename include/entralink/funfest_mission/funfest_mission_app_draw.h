@@ -83,13 +83,13 @@ typedef struct {
     WifiList *wifiList;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *messageData[2];
+    MessageData *messageData[2];
     PrintWindow windows[FUNFEST_MISSION_APP_WINDOW_COUNT];
     WordSet *wordSet;
     // The result's message, its stream and what they need
     PrintStream *stream;
     TCBExManager *tcbManager;
-    StrBuf *message;
+    StringBuf *message;
     KeyCursor *keyCursor;
     AppPrintSystemCommon printCommon;
     FestivalEventParam *param;
@@ -104,7 +104,7 @@ typedef struct {
     int logCount;
     FunfestMissionLogFAppEntry logEntries[FUNFEST_MISSION_LOG_FAPP_COUNT];
     // The line the scrolling log shows
-    StrBuf *shownName;
+    StringBuf *shownName;
     u32 shownScore;
     u32 shownTrainerId;
     int seq;
@@ -129,7 +129,7 @@ typedef struct {
 void FunfestMissionAppDraw_Init(FunfestMissionApp *work, u32 mode);
 void FunfestMissionAppDraw_Free(FunfestMissionApp *work);
 // Prints a string into a window at x, aligned by a PRINT_ALIGN_*
-void FunfestMissionAppDraw_Print(FunfestMissionApp *work, int window, u32 x, u32 y, StrBuf *stringBuffer, u32 align,
+void FunfestMissionAppDraw_Print(FunfestMissionApp *work, int window, u32 x, u32 y, StringBuf *stringBuffer, u32 align,
                                  u16 color);
 void FunfestMissionAppDraw_ClearWindow(FunfestMissionApp *work, int window);
 // A value of the positions' table, which holds an x and a y for each position

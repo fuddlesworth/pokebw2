@@ -14,7 +14,7 @@
 
 // A line of the log: a player and the score
 typedef struct {
-    StrBuf *name;
+    StringBuf *name;
     u16 score;
     u16 trainerId;
 } FunfestMissionLogFAppEntry;

@@ -65,7 +65,7 @@ enum {
 #define MAILBOX_WINDOW_STAMP 30
 #define MAILBOX_WINDOW_AUTHOR 31
 
-// The frames of BGWinFrame, one per mail of the page and a last for the mail picked
+// The frames of BGWindowFrame, one per mail of the page and a last for the mail picked
 #define MAILBOX_FRAME_SELECTED 10
 
 // The cell actors of the view
@@ -154,7 +154,7 @@ typedef u32 (*MailBoxStateFunction)(MailBoxWork *work);
 
 // A window, and whether a string is being printed into it
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     u8 printing;
 } MailBoxPrintState;
 
@@ -173,17 +173,17 @@ typedef struct {
 } MailBoxPaletteFx;
 
 struct MailBoxView {
-    BGWinFrame *frames;
+    BGWindowFrame *frames;
     u8 tileA[0x20];
     u8 tileB[0x20];
-    BmpWin *windows[MAILBOX_WINDOW_COUNT];
+    BmpWindow *windows[MAILBOX_WINDOW_COUNT];
     MailBoxPrintState printStates[MAILBOX_WINDOW_COUNT];
     PrintQueue *printQueue;
     PrintStream *stream;
     TCBExManager *tcbManager;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     u8 padding1DC;
     u8 waitForInput;
     u32 yesNoIndex;
@@ -203,12 +203,12 @@ struct MailBoxView {
     u16 maxPage;
     MailBoxPaletteFx paletteFx;
     u32 wipeNextState;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     AppTaskMenuItem menuItems[4];
     AppTaskMenuItem yesNoItems[2];
-    PMSDraw *easyChatDraw;
-    PMSData stampSentence;
+    EasyChatDraw *easyChatDraw;
+    EasyChatData stampSentence;
     CellActorUnit *easyChatCellActorUnit;
     PrintQueue *easyChatPrintQueue;
 };

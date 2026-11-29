@@ -170,7 +170,7 @@ typedef struct {
     OpelucidGymWork *work;
     Field *field;
     EventWork *eventWork;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     FieldExpObjSystem *expObj;
     u32 unk14;
     FieldPlayer *player;
@@ -439,7 +439,7 @@ static void GymOpelucid_InitObjects(OpelucidGymWork *work) {
         matrix->translation = sObjectOffsets[i];
         FieldExpObj_SetActorHidden(obj->expObj, 0, obj->actor, FALSE);
         for (j = 0; j < sGymOpelucidActors[i].animationCount; j++) {
-            FieldExpObjAnm *anm;
+            FieldExpObjAnim *anm;
             FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, j, TRUE);
             FieldExpObj_SetAnimFrame(obj->expObj, 0, obj->actor, j, work->state->frames[obj->actor]);
             anm = FieldExpObj_GetAnimInfo(obj->expObj, 0, obj->actor, j);
@@ -726,7 +726,7 @@ static void GymOpelucid_StartMove(OpelucidGymMoveEvent *ev) {
     for (j = 0; j < sGymOpelucidActors[mover->object].animationCount; j++) {
         if (j != ANIM_STATE) {
             OpelucidGymObject *obj = mover->obj;
-            FieldExpObjAnm *anm;
+            FieldExpObjAnim *anm;
             FieldExpObj_SetAnimFrame(obj->expObj, 0, obj->actor, j, FX32_CONST(mover->frame));
             anm = FieldExpObj_GetAnimInfo(obj->expObj, 0, obj->actor, j);
             FieldExpObjAnim_SetPaused(anm, FALSE);
@@ -754,7 +754,7 @@ static void GymOpelucid_StartMove(OpelucidGymMoveEvent *ev) {
         }
         for (j = 0; j < sGymOpelucidActors[mover->object].animationCount; j++) {
             OpelucidGymObject *obj = mover->obj;
-            FieldExpObjAnm *anm;
+            FieldExpObjAnim *anm;
             FieldExpObj_SetAnimFrame(obj->expObj, 0, obj->actor, j, FX32_CONST(mover->frame));
             anm = FieldExpObj_GetAnimInfo(obj->expObj, 0, obj->actor, j);
             FieldExpObjAnim_SetPaused(anm, FALSE);
@@ -806,7 +806,7 @@ static void GymOpelucid_UpdatePlayerMover(OpelucidGymMoveEvent *ev) {
     FieldExpObj_GetAnimFrame(mover->obj->expObj, 0, 0, 0);
     if (mover->done == 1) {
         for (j = 0; j < sGymOpelucidActors[mover->object].animationCount; j++) {
-            FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(mover->obj->expObj, 0, mover->obj->actor, j);
+            FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(mover->obj->expObj, 0, mover->obj->actor, j);
             FieldExpObjAnim_SetPaused(anm, TRUE);
         }
     }
@@ -939,7 +939,7 @@ static void GymOpelucid_UpdateOtherMovers(OpelucidGymMoveEvent *ev) {
     if (step->hasMover1 == 1) {
         if (mover1->done == 1) {
             for (j = 0; j < sGymOpelucidActors[mover1->object].animationCount; j++) {
-                FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(mover1->obj->expObj, 0, mover1->obj->actor, j);
+                FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(mover1->obj->expObj, 0, mover1->obj->actor, j);
                 FieldExpObjAnim_SetPaused(anm, TRUE);
             }
         }
@@ -1004,7 +1004,7 @@ static GameEventReturnCode GymOpelucid_ButtonEventCallback(GameEvent *event, u32
     OpelucidGymButtonEvent *ev = data;
     OpelucidGymWork *work = ev->work;
     OpelucidGymObject *obj = &work->objects[0];
-    FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(obj->expObj, 0, obj->actor, ANIM_STATE);
+    FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(obj->expObj, 0, obj->actor, ANIM_STATE);
 
     switch (*state) {
     case BUTTON_STEP_START: {

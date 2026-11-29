@@ -59,26 +59,28 @@ typedef struct {
     u8 palette;
 } TrainerCardBmpWindowDef;
 
-static void TrainerCardBmp_Print(BmpWin *win, TrainerCardWork *work, int x, int y, StrBuf *stringBuffer, int color);
-static void TrainerCardBmp_FormatAvenueLabel(TrainerCardWork *work, StrBuf *dest, int label);
-static void TrainerCardBmp_DrawRow(TrainerCardWork *work, BmpWin *win, u32 row, int y, int color);
+static void TrainerCardBmp_Print(BmpWindow *win, TrainerCardWork *work, int x, int y, StringBuf *stringBuffer,
+                                 int color);
+static void TrainerCardBmp_FormatAvenueLabel(TrainerCardWork *work, StringBuf *dest, int label);
+static void TrainerCardBmp_DrawRow(TrainerCardWork *work, BmpWindow *win, u32 row, int y, int color);
 static void TrainerCardBmp_AddRow(TrainerCardWork *work, int row);
-static void TrainerCardBmp_PrintNumber(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
+static void TrainerCardBmp_PrintNumber(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y, StringBuf *tmp,
                                        u32 value, u8 digits, u32 pad, int color);
-static void TrainerCardBmp_PrintMoney(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
+static void TrainerCardBmp_PrintMoney(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y, StringBuf *tmp,
                                       u32 value, u8 digits, u32 pad, int format, int color);
-static void TrainerCardBmp_PrintStartDate(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
-                                          u32 pad, int color);
-static void TrainerCardBmp_PrintClearDate(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
-                                          u32 pad, int color);
-static void TrainerCardBmp_PrintSeenCount(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
-                                          u32 value, u32 pad, int color);
-static void TrainerCardBmp_PrintTimeNumber(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
-                                           u32 value, u8 digits, u32 pad, int unused1, int unused2, int color);
-static void TrainerCardBmp_PrintRight(TrainerCardWork *work, BmpWin *win, int x, int margin, int y,
-                                      StrBuf *stringBuffer);
-static void TrainerCardBmp_PrintPlayTime(TrainerCardWork *work, BmpWin *win, int y, const TrainerCardData *data,
-                                         StrBuf *tmp, int color);
+static void TrainerCardBmp_PrintStartDate(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                          StringBuf *tmp, u32 pad, int color);
+static void TrainerCardBmp_PrintClearDate(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                          StringBuf *tmp, u32 pad, int color);
+static void TrainerCardBmp_PrintSeenCount(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                          StringBuf *tmp, u32 value, u32 pad, int color);
+static void TrainerCardBmp_PrintTimeNumber(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                           StringBuf *tmp, u32 value, u8 digits, u32 pad, int unused1, int unused2,
+                                           int color);
+static void TrainerCardBmp_PrintRight(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                      StringBuf *stringBuffer);
+static void TrainerCardBmp_PrintPlayTime(TrainerCardWork *work, BmpWindow *win, int y, const TrainerCardData *data,
+                                         StringBuf *tmp, int color);
 
 // The text's colors: normally, and while the list is dragged
 static const u16 sTrainerCardBmpColors[] = { 0x0440, 0x1060 };
@@ -120,9 +122,9 @@ void TrainerCardBmp_Exit(TrainerCardWork *work) {
 }
 
 // The front: the name, the Pokédex count, the union room appearance, the personality, the money and the greeting
-void TrainerCardBmp_DrawFront(TrainerCardWork *work, BmpWin **win, const TrainerCardData *data) {
+void TrainerCardBmp_DrawFront(TrainerCardWork *work, BmpWindow **win, const TrainerCardData *data) {
     u8 i;
-    StrBuf *tmp;
+    StringBuf *tmp;
 
     for (i = 0; i < 5; i++) {
         GFL_BitmapFill(BmpWindow_GetBitmap(win[i]), 0);
@@ -150,9 +152,9 @@ void TrainerCardBmp_DrawFront(TrainerCardWork *work, BmpWin **win, const Trainer
 
 // The name of the union room appearance's trainer class
 void TrainerCardBmp_DrawUnionView(TrainerCardWork *work, u32 view, BOOL flush) {
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CLASS_NAMES, work->heapId);
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     u32 width;
 
     if (TimeSigSave_IsUnionViewChanged(getTimeSigSaveBlock(work->param->gameData))) {
@@ -174,7 +176,7 @@ void TrainerCardBmp_DrawUnionView(TrainerCardWork *work, u32 view, BOOL flush) {
 }
 
 void TrainerCardBmp_DrawPersonality(TrainerCardWork *work, u32 personality, BOOL flush) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, personality + 35);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, personality + 35);
     u32 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win[TRAINER_CARD_WINDOW_PERSONALITY]), 0);
@@ -191,7 +193,7 @@ void TrainerCardBmp_DrawPersonality(TrainerCardWork *work, u32 personality, BOOL
 }
 
 // Shows the windows of the side shown
-void TrainerCardBmp_Flush(TrainerCardWork *work, BmpWin **win) {
+void TrainerCardBmp_Flush(TrainerCardWork *work, BmpWindow **win) {
     int i;
 
     if (work->side != TRAINER_CARD_SIDE_FRONT) {
@@ -209,18 +211,19 @@ void TrainerCardBmp_Flush(TrainerCardWork *work, BmpWin **win) {
     GFL_BGSystemQueueScriptLoad(4);
 }
 
-void TrainerCardBmp_DrawBack(TrainerCardWork *work, BmpWin **win, TrainerCardData *data) {
+void TrainerCardBmp_DrawBack(TrainerCardWork *work, BmpWindow **win, TrainerCardData *data) {
     TrainerCardBmp_DrawList(work, work->scroll, FALSE, TRAINER_CARD_LIST_COLOR_NORMAL);
 }
 
-static void TrainerCardBmp_Print(BmpWin *win, TrainerCardWork *work, int x, int y, StrBuf *stringBuffer, int color) {
+static void TrainerCardBmp_Print(BmpWindow *win, TrainerCardWork *work, int x, int y, StringBuf *stringBuffer,
+                                 int color) {
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(win), x, y, stringBuffer, work->font,
                                    sTrainerCardBmpColors[color]);
 }
 
 // A label that names the player's Join Avenue
-static void TrainerCardBmp_FormatAvenueLabel(TrainerCardWork *work, StrBuf *dest, int label) {
-    StrBuf *name = GFL_StringBufCreate(21, work->heapId);
+static void TrainerCardBmp_FormatAvenueLabel(TrainerCardWork *work, StringBuf *dest, int label) {
+    StringBuf *name = GFL_StringBufCreate(21, work->heapId);
 
     GFL_StringBufLoadFixedString(name, work->ownData->avenueName, 21);
     GFL_WordSetSetStringBuffer(work->wordSet, 7, name, 0, 0, 0);
@@ -228,10 +231,10 @@ static void TrainerCardBmp_FormatAvenueLabel(TrainerCardWork *work, StrBuf *dest
     GFL_StringBufFree(name);
 }
 
-static void TrainerCardBmp_DrawRow(TrainerCardWork *work, BmpWin *win, u32 row, int y, int color) {
+static void TrainerCardBmp_DrawRow(TrainerCardWork *work, BmpWindow *win, u32 row, int y, int color) {
     TrainerCardData *data = work->data;
     TrainerCardData *own = work->ownData;
-    StrBuf *tmp = work->tmpBuf;
+    StringBuf *tmp = work->tmpBuf;
 
     switch (row) {
     case TRAINER_CARD_ROW_TRAINER_ID:
@@ -381,7 +384,7 @@ void TrainerCardBmp_InitRows(TrainerCardWork *work, TrainerCardData *shown, Trai
 
 // The five rows of the list that show when it is scrolled by scroll, which is 0 or less
 void TrainerCardBmp_DrawList(TrainerCardWork *work, int scroll, BOOL flush, int color) {
-    BmpWin *win = work->win[TRAINER_CARD_WINDOW_LIST];
+    BmpWindow *win = work->win[TRAINER_CARD_WINDOW_LIST];
     int i;
     int y;
     int top;
@@ -400,7 +403,7 @@ void TrainerCardBmp_DrawList(TrainerCardWork *work, int scroll, BOOL flush, int 
 }
 
 // Prints a number that ends margin pixels before x
-static void TrainerCardBmp_PrintNumber(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
+static void TrainerCardBmp_PrintNumber(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y, StringBuf *tmp,
                                        u32 value, u8 digits, u32 pad, int color) {
     u32 width;
 
@@ -410,7 +413,7 @@ static void TrainerCardBmp_PrintNumber(TrainerCardWork *work, BmpWin *win, int x
                                    sTrainerCardBmpColors[color]);
 }
 
-static void TrainerCardBmp_PrintMoney(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
+static void TrainerCardBmp_PrintMoney(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y, StringBuf *tmp,
                                       u32 value, u8 digits, u32 pad, int format, int color) {
     u32 width;
 
@@ -422,8 +425,8 @@ static void TrainerCardBmp_PrintMoney(TrainerCardWork *work, BmpWin *win, int x,
 }
 
 // The date the adventure started on
-static void TrainerCardBmp_PrintStartDate(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
-                                          u32 pad, int color) {
+static void TrainerCardBmp_PrintStartDate(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                          StringBuf *tmp, u32 pad, int color) {
     u32 width;
 
     WordSetNumber(work->wordSet, 0, work->data->startYear + 2000, 4, pad, TRUE);
@@ -436,8 +439,8 @@ static void TrainerCardBmp_PrintStartDate(TrainerCardWork *work, BmpWin *win, in
 }
 
 // The date and time of the first Hall of Fame entry
-static void TrainerCardBmp_PrintClearDate(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
-                                          u32 pad, int color) {
+static void TrainerCardBmp_PrintClearDate(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                          StringBuf *tmp, u32 pad, int color) {
     u32 width;
 
     WordSetNumber(work->wordSet, 0, work->data->clearYear + 2000, 4, pad, TRUE);
@@ -451,8 +454,8 @@ static void TrainerCardBmp_PrintClearDate(TrainerCardWork *work, BmpWin *win, in
                                    sTrainerCardBmpColors[color]);
 }
 
-static void TrainerCardBmp_PrintSeenCount(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
-                                          u32 value, u32 pad, int color) {
+static void TrainerCardBmp_PrintSeenCount(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                          StringBuf *tmp, u32 value, u32 pad, int color) {
     u32 width;
 
     WordSetNumber(work->wordSet, 0, value, 3, pad, TRUE);
@@ -463,8 +466,9 @@ static void TrainerCardBmp_PrintSeenCount(TrainerCardWork *work, BmpWin *win, in
 }
 
 // TrainerCardBmp_PrintNumber with two arguments that nothing reads
-static void TrainerCardBmp_PrintTimeNumber(TrainerCardWork *work, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
-                                           u32 value, u8 digits, u32 pad, int unused1, int unused2, int color) {
+static void TrainerCardBmp_PrintTimeNumber(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                           StringBuf *tmp, u32 value, u8 digits, u32 pad, int unused1, int unused2,
+                                           int color) {
     u32 width;
 
     GFL_WordSetFormatNumber(tmp, value, digits, pad, TRUE);
@@ -473,16 +477,16 @@ static void TrainerCardBmp_PrintTimeNumber(TrainerCardWork *work, BmpWin *win, i
                                    sTrainerCardBmpColors[color]);
 }
 
-static void TrainerCardBmp_PrintRight(TrainerCardWork *work, BmpWin *win, int x, int margin, int y,
-                                      StrBuf *stringBuffer) {
+static void TrainerCardBmp_PrintRight(TrainerCardWork *work, BmpWindow *win, int x, int margin, int y,
+                                      StringBuf *stringBuffer) {
     u32 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
 
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(win), x - (width + margin), y, stringBuffer, work->font);
 }
 
 // The play time, which keeps running on the player's own card
-static void TrainerCardBmp_PrintPlayTime(TrainerCardWork *work, BmpWin *win, int y, const TrainerCardData *data,
-                                         StrBuf *tmp, int color) {
+static void TrainerCardBmp_PrintPlayTime(TrainerCardWork *work, BmpWindow *win, int y, const TrainerCardData *data,
+                                         StringBuf *tmp, int color) {
     int hours;
 
     if (data->playTime == NULL) {
@@ -503,5 +507,5 @@ static void TrainerCardBmp_PrintPlayTime(TrainerCardWork *work, BmpWin *win, int
     }
 }
 
-void TrainerCardBmp_Stub(TrainerCardWork *work, BmpWin *win, u32 a2, StrBuf *stringBuffer) {
+void TrainerCardBmp_Stub(TrainerCardWork *work, BmpWindow *win, u32 a2, StringBuf *stringBuffer) {
 }

@@ -31,18 +31,19 @@
 #include "system/zone/zone_weather.h"
 
 static int FieldEncounter_DecideTypeByTerrain(u32 tileType, u32 mode);
-static const EncounterRateConfig *EncounterSystem_GetEncounterRateConfig(EncountSystem *system, int encounterType);
-static BOOL EncounterSystem_CheckRNGEncounter(EncountSystem *system, EncountState *state, u32 rate, int encounterType);
-static void FieldEncounter_SetupNormal(EncountSystem *system, EncounterManager *manager, BtlSetup *setup, HeapID heapId,
-                                       WildPkmParam *params);
-static void FieldEncounter_SetupRoaming(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
+static const EncounterRateConfig *EncounterSystem_GetEncounterRateConfig(EncounterSystem *system, int encounterType);
+static BOOL EncounterSystem_CheckRNGEncounter(EncounterSystem *system, EncounterState *state, u32 rate,
+                                              int encounterType);
+static void FieldEncounter_SetupNormal(EncounterSystem *system, EncounterManager *manager, BattleSetup *setup,
+                                       HeapID heapId, WildPkmParam *params);
+static void FieldEncounter_SetupRoaming(EncounterSystem *system, EncounterManager *manager, BattleSetup *setup,
                                         HeapID heapId, RoamingPkm *roamingPkm);
-static void FieldEncounter_SetupNPokemon(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
+static void FieldEncounter_SetupNPokemon(EncounterSystem *system, EncounterManager *manager, BattleSetup *setup,
                                          HeapID heapId, u8 index);
-static void EncounterState_SyncToPlayer(EncountState *state, FieldPlayer *player);
-static void EncounterState_UpdateTerrain(EncountState *state, u32 tileType);
-static void EncounterSystem_UpdateEncounterRate(EncountSystem *system, EncountState *state, u32 tileType);
-static u32 EncounterState_GetEncounterRateStepCounter(EncountState *state);
+static void EncounterState_SyncToPlayer(EncounterState *state, FieldPlayer *player);
+static void EncounterState_UpdateTerrain(EncounterState *state, u32 tileType);
+static void EncounterSystem_UpdateEncounterRate(EncounterSystem *system, EncounterState *state, u32 tileType);
+static u32 EncounterState_GetEncounterRateStepCounter(EncounterState *state);
 
 // How the encounter rate climbs, for each setting of the zone's encounter data
 static const EncounterRateConfig ENCOUNTER_RATE_CONFIGS[12] = {
@@ -50,9 +51,9 @@ static const EncounterRateConfig ENCOUNTER_RATE_CONFIGS[12] = {
     { 2, 18, 7, 8 }, { 2, 9, 7, 4 },  { 2, 3, 13, 3 }, { 1, 12, 7, 3 }, { 1, 9, 7, 3 },  { 2, 3, 13, 3 },
 };
 
-EncountSystem *EncounterSystem_Create(Field *field) {
+EncounterSystem *EncounterSystem_Create(Field *field) {
     HeapID heapId = Field_GetHeapID(field);
-    EncountSystem *system = GFL_HeapAllocate(heapId, sizeof(EncountSystem), TRUE, "field_encount.c", 103);
+    EncounterSystem *system = GFL_HeapAllocate(heapId, sizeof(EncounterSystem), TRUE, "field_encount.c", 103);
 
     system->field = field;
     system->gsys = Field_GetGameSystem(field);
@@ -63,25 +64,25 @@ EncountSystem *EncounterSystem_Create(Field *field) {
     return system;
 }
 
-void EncounterSystem_Free(EncountSystem *system) {
+void EncounterSystem_Free(EncounterSystem *system) {
     EffectEncounter_Exit(system, system->effectEncounterState);
     EffectEncounterState_Free(system->effectEncounterState);
     GFL_HeapFree(system);
 }
 
-BOOL EncounterSystem_IsActive(EncountSystem *system, u32 unused) {
+BOOL EncounterSystem_IsActive(EncounterSystem *system, u32 unused) {
     if (system == NULL || system->encounterData == NULL || !system->encounterData->fishingEnable) {
         return FALSE;
     }
     if (GetZoneEncounterID(Field_GetPlayerStateZoneID(system->field)) == 0x1fff) {
-        MI_CpuFill8(system->encounterData, 0, sizeof(EncData));
+        MI_CpuFill8(system->encounterData, 0, sizeof(EncounterData));
         return FALSE;
     }
     return TRUE;
 }
 
-void EncounterSystem_Update(EncountSystem *system, BOOL moved, BOOL turned) {
-    EncountState *state = GameData_GetEncounterState(system->gameData);
+void EncounterSystem_Update(EncounterSystem *system, BOOL moved, BOOL turned) {
+    EncounterState *state = GameData_GetEncounterState(system->gameData);
     FieldPlayer *player = Field_GetPlayer(system->field);
     u32 tileType;
 
@@ -100,15 +101,15 @@ void EncounterSystem_Update(EncountSystem *system, BOOL moved, BOOL turned) {
     }
 }
 
-GameEvent *EventWildBattleCall_CreateRandom(EncountSystem *system, u32 mode) {
+GameEvent *EventWildBattleCall_CreateRandom(EncounterSystem *system, u32 mode) {
     WildPkmParam params[2];
     EncounterManager manager;
     int encounterType;
     BOOL forced = FALSE;
-    BtlSetup *setup;
+    BattleSetup *setup;
     u8 nIndex = N_POKEMON_NONE;
     RoamingPkm *roamingPkm = NULL;
-    EncountState *state;
+    EncounterState *state;
     FieldPlayer *player;
 
     player = Field_GetPlayer(system->field);
@@ -169,8 +170,8 @@ GameEvent *EventWildBattleCall_CreateRandom(EncountSystem *system, u32 mode) {
     return EventWildBattleCall_CreateCore(system->gsys, system->field, setup, 0, mode, nIndex);
 }
 
-GameEvent *EventWildBattleCall_CreateStatic(EncountSystem *system, u16 species, u8 level, u8 form, u16 flags) {
-    BtlSetup *setup;
+GameEvent *EventWildBattleCall_CreateStatic(EncounterSystem *system, u16 species, u8 level, u8 form, u16 flags) {
+    BattleSetup *setup;
     WildPkmParam params[2];
     EncounterManager manager;
     WildPkmParam *param;
@@ -228,12 +229,12 @@ GameEvent *EventWildBattleCall_CreateStatic(EncountSystem *system, u16 species, 
     return EventWildBattleCall_Create(system->gsys, system->field, setup, 1, ENCOUNTER_MODE_NORMAL);
 }
 
-BtlSetup *BattleSetup_CreateFishing(EncountSystem *system, BOOL rare) {
+BattleSetup *BattleSetup_CreateFishing(EncounterSystem *system, BOOL rare) {
     WildPkmParam params[2];
     EncounterManager manager;
     int encounterType;
     u8 rate;
-    BtlSetup *setup;
+    BattleSetup *setup;
 
     if (system->encounterData == NULL || !system->encounterData->fishingEnable) {
         return NULL;
@@ -267,7 +268,7 @@ BtlSetup *BattleSetup_CreateFishing(EncountSystem *system, BOOL rare) {
     return setup;
 }
 
-void SaveBattleFieldStatus(BtlFieldStatus *status, GameData *gameData, Field *field) {
+void SaveBattleFieldStatus(BattleFieldStatus *status, GameData *gameData, Field *field) {
     u16 zoneId = Field_GetPlayerStateZoneID(field);
     FieldPlayer *player = Field_GetPlayer(field);
     RTCTime time;
@@ -309,7 +310,7 @@ static int FieldEncounter_DecideTypeByTerrain(u32 tileType, u32 mode) {
     return ENCTYPE_GRASS;
 }
 
-static const EncounterRateConfig *EncounterSystem_GetEncounterRateConfig(EncountSystem *system, int encounterType) {
+static const EncounterRateConfig *EncounterSystem_GetEncounterRateConfig(EncounterSystem *system, int encounterType) {
     u8 index;
 
     if (encounterType >= ENCTYPE_FISHING) {
@@ -322,7 +323,8 @@ static const EncounterRateConfig *EncounterSystem_GetEncounterRateConfig(Encount
     return &ENCOUNTER_RATE_CONFIGS[index];
 }
 
-static BOOL EncounterSystem_CheckRNGEncounter(EncountSystem *system, EncountState *state, u32 rate, int encounterType) {
+static BOOL EncounterSystem_CheckRNGEncounter(EncounterSystem *system, EncounterState *state, u32 rate,
+                                              int encounterType) {
     const EncounterRateConfig *config = EncounterSystem_GetEncounterRateConfig(system, encounterType);
 
     if (config == NULL) {
@@ -340,11 +342,11 @@ static BOOL EncounterSystem_CheckRNGEncounter(EncountSystem *system, EncountStat
     return FALSE;
 }
 
-static void FieldEncounter_SetupNormal(EncountSystem *system, EncounterManager *manager, BtlSetup *setup, HeapID heapId,
-                                       WildPkmParam *params) {
-    PokeParty *party = PokemonParty_Create(heapId);
+static void FieldEncounter_SetupNormal(EncounterSystem *system, EncounterManager *manager, BattleSetup *setup,
+                                       HeapID heapId, WildPkmParam *params) {
+    PokemonParty *party = PokemonParty_Create(heapId);
     PartyPkm *pkm = GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), TRUE, "field_encount.c", 648);
-    BtlFieldStatus status;
+    BattleFieldStatus status;
     int i;
 
     for (i = 0; i < (u8)manager->doubleBattle + 1; i++) {
@@ -365,11 +367,11 @@ static void FieldEncounter_SetupNormal(EncountSystem *system, EncounterManager *
     GFL_HeapFree(party);
 }
 
-static void FieldEncounter_SetupRoaming(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
+static void FieldEncounter_SetupRoaming(EncounterSystem *system, EncounterManager *manager, BattleSetup *setup,
                                         HeapID heapId, RoamingPkm *roamingPkm) {
-    PokeParty *party = PokemonParty_Create(heapId);
+    PokemonParty *party = PokemonParty_Create(heapId);
     PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), TRUE, "field_encount.c", 684);
-    BtlFieldStatus status;
+    BattleFieldStatus status;
 
     FieldEncounter_GenRoamingPkm(pkm, manager, roamingPkm);
     PokemonParty_AddPkm(party, pkm);
@@ -380,11 +382,11 @@ static void FieldEncounter_SetupRoaming(EncountSystem *system, EncounterManager 
     GFL_HeapFree(party);
 }
 
-static void FieldEncounter_SetupNPokemon(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
+static void FieldEncounter_SetupNPokemon(EncounterSystem *system, EncounterManager *manager, BattleSetup *setup,
                                          HeapID heapId, u8 index) {
-    PokeParty *party = PokemonParty_Create(heapId);
+    PokemonParty *party = PokemonParty_Create(heapId);
     PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), TRUE, "field_encount.c", 712);
-    BtlFieldStatus status;
+    BattleFieldStatus status;
 
     makeNPokemonFromData(pkm, index);
     PokemonParty_AddPkm(party, pkm);
@@ -395,11 +397,11 @@ static void FieldEncounter_SetupNPokemon(EncountSystem *system, EncounterManager
     GFL_HeapFree(party);
 }
 
-void BattleSetup_SetTrainerLocal(EncountSystem *encounterSystem, BtlSetup *setup, u32 style, u32 partnerId,
+void BattleSetup_SetTrainerLocal(EncounterSystem *encounterSystem, BattleSetup *setup, u32 style, u32 partnerId,
                                  u32 trainerId, u32 trainerId2, HeapID heapId) {
     GameData *gameData = encounterSystem->gameData;
     u32 terrain;
-    BtlFieldStatus status;
+    BattleFieldStatus status;
 
     BattleSetup_Reset(setup);
     SaveBattleFieldStatus(&status, encounterSystem->gameData, encounterSystem->field);
@@ -449,7 +451,7 @@ u32 ConvFieldWeatherToBattle(Field *field) {
     }
 }
 
-static void EncounterState_SyncToPlayer(EncountState *state, FieldPlayer *player) {
+static void EncounterState_SyncToPlayer(EncounterState *state, FieldPlayer *player) {
     FieldActor *actor = FieldPlayer_GetActor(player);
 
     MI_CpuFill8(state, 0, 0x14);
@@ -459,7 +461,7 @@ static void EncounterState_SyncToPlayer(EncountState *state, FieldPlayer *player
     EncounterState_SetTerrain(state, FieldPlayer_GetTileTypeUnder(player));
 }
 
-static void EncounterState_UpdateTerrain(EncountState *state, u32 tileType) {
+static void EncounterState_UpdateTerrain(EncounterState *state, u32 tileType) {
     u32 grass = GetTileFlags(tileType) & TILE_FLAG_ENCOUNTER;
     u32 tileClass;
     u32 oldClass;
@@ -483,7 +485,7 @@ static void EncounterState_UpdateTerrain(EncountState *state, u32 tileType) {
     }
 }
 
-static void EncounterSystem_UpdateEncounterRate(EncountSystem *system, EncountState *state, u32 tileType) {
+static void EncounterSystem_UpdateEncounterRate(EncounterSystem *system, EncounterState *state, u32 tileType) {
     int encounterType = FieldEncounter_DecideTypeByTerrain(tileType, ENCOUNTER_MODE_NORMAL);
     const EncounterRateConfig *config = EncounterSystem_GetEncounterRateConfig(system, encounterType);
 
@@ -506,6 +508,6 @@ static void EncounterSystem_UpdateEncounterRate(EncountSystem *system, EncountSt
     }
 }
 
-static u32 EncounterState_GetEncounterRateStepCounter(EncountState *state) {
+static u32 EncounterState_GetEncounterRateStepCounter(EncounterState *state) {
     return state->rateStepCounter;
 }

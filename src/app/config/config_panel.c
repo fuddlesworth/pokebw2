@@ -270,7 +270,7 @@ typedef struct {
 } ConfigPanelOptions;
 
 typedef struct {
-    BmpWin *windows[WINDOW_COUNT];
+    BmpWindow *windows[WINDOW_COUNT];
     u16 pulseAngle;
     u16 pad4E;
     u16 pulseColor;
@@ -315,12 +315,12 @@ typedef struct {
 } ConfigPanelUi;
 
 typedef struct {
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     PrintStream *stream;
     TCBExManager *tcbManager;
-    BmpWin *window;
-    StrBuf *stringBuffer;
+    BmpWindow *window;
+    StringBuf *stringBuffer;
     u16 clearColor;
     u16 heapId;
     PrintWindow printWindow;
@@ -336,10 +336,10 @@ typedef struct {
     TouchBar *touchBar;
     s32 button;
     BOOL decided;
-    AppTaskMenuRes *res;
-    MsgData *messageData;
+    AppTaskMenuResource *res;
+    MessageData *messageData;
     AppTaskMenuItem items[2];
-    AppTaskMenuWin *wins[2];
+    AppTaskMenuWindow *wins[2];
     GameData *gameData;
     // Whether a button or an icon was touched this frame, which hides the cursor
     BOOL touched;
@@ -366,7 +366,7 @@ typedef struct {
     u16 result;
     u16 state;
     AppTaskMenuInit init;
-    AppTaskMenuRes *res;
+    AppTaskMenuResource *res;
 } ConfigPanelConfirm;
 
 typedef struct {
@@ -381,9 +381,9 @@ typedef struct {
     ConfigPanelOptions saved;
     Font *font;
     PrintQueue *queue;
-    MsgData *messageData;
-    AppTaskMenuRes *buttonResource;
-    AppTaskMenuRes *confirmResource;
+    MessageData *messageData;
+    AppTaskMenuResource *buttonResource;
+    AppTaskMenuResource *confirmResource;
     TCBExManager *tcbManager;
     ConfigPanelParam *param;
 } ConfigPanelWork;
@@ -399,13 +399,13 @@ static void ConfigPanelGraphic_Exit(ConfigPanelGraphic *graphic);
 void ConfigPanelGraphic_Main(ConfigPanelGraphic *graphic);
 static CellActor *ConfigPanelGraphic_GetActor(ConfigPanelGraphic *graphic, u32 index);
 static CellActorUnit *ConfigPanelGraphic_GetUnit(ConfigPanelGraphic *graphic);
-static BmpWin *ConfigPanelGraphic_GetWindow(ConfigPanelGraphic *graphic, u32 index);
+static BmpWindow *ConfigPanelGraphic_GetWindow(ConfigPanelGraphic *graphic, u32 index);
 static void ConfigPanelGraphic_ResetPulse(ConfigPanelGraphic *graphic);
 static void ConfigPanelGraphic_VBlank(TCB *tcb, void *data);
 static void ConfigPanelBg_Init(ConfigPanelBg *bg, HeapID heapId);
 static void ConfigPanelBg_Exit(ConfigPanelBg *bg);
 static void ConfigPanelBg_Main(ConfigPanelBg *bg);
-static BmpWin *ConfigPanelBg_GetWindow(ConfigPanelBg *bg, u32 index);
+static BmpWindow *ConfigPanelBg_GetWindow(ConfigPanelBg *bg, u32 index);
 static void ConfigPanelBg_PrintLabels(ConfigPanelBg *bg);
 static void ConfigPanelBg_ResetPulse(ConfigPanelBg *bg);
 static void ConfigPanelBg_VBlank(ConfigPanelBg *bg);
@@ -421,15 +421,15 @@ static void ConfigPanelUi_Exit(ConfigPanelUi *ui);
 static void ConfigPanelUi_Main(ConfigPanelUi *ui);
 static u32 ConfigPanelUi_GetInput(ConfigPanelUi *ui);
 static void ConfigPanelUi_GetPoint(ConfigPanelUi *ui, u32 kind, ConfigPanelPoint *point);
-static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWin *window, Font *font, MsgData *messageData,
+static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWindow *window, Font *font, MessageData *messageData,
                                     TCBExManager *tcbManager, PrintQueue *queue, u16 heapId);
 static void ConfigPanelMessage_Exit(ConfigPanelMessage *msg);
 static void ConfigPanelMessage_Print(ConfigPanelMessage *msg, u32 messageId, s32 wait, BOOL stream);
-static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MsgData *messageData, u32 messageId, s32 wait,
+static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MessageData *messageData, u32 messageId, s32 wait,
                                          BOOL stream);
 static BOOL ConfigPanelMessage_IsDone(ConfigPanelMessage *msg);
 static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, CellActorUnit *unit, Font *font, PrintQueue *queue,
-                                   MsgData *messageData, AppTaskMenuRes *res, GameData *gameData, u16 heapId);
+                                   MessageData *messageData, AppTaskMenuResource *res, GameData *gameData, u16 heapId);
 static void ConfigPanelAppBar_Exit(ConfigPanelAppBar *appBar);
 static void ConfigPanelAppBar_Main(ConfigPanelAppBar *appBar, ConfigPanelUi *ui, ConfigPanelScroll *scroll);
 static void ConfigPanelAppBar_UpdateButtons(ConfigPanelAppBar *appBar);
@@ -455,8 +455,9 @@ static void ConfigPanelScroll_ApplySound(ConfigPanelScroll *scroll, s8 sound, BO
 static void ConfigPanelScroll_Step(ConfigPanelScroll *scroll, int dir);
 static s32 ConfigPanelScroll_GetTouchedRow(ConfigPanelScroll *scroll, const ConfigPanelPoint *point);
 static void ConfigPanelScroll_Tick(ConfigPanelScroll *scroll);
-static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWin *window, Font *font, MsgData *messageData,
-                                    TCBExManager *tcbManager, AppTaskMenuRes *res, PrintQueue *queue, u16 heapId);
+static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWindow *window, Font *font,
+                                    MessageData *messageData, TCBExManager *tcbManager, AppTaskMenuResource *res,
+                                    PrintQueue *queue, u16 heapId);
 static void ConfigPanelConfirm_Exit(ConfigPanelConfirm *confirm);
 static void ConfigPanelConfirm_Main(ConfigPanelConfirm *confirm);
 static void ConfigPanelConfirm_Start(ConfigPanelConfirm *confirm, s32 wait);
@@ -680,7 +681,7 @@ static CellActorUnit *ConfigPanelGraphic_GetUnit(ConfigPanelGraphic *graphic) {
     return ConfigPanelObj_GetUnit(&graphic->obj);
 }
 
-static BmpWin *ConfigPanelGraphic_GetWindow(ConfigPanelGraphic *graphic, u32 index) {
+static BmpWindow *ConfigPanelGraphic_GetWindow(ConfigPanelGraphic *graphic, u32 index) {
     return ConfigPanelBg_GetWindow(&graphic->bg, index);
 }
 
@@ -767,16 +768,16 @@ static void ConfigPanelBg_Main(ConfigPanelBg *bg) {
                            bg->cursorPalette[12]);
 }
 
-static BmpWin *ConfigPanelBg_GetWindow(ConfigPanelBg *bg, u32 index) {
+static BmpWindow *ConfigPanelBg_GetWindow(ConfigPanelBg *bg, u32 index) {
     return bg->windows[index];
 }
 
 static void ConfigPanelBg_PrintLabels(ConfigPanelBg *bg) {
     int i;
     Font *font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CONFIG_PANEL);
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CONFIG_PANEL, HEAPID_CONFIG_PANEL);
-    StrBuf *str;
+    StringBuf *str;
     int x;
     const void *chars;
 
@@ -1030,7 +1031,7 @@ static void ConfigPanelUi_GetPoint(ConfigPanelUi *ui, u32 kind, ConfigPanelPoint
     }
 }
 
-static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWin *window, Font *font, MsgData *messageData,
+static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWindow *window, Font *font, MessageData *messageData,
                                     TCBExManager *tcbManager, PrintQueue *queue, u16 heapId) {
     MI_CpuFill8(msg, 0, sizeof(ConfigPanelMessage));
     msg->clearColor = 4;
@@ -1065,7 +1066,7 @@ static void ConfigPanelMessage_Print(ConfigPanelMessage *msg, u32 messageId, s32
 }
 
 // Prints a message at once, or a character at a time with the wait
-static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MsgData *messageData, u32 messageId, s32 wait,
+static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MessageData *messageData, u32 messageId, s32 wait,
                                          BOOL stream) {
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), msg->clearColor);
     GFL_MessageDataLoadStringBuffer(messageData, messageId, msg->stringBuffer);
@@ -1097,7 +1098,7 @@ static BOOL ConfigPanelMessage_IsDone(ConfigPanelMessage *msg) {
 }
 
 static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, CellActorUnit *unit, Font *font, PrintQueue *queue,
-                                   MsgData *messageData, AppTaskMenuRes *res, GameData *gameData, u16 heapId) {
+                                   MessageData *messageData, AppTaskMenuResource *res, GameData *gameData, u16 heapId) {
     MI_CpuFill8(appBar, 0, sizeof(ConfigPanelAppBar));
     appBar->button = BUTTON_NONE;
     appBar->font = font;
@@ -1658,8 +1659,9 @@ static void ConfigPanelScroll_Tick(ConfigPanelScroll *scroll) {
     scroll->unk3C *= 2;
 }
 
-static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWin *window, Font *font, MsgData *messageData,
-                                    TCBExManager *tcbManager, AppTaskMenuRes *res, PrintQueue *queue, u16 heapId) {
+static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWindow *window, Font *font,
+                                    MessageData *messageData, TCBExManager *tcbManager, AppTaskMenuResource *res,
+                                    PrintQueue *queue, u16 heapId) {
     int i;
 
     MI_CpuFill8(confirm, 0, sizeof(ConfigPanelConfirm));
@@ -1728,7 +1730,7 @@ static u32 ConfigPanelConfirm_GetResult(ConfigPanelConfirm *confirm) {
 
 // Prints a message of the script's text over the faded screen
 static void ConfigPanelConfirm_PrintScriptMessage(ConfigPanelConfirm *confirm, u32 messageId, s32 wait) {
-    MsgData *messageData;
+    MessageData *messageData;
 
     G2x_SetBlendBrightness_(
         REG_BLDCNT_ADDR,

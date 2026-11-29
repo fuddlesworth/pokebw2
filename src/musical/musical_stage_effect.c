@@ -8,9 +8,9 @@
 
 // Overlay 209's sta_act_effect.c: the stage's particle effects
 
-StaActEffectSys *StageEffect_InitSystem(HeapID heapId) {
+StageEffectSystem *StageEffect_InitSystem(HeapID heapId) {
     u8 i;
-    StaActEffectSys *sys = GFL_HeapAllocate(heapId, sizeof(StaActEffectSys), FALSE, "sta_act_effect.c", 76);
+    StageEffectSystem *sys = GFL_HeapAllocate(heapId, sizeof(StageEffectSystem), FALSE, "sta_act_effect.c", 76);
 
     sys->heapId = heapId;
     Particle_Init(heapId);
@@ -20,7 +20,7 @@ StaActEffectSys *StageEffect_InitSystem(HeapID heapId) {
     return sys;
 }
 
-void StageEffect_TermSystem(StaActEffectSys *sys) {
+void StageEffect_TermSystem(StageEffectSystem *sys) {
     u8 i;
 
     for (i = 0; i < STAGE_EFFECT_MAX; i++) {
@@ -32,17 +32,17 @@ void StageEffect_TermSystem(StaActEffectSys *sys) {
     GFL_HeapFree(sys);
 }
 
-void StageEffect_UpdateSystem(StaActEffectSys *sys) {
+void StageEffect_UpdateSystem(StageEffectSystem *sys) {
     Particle_UpdateAll();
 }
 
-void StageEffect_DrawSystem(StaActEffectSys *sys) {
+void StageEffect_DrawSystem(StageEffectSystem *sys) {
     Particle_DrawAll();
 }
 
-StaActEffect *StageEffect_AddEffect(StaActEffectSys *sys, u32 fileId) {
+StageEffect *StageEffect_AddEffect(StageEffectSystem *sys, u32 fileId) {
     u8 i;
-    StaActEffect *effect = NULL;
+    StageEffect *effect = NULL;
     void *res;
 
     for (i = 0; i < STAGE_EFFECT_MAX; i++) {
@@ -60,13 +60,13 @@ StaActEffect *StageEffect_AddEffect(StaActEffectSys *sys, u32 fileId) {
     return effect;
 }
 
-void StageEffect_DelEffect(StaActEffectSys *sys, StaActEffect *effect) {
+void StageEffect_DelEffect(StageEffectSystem *sys, StageEffect *effect) {
     effect->active = FALSE;
     Particle_DeleteAllEmitters(effect->ptc);
     Particle_DeleteSystem(effect->ptc);
 }
 
-void StageEffect_CreateEmitter(StaActEffect *effect, u16 emitterNumber, VecFx32 *pos) {
+void StageEffect_CreateEmitter(StageEffect *effect, u16 emitterNumber, VecFx32 *pos) {
     SPLEmitter *emitter = Particle_CreateEmitter(effect->ptc, emitterNumber, pos);
 
     if (emitter == NULL || emitterNumber < STAGE_EFFECT_EMITTER_MAX) {
@@ -75,13 +75,13 @@ void StageEffect_CreateEmitter(StaActEffect *effect, u16 emitterNumber, VecFx32 
     }
 }
 
-void StageEffect_DeleteEmitter(StaActEffect *effect, u16 emitterNumber) {
+void StageEffect_DeleteEmitter(StageEffect *effect, u16 emitterNumber) {
     if (effect->emitters[emitterNumber].emitter != NULL) {
         Particle_DeleteEmitter(effect->ptc, effect->emitters[emitterNumber].emitter);
     }
 }
 
-void StageEffect_SetPosition(StaActEffect *effect, u16 emitterNumber, VecFx32 *pos) {
+void StageEffect_SetPosition(StageEffect *effect, u16 emitterNumber, VecFx32 *pos) {
     if (effect->emitters[emitterNumber].emitter != NULL) {
         ParticleEmitter_SetPosition(effect->emitters[emitterNumber].emitter, pos);
     }

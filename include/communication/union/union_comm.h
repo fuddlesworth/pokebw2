@@ -12,14 +12,14 @@
 #include "system/join_avenue/join_avenue_data.h"
 #include "system/player/player_my_status.h"
 
-// union_comm.c, overlay 28, which the ROM names: the Union Room's system work, its GameCommSys callbacks for
+// union_comm.c, overlay 28, which the ROM names: the Union Room's system work, its GameCommSystem callbacks for
 // GAME_COMM_NO_UNION (see game_comm.c), its beacon and the players it has met. The field side is union_main.c, and
 // the Union Room's menus are in overlay 34. Field names marked unk are used by overlays not decompiled yet
 
 // What UnionMain_Boot boots the communication with
 struct UnionBootParam {
     PlayerInfo *playerInfo;
-    GameCommSys *comm;
+    GameCommSystem *comm;
     GameData *gameData;
     GameSystem *gsys;
 };
@@ -183,7 +183,7 @@ typedef BOOL (*UnionSituFunction)(UnionSystem *unisys, UnionSelf *situ, Field *f
 typedef struct {
     u16 name[8];
     // What the player said, when kind is UNION_CHAT_KIND_SENTENCE
-    PMSData sentence;
+    EasyChatData sentence;
     u16 counter; // of the beacon the line was heard in: a line is new when it changes
     u8 mac[6];   // of the player, who is looked up by it
     u8 gender;
@@ -278,14 +278,14 @@ struct UnionSystem {
     u8 recvBuf[5][0x800]; // a buffer per net ID
     // The names of these six are the ROM's, from overlay 34's asserts
     WordSet *wordset;
-    MsgData *msgdata;
-    InfoMsgWin *field_msgwin_stream;
+    MessageData *msgdata;
+    InfoMessageWindow *field_msgwin_stream;
     ListMenuUI *fldmenu_function;
     ListMenuUI *fldmenu_yesno_function;
-    InfoMsgWin *fldmsgwin;
+    InfoMessageWindow *fldmsgwin;
     u32 unk281C;
-    StrBuf *msgbuf; // the message, and with its words set
-    StrBuf *fmtbuf;
+    StringBuf *msgbuf; // the message, and with its words set
+    StringBuf *fmtbuf;
     u8 messagePrinting;
     u8 beaconReady;
     u8 fieldActive;
@@ -304,10 +304,10 @@ struct UnionSystem {
     struct {
         UnionApp *uniapp;
         Regulation *regulation;
-        RegulationPrintMsg
+        RegulationPrintMessage
             *rpm; // the regulation's rules printed, from PokemonRegulation_CreatePrintMessage (the name is the ROM's)
         PartySelectList *partySelect;
-        PokeParty *boxParty; // the Battle Box as a party
+        PokemonParty *boxParty; // the Battle Box as a party
         TrainerCardParam *cardParam;
         TrainerCardData *my_card;
         TrainerCardData *target_card;
@@ -330,7 +330,7 @@ struct UnionSystem {
 // Allocates the system for the boot parameters
 UnionSystem *UnionComm_Create(UnionBootParam *param);
 
-// The GameCommSys callbacks for GAME_COMM_NO_UNION
+// The GameCommSystem callbacks for GAME_COMM_NO_UNION
 void *UnionComm_Init(u32 *seq, void *param);
 BOOL UnionComm_InitWait(u32 *seq, void *param, void *work);
 // Called once the communication is up, and once it has ended

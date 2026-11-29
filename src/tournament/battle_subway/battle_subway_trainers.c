@@ -20,13 +20,14 @@
 
 // Battle Subway trainer selection and team construction. The file name is descriptive; the ROM gives none here.
 
-static inline u16 BSubwayScript_PickTrainerInRanges(BSubwayScrWork *bsw, const BSubwayTrainerRange *ranges, u16 level);
+static inline u16 BSubwayScript_PickTrainerInRanges(BSubwayScriptWork *bsw, const BSubwayTrainerRange *ranges,
+                                                    u16 level);
 
-BtlSetup *BattleSubwayScript_CreateBattleSetup(BSubwayScrWork *bsw, GameSystem *gsys) {
-    PokeParty *party;
-    PokeParty *source;
+BattleSetup *BattleSubwayScript_CreateBattleSetup(BSubwayScriptWork *bsw, GameSystem *gsys) {
+    PokemonParty *party;
+    PokemonParty *source;
     PartyPkm *pkm;
-    BtlSetup *result;
+    BattleSetup *result;
     s32 i;
 
     party = PokemonParty_Create(0x8004);
@@ -43,7 +44,7 @@ BtlSetup *BattleSubwayScript_CreateBattleSetup(BSubwayScrWork *bsw, GameSystem *
 }
 
 // The legacy getter forwards opaque storage to the wireless-battle proc, which currently ignores it.
-void *BattleSubwayScript_GetNameInputEncounterWork(BSubwayScrWork *bsw) {
+void *BattleSubwayScript_GetNameInputEncounterWork(BSubwayScriptWork *bsw) {
     return bsw->nameInputEncounterWork;
 }
 
@@ -81,14 +82,15 @@ static const BSubwayTrainerRange sSuperLastTrainerRanges[4] = {
     { 220, 239 },
 };
 
-static inline u16 BSubwayScript_PickTrainerInRanges(BSubwayScrWork *bsw, const BSubwayTrainerRange *ranges, u16 level) {
+static inline u16 BSubwayScript_PickTrainerInRanges(BSubwayScriptWork *bsw, const BSubwayTrainerRange *ranges,
+                                                    u16 level) {
     const BSubwayTrainerRange *range = ranges + level;
     u16 count = range->max - range->min + 1;
 
     return range->min + randFFFFFFFFdivFFFF(bsw) % count;
 }
 
-u16 BattleSubwayScreen_DrawTrainerNumber(BSubwayScrWork *bsw, u16 level, u8 index, u32 mode, u8 side) {
+u16 BattleSubwayScreen_DrawTrainerNumber(BSubwayScriptWork *bsw, u16 level, u8 index, u32 mode, u8 side) {
     BOOL super;
     s32 boss;
     u16 trainerId;
@@ -171,7 +173,7 @@ u16 BattleSubwayScreen_DrawTrainerNumber(BSubwayScrWork *bsw, u16 level, u8 inde
     return trainerId;
 }
 
-BOOL BattleSubwayScript_CreateTrainer(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
+BOOL BattleSubwayScript_CreateTrainer(BSubwayScriptWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
                                       const u16 *species, const u16 *items, BSubwayTeamConfig *config, HeapID heapId) {
     return BattleInst_MakeRomTrainerAndTeam(trainer, trainerId, count, species, items, config, heapId);
 }
@@ -201,7 +203,7 @@ u8 BattleSubwayScript_GetMonIv(u32 value) {
     return 31;
 }
 
-void BattleSubwayScript_CreatePartnerMons(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
+void BattleSubwayScript_CreatePartnerMons(BSubwayScriptWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
                                           const BSubwayTeamConfig *config, HeapID heapId) {
     u8 iv;
     void *temp;
@@ -216,6 +218,6 @@ void BattleSubwayScript_CreatePartnerMons(BSubwayScrWork *bsw, BSubwayTrainer *t
     GFL_HeapFree(temp);
 }
 
-u16 randFFFFFFFFdivFFFF(BSubwayScrWork *bsw) {
+u16 randFFFFFFFFdivFFFF(BSubwayScriptWork *bsw) {
     return GFL_RandomLC(0xffffffff) / 0xffff;
 }

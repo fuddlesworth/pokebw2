@@ -80,7 +80,7 @@ void GimmickDT9_Setup(Field *field) {
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
     DT9GimmickWork *work =
         Field_AllocGimmickWorkBlock(field, GIMMICK_WORK_ID, Field_GetHeapID(field), sizeof(DT9GimmickWork));
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     int i;
 
     work->fadeWait = 0;
@@ -119,7 +119,7 @@ void GimmickDT9_Update(Field *field) {
 
 GameEvent *GimmickDT9_CreateReleaseEvent(GameSystem *gsys) {
     int i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     VecFx32 pos;
     Field *field = GSYS_GetField(gsys);
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
@@ -192,7 +192,7 @@ static GameEventReturnCode GimmickDT9_ReleaseEvent(GameEvent *event, u32 *state,
 GameEvent *GimmickDT9_CreateThrowEvent(GameSystem *gsys, const VecFx32 *from, const VecFx32 *to, fx32 height,
                                        u32 frames) {
     int i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     Field *field = GSYS_GetField(gsys);
     DT9GimmickWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
@@ -216,7 +216,7 @@ GameEvent *GimmickDT9_CreateThrowEvent(GameSystem *gsys, const VecFx32 *from, co
 
 void GimmickDT9_PlayThrown(GameSystem *gsys, const VecFx32 *pos) {
     int i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(GSYS_GetField(gsys));
 
     GFL_SoundSEPlay(SEQ_SE_BOWA2);

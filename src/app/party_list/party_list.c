@@ -27,12 +27,12 @@ GameProcFunctions PARTY_LIST_PROC_FUNCTIONS = {
 };
 
 static BOOL PokemonListProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
-    PokeListWork *work = data;
+    PokemonListWork *work = data;
 
     switch (*state) {
     case PARTY_LIST_PROC_INIT_ALLOCATE:
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_PARTY_LIST, 0x30000);
-        work = GFL_ProcInitSubsystem(proc, sizeof(PokeListWork), HEAPID_PARTY_LIST);
+        work = GFL_ProcInitSubsystem(proc, sizeof(PokemonListWork), HEAPID_PARTY_LIST);
         work->heapId = HEAPID_PARTY_LIST;
         work->param = param;
         *state = PARTY_LIST_PROC_INIT_SCREEN;
@@ -52,7 +52,7 @@ static void *PokemonListProc_DeleteHeap(void *heapId, void *result) {
 }
 
 static BOOL PokemonListProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
-    PokeListWork *work = data;
+    PokemonListWork *work = data;
     u32 heapId;
     BOOL result;
     BOOL *ret;
@@ -84,7 +84,7 @@ static BOOL PokemonListProc_Exit(GameProc *proc, u32 *state, void *param, void *
 }
 
 static BOOL PokemonListProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
-    PokeListWork *work = data;
+    PokemonListWork *work = data;
 
     if (param == NULL && work->param->timerEnabled == TRUE && work->param->timeLeft != 0) {
         sTimerFrames++;

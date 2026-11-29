@@ -108,7 +108,7 @@ void EventData_Clear(EventData *data) {
     MI_CpuFill8(data->cache, 0, sizeof(data->cache));
 }
 
-EncData *GetEncounterData(EventData *data) {
+EncounterData *GetEncounterData(EventData *data) {
     return &data->encounterData;
 }
 

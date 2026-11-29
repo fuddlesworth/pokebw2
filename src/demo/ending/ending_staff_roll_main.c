@@ -220,15 +220,15 @@ typedef struct {
     ArcTool *arc;
     TCB *vblankTask;
     Font *fonts[2];
-    MsgData *messageData;
-    StrBuf *stringBuffer;
+    MessageData *messageData;
+    StringBuf *stringBuffer;
     StaffRollLineBitmap lineBitmaps[LINE_BITMAP_MAX];
     u16 lineBitmapCount;
     u8 drawnLineBitmaps;
     u8 shownLineBitmaps;
-    BmpWin *topWindow;
+    BmpWindow *topWindow;
     u32 unk224;
-    BmpWin *bottomWindow;
+    BmpWindow *bottomWindow;
     u32 unk22C;
     // The windows whose characters are copied at the next VBlank, SCREEN_*
     u8 flushScreens;

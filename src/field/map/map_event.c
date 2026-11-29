@@ -184,10 +184,10 @@ static GameEvent *CheckMoveDirectionChangeTriggerScriptEvent(FieldInteractWork *
 static GameEvent *CheckDirectionChangeTriggerScriptEvent(FieldInteractWork *work);
 static GameEvent *CheckQuicksandEvent(FieldInteractWork *work);
 static GameEvent *CheckPerStepEvents(FieldInteractWork *work, Field *field, RailPosition *railPosition);
-static u32 PokemonParty_UtilGetEggHatchSpeed(PokeParty *party);
-static void PokemonParty_UtilUpdateHatchSteps(PokeParty *party);
-static void GameData_UpdateEggCycles(GameData *gameData, PokeParty *party);
-static BOOL isEggReadyToHatch(PokeParty *party);
+static u32 PokemonParty_UtilGetEggHatchSpeed(PokemonParty *party);
+static void PokemonParty_UtilUpdateHatchSteps(PokemonParty *party);
+static void GameData_UpdateEggCycles(GameData *gameData, PokemonParty *party);
+static BOOL isEggReadyToHatch(PokemonParty *party);
 static GameEvent *CheckEggHatchEvent(FieldInteractWork *work, Field *field, GameSystem *gsys, GameData *gameData);
 static void UpdatePerStepHappiness(GameData *gameData, Field *field);
 static GameEvent *UpdateAbyssalRuinsSteps(GameSystem *gsys, Field *field, u16 zoneId);
@@ -421,7 +421,7 @@ GameEvent *FieldEventProvider_Grid(GameSystem *gsys, void *data) {
     BOOL scriptCalled;
     BOOL menuOpened;
     Field *field = GSYS_GetField(gsys);
-    EncountSystem *encounter = Field_GetEncounterSystem(field);
+    EncounterSystem *encounter = Field_GetEncounterSystem(field);
     GameEvent *event;
 
     EncounterSystem_CancelPhenomenonIfActorHit(encounter);
@@ -447,7 +447,7 @@ GameEvent *FieldEventProvider_Grid(GameSystem *gsys, void *data) {
 GameEvent *FieldEventProvider_UnionRoom(GameSystem *gsys, void *data) {
     Field *field = data;
     FieldInteractWork work;
-    GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *commSystem = GSYS_GetGameCommSystem(gsys);
     UnionSystem *unisys = GameCommSystem_GetWork(commSystem);
     GameEvent *event;
 
@@ -878,7 +878,7 @@ static GameEvent *CheckPerStepEvents(FieldInteractWork *work, Field *field, Rail
         updateFollowerModel(gameData);
     }
     if (work->stepped || work->verticalOnly) {
-        FesGimmick *gimmick;
+        FunfestGimmick *gimmick;
 
         event = CheckPhenomenonEvent(field, gsys, gameData);
         if (event != NULL) {
@@ -915,7 +915,7 @@ static GameEvent *CheckPerStepEvents(FieldInteractWork *work, Field *field, Rail
 }
 
 // Flame Body and Magma Armor hatch eggs twice as fast
-static u32 PokemonParty_UtilGetEggHatchSpeed(PokeParty *party) {
+static u32 PokemonParty_UtilGetEggHatchSpeed(PokemonParty *party) {
     int count = PokemonParty_GetPkmCount(party);
     int i;
 
@@ -932,7 +932,7 @@ static u32 PokemonParty_UtilGetEggHatchSpeed(PokeParty *party) {
 }
 
 // An egg's cycles to hatch are its friendship
-static void PokemonParty_UtilUpdateHatchSteps(PokeParty *party) {
+static void PokemonParty_UtilUpdateHatchSteps(PokemonParty *party) {
     int count = PokemonParty_GetPkmCount(party);
     u32 speed = PokemonParty_UtilGetEggHatchSpeed(party);
     int i;
@@ -953,7 +953,7 @@ static void PokemonParty_UtilUpdateHatchSteps(PokeParty *party) {
     }
 }
 
-static void GameData_UpdateEggCycles(GameData *gameData, PokeParty *party) {
+static void GameData_UpdateEggCycles(GameData *gameData, PokemonParty *party) {
     u32 substeps;
     PlayerSave *save = SaveControl_GetPlayerSave(GameData_GetSaveControl(gameData));
 
@@ -966,7 +966,7 @@ static void GameData_UpdateEggCycles(GameData *gameData, PokeParty *party) {
     PlayerSave_SetEggCycleSubsteps(save, substeps);
 }
 
-static BOOL isEggReadyToHatch(PokeParty *party) {
+static BOOL isEggReadyToHatch(PokemonParty *party) {
     int count = PokemonParty_GetPkmCount(party);
     int i;
 
@@ -984,7 +984,7 @@ static BOOL isEggReadyToHatch(PokeParty *party) {
 
 static GameEvent *CheckEggHatchEvent(FieldInteractWork *work, Field *field, GameSystem *gsys, GameData *gameData) {
     HeapID heapId = Field_GetHeapID(field);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
 
     DayCare_Update(Field_GetDayCare(field));
     GameData_UpdateEggCycles(gameData, party);
@@ -1005,7 +1005,7 @@ static void UpdatePerStepHappiness(GameData *gameData, Field *field) {
     }
     PlayerSave_SetHappinessStepCounter(save, steps);
     if (reset) {
-        PokeParty *party = GameData_GetParty(gameData);
+        PokemonParty *party = GameData_GetParty(gameData);
         u16 zoneId = Field_GetPlayerStateZoneID(field);
         HeapID heapId = Field_GetHeapID(field);
         int count = PokemonParty_GetPkmCount(party);
@@ -1029,7 +1029,7 @@ static GameEvent *UpdateAbyssalRuinsSteps(GameSystem *gsys, Field *field, u16 zo
 }
 
 static GameEvent *CheckRepelEvent(Field *field, GameSystem *gsys, GameData *gameData) {
-    EncountSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
+    EncounterSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
     u8 wornOff = EncounterSave_DecrementRepelSteps(save);
 
     if (wornOff) {
@@ -1065,7 +1065,7 @@ static void hollowSet(GameData *gameData) {
 }
 
 static GameEvent *CheckPhenomenonEvent(Field *field, GameSystem *gsys, GameData *gameData) {
-    EncountSystem *system;
+    EncounterSystem *system;
     GameEvent *event;
 
     // The original reads the save and drops it
@@ -1318,7 +1318,7 @@ static GameEvent *CheckRailWallWarpEvent(FieldInteractWork *work, GameSystem *gs
 }
 
 static GameEvent *CheckCallRandomEncounter(FieldInteractWork *work, GameSystem *gsys, Field *field) {
-    EncountSystem *encounter = Field_GetEncounterSystem(field);
+    EncounterSystem *encounter = Field_GetEncounterSystem(field);
 
     if (work->walking) {
         return EventWildBattleCall_CreateRandom(encounter, ENCOUNTER_MODE_NORMAL);
@@ -1528,7 +1528,7 @@ static u16 CheckFieldEnvInteraction(FieldInteractWork *work, Field *field) {
 // The first Pokémon of the party, not an egg, that knows the move, or PARTY_SIZE
 static u32 GameData_FindPartyPkmByMove(GameData *gameData, u16 move) {
     int count;
-    PokeParty *party;
+    PokemonParty *party;
     int i;
 
     party = GameData_GetParty(gameData);
@@ -1549,7 +1549,7 @@ static u32 GameData_FindPartyPkmByMove(GameData *gameData, u16 move) {
 
 // The number of the party's Pokémon that can battle
 u32 FieldEventProvider_CountAlivePartyMembers(GameSystem *gsys) {
-    PokeParty *party = GameData_GetParty(GSYS_GetGameData(gsys));
+    PokemonParty *party = GameData_GetParty(GSYS_GetGameData(gsys));
     int count = PokemonParty_GetPkmCount(party);
     int i = 0;
     u32 result = 0;

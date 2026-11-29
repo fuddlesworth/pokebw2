@@ -9,19 +9,19 @@
 // after Game Freak's library's calculation tools. Names of the matrix and vector functions from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
-struct CalcSphere {
+struct CalculationSphere {
     VecFx32 center;
     fx32 radius;
 };
 
 // A line segment with a radius
-struct CalcCapsule {
+struct CalculationCapsule {
     VecFx32 start;
     VecFx32 end;
     fx32 radius;
 };
 
-struct CalcHitResult {
+struct CalculationHitResult {
     BOOL hit;
     // From the nearest point of the segment to the sphere's center, normalized
     VecFx32 dir;
@@ -36,10 +36,11 @@ enum {
     MAT2_ROT_DEG, // degrees
 };
 void MAT2_SetScaleRot(MtxFx22 *mtx, u16 rotation, fx32 scaleX, fx32 scaleY, u8 rotationMode);
-void CalculationSphere_Set(CalcSphere *sphere, const VecFx32 *center, fx32 radius);
+void CalculationSphere_Set(CalculationSphere *sphere, const VecFx32 *center, fx32 radius);
 // Returns whether a capsule touches a sphere, and, if result is not NULL, the distance and direction between them
-BOOL CalculationCapsule_HitSphere(const CalcCapsule *capsule, const CalcSphere *sphere, CalcHitResult *result);
-void CalculationCapsule_Set(CalcCapsule *capsule, const VecFx32 *start, const VecFx32 *end, fx32 radius);
+BOOL CalculationCapsule_HitSphere(const CalculationCapsule *capsule, const CalculationSphere *sphere,
+                                  CalculationHitResult *result);
+void CalculationCapsule_Set(CalculationCapsule *capsule, const VecFx32 *start, const VecFx32 *end, fx32 radius);
 void vecfx_mul(const VecFx32 *v, fx32 scale, VecFx32 *dest);
 void vecfx_div(const VecFx32 *v, fx32 divisor, VecFx32 *dest);
 // A rotation matrix from 16-bit angles about each axis

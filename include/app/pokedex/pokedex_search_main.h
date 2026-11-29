@@ -100,7 +100,7 @@ typedef struct {
     // The sequences after the page's end or the list's scroll, and after a button's animation
     int nextSequence;
     int buttonNextSequence;
-    BGWinFrame *bgWindowFrame;
+    BGWindowFrame *bgWindowFrame;
     CellActorUnit *actorUnit;
     CellActor *actors[POKEDEX_SEARCH_OBJ_COUNT];
     u32 charResource[POKEDEX_SEARCH_CHAR_RESOURCE_COUNT];
@@ -108,15 +108,15 @@ typedef struct {
     u32 cellResource[POKEDEX_SEARCH_CELL_RESOURCE_COUNT];
     PrintWindow windows[POKEDEX_SEARCH_WIN_COUNT];
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     PrintQueue *printQueue;
     FrameList *frameList;
-    StrBuf *itemNames[POKEDEX_SEARCH_ITEM_NAME_COUNT];
+    StringBuf *itemNames[POKEDEX_SEARCH_ITEM_NAME_COUNT];
     u32 listRows;
     CursorMove *cursorMove;
-    BlinkPalAnm *blinkAnim;
+    BlinkPaletteAnim *blinkAnim;
     u8 bgRequest;
     u8 page;
     u8 initSequence;

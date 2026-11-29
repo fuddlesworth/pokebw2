@@ -25,7 +25,7 @@ typedef struct {
     Font *font;
     PrintQueue *queue;
     WordSet *wordSet;
-    MsgData *messageData;
+    MessageData *messageData;
     GameData *gameData;
 } MysteryCardViewSetup;
 
@@ -41,7 +41,7 @@ typedef struct {
     u32 pokemonPalette;
     CellActorUnit *unit;
     MysteryGiftSave *giftSave;
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     PrintQueue *queue;
     WordSet *wordSet;
@@ -53,11 +53,12 @@ void MysteryCardView_Main(MysteryCardView *view);
 void MysteryCardView_Draw(MysteryCardView *view);
 BOOL MysteryCardView_IsEnd(MysteryCardView *view);
 
-MysteryCardRes *MysteryCardResource_Create(const MysteryCardResourceSetup *setup, HeapID heapId);
-void MysteryCardResource_Delete(MysteryCardRes *res);
+MysteryCardResource *MysteryCardResource_Create(const MysteryCardResourceSetup *setup, HeapID heapId);
+void MysteryCardResource_Delete(MysteryCardResource *res);
 
 // A card drawn with the BGs and actors of res: its text, its icon, and the Pokémon of a Pokémon gift
-MysteryAlbum *MysteryAlbum_CreateReceived(MysteryGift *gift, MysteryCardRes *res, GameData *gameData, HeapID heapId);
+MysteryAlbum *MysteryAlbum_CreateReceived(MysteryGift *gift, MysteryCardResource *res, GameData *gameData,
+                                          HeapID heapId);
 void MysteryAlbum_Delete(MysteryAlbum *album);
 void MysteryAlbum_Main(MysteryAlbum *album);
 // Brings a Pokémon gift's Pokémon out of the card

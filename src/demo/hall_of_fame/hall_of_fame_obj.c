@@ -57,7 +57,7 @@ static void HallOfFameDemoObj_Delete(HallOfFameDemoWork *work, u32 id);
 static void HallOfFameDemoObj_DeleteAll(HallOfFameDemoWork *work);
 static void HallOfFameDemoObj_DeleteFontOam(HallOfFameDemoWork *work, u32 id);
 static void HallOfFameDemoObj_DeleteFontOamAll(HallOfFameDemoWork *work);
-static void HallOfFameDemoObj_PrintFontOam(HallOfFameDemoWork *work, u32 id, Font *font, StrBuf *str, int x, int y);
+static void HallOfFameDemoObj_PrintFontOam(HallOfFameDemoWork *work, u32 id, Font *font, StringBuf *str, int x, int y);
 static void HallOfFameDemoObj_InitFontOam1st(HallOfFameDemoWork *work);
 static void HallOfFameDemoObj_InitFontOam2nd(HallOfFameDemoWork *work);
 static void HallOfFameDemoObj_LoadResources(HallOfFameDemoWork *work);
@@ -369,7 +369,7 @@ static void HallOfFameDemoObj_DeleteFontOamAll(HallOfFameDemoWork *work) {
     }
 }
 
-static void HallOfFameDemoObj_PrintFontOam(HallOfFameDemoWork *work, u32 id, Font *font, StrBuf *str, int x, int y) {
+static void HallOfFameDemoObj_PrintFontOam(HallOfFameDemoWork *work, u32 id, Font *font, StringBuf *str, int x, int y) {
     GFL_TextRendererDrawToBitmapEx(work->fontOam[id].bmp, x, y, str, font, FONT_COLOR);
     BmpOam_ActorBmpTrans(work->fontOam[id].oam);
 }
@@ -378,7 +378,7 @@ static void HallOfFameDemoObj_PrintFontOam(HallOfFameDemoWork *work, u32 id, Fon
 static void HallOfFameDemoObj_InitFontOam1st(HallOfFameDemoWork *work) {
     BmpOamActorSetup setup;
     HallOfFameDemoFontOam *fontOam;
-    StrBuf *str;
+    StringBuf *str;
 
     setup.palette = work->paletteResource[HALL_OF_FAME_DEMO_PALETTE_FONT];
     setup.paletteOffset = 0;
@@ -410,7 +410,7 @@ static void HallOfFameDemoObj_InitFontOam1st(HallOfFameDemoWork *work) {
 void HallOfFameDemoObj_PrintPokemonInfo(HallOfFameDemoWork *work) {
     BoxPkm *pkm = PokemonParty_GetBoxPkm(work->mons[work->monIndex]);
     BOOL wasEncrypted = PML_PkmDecrypt(pkm);
-    StrBuf *str;
+    StringBuf *str;
     u32 width;
 
     GFL_BitmapFill(work->fontOam[HALL_OF_FAME_DEMO_FOAM_NAME].bmp, 0);
@@ -439,7 +439,7 @@ void HallOfFameDemoObj_PrintPokemonInfo(HallOfFameDemoWork *work) {
 static void HallOfFameDemoObj_InitFontOam2nd(HallOfFameDemoWork *work) {
     BmpOamActorSetup setup;
     HallOfFameDemoFontOam *fontOam;
-    StrBuf *str;
+    StringBuf *str;
     u32 width;
 
     setup.palette = work->paletteResource[HALL_OF_FAME_DEMO_PALETTE_FONT];

@@ -167,11 +167,11 @@ typedef struct {
     u8 failMessageShown;
 } BattleFlowWorkFrame;
 
-struct BtlServerFlow {
-    BtlServer *server;
-    BtlMainModule *mainModule;
-    BtlPokeCon *pokemonCon;
-    BtlServerCmdQueue *queue;
+struct BattleServerFlow {
+    BattleServer *server;
+    BattleMainModule *mainModule;
+    BattlePokemonCon *pokemonCon;
+    BattleServerCommandQueue *queue;
     u32 turnCount;
     // What the turn being run ends with, a BTL_FLOW_RESULT_*
     u32 result;
@@ -259,7 +259,7 @@ struct BtlServerFlow {
     BattleHandlerString message;
     BattleFlowExpEntry expEntries[6];
     BattleFlowEventParamBuf eventParamBuf;
-    BtlActionState actionState;
+    BattleActionState actionState;
     u8 padding1F70[8];
     u16 lastUsedMove;
     u8 padding1F7A[2];
@@ -337,7 +337,7 @@ struct BattleHandlerRemoveSideEffectParam {
     u8 side;
 };
 
-struct BattleHandlerPosEffectParam {
+struct BattleHandlerPositionEffectParam {
     BattleHandlerHeader header;
     u32 effect;
     u8 pos;
@@ -363,7 +363,7 @@ struct BattleHandlerForceSwitchParam {
     BattleHandlerString string;
 };
 
-struct BattleHandlerEffectAtPosParam {
+struct BattleHandlerEffectAtPositionParam {
     BattleHandlerHeader header;
     u16 effect;
     u8 position1;
@@ -730,7 +730,7 @@ struct BattleHandlerSwapItemParam {
     BattleHandlerString thirdString;
 };
 
-struct BattleHandlerSwapPokeParam {
+struct BattleHandlerSwapPokemonParam {
     u32 unk00;
     u8 firstMonIndex;
     u8 secondMonIndex;
@@ -836,78 +836,78 @@ enum {
     BATTLE_HANDLER_SET_MOVE_EFFECT_ENABLE,
 };
 
-void *BattleHandler_PushWork(BtlServerFlow *flow, u32 command, u32 monId);
-void BattleHandler_PushRun(BtlServerFlow *flow, u32 command, u32 monId);
-void BattleHandler_PopWork(BtlServerFlow *flow, void *work);
-u32 BattleHandler_Result(BtlServerFlow *handler);
-void BattleHandler_Execute(BtlServerFlow *flow, void *work);
-u32 BattleServerFlow_GetHandlerResult(BtlServerFlow *flow);
-u8 BattleHandler_UseItemAnim(BtlServerFlow *handler, BattleHandlerHeader *param);
-u8 BattleHandler_AbilityPopupAdd(BtlServerFlow *handler, BattleHandlerHeader *param);
-u8 BattleHandler_RecoverHP(BtlServerFlow *handler, const BattleHandlerRecoverHPParam *param, u16 itemId);
-u8 BattleHandler_RecoverPP(BtlServerFlow *handler, const BattleHandlerPPParam *param, u16 itemId);
-u8 BattleHandler_CureCondition(BtlServerFlow *handler, const struct BattleHandlerCureConditionParam *param,
+void *BattleHandler_PushWork(BattleServerFlow *flow, u32 command, u32 monId);
+void BattleHandler_PushRun(BattleServerFlow *flow, u32 command, u32 monId);
+void BattleHandler_PopWork(BattleServerFlow *flow, void *work);
+u32 BattleHandler_Result(BattleServerFlow *handler);
+void BattleHandler_Execute(BattleServerFlow *flow, void *work);
+u32 BattleServerFlow_GetHandlerResult(BattleServerFlow *flow);
+u8 BattleHandler_UseItemAnim(BattleServerFlow *handler, BattleHandlerHeader *param);
+u8 BattleHandler_AbilityPopupAdd(BattleServerFlow *handler, BattleHandlerHeader *param);
+u8 BattleHandler_RecoverHP(BattleServerFlow *handler, const BattleHandlerRecoverHPParam *param, u16 itemId);
+u8 BattleHandler_RecoverPP(BattleServerFlow *handler, const BattleHandlerPPParam *param, u16 itemId);
+u8 BattleHandler_CureCondition(BattleServerFlow *handler, const struct BattleHandlerCureConditionParam *param,
                                u16 context);
-u8 BattleHandler_AddCondition(BtlServerFlow *handler, const BattleHandlerAddConditionParam *param);
-u8 BattleHandler_StatChange(BtlServerFlow *handler, const struct BattleHandlerStatChangeParam *param, u16 context);
-u8 BattleHandler_SetStatStage(BtlServerFlow *handler, const BattleHandlerSetStatStageParam *param);
-u8 BattleHandler_SetStatus(BtlServerFlow *handler, const BattleHandlerSetStatusParam *param);
-u8 BattleHandler_AddSideEffect(BtlServerFlow *handler, const BattleHandlerAddSideEffectParam *param);
-u8 BattleHandler_RemoveSideEffectCore(BtlServerFlow *handler, const BattleHandlerRemoveSideEffectParam *param);
-u8 BattleHandler_AddPositionEffect(BtlServerFlow *handler, const BattleHandlerPosEffectParam *param);
-u8 BattleHandler_UpdateMove(BtlServerFlow *handler, const BattleHandlerUpdateMoveParam *param);
-u8 BattleHandler_DelayMoveDamage(BtlServerFlow *handler, const BattleHandlerDelayMoveDamageParam *param);
-u8 BattleHandler_ForceSwitch(BtlServerFlow *handler, const BattleHandlerForceSwitchParam *param);
-u8 BattleHandler_EffectAtPosition(BtlServerFlow *handler, const BattleHandlerEffectAtPosParam *param);
+u8 BattleHandler_AddCondition(BattleServerFlow *handler, const BattleHandlerAddConditionParam *param);
+u8 BattleHandler_StatChange(BattleServerFlow *handler, const struct BattleHandlerStatChangeParam *param, u16 context);
+u8 BattleHandler_SetStatStage(BattleServerFlow *handler, const BattleHandlerSetStatStageParam *param);
+u8 BattleHandler_SetStatus(BattleServerFlow *handler, const BattleHandlerSetStatusParam *param);
+u8 BattleHandler_AddSideEffect(BattleServerFlow *handler, const BattleHandlerAddSideEffectParam *param);
+u8 BattleHandler_RemoveSideEffectCore(BattleServerFlow *handler, const BattleHandlerRemoveSideEffectParam *param);
+u8 BattleHandler_AddPositionEffect(BattleServerFlow *handler, const BattleHandlerPositionEffectParam *param);
+u8 BattleHandler_UpdateMove(BattleServerFlow *handler, const BattleHandlerUpdateMoveParam *param);
+u8 BattleHandler_DelayMoveDamage(BattleServerFlow *handler, const BattleHandlerDelayMoveDamageParam *param);
+u8 BattleHandler_ForceSwitch(BattleServerFlow *handler, const BattleHandlerForceSwitchParam *param);
+u8 BattleHandler_EffectAtPosition(BattleServerFlow *handler, const BattleHandlerEffectAtPositionParam *param);
 
-u8 BattleHandler_SetTurnFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param);
-u8 BattleHandler_ResetTurnFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param);
-u8 BattleHandler_SetContinueFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param);
-u8 BattleHandler_ResetContinueFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param);
-u8 BattleHandler_InterruptAction(BtlServerFlow *handler, BattleHandlerInterruptParam *param);
-u8 BattleHandler_InterruptMove(BtlServerFlow *handler, BattleHandlerInterruptParam *param);
-u8 BattleHandler_SendLast(BtlServerFlow *handler, BattleHandlerInterruptParam *param);
-BOOL BattleHandler_SetString(BtlServerFlow *handler, const BattleHandlerString *string);
-u8 BattleHandler_AbilityPopupRemove(BtlServerFlow *handler, BattleHandlerPopupParam *param);
-u8 BattleHandler_HideTurnCancel(BtlServerFlow *handler, BattleHandlerHideTurnParam *param);
-u8 BattleHandler_RemoveMessageWindow(BtlServerFlow *handler, BattleHandlerHeader *header);
-u8 BattleHandler_ChangeForm(BtlServerFlow *handler, BattleHandlerChangeFormParam *param);
-u8 BattleHandler_Flinch(BtlServerFlow *handler, BattleHandlerFlinchParam *param);
-u8 BattleHandler_SetWeight(BtlServerFlow *handler, BattleHandlerSetWeightParam *param);
-u8 BattleHandler_Revive(BtlServerFlow *handler, BattleHandlerReviveParam *param);
-u8 BattleHandler_SetCounter(BtlServerFlow *handler, BattleHandlerSetCounterParam *param);
-u8 BattleHandler_CheckHeldItem(BtlServerFlow *handler, BattleHandlerCheckHeldItemParam *param);
-u8 BattleHandler_UseHeldItem(BtlServerFlow *handler, BattleHandlerUseHeldItemParam *param);
-u8 BattleHandler_ConsumeItem(BtlServerFlow *handler, BattleHandlerConsumeItemParam *param);
-u8 BattleHandler_QuitBattle(BtlServerFlow *handler, BattleHandlerQuitBattleParam *param);
-u8 BattleHandler_Switch(BtlServerFlow *handler, BattleHandlerSwitchParam *param);
-u8 BattleHandler_AddFieldEffect(BtlServerFlow *handler, BattleHandlerAddFieldEffectParam *param);
-u8 BattleHandler_RemoveFieldEffect(BtlServerFlow *handler, BattleHandlerRemoveFieldEffectParam *param);
-u8 BattleHandler_RecoverStatStage(BtlServerFlow *handler, BattleHandlerRecoverStatStageParam *param);
-u8 BattleHandler_ResetStatStage(BtlServerFlow *handler, BattleHandlerResetStatStageParam *param);
-u8 BattleHandler_Message(BtlServerFlow *handler, BattleHandlerMessageParam *param);
-u8 BattleHandler_DecrementPP(BtlServerFlow *handler, BattleHandlerPPParam *param, u16 itemId);
-u8 BattleHandler_ForceUseItem(BtlServerFlow *handler, BattleHandlerForceUseItemParam *param);
-u8 BattleHandler_BatonPass(BtlServerFlow *handler, BattleHandlerBatonPassParam *param);
-u8 BattleHandler_IllusionBreak(BtlServerFlow *handler, BattleHandlerIllusionBreakParam *param);
-u8 BattleHandler_SwapPokemon(BtlServerFlow *handler, BattleHandlerSwapPokeParam *param);
-u8 BattleHandler_ChangeWeather(BtlServerFlow *handler, BattleHandlerChangeWeatherParam *param);
-u8 BattleHandler_GravityCheck(BtlServerFlow *handler, BattleHandlerGravityCheckParam *param);
-u8 BattleHandler_Transform(BtlServerFlow *handler, BattleHandlerTransformParam *param);
-u8 BattleHandler_SetItem(BtlServerFlow *handler, BattleHandlerSetItemParam *param);
-u8 BattleHandler_SwapItem(BtlServerFlow *handler, BattleHandlerSwapItemParam *param);
-u8 BattleHandler_Drain(BtlServerFlow *handler, BattleHandlerDrainParam *param, u16 itemId);
-u8 BattleHandler_Damage(BtlServerFlow *handler, BattleHandlerDamageParam *param);
-u8 BattleHandler_ChangeHP(BtlServerFlow *handler, BattleHandlerChangeHPParam *param);
-u8 BattleHandler_Faint(BtlServerFlow *handler, BattleHandlerFaintParam *param);
-u8 BattleHandler_ChangeType(BtlServerFlow *handler, BattleHandlerChangeTypeParam *param);
-u8 BattleHandler_AbilityChange(BtlServerFlow *handler, BattleHandlerAbilityChangeParam *param);
+u8 BattleHandler_SetTurnFlag(BattleServerFlow *handler, BattleHandlerFlagParam *param);
+u8 BattleHandler_ResetTurnFlag(BattleServerFlow *handler, BattleHandlerFlagParam *param);
+u8 BattleHandler_SetContinueFlag(BattleServerFlow *handler, BattleHandlerFlagParam *param);
+u8 BattleHandler_ResetContinueFlag(BattleServerFlow *handler, BattleHandlerFlagParam *param);
+u8 BattleHandler_InterruptAction(BattleServerFlow *handler, BattleHandlerInterruptParam *param);
+u8 BattleHandler_InterruptMove(BattleServerFlow *handler, BattleHandlerInterruptParam *param);
+u8 BattleHandler_SendLast(BattleServerFlow *handler, BattleHandlerInterruptParam *param);
+BOOL BattleHandler_SetString(BattleServerFlow *handler, const BattleHandlerString *string);
+u8 BattleHandler_AbilityPopupRemove(BattleServerFlow *handler, BattleHandlerPopupParam *param);
+u8 BattleHandler_HideTurnCancel(BattleServerFlow *handler, BattleHandlerHideTurnParam *param);
+u8 BattleHandler_RemoveMessageWindow(BattleServerFlow *handler, BattleHandlerHeader *header);
+u8 BattleHandler_ChangeForm(BattleServerFlow *handler, BattleHandlerChangeFormParam *param);
+u8 BattleHandler_Flinch(BattleServerFlow *handler, BattleHandlerFlinchParam *param);
+u8 BattleHandler_SetWeight(BattleServerFlow *handler, BattleHandlerSetWeightParam *param);
+u8 BattleHandler_Revive(BattleServerFlow *handler, BattleHandlerReviveParam *param);
+u8 BattleHandler_SetCounter(BattleServerFlow *handler, BattleHandlerSetCounterParam *param);
+u8 BattleHandler_CheckHeldItem(BattleServerFlow *handler, BattleHandlerCheckHeldItemParam *param);
+u8 BattleHandler_UseHeldItem(BattleServerFlow *handler, BattleHandlerUseHeldItemParam *param);
+u8 BattleHandler_ConsumeItem(BattleServerFlow *handler, BattleHandlerConsumeItemParam *param);
+u8 BattleHandler_QuitBattle(BattleServerFlow *handler, BattleHandlerQuitBattleParam *param);
+u8 BattleHandler_Switch(BattleServerFlow *handler, BattleHandlerSwitchParam *param);
+u8 BattleHandler_AddFieldEffect(BattleServerFlow *handler, BattleHandlerAddFieldEffectParam *param);
+u8 BattleHandler_RemoveFieldEffect(BattleServerFlow *handler, BattleHandlerRemoveFieldEffectParam *param);
+u8 BattleHandler_RecoverStatStage(BattleServerFlow *handler, BattleHandlerRecoverStatStageParam *param);
+u8 BattleHandler_ResetStatStage(BattleServerFlow *handler, BattleHandlerResetStatStageParam *param);
+u8 BattleHandler_Message(BattleServerFlow *handler, BattleHandlerMessageParam *param);
+u8 BattleHandler_DecrementPP(BattleServerFlow *handler, BattleHandlerPPParam *param, u16 itemId);
+u8 BattleHandler_ForceUseItem(BattleServerFlow *handler, BattleHandlerForceUseItemParam *param);
+u8 BattleHandler_BatonPass(BattleServerFlow *handler, BattleHandlerBatonPassParam *param);
+u8 BattleHandler_IllusionBreak(BattleServerFlow *handler, BattleHandlerIllusionBreakParam *param);
+u8 BattleHandler_SwapPokemon(BattleServerFlow *handler, BattleHandlerSwapPokemonParam *param);
+u8 BattleHandler_ChangeWeather(BattleServerFlow *handler, BattleHandlerChangeWeatherParam *param);
+u8 BattleHandler_GravityCheck(BattleServerFlow *handler, BattleHandlerGravityCheckParam *param);
+u8 BattleHandler_Transform(BattleServerFlow *handler, BattleHandlerTransformParam *param);
+u8 BattleHandler_SetItem(BattleServerFlow *handler, BattleHandlerSetItemParam *param);
+u8 BattleHandler_SwapItem(BattleServerFlow *handler, BattleHandlerSwapItemParam *param);
+u8 BattleHandler_Drain(BattleServerFlow *handler, BattleHandlerDrainParam *param, u16 itemId);
+u8 BattleHandler_Damage(BattleServerFlow *handler, BattleHandlerDamageParam *param);
+u8 BattleHandler_ChangeHP(BattleServerFlow *handler, BattleHandlerChangeHPParam *param);
+u8 BattleHandler_Faint(BattleServerFlow *handler, BattleHandlerFaintParam *param);
+u8 BattleHandler_ChangeType(BattleServerFlow *handler, BattleHandlerChangeTypeParam *param);
+u8 BattleHandler_AbilityChange(BattleServerFlow *handler, BattleHandlerAbilityChangeParam *param);
 BOOL func_ov167_021ad204(u16 species);
-u8 HandlerGetAlivePartyCount(BtlServerFlow *handler, u16 code, u8 *monIds);
-u8 BattleServerFlow_GetMonBattlePosition(BtlServerFlow *flow, u8 monId);
-u8 *BattleServerFlow_GetHandlerWork(BtlServerFlow *flow, u32 size);
+u8 HandlerGetAlivePartyCount(BattleServerFlow *handler, u16 code, u8 *monIds);
+u8 BattleServerFlow_GetMonBattlePosition(BattleServerFlow *flow, u8 monId);
+u8 *BattleServerFlow_GetHandlerWork(BattleServerFlow *flow, u32 size);
 
-u8 BattleHandler_SetMoveEffectIndex(BtlServerFlow *handler, BattleHandlerMoveEffectParam *param);
-u8 BattleHandler_SetMoveEffectEnable(BtlServerFlow *handler, BattleHandlerHeader *header);
+u8 BattleHandler_SetMoveEffectIndex(BattleServerFlow *handler, BattleHandlerMoveEffectParam *param);
+u8 BattleHandler_SetMoveEffectEnable(BattleServerFlow *handler, BattleHandlerHeader *header);
 
 #endif // POKEBW2_BATTLE_BATTLE_HANDLER_H

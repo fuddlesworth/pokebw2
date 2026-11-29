@@ -165,37 +165,37 @@ enum {
 static BOOL WorldTournamentDownload_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WorldTournamentDownload_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WorldTournamentDownload_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void WorldTournamentDownload_InitWork(TDownloadWork *work);
-static void WorldTournamentDownload_Update(TDownloadWork *work);
-static void WorldTournamentDownload_ExitWork(TDownloadWork *work);
-static void WorldTournamentDownload_InitMode(TDownloadWork *work);
-static void WorldTournamentDownload_RunMode(TDownloadWork *work);
-static void WorldTournamentDownload_FlushWindows(TDownloadWork *work);
-static void WorldTournamentDownload_InitSelect(TDownloadWork *work);
-static void WorldTournamentDownload_SelectMain(TDownloadWork *work);
-static BOOL WorldTournamentDownload_SelectTouch(TDownloadWork *work);
-static BOOL WorldTournamentDownload_SelectKeys(TDownloadWork *work);
-static BOOL WorldTournamentDownload_WaitInput(TDownloadWork *work);
-static void WorldTournamentDownload_Select(TDownloadWork *work);
-static void WorldTournamentDownload_ExitSelect(TDownloadWork *work);
-static void WorldTournamentDownload_InitDetail(TDownloadWork *work);
-static void WorldTournamentDownload_DetailMain(TDownloadWork *work);
-static BOOL WorldTournamentDownload_DetailTouch(TDownloadWork *work);
-static BOOL WorldTournamentDownload_DetailKeys(TDownloadWork *work);
-static void WorldTournamentDownload_Detail(TDownloadWork *work);
-static void WorldTournamentDownload_ExitDetail(TDownloadWork *work);
-static void WorldTournamentDownload_InitReceived(TDownloadWork *work);
-static void WorldTournamentDownload_ReceivedMain(TDownloadWork *work);
-static BOOL WorldTournamentDownload_ReceivedTouch(TDownloadWork *work);
-static BOOL WorldTournamentDownload_ReceivedKeys(TDownloadWork *work);
-static void WorldTournamentDownload_Received(TDownloadWork *work);
-static void WorldTournamentDownload_ExitReceived(TDownloadWork *work);
-static void WorldTournamentDownload_InitSaved(TDownloadWork *work);
-static void WorldTournamentDownload_SavedMain(TDownloadWork *work);
-static BOOL WorldTournamentDownload_SavedTouch(TDownloadWork *work);
-static BOOL WorldTournamentDownload_SavedKeys(TDownloadWork *work);
-static void WorldTournamentDownload_Saved(TDownloadWork *work);
-static void WorldTournamentDownload_ExitSaved(TDownloadWork *work);
+static void WorldTournamentDownload_InitWork(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_Update(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_ExitWork(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_InitMode(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_RunMode(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_FlushWindows(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_InitSelect(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_SelectMain(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownload_SelectTouch(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownload_SelectKeys(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownload_WaitInput(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_Select(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_ExitSelect(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_InitDetail(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_DetailMain(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownload_DetailTouch(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownload_DetailKeys(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_Detail(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_ExitDetail(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_InitReceived(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_ReceivedMain(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownload_ReceivedTouch(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownload_ReceivedKeys(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_Received(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_ExitReceived(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_InitSaved(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_SavedMain(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownload_SavedTouch(WorldTournamentDownloadWork *work);
+static BOOL WorldTournamentDownload_SavedKeys(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_Saved(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownload_ExitSaved(WorldTournamentDownloadWork *work);
 
 const GameProcFunctions WORLD_TOURNAMENT_DOWNLOAD_PROC_FUNCTIONS = {
     WorldTournamentDownload_Init,
@@ -203,14 +203,16 @@ const GameProcFunctions WORLD_TOURNAMENT_DOWNLOAD_PROC_FUNCTIONS = {
     WorldTournamentDownload_Exit,
 };
 
-static void (*sWorldTournamentDownloadModeInits[WORLD_TOURNAMENT_DOWNLOAD_MODE_COUNT])(TDownloadWork *work) = {
+static void (*sWorldTournamentDownloadModeInits[WORLD_TOURNAMENT_DOWNLOAD_MODE_COUNT])(
+    WorldTournamentDownloadWork *work) = {
     WorldTournamentDownload_InitSaved,
     WorldTournamentDownload_InitReceived,
     WorldTournamentDownload_InitSelect,
     WorldTournamentDownload_InitDetail,
 };
 
-static void (*sWorldTournamentDownloadModeMains[WORLD_TOURNAMENT_DOWNLOAD_MODE_COUNT])(TDownloadWork *work) = {
+static void (*sWorldTournamentDownloadModeMains[WORLD_TOURNAMENT_DOWNLOAD_MODE_COUNT])(
+    WorldTournamentDownloadWork *work) = {
     WorldTournamentDownload_Saved,
     WorldTournamentDownload_Received,
     WorldTournamentDownload_Select,
@@ -218,12 +220,12 @@ static void (*sWorldTournamentDownloadModeMains[WORLD_TOURNAMENT_DOWNLOAD_MODE_C
 };
 
 static BOOL WorldTournamentDownload_Init(GameProc *proc, u32 *state, void *param, void *data) {
-    TDownloadWork *work;
+    WorldTournamentDownloadWork *work;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WORLD_TOURNAMENT_RECORD, 0x40000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(TDownloadWork), HEAPID_WORLD_TOURNAMENT_RECORD);
-    MI_CpuFill8(work, 0, sizeof(TDownloadWork));
+    work = GFL_ProcInitSubsystem(proc, sizeof(WorldTournamentDownloadWork), HEAPID_WORLD_TOURNAMENT_RECORD);
+    MI_CpuFill8(work, 0, sizeof(WorldTournamentDownloadWork));
     work->heapId = HEAPID_WORLD_TOURNAMENT_RECORD;
     work->param = param;
     work->graphic = WorldTournamentDownloadGraphic_Create(0, work->heapId);
@@ -243,7 +245,7 @@ static BOOL WorldTournamentDownload_Init(GameProc *proc, u32 *state, void *param
 }
 
 static BOOL WorldTournamentDownload_Exit(GameProc *proc, u32 *state, void *param, void *data) {
-    TDownloadWork *work = data;
+    WorldTournamentDownloadWork *work = data;
     HeapID heapId;
     int i;
 
@@ -278,7 +280,7 @@ enum {
 };
 
 static BOOL WorldTournamentDownload_Main(GameProc *proc, u32 *state, void *param, void *data) {
-    TDownloadWork *work = data;
+    WorldTournamentDownloadWork *work = data;
 
     switch (*state) {
     case STEP_WAIT_WIPE_IN:
@@ -311,7 +313,7 @@ static BOOL WorldTournamentDownload_Main(GameProc *proc, u32 *state, void *param
     return FALSE;
 }
 
-static void WorldTournamentDownload_InitWork(TDownloadWork *work) {
+static void WorldTournamentDownload_InitWork(WorldTournamentDownloadWork *work) {
     int i;
 
     work->seq = 0;
@@ -366,13 +368,13 @@ static void WorldTournamentDownload_InitWork(TDownloadWork *work) {
     WorldTournamentDownload_InitMode(work);
 }
 
-static void WorldTournamentDownload_Update(TDownloadWork *work) {
+static void WorldTournamentDownload_Update(WorldTournamentDownloadWork *work) {
     WorldTournamentDownload_RunMode(work);
     WorldTournamentDownloadUtil_ScrollBG(work);
     WorldTournamentDownloadUtil_Nop(work);
 }
 
-static void WorldTournamentDownload_ExitWork(TDownloadWork *work) {
+static void WorldTournamentDownload_ExitWork(WorldTournamentDownloadWork *work) {
     int i;
 
     if (work->objFlags & WORLD_TOURNAMENT_DOWNLOAD_OBJ_FLAG_YES) {
@@ -407,19 +409,19 @@ static void WorldTournamentDownload_ExitWork(TDownloadWork *work) {
     WorldTournamentDownloadUtil_Exit(work);
 }
 
-static void WorldTournamentDownload_InitMode(TDownloadWork *work) {
+static void WorldTournamentDownload_InitMode(WorldTournamentDownloadWork *work) {
     if (work->mode >= 0 && work->mode < WORLD_TOURNAMENT_DOWNLOAD_MODE_COUNT) {
         sWorldTournamentDownloadModeInits[work->mode](work);
     }
 }
 
-static void WorldTournamentDownload_RunMode(TDownloadWork *work) {
+static void WorldTournamentDownload_RunMode(WorldTournamentDownloadWork *work) {
     if (work->mode >= 0 && work->mode < WORLD_TOURNAMENT_DOWNLOAD_MODE_COUNT) {
         sWorldTournamentDownloadModeMains[work->mode](work);
     }
 }
 
-static void WorldTournamentDownload_FlushWindows(TDownloadWork *work) {
+static void WorldTournamentDownload_FlushWindows(WorldTournamentDownloadWork *work) {
     int i;
 
     PrintQueue_Main(work->printQueue);
@@ -435,7 +437,7 @@ static void WorldTournamentDownload_FlushWindows(TDownloadWork *work) {
     }
 }
 
-static void WorldTournamentDownload_InitSelect(TDownloadWork *work) {
+static void WorldTournamentDownload_InitSelect(WorldTournamentDownloadWork *work) {
     int i;
 
     GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 0);
@@ -483,7 +485,7 @@ static void WorldTournamentDownload_InitSelect(TDownloadWork *work) {
     WorldTournamentDownloadUtil_PrintSlotInfo(work, WORLD_TOURNAMENT_DOWNLOAD_SOURCE_SAVED, work->slotPosition);
 }
 
-static void WorldTournamentDownload_SelectMain(TDownloadWork *work) {
+static void WorldTournamentDownload_SelectMain(WorldTournamentDownloadWork *work) {
     if (PrintQueue_IsEmpty(work->printQueue)) {
         if (WorldTournamentDownload_SelectTouch(work) == FALSE) {
             WorldTournamentDownload_SelectKeys(work);
@@ -496,7 +498,7 @@ static void WorldTournamentDownload_SelectMain(TDownloadWork *work) {
     }
 }
 
-static BOOL WorldTournamentDownload_SelectTouch(TDownloadWork *work) {
+static BOOL WorldTournamentDownload_SelectTouch(WorldTournamentDownloadWork *work) {
     int touched;
     s16 slot;
     int input = 0;
@@ -538,7 +540,7 @@ static BOOL WorldTournamentDownload_SelectTouch(TDownloadWork *work) {
     return result;
 }
 
-static BOOL WorldTournamentDownload_SelectKeys(TDownloadWork *work) {
+static BOOL WorldTournamentDownload_SelectKeys(WorldTournamentDownloadWork *work) {
     int input = 0;
     BOOL moved = FALSE;
     BOOL done = FALSE;
@@ -591,7 +593,7 @@ static BOOL WorldTournamentDownload_SelectKeys(TDownloadWork *work) {
     return result;
 }
 
-static BOOL WorldTournamentDownload_WaitInput(TDownloadWork *work) {
+static BOOL WorldTournamentDownload_WaitInput(WorldTournamentDownloadWork *work) {
     BOOL result = FALSE;
 
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
@@ -604,7 +606,7 @@ static BOOL WorldTournamentDownload_WaitInput(TDownloadWork *work) {
     return result;
 }
 
-static void WorldTournamentDownload_Select(TDownloadWork *work) {
+static void WorldTournamentDownload_Select(WorldTournamentDownloadWork *work) {
     int result;
     int i;
 
@@ -696,7 +698,7 @@ static void WorldTournamentDownload_Select(TDownloadWork *work) {
     }
 }
 
-static void WorldTournamentDownload_ExitSelect(TDownloadWork *work) {
+static void WorldTournamentDownload_ExitSelect(WorldTournamentDownloadWork *work) {
     int i;
 
     for (i = 0; i < 3; i++) {
@@ -705,7 +707,7 @@ static void WorldTournamentDownload_ExitSelect(TDownloadWork *work) {
     WorldTournamentDownloadUtil_ExitModeWindows(work, work->mode);
 }
 
-static void WorldTournamentDownload_InitDetail(TDownloadWork *work) {
+static void WorldTournamentDownload_InitDetail(WorldTournamentDownloadWork *work) {
     int i;
 
     GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 0);
@@ -743,7 +745,7 @@ static void WorldTournamentDownload_InitDetail(TDownloadWork *work) {
                                              work->pageCount[work->tab] - 1, work->page[work->tab]);
 }
 
-static void WorldTournamentDownload_DetailMain(TDownloadWork *work) {
+static void WorldTournamentDownload_DetailMain(WorldTournamentDownloadWork *work) {
     if (PrintQueue_IsEmpty(work->printQueue)) {
         if (WorldTournamentDownload_DetailTouch(work) == FALSE) {
             WorldTournamentDownload_DetailKeys(work);
@@ -777,7 +779,7 @@ static void WorldTournamentDownload_DetailMain(TDownloadWork *work) {
     }
 }
 
-static BOOL WorldTournamentDownload_DetailTouch(TDownloadWork *work) {
+static BOOL WorldTournamentDownload_DetailTouch(WorldTournamentDownloadWork *work) {
     int button = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_BUTTON_NONE;
     int input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_TOUCH_INPUT_NONE;
     BOOL result = FALSE;
@@ -874,7 +876,7 @@ static BOOL WorldTournamentDownload_DetailTouch(TDownloadWork *work) {
     return result;
 }
 
-static BOOL WorldTournamentDownload_DetailKeys(TDownloadWork *work) {
+static BOOL WorldTournamentDownload_DetailKeys(WorldTournamentDownloadWork *work) {
     int button = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_BUTTON_NONE;
     int input = WORLD_TOURNAMENT_DOWNLOAD_DETAIL_KEY_INPUT_NONE;
     BOOL result = FALSE;
@@ -962,7 +964,7 @@ static BOOL WorldTournamentDownload_DetailKeys(TDownloadWork *work) {
     return result;
 }
 
-static void WorldTournamentDownload_Detail(TDownloadWork *work) {
+static void WorldTournamentDownload_Detail(WorldTournamentDownloadWork *work) {
     int i;
 
     switch (work->seq) {
@@ -1014,7 +1016,7 @@ static void WorldTournamentDownload_Detail(TDownloadWork *work) {
     WorldTournamentDownloadUtil_AnimatePalette(work);
 }
 
-static void WorldTournamentDownload_ExitDetail(TDownloadWork *work) {
+static void WorldTournamentDownload_ExitDetail(WorldTournamentDownloadWork *work) {
     int i;
 
     WorldTournamentDownloadUtil_SetPaletteAnim(work, FALSE);
@@ -1029,7 +1031,7 @@ static void WorldTournamentDownload_ExitDetail(TDownloadWork *work) {
     WorldTournamentDownloadUtil_SetActorVisible(work, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_BUTTON, 4, FALSE);
 }
 
-static void WorldTournamentDownload_InitReceived(TDownloadWork *work) {
+static void WorldTournamentDownload_InitReceived(WorldTournamentDownloadWork *work) {
     work->listCount = work->receivedCount;
     work->listPosition[0] = work->listPosition[2];
     work->listCursor[0] = work->listCursor[2];
@@ -1079,7 +1081,7 @@ static void WorldTournamentDownload_InitReceived(TDownloadWork *work) {
     }
 }
 
-static void WorldTournamentDownload_ReceivedMain(TDownloadWork *work) {
+static void WorldTournamentDownload_ReceivedMain(WorldTournamentDownloadWork *work) {
     BOOL handled = FALSE;
     int result;
 
@@ -1120,7 +1122,7 @@ static void WorldTournamentDownload_ReceivedMain(TDownloadWork *work) {
     }
 }
 
-static BOOL WorldTournamentDownload_ReceivedTouch(TDownloadWork *work) {
+static BOOL WorldTournamentDownload_ReceivedTouch(WorldTournamentDownloadWork *work) {
     BOOL pressed = FALSE;
     BOOL result = FALSE;
 
@@ -1139,7 +1141,7 @@ static BOOL WorldTournamentDownload_ReceivedTouch(TDownloadWork *work) {
     return result;
 }
 
-static BOOL WorldTournamentDownload_ReceivedKeys(TDownloadWork *work) {
+static BOOL WorldTournamentDownload_ReceivedKeys(WorldTournamentDownloadWork *work) {
     int button = 0;
     BOOL result = FALSE;
 
@@ -1162,7 +1164,7 @@ static BOOL WorldTournamentDownload_ReceivedKeys(TDownloadWork *work) {
     return result;
 }
 
-static void WorldTournamentDownload_Received(TDownloadWork *work) {
+static void WorldTournamentDownload_Received(WorldTournamentDownloadWork *work) {
     int result;
 
     switch (work->seq) {
@@ -1328,7 +1330,7 @@ static void WorldTournamentDownload_Received(TDownloadWork *work) {
     }
 }
 
-static void WorldTournamentDownload_ExitReceived(TDownloadWork *work) {
+static void WorldTournamentDownload_ExitReceived(WorldTournamentDownloadWork *work) {
     WorldTournamentDownloadUtil_FreeList(work);
     GFL_BGSystemClearBG(2);
     work->listPosition[2] = work->listPosition[0];
@@ -1336,7 +1338,7 @@ static void WorldTournamentDownload_ExitReceived(TDownloadWork *work) {
     work->listScroll[2] = work->listScroll[0];
 }
 
-static void WorldTournamentDownload_InitSaved(TDownloadWork *work) {
+static void WorldTournamentDownload_InitSaved(WorldTournamentDownloadWork *work) {
     int i;
 
     GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 0);
@@ -1384,7 +1386,7 @@ static void WorldTournamentDownload_InitSaved(TDownloadWork *work) {
     work->flags &= ~WORLD_TOURNAMENT_DOWNLOAD_FLAG_RESUMING_SAVED;
 }
 
-static void WorldTournamentDownload_SavedMain(TDownloadWork *work) {
+static void WorldTournamentDownload_SavedMain(WorldTournamentDownloadWork *work) {
     if (PrintQueue_IsEmpty(work->printQueue)) {
         if (WorldTournamentDownload_SavedTouch(work) == FALSE) {
             WorldTournamentDownload_SavedKeys(work);
@@ -1397,7 +1399,7 @@ static void WorldTournamentDownload_SavedMain(TDownloadWork *work) {
     }
 }
 
-static BOOL WorldTournamentDownload_SavedTouch(TDownloadWork *work) {
+static BOOL WorldTournamentDownload_SavedTouch(WorldTournamentDownloadWork *work) {
     int touched;
     s16 slot;
     u16 input = 0;
@@ -1439,7 +1441,7 @@ static BOOL WorldTournamentDownload_SavedTouch(TDownloadWork *work) {
     return result;
 }
 
-static BOOL WorldTournamentDownload_SavedKeys(TDownloadWork *work) {
+static BOOL WorldTournamentDownload_SavedKeys(WorldTournamentDownloadWork *work) {
     int input = 0;
     BOOL moved = FALSE;
     BOOL done = FALSE;
@@ -1492,7 +1494,7 @@ static BOOL WorldTournamentDownload_SavedKeys(TDownloadWork *work) {
     return result;
 }
 
-static void WorldTournamentDownload_Saved(TDownloadWork *work) {
+static void WorldTournamentDownload_Saved(WorldTournamentDownloadWork *work) {
     int result;
     int i;
 
@@ -1742,7 +1744,7 @@ static void WorldTournamentDownload_Saved(TDownloadWork *work) {
     }
 }
 
-static void WorldTournamentDownload_ExitSaved(TDownloadWork *work) {
+static void WorldTournamentDownload_ExitSaved(WorldTournamentDownloadWork *work) {
     int i;
 
     for (i = 0; i < 3; i++) {

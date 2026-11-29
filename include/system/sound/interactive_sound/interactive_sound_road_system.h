@@ -9,10 +9,10 @@
 // moves and lowers it while they stand still. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0),
 // except InteractiveSoundRoadSystem_Free, InteractiveSoundRoadSystem_Disable and InteractiveSoundRoadSystem_DisableCore
 
-ISSRoadSys *InteractiveSoundRoadSystem_Create(PlayerState *player, HeapID heapId);
-void InteractiveSoundRoadSystem_Free(ISSRoadSys *sys);
-void InteractiveSoundRoadSystem_Update(ISSRoadSys *sys);
-void InteractiveSoundRoadSystem_Enable(ISSRoadSys *sys);
-void InteractiveSoundRoadSystem_Disable(ISSRoadSys *sys);
+InteractiveSoundRoadSystem *InteractiveSoundRoadSystem_Create(PlayerState *player, HeapID heapId);
+void InteractiveSoundRoadSystem_Free(InteractiveSoundRoadSystem *sys);
+void InteractiveSoundRoadSystem_Update(InteractiveSoundRoadSystem *sys);
+void InteractiveSoundRoadSystem_Enable(InteractiveSoundRoadSystem *sys);
+void InteractiveSoundRoadSystem_Disable(InteractiveSoundRoadSystem *sys);
 
 #endif // POKEBW2_SYSTEM_SOUND_INTERACTIVE_SOUND_INTERACTIVE_SOUND_ROAD_SYSTEM_H

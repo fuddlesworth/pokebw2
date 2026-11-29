@@ -124,7 +124,7 @@ BOOL KeySystemKeyState_CanExchange(KeySystemKeyState *keys, KeySystemKeyState *p
 void KeySystemKeyState_Receive(KeySystemKeyState *keys, KeySystemKeyState *partner);
 void KeySystemSaveInfo_Init(KeySystemSaveInfo *info, GameData *gameData);
 void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemCellActor *cellActor,
-                             KeySystemList **list, MsgData *messageData, Font *font, KeyInfoSave *keyInfo,
+                             KeySystemList **list, MessageData *messageData, Font *font, KeyInfoSave *keyInfo,
                              GameData *gameData, HeapID heapId);
 void KeySystemKeySelect_Free(KeySystemKeySelect *keySelect);
 void KeySystemKeySelect_Update(KeySystemKeySelect *keySelect);
@@ -142,7 +142,7 @@ BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *work, int key, BOOL receive);
 void KeySystemKeyAnim_Init(KeySystemKeyAnim *anim, KeySystemCellActor *cellActor, KeySystemMessageWindow *messageWindow,
                            Font *font, HeapID heapId);
 void KeySystemKeyAnim_Free(KeySystemKeyAnim *anim);
-void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MsgData *messageData, u16 messageId, StrBuf *str,
+void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MessageData *messageData, u16 messageId, StringBuf *str,
                             BOOL enabled);
 BOOL KeySystemKeyAnim_Update(KeySystemKeyAnim *anim);
 void KeySystemFlow_OnInfraredEnded(void *work);

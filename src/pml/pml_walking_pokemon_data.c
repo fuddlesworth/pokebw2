@@ -22,7 +22,7 @@ typedef struct {
     u16 objCode;
 } WalkingPokemonEntry;
 
-struct TPokeData {
+struct WalkingPokemonData {
     WalkingPokemonEntry *entries;
     void *mmodelTable;
     // The object codes' records, from 4 bytes into ARCID_MMODEL_TBL
@@ -30,12 +30,12 @@ struct TPokeData {
     u32 count;
 };
 
-static int GetFieldPokemonActorLUTIndex(TPokeData *data, u16 species, u16 sex, u16 form);
-static FieldActorConfig *GetIndexOfWalkingPokemonObjCode(TPokeData *data, u16 objCode);
+static int GetFieldPokemonActorLUTIndex(WalkingPokemonData *data, u16 species, u16 sex, u16 form);
+static FieldActorConfig *GetIndexOfWalkingPokemonObjCode(WalkingPokemonData *data, u16 objCode);
 
-TPokeData *LoadWalkingPokemonData(HeapID heapId) {
+WalkingPokemonData *LoadWalkingPokemonData(HeapID heapId) {
     u32 size;
-    TPokeData *data = GFL_HeapAllocate(heapId, sizeof(TPokeData), TRUE, "tpoke_data.c", 82);
+    WalkingPokemonData *data = GFL_HeapAllocate(heapId, sizeof(WalkingPokemonData), TRUE, "tpoke_data.c", 82);
 
     data->entries = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_TPOKE, 0, FALSE, heapId, &size);
     data->count = size / sizeof(WalkingPokemonEntry);
@@ -44,19 +44,19 @@ TPokeData *LoadWalkingPokemonData(HeapID heapId) {
     return data;
 }
 
-void FreeWalkingPokemonData(TPokeData *data) {
+void FreeWalkingPokemonData(WalkingPokemonData *data) {
     GFL_HeapFree(data->mmodelTable);
     GFL_HeapFree(data->entries);
     GFL_HeapFree(data);
 }
 
-u16 GetPokemonFieldOBJCODE(TPokeData *data, u16 species, u16 sex, u16 form) {
+u16 GetPokemonFieldOBJCODE(WalkingPokemonData *data, u16 species, u16 sex, u16 form) {
     int index = GetFieldPokemonActorLUTIndex(data, species, sex, form);
 
     return data->entries[index].objCode;
 }
 
-BOOL IsFieldPokemonSpriteHugeBillboard(GameData *unused, TPokeData *data, u16 species, u16 sex, u16 form) {
+BOOL IsFieldPokemonSpriteHugeBillboard(GameData *unused, WalkingPokemonData *data, u16 species, u16 sex, u16 form) {
     int index = GetFieldPokemonActorLUTIndex(data, species, sex, form);
     FieldActorConfig *config = GetIndexOfWalkingPokemonObjCode(data, data->entries[index].objCode);
 
@@ -66,7 +66,7 @@ BOOL IsFieldPokemonSpriteHugeBillboard(GameData *unused, TPokeData *data, u16 sp
     return FALSE;
 }
 
-int GetFieldPokemonActorLUTIndex_(const TPokeData *data, u16 species, u16 sex, u16 form) {
+int GetFieldPokemonActorLUTIndex_(const WalkingPokemonData *data, u16 species, u16 sex, u16 form) {
     u32 i;
 
     for (i = 0; i < data->count; i++) {
@@ -79,7 +79,7 @@ int GetFieldPokemonActorLUTIndex_(const TPokeData *data, u16 species, u16 sex, u
     return WALKING_POKEMON_INDEX_NONE;
 }
 
-static int GetFieldPokemonActorLUTIndex(TPokeData *data, u16 species, u16 sex, u16 form) {
+static int GetFieldPokemonActorLUTIndex(WalkingPokemonData *data, u16 species, u16 sex, u16 form) {
     int index = GetFieldPokemonActorLUTIndex_(data, species, sex, form);
 
     // BUG: GetFieldPokemonActorLUTIndex_ returns WALKING_POKEMON_INDEX_NONE, not a negative index, when no entry fits,
@@ -94,6 +94,6 @@ static int GetFieldPokemonActorLUTIndex(TPokeData *data, u16 species, u16 sex, u
     return index;
 }
 
-static FieldActorConfig *GetIndexOfWalkingPokemonObjCode(TPokeData *data, u16 objCode) {
+static FieldActorConfig *GetIndexOfWalkingPokemonObjCode(WalkingPokemonData *data, u16 objCode) {
     return &data->configs[GetIndexOfObjID(objCode)];
 }

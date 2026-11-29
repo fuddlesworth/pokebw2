@@ -57,18 +57,18 @@ enum {
 #define BATTLE_RECORDER_RECORD_PRINT_COLOR 0x3da0
 
 typedef struct {
-    BmpOamSys *bmpoam;
+    BmpOamSystem *bmpoam;
     PrintQueue *que;
-    BrSeq *seq;
+    BattleRecorderSequence *seq;
     // For the main and the sub screen
-    BrBallEffect *ballEffect[2];
+    BattleRecorderBallEffect *ballEffect[2];
     u32 padding14;
-    BrMsgWin *text;
-    BrBtn *button[BUTTON_MAX];
+    BattleRecorderMessageWindow *text;
+    BattleRecorderButton *button[BUTTON_MAX];
     u32 padding24;
-    BrMsgWin *title[BATTLE_RECORDER_RECORD_TITLE_MAX];
-    BrMsgWin *messageWindow[MSGWIN_MAX];
-    BrProfile *profileWindow;
+    BattleRecorderMessageWindow *title[BATTLE_RECORDER_RECORD_TITLE_MAX];
+    BattleRecorderMessageWindow *messageWindow[MSGWIN_MAX];
+    BattleRecorderProfile *profileWindow;
     u32 iconPlt;
     u32 iconCell;
     u32 iconCharacter[BATTLE_RECORD_HEADER_PKM_MAX];
@@ -110,16 +110,21 @@ enum {
 static BOOL BattleRecorderRecord_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderRecord_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderRecord_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderRecord_SequenceStart(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderRecord_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderRecord_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderRecord_SequenceEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderRecord_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderRecord_SequenceChangePage(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderRecord_SequenceDownloadOutline(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderRecord_SequenceDownloadPlay(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderRecord_SequenceSecureSave(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderRecord_SequenceConfirmPlay(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderRecord_SequenceStart(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderRecord_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderRecord_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderRecord_SequenceEnd(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderRecord_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderRecord_SequenceChangePage(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs);
+static void BattleRecorderRecord_SequenceDownloadOutline(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs);
+static void BattleRecorderRecord_SequenceDownloadPlay(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs);
+static void BattleRecorderRecord_SequenceSecureSave(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs);
+static void BattleRecorderRecord_SequenceConfirmPlay(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
 static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, BattleRecorderRecordProcParam *p_param);
 static void BattleRecorderRecord_CreateIcons(BattleRecorderRecordWork *p_work, CellActorUnit *unit,
                                              BattleRecHeader *header, HeapID heapId);
@@ -351,7 +356,7 @@ static BOOL BattleRecorderRecord_ProcMain(GameProc *proc, u32 *state, void *para
 }
 
 // Makes the screen and fades it in
-static void BattleRecorderRecord_SequenceStart(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceStart(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     BattleRecorderRecordWork *p_work = p_work_adrs;
 
     BattleRecorderRecord_CreateButtons(p_work, p_work->p_param);
@@ -363,7 +368,7 @@ static void BattleRecorderRecord_SequenceStart(BrSeq *p_seqwk, u32 *p_sequence, 
     BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderRecord_SequenceFadeIn);
 }
 
-static void BattleRecorderRecord_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
@@ -388,7 +393,7 @@ static void BattleRecorderRecord_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence,
     }
 }
 
-static void BattleRecorderRecord_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -413,7 +418,7 @@ static void BattleRecorderRecord_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence
     }
 }
 
-static void BattleRecorderRecord_SequenceEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceEnd(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     BattleRecorderRecordWork *p_work = p_work_adrs;
 
     if (p_work->isProfile) {
@@ -426,7 +431,7 @@ static void BattleRecorderRecord_SequenceEnd(BrSeq *p_seqwk, u32 *p_sequence, vo
 }
 
 // Waits for the player to touch a button
-static void BattleRecorderRecord_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     BattleRecorderRecordWork *p_work = p_work_adrs;
     u32 x;
     u32 y;
@@ -475,7 +480,8 @@ static void BattleRecorderRecord_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, v
 }
 
 // Swaps the summary and the profile on the main screen
-static void BattleRecorderRecord_SequenceChangePage(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceChangePage(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -497,7 +503,7 @@ static void BattleRecorderRecord_SequenceChangePage(BrSeq *p_seqwk, u32 *p_seque
         break;
     case SEQUENCE_CHANGE: {
         Font *font = BattleRecorderResource_GetFont(p_work->p_param->res);
-        MsgData *msg = BattleRecorderResource_GetMessageData(p_work->p_param->res);
+        MessageData *msg = BattleRecorderResource_GetMessageData(p_work->p_param->res);
 
         if (p_work->isProfile) {
             BattleRecorderRecord_DeleteInfo(p_work, p_work->p_param);
@@ -522,7 +528,8 @@ static void BattleRecorderRecord_SequenceChangePage(BrSeq *p_seqwk, u32 *p_seque
 }
 
 // Downloads the video of the number the player entered and shows it, or shows the error and goes back
-static void BattleRecorderRecord_SequenceDownloadOutline(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceDownloadOutline(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs) {
     enum {
         SEQUENCE_INIT,
         SEQUENCE_FADEIN_START,
@@ -658,7 +665,8 @@ static void BattleRecorderRecord_SequenceDownloadOutline(BrSeq *p_seqwk, u32 *p_
 }
 
 // Downloads the whole video of the Global Link and leaves to play it, or shows the error and the screen again
-static void BattleRecorderRecord_SequenceDownloadPlay(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceDownloadPlay(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -801,7 +809,8 @@ static void BattleRecorderRecord_SequenceDownloadPlay(BrSeq *p_seqwk, u32 *p_seq
 }
 
 // Marks the saved video as watched to its end, then shows the screen
-static void BattleRecorderRecord_SequenceSecureSave(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceSecureSave(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
@@ -866,7 +875,8 @@ static void BattleRecorderRecord_SequenceSecureSave(BrSeq *p_seqwk, u32 *p_seque
 }
 
 // Asks before a saved video that was never watched to its end plays, since the game is saved first
-static void BattleRecorderRecord_SequenceConfirmPlay(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderRecord_SequenceConfirmPlay(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -1022,10 +1032,10 @@ static void BattleRecorderRecord_SequenceConfirmPlay(BrSeq *p_seqwk, u32 *p_sequ
 static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, BattleRecorderRecordProcParam *p_param) {
     int i;
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
     BOOL isPrint;
-    StrBuf *str;
+    StringBuf *str;
 
     if (p_work->isInfoCreated) {
         return;
@@ -1048,8 +1058,8 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, p_work->que, p_work->heapId);
         switch (i) {
         case MSGWIN_NAME: {
-            StrBuf *name;
-            StrBuf *src;
+            StringBuf *name;
+            StringBuf *src;
 
             str = GFL_StringBufCreate(0x80, p_work->heapId);
             name = GdsProfile_CreateNameStringBuf(p_work->profile, p_work->heapId);
@@ -1078,9 +1088,9 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
             u32 low;
             u32 middle;
             u32 high;
-            PMSData easyChat;
-            StrBuf *intro;
-            StrBuf *src;
+            EasyChatData easyChat;
+            StringBuf *intro;
+            StringBuf *src;
 
             low = number % 100000;
             number /= 100000;
@@ -1109,7 +1119,7 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
         case MSGWIN_COUNTER:
             if (BattleRecorderRecord_IsCounterMode(p_work->header)) {
                 u32 counter = BattleRecord_GetHeaderValue(p_work->header, BATTLE_RECORD_HEADER_COUNTER, 0);
-                StrBuf *src;
+                StringBuf *src;
 
                 str = GFL_StringBufCreate(0x80, p_work->heapId);
                 src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
@@ -1291,7 +1301,7 @@ static void BattleRecorderRecord_DeleteInfo(BattleRecorderRecordWork *p_work, Ba
 static void BattleRecorderRecord_CreateButtons(BattleRecorderRecordWork *p_work,
                                                BattleRecorderRecordProcParam *p_param) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
 
     if (p_work->isButtonsCreated) {
         return;
@@ -1395,7 +1405,7 @@ static void BattleRecorderRecord_DeleteText(BattleRecorderRecordWork *p_work, Ba
 static void BattleRecorderRecord_CreateConfirm(BattleRecorderRecordWork *p_work,
                                                BattleRecorderRecordProcParam *p_param) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     int i;
 
     if (!p_work->isConfirmCreated) {

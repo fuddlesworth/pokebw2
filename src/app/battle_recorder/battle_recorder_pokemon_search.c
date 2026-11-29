@@ -53,7 +53,7 @@ enum {
     BATTLE_RECORDER_POKESEARCH_MODE_LIST,
 };
 
-struct BrPokeSearch {
+struct BattleRecorderPokemonSearch {
     u32 seq;
     u32 next_sequence;
     // BR_POKESEARCH_SELECT_*
@@ -65,20 +65,20 @@ struct BrPokeSearch {
     u8 is_letter_seen[BATTLE_RECORDER_POKESEARCH_LETTER_MAX];
     BOOL is_end;
     HeapID heap_id;
-    BrRes *res;
-    BrBtn *button;
-    BrFade *fade;
+    BattleRecorderResource *res;
+    BattleRecorderButton *button;
+    BattleRecorderFade *fade;
     CellActorUnit *unit;
-    BmpOamSys *bmpoam;
+    BmpOamSystem *bmpoam;
     PrintQueue *que;
-    BrMsgWin *msgwin[BATTLE_RECORDER_POKESEARCH_LETTER_MAX];
+    BattleRecorderMessageWindow *msgwin[BATTLE_RECORDER_POKESEARCH_LETTER_MAX];
     ListMenuOption *p_list_data;
-    BrList *p_list;
+    BattleRecorderList *p_list;
     BOOL is_active;
     u32 mode;
-    BrBallEffect *ball_main;
-    BrBallEffect *ball_sub;
-    PokeDexSave *pokedex;
+    BattleRecorderBallEffect *ball_main;
+    BattleRecorderBallEffect *ball_sub;
+    PokemonDexSave *pokedex;
     // The species sorted by letter, and how many
     u16 *monsno_table;
     u32 monsno_table_number;
@@ -102,26 +102,28 @@ static const TouchRect sc_pokesearch_touch_rects[BATTLE_RECORDER_POKESEARCH_LETT
     { TOUCH_RECT_END, 0xff, 0xff, 0xff },
 };
 
-static void BattleRecorderPokemonSearch_InitButton(BrPokeSearch *p_work);
-static void BattleRecorderPokemonSearch_ExitButton(BrPokeSearch *p_work);
-static void BattleRecorderPokemonSearch_InitLetterWindow(BrPokeSearch *p_work);
-static void BattleRecorderPokemonSearch_ExitLetterWindow(BrPokeSearch *p_work);
-static void BattleRecorderPokemonSearch_InitList(BrPokeSearch *p_work);
-static void BattleRecorderPokemonSearch_ExitList(BrPokeSearch *p_work);
-static u32 BattleRecorderPokemonSearch_CheckTouch(BrPokeSearch *p_work);
-static BOOL BattleRecorderPokemonSearch_IsLetterSeen(PokeDexSave *pokedex, unsigned int letter, const u16 *table);
-static u16 *BattleRecorderPokemonSearch_CreateMonsList(PokeDexSave *pokedex, unsigned int letter, const u16 *table,
+static void BattleRecorderPokemonSearch_InitButton(BattleRecorderPokemonSearch *p_work);
+static void BattleRecorderPokemonSearch_ExitButton(BattleRecorderPokemonSearch *p_work);
+static void BattleRecorderPokemonSearch_InitLetterWindow(BattleRecorderPokemonSearch *p_work);
+static void BattleRecorderPokemonSearch_ExitLetterWindow(BattleRecorderPokemonSearch *p_work);
+static void BattleRecorderPokemonSearch_InitList(BattleRecorderPokemonSearch *p_work);
+static void BattleRecorderPokemonSearch_ExitList(BattleRecorderPokemonSearch *p_work);
+static u32 BattleRecorderPokemonSearch_CheckTouch(BattleRecorderPokemonSearch *p_work);
+static BOOL BattleRecorderPokemonSearch_IsLetterSeen(PokemonDexSave *pokedex, unsigned int letter, const u16 *table);
+static u16 *BattleRecorderPokemonSearch_CreateMonsList(PokemonDexSave *pokedex, unsigned int letter, const u16 *table,
                                                        u32 *num, HeapID heapId);
 static u16 *BattleRecorderPokemonSearch_LoadMonsTable(HeapID heapId, u32 *num);
 
-BrPokeSearch *BattleRecorderPokemonSearch_Init(PokeDexSave *pokedex, BrRes *res, CellActorUnit *unit, BmpOamSys *bmpoam,
-                                               BrFade *fade, BrBallEffect *ballMain, BrBallEffect *ballSub,
-                                               HeapID heapId) {
-    BrPokeSearch *p_work;
+BattleRecorderPokemonSearch *BattleRecorderPokemonSearch_Init(PokemonDexSave *pokedex, BattleRecorderResource *res,
+                                                              CellActorUnit *unit, BmpOamSystem *bmpoam,
+                                                              BattleRecorderFade *fade,
+                                                              BattleRecorderBallEffect *ballMain,
+                                                              BattleRecorderBallEffect *ballSub, HeapID heapId) {
+    BattleRecorderPokemonSearch *p_work;
     int i;
 
-    p_work = GFL_HeapAllocate(heapId, sizeof(BrPokeSearch), FALSE, "br_pokesearch.c", 298);
-    MI_CpuFill8(p_work, 0, sizeof(BrPokeSearch));
+    p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderPokemonSearch), FALSE, "br_pokesearch.c", 298);
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderPokemonSearch));
 
     p_work->heap_id = heapId;
     p_work->pokedex = pokedex;
@@ -140,7 +142,7 @@ BrPokeSearch *BattleRecorderPokemonSearch_Init(PokeDexSave *pokedex, BrRes *res,
     return p_work;
 }
 
-void BattleRecorderPokemonSearch_Exit(BrPokeSearch *p_work) {
+void BattleRecorderPokemonSearch_Exit(BattleRecorderPokemonSearch *p_work) {
     if (p_work->p_monsno_buff != NULL) {
         GFL_HeapFree(p_work->p_monsno_buff);
         p_work->p_monsno_buff = NULL;
@@ -150,7 +152,7 @@ void BattleRecorderPokemonSearch_Exit(BrPokeSearch *p_work) {
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderPokemonSearch_Main(BrPokeSearch *p_work) {
+void BattleRecorderPokemonSearch_Main(BattleRecorderPokemonSearch *p_work) {
     if (p_work->is_active) {
         switch (p_work->seq) {
         case BATTLE_RECORDER_POKESEARCH_SEQUENCE_START:
@@ -253,7 +255,7 @@ void BattleRecorderPokemonSearch_Main(BrPokeSearch *p_work) {
     BattleRecorderPokemonSearch_PrintMain(p_work);
 }
 
-BOOL BattleRecorderPokemonSearch_PrintMain(BrPokeSearch *p_work) {
+BOOL BattleRecorderPokemonSearch_PrintMain(BattleRecorderPokemonSearch *p_work) {
     BOOL ret = TRUE;
     int i;
 
@@ -265,13 +267,13 @@ BOOL BattleRecorderPokemonSearch_PrintMain(BrPokeSearch *p_work) {
     return ret & PrintQueue_Main(p_work->que);
 }
 
-void BattleRecorderPokemonSearch_StartUp(BrPokeSearch *p_work) {
+void BattleRecorderPokemonSearch_StartUp(BattleRecorderPokemonSearch *p_work) {
     BattleRecorderPokemonSearch_InitButton(p_work);
     BattleRecorderPokemonSearch_InitLetterWindow(p_work);
     p_work->is_active = TRUE;
 }
 
-void BattleRecorderPokemonSearch_CleanUp(BrPokeSearch *p_work) {
+void BattleRecorderPokemonSearch_CleanUp(BattleRecorderPokemonSearch *p_work) {
     p_work->is_active = FALSE;
     if (p_work->mode == BATTLE_RECORDER_POKESEARCH_MODE_LIST) {
         BattleRecorderPokemonSearch_ExitList(p_work);
@@ -281,7 +283,7 @@ void BattleRecorderPokemonSearch_CleanUp(BrPokeSearch *p_work) {
     BattleRecorderPokemonSearch_ExitButton(p_work);
 }
 
-u32 BattleRecorderPokemonSearch_GetSelect(const BrPokeSearch *cp_work, u16 *species) {
+u32 BattleRecorderPokemonSearch_GetSelect(const BattleRecorderPokemonSearch *cp_work, u16 *species) {
     if (cp_work->is_end) {
         if (cp_work->select == BATTLE_RECORDER_POKESEARCH_SELECT_DECIDE) {
             *species = cp_work->species;
@@ -291,9 +293,9 @@ u32 BattleRecorderPokemonSearch_GetSelect(const BrPokeSearch *cp_work, u16 *spec
     return BATTLE_RECORDER_POKESEARCH_SELECT_NONE;
 }
 
-static void BattleRecorderPokemonSearch_InitButton(BrPokeSearch *p_work) {
+static void BattleRecorderPokemonSearch_InitButton(BattleRecorderPokemonSearch *p_work) {
     Font *font = BattleRecorderResource_GetFont(p_work->res);
-    MsgData *msg = BattleRecorderResource_GetMessageData(p_work->res);
+    MessageData *msg = BattleRecorderResource_GetMessageData(p_work->res);
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     BOOL ret;
@@ -311,13 +313,13 @@ static void BattleRecorderPokemonSearch_InitButton(BrPokeSearch *p_work) {
         BattleRecorderButton_InitEx(&setup, 4, 96, 1, p_work->unit, p_work->bmpoam, font, msg, &obj, p_work->heap_id);
 }
 
-static void BattleRecorderPokemonSearch_ExitButton(BrPokeSearch *p_work) {
+static void BattleRecorderPokemonSearch_ExitButton(BattleRecorderPokemonSearch *p_work) {
     BattleRecorderButton_Exit(p_work->button);
 }
 
-static void BattleRecorderPokemonSearch_InitLetterWindow(BrPokeSearch *p_work) {
+static void BattleRecorderPokemonSearch_InitLetterWindow(BattleRecorderPokemonSearch *p_work) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     int i;
 
     p_work->mode = BATTLE_RECORDER_POKESEARCH_MODE_LETTER;
@@ -337,7 +339,7 @@ static void BattleRecorderPokemonSearch_InitLetterWindow(BrPokeSearch *p_work) {
     }
 }
 
-static void BattleRecorderPokemonSearch_ExitLetterWindow(BrPokeSearch *p_work) {
+static void BattleRecorderPokemonSearch_ExitLetterWindow(BattleRecorderPokemonSearch *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_POKESEARCH_LETTER_MAX; i++) {
@@ -348,9 +350,9 @@ static void BattleRecorderPokemonSearch_ExitLetterWindow(BrPokeSearch *p_work) {
     BattleRecorderResource_UnloadBG(p_work->res, BATTLE_RECORDER_POKESEARCH_BG_LETTER);
 }
 
-static void BattleRecorderPokemonSearch_InitList(BrPokeSearch *p_work) {
+static void BattleRecorderPokemonSearch_InitList(BattleRecorderPokemonSearch *p_work) {
     BattleRecorderListParam param;
-    StrBuf *buf;
+    StringBuf *buf;
     u32 i;
 
     p_work->mode = BATTLE_RECORDER_POKESEARCH_MODE_LIST;
@@ -382,7 +384,7 @@ static void BattleRecorderPokemonSearch_InitList(BrPokeSearch *p_work) {
     p_work->p_list = BattleRecorderList_Init(&param, p_work->heap_id);
 }
 
-static void BattleRecorderPokemonSearch_ExitList(BrPokeSearch *p_work) {
+static void BattleRecorderPokemonSearch_ExitList(BattleRecorderPokemonSearch *p_work) {
     BattleRecorderList_Exit(p_work->p_list);
     p_work->p_list = NULL;
     ListMenuCore_FreeOptionList(p_work->p_list_data);
@@ -390,7 +392,7 @@ static void BattleRecorderPokemonSearch_ExitList(BrPokeSearch *p_work) {
     BattleRecorderResource_UnloadBG(p_work->res, BATTLE_RECORDER_POKESEARCH_BG_LIST);
 }
 
-static u32 BattleRecorderPokemonSearch_CheckTouch(BrPokeSearch *p_work) {
+static u32 BattleRecorderPokemonSearch_CheckTouch(BattleRecorderPokemonSearch *p_work) {
     s32 letter = GFL_HIDGetTouchPressedRect(sc_pokesearch_touch_rects);
 
     if (letter != TOUCH_RECT_NONE) {
@@ -410,7 +412,7 @@ static u32 BattleRecorderPokemonSearch_CheckTouch(BrPokeSearch *p_work) {
     return BATTLE_RECORDER_POKESEARCH_LETTER_NONE;
 }
 
-static BOOL BattleRecorderPokemonSearch_IsLetterSeen(PokeDexSave *pokedex, unsigned int letter, const u16 *table) {
+static BOOL BattleRecorderPokemonSearch_IsLetterSeen(PokemonDexSave *pokedex, unsigned int letter, const u16 *table) {
     u32 i;
     u32 end = sc_pokesearch_letter_index[letter + 1];
     BOOL ret = FALSE;
@@ -423,7 +425,7 @@ static BOOL BattleRecorderPokemonSearch_IsLetterSeen(PokeDexSave *pokedex, unsig
     return ret;
 }
 
-static u16 *BattleRecorderPokemonSearch_CreateMonsList(PokeDexSave *pokedex, unsigned int letter, const u16 *table,
+static u16 *BattleRecorderPokemonSearch_CreateMonsList(PokemonDexSave *pokedex, unsigned int letter, const u16 *table,
                                                        u32 *num, HeapID heapId) {
     u16 *buff;
     u32 i;

@@ -30,7 +30,7 @@ typedef struct {
     PartyPkm *pkm;
     u16 *result;
     BOOL transition;
-    StrBuf *name;
+    StringBuf *name;
 } EventPokemonNameEntry;
 
 // The name of the player on the avenue, or of one of the passerbys' messages
@@ -142,7 +142,7 @@ GameEvent *JoinAvenueNameEntry_Create(u16 target, GameSystem *gsys, u16 *result,
     JoinAvenueInfo *info;
     JoinAvenueSave *save;
     JoinAvenuePerson *person;
-    StrBuf *name;
+    StringBuf *name;
     u32 mode;
     u32 maxLength;
     EventJoinAvenueNameEntry *work;
@@ -235,7 +235,7 @@ static GameEventReturnCode JoinAvenueNameEntry_Callback(GameEvent *event, u32 *s
         } else if (work->target == JOIN_AVENUE_ENTRY_NAME) {
             JoinAvenueSave *save = SaveControl_GetJoinAvenue(GameData_GetSaveControl(GSYS_GetGameData(work->gsys)));
             JoinAvenueInfo *info;
-            MsgData *messageData;
+            MessageData *messageData;
 
             getAddressOfBeginningOfOccupants(save);
             info = JoinAvenue_GetInfo(save);
@@ -310,7 +310,7 @@ GameEvent *EventPokemonNameWordSetInput_Create(GameSystem *gsys, u16 species, u1
 
 static GameEventReturnCode EventPokemonNameWordSetInput_Callback(GameEvent *event, u32 *state, void *data) {
     EventPokemonNameWordSetInput *work = data;
-    StrBuf *speciesName;
+    StringBuf *speciesName;
 
     switch (*state) {
     case NAME_ENTRY_STATE_CALL:

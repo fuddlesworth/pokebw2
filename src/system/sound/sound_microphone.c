@@ -93,7 +93,7 @@ u32 SoundMicrophone_StartRecording(void (*callback)(u32 result, u32 *done), u32 
     return SoundMicrophone_StartSampling(&param);
 }
 
-void SoundMicrophone_EncodeChatter(PerapVoice *chatter) {
+void SoundMicrophone_EncodeChatter(ChatotVoice *chatter) {
     ChatotVoice_Encode(chatter, SoundMicrophone_GetAlignedBuffer());
 }
 

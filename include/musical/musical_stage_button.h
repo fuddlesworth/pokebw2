@@ -10,13 +10,13 @@
 #include "musical/musical_event.h"
 #include "struct_decls.h"
 
-// What StaActButton.selected holds when no button was touched
+// What StageButton.selected holds when no button was touched
 #define STAGE_BUTTON_NONE 2
 
-struct StaActButton {
+struct StageButton {
     HeapID heapId;
-    StaActing *stage;
-    MusicalPoke *pokemon;
+    StageActing *stage;
+    MusicalPokemon *pokemon;
     // Whether the buttons can be touched
     BOOL active;
     // Whether a prop was touched and its use not yet started
@@ -35,9 +35,9 @@ struct StaActButton {
     CellActor *effect;
 };
 
-StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *pokemon);
-void StageButton_TermSystem(StaActButton *sys);
-void StageButton_UpdateSystem(StaActButton *sys);
-void StageButton_SetShowFlag(StaActButton *sys, BOOL show);
+StageButton *StageButton_InitSystem(HeapID heapId, StageActing *stage, MusicalPokemon *pokemon);
+void StageButton_TermSystem(StageButton *sys);
+void StageButton_UpdateSystem(StageButton *sys);
+void StageButton_SetShowFlag(StageButton *sys, BOOL show);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_BUTTON_H

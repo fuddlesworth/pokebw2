@@ -3,17 +3,17 @@
 #include "gfl/gfl_gf_standard.h"
 #include "stdarg.h"
 
-static void PutU8(BtlServerCmdQueue *que, u8 value);
-static u8 ReadU8(BtlServerCmdQueue *que);
-static void PutU16(BtlServerCmdQueue *que, u16 value);
-static u16 ReadU16(BtlServerCmdQueue *que);
-static void PutU24(BtlServerCmdQueue *que, u32 value);
-static u32 ReadU24(BtlServerCmdQueue *que);
-static void PutU32(BtlServerCmdQueue *que, u32 value);
-static u32 ReadU32(BtlServerCmdQueue *que);
-static void PutCommandArgs(BtlServerCmdQueue *que, BattleServerCommand event, int format, const u32 *args);
-static void ReadCommandArgs(BtlServerCmdQueue *que, s32 format, u32 *args);
-static void ReadMessageArgs(BtlServerCmdQueue *que, u8 event, u32 *args);
+static void PutU8(BattleServerCommandQueue *que, u8 value);
+static u8 ReadU8(BattleServerCommandQueue *que);
+static void PutU16(BattleServerCommandQueue *que, u16 value);
+static u16 ReadU16(BattleServerCommandQueue *que);
+static void PutU24(BattleServerCommandQueue *que, u32 value);
+static u32 ReadU24(BattleServerCommandQueue *que);
+static void PutU32(BattleServerCommandQueue *que, u32 value);
+static u32 ReadU32(BattleServerCommandQueue *que);
+static void PutCommandArgs(BattleServerCommandQueue *que, BattleServerCommand event, int format, const u32 *args);
+static void ReadCommandArgs(BattleServerCommandQueue *que, s32 format, u32 *args);
+static void ReadMessageArgs(BattleServerCommandQueue *que, u8 event, u32 *args);
 
 // The formats of the commands' arguments: the low nibble is how many there are, and the high one tells formats of as
 // many apart. The names give the widths of the arguments in their order, in bits where several share bytes, which are
@@ -55,7 +55,7 @@ static u32 sCommandArgs[8];
 
 // The asserts' expressions are spelled as the ROM's strings have them
 // clang-format off
-static void PutU8(BtlServerCmdQueue *que, u8 value) {
+static void PutU8(BattleServerCommandQueue *que, u8 value) {
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_SERVER_COMMAND_QUE_SIZE (BTL_SERVER_CMD_QUE_SIZE)
     if (!(que->writePtr < BATTLE_SERVER_COMMAND_QUE_SIZE)) {
         GFL_DebugAssertFail("", 0, "que->writePtr < BTL_SERVER_CMD_QUE_SIZE");
@@ -63,11 +63,11 @@ static void PutU8(BtlServerCmdQueue *que, u8 value) {
     que->buffer[que->writePtr++] = value;
 }
 
-static u8 ReadU8(BtlServerCmdQueue *que) {
+static u8 ReadU8(BattleServerCommandQueue *que) {
     return que->buffer[que->readPtr++];
 }
 
-static void PutU16(BtlServerCmdQueue *que, u16 value) {
+static void PutU16(BattleServerCommandQueue *que, u16 value) {
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_SERVER_COMMAND_QUE_SIZE (BTL_SERVER_CMD_QUE_SIZE)
     if (!(que->writePtr < (BATTLE_SERVER_COMMAND_QUE_SIZE-1))) {
         GFL_DebugAssertFail("", 0, "que->writePtr < (BTL_SERVER_CMD_QUE_SIZE-1)");
@@ -76,14 +76,14 @@ static void PutU16(BtlServerCmdQueue *que, u16 value) {
     que->buffer[que->writePtr++] = value;
 }
 
-static u16 ReadU16(BtlServerCmdQueue *que) {
+static u16 ReadU16(BattleServerCommandQueue *que) {
     u16 value = (*(que->buffer + que->readPtr) << 8) | *(que->buffer + que->readPtr + 1);
 
     que->readPtr += 2;
     return value;
 }
 
-static void PutU24(BtlServerCmdQueue *que, u32 value) {
+static void PutU24(BattleServerCommandQueue *que, u32 value) {
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_SERVER_COMMAND_QUE_SIZE (BTL_SERVER_CMD_QUE_SIZE)
     if (!(que->writePtr < (BATTLE_SERVER_COMMAND_QUE_SIZE-2))) {
         GFL_DebugAssertFail("", 0, "que->writePtr < (BTL_SERVER_CMD_QUE_SIZE-2)");
@@ -93,7 +93,7 @@ static void PutU24(BtlServerCmdQueue *que, u32 value) {
     que->buffer[que->writePtr++] = value;
 }
 
-static u32 ReadU24(BtlServerCmdQueue *que) {
+static u32 ReadU24(BattleServerCommandQueue *que) {
     u32 value = (*(que->buffer + que->readPtr) << 16) | (*(que->buffer + que->readPtr + 1) << 8)
         | *(que->buffer + que->readPtr + 2);
 
@@ -101,7 +101,7 @@ static u32 ReadU24(BtlServerCmdQueue *que) {
     return value;
 }
 
-static void PutU32(BtlServerCmdQueue *que, u32 value) {
+static void PutU32(BattleServerCommandQueue *que, u32 value) {
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_SERVER_COMMAND_QUE_SIZE (BTL_SERVER_CMD_QUE_SIZE)
     if (!(que->writePtr < (BATTLE_SERVER_COMMAND_QUE_SIZE-3))) {
         GFL_DebugAssertFail("", 0, "que->writePtr < (BTL_SERVER_CMD_QUE_SIZE-3)");
@@ -112,7 +112,7 @@ static void PutU32(BtlServerCmdQueue *que, u32 value) {
     que->buffer[que->writePtr++] = value;
 }
 
-static u32 ReadU32(BtlServerCmdQueue *que) {
+static u32 ReadU32(BattleServerCommandQueue *que) {
     u32 value = (*(que->buffer + que->readPtr) << 24) | (*(que->buffer + que->readPtr + 1) << 16)
         | (*(que->buffer + que->readPtr + 2) << 8) | *(que->buffer + que->readPtr + 3);
 
@@ -122,13 +122,13 @@ static u32 ReadU32(BtlServerCmdQueue *que) {
 // clang-format on
 
 // Writes two halfwords, both computed before either is written
-static inline void PutHalfwords(BtlServerCmdQueue *que, u16 first, u16 second) {
+static inline void PutHalfwords(BattleServerCommandQueue *que, u16 first, u16 second) {
     PutU16(que, first);
     PutU16(que, second);
 }
 
 // Writes a command and its arguments, packed as its format says
-static void PutCommandArgs(BtlServerCmdQueue *que, BattleServerCommand event, int format, const u32 *args) {
+static void PutCommandArgs(BattleServerCommandQueue *que, BattleServerCommand event, int format, const u32 *args) {
     s32 i;
 
     PutU16(que, event);
@@ -251,7 +251,7 @@ static void PutCommandArgs(BtlServerCmdQueue *que, BattleServerCommand event, in
 }
 
 // Reads a command's arguments, unpacked as its format says
-static void ReadCommandArgs(BtlServerCmdQueue *que, s32 format, u32 *args) {
+static void ReadCommandArgs(BattleServerCommandQueue *que, s32 format, u32 *args) {
     s32 i;
     u32 value;
     u32 value2;
@@ -531,7 +531,7 @@ static const u8 sCommandFormats[SC_MAX] = {
 };
 
 // Writes a server command with its arguments, in the widths its format gives them
-void BattleServerCommandQueue_Put(BtlServerCmdQueue *que, BattleServerCommand event, ...) {
+void BattleServerCommandQueue_Put(BattleServerCommandQueue *que, BattleServerCommand event, ...) {
     va_list list;
     u8 format;
     u32 i;
@@ -548,7 +548,7 @@ void BattleServerCommandQueue_Put(BtlServerCmdQueue *que, BattleServerCommand ev
 }
 
 // Function name from swan.
-u16 SCQUE_RESERVE_Position(BtlServerCmdQueue *que, BattleServerCommand event) {
+u16 SCQUE_RESERVE_Position(BattleServerCommandQueue *que, BattleServerCommand event) {
     u8 format = sCommandFormats[event];
     u8 count = format & 0xf;
     u8 i;
@@ -569,7 +569,7 @@ u16 SCQUE_RESERVE_Position(BtlServerCmdQueue *que, BattleServerCommand event) {
 }
 
 // Fills in a command that SCQUE_RESERVE_Position reserved room for
-void BattleServerCommandQueue_PutReserved(BtlServerCmdQueue *que, u32 reserve, BattleServerCommand event, ...) {
+void BattleServerCommandQueue_PutReserved(BattleServerCommandQueue *que, u32 reserve, BattleServerCommand event, ...) {
     va_list list;
     u8 format;
     u32 i;
@@ -597,7 +597,7 @@ void BattleServerCommandQueue_PutReserved(BtlServerCmdQueue *que, u32 reserve, B
 }
 
 // Reads the next command and its arguments, skipping reserved room left empty
-u16 BattleServerCommandQueue_Read(BtlServerCmdQueue *que, u32 *args) {
+u16 BattleServerCommandQueue_Read(BattleServerCommandQueue *que, u32 *args) {
     u16 event;
     u8 format;
 
@@ -618,16 +618,16 @@ u16 BattleServerCommandQueue_Read(BtlServerCmdQueue *que, u32 *args) {
     return event;
 }
 
-void BattleServerCommandQueue_PutByte(BtlServerCmdQueue *que, u8 value) {
+void BattleServerCommandQueue_PutByte(BattleServerCommandQueue *que, u8 value) {
     PutU8(que, value);
 }
 
-u8 BattleServerCommandQueue_ReadByte(BtlServerCmdQueue *que) {
+u8 BattleServerCommandQueue_ReadByte(BattleServerCommandQueue *que) {
     return ReadU8(que);
 }
 
 // Writes a message command: the message, then its arguments up to SC_MESSAGE_ARG_END
-void BattleServerCommandQueue_PutMessage(BtlServerCmdQueue *que, u8 event, ...) {
+void BattleServerCommandQueue_PutMessage(BattleServerCommandQueue *que, u8 event, ...) {
     va_list list;
     u16 message;
     u32 arg;
@@ -647,7 +647,7 @@ void BattleServerCommandQueue_PutMessage(BtlServerCmdQueue *que, u8 event, ...) 
 }
 
 // Reads a message command's arguments
-static void ReadMessageArgs(BtlServerCmdQueue *que, u8 event, u32 *args) {
+static void ReadMessageArgs(BattleServerCommandQueue *que, u8 event, u32 *args) {
     s32 i = 1;
 
     args[0] = ReadU16(que);

@@ -73,12 +73,12 @@ static int Partner_SubSequenceReturnScreen1(WorldTradeWork *work);
 static int Partner_SubSequenceExchangeScreen2(WorldTradeWork *work);
 static int Partner_SubSequenceMessageWait(WorldTradeWork *work);
 static void Partner_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data);
-static void Partner_PokemonLabelPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print,
+static void Partner_PokemonLabelPrint(MessageData *messageManager, BmpWindow **win, int msg, WorldTradePrint *print,
                                       u16 color);
-static void Partner_TouchPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print);
-static void Partner_WantPokemonInfoPrint(BmpWin **win, MsgData *gtcMessage, MsgData *monsName,
+static void Partner_TouchPrint(MessageData *messageManager, BmpWindow **win, int msg, WorldTradePrint *print);
+static void Partner_WantPokemonInfoPrint(BmpWindow **win, MessageData *gtcMessage, MessageData *monsName,
                                          Dpw_Tr_PokemonSearchData *dtsd, WorldTradePrint *print);
-static void Partner_TrainerInfoPrint(BmpWin **win, StrBuf *str1, StrBuf *str2, WorldTradePrint *print);
+static void Partner_TrainerInfoPrint(BmpWindow **win, StringBuf *str1, StringBuf *str2, WorldTradePrint *print);
 static void Partner_SlideScreenVFunction(WorldTradeWork *work);
 
 static int (*sPartnerSubSequenceTable[])(WorldTradeWork *work) = {
@@ -291,7 +291,7 @@ static void Partner_BmpWindowInit(WorldTradeWork *work) {
 }
 
 static void Partner_BmpWindowDelete(WorldTradeWork *work) {
-    BmpWin *win;
+    BmpWindow *win;
     int i;
 
     WorldTrade_PrintClear(&work->print);
@@ -496,7 +496,7 @@ static int Partner_SubSequenceMessageWait(WorldTradeWork *work) {
 }
 
 static void Partner_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data) {
-    BmpWin *win;
+    BmpWindow *win;
 
     GFL_MessageDataLoadStringBuffer(work->messageManager, messageNumber, work->talkString);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
@@ -508,17 +508,17 @@ static void Partner_SubSequenceMessagePrint(WorldTradeWork *work, int messageNum
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 }
 
-static void Partner_PokemonLabelPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print,
+static void Partner_PokemonLabelPrint(MessageData *messageManager, BmpWindow **win, int msg, WorldTradePrint *print,
                                       u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, msg);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, msg);
 
     WorldTrade_SystemPrint(win[0], str, 0, 2, WT_TEXT_ALIGN_LEFT, color, print);
     GFL_StringBufFree(str);
 }
 
-static void Partner_TouchPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, msg);
-    BmpWin *window;
+static void Partner_TouchPrint(MessageData *messageManager, BmpWindow **win, int msg, WorldTradePrint *print) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, msg);
+    BmpWindow *window;
 
     WorldTrade_TouchPrint(win[0], str, 0, 0, WT_TEXT_ALIGN_CENTER, 0x3c40, print);
     window = win[0];
@@ -528,7 +528,7 @@ static void Partner_TouchPrint(MsgData *messageManager, BmpWin **win, int msg, W
     GFL_StringBufFree(str);
 }
 
-static void Partner_WantPokemonInfoPrint(BmpWin **win, MsgData *gtcMessage, MsgData *monsName,
+static void Partner_WantPokemonInfoPrint(BmpWindow **win, MessageData *gtcMessage, MessageData *monsName,
                                          Dpw_Tr_PokemonSearchData *dtsd, WorldTradePrint *print) {
     BOOL showSex;
 
@@ -547,7 +547,7 @@ static void Partner_WantPokemonInfoPrint(BmpWin **win, MsgData *gtcMessage, MsgD
                                  0, 104, 0, 0x440, LEVEL_PRINT_TABLE_DEPOSIT, print);
 }
 
-static void Partner_TrainerInfoPrint(BmpWin **win, StrBuf *str1, StrBuf *str2, WorldTradePrint *print) {
+static void Partner_TrainerInfoPrint(BmpWindow **win, StringBuf *str1, StringBuf *str2, WorldTradePrint *print) {
     GFL_BitmapFill(BmpWindow_GetBitmap(win[0]), 0);
     GFL_BitmapFill(BmpWindow_GetBitmap(win[1]), 0);
     if (str1 != NULL) {

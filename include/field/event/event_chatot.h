@@ -13,19 +13,19 @@
 #include "system/ui/ui_time_icon.h"
 
 struct ChatotEventWork {
-    PerapVoice *chatter;
+    ChatotVoice *chatter;
     GameSystem *gsys;
     GameData *gameData;
     Field *field;
     FieldPlayer *player;
     PartyPkm *pkm;
-    MsgData *messageData;
-    FieldMsgBG *messageBGSystem;
-    FieldMsgWin *talkWindow;
+    MessageData *messageData;
+    FieldMessageBG *messageBGSystem;
+    FieldMessageWindow *talkWindow;
     ListMenuUI *yesNumber;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
-    BmpWin *window;
+    StringBuf *stringBuffer;
+    BmpWindow *window;
     WaitIcon *waitIcon;
     CellActorUnit *unit;
     CellActor *sprite;

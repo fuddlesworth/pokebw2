@@ -21,7 +21,7 @@ static void FieldMapControlGrid_Free(Field *field);
 static void FieldMapControlGrid_Update(Field *field, VecFx32 *pos);
 static VecFx32 *FieldMapControlGrid_GetPosition(Field *field);
 
-const FieldmapCtrlVTable FIELD_MAP_CONTROL_GRID = {
+const FieldMapControlVTable FIELD_MAP_CONTROL_GRID = {
     FIELD_MAP_CONTROL_TYPE_GRID, FieldMapControlGrid_Create,      FieldMapControlGrid_Update,
     FieldMapControlGrid_Free,    FieldMapControlGrid_GetPosition,
 };

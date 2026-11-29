@@ -31,7 +31,7 @@ typedef struct {
     u8 rangeZ[INTERACTIVE_SOUND_CITY_UNIT_KEY_COUNT];
 } InteractiveSoundCityUnitData;
 
-struct ISSCityUnit {
+struct InteractiveSoundCityUnit {
     u16 zoneId;
     s32 x;
     s32 y;
@@ -42,21 +42,24 @@ struct ISSCityUnit {
     u8 rangeZ[INTERACTIVE_SOUND_CITY_UNIT_KEY_COUNT];
 };
 
-static void InteractiveSoundCityUnit_LoadArcData(const InteractiveSoundCityUnitData *data, ISSCityUnit *unit);
-static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeCore(const ISSCityUnit *unit, const VecFx32 *pos);
-static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeX(const ISSCityUnit *unit, const VecFx32 *pos);
-static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeY(const ISSCityUnit *unit, const VecFx32 *pos);
-static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeZ(const ISSCityUnit *unit, const VecFx32 *pos);
-static u8 InteractiveSoundCityUnit_GetKeyIndexX(const ISSCityUnit *unit, const VecFx32 *pos);
-static u8 InteractiveSoundCityUnit_GetKeyIndexY(const ISSCityUnit *unit, const VecFx32 *pos);
-static u8 InteractiveSoundCityUnit_GetKeyIndexZ(const ISSCityUnit *unit, const VecFx32 *pos);
-static int InteractiveSoundCityUnit_GetOriginX(const ISSCityUnit *unit);
-static int InteractiveSoundCityUnit_GetOriginY(const ISSCityUnit *unit);
-static int InteractiveSoundCityUnit_GetOriginZ(const ISSCityUnit *unit);
+static void InteractiveSoundCityUnit_LoadArcData(const InteractiveSoundCityUnitData *data,
+                                                 InteractiveSoundCityUnit *unit);
+static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeCore(const InteractiveSoundCityUnit *unit,
+                                                                const VecFx32 *pos);
+static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeX(const InteractiveSoundCityUnit *unit, const VecFx32 *pos);
+static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeY(const InteractiveSoundCityUnit *unit, const VecFx32 *pos);
+static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeZ(const InteractiveSoundCityUnit *unit, const VecFx32 *pos);
+static u8 InteractiveSoundCityUnit_GetKeyIndexX(const InteractiveSoundCityUnit *unit, const VecFx32 *pos);
+static u8 InteractiveSoundCityUnit_GetKeyIndexY(const InteractiveSoundCityUnit *unit, const VecFx32 *pos);
+static u8 InteractiveSoundCityUnit_GetKeyIndexZ(const InteractiveSoundCityUnit *unit, const VecFx32 *pos);
+static int InteractiveSoundCityUnit_GetOriginX(const InteractiveSoundCityUnit *unit);
+static int InteractiveSoundCityUnit_GetOriginY(const InteractiveSoundCityUnit *unit);
+static int InteractiveSoundCityUnit_GetOriginZ(const InteractiveSoundCityUnit *unit);
 static int InteractiveSoundCityUnit_Lerp(int x0, int y0, int x1, int y1, int x);
 
-ISSCityUnit *InteractiveSoundCityUnit_Create(HeapID heapId, u32 index) {
-    ISSCityUnit *unit = GFL_HeapAllocate(heapId, sizeof(ISSCityUnit), FALSE, "iss_city_unit.c", 108);
+InteractiveSoundCityUnit *InteractiveSoundCityUnit_Create(HeapID heapId, u32 index) {
+    InteractiveSoundCityUnit *unit =
+        GFL_HeapAllocate(heapId, sizeof(InteractiveSoundCityUnit), FALSE, "iss_city_unit.c", 108);
     InteractiveSoundCityUnitData *data =
         GFL_ArcSystemReadHeapNewRange(ARCID_ISS_CITY, index, heapId, 0, sizeof(InteractiveSoundCityUnitData));
 
@@ -65,19 +68,20 @@ ISSCityUnit *InteractiveSoundCityUnit_Create(HeapID heapId, u32 index) {
     return unit;
 }
 
-void InteractiveSoundCityUnit_Free(ISSCityUnit *unit) {
+void InteractiveSoundCityUnit_Free(InteractiveSoundCityUnit *unit) {
     GFL_HeapFree(unit);
 }
 
-u16 InteractiveSoundCityUnit_GetZoneID(const ISSCityUnit *unit) {
+u16 InteractiveSoundCityUnit_GetZoneID(const InteractiveSoundCityUnit *unit) {
     return unit->zoneId;
 }
 
-u8 InteractiveSoundCityUnit_CalculationEmitterVolume(const ISSCityUnit *unit, const VecFx32 *pos) {
+u8 InteractiveSoundCityUnit_CalculationEmitterVolume(const InteractiveSoundCityUnit *unit, const VecFx32 *pos) {
     return InteractiveSoundCityUnit_CalculationEmitterVolumeCore(unit, pos);
 }
 
-static void InteractiveSoundCityUnit_LoadArcData(const InteractiveSoundCityUnitData *data, ISSCityUnit *unit) {
+static void InteractiveSoundCityUnit_LoadArcData(const InteractiveSoundCityUnitData *data,
+                                                 InteractiveSoundCityUnit *unit) {
     int i;
 
     unit->zoneId = data->zoneId;
@@ -93,7 +97,8 @@ static void InteractiveSoundCityUnit_LoadArcData(const InteractiveSoundCityUnitD
 }
 
 // The product of the three axes' volumes
-static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeCore(const ISSCityUnit *unit, const VecFx32 *pos) {
+static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeCore(const InteractiveSoundCityUnit *unit,
+                                                                const VecFx32 *pos) {
     int volumeX = InteractiveSoundCityUnit_CalculationEmitterVolumeX(unit, pos);
     int volumeY = InteractiveSoundCityUnit_CalculationEmitterVolumeY(unit, pos);
     int volumeZ = InteractiveSoundCityUnit_CalculationEmitterVolumeZ(unit, pos);
@@ -101,7 +106,7 @@ static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeCore(const ISSCityUni
     return volumeX * volumeY * volumeZ / (SND_VOLUME_MAX * SND_VOLUME_MAX);
 }
 
-static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeX(const ISSCityUnit *unit, const VecFx32 *pos) {
+static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeX(const InteractiveSoundCityUnit *unit, const VecFx32 *pos) {
     u8 key = InteractiveSoundCityUnit_GetKeyIndexX(unit, pos);
     u8 previousKey;
     int position;
@@ -124,7 +129,7 @@ static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeX(const ISSCityUnit *
                                          unit->volume[previousKey], distance);
 }
 
-static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeY(const ISSCityUnit *unit, const VecFx32 *pos) {
+static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeY(const InteractiveSoundCityUnit *unit, const VecFx32 *pos) {
     u8 key = InteractiveSoundCityUnit_GetKeyIndexY(unit, pos);
     u8 previousKey;
     int position;
@@ -147,7 +152,7 @@ static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeY(const ISSCityUnit *
                                          unit->volume[previousKey], distance);
 }
 
-static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeZ(const ISSCityUnit *unit, const VecFx32 *pos) {
+static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeZ(const InteractiveSoundCityUnit *unit, const VecFx32 *pos) {
     u8 key = InteractiveSoundCityUnit_GetKeyIndexZ(unit, pos);
     u8 previousKey;
     int position;
@@ -171,7 +176,7 @@ static u8 InteractiveSoundCityUnit_CalculationEmitterVolumeZ(const ISSCityUnit *
 }
 
 // The first key at or inside the distance, or 0 past the farthest
-static u8 InteractiveSoundCityUnit_GetKeyIndexX(const ISSCityUnit *unit, const VecFx32 *pos) {
+static u8 InteractiveSoundCityUnit_GetKeyIndexX(const InteractiveSoundCityUnit *unit, const VecFx32 *pos) {
     int i;
     int position = FX_Whole(pos->x);
     int origin = InteractiveSoundCityUnit_GetOriginX(unit);
@@ -185,7 +190,7 @@ static u8 InteractiveSoundCityUnit_GetKeyIndexX(const ISSCityUnit *unit, const V
     return 0;
 }
 
-static u8 InteractiveSoundCityUnit_GetKeyIndexY(const ISSCityUnit *unit, const VecFx32 *pos) {
+static u8 InteractiveSoundCityUnit_GetKeyIndexY(const InteractiveSoundCityUnit *unit, const VecFx32 *pos) {
     int i;
     int position = FX_Whole(pos->y);
     int origin = InteractiveSoundCityUnit_GetOriginY(unit);
@@ -199,7 +204,7 @@ static u8 InteractiveSoundCityUnit_GetKeyIndexY(const ISSCityUnit *unit, const V
     return 0;
 }
 
-static u8 InteractiveSoundCityUnit_GetKeyIndexZ(const ISSCityUnit *unit, const VecFx32 *pos) {
+static u8 InteractiveSoundCityUnit_GetKeyIndexZ(const InteractiveSoundCityUnit *unit, const VecFx32 *pos) {
     int i;
     int position = FX_Whole(pos->z);
     int origin = InteractiveSoundCityUnit_GetOriginZ(unit);
@@ -214,15 +219,15 @@ static u8 InteractiveSoundCityUnit_GetKeyIndexZ(const ISSCityUnit *unit, const V
 }
 
 // The center of the unit's cell, in whole units
-static int InteractiveSoundCityUnit_GetOriginX(const ISSCityUnit *unit) {
+static int InteractiveSoundCityUnit_GetOriginX(const InteractiveSoundCityUnit *unit) {
     return unit->x * INTERACTIVE_SOUND_CITY_UNIT_CELL_SIZE + INTERACTIVE_SOUND_CITY_UNIT_CELL_SIZE / 2.0;
 }
 
-static int InteractiveSoundCityUnit_GetOriginY(const ISSCityUnit *unit) {
+static int InteractiveSoundCityUnit_GetOriginY(const InteractiveSoundCityUnit *unit) {
     return unit->y * INTERACTIVE_SOUND_CITY_UNIT_CELL_SIZE + INTERACTIVE_SOUND_CITY_UNIT_CELL_SIZE / 2.0;
 }
 
-static int InteractiveSoundCityUnit_GetOriginZ(const ISSCityUnit *unit) {
+static int InteractiveSoundCityUnit_GetOriginZ(const InteractiveSoundCityUnit *unit) {
     return unit->z * INTERACTIVE_SOUND_CITY_UNIT_CELL_SIZE + INTERACTIVE_SOUND_CITY_UNIT_CELL_SIZE / 2.0;
 }
 

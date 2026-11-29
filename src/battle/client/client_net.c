@@ -57,7 +57,7 @@ typedef struct {
 } BattleNetVersions;
 
 // Command 0x104: a party sent for one client, the header then the data
-struct BtlNetPartyPacket {
+struct BattleNetPartyPacket {
     // 4 for none
     u32 clientId : 8;
     u32 size : 24;
@@ -80,16 +80,16 @@ typedef struct {
     u8 timingPending;
     // By net id, 4 for none
     u8 clientIds[4];
-    BtlMainSyncData syncData;
+    BattleMainSyncData syncData;
     BattleNetRecvBuffer serverCommand;
     // By net id
     BattleNetRecvBuffer clientReplies[4];
-    // By net id, what the machine sent by the exchange: a PokeParty, PerapVoice or PlayerInfo
+    // By net id, what the machine sent by the exchange: a PokemonParty, ChatotVoice or PlayerInfo
     void *recvBuffers[4];
     u32 recvSizes[4];
     // By client id
-    PokeParty *parties[4];
-    // The party packet exchange's BtlNetPartyPacket as it arrives, or the trainer exchange's BattleCommTrainerData,
+    PokemonParty *parties[4];
+    // The party packet exchange's BattleNetPartyPacket as it arrives, or the trainer exchange's BattleCommTrainerData,
     // which BattleNet_GetPlayerInfo also reads as a PlayerInfo
     void *tempBuffer;
     u32 tempSize;
@@ -118,7 +118,7 @@ static void *GetPlayerInfoRecvBuffer(int netId, void *work, int size);
 static void RecvPlayerInfo(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void *GetTrainerRecvBuffer(int netId, void *work, int size);
 static void RecvTrainer(int netId, int size, const void *data, void *work, NetHandle *handle);
-static BattleCommTrainerData *CreateCommTrainerData(const BtlSetupTrainer *trainer, HeapID heapId);
+static BattleCommTrainerData *CreateCommTrainerData(const BattleSetupTrainer *trainer, HeapID heapId);
 static void FreeCommTrainerData(BattleCommTrainerData *data);
 static void *GetReplyRecvBuffer(int netId, void *work, int size);
 static void RecvReply(int netId, int size, const void *data, void *work, NetHandle *handle);
@@ -277,21 +277,21 @@ static u8 GetClientNetId(u8 clientId) {
 }
 
 // Sends the server's sync data to everyone
-BOOL BattleNet_SendSyncData(BtlMainSyncData *data) {
-    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_SYNC_DATA, sizeof(BtlMainSyncData),
+BOOL BattleNet_SendSyncData(BattleMainSyncData *data) {
+    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_SYNC_DATA, sizeof(BattleMainSyncData),
                                        data, 0, 0, 0);
 }
 
 // Command 0x101: keeps the first sync data that arrives
 static void RecvSyncData(int netId, int size, const void *data, void *work, NetHandle *handle) {
     if (!sWork->syncDataReceived) {
-        sWork->syncData = *(const BtlMainSyncData *)data;
+        sWork->syncData = *(const BattleMainSyncData *)data;
         sWork->syncDataReceived = TRUE;
     }
 }
 
 // Copies the sync data once it has arrived
-BOOL BattleNet_GetSyncData(BtlMainSyncData *data) {
+BOOL BattleNet_GetSyncData(BattleMainSyncData *data) {
     if (sWork->syncDataReceived) {
         *data = sWork->syncData;
         return TRUE;
@@ -300,7 +300,7 @@ BOOL BattleNet_GetSyncData(BtlMainSyncData *data) {
 }
 
 // Sends this machine's party to everyone
-u8 BattleNet_SendParty(PokeParty *party) {
+u8 BattleNet_SendParty(PokemonParty *party) {
     return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_PARTY, PokemonParty_GetSaveDataSize(),
                                        party, 0, 1, 1);
 }
@@ -381,7 +381,7 @@ BOOL BattleNet_AreChattersReceived(void) {
 }
 
 // A client's Chatot cry, or NULL
-PerapVoice *BattleNet_GetChatter(u8 clientId) {
+ChatotVoice *BattleNet_GetChatter(u8 clientId) {
     u8 netId = GetClientNetId(clientId);
 
     if (netId != BATTLE_NET_ID_NONE && sWork->recvSizes[netId] != 0) {
@@ -396,9 +396,9 @@ void BattleNet_EndChatterExchange(void) {
 }
 
 // Sends a party for one client to everyone
-BOOL BattleNet_SendPartyPacket(BtlNetPartyPacket *packet) {
+BOOL BattleNet_SendPartyPacket(BattleNetPartyPacket *packet) {
     return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_PARTY_PACKET,
-                                       packet->size + sizeof(BtlNetPartyPacket), packet, 0, 1, 1);
+                                       packet->size + sizeof(BattleNetPartyPacket), packet, 0, 1, 1);
 }
 
 // Command 0x104's buffer
@@ -411,7 +411,7 @@ static void *GetPartyPacketRecvBuffer(int netId, void *work, int size) {
 
 // Command 0x104: keeps the party for its client
 static void RecvPartyPacket(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    const BtlNetPartyPacket *packet = data;
+    const BattleNetPartyPacket *packet = data;
 
     if (sWork->parties[packet->clientId] == NULL) {
         sWork->parties[packet->clientId] =
@@ -431,9 +431,9 @@ BOOL BattleNet_IsClientPartyReceived(u8 clientId) {
 }
 
 // A client's party, from its machine or sent for it
-PokeParty *BattleNet_GetParty(u8 clientId) {
+PokemonParty *BattleNet_GetParty(u8 clientId) {
     u8 netId = GetClientNetId(clientId);
-    PokeParty *party;
+    PokemonParty *party;
     u32 count;
     u32 i;
 
@@ -498,7 +498,7 @@ PlayerInfo *BattleNet_GetPlayerInfo(u8 clientId) {
 }
 
 // Sends this machine's trainer to everyone
-BOOL BattleNet_SendTrainer(BtlSetupTrainer *trainer) {
+BOOL BattleNet_SendTrainer(BattleSetupTrainer *trainer) {
     BattleCommTrainerData *data = CreateCommTrainerData(trainer, HEAPID_TAIL(sWork->heapId));
     BOOL result = GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_TRAINER,
                                               sizeof(BattleCommTrainerData), data, 0, 1, 0);
@@ -541,10 +541,10 @@ void BattleNet_EndTrainerExchange(void) {
 }
 
 // A trainer as a link battle sends it, with its name copied out of the string buffer
-static BattleCommTrainerData *CreateCommTrainerData(const BtlSetupTrainer *trainer, HeapID heapId) {
+static BattleCommTrainerData *CreateCommTrainerData(const BattleSetupTrainer *trainer, HeapID heapId) {
     BattleCommTrainerData *data = GFL_HeapAllocate(heapId, sizeof(BattleCommTrainerData), TRUE, "btl_net.c", 841);
 
-    MI_CpuCopy8(trainer, data, sizeof(BtlSetupTrainer));
+    MI_CpuCopy8(trainer, data, sizeof(BattleSetupTrainer));
     MIi_CpuClear16(GFL_StringBufGetTerminator(), data->name, sizeof(data->name));
     if (trainer->name != NULL) {
         data->nameLength = GFL_StringBufGetCharCount(trainer->name);
@@ -712,20 +712,21 @@ static void ClearReplies(void) {
 }
 
 // A party packet of a size, for no client yet
-BtlNetPartyPacket *BattleNet_CreatePartyPacket(u32 size, HeapID heapId) {
-    BtlNetPartyPacket *packet = GFL_HeapAllocate(heapId, size + sizeof(BtlNetPartyPacket), TRUE, "btl_net.c", 1143);
+BattleNetPartyPacket *BattleNet_CreatePartyPacket(u32 size, HeapID heapId) {
+    BattleNetPartyPacket *packet =
+        GFL_HeapAllocate(heapId, size + sizeof(BattleNetPartyPacket), TRUE, "btl_net.c", 1143);
 
     packet->size = size;
     packet->clientId = BATTLE_CLIENT_NONE;
     return packet;
 }
 
-void BattleNet_FreePartyPacket(BtlNetPartyPacket *packet) {
+void BattleNet_FreePartyPacket(BattleNetPartyPacket *packet) {
     GFL_HeapFree(packet);
 }
 
 // Puts a client's party in a party packet
-void BattleNet_SetPartyPacket(BtlNetPartyPacket *packet, PokeParty *party, u8 clientId) {
+void BattleNet_SetPartyPacket(BattleNetPartyPacket *packet, PokemonParty *party, u8 clientId) {
     packet->clientId = clientId;
     MI_CpuCopy8(party, packet->data, packet->size);
 }

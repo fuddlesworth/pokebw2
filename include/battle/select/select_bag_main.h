@@ -96,7 +96,7 @@ enum {
     BATTLE_BAG_DEMO_WAIT_USE_RELEASE = 5,
 };
 
-// What the battle passes to the bag, 0x44 bytes, inside BtlvCore
+// What the battle passes to the bag, 0x44 bytes, inside BattleViewCore
 typedef struct {
     BagSave *bag;                     // 0x00
     Font *font;                       // 0x04
@@ -138,7 +138,7 @@ enum {
     BATTLE_BAG_WINDOW_MAX = 35,
 };
 
-// The first of each kind of actor in BBagWork's actors
+// The first of each kind of actor in BattleBagWork's actors
 enum {
     BATTLE_BAG_ACTOR_ITEM = 0,       // 0-5 the page's items
     BATTLE_BAG_ACTOR_SHOWN_ITEM = 6, // the last used item on the pockets' page, or the chosen item
@@ -148,28 +148,28 @@ enum {
 };
 
 // The bag's work, 0x5a4 bytes, shared by the overlay's files
-struct BBagWork {
+struct BattleBagWork {
     BattleBagParam *param;                      // 0x000
     TCBExManager *tcbExManager;                 // 0x004
     PaletteFade *paletteFade;                   // 0x008
-    MsgData *messageData;                       // 0x00c
+    MessageData *messageData;                   // 0x00c
     WordSet *wordSet;                           // 0x010
-    StrBuf *stringBuf;                          // 0x014
+    StringBuf *stringBuf;                       // 0x014
     PrintQueue *printQueue;                     // 0x018
     PrintStream *printStream;                   // 0x01c
     BOOL streamAdvanced;                        // 0x020
-    BmpWin *messageWindow;                      // 0x024
+    BmpWindow *messageWindow;                   // 0x024
     PrintWindow windows[BATTLE_BAG_WINDOW_MAX]; // 0x028
     u8 padding140;                              // 0x140  never accessed
     u8 listBuf;                                 // 0x141  0: list windows 5-16, 1: 17-28; flipped per draw
     CursorMove *cursorMove;                     // 0x144
     BattleAppCursor *cursor;                    // 0x148
-    BtlvFingerCursor *fingerCursor;             // 0x14c  the catching demo's
+    BattleViewFingerCursor *fingerCursor;       // 0x14c  the catching demo's
     BagItem items[BATTLE_BAG_POCKET_MAX][BATTLE_BAG_ITEMS_PER_POCKET]; // 0x150  by battle pocket
     u8 padding390[0x90];                     // 0x390  never accessed, the size of one more pocket
     CellActorUnit *actorUnit;                // 0x420
     CellActor *actors[BATTLE_BAG_ACTOR_MAX]; // 0x424
-    BGWinFrame *buttons;                     // 0x520
+    BGWindowFrame *buttons;                  // 0x520
     u8 animSequence;                         // 0x524
     u8 animCount;                            // 0x525
     u8 animButton;                           // 0x526

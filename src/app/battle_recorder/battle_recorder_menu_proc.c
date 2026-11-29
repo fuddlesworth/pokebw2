@@ -21,8 +21,8 @@
 #define BATTLE_RECORDER_MENU_COLOR_NUMBER 7
 
 typedef struct {
-    BrBtnSys *buttonSystem;
-    BrBallEffect *ballEffect;
+    BattleRecorderButtonSystem *buttonSystem;
+    BattleRecorderBallEffect *ballEffect;
     TCB *vblankTcb;
     BattleRecorderMenuProcParam *param;
     // Set by the VBlank task when it has loaded the new color

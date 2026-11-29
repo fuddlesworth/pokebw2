@@ -66,11 +66,11 @@ typedef struct {
     u16 messageBank;
     GameData *gameData;
     PlayerInfo *playerInfo;
-    StrBuf *stringBuf;
+    StringBuf *stringBuf;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    BmpWin *window;
+    BmpWindow *window;
     PrintStream *stream;
     TCBExManager *tcbManager;
     AppPrintSystemCommon printSystem;
@@ -129,7 +129,7 @@ static BOOL GameClearSave_Init(GameProc *proc, u32 *state, void *param, void *wo
 static BOOL GameClearSave_Main(GameProc *proc, u32 *state, void *param, void *work) {
     GameClearSave *save = work;
     GameClearSaveParam *saveParam = param;
-    BmpWin *window;
+    BmpWindow *window;
     u32 keys = GCTX_HIDGetPressedKeys();
 
     switch (*state) {
@@ -355,7 +355,7 @@ static void GameClearSave_FreeBGs(void) {
 }
 
 static void GameClearSave_PrintMessage(GameClearSave *save, u32 messageId, s16 x, s16 y) {
-    StrBuf *message = GFL_StringBufCreate(0x400, save->heapId);
+    StringBuf *message = GFL_StringBufCreate(0x400, save->heapId);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(save->window), 15);
     GFL_MessageDataLoadStringBuffer(save->messageData, messageId, message);
@@ -397,7 +397,7 @@ static void GameClearSave_SetFirstClearTime(GameClearSave *save) {
 
 static void GameClearSave_RegisterTeam(GameClearSave *save) {
     RTCDate date;
-    PokeParty *party;
+    PokemonParty *party;
     SaveControl *saveControl;
     HallOfFameSave *hallOfFame;
 

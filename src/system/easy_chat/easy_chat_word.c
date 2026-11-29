@@ -19,15 +19,15 @@
 
 #define EASY_CHAT_SAVE_SENTENCE_COUNT 20
 
-struct PMSWordBank {
+struct EasyChatWordBank {
     u32 heapId;
-    MsgData *messageData[EASY_CHAT_WORD_CATEGORY_COUNT];
+    MessageData *messageData[EASY_CHAT_WORD_CATEGORY_COUNT];
 };
 
-struct PMSWordSave {
+struct EasyChatWordSave {
     u32 languageFlags;
     u32 padding4;
-    PMSData sentences[EASY_CHAT_SAVE_SENTENCE_COUNT];
+    EasyChatData sentences[EASY_CHAT_SAVE_SENTENCE_COUNT];
 };
 
 typedef struct {
@@ -88,9 +88,9 @@ static const EasyChatLanguageFlag sLanguageFlags[] = {
     { LANGUAGE_GERMAN, 4 },   { LANGUAGE_SPANISH, 5 }, { LANGUAGE_KOREAN, 6 },
 };
 
-PMSWordBank *EasyChatWordBank_Create(u32 heapId) {
+EasyChatWordBank *EasyChatWordBank_Create(u32 heapId) {
     int i;
-    PMSWordBank *bank = GFL_HeapAllocate(heapId, sizeof(PMSWordBank), FALSE, "pms_word.c", 50);
+    EasyChatWordBank *bank = GFL_HeapAllocate(heapId, sizeof(EasyChatWordBank), FALSE, "pms_word.c", 50);
 
     for (i = 0; i < EASY_CHAT_WORD_CATEGORY_COUNT; i++) {
         bank->heapId = heapId;
@@ -99,7 +99,7 @@ PMSWordBank *EasyChatWordBank_Create(u32 heapId) {
     return bank;
 }
 
-void EasyChatWordBank_Free(PMSWordBank *bank) {
+void EasyChatWordBank_Free(EasyChatWordBank *bank) {
     int i;
 
     for (i = 0; i < EASY_CHAT_WORD_CATEGORY_COUNT; i++) {
@@ -108,7 +108,7 @@ void EasyChatWordBank_Free(PMSWordBank *bank) {
     GFL_HeapFree(bank);
 }
 
-void EasyChatWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *stringBuffer) {
+void EasyChatWordBank_LoadWord(EasyChatWordBank *bank, u16 word, StringBuf *stringBuffer) {
     u32 category;
     u32 index;
 
@@ -116,10 +116,10 @@ void EasyChatWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *stringBuffer
     GFL_MessageDataLoadStringBuffer(bank->messageData[category], index, stringBuffer);
 }
 
-void loadSayingToString(u16 saying, StrBuf *stringBuffer, HeapID heapId) {
+void loadSayingToString(u16 saying, StringBuf *stringBuffer, HeapID heapId) {
     u32 fileId;
     u32 index;
-    MsgData *messageData;
+    MessageData *messageData;
 
     if (saying != EASY_CHAT_WORD_NULL) {
         EasyChatWord_GetMessage(saying, &fileId, &index);
@@ -166,21 +166,21 @@ BOOL EasyChatWord_GetMessage(u32 word, u32 *category, u32 *index) {
     return FALSE;
 }
 
-PMSData *EasyChatWordSave_GetSentence(PMSWordSave *save, int index) {
+EasyChatData *EasyChatWordSave_GetSentence(EasyChatWordSave *save, int index) {
     return &save->sentences[index];
 }
 
-void EasyChatWordSave_SetSentence(PMSWordSave *save, int index, const PMSData *sentence) {
+void EasyChatWordSave_SetSentence(EasyChatWordSave *save, int index, const EasyChatData *sentence) {
     if (index >= 0 && index < EASY_CHAT_SAVE_SENTENCE_COUNT) {
-        MI_CpuCopy8(sentence, &save->sentences[index], sizeof(PMSData));
+        MI_CpuCopy8(sentence, &save->sentences[index], sizeof(EasyChatData));
     }
 }
 
 u32 EasyChatWordSave_GetSize(void) {
-    return sizeof(PMSWordSave);
+    return sizeof(EasyChatWordSave);
 }
 
-void EasyChatWordSave_Init(PMSWordSave *save) {
+void EasyChatWordSave_Init(EasyChatWordSave *save) {
     int i;
     int j;
 
@@ -199,15 +199,15 @@ void EasyChatWordSave_Init(PMSWordSave *save) {
     }
 }
 
-PMSWordSave *getDexBlkAddress(SaveControl *save) {
+EasyChatWordSave *getDexBlkAddress(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_EASY_CHAT);
 }
 
-BOOL EasyChatWordSave_GetLanguageFlag(PMSWordSave *save, u32 bit) {
+BOOL EasyChatWordSave_GetLanguageFlag(EasyChatWordSave *save, u32 bit) {
     return (save->languageFlags >> bit) & 1;
 }
 
-void EasyChatWordSave_SetLanguageFlag(PMSWordSave *save, u32 bit) {
+void EasyChatWordSave_SetLanguageFlag(EasyChatWordSave *save, u32 bit) {
     save->languageFlags |= 1 << bit;
 }
 

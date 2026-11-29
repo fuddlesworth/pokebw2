@@ -19,7 +19,7 @@ enum {
     COMM_XTRANSCEIVER_START_EXISTING,
 };
 
-struct CommTvtParam {
+struct CommXtransceiverParam {
     GameData *gameData;
     // A COMM_TVT_START_*
     u32 startMode;

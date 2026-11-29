@@ -28,9 +28,9 @@ typedef struct {
     // The Battle Test's type, TRIAL_HOUSE_BATTLE_*
     u32 battleType;
     u32 regulationId;
-    PokeParty *party;
+    PokemonParty *party;
     // The Battle Box's party, made for the screen
-    PokeParty *battleBoxParty;
+    PokemonParty *battleBoxParty;
     u32 choice;
     u32 screenResult;
     u8 picked[6];
@@ -130,13 +130,13 @@ static GameEventReturnCode EventTrialHouseTeamSelect_Callback(GameEvent *event, 
 GameEvent *CallTrialHouseBattle(GameSystem *gsys, TrialHouseWork *work) {
     Field *field = GSYS_GetField(gsys);
     TrialHouseBattleType type = work->battleType;
-    BtlSetup *setup = SetupTrialHouseBattle(gsys, work->party, type, &work->trainer, NULL, work->capacity);
+    BattleSetup *setup = SetupTrialHouseBattle(gsys, work->party, type, &work->trainer, NULL, work->capacity);
 
     return CreateTrialHouseBattleEvent(gsys, field, setup);
 }
 
-void SyncTrialHouseWorkStatsFromBattle(TrialHouseWork *work, BtlSetup *setup) {
-    PokeParty *party;
+void SyncTrialHouseWorkStatsFromBattle(TrialHouseWork *work, BattleSetup *setup) {
+    PokemonParty *party;
     int count;
     int totalHp;
     int i;

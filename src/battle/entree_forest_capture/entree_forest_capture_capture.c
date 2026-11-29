@@ -14,11 +14,11 @@
 struct PdcWork {
     GameData *gameData;
     PartyPkm *pkm;
-    BtlFieldStatus *status;
+    BattleFieldStatus *status;
     PlayerInfo *playerInfo;
     BagSave *bag;
     TrainerDataSave *trainerData;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     BOOL caught;
 };
 
@@ -33,8 +33,8 @@ static BOOL Pdc_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL Pdc_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL Pdc_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 
-PdcWork *PdcWork_Create(GameData *gameData, PartyPkm *pkm, BtlFieldStatus *status, PlayerInfo *playerInfo, BagSave *bag,
-                        TrainerDataSave *trainerData, PokeDexSave *pokedex, HeapID heapId) {
+PdcWork *PdcWork_Create(GameData *gameData, PartyPkm *pkm, BattleFieldStatus *status, PlayerInfo *playerInfo,
+                        BagSave *bag, TrainerDataSave *trainerData, PokemonDexSave *pokedex, HeapID heapId) {
     PdcWork *data = GFL_HeapAllocate(heapId, sizeof(PdcWork), FALSE, "pdc.c", 80);
 
     data->gameData = gameData;
@@ -56,7 +56,7 @@ PartyPkm *PdcWork_GetPkm(const PdcWork *data) {
     return data->pkm;
 }
 
-BtlFieldStatus *PdcWork_GetFieldStatus(const PdcWork *data) {
+BattleFieldStatus *PdcWork_GetFieldStatus(const PdcWork *data) {
     return data->status;
 }
 
@@ -72,7 +72,7 @@ TrainerDataSave *PdcWork_GetTrainerData(const PdcWork *data) {
     return data->trainerData;
 }
 
-PokeDexSave *PdcWork_GetPokedex(const PdcWork *data) {
+PokemonDexSave *PdcWork_GetPokedex(const PdcWork *data) {
     return data->pokedex;
 }
 

@@ -18,9 +18,9 @@ void KeyCursor_Free(KeyCursor *cursor);
 void KeyCursor_Erase(KeyCursor *cursor, GFLBitmap *bitmap, u16 bgColor);
 void KeyCursor_Draw(KeyCursor *cursor, GFLBitmap *bitmap, u16 bgColor);
 // Shows the cursor while the stream is paused (or done, after KeyCursor_ShowWhenDone), until a button is pressed
-void KeyCursor_Update(KeyCursor *cursor, PrintStream *stream, BmpWin *window);
+void KeyCursor_Update(KeyCursor *cursor, PrintStream *stream, BmpWindow *window);
 // Shows the cursor until a button is pressed, and returns whether it was
-BOOL KeyCursor_UpdateWait(KeyCursor *cursor, BmpWin *window);
+BOOL KeyCursor_UpdateWait(KeyCursor *cursor, BmpWindow *window);
 // Shows the cursor after the stream is done too
 void KeyCursor_ShowWhenDone(KeyCursor *cursor);
 

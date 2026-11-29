@@ -824,7 +824,7 @@ the same for both versions or an object with one for each:
 }
 ```
 
-A table (`EncData`) has a rate for each group of slots, the table's flags, and the slots: up to 12 each for grass,
+A table (`EncounterData`) has a rate for each group of slots, the table's flags, and the slots: up to 12 each for grass,
 dark grass and shaking grass, and up to 5 each for surfing, rippling water, fishing and rippling fishing; the packer
 fills the rest with empty ones. A slot is a species, its lowest and highest level, and its form when not 0. A table is
 `all_year`, or has four, `spring`, `summer`, `autumn` and `winter`. To add a table, add its constant to the end of the
@@ -1187,7 +1187,7 @@ zones (the last file of `a/0/8/1`, `ARCID_ZONE_LIGHT_TABLE`), each with its set,
 as the field's, which `GetZoneStaticLightDataIndex` finds for `FieldLightStatus_Get` and the sunny weather. The table
 is empty, so its one set goes unused. A zone's fog is in `res/field/fog/fog.json` (`a/0/8/0`,
 `ARCID_ZONE_FOG_TABLE`): the 29 fogs, each the depth where it starts and its slope, how fast it thickens, which
-`FieldFogCtrl` loads and the sunny weather fades in, and the table of the zones that have one (`GetZoneFogIndex`).
+`FieldFogControl` loads and the sunny weather fades in, and the table of the zones that have one (`GetZoneFogIndex`).
 Zones are their `ZONE_*` constants. As the code reads each table from a fixed file, the last (`ZONE_FOG_TABLE_FILE`
 and `ZONE_LIGHT_TABLE_FILE` in `system/zone/zone_data.c`), the number of fogs and sets is fixed. `tools/data/zone_fog_data.py` and
 `tools/data/zone_light_data.py` pack them, and both versions have the same.

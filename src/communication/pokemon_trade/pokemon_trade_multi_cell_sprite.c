@@ -18,8 +18,8 @@ typedef struct {
 } TradeSoundCue;
 
 static void PokemonTradeNegotiation_PlaySeByEvent(int frame, PokemonTradeWork *work);
-static fx32 TradeMultiCellSpriteMove_Interpolate(fx32 start, fx32 end, TradeMcssMove *move, BOOL bounce);
-static void TradeMultiCellSpriteMove_FollowPath(TradeMcssMove *move, PokemonTradeWork *work);
+static fx32 TradeMultiCellSpriteMove_Interpolate(fx32 start, fx32 end, TradeMultiCellSpriteMove *move, BOOL bounce);
+static void TradeMultiCellSpriteMove_FollowPath(TradeMultiCellSpriteMove *move, PokemonTradeWork *work);
 
 void PokemonTradeNegotiation_PlaySeByKeyA(int frame) {
     TradeSoundCue cues[] = {
@@ -83,7 +83,7 @@ static void PokemonTradeNegotiation_PlaySeByEvent(int frame, PokemonTradeWork *w
     }
 }
 
-void TradeMultiCellSpriteMove_Start(TradeMcssMove *move, int duration, const VecFx32 *end) {
+void TradeMultiCellSpriteMove_Start(TradeMultiCellSpriteMove *move, int duration, const VecFx32 *end) {
     VecFx32 start;
     MultiCellSprite_GetPosition(move->multiCellSprite, &start);
     move->frame = 0;
@@ -92,18 +92,21 @@ void TradeMultiCellSpriteMove_Start(TradeMcssMove *move, int duration, const Vec
     MI_CpuCopy8(&start, &move->start, sizeof(VecFx32));
 }
 
-TradeMcssMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *multiCellSprite, int duration, const VecFx32 *end,
-                                               HeapID heapId) {
-    TradeMcssMove *move = GFL_HeapAllocate(heapId, sizeof(TradeMcssMove), TRUE, "pokemontrade_mcss.c", 210);
+TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *multiCellSprite, int duration,
+                                                          const VecFx32 *end, HeapID heapId) {
+    TradeMultiCellSpriteMove *move =
+        GFL_HeapAllocate(heapId, sizeof(TradeMultiCellSpriteMove), TRUE, "pokemontrade_mcss.c", 210);
     move->multiCellSprite = multiCellSprite;
     TradeMultiCellSpriteMove_Start(move, duration, end);
     move->unkC = 0;
     return move;
 }
 
-TradeMcssMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *multiCellSprite, int duration,
-                                                       const VecFx32 *end, const VecFx32 *path, HeapID heapId) {
-    TradeMcssMove *move = GFL_HeapAllocate(heapId, sizeof(TradeMcssMove), TRUE, "pokemontrade_mcss.c", 231);
+TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *multiCellSprite, int duration,
+                                                                  const VecFx32 *end, const VecFx32 *path,
+                                                                  HeapID heapId) {
+    TradeMultiCellSpriteMove *move =
+        GFL_HeapAllocate(heapId, sizeof(TradeMultiCellSpriteMove), TRUE, "pokemontrade_mcss.c", 231);
     move->multiCellSprite = multiCellSprite;
     TradeMultiCellSpriteMove_Start(move, duration, end);
     move->unkC = 0;
@@ -111,7 +114,7 @@ TradeMcssMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *multiC
     return move;
 }
 
-static fx32 TradeMultiCellSpriteMove_Interpolate(fx32 start, fx32 end, TradeMcssMove *move, BOOL bounce) {
+static fx32 TradeMultiCellSpriteMove_Interpolate(fx32 start, fx32 end, TradeMultiCellSpriteMove *move, BOOL bounce) {
     fx32 step = (end - start) / move->duration;
     fx32 pos = start + step * move->frame;
     if (move->bounce != 0 && bounce) {
@@ -120,7 +123,7 @@ static fx32 TradeMultiCellSpriteMove_Interpolate(fx32 start, fx32 end, TradeMcss
     return pos;
 }
 
-static void TradeMultiCellSpriteMove_FollowPath(TradeMcssMove *move, PokemonTradeWork *work) {
+static void TradeMultiCellSpriteMove_FollowPath(TradeMultiCellSpriteMove *move, PokemonTradeWork *work) {
     VecFx32 pos;
     const VecFx32 *offset = &move->path[move->frame];
     pos.x = offset->x + move->start.x;
@@ -130,7 +133,7 @@ static void TradeMultiCellSpriteMove_FollowPath(TradeMcssMove *move, PokemonTrad
     PokemonTradeNegotiation_PlaySeByEvent(move->frame, work);
 }
 
-void TradeMultiCellSpriteMove_Update(TradeMcssMove *move, PokemonTradeWork *work) {
+void TradeMultiCellSpriteMove_Update(TradeMultiCellSpriteMove *move, PokemonTradeWork *work) {
     VecFx32 pos;
     VecFx32 current;
     if (move != NULL) {
@@ -161,7 +164,7 @@ void TradeMultiCellSpriteMove_StopAnimation(PokemonTradeWork *work) {
     work->demoAnimDone = 1;
 }
 
-void TradeMultiCellSpriteMove_Free(TradeMcssMove *move) {
+void TradeMultiCellSpriteMove_Free(TradeMultiCellSpriteMove *move) {
     if (move != NULL) {
         GFL_HeapFree(move);
     }

@@ -11,14 +11,14 @@
 struct BGFont {
     BGFontSetup setup;
     Font *font;
-    MsgData *messageData;
-    BmpWin *window;
+    MessageData *messageData;
+    BmpWindow *window;
     BOOL visible;
 };
 
-static int BGFont_GetCenteredX(BGFont *bgFont, const StrBuf *str);
+static int BGFont_GetCenteredX(BGFont *bgFont, const StringBuf *str);
 
-BGFont *BGFont_Create(const BGFontSetup *setup, Font *font, MsgData *messageData, HeapID heapId) {
+BGFont *BGFont_Create(const BGFontSetup *setup, Font *font, MessageData *messageData, HeapID heapId) {
     BGFont *bgFont = GFL_HeapAllocate(heapId, sizeof(BGFont), FALSE, "bg_font.c", 55);
 
     bgFont->setup = *setup;
@@ -36,13 +36,13 @@ void BGFont_Delete(BGFont *bgFont) {
 }
 
 void BGFont_PrintMessage(BGFont *bgFont, u32 stringId) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(bgFont->messageData, stringId);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(bgFont->messageData, stringId);
 
     BGFont_PrintString(bgFont, str);
     GFL_HeapFree(str);
 }
 
-void BGFont_PrintString(BGFont *bgFont, const StrBuf *str) {
+void BGFont_PrintString(BGFont *bgFont, const StringBuf *str) {
     u16 color = ((bgFont->setup.window.letterColor & 0x1f) << 10) | ((bgFont->setup.window.shadowColor & 0x1f) << 5) |
                 (bgFont->setup.window.backColor & 0x1f);
     GFLBitmap *bitmap = BmpWindow_GetBitmap(bgFont->window);
@@ -67,7 +67,7 @@ void BGFont_SetVisible(BGFont *bgFont, BOOL visible) {
     if (!bgFont->visible && visible) {
         BmpWindow_Transfer(bgFont->window);
     } else if (bgFont->visible && !visible) {
-        BmpWin *window = bgFont->window;
+        BmpWindow *window = bgFont->window;
 
         BmpWindow_ClearScreen(window);
         GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
@@ -85,7 +85,7 @@ void BGFont_SetPalette(BGFont *bgFont, u8 palette) {
     }
 }
 
-static int BGFont_GetCenteredX(BGFont *bgFont, const StrBuf *str) {
+static int BGFont_GetCenteredX(BGFont *bgFont, const StringBuf *str) {
     int width = BmpWindow_GetSizeX(bgFont->window) * 8;
     int x = (width - (int)GFL_FontGetBlockWidth(str, bgFont->font, 0)) * 0.5f;
 

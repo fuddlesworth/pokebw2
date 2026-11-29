@@ -20,9 +20,9 @@ enum {
 typedef void (*ButtonManagerCallback)(u32 button, u32 event, void *work);
 
 // Creates a manager of a button for each rectangle of a table ending with TOUCH_RECT_END
-ButtonMan *GFL_BMN_Create(const TouchRect *rects, ButtonManagerCallback callback, void *work, u32 heapId);
-void GFL_BMN_Delete(ButtonMan *mgr);
+ButtonManager *GFL_BMN_Create(const TouchRect *rects, ButtonManagerCallback callback, void *work, u32 heapId);
+void GFL_BMN_Delete(ButtonManager *mgr);
 // Reports the events of this frame to the callback, and returns whether a button was touched this frame
-BOOL GFL_BMN_Main(ButtonMan *mgr);
+BOOL GFL_BMN_Main(ButtonManager *mgr);
 
 #endif // POKEBW2_GFL_INPUT_INPUT_BUTTON_MANAGER_H

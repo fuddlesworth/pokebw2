@@ -47,7 +47,7 @@ typedef struct {
     u8 slot;
 } MusicalPokemonEquip;
 
-// Who frees a MusicalPoke: the event, the communication or the stage, and none yet when it is made
+// Who frees a MusicalPokemon: the event, the communication or the stage, and none yet when it is made
 enum {
     MUSICAL_POKEMON_OWNER_EVENT,
     MUSICAL_POKEMON_OWNER_COMM,
@@ -56,7 +56,7 @@ enum {
 };
 
 // A Pokémon on the stage
-struct MusicalPoke {
+struct MusicalPokemon {
     // MUSICAL_POKE_OWNER_*
     u32 owner;
     // The party Pokémon it was made from, or NULL
@@ -78,8 +78,8 @@ struct MusicalPoke {
 
 // Whether a party Pokémon can join the musical: not an egg, and not in a form it would lose in a box
 BOOL MusicalSystem_CanJoin(PartyPkm *pkm);
-MusicalPoke *MusicalSystem_InitPokemonFromPkm(PartyPkm *pkm, HeapID heapId);
-MusicalPoke *MusicalSystem_InitPokemon(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId);
+MusicalPokemon *MusicalSystem_InitPokemonFromPkm(PartyPkm *pkm, HeapID heapId);
+MusicalPokemon *MusicalSystem_InitPokemon(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId);
 Ov210Work *MusicalSystem_InitProgramData(HeapID heapId);
 void MusicalSystem_FreeProgramData(Ov210Work *work);
 // Loads a program's data

@@ -23,7 +23,7 @@
 
 typedef struct {
     u32 padding0;
-    Box2SysWork *syswk;
+    Box2SystemWork *syswk;
     Box2Param *param;
 } BoxSearchParam;
 
@@ -40,17 +40,17 @@ typedef struct {
     BoxSearchGraphic *graphic;
     TouchBar *touchBar;
     Font *font;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     PrintQueue *printQueue;
-    MsgData *messageData;
-    MsgData *speciesNames;
-    MsgData *abilityNames;
-    MsgData *abilityInfo;
-    MsgData *natureNames;
+    MessageData *messageData;
+    MessageData *speciesNames;
+    MessageData *abilityNames;
+    MessageData *abilityInfo;
+    MessageData *natureNames;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
-    StrBuf *strings[BOX_SEARCH_STRING_COUNT];
-    BmpWin *windows[BOX_SEARCH_WINDOW_COUNT];
+    StringBuf *stringBuffer;
+    StringBuf *strings[BOX_SEARCH_STRING_COUNT];
+    BmpWindow *windows[BOX_SEARCH_WINDOW_COUNT];
     PrintWindow printWindows[BOX_SEARCH_WINDOW_COUNT];
     FrameList *list;
     // How many rows of the list show, and how many items it has

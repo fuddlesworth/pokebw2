@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "The zones' fog: res/field/fog/fog.json",
-    "description": "ARCID_ZONE_FOG_TABLE (a/0/8/0): its fogs, a file each, and its last file, ZONE_FOG_TABLE_FILE in zonedata.c, the table of the zones that have a fog. FieldFogCtrl (field_zonefog.c) loads a zone's fog, and the sunny weather fades it in (weather_sunny.c). tools/data/zone_fog_data.py packs them.",
+    "description": "ARCID_ZONE_FOG_TABLE (a/0/8/0): its fogs, a file each, and its last file, ZONE_FOG_TABLE_FILE in zonedata.c, the table of the zones that have a fog. FieldFogControl (field_zonefog.c) loads a zone's fog, and the sunny weather fades it in (weather_sunny.c). tools/data/zone_fog_data.py packs them.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "fogs", "zones" ],

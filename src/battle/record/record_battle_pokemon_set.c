@@ -195,7 +195,7 @@ void BattleMonSet_RemoveFainted(BattleMonSet *set) {
     }
 }
 
-void SortBySpeed(BattleMonSet *set, BtlServerFlow *flow) {
+void SortBySpeed(BattleMonSet *set, BattleServerFlow *flow) {
     u32 i;
     u32 j;
 

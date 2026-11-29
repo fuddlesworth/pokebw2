@@ -24,7 +24,7 @@ enum {
     MODE_HOLD,
 };
 
-struct PaletteAnime {
+struct PaletteAnim {
     HeapID heapId;
     BOOL setUp;
     u16 *dst;
@@ -36,75 +36,75 @@ struct PaletteAnime {
     u32 frames;
 };
 
-static void PaletteAnim_StartCore(PaletteAnime *anim, u32 mode, u16 color);
-static void PaletteAnim_StopCore(PaletteAnime *anim);
-static void PaletteAnim_UpdateCore(PaletteAnime *anim);
-static void PaletteAnim_Pulse60(PaletteAnime *anim);
-static void PaletteAnim_Pulse30(PaletteAnime *anim);
-static void PaletteAnim_Pulse90(PaletteAnime *anim);
-static void PaletteAnim_Flash20(PaletteAnime *anim);
-static void PaletteAnim_Flash10(PaletteAnime *anim);
-static void PaletteAnim_Flash30(PaletteAnime *anim);
-static void PaletteAnim_FlashStrong20(PaletteAnime *anim);
-static void PaletteAnim_FadeIn(PaletteAnime *anim);
-static void PaletteAnim_FadeOut(PaletteAnime *anim);
-static void PaletteAnim_Hold(PaletteAnime *anim);
-static void PaletteAnim_RestoreCore(PaletteAnime *anim);
-static BOOL PaletteAnim_IsActiveCore(PaletteAnime *anim);
-static PaletteAnime *PaletteAnim_Alloc(HeapID heapId);
-static void PaletteAnim_Free(PaletteAnime *anim);
-static void PaletteAnim_InitWork(PaletteAnime *anim);
-static void PaletteAnim_SetupCore(PaletteAnime *anim, u16 *dst, const u16 *src, u8 count);
-static void PaletteAnim_Release(PaletteAnime *anim);
+static void PaletteAnim_StartCore(PaletteAnim *anim, u32 mode, u16 color);
+static void PaletteAnim_StopCore(PaletteAnim *anim);
+static void PaletteAnim_UpdateCore(PaletteAnim *anim);
+static void PaletteAnim_Pulse60(PaletteAnim *anim);
+static void PaletteAnim_Pulse30(PaletteAnim *anim);
+static void PaletteAnim_Pulse90(PaletteAnim *anim);
+static void PaletteAnim_Flash20(PaletteAnim *anim);
+static void PaletteAnim_Flash10(PaletteAnim *anim);
+static void PaletteAnim_Flash30(PaletteAnim *anim);
+static void PaletteAnim_FlashStrong20(PaletteAnim *anim);
+static void PaletteAnim_FadeIn(PaletteAnim *anim);
+static void PaletteAnim_FadeOut(PaletteAnim *anim);
+static void PaletteAnim_Hold(PaletteAnim *anim);
+static void PaletteAnim_RestoreCore(PaletteAnim *anim);
+static BOOL PaletteAnim_IsActiveCore(PaletteAnim *anim);
+static PaletteAnim *PaletteAnim_Alloc(HeapID heapId);
+static void PaletteAnim_Free(PaletteAnim *anim);
+static void PaletteAnim_InitWork(PaletteAnim *anim);
+static void PaletteAnim_SetupCore(PaletteAnim *anim, u16 *dst, const u16 *src, u8 count);
+static void PaletteAnim_Release(PaletteAnim *anim);
 
-PaletteAnime *PaletteAnim_Create(HeapID heapId) {
-    PaletteAnime *anim = PaletteAnim_Alloc(heapId);
+PaletteAnim *PaletteAnim_Create(HeapID heapId) {
+    PaletteAnim *anim = PaletteAnim_Alloc(heapId);
 
     PaletteAnim_InitWork(anim);
     return anim;
 }
 
-void PaletteAnim_Delete(PaletteAnime *anim) {
+void PaletteAnim_Delete(PaletteAnim *anim) {
     PaletteAnim_Release(anim);
     PaletteAnim_Free(anim);
 }
 
-void PaletteAnim_Setup(PaletteAnime *anim, u16 *dst, const u16 *src, u8 count) {
+void PaletteAnim_Setup(PaletteAnim *anim, u16 *dst, const u16 *src, u8 count) {
     PaletteAnim_SetupCore(anim, dst, src, count);
 }
 
-void PaletteAnim_Update(PaletteAnime *anim) {
+void PaletteAnim_Update(PaletteAnim *anim) {
     PaletteAnim_UpdateCore(anim);
 }
 
-void PaletteAnim_Start(PaletteAnime *anim, u32 mode, u16 color) {
+void PaletteAnim_Start(PaletteAnim *anim, u32 mode, u16 color) {
     PaletteAnim_StartCore(anim, mode, color);
 }
 
-void PaletteAnim_Stop(PaletteAnime *anim) {
+void PaletteAnim_Stop(PaletteAnim *anim) {
     PaletteAnim_StopCore(anim);
 }
 
-void PaletteAnim_Restore(PaletteAnime *anim) {
+void PaletteAnim_Restore(PaletteAnim *anim) {
     PaletteAnim_RestoreCore(anim);
 }
 
-BOOL PaletteAnim_IsActive(PaletteAnime *anim) {
+BOOL PaletteAnim_IsActive(PaletteAnim *anim) {
     return PaletteAnim_IsActiveCore(anim);
 }
 
-static void PaletteAnim_StartCore(PaletteAnime *anim, u32 mode, u16 color) {
+static void PaletteAnim_StartCore(PaletteAnim *anim, u32 mode, u16 color) {
     anim->active = TRUE;
     anim->mode = mode;
     anim->frames = 0;
     anim->color = color;
 }
 
-static void PaletteAnim_StopCore(PaletteAnime *anim) {
+static void PaletteAnim_StopCore(PaletteAnim *anim) {
     anim->active = FALSE;
 }
 
-static void PaletteAnim_UpdateCore(PaletteAnime *anim) {
+static void PaletteAnim_UpdateCore(PaletteAnim *anim) {
     if (!anim->setUp || !anim->active) {
         return;
     }
@@ -143,7 +143,7 @@ static void PaletteAnim_UpdateCore(PaletteAnime *anim) {
     }
 }
 
-static void PaletteAnim_Pulse60(PaletteAnime *anim) {
+static void PaletteAnim_Pulse60(PaletteAnim *anim) {
     u8 evy = (int)(16.0f + 16.0f * FX_FX32_TO_F32(FX_SinIdx((u16)((anim->frames << 16) / 60))));
 
     evy = evy * 10 / 32;
@@ -151,7 +151,7 @@ static void PaletteAnim_Pulse60(PaletteAnime *anim) {
     anim->frames++;
 }
 
-static void PaletteAnim_Pulse30(PaletteAnime *anim) {
+static void PaletteAnim_Pulse30(PaletteAnim *anim) {
     u8 evy = (int)(16.0f + 16.0f * FX_FX32_TO_F32(FX_SinIdx((u16)((anim->frames << 16) / 30))));
 
     evy = evy * 3 / 32;
@@ -159,7 +159,7 @@ static void PaletteAnim_Pulse30(PaletteAnime *anim) {
     anim->frames++;
 }
 
-static void PaletteAnim_Pulse90(PaletteAnime *anim) {
+static void PaletteAnim_Pulse90(PaletteAnim *anim) {
     u8 evy = (int)(16.0f + 16.0f * FX_FX32_TO_F32(FX_SinIdx((u16)((anim->frames << 16) / 90))));
 
     evy = evy * 3 / 32;
@@ -167,7 +167,7 @@ static void PaletteAnim_Pulse90(PaletteAnime *anim) {
     anim->frames++;
 }
 
-static void PaletteAnim_Flash20(PaletteAnime *anim) {
+static void PaletteAnim_Flash20(PaletteAnim *anim) {
     u8 evy;
 
     if (((anim->frames >> 2) & 1) == 0) {
@@ -183,7 +183,7 @@ static void PaletteAnim_Flash20(PaletteAnime *anim) {
     }
 }
 
-static void PaletteAnim_Flash10(PaletteAnime *anim) {
+static void PaletteAnim_Flash10(PaletteAnim *anim) {
     u8 evy;
 
     if (((anim->frames >> 2) & 1) == 0) {
@@ -199,7 +199,7 @@ static void PaletteAnim_Flash10(PaletteAnime *anim) {
     }
 }
 
-static void PaletteAnim_Flash30(PaletteAnime *anim) {
+static void PaletteAnim_Flash30(PaletteAnim *anim) {
     u8 evy;
 
     if (((anim->frames >> 2) & 1) == 0) {
@@ -215,7 +215,7 @@ static void PaletteAnim_Flash30(PaletteAnime *anim) {
     }
 }
 
-static void PaletteAnim_FlashStrong20(PaletteAnime *anim) {
+static void PaletteAnim_FlashStrong20(PaletteAnim *anim) {
     u8 evy;
 
     if (((anim->frames >> 2) & 1) == 0) {
@@ -231,7 +231,7 @@ static void PaletteAnim_FlashStrong20(PaletteAnime *anim) {
     }
 }
 
-static void PaletteAnim_FadeIn(PaletteAnime *anim) {
+static void PaletteAnim_FadeIn(PaletteAnim *anim) {
     u8 evy;
 
     if (anim->frames < 20) {
@@ -243,7 +243,7 @@ static void PaletteAnim_FadeIn(PaletteAnime *anim) {
     anim->frames++;
 }
 
-static void PaletteAnim_FadeOut(PaletteAnime *anim) {
+static void PaletteAnim_FadeOut(PaletteAnim *anim) {
     BlendColors(anim->backup, anim->dst, anim->count, 7 - anim->frames * 7 / 30, anim->color);
     anim->frames++;
     if (anim->frames > 30) {
@@ -252,38 +252,38 @@ static void PaletteAnim_FadeOut(PaletteAnime *anim) {
     }
 }
 
-static void PaletteAnim_Hold(PaletteAnime *anim) {
+static void PaletteAnim_Hold(PaletteAnim *anim) {
     BlendColors(anim->backup, anim->dst, anim->count, 7, anim->color);
     anim->frames++;
 }
 
-static void PaletteAnim_RestoreCore(PaletteAnime *anim) {
+static void PaletteAnim_RestoreCore(PaletteAnim *anim) {
     MI_CpuCopy8(anim->backup, anim->dst, anim->count * sizeof(u16));
 }
 
-static BOOL PaletteAnim_IsActiveCore(PaletteAnime *anim) {
+static BOOL PaletteAnim_IsActiveCore(PaletteAnim *anim) {
     return anim->active;
 }
 
-static PaletteAnime *PaletteAnim_Alloc(HeapID heapId) {
-    PaletteAnime *anim = GFL_HeapAllocate(heapId, sizeof(PaletteAnime), FALSE, "palette_anime.c", 667);
+static PaletteAnim *PaletteAnim_Alloc(HeapID heapId) {
+    PaletteAnim *anim = GFL_HeapAllocate(heapId, sizeof(PaletteAnim), FALSE, "palette_anime.c", 667);
 
     anim->heapId = heapId;
     return anim;
 }
 
-static void PaletteAnim_Free(PaletteAnime *anim) {
+static void PaletteAnim_Free(PaletteAnim *anim) {
     GFL_HeapFree(anim);
 }
 
-static void PaletteAnim_InitWork(PaletteAnime *anim) {
+static void PaletteAnim_InitWork(PaletteAnim *anim) {
     HeapID heapId = anim->heapId;
 
-    MI_CpuFill8(anim, 0, sizeof(PaletteAnime));
+    MI_CpuFill8(anim, 0, sizeof(PaletteAnim));
     anim->heapId = heapId;
 }
 
-static void PaletteAnim_SetupCore(PaletteAnime *anim, u16 *dst, const u16 *src, u8 count) {
+static void PaletteAnim_SetupCore(PaletteAnim *anim, u16 *dst, const u16 *src, u8 count) {
     int i;
 
     anim->setUp = TRUE;
@@ -295,7 +295,7 @@ static void PaletteAnim_SetupCore(PaletteAnime *anim, u16 *dst, const u16 *src, 
     }
 }
 
-static void PaletteAnim_Release(PaletteAnime *anim) {
+static void PaletteAnim_Release(PaletteAnim *anim) {
     GFL_HeapFree(anim->backup);
     anim->setUp = FALSE;
 }

@@ -29,7 +29,7 @@
 
 #define WIFILOGIN_MESSAGE_TITLE_BG 1
 
-static void WifiLoginMessage_PrintWaitingFrom(WifiLoginMessage *msg, MsgData *messageData, u32 messageNumber);
+static void WifiLoginMessage_PrintWaitingFrom(WifiLoginMessage *msg, MessageData *messageData, u32 messageNumber);
 
 WifiLoginMessage *WifiLoginMessage_Create(HeapID heapId, u32 bank, u32 style) {
     WifiLoginMessage *msg = GFL_HeapAllocate(heapId, sizeof(WifiLoginMessage), TRUE, "wifilogin_message.c", 135);
@@ -106,8 +106,8 @@ static inline u8 WifiLoginMessage_GetMessageBGOf(const WifiLoginMessage *msg) {
     return WifiLoginMessage_GetMessageBG(msg->style);
 }
 
-void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *messageData, u32 messageNumber) {
-    BmpWin *window;
+void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MessageData *messageData, u32 messageNumber) {
+    BmpWindow *window;
     u32 flags;
     u8 y;
 
@@ -143,7 +143,7 @@ void WifiLoginMessage_PrintWaiting(WifiLoginMessage *msg, u32 messageNumber) {
 }
 
 // Prints a message and shows the wait icon on its window
-static void WifiLoginMessage_PrintWaitingFrom(WifiLoginMessage *msg, MsgData *messageData, u32 messageNumber) {
+static void WifiLoginMessage_PrintWaitingFrom(WifiLoginMessage *msg, MessageData *messageData, u32 messageNumber) {
     WifiLoginMessage_PrintFrom(msg, messageData, messageNumber);
     if (msg->waitIcon != NULL) {
         WaitIcon_Free(msg->waitIcon);
@@ -180,7 +180,7 @@ void WifiLoginMessage_ClearWindow(WifiLoginMessage *msg) {
 
 // Prints a title in the title window
 void WifiLoginMessage_PrintTitle(WifiLoginMessage *msg, u32 messageNumber) {
-    BmpWin *window;
+    BmpWindow *window;
 
     if (msg->titleWindow == NULL) {
         msg->titleWindow = BmpWindow_CreateDynamic(WIFILOGIN_MESSAGE_TITLE_BG, 4, 7, 24, 2, 11, TRUE);
@@ -310,8 +310,8 @@ u8 WifiLoginMessage_GetMenuAnswer(WifiLoginMessageMenu *menu) {
 
 // Prints a message in the window of the notices, which it creates the first time
 void WifiLoginMessage_PrintNotice(WifiLoginMessage *msg, u32 messageNumber) {
-    StrBuf *formatted;
-    BmpWin *window;
+    StringBuf *formatted;
+    BmpWindow *window;
 
     GFL_MessageDataLoadStringBuffer(msg->messageData, messageNumber, msg->stringBuffer);
     formatted = GFL_StringBufClone(msg->stringBuffer, msg->heapId);

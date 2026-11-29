@@ -33,10 +33,10 @@ typedef struct {
 // Boots the Union Room's communication
 void UnionMain_Boot(GameSystem *gsys);
 // Runs each frame from the field while the Union Room's communication is up
-void UnionMain_Update(GameCommSys *comm, Field *field);
+void UnionMain_Update(GameCommSystem *comm, Field *field);
 // Whether the field is up for the Union Room's update
 BOOL UnionMain_IsFieldReady(UnionSystem *sys);
-// The GameCommSys field callbacks for GAME_COMM_NO_UNION
+// The GameCommSystem field callbacks for GAME_COMM_NO_UNION
 void UnionMain_OnFieldIn(void *param, void *work, Field *field);
 void UnionMain_OnFieldOut(void *param, void *work, Field *field);
 

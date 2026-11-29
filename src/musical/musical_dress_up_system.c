@@ -90,7 +90,7 @@ static BOOL MusicalDressUpProc_Main(GameProc *proc, u32 *state, void *param, voi
     return FALSE;
 }
 
-MusicalDressUpParam *MusicalDressUpParam_Create(HeapID heapId, MusicalPoke *pokemon, SaveControl *save) {
+MusicalDressUpParam *MusicalDressUpParam_Create(HeapID heapId, MusicalPokemon *pokemon, SaveControl *save) {
     MusicalDressUpParam *param =
         GFL_HeapAllocate(heapId, sizeof(MusicalDressUpParam), FALSE, "musical_dressup_sys.c", 168);
 

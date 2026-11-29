@@ -128,10 +128,10 @@ struct WifiBattleMatchSystem {
     WifiBattleMatchPlayer *player;
     WifiBattleMatchPlayer *otherPlayer;
     // The team picked, the other player's team, and the parties they pick from
-    PokeParty *party;
-    PokeParty *otherParty;
-    PokeParty *pickParty;
-    PokeParty *otherPickParty;
+    PokemonParty *party;
+    PokemonParty *otherParty;
+    PokemonParty *pickParty;
+    PokemonParty *otherPickParty;
     u8 loginBuffer[0x174];
     WifiBattleMatchBattleResult battleResult;
     u32 recordRequestCooldown;
@@ -178,11 +178,12 @@ static void *WifiBattleMatchSystem_CreateReplayParam(WifiBattleMatchChain *chain
 static BOOL WifiBattleMatchSystem_FinishReplay(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
 static void WifiBattleMatchSystem_AllocPlayers(WifiBattleMatchSystem *sys, HeapID heapId);
 static void WifiBattleMatchSystem_FreePlayers(WifiBattleMatchSystem *sys);
-static void WifiBattleMatchSystem_BuildReport(WifiBattleMatchReport *report, PokeParty *party, PokeParty *otherParty,
-                                              WifiBattleMatchPlayer *otherPlayer, Regulation *regulation, u32 cupId,
-                                              BtlSetup *setup, WifiBattleMatchBattleResult *battleResult, u32 unk10);
-static void WifiBattleMatchSystem_CountAlive(const BtlSetup *setup, u8 *own, u8 *other);
-static void WifiBattleMatchSystem_GetHpPercents(const BtlSetup *setup, u8 *own, u8 *other);
+static void WifiBattleMatchSystem_BuildReport(WifiBattleMatchReport *report, PokemonParty *party,
+                                              PokemonParty *otherParty, WifiBattleMatchPlayer *otherPlayer,
+                                              Regulation *regulation, u32 cupId, BattleSetup *setup,
+                                              WifiBattleMatchBattleResult *battleResult, u32 unk10);
+static void WifiBattleMatchSystem_CountAlive(const BattleSetup *setup, u8 *own, u8 *other);
+static void WifiBattleMatchSystem_GetHpPercents(const BattleSetup *setup, u8 *own, u8 *other);
 static WifiBattleMatchChain *WifiBattleMatchSystem_ChainCreate(const WifiBattleMatchStep *steps, u32 stepCount,
                                                                WifiBattleMatchSystem *sys, HeapID heapId);
 static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *p_work);
@@ -220,7 +221,7 @@ static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, 
     WifiBattleMatchParam *matchParam = param;
     WifiBattleMatchSystem *sys;
     WifiBattleMatchPlayer *player;
-    PokeParty *party;
+    PokemonParty *party;
     HeapID parentHeapId;
 
     switch (matchParam->startFrom) {
@@ -513,11 +514,11 @@ static void *WifiBattleMatchSystem_CreateListParam(WifiBattleMatchChain *chain, 
     }
     param->selected = sys->party;
     param->gameData = sys->param.gameData;
-    PokemonParty_Copy((PokeParty *)sys->player->partyData, sys->pickParty);
+    PokemonParty_Copy((PokemonParty *)sys->player->partyData, sys->pickParty);
     PokemonRegulation_ApplyLevelToParty(param->regulation, sys->pickParty);
     param->party = sys->pickParty;
     otherPlayer = sys->otherPlayer;
-    PokemonParty_Copy((PokeParty *)otherPlayer->partyData, sys->otherPickParty);
+    PokemonParty_Copy((PokemonParty *)otherPlayer->partyData, sys->otherPickParty);
     PokemonRegulation_ApplyLevelToParty(param->regulation, sys->otherPickParty);
     param->otherName = GetPlayerName(&otherPlayer->info);
     param->otherParty = sys->otherPickParty;
@@ -725,7 +726,7 @@ static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain
 
 static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     WifiBattleMatchBattleParam *battle = param;
-    BtlSetup *setup = battle->setup;
+    BattleSetup *setup = battle->setup;
     u32 result = battle->result;
     Regulation *regulation;
     TournamentEntry *entry;
@@ -991,9 +992,9 @@ static BOOL WifiBattleMatchSystem_FinishLogout(WifiBattleMatchChain *chain, void
 
 static void *WifiBattleMatchSystem_CreateReplayParam(WifiBattleMatchChain *chain, HeapID heapId,
                                                      WifiBattleMatchSystem *sys) {
-    BtlSetup *setup = GFL_HeapAllocate(heapId, sizeof(BtlSetup), FALSE, "wifibattlematch_sys.c", 1779);
+    BattleSetup *setup = GFL_HeapAllocate(heapId, sizeof(BattleSetup), FALSE, "wifibattlematch_sys.c", 1779);
 
-    MI_CpuFill8(setup, 0, sizeof(BtlSetup));
+    MI_CpuFill8(setup, 0, sizeof(BattleSetup));
     GFL_OvlLoad(OVERLAY_ID(167));
     BattleSetup_Reset(setup);
     BattleSetup_InitForRecord(setup, sys->param.gameData, heapId);
@@ -1008,7 +1009,7 @@ static void *WifiBattleMatchSystem_CreateReplayParam(WifiBattleMatchChain *chain
 }
 
 static BOOL WifiBattleMatchSystem_FinishReplay(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
-    BtlSetup *setup = param;
+    BattleSetup *setup = param;
 
     GFL_SoundBGMStopImmediate();
     GFL_HeapFree(setup->playerInfo[0]);
@@ -1037,9 +1038,10 @@ static void WifiBattleMatchSystem_FreePlayers(WifiBattleMatchSystem *sys) {
     GFL_HeapFree(sys->otherPlayer);
 }
 
-static void WifiBattleMatchSystem_BuildReport(WifiBattleMatchReport *report, PokeParty *party, PokeParty *otherParty,
-                                              WifiBattleMatchPlayer *otherPlayer, Regulation *regulation, u32 cupId,
-                                              BtlSetup *setup, WifiBattleMatchBattleResult *battleResult, u32 unk10) {
+static void WifiBattleMatchSystem_BuildReport(WifiBattleMatchReport *report, PokemonParty *party,
+                                              PokemonParty *otherParty, WifiBattleMatchPlayer *otherPlayer,
+                                              Regulation *regulation, u32 cupId, BattleSetup *setup,
+                                              WifiBattleMatchBattleResult *battleResult, u32 unk10) {
     RTCDate date;
     RTCTime time;
     u8 alive[2];
@@ -1084,7 +1086,7 @@ static void WifiBattleMatchSystem_BuildReport(WifiBattleMatchReport *report, Pok
     report->launcher = Regulation_GetParam(regulation, REGULATION_PARAM_LAUNCHER);
 }
 
-static void WifiBattleMatchSystem_CountAlive(const BtlSetup *setup, u8 *own, u8 *other) {
+static void WifiBattleMatchSystem_CountAlive(const BattleSetup *setup, u8 *own, u8 *other) {
     int i;
     u32 client;
     u32 index;
@@ -1123,7 +1125,7 @@ static void WifiBattleMatchSystem_CountAlive(const BtlSetup *setup, u8 *own, u8 
     }
 }
 
-static void WifiBattleMatchSystem_GetHpPercents(const BtlSetup *setup, u8 *own, u8 *other) {
+static void WifiBattleMatchSystem_GetHpPercents(const BattleSetup *setup, u8 *own, u8 *other) {
     int i;
     u32 client = setup->fieldSituation.playerClientId & 1;
     u32 index;

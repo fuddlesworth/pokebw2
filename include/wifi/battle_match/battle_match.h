@@ -35,7 +35,7 @@ struct WifiBattleMatchPlayer {
     u32 record2;
     u32 record0;
     u32 rating;
-    PMSData sentence;
+    EasyChatData sentence;
     // The cup ID of the player's entry in the tournament block (TOURNAMENT_FIELD_CUP_ID), which the two players compare
     u32 entryField2;
     // 100, which overlay 290 and the live competition check with BattleRecord_IsVersionSupported
@@ -45,7 +45,7 @@ struct WifiBattleMatchPlayer {
     u32 recordId;
     u32 checksum;
     u8 signature[0x80];
-    // The team picked, as a PokeParty's save data
+    // The team picked, as a PokemonParty's save data
     u8 partyData[];
 };
 

@@ -25,7 +25,7 @@ typedef struct {
 } ActorG3DEntry;
 
 struct ActorG3DSystem {
-    MMSys *system;
+    MMSystem *system;
     FieldG3DObjSystem *objSystem;
     u16 count;
     ActorG3DEntry *entries;
@@ -43,7 +43,7 @@ static void FieldActorG3DSystem_InitEntries(ActorG3DSystem *sys, HeapID heapId);
 static void FieldActorG3DSystem_FreeEntries(ActorG3DSystem *sys);
 static u16 FieldActorG3DSystem_RegistObj(ActorG3DSystem *sys, u16 objCode, u16 resourceGroup);
 static u16 FieldActorG3DSystem_FindResourceGroup(ActorG3DSystem *sys, u16 objCode);
-static u16 FieldActorSystem_SetupG3DObj(MMSys *system, ActorG3DSystem *sys, u16 objCode,
+static u16 FieldActorSystem_SetupG3DObj(MMSystem *system, ActorG3DSystem *sys, u16 objCode,
                                         const FieldActorResourceGroup *group);
 static void FieldActorG3DSystem_UnloadObjCode(ActorG3DSystem *sys, u16 objCode);
 static BOOL RailActor_CheckMoveStart(FieldActor *actor);
@@ -80,7 +80,7 @@ static void RailActorActionCommand_InitJump(FieldActor *actor, u32 dir, u32 spee
 // The direction an actor on the rails faces, by the sixteenth of a turn from the camera angle to its way along the rail
 static const u8 FACE_DIRS_BY_ANGLE[16] = { 1, 3, 3, 3, 3, 3, 3, 0, 0, 2, 2, 2, 2, 2, 2, 1 };
 
-void FieldActorG3DSystem_Create(MMSys *system, FieldG3DObjSystem *g3dObjSystem) {
+void FieldActorG3DSystem_Create(MMSystem *system, FieldG3DObjSystem *g3dObjSystem) {
     HeapID heapId = FieldActorSystem_GetFieldHeapID(system);
     ActorG3DSystem *sys = GFL_HeapAllocate(heapId, sizeof(ActorG3DSystem), TRUE, "fldmmdl_g3dobj.c", 72);
 
@@ -91,7 +91,7 @@ void FieldActorG3DSystem_Create(MMSys *system, FieldG3DObjSystem *g3dObjSystem) 
     FieldActorSystem_BindActorG3DSystem(system, sys);
 }
 
-void FieldActorG3DSystem_Delete(MMSys *system) {
+void FieldActorG3DSystem_Delete(MMSystem *system) {
     ActorG3DSystem *sys = FieldActorSystem_GetActorG3DSystem(system);
 
     FieldActorG3DSystem_FreeEntries(sys);
@@ -151,7 +151,7 @@ static u16 FieldActorG3DSystem_FindResourceGroup(ActorG3DSystem *sys, u16 objCod
     return RESOURCE_NONE;
 }
 
-static u16 FieldActorSystem_SetupG3DObj(MMSys *system, ActorG3DSystem *sys, u16 objCode,
+static u16 FieldActorSystem_SetupG3DObj(MMSystem *system, ActorG3DSystem *sys, u16 objCode,
                                         const FieldActorResourceGroup *group) {
     FieldG3DObjResourceRequest req;
     ArcTool *arc = GetMMSystemDataArcHandle(system);
@@ -191,7 +191,7 @@ static void FieldActorG3DSystem_UnloadObjCode(ActorG3DSystem *sys, u16 objCode) 
 
 u16 FieldActorG3DSystem_AddObj(FieldActor *actor) {
     const FieldActorConfig *info = GetActorMdlInfo(actor);
-    MMSys *system = GetActorMModelSystem(actor);
+    MMSystem *system = GetActorMModelSystem(actor);
     ActorG3DSystem *sys = FieldActorSystem_GetActorG3DSystem(system);
     u16 resourceGroup = FieldActorG3DSystem_FindResourceGroup(sys, info->uid);
 
@@ -445,7 +445,7 @@ static void RailActor_StartReflection(FieldActor *actor, u32 tile, u32 origYTile
             }
             if (reflectTile != TILE_TYPE_NONE) {
                 FieldEffects *effects = FieldActor_GetFieldEffects(actor);
-                MMSys *system = GetActorMModelSystem(actor);
+                MMSystem *system = GetActorMModelSystem(actor);
 
                 FieldActor_SetReflectingFlag(actor, TRUE);
                 ReflectTask_SetActor(system, actor, effects, 1);

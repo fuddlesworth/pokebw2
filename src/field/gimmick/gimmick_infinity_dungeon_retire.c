@@ -57,15 +57,15 @@ enum {
 struct InfDungeonRetire {
     HeapID heapId; // never set, so 0
     GameSystem *gsys;
-    GameCommSys *comm;
+    GameCommSystem *comm;
     FieldSubscreen *subscreen;
     u32 charOffset;
     u32 cursorImage;
-    BmpWin *window;
+    BmpWindow *window;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *printQueue;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     u16 state;
 };
@@ -84,7 +84,7 @@ static void InfDungeonRetire_Init(InfDungeonRetire *work, HeapID heapId);
 static void InfDungeonRetire_InitBGs(InfDungeonRetire *work, HeapID heapId);
 static void InfDungeonRetire_InitWindow(InfDungeonRetire *work, HeapID heapId);
 static void InfDungeonRetire_InitMenuResource(InfDungeonRetire *work, HeapID heapId);
-static void InfDungeonRetire_PrintMessage(InfDungeonRetire *work, BmpWin *window, u32 messageId);
+static void InfDungeonRetire_PrintMessage(InfDungeonRetire *work, BmpWindow *window, u32 messageId);
 static void InfDungeonRetire_CreateMenu(InfDungeonRetire *work, u32 heapId);
 static void InfDungeonRetire_UpdateMenu(InfDungeonRetire *work);
 static u32 InfDungeonRetire_GetCursorPosition(InfDungeonRetire *work);
@@ -301,8 +301,8 @@ static void InfDungeonRetire_InitMenuResource(InfDungeonRetire *work, HeapID hea
     work->menuResource = AppTaskMenuResource_Create(4, 3, work->font, work->printQueue, heapId);
 }
 
-static void InfDungeonRetire_PrintMessage(InfDungeonRetire *work, BmpWin *window, u32 messageId) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+static void InfDungeonRetire_PrintMessage(InfDungeonRetire *work, BmpWindow *window, u32 messageId) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, str, work->font);
     BmpWindow_DrawFrameEndOfHeap(window, 0, work->cursorImage, 2);

@@ -110,7 +110,7 @@ typedef struct {
 
 typedef struct {
     u16 heapId;
-    BmpWin *win[TRAINER_CARD_WIN_COUNT];
+    BmpWindow *win[TRAINER_CARD_WIN_COUNT];
     TrainerCardParam *param;
     // The card shown, and the player's own
     TrainerCardData *data;
@@ -148,20 +148,20 @@ typedef struct {
     TCB *vblankTask;
     TCBExManager *tcbList;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *numberBuf;
-    StrBuf *colonBuf;
-    StrBuf *nameBuf;
-    StrBuf *tmpBuf;
-    StrBuf *headerText[3];
-    StrBuf *footerText[2];
-    StrBuf *labels[27];
-    StrBuf *formats[5];
+    StringBuf *numberBuf;
+    StringBuf *colonBuf;
+    StringBuf *nameBuf;
+    StringBuf *tmpBuf;
+    StringBuf *headerText[3];
+    StringBuf *footerText[2];
+    StringBuf *labels[27];
+    StringBuf *formats[5];
     // What the Hall of Fame row shows before the first entry
-    StrBuf *noClearBuf;
+    StringBuf *noClearBuf;
     u8 padding32CC[8];
-    PMSDraw *easyChatDraw;
+    EasyChatDraw *easyChatDraw;
     u8 badges[16];
     u8 keyRepeat;
     u8 padding32E9;
@@ -214,14 +214,14 @@ BOOL TrainerCard_Exit(GameProc *proc, u32 *state, void *param, void *work);
 // trcard_bmp.c
 void TrainerCardBmp_Init(TrainerCardWork *work);
 void TrainerCardBmp_Exit(TrainerCardWork *work);
-void TrainerCardBmp_DrawFront(TrainerCardWork *work, BmpWin **win, const TrainerCardData *data);
+void TrainerCardBmp_DrawFront(TrainerCardWork *work, BmpWindow **win, const TrainerCardData *data);
 void TrainerCardBmp_DrawUnionView(TrainerCardWork *work, u32 view, BOOL flush);
 void TrainerCardBmp_DrawPersonality(TrainerCardWork *work, u32 personality, BOOL flush);
-void TrainerCardBmp_Flush(TrainerCardWork *work, BmpWin **win);
-void TrainerCardBmp_DrawBack(TrainerCardWork *work, BmpWin **win, TrainerCardData *data);
+void TrainerCardBmp_Flush(TrainerCardWork *work, BmpWindow **win);
+void TrainerCardBmp_DrawBack(TrainerCardWork *work, BmpWindow **win, TrainerCardData *data);
 void TrainerCardBmp_InitRows(TrainerCardWork *work, TrainerCardData *shown, TrainerCardData *own);
 void TrainerCardBmp_DrawList(TrainerCardWork *work, int scroll, BOOL flush, int color);
-void TrainerCardBmp_Stub(TrainerCardWork *work, BmpWin *win, u32 a2, StrBuf *stringBuffer);
+void TrainerCardBmp_Stub(TrainerCardWork *work, BmpWindow *win, u32 a2, StringBuf *stringBuffer);
 
 // trcard_obj.c
 void TrainerCardObj_Init(TrainerCardObjWork *obj, const BGSystemVRAMConfig *vram);

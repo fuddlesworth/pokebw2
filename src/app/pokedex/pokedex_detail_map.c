@@ -181,11 +181,11 @@ typedef struct {
     CellActorUnit *unit;
     Font *font;
     PokedexDetailBackground *background;
-    MsgData *messageData[2];
-    BmpWin *windows[WINDOW_COUNT];
+    MessageData *messageData[2];
+    BmpWindow *windows[WINDOW_COUNT];
     BOOL transferPending[WINDOW_COUNT];
     PrintQueue *printQueues[WINDOW_COUNT];
-    BmpWin *bgWindows[2];
+    BmpWindow *bgWindows[2];
     // The Pokémon's icons, two to slide one in as the other leaves
     u32 iconChars[2];
     u32 iconPalette;
@@ -1113,7 +1113,7 @@ static void PokedexDetailMap_TransferWindow(PokedexDetailMapParam *param, Pokede
                                             PokedexDetailCommon *common, u8 window) {
     if (work->transferPending[window] &&
         !PrintQueue_IsBitmapPending(work->printQueues[window], BmpWindow_GetBitmap(work->windows[window]))) {
-        BmpWin *bmpWindow = work->windows[window];
+        BmpWindow *bmpWindow = work->windows[window];
 
         BmpWindow_FlushChar(bmpWindow);
         BmpWindow_FlushMap(bmpWindow);
@@ -1395,12 +1395,12 @@ static void PokedexDetailMap_SelectPlayerPlace(PokedexDetailMapParam *param, Pok
 // The shown place whose capsule a touch at x, y hits, the nearest if several do, or NO_PLACE
 static u8 PokedexDetailMap_FindTouchedPlace(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
                                             PokedexDetailCommon *common, u8 x, u8 y) {
-    CalcSphere sphere;
+    CalculationSphere sphere;
     VecFx32 center;
-    CalcCapsule capsule;
+    CalculationCapsule capsule;
     VecFx32 start;
     VecFx32 end;
-    CalcHitResult result;
+    CalculationHitResult result;
     fx32 minDistance;
     u8 place = NO_PLACE;
     u8 i;
@@ -1481,7 +1481,7 @@ static u8 PokedexDetailMap_FindNearestPlace(PokedexDetailMapParam *param, Pokede
 static void PokedexDetailMap_HandleInput(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
                                          PokedexDetailCommon *common) {
     PokedexDetailTouchbar *touchbar = PokedexDetailCommon_GetTouchbar(common);
-    PokeDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
+    PokemonDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
 
     if (!work->inputEnabled || work->arrow != ACTOR_NONE) {
         return;
@@ -1994,8 +1994,8 @@ static void PokedexDetailMap_LoadPokemon(PokedexDetailMapParam *param, PokedexDe
     BOOL wasBySeason = work->bySeason;
     u16 species = PokedexDetailCommon_GetSpecies(common);
     WordSet *wordSet;
-    StrBuf *format;
-    StrBuf *name;
+    StringBuf *format;
+    StringBuf *name;
     u32 sex;
     u32 rare;
     u32 form;
@@ -2080,7 +2080,7 @@ static void PokedexDetailMap_PrintPlace(PokedexDetailMapParam *param, PokedexDet
     PrintQueue_Clear(work->printQueues[WINDOW_PLACE]);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_PLACE]), 0);
     if (work->place != NO_PLACE) {
-        StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(
+        StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(
             work->messageData[1],
             ZoneData_GetPlaceNameID(TownMapData_GetParam(work->townmap, work->place, TOWNMAP_PARAM_ZONE)));
         CellActorPosition pos;
@@ -2153,7 +2153,7 @@ static void PokedexDetailMap_FreeHabitat(PokedexHabitat *habitat) {
 
 static void PokedexDetailMap_PrintSeason(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
                                          PokedexDetailCommon *common) {
-    StrBuf *stringBuffer =
+    StringBuf *stringBuffer =
         GFL_MessageDataLoadStringBufferNew(work->messageData[0], PokedexDetail_Text_Spring + work->season);
     u16 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
     int windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_SEASON]));
@@ -2219,7 +2219,7 @@ static void PokedexDetailMap_ShowAreas(PokedexDetailMapParam *param, PokedexDeta
 
     if (work->found == FALSE) {
         if (!unknownShown) {
-            StrBuf *stringBuffer =
+            StringBuf *stringBuffer =
                 GFL_MessageDataLoadStringBufferNew(work->messageData[0], PokedexDetail_Text_AreaUnknown);
             u16 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
             int windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_UNKNOWN]));
@@ -2250,7 +2250,7 @@ static void PokedexDetailMap_ShowAreas(PokedexDetailMapParam *param, PokedexDeta
 
 static void PokedexDetailMap_PrintButton(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
                                          PokedexDetailCommon *common, BOOL active) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], PokedexDetail_Text_ViewDetails);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], PokedexDetail_Text_ViewDetails);
 
     if (active == TRUE) {
         PrintQueue_PrintColor(work->printQueues[WINDOW_BUTTON], BmpWindow_GetBitmap(work->windows[WINDOW_BUTTON]), 0, 5,
@@ -2455,7 +2455,7 @@ static int PokedexDetailMap_GetPlaceFlag(u16 zone) {
 // The touch bar's button that opens the habitat list of the picked place
 static void PokedexDetailMap_UpdateButton(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
                                           PokedexDetailCommon *common, BOOL show) {
-    PokeDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
+    PokemonDexSave *pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
     PokedexDetailTouchbar *touchbar = PokedexDetailCommon_GetTouchbar(common);
 
     param->place = ZONE_MAX;

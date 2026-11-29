@@ -148,15 +148,15 @@ typedef struct {
 
 typedef struct {
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *queue;
     WordSet *wordSet;
 } IrcCompatibilityMenuText;
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     PrintWindow printWindow;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     u16 color;
 } IrcCompatibilityMenuWindow;
 
@@ -171,8 +171,8 @@ typedef struct {
 } IrcCompatibilityMenuButtonDef;
 
 typedef struct {
-    ButtonMan *manager;
-    BmpWin *windows[BUTTON_COUNT_MAX];
+    ButtonManager *manager;
+    BmpWindow *windows[BUTTON_COUNT_MAX];
     TouchRect rects[BUTTON_COUNT_MAX + 1];
     const IrcCompatibilityMenuButtonDef *defs;
     u16 count;
@@ -274,7 +274,7 @@ static void IrcCompatibilityMenuText_Free(IrcCompatibilityMenuText *text);
 static BOOL IrcCompatibilityMenuText_Update(IrcCompatibilityMenuText *text);
 static Font *IrcCompatibilityMenuText_GetFont(IrcCompatibilityMenuText *text);
 static PrintQueue *IrcCompatibilityMenuText_GetQueue(IrcCompatibilityMenuText *text);
-static MsgData *IrcCompatibilityMenuText_GetMessageData(IrcCompatibilityMenuText *text);
+static MessageData *IrcCompatibilityMenuText_GetMessageData(IrcCompatibilityMenuText *text);
 static void IrcCompatibilityMenuWindow_Init(IrcCompatibilityMenuWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                             u8 palette, HeapID heapId);
 static void IrcCompatibilityMenuWindow_InitWithColor(IrcCompatibilityMenuWindow *win, u8 bg, u8 x, u8 y, u8 width,
@@ -667,7 +667,7 @@ static PrintQueue *IrcCompatibilityMenuText_GetQueue(IrcCompatibilityMenuText *t
     return text->queue;
 }
 
-static MsgData *IrcCompatibilityMenuText_GetMessageData(IrcCompatibilityMenuText *text) {
+static MessageData *IrcCompatibilityMenuText_GetMessageData(IrcCompatibilityMenuText *text) {
     return text->messageData;
 }
 
@@ -706,7 +706,7 @@ static BOOL IrcCompatibilityMenuWindow_Flush(IrcCompatibilityMenuWindow *win, Ir
 
 static void IrcCompatibilityMenuWindow_PrintMessage(IrcCompatibilityMenuWindow *win, IrcCompatibilityMenuText *text,
                                                     u32 messageId, int x, s16 y) {
-    MsgData *messageData = IrcCompatibilityMenuText_GetMessageData(text);
+    MessageData *messageData = IrcCompatibilityMenuText_GetMessageData(text);
     PrintQueue *queue = IrcCompatibilityMenuText_GetQueue(text);
     Font *font = IrcCompatibilityMenuText_GetFont(text);
 
@@ -717,7 +717,7 @@ static void IrcCompatibilityMenuWindow_PrintMessage(IrcCompatibilityMenuWindow *
 
 static void IrcCompatibilityMenuWindow_PrintMessageCentered(IrcCompatibilityMenuWindow *win,
                                                             IrcCompatibilityMenuText *text, u32 messageId) {
-    MsgData *messageData = IrcCompatibilityMenuText_GetMessageData(text);
+    MessageData *messageData = IrcCompatibilityMenuText_GetMessageData(text);
     PrintQueue *queue = IrcCompatibilityMenuText_GetQueue(text);
     Font *font = IrcCompatibilityMenuText_GetFont(text);
     u16 x;
@@ -1017,7 +1017,7 @@ static void IrcCompatibilityMenuButtons_Init(IrcCompatibilityMenuButtons *button
     buttons->manager = GFL_BMN_Create(buttons->rects, IrcCompatibilityMenuButtons_Callback, buttons, heapId);
     for (i = 0; i < buttons->count; i++) {
         const IrcCompatibilityMenuButtonDef *def = &defs[i];
-        StrBuf *label;
+        StringBuf *label;
         u32 width;
         u32 height;
         GFLBitmap *bitmap;

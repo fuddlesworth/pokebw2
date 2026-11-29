@@ -117,7 +117,7 @@ typedef struct {
 
 struct MonolithWork {
     PaletteFade *fade;
-    ActorPalSlots *paletteSlots;
+    ActorPaletteSlots *paletteSlots;
     PrintQueue *printQueue;
     Font *font;
     WordSet *wordSet;
@@ -125,11 +125,11 @@ struct MonolithWork {
     TCBExManager *tcbManager;
     // Message files 87 (lines of spaces), 263 (the pass powers' names), 264 (their descriptions) and 89 (the
     // monolith's own text)
-    MsgData *messageBlank;
-    MsgData *messagePowerNames;
-    MsgData *messagePowerInfo;
-    MsgData *messageMonolith;
-    BmpOamSys *bmpOam;
+    MessageData *messageBlank;
+    MessageData *messagePowerNames;
+    MessageData *messagePowerInfo;
+    MessageData *messageMonolith;
+    BmpOamSystem *bmpOam;
     ArcTool *arc;
     PassPowerData *passPowerData;
     AppPrintSystemCommon printSystem;

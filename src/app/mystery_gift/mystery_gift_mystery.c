@@ -355,32 +355,32 @@ struct MysteryEffect {
 
 // "Press A" shown as an OAM text over the album
 typedef struct {
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     MysteryOamText *text;
     const MysteryActors *actors;
 } MysteryOamMessage;
 
 typedef struct {
     MysteryAlbum *album;
-    MysteryCardRes *cardResource;
+    MysteryCardResource *cardResource;
     MysteryCardView *cardView;
     MysteryEffect effect;
     MysteryBgScroll scroll;
-    MysteryYesNo *yesNumber;
+    MysteryYesNumber *yesNumber;
     MysteryOamMessage oamMessage;
     MysteryList *list;
     u32 listCursors[4];
-    MysteryMsgWin *messageWindow;
-    MysteryTextWin *unk288;
-    MysteryTextWin *cardWindow;
-    MysterySeq *seq;
+    MysteryMessageWindow *messageWindow;
+    MysteryTextWindow *unk288;
+    MysteryTextWindow *cardWindow;
+    MysterySequence *seq;
     MysteryActors actors;
     MysteryBg bg;
     MysteryGraphic *graphic;
     Font *font;
     PrintQueue *queue;
-    MsgData *scriptMessageData;
-    MsgData *messageData;
+    MessageData *scriptMessageData;
+    MessageData *messageData;
     WordSet *wordSet;
     u32 receiveMode;
     MysteryNet *net;
@@ -411,18 +411,18 @@ static void MysteryParticle_Exit(MysteryParticle *particle);
 static void MysteryParticle_Load(MysteryParticle *particle, u32 arcId, u32 fileId, HeapID heapId);
 static void MysteryParticle_Emit(MysteryParticle *particle, int emitter);
 static BOOL MysteryParticle_IsActive(MysteryParticle *particle);
-static void MysterySequence_Start(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_FadeIn(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_FadeOut(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_About(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_Album(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_AlbumFull(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_Exit(MysterySeq *seq, u32 *state, void *work);
-static void MysterySequence_WirelessOff(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_Start(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_FadeIn(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_FadeOut(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_Top(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_About(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_Receive(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_Received(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_Album(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_AlbumFull(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_WifiLogin(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_Exit(MysterySequence *seq, u32 *state, void *work);
+static void MysterySequence_WirelessOff(MysterySequence *seq, u32 *state, void *work);
 static void Mystery_CreateYesNumber(MysteryWork *work, u32 unused, HeapID heapId);
 static void Mystery_DeleteYesNumber(MysteryWork *work);
 static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId);
@@ -449,7 +449,8 @@ static void MysteryBgScroll_SetEnabled(MysteryBgScroll *scroll, BOOL enabled);
 static void MysteryBgScroll_Slow(MysteryBgScroll *scroll);
 static void MysteryBgScroll_Fast(MysteryBgScroll *scroll);
 static void MysteryOamMessage_Init(MysteryOamMessage *msg, const MysteryActors *actors, CellActorUnit *unit,
-                                   PrintQueue *queue, MsgData *messageData, u32 messageId, Font *font, HeapID heapId);
+                                   PrintQueue *queue, MessageData *messageData, u32 messageId, Font *font,
+                                   HeapID heapId);
 static void MysteryOamMessage_Exit(MysteryOamMessage *msg);
 static BOOL MysteryOamMessage_Update(MysteryOamMessage *msg);
 static u32 Mystery_GetSpriteBottom(BoxPkm *pkm, HeapID heapId);
@@ -713,7 +714,7 @@ static BOOL MysteryParticle_IsActive(MysteryParticle *particle) {
     return particle->active;
 }
 
-static void MysterySequence_Start(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_Start(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
 
     MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0, MYSTERY_PRINT_QUEUE);
@@ -721,7 +722,7 @@ static void MysterySequence_Start(MysterySeq *seq, u32 *state, void *data) {
     MysterySequence_SetNext(seq, MysterySequence_FadeIn);
 }
 
-static void MysterySequence_FadeIn(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_FadeIn(MysterySequence *seq, u32 *state, void *data) {
     switch (*state) {
     case FADE_IN_STATE_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
@@ -738,7 +739,7 @@ static void MysterySequence_FadeIn(MysterySeq *seq, u32 *state, void *data) {
     }
 }
 
-static void MysterySequence_FadeOut(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_FadeOut(MysterySequence *seq, u32 *state, void *data) {
     switch (*state) {
     case FADE_OUT_STATE_START:
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 0, 16, 0);
@@ -756,7 +757,7 @@ static void MysterySequence_FadeOut(MysterySeq *seq, u32 *state, void *data) {
     }
 }
 
-static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_Top(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
     u32 ret;
 
@@ -972,7 +973,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *data) {
     }
 }
 
-static void MysterySequence_About(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_About(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
     u32 ret;
 
@@ -1012,7 +1013,7 @@ static void MysterySequence_About(MysterySeq *seq, u32 *state, void *data) {
     }
 }
 
-static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_Receive(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
     u32 ret;
     BOOL cancel;
@@ -1193,7 +1194,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
     }
 }
 
-static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_Received(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
 
     switch (*state) {
@@ -1330,7 +1331,7 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *data) {
     }
 }
 
-static void MysterySequence_Album(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_Album(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
     MysteryCardViewSetup setup;
 
@@ -1404,7 +1405,7 @@ static void MysterySequence_Album(MysterySeq *seq, u32 *state, void *data) {
     }
 }
 
-static void MysterySequence_AlbumFull(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_AlbumFull(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
     MysteryCardViewSetup setup;
 
@@ -1478,7 +1479,7 @@ static void MysterySequence_AlbumFull(MysterySeq *seq, u32 *state, void *data) {
     }
 }
 
-static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_WifiLogin(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
 
     switch (MysteryNet_GetError(work->net)) {
@@ -1562,7 +1563,7 @@ static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *data) {
     }
 }
 
-static void MysterySequence_Exit(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_Exit(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
 
     Mystery_DeleteYesNumber(work);
@@ -1575,7 +1576,7 @@ static void MysterySequence_Exit(MysterySeq *seq, u32 *state, void *data) {
     MysterySequence_End(seq);
 }
 
-static void MysterySequence_WirelessOff(MysterySeq *seq, u32 *state, void *data) {
+static void MysterySequence_WirelessOff(MysterySequence *seq, u32 *state, void *data) {
     MysteryWork *work = data;
 
     switch (*state) {
@@ -1657,7 +1658,7 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
         case LIST_RECEIVED:
             setup.messageData = NULL;
             setup.items[RECEIVED_CHOICE_CARD] = (u32)GFL_StringBufCreate(37, heapId);
-            GFL_StringBufLoadFixedString((StrBuf *)setup.items[RECEIVED_CHOICE_CARD], work->recv.gift.title, 37);
+            GFL_StringBufLoadFixedString((StringBuf *)setup.items[RECEIVED_CHOICE_CARD], work->recv.gift.title, 37);
             setup.count = RECEIVED_CHOICE_MAX;
             setup.offsetY = -1;
             setup.offsetX = -2;
@@ -1688,7 +1689,7 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
         if (setup.messageData == NULL) {
             for (i = 0; i < 4; i++) {
                 if (setup.items[i] != 0) {
-                    GFL_StringBufFree((StrBuf *)setup.items[i]);
+                    GFL_StringBufFree((StringBuf *)setup.items[i]);
                 }
             }
         }
@@ -2180,7 +2181,8 @@ static void MysteryBgScroll_Fast(MysteryBgScroll *scroll) {
 }
 
 static void MysteryOamMessage_Init(MysteryOamMessage *msg, const MysteryActors *actors, CellActorUnit *unit,
-                                   PrintQueue *queue, MsgData *messageData, u32 messageId, Font *font, HeapID heapId) {
+                                   PrintQueue *queue, MessageData *messageData, u32 messageId, Font *font,
+                                   HeapID heapId) {
     CellActorSetup setup;
 
     MI_CpuFill8(msg, 0, sizeof(MysteryOamMessage));

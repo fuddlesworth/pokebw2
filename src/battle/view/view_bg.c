@@ -12,7 +12,7 @@
 #include "nitro/gx.h"
 #include "system/system_sine_wave_table.h"
 
-struct BtlvBg {
+struct BattleViewBg {
     TCBManager *tcbManager; // 0x0
     u32 moving : 1;         // 0x4
     u32 waving : 1;
@@ -27,30 +27,30 @@ typedef struct {
 
 // A move of the offset, by the effect tools' moving value
 typedef struct {
-    BtlvBg *bg;                    // 0x00
+    BattleViewBg *bg;              // 0x00
     VecFx32 pos;                   // 0x04
     BattleViewEffectToolMove move; // 0x10
 } BattleViewBgMove;
 
 // A wave of the lines' horizontal or vertical offset
 typedef struct {
-    BtlvBg *bg;     // 0x000
-    TCB *vblankTcb; // 0x004
-    TCB *hblankTcb; // 0x008
-    s32 frames;     // 0x00c
-    fx32 amplitude; // 0x010
-    s32 step;       // 0x014  in degrees
-    u32 fadeMode;   // 0x018  BTLV_BG_WAVE_FADE_*
-    s32 fadeFrames; // 0x01c
-    s16 table[256]; // 0x020
-    s16 shift;      // 0x220  the table's line at line 0
-    u32 lines;      // 0x224  192 shifts the lines horizontally, 256 vertically
-    u16 counter;    // 0x228
-    fx32 fadeStep;  // 0x22c
+    BattleViewBg *bg; // 0x000
+    TCB *vblankTcb;   // 0x004
+    TCB *hblankTcb;   // 0x008
+    s32 frames;       // 0x00c
+    fx32 amplitude;   // 0x010
+    s32 step;         // 0x014  in degrees
+    u32 fadeMode;     // 0x018  BTLV_BG_WAVE_FADE_*
+    s32 fadeFrames;   // 0x01c
+    s16 table[256];   // 0x020
+    s16 shift;        // 0x220  the table's line at line 0
+    u32 lines;        // 0x224  192 shifts the lines horizontally, 256 vertically
+    u16 counter;      // 0x228
+    fx32 fadeStep;    // 0x22c
 } BattleViewBgWave;
 
-static void BattleViewBg_AddMoveTask(BtlvBg *work, u32 mode, VecFx32 *start, const VecFx32 *end, s32 frames, s32 wait,
-                                     s32 count, TCBFunction func);
+static void BattleViewBg_AddMoveTask(BattleViewBg *work, u32 mode, VecFx32 *start, const VecFx32 *end, s32 frames,
+                                     s32 wait, s32 count, TCBFunction func);
 static void BattleViewBg_MoveTask(TCB *tcb, void *data);
 static void BattleViewBg_MoveTaskEnd(TCB *tcb);
 static void BattleViewBg_SetOffsetVBlank(TCB *tcb, void *data);
@@ -59,18 +59,18 @@ static void BattleViewBg_WaveTaskEnd(TCB *tcb);
 static void BattleViewBg_WaveVBlank(TCB *tcb, void *data);
 static void BattleViewBg_WaveHBlank(TCB *tcb, void *data);
 
-BtlvBg *BattleViewBg_Create(TCBManager *tcbManager, HeapID heapId) {
-    BtlvBg *work = GFL_HeapAllocate(heapId, sizeof(BtlvBg), TRUE, "btlv_bg.c", 0x6f);
+BattleViewBg *BattleViewBg_Create(TCBManager *tcbManager, HeapID heapId) {
+    BattleViewBg *work = GFL_HeapAllocate(heapId, sizeof(BattleViewBg), TRUE, "btlv_bg.c", 0x6f);
     work->tcbManager = tcbManager;
     work->heapId = heapId;
     return work;
 }
 
-void BattleViewBg_Delete(BtlvBg *work) {
+void BattleViewBg_Delete(BattleViewBg *work) {
     GFL_HeapFree(work);
 }
 
-void BattleViewBg_SetOffsetRequest(BtlvBg *work, s32 x, s32 y) {
+void BattleViewBg_SetOffsetRequest(BattleViewBg *work, s32 x, s32 y) {
     BattleViewBgScroll *scroll =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewBgScroll), FALSE, "btlv_bg.c", 0x8e);
     scroll->x = x;
@@ -79,7 +79,7 @@ void BattleViewBg_SetOffsetRequest(BtlvBg *work, s32 x, s32 y) {
                              BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
 }
 
-void BattleViewBg_StartMove(BtlvBg *work, u32 pos, u32 mode, s32 x, s32 y, s32 frames, s32 wait, s32 count) {
+void BattleViewBg_StartMove(BattleViewBg *work, u32 pos, u32 mode, s32 x, s32 y, s32 frames, s32 wait, s32 count) {
     VecFx32 start;
     VecFx32 end;
 
@@ -101,14 +101,14 @@ void BattleViewBg_StartMove(BtlvBg *work, u32 pos, u32 mode, s32 x, s32 y, s32 f
     work->moving = TRUE;
 }
 
-BOOL BattleViewBg_IsMoving(BtlvBg *work) {
+BOOL BattleViewBg_IsMoving(BattleViewBg *work) {
     if (work->moving) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BattleViewBg_StartWave(BtlvBg *work, u32 mode, fx32 amplitude, s32 step, s32 frames, u32 fadeMode,
+void BattleViewBg_StartWave(BattleViewBg *work, u32 mode, fx32 amplitude, s32 step, s32 frames, u32 fadeMode,
                             s32 fadeFrames) {
     BattleViewBgWave *wave =
         GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BattleViewBgWave), TRUE, "btlv_bg.c", 0xe6);
@@ -136,15 +136,15 @@ void BattleViewBg_StartWave(BtlvBg *work, u32 mode, fx32 amplitude, s32 step, s3
     work->waving = TRUE;
 }
 
-BOOL BattleViewBg_IsWaving(BtlvBg *work) {
+BOOL BattleViewBg_IsWaving(BattleViewBg *work) {
     if (work->waving) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void BattleViewBg_AddMoveTask(BtlvBg *work, u32 mode, VecFx32 *start, const VecFx32 *end, s32 frames, s32 wait,
-                                     s32 count, TCBFunction func) {
+static void BattleViewBg_AddMoveTask(BattleViewBg *work, u32 mode, VecFx32 *start, const VecFx32 *end, s32 frames,
+                                     s32 wait, s32 count, TCBFunction func) {
     BattleViewBgMove *move = GFL_HeapAllocate(work->heapId, sizeof(BattleViewBgMove), FALSE, "btlv_bg.c", 0x138);
     move->bg = work;
     move->pos.x = start->x;
@@ -183,7 +183,7 @@ static void BattleViewBg_AddMoveTask(BtlvBg *work, u32 mode, VecFx32 *start, con
 
 static void BattleViewBg_MoveTask(TCB *tcb, void *data) {
     BattleViewBgMove *move = data;
-    BtlvBg *work = move->bg;
+    BattleViewBg *work = move->bg;
     BOOL done;
 
     if (move->move.type == BATTLE_VIEW_EFFTOOL_MOVE_SCROLL) {

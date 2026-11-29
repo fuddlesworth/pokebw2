@@ -517,7 +517,7 @@ GameEventReturnCode EventGameTransition_RunDefaultFadeIn(GameEvent *event, u32 *
         (*state)++;
         break;
     case BUILDING_FADE_IN_PALETTES: {
-        FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(work->field);
+        FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(work->field);
         if (!MessageBGPrinter_IsSetupDone(messageBGSystem)) {
             break;
         }

@@ -47,7 +47,7 @@ enum {
 };
 
 typedef struct {
-    BmpWin *windows[MONOLITH_STATUS_WINDOW_COUNT];
+    BmpWindow *windows[MONOLITH_STATUS_WINDOW_COUNT];
     PrintWindow prints[MONOLITH_STATUS_WINDOW_COUNT];
     u8 unk30[8];
 } MonolithStatusWork;
@@ -227,8 +227,8 @@ static void MonolithStatus_FreeWindows(MonolithStatusWork *sw) {
 static void MonolithStatus_Draw(MonolithScreenParam *screen, MonolithWork *work, MonolithStatusWork *sw) {
     BOOL visited;
     PassPowerLevel *levels;
-    StrBuf *str;
-    StrBuf *expanded;
+    StringBuf *str;
+    StringBuf *expanded;
 
     MonolithTool_GetPlayerInfo(screen);
     visited = EventWork_FlagGet(GameData_GetEventWork(GSYS_GetGameData(screen->param->gsys)), MONOLITH_FLAG_VISITED);

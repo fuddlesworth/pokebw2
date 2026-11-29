@@ -32,7 +32,7 @@
 #include "text/system/c_gear_power_warning.h"
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     CellActorUnit *unit;
     CellActor *actor;
     u32 chars;
@@ -180,13 +180,13 @@ BOOL ScriptCommand_PokemonDisplay_IsOneShotDRObtained(VM *vm, FieldScriptEnv *en
 BOOL ScriptCommand_PokemonDisplay_CGearControlWarning(VM *vm, FieldScriptEnv *env) {
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
     HeapID heapId = Field_GetHeapID(fieldWork->field);
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(fieldWork->field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(fieldWork->field);
 
     if (VM_Read16(vm)) {
-        MsgData *messageData =
+        MessageData *messageData =
             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
-        BmpWin *window = BmpWindow_CreateStatic(2, 1, 1, 30, 10, 14, 0x40);
-        StrBuf *stringBuffer;
+        BmpWindow *window = BmpWindow_CreateStatic(2, 1, 1, 30, 10, 14, 0x40);
+        StringBuf *stringBuffer;
 
         GFL_BitmapFill(BmpWindow_GetBitmap(window), 0xf);
         BmpWindow_FlushChar(window);
@@ -238,7 +238,7 @@ BOOL ScriptCommand_PokemonDisplay_TVGenProgramMessageID(VM *vm, FieldScriptEnv *
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     u16 kind = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
-    PokeParty *party;
+    PokemonParty *party;
     HollowRivalSave *rival;
     int i;
     int count;

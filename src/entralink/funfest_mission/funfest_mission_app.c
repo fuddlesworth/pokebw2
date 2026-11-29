@@ -454,7 +454,7 @@ static void FunfestMissionApp_DrawMission(FunfestMissionApp *work) {
 }
 
 static void FunfestMissionApp_DrawRanking(FunfestMissionApp *work) {
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     if (!(work->flags & FLAG_DRAWN)) {
         FunfestMissionApp_PrintText(work, TEXT_RESULT, 12, 0, 0, PRINT_ALIGN_LEFT);
@@ -712,7 +712,7 @@ static void FunfestMissionApp_UpdateResultMain(FunfestMissionApp *work) {
 // Draws the parts of the result that the timeline has reached: the mission, the players, the goal and the total
 static void FunfestMissionApp_DrawResult(FunfestMissionApp *work) {
     BOOL record = FALSE;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     if (work->flags & FLAG_STEP_TITLE) {
         FunfestMissionApp_PrintText(work, TEXT_MISSION, 0, 0, 4, PRINT_ALIGN_LEFT);
@@ -767,7 +767,7 @@ static void FunfestMissionApp_DrawResult(FunfestMissionApp *work) {
 
 // Draws the last part of the result: the player's score and rank, the best score and the rewards
 static void FunfestMissionApp_DrawResultRanking(FunfestMissionApp *work) {
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     if (!(work->flags & FLAG_STEP_RANKING)) {
         return;
@@ -814,8 +814,8 @@ static void FunfestMissionApp_DrawResultRanking(FunfestMissionApp *work) {
 static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int window, int x, int y, u32 align) {
     // Nothing reads this pair of messages
     static const s16 unused[] = { FunfestMissionApp_Text_Empty_70, FunfestMissionApp_Text_Empty_79 };
-    StrBuf *stringBuffer;
-    StrBuf *format;
+    StringBuf *stringBuffer;
+    StringBuf *format;
     u32 index = work->param->missionConfig->info.index;
     u32 level = work->param->missionConfig->info.level;
 
@@ -918,7 +918,7 @@ static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int w
 
 // Shows the total with digit actors, left of where its unit's text starts
 static void FunfestMissionApp_DrawTotal(FunfestMissionApp *work, BOOL result) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(
         work->messageData[0],
         sFunfestMissionAppUnitTexts[work->missions[work->param->missionConfig->info.index].params.targetKind].unit);
     int offset = 24 - (u16)GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
@@ -945,8 +945,8 @@ static void FunfestMissionApp_PrintLog(FunfestMissionApp *work, int window) {
     int i;
     int shown;
     int next;
-    StrBuf *format;
-    StrBuf *stringBuffer;
+    StringBuf *format;
+    StringBuf *stringBuffer;
 
     if (work->logCount == 0) {
         return;
@@ -1083,7 +1083,7 @@ static void FunfestMissionApp_PrintLabels(FunfestMissionApp *work, u32 unused) {
     int i;
 
     for (i = 0; i < 32; i++) {
-        StrBuf *stringBuffer;
+        StringBuf *stringBuffer;
 
         if (sFunfestMissionAppLabels[i].message == -1) {
             break;

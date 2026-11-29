@@ -566,7 +566,7 @@ BOOL BattleCalculation_IsBossTrainerClass(u16 trainerClass) {
 }
 
 // The prize money of the opposing trainers
-u32 BattleCalculation_GetPrizeMoney(BtlSetup *setup) {
+u32 BattleCalculation_GetPrizeMoney(BattleSetup *setup) {
     u32 money = 0;
 
     if (setup->battleType == 1) {
@@ -581,7 +581,7 @@ u32 BattleCalculation_GetPrizeMoney(BtlSetup *setup) {
 }
 
 // A trainer's prize money: their base money times four times the level of their last Pokémon
-u32 BattleCalculation_GetTrainerPrizeMoney(BtlSetupTrainer *trainer, PokeParty *party) {
+u32 BattleCalculation_GetTrainerPrizeMoney(BattleSetupTrainer *trainer, PokemonParty *party) {
     if (party != NULL) {
         u8 count = PokemonParty_GetPkmCount(party);
 
@@ -655,7 +655,7 @@ u32 BattleCalculation_GetCurseTarget(BattleMon *mon) {
     return target;
 }
 
-u8 DecideMoveTargetAuto(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, BattleMon *mon, u16 move) {
+u8 DecideMoveTargetAuto(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon, BattleMon *mon, u16 move) {
     u32 battleStyle = BattleSetup_GetBattleStyle(mainModule);
     u8 pos = MonIDToBattlePosition(mainModule, pokemonCon, GetMonID(mon));
     u32 target = PML_MoveGetParam(move, MOVE_PARAM_TARGET);
@@ -733,7 +733,7 @@ u8 DecideMoveTargetAuto(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, Battl
 }
 
 // Function name from swan.
-u8 DecideMoveTargetAutoForClient(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, BattleMon *mon, u16 move,
+u8 DecideMoveTargetAutoForClient(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon, BattleMon *mon, u16 move,
                                  MATHRandContext32 *saved) {
     u8 pos;
 

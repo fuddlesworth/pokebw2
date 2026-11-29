@@ -17,13 +17,13 @@
 
 // The commands of the Pokémon World Tournament's script plugins (plugins 6 and 7), from 1000, that both plugins use
 
-WbtSystem *WorldTournamentCommand_GetSystem(FieldScriptEnv *env) {
+WorldTournamentSystem *WorldTournamentCommand_GetSystem(FieldScriptEnv *env) {
     return *GameData_GetWorldTournamentSystemPtr(FieldScriptEnv_GetGameData(env));
 }
 
 // Counts a win of the tournament in the save
-static void WorldTournamentCommand_IncrementWinCount(WbtSystem *sys, FieldScriptEnv *env) {
-    WbtSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
+static void WorldTournamentCommand_IncrementWinCount(WorldTournamentSystem *sys, FieldScriptEnv *env) {
+    WorldTournamentSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
     int record = WorldTournamentTournament_GetRecord(WorldTournamentSystem_GetTournament(sys),
                                                      WorldTournamentSystem_GetType(sys));
 
@@ -36,7 +36,7 @@ static void WorldTournamentCommand_IncrementWinCount(WbtSystem *sys, FieldScript
 // Tournament with type 17. It stops at 9999
 static u16 WorldTournamentCommand_CountWins(FieldScriptEnv *env, int tournament, u8 type) {
     u32 total = 0;
-    WbtSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
+    WorldTournamentSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
     u32 start;
     u32 end;
     u32 i;
@@ -69,7 +69,7 @@ static u16 WorldTournamentCommand_CountWins(FieldScriptEnv *env, int tournament,
 static BOOL ScriptCommand_WorldTournament_Create(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     BOOL flag = EventWork_FlagGet(GameData_GetEventWork(gameData), 2441);
-    WbtSystem **sys = GameData_GetWorldTournamentSystemPtr(gameData);
+    WorldTournamentSystem **sys = GameData_GetWorldTournamentSystemPtr(gameData);
 
     *sys = WorldTournamentSystem_Create(HEAPID_GAMEEVENT, flag);
     WorldTournamentMakeMatch_LoadBattleBoxParty(*sys, gameData);
@@ -77,7 +77,7 @@ static BOOL ScriptCommand_WorldTournament_Create(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_WorldTournament_Free(VM *vm, FieldScriptEnv *env) {
-    WbtSystem **sys = GameData_GetWorldTournamentSystemPtr(FieldScriptEnv_GetGameData(env));
+    WorldTournamentSystem **sys = GameData_GetWorldTournamentSystemPtr(FieldScriptEnv_GetGameData(env));
 
     WorldTournamentSystem_Free(*sys);
     *sys = NULL;
@@ -85,7 +85,7 @@ static BOOL ScriptCommand_WorldTournament_Free(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptCommand_WorldTournament_IsCreated(VM *vm, FieldScriptEnv *env) {
-    WbtSystem **sys = GameData_GetWorldTournamentSystemPtr(FieldScriptEnv_GetGameData(env));
+    WorldTournamentSystem **sys = GameData_GetWorldTournamentSystemPtr(FieldScriptEnv_GetGameData(env));
     u16 *var = ScriptReadVar(vm, env);
 
     *var = *sys != NULL ? TRUE : FALSE;
@@ -107,7 +107,7 @@ static BOOL ScriptCommand_WorldTournament_GetRound(VM *vm, FieldScriptEnv *env) 
 }
 
 static BOOL ScriptCommand_WorldTournament_MakeMatch(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
 
     WorldTournamentSystem_SetPickedParty(sys, gameData);
@@ -172,7 +172,7 @@ static BOOL ScriptCommand_WorldTournament_GetCategory(VM *vm, FieldScriptEnv *en
 }
 
 static BOOL ScriptCommand_WorldTournament_RecordWin(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
 
     WorldTournamentSystem_GetRound(sys);
     WorldTournamentCommand_IncrementWinCount(sys, env);
@@ -189,7 +189,7 @@ static BOOL ScriptCommand_WorldTournament_GetWinCount(VM *vm, FieldScriptEnv *en
 }
 
 static BOOL ScriptCommand_WorldTournament_GetEntryCount(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 *var = ScriptReadVar(vm, env);
 
     *var = WorldTournamentSystem_GetEntryCount(sys);
@@ -200,10 +200,10 @@ static BOOL ScriptCommand_WorldTournament_GetEntryCount(VM *vm, FieldScriptEnv *
 static BOOL ScriptCommand_WorldTournament_SetTournamentNameWord(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u8 index = VM_Read8(vm);
     u16 tournament = ScriptReadAny(vm, env);
-    StrBuf *stringBuffer = ScriptWork_GetAltStringBuf(work);
+    StringBuf *stringBuffer = ScriptWork_GetAltStringBuf(work);
 
     WorldTournamentSystem_LoadTournamentName(sys, tournament, stringBuffer);
     GFL_WordSetSetStringBuffer(wordSet, index, stringBuffer, 2, 1, 2);
@@ -215,7 +215,7 @@ static BOOL ScriptCommand_WorldTournament_ShowTrainerList(VM *vm, FieldScriptEnv
     ScriptWork *work;
     GameSystem *gsys;
     HeapID heapId;
-    WbtSystem *sys;
+    WorldTournamentSystem *sys;
     WorldTournamentSetup *setup;
 
     ScriptReadAny(vm, env);

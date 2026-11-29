@@ -12,7 +12,7 @@
 
 typedef struct PokedexSearchEngine PokedexSearchEngine;
 
-PokedexSearchEngine *PokedexSearchEngine_Create(PokeDexSave *pokedex, const PokedexSearchCriteria *criteria,
+PokedexSearchEngine *PokedexSearchEngine_Create(PokemonDexSave *pokedex, const PokedexSearchCriteria *criteria,
                                                 HeapID heapId);
 void PokedexSearchEngine_Free(PokedexSearchEngine *engine);
 // Runs a step of the search, returning TRUE once it is done, and then the species found and their count

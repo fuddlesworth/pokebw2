@@ -12,16 +12,16 @@
 // What EventWifiClub_SetupBattleSelect fills in
 typedef struct {
     Regulation *regulation;
-    PokeParty *party;
+    PokemonParty *party;
     u16 *otherName;
     u8 otherGender;
-    PokeParty *otherParty;
+    PokemonParty *otherParty;
     GameData *gameData;
     u8 padding18;
     // Gets the Pokémon picked
-    PokeParty *pickedParty;
+    PokemonParty *pickedParty;
     // Where each player's team picked arrives, by net ID
-    PokeParty *parties[2];
+    PokemonParty *parties[2];
     // 1 if the selection ended because the connection was lost
     u32 result;
 } BattleSelectParam;

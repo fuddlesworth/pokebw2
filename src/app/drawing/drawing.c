@@ -124,16 +124,16 @@ static int Drawing_SequenceNoMembersMessageWait(DrawingWork *work, int seq);
 static int Drawing_SequenceMemberLeft(DrawingWork *work, int seq);
 static int Drawing_SequenceMemberLeftMessageWait(DrawingWork *work, int seq);
 static int Drawing_SequenceMemberLeftWait(DrawingWork *work, int seq);
-static void Drawing_DrawBrush(BmpWin *window, const u8 *brush, int srcX, int srcY, int width, int height, int x, int y,
-                              int brushWidth, int brushHeight);
-static void Drawing_DrawLine(BmpWin *window, const u8 *brush, int x, int y, int *oldX, int *oldY, int penDown,
+static void Drawing_DrawBrush(BmpWindow *window, const u8 *brush, int srcX, int srcY, int width, int height, int x,
+                              int y, int brushWidth, int brushHeight);
+static void Drawing_DrawLine(BmpWindow *window, const u8 *brush, int x, int y, int *oldX, int *oldY, int penDown,
                              int oldSize);
 static void Drawing_SaveOldTouch(DrawingTouchInfo *touch, DrawingOldTouch *old);
-static void Drawing_DrawTouches(BmpWin *window, DrawingTouchInfo *touch, DrawingOldTouch *old, BOOL transfer);
+static void Drawing_DrawTouches(BmpWindow *window, DrawingTouchInfo *touch, DrawingOldTouch *old, BOOL transfer);
 static void Drawing_UpdateCursors(DrawingWork *work);
 static void Drawing_UpdatePalette(u16 *angle);
 static int Drawing_CountMembers(DrawingWork *work);
-static void Drawing_PrintNames(BmpWin **windows, u16 color, DrawingWork *work);
+static void Drawing_PrintNames(BmpWindow **windows, u16 color, DrawingWork *work);
 static void Drawing_SendTouch(DrawingWork *work);
 static int Drawing_GetMemberCount(DrawingWork *work);
 static BOOL Drawing_UpdateMembers(DrawingWork *work);
@@ -1314,8 +1314,8 @@ static const u8 sBrushPatterns[DRAWING_BRUSH_COUNT][DRAWING_COLOR_COUNT][DRAWING
 };
 
 // Draws a brush into the picture, clipped at the left and the top
-static void Drawing_DrawBrush(BmpWin *window, const u8 *brush, int srcX, int srcY, int width, int height, int x, int y,
-                              int brushWidth, int brushHeight) {
+static void Drawing_DrawBrush(BmpWindow *window, const u8 *brush, int srcX, int srcY, int width, int height, int x,
+                              int y, int brushWidth, int brushHeight) {
     GFLBitmap *bitmap;
 
     if (x < 0) {
@@ -1344,7 +1344,7 @@ static void Drawing_DrawBrush(BmpWin *window, const u8 *brush, int srcX, int src
 }
 
 // Draws a line with a brush from *oldX, *oldY to x, y, and makes that the old point
-static void Drawing_DrawLine(BmpWin *window, const u8 *brush, int x, int y, int *oldX, int *oldY, int penDown,
+static void Drawing_DrawLine(BmpWindow *window, const u8 *brush, int x, int y, int *oldX, int *oldY, int penDown,
                              int oldSize) {
     int x0 = *oldX;
     int y0 = *oldY;
@@ -1445,7 +1445,7 @@ static void Drawing_SaveOldTouch(DrawingTouchInfo *touch, DrawingOldTouch *old) 
 }
 
 // Draws every member's line of the frame, and clears the touches
-static void Drawing_DrawTouches(BmpWin *window, DrawingTouchInfo *touch, DrawingOldTouch *old, BOOL transfer) {
+static void Drawing_DrawTouches(BmpWindow *window, DrawingTouchInfo *touch, DrawingOldTouch *old, BOOL transfer) {
     int i;
     BOOL drawn = FALSE;
     int x;
@@ -1512,7 +1512,7 @@ static int Drawing_CountMembers(DrawingWork *work) {
 }
 
 // Prints the members' names on the top screen when the members have changed
-static void Drawing_PrintNames(BmpWin **windows, u16 color, DrawingWork *work) {
+static void Drawing_PrintNames(BmpWindow **windows, u16 color, DrawingWork *work) {
     int myId = NetSystem_GetNetId();
     int i;
 
@@ -1593,7 +1593,7 @@ static BOOL Drawing_UpdateMembers(DrawingWork *work) {
 
 // Prints a message in the message window, at once or a character at a time
 static void Drawing_PrintMessage(DrawingWork *work, int messageId, BOOL stream) {
-    StrBuf *format = GFL_StringBufCreate(80, HEAPID_DRAWING);
+    StringBuf *format = GFL_StringBufCreate(80, HEAPID_DRAWING);
 
     GFL_MessageDataLoadStringBuffer(work->messageData, messageId, format);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->messageBuf, format);

@@ -15,6 +15,6 @@ void ZoneChange_OnBlackout(GameData *gameData, u16 zoneId);
 void ZoneChange_OnGameStart(GameData *gameData, u16 zoneId);
 void ZoneChange_OnFieldLoad(GameData *gameData, u16 zoneId);
 // Resets the strength boulders of zone 0x1e5
-void ZoneChange_ResetStrengthRocks(MMSys *system);
+void ZoneChange_ResetStrengthRocks(MMSystem *system);
 
 #endif // POKEBW2_FIELD_MAP_MAP_ZONE_CHANGE_H

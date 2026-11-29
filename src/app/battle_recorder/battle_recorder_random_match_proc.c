@@ -83,13 +83,13 @@ enum {
 #define BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR 0x3da0
 
 typedef struct {
-    BmpOamSys *bmpoam;
+    BmpOamSystem *bmpoam;
     PrintQueue *que;
-    BrMsgWin *text;
-    BrBtn *button;
-    BrMsgWin *menuWindow[BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX];
-    BrMsgWin *messageWindow[BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX];
-    BrBallEffect *ballEffect;
+    BattleRecorderMessageWindow *text;
+    BattleRecorderButton *button;
+    BattleRecorderMessageWindow *menuWindow[BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX];
+    BattleRecorderMessageWindow *messageWindow[BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX];
+    BattleRecorderBallEffect *ballEffect;
     u32 select;
     HeapID heapId;
 } BattleRecorderRndMatchWork;
@@ -322,9 +322,9 @@ static void BattleRecorderRndMatch_CreateTop(BattleRecorderRndMatchWork *work, B
 // The player's rating in each battle type
 static void BattleRecorderRndMatch_CreateRating(BattleRecorderRndMatchWork *work, BattleRecorderRndMatchProcParam *p) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
-    StrBuf *str;
+    StringBuf *str;
     int i;
 
     font = BattleRecorderResource_GetFont(p->res);
@@ -374,7 +374,7 @@ static void BattleRecorderRndMatch_CreateRating(BattleRecorderRndMatchWork *work
             break;
         }
         if (isFormat) {
-            StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
+            StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
 
             str = GFL_StringBufCreate(0x80, work->heapId);
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
@@ -389,9 +389,9 @@ static void BattleRecorderRndMatch_CreateRating(BattleRecorderRndMatchWork *work
 // The wins and losses of the Rating mode in each battle type
 static void BattleRecorderRndMatch_CreateRate(BattleRecorderRndMatchWork *work, BattleRecorderRndMatchProcParam *p) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
-    StrBuf *str;
+    StringBuf *str;
     int i;
     u32 value;
     BOOL isFormat;
@@ -424,7 +424,7 @@ static void BattleRecorderRndMatch_CreateRate(BattleRecorderRndMatchWork *work, 
             isFormat = FALSE;
         }
         if (isFormat) {
-            StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
+            StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
 
             str = GFL_StringBufCreate(0x80, work->heapId);
             WordSetNumber(wordSet, 0, value, 5, 1, TRUE);
@@ -440,9 +440,9 @@ static void BattleRecorderRndMatch_CreateRate(BattleRecorderRndMatchWork *work, 
 // The wins and losses of the Free mode in each battle type
 static void BattleRecorderRndMatch_CreateFree(BattleRecorderRndMatchWork *work, BattleRecorderRndMatchProcParam *p) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
-    StrBuf *str;
+    StringBuf *str;
     int i;
     u32 value;
     BOOL isFormat;
@@ -473,7 +473,7 @@ static void BattleRecorderRndMatch_CreateFree(BattleRecorderRndMatchWork *work, 
             isFormat = FALSE;
         }
         if (isFormat) {
-            StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
+            StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
 
             str = GFL_StringBufCreate(0x80, work->heapId);
             WordSetNumber(wordSet, 0, value, 5, 1, TRUE);
@@ -506,11 +506,11 @@ static void BattleRecorderRndMatch_DeletePage(BattleRecorderRndMatchWork *work, 
 static void BattleRecorderRndMatch_CreateMenu(BattleRecorderRndMatchWork *work, BattleRecorderRndMatchProcParam *p) {
     Font *font;
     WordSet *wordSet;
-    MsgData *msg;
+    MessageData *msg;
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
-    StrBuf *src;
-    StrBuf *str;
+    StringBuf *src;
+    StringBuf *str;
     PlayerInfo *player;
     int i;
 

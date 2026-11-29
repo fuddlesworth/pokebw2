@@ -94,7 +94,7 @@ static void ItemMenuDisplay_ShowSelectIcon(ItemMenuWork *work, u32 item);
 static BOOL ItemMenuDisplay_IsFieldMoveTM(u16 item);
 static void ItemMenuDisplay_CreateButtons(ItemMenuWork *work);
 static void ItemMenuDisplay_DrawTMInfo(ItemMenuWork *work, u32 move);
-static void ItemMenuDisplay_Print(ItemMenuWork *work, PrintWindow *window, StrBuf *stringBuffer, u16 x, s16 y,
+static void ItemMenuDisplay_Print(ItemMenuWork *work, PrintWindow *window, StringBuf *stringBuffer, u16 x, s16 y,
                                   u16 color);
 static void ItemMenuDisplay_TransferScreen(PrintWindow *window);
 static BOOL ItemMenuDisplay_ShowsCount(u8 pocket);
@@ -788,7 +788,7 @@ void ItemMenuDisplay_DrawList(ItemMenuWork *work) {
         BmpWindow_ClearScreen(work->menuTitleWindow.window);
         ItemMenuDisplay_TransferScreen(&work->menuTitleWindow);
     } else {
-        BmpWin *window = work->menuTitleWindow.window;
+        BmpWindow *window = work->menuTitleWindow.window;
 
         BmpWindow_ClearScreen(window);
         GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
@@ -1544,7 +1544,7 @@ BOOL ItemMenuDisplay_SlidePocketTabs(ItemMenuWork *work) {
     return TRUE;
 }
 
-static void ItemMenuDisplay_Print(ItemMenuWork *work, PrintWindow *window, StrBuf *stringBuffer, u16 x, s16 y,
+static void ItemMenuDisplay_Print(ItemMenuWork *work, PrintWindow *window, StringBuf *stringBuffer, u16 x, s16 y,
                                   u16 color) {
     PrintWindow_Print(window, work->printQueue, x, y, stringBuffer, work->font, color);
 }

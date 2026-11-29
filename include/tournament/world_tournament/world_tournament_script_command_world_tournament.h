@@ -9,7 +9,7 @@
 // others
 
 // The tournament's system, which the plugins' commands work on
-WbtSystem *WorldTournamentCommand_GetSystem(FieldScriptEnv *env);
+WorldTournamentSystem *WorldTournamentCommand_GetSystem(FieldScriptEnv *env);
 
 // Overlay 56
 BOOL ScriptCommand_WorldTournamentEntrance_AwardBattlePoints(VM *vm, FieldScriptEnv *env);

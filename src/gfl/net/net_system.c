@@ -164,7 +164,7 @@ static void NetRecvState_Reset(NetRecvState *state) {
 
 // The size of the packet the parent sends
 static int NetSystem_GetParentPacketSize(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->aNetInit.bMPMode && sys->aNetInit.parentPacketSize) {
         return sys->aNetInit.parentPacketSize;
@@ -252,7 +252,7 @@ static void NetSystem_ResetMachine(int netID) {
 
 BOOL NetSystem_StartWireless(int size, HeapID heapId) {
     GFLNetInitData *ini = GFL_NetGetInitData();
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     NetSystem_Alloc(size, heapId, sys->aNetInit.bMPMode && sys->aNetInit.parentPacketSize);
     sys->pDevTable->init(ini->heapId, sys, 0, sys->devWork);
@@ -262,7 +262,7 @@ BOOL NetSystem_StartWireless(int size, HeapID heapId) {
 }
 
 int NetSystem_CanConnectFriend(int index) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     return sys->pDevTable->canConnectFriend(index);
 }
@@ -273,7 +273,7 @@ static BOOL NetSystem_RecvInfraredCallback(u16 netId, u8 *data, u16 size) {
 
 BOOL NetSystem_StartInfrared(int changeTgid) {
     GFLNetInitData *ini = GFL_NetGetInitData();
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     ini->changeTgid = changeTgid;
     sys->pDevTable->setRecvCallback(NetSystem_RecvInfraredCallback);
@@ -286,7 +286,7 @@ BOOL NetSystem_StartInfrared(int changeTgid) {
 
 static void NetSystem_OnConnectAsParent(int netId) {
     GFLNetInitData *ini = GFL_NetGetInitData();
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     NetSystem_ResetMachine(netId);
     if (ini->disconnectCallback != NULL) {
@@ -296,7 +296,7 @@ static void NetSystem_OnConnectAsParent(int netId) {
 
 static void NetSystem_OnConnectAsChild(int netId) {
     GFLNetInitData *ini = GFL_NetGetInitData();
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     NetSystem_ResetMachine(netId);
     if (ini->disconnectCallback != NULL) {
@@ -306,7 +306,7 @@ static void NetSystem_OnConnectAsChild(int netId) {
 
 int NetSystem_StartParent(int changeTgid, int size, int anyChannel, BOOL (*callback)(void)) {
     GFLNetInitData *ini = GFL_NetGetInitData();
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     BOOL useSystemSize;
 
     ini->changeTgid = changeTgid;
@@ -318,7 +318,7 @@ int NetSystem_StartParent(int changeTgid, int size, int anyChannel, BOOL (*callb
 }
 
 BOOL NetSystem_StartScan(int clearBeacons, int size) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     BOOL result;
 
     sys->pDevTable->setDisconnectCallback(NetSystem_OnConnectAsChild);
@@ -335,7 +335,7 @@ BOOL NetSystem_StartScan(int clearBeacons, int size) {
 }
 
 BOOL NetSystem_StartSearch(int size) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     BOOL result;
 
     sys->pDevTable->setDisconnectCallback(NetSystem_OnConnectAsChild);
@@ -349,7 +349,7 @@ BOOL NetSystem_StartSearch(int size) {
 }
 
 void NetSystem_HoldScan(int unused) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable != NULL) {
         sys->pDevTable->holdScan(unused);
@@ -357,7 +357,7 @@ void NetSystem_HoldScan(int unused) {
 }
 
 int NetSystem_StartChild(BOOL allocBuffers, const u8 *mac, int size, void (*callback)(void)) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     GFLNetInitData *ini = GFL_NetGetInitData();
 
     sys->pDevTable->setRecvCallback(NetSystem_RecvServerPacket);
@@ -371,7 +371,7 @@ int NetSystem_StartChild(BOOL allocBuffers, const u8 *mac, int size, void (*call
 }
 
 void NetSystem_Free(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     GFLNetInitData *ini = GFL_NetGetInitData();
 
     if (sNetSystem != NULL) {
@@ -409,7 +409,7 @@ void NetSystem_ForgetMachine(u32 netId) {
 
 // Sends and receives, each frame
 BOOL NetSystem_Update(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     GFLNetInitData *ini = GFL_NetGetInitData();
 
     if (sNetSystem == NULL) {
@@ -490,7 +490,7 @@ static BOOL NetSystem_BuildSendPacket(BOOL server) {
 }
 
 static void NetSystem_SendOwnPacket(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     int dataSize = GFL_NetGetMaxSendSize();
 
     if (sys->pDevTable->isConnected() && NetSystem_IsMachineConnected(NetSystem_GetNetId()) &&
@@ -511,7 +511,7 @@ static void NetSystem_SendOwnPacket(void) {
 
 static void NetSystem_UpdateDataSharing(void) {
     int i;
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->isDataSharing()) {
         if (sNetSystem->dataShareOk) {
@@ -535,7 +535,7 @@ static void NetSystem_UpdateDataSharing(void) {
 }
 
 static void NetSystem_UpdateInfrared(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (NetQueue_IsEmpty(&sNetSystem->sendQueue)) {
         GFL_NetSendCommand(NetHandle_GetOwn(), 0x10, 0, NULL);
@@ -583,7 +583,7 @@ static BOOL NetSystem_RecvInfraredPacket(u16 netId, u8 *data, u16 size) {
 }
 
 static void NetSystem_SendInfraredPacket(u8 *data, int size) {
-    GFLNetSys *sys;
+    GFLNetSystem *sys;
 
     GFL_NetGetInitData();
     sys = GFL_NetGetSystem();
@@ -599,7 +599,7 @@ static void NetSystem_SendInfraredPacket(u8 *data, int size) {
 }
 
 static void NetSystem_UpdateWifiSend(void) {
-    GFLNetSys *sys;
+    GFLNetSystem *sys;
     int dataSize;
     NetSystem *net;
 
@@ -622,7 +622,7 @@ static void NetSystem_UpdateWifiSend(void) {
 }
 
 static void NetSystem_UpdateOwnSend(void) {
-    GFLNetSys *sys;
+    GFLNetSystem *sys;
 
     GFL_NetGetInitData();
     sys = GFL_NetGetSystem();
@@ -633,7 +633,7 @@ static void NetSystem_UpdateOwnSend(void) {
 }
 
 static void NetSystem_UpdateMPSendStep(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     GFL_NetGetMaxConnectNumber();
     if (sState.sendState == NET_SYSTEM_MP_SEND_WRITTEN && NetSystem_CountConnected() > 1) {
@@ -690,7 +690,7 @@ static void NetSystem_CountSends(void) {
 }
 
 static void NetSystem_UpdateMPSend(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     GFLNetInitData *pNetIni = GFL_NetGetInitData();
 
     if (pNetIni->bNetType == GFL_NET_TYPE_WIFI || pNetIni->bNetType == GFL_NET_TYPE_WIFI_LOBBY) {
@@ -822,7 +822,7 @@ static BOOL NetSystem_OnMPSendDone(BOOL ok) {
 
 static BOOL NetSystem_WritePacket(u8 *packet, NetQueue *queue, int size, u8 seq) {
     GFLNetInitData *ini = GFL_NetGetInitData();
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     NetSendBuffer buffer;
     int len;
     int crc;
@@ -1037,7 +1037,7 @@ static void NetSystem_ReadRecvRings(void) {
 }
 
 BOOL NetSystem_IsMachineConnected(u16 netId) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     GFLNetInitData *ini = GFL_NetGetInitData();
 
     if (sNetSystem == NULL) {
@@ -1098,7 +1098,7 @@ int NetSystem_CountConnected(void) {
 }
 
 BOOL NetSystem_IsDeviceReady(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     GFLNetInitData *ini = GFL_NetGetInitData();
 
     if (sNetSystem != NULL && (ini->bNetType == GFL_NET_TYPE_WIFI || ini->bNetType == GFL_NET_TYPE_WIFI_LOBBY ||
@@ -1110,7 +1110,7 @@ BOOL NetSystem_IsDeviceReady(void) {
 
 u16 NetSystem_GetNetId(void) {
     if (sNetSystem != NULL) {
-        GFLNetSys *sys = GFL_NetGetSystem();
+        GFLNetSystem *sys = GFL_NetGetSystem();
         GFLNetInitData *ini = GFL_NetGetInitData();
 
         if (ini->bNetType == GFL_NET_TYPE_WIFI || ini->bNetType == GFL_NET_TYPE_WIFI_LOBBY) {
@@ -1127,13 +1127,13 @@ u16 NetSystem_GetNetId(void) {
 }
 
 u32 NetSystem_GetChildBits(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     return (u16)sys->pDevTable->getConnectBits() & 0xfffe;
 }
 
 BOOL NetSystem_HasError(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sNetSystem != NULL && sNetSystem->error) {
         return TRUE;
@@ -1145,7 +1145,7 @@ BOOL NetSystem_HasError(void) {
 }
 
 BOOL NetSystem_HasErrorChecked(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     BOOL error = FALSE;
 
     if (sys != NULL && sys->pDevTable != NULL) {

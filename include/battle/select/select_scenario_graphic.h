@@ -13,8 +13,8 @@ void BattleScenarioGraphic_LoadBG(BattleScenarioWork *work);
 void BattleScenarioGraphic_ScrollBG(BattleScenarioWork *work, int page);
 void BattleScenarioGraphic_CreateWindows(BattleScenarioWork *work, int page);
 // Prints in the screen's font, or the small one; keep leaves what the window holds
-void BattleScenarioGraphic_Print(BattleScenarioWork *work, u32 window, int x, int y, StrBuf *str, u32 align, u16 color,
-                                 BOOL smallFont, BOOL keep);
+void BattleScenarioGraphic_Print(BattleScenarioWork *work, u32 window, int x, int y, StringBuf *str, u32 align,
+                                 u16 color, BOOL smallFont, BOOL keep);
 void BattleScenarioGraphic_PrintNumber(BattleScenarioWork *work, u32 window, int x, int y, int number, u32 digits,
                                        u32 align, BOOL smallFont);
 void BattleScenarioGraphic_FreeWindows(BattleScenarioWork *work);

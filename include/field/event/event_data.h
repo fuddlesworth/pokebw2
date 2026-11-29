@@ -29,7 +29,7 @@ struct EventData {
     u16 previousWarpCount;
     u16 previousTriggerCount;
     u32 encounterLoaded;
-    EncData encounterData;
+    EncounterData encounterData;
     void *initScript;
     // The zone's entity file, read from here: the offset of its init script from the counts, then the counts of the
     // entities, NPCs, warps and triggers and the entities themselves
@@ -52,7 +52,7 @@ void LoadZoneEntities(EventData *data, u16 zoneId, u8 season);
 void EventData_LoadEncounterData(EventData *data, u16 zoneId, u8 season);
 void *GetZoneInitScriptPointer(EventData *data);
 u32 IsEncounterDataLoaded(EventData *data);
-EncData *GetEncounterData(EventData *data);
+EncounterData *GetEncounterData(EventData *data);
 ZoneBGEntity *GetZoneProxiesAndCount(EventData *data, u32 *count);
 u16 CheckProxyEntityEvent(EventData *data, EventWork *eventWork, const void *position, u16 direction);
 u16 CheckProxyEntityEventGrid(EventData *data, EventWork *eventWork, const VecFx32 *position, u16 direction);

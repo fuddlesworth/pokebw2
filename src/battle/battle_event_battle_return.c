@@ -63,12 +63,12 @@ typedef struct {
 typedef struct {
     NameEntryParam *nameEntry;
     // The player's name, then the nickname
-    StrBuf *name;
+    StringBuf *name;
     // The caught Pokémon
     PartyPkm *pkm;
     PokedexRegistrationParam dex;
     // Where the Pokémon goes when the party is full
-    StrBuf *boxMessage;
+    StringBuf *boxMessage;
     u32 box;
     EvolutionDemoParam *evolutionDemo;
     // The party slot evolveMask's lowest bit stands for
@@ -86,11 +86,11 @@ static BOOL EventBattleReturn_Init(GameProc *proc, u32 *state, void *param, void
 static BOOL EventBattleReturn_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void *work);
 static void EventBattleReturn_CheckLevelUps(EventBattleReturnWork *work, EventBattleReturnParam *prm);
-static void EventBattleReturn_PickupItems(PokeParty *party);
-static void EventBattleReturn_NaturalCure(PokeParty *party);
-static void EventBattleReturn_BurmyForms(EventBattleReturnParam *prm, PokeParty *party, u32 terrain);
-static u8 EventBattleReturn_GetBurmyTerrain(BtlFieldSituation *situation, HeapID heapId);
-static void EventBattleReturn_ShayminForms(EventBattleReturnParam *prm, PokeParty *party);
+static void EventBattleReturn_PickupItems(PokemonParty *party);
+static void EventBattleReturn_NaturalCure(PokemonParty *party);
+static void EventBattleReturn_BurmyForms(EventBattleReturnParam *prm, PokemonParty *party, u32 terrain);
+static u8 EventBattleReturn_GetBurmyTerrain(BattleFieldSituation *situation, HeapID heapId);
+static void EventBattleReturn_ShayminForms(EventBattleReturnParam *prm, PokemonParty *party);
 static void EventBattleReturn_HealBall(PartyPkm *pkm);
 
 // Pickup's chances, in percent, cumulative: an item of sPickupItems from the slot for the level onwards
@@ -156,12 +156,12 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
     EventBattleReturnWork *work = data;
     EventBattleReturnParam *prm = param;
     BOOL procRunning;
-    PokeParty *party;
+    PokemonParty *party;
     PlayerInfo *playerInfo;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     BoxSaveAccessor *boxes;
     s32 money;
-    MsgData *messageData;
+    MessageData *messageData;
     PlayerState *playerState;
     u32 metKind;
     BOOL nationalDex;
@@ -169,7 +169,7 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
     int box;
     int slot;
     BOOL nickname;
-    StrBuf *oldName;
+    StringBuf *oldName;
     u16 species;
     u32 evolveSlot;
     PartyPkm *pkm;
@@ -370,8 +370,8 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
 
 // Marks the party slots whose Pokémon gained a level in the battle, which may evolve
 static void EventBattleReturn_CheckLevelUps(EventBattleReturnWork *work, EventBattleReturnParam *prm) {
-    BtlSetup *setup = prm->setup;
-    PokeParty *party;
+    BattleSetup *setup = prm->setup;
+    PokemonParty *party;
     int count;
     int i;
     u32 levelBefore;
@@ -401,7 +401,7 @@ static void EventBattleReturn_CheckLevelUps(EventBattleReturnWork *work, EventBa
 }
 
 // Pickup and Honey Gather
-static void EventBattleReturn_PickupItems(PokeParty *party) {
+static void EventBattleReturn_PickupItems(PokemonParty *party) {
     int i;
     int j;
     PartyPkm *pkm;
@@ -450,7 +450,7 @@ static void EventBattleReturn_PickupItems(PokeParty *party) {
 }
 
 // Natural Cure cures the party's status after the battle
-static void EventBattleReturn_NaturalCure(PokeParty *party) {
+static void EventBattleReturn_NaturalCure(PokemonParty *party) {
     int i;
     PartyPkm *pkm;
     u16 species;
@@ -467,7 +467,7 @@ static void EventBattleReturn_NaturalCure(PokeParty *party) {
 }
 
 // Changes the form of each Burmy that appeared in the battle for the battle's terrain
-static void EventBattleReturn_BurmyForms(EventBattleReturnParam *prm, PokeParty *party, u32 terrain) {
+static void EventBattleReturn_BurmyForms(EventBattleReturnParam *prm, PokemonParty *party, u32 terrain) {
     int i;
 
     if (prm->setup->battleType == BTL_TYPE_FACILITY || prm->setup->battleType == BTL_TYPE_COMM) {
@@ -481,7 +481,7 @@ static void EventBattleReturn_BurmyForms(EventBattleReturnParam *prm, PokeParty 
 }
 
 // The terrain Burmy changes its form for, from the battle's background
-static u8 EventBattleReturn_GetBurmyTerrain(BtlFieldSituation *situation, HeapID heapId) {
+static u8 EventBattleReturn_GetBurmyTerrain(BattleFieldSituation *situation, HeapID heapId) {
     BattleBgData *data = GFL_ArcSystemReadHeapNew(ARCID_BATTLE_BG_DATA, 0, heapId);
     u8 terrain = data[situation->env.bgType].burmyTerrain[situation->env.terrain];
 
@@ -490,7 +490,7 @@ static u8 EventBattleReturn_GetBurmyTerrain(BtlFieldSituation *situation, HeapID
 }
 
 // Registers each Shaymin that appeared in the battle in the Pokédex again, for its form
-static void EventBattleReturn_ShayminForms(EventBattleReturnParam *prm, PokeParty *party) {
+static void EventBattleReturn_ShayminForms(EventBattleReturnParam *prm, PokemonParty *party) {
     int i;
     PartyPkm *pkm;
 

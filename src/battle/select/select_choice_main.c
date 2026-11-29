@@ -87,7 +87,7 @@ enum {
 };
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     u8 dirty;
 } BattleChoiceWindow;
 
@@ -179,9 +179,9 @@ static BOOL BattleChoiceMain_ReadInput(BattleChoiceWork *work);
 static void BattleChoiceMain_LoadGraphics(BattleChoiceWork *work, int layout);
 static void BattleChoiceMain_CreateWindows(BattleChoiceWork *work, int layout);
 static void BattleChoiceMain_FreeWindows(BattleChoiceWork *work);
-static void BattleChoiceMain_PrintText(BattleChoiceWork *work, u32 window, int x, int y, StrBuf *str, u32 align,
+static void BattleChoiceMain_PrintText(BattleChoiceWork *work, u32 window, int x, int y, StringBuf *str, u32 align,
                                        u16 color);
-static u16 BattleChoiceMain_GetAlignOffset(StrBuf *str, Font *font, u32 align);
+static u16 BattleChoiceMain_GetAlignOffset(StringBuf *str, Font *font, u32 align);
 static void BattleChoiceMain_UpdatePrint(BattleChoiceWork *work);
 static s32 BattleChoiceMain_GetTouched(BattleChoiceWork *work, int layout);
 static void BattleChoiceMain_PrintChoices(BattleChoiceWork *work);
@@ -699,7 +699,7 @@ static void BattleChoiceMain_FreeWindows(BattleChoiceWork *work) {
     }
 }
 
-static void BattleChoiceMain_PrintText(BattleChoiceWork *work, u32 window, int x, int y, StrBuf *str, u32 align,
+static void BattleChoiceMain_PrintText(BattleChoiceWork *work, u32 window, int x, int y, StringBuf *str, u32 align,
                                        u16 color) {
     u16 offset = BattleChoiceMain_GetAlignOffset(str, work->param->font, align);
     PrintQueue *printQueue = work->printQueue;
@@ -709,7 +709,7 @@ static void BattleChoiceMain_PrintText(BattleChoiceWork *work, u32 window, int x
     work->windows[window].dirty = TRUE;
 }
 
-static u16 BattleChoiceMain_GetAlignOffset(StrBuf *str, Font *font, u32 align) {
+static u16 BattleChoiceMain_GetAlignOffset(StringBuf *str, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
         return GFL_FontGetBlockWidth(str, font, 0);
     }

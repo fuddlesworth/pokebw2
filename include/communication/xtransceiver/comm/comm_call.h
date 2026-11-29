@@ -8,13 +8,13 @@
 // The Xtransceiver's calls: the list of the machines nearby, joining one's call or calling up to three, and waiting
 // for an answer
 
-CtvtCall *XtransceiverCommCall_Create(CommTvtWork *sys, HeapID heapId);
-void XtransceiverCommCall_Delete(CommTvtWork *sys, CtvtCall *call);
-void XtransceiverCommCall_Enter(CommTvtWork *sys, CtvtCall *call);
-void XtransceiverCommCall_Leave(CommTvtWork *sys, CtvtCall *call);
+XtransceiverCommCall *XtransceiverCommCall_Create(CommXtransceiverWork *sys, HeapID heapId);
+void XtransceiverCommCall_Delete(CommXtransceiverWork *sys, XtransceiverCommCall *call);
+void XtransceiverCommCall_Enter(CommXtransceiverWork *sys, XtransceiverCommCall *call);
+void XtransceiverCommCall_Leave(CommXtransceiverWork *sys, XtransceiverCommCall *call);
 // Returns the mode to go on to, COMM_XTRANSCEIVER_MODE_CALL to stay
-int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call);
+int XtransceiverCommCall_Main(CommXtransceiverWork *sys, XtransceiverCommCall *call);
 // Whether mac is a machine of the list that runs Black or White
-BOOL XtransceiverCommCall_IsBlackWhite(CommTvtWork *sys, CtvtCall *call, const u8 *mac);
+BOOL XtransceiverCommCall_IsBlackWhite(CommXtransceiverWork *sys, XtransceiverCommCall *call, const u8 *mac);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_CALL_H

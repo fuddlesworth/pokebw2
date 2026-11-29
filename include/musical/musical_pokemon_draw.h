@@ -38,10 +38,10 @@ typedef struct {
     BOOL active;
     // Whether it shows its front rather than its back
     BOOL isFront;
-    MusicalMcss *multiCellSprite;
-    MusicalMcss *front;
+    MusicalMultiCellSprite *multiCellSprite;
+    MusicalMultiCellSprite *front;
     // NULL when it has no back
-    MusicalMcss *back;
+    MusicalMultiCellSprite *back;
     MusicalPokemonDrawEquipPosition equips[MUSICAL_POKEMON_DRAW_EQUIP_MAX];
     // The offsets of its marker cells of kinds 4 and 5, and whether they were drawn
     VecFx32 markPosition4;
@@ -50,19 +50,20 @@ typedef struct {
     BOOL markValid5;
 } MusicalPokemonDraw;
 
-struct MusPokeDrawSys {
+struct MusicalPokemonDrawSystem {
     HeapID heapId;
-    MusicalMcssSys *multiCellSpriteSystem;
+    MusicalMultiCellSpriteSystem *multiCellSpriteSystem;
     MusicalPokemonDraw pokes[8];
 };
 
-MusPokeDrawSys *MusicalPokemonDraw_InitSystem(HeapID heapId);
-void MusicalPokemonDraw_TermSystem(MusPokeDrawSys *sys);
-void MusicalPokemonDraw_UpdateSystem(MusPokeDrawSys *sys);
-void MusicalPokemonDraw_DrawSystem(MusPokeDrawSys *sys);
+MusicalPokemonDrawSystem *MusicalPokemonDraw_InitSystem(HeapID heapId);
+void MusicalPokemonDraw_TermSystem(MusicalPokemonDrawSystem *sys);
+void MusicalPokemonDraw_UpdateSystem(MusicalPokemonDrawSystem *sys);
+void MusicalPokemonDraw_DrawSystem(MusicalPokemonDrawSystem *sys);
 // Adds a Pokémon, and its back as well when withBack is set
-MusicalPokemonDraw *MusicalPokemonDraw_AddPokemon(MusPokeDrawSys *sys, MusicalPoke *musicalPokemon, BOOL withBack);
-void MusicalPokemonDraw_DelPokemon(MusPokeDrawSys *sys, MusicalPokemonDraw *pokemon);
+MusicalPokemonDraw *MusicalPokemonDraw_AddPokemon(MusicalPokemonDrawSystem *sys, MusicalPokemon *musicalPokemon,
+                                                  BOOL withBack);
+void MusicalPokemonDraw_DelPokemon(MusicalPokemonDrawSystem *sys, MusicalPokemonDraw *pokemon);
 void MusicalPokemonDraw_SetPosition(MusicalPokemonDraw *pokemon, VecFx32 *pos);
 void MusicalPokemonDraw_SetScale(MusicalPokemonDraw *pokemon, VecFx32 *scale);
 void MusicalPokemonDraw_SetRotation(MusicalPokemonDraw *pokemon, u16 rotation);
@@ -75,8 +76,8 @@ void MusicalPokemonDraw_ChangeAnim(MusicalPokemonDraw *pokemon, u16 anim);
 void MusicalPokemonDraw_TurnAround(MusicalPokemonDraw *pokemon);
 void MusicalPokemonDraw_SetFront(MusicalPokemonDraw *pokemon, BOOL front);
 void MusicalPokemonDraw_SetFlip(MusicalPokemonDraw *pokemon, BOOL flip);
-void MusicalPokemonDraw_SetTexBase(MusPokeDrawSys *sys, u32 base);
-void MusicalPokemonDraw_SetPlttBase(MusPokeDrawSys *sys, u32 base);
+void MusicalPokemonDraw_SetTexBase(MusicalPokemonDrawSystem *sys, u32 base);
+void MusicalPokemonDraw_SetPlttBase(MusicalPokemonDrawSystem *sys, u32 base);
 MusicalPokemonDrawEquipPosition *MusicalPokemonDraw_GetEquipPosition(MusicalPokemonDraw *pokemon, int pos);
 VecFx32 *MusicalPokemonDraw_GetMarkPosition4(MusicalPokemonDraw *pokemon);
 VecFx32 *MusicalPokemonDraw_GetMarkPosition5(MusicalPokemonDraw *pokemon);

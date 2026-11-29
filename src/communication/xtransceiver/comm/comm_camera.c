@@ -56,7 +56,7 @@ typedef struct {
     XtransceiverCommRect target;
 } XtransceiverCommCameraWindow;
 
-struct CtvtCamera {
+struct XtransceiverCommCamera {
     HeapID heapId;
     u8 *screen;
     // The pictures for a member without a camera, for the normal and the zoomed screen
@@ -84,8 +84,8 @@ static void XtransceiverCommCamera_SetWindowRect(XtransceiverCommCameraWindow *w
                                                  u16 height);
 static void XtransceiverCommCamera_SetWindowTarget(XtransceiverCommCameraWindow *window, u16 x, u16 y, u16 width,
                                                    u16 height);
-static BOOL XtransceiverCommCamera_MoveWindow(CtvtCamera *work, XtransceiverCommCameraWindow *window);
-static BOOL XtransceiverCommCamera_MoveCoord(CtvtCamera *work, u16 *cur, u16 *target);
+static BOOL XtransceiverCommCamera_MoveWindow(XtransceiverCommCamera *work, XtransceiverCommCameraWindow *window);
+static BOOL XtransceiverCommCamera_MoveCoord(XtransceiverCommCamera *work, u16 *cur, u16 *target);
 
 const u16 sCameraRotations[4] = { 0, 0x80, 0x40, 0xc0 };
 
@@ -107,9 +107,9 @@ static const u32 sPictureSizes[] = {
     [CTDM_QUAD] = 128 * 96 * 2,
 };
 
-CtvtCamera *XtransceiverCommCamera_Create(CommTvtWork *sys, HeapID heapId) {
+XtransceiverCommCamera *XtransceiverCommCamera_Create(CommXtransceiverWork *sys, HeapID heapId) {
     u8 i;
-    CtvtCamera *work = GFL_HeapAllocate(heapId, sizeof(CtvtCamera), TRUE, "ctvt_camera.c", 103);
+    XtransceiverCommCamera *work = GFL_HeapAllocate(heapId, sizeof(XtransceiverCommCamera), TRUE, "ctvt_camera.c", 103);
     ArcTool *arc = CommXtransceiver_GetArc(sys);
 
     if (CommXtransceiver_IsCameraEnabled() == TRUE) {
@@ -155,7 +155,7 @@ CtvtCamera *XtransceiverCommCamera_Create(CommTvtWork *sys, HeapID heapId) {
     return work;
 }
 
-void XtransceiverCommCamera_Delete(CommTvtWork *sys, CtvtCamera *work) {
+void XtransceiverCommCamera_Delete(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     MtxFx22 mtx;
 
     mtx._00 = FX_Inv(FX32_ONE);
@@ -176,7 +176,7 @@ void XtransceiverCommCamera_Delete(CommTvtWork *sys, CtvtCamera *work) {
     GFL_HeapFree(work);
 }
 
-void XtransceiverCommCamera_Update(CommTvtWork *sys, CtvtCamera *work) {
+void XtransceiverCommCamera_Update(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     u8 i;
 
     if (work->redrawAll == FALSE) {
@@ -197,11 +197,11 @@ void XtransceiverCommCamera_Update(CommTvtWork *sys, CtvtCamera *work) {
     }
 }
 
-void XtransceiverCommCamera_Draw(CommTvtWork *sys, CtvtCamera *work) {
+void XtransceiverCommCamera_Draw(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     MtxFx22 mtx;
     int displayMode = CommXtransceiver_GetDisplayMode(sys);
     BOOL zoomed = CommXtransceiver_IsZoomed(sys);
-    CtvtComm *comm = CommXtransceiver_GetComm(sys);
+    XtransceiverCommComm *comm = CommXtransceiver_GetComm(sys);
     u8 i;
     u8 count;
     int pos;
@@ -347,13 +347,13 @@ void XtransceiverCommCamera_Draw(CommTvtWork *sys, CtvtCamera *work) {
     }
 }
 
-void XtransceiverCommCamera_StopCamera(CommTvtWork *sys, CtvtCamera *work) {
+void XtransceiverCommCamera_StopCamera(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     if (CommXtransceiver_IsCameraEnabled() == TRUE) {
         CameraSystem_Stop(work->camera);
     }
 }
 
-BOOL XtransceiverCommCamera_IsSoundDone(CommTvtWork *sys, CtvtCamera *work) {
+BOOL XtransceiverCommCamera_IsSoundDone(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     if (CommXtransceiver_IsCameraEnabled() == TRUE) {
         return CameraSystem_IsSoundDone(work->camera);
     }
@@ -361,8 +361,8 @@ BOOL XtransceiverCommCamera_IsSoundDone(CommTvtWork *sys, CtvtCamera *work) {
 }
 
 static void XtransceiverCommCamera_OnFrame(void *frame, void *data) {
-    CommTvtWork *sys = data;
-    CtvtCamera *work = CommXtransceiver_GetCamera(sys);
+    CommXtransceiverWork *sys = data;
+    XtransceiverCommCamera *work = CommXtransceiver_GetCamera(sys);
     int displayMode = CommXtransceiver_GetDisplayMode(sys);
     BOOL zoomed = CommXtransceiver_IsZoomed(sys);
     int left;
@@ -416,11 +416,11 @@ static void XtransceiverCommCamera_OnFrame(void *frame, void *data) {
     }
 }
 
-void XtransceiverCommCamera_SetDirty(CommTvtWork *sys, CtvtCamera *work, u8 member) {
+void XtransceiverCommCamera_SetDirty(CommXtransceiverWork *sys, XtransceiverCommCamera *work, u8 member) {
     work->dirtyMask |= 1 << member;
 }
 
-void XtransceiverCommCamera_ClearDirty(CommTvtWork *sys, CtvtCamera *work, u8 member) {
+void XtransceiverCommCamera_ClearDirty(CommXtransceiverWork *sys, XtransceiverCommCamera *work, u8 member) {
     if (work->redrawAll == FALSE) {
         u32 bit = 1 << member;
 
@@ -430,8 +430,9 @@ void XtransceiverCommCamera_ClearDirty(CommTvtWork *sys, CtvtCamera *work, u8 me
     }
 }
 
-void XtransceiverCommCamera_Redraw(CommTvtWork *sys, CtvtCamera *work, BOOL startOpening, BOOL updateDisplay) {
-    CtvtComm *comm = CommXtransceiver_GetComm(sys);
+void XtransceiverCommCamera_Redraw(CommXtransceiverWork *sys, XtransceiverCommCamera *work, BOOL startOpening,
+                                   BOOL updateDisplay) {
+    XtransceiverCommComm *comm = CommXtransceiver_GetComm(sys);
     u8 i;
 
     work->redrawAll = TRUE;
@@ -453,11 +454,11 @@ void XtransceiverCommCamera_Redraw(CommTvtWork *sys, CtvtCamera *work, BOOL star
     }
 }
 
-BOOL XtransceiverCommCamera_IsRedrawing(CommTvtWork *sys, CtvtCamera *work) {
+BOOL XtransceiverCommCamera_IsRedrawing(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     return work->redrawAll;
 }
 
-u16 XtransceiverCommCamera_GetWidth(CommTvtWork *sys, CtvtCamera *work) {
+u16 XtransceiverCommCamera_GetWidth(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     int displayMode = CommXtransceiver_GetDisplayMode(sys);
 
     if (CommXtransceiver_IsZoomed(sys) == FALSE) {
@@ -466,7 +467,7 @@ u16 XtransceiverCommCamera_GetWidth(CommTvtWork *sys, CtvtCamera *work) {
     return sPictureWidths[displayMode] / 2;
 }
 
-u16 XtransceiverCommCamera_GetHeight(CommTvtWork *sys, CtvtCamera *work) {
+u16 XtransceiverCommCamera_GetHeight(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     int displayMode = CommXtransceiver_GetDisplayMode(sys);
 
     if (CommXtransceiver_IsZoomed(sys) == FALSE) {
@@ -475,11 +476,11 @@ u16 XtransceiverCommCamera_GetHeight(CommTvtWork *sys, CtvtCamera *work) {
     return sPictureHeights[displayMode] / 2;
 }
 
-void *XtransceiverCommCamera_GetOwnPicture(CommTvtWork *sys, CtvtCamera *work) {
+void *XtransceiverCommCamera_GetOwnPicture(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     return XtransceiverCommCamera_GetPicture(sys, work, CommXtransceiver_GetSelfIndex(sys));
 }
 
-void *XtransceiverCommCamera_GetPicture(CommTvtWork *sys, CtvtCamera *work, u8 member) {
+void *XtransceiverCommCamera_GetPicture(CommXtransceiverWork *sys, XtransceiverCommCamera *work, u8 member) {
     u32 size = XtransceiverCommCamera_GetPictureSize(sys, work);
 
     if (CommXtransceiver_GetDisplayMode(sys) == CTDM_DOUBLE && member != 0) {
@@ -488,7 +489,7 @@ void *XtransceiverCommCamera_GetPicture(CommTvtWork *sys, CtvtCamera *work, u8 m
     return work->screen + size * member;
 }
 
-u32 XtransceiverCommCamera_GetPictureSize(CommTvtWork *sys, CtvtCamera *work) {
+u32 XtransceiverCommCamera_GetPictureSize(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     int displayMode = CommXtransceiver_GetDisplayMode(sys);
 
     if (CommXtransceiver_IsZoomed(sys) == FALSE) {
@@ -515,7 +516,7 @@ static void XtransceiverCommCamera_SetWindowTarget(XtransceiverCommCameraWindow 
     window->target.height = height;
 }
 
-static BOOL XtransceiverCommCamera_MoveWindow(CtvtCamera *work, XtransceiverCommCameraWindow *window) {
+static BOOL XtransceiverCommCamera_MoveWindow(XtransceiverCommCamera *work, XtransceiverCommCameraWindow *window) {
     u32 moved;
 
     if (window->moving == TRUE) {
@@ -537,7 +538,7 @@ static BOOL XtransceiverCommCamera_MoveWindow(CtvtCamera *work, XtransceiverComm
     return FALSE;
 }
 
-static BOOL XtransceiverCommCamera_MoveCoord(CtvtCamera *work, u16 *cur, u16 *target) {
+static BOOL XtransceiverCommCamera_MoveCoord(XtransceiverCommCamera *work, u16 *cur, u16 *target) {
     u8 speed = work->zoomed == TRUE ? 4 : 8;
 
     if (*cur < *target) {
@@ -559,7 +560,7 @@ static BOOL XtransceiverCommCamera_MoveCoord(CtvtCamera *work, u16 *cur, u16 *ta
     return FALSE;
 }
 
-void XtransceiverCommCamera_SetWindow(CommTvtWork *sys, CtvtCamera *work, u8 member) {
+void XtransceiverCommCamera_SetWindow(CommXtransceiverWork *sys, XtransceiverCommCamera *work, u8 member) {
     int displayMode = CommXtransceiver_GetDisplayMode(sys);
     int pos = member;
 
@@ -626,40 +627,40 @@ void XtransceiverCommCamera_SetWindow(CommTvtWork *sys, CtvtCamera *work, u8 mem
     work->windows[member].moving = TRUE;
 }
 
-void XtransceiverCommCamera_MarkWindow(CommTvtWork *sys, CtvtCamera *work, u8 member) {
+void XtransceiverCommCamera_MarkWindow(CommXtransceiverWork *sys, XtransceiverCommCamera *work, u8 member) {
     work->windows[member].slide = TRUE;
     work->windows[member].playSE = TRUE;
 }
 
-BOOL XtransceiverCommCamera_IsWindowMoving(CommTvtWork *sys, CtvtCamera *work, u8 member) {
+BOOL XtransceiverCommCamera_IsWindowMoving(CommXtransceiverWork *sys, XtransceiverCommCamera *work, u8 member) {
     return work->windows[member].moving;
 }
 
-void XtransceiverCommCamera_SetEffect(CommTvtWork *sys, CtvtCamera *work, CAMERAEffect effect) {
+void XtransceiverCommCamera_SetEffect(CommXtransceiverWork *sys, XtransceiverCommCamera *work, CAMERAEffect effect) {
     if (CommXtransceiver_IsCameraEnabled() == TRUE) {
         CAMERA_I2CEffectEx(CAMERA_SELECT_BOTH, CAMERA_CONTEXT_BOTH, effect);
     }
 }
 
-void XtransceiverCommCamera_StartRecording(CommTvtWork *sys, CtvtCamera *work) {
+void XtransceiverCommCamera_StartRecording(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     if (CommXtransceiver_IsCameraEnabled() == TRUE) {
         CameraSystem_PlayVideoStartSound(work->camera);
         work->recording = TRUE;
     }
 }
 
-void XtransceiverCommCamera_EndRecording(CommTvtWork *sys, CtvtCamera *work) {
+void XtransceiverCommCamera_EndRecording(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     if (CommXtransceiver_IsCameraEnabled() == TRUE && work->recording == TRUE && work->recordingEnded == FALSE) {
         CameraSystem_PlayVideoEndSound(work->camera);
         work->recordingEnded = TRUE;
     }
 }
 
-CameraSystem *XtransceiverCommCamera_GetCameraSystem(CommTvtWork *sys, CtvtCamera *work) {
+CameraSystem *XtransceiverCommCamera_GetCameraSystem(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     return work->camera;
 }
 
-void XtransceiverCommCamera_Restart(CommTvtWork *sys, CtvtCamera *work) {
+void XtransceiverCommCamera_Restart(CommXtransceiverWork *sys, XtransceiverCommCamera *work) {
     u8 i;
 
     if (CommXtransceiver_IsCameraEnabled() == TRUE) {

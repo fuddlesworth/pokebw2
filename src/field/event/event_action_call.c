@@ -58,14 +58,14 @@ enum {
 
 GameEventReturnCode EventActionCall_Callback(GameEvent *event, u32 *state, void *data) {
     EventActionCallWork *work = data;
-    MMSys *mmSystem = Field_GetActorSystem(work->field);
+    MMSystem *mmSystem = Field_GetActorSystem(work->field);
     switch (*state) {
     case EVENT_ACTION_CALL_STEP_CREATE_TASK: {
         FieldActor *actor = EventActionCall_FindActor(mmSystem, work->actorId);
         if (actor == NULL) {
             return GAMEEVENT_DONE;
         }
-        FieldAcmdTCB *task = FieldActionCommandTCB_Create(actor, work->action);
+        FieldActionCommandTCB *task = FieldActionCommandTCB_Create(actor, work->action);
         EventActionCall_AddTCB(work, task);
         (*state)++;
         break;
@@ -111,7 +111,7 @@ GameEvent *CallMoveOneTileFrontEvent(GameSystem *gsys, Field *field) {
     return EventActionCall_Create(gsys, field, ACTOR_UID_PLAYER, queue);
 }
 
-FieldActor *EventActionCall_FindActor(MMSys *mmSystem, u16 actorId) {
+FieldActor *EventActionCall_FindActor(MMSystem *mmSystem, u16 actorId) {
     FieldActor *actor;
 
     if (actorId == ACTOR_UID_FOLLOWER) {
@@ -130,7 +130,7 @@ void EventActionCall_ClearTCBs(EventActionCallWork *work) {
     }
 }
 
-void EventActionCall_AddTCB(EventActionCallWork *work, FieldAcmdTCB *task) {
+void EventActionCall_AddTCB(EventActionCallWork *work, FieldActionCommandTCB *task) {
     int i;
     for (i = 0; i < 8; i++) {
         if (work->tasks[i] == NULL) {
@@ -265,7 +265,7 @@ GameEvent *EventActorLinearMove_Create(GameSystem *gsys, FieldActor *actor, cons
     return event;
 }
 
-FieldAcmdTCB *FieldActionCommandTCB_CreateWalkOneTile(FieldActor *actor, u32 direction) {
+FieldActionCommandTCB *FieldActionCommandTCB_CreateWalkOneTile(FieldActor *actor, u32 direction) {
     const u32 *queue;
     switch (direction) {
     case DIR_UP:

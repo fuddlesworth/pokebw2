@@ -26,7 +26,7 @@
 #define GRID_CENTER(n) ((n) * FX32_CONST(16) + FX32_CONST(8))
 #define GRID_HEIGHT(n) ((n) * FX32_CONST(8))
 
-static BOOL FindSpecialTransferPkm(PokeParty *party, u16 species, u16 move, u8 form, u32 kind, u16 *slot,
+static BOOL FindSpecialTransferPkm(PokemonParty *party, u16 species, u16 move, u8 form, u32 kind, u16 *slot,
                                    PlayerInfo *playerInfo);
 
 BOOL ScriptCommand_SpecialPokemonGimmick_SpecialPokemonJump(VM *vm, FieldScriptEnv *env) {
@@ -105,7 +105,7 @@ BOOL ScriptCommand_SpecialPokemonGimmick_SpecialPokemonWaitFrame(VM *vm, FieldSc
 
 BOOL ScriptCommand_SpecialPokemonGimmick_PokemonPartyFindEx(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
     u16 species = ScriptReadAny(vm, env);
     u16 checkMove = ScriptReadAny(vm, env);
@@ -165,7 +165,7 @@ BOOL ScriptCommand_SpecialPokemonGimmick_PokemonPartyFindEx(VM *vm, FieldScriptE
 }
 
 // Finds the first Pokémon of the species given at the event of the kind, that doesn't know the move and is of the form
-static BOOL FindSpecialTransferPkm(PokeParty *party, u16 species, u16 move, u8 form, u32 kind, u16 *slot,
+static BOOL FindSpecialTransferPkm(PokemonParty *party, u16 species, u16 move, u8 form, u32 kind, u16 *slot,
                                    PlayerInfo *playerInfo) {
     BOOL found;
     int count = PokemonParty_GetPkmCount(party);
@@ -197,7 +197,7 @@ static BOOL FindSpecialTransferPkm(PokeParty *party, u16 species, u16 move, u8 f
 
 BOOL ScriptCommand_SpecialPokemonGimmick_SetSpecialTransferUsed(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
     u16 species = ScriptReadAny(vm, env);
     u16 slot = ScriptReadAny(vm, env);
@@ -225,7 +225,8 @@ BOOL ScriptCommand_SpecialPokemonGimmick_SetSpecialTransferUsed(VM *vm, FieldScr
 }
 
 BOOL ScriptCommand_SpecialPokemonGimmick_ReadSaveByte(VM *vm, FieldScriptEnv *env) {
-    EncountSave *encounterSave = SaveControl_GetEncounterSave(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
+    EncounterSave *encounterSave =
+        SaveControl_GetEncounterSave(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
     u8 index = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
 

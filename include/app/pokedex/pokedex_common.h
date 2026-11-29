@@ -142,12 +142,12 @@ typedef struct {
 
 // Loads the species of the Pokédex's list, in the regional or the national order, and returns how many of its first
 // entries to show: up to the last that the player has seen
-u32 PokedexCommon_CreateList(PokeDexSave *pokedex, u16 **list, HeapID heapId);
+u32 PokedexCommon_CreateList(PokemonDexSave *pokedex, u16 **list, HeapID heapId);
 // Makes the Pokédex's last species one that the list has seen, if it is not
-void PokedexCommon_SelectSeen(PokeDexSave *pokedex, const u16 *list, u16 count);
+void PokedexCommon_SelectSeen(PokemonDexSave *pokedex, const u16 *list, u16 count);
 // Whether the list starts with its first entry, the Pokédex's first species, which it hides before it is seen
-BOOL PokedexCommon_IsFirstShown(PokeDexSave *pokedex);
-void PokedexCommon_InitCriteria(PokeDexSave *pokedex, PokedexSearchCriteria *criteria);
+BOOL PokedexCommon_IsFirstShown(PokemonDexSave *pokedex);
+void PokedexCommon_InitCriteria(PokemonDexSave *pokedex, PokedexSearchCriteria *criteria);
 // Wipe in and wipe out of the Pokédex's screens
 void PokedexCommon_WipeIn(HeapID heapId);
 void PokedexCommon_WipeOut(HeapID heapId);
@@ -156,7 +156,7 @@ void PokedexCommon_ScrollBGs(u8 bg1, u8 bg2, int *timer);
 CellActor *PokedexCommon_CreateActor(CellActorUnit *unit, const PokedexActorTemplate *template, HeapID heapId);
 // The species of the habitat that the player chose, for the season and the kind of habitat that it shows. Returns
 // their number
-u32 PokedexCommon_LoadHabitatSpecies(PokeDexSave *pokedex, PokedexHabitatSave *habitat, u16 **list, HeapID heapId);
+u32 PokedexCommon_LoadHabitatSpecies(PokemonDexSave *pokedex, PokedexHabitatSave *habitat, u16 **list, HeapID heapId);
 // Builds the list of the areas that the habitat screen shows, or if current only the one that the habitat is on
 void PokedexCommon_BuildHabitatList(PokedexHabitatSave *habitat, PokedexHabitatListParam *param, BOOL current);
 void PokedexCommon_BuildHabitatSummary(PokedexHabitatSave *habitat, PokedexHabitatSummaryParam *param);

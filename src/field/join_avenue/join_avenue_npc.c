@@ -28,9 +28,9 @@ enum {
 };
 
 struct JoinAvenueNPC {
-    ResortBinary *table;
+    JoinAvenueBinary *table;
     u32 unk4;
-    ResortBinary *texts;
+    JoinAvenueBinary *texts;
     JoinAvenueNPCSetup setup;
     BOOL eventRunning;
     u32 count;

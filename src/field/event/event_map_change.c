@@ -354,7 +354,7 @@ GameEventReturnCode EventFieldContinue_Callback(GameEvent *event, u32 *state, vo
             GameBeacon_SetZone(next->zoneId, gameData);
         } else {
             s32 cacheIdx;
-            MMSys *mmSystem;
+            MMSystem *mmSystem;
 
             FieldMapControl_LoadZone(gsys, work->zoneId);
             GameData_UpdatePartyForTimeOfDay(gameData);
@@ -409,7 +409,7 @@ GameEvent *EventFieldContinue_Create(GameSystem *gsys, GameSystemProcData *procD
     EventWork *eventWork;
     SaveControl *save;
     AdventureSave *adventure;
-    PokeParty *party;
+    PokemonParty *party;
     TrainerCardSave *trainerCard;
 
     work->gsys = gsys;
@@ -518,7 +518,7 @@ GameEventReturnCode EventMapChangeCore_Callback(GameEvent *event, u32 *state, vo
     GameSystem *gsys = work->gsys;
     GameData *gameData = work->gameData;
     Field *field = work->field;
-    GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
 
     switch (*state) {
     case CORE_CLOSE_FIELD: {
@@ -557,7 +557,7 @@ GameEventReturnCode EventMapChangeCore_Callback(GameEvent *event, u32 *state, vo
         if (work->canChangeSeason && work->seasonChanged) {
             AdventureTime *adventureTime;
             u8 season;
-            PokeParty *party;
+            PokemonParty *party;
 
             Season_Set(gameData, work->season);
             adventureTime = getSaveAdventureTimeBlock(GameData_GetSaveControl(gameData));
@@ -1357,7 +1357,7 @@ GameEvent *EventEntralinkWarp_CreateOut(GameSystem *gsys) {
     Field *field = GSYS_GetField(gsys);
     ZoneSpawnInfo spawn = *GameData_GetEntralinkParentSpawnInfo(gameData);
     GameEvent *event = EventEntralinkWarp_Create(gsys, field, &spawn);
-    GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
 
     if (!GameCommSystem_BootCheck(comm)) {
         GameCommSystem_ClearCounter(comm);
@@ -1565,7 +1565,7 @@ void FieldMapControl_InitSpawn(GameSystem *gsys, ZoneSpawnInfo *next) {
     ZoneSpawnInfo spawn;
     u16 respawnLocation;
     s32 cacheIdx;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
 
     FieldStatus_SetNewLoadFlag(GameData_GetFieldStatus(gameData), TRUE);
     SetupZoneChangeSpawn(eventData, next, &spawn);
@@ -1615,7 +1615,7 @@ void CallSpawnAllZoneNPCs(GameData *gameData, const ZoneSpawnInfo *spawn) {
 
     if (count != 0) {
         EventWork *eventWork = GameData_GetEventWork(gameData);
-        MMSys *mmSystem = GameData_GetMMSystem(gameData);
+        MMSystem *mmSystem = GameData_GetMMSystem(gameData);
 
         SpawnAllZoneNPCs(mmSystem, GetZoneNPCs(eventData), spawn->zoneId, count, eventWork);
     }
@@ -1627,7 +1627,7 @@ void GameData_DeleteAllActors(GameData *gameData) {
 
 // Allocates a list of people while in Join Avenue and frees it elsewhere, then resets the people in it and in the save
 void GameData_UpdateJoinAvenueForZone(GameData *gameData, u16 zoneId) {
-    ResortWork *joinAvenueWork = GameData_GetJoinAvenueWork(gameData);
+    JoinAvenueWork *joinAvenueWork = GameData_GetJoinAvenueWork(gameData);
     JoinAvenuePersonList **personList;
 
     if (IsZoneJoinAvenue(zoneId) || IsZoneJoinAvenueSubZone(zoneId)) {
@@ -1679,7 +1679,7 @@ void GameData_UpdateJoinAvenueForZone(GameData *gameData, u16 zoneId) {
 
 // Sets flag 8 when the zone changed, which GameData_UpdateJoinAvenueForZone clears
 void GameData_UpdateZoneChangeFlag(GameData *gameData, u16 zoneId, u16 previousZoneId) {
-    ResortWork *joinAvenueWork = GameData_GetJoinAvenueWork(gameData);
+    JoinAvenueWork *joinAvenueWork = GameData_GetJoinAvenueWork(gameData);
 
     if (zoneId != previousZoneId) {
         JoinAvenueWork_Set(joinAvenueWork, 8, 1);
@@ -1868,7 +1868,7 @@ enum {
 
 GameEventReturnCode EventEntralinkWarpIn_Callback(GameEvent *event, u32 *state, void *data) {
     EventEntralinkWarp *work = data;
-    GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(work->gsys);
 
     switch (*state) {
     case ENTRALINK_IN_CHECK_ALLOWED: {
@@ -1946,7 +1946,7 @@ void GameData_AdjustPlayerStateOnDiveOut(GameData *gameData) {
 // reverting to Land Forme.
 void GameData_UpdatePartyForTimeOfDay(GameData *gameData) {
     SaveControl *save = GameData_GetSaveControl(gameData);
-    PokeParty *party = SaveControl_GetPokemonPartySave(save);
+    PokemonParty *party = SaveControl_GetPokemonPartySave(save);
     u8 season = GameData_GetSeason(gameData);
 
     ShayminForm_CheckNight(gameData, party, &getSaveAdventureTimeBlock(save)->time, season);

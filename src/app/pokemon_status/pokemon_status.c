@@ -26,8 +26,8 @@ GameProcFunctions PSTATUS_PROC_FUNCTIONS = { PokemonStatus_ProcInit, PokemonStat
 
 static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *arg) {
     PokemonStatusParam *param = data;
-    PStatusWork *work;
-    PokeParty *party;
+    PokemonStatusWork *work;
+    PokemonParty *party;
     PartyPkm *partyPkm;
     BoxPkm *boxPkm;
     u8 i;
@@ -35,8 +35,8 @@ static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void 
     switch (*state) {
     case 0:
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKEMON_STATUS, 0x50000);
-        work = GFL_ProcInitSubsystem(proc, sizeof(PStatusWork), HEAPID_POKEMON_STATUS);
-        MI_CpuFill8(work, 0, sizeof(PStatusWork));
+        work = GFL_ProcInitSubsystem(proc, sizeof(PokemonStatusWork), HEAPID_POKEMON_STATUS);
+        MI_CpuFill8(work, 0, sizeof(PokemonStatusWork));
         work->heapId = HEAPID_POKEMON_STATUS;
         if (param == NULL) {
             param = GFL_HeapAllocate(HEAPID_USER, sizeof(PokemonStatusParam), FALSE, "p_status.c", 77);
@@ -113,7 +113,7 @@ static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void 
 }
 
 static BOOL PokemonStatus_ProcExit(GameProc *proc, u32 *state, void *data, void *arg) {
-    PStatusWork *work = arg;
+    PokemonStatusWork *work = arg;
 
     if (PokemonStatus_Exit(work) == FALSE) {
         return FALSE;

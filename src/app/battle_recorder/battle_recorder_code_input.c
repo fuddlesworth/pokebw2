@@ -56,7 +56,8 @@ void BattleRecorderCodeInput_Exit(BattleRecorderCodeInputWork *work) {
 }
 
 BattleRecorderCodeInputParam *BattleRecorderCodeInputParam_Create(u32 heapId, u32 length, CellActorUnit *unit,
-                                                                  BrRes *res, BrBallEffect *ballEffect,
+                                                                  BattleRecorderResource *res,
+                                                                  BattleRecorderBallEffect *ballEffect,
                                                                   const int *blocks) {
     int i = 0;
     BattleRecorderCodeInputParam *param =

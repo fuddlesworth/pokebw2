@@ -21,17 +21,17 @@ enum {
 // The records' sums are capped at this
 #define JOIN_AVENUE_WORK_RECORD_MAX 999999999
 
-struct ResortWork {
+struct JoinAvenueWork {
     // 0 and 5: sums of records 0xc, 0x10 and 0x24, and of 0xd, 0x11 and 0x25. 1, 3, 6 and 7: records 0x1e, 0x16, 7
     // and 9. 2: records 0x7f and 0x80 summed. 4: TrainerCard_GetPasserbyCount of the trainer card. 8 is a flag the map
     // change sets
     u32 values[JOIN_AVENUE_WORK_VALUE_COUNT];
 };
 
-ResortWork *JoinAvenueWork_Create(HeapID heapId, SaveControl *save);
-void JoinAvenueWork_Free(ResortWork *work);
-void JoinAvenueWork_UpdateRecords(ResortWork *work, SaveControl *save);
-u32 JoinAvenueWork_Get(ResortWork *work, u32 index);
-void JoinAvenueWork_Set(ResortWork *work, u32 index, u32 value);
+JoinAvenueWork *JoinAvenueWork_Create(HeapID heapId, SaveControl *save);
+void JoinAvenueWork_Free(JoinAvenueWork *work);
+void JoinAvenueWork_UpdateRecords(JoinAvenueWork *work, SaveControl *save);
+u32 JoinAvenueWork_Get(JoinAvenueWork *work, u32 index);
+void JoinAvenueWork_Set(JoinAvenueWork *work, u32 index, u32 value);
 
 #endif // POKEBW2_SYSTEM_JOIN_AVENUE_JOIN_AVENUE_WORK_H

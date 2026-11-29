@@ -13,7 +13,7 @@
 #define WORLD_TOURNAMENT_SLOT_COUNT 3
 #define WORLD_TOURNAMENT_SLOT_NONE 0xff
 
-struct WbtSave {
+struct WorldTournamentSave {
     u16 counts[WORLD_TOURNAMENT_TOURNAMENT_COUNT];
     // A bit for each Trainer beaten
     u8 beaten[8];
@@ -23,14 +23,14 @@ struct WbtSave {
 
 // WorldTournamentSave_Init, which clears it, is declared in system/battle/battle_examination.h, whose block it is part
 // of
-WbtSave *TrialHouseSave_GetWorldTournamentSave(SaveControl *save);
-u16 WorldTournamentSave_GetCount(WbtSave *save, u32 tournament);
-void WorldTournamentSave_IncrementCount(WbtSave *save, u32 tournament);
+WorldTournamentSave *TrialHouseSave_GetWorldTournamentSave(SaveControl *save);
+u16 WorldTournamentSave_GetCount(WorldTournamentSave *save, u32 tournament);
+void WorldTournamentSave_IncrementCount(WorldTournamentSave *save, u32 tournament);
 // Sets the count of a tournament's slot, and a bit of the table of Trainers beaten
-void WorldTournamentSave_SetSlot(WbtSave *save, u8 index, u16 value);
-BOOL WorldTournamentSave_IsTrainerBeaten(WbtSave *worldTournament, int trainer);
-void WorldTournamentSave_SetTrainerBeaten(WbtSave *save, int trainer);
-u16 WorldTournamentSave_GetSlot(WbtSave *save, u8 index);
+void WorldTournamentSave_SetSlot(WorldTournamentSave *save, u8 index, u16 value);
+BOOL WorldTournamentSave_IsTrainerBeaten(WorldTournamentSave *worldTournament, int trainer);
+void WorldTournamentSave_SetTrainerBeaten(WorldTournamentSave *save, int trainer);
+u16 WorldTournamentSave_GetSlot(WorldTournamentSave *save, u8 index);
 // Whether the checksum of a downloaded tournament's extra save block holds
 BOOL WorldTournamentDownloadNetData_IsCRCValid(WorldTournamentDownloadNetData *download);
 

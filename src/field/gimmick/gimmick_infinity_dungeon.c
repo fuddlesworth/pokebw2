@@ -398,9 +398,9 @@ GameEvent *InfinityDungeon_CreateBattleEvent(GameSystem *gsys, Field *field, u8 
     BSubwayTrainer trainer;
     void *trainerData;
     const InfinityDungeonLevelRange *levels;
-    PokeParty *party;
-    PokeParty *battleParty;
-    BtlSetup *setup;
+    PokemonParty *party;
+    PokemonParty *battleParty;
+    BattleSetup *setup;
     int i;
     u8 partyCount;
 

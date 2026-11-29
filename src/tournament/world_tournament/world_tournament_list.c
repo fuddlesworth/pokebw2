@@ -172,19 +172,19 @@ typedef struct {
     WorldTournamentListGraphic *graphic;
     Font *font;
     PrintQueue *queue;
-    MsgData *messageData;
-    MsgData *unk7C;
+    MessageData *messageData;
+    MessageData *unk7C;
     u8 trainerActorCount;
     UIObjResource trainerResource;
     CellActor *trainerActors[ENTRANT_COUNT];
     WorldTournamentSetup *setup;
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     GFLBitmap *nameBitmaps[ENTRANT_COUNT];
     BmpOamActor *nameActors[ENTRANT_COUNT];
     PrintWindow windows[WINDOW_COUNT];
     PrintStream *stream;
     TCBExManager *tcbManager;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     KeyCursor *keyCursor;
     AppPrintSystemCommon printCommon;
     s32 mode;
@@ -289,7 +289,8 @@ static void WorldTournamentList_Sequence(WorldTournamentList *work);
 static void WorldTournamentList_SetTimer(WorldTournamentList *work, s32 timer, s32 frames);
 static s32 WorldTournamentList_TickTimer(WorldTournamentList *work, s32 timer);
 static void WorldTournamentList_CreateWindows(WorldTournamentList *work);
-static void WorldTournamentList_PrintTitle(WorldTournamentList *work, s32 window, s32 x, s32 y, StrBuf *stringBuffer);
+static void WorldTournamentList_PrintTitle(WorldTournamentList *work, s32 window, s32 x, s32 y,
+                                           StringBuf *stringBuffer);
 static void WorldTournamentList_FreeWindows(WorldTournamentList *work);
 static void WorldTournamentList_InitObjects(WorldTournamentList *work);
 static void WorldTournamentList_LoadObjResources(WorldTournamentList *work, u32 vramType,
@@ -825,7 +826,8 @@ static void WorldTournamentList_CreateWindows(WorldTournamentList *work) {
     }
 }
 
-static void WorldTournamentList_PrintTitle(WorldTournamentList *work, s32 window, s32 x, s32 y, StrBuf *stringBuffer) {
+static void WorldTournamentList_PrintTitle(WorldTournamentList *work, s32 window, s32 x, s32 y,
+                                           StringBuf *stringBuffer) {
     PrintStringAligned(&work->windows[window], work->queue, x, y, stringBuffer, work->font, TEXT_COLOR,
                        PRINT_ALIGN_CENTER);
     BmpWindow_FlushMap(work->windows[window].window);
@@ -1192,8 +1194,8 @@ static void WorldTournamentList_PrintMessage(WorldTournamentList *work, u32 mess
     s32 words = 0;
     s16 first;
     s16 second;
-    StrBuf *src;
-    BmpWin *window;
+    StringBuf *src;
+    BmpWindow *window;
 
     if ((work->messageFlags & MESSAGE_FLAG_TITLE) || (work->messageFlags & MESSAGE_FLAG_ENTRANTS)) {
         words = 1;

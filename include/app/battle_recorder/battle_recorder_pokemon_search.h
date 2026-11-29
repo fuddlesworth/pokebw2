@@ -19,16 +19,18 @@ enum {
     BATTLE_RECORDER_POKESEARCH_SELECT_DECIDE,
 };
 
-BrPokeSearch *BattleRecorderPokemonSearch_Init(PokeDexSave *pokedex, BrRes *res, CellActorUnit *unit, BmpOamSys *bmpoam,
-                                               BrFade *fade, BrBallEffect *ballMain, BrBallEffect *ballSub,
-                                               HeapID heapId);
-void BattleRecorderPokemonSearch_Exit(BrPokeSearch *p_work);
-void BattleRecorderPokemonSearch_Main(BrPokeSearch *p_work);
+BattleRecorderPokemonSearch *BattleRecorderPokemonSearch_Init(PokemonDexSave *pokedex, BattleRecorderResource *res,
+                                                              CellActorUnit *unit, BmpOamSystem *bmpoam,
+                                                              BattleRecorderFade *fade,
+                                                              BattleRecorderBallEffect *ballMain,
+                                                              BattleRecorderBallEffect *ballSub, HeapID heapId);
+void BattleRecorderPokemonSearch_Exit(BattleRecorderPokemonSearch *p_work);
+void BattleRecorderPokemonSearch_Main(BattleRecorderPokemonSearch *p_work);
 // TRUE once its text is printed
-BOOL BattleRecorderPokemonSearch_PrintMain(BrPokeSearch *p_work);
-void BattleRecorderPokemonSearch_StartUp(BrPokeSearch *p_work);
-void BattleRecorderPokemonSearch_CleanUp(BrPokeSearch *p_work);
+BOOL BattleRecorderPokemonSearch_PrintMain(BattleRecorderPokemonSearch *p_work);
+void BattleRecorderPokemonSearch_StartUp(BattleRecorderPokemonSearch *p_work);
+void BattleRecorderPokemonSearch_CleanUp(BattleRecorderPokemonSearch *p_work);
 // A BR_POKESEARCH_SELECT_*, with the species in species once one is decided
-u32 BattleRecorderPokemonSearch_GetSelect(const BrPokeSearch *cp_work, u16 *species);
+u32 BattleRecorderPokemonSearch_GetSelect(const BattleRecorderPokemonSearch *cp_work, u16 *species);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_POKEMON_SEARCH_H

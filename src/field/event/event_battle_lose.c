@@ -55,7 +55,7 @@ GameEvent *EventBattleLose_Create(GameSystem *gsys) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleLose_Callback, 12);
     BattleLoseData *data = GameEvent_GetData(event);
     data->gsys = gsys;
-    data->returnNonLeague = IsReturnLocationNonLeaguePokemonCen(gameData);
+    data->returnNonLeague = IsReturnLocationNonLeaguePokemonCenter(gameData);
     data->playerInfo = GetGameDataPlayerInfo(gameData);
     PleasureBoat_Free(GameData_GetPleasureBoatPtr(gameData));
     GSYS_SetGameCommPaused(gsys, 0);

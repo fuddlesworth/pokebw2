@@ -59,9 +59,9 @@ BOOL LiveBattleMatchIrc_SendPlayerData(LiveBattleMatchIrc *irc, WifiBattleMatchP
 // If the other machine's data came, sets *data to it and returns TRUE
 BOOL LiveBattleMatchIrc_TakePlayerData(LiveBattleMatchIrc *irc, void **data);
 // Sends the team picked, and then is TRUE once it is sent
-BOOL LiveBattleMatchIrc_SendParty(LiveBattleMatchIrc *irc, PokeParty *party);
+BOOL LiveBattleMatchIrc_SendParty(LiveBattleMatchIrc *irc, PokemonParty *party);
 // Copies the other player's team into party, and then is TRUE, once it has arrived
-BOOL LiveBattleMatchIrc_TakeParty(LiveBattleMatchIrc *irc, PokeParty *party);
+BOOL LiveBattleMatchIrc_TakeParty(LiveBattleMatchIrc *irc, PokemonParty *party);
 // Sends 4 bytes, the ready flag
 BOOL LiveBattleMatchIrc_SendReady(LiveBattleMatchIrc *irc, const u32 *flag);
 // If the other machine's 4 bytes came, copies them to *flag and returns TRUE

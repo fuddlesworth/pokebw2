@@ -17,7 +17,7 @@ typedef struct {
 } MusicalDistributionHeader;
 
 // The work that reads the block, or that writes a downloaded musical to it
-struct MusicalDistWork {
+struct MusicalDistributionWork {
     u16 heapId;
     // Whether the block was read
     BOOL loaded;

@@ -52,7 +52,7 @@ enum {
 #define PSTATUS_PARTY_INDEX_NONE 0xff
 
 typedef struct {
-    // A PartyPkm, a PokeParty or an array of BoxPkm, by dataType
+    // A PartyPkm, a PokemonParty or an array of BoxPkm, by dataType
     void *party;
     TrainerDataSave *trainerData;
     GameData *gameData;

@@ -8,7 +8,7 @@
         "$schema": { "type": "string", "description": "This schema, for editors" },
         "calls": {
             "type": "array", "minItems": 142, "maxItems": 142,
-            "description": "CALL_DATA_COUNT LocalTvtCallEntry: LocalXtransceiverCallData_GetEntry takes the first whose person and call count are the person's and the count of calls the save data has made with them",
+            "description": "CALL_DATA_COUNT LocalXtransceiverCallEntry: LocalXtransceiverCallData_GetEntry takes the first whose person and call count are the person's and the count of calls the save data has made with them",
             "items": {
                 "type": "object", "additionalProperties": false,
                 "required": [ "person", "call_count", "background", "zone", "listed", "greeting_message", "chat_message", "bye_message", "extra_message", "unk12" ],
@@ -22,7 +22,7 @@
                     "chat_message": { "type": "string", "description": "Then, of the same file" },
                     "bye_message": { "type": "string", "description": "At the end, of the same file" },
                     "extra_message": { "type": [ "string", "null" ], "description": "Another message, which some persons say, or null" },
-                    "unk12": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "LocalTvtCallEntry.unk12, which the code doesn't read" }
+                    "unk12": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "LocalXtransceiverCallEntry.unk12, which the code doesn't read" }
                 }
             }
         },

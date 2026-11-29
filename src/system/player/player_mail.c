@@ -96,14 +96,14 @@ void MailData_SetStampWord(MailData *mail, u16 value) {
     mail->stampWord = value;
 }
 
-PMSData *MailData_GetMessage(MailData *mail, u8 index) {
+EasyChatData *MailData_GetMessage(MailData *mail, u8 index) {
     if (index < 3) {
         return &mail->message[index];
     }
     return &mail->message[0];
 }
 
-void MailData_SetMessage(MailData *mail, const PMSData *src, u8 index) {
+void MailData_SetMessage(MailData *mail, const EasyChatData *src, u8 index) {
     if (index < 3) {
         EasyChatData_Copy(&mail->message[index], src);
     }

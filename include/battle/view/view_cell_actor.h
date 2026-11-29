@@ -12,21 +12,22 @@
 #include "struct_decls.h"
 
 // studioMode is BTL_STUDIO_MODE_*
-BtlvClact *BattleViewCellActor_Create(TCBManager *tcbManager, HeapID heapId, u32 studioMode);
-void BattleViewCellActor_Delete(BtlvClact *work);
-void BattleViewCellActor_Draw(BtlvClact *work);
-int BattleViewCellActor_AddActor(BtlvClact *work, u32 arcId, u32 fileId, s16 x, s16 y, fx32 scaleX, fx32 scaleY);
-int BattleViewCellActor_AddActorEx(BtlvClact *work, u32 arcId, u32 charFileId, u32 plttFileId, u32 cellFileId,
+BattleViewCellActor *BattleViewCellActor_Create(TCBManager *tcbManager, HeapID heapId, u32 studioMode);
+void BattleViewCellActor_Delete(BattleViewCellActor *work);
+void BattleViewCellActor_Draw(BattleViewCellActor *work);
+int BattleViewCellActor_AddActor(BattleViewCellActor *work, u32 arcId, u32 fileId, s16 x, s16 y, fx32 scaleX,
+                                 fx32 scaleY);
+int BattleViewCellActor_AddActorEx(BattleViewCellActor *work, u32 arcId, u32 charFileId, u32 plttFileId, u32 cellFileId,
                                    u32 animFileId, s16 x, s16 y, fx32 scaleX, fx32 scaleY);
-void BattleViewCellActor_SetGauge(BtlvClact *work, int count, int pos);
-void BattleViewCellActor_DeleteActor(BtlvClact *work, int index);
-void BattleViewCellActor_StartMove(BtlvClact *work, int index, int type, CellActorPosition *pos, int frames, int wait,
-                                   int count);
-void BattleViewCellActor_StartScale(BtlvClact *work, int index, int type, VecFx32 *scale, int frames, int wait,
-                                    int count);
-void BattleViewCellActor_SetAnimSequence(BtlvClact *work, int index, int sequence);
-void BattleViewCellActor_StartPaletteFade(BtlvClact *work, int index, u8 start, u8 end, s8 delay, u16 color);
-BOOL BattleViewCellActor_IsPopupShowing(BtlvClact *work);
-void BattleViewCellActor_ShowPopup(BtlvClact *work, int number, Font *font);
+void BattleViewCellActor_SetGauge(BattleViewCellActor *work, int count, int pos);
+void BattleViewCellActor_DeleteActor(BattleViewCellActor *work, int index);
+void BattleViewCellActor_StartMove(BattleViewCellActor *work, int index, int type, CellActorPosition *pos, int frames,
+                                   int wait, int count);
+void BattleViewCellActor_StartScale(BattleViewCellActor *work, int index, int type, VecFx32 *scale, int frames,
+                                    int wait, int count);
+void BattleViewCellActor_SetAnimSequence(BattleViewCellActor *work, int index, int sequence);
+void BattleViewCellActor_StartPaletteFade(BattleViewCellActor *work, int index, u8 start, u8 end, s8 delay, u16 color);
+BOOL BattleViewCellActor_IsPopupShowing(BattleViewCellActor *work);
+void BattleViewCellActor_ShowPopup(BattleViewCellActor *work, int number, Font *font);
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_CELL_ACTOR_H

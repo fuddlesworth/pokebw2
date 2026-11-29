@@ -90,12 +90,12 @@ void FieldSound_SetBGMOnPlayerExStateChange(FieldSound *fieldSound, GameData *ga
     FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_CHANGE, bgm, 30, 0);
 }
 
-void FieldSound_DuckVolume(FieldSound *fieldSound, ISS *interactiveSound) {
+void FieldSound_DuckVolume(FieldSound *fieldSound, INTERACTIVE_SOUND *interactiveSound) {
     InteractiveSound3DSoundSystem_RequestChangeMasterVolume(InteractiveSound_Get3DSoundSystem(interactiveSound), 0);
     FieldSound_SetPlayerVolumeFade(fieldSound, 64, 6);
 }
 
-void FieldSound_RestoreVolume(FieldSound *fieldSound, ISS *interactiveSound) {
+void FieldSound_RestoreVolume(FieldSound *fieldSound, INTERACTIVE_SOUND *interactiveSound) {
     InteractiveSound3DSoundSystem_RequestChangeMasterVolume(InteractiveSound_Get3DSoundSystem(interactiveSound), 127);
     FieldSound_SetPlayerVolumeFade(fieldSound, 127, 6);
 }

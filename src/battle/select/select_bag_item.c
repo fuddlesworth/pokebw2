@@ -17,7 +17,7 @@ static const u8 sBattleBagPocketsByItemBit[4] = { BATTLE_BAG_POCKET_BALLS, BATTL
                                                   BATTLE_BAG_POCKET_HP_PP, BATTLE_BAG_POCKET_STATUS };
 
 // Clears the last used item when the bag no longer holds it
-BOOL BattleBagItem_CheckLastItem(BBagWork *work) {
+BOOL BattleBagItem_CheckLastItem(BattleBagWork *work) {
     if (work->lastItem == ITEM_NONE) {
         return FALSE;
     }
@@ -30,7 +30,7 @@ BOOL BattleBagItem_CheckLastItem(BBagWork *work) {
 }
 
 // Puts the cursor on the last used item in the pocket
-void BattleBagItem_SetCursorToLastItem(BBagWork *work) {
+void BattleBagItem_SetCursorToLastItem(BattleBagWork *work) {
     u32 i;
 
     for (i = 0; i < BATTLE_BAG_ITEMS_PER_POCKET; i++) {
@@ -43,7 +43,7 @@ void BattleBagItem_SetCursorToLastItem(BBagWork *work) {
 }
 
 // Fills the battle pockets from the bag: archive 228 has a byte per item whose bits are the battle pockets it shows in
-void BattleBagItem_MakePocketLists(BBagWork *work) {
+void BattleBagItem_MakePocketLists(BattleBagWork *work) {
     BagItem *slot;
     u8 *pockets;
     u32 i, j, k;
@@ -85,7 +85,7 @@ void BattleBagItem_MakePocketLists(BBagWork *work) {
 }
 
 // Fills the first pocket with the Wonder Launcher's enabled items
-void BattleBagItem_MakeShooterList(BBagWork *work) {
+void BattleBagItem_MakeShooterList(BattleBagWork *work) {
     u32 i;
 
     for (i = 0; i < SHOOTER_ITEM_COUNT; i++) {
@@ -101,7 +101,7 @@ void BattleBagItem_MakeShooterList(BBagWork *work) {
 }
 
 // The catching demo's bag: 30 Poké Balls
-void BattleBagItem_MakeDemoList(BBagWork *work) {
+void BattleBagItem_MakeDemoList(BattleBagWork *work) {
     work->items[BATTLE_BAG_POCKET_BALLS][0].item = ITEM_POKE_BALL;
     work->items[BATTLE_BAG_POCKET_BALLS][0].count = 30;
     work->itemCount[BATTLE_BAG_POCKET_BALLS] = 1;
@@ -109,7 +109,7 @@ void BattleBagItem_MakeDemoList(BBagWork *work) {
 }
 
 // The item in a slot of the shown page, 0 if the slot is empty
-u16 BattleBagItem_GetSlotItem(BBagWork *work, int slot) {
+u16 BattleBagItem_GetSlotItem(BattleBagWork *work, int slot) {
     u32 i = work->param->pages[work->pocket] * BATTLE_BAG_ITEMS_PER_PAGE + slot;
 
     if (work->items[work->pocket][i].item == ITEM_NONE || work->items[work->pocket][i].count == 0) {

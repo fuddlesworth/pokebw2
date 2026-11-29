@@ -8,9 +8,9 @@ struct FishingEventWork {
     GameSystem *gsys;
     GameData *gameData;
     Field *field;
-    EncountSystem *encounterSystem;
+    EncounterSystem *encounterSystem;
     GameRecords *records;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     FieldPlayer *player;
     FieldActor *actor;
     s16 gridX;
@@ -30,7 +30,7 @@ struct FishingEventWork {
     u8 hideReflection;
     s32 timer;
     u32 elapsed;
-    BtlSetup *battleSetup;
+    BattleSetup *battleSetup;
 };
 
 GameEvent *EventFieldFishing_Create(Field *field, GameSystem *gsys);

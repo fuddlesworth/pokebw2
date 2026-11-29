@@ -511,7 +511,7 @@ static BOOL CodeInput_IsNumberValid(CodeInputWork *work) {
 // Writes the digits to the parameter's string, empty ones as 0, and ends the screen
 static void CodeInput_Confirm(CodeInputWork *work) {
     int i;
-    StrBuf *digit = GFL_StringBufCreate(100, HEAPID_CODE_INPUT);
+    StringBuf *digit = GFL_StringBufCreate(100, HEAPID_CODE_INPUT);
 
     work->button[1].state = CODE_INPUT_BUTTON_PRESSED;
     work->button[1].move.wait = 0;

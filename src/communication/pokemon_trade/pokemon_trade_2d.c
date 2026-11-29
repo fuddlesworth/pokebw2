@@ -64,7 +64,7 @@
 
 static u8 PokemonTrade2D_GetMonMarkingIcon(BoxPkm *pkm, HeapID heapId);
 static void PokemonTrade2D_BuildBoxMarkingTable(PokemonTradeWork *work, int box, u8 *colors);
-static void PokemonTrade2D_BuildPartyMarkingTable(PokemonTradeWork *work, PokeParty *party, u8 *colors);
+static void PokemonTrade2D_BuildPartyMarkingTable(PokemonTradeWork *work, PokemonParty *party, u8 *colors);
 static u16 PokemonTrade2D_GetBoxScreenEntry(int x, int y, PokemonTradeWork *work, BOOL marked);
 static BOOL PokemonTrade2D_HitTestBoxGrid(PokemonTradeWork *work, int x, int y);
 static void PokemonTrade2D_LoadBoxScreenData(PokemonTradeWork *work, u32 chars);
@@ -144,7 +144,7 @@ static void PokemonTrade2D_BuildBoxMarkingTable(PokemonTradeWork *work, int box,
     }
 }
 
-static void PokemonTrade2D_BuildPartyMarkingTable(PokemonTradeWork *work, PokeParty *party, u8 *colors) {
+static void PokemonTrade2D_BuildPartyMarkingTable(PokemonTradeWork *work, PokemonParty *party, u8 *colors) {
     int count = PokemonParty_GetPkmCount(party);
     u8 i;
 

@@ -457,7 +457,7 @@ PartyPkm *PokemonTrade_CopyPartyPkm(BoxSaveAccessor *boxes, int box, int slot, P
         if (box != work->boxCount && slot != -1) {
             pkm = boxPkmRegenToPartyPkm(BoxSaveAccessor_GetPkm(boxes, box, slot), work->heapId);
         } else {
-            PokeParty *party = work->party;
+            PokemonParty *party = work->party;
             if (slot < PokemonParty_GetPkmCount(party) && slot != -1) {
                 u32 size;
                 pkm = PokemonParty_NewTempPkm(1, 1, 1, work->heapId);
@@ -470,7 +470,7 @@ PartyPkm *PokemonTrade_CopyPartyPkm(BoxSaveAccessor *boxes, int box, int slot, P
 }
 
 BoxPkm *PokemonTrade_GetBoxPkm(BoxSaveAccessor *boxes, int box, int slot, PokemonTradeWork *work) {
-    PokeParty *party;
+    PokemonParty *party;
     if (box != -1) {
         if (box > work->boxCount) {
             return NULL;

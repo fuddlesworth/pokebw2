@@ -42,7 +42,7 @@ enum {
 };
 
 // The battle's surroundings, which GetFieldEffectData returns
-struct BtlFieldSituation {
+struct BattleFieldSituation {
     BattleFieldEnv env;
     // The battle's music, and the music of a win
     u16 bgm;
@@ -59,15 +59,15 @@ struct BtlFieldSituation {
 };
 
 // A trainer the battle is set up with
-struct BtlSetupTrainer {
+struct BattleSetupTrainer {
     u32 trainerId;
     u32 trainerClass;
     u32 aiFlags;
     u16 items[4];
-    StrBuf *name;
+    StringBuf *name;
     // The phrases the trainer says on winning and on losing
-    PMSData windowWords;
-    PMSData loseWords;
+    EasyChatData windowWords;
+    EasyChatData loseWords;
 };
 
 // A trainer as a link battle sends it, with the name as characters
@@ -78,13 +78,13 @@ typedef struct {
     u16 items[4];
     // The trainer's name pointer, unused in the packet: the name is sent as characters (name)
     u8 namePtrUnused[4];
-    PMSData windowWords;
-    PMSData loseWords;
+    EasyChatData windowWords;
+    EasyChatData loseWords;
     u16 name[0x20];
     u32 nameLength;
 } BattleCommTrainerData;
 
-// What BtlSetup.studioEnding is: how a Pokéstar Studios movie ended, which the audience reacts to
+// What BattleSetup.studioEnding is: how a Pokéstar Studios movie ended, which the audience reacts to
 enum {
     STUDIO_ENDING_FLOP,
     STUDIO_ENDING_HIT,
@@ -97,7 +97,8 @@ enum {
     BATTLE_STUDIO_CAST_RENTAL = 1,
 };
 
-// What BtlSetup.flags holds, which BattleSetup_SetFlag sets and BattleSetup_CheckFlag and BattleSetup_IsBattleType read
+// What BattleSetup.flags holds, which BattleSetup_SetFlag sets and BattleSetup_CheckFlag and BattleSetup_IsBattleType
+// read
 enum {
     // A fishing encounter (BattleSetup_CreateFishing): the Dive Ball's bonus, and the player's reflection after it
     BATTLE_SETUP_FLAG_FISHING = 1 << 0,
@@ -138,29 +139,29 @@ enum {
     BATTLE_SETUP_FLAG_NO_BALLS = 1 << 16,
 };
 
-struct BtlSetup {
+struct BattleSetup {
     u32 battleType;
     u32 battleStyle;
-    BtlFieldSituation fieldSituation;
+    BattleFieldSituation fieldSituation;
     // The parties of the four clients
-    PokeParty *party[4];
+    PokemonParty *party[4];
     // The players' infos, by client
     PlayerInfo *playerInfo[4];
     // The effect of each client's Chatter recording (GetClientChatterEffect)
     u8 chatterEffects[4];
     // The trainers of the four clients
-    BtlSetupTrainer *trainers[4];
+    BattleSetupTrainer *trainers[4];
     // The trainers' names, by client
-    StrBuf *trainerNames[4];
+    StringBuf *trainerNames[4];
     // The opponent's lines when it loses and when it wins, for a trainer ID from 0x800 (a Pokémon World Tournament
     // entrant's, wbt_battle.c), which BattleString_LoadTrainerWinLoseMessage shows
-    StrBuf *trainerLoseMessage;
-    StrBuf *trainerWinMessage;
+    StringBuf *trainerLoseMessage;
+    StringBuf *trainerWinMessage;
     GameData *gameData;
     Config *config;
     BagSave *bag;
     BagCursor *bagCursor;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     GameRecords *records;
     CommPlayerSupport *commSupport;
     // The regulation's time limits of the battle and of each turn's command, in seconds
@@ -256,58 +257,58 @@ struct BtlSetup {
     s8 levelDiff;
 };
 
-BtlSetup *BattleSetup_Create(HeapID heapId);
-u32 BattleSetup_CheckFlag(BtlSetup *setup, u32 flag);
-void BattleSetup_Reset(BtlSetup *setup);
+BattleSetup *BattleSetup_Create(HeapID heapId);
+u32 BattleSetup_CheckFlag(BattleSetup *setup, u32 flag);
+void BattleSetup_Reset(BattleSetup *setup);
 // Wild battles, against the party, alone or beside the trainer
-void BattleSetup_SetWildNormal(BtlSetup *setup, GameData *gameData, PokeParty *party, BtlFieldStatus *status,
+void BattleSetup_SetWildNormal(BattleSetup *setup, GameData *gameData, PokemonParty *party, BattleFieldStatus *status,
                                BOOL doubleBattle, HeapID heapId);
-void BattleSetup_SetWildMulti(BtlSetup *setup, GameData *gameData, PokeParty *party, u32 trainerId,
-                              BtlFieldStatus *status, HeapID heapId);
-void BattleSetup_SetFlag(BtlSetup *setup, u32 flag);
-void BattleSetup_Free(BtlSetup *setup);
-PokeParty *BattleSetup_GetParty(BtlSetup *setup, u32 index);
+void BattleSetup_SetWildMulti(BattleSetup *setup, GameData *gameData, PokemonParty *party, u32 trainerId,
+                              BattleFieldStatus *status, HeapID heapId);
+void BattleSetup_SetFlag(BattleSetup *setup, u32 flag);
+void BattleSetup_Free(BattleSetup *setup);
+PokemonParty *BattleSetup_GetParty(BattleSetup *setup, u32 index);
 // Battles over the network: commMode is the adapters' mode (BattleAdapter_InitSystem, 0 for a battle alone) and
 // clientId the player's client, its net ID where it isn't given
-void BattleSetup_SetNet1v1Double(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);
-void BattleSetup_SetNet1v1Single(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);
-void BattleSetup_SetNetRotation(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);
-void BattleSetup_SetNetTriple(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);
-void BattleSetup_SetNetMultiVsNet(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, u8 clientId,
+void BattleSetup_SetNet1v1Double(BattleSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);
+void BattleSetup_SetNet1v1Single(BattleSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);
+void BattleSetup_SetNetRotation(BattleSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);
+void BattleSetup_SetNetTriple(BattleSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);
+void BattleSetup_SetNetMultiVsNet(BattleSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, u8 clientId,
                                   HeapID heapId);
 // Battles against trainers, in the surroundings that SaveBattleFieldStatus saved
-void BattleSetup_SetTrainer1v1Single(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId,
+void BattleSetup_SetTrainer1v1Single(BattleSetup *setup, GameData *gameData, BattleFieldStatus *status, u32 trainerId,
                                      HeapID heapId);
-void BattleSetup_SetTrainer1v1Double(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId,
+void BattleSetup_SetTrainer1v1Double(BattleSetup *setup, GameData *gameData, BattleFieldStatus *status, u32 trainerId,
                                      HeapID heapId);
-void BattleSetup_SetTrainer2v2(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 partnerId,
+void BattleSetup_SetTrainer2v2(BattleSetup *setup, GameData *gameData, BattleFieldStatus *status, u32 partnerId,
                                u32 trainerId, u32 trainerId2, HeapID heapId);
-void BattleSetup_SetTrainer1v2(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId,
+void BattleSetup_SetTrainer1v2(BattleSetup *setup, GameData *gameData, BattleFieldStatus *status, u32 trainerId,
                                u32 trainerId2, HeapID heapId);
-void BattleSetup_SetTrainer3v3(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId,
+void BattleSetup_SetTrainer3v3(BattleSetup *setup, GameData *gameData, BattleFieldStatus *status, u32 trainerId,
                                HeapID heapId);
-void BattleSetup_SetTrainerRotation(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId,
+void BattleSetup_SetTrainerRotation(BattleSetup *setup, GameData *gameData, BattleFieldStatus *status, u32 trainerId,
                                     HeapID heapId);
 // A multi battle of two linked players against trainers
-void BattleSetup_SetNetMultiVsAI(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, u8 clientId,
+void BattleSetup_SetNetMultiVsAI(BattleSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, u8 clientId,
                                  u32 trainerId, u32 trainerId2, HeapID heapId);
-void BattleSetup_PostProcessTrialHouse(BtlSetup *setup);
+void BattleSetup_PostProcessTrialHouse(BattleSetup *setup);
 // The capture demonstration, between the two parties
-void BattleSetup_SetCaptureDemo(BtlSetup *setup, GameData *gameData, PokeParty *party, PokeParty *enemyParty,
-                                BtlFieldStatus *status, HeapID heapId);
+void BattleSetup_SetCaptureDemo(BattleSetup *setup, GameData *gameData, PokemonParty *party, PokemonParty *enemyParty,
+                                BattleFieldStatus *status, HeapID heapId);
 // Changes the levels of the parties for the challenge mode of the zone, which the keys of Unova Link unlock
-void adjustPkmLvForChallengeKeys(BtlSetup *setup, GameData *gameData, u16 zoneId);
+void adjustPkmLvForChallengeKeys(BattleSetup *setup, GameData *gameData, u16 zoneId);
 // Frees what the setup holds and clears it
-void BattleSetup_FreeContents(BtlSetup *setup);
-void BattleSetup_SetParty(BtlSetup *setup, PokeParty *party, u32 client);
-void BattleSetup_ApplyRegulation(BtlSetup *setup, Regulation *regulation, HeapID heapId);
+void BattleSetup_FreeContents(BattleSetup *setup);
+void BattleSetup_SetParty(BattleSetup *setup, PokemonParty *party, u32 client);
+void BattleSetup_ApplyRegulation(BattleSetup *setup, Regulation *regulation, HeapID heapId);
 // Gives a battle's trainer a name buffer and empty words
-BtlSetupTrainer *TrainerBattleSetup_Create(HeapID heapId);
+BattleSetupTrainer *TrainerBattleSetup_Create(HeapID heapId);
 // A field status with the default background
-void ResetBattleFieldStatus(BtlFieldStatus *status);
-void BattleSetup_InitForRecord(BtlSetup *setup, GameData *gameData, HeapID heapId);
-void BattleSetup_FreeForRecord(BtlSetup *setup);
-void BattleSetup_AllocRecordBuffer(BtlSetup *setup, HeapID heapId);
+void ResetBattleFieldStatus(BattleFieldStatus *status);
+void BattleSetup_InitForRecord(BattleSetup *setup, GameData *gameData, HeapID heapId);
+void BattleSetup_FreeForRecord(BattleSetup *setup);
+void BattleSetup_AllocRecordBuffer(BattleSetup *setup, HeapID heapId);
 void BattleRecord_Init(HeapID heapId);
 void freeVSPlayerBlkClearPtr(void);
 

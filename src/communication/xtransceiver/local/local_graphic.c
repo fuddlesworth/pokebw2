@@ -17,22 +17,22 @@
 
 #define BG_COUNT 8
 
-struct LocalTvtGraphicBG {
+struct LocalXtransceiverGraphicBG {
     u32 unk0;
 };
 
-struct LocalTvtGraphicClAct {
+struct LocalXtransceiverGraphicCellActor {
     CellActorUnit *unit;
 };
 
-struct LocalTvtGraphic {
-    LocalTvtGraphicBG bg;
-    LocalTvtGraphicClAct cellActor;
+struct LocalXtransceiverGraphic {
+    LocalXtransceiverGraphicBG bg;
+    LocalXtransceiverGraphicCellActor cellActor;
     u32 unk8;
     TCB *vblankTask;
 };
 
-struct LocalTvtBGSetup {
+struct LocalXtransceiverBGSetup {
     u32 bg;
     BGSetup setup;
     u32 mode;
@@ -40,16 +40,16 @@ struct LocalTvtBGSetup {
 };
 
 static void LocalXtransceiverGraphic_VBlank(TCB *tcb, void *data);
-static void LocalXtransceiverGraphicBG_Init(LocalTvtGraphicBG *bg, HeapID heapId);
-static void LocalXtransceiverGraphicBG_Free(LocalTvtGraphicBG *bg);
-static void LocalXtransceiverGraphicBG_Update(LocalTvtGraphicBG *bg);
-static void LocalXtransceiverGraphicBG_VBlank(LocalTvtGraphicBG *bg);
-static void LocalXtransceiverGraphicCellActor_Init(LocalTvtGraphicClAct *cellActor,
+static void LocalXtransceiverGraphicBG_Init(LocalXtransceiverGraphicBG *bg, HeapID heapId);
+static void LocalXtransceiverGraphicBG_Free(LocalXtransceiverGraphicBG *bg);
+static void LocalXtransceiverGraphicBG_Update(LocalXtransceiverGraphicBG *bg);
+static void LocalXtransceiverGraphicBG_VBlank(LocalXtransceiverGraphicBG *bg);
+static void LocalXtransceiverGraphicCellActor_Init(LocalXtransceiverGraphicCellActor *cellActor,
                                                    const BGSystemVRAMConfig *vramConfig, HeapID heapId);
-static void LocalXtransceiverGraphicCellActor_Free(LocalTvtGraphicClAct *cellActor);
-static void LocalXtransceiverGraphicCellActor_Update(LocalTvtGraphicClAct *cellActor);
-static void LocalXtransceiverGraphicCellActor_VBlank(LocalTvtGraphicClAct *cellActor);
-static CellActorUnit *LocalXtransceiverGraphicCellActor_GetUnit(LocalTvtGraphicClAct *cellActor);
+static void LocalXtransceiverGraphicCellActor_Free(LocalXtransceiverGraphicCellActor *cellActor);
+static void LocalXtransceiverGraphicCellActor_Update(LocalXtransceiverGraphicCellActor *cellActor);
+static void LocalXtransceiverGraphicCellActor_VBlank(LocalXtransceiverGraphicCellActor *cellActor);
+static CellActorUnit *LocalXtransceiverGraphicCellActor_GetUnit(LocalXtransceiverGraphicCellActor *cellActor);
 
 static const BGSystemLCDConfig sLocalXtransceiverLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0,
                                                                GX_BG0_AS_2D };
@@ -63,7 +63,7 @@ static const BGSystemVRAMConfig sLocalXtransceiverVRAMConfig = {
 };
 
 // BG0 to BG3 of the upper screen, of which BG2 and BG3 show the faces, then those of the lower screen
-static const LocalTvtBGSetup sLocalXtransceiverBGSetups[BG_COUNT] = {
+static const LocalXtransceiverBGSetup sLocalXtransceiverBGSetups[BG_COUNT] = {
     { 0,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x7800), GX_BG_CHARBASE(0x8000), 0x8000,
         GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
@@ -106,10 +106,11 @@ static const LocalTvtBGSetup sLocalXtransceiverBGSetups[BG_COUNT] = {
       TRUE },
 };
 
-LocalTvtGraphic *LocalXtransceiverGraphic_Create(u32 layout, HeapID heapId) {
-    LocalTvtGraphic *graphic = GFL_HeapAllocate(heapId, sizeof(LocalTvtGraphic), FALSE, "local_tvt_graphic.c", 443);
+LocalXtransceiverGraphic *LocalXtransceiverGraphic_Create(u32 layout, HeapID heapId) {
+    LocalXtransceiverGraphic *graphic =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverGraphic), FALSE, "local_tvt_graphic.c", 443);
 
-    MI_CpuFill8(graphic, 0, sizeof(LocalTvtGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(LocalXtransceiverGraphic));
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -127,7 +128,7 @@ LocalTvtGraphic *LocalXtransceiverGraphic_Create(u32 layout, HeapID heapId) {
     return graphic;
 }
 
-void LocalXtransceiverGraphic_Free(LocalTvtGraphic *graphic) {
+void LocalXtransceiverGraphic_Free(LocalXtransceiverGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     LocalXtransceiverGraphicCellActor_Free(&graphic->cellActor);
     LocalXtransceiverGraphicBG_Free(&graphic->bg);
@@ -136,30 +137,30 @@ void LocalXtransceiverGraphic_Free(LocalTvtGraphic *graphic) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    MI_CpuFill8(graphic, 0, sizeof(LocalTvtGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(LocalXtransceiverGraphic));
     GFL_HeapFree(graphic);
 }
 
-void LocalXtransceiverGraphic_Update(LocalTvtGraphic *graphic) {
+void LocalXtransceiverGraphic_Update(LocalXtransceiverGraphic *graphic) {
     LocalXtransceiverGraphicCellActor_Update(&graphic->cellActor);
     LocalXtransceiverGraphicBG_Update(&graphic->bg);
 }
 
-CellActorUnit *LocalXtransceiverGraphic_GetCellActorUnit(LocalTvtGraphic *graphic) {
+CellActorUnit *LocalXtransceiverGraphic_GetCellActorUnit(LocalXtransceiverGraphic *graphic) {
     return LocalXtransceiverGraphicCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void LocalXtransceiverGraphic_VBlank(TCB *tcb, void *data) {
-    LocalTvtGraphic *graphic = data;
+    LocalXtransceiverGraphic *graphic = data;
 
     LocalXtransceiverGraphicBG_VBlank(&graphic->bg);
     LocalXtransceiverGraphicCellActor_VBlank(&graphic->cellActor);
 }
 
-static void LocalXtransceiverGraphicBG_Init(LocalTvtGraphicBG *bg, HeapID heapId) {
+static void LocalXtransceiverGraphicBG_Init(LocalXtransceiverGraphicBG *bg, HeapID heapId) {
     u32 i;
 
-    MI_CpuFill8(bg, 0, sizeof(LocalTvtGraphicBG));
+    MI_CpuFill8(bg, 0, sizeof(LocalXtransceiverGraphicBG));
     GFL_BGSystemCreate(heapId);
     BmpWindow_InitAllocator(heapId);
     GFL_BGSystemSetLCDConfig(&sLocalXtransceiverLCDConfig);
@@ -171,7 +172,7 @@ static void LocalXtransceiverGraphicBG_Init(LocalTvtGraphicBG *bg, HeapID heapId
     }
 }
 
-static void LocalXtransceiverGraphicBG_Free(LocalTvtGraphicBG *bg) {
+static void LocalXtransceiverGraphicBG_Free(LocalXtransceiverGraphicBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sLocalXtransceiverBGSetups); i++) {
@@ -179,19 +180,19 @@ static void LocalXtransceiverGraphicBG_Free(LocalTvtGraphicBG *bg) {
     }
     BmpWindow_FreeAllocator();
     GFL_BGSystemFree();
-    MI_CpuFill8(bg, 0, sizeof(LocalTvtGraphicBG));
+    MI_CpuFill8(bg, 0, sizeof(LocalXtransceiverGraphicBG));
 }
 
-static void LocalXtransceiverGraphicBG_Update(LocalTvtGraphicBG *bg) {
+static void LocalXtransceiverGraphicBG_Update(LocalXtransceiverGraphicBG *bg) {
 }
 
-static void LocalXtransceiverGraphicBG_VBlank(LocalTvtGraphicBG *bg) {
+static void LocalXtransceiverGraphicBG_VBlank(LocalXtransceiverGraphicBG *bg) {
     GFL_BGSystemUpdate();
 }
 
-static void LocalXtransceiverGraphicCellActor_Init(LocalTvtGraphicClAct *cellActor,
+static void LocalXtransceiverGraphicCellActor_Init(LocalXtransceiverGraphicCellActor *cellActor,
                                                    const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(LocalTvtGraphicClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(LocalXtransceiverGraphicCellActor));
     CellActorSystem_Create(&sLocalXtransceiverCellActorSetup, vramConfig, heapId);
     cellActor->unit = CellActorUnit_Create(32, 0, heapId);
     CellActorUnit_UseSystemRenderer(cellActor->unit);
@@ -199,20 +200,20 @@ static void LocalXtransceiverGraphicCellActor_Init(LocalTvtGraphicClAct *cellAct
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void LocalXtransceiverGraphicCellActor_Free(LocalTvtGraphicClAct *cellActor) {
+static void LocalXtransceiverGraphicCellActor_Free(LocalXtransceiverGraphicCellActor *cellActor) {
     CellActorUnit_Delete(cellActor->unit);
     CellActorSystem_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(LocalTvtGraphicClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(LocalXtransceiverGraphicCellActor));
 }
 
-static void LocalXtransceiverGraphicCellActor_Update(LocalTvtGraphicClAct *cellActor) {
+static void LocalXtransceiverGraphicCellActor_Update(LocalXtransceiverGraphicCellActor *cellActor) {
     CellActorSystem_Draw();
 }
 
-static void LocalXtransceiverGraphicCellActor_VBlank(LocalTvtGraphicClAct *cellActor) {
+static void LocalXtransceiverGraphicCellActor_VBlank(LocalXtransceiverGraphicCellActor *cellActor) {
     CellActorSystem_VBlank();
 }
 
-static CellActorUnit *LocalXtransceiverGraphicCellActor_GetUnit(LocalTvtGraphicClAct *cellActor) {
+static CellActorUnit *LocalXtransceiverGraphicCellActor_GetUnit(LocalXtransceiverGraphicCellActor *cellActor) {
     return cellActor->unit;
 }

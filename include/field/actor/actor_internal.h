@@ -104,7 +104,7 @@ struct FieldActor {
     u8 shadowGroup;
     u16 padShadowGroup;
     TCB *tcb;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     const FieldActorMoveCode *moveCodeVTable;
     const FieldActorSceneNodeVTable *sceneNodeVTable;
     ActorPositionRail defaultRailPosition;
@@ -115,7 +115,7 @@ struct FieldActor {
     FieldActorConfig config;
 };
 
-struct MMSys {
+struct MMSystem {
     u32 flags;
     u16 actorCapacity;
     s16 actorCount;

@@ -6,7 +6,7 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-void LocalXtransceiverSupport_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData,
+void LocalXtransceiverSupport_Setup(LocalXtransceiverPersonFuncs *funcs, MessageData *messageData, GameData *gameData,
                                     HeapID heapId);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_PERSON_SUPPORT_H

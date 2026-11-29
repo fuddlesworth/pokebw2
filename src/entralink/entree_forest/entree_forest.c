@@ -61,7 +61,7 @@ static const u8 sPokemonPositions0[] = {
 FieldActor *EntreeForest_SpawnPkmActor(const EntreeForestSpawnContext *context, const EntreeForestPokemon *pokemon,
                                        u16 index, u16 x, u16 z, s32 y) {
     const EntreeForestActorAppearance *appearance;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     u16 zoneId;
     ZoneNPC npc;
     ZoneNPCGridPosition *grid;

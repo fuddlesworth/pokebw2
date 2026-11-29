@@ -133,9 +133,9 @@ typedef struct {
     u32 textBank;
     u32 message;
     u32 frameChars;
-    BmpWin *window;
+    BmpWindow *window;
     PrintStream *stream;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 } Demo3DMessage;
 
 typedef struct {
@@ -567,8 +567,9 @@ static void Demo3DCommand_MessageTask(TCBEx *task, void *data) {
     }
     switch (work->state) {
     case MESSAGE_STATE_PRINT: {
-        MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, work->textBank, sys->tailHeapId);
-        BmpWin *window;
+        MessageData *messageData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, work->textBank, sys->tailHeapId);
+        BmpWindow *window;
 
         work->stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, work->message);
         GFL_TextRndUpdateColorIndexLUT(1, 2, 15);

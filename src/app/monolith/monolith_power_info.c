@@ -43,7 +43,7 @@ enum {
 };
 
 typedef struct {
-    BmpWin *windows[MONOLITH_POWER_INFO_WINDOW_COUNT];
+    BmpWindow *windows[MONOLITH_POWER_INFO_WINDOW_COUNT];
     PrintWindow prints[MONOLITH_POWER_INFO_WINDOW_COUNT];
     // The pass power whose description is shown, or HIGH_LINK_POWER_NONE
     u32 shownPower;
@@ -244,7 +244,7 @@ static void MonolithPowerInfo_FreeWindows(MonolithPowerInfoWork *piw) {
 }
 
 static void MonolithPowerInfo_DrawTitle(MonolithWork *work, MonolithPowerInfoWork *piw) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, 39);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, 39);
 
     PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_TITLE], work->printQueue, 0, 4, str, work->font);
     GFL_StringBufFree(str);
@@ -254,7 +254,7 @@ static void MonolithPowerInfo_DrawTitle(MonolithWork *work, MonolithPowerInfoWor
 static void MonolithPowerInfo_DrawEquipped(MonolithScreenParam *screen, MonolithWork *work,
                                            MonolithPowerInfoWork *piw) {
     BOOL drawn = FALSE;
-    StrBuf *str;
+    StringBuf *str;
     s16 i;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(piw->windows[MONOLITH_POWER_INFO_WINDOW_EQUIPPED]), 0);
@@ -285,9 +285,9 @@ static void MonolithPowerInfo_DrawDescription(MonolithScreenParam *screen, Monol
                                               MonolithPowerInfoWork *piw) {
     u8 passPower = screen->state->focusPower;
     BOOL show = FALSE;
-    StrBuf *info;
-    StrBuf *format;
-    StrBuf *str;
+    StringBuf *info;
+    StringBuf *format;
+    StringBuf *str;
     PassPowerLevel *levels;
     u32 messageId;
     u32 level;

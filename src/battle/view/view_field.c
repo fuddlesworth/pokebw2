@@ -36,7 +36,7 @@ typedef struct {
 } BattleViewFieldAnim;
 
 // The field's work, 0x7c bytes
-struct BtlvField {
+struct BattleViewField {
     G3DResource *res;                     // 0x00  the model and its textures
     s32 animCount;                        // 0x04
     BattleViewFieldAnim *animParams;      // 0x08
@@ -55,23 +55,23 @@ struct BtlvField {
     u16 fieldParam;    // 0x78  the field in the low byte, the variant in the high one
 };
 
-static void BattleViewField_FreeAnms(BtlvField *field);
+static void BattleViewField_FreeAnms(BattleViewField *field);
 static void BattleViewField_UploadTexTask(TCB *tcb, void *data);
-static void BattleViewField_FreeResources(BtlvField *field);
+static void BattleViewField_FreeResources(BattleViewField *field);
 
 // The variant of each value of a field parameter's high byte, as BattleViewField_Create makes it: 0 for none, the
 // others 3 more
 static const u8 FIELD_PARAM_VARIANTS[] = { 0, 4, 5, 6, 7 };
 
-BtlvField *BattleViewField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID heapId, u32 studioMode, s32 fieldParam,
-                                  BOOL alternateFieldVariant) {
-    BtlvField *field;
+BattleViewField *BattleViewField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID heapId, u32 studioMode,
+                                        s32 fieldParam, BOOL alternateFieldVariant) {
+    BattleViewField *field;
     BattleViewFieldResourceIds *table;
     u32 paletteSize;
     int i;
     int j;
 
-    field = GFL_HeapAllocate(heapId, sizeof(BtlvField), TRUE, "btlv_field.c", 0x76);
+    field = GFL_HeapAllocate(heapId, sizeof(BattleViewField), TRUE, "btlv_field.c", 0x76);
     table = GFL_ArcSystemReadHeapNew(ARCID_BATTLE_BG_DATA, 1, HEAPID_TAIL(heapId));
 
     // Pokéstar Studios' movies have their own fields; a playback's is fieldParam, or 0x15 when that is 0
@@ -156,7 +156,7 @@ BtlvField *BattleViewField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID he
     return field;
 }
 
-static void BattleViewField_FreeAnms(BtlvField *field) {
+static void BattleViewField_FreeAnms(BattleViewField *field) {
     int i;
 
     GFL_G3DActorFree(field->actor);
@@ -171,7 +171,7 @@ static void BattleViewField_FreeAnms(BtlvField *field) {
     }
 }
 
-void BattleViewField_Reload(BtlvField *field, s32 fieldParam) {
+void BattleViewField_Reload(BattleViewField *field, s32 fieldParam) {
     BattleViewFieldResourceIds *table;
     u8 variant;
     u32 paletteSize;
@@ -241,13 +241,13 @@ void BattleViewField_Reload(BtlvField *field, s32 fieldParam) {
 }
 
 static void BattleViewField_UploadTexTask(TCB *tcb, void *data) {
-    BtlvField *field = data;
+    BattleViewField *field = data;
 
     GFL_G3DResourceUploadTexDataCore(field->res);
     GFL_TCBRemove(tcb);
 }
 
-static void BattleViewField_FreeResources(BtlvField *field) {
+static void BattleViewField_FreeResources(BattleViewField *field) {
     GFL_HeapFree(field->paletteFade.palettes[0]);
     GFL_HeapFree(field->paletteFade.palettes);
     GFL_HeapFree(field->paletteFade.resources);
@@ -257,7 +257,7 @@ static void BattleViewField_FreeResources(BtlvField *field) {
     GFL_G3DResourceFree(field->res);
 }
 
-void BattleViewField_Delete(BtlvField *field) {
+void BattleViewField_Delete(BattleViewField *field) {
     BattleViewField_FreeAnms(field);
     GFL_G3DMdlFree(field->mdl);
     GFL_G3DResourceFree(field->res);
@@ -267,7 +267,7 @@ void BattleViewField_Delete(BtlvField *field) {
     GFL_HeapFree(field);
 }
 
-void BattleViewField_Main(BtlvField *field) {
+void BattleViewField_Main(BattleViewField *field) {
     int i;
     fx32 step;
 
@@ -300,13 +300,13 @@ void BattleViewField_Main(BtlvField *field) {
     BattleViewEffect_UpdateTexPaletteFade(&field->paletteFade);
 }
 
-void BattleViewField_Draw(BtlvField *field) {
+void BattleViewField_Draw(BattleViewField *field) {
     if (!field->hidden) {
         GFL_G3DSystemDrawObj(field->actor, &field->status);
     }
 }
 
-void BattleViewField_StartPaletteFade(BtlvField *field, u8 evy, u8 targetEvy, u8 waitFrames, u16 color) {
+void BattleViewField_StartPaletteFade(BattleViewField *field, u8 evy, u8 targetEvy, u8 waitFrames, u16 color) {
     field->paletteFade.active = TRUE;
     field->paletteFade.evy = evy;
     field->paletteFade.targetEvy = targetEvy;
@@ -315,13 +315,13 @@ void BattleViewField_StartPaletteFade(BtlvField *field, u8 evy, u8 targetEvy, u8
     field->paletteFade.color = color;
 }
 
-BOOL BattleViewField_IsPaletteFading(BtlvField *field) {
+BOOL BattleViewField_IsPaletteFading(BattleViewField *field) {
     if (field->paletteFade.active) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BattleViewField_SetHidden(BtlvField *field, BOOL hide) {
+void BattleViewField_SetHidden(BattleViewField *field, BOOL hide) {
     field->hidden = hide;
 }

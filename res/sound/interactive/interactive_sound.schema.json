@@ -8,7 +8,7 @@
         "$schema": { "type": "string", "description": "This schema, for editors" },
         "cities": {
             "type": "array",
-            "description": "ARCID_ISS_CITY: the towns whose music grows louder toward their center, which ISSCityUnit plays",
+            "description": "ARCID_ISS_CITY: the towns whose music grows louder toward their center, which InteractiveSoundCityUnit plays",
             "items": {
                 "type": "object", "additionalProperties": false, "required": [ "zone", "center", "keys" ],
                 "properties": {

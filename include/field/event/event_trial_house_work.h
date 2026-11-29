@@ -15,7 +15,7 @@ struct TrialHouseWork {
     u16 heapId;
     u8 padding122[2];
     u32 capacity;
-    PokeParty *party;
+    PokemonParty *party;
     u32 battleType;
     u32 selectionFlag;
     // The battle's statistics, which TrialHouseCalculationPointScore scores
@@ -38,7 +38,7 @@ struct TrialHouseEffectEvent {
     GameSystem *gsys;
     void *buffer;
     u32 mode;
-    FieldSaveAnime *effect;
+    FieldSaveAnim *effect;
 };
 
 extern const char data_ov033_0217c630[];
@@ -69,7 +69,7 @@ GameEventReturnCode TrialHouse_SaveTaskMain(GameEvent *event, u32 *state, void *
 // Pokémon were picked
 GameEvent *CallTrialHouseTeamSelect(GameSystem *gsys, TrialHouseWork *work, u32 mode, BOOL battleBox, u16 *result);
 GameEvent *CallTrialHouseBattle(GameSystem *gsys, TrialHouseWork *work);
-void SyncTrialHouseWorkStatsFromBattle(TrialHouseWork *work, BtlSetup *setup);
+void SyncTrialHouseWorkStatsFromBattle(TrialHouseWork *work, BattleSetup *setup);
 // Overlay 313's results screen
 GameEvent *CallTrialHouseResults(GameSystem *gsys, u32 downloaded, u32 playJingle);
 

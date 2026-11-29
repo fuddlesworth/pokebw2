@@ -37,15 +37,15 @@
 // The Pokémon World Tournament's rounds, opponents and battles, in overlay 134, which names this file
 
 // The stadium's list of the player's Pokémon, which the script shows while the player picks which of them to send
-struct WbtPartyList {
+struct WorldTournamentPartyList {
     FieldScriptEnv *env;
-    WbtSystem *sys;
-    MoneyWin *window;
-    FieldMsgBG *messageBGSystem;
-    MsgData *messageData;
+    WorldTournamentSystem *sys;
+    MoneyWindow *window;
+    FieldMessageBG *messageBGSystem;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *mainStringBuf;
-    StrBuf *altStringBuf;
+    StringBuf *mainStringBuf;
+    StringBuf *altStringBuf;
 };
 
 // The header of a file of a Trainer's Pokémon in the Battle Subway's arc
@@ -76,24 +76,24 @@ static const u16 sTrainerLines[78][2] = {
 static BOOL WorldTournamentBattle_IsDownloadedPokemonUsed(const WorldTournamentDownloadedPokemon *pkm);
 static void WorldTournamentBattle_MakePartyPkm(PartyPkm *pkm, const WorldTournamentDownloadedPokemon *src,
                                                HeapID heapId);
-static void WorldTournamentBattle_MakeDownloadedParty(PokeParty *party, WorldTournamentDownloadNetData *download,
+static void WorldTournamentBattle_MakeDownloadedParty(PokemonParty *party, WorldTournamentDownloadNetData *download,
                                                       u32 round, u32 count, HeapID heapId);
 static int WorldTournamentBattle_GetRivalTrainerId(GameSystem *gsys);
 static void WorldTournamentBattle_MakeTournamentPokemon(BSubwayPokemon *dest, u32 tournament,
                                                         WorldTournamentEntrant *entrant, u8 count, HeapID heapId);
-static void WorldTournamentBattle_MakeTournamentParty(PokeParty *party, WorldTournamentEntrant *entrant, u32 tournament,
-                                                      u8 count, HeapID heapId);
-static void WorldTournamentBattle_SetBattleTrainer(BtlSetupTrainer *trainer, const WorldTournamentEntrant *entrant);
-static int WorldTournamentBattle_CountRemainingPokemon(PokeParty *party, const u8 *slots);
+static void WorldTournamentBattle_MakeTournamentParty(PokemonParty *party, WorldTournamentEntrant *entrant,
+                                                      u32 tournament, u8 count, HeapID heapId);
+static void WorldTournamentBattle_SetBattleTrainer(BattleSetupTrainer *trainer, const WorldTournamentEntrant *entrant);
+static int WorldTournamentBattle_CountRemainingPokemon(PokemonParty *party, const u8 *slots);
 static u8 WorldTournamentBattle_GetRoundSlot(u32 round);
-static void WorldTournamentBattle_SetRoundRemaining(WbtSystem *sys, u32 round, u8 remaining);
-static void WorldTournamentBattle_GetBattleMusic(WbtSystem *sys, u16 *bgm, u16 *windowBgm);
-static void WorldTournamentBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID heapId, u32 tournament,
+static void WorldTournamentBattle_SetRoundRemaining(WorldTournamentSystem *sys, u32 round, u8 remaining);
+static void WorldTournamentBattle_GetBattleMusic(WorldTournamentSystem *sys, u16 *bgm, u16 *windowBgm);
+static void WorldTournamentBattle_LoadTrainerLine(StringBuf *stringBuffer, HeapID heapId, u32 tournament,
                                                   WorldTournamentEntrant *entrant, u32 index);
-static u16 *WorldTournamentBattle_GetDownloadedLine(WbtSystem *sys, u8 round, u32 index, u16 *messageSet);
+static u16 *WorldTournamentBattle_GetDownloadedLine(WorldTournamentSystem *sys, u8 round, u32 index, u16 *messageSet);
 
 // Swaps the Pokémon that the player and the opponent have picked, in the rounds that the script decides
-void WorldTournamentBattle_SwapPickedPokemon(WbtSystem *sys) {
+void WorldTournamentBattle_SwapPickedPokemon(WorldTournamentSystem *sys) {
     HeapID heapId = HEAPID_TAIL(sys->heapId);
     PartyPkm *tmp = GFL_HeapAllocate(heapId, PokemonParty_GetPkmRawSize(), FALSE, "wbt_battle.c", 251);
     PartyPkm *first = PokemonParty_GetPkm(sys->playerParty, sys->picks[WORLD_TOURNAMENT_PICK_PLAYER_FIRST]);
@@ -114,7 +114,7 @@ void WorldTournamentBattle_SwapPickedPokemon(WbtSystem *sys) {
 
 #define WORLD_TOURNAMENT_PICK_NONE 0xff
 
-void WorldTournamentBattle_ResetPicks(WbtSystem *sys) {
+void WorldTournamentBattle_ResetPicks(WorldTournamentSystem *sys) {
     PokemonParty_Copy(sys->initialParty, sys->playerParty);
     sys->picks[WORLD_TOURNAMENT_PICK_PLAYER_FIRST] = GFL_RandomLC(WorldTournamentSystem_GetEntryCount(sys));
     sys->picks[WORLD_TOURNAMENT_PICK_PLAYER_SECOND] = WORLD_TOURNAMENT_PICK_NONE;
@@ -122,11 +122,11 @@ void WorldTournamentBattle_ResetPicks(WbtSystem *sys) {
     sys->picks[WORLD_TOURNAMENT_PICK_OPPONENT_SECOND] = WORLD_TOURNAMENT_PICK_NONE;
 }
 
-void WorldTournamentBattle_SetPick(WbtSystem *sys, u32 index, u8 value) {
+void WorldTournamentBattle_SetPick(WorldTournamentSystem *sys, u32 index, u8 value) {
     sys->picks[index] = value;
 }
 
-void WorldTournamentBattle_RandomPick(WbtSystem *sys, u32 index) {
+void WorldTournamentBattle_RandomPick(WorldTournamentSystem *sys, u32 index) {
     u32 count = WorldTournamentSystem_GetEntryCount(sys);
     u8 value;
 
@@ -151,14 +151,14 @@ void WorldTournamentBattle_RandomPick(WbtSystem *sys, u32 index) {
     WorldTournamentBattle_SetPick(sys, index, value);
 }
 
-u8 WorldTournamentBattle_GetPick(WbtSystem *sys, u32 index) {
+u8 WorldTournamentBattle_GetPick(WorldTournamentSystem *sys, u32 index) {
     return sys->picks[index];
 }
 
-WbtPartyList *WorldTournamentBattle_CreatePartyList(FieldScriptEnv *env, WbtSystem *sys) {
+WorldTournamentPartyList *WorldTournamentBattle_CreatePartyList(FieldScriptEnv *env, WorldTournamentSystem *sys) {
     ScriptWork *scriptWork = FieldScriptEnv_GetScriptWork(env);
-    WbtPartyList *list =
-        GFL_HeapAllocate(FieldScriptEnv_GetHeapID(env), sizeof(WbtPartyList), TRUE, "wbt_battle.c", 387);
+    WorldTournamentPartyList *list =
+        GFL_HeapAllocate(FieldScriptEnv_GetHeapID(env), sizeof(WorldTournamentPartyList), TRUE, "wbt_battle.c", 387);
 
     list->env = env;
     list->sys = sys;
@@ -171,8 +171,8 @@ WbtPartyList *WorldTournamentBattle_CreatePartyList(FieldScriptEnv *env, WbtSyst
 }
 
 // Shows the player's Pokémon, with those already picked in a different message
-void WorldTournamentBattle_ShowPartyList(WbtPartyList *list) {
-    PokeParty *party = WorldTournamentSystem_GetPlayerParty(list->sys);
+void WorldTournamentBattle_ShowPartyList(WorldTournamentPartyList *list) {
+    PokemonParty *party = WorldTournamentSystem_GetPlayerParty(list->sys);
     u16 size = PokemonParty_GetPkmCount(party) * 14;
     int count;
     int picked1, picked2;
@@ -198,13 +198,13 @@ void WorldTournamentBattle_ShowPartyList(WbtPartyList *list) {
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(MessageBGPrinter_GetMessageWindowBmpWindow(list->window)));
 }
 
-void WorldTournamentBattle_ClosePartyList(WbtPartyList *list) {
+void WorldTournamentBattle_ClosePartyList(WorldTournamentPartyList *list) {
     MessageBGPrinter_ClearMessageWindow(list->window);
     MessageBGPrinter_DeleteMessageWindow(list->window);
     GFL_BGSystemLoadScript(1);
 }
 
-void WorldTournamentBattle_FreePartyList(WbtPartyList *work) {
+void WorldTournamentBattle_FreePartyList(WorldTournamentPartyList *work) {
     GFL_HeapFree(work);
 }
 
@@ -225,7 +225,7 @@ static void WorldTournamentBattle_MakePartyPkm(PartyPkm *pkm, const WorldTournam
     u32 abilityIndex;
     u32 id;
     u32 pid;
-    StrBuf *nickname;
+    StringBuf *nickname;
     int i;
 
     if (ability == ability1) {
@@ -283,7 +283,7 @@ WorldTournamentDownloadNet_GetPokemon(WorldTournamentDownloadNetData *download, 
 }
 
 // Makes a party of the Pokémon of a downloaded tournament's Trainer, in a random order
-static void WorldTournamentBattle_MakeDownloadedParty(PokeParty *party, WorldTournamentDownloadNetData *download,
+static void WorldTournamentBattle_MakeDownloadedParty(PokemonParty *party, WorldTournamentDownloadNetData *download,
                                                       u32 round, u32 count, HeapID heapId) {
     WorldTournamentDownloadedPokemon *used[6];
     int i;
@@ -376,8 +376,8 @@ static void WorldTournamentBattle_MakeTournamentPokemon(BSubwayPokemon *dest, u3
 }
 
 // Makes a party of a Trainer of the tournament
-static void WorldTournamentBattle_MakeTournamentParty(PokeParty *party, WorldTournamentEntrant *entrant, u32 tournament,
-                                                      u8 count, HeapID heapId) {
+static void WorldTournamentBattle_MakeTournamentParty(PokemonParty *party, WorldTournamentEntrant *entrant,
+                                                      u32 tournament, u8 count, HeapID heapId) {
     BSubwayPokemon *pokemon =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), 6 * sizeof(BSubwayPokemon), FALSE, "wbt_battle.c", 769);
 
@@ -387,7 +387,8 @@ static void WorldTournamentBattle_MakeTournamentParty(PokeParty *party, WorldTou
 }
 
 // Makes the party of the player's opponent
-void WorldTournamentBattle_MakeOpponentParty(WbtSystem *sys, GameSystem *gsys, const WorldTournamentEntrant *opponent) {
+void WorldTournamentBattle_MakeOpponentParty(WorldTournamentSystem *sys, GameSystem *gsys,
+                                             const WorldTournamentEntrant *opponent) {
     HeapID heapId = HEAPID_TAIL(sys->heapId);
     u32 count = WorldTournamentSystem_GetEntryCount(sys);
 
@@ -411,7 +412,7 @@ void WorldTournamentBattle_MakeOpponentParty(WbtSystem *sys, GameSystem *gsys, c
     }
 }
 
-static void WorldTournamentBattle_SetBattleTrainer(BtlSetupTrainer *trainer, const WorldTournamentEntrant *entrant) {
+static void WorldTournamentBattle_SetBattleTrainer(BattleSetupTrainer *trainer, const WorldTournamentEntrant *entrant) {
     u32 aiFlags = 0;
     u32 flags = entrant->aiBits;
 
@@ -429,16 +430,16 @@ static void WorldTournamentBattle_SetBattleTrainer(BtlSetupTrainer *trainer, con
 }
 
 // The two lines that the opponent says in the battle
-static inline void BattleSetup_SetLines(BtlSetup *setup, StrBuf *loseMessage, StrBuf *windowMessage) {
+static inline void BattleSetup_SetLines(BattleSetup *setup, StringBuf *loseMessage, StringBuf *windowMessage) {
     setup->trainerLoseMessage = loseMessage;
     setup->trainerWinMessage = windowMessage;
 }
 
 // The battle of the current round
-BtlSetup *WorldTournamentBattle_SetupBattle(WbtSystem *sys, GameSystem *gsys) {
+BattleSetup *WorldTournamentBattle_SetupBattle(WorldTournamentSystem *sys, GameSystem *gsys) {
     u32 mode = WorldTournamentStyle_GetBattleMode(WorldTournamentSystem_GetStyle(sys));
     WorldTournamentEntrant *opponent = WorldTournamentBattle_GetOpponent(sys);
-    BtlSetup *setup = BattleSetup_SetTrainerRental(gsys, sys->playerParty, mode);
+    BattleSetup *setup = BattleSetup_SetTrainerRental(gsys, sys->playerParty, mode);
 
     if (WorldTournamentSystem_GetTournament(sys) != WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL_FIRST) {
         PokemonRegulation_ApplyLevelToParty(WorldTournamentSystem_GetRegulation(sys), setup->party[0]);
@@ -467,7 +468,7 @@ BtlSetup *WorldTournamentBattle_SetupBattle(WbtSystem *sys, GameSystem *gsys) {
     return setup;
 }
 
-void WorldTournamentBattle_FreeBattle(WbtSystem *sys, BtlSetup *setup) {
+void WorldTournamentBattle_FreeBattle(WorldTournamentSystem *sys, BattleSetup *setup) {
     if (sys->trainerLoseMessage != NULL) {
         GFL_StringBufFree(sys->trainerLoseMessage);
     }
@@ -478,7 +479,7 @@ void WorldTournamentBattle_FreeBattle(WbtSystem *sys, BtlSetup *setup) {
 }
 
 // How many of the party's Pokémon the battle left standing, out of those it started with
-static int WorldTournamentBattle_CountRemainingPokemon(PokeParty *party, const u8 *slots) {
+static int WorldTournamentBattle_CountRemainingPokemon(PokemonParty *party, const u8 *slots) {
     int fainted = 0;
     int i;
 
@@ -507,16 +508,16 @@ static u8 WorldTournamentBattle_GetRoundSlot(u32 round) {
     return slot;
 }
 
-u8 WorldTournamentBattle_GetRoundRemaining(WbtSystem *sys, u16 round) {
+u8 WorldTournamentBattle_GetRoundRemaining(WorldTournamentSystem *sys, u16 round) {
     return sys->roundRemaining[WorldTournamentBattle_GetRoundSlot(round)];
 }
 
-static void WorldTournamentBattle_SetRoundRemaining(WbtSystem *sys, u32 round, u8 remaining) {
+static void WorldTournamentBattle_SetRoundRemaining(WorldTournamentSystem *sys, u32 round, u8 remaining) {
     sys->roundRemaining[WorldTournamentBattle_GetRoundSlot(round)] = remaining;
 }
 
 // Ends the battle: records its result, and the Trainer beaten, and whether the player may go on
-void WorldTournamentBattle_EndBattle(WbtSystem *sys, GameData *gameData, BtlSetup *setup) {
+void WorldTournamentBattle_EndBattle(WorldTournamentSystem *sys, GameData *gameData, BattleSetup *setup) {
     u16 *resultVar = WorldTournamentSystem_GetResultVar(sys);
     u32 result = GameData_GetLastBattleResult(gameData);
     WorldTournamentEntrant *opponent;
@@ -559,24 +560,24 @@ void WorldTournamentBattle_EndBattle(WbtSystem *sys, GameData *gameData, BtlSetu
 }
 
 // The player's opponent in the current round
-WorldTournamentEntrant *WorldTournamentBattle_GetOpponent(WbtSystem *sys) {
+WorldTournamentEntrant *WorldTournamentBattle_GetOpponent(WorldTournamentSystem *sys) {
     return WorldTournamentSystem_GetEntrant(sys, WorldTournamentSystem_GetOpponentSeat(sys));
 }
 
-u32 WorldTournamentBattle_GetOpponentFlag(WbtSystem *sys) {
+u32 WorldTournamentBattle_GetOpponentFlag(WorldTournamentSystem *sys) {
     return WorldTournamentBattle_GetOpponent(sys)->gender;
 }
 
-u16 WorldTournamentBattle_GetOpponentObjCode(WbtSystem *sys) {
+u16 WorldTournamentBattle_GetOpponentObjCode(WorldTournamentSystem *sys) {
     return WorldTournamentBattle_GetOpponent(sys)->objCode;
 }
 
-void WorldTournamentBattle_GetOpponentName(WbtSystem *sys, StrBuf *stringBuffer) {
+void WorldTournamentBattle_GetOpponentName(WorldTournamentSystem *sys, StringBuf *stringBuffer) {
     WorldTournamentEntrant_GetName(WorldTournamentBattle_GetOpponent(sys), stringBuffer);
 }
 
 // The music of the battle against the opponent, and of winning it
-static void WorldTournamentBattle_GetBattleMusic(WbtSystem *sys, u16 *bgm, u16 *windowBgm) {
+static void WorldTournamentBattle_GetBattleMusic(WorldTournamentSystem *sys, u16 *bgm, u16 *windowBgm) {
     WorldTournamentEntrant *opponent = WorldTournamentBattle_GetOpponent(sys);
     u32 kind = WorldTournamentEntrant_GetKind(opponent);
     WorldTournamentTrainer trainer;
@@ -606,11 +607,11 @@ static void WorldTournamentBattle_GetBattleMusic(WbtSystem *sys, u16 *bgm, u16 *
 }
 
 // Loads the line of the Trainer's set of lines, which the tournament decides the version of
-static void WorldTournamentBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID heapId, u32 tournament,
+static void WorldTournamentBattle_LoadTrainerLine(StringBuf *stringBuffer, HeapID heapId, u32 tournament,
                                                   WorldTournamentEntrant *entrant, u32 index) {
     u32 trainer;
     u32 version = 0;
-    MsgData *messageData;
+    MessageData *messageData;
     u16 message;
 
     if (tournament - WORLD_TOURNAMENT_TOURNAMENT_RENTAL <= 1) {
@@ -628,7 +629,7 @@ static void WorldTournamentBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID h
 }
 
 // A line of a downloaded tournament's Trainer, and which set of messages it is of unless it is written out
-static u16 *WorldTournamentBattle_GetDownloadedLine(WbtSystem *sys, u8 round, u32 index, u16 *messageSet) {
+static u16 *WorldTournamentBattle_GetDownloadedLine(WorldTournamentSystem *sys, u8 round, u32 index, u16 *messageSet) {
     WorldTournamentDownloadedTrainer *trainer = &sys->download.trainers[round];
     u16 *line = NULL;
 
@@ -667,7 +668,7 @@ static u16 *WorldTournamentBattle_GetDownloadedLine(WbtSystem *sys, u8 round, u3
 
 // The opponent's line of the kind: the Trainers say 8 kinds, and the ones that the tournament's Trainers have
 // written, or chosen from the messages of the sets
-void WorldTournamentBattle_LoadOpponentLine(WbtSystem *sys, int index, StrBuf *stringBuffer) {
+void WorldTournamentBattle_LoadOpponentLine(WorldTournamentSystem *sys, int index, StringBuf *stringBuffer) {
     HeapID heapId = sys->heapId;
     WorldTournamentEntrant *opponent = WorldTournamentBattle_GetOpponent(sys);
     u32 kind = WorldTournamentEntrant_GetKind(opponent);
@@ -701,8 +702,8 @@ void WorldTournamentBattle_LoadOpponentLine(WbtSystem *sys, int index, StrBuf *s
         if (set == 0) {
             GFL_StringBufLoadFixedString(stringBuffer, line, 0x4a);
         } else {
-            MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
-                                                             TEXT_BANK_WORLD_TOURNAMENT_TRAINER_MESSAGES_2, heapId);
+            MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
+                                                                 TEXT_BANK_WORLD_TOURNAMENT_TRAINER_MESSAGES_2, heapId);
 
             GFL_MessageDataLoadStringBuffer(messageData, (u16)((set - 1) * WORLD_TOURNAMENT_TRAINER_LINE_COUNT + index),
                                             stringBuffer);

@@ -29,11 +29,11 @@ typedef struct {
     int blocks[BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT + 1];
     u32 padding14;
     // The code typed, length characters. The original's name, from BattleRecorderCodeInputParam_Free's assertions
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     CellActorUnit *unit;
-    BrRes *res;
+    BattleRecorderResource *res;
     // Shown where the player touches a key
-    BrBallEffect *ballEffect;
+    BattleRecorderBallEffect *ballEffect;
 } BattleRecorderCodeInputParam;
 
 typedef struct BattleRecorderCodeInputWork BattleRecorderCodeInputWork;
@@ -47,7 +47,8 @@ u64 BattleRecorderCodeInput_GetNumber(const BattleRecorderCodeInputWork *work);
 void BattleRecorderCodeInput_Exit(BattleRecorderCodeInputWork *work);
 // blocks holds the number of digits of each group
 BattleRecorderCodeInputParam *BattleRecorderCodeInputParam_Create(u32 heapId, u32 length, CellActorUnit *unit,
-                                                                  BrRes *res, BrBallEffect *ballEffect,
+                                                                  BattleRecorderResource *res,
+                                                                  BattleRecorderBallEffect *ballEffect,
                                                                   const int *blocks);
 void BattleRecorderCodeInputParam_Free(BattleRecorderCodeInputParam *codeInput_param);
 

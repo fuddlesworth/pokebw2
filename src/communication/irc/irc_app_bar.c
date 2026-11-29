@@ -28,8 +28,8 @@ enum {
 };
 
 struct IrcAppBar {
-    AppTaskMenuWin *win;
-    AppTaskMenuRes *res;
+    AppTaskMenuWindow *win;
+    AppTaskMenuResource *res;
     CellActor *actors[ACTOR_COUNT];
     u8 unk24[0xc];
     u32 paletteResource;
@@ -56,7 +56,7 @@ static void IrcAppBar_FreeActors(IrcAppBar *bar);
 IrcAppBar *IrcAppBar_Create(u32 unused0, CellActorUnit *unit, u8 bg, u8 palette, u8 objPalette, u32 unused5, Font *font,
                             PrintQueue *queue, HeapID heapId) {
     IrcAppBar *bar = GFL_HeapAllocate(heapId, sizeof(IrcAppBar), FALSE, "irc_appbar.c", 125);
-    MsgData *messageData;
+    MessageData *messageData;
     AppTaskMenuItem item;
     BOOL isSub = FALSE;
     u32 vramType;
@@ -161,7 +161,7 @@ void IrcAppBar_SetActive(IrcAppBar *bar, BOOL active) {
 
 void IrcAppBar_SetLabel(IrcAppBar *bar, int label) {
     if (label != bar->label) {
-        MsgData *messageData;
+        MessageData *messageData;
         AppTaskMenuItem item;
 
         AppTaskMenuWindow_Free(bar->win);

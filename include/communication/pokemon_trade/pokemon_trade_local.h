@@ -145,7 +145,7 @@ typedef struct {
     void *pokedex;
     // The wifi list's block of the players met
     void *playersMet;
-    PokeParty *party;
+    PokemonParty *party;
     void *box;
     // The play time's last save, which the party's copy restores
     u32 lastSaved;
@@ -226,13 +226,13 @@ struct PokemonTradeWork {
     // The colours of each machine's box slots, by network ID
     TradeBoxColors boxColors[2];
     // The window over each side's Pokémon on the upper screen: its panel, or its label in a negotiation
-    BmpWin *sideWindows[2];
+    BmpWindow *sideWindows[2];
     // The windows of each side's small panel on the upper screen: the Pokémon's name and level, and its held item
-    BmpWin *cardWindows[2];
-    BmpWin *cardItemWindows[2];
+    BmpWindow *cardWindows[2];
+    BmpWindow *cardItemWindows[2];
     // The windows of a negotiation's upper screen: what a GTS Negotiation's player wants, and the players' names
-    BmpWin *headerWindow;
-    BmpWin *nameWindow;
+    BmpWindow *headerWindow;
+    BmpWindow *nameWindow;
     // The Pokémon each machine offers, by network ID
     PartyPkm *pkm[2];
     // Whether the Pokémon each machine offers is from its party, by network ID
@@ -253,31 +253,31 @@ struct PokemonTradeWork {
     u8 padding640[0x4];
     // The message cursor's place in the BG's characters
     u32 cursorImage;
-    AppTaskMenuWin *menuWindow;
+    AppTaskMenuWindow *menuWindow;
     AppTaskMenu *menu;
     // The items of the menu, built for each menu
     AppTaskMenuItem menuItems[8];
-    AppTaskMenuRes *taskMenuResource;
+    AppTaskMenuResource *taskMenuResource;
     // The window of a Pokémon's summary
-    BmpWin *summaryWindow;
+    BmpWindow *summaryWindow;
     // The windows of the boxes' names over the strip, and the party's
-    BmpWin *boxNameWindows[25];
-    BmpWin *messageWindow;
-    MsgData *messageData;
+    BmpWindow *boxNameWindows[25];
+    BmpWindow *messageWindow;
+    MessageData *messageData;
     WordSet *wordSet;
     Font *font;
     PrintStream *printStream;
     // The text of the panels, and its message before the words go in
-    StrBuf *drawString;
-    StrBuf *drawTemplate;
-    StrBuf *stringBuffer;
-    StrBuf *stringBufferTemplate;
+    StringBuf *drawString;
+    StringBuf *drawTemplate;
+    StringBuf *stringBuffer;
+    StringBuf *stringBufferTemplate;
     PrintQueue *printQueue;
     TCBExManager *tcbEx;
     u8 padding748[0x4];
     KeyCursor *keyCursor;
     // The windows of the letters to search the boxes by initial
-    BmpWin *initialWindows[26];
+    BmpWindow *initialWindows[26];
     u8 padding7b8[0x48];
     // The initial searched for in the list of letters, plus one, or 0
     u32 searchInitial;
@@ -294,7 +294,7 @@ struct PokemonTradeWork {
     GameData *gameData;
     PlayerInfo *myInfo;
     PlayerInfo *partnerInfo;
-    PokeParty *party;
+    PokemonParty *party;
     // The scene's camera
     G3DCamera *sceneCamera;
     MultiCellSpriteSystem *multiCellSpriteSystem;
@@ -303,7 +303,7 @@ struct PokemonTradeWork {
     u32 demoAnimDone;
     u32 unk858;
     // The moves of the demo's sprites
-    TradeMcssMove *multiCellSpriteMoves[4];
+    TradeMultiCellSpriteMove *multiCellSpriteMoves[4];
     // The BG characters of frames 2, 5 and 7, as GFL_BGSystemLoadArcNCGRDynamic returns them
     u32 bg2Chars;
     u32 bg5Chars;
@@ -387,7 +387,7 @@ struct PokemonTradeWork {
     CellActor *negotiationIcons[2][3];
     u32 negotiationIconChars[2][3];
     // Never created, only freed with the panels of a negotiation
-    BmpWin *offerListWindows[4];
+    BmpWindow *offerListWindows[4];
     // In a GTS Negotiation, the kind of Pokémon each player wants and the level of the first's, or -1
     u32 wantedKind[2];
     u32 wantedLevel[2];

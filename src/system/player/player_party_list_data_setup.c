@@ -10,7 +10,7 @@
 
 // Sets up the Pokémon list's parameters. Our names
 
-void PokemonListParam_Setup(PokemonListParam *param, GameData *gameData, u32 mode, PokeParty *party) {
+void PokemonListParam_Setup(PokemonListParam *param, GameData *gameData, u32 mode, PokemonParty *party) {
     SaveControl *save = GameData_GetSaveControl(gameData);
 
     MIi_CpuClear32(0, param, sizeof(PokemonListParam));
@@ -30,7 +30,7 @@ void PokemonListParam_Setup(PokemonListParam *param, GameData *gameData, u32 mod
     param->keyItemRegistered = FALSE;
 }
 
-PokemonListParam *PokemonListParam_Create(GameData *gameData, u32 mode, PokeParty *party, HeapID heapId) {
+PokemonListParam *PokemonListParam_Create(GameData *gameData, u32 mode, PokemonParty *party, HeapID heapId) {
     PokemonListParam *param = GFL_HeapAllocate(heapId, sizeof(PokemonListParam), FALSE, "plist_data_setup.c", 84);
 
     PokemonListParam_Setup(param, gameData, mode, party);

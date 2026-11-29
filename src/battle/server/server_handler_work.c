@@ -3,13 +3,13 @@
 #include "battle/server/server_handler_work.h"
 #include "gfl/gfl_gf_standard.h"
 
-void InitState(BtlActionState *state) {
+void InitState(BattleActionState *state) {
     state->raw = 0;
     MI_CpuFill8(state->work, 0, sizeof(state->work));
 }
 
 // Function name from swan.
-u32 PushState(BtlActionState *state, u32 command) {
+u32 PushState(BattleActionState *state, u32 command) {
     u32 prev = state->raw;
 
     state->useItemNumber = 0;
@@ -21,7 +21,7 @@ u32 PushState(BtlActionState *state, u32 command) {
 }
 
 // Function name from swan.
-u32 PushStateUseItem(BtlActionState *state, u16 item, u32 command) {
+u32 PushStateUseItem(BattleActionState *state, u16 item, u32 command) {
     u32 prev = state->raw;
 
     state->useItemNumber = item;
@@ -33,19 +33,19 @@ u32 PushStateUseItem(BtlActionState *state, u16 item, u32 command) {
 }
 
 // Function names from swan.
-void PopState(BtlActionState *state, u32 value, u32 command) {
+void PopState(BattleActionState *state, u32 value, u32 command) {
     state->raw = value;
 }
 
-u16 GetUseItemNumber(BtlActionState *state) {
+u16 GetUseItemNumber(BattleActionState *state) {
     return state->useItemNumber;
 }
 
-BOOL IsUsed(BtlActionState *state) {
+BOOL IsUsed(BattleActionState *state) {
     return state->used;
 }
 
-void SetResult(BtlActionState *state, BOOL result) {
+void SetResult(BattleActionState *state, BOOL result) {
     if (result) {
         state->previousResult = 1;
         state->result = 1;
@@ -55,11 +55,11 @@ void SetResult(BtlActionState *state, BOOL result) {
     state->used = 1;
 }
 
-BOOL GetPreviousResult(BtlActionState *state) {
+BOOL GetPreviousResult(BattleActionState *state) {
     return state->previousResult;
 }
 
-BOOL GetResult(BtlActionState *state) {
+BOOL GetResult(BattleActionState *state) {
     return state->result;
 }
 
@@ -132,7 +132,7 @@ static const BattleHandlerWorkSize sHandlerWorkSizes[] = {
 };
 
 // Allocates a handler command's work on the stack, zeroed and with its header set up
-void *PushWork(BtlActionState *state, u32 command, u32 monId) {
+void *PushWork(BattleActionState *state, u32 command, u32 monId) {
     u32 i;
     u8 *work;
     u32 pos;
@@ -169,7 +169,7 @@ void *PushWork(BtlActionState *state, u32 command, u32 monId) {
 }
 
 // Function name from swan.
-void PopWork(BtlActionState *state, void *work) {
+void PopWork(BattleActionState *state, void *work) {
     BattleHandlerHeader *header = work;
     u32 pos = state->workPosition;
 

@@ -37,25 +37,25 @@
 // The message file of the phrase input's texts
 #define EASY_CHAT_INPUT_VIEW_MESSAGE_FILE TEXT_BANK_PMS_INPUT
 
-struct PMSInputView {
+struct EasyChatInputView {
     TCB *mainTask;
     TCB *vintrTask;
     TCB *commandTask[EASY_CHAT_INPUT_VIEW_COMMAND_MAX];
-    const PMSInputWork *mwk;
-    const PMSInputData *dwk;
+    const EasyChatInputWork *mwk;
+    const EasyChatInputData *dwk;
     CellActorUnit *actorUnit;
     // The OBJ graphics, for each screen
     EasyChatInputViewObjResource objResource[2];
     EasyChatInputViewObjResource objResource2[2];
-    PMSIVEdit *edit;
-    PMSIVCategory *category;
-    PMSIVWordWin *wordWindow;
+    EasyChatInputViewEdit *edit;
+    EasyChatInputViewCategory *category;
+    EasyChatInputViewWordWindow *wordWindow;
     // Never read or written
     void *padding60;
-    PMSIVMenu *menu;
+    EasyChatInputViewMenu *menu;
     // The two colors of the edit area's text
     GXRgb colors[2];
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     BOOL messagePrinting;
     // 1 while the cursor is on the buttons
     u8 status;
@@ -68,9 +68,9 @@ struct PMSInputView {
 };
 
 typedef struct {
-    PMSInputView *vwk;
-    const PMSInputWork *mwk;
-    const PMSInputData *dwk;
+    EasyChatInputView *vwk;
+    const EasyChatInputWork *mwk;
+    const EasyChatInputData *dwk;
     u32 cmd;
     int storePosition;
     int seq;
@@ -117,7 +117,7 @@ static void EasyChatInputView_CommandMoveWordWindow(TCB *tcb, void *data);
 static void EasyChatInputView_CommandChangeCategoryModeDisable(TCB *tcb, void *data);
 static void EasyChatInputView_CommandChangeCategoryModeEnable(TCB *tcb, void *data);
 static void EasyChatInputView_PrintMessage(EasyChatInputViewCommandWork *cwk, u32 msg);
-static void EasyChatInputView_FlushMessage(PMSInputView *vwk);
+static void EasyChatInputView_FlushMessage(EasyChatInputView *vwk);
 
 static const BGSystemVRAMConfig sEasyChatInputViewVRAMConfig = {
     GX_VRAM_BG_128_B, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -130,11 +130,11 @@ enum {
     EASY_CHAT_INPUT_VIEW_FOCUS_BUTTON = 1,
 };
 
-PMSInputView *EasyChatInputView_Create(const PMSInputWork *mwk, const PMSInputData *dwk) {
-    PMSInputView *vwk;
+EasyChatInputView *EasyChatInputView_Create(const EasyChatInputWork *mwk, const EasyChatInputData *dwk) {
+    EasyChatInputView *vwk;
     int i;
 
-    vwk = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(PMSInputView), FALSE, "pms_input_view.c", 223);
+    vwk = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(EasyChatInputView), FALSE, "pms_input_view.c", 223);
     if (vwk) {
         vwk->menu = NULL;
         vwk->printQueue = NULL;
@@ -162,7 +162,7 @@ PMSInputView *EasyChatInputView_Create(const PMSInputWork *mwk, const PMSInputDa
     return vwk;
 }
 
-void EasyChatInputView_Delete(PMSInputView *vwk) {
+void EasyChatInputView_Delete(EasyChatInputView *vwk) {
     int i;
 
     if (vwk) {
@@ -196,7 +196,7 @@ TCB *EasyChatInputView_AddVTask(TCBFunction func, void *work, u32 priority) {
 }
 
 static void EasyChatInputView_MainTask(TCB *tcb, void *data) {
-    PMSInputView *vwk = data;
+    EasyChatInputView *vwk = data;
 
     CellActorSystem_Draw();
     if (vwk->menu != NULL) {
@@ -209,7 +209,7 @@ static void EasyChatInputView_MainTask(TCB *tcb, void *data) {
 }
 
 static void EasyChatInputView_VintrTask(TCB *tcb, void *data) {
-    PMSInputView *vwk = data;
+    EasyChatInputView *vwk = data;
 
     if (vwk->lowerScreenChanged) {
         vwk->lowerScreenChanged = FALSE;
@@ -218,7 +218,7 @@ static void EasyChatInputView_VintrTask(TCB *tcb, void *data) {
     CellActorSystem_VBlank();
 }
 
-void EasyChatInputView_SetCommand(PMSInputView *vwk, int cmd) {
+void EasyChatInputView_SetCommand(EasyChatInputView *vwk, int cmd) {
     TCBFunction funcs[EASY_CHAT_INPUT_VIEW_COMMAND_COUNT] = {
         EasyChatInputView_CommandInit,
         EasyChatInputView_CommandQuit,
@@ -280,7 +280,7 @@ void EasyChatInputView_SetCommand(PMSInputView *vwk, int cmd) {
     }
 }
 
-BOOL EasyChatInputView_WaitCommandAll(PMSInputView *vwk) {
+BOOL EasyChatInputView_WaitCommandAll(EasyChatInputView *vwk) {
     int i;
 
     for (i = 0; i < EASY_CHAT_INPUT_VIEW_COMMAND_MAX; i++) {
@@ -291,7 +291,7 @@ BOOL EasyChatInputView_WaitCommandAll(PMSInputView *vwk) {
     return TRUE;
 }
 
-BOOL EasyChatInputView_WaitCommand(PMSInputView *vwk, int cmd) {
+BOOL EasyChatInputView_WaitCommand(EasyChatInputView *vwk, int cmd) {
     int i;
 
     for (i = 0; i < EASY_CHAT_INPUT_VIEW_COMMAND_MAX; i++) {
@@ -376,7 +376,7 @@ static void EasyChatInputView_CommandInit(TCB *tcb, void *data) {
 }
 
 static void EasyChatInputView_SetupObjGraphic(EasyChatInputViewCommandWork *cwk, ArcTool *arc) {
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -396,7 +396,7 @@ enum {
 
 static void EasyChatInputView_CommandQuit(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
     case EASY_CHAT_INPUT_VIEW_QUIT_STEP_START_FADE:
@@ -552,7 +552,7 @@ static const BGSetup sEasyChatInputViewBG7Setup = {
 };
 
 static void EasyChatInputView_SetupBG(EasyChatInputViewCommandWork *cwk) {
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
     int i;
 
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -600,7 +600,7 @@ static void EasyChatInputView_CommandFadeIn(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandUpdateEditArea(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_EDIT;
     EasyChatInputViewEdit_UpdateEditArea(vwk->edit);
@@ -633,7 +633,7 @@ static void EasyChatInputView_CommandChangeKTWordWindow(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandEditAreaToButton(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_BUTTON;
     EasyChatInputViewEdit_VisibleCursor(vwk->edit, FALSE);
@@ -644,7 +644,7 @@ static void EasyChatInputView_CommandEditAreaToButton(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandButtonToEditArea(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_BUTTON;
     EasyChatInputViewEdit_VisibleCursor(vwk->edit, FALSE);
@@ -655,7 +655,7 @@ static void EasyChatInputView_CommandButtonToEditArea(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandButtonToEditAreaSelect(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_EDIT;
     EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), FALSE);
@@ -673,7 +673,7 @@ enum {
 
 static void EasyChatInputView_CommandEditAreaToCategory(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
@@ -719,7 +719,7 @@ enum {
 
 static void EasyChatInputView_CommandChangeCategoryModeDisable(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
     case EASY_CHAT_INPUT_VIEW_MODE_DISABLE_STEP_START:
@@ -751,7 +751,7 @@ enum {
 
 static void EasyChatInputView_CommandChangeCategoryModeEnable(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
@@ -803,7 +803,7 @@ enum {
 
 static void EasyChatInputView_CommandCategoryToEditArea(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
@@ -864,7 +864,7 @@ enum {
 
 static void EasyChatInputView_CommandCategoryToWordWindow(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
@@ -925,7 +925,7 @@ enum {
 
 static void EasyChatInputView_CommandWordWindowToCategory(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
     u32 searchCount = EasyChatInput_GetSearchResultCount(cwk->mwk);
     BOOL flag1, flag2;
 
@@ -997,7 +997,7 @@ enum {
 
 static void EasyChatInputView_CommandWordWindowToEditArea(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
@@ -1057,7 +1057,7 @@ enum {
 
 static void EasyChatInputView_CommandWordWindowToButton(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
     case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_START_FADEOUT:
@@ -1091,7 +1091,7 @@ static void EasyChatInputView_CommandWordWindowToButton(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandMoveEditAreaCursor(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     EasyChatInputViewEdit_MoveCursor(vwk->edit, EasyChatInput_GetEditAreaCursorPosition(vwk->mwk));
     EasyChatInputView_DeleteCommand(cwk);
@@ -1099,7 +1099,7 @@ static void EasyChatInputView_CommandMoveEditAreaCursor(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandMoveButtonCursor(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), TRUE);
     EasyChatInputView_DeleteCommand(cwk);
@@ -1107,7 +1107,7 @@ static void EasyChatInputView_CommandMoveButtonCursor(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandMoveCategoryCursor(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     EasyChatInputViewCategory_MoveCursor(vwk->category, EasyChatInput_GetCategoryCursorPosition(vwk->mwk));
     EasyChatInputView_DeleteCommand(cwk);
@@ -1115,7 +1115,7 @@ static void EasyChatInputView_CommandMoveCategoryCursor(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandMoveWordWindowCursor(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     EasyChatInputViewWordWindow_MoveCursor(vwk->wordWindow, EasyChatInput_GetWordWindowCursorPosition(vwk->mwk));
     EasyChatInputView_DeleteCommand(cwk);
@@ -1128,7 +1128,7 @@ enum {
 
 static void EasyChatInputView_CommandScrollWordWindow(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
     case EASY_CHAT_INPUT_VIEW_SCROLL_WORDWIN_STEP_START:
@@ -1145,7 +1145,7 @@ static void EasyChatInputView_CommandScrollWordWindow(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandPushButton(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     EasyChatInputViewMenu_FlashButton(vwk->menu, EasyChatInput_GetButtonCursorPosition(cwk->mwk), TRUE);
     EasyChatInputView_DeleteCommand(cwk);
@@ -1157,7 +1157,7 @@ static void EasyChatInputView_CommandNop22(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandUpdateEditAreaCursor(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     if (vwk->status != EASY_CHAT_INPUT_VIEW_FOCUS_BUTTON) {
         EasyChatInputViewEdit_ActiveCursor(vwk->edit);
@@ -1189,7 +1189,7 @@ enum {
 
 static void EasyChatInputView_CommandChangeCategoryMode(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
     u32 searchCount = EasyChatInput_GetSearchResultCount(cwk->mwk);
 
     switch (cwk->seq) {
@@ -1212,7 +1212,7 @@ static void EasyChatInputView_CommandChangeCategoryMode(TCB *tcb, void *data) {
 
 static void EasyChatInputView_CommandRedrawWordWindow(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     EasyChatInputViewWordWindow_RedrawWords(vwk->wordWindow, EasyChatInput_GetWordWindowTopLine(vwk->mwk));
     EasyChatInputView_DeleteCommand(cwk);
@@ -1225,7 +1225,7 @@ enum {
 
 static void EasyChatInputView_CommandFlashSearchErase(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
     case EASY_CHAT_INPUT_VIEW_FLASH_ERASE_STEP_START:
@@ -1254,7 +1254,7 @@ enum {
 
 static void EasyChatInputView_CommandMoveCategory(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
     case EASY_CHAT_INPUT_VIEW_CATEGORY_DECIDE_STEP_START:
@@ -1276,7 +1276,7 @@ enum {
 
 static void EasyChatInputView_CommandMoveWordWindow(TCB *tcb, void *data) {
     EasyChatInputViewCommandWork *cwk = data;
-    PMSInputView *vwk = cwk->vwk;
+    EasyChatInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
     case EASY_CHAT_INPUT_VIEW_WORD_DECIDE_STEP_START:
@@ -1292,54 +1292,55 @@ static void EasyChatInputView_CommandMoveWordWindow(TCB *tcb, void *data) {
     }
 }
 
-u32 EasyChatInputView_GetSentenceEditPositionMax(PMSInputView *vwk) {
+u32 EasyChatInputView_GetSentenceEditPositionMax(EasyChatInputView *vwk) {
     return EasyChatInputViewEdit_GetWordCount(vwk->edit);
 }
 
-u16 EasyChatInputView_GetSentenceWord(PMSInputView *vwk, u32 index) {
+u16 EasyChatInputView_GetSentenceWord(EasyChatInputView *vwk, u32 index) {
     return EasyChatInputViewEdit_GetWordIndex(vwk->edit, index);
 }
 
-void EasyChatInputView_GetSentenceWordArea(PMSInputView *vwk, TouchRect *rect, u8 index) {
+void EasyChatInputView_GetSentenceWordArea(EasyChatInputView *vwk, TouchRect *rect, u8 index) {
     EasyChatInputViewEdit_GetWordArea(vwk->edit, rect, index);
 }
 
-int EasyChatInputView_GetButtonFlashResult(PMSInputView *vwk) {
+int EasyChatInputView_GetButtonFlashResult(EasyChatInputView *vwk) {
     if (EasyChatInputViewMenu_IsFlashFinished(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk))) {
         return EASY_CHAT_INPUT_VIEW_BUTTON_FLASH_DONE;
     }
     return EASY_CHAT_INPUT_VIEW_BUTTON_FLASH_PENDING;
 }
 
-void EasyChatInputView_SetSentenceArrow(PMSInputView *vwk, u32 which) {
+void EasyChatInputView_SetSentenceArrow(EasyChatInputView *vwk, u32 which) {
     EasyChatInputViewMenu_SetSentenceArrow(vwk->menu, which);
 }
 
-PMSIVMenu *EasyChatInputView_GetMenu(PMSInputView *vwk) {
+EasyChatInputViewMenu *EasyChatInputView_GetMenu(EasyChatInputView *vwk) {
     return vwk->menu;
 }
 
-CellActorUnit *EasyChatInputView_GetActorUnit(PMSInputView *vwk) {
+CellActorUnit *EasyChatInputView_GetActorUnit(EasyChatInputView *vwk) {
     return vwk->actorUnit;
 }
 
-Font *EasyChatInputView_GetFont(PMSInputView *vwk) {
+Font *EasyChatInputView_GetFont(EasyChatInputView *vwk) {
     return vwk->font;
 }
 
-PrintQueue *EasyChatInputView_GetPrintQueue(PMSInputView *vwk) {
+PrintQueue *EasyChatInputView_GetPrintQueue(EasyChatInputView *vwk) {
     return vwk->printQueue;
 }
 
-void EasyChatInputView_GetObjResource2(PMSInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd) {
+void EasyChatInputView_GetObjResource2(EasyChatInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd) {
     *res = vwk->objResource2[lcd];
 }
 
-void EasyChatInputView_GetObjResource(PMSInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd, u32 bgPriority) {
+void EasyChatInputView_GetObjResource(EasyChatInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd,
+                                      u32 bgPriority) {
     *res = vwk->objResource[lcd];
 }
 
-CellActor *EasyChatInputView_AddActor(PMSInputView *vwk, const EasyChatInputViewObjResource *res, u32 x, u32 y,
+CellActor *EasyChatInputView_AddActor(EasyChatInputView *vwk, const EasyChatInputViewObjResource *res, u32 x, u32 y,
                                       u32 priority, int drawArea) {
     CellActorSetup setup;
     CellActor *actor;
@@ -1367,7 +1368,7 @@ CellActor *EasyChatInputView_AddActor(PMSInputView *vwk, const EasyChatInputView
     return actor;
 }
 
-int EasyChatInputView_GetWordWindowScrollDirection(PMSInputView *vwk, u32 unused, u32 pos) {
+int EasyChatInputView_GetWordWindowScrollDirection(EasyChatInputView *vwk, u32 unused, u32 pos) {
     CellActorPosition barPosition;
 
     if (!EasyChatInputViewWordWindow_GetScrollBarPosition(vwk->wordWindow, &barPosition)) {
@@ -1385,15 +1386,15 @@ int EasyChatInputView_GetWordWindowScrollDirection(PMSInputView *vwk, u32 unused
     return EASY_CHAT_INPUT_VIEW_SCROLL_Y_UNAVAILABLE;
 }
 
-void EasyChatInputView_SetWordWindowScrollBarY(PMSInputView *vwk, u32 y) {
+void EasyChatInputView_SetWordWindowScrollBarY(EasyChatInputView *vwk, u32 y) {
     EasyChatInputViewWordWindow_SetScrollBarY(vwk->wordWindow, y);
 }
 
-u32 EasyChatInputView_GetWordWindowScrollBarPosition(PMSInputView *vwk, u32 count) {
+u32 EasyChatInputView_GetWordWindowScrollBarPosition(EasyChatInputView *vwk, u32 count) {
     return EasyChatInputViewWordWindow_GetScrollBarLine(vwk->wordWindow, count);
 }
 
-void EasyChatInputView_SetLowerScreen(PMSInputView *vwk, BOOL categories) {
+void EasyChatInputView_SetLowerScreen(EasyChatInputView *vwk, BOOL categories) {
     u32 fileId, paletteOffset;
 
     if (categories) {
@@ -1410,8 +1411,8 @@ void EasyChatInputView_SetLowerScreen(PMSInputView *vwk, BOOL categories) {
 
 static void EasyChatInputView_PrintMessage(EasyChatInputViewCommandWork *cwk, u32 msg) {
     u32 messageIds[] = { 22, 23, 27, 24, 25, 26 };
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(cwk->vwk->messageWindow), 7);
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MESSAGE_FILE,
@@ -1424,7 +1425,7 @@ static void EasyChatInputView_PrintMessage(EasyChatInputViewCommandWork *cwk, u3
     GFL_MessageDataFree(messageData);
 }
 
-static void EasyChatInputView_FlushMessage(PMSInputView *vwk) {
+static void EasyChatInputView_FlushMessage(EasyChatInputView *vwk) {
     if (vwk->messagePrinting) {
         if (!PrintQueue_IsBitmapPending(vwk->printQueue, BmpWindow_GetBitmap(vwk->messageWindow))) {
             BmpWindow_Transfer(vwk->messageWindow);
@@ -1433,7 +1434,8 @@ static void EasyChatInputView_FlushMessage(PMSInputView *vwk) {
     }
 }
 
-void EasyChatInputView_ChangeKTEditArea(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
+void EasyChatInputView_ChangeKTEditArea(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                        const EasyChatInputData *dwk) {
     if (*vwk->keyMode == KEY_MODE_TOUCH) {
         EasyChatInputViewEdit_VisibleCursor(vwk->edit, FALSE);
         EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), FALSE);
@@ -1446,7 +1448,8 @@ void EasyChatInputView_ChangeKTEditArea(PMSInputView *vwk, const PMSInputWork *m
     }
 }
 
-void EasyChatInputView_ChangeKTCategory(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
+void EasyChatInputView_ChangeKTCategory(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                        const EasyChatInputData *dwk) {
     EasyChatInputViewCategory_VisibleCursor(vwk->category, TRUE);
     if (*vwk->keyMode == KEY_MODE_TOUCH) {
         if (EasyChatInput_GetCategoryMode(mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
@@ -1457,6 +1460,7 @@ void EasyChatInputView_ChangeKTCategory(PMSInputView *vwk, const PMSInputWork *m
     }
 }
 
-void EasyChatInputView_ChangeKTWordWindow(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
+void EasyChatInputView_ChangeKTWordWindow(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                          const EasyChatInputData *dwk) {
     EasyChatInputViewWordWindow_VisibleCursor(vwk->wordWindow, TRUE);
 }

@@ -31,67 +31,67 @@
 #include "system/player/player_my_status.h"
 #include "system/save_data/save_data_high_link.h"
 
-static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
-                               BattleMonSet *targets);
-static u8 GetCurseTargetPosition(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, u8 pos,
+static u8 CollectTargetsSingle(BattleServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
+                               u8 redirect, BattleMonSet *targets);
+static u8 GetCurseTargetPosition(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, u8 pos,
                                  u8 targetPosition);
-static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
-                               BattleMonSet *targets);
-static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
-                               BattleMonSet *targets);
-static BOOL RetargetFromFaintedFoe(BtlServerFlow *flow, u32 style, BattleMon *mon, BattleFlowMoveParam *param,
+static u8 CollectTargetsDouble(BattleServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
+                               u8 redirect, BattleMonSet *targets);
+static u8 CollectTargetsTriple(BattleServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
+                               u8 redirect, BattleMonSet *targets);
+static BOOL RetargetFromFaintedFoe(BattleServerFlow *flow, u32 style, BattleMon *mon, BattleFlowMoveParam *param,
                                    u8 target, BattleMonSet *targets);
-static BattleMon *GetOpposingMonAt(BtlServerFlow *flow, u8 pos, u8 index);
-static BattleMon *GetAllyMonAt(BtlServerFlow *flow, u8 pos);
-static u8 RedirectMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId);
-static u8 ServerEvent_DecideMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param);
-static u8 ServerEvent_BaitMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId);
+static BattleMon *GetOpposingMonAt(BattleServerFlow *flow, u8 pos, u8 index);
+static BattleMon *GetAllyMonAt(BattleServerFlow *flow, u8 pos);
+static u8 RedirectMoveTarget(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId);
+static u8 ServerEvent_DecideMoveTarget(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param);
+static u8 ServerEvent_BaitMoveTarget(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId);
 static u32 ScaleExpGainedByLevel(BattleMon *mon, u32 exp, u16 level, u16 defeatedLevel);
 static void AddEVs(BattleMon *mon, BattleMon *defeated, BattleFlowExpEntry *entry);
-static BOOL ThrowBall(BtlServerFlow *flow, BattleMon *mon, u16 item);
-static BOOL CheckBallCapture(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 item, u8 *shakes,
+static BOOL ThrowBall(BattleServerFlow *flow, BattleMon *mon, u16 item);
+static BOOL CheckBallCapture(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, u16 item, u8 *shakes,
                              u8 *critical);
-static fx32 GetDarkGrassCaptureMod(BtlServerFlow *flow);
-static fx32 GetBallCaptureMod(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 item);
-static BOOL CheckCriticalCapture(BtlServerFlow *flow, fx32 value);
-static BOOL BagItemCureSleep(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemCurePoison(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemCureBurn(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemCureFreeze(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemCureParalysis(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemCureConfusion(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemCureInfatuation(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemGuardSpec(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRevive(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRaiseAttack(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRaiseDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRaiseSpecialAttack(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRaiseSpecialDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRaiseSpeed(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRaiseAccuracy(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemDireHit(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRestorePP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 slot);
-static BOOL BagItemRestoreAllPP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRestoreHP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemCureCondition(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u32 condition);
-static BOOL BagItemCureMentalConditions(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRaiseStat(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u32 stat);
-static BOOL BagItemItemUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemAbilityUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemItemDrop(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemResetUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static fx32 GetDarkGrassCaptureMod(BattleServerFlow *flow);
+static fx32 GetBallCaptureMod(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, u16 item);
+static BOOL CheckCriticalCapture(BattleServerFlow *flow, fx32 value);
+static BOOL BagItemCureSleep(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemCurePoison(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemCureBurn(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemCureFreeze(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemCureParalysis(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemCureConfusion(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemCureInfatuation(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemGuardSpec(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRevive(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRaiseAttack(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRaiseDefense(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRaiseSpecialAttack(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRaiseSpecialDefense(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRaiseSpeed(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRaiseAccuracy(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemDireHit(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRestorePP(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 slot);
+static BOOL BagItemRestoreAllPP(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRestoreHP(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemCureCondition(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u32 condition);
+static BOOL BagItemCureMentalConditions(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRaiseStat(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u32 stat);
+static BOOL BagItemItemUrge(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemAbilityUrge(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemItemDrop(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemResetUrge(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
 static BOOL HasFaintedMonOfSpecies(BattleParty *party, s16 species);
 static BOOL HasFaintedMonOfOtherSpecies(BattleParty *party, s16 species);
 static s32 CountFaintedMons(BattleParty *party);
 static BOOL IsPartyAllFainted(BattleParty *party);
-static s16 GetRulesTargetSpecies(BtlMainModule *mainModule, const BattleScriptedRules *rules);
+static s16 GetRulesTargetSpecies(BattleMainModule *mainModule, const BattleScriptedRules *rules);
 static s32 GetLastRuleOutcome(const s32 *outcomes);
-static s32 CheckRulesTurnLimit(BtlMainModule *mainModule, BOOL won);
-static u32 JudgeByRemainingMons(BtlServerFlow *flow, const u8 *alive, const u8 *total, u8 side);
-static void GetSideHP(BtlServerFlow *flow, s32 *hp, s32 *percent, u8 side);
+static s32 CheckRulesTurnLimit(BattleMainModule *mainModule, BOOL won);
+static u32 JudgeByRemainingMons(BattleServerFlow *flow, const u8 *alive, const u8 *total, u8 side);
+static void GetSideHP(BattleServerFlow *flow, s32 *hp, s32 *percent, u8 side);
 
 // Fills targets with the mons a move hits, from its target type and the battle style
-u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
+u8 CollectMoveTargets(BattleServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
                       BattleMonSet *targets) {
     u32 style;
     u8 redirect;
@@ -133,8 +133,8 @@ u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlow
 }
 
 // The targets in a single or rotation battle
-static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
-                               BattleMonSet *targets) {
+static u8 CollectTargetsSingle(BattleServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
+                               u8 redirect, BattleMonSet *targets) {
     u8 pos;
 
     pos = MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, GetMonID(mon));
@@ -170,7 +170,7 @@ static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, B
 }
 
 // Curse picks its own target: the user itself, or a foe for a Ghost type
-static u8 GetCurseTargetPosition(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, u8 pos,
+static u8 GetCurseTargetPosition(BattleServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, u8 pos,
                                  u8 targetPosition) {
     u16 move = param->move;
 
@@ -187,8 +187,8 @@ static u8 GetCurseTargetPosition(BtlServerFlow *flow, BattleFlowMoveParam *param
 }
 
 // The targets in a double battle
-static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
-                               BattleMonSet *targets) {
+static u8 CollectTargetsDouble(BattleServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
+                               u8 redirect, BattleMonSet *targets) {
     u8 pos;
     u8 targetPosition;
     BattleMon *single;
@@ -255,8 +255,8 @@ static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, B
 }
 
 // The targets in a triple battle, where only the mons next to each other reach each other
-static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
-                               BattleMonSet *targets) {
+static u8 CollectTargetsTriple(BattleServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
+                               u8 redirect, BattleMonSet *targets) {
     u8 pos;
     const AdjacentOpponentData *adjacent;
     u8 targetPosition;
@@ -347,7 +347,7 @@ static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, B
 
 // When a single target has fainted before the move, the move goes to the nearest foe still standing instead, or the
 // one with more HP, or a random one of two
-static BOOL RetargetFromFaintedFoe(BtlServerFlow *flow, u32 style, BattleMon *mon, BattleFlowMoveParam *param,
+static BOOL RetargetFromFaintedFoe(BattleServerFlow *flow, u32 style, BattleMon *mon, BattleFlowMoveParam *param,
                                    u8 target, BattleMonSet *targets) {
     BattleMon *fainted;
     u8 pos;
@@ -418,7 +418,7 @@ static BOOL RetargetFromFaintedFoe(BtlServerFlow *flow, u32 style, BattleMon *mo
 }
 
 // The mon on the other side at an index from a position
-static BattleMon *GetOpposingMonAt(BtlServerFlow *flow, u8 pos, u8 index) {
+static BattleMon *GetOpposingMonAt(BattleServerFlow *flow, u8 pos, u8 index) {
     u8 clientId;
     u8 slot;
 
@@ -427,7 +427,7 @@ static BattleMon *GetOpposingMonAt(BtlServerFlow *flow, u8 pos, u8 index) {
 }
 
 // The mon beside a position
-static BattleMon *GetAllyMonAt(BtlServerFlow *flow, u8 pos) {
+static BattleMon *GetAllyMonAt(BattleServerFlow *flow, u8 pos) {
     u8 clientId;
     u8 slot;
 
@@ -435,7 +435,7 @@ static BattleMon *GetAllyMonAt(BtlServerFlow *flow, u8 pos) {
     return BattleParty_GetMon(BattleServer_GetClient(flow->server, clientId)->party, slot);
 }
 
-static u8 RedirectMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId) {
+static u8 RedirectMoveTarget(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId) {
     u32 state;
     u8 result;
 
@@ -446,7 +446,7 @@ static u8 RedirectMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMove
 }
 
 // The mon that draws a move to itself, as Follow Me and Lightning Rod do, or BATTLE_MONID_NONE
-static u8 ServerEvent_DecideMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
+static u8 ServerEvent_DecideMoveTarget(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
     u8 monId;
 
     BattleEventVar_Push(0x27f);
@@ -462,7 +462,7 @@ static u8 ServerEvent_DecideMoveTarget(BtlServerFlow *flow, BattleMon *mon, Batt
 }
 
 // The mon that takes a move over from its target, as with Lightning Rod, or BATTLE_MONID_NONE
-static u8 ServerEvent_BaitMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId) {
+static u8 ServerEvent_BaitMoveTarget(BattleServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId) {
     u8 newTarget;
 
     BattleEventVar_Push(0x298);
@@ -480,8 +480,8 @@ static u8 ServerEvent_BaitMoveTarget(BtlServerFlow *flow, BattleMon *mon, Battle
 }
 
 // Function name from swan.
-void AddExpAndEVs(BtlServerFlow *flow, BattleParty *party, BattleMon *defeated, BattleFlowExpEntry *entries) {
-    BtlSetup *setup;
+void AddExpAndEVs(BattleServerFlow *flow, BattleParty *party, BattleMon *defeated, BattleFlowExpEntry *entries) {
+    BattleSetup *setup;
     u32 baseExp;
     u16 numberMons;
     u16 numberExpShare;
@@ -714,7 +714,7 @@ typedef struct {
     // 0 for any mon, 1 for one in battle, 2 only where any item can be used
     u8 place;
     u8 exact;
-    BOOL (*func)(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+    BOOL (*func)(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
 } BattleFlowItemEffect;
 
 static const BattleFlowItemEffect sBagItemEffects[23] = {
@@ -754,7 +754,7 @@ enum {
 };
 
 // A trainer uses an item from the bag on a party mon
-u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) {
+u8 UseBagItem(BattleServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) {
     u8 numberOut;
     BattleParty *party;
     u8 clientId;
@@ -883,7 +883,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
 }
 
 // Throws a ball at the first foe standing; only a wild one can be caught
-static BOOL ThrowBall(BtlServerFlow *flow, BattleMon *mon, u16 item) {
+static BOOL ThrowBall(BattleServerFlow *flow, BattleMon *mon, u16 item) {
     u8 positions[6];
     u8 shakes;
     u8 critical;
@@ -931,7 +931,7 @@ static BOOL ThrowBall(BtlServerFlow *flow, BattleMon *mon, u16 item) {
 }
 
 // Whether a ball catches its target, with how many times it shakes and whether it was a critical capture
-static BOOL CheckBallCapture(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 item, u8 *shakes,
+static BOOL CheckBallCapture(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, u16 item, u8 *shakes,
                              u8 *critical) {
     u32 maxHP;
     u32 base;
@@ -988,7 +988,7 @@ static BOOL CheckBallCapture(BtlServerFlow *flow, BattleMon *mon, BattleMon *tar
 }
 
 // In dark grass, catching gets harder the fewer species the player has caught
-static fx32 GetDarkGrassCaptureMod(BtlServerFlow *flow) {
+static fx32 GetDarkGrassCaptureMod(BattleServerFlow *flow) {
     u32 count = GetDexCaughtCount(flow->mainModule);
 
     if (count > 600) {
@@ -1010,7 +1010,7 @@ static fx32 GetDarkGrassCaptureMod(BtlServerFlow *flow) {
 }
 
 // The catch rate multiplier of a ball
-static fx32 GetBallCaptureMod(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 item) {
+static fx32 GetBallCaptureMod(BattleServerFlow *flow, BattleMon *mon, BattleMon *target, u16 item) {
     switch (item) {
     case ITEM_GREAT_BALL:
         return FX32_CONST(1.5);
@@ -1057,7 +1057,7 @@ static fx32 GetBallCaptureMod(BtlServerFlow *flow, BattleMon *mon, BattleMon *ta
         return ratio;
     }
     case ITEM_DUSK_BALL: {
-        const BtlFieldSituation *field = GetFieldEffectData(flow->mainModule);
+        const BattleFieldSituation *field = GetFieldEffectData(flow->mainModule);
         u8 period = GetDayPeriod(field->env.season, field->env.hour);
 
         // Backgrounds 4 and 5 are dark at any hour
@@ -1079,7 +1079,7 @@ static fx32 GetBallCaptureMod(BtlServerFlow *flow, BattleMon *mon, BattleMon *ta
 }
 
 // A critical capture, likelier the more species the player has caught
-static BOOL CheckCriticalCapture(BtlServerFlow *flow, fx32 value) {
+static BOOL CheckCriticalCapture(BattleServerFlow *flow, fx32 value) {
     u32 count = GetDexCaughtCount(flow->mainModule);
     fx32 ratio;
 
@@ -1106,36 +1106,36 @@ static BOOL CheckCriticalCapture(BtlServerFlow *flow, fx32 value) {
     return FALSE;
 }
 
-static BOOL BagItemCureSleep(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemCureSleep(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemCureCondition(flow, mon, item, value, CONDITION_SLEEP);
 }
 
-static BOOL BagItemCurePoison(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemCurePoison(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemCureCondition(flow, mon, item, value, CONDITION_POISON);
 }
 
-static BOOL BagItemCureBurn(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemCureBurn(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemCureCondition(flow, mon, item, value, CONDITION_BURN);
 }
 
-static BOOL BagItemCureFreeze(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemCureFreeze(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemCureCondition(flow, mon, item, value, CONDITION_FREEZE);
 }
 
-static BOOL BagItemCureParalysis(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemCureParalysis(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemCureCondition(flow, mon, item, value, CONDITION_PARALYSIS);
 }
 
-static BOOL BagItemCureConfusion(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemCureConfusion(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemCureCondition(flow, mon, item, value, CONDITION_CONFUSION);
 }
 
-static BOOL BagItemCureInfatuation(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemCureInfatuation(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemCureMentalConditions(flow, mon, item, value, 7);
 }
 
 // Guard Spec. sets up Mist on the user's side
-static BOOL BagItemGuardSpec(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemGuardSpec(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     u8 side;
     BattleCondition cont;
     BattleHandlerMessageParam *message;
@@ -1160,7 +1160,7 @@ enum {
 };
 
 // Revives a fainted mon with the HP the item gives
-static BOOL BagItemRevive(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRevive(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     u8 monId;
     BattleHandlerReviveParam *revive;
 
@@ -1191,32 +1191,32 @@ static BOOL BagItemRevive(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 val
     return FALSE;
 }
 
-static BOOL BagItemRaiseAttack(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRaiseAttack(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemRaiseStat(flow, mon, item, value, 1);
 }
 
-static BOOL BagItemRaiseDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRaiseDefense(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemRaiseStat(flow, mon, item, value, 2);
 }
 
-static BOOL BagItemRaiseSpecialAttack(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRaiseSpecialAttack(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemRaiseStat(flow, mon, item, value, 3);
 }
 
-static BOOL BagItemRaiseSpecialDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRaiseSpecialDefense(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemRaiseStat(flow, mon, item, value, 4);
 }
 
-static BOOL BagItemRaiseSpeed(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRaiseSpeed(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemRaiseStat(flow, mon, item, value, 5);
 }
 
-static BOOL BagItemRaiseAccuracy(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRaiseAccuracy(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemRaiseStat(flow, mon, item, value, 6);
 }
 
 // Dire Hit raises the critical hit stage
-static BOOL BagItemDireHit(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemDireHit(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     BOOL used = FALSE;
 
     if (!GetAdditionalConditionFlag(mon, 9)) {
@@ -1239,7 +1239,7 @@ static BOOL BagItemDireHit(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 va
 #define PP_RESTORE_ALL 127
 
 // An Ether restores the PP of one move
-static BOOL BagItemRestorePP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 slot) {
+static BOOL BagItemRestorePP(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 slot) {
     u8 monId;
     u8 amount;
     u8 maxAmount;
@@ -1269,7 +1269,7 @@ static BOOL BagItemRestorePP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
 }
 
 // An Elixir restores the PP of every move
-static BOOL BagItemRestoreAllPP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRestoreAllPP(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     u8 monId;
     u32 numberMoves;
     BOOL used;
@@ -1308,7 +1308,7 @@ static BOOL BagItemRestoreAllPP(BtlServerFlow *flow, BattleMon *mon, u16 item, s
 }
 
 // A Potion restores HP
-static BOOL BagItemRestoreHP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRestoreHP(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     u8 monId;
     BattleHandlerRecoverHPParam *recover;
     u32 amount;
@@ -1342,7 +1342,7 @@ static BOOL BagItemRestoreHP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
 }
 
 // Cures a condition of a mon
-static BOOL BagItemCureCondition(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u32 condition) {
+static BOOL BagItemCureCondition(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u32 condition) {
     u8 monId;
     BattleHandlerCureConditionParam *param;
 
@@ -1359,7 +1359,7 @@ static BOOL BagItemCureCondition(BtlServerFlow *flow, BattleMon *mon, u16 item, 
 }
 
 // Cures every major condition of a mon that isn't in battle
-static BOOL BagItemCureMentalConditions(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemCureMentalConditions(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     BOOL cured;
     u32 i;
     u32 condition;
@@ -1390,7 +1390,7 @@ static BOOL BagItemCureMentalConditions(BtlServerFlow *flow, BattleMon *mon, u16
 }
 
 // Raises a stat of a mon in battle
-static BOOL BagItemRaiseStat(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u32 stat) {
+static BOOL BagItemRaiseStat(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u32 stat) {
     u8 monId;
     BattleHandlerStatChangeParam *param;
 
@@ -1410,7 +1410,7 @@ static BOOL BagItemRaiseStat(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
 }
 
 // Uses a mon's held item: 1 when it was used, 2 when it only set the flag, 0 when it can't be used
-static BOOL BagItemItemUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemItemUrge(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     u8 flag;
     u8 monId;
     u8 result;
@@ -1427,7 +1427,7 @@ static BOOL BagItemItemUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 v
     return 0;
 }
 
-static BOOL BagItemAbilityUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemAbilityUrge(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     u32 state;
     u32 result;
 
@@ -1445,7 +1445,7 @@ static BOOL BagItemAbilityUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s3
 }
 
 // Takes away a mon's held item
-static BOOL BagItemItemDrop(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemItemDrop(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     u16 heldItem;
     u32 state;
     u8 monId;
@@ -1468,7 +1468,7 @@ static BOOL BagItemItemDrop(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 v
 }
 
 // Resets a mon's stat stages
-static BOOL BagItemResetUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemResetUrge(BattleServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     u32 state;
     u8 monId;
     BattleHandlerResetStatStageParam *reset;
@@ -1537,7 +1537,7 @@ static BOOL IsPartyAllFainted(BattleParty *party) {
     return FALSE;
 }
 
-static s16 GetRulesTargetSpecies(BtlMainModule *mainModule, const BattleScriptedRules *rules) {
+static s16 GetRulesTargetSpecies(BattleMainModule *mainModule, const BattleScriptedRules *rules) {
     if (GetStudioMode(mainModule) == 1) {
         return rules->species1;
     }
@@ -1558,8 +1558,8 @@ static s32 GetLastRuleOutcome(const s32 *outcomes) {
 }
 
 // -2 when the turn limit is up without a win
-static s32 CheckRulesTurnLimit(BtlMainModule *mainModule, BOOL won) {
-    BtlServerFlow *flow = GetServerFlow(mainModule);
+static s32 CheckRulesTurnLimit(BattleMainModule *mainModule, BOOL won) {
+    BattleServerFlow *flow = GetServerFlow(mainModule);
     const BattleScriptedRules *rules = GetStudioRules(mainModule);
 
     if (flow->turnCount >= rules->turnLimit && !won) {
@@ -1569,7 +1569,7 @@ static s32 CheckRulesTurnLimit(BtlMainModule *mainModule, BOOL won) {
 }
 
 // Checks a scripted battle's rules at the end of a turn: 1 for a win, the outcome of a broken rule, or 0 to go on
-s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokemonCon) {
+s32 CheckScriptedBattleRules(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon) {
     u8 movieId = GetStudioMovieId(mainModule);
     BOOL won = FALSE;
     s32 outcomes[5] = { 0 };
@@ -1737,7 +1737,7 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokemonCon) 
 }
 
 // The battle's result for the player: BATTLE_RESULT_DEFEAT, VICTORY or DRAW
-u32 CalculationBattleResult(BtlServerFlow *flow) {
+u32 CalculationBattleResult(BattleServerFlow *flow) {
     u8 alive[2];
     u8 total[2];
     u32 i;
@@ -1794,7 +1794,7 @@ u32 CalculationBattleResult(BtlServerFlow *flow) {
 }
 
 // When both sides are still standing: the side with more mons left wins, then the one with more HP left
-static u32 JudgeByRemainingMons(BtlServerFlow *flow, const u8 *alive, const u8 *total, u8 side) {
+static u32 JudgeByRemainingMons(BattleServerFlow *flow, const u8 *alive, const u8 *total, u8 side) {
     s32 down0;
     s32 down1;
     s32 hp[2];
@@ -1830,7 +1830,7 @@ static u32 JudgeByRemainingMons(BtlServerFlow *flow, const u8 *alive, const u8 *
 }
 
 // The HP a side has left, in total and in percent of its max
-static void GetSideHP(BtlServerFlow *flow, s32 *hp, s32 *percent, u8 side) {
+static void GetSideHP(BattleServerFlow *flow, s32 *hp, s32 *percent, u8 side) {
     u32 maxHP;
     u32 i;
     BattleParty *party;

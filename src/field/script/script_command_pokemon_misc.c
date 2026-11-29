@@ -147,7 +147,7 @@ BOOL ScriptCommand_PokemonMisc_TrainerCardSetFavePokemon(VM *vm, FieldScriptEnv 
 
 BOOL ScriptCommand_PokemonMisc_TrainerCardSaveGymVictoryParty(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     u16 gym = ScriptReadAny(vm, env);
     u16 species[6];
     int i;
@@ -253,14 +253,14 @@ BOOL ScriptCommand_PokemonMisc_PokemonDexGetEvaluationParams(VM *vm, FieldScript
     // The jingle of the evaluation, one of SEQ_ME_HYOUKA1 to 6
     u16 *jingle = ScriptReadVar(vm, env);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
-    PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
+    PokemonDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
 
     PokemonDex_GetEvaluationParams(pokedex, mode, heapId, message, count, jingle);
     return FALSE;
 }
 
 BOOL ScriptCommand_PokemonMisc_PokemonDexIsComplete(VM *vm, FieldScriptEnv *env) {
-    PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
+    PokemonDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     u16 *result = ScriptReadVar(vm, env);
     u16 kind = ScriptReadAny(vm, env);
@@ -347,7 +347,7 @@ static BOOL PokemonParty_CheckTutorMoveCompatibility(PartyPkm *pkm, u32 tutor) {
 }
 
 static u32 CheckPartyAllMoveTutor(VM *vm, FieldScriptEnv *env, u32 tutor, u8 *learnable, BOOL needMaxHappiness) {
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     int count = PokemonParty_GetPkmCount(party);
     BOOL anyCompatible = FALSE;
     BOOL anyReady = FALSE;
@@ -460,7 +460,7 @@ BOOL ScriptCommand_PokemonMisc_MoveTutorCallPokemonSelect(VM *vm, FieldScriptEnv
 
 BOOL ScriptCommand_PokemonMisc_PokemonPartyCheckPokerus(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
-    PokeParty *party;
+    PokemonParty *party;
     u32 count;
     u32 i;
 
@@ -529,7 +529,7 @@ BOOL ScriptCommand_PokemonMisc_CallEggHatch(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData;
-    PokeParty *party;
+    PokemonParty *party;
     int count;
     int i;
 
@@ -647,7 +647,7 @@ BOOL ScriptCommand_PokemonMisc_ItemGetRandomOwnedTMMove(VM *vm, FieldScriptEnv *
 BOOL ScriptCommand_PokemonMisc_FieldTradeSavePokemon(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     TradedPokemonSave *block;
-    PokeParty *party;
+    PokemonParty *party;
     u32 partyIndex;
     u32 slot;
 
@@ -666,7 +666,7 @@ BOOL ScriptCommand_PokemonMisc_WordSetLoadPastTradePkmName(VM *vm, FieldScriptEn
     TradedPokemonSave *block = GetTradedPokemonBlock(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u32 tradeIndex = ScriptReadAny(vm, env);
     u32 wordIndex = ScriptReadAny(vm, env);
-    StrBuf *buf = ScriptWork_GetAltStringBuf(work);
+    StringBuf *buf = ScriptWork_GetAltStringBuf(work);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
 
     if (TradedPokemonSave_IsTraded(block, tradeIndex)) {

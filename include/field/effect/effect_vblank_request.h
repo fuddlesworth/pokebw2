@@ -19,7 +19,7 @@ enum {
 // A background whose shown state no request changes
 #define FIELD_DISPLAY_BG_UNCHANGED 0xff
 
-struct FieldDispControl {
+struct FieldDisplayControl {
     // A FIELD_DISP_REQUEST_ value
     u16 requestA;
     u16 requestB;
@@ -41,22 +41,22 @@ struct FieldDispControl {
 
 extern const char data_ov036_021d56f0[];
 
-FieldDispControl *FieldDisplayControl_Create(HeapID heapId);
-void FieldDisplayControl_Free(FieldDispControl *control);
-void FieldDisplayControl_Update(FieldDispControl *control);
+FieldDisplayControl *FieldDisplayControl_Create(HeapID heapId);
+void FieldDisplayControl_Free(FieldDisplayControl *control);
+void FieldDisplayControl_Update(FieldDisplayControl *control);
 void FieldDisplayControlProc_ResetBrightness(const u32 *params, u32 screen);
 void FieldDisplayControlProc_SetAlpha(const u32 *params, u32 screen);
 void FieldDisplayControlProc_SetBrightness(const u32 *params, u32 screen);
 void FieldDisplayControlProc_SetAll(const u32 *params, u32 screen);
 void FieldDisplayControlProc_AdjustAlpha(const u32 *params, u32 screen);
 void FieldDisplayControlProc_AdjustBrightness(const u32 *params, u32 screen);
-void FieldDisplayControl_RequestAdjustAlphaA(FieldDispControl *control, u32 alpha, u32 complement);
-void FieldDisplayControl_RequestSetAlphaA(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask,
+void FieldDisplayControl_RequestAdjustAlphaA(FieldDisplayControl *control, u32 alpha, u32 complement);
+void FieldDisplayControl_RequestSetAlphaA(FieldDisplayControl *control, u32 alpha, u32 beta, u32 planeMask,
                                           u32 complement);
-void FieldDisplayControl_RequestSetAllA(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask, u32 complement,
-                                        u32 all);
-void FieldDisplayControl_RequestSetAlphaB(FieldDispControl *control, u32 alpha, u32 beta, u32 planeMask,
+void FieldDisplayControl_RequestSetAllA(FieldDisplayControl *control, u32 alpha, u32 beta, u32 planeMask,
+                                        u32 complement, u32 all);
+void FieldDisplayControl_RequestSetAlphaB(FieldDisplayControl *control, u32 alpha, u32 beta, u32 planeMask,
                                           u32 complement);
-void FieldDisplayControl_RequestSetBGEnabled(FieldDispControl *control, u32 bgId, BOOL enabled);
+void FieldDisplayControl_RequestSetBGEnabled(FieldDisplayControl *control, u32 bgId, BOOL enabled);
 
 #endif // POKEBW2_FIELD_EFFECT_EFFECT_VBLANK_REQUEST_H

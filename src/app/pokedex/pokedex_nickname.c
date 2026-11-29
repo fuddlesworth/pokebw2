@@ -67,19 +67,19 @@ enum {
 struct PokedexNickname {
     u16 heapId;
     PartyPkm *pkm;
-    StrBuf *boxMessage;
+    StringBuf *boxMessage;
     BoxSaveAccessor *boxes;
     u32 box;
     CellActorUnit *unit;
     Font *font;
     PrintQueue *printQueue;
     GameData *gameData;
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     PrintStream *stream;
-    StrBuf *message;
+    StringBuf *message;
     u32 frameChars;
     TCBExManager *tcbManager;
-    BmpWin *blankWindow;
+    BmpWindow *blankWindow;
     u32 step;
     u32 answer;
     u32 timer;
@@ -87,7 +87,7 @@ struct PokedexNickname {
     TCB *vblankTask;
     u32 inputStep;
     u8 keyCursorFlag;
-    BtlvInput *input;
+    BattleViewInput *input;
     PaletteFade *paletteFade;
 };
 
@@ -109,18 +109,18 @@ static const BattleViewInputButtonSet sPokedexNicknameButtonSet = { sPokedexNick
                                                                     sPokedexNicknameButtonFlags,
                                                                     sPokedexNicknameButtonFlashRows };
 
-static const BtlvInputKeyStop sPokedexNicknameKeyStops[2] = {
+static const BattleViewInputKeyStop sPokedexNicknameKeyStops[2] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 1 },
     { { 1, 1, 1, 1, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 1, 1 },
 };
 
-PokedexNickname *PokedexNickname_Create(HeapID heapId, PartyPkm *pkm, StrBuf *boxMessage, BoxSaveAccessor *boxes,
+PokedexNickname *PokedexNickname_Create(HeapID heapId, PartyPkm *pkm, StringBuf *boxMessage, BoxSaveAccessor *boxes,
                                         u32 box, CellActorUnit *unit, Font *font, PrintQueue *printQueue,
                                         GameData *gameData) {
     PokedexNickname *nickname = GFL_HeapAllocate(heapId, sizeof(PokedexNickname), FALSE, "zukan_nickname.c", 209);
     WordSet *wordSet;
-    MsgData *messageData;
-    StrBuf *template;
+    MessageData *messageData;
+    StringBuf *template;
     BOOL keyCursor;
 
     MI_CpuFill8(nickname, 0, sizeof(PokedexNickname));
@@ -315,7 +315,7 @@ BOOL PokedexNickname_Update(PokedexNickname *nickname) {
 
 void PokedexNickname_Start(PokedexNickname *nickname) {
     if (nickname->step == STEP_IDLE) {
-        BmpWin *window;
+        BmpWindow *window;
 
         BmpWindow_DrawFrame(nickname->messageWindow, 1, CHAR_POSITION(nickname->frameChars), PALETTE_FRAME);
         window = nickname->messageWindow;
@@ -380,7 +380,7 @@ static void PokedexNickname_UpdateInput(PokedexNickname *nickname) {
         break;
     }
     case INPUT_SHOW: {
-        MsgData *messageData;
+        MessageData *messageData;
         BattleViewInputYesNoParam param;
         nickname->keyCursorFlag = GCTX_HIDIsUsingTouch() ? FALSE : TRUE;
         messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_YES_NO, nickname->heapId);

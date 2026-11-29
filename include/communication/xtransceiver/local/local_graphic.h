@@ -9,9 +9,9 @@
 
 // local_tvt_graphic.c
 
-LocalTvtGraphic *LocalXtransceiverGraphic_Create(u32 layout, HeapID heapId);
-void LocalXtransceiverGraphic_Free(LocalTvtGraphic *graphic);
-void LocalXtransceiverGraphic_Update(LocalTvtGraphic *graphic);
-CellActorUnit *LocalXtransceiverGraphic_GetCellActorUnit(LocalTvtGraphic *graphic);
+LocalXtransceiverGraphic *LocalXtransceiverGraphic_Create(u32 layout, HeapID heapId);
+void LocalXtransceiverGraphic_Free(LocalXtransceiverGraphic *graphic);
+void LocalXtransceiverGraphic_Update(LocalXtransceiverGraphic *graphic);
+CellActorUnit *LocalXtransceiverGraphic_GetCellActorUnit(LocalXtransceiverGraphic *graphic);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_GRAPHIC_H

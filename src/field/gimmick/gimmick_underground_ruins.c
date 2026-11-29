@@ -75,7 +75,7 @@ void UndergroundRuins_ShowModel(GameSystem *gsys, u8 model) {
 void UndergroundRuins_SetAnimEnd(GameSystem *gsys, u16 atEnd) {
     GameData *gameData;
     GimmickWork *work;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     fx32 lastFrame;
     int i;
 
@@ -97,7 +97,7 @@ void UndergroundRuins_PlayAnim(GameSystem *gsys, u16 forward) {
     GameData *gameData;
     GimmickWork *work;
     int i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     gameData = GSYS_GetGameData(gsys);
     work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), 1);
@@ -126,7 +126,7 @@ static void UndergroundRuins_LoadScene(GimmickWork *work) {
     FieldExpObj_SetActorCulling(work->expObj, 0, 0, 1);
     FieldExpObj_SetActorHidden(work->expObj, 0, 0, FALSE);
     for (i = 0; i < NELEMS(sAnimations); i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 0, i);
+        FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 0, i);
 
         FieldExpObjAnim_SetLooped(anm, FALSE);
         FieldExpObjAnim_SetPaused(anm, TRUE);

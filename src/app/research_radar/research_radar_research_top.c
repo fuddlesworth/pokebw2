@@ -96,7 +96,7 @@ struct ResearchTop {
     ResearchCommon *common;
     HeapID heapId;
     Font *font;
-    MsgData *messageData[MESSAGE_DATA_COUNT];
+    MessageData *messageData[MESSAGE_DATA_COUNT];
     Queue *queue;
     u32 seq;
     u32 sequenceState;
@@ -104,7 +104,7 @@ struct ResearchTop {
     u32 waitFrames;
     int cursor;
     TouchRect buttonRects[BUTTON_RECT_COUNT];
-    PaletteAnime *animes[ANIM_COUNT];
+    PaletteAnim *animes[ANIM_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
     u32 objResource[OBJ_RESOURCE_COUNT];
     CellActorUnit *units[UNIT_COUNT];

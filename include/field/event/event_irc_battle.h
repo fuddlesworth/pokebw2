@@ -17,9 +17,9 @@ struct EventIRCWork {
     GameSystem *gsys;
     GameData *gameData;
     PokemonTradeParam trade;
-    PokeParty *party;
+    PokemonParty *party;
     // The parties of the players, by net ID
-    PokeParty *parties[4];
+    PokemonParty *parties[4];
     SaveControl *save;
     // What the infrared menu chose
     u32 mode;
@@ -29,7 +29,7 @@ struct EventIRCWork {
     GameSystem *ov175Param;
     IrcBattleMatchParam ircMatch;
     u32 unk88;
-    BtlSetup *battleSetup;
+    BattleSetup *battleSetup;
     BattlePlayers players;
     u8 paddinge0[4];
     GameRecords *records;
@@ -39,9 +39,9 @@ struct EventIRCWork {
 // The infrared menu, in overlay 36
 extern const GameProcFunctions IRC_MENU_PROC;
 
-void setPartyLv50(PokeParty *party);
+void setPartyLv50(PokemonParty *party);
 void battleBoxToLv50Party(BOOL useBattleBox, EventIRCWork *work);
-void TrimPartyTo3Members(PokeParty *party);
+void TrimPartyTo3Members(PokemonParty *party);
 void TrimPartiesTo3Members(EventIRCWork *work);
 void EventIRC_RecordFriendBattles(EventIRCWork *work, GameData *gameData);
 void EventIRC_SetBattlePlayers(EventIRCWork *work, GameSystem *gsys);

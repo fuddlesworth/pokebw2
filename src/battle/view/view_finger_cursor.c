@@ -16,7 +16,7 @@
 #include "system/ui/ui_palette_anim.h"
 
 // The finger's work, 0x30 bytes
-struct BtlvFingerCursor {
+struct BattleViewFingerCursor {
     CellActorUnit *unit; // 0x00
     CellActor *actor;    // 0x04
     TCB *task;           // 0x08
@@ -44,8 +44,9 @@ static void BattleViewFingerCursor_Task(TCB *tcb, void *data);
 
 static const CellActorSetupEx FINGER_ACTOR_SETUP = { { 0, 0, 0, 0, 0 }, { 0, 0 }, FX32_ONE, FX32_ONE, 0, 2 };
 
-BtlvFingerCursor *BattleViewFingerCursor_Create(PaletteFade *fade, u32 paletteRow, HeapID heapId) {
-    BtlvFingerCursor *cursor = GFL_HeapAllocate(heapId, sizeof(BtlvFingerCursor), TRUE, "btlv_finger_cursor.c", 0x52);
+BattleViewFingerCursor *BattleViewFingerCursor_Create(PaletteFade *fade, u32 paletteRow, HeapID heapId) {
+    BattleViewFingerCursor *cursor =
+        GFL_HeapAllocate(heapId, sizeof(BattleViewFingerCursor), TRUE, "btlv_finger_cursor.c", 0x52);
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(heapId));
 
     cursor->heapId = heapId;
@@ -60,7 +61,7 @@ BtlvFingerCursor *BattleViewFingerCursor_Create(PaletteFade *fade, u32 paletteRo
     return cursor;
 }
 
-void BattleViewFingerCursor_Delete(BtlvFingerCursor *cursor) {
+void BattleViewFingerCursor_Delete(BattleViewFingerCursor *cursor) {
     GFL_TCBRemove(cursor->task);
     BattleViewFingerCursor_RemoveActor(cursor);
     CellActorSystem_FreeChars(cursor->chars);
@@ -70,7 +71,7 @@ void BattleViewFingerCursor_Delete(BtlvFingerCursor *cursor) {
     GFL_HeapFree(cursor);
 }
 
-BOOL BattleViewFingerCursor_Start(BtlvFingerCursor *cursor, s32 x, s32 y, u32 wait, s32 tapFrame, u32 hideWait) {
+BOOL BattleViewFingerCursor_Start(BattleViewFingerCursor *cursor, s32 x, s32 y, u32 wait, s32 tapFrame, u32 hideWait) {
     CellActorSetupEx setup = FINGER_ACTOR_SETUP;
     CellActorCallback callback;
 
@@ -110,20 +111,20 @@ BOOL BattleViewFingerCursor_Start(BtlvFingerCursor *cursor, s32 x, s32 y, u32 wa
     return TRUE;
 }
 
-void BattleViewFingerCursor_RemoveActor(BtlvFingerCursor *cursor) {
+void BattleViewFingerCursor_RemoveActor(BattleViewFingerCursor *cursor) {
     if (cursor->actor != NULL) {
         CellActor_Delete(cursor->actor);
         cursor->actor = NULL;
     }
 }
 
-BOOL BattleViewFingerCursor_IsTouched(BtlvFingerCursor *cursor) {
+BOOL BattleViewFingerCursor_IsTouched(BattleViewFingerCursor *cursor) {
     return cursor->touched;
 }
 
 // The actor's animation callback, at the end of each animation and on the tap's frame
 static void BattleViewFingerCursor_AnimCallback(u32 param, fx32 frame) {
-    BtlvFingerCursor *cursor = (BtlvFingerCursor *)param;
+    BattleViewFingerCursor *cursor = (BattleViewFingerCursor *)param;
 
     switch (cursor->seq) {
     case FINGER_SEQUENCE_WAIT:
@@ -162,7 +163,7 @@ static void BattleViewFingerCursor_AnimCallback(u32 param, fx32 frame) {
 }
 
 static void BattleViewFingerCursor_Task(TCB *tcb, void *data) {
-    BtlvFingerCursor *cursor = data;
+    BattleViewFingerCursor *cursor = data;
 
     if (cursor->actor != NULL && cursor->touched && --cursor->hideWait == 0) {
         CellActor_SetVisible(cursor->actor, FALSE);

@@ -211,7 +211,7 @@ BOOL ScriptCommand_Medal_MedalGetMostCompleteCategory(VM *vm, FieldScriptEnv *en
 }
 
 FieldActor *GetMrMedalActorIndex(Field *field) {
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     u32 index;
     FieldActor *actor;
 

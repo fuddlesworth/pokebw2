@@ -42,9 +42,9 @@ enum {
 
 typedef struct {
     GameData *gameData;
-    PokeParty *party;
+    PokemonParty *party;
     // The parties of the infrared players, by net ID
-    PokeParty *parties[4];
+    PokemonParty *parties[4];
     // Each infrared player's place, by net ID
     u8 order[4];
     // The mode the screen starts in (IRCBATTLEMATCH_MODE_*), and what it was left with: a mode the players agreed

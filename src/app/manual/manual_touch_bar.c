@@ -60,7 +60,7 @@ struct ManualTouchBar {
     u32 mode;
     u8 pageCount;
     u8 page;
-    BmpWin *windows[WINDOW_COUNT];
+    BmpWindow *windows[WINDOW_COUNT];
     BOOL printing[WINDOW_COUNT];
     u32 state;
     s32 touched;
@@ -312,7 +312,7 @@ static void ManualTouchBar_UpdateWindows(ManualTouchBar *bar) {
     for (i = 0; i < WINDOW_COUNT; i++) {
         if (bar->printing[i]) {
             if (!PrintQueue_IsBitmapPending(bar->common->touchBarQueue, BmpWindow_GetBitmap(bar->windows[i]))) {
-                BmpWin *window = bar->windows[i];
+                BmpWindow *window = bar->windows[i];
 
                 BmpWindow_FlushChar(window);
                 BmpWindow_FlushMap(window);
@@ -331,7 +331,7 @@ static void ManualTouchBar_ClearText(ManualTouchBar *bar) {
 }
 
 static void ManualTouchBar_PrintCategoryPrompt(ManualTouchBar *bar) {
-    StrBuf *str;
+    StringBuf *str;
 
     PrintQueue_Clear(bar->common->touchBarQueue);
     GFL_BitmapFill(BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
@@ -344,7 +344,7 @@ static void ManualTouchBar_PrintCategoryPrompt(ManualTouchBar *bar) {
 }
 
 static void ManualTouchBar_PrintTitlePrompt(ManualTouchBar *bar) {
-    StrBuf *str;
+    StringBuf *str;
 
     PrintQueue_Clear(bar->common->touchBarQueue);
     GFL_BitmapFill(BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
@@ -358,8 +358,8 @@ static void ManualTouchBar_PrintTitlePrompt(ManualTouchBar *bar) {
 
 static void ManualTouchBar_PrintPage(ManualTouchBar *bar) {
     WordSet *wordSet;
-    StrBuf *format;
-    StrBuf *str;
+    StringBuf *format;
+    StringBuf *str;
 
     PrintQueue_Clear(bar->common->touchBarQueue);
     GFL_BitmapFill(BmpWindow_GetBitmap(bar->windows[WINDOW_TEXT]), 0);

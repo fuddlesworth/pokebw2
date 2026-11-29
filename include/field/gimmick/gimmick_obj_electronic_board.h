@@ -9,7 +9,7 @@
 
 // The electric news board in the gates of field_gimmick_gate.c
 
-struct ElboardInit {
+struct ElectronicBoardInit {
     u16 heapId;
     // The most messages the board holds
     u8 capacity;
@@ -20,7 +20,7 @@ struct ElboardInit {
     G3DActor *actor;
 };
 
-struct ElboardMessageArg {
+struct ElectronicBoardMessageArg {
     // The actor animation that scrolls this board texture.
     u16 animation;
     u16 padding;
@@ -37,19 +37,20 @@ GameEventReturnCode GimmickGateEvent_ViewBoard(GameEvent *event, u32 *state, voi
 BOOL GimmickGateBoardEntry_Load(GimmickGateBoardEntry *entry, u32 arc, u32 index);
 BOOL GimmickGateBoardEntry_MatchesZone(GimmickGateBoardEntry *entry, u16 zone);
 BOOL GimmickGateBoardEntry_MatchesVersion(GimmickGateBoardEntry *entry);
-void ElectronicBoard_Free(Elboard *state);
-void ElectronicBoard_Update(Elboard *state, u32 frameStep);
-s32 ElectronicBoard_GetTime(Elboard *state);
-u16 ElectronicBoard_GetHeapID(Elboard *state);
-void ElectronicBoard_SetTime(Elboard *state, fx32 time);
-void ElectronicBoard_AddMessage(Elboard *state, const ElboardMessageArg *arg);
-u8 ElectronicBoard_GetMessageCount(Elboard *state);
-ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessageArg *arg, u32 index);
-void ElectronicBoardMessage_Free(ElboardMessage *message);
-void ElectronicBoardMessage_Start(ElboardMessage *message);
-void ElectronicBoard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 amount);
-void ElectronicBoardMessage_Stop(ElboardMessage *message);
+void ElectronicBoard_Free(ElectronicBoard *state);
+void ElectronicBoard_Update(ElectronicBoard *state, u32 frameStep);
+s32 ElectronicBoard_GetTime(ElectronicBoard *state);
+u16 ElectronicBoard_GetHeapID(ElectronicBoard *state);
+void ElectronicBoard_SetTime(ElectronicBoard *state, fx32 time);
+void ElectronicBoard_AddMessage(ElectronicBoard *state, const ElectronicBoardMessageArg *arg);
+u8 ElectronicBoard_GetMessageCount(ElectronicBoard *state);
+ElectronicBoardMessage *ElectronicBoardMessage_Create(ElectronicBoard *state, const ElectronicBoardMessageArg *arg,
+                                                      u32 index);
+void ElectronicBoardMessage_Free(ElectronicBoardMessage *message);
+void ElectronicBoardMessage_Start(ElectronicBoardMessage *message);
+void ElectronicBoard_UpdateMessage(ElectronicBoard *state, ElectronicBoardMessage *message, u32 amount);
+void ElectronicBoardMessage_Stop(ElectronicBoardMessage *message);
 BOOL GimmickGateZoneData_Load(GimmickGateZoneData *dest, u32 arcId, u32 fileId);
-Elboard *ElectronicBoard_Create(ElboardInit *init);
+ElectronicBoard *ElectronicBoard_Create(ElectronicBoardInit *init);
 
 #endif // POKEBW2_FIELD_GIMMICK_GIMMICK_OBJ_ELECTRONIC_BOARD_H

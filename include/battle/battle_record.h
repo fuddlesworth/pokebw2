@@ -61,11 +61,11 @@ typedef struct {
     BattleAction actions[4][16];
 } BattleRecordReader;
 
-BtlRecorder *BattleRecorder_Create(HeapID heapId, u32 studioMode);
-void BattleRecorder_Delete(BtlRecorder *recorder);
-void BattleRecorder_AddData(BtlRecorder *recorder, const void *data, u32 size);
+BattleRecorder *BattleRecorder_Create(HeapID heapId, u32 studioMode);
+void BattleRecorder_Delete(BattleRecorder *recorder);
+void BattleRecorder_AddData(BattleRecorder *recorder, const void *data, u32 size);
 u8 BattleRecord_GetCommandCheckRequest(const void *data);
-void *BattleRecorder_GetData(BtlRecorder *recorder, u32 *size);
+void *BattleRecorder_GetData(BattleRecorder *recorder, u32 *size);
 void BattleRecordReader_Init(BattleRecordReader *reader, const void *data, u32 size);
 void BattleRecordReader_Reset(BattleRecordReader *reader);
 BOOL BattleRecordReader_SkipTurnChunk(BattleRecordReader *reader, u8 clientId);

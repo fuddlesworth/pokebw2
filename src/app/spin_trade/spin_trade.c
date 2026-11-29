@@ -173,8 +173,8 @@ static BOOL SpinTradeSequence_WaitPokemonList(SpinTradeCallWork *work) {
 
     GFL_HeapFree(work->pokemonList);
     if (result == PARTY_LIST_RESULT_SUMMARY) {
-        PokeDexSave *pokedex;
-        PokeParty *party;
+        PokemonDexSave *pokedex;
+        PokemonParty *party;
 
         GetGameDataPlayerInfo(work->gameData);
         pokedex = GameData_GetPokedex(work->gameData);

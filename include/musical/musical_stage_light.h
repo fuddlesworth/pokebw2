@@ -11,7 +11,7 @@
 #include "nitro/gx.h"
 #include "struct_decls.h"
 
-struct StaActLight {
+struct StageLight {
     // The light's kind, 0 for none
     u32 type;
     GXRgb color;
@@ -22,11 +22,11 @@ struct StaActLight {
     CellActor *actor;
 };
 
-struct StaActLightSys {
+struct StageLightSystem {
     HeapID heapId;
     // NULL when the lights don't follow a stage, as in the photo
-    StaActing *stage;
-    StaActLight lights[4];
+    StageActing *stage;
+    StageLight lights[4];
     // Whether the light that follows the Pokémon in the limelight is shown
     BOOL followActive;
     u8 unk8C[0x18];
@@ -37,15 +37,15 @@ struct StaActLightSys {
     u32 cellAnims;
 };
 
-StaActLightSys *StageLight_InitSystem(HeapID heapId, StaActing *stage);
-void StageLight_TermSystem(StaActLightSys *sys);
-void StageLight_UpdateSystem(StaActLightSys *sys);
-void StageLight_DrawSystem(StaActLightSys *sys);
-StaActLight *StageLight_AddLight(StaActLightSys *sys, u32 type);
-void StageLight_DelLight(StaActLightSys *sys, StaActLight *light);
-void StageLight_SetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos);
-void StageLight_GetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos);
-void StageLight_SetColor(StaActLightSys *sys, StaActLight *light, GXRgb color, u8 alpha);
-void StageLight_SetElemB(StaActLightSys *sys, StaActLight *light, u32 paramA, u32 paramB);
+StageLightSystem *StageLight_InitSystem(HeapID heapId, StageActing *stage);
+void StageLight_TermSystem(StageLightSystem *sys);
+void StageLight_UpdateSystem(StageLightSystem *sys);
+void StageLight_DrawSystem(StageLightSystem *sys);
+StageLight *StageLight_AddLight(StageLightSystem *sys, u32 type);
+void StageLight_DelLight(StageLightSystem *sys, StageLight *light);
+void StageLight_SetPosition(StageLightSystem *sys, StageLight *light, VecFx32 *pos);
+void StageLight_GetPosition(StageLightSystem *sys, StageLight *light, VecFx32 *pos);
+void StageLight_SetColor(StageLightSystem *sys, StageLight *light, GXRgb color, u8 alpha);
+void StageLight_SetElemB(StageLightSystem *sys, StageLight *light, u32 paramA, u32 paramB);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_LIGHT_H

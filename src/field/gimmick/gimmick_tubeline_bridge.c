@@ -36,7 +36,7 @@ typedef struct {
 
 typedef struct {
     u16 heapId;
-    ISS3DSoundSys *soundSystem;
+    InteractiveSound3DSoundSystem *soundSystem;
     FieldSoundEmitter *emitters[TRAIN_COUNT];
     s32 waits[TRAIN_COUNT];
     s32 waitMin[TRAIN_COUNT];

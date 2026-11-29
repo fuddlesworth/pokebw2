@@ -212,7 +212,7 @@ u32 JoinAvenueSlots_FindEmpty(JoinAvenueSlots *slots, u32 row) {
     return 0xffff;
 }
 
-u16 JoinAvenueData_RaffleShopItem(JoinAvenuePersonData *data, ResortBinary *raffles, ResortBinary *ranks,
+u16 JoinAvenueData_RaffleShopItem(JoinAvenuePersonData *data, JoinAvenueBinary *raffles, JoinAvenueBinary *ranks,
                                   JoinAvenueInfo *info) {
     u32 value = JoinAvenueData_Roll(data, 0, 100);
     u32 row = JoinAvenueBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, 0));

@@ -14,15 +14,15 @@
 #define STAGE_BG_FILE_ANIM2 46
 #define STAGE_BG_FILE_ANIM3 41
 
-static void StageBg_UnloadBg(StaActBg *bg);
+static void StageBg_UnloadBg(StageBg *bg);
 
 static SRTMatrix sStageBgMatrix = {
     { FX32_CONST(16), FX32_CONST(3), FX32_CONST(-6) },
     { FX32_CONST(0.2), FX32_CONST(0.2), FX32_CONST(0.2) },
 };
 
-StaActBg *StageBg_InitSystem(HeapID heapId, StaActing *stage) {
-    StaActBg *bg = GFL_HeapAllocate(heapId, sizeof(StaActBg), FALSE, "sta_act_bg.c", 81);
+StageBg *StageBg_InitSystem(HeapID heapId, StageActing *stage) {
+    StageBg *bg = GFL_HeapAllocate(heapId, sizeof(StageBg), FALSE, "sta_act_bg.c", 81);
 
     bg->heapId = heapId;
     bg->stage = stage;
@@ -31,14 +31,14 @@ StaActBg *StageBg_InitSystem(HeapID heapId, StaActing *stage) {
     return bg;
 }
 
-void StageBg_TermSystem(StaActBg *bg) {
+void StageBg_TermSystem(StageBg *bg) {
     if (bg->mdlResource != NULL) {
         StageBg_UnloadBg(bg);
     }
     GFL_HeapFree(bg);
 }
 
-void StageBg_UpdateSystem(StaActBg *bg) {
+void StageBg_UpdateSystem(StageBg *bg) {
     u8 i;
 
     if (bg->mdlResource != NULL) {
@@ -48,14 +48,14 @@ void StageBg_UpdateSystem(StaActBg *bg) {
     }
 }
 
-void StageBg_DrawSystem(StaActBg *bg) {
+void StageBg_DrawSystem(StageBg *bg) {
     if (bg->mdlResource != NULL) {
         MTX_Identity33_(&sStageBgMatrix.rotation);
         GFL_G3DSystemDrawObj(bg->actor, &sStageBgMatrix);
     }
 }
 
-void StageBg_LoadBg(StaActBg *bg, u8 bgNumber) {
+void StageBg_LoadBg(StageBg *bg, u8 bgNumber) {
     u8 i;
 
     if (bg->mdlResource != NULL) {
@@ -77,7 +77,7 @@ void StageBg_LoadBg(StaActBg *bg, u8 bgNumber) {
     }
 }
 
-static void StageBg_UnloadBg(StaActBg *bg) {
+static void StageBg_UnloadBg(StageBg *bg) {
     u8 i;
 
     GFL_G3DActorFree(bg->actor);
@@ -93,6 +93,6 @@ static void StageBg_UnloadBg(StaActBg *bg) {
     bg->mdlResource = NULL;
 }
 
-void StageBg_SetScrollOffset(StaActBg *bg, u16 scroll) {
+void StageBg_SetScrollOffset(StageBg *bg, u16 scroll) {
     bg->scroll = scroll;
 }

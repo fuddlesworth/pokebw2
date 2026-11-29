@@ -38,7 +38,7 @@ static const CellActorSetup sSpriteSetup = { 128, 72, 0, 0, 0 };
 GameEvent *EventChatotRecord_Create(GameSystem *gsys, Field *field, u8 partyIndex) {
     GameEvent *event;
     ChatotEventWork *work;
-    PokeParty *party;
+    PokemonParty *party;
 
     event = GameEvent_Create(gsys, NULL, EventChatotRecord_Main, sizeof(ChatotEventWork));
     work = GameEvent_GetData(event);
@@ -77,7 +77,7 @@ enum {
 
 GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *data) {
     ChatotEventWork *work = data;
-    StrBuf *message;
+    StringBuf *message;
     PokemonVoiceChatterInfo chatterInfo;
 
     switch (*state) {

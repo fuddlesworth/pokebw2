@@ -36,8 +36,8 @@ static int WorldTournamentStyle_GetIndex(int style);
 static void WorldTournamentTournament_LoadWindowCounts(GameData *gameData, u16 *counts);
 static BOOL WorldTournamentTournament_IsOpenByCounts(GameData *gameData, u32 tournament, u16 *counts);
 
-void WorldTournamentTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *stringBuffer) {
-    MsgData *messageData =
+void WorldTournamentTool_LoadTrainerName(HeapID heapId, u32 message, StringBuf *stringBuffer) {
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_NAMES, heapId);
 
     if (messageData != NULL) {
@@ -46,8 +46,8 @@ void WorldTournamentTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *str
     }
 }
 
-void WorldTournamentTool_LoadTrainerClassName(HeapID heapId, u32 message, StrBuf *stringBuffer) {
-    MsgData *messageData =
+void WorldTournamentTool_LoadTrainerClassName(HeapID heapId, u32 message, StringBuf *stringBuffer) {
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_CLASS_NAMES, heapId);
 
     if (messageData != NULL) {
@@ -98,9 +98,9 @@ static int WorldTournamentStyle_GetIndex(int style) {
     return style;
 }
 
-void WorldTournamentStyle_LoadName(int style, StrBuf *stringBuffer) {
+void WorldTournamentStyle_LoadName(int style, StringBuf *stringBuffer) {
     u16 message = sBattleStyles[WorldTournamentStyle_GetIndex(style)].name;
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, HEAPID_FIELD_MAP);
 
     if (messageData != NULL) {
@@ -121,7 +121,7 @@ int WorldTournamentStyle_Clamp(int style) {
     return WorldTournamentStyle_GetIndex(style);
 }
 
-u8 WorldTournamentTool_GetPartyMainType(PokeParty *party, u64 seed) {
+u8 WorldTournamentTool_GetPartyMainType(PokemonParty *party, u64 seed) {
     u8 counts[17];
     u8 types[17];
     MATHRandContext32 rand;

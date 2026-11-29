@@ -135,13 +135,13 @@ typedef struct {
 
 GameEvent *CallEventPrepareResidentActorsForZoneChange(GameSystem *gsys, Field *field);
 GameEventReturnCode EventPrepareResidentActors_Callback(GameEvent *event, u32 *state, void *data);
-void DisableAllActorsMovement(MMSys *mmSystem);
-FieldActor *FindPlayerFieldActor(MMSys *mmSystem);
-void EnableAllActorsMovement(MMSys *mmSystem);
+void DisableAllActorsMovement(MMSystem *mmSystem);
+FieldActor *FindPlayerFieldActor(MMSystem *mmSystem);
+void EnableAllActorsMovement(MMSystem *mmSystem);
 // Whether the actor has finished its movement commands
 BOOL IsAllActorActionCommandFinished(FieldActor *actor);
-void FieldActorSystem_ClearCache(MMSys *mmSystem);
-void FieldActorSystem_DeleteAllActors(MMSys *mmSystem);
+void FieldActorSystem_ClearCache(MMSystem *mmSystem);
+void FieldActorSystem_DeleteAllActors(MMSystem *mmSystem);
 VecFx32 *GetMModelWPositionPtr(FieldActor *actor);
 s32 GetZoneNPCInfoCacheIdx(u16 zoneId);
 ZoneNPC *GetZoneNPCs(EventData *eventData);
@@ -149,8 +149,8 @@ u32 GetZoneNPCsCount(EventData *eventData);
 void SetZoneNPCLocation(EventData *eventData, u32 npcId, u16 direction, u16 x, s32 y, u16 z);
 void SetZoneNPCMdlID(EventData *eventData, u16 npcId, u16 objCode);
 void SetZoneNPCSCRID(EventData *eventData, u16 npcId, u16 scriptId);
-void GetNPCMdlInfoForOBJCODE(const MMSys *actorSystem, u16 objCode, FieldActorConfig *config);
-void LoadMModelSystemInfoCache(MMSys *mmSystem, s32 index);
+void GetNPCMdlInfoForOBJCODE(const MMSystem *actorSystem, u16 objCode, FieldActorConfig *config);
+void LoadMModelSystemInfoCache(MMSystem *mmSystem, s32 index);
 // The flag that keeps an actor's face direction, which CheckSetActorFaceDirection leaves alone while it is set
 #define ACTOR_FLAG_FACE_DIRECTION_LOCK 0x8
 // The flag of an actor that moves on rails, which SetRailActorFlag sets
@@ -182,7 +182,7 @@ BOOL FieldActionCommandTCB_CheckAnimPaused(FieldActor *actor);
 void FieldActorMove_SetHideEffect(FieldActor *actor, FieldEffectTask *task);
 // Overlay 36's field_actor_billboard.c: the freeing of the billboard actors' work, the flag that their load callback
 // sets, their billboard system, and the change of an actor's model to another object code
-void FieldBillboardActor_Exit(MMSys *system);
+void FieldBillboardActor_Exit(MMSystem *system);
 u8 FieldBillboardActor_GetEntryHookFlag(FieldActor *actor);
 BillboardActorSystem *FieldBillboardActor_GetBillboardActorSystem(FieldBillboardActor *billboardActor);
 void FieldActor_SwapObjCode(FieldActor *actor, u16 newObjCode);
@@ -192,10 +192,10 @@ void FieldBillboardActor_DeleteFieldActor(FieldActor *actor, u32 index);
 // The creation of a billboard actor of an object code at a position, into out[1] with the material's flags in out[0],
 // calling back once a material that has to be loaded first is there; its deletion; and the scale of an actor's
 // billboard
-BOOL FieldBillboardActor_AddActorPositionOrReserve(MMSys *system, const FieldActorConfig *config, u16 *out,
+BOOL FieldBillboardActor_AddActorPositionOrReserve(MMSystem *system, const FieldActorConfig *config, u16 *out,
                                                    VecFx32 *pos, void (*callback)(u16 index, void *data),
                                                    void *callbackData, u32 lights);
-void FieldBillboardActor_DeleteActorPosition(MMSys *system, u16 *out);
+void FieldBillboardActor_DeleteActorPosition(MMSystem *system, u16 *out);
 void FieldBillboardActor_GetActorSize(FieldActor *actor, u16 *scaleX, u16 *scaleY);
 // Overlay 36's field_rail_loader.c: sets a flag of the actor's rail billboard work
 void RailActorAnim_SetState(FieldActor *actor, BOOL value);
@@ -280,7 +280,7 @@ void RailActorActionCommand_InitJumpWithSe(FieldActor *actor, u16 dir, u32 speed
 // Also field_actor_g3dobj.c's: the freeing of the actors' 3D system, their 3D object system, the creation and deletion
 // of an actor's 3D object, the tile under a rail position, and the direction an actor on the rails faces for a camera
 // angle
-void FieldActorG3DSystem_Delete(MMSys *system);
+void FieldActorG3DSystem_Delete(MMSystem *system);
 FieldG3DObjSystem *FieldActor_GetG3DObjSystem(FieldActor *actor);
 u16 FieldActorG3DSystem_AddObj(FieldActor *actor);
 void FieldActorG3DSystem_DelObj(FieldActor *actor, u16 objIdx);
@@ -301,7 +301,7 @@ void RailActor_UpdateRailWork(FieldActor *actor);
 void RailActor_SetMoveRequest(FieldActor *actor, u16 dir, u32 speed);
 u32 RailActor_GetHitBitsDirectionNoAttribute(FieldActor *actor, u16 dir);
 u32 RailActor_GetHitBitsDirection(FieldActor *actor, u16 dir, u32 *tile);
-FieldActor *FindActorByRailPositionExcluding(MMSys *system, const RailPosition *position, BOOL checkInit,
+FieldActor *FindActorByRailPositionExcluding(MMSystem *system, const RailPosition *position, BOOL checkInit,
                                              FieldActor *exclude);
 void RailActor_SetGridPositionByDirection(FieldActor *actor, u16 dir);
 // The move codes of the rail actors (0x45 to 0x54): their init, move, delete and recover functions; the waits turn to
@@ -355,10 +355,10 @@ s16 GetGPositionZ(FieldActor *actor);
 void SetActorGPosition(FieldActor *actor, s16 x, s16 y, s16 z, u16 dir);
 void SetActorMotionDirection(FieldActor *actor, u16 dir);
 void ChangeActorMoveCodeSequence(FieldActor *actor, u16 moveCode);
-MMSys *GetActorMModelSystem(FieldActor *actor);
-FieldG3DMapper *GetMMSystemG3DMapper(MMSys *system);
+MMSystem *GetActorMModelSystem(FieldActor *actor);
+FieldG3DMapper *GetMMSystemG3DMapper(MMSystem *system);
 BOOL GetTerrainAtPositionByActor(FieldActor *actor, const VecFx32 *position, MapTerrainBuf *terrain);
-Field *GetMMSystemField(MMSys *mmSystem);
+Field *GetMMSystemField(MMSystem *mmSystem);
 // The movement command of a direction in the row of a table that has the command
 u16 GetActionCommandForDirection(u16 dir, u16 actionCommand);
 // The collision flags of the tile next to the actor in a direction
@@ -385,8 +385,8 @@ void FieldActor_SetMoveCodeFuncs(FieldActor *actor, const FieldActorMoveCode *mo
 u16 GetActorZoneID(FieldActor *actor);
 BOOL IsActorFlag16(FieldActor *actor);
 // Steps through the system's actors from *index, returning TRUE with the next one in *actor
-BOOL NextActor(const MMSys *mmSystem, FieldActor **actor, u32 *index);
-FieldActor *CreateNewActorByEntityNoWKOBJCODE(MMSys *mmSystem, const ZoneNPC *npc, u32 zoneId);
+BOOL NextActor(const MMSystem *mmSystem, FieldActor **actor, u32 *index);
+FieldActor *CreateNewActorByEntityNoWKOBJCODE(MMSystem *mmSystem, const ZoneNPC *npc, u32 zoneId);
 // Sets a ZoneNPC's position on the grid
 void ZoneNPC_SetGridPosition(ZoneNPC *npc, u16 x, u16 z, s32 y);
 // The actor's user parameters 0 to 2
@@ -394,15 +394,15 @@ u16 GetActorUserParam(FieldActor *actor, u32 index);
 void SetActorUserParam(FieldActor *actor, u16 value, u32 index);
 void SetActorSCRID(FieldActor *actor, u16 scriptId);
 void SetActorWPositionAll(FieldActor *actor, const VecFx32 *pos, u16 dir);
-FieldActor *CreateNewActorByParam(MMSys *mmSystem, s16 x, s16 z, u16 dir, u16 id, u16 objCode, u16 moveCode,
+FieldActor *CreateNewActorByParam(MMSystem *mmSystem, s16 x, s16 z, u16 dir, u16 id, u16 objCode, u16 moveCode,
                                   u32 zoneId);
 void CopyActorWPosition(FieldActor *actor, VecFx32 *dest);
 // The position with every offset added
 void CopyActorPositionAllAdd(FieldActor *actor, VecFx32 *dest);
 void SetActorWPositionValue(FieldActor *actor, const VecFx32 *pos);
 // The actor with an ID, or NULL
-FieldActor *FindFieldActor(MMSys *mmSystem, u16 id);
-FieldActor *FindActorByMoveCode(MMSys *mmSystem, u16 code);
+FieldActor *FindFieldActor(MMSystem *mmSystem, u16 id);
+FieldActor *FindActorByMoveCode(MMSystem *mmSystem, u16 code);
 // The other Trainer of a double battle pair
 FieldActor *FindPairedTrainerActor(FieldActor *actor);
 // Moves grid coordinates or a position by a distance in a direction
@@ -434,29 +434,29 @@ void FieldActor_SetDrawStatus(FieldActor *actor, u32 value);
 void SetActorReflectionHidden(FieldActor *actor, u32 value);
 // Sets x and z to the center of a tile, leaving y
 void ConvGXZToVector(s16 x, s16 z, VecFx32 *pos);
-void SpawnAllZoneNPCs(MMSys *mmSystem, ZoneNPC *npcs, s32 zoneId, u32 count, EventWork *eventWork);
+void SpawnAllZoneNPCs(MMSystem *mmSystem, ZoneNPC *npcs, s32 zoneId, u32 count, EventWork *eventWork);
 
 BOOL FieldActor_CheckActionCommandEnd(FieldActor *actor);
-FldActMatColorPreset *FieldActorMatColorPreset_Create(HeapID heapId);
-void FieldActorMatColorPreset_Free(FldActMatColorPreset *preset);
-void FieldActorMatColorPreset_Load(FldActMatColorPreset *preset, u32 presetId);
-void FieldActorMatColorPreset_Apply(FldActMatColorPreset *preset, BillboardActorScene *scene);
-void FieldActorSystem_AttachField(MMSys *system, HeapID heapId, GameData *gameData, Field *field,
+FieldActorMatColorPreset *FieldActorMatColorPreset_Create(HeapID heapId);
+void FieldActorMatColorPreset_Free(FieldActorMatColorPreset *preset);
+void FieldActorMatColorPreset_Load(FieldActorMatColorPreset *preset, u32 presetId);
+void FieldActorMatColorPreset_Apply(FieldActorMatColorPreset *preset, BillboardActorScene *scene);
+void FieldActorSystem_AttachField(MMSystem *system, HeapID heapId, GameData *gameData, Field *field,
                                   FieldG3DMapper *mapper, NoGridMapper *noGridMapper, FieldColorPostFX *colorPostFx);
-void FieldActorSystem_InitBillboardActor(MMSys *system, BillboardActorSystem *billboardActor, u32 count);
-void FieldActorSystem_LoadCachedBillboardActor(MMSys *system);
-void FieldActorSystem_LoadStaticBillboardActor(MMSys *system, u16 objCode);
-void FieldActorSystem_Update(MMSys *system);
-void FieldActorSystem_FinishAsyncMatLoad(MMSys *system);
-void FieldActorSystem_FinishAsyncMatLoadSafe(MMSys *system);
-BOOL FieldActorSystem_IsAsyncLoadPending(MMSys *system);
-void FieldActorSystem_SuspendAllActors(MMSys *system);
-void DeleteAllActors(MMSys *system);
-void FieldActorG3DSystem_Create(MMSys *system, FieldG3DObjSystem *g3dObjSystem);
-void FieldActorSystem_DetachField(MMSys *system);
-void FieldActorSystem_InitDraw(MMSys *system, u16 *cameraAngle);
-void FieldActorSystem_WakeUpAllActors(MMSys *system);
-void FieldActorSystem_SetShadowsEnabled(MMSys *system, BOOL flag);
+void FieldActorSystem_InitBillboardActor(MMSystem *system, BillboardActorSystem *billboardActor, u32 count);
+void FieldActorSystem_LoadCachedBillboardActor(MMSystem *system);
+void FieldActorSystem_LoadStaticBillboardActor(MMSystem *system, u16 objCode);
+void FieldActorSystem_Update(MMSystem *system);
+void FieldActorSystem_FinishAsyncMatLoad(MMSystem *system);
+void FieldActorSystem_FinishAsyncMatLoadSafe(MMSystem *system);
+BOOL FieldActorSystem_IsAsyncLoadPending(MMSystem *system);
+void FieldActorSystem_SuspendAllActors(MMSystem *system);
+void DeleteAllActors(MMSystem *system);
+void FieldActorG3DSystem_Create(MMSystem *system, FieldG3DObjSystem *g3dObjSystem);
+void FieldActorSystem_DetachField(MMSystem *system);
+void FieldActorSystem_InitDraw(MMSystem *system, u16 *cameraAngle);
+void FieldActorSystem_WakeUpAllActors(MMSystem *system);
+void FieldActorSystem_SetShadowsEnabled(MMSystem *system, BOOL flag);
 
 BOOL CheckActorFlag(FieldActor *actor, u32 flag);
 u32 GetActorMovementFlags(FieldActor *actor);
@@ -493,7 +493,7 @@ fx32 GetActorPositionY(FieldActor *actor);
 void FieldActor_SetAttributeDrawOffset(FieldActor *actor, const VecFx32 *offset);
 u8 GetActorCollWidth(FieldActor *actor);
 u8 GetActorCollHeight(FieldActor *actor);
-BOOL FieldActorSystem_AreShadowsEnabled(MMSys *system);
+BOOL FieldActorSystem_AreShadowsEnabled(MMSystem *system);
 u32 CheckActorMMSystemFlag(FieldActor *actor, u32 flag);
 // Sets movement flag 0x20
 void FieldActor_SetMoveStart(FieldActor *actor);
@@ -509,9 +509,9 @@ BOOL FieldActor_CheckReflectingFlag(FieldActor *actor);
 BOOL FieldActor_IsMapAttributeDisabled(FieldActor *actor);
 BOOL FieldActor_IsLandingDustDisabled(FieldActor *actor);
 const FieldActorConfig *GetActorMdlInfo(FieldActor *actor);
-u32 CheckMMSystemFlag(MMSys *system, u32 flag);
+u32 CheckMMSystemFlag(MMSystem *system, u32 flag);
 // Resets a strength boulder's saved position in a zone
-void ResetStrengthRockSaveDataPosition(MMSys *system, u16 zoneId, u16 uid);
+void ResetStrengthRockSaveDataPosition(MMSystem *system, u16 zoneId, u16 uid);
 void FieldActionCommandTCB_RunCmds(FieldActor *actor);
 // Overlay 36's field_actor_acmd.c: moves the actor's billboard to the actor's position
 void FieldActionCommandSyncBillboardPosition(FieldActor *actor);
@@ -604,28 +604,28 @@ void FieldActor_StopActionCommandWalkCodes(FieldActor *actor);
 BOOL GetActorInitPositionRail(FieldActor *actor, RailPosition *position);
 
 // Overlay 12's field_actor.c
-MMSys *FieldActorSystem_Create(HeapID heapId, u32 capacity, StrengthRockSave *save);
-void FieldActorSystem_Free(MMSys *system);
+MMSystem *FieldActorSystem_Create(HeapID heapId, u32 capacity, StrengthRockSave *save);
+void FieldActorSystem_Free(MMSystem *system);
 // Updates until the materials have loaded
-void FieldActorSystem_ForceFullSync(MMSys *system);
+void FieldActorSystem_ForceFullSync(MMSystem *system);
 // Creates the actor of the entity with an ID, if it is spawned
-FieldActor *SpawnZoneNPCByUID(MMSys *mmSystem, ZoneNPC *npcs, s32 zoneId, u32 count, EventWork *eventWork, u16 uid);
-u16 GetActorLimit(const MMSys *system);
+FieldActor *SpawnZoneNPCByUID(MMSystem *mmSystem, ZoneNPC *npcs, s32 zoneId, u32 count, EventWork *eventWork, u16 uid);
+u16 GetActorLimit(const MMSystem *system);
 // The base priority of the actors' tasks
-u16 FieldActorSystem_GetTaskPriority(MMSys *system);
-HeapID FieldActorSystem_GetFieldHeapID(MMSys *system);
-TCBManager *GetMMSystemTCBManager(MMSys *system);
-ArcTool *GetMMSystemDataArcHandle(MMSys *system);
-void FieldActorSystem_BindFieldBillboardActor(MMSys *system, FieldBillboardActor *fieldBillboardActor);
-FieldBillboardActor *FieldActorSystem_GetFieldBillboardActor(MMSys *system);
-void FieldActorSystem_BindActorG3DSystem(MMSys *system, ActorG3DSystem *actorG3DSystem);
-ActorG3DSystem *FieldActorSystem_GetActorG3DSystem(MMSys *system);
-NoGridMapper *FieldActorSystem_GetNoGridMapper(MMSys *system);
+u16 FieldActorSystem_GetTaskPriority(MMSystem *system);
+HeapID FieldActorSystem_GetFieldHeapID(MMSystem *system);
+TCBManager *GetMMSystemTCBManager(MMSystem *system);
+ArcTool *GetMMSystemDataArcHandle(MMSystem *system);
+void FieldActorSystem_BindFieldBillboardActor(MMSystem *system, FieldBillboardActor *fieldBillboardActor);
+FieldBillboardActor *FieldActorSystem_GetFieldBillboardActor(MMSystem *system);
+void FieldActorSystem_BindActorG3DSystem(MMSystem *system, ActorG3DSystem *actorG3DSystem);
+ActorG3DSystem *FieldActorSystem_GetActorG3DSystem(MMSystem *system);
+NoGridMapper *FieldActorSystem_GetNoGridMapper(MMSystem *system);
 // The camera angle that FieldActorSystem_InitDraw set, or 0
-u16 FieldActorSystem_GetCameraAngle(MMSys *system);
+u16 FieldActorSystem_GetCameraAngle(MMSystem *system);
 // The lights that fldeff_reflect.c gives the reflections' billboard actors
-u32 FieldActorSystem_GetReflectLights(MMSys *system);
-void FieldActorSystem_SetReflectLights(MMSys *system, u32 value);
+u32 FieldActorSystem_GetReflectLights(MMSystem *system);
+void FieldActorSystem_SetReflectLights(MMSystem *system, u32 value);
 // The number of event types (constants/actor_event_types.h), by which field_actor_evtype.c's tables go
 #define ACTOR_EVENT_TYPE_MAX 21
 void SetActorEvType(FieldActor *actor, u16 evType);
@@ -661,7 +661,7 @@ void FieldActor_GetAttributeDrawOffset(FieldActor *actor, VecFx32 *dest);
 FieldBillboardActor *FieldActor_GetFieldBillboardActor(FieldActor *actor);
 // The model's position offset of the actor's config
 void CopyActorPositionOffset(FieldActor *actor, VecFx32 *offset);
-void FieldActorSystem_SetDrawInited(MMSys *system, BOOL flag);
+void FieldActorSystem_SetDrawInited(MMSystem *system, BOOL flag);
 // Whether the actor exists
 BOOL FieldActor_IsInUse(FieldActor *actor);
 BOOL FieldActor_IsDrawCreated(FieldActor *actor);
@@ -678,20 +678,20 @@ void FieldActor_SetMoveBitAttributeEffectOff(FieldActor *actor, BOOL value);
 void FieldActor_SetLandingDustDisabled(FieldActor *actor, BOOL value);
 u8 FieldActor_GetShadowGroup(FieldActor *actor);
 void FieldActor_SetForceOffShadow(FieldActor *actor, BOOL value);
-FieldActor *GetFirstActorOnGPosition(MMSys *system, s16 x, s16 z, BOOL checkInit);
+FieldActor *GetFirstActorOnGPosition(MMSystem *system, s16 x, s16 z, BOOL checkInit);
 // The first actor over a grid position whose height is within maxHeightDiff of y, other than exclude
-FieldActor *FindActorByGPosition(MMSys *system, s16 x, s16 z, fx32 y, fx32 maxHeightDiff, BOOL checkInit);
-FieldActor *FindActorByGPosition_(MMSys *system, s16 x, s16 z, fx32 y, fx32 maxHeightDiff, BOOL checkInit,
+FieldActor *FindActorByGPosition(MMSystem *system, s16 x, s16 z, fx32 y, fx32 maxHeightDiff, BOOL checkInit);
+FieldActor *FindActorByGPosition_(MMSystem *system, s16 x, s16 z, fx32 y, fx32 maxHeightDiff, BOOL checkInit,
                                   FieldActor *exclude);
 // The first actor on a rail position
-FieldActor *FindActorByRailPosition(MMSys *system, const RailPosition *position, BOOL checkInit);
+FieldActor *FindActorByRailPosition(MMSystem *system, const RailPosition *position, BOOL checkInit);
 // Whether another actor has the object code
 BOOL FieldActor_CheckObjCodeShared(FieldActor *actor, u16 objCode);
 void ChangeActorUID(FieldActor *actor, u16 uid);
 void FieldActor_GetIdentity(FieldActor *actor, FieldActorIdentity *identity);
 BOOL FieldActor_CheckIdentity(FieldActor *actor, const FieldActorIdentity *identity);
-void GetMMSystemMdlInfoCacheEntry(MMSys *system, u32 index, FieldActorConfig *config);
-u16 GetMMSystemMdlInfoCacheEntryCount(MMSys *system);
+void GetMMSystemMdlInfoCacheEntry(MMSystem *system, u32 index, FieldActorConfig *config);
+u16 GetMMSystemMdlInfoCacheEntryCount(MMSystem *system);
 const FieldActorResourceGroup *GetNPCMdlInfoG2DRscGroup(const FieldActorConfig *config);
 const FieldActorResourceGroup *GetNPCMdlInfoG3DRscGroup(const FieldActorConfig *config);
 // The object code that an object code stands for, through the work values of WKOBJCODE00 and on
@@ -714,14 +714,14 @@ void StrengthRockSave_Init(StrengthRockSave *save);
 // Saves the position of the actor's boulder
 void SaveActorStrengthRockPosition(FieldActor *actor);
 // The count of boulders with a saved position
-u32 CountMovedStrengthRocks(MMSys *system);
+u32 CountMovedStrengthRocks(MMSystem *system);
 // Sets a ZoneNPC's position on a rail
 void ZoneNPC_SetRailPosition(ZoneNPC *npc, u16 railIndex, u16 frontPosition, u16 sidePosition);
 
 // Overlay 36's functions that field_actor.c calls
-void FieldActionCommandTCB_DeleteDrawSystem(MMSys *system);
+void FieldActionCommandTCB_DeleteDrawSystem(MMSystem *system);
 void FieldActionCommandTCB_DrawIfInitialized(FieldActor *actor);
-void FieldActorSystem_UpdateResourceLoader(MMSys *system);
+void FieldActorSystem_UpdateResourceLoader(MMSystem *system);
 void RailActor_InitMove(FieldActor *actor);
 void RailActor_UpdateMove(FieldActor *actor);
 

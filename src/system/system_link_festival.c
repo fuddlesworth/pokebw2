@@ -22,14 +22,14 @@
 
 // The Funfest's work: the current mission, the players in it and the missions seen. The file's name is the ROM's.
 
-static void SetFunfestGimmickResidentEnable(const FestMissionConfig *config, BOOL enable);
+static void SetFunfestGimmickResidentEnable(const FunfestMissionConfig *config, BOOL enable);
 static void LinkFestival_TickMissionBeacon(LinkFestival *festival);
 static void LinkFestivalBest_InitMine(LinkFestival *festival, LinkFestivalBest *best);
 static void ClearLinkFestivalData(LinkFestival *festival);
-static void LinkFestival_SetCurrentRecord(LinkFestival *festival, FestMissionConfig *config);
-static BOOL LinkFestival_HasRecord(LinkFestival *festival, FestMissionConfig *config);
-static void FunfestMissionRecord_Set(LinkFestivalRecord *record, const FestMissionConfig *config);
-static BOOL FunfestMissionRecord_Matches(const LinkFestivalRecord *record, const FestMissionConfig *config);
+static void LinkFestival_SetCurrentRecord(LinkFestival *festival, FunfestMissionConfig *config);
+static BOOL LinkFestival_HasRecord(LinkFestival *festival, FunfestMissionConfig *config);
+static void FunfestMissionRecord_Set(LinkFestivalRecord *record, const FunfestMissionConfig *config);
+static BOOL FunfestMissionRecord_Matches(const LinkFestivalRecord *record, const FunfestMissionConfig *config);
 static void FunfestMissionRecord_Clear(LinkFestivalRecord *record);
 
 LinkFestival *CreateLinkFestival(HeapID heapId, GameSystem *gsys) {
@@ -78,7 +78,7 @@ u32 getStatusOfFunfestMission(LinkFestival *festival) {
     return isFunfestMissionAvailable(&festival->config);
 }
 
-FestMissionConfig *GetFunfestMissionCfg(LinkFestival *festival) {
+FunfestMissionConfig *GetFunfestMissionCfg(LinkFestival *festival) {
     return &festival->config;
 }
 
@@ -166,7 +166,7 @@ void FetchFunfestMissionCfgGimmickID(LinkFestival *festival, u8 index, FunfestMi
     *header = headers[index];
 }
 
-void LinkFestival_StartMission(LinkFestival *festival, const FestMissionConfig *mission, u8 joined) {
+void LinkFestival_StartMission(LinkFestival *festival, const FunfestMissionConfig *mission, u8 joined) {
     ClearLinkFestivalData(festival);
     FunfestMissionConfig_Start(&festival->config, mission, joined);
     LinkFestival_SetState(festival, 1);
@@ -316,7 +316,7 @@ int LinkFestival_GetMemberCount(LinkFestival *festival) {
     return festival->recordCount + 1;
 }
 
-void LinkFestival_AddRecord(LinkFestival *festival, FestMissionConfig *config) {
+void LinkFestival_AddRecord(LinkFestival *festival, FunfestMissionConfig *config) {
     if (isFunfestMissionAvailable(&festival->config)) {
         return;
     }
@@ -331,7 +331,7 @@ void LinkFestival_AddRecord(LinkFestival *festival, FestMissionConfig *config) {
     FunfestMissionOffers_Remove(festival, config);
 }
 
-BOOL LinkFestival_ShouldSkipOffer(LinkFestival *festival, FestMissionConfig *config) {
+BOOL LinkFestival_ShouldSkipOffer(LinkFestival *festival, FunfestMissionConfig *config) {
     FunfestMissionInfo *info = &config->info;
 
     if (info->index == 0) {
@@ -350,7 +350,7 @@ BOOL LinkFestival_ShouldSkipOffer(LinkFestival *festival, FestMissionConfig *con
     return FALSE;
 }
 
-void LinkFestival_UpdateBest(LinkFestival *festival, u16 trainerId, u16 value, StrBuf *name) {
+void LinkFestival_UpdateBest(LinkFestival *festival, u16 trainerId, u16 value, StringBuf *name) {
     LinkFestivalBest *best = festival->best;
 
     if (name == NULL) {
@@ -408,7 +408,7 @@ void LinkFestivalBest_Free(LinkFestivalBest *best) {
 }
 
 // Loads or unloads the overlay of the mission's kind
-static void SetFunfestGimmickResidentEnable(const FestMissionConfig *config, BOOL enable) {
+static void SetFunfestGimmickResidentEnable(const FunfestMissionConfig *config, BOOL enable) {
     u32 overlayId;
 
     switch (config->header.kind) {
@@ -471,13 +471,13 @@ static void ClearLinkFestivalData(LinkFestival *festival) {
     LinkFestival_SetState(festival, 0);
 }
 
-static void LinkFestival_SetCurrentRecord(LinkFestival *festival, FestMissionConfig *config) {
+static void LinkFestival_SetCurrentRecord(LinkFestival *festival, FunfestMissionConfig *config) {
     FunfestMissionRecord_Clear(&festival->current);
     FunfestMissionRecord_Set(&festival->current, config);
 }
 
 // Whether the mission is among those seen, from the newest
-static BOOL LinkFestival_HasRecord(LinkFestival *festival, FestMissionConfig *config) {
+static BOOL LinkFestival_HasRecord(LinkFestival *festival, FunfestMissionConfig *config) {
     int i;
     int index = (festival->recordIndex + LINK_FESTIVAL_RECORD_COUNT - 1) % LINK_FESTIVAL_RECORD_COUNT;
 
@@ -490,12 +490,12 @@ static BOOL LinkFestival_HasRecord(LinkFestival *festival, FestMissionConfig *co
     return FALSE;
 }
 
-static void FunfestMissionRecord_Set(LinkFestivalRecord *record, const FestMissionConfig *config) {
+static void FunfestMissionRecord_Set(LinkFestivalRecord *record, const FunfestMissionConfig *config) {
     record->mission.seed = config->seed;
     record->mission.word0 = config->words[0];
 }
 
-static BOOL FunfestMissionRecord_Matches(const LinkFestivalRecord *record, const FestMissionConfig *config) {
+static BOOL FunfestMissionRecord_Matches(const LinkFestivalRecord *record, const FunfestMissionConfig *config) {
     if (record->mission.seed != config->seed || record->mission.word0 != config->words[0]) {
         return FALSE;
     }
@@ -507,15 +507,15 @@ static void FunfestMissionRecord_Clear(LinkFestivalRecord *record) {
     record->header.index = FUNFEST_MISSION_NONE;
 }
 
-void FunfestMissionEntry_Clear(FestMissionEntry *entry) {
-    MI_CpuFill8(entry, 0, sizeof(FestMissionEntry));
+void FunfestMissionEntry_Clear(FunfestMissionEntry *entry) {
+    MI_CpuFill8(entry, 0, sizeof(FunfestMissionEntry));
     ClearFunfestMissionCfg(&entry->config);
     FunfestMissionRecord_Clear(&entry->record);
 }
 
 // Takes a beacon's mission as a member's: 0 when it isn't the current mission or there is no room, 1 for a new member
 // and 2 or 4 for a known one, 2 when the member's zone changed, plus 1 when the score rose. out gets the score
-int LinkFestival_UpdateMember(LinkFestival *festival, FestMissionEntry *entry, u32 *out) {
+int LinkFestival_UpdateMember(LinkFestival *festival, FunfestMissionEntry *entry, u32 *out) {
     int i = 0;
     LinkFestivalRecord *record;
 

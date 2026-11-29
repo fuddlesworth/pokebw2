@@ -195,7 +195,7 @@ static GameEventReturnCode SpecialPokemonEvent_AppearMain(GameEvent *event, u32 
     if (FieldExpObj_GetAnimFrame(system, 0, 2, 0) == FX32_CONST(15)) {
         u16 actorId = work->data.npc->actorId;
         u16 uid = work->data.npc->uid;
-        MMSys *actorSystem = Field_GetActorSystem(field);
+        MMSystem *actorSystem = Field_GetActorSystem(field);
         GameData *gameData;
         EventData *eventData;
         u32 npcCount;

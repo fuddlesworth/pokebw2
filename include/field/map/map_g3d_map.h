@@ -52,8 +52,8 @@ typedef struct {
 struct FieldChunkContext {
     FieldTerrainSRTAnimatorChunkState *srtAnimatorState;
     FieldPropSystem *propSystem;
-    FieldWFBC *blackCityWhiteForest;
-    ResortMapCreateWork *joinAvenueMap;
+    FieldBlackCityWhiteForest *blackCityWhiteForest;
+    JoinAvenueMapCreateWork *joinAvenueMap;
     u32 chunkIndex;
     u16 heapId;
 };
@@ -90,7 +90,7 @@ struct FieldChunk {
     u32 textureVRAM;
     u32 paletteVRAM;
     G3DResource *mapTextures;
-    FieldPropResBank *propResourceBank;
+    FieldPropResourceBank *propResourceBank;
     FieldPropInstance *propInstances;
     FieldPropInstance *propInstances2;
     u16 propCapacity1;
@@ -111,7 +111,7 @@ void FieldChunk_BindArc(FieldChunk *chunk, u32 arcId, HeapID heapId);
 void FieldChunk_UnbindArc(FieldChunk *chunk);
 void FieldChunk_BindMapTextures(FieldChunk *chunk, G3DResource *textures);
 void FieldChunk_UnbindMapTextures(FieldChunk *chunk);
-void FieldChunk_BindPropResourceInstanceBank(FieldChunk *chunk, FieldPropResBank *bank);
+void FieldChunk_BindPropResourceInstanceBank(FieldChunk *chunk, FieldPropResourceBank *bank);
 void FieldChunk_UnbindPropResourceInstanceBank(FieldChunk *chunk);
 void FieldChunk_ReleasePropInstance(FieldChunk *chunk, u32 propIndex);
 void FieldChunk_ChangeDataID(FieldChunk *chunk, u32 dataID);

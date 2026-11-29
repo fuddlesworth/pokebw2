@@ -174,7 +174,7 @@ static FieldActionResult FieldActionBlockCheck_NormalZoneNotRoyalUnova(GameData 
 static GameEventReturnCode EventFieldToggleCycling_Callback(GameEvent *event, u32 *state, void *data) {
     EventFieldToggleCyclingWork *work = data;
     Field *field = GSYS_GetField(work->gsys);
-    GameCommSys *commSystem;
+    GameCommSystem *commSystem;
 
     Field_GetActorSystem(field);
     switch (*state) {

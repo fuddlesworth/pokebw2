@@ -14,7 +14,7 @@
 // The volume's change per frame
 #define INTERACTIVE_SOUND_ROAD_FADE_STEP 8
 
-struct ISSRoadSys {
+struct InteractiveSoundRoadSystem {
     BOOL enabled;
     int volume;
     PlayerState *player;
@@ -22,16 +22,17 @@ struct ISSRoadSys {
     VecFx32 lastPos;
 };
 
-static void InteractiveSoundRoadSystem_EnableCore(ISSRoadSys *sys);
-static void InteractiveSoundRoadSystem_DisableCore(ISSRoadSys *sys);
-static void InteractiveSoundRoadSystem_UpdateCore(ISSRoadSys *sys);
-static BOOL InteractiveSoundRoadSystem_SyncPlayerPositionIsChange(ISSRoadSys *sys);
-static void InteractiveSoundRoadSystem_RaiseVolume(ISSRoadSys *sys);
-static void InteractiveSoundRoadSystem_LowerVolume(ISSRoadSys *sys);
-static void InteractiveSoundRoadSystem_CommitVolume(ISSRoadSys *sys);
+static void InteractiveSoundRoadSystem_EnableCore(InteractiveSoundRoadSystem *sys);
+static void InteractiveSoundRoadSystem_DisableCore(InteractiveSoundRoadSystem *sys);
+static void InteractiveSoundRoadSystem_UpdateCore(InteractiveSoundRoadSystem *sys);
+static BOOL InteractiveSoundRoadSystem_SyncPlayerPositionIsChange(InteractiveSoundRoadSystem *sys);
+static void InteractiveSoundRoadSystem_RaiseVolume(InteractiveSoundRoadSystem *sys);
+static void InteractiveSoundRoadSystem_LowerVolume(InteractiveSoundRoadSystem *sys);
+static void InteractiveSoundRoadSystem_CommitVolume(InteractiveSoundRoadSystem *sys);
 
-ISSRoadSys *InteractiveSoundRoadSystem_Create(PlayerState *player, HeapID heapId) {
-    ISSRoadSys *sys = GFL_HeapAllocate(heapId, sizeof(ISSRoadSys), FALSE, "iss_road_sys.c", 75);
+InteractiveSoundRoadSystem *InteractiveSoundRoadSystem_Create(PlayerState *player, HeapID heapId) {
+    InteractiveSoundRoadSystem *sys =
+        GFL_HeapAllocate(heapId, sizeof(InteractiveSoundRoadSystem), FALSE, "iss_road_sys.c", 75);
 
     sys->enabled = FALSE;
     sys->volume = 0;
@@ -40,23 +41,23 @@ ISSRoadSys *InteractiveSoundRoadSystem_Create(PlayerState *player, HeapID heapId
     return sys;
 }
 
-void InteractiveSoundRoadSystem_Free(ISSRoadSys *sys) {
+void InteractiveSoundRoadSystem_Free(InteractiveSoundRoadSystem *sys) {
     GFL_HeapFree(sys);
 }
 
-void InteractiveSoundRoadSystem_Update(ISSRoadSys *sys) {
+void InteractiveSoundRoadSystem_Update(InteractiveSoundRoadSystem *sys) {
     InteractiveSoundRoadSystem_UpdateCore(sys);
 }
 
-void InteractiveSoundRoadSystem_Enable(ISSRoadSys *sys) {
+void InteractiveSoundRoadSystem_Enable(InteractiveSoundRoadSystem *sys) {
     InteractiveSoundRoadSystem_EnableCore(sys);
 }
 
-void InteractiveSoundRoadSystem_Disable(ISSRoadSys *sys) {
+void InteractiveSoundRoadSystem_Disable(InteractiveSoundRoadSystem *sys) {
     InteractiveSoundRoadSystem_DisableCore(sys);
 }
 
-static void InteractiveSoundRoadSystem_EnableCore(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_EnableCore(InteractiveSoundRoadSystem *sys) {
     if (sys->enabled == FALSE) {
         sys->enabled = TRUE;
         sys->volume = 0;
@@ -64,13 +65,13 @@ static void InteractiveSoundRoadSystem_EnableCore(ISSRoadSys *sys) {
     }
 }
 
-static void InteractiveSoundRoadSystem_DisableCore(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_DisableCore(InteractiveSoundRoadSystem *sys) {
     if (sys->enabled) {
         sys->enabled = FALSE;
     }
 }
 
-static void InteractiveSoundRoadSystem_UpdateCore(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_UpdateCore(InteractiveSoundRoadSystem *sys) {
     if (sys->enabled == FALSE) {
         return;
     }
@@ -82,7 +83,7 @@ static void InteractiveSoundRoadSystem_UpdateCore(ISSRoadSys *sys) {
 }
 
 // Whether the player moved since the last update
-static BOOL InteractiveSoundRoadSystem_SyncPlayerPositionIsChange(ISSRoadSys *sys) {
+static BOOL InteractiveSoundRoadSystem_SyncPlayerPositionIsChange(InteractiveSoundRoadSystem *sys) {
     VecFx32 *pos = PlayerState_GetWPosition(sys->player);
     BOOL changed;
 
@@ -95,7 +96,7 @@ static BOOL InteractiveSoundRoadSystem_SyncPlayerPositionIsChange(ISSRoadSys *sy
     return changed;
 }
 
-static void InteractiveSoundRoadSystem_RaiseVolume(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_RaiseVolume(InteractiveSoundRoadSystem *sys) {
     if (sys->volume < SND_VOLUME_MAX) {
         int volume = sys->volume + INTERACTIVE_SOUND_ROAD_FADE_STEP;
         if (volume > SND_VOLUME_MAX) {
@@ -106,7 +107,7 @@ static void InteractiveSoundRoadSystem_RaiseVolume(ISSRoadSys *sys) {
     }
 }
 
-static void InteractiveSoundRoadSystem_LowerVolume(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_LowerVolume(InteractiveSoundRoadSystem *sys) {
     if (sys->volume > 0) {
         int volume = sys->volume - INTERACTIVE_SOUND_ROAD_FADE_STEP;
         if (volume < 0) {
@@ -117,6 +118,6 @@ static void InteractiveSoundRoadSystem_LowerVolume(ISSRoadSys *sys) {
     }
 }
 
-static void InteractiveSoundRoadSystem_CommitVolume(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_CommitVolume(InteractiveSoundRoadSystem *sys) {
     GFL_SoundBGMSetVolume(INTERACTIVE_SOUND_ROAD_TRACK_MASK, sys->volume);
 }

@@ -51,7 +51,7 @@ void FieldTradeInput_Free(FieldTradeInput *input);
 u32 FieldTradeInput_GetSpecies(FieldTradeInput *input);
 u32 FieldTradeInput_GetWantedSpecies(FieldTradeInput *input);
 u32 FieldTradeInput_GetWantedSex(FieldTradeInput *input);
-StrBuf *FieldTradeInput_LoadName(u32 heapId, u32 messageId);
+StringBuf *FieldTradeInput_LoadName(u32 heapId, u32 messageId);
 
 // An offer leaves its sex, nature or an IV to the Pokemon generator.
 enum {

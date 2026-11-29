@@ -27,7 +27,7 @@ enum {
     CELL_MAPPING_COUNT,
 };
 
-struct BmpOamSys {
+struct BmpOamSystem {
     CellActorUnit *unit;
     HeapID heapId;
     ArcTool *arc;
@@ -53,8 +53,8 @@ typedef struct {
     u32 animFileId;
 } BmpOamCellResource;
 
-static u32 BmpOam_LoadCellAnim(BmpOamSys *sys, u32 vramType, ArcTool *arc);
-static void BmpOam_FreeCellAnims(BmpOamSys *sys);
+static u32 BmpOam_LoadCellAnim(BmpOamSystem *sys, u32 vramType, ArcTool *arc);
+static void BmpOam_FreeCellAnims(BmpOamSystem *sys);
 
 static const BmpOamCellResource sCellResource[CELL_MAPPING_COUNT] = {
     [CELL_MAPPING_1D_128K] = { CELL_CHAR_SIZE, 0, 1 },
@@ -62,9 +62,9 @@ static const BmpOamCellResource sCellResource[CELL_MAPPING_COUNT] = {
     [CELL_MAPPING_1D_32K] = { CELL_CHAR_SIZE, 6, 7 },
 };
 
-BmpOamSys *BmpOam_Init(HeapID heapId, CellActorUnit *unit) {
+BmpOamSystem *BmpOam_Init(HeapID heapId, CellActorUnit *unit) {
     int i;
-    BmpOamSys *sys = GFL_HeapAllocate(heapId, sizeof(BmpOamSys), TRUE, "bmp_oam.c", 115);
+    BmpOamSystem *sys = GFL_HeapAllocate(heapId, sizeof(BmpOamSystem), TRUE, "bmp_oam.c", 115);
 
     sys->heapId = heapId;
     sys->unit = unit;
@@ -75,13 +75,13 @@ BmpOamSys *BmpOam_Init(HeapID heapId, CellActorUnit *unit) {
     return sys;
 }
 
-void BmpOam_Exit(BmpOamSys *sys) {
+void BmpOam_Exit(BmpOamSystem *sys) {
     GFL_ArcToolFree(sys->arc);
     BmpOam_FreeCellAnims(sys);
     GFL_HeapFree(sys);
 }
 
-BmpOamActor *BmpOam_ActorAdd(BmpOamSys *sys, const BmpOamActorSetup *setup) {
+BmpOamActor *BmpOam_ActorAdd(BmpOamSystem *sys, const BmpOamActorSetup *setup) {
     CellActorSetup clSetup = { 0 };
     BmpOamActor *actor = GFL_HeapAllocate(sys->heapId, sizeof(BmpOamActor), TRUE, "bmp_oam.c", 163);
     u8 width, height;
@@ -260,7 +260,7 @@ void BmpOam_ActorSetPaletteOffset(BmpOamActor *actor, u32 offset) {
 }
 
 // Loads the cells and animations for the OBJ character mapping of the actor's screen, once
-static u32 BmpOam_LoadCellAnim(BmpOamSys *sys, u32 vramType, ArcTool *arc) {
+static u32 BmpOam_LoadCellAnim(BmpOamSystem *sys, u32 vramType, ArcTool *arc) {
     u32 mapping;
     GXOBJVRamModeChar mode;
 
@@ -291,7 +291,7 @@ static u32 BmpOam_LoadCellAnim(BmpOamSys *sys, u32 vramType, ArcTool *arc) {
     return mapping;
 }
 
-static void BmpOam_FreeCellAnims(BmpOamSys *sys) {
+static void BmpOam_FreeCellAnims(BmpOamSystem *sys) {
     int i;
 
     for (i = 0; i < CELL_MAPPING_COUNT; i++) {

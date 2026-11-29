@@ -123,28 +123,28 @@ struct SpinTradeReceiptWork {
     ArcTool *trainerArc;
     Font *font;
     WordSet *wordSet;
-    MsgData *messageData;
-    StrBuf *names[SPIN_TRADE_MEMBER_MAX];
+    MessageData *messageData;
+    StringBuf *names[SPIN_TRADE_MEMBER_MAX];
     u8 padding58[4];
-    StrBuf *messageBuf;
-    StrBuf *titleBuf;
+    StringBuf *messageBuf;
+    StringBuf *titleBuf;
     u8 padding64[4];
     CellActorUnit *actorUnit;
     u32 resources[SPIN_TRADE_RECEIPT_RESOURCE_COUNT];
     u8 padding98[4];
     CellActor *actors[SPIN_TRADE_MEMBER_MAX];
     u8 paddingB0[0x20];
-    BmpWin *nameWindow;
-    BmpWin *messageWindow;
-    BmpWin *subWindow;
-    BmpWin *titleWindow;
+    BmpWindow *nameWindow;
+    BmpWindow *messageWindow;
+    BmpWindow *subWindow;
+    BmpWindow *titleWindow;
     u8 paddingE0[8];
     BmpMenu *yesNumber;
     PrintQueue *printQueue;
     PrintStream *stream;
     TCBExManager *tcbManager;
-    BmpWin *activeWindow; // The title window, stored as the active window
-    u8 printPending;      // Whether a print is pending
+    BmpWindow *activeWindow; // The title window, stored as the active window
+    u8 printPending;         // Whether a print is pending
     u8 paddingFD[0x13];
     void *trainerPaletteFile;
     NNSG2dPaletteData *trainerPalette;
@@ -190,7 +190,7 @@ static void SpinTradeReceipt_InitActorSystem(SpinTradeReceiptWork *work, ArcTool
 static void SpinTradeReceipt_ExitActorSystem(SpinTradeReceiptWork *work);
 static void SpinTradeReceipt_CreateActors(SpinTradeReceiptWork *work);
 static void SpinTradeReceipt_CreateWindows(SpinTradeReceiptWork *work);
-static void SpinTradeReceipt_DrawTitle(BmpWin *window, StrBuf *title, Font *font);
+static void SpinTradeReceipt_DrawTitle(BmpWindow *window, StringBuf *title, Font *font);
 static void SpinTradeReceipt_FreeWindows(SpinTradeReceiptWork *work);
 static int SpinTradeReceiptSequence_Init(SpinTradeReceiptWork *work, int procSequence);
 static int SpinTradeReceiptSequence_Main(SpinTradeReceiptWork *work, int procSequence);
@@ -224,7 +224,7 @@ static int SpinTradeReceiptSequence_MemberLeftCheck(SpinTradeReceiptWork *work, 
 static int SpinTradeReceiptSequence_MemberLeftWait(SpinTradeReceiptWork *work, int procSequence);
 static int SpinTradeReceiptSequence_Start(SpinTradeReceiptWork *work, int procSequence);
 static int SpinTradeReceipt_CountMembers(SpinTradeReceiptWork *work);
-static BOOL SpinTradeReceipt_DrawNames(BmpWin *window, int unused, u16 color, SpinTradeReceiptWork *work);
+static BOOL SpinTradeReceipt_DrawNames(BmpWindow *window, int unused, u16 color, SpinTradeReceiptWork *work);
 static void SpinTradeReceipt_Dummy(SpinTradeReceiptWork *work);
 static int SpinTradeReceipt_CountMembers2(SpinTradeReceiptWork *work);
 static u32 SpinTradeReceipt_GetJoined(SpinTradeReceiptWork *work);
@@ -742,7 +742,7 @@ static void SpinTradeReceipt_CreateWindows(SpinTradeReceiptWork *work) {
     work->printPending = 0;
 }
 
-static void SpinTradeReceipt_DrawTitle(BmpWin *window, StrBuf *title, Font *font) {
+static void SpinTradeReceipt_DrawTitle(BmpWindow *window, StringBuf *title, Font *font) {
     int width = GFL_FontGetBlockWidth(title, font, 0);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
@@ -1266,7 +1266,7 @@ static int SpinTradeReceipt_CountMembers(SpinTradeReceiptWork *work) {
 }
 
 // Draws the members' names and IDs again if the members changed, and returns whether they did
-static BOOL SpinTradeReceipt_DrawNames(BmpWin *window, int unused, u16 color, SpinTradeReceiptWork *work) {
+static BOOL SpinTradeReceipt_DrawNames(BmpWindow *window, int unused, u16 color, SpinTradeReceiptWork *work) {
     int self = NetSystem_GetNetId();
     int i;
 
@@ -1277,8 +1277,8 @@ static BOOL SpinTradeReceipt_DrawNames(BmpWin *window, int unused, u16 color, Sp
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         if (work->members[i].member != NULL) {
             u16 id = getTrainerID(&work->members[i].member->info);
-            StrBuf *idBuf = GFL_StringBufCreate(16, HEAPID_SPIN_TRADE);
-            StrBuf *format;
+            StringBuf *idBuf = GFL_StringBufCreate(16, HEAPID_SPIN_TRADE);
+            StringBuf *format;
             u16 nameColor;
 
             textCopy(work->members[i].member->info.name, work->names[i]);
@@ -1357,7 +1357,7 @@ static BOOL SpinTradeReceipt_UpdateMembers(SpinTradeReceiptWork *work) {
 }
 
 static void SpinTradeReceipt_PrintMessage(SpinTradeReceiptWork *work, u32 messageId, int unused) {
-    StrBuf *format = GFL_StringBufCreate(180, HEAPID_SPIN_TRADE);
+    StringBuf *format = GFL_StringBufCreate(180, HEAPID_SPIN_TRADE);
 
     GFL_MessageDataLoadStringBuffer(work->messageData, messageId, format);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->messageBuf, format);

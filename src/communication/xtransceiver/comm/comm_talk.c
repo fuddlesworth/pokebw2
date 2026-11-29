@@ -126,7 +126,7 @@ enum {
 // speedTouch when no speed button is held
 #define SPEED_TOUCH_NONE 0xff
 
-struct CtvtTalk {
+struct XtransceiverCommTalk {
     XtransceiverCommTalkState state;
     int next;
     BOOL waitSound;
@@ -134,21 +134,21 @@ struct CtvtTalk {
     u8 speed;
     u8 speedTouch;
     u8 speedRepeat;
-    CtvtMic *mic;
+    XtransceiverCommMicrophone *mic;
     BOOL chunkPending;
     u8 chunk;
     void *voiceAlloc;
     XtransceiverCommVoicePacket *voicePacket;
     u8 *voiceData;
     BOOL messagePending;
-    BmpWin *waveWindow;
+    BmpWindow *waveWindow;
     u8 waveX;
     u8 waveY;
     BOOL flashing;
     u8 flashFrame;
     u16 flashPalette[16];
     u16 normalPalette[16];
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     AppTaskMenu *exitMenu;
     BOOL notifyExit;
     u16 waitFrames;
@@ -161,12 +161,12 @@ struct CtvtTalk {
     CellActor *gameButtons[2];
     XtransceiverCommTalkVoiceIcon voiceIconState;
     XtransceiverCommTalkVoiceIcon shownVoiceIconState;
-    BmpWin *gameWindow;
-    BmpWin *gameWindowSub;
+    BmpWindow *gameWindow;
+    BmpWindow *gameWindowSub;
     BOOL gameWindowPending;
     BOOL gameWindowSubPending;
-    StrBuf *message;
-    StrBuf *expanded;
+    StringBuf *message;
+    StringBuf *expanded;
     u16 messageFrames;
     AppTaskMenu *gameMenu;
     u16 countdown;
@@ -185,27 +185,28 @@ struct CtvtTalk {
     s8 newMembers;
 };
 
-static void XtransceiverCommTalk_UpdateMain(CommTvtWork *sys, CtvtTalk *talk);
-static void XtransceiverCommTalk_UpdateRecord(CommTvtWork *sys, CtvtTalk *talk);
-static void XtransceiverCommTalk_UpdateVoiceIcon(CommTvtWork *sys, CtvtTalk *talk);
-static void XtransceiverCommTalk_UpdateSpeed(CommTvtWork *sys, CtvtTalk *talk);
-static void XtransceiverCommTalk_DrawWaveLine(CommTvtWork *sys, CtvtTalk *talk, u8 *pixels, u8 x0, u8 y0, u8 x1, u8 y1,
-                                              u8 color);
+static void XtransceiverCommTalk_UpdateMain(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static void XtransceiverCommTalk_UpdateRecord(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static void XtransceiverCommTalk_UpdateVoiceIcon(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static void XtransceiverCommTalk_UpdateSpeed(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static void XtransceiverCommTalk_DrawWaveLine(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, u8 *pixels, u8 x0,
+                                              u8 y0, u8 x1, u8 y1, u8 color);
 static void XtransceiverCommTalk_PutWavePixel(u8 *pixels, u8 x, u8 y, u8 color);
-static void XtransceiverCommTalk_PrintMessage(CommTvtWork *sys, CtvtTalk *talk, u32 messageId);
-static void XtransceiverCommTalk_PrintCountdown(CommTvtWork *sys, CtvtTalk *talk, u32 messageId, int count);
-static void XtransceiverCommTalk_PrintGameMessage(CommTvtWork *sys, CtvtTalk *talk, u32 messageId, StrBuf *name,
-                                                  u16 frames);
-static void XtransceiverCommTalk_AskExit(CommTvtWork *sys, CtvtTalk *talk);
-static void XtransceiverCommTalk_UpdateExitMenu(CommTvtWork *sys, CtvtTalk *talk);
-static BOOL XtransceiverCommTalk_CheckDisconnect(CommTvtWork *sys, CtvtTalk *talk);
-static void XtransceiverCommTalk_ResetWave(CommTvtWork *sys, CtvtTalk *talk);
-static void XtransceiverCommTalk_DrawWave(CommTvtWork *sys, CtvtTalk *talk, const s16 *samples, u8 color, s32 pos,
-                                          u16 size);
-static BOOL XtransceiverCommTalk_IsTalkButtonTouched(CommTvtWork *sys, CtvtTalk *talk, BOOL held);
-static void XtransceiverCommTalk_OpenGameWindow(CommTvtWork *sys, CtvtTalk *talk);
-static void XtransceiverCommTalk_CloseGameWindow(CommTvtWork *sys, CtvtTalk *talk);
-static BOOL XtransceiverCommTalk_CheckGameCancel(CommTvtWork *sys, CtvtTalk *talk);
+static void XtransceiverCommTalk_PrintMessage(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, u32 messageId);
+static void XtransceiverCommTalk_PrintCountdown(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, u32 messageId,
+                                                int count);
+static void XtransceiverCommTalk_PrintGameMessage(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, u32 messageId,
+                                                  StringBuf *name, u16 frames);
+static void XtransceiverCommTalk_AskExit(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static void XtransceiverCommTalk_UpdateExitMenu(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static BOOL XtransceiverCommTalk_CheckDisconnect(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static void XtransceiverCommTalk_ResetWave(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static void XtransceiverCommTalk_DrawWave(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, const s16 *samples,
+                                          u8 color, s32 pos, u16 size);
+static BOOL XtransceiverCommTalk_IsTalkButtonTouched(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, BOOL held);
+static void XtransceiverCommTalk_OpenGameWindow(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static void XtransceiverCommTalk_CloseGameWindow(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
+static BOOL XtransceiverCommTalk_CheckGameCancel(CommXtransceiverWork *sys, XtransceiverCommTalk *talk);
 
 // The buttons of the bottom screen, declared in the order XtransceiverCommTalk_UpdateMain and
 // XtransceiverCommTalk_UpdateSpeed test them, which is the order MWCC's size sort needs to lay them out as the ROM does
@@ -246,9 +247,9 @@ static const u16 sPixelMasks[] = { 0xfff0, 0xff0f, 0xf0ff, 0x0fff };
 // How far the waveform may swing at the window's ends, so that it fits the rounded corners
 static const u8 sWaveEdges[] = { 3, 7, 11, 14, 17, 21, 24, 32, 32 };
 
-CtvtTalk *XtransceiverCommTalk_Create(CommTvtWork *sys, HeapID heapId) {
+XtransceiverCommTalk *XtransceiverCommTalk_Create(CommXtransceiverWork *sys, HeapID heapId) {
     u8 i;
-    CtvtTalk *talk = GFL_HeapAllocate(heapId, sizeof(CtvtTalk), TRUE, "ctvt_talk.c", 294);
+    XtransceiverCommTalk *talk = GFL_HeapAllocate(heapId, sizeof(XtransceiverCommTalk), TRUE, "ctvt_talk.c", 294);
 
     talk->mic = XtransceiverCommMicrophone_Create(heapId);
     talk->voiceAlloc = GFL_HeapAllocate(heapId, 0x808, TRUE, "ctvt_talk.c", 297);
@@ -262,21 +263,22 @@ CtvtTalk *XtransceiverCommTalk_Create(CommTvtWork *sys, HeapID heapId) {
     return talk;
 }
 
-void XtransceiverCommTalk_Delete(CommTvtWork *sys, CtvtTalk *talk) {
+void XtransceiverCommTalk_Delete(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     GFL_HeapFree(talk->voicePacket);
     XtransceiverCommMicrophone_Delete(talk->mic);
     GFL_HeapFree(talk);
 }
 
 // The resources of the actors are the system's: characters, palette and cells
-static inline void XtransceiverCommTalk_CreateActor(CommTvtWork *sys, CellActor **actor, int chars, int palette,
-                                                    int cells, const CellActorSetup *setup, HeapID heapId) {
+static inline void XtransceiverCommTalk_CreateActor(CommXtransceiverWork *sys, CellActor **actor, int chars,
+                                                    int palette, int cells, const CellActorSetup *setup,
+                                                    HeapID heapId) {
     *actor = CellActor_Create(CommXtransceiver_GetCellActorUnit(sys), CommXtransceiver_GetObjResource(sys, chars),
                               CommXtransceiver_GetObjResource(sys, palette),
                               CommXtransceiver_GetObjResource(sys, cells), setup, 1, heapId);
 }
 
-void XtransceiverCommTalk_Enter(CommTvtWork *sys, CtvtTalk *talk) {
+void XtransceiverCommTalk_Enter(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
     ArcTool *arc = CommXtransceiver_GetArc(sys);
     CellActorSetup setup;
@@ -361,12 +363,12 @@ void XtransceiverCommTalk_Enter(CommTvtWork *sys, CtvtTalk *talk) {
     }
 }
 
-static inline void XtransceiverCommTalk_ClearWindow(BmpWin *window) {
+static inline void XtransceiverCommTalk_ClearWindow(BmpWindow *window) {
     BmpWindow_ClearScreen(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 }
 
-void XtransceiverCommTalk_Leave(CommTvtWork *sys, CtvtTalk *talk) {
+void XtransceiverCommTalk_Leave(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     PrintQueue_Clear(CommXtransceiver_GetPrintQueue(sys));
     if (talk->exitMenu != NULL) {
         AppTaskMenu_Free(talk->exitMenu);
@@ -397,7 +399,7 @@ void XtransceiverCommTalk_Leave(CommTvtWork *sys, CtvtTalk *talk) {
     reg_G2S_DB_BLDCNT = 0;
 }
 
-int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
+int XtransceiverCommTalk_Main(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     // The fades' steps and frames per step, read as immediates. A function-local static const is emitted even when
     // its reads fold: these two are the bytes 06 01 at the head of the file's .rodata, which nothing points to. That
     // they are these calls' is inferred from their arguments
@@ -425,7 +427,7 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
         talk->state = TALK_STATE_WAIT_FADE_OUT;
         break;
     case TALK_STATE_FADE_OUT: {
-        CtvtCamera *camera;
+        XtransceiverCommCamera *camera;
 
         if (talk->next == TALK_NEXT_DRAW && CellActor_IsAnimActive(talk->exitButton) == TRUE) {
             break;
@@ -468,7 +470,7 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
         }
         break;
     case TALK_STATE_WAIT_TALKER: {
-        CtvtComm *comm;
+        XtransceiverCommComm *comm;
         u8 talker, self;
 
         if (XtransceiverCommTalk_CheckDisconnect(sys, talk)) {
@@ -516,7 +518,7 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
         }
         break;
     case TALK_STATE_WAIT_ANSWERS: {
-        CtvtComm *comm;
+        XtransceiverCommComm *comm;
 
         if (XtransceiverCommTalk_CheckGameCancel(sys, talk)) {
             break;
@@ -577,7 +579,7 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
         break;
     }
     case TALK_STATE_SEND_START: {
-        CtvtComm *comm;
+        XtransceiverCommComm *comm;
 
         if (XtransceiverCommTalk_CheckGameCancel(sys, talk)) {
             break;
@@ -590,7 +592,7 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
         break;
     }
     case TALK_STATE_START_GAME: {
-        CtvtCommBeacon *beacon;
+        XtransceiverCommCommBeacon *beacon;
         u8 i, j;
 
         if (XtransceiverCommTalk_CheckGameCancel(sys, talk)) {
@@ -624,7 +626,7 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
         }
         break;
     case TALK_STATE_INVITED: {
-        StrBuf *name;
+        StringBuf *name;
 
         if (XtransceiverCommTalk_CheckGameCancel(sys, talk)) {
             break;
@@ -657,7 +659,7 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
         talk->exitMenu = NULL;
         break;
     case TALK_STATE_INVITED_WAIT: {
-        CtvtComm *comm;
+        XtransceiverCommComm *comm;
 
         if (XtransceiverCommTalk_CheckGameCancel(sys, talk)) {
             break;
@@ -722,7 +724,7 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
         // fallthrough
     case TALK_STATE_WAIT_EXIT:
         if (CommXtransceiver_GetMemberCount(sys) <= 1) {
-            CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
+            XtransceiverCommCamera *camera = CommXtransceiver_GetCamera(sys);
 
             talk->next = TALK_NEXT_EXIT;
             talk->state = TALK_STATE_FADE_OUT;
@@ -751,7 +753,7 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
     case TALK_STATE_SEND_PARENT_EXIT:
         if (XtransceiverCommComm_SendPacket(sys, CommXtransceiver_GetComm(sys), XTRANSCEIVER_COMM_PACKET_EXIT, 0) ==
             TRUE) {
-            CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
+            XtransceiverCommCamera *camera = CommXtransceiver_GetCamera(sys);
 
             CommXtransceiver_SetEnding(sys, TRUE);
             XtransceiverCommCamera_EndRecording(sys, camera);
@@ -890,12 +892,12 @@ int XtransceiverCommTalk_Main(CommTvtWork *sys, CtvtTalk *talk) {
     return COMM_XTRANSCEIVER_MODE_TALK;
 }
 
-void XtransceiverCommTalk_Draw(CommTvtWork *sys, CtvtTalk *talk) {
+void XtransceiverCommTalk_Draw(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     XtransceiverCommMicrophone_Draw(talk->mic);
 }
 
-static void XtransceiverCommTalk_UpdateMain(CommTvtWork *sys, CtvtTalk *talk) {
-    CtvtComm *comm = CommXtransceiver_GetComm(sys);
+static void XtransceiverCommTalk_UpdateMain(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
+    XtransceiverCommComm *comm = CommXtransceiver_GetComm(sys);
     u8 memberCount = CommXtransceiver_GetMemberCount(sys);
     s32 hit;
 
@@ -903,7 +905,7 @@ static void XtransceiverCommTalk_UpdateMain(CommTvtWork *sys, CtvtTalk *talk) {
         return;
     }
     if (talk->state <= TALK_STATE_RECORD && CommXtransceiver_GetViewSwapped(sys) == FALSE) {
-        CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
+        XtransceiverCommCamera *camera = CommXtransceiver_GetCamera(sys);
 
         if (GCTX_HIDGetPressedKeys() & PAD_KEY_UP) {
             XtransceiverCommCamera_SetEffect(sys, camera, CAMERA_EFFECT_NONE);
@@ -1023,9 +1025,9 @@ static void XtransceiverCommTalk_UpdateMain(CommTvtWork *sys, CtvtTalk *talk) {
     XtransceiverCommTalk_UpdateSpeed(sys, talk);
 }
 
-static void XtransceiverCommTalk_UpdateRecord(CommTvtWork *sys, CtvtTalk *talk) {
+static void XtransceiverCommTalk_UpdateRecord(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     BOOL touched = XtransceiverCommTalk_IsTalkButtonTouched(sys, talk, TRUE);
-    CtvtComm *comm;
+    XtransceiverCommComm *comm;
 
     if (XtransceiverCommTalk_CheckDisconnect(sys, talk) == TRUE) {
         return;
@@ -1122,7 +1124,7 @@ static void XtransceiverCommTalk_UpdateRecord(CommTvtWork *sys, CtvtTalk *talk) 
     }
 }
 
-static void XtransceiverCommTalk_UpdateVoiceIcon(CommTvtWork *sys, CtvtTalk *talk) {
+static void XtransceiverCommTalk_UpdateVoiceIcon(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     if (talk->voiceIconState != talk->shownVoiceIconState) {
         if (talk->voiceIconState == VOICE_ICON_TALKING) {
             CellActor_SetSequence(talk->voiceIcon, 23);
@@ -1134,7 +1136,7 @@ static void XtransceiverCommTalk_UpdateVoiceIcon(CommTvtWork *sys, CtvtTalk *tal
     }
 }
 
-static void XtransceiverCommTalk_UpdateSpeed(CommTvtWork *sys, CtvtTalk *talk) {
+static void XtransceiverCommTalk_UpdateSpeed(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     u32 trig = GFL_HIDGetTouchPressedRect(sSpeedButtons);
     u32 cont = GFL_HIDGetTouchHeldRect(sSpeedButtons);
     u32 dir = TOUCH_RECT_NONE;
@@ -1191,8 +1193,8 @@ static void XtransceiverCommTalk_UpdateSpeed(CommTvtWork *sys, CtvtTalk *talk) {
     }
 }
 
-static void XtransceiverCommTalk_DrawWaveLine(CommTvtWork *sys, CtvtTalk *talk, u8 *pixels, u8 x0, u8 y0, u8 x1, u8 y1,
-                                              u8 color) {
+static void XtransceiverCommTalk_DrawWaveLine(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, u8 *pixels, u8 x0,
+                                              u8 y0, u8 x1, u8 y1, u8 color) {
     int dx = MATH_ABS(x0 - x1);
     int dy = MATH_ABS(y0 - y1);
     int steps;
@@ -1226,11 +1228,11 @@ static void XtransceiverCommTalk_PutWavePixel(u8 *pixels, u8 x, u8 y, u8 color) 
     }
 }
 
-static void XtransceiverCommTalk_PrintMessage(CommTvtWork *sys, CtvtTalk *talk, u32 messageId) {
+static void XtransceiverCommTalk_PrintMessage(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, u32 messageId) {
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
+    MessageData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
-    StrBuf *str;
+    StringBuf *str;
 
     PrintQueue_Clear(queue);
     GFL_BitmapFill(BmpWindow_GetBitmap(talk->messageWindow), 15);
@@ -1243,14 +1245,15 @@ static void XtransceiverCommTalk_PrintMessage(CommTvtWork *sys, CtvtTalk *talk, 
     talk->messagePending = TRUE;
 }
 
-static void XtransceiverCommTalk_PrintCountdown(CommTvtWork *sys, CtvtTalk *talk, u32 messageId, int count) {
+static void XtransceiverCommTalk_PrintCountdown(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, u32 messageId,
+                                                int count) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
-    CtvtGame *game = CommXtransceiver_GetGame(sys);
+    XtransceiverCommGame *game = CommXtransceiver_GetGame(sys);
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
+    MessageData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    StrBuf *gameName;
+    StringBuf *gameName;
     u32 nameId;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(talk->gameWindow), 15);
@@ -1266,17 +1269,17 @@ static void XtransceiverCommTalk_PrintCountdown(CommTvtWork *sys, CtvtTalk *talk
     talk->gameWindowPending = TRUE;
 }
 
-static void XtransceiverCommTalk_PrintGameMessage(CommTvtWork *sys, CtvtTalk *talk, u32 messageId, StrBuf *name,
-                                                  u16 frames) {
+static void XtransceiverCommTalk_PrintGameMessage(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, u32 messageId,
+                                                  StringBuf *name, u16 frames) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
-    CtvtGame *game = CommXtransceiver_GetGame(sys);
+    XtransceiverCommGame *game = CommXtransceiver_GetGame(sys);
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
+    MessageData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     u32 index = 0;
-    StrBuf *message;
-    StrBuf *gameName;
+    StringBuf *message;
+    StringBuf *gameName;
 
     PrintQueue_Clear(queue);
     GFL_BitmapFill(BmpWindow_GetBitmap(talk->gameWindowSub), 15);
@@ -1299,7 +1302,7 @@ static void XtransceiverCommTalk_PrintGameMessage(CommTvtWork *sys, CtvtTalk *ta
     talk->gameWindowSubPending = TRUE;
 }
 
-static void XtransceiverCommTalk_AskExit(CommTvtWork *sys, CtvtTalk *talk) {
+static void XtransceiverCommTalk_AskExit(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     if (XtransceiverCommComm_GetConnectType(sys, CommXtransceiver_GetComm(sys)) == XTRANSCEIVER_COMM_CONNECT_EXISTING) {
         XtransceiverCommTalk_PrintMessage(sys, talk, 32);
     } else if (CommXtransceiver_GetSelfIndex(sys) == 0 && CommXtransceiver_GetMemberCount(sys) > 1) {
@@ -1314,7 +1317,7 @@ static void XtransceiverCommTalk_AskExit(CommTvtWork *sys, CtvtTalk *talk) {
     }
 }
 
-static void XtransceiverCommTalk_UpdateExitMenu(CommTvtWork *sys, CtvtTalk *talk) {
+static void XtransceiverCommTalk_UpdateExitMenu(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     if (XtransceiverCommTalk_CheckDisconnect(sys, talk) == TRUE) {
         AppTaskMenu_Free(talk->exitMenu);
         talk->exitMenu = NULL;
@@ -1333,7 +1336,7 @@ static void XtransceiverCommTalk_UpdateExitMenu(CommTvtWork *sys, CtvtTalk *talk
         } else if (CommXtransceiver_GetSelfIndex(sys) == 0 && CommXtransceiver_GetMemberCount(sys) > 1) {
             talk->state = TALK_STATE_SEND_EXIT;
         } else {
-            CtvtCamera *camera;
+            XtransceiverCommCamera *camera;
 
             talk->next = TALK_NEXT_EXIT;
             talk->state = TALK_STATE_FADE_OUT;
@@ -1355,7 +1358,7 @@ static void XtransceiverCommTalk_UpdateExitMenu(CommTvtWork *sys, CtvtTalk *talk
     talk->exitMenu = NULL;
 }
 
-static BOOL XtransceiverCommTalk_CheckDisconnect(CommTvtWork *sys, CtvtTalk *talk) {
+static BOOL XtransceiverCommTalk_CheckDisconnect(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     if (CommXtransceiver_GetEndRequested(sys) == TRUE) {
         if (XtransceiverCommComm_GetConnectType(sys, CommXtransceiver_GetComm(sys)) ==
             XTRANSCEIVER_COMM_CONNECT_EXISTING) {
@@ -1388,15 +1391,15 @@ static BOOL XtransceiverCommTalk_CheckDisconnect(CommTvtWork *sys, CtvtTalk *tal
     return FALSE;
 }
 
-static void XtransceiverCommTalk_ResetWave(CommTvtWork *sys, CtvtTalk *talk) {
+static void XtransceiverCommTalk_ResetWave(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     talk->waveX = 3;
     talk->waveY = 32;
     GFL_BitmapFill(BmpWindow_GetBitmap(talk->waveWindow), 0);
 }
 
 // `pos` is a long, the SDK's s32, which leaves `size` in its stack slot and `color` in a saved register
-static void XtransceiverCommTalk_DrawWave(CommTvtWork *sys, CtvtTalk *talk, const s16 *samples, u8 color, s32 pos,
-                                          u16 size) {
+static void XtransceiverCommTalk_DrawWave(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, const s16 *samples,
+                                          u8 color, s32 pos, u16 size) {
     u32 end;
     u8 *pixels;
     BOOL drawn;
@@ -1428,7 +1431,7 @@ static void XtransceiverCommTalk_DrawWave(CommTvtWork *sys, CtvtTalk *talk, cons
     }
 }
 
-static BOOL XtransceiverCommTalk_IsTalkButtonTouched(CommTvtWork *sys, CtvtTalk *talk, BOOL held) {
+static BOOL XtransceiverCommTalk_IsTalkButtonTouched(CommXtransceiverWork *sys, XtransceiverCommTalk *talk, BOOL held) {
     u32 x, y;
 
     if (held == FALSE) {
@@ -1448,7 +1451,7 @@ static BOOL XtransceiverCommTalk_IsTalkButtonTouched(CommTvtWork *sys, CtvtTalk 
     return FALSE;
 }
 
-static void XtransceiverCommTalk_OpenGameWindow(CommTvtWork *sys, CtvtTalk *talk) {
+static void XtransceiverCommTalk_OpenGameWindow(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     talk->gameWindowPending = FALSE;
     talk->gameWindowSubPending = FALSE;
     talk->messageFrames = 0;
@@ -1472,7 +1475,7 @@ static void XtransceiverCommTalk_OpenGameWindow(CommTvtWork *sys, CtvtTalk *talk
     GXS_SetVisibleWnd(1);
 }
 
-static void XtransceiverCommTalk_CloseGameWindow(CommTvtWork *sys, CtvtTalk *talk) {
+static void XtransceiverCommTalk_CloseGameWindow(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     talk->state = TALK_STATE_MAIN;
     BmpWindow_ClearFrame(talk->gameWindow, 1);
     BmpWindow_ClearFrame(talk->gameWindowSub, 1);
@@ -1498,7 +1501,7 @@ static void XtransceiverCommTalk_CloseGameWindow(CommTvtWork *sys, CtvtTalk *tal
     XtransceiverCommComm_ScanAll(sys, CommXtransceiver_GetComm(sys));
 }
 
-static BOOL XtransceiverCommTalk_CheckGameCancel(CommTvtWork *sys, CtvtTalk *talk) {
+static BOOL XtransceiverCommTalk_CheckGameCancel(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     BOOL cancelled = FALSE;
 
     if (talk->gameCancelRequested == TRUE && CommXtransceiver_GetSelfIndex(sys) == 0) {
@@ -1530,41 +1533,41 @@ static BOOL XtransceiverCommTalk_CheckGameCancel(CommTvtWork *sys, CtvtTalk *tal
     return cancelled;
 }
 
-CtvtMic *XtransceiverCommTalk_GetMicrophone(CommTvtWork *sys, CtvtTalk *talk) {
+XtransceiverCommMicrophone *XtransceiverCommTalk_GetMicrophone(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     return talk->mic;
 }
 
-void XtransceiverCommTalk_SetGameInvited(CtvtTalk *talk, BOOL invited) {
+void XtransceiverCommTalk_SetGameInvited(XtransceiverCommTalk *talk, BOOL invited) {
     if (talk->state == TALK_STATE_MAIN) {
         talk->gameInvited = invited;
     }
 }
 
-void XtransceiverCommTalk_SetGameCancelRequested(CtvtTalk *talk, BOOL value) {
+void XtransceiverCommTalk_SetGameCancelRequested(XtransceiverCommTalk *talk, BOOL value) {
     talk->gameCancelRequested = value;
 }
 
-void XtransceiverCommTalk_SetGameCancelled(CtvtTalk *talk, BOOL value) {
+void XtransceiverCommTalk_SetGameCancelled(XtransceiverCommTalk *talk, BOOL value) {
     talk->gameCancelled = value;
 }
 
-BOOL XtransceiverCommTalk_IsGameCancelled(CtvtTalk *talk) {
+BOOL XtransceiverCommTalk_IsGameCancelled(XtransceiverCommTalk *talk) {
     return talk->gameCancelled;
 }
 
-void XtransceiverCommTalk_SetGameStarting(CtvtTalk *talk, BOOL value) {
+void XtransceiverCommTalk_SetGameStarting(XtransceiverCommTalk *talk, BOOL value) {
     talk->gameStarting = value;
 }
 
-void XtransceiverCommTalk_SetGameStart(CtvtTalk *talk, BOOL value) {
+void XtransceiverCommTalk_SetGameStart(XtransceiverCommTalk *talk, BOOL value) {
     talk->gameStart = value;
 }
 
-void XtransceiverCommTalk_SetJoined(CtvtTalk *talk, u8 member) {
+void XtransceiverCommTalk_SetJoined(XtransceiverCommTalk *talk, u8 member) {
     talk->joinedMask |= 1 << member;
 }
 
-BOOL XtransceiverCommTalk_AreAllJoined(CommTvtWork *sys, CtvtTalk *talk) {
+BOOL XtransceiverCommTalk_AreAllJoined(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     u8 total = CommXtransceiver_GetMemberCount(sys);
     u8 mask;
     u8 i;
@@ -1583,11 +1586,11 @@ BOOL XtransceiverCommTalk_AreAllJoined(CommTvtWork *sys, CtvtTalk *talk) {
     return FALSE;
 }
 
-void XtransceiverCommTalk_SetReady(CtvtTalk *talk, u8 member) {
+void XtransceiverCommTalk_SetReady(XtransceiverCommTalk *talk, u8 member) {
     talk->readyMask |= 1 << member;
 }
 
-BOOL XtransceiverCommTalk_AreAllReady(CommTvtWork *sys, CtvtTalk *talk) {
+BOOL XtransceiverCommTalk_AreAllReady(CommXtransceiverWork *sys, XtransceiverCommTalk *talk) {
     u8 total = CommXtransceiver_GetMemberCount(sys);
     u8 mask = talk->readyMask;
     u8 i;
@@ -1604,22 +1607,22 @@ BOOL XtransceiverCommTalk_AreAllReady(CommTvtWork *sys, CtvtTalk *talk) {
     return FALSE;
 }
 
-void XtransceiverCommTalk_SetNotAlone(CtvtTalk *talk, BOOL value) {
+void XtransceiverCommTalk_SetNotAlone(XtransceiverCommTalk *talk, BOOL value) {
     talk->notAlone = value;
 }
 
-BOOL XtransceiverCommTalk_IsNotAlone(CtvtTalk *talk) {
+BOOL XtransceiverCommTalk_IsNotAlone(XtransceiverCommTalk *talk) {
     return talk->notAlone;
 }
 
-void XtransceiverCommTalk_SetNotAloneChanged(CtvtTalk *talk, BOOL value) {
+void XtransceiverCommTalk_SetNotAloneChanged(XtransceiverCommTalk *talk, BOOL value) {
     talk->notAloneChanged = value;
 }
 
-void XtransceiverCommTalk_AddNewMember(CtvtTalk *talk) {
+void XtransceiverCommTalk_AddNewMember(XtransceiverCommTalk *talk) {
     talk->newMembers++;
 }
 
-void XtransceiverCommTalk_ClearNewMembers(CtvtTalk *talk) {
+void XtransceiverCommTalk_ClearNewMembers(XtransceiverCommTalk *talk) {
     talk->newMembers = 0;
 }

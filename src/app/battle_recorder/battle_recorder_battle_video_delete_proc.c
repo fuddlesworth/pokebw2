@@ -34,11 +34,11 @@ enum {
 
 typedef struct {
     PrintQueue *que;
-    BrMsgWin *text;
-    BrSeq *seq;
-    BrMsgWin *messageWindow[MSGWIN_MAX];
+    BattleRecorderMessageWindow *text;
+    BattleRecorderSequence *seq;
+    BattleRecorderMessageWindow *messageWindow[MSGWIN_MAX];
     // For the main and the sub screen
-    BrBallEffect *ballEffect[2];
+    BattleRecorderBallEffect *ballEffect[2];
     u16 heapId;
     BattleRecorderBattleVideoDeleteProcParam *p_param;
     u32 cnt;
@@ -56,9 +56,12 @@ typedef struct {
 static BOOL BattleRecorderBattleVideoDelete_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoDelete_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoDelete_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderBattleVideoDelete_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoDelete_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoDelete_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBattleVideoDelete_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                           void *p_work_adrs);
+static void BattleRecorderBattleVideoDelete_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                            void *p_work_adrs);
+static void BattleRecorderBattleVideoDelete_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs);
 static void BattleRecorderBattleVideoDelete_CreateConfirm(BattleRecorderBattleVideoDeleteWork *p_work,
                                                           BattleRecorderBattleVideoDeleteProcParam *p_param);
 static void BattleRecorderBattleVideoDelete_DeleteText(BattleRecorderBattleVideoDeleteWork *p_work,
@@ -150,7 +153,8 @@ static BOOL BattleRecorderBattleVideoDelete_ProcMain(GameProc *proc, u32 *state,
     return FALSE;
 }
 
-static void BattleRecorderBattleVideoDelete_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoDelete_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                           void *p_work_adrs) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
@@ -175,7 +179,8 @@ static void BattleRecorderBattleVideoDelete_SequenceFadeIn(BrSeq *p_seqwk, u32 *
     }
 }
 
-static void BattleRecorderBattleVideoDelete_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoDelete_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                            void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -202,7 +207,8 @@ static void BattleRecorderBattleVideoDelete_SequenceFadeOut(BrSeq *p_seqwk, u32 
 }
 
 // Asks twice, then deletes the video and shows the result until the screen is touched
-static void BattleRecorderBattleVideoDelete_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoDelete_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs) {
     enum {
         SEQUENCE_INPUT,
         SEQUENCE_INPUT_AGAIN,
@@ -324,10 +330,10 @@ static void BattleRecorderBattleVideoDelete_SequenceMain(BrSeq *p_seqwk, u32 *p_
 static void BattleRecorderBattleVideoDelete_CreateConfirm(BattleRecorderBattleVideoDeleteWork *p_work,
                                                           BattleRecorderBattleVideoDeleteProcParam *p_param) {
     WordSet *wordSet;
-    StrBuf *src;
-    StrBuf *str;
+    StringBuf *src;
+    StringBuf *str;
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     int i;
 
     if (p_work->text == NULL) {

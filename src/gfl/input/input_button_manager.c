@@ -17,7 +17,7 @@ typedef struct {
     u16 holdFrames;
 } Button;
 
-struct ButtonMan {
+struct ButtonManager {
     const TouchRect *rects;
     u32 count;
     ButtonManagerCallback callback;
@@ -38,8 +38,8 @@ static const ButtonStateFunction sButtonStateFuncs[] = {
     ButtonPressed,
 };
 
-ButtonMan *GFL_BMN_Create(const TouchRect *rects, ButtonManagerCallback callback, void *work, u32 heapId) {
-    ButtonMan *mgr;
+ButtonManager *GFL_BMN_Create(const TouchRect *rects, ButtonManagerCallback callback, void *work, u32 heapId) {
+    ButtonManager *mgr;
     int count;
     u32 i;
 
@@ -48,7 +48,7 @@ ButtonMan *GFL_BMN_Create(const TouchRect *rects, ButtonManagerCallback callback
             break;
         }
     }
-    mgr = GFL_HeapAllocate(heapId, sizeof(ButtonMan), FALSE, "button_man.c", 107);
+    mgr = GFL_HeapAllocate(heapId, sizeof(ButtonManager), FALSE, "button_man.c", 107);
     if (mgr != NULL) {
         mgr->rects = rects;
         mgr->count = count;
@@ -73,12 +73,12 @@ static void ButtonInit(Button *button) {
     button->holdFrames = 0;
 }
 
-void GFL_BMN_Delete(ButtonMan *mgr) {
+void GFL_BMN_Delete(ButtonManager *mgr) {
     GFL_HeapFree(mgr->buttons);
     GFL_HeapFree(mgr);
 }
 
-BOOL GFL_BMN_Main(ButtonMan *mgr) {
+BOOL GFL_BMN_Main(ButtonManager *mgr) {
     BOOL touching;
     BOOL touchedButton = FALSE;
     BOOL touchedNow;

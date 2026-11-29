@@ -26,7 +26,7 @@ typedef struct {
 } BattleViewInputButtonSet;
 
 // A stop of the key cursor, 12 bytes
-struct BtlvInputKeyStop {
+struct BattleViewInputKeyStop {
     s8 corners[6]; // the rectangle each cursor actor sits on a corner of, -1 to hide it
     s8 up;         // the stop each key moves to, KEY_CURSOR_NONE for none; -n is the stop the cursor came from, or n
     s8 down;
@@ -92,7 +92,7 @@ typedef struct {
 
 // Screen 4, yes or no
 typedef struct {
-    StrBuf *strs[2];
+    StringBuf *strs[2];
     BOOL canCancel;
 } BattleViewInputYesNoParam;
 
@@ -121,27 +121,29 @@ typedef struct {
     u32 mode;
 } BattleViewInputRecorderParam;
 
-BtlvInput *BattleViewInput_CreateSimple(GameData *gameData, u32 rule, PaletteFade *paletteFade, Font *font,
-                                        u8 *keyCursorFlag, HeapID heapId);
-BtlvInput *BattleViewInput_CreateForBattle(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
-                                           Font *font, u8 *keyCursorFlag, u32 lowerScreenState, u8 multiMode,
-                                           u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel, HeapID heapId);
-void BattleViewInput_Delete(BtlvInput *work);
-void BattleViewInput_Update(BtlvInput *work);
-void BattleViewInput_StartPaletteFade(BtlvInput *work, u32 mode);
-void BattleViewInput_StartFadeInWithGraphics(BtlvInput *work);
-BOOL BattleViewInput_IsFading(BtlvInput *work);
+BattleViewInput *BattleViewInput_CreateSimple(GameData *gameData, u32 rule, PaletteFade *paletteFade, Font *font,
+                                              u8 *keyCursorFlag, HeapID heapId);
+BattleViewInput *BattleViewInput_CreateForBattle(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
+                                                 Font *font, u8 *keyCursorFlag, u32 lowerScreenState, u8 multiMode,
+                                                 u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel,
+                                                 HeapID heapId);
+void BattleViewInput_Delete(BattleViewInput *work);
+void BattleViewInput_Update(BattleViewInput *work);
+void BattleViewInput_StartPaletteFade(BattleViewInput *work, u32 mode);
+void BattleViewInput_StartFadeInWithGraphics(BattleViewInput *work);
+BOOL BattleViewInput_IsFading(BattleViewInput *work);
 // screen: 0 standby, 1 command, 2 moves, 3 target, 4 yes/no, 5 rotation, 6 recorder, 7 the recorder's buttons; param
 // is that screen's parameter struct
-void BattleViewInput_SetScreen(BtlvInput *work, u32 screen, void *param);
-s32 BattleViewInput_CheckInput(BtlvInput *work, const BattleViewInputButtonSet *set, const BtlvInputKeyStop *stops);
-BOOL BattleViewInput_FingerDemoMain(BtlvInput *work);
-BOOL BattleViewInput_MoveScreenMain(BtlvInput *work, u8 *outSlot, s32 *outButton);
-BOOL BattleViewInput_IsBusy(BtlvInput *work);
-u32 BattleViewInput_GetScreen(BtlvInput *work);
-void BattleViewInput_SetTypeIconVisible(BtlvInput *work, BOOL visible, int index, int sequence);
-void BattleViewInput_StartTypeIconAnim(BtlvInput *work, int index);
-u32 BattleViewInput_GetTypeMask(BtlvInput *work);
+void BattleViewInput_SetScreen(BattleViewInput *work, u32 screen, void *param);
+s32 BattleViewInput_CheckInput(BattleViewInput *work, const BattleViewInputButtonSet *set,
+                               const BattleViewInputKeyStop *stops);
+BOOL BattleViewInput_FingerDemoMain(BattleViewInput *work);
+BOOL BattleViewInput_MoveScreenMain(BattleViewInput *work, u8 *outSlot, s32 *outButton);
+BOOL BattleViewInput_IsBusy(BattleViewInput *work);
+u32 BattleViewInput_GetScreen(BattleViewInput *work);
+void BattleViewInput_SetTypeIconVisible(BattleViewInput *work, BOOL visible, int index, int sequence);
+void BattleViewInput_StartTypeIconAnim(BattleViewInput *work, int index);
+u32 BattleViewInput_GetTypeMask(BattleViewInput *work);
 
 // The screen selected by SetScreen and returned by GetScreen; param is the matching screen parameter struct.
 enum {

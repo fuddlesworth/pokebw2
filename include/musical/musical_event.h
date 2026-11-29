@@ -39,7 +39,7 @@ u8 MusicalEvent_GetPlayerPosition(MusicalEventWork *work);
 u8 MusicalEvent_GetEntryIndex(MusicalEventWork *work, u8 pos);
 u8 MusicalEvent_GetTopPropKind(MusicalEventWork *work);
 // The program's title
-StrBuf *MusicalEvent_GetProgramTitle(MusicalEventWork *work, HeapID heapId);
+StringBuf *MusicalEvent_GetProgramTitle(MusicalEventWork *work, HeapID heapId);
 // The points of the Pokémon at a stage position, at most 255
 u8 MusicalEvent_GetPoints(MusicalEventWork *work, u8 pos);
 u16 MusicalEvent_GetMaxPoints(MusicalEventWork *work);

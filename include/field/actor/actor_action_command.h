@@ -44,10 +44,10 @@ enum {
     ACTION_COMMAND_WALK_UPHILL_8F = 0xa7,
 };
 
-FieldAcmdTCB *FieldActionCommandTCB_Create(FieldActor *actor, const u32 *action);
-FieldAcmdTCB *FieldActionCommandTCB_CreateWalkOneTile(FieldActor *actor, u32 direction);
-BOOL FieldActionCommandTCB_CheckEnded(FieldAcmdTCB *task);
-void FieldActionCommandTCB_Remove(FieldAcmdTCB *task);
+FieldActionCommandTCB *FieldActionCommandTCB_Create(FieldActor *actor, const u32 *action);
+FieldActionCommandTCB *FieldActionCommandTCB_CreateWalkOneTile(FieldActor *actor, u32 direction);
+BOOL FieldActionCommandTCB_CheckEnded(FieldActionCommandTCB *task);
+void FieldActionCommandTCB_Remove(FieldActionCommandTCB *task);
 
 extern const u32 ACTION_COMMAND_QUEUE_WALK_N_8F[2];
 extern const u32 ACTION_COMMAND_QUEUE_WALK_S_8F[2];

@@ -172,7 +172,7 @@ typedef struct {
     FestivalText *funfestText;
     // All the missions' data
     FunfestMissionData *missions;
-    GameCommSys *comm;
+    GameCommSystem *comm;
     u32 barChar;
     // The frames that the message about the mission joined shows for
     u32 timer;
@@ -189,9 +189,9 @@ typedef struct {
     u8 count;
     u8 drawnCount;
     // The message window and the title's
-    BmpWin *windows[2];
+    BmpWindow *windows[2];
     PrintWindow titlePrint;
-    StrBuf *messageString;
+    StringBuf *messageString;
     PrintStream *print_stream;
     MonolithReturnButton returnButton;
     // The actors that show the rows on the screen
@@ -223,7 +223,7 @@ typedef struct {
     // Set once the mission is joined
     BOOL joined;
     u32 cursorBy;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *app_menu_work;
 } MonolithMissionWork;
 
@@ -480,7 +480,7 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
     u32 pressed;
     int hit;
     BOOL yes;
-    FestMissionConfig mission;
+    FunfestMissionConfig mission;
     u16 picked;
     s16 level;
     u8 commNumber;
@@ -787,7 +787,7 @@ static void MonolithMission_FreeWindows(MonolithMissionWork *mfw) {
 }
 
 static void MonolithMission_DrawTitle(MonolithScreenParam *screen, MonolithMissionWork *mfw) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 44);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 44);
     MonolithWork *work = screen->work;
 
     PrintWindow_PrintNoColor(&mfw->titlePrint, work->printQueue, 24, 4, str, work->font);
@@ -806,7 +806,7 @@ static void MonolithMission_ShowMessage(MonolithMissionWork *mfw, MonolithWork *
 }
 
 static void MonolithMission_ShowMessageExpanded(MonolithMissionWork *mfw, MonolithWork *work, u32 messageId) {
-    StrBuf *str;
+    StringBuf *str;
 
     GFL_ASSERT(mfw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
@@ -884,8 +884,8 @@ static void MonolithMission_FreeList(MonolithMissionWork *mfw) {
 // Draws the names of the list into their bitmaps, at most 100 rows a frame; returns whether all are drawn
 static BOOL MonolithMission_DrawList(MonolithMissionWork *mfw, MonolithWork *work, int count) {
     int drawn = 0;
-    StrBuf *str = GFL_StringBufCreate(37, HEAPID_MONOLITH);
-    FestMissionConfig mission;
+    StringBuf *str = GFL_StringBufCreate(37, HEAPID_MONOLITH);
+    FunfestMissionConfig mission;
     int i;
 
     for (i = mfw->drawnCount; i < mfw->count; i++) {
@@ -908,8 +908,8 @@ static BOOL MonolithMission_DrawList(MonolithMissionWork *mfw, MonolithWork *wor
 
 // Draws the cursor's row again, with its mission at a level
 static void MonolithMission_RedrawRow(MonolithMissionWork *mfw, MonolithWork *work, int level) {
-    StrBuf *str;
-    FestMissionConfig mission;
+    StringBuf *str;
+    FunfestMissionConfig mission;
 
     GFL_BitmapFill(mfw->listBitmaps[mfw->cursor], 0);
     str = GFL_StringBufCreate(37, HEAPID_MONOLITH);
@@ -1432,8 +1432,8 @@ static void MonolithMission_DeleteLevelButtons(MonolithMissionWork *mfw) {
 
 // Draws the text of a level's button
 static void MonolithMission_DrawLevelButton(MonolithWork *work, MonolithMissionWork *mfw, int index) {
-    StrBuf *str;
-    StrBuf *format;
+    StringBuf *str;
+    StringBuf *format;
 
     WordSetNumber(work->wordSet, 0, index + 1, 1, 0, TRUE);
     str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
@@ -1647,8 +1647,8 @@ static void MonolithMission_InitIcons(MonolithMissionWork *mfw, BOOL skip) {
 // Asks whether to join the picked mission, at its level
 static void MonolithMission_ShowStartMessage(MonolithScreenParam *screen, MonolithMissionWork *mfw) {
     int level = mfw->level;
-    StrBuf *str;
-    FestMissionConfig mission;
+    StringBuf *str;
+    FunfestMissionConfig mission;
 
     if (mfw->flags & MONOLITH_MISSION_FLAG_CHEAT) {
         level = MONOLITH_MISSION_LEVEL_CHEAT;

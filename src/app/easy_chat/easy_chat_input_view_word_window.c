@@ -39,18 +39,18 @@ enum {
     CURSOR_ANIM_DECIDE = 28,
 };
 
-struct PMSIVWordWin {
-    PMSInputView *vwk;
-    const PMSInputWork *mwk;
-    const PMSInputData *dwk;
-    BmpWin *win;
+struct EasyChatInputViewWordWindow {
+    EasyChatInputView *vwk;
+    const EasyChatInputWork *mwk;
+    const EasyChatInputData *dwk;
+    BmpWindow *win;
     // A word that crosses the bottom of the window is drawn here first
-    BmpWin *tmpWindow;
+    BmpWindow *tmpWindow;
     CellActor *cursor;
     BOOL cursorVisible;
     CellActor *scrollBar;
     CellActor *numberActor[WORDWIN_NUMBER_COUNT];
-    StrBuf *str;
+    StringBuf *str;
     EasyChatInputViewToolBlendWork blend;
     EasyChatInputViewToolScrollWork scroll;
     int seq;
@@ -62,13 +62,15 @@ struct PMSIVWordWin {
     int *keyMode;
 };
 
-static void EasyChatInputViewWordWindow_SetupActors(PMSIVWordWin *work);
-static void EasyChatInputViewWordWindow_ClearScrollArea(PMSIVWordWin *work, int vector);
-static void EasyChatInputViewWordWindow_ResetScroll(PMSIVWordWin *work);
-static void EasyChatInputViewWordWindow_PrintWord(PMSIVWordWin *work, unsigned int index, u32 y);
+static void EasyChatInputViewWordWindow_SetupActors(EasyChatInputViewWordWindow *work);
+static void EasyChatInputViewWordWindow_ClearScrollArea(EasyChatInputViewWordWindow *work, int vector);
+static void EasyChatInputViewWordWindow_ResetScroll(EasyChatInputViewWordWindow *work);
+static void EasyChatInputViewWordWindow_PrintWord(EasyChatInputViewWordWindow *work, unsigned int index, u32 y);
 
-PMSIVWordWin *EasyChatInputViewWordWindow_Create(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
-    PMSIVWordWin *work = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(PMSIVWordWin), FALSE, "pmsiv_wordwin.c", 154);
+EasyChatInputViewWordWindow *EasyChatInputViewWordWindow_Create(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                                                const EasyChatInputData *dwk) {
+    EasyChatInputViewWordWindow *work =
+        GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(EasyChatInputViewWordWindow), FALSE, "pmsiv_wordwin.c", 154);
 
     work->vwk = vwk;
     work->mwk = mwk;
@@ -82,7 +84,7 @@ PMSIVWordWin *EasyChatInputViewWordWindow_Create(PMSInputView *vwk, const PMSInp
     return work;
 }
 
-void EasyChatInputViewWordWindow_Delete(PMSIVWordWin *work) {
+void EasyChatInputViewWordWindow_Delete(EasyChatInputViewWordWindow *work) {
     if (work->cursor) {
         CellActor_Delete(work->cursor);
     }
@@ -97,7 +99,7 @@ void EasyChatInputViewWordWindow_Delete(PMSIVWordWin *work) {
     GFL_HeapFree(work);
 }
 
-void EasyChatInputViewWordWindow_SetupGraphicDatas(PMSIVWordWin *work) {
+void EasyChatInputViewWordWindow_SetupGraphicDatas(EasyChatInputViewWordWindow *work) {
     GFL_BGSystemClearCharCore(2, 0x20, 0, HEAPID_EASY_CHAT_INPUT);
     GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 32, 13);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win), 0);
@@ -108,7 +110,7 @@ void EasyChatInputViewWordWindow_SetupGraphicDatas(PMSIVWordWin *work) {
     GFL_BGSystemSetBGEnabled(2, FALSE);
 }
 
-static void EasyChatInputViewWordWindow_SetupActors(PMSIVWordWin *work) {
+static void EasyChatInputViewWordWindow_SetupActors(EasyChatInputViewWordWindow *work) {
     EasyChatInputViewObjResource res;
     EasyChatInputViewObjResource numberResource;
     int i;
@@ -130,7 +132,7 @@ static void EasyChatInputViewWordWindow_SetupActors(PMSIVWordWin *work) {
     }
 }
 
-void EasyChatInputViewWordWindow_SetupWords(PMSIVWordWin *work) {
+void EasyChatInputViewWordWindow_SetupWords(EasyChatInputViewWordWindow *work) {
     u32 count, y, i;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win), 0);
@@ -149,7 +151,7 @@ void EasyChatInputViewWordWindow_SetupWords(PMSIVWordWin *work) {
     BmpWindow_FlushChar(work->win);
 }
 
-void EasyChatInputViewWordWindow_RedrawWords(PMSIVWordWin *work, u32 top) {
+void EasyChatInputViewWordWindow_RedrawWords(EasyChatInputViewWordWindow *work, u32 top) {
     u32 count, y, i;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win), 0);
@@ -169,7 +171,7 @@ void EasyChatInputViewWordWindow_RedrawWords(PMSIVWordWin *work, u32 top) {
     BmpWindow_FlushChar(work->win);
 }
 
-void EasyChatInputViewWordWindow_StartFadeIn(PMSIVWordWin *work) {
+void EasyChatInputViewWordWindow_StartFadeIn(EasyChatInputViewWordWindow *work) {
     EasyChatInputView_SetLowerScreen(work->vwk, TRUE);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, 0x3f, 0, 16);
     GFL_BGSystemSetBGEnabled(2, TRUE);
@@ -184,7 +186,7 @@ void EasyChatInputViewWordWindow_StartFadeIn(PMSIVWordWin *work) {
                                          12);
 }
 
-BOOL EasyChatInputViewWordWindow_WaitFadeIn(PMSIVWordWin *work) {
+BOOL EasyChatInputViewWordWindow_WaitFadeIn(EasyChatInputViewWordWindow *work) {
     if (work->seq == 0) {
         if (EasyChatInputViewTool_WaitBlend(&work->blend)) {
             return TRUE;
@@ -194,13 +196,13 @@ BOOL EasyChatInputViewWordWindow_WaitFadeIn(PMSIVWordWin *work) {
     return TRUE;
 }
 
-void EasyChatInputViewWordWindow_StartFadeOut(PMSIVWordWin *work) {
+void EasyChatInputViewWordWindow_StartFadeOut(EasyChatInputViewWordWindow *work) {
     work->seq = 0;
     EasyChatInputViewTool_SetupBlendWork(&work->blend, GX_BLEND_PLANEMASK_BG2, 0x3f, EASY_CHAT_INPUT_VIEW_BLEND_MAX, 0,
                                          12);
 }
 
-BOOL EasyChatInputViewWordWindow_WaitFadeOut(PMSIVWordWin *work) {
+BOOL EasyChatInputViewWordWindow_WaitFadeOut(EasyChatInputViewWordWindow *work) {
     int i;
 
     if (work->seq == 0) {
@@ -219,7 +221,7 @@ BOOL EasyChatInputViewWordWindow_WaitFadeOut(PMSIVWordWin *work) {
     return FALSE;
 }
 
-void EasyChatInputViewWordWindow_VisibleCursor(PMSIVWordWin *work, BOOL visible) {
+void EasyChatInputViewWordWindow_VisibleCursor(EasyChatInputViewWordWindow *work, BOOL visible) {
     if (visible) {
         if (*work->keyMode == KEY_MODE_KEY) {
             CellActor_SetVisible(work->cursor, TRUE);
@@ -233,7 +235,7 @@ void EasyChatInputViewWordWindow_VisibleCursor(PMSIVWordWin *work, BOOL visible)
     }
 }
 
-void EasyChatInputViewWordWindow_MoveCursor(PMSIVWordWin *work, u32 pos) {
+void EasyChatInputViewWordWindow_MoveCursor(EasyChatInputViewWordWindow *work, u32 pos) {
     CellActorPosition actorPosition;
 
     if (pos != -1) {
@@ -244,7 +246,7 @@ void EasyChatInputViewWordWindow_MoveCursor(PMSIVWordWin *work, u32 pos) {
     }
 }
 
-void EasyChatInputViewWordWindow_StartScroll(PMSIVWordWin *work, int vector) {
+void EasyChatInputViewWordWindow_StartScroll(EasyChatInputViewWordWindow *work, int vector) {
     int count, i;
     u8 y;
     u8 newY;
@@ -283,7 +285,7 @@ void EasyChatInputViewWordWindow_StartScroll(PMSIVWordWin *work, int vector) {
     EasyChatInputViewTool_SetupScrollWork(&work->scroll, 2, EASY_CHAT_INPUT_VIEW_TOOL_SCROLL_Y, dy, vector);
 }
 
-BOOL EasyChatInputViewWordWindow_WaitScroll(PMSIVWordWin *work) {
+BOOL EasyChatInputViewWordWindow_WaitScroll(EasyChatInputViewWordWindow *work) {
     u16 top, scrollMax;
 
     if (EasyChatInputViewTool_WaitScroll(&work->scroll)) {
@@ -294,14 +296,14 @@ BOOL EasyChatInputViewWordWindow_WaitScroll(PMSIVWordWin *work) {
     return FALSE;
 }
 
-BOOL EasyChatInputViewWordWindow_GetScrollBarPosition(PMSIVWordWin *work, CellActorPosition *pos) {
+BOOL EasyChatInputViewWordWindow_GetScrollBarPosition(EasyChatInputViewWordWindow *work, CellActorPosition *pos) {
     BOOL visible = CellActor_IsVisible(work->scrollBar);
 
     CellActor_GetSurfacePosition(work->scrollBar, pos, CELL_ACTOR_SURFACE_MAIN);
     return visible;
 }
 
-void EasyChatInputViewWordWindow_SetScrollBar(PMSIVWordWin *work, u32 top, u32 scrollMax) {
+void EasyChatInputViewWordWindow_SetScrollBar(EasyChatInputViewWordWindow *work, u32 top, u32 scrollMax) {
     CellActorPosition pos;
 
     pos.x = 244;
@@ -325,7 +327,7 @@ void EasyChatInputViewWordWindow_SetScrollBar(PMSIVWordWin *work, u32 top, u32 s
     CellActor_SetSurfacePosition(work->scrollBar, &pos, CELL_ACTOR_SURFACE_MAIN);
 }
 
-void EasyChatInputViewWordWindow_SetScrollBarY(PMSIVWordWin *work, u32 y) {
+void EasyChatInputViewWordWindow_SetScrollBarY(EasyChatInputViewWordWindow *work, u32 y) {
     CellActorPosition pos;
 
     CellActor_GetSurfacePosition(work->scrollBar, &pos, CELL_ACTOR_SURFACE_MAIN);
@@ -339,7 +341,7 @@ void EasyChatInputViewWordWindow_SetScrollBarY(PMSIVWordWin *work, u32 y) {
     CellActor_SetSurfacePosition(work->scrollBar, &pos, CELL_ACTOR_SURFACE_MAIN);
 }
 
-u32 EasyChatInputViewWordWindow_GetScrollBarLine(PMSIVWordWin *work, u32 scrollMax) {
+u32 EasyChatInputViewWordWindow_GetScrollBarLine(EasyChatInputViewWordWindow *work, u32 scrollMax) {
     CellActorPosition pos;
     u32 line;
     s16 y, i;
@@ -371,7 +373,7 @@ u32 EasyChatInputViewWordWindow_GetScrollBarLine(PMSIVWordWin *work, u32 scrollM
     return line;
 }
 
-static void EasyChatInputViewWordWindow_ClearScrollArea(PMSIVWordWin *work, int vector) {
+static void EasyChatInputViewWordWindow_ClearScrollArea(EasyChatInputViewWordWindow *work, int vector) {
     int start, end;
 
     if (vector > 0) {
@@ -389,13 +391,13 @@ static void EasyChatInputViewWordWindow_ClearScrollArea(PMSIVWordWin *work, int 
     }
 }
 
-static void EasyChatInputViewWordWindow_ResetScroll(PMSIVWordWin *work) {
+static void EasyChatInputViewWordWindow_ResetScroll(EasyChatInputViewWordWindow *work) {
     work->y = 0;
     work->top = 0;
     GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, 8);
 }
 
-static void EasyChatInputViewWordWindow_PrintWord(PMSIVWordWin *work, unsigned int index, u32 y) {
+static void EasyChatInputViewWordWindow_PrintWord(EasyChatInputViewWordWindow *work, unsigned int index, u32 y) {
     Font *font = EasyChatInputView_GetFont(work->vwk);
     int height;
     u32 x;
@@ -429,7 +431,7 @@ static void EasyChatInputViewWordWindow_PrintWord(PMSIVWordWin *work, unsigned i
                        16 - height, 0xffff);
 }
 
-void EasyChatInputViewWordWindow_StartCursorDecide(PMSIVWordWin *work, u32 pos) {
+void EasyChatInputViewWordWindow_StartCursorDecide(EasyChatInputViewWordWindow *work, u32 pos) {
     CellActorPosition actorPosition;
 
     work->cursorVisible = CellActor_IsVisible(work->cursor);
@@ -442,7 +444,7 @@ void EasyChatInputViewWordWindow_StartCursorDecide(PMSIVWordWin *work, u32 pos) 
     }
 }
 
-BOOL EasyChatInputViewWordWindow_WaitCursorDecide(PMSIVWordWin *work) {
+BOOL EasyChatInputViewWordWindow_WaitCursorDecide(EasyChatInputViewWordWindow *work) {
     if (CellActor_GetSequence(work->cursor) != CURSOR_ANIM_DECIDE) {
         return TRUE;
     }

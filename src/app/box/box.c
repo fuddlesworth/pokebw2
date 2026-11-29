@@ -17,13 +17,13 @@ static BOOL Box2Proc_Exit(GameProc *proc, u32 *state, void *param, void *work);
 const GameProcFunctions BOX2_PROC_FUNCTIONS = { Box2Proc_Init, Box2Proc_Main, Box2Proc_Exit };
 
 static BOOL Box2Proc_Init(GameProc *proc, u32 *state, void *param, void *data) {
-    Box2SysWork *syswk;
+    Box2SystemWork *syswk;
     u32 count;
     u16 tray;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_BOX2, 0x10000);
-    syswk = GFL_ProcInitSubsystem(proc, sizeof(Box2SysWork), HEAPID_BOX2);
-    MI_CpuFill8(syswk, 0, sizeof(Box2SysWork));
+    syswk = GFL_ProcInitSubsystem(proc, sizeof(Box2SystemWork), HEAPID_BOX2);
+    MI_CpuFill8(syswk, 0, sizeof(Box2SystemWork));
     syswk->param = param;
     syswk->tray = BoxSaveAccessor_GetLastOpenedBox(((Box2Param *)param)->boxes);
     syswk->trayMax = BoxSaveAccessor_GetAvailableBoxCount(syswk->param->boxes);
@@ -53,7 +53,7 @@ static BOOL Box2Proc_Init(GameProc *proc, u32 *state, void *param, void *data) {
 }
 
 static BOOL Box2Proc_Main(GameProc *proc, u32 *state, void *param, void *data) {
-    Box2SysWork *syswk = data;
+    Box2SystemWork *syswk = data;
 
     syswk->procManagerResult = GFL_ProcManagerUpdate(syswk->procManager);
     if (Box2Sequence_Main(syswk, state) == FALSE) {
@@ -63,7 +63,7 @@ static BOOL Box2Proc_Main(GameProc *proc, u32 *state, void *param, void *data) {
 }
 
 static BOOL Box2Proc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
-    Box2SysWork *syswk = data;
+    Box2SystemWork *syswk = data;
 
     saveLastOpenedBoxIdx(syswk->param->boxes, syswk->tray);
     FreeGameProcManager(syswk->procManager);

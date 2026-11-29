@@ -121,7 +121,7 @@ typedef struct {
 
 // What the machines show of each other: the greeting and how many trades the player has made
 typedef struct {
-    PMSData phrase;
+    EasyChatData phrase;
     u32 tradeCount;
 } GtsNegotiationGreeting;
 
@@ -147,7 +147,7 @@ struct GtsNegotiationWork {
     u8 padding1C[0x10]; // Never read or written
     GameData *gameData;
     SaveControl *save;
-    AppTaskMenuWin *button;
+    AppTaskMenuWindow *button;
     AppTaskMenu *menu;
     GtsNegotiationDisplay *disp;
     GtsNegotiationMessage *msg;
@@ -498,8 +498,8 @@ static void GtsNegotiation_StateWaitThenFadeOut(GtsNegotiationWork *work) {
 
 // Shows the partner's greeting
 static void GtsNegotiation_StateShowPhrase(GtsNegotiationWork *work) {
-    PMSData empty = { 1, 1, { 1, 1 } };
-    PMSData *phrase = &empty;
+    EasyChatData empty = { 1, 1, { 1, 1 } };
+    EasyChatData *phrase = &empty;
 
     if (GFL_NetIsInitialized()) {
         phrase = &work->recv.phrase;
@@ -577,9 +577,9 @@ static void GtsNegotiation_StateWaitNameCheck(GtsNegotiationWork *work) {
     }
     if (done) {
         if (bad) {
-            MsgData *messageData =
+            MessageData *messageData =
                 GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_GTS_NEGOTIATION);
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, GTS_NEGOTIATION_DEFAULT_NAME_MESSAGE);
+            StringBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, GTS_NEGOTIATION_DEFAULT_NAME_MESSAGE);
 
             GFL_MessageDataFree(messageData);
             copyTrainerNameFromStringBuffer(partner, name);
@@ -598,7 +598,7 @@ static void GtsNegotiation_StateWaitNameCheck(GtsNegotiationWork *work) {
 
 // Asks the server whether the partner's name has bad words
 static void GtsNegotiation_StateStartNameCheck(GtsNegotiationWork *work) {
-    StrBuf *name = copyTrainerNameToNewStringBuffer(work->param->playerInfo2->name, HEAPID_GTS_NEGOTIATION);
+    StringBuf *name = copyTrainerNameToNewStringBuffer(work->param->playerInfo2->name, HEAPID_GTS_NEGOTIATION);
     const u16 *chars;
     u32 i = 0;
 

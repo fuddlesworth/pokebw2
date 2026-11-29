@@ -13,7 +13,7 @@ struct FestivalEventParam {
     GameData *gameData;
     u32 mode;
     LinkFestival *festival;
-    FestMissionConfig *missionConfig;
+    FunfestMissionConfig *missionConfig;
     FunfestSave *saveBlock;
 };
 

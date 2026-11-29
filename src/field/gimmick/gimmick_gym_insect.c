@@ -85,7 +85,7 @@ typedef struct {
     void *gimmickData;
     FieldExpObjSystem *expObj;
     FieldPlayer *player;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     FieldActor *playerActor;
     FieldCamera *camera;
     EventWork *eventWork;
@@ -551,7 +551,7 @@ void GymInsect_ShowEffect(Field *field) {
     MAT3_RotationEulerZYX(0, FX_DEG_TO_IDX(FX32_CONST(angle)), 0, &matrix->rotation);
     FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_EFFECT, FALSE);
     for (i = 0; i < NELEMS(sEffectAnimations); i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, ACTOR_EFFECT, i);
+        FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, ACTOR_EFFECT, i);
 
         FieldExpObj_SetAnimFrame(work->expObj, 0, ACTOR_EFFECT, i, 0);
         FieldExpObjAnim_SetPaused(anm, FALSE);
@@ -595,7 +595,7 @@ static void GymInsect_InitObjects(GymInsectWork *work) {
     s32 j;
     u8 object;
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     const u8 *tile;
 
     if (work->inZone488) {

@@ -13,7 +13,7 @@
 // this file; "beacon_view_accessor.c" is a guess from overlay 85's "fmission_log_accessor_fv.c", which is at the same
 // place in the Funfest mission's view
 
-BOOL BeaconView_GetMissionOffer(LinkFestival *festival, FestMissionConfig *dest, StrBuf *name) {
+BOOL BeaconView_GetMissionOffer(LinkFestival *festival, FunfestMissionConfig *dest, StringBuf *name) {
     int i;
     FunfestMissionOffers *offers = &festival->offers;
 
@@ -61,12 +61,12 @@ void BeaconStatus_PopRecord(BeaconStatus *status) {
     }
 }
 
-void BeaconStatus_SetGivenPassPower(BeaconStatus *status, u32 passPower, const StrBuf *name) {
+void BeaconStatus_SetGivenPassPower(BeaconStatus *status, u32 passPower, const StringBuf *name) {
     status->givenPassPower = passPower;
     GFL_StringBufCopy(status->givenName, name);
 }
 
-u32 BeaconStatus_GetGivenPassPower(BeaconStatus *status, StrBuf *name) {
+u32 BeaconStatus_GetGivenPassPower(BeaconStatus *status, StringBuf *name) {
     if (status->givenPassPower != PASS_POWER_NONE) {
         GFL_StringBufCopy(name, status->givenName);
         return status->givenPassPower;

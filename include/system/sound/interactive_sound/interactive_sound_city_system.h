@@ -11,11 +11,11 @@
 // InteractiveSoundCitySystem_Free, InteractiveSoundCitySystem_Init, InteractiveSoundCitySystem_UnloadUnits and
 // InteractiveSoundCitySystem_UnloadUnitsCore
 
-ISSCitySys *InteractiveSoundCitySystem_Create(PlayerState *player, HeapID heapId);
-void InteractiveSoundCitySystem_Free(ISSCitySys *sys);
-void InteractiveSoundCitySystem_Update(ISSCitySys *sys);
-void InteractiveSoundCitySystem_Enable(ISSCitySys *sys);
-void InteractiveSoundCitySystem_Disable(ISSCitySys *sys);
-void InteractiveSoundCitySystem_ChangeZone(ISSCitySys *sys, u16 zoneId);
+InteractiveSoundCitySystem *InteractiveSoundCitySystem_Create(PlayerState *player, HeapID heapId);
+void InteractiveSoundCitySystem_Free(InteractiveSoundCitySystem *sys);
+void InteractiveSoundCitySystem_Update(InteractiveSoundCitySystem *sys);
+void InteractiveSoundCitySystem_Enable(InteractiveSoundCitySystem *sys);
+void InteractiveSoundCitySystem_Disable(InteractiveSoundCitySystem *sys);
+void InteractiveSoundCitySystem_ChangeZone(InteractiveSoundCitySystem *sys, u16 zoneId);
 
 #endif // POKEBW2_SYSTEM_SOUND_INTERACTIVE_SOUND_INTERACTIVE_SOUND_CITY_SYSTEM_H

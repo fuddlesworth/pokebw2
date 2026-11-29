@@ -9,14 +9,14 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-BtlvTimer *BattleViewTimer_Create(HeapID heapId);
-void BattleViewTimer_Delete(BtlvTimer *timer);
+BattleViewTimer *BattleViewTimer_Create(HeapID heapId);
+void BattleViewTimer_Delete(BattleViewTimer *timer);
 // Creates the digits of each countdown whose limit isn't 0, at most 5999 seconds (99:59), starts both and hides them
-void BattleViewTimer_Start(BtlvTimer *timer, s32 battleLimit, s32 commandLimit);
+void BattleViewTimer_Start(BattleViewTimer *timer, s32 battleLimit, s32 commandLimit);
 // Shows or hides a countdown, restarting it from its limit when both visible and restart are TRUE
-void BattleViewTimer_SetVisible(BtlvTimer *timer, int which, BOOL visible, BOOL restart);
+void BattleViewTimer_SetVisible(BattleViewTimer *timer, int which, BOOL visible, BOOL restart);
 // Whether a countdown has run out
-BOOL BattleViewTimer_IsTimeUp(BtlvTimer *timer, int which);
+BOOL BattleViewTimer_IsTimeUp(BattleViewTimer *timer, int which);
 
 // The battle countdown and command-selection countdown, respectively.
 enum {

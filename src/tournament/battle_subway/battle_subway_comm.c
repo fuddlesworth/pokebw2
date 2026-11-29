@@ -17,13 +17,13 @@
 static void *BSubwayComm_GetBeacon(void *work);
 static int BSubwayComm_GetBeaconSize(void *work);
 static BOOL BSubwayComm_IsMatchingBeacon(int a, int b);
-static void BSubwayComm_SetMembersData(BSubwayScrWork *bsw, GameData *gameData);
-static void BSubwayComm_SetTrainersData(BSubwayScrWork *bsw);
-static void BSubwayComm_SetRetireData(BSubwayScrWork *bsw, u16 retire);
-static void BSubwayComm_SetPlayModeData(BSubwayScrWork *bsw);
-static void BSubwayComm_SetCommand5Data(BSubwayScrWork *bsw, u16 value);
-static void BSubwayComm_SetCommand6Data(BSubwayScrWork *bsw, u16 value);
-static void BSubwayComm_SetCommand7Data(BSubwayScrWork *bsw, u16 value);
+static void BSubwayComm_SetMembersData(BSubwayScriptWork *bsw, GameData *gameData);
+static void BSubwayComm_SetTrainersData(BSubwayScriptWork *bsw);
+static void BSubwayComm_SetRetireData(BSubwayScriptWork *bsw, u16 retire);
+static void BSubwayComm_SetPlayModeData(BSubwayScriptWork *bsw);
+static void BSubwayComm_SetCommand5Data(BSubwayScriptWork *bsw, u16 value);
+static void BSubwayComm_SetCommand6Data(BSubwayScriptWork *bsw, u16 value);
+static void BSubwayComm_SetCommand7Data(BSubwayScriptWork *bsw, u16 value);
 static void BSubwayComm_RecvMembers(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void BSubwayComm_RecvTrainers(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void BSubwayComm_RecvRetire(int netId, int size, const void *data, void *work, NetHandle *handle);
@@ -88,12 +88,12 @@ static const GFLNetInitData sBSubwayCommNetInit = {
 
 // clang-format on
 
-void BSubwayComm_InitNet(BSubwayScrWork *bsw) {
+void BSubwayComm_InitNet(BSubwayScriptWork *bsw) {
     GFL_NetInit(&sBSubwayCommNetInit, NULL, bsw);
 }
 
 static void *BSubwayComm_GetBeacon(void *work) {
-    BSubwayScrWork *bsw = work;
+    BSubwayScriptWork *bsw = work;
     BSubwayBeacon *beacon = &bsw->beacon;
 
     PlayerInfo_Copy(GetGameDataPlayerInfo(bsw->gameData), &beacon->playerInfo);
@@ -113,12 +113,12 @@ static BOOL BSubwayComm_IsMatchingBeacon(int a, int b) {
     return FALSE;
 }
 
-void BSubwayComm_AddCommands(BSubwayScrWork *bsw) {
+void BSubwayComm_AddCommands(BSubwayScriptWork *bsw) {
     // The count passed is the end command, not the table's length
     NetCommand_AddTable(BATTLE_SUBWAY_COMM_MEMBERS, sBSubwayCommCommands, BATTLE_SUBWAY_COMM_MAX, bsw);
 }
 
-void BSubwayComm_RemoveCommands(BSubwayScrWork *bsw) {
+void BSubwayComm_RemoveCommands(BSubwayScriptWork *bsw) {
     NetCommand_RemoveTable(BATTLE_SUBWAY_COMM_MEMBERS);
 }
 
@@ -130,9 +130,9 @@ BOOL BSubwayComm_IsTimingRecv(u8 timing) {
     return GFL_NetIsTimingRecv(NetHandle_GetOwn(), timing);
 }
 
-static void BSubwayComm_SetMembersData(BSubwayScrWork *bsw, GameData *gameData) {
+static void BSubwayComm_SetMembersData(BSubwayScriptWork *bsw, GameData *gameData) {
     PlayerInfo *info = GetGameDataPlayerInfo(gameData);
-    PokeParty *party = BattleSubwayScript_GetParty(bsw);
+    PokemonParty *party = BattleSubwayScript_GetParty(bsw);
     int i;
 
     bsw->sendBuf[0] = getTrainerGender(info);
@@ -143,32 +143,32 @@ static void BSubwayComm_SetMembersData(BSubwayScrWork *bsw, GameData *gameData) 
     bsw->sendBuf[3] = BattleSubwayScript_GetStageNumber(BattleSubwayScript_GetWinCount(bsw));
 }
 
-static void BSubwayComm_SetTrainersData(BSubwayScrWork *bsw) {
+static void BSubwayComm_SetTrainersData(BSubwayScriptWork *bsw) {
     MI_CpuCopy8(bsw->trainerNos, bsw->sendBuf, 14 * sizeof(u16));
 }
 
-static void BSubwayComm_SetRetireData(BSubwayScrWork *bsw, u16 retire) {
+static void BSubwayComm_SetRetireData(BSubwayScriptWork *bsw, u16 retire) {
     bsw->retired = retire;
     bsw->sendBuf[0] = retire;
 }
 
-static void BSubwayComm_SetPlayModeData(BSubwayScrWork *bsw) {
+static void BSubwayComm_SetPlayModeData(BSubwayScriptWork *bsw) {
     *(u32 *)bsw->sendBuf = bsw->playMode;
 }
 
-static void BSubwayComm_SetCommand5Data(BSubwayScrWork *bsw, u16 value) {
+static void BSubwayComm_SetCommand5Data(BSubwayScriptWork *bsw, u16 value) {
     *(u32 *)bsw->sendBuf = value;
 }
 
-static void BSubwayComm_SetCommand6Data(BSubwayScrWork *bsw, u16 value) {
+static void BSubwayComm_SetCommand6Data(BSubwayScriptWork *bsw, u16 value) {
     *(u32 *)bsw->sendBuf = value;
 }
 
-static void BSubwayComm_SetCommand7Data(BSubwayScrWork *bsw, u16 value) {
+static void BSubwayComm_SetCommand7Data(BSubwayScriptWork *bsw, u16 value) {
     *(u32 *)bsw->sendBuf = value;
 }
 
-void BSubwayComm_SetSendData(BSubwayScrWork *bsw, u16 mode, u16 value) {
+void BSubwayComm_SetSendData(BSubwayScriptWork *bsw, u16 mode, u16 value) {
     GameData *gameData = bsw->gameData;
 
     switch (mode) {
@@ -210,7 +210,7 @@ void BSubwayComm_SetSendData(BSubwayScrWork *bsw, u16 mode, u16 value) {
     }
 }
 
-BOOL BSubwayComm_Send(BSubwayScrWork *bsw) {
+BOOL BSubwayComm_Send(BSubwayScriptWork *bsw) {
     u16 command;
 
     if (GFL_NetErrCheck()) {
@@ -226,11 +226,11 @@ BOOL BSubwayComm_Send(BSubwayScrWork *bsw) {
     return FALSE;
 }
 
-void BSubwayComm_SetRecvMode(BSubwayScrWork *bsw, u8 mode) {
+void BSubwayComm_SetRecvMode(BSubwayScriptWork *bsw, u8 mode) {
     bsw->recvMode = mode;
 }
 
-BOOL BSubwayComm_CheckRecv(BSubwayScrWork *bsw, u16 *var) {
+BOOL BSubwayComm_CheckRecv(BSubwayScriptWork *bsw, u16 *var) {
     u8 count;
 
     if (GFL_NetErrCheck()) {
@@ -251,7 +251,7 @@ BOOL BSubwayComm_CheckRecv(BSubwayScrWork *bsw, u16 *var) {
 }
 
 static void BSubwayComm_RecvMembers(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    BSubwayScrWork *bsw = work;
+    BSubwayScriptWork *bsw = work;
     const u16 *recv = data;
     u16 result = 0;
 
@@ -274,7 +274,7 @@ static void BSubwayComm_RecvMembers(int netId, int size, const void *data, void 
 }
 
 static void BSubwayComm_RecvTrainers(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    BSubwayScrWork *bsw = work;
+    BSubwayScriptWork *bsw = work;
 
     bsw->recvCount++;
     if (netId == NetSystem_GetNetId() || NetSystem_GetNetId() == 0) {
@@ -284,7 +284,7 @@ static void BSubwayComm_RecvTrainers(int netId, int size, const void *data, void
 }
 
 static void BSubwayComm_RecvRetire(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    BSubwayScrWork *bsw = work;
+    BSubwayScriptWork *bsw = work;
     const u16 *recv = data;
 
     bsw->recvCount++;
@@ -298,7 +298,7 @@ static void BSubwayComm_RecvRetire(int netId, int size, const void *data, void *
 }
 
 static void BSubwayComm_RecvPlayerInfo(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    BSubwayScrWork *bsw = work;
+    BSubwayScriptWork *bsw = work;
 
     bsw->recvCount++;
     if (netId == NetSystem_GetNetId()) {
@@ -308,7 +308,7 @@ static void BSubwayComm_RecvPlayerInfo(int netId, int size, const void *data, vo
 }
 
 static void BSubwayComm_RecvPlayMode(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    BSubwayScrWork *bsw = work;
+    BSubwayScriptWork *bsw = work;
     const u16 *recv = data;
 
     bsw->recvCount++;
@@ -323,7 +323,7 @@ static void BSubwayComm_RecvPlayMode(int netId, int size, const void *data, void
 }
 
 static void BSubwayComm_RecvCommand5(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    BSubwayScrWork *bsw = work;
+    BSubwayScriptWork *bsw = work;
     const u16 *recv = data;
 
     bsw->recvCount++;
@@ -334,7 +334,7 @@ static void BSubwayComm_RecvCommand5(int netId, int size, const void *data, void
 }
 
 static void BSubwayComm_RecvCommand6(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    BSubwayScrWork *bsw = work;
+    BSubwayScriptWork *bsw = work;
     const u16 *recv = data;
 
     bsw->recvCount++;
@@ -345,7 +345,7 @@ static void BSubwayComm_RecvCommand6(int netId, int size, const void *data, void
 }
 
 static void BSubwayComm_RecvCommand7(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    BSubwayScrWork *bsw = work;
+    BSubwayScriptWork *bsw = work;
     const u16 *recv = data;
 
     bsw->recvCount++;

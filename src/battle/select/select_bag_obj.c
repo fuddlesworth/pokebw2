@@ -29,25 +29,25 @@ typedef struct {
     u32 cellAnims;
 } BattleBagActorSetup;
 
-static void BattleBagObj_ClearResources(BBagWork *work);
-static void BattleBagObj_LoadItemIconResource(BBagWork *work);
-static void BattleBagObj_LoadItemIcon(BBagWork *work, u16 item, u32 chars, u32 row);
-static void BattleBagObj_LoadItemIconPalette(BBagWork *work, u16 item, u32 row);
-static void BattleBagObj_LoadGaugeResource(BBagWork *work);
-static void BattleBagObj_LoadCursorResource(BBagWork *work);
-static CellActor *BattleBagObj_CreateActor(BBagWork *work, const BattleBagActorSetup *data);
-static void BattleBagObj_CreateActors(BBagWork *work);
+static void BattleBagObj_ClearResources(BattleBagWork *work);
+static void BattleBagObj_LoadItemIconResource(BattleBagWork *work);
+static void BattleBagObj_LoadItemIcon(BattleBagWork *work, u16 item, u32 chars, u32 row);
+static void BattleBagObj_LoadItemIconPalette(BattleBagWork *work, u16 item, u32 row);
+static void BattleBagObj_LoadGaugeResource(BattleBagWork *work);
+static void BattleBagObj_LoadCursorResource(BattleBagWork *work);
+static CellActor *BattleBagObj_CreateActor(BattleBagWork *work, const BattleBagActorSetup *data);
+static void BattleBagObj_CreateActors(BattleBagWork *work);
 static void BattleBagObj_ShowAt(CellActor *actor, const CellActorPosition *pos);
-static void BattleBagObj_ShowPockets(BBagWork *work);
-static void BattleBagObj_ShowItemList(BBagWork *work);
-static void BattleBagObj_ShowItem(BBagWork *work);
-static void BattleBagObj_InitCursor(BBagWork *work);
-static void BattleBagObj_ExitCursor(BBagWork *work);
-static void BattleBagObj_CreateFingerCursor(BBagWork *work);
-static void BattleBagObj_DeleteFingerCursor(BBagWork *work);
-static void BattleBagObj_ShowFingerCursor(BBagWork *work, s16 x, s16 y);
-static void BattleBagObj_HideFingerCursor(BBagWork *work);
-static void BattleBagObj_ShowCost(BBagWork *work, u16 actor, u8 cost, u8 spent, const CellActorPosition *pos);
+static void BattleBagObj_ShowPockets(BattleBagWork *work);
+static void BattleBagObj_ShowItemList(BattleBagWork *work);
+static void BattleBagObj_ShowItem(BattleBagWork *work);
+static void BattleBagObj_InitCursor(BattleBagWork *work);
+static void BattleBagObj_ExitCursor(BattleBagWork *work);
+static void BattleBagObj_CreateFingerCursor(BattleBagWork *work);
+static void BattleBagObj_DeleteFingerCursor(BattleBagWork *work);
+static void BattleBagObj_ShowFingerCursor(BattleBagWork *work, s16 x, s16 y);
+static void BattleBagObj_HideFingerCursor(BattleBagWork *work);
+static void BattleBagObj_ShowCost(BattleBagWork *work, u16 actor, u8 cost, u8 spent, const CellActorPosition *pos);
 
 // Declared in the order that MWCC's sort by size lays out in address order (rodata_order.py)
 
@@ -129,7 +129,7 @@ static const BattleBagActorSetup sBattleBagActorSetups[BATTLE_BAG_ACTOR_MAX] = {
     { BATTLE_BAG_RESOURCE_GAUGE, BATTLE_BAG_RESOURCE_GAUGE, BATTLE_BAG_CELL_RESOURCE_GAUGE },
 };
 
-void BattleBagObj_Init(BBagWork *work) {
+void BattleBagObj_Init(BattleBagWork *work) {
     BattleBagObj_ClearResources(work);
     BattleBagObj_LoadItemIconResource(work);
     BattleBagObj_LoadGaugeResource(work);
@@ -140,7 +140,7 @@ void BattleBagObj_Init(BBagWork *work) {
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void BattleBagObj_ClearResources(BBagWork *work) {
+static void BattleBagObj_ClearResources(BattleBagWork *work) {
     u32 i;
 
     for (i = 0; i < NELEMS(work->charResource); i++) {
@@ -154,7 +154,7 @@ static void BattleBagObj_ClearResources(BBagWork *work) {
     }
 }
 
-static void BattleBagObj_LoadItemIconResource(BBagWork *work) {
+static void BattleBagObj_LoadItemIconResource(BattleBagWork *work) {
     ArcTool *arc;
     u16 item;
     u32 charType;
@@ -182,7 +182,7 @@ static void BattleBagObj_LoadItemIconResource(BBagWork *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void BattleBagObj_LoadItemIcon(BBagWork *work, u16 item, u32 chars, u32 row) {
+static void BattleBagObj_LoadItemIcon(BattleBagWork *work, u16 item, u32 chars, u32 row) {
     NNSG2dCharacterData *charData;
     BattleBagParam *param = work->param;
     ArcTool *arc;
@@ -206,7 +206,7 @@ static void BattleBagObj_LoadItemIcon(BBagWork *work, u16 item, u32 chars, u32 r
     GFL_ArcToolFree(arc);
 }
 
-static void BattleBagObj_LoadItemIconPalette(BBagWork *work, u16 item, u32 row) {
+static void BattleBagObj_LoadItemIconPalette(BattleBagWork *work, u16 item, u32 row) {
     BattleBagParam *param = work->param;
 
     if (param->mode == BATTLE_BAG_MODE_SHOOTER) {
@@ -218,7 +218,7 @@ static void BattleBagObj_LoadItemIconPalette(BBagWork *work, u16 item, u32 row) 
     }
 }
 
-static void BattleBagObj_LoadGaugeResource(BBagWork *work) {
+static void BattleBagObj_LoadGaugeResource(BattleBagWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_B_BAG, HEAPID_TAIL(work->param->heapId));
 
     work->charResource[BATTLE_BAG_RESOURCE_GAUGE] =
@@ -231,7 +231,7 @@ static void BattleBagObj_LoadGaugeResource(BBagWork *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void BattleBagObj_LoadCursorResource(BBagWork *work) {
+static void BattleBagObj_LoadCursorResource(BattleBagWork *work) {
     NNSG2dPaletteData *palette;
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(work->param->heapId));
     void *file;
@@ -248,7 +248,7 @@ static void BattleBagObj_LoadCursorResource(BBagWork *work) {
     GFL_ArcToolFree(arc);
 }
 
-static CellActor *BattleBagObj_CreateActor(BBagWork *work, const BattleBagActorSetup *data) {
+static CellActor *BattleBagObj_CreateActor(BattleBagWork *work, const BattleBagActorSetup *data) {
     CellActorSetup setup;
 
     setup.x = 0;
@@ -260,7 +260,7 @@ static CellActor *BattleBagObj_CreateActor(BBagWork *work, const BattleBagActorS
                             work->cellResource[data->cellAnims], &setup, CELL_ACTOR_SURFACE_SUB, work->param->heapId);
 }
 
-static void BattleBagObj_CreateActors(BBagWork *work) {
+static void BattleBagObj_CreateActors(BattleBagWork *work) {
     u32 i;
 
     work->actorUnit = CellActorUnit_Create(BATTLE_BAG_ACTOR_MAX + 4, 0, work->param->heapId);
@@ -269,7 +269,7 @@ static void BattleBagObj_CreateActors(BBagWork *work) {
     }
 }
 
-void BattleBagObj_Exit(BBagWork *work) {
+void BattleBagObj_Exit(BattleBagWork *work) {
     u32 i;
 
     BattleBagObj_DeleteFingerCursor(work);
@@ -300,7 +300,7 @@ static void BattleBagObj_ShowAt(CellActor *actor, const CellActorPosition *pos) 
     CellActor_SetSurfacePosition(actor, pos, CELL_ACTOR_SURFACE_SUB);
 }
 
-void BattleBagObj_SetPage(BBagWork *work, u8 page) {
+void BattleBagObj_SetPage(BattleBagWork *work, u8 page) {
     u32 i;
 
     for (i = 0; i < NELEMS(work->actors); i++) {
@@ -320,7 +320,7 @@ void BattleBagObj_SetPage(BBagWork *work, u8 page) {
     }
 }
 
-static void BattleBagObj_ShowPockets(BBagWork *work) {
+static void BattleBagObj_ShowPockets(BattleBagWork *work) {
     if (work->lastItem != ITEM_NONE) {
         BattleBagObj_LoadItemIcon(work, work->lastItem, BATTLE_BAG_RESOURCE_SHOWN_ITEM, BATTLE_BAG_RESOURCE_SHOWN_ITEM);
         BattleBagObj_ShowAt(work->actors[BATTLE_BAG_ACTOR_SHOWN_ITEM], &sBattleBagLastItemPosition);
@@ -330,7 +330,7 @@ static void BattleBagObj_ShowPockets(BBagWork *work) {
     }
 }
 
-static void BattleBagObj_ShowItemList(BBagWork *work) {
+static void BattleBagObj_ShowItemList(BattleBagWork *work) {
     u32 i;
 
     for (i = 0; i < 6; i++) {
@@ -354,7 +354,7 @@ static void BattleBagObj_ShowItemList(BBagWork *work) {
     }
 }
 
-static void BattleBagObj_ShowItem(BBagWork *work) {
+static void BattleBagObj_ShowItem(BattleBagWork *work) {
     u16 item = BattleBagItem_GetSlotItem(work, work->param->rows[work->pocket]);
 
     BattleBagObj_LoadItemIcon(work, item, BATTLE_BAG_RESOURCE_SHOWN_ITEM, BATTLE_BAG_RESOURCE_SHOWN_ITEM);
@@ -368,34 +368,34 @@ static void BattleBagObj_ShowItem(BBagWork *work) {
     }
 }
 
-static void BattleBagObj_InitCursor(BBagWork *work) {
+static void BattleBagObj_InitCursor(BattleBagWork *work) {
     BattleAppCursor_CreateActors(work->cursor, work->actorUnit, work->charResource[BATTLE_BAG_RESOURCE_CURSOR],
                                  work->plttResource[BATTLE_BAG_RESOURCE_CURSOR],
                                  work->cellResource[BATTLE_BAG_CELL_RESOURCE_CURSOR]);
     BattleAppCursor_SetVisible(work->cursor, FALSE);
 }
 
-static void BattleBagObj_ExitCursor(BBagWork *work) {
+static void BattleBagObj_ExitCursor(BattleBagWork *work) {
     BattleAppCursor_DeleteActors(work->cursor);
 }
 
-static void BattleBagObj_CreateFingerCursor(BBagWork *work) {
+static void BattleBagObj_CreateFingerCursor(BattleBagWork *work) {
     work->fingerCursor = BattleViewFingerCursor_Create(work->paletteFade, 9, work->param->heapId);
 }
 
-static void BattleBagObj_DeleteFingerCursor(BBagWork *work) {
+static void BattleBagObj_DeleteFingerCursor(BattleBagWork *work) {
     BattleViewFingerCursor_Delete(work->fingerCursor);
 }
 
-static void BattleBagObj_ShowFingerCursor(BBagWork *work, s16 x, s16 y) {
+static void BattleBagObj_ShowFingerCursor(BattleBagWork *work, s16 x, s16 y) {
     BattleViewFingerCursor_Start(work->fingerCursor, x, y, 2, 6, 20);
 }
 
-static void BattleBagObj_HideFingerCursor(BBagWork *work) {
+static void BattleBagObj_HideFingerCursor(BattleBagWork *work) {
     BattleViewFingerCursor_RemoveActor(work->fingerCursor);
 }
 
-static void BattleBagObj_ShowCost(BBagWork *work, u16 actor, u8 cost, u8 spent, const CellActorPosition *pos) {
+static void BattleBagObj_ShowCost(BattleBagWork *work, u16 actor, u8 cost, u8 spent, const CellActorPosition *pos) {
     CellActorPosition p;
     s8 c;
     s8 s;

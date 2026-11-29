@@ -70,20 +70,20 @@ static void GameBeacon_Init(GameBeacon *beacon, GameData *gameData);
 static BOOL GameBeaconSystem_AddAvenueVisitor(GameBeaconSystem *sys, const GameBeacon *beacon, u32 arrivalMethod);
 static BOOL GameBeaconSystem_UpdateAvenueVisitor(GameBeaconSystem *sys);
 static void GameBeaconSendSlot_ResetHeader(GameBeaconSendSlot *slot, u8 targetVersions);
-static void GameBeacon_StoreTextN(const StrBuf *str, u16 *dest, u32 length);
+static void GameBeacon_StoreTextN(const StringBuf *str, u16 *dest, u32 length);
 static void GameBeaconSystem_SendCaptureWild(u16 species);
 static void GameBeacon_SetCaptureWild(GameBeacon *beacon, u16 species);
 static void GameBeaconSystem_SendCaptureSpecial(u16 species);
 static void GameBeacon_SetCaptureSpecial(GameBeacon *beacon, u16 species);
 static BOOL GameBeaconSystem_SendCaptureMission(u16 species, BOOL effectEncounter, BOOL disguised);
-static void GameBeacon_SetType10(GameBeacon *beacon, const StrBuf *nickname);
-static void GameBeacon_SetEvolution(GameBeacon *beacon, u16 species, const StrBuf *nickname);
+static void GameBeacon_SetType10(GameBeacon *beacon, const StringBuf *nickname);
+static void GameBeacon_SetEvolution(GameBeacon *beacon, u16 species, const StringBuf *nickname);
 static void GameBeaconSystem_SendPlayTime(u16 hours);
 static void GameBeacon_SetPlayTime(GameBeacon *beacon, u16 hours);
 static void GameBeacon_SetItem(GameBeacon *beacon, u16 item);
 static void GameBeacon_UpdateZone(GameBeacon *beacon, u16 zoneId, GameData *gameData);
-static void GameBeacon_SetCGearRecordFields(GameBeacon *beacon, const PMSData *record);
-static void GameBeacon_SetMyCGearRecord(const PMSData *record);
+static void GameBeacon_SetCGearRecordFields(GameBeacon *beacon, const EasyChatData *record);
+static void GameBeacon_SetMyCGearRecord(const EasyChatData *record);
 static void GameBeaconSystem_SetEnabled(u8 enabled);
 static void GameBeaconSystem_SendAvenueAd(GameBeaconSystem *sys);
 static BOOL GameBeaconSystem_UpdateAvenueAdTimer(GameBeaconSystem *sys);
@@ -476,7 +476,7 @@ static void GameBeaconSystem_CheckMission(GameBeaconSystem *sys, const GameBeaco
     u32 status;
     int result;
     u32 value;
-    FestMissionEntry entry;
+    FunfestMissionEntry entry;
 
     if (sys->gsys == NULL) {
         return;
@@ -720,7 +720,7 @@ static void GameBeacon_Init(GameBeacon *beacon, GameData *gameData) {
     TrainerGameInfoSave *info = getTrainerGameInfoAddress(save);
     CGearSave *cgear = CGearPhrases_GetBlock(save);
     OSOwnerInfo owner;
-    PMSData cgearRecord;
+    EasyChatData cgearRecord;
     MedalBox *medalBox;
     PlayTime *playTime;
     u16 terminator;
@@ -831,7 +831,7 @@ void GameBeaconSendSlot_SetMission(GameBeaconSendSlot *slot, u16 type, u32 value
 
 void GameBeaconSendSlot_SetMissionEx(GameBeaconSendSlot *slot, u16 type, u32 value, u32 extra) {
     LinkFestival *festival;
-    FestMissionConfig *config;
+    FunfestMissionConfig *config;
     GameBeaconSendSlot newSlot;
     GameBeacon *beacon = &newSlot.beacon;
 
@@ -844,7 +844,7 @@ void GameBeaconSendSlot_SetMissionEx(GameBeaconSendSlot *slot, u16 type, u32 val
     GameBeaconSendSlot_ResetB2W2Only(&newSlot);
     LinkFestival_FillMissionInfo(festival, &beacon->payload.missionInfo, value);
     if (type == GAME_BEACON_TYPE_MISSION_TEXT) {
-        GameBeacon_StoreTextN((const StrBuf *)value, beacon->payload.mission.text, 8);
+        GameBeacon_StoreTextN((const StringBuf *)value, beacon->payload.mission.text, 8);
         beacon->arg.mission.presetIndex = extra;
     } else {
         beacon->arg.mission.presetIndex = 0;
@@ -903,7 +903,7 @@ BOOL GameBeacon_IsSpecialSpecies(u16 species) {
     return FALSE;
 }
 
-static void GameBeacon_StoreTextN(const StrBuf *str, u16 *dest, u32 length) {
+static void GameBeacon_StoreTextN(const StringBuf *str, u16 *dest, u32 length) {
     u16 buf[GAME_BEACON_TEXT_LEN + 1];
     u16 terminator = GFL_StringBufGetTerminator();
     u32 i;
@@ -918,7 +918,7 @@ static void GameBeacon_StoreTextN(const StrBuf *str, u16 *dest, u32 length) {
     }
 }
 
-void GameBeacon_StoreText(const StrBuf *str, u16 *dest) {
+void GameBeacon_StoreText(const StringBuf *str, u16 *dest) {
     GameBeacon_StoreTextN(str, dest, GAME_BEACON_TEXT_LEN);
 }
 
@@ -956,7 +956,7 @@ void GameBeaconSystem_SetSurveyRank(u8 rank) {
     slot->updated = TRUE;
 }
 
-void GameBeaconSystem_SetCGearRecord(const PMSData *record) {
+void GameBeaconSystem_SetCGearRecord(const EasyChatData *record) {
     GameBeaconSendSlot *slot = &gGameBeaconSystem->mine;
 
     GameBeacon_SetMyCGearRecord(record);
@@ -1076,26 +1076,26 @@ void GameBeaconSystem_SendDefeatMission(u16 species, BOOL effectEncounter, BOOL 
     }
 }
 
-void GameBeaconSystem_SendNickname(const StrBuf *nickname) {
+void GameBeaconSystem_SendNickname(const StringBuf *nickname) {
     if (GameBeaconSystem_CanSendType(GAME_BEACON_TYPE_LEVEL_UP)) {
         GameBeaconSendSlot_Reset(&gGameBeaconSystem->mine);
         GameBeacon_SetType10(&gGameBeaconSystem->mine.beacon, nickname);
     }
 }
 
-static void GameBeacon_SetType10(GameBeacon *beacon, const StrBuf *nickname) {
+static void GameBeacon_SetType10(GameBeacon *beacon, const StringBuf *nickname) {
     beacon->type = GAME_BEACON_TYPE_LEVEL_UP;
     GameBeacon_StoreText(nickname, beacon->payload.text);
 }
 
-void GameBeaconSystem_SendEvolution(u16 species, const StrBuf *nickname) {
+void GameBeaconSystem_SendEvolution(u16 species, const StringBuf *nickname) {
     if (GameBeaconSystem_CanSendType(GAME_BEACON_TYPE_EVOLUTION)) {
         GameBeaconSendSlot_Reset(&gGameBeaconSystem->mine);
         GameBeacon_SetEvolution(&gGameBeaconSystem->mine.beacon, species, nickname);
     }
 }
 
-static void GameBeacon_SetEvolution(GameBeacon *beacon, u16 species, const StrBuf *nickname) {
+static void GameBeacon_SetEvolution(GameBeacon *beacon, u16 species, const StringBuf *nickname) {
     beacon->type = GAME_BEACON_TYPE_EVOLUTION;
     beacon->arg.value = species;
     GameBeacon_StoreText(nickname, beacon->payload.text);
@@ -1190,7 +1190,7 @@ void GameBeacon_ClearRecent(GameBeacon *beacon) {
 }
 
 // Sets the game's own beacon, whichever beacon it is given; its only caller gives that one
-static void GameBeacon_SetCGearRecordFields(GameBeacon *beacon, const PMSData *record) {
+static void GameBeacon_SetCGearRecordFields(GameBeacon *beacon, const EasyChatData *record) {
     GameBeacon *mine = &gGameBeaconSystem->mine.beacon;
 
     mine->cgear0 = record->type;
@@ -1199,7 +1199,7 @@ static void GameBeacon_SetCGearRecordFields(GameBeacon *beacon, const PMSData *r
     mine->cgear3 = record->words[1];
 }
 
-static void GameBeacon_SetMyCGearRecord(const PMSData *record) {
+static void GameBeacon_SetMyCGearRecord(const EasyChatData *record) {
     GameBeacon_SetCGearRecordFields(&gGameBeaconSystem->mine.beacon, record);
 }
 

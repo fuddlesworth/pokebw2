@@ -11,6 +11,6 @@
 
 // On entering a zone: picks the places of the mission's sparkles and what they give
 void FunfestSparklePlace_OnZoneEnter(FunfestSparkleWork *work, GameSystem *gsys, LinkFestival *festival,
-                                     FestMissionConfig *mission, u16 zoneId);
+                                     FunfestMissionConfig *mission, u16 zoneId);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_SPARKLE_PLACE_H

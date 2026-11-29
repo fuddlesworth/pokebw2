@@ -10,7 +10,7 @@
 
 struct Event3DDemoWork {
     GameSystem *gameSystem;
-    GameCommSys *gameCommSystem;
+    GameCommSystem *gameCommSystem;
     Demo3DParam param;
     // What GSYS_IsGameCommPaused returned before the demo
     u32 savedState;

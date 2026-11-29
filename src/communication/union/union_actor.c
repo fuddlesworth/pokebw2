@@ -103,7 +103,7 @@ static BOOL UnionOneself_SetActorNextStep(UnionActorSlot *slot, u8 step) {
 }
 
 static FieldActor *UnionOneself_CreateActor(UnionSystem *unisys, GameData *gameData, u16 look, u16 id) {
-    MMSys *mmsys = GameData_GetMMSystem(gameData);
+    MMSystem *mmsys = GameData_GetMMSystem(gameData);
     u16 entryIndex = id >> 8;
     u16 member = (u8)id - UNION_ACTOR_ID_MEMBER_BASE;
     ZoneNPC npc = sUnionActorNpc;
@@ -304,7 +304,7 @@ void UnionOneself_UpdateActors(UnionSystem *unisys, GameData *gameData, Field *f
     RivalDataSave *rival;
     WifiList *wifiList;
     UnionEffect *effectWork;
-    MMSys *mmsys;
+    MMSystem *mmsys;
     UnionBeaconEntry *entry;
 
     rival = getHollow_RivalData(GameData_GetSaveControl(gameData));

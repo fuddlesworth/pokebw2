@@ -8,11 +8,11 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-// The follower index, in FieldFollowWk and the follower's work, while nobody follows
+// The follower index, in FieldFollowWork and the follower's work, while nobody follows
 #define FOLLOWER_INDEX_NONE 0xff
 
 // What GameData keeps of the follower (GetFieldFollowerCfg)
-struct FieldFollowWk {
+struct FieldFollowWork {
     u16 heapId;
     // The follower's index, or FOLLOWER_INDEX_NONE
     u8 index;
@@ -26,8 +26,8 @@ struct FieldFollowWk {
     u16 trainerId;
 };
 
-FieldFollowWk *InitFieldFollowWork(HeapID heapId);
-void FreeFieldFollowWork(FieldFollowWk *work);
+FieldFollowWork *InitFieldFollowWork(HeapID heapId);
+void FreeFieldFollowWork(FieldFollowWork *work);
 // Makes the follower again after a map change, behind the player when behind is 1
 void TryRespawnFollowActor(GameData *gameData, u32 behind);
 void updateFollowerModel(GameData *gameData);

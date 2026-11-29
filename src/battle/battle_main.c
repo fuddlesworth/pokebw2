@@ -142,7 +142,7 @@ const GameProcFunctions BATTLE_PROC_FUNCTIONS = { BattleMain_ProcInit, BattleMai
 
 // Starts a step of the module
 static inline void BattleMainSequence_Set(BattleMainSequence *seq, BattleMainSequenceFunction func,
-                                          BtlMainModule *mainModule) {
+                                          BattleMainModule *mainModule) {
     seq->func = func;
     seq->nextFunction = NULL;
     seq->mainModule = mainModule;
@@ -169,8 +169,8 @@ static inline BOOL BattleMainSequence_Run(BattleMainSequence *seq) {
 }
 
 BOOL BattleMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    BtlMainModule *mainModule;
-    BtlSetup *setup = param;
+    BattleMainModule *mainModule;
+    BattleSetup *setup = param;
     BOOL notInitialized;
     BOOL isSet;
     BOOL flag;
@@ -180,8 +180,8 @@ BOOL BattleMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_BATTLE, 0x20000);
         GFL_HeapCreateChild(HEAPID_USER, 0x14, 0x8000);
         GFL_HeapCreateChild(HEAPID_USER, 0x13, 0xac500);
-        mainModule = GFL_ProcInitSubsystem(proc, sizeof(BtlMainModule), HEAPID_BATTLE);
-        MIi_CpuClear32(0, mainModule, sizeof(BtlMainModule));
+        mainModule = GFL_ProcInitSubsystem(proc, sizeof(BattleMainModule), HEAPID_BATTLE);
+        MIi_CpuClear32(0, mainModule, sizeof(BattleMainModule));
         BattleViewCore_InitSystem(0x13);
         BattleOverlay_LoadDev();
         if (!GFL_SoundIsVolumeControlCallbackSet()) {
@@ -281,7 +281,7 @@ BOOL BattleMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
 }
 
 BOOL BattleMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BtlMainModule *mainModule = work;
+    BattleMainModule *mainModule = work;
     u32 result;
 
     if (mainModule->mainFunction == NULL) {
@@ -310,7 +310,7 @@ BOOL BattleMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
     return FALSE;
 }
 
-BOOL BattleMain_IsRecordReadComplete(BtlMainModule *mainModule) {
+BOOL BattleMain_IsRecordReadComplete(BattleMainModule *mainModule) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -322,7 +322,7 @@ BOOL BattleMain_IsRecordReadComplete(BtlMainModule *mainModule) {
 }
 
 BOOL BattleMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    BtlMainModule *mainModule = work;
+    BattleMainModule *mainModule = work;
     s32 brightness;
 
     switch (*state) {
@@ -414,7 +414,7 @@ BOOL BattleMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
     return FALSE;
 }
 
-void BattleMain_SetSetupSequence(BattleMainSequence *seq, BtlMainModule *mainModule, BtlSetup *setup) {
+void BattleMain_SetSetupSequence(BattleMainSequence *seq, BattleMainModule *mainModule, BattleSetup *setup) {
     u32 i;
 
     for (i = 0; i < BATTLE_POSITION_MAX; i++) {
@@ -462,11 +462,11 @@ void BattleMain_SetSetupSequence(BattleMainSequence *seq, BtlMainModule *mainMod
     }
 }
 
-void BattleMain_SetCleanupSequence(BattleMainSequence *seq, BtlMainModule *mainModule, BtlSetup *setup) {
+void BattleMain_SetCleanupSequence(BattleMainSequence *seq, BattleMainModule *mainModule, BattleSetup *setup) {
     BattleMainSequence_Set(seq, BattleMain_Cleanup, mainModule);
 }
 
-u8 BattleMain_IsCommCompetitor(BtlSetup *setup) {
+u8 BattleMain_IsCommCompetitor(BattleSetup *setup) {
     switch (setup->battleType) {
     case BTL_TYPE_WILD:
         return FALSE;
@@ -481,9 +481,9 @@ u8 BattleMain_IsCommCompetitor(BtlSetup *setup) {
     }
 }
 
-void BattleMain_SetupPlayerAndParties(BtlMainModule *mainModule, BtlSetup *setup) {
+void BattleMain_SetupPlayerAndParties(BattleMainModule *mainModule, BattleSetup *setup) {
     u32 i;
-    PerapVoice *chatter;
+    ChatotVoice *chatter;
     u8 chatterFlags[4];
 
     mainModule->playerClientId = setup->fieldSituation.playerClientId;
@@ -505,7 +505,7 @@ void BattleMain_SetupPlayerAndParties(BtlMainModule *mainModule, BtlSetup *setup
     }
 }
 
-void BattleMain_LoadSetupParties(BtlMainModule *mainModule, BtlSetup *setup) {
+void BattleMain_LoadSetupParties(BattleMainModule *mainModule, BattleSetup *setup) {
     u8 index0;
     u8 index1;
     u8 index2;
@@ -525,8 +525,8 @@ void BattleMain_LoadSetupParties(BtlMainModule *mainModule, BtlSetup *setup) {
     }
 }
 
-void BattleMain_SetupClientTrainer(BtlMainModule *mainModule, u8 clientId) {
-    BtlSetup *setup = mainModule->setup;
+void BattleMain_SetupClientTrainer(BattleMainModule *mainModule, u8 clientId) {
+    BattleSetup *setup = mainModule->setup;
     u8 index = ClientIDToSetupIndex(mainModule->playerClientId, clientId);
     BattleTrainerData *trainer = &mainModule->trainers[clientId];
 
@@ -537,8 +537,8 @@ void BattleMain_SetupClientTrainer(BtlMainModule *mainModule, u8 clientId) {
     }
 }
 
-u8 CalculationClientBattlerCount(BtlMainModule *mainModule, u8 clientId) {
-    BtlSetup *setup = mainModule->setup;
+u8 CalculationClientBattlerCount(BattleMainModule *mainModule, u8 clientId) {
+    BattleSetup *setup = mainModule->setup;
 
     switch (setup->battleStyle) {
     case BTL_STYLE_SINGLE:
@@ -564,7 +564,7 @@ u8 CalculationClientBattlerCount(BtlMainModule *mainModule, u8 clientId) {
     }
 }
 
-void BattleMain_SetupTrainers(BtlMainModule *mainModule, BtlSetup *setup) {
+void BattleMain_SetupTrainers(BattleMainModule *mainModule, BattleSetup *setup) {
     if (setup->fieldSituation.recordPlay == 0) {
         TrainerData_SetFromPlayer(&mainModule->trainers[0], mainModule->heapId, mainModule->playerInfo);
         TrainerData_SetFromSetup(&mainModule->trainers[1], setup->trainers[1]);
@@ -574,7 +574,7 @@ void BattleMain_SetupTrainers(BtlMainModule *mainModule, BtlSetup *setup) {
     }
 }
 
-void BattleMain_SetupRecordReader(BtlMainModule *mainModule, BtlSetup *setup) {
+void BattleMain_SetupRecordReader(BattleMainModule *mainModule, BattleSetup *setup) {
     if (setup->fieldSituation.recordPlay != 0) {
         BattleRecordReader_Init(&mainModule->recordReader, setup->recordBuffer, setup->recordSize);
         BattleClient_SetRecordPlayData(mainModule->clients[0], &mainModule->recordReader);
@@ -582,8 +582,8 @@ void BattleMain_SetupRecordReader(BtlMainModule *mainModule, BtlSetup *setup) {
     }
 }
 
-void BattleMain_CreateViewCore(BtlMainModule *mainModule, BtlSetup *setup, u32 commCompetitor) {
-    BtlClient *client;
+void BattleMain_CreateViewCore(BattleMainModule *mainModule, BattleSetup *setup, u32 commCompetitor) {
+    BattleClient *client;
 
     if (setup->fieldSituation.recordPlay != 0) {
         client = mainModule->clients[setup->fieldSituation.playerClientId];
@@ -594,8 +594,8 @@ void BattleMain_CreateViewCore(BtlMainModule *mainModule, BtlSetup *setup, u32 c
     BattleClient_SetViewCore(client, mainModule->viewCore);
 }
 
-BOOL BattleMain_SetupAloneSingle(u32 *state, BtlMainModule *mainModule) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_SetupAloneSingle(u32 *state, BattleMainModule *mainModule) {
+    BattleSetup *setup = mainModule->setup;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
 
     mainModule->clientCount = 2;
@@ -627,7 +627,7 @@ BOOL BattleMain_SetupAloneSingle(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_Cleanup(u32 *state, BtlMainModule *mainModule) {
+BOOL BattleMain_Cleanup(u32 *state, BattleMainModule *mainModule) {
     u32 i;
 
     if (mainModule->viewCore != NULL) {
@@ -650,8 +650,8 @@ BOOL BattleMain_Cleanup(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_SetupAloneDouble(u32 *state, BtlMainModule *mainModule) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_SetupAloneDouble(u32 *state, BattleMainModule *mainModule) {
+    BattleSetup *setup = mainModule->setup;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
 
     mainModule->playerClientId = 0;
@@ -686,8 +686,8 @@ BOOL BattleMain_SetupAloneDouble(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_SetupAloneMulti(u32 *state, BtlMainModule *mainModule) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_SetupAloneMulti(u32 *state, BattleMainModule *mainModule) {
+    BattleSetup *setup = mainModule->setup;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
     s32 i;
 
@@ -777,8 +777,8 @@ BOOL BattleMain_SetupAloneMulti(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_SetupAloneTriple(u32 *state, BtlMainModule *mainModule) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_SetupAloneTriple(u32 *state, BattleMainModule *mainModule) {
+    BattleSetup *setup = mainModule->setup;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
 
     mainModule->clientCount = 2;
@@ -815,8 +815,8 @@ BOOL BattleMain_SetupAloneTriple(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_SetupAloneRotation(u32 *state, BtlMainModule *mainModule) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_SetupAloneRotation(u32 *state, BattleMainModule *mainModule) {
+    BattleSetup *setup = mainModule->setup;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
 
     mainModule->clientCount = 2;
@@ -852,9 +852,9 @@ BOOL BattleMain_SetupAloneRotation(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_SetupCommSingle(u32 *state, BtlMainModule *mainModule) {
+BOOL BattleMain_SetupCommSingle(u32 *state, BattleMainModule *mainModule) {
     // The steps of setting up the link battle, after the first
-    static BOOL (*const sCommSingleSetupSteps[7])(BtlMainModule *mainModule, s32 *state) = {
+    static BOOL (*const sCommSingleSetupSteps[7])(BattleMainModule *mainModule, s32 *state) = {
         NULL,
         BattleMain_CommExchangeSyncData,
         BattleMain_CommExchangeParties,
@@ -883,9 +883,9 @@ BOOL BattleMain_SetupCommSingle(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_SetupCommDouble(u32 *state, BtlMainModule *mainModule) {
+BOOL BattleMain_SetupCommDouble(u32 *state, BattleMainModule *mainModule) {
     // The steps of setting up the link battle, after the first
-    static BOOL (*const sCommDoubleSetupSteps[7])(BtlMainModule *mainModule, s32 *state) = {
+    static BOOL (*const sCommDoubleSetupSteps[7])(BattleMainModule *mainModule, s32 *state) = {
         NULL,
         BattleMain_CommExchangeSyncData,
         BattleMain_CommExchangeParties,
@@ -930,9 +930,9 @@ BOOL BattleMain_SetupCommDouble(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_SetupCommRotation(u32 *state, BtlMainModule *mainModule) {
+BOOL BattleMain_SetupCommRotation(u32 *state, BattleMainModule *mainModule) {
     // The steps of setting up the link battle, after the first
-    static BOOL (*const sCommRotationSetupSteps[7])(BtlMainModule *mainModule, s32 *state) = {
+    static BOOL (*const sCommRotationSetupSteps[7])(BattleMainModule *mainModule, s32 *state) = {
         NULL,
         BattleMain_CommExchangeSyncData,
         BattleMain_CommExchangeParties,
@@ -965,9 +965,9 @@ BOOL BattleMain_SetupCommRotation(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_SetupCommTriple(u32 *state, BtlMainModule *mainModule) {
+BOOL BattleMain_SetupCommTriple(u32 *state, BattleMainModule *mainModule) {
     // The steps of setting up the link battle, after the first
-    static BOOL (*const sCommTripleSetupSteps[7])(BtlMainModule *mainModule, s32 *state) = {
+    static BOOL (*const sCommTripleSetupSteps[7])(BattleMainModule *mainModule, s32 *state) = {
         NULL,
         BattleMain_CommExchangeSyncData,
         BattleMain_CommExchangeParties,
@@ -1000,7 +1000,7 @@ BOOL BattleMain_SetupCommTriple(u32 *state, BtlMainModule *mainModule) {
     return TRUE;
 }
 
-BOOL BattleMain_CommExchangeSyncData(BtlMainModule *mainModule, s32 *state) {
+BOOL BattleMain_CommExchangeSyncData(BattleMainModule *mainModule, s32 *state) {
     if (BattleNet_CheckError()) {
         mainModule->commError = 1;
         return TRUE;
@@ -1041,7 +1041,7 @@ BOOL BattleMain_CommExchangeSyncData(BtlMainModule *mainModule, s32 *state) {
         break;
     case BATTLE_COMM_SYNC_SEQUENCE_RECV_DATA:
         if (BattleNet_GetSyncData(&mainModule->syncData)) {
-            BtlSetup *setup = mainModule->setup;
+            BattleSetup *setup = mainModule->setup;
             setup->resultCount = mainModule->syncData.resultCount;
             setup->rand = mainModule->syncData.rand;
             mainModule->rand = mainModule->syncData.rand;
@@ -1056,8 +1056,8 @@ BOOL BattleMain_CommExchangeSyncData(BtlMainModule *mainModule, s32 *state) {
     return FALSE;
 }
 
-BOOL BattleMain_CommExchangeParties(BtlMainModule *mainModule, s32 *state) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_CommExchangeParties(BattleMainModule *mainModule, s32 *state) {
+    BattleSetup *setup = mainModule->setup;
     u32 i;
     u8 index;
 
@@ -1161,12 +1161,12 @@ BOOL BattleMain_CommExchangeParties(BtlMainModule *mainModule, s32 *state) {
     return FALSE;
 }
 
-BOOL BattleMain_CommExchangeTrainers(BtlMainModule *mainModule, s32 *state) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_CommExchangeTrainers(BattleMainModule *mainModule, s32 *state) {
+    BattleSetup *setup = mainModule->setup;
     u32 i;
     PlayerInfo *info;
-    MsgData *messageData;
-    StrBuf *stringBuf;
+    MessageData *messageData;
+    StringBuf *stringBuf;
     const u16 *str;
     s32 j;
     u16 name[16];
@@ -1272,10 +1272,10 @@ BOOL BattleMain_CommExchangeTrainers(BtlMainModule *mainModule, s32 *state) {
     return FALSE;
 }
 
-BOOL BattleMain_CommExchangeChatter(BtlMainModule *mainModule, s32 *state) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_CommExchangeChatter(BattleMainModule *mainModule, s32 *state) {
+    BattleSetup *setup = mainModule->setup;
     u32 i;
-    PerapVoice *chatter;
+    ChatotVoice *chatter;
 
     if (BattleNet_CheckError()) {
         mainModule->commError = 1;
@@ -1319,8 +1319,8 @@ BOOL BattleMain_CommExchangeChatter(BtlMainModule *mainModule, s32 *state) {
     return FALSE;
 }
 
-BOOL BattleMain_CommCreateSingle(BtlMainModule *mainModule, s32 *state) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_CommCreateSingle(BattleMainModule *mainModule, s32 *state) {
+    BattleSetup *setup = mainModule->setup;
     u8 clientId = mainModule->playerClientId;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
     u32 opponent;
@@ -1360,8 +1360,8 @@ BOOL BattleMain_CommCreateSingle(BtlMainModule *mainModule, s32 *state) {
     return TRUE;
 }
 
-BOOL BattleMain_CommCreateDouble(BtlMainModule *mainModule, s32 *state) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_CommCreateDouble(BattleMainModule *mainModule, s32 *state) {
+    BattleSetup *setup = mainModule->setup;
     u8 clientId = mainModule->playerClientId;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
     u8 positionCount = setup->fieldSituation.multiMode == BATTLE_MULTI_MODE_NONE ? 2 : 1;
@@ -1421,8 +1421,8 @@ BOOL BattleMain_CommCreateDouble(BtlMainModule *mainModule, s32 *state) {
     return TRUE;
 }
 
-BOOL BattleMain_CommCreateTriple(BtlMainModule *mainModule, s32 *state) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_CommCreateTriple(BattleMainModule *mainModule, s32 *state) {
+    BattleSetup *setup = mainModule->setup;
     u8 clientId = mainModule->playerClientId;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
     u32 opponent;
@@ -1463,8 +1463,8 @@ BOOL BattleMain_CommCreateTriple(BtlMainModule *mainModule, s32 *state) {
     return TRUE;
 }
 
-BOOL BattleMain_CommCreateRotation(BtlMainModule *mainModule, s32 *state) {
-    BtlSetup *setup = mainModule->setup;
+BOOL BattleMain_CommCreateRotation(BattleMainModule *mainModule, s32 *state) {
+    BattleSetup *setup = mainModule->setup;
     u8 clientId = mainModule->playerClientId;
     u8 commCompetitor = BattleMain_IsCommCompetitor(setup);
     u32 i;
@@ -1506,7 +1506,7 @@ BOOL BattleMain_CommCreateRotation(BtlMainModule *mainModule, s32 *state) {
     return TRUE;
 }
 
-BOOL BattleMain_CommCreateViewCore(BtlMainModule *mainModule, s32 *state) {
+BOOL BattleMain_CommCreateViewCore(BattleMainModule *mainModule, s32 *state) {
     if (BattleNet_CheckError()) {
         mainModule->commError = 1;
         return TRUE;
@@ -1531,7 +1531,7 @@ BOOL BattleMain_CommCreateViewCore(BtlMainModule *mainModule, s32 *state) {
     return FALSE;
 }
 
-BOOL BattleMain_MainLoopAlone(BtlMainModule *mainModule) {
+BOOL BattleMain_MainLoopAlone(BattleMainModule *mainModule) {
     BOOL done = FALSE;
     s32 i;
 
@@ -1546,7 +1546,7 @@ BOOL BattleMain_MainLoopAlone(BtlMainModule *mainModule) {
     return done;
 }
 
-BOOL BattleMain_MainLoopCommServer(BtlMainModule *mainModule) {
+BOOL BattleMain_MainLoopCommServer(BattleMainModule *mainModule) {
     BOOL done;
     s32 i;
 
@@ -1575,7 +1575,7 @@ BOOL BattleMain_MainLoopCommServer(BtlMainModule *mainModule) {
     return done;
 }
 
-BOOL BattleMain_MainLoopCommClient(BtlMainModule *mainModule) {
+BOOL BattleMain_MainLoopCommClient(BattleMainModule *mainModule) {
     BOOL done;
     s32 i;
 
@@ -1598,7 +1598,7 @@ BOOL BattleMain_MainLoopCommClient(BtlMainModule *mainModule) {
     return done;
 }
 
-void BattleMain_ForceQuitClients(BtlMainModule *mainModule) {
+void BattleMain_ForceQuitClients(BattleMainModule *mainModule) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -1608,7 +1608,7 @@ void BattleMain_ForceQuitClients(BtlMainModule *mainModule) {
     }
 }
 
-BOOL BattleMain_AreAllClientsDone(BtlMainModule *mainModule) {
+BOOL BattleMain_AreAllClientsDone(BattleMainModule *mainModule) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -1620,19 +1620,19 @@ BOOL BattleMain_AreAllClientsDone(BtlMainModule *mainModule) {
 }
 
 // Layout reconstructed from the opponent-position lookup in the game code.
-u32 BattleSetup_GetBattleStyle(BtlMainModule *mainModule) {
+u32 BattleSetup_GetBattleStyle(BattleMainModule *mainModule) {
     return mainModule->setup->battleStyle;
 }
 
-u32 IsBattleSceneOff(BtlMainModule *mainModule) {
+u32 IsBattleSceneOff(BattleMainModule *mainModule) {
     return mainModule->battleSceneOff;
 }
 
-u8 GetBadgeCount(BtlMainModule *mainModule) {
+u8 GetBadgeCount(BattleMainModule *mainModule) {
     return mainModule->setup->badgeCount;
 }
 
-BOOL IsSwitchMode(BtlMainModule *mainModule) {
+BOOL IsSwitchMode(BattleMainModule *mainModule) {
     if (BattleSetup_GetBattleType(mainModule) == BTL_TYPE_TRAINER &&
         BattleSetup_GetBattleStyle(mainModule) == BTL_STYLE_SINGLE && GetCommMode(mainModule) == 0 &&
         GetStudioMode(mainModule) == BTL_STUDIO_MODE_NONE && Config_GetBattleStyle(mainModule->setup->config) == 0) {
@@ -1641,15 +1641,15 @@ BOOL IsSwitchMode(BtlMainModule *mainModule) {
     return FALSE;
 }
 
-s32 GetTextWait(BtlMainModule *mainModule) {
+s32 GetTextWait(BattleMainModule *mainModule) {
     return TextSpeed_GetWait(mainModule->textSpeed);
 }
 
-void SetFastestTextSpeed(BtlMainModule *mainModule) {
+void SetFastestTextSpeed(BattleMainModule *mainModule) {
     mainModule->textSpeed = 3;
 }
 
-BOOL IsExpGainEnabled(BtlMainModule *mainModule) {
+BOOL IsExpGainEnabled(BattleMainModule *mainModule) {
     BOOL result;
 
     if (mainModule->setup->battleType <= BTL_TYPE_TRAINER) {
@@ -1666,14 +1666,14 @@ BOOL IsExpGainEnabled(BtlMainModule *mainModule) {
     return FALSE;
 }
 
-CommPlayerSupport *GetCommPlayerSupport(BtlMainModule *mainModule) {
+CommPlayerSupport *GetCommPlayerSupport(BattleMainModule *mainModule) {
     if (mainModule->setup->battleType <= BTL_TYPE_TRAINER) {
         return mainModule->setup->commSupport;
     }
     return NULL;
 }
 
-u32 GetValidPositionMax(BtlMainModule *mainModule) {
+u32 GetValidPositionMax(BattleMainModule *mainModule) {
     switch (mainModule->setup->battleStyle) {
     case BTL_STYLE_SINGLE:
         return 1;
@@ -1688,7 +1688,7 @@ u32 GetValidPositionMax(BtlMainModule *mainModule) {
     }
 }
 
-u32 GetActivePositionCount(BtlMainModule *mainModule) {
+u32 GetActivePositionCount(BattleMainModule *mainModule) {
     switch (mainModule->setup->battleStyle) {
     case BTL_STYLE_SINGLE:
         return 1;
@@ -1703,39 +1703,39 @@ u32 GetActivePositionCount(BtlMainModule *mainModule) {
     }
 }
 
-BOOL IsActivePosition(BtlMainModule *mainModule, u32 pos) {
+BOOL IsActivePosition(BattleMainModule *mainModule, u32 pos) {
     return pos < GetActivePositionCount(mainModule) * 2;
 }
 
-u32 BattleSetup_GetBattleType(BtlMainModule *mainModule) {
+u32 BattleSetup_GetBattleType(BattleMainModule *mainModule) {
     return mainModule->setup->battleType;
 }
 
-u8 GetMultiMode(BtlMainModule *mainModule) {
+u8 GetMultiMode(BattleMainModule *mainModule) {
     return mainModule->setup->fieldSituation.multiMode;
 }
 
-u8 GetCommMode(BtlMainModule *mainModule) {
+u8 GetCommMode(BattleMainModule *mainModule) {
     return mainModule->setup->fieldSituation.commMode;
 }
 
-BOOL IsMultiMode(BtlMainModule *mainModule) {
+BOOL IsMultiMode(BattleMainModule *mainModule) {
     return mainModule->setup->fieldSituation.multiMode != BATTLE_MULTI_MODE_NONE;
 }
 
-u16 GetWindowBGM(BtlMainModule *mainModule) {
+u16 GetWindowBGM(BattleMainModule *mainModule) {
     return mainModule->setup->fieldSituation.windowBgm;
 }
 
-u16 GetStudioEndingBGM0(BtlMainModule *mainModule) {
+u16 GetStudioEndingBGM0(BattleMainModule *mainModule) {
     return mainModule->setup->studioFlopEndingBgm;
 }
 
-u16 GetStudioEndingBGM2(BtlMainModule *mainModule) {
+u16 GetStudioEndingBGM2(BattleMainModule *mainModule) {
     return mainModule->setup->studioStrangeEndingBgm;
 }
 
-u32 GetRunMode(BtlMainModule *mainModule) {
+u32 GetRunMode(BattleMainModule *mainModule) {
     switch (mainModule->setup->battleType) {
     case BTL_TYPE_WILD:
         return BATTLE_RUN_MODE_ESCAPE;
@@ -1753,27 +1753,27 @@ u32 GetRunMode(BtlMainModule *mainModule) {
     }
 }
 
-BtlFieldSituation *GetFieldEffectData(BtlMainModule *mainModule) {
+BattleFieldSituation *GetFieldEffectData(BattleMainModule *mainModule) {
     return &mainModule->setup->fieldSituation;
 }
 
-PlayerInfo *GetPlayerInfo(BtlMainModule *mainModule) {
+PlayerInfo *GetPlayerInfo(BattleMainModule *mainModule) {
     return mainModule->playerInfo;
 }
 
-BOOL IsMonCaught(BtlMainModule *mainModule, BattleMon *mon) {
+BOOL IsMonCaught(BattleMainModule *mainModule, BattleMon *mon) {
     return PokemonDex_IsCaught(mainModule->setup->pokedex, GetBattleMonSpecies(mon));
 }
 
-u32 GetDexCaughtCount(BtlMainModule *mainModule) {
+u32 GetDexCaughtCount(BattleMainModule *mainModule) {
     return PokemonDex_GetCaughtNoNational(mainModule->setup->pokedex);
 }
 
-GameData *GetGameData(BtlMainModule *mainModule) {
+GameData *GetGameData(BattleMainModule *mainModule) {
     return mainModule->setup->gameData;
 }
 
-void RegisterDexMon(BtlMainModule *mainModule, u8 clientId, BattleMon *mon) {
+void RegisterDexMon(BattleMainModule *mainModule, u8 clientId, BattleMon *mon) {
     u32 battleType = BattleSetup_GetBattleType(mainModule);
     u32 studioMode = GetStudioMode(mainModule);
 
@@ -1783,7 +1783,7 @@ void RegisterDexMon(BtlMainModule *mainModule, u8 clientId, BattleMon *mon) {
     }
 }
 
-u8 ExpandPositionFlags(BtlMainModule *mainModule, u16 positionFlags, u8 *out) {
+u8 ExpandPositionFlags(BattleMainModule *mainModule, u16 positionFlags, u8 *out) {
     u8 type = positionFlags >> 8;
     u8 pos = positionFlags;
 
@@ -1808,7 +1808,7 @@ u8 ExpandPositionFlags(BtlMainModule *mainModule, u16 positionFlags, u8 *out) {
     return 0;
 }
 
-u8 ExpandPositionFlagsSingle(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out) {
+u8 ExpandPositionFlagsSingle(BattleMainModule *mainModule, u8 type, u8 pos, u8 *out) {
     switch (type) {
     default:
         return 0;
@@ -1829,7 +1829,7 @@ u8 ExpandPositionFlagsSingle(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out
     return 1;
 }
 
-u8 ExpandPositionFlagsDouble(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out) {
+u8 ExpandPositionFlagsDouble(BattleMainModule *mainModule, u8 type, u8 pos, u8 *out) {
     switch (type) {
     default:
         return 0;
@@ -1871,7 +1871,7 @@ u8 ExpandPositionFlagsDouble(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out
     }
 }
 
-u8 ExpandPositionFlagsTriple(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out) {
+u8 ExpandPositionFlagsTriple(BattleMainModule *mainModule, u8 type, u8 pos, u8 *out) {
     u8 isCenter = IsTripleCenterPosition(pos);
     u8 index;
 
@@ -1981,7 +1981,7 @@ u8 ExpandPositionFlagsTriple(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out
     }
 }
 
-u32 GetClientPositionCount(BtlMainModule *mainModule, u8 clientId) {
+u32 GetClientPositionCount(BattleMainModule *mainModule, u8 clientId) {
     u32 count;
     u32 i;
 
@@ -1993,7 +1993,7 @@ u32 GetClientPositionCount(BtlMainModule *mainModule, u8 clientId) {
     return count;
 }
 
-BOOL DoesClientExist(BtlMainModule *mainModule, u8 clientId) {
+BOOL DoesClientExist(BattleMainModule *mainModule, u8 clientId) {
     u32 i;
 
     if (clientId < 4) {
@@ -2006,18 +2006,18 @@ BOOL DoesClientExist(BtlMainModule *mainModule, u8 clientId) {
     return FALSE;
 }
 
-u8 GetClientSide(BtlMainModule *mainModule, u8 clientId) {
+u8 GetClientSide(BattleMainModule *mainModule, u8 clientId) {
     return clientId & 1;
 }
 
-BOOL IsPlayerSide(BtlMainModule *mainModule, u8 side) {
+BOOL IsPlayerSide(BattleMainModule *mainModule, u8 side) {
     if (side == GetClientSide(mainModule, mainModule->playerClientId)) {
         return TRUE;
     }
     return FALSE;
 }
 
-u8 GetClientBattlePosition(BtlMainModule *mainModule, u8 clientId, u8 slot) {
+u8 GetClientBattlePosition(BattleMainModule *mainModule, u8 clientId, u8 slot) {
     u8 pos;
 
     for (pos = 0; pos < BATTLE_POSITION_MAX; pos++) {
@@ -2045,7 +2045,7 @@ u8 GetPositionOnSameSide(u8 pos, u8 index) {
     return index * 2 + 1;
 }
 
-u8 GetOpposingPosition(BtlMainModule *mainModule, u8 pos, u8 index) {
+u8 GetOpposingPosition(BattleMainModule *mainModule, u8 pos, u8 index) {
     return GetOpposingPositionForStyle(mainModule->setup->battleStyle, pos, index);
 }
 
@@ -2071,7 +2071,7 @@ u8 GetFacingPosition(u32 battleStyle, u8 pos) {
     }
 }
 
-u8 GetPartnerPosition(BtlMainModule *mainModule, u8 pos) {
+u8 GetPartnerPosition(BattleMainModule *mainModule, u8 pos) {
     switch (mainModule->setup->battleStyle) {
     case BTL_STYLE_SINGLE:
         return pos;
@@ -2086,11 +2086,11 @@ u8 GetPartnerPosition(BtlMainModule *mainModule, u8 pos) {
     }
 }
 
-BOOL AreClientsOnOppositeSides(BtlMainModule *mainModule, u8 clientId1, u8 clientId2) {
+BOOL AreClientsOnOppositeSides(BattleMainModule *mainModule, u8 clientId1, u8 clientId2) {
     return (clientId1 & 1) != (clientId2 & 1);
 }
 
-u8 BattlePositionToClientID(BtlMainModule *mainModule, u8 pos) {
+u8 BattlePositionToClientID(BattleMainModule *mainModule, u8 pos) {
     return mainModule->positionClientIds[pos];
 }
 
@@ -2109,7 +2109,8 @@ u8 MonIDToClientID(u8 monId) {
     return 0;
 }
 
-u8 ExpandPositionFlagsToMonIDs(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u16 positionFlags, u8 *monIds) {
+u8 ExpandPositionFlagsToMonIDs(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon, u16 positionFlags,
+                               u8 *monIds) {
     u8 positions[8];
     u8 count;
     u8 found;
@@ -2126,7 +2127,7 @@ u8 ExpandPositionFlagsToMonIDs(BtlMainModule *mainModule, BtlPokeCon *pokemonCon
     return found;
 }
 
-u8 MonIDToBattlePosition(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u8 monId) {
+u8 MonIDToBattlePosition(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon, u8 monId) {
     u8 clientId;
     s32 slot;
     u8 pos;
@@ -2142,7 +2143,7 @@ u8 MonIDToBattlePosition(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u8 m
     return BATTLE_POSITION_NONE;
 }
 
-u8 MonIDToViewPosition(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u8 monId) {
+u8 MonIDToViewPosition(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon, u8 monId) {
     u8 pos = MonIDToBattlePosition(mainModule, pokemonCon, monId);
 
     if (pos != BATTLE_POSITION_MAX) {
@@ -2155,12 +2156,12 @@ u8 GetClientIDFromMonID(u8 monId) {
     return MonIDToClientID(monId);
 }
 
-u8 GetClientIDFromPosition(BtlMainModule *mainModule, u8 pos) {
+u8 GetClientIDFromPosition(BattleMainModule *mainModule, u8 pos) {
     return BattlePositionToClientID(mainModule, pos);
 }
 
 // How many positions before pos belong to the same client
-static inline u8 CountClientPositionBefore(BtlMainModule *mainModule, u8 pos) {
+static inline u8 CountClientPositionBefore(BattleMainModule *mainModule, u8 pos) {
     u8 clientId = BattlePositionToClientID(mainModule, pos);
     u8 count = 0;
 
@@ -2172,11 +2173,11 @@ static inline u8 CountClientPositionBefore(BtlMainModule *mainModule, u8 pos) {
     return count;
 }
 
-u8 GetPositionIndexInClient(BtlMainModule *mainModule, u8 pos) {
+u8 GetPositionIndexInClient(BattleMainModule *mainModule, u8 pos) {
     return CountClientPositionBefore(mainModule, pos);
 }
 
-void GetPositionClientAndIndex(BtlMainModule *mainModule, u8 pos, u8 *clientId, u8 *index) {
+void GetPositionClientAndIndex(BattleMainModule *mainModule, u8 pos, u8 *clientId, u8 *index) {
     u8 i = pos;
     u8 count;
 
@@ -2190,7 +2191,7 @@ void GetPositionClientAndIndex(BtlMainModule *mainModule, u8 pos, u8 *clientId, 
     *index = count;
 }
 
-u8 BattlePositionToViewPosition(BtlMainModule *mainModule, u8 pos) {
+u8 BattlePositionToViewPosition(BattleMainModule *mainModule, u8 pos) {
     static const u8 sDoubleViewPositions[2][3] = {
         { 3, 5, 0 },
         { 2, 4, 0 },
@@ -2224,7 +2225,7 @@ u8 BattlePositionToViewPosition(BtlMainModule *mainModule, u8 pos) {
     return sTripleViewPositions[side][(u8)(pos >> 1)];
 }
 
-u8 ViewPositionToBattlePosition(BtlMainModule *mainModule, u8 index) {
+u8 ViewPositionToBattlePosition(BattleMainModule *mainModule, u8 index) {
     u8 isEnemy = index & 1;
     u8 playerSide;
 
@@ -2241,7 +2242,7 @@ u8 ViewPositionToBattlePosition(BtlMainModule *mainModule, u8 index) {
     return playerSide + (index - 2);
 }
 
-BOOL BattleMain_IsCommMulti(BtlMainModule *mainModule) {
+BOOL BattleMain_IsCommMulti(BattleMainModule *mainModule) {
     if (IsMultiMode(mainModule)) {
         u32 battleType = BattleSetup_GetBattleType(mainModule);
 
@@ -2252,12 +2253,12 @@ BOOL BattleMain_IsCommMulti(BtlMainModule *mainModule) {
     return FALSE;
 }
 
-PokeParty *GetClientPokemonParty(BtlMainModule *mainModule, u8 clientId) {
+PokemonParty *GetClientPokemonParty(BattleMainModule *mainModule, u8 clientId) {
     PokemonCon_StoreClientSrcParty(&mainModule->pokemonCons[0], mainModule, clientId, FALSE);
     return PokemonCon_GetSrcParty(&mainModule->pokemonCons[0], clientId);
 }
 
-PokeParty *GetAllyPokemonParty(BtlMainModule *mainModule, u8 clientId) {
+PokemonParty *GetAllyPokemonParty(BattleMainModule *mainModule, u8 clientId) {
     if (IsMultiMode(mainModule)) {
         clientId = (clientId + 2) & 3;
         if (DoesClientExist(mainModule, clientId)) {
@@ -2268,26 +2269,26 @@ PokeParty *GetAllyPokemonParty(BtlMainModule *mainModule, u8 clientId) {
     return NULL;
 }
 
-u8 GetMultiTrainerIndex(BtlMainModule *mainModule, u8 clientId) {
+u8 GetMultiTrainerIndex(BattleMainModule *mainModule, u8 clientId) {
     if (IsMultiMode(mainModule)) {
         return (clientId & 2) ? 1 : 0;
     }
     return 0;
 }
 
-u8 GetPlayerMultiTrainerIndex(BtlMainModule *mainModule) {
+u8 GetPlayerMultiTrainerIndex(BattleMainModule *mainModule) {
     return GetMultiTrainerIndex(mainModule, mainModule->playerClientId);
 }
 
-u8 GetPlayerClientID(BtlMainModule *mainModule) {
+u8 GetPlayerClientID(BattleMainModule *mainModule) {
     return mainModule->playerClientId;
 }
 
-u8 GetPlayerAllyClientID(BtlMainModule *mainModule) {
+u8 GetPlayerAllyClientID(BattleMainModule *mainModule) {
     return GetAllyClientID(mainModule, mainModule->playerClientId);
 }
 
-u8 GetAllyClientID(BtlMainModule *mainModule, u8 clientId) {
+u8 GetAllyClientID(BattleMainModule *mainModule, u8 clientId) {
     u8 allyId = (clientId + 2) & 3;
 
     if (!DoesClientExist(mainModule, allyId)) {
@@ -2306,11 +2307,11 @@ BOOL IsAllyClientID(u8 clientId1, u8 clientId2) {
     return FALSE;
 }
 
-u8 GetPlayerOpponentClientID(BtlMainModule *mainModule, u8 other) {
+u8 GetPlayerOpponentClientID(BattleMainModule *mainModule, u8 other) {
     return GetOpponentClientID(mainModule, mainModule->playerClientId, other);
 }
 
-u32 GetOpponentClientID(BtlMainModule *mainModule, u8 clientId, u8 other) {
+u32 GetOpponentClientID(BattleMainModule *mainModule, u8 clientId, u8 other) {
     u8 oppositeSide = clientId;
     oppositeSide &= 1;
     oppositeSide ^= 1;
@@ -2324,8 +2325,8 @@ u32 GetOpponentClientID(BtlMainModule *mainModule, u8 clientId, u8 other) {
     return oppositeSide;
 }
 
-void BattleClient_SubItem(BtlMainModule *mainModule, u8 clientId, u16 item) {
-    BtlSetup *setup;
+void BattleClient_SubItem(BattleMainModule *mainModule, u8 clientId, u16 item) {
+    BattleSetup *setup;
 
     setup = mainModule->setup;
     if (setup->fieldSituation.recordPlay == 0 && clientId == mainModule->playerClientId) {
@@ -2333,8 +2334,8 @@ void BattleClient_SubItem(BtlMainModule *mainModule, u8 clientId, u16 item) {
     }
 }
 
-void BattleClient_AddItem(BtlMainModule *mainModule, u8 clientId, u16 item) {
-    BtlSetup *setup;
+void BattleClient_AddItem(BattleMainModule *mainModule, u8 clientId, u16 item) {
+    BattleSetup *setup;
 
     setup = mainModule->setup;
     if (setup->fieldSituation.recordPlay == 0 && clientId == mainModule->playerClientId) {
@@ -2342,16 +2343,16 @@ void BattleClient_AddItem(BtlMainModule *mainModule, u8 clientId, u16 item) {
     }
 }
 
-BagSave *GetBagSave(BtlMainModule *mainModule) {
+BagSave *GetBagSave(BattleMainModule *mainModule) {
     return mainModule->setup->bag;
 }
 
-BagCursor *GetBagCursor(BtlMainModule *mainModule) {
+BagCursor *GetBagCursor(BattleMainModule *mainModule) {
     return mainModule->setup->bagCursor;
 }
 
-BOOL IsRecordingEnabled(BtlMainModule *mainModule) {
-    BtlSetup *setup = mainModule->setup;
+BOOL IsRecordingEnabled(BattleMainModule *mainModule) {
+    BattleSetup *setup = mainModule->setup;
 
     if (setup->recordBuffer != 0 && setup->fieldSituation.recordPlay == 0) {
         return TRUE;
@@ -2359,74 +2360,74 @@ BOOL IsRecordingEnabled(BtlMainModule *mainModule) {
     return FALSE;
 }
 
-u8 IsRecordPlayMode(BtlMainModule *mainModule) {
+u8 IsRecordPlayMode(BattleMainModule *mainModule) {
     return mainModule->setup->fieldSituation.recordPlay;
 }
 
-u32 GetStudioMode(BtlMainModule *mainModule) {
+u32 GetStudioMode(BattleMainModule *mainModule) {
     if (mainModule != NULL) {
         return mainModule->setup->studioMode;
     }
     return 0;
 }
 
-u32 BattleSetup_GetAlternateFieldVariant(BtlMainModule *mainModule) {
+u32 BattleSetup_GetAlternateFieldVariant(BattleMainModule *mainModule) {
     if (mainModule != NULL) {
         return mainModule->setup->alternateFieldVariant;
     }
     return 0;
 }
 
-u8 GetStudioMovieId(BtlMainModule *mainModule) {
+u8 GetStudioMovieId(BattleMainModule *mainModule) {
     if (mainModule != NULL) {
         return mainModule->setup->studioMovie;
     }
     return 0;
 }
 
-u32 IsStudioSkipDisabled(BtlMainModule *mainModule) {
+u32 IsStudioSkipDisabled(BattleMainModule *mainModule) {
     if (mainModule != NULL) {
         return mainModule->setup->studioSkipDisabled;
     }
     return 0;
 }
 
-void SetRecordPlayQuit(BtlMainModule *mainModule) {
+void SetRecordPlayQuit(BattleMainModule *mainModule) {
     mainModule->setup->recordPlayQuit = 1;
 }
 
-u32 GetScriptedRulesOutcome(BtlMainModule *mainModule) {
+u32 GetScriptedRulesOutcome(BattleMainModule *mainModule) {
     if (mainModule != NULL) {
         return BattleServerFlow_GetScriptedRulesOutcome(BattleServer_GetFlow(mainModule->server));
     }
     return 0;
 }
 
-u32 ReturnZero(BtlMainModule *mainModule, u32 flag) {
+u32 ReturnZero(BattleMainModule *mainModule, u32 flag) {
     return 0;
 }
 
-void BattleMain_StoreSlotNthResult(BtlMainModule *mainModule, u8 pos) {
+void BattleMain_StoreSlotNthResult(BattleMainModule *mainModule, u8 pos) {
     if (mainModule->setup->capturedSlot == BATTLE_SLOT_NONE) {
         mainModule->setup->capturedSlot = CountClientPositionBefore(mainModule, pos);
     }
 }
 
-void SetBattleResult(BtlMainModule *mainModule, u32 result) {
+void SetBattleResult(BattleMainModule *mainModule, u32 result) {
     if (mainModule->result == BATTLE_RESULT_NOT_SET) {
         mainModule->result = result;
     }
 }
 
-u32 GetBattleResult(BtlMainModule *mainModule) {
+u32 GetBattleResult(BattleMainModule *mainModule) {
     return BattleMain_DetermineResult(mainModule);
 }
 
-void SetCommandCheckError(BtlMainModule *mainModule) {
+void SetCommandCheckError(BattleMainModule *mainModule) {
     mainModule->setup->commandCheckError = 1;
 }
 
-u32 FixPrizeMoney(BtlMainModule *mainModule) {
+u32 FixPrizeMoney(BattleMainModule *mainModule) {
     if (!mainModule->prizeMoneyFixed) {
         if (mainModule->moneyDoubled) {
             mainModule->prizeMoney *= 2;
@@ -2437,7 +2438,7 @@ u32 FixPrizeMoney(BtlMainModule *mainModule) {
     return mainModule->prizeMoney;
 }
 
-void AddBonusMoney(BtlMainModule *mainModule, u32 money) {
+void AddBonusMoney(BattleMainModule *mainModule, u32 money) {
     if (!mainModule->prizeMoneyFixed) {
         mainModule->money += money;
         if (mainModule->money > 99999) {
@@ -2446,7 +2447,7 @@ void AddBonusMoney(BtlMainModule *mainModule, u32 money) {
     }
 }
 
-u32 GetBonusMoney(BtlMainModule *mainModule) {
+u32 GetBonusMoney(BattleMainModule *mainModule) {
     u32 money = mainModule->money;
 
     if (mainModule->moneyDoubled) {
@@ -2458,11 +2459,11 @@ u32 GetBonusMoney(BtlMainModule *mainModule) {
     return money;
 }
 
-void SetMoneyDoubled(BtlMainModule *mainModule) {
+void SetMoneyDoubled(BattleMainModule *mainModule) {
     mainModule->moneyDoubled = 1;
 }
 
-u32 CalculationLossMoney(BtlMainModule *mainModule) {
+u32 CalculationLossMoney(BattleMainModule *mainModule) {
     u32 loss = 0;
     u32 cash;
 
@@ -2481,23 +2482,23 @@ u32 CalculationLossMoney(BtlMainModule *mainModule) {
     return loss;
 }
 
-void SkipExitBGMFadeOut(BtlMainModule *mainModule) {
+void SkipExitBGMFadeOut(BattleMainModule *mainModule) {
     mainModule->skipExitBgmFadeOut = 1;
 }
 
-void ChangeFriendshipWhenFainted(BtlMainModule *mainModule, BattleMon *mon, BOOL reason) {
+void ChangeFriendshipWhenFainted(BattleMainModule *mainModule, BattleMon *mon, BOOL reason) {
     if (mainModule->setup->battleType <= BTL_TYPE_TRAINER && mainModule->setup->fieldSituation.recordPlay == 0) {
         ChangeFriendship(mainModule, mon, reason ? 5 : 4);
     }
 }
 
-void ChangeFriendship(BtlMainModule *mainModule, BattleMon *mon, u32 reason) {
+void ChangeFriendship(BattleMainModule *mainModule, BattleMon *mon, u32 reason) {
     u8 monId;
     const BattleMon *serverMon;
     const BattleMon *clientMon;
     PartyPkm *src1;
     PartyPkm *src2;
-    const BtlFieldSituation *field;
+    const BattleFieldSituation *field;
 
     monId = GetMonID(mon);
     serverMon = GetPokemonParamConst(&mainModule->pokemonCons[1], monId);
@@ -2509,13 +2510,13 @@ void ChangeFriendship(BtlMainModule *mainModule, BattleMon *mon, u32 reason) {
     FriendshipManagerCalculation(src2, reason, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
 }
 
-void SyncServerMonMoves(BtlMainModule *mainModule, u8 monId) {
+void SyncServerMonMoves(BattleMainModule *mainModule, u8 monId) {
     BattleMon *mon = GetPokemonParam(&mainModule->pokemonCons[1], monId);
 
     BattleMon_CopyMoves(GetPokemonParam(&mainModule->pokemonCons[0], monId), mon);
 }
 
-BattleMon *GetIllusionDisguise(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, BattleMon *mon) {
+BattleMon *GetIllusionDisguise(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon, BattleMon *mon) {
     u8 clientId;
     PartyPkm *disguise;
     BattleParty *party;
@@ -2538,7 +2539,7 @@ BattleMon *GetIllusionDisguise(BtlMainModule *mainModule, BtlPokeCon *pokemonCon
     return mon;
 }
 
-void PokemonCon_Init(BtlPokeCon *pokemonCon, BtlMainModule *mainModule, u32 forServer) {
+void PokemonCon_Init(BattlePokemonCon *pokemonCon, BattleMainModule *mainModule, u32 forServer) {
     u32 i;
 
     pokemonCon->mainModule = mainModule;
@@ -2554,7 +2555,7 @@ void PokemonCon_Init(BtlPokeCon *pokemonCon, BtlMainModule *mainModule, u32 forS
     }
 }
 
-void PokemonCon_Clear(BtlPokeCon *pokemonCon) {
+void PokemonCon_Clear(BattlePokemonCon *pokemonCon) {
     u32 i;
 
     for (i = 0; i < 24; i++) {
@@ -2568,15 +2569,15 @@ void PokemonCon_Clear(BtlPokeCon *pokemonCon) {
     }
 }
 
-void PokemonCon_CreateClientParty(BtlPokeCon *pokemonCon, BtlMainModule *mainModule, u8 clientId) {
-    PokeParty *srcParty;
+void PokemonCon_CreateClientParty(BattlePokemonCon *pokemonCon, BattleMainModule *mainModule, u8 clientId) {
+    PokemonParty *srcParty;
     BattleParty *battleParty;
     u32 count;
     u8 monId;
     s32 i;
     s32 eligible;
     BattleMon *mon;
-    PokeParty *party;
+    PokemonParty *party;
     u8 partyCount;
     u8 k;
     u16 species;
@@ -2641,7 +2642,7 @@ void PokemonCon_CreateClientParty(BtlPokeCon *pokemonCon, BtlMainModule *mainMod
     BattleParty_MoveFaintedToEnd(battleParty);
 }
 
-s32 GetPartyPkmnEligibleForBattle(PokeParty *party) {
+s32 GetPartyPkmnEligibleForBattle(PokemonParty *party) {
     s32 index;
     PartyPkm *pkm;
 
@@ -2655,7 +2656,7 @@ s32 GetPartyPkmnEligibleForBattle(PokeParty *party) {
     return -1;
 }
 
-void PokemonCon_FreeMons(BtlPokeCon *pokemonCon) {
+void PokemonCon_FreeMons(BattlePokemonCon *pokemonCon) {
     u32 i;
 
     for (i = 0; i < 24; i++) {
@@ -2666,8 +2667,9 @@ void PokemonCon_FreeMons(BtlPokeCon *pokemonCon) {
     }
 }
 
-void PokemonCon_StoreClientSrcParty(BtlPokeCon *pokemonCon, BtlMainModule *mainModule, u8 clientId, BOOL keepBaseForm) {
-    PokeParty *srcParty;
+void PokemonCon_StoreClientSrcParty(BattlePokemonCon *pokemonCon, BattleMainModule *mainModule, u8 clientId,
+                                    BOOL keepBaseForm) {
+    PokemonParty *srcParty;
     BattleParty *party;
     u32 count;
     u8 disguiseSlots[6];
@@ -2709,8 +2711,8 @@ void PokemonCon_StoreClientSrcParty(BtlPokeCon *pokemonCon, BtlMainModule *mainM
     }
 }
 
-void PokemonCon_StoreClientSrcPartyInOrder(BtlPokeCon *pokemonCon, BtlMainModule *mainModule, u8 clientId) {
-    PokeParty *srcParty;
+void PokemonCon_StoreClientSrcPartyInOrder(BattlePokemonCon *pokemonCon, BattleMainModule *mainModule, u8 clientId) {
+    PokemonParty *srcParty;
     BattleParty *party;
     u32 count;
     u32 firstMonId;
@@ -2739,11 +2741,11 @@ void PokemonCon_StoreClientSrcPartyInOrder(BtlPokeCon *pokemonCon, BtlMainModule
     PokemonParty_Copy(mainModule->tempParty, srcParty);
 }
 
-PokeParty *PokemonCon_GetSrcParty(BtlPokeCon *pokemonCon, u8 clientId) {
+PokemonParty *PokemonCon_GetSrcParty(BattlePokemonCon *pokemonCon, u8 clientId) {
     return pokemonCon->srcParties[clientId];
 }
 
-s32 PokemonCon_FindClientMonIndex(BtlPokeCon *pokemonCon, u8 clientId, u8 monId) {
+s32 PokemonCon_FindClientMonIndex(BattlePokemonCon *pokemonCon, u8 clientId, u8 monId) {
     BattleParty *parties = pokemonCon->parties;
     u32 count = GetNumberMonsInParty(&parties[clientId]);
     u32 i;
@@ -2756,16 +2758,16 @@ s32 PokemonCon_FindClientMonIndex(BtlPokeCon *pokemonCon, u8 clientId, u8 monId)
     return -1;
 }
 
-BattleMon *PokemonCon_GetPositionMon(BtlPokeCon *pokemonCon, u8 pos) {
+BattleMon *PokemonCon_GetPositionMon(BattlePokemonCon *pokemonCon, u8 pos) {
     return PokemonCon_GetPositionMonInner(pokemonCon, pos);
 }
 
-BattleMon *PokemonCon_GetPositionMonInner(const BtlPokeCon *pokemonCon, u8 pos) {
+BattleMon *PokemonCon_GetPositionMonInner(const BattlePokemonCon *pokemonCon, u8 pos) {
     u8 i = pos;
     u8 clientId;
     u8 index;
     const BattleParty *parties;
-    BtlMainModule *mainModule = pokemonCon->mainModule;
+    BattleMainModule *mainModule = pokemonCon->mainModule;
 
     clientId = BattlePositionToClientID(mainModule, pos);
     index = 0;
@@ -2781,23 +2783,23 @@ BattleMon *PokemonCon_GetPositionMonInner(const BtlPokeCon *pokemonCon, u8 pos) 
     return NULL;
 }
 
-BattleMon *PokemonCon_GetClientPartyMon(BtlPokeCon *pokemonCon, u8 clientId, u8 index) {
+BattleMon *PokemonCon_GetClientPartyMon(BattlePokemonCon *pokemonCon, u8 clientId, u8 index) {
     return BattleParty_GetMon(&pokemonCon->parties[clientId], index);
 }
 
-BattleMon *GetClientMonData(BtlPokeCon *pokemonCon, u8 clientId, u8 monId) {
+BattleMon *GetClientMonData(BattlePokemonCon *pokemonCon, u8 clientId, u8 monId) {
     return GetBattleMonFromParty(&pokemonCon->parties[clientId], monId);
 }
 
-BattleMon *GetPokemonParam(BtlPokeCon *pokemonCon, u8 monId) {
+BattleMon *GetPokemonParam(BattlePokemonCon *pokemonCon, u8 monId) {
     return pokemonCon->mons[monId];
 }
 
-const BattleMon *GetPokemonParamConst(const BtlPokeCon *pokemonCon, u8 monId) {
+const BattleMon *GetPokemonParamConst(const BattlePokemonCon *pokemonCon, u8 monId) {
     return pokemonCon->mons[monId];
 }
 
-BOOL GetViewPositionChatter(BtlMainModule *mainModule, u32 index, PerapVoice **out) {
+BOOL GetViewPositionChatter(BattleMainModule *mainModule, u32 index, ChatotVoice **out) {
     u8 clientId = GetClientIDFromPosition(mainModule, ViewPositionToBattlePosition(mainModule, index));
 
     if (mainModule->chatters[clientId] != NULL) {
@@ -2807,7 +2809,7 @@ BOOL GetViewPositionChatter(BtlMainModule *mainModule, u32 index, PerapVoice **o
     return FALSE;
 }
 
-u8 GetClientChatterEffect(BtlMainModule *mainModule, u8 clientId) {
+u8 GetClientChatterEffect(BattleMainModule *mainModule, u8 clientId) {
     if (!IsRecordPlayMode(mainModule)) {
         if (mainModule->chatters[clientId] != NULL && doesChatotExist(mainModule->chatters[clientId])) {
             return ChatotVoice_GetChatterEffect(mainModule->chatters[clientId]);
@@ -2817,11 +2819,11 @@ u8 GetClientChatterEffect(BtlMainModule *mainModule, u8 clientId) {
     return mainModule->setup->chatterEffects[clientId];
 }
 
-u8 GetClientBattlerCount(BtlMainModule *mainModule, u8 clientId) {
+u8 GetClientBattlerCount(BattleMainModule *mainModule, u8 clientId) {
     return CalculationClientBattlerCount(mainModule, clientId);
 }
 
-u8 GetClientBenchStart(BtlMainModule *mainModule, u8 clientId) {
+u8 GetClientBenchStart(BattleMainModule *mainModule, u8 clientId) {
     u8 count = CalculationClientBattlerCount(mainModule, clientId);
 
     if (BattleSetup_GetBattleStyle(mainModule) == BTL_STYLE_ROTATION) {
@@ -2919,26 +2921,26 @@ u8 GetPositionSide(u8 pos) {
     return pos & 1;
 }
 
-BattleParty *GetPartyData(BtlPokeCon *pokemonCon, u32 clientId) {
+BattleParty *GetPartyData(BattlePokemonCon *pokemonCon, u32 clientId) {
     return &pokemonCon->parties[clientId];
 }
 
-BattleParty *GetClientParty(BtlPokeCon *pokemonCon, u32 clientId) {
+BattleParty *GetClientParty(BattlePokemonCon *pokemonCon, u32 clientId) {
     return &pokemonCon->parties[clientId];
 }
 
-u32 GetServerTurnCount(BtlMainModule *mainModule) {
+u32 GetServerTurnCount(BattleMainModule *mainModule) {
     if (mainModule->server != NULL) {
         return GetTurnCounter(BattleServer_GetFlow(mainModule->server));
     }
     return 0;
 }
 
-u8 PokemonCon_GetClientAliveCount(BtlPokeCon *pokemonCon, u8 clientId) {
+u8 PokemonCon_GetClientAliveCount(BattlePokemonCon *pokemonCon, u8 clientId) {
     return GetAlivePartyCount(GetClientParty(pokemonCon, clientId));
 }
 
-void AddClientShooterEnergy(BtlMainModule *mainModule, u8 clientId, u8 value) {
+void AddClientShooterEnergy(BattleMainModule *mainModule, u8 clientId, u8 value) {
     if (mainModule->isServer != 0 && DoesClientExist(mainModule, clientId) && mainModule->clients[clientId] != NULL) {
         BattleClient_AddShooterEnergy(mainModule->clients[clientId], value);
     }
@@ -3093,7 +3095,7 @@ BattleMon *BattleParty_GetFirstAlive(const BattleParty *party) {
     return NULL;
 }
 
-void UpdatePartyIllusionDisguises(BtlMainModule *mainModule, BattleParty *party, u8 clientId) {
+void UpdatePartyIllusionDisguises(BattleMainModule *mainModule, BattleParty *party, u8 clientId) {
     s32 last;
     s32 i;
     BattleMon *mon;
@@ -3123,7 +3125,7 @@ void UpdatePartyIllusionDisguises(BtlMainModule *mainModule, BattleParty *party,
     }
 }
 
-void BattleMain_InitTrainers(BtlMainModule *mainModule) {
+void BattleMain_InitTrainers(BattleMainModule *mainModule) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -3136,7 +3138,7 @@ void BattleMain_InitTrainers(BtlMainModule *mainModule) {
     }
 }
 
-void BattleMain_FreeTrainers(BtlMainModule *mainModule) {
+void BattleMain_FreeTrainers(BattleMainModule *mainModule) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -3179,7 +3181,7 @@ void TrainerData_SetFromPlayer(BattleTrainerData *trainer, HeapID heapId, Player
     EasyChatData_Clear(&trainer->loseWords);
 }
 
-void TrainerData_SetFromSetup(BattleTrainerData *trainer, const BtlSetupTrainer *src) {
+void TrainerData_SetFromSetup(BattleTrainerData *trainer, const BattleSetupTrainer *src) {
     u32 i;
 
     trainer->playerInfo = NULL;
@@ -3228,14 +3230,14 @@ void TrainerData_SetFromComm(BattleTrainerData *trainer, const BattleCommTrainer
     }
 }
 
-BOOL IsClientNPCTrainer(BtlMainModule *mainModule, u8 clientId) {
+BOOL IsClientNPCTrainer(BattleMainModule *mainModule, u8 clientId) {
     if (mainModule->trainers[clientId].playerInfo == NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-u16 GetClientTrainerItem(BtlMainModule *mainModule, u8 clientId, u8 index) {
+u16 GetClientTrainerItem(BattleMainModule *mainModule, u8 clientId, u8 index) {
     if (IsClientNPCTrainer(mainModule, clientId)) {
         BattleTrainerData *trainer = &mainModule->trainers[clientId];
 
@@ -3246,12 +3248,12 @@ u16 GetClientTrainerItem(BtlMainModule *mainModule, u8 clientId, u8 index) {
     return 0;
 }
 
-StrBuf *GetClientTrainerName(BtlMainModule *mainModule, u8 clientId, u32 *trainerClass) {
+StringBuf *GetClientTrainerName(BattleMainModule *mainModule, u8 clientId, u32 *trainerClass) {
     *trainerClass = mainModule->trainers[clientId].trainerClass;
     return mainModule->trainers[clientId].name;
 }
 
-u32 GetClientAIFlags(BtlMainModule *mainModule, u8 clientId) {
+u32 GetClientAIFlags(BattleMainModule *mainModule, u8 clientId) {
     if (BattleSetup_GetBattleType(mainModule) == BTL_TYPE_WILD) {
         if (BattleSetup_IsBattleType(mainModule, BATTLE_SETUP_FLAG_ROAMING)) {
             return 0x800;
@@ -3265,18 +3267,18 @@ u32 GetClientAIFlags(BtlMainModule *mainModule, u8 clientId) {
     return 0;
 }
 
-u16 GetClientTrainerID(BtlMainModule *mainModule, u8 clientId) {
+u16 GetClientTrainerID(BattleMainModule *mainModule, u8 clientId) {
     if (IsClientNPCTrainer(mainModule, clientId)) {
         return mainModule->trainers[clientId].trainerId;
     }
     return 0;
 }
 
-u32 GetClientTrainerClass(BtlMainModule *mainModule, u8 clientId) {
+u32 GetClientTrainerClass(BattleMainModule *mainModule, u8 clientId) {
     return mainModule->trainers[clientId].trainerClass;
 }
 
-PMSData *GetClientTrainerMessage(BtlMainModule *mainModule, u8 clientId, u32 which) {
+EasyChatData *GetClientTrainerMessage(BattleMainModule *mainModule, u8 clientId, u32 which) {
     if (BattleSetup_GetBattleType(mainModule) == BTL_TYPE_FACILITY && IsClientNPCTrainer(mainModule, clientId)) {
         if (which == 1) {
             return &mainModule->trainers[clientId].loseWords;
@@ -3286,22 +3288,22 @@ PMSData *GetClientTrainerMessage(BtlMainModule *mainModule, u8 clientId, u32 whi
     return NULL;
 }
 
-PlayerInfo *GetClientPlayerInfo(BtlMainModule *mainModule, u8 clientId) {
+PlayerInfo *GetClientPlayerInfo(BattleMainModule *mainModule, u8 clientId) {
     if (IsClientNPCTrainer(mainModule, clientId)) {
         return NULL;
     }
     return mainModule->trainers[clientId].playerInfo;
 }
 
-PlayerInfo *GetCommSupporterInfo(BtlMainModule *mainModule) {
+PlayerInfo *GetCommSupporterInfo(BattleMainModule *mainModule) {
     return CommPlayerSupport_GetSupporter(mainModule->setup->commSupport);
 }
 
-BtlField *GetBattleField(BtlMainModule *mainModule) {
+BattleField *GetBattleField(BattleMainModule *mainModule) {
     return mainModule->field;
 }
 
-void BattleMain_CreateSrcParties(BtlMainModule *mainModule) {
+void BattleMain_CreateSrcParties(BattleMainModule *mainModule) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -3311,7 +3313,7 @@ void BattleMain_CreateSrcParties(BtlMainModule *mainModule) {
     mainModule->tempParty = PokemonParty_Create(HEAPID_BATTLE);
 }
 
-void BattleMain_FreeSrcParties(BtlMainModule *mainModule) {
+void BattleMain_FreeSrcParties(BattleMainModule *mainModule) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -3330,7 +3332,7 @@ void BattleMain_FreeSrcParties(BtlMainModule *mainModule) {
     }
 }
 
-void SetClientSrcParty(BtlMainModule *mainModule, u8 clientId, const PokeParty *party) {
+void SetClientSrcParty(BattleMainModule *mainModule, u8 clientId, const PokemonParty *party) {
     if (mainModule->clientSrcParties[clientId] != NULL) {
         PokemonParty_Init(mainModule->clientSrcParties[clientId]);
         PokemonParty_Init(mainModule->serverSrcParties[clientId]);
@@ -3342,7 +3344,7 @@ void SetClientSrcParty(BtlMainModule *mainModule, u8 clientId, const PokeParty *
     }
 }
 
-PokeParty *GetClientSrcParty(BtlMainModule *mainModule, u8 clientId, u32 forServer) {
+PokemonParty *GetClientSrcParty(BattleMainModule *mainModule, u8 clientId, u32 forServer) {
     if (forServer) {
         if (PokemonParty_GetPkmCount(mainModule->serverSrcParties[clientId]) != 0) {
             PokemonParty_GetPkm(mainModule->serverSrcParties[clientId], 0);
@@ -3352,31 +3354,31 @@ PokeParty *GetClientSrcParty(BtlMainModule *mainModule, u8 clientId, u32 forServ
     return mainModule->clientSrcParties[clientId];
 }
 
-u32 BattleSetup_IsBattleType(BtlMainModule *mainModule, u32 flag) {
+u32 BattleSetup_IsBattleType(BattleMainModule *mainModule, u32 flag) {
     return BattleSetup_CheckFlag(mainModule->setup, flag);
 }
 
-void IncRecord(BtlMainModule *mainModule, u32 record) {
-    BtlSetup *setup = mainModule->setup;
+void IncRecord(BattleMainModule *mainModule, u32 record) {
+    BattleSetup *setup = mainModule->setup;
 
     if (setup->fieldSituation.recordPlay == 0) {
         RecordAddOne(setup->records, record);
     }
 }
 
-void AddRecord(BtlMainModule *mainModule, u32 record, u32 value) {
-    BtlSetup *setup = mainModule->setup;
+void AddRecord(BattleMainModule *mainModule, u32 record, u32 value) {
+    BattleSetup *setup = mainModule->setup;
 
     if (setup->fieldSituation.recordPlay == 0) {
         RecordAdd(setup->records, record, value);
     }
 }
 
-u8 *GetShooterSettings(BtlMainModule *mainModule) {
+u8 *GetShooterSettings(BattleMainModule *mainModule) {
     return mainModule->setup->shooterSettings.disabledItems;
 }
 
-BOOL IsShooterEnabled(BtlMainModule *mainModule) {
+BOOL IsShooterEnabled(BattleMainModule *mainModule) {
     BOOL result = FALSE;
 
     switch (BattleMain_IsCommCompetitor(mainModule->setup)) {
@@ -3389,7 +3391,7 @@ BOOL IsShooterEnabled(BtlMainModule *mainModule) {
     return result;
 }
 
-BOOL IsBagEnabled(BtlMainModule *mainModule) {
+BOOL IsBagEnabled(BattleMainModule *mainModule) {
     if (!mainModule->setup->bagDisabled) {
         if (BattleMain_IsCommCompetitor(mainModule->setup) == 1) {
             return IsShooterEnabled(mainModule);
@@ -3405,18 +3407,18 @@ BOOL IsBagEnabled(BtlMainModule *mainModule) {
     return FALSE;
 }
 
-void NotifyMonLevelUp(BtlMainModule *mainModule, BattleMon *mon) {
+void NotifyMonLevelUp(BattleMainModule *mainModule, BattleMon *mon) {
     ChangeFriendship(mainModule, mon, 0);
     BattleServer_SendNicknameBeacon(mainModule->server, mon);
 }
 
-void ChangeFriendshipByItem(BtlMainModule *mainModule, BattleMon *mon, u16 item) {
+void ChangeFriendshipByItem(BattleMainModule *mainModule, BattleMon *mon, u16 item) {
     u8 monId;
     const BattleMon *serverMon;
     const BattleMon *clientMon;
     PartyPkm *src1;
     PartyPkm *src2;
-    const BtlFieldSituation *field;
+    const BattleFieldSituation *field;
 
     monId = GetMonID(mon);
     serverMon = GetPokemonParamConst(&mainModule->pokemonCons[1], monId);
@@ -3428,14 +3430,14 @@ void ChangeFriendshipByItem(BtlMainModule *mainModule, BattleMon *mon, u16 item)
     FriendshipManagerCalculationItem(src2, item, field->env.zoneId, HEAPID_TAIL(mainModule->heapId));
 }
 
-void NotifyMonCaught(BtlMainModule *mainModule, BattleMon *mon) {
+void NotifyMonCaught(BattleMainModule *mainModule, BattleMon *mon) {
     if (mainModule->server != NULL) {
         BattleServer_NotifyCapture(mainModule->server, mon);
     }
 }
 
-void BattleMain_StorePartiesToSetup(BtlMainModule *mainModule) {
-    PokeParty *party;
+void BattleMain_StorePartiesToSetup(BattleMainModule *mainModule) {
+    PokemonParty *party;
     u32 count;
     u32 i;
     PartyPkm *original;
@@ -3517,7 +3519,7 @@ void BattleMain_StorePartiesToSetup(BtlMainModule *mainModule) {
     }
 }
 
-BOOL BattleMain_IsCommTrainerBattle(BtlMainModule *mainModule) {
+BOOL BattleMain_IsCommTrainerBattle(BattleMainModule *mainModule) {
     switch (BattleSetup_GetBattleType(mainModule)) {
     case BTL_TYPE_FACILITY:
     case BTL_TYPE_COMM:
@@ -3527,7 +3529,7 @@ BOOL BattleMain_IsCommTrainerBattle(BtlMainModule *mainModule) {
     }
 }
 
-u32 BattleMain_DetermineResult(BtlMainModule *mainModule) {
+u32 BattleMain_DetermineResult(BattleMainModule *mainModule) {
     u32 result;
 
     if (BattleSetup_GetBattleType(mainModule) == BTL_TYPE_CAPTURE_DEMO) {
@@ -3549,15 +3551,15 @@ u32 BattleMain_DetermineResult(BtlMainModule *mainModule) {
     return result;
 }
 
-u16 GetCommandTimeLimit(BtlMainModule *mainModule) {
+u16 GetCommandTimeLimit(BattleMainModule *mainModule) {
     return mainModule->commandTimeLimit;
 }
 
-u16 GetGameTimeLimit(BtlMainModule *mainModule) {
+u16 GetGameTimeLimit(BattleMainModule *mainModule) {
     return mainModule->gameTimeLimit;
 }
 
-BOOL IsGameTimeUp(BtlMainModule *mainModule) {
+BOOL IsGameTimeUp(BattleMainModule *mainModule) {
     if (mainModule->setup->fieldSituation.recordPlay == 0) {
         if (mainModule->gameTimeLimit != 0) {
             return BattleClient_IsGameTimeUp(mainModule->clients[mainModule->playerClientId]);
@@ -3567,7 +3569,7 @@ BOOL IsGameTimeUp(BtlMainModule *mainModule) {
     return BattleClient_IsGameTimeUp(mainModule->clients[mainModule->playerClientId]);
 }
 
-BOOL BattleMain_CheckOwnWindowDone(BtlMainModule *mainModule) {
+BOOL BattleMain_CheckOwnWindowDone(BattleMainModule *mainModule) {
     BOOL result;
 
     if (mainModule->setup->fieldSituation.recordPlay != 0) {
@@ -3580,7 +3582,7 @@ BOOL BattleMain_CheckOwnWindowDone(BtlMainModule *mainModule) {
     return FALSE;
 }
 
-void SetSetupParty(BtlMainModule *mainModule, u8 clientId, const PokeParty *party) {
+void SetSetupParty(BattleMainModule *mainModule, u8 clientId, const PokemonParty *party) {
     u8 index = ClientIDToSetupIndex(mainModule->playerClientId, clientId);
 
     if (mainModule->setup->party[index] != NULL) {
@@ -3588,7 +3590,7 @@ void SetSetupParty(BtlMainModule *mainModule, u8 clientId, const PokeParty *part
     }
 }
 
-void SetSetupPlayerInfo(BtlMainModule *mainModule, u8 clientId, const PlayerInfo *src) {
+void SetSetupPlayerInfo(BattleMainModule *mainModule, u8 clientId, const PlayerInfo *src) {
     u8 index = ClientIDToSetupIndex(mainModule->playerClientId, clientId);
 
     if (mainModule->setup->playerInfo[index] != NULL) {
@@ -3596,13 +3598,13 @@ void SetSetupPlayerInfo(BtlMainModule *mainModule, u8 clientId, const PlayerInfo
     }
 }
 
-void SetSetupChatterEffect(BtlMainModule *mainModule, u8 clientId) {
+void SetSetupChatterEffect(BattleMainModule *mainModule, u8 clientId) {
     u8 index = ClientIDToSetupIndex(mainModule->playerClientId, clientId);
 
     mainModule->setup->chatterEffects[index] = GetClientChatterEffect(mainModule, clientId);
 }
 
-void BattleMain_StoreRecordData(BtlMainModule *mainModule) {
+void BattleMain_StoreRecordData(BattleMainModule *mainModule) {
     u32 size;
     void *data;
 
@@ -3632,7 +3634,7 @@ u8 ClientIDToSetupIndex(u8 playerClientId, u8 clientId) {
     return result;
 }
 
-void BattleMain_StartRecordSkip(BtlMainModule *mainModule, u32 chapter) {
+void BattleMain_StartRecordSkip(BattleMainModule *mainModule, u32 chapter) {
     u8 commCompetitor;
     u32 i;
 
@@ -3658,7 +3660,7 @@ void BattleMain_StartRecordSkip(BtlMainModule *mainModule, u32 chapter) {
     BattleServer_Start(mainModule->server);
 }
 
-void BattleMain_EndRecordSkip(BtlMainModule *mainModule) {
+void BattleMain_EndRecordSkip(BattleMainModule *mainModule) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -3668,11 +3670,11 @@ void BattleMain_EndRecordSkip(BtlMainModule *mainModule) {
     }
 }
 
-BtlServerFlow *GetServerFlow(BtlMainModule *mainModule) {
+BattleServerFlow *GetServerFlow(BattleMainModule *mainModule) {
     return BattleServer_GetFlow(mainModule->server);
 }
 
-void BattleSetup_ClearResults(BtlSetup *setup) {
+void BattleSetup_ClearResults(BattleSetup *setup) {
     setup->turnCount = 0;
     setup->switchCount = 0;
     setup->playerImmuneHitCount = 0;
@@ -3687,9 +3689,9 @@ void BattleSetup_ClearResults(BtlSetup *setup) {
     setup->playerHp = 0;
 }
 
-void BattleMain_StoreResultStats(BtlMainModule *mainModule) {
-    BtlServerFlow *flow;
-    BtlSetup *setup;
+void BattleMain_StoreResultStats(BattleMainModule *mainModule) {
+    BattleServerFlow *flow;
+    BattleSetup *setup;
     BattleParty *party;
     u32 count;
     u32 alive;
@@ -3732,19 +3734,19 @@ void BattleMain_StoreResultStats(BtlMainModule *mainModule) {
     }
 }
 
-u32 GetPlayerFirstActionMove(BtlMainModule *mainModule) {
+u32 GetPlayerFirstActionMove(BattleMainModule *mainModule) {
     return BattleClient_GetFirstActionMove(mainModule->clients[0]);
 }
 
-BtlSetup *GetBattleSetup(BtlMainModule *mainModule) {
+BattleSetup *GetBattleSetup(BattleMainModule *mainModule) {
     return mainModule->setup;
 }
 
-BtlSetup *GetBattleSetupParam(BtlMainModule *mainModule) {
+BattleSetup *GetBattleSetupParam(BattleMainModule *mainModule) {
     return mainModule->setup;
 }
 
-void BattleMain_LoadStudioData(BtlMainModule *mainModule, u8 movie) {
+void BattleMain_LoadStudioData(BattleMainModule *mainModule, u8 movie) {
     mainModule->studioRules = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_BATTLE);
     mainModule->studioWork = GFL_HeapAllocate(HEAPID_BATTLE, 0x14, FALSE, "btl_main.c", 6432);
     BattleScriptedRules_Init(mainModule->studioRules);
@@ -3755,27 +3757,27 @@ void BattleMain_LoadStudioData(BtlMainModule *mainModule, u8 movie) {
     }
 }
 
-void BattleMain_FreeStudioData(BtlMainModule *mainModule) {
+void BattleMain_FreeStudioData(BattleMainModule *mainModule) {
     PokestarCutin_Delete(mainModule->cutin);
     GFL_HeapFree(mainModule->studioWork);
     GFL_HeapFree(mainModule->studioRules);
 }
 
-BattleScriptedRules *GetStudioRules(BtlMainModule *mainModule) {
+BattleScriptedRules *GetStudioRules(BattleMainModule *mainModule) {
     if (mainModule->studioRules == NULL) {
         return NULL;
     }
     return mainModule->studioRules;
 }
 
-BattleStudioWork *GetStudioWork(BtlMainModule *mainModule) {
+BattleStudioWork *GetStudioWork(BattleMainModule *mainModule) {
     if (mainModule->studioWork == NULL) {
         return NULL;
     }
     return mainModule->studioWork;
 }
 
-PokewoodCutin *GetPokestarCutin(BtlMainModule *mainModule) {
+PokestarCutin *GetPokestarCutin(BattleMainModule *mainModule) {
     return mainModule->cutin;
 }
 

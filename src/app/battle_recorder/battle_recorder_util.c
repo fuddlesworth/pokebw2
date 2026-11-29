@@ -25,11 +25,11 @@
 #include "system/sound/sound_system.h"
 #include "system/ui/ui_word_set.h"
 
-struct BrMsgWin {
+struct BattleRecorderMessageWindow {
     PrintWindow print;
     PrintQueue *que;
-    BmpWin *bmpWindow;
-    StrBuf *str;
+    BmpWindow *bmpWindow;
+    StringBuf *str;
     u16 clear_color;
     u16 frame;
     u32 position_type;
@@ -38,15 +38,15 @@ struct BrMsgWin {
 
 #define BATTLE_RECORDER_LIST_HITTBL_MAX 10
 
-typedef BOOL (*BattleRecorderListMoveFunction)(BrList *p_work, s32 dir);
-typedef BOOL (*BattleRecorderListIsMoveFunction)(BrList *p_work);
-typedef void (*BattleRecorderListDecideFunction)(BrList *p_work);
+typedef BOOL (*BattleRecorderListMoveFunction)(BattleRecorderList *p_work, s32 dir);
+typedef BOOL (*BattleRecorderListIsMoveFunction)(BattleRecorderList *p_work);
+typedef void (*BattleRecorderListDecideFunction)(BattleRecorderList *p_work);
 
-struct BrList {
+struct BattleRecorderList {
     BattleRecorderListParam param;
     // The scroll arrows, then the sidebar's arrows
     CellActor *cellActorWork[4];
-    BmpWin *bmpWindow;
+    BmpWindow *bmpWindow;
     // Set to 0 and never read
     u16 unused3C;
     u16 list_max;
@@ -67,10 +67,10 @@ struct BrList {
 
 #define BATTLE_RECORDER_PROFILE_MSGWIN_MAX 7
 
-struct BrProfile {
-    BrMsgWin *msgwin[BATTLE_RECORDER_PROFILE_MSGWIN_MAX];
-    BrRes *res;
-    PMSDraw *easyChat;
+struct BattleRecorderProfile {
+    BattleRecorderMessageWindow *msgwin[BATTLE_RECORDER_PROFILE_MSGWIN_MAX];
+    BattleRecorderResource *res;
+    EasyChatDraw *easyChat;
     CellActor *pokemonIcon;
     CellActor *trainer;
     u32 pokemonIconPlt;
@@ -90,7 +90,7 @@ typedef struct {
     u32 messageID;
 } BattleRecorderProfileMessageWindowData;
 
-struct BrSeq {
+struct BattleRecorderSequence {
     BattleRecorderSequenceFunction sequence_function;
     u32 seq;
     void *p_work_adrs;
@@ -142,12 +142,12 @@ typedef union {
 
 #define BATTLE_RECORDER_BALL_NUMBER 12
 
-struct BrBallEffect {
+struct BattleRecorderBallEffect {
     BattleRecorderPoint pos;
     const BattleRecorderPoint *p_follow;
     u32 display;
-    BrSeq *seq;
-    BrRes *res;
+    BattleRecorderSequence *seq;
+    BattleRecorderResource *res;
     BattleRecorderBallMove move[BATTLE_RECORDER_BALL_NUMBER];
     BattleRecorderPoint ball[BATTLE_RECORDER_BALL_NUMBER];
     CellActor *cellActorWork[BATTLE_RECORDER_BALL_NUMBER];
@@ -159,27 +159,31 @@ struct BrBallEffect {
 };
 
 static void BattleRecorderMessageWindow_GetPrintPosition(u32 type, const BattleRecorderPoint *cp_position,
-                                                         GFLBitmap *bmp, const StrBuf *str, Font *font,
+                                                         GFLBitmap *bmp, const StringBuf *str, Font *font,
                                                          BattleRecorderPoint *p_position);
-static void BattleRecorderList_WriteCore(BrList *p_work, u16 list);
-static s32 BattleRecorderList_GetSlide(BrList *p_work);
+static void BattleRecorderList_WriteCore(BattleRecorderList *p_work, u16 list);
+static s32 BattleRecorderList_GetSlide(BattleRecorderList *p_work);
 static void BattleRecorderList_BlitBmp(GFLBitmap *src, GFLBitmap *dst, u16 src_x, u16 src_y, u16 dst_x, u16 dst_y,
                                        u16 w, u16 h);
-static BOOL BattleRecorderList_Move_Touch(BrList *p_work, s32 dir);
-static BOOL BattleRecorderList_Move_Cursor(BrList *p_work, s32 dir);
-static BOOL BattleRecorderList_IsMove_Touch(BrList *p_work);
-static BOOL BattleRecorderList_IsMove_Cursor(BrList *p_work);
-static void BattleRecorderList_Decide_Touch(BrList *p_work);
-static void BattleRecorderList_Decide_Cursor(BrList *p_work);
-static void BattleRecorderBallEffect_Sequence_Wait(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBallEffect_Sequence_Spread(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBallEffect_Sequence_Line(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBallEffect_Sequence_LineRot(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBallEffect_Sequence_Rot(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBallEffect_Sequence_RotSmall(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBallEffect_Sequence_Stop(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBallEffect_Sequence_Touch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBallEffect_Sequence_Ring(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static BOOL BattleRecorderList_Move_Touch(BattleRecorderList *p_work, s32 dir);
+static BOOL BattleRecorderList_Move_Cursor(BattleRecorderList *p_work, s32 dir);
+static BOOL BattleRecorderList_IsMove_Touch(BattleRecorderList *p_work);
+static BOOL BattleRecorderList_IsMove_Cursor(BattleRecorderList *p_work);
+static void BattleRecorderList_Decide_Touch(BattleRecorderList *p_work);
+static void BattleRecorderList_Decide_Cursor(BattleRecorderList *p_work);
+static void BattleRecorderBallEffect_Sequence_Wait(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Spread(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Line(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_LineRot(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Rot(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_RotSmall(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Stop(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Touch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Ring(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderBallCircle_Init(BattleRecorderBallCircle *p_work, const BattleRecorderPoint *cp_center,
                                           u16 r_start, u16 r_end, u16 rot_start, u16 rot_end, s32 sync_max);
 static BOOL BattleRecorderBallCircle_Main(BattleRecorderBallCircle *p_work, BattleRecorderPoint *p_now, int sync);
@@ -221,7 +225,7 @@ static const BattleRecorderProfileMessageWindowData sc_profile_msgwin[BATTLE_REC
 };
 
 // Shows the scroll arrows of the directions the list can still scroll in
-static inline void BattleRecorderList_UpdateArrow(BrList *p_work) {
+static inline void BattleRecorderList_UpdateArrow(BattleRecorderList *p_work) {
     if (p_work->is_slide) {
         if (p_work->list == 0) {
             CellActor_SetVisible(p_work->cellActorWork[0], FALSE);
@@ -236,10 +240,12 @@ static inline void BattleRecorderList_UpdateArrow(BrList *p_work) {
     }
 }
 
-BrMsgWin *BattleRecorderMessageWindow_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8 plt, PrintQueue *que, HeapID heapId) {
-    BrMsgWin *p_work = GFL_HeapAllocate(heapId, sizeof(BrMsgWin), FALSE, "br_util.c", 95);
+BattleRecorderMessageWindow *BattleRecorderMessageWindow_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8 plt,
+                                                              PrintQueue *que, HeapID heapId) {
+    BattleRecorderMessageWindow *p_work =
+        GFL_HeapAllocate(heapId, sizeof(BattleRecorderMessageWindow), FALSE, "br_util.c", 95);
 
-    MI_CpuFill8(p_work, 0, sizeof(BrMsgWin));
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderMessageWindow));
     p_work->clear_color = 0;
     p_work->que = que;
     p_work->frame = frame;
@@ -251,14 +257,15 @@ BrMsgWin *BattleRecorderMessageWindow_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8
     return p_work;
 }
 
-void BattleRecorderMessageWindow_Exit(BrMsgWin *p_work) {
+void BattleRecorderMessageWindow_Exit(BattleRecorderMessageWindow *p_work) {
     BmpWindow_ClearScreen(p_work->bmpWindow);
     BmpWindow_Free(p_work->bmpWindow);
     GFL_StringBufFree(p_work->str);
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderMessageWindow_Print(BrMsgWin *p_work, MsgData *msg, u32 stringID, Font *font, u16 color) {
+void BattleRecorderMessageWindow_Print(BattleRecorderMessageWindow *p_work, MessageData *msg, u32 stringID, Font *font,
+                                       u16 color) {
     BattleRecorderPoint pos;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpWindow), p_work->clear_color);
@@ -268,7 +275,8 @@ void BattleRecorderMessageWindow_Print(BrMsgWin *p_work, MsgData *msg, u32 strin
     PrintWindow_Print(&p_work->print, p_work->que, pos.x, pos.y, p_work->str, font, color);
 }
 
-void BattleRecorderMessageWindow_PrintBuf(BrMsgWin *p_work, const StrBuf *str, Font *font, u16 color) {
+void BattleRecorderMessageWindow_PrintBuf(BattleRecorderMessageWindow *p_work, const StringBuf *str, Font *font,
+                                          u16 color) {
     BattleRecorderPoint pos;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpWindow), p_work->clear_color);
@@ -278,19 +286,19 @@ void BattleRecorderMessageWindow_PrintBuf(BrMsgWin *p_work, const StrBuf *str, F
     PrintWindow_Print(&p_work->print, p_work->que, pos.x, pos.y, p_work->str, font, color);
 }
 
-BOOL BattleRecorderMessageWindow_Main(BrMsgWin *p_work) {
+BOOL BattleRecorderMessageWindow_Main(BattleRecorderMessageWindow *p_work) {
     PrintWindow_Flush(&p_work->print, p_work->que);
     return p_work->print.flushPending == FALSE;
 }
 
-void BattleRecorderMessageWindow_SetPosition(BrMsgWin *p_work, s32 x, s32 y, u32 type) {
+void BattleRecorderMessageWindow_SetPosition(BattleRecorderMessageWindow *p_work, s32 x, s32 y, u32 type) {
     p_work->position_type = type;
     p_work->pos.x = x;
     p_work->pos.y = y;
 }
 
 static void BattleRecorderMessageWindow_GetPrintPosition(u32 type, const BattleRecorderPoint *cp_position,
-                                                         GFLBitmap *bmp, const StrBuf *str, Font *font,
+                                                         GFLBitmap *bmp, const StringBuf *str, Font *font,
                                                          BattleRecorderPoint *p_position) {
     switch (type) {
     case BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE:
@@ -314,9 +322,9 @@ static inline int MATH_IMin(int a, int b) {
     return (a <= b) ? a : b;
 }
 
-BrList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID heapId) {
-    BrList *p_work;
-    u32 size = sizeof(BrList) + sizeof(GFLBitmap *) * cp_param->list_max;
+BattleRecorderList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID heapId) {
+    BattleRecorderList *p_work;
+    u32 size = sizeof(BattleRecorderList) + sizeof(GFLBitmap *) * cp_param->list_max;
     int i;
 
     p_work = GFL_HeapAllocate(heapId, size, FALSE, "br_util.c", 417);
@@ -428,7 +436,7 @@ BrList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID 
         Font *font = BattleRecorderResource_GetFont(p_work->param.res);
 
         for (i = 0; i < p_work->param.list_max; i++) {
-            const StrBuf *str = p_work->param.cp_list[i].str;
+            const StringBuf *str = p_work->param.cp_list[i].str;
 
             if (str != NULL) {
                 p_work->bmp[i] = GFL_BitmapCreate(p_work->param.w, p_work->param.string_line, 0x20, heapId);
@@ -456,7 +464,7 @@ BrList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID 
     return p_work;
 }
 
-void BattleRecorderList_Exit(BrList *p_work) {
+void BattleRecorderList_Exit(BattleRecorderList *p_work) {
     int i;
 
     if (p_work->param.ballCursor != NULL) {
@@ -484,7 +492,7 @@ void BattleRecorderList_Exit(BrList *p_work) {
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderList_Main(BrList *p_work) {
+void BattleRecorderList_Main(BattleRecorderList *p_work) {
     if (BattleRecorderList_IsMove(p_work)) {
         p_work->slide = BattleRecorderList_GetSlide(p_work);
         if (p_work->slide != 0) {
@@ -500,15 +508,15 @@ void BattleRecorderList_Main(BrList *p_work) {
     p_work->decide_function(p_work);
 }
 
-BOOL BattleRecorderList_IsMove(BrList *p_work) {
+BOOL BattleRecorderList_IsMove(BattleRecorderList *p_work) {
     return p_work->ismove_function(p_work);
 }
 
-u32 BattleRecorderList_GetSelect(const BrList *cp_work) {
+u32 BattleRecorderList_GetSelect(const BattleRecorderList *cp_work) {
     return cp_work->select;
 }
 
-void BattleRecorderList_SetBmp(BrList *p_work, u32 idx, GFLBitmap *bmp) {
+void BattleRecorderList_SetBmp(BattleRecorderList *p_work, u32 idx, GFLBitmap *bmp) {
     // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
     if (!(idx < p_work->param.list_max)) {
         GFL_DebugAssertFail("", 0, "idx < p_wk->param.list_max");
@@ -520,7 +528,7 @@ void BattleRecorderList_SetBmp(BrList *p_work, u32 idx, GFLBitmap *bmp) {
     p_work->bmp[idx] = bmp;
 }
 
-GFLBitmap *BattleRecorderList_GetBmp(const BrList *cp_work, u32 idx) {
+GFLBitmap *BattleRecorderList_GetBmp(const BattleRecorderList *cp_work, u32 idx) {
     // GFL_ASSERT written out: the game prints the names this code had before, for cp_work (cp_wk)
     if (!(idx < cp_work->param.list_max)) {
         GFL_DebugAssertFail("", 0, "idx < cp_wk->param.list_max");
@@ -528,7 +536,7 @@ GFLBitmap *BattleRecorderList_GetBmp(const BrList *cp_work, u32 idx) {
     return cp_work->bmp[idx];
 }
 
-u32 BattleRecorderList_GetParam(const BrList *cp_work, u32 paramID) {
+u32 BattleRecorderList_GetParam(const BattleRecorderList *cp_work, u32 paramID) {
     switch (paramID) {
     case BATTLE_RECORDER_LIST_PARAM_CURSOR:
         return cp_work->cursor;
@@ -544,11 +552,11 @@ u32 BattleRecorderList_GetParam(const BrList *cp_work, u32 paramID) {
     }
 }
 
-void BattleRecorderList_Write(BrList *p_work) {
+void BattleRecorderList_Write(BattleRecorderList *p_work) {
     BattleRecorderList_WriteCore(p_work, p_work->list);
 }
 
-static void BattleRecorderList_WriteCore(BrList *p_work, u16 list) {
+static void BattleRecorderList_WriteCore(BattleRecorderList *p_work, u16 list) {
     int i;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpWindow), 0);
@@ -563,7 +571,7 @@ static void BattleRecorderList_WriteCore(BrList *p_work, u16 list) {
 }
 
 // The direction the list is dragged in, a step each time the touch moves 8 pixels
-static s32 BattleRecorderList_GetSlide(BrList *p_work) {
+static s32 BattleRecorderList_GetSlide(BattleRecorderList *p_work) {
     s32 ret = 0;
 
     if (GFL_HIDGetTouchHeldRect(sc_slide_rect) != TOUCH_RECT_NONE) {
@@ -600,7 +608,7 @@ static void BattleRecorderList_BlitBmp(GFLBitmap *src, GFLBitmap *dst, u16 src_x
     MIi_CpuCopy32(p_src + (w * src_y + src_x) * 0x20, p_dst + (w * dst_y + dst_x) * 0x20, w * h * 0x20);
 }
 
-static BOOL BattleRecorderList_Move_Touch(BrList *p_work, s32 dir) {
+static BOOL BattleRecorderList_Move_Touch(BattleRecorderList *p_work, s32 dir) {
     if (p_work->list != 0 && dir == -1) {
         p_work->list += dir;
         return TRUE;
@@ -613,7 +621,7 @@ static BOOL BattleRecorderList_Move_Touch(BrList *p_work, s32 dir) {
 }
 
 // The cursor moves to the middle row, then the list scrolls under it
-static BOOL BattleRecorderList_Move_Cursor(BrList *p_work, s32 dir) {
+static BOOL BattleRecorderList_Move_Cursor(BattleRecorderList *p_work, s32 dir) {
     BOOL ret = FALSE;
     int line = p_work->line_max;
     int center = (line - 1) / 2 + (line - 1) % 2;
@@ -643,15 +651,15 @@ static BOOL BattleRecorderList_Move_Cursor(BrList *p_work, s32 dir) {
     return ret;
 }
 
-static BOOL BattleRecorderList_IsMove_Touch(BrList *p_work) {
+static BOOL BattleRecorderList_IsMove_Touch(BattleRecorderList *p_work) {
     return p_work->param.list_max >= p_work->line_max;
 }
 
-static BOOL BattleRecorderList_IsMove_Cursor(BrList *p_work) {
+static BOOL BattleRecorderList_IsMove_Cursor(BattleRecorderList *p_work) {
     return p_work->param.list_max > 1;
 }
 
-static void BattleRecorderList_Decide_Touch(BrList *p_work) {
+static void BattleRecorderList_Decide_Touch(BattleRecorderList *p_work) {
     s32 trg;
 
     p_work->select = BATTLE_RECORDER_LIST_SELECT_NONE;
@@ -671,12 +679,12 @@ static void BattleRecorderList_Decide_Touch(BrList *p_work) {
     }
 }
 
-static void BattleRecorderList_Decide_Cursor(BrList *p_work) {
+static void BattleRecorderList_Decide_Cursor(BattleRecorderList *p_work) {
     p_work->select = p_work->param.cp_list[p_work->cursor + p_work->list].param;
 }
 
-BrMsgWin *BattleRecorderText_Init(BrRes *res, PrintQueue *que, HeapID heapId) {
-    BrMsgWin *p_work;
+BattleRecorderMessageWindow *BattleRecorderText_Init(BattleRecorderResource *res, PrintQueue *que, HeapID heapId) {
+    BattleRecorderMessageWindow *p_work;
 
     BattleRecorderResource_LoadBG(res, BATTLE_RECORDER_RESOURCE_BG_TEXT, heapId);
     p_work = BattleRecorderMessageWindow_Init(0, 1, 19, 30, 4, 2, que, heapId);
@@ -684,22 +692,23 @@ BrMsgWin *BattleRecorderText_Init(BrRes *res, PrintQueue *que, HeapID heapId) {
     return p_work;
 }
 
-void BattleRecorderText_Exit(BrMsgWin *p_work, BrRes *res) {
+void BattleRecorderText_Exit(BattleRecorderMessageWindow *p_work, BattleRecorderResource *res) {
     BattleRecorderMessageWindow_Exit(p_work);
     BattleRecorderResource_UnloadBG(res, BATTLE_RECORDER_RESOURCE_BG_TEXT);
 }
 
-void BattleRecorderText_Print(BrMsgWin *p_work, BrRes *res, u32 messageID) {
+void BattleRecorderText_Print(BattleRecorderMessageWindow *p_work, BattleRecorderResource *res, u32 messageID) {
     Font *font = BattleRecorderResource_GetFont(res);
 
     BattleRecorderMessageWindow_Print(p_work, BattleRecorderResource_GetMessageData(res), messageID, font, 0x3dac);
 }
 
-void BattleRecorderText_PrintBuf(BrMsgWin *p_work, BrRes *res, const StrBuf *str) {
+void BattleRecorderText_PrintBuf(BattleRecorderMessageWindow *p_work, BattleRecorderResource *res,
+                                 const StringBuf *str) {
     BattleRecorderMessageWindow_PrintBuf(p_work, str, BattleRecorderResource_GetFont(res), 0x3dac);
 }
 
-BOOL BattleRecorderText_Main(BrMsgWin *p_work) {
+BOOL BattleRecorderText_Main(BattleRecorderMessageWindow *p_work) {
     return BattleRecorderMessageWindow_Main(p_work);
 }
 
@@ -711,16 +720,16 @@ enum {
     BATTLE_RECORDER_PROFILE_WINDOW_INTRODUCTION = 6,
 };
 
-BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *unit, PrintQueue *que,
-                                      u32 type, HeapID heapId) {
-    BrProfile *p_work;
+BattleRecorderProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BattleRecorderResource *res,
+                                                  CellActorUnit *unit, PrintQueue *que, u32 type, HeapID heapId) {
+    BattleRecorderProfile *p_work;
     Font *font;
     int i;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
 
-    p_work = GFL_HeapAllocate(heapId, sizeof(BrProfile), FALSE, "br_util.c", 1345);
-    MI_CpuFill8(p_work, 0, sizeof(BrProfile));
+    p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderProfile), FALSE, "br_util.c", 1345);
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderProfile));
     p_work->res = res;
     font = BattleRecorderResource_GetFont(res);
     p_work->easyChat = EasyChatDraw_Create(unit, CELL_ACTOR_VRAM_MAIN, que, font, 7, 1, heapId);
@@ -732,8 +741,8 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
     for (i = 0; i < BATTLE_RECORDER_PROFILE_MSGWIN_MAX; i++) {
         const BattleRecorderProfileMessageWindowData *cp_data = &sc_profile_msgwin[i];
         BOOL isPrint;
-        StrBuf *str;
-        StrBuf *src;
+        StringBuf *str;
+        StringBuf *src;
 
         p_work->msgwin[i] =
             BattleRecorderMessageWindow_Init(1, cp_data->x, cp_data->y, cp_data->w, cp_data->h, 14, que, heapId);
@@ -742,7 +751,7 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
 
         switch (i) {
         case BATTLE_RECORDER_PROFILE_WINDOW_NAME: {
-            StrBuf *name;
+            StringBuf *name;
 
             str = GFL_StringBufCreate(128, heapId);
             name = GdsProfile_CreateNameStringBuf(cp_profile, heapId);
@@ -787,7 +796,7 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
             break;
         }
         case BATTLE_RECORDER_PROFILE_WINDOW_INTRODUCTION: {
-            PMSData easyChat;
+            EasyChatData easyChat;
 
             src = GdsProfile_GetIntroduction(cp_profile, &easyChat, heapId);
             if (src != NULL) {
@@ -896,7 +905,7 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
     return p_work;
 }
 
-void BattleRecorderProfile_Exit(BrProfile *p_work) {
+void BattleRecorderProfile_Exit(BattleRecorderProfile *p_work) {
     int i;
 
     if (p_work->trainer != NULL) {
@@ -923,7 +932,7 @@ void BattleRecorderProfile_Exit(BrProfile *p_work) {
     GFL_BGSystemLoadScript(1);
 }
 
-BOOL BattleRecorderProfile_Main(BrProfile *p_work) {
+BOOL BattleRecorderProfile_Main(BattleRecorderProfile *p_work) {
     BOOL isEnd = TRUE;
     int i;
 
@@ -936,47 +945,51 @@ BOOL BattleRecorderProfile_Main(BrProfile *p_work) {
     return isEnd;
 }
 
-BrSeq *BattleRecorderSequence_Init(void *p_work_adrs, BattleRecorderSequenceFunction sequence_function, HeapID heapId) {
-    BrSeq *p_work = GFL_HeapAllocate(heapId, sizeof(BrSeq), FALSE, "br_util.c", 1698);
+BattleRecorderSequence *BattleRecorderSequence_Init(void *p_work_adrs, BattleRecorderSequenceFunction sequence_function,
+                                                    HeapID heapId) {
+    BattleRecorderSequence *p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderSequence), FALSE, "br_util.c", 1698);
 
-    MI_CpuFill8(p_work, 0, sizeof(BrSeq));
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderSequence));
     p_work->p_work_adrs = p_work_adrs;
     BattleRecorderSequence_SetNext(p_work, sequence_function);
     return p_work;
 }
 
-void BattleRecorderSequence_Exit(BrSeq *p_work) {
+void BattleRecorderSequence_Exit(BattleRecorderSequence *p_work) {
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderSequence_Main(BrSeq *p_work) {
+void BattleRecorderSequence_Main(BattleRecorderSequence *p_work) {
     if (p_work->sequence_function != NULL) {
         p_work->sequence_function(p_work, &p_work->seq, p_work->p_work_adrs);
     }
 }
 
-BOOL BattleRecorderSequence_IsEnd(const BrSeq *cp_work) {
+BOOL BattleRecorderSequence_IsEnd(const BattleRecorderSequence *cp_work) {
     return cp_work->sequence_function == NULL;
 }
 
-void BattleRecorderSequence_SetNext(BrSeq *p_work, BattleRecorderSequenceFunction sequence_function) {
+void BattleRecorderSequence_SetNext(BattleRecorderSequence *p_work, BattleRecorderSequenceFunction sequence_function) {
     p_work->sequence_function = sequence_function;
     p_work->seq = 0;
 }
 
-void BattleRecorderSequence_End(BrSeq *p_work) {
+void BattleRecorderSequence_End(BattleRecorderSequence *p_work) {
     BattleRecorderSequence_SetNext(p_work, NULL);
 }
 
-BOOL BattleRecorderSequence_IsComp(const BrSeq *cp_work, BattleRecorderSequenceFunction sequence_function) {
+BOOL BattleRecorderSequence_IsComp(const BattleRecorderSequence *cp_work,
+                                   BattleRecorderSequenceFunction sequence_function) {
     return cp_work->sequence_function == sequence_function;
 }
 
-BrBallEffect *BattleRecorderBallEffect_Init(CellActorUnit *unit, BrRes *res, u32 display, HeapID heapId) {
-    BrBallEffect *p_work = GFL_HeapAllocate(heapId, sizeof(BrBallEffect), FALSE, "br_util.c", 1994);
+BattleRecorderBallEffect *BattleRecorderBallEffect_Init(CellActorUnit *unit, BattleRecorderResource *res, u32 display,
+                                                        HeapID heapId) {
+    BattleRecorderBallEffect *p_work =
+        GFL_HeapAllocate(heapId, sizeof(BattleRecorderBallEffect), FALSE, "br_util.c", 1994);
     int i;
 
-    MI_CpuFill8(p_work, 0, sizeof(BrBallEffect));
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderBallEffect));
     p_work->res = res;
     p_work->display = display;
     p_work->seq = BattleRecorderSequence_Init(p_work, BattleRecorderBallEffect_Sequence_Wait, heapId);
@@ -999,7 +1012,7 @@ BrBallEffect *BattleRecorderBallEffect_Init(CellActorUnit *unit, BrRes *res, u32
     return p_work;
 }
 
-void BattleRecorderBallEffect_Exit(BrBallEffect *p_work) {
+void BattleRecorderBallEffect_Exit(BattleRecorderBallEffect *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
@@ -1010,11 +1023,11 @@ void BattleRecorderBallEffect_Exit(BrBallEffect *p_work) {
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderBallEffect_Main(BrBallEffect *p_work) {
+void BattleRecorderBallEffect_Main(BattleRecorderBallEffect *p_work) {
     BattleRecorderSequence_Main(p_work->seq);
 }
 
-void BattleRecorderBallEffect_Start(BrBallEffect *p_work, u32 type, const BattleRecorderPoint *pos) {
+void BattleRecorderBallEffect_Start(BattleRecorderBallEffect *p_work, u32 type, const BattleRecorderPoint *pos) {
     if (pos != NULL) {
         p_work->pos = *pos;
         p_work->p_follow = pos;
@@ -1055,11 +1068,11 @@ void BattleRecorderBallEffect_Start(BrBallEffect *p_work, u32 type, const Battle
     }
 }
 
-BOOL BattleRecorderBallEffect_IsEnd(const BrBallEffect *cp_work) {
+BOOL BattleRecorderBallEffect_IsEnd(const BattleRecorderBallEffect *cp_work) {
     return cp_work->is_end;
 }
 
-void BattleRecorderBallEffect_SetAnimSequence(BrBallEffect *p_work, u32 seq) {
+void BattleRecorderBallEffect_SetAnimSequence(BattleRecorderBallEffect *p_work, u32 seq) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
@@ -1072,8 +1085,9 @@ enum {
     BATTLE_RECORDER_BALL_WAIT_STEP_IDLE = 1,
 };
 
-static void BattleRecorderBallEffect_Sequence_Wait(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBallEffect *p_work = p_work_adrs;
+static void BattleRecorderBallEffect_Sequence_Wait(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                   void *p_work_adrs) {
+    BattleRecorderBallEffect *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -1095,8 +1109,9 @@ enum {
     BATTLE_RECORDER_BALL_SPREAD_STEP_HIDE = 2,
 };
 
-static void BattleRecorderBallEffect_Sequence_Spread(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBallEffect *p_work = p_work_adrs;
+static void BattleRecorderBallEffect_Sequence_Spread(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                     void *p_work_adrs) {
+    BattleRecorderBallEffect *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -1135,8 +1150,9 @@ enum {
     BATTLE_RECORDER_BALL_LINE_STEP_HIDE = 2,
 };
 
-static void BattleRecorderBallEffect_Sequence_Line(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBallEffect *p_work = p_work_adrs;
+static void BattleRecorderBallEffect_Sequence_Line(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                   void *p_work_adrs) {
+    BattleRecorderBallEffect *p_work = p_work_adrs;
     int i;
     CellActorPosition pos;
     BOOL isEnd;
@@ -1185,8 +1201,9 @@ enum {
     BATTLE_RECORDER_BALL_LINE_ROT_STEP_ROTATE_AND_FOLLOW = 3,
 };
 
-static void BattleRecorderBallEffect_Sequence_LineRot(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBallEffect *p_work = p_work_adrs;
+static void BattleRecorderBallEffect_Sequence_LineRot(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                      void *p_work_adrs) {
+    BattleRecorderBallEffect *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -1257,8 +1274,8 @@ enum {
     BATTLE_RECORDER_BALL_ROT_STEP_ROTATE = 1,
 };
 
-static void BattleRecorderBallEffect_Sequence_Rot(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBallEffect *p_work = p_work_adrs;
+static void BattleRecorderBallEffect_Sequence_Rot(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BattleRecorderBallEffect *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -1291,8 +1308,9 @@ enum {
     BATTLE_RECORDER_BALL_ROT_SMALL_STEP_ROTATE = 1,
 };
 
-static void BattleRecorderBallEffect_Sequence_RotSmall(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBallEffect *p_work = p_work_adrs;
+static void BattleRecorderBallEffect_Sequence_RotSmall(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs) {
+    BattleRecorderBallEffect *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -1319,7 +1337,8 @@ static void BattleRecorderBallEffect_Sequence_RotSmall(BrSeq *p_seqwk, u32 *p_se
     }
 }
 
-static void BattleRecorderBallEffect_Sequence_Stop(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBallEffect_Sequence_Stop(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                   void *p_work_adrs) {
 }
 
 enum {
@@ -1331,8 +1350,9 @@ enum {
     BATTLE_RECORDER_BALL_TOUCH_STEP_HIDE = 5,
 };
 
-static void BattleRecorderBallEffect_Sequence_Touch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBallEffect *p_work = p_work_adrs;
+static void BattleRecorderBallEffect_Sequence_Touch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                    void *p_work_adrs) {
+    BattleRecorderBallEffect *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {
@@ -1396,8 +1416,9 @@ enum {
     BATTLE_RECORDER_BALL_RING_STEP_HIDE = 2,
 };
 
-static void BattleRecorderBallEffect_Sequence_Ring(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BrBallEffect *p_work = p_work_adrs;
+static void BattleRecorderBallEffect_Sequence_Ring(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                   void *p_work_adrs) {
+    BattleRecorderBallEffect *p_work = p_work_adrs;
     int i;
 
     switch (*p_sequence) {

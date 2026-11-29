@@ -7,7 +7,7 @@
 // The Hall of Fame's save data: the last 15 teams that entered it, each with the date, kept in extra save block 8,
 // and a single team in block 0x40 of the main save. The ROM has no string for the file, so the name is a guess.
 
-static void HallOfFameTeam_Set(HallOfFameTeam *team, PokeParty *party, const RTCDate *date, HeapID heapId);
+static void HallOfFameTeam_Set(HallOfFameTeam *team, PokemonParty *party, const RTCDate *date, HeapID heapId);
 
 u32 HallOfFameSave_GetSize(void) {
     return sizeof(HallOfFameSave);
@@ -26,14 +26,14 @@ void HallOfFameTeam_Init(HallOfFameTeam *team) {
 }
 
 // Copies the party's Pokémon into the team, skipping the eggs
-static void HallOfFameTeam_Set(HallOfFameTeam *team, PokeParty *party, const RTCDate *date, HeapID heapId) {
+static void HallOfFameTeam_Set(HallOfFameTeam *team, PokemonParty *party, const RTCDate *date, HeapID heapId) {
     int count;
     int i;
     int slot;
     BOOL wasEncrypted;
     PartyPkm *pkm;
     HallOfFameSavePokemon *pokemon;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     count = PokemonParty_GetPkmCount(party);
     stringBuffer = GFL_StringBufCreate(HALL_OF_FAME_NICKNAME_LENGTH, heapId);
@@ -74,7 +74,7 @@ static void HallOfFameTeam_Set(HallOfFameTeam *team, PokeParty *party, const RTC
     }
 }
 
-void HallOfFameSave_AddTeam(HallOfFameSave *save, PokeParty *party, const RTCDate *date, HeapID heapId) {
+void HallOfFameSave_AddTeam(HallOfFameSave *save, PokemonParty *party, const RTCDate *date, HeapID heapId) {
     if (save->count < HALL_OF_FAME_MAX_COUNT) {
         HallOfFameTeam_Set(&save->teams[save->next], party, date, heapId);
         save->next++;

@@ -80,7 +80,7 @@ typedef struct {
 
 // A trainer of the trainer log, ranked by the value the scripts match against the fortune
 typedef struct {
-    StrBuf *name;
+    StringBuf *name;
     u32 value : 7;
     u32 count : 10;
     // The palette of the row, from whether the trainer is the latest one met, the rank and the trainer's sex
@@ -108,7 +108,7 @@ typedef struct {
     ArcTool *arc;
     u32 mainChars;
     u32 subChars;
-    BmpWin *titleWindow;
+    BmpWindow *titleWindow;
 } IrcRankingBG;
 
 typedef struct {
@@ -154,9 +154,9 @@ typedef struct {
     // Where the BGs are scrolled to, which wraps around
     s16 offsetA;
     s16 offsetB;
-    BmpWin *windows[2];
+    BmpWindow *windows[2];
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     u8 reserved[16];
     WordSet *wordSet;
     TCB *vblankTask;
@@ -195,7 +195,7 @@ typedef struct {
     BOOL busy;
     IrcRankingPoint offset;
     int align;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     BmpOamActor *actor;
     PrintQueue *queue;
 } IrcRankingLabel;
@@ -233,8 +233,8 @@ struct IrcRankingWork {
     IrcAppBar *button;
     Font *font;
     PrintQueue *queue;
-    MsgData *messageData;
-    BmpOamSys *bmpOam;
+    MessageData *messageData;
+    BmpOamSystem *bmpOam;
     GameData *gameData;
     IrcRankingLabel *labels[LABEL_COUNT];
     IrcRankingData *ranking;
@@ -279,7 +279,7 @@ static IrcRankingBG *IrcRankingGraphic_GetBG(IrcRankingGraphic *graphic);
 static CellActorUnit *IrcRankingGraphic_GetUnit(IrcRankingGraphic *graphic);
 static void IrcRankingGraphic_VBlank(TCB *tcb, void *data);
 static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8 bg6, IrcRankingBG *bg,
-                                CellActorUnit *unit, MsgData *messageData, IrcRankingData *ranking, HeapID heapId);
+                                CellActorUnit *unit, MessageData *messageData, IrcRankingData *ranking, HeapID heapId);
 static void IrcRankingList_Free(IrcRankingList *list);
 static void IrcRankingList_Settle(IrcRankingList *list);
 static void IrcRankingList_Move(IrcRankingList *list, s16 delta);
@@ -290,10 +290,10 @@ static void IrcRankingList_Redraw(IrcRankingList *list);
 static void IrcRankingList_Transfer(IrcRankingList *list);
 static void IrcRankingList_VBlank(TCB *tcb, void *data);
 static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry, CellActorUnit *unit, u32 mainPalette,
-                               u32 subPalette, MsgData *messageData, Font *font, WordSet *wordSet,
+                               u32 subPalette, MessageData *messageData, Font *font, WordSet *wordSet,
                                const IrcRankingScreens *screens, s16 mainY, s16 subY, HeapID heapId);
 static void IrcRankingRow_Free(IrcRankingRow *row);
-static void IrcRankingRow_Draw(IrcRankingRow *row, BmpWin *window, u8 bg, u16 tileY);
+static void IrcRankingRow_Draw(IrcRankingRow *row, BmpWindow *window, u8 bg, u16 tileY);
 static void IrcRankingRow_SetScroll(IrcRankingRow *row, s16 scroll);
 static void IrcRankingScreens_Init(IrcRankingScreens *screens, IrcRankingBG *bg, HeapID heapId);
 static void IrcRankingScreens_Free(IrcRankingScreens *screens);
@@ -316,14 +316,14 @@ static void IrcRankingFling_Start(IrcRankingFling *fling, fx32 speed, u32 frames
 static void IrcRankingFling_Stop(IrcRankingFling *fling);
 static s16 IrcRankingFling_Step(IrcRankingFling *fling);
 static BOOL IrcRankingFling_IsActive(IrcRankingFling *fling);
-static void IrcRanking_PrintCentered(BmpWin *window, StrBuf *format, PlayerInfo *player, Font *font);
+static void IrcRanking_PrintCentered(BmpWindow *window, StringBuf *format, PlayerInfo *player, Font *font);
 static void IrcRanking_CopyTiles(GFLBitmap *src, GFLBitmap *dest, u32 srcX, u32 srcY, u16 destX, u16 destY, u16 width,
                                  u16 height);
 static IrcRankingLabel *IrcRankingLabel_Create(const CellActorSetup *setup, u8 width, u8 height, u32 palette,
-                                               u8 paletteOffset, u32 surface, BmpOamSys *oam, PrintQueue *queue,
+                                               u8 paletteOffset, u32 surface, BmpOamSystem *oam, PrintQueue *queue,
                                                HeapID heapId);
 static void IrcRankingLabel_Free(IrcRankingLabel *label);
-static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MsgData *messageData, u32 messageId, Font *font);
+static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MessageData *messageData, u32 messageId, Font *font);
 static void IrcRankingLabel_SetColor(IrcRankingLabel *label, u16 color);
 static void IrcRankingLabel_SetPosition(IrcRankingLabel *label, int x, int y, int align);
 static BOOL IrcRankingLabel_Update(IrcRankingLabel *label);
@@ -640,9 +640,9 @@ static void IrcRanking_StepScrollToLatest(IrcRankingStepMan *mgr, int *state, Ir
 }
 
 static void IrcRankingBG_Init(IrcRankingBG *bg, GameData *gameData, HeapID heapId) {
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
-    StrBuf *format;
+    StringBuf *format;
     int i;
 
     MI_CpuFill8(bg, 0, sizeof(IrcRankingBG));
@@ -783,7 +783,7 @@ static void IrcRankingGraphic_VBlank(TCB *tcb, void *data) {
 }
 
 static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8 bg6, IrcRankingBG *bg,
-                                CellActorUnit *unit, MsgData *messageData, IrcRankingData *ranking, HeapID heapId) {
+                                CellActorUnit *unit, MessageData *messageData, IrcRankingData *ranking, HeapID heapId) {
     ArcTool *arc;
     u32 i;
 
@@ -1013,12 +1013,12 @@ static void IrcRankingList_VBlank(TCB *tcb, void *data) {
 }
 
 static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry, CellActorUnit *unit, u32 mainPalette,
-                               u32 subPalette, MsgData *messageData, Font *font, WordSet *wordSet,
+                               u32 subPalette, MessageData *messageData, Font *font, WordSet *wordSet,
                                const IrcRankingScreens *screens, s16 mainY, s16 subY, HeapID heapId) {
-    StrBuf *rankFormat;
-    StrBuf *valueFormat;
-    StrBuf *countFormat;
-    StrBuf *text;
+    StringBuf *rankFormat;
+    StringBuf *valueFormat;
+    StringBuf *countFormat;
+    StringBuf *text;
     u32 iconFile;
     u32 iconCells;
     u32 iconAnims;
@@ -1099,7 +1099,7 @@ static void IrcRankingRow_Free(IrcRankingRow *row) {
     MI_CpuFill8(row, 0, sizeof(IrcRankingRow));
 }
 
-static void IrcRankingRow_Draw(IrcRankingRow *row, BmpWin *window, u8 bg, u16 tileY) {
+static void IrcRankingRow_Draw(IrcRankingRow *row, BmpWindow *window, u8 bg, u16 tileY) {
     IrcRanking_CopyTiles(row->bitmap, BmpWindow_GetBitmap(window), 0, 0, 0, tileY, 32, 3);
     IrcRankingScreens_Load(row->screens, bg, tileY, row->entry->palette);
 }
@@ -1410,9 +1410,9 @@ static BOOL IrcRankingFling_IsActive(IrcRankingFling *fling) {
 }
 
 // Prints a message with the player's name in it, in the middle of a window
-static void IrcRanking_PrintCentered(BmpWin *window, StrBuf *format, PlayerInfo *player, Font *font) {
+static void IrcRanking_PrintCentered(BmpWindow *window, StringBuf *format, PlayerInfo *player, Font *font) {
     WordSet *wordSet;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     u16 x;
     u16 y;
 
@@ -1448,7 +1448,7 @@ static void IrcRanking_CopyTiles(GFLBitmap *src, GFLBitmap *dest, u32 srcX, u32 
 }
 
 static IrcRankingLabel *IrcRankingLabel_Create(const CellActorSetup *setup, u8 width, u8 height, u32 palette,
-                                               u8 paletteOffset, u32 surface, BmpOamSys *oam, PrintQueue *queue,
+                                               u8 paletteOffset, u32 surface, BmpOamSystem *oam, PrintQueue *queue,
                                                HeapID heapId) {
     IrcRankingLabel *label;
     BmpOamActorSetup actorSetup;
@@ -1479,7 +1479,7 @@ static void IrcRankingLabel_Free(IrcRankingLabel *label) {
     GFL_HeapFree(label);
 }
 
-static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MsgData *messageData, u32 messageId, Font *font) {
+static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MessageData *messageData, u32 messageId, Font *font) {
     IrcRankingPoint pos;
 
     GFL_BitmapFill(label->bitmap, label->color & 0x1f);

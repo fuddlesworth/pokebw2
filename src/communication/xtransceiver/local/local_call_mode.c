@@ -83,24 +83,24 @@ enum {
 // persons, the ringing, and the call with the person picked
 
 // The window that shows the Xtransceiver is ringing
-struct LocalTvtCalling {
-    BmpWin *window;
+struct LocalXtransceiverCalling {
+    BmpWindow *window;
     WaitIcon *icon;
-    LocalTvtMessage *message;
+    LocalXtransceiverMessage *message;
     u16 ring;
     u16 ringCount;
     u16 finished;
     u16 timer;
 };
 
-struct LocalTvtCallMode {
+struct LocalXtransceiverCallMode {
     u16 heapId;
-    LocalTvtCallModeSetup setup;
-    LocalTvtCallSelect *select;
-    LocalTvtSeq *seq;
-    LocalTvtPerson *person;
-    LocalTvtCallData *callData;
-    LocalTvtCalling calling;
+    LocalXtransceiverCallModeSetup setup;
+    LocalXtransceiverCallSelect *select;
+    LocalXtransceiverSequence *seq;
+    LocalXtransceiverPerson *person;
+    LocalXtransceiverCallData *callData;
+    LocalXtransceiverCalling calling;
     // The persons of the list
     u16 persons[LOCAL_XTRANSCEIVER_SELECT_MAX];
     int selected;
@@ -108,35 +108,38 @@ struct LocalTvtCallMode {
     u32 ringCount;
 };
 
-struct LocalTvtCallPerson {
+struct LocalXtransceiverCallPerson {
     u16 person;
     u16 nameMessage;
 };
 
-static void LocalXtransceiverCallMode_SetMode(LocalTvtCallMode *mode, u32 callMode);
-static void LocalXtransceiverCallMode_GetSelectSetup(LocalTvtCallMode *mode, LocalTvtCallSelectSetup *setup);
-static void LocalXtransceiverCallMode_StartPerson(LocalTvtCallMode *mode, LocalTvtPersonFuncs *funcs);
-static void LocalXtransceiverCallMode_SequenceFadeInSelect(LocalTvtSeq *seq, int *step, void *work);
-static void LocalXtransceiverCallMode_SequenceFadeInCall(LocalTvtSeq *seq, int *step, void *work);
-static void LocalXtransceiverCallMode_SequenceSelect(LocalTvtSeq *seq, int *step, void *work);
-static void LocalXtransceiverCallMode_SequenceCalling(LocalTvtSeq *seq, int *step, void *work);
-static void LocalXtransceiverCallMode_SequenceCall(LocalTvtSeq *seq, int *step, void *work);
-static void LocalXtransceiverCallMode_SequenceFadeOut(LocalTvtSeq *seq, int *step, void *work);
-static void LocalXtransceiverCalling_Init(LocalTvtCalling *calling, LocalTvtMessage *message, u32 ringCount,
-                                          HeapID heapId);
-static void LocalXtransceiverCalling_Exit(LocalTvtCalling *calling);
-static void LocalXtransceiverCalling_Main(LocalTvtCalling *calling);
-static BOOL LocalXtransceiverCalling_IsFinished(LocalTvtCalling *calling);
+static void LocalXtransceiverCallMode_SetMode(LocalXtransceiverCallMode *mode, u32 callMode);
+static void LocalXtransceiverCallMode_GetSelectSetup(LocalXtransceiverCallMode *mode,
+                                                     LocalXtransceiverCallSelectSetup *setup);
+static void LocalXtransceiverCallMode_StartPerson(LocalXtransceiverCallMode *mode, LocalXtransceiverPersonFuncs *funcs);
+static void LocalXtransceiverCallMode_SequenceFadeInSelect(LocalXtransceiverSequence *seq, int *step, void *work);
+static void LocalXtransceiverCallMode_SequenceFadeInCall(LocalXtransceiverSequence *seq, int *step, void *work);
+static void LocalXtransceiverCallMode_SequenceSelect(LocalXtransceiverSequence *seq, int *step, void *work);
+static void LocalXtransceiverCallMode_SequenceCalling(LocalXtransceiverSequence *seq, int *step, void *work);
+static void LocalXtransceiverCallMode_SequenceCall(LocalXtransceiverSequence *seq, int *step, void *work);
+static void LocalXtransceiverCallMode_SequenceFadeOut(LocalXtransceiverSequence *seq, int *step, void *work);
+static void LocalXtransceiverCalling_Init(LocalXtransceiverCalling *calling, LocalXtransceiverMessage *message,
+                                          u32 ringCount, HeapID heapId);
+static void LocalXtransceiverCalling_Exit(LocalXtransceiverCalling *calling);
+static void LocalXtransceiverCalling_Main(LocalXtransceiverCalling *calling);
+static BOOL LocalXtransceiverCalling_IsFinished(LocalXtransceiverCalling *calling);
 
 // The persons in the order of the list, and the messages of their names
-static const LocalTvtCallPerson sLocalXtransceiverCallPersons[LOCAL_XTRANSCEIVER_CALL_COUNT] = {
+static const LocalXtransceiverCallPerson sLocalXtransceiverCallPersons[LOCAL_XTRANSCEIVER_CALL_COUNT] = {
     { LOCAL_XTRANSCEIVER_CALL_DOCTOR, 4 }, { LOCAL_XTRANSCEIVER_CALL_RIVAL, 1 },
     { LOCAL_XTRANSCEIVER_CALL_CHEREN, 2 }, { LOCAL_XTRANSCEIVER_CALL_SUPPORT, 3 },
     { LOCAL_XTRANSCEIVER_CALL_MOTHER, 5 }, { LOCAL_XTRANSCEIVER_CALL_SECRET, 6 },
 };
 
-LocalTvtCallMode *LocalXtransceiverCallMode_Create(const LocalTvtCallModeSetup *setup, HeapID heapId) {
-    LocalTvtCallMode *mode = GFL_HeapAllocate(heapId, sizeof(LocalTvtCallMode), TRUE, "local_tvt_callmode.c", 127);
+LocalXtransceiverCallMode *LocalXtransceiverCallMode_Create(const LocalXtransceiverCallModeSetup *setup,
+                                                            HeapID heapId) {
+    LocalXtransceiverCallMode *mode =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverCallMode), TRUE, "local_tvt_callmode.c", 127);
 
     mode->setup = *setup;
     mode->heapId = heapId;
@@ -147,13 +150,13 @@ LocalTvtCallMode *LocalXtransceiverCallMode_Create(const LocalTvtCallModeSetup *
     return mode;
 }
 
-void LocalXtransceiverCallMode_Free(LocalTvtCallMode *mode) {
+void LocalXtransceiverCallMode_Free(LocalXtransceiverCallMode *mode) {
     LocalXtransceiverSequence_Free(mode->seq);
     LocalXtransceiverCallData_Free(mode->callData);
     GFL_HeapFree(mode);
 }
 
-BOOL LocalXtransceiverCallMode_Main(LocalTvtCallMode *mode) {
+BOOL LocalXtransceiverCallMode_Main(LocalXtransceiverCallMode *mode) {
     LocalXtransceiverSequence_Main(mode->seq);
     if (LocalXtransceiverSequence_IsEnd(mode->seq)) {
         return TRUE;
@@ -161,7 +164,7 @@ BOOL LocalXtransceiverCallMode_Main(LocalTvtCallMode *mode) {
     return FALSE;
 }
 
-static void LocalXtransceiverCallMode_SetMode(LocalTvtCallMode *mode, u32 callMode) {
+static void LocalXtransceiverCallMode_SetMode(LocalXtransceiverCallMode *mode, u32 callMode) {
     switch (callMode) {
     case LOCAL_XTRANSCEIVER_CALL_MODE_SELECT:
     default:
@@ -175,11 +178,12 @@ static void LocalXtransceiverCallMode_SetMode(LocalTvtCallMode *mode, u32 callMo
     }
 }
 
-static void LocalXtransceiverCallMode_GetSelectSetup(LocalTvtCallMode *mode, LocalTvtCallSelectSetup *setup) {
+static void LocalXtransceiverCallMode_GetSelectSetup(LocalXtransceiverCallMode *mode,
+                                                     LocalXtransceiverCallSelectSetup *setup) {
     int count = 0;
     u32 i;
 
-    MI_CpuFill8(setup, 0, sizeof(LocalTvtCallSelectSetup));
+    MI_CpuFill8(setup, 0, sizeof(LocalXtransceiverCallSelectSetup));
     setup->rival = getHollow_RivalData(GameData_GetSaveControl(mode->setup.gameData));
     setup->message = mode->setup.message;
     setup->unit = mode->setup.unit;
@@ -218,14 +222,15 @@ static void LocalXtransceiverCallMode_GetSelectSetup(LocalTvtCallMode *mode, Loc
 }
 
 // Sets the faces of the call with the person picked: the person at the top and the player at the bottom
-static void LocalXtransceiverCallMode_StartPerson(LocalTvtCallMode *mode, LocalTvtPersonFuncs *funcs) {
-    LocalTvtFaceSetup setups[LOCAL_XTRANSCEIVER_FACES];
+static void LocalXtransceiverCallMode_StartPerson(LocalXtransceiverCallMode *mode,
+                                                  LocalXtransceiverPersonFuncs *funcs) {
+    LocalXtransceiverFaceSetup setups[LOCAL_XTRANSCEIVER_FACES];
     int i;
     u16 zoneId;
     BOOL unk;
 
     MI_CpuFill8(setups, 0, sizeof(setups));
-    MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
+    MI_CpuFill8(funcs, 0, sizeof(LocalXtransceiverPersonFuncs));
     for (i = 0; i < LOCAL_XTRANSCEIVER_FACES; i++) {
         setups[i].nameMessage = LOCAL_XTRANSCEIVER_NAME_DEFAULT;
     }
@@ -292,12 +297,12 @@ static void LocalXtransceiverCallMode_StartPerson(LocalTvtCallMode *mode, LocalT
     LocalXtransceiverCharacter_Start(mode->setup.character, setups, 2);
 }
 
-static void LocalXtransceiverCallMode_SequenceFadeInSelect(LocalTvtSeq *seq, int *step, void *work) {
-    LocalTvtCallMode *mode = work;
+static void LocalXtransceiverCallMode_SequenceFadeInSelect(LocalXtransceiverSequence *seq, int *step, void *work) {
+    LocalXtransceiverCallMode *mode = work;
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_CALL_FADE_IN_SELECT_CREATE_LIST: {
-        LocalTvtCallSelectSetup setup;
+        LocalXtransceiverCallSelectSetup setup;
 
         LocalXtransceiverCallMode_GetSelectSetup(mode, &setup);
         mode->select = LocalXtransceiverCallSelect_Create(&setup, mode->heapId);
@@ -317,13 +322,13 @@ static void LocalXtransceiverCallMode_SequenceFadeInSelect(LocalTvtSeq *seq, int
     }
 }
 
-static void LocalXtransceiverCallMode_SequenceFadeInCall(LocalTvtSeq *seq, int *step, void *work) {
-    LocalTvtCallMode *mode = work;
+static void LocalXtransceiverCallMode_SequenceFadeInCall(LocalXtransceiverSequence *seq, int *step, void *work) {
+    LocalXtransceiverCallMode *mode = work;
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_CALL_FADE_IN_CALL_CREATE_PERSON: {
-        LocalTvtPersonFuncs funcs;
-        LocalTvtPersonSetup setup;
+        LocalXtransceiverPersonFuncs funcs;
+        LocalXtransceiverPersonSetup setup;
 
         LocalXtransceiverCallMode_StartPerson(mode, &funcs);
         MI_CpuFill8(&setup, 0, sizeof(setup));
@@ -356,13 +361,13 @@ static void LocalXtransceiverCallMode_SequenceFadeInCall(LocalTvtSeq *seq, int *
     }
 }
 
-static void LocalXtransceiverCallMode_SequenceSelect(LocalTvtSeq *seq, int *step, void *work) {
-    LocalTvtCallMode *mode = work;
+static void LocalXtransceiverCallMode_SequenceSelect(LocalXtransceiverSequence *seq, int *step, void *work) {
+    LocalXtransceiverCallMode *mode = work;
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_CALL_SELECT_CREATE_LIST:
         if (mode->select == NULL) {
-            LocalTvtCallSelectSetup setup;
+            LocalXtransceiverCallSelectSetup setup;
 
             LocalXtransceiverCallMode_GetSelectSetup(mode, &setup);
             mode->select = LocalXtransceiverCallSelect_Create(&setup, mode->heapId);
@@ -392,8 +397,8 @@ static void LocalXtransceiverCallMode_SequenceSelect(LocalTvtSeq *seq, int *step
     }
 }
 
-static void LocalXtransceiverCallMode_SequenceCalling(LocalTvtSeq *seq, int *step, void *work) {
-    LocalTvtCallMode *mode = work;
+static void LocalXtransceiverCallMode_SequenceCalling(LocalXtransceiverSequence *seq, int *step, void *work) {
+    LocalXtransceiverCallMode *mode = work;
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_CALL_CALLING_START:
@@ -416,14 +421,14 @@ static void LocalXtransceiverCallMode_SequenceCalling(LocalTvtSeq *seq, int *ste
     }
 }
 
-static void LocalXtransceiverCallMode_SequenceCall(LocalTvtSeq *seq, int *step, void *work) {
-    LocalTvtCallMode *mode = work;
+static void LocalXtransceiverCallMode_SequenceCall(LocalXtransceiverSequence *seq, int *step, void *work) {
+    LocalXtransceiverCallMode *mode = work;
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_CALL_CALL_CREATE_PERSON:
         if (mode->person == NULL) {
-            LocalTvtPersonFuncs funcs;
-            LocalTvtPersonSetup setup;
+            LocalXtransceiverPersonFuncs funcs;
+            LocalXtransceiverPersonSetup setup;
 
             LocalXtransceiverCallMode_StartPerson(mode, &funcs);
             MI_CpuFill8(&setup, 0, sizeof(setup));
@@ -470,7 +475,7 @@ static void LocalXtransceiverCallMode_SequenceCall(LocalTvtSeq *seq, int *step, 
     }
 }
 
-static void LocalXtransceiverCallMode_SequenceFadeOut(LocalTvtSeq *seq, int *step, void *work) {
+static void LocalXtransceiverCallMode_SequenceFadeOut(LocalXtransceiverSequence *seq, int *step, void *work) {
     switch (*step) {
     case LOCAL_XTRANSCEIVER_CALL_FADE_OUT_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 0);
@@ -487,12 +492,12 @@ static void LocalXtransceiverCallMode_SequenceFadeOut(LocalTvtSeq *seq, int *ste
     }
 }
 
-static void LocalXtransceiverCalling_Init(LocalTvtCalling *calling, LocalTvtMessage *message, u32 ringCount,
-                                          HeapID heapId) {
-    BmpWin *window;
-    LocalTvtMessage *printMessage;
+static void LocalXtransceiverCalling_Init(LocalXtransceiverCalling *calling, LocalXtransceiverMessage *message,
+                                          u32 ringCount, HeapID heapId) {
+    BmpWindow *window;
+    LocalXtransceiverMessage *printMessage;
 
-    MI_CpuFill8(calling, 0, sizeof(LocalTvtCalling));
+    MI_CpuFill8(calling, 0, sizeof(LocalXtransceiverCalling));
     calling->message = message;
     calling->ringCount = ringCount;
     window = BmpWindow_CreateDynamic(4, 2, 9, 28, 2, 15, TRUE);
@@ -512,8 +517,8 @@ static void LocalXtransceiverCalling_Init(LocalTvtCalling *calling, LocalTvtMess
     GFL_SEPlayKeepVol(SEQ_SE_SYS_71, 2);
 }
 
-static void LocalXtransceiverCalling_Exit(LocalTvtCalling *calling) {
-    BmpWin *window;
+static void LocalXtransceiverCalling_Exit(LocalXtransceiverCalling *calling) {
+    BmpWindow *window;
 
     WaitIcon_Free(calling->icon);
     LocalXtransceiverMessage_ClearFrame(calling->message, calling->window);
@@ -521,10 +526,10 @@ static void LocalXtransceiverCalling_Exit(LocalTvtCalling *calling) {
     BmpWindow_ClearScreen(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     BmpWindow_Free(calling->window);
-    MI_CpuFill8(calling, 0, sizeof(LocalTvtCalling));
+    MI_CpuFill8(calling, 0, sizeof(LocalXtransceiverCalling));
 }
 
-static void LocalXtransceiverCalling_Main(LocalTvtCalling *calling) {
+static void LocalXtransceiverCalling_Main(LocalXtransceiverCalling *calling) {
     if (!calling->finished) {
         if (calling->timer++ >= 80) {
             calling->timer = 0;
@@ -539,6 +544,6 @@ static void LocalXtransceiverCalling_Main(LocalTvtCalling *calling) {
     }
 }
 
-static BOOL LocalXtransceiverCalling_IsFinished(LocalTvtCalling *calling) {
+static BOOL LocalXtransceiverCalling_IsFinished(LocalXtransceiverCalling *calling) {
     return calling->finished;
 }

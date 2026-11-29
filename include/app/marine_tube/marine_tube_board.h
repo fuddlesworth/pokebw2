@@ -32,14 +32,14 @@ typedef struct MarineTubeBoardGraphic MarineTubeBoardGraphic;
 
 // A window that prints a message
 typedef struct {
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
-    BmpWin *window2;
+    BmpWindow *window2;
     u8 paddingC;
     PrintQueue *printQueue;
-    BmpWin *window;
+    BmpWindow *window;
     WordSet *wordSet;
-    StrBuf *stringBuf;
+    StringBuf *stringBuf;
     // The background color index
     u16 color;
 } MarineTubeBoardMessageWindow;
@@ -58,7 +58,7 @@ typedef struct {
 extern const GameProcFunctions MARINE_TUBE_BOARD_PROC_FUNCTIONS;
 
 // marine_tube_board_message.c
-void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MsgData *messageData,
+void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MessageData *messageData,
                                        PrintQueue *printQueue, WordSet *wordSet, HeapID heapId);
 void MarineTubeBoardMessageWindow_Free(MarineTubeBoardMessageWindow *win);
 void MarineTubeBoardPrinter_Init(MarineTubeBoardPrinter *printer, HeapID heapId);

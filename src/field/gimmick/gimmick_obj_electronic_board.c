@@ -20,12 +20,12 @@
 #include "system/ui/ui_print_system.h"
 #include "system/zone/zone_data.h"
 
-struct ElboardMessage {
+struct ElectronicBoardMessage {
     u8 index;
     u8 padding[3];
     u32 active;
     u32 nextMessageTriggered;
-    ElScoreboard *scoreboard;
+    ElectronicScoreboard *scoreboard;
     G3DActor *actor;
     u16 animation;
     u16 padding16;
@@ -34,13 +34,13 @@ struct ElboardMessage {
     fx32 duration;
 };
 
-struct Elboard {
+struct ElectronicBoard {
     u16 heapId;
     u8 count;
     u8 capacity;
     u8 textOffset;
     u8 messageGap;
-    ElboardMessage **messages;
+    ElectronicBoardMessage **messages;
     u32 *startRequests;
     G3DActor *actor;
     Font *font;
@@ -59,9 +59,10 @@ struct GimmickGateEventData {
     VecFx32 targetOffset;
 };
 
-Elboard *ElectronicBoard_Create(ElboardInit *init) {
+ElectronicBoard *ElectronicBoard_Create(ElectronicBoardInit *init) {
     s32 i;
-    Elboard *state = GFL_HeapAllocate(init->heapId, sizeof(Elboard), FALSE, "gimmick_obj_elboard.c", 0x5f);
+    ElectronicBoard *state =
+        GFL_HeapAllocate(init->heapId, sizeof(ElectronicBoard), FALSE, "gimmick_obj_elboard.c", 0x5f);
 
     state->heapId = init->heapId;
     state->count = 0;
@@ -70,8 +71,8 @@ Elboard *ElectronicBoard_Create(ElboardInit *init) {
     state->messageGap = init->messageGap;
     state->actor = init->actor;
     state->elapsedTime = 0;
-    state->messages =
-        GFL_HeapAllocate(init->heapId, init->capacity * sizeof(ElboardMessage *), FALSE, "gimmick_obj_elboard.c", 0x6c);
+    state->messages = GFL_HeapAllocate(init->heapId, init->capacity * sizeof(ElectronicBoardMessage *), FALSE,
+                                       "gimmick_obj_elboard.c", 0x6c);
     state->startRequests =
         GFL_HeapAllocate(init->heapId, init->capacity * sizeof(u32), FALSE, "gimmick_obj_elboard.c", 0x6e);
     for (i = 0; i < init->capacity; i++) {
@@ -83,14 +84,14 @@ Elboard *ElectronicBoard_Create(ElboardInit *init) {
     return state;
 }
 
-void ElectronicBoard_AddMessage(Elboard *state, const ElboardMessageArg *arg) {
+void ElectronicBoard_AddMessage(ElectronicBoard *state, const ElectronicBoardMessageArg *arg) {
     if (state->capacity > state->count) {
         state->messages[state->count] = ElectronicBoardMessage_Create(state, arg, state->count);
         state->count++;
     }
 }
 
-void ElectronicBoard_Free(Elboard *state) {
+void ElectronicBoard_Free(ElectronicBoard *state) {
     s32 i;
 
     GFL_FontFree(state->font);
@@ -102,7 +103,7 @@ void ElectronicBoard_Free(Elboard *state) {
     GFL_HeapFree(state);
 }
 
-void ElectronicBoard_Update(Elboard *state, u32 frameStep) {
+void ElectronicBoard_Update(ElectronicBoard *state, u32 frameStep) {
     s32 i;
 
     for (i = 0; i < state->count; i++) {
@@ -111,19 +112,19 @@ void ElectronicBoard_Update(Elboard *state, u32 frameStep) {
     state->elapsedTime += frameStep;
 }
 
-s32 ElectronicBoard_GetTime(Elboard *state) {
+s32 ElectronicBoard_GetTime(ElectronicBoard *state) {
     return state->elapsedTime;
 }
 
-u16 ElectronicBoard_GetHeapID(Elboard *state) {
+u16 ElectronicBoard_GetHeapID(ElectronicBoard *state) {
     return state->heapId;
 }
 
-u8 ElectronicBoard_GetMessageCount(Elboard *state) {
+u8 ElectronicBoard_GetMessageCount(ElectronicBoard *state) {
     return state->count;
 }
 
-void ElectronicBoard_SetTime(Elboard *state, fx32 time) {
+void ElectronicBoard_SetTime(ElectronicBoard *state, fx32 time) {
     s32 wholeFrames = FX_Whole(time);
     s32 *starts =
         GFL_HeapAllocate(HEAPID_TAIL(state->heapId), state->count * sizeof(s32), FALSE, "gimmick_obj_elboard.c", 0x119);
@@ -133,7 +134,7 @@ void ElectronicBoard_SetTime(Elboard *state, fx32 time) {
     s32 offset;
     s32 i;
     s32 next;
-    ElboardMessage *message;
+    ElectronicBoardMessage *message;
 
     state->elapsedTime = time;
     for (i = 0; i < state->count; i++) {
@@ -176,12 +177,13 @@ void ElectronicBoard_SetTime(Elboard *state, fx32 time) {
     GFL_HeapFree(frames);
 }
 
-ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessageArg *arg, u32 index) {
-    ElboardMessage *message =
-        GFL_HeapAllocate(state->heapId, sizeof(ElboardMessage), FALSE, "gimmick_obj_elboard.c", 0x17f);
-    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, arg->messageArc, arg->messageFile, state->heapId);
-    StrBuf *text;
-    StrBuf *format;
+ElectronicBoardMessage *ElectronicBoardMessage_Create(ElectronicBoard *state, const ElectronicBoardMessageArg *arg,
+                                                      u32 index) {
+    ElectronicBoardMessage *message =
+        GFL_HeapAllocate(state->heapId, sizeof(ElectronicBoardMessage), FALSE, "gimmick_obj_elboard.c", 0x17f);
+    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, arg->messageArc, arg->messageFile, state->heapId);
+    StringBuf *text;
+    StringBuf *format;
     s32 width;
     fx32 frameCount;
     s32 start;
@@ -224,12 +226,12 @@ ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessa
     return message;
 }
 
-void ElectronicBoardMessage_Free(ElboardMessage *message) {
+void ElectronicBoardMessage_Free(ElectronicBoardMessage *message) {
     ElectronicScoreboard_Free(message->scoreboard);
     GFL_HeapFree(message);
 }
 
-void ElectronicBoardMessage_Start(ElboardMessage *message) {
+void ElectronicBoardMessage_Start(ElectronicBoardMessage *message) {
     if (message->active != TRUE) {
         message->active = TRUE;
         message->nextMessageTriggered = FALSE;
@@ -239,7 +241,7 @@ void ElectronicBoardMessage_Start(ElboardMessage *message) {
     }
 }
 
-void ElectronicBoard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 frameStep) {
+void ElectronicBoard_UpdateMessage(ElectronicBoard *state, ElectronicBoardMessage *message, u32 frameStep) {
     s32 next;
 
     if (message->active == TRUE) {
@@ -260,7 +262,7 @@ void ElectronicBoard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 
     }
 }
 
-void ElectronicBoardMessage_Stop(ElboardMessage *message) {
+void ElectronicBoardMessage_Stop(ElectronicBoardMessage *message) {
     if (message->active == TRUE) {
         message->active = FALSE;
         GFL_G3DActorUnbindAnim(message->actor, message->animation);

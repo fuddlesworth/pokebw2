@@ -17,17 +17,17 @@
 #define EASY_CHAT_WORD_DUPLICATE 0xfffe
 #define EASY_CHAT_WORD_END 0xffff
 
-PMSInputData *EasyChatInputData_Create(u32 heapId, const PMSIParam *param);
-void EasyChatInputData_Delete(PMSInputData *data);
-u32 EasyChatInputData_GetCategoryWordCount(const PMSInputData *data, u32 category);
-void EasyChatInputData_GetCategoryWord(const PMSInputData *data, u32 category, u32 index, StrBuf *buf);
-u16 EasyChatInputData_GetCategoryWordCode(const PMSInputData *data, u32 category, u32 index);
+EasyChatInputData *EasyChatInputData_Create(u32 heapId, const EasyChatInputParam *param);
+void EasyChatInputData_Delete(EasyChatInputData *data);
+u32 EasyChatInputData_GetCategoryWordCount(const EasyChatInputData *data, u32 category);
+void EasyChatInputData_GetCategoryWord(const EasyChatInputData *data, u32 category, u32 index, StringBuf *buf);
+u16 EasyChatInputData_GetCategoryWordCode(const EasyChatInputData *data, u32 category, u32 index);
 // Copies the unlocked words of a table to dst, and returns how many
-u32 EasyChatInputData_CountTableWords(const PMSInputData *data, const u16 *table, u16 *dst);
+u32 EasyChatInputData_CountTableWords(const EasyChatInputData *data, const u16 *table, u16 *dst);
 // The word at a position of an initial's table, or 0
-u16 EasyChatInputData_GetInitialWordCode(const PMSInputData *data, u32 initial, u32 index);
-void EasyChatInputData_GetWordString(const PMSInputData *data, u16 word, StrBuf *buf);
-u16 EasyChatInputData_GetEndWord(const PMSInputData *data);
+u16 EasyChatInputData_GetInitialWordCode(const EasyChatInputData *data, u32 initial, u32 index);
+void EasyChatInputData_GetWordString(const EasyChatInputData *data, u16 word, StringBuf *buf);
+u16 EasyChatInputData_GetEndWord(const EasyChatInputData *data);
 
 // Categories 2, 4, 8, 9 and 10, whose words are always unlocked. Nothing reads them
 #define EASY_CHAT_INPUT_FIXED_CATEGORY_COUNT 5

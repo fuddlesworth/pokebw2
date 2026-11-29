@@ -20,7 +20,7 @@
 #include "system/save_data/save_data_unity_tower.h"
 #include "wifi/device/device_net_wh_pipe.h"
 
-// The Union Room's communication: the system work that GameCommSys boots for GAME_COMM_NO_UNION, which restarts the
+// The Union Room's communication: the system work that GameCommSystem boots for GAME_COMM_NO_UNION, which restarts the
 // network on request, receives the beacons of the machines around, keeps the group this machine is in and builds
 // the beacon it sends. Names are not swan's
 

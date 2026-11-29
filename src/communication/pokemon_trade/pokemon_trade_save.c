@@ -65,7 +65,7 @@ static void *PokemonTradeSave_BackupPlayersMet(GameData *gameData, HeapID heapId
 static void PokemonTradeSave_RestoreBlock1F(GameData *gameData, void *copy);
 static void PokemonTradeSave_FreeBackups(void *work);
 static void PokemonTradeSave_RestoreBackups(PokemonTradeWork *work);
-static BOOL PokemonTradeSave_ConsumeChatotVoice(PokemonTradeWork *work, PokeParty *party, int slot);
+static BOOL PokemonTradeSave_ConsumeChatotVoice(PokemonTradeWork *work, PokemonParty *party, int slot);
 static void PokemonTradeSave_ApplyTradeResult(PokemonTradeWork *work);
 static void PokemonTradeSave_StepAfterTrade(PokemonTradeWork *work);
 static void PokemonTradeSave_StepWaitEvolutionMessage(PokemonTradeWork *work);
@@ -379,10 +379,10 @@ static void PokemonTradeSave_RestoreBackups(PokemonTradeWork *work) {
 }
 
 // Forgets the Chatot's cry if the only Chatot of the party is traded away
-static BOOL PokemonTradeSave_ConsumeChatotVoice(PokemonTradeWork *work, PokeParty *party, int slot) {
+static BOOL PokemonTradeSave_ConsumeChatotVoice(PokemonTradeWork *work, PokemonParty *party, int slot) {
     int chatots = 0;
     int count, i;
-    PerapVoice *chatter = getChatterDataAddress(work->gameData);
+    ChatotVoice *chatter = getChatterDataAddress(work->gameData);
     if (!doesChatotExist(chatter)) {
         return FALSE;
     }

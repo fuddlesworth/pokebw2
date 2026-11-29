@@ -13,8 +13,8 @@
 #define FUNFEST_MISSION_HOLLOW_ENTRY_COUNT 10
 
 // Picks the mission's hollows into the festival's entries (LinkFestival_GetMissionWork)
-void FunfestMissionHollow_Setup(FesGimmick *gimmick);
+void FunfestMissionHollow_Setup(FunfestGimmick *gimmick);
 // Whether the current mission is a hollow mission (target 5 with a person set)
-BOOL FunfestMissionHollow_IsActive(FesGimmick *gimmick);
+BOOL FunfestMissionHollow_IsActive(FunfestGimmick *gimmick);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_HOLLOW_H

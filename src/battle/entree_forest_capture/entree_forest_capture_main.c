@@ -47,7 +47,7 @@ struct PdcMain {
     PartyPkm *pkm;
     Font *font;
     Font *font2;
-    BtlvInput *input;
+    BattleViewInput *input;
     PdcMessage *msg;
     TCBExManager *tcbManager;
     BattleBagParam bag;
@@ -118,7 +118,7 @@ static const TouchRect sButtonRects[3] = {
 };
 static const BattleViewInputButtonSet sButtonSet = { sButtonRects, sButtonFlags, sButtonFlashRows };
 
-static const BtlvInputKeyStop sKeyStops[2] = {
+static const BattleViewInputKeyStop sKeyStops[2] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 1, 0, KEY_CURSOR_NONE },
     { { 1, 1, 1, 1, -1, -1 }, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE },
 };
@@ -129,7 +129,7 @@ static const CellActorSystemSetup sCellActorSystemSetup = {
 
 PdcMain *PdcMain_Create(PdcWork *pdc, HeapID heapId) {
     PdcMain *work = GFL_HeapAllocate(heapId, sizeof(PdcMain), TRUE, "pdc_main.c", 94);
-    BtlvEffectSetup *setup;
+    BattleViewEffectSetup *setup;
     GameData *gameData;
 
     work->heapId = heapId;

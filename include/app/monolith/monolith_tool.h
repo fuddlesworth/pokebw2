@@ -71,15 +71,15 @@ BOOL MonolithTool_IsReturnButtonBlinking(MonolithReturnButton *button);
 CellActor *MonolithTool_CreateActor(MonolithWork *work, s16 x, s16 y, u16 sequence);
 void MonolithTool_DeleteActor(CellActor *actor);
 void MonolithTool_UpdateActor(CellActor *actor);
-AppTaskMenuRes *MonolithTool_CreateMenuResource(MonolithWork *work, u32 bg, HeapID heapId);
-void MonolithTool_FreeMenuResource(AppTaskMenuRes *res);
-AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *work, AppTaskMenuRes *res, HeapID heapId);
+AppTaskMenuResource *MonolithTool_CreateMenuResource(MonolithWork *work, u32 bg, HeapID heapId);
+void MonolithTool_FreeMenuResource(AppTaskMenuResource *res);
+AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *work, AppTaskMenuResource *res, HeapID heapId);
 void MonolithTool_FreeYesNoMenu(AppTaskMenu *menu);
 // Returns whether an item was picked, and sets yes to whether it was YES
 BOOL MonolithTool_UpdateYesNoMenu(MonolithWork *work, int unused, AppTaskMenu *menu, BOOL *yes);
 // The equipped pass powers and CANCEL, to pick one to give back
-AppTaskMenu *MonolithTool_CreateReturnPowerMenu(MonolithScreenParam *param, MonolithWork *work, AppTaskMenuRes *res,
-                                                HeapID heapId);
+AppTaskMenu *MonolithTool_CreateReturnPowerMenu(MonolithScreenParam *param, MonolithWork *work,
+                                                AppTaskMenuResource *res, HeapID heapId);
 void MonolithTool_FreeReturnPowerMenu(AppTaskMenu *menu);
 // Returns whether an item was picked, and sets pos to it
 BOOL MonolithTool_UpdateReturnPowerMenu(MonolithWork *work, AppTaskMenu *menu, u32 *pos);

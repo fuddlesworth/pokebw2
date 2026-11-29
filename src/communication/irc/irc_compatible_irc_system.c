@@ -499,7 +499,7 @@ void CompatibleIrcSystem_BuildProfile(GameSystem *gsys, CompatibleIrcProfile *pr
     OSOwnerInfo owner;
     GameData *gameData;
     PlayerInfo *trainer;
-    PokeParty *party;
+    PokemonParty *party;
     PartyPkm *pkm;
     RTCDate date;
     BOOL isFourteenth;

@@ -24,9 +24,10 @@ typedef struct PrintStream PrintStream;
 void GFL_TextRndInit(HeapID heapId);
 
 // Draws a string into a bitmap at once
-void GFL_TextRendererDrawToBitmap(GFLBitmap *bitmap, s16 x, s16 y, const StrBuf *stringBuffer, Font *font);
+void GFL_TextRendererDrawToBitmap(GFLBitmap *bitmap, s16 x, s16 y, const StringBuf *stringBuffer, Font *font);
 // Draws in a color that PRINT_COLOR makes
-void GFL_TextRendererDrawToBitmapEx(GFLBitmap *bitmap, s16 x, s16 y, const StrBuf *stringBuffer, Font *font, u16 color);
+void GFL_TextRendererDrawToBitmapEx(GFLBitmap *bitmap, s16 x, s16 y, const StringBuf *stringBuffer, Font *font,
+                                    u16 color);
 
 // A queue of 0x400 bytes, or of size bytes
 PrintQueue *PrintQueue_CreateDefault(HeapID heapId);
@@ -43,30 +44,30 @@ BOOL PrintQueue_IsEmpty(PrintQueue *queue);
 BOOL PrintQueue_IsBitmapPending(PrintQueue *queue, GFLBitmap *bitmap);
 void PrintQueue_Clear(PrintQueue *queue);
 // Prints a string into a bitmap through the queue, in its own color or in a color that PRINT_COLOR makes
-void PrintQueue_Print(PrintQueue *queue, GFLBitmap *bitmap, s16 x, s16 y, const StrBuf *stringBuffer, Font *font);
-void PrintQueue_PrintColor(PrintQueue *queue, GFLBitmap *bitmap, s16 x, s16 y, const StrBuf *stringBuffer, Font *font,
-                           u16 color);
+void PrintQueue_Print(PrintQueue *queue, GFLBitmap *bitmap, s16 x, s16 y, const StringBuf *stringBuffer, Font *font);
+void PrintQueue_PrintColor(PrintQueue *queue, GFLBitmap *bitmap, s16 x, s16 y, const StringBuf *stringBuffer,
+                           Font *font, u16 color);
 
 // A window whose text goes through a print queue, and whose characters are sent to VRAM once it is printed
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     u8 flushPending;
 } PrintWindow;
 
-static inline void PrintWindow_Init(PrintWindow *printWindow, BmpWin *window) {
+static inline void PrintWindow_Init(PrintWindow *printWindow, BmpWindow *window) {
     printWindow->window = window;
     printWindow->flushPending = FALSE;
 }
 
 static inline void PrintWindow_Print(PrintWindow *printWindow, PrintQueue *queue, s16 x, s16 y,
-                                     const StrBuf *stringBuffer, Font *font, u16 color) {
+                                     const StringBuf *stringBuffer, Font *font, u16 color) {
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(printWindow->window), x, y, stringBuffer, font, color);
     printWindow->flushPending = TRUE;
 }
 
 // PrintWindow_Print in the string's own colors
 static inline void PrintWindow_PrintNoColor(PrintWindow *printWindow, PrintQueue *queue, s16 x, s16 y,
-                                            const StrBuf *stringBuffer, Font *font) {
+                                            const StringBuf *stringBuffer, Font *font) {
     PrintQueue_Print(queue, BmpWindow_GetBitmap(printWindow->window), x, y, stringBuffer, font);
     printWindow->flushPending = TRUE;
 }
@@ -97,12 +98,12 @@ enum {
 };
 
 // Prints a string into a window a character at a time
-PrintStream *PrintStream_Create(BmpWin *window, s16 x, s16 y, const StrBuf *stringBuffer, Font *font, s32 wait,
+PrintStream *PrintStream_Create(BmpWindow *window, s16 x, s16 y, const StringBuf *stringBuffer, Font *font, s32 wait,
                                 TCBExManager *tcbManager, u32 priority, HeapID heapId, u16 backgroundColor);
 // PrintStream_Create with a callback, which the stream calls with events such as the 3 and 5 of the evolution demo's
 // messages, and which returns whether to wait
 typedef BOOL (*PrintStreamCallback)(u32 event);
-PrintStream *PrintStream_CreateWithCallback(BmpWin *window, s16 x, s16 y, const StrBuf *stringBuffer, Font *font,
+PrintStream *PrintStream_CreateWithCallback(BmpWindow *window, s16 x, s16 y, const StringBuf *stringBuffer, Font *font,
                                             s32 wait, TCBExManager *tcbManager, u32 priority, HeapID heapId,
                                             u16 backgroundColor, PrintStreamCallback callback);
 void PrintStream_Pause(PrintStream *stream);
@@ -122,14 +123,14 @@ BOOL PrintStream_IsFast(PrintStream *stream);
 
 // The width of the line str starts, and where the next line starts
 u32 GFL_FontGetLineWidth(const u16 *str, Font *font, u32 spacing, const u16 **end);
-u32 GFL_FontGetLineCount(const StrBuf *stringBuffer);
+u32 GFL_FontGetLineCount(const StringBuf *stringBuffer);
 // The width in pixels of a string's widest line
-u32 GFL_FontGetBlockWidth(const StrBuf *stringBuffer, Font *font, u16 spacing);
+u32 GFL_FontGetBlockWidth(const StringBuf *stringBuffer, Font *font, u16 spacing);
 // The width of each line, up to maxLines. Returns the count of lines
-u32 GFL_FontGetLineWidths(const StrBuf *stringBuffer, Font *font, u32 spacing, u32 *widths, u32 maxLines);
+u32 GFL_FontGetLineWidths(const StringBuf *stringBuffer, Font *font, u32 spacing, u32 *widths, u32 maxLines);
 // Copies a line of the string, with its commands. Returns whether it has the line
-BOOL GFL_FontCopyLine(const StrBuf *stringBuffer, StrBuf *dest, u32 line);
-u32 GFL_FontGetBlockHeight(const StrBuf *stringBuffer, Font *font);
+BOOL GFL_FontCopyLine(const StringBuf *stringBuffer, StringBuf *dest, u32 line);
+u32 GFL_FontGetBlockHeight(const StringBuf *stringBuffer, Font *font);
 
 // The commands in strings, by category: a word set's words and numbers (whose index is the number's digits less one),
 // the layout commands, the stream commands that only a stream carries out, and the colors
@@ -152,13 +153,13 @@ enum {
     STRCMD_LAYOUT_SET_X,
 };
 
-u16 GFL_StringCommandGetWordSetCommandCount(const StrBuf *stringBuffer);
-u8 GFL_StringCommandCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 index);
-u8 GFL_StringCommandGetStringWidthUntilWordSetIndex(const StrBuf *stringBuffer, u8 index, Font *font, u32 spacing);
+u16 GFL_StringCommandGetWordSetCommandCount(const StringBuf *stringBuffer);
+u8 GFL_StringCommandCountLinesUntilWordSetIndex(const StringBuf *stringBuffer, u8 index);
+u8 GFL_StringCommandGetStringWidthUntilWordSetIndex(const StringBuf *stringBuffer, u8 index, Font *font, u32 spacing);
 u16 GFL_StringCommandGetIdentChar(void);
 BOOL GFL_StringCommandIsWordSet(const u16 *cmd);
 u32 GFL_StringCommandGetCommandCategory(const u16 *cmd);
-void GFL_StringCommandBuild(StrBuf *stringBuffer, u32 category, u16 index, u8 paramCount, const u16 *params);
+void GFL_StringCommandBuild(StringBuf *stringBuffer, u32 category, u16 index, u8 paramCount, const u16 *params);
 u32 GFL_StringCommandGetCommandIndex(const u16 *cmd);
 u16 GFL_WordSetGetCommandParameter(const u16 *cmd, u32 index);
 const u16 *GFL_StringCommandSkipCommand(const u16 *cmd);

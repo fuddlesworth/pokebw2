@@ -7,12 +7,12 @@
 #include "struct_decls.h"
 
 // Names and layouts from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
-struct EncountSystem {
+struct EncounterSystem {
     Field *field;
     GameSystem *gsys;
     GameData *gameData;
-    EncData *encounterData;
-    EffectEncountState *effectEncounterState;
+    EncounterData *encounterData;
+    EffectEncounterState *effectEncounterState;
 };
 
 // Where a phenomenon (shaking grass, a dust cloud, rippling water or a flying shadow) is
@@ -29,7 +29,7 @@ typedef struct {
     u8 triggered : 2;
 } RareEncounterSpot;
 
-struct EncountState {
+struct EncounterState {
     s16 x;
     s16 y;
     s16 z;
@@ -66,7 +66,7 @@ typedef struct {
 #define WILD_ENCOUNTER_FORM_RANDOM 0x1f
 
 // A zone's wild encounters for a season, 0xe8 bytes of archive 0x7f
-struct EncData {
+struct EncounterData {
     // The encounter rate of each kind of encounter (ENCTYPE_*), 0 for none
     u8 userData[7];
     u8 flags : 7;
@@ -82,18 +82,18 @@ struct EncData {
 
 extern const char data_ov012_0216e240[];
 
-BOOL EncounterData_Load(EncData *encounterData, ArcTool *arc, u16 zoneId, u8 season);
-EncountState *EncounterState_Create(HeapID heapId);
-void EncounterState_Free(EncountState *state);
-void EncounterState_SetTerrain(EncountState *state, u32 terrain);
+BOOL EncounterData_Load(EncounterData *encounterData, ArcTool *arc, u16 zoneId, u8 season);
+EncounterState *EncounterState_Create(HeapID heapId);
+void EncounterState_Free(EncounterState *state);
+void EncounterState_SetTerrain(EncounterState *state, u32 terrain);
 // Loads the zone's effect encounters and the terrain under the player, after a seamless zone change
 void GameData_LoadEncounterZone(GameData *gameData, Field *field);
 void GameData_ResetPhenomenonSteps(GameData *gameData);
 // Called when the zone changes seamlessly; a stub
 void Encounter_OnZoneChange(GameData *gameData);
-u16 EncounterSave_GetRoamingPkmZone(EncountSave *save, u8 slot);
+u16 EncounterSave_GetRoamingPkmZone(EncounterSave *save, u8 slot);
 u16 getSwarmLevelRangeFromData(GameData *gameData);
-u32 EncounterSave_HasActiveEntry(EncountSave *save);
+u32 EncounterSave_HasActiveEntry(EncounterSave *save);
 void EncounterSave_SpawnEntry(GameData *gameData, u8 slot);
 void EncounterSave_SpawnPendingEntries(GameData *gameData);
 // A weather that overrides the zone's, which is always WEATHER_NONE
@@ -101,25 +101,25 @@ u32 GetDefaultWeatherValue(GameData *gameData, u16 zoneId);
 // Whether weathers 6 and 7 go back to the zone's own, which is always FALSE
 BOOL EncounterSave_IsAnyEntryActive(GameData *gameData);
 // The phenomena (shaking grass, dust clouds, rippling water and flying shadows) of effect_encount.c
-EffectEncountState *EffectEncounterState_Create(HeapID heapId);
-void EffectEncounterState_Free(EffectEncountState *state);
-void PrepareFieldEncounterSystem(EncountSystem *system, EffectEncountState *state);
-void EffectEncounter_Exit(EncountSystem *system, EffectEncountState *state);
-void EffectEncounter_LoadSetting(EncountSystem *system, EffectEncountState *state);
-void UpdatePhenomenon(EncountSystem *system);
-BOOL EncounterSystem_CancelPhenomenonIfActorHit(EncountSystem *system);
-GameEvent *CreateRandomPhenomenonEvent(EncountSystem *system);
+EffectEncounterState *EffectEncounterState_Create(HeapID heapId);
+void EffectEncounterState_Free(EffectEncounterState *state);
+void PrepareFieldEncounterSystem(EncounterSystem *system, EffectEncounterState *state);
+void EffectEncounter_Exit(EncounterSystem *system, EffectEncounterState *state);
+void EffectEncounter_LoadSetting(EncounterSystem *system, EffectEncounterState *state);
+void UpdatePhenomenon(EncounterSystem *system);
+BOOL EncounterSystem_CancelPhenomenonIfActorHit(EncounterSystem *system);
+GameEvent *CreateRandomPhenomenonEvent(EncounterSystem *system);
 // The distance to the phenomenon, along the axis it is farther on, and whether there is one
-BOOL EffectEncounter_GetSpotDistance(EncountSystem *system, u16 *distance);
+BOOL EffectEncounter_GetSpotDistance(EncounterSystem *system, u16 *distance);
 // Hides or shows the phenomenon's effect
-void EffectEncounter_SetEffectHidden(EncountSystem *system, u32 hidden);
+void EffectEncounter_SetEffectHidden(EncounterSystem *system, u32 hidden);
 // The item the phenomenon gave
-u16 EffectEncounter_GetItemId(EncountSystem *system);
+u16 EffectEncounter_GetItemId(EncounterSystem *system);
 // The wild encounters of field_encount.c
-EncountSystem *EncounterSystem_Create(Field *field);
-void EncounterSystem_Free(EncountSystem *system);
-BOOL EncounterSystem_IsActive(EncountSystem *system, u32 unused);
-void EncounterSystem_Update(EncountSystem *system, BOOL moved, BOOL turned);
+EncounterSystem *EncounterSystem_Create(Field *field);
+void EncounterSystem_Free(EncounterSystem *system);
+BOOL EncounterSystem_IsActive(EncounterSystem *system, u32 unused);
+void EncounterSystem_Update(EncounterSystem *system, BOOL moved, BOOL turned);
 // The flags of a static encounter that make its Pokémon: shiny, without its held item, with its hidden ability, never
 // shiny, male or female. The others change the battle
 #define STATIC_ENCOUNTER_FLAG_SHINY 0x2
@@ -129,22 +129,22 @@ void EncounterSystem_Update(EncountSystem *system, BOOL moved, BOOL turned);
 #define STATIC_ENCOUNTER_FLAG_MALE 0x20
 #define STATIC_ENCOUNTER_FLAG_FEMALE 0x40
 
-GameEvent *EventWildBattleCall_CreateStatic(EncountSystem *system, u16 species, u8 level, u8 form, u16 flags);
+GameEvent *EventWildBattleCall_CreateStatic(EncounterSystem *system, u16 species, u8 level, u8 form, u16 flags);
 u32 ConvFieldWeatherToBattle(Field *field);
-void EffectEncounter_ConsumeSpot(EncountSystem *system);
+void EffectEncounter_ConsumeSpot(EncounterSystem *system);
 // Sets the setup up for a battle against the trainer, here
 // The style is 0 to 3 for single, double, triple and rotation; a double battle is against two trainers with a
 // partner, and a single one with a second trainer
-void BattleSetup_SetTrainerLocal(EncountSystem *encounterSystem, BtlSetup *setup, u32 style, u32 partnerId,
+void BattleSetup_SetTrainerLocal(EncounterSystem *encounterSystem, BattleSetup *setup, u32 style, u32 partnerId,
                                  u32 trainerId, u32 trainerId2, HeapID heapId);
 // The battle's encounter effect and music, against the wild species or the trainer
 void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOOL isDouble, Field *field,
                                    u32 *encounterEffect, u16 *bgm);
 void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encounterEffect, u16 *bgm);
 
-void EncounterSystem_CancelPhenomenon(EncountSystem *encounterSystem);
-BOOL EncounterState_CheckSpecialEncounterPosition(EncountSystem *encounter, const s16 *gridPosition);
+void EncounterSystem_CancelPhenomenon(EncounterSystem *encounterSystem);
+BOOL EncounterState_CheckSpecialEncounterPosition(EncounterSystem *encounter, const s16 *gridPosition);
 // The setup of the wild battle on the fishing rod, or NULL for none; rare is for rippling water
-BtlSetup *BattleSetup_CreateFishing(EncountSystem *encounter, BOOL rare);
+BattleSetup *BattleSetup_CreateFishing(EncounterSystem *encounter, BOOL rare);
 
 #endif // POKEBW2_FIELD_ENCOUNTER_H

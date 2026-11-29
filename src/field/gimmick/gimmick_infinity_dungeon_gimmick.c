@@ -285,7 +285,7 @@ static void InfinityDungeonGimmick_SetupScene(InfinityDungeon *dungeon, Infinity
             FieldExpObj_SetActorHidden(lift->expObj, 0, lift->actor, FALSE);
             count = InfinityDungeonGimmick_GetLiftAnimationCount(dungeon);
             for (anm = 0; anm < count; anm++) {
-                FieldExpObjAnm *info;
+                FieldExpObjAnim *info;
 
                 FieldExpObj_SetAnim(lift->expObj, 0, lift->actor, anm, TRUE);
                 info = FieldExpObj_GetAnimInfo(lift->expObj, 0, lift->actor, anm);
@@ -368,7 +368,7 @@ static GameEventReturnCode InfinityDungeonGimmick_DoorEvent(GameEvent *event, u3
     switch (*state) {
     case DOOR_EVENT_START_ANIMATION:
         for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
-            FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(object->expObj, 0, object->actor, anm);
+            FieldExpObjAnim *info = FieldExpObj_GetAnimInfo(object->expObj, 0, object->actor, anm);
             FieldExpObj_SetAnimFrame(object->expObj, 0, object->actor, anm, startFrame);
             FieldExpObjAnim_SetPaused(info, FALSE);
         }
@@ -399,7 +399,7 @@ static GameEventReturnCode InfinityDungeonGimmick_MachineEvent(GameEvent *event,
     switch (*state) {
     case MACHINE_EVENT_START_ANIMATION:
         for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
-            FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(machineB->expObj, machineB->scene, machineB->actor, anm);
+            FieldExpObjAnim *info = FieldExpObj_GetAnimInfo(machineB->expObj, machineB->scene, machineB->actor, anm);
             FieldExpObj_SetAnimFrame(machineB->expObj, machineB->scene, machineB->actor, anm, 0);
             FieldExpObjAnim_SetPaused(info, FALSE);
         }
@@ -536,7 +536,7 @@ static void InfinityDungeonGimmick_ResetLiftAnimations(LiftEvent *data) {
     FieldExpObj_SetActorHidden(lift->expObj, 0, lift->actor, FALSE);
     count = InfinityDungeonGimmick_GetLiftAnimationCount(dungeon);
     for (anm = 0; anm < count; anm++) {
-        FieldExpObjAnm *info;
+        FieldExpObjAnim *info;
 
         FieldExpObj_SetAnim(lift->expObj, 0, lift->actor, anm, TRUE);
         info = FieldExpObj_GetAnimInfo(lift->expObj, 0, lift->actor, anm);
@@ -594,7 +594,7 @@ static u8 InfinityDungeonGimmick_GetLiftAnimationCount(InfinityDungeon *dungeon)
 static void InfinityDungeonGimmick_HideAllActors(LiftEvent *data, BOOL hidden) {
     FieldActor *actor;
     u32 index = 0;
-    MMSys *actorSystem = Field_GetActorSystem(data->field);
+    MMSystem *actorSystem = Field_GetActorSystem(data->field);
 
     while (NextActor(actorSystem, &actor, &index) == TRUE) {
         SetActorHidden(actor, hidden);

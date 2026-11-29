@@ -6,7 +6,7 @@
 // Two extra save blocks that are only cleared here (extra_block_savedata.c, a descriptive name): one of 0xc8 bytes,
 // and a downloaded tournament of the Pokémon World Tournament. The tournament is also what the download receives
 // (overlay 327), what the screen of the downloaded tournaments shows and saves (overlay 326), and what the tournament
-// copies to play it (WbtSystem's download)
+// copies to play it (WorldTournamentSystem's download)
 
 // The versions a downloaded tournament is for
 enum {

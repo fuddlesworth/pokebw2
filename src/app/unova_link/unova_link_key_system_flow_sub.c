@@ -242,7 +242,7 @@ void KeySystemSaveInfo_Init(KeySystemSaveInfo *info, GameData *gameData) {
 }
 
 void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemCellActor *cellActor,
-                             KeySystemList **list, MsgData *messageData, Font *font, KeyInfoSave *keyInfo,
+                             KeySystemList **list, MessageData *messageData, Font *font, KeyInfoSave *keyInfo,
                              GameData *gameData, HeapID heapId) {
     KeySystemListSetup setup;
     CellActorPosition pos;
@@ -548,7 +548,7 @@ u16 KeySystemFlow_GetSettingsMessage(KeyInfoSave *keyInfo, u16 item) {
 BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *work, int key, BOOL receive) {
     BOOL exchange;
     u16 messageId;
-    StrBuf *str;
+    StringBuf *str;
 
     if (receive) {
         exchange = FALSE;
@@ -625,7 +625,7 @@ void KeySystemKeyAnim_Free(KeySystemKeyAnim *anim) {
     BmpOam_Exit(anim->oamSystem);
 }
 
-void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MsgData *messageData, u16 messageId, StrBuf *str,
+void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MessageData *messageData, u16 messageId, StringBuf *str,
                             BOOL enabled) {
     u32 palette;
 

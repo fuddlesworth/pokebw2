@@ -29,7 +29,7 @@ enum {
 // What the viewer shows for one visitor. In a list, index is the entry's place in the beacon log
 typedef struct {
     u16 medal;
-    StrBuf *name;
+    StringBuf *name;
     u16 count;
     u8 rank;
     // The date, as the visitor's data packs it

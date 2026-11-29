@@ -23,9 +23,10 @@ u32 MusicalDistribution_GetSaveSize(void) {
 void MusicalDistribution_InitBlock(void *block) {
 }
 
-MusicalDistWork *MusicalDistribution_Load(GameData *gameData, HeapID heapId) {
+MusicalDistributionWork *MusicalDistribution_Load(GameData *gameData, HeapID heapId) {
     SaveControl *save = GameData_GetSaveControl(gameData);
-    MusicalDistWork *work = GFL_HeapAllocate(heapId, sizeof(MusicalDistWork), TRUE, "musical_dist_save.c", 82);
+    MusicalDistributionWork *work =
+        GFL_HeapAllocate(heapId, sizeof(MusicalDistributionWork), TRUE, "musical_dist_save.c", 82);
     u32 result;
 
     work->block = GFL_HeapAllocate(heapId, MUSICAL_DISTRIBUTION_BUFFER_SIZE, TRUE, "musical_dist_save.c", 84);
@@ -48,7 +49,7 @@ MusicalDistWork *MusicalDistribution_Load(GameData *gameData, HeapID heapId) {
     return work;
 }
 
-void MusicalDistribution_Free(MusicalDistWork *work) {
+void MusicalDistribution_Free(MusicalDistributionWork *work) {
     freeIntermediateSaveExtraBlksAfterLoad(GameData_GetSaveControl(work->gameData),
                                            SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION);
     if (work->block != NULL) {
@@ -57,8 +58,8 @@ void MusicalDistribution_Free(MusicalDistWork *work) {
     GFL_HeapFree(work);
 }
 
-MusicalDistWork *MusicalDistribution_StartWrite(GameData *gameData, void *data, u32 size, HeapID heapId) {
-    MusicalDistWork *work = MusicalDistribution_Load(gameData, heapId);
+MusicalDistributionWork *MusicalDistribution_StartWrite(GameData *gameData, void *data, u32 size, HeapID heapId) {
+    MusicalDistributionWork *work = MusicalDistribution_Load(gameData, heapId);
 
     if (work->block != NULL) {
         work->header.size = size;
@@ -68,7 +69,7 @@ MusicalDistWork *MusicalDistribution_StartWrite(GameData *gameData, void *data, 
     return work;
 }
 
-BOOL MusicalDistribution_WriteStep(MusicalDistWork *work) {
+BOOL MusicalDistribution_WriteStep(MusicalDistributionWork *work) {
     switch (work->seq) {
     case 0:
         if (work->block == NULL) {
@@ -79,8 +80,8 @@ BOOL MusicalDistribution_WriteStep(MusicalDistWork *work) {
             MusicalSave *musical = getAddressOfMusicalDataInfo(GameData_GetSaveControl(work->gameData));
             ArcTool *arc;
             void *file;
-            MsgData *messageData;
-            StrBuf *title;
+            MessageData *messageData;
+            StringBuf *title;
             u32 size;
 
             MusicalSave_SetHasDistanceProgram(musical, 1);
@@ -107,10 +108,10 @@ BOOL MusicalDistribution_WriteStep(MusicalDistWork *work) {
     return FALSE;
 }
 
-void *MusicalDistribution_GetData(MusicalDistWork *work) {
+void *MusicalDistribution_GetData(MusicalDistributionWork *work) {
     return work->data;
 }
 
-u32 MusicalDistribution_GetDataSize(MusicalDistWork *work) {
+u32 MusicalDistribution_GetDataSize(MusicalDistributionWork *work) {
     return work->blockHeader->size;
 }

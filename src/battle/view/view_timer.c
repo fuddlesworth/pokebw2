@@ -31,7 +31,7 @@ enum {
 #define TIMER_SEQUENCE_WARNING_OFFSET 13
 
 // The timer's work, 0x78 bytes
-struct BtlvTimer {
+struct BattleViewTimer {
     CellActorUnit *units[2]; // 0x00  one per countdown
     CellActor *actors[2][7]; // 0x08  the last of each row is never used
     u32 chars;               // 0x40
@@ -45,12 +45,12 @@ struct BtlvTimer {
     u16 heapId;              // 0x74
 };
 
-static void BattleViewTimer_DeleteActors(BtlvTimer *timer);
-static void BattleViewTimer_Draw(BtlvTimer *timer, int which);
+static void BattleViewTimer_DeleteActors(BattleViewTimer *timer);
+static void BattleViewTimer_Draw(BattleViewTimer *timer, int which);
 static void BattleViewTimer_Task(TCB *tcb, void *data);
 
-BtlvTimer *BattleViewTimer_Create(HeapID heapId) {
-    BtlvTimer *timer = GFL_HeapAllocate(heapId, sizeof(BtlvTimer), TRUE, "btlv_timer.c", 0x81);
+BattleViewTimer *BattleViewTimer_Create(HeapID heapId) {
+    BattleViewTimer *timer = GFL_HeapAllocate(heapId, sizeof(BattleViewTimer), TRUE, "btlv_timer.c", 0x81);
     ArcTool *arc;
 
     timer->heapId = heapId;
@@ -67,7 +67,7 @@ BtlvTimer *BattleViewTimer_Create(HeapID heapId) {
     return timer;
 }
 
-void BattleViewTimer_Delete(BtlvTimer *timer) {
+void BattleViewTimer_Delete(BattleViewTimer *timer) {
     BattleViewTimer_DeleteActors(timer);
     CellActorSystem_FreeChars(timer->chars);
     CellActorSystem_FreeCellAnims(timer->cellAnims);
@@ -77,7 +77,7 @@ void BattleViewTimer_Delete(BtlvTimer *timer) {
     GFL_HeapFree(timer);
 }
 
-void BattleViewTimer_Start(BtlvTimer *timer, s32 battleLimit, s32 commandLimit) {
+void BattleViewTimer_Start(BattleViewTimer *timer, s32 battleLimit, s32 commandLimit) {
     CellActorSetup setup = { 0, 0, 0, 0, 0 };
     const s32 xs[TIMER_ACTOR_COUNT] = { 0, 64, 68, 72, 78, 82 };
     const s32 ys[2] = { 128, 136 };
@@ -116,7 +116,7 @@ void BattleViewTimer_Start(BtlvTimer *timer, s32 battleLimit, s32 commandLimit) 
     timer->task = GFL_TCBManagerAddTask(BattleViewEffect_GetTCBManager(), BattleViewTimer_Task, timer, 0);
 }
 
-static void BattleViewTimer_DeleteActors(BtlvTimer *timer) {
+static void BattleViewTimer_DeleteActors(BattleViewTimer *timer) {
     int i, j;
 
     for (i = 0; i < 2; i++) {
@@ -137,7 +137,7 @@ static void BattleViewTimer_DeleteActors(BtlvTimer *timer) {
     }
 }
 
-void BattleViewTimer_SetVisible(BtlvTimer *timer, int which, BOOL visible, BOOL restart) {
+void BattleViewTimer_SetVisible(BattleViewTimer *timer, int which, BOOL visible, BOOL restart) {
     if (timer->actors[which][0] != NULL) {
         if (visible == TRUE && restart == TRUE) {
             timer->startTicks[which] = OS_GetTick();
@@ -148,14 +148,14 @@ void BattleViewTimer_SetVisible(BtlvTimer *timer, int which, BOOL visible, BOOL 
     }
 }
 
-BOOL BattleViewTimer_IsTimeUp(BtlvTimer *timer, int which) {
+BOOL BattleViewTimer_IsTimeUp(BattleViewTimer *timer, int which) {
     s32 left = timer->limits[which] - (s32)OS_TicksToSeconds(OS_GetTick() - timer->startTicks[which]);
 
     return left <= 0;
 }
 
 // Draws a countdown's time left
-static void BattleViewTimer_Draw(BtlvTimer *timer, int which) {
+static void BattleViewTimer_Draw(BattleViewTimer *timer, int which) {
     const s32 warnTimes[2] = { 300, 15 };
     int label = which == BATTLE_VIEW_TIMER_BATTLE ? TIMER_SEQUENCE_BATTLE_LABEL : TIMER_SEQUENCE_COMMAND_LABEL;
     s32 left = timer->limits[which] - (s32)OS_TicksToSeconds(OS_GetTick() - timer->startTicks[which]);
@@ -202,7 +202,7 @@ static void BattleViewTimer_Draw(BtlvTimer *timer, int which) {
 }
 
 static void BattleViewTimer_Task(TCB *tcb, void *data) {
-    BtlvTimer *timer = data;
+    BattleViewTimer *timer = data;
 
     BattleViewTimer_Draw(timer, BATTLE_VIEW_TIMER_BATTLE);
     BattleViewTimer_Draw(timer, BATTLE_VIEW_TIMER_COMMAND);

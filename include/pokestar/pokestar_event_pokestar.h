@@ -21,10 +21,11 @@ enum {
 };
 
 // The cast of one side of a movie as a party
-void EventPokestar_CreateCastParty(PlayerInfo *playerInfo, PokeParty *dest, HeapID heapId, u32 movie, u32 side);
-void EventPokestar_CreateCastPartyFromSave(PlayerInfo *playerInfo, PokeParty *dest, HeapID heapId, u32 movie, u32 side);
+void EventPokestar_CreateCastParty(PlayerInfo *playerInfo, PokemonParty *dest, HeapID heapId, u32 movie, u32 side);
+void EventPokestar_CreateCastPartyFromSave(PlayerInfo *playerInfo, PokemonParty *dest, HeapID heapId, u32 movie,
+                                           u32 side);
 // Unlocks the movies whose conditions the player now meets, after the movie was filmed with the result and score
-void EventPokestar_UnlockMovies(PokewoodSave *save, GameData *gameData, u32 movie, u32 result, s32 score);
+void EventPokestar_UnlockMovies(PokestarSave *save, GameData *gameData, u32 movie, u32 result, s32 score);
 // How the movie unlocks
 enum {
     POKESTAR_UNLOCK_NONE = 0,

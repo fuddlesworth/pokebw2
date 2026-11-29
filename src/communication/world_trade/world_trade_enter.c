@@ -92,9 +92,9 @@ static int Enter_LogoutCallback(void *messageWork, void *data);
 static int Enter_End(WorldTradeWork *work);
 static int Enter_ServerErrorPrint(WorldTradeWork *work, WifiLoginMessage *messageWork);
 static int Enter_ServerErrorWait(WorldTradeWork *work, WifiLoginMessage *messageWork);
-static void Enter_MessagePrintCore(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data,
-                                   int stream);
-static int Enter_PrintCommonFunction(BmpWin *win, StrBuf *str, int x, int flag, u16 color, int font,
+static void Enter_MessagePrintCore(WorldTradeWork *work, MessageData *messageManager, int messageNumber, int wait,
+                                   u16 data, int stream);
+static int Enter_PrintCommonFunction(BmpWindow *win, StringBuf *str, int x, int flag, u16 color, int font,
                                      WorldTradePrint *print);
 
 static int (*sEnterFunctionTable[])(WorldTradeWork *work) = {
@@ -576,17 +576,18 @@ static int Enter_ServerErrorWait(WorldTradeWork *work, WifiLoginMessage *message
     return FALSE;
 }
 
-void Enter_MessagePrint(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data) {
+void Enter_MessagePrint(WorldTradeWork *work, MessageData *messageManager, int messageNumber, int wait, u16 data) {
     Enter_MessagePrintCore(work, messageManager, messageNumber, wait, data, TRUE);
 }
 
-void Enter_MessagePrintNoStream(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data) {
+void Enter_MessagePrintNoStream(WorldTradeWork *work, MessageData *messageManager, int messageNumber, int wait,
+                                u16 data) {
     Enter_MessagePrintCore(work, messageManager, messageNumber, wait, data, FALSE);
 }
 
-static void Enter_MessagePrintCore(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data,
-                                   int stream) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
+static void Enter_MessagePrintCore(WorldTradeWork *work, MessageData *messageManager, int messageNumber, int wait,
+                                   u16 data, int stream) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 
     GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, str);
     GFL_StringBufFree(str);
@@ -601,7 +602,7 @@ static void Enter_MessagePrintCore(WorldTradeWork *work, MsgData *messageManager
     work->wait = 0;
 }
 
-static int Enter_PrintCommonFunction(BmpWin *win, StrBuf *str, int x, int flag, u16 color, int font,
+static int Enter_PrintCommonFunction(BmpWindow *win, StringBuf *str, int x, int flag, u16 color, int font,
                                      WorldTradePrint *print) {
     int length;
 
@@ -618,20 +619,20 @@ static int Enter_PrintCommonFunction(BmpWin *win, StrBuf *str, int x, int flag, 
     return x;
 }
 
-void WorldTrade_SystemPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print) {
+void WorldTrade_SystemPrint(BmpWindow *win, StringBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print) {
     x = Enter_PrintCommonFunction(win, str, x, flag, color, 0, print);
     WorldTrade_PrintColor(win, 0, str, x, y, 0, color, print);
 }
 
-void WorldTrade_TouchPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print) {
+void WorldTrade_TouchPrint(BmpWindow *win, StringBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print) {
     x = Enter_PrintCommonFunction(win, str, x, flag, color, 0, print);
     WorldTrade_PrintColor(win, 0, str, x, y, 0, color, print);
 }
 
 static const u32 sExplainMessageTable[] = { 0xf7, 0xf8, 0xf9, 0xfa, 0xfb };
 
-void WorldTrade_ExplainPrint(BmpWin *win, MsgData *messageManager, int no, WorldTradePrint *print) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, sExplainMessageTable[no]);
+void WorldTrade_ExplainPrint(BmpWindow *win, MessageData *messageManager, int no, WorldTradePrint *print) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, sExplainMessageTable[no]);
 
     WorldTrade_SystemPrint(win, str, 0, 0, WT_TEXT_ALIGN_LEFT, 0x440, print);
     GFL_StringBufFree(str);

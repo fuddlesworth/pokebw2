@@ -29,7 +29,7 @@ struct CGearSettings {
 
 // Block 0x20 (swan's getCGearDataBlkAddress): the C-Gear's phrases, its settings, the shortcuts and a name
 struct CGearSave {
-    PMSData phrases[CGEAR_PHRASE_MAX];
+    EasyChatData phrases[CGEAR_PHRASE_MAX];
     CGearSettings settings;
     ShortcutSave shortcuts;
     u16 name[9];

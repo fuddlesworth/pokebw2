@@ -449,9 +449,9 @@ void CodeInputDisplay_AddButtonTexts(CodeInputWork *work) {
 // CodeInputDisplay_LoadButtonTextPltt loaded is not used, and neither is the position given
 static void CodeInputDisplay_AddButtonText(CodeInputWork *work, int button, int x, int y, int unused) {
     BmpOamActorSetup setup;
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODE_INPUT);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, CodeInput_Text_Back + button);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, CodeInput_Text_Back + button);
     GFLBitmap *bitmap = GFL_BitmapCreate(10, 2, 0x20, HEAPID_CODE_INPUT);
     int width = GFL_FontGetBlockWidth(str, work->font, 0);
     s16 textX;
@@ -476,8 +476,8 @@ static void CodeInputDisplay_AddButtonText(CodeInputWork *work, int button, int 
     GFL_MessageDataFree(messageData);
 }
 
-void CodeInputDisplay_CreateMessageWindow(BmpWin **window, u32 messageId, int bg, int x, int y, int width, int height,
-                                          Font *font, int number) {
+void CodeInputDisplay_CreateMessageWindow(BmpWindow **window, u32 messageId, int bg, int x, int y, int width,
+                                          int height, Font *font, int number) {
     *window = BmpWindow_CreateDynamic(bg, x, y, width, height, MESSAGE_PALETTE, TRUE);
     BmpWindow_DrawFrame(*window, 2, FRAME_CHAR, FRAME_PALETTE);
     BmpWindow_FlushMap(*window);
@@ -485,12 +485,12 @@ void CodeInputDisplay_CreateMessageWindow(BmpWin **window, u32 messageId, int bg
 }
 
 // Draws a message of the screen's text bank, with a number for its "{0}"
-void CodeInputDisplay_DrawMessage(BmpWin *window, u32 messageId, Font *font, int number) {
+void CodeInputDisplay_DrawMessage(BmpWindow *window, u32 messageId, Font *font, int number) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(HEAPID_CODE_INPUT);
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODE_INPUT);
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
-    StrBuf *str = GFL_StringBufCreate(88, HEAPID_CODE_INPUT);
+    StringBuf *format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+    StringBuf *str = GFL_StringBufCreate(88, HEAPID_CODE_INPUT);
 
     WordSetNumber(wordSet, 0, number, 2, NUMBER_PAD_ZERO, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
@@ -505,7 +505,7 @@ void CodeInputDisplay_DrawMessage(BmpWin *window, u32 messageId, Font *font, int
 }
 
 // Says that there is no such train or rank
-void CodeInputDisplay_DrawErrorMessage(BmpWin *window, u32 mode, Font *font, int number) {
+void CodeInputDisplay_DrawErrorMessage(BmpWindow *window, u32 mode, Font *font, int number) {
     if (mode == CODE_INPUT_MODE_TRAIN) {
         CodeInputDisplay_DrawMessage(window, CodeInput_Text_ThereNoSuchTrain, font, number);
     } else if (mode == CODE_INPUT_MODE_RANK) {

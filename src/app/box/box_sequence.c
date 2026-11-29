@@ -38,7 +38,7 @@
 // The PC box's sequences: one function per state of the box, run each frame by Box2Sequence_Main, each returning the
 // next state. Names are ours
 
-typedef int (*Box2SequenceFunction)(Box2SysWork *syswk);
+typedef int (*Box2SequenceFunction)(Box2SystemWork *syswk);
 
 // What the yes/no menu's answers run, by the question asked
 typedef struct {
@@ -257,194 +257,194 @@ enum {
     BOX2_DEPOSIT_MAIL = 2,
 };
 
-static int Box2Sequence_Init(Box2SysWork *syswk);
-static int Box2Sequence_Release(Box2SysWork *syswk);
-static int Box2Sequence_Wipe(Box2SysWork *syswk);
-static int Box2Sequence_PaletteFade(Box2SysWork *syswk);
-static int Box2Sequence_Wait(Box2SysWork *syswk);
-static int Box2Sequence_VFunction(Box2SysWork *syswk);
-static int Box2Sequence_TrgWait(Box2SysWork *syswk);
-static int Box2Sequence_YesNumber(Box2SysWork *syswk);
-static int Box2Sequence_ButtonAnim(Box2SysWork *syswk);
-static int Box2Sequence_SubProcCall(Box2SysWork *syswk);
-static int Box2Sequence_SubProcMain(Box2SysWork *syswk);
-static int Box2Sequence_Start(Box2SysWork *syswk);
-static int Box2Sequence_StartWait(Box2SysWork *syswk);
-static int Box2Sequence_PokemonMoveEnd(Box2SysWork *syswk);
-static int Box2Sequence_OpenMenu(Box2SysWork *syswk);
-static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk);
-static int Box2Sequence_LeaveState(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMain(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMoveToBoxList(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMoveStart(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMovePartyStart(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMoveEnd(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMoveErrClose(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMovePartyOut(Box2SysWork *syswk);
-static int Box2Sequence_RangeStart(Box2SysWork *syswk);
-static int Box2Sequence_RangeMain(Box2SysWork *syswk);
-static int Box2Sequence_RangePartyOut(Box2SysWork *syswk);
-static int Box2Sequence_RangeMoveEnd(Box2SysWork *syswk);
-static int Box2Sequence_RangeMoveErrClose(Box2SysWork *syswk);
-static int Box2Sequence_RangePartyAway(Box2SysWork *syswk);
-static int Box2Sequence_RangePartyIn(Box2SysWork *syswk);
-static int Box2Sequence_RangePartyMain(Box2SysWork *syswk);
-static int Box2Sequence_RangePartySwitch(Box2SysWork *syswk);
-static int Box2Sequence_RangePartyClose(Box2SysWork *syswk);
-static int Box2Sequence_ArrangePartyOut(Box2SysWork *syswk);
-static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk);
-static int Box2Sequence_ArrangePartyAway(Box2SysWork *syswk);
-static int Box2Sequence_ArrangePartyMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_ArrangePartyMoveEnd(Box2SysWork *syswk);
-static int Box2Sequence_MovePartyIn(Box2SysWork *syswk);
-static int Box2Sequence_MovePartyMain(Box2SysWork *syswk);
-static int Box2Sequence_MovePartySwitch(Box2SysWork *syswk);
-static int Box2Sequence_MovePartyClose(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeBoxMoveEnd(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeBoxMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeBoxPartyOut(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeBoxPartyAway(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeBoxPartyMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeBoxPartyMoveEnd(Box2SysWork *syswk);
-static int Box2Sequence_SubProcReturn(Box2SysWork *syswk);
-static int Box2Sequence_WithdrawMain(Box2SysWork *syswk);
-static int Box2Sequence_WithdrawMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_WithdrawCheckParty(Box2SysWork *syswk);
-static int Box2Sequence_WithdrawTake(Box2SysWork *syswk);
-static int Box2Sequence_WithdrawEnd(Box2SysWork *syswk);
-static int Box2Sequence_DepositPartyMain(Box2SysWork *syswk);
-static int Box2Sequence_DepositPartyMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_DepositPartyReturn(Box2SysWork *syswk);
-static int Box2Sequence_DepositPickParty(Box2SysWork *syswk);
-static int Box2Sequence_DepositPickBox(Box2SysWork *syswk);
-static int Box2Sequence_DepositPut(Box2SysWork *syswk);
-static int Box2Sequence_DepositFullClose(Box2SysWork *syswk);
-static int Box2Sequence_DepositEnd(Box2SysWork *syswk);
-static int Box2Sequence_ItemMain(Box2SysWork *syswk);
-static int Box2Sequence_ItemMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_ItemToBag(Box2SysWork *syswk);
-static int Box2Sequence_ItemHideIcon(Box2SysWork *syswk);
-static int Box2Sequence_ItemBack(Box2SysWork *syswk);
-static int Box2Sequence_ItemBackToMenu(Box2SysWork *syswk);
-static int Box2Sequence_ItemPartyIn(Box2SysWork *syswk);
-static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk);
-static int Box2Sequence_ItemPartyAway(Box2SysWork *syswk);
-static int Box2Sequence_ItemDropKey(Box2SysWork *syswk);
-static int Box2Sequence_ItemDropTouch(Box2SysWork *syswk);
-static int Box2Sequence_ItemMailClose(Box2SysWork *syswk);
-static int Box2Sequence_ItemDropKeyPartyOut(Box2SysWork *syswk);
-static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk);
-static int Box2Sequence_ItemPartyMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk);
-static int Box2Sequence_ItemPartySwap(Box2SysWork *syswk);
-static int Box2Sequence_ItemPartyReturn(Box2SysWork *syswk);
-static int Box2Sequence_DreamWorldMain(Box2SysWork *syswk);
-static int Box2Sequence_DreamWorldMenuOpened(Box2SysWork *syswk);
-static int Box2Sequence_DreamWorldPick(Box2SysWork *syswk);
-static int Box2Sequence_DreamWorldMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_CallPokemonStatus(Box2SysWork *syswk);
-static int Box2Sequence_TakeItem(Box2SysWork *syswk);
-static int Box2Sequence_CallBoxSearch(Box2SysWork *syswk);
-static int Box2Sequence_SummaryReturn(Box2SysWork *syswk);
-static int Box2Sequence_NameInputReturn(Box2SysWork *syswk);
-static int Box2Sequence_BagReturn(Box2SysWork *syswk);
-static int Box2Sequence_BoxSearchReturn(Box2SysWork *syswk);
-static int Box2Sequence_GivenItemMessage(Box2SysWork *syswk);
-static int Box2Sequence_MarkingOpen(Box2SysWork *syswk);
-static int Box2Sequence_MarkingMain(Box2SysWork *syswk);
-static int Box2Sequence_MarkingClose(Box2SysWork *syswk);
-static int Box2Sequence_MarkingCursorMoveEnd(Box2SysWork *syswk);
-static int Box2Sequence_ReleaseCheck(Box2SysWork *syswk);
-static int Box2Sequence_ReleaseCheckMoves(Box2SysWork *syswk);
-static int Box2Sequence_ReleaseDo(Box2SysWork *syswk);
-static int Box2Sequence_ReleaseMoveLocked(Box2SysWork *syswk);
-static int Box2Sequence_BoxMenuOpen(Box2SysWork *syswk);
-static int Box2Sequence_BoxMenuMain(Box2SysWork *syswk);
-static int Box2Sequence_BoxMenuClose(Box2SysWork *syswk);
-static int Box2Sequence_BoxJumpOpen(Box2SysWork *syswk);
-static int Box2Sequence_BoxJumpMain(Box2SysWork *syswk);
-static int Box2Sequence_BoxJumpClose(Box2SysWork *syswk);
-static int Box2Sequence_BoxJumpReturn(Box2SysWork *syswk);
-static int Box2Sequence_WallpaperMenuOpen(Box2SysWork *syswk);
-static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk);
-static int Box2Sequence_WallpaperChange(Box2SysWork *syswk);
-static int Box2Sequence_CallNameInput(Box2SysWork *syswk);
-static int Box2Sequence_AskContinue(Box2SysWork *syswk);
-static int Box2Sequence_YesTakeItem(Box2SysWork *syswk);
-static int Box2Sequence_YesRelease(Box2SysWork *syswk);
-static int Box2Sequence_NoRelease(Box2SysWork *syswk);
-static int Box2Sequence_YesItemToBag(Box2SysWork *syswk);
-static int Box2Sequence_Leave(Box2SysWork *syswk);
-static int Box2Sequence_ReturnToMain(Box2SysWork *syswk);
-static int Box2Sequence_YesDreamWorldPick(Box2SysWork *syswk);
-static int Box2Sequence_NoDreamWorldPick(Box2SysWork *syswk);
-static int Box2Sequence_NoBackToMenu(Box2SysWork *syswk);
+static int Box2Sequence_Init(Box2SystemWork *syswk);
+static int Box2Sequence_Release(Box2SystemWork *syswk);
+static int Box2Sequence_Wipe(Box2SystemWork *syswk);
+static int Box2Sequence_PaletteFade(Box2SystemWork *syswk);
+static int Box2Sequence_Wait(Box2SystemWork *syswk);
+static int Box2Sequence_VFunction(Box2SystemWork *syswk);
+static int Box2Sequence_TrgWait(Box2SystemWork *syswk);
+static int Box2Sequence_YesNumber(Box2SystemWork *syswk);
+static int Box2Sequence_ButtonAnim(Box2SystemWork *syswk);
+static int Box2Sequence_SubProcCall(Box2SystemWork *syswk);
+static int Box2Sequence_SubProcMain(Box2SystemWork *syswk);
+static int Box2Sequence_Start(Box2SystemWork *syswk);
+static int Box2Sequence_StartWait(Box2SystemWork *syswk);
+static int Box2Sequence_PokemonMoveEnd(Box2SystemWork *syswk);
+static int Box2Sequence_OpenMenu(Box2SystemWork *syswk);
+static int Box2Sequence_BoxListScrollTouch(Box2SystemWork *syswk);
+static int Box2Sequence_LeaveState(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMain(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMoveToBoxList(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMoveStart(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMoveMain(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMovePartyStart(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMoveEnd(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMoveErrClose(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMovePartyOut(Box2SystemWork *syswk);
+static int Box2Sequence_RangeStart(Box2SystemWork *syswk);
+static int Box2Sequence_RangeMain(Box2SystemWork *syswk);
+static int Box2Sequence_RangePartyOut(Box2SystemWork *syswk);
+static int Box2Sequence_RangeMoveEnd(Box2SystemWork *syswk);
+static int Box2Sequence_RangeMoveErrClose(Box2SystemWork *syswk);
+static int Box2Sequence_RangePartyAway(Box2SystemWork *syswk);
+static int Box2Sequence_RangePartyIn(Box2SystemWork *syswk);
+static int Box2Sequence_RangePartyMain(Box2SystemWork *syswk);
+static int Box2Sequence_RangePartySwitch(Box2SystemWork *syswk);
+static int Box2Sequence_RangePartyClose(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangePartyOut(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangePartyMain(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangePartyAway(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangePartyMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangePartyMoveEnd(Box2SystemWork *syswk);
+static int Box2Sequence_MovePartyIn(Box2SystemWork *syswk);
+static int Box2Sequence_MovePartyMain(Box2SystemWork *syswk);
+static int Box2Sequence_MovePartySwitch(Box2SystemWork *syswk);
+static int Box2Sequence_MovePartyClose(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeBoxMain(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeBoxMoveEnd(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeBoxMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeBoxPartyOut(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeBoxPartyMain(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeBoxPartyAway(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeBoxPartyMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeBoxPartyMoveEnd(Box2SystemWork *syswk);
+static int Box2Sequence_SubProcReturn(Box2SystemWork *syswk);
+static int Box2Sequence_WithdrawMain(Box2SystemWork *syswk);
+static int Box2Sequence_WithdrawMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_WithdrawCheckParty(Box2SystemWork *syswk);
+static int Box2Sequence_WithdrawTake(Box2SystemWork *syswk);
+static int Box2Sequence_WithdrawEnd(Box2SystemWork *syswk);
+static int Box2Sequence_DepositPartyMain(Box2SystemWork *syswk);
+static int Box2Sequence_DepositPartyMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_DepositPartyReturn(Box2SystemWork *syswk);
+static int Box2Sequence_DepositPickParty(Box2SystemWork *syswk);
+static int Box2Sequence_DepositPickBox(Box2SystemWork *syswk);
+static int Box2Sequence_DepositPut(Box2SystemWork *syswk);
+static int Box2Sequence_DepositFullClose(Box2SystemWork *syswk);
+static int Box2Sequence_DepositEnd(Box2SystemWork *syswk);
+static int Box2Sequence_ItemMain(Box2SystemWork *syswk);
+static int Box2Sequence_ItemMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_ItemToBag(Box2SystemWork *syswk);
+static int Box2Sequence_ItemHideIcon(Box2SystemWork *syswk);
+static int Box2Sequence_ItemBack(Box2SystemWork *syswk);
+static int Box2Sequence_ItemBackToMenu(Box2SystemWork *syswk);
+static int Box2Sequence_ItemPartyIn(Box2SystemWork *syswk);
+static int Box2Sequence_ItemPartyOutMain(Box2SystemWork *syswk);
+static int Box2Sequence_ItemPartyAway(Box2SystemWork *syswk);
+static int Box2Sequence_ItemDropKey(Box2SystemWork *syswk);
+static int Box2Sequence_ItemDropTouch(Box2SystemWork *syswk);
+static int Box2Sequence_ItemMailClose(Box2SystemWork *syswk);
+static int Box2Sequence_ItemDropKeyPartyOut(Box2SystemWork *syswk);
+static int Box2Sequence_ItemPartyMain(Box2SystemWork *syswk);
+static int Box2Sequence_ItemPartyMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_ItemPartyDrop(Box2SystemWork *syswk);
+static int Box2Sequence_ItemPartySwap(Box2SystemWork *syswk);
+static int Box2Sequence_ItemPartyReturn(Box2SystemWork *syswk);
+static int Box2Sequence_DreamWorldMain(Box2SystemWork *syswk);
+static int Box2Sequence_DreamWorldMenuOpened(Box2SystemWork *syswk);
+static int Box2Sequence_DreamWorldPick(Box2SystemWork *syswk);
+static int Box2Sequence_DreamWorldMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_CallPokemonStatus(Box2SystemWork *syswk);
+static int Box2Sequence_TakeItem(Box2SystemWork *syswk);
+static int Box2Sequence_CallBoxSearch(Box2SystemWork *syswk);
+static int Box2Sequence_SummaryReturn(Box2SystemWork *syswk);
+static int Box2Sequence_NameInputReturn(Box2SystemWork *syswk);
+static int Box2Sequence_BagReturn(Box2SystemWork *syswk);
+static int Box2Sequence_BoxSearchReturn(Box2SystemWork *syswk);
+static int Box2Sequence_GivenItemMessage(Box2SystemWork *syswk);
+static int Box2Sequence_MarkingOpen(Box2SystemWork *syswk);
+static int Box2Sequence_MarkingMain(Box2SystemWork *syswk);
+static int Box2Sequence_MarkingClose(Box2SystemWork *syswk);
+static int Box2Sequence_MarkingCursorMoveEnd(Box2SystemWork *syswk);
+static int Box2Sequence_ReleaseCheck(Box2SystemWork *syswk);
+static int Box2Sequence_ReleaseCheckMoves(Box2SystemWork *syswk);
+static int Box2Sequence_ReleaseDo(Box2SystemWork *syswk);
+static int Box2Sequence_ReleaseMoveLocked(Box2SystemWork *syswk);
+static int Box2Sequence_BoxMenuOpen(Box2SystemWork *syswk);
+static int Box2Sequence_BoxMenuMain(Box2SystemWork *syswk);
+static int Box2Sequence_BoxMenuClose(Box2SystemWork *syswk);
+static int Box2Sequence_BoxJumpOpen(Box2SystemWork *syswk);
+static int Box2Sequence_BoxJumpMain(Box2SystemWork *syswk);
+static int Box2Sequence_BoxJumpClose(Box2SystemWork *syswk);
+static int Box2Sequence_BoxJumpReturn(Box2SystemWork *syswk);
+static int Box2Sequence_WallpaperMenuOpen(Box2SystemWork *syswk);
+static int Box2Sequence_WallpaperMenuMain(Box2SystemWork *syswk);
+static int Box2Sequence_WallpaperChange(Box2SystemWork *syswk);
+static int Box2Sequence_CallNameInput(Box2SystemWork *syswk);
+static int Box2Sequence_AskContinue(Box2SystemWork *syswk);
+static int Box2Sequence_YesTakeItem(Box2SystemWork *syswk);
+static int Box2Sequence_YesRelease(Box2SystemWork *syswk);
+static int Box2Sequence_NoRelease(Box2SystemWork *syswk);
+static int Box2Sequence_YesItemToBag(Box2SystemWork *syswk);
+static int Box2Sequence_Leave(Box2SystemWork *syswk);
+static int Box2Sequence_ReturnToMain(Box2SystemWork *syswk);
+static int Box2Sequence_YesDreamWorldPick(Box2SystemWork *syswk);
+static int Box2Sequence_NoDreamWorldPick(Box2SystemWork *syswk);
+static int Box2Sequence_NoBackToMenu(Box2SystemWork *syswk);
 
-static int Box2Sequence_Goto(Box2SysWork *syswk, int seq);
-static int Box2Sequence_WipeIn(Box2SysWork *syswk, int nextSequence);
-static int Box2Sequence_RunRequestedVFunction(Box2SysWork *syswk, int seq);
-static int Box2Sequence_PokemonMoveEndTo(Box2SysWork *syswk, int seq);
-static int Box2Sequence_OpenYesNumber(Box2SysWork *syswk, u32 type);
-static int Box2Sequence_AnimFrameButton(Box2SysWork *syswk, u32 frame, int seq);
-static int Box2Sequence_AnimActorButton(Box2SysWork *syswk, u32 id, u32 anim, int seq);
-static int Box2Sequence_AnimMarkButton(Box2SysWork *syswk, u32 button, int seq);
-static int Box2Sequence_WipeOutCallSubProc(Box2SysWork *syswk, u32 type);
-static int Box2Sequence_ArrangeGiveItemReturn(Box2SysWork *syswk);
-static int Box2Sequence_ItemGiveItemReturn(Box2SysWork *syswk);
-static int Box2Sequence_BattleBoxGiveItemReturn(Box2SysWork *syswk);
-static int Box2Sequence_WithdrawSummaryReturn(Box2SysWork *syswk);
-static int Box2Sequence_DepositSummaryReturn(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeSummaryReturn(Box2SysWork *syswk);
-static int Box2Sequence_BattleBoxSummaryReturn(Box2SysWork *syswk);
-static int Box2Sequence_ArrangeMoveSummaryReturn(Box2SysWork *syswk);
-static int Box2Sequence_BattleBoxMoveSummaryReturn(Box2SysWork *syswk);
-static int Box2Sequence_ScrollTrayLeft(Box2SysWork *syswk, u32 frameOut, int seq);
-static int Box2Sequence_ScrollTrayRight(Box2SysWork *syswk, u32 frameOut, int seq);
-static int Box2Sequence_ArrangePickUpTouched(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_ArrangePartyPickUpTouched(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_ArrangeBoxPartyPickUpTouched(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_DepositPickUpTouched(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_OpenPartyPokemonMenu(Box2SysWork *syswk, u32 pos, int seq);
-static int Box2Sequence_MovePartyPickUpTouched(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_WithdrawPickUpTouched(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_OpenPokemonMenu(Box2SysWork *syswk, u32 pos, int seq);
-static int Box2Sequence_ArrangePickUpKey(Box2SysWork *syswk, u32 pos);
-static void AllocPokemonMoveWork(Box2SysWork *syswk);
-static void FreePokemonMoveWork(Box2SysWork *syswk);
-static int Box2Sequence_ItemTakeTouched(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_ItemOpenMenu(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_ItemPartyOutTakeTouched(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_ItemPartyOutTakeKey(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_ItemDropHeldKey(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_ItemPartyTakeTouched(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_ItemPartyOpenMenu(Box2SysWork *syswk, u32 pos);
-static int Box2Sequence_MovePartyFrame(Box2SysWork *syswk, int seq);
-static int Box2Sequence_NextMoveMode(Box2SysWork *syswk, int seq);
-static int Box2Sequence_SetMoveMode(Box2SysWork *syswk, int seq);
+static int Box2Sequence_Goto(Box2SystemWork *syswk, int seq);
+static int Box2Sequence_WipeIn(Box2SystemWork *syswk, int nextSequence);
+static int Box2Sequence_RunRequestedVFunction(Box2SystemWork *syswk, int seq);
+static int Box2Sequence_PokemonMoveEndTo(Box2SystemWork *syswk, int seq);
+static int Box2Sequence_OpenYesNumber(Box2SystemWork *syswk, u32 type);
+static int Box2Sequence_AnimFrameButton(Box2SystemWork *syswk, u32 frame, int seq);
+static int Box2Sequence_AnimActorButton(Box2SystemWork *syswk, u32 id, u32 anim, int seq);
+static int Box2Sequence_AnimMarkButton(Box2SystemWork *syswk, u32 button, int seq);
+static int Box2Sequence_WipeOutCallSubProc(Box2SystemWork *syswk, u32 type);
+static int Box2Sequence_ArrangeGiveItemReturn(Box2SystemWork *syswk);
+static int Box2Sequence_ItemGiveItemReturn(Box2SystemWork *syswk);
+static int Box2Sequence_BattleBoxGiveItemReturn(Box2SystemWork *syswk);
+static int Box2Sequence_WithdrawSummaryReturn(Box2SystemWork *syswk);
+static int Box2Sequence_DepositSummaryReturn(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeSummaryReturn(Box2SystemWork *syswk);
+static int Box2Sequence_BattleBoxSummaryReturn(Box2SystemWork *syswk);
+static int Box2Sequence_ArrangeMoveSummaryReturn(Box2SystemWork *syswk);
+static int Box2Sequence_BattleBoxMoveSummaryReturn(Box2SystemWork *syswk);
+static int Box2Sequence_ScrollTrayLeft(Box2SystemWork *syswk, u32 frameOut, int seq);
+static int Box2Sequence_ScrollTrayRight(Box2SystemWork *syswk, u32 frameOut, int seq);
+static int Box2Sequence_ArrangePickUpTouched(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_ArrangePartyPickUpTouched(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_ArrangeBoxPartyPickUpTouched(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_DepositPickUpTouched(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_OpenPartyPokemonMenu(Box2SystemWork *syswk, u32 pos, int seq);
+static int Box2Sequence_MovePartyPickUpTouched(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_WithdrawPickUpTouched(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_OpenPokemonMenu(Box2SystemWork *syswk, u32 pos, int seq);
+static int Box2Sequence_ArrangePickUpKey(Box2SystemWork *syswk, u32 pos);
+static void AllocPokemonMoveWork(Box2SystemWork *syswk);
+static void FreePokemonMoveWork(Box2SystemWork *syswk);
+static int Box2Sequence_ItemTakeTouched(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_ItemOpenMenu(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_ItemPartyOutTakeTouched(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_ItemPartyOutTakeKey(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_ItemDropHeldKey(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_ItemPartyTakeTouched(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_ItemPartyOpenMenu(Box2SystemWork *syswk, u32 pos);
+static int Box2Sequence_MovePartyFrame(Box2SystemWork *syswk, int seq);
+static int Box2Sequence_NextMoveMode(Box2SystemWork *syswk, int seq);
+static int Box2Sequence_SetMoveMode(Box2SystemWork *syswk, int seq);
 
-static int Box2Sequence_MovePickUpTouched(Box2SysWork *syswk, u32 pos, int seq);
-static int Box2Sequence_MoveDropKey(Box2SysWork *syswk, u32 pos, int seq);
-static int Box2Sequence_ScrollToPickedBox(Box2SysWork *syswk, int seq);
-static void AllocBoxListDragWork(Box2SysWork *syswk);
-static int Box2Sequence_MovePartyFrameTo(Box2SysWork *syswk, int seq);
-static int Box2Sequence_RangePickUpTouched(Box2SysWork *syswk, int seq);
-static int Box2Sequence_MovePickUpKey(Box2SysWork *syswk, u32 pos, int seq);
-static int Box2Sequence_RangePickUpKey(Box2SysWork *syswk, u32 pos, int seq);
-static int Box2Sequence_RangeDropKey(Box2SysWork *syswk, u32 pos, int seq);
-static u32 GetDepositBlock(Box2SysWork *syswk);
-static void AllocItemMoveWork(Box2SysWork *syswk);
-static void FreeItemMoveWork(Box2SysWork *syswk);
-static void PutPartyLeft(Box2SysWork *syswk);
-static void PutPartyRight(Box2SysWork *syswk);
-static void ToggleMark(Box2SysWork *syswk, u32 mark);
-static int Box2Sequence_PickWallpaper(Box2SysWork *syswk, u32 pos);
-static void DimActorsForContinuePrompt(Box2SysWork *syswk);
-static void CancelRange(Box2SysWork *syswk);
-static void SortRangeEnds(Box2SysWork *syswk);
+static int Box2Sequence_MovePickUpTouched(Box2SystemWork *syswk, u32 pos, int seq);
+static int Box2Sequence_MoveDropKey(Box2SystemWork *syswk, u32 pos, int seq);
+static int Box2Sequence_ScrollToPickedBox(Box2SystemWork *syswk, int seq);
+static void AllocBoxListDragWork(Box2SystemWork *syswk);
+static int Box2Sequence_MovePartyFrameTo(Box2SystemWork *syswk, int seq);
+static int Box2Sequence_RangePickUpTouched(Box2SystemWork *syswk, int seq);
+static int Box2Sequence_MovePickUpKey(Box2SystemWork *syswk, u32 pos, int seq);
+static int Box2Sequence_RangePickUpKey(Box2SystemWork *syswk, u32 pos, int seq);
+static int Box2Sequence_RangeDropKey(Box2SystemWork *syswk, u32 pos, int seq);
+static u32 GetDepositBlock(Box2SystemWork *syswk);
+static void AllocItemMoveWork(Box2SystemWork *syswk);
+static void FreeItemMoveWork(Box2SystemWork *syswk);
+static void PutPartyLeft(Box2SystemWork *syswk);
+static void PutPartyRight(Box2SystemWork *syswk);
+static void ToggleMark(Box2SystemWork *syswk, u32 mark);
+static int Box2Sequence_PickWallpaper(Box2SystemWork *syswk, u32 pos);
+static void DimActorsForContinuePrompt(Box2SystemWork *syswk);
+static void CancelRange(Box2SystemWork *syswk);
+static void SortRangeEnds(Box2SystemWork *syswk);
 
 // The menus' items: a message and whether the item closes the menu. MWCC sorts static data by size, unstably, so
 // tables of one size are declared in the order that lays them out as the ROM has them
@@ -589,7 +589,7 @@ static const Box2YesNoFuncs sYesNoFuncs[] = {
 
 // clang-format on
 
-BOOL Box2Sequence_Main(Box2SysWork *syswk, u32 *seq) {
+BOOL Box2Sequence_Main(Box2SystemWork *syswk, u32 *seq) {
     if (syswk->app == NULL || syswk->app->printQueue == NULL || PrintQueue_IsEmpty(syswk->app->printQueue) != FALSE) {
         if (syswk->app != NULL) {
             Box2Bmp_FlushTrayName(syswk);
@@ -607,7 +607,7 @@ BOOL Box2Sequence_Main(Box2SysWork *syswk, u32 *seq) {
     return TRUE;
 }
 
-static int Box2Sequence_Init(Box2SysWork *syswk) {
+static int Box2Sequence_Init(Box2SystemWork *syswk) {
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_BGSystemSetEnabledBGsA(0);
     GFL_BGSystemSetEnabledBGsB(0);
@@ -642,7 +642,7 @@ static int Box2Sequence_Init(Box2SysWork *syswk) {
     return syswk->nextSequence;
 }
 
-static int Box2Sequence_Release(Box2SysWork *syswk) {
+static int Box2Sequence_Release(Box2SystemWork *syswk) {
     Box2Main_ExitVBlank(syswk);
     Box2Main_ExitYesNumber(syswk);
     Box2Ui_DeleteCursor(syswk);
@@ -666,21 +666,21 @@ static int Box2Sequence_Release(Box2SysWork *syswk) {
     return syswk->nextSequence;
 }
 
-static int Box2Sequence_Wipe(Box2SysWork *syswk) {
+static int Box2Sequence_Wipe(Box2SystemWork *syswk) {
     if (GFL_WipeIsFinished() == TRUE) {
         return syswk->app->wipeSequence;
     }
     return BOX2_SEQUENCE_WIPE;
 }
 
-static int Box2Sequence_PaletteFade(Box2SysWork *syswk) {
+static int Box2Sequence_PaletteFade(Box2SystemWork *syswk) {
     if (PaletteFade_GetActiveMask(syswk->app->paletteFade) == FALSE) {
         return syswk->nextSequence;
     }
     return BOX2_SEQUENCE_PALETTE_FADE;
 }
 
-static int Box2Sequence_Wait(Box2SysWork *syswk) {
+static int Box2Sequence_Wait(Box2SystemWork *syswk) {
     if (syswk->app->wait == 0) {
         return syswk->nextSequence;
     }
@@ -688,7 +688,7 @@ static int Box2Sequence_Wait(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_WAIT;
 }
 
-static int Box2Sequence_VFunction(Box2SysWork *syswk) {
+static int Box2Sequence_VFunction(Box2SystemWork *syswk) {
     if (syswk->app->vfunk.func != NULL && syswk->app->vfunk.func(syswk) == FALSE) {
         syswk->app->vfunk.func = NULL;
         return syswk->app->vfuncNextSequence;
@@ -696,7 +696,7 @@ static int Box2Sequence_VFunction(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_VFUNC;
 }
 
-static int Box2Sequence_TrgWait(Box2SysWork *syswk) {
+static int Box2Sequence_TrgWait(Box2SystemWork *syswk) {
     if (GFL_HIDIsTouchPressed() == TRUE) {
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         GCTX_HIDSetUsingTouch(TRUE);
@@ -710,7 +710,7 @@ static int Box2Sequence_TrgWait(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_TRGWAIT;
 }
 
-static int Box2Sequence_YesNumber(Box2SysWork *syswk) {
+static int Box2Sequence_YesNumber(Box2SystemWork *syswk) {
     u32 select;
 
     AppTaskMenu_Update(syswk->app->yesNoMenu);
@@ -726,19 +726,19 @@ static int Box2Sequence_YesNumber(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_YESNO;
 }
 
-static int Box2Sequence_ButtonAnim(Box2SysWork *syswk) {
+static int Box2Sequence_ButtonAnim(Box2SystemWork *syswk) {
     if (Box2Main_ButtonAnimMain(syswk) == FALSE) {
         return syswk->nextSequence;
     }
     return BOX2_SEQUENCE_BUTTON_ANIM;
 }
 
-static int Box2Sequence_SubProcCall(Box2SysWork *syswk) {
+static int Box2Sequence_SubProcCall(Box2SystemWork *syswk) {
     sSubProcs[syswk->subProcType].call(syswk);
     return BOX2_SEQUENCE_SUBPROC_MAIN;
 }
 
-static int Box2Sequence_SubProcMain(Box2SysWork *syswk) {
+static int Box2Sequence_SubProcMain(Box2SystemWork *syswk) {
     if (syswk->procManagerResult != TRUE) {
         sSubProcs[syswk->subProcType].exit(syswk);
         syswk->nextSequence = sSubProcs[syswk->subProcType].nextSequence;
@@ -747,7 +747,7 @@ static int Box2Sequence_SubProcMain(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_SUBPROC_MAIN;
 }
 
-static int Box2Sequence_Start(Box2SysWork *syswk) {
+static int Box2Sequence_Start(Box2SystemWork *syswk) {
     GFL_SoundSEPlay(SEQ_SE_PC_LOGIN);
     switch (syswk->param->mode) {
     case BOX2_MODE_DEPOSIT:
@@ -798,14 +798,14 @@ static int Box2Sequence_Start(Box2SysWork *syswk) {
     return Box2Sequence_StartWait(syswk);
 }
 
-static int Box2Sequence_StartWait(Box2SysWork *syswk) {
+static int Box2Sequence_StartWait(Box2SystemWork *syswk) {
     if (PrintQueue_IsEmpty(syswk->app->printQueue) == FALSE) {
         return BOX2_SEQUENCE_START_WAIT;
     }
     return Box2Sequence_WipeOut(syswk, syswk->app->messageNextSequence);
 }
 
-static int Box2Sequence_PokemonMoveEnd(Box2SysWork *syswk) {
+static int Box2Sequence_PokemonMoveEnd(Box2SystemWork *syswk) {
     GFL_HeapFree(syswk->app->vfunk.work);
     if (syswk->app->menuMessagePending == 1) {
         if (syswk->param->mode == BOX2_MODE_MOVE_ITEMS) {
@@ -822,7 +822,7 @@ static int Box2Sequence_PokemonMoveEnd(Box2SysWork *syswk) {
     return syswk->nextSequence;
 }
 
-static int Box2Sequence_OpenMenu(Box2SysWork *syswk) {
+static int Box2Sequence_OpenMenu(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_OPEN_MENU_SHOW_MENU:
         switch (syswk->param->mode) {
@@ -907,7 +907,7 @@ static int Box2Sequence_OpenMenu(Box2SysWork *syswk) {
 }
 
 // Scrolls the box list by touch
-static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
+static int Box2Sequence_BoxListScrollTouch(Box2SystemWork *syswk) {
     u32 x, y;
     Box2BoxListDrag *data;
     u32 oldY;
@@ -978,12 +978,12 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH;
 }
 
-static int Box2Sequence_LeaveState(Box2SysWork *syswk) {
+static int Box2Sequence_LeaveState(Box2SystemWork *syswk) {
     return Box2Sequence_Leave(syswk);
 }
 
 // The arrangement's main state: waits for a touch or for the cursor to pick something
-static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMain(Box2SystemWork *syswk) {
     u32 res;
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
@@ -1173,7 +1173,7 @@ static int Box2Sequence_ArrangeMain(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_ARRANGE_MAIN;
 }
 
-static int Box2Sequence_ArrangeMoveToBoxList(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMoveToBoxList(Box2SystemWork *syswk) {
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
     CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BOXLIST_POSITION);
@@ -1185,7 +1185,7 @@ static int Box2Sequence_ArrangeMoveToBoxList(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_ARRANGE_MAIN;
 }
 
-static int Box2Sequence_ArrangeMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMenuClose(Box2SystemWork *syswk) {
     Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -1195,7 +1195,7 @@ static int Box2Sequence_ArrangeMenuClose(Box2SysWork *syswk) {
                                      Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_ARRANGE_MAIN));
 }
 
-static int Box2Sequence_ArrangeMoveStart(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMoveStart(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_START_BOX_MOVE_CLOSE_MENU:
         if (Box2Frame_IsBoxListIn(syswk->app->bgWindowFrame) == FALSE) {
@@ -1252,13 +1252,13 @@ static int Box2Sequence_ArrangeMoveStart(Box2SysWork *syswk) {
 }
 
 // Sets the held Pokémon's position and tray
-static inline void Box2Sequence_SetGetPosition(Box2SysWork *syswk, u8 pos, u8 tray) {
+static inline void Box2Sequence_SetGetPosition(Box2SystemWork *syswk, u8 pos, u8 tray) {
     syswk->pos = pos;
     syswk->getTray = tray;
 }
 
 // Moving Pokémon: waits for a touch or for the cursor to pick one
-static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMoveMain(Box2SystemWork *syswk) {
     u32 x, y;
     u32 res;
 
@@ -1515,7 +1515,7 @@ static int Box2Sequence_ArrangeMoveMain(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_ARRANGE_MOVE_MAIN;
 }
 
-static int Box2Sequence_ArrangeMovePartyStart(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMovePartyStart(Box2SystemWork *syswk) {
     u8 pos;
 
     switch (syswk->app->subSequence) {
@@ -1560,7 +1560,7 @@ static int Box2Sequence_ArrangeMovePartyStart(Box2SysWork *syswk) {
 }
 
 // After a move: puts the cursor back, and says why a move failed
-static int Box2Sequence_ArrangeMoveEnd(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMoveEnd(Box2SystemWork *syswk) {
     u8 pos;
     u8 n;
 
@@ -1661,7 +1661,7 @@ static int Box2Sequence_ArrangeMoveEnd(Box2SysWork *syswk) {
 }
 
 // Closes the message about a move that failed
-static int Box2Sequence_ArrangeMoveErrClose(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMoveErrClose(Box2SystemWork *syswk) {
     if (Box2Sequence_TrgWait(syswk) == BOX2_SEQUENCE_TRGWAIT) {
         return BOX2_SEQUENCE_ARRANGE_MOVE_ERR_CLOSE;
     }
@@ -1681,7 +1681,7 @@ static int Box2Sequence_ArrangeMoveErrClose(Box2SysWork *syswk) {
     return syswk->nextSequence;
 }
 
-static int Box2Sequence_ArrangeMovePartyOut(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMovePartyOut(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_MOVE_TO_PARTY_CLOSE_BOX_LIST:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
@@ -1715,7 +1715,7 @@ static int Box2Sequence_ArrangeMovePartyOut(Box2SysWork *syswk) {
 }
 
 // Starts picking a range
-static int Box2Sequence_RangeStart(Box2SysWork *syswk) {
+static int Box2Sequence_RangeStart(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_START_BOX_MOVE_CLOSE_MENU:
         syswk->fromMenu = 0;
@@ -1763,7 +1763,7 @@ static int Box2Sequence_RangeStart(Box2SysWork *syswk) {
 }
 
 // Picking a range: waits for a touch or for the cursor to pick or drop one
-static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
+static int Box2Sequence_RangeMain(Box2SystemWork *syswk) {
     u32 x, y;
     u32 res;
 
@@ -2144,7 +2144,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
 }
 
 // Range mode: brings the party's frame out
-static int Box2Sequence_RangePartyOut(Box2SysWork *syswk) {
+static int Box2Sequence_RangePartyOut(Box2SystemWork *syswk) {
     u8 pos;
 
     switch (syswk->app->subSequence) {
@@ -2189,7 +2189,7 @@ static int Box2Sequence_RangePartyOut(Box2SysWork *syswk) {
 }
 
 // After a move in range mode: puts the cursor back, and says why a move failed
-static int Box2Sequence_RangeMoveEnd(Box2SysWork *syswk) {
+static int Box2Sequence_RangeMoveEnd(Box2SystemWork *syswk) {
     u8 pos;
     u8 n;
 
@@ -2291,7 +2291,7 @@ static int Box2Sequence_RangeMoveEnd(Box2SysWork *syswk) {
 }
 
 // Closes the message about a move in range mode that failed
-static int Box2Sequence_RangeMoveErrClose(Box2SysWork *syswk) {
+static int Box2Sequence_RangeMoveErrClose(Box2SystemWork *syswk) {
     if (Box2Sequence_TrgWait(syswk) == BOX2_SEQUENCE_TRGWAIT) {
         return BOX2_SEQUENCE_RANGE_MOVE_ERR_CLOSE;
     }
@@ -2312,7 +2312,7 @@ static int Box2Sequence_RangeMoveErrClose(Box2SysWork *syswk) {
 }
 
 // Range mode: puts the party's frame away
-static int Box2Sequence_RangePartyAway(Box2SysWork *syswk) {
+static int Box2Sequence_RangePartyAway(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_MOVE_TO_PARTY_CLOSE_BOX_LIST:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
@@ -2350,7 +2350,7 @@ static int Box2Sequence_RangePartyAway(Box2SysWork *syswk) {
 }
 
 // Range mode: brings the party's frame in and puts the menu away
-static int Box2Sequence_RangePartyIn(Box2SysWork *syswk) {
+static int Box2Sequence_RangePartyIn(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_IN_PREPARE:
         syswk->fromMenu = 0;
@@ -2423,7 +2423,7 @@ static int Box2Sequence_RangePartyIn(Box2SysWork *syswk) {
 }
 
 // Picking a range with the party out: waits for a touch or for the cursor to pick or drop one
-static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
+static int Box2Sequence_RangePartyMain(Box2SystemWork *syswk) {
     u32 i;
     u32 res;
 
@@ -2822,7 +2822,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
 }
 
 // Range mode: puts the party's frame away or out
-static int Box2Sequence_RangePartySwitch(Box2SysWork *syswk) {
+static int Box2Sequence_RangePartySwitch(Box2SystemWork *syswk) {
     u8 pos;
 
     switch (syswk->app->subSequence) {
@@ -2884,7 +2884,7 @@ static int Box2Sequence_RangePartySwitch(Box2SysWork *syswk) {
 }
 
 // Range mode: closes the party's frame
-static int Box2Sequence_RangePartyClose(Box2SysWork *syswk) {
+static int Box2Sequence_RangePartyClose(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_CLOSE_CLOSE_PARTY:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
@@ -2910,7 +2910,7 @@ static int Box2Sequence_RangePartyClose(Box2SysWork *syswk) {
 }
 
 // Brings the party's frame out
-static int Box2Sequence_ArrangePartyOut(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangePartyOut(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_MENU_PARTY_OUT_OPEN_PARTY:
         Box2Main_PokemonSelectOff(syswk);
@@ -2942,7 +2942,7 @@ static int Box2Sequence_ArrangePartyOut(Box2SysWork *syswk) {
 }
 
 // The party's main state: waits for a touch or for the cursor to pick something
-static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangePartyMain(Box2SystemWork *syswk) {
     u32 res;
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
@@ -3103,7 +3103,7 @@ static int Box2Sequence_ArrangePartyMain(Box2SysWork *syswk) {
 }
 
 // Puts the party's frame away
-static int Box2Sequence_ArrangePartyAway(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangePartyAway(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_MENU_PARTY_AWAY_CLOSE_PARTY:
         Box2Main_PokemonSelectOff(syswk);
@@ -3130,7 +3130,7 @@ static int Box2Sequence_ArrangePartyAway(Box2SysWork *syswk) {
 }
 
 // Closes the party's menu
-static int Box2Sequence_ArrangePartyMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangePartyMenuClose(Box2SystemWork *syswk) {
     Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -3141,7 +3141,7 @@ static int Box2Sequence_ArrangePartyMenuClose(Box2SysWork *syswk) {
 }
 
 // After a move in the party
-static int Box2Sequence_ArrangePartyMoveEnd(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangePartyMoveEnd(Box2SystemWork *syswk) {
     GFL_SoundSEPlay(SEQ_SE_SYS_40);
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
@@ -3155,7 +3155,7 @@ static int Box2Sequence_ArrangePartyMoveEnd(Box2SysWork *syswk) {
 }
 
 // Moving Pokémon with the party out: brings the party's frame in
-static int Box2Sequence_MovePartyIn(Box2SysWork *syswk) {
+static int Box2Sequence_MovePartyIn(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_IN_PREPARE:
         if (Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == TRUE) {
@@ -3245,7 +3245,7 @@ static int Box2Sequence_MovePartyIn(Box2SysWork *syswk) {
 }
 
 // Moving Pokémon with the party out: waits for a touch or for the cursor to pick one
-static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
+static int Box2Sequence_MovePartyMain(Box2SystemWork *syswk) {
     u32 res;
 
     if (syswk->moveDone == 1) {
@@ -3458,7 +3458,7 @@ static int Box2Sequence_MovePartyMain(Box2SysWork *syswk) {
 }
 
 // Moving Pokémon with the party out: puts the party's frame away or out
-static int Box2Sequence_MovePartySwitch(Box2SysWork *syswk) {
+static int Box2Sequence_MovePartySwitch(Box2SystemWork *syswk) {
     u8 pos;
 
     switch (syswk->app->subSequence) {
@@ -3519,7 +3519,7 @@ static int Box2Sequence_MovePartySwitch(Box2SysWork *syswk) {
 }
 
 // Moving Pokémon: closes the party's frame
-static int Box2Sequence_MovePartyClose(Box2SysWork *syswk) {
+static int Box2Sequence_MovePartyClose(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_QUICK_PARTY_CLOSE_CLOSE_PARTY:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
@@ -3545,7 +3545,7 @@ static int Box2Sequence_MovePartyClose(Box2SysWork *syswk) {
 }
 
 // The box's main state while the party is out of the way: waits for a touch or for the cursor to pick something
-static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeBoxMain(Box2SystemWork *syswk) {
     u32 res;
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
@@ -3726,7 +3726,7 @@ static int Box2Sequence_ArrangeBoxMain(Box2SysWork *syswk) {
 }
 
 // After a move while the party is out of the way
-static int Box2Sequence_ArrangeBoxMoveEnd(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeBoxMoveEnd(Box2SystemWork *syswk) {
     GFL_SoundSEPlay(SEQ_SE_SYS_40);
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
@@ -3739,7 +3739,7 @@ static int Box2Sequence_ArrangeBoxMoveEnd(Box2SysWork *syswk) {
 }
 
 // Closes the menu while the party is out of the way
-static int Box2Sequence_ArrangeBoxMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeBoxMenuClose(Box2SystemWork *syswk) {
     Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -3750,7 +3750,7 @@ static int Box2Sequence_ArrangeBoxMenuClose(Box2SysWork *syswk) {
 }
 
 // Brings the party's frame out from the box's main state
-static int Box2Sequence_ArrangeBoxPartyOut(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeBoxPartyOut(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_MENU_PARTY_OUT_OPEN_PARTY:
         Box2Main_PokemonSelectOff(syswk);
@@ -3775,7 +3775,7 @@ static int Box2Sequence_ArrangeBoxPartyOut(Box2SysWork *syswk) {
 }
 
 // The party's main state from the box's main state: waits for a touch or for the cursor to pick something
-static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeBoxPartyMain(Box2SystemWork *syswk) {
     u32 res;
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
@@ -3927,7 +3927,7 @@ static int Box2Sequence_ArrangeBoxPartyMain(Box2SysWork *syswk) {
 }
 
 // Puts the party's frame away, back to the box's main state
-static int Box2Sequence_ArrangeBoxPartyAway(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeBoxPartyAway(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_MENU_PARTY_AWAY_CLOSE_PARTY:
         Box2Main_PokemonSelectOff(syswk);
@@ -3949,7 +3949,7 @@ static int Box2Sequence_ArrangeBoxPartyAway(Box2SysWork *syswk) {
 }
 
 // Closes the party's menu, from the box's main state
-static int Box2Sequence_ArrangeBoxPartyMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeBoxPartyMenuClose(Box2SystemWork *syswk) {
     Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -3960,7 +3960,7 @@ static int Box2Sequence_ArrangeBoxPartyMenuClose(Box2SysWork *syswk) {
 }
 
 // After a move in the party, from the box's main state
-static int Box2Sequence_ArrangeBoxPartyMoveEnd(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeBoxPartyMoveEnd(Box2SystemWork *syswk) {
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
     CursorMove_SetPosition(syswk->app->cursorMove, BOX2_BATTLE_BOX_PARTY_INPUT_MOVE);
@@ -3972,7 +3972,7 @@ static int Box2Sequence_ArrangeBoxPartyMoveEnd(Box2SysWork *syswk) {
 }
 
 // Back from a sub process to the box's main state or the party
-static int Box2Sequence_SubProcReturn(Box2SysWork *syswk) {
+static int Box2Sequence_SubProcReturn(Box2SystemWork *syswk) {
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE_TALL);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Main_PutMessageFrame(syswk);
@@ -3992,7 +3992,7 @@ static int Box2Sequence_SubProcReturn(Box2SysWork *syswk) {
 }
 
 // The box's main state in the withdraw mode: waits for a touch or for the cursor to pick something
-static int Box2Sequence_WithdrawMain(Box2SysWork *syswk) {
+static int Box2Sequence_WithdrawMain(Box2SystemWork *syswk) {
     u32 res;
 
     res = Box2Ui_GetTrayPokemonTrigger();
@@ -4134,7 +4134,7 @@ static int Box2Sequence_WithdrawMain(Box2SysWork *syswk) {
 }
 
 // Closes the menu in the withdraw mode
-static int Box2Sequence_WithdrawMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_WithdrawMenuClose(Box2SystemWork *syswk) {
     Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -4144,7 +4144,7 @@ static int Box2Sequence_WithdrawMenuClose(Box2SysWork *syswk) {
 }
 
 // Withdraw mode: closes the menu before taking a Pokémon into the party, unless it is full
-static int Box2Sequence_WithdrawCheckParty(Box2SysWork *syswk) {
+static int Box2Sequence_WithdrawCheckParty(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_WITHDRAW_CHECK_CLOSE_MENU:
         Box2Obj_ShowCursor(syswk, FALSE);
@@ -4166,7 +4166,7 @@ static int Box2Sequence_WithdrawCheckParty(Box2SysWork *syswk) {
 }
 
 // Withdraw mode: takes a Pokémon into the party
-static int Box2Sequence_WithdrawTake(Box2SysWork *syswk) {
+static int Box2Sequence_WithdrawTake(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_WITHDRAW_TAKE_OPEN_PARTY:
         GFL_SoundSEPlay(SEQ_SE_SYS_42);
@@ -4202,7 +4202,7 @@ static int Box2Sequence_WithdrawTake(Box2SysWork *syswk) {
 }
 
 // Withdraw mode: after a Pokémon was taken into the party
-static int Box2Sequence_WithdrawEnd(Box2SysWork *syswk) {
+static int Box2Sequence_WithdrawEnd(Box2SystemWork *syswk) {
     Box2PokemonMoveWork *data = syswk->app->vfunk.work;
     u32 pos = data->getPosition;
 
@@ -4220,7 +4220,7 @@ static int Box2Sequence_WithdrawEnd(Box2SysWork *syswk) {
 }
 
 // The party's main state in the deposit mode: waits for a touch or for the cursor to pick something
-static int Box2Sequence_DepositPartyMain(Box2SysWork *syswk) {
+static int Box2Sequence_DepositPartyMain(Box2SystemWork *syswk) {
     u32 res;
 
     res = Box2Ui_GetLeftPartyPokemonTrigger();
@@ -4336,7 +4336,7 @@ static int Box2Sequence_DepositPartyMain(Box2SysWork *syswk) {
 }
 
 // Closes the party's menu in the deposit mode
-static int Box2Sequence_DepositPartyMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_DepositPartyMenuClose(Box2SystemWork *syswk) {
     Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -4346,7 +4346,7 @@ static int Box2Sequence_DepositPartyMenuClose(Box2SysWork *syswk) {
 }
 
 // Back to the party's main state in the deposit mode
-static int Box2Sequence_DepositPartyReturn(Box2SysWork *syswk) {
+static int Box2Sequence_DepositPartyReturn(Box2SystemWork *syswk) {
     CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
     Box2Ui_PlaceCursorActor(syswk, syswk->pos - BOX2_PARTY_POSITION);
     Box2Obj_ShowCursor(syswk, TRUE);
@@ -4356,7 +4356,7 @@ static int Box2Sequence_DepositPartyReturn(Box2SysWork *syswk) {
 }
 
 // Deposit mode: picks a Pokémon of the party up to deposit it, unless it can't leave the party
-static int Box2Sequence_DepositPickParty(Box2SysWork *syswk) {
+static int Box2Sequence_DepositPickParty(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_DEPOSIT_PICK_CLOSE_MENU:
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
@@ -4414,7 +4414,7 @@ static int Box2Sequence_DepositPickParty(Box2SysWork *syswk) {
 }
 
 // Deposit mode: picks the box to deposit the Pokémon in
-static int Box2Sequence_DepositPickBox(Box2SysWork *syswk) {
+static int Box2Sequence_DepositPickBox(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (res == CURSORMOVE_NONE) {
@@ -4481,7 +4481,7 @@ static int Box2Sequence_DepositPickBox(Box2SysWork *syswk) {
 }
 
 // Deposit mode: deposits the Pokémon in the picked box, or puts it back in the party
-static int Box2Sequence_DepositPut(Box2SysWork *syswk) {
+static int Box2Sequence_DepositPut(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_DEPOSIT_PUT_POSITION_CURSOR:
         if (syswk->app->pokemonPutKey == BOX2_GET_NONE) {
@@ -4540,7 +4540,7 @@ static int Box2Sequence_DepositPut(Box2SysWork *syswk) {
 }
 
 // Deposit mode: closes the message about a full box
-static int Box2Sequence_DepositFullClose(Box2SysWork *syswk) {
+static int Box2Sequence_DepositFullClose(Box2SystemWork *syswk) {
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
     Box2Bmp_PrintPokemonMoveMessage(syswk, 0, BOX2_POKEMOVE_MESSAGE_WHICH_BOX, BOX2_WINDOW_DEPOSIT_PROMPT);
@@ -4549,7 +4549,7 @@ static int Box2Sequence_DepositFullClose(Box2SysWork *syswk) {
 }
 
 // Deposit mode: after a deposit
-static int Box2Sequence_DepositEnd(Box2SysWork *syswk) {
+static int Box2Sequence_DepositEnd(Box2SystemWork *syswk) {
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
     Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
@@ -4566,7 +4566,7 @@ static int Box2Sequence_DepositEnd(Box2SysWork *syswk) {
 }
 
 // The item arrangement's main state: waits for a touch or for the cursor to pick something
-static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
+static int Box2Sequence_ItemMain(Box2SystemWork *syswk) {
     u32 res;
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
@@ -4736,7 +4736,7 @@ static int Box2Sequence_ItemMain(Box2SysWork *syswk) {
 }
 
 // The item arrangement: closes the menu
-static int Box2Sequence_ItemMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_ItemMenuClose(Box2SystemWork *syswk) {
     Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -4747,7 +4747,7 @@ static int Box2Sequence_ItemMenuClose(Box2SysWork *syswk) {
 }
 
 // The item arrangement: puts the held item in the bag
-static int Box2Sequence_ItemToBag(Box2SysWork *syswk) {
+static int Box2Sequence_ItemToBag(Box2SystemWork *syswk) {
     if (Box2Obj_IsAnimActive(syswk->app, BOX2_ACTOR_ITEM_ICON) == TRUE) {
         return BOX2_SEQUENCE_ITEM_TO_BAG;
     }
@@ -4767,7 +4767,7 @@ static int Box2Sequence_ItemToBag(Box2SysWork *syswk) {
 }
 
 // The item arrangement: hides the item icon
-static int Box2Sequence_ItemHideIcon(Box2SysWork *syswk) {
+static int Box2Sequence_ItemHideIcon(Box2SystemWork *syswk) {
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
@@ -4780,7 +4780,7 @@ static int Box2Sequence_ItemHideIcon(Box2SysWork *syswk) {
 }
 
 // The item arrangement: back to the box's or the party's main state
-static int Box2Sequence_ItemBack(Box2SysWork *syswk) {
+static int Box2Sequence_ItemBack(Box2SystemWork *syswk) {
     int seq;
 
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -4802,7 +4802,7 @@ static int Box2Sequence_ItemBack(Box2SysWork *syswk) {
 }
 
 // The item arrangement: back to the main state with the cursor on the menu's button
-static int Box2Sequence_ItemBackToMenu(Box2SysWork *syswk) {
+static int Box2Sequence_ItemBackToMenu(Box2SystemWork *syswk) {
     u32 pos = 37;
 
     if (syswk->app->getItem != 0) {
@@ -4816,7 +4816,7 @@ static int Box2Sequence_ItemBackToMenu(Box2SysWork *syswk) {
 }
 
 // The item arrangement: brings the party's frame in
-static int Box2Sequence_ItemPartyIn(Box2SysWork *syswk) {
+static int Box2Sequence_ItemPartyIn(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_ITEM_PARTY_IN_PREPARE:
         syswk->app->subSequence++;
@@ -4890,7 +4890,7 @@ static int Box2Sequence_ItemPartyIn(Box2SysWork *syswk) {
 }
 
 // The item arrangement with the party out: waits for a touch or for the cursor to pick something
-static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk) {
+static int Box2Sequence_ItemPartyOutMain(Box2SystemWork *syswk) {
     u32 res;
 
     if (syswk->moveDone == 1) {
@@ -5032,7 +5032,7 @@ static int Box2Sequence_ItemPartyOutMain(Box2SysWork *syswk) {
 }
 
 // The item arrangement: puts the party's frame away
-static int Box2Sequence_ItemPartyAway(Box2SysWork *syswk) {
+static int Box2Sequence_ItemPartyAway(Box2SystemWork *syswk) {
     u8 pos;
 
     switch (syswk->app->subSequence) {
@@ -5083,7 +5083,7 @@ static int Box2Sequence_ItemPartyAway(Box2SysWork *syswk) {
 }
 
 // The item arrangement: an item was dropped on a Pokémon by the cursor
-static int Box2Sequence_ItemDropKey(Box2SysWork *syswk) {
+static int Box2Sequence_ItemDropKey(Box2SystemWork *syswk) {
     Box2ItemMoveWork *data;
     u16 item;
 
@@ -5146,7 +5146,7 @@ static int Box2Sequence_ItemDropKey(Box2SysWork *syswk) {
 }
 
 // The item arrangement: an item was dropped on a Pokémon by touch
-static int Box2Sequence_ItemDropTouch(Box2SysWork *syswk) {
+static int Box2Sequence_ItemDropTouch(Box2SystemWork *syswk) {
     Box2ItemMoveWork *data;
     u8 oldPosition;
     u16 setPosition;
@@ -5181,7 +5181,7 @@ static int Box2Sequence_ItemDropTouch(Box2SysWork *syswk) {
 }
 
 // The item arrangement: closes the message about mail
-static int Box2Sequence_ItemMailClose(Box2SysWork *syswk) {
+static int Box2Sequence_ItemMailClose(Box2SystemWork *syswk) {
     Box2Bmp_ClearMessageWindowNow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
     if (CursorMove_IsCursorVisible(syswk->app->cursorMove) == TRUE) {
@@ -5191,7 +5191,7 @@ static int Box2Sequence_ItemMailClose(Box2SysWork *syswk) {
 }
 
 // The item arrangement: an item was dropped on a Pokémon by the cursor, with the party out
-static int Box2Sequence_ItemDropKeyPartyOut(Box2SysWork *syswk) {
+static int Box2Sequence_ItemDropKeyPartyOut(Box2SystemWork *syswk) {
     u16 item;
 
     if (syswk->moveMode == BOX2_MOVE_MODE_MENU) {
@@ -5246,7 +5246,7 @@ static int Box2Sequence_ItemDropKeyPartyOut(Box2SysWork *syswk) {
 }
 
 // The item arrangement in the party: waits for a touch or for the cursor to pick something
-static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk) {
+static int Box2Sequence_ItemPartyMain(Box2SystemWork *syswk) {
     u32 res;
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
@@ -5388,7 +5388,7 @@ static int Box2Sequence_ItemPartyMain(Box2SysWork *syswk) {
 }
 
 // The item arrangement in the party: closes the menu
-static int Box2Sequence_ItemPartyMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_ItemPartyMenuClose(Box2SystemWork *syswk) {
     Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -5399,7 +5399,7 @@ static int Box2Sequence_ItemPartyMenuClose(Box2SysWork *syswk) {
 }
 
 // The item arrangement in the party: an item was dropped
-static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk) {
+static int Box2Sequence_ItemPartyDrop(Box2SystemWork *syswk) {
     Box2ItemMoveWork *data = syswk->app->vfunk.work;
 
     if (syswk->app->getItem == 0) {
@@ -5451,7 +5451,7 @@ static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk) {
 }
 
 // The item arrangement in the party: swaps the items once the icon has landed
-static int Box2Sequence_ItemPartySwap(Box2SysWork *syswk) {
+static int Box2Sequence_ItemPartySwap(Box2SystemWork *syswk) {
     Box2ItemMoveWork *data;
     u16 item;
 
@@ -5499,7 +5499,7 @@ static int Box2Sequence_ItemPartySwap(Box2SysWork *syswk) {
 }
 
 // The item arrangement in the party: puts the item back where it was taken
-static int Box2Sequence_ItemPartyReturn(Box2SysWork *syswk) {
+static int Box2Sequence_ItemPartyReturn(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_ITEM_PARTY_RETURN_HIDE_ICON:
         GFL_SoundSEPlay(SEQ_SE_SYS_40);
@@ -5525,7 +5525,7 @@ static int Box2Sequence_ItemPartyReturn(Box2SysWork *syswk) {
 }
 
 // The Dream World mode's main state: waits for a touch or for the cursor to pick a Pokémon
-static int Box2Sequence_DreamWorldMain(Box2SysWork *syswk) {
+static int Box2Sequence_DreamWorldMain(Box2SystemWork *syswk) {
     u32 res = Box2Ui_UpdateCursor15(syswk);
 
     switch (res) {
@@ -5641,13 +5641,13 @@ static int Box2Sequence_DreamWorldMain(Box2SysWork *syswk) {
 }
 
 // Dream World mode: the picked Pokémon's menu was already open
-static int Box2Sequence_DreamWorldMenuOpened(Box2SysWork *syswk) {
+static int Box2Sequence_DreamWorldMenuOpened(Box2SystemWork *syswk) {
     Box2Bmp_PrintPokemonMoveMessage(syswk, syswk->pos, BOX2_POKEMOVE_MESSAGE_SELECTED, BOX2_WINDOW_MESSAGE);
     return BOX2_SEQUENCE_DREAM_WORLD_MAIN;
 }
 
 // Dream World mode: picks the Pokémon, unless it is an egg or can't be picked
-static int Box2Sequence_DreamWorldPick(Box2SysWork *syswk) {
+static int Box2Sequence_DreamWorldPick(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_DREAM_WORLD_PICK_CLOSE_MENU:
         Box2Obj_ShowCursor(syswk, FALSE);
@@ -5675,7 +5675,7 @@ static int Box2Sequence_DreamWorldPick(Box2SysWork *syswk) {
 }
 
 // Dream World mode: closes the menu
-static int Box2Sequence_DreamWorldMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_DreamWorldMenuClose(Box2SystemWork *syswk) {
     Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
@@ -5684,12 +5684,12 @@ static int Box2Sequence_DreamWorldMenuClose(Box2SysWork *syswk) {
                                      Box2Sequence_PokemonMoveEndTo(syswk, BOX2_SEQUENCE_DREAM_WORLD_MAIN));
 }
 
-static int Box2Sequence_CallPokemonStatus(Box2SysWork *syswk) {
+static int Box2Sequence_CallPokemonStatus(Box2SystemWork *syswk) {
     return Box2Sequence_WipeOutCallSubProc(syswk, BOX2_SUBPROC_SUMMARY);
 }
 
 // Takes the held item into the bag, unless the Pokémon is an egg or holds mail
-static int Box2Sequence_TakeItem(Box2SysWork *syswk) {
+static int Box2Sequence_TakeItem(Box2SystemWork *syswk) {
     u32 item;
 
     switch (syswk->app->subSequence) {
@@ -5750,12 +5750,12 @@ static int Box2Sequence_TakeItem(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_TAKE_ITEM;
 }
 
-static int Box2Sequence_CallBoxSearch(Box2SysWork *syswk) {
+static int Box2Sequence_CallBoxSearch(Box2SystemWork *syswk) {
     return Box2Sequence_WipeOutCallSubProc(syswk, BOX2_SUBPROC_SEARCH);
 }
 
 // Back from the summary: shows the Pokémon and fades in
-static int Box2Sequence_SummaryReturn(Box2SysWork *syswk) {
+static int Box2Sequence_SummaryReturn(Box2SystemWork *syswk) {
     if (syswk->getTray != BOX2_GET_NONE) {
         Box2Main_PokemonInfoPutCore(syswk, syswk->getTray, syswk->pos);
     } else {
@@ -5781,7 +5781,7 @@ static int Box2Sequence_SummaryReturn(Box2SysWork *syswk) {
 }
 
 // Back from box name entry: puts the cursor on the box list and fades in
-static int Box2Sequence_NameInputReturn(Box2SysWork *syswk) {
+static int Box2Sequence_NameInputReturn(Box2SystemWork *syswk) {
     Box2Main_PokemonInfoOff(syswk);
     switch (syswk->param->mode) {
     case BOX2_MODE_WITHDRAW:
@@ -5813,7 +5813,7 @@ static int Box2Sequence_NameInputReturn(Box2SysWork *syswk) {
 }
 
 // Back from the Bag: fades in
-static int Box2Sequence_BagReturn(Box2SysWork *syswk) {
+static int Box2Sequence_BagReturn(Box2SystemWork *syswk) {
     switch (syswk->param->mode) {
     case BOX2_MODE_MOVE_POKEMON:
         syswk->app->messageNextSequence = Box2Sequence_ArrangeGiveItemReturn(syswk);
@@ -5829,7 +5829,7 @@ static int Box2Sequence_BagReturn(Box2SysWork *syswk) {
 }
 
 // Back from Pokemon search: restores the moving layout and fades in
-static int Box2Sequence_BoxSearchReturn(Box2SysWork *syswk) {
+static int Box2Sequence_BoxSearchReturn(Box2SystemWork *syswk) {
     u32 max;
 
     if (syswk->subProcReturn == BOX2_SUBRETURN_MOVE_TRAY || syswk->subProcReturn == BOX2_SUBRETURN_MOVE_TRAY_HELD) {
@@ -5860,7 +5860,7 @@ static int Box2Sequence_BoxSearchReturn(Box2SysWork *syswk) {
 }
 
 // Says which item was given
-static int Box2Sequence_GivenItemMessage(Box2SysWork *syswk) {
+static int Box2Sequence_GivenItemMessage(Box2SystemWork *syswk) {
     Box2Bmp_PrintGiveItem(syswk, syswk->subRet, BOX2_WINDOW_MESSAGE);
     if (syswk->param->mode == BOX2_MODE_MOVE_ITEMS) {
         syswk->nextSequence = BOX2_SEQUENCE_ITEM_HIDE_ICON;
@@ -5871,7 +5871,7 @@ static int Box2Sequence_GivenItemMessage(Box2SysWork *syswk) {
 }
 
 // Opens the markings
-static int Box2Sequence_MarkingOpen(Box2SysWork *syswk) {
+static int Box2Sequence_MarkingOpen(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_OPEN_MARKINGS_CLOSE_MENU:
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
@@ -5901,7 +5901,7 @@ static int Box2Sequence_MarkingOpen(Box2SysWork *syswk) {
 }
 
 // The markings: toggles a mark, or sets or cancels them
-static int Box2Sequence_MarkingMain(Box2SysWork *syswk) {
+static int Box2Sequence_MarkingMain(Box2SystemWork *syswk) {
     switch (CursorMove_Update(syswk->app->cursorMove)) {
     case 0:
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
@@ -5953,7 +5953,7 @@ static int Box2Sequence_MarkingMain(Box2SysWork *syswk) {
 }
 
 // Closes the markings
-static int Box2Sequence_MarkingClose(Box2SysWork *syswk) {
+static int Box2Sequence_MarkingClose(Box2SystemWork *syswk) {
     switch (syswk->param->mode) {
     case BOX2_MODE_DEPOSIT:
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_DEPOSIT_PARTY, BOX2_DEPOSIT_PARTY_INPUT_MARKINGS);
@@ -5985,13 +5985,13 @@ static int Box2Sequence_MarkingClose(Box2SysWork *syswk) {
                                      Box2Sequence_Goto(syswk, BOX2_SEQUENCE_OPEN_MENU));
 }
 
-static int Box2Sequence_MarkingCursorMoveEnd(Box2SysWork *syswk) {
+static int Box2Sequence_MarkingCursorMoveEnd(Box2SystemWork *syswk) {
     GFL_HeapFree(syswk->app->vfunk.work);
     return BOX2_SEQUENCE_MARKING_MAIN;
 }
 
 // Releasing: checks the Pokémon can be released
-static int Box2Sequence_ReleaseCheck(Box2SysWork *syswk) {
+static int Box2Sequence_ReleaseCheck(Box2SystemWork *syswk) {
     BoxPkm *pkm;
     u16 species;
     u8 form;
@@ -6054,7 +6054,7 @@ static int Box2Sequence_ReleaseCheck(Box2SysWork *syswk) {
 }
 
 // Releasing: checks the moves the Pokémon takes away
-static int Box2Sequence_ReleaseCheckMoves(Box2SysWork *syswk) {
+static int Box2Sequence_ReleaseCheckMoves(Box2SystemWork *syswk) {
     Box2Main_PokemonFreeMoveCheck(syswk);
     if (Box2PokemonFree_Shrink(syswk->app->subWork) == FALSE) {
         if (((Box2PokemonFreeWork *)syswk->app->subWork)->checkFlag != 0) {
@@ -6068,7 +6068,7 @@ static int Box2Sequence_ReleaseCheckMoves(Box2SysWork *syswk) {
 }
 
 // Releasing: says goodbye and removes the Pokémon
-static int Box2Sequence_ReleaseDo(Box2SysWork *syswk) {
+static int Box2Sequence_ReleaseDo(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_RELEASE_POKEMON_PRINT_RELEASED:
         Box2Bmp_PrintReleaseMessage(syswk, BOX2_RELEASE_MESSAGE_RELEASED, BOX2_WINDOW_MESSAGE);
@@ -6128,7 +6128,7 @@ static int Box2Sequence_ReleaseDo(Box2SysWork *syswk) {
 }
 
 // Releasing: says the Pokémon's move can't be lost, and puts it back
-static int Box2Sequence_ReleaseMoveLocked(Box2SysWork *syswk) {
+static int Box2Sequence_ReleaseMoveLocked(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_RELEASE_BLOCKED_RESTORE_SIZE:
         if (Box2PokemonFree_Grow(syswk->app->subWork) == FALSE) {
@@ -6154,7 +6154,7 @@ static int Box2Sequence_ReleaseMoveLocked(Box2SysWork *syswk) {
 }
 
 // Opens the box menu
-static int Box2Sequence_BoxMenuOpen(Box2SysWork *syswk) {
+static int Box2Sequence_BoxMenuOpen(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_OPEN_BOX_MENU_CLOSE_OLD_MENU:
         syswk->app->subSequence++;
@@ -6200,7 +6200,7 @@ static int Box2Sequence_BoxMenuOpen(Box2SysWork *syswk) {
 }
 
 // The box menu: picks a choice
-static int Box2Sequence_BoxMenuMain(Box2SysWork *syswk) {
+static int Box2Sequence_BoxMenuMain(Box2SystemWork *syswk) {
     switch (CursorMove_Update(syswk->app->cursorMove)) {
     case BOX2_BOX_MENU_INPUT_SWITCH_BOX:
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
@@ -6231,7 +6231,7 @@ static int Box2Sequence_BoxMenuMain(Box2SysWork *syswk) {
 }
 
 // Closes the box menu
-static int Box2Sequence_BoxMenuClose(Box2SysWork *syswk) {
+static int Box2Sequence_BoxMenuClose(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_CLOSE_BOX_MENU_CLOSE_MENU:
         Box2Obj_ShowCursor(syswk, FALSE);
@@ -6278,7 +6278,7 @@ static int Box2Sequence_BoxMenuClose(Box2SysWork *syswk) {
 }
 
 // Opens the box jump
-static int Box2Sequence_BoxJumpOpen(Box2SysWork *syswk) {
+static int Box2Sequence_BoxJumpOpen(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_OPEN_BOX_JUMP_CLOSE_MENU:
         syswk->app->boxJumpOpen = 1;
@@ -6308,7 +6308,7 @@ static int Box2Sequence_BoxJumpOpen(Box2SysWork *syswk) {
 }
 
 // The box jump: picks a box in the list
-static int Box2Sequence_BoxJumpMain(Box2SysWork *syswk) {
+static int Box2Sequence_BoxJumpMain(Box2SystemWork *syswk) {
     u32 x, y;
     u32 res;
 
@@ -6374,7 +6374,7 @@ static int Box2Sequence_BoxJumpMain(Box2SysWork *syswk) {
 }
 
 // Closes the box jump
-static int Box2Sequence_BoxJumpClose(Box2SysWork *syswk) {
+static int Box2Sequence_BoxJumpClose(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_CLOSE_BOX_JUMP_CLOSE_BOX_LIST:
         syswk->app->boxJumpOpen = 0;
@@ -6423,13 +6423,13 @@ static int Box2Sequence_BoxJumpClose(Box2SysWork *syswk) {
 }
 
 // The box jump: back from showing a box
-static int Box2Sequence_BoxJumpReturn(Box2SysWork *syswk) {
+static int Box2Sequence_BoxJumpReturn(Box2SystemWork *syswk) {
     Box2Obj_ShowBoxNameFrame(syswk, CursorMove_GetPosition(syswk->app->cursorMove) - 1, TRUE);
     return BOX2_SEQUENCE_BOX_JUMP_MAIN;
 }
 
 // Opens a wallpaper menu: the themes, or a theme's wallpapers
-static int Box2Sequence_WallpaperMenuOpen(Box2SysWork *syswk) {
+static int Box2Sequence_WallpaperMenuOpen(Box2SystemWork *syswk) {
     u32 all;
 
     switch (syswk->app->subSequence) {
@@ -6498,7 +6498,7 @@ static int Box2Sequence_WallpaperMenuOpen(Box2SysWork *syswk) {
 }
 
 // The wallpaper menu: picks a theme or a wallpaper
-static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
+static int Box2Sequence_WallpaperMenuMain(Box2SystemWork *syswk) {
     switch (CursorMove_Update(syswk->app->cursorMove)) {
     case 0:
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
@@ -6578,7 +6578,7 @@ static int Box2Sequence_WallpaperMenuMain(Box2SysWork *syswk) {
 }
 
 // Changes the box's wallpaper behind a fade to white
-static int Box2Sequence_WallpaperChange(Box2SysWork *syswk) {
+static int Box2Sequence_WallpaperChange(Box2SystemWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_CHANGE_WALLPAPER_FADE_OUT:
         Box2Obj_ShowCursor(syswk, FALSE);
@@ -6606,12 +6606,12 @@ static int Box2Sequence_WallpaperChange(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_WALLPAPER_CHANGE;
 }
 
-static int Box2Sequence_CallNameInput(Box2SysWork *syswk) {
+static int Box2Sequence_CallNameInput(Box2SystemWork *syswk) {
     return Box2Sequence_WipeOutCallSubProc(syswk, BOX2_SUBPROC_BOX_NAME);
 }
 
 // Opens the box's name entry
-static int Box2Sequence_AskContinue(Box2SysWork *syswk) {
+static int Box2Sequence_AskContinue(Box2SystemWork *syswk) {
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
     Box2Obj_SetToolButtons(syswk, BOX2_ACTOR_MENU_MODE, FALSE);
     Box2Bmp_PrintContinue(syswk, BOX2_WINDOW_MESSAGE);
@@ -6620,46 +6620,46 @@ static int Box2Sequence_AskContinue(Box2SysWork *syswk) {
 }
 
 // Goes to another sequence from its first step
-static int Box2Sequence_Goto(Box2SysWork *syswk, int seq) {
+static int Box2Sequence_Goto(Box2SystemWork *syswk, int seq) {
     syswk->app->subSequence = 0;
     return seq;
 }
 
 // Wipes out, then goes to nextSequence
-int Box2Sequence_WipeOut(Box2SysWork *syswk, int nextSequence) {
+int Box2Sequence_WipeOut(Box2SystemWork *syswk, int nextSequence) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, HEAPID_BOX2_APP);
     syswk->app->wipeSequence = nextSequence;
     return BOX2_SEQUENCE_WIPE;
 }
 
 // Wipes in, then goes to nextSequence
-static int Box2Sequence_WipeIn(Box2SysWork *syswk, int nextSequence) {
+static int Box2Sequence_WipeIn(Box2SystemWork *syswk, int nextSequence) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, HEAPID_BOX2_APP);
     syswk->app->wipeSequence = nextSequence;
     return BOX2_SEQUENCE_WIPE;
 }
 
 // Runs a function each frame until it ends, then goes to nextSequence
-int Box2Sequence_RunVFunction(Box2SysWork *syswk, Box2VFunction func, int nextSequence) {
+int Box2Sequence_RunVFunction(Box2SystemWork *syswk, Box2VFunction func, int nextSequence) {
     syswk->app->vfuncNextSequence = nextSequence;
     Box2Main_VFunctionSet(syswk->app, func);
     return BOX2_SEQUENCE_VFUNC;
 }
 
 // Runs the requested function each frame until it ends, then goes to nextSequence
-static int Box2Sequence_RunRequestedVFunction(Box2SysWork *syswk, int nextSequence) {
+static int Box2Sequence_RunRequestedVFunction(Box2SystemWork *syswk, int nextSequence) {
     syswk->app->vfuncNextSequence = nextSequence;
     Box2Main_VFunctionRequestSet(syswk->app);
     return BOX2_SEQUENCE_VFUNC;
 }
 
-static int Box2Sequence_PokemonMoveEndTo(Box2SysWork *syswk, int seq) {
+static int Box2Sequence_PokemonMoveEndTo(Box2SystemWork *syswk, int seq) {
     syswk->nextSequence = seq;
     return BOX2_SEQUENCE_POKEMON_MOVE_END;
 }
 
 // Opens a yes/no question
-static int Box2Sequence_OpenYesNumber(Box2SysWork *syswk, u32 type) {
+static int Box2Sequence_OpenYesNumber(Box2SystemWork *syswk, u32 type) {
     syswk->app->ynID = type;
     if (type == BOX2_YESNO_RELEASE) {
         Box2Main_OpenYesNumber(syswk, 1);
@@ -6671,7 +6671,7 @@ static int Box2Sequence_OpenYesNumber(Box2SysWork *syswk, u32 type) {
 }
 
 // Takes the Pokémon's held item into the bag
-static int Box2Sequence_YesTakeItem(Box2SysWork *syswk) {
+static int Box2Sequence_YesTakeItem(Box2SystemWork *syswk) {
     u32 item = Box2Main_GetPokemonParam(syswk, syswk->pos, syswk->tray, PKM_PARAM_ITEM, NULL);
 
     if (BagSave_AddItem(syswk->param->bag, item, 1, HEAPID_BOX2_APP) == TRUE) {
@@ -6700,7 +6700,7 @@ static int Box2Sequence_YesTakeItem(Box2SysWork *syswk) {
 }
 
 // Releasing: starts the release
-static int Box2Sequence_YesRelease(Box2SysWork *syswk) {
+static int Box2Sequence_YesRelease(Box2SystemWork *syswk) {
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
@@ -6716,7 +6716,7 @@ static int Box2Sequence_YesRelease(Box2SysWork *syswk) {
 }
 
 // Releasing: the release was cancelled
-static int Box2Sequence_NoRelease(Box2SysWork *syswk) {
+static int Box2Sequence_NoRelease(Box2SystemWork *syswk) {
     Box2Obj_ShowPokemonOutline(syswk, TRUE);
     Box2Bmp_ClearMessageWindowNow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
@@ -6737,7 +6737,7 @@ static int Box2Sequence_NoRelease(Box2SysWork *syswk) {
 }
 
 // The item arrangement: puts the held item in the bag
-static int Box2Sequence_YesItemToBag(Box2SysWork *syswk) {
+static int Box2Sequence_YesItemToBag(Box2SystemWork *syswk) {
     if (GCTX_HIDIsUsingTouch() == TRUE) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
     } else {
@@ -6768,7 +6768,7 @@ static int Box2Sequence_YesItemToBag(Box2SysWork *syswk) {
 }
 
 // Leaves the box
-static int Box2Sequence_Leave(Box2SysWork *syswk) {
+static int Box2Sequence_Leave(Box2SystemWork *syswk) {
     GFL_SoundSEPlay(SEQ_SE_PC_LOGOFF);
     Box2Main_UpdateChatter(syswk);
     syswk->nextSequence = BOX2_SEQUENCE_END;
@@ -6776,7 +6776,7 @@ static int Box2Sequence_Leave(Box2SysWork *syswk) {
 }
 
 // Closes a message and goes back to the mode's main state
-static int Box2Sequence_ReturnToMain(Box2SysWork *syswk) {
+static int Box2Sequence_ReturnToMain(Box2SystemWork *syswk) {
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE);
     Box2Main_PutMessageFrame(syswk);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
@@ -6832,7 +6832,7 @@ static int Box2Sequence_ReturnToMain(Box2SysWork *syswk) {
 }
 
 // Dream World mode: picks the Pokémon and leaves the box
-static int Box2Sequence_YesDreamWorldPick(Box2SysWork *syswk) {
+static int Box2Sequence_YesDreamWorldPick(Box2SystemWork *syswk) {
     Box2Main_UpdateChatter(syswk);
     syswk->param->tray = syswk->tray;
     syswk->param->position = syswk->pos;
@@ -6841,7 +6841,7 @@ static int Box2Sequence_YesDreamWorldPick(Box2SysWork *syswk) {
 }
 
 // Dream World mode: the Pokémon wasn't picked
-static int Box2Sequence_NoDreamWorldPick(Box2SysWork *syswk) {
+static int Box2Sequence_NoDreamWorldPick(Box2SystemWork *syswk) {
     Box2Bmp_ClearMessageWindow(syswk->app, BOX2_WINDOW_MESSAGE_TALL);
     Box2Main_PutMessageFrame(syswk);
     CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
@@ -6855,7 +6855,7 @@ static int Box2Sequence_NoDreamWorldPick(Box2SysWork *syswk) {
     return BOX2_SEQUENCE_DREAM_WORLD_MAIN;
 }
 
-static int Box2Sequence_NoBackToMenu(Box2SysWork *syswk) {
+static int Box2Sequence_NoBackToMenu(Box2SystemWork *syswk) {
     if (GCTX_HIDIsUsingTouch() == TRUE) {
         CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
     } else {
@@ -6866,14 +6866,14 @@ static int Box2Sequence_NoBackToMenu(Box2SysWork *syswk) {
 }
 
 // Animates a frame's button, then goes to seq
-static int Box2Sequence_AnimFrameButton(Box2SysWork *syswk, u32 frame, int seq) {
+static int Box2Sequence_AnimFrameButton(Box2SystemWork *syswk, u32 frame, int seq) {
     Box2Main_SetFrameButtonAnim(syswk, frame);
     syswk->nextSequence = seq;
     return BOX2_SEQUENCE_BUTTON_ANIM;
 }
 
 // Animates one of the markings' buttons, then goes to seq
-static int Box2Sequence_AnimMarkButton(Box2SysWork *syswk, u32 button, int seq) {
+static int Box2Sequence_AnimMarkButton(Box2SystemWork *syswk, u32 button, int seq) {
     syswk->app->bawk.mode = BOX2_BUTTON_ANIM_MODE_BG;
     syswk->app->bawk.id = BGWindowFrame_GetBG(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS);
     syswk->app->bawk.palette1 = 13;
@@ -6893,7 +6893,7 @@ static int Box2Sequence_AnimMarkButton(Box2SysWork *syswk, u32 button, int seq) 
 }
 
 // Animates an actor's button, then goes to seq
-static int Box2Sequence_AnimActorButton(Box2SysWork *syswk, u32 id, u32 anim, int seq) {
+static int Box2Sequence_AnimActorButton(Box2SystemWork *syswk, u32 id, u32 anim, int seq) {
     syswk->app->bawk.mode = BOX2_BUTTON_ANIM_MODE_OBJ;
     syswk->app->bawk.id = id;
     syswk->app->bawk.palette1 = anim;
@@ -6909,7 +6909,7 @@ static int Box2Sequence_AnimActorButton(Box2SysWork *syswk, u32 id, u32 anim, in
 }
 
 // Wipes out to call a sub process
-static int Box2Sequence_WipeOutCallSubProc(Box2SysWork *syswk, u32 type) {
+static int Box2Sequence_WipeOutCallSubProc(Box2SystemWork *syswk, u32 type) {
     if (CursorMove_IsCursorVisible(syswk->app->cursorMove) == TRUE) {
         GCTX_HIDSetUsingTouch(FALSE);
     } else {
@@ -6921,7 +6921,7 @@ static int Box2Sequence_WipeOutCallSubProc(Box2SysWork *syswk, u32 type) {
 }
 
 // Back from the bag after giving an item, in the arrangement
-static int Box2Sequence_ArrangeGiveItemReturn(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeGiveItemReturn(Box2SystemWork *syswk) {
     int seq;
 
     switch (syswk->subProcReturn) {
@@ -6963,7 +6963,7 @@ static int Box2Sequence_ArrangeGiveItemReturn(Box2SysWork *syswk) {
 }
 
 // Back from the bag after giving an item, in the item arrangement
-static int Box2Sequence_ItemGiveItemReturn(Box2SysWork *syswk) {
+static int Box2Sequence_ItemGiveItemReturn(Box2SystemWork *syswk) {
     int seq;
 
     switch (syswk->subProcReturn) {
@@ -7021,7 +7021,7 @@ static int Box2Sequence_ItemGiveItemReturn(Box2SysWork *syswk) {
 }
 
 // Back from the bag after giving an item, in the Battle Box mode
-static int Box2Sequence_BattleBoxGiveItemReturn(Box2SysWork *syswk) {
+static int Box2Sequence_BattleBoxGiveItemReturn(Box2SystemWork *syswk) {
     int seq;
 
     switch (syswk->subProcReturn) {
@@ -7063,7 +7063,7 @@ static int Box2Sequence_BattleBoxGiveItemReturn(Box2SysWork *syswk) {
 }
 
 // Back from the summary in the withdraw mode
-static int Box2Sequence_WithdrawSummaryReturn(Box2SysWork *syswk) {
+static int Box2Sequence_WithdrawSummaryReturn(Box2SystemWork *syswk) {
     Box2Bmp_OpenMenu(syswk, sWithdrawMenu, 5);
     Box2Frame_ShowMenu(syswk->app->bgWindowFrame);
     Box2Bmp_PrintPokemonMoveMessage(syswk, syswk->pos, BOX2_POKEMOVE_MESSAGE_SELECTED, BOX2_WINDOW_MESSAGE);
@@ -7072,7 +7072,7 @@ static int Box2Sequence_WithdrawSummaryReturn(Box2SysWork *syswk) {
 }
 
 // Back from the summary in the deposit mode
-static int Box2Sequence_DepositSummaryReturn(Box2SysWork *syswk) {
+static int Box2Sequence_DepositSummaryReturn(Box2SystemWork *syswk) {
     Box2Bmp_OpenMenu(syswk, sDepositMenu, 5);
     Box2Frame_ShowMenu(syswk->app->bgWindowFrame);
     Box2Bmp_PrintPokemonMoveMessage(syswk, syswk->pos, BOX2_POKEMOVE_MESSAGE_SELECTED, BOX2_WINDOW_MESSAGE);
@@ -7084,7 +7084,7 @@ static int Box2Sequence_DepositSummaryReturn(Box2SysWork *syswk) {
 }
 
 // Back from the summary in the arrangement
-static int Box2Sequence_ArrangeSummaryReturn(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeSummaryReturn(Box2SystemWork *syswk) {
     switch (syswk->subProcReturn) {
     case BOX2_SUBRETURN_MENU_TRAY:
         Box2Bmp_OpenMenu(syswk, sArrangeMenu, 6);
@@ -7173,7 +7173,7 @@ static int Box2Sequence_ArrangeSummaryReturn(Box2SysWork *syswk) {
 }
 
 // Back from the summary in the Battle Box mode
-static int Box2Sequence_BattleBoxSummaryReturn(Box2SysWork *syswk) {
+static int Box2Sequence_BattleBoxSummaryReturn(Box2SystemWork *syswk) {
     switch (syswk->subProcReturn) {
     case BOX2_SUBRETURN_MENU_TRAY:
         Box2Bmp_OpenMenu(syswk, sBattleBoxMenu, 4);
@@ -7222,7 +7222,7 @@ static int Box2Sequence_BattleBoxSummaryReturn(Box2SysWork *syswk) {
 }
 
 // Back from the summary while moving Pokémon in the arrangement
-static int Box2Sequence_ArrangeMoveSummaryReturn(Box2SysWork *syswk) {
+static int Box2Sequence_ArrangeMoveSummaryReturn(Box2SystemWork *syswk) {
     switch (syswk->subProcReturn) {
     case BOX2_SUBRETURN_MOVE_TRAY:
         if (syswk->moveMode == BOX2_MOVE_MODE_MENU) {
@@ -7310,7 +7310,7 @@ static int Box2Sequence_ArrangeMoveSummaryReturn(Box2SysWork *syswk) {
 }
 
 // Back from the summary while moving Pokémon in the Battle Box mode
-static int Box2Sequence_BattleBoxMoveSummaryReturn(Box2SysWork *syswk) {
+static int Box2Sequence_BattleBoxMoveSummaryReturn(Box2SystemWork *syswk) {
     switch (syswk->subProcReturn) {
     case BOX2_SUBRETURN_MOVE_TRAY:
         Box2Frame_ShowPartyButton(syswk->app);
@@ -7356,7 +7356,7 @@ static int Box2Sequence_BattleBoxMoveSummaryReturn(Box2SysWork *syswk) {
 }
 
 // Scrolls the tray left
-static int Box2Sequence_ScrollTrayLeft(Box2SysWork *syswk, u32 frameOut, int seq) {
+static int Box2Sequence_ScrollTrayLeft(Box2SystemWork *syswk, u32 frameOut, int seq) {
     Box2Main_ScrollTray(syswk, FALSE);
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
@@ -7370,7 +7370,7 @@ static int Box2Sequence_ScrollTrayLeft(Box2SysWork *syswk, u32 frameOut, int seq
 }
 
 // Scrolls the tray right
-static int Box2Sequence_ScrollTrayRight(Box2SysWork *syswk, u32 frameOut, int seq) {
+static int Box2Sequence_ScrollTrayRight(Box2SystemWork *syswk, u32 frameOut, int seq) {
     Box2Main_ScrollTray(syswk, TRUE);
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
         Box2Frame_SlideMenuOut(syswk->app->bgWindowFrame);
@@ -7384,7 +7384,7 @@ static int Box2Sequence_ScrollTrayRight(Box2SysWork *syswk, u32 frameOut, int se
 }
 
 // Moving Pokémon: picks up a touched Pokémon
-static int Box2Sequence_ArrangePickUpTouched(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ArrangePickUpTouched(Box2SystemWork *syswk, u32 pos) {
     syswk->fromParty = 0;
     syswk->moveMode = BOX2_MOVE_MODE_MENU;
     syswk->pos = pos;
@@ -7403,7 +7403,7 @@ static int Box2Sequence_ArrangePickUpTouched(Box2SysWork *syswk, u32 pos) {
 }
 
 // Moving Pokémon with the party out: picks up a touched Pokémon
-static int Box2Sequence_MovePartyPickUpTouched(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_MovePartyPickUpTouched(Box2SystemWork *syswk, u32 pos) {
     syswk->pos = pos;
     syswk->getTray = syswk->tray;
     syswk->fromParty = 0;
@@ -7420,7 +7420,7 @@ static int Box2Sequence_MovePartyPickUpTouched(Box2SysWork *syswk, u32 pos) {
 }
 
 // Withdraw mode: picks up a touched Pokémon to take it into the party
-static int Box2Sequence_WithdrawPickUpTouched(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_WithdrawPickUpTouched(Box2SystemWork *syswk, u32 pos) {
     syswk->pos = pos;
     syswk->getTray = syswk->tray;
     Box2Obj_SetIconPriority(syswk->app, syswk->pos, FALSE);
@@ -7440,7 +7440,7 @@ static int Box2Sequence_WithdrawPickUpTouched(Box2SysWork *syswk, u32 pos) {
 }
 
 // Opens a Pokémon's menu
-static int Box2Sequence_OpenPokemonMenu(Box2SysWork *syswk, u32 pos, int seq) {
+static int Box2Sequence_OpenPokemonMenu(Box2SystemWork *syswk, u32 pos, int seq) {
     syswk->pos = pos;
     syswk->app->menuMessagePending = 1;
     Box2Obj_SetIconPriority(syswk->app, syswk->pos, TRUE);
@@ -7451,7 +7451,7 @@ static int Box2Sequence_OpenPokemonMenu(Box2SysWork *syswk, u32 pos, int seq) {
 }
 
 // The party's main state: picks up a touched Pokémon
-static int Box2Sequence_ArrangePartyPickUpTouched(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ArrangePartyPickUpTouched(Box2SystemWork *syswk, u32 pos) {
     syswk->pos = pos;
     syswk->moveMode = BOX2_MOVE_MODE_MENU;
     syswk->getTray = syswk->tray;
@@ -7472,7 +7472,7 @@ static int Box2Sequence_ArrangePartyPickUpTouched(Box2SysWork *syswk, u32 pos) {
 }
 
 // The party's main state from the box's: picks up a touched Pokémon
-static int Box2Sequence_ArrangeBoxPartyPickUpTouched(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ArrangeBoxPartyPickUpTouched(Box2SystemWork *syswk, u32 pos) {
     syswk->pos = pos;
     syswk->getTray = syswk->tray;
     syswk->fromParty = 1;
@@ -7491,7 +7491,7 @@ static int Box2Sequence_ArrangeBoxPartyPickUpTouched(Box2SysWork *syswk, u32 pos
 }
 
 // Deposit mode: picks up a touched Pokémon of the party to deposit it
-static int Box2Sequence_DepositPickUpTouched(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_DepositPickUpTouched(Box2SystemWork *syswk, u32 pos) {
     syswk->pos = pos;
     Box2Obj_SetIconPriority(syswk->app, syswk->pos, FALSE);
     Box2Obj_PickUpRangeIcons(syswk, syswk->pos, 1, 1);
@@ -7508,7 +7508,7 @@ static int Box2Sequence_DepositPickUpTouched(Box2SysWork *syswk, u32 pos) {
 }
 
 // Opens a party Pokémon's menu
-static int Box2Sequence_OpenPartyPokemonMenu(Box2SysWork *syswk, u32 pos, int seq) {
+static int Box2Sequence_OpenPartyPokemonMenu(Box2SystemWork *syswk, u32 pos, int seq) {
     syswk->pos = pos;
     syswk->app->menuMessagePending = 1;
     Box2Obj_SetIconPriority(syswk->app, syswk->pos, TRUE);
@@ -7519,7 +7519,7 @@ static int Box2Sequence_OpenPartyPokemonMenu(Box2SysWork *syswk, u32 pos, int se
 }
 
 // Moving Pokémon: picks up a touched Pokémon
-static int Box2Sequence_MovePickUpTouched(Box2SysWork *syswk, u32 pos, int seq) {
+static int Box2Sequence_MovePickUpTouched(Box2SystemWork *syswk, u32 pos, int seq) {
     syswk->pos = pos;
     syswk->getTray = syswk->tray;
     syswk->app->oldCurPosition = pos;
@@ -7534,7 +7534,7 @@ static int Box2Sequence_MovePickUpTouched(Box2SysWork *syswk, u32 pos, int seq) 
 }
 
 // Picking a range: picks up the touched range
-static int Box2Sequence_RangePickUpTouched(Box2SysWork *syswk, int seq) {
+static int Box2Sequence_RangePickUpTouched(Box2SystemWork *syswk, int seq) {
     syswk->app->oldCurPosition = syswk->pos;
     Box2Obj_ResetRangeIconPriority(syswk->app, syswk->pos, syswk->app->rangeWidth, syswk->app->rangeHeight, FALSE);
     Box2Obj_PutPokemonOutlineAt(syswk, BOX2_BOXLIST_POSITION);
@@ -7547,7 +7547,7 @@ static int Box2Sequence_RangePickUpTouched(Box2SysWork *syswk, int seq) {
 }
 
 // Moving Pokémon by the keys: picks up the Pokémon under the cursor
-static int Box2Sequence_MovePickUpKey(Box2SysWork *syswk, u32 pos, int seq) {
+static int Box2Sequence_MovePickUpKey(Box2SystemWork *syswk, u32 pos, int seq) {
     syswk->pickState = BOX2_PICK_KEY;
     syswk->pos = pos;
     Box2Obj_SetIconPriority(syswk->app, BOX2_BOXLIST_POSITION, FALSE);
@@ -7562,7 +7562,7 @@ static int Box2Sequence_MovePickUpKey(Box2SysWork *syswk, u32 pos, int seq) {
 }
 
 // Moving Pokémon by the keys in the arrangement: picks up the Pokémon under the cursor
-static int Box2Sequence_ArrangePickUpKey(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ArrangePickUpKey(Box2SystemWork *syswk, u32 pos) {
     syswk->pickState = BOX2_PICK_KEY;
     syswk->pos = pos;
     Box2Obj_SetIconPriority(syswk->app, BOX2_BOXLIST_POSITION, FALSE);
@@ -7572,14 +7572,14 @@ static int Box2Sequence_ArrangePickUpKey(Box2SysWork *syswk, u32 pos) {
 }
 
 // Picking a range: picks up the range by the keys
-static int Box2Sequence_RangePickUpKey(Box2SysWork *syswk, u32 pos, int seq) {
+static int Box2Sequence_RangePickUpKey(Box2SystemWork *syswk, u32 pos, int seq) {
     syswk->pos = pos;
     Box2Obj_SetIconPriority(syswk->app, BOX2_BOXLIST_POSITION, FALSE);
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionPokemonMoveGetKey, seq);
 }
 
 // Moving Pokémon by the keys: drops the Pokémon, unless the box picked in the list is this one or full
-static int Box2Sequence_MoveDropKey(Box2SysWork *syswk, u32 pos, int seq) {
+static int Box2Sequence_MoveDropKey(Box2SystemWork *syswk, u32 pos, int seq) {
     if (pos >= BOX2_PARTY_POSITION) {
         // A box of the list
         if (pos >= BOX2_BOXLIST_POSITION && pos != BOX2_GET_NONE) {
@@ -7606,7 +7606,7 @@ static int Box2Sequence_MoveDropKey(Box2SysWork *syswk, u32 pos, int seq) {
 }
 
 // Picking a range: drops the range, unless the box picked in the list is this one or has too little room
-static int Box2Sequence_RangeDropKey(Box2SysWork *syswk, u32 pos, int seq) {
+static int Box2Sequence_RangeDropKey(Box2SystemWork *syswk, u32 pos, int seq) {
     if (pos >= BOX2_PARTY_POSITION) {
         // A box of the list
         if (pos >= BOX2_BOXLIST_POSITION && pos != BOX2_GET_NONE) {
@@ -7634,16 +7634,16 @@ static int Box2Sequence_RangeDropKey(Box2SysWork *syswk, u32 pos, int seq) {
 }
 
 // Allocates the work of a Pokémon move
-static void AllocPokemonMoveWork(Box2SysWork *syswk) {
+static void AllocPokemonMoveWork(Box2SystemWork *syswk) {
     syswk->app->vfunk.work = GFL_HeapAllocate(HEAPID_BOX2_APP, sizeof(Box2PokemonMoveWork), TRUE, "box2_seq.c", 10826);
 }
 
-static void FreePokemonMoveWork(Box2SysWork *syswk) {
+static void FreePokemonMoveWork(Box2SystemWork *syswk) {
     GFL_HeapFree(syswk->app->vfunk.work);
 }
 
 // The item arrangement: takes the item of a touched Pokémon
-static int Box2Sequence_ItemTakeTouched(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ItemTakeTouched(Box2SystemWork *syswk, u32 pos) {
     s16 x, y;
 
     syswk->pos = pos;
@@ -7672,7 +7672,7 @@ static int Box2Sequence_ItemTakeTouched(Box2SysWork *syswk, u32 pos) {
 }
 
 // The item arrangement: opens the menu of a picked Pokémon
-static int Box2Sequence_ItemOpenMenu(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ItemOpenMenu(Box2SystemWork *syswk, u32 pos) {
     syswk->pos = pos;
     syswk->getTray = syswk->tray;
     syswk->app->menuMessagePending = 1;
@@ -7698,7 +7698,7 @@ static int Box2Sequence_ItemOpenMenu(Box2SysWork *syswk, u32 pos) {
 }
 
 // The item arrangement with the party out: takes the item of a touched Pokémon
-static int Box2Sequence_ItemPartyOutTakeTouched(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ItemPartyOutTakeTouched(Box2SystemWork *syswk, u32 pos) {
     s16 x, y;
 
     syswk->pos = pos;
@@ -7726,7 +7726,7 @@ static int Box2Sequence_ItemPartyOutTakeTouched(Box2SysWork *syswk, u32 pos) {
 }
 
 // The item arrangement with the party out: takes the item of the Pokémon under the cursor
-static int Box2Sequence_ItemPartyOutTakeKey(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ItemPartyOutTakeKey(Box2SystemWork *syswk, u32 pos) {
     syswk->pos = pos;
     syswk->app->getItemInitPosition = pos;
     if (pos < BOX2_PARTY_POSITION) {
@@ -7747,7 +7747,7 @@ static int Box2Sequence_ItemPartyOutTakeKey(Box2SysWork *syswk, u32 pos) {
 }
 
 // The item arrangement: puts a held item back by the keys
-static int Box2Sequence_ItemPutBackKey(Box2SysWork *syswk) {
+static int Box2Sequence_ItemPutBackKey(Box2SystemWork *syswk) {
     u8 pos = CursorMove_GetPosition(syswk->app->cursorMove);
 
     if (pos < BOX2_BOXLIST_POSITION) {
@@ -7760,7 +7760,7 @@ static int Box2Sequence_ItemPutBackKey(Box2SysWork *syswk) {
 }
 
 // The item arrangement: drops a held item by the keys
-static int Box2Sequence_ItemDropHeldKey(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ItemDropHeldKey(Box2SystemWork *syswk, u32 pos) {
     s16 x, y;
 
     syswk->app->pokemonPutKey = pos;
@@ -7778,7 +7778,7 @@ static int Box2Sequence_ItemDropHeldKey(Box2SysWork *syswk, u32 pos) {
 }
 
 // The item arrangement in the party: takes the item of a touched Pokémon
-static int Box2Sequence_ItemPartyTakeTouched(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ItemPartyTakeTouched(Box2SystemWork *syswk, u32 pos) {
     s16 x, y;
 
     syswk->pos = pos;
@@ -7806,7 +7806,7 @@ static int Box2Sequence_ItemPartyTakeTouched(Box2SysWork *syswk, u32 pos) {
 }
 
 // The item arrangement in the party: opens the menu of a picked Pokémon
-static int Box2Sequence_ItemPartyOpenMenu(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_ItemPartyOpenMenu(Box2SystemWork *syswk, u32 pos) {
     syswk->pos = pos;
     syswk->getTray = syswk->tray;
     syswk->app->menuMessagePending = 1;
@@ -7832,31 +7832,31 @@ static int Box2Sequence_ItemPartyOpenMenu(Box2SysWork *syswk, u32 pos) {
 }
 
 // Allocates the work of an item icon's move
-static void AllocItemMoveWork(Box2SysWork *syswk) {
+static void AllocItemMoveWork(Box2SystemWork *syswk) {
     syswk->app->vfunk.work = GFL_HeapAllocate(HEAPID_BOX2_APP, sizeof(Box2ItemMoveWork), FALSE, "box2_seq.c", 11181);
 }
 
-static void FreeItemMoveWork(Box2SysWork *syswk) {
+static void FreeItemMoveWork(Box2SystemWork *syswk) {
     GFL_HeapFree(syswk->app->vfunk.work);
 }
 
-static void PutPartyLeft(Box2SysWork *syswk) {
+static void PutPartyLeft(Box2SystemWork *syswk) {
     Box2Frame_PutPartyLeft(syswk->app->bgWindowFrame);
     Box2Obj_PutPartyIconsLeft(syswk);
 }
 
-static void PutPartyRight(Box2SysWork *syswk) {
+static void PutPartyRight(Box2SystemWork *syswk) {
     Box2Frame_PutPartyRight(syswk->app->bgWindowFrame);
     Box2Obj_PutPartyIconsRight(syswk);
 }
 
-void Box2Sequence_PutPartyLeft(Box2SysWork *syswk) {
+void Box2Sequence_PutPartyLeft(Box2SystemWork *syswk) {
     Box2Obj_PutPartyIconsLeft(syswk);
     Box2Frame_PutPartyLeft(syswk->app->bgWindowFrame);
 }
 
 // Scrolls to the box picked in the list
-static int Box2Sequence_ScrollToPickedBox(Box2SysWork *syswk, int seq) {
+static int Box2Sequence_ScrollToPickedBox(Box2SystemWork *syswk, int seq) {
     BOOL right = Box2Main_IsTrayScrollRight(syswk, syswk->tray, syswk->app->pickedTray);
     Box2VFunction func;
 
@@ -7874,7 +7874,7 @@ static int Box2Sequence_ScrollToPickedBox(Box2SysWork *syswk, int seq) {
 }
 
 // Allocates the work of a drag of the box list
-static void AllocBoxListDragWork(Box2SysWork *syswk) {
+static void AllocBoxListDragWork(Box2SystemWork *syswk) {
     Box2BoxListDrag *data =
         GFL_HeapAllocate(HEAPID_TAIL(HEAPID_BOX2_APP), sizeof(Box2BoxListDrag), FALSE, "box2_seq.c", 11290);
 
@@ -7884,19 +7884,19 @@ static void AllocBoxListDragWork(Box2SysWork *syswk) {
 }
 
 // Moves the party's frame in or out, then goes to seq
-static int Box2Sequence_MovePartyFrame(Box2SysWork *syswk, int seq) {
+static int Box2Sequence_MovePartyFrame(Box2SystemWork *syswk, int seq) {
     Box2Main_OpenBoxList(syswk);
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListSlideOut, seq);
 }
 
 // Moves the party's frame, then goes to seq
-static int Box2Sequence_MovePartyFrameTo(Box2SysWork *syswk, int seq) {
+static int Box2Sequence_MovePartyFrameTo(Box2SystemWork *syswk, int seq) {
     Box2Frame_SlideBoxListOut(syswk->app->bgWindowFrame);
     return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxListSlideIn, seq);
 }
 
 // Opens the item arrangement's menu, with or without a held item
-void Box2Sequence_OpenItemMenu(Box2SysWork *syswk, s16 item) {
+void Box2Sequence_OpenItemMenu(Box2SystemWork *syswk, s16 item) {
     if (item != 0) {
         if (syswk->pos < BOX2_PARTY_POSITION) {
             CursorMove_EnablePosition(syswk->app->cursorMove, BOX2_ITEM_TRAY_INPUT_MOVE);
@@ -7915,7 +7915,7 @@ void Box2Sequence_OpenItemMenu(Box2SysWork *syswk, s16 item) {
 }
 
 // Deposit mode: whether the party Pokémon can be deposited: 0 if so, 1 for the last battler, 2 for mail
-static u32 GetDepositBlock(Box2SysWork *syswk) {
+static u32 GetDepositBlock(Box2SystemWork *syswk) {
     // The party position, then the result
     u32 val = syswk->pos - BOX2_PARTY_POSITION;
 
@@ -7932,13 +7932,13 @@ static u32 GetDepositBlock(Box2SysWork *syswk) {
 }
 
 // Toggles a mark
-static void ToggleMark(Box2SysWork *syswk, u32 mark) {
+static void ToggleMark(Box2SystemWork *syswk, u32 mark) {
     syswk->app->markings ^= 1 << mark;
     Box2Main_MarkingPutMain(syswk, syswk->app->markings);
 }
 
 // Picks a wallpaper of the theme's menu
-static int Box2Sequence_PickWallpaper(Box2SysWork *syswk, u32 pos) {
+static int Box2Sequence_PickWallpaper(Box2SystemWork *syswk, u32 pos) {
     if (syswk->app->wallpaperTheme <= BOX2_WALLPAPER_MISC ||
         (syswk->app->wallpaperTheme == BOX2_WALLPAPER_SPECIAL_1 &&
          BoxSaveAccessor_CheckFlags(syswk->param->boxes, BOX2_WALLPAPER_UNLOCK_SPECIAL_2) == FALSE)) {
@@ -7950,7 +7950,7 @@ static int Box2Sequence_PickWallpaper(Box2SysWork *syswk, u32 pos) {
 }
 
 // Dims the actors behind the continue-operations prompt
-static void DimActorsForContinuePrompt(Box2SysWork *syswk) {
+static void DimActorsForContinuePrompt(Box2SystemWork *syswk) {
     switch (syswk->param->mode) {
     case BOX2_MODE_DEPOSIT:
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_PARTY_AND_HELD, TRUE);
@@ -7974,7 +7974,7 @@ static void DimActorsForContinuePrompt(Box2SysWork *syswk) {
 }
 
 // Switches to the next way of moving Pokémon, by Select
-static int Box2Sequence_NextMoveMode(Box2SysWork *syswk, int seq) {
+static int Box2Sequence_NextMoveMode(Box2SystemWork *syswk, int seq) {
     GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     syswk->fromMenu = 0;
     if (syswk->moveMode == BOX2_MOVE_MODE_RANGE) {
@@ -7994,7 +7994,7 @@ static int Box2Sequence_NextMoveMode(Box2SysWork *syswk, int seq) {
 }
 
 // Sets the way of moving Pokémon picked in the menu
-static int Box2Sequence_SetMoveMode(Box2SysWork *syswk, int seq) {
+static int Box2Sequence_SetMoveMode(Box2SystemWork *syswk, int seq) {
     GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     syswk->fromMenu = 0;
     if (syswk->moveMode == BOX2_MOVE_MODE_SINGLE && Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == TRUE) {
@@ -8005,7 +8005,7 @@ static int Box2Sequence_SetMoveMode(Box2SysWork *syswk, int seq) {
 }
 
 // Cancels a range pick
-static void CancelRange(Box2SysWork *syswk) {
+static void CancelRange(Box2SystemWork *syswk) {
     Box2Obj_SetRangeAnim(syswk, 0);
     syswk->pos = BOX2_GET_NONE;
     syswk->pickState = BOX2_PICK_NONE;
@@ -8013,7 +8013,7 @@ static void CancelRange(Box2SysWork *syswk) {
 }
 
 // Puts a range's ends in order
-static void SortRangeEnds(Box2SysWork *syswk) {
+static void SortRangeEnds(Box2SystemWork *syswk) {
     if (syswk->app->rangeSelect.startPosition > syswk->app->rangeSelect.endPosition) {
         u8 end = syswk->app->rangeSelect.endPosition;
 

@@ -29,7 +29,7 @@ enum {
 
 typedef struct {
     GameSystem *gsys;
-    FieldSaveAnime *saveIcon;
+    FieldSaveAnim *saveIcon;
     // Set to whether the save succeeded
     u16 *result;
     BOOL pokestar;
@@ -101,7 +101,7 @@ static GameEventReturnCode EventSaveData_Callback(GameEvent *event, u32 *state, 
 static GameEvent *EventSaveData_Create(GameSystem *gsys, u16 *result) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventSaveData_Callback, sizeof(SaveEvent));
     SaveEvent *save = GameEvent_GetData(event);
-    PokewoodSystem **pokestar;
+    PokestarSystem **pokestar;
 
     save->gsys = gsys;
     save->saveIcon = NULL;

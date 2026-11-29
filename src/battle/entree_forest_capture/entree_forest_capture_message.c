@@ -49,7 +49,7 @@ enum {
 };
 
 typedef struct {
-    BmpWin *win;
+    BmpWindow *win;
     s32 evA; // the blend coefficient of the window, with 12 fractional bits
     s32 evB; // and of what is behind it
     s32 evADelta;
@@ -61,11 +61,11 @@ typedef struct {
 struct PdcMessage {
     PrintStream *stream;
     PdcMessageFade fade;
-    BmpWin *win;
-    MsgData *messageData;
+    BmpWindow *win;
+    MessageData *messageData;
     Font *font;
     TCBExManager *tcbManager;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     WordSet *wordSet;
     s32 printWait;
     u8 instant; // printed at once, not a character at a time
@@ -78,7 +78,7 @@ struct PdcMessage {
 };
 
 static void PdcMessage_Print(PdcMessage *msg, int waitFrames);
-static void PdcMessageFade_Init(PdcMessageFade *fade, BmpWin *win);
+static void PdcMessageFade_Init(PdcMessageFade *fade, BmpWindow *win);
 static void PdcMessageFade_StartOut(PdcMessageFade *fade);
 static void PdcMessageFade_StartIn(PdcMessageFade *fade, u8 instant);
 static BOOL PdcMessageFade_Update(PdcMessageFade *fade);
@@ -138,7 +138,7 @@ void PdcMessage_Free(PdcMessage *msg) {
 }
 
 void PdcMessage_StartSawDream(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src =
+    StringBuf *src =
         GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_PokemonSawDreamAppeared);
 
     loadPokemonNicknameToStringBuffer(msg->wordSet, 0, PdcWork_GetPkm(pdc));
@@ -148,7 +148,7 @@ void PdcMessage_StartSawDream(PdcMessage *msg, PdcWork *pdc) {
 }
 
 void PdcMessage_StartWhatWill(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_WhatWill);
+    StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_WhatWill);
 
     copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
@@ -157,7 +157,7 @@ void PdcMessage_StartWhatWill(PdcMessage *msg, PdcWork *pdc) {
 }
 
 void PdcMessage_StartComeHere(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_ComeHere);
+    StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_ComeHere);
 
     loadPokemonNicknameToStringBuffer(msg->wordSet, 0, PdcWork_GetPkm(pdc));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
@@ -166,7 +166,7 @@ void PdcMessage_StartComeHere(PdcMessage *msg, PdcWork *pdc) {
 }
 
 void PdcMessage_StartJoinedParty(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_YesHasJoinedParty);
+    StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_YesHasJoinedParty);
 
     loadPokemonNicknameToStringBuffer(msg->wordSet, 0, PdcWork_GetPkm(pdc));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
@@ -175,7 +175,7 @@ void PdcMessage_StartJoinedParty(PdcMessage *msg, PdcWork *pdc) {
 }
 
 void PdcMessage_StartLeft(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_Left);
+    StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_Left);
 
     copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
@@ -287,7 +287,7 @@ static void PdcMessage_Print(PdcMessage *msg, int waitFrames) {
     msg->finished = FALSE;
 }
 
-static void PdcMessageFade_Init(PdcMessageFade *fade, BmpWin *win) {
+static void PdcMessageFade_Init(PdcMessageFade *fade, BmpWindow *win) {
     fade->win = win;
     fade->state = PDC_MESSAGE_FADE_SHOWN;
     fade->evA = 31 << 12;

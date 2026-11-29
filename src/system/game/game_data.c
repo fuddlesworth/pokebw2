@@ -84,12 +84,12 @@ struct GameData {
     // The battle bag's cursor memory (system/save_data/save_data_bag.h)
     BagCursor *bagCursor;
     BagSave *bag;
-    PokeParty *party;
+    PokemonParty *party;
     Config *config;
     BoxSaveAccessor *boxes;
     WifiList *wifiList;
     BGMInfo *bgmInfo;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     EventWork *eventWork;
     MapMatrix *mapMatrix;
     FieldSound *fieldSound;
@@ -118,21 +118,21 @@ struct GameData {
     u8 counter;
     PassPowerLevel levels[GAME_DATA_LEVELS_MAX];
     CityState cityStates[GAME_DATA_CITY_MAX];
-    EncountState *encounterState;
+    EncounterState *encounterState;
     ShortcutMenuPosition shortcutMenuPosition;
     GimmickState gimmickState;
     PleasureBoat *pleasureBoat;
     CommPlayerSupport *commPlayerSupport;
-    BSubwayScrWork *battleSubwayScriptWork;
+    BSubwayScriptWork *battleSubwayScriptWork;
     BeaconStatus *beaconStatus;
     Calendar *calendar;
     UnityTowerFloor unityTowerFloor;
     TrialHouseWork *trialHouseWork;
     MusicalCommWork *musicalCommWork;
-    WbtSystem *worldTournamentSystem;
-    PokewoodSystem *pokestarSystem;
+    WorldTournamentSystem *worldTournamentSystem;
+    PokestarSystem *pokestarSystem;
     PlayTime *playTime;
-    FieldFollowWk *followWork;
+    FieldFollowWork *followWork;
     u32 scriptPluginNumber;
     // Three different values of sPickValues, drawn when the game data is created
     u32 picks[GAME_DATA_PICK_MAX];
@@ -144,7 +144,7 @@ struct GameData {
     u8 joinAvenueSeason;
     u8 funfestMission;
     JoinAvenuePersonList *joinAvenuePersonList;
-    ResortWork *joinAvenueWork;
+    JoinAvenueWork *joinAvenueWork;
 }; // size: 0x318
 
 static void PlayerState_Init(PlayerState *playerState);
@@ -375,7 +375,7 @@ BagSave *GameData_GetBag(GameData *gameData) {
     return gameData->bag;
 }
 
-PokeParty *GameData_GetParty(GameData *gameData) {
+PokemonParty *GameData_GetParty(GameData *gameData) {
     return gameData->party;
 }
 
@@ -395,7 +395,7 @@ BGMInfo *GameData_GetBGMInfo(GameData *gameData) {
     return gameData->bgmInfo;
 }
 
-MMSys *GameData_GetMMSystem(GameData *gameData) {
+MMSystem *GameData_GetMMSystem(GameData *gameData) {
     return gameData->mmSystem;
 }
 
@@ -496,7 +496,7 @@ FieldSound *GameData_GetFieldSoundSystem(GameData *gameData) {
     return gameData->fieldSound;
 }
 
-EncountState *GameData_GetEncounterState(GameData *gameData) {
+EncounterState *GameData_GetEncounterState(GameData *gameData) {
     return gameData->encounterState;
 }
 
@@ -675,7 +675,7 @@ ShortcutMenuPosition *GameData_GetShortcutMenuPosition(GameData *gameData) {
 // Copies the save's blocks into the game data, unless the save is new
 static void GameData_LoadBackup(GameData *gameData) {
     PlayerState *playerState;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     CityState *cityState;
     PlayerSave *playerSave;
     WifiList *wifiList;
@@ -712,7 +712,7 @@ static void GameData_LoadBackup(GameData *gameData) {
 // Copies the game data's copies back into the save's blocks
 static void GameData_SaveBackup(GameData *gameData) {
     PlayerState *playerState;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     CityState *cityState;
     PlayerSave *playerSave;
     WifiList *wifiList;
@@ -829,11 +829,11 @@ PleasureBoat **GameData_GetPleasureBoatPtr(GameData *gameData) {
     return &gameData->pleasureBoat;
 }
 
-BSubwayScrWork *GameData_GetBSubwayScriptWork(GameData *gameData) {
+BSubwayScriptWork *GameData_GetBSubwayScriptWork(GameData *gameData) {
     return gameData->battleSubwayScriptWork;
 }
 
-void GameData_SetBSubwayScriptWork(GameData *gameData, BSubwayScrWork *bsw) {
+void GameData_SetBSubwayScriptWork(GameData *gameData, BSubwayScriptWork *bsw) {
     gameData->battleSubwayScriptWork = bsw;
 }
 
@@ -849,7 +849,7 @@ TrainerCardSave *getTrainerCardDataBlkAddress(GameData *gameData) {
     return getTrainerGameInfoAddress(gameData->saveControl);
 }
 
-PalPadFriendList *GameData_GetPalettePadFriendList(GameData *gameData) {
+PalettePadFriendList *GameData_GetPalettePadFriendList(GameData *gameData) {
     return getPalettePadFriendListAddress(gameData->saveControl);
 }
 
@@ -893,19 +893,19 @@ DreamWorldSave *GameData_GetDreamWorldSave(GameData *gameData) {
     return getDreamWorldStuffAddress(gameData->saveControl);
 }
 
-WbtSystem **GameData_GetWorldTournamentSystemPtr(GameData *gameData) {
+WorldTournamentSystem **GameData_GetWorldTournamentSystemPtr(GameData *gameData) {
     return &gameData->worldTournamentSystem;
 }
 
-WbtSave *GameData_GetWorldTournamentSave(GameData *gameData) {
+WorldTournamentSave *GameData_GetWorldTournamentSave(GameData *gameData) {
     return TrialHouseSave_GetWorldTournamentSave(gameData->saveControl);
 }
 
-PokewoodSystem **GameData_GetPokestarSystemPtr(GameData *gameData) {
+PokestarSystem **GameData_GetPokestarSystemPtr(GameData *gameData) {
     return &gameData->pokestarSystem;
 }
 
-PerapVoice *getChatterDataAddress(GameData *gameData) {
+ChatotVoice *getChatterDataAddress(GameData *gameData) {
     return getChatterBlockAddress(gameData->saveControl);
 }
 
@@ -925,7 +925,7 @@ PlayTime *GameData_GetPlayTime(GameData *gameData) {
     return gameData->playTime;
 }
 
-FieldFollowWk *GetFieldFollowerCfg(GameData *gameData) {
+FieldFollowWork *GetFieldFollowerCfg(GameData *gameData) {
     return gameData->followWork;
 }
 
@@ -1028,7 +1028,7 @@ JoinAvenuePersonList **GameData_GetJoinAvenuePersonListPtr(GameData *gameData) {
     return &gameData->joinAvenuePersonList;
 }
 
-ResortWork *GameData_GetJoinAvenueWork(GameData *gameData) {
+JoinAvenueWork *GameData_GetJoinAvenueWork(GameData *gameData) {
     return gameData->joinAvenueWork;
 }
 

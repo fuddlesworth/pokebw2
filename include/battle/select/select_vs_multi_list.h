@@ -10,8 +10,8 @@
 
 typedef struct {
     // The teams, each side's three first Pokémon showing
-    PokeParty *party0;
-    PokeParty *party1;
+    PokemonParty *party0;
+    PokemonParty *party1;
     // Whether the teams are in the opposite places, which also sends the lists in from the opposite sides
     u32 flipped;
 } VsMultiListParam;

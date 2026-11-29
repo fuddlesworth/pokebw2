@@ -32,21 +32,21 @@ enum {
     RINGTONE_EVENT_COUNT,
 };
 
-struct RingtoneSys {
+struct RingtoneSystem {
     u32 state;
     // Frames left to ring
     u16 timer;
     PlayerVolumeFader *fader;
 };
 
-static BOOL RingtoneSystem_UpdateTimer(RingtoneSys *sys);
+static BOOL RingtoneSystem_UpdateTimer(RingtoneSystem *sys);
 static void RingtoneSystem_OnLidClose(void *work);
 static void RingtoneSystem_OnLidOpen(void *work);
-static void RingtoneSystem_StartTone(RingtoneSys *sys);
-static void RingtoneSystem_StopTone(RingtoneSys *sys);
-static void RingtoneSystem_SetMuted(RingtoneSys *sys, u8 muted);
-static void RingtoneSystem_SendEvent(RingtoneSys *sys, u8 event);
-static void RingtoneSystem_UpdateState(RingtoneSys *sys);
+static void RingtoneSystem_StartTone(RingtoneSystem *sys);
+static void RingtoneSystem_StopTone(RingtoneSystem *sys);
+static void RingtoneSystem_SetMuted(RingtoneSystem *sys, u8 muted);
+static void RingtoneSystem_SendEvent(RingtoneSystem *sys, u8 event);
+static void RingtoneSystem_UpdateState(RingtoneSystem *sys);
 
 // The state each state goes to on each event
 static const u8 sRingtoneStateTransitions[RINGTONE_STATE_COUNT][RINGTONE_EVENT_COUNT] = {
@@ -60,10 +60,10 @@ static const u8 sRingtoneStateTransitions[RINGTONE_STATE_COUNT][RINGTONE_EVENT_C
                                             RINGTONE_STATE_RINGING, RINGTONE_STATE_RINGING_LID_CLOSED },
 };
 
-static RingtoneSys *sRingtoneSystem;
+static RingtoneSystem *sRingtoneSystem;
 
-RingtoneSys *RingtoneSystem_Create(HeapID heapId, PlayerVolumeFader *fader) {
-    RingtoneSys *sys = GFL_HeapAllocate(heapId, sizeof(RingtoneSys), TRUE, "ringtone_sys.c", 114);
+RingtoneSystem *RingtoneSystem_Create(HeapID heapId, PlayerVolumeFader *fader) {
+    RingtoneSystem *sys = GFL_HeapAllocate(heapId, sizeof(RingtoneSystem), TRUE, "ringtone_sys.c", 114);
 
     sys->timer = 0;
     sys->fader = fader;
@@ -72,19 +72,19 @@ RingtoneSys *RingtoneSystem_Create(HeapID heapId, PlayerVolumeFader *fader) {
     return sys;
 }
 
-void RingtoneSystem_Free(RingtoneSys *sys) {
+void RingtoneSystem_Free(RingtoneSystem *sys) {
     GFL_HeapFree(sys);
 }
 
-void RingtoneSystem_Update(RingtoneSys *sys) {
+void RingtoneSystem_Update(RingtoneSystem *sys) {
     RingtoneSystem_UpdateState(sys);
 }
 
-void RingtoneSystem_Ring(RingtoneSys *sys) {
+void RingtoneSystem_Ring(RingtoneSystem *sys) {
     RingtoneSystem_SendEvent(sys, RINGTONE_EVENT_RING);
 }
 
-void RingtoneSystem_Stop(RingtoneSys *sys) {
+void RingtoneSystem_Stop(RingtoneSystem *sys) {
     RingtoneSystem_SendEvent(sys, RINGTONE_EVENT_STOP);
 }
 
@@ -95,7 +95,7 @@ void RingtoneSystem_RestoreLidCallbacks(void) {
 }
 
 // Counts the ringtone down and keeps it playing; FALSE once it has rung its time
-static BOOL RingtoneSystem_UpdateTimer(RingtoneSys *sys) {
+static BOOL RingtoneSystem_UpdateTimer(RingtoneSystem *sys) {
     if (sys->timer != 0) {
         sys->timer--;
     }
@@ -119,20 +119,20 @@ static void RingtoneSystem_OnLidOpen(void *work) {
     RingtoneSystem_SendEvent(sRingtoneSystem, RINGTONE_EVENT_LID_OPEN);
 }
 
-static void RingtoneSystem_StartTone(RingtoneSys *sys) {
+static void RingtoneSystem_StartTone(RingtoneSystem *sys) {
     if (GFL_SoundPlayerIsActive(RINGTONE_PLAYER) == FALSE) {
         GFL_SEPlayKeepVol(SEQ_SE_SYS_35, RINGTONE_PLAYER);
     }
     sys->timer = RINGTONE_DURATION;
 }
 
-static void RingtoneSystem_StopTone(RingtoneSys *sys) {
+static void RingtoneSystem_StopTone(RingtoneSystem *sys) {
     GFL_SoundPlayerStop(RINGTONE_PLAYER);
     sys->timer = 0;
 }
 
 // Silences sound players 1 to 4 and the field's BGM fader, or gives them their volume back
-static void RingtoneSystem_SetMuted(RingtoneSys *sys, u8 muted) {
+static void RingtoneSystem_SetMuted(RingtoneSystem *sys, u8 muted) {
     if (muted == TRUE) {
         NNS_SndPlayerSetPlayerVolume(1, 0);
         NNS_SndPlayerSetPlayerVolume(2, 0);
@@ -147,7 +147,7 @@ static void RingtoneSystem_SetMuted(RingtoneSys *sys, u8 muted) {
     PlayerVolumeFader_SetMuted(sys->fader, muted);
 }
 
-static void RingtoneSystem_SendEvent(RingtoneSys *sys, u8 event) {
+static void RingtoneSystem_SendEvent(RingtoneSystem *sys, u8 event) {
     u8 state = sRingtoneStateTransitions[sys->state][event];
 
     switch (state) {
@@ -174,7 +174,7 @@ static void RingtoneSystem_SendEvent(RingtoneSys *sys, u8 event) {
     sys->state = state;
 }
 
-static void RingtoneSystem_UpdateState(RingtoneSys *sys) {
+static void RingtoneSystem_UpdateState(RingtoneSystem *sys) {
     BOOL ringing = RingtoneSystem_UpdateTimer(sys);
 
     switch (sys->state) {

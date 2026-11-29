@@ -46,7 +46,7 @@ enum {
 };
 
 struct PokedexSearchEngine {
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     const PokedexSearchCriteria *criteria;
     u16 step;
     ArcTool *arc;
@@ -78,7 +78,7 @@ static u8 PokedexSearchEngine_GetShape(const u8 *shapes, const u16 *forms, u16 s
 // The files of the lists in each order, which the search engine reads with them
 static const u32 sPokedexSearchOrderFiles[6] = { 4, 5, 8, 9, 6, 7 };
 
-PokedexSearchEngine *PokedexSearchEngine_Create(PokeDexSave *pokedex, const PokedexSearchCriteria *criteria,
+PokedexSearchEngine *PokedexSearchEngine_Create(PokemonDexSave *pokedex, const PokedexSearchCriteria *criteria,
                                                 HeapID heapId) {
     PokedexSearchEngine *engine =
         GFL_HeapAllocate(heapId, sizeof(PokedexSearchEngine), TRUE, "zukan_search_engine.c", 462);

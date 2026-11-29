@@ -11,12 +11,12 @@
 // What GetFieldPokemonActorLUTIndex_ returns when no entry fits
 #define WALKING_POKEMON_INDEX_NONE 0xFFFF
 
-TPokeData *LoadWalkingPokemonData(HeapID heapId);
-void FreeWalkingPokemonData(TPokeData *data);
+WalkingPokemonData *LoadWalkingPokemonData(HeapID heapId);
+void FreeWalkingPokemonData(WalkingPokemonData *data);
 // The object code of the entry that fits the Pokémon, or of entry 0 if none does
-u16 GetPokemonFieldOBJCODE(TPokeData *data, u16 species, u16 sex, u16 form);
-BOOL IsFieldPokemonSpriteHugeBillboard(GameData *unused, TPokeData *data, u16 species, u16 sex, u16 form);
+u16 GetPokemonFieldOBJCODE(WalkingPokemonData *data, u16 species, u16 sex, u16 form);
+BOOL IsFieldPokemonSpriteHugeBillboard(GameData *unused, WalkingPokemonData *data, u16 species, u16 sex, u16 form);
 // The index of the entry that fits the Pokémon, or WALKING_POKEMON_INDEX_NONE
-int GetFieldPokemonActorLUTIndex_(const TPokeData *data, u16 species, u16 sex, u16 form);
+int GetFieldPokemonActorLUTIndex_(const WalkingPokemonData *data, u16 species, u16 sex, u16 form);
 
 #endif // POKEBW2_PML_PML_WALKING_POKEMON_DATA_H

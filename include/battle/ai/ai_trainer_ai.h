@@ -13,8 +13,8 @@
 // The move that TrainerAI_GetChosenMove returns when the AI decides to flee
 #define TRAI_MOVE_FLEE 4
 
-VM *TrainerAI_CreateVM(BtlMainModule *mainModule, BtlServerFlow *serverFlow, BtlPokeCon *pokemonCon, u32 aiFlags,
-                       HeapID heapId);
+VM *TrainerAI_CreateVM(BattleMainModule *mainModule, BattleServerFlow *serverFlow, BattlePokemonCon *pokemonCon,
+                       u32 aiFlags, HeapID heapId);
 void TrainerAI_DeleteVM(VM *vm);
 // usableMoves has one entry per move slot, 0 if the move can't be chosen
 void TrainerAI_Setup(VM *vm, const u8 *usableMoves, u8 attackerPosition);

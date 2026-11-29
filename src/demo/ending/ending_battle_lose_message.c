@@ -37,9 +37,9 @@ typedef struct {
     // Whether the Trainer went to a Pokémon Center and not home
     BOOL returnNonLeague;
     PlayerInfo *playerInfo;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    BmpWin *window;
+    BmpWindow *window;
     Font *font;
 } BattleLoseMessage;
 
@@ -71,7 +71,7 @@ static BOOL BattleLoseMessage_Init(GameProc *proc, u32 *state, void *param, void
 
 static BOOL BattleLoseMessage_Main(GameProc *proc, u32 *state, void *param, void *work) {
     BattleLoseMessage *msg = work;
-    BmpWin *window;
+    BmpWindow *window;
     u32 keys = GCTX_HIDGetPressedKeys();
 
     switch (*state) {
@@ -177,8 +177,8 @@ static void BattleLoseMessage_FreeBGs(void) {
 }
 
 static void BattleLoseMessage_PrintMessage(BattleLoseMessage *msg, u32 messageId, s16 x, s16 y) {
-    StrBuf *message = GFL_StringBufCreate(0x400, msg->heapId);
-    StrBuf *formatted = GFL_StringBufCreate(0x400, msg->heapId);
+    StringBuf *message = GFL_StringBufCreate(0x400, msg->heapId);
+    StringBuf *formatted = GFL_StringBufCreate(0x400, msg->heapId);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 0);
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);

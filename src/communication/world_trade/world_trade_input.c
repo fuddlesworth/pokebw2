@@ -103,17 +103,17 @@ enum {
 #define INPUT_FRAME_BG 2
 
 struct WorldTradeInputWork {
-    BmpWin **menuWindow;
-    BmpWin **backWindow;
+    BmpWindow **menuWindow;
+    BmpWindow **backWindow;
     CellActor *cursorActor;
     CellActor *arrowActor[2];
     CellActor *searchCursorActor;
     // The window's screen, which slides in and out
-    BGWinFrame *bgWindowFrm;
-    PokeDexSave *dex;
-    MsgData *messageManager;
-    MsgData *monsNameManager;
-    MsgData *countryNameManager;
+    BGWindowFrame *bgWindowFrm;
+    PokemonDexSave *dex;
+    MessageData *messageManager;
+    MessageData *monsNameManager;
+    MessageData *countryNameManager;
     u8 *sinnohTable;
     // The Pokémon names, levels or countries listed
     ListMenuOption *nameList;
@@ -167,7 +167,8 @@ static u32 Input_NationSelectMain(WorldTradeInputWork *work);
 static void Input_HeadWord1Init(WorldTradeInputWork *work, int type, int x);
 static void Input_SexSelectInit(WorldTradeInputWork *work);
 static void Input_LevelSelectInit(WorldTradeInputWork *work);
-static void Input_PrintString(BGWinFrame *frm, BmpWin *win, StrBuf *str, int x, u16 color, WorldTradePrint *print);
+static void Input_PrintString(BGWindowFrame *frm, BmpWindow *win, StringBuf *str, int x, u16 color,
+                              WorldTradePrint *print);
 static u32 Input_SequenceNone(WorldTradeInputWork *work);
 static u32 Input_SequenceWindowIn(WorldTradeInputWork *work);
 static u32 Input_SequenceWindowWait(WorldTradeInputWork *work);
@@ -182,9 +183,9 @@ static u32 Input_SequenceHead2Init(WorldTradeInputWork *work);
 static u32 Input_SequenceHead2Main(WorldTradeInputWork *work);
 static u32 Input_SequenceHead2Exit(WorldTradeInputWork *work);
 static u32 Input_SequenceHead2Return(WorldTradeInputWork *work);
-static int Input_PokemonNameCountSeen(u8 *sinnoh, PokeDexSave *dex, int num, u16 *sortList, int start, int end);
-static int Input_PokemonNameListMake(ListMenuOption **menuList, MsgData *monsNameManager, MsgData *messageManager,
-                                     u8 *sinnoh, int head, PokeDexSave *dex);
+static int Input_PokemonNameCountSeen(u8 *sinnoh, PokemonDexSave *dex, int num, u16 *sortList, int start, int end);
+static int Input_PokemonNameListMake(ListMenuOption **menuList, MessageData *monsNameManager,
+                                     MessageData *messageManager, u8 *sinnoh, int head, PokemonDexSave *dex);
 static void Input_PokemonNameListPrint(WorldTradeInputWork *work, int page, int max);
 static void Input_NationListPrint(WorldTradeInputWork *work, int page, int max);
 static u32 Input_SequencePokemonNameInit(WorldTradeInputWork *work);
@@ -209,11 +210,11 @@ static u32 Input_SequenceSexExit(WorldTradeInputWork *work);
 static u32 Input_SequenceLevelInit(WorldTradeInputWork *work);
 static u32 Input_SequenceLevelMain(WorldTradeInputWork *work);
 static u32 Input_SequenceLevelExit(WorldTradeInputWork *work);
-static void Input_SystemPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int messageNumber, int x,
+static void Input_SystemPrint(BGWindowFrame *frm, MessageData *messageManager, BmpWindow *win, int messageNumber, int x,
                               u16 color, WorldTradePrint *print);
-static void Input_TouchPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int messageNumber,
+static void Input_TouchPrint(BGWindowFrame *frm, MessageData *messageManager, BmpWindow *win, int messageNumber,
                              WorldTradePrint *print);
-static void Input_PagePrint(BGWinFrame *frm, WorldTradeNumberFont *numberFont, BmpWin *win, int page, int max);
+static void Input_PagePrint(BGWindowFrame *frm, WorldTradeNumberFont *numberFont, BmpWindow *win, int page, int max);
 static int Input_PokemonSeeCountInitial(WorldTradeInputWork *work, int initial);
 static BOOL Input_PokemonSeeCountCategory(WorldTradeInputWork *work, int select);
 static int Input_NationCountInitial(WorldTradeInputWork *work, int initial);
@@ -1370,7 +1371,7 @@ static u32 Input_NationSelectMain(WorldTradeInputWork *work) {
 
 static void Input_HeadWord1Init(WorldTradeInputWork *work, int type, int x) {
     int i;
-    StrBuf *str;
+    StringBuf *str;
     u16 color;
 
     BGWindowFrame_LoadScreen(work->bgWindowFrm, 0, ARCID_WORLDTRADE, type == INPUT_MODE_NATION_HEAD1 ? 0x1b : 0x1c,
@@ -1412,7 +1413,7 @@ static void Input_HeadWord1Init(WorldTradeInputWork *work, int type, int x) {
 
 static void Input_SexSelectInit(WorldTradeInputWork *work) {
     int i;
-    StrBuf *str;
+    StringBuf *str;
 
     BGWindowFrame_LoadScreen(work->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x19, TRUE);
     BGWindowFrame_GetScreen(work->bgWindowFrm, 0);
@@ -1453,7 +1454,8 @@ static void Input_LevelSelectInit(WorldTradeInputWork *work) {
     work->seq = WI_SEQUENCE_LEVEL_MAIN;
 }
 
-static void Input_PrintString(BGWinFrame *frm, BmpWin *win, StrBuf *str, int x, u16 color, WorldTradePrint *print) {
+static void Input_PrintString(BGWindowFrame *frm, BmpWindow *win, StringBuf *str, int x, u16 color,
+                              WorldTradePrint *print) {
     WorldTrade_PrintColor(win, 0, str, x, 0, 0, color, print);
     BmpWindow_FlushChar(win);
     BGWindowFrame_WriteBmpWindow(frm, 0, win);
@@ -1580,7 +1582,7 @@ static u32 Input_SequenceHead1Exit(WorldTradeInputWork *work) {
 
 static u32 Input_SequenceHead1Return(WorldTradeInputWork *work) {
     int i;
-    StrBuf *str;
+    StringBuf *str;
     u16 color;
 
     BGWindowFrame_LoadScreen(work->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1c, TRUE);
@@ -1704,7 +1706,7 @@ static u32 Input_SequenceHead2Return(WorldTradeInputWork *work) {
     return INPUT_NULL;
 }
 
-static int Input_PokemonNameCountSeen(u8 *sinnoh, PokeDexSave *dex, int num, u16 *sortList, int start, int end) {
+static int Input_PokemonNameCountSeen(u8 *sinnoh, PokemonDexSave *dex, int num, u16 *sortList, int start, int end) {
     int i;
     int count = 0;
 
@@ -1716,8 +1718,8 @@ static int Input_PokemonNameCountSeen(u8 *sinnoh, PokeDexSave *dex, int num, u16
     return count;
 }
 
-static int Input_PokemonNameListMake(ListMenuOption **menuList, MsgData *monsNameManager, MsgData *messageManager,
-                                     u8 *sinnoh, int head, PokeDexSave *dex) {
+static int Input_PokemonNameListMake(ListMenuOption **menuList, MessageData *monsNameManager,
+                                     MessageData *messageManager, u8 *sinnoh, int head, PokemonDexSave *dex) {
     int i;
     int num;
     int start;
@@ -2229,17 +2231,17 @@ static u32 Input_SequenceLevelExit(WorldTradeInputWork *work) {
     return work->level;
 }
 
-static void Input_SystemPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int messageNumber, int x,
+static void Input_SystemPrint(BGWindowFrame *frm, MessageData *messageManager, BmpWindow *win, int messageNumber, int x,
                               u16 color, WorldTradePrint *print) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 
     Input_PrintString(frm, win, str, x, color, print);
     GFL_StringBufFree(str);
 }
 
-static void Input_TouchPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *win, int messageNumber,
+static void Input_TouchPrint(BGWindowFrame *frm, MessageData *messageManager, BmpWindow *win, int messageNumber,
                              WorldTradePrint *print) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 
     WorldTrade_PrintColor(win, 0, str, 0, 0, 0, INPUT_COLOR_NORMAL, print);
     BmpWindow_FlushChar(win);
@@ -2247,7 +2249,7 @@ static void Input_TouchPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *w
     GFL_StringBufFree(str);
 }
 
-static void Input_PagePrint(BGWinFrame *frm, WorldTradeNumberFont *numberFont, BmpWin *win, int page, int max) {
+static void Input_PagePrint(BGWindowFrame *frm, WorldTradeNumberFont *numberFont, BmpWindow *win, int page, int max) {
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 8);
     WorldTrade_NumberFontPrintNumber(numberFont, page + 1, 2, 1, win, 0, 0);
     WorldTrade_NumberFontPrintSlash(numberFont, 0, win, 16, 0);

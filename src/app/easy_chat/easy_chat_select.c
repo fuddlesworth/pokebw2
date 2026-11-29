@@ -88,7 +88,7 @@ typedef struct {
     // Set once a phrase is chosen, when the plate blinks
     BOOL decided;
     u8 blinkCount;
-    BmpWin *titleWindow;
+    BmpWindow *titleWindow;
     BOOL titleFlushPending;
 } EasyChatSelectBG;
 
@@ -98,19 +98,19 @@ typedef struct {
     CellActor *scrollBar;
     UIObjResource objResource;
     SaveControl *save;
-    PMSWordSave *wordSave;
+    EasyChatWordSave *wordSave;
     EasyChatSelectBG bg;
     EasyChatSelectGraphic *graphic;
     TouchBar *touchBar;
     Font *font;
     PrintQueue *queue;
-    MsgData *messageData;
-    AppTaskMenuRes *menuResource;
+    MessageData *messageData;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
-    BmpWin *windows[PLATE_COUNT];
+    BmpWindow *windows[PLATE_COUNT];
     BOOL flushPending[PLATE_COUNT];
-    PMSDraw *easyChatDraw;
-    PMSIParam *inputParam;
+    EasyChatDraw *easyChatDraw;
+    EasyChatInputParam *inputParam;
     u8 previousPosition;
     u8 pos;
     // The phrase on the first plate
@@ -142,7 +142,7 @@ static void EasyChatSelect_SetSequence(u32 *state, EasyChatSelectWork *work, u32
 static void EasyChatSelect_SetupScreen(EasyChatSelectWork *work);
 static void EasyChatSelect_ReleaseScreen(EasyChatSelectWork *work);
 static void EasyChatSelect_BGLoad(EasyChatSelectBG *bg, HeapID heapId, Font *font, PrintQueue *queue,
-                                  MsgData *messageData);
+                                  MessageData *messageData);
 static void EasyChatSelect_BGUnload(EasyChatSelectBG *bg);
 static void EasyChatSelect_BGDrawPlate(EasyChatSelectBG *bg, u8 line, u32 palette, BOOL active);
 static void EasyChatSelect_FadeColors(u16 *angle, GXRgb *colors, const EasyChatSelectColorFade *fades, u8 count);
@@ -152,7 +152,7 @@ static void EasyChatSelect_BGDrawPlateEdge(EasyChatSelectBG *bg, u32 palette);
 static TouchBar *EasyChatSelect_CreateTouchBar(EasyChatSelectWork *work, CellActorUnit *unit, HeapID heapId);
 static void EasyChatSelect_DeleteTouchBar(EasyChatSelectWork *work);
 static void EasyChatSelect_UpdateTouchBar(TouchBar *touchBar);
-static AppTaskMenu *EasyChatSelect_CreateMenu(AppTaskMenuRes *res, MsgData *messageData, HeapID heapId);
+static AppTaskMenu *EasyChatSelect_CreateMenu(AppTaskMenuResource *res, MessageData *messageData, HeapID heapId);
 static void EasyChatSelect_DeleteMenu(AppTaskMenu *menu);
 static void EasyChatSelect_UpdateMenu(AppTaskMenu *menu);
 static void EasyChatSelect_SetupList(EasyChatSelectWork *work);
@@ -167,7 +167,7 @@ static void EasyChatSelect_GetScrollPosition(u32 y, u8 lineCount, u16 *top, s16 
 static BOOL EasyChatSelect_ScrollByTouch(EasyChatSelectWork *work);
 static BOOL EasyChatSelect_ListInput(EasyChatSelectWork *work);
 static void EasyChatSelect_FlushWindows(EasyChatSelectWork *work);
-static BOOL EasyChatSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *flushPending);
+static BOOL EasyChatSelect_FlushWindow(PrintQueue *queue, BmpWindow *window, BOOL *flushPending);
 static void EasyChatSelect_DrawNewPlate(EasyChatSelectWork *work, u8 line, u8 index, BOOL active);
 static void EasyChatSelect_DrawSentencePlate(EasyChatSelectWork *work, u8 line, u8 index, BOOL active);
 static int EasyChatSelect_GetTouchedPlate(void);
@@ -420,9 +420,9 @@ static void EasyChatSelect_ReleaseScreen(EasyChatSelectWork *work) {
 }
 
 static void EasyChatSelect_BGLoad(EasyChatSelectBG *bg, HeapID heapId, Font *font, PrintQueue *queue,
-                                  MsgData *messageData) {
+                                  MessageData *messageData) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PMSI, heapId);
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0, 9 * 0x20, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 4, 0, 8 * 0x20, heapId);
@@ -578,7 +578,7 @@ enum {
     PMSSELECT_MENU_BACK = 2,
 };
 
-static AppTaskMenu *EasyChatSelect_CreateMenu(AppTaskMenuRes *res, MsgData *messageData, HeapID heapId) {
+static AppTaskMenu *EasyChatSelect_CreateMenu(AppTaskMenuResource *res, MessageData *messageData, HeapID heapId) {
     AppTaskMenuInit init;
     AppTaskMenuItem items[3];
     AppTaskMenu *menu;
@@ -898,7 +898,7 @@ static void EasyChatSelect_FlushWindows(EasyChatSelectWork *work) {
     }
 }
 
-static BOOL EasyChatSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *flushPending) {
+static BOOL EasyChatSelect_FlushWindow(PrintQueue *queue, BmpWindow *window, BOOL *flushPending) {
     GFLBitmap *bitmap = BmpWindow_GetBitmap(window);
 
     if (*flushPending == TRUE && !PrintQueue_IsBitmapPending(queue, bitmap)) {
@@ -910,7 +910,7 @@ static BOOL EasyChatSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *
 }
 
 static void EasyChatSelect_DrawNewPlate(EasyChatSelectWork *work, u8 line, u8 index, BOOL active) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PmsInput_Text_AddNewMessages);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PmsInput_Text_AddNewMessages);
     u16 color;
 
     EasyChatSelect_BGDrawPlate(&work->bg, line, 6, active);
@@ -929,7 +929,7 @@ static void EasyChatSelect_DrawNewPlate(EasyChatSelectWork *work, u8 line, u8 in
 }
 
 static void EasyChatSelect_DrawSentencePlate(EasyChatSelectWork *work, u8 line, u8 index, BOOL active) {
-    PMSData *sentence = EasyChatWordSave_GetSentence(work->wordSave, index);
+    EasyChatData *sentence = EasyChatWordSave_GetSentence(work->wordSave, index);
 
     EasyChatSelect_BGDrawPlate(&work->bg, line, EasyChatData_GetType(sentence), active);
     if (active) {
@@ -1075,7 +1075,7 @@ enum {
 };
 
 static BOOL EasyChatSelect_SequenceCallInput(u32 *seq, EasyChatSelectWork *work) {
-    PMSIParam *param;
+    EasyChatInputParam *param;
 
     switch (*seq) {
     case PMSSELECT_CALL_STEP_WAIT_FRAME:
@@ -1097,7 +1097,7 @@ enum {
 };
 
 static BOOL EasyChatSelect_SequenceInputReturn(u32 *seq, EasyChatSelectWork *work) {
-    PMSData sentence;
+    EasyChatData sentence;
 
     switch (*seq) {
     case PMSSELECT_RETURN_STEP_STORE_RESULT:

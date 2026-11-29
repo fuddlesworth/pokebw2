@@ -712,10 +712,10 @@ static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
     GFLBitmap *bitmap;
     WordSet *wordSet;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     u32 message;
-    StrBuf *src;
-    StrBuf *str;
+    StringBuf *src;
+    StringBuf *str;
 
     screen = G2_GetBG1ScrPtr();
     tile = FIRST_TEXT_TILE;

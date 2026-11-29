@@ -3,7 +3,7 @@
 #include "nitro/gx.h"
 #include "system/ui/ui_wipe_window.h"
 
-// The windows the screen wipes draw with: each window register write, made at once or kept in the WipeWnd and made
+// The windows the screen wipes draw with: each window register write, made at once or kept in the WipeWindow and made
 // by a task at the next VBlank. The file's name is a guess: the ROM has no string for it
 
 static void WipeWindow_SetVisibleTask(TCB *tcb, void *data);
@@ -88,7 +88,7 @@ void WipeWindow_SetPosition(int x1, int y1, int x2, int y2, u32 window, u32 scre
     }
 }
 
-void WipeWindow_SetVisibleAtVBlank(WipeWnd *wnd, u32 visible, u32 screen) {
+void WipeWindow_SetVisibleAtVBlank(WipeWindow *wnd, u32 visible, u32 screen) {
     WipeWindowDisplay *disp = &wnd->disp[screen];
 
     disp->visible = visible;
@@ -96,7 +96,7 @@ void WipeWindow_SetVisibleAtVBlank(WipeWnd *wnd, u32 visible, u32 screen) {
     GFL_VBlankTCBAdd(WipeWindow_SetVisibleTask, disp, 1);
 }
 
-void WipeWindow_SetInsidePlaneAtVBlank(WipeWnd *wnd, u32 planes, BOOL effect, u32 window, u32 screen) {
+void WipeWindow_SetInsidePlaneAtVBlank(WipeWindow *wnd, u32 planes, BOOL effect, u32 window, u32 screen) {
     WipeWindowIn *in = &wnd->in[screen][window];
 
     in->planes = planes;
@@ -106,7 +106,7 @@ void WipeWindow_SetInsidePlaneAtVBlank(WipeWnd *wnd, u32 planes, BOOL effect, u3
     GFL_VBlankTCBAdd(WipeWindow_SetInsidePlaneTask, in, 1);
 }
 
-void WipeWindow_SetOutsidePlaneAtVBlank(WipeWnd *wnd, u32 planes, BOOL effect, u32 screen) {
+void WipeWindow_SetOutsidePlaneAtVBlank(WipeWindow *wnd, u32 planes, BOOL effect, u32 screen) {
     WipeWindowOut *out = &wnd->out[screen];
 
     out->planes = planes;
@@ -115,7 +115,7 @@ void WipeWindow_SetOutsidePlaneAtVBlank(WipeWnd *wnd, u32 planes, BOOL effect, u
     GFL_VBlankTCBAdd(WipeWindow_SetOutsidePlaneTask, out, 1);
 }
 
-void WipeWindow_SetPositionAtVBlank(WipeWnd *wnd, int x1, int y1, int x2, int y2, u32 window, u32 screen) {
+void WipeWindow_SetPositionAtVBlank(WipeWindow *wnd, int x1, int y1, int x2, int y2, u32 window, u32 screen) {
     WipeWindowPosition *pos = &wnd->pos[screen][window];
 
     pos->x1 = x1;

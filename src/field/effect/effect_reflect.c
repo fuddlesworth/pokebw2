@@ -22,7 +22,7 @@ typedef struct {
     FieldEffectReflect *effect;
     u32 type;
     FieldActor *actor;
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     BillboardActorSystem *billboardActorSystem;
 } ReflectTaskParams;
 
@@ -79,7 +79,7 @@ static void FieldEffectReflect_InitResource(FieldEffectReflect *effect) {
 static void FieldEffectReflect_DeleteResource(FieldEffectReflect *effect) {
 }
 
-void ReflectTask_SetActor(MMSys *mmSystem, FieldActor *actor, FieldEffects *effects, u32 type) {
+void ReflectTask_SetActor(MMSystem *mmSystem, FieldActor *actor, FieldEffects *effects, u32 type) {
     ReflectTaskParams params;
 
     FieldEffects_GetField(effects);

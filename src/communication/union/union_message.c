@@ -510,7 +510,7 @@ static void UnionMessage_SetupWordSet(UnionSystem *unisys) {
     const u16 *name;
     u8 language;
     u8 gender;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     u32 messageId;
     UnionBeaconEntry *target;
 
@@ -576,7 +576,7 @@ static void UnionMessage_SetupWordSet(UnionSystem *unisys) {
 
 // Marks the language as seen in the player's Pokemon Wonder word list
 static void UnionMessage_SetLanguageFlag(GameData *gameData, u32 language) {
-    PMSWordSave *save = getDexBlkAddress(GameData_GetSaveControl(gameData));
+    EasyChatWordSave *save = getDexBlkAddress(GameData_GetSaveControl(gameData));
     u16 index = language - 1;
 
     if (language >= 1 && language <= 8) {
@@ -710,7 +710,7 @@ BOOL UnionMessage_UpdateYesNumber(UnionSystem *unisys, BOOL *yes) {
 
 static void UnionMessage_CreateMenu(UnionSystem *unisys, Field *field, const ListMenuRow *rows, u32 count,
                                     ListMenuRequest *request) {
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
 
     if (unisys->fldmenu_function == NULL) {
         ListMenuOption *options = MessageBGPrinter_CreateMenuItemsFromTable(rows, count, unisys->msgdata, UNION_HEAPID);
@@ -887,7 +887,7 @@ u32 UnionMessage_UpdateRuleMenu(UnionSystem *unisys, BOOL *picked, u8 *ruleSelec
 
 void UnionMessage_CreateInfoWindow(UnionSystem *unisys, Field *field) {
     if (unisys->fldmsgwin == NULL) {
-        FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
+        FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
 
         unisys->fldmsgwin = MessageBGPrinter_CreatePlainWindow(messageBGSystem, unisys->msgdata, 0, 1, 1, 0x1e, 2);
         MessageBGPrinter_PlainWindowPrintMessage(unisys->fldmsgwin, 0, 0,
@@ -904,7 +904,7 @@ void UnionMessage_FreeInfoWindow(UnionSystem *unisys) {
 
 // Opens the window that lists the regulation's rules, each in the color of whether the party meets it
 void UnionMessage_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMask, u32 hasLauncher, u32 mode) {
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
     BOOL launcher;
     int i;
 
@@ -922,7 +922,7 @@ void UnionMessage_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMas
     UnionMessage_SetupWordSet(unisys);
 
     if (mode == 0) {
-        StrBuf *title = makeStringBufferLoadBattleTypeText(unisys->alloc.regulation, UNION_HEAPID);
+        StringBuf *title = makeStringBufferLoadBattleTypeText(unisys->alloc.regulation, UNION_HEAPID);
 
         MessageBGPrinter_PlainWindowPrintString(unisys->fldmsgwin, 0, 0, title);
         GFL_StringBufFree(title);
@@ -932,7 +932,7 @@ void UnionMessage_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMas
     }
 
     for (i = 0; i < 6; i++) {
-        RegulationPrintMsg *rpm;
+        RegulationPrintMessage *rpm;
         u16 color;
 
         if (okMask & (1 << i)) {

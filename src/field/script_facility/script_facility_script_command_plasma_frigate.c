@@ -169,8 +169,8 @@ static GameEventReturnCode PlasmaFrigate_PasswordEvent(GameEvent *event, u32 *st
 }
 
 static void PlasmaFrigate_CheckPassword(PlasmaFrigatePassword *work, NameEntryParam *nameEntry) {
-    StrBuf *password;
-    MsgData *messageData;
+    StringBuf *password;
+    MessageData *messageData;
 
     if (work->result == NULL) {
         return;

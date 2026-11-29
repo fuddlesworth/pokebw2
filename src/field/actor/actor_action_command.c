@@ -387,7 +387,7 @@ static const s32 sWalk7FSteps[];
 static const s32 sWalk12FSteps[];
 static const fx32 *sJumpHeightTables[];
 
-void FieldActionCommandTCB_DeleteDrawSystem(MMSys *system) {
+void FieldActionCommandTCB_DeleteDrawSystem(MMSystem *system) {
     if (FieldActorSystem_GetFieldBillboardActor(system) != NULL) {
         FieldBillboardActor_Exit(system);
     }
@@ -444,8 +444,8 @@ void FieldActionCommandSyncBillboardPosition(FieldActor *actor) {
     }
 }
 
-FieldAcmdTCB *FieldActionCommandTCB_Create(FieldActor *actor, const u32 *action) {
-    MMSys *system = GetActorMModelSystem(actor);
+FieldActionCommandTCB *FieldActionCommandTCB_Create(FieldActor *actor, const u32 *action) {
+    MMSystem *system = GetActorMModelSystem(actor);
     FieldActionCommandWork *work = GFL_HeapAllocate(HEAPID_TAIL(FieldActorSystem_GetFieldHeapID(system)),
                                                     sizeof(FieldActionCommandWork), TRUE, "fldmmdl_acmd.c", 278);
     u32 priority = FieldActorSystem_GetTaskPriority(GetActorMModelSystem(actor)) - 2;
@@ -454,16 +454,16 @@ FieldAcmdTCB *FieldActionCommandTCB_Create(FieldActor *actor, const u32 *action)
     work->actor = actor;
     work->cursor = (const FieldActionCommandEntry *)action;
     work->queue = action;
-    return (FieldAcmdTCB *)tcb;
+    return (FieldActionCommandTCB *)tcb;
 }
 
-BOOL FieldActionCommandTCB_CheckEnded(FieldAcmdTCB *task) {
+BOOL FieldActionCommandTCB_CheckEnded(FieldActionCommandTCB *task) {
     FieldActionCommandWork *work = GFL_TCBGetData((TCB *)task);
 
     return work->ended;
 }
 
-void FieldActionCommandTCB_Remove(FieldAcmdTCB *task) {
+void FieldActionCommandTCB_Remove(FieldActionCommandTCB *task) {
     FieldActionCommandWork *work = GFL_TCBGetData((TCB *)task);
 
     FieldActor_EndActionCommand(work->actor);

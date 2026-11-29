@@ -80,7 +80,7 @@ void PokedexListBmp_Update(PokedexListWork *work) {
 }
 
 static void PokedexListBmp_Print(PokedexListWork *work, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
 
     PrintStringAligned(&work->windows[window], work->printQueue, x, y, stringBuffer, work->font, color, align);
     GFL_StringBufFree(stringBuffer);
@@ -88,7 +88,7 @@ static void PokedexListBmp_Print(PokedexListWork *work, u32 window, u32 msg, u32
 
 // Prints a message with the word set's words
 static void PokedexListBmp_PrintFormat(PokedexListWork *work, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
 
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, stringBuffer);
     PrintStringAligned(&work->windows[window], work->printQueue, x, y, work->stringBuffer, work->font, color, align);
@@ -213,9 +213,9 @@ void PokedexListBmp_PutSearchCount(PokedexListWork *work) {
     PokedexListBmp_PutWindow(&work->windows[POKEDEX_LIST_WINDOW_CAUGHT]);
 }
 
-void PokedexListBmp_PrintItem(PokedexListWork *work, PrintWindow *window, StrBuf *name, u32 number) {
+void PokedexListBmp_PrintItem(PokedexListWork *work, PrintWindow *window, StringBuf *name, u32 number) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->frameList);
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     // The list holds national numbers
     if (PokemonDex_GetMode(work->param->pokedex) != DEX_NATIONAL) {

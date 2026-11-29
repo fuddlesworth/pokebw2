@@ -28,7 +28,7 @@ GameEvent *EncounterEffectRipple_CreateWhite(GameSystem *gsys, Field *field) {
 
     EncounterEffect_LoadCaptureSubOvl(Field_GetEncounterEffect(field));
     return EncounterEffectCapture_CreateFlashEvent(gsys, &pos, EncounterEffectRipple_InitWhite,
-                                                   (void (*)(EncEffGrid *))EncounterEffectRipple_Draw);
+                                                   (void (*)(EncounterEffectGrid *))EncounterEffectRipple_Draw);
 }
 
 GameEvent *EncounterEffectRipple_CreateBlack(GameSystem *gsys, Field *field) {
@@ -36,7 +36,7 @@ GameEvent *EncounterEffectRipple_CreateBlack(GameSystem *gsys, Field *field) {
 
     EncounterEffect_LoadCaptureSubOvl(Field_GetEncounterEffect(field));
     return EncounterEffectCapture_CreateEvent(gsys, &pos, EncounterEffectRipple_InitBlack,
-                                              (void (*)(EncEffGrid *))EncounterEffectRipple_Draw);
+                                              (void (*)(EncounterEffectGrid *))EncounterEffectRipple_Draw);
 }
 
 static GameEvent *EncounterEffectRipple_InitWhite(GameSystem *gsys) {
@@ -93,8 +93,8 @@ static GameEventReturnCode EncounterEffectRipple_EventCallback(GameEvent *event,
     return GAMEEVENT_CONTINUE;
 }
 
-void EncounterEffectRipple_ClearAndDraw(EncEff *effect) {
-    EncEffCaptureWork *eventData = EncounterEffect_GetEventData(effect);
+void EncounterEffectRipple_ClearAndDraw(EncounterEffect *effect) {
+    EncounterEffectCaptureWork *eventData = EncounterEffect_GetEventData(effect);
 
     G3X_SetClearColor(GX_RGB(16, 16, 16), 31, 0x7fff, 0, FALSE);
     EncounterEffectCapture_Draw(eventData);

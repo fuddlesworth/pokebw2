@@ -414,15 +414,15 @@ struct PokestarBookWork {
     // The windows of the lower screen, then those of the upper screen
     PrintWindow subWindows[WINDOW_COUNT];
     PrintWindow mainWindows[WINDOW_COUNT];
-    MsgData *messageData[MESSAGE_DATA_COUNT];
+    MessageData *messageData[MESSAGE_DATA_COUNT];
     WordSet *wordSet;
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     GFLBitmap *textBitmaps[TEXT_ACTOR_COUNT];
     BmpOamActor *textActors[TEXT_ACTOR_COUNT];
     FrameList *list;
     AppTaskMenu *menu;
     AppTaskMenuItem menuItems[MENU_ITEM_COUNT];
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     s32 step;
     u32 pageState;
     s32 pageStep;
@@ -448,11 +448,11 @@ struct PokestarBookWork {
     s16 *positions;
     s32 castCount;
     s32 castIdx;
-    PokeParty *party;
+    PokemonParty *party;
     PokestarBookCastMember cast[CAST_COUNT];
     PokestarBookMovie movies[LIST_MOVIE_COUNT];
     // The name of the player's role in each movie
-    StrBuf *roleNames[LIST_MOVIE_COUNT];
+    StringBuf *roleNames[LIST_MOVIE_COUNT];
     // The palettes of each series of movies, for the upper screen
     void *paletteFiles[SERIES_COUNT];
     NNSG2dPaletteData *palettes[SERIES_COUNT];
@@ -495,14 +495,14 @@ static void PokestarBook_SetActorVisible(PokestarBookWork *work, int group, int 
 static BOOL PokestarBook_IsActorAnimating(PokestarBookWork *work, int group, int index);
 static void PokestarBook_CreateTextActors(PokestarBookWork *work, u32 surface,
                                           const PokestarBookTextActorEntry *entries, u32 paletteSlot);
-static void PokestarBook_PrintTextActor(PokestarBookWork *work, int index, const StrBuf *stringBuffer, s32 x, s32 y);
+static void PokestarBook_PrintTextActor(PokestarBookWork *work, int index, const StringBuf *stringBuffer, s32 x, s32 y);
 static void PokestarBook_SetTextActorVisible(PokestarBookWork *work, int index, BOOL visible);
 static void PokestarBook_CreateWindows(PokestarBookWork *work, BOOL isSub, u32 page);
 static void PokestarBook_FreeWindows(PokestarBookWork *work, BOOL isSub);
 static void PokestarBook_UpdateText(PokestarBookWork *work);
 static void PokestarBook_PrintText(PokestarBookWork *work, BOOL isSub, u32 window, s32 x, s32 y,
-                                   const StrBuf *stringBuffer, u32 align, u16 color, BOOL keep);
-static u16 PokestarBook_GetAlignOffset(const StrBuf *stringBuffer, Font *font, u32 align);
+                                   const StringBuf *stringBuffer, u32 align, u16 color, BOOL keep);
+static u16 PokestarBook_GetAlignOffset(const StringBuf *stringBuffer, Font *font, u32 align);
 static void PokestarBook_FillWindow(PokestarBookWork *work, BOOL isSub, u32 window, u32 color);
 static void PokestarBook_ScrollBG(PokestarBookWork *work, u32 page);
 static void PokestarBook_PrintLabels(PokestarBookWork *work, BOOL isSub, u32 page);
@@ -551,11 +551,12 @@ static void PokestarBook_SaveListPosition(PokestarBookWork *work);
 static void PokestarBookList_Print(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void PokestarBookList_Select(void *work, u32 index, BOOL moved);
 static void PokestarBookList_Scroll(void *work, s16 delta);
-static void PokestarBook_PrintListItem(PokestarBookWork *work, u32 index, PrintWindow *window, MsgData *messageData);
+static void PokestarBook_PrintListItem(PokestarBookWork *work, u32 index, PrintWindow *window,
+                                       MessageData *messageData);
 static void PokestarBook_PrintCentered(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue,
-                                       MsgData *messageData, u32 messageId, u16 color, s32 y);
+                                       MessageData *messageData, u32 messageId, u16 color, s32 y);
 static void PokestarBook_PrintItemTitle(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue,
-                                        MsgData *messageData, u32 messageId);
+                                        MessageData *messageData, u32 messageId);
 static void PokestarBook_PrintQuestion(PokestarBookWork *work);
 static void PokestarBook_ClearQuestion(PokestarBookWork *work);
 static void PokestarBook_CreateMenu(PokestarBookWork *work);
@@ -1647,7 +1648,8 @@ static void PokestarBook_CreateTextActors(PokestarBookWork *work, u32 surface,
 }
 
 // Draws a text of the page number, off its position by x and y
-static void PokestarBook_PrintTextActor(PokestarBookWork *work, int index, const StrBuf *stringBuffer, s32 x, s32 y) {
+static void PokestarBook_PrintTextActor(PokestarBookWork *work, int index, const StringBuf *stringBuffer, s32 x,
+                                        s32 y) {
     if (index < TEXT_ACTOR_COUNT) {
         const PokestarBookTextActorEntry *entry;
         u32 positionIdx;
@@ -1757,7 +1759,7 @@ static void PokestarBook_UpdateText(PokestarBookWork *work) {
 
 // Prints a text so that its left, right or center is at x, after clearing the window unless keep is set
 static void PokestarBook_PrintText(PokestarBookWork *work, BOOL isSub, u32 window, s32 x, s32 y,
-                                   const StrBuf *stringBuffer, u32 align, u16 color, BOOL keep) {
+                                   const StringBuf *stringBuffer, u32 align, u16 color, BOOL keep) {
     u16 offset;
 
     if (!keep) {
@@ -1771,7 +1773,7 @@ static void PokestarBook_PrintText(PokestarBookWork *work, BOOL isSub, u32 windo
     }
 }
 
-static u16 PokestarBook_GetAlignOffset(const StrBuf *stringBuffer, Font *font, u32 align) {
+static u16 PokestarBook_GetAlignOffset(const StringBuf *stringBuffer, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
         return GFL_FontGetBlockWidth(stringBuffer, font, 0);
     } else if (align == PRINT_ALIGN_CENTER) {
@@ -1812,7 +1814,7 @@ static void PokestarBook_PrintLabels(PokestarBookWork *work, BOOL isSub, u32 pag
         u16 window;
         u16 messageData;
         s32 x;
-        StrBuf *stringBuffer;
+        StringBuf *stringBuffer;
 
         if (message == LABEL_END) {
             break;
@@ -2086,7 +2088,7 @@ static void PokestarBook_PrintMovie(PokestarBookWork *work, BOOL keepLabels) {
         PokestarBook_PrintLabels(work, TRUE, PAGE_LIST);
     }
     for (i = 0; i < 3; i++) {
-        StrBuf *stringBuffer =
+        StringBuf *stringBuffer =
             GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES], movie + sPokestarBookMovieMessages[i]);
         u32 align;
         s32 x;
@@ -2227,8 +2229,8 @@ static void PokestarBook_PrintCast(PokestarBookWork *work, BOOL keepLabels) {
 
     if (!keepLabels) {
         s32 movie;
-        StrBuf *costar;
-        StrBuf *buf;
+        StringBuf *costar;
+        StringBuf *buf;
 
         PokestarBook_PrintLabels(work, TRUE, PAGE_CAST);
         movie = PokestarBook_GetMovie(work, work->selected);
@@ -2374,14 +2376,14 @@ static void PokestarBook_PokemonInput(PokestarBookWork *work) {
 
 // Prints the texts of the page of the cast's current Pokémon
 static void PokestarBook_PrintPokemon(PokestarBookWork *work, BOOL keepLabels) {
-    StrBuf *buf;
+    StringBuf *buf;
     u32 value;
     s32 sexMessage;
     u32 color;
-    StrBuf *nameFormat;
-    StrBuf *levelFormat;
-    StrBuf *itemFormat;
-    StrBuf *abilityFormat;
+    StringBuf *nameFormat;
+    StringBuf *levelFormat;
+    StringBuf *itemFormat;
+    StringBuf *abilityFormat;
     int i;
 
     if (!keepLabels) {
@@ -2403,8 +2405,8 @@ static void PokestarBook_PrintPokemon(PokestarBookWork *work, BOOL keepLabels) {
         color = PRINT_COLOR(4, 3, 0);
     }
     if (work->cast[work->castIdx].sex != GENDER_UNKNOWN) {
-        StrBuf *mark = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES],
-                                                          sPokestarBookPokemonMessages[sexMessage]);
+        StringBuf *mark = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES],
+                                                             sPokestarBookPokemonMessages[sexMessage]);
 
         PokestarBook_PrintText(work, TRUE, 1, 62, 0, mark, PRINT_ALIGN_LEFT, (u16)color, TRUE);
         GFL_StringBufFree(mark);
@@ -2427,7 +2429,7 @@ static void PokestarBook_PrintPokemon(PokestarBookWork *work, BOOL keepLabels) {
         u32 move = work->cast[work->castIdx].moves[i];
 
         if (move != MOVE_NONE) {
-            StrBuf *moveFormat = GFL_MessageDataLoadStringBufferNew(
+            StringBuf *moveFormat = GFL_MessageDataLoadStringBufferNew(
                 work->messageData[MESSAGE_LINES], sPokestarBookPokemonMessages[POKEMON_TEXT_MOVE_1 + i]);
 
             loadMoveNameToStringBuffer(work->wordSet, 0, move);
@@ -2546,8 +2548,8 @@ static void PokestarBook_TurnCastPage(PokestarBookWork *work, BOOL back) {
 
 // Draws the page number of the details and the count of their pages, with a slash between
 static void PokestarBook_PrintPageNumber(PokestarBookWork *work) {
-    StrBuf *buf = GFL_StringBufCreate(0x40, work->heapId);
-    StrBuf *slash;
+    StringBuf *buf = GFL_StringBufCreate(0x40, work->heapId);
+    StringBuf *slash;
 
     GFL_WordSetFormatNumber(buf, work->castPage + 1, 1, 2, TRUE);
     PokestarBook_PrintTextActor(work, 0, buf, 0, 0);
@@ -2866,7 +2868,8 @@ static void PokestarBookList_Scroll(void *data, s16 delta) {
 }
 
 // Prints an item of the list, whose value is the message of its movie's title
-static void PokestarBook_PrintListItem(PokestarBookWork *work, u32 index, PrintWindow *window, MsgData *messageData) {
+static void PokestarBook_PrintListItem(PokestarBookWork *work, u32 index, PrintWindow *window,
+                                       MessageData *messageData) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
     PokestarBook_PrintItemTitle(work, window, queue, messageData, FrameList_GetValue(work->list, index));
@@ -2874,8 +2877,8 @@ static void PokestarBook_PrintListItem(PokestarBookWork *work, u32 index, PrintW
 
 // Prints a message in the middle of a window
 static void PokestarBook_PrintCentered(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue,
-                                       MsgData *messageData, u32 messageId, u16 color, s32 y) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+                                       MessageData *messageData, u32 messageId, u16 color, s32 y) {
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     s32 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
     s32 windowWidth = BmpWindow_GetSizeX(window->window) * 8;
 
@@ -2884,15 +2887,15 @@ static void PokestarBook_PrintCentered(PokestarBookWork *work, PrintWindow *wind
 }
 
 static void PokestarBook_PrintItemTitle(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue,
-                                        MsgData *messageData, u32 messageId) {
+                                        MessageData *messageData, u32 messageId) {
     PokestarBook_PrintCentered(work, window, queue, messageData, messageId, PRINT_COLOR(15, 14, 0), 4);
 }
 
 // Asks what to do with the movie that was picked, in a message box on the lower screen
 static void PokestarBook_PrintQuestion(PokestarBookWork *work) {
     s32 movie;
-    StrBuf *buf;
-    StrBuf *format;
+    StringBuf *buf;
+    StringBuf *format;
 
     LoadSystemMessageBox(4, 1, 9, 0, work->heapId);
     BmpWindow_DrawFrame(work->subWindows[0].window, FALSE, 1, 9);

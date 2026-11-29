@@ -109,8 +109,8 @@ void setDreamRadarPokemonMetInfo(BoxPkm *pkm) {
 }
 
 static void PML_UtilSetNPokemonMetData(BoxPkm *pkm, u32 placeName, HeapID heapId) {
-    MsgData *messageData;
-    StrBuf *name;
+    MessageData *messageData;
+    StringBuf *name;
 
     PML_PkmClearMetParams(pkm, FALSE);
     PML_PkmSetMetParams(pkm, placeName, TRUE);
@@ -167,7 +167,7 @@ static void PML_UtilSyncHatchAndMetParams(BoxPkm *pkm, BOOL fromMet) {
 }
 
 static void PML_PkmSetOT(BoxPkm *pkm, PlayerInfo *playerInfo, HeapID heapId) {
-    StrBuf *name = copyTrainerNameToNewStringBuffer(playerInfo->name, heapId);
+    StringBuf *name = copyTrainerNameToNewStringBuffer(playerInfo->name, heapId);
     u32 id = getIDAsUInt(playerInfo);
     u32 gender = getTrainerGender(playerInfo);
 

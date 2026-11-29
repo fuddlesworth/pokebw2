@@ -27,7 +27,7 @@ static BSubwayScoreData *WorldTournamentEntrance_GetBSubwayScoreData(FieldScript
 
 // Awards the Battle Points for winning the tournament, and sets a variable to them
 BOOL ScriptCommand_WorldTournamentEntrance_AwardBattlePoints(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 *var = ScriptReadVar(vm, env);
     u16 battlePoints = WorldTournamentMakeMatch_GetBattlePoints(sys);
 
@@ -41,7 +41,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_AwardBattlePoints(VM *vm, FieldScript
 }
 
 BOOL ScriptCommand_WorldTournamentEntrance_IsTournamentAvailable(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 tournament = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -57,7 +57,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_IsTournamentAvailable(VM *vm, FieldSc
 
 // Sets a variable to whether winning the current tournament would open a tournament
 BOOL ScriptCommand_WorldTournamentEntrance_WouldOpenTournament(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 tournament = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
@@ -69,7 +69,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_WouldOpenTournament(VM *vm, FieldScri
 // Sets a variable to whether the player's party meets the tournament's regulation
 BOOL ScriptCommand_WorldTournamentEntrance_CheckRegulation(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     Regulation *regulation = WorldTournamentSystem_GetRegulation(sys);
 
     *var = PokemonRegulation_CheckPartyCanEnter(
@@ -87,7 +87,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_GetRegulationId(VM *vm, FieldScriptEn
 }
 
 BOOL ScriptCommand_WorldTournamentEntrance_CheckEntryParties(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 *var = ScriptReadVar(vm, env);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
@@ -97,7 +97,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_CheckEntryParties(VM *vm, FieldScript
 }
 
 BOOL ScriptCommand_WorldTournamentEntrance_CallEntryPartySelect(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 *var = ScriptReadVar(vm, env);
@@ -123,7 +123,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_GetCantEnterMessage(VM *vm, FieldScri
         37, Global10655_Text_DontMeetConditionsCant,
     };
     u16 *var = ScriptReadVar(vm, env);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u32 message = Global10655_Text_DontMeetConditionsCant;
     unsigned int i;
 
@@ -147,7 +147,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_GetCantEnterMessage(VM *vm, FieldScri
 }
 
 BOOL ScriptCommand_WorldTournamentEntrance_SetUseBattleBox(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u8 value;
 
     FieldScriptEnv_GetGameData(env);
@@ -168,7 +168,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_SetUseBattleBox(VM *vm, FieldScriptEn
 
 // Makes the rental party
 BOOL ScriptCommand_WorldTournamentEntrance_MakeRentalParty(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
     u16 placeName = ZoneData_GetPlaceNameID(GetScriptEnvZoneID(env));
     u16 value = ScriptReadAny(vm, env);
@@ -180,7 +180,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_MakeRentalParty(VM *vm, FieldScriptEn
 
 // Sets three variables to the Trainers that the save's three entries name, for those whose rank is at least 3
 BOOL ScriptCommand_WorldTournamentEntrance_GetSlotTrainerObjCodes(VM *vm, FieldScriptEnv *env) {
-    WbtSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
+    WorldTournamentSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
     u16 *objCode1 = ScriptReadVar(vm, env);
     u16 *objCode2 = ScriptReadVar(vm, env);
     u16 *objCode3 = ScriptReadVar(vm, env);
@@ -206,7 +206,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_GetSlotTrainerObjCodes(VM *vm, FieldS
 }
 
 BOOL ScriptCommand_WorldTournamentEntrance_GetSlot(VM *vm, FieldScriptEnv *env) {
-    WbtSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
+    WorldTournamentSave *save = GameData_GetWorldTournamentSave(FieldScriptEnv_GetGameData(env));
     u16 index = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
@@ -216,7 +216,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_GetSlot(VM *vm, FieldScriptEnv *env) 
 
 BOOL ScriptCommand_WorldTournamentEntrance_CountDownloads(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 *var = ScriptReadVar(vm, env);
 
     *var = WorldTournamentMakeMatch_CountDownloads(sys, gameData);
@@ -225,7 +225,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_CountDownloads(VM *vm, FieldScriptEnv
 
 BOOL ScriptCommand_WorldTournamentEntrance_SetDownloadSlot(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
 
     WorldTournamentSystem_SetDownloadSlot(sys, ScriptReadAny(vm, env));
     if (WorldTournamentSystem_GetTournament(sys) == WORLD_TOURNAMENT_TOURNAMENT_DOWNLOADED) {
@@ -245,7 +245,7 @@ BOOL ScriptCommand_WorldTournamentEntrance_CallPokemonSelect(VM *vm, FieldScript
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = ScriptWork_GetGameSystem(work);
     u16 *var = ScriptReadVar(vm, env);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
 
     ScriptWork_CallEvent(
         work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_ID(22), EventWorldTournamentPokemonSelect_Create, sys));

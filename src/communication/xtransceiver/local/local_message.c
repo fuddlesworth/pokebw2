@@ -43,39 +43,39 @@
 
 #define TALK_PALETTE 12
 
-struct LocalTvtPrint {
-    BmpWin *window;
+struct LocalXtransceiverPrint {
+    BmpWindow *window;
     u8 pending;
 };
 
-struct LocalTvtMessage {
+struct LocalXtransceiverMessage {
     TCBExManager *tcbManager;
     KeyCursor *cursor;
     AppPrintSystemCommon printCommon;
     u16 heapId;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     WordSet *wordSet;
     PrintQueue *queue;
-    BmpWin *talkWindow;
+    BmpWindow *talkWindow;
     Font *font;
     Font *smallFont;
     PrintStream *stream;
-    MsgData *menuMessageData;
-    MsgData *talkMessageData;
-    MsgData *pokemonMessageData;
-    LocalTvtPrint prints[PRINT_COUNT];
+    MessageData *menuMessageData;
+    MessageData *talkMessageData;
+    MessageData *pokemonMessageData;
+    LocalXtransceiverPrint prints[PRINT_COUNT];
     u16 color;
     s16 x;
     s16 y;
     u32 align;
-    void (*updateTalk)(LocalTvtMessage *message);
+    void (*updateTalk)(LocalXtransceiverMessage *message);
     BOOL talkEndAllowed;
 };
 
-static void LocalXtransceiverMessage_GetPrintPosition(LocalTvtMessage *message, BmpWin *window,
-                                                      const StrBuf *stringBuffer, s16 *x, s16 *y);
-static void LocalXtransceiverMessage_UpdateTalk(LocalTvtMessage *message);
-static void LocalXtransceiverMessage_UpdateTalkKeyWait(LocalTvtMessage *message);
+static void LocalXtransceiverMessage_GetPrintPosition(LocalXtransceiverMessage *message, BmpWindow *window,
+                                                      const StringBuf *stringBuffer, s16 *x, s16 *y);
+static void LocalXtransceiverMessage_UpdateTalk(LocalXtransceiverMessage *message);
+static void LocalXtransceiverMessage_UpdateTalkKeyWait(LocalXtransceiverMessage *message);
 
 // The cursor that waits for a key, 2 by 2 tiles
 // clang-format off
@@ -92,8 +92,9 @@ static const u8 sLocalXtransceiverKeyCursor[] = {
 
 // clang-format on
 
-LocalTvtMessage *LocalXtransceiverMessage_Create(HeapID heapId) {
-    LocalTvtMessage *message = GFL_HeapAllocate(heapId, sizeof(LocalTvtMessage), TRUE, "local_tvt_message.c", 108);
+LocalXtransceiverMessage *LocalXtransceiverMessage_Create(HeapID heapId) {
+    LocalXtransceiverMessage *message =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverMessage), TRUE, "local_tvt_message.c", 108);
 
     message->heapId = heapId;
     message->menuMessageData =
@@ -123,7 +124,7 @@ LocalTvtMessage *LocalXtransceiverMessage_Create(HeapID heapId) {
     return message;
 }
 
-void LocalXtransceiverMessage_Free(LocalTvtMessage *message) {
+void LocalXtransceiverMessage_Free(LocalXtransceiverMessage *message) {
     G2_BlendNone();
     if (message->stream != NULL) {
         PrintStream_Delete(message->stream);
@@ -145,7 +146,7 @@ void LocalXtransceiverMessage_Free(LocalTvtMessage *message) {
     GFL_HeapFree(message);
 }
 
-void LocalXtransceiverMessage_Update(LocalTvtMessage *message) {
+void LocalXtransceiverMessage_Update(LocalXtransceiverMessage *message) {
     int i;
 
     GFL_TCBExManagerUpdate(message->tcbManager);
@@ -165,42 +166,43 @@ void LocalXtransceiverMessage_Update(LocalTvtMessage *message) {
     }
 }
 
-Font *LocalXtransceiverMessage_GetFont(LocalTvtMessage *message) {
+Font *LocalXtransceiverMessage_GetFont(LocalXtransceiverMessage *message) {
     return message->font;
 }
 
-PrintQueue *LocalXtransceiverMessage_GetPrintQueue(LocalTvtMessage *message) {
+PrintQueue *LocalXtransceiverMessage_GetPrintQueue(LocalXtransceiverMessage *message) {
     return message->queue;
 }
 
-MsgData *LocalXtransceiverMessage_GetMenuMessageData(LocalTvtMessage *message) {
+MessageData *LocalXtransceiverMessage_GetMenuMessageData(LocalXtransceiverMessage *message) {
     return message->menuMessageData;
 }
 
-MsgData *LocalXtransceiverMessage_GetTalkMessageData(LocalTvtMessage *message) {
+MessageData *LocalXtransceiverMessage_GetTalkMessageData(LocalXtransceiverMessage *message) {
     return message->talkMessageData;
 }
 
-void LocalXtransceiverMessage_SetColor(LocalTvtMessage *message, u16 color) {
+void LocalXtransceiverMessage_SetColor(LocalXtransceiverMessage *message, u16 color) {
     message->color = color;
 }
 
-void LocalXtransceiverMessage_SetPosition(LocalTvtMessage *message, s16 x, s16 y, u32 align) {
+void LocalXtransceiverMessage_SetPosition(LocalXtransceiverMessage *message, s16 x, s16 y, u32 align) {
     message->x = x;
     message->y = y;
     message->align = align;
 }
 
-void LocalXtransceiverMessage_PrintMessage(LocalTvtMessage *message, BmpWin *window, MsgData *messageData,
-                                           u32 messageId) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+void LocalXtransceiverMessage_PrintMessage(LocalXtransceiverMessage *message, BmpWindow *window,
+                                           MessageData *messageData, u32 messageId) {
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     LocalXtransceiverMessage_Print(message, window, stringBuffer);
     GFL_StringBufFree(stringBuffer);
 }
 
-void LocalXtransceiverMessage_Print(LocalTvtMessage *message, BmpWin *window, const StrBuf *stringBuffer) {
-    LocalTvtPrint *print = NULL;
+void LocalXtransceiverMessage_Print(LocalXtransceiverMessage *message, BmpWindow *window,
+                                    const StringBuf *stringBuffer) {
+    LocalXtransceiverPrint *print = NULL;
     PrintQueue *queue;
     int i;
     s16 x;
@@ -224,10 +226,10 @@ void LocalXtransceiverMessage_Print(LocalTvtMessage *message, BmpWin *window, co
     LocalXtransceiverMessage_SetColor(message, PRINT_COLOR(15, 2, 0));
 }
 
-void LocalXtransceiverMessage_PrintPokemon(LocalTvtMessage *message, BmpWin *window, PartyPkm *pkm) {
-    LocalTvtPrint *print = NULL;
+void LocalXtransceiverMessage_PrintPokemon(LocalXtransceiverMessage *message, BmpWindow *window, PartyPkm *pkm) {
+    LocalXtransceiverPrint *print = NULL;
     int i;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     for (i = 0; i < PRINT_COUNT; i++) {
         if (!message->prints[i].pending) {
@@ -267,7 +269,7 @@ void LocalXtransceiverMessage_PrintPokemon(LocalTvtMessage *message, BmpWin *win
     }
 }
 
-void LocalXtransceiverMessage_DrawFrame(LocalTvtMessage *message, BmpWin *window) {
+void LocalXtransceiverMessage_DrawFrame(LocalXtransceiverMessage *message, BmpWindow *window) {
     if (BmpWindow_GetBGIndex(window) < 4) {
         BmpWindow_DrawFrame(window, 2, FRAME_CHAR, FRAME_PALETTE);
     } else {
@@ -275,39 +277,40 @@ void LocalXtransceiverMessage_DrawFrame(LocalTvtMessage *message, BmpWin *window
     }
 }
 
-void LocalXtransceiverMessage_ClearFrame(LocalTvtMessage *message, BmpWin *window) {
+void LocalXtransceiverMessage_ClearFrame(LocalXtransceiverMessage *message, BmpWindow *window) {
     BmpWindow_ClearFrame(window, 2);
 }
 
-void LocalXtransceiverMessage_SetPlayerName(LocalTvtMessage *message, GameData *gameData) {
+void LocalXtransceiverMessage_SetPlayerName(LocalXtransceiverMessage *message, GameData *gameData) {
     copyVarForText(message->wordSet, 0, GetGameDataPlayerInfo(gameData));
 }
 
-void LocalXtransceiverMessage_SetSurveyAnswer(LocalTvtMessage *message, u32 index, u16 answer) {
+void LocalXtransceiverMessage_SetSurveyAnswer(LocalXtransceiverMessage *message, u32 index, u16 answer) {
     loadQuestionnaireAnswerToStringBuffer(message->wordSet, index, answer);
 }
 
-void LocalXtransceiverMessage_SetPokemonNickname(LocalTvtMessage *message, PartyPkm *pkm, u32 index) {
+void LocalXtransceiverMessage_SetPokemonNickname(LocalXtransceiverMessage *message, PartyPkm *pkm, u32 index) {
     loadPokemonNicknameToStringBuffer(message->wordSet, index, pkm);
 }
 
-void LocalXtransceiverMessage_SetWord(LocalTvtMessage *message, MsgData *messageData, u16 messageId, u16 index) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+void LocalXtransceiverMessage_SetWord(LocalXtransceiverMessage *message, MessageData *messageData, u16 messageId,
+                                      u16 index) {
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     GFL_WordSetSetStringBuffer(message->wordSet, index, stringBuffer, 2, 1, 1);
     GFL_StringBufFree(stringBuffer);
 }
 
-void LocalXtransceiverMessage_SetPlaceName(LocalTvtMessage *message, GameData *gameData, u32 index) {
+void LocalXtransceiverMessage_SetPlaceName(LocalXtransceiverMessage *message, GameData *gameData, u32 index) {
     loadLocationNameToStringBuffer(message->wordSet, index,
                                    ZoneData_GetPlaceNameID(PlayerState_GetZoneID(GameData_GetPlayerState(gameData))));
 }
 
-void LocalXtransceiverMessage_SetNumber(LocalTvtMessage *message, s32 number, u32 digits, u32 index) {
+void LocalXtransceiverMessage_SetNumber(LocalXtransceiverMessage *message, s32 number, u32 digits, u32 index) {
     WordSetNumber(message->wordSet, index, number, digits, 0, TRUE);
 }
 
-void LocalXtransceiverMessage_OpenTalkWindow(LocalTvtMessage *message, u32 position) {
+void LocalXtransceiverMessage_OpenTalkWindow(LocalXtransceiverMessage *message, u32 position) {
     if (message->talkWindow == NULL) {
         if (position == LOCAL_XTRANSCEIVER_TALK_TOP) {
             message->talkWindow = BmpWindow_CreateDynamic(0, 1, 1, 30, 4, TALK_PALETTE, TRUE);
@@ -323,7 +326,8 @@ void LocalXtransceiverMessage_OpenTalkWindow(LocalTvtMessage *message, u32 posit
     AppPrintSystemCommon_Init(&message->printCommon, 6);
 }
 
-void LocalXtransceiverMessage_StartTalk(LocalTvtMessage *message, MsgData *messageData, u32 messageId, u32 keyWait) {
+void LocalXtransceiverMessage_StartTalk(LocalXtransceiverMessage *message, MessageData *messageData, u32 messageId,
+                                        u32 keyWait) {
     if (message->stream != NULL) {
         PrintStream_Delete(message->stream);
         message->stream = NULL;
@@ -331,7 +335,7 @@ void LocalXtransceiverMessage_StartTalk(LocalTvtMessage *message, MsgData *messa
     GFL_BitmapFill(BmpWindow_GetBitmap(message->talkWindow), 15);
     GFL_MessageDataLoadStringBuffer(messageData, messageId, message->stringBuffer);
     if (message->wordSet != NULL) {
-        StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+        StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
         GFL_WordSetFormatStringBuffer(message->wordSet, message->stringBuffer, stringBuffer);
         GFL_StringBufFree(stringBuffer);
@@ -350,21 +354,21 @@ void LocalXtransceiverMessage_StartTalk(LocalTvtMessage *message, MsgData *messa
     }
 }
 
-BOOL LocalXtransceiverMessage_IsTalkFinished(LocalTvtMessage *message) {
+BOOL LocalXtransceiverMessage_IsTalkFinished(LocalXtransceiverMessage *message) {
     if (message->stream == NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL LocalXtransceiverMessage_IsTalkPaused(LocalTvtMessage *message) {
+BOOL LocalXtransceiverMessage_IsTalkPaused(LocalXtransceiverMessage *message) {
     if (PrintStream_GetState(message->stream) != PRINT_STREAM_RUNNING) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL LocalXtransceiverMessage_IsTalkDone(LocalTvtMessage *message) {
+BOOL LocalXtransceiverMessage_IsTalkDone(LocalXtransceiverMessage *message) {
     if (message->stream != NULL) {
         if (PrintStream_GetState(message->stream) == PRINT_STREAM_DONE) {
             return TRUE;
@@ -374,8 +378,8 @@ BOOL LocalXtransceiverMessage_IsTalkDone(LocalTvtMessage *message) {
     return FALSE;
 }
 
-static void LocalXtransceiverMessage_GetPrintPosition(LocalTvtMessage *message, BmpWin *window,
-                                                      const StrBuf *stringBuffer, s16 *x, s16 *y) {
+static void LocalXtransceiverMessage_GetPrintPosition(LocalXtransceiverMessage *message, BmpWindow *window,
+                                                      const StringBuf *stringBuffer, s16 *x, s16 *y) {
     switch (message->align) {
     case LOCAL_XTRANSCEIVER_ALIGN_LEFT:
         *x = message->x;
@@ -394,7 +398,7 @@ static void LocalXtransceiverMessage_GetPrintPosition(LocalTvtMessage *message, 
     }
 }
 
-static void LocalXtransceiverMessage_UpdateTalk(LocalTvtMessage *message) {
+static void LocalXtransceiverMessage_UpdateTalk(LocalXtransceiverMessage *message) {
     KeyCursor_Update(message->cursor, message->stream, message->talkWindow);
     if (AppPrintSystemCommon_Update(&message->printCommon, message->stream) == TRUE) {
         PrintStream_Delete(message->stream);
@@ -402,7 +406,7 @@ static void LocalXtransceiverMessage_UpdateTalk(LocalTvtMessage *message) {
     }
 }
 
-static void LocalXtransceiverMessage_UpdateTalkKeyWait(LocalTvtMessage *message) {
+static void LocalXtransceiverMessage_UpdateTalkKeyWait(LocalXtransceiverMessage *message) {
     KeyCursor_Update(message->cursor, message->stream, message->talkWindow);
     if (LocalXtransceiverMessage_IsTalkDone(message)) {
         if (!message->talkEndAllowed) {
@@ -419,7 +423,7 @@ static void LocalXtransceiverMessage_UpdateTalkKeyWait(LocalTvtMessage *message)
     }
 }
 
-void LocalXtransceiverMessage_AllowTalkEnd(LocalTvtMessage *message) {
+void LocalXtransceiverMessage_AllowTalkEnd(LocalXtransceiverMessage *message) {
     KeyCursor_ShowWhenDone(message->cursor);
     message->talkEndAllowed = TRUE;
 }

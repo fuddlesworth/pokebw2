@@ -23,7 +23,7 @@
 // The last BG frame of the main engine
 #define BG_FRAME_MAIN_LAST 3
 
-struct BlinkPalAnm {
+struct BlinkPaletteAnim {
     u16 *startColors;
     u16 *endColors;
     // The colors sent to VRAM
@@ -37,8 +37,8 @@ struct BlinkPalAnm {
     HeapID heapId;
 };
 
-BlinkPalAnm *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID heapId) {
-    BlinkPalAnm *anm = GFL_HeapAllocate(heapId, sizeof(BlinkPalAnm), FALSE, "blink_palanm.c", 62);
+BlinkPaletteAnim *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID heapId) {
+    BlinkPaletteAnim *anm = GFL_HeapAllocate(heapId, sizeof(BlinkPaletteAnim), FALSE, "blink_palanm.c", 62);
 
     anm->colors = GFL_HeapAllocate(heapId, count * sizeof(u16), FALSE, "blink_palanm.c", 63);
     anm->offset = offset;
@@ -58,7 +58,8 @@ BlinkPalAnm *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID 
     return anm;
 }
 
-void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileId, u32 startPosition, u32 endPosition) {
+void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPaletteAnim *anm, u32 arcId, u32 fileId, u32 startPosition,
+                                          u32 endPosition) {
     NNSG2dPaletteData *palette;
     void *file;
     u16 *colors;
@@ -72,7 +73,7 @@ void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileI
     GFL_HeapFree(file);
 }
 
-void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u32 fileId, u32 startPosition,
+void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPaletteAnim *anm, ArcTool *arc, u32 fileId, u32 startPosition,
                                               u32 endPosition) {
     NNSG2dPaletteData *palette;
     void *file;
@@ -87,14 +88,14 @@ void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u3
     GFL_HeapFree(file);
 }
 
-void BlinkPaletteAnim_Free(BlinkPalAnm *anm) {
+void BlinkPaletteAnim_Free(BlinkPaletteAnim *anm) {
     GFL_HeapFree(anm->endColors);
     GFL_HeapFree(anm->startColors);
     GFL_HeapFree(anm->colors);
     GFL_HeapFree(anm);
 }
 
-void BlinkPaletteAnim_Main(BlinkPalAnm *anm) {
+void BlinkPaletteAnim_Main(BlinkPaletteAnim *anm) {
     // Whether each step of the blinking shows the start colors
     BOOL blinkStart[] = { FALSE, TRUE, FALSE, TRUE, FALSE, TRUE };
     fx32 ratio;
@@ -131,22 +132,22 @@ void BlinkPaletteAnim_Main(BlinkPalAnm *anm) {
                                        anm->count * sizeof(u16));
 }
 
-void BlinkPaletteAnim_InitAnim(BlinkPalAnm *anm) {
+void BlinkPaletteAnim_InitAnim(BlinkPaletteAnim *anm) {
     anm->animCount = 0;
     anm->mode = BLINK_PALANM_MODE_FADE;
 }
 
-void BlinkPaletteAnim_SetAnimCount(BlinkPalAnm *anm, u16 count) {
+void BlinkPaletteAnim_SetAnimCount(BlinkPaletteAnim *anm, u16 count) {
     anm->animCount = count;
     anm->mode = BLINK_PALANM_MODE_FADE;
 }
 
-void BlinkPaletteAnim_StartBlink(BlinkPalAnm *anm) {
+void BlinkPaletteAnim_StartBlink(BlinkPaletteAnim *anm) {
     anm->animCount = 0;
     anm->mode = BLINK_PALANM_MODE_BLINK;
 }
 
-BOOL BlinkPaletteAnim_IsBlinkEnd(BlinkPalAnm *anm) {
+BOOL BlinkPaletteAnim_IsBlinkEnd(BlinkPaletteAnim *anm) {
     if (anm->mode >= BLINK_PALANM_MODE_BLINK && anm->animCount == BLINK_FRAMES) {
         return TRUE;
     }

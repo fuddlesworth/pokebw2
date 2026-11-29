@@ -34,8 +34,8 @@
 
 static void SetupEncounterFlagsByPartyPokemonAbil(EncounterManager *manager, u16 weather);
 static BOOL FieldEncounter_CheckLevelRepelled(EncounterManager *manager, u8 level);
-static BOOL createSwarm(EncData *encounterData, EncounterManager *manager, u16 zoneId, WildEncounterSlot *slots);
-static u8 FieldEncounter_PrepareActiveSlots(EncData *encounterData, EncounterManager *manager, u16 zoneId,
+static BOOL createSwarm(EncounterData *encounterData, EncounterManager *manager, u16 zoneId, WildEncounterSlot *slots);
+static u8 FieldEncounter_PrepareActiveSlots(EncounterData *encounterData, EncounterManager *manager, u16 zoneId,
                                             WildEncounterSlot *slots);
 static void FieldEncounter_SetupFromData(const WildEncounterSlot *slot, WildPkmParam *param);
 static u8 GetEncounterIndexForPreferredType(EncounterManager *manager, const WildEncounterSlot *slots, u8 type);
@@ -157,7 +157,7 @@ static const SwarmData SWARM_DATA[ENCOUNTER_SAVE_SWARM_LOCATION_COUNT] = {
 
 void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int encounterType, u32 mode, u16 weather) {
     SaveControl *save = GameData_GetSaveControl(gameData);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     PartyPkm *lead;
 
     MI_CpuFill8(manager, 0, sizeof(EncounterManager));
@@ -249,7 +249,7 @@ static int FieldEncounter_GenWildsCore(EncounterManager *manager, const WildEnco
     return count;
 }
 
-int FieldEncounter_GenWilds(EncData *encounterData, EncounterManager *manager, u16 zoneId, WildPkmParam *params) {
+int FieldEncounter_GenWilds(EncounterData *encounterData, EncounterManager *manager, u16 zoneId, WildPkmParam *params) {
     WildEncounterSlot slots[12];
 
     MIi_CpuClear32(0, slots, sizeof(slots));
@@ -492,7 +492,7 @@ const SwarmData *getSwarmDataPtr(GameData *gameData) {
     return &SWARM_DATA[location];
 }
 
-static BOOL createSwarm(EncData *encounterData, EncounterManager *manager, u16 zoneId, WildEncounterSlot *slots) {
+static BOOL createSwarm(EncounterData *encounterData, EncounterManager *manager, u16 zoneId, WildEncounterSlot *slots) {
     const SwarmData *swarm = getSwarmDataPtr(manager->gameData);
 
     if (swarm == NULL || swarm->zoneId != zoneId) {
@@ -513,7 +513,7 @@ static BOOL createSwarm(EncData *encounterData, EncounterManager *manager, u16 z
     return TRUE;
 }
 
-static u8 FieldEncounter_PrepareActiveSlots(EncData *encounterData, EncounterManager *manager, u16 zoneId,
+static u8 FieldEncounter_PrepareActiveSlots(EncounterData *encounterData, EncounterManager *manager, u16 zoneId,
                                             WildEncounterSlot *slots) {
     u8 count = 0;
     const WildEncounterSlot *src;

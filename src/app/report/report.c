@@ -135,7 +135,7 @@ void Report_Free(ReportScreen *work) {
 }
 
 void Report_Update(ReportScreen *work) {
-    PokeParty *party;
+    PokemonParty *party;
     u32 i;
 
     if (!(work->doneFlags & REPORT_DONE_ICONS) && PrintQueue_IsEmpty(work->printQueue) == TRUE) {
@@ -189,7 +189,7 @@ BOOL Report_IsLargeSave(ReportScreen *work) {
 }
 
 void Report_StartBar(ReportScreen *work) {
-    BmpWin *window = work->windows[REPORT_WINDOW_LAST_SAVE].window;
+    BmpWindow *window = work->windows[REPORT_WINDOW_LAST_SAVE].window;
     u32 i;
 
     BmpWindow_ClearScreen(window);
@@ -315,10 +315,10 @@ static const ReportWindowSetup sWindowSetups[REPORT_WINDOW_MAX] = {
 };
 
 static void Report_PrintWindows(ReportScreen *work) {
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
-    StrBuf *fmt;
+    StringBuf *stringBuffer;
+    StringBuf *fmt;
     GameData *gameData;
     SaveControl *save;
     u32 i;
@@ -381,7 +381,7 @@ static void Report_PrintWindows(ReportScreen *work) {
         if (IsZoneJoinAvenue(zoneId) || IsZoneJoinAvenueSubZone(zoneId)) {
             JoinAvenueInfo *joinAvenueInfo =
                 JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(GSYS_GetGameData(work->gsys))));
-            StrBuf *name = GFL_StringBufCreate(64, work->heapId);
+            StringBuf *name = GFL_StringBufCreate(64, work->heapId);
 
             GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(joinAvenueInfo, JOIN_AVE_INFO_NAME, 0));
             GFL_WordSetSetStringBuffer(wordSet, 0, name, 2, 1, 2);
@@ -466,7 +466,7 @@ static const CellActorSetup sReportActorSetups[2] = {
 };
 
 static void Report_CreateActors(ReportScreen *work) {
-    PokeParty *party = GameData_GetParty(GSYS_GetGameData(work->gsys));
+    PokemonParty *party = GameData_GetParty(GSYS_GetGameData(work->gsys));
     u32 count = PokemonParty_GetPkmCount(party);
     ArcTool *arc;
     CellActorSetup setup;
@@ -515,7 +515,7 @@ static void Report_CreateActors(ReportScreen *work) {
 }
 
 static void Report_FreeActors(ReportScreen *work) {
-    PokeParty *party = GameData_GetParty(GSYS_GetGameData(work->gsys));
+    PokemonParty *party = GameData_GetParty(GSYS_GetGameData(work->gsys));
     u32 i;
 
     for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {

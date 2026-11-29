@@ -375,8 +375,8 @@ void KeySystem_SequenceEndScene(KeySystemSequence *seq, int *state, void *data) 
 
 void KeySystem_SequenceWirelessOff(KeySystemSequence *seq, int *state, void *data) {
     KeySystemWork *work = data;
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     switch (*state) {
     case UNOVA_WIRELESS_OFF_STEP_PRINT:

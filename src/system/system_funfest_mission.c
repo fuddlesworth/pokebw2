@@ -10,12 +10,12 @@
 // A Funfest mission's config: its start, its time, its score and whether something a player did counts for it. The
 // ROM's string names the file. The lists the festival keeps of a mission are fest_mission_beacon.c's.
 
-typedef BOOL (*FunfestMissionTargetFunction)(const FestMissionConfig *config, u32 value);
+typedef BOOL (*FunfestMissionTargetFunction)(const FunfestMissionConfig *config, u32 value);
 
-static BOOL FunfestMissionConfig_IsActive(FestMissionConfig *config);
-static u8 FunfestMissionConfig_GetExtraSeconds(FestMissionConfig *config);
-static BOOL FunfestMissionConfig_MatchesTarget(const FestMissionConfig *config, u32 value);
-static BOOL FunfestMissionConfig_AnyTarget(const FestMissionConfig *config, u32 value);
+static BOOL FunfestMissionConfig_IsActive(FunfestMissionConfig *config);
+static u8 FunfestMissionConfig_GetExtraSeconds(FunfestMissionConfig *config);
+static BOOL FunfestMissionConfig_MatchesTarget(const FunfestMissionConfig *config, u32 value);
+static BOOL FunfestMissionConfig_AnyTarget(const FunfestMissionConfig *config, u32 value);
 
 // The seconds a gain of time gives, by the mission's extraSecondsIndex
 static const u8 FunfestMission_ExtraSeconds[4] = { 0, 30, 60, 180 };
@@ -34,21 +34,21 @@ static const FunfestMissionTargetFunction FunfestMission_TargetFuncs[7] = {
 
 // clang-format on
 
-FestMissionConfig *allocateForFunfestMission(HeapID heapId) {
-    FestMissionConfig *config = GFL_HeapAllocate(heapId, sizeof(FestMissionConfig), TRUE, "fest_mission.c", 60);
+FunfestMissionConfig *allocateForFunfestMission(HeapID heapId) {
+    FunfestMissionConfig *config = GFL_HeapAllocate(heapId, sizeof(FunfestMissionConfig), TRUE, "fest_mission.c", 60);
 
     ClearFunfestMissionCfg(config);
     return config;
 }
 
-void ClearFunfestMissionCfg(FestMissionConfig *config) {
-    MI_CpuFill8(config, 0, sizeof(FestMissionConfig));
+void ClearFunfestMissionCfg(FunfestMissionConfig *config) {
+    MI_CpuFill8(config, 0, sizeof(FunfestMissionConfig));
     config->info.count = 0x3fff;
     config->info.index = FUNFEST_MISSION_NONE;
     config->startSeconds = -1;
 }
 
-void FunfestMissionConfig_Start(FestMissionConfig *config, const FestMissionConfig *src, u8 joined) {
+void FunfestMissionConfig_Start(FunfestMissionConfig *config, const FunfestMissionConfig *src, u8 joined) {
     ClearFunfestMissionCfg(config);
     *config = *src;
     if (!joined) {
@@ -59,19 +59,19 @@ void FunfestMissionConfig_Start(FestMissionConfig *config, const FestMissionConf
     }
 }
 
-void FunfestMissionConfig_StartTimer(FestMissionConfig *config) {
+void FunfestMissionConfig_StartTimer(FunfestMissionConfig *config) {
     UpdateFunfestMissionConfigSecondsTime(config);
 }
 
-void FunfestMissionConfig_Clear(FestMissionConfig *config) {
+void FunfestMissionConfig_Clear(FunfestMissionConfig *config) {
     ClearFunfestMissionCfg(config);
 }
 
-void UpdateFunfestMissionConfigSecondsTime(FestMissionConfig *config) {
+void UpdateFunfestMissionConfigSecondsTime(FunfestMissionConfig *config) {
     config->startSeconds = RTC_ConvertSecondsCached();
 }
 
-u32 FunfestMissionConfig_GetSecondsLeft(FestMissionConfig *config) {
+u32 FunfestMissionConfig_GetSecondsLeft(FunfestMissionConfig *config) {
     s64 now = RTC_ConvertSecondsCached();
     s64 elapsed;
     s64 left;
@@ -93,28 +93,28 @@ u32 FunfestMissionConfig_GetSecondsLeft(FestMissionConfig *config) {
     return left;
 }
 
-BOOL FunfestMissionConfig_HasTimeLeft(FestMissionConfig *config) {
+BOOL FunfestMissionConfig_HasTimeLeft(FunfestMissionConfig *config) {
     if (FunfestMissionConfig_GetSecondsLeft(config) >= 30) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL FunfestMissionConfig_IsActive(FestMissionConfig *config) {
+static BOOL FunfestMissionConfig_IsActive(FunfestMissionConfig *config) {
     if (config->info.index != FUNFEST_MISSION_NONE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL isFunfestMissionAvailable(FestMissionConfig *config) {
+BOOL isFunfestMissionAvailable(FunfestMissionConfig *config) {
     if (config->info.index != FUNFEST_MISSION_NONE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL FunfestMissionConfig_IsTarget(FestMissionConfig *config, u32 kind, u32 value) {
+BOOL FunfestMissionConfig_IsTarget(FunfestMissionConfig *config, u32 kind, u32 value) {
     const FunfestMissionTargetFunction *func = &FunfestMission_TargetFuncs[config->header.kind];
 
     switch (config->header.kind) {
@@ -147,7 +147,7 @@ BOOL FunfestMissionConfig_IsTarget(FestMissionConfig *config, u32 kind, u32 valu
     return (*func)(config, value);
 }
 
-BOOL FunfestMissionConfig_AddScore(FestMissionConfig *config, u32 kind, u32 value, int count) {
+BOOL FunfestMissionConfig_AddScore(FunfestMissionConfig *config, u32 kind, u32 value, int count) {
     int score;
 
     if (!FunfestMissionConfig_IsActive(config)) {
@@ -165,7 +165,7 @@ BOOL FunfestMissionConfig_AddScore(FestMissionConfig *config, u32 kind, u32 valu
     return TRUE;
 }
 
-u32 FunfestMissionConfig_AddSeconds(FestMissionConfig *config, u16 gain) {
+u32 FunfestMissionConfig_AddSeconds(FunfestMissionConfig *config, u16 gain) {
     u32 seconds = FunfestMissionConfig_GetExtraSeconds(config) * gain;
 
     if (seconds == 0) {
@@ -180,18 +180,18 @@ u32 FunfestMissionConfig_AddSeconds(FestMissionConfig *config, u16 gain) {
     return seconds;
 }
 
-BOOL FunfestMissionConfig_IsSame(const FestMissionConfig *config, const FestMissionConfig *other) {
+BOOL FunfestMissionConfig_IsSame(const FunfestMissionConfig *config, const FunfestMissionConfig *other) {
     if (config->seed != other->seed || config->words[0] != other->words[0]) {
         return FALSE;
     }
     return TRUE;
 }
 
-static u8 FunfestMissionConfig_GetExtraSeconds(FestMissionConfig *config) {
+static u8 FunfestMissionConfig_GetExtraSeconds(FunfestMissionConfig *config) {
     return FunfestMission_ExtraSeconds[config->info.extraSecondsIndex];
 }
 
-static BOOL FunfestMissionConfig_MatchesTarget(const FestMissionConfig *config, u32 value) {
+static BOOL FunfestMissionConfig_MatchesTarget(const FunfestMissionConfig *config, u32 value) {
     BOOL result = TRUE;
 
     if (config->info.target != 0 && config->info.target != value) {
@@ -200,11 +200,11 @@ static BOOL FunfestMissionConfig_MatchesTarget(const FestMissionConfig *config, 
     return result;
 }
 
-static BOOL FunfestMissionConfig_AnyTarget(const FestMissionConfig *config, u32 value) {
+static BOOL FunfestMissionConfig_AnyTarget(const FunfestMissionConfig *config, u32 value) {
     return TRUE;
 }
 
-BOOL FunfestMissionConfig_FromBeacon(FestMissionConfig *config, const GameBeacon *beacon) {
+BOOL FunfestMissionConfig_FromBeacon(FunfestMissionConfig *config, const GameBeacon *beacon) {
     ClearFunfestMissionCfg(config);
     if (GameBeacon_IsMissionType(beacon)) {
         config->info = beacon->payload.missionInfo;

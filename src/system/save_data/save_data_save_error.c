@@ -139,8 +139,8 @@ static void loadDisplayPositionFont(u32 message) {
     u16 tile;
     GFLBitmap *bitmap;
     Font *font;
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     screen = G2_GetBG1ScrPtr();
     tile = FIRST_TEXT_TILE;

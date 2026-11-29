@@ -10,7 +10,7 @@
 #include "nitro/fx.h"
 
 // The camera's work, 0xb8 bytes
-struct BtlvCamera {
+struct BattleViewCamera {
     TCBManager *tcbManager;         // 0x00  never read
     G3DCamera *camera;              // 0x04
     s32 pitch;                      // 0x08  the angles and distance of the position from the target
@@ -35,16 +35,16 @@ struct BtlvCamera {
 #define CAMERA_MOVE_TARGET (1 << 1)
 #define CAMERA_SHAKE (1 << 2)
 
-static void BattleViewCamera_Update(BtlvCamera *camera);
-static void BattleViewCamera_UpdateAngles(BtlvCamera *camera);
+static void BattleViewCamera_Update(BattleViewCamera *camera);
+static void BattleViewCamera_UpdateAngles(BattleViewCamera *camera);
 
 // The position, target and up vector the camera starts with; the declaration order lays them out as in the ROM
 static const VecFx32 CAMERA_DEFAULT_POS = { FX32_CONST(6.7), FX32_CONST(6.7), FX32_CONST(17.3) };
 static const VecFx32 CAMERA_DEFAULT_TARGET = { 0, FX32_CONST(2.6), 0 };
 static const VecFx32 CAMERA_UP = { 0, FX32_ONE, 0 };
 
-BtlvCamera *BattleViewCamera_Create(TCBManager *tcbManager, HeapID heapId) {
-    BtlvCamera *camera = GFL_HeapAllocate(heapId, sizeof(BtlvCamera), TRUE, "btlv_camera.c", 0x56);
+BattleViewCamera *BattleViewCamera_Create(TCBManager *tcbManager, HeapID heapId) {
+    BattleViewCamera *camera = GFL_HeapAllocate(heapId, sizeof(BattleViewCamera), TRUE, "btlv_camera.c", 0x56);
 
     camera->heapId = heapId;
     camera->tcbManager = tcbManager;
@@ -58,16 +58,16 @@ BtlvCamera *BattleViewCamera_Create(TCBManager *tcbManager, HeapID heapId) {
     return camera;
 }
 
-void BattleViewCamera_Delete(BtlvCamera *camera) {
+void BattleViewCamera_Delete(BattleViewCamera *camera) {
     GFL_G3DCameraFree(camera->camera);
     GFL_HeapFree(camera);
 }
 
-void BattleViewCamera_Main(BtlvCamera *camera) {
+void BattleViewCamera_Main(BattleViewCamera *camera) {
     BattleViewCamera_Update(camera);
 }
 
-void BattleViewCamera_SetPositionTarget(BtlvCamera *camera, const VecFx32 *pos, const VecFx32 *target) {
+void BattleViewCamera_SetPositionTarget(BattleViewCamera *camera, const VecFx32 *pos, const VecFx32 *target) {
     if (pos != NULL) {
         camera->pos.x = pos->x;
         camera->pos.y = pos->y;
@@ -84,13 +84,13 @@ void BattleViewCamera_SetPositionTarget(BtlvCamera *camera, const VecFx32 *pos, 
     BattleViewCamera_UpdateAngles(camera);
 }
 
-void BattleViewCamera_Rotate(BtlvCamera *camera, s32 pitch, s32 yaw) {
+void BattleViewCamera_Rotate(BattleViewCamera *camera, s32 pitch, s32 yaw) {
     BattleViewCamera_CalculationRotatedPosition(camera, pitch, yaw, &camera->pos, &camera->target);
     GFL_G3DCameraSetLookatPosition(camera->camera, &camera->pos);
     GFL_G3DCameraFlush(camera->camera);
 }
 
-void BattleViewCamera_MoveTo(BtlvCamera *camera, const VecFx32 *pos, const VecFx32 *target, int frames, int wait,
+void BattleViewCamera_MoveTo(BattleViewCamera *camera, const VecFx32 *pos, const VecFx32 *target, int frames, int wait,
                              int brakeFrames) {
     camera->brakeFrames = brakeFrames;
     camera->wait = wait;
@@ -112,7 +112,8 @@ void BattleViewCamera_MoveTo(BtlvCamera *camera, const VecFx32 *pos, const VecFx
 }
 
 // Shakes the camera sideways (dir 1) or vertically by amplitude: count full swings of 4 * frames steps
-void BattleViewCamera_Shake(BtlvCamera *camera, int dir, fx32 amplitude, int unused, int frames, int wait, int count) {
+void BattleViewCamera_Shake(BattleViewCamera *camera, int dir, fx32 amplitude, int unused, int frames, int wait,
+                            int count) {
     camera->shake.type = BATTLE_VIEW_EFFTOOL_MOVE_SHAKE;
     camera->shake.stepTime = frames;
     camera->shake.stepTimeReset = frames;
@@ -138,13 +139,13 @@ void BattleViewCamera_Shake(BtlvCamera *camera, int dir, fx32 amplitude, int unu
     camera->flags |= CAMERA_SHAKE;
 }
 
-void BattleViewCamera_GetPositionTarget(BtlvCamera *camera, VecFx32 *pos, VecFx32 *target) {
+void BattleViewCamera_GetPositionTarget(BattleViewCamera *camera, VecFx32 *pos, VecFx32 *target) {
     GFL_G3DCameraGetLookatPosition(camera->camera, pos);
     GFL_G3DCameraGetLookatTarget(camera->camera, target);
 }
 
 // Turns the camera's angles by pitch and yaw and gives the position they put it at around its target
-void BattleViewCamera_CalculationRotatedPosition(BtlvCamera *camera, s32 pitch, s32 yaw, VecFx32 *pos,
+void BattleViewCamera_CalculationRotatedPosition(BattleViewCamera *camera, s32 pitch, s32 yaw, VecFx32 *pos,
                                                  VecFx32 *target) {
     GFL_G3DCameraGetLookatTarget(camera->camera, target);
     camera->pitch += pitch;
@@ -169,14 +170,14 @@ void BattleViewCamera_GetDefaultPositionTarget(VecFx32 *pos, VecFx32 *target) {
     target->z = 0;
 }
 
-BOOL BattleViewCamera_IsMoving(BtlvCamera *camera) {
+BOOL BattleViewCamera_IsMoving(BattleViewCamera *camera) {
     if (camera->flags) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void BattleViewCamera_Update(BtlvCamera *camera) {
+static void BattleViewCamera_Update(BattleViewCamera *camera) {
     BOOL done = TRUE;
     VecFx32 pos;
     VecFx32 target;
@@ -243,7 +244,7 @@ static void BattleViewCamera_Update(BtlvCamera *camera) {
 }
 
 // Takes the angles and distance of the position from the target from the G3D camera
-static void BattleViewCamera_UpdateAngles(BtlvCamera *camera) {
+static void BattleViewCamera_UpdateAngles(BattleViewCamera *camera) {
     VecFx32 pos;
     VecFx32 target;
 

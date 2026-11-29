@@ -37,17 +37,17 @@ struct IntroMessage {
     HeapID heapId;
     PrintQueue *printQueue;
     WordSet *wordSet;
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     PrintStream *printStream;
     TCBExManager *tcbManager;
-    BmpWin *window;
+    BmpWindow *window;
     KeyCursor *keyCursor;
     IntroMenu menu;
     PrintWindow menuPrint;
-    BmpWin *menuWindow;
-    StrBuf *stringBuffer;
-    StrBuf *expanded;
+    BmpWindow *menuWindow;
+    StringBuf *stringBuffer;
+    StringBuf *expanded;
     WaitIcon *waitIcon;
 };
 
@@ -62,7 +62,7 @@ struct IntroMessage {
 
 IntroMessage *IntroMessage_Create(HeapID heapId) {
     IntroMessage *msg = GFL_HeapAllocate(heapId, sizeof(IntroMessage), TRUE, "intro_msg.c", 129);
-    BmpWin *window;
+    BmpWindow *window;
 
     msg->heapId = heapId;
     msg->wordSet = GFL_WordSetSystemCreateDefault(heapId);
@@ -122,7 +122,7 @@ void IntroMessage_Update(IntroMessage *msg) {
 
 void IntroMessage_Print(IntroMessage *msg, u32 messageId, BOOL frame) {
     s32 wait = TextSpeed_GetCurrentWait();
-    BmpWin *window = msg->window;
+    BmpWindow *window = msg->window;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
@@ -178,7 +178,7 @@ BOOL IntroMessage_UpdatePrint(IntroMessage *msg) {
     return FALSE;
 }
 
-static PrintWindow *IntroMessage_InitMenuPrint(IntroMessage *msg, BmpWin *window) {
+static PrintWindow *IntroMessage_InitMenuPrint(IntroMessage *msg, BmpWindow *window) {
     msg->menuPrint.window = window;
     msg->menuPrint.flushPending = FALSE;
     return &msg->menuPrint;
@@ -186,7 +186,7 @@ static PrintWindow *IntroMessage_InitMenuPrint(IntroMessage *msg, BmpWin *window
 
 void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 count, BOOL cancelable) {
     IntroMenu *menu;
-    BmpWin *window;
+    BmpWindow *window;
     const IntroMenuItem *item;
     HeapID heapId;
     u32 i;

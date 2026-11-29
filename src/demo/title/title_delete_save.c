@@ -62,12 +62,12 @@ enum {
 typedef struct {
     TCB *vblankTask;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     u8 langId;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     PrintStream *printStream;
     TCBExManager *tcbManager;
-    BmpWin *window;
+    BmpWindow *window;
     BmpMenu *dialog;
     KeyCursor *keyCursor;
     // Whether the message was already told to go on past its pause

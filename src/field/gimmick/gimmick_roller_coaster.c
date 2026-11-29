@@ -232,7 +232,7 @@ static const G3DSceneActorSetup sActors[] = {
 
 static const G3DSceneSetup sSceneSetup = { sResources, NELEMS(sResources), sActors, NELEMS(sActors) };
 
-static inline FieldExpObjAnm *RollerCoaster_GetAnim(FieldExpObjSystem *expObj, u8 actor, u8 anm) {
+static inline FieldExpObjAnim *RollerCoaster_GetAnim(FieldExpObjSystem *expObj, u8 actor, u8 anm) {
     return FieldExpObj_GetAnimInfo(expObj, 0, actor, anm);
 }
 
@@ -305,7 +305,7 @@ void RollerCoaster_Init(Field *field) {
     for (i = 0; i < CAR_COUNT; i++) {
         u8 actor = ACTOR_CAR + i;
         u8 anm;
-        FieldExpObjAnm *animInfo;
+        FieldExpObjAnim *animInfo;
 
         if (save->switches[i]) {
             anm = i * 2 + 2;
@@ -373,7 +373,7 @@ static void RollerCoaster_Task(TCB *task, void *data) {
         u8 path = work->paths[i];
         u8 anm = path + 1;
         u8 actor = ACTOR_CAR + i;
-        FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, actor, anm);
+        FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, actor, anm);
 
         if (work->waits[i] != 0) {
             if (work->waitCar != i && --work->waits[i] == 0) {
@@ -550,8 +550,8 @@ static GameEventReturnCode RollerCoaster_SwitchEvent(GameEvent *event, u32 *stat
     case SWITCH_STEP_WAIT_ANIM: {
         u8 switchActor = work->switchId + ACTOR_SWITCH;
         u8 trackActor = work->switchId + ACTOR_TRACK;
-        FieldExpObjAnm *switchAnim = FieldExpObj_GetAnimInfo(expObj, 0, switchActor, work->switchState);
-        FieldExpObjAnm *trackAnim = FieldExpObj_GetAnimInfo(expObj, 0, trackActor, work->switchState);
+        FieldExpObjAnim *switchAnim = FieldExpObj_GetAnimInfo(expObj, 0, switchActor, work->switchState);
+        FieldExpObjAnim *trackAnim = FieldExpObj_GetAnimInfo(expObj, 0, trackActor, work->switchState);
 
         if (FieldExpObjAnim_IsPlaybackFinished(switchAnim) && FieldExpObjAnim_IsPlaybackFinished(trackAnim)) {
             RollerCoaster_ToggleSwitch(field, expObj);
@@ -658,7 +658,7 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
     s32 player = GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_76);
     u8 car = work->ridePath / 2;
     u8 actor = ACTOR_CAR + car;
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, actor, 0);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, actor, 0);
     u8 anm;
     fx32 frame;
     fx32 speed;
@@ -710,7 +710,7 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
         }
         break;
     case RIDE_STEP_ALIGHT_START: {
-        FieldExpObjAnm *pathAnim = RollerCoaster_GetAnim(expObj, actor, work->ridePath + 1);
+        FieldExpObjAnim *pathAnim = RollerCoaster_GetAnim(expObj, actor, work->ridePath + 1);
         FieldActor *playerActor;
 
         work->waitCar = car;
@@ -867,7 +867,7 @@ static GameEventReturnCode RollerCoaster_IntroEvent(GameEvent *event, u32 *state
     RollerCoasterWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
     u8 car = work->ridePath / 2;
     u8 actor = ACTOR_CAR + car;
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, actor, 0);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, actor, 0);
 
     // The saved state is fetched but not used
     GimmickState_GetUserData(GameData_GetGimmickState(GSYS_GetGameData(Field_GetGameSystem(field))), GIMMICK_STATE_ID);

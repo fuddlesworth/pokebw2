@@ -8,7 +8,7 @@
 #include "system/zone/zone_data.h"
 
 // What a battle started from the field takes from it, which SaveBattleFieldStatus of overlay 36 fills in
-struct BtlFieldStatus {
+struct BattleFieldStatus {
     u32 bgId;
     u32 terrain;
     u8 weather;
@@ -18,7 +18,7 @@ struct BtlFieldStatus {
     u8 minute;
 };
 
-void SaveBattleFieldStatus(BtlFieldStatus *status, GameData *gameData, Field *field);
+void SaveBattleFieldStatus(BattleFieldStatus *status, GameData *gameData, Field *field);
 
 // Moves the player to another zone with a transition, such as through a door
 struct WarpSequence {
@@ -42,7 +42,7 @@ struct WarpSequence {
     // Whether the departure faded the BGM out to keep it, which the arrival then fades back in
     u32 bgmFadedOut;
     // The task that walks the player one tile, which the entrance events start
-    FieldAcmdTCB *walkTask;
+    FieldActionCommandTCB *walkTask;
 };
 
 // field_transition.c's transitions of the screen around a warp, by type: a fade to black or white, the building
@@ -118,7 +118,7 @@ enum {
     FIELD_3D_CUTIN_FLY_OUT_FEMALE = 31,
     FIELD_3D_CUTIN_FLY_IN_FEMALE = 32,
 };
-GameEvent *EventFieldEffect_Create(GameSystem *gsys, Fld3DCi *ci, u8 effectId);
+GameEvent *EventFieldEffect_Create(GameSystem *gsys, Field3DCutin *ci, u8 effectId);
 // The fade out of the field before flying
 GameEvent *EventGameTransition_CreateFadeOutEvent(GameSystem *gsys, Field *field, u32 type, u32 skipWait);
 GameEvent *EventGameTransition_CreateFadeInEventWithBgRestore(GameSystem *gsys, Field *field, u32 type, u32 skipWait,

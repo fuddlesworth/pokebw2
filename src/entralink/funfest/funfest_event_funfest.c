@@ -97,52 +97,52 @@ typedef struct {
     GameSystem *gsys;
     GameData *gameData;
     Field *field;
-    FieldMsgBG *messageBGSystem;
-    MoneyWin *window;
+    FieldMessageBG *messageBGSystem;
+    MoneyWindow *window;
     u8 unk1C[8];
-    MMSys *actorSystem;
-    FesGimmick *funfestGimmick;
+    MMSystem *actorSystem;
+    FunfestGimmick *funfestGimmick;
     u8 unk2C[8];
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     PassPowerData *passPowerData;
     u32 unk40;
     LinkFestival *festival;
-    FestMissionConfig mission;
+    FunfestMissionConfig mission;
     FestivalText *funfestText;
     u8 unk78[0x14];
     // 0 or 1, which picks message 3 or 4 when the mission ends
     u32 endType;
     u32 messageType;
-    StrBuf *stringBuffer;
-    StrBuf *formatted;
+    StringBuf *stringBuffer;
+    StringBuf *formatted;
 } FunfestMissionEventWork;
 
 typedef struct {
     u32 state;
-    FieldMsgWin *window;
+    FieldMessageWindow *window;
     BOOL waitButton;
 } FunfestMissionMessageWork;
 
 static void FunfestMissionEvent_Init(FunfestMissionEventWork *work, GameSystem *gsys, Field *field);
 static void FunfestMissionEvent_Exit(FunfestMissionEventWork *work);
-static void FunfestMissionMessage_Call(GameSystem *gsys, GameEvent *parent, FieldMsgBG *messageBGSystem,
-                                       MsgData *messageData, u16 messageId, BOOL waitButton);
-static void FunfestMissionMessage_CallNoWait(GameSystem *gsys, GameEvent *parent, FieldMsgBG *messageBGSystem,
-                                             MsgData *messageData, u16 messageId);
+static void FunfestMissionMessage_Call(GameSystem *gsys, GameEvent *parent, FieldMessageBG *messageBGSystem,
+                                       MessageData *messageData, u16 messageId, BOOL waitButton);
+static void FunfestMissionMessage_CallNoWait(GameSystem *gsys, GameEvent *parent, FieldMessageBG *messageBGSystem,
+                                             MessageData *messageData, u16 messageId);
 static GameEventReturnCode FunfestMissionMessage_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode EventFunfestMissionStart_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode EventFunfestMissionMessage_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode EventFunfestMissionMenu_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode EventFunfestMissionInfo_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode EventFunfestMissionEnd_Callback(GameEvent *event, u32 *state, void *data);
-static void FunfestMission_PrintLine(FunfestMissionEventWork *work, StrBuf *format, u16 x, u16 row);
+static void FunfestMission_PrintLine(FunfestMissionEventWork *work, StringBuf *format, u16 x, u16 row);
 static void FunfestMission_Print(FunfestMissionEventWork *work);
 static void FunfestMission_PrintStart(FunfestMissionEventWork *work);
 static void FunfestMission_PrintInfo(FunfestMissionEventWork *work);
 
 GameEvent *EventFunfestMissionStart_Create(GameSystem *gsys, void *args) {
-    FestMissionEventArgs *eventArgs = args;
+    FunfestMissionEventArgs *eventArgs = args;
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFunfestMissionStart_Callback, sizeof(FunfestMissionEventWork));
     FunfestMissionEventWork *work = GameEvent_GetData(event);
@@ -154,7 +154,7 @@ GameEvent *EventFunfestMissionStart_Create(GameSystem *gsys, void *args) {
 }
 
 GameEvent *EventFunfestMissionMessage_Create(GameSystem *gsys, void *args) {
-    FestMissionEventArgs *eventArgs = args;
+    FunfestMissionEventArgs *eventArgs = args;
     Field *field = GSYS_GetField(gsys);
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventFunfestMissionMessage_Callback, sizeof(FunfestMissionEventWork));
@@ -175,7 +175,7 @@ GameEvent *EventFunfestMissionMenu_Create(GameSystem *gsys, void *args) {
 }
 
 GameEvent *EventFunfestMissionInfo_Create(GameSystem *gsys, void *args) {
-    FestMissionEventArgs *eventArgs = args;
+    FunfestMissionEventArgs *eventArgs = args;
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFunfestMissionInfo_Callback, sizeof(FunfestMissionEventWork));
     FunfestMissionEventWork *work = GameEvent_GetData(event);
@@ -236,8 +236,8 @@ static void FunfestMissionEvent_Exit(FunfestMissionEventWork *work) {
 }
 
 // Shows a message in a chained event, which ends when it is printed or, with waitButton, when a button is pressed
-static void FunfestMissionMessage_Call(GameSystem *gsys, GameEvent *parent, FieldMsgBG *messageBGSystem,
-                                       MsgData *messageData, u16 messageId, BOOL waitButton) {
+static void FunfestMissionMessage_Call(GameSystem *gsys, GameEvent *parent, FieldMessageBG *messageBGSystem,
+                                       MessageData *messageData, u16 messageId, BOOL waitButton) {
     GameEvent *event = GameEvent_Create(gsys, NULL, FunfestMissionMessage_Callback, sizeof(FunfestMissionMessageWork));
     FunfestMissionMessageWork *work = GameEvent_GetData(event);
 
@@ -247,8 +247,8 @@ static void FunfestMissionMessage_Call(GameSystem *gsys, GameEvent *parent, Fiel
     GameEvent_ChainNext(parent, event);
 }
 
-static void FunfestMissionMessage_CallNoWait(GameSystem *gsys, GameEvent *parent, FieldMsgBG *messageBGSystem,
-                                             MsgData *messageData, u16 messageId) {
+static void FunfestMissionMessage_CallNoWait(GameSystem *gsys, GameEvent *parent, FieldMessageBG *messageBGSystem,
+                                             MessageData *messageData, u16 messageId) {
     FunfestMissionMessage_Call(gsys, parent, messageBGSystem, messageData, messageId, FALSE);
 }
 
@@ -497,7 +497,7 @@ static GameEventReturnCode EventFunfestMissionEnd_Callback(GameEvent *event, u32
     return GAMEEVENT_CONTINUE;
 }
 
-static void FunfestMission_PrintLine(FunfestMissionEventWork *work, StrBuf *format, u16 x, u16 row) {
+static void FunfestMission_PrintLine(FunfestMissionEventWork *work, StringBuf *format, u16 x, u16 row) {
     GFL_WordSetFormatStringBuffer(work->wordSet, work->formatted, format);
     MessageBGPrinter_InfoMessageWindowPrintString(work->window, x, row * 16 + 8, work->formatted);
 }

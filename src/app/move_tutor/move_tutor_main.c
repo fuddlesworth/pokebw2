@@ -190,12 +190,12 @@ typedef struct {
 
 typedef struct {
     MoveReminderProcessData *param;
-    BmpWin *windows[WINDOW_COUNT];
-    MsgData *messageData;
+    BmpWindow *windows[WINDOW_COUNT];
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
-    StrBuf *ppLabel;
-    StrBuf *ppFormat;
+    StringBuf *stringBuffer;
+    StringBuf *ppLabel;
+    StringBuf *ppFormat;
     ListMenuOption *moveList;
     u32 padding5C; // Never read or written
     Font *font;
@@ -226,14 +226,14 @@ typedef struct {
     u16 previousPosition;
     u16 buttonsShown;
     MoveTutorDecide decide;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     AppTaskMenuItem buttonItems[2];
     AppTaskMenuItem yesNoItems[2];
     u32 padding214; // Never read or written
     PrintQueue *printQueue;
     KeyCursor *keyCursor;
-    AppTaskMenuWin *buttons[2];
+    AppTaskMenuWindow *buttons[2];
 } MoveTutorWork;
 
 typedef struct {
@@ -361,7 +361,7 @@ static u32 MoveTutor_SequenceMoveChosen(MoveTutorWork *work);
 static void MoveTutor_SetDimmed(BOOL dimmed);
 
 // BmpWindow_ClearScreenNow with the screen copied at the next VBlank
-static inline void MoveTutor_ClearWindow(BmpWin *window) {
+static inline void MoveTutor_ClearWindow(BmpWindow *window) {
     BmpWindow_ClearScreen(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
@@ -1013,7 +1013,7 @@ static void MoveTutor_PrintText(MoveTutorWork *data, u32 window, Font *font, u16
 
 // Formats a message with a number into the work's string buffer
 static void MoveTutor_FormatNumber(MoveTutorWork *data, u32 msg, u32 number, u32 digits, u8 pad) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(data->messageData, msg);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(data->messageData, msg);
 
     WordSetNumber(data->wordSet, 0, number, digits, pad, TRUE);
     GFL_WordSetFormatStringBuffer(data->wordSet, data->stringBuffer, str);
@@ -1022,8 +1022,8 @@ static void MoveTutor_FormatNumber(MoveTutorWork *data, u32 msg, u32 number, u32
 
 // Draws the labels, and on the top screen the Pokémon's name, level and moves
 static void MoveTutor_DrawText(MoveTutorWork *data) {
-    StrBuf *str;
-    MsgData *moveNames;
+    StringBuf *str;
+    MessageData *moveNames;
     BoxPkm *boxPkm;
     u32 i;
     u16 move;
@@ -1131,7 +1131,7 @@ static void MoveTutor_DrawList(MoveTutorWork *data) {
 }
 
 static void MoveTutor_InitList(MoveTutorWork *data) {
-    MsgData *moveNames;
+    MessageData *moveNames;
     u32 i;
 
     data->moveCount = MoveTutor_CountMoves(data);
@@ -1161,7 +1161,7 @@ static void MoveTutor_FreeList(MoveTutorWork *data) {
 static void MoveTutor_DrawMoveInfo(MoveTutorWork *data, u32 move) {
     u32 power;
     u32 accuracy;
-    MsgData *descriptions;
+    MessageData *descriptions;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(data->windows[WINDOW_DESCRIPTION]), 0);
     GFL_BitmapFill(BmpWindow_GetBitmap(data->windows[WINDOW_POWER]), 0);
@@ -1202,7 +1202,7 @@ static void MoveTutor_DrawMoveInfo(MoveTutorWork *data, u32 move) {
 
 // Formats one of the mode's messages into the work's string buffer
 static void MoveTutor_FormatMessage(MoveTutorWork *data, u32 msg) {
-    StrBuf *str;
+    StringBuf *str;
 
     switch (msg) {
     case MESSAGE_SELECT:

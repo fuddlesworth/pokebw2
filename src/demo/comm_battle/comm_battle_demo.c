@@ -184,7 +184,7 @@ typedef struct {
 
 // A trainer's row of Poké Balls, which appear one by one from a frame that depends on the trainer
 typedef struct {
-    PokeParty *party;
+    PokemonParty *party;
     CommBattleDemoG3D *g3d;
     u8 type;
     u8 index;
@@ -204,8 +204,8 @@ typedef struct {
     u8 type;
     u8 index;
     u32 gender;
-    StrBuf *name;
-    BmpWin *nameWindow;
+    StringBuf *name;
+    BmpWindow *nameWindow;
     CommBattleDemoBalls balls;
     u32 timer;
 } CommBattleDemoTrainer;
@@ -233,7 +233,7 @@ typedef struct {
     CommBattleDemoGraphic *graphic;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *messageData;
+    MessageData *messageData;
     UIScene *scene;
     u8 type;
     u32 battleResult;
@@ -267,14 +267,14 @@ static u16 CommBattleDemo_GetFirstScene(CommBattleDemoParam *param);
 static BOOL CommBattleDemo_IsSingle(u8 type);
 static BOOL CommBattleDemo_IsStart(u8 type);
 static u32 CommBattleDemo_GetBallAnim(PartyPkm *pkm, u32 state);
-static void CommBattleDemoBalls_Init(CommBattleDemoBalls *balls, PokeParty *party, u8 type, u8 index,
+static void CommBattleDemoBalls_Init(CommBattleDemoBalls *balls, PokemonParty *party, u8 type, u8 index,
                                      CommBattleDemoObj *obj, CommBattleDemoG3D *g3d, const u8 *states);
 static void CommBattleDemoBalls_Free(CommBattleDemoBalls *balls);
 static void CommBattleDemoBalls_Step(CommBattleDemoBalls *balls, u32 start);
 static void CommBattleDemoBalls_Update(CommBattleDemoBalls *balls);
 static void CommBattleDemoBalls_Start(CommBattleDemoBalls *balls);
-static void CommBattleDemoBalls_SetState(CommBattleDemoBalls *balls, PokeParty *party, const u8 *states, int index);
-static BmpWin *CommBattleDemo_CreateNameWindow(u8 type, u8 index);
+static void CommBattleDemoBalls_SetState(CommBattleDemoBalls *balls, PokemonParty *party, const u8 *states, int index);
+static BmpWindow *CommBattleDemo_CreateNameWindow(u8 type, u8 index);
 static void CommBattleDemoTrainer_Init(CommBattleDemoTrainer *trainer, u8 type, u8 index, BattlePlayer *player,
                                        CommBattleDemoObj *obj, CommBattleDemoG3D *g3d, Font *font);
 static void CommBattleDemoTrainer_UpdateName(CommBattleDemoTrainer *trainer);
@@ -850,7 +850,7 @@ static u32 CommBattleDemo_GetBallAnim(PartyPkm *pkm, u32 state) {
     return ANIM_BALL_HEALTHY;
 }
 
-static void CommBattleDemoBalls_Init(CommBattleDemoBalls *balls, PokeParty *party, u8 type, u8 index,
+static void CommBattleDemoBalls_Init(CommBattleDemoBalls *balls, PokemonParty *party, u8 type, u8 index,
                                      CommBattleDemoObj *obj, CommBattleDemoG3D *g3d, const u8 *states) {
     int i;
 
@@ -1037,7 +1037,7 @@ static void CommBattleDemoBalls_Start(CommBattleDemoBalls *balls) {
     balls->started = TRUE;
 }
 
-static void CommBattleDemoBalls_SetState(CommBattleDemoBalls *balls, PokeParty *party, const u8 *states, int index) {
+static void CommBattleDemoBalls_SetState(CommBattleDemoBalls *balls, PokemonParty *party, const u8 *states, int index) {
     PartyPkm *pkm = NULL;
 
     if (index < PokemonParty_GetPkmCount(party)) {
@@ -1046,7 +1046,7 @@ static void CommBattleDemoBalls_SetState(CommBattleDemoBalls *balls, PokeParty *
     CellActor_ChangeSequence(balls->actors[index], CommBattleDemo_GetBallAnim(pkm, states[index]));
 }
 
-static BmpWin *CommBattleDemo_CreateNameWindow(u8 type, u8 index) {
+static BmpWindow *CommBattleDemo_CreateNameWindow(u8 type, u8 index) {
     int x;
     int y;
 
@@ -1515,7 +1515,7 @@ static void CommBattleDemo_ResetStates(CommBattleDemoParam *param) {
 
 // How many of a player's Pokémon have not fainted
 static u32 CommBattleDemo_CountLeft(BattlePlayer *player) {
-    PokeParty *party = player->party;
+    PokemonParty *party = player->party;
     int i;
     u32 count = 0;
     const u8 *states = player->order;

@@ -552,9 +552,9 @@ void JoinAvenueShop_SetField(JoinAvenueShop *shop, u32 which, u32 value);
 BOOL JoinAvenueShop_GetFlag(JoinAvenueShop *shop, u32 bit);
 void JoinAvenueShop_SetFlag(JoinAvenueShop *shop, u32 bit, BOOL set);
 // Makes the person a copy of src, or of the entry, at the slot and row, with the shop set up
-void JoinAvenuePerson_InitFromPerson(JoinAvenuePerson *person, const JoinAvenuePerson *src, ResortShopData *shops,
+void JoinAvenuePerson_InitFromPerson(JoinAvenuePerson *person, const JoinAvenuePerson *src, JoinAvenueShopData *shops,
                                      u32 slot, u16 row);
-void JoinAvenuePerson_InitFromEntry(JoinAvenuePerson *person, const JoinAvenueEntry *entry, ResortShopData *shops,
+void JoinAvenuePerson_InitFromEntry(JoinAvenuePerson *person, const JoinAvenueEntry *entry, JoinAvenueShopData *shops,
                                     u32 slot, u16 row);
 
 // The avenue's people: 8 of 0xc4 bytes, then 4 of 0x58 bytes, and the player's own entry at 0x780
@@ -591,7 +591,7 @@ u32 JoinAvenueRecord_Random(JoinAvenueRecord *record, int count, u32 max);
 // The shop a person runs: the shop of the ID, or the default one of the trainer ID and version when there is none or
 // it may not be run
 u16 JoinAvenue_ChooseShop(u16 shopId, u16 trainerId, u16 version, BOOL keepShopLevel, JoinAvenueInfo *info,
-                          ResortShopData *shops);
+                          JoinAvenueShopData *shops);
 // A random number of the count-th step of the generator from the seed: below max, or any if max is 0
 u32 JoinAvenue_RandomFromSeed(u32 seed, int count, u32 max);
 u32 JoinAvenueInfo_Random(JoinAvenueInfo *info, int count, u32 max);

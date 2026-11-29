@@ -137,7 +137,7 @@ typedef struct {
 } PokestarCountWindowSetup;
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     u8 printing;
 } PokestarCountWindow;
 
@@ -151,7 +151,7 @@ typedef struct {
     Font *font;
     PrintQueue *printQueue;
     PokestarCountWindow windows[WINDOW_COUNT];
-    MsgData *messageData[2];
+    MessageData *messageData[2];
     s32 step;
     s32 scene;
     u32 flags;
@@ -191,9 +191,9 @@ static s32 PokestarCount_TickTimer(PokestarCountWork *work, u32 index);
 static void PokestarCount_InitWindows(PokestarCountWork *work);
 static void PokestarCount_FreeWindows(PokestarCountWork *work);
 static void PokestarCount_UpdateText(PokestarCountWork *work);
-static void PokestarCount_PrintText(PokestarCountWork *work, u32 window, s32 x, s32 y, const StrBuf *stringBuffer,
+static void PokestarCount_PrintText(PokestarCountWork *work, u32 window, s32 x, s32 y, const StringBuf *stringBuffer,
                                     u32 align, u16 color);
-static u16 PokestarCount_GetAlignOffset(const StrBuf *stringBuffer, Font *font, u32 align);
+static u16 PokestarCount_GetAlignOffset(const StringBuf *stringBuffer, Font *font, u32 align);
 static void PokestarCount_PrintTitle(PokestarCountWork *work);
 static u32 PokestarCount_GetTitleGraphicIdx(PokestarCountWork *work);
 
@@ -912,7 +912,7 @@ static void PokestarCount_UpdateText(PokestarCountWork *work) {
 }
 
 // Prints a text so that its left, right or center is at x
-static void PokestarCount_PrintText(PokestarCountWork *work, u32 window, s32 x, s32 y, const StrBuf *stringBuffer,
+static void PokestarCount_PrintText(PokestarCountWork *work, u32 window, s32 x, s32 y, const StringBuf *stringBuffer,
                                     u32 align, u16 color) {
     u16 offset = PokestarCount_GetAlignOffset(stringBuffer, work->font, align);
     PrintQueue *queue = work->printQueue;
@@ -922,7 +922,7 @@ static void PokestarCount_PrintText(PokestarCountWork *work, u32 window, s32 x, 
     work->windows[window].printing = TRUE;
 }
 
-static u16 PokestarCount_GetAlignOffset(const StrBuf *stringBuffer, Font *font, u32 align) {
+static u16 PokestarCount_GetAlignOffset(const StringBuf *stringBuffer, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
         return GFL_FontGetBlockWidth(stringBuffer, font, 0);
     } else if (align == PRINT_ALIGN_CENTER) {
@@ -935,10 +935,10 @@ static u16 PokestarCount_GetAlignOffset(const StrBuf *stringBuffer, Font *font, 
 static void PokestarCount_PrintTitle(PokestarCountWork *work) {
     s32 lineId;
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    StrBuf *title = GFL_MessageDataLoadStringBufferNew(work->messageData[0],
-                                                       sPokestarCountTitleMessageBase[0] + work->param->movie);
-    StrBuf *tagline;
-    StrBuf *buf;
+    StringBuf *title = GFL_MessageDataLoadStringBufferNew(work->messageData[0],
+                                                          sPokestarCountTitleMessageBase[0] + work->param->movie);
+    StringBuf *tagline;
+    StringBuf *buf;
 
     PokestarCount_PrintText(work, 0, 0x68, 0, title, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(title);

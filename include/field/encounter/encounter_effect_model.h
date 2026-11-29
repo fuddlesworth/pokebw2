@@ -18,7 +18,7 @@ GameEvent *EncounterEffectModel_CreateModel1(GameSystem *gsys, Field *field, BOO
 GameEvent *EncounterEffectModel_CreateZoroark(GameSystem *gsys, Field *field, BOOL white);
 GameEvent *EncounterEffectModel_Create(GameSystem *gsys, Field *field, u32 modelId, u32 animId, BOOL white);
 // The render function of the effects
-void EncounterEffectModel_Render(EncEff *effect);
+void EncounterEffectModel_Render(EncounterEffect *effect);
 GameEventReturnCode EncounterEffectModel_EventCallback(GameEvent *event, u32 *state, void *data);
 
 #endif // POKEBW2_FIELD_ENCOUNTER_ENCOUNTER_EFFECT_MODEL_H

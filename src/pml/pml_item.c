@@ -862,8 +862,8 @@ void *PML_ItemReadDataFile(u16 item, u32 type, HeapID heapId) {
     return NULL;
 }
 
-void setItemNameToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId) {
-    MsgData *messageData;
+void setItemNameToStringBuffer(StringBuf *stringBuffer, u16 item, HeapID heapId) {
+    MessageData *messageData;
 
     if (item > ITEM_LAST) {
         item = ITEM_NONE;
@@ -873,8 +873,8 @@ void setItemNameToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId) {
     GFL_MessageDataFree(messageData);
 }
 
-void setItemDescriptionTextToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId) {
-    MsgData *messageData;
+void setItemDescriptionTextToStringBuffer(StringBuf *stringBuffer, u16 item, HeapID heapId) {
+    MessageData *messageData;
 
     if (item > ITEM_LAST) {
         item = ITEM_NONE;

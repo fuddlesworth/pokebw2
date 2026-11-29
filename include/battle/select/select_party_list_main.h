@@ -18,7 +18,7 @@
 #define OVERLAY_OV285 OVERLAY_ID(285)
 #define OVERLAY_OV287 OVERLAY_ID(287)
 
-// What the list is opened for (BattlePartyListParam.mode, BtlvPokeListCmd.mode)
+// What the list is opened for (BattlePartyListParam.mode, BattleViewPokemonListCommand.mode)
 enum {
     // A Pokémon to switch in, from the action menu
     BATTLE_PARTY_LIST_MODE_SELECT,
@@ -178,9 +178,9 @@ enum {
 
 typedef struct {
     GameData *gameData;
-    PokeParty *party;
+    PokemonParty *party;
     // The ally's party in a multi battle (GetAllyPokemonParty), else NULL
-    PokeParty *allyParty;
+    PokemonParty *allyParty;
     Font *font;
     HeapID heapId;
     u32 battleStyle;
@@ -219,8 +219,8 @@ typedef struct {
     u8 done;
 } BattlePartyListParam;
 
-// A move of a BPlistPokemon
-struct BPlistMove {
+// A move of a BattlePartyListPokemon
+struct BattlePartyListMove {
     u16 move;
     u8 pp;
     u8 maxPp;
@@ -231,7 +231,7 @@ struct BPlistMove {
 };
 
 // One Pokémon as the list shows it
-struct BPlistPokemon {
+struct BattlePartyListPokemon {
     PartyPkm *pkm;      // 0x00  NULL for an empty slot
     u16 species;        // 0x04  0 for an empty slot
     u16 attack;         // 0x06
@@ -248,16 +248,16 @@ struct BPlistPokemon {
     u8 sex : 3; // 0x17
     u8 status : 4;
     u8 isEgg : 1;
-    u16 ability;         // 0x18
-    u16 item;            // 0x1a
-    u32 exp;             // 0x1c
-    u32 levelExp;        // 0x20
-    u32 nextLevelExp;    // 0x24
-    u32 form;            // 0x28
-    BPlistMove moves[4]; // 0x2c
+    u16 ability;                  // 0x18
+    u16 item;                     // 0x1a
+    u32 exp;                      // 0x1c
+    u32 levelExp;                 // 0x20
+    u32 nextLevelExp;             // 0x24
+    u32 form;                     // 0x28
+    BattlePartyListMove moves[4]; // 0x2c
 }; // 0x4c
 
-// The first of each kind of actor in BPlistWork's actors, which overlays its arrays of them
+// The first of each kind of actor in BattlePartyListWork's actors, which overlays its arrays of them
 enum {
     BATTLE_PARTY_LIST_ACTOR_ITEM = 0,
     BATTLE_PARTY_LIST_ACTOR_POKEMON = 7,
@@ -270,12 +270,12 @@ enum {
 };
 
 // The list's work, 0x2544 bytes, shared by the overlay's files
-struct BPlistWork {
-    BattlePartyListParam *param; // 0x0000
-    BPlistPokemon pokemon[6];    // 0x0004
-    u8 partyOrder[6];            // 0x01cc  the party slot at each list position
-    TCBExManager *tcbExManager;  // 0x01d4
-    PaletteFade *paletteFade;    // 0x01d8
+struct BattlePartyListWork {
+    BattlePartyListParam *param;       // 0x0000
+    BattlePartyListPokemon pokemon[6]; // 0x0004
+    u8 partyOrder[6];                  // 0x01cc  the party slot at each list position
+    TCBExManager *tcbExManager;        // 0x01d4
+    PaletteFade *paletteFade;          // 0x01d8
     // Screen pieces cut from the list's tilemaps, by button
     u16 plateScrn[2][4][16 * 6];   // 0x01dc  buttons 0-5: [source column][state]
     u16 moveButtonScrn[4][13 * 5]; // 0x07dc  buttons 8-11
@@ -294,9 +294,9 @@ struct BPlistWork {
     u8 animMode : 3;
     u8 animActive : 1;
     Font *smallFont;          // 0x1e9c
-    MsgData *messageData;     // 0x1ea0
+    MessageData *messageData; // 0x1ea0
     WordSet *wordSet;         // 0x1ea4
-    StrBuf *stringBuf;        // 0x1ea8
+    StringBuf *stringBuf;     // 0x1ea8
     PrintQueue *printQueue;   // 0x1eac
     PrintStream *printStream; // 0x1eb0
     BOOL streamAdvanced;      // 0x1eb4
@@ -315,7 +315,7 @@ struct BPlistWork {
     };
     PrintWindow messageWins[2]; // 0x1f60  the info line and the message window
     PrintWindow windows[64];    // 0x1f70  at most 22 used
-    BmpWin *dummyWindow;        // 0x2170
+    BmpWindow *dummyWindow;     // 0x2170
     u8 windowCount;             // 0x2174
     u8 windowSwap : 5;          // 0x2175
     u8 pokemonTypeIconBuf : 1;  // which pair of Pokémon type icons
@@ -324,34 +324,34 @@ struct BPlistWork {
     u8 startPosition;           // 0x2176  the party index at entry
     u8 pageChangeSequence : 4;  // 0x2177
     u8 infoWindowFramePending : 4;
-    int seq;                 // 0x2178  the state, 0x21 ends
-    int nextSequence;        // 0x217c  taken once the button animation ends
-    u8 page;                 // 0x2180
-    CursorMove *cursorMove;  // 0x2184
-    BattleAppCursor *cursor; // 0x2188
-    BOOL cursorVisible;      // 0x218c
-    u8 page1Position;        // 0x2190
-    u8 page6Position;        // 0x2191
-    u8 page7Position;        // 0x2192
-    u8 messageWindowOpen;    // 0x2193
-    BGWinFrame *plateFrames; // 0x2194
-    u8 padding2198[0x300];   // 0x2198  never accessed
-    u8 swapPosition;         // 0x2498
-    u8 swapAnimPosition[2];  // 0x2499
-    u16 swaps[2][2];         // 0x249c  swapped position pairs, 0xff when empty
-    u32 charResource[26];    // 0x24a4
-    u32 plttResource[6];     // 0x250c
-    u32 cellResource[6];     // 0x2524
-    const u8 *flushList;     // 0x253c  window indices ending in 0xff
-    BOOL initialized;        // 0x2540
+    int seq;                    // 0x2178  the state, 0x21 ends
+    int nextSequence;           // 0x217c  taken once the button animation ends
+    u8 page;                    // 0x2180
+    CursorMove *cursorMove;     // 0x2184
+    BattleAppCursor *cursor;    // 0x2188
+    BOOL cursorVisible;         // 0x218c
+    u8 page1Position;           // 0x2190
+    u8 page6Position;           // 0x2191
+    u8 page7Position;           // 0x2192
+    u8 messageWindowOpen;       // 0x2193
+    BGWindowFrame *plateFrames; // 0x2194
+    u8 padding2198[0x300];      // 0x2198  never accessed
+    u8 swapPosition;            // 0x2498
+    u8 swapAnimPosition[2];     // 0x2499
+    u16 swaps[2][2];            // 0x249c  swapped position pairs, 0xff when empty
+    u32 charResource[26];       // 0x24a4
+    u32 plttResource[6];        // 0x250c
+    u32 cellResource[6];        // 0x2524
+    const u8 *flushList;        // 0x253c  window indices ending in 0xff
+    BOOL initialized;           // 0x2540
 }; // 0x2544
 
 void BattlePartyListMain_Start(BattlePartyListParam *param);
 
-int BattlePartyListMain_CheckPosition(BPlistWork *work, int pos);
-int BattlePartyListMain_GetSwitchError(BPlistWork *work);
-BOOL BattlePartyListMain_IsPartnerSlot(BPlistWork *work, u32 idx);
-u8 BattlePartyListMain_GetPartySlot(BPlistWork *work, int pos); // the party slot at a list position
-BOOL BattlePartyListMain_PopSwap(BPlistWork *work, u8 *position1, u8 *pos2, BOOL clear);
+int BattlePartyListMain_CheckPosition(BattlePartyListWork *work, int pos);
+int BattlePartyListMain_GetSwitchError(BattlePartyListWork *work);
+BOOL BattlePartyListMain_IsPartnerSlot(BattlePartyListWork *work, u32 idx);
+u8 BattlePartyListMain_GetPartySlot(BattlePartyListWork *work, int pos); // the party slot at a list position
+BOOL BattlePartyListMain_PopSwap(BattlePartyListWork *work, u8 *position1, u8 *pos2, BOOL clear);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_PARTY_LIST_MAIN_H

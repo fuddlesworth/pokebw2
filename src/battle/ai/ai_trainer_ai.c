@@ -93,9 +93,9 @@ typedef struct {
     ArcTool *scriptArc;
     ArcTool *itemArc;
     void *script;
-    BtlMainModule *mainModule;
-    BtlServerFlow *serverFlow;
-    BtlPokeCon *pokemonCon;
+    BattleMainModule *mainModule;
+    BattleServerFlow *serverFlow;
+    BattlePokemonCon *pokemonCon;
     BattleMon *attacker;
     BattleMon *defender;
     // What every command returns, so VM_Run returns after each command
@@ -397,8 +397,8 @@ static const VMInitParam sTrainerAIVMInitParam = {
 
 static TrainerAIScriptCache *sScriptCache;
 
-VM *TrainerAI_CreateVM(BtlMainModule *mainModule, BtlServerFlow *serverFlow, BtlPokeCon *pokemonCon, u32 aiFlags,
-                       HeapID heapId) {
+VM *TrainerAI_CreateVM(BattleMainModule *mainModule, BattleServerFlow *serverFlow, BattlePokemonCon *pokemonCon,
+                       u32 aiFlags, HeapID heapId) {
     TrainerAIContext *work = GFL_HeapAllocate(heapId, sizeof(TrainerAIContext), TRUE, "tr_ai.c", 473);
     VM *vm;
 

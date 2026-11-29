@@ -398,7 +398,7 @@ static u32 Pokedex_StateDetail(PokedexWork *data) {
 }
 
 static u32 Pokedex_StateAfterDetail(PokedexWork *data) {
-    PokeDexSave *pokedex = GameData_GetPokedex(data->param->gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(data->param->gameData);
     PokedexDetailParam *detail = data->subParam;
     u32 next;
 

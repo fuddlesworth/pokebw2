@@ -37,25 +37,25 @@ struct PdwAccMessage {
     u32 infoFrameChars;
     u32 frameChars;
     u8 unkC[0x10];
-    ButtonMan *buttonManager;
-    MsgData *messageData;
+    ButtonManager *buttonManager;
+    MessageData *messageData;
     WordSet *wordSet;
     Font *font;
-    StrBuf *stringBuf;
-    StrBuf *tmpBuf;
+    StringBuf *stringBuf;
+    StringBuf *tmpBuf;
     u8 unk34[0xc];
-    BmpWin *idWindow;
-    BmpWin *idLabelWindow;
-    BmpWin *messageWindow;
-    BmpWin *infoWindow;
-    BmpWin *wins[PDW_ACCOUNT_MESSAGE_WIN_MAX];
+    BmpWindow *idWindow;
+    BmpWindow *idLabelWindow;
+    BmpWindow *messageWindow;
+    BmpWindow *infoWindow;
+    BmpWindow *wins[PDW_ACCOUNT_MESSAGE_WIN_MAX];
     PrintStream *printStream;
     u32 unk84;
     TCBExManager *tcbManager;
     PrintQueue *printQueue;
     WaitIcon *waitIcon;
     AppTaskMenuItem yesNoItems[2];
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     HeapID heapId;
 };
 
@@ -147,7 +147,7 @@ void PdwAccMessage_Free(PdwAccMessage *msg) {
 }
 
 void PdwAccMessage_PrintStream(PdwAccMessage *msg, u32 messageId) {
-    BmpWin *win;
+    BmpWindow *win;
 
     GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->stringBuf);
     if (msg->messageWindow == NULL) {
@@ -240,7 +240,7 @@ AppTaskMenu *PdwAccMessage_CreateYesNumber(PdwAccMessage *msg, int pos) {
 }
 
 void PdwAccMessage_PrintInfo(PdwAccMessage *msg, u32 messageId) {
-    BmpWin *win;
+    BmpWindow *win;
 
     GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->stringBuf);
     if (msg->infoWindow == NULL) {
@@ -263,14 +263,14 @@ void PdwAccMessage_ClearInfo(PdwAccMessage *msg) {
 }
 
 void PdwAccMessage_ShowGameSyncId(PdwAccMessage *msg, u32 id, u32 unused) {
-    StrBuf *stringBuf = msg->stringBuf;
+    StringBuf *stringBuf = msg->stringBuf;
     // The ID as a signed value, which the code extends to 64 bits
     int value = id;
     u16 crc = getCRC16(&value, 4);
     u16 params[] = { 1 };
     u64 code = value + ((u64)crc << 32);
     int i;
-    BmpWin *win;
+    BmpWindow *win;
 
     GFL_StringBufClear(stringBuf);
     for (i = 0; i < 10; i++) {

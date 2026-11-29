@@ -17,6 +17,6 @@ void PokedexListBmp_PutCounts(PokedexListWork *work);
 // How many species the search found
 void PokedexListBmp_PutSearchCount(PokedexListWork *work);
 // A row of the list: the species' number and its name
-void PokedexListBmp_PrintItem(PokedexListWork *work, PrintWindow *window, StrBuf *name, u32 number);
+void PokedexListBmp_PrintItem(PokedexListWork *work, PrintWindow *window, StringBuf *name, u32 number);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_LIST_BMP_H

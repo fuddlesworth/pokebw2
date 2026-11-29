@@ -235,7 +235,7 @@ u32 PassPower_ApplyBargain(u32 price) {
     return price;
 }
 
-u32 PassPower_ApplyHPRestore(PokeParty *party) {
+u32 PassPower_ApplyHPRestore(PokemonParty *party) {
     PartyPkm *pkm;
     u32 index;
     BOOL wasEncrypted;
@@ -265,7 +265,7 @@ u32 PassPower_ApplyHPRestore(PokeParty *party) {
     return 0xff;
 }
 
-u32 PassPower_ApplyPPRestore(PokeParty *party) {
+u32 PassPower_ApplyPPRestore(PokemonParty *party) {
     if (g_PassPowerState.passPowers[PASS_POWER_EFFECT_PP_RESTORE] != PASS_POWER_NONE) {
         u32 index = PokemonParty_GetFirstBattleReady(party);
         PartyPkm *pkm = PokemonParty_GetPkm(party, index);

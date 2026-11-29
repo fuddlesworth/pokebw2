@@ -41,29 +41,35 @@ enum {
 // The types a Pokémon can have; a pair of types is counted with the smaller type first
 #define TYPE_COUNT 17
 
-struct LocalTvtChelen {
+struct LocalXtransceiverCheren {
     int step;
     u32 timer;
-    LocalTvtPokeSelect *select;
+    LocalXtransceiverPokemonSelect *select;
     GameData *gameData;
     u16 heapId;
     // The banks with a message for each pair of types and for each Ability
-    MsgData *typeMessageData;
-    MsgData *abilityMessageData;
+    MessageData *typeMessageData;
+    MessageData *abilityMessageData;
 };
 
-static LocalTvtChelen *LocalXtransceiverCheren_Create(GameData *gameData, HeapID heapId);
-static void LocalXtransceiverCheren_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverCheren_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverCheren_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverCheren_Types(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverCheren_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
+static LocalXtransceiverCheren *LocalXtransceiverCheren_Create(GameData *gameData, HeapID heapId);
+static void LocalXtransceiverCheren_Free(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work);
+static BOOL LocalXtransceiverCheren_Greet(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                          void *work);
+static BOOL LocalXtransceiverCheren_Chat(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work);
+static BOOL LocalXtransceiverCheren_Types(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                          void *work);
+static BOOL LocalXtransceiverCheren_Ability(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                            void *work);
+static BOOL LocalXtransceiverCheren_Bye(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                        void *work);
 static u16 LocalXtransceiverCheren_GetTypesMessage(u16 type1, u16 type2);
 
-void LocalXtransceiverCheren_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData,
+void LocalXtransceiverCheren_Setup(LocalXtransceiverPersonFuncs *funcs, MessageData *messageData, GameData *gameData,
                                    HeapID heapId) {
-    MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
+    MI_CpuFill8(funcs, 0, sizeof(LocalXtransceiverPersonFuncs));
     funcs->work = LocalXtransceiverCheren_Create(gameData, heapId);
     funcs->messageData = messageData;
     funcs->free = LocalXtransceiverCheren_Free;
@@ -80,8 +86,9 @@ void LocalXtransceiverCheren_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageD
     funcs->menuMessage = 25;
 }
 
-static LocalTvtChelen *LocalXtransceiverCheren_Create(GameData *gameData, HeapID heapId) {
-    LocalTvtChelen *cheren = GFL_HeapAllocate(heapId, sizeof(LocalTvtChelen), TRUE, "local_tvt_person_chelen.c", 120);
+static LocalXtransceiverCheren *LocalXtransceiverCheren_Create(GameData *gameData, HeapID heapId) {
+    LocalXtransceiverCheren *cheren =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverCheren), TRUE, "local_tvt_person_chelen.c", 120);
 
     cheren->heapId = heapId;
     cheren->gameData = gameData;
@@ -92,18 +99,20 @@ static LocalTvtChelen *LocalXtransceiverCheren_Create(GameData *gameData, HeapID
     return cheren;
 }
 
-static void LocalXtransceiverCheren_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtChelen *cheren = work;
+static void LocalXtransceiverCheren_Free(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work) {
+    LocalXtransceiverCheren *cheren = work;
 
     GFL_MessageDataFree(cheren->abilityMessageData);
     GFL_MessageDataFree(cheren->typeMessageData);
     GFL_HeapFree(cheren);
 }
 
-static BOOL LocalXtransceiverCheren_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtChelen *cheren = work;
-    MsgData *messageData = NULL;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+static BOOL LocalXtransceiverCheren_Greet(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                          void *work) {
+    LocalXtransceiverCheren *cheren = work;
+    MessageData *messageData = NULL;
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_TALK_START:
@@ -125,10 +134,11 @@ static BOOL LocalXtransceiverCheren_Greet(LocalTvtPerson *person, const LocalTvt
     return FALSE;
 }
 
-static BOOL LocalXtransceiverCheren_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtChelen *cheren = work;
-    MsgData *messageData = NULL;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+static BOOL LocalXtransceiverCheren_Chat(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work) {
+    LocalXtransceiverCheren *cheren = work;
+    MessageData *messageData = NULL;
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_TALK_START:
@@ -150,9 +160,10 @@ static BOOL LocalXtransceiverCheren_Chat(LocalTvtPerson *person, const LocalTvtP
     return FALSE;
 }
 
-static BOOL LocalXtransceiverCheren_Types(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtChelen *cheren = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+static BOOL LocalXtransceiverCheren_Types(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                          void *work) {
+    LocalXtransceiverCheren *cheren = work;
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_PROMPT:
@@ -175,7 +186,7 @@ static BOOL LocalXtransceiverCheren_Types(LocalTvtPerson *person, const LocalTvt
             LocalXtransceiverPokemonSelect_SetActive(cheren->select, TRUE);
             LocalXtransceiverPokemonSelect_Restart(cheren->select);
         } else {
-            LocalTvtPokeSelectSetup selectSetup;
+            LocalXtransceiverPokemonSelectSetup selectSetup;
 
             MI_CpuFill8(&selectSetup, 0, sizeof(selectSetup));
             selectSetup.message = setup->message;
@@ -223,10 +234,11 @@ static BOOL LocalXtransceiverCheren_Types(LocalTvtPerson *person, const LocalTvt
     return FALSE;
 }
 
-static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtChelen *cheren = work;
+static BOOL LocalXtransceiverCheren_Ability(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                            void *work) {
+    LocalXtransceiverCheren *cheren = work;
     u16 messageId = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_PROMPT:
@@ -249,7 +261,7 @@ static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalT
             LocalXtransceiverPokemonSelect_SetActive(cheren->select, TRUE);
             LocalXtransceiverPokemonSelect_Restart(cheren->select);
         } else {
-            LocalTvtPokeSelectSetup selectSetup;
+            LocalXtransceiverPokemonSelectSetup selectSetup;
 
             MI_CpuFill8(&selectSetup, 0, sizeof(selectSetup));
             selectSetup.message = setup->message;
@@ -295,13 +307,14 @@ static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalT
     return FALSE;
 }
 
-static BOOL LocalXtransceiverCheren_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtChelen *cheren = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+static BOOL LocalXtransceiverCheren_Bye(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                        void *work) {
+    LocalXtransceiverCheren *cheren = work;
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_TALK_START: {
-        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MessageData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
             face, messageData,

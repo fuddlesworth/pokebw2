@@ -86,7 +86,7 @@ enum {
     WBM_REPORT_MODE_RESULT,
 };
 
-// What WifiBattleMatchNet_StartPokemonCheck checks: one Pokémon's data, or a PokeParty
+// What WifiBattleMatchNet_StartPokemonCheck checks: one Pokémon's data, or a PokemonParty
 enum {
     WBM_POKEMON_CHECK_ONE,
     WBM_POKEMON_CHECK_PARTY,
@@ -272,9 +272,9 @@ u32 WifiBattleMatchNet_GetRecordId(WifiBattleMatchNet *p_work);
 BOOL WifiBattleMatchNet_SendPlayerInfo(WifiBattleMatchNet *p_work, const WifiBattleMatchPlayer *data);
 BOOL WifiBattleMatchNet_TakePlayerInfo(WifiBattleMatchNet *p_work, void **out);
 // Sends the team picked, and then is TRUE once it is sent
-BOOL WifiBattleMatchNet_SendParty(WifiBattleMatchNet *p_work, PokeParty *party);
+BOOL WifiBattleMatchNet_SendParty(WifiBattleMatchNet *p_work, PokemonParty *party);
 // Copies the other player's team into party, and then is TRUE, once it has arrived
-BOOL WifiBattleMatchNet_TakeParty(WifiBattleMatchNet *p_work, PokeParty *party);
+BOOL WifiBattleMatchNet_TakeParty(WifiBattleMatchNet *p_work, PokemonParty *party);
 BOOL WifiBattleMatchNet_SendValidationErrors(WifiBattleMatchNet *p_work, const u32 *data);
 BOOL WifiBattleMatchNet_TakeValidationErrors(WifiBattleMatchNet *p_work, u32 *out);
 BOOL WifiBattleMatchNet_SendCommandCheckError(WifiBattleMatchNet *p_work, const void *data);

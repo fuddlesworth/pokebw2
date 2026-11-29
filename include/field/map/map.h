@@ -15,7 +15,7 @@
 
 void BeginContinuePlaceNameDisplay(PlaceName *placeName, s32 zoneId);
 void BeginForcePlaceNameDisplay(PlaceName *placeName, s32 zoneId);
-void EncounterEffect_StartEvent(EncEff *encounterEffect, GameEvent *event, s32 effect);
+void EncounterEffect_StartEvent(EncounterEffect *encounterEffect, GameEvent *event, s32 effect);
 void FieldG2D_Prepare3DSurface(Field *field);
 void FieldG2D_SetLCDConfig(void);
 FieldActor *FieldPlayer_GetActor(FieldPlayer *player);
@@ -32,7 +32,7 @@ void FieldPlayer_GetNoGridLocationByDirection(FieldPlayer *player, u16 dir, Rail
 // The player's object code for a sex, in a form or an extra state
 u16 FieldPlayer_GetObjCodeByForme(u32 sex, u32 forme);
 u16 FieldPlayer_GetObjCodeByExState(u32 sex, u32 exState);
-FieldMsgBG *Field_GetMessageBGSystem(Field *field);
+FieldMessageBG *Field_GetMessageBGSystem(Field *field);
 BOOL Field_IsEventRunning(Field *field);
 u32 Field_GetRenderMode(Field *field);
 void Field_SetRenderMode(Field *field, u32 mode);
@@ -47,8 +47,8 @@ CasteliaRush *Field_GetCasteliaRush(Field *field);
 FieldColorPostFX *Field_GetColorPostFX(Field *field);
 void Field_SetPlayerPositionPtr(Field *field, VecFx32 *position);
 // The money window that the scripts show on the field's message BG
-MoneyWin *Field_GetMoneyWindow(Field *field);
-void Field_SetMoneyWindow(Field *field, MoneyWin *moneyWindow);
+MoneyWindow *Field_GetMoneyWindow(Field *field);
+void Field_SetMoneyWindow(Field *field, MoneyWindow *moneyWindow);
 // The field's color post-FX (field_light.c), which recolors textures as they load: by a luminance table, or to the
 // colors of a flashback
 struct FieldColorPostFX {
@@ -97,8 +97,8 @@ enum {
 // The screen that picks the party or the Battle Box for a battle, whether it is done, and the choice. partyIneligible
 // and battleBoxIneligible are set for a team that fails the regulation, and PartySelectList_Delete sets *ineligible
 // when the team picked is one
-PartySelectList *PartySelectList_Create(Field *field, PokeParty *party, PokeParty *battleBoxParty, u8 partyIneligible,
-                                        u32 battleBoxIneligible, HeapID heapId);
+PartySelectList *PartySelectList_Create(Field *field, PokemonParty *party, PokemonParty *battleBoxParty,
+                                        u8 partyIneligible, u32 battleBoxIneligible, HeapID heapId);
 BOOL PartySelectList_Main(PartySelectList *select);
 int PartySelectList_Delete(PartySelectList *select, u32 *ineligible);
 FieldEffectTask *FieldEffectBtrain_Start(FieldEffects *effects, u32 trainIdx, const VecFx32 *pos);
@@ -136,13 +136,14 @@ void HeightEx_SetAreaInUse(u8 index, BOOL inUse, HeightExList *list);
 // Overlay 36's field_fade.c: whether a grid position is in the rectangle of an entry of the list
 BOOL HeightEx_IsPointInArea(s32 x, s32 z, const HeightExEntry *entry);
 // The mapper's WFBC work
-FieldWFBC *FieldBlackCityWhiteForest_Create(HeapID heapId);
-void FieldBlackCityWhiteForest_Free(FieldWFBC *blackCityWhiteForest);
-void FieldBlackCityWhiteForest_Setup(FieldWFBC *blackCityWhiteForest, CityState *city, BOOL isOther, HeapID heapId);
+FieldBlackCityWhiteForest *FieldBlackCityWhiteForest_Create(HeapID heapId);
+void FieldBlackCityWhiteForest_Free(FieldBlackCityWhiteForest *blackCityWhiteForest);
+void FieldBlackCityWhiteForest_Setup(FieldBlackCityWhiteForest *blackCityWhiteForest, CityState *city, BOOL isOther,
+                                     HeapID heapId);
 void FieldSubscreen_ChangeImm(FieldSubscreen *subscreen, u32 mode);
 BOOL FieldTaskManager_IsIdle(FieldTaskManager *taskManager);
 u32 FieldTaskManager_GetActiveTaskCount(FieldTaskManager *taskManager);
-MMSys *Field_GetActorSystem(Field *field);
+MMSystem *Field_GetActorSystem(Field *field);
 FieldCamera *Field_GetCameraSystem(Field *field);
 NoGridMapper *Field_GetNoGridMapper(Field *field);
 FieldExpObjSystem *Field_GetExpObjSystem(Field *field);
@@ -153,8 +154,8 @@ FieldG3DMapper *Field_GetG3DMapper(Field *field);
 GameSystem *Field_GetGameSystem(Field *field);
 AreaData *Field_GetAreaData(Field *field);
 TCBManager *Field_GetTCBManager(Field *field);
-EncEff *Field_GetEncounterEffect(Field *field);
-EncountSystem *Field_GetEncounterSystem(Field *field);
+EncounterEffect *Field_GetEncounterEffect(Field *field);
+EncounterSystem *Field_GetEncounterSystem(Field *field);
 u16 Field_GetHeapID(Field *field);
 FieldLensFlare *Field_GetLensFlare(Field *field);
 PlaceName *Field_GetPlaceName(Field *field);
@@ -169,7 +170,7 @@ void ShutdownFollowWork(GameData *gameData);
 void EvTime_Update(GameData *gameData);
 void FunfestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId);
 void FieldPlayer_GetNoGridNextRailLocation(FieldPlayer *player, RailPosition *pos);
-void EffectEncounter_SetEffectPaused(EncountSystem *encounter, u32 paused);
+void EffectEncounter_SetEffectPaused(EncounterSystem *encounter, u32 paused);
 
 // One of N's Pokémon, which createNPkm makes
 typedef struct {
@@ -190,7 +191,7 @@ void Field_RequestClose(Field *field);
 BOOL Field_CheckMapLoadFinished(Field *field);
 void FieldRenderPhase2_FieldEffect(Field *field);
 void FieldRenderPhase2_EncounterEffect(Field *field);
-FieldDispControl *FieldG2D_GetDisplayControl(Field *field);
+FieldDisplayControl *FieldG2D_GetDisplayControl(Field *field);
 FieldEffects *Field_GetFieldEffects(Field *field);
 FieldG3DObjSystem *Field_GetG3DObjSystem(Field *field);
 // No fog, which GetZoneFogIndex and GetZoneFogIndexAll return for a zone without one
@@ -205,9 +206,9 @@ BOOL IsZoneFirstBlackTowerOrWhiteTreehollow(u16 zoneId);
 u32 GetZoneMapType(u16 zoneId);
 u32 GetZoneMapType2(u16 zoneId);
 void SetupLoadZoneMapTypeData(u16 zoneId, AreaData *area, FieldG3DMapperConfig *config, MapMatrix *matrix);
-const FieldmapCtrlVTable *GetZoneFieldMapControlVTable(u16 zoneId);
+const FieldMapControlVTable *GetZoneFieldMapControlVTable(u16 zoneId);
 u32 GetFieldMapZoneHeapSize(u16 zoneId);
-PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMsgBG *messageBGSystem);
+PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMessageBG *messageBGSystem);
 void FieldPlaceName_Free(PlaceName *placeName);
 void PlaceName_Main(PlaceName *placeName);
 void PlaceName_Draw(PlaceName *placeName);
@@ -249,7 +250,8 @@ BOOL Field_CheckDoRealTimeLoad(Field *field);
 BOOL Field_UpdateZoneStatePosition(Field *field);
 BOOL Field_ShouldSwapZone(Field *field);
 void Field_SwapZoneByMatrix(Field *field);
-void Field_HotswapSpawnActors(Field *field, GameData *gameData, MMSys *actorSystem, EventData *eventData, u32 zoneId);
+void Field_HotswapSpawnActors(Field *field, GameData *gameData, MMSystem *actorSystem, EventData *eventData,
+                              u32 zoneId);
 void Field_SwapZoneBGM(Field *field, u32 zoneId);
 void Field_SwapWeather(Field *field, u32 zoneId);
 void Field_CheckGiveDiamondDustMedal(Field *field);
@@ -261,8 +263,8 @@ void FieldCameraBoundary_ChangeZone(Field *field, u32 zoneId, HeapID heapId);
 void Field_LoadBlackCityWhiteForest(GameData *gameData, Field *field, u32 zoneId);
 void Field_LoadJoinAvenue(GameData *gameData, Field *field, u32 zoneId);
 void Field_LoadSceneArea(Field *field, u32 zoneId);
-u32 Field_GetCommKind(GameCommSys *comm);
-BOOL Field_CheckCommExit(GameCommSys *comm);
+u32 Field_GetCommKind(GameCommSystem *comm);
+BOOL Field_CheckCommExit(GameCommSystem *comm);
 
 void FieldRenderPhase1_FieldMap(Field *field);
 void FieldRenderPhase2_FieldMap(Field *field);

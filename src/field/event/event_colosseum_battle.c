@@ -19,7 +19,7 @@
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    BtlSetup setup;
+    BattleSetup setup;
     BattlePlayers *players;
 } EventColosseumBattleWork;
 
@@ -87,7 +87,7 @@ GameEvent *EventColosseumBattle_Create(GameSystem *gsys, Field *field, u32 categ
     u32 rule = RULE_NONE;
     GameEvent *event;
     EventColosseumBattleWork *work;
-    BtlSetup *setup;
+    BattleSetup *setup;
     GameData *gameData;
 
     event = GameEvent_Create(gsys, NULL, EventColosseumBattle_Callback, sizeof(EventColosseumBattleWork));

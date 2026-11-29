@@ -119,8 +119,8 @@ struct FieldG3DMapper {
     G3DResource *mapTextures;
     FieldPropSystem *propSystem;
     FieldTerrainAnimator *terrainAnimator;
-    FieldWFBC *blackCityWhiteForest;
-    ResortMapCreateWork *joinAvenueMap;
+    FieldBlackCityWhiteForest *blackCityWhiteForest;
+    JoinAvenueMapCreateWork *joinAvenueMap;
     HeightExList *heightEx;
 };
 
@@ -160,13 +160,13 @@ void FieldG3DMapper_SetOriginOffset(FieldG3DMapper *mapper, const VecFx32 *posit
 void FieldG3DMapper_GetOriginOffset(FieldG3DMapper *mapper, VecFx32 *out);
 FieldPropSystem *FieldG3DMapper_GetBMSystem(FieldG3DMapper *mapper);
 void FieldG3DMapper_SetupBlackCityWhiteForest(FieldG3DMapper *mapper, CityState *city, BOOL isOther);
-ResortMapCreateWork *FieldG3DMapper_GetJoinAvenueMap(FieldG3DMapper *mapper);
+JoinAvenueMapCreateWork *FieldG3DMapper_GetJoinAvenueMap(FieldG3DMapper *mapper);
 FieldTerrainAnimator *FieldG3DMapper_CreateTerrainAnimator(u16 chunkCapacity, G3DResource *mapTextures,
                                                            const FieldTerrainAnimInfo *animInfo, u32 heapId);
 BOOL FieldChunkContext_HasAnimator(FieldChunkContext *context);
 FieldTerrainSRTAnimatorChunkState *FieldChunkContext_GetSRTAnimatorState(FieldChunkContext *context);
 FieldPropSystem *FieldChunkContext_GetPropSystem(FieldChunkContext *context);
-ResortMapCreateWork *FieldChunkContext_GetJoinAvenueMap(FieldChunkContext *context);
+JoinAvenueMapCreateWork *FieldChunkContext_GetJoinAvenueMap(FieldChunkContext *context);
 u32 FieldChunkContext_GetChunkIndex(FieldChunkContext *context);
 HeapID FieldChunkContext_GetHeapID(FieldChunkContext *context);
 void FieldChunkContext_Init(FieldChunkContext *context, FieldG3DMapper *mapper, u32 chunkIndex, HeapID heapId);

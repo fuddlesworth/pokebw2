@@ -152,7 +152,7 @@ static void NetState_InitRand(MATHRandContext32 *rand) {
 // Ends the network once the device has
 static void NetState_FinishEnd(NetState *state) {
     void (*callback)(void *work);
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->isEnded()) {
 
@@ -169,7 +169,7 @@ static void NetState_FinishEnd(NetState *state) {
 }
 
 static void NetState_InitDevice(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     GFLNetInitData *ini = GFL_NetGetInitData();
 
     if (ini->bNetType != GFL_NET_TYPE_WIFI && ini->bNetType != GFL_NET_TYPE_WIFI_LOBBY) {
@@ -286,7 +286,7 @@ static u32 NetState_GetLongWait(NetState *state) {
 }
 
 static void NetState_ChangeoverStartChild(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->isIdle()) {
         if (state->useParentMac && state->mode != NET_STATE_MODE_PARENT) {
@@ -300,7 +300,7 @@ static void NetState_ChangeoverStartChild(NetState *state) {
 }
 
 static void NetState_ChangeoverWaitIdleForChild(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->isIdle()) {
         NetState_SetFunctionLine(_pNetState, NetState_ChangeoverStartChild, 0, 595);
@@ -308,7 +308,7 @@ static void NetState_ChangeoverWaitIdleForChild(NetState *state) {
 }
 
 static void NetState_ChangeoverParentToChild(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->disconnect(1, 0)) {
         NetState_SetFunctionLine(_pNetState, NetState_ChangeoverWaitIdleForChild, 0, 603);
@@ -316,7 +316,7 @@ static void NetState_ChangeoverParentToChild(NetState *state) {
 }
 
 static void NetState_ChangeoverRestartChild(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->disconnect(1, 0)) {
         NetState_SetFunctionLine(_pNetState, NetState_ChangeoverStartChild, 0, 632);
@@ -342,7 +342,7 @@ static void NetState_ChangeoverParentNegotiate(NetState *state) {
 }
 
 static void NetState_ChangeoverParentWait(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (NetSystem_GetChildBits()) {
         NetState_EnterParent(GFL_NetGetInitData()->heapId);
@@ -369,7 +369,7 @@ static BOOL NetState_OnChangeoverParentStarted(void) {
 }
 
 static void NetState_ChangeoverStartParent(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->isIdle() && NetSystem_StartParent(0, 0x200, 0, NetState_OnChangeoverParentStarted)) {
         state->unk4C = FALSE;
@@ -410,7 +410,7 @@ static void NetState_IrcWaitNegotiated(NetState *state) {
 }
 
 static void NetState_IrcNegotiate(NetState *state) {
-    GFLNetSys *sys;
+    GFLNetSystem *sys;
 
     GFL_NetGetInitData();
     sys = GFL_NetGetSystem();
@@ -428,7 +428,7 @@ static void NetState_IrcNegotiate(NetState *state) {
 }
 
 static void NetState_ChangeoverWaitIdleForParent(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->isIdle()) {
         NetState_SetFunctionLine(_pNetState, NetState_ChangeoverStartParent, 0, 871);
@@ -452,7 +452,7 @@ static void NetState_ChangeoverChildWait(NetState *state) {
 }
 
 static void NetState_IrcConnect(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->isLinked() == TRUE) {
         sys->pDevTable->startLink();
@@ -488,7 +488,7 @@ void NetState_StartChangeover(int heapId, void (*callback)(void *work), int useP
 }
 
 static void NetState_ChangeoverSwapRoles(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (_pNetState->mode == NET_STATE_MODE_CHILD && _pNetState->func == NetState_ChangeoverChildWait &&
         sys->pDevTable->disconnect(1, 0)) {
@@ -513,7 +513,7 @@ static void NetState_InitChangeoverMode(int mode, int useParentMac, const u8 *ma
 }
 
 static void NetState_ChangeoverChildToParent(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->disconnect(1, 0)) {
         NetState_SetFunctionLine(_pNetState, NetState_ChangeoverWaitIdleForParent, 0, 1031);
@@ -540,7 +540,7 @@ void NetState_SetChangeoverMode(int mode, int useParentMac, const u8 *mac) {
 
 static void NetState_ExitIfAlone(NetState *state) {
     GFLNetInitData *ini = GFL_NetGetInitData();
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (ini->bNetType == GFL_NET_TYPE_IRC || ini->bNetType == GFL_NET_TYPE_IRC_WIRELESS) {
         if (!sys->pDevTable->isLinked()) {
@@ -565,7 +565,7 @@ void NetState_RecvExitReply(int netId, int size, const void *data, void *work, N
 }
 
 static void NetState_EndWaitIdle(NetState *state) {
-    GFLNetSys *sys;
+    GFLNetSystem *sys;
 
     GFL_NetGetInitData();
     sys = GFL_NetGetSystem();
@@ -579,7 +579,7 @@ static void NetState_EndWaitIdle(NetState *state) {
 }
 
 static void NetState_EndDisconnect(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->disconnect(1, 0)) {
         NetState_SetFunctionLine(_pNetState, NetState_EndWaitIdle, 0, 1178);
@@ -627,7 +627,7 @@ static void NetState_WifiFailed(NetState *state) {
 }
 
 static void NetState_WifiUpdate(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (sys->pDevTable->update(0) < 0) {
         NetState_SetFunctionLine(_pNetState, NetState_WifiError, 0, 1314);
@@ -635,7 +635,7 @@ static void NetState_WifiUpdate(NetState *state) {
 }
 
 static void NetState_WifiConnected(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     NetSystem_SetWifiConnected(1);
     sys->pDevTable->update(0);
@@ -649,7 +649,7 @@ static void NetState_SetErrorCode(NetState *state, int code) {
 }
 
 static void NetState_WifiConnecting(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     int result = sys->pDevTable->update(0);
 
     if (result == GFL_NET_DEVICE_STATUS_CONNECTED) {
@@ -682,7 +682,7 @@ static void NetState_WifiConnecting(NetState *state) {
 }
 
 static void NetState_WifiConnect(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     GFLNetInitData *ini = GFL_NetGetInitData();
 
     if (!sys->pDevTable->connectFriend(state->friendIndex, ini->maxConnectNumber, 0)) {
@@ -703,7 +703,7 @@ BOOL NetState_ConnectWifiFriend(int friendIndex) {
 }
 
 BOOL NetState_WaitWifiMatch(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     _pNetState->friendIndex = -2;
     NetSystem_ResetBuffersIfAllocated();
@@ -714,7 +714,7 @@ BOOL NetState_WaitWifiMatch(void) {
 }
 
 BOOL NetState_WaitGtsMatch(void) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     _pNetState->friendIndex = -2;
     NetSystem_ResetBuffersIfAllocated();
@@ -756,7 +756,7 @@ static void NetState_WifiReady(NetState *state) {
 }
 
 static void NetState_WifiDisconnecting(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     BOOL requestClose = FALSE;
 
     NetSystem_SetWifiConnected(0);
@@ -815,7 +815,7 @@ BOOL NetState_IsWifiReady(void) {
 }
 
 static void NetState_WifiEndWaitIdle(NetState *state) {
-    GFLNetSys *sys;
+    GFLNetSystem *sys;
 
     GFL_NetGetInitData();
     sys = GFL_NetGetSystem();
@@ -837,7 +837,7 @@ static void NetState_WifiEndWaitIdle(NetState *state) {
 }
 
 static void NetState_WifiEndDisconnect(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     sys->pDevTable->update(0);
     if (sys->pDevTable->disconnect(1, 0)) {
@@ -847,7 +847,7 @@ static void NetState_WifiEndDisconnect(NetState *state) {
 
 void NetState_EndWifi(void (*callback)(void *work)) {
     if (_pNetState != NULL) {
-        GFLNetSys *sys = GFL_NetGetSystem();
+        GFLNetSystem *sys = GFL_NetGetSystem();
 
         GCTX_HIDUnblockSoftReset(1);
         _pNetState->endCallback = callback;
@@ -857,7 +857,7 @@ void NetState_EndWifi(void (*callback)(void *work)) {
 }
 
 static void NetState_WifiLoggingIn(NetState *state) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
     int result = sys->pDevTable->update(0);
 
     if (result < 0) {
@@ -891,7 +891,7 @@ void NetState_SetAutoExit(u8 autoExit) {
 }
 
 void NetState_SetDisconnectError(int isError) {
-    GFLNetSys *sys = GFL_NetGetSystem();
+    GFLNetSystem *sys = GFL_NetGetSystem();
 
     if (_pNetState != NULL) {
         _pNetState->disconnectError = isError;

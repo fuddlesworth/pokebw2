@@ -16,18 +16,18 @@ enum {
     LOCAL_XTRANSCEIVER_CALL_MODE_2,
 };
 
-struct LocalTvtCallModeSetup {
+struct LocalXtransceiverCallModeSetup {
     GameSystem *gsys;
     GameData *gameData;
-    LocalTvtChara *character;
-    LocalTvtMessage *message;
+    LocalXtransceiverCharacter *character;
+    LocalXtransceiverMessage *message;
     CellActorUnit *unit;
     // LOCAL_TVT_CALL_MODE_*
     u32 mode;
 };
 
-LocalTvtCallMode *LocalXtransceiverCallMode_Create(const LocalTvtCallModeSetup *setup, HeapID heapId);
-void LocalXtransceiverCallMode_Free(LocalTvtCallMode *mode);
-BOOL LocalXtransceiverCallMode_Main(LocalTvtCallMode *mode);
+LocalXtransceiverCallMode *LocalXtransceiverCallMode_Create(const LocalXtransceiverCallModeSetup *setup, HeapID heapId);
+void LocalXtransceiverCallMode_Free(LocalXtransceiverCallMode *mode);
+BOOL LocalXtransceiverCallMode_Main(LocalXtransceiverCallMode *mode);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_CALL_MODE_H

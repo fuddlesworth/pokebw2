@@ -85,8 +85,8 @@ GameEvent *EventMoveTutorPokemonSelect_Create(GameSystem *gsys, void *args) {
 GameEvent *EventMusicalPokemonSelect_Create(GameSystem *gsys, void *args) {
     PokemonSelectArgs *selectArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokeParty *party = GameData_GetParty(gameData);
-    PokeDexSave *pokedex = GameData_GetPokedex(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
     PokemonListParam *listParam = PokemonListParam_Create(gameData, 0x19, party, HEAPID_GAMEEVENT);
     PokemonStatusParam *summaryParam =
         GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), TRUE, "event_poke_status.c", 138);
@@ -160,7 +160,7 @@ static GameEventReturnCode EventPokemonSelect_Callback(GameEvent *event, u32 *st
 GameEvent *EventPokemonMoveReplace_Create(GameSystem *gsys, void *args) {
     PokemonMoveReplaceArgs *replaceArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     PokemonStatusParam *summaryParam =
         GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), TRUE, "event_poke_status.c", 269);
     GameEvent *event;

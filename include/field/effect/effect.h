@@ -13,10 +13,10 @@
 BillboardActorSystem *Field_GetEffectBillboardActor(Field *field);
 BillboardActorSystem *Field_GetWildEffectBillboardActor(Field *field);
 // The saving icon, and showing, hiding and freeing it
-FieldSaveAnime *FieldSaveanime_Create(HeapID heapId, Field *field);
-void FieldSaveanime_Start(FieldSaveAnime *effect);
-void FieldSaveanime_Stop(FieldSaveAnime *effect);
-void FieldSaveanime_Delete(FieldSaveAnime *effect);
+FieldSaveAnim *FieldSaveanime_Create(HeapID heapId, Field *field);
+void FieldSaveanime_Start(FieldSaveAnim *effect);
+void FieldSaveanime_Stop(FieldSaveAnim *effect);
+void FieldSaveanime_Delete(FieldSaveAnim *effect);
 
 // fldeff_emotion_bubble.c: an emotion bubble over an actor's head, by kind: "!", "?", a music note and "...", which has
 // no sound
@@ -53,7 +53,8 @@ void FieldEffectFunfestSparkle_HideAll(FieldEffectTask *task);
 u16 FieldEffectFunfestSparkle_IsShown(FieldEffectTask *task, u8 idx);
 u16 FieldEffectFunfestSparkle_GetValue(FieldEffectTask *task, u8 idx);
 // The field effect of a phenomenon, which fldeff_encount.c plays
-FieldEffectTask *EncounterTask_Start(EncountSystem *system, FieldEffects *effects, u16 x, u16 z, fx32 height, u32 kind);
+FieldEffectTask *EncounterTask_Start(EncounterSystem *system, FieldEffects *effects, u16 x, u16 z, fx32 height,
+                                     u32 kind);
 // Pause and hide a phenomenon
 void EncounterTask_SetPaused(FieldEffectTask *task, BOOL paused);
 void EncounterTask_SetDrawHidden(FieldEffectTask *task, BOOL hidden);
@@ -82,7 +83,7 @@ enum {
     REFLECT_KIND_WATER = 1,
     REFLECT_KIND_MIRROR,
 };
-void ReflectTask_SetActor(MMSys *system, FieldActor *actor, FieldEffects *effects, u32 kind);
+void ReflectTask_SetActor(MMSystem *system, FieldActor *actor, FieldEffects *effects, u32 kind);
 void FieldEffectRipple_Start(FieldEffects *effects, FieldActor *actor, u32 big, u32 atInit);
 void FieldEffectSplash_AddModel(FieldEffects *effects, FieldActor *actor);
 void D06Electric_StartSpark(FieldActor *actor, FieldEffects *effects);

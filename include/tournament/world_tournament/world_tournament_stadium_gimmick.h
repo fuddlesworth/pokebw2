@@ -46,7 +46,7 @@ void WorldTournamentStadiumGimmick_Setup(Field *field);
 void WorldTournamentStadiumGimmick_End(Field *field);
 void WorldTournamentStadiumGimmick_Update(Field *field);
 // Writes the names on the name plates, by a WBT_STADIUM_NAMES_*, and the files of the portraits
-void WorldTournamentStadiumGimmick_SetNames(Field *field, u8 mode, StrBuf *name, StrBuf *playerName, u16 file,
+void WorldTournamentStadiumGimmick_SetNames(Field *field, u8 mode, StringBuf *name, StringBuf *playerName, u16 file,
                                             u16 playerFile);
 // Draws the portraits and starts the screens' animations
 void WorldTournamentStadiumGimmick_ShowPortraits(Field *field, u8 mode);

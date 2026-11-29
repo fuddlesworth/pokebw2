@@ -583,7 +583,7 @@ static void Mistralton_SetStage(Field *field, int stage) {
     }
     if (work->stage != 0) {
         for (i = 0; i < count; i++) {
-            FieldExpObjAnm *anm;
+            FieldExpObjAnim *anm;
 
             FieldExpObj_SetActorHidden(work->system, SCENE, actor, FALSE);
             anm = FieldExpObj_GetAnimInfo(work->system, SCENE, actor, 0);
@@ -928,7 +928,7 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
         }
         break;
     case CANNON_RIDE: {
-        FieldExpObjAnm *anm;
+        FieldExpObjAnim *anm;
         s16 x;
         s16 y;
         s16 z;
@@ -983,7 +983,7 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
 
 static GameEvent *Mistralton_CreateTriggerEvent(GameEvent *parent, GameSystem *gsys, u16 actorId) {
     Field *field = GSYS_GetField(gsys);
-    MMSys *actorSystem = Field_GetActorSystem(field);
+    MMSystem *actorSystem = Field_GetActorSystem(field);
     FieldPlayer *player = Field_GetPlayer(field);
     GameEvent *event = GameEvent_Create(gsys, parent, MistraltonTriggerEvent_Run, sizeof(RideEvent));
     RideEvent *data = GameEvent_GetData(event);
@@ -1136,7 +1136,7 @@ static BOOL Mistralton_StopTrainerAhead(Field *field, FieldPlayer *player) {
 
 static void Mistralton_LoadScene(MistraltonWork *work) {
     SRTMatrix *matrix;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     u16 actor;
     u8 i = 0;
     u8 j;

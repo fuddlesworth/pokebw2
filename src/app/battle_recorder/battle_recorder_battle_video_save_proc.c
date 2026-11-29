@@ -58,17 +58,17 @@ typedef struct {
 } BattleRecorderBattleVideoSavePage;
 
 struct BattleRecorderBattleVideoSaveWork {
-    BmpOamSys *bmpoam;
+    BmpOamSystem *bmpoam;
     PrintQueue *que;
-    BrMsgWin *text;
-    BrSeq *seq;
+    BattleRecorderMessageWindow *text;
+    BattleRecorderSequence *seq;
     // The slot button chosen. Its slot is one more, since the first slot is for the player's own video
     u32 select;
-    BrBtn *button[BUTTON_MAX];
+    BattleRecorderButton *button[BUTTON_MAX];
     u32 padding24;
-    BrMsgWin *messageWindow[MSGWIN_MAX];
+    BattleRecorderMessageWindow *messageWindow[MSGWIN_MAX];
     // For the main and the sub screen
-    BrBallEffect *ballEffect[2];
+    BattleRecorderBallEffect *ballEffect[2];
     u16 heapId;
     BattleRecorderBattleVideoSaveProcParam *p_param;
     u16 saveSequence;
@@ -90,10 +90,14 @@ typedef struct {
 static BOOL BattleRecorderBattleVideoSave_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoSave_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoSave_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderBattleVideoSave_SequenceDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoSave_SequenceConfirm(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoSave_SequenceSave(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBattleVideoSave_SequenceDownload(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                           void *p_work_adrs);
+static void BattleRecorderBattleVideoSave_SequenceSelect(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs);
+static void BattleRecorderBattleVideoSave_SequenceConfirm(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs);
+static void BattleRecorderBattleVideoSave_SequenceSave(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs);
 static void BattleRecorderBattleVideoSave_CreatePage(BattleRecorderBattleVideoSavePage *page,
                                                      BattleRecorderBattleVideoSaveWork *p_work,
                                                      BattleRecorderBattleVideoSaveProcParam *p_param);
@@ -195,7 +199,8 @@ static BOOL BattleRecorderBattleVideoSave_ProcMain(GameProc *proc, u32 *state, v
 }
 
 // Downloads the whole video, and goes on to the slots unless the video is saved already
-static void BattleRecorderBattleVideoSave_SequenceDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoSave_SequenceDownload(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                           void *p_work_adrs) {
     enum {
         SEQUENCE_INIT,
         SEQUENCE_FADEIN_START,
@@ -333,7 +338,8 @@ static void BattleRecorderBattleVideoSave_SequenceDownload(BrSeq *p_seqwk, u32 *
 }
 
 // The player chooses a slot, or goes back
-static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoSave_SequenceSelect(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs) {
     enum {
         SEQUENCE_INIT,
         SEQUENCE_FADEIN_START,
@@ -449,7 +455,8 @@ static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_
 }
 
 // Asks whether to overwrite the video of the chosen slot
-static void BattleRecorderBattleVideoSave_SequenceConfirm(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoSave_SequenceConfirm(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs) {
     enum {
         SEQUENCE_INIT,
         SEQUENCE_FADEIN_START,
@@ -526,7 +533,8 @@ static void BattleRecorderBattleVideoSave_SequenceConfirm(BrSeq *p_seqwk, u32 *p
 }
 
 // Saves the video to the chosen slot, tells the Global Link and shows the result until the screen is touched
-static void BattleRecorderBattleVideoSave_SequenceSave(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoSave_SequenceSave(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
@@ -674,10 +682,10 @@ static const BattleRecorderBattleVideoSaveMessageWindowData sBattleRecorderBattl
 static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVideoSaveWork *p_work,
                                                         BattleRecorderBattleVideoSaveProcParam *p_param) {
     WordSet *wordSet;
-    StrBuf *src;
-    StrBuf *str;
+    StringBuf *src;
+    StringBuf *str;
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     int i;
 
     if (p_work->text == NULL) {
@@ -767,14 +775,14 @@ static BattleRecorderBattleVideoSavePage BattleRecorderBattleVideoSave_GetSelect
 static void BattleRecorderBattleVideoSave_CreateSelect(BattleRecorderBattleVideoSaveWork *p_work,
                                                        BattleRecorderBattleVideoSaveProcParam *p_param) {
     Font *font;
-    MsgData *msg;
+    MessageData *msg;
     WordSet *wordSet;
-    StrBuf *str;
-    StrBuf *src;
+    StringBuf *str;
+    StringBuf *src;
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     GdsProfile *profile;
-    StrBuf *name;
+    StringBuf *name;
     int i;
 
     font = BattleRecorderResource_GetFont(p_param->res);

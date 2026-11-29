@@ -45,8 +45,8 @@ struct WifiBattleMatchMessageBox {
     PrintStream *stream;
     TCBExManager *tcbManager;
     WaitIcon *waitIcon;
-    BmpWin *window;
-    StrBuf *stringBuf;
+    BmpWindow *window;
+    StringBuf *stringBuf;
     u16 bgColor;
     u16 heapId;
     PrintWindow printWindow;
@@ -58,7 +58,7 @@ struct WifiBattleMatchMessageBox {
 };
 
 struct WifiBattleMatchMenu {
-    BmpWin *window;
+    BmpWindow *window;
     PrintQueue *queue;
     PrintWindow printWindow;
     BmpMenuList *list;
@@ -77,7 +77,7 @@ WifiBattleMatchMessageBox *WifiBattleMatchMessageBox_Create(u32 bg, u32 palette,
                                                             PrintQueue *printQueue, Font *font, HeapID heapId) {
     WifiBattleMatchMessageBox *p_work =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchMessageBox), FALSE, "wifibattlematch_util.c", 95);
-    BmpWin *window;
+    BmpWindow *window;
 
     MI_CpuFill8(p_work, 0, sizeof(WifiBattleMatchMessageBox));
     p_work->bgColor = MSGBOX_BG_COLOR;
@@ -157,12 +157,13 @@ void WifiBattleMatchMessageBox_Update(WifiBattleMatchMessageBox *p_work) {
     GFL_TCBExManagerUpdate(p_work->tcbManager);
 }
 
-void WifiBattleMatchMessageBox_Print(WifiBattleMatchMessageBox *p_work, MsgData *messageData, u32 messageId, u32 mode) {
+void WifiBattleMatchMessageBox_Print(WifiBattleMatchMessageBox *p_work, MessageData *messageData, u32 messageId,
+                                     u32 mode) {
     GFL_MessageDataLoadStringBuffer(messageData, messageId, p_work->stringBuf);
     WifiBattleMatchUtil_MessageBoxStart(p_work, mode);
 }
 
-void WifiBattleMatchMessageBox_PrintString(WifiBattleMatchMessageBox *p_work, StrBuf *text, u32 mode) {
+void WifiBattleMatchMessageBox_PrintString(WifiBattleMatchMessageBox *p_work, StringBuf *text, u32 mode) {
     GFL_StringBufCopy(p_work->stringBuf, text);
     WifiBattleMatchUtil_MessageBoxStart(p_work, mode);
 }
@@ -258,7 +259,7 @@ WifiBattleMatchMenu *WifiBattleMatchMenu_Create(const WifiBattleMatchMenuParam *
     WifiBattleMatchMenu *menu =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchMenu), FALSE, "wifibattlematch_util.c", 475);
     BmpMenuListHeader header;
-    BmpWin *window;
+    BmpWindow *window;
     u32 i;
 
     MI_CpuFill8(menu, 0, sizeof(WifiBattleMatchMenu));

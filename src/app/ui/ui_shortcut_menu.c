@@ -57,7 +57,7 @@ enum {
 typedef struct {
     ListMenuOption *options;
     BmpMenuList *list;
-    BmpWin *window;
+    BmpWindow *window;
     PrintQueue *queue;
     PrintWindow printWindow;
     u32 input;
@@ -68,7 +68,7 @@ typedef struct {
     u32 mode;
     CellActor *actors[ACTORS];
     HeapID heapId;
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     u32 scrollDirection;
     u32 cursorMoved;
@@ -82,7 +82,7 @@ struct ShortcutMenuApp {
     u16 chars;
     u16 cellAnims;
     CellActor *cellActorActors[ACTORS];
-    MsgData *menuMessageData;
+    MessageData *menuMessageData;
     Font *menuFont;
     PrintQueue *menuQueue;
     u16 state;
@@ -137,7 +137,7 @@ static void RedrawHighlight(BmpMenuList *list, u8 unused1, u8 unused2);
 static void OnCursorUp(ShortcutMenuList *menu, u16 value, u32 count, u32 *handled);
 static void OnCursorDown(ShortcutMenuList *menu, u16 value, u32 count, u32 *handled);
 static void ReadInput(ShortcutMenuList *menu);
-static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MsgData *messageData,
+static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MessageData *messageData,
                       Font *font, PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId);
 static void FreeMenu(ShortcutMenuList *menu, ShortcutMenuPosition *listPosition);
 static GameEventReturnCode ReturnToField_Callback(GameEvent *event, u32 *state, void *data);
@@ -319,10 +319,10 @@ u32 ShortcutMenu_GetResult(ShortcutMenuApp *work, u32 *item) {
     return work->code;
 }
 
-static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MsgData *messageData,
+static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MessageData *messageData,
                       Font *font, PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId) {
     int i;
-    BmpWin *window;
+    BmpWindow *window;
 
     MI_CpuFill8(menu, 0, sizeof(*menu));
     menu->queue = queue;

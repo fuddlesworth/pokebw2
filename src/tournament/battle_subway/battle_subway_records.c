@@ -110,17 +110,17 @@ typedef struct {
 
 typedef struct {
     ArcTool *arc;
-    BGWinFrame *frames;
+    BGWindowFrame *frames;
     BSubwayWifiLeader *records;
     Font *font;
-    BmpWin *windows[WINDOW_COUNT];
+    BmpWindow *windows[WINDOW_COUNT];
     PrintWindow printWindows[WINDOW_COUNT];
     PrintQueue *printQueue;
     u8 unkEC[0x8];
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
-    StrBuf *messages[MESSAGE_COUNT];
+    StringBuf *stringBuffer;
+    StringBuf *messages[MESSAGE_COUNT];
     CellActorUnit *clUnits[2];
     CellActor *actors[ACTOR_COUNT];
     u32 objResource[6];
@@ -175,7 +175,7 @@ static BOOL BSubwayRecords_StepPage(BSubwayRecordsWork *work, int direction);
 static void BSubwayRecords_ShowPage(BSubwayRecordsWork *work, int page);
 static int BSubwayRecords_GetPageSize(int page, int pageCount, int count);
 static void BSubwayRecords_ShowFrames(BSubwayRecordsWork *work);
-static void BSubwayRecords_DrawFrame(BSubwayRecordsWork *work, int index, StrBuf *name, BOOL female);
+static void BSubwayRecords_DrawFrame(BSubwayRecordsWork *work, int index, StringBuf *name, BOOL female);
 
 // Declared in an order that gives the original layout of the data (tools/decomp/rodata_order.py)
 
@@ -642,8 +642,8 @@ static void BSubwayRecords_MoveCursorActor(BSubwayRecordsWork *work, int pos) {
 static void BSubwayRecords_ShowRecord(BSubwayRecordsWork *work, BSubwayWifiLeader *records, int index) {
     u32 country = records[index].country;
     u32 area = records[index].area;
-    PMSData *message = &records[index].message;
-    StrBuf *name = GFL_StringBufCreate(0x10, HEAPID_BATTLE_SUBWAY_RECORDS);
+    EasyChatData *message = &records[index].message;
+    StringBuf *name = GFL_StringBufCreate(0x10, HEAPID_BATTLE_SUBWAY_RECORDS);
 
     WordSetNumber(work->wordSet, 0, work->param->rank, 2, 0, TRUE);
     WordSetNumber(work->wordSet, 1, work->param->trainNumber, 3, 0, TRUE);
@@ -656,7 +656,7 @@ static void BSubwayRecords_ShowRecord(BSubwayRecordsWork *work, BSubwayWifiLeade
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[INFO_WINDOW_QUOTE]), 0);
     if (index < work->count) {
         u16 color = PRINT_COLOR(15, 14, 0);
-        StrBuf *text;
+        StringBuf *text;
 
         GFL_StringBufLoadFixedString(name, records[index].name, 8);
         PrintWindow_Print(&work->printWindows[INFO_WINDOW_NAME], work->printQueue, 0, 0, name, work->font, color);
@@ -784,7 +784,7 @@ static int BSubwayRecords_GetPageSize(int page, int pageCount, int count) {
 }
 
 static void BSubwayRecords_ShowFrames(BSubwayRecordsWork *work) {
-    StrBuf *name = GFL_StringBufCreate(0x10, HEAPID_BATTLE_SUBWAY_RECORDS);
+    StringBuf *name = GFL_StringBufCreate(0x10, HEAPID_BATTLE_SUBWAY_RECORDS);
     int size = BSubwayRecords_GetPageSize(work->page, work->pageCount, work->count);
     int i;
 
@@ -798,7 +798,7 @@ static void BSubwayRecords_ShowFrames(BSubwayRecordsWork *work) {
     GFL_StringBufFree(name);
 }
 
-static void BSubwayRecords_DrawFrame(BSubwayRecordsWork *work, int index, StrBuf *name, BOOL female) {
+static void BSubwayRecords_DrawFrame(BSubwayRecordsWork *work, int index, StringBuf *name, BOOL female) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[index]), 4);
     if (female == FALSE) {
         GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(work->windows[index]), 0, 0, name, work->font,

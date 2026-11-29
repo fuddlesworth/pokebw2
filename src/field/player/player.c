@@ -335,7 +335,7 @@ BOOL FieldPlayer_CheckAnimPaused(FieldPlayer *player) {
 FieldActor *FieldPlayer_GetActorInFront(FieldPlayer *player) {
     s16 x, y, z;
     RailPosition railPosition;
-    MMSys *system = Field_GetActorSystem(player->field);
+    MMSystem *system = Field_GetActorSystem(player->field);
 
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         FieldPlayer_GetGPositionInFront(player, &x, &y, &z);
@@ -348,7 +348,7 @@ FieldActor *FieldPlayer_GetActorInFront(FieldPlayer *player) {
 FieldActor *FieldPlayer_GetActorInFrontEx(FieldPlayer *player, fx32 maxHeightDiff) {
     s16 x, y, z;
     RailPosition railPosition;
-    MMSys *system = Field_GetActorSystem(player->field);
+    MMSystem *system = Field_GetActorSystem(player->field);
 
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         FieldPlayer_GetGPositionInFront(player, &x, &y, &z);

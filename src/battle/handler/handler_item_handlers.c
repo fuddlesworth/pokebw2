@@ -30,250 +30,251 @@ typedef struct ItemEventAddEntry {
 } ItemEventAddEntry;
 
 static BattleEventItem *ItemEvent_AddItemCore(BattleMon *mon, u16 itemId);
-static BOOL ItemEvent_RollEffectChance(BtlServerFlow *flow, u8 chance);
+static BOOL ItemEvent_RollEffectChance(BattleServerFlow *flow, u8 chance);
 static u32 CommonGetItemParam(BattleEventItem *item, u32 param);
 static fx32 ItemAttackValueToRatio(BattleEventItem *item);
-static void ItemEvent_PushRun(BattleEventItem *item, BtlServerFlow *flow, u8 monId);
-static void HandlerCheriBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerCherryBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void ItemEvent_PushRun(BattleEventItem *item, BattleServerFlow *flow, u8 monId);
+static void HandlerCheriBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCherryBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddCheriBerry(u32 *numberHandlers);
-static void HandlerChestoBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerChestoBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerChestoBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerChestoBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddChestoBerry(u32 *numberHandlers);
-static void HandlerRawstBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerRawstBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerRawstBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerRawstBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRawstBerry(u32 *numberHandlers);
-static void HandlerAspearBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerAspearBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAspearBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAspearBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddAspearBerry(u32 *numberHandlers);
-static void HandlerPersimBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerPersimBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPersimBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPersimBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPersimBerry(u32 *numberHandlers);
-static void HandlerPechaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerPechaBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPechaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPechaBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPechaBerry(u32 *numberHandlers);
-static void HandlerLumBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerLumBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLumBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLumBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddLumBerry(u32 *numberHandlers);
-static void CommonStatusReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u32 condition);
-static void CommonUseForStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u32 condition);
-static BOOL CommonConditionCodeMatch(BtlServerFlow *flow, u8 monId, u32 condition);
+static void CommonStatusReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u32 condition);
+static void CommonUseForStatus(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u32 condition);
+static BOOL CommonConditionCodeMatch(BattleServerFlow *flow, u8 monId, u32 condition);
 static const BattleEventHandlerEntry *EventAddLeppaBerry(u32 *numberHandlers);
-static void HandlerLeppaBerryMoveEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerLeppaBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerLeppaBerryGet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerLeppaBerryPPUsed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerLeppaBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerLeppaBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static u8 CommonLeppaBerryLastMoveID(BtlServerFlow *flow, u8 monId);
-static u8 CommonLeppaBerryEnableMoveID(BtlServerFlow *flow, u8 monId);
-static BOOL HandlerLeppaBerryCommon(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, BOOL anyUsed);
+static void HandlerLeppaBerryMoveEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLeppaBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLeppaBerryGet(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLeppaBerryPPUsed(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLeppaBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLeppaBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static u8 CommonLeppaBerryLastMoveID(BattleServerFlow *flow, u8 monId);
+static u8 CommonLeppaBerryEnableMoveID(BattleServerFlow *flow, u8 monId);
+static BOOL HandlerLeppaBerryCommon(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, BOOL anyUsed);
 static const BattleEventHandlerEntry *EventAddOranBerry(u32 *numberHandlers);
-static void HandlerOranBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerOranBerryMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerOranBerryCheckActivation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerOranBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerOranBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerOranBerryMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerOranBerryCheckActivation(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerOranBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddBerryJuice(u32 *numberHandlers);
 static const BattleEventHandlerEntry *EventAddSitrusBerry(u32 *numberHandlers);
-static void HandlerSitrusBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSitrusBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFigyBerry(u32 *numberHandlers);
-static void HandlerFigyBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerFigyBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFigyBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFigyBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddWikiBerry(u32 *numberHandlers);
-static void HandlerWikiBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerWikiBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWikiBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWikiBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMagoBerry(u32 *numberHandlers);
-static void HandlerMagoBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerMagoBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMagoBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMagoBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddAguavBerry(u32 *numberHandlers);
-static void HandlerAguavBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerAguavBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAguavBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAguavBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddIapapaBerry(u32 *numberHandlers);
-static void HandlerIapapaBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerIapapaBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerCommonPinchBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerCommonPinchBerryMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerCommonPinchBerryCheckActivation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void CommonPinchBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, u32 flavor);
+static void HandlerIapapaBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerIapapaBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCommonPinchBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCommonPinchBerryMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCommonPinchBerryCheckActivation(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void CommonPinchBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, u32 flavor);
 static const BattleEventHandlerEntry *EventAddLiechiBerry(u32 *numberHandlers);
-static void HandlerLiechiBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLiechiBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddGanlonBerry(u32 *numberHandlers);
-static void HandlerGanlonBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerGanlonBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSalacBerry(u32 *numberHandlers);
-static void HandlerSalacBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSalacBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPetayaBerry(u32 *numberHandlers);
-static void HandlerPetayaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPetayaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddApicotBerry(u32 *numberHandlers);
-static void HandlerApicotBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerApicotBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddLansatBerry(u32 *numberHandlers);
-static void HandlerLansatBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLansatBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddStarfBerry(u32 *numberHandlers);
-static void HandlerStarfBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void CommonStatBoostBerry(BtlServerFlow *flow, u8 monId, u32 stat, s8 change);
+static void HandlerStarfBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void CommonStatBoostBerry(BattleServerFlow *flow, u8 monId, u32 stat, s8 change);
 static const BattleEventHandlerEntry *EventAddEnigmaBerry(u32 *numberHandlers);
-static void HandlerEnigmaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerEnigmaBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerEnigmaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerEnigmaBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddOccaBerry(u32 *numberHandlers);
-static void HandlerOccaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerOccaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPasshoBerry(u32 *numberHandlers);
-static void HandlerPasshoBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPasshoBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddWacanBerry(u32 *numberHandlers);
-static void HandlerWacanBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWacanBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRindoBerry(u32 *numberHandlers);
-static void HandlerRindoBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerRindoBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddYacheBerry(u32 *numberHandlers);
-static void HandlerYacheBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerYacheBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddChopleBerry(u32 *numberHandlers);
-static void HandlerChopleBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerChopleBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddKebiaBerry(u32 *numberHandlers);
-static void HandlerKebiaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerKebiaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddShucaBerry(u32 *numberHandlers);
-static void HandlerShucaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerShucaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddCobaBerry(u32 *numberHandlers);
-static void HandlerCobaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCobaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPayapaBerry(u32 *numberHandlers);
-static void HandlerPayapaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPayapaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddTangaBerry(u32 *numberHandlers);
-static void HandlerTangaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerTangaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddChartiBerry(u32 *numberHandlers);
-static void HandlerChartiBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerChartiBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddKasibBerry(u32 *numberHandlers);
-static void HandlerKasibBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerKasibBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddHabanBerry(u32 *numberHandlers);
-static void HandlerHabanBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerHabanBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddColburBerry(u32 *numberHandlers);
-static void HandlerColburBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerColburBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddBabiriBerry(u32 *numberHandlers);
-static void HandlerBabiriBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerBabiriBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddChilanBerry(u32 *numberHandlers);
-static void HandlerChilanBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static BOOL CommonResistBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, u8 type,
+static void HandlerChilanBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static BOOL CommonResistBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, u8 type,
                               BOOL anyEffectiveness);
-static void HandlerCommonResistBerryDamageAfter(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerPinchReactionCommon(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerPinchReactionMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void CommonDamageReact(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void CommonDamageReactCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u32 ratio, BOOL checkContext);
-static BOOL CommonDamageReactCheckContext(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u32 ratio);
-static BOOL CommonDamageReactCheckCore(BtlServerFlow *flow, u8 monId, u32 ratio);
+static void HandlerCommonResistBerryDamageAfter(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPinchReactionCommon(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPinchReactionMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void CommonDamageReact(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void CommonDamageReactCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u32 ratio,
+                                   BOOL checkContext);
+static BOOL CommonDamageReactCheckContext(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u32 ratio);
+static BOOL CommonDamageReactCheckCore(BattleServerFlow *flow, u8 monId, u32 ratio);
 static const BattleEventHandlerEntry *EventAddCustapBerry(u32 *numberHandlers);
-static void HandlerCustapBerryPriorityCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerCustapBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCustapBerryPriorityCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCustapBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMicleBerry(u32 *numberHandlers);
-static void HandlerMicleBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerMicleBerryActorProcEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerMicleBerryActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerMicleBerryMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerMicleBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerMicleBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMicleBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMicleBerryActorProcEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMicleBerryActionEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMicleBerryMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMicleBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMicleBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddJabocaBerry(u32 *numberHandlers);
-static void HandlerJabocaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerJabocaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRowapBerry(u32 *numberHandlers);
-static void HandlerRowapBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void CommonJabocaRowapBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work,
+static void HandlerRowapBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void CommonJabocaRowapBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work,
                                            u32 category);
-static void HandlerJabocaRowapBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerJabocaRowapBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddWhiteHerb(u32 *numberHandlers);
-static void HandlerWhiteHerbReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerWhiteHerbActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerWhiteHerbTurnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerWhiteHerbUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerWhiteHerbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWhiteHerbReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWhiteHerbActionEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWhiteHerbTurnCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWhiteHerbUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWhiteHerbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMentalHerb(u32 *numberHandlers);
-static void HandlerMentalHerbReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerMentalHerbUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerMentalHerbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMentalHerbReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMentalHerbUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMentalHerbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddBrightPowder(u32 *numberHandlers);
-static void HandlerBrightPowder(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerBrightPowder(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMachoBrace(u32 *numberHandlers);
-static void HandlerMachoBrace(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMachoBrace(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddQuickClaw(u32 *numberHandlers);
-static void HandlerQuickClawPriorityCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerQuickClawUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerQuickClawPriorityCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerQuickClawUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddLaggingTail(u32 *numberHandlers);
-static void HandlerLaggingTail(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLaggingTail(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddKingsRock(u32 *numberHandlers);
-static void HandlerKingsRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerKingsRockUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerKingsRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerKingsRockUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRazorFang(u32 *numberHandlers);
 static const BattleEventHandlerEntry *EventAddWideLens(u32 *numberHandlers);
-static void HandlerWideLens(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWideLens(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddScopeLens(u32 *numberHandlers);
-static void HandlerScopeLens(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerScopeLens(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddLuckyPunch(u32 *numberHandlers);
-static void HandlerLuckyPunch(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLuckyPunch(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddStick(u32 *numberHandlers);
-static void HandlerStick(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerStick(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddZoomLens(u32 *numberHandlers);
-static void HandlerZoomLens(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerZoomLens(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddLaxIncense(u32 *numberHandlers);
-static void HandlerLaxIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLaxIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMuscleBand(u32 *numberHandlers);
-static void HandlerMuscleBand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMuscleBand(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddWiseGlasses(u32 *numberHandlers);
-static void HandlerWiseGlasses(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWiseGlasses(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddDeepSeaTooth(u32 *numberHandlers);
-static void HandlerDeepSeaTooth(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerDeepSeaTooth(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddDeepSeaScale(u32 *numberHandlers);
-static void HandlerDeepSeaScale(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerDeepSeaScale(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMetalPowder(u32 *numberHandlers);
-static void HandlerMetalPowder(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMetalPowder(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddQuickPowder(u32 *numberHandlers);
-static void HandlerQuickPowder(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerQuickPowder(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSoulDew(u32 *numberHandlers);
-static void HandlerSoulDewAttacker(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerSoulDewDefender(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSoulDewAttacker(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSoulDewDefender(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddThickClub(u32 *priority);
-static void HandlerThickClub(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerThickClub(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddChoiceBand(u32 *priority);
-static void HandlerChoiceBandPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerChoiceBandPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddChoiceSpecs(u32 *priority);
-static void HandlerChoiceSpecsPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerChoiceSpecsPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddChoiceScarf(u32 *priority);
-static void HandlerChoiceScarf(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerChoiceItemCommonMoveLock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerChoiceItemCommonItemChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerChoiceScarf(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerChoiceItemCommonMoveLock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerChoiceItemCommonItemChange(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFocusSash(u32 *priority);
-static void HandlerFocusSash(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerFocusSashUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFocusSash(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFocusSashUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFocusBand(u32 *priority);
-static void HandlerFocusBandCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerFocusBand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerFocusBandUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFocusBandCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFocusBand(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFocusBandUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddExpertBelt(u32 *priority);
-static void HandlerExpertBelt(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerExpertBelt(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddLifeOrb(u32 *priority);
-static void HandlerLifeOrbReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerLifeOrbPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLifeOrbReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLifeOrbPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMetronomeItem(u32 *priority);
-static void HandlerMetronomeItem(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMetronomeItem(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddGripClaw(u32 *priority);
-static void HandlerGripClaw(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerGripClaw(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddShellBell(u32 *priority);
-static void HandlerShellBell(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerShellBell(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddLightClay(u32 *priority);
-static void HandlerLightClay(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLightClay(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPowerHerb(u32 *priority);
-static void HandlerPowerHerbCheckChargeSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerPowerHerbFixChargeSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerPowerHerbUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPowerHerbCheckChargeSkip(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPowerHerbFixChargeSkip(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPowerHerbUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddLeftovers(u32 *priority);
-static void HandlerLeftoversReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerLeftoversUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLeftoversReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLeftoversUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddBlackSludge(u32 *priority);
-static void HandlerBlackSludge(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerBlackSludge(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddDestinyKnot(u32 *priority);
-static void HandlerDestinyKnot(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerDestinyKnot(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddStickyBarb(u32 *priority);
-static void HandlerStickyBarbDamageReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerStickyBarbTurnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerStickyBarbDamageReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerStickyBarbTurnCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPowerBracer(u32 *priority);
 static const BattleEventHandlerEntry *EventAddPowerBelt(u32 *priority);
 static const BattleEventHandlerEntry *EventAddPowerLens(u32 *priority);
 static const BattleEventHandlerEntry *EventAddPowerBand(u32 *priority);
 static const BattleEventHandlerEntry *EventAddPowerAnklet(u32 *priority);
 static const BattleEventHandlerEntry *EventAddPowerWeight(u32 *priority);
-static void HandlerPowerItemCalculationSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPowerItemCalculationSpeed(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFlamePlate(u32 *priority);
 static const BattleEventHandlerEntry *EventAddSplashPlate(u32 *priority);
 static const BattleEventHandlerEntry *EventAddZapPlate(u32 *priority);
@@ -291,165 +292,165 @@ static const BattleEventHandlerEntry *EventAddDracoPlate(u32 *priority);
 static const BattleEventHandlerEntry *EventAddDreadPlate(u32 *priority);
 static const BattleEventHandlerEntry *EventAddIronPlate(u32 *priority);
 static const BattleEventHandlerEntry *EventAddBigRoot(u32 *priority);
-static void HandlerPlate(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPlate(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSmokeBall(u32 *priority);
-static void HandlerSmokeBall(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerSmokeBallMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSmokeBall(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSmokeBallMessage(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddAmuletCoin(u32 *priority);
-static void HandlerAmuletCoin(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerAmuletCoinAfterRotation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAmuletCoin(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAmuletCoinAfterRotation(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddGriseousOrb(u32 *priority);
-static void HandlerGriseousOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerGriseousOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddIcyRock(u32 *priority);
-static void HandlerIcyRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerIcyRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSmoothRock(u32 *priority);
-static void HandlerSmoothRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSmoothRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddHeatRock(u32 *priority);
-static void HandlerHeatRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerHeatRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddDampRock(u32 *priority);
-static void HandlerDampRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void CommonWeatherMoveIncreaseTurns(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u8 weather);
+static void HandlerDampRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void CommonWeatherMoveIncreaseTurns(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u8 weather);
 static const BattleEventHandlerEntry *EventAddLightBall(u32 *priority);
-static void HandlerLightBall(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerLightBallUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLightBall(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLightBallUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddToxicOrb(u32 *priority);
-static void HandlerToxicOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerToxicOrbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerToxicOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerToxicOrbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFlameOrb(u32 *priority);
-static void HandlerFlameOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerFlameOrbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFlameOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFlameOrbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSilverPowder(u32 *priority);
-static void HandlerSilverPowder(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSilverPowder(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSoftSand(u32 *priority);
-static void HandlerSoftSand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSoftSand(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddHardStone(u32 *priority);
-static void HandlerHardStone(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerHardStone(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMiracleSeed(u32 *priority);
-static void HandlerMiracleSeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMiracleSeed(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddBlackGlasses(u32 *priority);
-static void HandlerBlackGlasses(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerBlackGlasses(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddBlackBelt(u32 *priority);
-static void HandlerBlackBelt(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerBlackBelt(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMagnet(u32 *priority);
-static void HandlerMagnet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMagnet(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMetalCoat(u32 *priority);
-static void HandlerMetalCoat(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMetalCoat(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddMysticWater(u32 *priority);
-static void HandlerMysticWater(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerMysticWater(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSharpBeak(u32 *priority);
-static void HandlerSharpBeak(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSharpBeak(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPoisonBarb(u32 *priority);
-static void HandlerPoisonBarb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerPoisonBarbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPoisonBarb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPoisonBarbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddNeverMeltIce(u32 *priority);
-static void HandlerNeverMeltIce(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerNeverMeltIce(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSpellTag(u32 *priority);
-static void HandlerSpellTag(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSpellTag(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddTwistedSpoon(u32 *priority);
-static void HandlerTwistedSpoon(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerTwistedSpoon(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddCharcoal(u32 *priority);
-static void HandlerCharcoal(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCharcoal(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddDragonFang(u32 *priority);
-static void HandlerDragonFang(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerDragonFang(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSilkScarf(u32 *priority);
-static void HandlerSilkScarf(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSilkScarf(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddOddIncense(u32 *priority);
-static void HandlerOddIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerOddIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRockIncense(u32 *priority);
-static void HandlerRockIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerRockIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddWaveIncense(u32 *priority);
-static void HandlerWaveIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWaveIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSeaIncense(u32 *priority);
-static void HandlerSeaIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSeaIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRoseIncense(u32 *priority);
-static void HandlerRoseIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void CommonTypeBoostingItem(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u8 type);
+static void HandlerRoseIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void CommonTypeBoostingItem(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u8 type);
 static const BattleEventHandlerEntry *EventAddLustrousOrb(u32 *priority);
-static void HandlerLustrousOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerLustrousOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddAdamantOrb(u32 *priority);
-static void HandlerAdamantOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAdamantOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddIronBall(u32 *priority);
-static void HandlerIronBallCalculationSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerIronBallCheckFly(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerIronBallCalculationSpeed(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerIronBallCheckFly(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFloatStone(u32 *priority);
-static void HandlerFloatStone(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFloatStone(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddEviolite(u32 *priority);
-static void HandlerEviolite(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerEviolite(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRockyHelmet(u32 *priority);
-static void HandlerRockyHelmet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerRockyHelmet(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddAirBalloon(u32 *priority);
-static void HandlerAirBalloonMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerAirBalloonCheckFlying(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerAirBalloonDamageReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAirBalloonMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAirBalloonCheckFlying(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAirBalloonDamageReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRedCard(u32 *priority);
-static void HandlerRedCard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerRedCard(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRingTarget(u32 *priority);
-static void HandlerRingTarget(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerRingTarget(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddBindingBand(u32 *priority);
-static void HandlerBindingBand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerBindingBand(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddAbsorbBulb(u32 *priority);
-static void HandlerAbsorbBulbDamageReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerAbsorbBulbUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAbsorbBulbDamageReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerAbsorbBulbUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddCellBattery(u32 *priority);
-static void HandlerCellBatteryDamageReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerCellBatteryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCellBatteryDamageReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerCellBatteryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddEjectButton(u32 *priority);
-static void HandlerEjectButtonReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerEjectButtonUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerEjectButtonReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerEjectButtonUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFireGem(u32 *priority);
-static void HandlerFireGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerFireGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFireGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFireGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddWaterGem(u32 *priority);
-static void HandlerWaterGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerWaterGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWaterGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerWaterGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddElectricGem(u32 *priority);
-static void HandlerElectricGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerElectricGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerElectricGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerElectricGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddGrassGem(u32 *priority);
-static void HandlerGrassGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerGrassGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerGrassGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerGrassGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddIceGem(u32 *priority);
-static void HandlerIceGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerIceGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerIceGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerIceGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFightingGem(u32 *priority);
-static void HandlerFightingGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerFightingGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFightingGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFightingGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPoisonGem(u32 *priority);
-static void HandlerPoisonGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerPoisonGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPoisonGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPoisonGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddGroundGem(u32 *priority);
-static void HandlerGroundGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerGroundGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerGroundGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerGroundGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFlyingGem(u32 *priority);
-static void HandlerFlyingGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerFlyingGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFlyingGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFlyingGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddPsychicGem(u32 *priority);
-static void HandlerPsychicGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerPsychicGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPsychicGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerPsychicGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddBugGem(u32 *priority);
-static void HandlerBugGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerBugGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerBugGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerBugGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddRockGem(u32 *priority);
-static void HandlerRockGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerRockGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerRockGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerRockGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddGhostGem(u32 *priority);
-static void HandlerGhostGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerGhostGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerGhostGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerGhostGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddDragonGem(u32 *priority);
-static void HandlerDragonGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerDragonGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerDragonGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerDragonGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddDarkGem(u32 *priority);
-static void HandlerDarkGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerDarkGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerDarkGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerDarkGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddSteelGem(u32 *priority);
-static void HandlerSteelGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerSteelGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSteelGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerSteelGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddNormalGem(u32 *priority);
-static void HandlerNormalGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerNormalGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void CommonGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, u8 type);
-static void CommonGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, u8 type);
-static void HandlerGemEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerNormalGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerNormalGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void CommonGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, u8 type);
+static void CommonGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, u8 type);
+static void HandlerGemEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 
 static const ItemEventAddEntry sItemEventAddTable[] = {
     { ITEM_CHERI_BERRY, EventAddCheriBerry },
@@ -699,7 +700,7 @@ void ItemEvent_ItemRotationWake(BattleMon *mon) {
     }
 }
 
-static BOOL ItemEvent_RollEffectChance(BtlServerFlow *flow, u8 chance) {
+static BOOL ItemEvent_RollEffectChance(BattleServerFlow *flow, u8 chance) {
     if (RollEffectChance(chance)) {
         return TRUE;
     }
@@ -720,16 +721,16 @@ static fx32 ItemAttackValueToRatio(BattleEventItem *item) {
     return FX32_CONST(value) / 100;
 }
 
-static void ItemEvent_PushRun(BattleEventItem *item, BtlServerFlow *flow, u8 monId) {
+static void ItemEvent_PushRun(BattleEventItem *item, BattleServerFlow *flow, u8 monId) {
     BattleEventItem_SetRecallEnable(item);
     BattleHandler_PushRun(flow, BATTLE_HANDLER_USE_HELD_ITEM, monId);
 }
 
-static void HandlerCheriBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCheriBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatusReaction(item, flow, monId, 1);
 }
 
-static void HandlerCherryBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCherryBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonUseForStatus(item, flow, monId, 1);
 }
 
@@ -744,11 +745,11 @@ static const BattleEventHandlerEntry *EventAddCheriBerry(u32 *numberHandlers) {
     return sHandlersCheriBerry;
 }
 
-static void HandlerChestoBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChestoBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatusReaction(item, flow, monId, 2);
 }
 
-static void HandlerChestoBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChestoBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonUseForStatus(item, flow, monId, 2);
 }
 
@@ -763,11 +764,11 @@ static const BattleEventHandlerEntry *EventAddChestoBerry(u32 *numberHandlers) {
     return sHandlersChestoBerry;
 }
 
-static void HandlerRawstBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRawstBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatusReaction(item, flow, monId, 4);
 }
 
-static void HandlerRawstBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRawstBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonUseForStatus(item, flow, monId, 4);
 }
 
@@ -782,11 +783,11 @@ static const BattleEventHandlerEntry *EventAddRawstBerry(u32 *numberHandlers) {
     return sHandlersRawstBerry;
 }
 
-static void HandlerAspearBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAspearBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatusReaction(item, flow, monId, 3);
 }
 
-static void HandlerAspearBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAspearBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonUseForStatus(item, flow, monId, 3);
 }
 
@@ -801,11 +802,11 @@ static const BattleEventHandlerEntry *EventAddAspearBerry(u32 *numberHandlers) {
     return sHandlersAspearBerry;
 }
 
-static void HandlerPersimBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPersimBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatusReaction(item, flow, monId, 6);
 }
 
-static void HandlerPersimBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPersimBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonUseForStatus(item, flow, monId, 6);
 }
 
@@ -820,11 +821,11 @@ static const BattleEventHandlerEntry *EventAddPersimBerry(u32 *numberHandlers) {
     return sHandlersPersimBerry;
 }
 
-static void HandlerPechaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPechaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatusReaction(item, flow, monId, 5);
 }
 
-static void HandlerPechaBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPechaBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonUseForStatus(item, flow, monId, 5);
 }
 
@@ -839,11 +840,11 @@ static const BattleEventHandlerEntry *EventAddPechaBerry(u32 *numberHandlers) {
     return sHandlersPechaBerry;
 }
 
-static void HandlerLumBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLumBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatusReaction(item, flow, monId, 0x25);
 }
 
-static void HandlerLumBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLumBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonUseForStatus(item, flow, monId, 0x25);
 }
 
@@ -858,7 +859,7 @@ static const BattleEventHandlerEntry *EventAddLumBerry(u32 *numberHandlers) {
     return sHandlersLumBerry;
 }
 
-static void CommonStatusReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u32 condition) {
+static void CommonStatusReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u32 condition) {
     s32 context;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -870,7 +871,7 @@ static void CommonStatusReaction(BattleEventItem *item, BtlServerFlow *flow, u8 
     }
 }
 
-static void CommonUseForStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u32 condition) {
+static void CommonUseForStatus(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u32 condition) {
     BattleHandlerCureConditionParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && CommonConditionCodeMatch(flow, monId, condition)) {
@@ -882,7 +883,7 @@ static void CommonUseForStatus(BattleEventItem *item, BtlServerFlow *flow, u8 mo
     }
 }
 
-static BOOL CommonConditionCodeMatch(BtlServerFlow *flow, u8 monId, u32 condition) {
+static BOOL CommonConditionCodeMatch(BattleServerFlow *flow, u8 monId, u32 condition) {
     BattleMon *mon;
 
     mon = GetBattleMon(flow, monId);
@@ -923,7 +924,7 @@ static const BattleEventHandlerEntry *EventAddLeppaBerry(u32 *numberHandlers) {
     return sHandlersLeppaBerry;
 }
 
-static void HandlerLeppaBerryMoveEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLeppaBerryMoveEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (CommonLeppaBerryLastMoveID(flow, monId) != 4) {
             ItemEvent_PushRun(item, flow, monId);
@@ -931,7 +932,7 @@ static void HandlerLeppaBerryMoveEnd(BattleEventItem *item, BtlServerFlow *flow,
     }
 }
 
-static void HandlerLeppaBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLeppaBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u32 context;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -944,7 +945,7 @@ static void HandlerLeppaBerryReaction(BattleEventItem *item, BtlServerFlow *flow
     }
 }
 
-static void HandlerLeppaBerryGet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLeppaBerryGet(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (CommonLeppaBerryEnableMoveID(flow, monId) != 4) {
             ItemEvent_PushRun(item, flow, monId);
@@ -952,7 +953,7 @@ static void HandlerLeppaBerryGet(BattleEventItem *item, BtlServerFlow *flow, u8 
     }
 }
 
-static void HandlerLeppaBerryPPUsed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLeppaBerryPPUsed(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (CommonLeppaBerryLastMoveID(flow, monId) != 4) {
             BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
@@ -960,19 +961,19 @@ static void HandlerLeppaBerryPPUsed(BattleEventItem *item, BtlServerFlow *flow, 
     }
 }
 
-static void HandlerLeppaBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLeppaBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         HandlerLeppaBerryCommon(item, flow, monId, work, FALSE);
     }
 }
 
-static void HandlerLeppaBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLeppaBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[6] != 0) {
         HandlerLeppaBerryCommon(item, flow, monId, work, TRUE);
     }
 }
 
-static u8 CommonLeppaBerryLastMoveID(BtlServerFlow *flow, u8 monId) {
+static u8 CommonLeppaBerryLastMoveID(BattleServerFlow *flow, u8 monId) {
     BattleMon *mon;
     u8 moveIndex;
 
@@ -984,7 +985,7 @@ static u8 CommonLeppaBerryLastMoveID(BtlServerFlow *flow, u8 monId) {
     return 4;
 }
 
-static u8 CommonLeppaBerryEnableMoveID(BtlServerFlow *flow, u8 monId) {
+static u8 CommonLeppaBerryEnableMoveID(BattleServerFlow *flow, u8 monId) {
     BattleMon *mon;
     u32 count;
     u32 i;
@@ -999,7 +1000,7 @@ static u8 CommonLeppaBerryEnableMoveID(BtlServerFlow *flow, u8 monId) {
     return 4;
 }
 
-static BOOL HandlerLeppaBerryCommon(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, BOOL anyUsed) {
+static BOOL HandlerLeppaBerryCommon(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, BOOL anyUsed) {
     BattleMon *mon;
     BattleHandlerPPParam *param;
     u32 count;
@@ -1049,25 +1050,25 @@ static const BattleEventHandlerEntry *EventAddOranBerry(u32 *numberHandlers) {
     return sHandlersOranBerry;
 }
 
-static void HandlerOranBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerOranBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (!CheckCondition(GetBattleMon(flow, monId), 0xf)) {
         CommonDamageReactCheck(item, flow, monId, 2, TRUE);
     }
 }
 
-static void HandlerOranBerryMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerOranBerryMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (!CheckCondition(GetBattleMon(flow, monId), 0xf)) {
         CommonDamageReactCheck(item, flow, monId, 2, FALSE);
     }
 }
 
-static void HandlerOranBerryCheckActivation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerOranBerryCheckActivation(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (!CheckCondition(GetBattleMon(flow, monId), 0xf) && CommonDamageReactCheckCore(flow, monId, 2)) {
         ItemEvent_PushRun(item, flow, monId);
     }
 }
 
-static void HandlerOranBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerOranBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerRecoverHPParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -1106,7 +1107,7 @@ static const BattleEventHandlerEntry *EventAddSitrusBerry(u32 *numberHandlers) {
     return sHandlersSitrusBerry;
 }
 
-static void HandlerSitrusBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSitrusBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerRecoverHPParam *param;
     u32 maxHp;
     u8 ratio;
@@ -1137,11 +1138,11 @@ static const BattleEventHandlerEntry *EventAddFigyBerry(u32 *numberHandlers) {
     return sHandlersFigyBerry;
 }
 
-static void HandlerFigyBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFigyBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonPinchBerry(item, flow, monId, work, 0);
 }
 
-static void HandlerFigyBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFigyBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[6] != 0) {
         CommonPinchBerry(item, flow, monId, work, 0);
     }
@@ -1160,11 +1161,11 @@ static const BattleEventHandlerEntry *EventAddWikiBerry(u32 *numberHandlers) {
     return sHandlersWikiBerry;
 }
 
-static void HandlerWikiBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWikiBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonPinchBerry(item, flow, monId, work, 1);
 }
 
-static void HandlerWikiBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWikiBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[6] != 0) {
         CommonPinchBerry(item, flow, monId, work, 1);
     }
@@ -1183,11 +1184,11 @@ static const BattleEventHandlerEntry *EventAddMagoBerry(u32 *numberHandlers) {
     return sHandlersMagoBerry;
 }
 
-static void HandlerMagoBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMagoBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonPinchBerry(item, flow, monId, work, 2);
 }
 
-static void HandlerMagoBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMagoBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[6] != 0) {
         CommonPinchBerry(item, flow, monId, work, 2);
     }
@@ -1206,11 +1207,11 @@ static const BattleEventHandlerEntry *EventAddAguavBerry(u32 *numberHandlers) {
     return sHandlersAguavBerry;
 }
 
-static void HandlerAguavBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAguavBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonPinchBerry(item, flow, monId, work, 3);
 }
 
-static void HandlerAguavBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAguavBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[6] != 0) {
         CommonPinchBerry(item, flow, monId, work, 3);
     }
@@ -1229,35 +1230,35 @@ static const BattleEventHandlerEntry *EventAddIapapaBerry(u32 *numberHandlers) {
     return sHandlersIapapaBerry;
 }
 
-static void HandlerIapapaBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerIapapaBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonPinchBerry(item, flow, monId, work, 4);
 }
 
-static void HandlerIapapaBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerIapapaBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[6] != 0) {
         CommonPinchBerry(item, flow, monId, work, 4);
     }
 }
 
-static void HandlerCommonPinchBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCommonPinchBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[0] == 0 && !CheckCondition(GetBattleMon(flow, monId), 0xf)) {
         CommonDamageReactCheck(item, flow, monId, 2, TRUE);
     }
 }
 
-static void HandlerCommonPinchBerryMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCommonPinchBerryMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[0] == 0 && !CheckCondition(GetBattleMon(flow, monId), 0xf)) {
         CommonDamageReactCheck(item, flow, monId, 2, FALSE);
     }
 }
 
-static void HandlerCommonPinchBerryCheckActivation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCommonPinchBerryCheckActivation(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[0] == 0 && !CheckCondition(GetBattleMon(flow, monId), 0xf) && CommonDamageReactCheckCore(flow, monId, 2)) {
         ItemEvent_PushRun(item, flow, monId);
     }
 }
 
-static void CommonPinchBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, u32 flavor) {
+static void CommonPinchBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, u32 flavor) {
     BattleMon *mon;
     BattleHandlerRecoverHPParam *param;
     BattleHandlerAddConditionParam *confuse;
@@ -1295,7 +1296,7 @@ static const BattleEventHandlerEntry *EventAddLiechiBerry(u32 *numberHandlers) {
     return sHandlersLiechiBerry;
 }
 
-static void HandlerLiechiBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLiechiBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatBoostBerry(flow, monId, 1, 1);
 }
 
@@ -1312,7 +1313,7 @@ static const BattleEventHandlerEntry *EventAddGanlonBerry(u32 *numberHandlers) {
     return sHandlersGanlonBerry;
 }
 
-static void HandlerGanlonBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGanlonBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatBoostBerry(flow, monId, 2, 1);
 }
 
@@ -1329,7 +1330,7 @@ static const BattleEventHandlerEntry *EventAddSalacBerry(u32 *numberHandlers) {
     return sHandlersSalacBerry;
 }
 
-static void HandlerSalacBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSalacBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatBoostBerry(flow, monId, 5, 1);
 }
 
@@ -1346,7 +1347,7 @@ static const BattleEventHandlerEntry *EventAddPetayaBerry(u32 *numberHandlers) {
     return sHandlersPetayaBerry;
 }
 
-static void HandlerPetayaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPetayaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatBoostBerry(flow, monId, 3, 1);
 }
 
@@ -1363,7 +1364,7 @@ static const BattleEventHandlerEntry *EventAddApicotBerry(u32 *numberHandlers) {
     return sHandlersApicotBerry;
 }
 
-static void HandlerApicotBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerApicotBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonStatBoostBerry(flow, monId, 4, 1);
 }
 
@@ -1380,7 +1381,7 @@ static const BattleEventHandlerEntry *EventAddLansatBerry(u32 *numberHandlers) {
     return sHandlersLansatBerry;
 }
 
-static void HandlerLansatBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLansatBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerFlagParam *flag;
     BattleHandlerMessageParam *message;
 
@@ -1413,7 +1414,7 @@ static const BattleEventHandlerEntry *EventAddStarfBerry(u32 *numberHandlers) {
 
 static const u8 sStarfBerryStats[] = { 1, 2, 3, 4, 5 };
 
-static void HandlerStarfBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerStarfBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     u8 *stats;
     u32 i;
@@ -1433,7 +1434,7 @@ static void HandlerStarfBerry(BattleEventItem *item, BtlServerFlow *flow, u8 mon
     }
 }
 
-static void CommonStatBoostBerry(BtlServerFlow *flow, u8 monId, u32 stat, s8 change) {
+static void CommonStatBoostBerry(BattleServerFlow *flow, u8 monId, u32 stat, s8 change) {
     BattleHandlerStatChangeParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -1456,7 +1457,7 @@ static const BattleEventHandlerEntry *EventAddEnigmaBerry(u32 *numberHandlers) {
     return sHandlersEnigmaBerry;
 }
 
-static void HandlerEnigmaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerEnigmaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_SUBSTITUTE_FLAG) == 0 &&
         (s32)BattleEventVar_GetValue(BATTLE_EVAR_EFFECTIVENESS) > 3 &&
@@ -1465,7 +1466,7 @@ static void HandlerEnigmaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 mo
     }
 }
 
-static void HandlerEnigmaBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerEnigmaBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     u8 ratio;
     BattleHandlerRecoverHPParam *param;
@@ -1490,7 +1491,7 @@ static const BattleEventHandlerEntry *EventAddOccaBerry(u32 *numberHandlers) {
     return sHandlersOccaBerry;
 }
 
-static void HandlerOccaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerOccaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 9, FALSE);
 }
 
@@ -1504,7 +1505,7 @@ static const BattleEventHandlerEntry *EventAddPasshoBerry(u32 *numberHandlers) {
     return sHandlersPasshoBerry;
 }
 
-static void HandlerPasshoBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPasshoBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 10, FALSE);
 }
 
@@ -1518,7 +1519,7 @@ static const BattleEventHandlerEntry *EventAddWacanBerry(u32 *numberHandlers) {
     return sHandlersWacanBerry;
 }
 
-static void HandlerWacanBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWacanBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 12, FALSE);
 }
 
@@ -1532,7 +1533,7 @@ static const BattleEventHandlerEntry *EventAddRindoBerry(u32 *numberHandlers) {
     return sHandlersRindoBerry;
 }
 
-static void HandlerRindoBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRindoBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 11, FALSE);
 }
 
@@ -1546,7 +1547,7 @@ static const BattleEventHandlerEntry *EventAddYacheBerry(u32 *numberHandlers) {
     return sHandlersYacheBerry;
 }
 
-static void HandlerYacheBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerYacheBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 14, FALSE);
 }
 
@@ -1560,7 +1561,7 @@ static const BattleEventHandlerEntry *EventAddChopleBerry(u32 *numberHandlers) {
     return sHandlersChopleBerry;
 }
 
-static void HandlerChopleBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChopleBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 1, FALSE);
 }
 
@@ -1574,7 +1575,7 @@ static const BattleEventHandlerEntry *EventAddKebiaBerry(u32 *numberHandlers) {
     return sHandlersKebiaBerry;
 }
 
-static void HandlerKebiaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerKebiaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 3, FALSE);
 }
 
@@ -1588,7 +1589,7 @@ static const BattleEventHandlerEntry *EventAddShucaBerry(u32 *numberHandlers) {
     return sHandlersShucaBerry;
 }
 
-static void HandlerShucaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerShucaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 4, FALSE);
 }
 
@@ -1602,7 +1603,7 @@ static const BattleEventHandlerEntry *EventAddCobaBerry(u32 *numberHandlers) {
     return sHandlersCobaBerry;
 }
 
-static void HandlerCobaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCobaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 2, FALSE);
 }
 
@@ -1616,7 +1617,7 @@ static const BattleEventHandlerEntry *EventAddPayapaBerry(u32 *numberHandlers) {
     return sHandlersPayapaBerry;
 }
 
-static void HandlerPayapaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPayapaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 13, FALSE);
 }
 
@@ -1630,7 +1631,7 @@ static const BattleEventHandlerEntry *EventAddTangaBerry(u32 *numberHandlers) {
     return sHandlersTangaBerry;
 }
 
-static void HandlerTangaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerTangaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 6, FALSE);
 }
 
@@ -1644,7 +1645,7 @@ static const BattleEventHandlerEntry *EventAddChartiBerry(u32 *numberHandlers) {
     return sHandlersChartiBerry;
 }
 
-static void HandlerChartiBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChartiBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 5, FALSE);
 }
 
@@ -1658,7 +1659,7 @@ static const BattleEventHandlerEntry *EventAddKasibBerry(u32 *numberHandlers) {
     return sHandlersKasibBerry;
 }
 
-static void HandlerKasibBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerKasibBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 7, FALSE);
 }
 
@@ -1672,7 +1673,7 @@ static const BattleEventHandlerEntry *EventAddHabanBerry(u32 *numberHandlers) {
     return sHandlersHabanBerry;
 }
 
-static void HandlerHabanBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerHabanBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 15, FALSE);
 }
 
@@ -1686,7 +1687,7 @@ static const BattleEventHandlerEntry *EventAddColburBerry(u32 *numberHandlers) {
     return sHandlersColburBerry;
 }
 
-static void HandlerColburBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerColburBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 16, FALSE);
 }
 
@@ -1700,7 +1701,7 @@ static const BattleEventHandlerEntry *EventAddBabiriBerry(u32 *numberHandlers) {
     return sHandlersBabiriBerry;
 }
 
-static void HandlerBabiriBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerBabiriBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 8, FALSE);
 }
 
@@ -1714,11 +1715,11 @@ static const BattleEventHandlerEntry *EventAddChilanBerry(u32 *numberHandlers) {
     return sHandlersChilanBerry;
 }
 
-static void HandlerChilanBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChilanBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonResistBerry(item, flow, monId, work, 0, TRUE);
 }
 
-static BOOL CommonResistBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, u8 type,
+static BOOL CommonResistBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, u8 type,
                               BOOL anyEffectiveness) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == type) {
@@ -1735,7 +1736,7 @@ static BOOL CommonResistBerry(BattleEventItem *item, BtlServerFlow *flow, u8 mon
     return FALSE;
 }
 
-static void HandlerCommonResistBerryDamageAfter(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCommonResistBerryDamageAfter(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerConsumeItemParam *param;
 
     if (work[0] != 0 && IsEventTargetMon(monId)) {
@@ -1747,7 +1748,7 @@ static void HandlerCommonResistBerryDamageAfter(BattleEventItem *item, BtlServer
     }
 }
 
-static void HandlerPinchReactionCommon(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPinchReactionCommon(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -1756,7 +1757,7 @@ static void HandlerPinchReactionCommon(BattleEventItem *item, BtlServerFlow *flo
     }
 }
 
-static void HandlerPinchReactionMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPinchReactionMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -1765,7 +1766,7 @@ static void HandlerPinchReactionMemberIn(BattleEventItem *item, BtlServerFlow *f
     }
 }
 
-static void CommonDamageReact(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void CommonDamageReact(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
 
     mon = GetBattleMon(flow, monId);
@@ -1774,7 +1775,8 @@ static void CommonDamageReact(BattleEventItem *item, BtlServerFlow *flow, u8 mon
     }
 }
 
-static void CommonDamageReactCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u32 ratio, BOOL checkContext) {
+static void CommonDamageReactCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u32 ratio,
+                                   BOOL checkContext) {
     BOOL react;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -1789,7 +1791,7 @@ static void CommonDamageReactCheck(BattleEventItem *item, BtlServerFlow *flow, u
     }
 }
 
-static BOOL CommonDamageReactCheckContext(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u32 ratio) {
+static BOOL CommonDamageReactCheckContext(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u32 ratio) {
     u8 context;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -1801,7 +1803,7 @@ static BOOL CommonDamageReactCheckContext(BattleEventItem *item, BtlServerFlow *
     return FALSE;
 }
 
-static BOOL CommonDamageReactCheckCore(BtlServerFlow *flow, u8 monId, u32 ratio) {
+static BOOL CommonDamageReactCheckCore(BattleServerFlow *flow, u8 monId, u32 ratio) {
     BattleMon *mon;
     u32 hp;
 
@@ -1831,14 +1833,14 @@ static const BattleEventHandlerEntry *EventAddCustapBerry(u32 *numberHandlers) {
     return sHandlersCustapBerry;
 }
 
-static void HandlerCustapBerryPriorityCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCustapBerryPriorityCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && CommonDamageReactCheckCore(flow, monId, 4) &&
         BattleEventVar_RewriteValue(BATTLE_EVAR_SPECIAL_PRIORITY, 2)) {
         ItemEvent_PushRun(item, flow, monId);
     }
 }
 
-static void HandlerCustapBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCustapBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -1865,7 +1867,7 @@ static const BattleEventHandlerEntry *EventAddMicleBerry(u32 *numberHandlers) {
     return sHandlersMicleBerry;
 }
 
-static void HandlerMicleBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMicleBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     u8 ratio;
 
@@ -1878,19 +1880,19 @@ static void HandlerMicleBerryReaction(BattleEventItem *item, BtlServerFlow *flow
     }
 }
 
-static void HandlerMicleBerryActorProcEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMicleBerryActorProcEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         HandlerMicleBerryMemberIn(item, flow, monId, work);
     }
 }
 
-static void HandlerMicleBerryActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMicleBerryActionEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ACTION) != BATTLE_ACTION_ROTATION) {
         HandlerMicleBerryActorProcEnd(item, flow, monId, work);
     }
 }
 
-static void HandlerMicleBerryMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMicleBerryMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     u8 ratio;
 
@@ -1901,7 +1903,7 @@ static void HandlerMicleBerryMemberIn(BattleEventItem *item, BtlServerFlow *flow
     }
 }
 
-static void HandlerMicleBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMicleBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     BattleHandlerAddConditionParam *param;
 
@@ -1918,7 +1920,7 @@ static void HandlerMicleBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 
     }
 }
 
-static void HandlerMicleBerryUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMicleBerryUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[6] != 0) {
         HandlerMicleBerryUse(item, flow, monId, work);
     }
@@ -1934,7 +1936,7 @@ static const BattleEventHandlerEntry *EventAddJabocaBerry(u32 *numberHandlers) {
     return sHandlersJabocaBerry;
 }
 
-static void HandlerJabocaBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerJabocaBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonJabocaRowapBerryReaction(item, flow, monId, work, 1);
 }
 
@@ -1948,11 +1950,11 @@ static const BattleEventHandlerEntry *EventAddRowapBerry(u32 *numberHandlers) {
     return sHandlersRowapBerry;
 }
 
-static void HandlerRowapBerry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRowapBerry(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonJabocaRowapBerryReaction(item, flow, monId, work, 2);
 }
 
-static void CommonJabocaRowapBerryReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work,
+static void CommonJabocaRowapBerryReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work,
                                            u32 category) {
     BattleHandlerUseHeldItemParam *param;
 
@@ -1968,7 +1970,7 @@ static void CommonJabocaRowapBerryReaction(BattleEventItem *item, BtlServerFlow 
     }
 }
 
-static void HandlerJabocaRowapBerryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerJabocaRowapBerryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 attackerId;
     BattleMon *attacker;
     u8 ratio;
@@ -2005,25 +2007,25 @@ static const BattleEventHandlerEntry *EventAddWhiteHerb(u32 *numberHandlers) {
     return sHandlersWhiteHerb;
 }
 
-static void HandlerWhiteHerbReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWhiteHerbReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (AreStatsLowered(GetBattleMon(flow, monId))) {
         ItemEvent_PushRun(item, flow, monId);
     }
 }
 
-static void HandlerWhiteHerbActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWhiteHerbActionEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ACTION) != BATTLE_ACTION_ROTATION) {
         HandlerWhiteHerbReaction(item, flow, monId, work);
     }
 }
 
-static void HandlerWhiteHerbTurnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWhiteHerbTurnCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && AreStatsLowered(GetBattleMon(flow, monId))) {
         ItemEvent_PushRun(item, flow, monId);
     }
 }
 
-static void HandlerWhiteHerbUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWhiteHerbUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerRecoverStatStageParam *recover;
     BattleHandlerMessageParam *message;
 
@@ -2039,7 +2041,7 @@ static void HandlerWhiteHerbUse(BattleEventItem *item, BtlServerFlow *flow, u8 m
     }
 }
 
-static void HandlerWhiteHerbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWhiteHerbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[6] != 0) {
         HandlerWhiteHerbUse(item, flow, monId, work);
     }
@@ -2057,18 +2059,18 @@ static const BattleEventHandlerEntry *EventAddMentalHerb(u32 *numberHandlers) {
     return sHandlersMentalHerb;
 }
 
-static void HandlerMentalHerbReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMentalHerbReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId &&
         BattleCalculation_FindMentalHerbCondition(GetBattleMon(flow, monId))) {
         ItemEvent_PushRun(item, flow, monId);
     }
 }
 
-static void HandlerMentalHerbUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMentalHerbUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonUseForStatus(item, flow, monId, 0x26);
 }
 
-static void HandlerMentalHerbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMentalHerbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (work[6] != 0) {
         HandlerMentalHerbUse(item, flow, monId, work);
     }
@@ -2083,7 +2085,7 @@ static const BattleEventHandlerEntry *EventAddBrightPowder(u32 *numberHandlers) 
     return sHandlersBrightPowder;
 }
 
-static void HandlerBrightPowder(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerBrightPowder(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u32 ratio;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -2101,7 +2103,7 @@ static const BattleEventHandlerEntry *EventAddMachoBrace(u32 *numberHandlers) {
     return sHandlersMachoBrace;
 }
 
-static void HandlerMachoBrace(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMachoBrace(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(0.5));
     }
@@ -2117,7 +2119,7 @@ static const BattleEventHandlerEntry *EventAddQuickClaw(u32 *numberHandlers) {
     return sHandlersQuickClaw;
 }
 
-static void HandlerQuickClawPriorityCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerQuickClawPriorityCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 chance;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -2128,7 +2130,7 @@ static void HandlerQuickClawPriorityCheck(BattleEventItem *item, BtlServerFlow *
     }
 }
 
-static void HandlerQuickClawUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerQuickClawUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -2150,7 +2152,7 @@ static const BattleEventHandlerEntry *EventAddLaggingTail(u32 *numberHandlers) {
     return sHandlersLaggingTail;
 }
 
-static void HandlerLaggingTail(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLaggingTail(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_SPECIAL_PRIORITY, 0);
     }
@@ -2166,7 +2168,7 @@ static const BattleEventHandlerEntry *EventAddKingsRock(u32 *numberHandlers) {
     return sHandlersKingsRock;
 }
 
-static void HandlerKingsRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerKingsRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 chance;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
@@ -2176,7 +2178,7 @@ static void HandlerKingsRock(BattleEventItem *item, BtlServerFlow *flow, u8 monI
     }
 }
 
-static void HandlerKingsRockUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerKingsRockUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerFlinchParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -2206,7 +2208,7 @@ static const BattleEventHandlerEntry *EventAddWideLens(u32 *numberHandlers) {
     return sHandlersWideLens;
 }
 
-static void HandlerWideLens(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWideLens(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, ItemAttackValueToRatio(item));
     }
@@ -2221,7 +2223,7 @@ static const BattleEventHandlerEntry *EventAddScopeLens(u32 *numberHandlers) {
     return sHandlersScopeLens;
 }
 
-static void HandlerScopeLens(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerScopeLens(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 rank;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -2239,7 +2241,7 @@ static const BattleEventHandlerEntry *EventAddLuckyPunch(u32 *numberHandlers) {
     return sHandlersLuckyPunch;
 }
 
-static void HandlerLuckyPunch(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLuckyPunch(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 rank;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
@@ -2258,7 +2260,7 @@ static const BattleEventHandlerEntry *EventAddStick(u32 *numberHandlers) {
     return sHandlersStick;
 }
 
-static void HandlerStick(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerStick(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 rank;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
@@ -2277,7 +2279,7 @@ static const BattleEventHandlerEntry *EventAddZoomLens(u32 *numberHandlers) {
     return sHandlersZoomLens;
 }
 
-static void HandlerZoomLens(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerZoomLens(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 targetId;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -2297,7 +2299,7 @@ static const BattleEventHandlerEntry *EventAddLaxIncense(u32 *numberHandlers) {
     return sHandlersLaxIncense;
 }
 
-static void HandlerLaxIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLaxIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u16 ratio;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -2315,7 +2317,7 @@ static const BattleEventHandlerEntry *EventAddMuscleBand(u32 *numberHandlers) {
     return sHandlersMuscleBand;
 }
 
-static void HandlerMuscleBand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMuscleBand(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         PML_MoveGetCategory(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) == 1) {
         BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, ItemAttackValueToRatio(item));
@@ -2331,7 +2333,7 @@ static const BattleEventHandlerEntry *EventAddWiseGlasses(u32 *numberHandlers) {
     return sHandlersWiseGlasses;
 }
 
-static void HandlerWiseGlasses(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWiseGlasses(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         PML_MoveGetCategory(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) == MOVE_CATEGORY_SPECIAL) {
         BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, ItemAttackValueToRatio(item));
@@ -2347,7 +2349,7 @@ static const BattleEventHandlerEntry *EventAddDeepSeaTooth(u32 *numberHandlers) 
     return sHandlersDeepSeaTooth;
 }
 
-static void HandlerDeepSeaTooth(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerDeepSeaTooth(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         GetBattleMonSpecies(GetBattleMon(flow, monId)) == SPECIES_CLAMPERL &&
         PML_MoveGetCategory(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) == MOVE_CATEGORY_SPECIAL) {
@@ -2364,7 +2366,7 @@ static const BattleEventHandlerEntry *EventAddDeepSeaScale(u32 *numberHandlers) 
     return sHandlersDeepSeaScale;
 }
 
-static void HandlerDeepSeaScale(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerDeepSeaScale(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId &&
         GetBattleMonSpecies(GetBattleMon(flow, monId)) == SPECIES_CLAMPERL &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE_CATEGORY) == MOVE_CATEGORY_SPECIAL) {
@@ -2381,7 +2383,7 @@ static const BattleEventHandlerEntry *EventAddMetalPowder(u32 *numberHandlers) {
     return sHandlersMetalPowder;
 }
 
-static void HandlerMetalPowder(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMetalPowder(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -2402,7 +2404,7 @@ static const BattleEventHandlerEntry *EventAddQuickPowder(u32 *numberHandlers) {
     return sHandlersQuickPowder;
 }
 
-static void HandlerQuickPowder(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerQuickPowder(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -2423,7 +2425,7 @@ static const BattleEventHandlerEntry *EventAddSoulDew(u32 *numberHandlers) {
     return sHandlersSoulDew;
 }
 
-static void HandlerSoulDewAttacker(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSoulDewAttacker(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u32 species;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -2435,7 +2437,7 @@ static void HandlerSoulDewAttacker(BattleEventItem *item, BtlServerFlow *flow, u
     }
 }
 
-static void HandlerSoulDewDefender(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSoulDewDefender(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u32 species;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -2456,7 +2458,7 @@ static const BattleEventHandlerEntry *EventAddThickClub(u32 *priority) {
     return sHandlersThickClub;
 }
 
-static void HandlerThickClub(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerThickClub(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u32 species;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -2480,7 +2482,7 @@ static const BattleEventHandlerEntry *EventAddChoiceBand(u32 *priority) {
     return sHandlersChoiceBand;
 }
 
-static void HandlerChoiceBandPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChoiceBandPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (PML_MoveGetCategory(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) == MOVE_CATEGORY_PHYSICAL) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(1.5));
@@ -2499,7 +2501,7 @@ static const BattleEventHandlerEntry *EventAddChoiceSpecs(u32 *priority) {
     return sHandlersChoiceSpecs;
 }
 
-static void HandlerChoiceSpecsPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChoiceSpecsPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (PML_MoveGetCategory(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) == MOVE_CATEGORY_SPECIAL) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(1.5));
@@ -2518,14 +2520,14 @@ static const BattleEventHandlerEntry *EventAddChoiceScarf(u32 *priority) {
     return sHandlersChoiceScarf;
 }
 
-static void HandlerChoiceScarf(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChoiceScarf(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(1.5));
     }
 }
 
 // Locks the holder into the move it used
-static void HandlerChoiceItemCommonMoveLock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChoiceItemCommonMoveLock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u16 move;
     BattleHandlerAddConditionParam *param;
 
@@ -2543,7 +2545,7 @@ static void HandlerChoiceItemCommonMoveLock(BattleEventItem *item, BtlServerFlow
 }
 
 // Ends the move lock when the item changes
-static void HandlerChoiceItemCommonItemChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerChoiceItemCommonItemChange(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerCureConditionParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -2566,7 +2568,7 @@ static const BattleEventHandlerEntry *EventAddFocusSash(u32 *priority) {
     return sHandlersFocusSash;
 }
 
-static void HandlerFocusSash(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFocusSash(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (IsMonFullHP(GetBattleMon(flow, monId))) {
             *work = BattleEventVar_RewriteValue(BATTLE_EVAR_ENDURE_CAUSE, 3);
@@ -2576,7 +2578,7 @@ static void HandlerFocusSash(BattleEventItem *item, BtlServerFlow *flow, u8 monI
     }
 }
 
-static void HandlerFocusSashUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFocusSashUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerConsumeItemParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && *work) {
@@ -2600,7 +2602,7 @@ static const BattleEventHandlerEntry *EventAddFocusBand(u32 *priority) {
     return sHandlersFocusBand;
 }
 
-static void HandlerFocusBandCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFocusBandCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 chance;
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         chance = CommonGetItemParam(item, 2);
@@ -2612,14 +2614,14 @@ static void HandlerFocusBandCheck(BattleEventItem *item, BtlServerFlow *flow, u8
     }
 }
 
-static void HandlerFocusBand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFocusBand(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && *work) {
         ItemEvent_PushRun(item, flow, monId);
         *work = 0;
     }
 }
 
-static void HandlerFocusBandUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFocusBandUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -2640,7 +2642,7 @@ static const BattleEventHandlerEntry *EventAddExpertBelt(u32 *priority) {
     return sHandlersExpertBelt;
 }
 
-static void HandlerExpertBelt(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerExpertBelt(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if ((s32)BattleEventVar_GetValue(BATTLE_EVAR_EFFECTIVENESS) > TYPE_EFFECTIVENESS_NORMAL) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, ItemAttackValueToRatio(item));
@@ -2658,7 +2660,7 @@ static const BattleEventHandlerEntry *EventAddLifeOrb(u32 *priority) {
     return sHandlersLifeOrb;
 }
 
-static void HandlerLifeOrbReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLifeOrbReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     BattleHandlerDamageParam *param;
 
@@ -2673,7 +2675,7 @@ static void HandlerLifeOrbReaction(BattleEventItem *item, BtlServerFlow *flow, u
     }
 }
 
-static void HandlerLifeOrbPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLifeOrbPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, ItemAttackValueToRatio(item));
     }
@@ -2688,7 +2690,7 @@ static const BattleEventHandlerEntry *EventAddMetronomeItem(u32 *priority) {
     return sHandlersMetronomeItem;
 }
 
-static void HandlerMetronomeItem(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMetronomeItem(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     u16 count;
     u16 move;
@@ -2721,7 +2723,7 @@ static const BattleEventHandlerEntry *EventAddGripClaw(u32 *priority) {
     return sHandlersGripClaw;
 }
 
-static void HandlerGripClaw(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGripClaw(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleCondition condition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
@@ -2741,7 +2743,7 @@ static const BattleEventHandlerEntry *EventAddShellBell(u32 *priority) {
     return sHandlersShellBell;
 }
 
-static void HandlerShellBell(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerShellBell(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u32 damage;
     u32 amount;
     BattleHandlerRecoverHPParam *param;
@@ -2774,7 +2776,7 @@ static const BattleEventHandlerEntry *EventAddLightClay(u32 *priority) {
     return sHandlersLightClay;
 }
 
-static void HandlerLightClay(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLightClay(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleCondition condition;
     u8 turns;
 
@@ -2797,7 +2799,7 @@ static const BattleEventHandlerEntry *EventAddPowerHerb(u32 *priority) {
     return sHandlersPowerHerb;
 }
 
-static void HandlerPowerHerbCheckChargeSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPowerHerbCheckChargeSkip(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE) != MOVE_SKY_DROP) {
         if (BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1)) {
@@ -2806,13 +2808,13 @@ static void HandlerPowerHerbCheckChargeSkip(BattleEventItem *item, BtlServerFlow
     }
 }
 
-static void HandlerPowerHerbFixChargeSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPowerHerbFixChargeSkip(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId && *work) {
         ItemEvent_PushRun(item, flow, monId);
     }
 }
 
-static void HandlerPowerHerbUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPowerHerbUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -2834,7 +2836,7 @@ static const BattleEventHandlerEntry *EventAddLeftovers(u32 *priority) {
     return sHandlersLeftovers;
 }
 
-static void HandlerLeftoversReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLeftoversReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerUseHeldItemParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && !IsMonFullHP(GetBattleMon(flow, monId))) {
@@ -2845,7 +2847,7 @@ static void HandlerLeftoversReaction(BattleEventItem *item, BtlServerFlow *flow,
     }
 }
 
-static void HandlerLeftoversUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLeftoversUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     BattleHandlerRecoverHPParam *param;
 
@@ -2872,7 +2874,7 @@ static const BattleEventHandlerEntry *EventAddBlackSludge(u32 *priority) {
     return sHandlersBlackSludge;
 }
 
-static void HandlerBlackSludge(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerBlackSludge(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     BattleHandlerRecoverHPParam *recoverParam;
     BattleHandlerDamageParam *damageParam;
@@ -2912,7 +2914,7 @@ static const BattleEventHandlerEntry *EventAddDestinyKnot(u32 *priority) {
     return sHandlersDestinyKnot;
 }
 
-static void HandlerDestinyKnot(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerDestinyKnot(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 attackerId;
     BattleHandlerAddConditionParam *param;
 
@@ -2943,7 +2945,7 @@ static const BattleEventHandlerEntry *EventAddStickyBarb(u32 *priority) {
     return sHandlersStickyBarb;
 }
 
-static void HandlerStickyBarbDamageReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerStickyBarbDamageReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 attackerId;
     BattleHandlerSwapItemParam *param;
 
@@ -2959,7 +2961,7 @@ static void HandlerStickyBarbDamageReaction(BattleEventItem *item, BtlServerFlow
     }
 }
 
-static void HandlerStickyBarbTurnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerStickyBarbTurnCheck(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleMon *mon;
     BattleHandlerDamageParam *param;
 
@@ -3033,7 +3035,7 @@ static const BattleEventHandlerEntry *EventAddPowerWeight(u32 *priority) {
     return sHandlersPowerWeight;
 }
 
-static void HandlerPowerItemCalculationSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPowerItemCalculationSpeed(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(0.5));
     }
@@ -3192,7 +3194,7 @@ static const BattleEventHandlerEntry *EventAddBigRoot(u32 *priority) {
     return sHandlersBigRoot;
 }
 
-static void HandlerPlate(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPlate(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, ItemAttackValueToRatio(item));
     }
@@ -3208,11 +3210,11 @@ static const BattleEventHandlerEntry *EventAddSmokeBall(u32 *priority) {
     return sHandlersSmokeBall;
 }
 
-static void HandlerSmokeBall(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSmokeBall(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonRunCalculationSkip(item, flow, monId, work);
 }
 
-static void HandlerSmokeBallMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSmokeBallMessage(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerMessageParam *param;
 
     if (CommonCheckRunMessage(item, flow, monId)) {
@@ -3235,13 +3237,13 @@ static const BattleEventHandlerEntry *EventAddAmuletCoin(u32 *priority) {
     return sHandlersAmuletCoin;
 }
 
-static void HandlerAmuletCoin(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAmuletCoin(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleServerFlow_DoublePrizeMoney(flow, monId);
     }
 }
 
-static void HandlerAmuletCoinAfterRotation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAmuletCoinAfterRotation(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleServerFlow_DoublePrizeMoney(flow, monId);
 }
 
@@ -3254,7 +3256,7 @@ static const BattleEventHandlerEntry *EventAddGriseousOrb(u32 *priority) {
     return sHandlersGriseousOrb;
 }
 
-static void HandlerGriseousOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGriseousOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 type;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
@@ -3275,7 +3277,7 @@ static const BattleEventHandlerEntry *EventAddIcyRock(u32 *priority) {
     return sHandlersIcyRock;
 }
 
-static void HandlerIcyRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerIcyRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonWeatherMoveIncreaseTurns(item, flow, monId, BTL_WEATHER_HAIL);
 }
 
@@ -3288,7 +3290,7 @@ static const BattleEventHandlerEntry *EventAddSmoothRock(u32 *priority) {
     return sHandlersSmoothRock;
 }
 
-static void HandlerSmoothRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSmoothRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonWeatherMoveIncreaseTurns(item, flow, monId, BTL_WEATHER_SANDSTORM);
 }
 
@@ -3301,7 +3303,7 @@ static const BattleEventHandlerEntry *EventAddHeatRock(u32 *priority) {
     return sHandlersHeatRock;
 }
 
-static void HandlerHeatRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerHeatRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonWeatherMoveIncreaseTurns(item, flow, monId, BTL_WEATHER_SUN);
 }
 
@@ -3314,11 +3316,11 @@ static const BattleEventHandlerEntry *EventAddDampRock(u32 *priority) {
     return sHandlersDampRock;
 }
 
-static void HandlerDampRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerDampRock(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonWeatherMoveIncreaseTurns(item, flow, monId, BTL_WEATHER_RAIN);
 }
 
-static void CommonWeatherMoveIncreaseTurns(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u8 weather) {
+static void CommonWeatherMoveIncreaseTurns(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u8 weather) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_WEATHER) == weather) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_WEATHER_TURNS, CommonGetItemParam(item, 2));
@@ -3335,14 +3337,14 @@ static const BattleEventHandlerEntry *EventAddLightBall(u32 *priority) {
     return sHandlersLightBall;
 }
 
-static void HandlerLightBall(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLightBall(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         GetBattleMonSpecies(GetBattleMon(flow, monId)) == SPECIES_PIKACHU) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(2));
     }
 }
 
-static void HandlerLightBallUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLightBallUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 attackerId;
     BattleHandlerAddConditionParam *param;
 
@@ -3366,7 +3368,7 @@ static const BattleEventHandlerEntry *EventAddToxicOrb(u32 *priority) {
     return sHandlersToxicOrb;
 }
 
-static void HandlerToxicOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerToxicOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerAddConditionParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -3382,7 +3384,7 @@ static void HandlerToxicOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId
     }
 }
 
-static void HandlerToxicOrbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerToxicOrbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 attackerId;
     BattleHandlerAddConditionParam *param;
 
@@ -3406,7 +3408,7 @@ static const BattleEventHandlerEntry *EventAddFlameOrb(u32 *priority) {
     return sHandlersFlameOrb;
 }
 
-static void HandlerFlameOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFlameOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerAddConditionParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -3423,7 +3425,7 @@ static void HandlerFlameOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId
     }
 }
 
-static void HandlerFlameOrbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFlameOrbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 attackerId;
     BattleHandlerAddConditionParam *param;
 
@@ -3446,7 +3448,7 @@ static const BattleEventHandlerEntry *EventAddSilverPowder(u32 *priority) {
     return sHandlersSilverPowder;
 }
 
-static void HandlerSilverPowder(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSilverPowder(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_BUG);
 }
 
@@ -3459,7 +3461,7 @@ static const BattleEventHandlerEntry *EventAddSoftSand(u32 *priority) {
     return sHandlersSoftSand;
 }
 
-static void HandlerSoftSand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSoftSand(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_GROUND);
 }
 
@@ -3472,7 +3474,7 @@ static const BattleEventHandlerEntry *EventAddHardStone(u32 *priority) {
     return sHandlersHardStone;
 }
 
-static void HandlerHardStone(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerHardStone(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_ROCK);
 }
 
@@ -3485,7 +3487,7 @@ static const BattleEventHandlerEntry *EventAddMiracleSeed(u32 *priority) {
     return sHandlersMiracleSeed;
 }
 
-static void HandlerMiracleSeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMiracleSeed(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_GRASS);
 }
 
@@ -3498,7 +3500,7 @@ static const BattleEventHandlerEntry *EventAddBlackGlasses(u32 *priority) {
     return sHandlersBlackGlasses;
 }
 
-static void HandlerBlackGlasses(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerBlackGlasses(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_DARK);
 }
 
@@ -3511,7 +3513,7 @@ static const BattleEventHandlerEntry *EventAddBlackBelt(u32 *priority) {
     return sHandlersBlackBelt;
 }
 
-static void HandlerBlackBelt(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerBlackBelt(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_FIGHTING);
 }
 
@@ -3524,7 +3526,7 @@ static const BattleEventHandlerEntry *EventAddMagnet(u32 *priority) {
     return sHandlersMagnet;
 }
 
-static void HandlerMagnet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMagnet(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_ELECTRIC);
 }
 
@@ -3537,7 +3539,7 @@ static const BattleEventHandlerEntry *EventAddMetalCoat(u32 *priority) {
     return sHandlersMetalCoat;
 }
 
-static void HandlerMetalCoat(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMetalCoat(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_STEEL);
 }
 
@@ -3550,7 +3552,7 @@ static const BattleEventHandlerEntry *EventAddMysticWater(u32 *priority) {
     return sHandlersMysticWater;
 }
 
-static void HandlerMysticWater(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerMysticWater(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_WATER);
 }
 
@@ -3563,7 +3565,7 @@ static const BattleEventHandlerEntry *EventAddSharpBeak(u32 *priority) {
     return sHandlersSharpBeak;
 }
 
-static void HandlerSharpBeak(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSharpBeak(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_FLYING);
 }
 
@@ -3577,11 +3579,11 @@ static const BattleEventHandlerEntry *EventAddPoisonBarb(u32 *priority) {
     return sHandlersPoisonBarb;
 }
 
-static void HandlerPoisonBarb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPoisonBarb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_POISON);
 }
 
-static void HandlerPoisonBarbUseTemp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPoisonBarbUseTemp(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 attackerId;
     BattleHandlerAddConditionParam *param;
 
@@ -3604,7 +3606,7 @@ static const BattleEventHandlerEntry *EventAddNeverMeltIce(u32 *priority) {
     return sHandlersNeverMeltIce;
 }
 
-static void HandlerNeverMeltIce(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerNeverMeltIce(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_ICE);
 }
 
@@ -3617,7 +3619,7 @@ static const BattleEventHandlerEntry *EventAddSpellTag(u32 *priority) {
     return sHandlersSpellTag;
 }
 
-static void HandlerSpellTag(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSpellTag(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_GHOST);
 }
 
@@ -3630,7 +3632,7 @@ static const BattleEventHandlerEntry *EventAddTwistedSpoon(u32 *priority) {
     return sHandlersTwistedSpoon;
 }
 
-static void HandlerTwistedSpoon(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerTwistedSpoon(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_PSYCHIC);
 }
 
@@ -3643,7 +3645,7 @@ static const BattleEventHandlerEntry *EventAddCharcoal(u32 *priority) {
     return sHandlersCharcoal;
 }
 
-static void HandlerCharcoal(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCharcoal(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_FIRE);
 }
 
@@ -3656,7 +3658,7 @@ static const BattleEventHandlerEntry *EventAddDragonFang(u32 *priority) {
     return sHandlersDragonFang;
 }
 
-static void HandlerDragonFang(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerDragonFang(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_DRAGON);
 }
 
@@ -3669,7 +3671,7 @@ static const BattleEventHandlerEntry *EventAddSilkScarf(u32 *priority) {
     return sHandlersSilkScarf;
 }
 
-static void HandlerSilkScarf(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSilkScarf(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_NORMAL);
 }
 
@@ -3682,7 +3684,7 @@ static const BattleEventHandlerEntry *EventAddOddIncense(u32 *priority) {
     return sHandlersOddIncense;
 }
 
-static void HandlerOddIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerOddIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_PSYCHIC);
 }
 
@@ -3695,7 +3697,7 @@ static const BattleEventHandlerEntry *EventAddRockIncense(u32 *priority) {
     return sHandlersRockIncense;
 }
 
-static void HandlerRockIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRockIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_ROCK);
 }
 
@@ -3708,7 +3710,7 @@ static const BattleEventHandlerEntry *EventAddWaveIncense(u32 *priority) {
     return sHandlersWaveIncense;
 }
 
-static void HandlerWaveIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWaveIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_WATER);
 }
 
@@ -3721,7 +3723,7 @@ static const BattleEventHandlerEntry *EventAddSeaIncense(u32 *priority) {
     return sHandlersSeaIncense;
 }
 
-static void HandlerSeaIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSeaIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_WATER);
 }
 
@@ -3734,11 +3736,11 @@ static const BattleEventHandlerEntry *EventAddRoseIncense(u32 *priority) {
     return sHandlersRoseIncense;
 }
 
-static void HandlerRoseIncense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRoseIncense(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonTypeBoostingItem(item, flow, monId, TYPE_GRASS);
 }
 
-static void CommonTypeBoostingItem(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u8 type) {
+static void CommonTypeBoostingItem(BattleEventItem *item, BattleServerFlow *flow, u8 monId, u8 type) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == type) {
         BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, ItemAttackValueToRatio(item));
@@ -3754,7 +3756,7 @@ static const BattleEventHandlerEntry *EventAddLustrousOrb(u32 *priority) {
     return sHandlersLustrousOrb;
 }
 
-static void HandlerLustrousOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerLustrousOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 type;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
@@ -3775,7 +3777,7 @@ static const BattleEventHandlerEntry *EventAddAdamantOrb(u32 *priority) {
     return sHandlersAdamantOrb;
 }
 
-static void HandlerAdamantOrb(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAdamantOrb(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 type;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
@@ -3797,13 +3799,13 @@ static const BattleEventHandlerEntry *EventAddIronBall(u32 *priority) {
     return sHandlersIronBall;
 }
 
-static void HandlerIronBallCalculationSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerIronBallCalculationSpeed(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(0.5));
     }
 }
 
-static void HandlerIronBallCheckFly(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerIronBallCheckFly(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
@@ -3818,7 +3820,7 @@ static const BattleEventHandlerEntry *EventAddFloatStone(u32 *priority) {
     return sHandlersFloatStone;
 }
 
-static void HandlerFloatStone(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFloatStone(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(0.5));
     }
@@ -3833,7 +3835,7 @@ static const BattleEventHandlerEntry *EventAddEviolite(u32 *priority) {
     return sHandlersEviolite;
 }
 
-static void HandlerEviolite(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerEviolite(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId && CheckEvolution(flow, monId)) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(1.5));
     }
@@ -3848,7 +3850,7 @@ static const BattleEventHandlerEntry *EventAddRockyHelmet(u32 *priority) {
     return sHandlersRockyHelmet;
 }
 
-static void HandlerRockyHelmet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRockyHelmet(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerDamageParam *param;
     BattleMon *attacker;
     u8 divisor;
@@ -3878,7 +3880,7 @@ static const BattleEventHandlerEntry *EventAddAirBalloon(u32 *priority) {
     return sHandlersAirBalloon;
 }
 
-static void HandlerAirBalloonMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAirBalloonMemberIn(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && !IsFieldEffectActive(FIELD_CONDITION_GRAVITY)) {
@@ -3889,13 +3891,13 @@ static void HandlerAirBalloonMemberIn(BattleEventItem *item, BtlServerFlow *flow
     }
 }
 
-static void HandlerAirBalloonCheckFlying(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAirBalloonCheckFlying(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
     }
 }
 
-static void HandlerAirBalloonDamageReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAirBalloonDamageReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerSetItemParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -3917,7 +3919,7 @@ static const BattleEventHandlerEntry *EventAddRedCard(u32 *priority) {
     return sHandlersRedCard;
 }
 
-static void HandlerRedCard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRedCard(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     u8 attackerId;
     BattleHandlerConsumeItemParam *consumeParam;
     BattleHandlerForceSwitchParam *switchParam;
@@ -3950,7 +3952,7 @@ static const BattleEventHandlerEntry *EventAddRingTarget(u32 *priority) {
     return sHandlersRingTarget;
 }
 
-static void HandlerRingTarget(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRingTarget(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (!BattleServerFlow_IsSimulating(flow) && BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         BattleEventVar_RewriteValue(0x4b, 1);
     }
@@ -3965,7 +3967,7 @@ static const BattleEventHandlerEntry *EventAddBindingBand(u32 *priority) {
     return sHandlersBindingBand;
 }
 
-static void HandlerBindingBand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerBindingBand(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleCondition condition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -3985,7 +3987,7 @@ static const BattleEventHandlerEntry *EventAddAbsorbBulb(u32 *priority) {
     return sHandlersAbsorbBulb;
 }
 
-static void HandlerAbsorbBulbDamageReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAbsorbBulbDamageReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_SUBSTITUTE_FLAG) == 0 &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_WATER &&
@@ -3994,7 +3996,7 @@ static void HandlerAbsorbBulbDamageReaction(BattleEventItem *item, BtlServerFlow
     }
 }
 
-static void HandlerAbsorbBulbUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerAbsorbBulbUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerStatChangeParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -4017,7 +4019,7 @@ static const BattleEventHandlerEntry *EventAddCellBattery(u32 *priority) {
     return sHandlersCellBattery;
 }
 
-static void HandlerCellBatteryDamageReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCellBatteryDamageReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_SUBSTITUTE_FLAG) == 0 &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_ELECTRIC &&
@@ -4026,7 +4028,7 @@ static void HandlerCellBatteryDamageReaction(BattleEventItem *item, BtlServerFlo
     }
 }
 
-static void HandlerCellBatteryUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerCellBatteryUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerStatChangeParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -4049,7 +4051,7 @@ static const BattleEventHandlerEntry *EventAddEjectButton(u32 *priority) {
     return sHandlersEjectButton;
 }
 
-static void HandlerEjectButtonReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerEjectButtonReaction(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (IsEventTargetMon(monId) && BattleEventVar_GetValue(BATTLE_EVAR_DELAYED_FLAG) == 0 &&
         !BattleServerFlow_IsInSkyDrop(flow, monId) && !BattleServerFlow_CheckMatchup(flow) &&
         !IsMonSwitchingOut(flow) && BattleServerFlow_HasReserveMon(flow, monId) && ServerControl_TrySetOnceFlag(flow)) {
@@ -4057,7 +4059,7 @@ static void HandlerEjectButtonReaction(BattleEventItem *item, BtlServerFlow *flo
     }
 }
 
-static void HandlerEjectButtonUse(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerEjectButtonUse(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerMessageParam *messageParam;
     BattleHandlerSwitchParam *switchParam;
 
@@ -4083,11 +4085,11 @@ static const BattleEventHandlerEntry *EventAddFireGem(u32 *priority) {
     return sHandlersFireGem;
 }
 
-static void HandlerFireGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFireGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_FIRE);
 }
 
-static void HandlerFireGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFireGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_FIRE);
 }
 
@@ -4102,11 +4104,11 @@ static const BattleEventHandlerEntry *EventAddWaterGem(u32 *priority) {
     return sHandlersWaterGem;
 }
 
-static void HandlerWaterGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWaterGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_WATER);
 }
 
-static void HandlerWaterGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerWaterGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_WATER);
 }
 
@@ -4121,11 +4123,11 @@ static const BattleEventHandlerEntry *EventAddElectricGem(u32 *priority) {
     return sHandlersElectricGem;
 }
 
-static void HandlerElectricGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerElectricGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_ELECTRIC);
 }
 
-static void HandlerElectricGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerElectricGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_ELECTRIC);
 }
 
@@ -4140,11 +4142,11 @@ static const BattleEventHandlerEntry *EventAddGrassGem(u32 *priority) {
     return sHandlersGrassGem;
 }
 
-static void HandlerGrassGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGrassGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_GRASS);
 }
 
-static void HandlerGrassGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGrassGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_GRASS);
 }
 
@@ -4159,11 +4161,11 @@ static const BattleEventHandlerEntry *EventAddIceGem(u32 *priority) {
     return sHandlersIceGem;
 }
 
-static void HandlerIceGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerIceGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_ICE);
 }
 
-static void HandlerIceGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerIceGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_ICE);
 }
 
@@ -4178,11 +4180,11 @@ static const BattleEventHandlerEntry *EventAddFightingGem(u32 *priority) {
     return sHandlersFightingGem;
 }
 
-static void HandlerFightingGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFightingGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_FIGHTING);
 }
 
-static void HandlerFightingGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFightingGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_FIGHTING);
 }
 
@@ -4197,11 +4199,11 @@ static const BattleEventHandlerEntry *EventAddPoisonGem(u32 *priority) {
     return sHandlersPoisonGem;
 }
 
-static void HandlerPoisonGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPoisonGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_POISON);
 }
 
-static void HandlerPoisonGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPoisonGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_POISON);
 }
 
@@ -4216,11 +4218,11 @@ static const BattleEventHandlerEntry *EventAddGroundGem(u32 *priority) {
     return sHandlersGroundGem;
 }
 
-static void HandlerGroundGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGroundGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_GROUND);
 }
 
-static void HandlerGroundGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGroundGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_GROUND);
 }
 
@@ -4235,11 +4237,11 @@ static const BattleEventHandlerEntry *EventAddFlyingGem(u32 *priority) {
     return sHandlersFlyingGem;
 }
 
-static void HandlerFlyingGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFlyingGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_FLYING);
 }
 
-static void HandlerFlyingGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFlyingGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_FLYING);
 }
 
@@ -4254,11 +4256,11 @@ static const BattleEventHandlerEntry *EventAddPsychicGem(u32 *priority) {
     return sHandlersPsychicGem;
 }
 
-static void HandlerPsychicGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPsychicGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_PSYCHIC);
 }
 
-static void HandlerPsychicGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerPsychicGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_PSYCHIC);
 }
 
@@ -4273,11 +4275,11 @@ static const BattleEventHandlerEntry *EventAddBugGem(u32 *priority) {
     return sHandlersBugGem;
 }
 
-static void HandlerBugGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerBugGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_BUG);
 }
 
-static void HandlerBugGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerBugGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_BUG);
 }
 
@@ -4292,11 +4294,11 @@ static const BattleEventHandlerEntry *EventAddRockGem(u32 *priority) {
     return sHandlersRockGem;
 }
 
-static void HandlerRockGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRockGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_ROCK);
 }
 
-static void HandlerRockGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerRockGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_ROCK);
 }
 
@@ -4311,11 +4313,11 @@ static const BattleEventHandlerEntry *EventAddGhostGem(u32 *priority) {
     return sHandlersGhostGem;
 }
 
-static void HandlerGhostGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGhostGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_GHOST);
 }
 
-static void HandlerGhostGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGhostGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_GHOST);
 }
 
@@ -4330,11 +4332,11 @@ static const BattleEventHandlerEntry *EventAddDragonGem(u32 *priority) {
     return sHandlersDragonGem;
 }
 
-static void HandlerDragonGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerDragonGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_DRAGON);
 }
 
-static void HandlerDragonGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerDragonGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_DRAGON);
 }
 
@@ -4349,11 +4351,11 @@ static const BattleEventHandlerEntry *EventAddDarkGem(u32 *priority) {
     return sHandlersDarkGem;
 }
 
-static void HandlerDarkGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerDarkGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_DARK);
 }
 
-static void HandlerDarkGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerDarkGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_DARK);
 }
 
@@ -4368,11 +4370,11 @@ static const BattleEventHandlerEntry *EventAddSteelGem(u32 *priority) {
     return sHandlersSteelGem;
 }
 
-static void HandlerSteelGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSteelGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_STEEL);
 }
 
-static void HandlerSteelGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerSteelGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_STEEL);
 }
 
@@ -4388,15 +4390,15 @@ static const BattleEventHandlerEntry *EventAddNormalGem(u32 *priority) {
 }
 
 // swan's names for Normal Gem's handlers are swapped: this one decides, the next one powers up
-static void HandlerNormalGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerNormalGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemDecide(item, flow, monId, work, TYPE_NORMAL);
 }
 
-static void HandlerNormalGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerNormalGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     CommonGemPower(item, flow, monId, work, TYPE_NORMAL);
 }
 
-static void CommonGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, u8 type) {
+static void CommonGemDecide(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, u8 type) {
     u16 move;
     BattleHandlerConsumeItemParam *param;
 
@@ -4416,7 +4418,7 @@ static void CommonGemDecide(BattleEventItem *item, BtlServerFlow *flow, u8 monId
     }
 }
 
-static void CommonGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work, u8 type) {
+static void CommonGemPower(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work, u8 type) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == type) {
         if (*work == 1 || BattleServerFlow_IsSimulating(flow)) {
@@ -4425,7 +4427,7 @@ static void CommonGemPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId,
     }
 }
 
-static void HandlerGemEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerGemEnd(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId && *work == 1) {
         *work = 2;
     }

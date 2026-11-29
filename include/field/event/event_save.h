@@ -11,7 +11,7 @@ struct EventSaveWork {
     SaveControl *save;
     GameSystem *gameSystem;
     Field *field;
-    FieldMsgBG *messageBgSystem;
+    FieldMessageBG *messageBgSystem;
     u16 heapId;
     u16 pad12;
     u32 *result;
@@ -20,7 +20,7 @@ struct EventSaveWork {
     ReportWork *report;
 };
 
-GameEvent *EventSave_Create(GameSystem *gsys, Field *field, u16 heapId, FieldMsgBG *messageBgSystem, u32 screenId,
+GameEvent *EventSave_Create(GameSystem *gsys, Field *field, u16 heapId, FieldMessageBG *messageBgSystem, u32 screenId,
                             u32 *result);
 GameEventReturnCode EventSave_Callback(GameEvent *event, u32 *state, void *data);
 // Callbacks of the save in FIELD_PROC_LINK_LIST

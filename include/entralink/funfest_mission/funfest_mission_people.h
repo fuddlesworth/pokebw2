@@ -24,12 +24,12 @@ int GetZoneEncounterIDHighest3Bits(u16 zoneId);
 
 // On entering a zone: picks the places of the mission's people, then creates them
 void FunfestMissionPeople_OnZoneEnter(FunfestMissionWork *work, GameSystem *gsys, LinkFestival *festival,
-                                      FestMissionConfig *mission, u16 zoneId);
+                                      FunfestMissionConfig *mission, u16 zoneId);
 // Reads the species the mission's quiz or people use from the festival's archive into the work
-void FunfestMissionPeople_LoadSpecies(FesGimmick *gimmick, FunfestMissionWork *work);
+void FunfestMissionPeople_LoadSpecies(FunfestGimmick *gimmick, FunfestMissionWork *work);
 // Overlay 25's mission functions: the object code of the people, whether the items are on sale, and a zone's entry
-u8 FunfestMissionPeople_IsOnSale(FestMissionConfig *mission);
-u16 FunfestMissionPeople_GetObjCode(FunfestMissionWork *work, FestMissionConfig *mission);
+u8 FunfestMissionPeople_IsOnSale(FunfestMissionConfig *mission);
+u16 FunfestMissionPeople_GetObjCode(FunfestMissionWork *work, FunfestMissionConfig *mission);
 FunfestMissionZone *FunfestMissionPeople_GetZone(FunfestMissionWork *work, u16 zoneId);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_PEOPLE_H

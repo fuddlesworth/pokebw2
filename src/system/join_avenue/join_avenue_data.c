@@ -123,9 +123,9 @@ static JoinAvenueEntry *JoinAvenueEntryList_Find(JoinAvenueEntryList *list, cons
 static JoinAvenuePerson *JoinAvenuePersonList_FindEmpty(JoinAvenuePersonList *list);
 static JoinAvenuePerson *JoinAvenuePersonList_Find(JoinAvenuePersonList *list, const JoinAvenueProfile *profile);
 static JoinAvenuePerson *JoinAvenuePersonList_FindExpired(JoinAvenuePersonList *list);
-static void JoinAvenuePerson_SetupShop(JoinAvenuePerson *person, ResortShopData *shops);
+static void JoinAvenuePerson_SetupShop(JoinAvenuePerson *person, JoinAvenueShopData *shops);
 static void JoinAvenuePerson_AddVisitorData(JoinAvenuePerson *person, const JoinAvenueVisitor *visitor);
-static void JoinAvenuePerson_SetupShopKind(JoinAvenuePerson *person, ResortShopData *shops);
+static void JoinAvenuePerson_SetupShopKind(JoinAvenuePerson *person, JoinAvenueShopData *shops);
 static BOOL JoinAvenueRecord_MatchesVisitor(JoinAvenueRecord *record, const JoinAvenueVisitor *visitor);
 static BOOL JoinAvenueRecord_MatchesPerson(JoinAvenueRecord *record, const JoinAvenuePerson *person);
 static BOOL JoinAvenueRecord_MatchesEntry(JoinAvenueRecord *record, const JoinAvenueEntry *entry);
@@ -364,8 +364,8 @@ static BOOL JoinAvenueProfile_IsSame(const JoinAvenueProfile *profile, const Joi
 }
 
 static void JoinAvenueProfile_GetGreeting(const JoinAvenueProfile *profile, u16 *dest) {
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     if (profile->greeting[0] != GFL_StringBufGetTerminator()) {
         MI_CpuCopy8(profile->greeting, dest, sizeof(profile->greeting));
@@ -423,8 +423,8 @@ static void JoinAvenueData_FillAdventure(JoinAvenueData *data, GameData *gameDat
     JoinAvenueOccupants *occupants;
     JoinAvenuePerson *person;
     int i;
-    PokeDexSave *pokedex;
-    PokeParty *party;
+    PokemonDexSave *pokedex;
+    PokemonParty *party;
     PartyPkm *pkm;
 
     MI_CpuFill8(adventure, 0, sizeof(JoinAvenueAdventure));
@@ -513,7 +513,7 @@ static BOOL JoinAvenueData_CheckAdventure(JoinAvenueData *data) {
 }
 
 static void JoinAvenueData_FillRecords1(JoinAvenueData *data, GameData *gameData) {
-    ResortWork *work = GameData_GetJoinAvenueWork(gameData);
+    JoinAvenueWork *work = GameData_GetJoinAvenueWork(gameData);
 
     MI_CpuFill8(data, 0, sizeof(JoinAvenueData));
     data->records[0] = JoinAvenueWork_Get(work, 0);
@@ -534,7 +534,7 @@ static BOOL JoinAvenueData_CheckRecords1(JoinAvenueData *data) {
 }
 
 static void JoinAvenueData_FillRecords2(JoinAvenueData *data, GameData *gameData) {
-    ResortWork *work = GameData_GetJoinAvenueWork(gameData);
+    JoinAvenueWork *work = GameData_GetJoinAvenueWork(gameData);
 
     MI_CpuFill8(data, 0, sizeof(JoinAvenueData));
     data->records[0] = JoinAvenueWork_Get(work, 4);
@@ -616,8 +616,8 @@ static BOOL JoinAvenueData_CheckMessage1(JoinAvenueData *data) {
 }
 
 static void getSpecialJoinAveTextToBuf(const JoinAvenueMessage *message, u16 *dest, int trainerId) {
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     if (message->str[0] != GFL_StringBufGetTerminator()) {
         MI_CpuCopy8(message, dest, sizeof(JoinAvenueMessage));
@@ -645,8 +645,8 @@ static BOOL JoinAvenueData_CheckMessage2(JoinAvenueData *data) {
 }
 
 static void JoinAvenue_GetMessage2(const JoinAvenueMessage *message, u16 *dest, int trainerId) {
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     if (message->str[0] != GFL_StringBufGetTerminator()) {
         MI_CpuCopy8(message, dest, sizeof(JoinAvenueMessage));
@@ -1829,7 +1829,7 @@ static JoinAvenuePerson *JoinAvenuePersonList_FindExpired(JoinAvenuePersonList *
     return NULL;
 }
 
-void JoinAvenuePerson_InitFromPerson(JoinAvenuePerson *person, const JoinAvenuePerson *src, ResortShopData *shops,
+void JoinAvenuePerson_InitFromPerson(JoinAvenuePerson *person, const JoinAvenuePerson *src, JoinAvenueShopData *shops,
                                      u32 slot, u16 row) {
     if (person != src) {
         *person = *src;
@@ -1840,7 +1840,7 @@ void JoinAvenuePerson_InitFromPerson(JoinAvenuePerson *person, const JoinAvenueP
     JoinAvenuePerson_SetupShopKind(person, shops);
 }
 
-void JoinAvenuePerson_InitFromEntry(JoinAvenuePerson *person, const JoinAvenueEntry *entry, ResortShopData *shops,
+void JoinAvenuePerson_InitFromEntry(JoinAvenuePerson *person, const JoinAvenueEntry *entry, JoinAvenueShopData *shops,
                                     u32 slot, u16 row) {
     JoinAvenuePerson_Clear(person);
     person->profile = entry->profile;
@@ -1857,7 +1857,7 @@ void JoinAvenuePerson_InitFromEntry(JoinAvenuePerson *person, const JoinAvenueEn
     JoinAvenuePerson_SetupShopKind(person, shops);
 }
 
-static void JoinAvenuePerson_SetupShop(JoinAvenuePerson *person, ResortShopData *shops) {
+static void JoinAvenuePerson_SetupShop(JoinAvenuePerson *person, JoinAvenueShopData *shops) {
     u32 shopId = joinAveTextHandler(person, JOIN_AVE_PARAM_SHOP_ID, NULL);
     u32 trainerId = joinAveTextHandler(person, JOIN_AVE_PARAM_TRAINER_ID, NULL);
     u32 version = joinAveTextHandler(person, JOIN_AVE_PARAM_VERSION, NULL);
@@ -1885,7 +1885,7 @@ JoinAvenueShop *JoinAvenuePerson_GetShop(JoinAvenuePerson *person) {
     return &person->shop;
 }
 
-static void JoinAvenuePerson_SetupShopKind(JoinAvenuePerson *person, ResortShopData *shops) {
+static void JoinAvenuePerson_SetupShopKind(JoinAvenuePerson *person, JoinAvenueShopData *shops) {
     JoinAvenuePerson_SetupShop(person, shops);
     person->shopKind = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetPersonShop(shops, person), 0);
 }
@@ -2379,8 +2379,8 @@ void JoinAvenue_RecordActivity(u32 id) {
 }
 
 void JoinAvenueInfo_Init(JoinAvenueInfo *info) {
-    MsgData *messageData;
-    StrBuf *str;
+    MessageData *messageData;
+    StringBuf *str;
 
     MI_CpuFill8(info, 0, sizeof(JoinAvenueInfo));
     info->name[0] = GFL_StringBufGetTerminator();
@@ -2636,7 +2636,7 @@ static u32 gfRand(u32 seed) {
 }
 
 u16 JoinAvenue_ChooseShop(u16 shopId, u16 trainerId, u16 version, BOOL keepShopLevel, JoinAvenueInfo *info,
-                          ResortShopData *shops) {
+                          JoinAvenueShopData *shops) {
     u32 nurseryUnlocked = JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNLOCKED_6, NULL);
     const u16 *shop = JoinAvenueShopData_GetShop(shops, shopId);
     u16 level = JoinAvenueShopData_GetShopParam(shop, 2);

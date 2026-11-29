@@ -10,7 +10,7 @@
 #include "system/ui/ui_print_system.h"
 
 // A step of a sequence, called each frame with the sequence's state and work
-typedef void (*MysterySequenceFunction)(MysterySeq *seq, u32 *state, void *work);
+typedef void (*MysterySequenceFunction)(MysterySequence *seq, u32 *state, void *work);
 
 // Results of the two-option confirmation menus. Other menus use their own entries.
 enum {
@@ -27,7 +27,7 @@ enum {
 #define MYSTERY_MENU_CANCEL ((u32) - 2)
 
 typedef struct {
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     PrintQueue *queue;
     u32 messageIds[3];
@@ -38,7 +38,7 @@ typedef struct {
     u16 frameChar;
 } MysteryYesNoSetup;
 
-// A window of MysteryTextWin, which prints a message or a string
+// A window of MysteryTextWindow, which prints a message or a string
 typedef struct {
     u8 x;
     u8 y;
@@ -46,18 +46,18 @@ typedef struct {
     u8 height;
     u32 messageId;
     // Printed instead of the message when not NULL
-    StrBuf *str;
+    StringBuf *str;
     u32 align;
     s16 textX;
     s16 textY;
     u16 color;
 } MysteryTextWindowEntry;
 
-// A change of a MysteryTextWin's window, which MysteryTextWindowCopy_Print makes when update is set
+// A change of a MysteryTextWindow's window, which MysteryTextWindowCopy_Print makes when update is set
 typedef struct {
     BOOL update;
     u32 messageId;
-    StrBuf *str;
+    StringBuf *str;
     u32 align;
     s16 textX;
     s16 textY;
@@ -66,7 +66,7 @@ typedef struct {
 
 // The list menu of MysteryList: items are messages, or strings when msgData is NULL
 typedef struct {
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     PrintQueue *queue;
     CellActor *cursor;
@@ -96,41 +96,43 @@ enum {
     MYSTERY_PRINT_NONE,
 };
 
-MysteryMsgWin *MysteryMessageWindow_Create(u16 bg, u8 palette, PrintQueue *queue, Font *font, HeapID heapId);
+MysteryMessageWindow *MysteryMessageWindow_Create(u16 bg, u8 palette, PrintQueue *queue, Font *font, HeapID heapId);
 // A message window of one line, which waits for a key after its stream
-MysteryMsgWin *MysteryMessageWindow_CreateSmall(u16 bg, u8 palette, PrintQueue *queue, Font *font, HeapID heapId);
-void MysteryMessageWindow_Delete(MysteryMsgWin *win);
-void MysteryMessageWindow_Update(MysteryMsgWin *win);
+MysteryMessageWindow *MysteryMessageWindow_CreateSmall(u16 bg, u8 palette, PrintQueue *queue, Font *font,
+                                                       HeapID heapId);
+void MysteryMessageWindow_Delete(MysteryMessageWindow *win);
+void MysteryMessageWindow_Update(MysteryMessageWindow *win);
 // mode is a MYSTERY_PRINT_*
-void MysteryMessageWindow_Print(MysteryMsgWin *win, MsgData *messageData, u32 messageId, u32 mode);
-BOOL MysteryMessageWindow_IsDone(MysteryMsgWin *win);
-void MysteryMessageWindow_DrawFrame(MysteryMsgWin *win, u16 frameChar, u8 framePalette);
+void MysteryMessageWindow_Print(MysteryMessageWindow *win, MessageData *messageData, u32 messageId, u32 mode);
+BOOL MysteryMessageWindow_IsDone(MysteryMessageWindow *win);
+void MysteryMessageWindow_DrawFrame(MysteryMessageWindow *win, u16 frameChar, u8 framePalette);
 
-MysteryYesNo *MysteryYesNo_Create(const MysteryYesNoSetup *setup, HeapID heapId);
-void MysteryYesNo_Delete(MysteryYesNo *menu);
-u32 MysteryYesNo_Update(MysteryYesNo *menu);
+MysteryYesNumber *MysteryYesNo_Create(const MysteryYesNoSetup *setup, HeapID heapId);
+void MysteryYesNo_Delete(MysteryYesNumber *menu);
+u32 MysteryYesNo_Update(MysteryYesNumber *menu);
 
-// A window that prints one string, the line of a MysteryTextWin
+// A window that prints one string, the line of a MysteryTextWindow
 MysteryTextLine *MysteryTextLine_Create(BOOL deferFlush, u16 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                         PrintQueue *queue, HeapID heapId);
 void MysteryTextLine_Delete(MysteryTextLine *line);
-void MysteryTextLine_PrintString(MysteryTextLine *line, const StrBuf *str, Font *font);
+void MysteryTextLine_PrintString(MysteryTextLine *line, const StringBuf *str, Font *font);
 void MysteryTextLine_SetColor(MysteryTextLine *line, u16 color);
 void MysteryTextLine_SetPosition(MysteryTextLine *line, s32 x, s32 y, u32 align);
 BOOL MysteryTextLine_Update(MysteryTextLine *line);
 
-MysteryTextWin *MysteryTextWindow_Create(BOOL deferFlush, const MysteryTextWindowEntry *entries, u32 count, u16 bg,
-                                         u8 palette, PrintQueue *queue, MsgData *messageData, Font *font,
-                                         HeapID heapId);
-void MysteryTextWindow_Delete(MysteryTextWin *win);
-void MysteryTextWindow_Clear(MysteryTextWin *win);
-BOOL MysteryTextWindow_Update(MysteryTextWin *win);
-void MysteryTextWindow_ClearLine(MysteryTextWin *win, u32 index);
-void MysteryTextWindow_Flush(MysteryTextWin *win);
-MysteryTextWinCopy *MysteryTextWindowCopy_Create(MysteryTextWin *textWindow, HeapID heapId);
-void MysteryTextWindowCopy_Delete(MysteryTextWinCopy *copy);
-void MysteryTextWindowCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWindowUpdate *updates, PrintQueue *queue);
-void MysteryTextWindowCopy_Apply(MysteryTextWinCopy *copy);
+MysteryTextWindow *MysteryTextWindow_Create(BOOL deferFlush, const MysteryTextWindowEntry *entries, u32 count, u16 bg,
+                                            u8 palette, PrintQueue *queue, MessageData *messageData, Font *font,
+                                            HeapID heapId);
+void MysteryTextWindow_Delete(MysteryTextWindow *win);
+void MysteryTextWindow_Clear(MysteryTextWindow *win);
+BOOL MysteryTextWindow_Update(MysteryTextWindow *win);
+void MysteryTextWindow_ClearLine(MysteryTextWindow *win, u32 index);
+void MysteryTextWindow_Flush(MysteryTextWindow *win);
+MysteryTextWindowCopy *MysteryTextWindowCopy_Create(MysteryTextWindow *textWindow, HeapID heapId);
+void MysteryTextWindowCopy_Delete(MysteryTextWindowCopy *copy);
+void MysteryTextWindowCopy_Print(MysteryTextWindowCopy *copy, const MysteryTextWindowUpdate *updates,
+                                 PrintQueue *queue);
+void MysteryTextWindowCopy_Apply(MysteryTextWindowCopy *copy);
 
 MysteryList *MysteryList_Create(const MysteryListSetup *setup, HeapID heapId);
 void MysteryList_Delete(MysteryList *list);
@@ -138,21 +140,21 @@ u32 MysteryList_Update(MysteryList *list);
 void MysteryList_UpdatePrint(MysteryList *list);
 void MysteryList_SetItemGrayed(MysteryList *list, u32 item, BOOL grayed);
 
-MysterySeq *MysterySequence_Create(void *work, MysterySequenceFunction func, HeapID heapId);
-void MysterySequence_Delete(MysterySeq *seq);
-void MysterySequence_Main(MysterySeq *seq);
-BOOL MysterySequence_IsEnd(MysterySeq *seq);
-void MysterySequence_SetNext(MysterySeq *seq, MysterySequenceFunction func);
-void MysterySequence_End(MysterySeq *seq);
+MysterySequence *MysterySequence_Create(void *work, MysterySequenceFunction func, HeapID heapId);
+void MysterySequence_Delete(MysterySequence *seq);
+void MysterySequence_Main(MysterySequence *seq);
+BOOL MysterySequence_IsEnd(MysterySequence *seq);
+void MysterySequence_SetNext(MysterySequence *seq, MysterySequenceFunction func);
+void MysterySequence_End(MysterySequence *seq);
 // Sets the state that MysterySequence_Return goes back to, after a step such as a message
-void MysterySequence_SetReturn(MysterySeq *seq, u32 state);
-void MysterySequence_Return(MysterySeq *seq);
+void MysterySequence_SetReturn(MysterySequence *seq, u32 state);
+void MysterySequence_Return(MysterySequence *seq);
 
 MysteryOamText *MysteryOamText_Create(const CellActorSetup *setup, u16 width, u16 height, u32 palette, u8 paletteOffset,
-                                      u32 surface, BmpOamSys *bmpOam, PrintQueue *queue, HeapID heapId);
+                                      u32 surface, BmpOamSystem *bmpOam, PrintQueue *queue, HeapID heapId);
 void MysteryOamText_Delete(MysteryOamText *oamText);
 void MysteryOamText_Clear(MysteryOamText *oamText);
-void MysteryOamText_Print(MysteryOamText *oamText, MsgData *messageData, u32 messageId, Font *font);
+void MysteryOamText_Print(MysteryOamText *oamText, MessageData *messageData, u32 messageId, Font *font);
 void MysteryOamText_SetColor(MysteryOamText *oamText, u16 color);
 void MysteryOamText_SetAlign(MysteryOamText *oamText, s32 x, s32 y, u32 align);
 BOOL MysteryOamText_Update(MysteryOamText *oamText);

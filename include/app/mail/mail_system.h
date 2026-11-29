@@ -57,9 +57,9 @@ typedef struct MailEdit {
     u8 region;
     u8 gameVersion;
     u8 design;
-    StrBuf *name;
+    StringBuf *name;
     u8 padding10[6];
-    PMSData words[MAIL_WORD_COUNT];
+    EasyChatData words[MAIL_WORD_COUNT];
     // Whether the design gives the sentence a preset one to start from
     u8 hasPreset[MAIL_WORD_COUNT];
     u8 padding31;
@@ -74,7 +74,7 @@ typedef struct MailEdit {
 typedef BOOL (*MailSystemModeFunction)(MailSystemWork *work);
 
 typedef struct {
-    BmpWin *win;
+    BmpWindow *win;
     // Whether its text is drawn
     u8 drawn;
 } MailSystemBmpWindow;
@@ -102,14 +102,14 @@ struct MailSystemWork {
     u8 blinkTarget;
     u8 blinkCurrent;
     MailEdit *edit;
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     u32 unk28[3];
-    StrBuf *messageBuf;
+    StringBuf *messageBuf;
     PaletteFade *paletteFade;
     MailSystemModeFunction onKeyMode;
     MailSystemModeFunction onTouchMode;
-    BmpWin *windows[7];
+    BmpWindow *windows[7];
     MailSystemBmpWindow entries[6];
     u8 padding90[8];
     PrintQueue *printQueue;
@@ -121,14 +121,14 @@ struct MailSystemWork {
     TCB *blinkTask;
     TCBExManager *tcbEx;
     TCB *vblankTask;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *menu;
     AppTaskMenuItem menuItems[2];
-    AppTaskMenuWin *confirmButton;
-    AppTaskMenuWin *cancelButton;
+    AppTaskMenuWindow *confirmButton;
+    AppTaskMenuWindow *cancelButton;
     AppTaskMenuItem buttonItems[2];
-    PMSDraw *easyChatDraw;
-    PMSData easyChatWord;
+    EasyChatDraw *easyChatDraw;
+    EasyChatData easyChatWord;
     CellActorUnit *easyChatCellUnit;
     PrintQueue *easyChatQueue;
 };

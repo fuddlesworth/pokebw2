@@ -8,10 +8,10 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-struct StaActBg {
+struct StageBg {
     HeapID heapId;
     // NULL in the photo
-    StaActing *stage;
+    StageActing *stage;
     // How far the stage has scrolled, in pixels
     u16 scroll;
     u8 unkA[0x12];
@@ -23,11 +23,11 @@ struct StaActBg {
     G3DActor *actor;
 };
 
-StaActBg *StageBg_InitSystem(HeapID heapId, StaActing *stage);
-void StageBg_TermSystem(StaActBg *bg);
-void StageBg_UpdateSystem(StaActBg *bg);
-void StageBg_DrawSystem(StaActBg *bg);
-void StageBg_LoadBg(StaActBg *bg, u8 bgNumber);
-void StageBg_SetScrollOffset(StaActBg *bg, u16 scroll);
+StageBg *StageBg_InitSystem(HeapID heapId, StageActing *stage);
+void StageBg_TermSystem(StageBg *bg);
+void StageBg_UpdateSystem(StageBg *bg);
+void StageBg_DrawSystem(StageBg *bg);
+void StageBg_LoadBg(StageBg *bg, u8 bgNumber);
+void StageBg_SetScrollOffset(StageBg *bg, u16 scroll);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_BG_H

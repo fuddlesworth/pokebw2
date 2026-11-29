@@ -61,7 +61,7 @@ void GimmickLeagueLift_Update(Field *field) {
 
 void GimmickLeagueLift_PlayLiftAnim(Field *field) {
     FieldExpObjSystem *system;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     system = Field_GetExpObjSystem(field);
     FieldExpObj_SetAnim(system, 0, 0, 0, TRUE);
@@ -76,7 +76,7 @@ void GimmickLeagueLift_StopLiftAnim(Field *field) {
 BOOL GimmickLeagueLift_IsLiftAnimDone(Field *field) {
     s32 i;
     FieldExpObjSystem *system;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     system = Field_GetExpObjSystem(field);
     for (i = 0; i < 1; i++) {
@@ -103,7 +103,7 @@ void GimmickLeagueLift_PlayArrivalModel(Field *field) {
     s32 i;
     s32 j;
     FieldExpObjSystem *system;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     system = Field_GetExpObjSystem(field);
     FieldExpObj_SetActorHidden(system, 0, 1, FALSE);
@@ -119,7 +119,7 @@ void GimmickLeagueLift_PlayArrivalModel(Field *field) {
 BOOL GimmickLeagueLift_IsArrivalModelDone(Field *field) {
     s32 i;
     FieldExpObjSystem *system;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     system = Field_GetExpObjSystem(field);
     for (i = 0; i < 2; i++) {

@@ -29,7 +29,7 @@ void PokedexSearchBmp_PutColor(PokedexSearchWork *work);
 void PokedexSearchBmp_PutColorValue(PokedexSearchWork *work);
 void PokedexSearchBmp_PutShape(PokedexSearchWork *work);
 // A list's item, into its row's window
-void PokedexSearchBmp_PrintItem(PokedexSearchWork *work, PrintWindow *window, StrBuf *stringBuffer);
+void PokedexSearchBmp_PrintItem(PokedexSearchWork *work, PrintWindow *window, StringBuf *stringBuffer);
 void PokedexSearchBmp_FlushItem(PokedexSearchWork *work, PrintWindow *window);
 // The messages of the search
 void PokedexSearchBmp_PutSearching(PokedexSearchWork *work);

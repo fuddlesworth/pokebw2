@@ -204,8 +204,8 @@ typedef struct {
     CellActor *medal;
     CellActor *digits[BEACON_VIEW_PANEL_DIGITS];
     BeaconViewOam oam;
-    StrBuf *greeting;
-    StrBuf *name;
+    StringBuf *greeting;
+    StringBuf *name;
     PrintQueue *queue;
     // The task that waits for the plate's text to be printed
     TCBEx *printTask;
@@ -218,13 +218,13 @@ typedef struct BeaconViewWork {
     GameData *gameData;
     Field *field;
     FieldSubscreen *parent;
-    FieldDispControl *displayControl;
+    FieldDisplayControl *displayControl;
     TrainerCardSave *trainerCard;
     BagSave *bag;
-    GameCommSys *commSystem;
+    GameCommSystem *commSystem;
     WifiList *wifiList;
     LinkFestival *festival;
-    FestMissionConfig *missionConfig;
+    FunfestMissionConfig *missionConfig;
     FestivalText *funfestText;
     PassPowerData *passPowerData;
     // The Pass Power the player has set to give
@@ -281,7 +281,7 @@ typedef struct BeaconViewWork {
     u8 missionButton;
     u32 missionRefusal;
     // The mission the player chose, until its event takes it
-    FestMissionConfig mission;
+    FunfestMissionConfig mission;
     u8 scrolling;
     u8 scrollEnd;
     u8 scrollReturnSequence;
@@ -303,11 +303,11 @@ typedef struct BeaconViewWork {
     KeyCursor *keyCursor;
     BeaconViewMenu *menu;
     WordSet *wordSet;
-    MsgData *messageData;
-    StrBuf *stringTemplate;
-    StrBuf *stringExpand;
-    StrBuf *stringMessage;
-    BmpOamSys *bmpOam;
+    MessageData *messageData;
+    StringBuf *stringTemplate;
+    StringBuf *stringExpand;
+    StringBuf *stringMessage;
+    BmpOamSystem *bmpOam;
     CellActorUnit *cellUnit;
     CellActorRenderer *renderer;
     u32 padding130;
@@ -372,19 +372,19 @@ BOOL BeaconView_ShowBeaconMessage(BeaconViewWork *work, const GameBeacon *beacon
 void BeaconView_ShowMessage(BeaconViewWork *work, u8 messageId);
 void BeaconView_OfferRecordPassPower(BeaconViewWork *work, u32 passPower);
 void BeaconView_OfferPassPower(BeaconViewWork *work, u32 passPower, u8 record, int *pending);
-void BeaconView_OfferMission(BeaconViewWork *work, const FestMissionConfig *config, int *pending);
+void BeaconView_OfferMission(BeaconViewWork *work, const FunfestMissionConfig *config, int *pending);
 void BeaconView_FlashSelected(BeaconViewWork *work, u8 offset);
 
 // beacon_view_accessor.c
 // The first mission another player offers that has time left, with the player's name; special missions first
-BOOL BeaconView_GetMissionOffer(LinkFestival *festival, FestMissionConfig *dest, StrBuf *name);
+BOOL BeaconView_GetMissionOffer(LinkFestival *festival, FunfestMissionConfig *dest, StringBuf *name);
 // The records the player has reached, each of which gives a Pass Power once the view offers it
 void BeaconStatus_AddRecord(BeaconStatus *status, u8 record);
 u8 BeaconStatus_GetRecord(BeaconStatus *status);
 void BeaconStatus_PopRecord(BeaconStatus *status);
 // The Pass Power a beacon gave that the player has not answered yet, with the name of its player
-void BeaconStatus_SetGivenPassPower(BeaconStatus *status, u32 passPower, const StrBuf *name);
-u32 BeaconStatus_GetGivenPassPower(BeaconStatus *status, StrBuf *name);
+void BeaconStatus_SetGivenPassPower(BeaconStatus *status, u32 passPower, const StringBuf *name);
+u32 BeaconStatus_GetGivenPassPower(BeaconStatus *status, StringBuf *name);
 void BeaconStatus_ClearGivenPassPower(BeaconStatus *status);
 
 #endif // POKEBW2_FIELD_BEACON_BEACON_VIEW_H

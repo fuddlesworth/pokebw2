@@ -45,27 +45,28 @@ typedef struct {
     u8 height;
 } InfoWindowSetup;
 
-struct PStaInfoWork {
+struct PokemonStatusInfoWork {
     BOOL isPrinted;
     BOOL isShown;
     u16 *regionalDex;
-    BmpWin *windows[INFO_WINDOW_COUNT];
-    BmpWin *memoWindow;
-    MsgData *messageData[INFO_MESSAGE_COUNT];
+    BmpWindow *windows[INFO_WINDOW_COUNT];
+    BmpWindow *memoWindow;
+    MessageData *messageData[INFO_MESSAGE_COUNT];
     PokemonStatusScreen screens[4];
 };
 
-static void PokemonStatusInfo_PrintInfo(PStatusWork *work, PStaInfoWork *info, BoxPkm *pkm);
-static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, BoxPkm *pkm);
-static StrBuf *PokemonStatusInfo_GetPlaceName(PStatusWork *work, PStaInfoWork *info, u32 location);
+static void PokemonStatusInfo_PrintInfo(PokemonStatusWork *work, PokemonStatusInfoWork *info, BoxPkm *pkm);
+static void PokemonStatusInfo_PrintMemo(PokemonStatusWork *work, PokemonStatusInfoWork *info, BoxPkm *pkm);
+static StringBuf *PokemonStatusInfo_GetPlaceName(PokemonStatusWork *work, PokemonStatusInfoWork *info, u32 location);
 
 static const PokemonStatusWindowSetup sWindows[INFO_WINDOW_COUNT] = {
     { 2, 1, 16, 2 },  { 2, 3, 16, 2 },  { 2, 5, 8, 2 },   { 2, 7, 16, 2 },  { 2, 9, 16, 2 },
     { 2, 11, 17, 2 }, { 10, 13, 8, 2 }, { 2, 15, 16, 2 }, { 6, 17, 12, 2 }, { 10, 19, 8, 1 },
 };
 
-PStaInfoWork *PokemonStatusInfo_Create(PStatusWork *work) {
-    PStaInfoWork *info = GFL_HeapAllocate(work->heapId, sizeof(PStaInfoWork), FALSE, "p_sta_info.c", 197);
+PokemonStatusInfoWork *PokemonStatusInfo_Create(PokemonStatusWork *work) {
+    PokemonStatusInfoWork *info =
+        GFL_HeapAllocate(work->heapId, sizeof(PokemonStatusInfoWork), FALSE, "p_sta_info.c", 197);
 
     info->isPrinted = FALSE;
     info->isShown = FALSE;
@@ -73,15 +74,15 @@ PStaInfoWork *PokemonStatusInfo_Create(PStatusWork *work) {
     return info;
 }
 
-void PokemonStatusInfo_Free(PStatusWork *work, PStaInfoWork *info) {
+void PokemonStatusInfo_Free(PokemonStatusWork *work, PokemonStatusInfoWork *info) {
     GFL_HeapFree(info->regionalDex);
     GFL_HeapFree(info);
 }
 
-void PokemonStatusInfo_Main(PStatusWork *work, PStaInfoWork *info) {
+void PokemonStatusInfo_Main(PokemonStatusWork *work, PokemonStatusInfoWork *info) {
 }
 
-void PokemonStatusInfo_LoadResources(PStatusWork *work, PStaInfoWork *info, ArcTool *arc) {
+void PokemonStatusInfo_LoadResources(PokemonStatusWork *work, PokemonStatusInfoWork *info, ArcTool *arc) {
     info->screens[0].file = GFL_G2DIOReadNSCRArc(arc, 65, FALSE, &info->screens[0].screen, work->heapId);
     info->screens[1].file = GFL_G2DIOReadNSCRArc(arc, 74, FALSE, &info->screens[1].screen, work->heapId);
     info->screens[2].file = GFL_G2DIOReadNSCRArc(arc, 66, FALSE, &info->screens[2].screen, work->heapId);
@@ -98,7 +99,7 @@ void PokemonStatusInfo_LoadResources(PStatusWork *work, PStaInfoWork *info, ArcT
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_EXTERNAL, work->heapId);
 }
 
-void PokemonStatusInfo_FreeResources(PStatusWork *work, PStaInfoWork *info) {
+void PokemonStatusInfo_FreeResources(PokemonStatusWork *work, PokemonStatusInfoWork *info) {
     if (info->isShown == TRUE) {
         PokemonStatusInfo_Unload(work, info);
     }
@@ -113,7 +114,7 @@ void PokemonStatusInfo_FreeResources(PStatusWork *work, PStaInfoWork *info) {
     GFL_HeapFree(info->screens[3].file);
 }
 
-void PokemonStatusInfo_Load(PStatusWork *work, PStaInfoWork *info) {
+void PokemonStatusInfo_Load(PokemonStatusWork *work, PokemonStatusInfoWork *info) {
     BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u8 i;
 
@@ -127,10 +128,10 @@ void PokemonStatusInfo_Load(PStatusWork *work, PStaInfoWork *info) {
     info->isShown = TRUE;
 }
 
-void PokemonStatusInfo_Draw(PStatusWork *work, PStaInfoWork *info) {
+void PokemonStatusInfo_Draw(PokemonStatusWork *work, PokemonStatusInfoWork *info) {
     BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u8 i;
-    BmpWin *window;
+    BmpWindow *window;
     u32 type1;
     u32 type2;
     CellActorPosition pos;
@@ -188,7 +189,7 @@ void PokemonStatusInfo_Draw(PStatusWork *work, PStaInfoWork *info) {
     CellActor_SetSequence(work->buttons[PSTA_BUTTON_INFO], 3);
 }
 
-void PokemonStatusInfo_Unload(PStatusWork *work, PStaInfoWork *info) {
+void PokemonStatusInfo_Unload(PokemonStatusWork *work, PokemonStatusInfoWork *info) {
     u8 i;
 
     for (i = 0; i < INFO_WINDOW_COUNT; i++) {
@@ -198,7 +199,7 @@ void PokemonStatusInfo_Unload(PStatusWork *work, PStaInfoWork *info) {
     info->isShown = FALSE;
 }
 
-void PokemonStatusInfo_Clear(PStatusWork *work, PStaInfoWork *info) {
+void PokemonStatusInfo_Clear(PokemonStatusWork *work, PokemonStatusInfoWork *info) {
     GFL_BGSystemFillScriptArea(1, 0, 0, 0, 19, 21, 16);
     GFL_BGSystemQueueScriptLoad(1);
     GFL_BGSystemFillScriptAsync(4, 0);
@@ -209,16 +210,16 @@ void PokemonStatusInfo_Clear(PStatusWork *work, PStaInfoWork *info) {
 }
 
 // A new string of a species' name
-static inline StrBuf *PokemonStatusInfo_LoadSpeciesName(u32 species) {
+static inline StringBuf *PokemonStatusInfo_LoadSpeciesName(u32 species) {
     return GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, species);
 }
 
-static void PokemonStatusInfo_PrintInfo(PStatusWork *work, PStaInfoWork *info, BoxPkm *pkm) {
+static void PokemonStatusInfo_PrintInfo(PokemonStatusWork *work, PokemonStatusInfoWork *info, BoxPkm *pkm) {
     WordSet *wordSet;
     u32 dexNumber;
     u16 color;
-    StrBuf *str;
-    StrBuf *name;
+    StringBuf *str;
+    StringBuf *name;
     WordSet *nameWordSet;
     u32 sex;
     u16 id;
@@ -327,7 +328,7 @@ enum {
     EVENT_LOCATION_BEASTS_USED,
 };
 
-static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, BoxPkm *pkm) {
+static void PokemonStatusInfo_PrintMemo(PokemonStatusWork *work, PokemonStatusInfoWork *info, BoxPkm *pkm) {
     u32 y = 0;
     BOOL foreignOT;
     BOOL isEgg = PML_PkmGetParam(pkm, PKM_PARAM_IS_EGG, NULL);
@@ -352,13 +353,13 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, B
     BOOL transfer2 = special_transfers(pkm, 2, playerInfo);
     BOOL transfer3 = special_transfers(pkm, 3, playerInfo);
     BOOL transferred = transfer0 | transfer1 | transfer2 | transfer3;
-    StrBuf *str;
-    StrBuf *buf;
+    StringBuf *str;
+    StringBuf *buf;
     WordSet *wordSet;
     u16 msg;
     u16 originMessage;
-    StrBuf *eggPlace;
-    StrBuf *metPlace;
+    StringBuf *eggPlace;
+    StringBuf *metPlace;
 
     foreignOT = PML_UtilCheckForeignOT(pkm, playerInfo);
     if (isEgg == FALSE) {
@@ -535,7 +536,7 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, B
     }
 }
 
-static StrBuf *PokemonStatusInfo_GetPlaceName(PStatusWork *work, PStaInfoWork *info, u32 location) {
+static StringBuf *PokemonStatusInfo_GetPlaceName(PokemonStatusWork *work, PokemonStatusInfoWork *info, u32 location) {
     u32 file = MetLocation_GetNameFile(location);
     u32 index = MetLocation_GetNameIndex(location);
 

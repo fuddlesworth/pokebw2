@@ -49,7 +49,7 @@ u32 BoxMainSave_GetBlockSize(void) {
 static void BoxMainSave_Init(BoxMainSave *main) {
     u32 i;
     u32 wallpaper;
-    MsgData *messageData;
+    MessageData *messageData;
 
     for (i = 0, wallpaper = 0; i < BOX_MAX_TRAY; i++) {
         main->wallpapers[i] = wallpaper;
@@ -285,7 +285,7 @@ void BoxSaveAccessor_SetWallpaper(BoxSaveAccessor *boxes, u32 trayNumber, u32 wa
     }
 }
 
-void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 trayNumber, StrBuf *str) {
+void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 trayNumber, StringBuf *str) {
     BoxMainSave *main = BoxSaveAccessor_GetMainSave(boxes);
 
     if (trayNumber == BOXDAT_TRAYNUM_CURRENT) {
@@ -298,7 +298,7 @@ void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 trayNumber, StrBuf *s
     }
 }
 
-void getBoxNameFromStringBuffer(BoxSaveAccessor *boxes, u32 trayNumber, StrBuf *name) {
+void getBoxNameFromStringBuffer(BoxSaveAccessor *boxes, u32 trayNumber, StringBuf *name) {
     BoxMainSave *main = BoxSaveAccessor_GetMainSave(boxes);
 
     if (trayNumber == BOXDAT_TRAYNUM_CURRENT) {

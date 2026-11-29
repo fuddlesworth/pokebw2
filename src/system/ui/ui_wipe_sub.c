@@ -178,7 +178,7 @@ typedef struct {
     s32 syncCount;
     BOOL isOut;
     u32 heapId;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
     WipeHBlank *hblank;
 } WipeLineWork;
 
@@ -192,7 +192,7 @@ typedef struct {
     s32 sync;
     s32 syncCount;
     BOOL isOut;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
 } WipeRectWork;
 
 typedef struct {
@@ -228,7 +228,7 @@ typedef struct {
     s32 syncCount;
     u32 heapId;
     BOOL isOut;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
     WipeHBlank *hblank;
 } WipeCircleWork;
 
@@ -240,7 +240,7 @@ typedef struct {
     s32 sync;
     s32 syncCount;
     BOOL isOut;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
     WipeHBlank *hblank;
     u32 heapId;
 } WipeWedgeWork;
@@ -255,7 +255,7 @@ typedef struct {
     s32 sync;
     s32 syncCount;
     BOOL isOut;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
     WipeHBlank *hblank;
     u32 heapId;
 } WipeHourglassWork;
@@ -275,7 +275,7 @@ typedef struct {
     s32 sync;
     s32 syncCount;
     BOOL isOut;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
     WipeHBlank *hblank;
     u32 heapId;
 } WipeBandWork;
@@ -296,7 +296,7 @@ typedef struct {
     s32 syncCount;
     BOOL isOut;
     u32 heapId;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
     WipeHBlank *hblank;
 } WipeSweepWork;
 
@@ -315,7 +315,7 @@ typedef struct {
     s32 syncCount;
     BOOL isOut;
     u32 heapId;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
     WipeHBlank *hblank;
 } WipeCrossWork;
 
@@ -354,7 +354,7 @@ typedef struct {
     s32 screen;
     // Whether the window's planes are still to be swapped when the hand passes half a turn
     BOOL swapPending;
-    WipeWnd *wnd;
+    WipeWindow *wnd;
     WipeHBlank *hblank;
 } WipeClockWork;
 
@@ -377,11 +377,11 @@ static void WipeScanWindow_Exit(WipeScanWindow *scan);
 static void WipeScanWindow_Free(WipeScanWindow *scan);
 static WipeScanBuf *WipeScanWindow_GetBuf(WipeScanWindow *scan, s32 index);
 static void WipeScanWindow_CopyTask(TCB *tcb, void *data);
-static void WipeSub_ResetWindow(BOOL isOut, WipeWnd *wnd, s32 screen);
-static void WipeSub_SetWindow(WipeWnd *wnd, u32 inPlanes, u32 outPlanes, u32 window, u32 screen, int x1, int y1, int x2,
-                              int y2, BOOL deferred);
-static void WipeSub_SwapWindowPlanes(WipeWnd *wnd, u32 window, u32 screen, BOOL deferred);
-static void WipeSub_SetWindowVisible(WipeWnd *wnd, u32 visible, s32 screen, BOOL deferred);
+static void WipeSub_ResetWindow(BOOL isOut, WipeWindow *wnd, s32 screen);
+static void WipeSub_SetWindow(WipeWindow *wnd, u32 inPlanes, u32 outPlanes, u32 window, u32 screen, int x1, int y1,
+                              int x2, int y2, BOOL deferred);
+static void WipeSub_SwapWindowPlanes(WipeWindow *wnd, u32 window, u32 screen, BOOL deferred);
+static void WipeSub_SetWindowVisible(WipeWindow *wnd, u32 visible, s32 screen, BOOL deferred);
 static void WipeLineWindow_Init(WipeLineWindow *lines, u32 screen, u32 count, u32 window0, u32 window1);
 static void WipeLineWindow_StartCopy(WipeLineWindow *lines);
 static void WipeLineWindow_AddHBlank(WipeHBlank *hblank, WipeLineWindow *lines, u32 heapId);
@@ -393,31 +393,31 @@ static BOOL WipeRect_Main(WipeScreen *screen);
 static void WipeRectPair_Init(WipeScreen *screen, const WipeRectParam *rect0, const WipeRectParam *rect1);
 static BOOL WipeRectPair_Main(WipeScreen *screen);
 static void WipeRectWork_Init(WipeRectWork *work, const WipeRectParam *param, s32 division, s32 sync, s32 screen,
-                              WipeWnd *wnd);
+                              WipeWindow *wnd);
 static BOOL WipeRectWork_Step(WipeRectWork *work);
 static void WipeCircle_Init(WipeScreen *screen, const WipeCircleParam *param);
 static BOOL WipeCircle_Main(WipeScreen *screen);
 static void WipeCircleWork_Init(WipeCircleWork *work, const WipeCircleParam *param, s32 division, s32 sync, s32 screen,
-                                WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                                WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeCircleWork_Step(WipeCircleWork *work);
 static void WipeCircle_GetSpan(s32 radius, s32 cx, s32 cy, s32 y, s32 *x1, s32 *x2);
 static void WipeCircleWork_Compute(WipeCircleWork *work);
 static void WipeWedge_Init(WipeScreen *screen, const WipeWedgeParam *param);
 static BOOL WipeWedge_Main(WipeScreen *screen);
 static void WipeWedgeWork_Init(WipeWedgeWork *work, const WipeWedgeParam *param, s32 division, s32 sync, s32 screen,
-                               WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                               WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeWedgeWork_Step(WipeWedgeWork *work);
 static void WipeWedgeWork_Compute(WipeWedgeWork *work);
 static void WipeHourglass_Init(WipeScreen *screen, const WipeHourglassParam *param);
 static BOOL WipeHourglass_Main(WipeScreen *screen);
 static void WipeHourglassWork_Init(WipeHourglassWork *work, const WipeHourglassParam *param, s32 division, s32 sync,
-                                   s32 screen, WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                                   s32 screen, WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeHourglassWork_Step(WipeHourglassWork *work);
 static void WipeHourglassWork_Compute(WipeHourglassWork *work);
 static void WipeBand_Init(WipeScreen *screen, const WipeBandParam *param);
 static BOOL WipeBand_Main(WipeScreen *screen);
 static void WipeBandWork_Init(WipeBandWork *work, const WipeBandParam *param, s32 division, s32 sync, s32 screen,
-                              WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                              WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeBandWork_Step(WipeBandWork *work);
 static void WipeBandWork_Free(WipeBandWork *work);
 static void WipeBandWork_Compute(WipeBandWork *work);
@@ -426,7 +426,7 @@ static void WipeBandWork_Move(WipeBandWork *work);
 static void WipeSweep_Init(WipeScreen *screen, const WipeSweepParam *param);
 static BOOL WipeSweep_Main(WipeScreen *screen);
 static void WipeSweepWork_Init(WipeSweepWork *work, const WipeSweepParam *param, s32 division, s32 sync, s32 screen,
-                               WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                               WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeSweepWork_Step(WipeSweepWork *work);
 static void WipeSweepWork_Exit(WipeSweepWork *work);
 static void WipeSweepWork_Compute(WipeSweepWork *work);
@@ -434,7 +434,7 @@ static void WipeSweep_SetAngle(WipeSweepAngle *angle, s32 step, s32 division);
 static void WipeCross_Init(WipeScreen *screen, const WipeCrossParam *param);
 static BOOL WipeCross_Main(WipeScreen *screen);
 static void WipeCrossWork_Init(WipeCrossWork *work, const WipeCrossParam *param, s32 division, s32 sync, s32 screen,
-                               WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                               WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeCrossWork_Step(WipeCrossWork *work);
 static void WipeCrossWork_Exit(WipeCrossWork *work);
 static void WipeCrossWork_Compute(WipeCrossWork *work);
@@ -442,7 +442,7 @@ static void WipeCross_SetAngle(WipeCrossAngle *angle, s32 step, s32 division);
 static void WipeLine_Init(WipeScreen *screen, WipeLinePattern *pattern);
 static BOOL WipeLine_Main(WipeScreen *screen);
 static void WipeLineWork_Init(WipeLineWork *work, WipeLinePattern *pattern, s32 division, s32 sync, u32 screen,
-                              WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                              WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeLineWork_Step(WipeLineWork *work);
 static void WipeLineWork_Exit(WipeLineWork *work);
 static void WipeLineWork_Compute(WipeLineWork *work);
@@ -450,15 +450,15 @@ static void WipeLineRange_Apply(const WipeLineRange *range, WipeLineWindow *line
 static void WipeClamp_Init(WipeScreen *screen, WipeClampParam *param);
 static BOOL WipeClamp_Main(WipeScreen *screen);
 static void WipeClampWork_InitRectFirst(WipeClampWork *work, WipeClampParam *param, s32 division, s32 sync, s32 screen,
-                                        WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                                        WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeClampWork_StepRectFirst(WipeClampWork *work, WipeScreen *screen);
 static void WipeClampWork_InitLinesFirst(WipeClampWork *work, WipeClampParam *param, s32 division, s32 sync, s32 screen,
-                                         WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                                         WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeClampWork_StepLinesFirst(WipeClampWork *work, WipeScreen *screen);
 static void WipeClock_Init(WipeScreen *screen, const WipeClockParam *param);
 static BOOL WipeClock_Main(WipeScreen *screen);
 static void WipeClockWork_Init(WipeClockWork *work, const WipeClockParam *param, s32 division, s32 sync, s32 screen,
-                               WipeWnd *wnd, WipeHBlank *hblank, u32 heapId);
+                               WipeWindow *wnd, WipeHBlank *hblank, u32 heapId);
 static BOOL WipeClockWork_Step(WipeClockWork *work);
 static void WipeClock_GetSpan(s32 length, s32 cx, s32 cy, s32 y, s32 startAngle, s32 angle, s32 *x1, s32 *x2);
 static void WipeClockWork_Compute(WipeClockWork *work);
@@ -1472,7 +1472,7 @@ static void WipeScanWindow_CopyTask(TCB *tcb, void *data) {
 }
 
 // Leaves the windows as a wipe that ends covered or uncovered does
-static void WipeSub_ResetWindow(BOOL isOut, WipeWnd *wnd, s32 screen) {
+static void WipeSub_ResetWindow(BOOL isOut, WipeWindow *wnd, s32 screen) {
     if (isOut == FALSE) {
         WipeWindow_SetVisibleAtVBlank(wnd, GX_WNDMASK_NONE, screen);
     } else {
@@ -1483,8 +1483,8 @@ static void WipeSub_ResetWindow(BOOL isOut, WipeWnd *wnd, s32 screen) {
     }
 }
 
-static void WipeSub_SetWindow(WipeWnd *wnd, u32 inPlanes, u32 outPlanes, u32 window, u32 screen, int x1, int y1, int x2,
-                              int y2, BOOL deferred) {
+static void WipeSub_SetWindow(WipeWindow *wnd, u32 inPlanes, u32 outPlanes, u32 window, u32 screen, int x1, int y1,
+                              int x2, int y2, BOOL deferred) {
     if (deferred == FALSE) {
         WipeWindow_SetInsidePlane(inPlanes, FALSE, window, screen);
         WipeWindow_SetOutsidePlane(outPlanes, FALSE, screen);
@@ -1497,7 +1497,7 @@ static void WipeSub_SetWindow(WipeWnd *wnd, u32 inPlanes, u32 outPlanes, u32 win
 }
 
 // Dead-stripped, only this function: swaps the planes inside a window and outside the windows
-static void WipeSub_SwapWindowPlanes(WipeWnd *wnd, u32 window, u32 screen, BOOL deferred) {
+static void WipeSub_SwapWindowPlanes(WipeWindow *wnd, u32 window, u32 screen, BOOL deferred) {
     GXWndPlane inside = WipeWindow_GetInsidePlane(window, screen);
     GXWndPlane outside = WipeWindow_GetOutsidePlane(screen);
 
@@ -1510,7 +1510,7 @@ static void WipeSub_SwapWindowPlanes(WipeWnd *wnd, u32 window, u32 screen, BOOL 
     }
 }
 
-static void WipeSub_SetWindowVisible(WipeWnd *wnd, u32 visible, s32 screen, BOOL deferred) {
+static void WipeSub_SetWindowVisible(WipeWindow *wnd, u32 visible, s32 screen, BOOL deferred) {
     if (deferred == FALSE) {
         WipeWindow_SetVisible(visible, screen);
     } else {
@@ -1697,7 +1697,7 @@ static BOOL WipeRectPair_Main(WipeScreen *screen) {
 }
 
 static void WipeRectWork_Init(WipeRectWork *work, const WipeRectParam *param, s32 division, s32 sync, s32 screen,
-                              WipeWnd *wnd) {
+                              WipeWindow *wnd) {
     WipeRect_SetSteps(work->cur, work->end, work->step, param->start, param->end, division);
     work->screen = screen;
     work->window = param->window;
@@ -1761,7 +1761,7 @@ static BOOL WipeCircle_Main(WipeScreen *screen) {
 }
 
 static void WipeCircleWork_Init(WipeCircleWork *work, const WipeCircleParam *param, s32 division, s32 sync, s32 screen,
-                                WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                                WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     s32 step = WipeSub_GetStep(param->startRadius, param->endRadius, division);
     WipeScanBuf *buf;
 
@@ -1892,7 +1892,7 @@ static BOOL WipeWedge_Main(WipeScreen *screen) {
 }
 
 static void WipeWedgeWork_Init(WipeWedgeWork *work, const WipeWedgeParam *param, s32 division, s32 sync, s32 screen,
-                               WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                               WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     WipeScanBuf *buf;
 
     work->step = WipeSub_GetStep(param->startAngle, param->endAngle, division);
@@ -1982,7 +1982,7 @@ static BOOL WipeHourglass_Main(WipeScreen *screen) {
 }
 
 static void WipeHourglassWork_Init(WipeHourglassWork *work, const WipeHourglassParam *param, s32 division, s32 sync,
-                                   s32 screen, WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                                   s32 screen, WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     s32 step = (param->endAngle - param->startAngle) / division;
     WipeScanBuf *buf;
 
@@ -2095,7 +2095,7 @@ static BOOL WipeBand_Main(WipeScreen *screen) {
 }
 
 static void WipeBandWork_Init(WipeBandWork *work, const WipeBandParam *param, s32 division, s32 sync, s32 screen,
-                              WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                              WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     s32 i;
     WipeScanBuf *buf;
 
@@ -2222,7 +2222,7 @@ static BOOL WipeSweep_Main(WipeScreen *screen) {
 }
 
 static void WipeSweepWork_Init(WipeSweepWork *work, const WipeSweepParam *param, s32 division, s32 sync, s32 screen,
-                               WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                               WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     WipeScanBuf *buf0;
     WipeScanBuf *buf1;
 
@@ -2362,7 +2362,7 @@ static BOOL WipeCross_Main(WipeScreen *screen) {
 }
 
 static void WipeCrossWork_Init(WipeCrossWork *work, const WipeCrossParam *param, s32 division, s32 sync, s32 screen,
-                               WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                               WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     work->angle.cur = param->startAngle;
     work->angle.start = param->startAngle;
     work->angle.range = param->endAngle - param->startAngle;
@@ -2473,7 +2473,7 @@ static BOOL WipeLine_Main(WipeScreen *screen) {
 }
 
 static void WipeLineWork_Init(WipeLineWork *work, WipeLinePattern *pattern, s32 division, s32 sync, u32 screen,
-                              WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                              WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     WipeLineWindow_Init(&work->lines, screen, 1, 0, 0);
     if (pattern->isOut == FALSE) {
         MI_CpuFill8(work->lines.buf[0].prev, TRUE, sizeof(work->lines.buf[0].prev));
@@ -2608,7 +2608,7 @@ static BOOL WipeClamp_Main(WipeScreen *screen) {
 }
 
 static void WipeClampWork_InitRectFirst(WipeClampWork *work, WipeClampParam *param, s32 division, s32 sync, s32 screen,
-                                        WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                                        WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     s32 rectDivision = FX_Mul(division * FX32_ONE, param->rectRate) >> FX32_SHIFT;
 
     work->nextDivision = division - rectDivision;
@@ -2648,7 +2648,7 @@ static BOOL WipeClampWork_StepRectFirst(WipeClampWork *work, WipeScreen *screen)
 }
 
 static void WipeClampWork_InitLinesFirst(WipeClampWork *work, WipeClampParam *param, s32 division, s32 sync, s32 screen,
-                                         WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                                         WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     s32 lineDivision;
 
     work->nextDivision = FX_Mul(division * FX32_ONE, param->rectRate) >> FX32_SHIFT;
@@ -2722,7 +2722,7 @@ static BOOL WipeClock_Main(WipeScreen *screen) {
 }
 
 static void WipeClockWork_Init(WipeClockWork *work, const WipeClockParam *param, s32 division, s32 sync, s32 screen,
-                               WipeWnd *wnd, WipeHBlank *hblank, u32 heapId) {
+                               WipeWindow *wnd, WipeHBlank *hblank, u32 heapId) {
     WipeScanBuf *buf;
 
     WipeScanWindow_Init(&work->scan, param->window, screen, heapId);

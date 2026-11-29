@@ -87,7 +87,7 @@ static int Title_SubSequenceMessage1MinWait(WorldTradeWork *work);
 static void Title_MenuPrint(WorldTradeWork *work);
 static void Title_MessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data);
 static void Title_TalkPrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data);
-static void Title_BmpWindowPrint(BmpWin *win, MsgData *messageManager, int font, int messageNumber, u16 data,
+static void Title_BmpWindowPrint(BmpWindow *win, MessageData *messageManager, int font, int messageNumber, u16 data,
                                  WorldTradePrint *print, u16 color);
 
 static int (*sTitleSubSequenceTable[])(WorldTradeWork *work) = {
@@ -618,7 +618,7 @@ static int Title_SubSequenceYesNumber(WorldTradeWork *work) {
     return WT_SEQUENCE_MAIN;
 }
 
-static inline void Title_ClearWindow(BmpWin *win) {
+static inline void Title_ClearWindow(BmpWindow *win) {
     BmpWindow_ClearScreen(win);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win));
 }
@@ -710,9 +710,9 @@ static void Title_TalkPrint(WorldTradeWork *work, int messageNumber, int wait, i
     BmpWindow_TransferNow(work->talkWindow);
 }
 
-static void Title_BmpWindowPrint(BmpWin *win, MsgData *messageManager, int font, int messageNumber, u16 data,
+static void Title_BmpWindowPrint(BmpWindow *win, MessageData *messageManager, int font, int messageNumber, u16 data,
                                  WorldTradePrint *print, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 
     WorldTrade_PrintColor(win, font, str, 0, 0, 0, color, print);
     GFL_StringBufFree(str);

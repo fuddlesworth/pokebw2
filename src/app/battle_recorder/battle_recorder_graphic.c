@@ -32,7 +32,7 @@ typedef struct {
     CellActorUnit *unit;
 } BattleRecorderGraphicOBJ;
 
-struct BrGraphic {
+struct BattleRecorderGraphic {
     BattleRecorderGraphicBG bg;
     BattleRecorderGraphicOBJ obj;
     // The slot of a 3D system in the other apps' graphics works; unused here
@@ -111,11 +111,11 @@ static const BattleRecorderGraphicBGData sc_bgcnt_data[BATTLE_RECORDER_GRAPHIC_B
       TRUE },
 };
 
-BrGraphic *BattleRecorderGraphic_Init(u32 type, u32 displayLayout, HeapID heapId) {
-    BrGraphic *p_work = GFL_HeapAllocate(heapId, sizeof(BrGraphic), FALSE, "br_graphic.c", 469);
+BattleRecorderGraphic *BattleRecorderGraphic_Init(u32 type, u32 displayLayout, HeapID heapId) {
+    BattleRecorderGraphic *p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderGraphic), FALSE, "br_graphic.c", 469);
     const BGSystemVRAMConfig *cp_vram;
 
-    MI_CpuFill8(p_work, 0, sizeof(BrGraphic));
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderGraphic));
     switch (type) {
     case BATTLE_RECORDER_GRAPHIC_TYPE_NORMAL:
         cp_vram = &sc_vram_bank;
@@ -143,7 +143,7 @@ BrGraphic *BattleRecorderGraphic_Init(u32 type, u32 displayLayout, HeapID heapId
     return p_work;
 }
 
-void BattleRecorderGraphic_Exit(BrGraphic *p_work) {
+void BattleRecorderGraphic_Exit(BattleRecorderGraphic *p_work) {
     GFL_TCBRemove(p_work->vblankTask);
     BattleRecorderGraphic_OBJ_Exit(&p_work->obj);
     BattleRecorderGraphic_BG_Exit(&p_work->bg);
@@ -152,21 +152,21 @@ void BattleRecorderGraphic_Exit(BrGraphic *p_work) {
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    MI_CpuFill8(p_work, 0, sizeof(BrGraphic));
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderGraphic));
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderGraphic_Main(BrGraphic *p_work) {
+void BattleRecorderGraphic_Main(BattleRecorderGraphic *p_work) {
     BattleRecorderGraphic_OBJ_Main(&p_work->obj);
     BattleRecorderGraphic_BG_Main(&p_work->bg);
 }
 
-CellActorUnit *BattleRecorderGraphic_GetClunit(const BrGraphic *p_work) {
+CellActorUnit *BattleRecorderGraphic_GetClunit(const BattleRecorderGraphic *p_work) {
     return BattleRecorderGraphic_OBJ_GetClunit(&p_work->obj);
 }
 
 static void BattleRecorderGraphic_VBlankTask(TCB *tcb, void *p_work_adrs) {
-    BrGraphic *p_work = p_work_adrs;
+    BattleRecorderGraphic *p_work = p_work_adrs;
 
     BattleRecorderGraphic_BG_VBlank(&p_work->bg);
     BattleRecorderGraphic_OBJ_VBlank(&p_work->obj);
@@ -233,7 +233,7 @@ static CellActorUnit *BattleRecorderGraphic_OBJ_GetClunit(const BattleRecorderGr
 }
 
 // Releases the main engine's BGs and makes BG0 3D, for the musical photos
-void BattleRecorderGraphic_StartMain3D(BrGraphic *p_work, HeapID heapId) {
+void BattleRecorderGraphic_StartMain3D(BattleRecorderGraphic *p_work, HeapID heapId) {
     u32 i;
 
     for (i = 0; i < BATTLE_RECORDER_GRAPHIC_BG_NUMBER; i++) {
@@ -244,7 +244,7 @@ void BattleRecorderGraphic_StartMain3D(BrGraphic *p_work, HeapID heapId) {
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
 }
 
-void BattleRecorderGraphic_EndMain3D(BrGraphic *p_work, HeapID heapId) {
+void BattleRecorderGraphic_EndMain3D(BattleRecorderGraphic *p_work, HeapID heapId) {
     u32 i;
 
     G2_BlendNone();

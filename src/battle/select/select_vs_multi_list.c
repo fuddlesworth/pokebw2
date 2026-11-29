@@ -71,10 +71,10 @@ typedef struct {
 typedef struct {
     VsMultiListParam *param;
     TCB *vblankTcb;
-    BGWinFrame *frames;
+    BGWindowFrame *frames;
     Font *font;
     Font *smallFont;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     PrintQueue *printQueue;
     PrintWindow printWindows[POKEMON_COUNT];
@@ -429,8 +429,8 @@ static void VsMultiList_VBlank(TCB *tcb, void *data) {
 
 // Takes the first three Pokémon of each team, or none for a slot that the team has no Pokémon for
 static void VsMultiList_InitParties(VsMultiListWork *work) {
-    PokeParty *party0;
-    PokeParty *party1;
+    PokemonParty *party0;
+    PokemonParty *party1;
     u32 i;
 
     if (work->param->flipped == 0) {
@@ -494,9 +494,9 @@ static void VsMultiList_FlushText(VsMultiListWork *work) {
 
 // Prints the Pokémon's nickname and, unless it is an egg, its sex
 static void VsMultiList_DrawName(VsMultiListWork *work, u32 index) {
-    BmpWin *window = work->printWindows[index].window;
-    StrBuf *name = GFL_StringBufCreate(12, BG_HEAP);
-    StrBuf *template = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty);
+    BmpWindow *window = work->printWindows[index].window;
+    StringBuf *name = GFL_StringBufCreate(12, BG_HEAP);
+    StringBuf *template = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty);
 
     loadPokemonNicknameToStringBuffer(work->wordSet, 0, work->pkm[index]);
     GFL_WordSetFormatStringBuffer(work->wordSet, name, template);
@@ -508,14 +508,14 @@ static void VsMultiList_DrawName(VsMultiListWork *work, u32 index) {
         u32 sex = PokemonParty_GetSex(work->pkm[index]);
 
         if (sex == GENDER_MALE) {
-            StrBuf *symbol = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_16);
+            StringBuf *symbol = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_16);
 
             PrintWindow_Print(&work->printWindows[index], work->printQueue,
                               BmpWindow_GetSizeX(window) * 8 - GFL_FontGetBlockWidth(symbol, work->font, 0), 7, symbol,
                               work->font, PRINT_COLOR(10, 11, 0));
             GFL_StringBufFree(symbol);
         } else if (sex == GENDER_FEMALE) {
-            StrBuf *symbol = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_17);
+            StringBuf *symbol = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_17);
 
             PrintWindow_Print(&work->printWindows[index], work->printQueue,
                               BmpWindow_GetSizeX(window) * 8 - GFL_FontGetBlockWidth(symbol, work->font, 0), 7, symbol,
@@ -526,8 +526,8 @@ static void VsMultiList_DrawName(VsMultiListWork *work, u32 index) {
 }
 
 static void VsMultiList_DrawLevel(VsMultiListWork *work, u32 index) {
-    StrBuf *text = GFL_StringBufCreate(32, BG_HEAP);
-    StrBuf *template = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_L);
+    StringBuf *text = GFL_StringBufCreate(32, BG_HEAP);
+    StringBuf *template = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_L);
 
     WordSetNumber(work->wordSet, 0, PokemonParty_GetParam(work->pkm[index], PKM_PARAM_LEVEL, NULL), 3, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, text, template);
@@ -539,11 +539,11 @@ static void VsMultiList_DrawLevel(VsMultiListWork *work, u32 index) {
 
 // Prints the Pokémon's HP, a slash and its maximum HP, around the middle of the window
 static void VsMultiList_DrawHP(VsMultiListWork *work, u32 index) {
-    StrBuf *text = GFL_StringBufCreate(32, BG_HEAP);
-    StrBuf *slash = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_8);
+    StringBuf *text = GFL_StringBufCreate(32, BG_HEAP);
+    StringBuf *slash = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_8);
     u8 slashWidth = GFL_FontGetBlockWidth(slash, work->smallFont, 0);
     u8 x = 92 - slashWidth / 2;
-    StrBuf *number;
+    StringBuf *number;
 
     PrintWindow_Print(&work->printWindows[index], work->printQueue, x, 32, slash, work->smallFont,
                       PRINT_COLOR(15, 14, 0));

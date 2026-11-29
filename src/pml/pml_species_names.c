@@ -9,7 +9,7 @@
 
 // The original has this in .data, as an explicit zero
 #pragma explicit_zero_data on
-MsgData *g_PMLSpeciesNamesResident = NULL;
+MessageData *g_PMLSpeciesNamesResident = NULL;
 #pragma explicit_zero_data reset
 
 void PML_SpeciesNamesResidentInit(HeapID heapId) {

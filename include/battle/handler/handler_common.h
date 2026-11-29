@@ -8,16 +8,16 @@
 #include "struct_decls.h"
 
 BOOL IsEventTargetMon(u32 monId);
-BOOL IsMonLastInTurnOrder(BtlServerFlow *flow, u8 monId);
+BOOL IsMonLastInTurnOrder(BattleServerFlow *flow, u8 monId);
 BOOL GiratinaArceusGenesectItemCheck(u16 species, u16 item);
-BOOL IsItemUnremovable(BtlServerFlow *flow, u8 monId);
-BOOL IsWildOpponent(BtlServerFlow *flow, u8 monId);
-BOOL IsItemSwapBlocked(BtlServerFlow *flow, u8 monId, u8 otherId);
-void CommonMagicCoatCheckMoveEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-void CommonMagicCoatWait(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-void CommonMoveProtectedMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+BOOL IsItemUnremovable(BattleServerFlow *flow, u8 monId);
+BOOL IsWildOpponent(BattleServerFlow *flow, u8 monId);
+BOOL IsItemSwapBlocked(BattleServerFlow *flow, u8 monId, u8 otherId);
+void CommonMagicCoatCheckMoveEffect(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+void CommonMagicCoatWait(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+void CommonMoveProtectedMessage(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 void MultiplyBasePower(u32 factor);
-void CommonRunCalculationSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-BOOL CommonCheckRunMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId);
+void CommonRunCalculationSkip(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+BOOL CommonCheckRunMessage(BattleEventItem *item, BattleServerFlow *flow, u8 monId);
 
 #endif // POKEBW2_BATTLE_HANDLER_HANDLER_COMMON_H

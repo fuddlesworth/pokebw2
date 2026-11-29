@@ -289,7 +289,7 @@ GameEvent *eventMakeFunction(GameSystem *gsys, void *data) {
     return EventMake_Create(gsys, args->setup, args->players, args->markNetErrShown);
 }
 
-GameEvent *EventMake_Create(GameSystem *gsys, BtlSetup *setup, BattlePlayers *players, u32 markNetErrShown) {
+GameEvent *EventMake_Create(GameSystem *gsys, BattleSetup *setup, BattlePlayers *players, u32 markNetErrShown) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMake_Callback, sizeof(EventMakeWork));
     EventMakeWork *work = GameEvent_GetData(event);
 

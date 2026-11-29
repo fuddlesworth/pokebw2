@@ -127,7 +127,7 @@ typedef struct {
     MonolithTextActor receiveButton;
     CellActor *arrowUp;
     CellActor *arrowDown;
-    MsgData *messagePowerNames;
+    MessageData *messagePowerNames;
     // Each row of the list drawn into a bitmap, its pass power and whether it can't be received
     GFLBitmap *listBitmaps[MONOLITH_POWER_LIST_MAX];
     u32 ids[MONOLITH_POWER_LIST_MAX];
@@ -135,9 +135,9 @@ typedef struct {
     u8 count;
     u8 drawnCount;
     // The message window and the title's
-    BmpWin *windows[2];
+    BmpWindow *windows[2];
     PrintWindow titlePrint;
-    StrBuf *messageString;
+    StringBuf *messageString;
     PrintStream *print_stream;
     MonolithReturnButton returnButton;
     // The actors that show the rows on the screen
@@ -164,7 +164,7 @@ typedef struct {
     int returnSlot;
     u32 unk3D4;
     KeyCursor *keyCursor;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenu *app_menu_work;
 } MonolithPowerWork;
 
@@ -317,7 +317,7 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *da
     int hit;
     BOOL yes;
     u32 pos;
-    GameCommSys *comm;
+    GameCommSystem *comm;
 
     GSYS_GetGameCommSystem(screen->param->gsys);
     MonolithTool_UpdatePanel(screen, PALFADE_BUFFER_SUB_BG);
@@ -654,7 +654,7 @@ static void MonolithPower_FreeWindows(MonolithPowerWork *mpw) {
 }
 
 static void MonolithPower_DrawTitle(MonolithScreenParam *screen, MonolithPowerWork *mpw) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 35);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 35);
     MonolithWork *work = screen->work;
 
     PrintWindow_PrintNoColor(&mpw->titlePrint, work->printQueue, 24, 4, str, work->font);
@@ -673,7 +673,7 @@ static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *work
 }
 
 static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *work, u32 messageId) {
-    StrBuf *str;
+    StringBuf *str;
 
     GFL_ASSERT(mpw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
@@ -762,7 +762,7 @@ static void MonolithPower_FreeList(MonolithPowerWork *mpw) {
 // Draws the names of the list into their bitmaps, at most 100 rows a frame; returns whether all are drawn
 static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *work) {
     int drawn = 0;
-    StrBuf *str = GFL_StringBufCreate(32, HEAPID_MONOLITH);
+    StringBuf *str = GFL_StringBufCreate(32, HEAPID_MONOLITH);
     int i;
 
     for (i = mpw->drawnCount; i < mpw->count; i++) {
@@ -1210,7 +1210,7 @@ static int MonolithPower_FindPower(MonolithPowerWork *mpw, u32 passPower) {
 }
 
 static void MonolithPower_RedrawRow(MonolithScreenParam *screen, MonolithPowerWork *mpw, int index) {
-    StrBuf *str = GFL_StringBufCreate(32, HEAPID_MONOLITH);
+    StringBuf *str = GFL_StringBufCreate(32, HEAPID_MONOLITH);
 
     GFL_MessageDataLoadStringBuffer(mpw->messagePowerNames, mpw->ids[index], str);
     GFL_TextRendererDrawToBitmapEx(mpw->listBitmaps[index], 0, 0, str, screen->work->font,

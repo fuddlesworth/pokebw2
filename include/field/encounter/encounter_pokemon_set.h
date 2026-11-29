@@ -27,7 +27,7 @@ enum {
 // What an encounter knows of the player's lead Pokémon and how it rolls the wild ones
 typedef struct {
     GameData *gameData;
-    EncountSave *encounterSave;
+    EncounterSave *encounterSave;
     int encounterType;
     u32 mode;
     u32 slotFunctionIndex;
@@ -100,7 +100,7 @@ enum {
 
 void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int encounterType, u32 mode, u16 weather);
 u32 FieldEncounter_CalculationEncounterRate(EncounterManager *manager, GameData *gameData, u32 rate);
-int FieldEncounter_GenWilds(EncData *encounterData, EncounterManager *manager, u16 zoneId, WildPkmParam *params);
+int FieldEncounter_GenWilds(EncounterData *encounterData, EncounterManager *manager, u16 zoneId, WildPkmParam *params);
 RoamingPkm *FieldEncounter_RndCheckRoaming(EncounterManager *manager, u32 zoneId);
 // What FieldEncounter_RndCheckNPokemon returns when none of N's Pokémon appears
 #define N_POKEMON_NONE 0xff

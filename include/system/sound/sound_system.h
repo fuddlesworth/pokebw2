@@ -114,7 +114,7 @@ void GFL_SoundStreamFadeStop(u32 frames);
 
 // The save's Chatot recording, which a cry of Chatot plays in place of its own
 typedef struct {
-    PerapVoice *chatter;
+    ChatotVoice *chatter;
 } PokemonVoiceChatterInfo;
 
 void PokemonVoice_CreateChatterInfo(PokemonVoiceChatterInfo *info);
@@ -167,7 +167,7 @@ BOOL SoundMicrophone_IsOverLimit(void);
 // 0 once the recording has started
 u32 SoundMicrophone_StartRecording(void (*callback)(u32 result, u32 *done), u32 *done);
 // Saves the recording as the Chatot's
-void SoundMicrophone_EncodeChatter(PerapVoice *chatter);
+void SoundMicrophone_EncodeChatter(ChatotVoice *chatter);
 
 // The BGM info archive: which interactive sound subsystem each BGM uses (ISS_SUBSYSTEM_*), or 0 for none
 BGMInfo *BGMInfo_Create(HeapID heapId);

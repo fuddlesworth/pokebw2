@@ -45,15 +45,15 @@
 #include "system/zone/zone_field_light_status.h"
 
 // Built by BattleViewEffect_Create (swan's name), 0x34 bytes, copied into the work by the init
-struct BtlvEffectSetup {
-    u32 battleStyle;           // 0x00
-    u32 battleType;            // 0x04
-    BattleFieldEnv fieldEnv;   // 0x08
-    u16 trainerTypes[4];       // 0x18
-    BOOL multi;                // 0x20
-    BtlvScu *upperScreen;      // 0x24
-    BtlMainModule *mainModule; // 0x28
-    u16 studioMode;            // 0x2c  BTL_STUDIO_MODE_*, GetStudioMode's value
+struct BattleViewEffectSetup {
+    u32 battleStyle;                    // 0x00
+    u32 battleType;                     // 0x04
+    BattleFieldEnv fieldEnv;            // 0x08
+    u16 trainerTypes[4];                // 0x18
+    BOOL multi;                         // 0x20
+    BattleViewUpperScreen *upperScreen; // 0x24
+    BattleMainModule *mainModule;       // 0x28
+    u16 studioMode;                     // 0x2c  BTL_STUDIO_MODE_*, GetStudioMode's value
     u16 studioField;           // 0x2e  the scripted rules' unk24, read when studioMode != 0: a playback's field
     u32 alternateFieldVariant; // 0x30  BattleSetup_GetAlternateFieldVariant's value
 };
@@ -63,7 +63,7 @@ typedef void (*BattleViewEffectTaskCallback)(TCB *task);
 #define BATTLE_VIEW_EFFECT_TASK_MAX 32
 
 // The battle effect work, 0x254 bytes, allocated by the init and pointed to by sBattleViewEffect
-struct BtlvEffect {
+struct BattleViewEffect {
     TCBManager *tcbManager;                                                  // 0x000
     void *tcbManagerBuffer;                                                  // 0x004
     TCB *tasks[BATTLE_VIEW_EFFECT_TASK_MAX];                                 // 0x008
@@ -71,17 +71,17 @@ struct BtlvEffect {
     u32 taskGroups[BATTLE_VIEW_EFFECT_TASK_MAX];                             // 0x108
     VM *effectVM;                                                            // 0x188
     PaletteFade *paletteFade;                                                // 0x18c
-    BtlvMcss *multiCellSprite;                                               // 0x190
-    BtlvStage *stage;                                                        // 0x194
-    BtlvField *field;                                                        // 0x198
-    BtlvCamera *camera;                                                      // 0x19c
-    BtlvClact *cellActor;                                                    // 0x1a0
-    BtlvGauge *gauge;                                                        // 0x1a4
-    BtlvBGauge *ballGauges[2];                                               // 0x1a8  by side
-    BtlvTimer *timer;                                                        // 0x1b0
-    BtlvBg *bg;                                                              // 0x1b4
+    BattleViewMultiCellSprite *multiCellSprite;                              // 0x190
+    BattleViewStage *stage;                                                  // 0x194
+    BattleViewField *field;                                                  // 0x198
+    BattleViewCamera *camera;                                                // 0x19c
+    BattleViewCellActor *cellActor;                                          // 0x1a0
+    BattleViewGauge *gauge;                                                  // 0x1a4
+    BattleViewBallGauge *ballGauges[2];                                      // 0x1a8  by side
+    BattleViewTimer *timer;                                                  // 0x1b0
+    BattleViewBg *bg;                                                        // 0x1b4
     TCB *vblankTask;                                                         // 0x1b8
-    BtlvEffectSetup setup;                                                   // 0x1bc
+    BattleViewEffectSetup setup;                                             // 0x1bc
     BOOL executing;                                                          // 0x1f0
     // 0x1f4
     u32 damageTasks : 8; // bits 0-7: one per view position
@@ -183,8 +183,8 @@ enum {
     ROTATE_SEQUENCE_WAIT_ANIMATION = 2,
 };
 
-static u32 BattleViewEffect_GetStudioMode(BtlMainModule *mainModule);
-static u32 BattleViewEffect_GetAlternateFieldVariant(BtlMainModule *mainModule);
+static u32 BattleViewEffect_GetStudioMode(BattleMainModule *mainModule);
+static u32 BattleViewEffect_GetAlternateFieldVariant(BattleMainModule *mainModule);
 static void BattleViewEffect_Stop(void);
 static void BattleViewEffect_GetZoomCameraPositionTarget(u32 viewPosition, VecFx32 *camPos, VecFx32 *camTarget);
 static int BattleViewEffect_FindTask(TCB *tcb);
@@ -212,27 +212,27 @@ static u8 sStudioMovieShadows[] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1,
 };
 
-static BtlvEffect *sBattleViewEffect;
+static BattleViewEffect *sBattleViewEffect;
 
-static u32 BattleViewEffect_GetStudioMode(BtlMainModule *mainModule) {
+static u32 BattleViewEffect_GetStudioMode(BattleMainModule *mainModule) {
     if (mainModule != NULL) {
         return GetStudioMode(mainModule);
     }
     return BTL_STUDIO_MODE_NONE;
 }
 
-static u32 BattleViewEffect_GetAlternateFieldVariant(BtlMainModule *mainModule) {
+static u32 BattleViewEffect_GetAlternateFieldVariant(BattleMainModule *mainModule) {
     if (mainModule != NULL) {
         return BattleSetup_GetAlternateFieldVariant(mainModule);
     }
     return 0;
 }
 
-BtlvEffectSetup *BattleViewEffect_Create(u32 battleStyle, u32 battleType, const BattleFieldEnv *fieldEnv, BOOL multi,
-                                         const u16 *trainerTypes, BtlMainModule *mainModule, BtlvScu *upperScreen,
-                                         HeapID heapId) {
-    BtlvEffectSetup *setup =
-        GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BtlvEffectSetup), FALSE, "btlv_effect.c", 0x107);
+BattleViewEffectSetup *BattleViewEffect_Create(u32 battleStyle, u32 battleType, const BattleFieldEnv *fieldEnv,
+                                               BOOL multi, const u16 *trainerTypes, BattleMainModule *mainModule,
+                                               BattleViewUpperScreen *upperScreen, HeapID heapId) {
+    BattleViewEffectSetup *setup =
+        GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BattleViewEffectSetup), FALSE, "btlv_effect.c", 0x107);
     int i;
 
     setup->battleStyle = battleStyle;
@@ -252,7 +252,8 @@ BtlvEffectSetup *BattleViewEffect_Create(u32 battleStyle, u32 battleType, const 
     return setup;
 }
 
-BtlvEffectSetup *BattleViewEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *upperScreen, HeapID heapId) {
+BattleViewEffectSetup *BattleViewEffect_CreateSetup(BattleMainModule *mainModule, BattleViewUpperScreen *upperScreen,
+                                                    HeapID heapId) {
     u16 trainerTypes[4];
     u32 i;
 
@@ -283,12 +284,12 @@ BtlvEffectSetup *BattleViewEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu
 
 // `setup` isn't `const`: with it, the loads from `setup` move above the stack-argument stores of BattleViewStage_Create
 // and FieldLightStatus_Get
-void BattleViewEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId) {
+void BattleViewEffect_Init(BattleViewEffectSetup *setup, Font *font, HeapID heapId) {
     BattleViewEffectBgData *bgData;
     u8 season;
     int i;
 
-    sBattleViewEffect = GFL_HeapAllocate(heapId, sizeof(BtlvEffect), TRUE, "btlv_effect.c", 0x15c);
+    sBattleViewEffect = GFL_HeapAllocate(heapId, sizeof(BattleViewEffect), TRUE, "btlv_effect.c", 0x15c);
     sBattleViewEffect->setup = *setup;
     sBattleViewEffect->heapId = heapId;
     sBattleViewEffect->tcbManagerBuffer = GFL_HeapAllocate(
@@ -696,7 +697,7 @@ void BattleViewEffect_SetPokemonAnimSpeed(u8 viewPosition, fx32 speed) {
     BattleViewMultiCellSprite_SetAnimSpeed(sBattleViewEffect->multiCellSprite, viewPosition, speed);
 }
 
-void BattleViewEffect_AddGauge(BtlMainModule *mainModule, BattleMon *mon, u32 viewPosition) {
+void BattleViewEffect_AddGauge(BattleMainModule *mainModule, BattleMon *mon, u32 viewPosition) {
     switch (sBattleViewEffect->setup.battleStyle) {
     case BTL_STYLE_TRIPLE:
         BattleViewGauge_SetBattleMon(sBattleViewEffect->gauge, mainModule, mon, BTL_STYLE_TRIPLE, viewPosition);
@@ -710,7 +711,7 @@ void BattleViewEffect_AddGauge(BtlMainModule *mainModule, BattleMon *mon, u32 vi
     }
 }
 
-void BattleViewEffect_AddGaugeByPkm(PokeDexSave *pokedex, PartyPkm *pkm, u32 viewPosition) {
+void BattleViewEffect_AddGaugeByPkm(PokemonDexSave *pokedex, PartyPkm *pkm, u32 viewPosition) {
     switch (sBattleViewEffect->setup.battleStyle) {
     case BTL_STYLE_TRIPLE:
         BattleViewGauge_SetPartyPkm(sBattleViewEffect->gauge, pokedex, pkm, BTL_STYLE_TRIPLE, viewPosition);
@@ -780,16 +781,16 @@ BOOL BattleViewEffect_GetGaugeStatus(u32 viewPosition, u32 *color, u32 *status) 
     return BattleViewGauge_GetStatus(sBattleViewEffect->gauge, viewPosition, color, status);
 }
 
-void BattleViewEffect_AddBallGauge(const BattleViewBGaugeParam *param) {
-    sBattleViewEffect->ballGauges[param->side] = BattleViewBGauge_Create(param, sBattleViewEffect->heapId);
+void BattleViewEffect_AddBallGauge(const BattleViewBallGaugeParam *param) {
+    sBattleViewEffect->ballGauges[param->side] = BattleViewBallGauge_Create(param, sBattleViewEffect->heapId);
 }
 
 void BattleViewEffect_DelBallGauge(u32 side) {
-    BattleViewBGauge_Delete(sBattleViewEffect->ballGauges[side]);
+    BattleViewBallGauge_Delete(sBattleViewEffect->ballGauges[side]);
 }
 
 BOOL BattleViewEffect_IsBallGaugeBusy(u32 side) {
-    return BattleViewBGauge_IsBusy(sBattleViewEffect->ballGauges[side]);
+    return BattleViewBallGauge_IsBusy(sBattleViewEffect->ballGauges[side]);
 }
 
 void BattleViewEffect_StartPaletteFade(u32 target, u8 evy, u8 targetEvy, u8 wait, u16 color) {
@@ -944,23 +945,23 @@ static void BattleViewEffect_GetZoomCameraPositionTarget(u32 viewPosition, VecFx
     camTarget->y += FX32_CONST(2);
 }
 
-BtlvEffect *BattleViewEffect_GetWork(void) {
+BattleViewEffect *BattleViewEffect_GetWork(void) {
     return sBattleViewEffect;
 }
 
-BtlvCamera *BattleViewEffect_GetCamera(void) {
+BattleViewCamera *BattleViewEffect_GetCamera(void) {
     return sBattleViewEffect->camera;
 }
 
-BtlvMcss *BattleViewEffect_GetMultiCellSprite(void) {
+BattleViewMultiCellSprite *BattleViewEffect_GetMultiCellSprite(void) {
     return sBattleViewEffect->multiCellSprite;
 }
 
-BtlvStage *BattleViewEffect_GetStage(void) {
+BattleViewStage *BattleViewEffect_GetStage(void) {
     return sBattleViewEffect->stage;
 }
 
-BtlvGauge *BattleViewEffect_GetGauge(void) {
+BattleViewGauge *BattleViewEffect_GetGauge(void) {
     return sBattleViewEffect->gauge;
 }
 
@@ -976,11 +977,11 @@ PaletteFade *BattleViewEffect_GetPaletteFade(void) {
     return sBattleViewEffect->paletteFade;
 }
 
-BtlvClact *BattleViewEffect_GetCellActor(void) {
+BattleViewCellActor *BattleViewEffect_GetCellActor(void) {
     return sBattleViewEffect->cellActor;
 }
 
-BtlvBg *BattleViewEffect_GetBg(void) {
+BattleViewBg *BattleViewEffect_GetBg(void) {
     return sBattleViewEffect->bg;
 }
 
@@ -1000,11 +1001,11 @@ u16 BattleViewEffect_GetTrainerType(u32 pos) {
     return sBattleViewEffect->setup.trainerTypes[pos];
 }
 
-BtlMainModule *BattleViewEffect_GetMainModule(void) {
+BattleMainModule *BattleViewEffect_GetMainModule(void) {
     return sBattleViewEffect->setup.mainModule;
 }
 
-BtlvScu *BattleViewEffect_GetUpperScreen(void) {
+BattleViewUpperScreen *BattleViewEffect_GetUpperScreen(void) {
     return sBattleViewEffect->setup.upperScreen;
 }
 

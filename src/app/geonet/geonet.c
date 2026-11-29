@@ -190,7 +190,7 @@ typedef struct {
 } GeonetWindowSetup;
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     PrintWindow print;
 } GeonetWindow;
 
@@ -223,16 +223,16 @@ typedef struct {
     UnityTowerSurveySave *survey;
     u32 placeCount;
     GeonetPlace places[PLACE_MAX];
-    BmpWin *listWindow;
+    BmpWindow *listWindow;
     GeonetWindow windows[WINDOW_COUNT];
     BmpMenuList *list;
     ListMenuOption *options;
     BmpMenu *yesNumber;
-    AppTaskMenuRes *buttonResource;
-    AppTaskMenuWin *buttons[BUTTON_COUNT];
-    StrBuf *buttonText[BUTTON_COUNT];
+    AppTaskMenuResource *buttonResource;
+    AppTaskMenuWindow *buttons[BUTTON_COUNT];
+    StringBuf *buttonText[BUTTON_COUNT];
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintStream *stream;
     PrintWindow listPrint;
     PrintQueue *queue;
@@ -241,7 +241,7 @@ typedef struct {
     AppTaskMenuItem buttonItems[BUTTON_COUNT];
     TCBExManager *tcbManager;
     WordSet *wordSet;
-    StrBuf *message;
+    StringBuf *message;
     int messageState;
     u8 unusedC0B4[0x228];
     VecFx32 translation;
@@ -302,13 +302,13 @@ static u32 Geonet_GetSubdividedIndex(u32 country);
 static void Geonet_ReadTouch(GeonetWork *work);
 static void Geonet_GetTouchMove(GeonetWork *work, int previousX, int previousY, int *keysX, int *moveX, int *keysY,
                                 int *moveY);
-static BmpWin *Geonet_CreateWindow(const GeonetWindowSetup *setup, int show);
+static BmpWindow *Geonet_CreateWindow(const GeonetWindowSetup *setup, int show);
 static void Geonet_LoadBG(GeonetWork *work, ArcTool *arc);
 static void Geonet_InitButtons(GeonetWork *work);
 static void Geonet_CreateButton(GeonetWork *work, int button);
 static void Geonet_FreeButton(GeonetWork *work, int button);
 static void Geonet_FreeBG(GeonetWork *work);
-static void Geonet_Print(GeonetWork *work, PrintWindow *print, BmpWin *window, StrBuf *stringBuffer, u8 x, u8 y);
+static void Geonet_Print(GeonetWork *work, PrintWindow *print, BmpWindow *window, StringBuf *stringBuffer, u8 x, u8 y);
 static BOOL Geonet_PrintMessage(GeonetWork *work, u32 message, BOOL close);
 static void Geonet_ListCursorCallback(BmpMenuList *list, s32 value, u8 init);
 static void Geonet_CreateMenu(GeonetWork *work, const GeonetWindowSetup *setup, const BmpMenuListHeader *header,
@@ -335,7 +335,7 @@ static void Geonet_GetPlaceRotation(MtxFx33 *mtx, const VecFx32 *rotation);
 static BOOL Geonet_Rotate(GeonetWork *work, u32 pressed, u32 held);
 static BOOL Geonet_MoveCamera(GeonetWork *work);
 static void Geonet_Draw(GeonetWork *work);
-static BOOL Geonet_LoadPlaceNames(u32 country, u32 region, StrBuf *countryName, StrBuf *regionName, int heapId);
+static BOOL Geonet_LoadPlaceNames(u32 country, u32 region, StringBuf *countryName, StringBuf *regionName, int heapId);
 static BOOL Geonet_IsSubdivided(u32 country);
 static void Geonet_WrapAngles(GeonetAngles *angles);
 static u32 Geonet_GetDistance(const GeonetAngles *a, const GeonetAngles *b);
@@ -1047,8 +1047,8 @@ static void Geonet_GetTouchMove(GeonetWork *work, int previousX, int previousY, 
     *moveY = y & 0x3f;
 }
 
-static BmpWin *Geonet_CreateWindow(const GeonetWindowSetup *setup, int show) {
-    BmpWin *window =
+static BmpWindow *Geonet_CreateWindow(const GeonetWindowSetup *setup, int show) {
+    BmpWindow *window =
         BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
@@ -1139,7 +1139,7 @@ static void Geonet_FreeBG(GeonetWork *work) {
     GFL_TextRndUpdateColorIndexLUT(work->textColors[0], work->textColors[1], work->textColors[2]);
 }
 
-static void Geonet_Print(GeonetWork *work, PrintWindow *print, BmpWin *window, StrBuf *stringBuffer, u8 x, u8 y) {
+static void Geonet_Print(GeonetWork *work, PrintWindow *print, BmpWindow *window, StringBuf *stringBuffer, u8 x, u8 y) {
     PrintWindow_Init(print, window);
     PrintWindow_PrintNoColor(print, work->queue, x, y, stringBuffer, work->font);
 }
@@ -1246,7 +1246,7 @@ static void Geonet_CreateList(GeonetWork *work, const BmpMenuListHeader *header,
 
 static void Geonet_CreateCountryList(GeonetWork *work, const GeonetWindowSetup *setup, const BmpMenuListHeader *header,
                                      u32 textBank) {
-    MsgData *messageData;
+    MessageData *messageData;
     int count;
     int i;
 
@@ -1264,7 +1264,7 @@ static void Geonet_CreateCountryList(GeonetWork *work, const GeonetWindowSetup *
 
 static void Geonet_CreateRegionList(GeonetWork *work, const GeonetWindowSetup *setup, const BmpMenuListHeader *header,
                                     u32 textBank, const u8 *order, u32 count) {
-    MsgData *messageData;
+    MessageData *messageData;
     u32 i;
 
     work->listWindow = Geonet_CreateWindow(setup, TRUE);
@@ -1285,8 +1285,8 @@ static void Geonet_FreeList(GeonetWork *work) {
 }
 
 static void Geonet_ShowRegisteredPlace(GeonetWork *work) {
-    StrBuf *stringBuffer = GFL_StringBufCreate(0x400, work->heapId);
-    StrBuf *format = GFL_StringBufCreate(0x400, work->heapId);
+    StringBuf *stringBuffer = GFL_StringBufCreate(0x400, work->heapId);
+    StringBuf *format = GFL_StringBufCreate(0x400, work->heapId);
 
     work->windows[WINDOW_PLACE].window = Geonet_CreateWindow(&sGeonetPlaceWindow, TRUE);
     loadCountryToStringBuffer(work->wordSet, 0, work->myCountry);
@@ -1301,8 +1301,8 @@ static void Geonet_ShowRegisteredPlace(GeonetWork *work) {
 }
 
 static void Geonet_ShowSelectedPlace(GeonetWork *work, u32 country, u32 region) {
-    StrBuf *countryName = GFL_StringBufCreate(64, work->heapId);
-    StrBuf *regionName = GFL_StringBufCreate(64, work->heapId);
+    StringBuf *countryName = GFL_StringBufCreate(64, work->heapId);
+    StringBuf *regionName = GFL_StringBufCreate(64, work->heapId);
 
     work->windows[WINDOW_PLACE].window = Geonet_CreateWindow(&sGeonetPlaceWindow, TRUE);
     Geonet_LoadPlaceNames(country, region, countryName, regionName, work->heapId);
@@ -1388,15 +1388,15 @@ static void Geonet_UpdateInfo(GeonetWork *work) {
     u32 index;
 
     if (work->infoMode == FALSE) {
-        StrBuf *stringBuffer = GFL_StringBufCreate(0x400, work->heapId);
+        StringBuf *stringBuffer = GFL_StringBufCreate(0x400, work->heapId);
 
         GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO].window), 15);
         GFL_MessageDataLoadStringBuffer(work->messageData, Geonet_Text_DisplayRegisteredLocationsLine, stringBuffer);
         Geonet_Print(work, &work->windows[WINDOW_INFO].print, work->windows[WINDOW_INFO].window, stringBuffer, 0, 0);
         GFL_StringBufFree(stringBuffer);
     } else if (Geonet_FindNearestPlace(work, &index)) {
-        StrBuf *countryName = GFL_StringBufCreate(64, work->heapId);
-        StrBuf *regionName = GFL_StringBufCreate(64, work->heapId);
+        StringBuf *countryName = GFL_StringBufCreate(64, work->heapId);
+        StringBuf *regionName = GFL_StringBufCreate(64, work->heapId);
 
         GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO].window), 15);
         Geonet_LoadPlaceNames(work->places[index].country, work->places[index].region, countryName, regionName,
@@ -1697,10 +1697,10 @@ static void Geonet_Draw(GeonetWork *work) {
 }
 
 // Loads the names of a country and of its region. Returns whether the country has regions
-static BOOL Geonet_LoadPlaceNames(u32 country, u32 region, StrBuf *countryName, StrBuf *regionName, int heapId) {
+static BOOL Geonet_LoadPlaceNames(u32 country, u32 region, StringBuf *countryName, StringBuf *regionName, int heapId) {
     u32 subdivided = Geonet_GetSubdividedIndex(country);
     BOOL hasRegions = FALSE;
-    MsgData *messageData;
+    MessageData *messageData;
 
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, heapId);
     GFL_MessageDataLoadStringBuffer(messageData, country, countryName);

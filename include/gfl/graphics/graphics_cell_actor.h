@@ -122,8 +122,8 @@ typedef struct CellActorCellAnimResource CellActorCellAnimResource;
 typedef struct CellActorTransferTask CellActorTransferTask;
 
 typedef struct {
-    VRAMMan *vramManagerMain;
-    VRAMMan *vramManagerSub;
+    VRAMManager *vramManagerMain;
+    VRAMManager *vramManagerSub;
     CellActorCharResource *chars;
     CellActorPlttResource *pltts;
     CellActorCellAnimResource *cellAnims;

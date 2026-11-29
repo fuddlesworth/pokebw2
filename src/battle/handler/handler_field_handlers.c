@@ -11,21 +11,21 @@ typedef struct FieldEffectEventAddEntry {
 } FieldEffectEventAddEntry;
 
 static const BattleEventHandlerEntry *EventAddFieldWeather(u32 *numberHandlers);
-static void HandlerFieldWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFieldWeather(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFieldTrickRoom(u32 *numberHandlers);
-static void HandlerFieldTrickRoom(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFieldTrickRoom(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFieldGravity(u32 *numberHandlers);
-static void HandlerFieldGravityAccuracy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void HandlerFieldGravityGrounded(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFieldGravityAccuracy(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFieldGravityGrounded(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFieldWaterSport(u32 *numberHandlers);
-static void HandlerFieldWaterSport(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFieldWaterSport(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFieldMudSport(u32 *numberHandlers);
-static void HandlerFieldMudSport(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFieldMudSport(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFieldWonderRoom(u32 *numberHandlers);
-static void HandlerFieldWonderRoom(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFieldWonderRoom(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 static const BattleEventHandlerEntry *EventAddFieldImprison(u32 *numberHandlers);
 static const BattleEventHandlerEntry *EventAddFieldMagicRoom(u32 *numberHandlers);
-static void HandlerFieldMagicRoom(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+static void HandlerFieldMagicRoom(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work);
 
 // Each field effect and the function that returns its handlers
 static const FieldEffectEventAddEntry sFieldEffectEventAddTable[] = {
@@ -62,7 +62,7 @@ static const BattleEventHandlerEntry *EventAddFieldWeather(u32 *numberHandlers) 
     return sHandlersFieldWeather;
 }
 
-static void HandlerFieldWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFieldWeather(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
 }
 
 static const BattleEventHandlerEntry sHandlersFieldTrickRoom[] = {
@@ -75,7 +75,7 @@ static const BattleEventHandlerEntry *EventAddFieldTrickRoom(u32 *numberHandlers
 }
 
 // Reverses the turn order
-static void HandlerFieldTrickRoom(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFieldTrickRoom(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleEventVar_RewriteValue(BATTLE_EVAR_TRICK_ROOM_FLAG, TRUE);
 }
 
@@ -90,12 +90,12 @@ static const BattleEventHandlerEntry *EventAddFieldGravity(u32 *numberHandlers) 
 }
 
 // Raises accuracy by 5/3 (the ratio is in 4096ths)
-static void HandlerFieldGravityAccuracy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFieldGravityAccuracy(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x1ab8);
 }
 
 // Lets Ground moves hit Pokémon in the air
-static void HandlerFieldGravityGrounded(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFieldGravityGrounded(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_GROUND) {
         BattleEventVar_RewriteValue(0x4b, TRUE);
     }
@@ -111,7 +111,7 @@ static const BattleEventHandlerEntry *EventAddFieldWaterSport(u32 *numberHandler
 }
 
 // Weakens Fire moves to 0x548/4096 (about a third)
-static void HandlerFieldWaterSport(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFieldWaterSport(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_FIRE) {
         BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, 0x548);
     }
@@ -127,7 +127,7 @@ static const BattleEventHandlerEntry *EventAddFieldMudSport(u32 *numberHandlers)
 }
 
 // Weakens Electric moves to 0x548/4096 (about a third)
-static void HandlerFieldMudSport(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFieldMudSport(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_ELECTRIC) {
         BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, 0x548);
     }
@@ -143,7 +143,7 @@ static const BattleEventHandlerEntry *EventAddFieldWonderRoom(u32 *numberHandler
 }
 
 // Swaps Defense and Special Defense
-static void HandlerFieldWonderRoom(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFieldWonderRoom(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
     BattleEventVar_RewriteValue(BATTLE_EVAR_DEFENSE_SWAP_COUNT,
                                 BattleEventVar_GetValue(BATTLE_EVAR_DEFENSE_SWAP_COUNT) + 1);
 }
@@ -167,5 +167,5 @@ static const BattleEventHandlerEntry *EventAddFieldMagicRoom(u32 *numberHandlers
     return sHandlersFieldMagicRoom;
 }
 
-static void HandlerFieldMagicRoom(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+static void HandlerFieldMagicRoom(BattleEventItem *item, BattleServerFlow *flow, u8 monId, s32 *work) {
 }

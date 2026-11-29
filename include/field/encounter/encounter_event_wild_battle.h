@@ -15,6 +15,6 @@ enum {
     ENCOUNTER_MODE_FISHING = 4,
 };
 
-GameEvent *EventWildBattleCall_CreateRandom(EncountSystem *encounterSystem, u32 mode);
+GameEvent *EventWildBattleCall_CreateRandom(EncounterSystem *encounterSystem, u32 mode);
 
 #endif // POKEBW2_FIELD_ENCOUNTER_ENCOUNTER_EVENT_WILD_BATTLE_H

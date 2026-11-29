@@ -28,7 +28,7 @@
 #include "system/zone/zone_data.h"
 
 BOOL CheckGetPartyPokemon(FieldScriptEnv *env, u32 index, PartyPkm **pkm) {
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     BOOL found;
 
     if (index < PokemonParty_GetPkmCount(party)) {
@@ -245,7 +245,7 @@ BOOL ScriptCommand_Pokemon_PokemonPartyGetForme(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_Pokemon_PokemonPartyGetMemberByType(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 kind = ScriptReadAny(vm, env);
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     u16 index;
 
     switch (kind) {
@@ -266,7 +266,7 @@ BOOL ScriptCommand_Pokemon_PokemonPartyGetMemberByType(VM *vm, FieldScriptEnv *e
 BOOL ScriptCommand_Pokemon_PokemonPartyGetCount(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 kind = ScriptReadAny(vm, env);
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     int count;
 
     switch (kind) {
@@ -305,7 +305,7 @@ BOOL ScriptCommand_Pokemon_PokemonPartyGetCount(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_Pokemon_PokemonPartyGetCountBySpecies(VM *vm, FieldScriptEnv *env) {
     u16 species = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     u16 partyCount = PokemonParty_GetPkmCount(party);
     u16 count = 0;
     int i;
@@ -366,7 +366,7 @@ BOOL ScriptCommand_Pokemon_PokemonPartyFindBySpecies(VM *vm, FieldScriptEnv *env
     u16 species = ScriptReadAny(vm, env);
     u16 *found = ScriptReadVar(vm, env);
     u16 *indexOut = ScriptReadVar(vm, env);
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     u16 count = PokemonParty_GetPkmCount(party);
     int i;
 
@@ -408,7 +408,7 @@ BOOL ScriptCommand_Pokemon_PokemonPartyHasMove(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_Pokemon_PokemonPartyHasMoveAny(VM *vm, FieldScriptEnv *env) {
-    PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
+    PokemonParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     u16 *result = ScriptReadVar(vm, env);
     u16 move = ScriptReadAny(vm, env);
     int i;
@@ -512,7 +512,7 @@ BOOL ScriptCommand_Pokemon_PokemonPartyAddEx(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_Pokemon_PokemonPartyAddNPokemon(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     HeapID heapId;
-    PokeParty *party;
+    PokemonParty *party;
     PlayerInfo *playerInfo;
     u16 *result;
     u16 species;
@@ -636,8 +636,8 @@ BOOL ScriptCommand_Pokemon_PokemonPartyIsOriginGame(VM *vm, FieldScriptEnv *env)
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
     PartyPkm *pkm = NULL;
     HeapID heapId;
-    StrBuf *otName;
-    StrBuf *playerName;
+    StringBuf *otName;
+    StringBuf *playerName;
     u32 origin;
 
     if (!CheckGetPartyPokemon(env, index, &pkm)) {
@@ -888,13 +888,13 @@ BOOL ScriptCommand_Pokemon_BoxAddEx(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_Pokemon_PokemonPartyAddEgg(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     HeapID heapId;
-    PokeParty *party;
+    PokemonParty *party;
     PlayerInfo *playerInfo;
     u16 *result;
     u16 species;
     u16 form;
     PartyPkm *pkm;
-    StrBuf *name;
+    StringBuf *name;
     PersonalData *personal;
     u32 cycles;
 
@@ -963,7 +963,7 @@ BOOL GameData_AddBoxPkm(GameData *gameData, BoxPkmCreateParams *params) {
     BoxSaveAccessor *boxes;
     PartyPkm *pkm;
     BoxPkm *boxPkm;
-    PokeDexSave *dex;
+    PokemonDexSave *dex;
 
     boxes = GameData_GetBoxSaveAccessor(gameData);
     if ((int)howManyTotalPokesAreInBoxes(boxes) >= 720) {
@@ -979,10 +979,10 @@ BOOL GameData_AddBoxPkm(GameData *gameData, BoxPkmCreateParams *params) {
 }
 
 BOOL addPkmToParty(GameData *gameData, BoxPkmCreateParams *params) {
-    PokeParty *party;
+    PokemonParty *party;
     int capacity;
     PartyPkm *pkm;
-    PokeDexSave *dex;
+    PokemonDexSave *dex;
 
     party = GameData_GetParty(gameData);
     capacity = PokemonParty_GetCapacity(party);

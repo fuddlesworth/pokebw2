@@ -14,7 +14,7 @@ BOOL ScriptNative_WaitGameCommDisconnect(VM *vm, void *arg) {
     FieldScriptEnv *env = arg;
     GameSystem *gsys;
     ScriptWork *work;
-    GameCommSys *commSystem;
+    GameCommSystem *commSystem;
     void *data;
 
     gsys = FieldScriptEnv_GetGameSystem(env);
@@ -69,7 +69,7 @@ BOOL ScriptCommand_Network_GameCommTryBoot(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_Network_GameCommPause(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
-    GameCommSys *commSystem;
+    GameCommSystem *commSystem;
 
     gsys = FieldScriptEnv_GetGameSystem(env);
     commSystem = GSYS_GetGameCommSystem(gsys);

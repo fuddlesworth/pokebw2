@@ -105,8 +105,8 @@ typedef struct {
     u8 cursor;
     u32 question;
     Font *font;
-    BmpWin *questionWindow;
-    BmpWin *answerWindows[2];
+    BmpWindow *questionWindow;
+    BmpWindow *answerWindows[2];
     u16 cursorColorAngle;
     GXRgb cursorColor;
 } DebugGameStartWork;
@@ -117,7 +117,7 @@ static BOOL NewGame_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL Continue_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL Continue_Main(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL Continue_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static void NewGame_SetUpPlayer(PlayerInfo *info, StrBuf *name, u32 gender);
+static void NewGame_SetUpPlayer(PlayerInfo *info, StringBuf *name, u32 gender);
 static void NewGame_EraseOutsideKeys(SaveControl *save);
 static void NewGame_ImportOutsideData(SaveControl *save);
 static BOOL DebugGameStart_Init(GameProc *proc, u32 *state, void *param, void *work);
@@ -264,8 +264,8 @@ static BOOL NewGame_Init(GameProc *proc, u32 *state, void *param, void *data) {
 static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
     GameStartWork *work = data;
     BOOL procResult;
-    MsgData *messageData;
-    StrBuf *name;
+    MessageData *messageData;
+    StringBuf *name;
 
     SaveControlInterrupt_Update(work->saveTask);
     procResult = GFL_ProcManagerUpdate(work->procManager);
@@ -436,7 +436,7 @@ static BOOL Continue_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     return TRUE;
 }
 
-static void NewGame_SetUpPlayer(PlayerInfo *info, StrBuf *name, u32 gender) {
+static void NewGame_SetUpPlayer(PlayerInfo *info, StringBuf *name, u32 gender) {
     copyTrainerNameFromStringBuffer(info, name);
     setTrainerGender(info, gender);
     setIDAsUInt(info, GFL_RandomLCAlt(0xffffffff));
@@ -606,9 +606,9 @@ static void DebugGameStart_CreateBG(const BGSetup *setup, u8 bg) {
 // The question on the sub screen, and the two answers on the main screen. The messages are those of system message
 // file 363: the questions from 0, and their answers from 5, two to a question
 static void DebugGameStart_CreateWindows(DebugGameStartWork *work) {
-    MsgData *messageData =
+    MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START_DEBUG, HEAPID_DEBUG_GENDER_SELECT);
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     u8 i;
 
     work->cursor = 0;

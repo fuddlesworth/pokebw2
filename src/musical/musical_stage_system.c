@@ -11,7 +11,7 @@
 typedef struct {
     MusicalStageParam *param;
     // Overlay 209's stage
-    StaActing *stage;
+    StageActing *stage;
     // No code reads or writes it
     u32 unk8;
 } MusicalStageWork;
@@ -134,7 +134,7 @@ void MusicalStageParam_Free(MusicalStageParam *param) {
     GFL_HeapFree(param);
 }
 
-void MusicalStageParam_SetPlayerPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *pokemon) {
+void MusicalStageParam_SetPlayerPokemon(MusicalStageParam *param, u8 pos, MusicalPokemon *pokemon) {
     param->pokes[pos] = pokemon;
     param->pokes[pos]->owner = MUSICAL_POKEMON_OWNER_EVENT;
 }
@@ -146,13 +146,13 @@ void MusicalStageParam_CreateNpcPokemon(MusicalStageParam *param, u8 pos, u16 sp
     param->pokes[pos]->handPropUse = handPropUse;
 }
 
-void MusicalStageParam_SetCommPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *pokemon) {
+void MusicalStageParam_SetCommPokemon(MusicalStageParam *param, u8 pos, MusicalPokemon *pokemon) {
     param->pokes[pos] = pokemon;
     param->pokes[pos]->owner = MUSICAL_POKEMON_OWNER_COMM;
 }
 
 void MusicalStageParam_SetEquip(MusicalStageParam *param, u8 pos, u8 slot, u16 itemId, s16 rotation, u8 order) {
-    MusicalPoke *pokemon = param->pokes[pos];
+    MusicalPokemon *pokemon = param->pokes[pos];
 
     pokemon->equips[slot].itemId = itemId;
     pokemon->equips[slot].rotation = rotation;

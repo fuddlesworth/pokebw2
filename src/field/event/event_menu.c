@@ -88,7 +88,7 @@ GameEvent *EventFieldMenu_CreateUnionRoom(GameSystem *gsys, Field *field, u16 pa
 
 GameEventReturnCode EventFieldMenu_Callback(GameEvent *event, u32 *state, void *data) {
     FieldMenuWork *work = data;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     GameData *gameData;
     u32 selection;
     u32 returnSubscreen;

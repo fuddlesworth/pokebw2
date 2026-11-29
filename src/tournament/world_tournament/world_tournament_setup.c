@@ -17,7 +17,7 @@ static const u16 sMatchScoreMessages[] = { 8, 13, 18, 23, 28 };
 
 static void WorldTournamentSetup_SetEntrant(HeapID heapId, GameData *gameData, WorldTournamentSetupEntrant *dest,
                                             const WorldTournamentEntrant *entrant);
-static void WorldTournamentSetup_SetMatches(WbtSystem *sys, WorldTournamentSetup *setup);
+static void WorldTournamentSetup_SetMatches(WorldTournamentSystem *sys, WorldTournamentSetup *setup);
 static u8 WorldTournamentSetup_GetBillboardFace(u32 index);
 static void WorldTournamentSetup_LoadActorConfig(ArcTool *handle, u16 objCode, u8 *face, s16 *resourceIndex);
 
@@ -54,7 +54,7 @@ void WorldTournamentSetup_Free(WorldTournamentSetup *setup) {
     GFL_HeapFree(setup);
 }
 
-void WorldTournamentSetup_Load(GameSystem *gsys, WbtSystem *sys, WorldTournamentSetup *setup) {
+void WorldTournamentSetup_Load(GameSystem *gsys, WorldTournamentSystem *sys, WorldTournamentSetup *setup) {
     GameData *gameData = GSYS_GetGameData(gsys);
     MATHRandContext32 rand;
     int i;
@@ -100,7 +100,7 @@ static void WorldTournamentSetup_SetEntrant(HeapID heapId, GameData *gameData, W
     GFL_ArcToolFree(handle);
 }
 
-static void WorldTournamentSetup_SetMatches(WbtSystem *sys, WorldTournamentSetup *setup) {
+static void WorldTournamentSetup_SetMatches(WorldTournamentSystem *sys, WorldTournamentSetup *setup) {
     WorldTournamentMatch *match;
     WorldTournamentSetupMatch *dest;
     int i;

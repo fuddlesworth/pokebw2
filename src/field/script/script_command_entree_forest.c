@@ -66,7 +66,7 @@ typedef struct {
     PdcWork *pdcWork;
     EventPdcReturnParam *returnWork;
     PartyPkm *pkm;
-    BtlFieldStatus status;
+    BattleFieldStatus status;
     EntreeForestPokemon pokemon;
     u16 heapId;
     u16 *result;

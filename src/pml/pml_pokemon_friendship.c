@@ -57,7 +57,7 @@ void happinessAdd(PartyPkm *pkm, u16 zoneId, HeapID heapId) {
     happinessIncrement(pkm, sFriendshipDeltas[FRIENDSHIP_REASON_WALK], zoneId, heapId);
 }
 
-void FriendshipManagerCalculationParty(PokeParty *party, u16 zoneId, HeapID heapId) {
+void FriendshipManagerCalculationParty(PokemonParty *party, u16 zoneId, HeapID heapId) {
     int i;
 
     for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {

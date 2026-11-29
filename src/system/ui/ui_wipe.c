@@ -50,7 +50,7 @@ typedef struct {
     WipeScreen main;
     WipeScreen sub;
     WipeHBlank hblank;
-    WipeWnd wnd;
+    WipeWindow wnd;
     u16 active;
     // Whether each screen was left covered
     u8 mainCovered;
@@ -67,7 +67,7 @@ static BOOL WipeScreen_Call(WipeScreen *screen);
 static void Wipe_SetMode(int mode, WipeSystem *sys);
 static void Wipe_SetControl(WipeControl *control, u32 order, BOOL mainOn, BOOL subOn);
 static void WipeScreen_Init(WipeScreen *screen, u32 type, s32 division, s32 sync, s32 seq, void *work, s32 screenId,
-                            WipeWnd *wnd, WipeHBlank *hblank, u32 heapId, u16 color);
+                            WipeWindow *wnd, WipeHBlank *hblank, u32 heapId, u16 color);
 static void WipeHBlank_Init(WipeHBlank *hblank);
 static void WipeHBlank_Run(TCB *tcb, void *data);
 static void WipeHBlank_Add(WipeHBlank *hblank, void *work, WipeHBlankFunction func, int slot);
@@ -288,7 +288,7 @@ static void Wipe_SetControl(WipeControl *control, u32 order, BOOL mainOn, BOOL s
 }
 
 static void WipeScreen_Init(WipeScreen *screen, u32 type, s32 division, s32 sync, s32 seq, void *work, s32 screenId,
-                            WipeWnd *wnd, WipeHBlank *hblank, u32 heapId, u16 color) {
+                            WipeWindow *wnd, WipeHBlank *hblank, u32 heapId, u16 color) {
     screen->type = type;
     screen->division = division;
     screen->sync = sync;
@@ -436,5 +436,5 @@ static void Wipe_Clear(WipeSystem *sys) {
     MI_CpuFill8(&sys->main, 0, sizeof(WipeScreen));
     MI_CpuFill8(&sys->sub, 0, sizeof(WipeScreen));
     MI_CpuFill8(&sys->hblank, 0, sizeof(WipeHBlank));
-    MI_CpuFill8(&sys->wnd, 0, sizeof(WipeWnd));
+    MI_CpuFill8(&sys->wnd, 0, sizeof(WipeWindow));
 }

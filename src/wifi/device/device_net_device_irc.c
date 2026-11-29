@@ -7,7 +7,7 @@
 #include "irc/irc_link.h"
 #include "wifi/device/device_net_irc.h"
 
-static BOOL NetDevIrc_Init(HeapID heapId, GFLNetSys *sys, BOOL (*callback)(BOOL success), void *work);
+static BOOL NetDevIrc_Init(HeapID heapId, GFLNetSystem *sys, BOOL (*callback)(BOOL success), void *work);
 static BOOL NetDevIrc_Begin(void (*callback)(BOOL ok));
 static int NetDevIrc_Update(u16 connectBits);
 static BOOL NetDevIrc_ReturnTrue10(int a0, int a1);
@@ -31,7 +31,7 @@ static void NetDevIrc_StartLink(void);
 static void NetDevIrc_SetTimeoutSlot(int frames);
 static void NetDevIrc_SetPeerFilterSlot(GFLNetPeerFilter filter);
 
-static BOOL NetDevIrc_Init(HeapID heapId, GFLNetSys *sys, BOOL (*callback)(BOOL success), void *work) {
+static BOOL NetDevIrc_Init(HeapID heapId, GFLNetSystem *sys, BOOL (*callback)(BOOL success), void *work) {
     GFLNetInitData *init = GFL_NetGetInitData();
 
     NetIrc_Init(GFL_NetGetInitData()->irTimeout.frames, init->gameCommandBase);

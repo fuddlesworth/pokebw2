@@ -10,9 +10,9 @@
 #define GRID_CENTER(n) ((n) * FX32_CONST(16) + FX32_CONST(8))
 
 static void ActorSave_SaveActor(FieldActor *actor, FieldActorSaveEntry *entry);
-static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *entry, MMSys *system);
-static BOOL ActorSave_IterateSaveActor(const MMSys *system, FieldActor **actor, u32 *index);
-static FieldActor *ActorSave_IterateLoadActor(const MMSys *system);
+static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *entry, MMSystem *system);
+static BOOL ActorSave_IterateSaveActor(const MMSystem *system, FieldActor **actor, u32 *index);
+static FieldActor *ActorSave_IterateLoadActor(const MMSystem *system);
 
 u32 ActorSave_GetBlockSize(void) {
     return sizeof(FieldActorSave);
@@ -22,7 +22,7 @@ void ActorSave_Init(FieldActorSave *save) {
     MI_CpuFill8(save, 0, ActorSave_GetBlockSize());
 }
 
-void ActorSave_Save(MMSys *system, FieldActorSave *save) {
+void ActorSave_Save(MMSystem *system, FieldActorSave *save) {
     u32 index = 0;
     FieldActor *actor;
     FieldActorSaveEntry *entry = save->actors;
@@ -36,7 +36,7 @@ void ActorSave_Save(MMSys *system, FieldActorSave *save) {
     }
 }
 
-void ActorSave_Load(MMSys *system, FieldActorSave *save) {
+void ActorSave_Load(MMSystem *system, FieldActorSave *save) {
     u32 i;
     FieldActorSaveEntry *entry = save->actors;
 
@@ -92,7 +92,7 @@ static inline void ActorSave_SetActorPosition(FieldActor *actor, const FieldActo
     actor->wPosition = pos;
 }
 
-static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *entry, MMSys *system) {
+static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *entry, MMSystem *system) {
     const FieldActorConfig *config;
 
     MI_CpuFill8(actor, 0, sizeof(FieldActor));
@@ -142,7 +142,7 @@ static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *en
 }
 
 // Steps through the system's actors from *index, as field_actor.c's NextActor does
-static BOOL ActorSave_IterateSaveActor(const MMSys *system, FieldActor **actor, u32 *index) {
+static BOOL ActorSave_IterateSaveActor(const MMSystem *system, FieldActor **actor, u32 *index) {
     u32 limit = system->actorCapacity;
     FieldActor *candidate;
 
@@ -161,7 +161,7 @@ static BOOL ActorSave_IterateSaveActor(const MMSys *system, FieldActor **actor, 
 }
 
 // The first actor of the system that isn't in use, or NULL
-static FieldActor *ActorSave_IterateLoadActor(const MMSys *system) {
+static FieldActor *ActorSave_IterateLoadActor(const MMSystem *system) {
     int i = 0;
     int limit = system->actorCapacity;
     FieldActor *actor = system->actorHeap;

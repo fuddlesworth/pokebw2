@@ -53,8 +53,8 @@ struct KeySystemMessageWindow {
     PrintStream *stream;
     TCBExManager *tcbManager;
     WaitIcon *waitIcon;
-    BmpWin *window;
-    StrBuf *str;
+    BmpWindow *window;
+    StringBuf *str;
     // The low 5 bits are the background
     u16 color;
     u16 heapId;
@@ -78,7 +78,7 @@ struct KeySystemMessageWindowGroup {
 };
 
 struct KeySystemMenu {
-    BmpWin *window;
+    BmpWindow *window;
     PrintQueue *printQueue;
     PrintWindow printWindow;
     BmpMenuList *list;
@@ -139,7 +139,7 @@ struct KeySystemOamText {
     BOOL printing;
     KeySystemPosition pos;
     u32 align;
-    StrBuf *str;
+    StringBuf *str;
     BmpOamActor *actor;
     PrintQueue *printQueue;
 };
@@ -147,7 +147,7 @@ struct KeySystemOamText {
 struct KeySystemScrollList {
     FrameList *list;
     KeySystemScrollListSetup setup;
-    StrBuf *str;
+    StringBuf *str;
     BOOL started;
 };
 
@@ -162,7 +162,7 @@ struct KeySystemParticle {
 static void KeySystemMessageWindow_Print(KeySystemMessageWindow *p_work, u32 mode);
 static void KeySystemMessageWindow_SetPaletteNumber(KeySystemMessageWindow *win, u8 palette);
 static void KeySystem_CalculationTextPosition(u32 align, const KeySystemPosition *pos, GFLBitmap *bitmap,
-                                              const StrBuf *str, Font *font, KeySystemPosition *out);
+                                              const StringBuf *str, Font *font, KeySystemPosition *out);
 static KeySystemSequenceEntry *KeySystemSequence_GetEntry(KeySystemSequence *seq, int index);
 static void KeySystemScrollList_PrintItem(void *work, u32 index, PrintWindow *printWindow, s16 y, BOOL firstBG);
 static void KeySystemScrollList_Select(void *work, u32 index, BOOL moved);
@@ -279,12 +279,13 @@ void KeySystemMessageWindow_Update(KeySystemMessageWindow *win) {
     GFL_TCBExManagerUpdate(win->tcbManager);
 }
 
-void KeySystemMessageWindow_PrintMessage(KeySystemMessageWindow *win, MsgData *messageData, u32 messageId, u32 mode) {
+void KeySystemMessageWindow_PrintMessage(KeySystemMessageWindow *win, MessageData *messageData, u32 messageId,
+                                         u32 mode) {
     GFL_MessageDataLoadStringBuffer(messageData, messageId, win->str);
     KeySystemMessageWindow_Print(win, mode);
 }
 
-void KeySystemMessageWindow_PrintString(KeySystemMessageWindow *win, const StrBuf *str, u32 mode) {
+void KeySystemMessageWindow_PrintString(KeySystemMessageWindow *win, const StringBuf *str, u32 mode) {
     GFL_StringBufCopy(win->str, str);
     KeySystemMessageWindow_Print(win, mode);
 }
@@ -425,7 +426,7 @@ void KeySystemMessageWindow_CreateCursor(KeySystemMessageWindow *win) {
 }
 
 static void KeySystem_CalculationTextPosition(u32 align, const KeySystemPosition *pos, GFLBitmap *bitmap,
-                                              const StrBuf *str, Font *font, KeySystemPosition *out) {
+                                              const StringBuf *str, Font *font, KeySystemPosition *out) {
     u32 x;
     u32 y;
     s32 right;
@@ -461,7 +462,7 @@ static void KeySystem_CalculationTextPosition(u32 align, const KeySystemPosition
 
 KeySystemMessageWindowGroup *KeySystemMessageWindowGroup_Create(const KeySystemMessageWindowTemplate *templates,
                                                                 u16 count, u16 bg, u16 palette, Font *font,
-                                                                MsgData *messageData, HeapID heapId) {
+                                                                MessageData *messageData, HeapID heapId) {
     KeySystemMessageWindowGroup *group = GFL_HeapAllocate(
         heapId, sizeof(KeySystemMessageWindow *) * count + sizeof(u32), TRUE, "key_system_util.c", 605);
     u32 i;
@@ -914,7 +915,7 @@ void KeySystemScene_Abort(KeySystemScene *scene) {
 }
 
 KeySystemOamText *KeySystemOamText_Create(const CellActorSetup *setup, u16 width, u16 height, u32 palette,
-                                          u8 paletteOffset, u32 surface, BmpOamSys *oamSystem, HeapID heapId) {
+                                          u8 paletteOffset, u32 surface, BmpOamSystem *oamSystem, HeapID heapId) {
     KeySystemOamText *text = GFL_HeapAllocate(heapId, sizeof(KeySystemOamText), FALSE, "key_system_util.c", 1742);
     BmpOamActorSetup actorSetup;
 
@@ -944,7 +945,7 @@ void KeySystemOamText_Free(KeySystemOamText *text) {
     GFL_HeapFree(text);
 }
 
-void KeySystemOamText_Print(KeySystemOamText *text, MsgData *messageData, u32 messageId, Font *font) {
+void KeySystemOamText_Print(KeySystemOamText *text, MessageData *messageData, u32 messageId, Font *font) {
     KeySystemPosition pos;
 
     GFL_BitmapFill(text->bitmap, COLOR_BACKGROUND(text->color));
@@ -1242,9 +1243,9 @@ void KeySystem_BlendPalette(u32 type, u16 *dest, u16 angle, u32 palette, const u
     NNS_GfdRegisterNewVramTransferTask(type, palette * 32, dest, 32);
 }
 
-StrBuf *KeySystem_LoadFormattedString(WordSet *wordSet, MsgData *messageData, u32 messageId, HeapID heapId) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
-    StrBuf *dest = GFL_StringBufCreate(GFL_StringBufGetCharCount(src) * 2, heapId);
+StringBuf *KeySystem_LoadFormattedString(WordSet *wordSet, MessageData *messageData, u32 messageId, HeapID heapId) {
+    StringBuf *src = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+    StringBuf *dest = GFL_StringBufCreate(GFL_StringBufGetCharCount(src) * 2, heapId);
 
     GFL_WordSetFormatStringBuffer(wordSet, dest, src);
     GFL_StringBufFree(src);

@@ -19,7 +19,7 @@
 #define FIELD_EXP_OBJ_SCENE_MAX 4
 
 // The playback of one of an actor's animations
-struct FieldExpObjAnm {
+struct FieldExpObjAnim {
     u8 paused;
     u8 looped;
     // Whether the animation is bound to the actor
@@ -33,7 +33,7 @@ struct FieldExpObjAnm {
 
 typedef struct {
     int count;
-    FieldExpObjAnm *anms;
+    FieldExpObjAnim *anms;
 } FieldExpObjAnimSet;
 
 typedef struct {
@@ -243,7 +243,7 @@ void FieldExpObj_StepAllAnimations(FieldExpObjSystem *system) {
     u16 actorCount;
     int animCount;
     G3DActor *g3dActor;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     for (i = 0; i < FIELD_EXP_OBJ_SCENE_MAX; i++) {
         if (system->scenes[i].active == TRUE) {
@@ -268,7 +268,7 @@ void FieldExpObj_StepAllAnimations(FieldExpObjSystem *system) {
 
 static void FieldExpObj_AllocAnimSet(FieldExpObjAnimSet *set, int count, u32 heapId) {
     int i;
-    FieldExpObjAnm *anms = GFL_HeapAllocate(heapId, count * sizeof(FieldExpObjAnm), TRUE, "fld_exp_obj.c", 463);
+    FieldExpObjAnim *anms = GFL_HeapAllocate(heapId, count * sizeof(FieldExpObjAnim), TRUE, "fld_exp_obj.c", 463);
 
     set->anms = anms;
     set->count = count;
@@ -280,8 +280,8 @@ static void FieldExpObj_AllocAnimSet(FieldExpObjAnimSet *set, int count, u32 hea
     }
 }
 
-FieldExpObjAnm *FieldExpObj_GetAnimInfo(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm) {
-    FieldExpObjAnm *anms;
+FieldExpObjAnim *FieldExpObj_GetAnimInfo(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm) {
+    FieldExpObjAnim *anms;
 
     if (!system->scenes[scene].active) {
         return NULL;
@@ -296,23 +296,23 @@ FieldExpObjAnm *FieldExpObj_GetAnimInfo(FieldExpObjSystem *system, u16 scene, u1
     return &anms[anm];
 }
 
-void FieldExpObjAnim_SetFrameStep(FieldExpObjAnm *anm, fx32 step) {
+void FieldExpObjAnim_SetFrameStep(FieldExpObjAnim *anm, fx32 step) {
     anm->frameStep = step;
 }
 
-void FieldExpObjAnim_SetPaused(FieldExpObjAnm *anm, u8 paused) {
+void FieldExpObjAnim_SetPaused(FieldExpObjAnim *anm, u8 paused) {
     anm->paused = paused;
 }
 
-u8 FieldExpObjAnim_IsPaused(FieldExpObjAnm *anm) {
+u8 FieldExpObjAnim_IsPaused(FieldExpObjAnim *anm) {
     return anm->paused;
 }
 
-void FieldExpObjAnim_SetLooped(FieldExpObjAnm *anm, u8 looped) {
+void FieldExpObjAnim_SetLooped(FieldExpObjAnim *anm, u8 looped) {
     anm->looped = looped;
 }
 
-BOOL FieldExpObjAnim_IsPlaybackFinished(FieldExpObjAnm *anm) {
+BOOL FieldExpObjAnim_IsPlaybackFinished(FieldExpObjAnim *anm) {
     return !anm->playing;
 }
 
@@ -332,7 +332,7 @@ fx32 FieldExpObj_GetAnimFrame(FieldExpObjSystem *system, u16 scene, u16 actor, u
 
 void FieldExpObj_SetAnim(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm, BOOL bind) {
     G3DActor *g3dActor = FieldExpObj_GetActor(system, scene, actor);
-    FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(system, scene, actor, anm);
+    FieldExpObjAnim *info = FieldExpObj_GetAnimInfo(system, scene, actor, anm);
 
     if (info != NULL) {
         if (bind) {
@@ -350,7 +350,7 @@ void FieldExpObj_SetAnim(FieldExpObjSystem *system, u16 scene, u16 actor, u16 an
     }
 }
 
-fx32 FieldExpObjAnim_GetLastFrame(FieldExpObjAnm *anm) {
+fx32 FieldExpObjAnim_GetLastFrame(FieldExpObjAnim *anm) {
     return NNS_G3dAnmObjGetNumFrame(GFL_G3DAnimGetRenderObj(anm->anm)) - FX32_ONE;
 }
 

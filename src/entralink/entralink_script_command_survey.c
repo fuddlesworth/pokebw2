@@ -456,14 +456,14 @@ void SurveyTextWork_FreeWordSet(SurveyTextWork *work) {
 }
 
 void SurveyTextWork_PrintRankMessage(SurveyTextWork *work) {
-    StrBuf *source;
-    StrBuf *formatted;
+    StringBuf *source;
+    StringBuf *formatted;
     u32 rank;
     u32 passerbyCount;
     u32 thankedCount;
     u32 messageId;
     PlayerInfo *player;
-    BmpWin *window;
+    BmpWindow *window;
 
     source = GFL_StringBufCreate(256, work->heapId);
     formatted = GFL_StringBufCreate(256, work->heapId);

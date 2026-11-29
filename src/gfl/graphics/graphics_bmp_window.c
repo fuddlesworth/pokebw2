@@ -9,12 +9,12 @@
 // Marks a valid window
 #define BMP_WINDOW_MAGIC 0x7fb2
 
-struct BmpWinSys {
+struct BmpWindowSystem {
     HeapID heapId;
     u16 unused;
 };
 
-struct BmpWin {
+struct BmpWindow {
     u16 magic : 15;
     u16 colorMode : 1;
     u8 bg;
@@ -30,12 +30,13 @@ struct BmpWin {
     GFLBitmap *bitmap;
 };
 
-static BmpWin *BmpWindow_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPosition, u8 colorMode);
+static BmpWindow *BmpWindow_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPosition,
+                                       u8 colorMode);
 
-static BmpWinSys *sBmpWindowSystem;
+static BmpWindowSystem *sBmpWindowSystem;
 
 void BmpWindow_InitAllocator(HeapID heapId) {
-    sBmpWindowSystem = GFL_HeapAllocate(heapId, sizeof(BmpWinSys), FALSE, "bmp_win.c", 79);
+    sBmpWindowSystem = GFL_HeapAllocate(heapId, sizeof(BmpWindowSystem), FALSE, "bmp_win.c", 79);
     sBmpWindowSystem->heapId = heapId;
 }
 
@@ -46,7 +47,7 @@ void BmpWindow_FreeAllocator(void) {
     }
 }
 
-BmpWin *BmpWindow_CreateDynamic(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u8 fromEnd) {
+BmpWindow *BmpWindow_CreateDynamic(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u8 fromEnd) {
     u8 colorMode;
     u32 size;
     u32 pos;
@@ -65,7 +66,7 @@ BmpWin *BmpWindow_CreateDynamic(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palet
     return NULL;
 }
 
-BmpWin *BmpWindow_CreateStatic(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPosition) {
+BmpWindow *BmpWindow_CreateStatic(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPosition) {
     u8 colorMode;
     u32 size;
 
@@ -82,15 +83,15 @@ BmpWin *BmpWindow_CreateStatic(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palett
     return NULL;
 }
 
-static BmpWin *BmpWindow_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPosition,
-                                    u8 colorMode) {
+static BmpWindow *BmpWindow_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPosition,
+                                       u8 colorMode) {
     u32 tileSize = BGSYS_TILE_SIZE_16;
-    BmpWin *window;
+    BmpWindow *window;
 
     if (colorMode != GX_BG_COLORMODE_16) {
         tileSize = BGSYS_TILE_SIZE_256;
     }
-    window = GFL_HeapAllocate(sBmpWindowSystem->heapId, sizeof(BmpWin), FALSE, "bmp_win.c", 213);
+    window = GFL_HeapAllocate(sBmpWindowSystem->heapId, sizeof(BmpWindow), FALSE, "bmp_win.c", 213);
 
     window->magic = BMP_WINDOW_MAGIC;
     window->bg = bg;
@@ -107,7 +108,7 @@ static BmpWin *BmpWindow_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 p
     return window;
 }
 
-void BmpWindow_Free(BmpWin *window) {
+void BmpWindow_Free(BmpWindow *window) {
     u32 size;
 
     if (window->colorMode == GX_BG_COLORMODE_16) {
@@ -120,13 +121,13 @@ void BmpWindow_Free(BmpWin *window) {
     GFL_HeapFree(window);
 }
 
-void BmpWindow_FlushChar(BmpWin *window) {
+void BmpWindow_FlushChar(BmpWindow *window) {
     u32 size = window->sizeX * window->sizeY * GFL_BGSystemGetBGBytesPerTile(window->bg);
 
     GFL_BGSystemLoadChar(window->bg, GFL_BitmapGetPixelData(window->bitmap), size, window->charPosition);
 }
 
-void BmpWindow_FlushMap(BmpWin *window) {
+void BmpWindow_FlushMap(BmpWindow *window) {
     u16 count = window->sizeX * window->sizeY;
     u16 tile = window->charPosition;
     u16 palette = window->palette << 12;
@@ -155,7 +156,7 @@ void BmpWindow_FlushMap(BmpWin *window) {
     GFL_HeapFree(screen);
 }
 
-void BmpWindow_MakeFrameScreen(BmpWin *window, u16 frameChar, u8 palette) {
+void BmpWindow_MakeFrameScreen(BmpWindow *window, u16 frameChar, u8 palette) {
     u16 paletteBits;
 
     if (GFL_BGSystemGetBGMode(window->bg) != BGMODE_AFFINE) {
@@ -181,62 +182,62 @@ void BmpWindow_MakeFrameScreen(BmpWin *window, u16 frameChar, u8 palette) {
                                window->y + window->height, 1, 1, BGSYS_FILL_TILE_PALETTE);
 }
 
-void BmpWindow_ClearScreen(BmpWin *window) {
+void BmpWindow_ClearScreen(BmpWindow *window) {
     GFL_BGSystemFillScriptArea(window->bg, 0, window->x, window->y, window->sizeX, window->sizeY, 0);
 }
 
-u8 BmpWindow_GetBGIndex(BmpWin *window) {
+u8 BmpWindow_GetBGIndex(BmpWindow *window) {
     return window->bg;
 }
 
-u8 BmpWindow_GetSizeX(BmpWin *window) {
+u8 BmpWindow_GetSizeX(BmpWindow *window) {
     return window->sizeX;
 }
 
-u8 BmpWindow_GetSizeY(BmpWin *window) {
+u8 BmpWindow_GetSizeY(BmpWindow *window) {
     return window->sizeY;
 }
 
-u8 BmpWindow_GetWidth1(BmpWin *window) {
+u8 BmpWindow_GetWidth1(BmpWindow *window) {
     return window->width;
 }
 
-u8 BmpWindow_GetHeight2(BmpWin *window) {
+u8 BmpWindow_GetHeight2(BmpWindow *window) {
     return window->height;
 }
 
-u8 BmpWindow_GetPositionX(BmpWin *window) {
+u8 BmpWindow_GetPositionX(BmpWindow *window) {
     return window->x;
 }
 
-u8 BmpWindow_GetPositionY(BmpWin *window) {
+u8 BmpWindow_GetPositionY(BmpWindow *window) {
     return window->y;
 }
 
-u16 BmpWindow_GetCharPosition(BmpWin *window) {
+u16 BmpWindow_GetCharPosition(BmpWindow *window) {
     return window->charPosition;
 }
 
-GFLBitmap *BmpWindow_GetBitmap(BmpWin *window) {
+GFLBitmap *BmpWindow_GetBitmap(BmpWindow *window) {
     return window->bitmap;
 }
 
-u8 BmpWindow_GetPalette(BmpWin *window) {
+u8 BmpWindow_GetPalette(BmpWindow *window) {
     return window->palette;
 }
 
-void BmpWindow_SetPositionX(BmpWin *window, u8 x) {
+void BmpWindow_SetPositionX(BmpWindow *window, u8 x) {
     window->x = x;
 }
 
-void BmpWindow_SetPositionY(BmpWin *window, u8 y) {
+void BmpWindow_SetPositionY(BmpWindow *window, u8 y) {
     window->y = y;
 }
 
-void BmpWindow_SetHeight2(BmpWin *window, u8 height) {
+void BmpWindow_SetHeight2(BmpWindow *window, u8 height) {
     window->height = height;
 }
 
-void BmpWindow_SetPalette(BmpWin *window, u8 palette) {
+void BmpWindow_SetPalette(BmpWindow *window, u8 palette) {
     window->palette = palette;
 }

@@ -21,41 +21,41 @@ typedef struct {
     u8 indices[4];
 } RoamingZoneGroup;
 
-BOOL EncounterData_Load(EncData *encounterData, ArcTool *arc, u16 zoneId, u8 season) {
+BOOL EncounterData_Load(EncounterData *encounterData, ArcTool *arc, u16 zoneId, u8 season) {
     u32 fileId;
     u32 count;
 
-    MI_CpuFill8(encounterData, 0, sizeof(EncData));
+    MI_CpuFill8(encounterData, 0, sizeof(EncounterData));
     fileId = GetZoneEncounterID(zoneId);
     if (fileId == 0x1fff) {
         return FALSE;
     }
-    count = GFL_ArcToolGetDataLength(arc, fileId) / sizeof(EncData);
+    count = GFL_ArcToolGetDataLength(arc, fileId) / sizeof(EncounterData);
     if (count != 1 && count != 4) {
         return FALSE;
     }
     if (count == 1) {
         season = 0;
     }
-    GFL_ArcToolReadRange(arc, fileId, season * sizeof(EncData), sizeof(EncData), encounterData);
+    GFL_ArcToolReadRange(arc, fileId, season * sizeof(EncounterData), sizeof(EncounterData), encounterData);
     encounterData->fishingEnable = TRUE;
     return TRUE;
 }
 
-EncountState *EncounterState_Create(HeapID heapId) {
-    EncountState *state = GFL_HeapAllocate(heapId, sizeof(EncountState), TRUE, "field_encount_st.c", 0x2d);
+EncounterState *EncounterState_Create(HeapID heapId) {
+    EncounterState *state = GFL_HeapAllocate(heapId, sizeof(EncounterState), TRUE, "field_encount_st.c", 0x2d);
     EncounterState_SetTerrain(state, 0xff);
     return state;
 }
 
-void EncounterState_Free(EncountState *state) {
+void EncounterState_Free(EncounterState *state) {
     GFL_HeapFree(state);
 }
 
 void GameData_LoadEncounterZone(GameData *gameData, Field *field) {
-    EncountSystem *system = Field_GetEncounterSystem(field);
+    EncounterSystem *system = Field_GetEncounterSystem(field);
     FieldPlayer *player;
-    EncountState *state;
+    EncounterState *state;
     u32 terrain;
 
     player = Field_GetPlayer(field);
@@ -66,18 +66,18 @@ void GameData_LoadEncounterZone(GameData *gameData, Field *field) {
 }
 
 void GameData_ResetPhenomenonSteps(GameData *gameData) {
-    EncountState *state = GameData_GetEncounterState(gameData);
+    EncounterState *state = GameData_GetEncounterState(gameData);
     state->phenomenonSteps = 0;
 }
 
 void GameData_InitEncounterTerrain(GameData *gameData, Field *field) {
     FieldPlayer *player = Field_GetPlayer(field);
-    EncountState *state = GameData_GetEncounterState(gameData);
+    EncounterState *state = GameData_GetEncounterState(gameData);
     u32 terrain = FieldPlayer_GetTileTypeUnder(player);
     EncounterState_SetTerrain(state, terrain);
 }
 
-void EncounterState_SetTerrain(EncountState *state, u32 terrain) {
+void EncounterState_SetTerrain(EncounterState *state, u32 terrain) {
     state->terrain = terrain;
     state->rateStepCounter = 0;
     state->encounterRate = 1;
@@ -88,14 +88,14 @@ void EncounterState_SetTerrain(EncountState *state, u32 terrain) {
 void Encounter_OnZoneChange(GameData *gameData) {
 }
 
-// The routes a roaming Pokémon moves between, by EncountSave's zone clock, and none for the last
+// The routes a roaming Pokémon moves between, by EncounterSave's zone clock, and none for the last
 static const u16 ROAMING_POKEMON_ZONES[17] = {
     ZONE_ROUTE_2,  ZONE_ROUTE_3,  ZONE_ROUTE_4,  ZONE_ROUTE_5,  ZONE_ROUTE_6,  ZONE_ROUTE_7,
     ZONE_ROUTE_8,  ZONE_ROUTE_9,  ZONE_ROUTE_10, ZONE_ROUTE_11, ZONE_ROUTE_12, ZONE_ROUTE_13,
     ZONE_ROUTE_14, ZONE_ROUTE_15, ZONE_ROUTE_16, ZONE_ROUTE_18, 0xffff,
 };
 
-u16 EncounterSave_GetRoamingPkmZone(EncountSave *save, u8 slot) {
+u16 EncounterSave_GetRoamingPkmZone(EncounterSave *save, u8 slot) {
     u32 clock = EncounterSave_GetRoamingPkmZoneClock(save, slot);
     if (clock > 16) {
         return ZONE_ROUTE_2;
@@ -103,7 +103,7 @@ u16 EncounterSave_GetRoamingPkmZone(EncountSave *save, u8 slot) {
     return ROAMING_POKEMON_ZONES[clock];
 }
 
-u32 EncounterSave_HasActiveEntry(EncountSave *save) {
+u32 EncounterSave_HasActiveEntry(EncounterSave *save) {
     return 0;
 }
 

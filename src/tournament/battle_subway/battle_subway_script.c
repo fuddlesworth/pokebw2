@@ -42,11 +42,11 @@ void BattleSubwayScript_ClearWorkPtr(GameSystem *gsys) {
     GameData_SetBSubwayScriptWork(GSYS_GetGameData(gsys), NULL);
 }
 
-BSubwayScrWork *BattleSubwayScript_CreateWork(GameSystem *gsys, u16 resume, u16 playMode) {
+BSubwayScriptWork *BattleSubwayScript_CreateWork(GameSystem *gsys, u16 resume, u16 playMode) {
     GameData *gameData;
     PlayerInfo *playerInfo;
     SaveControl *save;
-    BSubwayScrWork *bsw;
+    BSubwayScriptWork *bsw;
     s32 i;
     u8 value;
     u32 count;
@@ -114,7 +114,7 @@ BSubwayScrWork *BattleSubwayScript_CreateWork(GameSystem *gsys, u16 resume, u16 
     return bsw;
 }
 
-void BattleSubwayScript_DeleteWork(GameSystem *gsys, BSubwayScrWork *bsw) {
+void BattleSubwayScript_DeleteWork(GameSystem *gsys, BSubwayScriptWork *bsw) {
     if (bsw != NULL) {
         if (bsw->allocatedBuffer != NULL) {
             GFL_HeapFree(bsw->allocatedBuffer);
@@ -124,13 +124,13 @@ void BattleSubwayScript_DeleteWork(GameSystem *gsys, BSubwayScrWork *bsw) {
             BattleSetup_Free(bsw->battleSetup);
             bsw->battleSetup = NULL;
         }
-        MI_CpuFill8(bsw, 0, sizeof(BSubwayScrWork));
+        MI_CpuFill8(bsw, 0, sizeof(BSubwayScriptWork));
         GFL_HeapFree(bsw);
     }
     GameData_SetBSubwayScriptWork(GSYS_GetGameData(gsys), NULL);
 }
 
-void BattleSubwayScript_ChangeCommMultiMode(BSubwayScrWork *bsw) {
+void BattleSubwayScript_ChangeCommMultiMode(BSubwayScriptWork *bsw) {
     u8 mode;
     u32 score;
 
@@ -149,7 +149,7 @@ void BattleSubwayScript_ChangeCommMultiMode(BSubwayScrWork *bsw) {
     }
 }
 
-void BattleSubwayScript_SaveRestPlayData(BSubwayScrWork *bsw) {
+void BattleSubwayScript_SaveRestPlayData(BSubwayScriptWork *bsw) {
     u8 value;
 
     value = bsw->playMode;
@@ -166,8 +166,8 @@ void BattleSubwayScript_SaveRestPlayData(BSubwayScrWork *bsw) {
     }
 }
 
-void BattleSubwayScript_LoadMembers(BSubwayScrWork *bsw, GameSystem *gsys) {
-    PokeParty *party;
+void BattleSubwayScript_LoadMembers(BSubwayScriptWork *bsw, GameSystem *gsys) {
+    PokemonParty *party;
     PartyPkm *pkm;
     s32 i;
 
@@ -181,7 +181,7 @@ void BattleSubwayScript_LoadMembers(BSubwayScrWork *bsw, GameSystem *gsys) {
     }
 }
 
-void BattleSubwayScript_SavePlayDataMembers(BSubwayScrWork *bsw) {
+void BattleSubwayScript_SavePlayDataMembers(BSubwayScriptWork *bsw) {
     u8 value;
 
     value = bsw->playMode;
@@ -213,7 +213,7 @@ u16 BattleSubwayScript_ResetSavedPlay(GameSystem *gsys) {
     return mode;
 }
 
-void BattleSubwayScript_SetLoseScore(GameSystem *gsys, BSubwayScrWork *bsw) {
+void BattleSubwayScript_SetLoseScore(GameSystem *gsys, BSubwayScriptWork *bsw) {
     u16 value;
     u8 mode;
     BSubwayScoreData *score;
@@ -228,7 +228,7 @@ void BattleSubwayScript_SetLoseScore(GameSystem *gsys, BSubwayScrWork *bsw) {
     BSubwayPlayData_ResetRound(bsw->playData);
 }
 
-u16 BattleSubwayScript_AddBattlePoints(BSubwayScrWork *bsw) {
+u16 BattleSubwayScript_AddBattlePoints(BSubwayScriptWork *bsw) {
     u16 count;
     u16 countIndex;
     s32 index;
@@ -317,7 +317,7 @@ u16 BattleSubwayScript_AddBattlePoints(BSubwayScrWork *bsw) {
     return reward;
 }
 
-void BattleSubwayScreen_DrawTrainerNos(BSubwayScrWork *bsw) {
+void BattleSubwayScreen_DrawTrainerNos(BSubwayScriptWork *bsw) {
     u8 mode;
     u16 level;
     u16 choice;
@@ -346,8 +346,8 @@ void BattleSubwayScreen_DrawTrainerNos(BSubwayScrWork *bsw) {
     }
 }
 
-u16 BattleSubwayScript_SetSelectedMembers(BSubwayScrWork *bsw, GameSystem *gsys) {
-    PokeParty *party;
+u16 BattleSubwayScript_SetSelectedMembers(BSubwayScriptWork *bsw, GameSystem *gsys) {
+    PokemonParty *party;
     PartyPkm *pkm;
     u16 i;
 
@@ -368,7 +368,7 @@ u16 BattleSubwayScript_SetSelectedMembers(BSubwayScrWork *bsw, GameSystem *gsys)
     return 1;
 }
 
-BOOL BattleSubwayScript_IsWinMax(BSubwayScrWork *bsw) {
+BOOL BattleSubwayScript_IsWinMax(BSubwayScriptWork *bsw) {
     if (!bsw->winMax) {
         if (BSubwayPlayData_GetRound(bsw->playData) < 7) {
             return FALSE;
@@ -378,7 +378,7 @@ BOOL BattleSubwayScript_IsWinMax(BSubwayScrWork *bsw) {
     return TRUE;
 }
 
-void BattleSubwayScript_SetClearScore(BSubwayScrWork *bsw, GameSystem *gsys) {
+void BattleSubwayScript_SetClearScore(BSubwayScriptWork *bsw, GameSystem *gsys) {
     u8 mode;
     u16 value;
 
@@ -391,12 +391,12 @@ void BattleSubwayScript_SetClearScore(BSubwayScrWork *bsw, GameSystem *gsys) {
     BSubwayPlayData_ResetRound(bsw->playData);
 }
 
-void BattleSubwayScript_ClearStateBits(BSubwayScrWork *bsw, GameSystem *gsys) {
+void BattleSubwayScript_ClearStateBits(BSubwayScriptWork *bsw, GameSystem *gsys) {
     bsw->winMax = 0;
     bsw->fixedReward = 0;
 }
 
-void BattleSubwayScript_CreateRoundTrainers(BSubwayScrWork *bsw) {
+void BattleSubwayScript_CreateRoundTrainers(BSubwayScriptWork *bsw) {
     u16 ids[2];
     u16 values[2];
     s32 index;
@@ -429,7 +429,7 @@ void BattleSubwayScript_CreateRoundTrainers(BSubwayScrWork *bsw) {
     }
 }
 
-u32 BattleSubwayScript_GetTrainerObjCode(BSubwayScrWork *bsw, u16 index) {
+u32 BattleSubwayScript_GetTrainerObjCode(BSubwayScriptWork *bsw, u16 index) {
     return BattleInst_GetTrainerClassObjCode(bsw->trainers[index].trainerId);
 }
 
@@ -465,7 +465,7 @@ u16 BattleSubwayScript_UpdateStageRank(BSubwayScoreData *score, GameSystem *gsys
     }
 }
 
-void BattleSubwayScript_LoadPartyCopy(BSubwayScrWork *bsw) {
+void BattleSubwayScript_LoadPartyCopy(BSubwayScriptWork *bsw) {
     if (bsw->allocatedBuffer != NULL) {
         GFL_HeapFree(bsw->allocatedBuffer);
     }
@@ -473,32 +473,32 @@ void BattleSubwayScript_LoadPartyCopy(BSubwayScrWork *bsw) {
         convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(bsw->gameData)), HEAPID_GAMEEVENT);
 }
 
-PokeParty *BattleSubwayScript_GetParty(BSubwayScrWork *bsw) {
+PokemonParty *BattleSubwayScript_GetParty(BSubwayScriptWork *bsw) {
     if (BSubwayPlayData_GetData(bsw->playData, BATTLE_SUBWAY_PLAY_USE_BATTLE_BOX, NULL) == 0) {
         return GameData_GetParty(bsw->gameData);
     }
     return bsw->allocatedBuffer;
 }
 
-u16 BattleSubwayScript_GetWinCount(BSubwayScrWork *bsw) {
+u16 BattleSubwayScript_GetWinCount(BSubwayScriptWork *bsw) {
     return bsw->winCount;
 }
 
-void BattleSubwayScript_SetWinCount(BSubwayScrWork *bsw, u32 value) {
+void BattleSubwayScript_SetWinCount(BSubwayScriptWork *bsw, u32 value) {
     bsw->winCount = value;
 }
 
-void BattleSubwayScript_IncWinCount(BSubwayScrWork *bsw) {
+void BattleSubwayScript_IncWinCount(BSubwayScriptWork *bsw) {
     if (bsw->winCount < 0xffff) {
         bsw->winCount++;
     }
 }
 
-void BattleSubwayScript_ClearWinCount(BSubwayScrWork *bsw) {
+void BattleSubwayScript_ClearWinCount(BSubwayScriptWork *bsw) {
     bsw->winCount = 0;
 }
 
-void BattleSubwayScript_SetWinCountFromRound(BSubwayScrWork *bsw, u32 count, u32 extra) {
+void BattleSubwayScript_SetWinCountFromRound(BSubwayScriptWork *bsw, u32 count, u32 extra) {
     u32 value;
 
     value = count * 7;
@@ -544,7 +544,7 @@ u16 BattleSubwayScript_GetStageNumber(s32 value) {
     return value / 7;
 }
 
-void BattleSubwayScript_SaveRecordParty(BSubwayScrWork *bsw, SaveControl *save, u32 a2, u32 winCount) {
+void BattleSubwayScript_SaveRecordParty(BSubwayScriptWork *bsw, SaveControl *save, u32 a2, u32 winCount) {
     u8 mode;
 
     switch (bsw->playMode) {
@@ -564,7 +564,7 @@ void BattleSubwayScript_SaveRecordParty(BSubwayScrWork *bsw, SaveControl *save, 
     }
 }
 
-void BattleSubwayScript_CreatePartners(BSubwayScrWork *bsw, u8 variant) {
+void BattleSubwayScript_CreatePartners(BSubwayScriptWork *bsw, u8 variant) {
     u32 base;
     s32 index;
 
@@ -601,9 +601,9 @@ void BattleSubwayScript_PackBattleMon(BSubwayPokemon *dst, PartyPkm *pkm) {
     PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME_RAW, dst->nickname);
 }
 
-void BattleSubwayScript_SaveMemberParty(BSubwayScrWork *bsw, SaveControl *save, u32 flag) {
+void BattleSubwayScript_SaveMemberParty(BSubwayScriptWork *bsw, SaveControl *save, u32 flag) {
     BSubwayPokemon *team;
-    PokeParty *party;
+    PokemonParty *party;
     s32 i;
     HeapID heapId = bsw->heapId;
 

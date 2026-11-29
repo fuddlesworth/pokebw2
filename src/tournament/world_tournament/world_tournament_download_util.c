@@ -87,36 +87,38 @@ typedef struct {
     u8 palette;
 } WorldTournamentDownloadWindowData;
 
-static void WorldTournamentDownloadUtil_LoadBG(TDownloadWork *work);
-static void WorldTournamentDownloadUtil_InitWindows(TDownloadWork *work);
-static void WorldTournamentDownloadUtil_Print(TDownloadWork *work, int window, int x, int y, const StrBuf *stringBuffer,
-                                              u32 align, u16 color);
-static void WorldTournamentDownloadUtil_ExitWindows(TDownloadWork *work);
-static void WorldTournamentDownloadUtil_CreateActors(TDownloadWork *work, u32 surface,
+static void WorldTournamentDownloadUtil_LoadBG(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownloadUtil_InitWindows(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownloadUtil_Print(WorldTournamentDownloadWork *work, int window, int x, int y,
+                                              const StringBuf *stringBuffer, u32 align, u16 color);
+static void WorldTournamentDownloadUtil_ExitWindows(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownloadUtil_CreateActors(WorldTournamentDownloadWork *work, u32 surface,
                                                      const WorldTournamentDownloadActorData *data,
                                                      const WorldTournamentDownloadActorResource *res);
-static void WorldTournamentDownloadUtil_LoadObjResource(TDownloadWork *work, u32 vramType,
+static void WorldTournamentDownloadUtil_LoadObjResource(WorldTournamentDownloadWork *work, u32 vramType,
                                                         const WorldTournamentDownloadObjResource *res);
-static void WorldTournamentDownloadUtil_LoadUIResource(TDownloadWork *work, u32 vramType);
-static void WorldTournamentDownloadUtil_InitObj(TDownloadWork *work);
-static void WorldTournamentDownloadUtil_ExitObj(TDownloadWork *work);
-static void WorldTournamentDownloadUtil_SetActorAnim(TDownloadWork *work, int kind, int index, int anim);
-static s16 WorldTournamentDownloadUtil_GetPosition(TDownloadWork *work, u32 index);
-static void WorldTournamentDownloadUtil_PrintStream(TDownloadWork *work, int window, int message);
-static void WorldTournamentDownloadUtil_SaveListState(TDownloadWork *work);
+static void WorldTournamentDownloadUtil_LoadUIResource(WorldTournamentDownloadWork *work, u32 vramType);
+static void WorldTournamentDownloadUtil_InitObj(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownloadUtil_ExitObj(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownloadUtil_SetActorAnim(WorldTournamentDownloadWork *work, int kind, int index, int anim);
+static s16 WorldTournamentDownloadUtil_GetPosition(WorldTournamentDownloadWork *work, u32 index);
+static void WorldTournamentDownloadUtil_PrintStream(WorldTournamentDownloadWork *work, int window, int message);
+static void WorldTournamentDownloadUtil_SaveListState(WorldTournamentDownloadWork *work);
 static void WorldTournamentDownloadUtil_ListPrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void WorldTournamentDownloadUtil_ListSelect(void *work, u32 index, BOOL moved);
 static void WorldTournamentDownloadUtil_ListScroll(void *work, s16 delta);
-static void WorldTournamentDownloadUtil_PrintItem(TDownloadWork *work, u32 index, PrintWindow *window,
-                                                  MsgData *messageData);
-static void WorldTournamentDownloadUtil_PrintItemAt(TDownloadWork *work, PrintWindow *window, PrintQueue *queue,
-                                                    MsgData *messageData, u32 messageId, u16 color, int y, u32 index);
-static void WorldTournamentDownloadUtil_PrintItemLine(TDownloadWork *work, PrintWindow *window, PrintQueue *queue,
-                                                      MsgData *messageData, u32 messageId, u32 index);
-static void WorldTournamentDownloadUtil_LoadPalettes(TDownloadWork *work);
-static void WorldTournamentDownloadUtil_ShowCursorBGs(TDownloadWork *work, BOOL show);
-static void WorldTournamentDownloadUtil_LoadTextPalette(TDownloadWork *work);
-static void WorldTournamentDownloadUtil_TransferTextPalette(TDownloadWork *work, BOOL dim);
+static void WorldTournamentDownloadUtil_PrintItem(WorldTournamentDownloadWork *work, u32 index, PrintWindow *window,
+                                                  MessageData *messageData);
+static void WorldTournamentDownloadUtil_PrintItemAt(WorldTournamentDownloadWork *work, PrintWindow *window,
+                                                    PrintQueue *queue, MessageData *messageData, u32 messageId,
+                                                    u16 color, int y, u32 index);
+static void WorldTournamentDownloadUtil_PrintItemLine(WorldTournamentDownloadWork *work, PrintWindow *window,
+                                                      PrintQueue *queue, MessageData *messageData, u32 messageId,
+                                                      u32 index);
+static void WorldTournamentDownloadUtil_LoadPalettes(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownloadUtil_ShowCursorBGs(WorldTournamentDownloadWork *work, BOOL show);
+static void WorldTournamentDownloadUtil_LoadTextPalette(WorldTournamentDownloadWork *work);
+static void WorldTournamentDownloadUtil_TransferTextPalette(WorldTournamentDownloadWork *work, BOOL dim);
 
 // The tables are declared in this order for the layout of .rodata and .data
 static const s16 sWorldTournamentDownloadReceivedMenuMsgs[] = { 0x32, 0x2d, 0x2e, -1 };
@@ -378,10 +380,10 @@ static const WorldTournamentDownloadWindowData sWorldTournamentDownloadWindows[]
 
 // clang-format on
 
-void WorldTournamentDownloadUtil_Nop(TDownloadWork *work) {
+void WorldTournamentDownloadUtil_Nop(WorldTournamentDownloadWork *work) {
 }
 
-void WorldTournamentDownloadUtil_Init(TDownloadWork *work) {
+void WorldTournamentDownloadUtil_Init(WorldTournamentDownloadWork *work) {
     work->taskMenu = NULL;
     work->taskMenuResource = AppTaskMenuResource_Create(0, 11, work->font, work->printQueue, work->heapId);
     WorldTournamentDownloadUtil_LoadBG(work);
@@ -391,13 +393,13 @@ void WorldTournamentDownloadUtil_Init(TDownloadWork *work) {
     WorldTournamentDownloadUtil_LoadTextPalette(work);
 }
 
-void WorldTournamentDownloadUtil_Exit(TDownloadWork *work) {
+void WorldTournamentDownloadUtil_Exit(WorldTournamentDownloadWork *work) {
     WorldTournamentDownloadUtil_ExitWindows(work);
     WorldTournamentDownloadUtil_ExitObj(work);
     WorldTournamentDownloadUtil_FreeTaskMenu(work);
 }
 
-static void WorldTournamentDownloadUtil_LoadBG(TDownloadWork *work) {
+static void WorldTournamentDownloadUtil_LoadBG(WorldTournamentDownloadWork *work) {
     int i;
     const WorldTournamentDownloadBGResource *pltts = sWorldTournamentDownloadBGPltts;
     const WorldTournamentDownloadBGResource *chars = sWorldTournamentDownloadBGChars;
@@ -429,7 +431,7 @@ static void WorldTournamentDownloadUtil_LoadBG(TDownloadWork *work) {
     GFL_ArcToolFree(arc);
 }
 
-void WorldTournamentDownloadUtil_LoadModeBG(TDownloadWork *work, int mode) {
+void WorldTournamentDownloadUtil_LoadModeBG(WorldTournamentDownloadWork *work, int mode) {
     int i;
     const WorldTournamentDownloadBGResource *chars = sWorldTournamentDownloadModeChars[mode];
     const WorldTournamentDownloadBGResource *screens = sWorldTournamentDownloadModeScreens[mode];
@@ -453,7 +455,7 @@ void WorldTournamentDownloadUtil_LoadModeBG(TDownloadWork *work, int mode) {
     GFL_ArcToolFree(arc);
 }
 
-static void WorldTournamentDownloadUtil_InitWindows(TDownloadWork *work) {
+static void WorldTournamentDownloadUtil_InitWindows(WorldTournamentDownloadWork *work) {
     int i;
     const WorldTournamentDownloadWindowData *data = sWorldTournamentDownloadWindows;
     ArcTool *arc;
@@ -476,12 +478,12 @@ static void WorldTournamentDownloadUtil_InitWindows(TDownloadWork *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void WorldTournamentDownloadUtil_Print(TDownloadWork *work, int window, int x, int y, const StrBuf *stringBuffer,
-                                              u32 align, u16 color) {
+static void WorldTournamentDownloadUtil_Print(WorldTournamentDownloadWork *work, int window, int x, int y,
+                                              const StringBuf *stringBuffer, u32 align, u16 color) {
     PrintStringAligned(&work->windows[window], work->printQueue, x, y, stringBuffer, work->font, color, align);
 }
 
-static void WorldTournamentDownloadUtil_ExitWindows(TDownloadWork *work) {
+static void WorldTournamentDownloadUtil_ExitWindows(WorldTournamentDownloadWork *work) {
     int i;
 
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_WINDOW_COUNT; i++) {
@@ -500,12 +502,12 @@ static void WorldTournamentDownloadUtil_ExitWindows(TDownloadWork *work) {
     }
 }
 
-void WorldTournamentDownloadUtil_ClearWindow(TDownloadWork *work, int window) {
+void WorldTournamentDownloadUtil_ClearWindow(WorldTournamentDownloadWork *work, int window) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[window].window), 0);
     work->windows[window].flushPending = TRUE;
 }
 
-void WorldTournamentDownloadUtil_InitModeWindows(TDownloadWork *work, int mode) {
+void WorldTournamentDownloadUtil_InitModeWindows(WorldTournamentDownloadWork *work, int mode) {
     int i;
     const WorldTournamentDownloadWindowData *data = sWorldTournamentDownloadModeWindows[mode];
     int first = sWorldTournamentDownloadModeWindowRanges[mode][0];
@@ -522,7 +524,7 @@ void WorldTournamentDownloadUtil_InitModeWindows(TDownloadWork *work, int mode) 
     }
 }
 
-void WorldTournamentDownloadUtil_ExitModeWindows(TDownloadWork *work, int mode) {
+void WorldTournamentDownloadUtil_ExitModeWindows(WorldTournamentDownloadWork *work, int mode) {
     int i;
     s16 first = sWorldTournamentDownloadModeWindowRanges[mode][0];
     s16 count = sWorldTournamentDownloadModeWindowRanges[mode][1];
@@ -542,7 +544,7 @@ void WorldTournamentDownloadUtil_ExitModeWindows(TDownloadWork *work, int mode) 
     }
 }
 
-static void WorldTournamentDownloadUtil_CreateActors(TDownloadWork *work, u32 surface,
+static void WorldTournamentDownloadUtil_CreateActors(WorldTournamentDownloadWork *work, u32 surface,
                                                      const WorldTournamentDownloadActorData *data,
                                                      const WorldTournamentDownloadActorResource *res) {
     int i;
@@ -598,7 +600,7 @@ static void WorldTournamentDownloadUtil_CreateActors(TDownloadWork *work, u32 su
     }
 }
 
-static void WorldTournamentDownloadUtil_LoadObjResource(TDownloadWork *work, u32 vramType,
+static void WorldTournamentDownloadUtil_LoadObjResource(WorldTournamentDownloadWork *work, u32 vramType,
                                                         const WorldTournamentDownloadObjResource *res) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_T_DOWNLOAD, work->heapId);
     CellActorUnit *unit = WorldTournamentDownloadGraphic_GetCellActorUnit(work->graphic);
@@ -610,7 +612,7 @@ static void WorldTournamentDownloadUtil_LoadObjResource(TDownloadWork *work, u32
     GFL_ArcToolFree(arc);
 }
 
-static void WorldTournamentDownloadUtil_LoadUIResource(TDownloadWork *work, u32 vramType) {
+static void WorldTournamentDownloadUtil_LoadUIResource(WorldTournamentDownloadWork *work, u32 vramType) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), work->heapId);
     CellActorUnit *unit = WorldTournamentDownloadGraphic_GetCellActorUnit(work->graphic);
     u32 pltt = AppMenuCommon_GetTouchBarPaletteFile();
@@ -624,7 +626,7 @@ static void WorldTournamentDownloadUtil_LoadUIResource(TDownloadWork *work, u32 
     GFL_ArcToolFree(arc);
 }
 
-static void WorldTournamentDownloadUtil_InitObj(TDownloadWork *work) {
+static void WorldTournamentDownloadUtil_InitObj(WorldTournamentDownloadWork *work) {
     CellActorUnit *unit = WorldTournamentDownloadGraphic_GetCellActorUnit(work->graphic);
 
     WorldTournamentDownloadUtil_LoadObjResource(work, 0, &sWorldTournamentDownloadObjResource);
@@ -636,7 +638,7 @@ static void WorldTournamentDownloadUtil_InitObj(TDownloadWork *work) {
     GFL_NetSetIconScreen(TRUE, work->heapId);
 }
 
-static void WorldTournamentDownloadUtil_ExitObj(TDownloadWork *work) {
+static void WorldTournamentDownloadUtil_ExitObj(WorldTournamentDownloadWork *work) {
     int i;
 
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_OBJ_COUNT; i++) {
@@ -653,7 +655,7 @@ static void WorldTournamentDownloadUtil_ExitObj(TDownloadWork *work) {
     CellActorSystem_FreeCellAnims(work->res[2]);
 }
 
-static void WorldTournamentDownloadUtil_SetActorAnim(TDownloadWork *work, int kind, int index, int anim) {
+static void WorldTournamentDownloadUtil_SetActorAnim(WorldTournamentDownloadWork *work, int kind, int index, int anim) {
     if (kind == WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ) {
         if (index < WORLD_TOURNAMENT_DOWNLOAD_OBJ_COUNT) {
             CellActor_SetSequence(work->actors[index], anim);
@@ -667,7 +669,7 @@ static void WorldTournamentDownloadUtil_SetActorAnim(TDownloadWork *work, int ki
     }
 }
 
-void WorldTournamentDownloadUtil_SetActorVisible(TDownloadWork *work, int kind, int index, BOOL visible) {
+void WorldTournamentDownloadUtil_SetActorVisible(WorldTournamentDownloadWork *work, int kind, int index, BOOL visible) {
     if (kind == WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ) {
         if (index < WORLD_TOURNAMENT_DOWNLOAD_OBJ_COUNT) {
             CellActor_SetVisible(work->actors[index], visible);
@@ -679,7 +681,7 @@ void WorldTournamentDownloadUtil_SetActorVisible(TDownloadWork *work, int kind, 
     }
 }
 
-BOOL WorldTournamentDownloadUtil_IsActorAnimating(TDownloadWork *work, int kind, int index) {
+BOOL WorldTournamentDownloadUtil_IsActorAnimating(WorldTournamentDownloadWork *work, int kind, int index) {
     BOOL animating = TRUE;
 
     if (kind == WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ) {
@@ -700,14 +702,14 @@ BOOL WorldTournamentDownloadUtil_IsActorAnimating(TDownloadWork *work, int kind,
     return animating;
 }
 
-static s16 WorldTournamentDownloadUtil_GetPosition(TDownloadWork *work, u32 index) {
+static s16 WorldTournamentDownloadUtil_GetPosition(WorldTournamentDownloadWork *work, u32 index) {
     if (index >= 60) {
         return 0;
     }
     return work->objPosition[index];
 }
 
-void WorldTournamentDownloadUtil_InitTaskMenu(TDownloadWork *work, int type) {
+void WorldTournamentDownloadUtil_InitTaskMenu(WorldTournamentDownloadWork *work, int type) {
     int i;
     int count = 0;
     const s16 *msgs = sWorldTournamentDownloadMenuMsgs[type];
@@ -746,14 +748,14 @@ void WorldTournamentDownloadUtil_InitTaskMenu(TDownloadWork *work, int type) {
     }
 }
 
-void WorldTournamentDownloadUtil_FreeTaskMenu(TDownloadWork *work) {
+void WorldTournamentDownloadUtil_FreeTaskMenu(WorldTournamentDownloadWork *work) {
     if (work->taskMenu != NULL) {
         AppTaskMenu_Free(work->taskMenu);
         work->taskMenu = NULL;
     }
 }
 
-int WorldTournamentDownloadUtil_UpdateTaskMenu(TDownloadWork *work) {
+int WorldTournamentDownloadUtil_UpdateTaskMenu(WorldTournamentDownloadWork *work) {
     if (work->taskMenu == NULL) {
         return WORLD_TOURNAMENT_DOWNLOAD_MENU_PENDING;
     }
@@ -764,7 +766,7 @@ int WorldTournamentDownloadUtil_UpdateTaskMenu(TDownloadWork *work) {
     return WORLD_TOURNAMENT_DOWNLOAD_MENU_PENDING;
 }
 
-static void WorldTournamentDownloadUtil_PrintStream(TDownloadWork *work, int window, int message) {
+static void WorldTournamentDownloadUtil_PrintStream(WorldTournamentDownloadWork *work, int window, int message) {
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
         work->stream = NULL;
@@ -779,7 +781,7 @@ static void WorldTournamentDownloadUtil_PrintStream(TDownloadWork *work, int win
                                       TextSpeed_GetCurrentWait(), work->tcbEx, 4, work->heapId, 15);
 }
 
-BOOL WorldTournamentDownloadUtil_UpdateMessage(TDownloadWork *work) {
+BOOL WorldTournamentDownloadUtil_UpdateMessage(WorldTournamentDownloadWork *work) {
     if (work->stream == NULL) {
         return FALSE;
     }
@@ -790,7 +792,7 @@ BOOL WorldTournamentDownloadUtil_UpdateMessage(TDownloadWork *work) {
     return TRUE;
 }
 
-void WorldTournamentDownloadUtil_ClearMessage(TDownloadWork *work, BOOL clear) {
+void WorldTournamentDownloadUtil_ClearMessage(WorldTournamentDownloadWork *work, BOOL clear) {
     if (clear == FALSE) {
         GFL_BGSystemClearBG(0);
     } else {
@@ -798,11 +800,11 @@ void WorldTournamentDownloadUtil_ClearMessage(TDownloadWork *work, BOOL clear) {
     }
 }
 
-void WorldTournamentDownloadUtil_PrintMessage(TDownloadWork *work, int window, u32 message, BOOL stream) {
+void WorldTournamentDownloadUtil_PrintMessage(WorldTournamentDownloadWork *work, int window, u32 message, BOOL stream) {
     BOOL formatted = FALSE;
-    StrBuf *stringBuffer;
-    StrBuf *format;
-    StrBuf *name;
+    StringBuf *stringBuffer;
+    StringBuf *format;
+    StringBuf *name;
     WorldTournamentDownloadNetData *record;
 
     LoadSystemMessageBox(0, 1, 8, 0, work->heapId);
@@ -843,7 +845,7 @@ void WorldTournamentDownloadUtil_PrintMessage(TDownloadWork *work, int window, u
     }
 }
 
-void WorldTournamentDownloadUtil_PressButton(TDownloadWork *work, int button, int state) {
+void WorldTournamentDownloadUtil_PressButton(WorldTournamentDownloadWork *work, int button, int state) {
     WorldTournamentDownloadUtil_SetActorAnim(work, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_BUTTON, button,
                                              sWorldTournamentDownloadButtonAnims[button * 4 + 1 + state]);
     if (state == WORLD_TOURNAMENT_DOWNLOAD_BUTTON_STATE_PRESSED) {
@@ -851,7 +853,7 @@ void WorldTournamentDownloadUtil_PressButton(TDownloadWork *work, int button, in
     }
 }
 
-void WorldTournamentDownloadUtil_ScrollBG(TDownloadWork *work) {
+void WorldTournamentDownloadUtil_ScrollBG(WorldTournamentDownloadWork *work) {
     // The speed of the scroll, and where it wraps around
     static const u16 sWorldTournamentDownloadBGScroll[] = { 0x40, 0x2000 };
     int y;
@@ -865,14 +867,14 @@ void WorldTournamentDownloadUtil_ScrollBG(TDownloadWork *work) {
     GFL_BGSystemMoveBGRequest(7, BG_MOVE_SET_Y, y);
 }
 
-void WorldTournamentDownloadUtil_PrintSlotInfo(TDownloadWork *work, int type, int index) {
+void WorldTournamentDownloadUtil_PrintSlotInfo(WorldTournamentDownloadWork *work, int type, int index) {
     // The first three messages are printed below; the fourth is unused and preserves .rodata layout
     static const s16 messages[] = { 1, 2, 7, 0x24 };
     int i;
-    StrBuf *name;
-    StrBuf *buf;
-    StrBuf *format;
-    StrBuf *stringBuffer;
+    StringBuf *name;
+    StringBuf *buf;
+    StringBuf *format;
+    StringBuf *stringBuffer;
     WorldTournamentDownloadNetData *data;
 
     if (type == WORLD_TOURNAMENT_DOWNLOAD_SOURCE_SAVED) {
@@ -919,7 +921,7 @@ void WorldTournamentDownloadUtil_PrintSlotInfo(TDownloadWork *work, int type, in
     work->record = data;
 }
 
-void WorldTournamentDownloadUtil_InitList(TDownloadWork *work, int mode) {
+void WorldTournamentDownloadUtil_InitList(WorldTournamentDownloadWork *work, int mode) {
     FrameListSetup setup = sWorldTournamentDownloadListSetup;
     ArcTool *arc;
     int i;
@@ -950,7 +952,7 @@ void WorldTournamentDownloadUtil_InitList(TDownloadWork *work, int mode) {
     }
 }
 
-u32 WorldTournamentDownloadUtil_UpdateList(TDownloadWork *work) {
+u32 WorldTournamentDownloadUtil_UpdateList(WorldTournamentDownloadWork *work) {
     u32 result = FRAMELIST_NONE;
 
     if (work->list != NULL) {
@@ -959,7 +961,7 @@ u32 WorldTournamentDownloadUtil_UpdateList(TDownloadWork *work) {
     return result;
 }
 
-int WorldTournamentDownloadUtil_ListResult(TDownloadWork *work, u32 result) {
+int WorldTournamentDownloadUtil_ListResult(WorldTournamentDownloadWork *work, u32 result) {
     int handled = WORLD_TOURNAMENT_DOWNLOAD_LIST_NONE;
 
     switch (result) {
@@ -1005,14 +1007,14 @@ int WorldTournamentDownloadUtil_ListResult(TDownloadWork *work, u32 result) {
     return handled;
 }
 
-void WorldTournamentDownloadUtil_FreeList(TDownloadWork *work) {
+void WorldTournamentDownloadUtil_FreeList(WorldTournamentDownloadWork *work) {
     if (work->list != NULL) {
         FrameList_Free(work->list);
         work->list = NULL;
     }
 }
 
-static void WorldTournamentDownloadUtil_SaveListState(TDownloadWork *work) {
+static void WorldTournamentDownloadUtil_SaveListState(WorldTournamentDownloadWork *work) {
     if (work->list != NULL) {
         work->listPosition[0] = FrameList_GetSelected(work->list);
         work->listCursor[0] = FrameList_GetCursor(work->list);
@@ -1022,13 +1024,13 @@ static void WorldTournamentDownloadUtil_SaveListState(TDownloadWork *work) {
 }
 
 static void WorldTournamentDownloadUtil_ListPrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    TDownloadWork *work = data;
+    WorldTournamentDownloadWork *work = data;
 
     WorldTournamentDownloadUtil_PrintItem(work, index, window, work->messageData[0]);
 }
 
 static void WorldTournamentDownloadUtil_ListSelect(void *data, u32 index, BOOL moved) {
-    TDownloadWork *work = data;
+    WorldTournamentDownloadWork *work = data;
 
     WorldTournamentDownloadUtil_SaveListState(work);
     work->objFlags |= WORLD_TOURNAMENT_DOWNLOAD_OBJ_FLAG_LIST_MOVED;
@@ -1037,19 +1039,20 @@ static void WorldTournamentDownloadUtil_ListSelect(void *data, u32 index, BOOL m
 static void WorldTournamentDownloadUtil_ListScroll(void *data, s16 delta) {
 }
 
-static void WorldTournamentDownloadUtil_PrintItem(TDownloadWork *work, u32 index, PrintWindow *window,
-                                                  MsgData *messageData) {
+static void WorldTournamentDownloadUtil_PrintItem(WorldTournamentDownloadWork *work, u32 index, PrintWindow *window,
+                                                  MessageData *messageData) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
     WorldTournamentDownloadUtil_PrintItemLine(work, window, queue, messageData, FrameList_GetValue(work->list, index),
                                               index);
 }
 
-static void WorldTournamentDownloadUtil_PrintItemAt(TDownloadWork *work, PrintWindow *window, PrintQueue *queue,
-                                                    MsgData *messageData, u32 messageId, u16 color, int y, u32 index) {
-    StrBuf *name;
-    StrBuf *buf;
-    StrBuf *format;
+static void WorldTournamentDownloadUtil_PrintItemAt(WorldTournamentDownloadWork *work, PrintWindow *window,
+                                                    PrintQueue *queue, MessageData *messageData, u32 messageId,
+                                                    u16 color, int y, u32 index) {
+    StringBuf *name;
+    StringBuf *buf;
+    StringBuf *format;
     WorldTournamentDownloadNetData *data = work->receivedData[index];
 
     name = GFL_StringBufCreate(128, work->heapId);
@@ -1064,12 +1067,13 @@ static void WorldTournamentDownloadUtil_PrintItemAt(TDownloadWork *work, PrintWi
     GFL_StringBufFree(buf);
 }
 
-static void WorldTournamentDownloadUtil_PrintItemLine(TDownloadWork *work, PrintWindow *window, PrintQueue *queue,
-                                                      MsgData *messageData, u32 messageId, u32 index) {
+static void WorldTournamentDownloadUtil_PrintItemLine(WorldTournamentDownloadWork *work, PrintWindow *window,
+                                                      PrintQueue *queue, MessageData *messageData, u32 messageId,
+                                                      u32 index) {
     WorldTournamentDownloadUtil_PrintItemAt(work, window, queue, messageData, messageId, 0x39e0, 4, index);
 }
 
-void WorldTournamentDownloadUtil_MoveCursor(TDownloadWork *work, int type, int pos) {
+void WorldTournamentDownloadUtil_MoveCursor(WorldTournamentDownloadWork *work, int type, int pos) {
     CellActorPosition cursor;
     u32 index;
 
@@ -1088,7 +1092,7 @@ void WorldTournamentDownloadUtil_MoveCursor(TDownloadWork *work, int type, int p
     }
 }
 
-void WorldTournamentDownloadUtil_SetCursorKeys(TDownloadWork *work, BOOL active) {
+void WorldTournamentDownloadUtil_SetCursorKeys(WorldTournamentDownloadWork *work, BOOL active) {
     int anim;
 
     work->objFlags &= ~WORLD_TOURNAMENT_DOWNLOAD_OBJ_FLAG_CURSOR_KEYS;
@@ -1100,7 +1104,7 @@ void WorldTournamentDownloadUtil_SetCursorKeys(TDownloadWork *work, BOOL active)
     WorldTournamentDownloadUtil_SetActorAnim(work, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ, 2, anim);
 }
 
-static void WorldTournamentDownloadUtil_LoadPalettes(TDownloadWork *work) {
+static void WorldTournamentDownloadUtil_LoadPalettes(WorldTournamentDownloadWork *work) {
     NNSG2dPaletteData *palette;
     void *file = GFL_G2DIOReadNCLR(ARCID_T_DOWNLOAD, 3, &palette, work->heapId);
     u8 *colors = palette->pRawData;
@@ -1112,7 +1116,7 @@ static void WorldTournamentDownloadUtil_LoadPalettes(TDownloadWork *work) {
     work->objFlags |= WORLD_TOURNAMENT_DOWNLOAD_OBJ_FLAG_PALETTE_ANIM;
 }
 
-void WorldTournamentDownloadUtil_AnimatePalette(TDownloadWork *work) {
+void WorldTournamentDownloadUtil_AnimatePalette(WorldTournamentDownloadWork *work) {
     int i;
     s16 ratio;
 
@@ -1143,7 +1147,7 @@ void WorldTournamentDownloadUtil_AnimatePalette(TDownloadWork *work) {
     }
 }
 
-void WorldTournamentDownloadUtil_SetPaletteAnim(TDownloadWork *work, BOOL start) {
+void WorldTournamentDownloadUtil_SetPaletteAnim(WorldTournamentDownloadWork *work, BOOL start) {
     if (start == TRUE) {
         work->objFlags |= WORLD_TOURNAMENT_DOWNLOAD_OBJ_FLAG_PALETTE_ANIM;
     } else {
@@ -1151,7 +1155,7 @@ void WorldTournamentDownloadUtil_SetPaletteAnim(TDownloadWork *work, BOOL start)
     }
 }
 
-void WorldTournamentDownloadUtil_SetTab(TDownloadWork *work, int tab) {
+void WorldTournamentDownloadUtil_SetTab(WorldTournamentDownloadWork *work, int tab) {
     int i;
 
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_TABS; i++) {
@@ -1163,7 +1167,7 @@ void WorldTournamentDownloadUtil_SetTab(TDownloadWork *work, int tab) {
     work->paletteAnimCount = 0;
 }
 
-void WorldTournamentDownloadUtil_ShowPageButtons(TDownloadWork *work, int tab) {
+void WorldTournamentDownloadUtil_ShowPageButtons(WorldTournamentDownloadWork *work, int tab) {
     BOOL show = TRUE;
 
     if (work->pageCount[tab] == 1) {
@@ -1174,7 +1178,7 @@ void WorldTournamentDownloadUtil_ShowPageButtons(TDownloadWork *work, int tab) {
     WorldTournamentDownloadUtil_SetActorVisible(work, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_BUTTON, 4, show);
 }
 
-void WorldTournamentDownloadUtil_ClampScrollBar(TDownloadWork *work) {
+void WorldTournamentDownloadUtil_ClampScrollBar(WorldTournamentDownloadWork *work) {
     CellActorPosition pos;
 
     CellActor_GetSurfacePosition(work->actors[0], &pos, 0);
@@ -1187,15 +1191,15 @@ void WorldTournamentDownloadUtil_ClampScrollBar(TDownloadWork *work) {
     CellActor_SetSurfacePosition(work->actors[0], &pos, 0);
 }
 
-void WorldTournamentDownloadUtil_PrintDetails(TDownloadWork *work, int type, int index, int tab) {
+void WorldTournamentDownloadUtil_PrintDetails(WorldTournamentDownloadWork *work, int type, int index, int tab) {
     int i;
     int none = FALSE;
     int offset;
-    StrBuf *buf;
+    StringBuf *buf;
     int last;
     int row;
-    StrBuf *format2;
-    StrBuf *format;
+    StringBuf *format2;
+    StringBuf *format;
     int perPage;
     int page;
     WorldTournamentDownloadNetData *data;
@@ -1278,7 +1282,7 @@ void WorldTournamentDownloadUtil_PrintDetails(TDownloadWork *work, int type, int
     GFL_StringBufFree(buf);
 }
 
-void WorldTournamentDownloadUtil_CountDetails(TDownloadWork *work, int type, int index) {
+void WorldTournamentDownloadUtil_CountDetails(WorldTournamentDownloadWork *work, int type, int index) {
     int i;
     WorldTournamentDownloadNetData *data;
 
@@ -1312,7 +1316,7 @@ void WorldTournamentDownloadUtil_CountDetails(TDownloadWork *work, int type, int
     }
 }
 
-int WorldTournamentDownloadUtil_GetTouchedPage(TDownloadWork *work, int tab) {
+int WorldTournamentDownloadUtil_GetTouchedPage(WorldTournamentDownloadWork *work, int tab) {
     int page = -1;
     u32 y, x;
 
@@ -1322,7 +1326,7 @@ int WorldTournamentDownloadUtil_GetTouchedPage(TDownloadWork *work, int tab) {
     return page;
 }
 
-BOOL WorldTournamentDownloadUtil_UpdatePageBar(TDownloadWork *work, int tab, int page, BOOL touch) {
+BOOL WorldTournamentDownloadUtil_UpdatePageBar(WorldTournamentDownloadWork *work, int tab, int page, BOOL touch) {
     int moved = FALSE;
     CellActorPosition pos;
     u32 y, x;
@@ -1350,8 +1354,8 @@ BOOL WorldTournamentDownloadUtil_UpdatePageBar(TDownloadWork *work, int tab, int
     return moved;
 }
 
-void WorldTournamentDownloadUtil_PrintTitle(TDownloadWork *work, int mode, int tab) {
-    StrBuf *stringBuffer;
+void WorldTournamentDownloadUtil_PrintTitle(WorldTournamentDownloadWork *work, int mode, int tab) {
+    StringBuf *stringBuffer;
     int index;
 
     WorldTournamentDownloadUtil_ClearWindow(work, WORLD_TOURNAMENT_DOWNLOAD_WINDOW_TITLE);
@@ -1367,14 +1371,14 @@ void WorldTournamentDownloadUtil_PrintTitle(TDownloadWork *work, int mode, int t
     GFL_StringBufFree(stringBuffer);
 }
 
-int WorldTournamentDownloadUtil_GetTouch(TDownloadWork *work, BOOL held, int mode) {
+int WorldTournamentDownloadUtil_GetTouch(WorldTournamentDownloadWork *work, BOOL held, int mode) {
     if (held == FALSE) {
         return GFL_HIDGetTouchPressedRect(sWorldTournamentDownloadTouchRects[mode]);
     }
     return GFL_HIDGetTouchHeldRect(sWorldTournamentDownloadTouchRects[mode]);
 }
 
-void WorldTournamentDownloadUtil_DimScreen(TDownloadWork *work, BOOL show) {
+void WorldTournamentDownloadUtil_DimScreen(WorldTournamentDownloadWork *work, BOOL show) {
     s32 brightness = 0;
 
     if (show == TRUE) {
@@ -1384,7 +1388,7 @@ void WorldTournamentDownloadUtil_DimScreen(TDownloadWork *work, BOOL show) {
     WorldTournamentDownloadUtil_TransferTextPalette(work, show);
 }
 
-void WorldTournamentDownloadUtil_DimScreenUpload(TDownloadWork *work, BOOL show) {
+void WorldTournamentDownloadUtil_DimScreenUpload(WorldTournamentDownloadWork *work, BOOL show) {
     s32 brightness = 0;
     int offset;
 
@@ -1399,7 +1403,7 @@ void WorldTournamentDownloadUtil_DimScreenUpload(TDownloadWork *work, BOOL show)
     GX_LoadBGPltt(&work->textPltt[0][offset], 0xe0, 0x20);
 }
 
-void WorldTournamentDownloadUtil_PauseActors(TDownloadWork *work, BOOL show) {
+void WorldTournamentDownloadUtil_PauseActors(WorldTournamentDownloadWork *work, BOOL show) {
     if (CellActor_IsVisible(work->actors[0]) == TRUE) {
         if (show == TRUE) {
             CellActor_StopAnim(work->actors[0]);
@@ -1416,11 +1420,11 @@ void WorldTournamentDownloadUtil_PauseActors(TDownloadWork *work, BOOL show) {
     }
 }
 
-void WorldTournamentDownloadUtil_PrintSlotName(TDownloadWork *work, int type, int slot) {
+void WorldTournamentDownloadUtil_PrintSlotName(WorldTournamentDownloadWork *work, int type, int slot) {
     WorldTournamentDownloadNetData *data;
-    StrBuf *name;
-    StrBuf *buf;
-    StrBuf *format;
+    StringBuf *name;
+    StringBuf *buf;
+    StringBuf *format;
 
     if (type == WORLD_TOURNAMENT_DOWNLOAD_SOURCE_SAVED) {
         data = work->savedData[slot];
@@ -1440,7 +1444,7 @@ void WorldTournamentDownloadUtil_PrintSlotName(TDownloadWork *work, int type, in
     GFL_StringBufFree(buf);
 }
 
-static void WorldTournamentDownloadUtil_ShowCursorBGs(TDownloadWork *work, BOOL show) {
+static void WorldTournamentDownloadUtil_ShowCursorBGs(WorldTournamentDownloadWork *work, BOOL show) {
     u8 enabled = TRUE;
 
     if (show == FALSE) {
@@ -1450,7 +1454,7 @@ static void WorldTournamentDownloadUtil_ShowCursorBGs(TDownloadWork *work, BOOL 
     GFL_BGSystemSetBGEnabled(6, enabled);
 }
 
-void WorldTournamentDownloadUtil_UpdateCursorMode(TDownloadWork *work, BOOL keys, BOOL touch, BOOL hide) {
+void WorldTournamentDownloadUtil_UpdateCursorMode(WorldTournamentDownloadWork *work, BOOL keys, BOOL touch, BOOL hide) {
     BOOL visible;
 
     if (keys == FALSE && touch == FALSE) {
@@ -1474,7 +1478,7 @@ void WorldTournamentDownloadUtil_UpdateCursorMode(TDownloadWork *work, BOOL keys
     WorldTournamentDownloadUtil_SetActorVisible(work, WORLD_TOURNAMENT_DOWNLOAD_ACTOR_OBJ, 2, visible);
 }
 
-static void WorldTournamentDownloadUtil_LoadTextPalette(TDownloadWork *work) {
+static void WorldTournamentDownloadUtil_LoadTextPalette(WorldTournamentDownloadWork *work) {
     NNSG2dPaletteData *palette;
     void *file = GFL_G2DIOReadNCLR(ARCID_T_DOWNLOAD, 2, &palette, work->heapId);
 
@@ -1482,7 +1486,7 @@ static void WorldTournamentDownloadUtil_LoadTextPalette(TDownloadWork *work) {
     GFL_HeapFree(file);
 }
 
-static void WorldTournamentDownloadUtil_TransferTextPalette(TDownloadWork *work, BOOL dim) {
+static void WorldTournamentDownloadUtil_TransferTextPalette(WorldTournamentDownloadWork *work, BOOL dim) {
     int offset = 0;
 
     if (dim == TRUE) {
@@ -1491,7 +1495,7 @@ static void WorldTournamentDownloadUtil_TransferTextPalette(TDownloadWork *work,
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_MAIN, 0xe0, &work->textPltt[0][offset], 0x20);
 }
 
-void WorldTournamentDownloadUtil_UpdateArrows(TDownloadWork *work, int type, int min, int max, int pos) {
+void WorldTournamentDownloadUtil_UpdateArrows(WorldTournamentDownloadWork *work, int type, int min, int max, int pos) {
     if (type == WORLD_TOURNAMENT_DOWNLOAD_ARROWS_LIST) {
         if (!(work->objFlags & WORLD_TOURNAMENT_DOWNLOAD_OBJ_FLAG_LIST_ARROWS)) {
             if (min >= pos) {
@@ -1529,7 +1533,7 @@ void WorldTournamentDownloadUtil_UpdateArrows(TDownloadWork *work, int type, int
     }
 }
 
-BOOL WorldTournamentDownloadUtil_IsButtonDone(TDownloadWork *work, int noResult) {
+BOOL WorldTournamentDownloadUtil_IsButtonDone(WorldTournamentDownloadWork *work, int noResult) {
     BOOL found = FALSE;
     s16 button = WORLD_TOURNAMENT_DOWNLOAD_BUTTON_UP;
     BOOL done = FALSE;
@@ -1573,7 +1577,7 @@ BOOL WorldTournamentDownloadUtil_IsButtonDone(TDownloadWork *work, int noResult)
     return done;
 }
 
-void WorldTournamentDownloadUtil_ShowSlot(TDownloadWork *work, int type, int slot) {
+void WorldTournamentDownloadUtil_ShowSlot(WorldTournamentDownloadWork *work, int type, int slot) {
     if (type == 1) {
         WorldTournamentDownloadUtil_ShowCursorBGs(work, FALSE);
         WorldTournamentDownloadUtil_ClearWindow(work, slot + 14);

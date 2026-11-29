@@ -27,14 +27,14 @@ static void WorldTournamentStadium_LoadRivalName(FieldScriptEnv *env, WordSet *w
 }
 
 // Puts the species of a Pokémon of the party in a word of the script's WordSet
-static void WorldTournamentStadium_LoadPartySpeciesName(FieldScriptEnv *env, PokeParty *party, u8 slot, u32 index) {
+static void WorldTournamentStadium_LoadPartySpeciesName(FieldScriptEnv *env, PokemonParty *party, u8 slot, u32 index) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
 
     setPartyPokemonSpeciesNameToStringBuffer(wordSet, index, PokemonParty_GetPkm(party, slot));
 }
 
 BOOL ScriptCommand_WorldTournamentStadium_GetOpponentObjCode(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 *var = ScriptReadVar(vm, env);
 
     *var = WorldTournamentBattle_GetOpponentObjCode(sys);
@@ -43,12 +43,12 @@ BOOL ScriptCommand_WorldTournamentStadium_GetOpponentObjCode(VM *vm, FieldScript
 
 BOOL ScriptCommand_WorldTournamentStadium_ShowOpponentLine(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 message = ScriptReadAny(vm, env);
     u16 value = ScriptReadAny(vm, env);
-    StrBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
+    StringBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
-    StrBuf *text = ScriptWork_GetAltStringBuf(work);
+    StringBuf *text = ScriptWork_GetAltStringBuf(work);
 
     WorldTournamentBattle_LoadOpponentLine(sys, message, text);
     WorldTournamentStadium_LoadRivalName(env, wordSet, 1);
@@ -60,7 +60,7 @@ BOOL ScriptCommand_WorldTournamentStadium_CallBattle(VM *vm, FieldScriptEnv *env
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 *var = ScriptReadVar(vm, env);
 
     GameData_SetLastBattleResult(gameData, 1);
@@ -72,11 +72,11 @@ BOOL ScriptCommand_WorldTournamentStadium_CallBattle(VM *vm, FieldScriptEnv *env
 
 BOOL ScriptCommand_WorldTournamentStadium_ShowOpponentLine7(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    StrBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
+    StringBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
     u16 value = ScriptReadAny(vm, env);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
-    StrBuf *text = ScriptWork_GetAltStringBuf(work);
+    StringBuf *text = ScriptWork_GetAltStringBuf(work);
 
     WorldTournamentBattle_LoadOpponentLine(sys, WORLD_TOURNAMENT_TRAINER_LINE_INTRODUCTION, text);
     WorldTournamentStadium_LoadRivalName(env, wordSet, 1);
@@ -88,10 +88,10 @@ BOOL ScriptCommand_WorldTournamentStadium_ShowOpponentLine7(VM *vm, FieldScriptE
 BOOL ScriptCommand_WorldTournamentStadium_WordSetOpponentName(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u8 index = VM_Read8(vm);
     u32 gender = WorldTournamentBattle_GetOpponentFlag(sys);
-    StrBuf *stringBuffer = ScriptWork_GetAltStringBuf(work);
+    StringBuf *stringBuffer = ScriptWork_GetAltStringBuf(work);
 
     WorldTournamentBattle_GetOpponentName(sys, stringBuffer);
     GFL_WordSetSetStringBuffer(wordSet, index, stringBuffer, gender, 1, 2);
@@ -101,7 +101,7 @@ BOOL ScriptCommand_WorldTournamentStadium_WordSetOpponentName(VM *vm, FieldScrip
 // Makes the opponent's party
 BOOL ScriptCommand_WorldTournamentStadium_MakeOpponentParty(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     WorldTournamentEntrant *opponent = WorldTournamentBattle_GetOpponent(sys);
 
     switch (WorldTournamentSystem_GetTournament(sys)) {
@@ -117,7 +117,7 @@ BOOL ScriptCommand_WorldTournamentStadium_MakeOpponentParty(VM *vm, FieldScriptE
 }
 
 BOOL ScriptCommand_WorldTournamentStadium_GetRoundRemaining(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 round = WorldTournamentSystem_GetRound(sys);
     u16 *var = ScriptReadVar(vm, env);
     u8 value = WorldTournamentBattle_GetRoundRemaining(sys, round);
@@ -130,8 +130,8 @@ BOOL ScriptCommand_WorldTournamentStadium_GetRoundRemaining(VM *vm, FieldScriptE
 }
 
 BOOL ScriptCommand_WorldTournamentStadium_ShowPartyList(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
-    WbtPartyList *work = WorldTournamentBattle_CreatePartyList(env, sys);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentPartyList *work = WorldTournamentBattle_CreatePartyList(env, sys);
 
     WorldTournamentSystem_SetPartyList(sys, work);
     WorldTournamentBattle_ShowPartyList(work);
@@ -139,7 +139,7 @@ BOOL ScriptCommand_WorldTournamentStadium_ShowPartyList(VM *vm, FieldScriptEnv *
 }
 
 BOOL ScriptCommand_WorldTournamentStadium_ClosePartyList(VM *vm, FieldScriptEnv *env) {
-    WbtPartyList *work = WorldTournamentSystem_GetPartyList(WorldTournamentCommand_GetSystem(env));
+    WorldTournamentPartyList *work = WorldTournamentSystem_GetPartyList(WorldTournamentCommand_GetSystem(env));
 
     WorldTournamentBattle_ClosePartyList(work);
     WorldTournamentBattle_FreePartyList(work);
@@ -152,14 +152,14 @@ BOOL ScriptCommand_WorldTournamentStadium_ResetPicks(VM *vm, FieldScriptEnv *env
 }
 
 BOOL ScriptCommand_WorldTournamentStadium_RandomPick(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
 
     WorldTournamentBattle_RandomPick(sys, ScriptReadAny(vm, env));
     return FALSE;
 }
 
 BOOL ScriptCommand_WorldTournamentStadium_SetPick(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u16 index = ScriptReadAny(vm, env);
 
     WorldTournamentBattle_SetPick(sys, index, ScriptReadAny(vm, env));
@@ -168,11 +168,11 @@ BOOL ScriptCommand_WorldTournamentStadium_SetPick(VM *vm, FieldScriptEnv *env) {
 
 // Puts the species of one of the Pokémon that WorldTournamentBattle_GetPick picks in a word of the script's WordSet
 BOOL ScriptCommand_WorldTournamentStadium_WordSetPickSpecies(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     u8 index = VM_Read8(vm);
     u16 which = ScriptReadAny(vm, env);
     u8 slot = WorldTournamentBattle_GetPick(sys, which);
-    PokeParty *party;
+    PokemonParty *party;
 
     if (which <= 1) {
         party = WorldTournamentSystem_GetPlayerParty(sys);
@@ -185,12 +185,12 @@ BOOL ScriptCommand_WorldTournamentStadium_WordSetPickSpecies(VM *vm, FieldScript
 
 // Adds each Pokémon of the party to the list menu
 BOOL ScriptCommand_WorldTournamentStadium_ListPartyPokemon(VM *vm, FieldScriptEnv *env) {
-    WbtSystem *sys = WorldTournamentCommand_GetSystem(env);
+    WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    StrBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
-    StrBuf *text = ScriptWork_GetAltStringBuf(work);
+    StringBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
+    StringBuf *text = ScriptWork_GetAltStringBuf(work);
     int count = WorldTournamentSystem_GetEntryCount(sys);
-    PokeParty *party = WorldTournamentSystem_GetOpponentParty(sys);
+    PokemonParty *party = WorldTournamentSystem_GetOpponentParty(sys);
     u8 picked1 = WorldTournamentBattle_GetPick(sys, WORLD_TOURNAMENT_PICK_OPPONENT_FIRST);
     u8 picked2 = WorldTournamentBattle_GetPick(sys, WORLD_TOURNAMENT_PICK_OPPONENT_SECOND);
     int i;
@@ -225,11 +225,11 @@ BOOL ScriptCommand_WorldTournamentStadium_SetNamePlates(VM *vm, FieldScriptEnv *
     HeapID heapId;
     ScriptWork *work;
     Field *field;
-    WbtSystem *sys;
+    WorldTournamentSystem *sys;
     u16 trainerClass;
-    StrBuf *name;
-    StrBuf *playerName;
-    StrBuf *stringBuffer;
+    StringBuf *name;
+    StringBuf *playerName;
+    StringBuf *stringBuffer;
     u16 playerClass;
     u8 mode;
 

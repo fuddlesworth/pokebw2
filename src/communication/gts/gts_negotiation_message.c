@@ -41,37 +41,37 @@ struct GtsNegotiationMessage {
     u32 subFrameChars;
     u32 mainFrameChars;
     // The touch buttons of the lower screen's menu
-    ButtonMan *buttons;
-    MsgData *messageData;
+    ButtonManager *buttons;
+    MessageData *messageData;
     WordSet *wordSet;
     Font *font;
-    StrBuf *stringBuffer;
-    StrBuf *messageStringBuffer;
-    StrBuf *formatStringBuffer;
+    StringBuf *stringBuffer;
+    StringBuf *messageStringBuffer;
+    StringBuf *formatStringBuffer;
     // The labels of the search's settings
     int levelLabel;
     int myKindLabel;
     int wantKindLabel;
-    BmpWin *messageWindow;
-    BmpWin *unk34;
-    BmpWin *labels[GTS_NEGOTIATION_LABEL_COUNT];
-    BmpWin *titleWindow;
-    BmpWin *friendWins[GTS_NEGOTIATION_LIST_ROWS];
+    BmpWindow *messageWindow;
+    BmpWindow *unk34;
+    BmpWindow *labels[GTS_NEGOTIATION_LABEL_COUNT];
+    BmpWindow *titleWindow;
+    BmpWindow *friendWins[GTS_NEGOTIATION_LIST_ROWS];
     // The partner's windows
-    BmpWin *locationWindow;
-    BmpWin *phraseWindow;
-    BmpWin *tradesLabelWindow;
-    BmpWin *tradesWindow;
-    BmpWin *headingWindow;
-    BmpWin *nameWindow;
+    BmpWindow *locationWindow;
+    BmpWindow *phraseWindow;
+    BmpWindow *tradesLabelWindow;
+    BmpWindow *tradesWindow;
+    BmpWindow *headingWindow;
+    BmpWindow *nameWindow;
     PrintStream *stream;
     TCBExManager *tcbManager;
     PrintQueue *printQueue;
     AppTaskMenuItem items[2];
-    AppTaskMenuRes *menuResource;
-    AppTaskMenuWin *cancelButton;
+    AppTaskMenuResource *menuResource;
+    AppTaskMenuWindow *cancelButton;
     HeapID heapId;
-    PMSDraw *easyChatDraw;
+    EasyChatDraw *easyChatDraw;
 };
 
 static void GtsNegotiationMessage_FreeButtons(GtsNegotiationMessage *msg);
@@ -212,7 +212,7 @@ void GtsNegotiationMessage_Free(GtsNegotiationMessage *msg) {
 }
 
 void GtsNegotiationMessage_Print(GtsNegotiationMessage *msg, u32 messageNumber) {
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_MessageDataLoadStringBuffer(msg->messageData, messageNumber, msg->messageStringBuffer);
     if (msg->messageWindow == NULL) {
@@ -229,7 +229,7 @@ void GtsNegotiationMessage_Print(GtsNegotiationMessage *msg, u32 messageNumber) 
 }
 
 void GtsNegotiationMessage_PrintShort(GtsNegotiationMessage *msg, u32 messageNumber) {
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_MessageDataLoadStringBuffer(msg->messageData, messageNumber, msg->stringBuffer);
     if (msg->messageWindow == NULL) {
@@ -329,7 +329,7 @@ int GtsNegotiationMessage_AddLabel(GtsNegotiationMessage *msg, u32 messageNumber
 
     for (i = 0; i < GTS_NEGOTIATION_LABEL_COUNT; i++) {
         if (msg->labels[i] == NULL) {
-            BmpWin *window;
+            BmpWindow *window;
 
             msg->labels[i] = BmpWindow_CreateDynamic(bg, x, y, width, 2, 11, TRUE);
             window = msg->labels[i];
@@ -349,7 +349,7 @@ int GtsNegotiationMessage_AddMenuLabel(GtsNegotiationMessage *msg, u32 messageNu
 }
 
 void GtsNegotiationMessage_SetLabel(GtsNegotiationMessage *msg, u32 messageNumber, int label) {
-    BmpWin *window = msg->labels[label];
+    BmpWindow *window = msg->labels[label];
 
     if (window != NULL) {
         GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
@@ -419,8 +419,8 @@ void GtsNegotiationMessage_HideMenu(GtsNegotiationMessage *msg) {
 }
 
 // A button as wide as its text, centered
-AppTaskMenuWin *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u32 messageNumber) {
-    AppTaskMenuWin *button;
+AppTaskMenuWindow *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u32 messageNumber) {
+    AppTaskMenuWindow *button;
     int width;
 
     msg->items[0].str = GFL_StringBufCreate(100, msg->heapId);
@@ -435,7 +435,7 @@ AppTaskMenuWin *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u
 }
 
 void GtsNegotiationMessage_PrintHeading(GtsNegotiationMessage *msg, u32 messageNumber) {
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_MessageDataLoadStringBuffer(msg->messageData, messageNumber, msg->stringBuffer);
     if (msg->headingWindow == NULL) {
@@ -451,7 +451,7 @@ void GtsNegotiationMessage_PrintHeading(GtsNegotiationMessage *msg, u32 messageN
 
 // Prints where the partner lives, or nowhere when the place is not a valid one
 void GtsNegotiationMessage_PrintLocation(GtsNegotiationMessage *msg, PlayerInfo *partner) {
-    BmpWin *window;
+    BmpWindow *window;
     u8 country = UnityTowerVisitor_GetCountry(partner);
     u8 province = UnityTowerVisitor_GetProvince(partner);
     u8 validCountry = Country_GetValidCountry(country, province, TrainerInfo_GetRegion(partner));
@@ -492,7 +492,7 @@ void GtsNegotiationMessage_ClearLocation(GtsNegotiationMessage *msg) {
 
 // Prints a person's name, ID and country in a row of the list
 int GtsNegotiationMessage_PrintFriend(GtsNegotiationMessage *msg, PlayerInfo *friend, int row) {
-    BmpWin *window;
+    BmpWindow *window;
 
     if (msg->friendWins[row] == NULL) {
         msg->friendWins[row] = BmpWindow_CreateDynamic(6, 6, row * 6 + 1, 24, 4, 11, TRUE);
@@ -652,9 +652,9 @@ void GtsNegotiationMessage_FreeEasyChatDraw(GtsNegotiationMessage *msg) {
     }
 }
 
-void GtsNegotiationMessage_PrintPhrase(GtsNegotiationMessage *msg, PMSData *phrase) {
+void GtsNegotiationMessage_PrintPhrase(GtsNegotiationMessage *msg, EasyChatData *phrase) {
     EasyChatDrawPosition pos = { 5, 5 };
-    BmpWin *window;
+    BmpWindow *window;
 
     if (msg->phraseWindow == NULL) {
         msg->phraseWindow = BmpWindow_CreateDynamic(1, 1, 15, 30, 5, 11, TRUE);
@@ -671,7 +671,7 @@ void GtsNegotiationMessage_PrintPhrase(GtsNegotiationMessage *msg, PMSData *phra
 }
 
 void GtsNegotiationMessage_PrintTitle(GtsNegotiationMessage *msg, u32 messageNumber) {
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_MessageDataLoadStringBuffer(msg->messageData, messageNumber, msg->stringBuffer);
     if (msg->titleWindow == NULL) {
@@ -727,7 +727,7 @@ BOOL GtsNegotiationMessage_IsCancelPressDone(GtsNegotiationMessage *msg) {
 
 // Prints how many trades the partner has made, under its label. messageNumber is not used
 void GtsNegotiationMessage_PrintTradeCount(GtsNegotiationMessage *msg, u32 messageNumber, int count) {
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_MessageDataLoadStringBuffer(msg->messageData, GtsNegotiation_Text_NoTrades, msg->stringBuffer);
     if (msg->tradesLabelWindow == NULL) {
@@ -754,7 +754,7 @@ void GtsNegotiationMessage_PrintTradeCount(GtsNegotiationMessage *msg, u32 messa
 }
 
 void GtsNegotiationMessage_PrintPartnerName(GtsNegotiationMessage *msg, PlayerInfo *partner) {
-    BmpWin *window;
+    BmpWindow *window;
 
     copyVarForText(msg->wordSet, 0, partner);
     GFL_MessageDataLoadStringBuffer(msg->messageData, GtsNegotiation_Text_Empty_5, msg->formatStringBuffer);

@@ -46,7 +46,7 @@ void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int su
     CellActorSetup frameSetup = sMonolithTextFrameSetup;
     BmpOamActorSetup textSetup = sMonolithTextSetup;
     int tiles;
-    StrBuf *str;
+    StringBuf *str;
     u32 vramType;
 
     switch (width) {
@@ -82,7 +82,7 @@ void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int su
     text->text = BmpOam_ActorAdd(work->bmpOam, &textSetup);
     str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, messageId);
     if (wordSet != NULL) {
-        StrBuf *expanded = GFL_StringBufCreate(128, HEAPID_MONOLITH);
+        StringBuf *expanded = GFL_StringBufCreate(128, HEAPID_MONOLITH);
 
         GFL_WordSetFormatStringBuffer(wordSet, expanded, str);
         PrintQueue_Print(work->printQueue, text->bitmap, 0, 0, expanded, work->font);
@@ -99,7 +99,7 @@ void MonolithTool_CreateTextCentered(MonolithWork *work, MonolithTextActor *text
     CellActorSetup frameSetup = sMonolithTextFrameSetup;
     BmpOamActorSetup textSetup = sMonolithTextSetup;
     int tiles;
-    StrBuf *str;
+    StringBuf *str;
     int textX;
     u16 halfWidth;
     u32 vramType;
@@ -139,7 +139,7 @@ void MonolithTool_CreateTextCentered(MonolithWork *work, MonolithTextActor *text
     halfWidth = GFL_FontGetBlockWidth(str, work->font, 0) / 2;
     textX = tiles * 8 / 2 - halfWidth;
     if (wordSet != NULL) {
-        StrBuf *expanded = GFL_StringBufCreate(128, HEAPID_MONOLITH);
+        StringBuf *expanded = GFL_StringBufCreate(128, HEAPID_MONOLITH);
 
         GFL_WordSetFormatStringBuffer(wordSet, expanded, str);
         PrintQueue_PrintColor(work->printQueue, text->bitmap, textX, 0, expanded, work->font, color);
@@ -377,15 +377,15 @@ void MonolithTool_DeleteActor(CellActor *actor) {
 void MonolithTool_UpdateActor(CellActor *actor) {
 }
 
-AppTaskMenuRes *MonolithTool_CreateMenuResource(MonolithWork *work, u32 bg, HeapID heapId) {
+AppTaskMenuResource *MonolithTool_CreateMenuResource(MonolithWork *work, u32 bg, HeapID heapId) {
     return AppTaskMenuResource_Create(bg, 14, work->font, work->printQueue, heapId);
 }
 
-void MonolithTool_FreeMenuResource(AppTaskMenuRes *res) {
+void MonolithTool_FreeMenuResource(AppTaskMenuResource *res) {
     AppTaskMenuResource_Free(res);
 }
 
-AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *work, AppTaskMenuRes *res, HeapID heapId) {
+AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *work, AppTaskMenuResource *res, HeapID heapId) {
     AppTaskMenuItem items[2];
     AppTaskMenuInit init;
     AppTaskMenu *menu;
@@ -423,8 +423,8 @@ BOOL MonolithTool_UpdateYesNoMenu(MonolithWork *work, int unused, AppTaskMenu *m
     return FALSE;
 }
 
-AppTaskMenu *MonolithTool_CreateReturnPowerMenu(MonolithScreenParam *param, MonolithWork *work, AppTaskMenuRes *res,
-                                                HeapID heapId) {
+AppTaskMenu *MonolithTool_CreateReturnPowerMenu(MonolithScreenParam *param, MonolithWork *work,
+                                                AppTaskMenuResource *res, HeapID heapId) {
     AppTaskMenuItem items[4];
     AppTaskMenuInit init;
     AppTaskMenu *menu;

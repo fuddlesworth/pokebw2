@@ -15,7 +15,7 @@
 // the dive spots of Undella Bay. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0); the
 // layout is ours
 
-struct FldActMatColorPreset {
+struct FieldActorMatColorPreset {
     ArcTool *arcTool;
     s32 normal[3];
     u16 diffuse[3];
@@ -34,24 +34,24 @@ static const u16 UNDELLA_BAY_DIVE_WARPS[4][4] = {
     { ZONE_UNDELLA_BAY, 0x320, 0x133, ZONE_ABYSSAL_RUINS_4 },
 };
 
-FldActMatColorPreset *FieldActorMatColorPreset_Create(HeapID heapId) {
-    FldActMatColorPreset *preset =
-        GFL_HeapAllocate(heapId, sizeof(FldActMatColorPreset), TRUE, "field_bbd_color.c", 91);
+FieldActorMatColorPreset *FieldActorMatColorPreset_Create(HeapID heapId) {
+    FieldActorMatColorPreset *preset =
+        GFL_HeapAllocate(heapId, sizeof(FieldActorMatColorPreset), TRUE, "field_bbd_color.c", 91);
 
     preset->arcTool = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_BBD_COLOR, heapId);
     return preset;
 }
 
-void FieldActorMatColorPreset_Free(FldActMatColorPreset *preset) {
+void FieldActorMatColorPreset_Free(FieldActorMatColorPreset *preset) {
     GFL_ArcToolFree(preset->arcTool);
     GFL_HeapFree(preset);
 }
 
-void FieldActorMatColorPreset_Load(FldActMatColorPreset *preset, u32 presetId) {
+void FieldActorMatColorPreset_Load(FieldActorMatColorPreset *preset, u32 presetId) {
     GFL_ArcToolRead(preset->arcTool, presetId, preset->normal);
 }
 
-void FieldActorMatColorPreset_Apply(FldActMatColorPreset *preset, BillboardActorScene *scene) {
+void FieldActorMatColorPreset_Apply(FieldActorMatColorPreset *preset, BillboardActorScene *scene) {
     VecFx16 normal;
     GXRgb diffuse, ambient, specular, emissive;
 

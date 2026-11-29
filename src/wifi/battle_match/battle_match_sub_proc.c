@@ -23,7 +23,7 @@
 
 typedef struct {
     u32 state;
-    PokeParty *party;
+    PokemonParty *party;
     PokemonListParam pokemonList;
     PokemonStatusParam status;
     // Frames counted toward the next second of the party list's time limit
@@ -297,7 +297,7 @@ static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param
 static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, WifiBattleMatchListWork *work,
                                             PokemonStatusParam *status) {
     SaveControl *save = GameData_GetSaveControl(param->gameData);
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
 
     GetGameDataPlayerInfo(param->gameData);
     pokedex = GameData_GetPokedex(param->gameData);

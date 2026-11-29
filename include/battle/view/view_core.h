@@ -12,7 +12,7 @@
 #include "gfl/task/task_tcb.h"
 #include "struct_decls.h"
 
-// How a BtlvStringParam's message is made (BattleViewCore_MakeString): a standard message
+// How a BattleViewStringParam's message is made (BattleViewCore_MakeString): a standard message
 // (BattleString_FormatStdMessageArgs), a message about Pokémon (BattleString_FormatSetMessage), a UI string, a move's
 // use, a message of learning a move, a yes/no choice, a trainer's win or lose line, a Pokéstar Studios movie's script
 // and its movie's message
@@ -28,7 +28,7 @@ enum {
     BATTLE_VIEW_STRING_MOVIE,
 };
 
-struct BtlvStringParam {
+struct BattleViewStringParam {
     u16 message;
     u8 mode;
     u8 type : 4;
@@ -54,10 +54,10 @@ void BattleViewCore_ResetGraphics(HeapID heapId);
 void BattleViewCore_InitGraphics(HeapID heapId);
 void BattleViewCore_ExitGraphics(void);
 
-void BattleView_StringParam_Setup(BtlvStringParam *param, u32 type, u16 message);
-void BattleView_StringParam_AddArg(BtlvStringParam *param, u32 arg);
+void BattleView_StringParam_Setup(BattleViewStringParam *param, u32 type, u16 message);
+void BattleView_StringParam_AddArg(BattleViewStringParam *param, u32 arg);
 
-typedef BOOL (*BattleViewMainProc)(BtlvCore *core, s32 *seq, void *work);
+typedef BOOL (*BattleViewMainProc)(BattleViewCore *core, s32 *seq, void *work);
 
 // Called while a message prints
 typedef BOOL (*BattleViewMessageCallback)(u32 arg);
@@ -74,7 +74,7 @@ typedef struct BattleViewSubProc {
 } BattleViewSubProc;
 
 // The mons a target is chosen among, which the client fills, and the action the display fills in
-struct BtlvSelectTargetParam {
+struct BattleViewSelectTargetParam {
     struct {
         BattleMon *mon;
         u8 selectable[4];
@@ -84,90 +84,91 @@ struct BtlvSelectTargetParam {
 };
 
 // btlv_scu.c, the message and command unit of the battle display
-BtlvScu *BattleViewUpperScreen_Create(BtlvCore *core, BtlMainModule *mainModule, BtlPokeCon *pokemonCon,
-                                      TCBExManager *tcbManager, Font *font, Font *smallFont, u8 clientId,
-                                      HeapID heapId);
-void BattleViewUpperScreen_Setup(BtlvScu *upperScreen);
-void BattleViewUpperScreen_Delete(BtlvScu *upperScreen);
-void BattleViewUpperScreen_RestoreBG3(const BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartEncounter(BtlvScu *upperScreen, BOOL recordPlay);
-BOOL BattleViewUpperScreen_WaitEncounter(BtlvScu *upperScreen);
-void BattleViewUpperScreen_PrintMessageAtOnce(BtlvScu *upperScreen, const StrBuf *stringBuffer);
-void BattleViewUpperScreen_StartMessage(BtlvScu *upperScreen, const StrBuf *stringBuffer, u16 wait,
+BattleViewUpperScreen *BattleViewUpperScreen_Create(BattleViewCore *core, BattleMainModule *mainModule,
+                                                    BattlePokemonCon *pokemonCon, TCBExManager *tcbManager, Font *font,
+                                                    Font *smallFont, u8 clientId, HeapID heapId);
+void BattleViewUpperScreen_Setup(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_Delete(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_RestoreBG3(const BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartEncounter(BattleViewUpperScreen *upperScreen, BOOL recordPlay);
+BOOL BattleViewUpperScreen_WaitEncounter(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_PrintMessageAtOnce(BattleViewUpperScreen *upperScreen, const StringBuf *stringBuffer);
+void BattleViewUpperScreen_StartMessage(BattleViewUpperScreen *upperScreen, const StringBuf *stringBuffer, u16 wait,
                                         BattleViewMessageCallback callback);
-BOOL BattleViewUpperScreen_IsMessageFinished(BtlvScu *upperScreen);
-BOOL BattleViewUpperScreen_WaitMessage(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartMoveEffect(BtlvScu *upperScreen, u8 attackerPosition, u8 targetPosition, u16 move,
-                                           s32 moveTarget, u32 variant, u8 effectParam2);
-BOOL BattleViewUpperScreen_WaitMoveEffect(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartDamage(BtlvScu *upperScreen, u8 pos, u16 move, BOOL immediate);
-BOOL BattleViewUpperScreen_WaitDamage(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartDamageEffect(BtlvScu *upperScreen, u8 pos, u16 move);
-BOOL BattleViewUpperScreen_WaitDamageEffect(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartFaint(BtlvScu *upperScreen, u8 pos, BOOL immediate);
-BOOL BattleViewUpperScreen_WaitFaint(BtlvScu *upperScreen);
-void BattleViewUpperScreen_ShowMon(BtlvScu *upperScreen, u8 pos);
-BOOL BattleViewUpperScreen_WaitShowMon(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartMemberOut(BtlvScu *upperScreen, u8 pos, u16 effect, BOOL immediate);
-BOOL BattleViewUpperScreen_WaitMemberOut(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartMemberIn(BtlvScu *upperScreen, u8 pos, u8 clientId, u8 slot, BOOL noEffect);
-BOOL BattleViewUpperScreen_WaitMemberIn(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartGaugeHP(BtlvScu *upperScreen, u8 pos, BOOL immediate);
-BOOL BattleViewUpperScreen_WaitGaugeHP(BtlvScu *upperScreen);
-void BattleViewUpperScreen_HideGaugePair(BtlvScu *upperScreen, u8 position1, u8 pos2);
-BOOL BattleViewUpperScreen_ShowGaugePair(BtlvScu *upperScreen, u8 position1, u8 pos2);
-void BattleViewUpperScreen_HideGauge(BtlvScu *upperScreen, u8 pos);
-BOOL BattleViewUpperScreen_ShowGauge(BtlvScu *upperScreen, u8 pos);
-void BattleViewUpperScreen_StartPositionCueEffect(BtlvScu *upperScreen, u8 viewPosition);
-BOOL BattleViewUpperScreen_IsPositionCueEffectDone(BtlvScu *upperScreen, u8 viewPosition);
-void BattleViewUpperScreen_StartChangeMon(BtlvScu *upperScreen, u8 pos, u32 immediate);
-BOOL BattleViewUpperScreen_WaitChangeMon(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartTransform(BtlvScu *upperScreen, u32 viewPosition, u32 targetViewPosition,
+BOOL BattleViewUpperScreen_IsMessageFinished(BattleViewUpperScreen *upperScreen);
+BOOL BattleViewUpperScreen_WaitMessage(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartMoveEffect(BattleViewUpperScreen *upperScreen, u8 attackerPosition, u8 targetPosition,
+                                           u16 move, s32 moveTarget, u32 variant, u8 effectParam2);
+BOOL BattleViewUpperScreen_WaitMoveEffect(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartDamage(BattleViewUpperScreen *upperScreen, u8 pos, u16 move, BOOL immediate);
+BOOL BattleViewUpperScreen_WaitDamage(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartDamageEffect(BattleViewUpperScreen *upperScreen, u8 pos, u16 move);
+BOOL BattleViewUpperScreen_WaitDamageEffect(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartFaint(BattleViewUpperScreen *upperScreen, u8 pos, BOOL immediate);
+BOOL BattleViewUpperScreen_WaitFaint(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_ShowMon(BattleViewUpperScreen *upperScreen, u8 pos);
+BOOL BattleViewUpperScreen_WaitShowMon(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartMemberOut(BattleViewUpperScreen *upperScreen, u8 pos, u16 effect, BOOL immediate);
+BOOL BattleViewUpperScreen_WaitMemberOut(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartMemberIn(BattleViewUpperScreen *upperScreen, u8 pos, u8 clientId, u8 slot,
+                                         BOOL noEffect);
+BOOL BattleViewUpperScreen_WaitMemberIn(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartGaugeHP(BattleViewUpperScreen *upperScreen, u8 pos, BOOL immediate);
+BOOL BattleViewUpperScreen_WaitGaugeHP(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_HideGaugePair(BattleViewUpperScreen *upperScreen, u8 position1, u8 pos2);
+BOOL BattleViewUpperScreen_ShowGaugePair(BattleViewUpperScreen *upperScreen, u8 position1, u8 pos2);
+void BattleViewUpperScreen_HideGauge(BattleViewUpperScreen *upperScreen, u8 pos);
+BOOL BattleViewUpperScreen_ShowGauge(BattleViewUpperScreen *upperScreen, u8 pos);
+void BattleViewUpperScreen_StartPositionCueEffect(BattleViewUpperScreen *upperScreen, u8 viewPosition);
+BOOL BattleViewUpperScreen_IsPositionCueEffectDone(BattleViewUpperScreen *upperScreen, u8 viewPosition);
+void BattleViewUpperScreen_StartChangeMon(BattleViewUpperScreen *upperScreen, u8 pos, u32 immediate);
+BOOL BattleViewUpperScreen_WaitChangeMon(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartTransform(BattleViewUpperScreen *upperScreen, u32 viewPosition, u32 targetViewPosition,
                                           BOOL immediate);
-void BattleViewUpperScreen_StartChangeForm(BtlvScu *upperScreen, u32 viewPosition, BOOL immediate);
-BOOL BattleViewUpperScreen_WaitChangeSprite(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartMessageWindowHide(BtlvScu *upperScreen);
-BOOL BattleViewUpperScreen_WaitMessageWindowHide(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartAbilityWindowShow(BtlvScu *upperScreen, u8 pos, BOOL flash);
-BOOL BattleViewUpperScreen_WaitAbilityWindowShow(BtlvScu *upperScreen, u8 pos);
-void BattleViewUpperScreen_StartAbilityWindowHide(BtlvScu *upperScreen, u8 pos);
-BOOL BattleViewUpperScreen_WaitAbilityWindowHide(BtlvScu *upperScreen, u8 pos);
-void BattleViewUpperScreen_StartAbilityWindowChange(BtlvScu *upperScreen, u8 pos);
-BOOL BattleViewUpperScreen_WaitAbilityWindowChange(BtlvScu *upperScreen, u8 pos);
-void BattleViewUpperScreen_StartWaitMessage(BtlvScu *upperScreen);
-BOOL BattleViewUpperScreen_WaitWaitMessage(BtlvScu *upperScreen);
-void BattleViewUpperScreen_HideWaitMessage(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartFadeOut(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartFadeIn(BtlvScu *upperScreen);
-BOOL BattleViewUpperScreen_IsFadeDone(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartLevelUpWindowOpen(BtlvScu *upperScreen, BattleMon *mon,
+void BattleViewUpperScreen_StartChangeForm(BattleViewUpperScreen *upperScreen, u32 viewPosition, BOOL immediate);
+BOOL BattleViewUpperScreen_WaitChangeSprite(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartMessageWindowHide(BattleViewUpperScreen *upperScreen);
+BOOL BattleViewUpperScreen_WaitMessageWindowHide(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartAbilityWindowShow(BattleViewUpperScreen *upperScreen, u8 pos, BOOL flash);
+BOOL BattleViewUpperScreen_WaitAbilityWindowShow(BattleViewUpperScreen *upperScreen, u8 pos);
+void BattleViewUpperScreen_StartAbilityWindowHide(BattleViewUpperScreen *upperScreen, u8 pos);
+BOOL BattleViewUpperScreen_WaitAbilityWindowHide(BattleViewUpperScreen *upperScreen, u8 pos);
+void BattleViewUpperScreen_StartAbilityWindowChange(BattleViewUpperScreen *upperScreen, u8 pos);
+BOOL BattleViewUpperScreen_WaitAbilityWindowChange(BattleViewUpperScreen *upperScreen, u8 pos);
+void BattleViewUpperScreen_StartWaitMessage(BattleViewUpperScreen *upperScreen);
+BOOL BattleViewUpperScreen_WaitWaitMessage(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_HideWaitMessage(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartFadeOut(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartFadeIn(BattleViewUpperScreen *upperScreen);
+BOOL BattleViewUpperScreen_IsFadeDone(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartLevelUpWindowOpen(BattleViewUpperScreen *upperScreen, BattleMon *mon,
                                                   const BattleMonLevelUp *levelUp);
-BOOL BattleViewUpperScreen_WaitLevelUpWindowOpen(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartLevelUpWindowStats(BtlvScu *upperScreen);
-BOOL BattleViewUpperScreen_WaitLevelUpWindowStats(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartLevelUpWindowClose(BtlvScu *upperScreen);
-BOOL BattleViewUpperScreen_WaitLevelUpWindowClose(BtlvScu *upperScreen);
+BOOL BattleViewUpperScreen_WaitLevelUpWindowOpen(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartLevelUpWindowStats(BattleViewUpperScreen *upperScreen);
+BOOL BattleViewUpperScreen_WaitLevelUpWindowStats(BattleViewUpperScreen *upperScreen);
+void BattleViewUpperScreen_StartLevelUpWindowClose(BattleViewUpperScreen *upperScreen);
+BOOL BattleViewUpperScreen_WaitLevelUpWindowClose(BattleViewUpperScreen *upperScreen);
 
-BtlvCore *BattleViewCore_Create(BtlMainModule *mainModule, BtlClient *client, BtlPokeCon *pokemonCon,
-                                u32 commCompetitor, HeapID heapId);
+BattleViewCore *BattleViewCore_Create(BattleMainModule *mainModule, BattleClient *client, BattlePokemonCon *pokemonCon,
+                                      u32 commCompetitor, HeapID heapId);
 void BattleViewCore_ResetGraphics(HeapID heapId);
-void BattleViewCore_Delete(BtlvCore *viewCore);
+void BattleViewCore_Delete(BattleViewCore *viewCore);
 
-void BattleViewCore_Update(BtlvCore *viewCore);
+void BattleViewCore_Update(BattleViewCore *viewCore);
 
-void BattleViewCore_StartCommand(BtlvCore *core, u32 cmd);
-BOOL BattleViewCore_WaitCommand(BtlvCore *core);
-void *BattleViewCore_GetWork(BtlvCore *core, u32 size);
-BOOL BattleViewCore_CommandBattleStart(BtlvCore *core, s32 *seq, void *work);
-BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work);
-BattleMon *BattleViewCore_GetMonAtViewPosition(BtlvCore *core, u32 index);
-BOOL BattleViewCore_ProcCommandSelect(BtlvCore *core, s32 *seq, void *work);
-BOOL BattleViewCore_ProcTargetSelect(BtlvCore *core, s32 *seq, void *work);
-void BattleViewCore_SetMainProc(BtlvCore *core, BattleViewMainProc proc);
-void BattleViewCore_ClearMainProc(BtlvCore *core);
-BOOL BattleViewCore_RunMainProc(BtlvCore *core);
-void BattleViewCore_StartCommandSelect(BtlvCore *core, BattleMon *mon, u32 laterMon, BattleAction *action);
-void BattleViewCore_StopCommandSelect(BtlvCore *core);
+void BattleViewCore_StartCommand(BattleViewCore *core, u32 cmd);
+BOOL BattleViewCore_WaitCommand(BattleViewCore *core);
+void *BattleViewCore_GetWork(BattleViewCore *core, u32 size);
+BOOL BattleViewCore_CommandBattleStart(BattleViewCore *core, s32 *seq, void *work);
+BOOL BattleViewCore_CommandCaptureDemo(BattleViewCore *core, s32 *seq, void *work);
+BattleMon *BattleViewCore_GetMonAtViewPosition(BattleViewCore *core, u32 index);
+BOOL BattleViewCore_ProcCommandSelect(BattleViewCore *core, s32 *seq, void *work);
+BOOL BattleViewCore_ProcTargetSelect(BattleViewCore *core, s32 *seq, void *work);
+void BattleViewCore_SetMainProc(BattleViewCore *core, BattleViewMainProc proc);
+void BattleViewCore_ClearMainProc(BattleViewCore *core);
+BOOL BattleViewCore_RunMainProc(BattleViewCore *core);
+void BattleViewCore_StartCommandSelect(BattleViewCore *core, BattleMon *mon, u32 laterMon, BattleAction *action);
+void BattleViewCore_StopCommandSelect(BattleViewCore *core);
 // What the player picked on the command screen, BTLV_COMMAND_* (NONE while it waits)
 enum {
     BATTLE_VIEW_COMMAND_NONE,
@@ -177,14 +178,14 @@ enum {
     BATTLE_VIEW_COMMAND_RUN,
 };
 
-u32 BattleViewCore_WaitCommandSelect(BtlvCore *core);
-void BattleViewCore_StartMoveSelect(BtlvCore *core, BattleMon *mon, BattleAction *action);
-void BattleViewCore_StartRotationSelect(BtlvCore *core, BtlvSelectTargetParam *param, BattleAction *action);
-void BattleViewCore_ResumeMoveSelect(BtlvCore *core);
-BOOL BattleViewCore_ProcWaitSelect(BtlvCore *core, s32 *seq, void *work);
-void BattleViewCore_StopMoveSelect(BtlvCore *core);
-BOOL BattleViewCore_WaitMoveSelect(BtlvCore *core);
-void BattleViewCore_StartTargetSelect(BtlvCore *core, BattleMon *mon, BattleAction *action);
+u32 BattleViewCore_WaitCommandSelect(BattleViewCore *core);
+void BattleViewCore_StartMoveSelect(BattleViewCore *core, BattleMon *mon, BattleAction *action);
+void BattleViewCore_StartRotationSelect(BattleViewCore *core, BattleViewSelectTargetParam *param, BattleAction *action);
+void BattleViewCore_ResumeMoveSelect(BattleViewCore *core);
+BOOL BattleViewCore_ProcWaitSelect(BattleViewCore *core, s32 *seq, void *work);
+void BattleViewCore_StopMoveSelect(BattleViewCore *core);
+BOOL BattleViewCore_WaitMoveSelect(BattleViewCore *core);
+void BattleViewCore_StartTargetSelect(BattleViewCore *core, BattleMon *mon, BattleAction *action);
 // Whether the target screen is done: a target chosen, or back to the moves (NONE while it waits)
 enum {
     BATTLE_VIEW_TARGET_SELECT_NONE,
@@ -192,129 +193,130 @@ enum {
     BATTLE_VIEW_TARGET_SELECT_BACK,
 };
 
-u32 BattleViewCore_WaitTargetSelect(BtlvCore *core);
-void BattleViewCore_StopTargetSelect(BtlvCore *core);
-void BattleViewCore_CancelSelect(BtlvCore *core);
-void BattleViewCore_ResetScreenIfShown(BtlvCore *core);
-void BattleViewCore_ResetScreen(BtlvCore *core);
-BOOL BattleViewCore_IsScreenIdle(BtlvCore *core);
-BOOL BattleViewCore_CanPlayListSE(BtlvCore *core);
-void BattleViewCore_SetupPokemonListParam(BtlvCore *core, BattlePartyListParam *param, u8 mode, u8 partyIndex,
+u32 BattleViewCore_WaitTargetSelect(BattleViewCore *core);
+void BattleViewCore_StopTargetSelect(BattleViewCore *core);
+void BattleViewCore_CancelSelect(BattleViewCore *core);
+void BattleViewCore_ResetScreenIfShown(BattleViewCore *core);
+void BattleViewCore_ResetScreen(BattleViewCore *core);
+BOOL BattleViewCore_IsScreenIdle(BattleViewCore *core);
+BOOL BattleViewCore_CanPlayListSE(BattleViewCore *core);
+void BattleViewCore_SetupPokemonListParam(BattleViewCore *core, BattlePartyListParam *param, u8 mode, u8 partyIndex,
                                           u32 move);
-void BattleClientCommand_StartPokemonList(BtlvCore *core, const BtlvPokeListCmd *cmd, s32 partyIndex, u16 move,
-                                          BtlvPokeSelectParam *select);
-void BattleClientCommand_QuitPokemonSelect(BtlvCore *core);
-BOOL BattleClientCommand_WaitPokemonSelect(BtlvCore *core);
-void BattleClientCommand_StartMoveInfoView(BtlvCore *core, u8 partyIndex, u8 slot);
-void BattleClientCommand_StartItemSelect(BtlvCore *core, u32 mode, u8 shooterEnergy, u8 shooterSpent, u8 canUseItems,
-                                         u8 targetHiding);
-void BattleViewCore_QuitItemSelect(BtlvCore *core);
-BOOL BattleViewCore_WaitItemSelect(BtlvCore *core);
-u16 BattleViewCore_GetSelectedItem(BtlvCore *core);
-u8 BattleViewCore_GetItemCost(BtlvCore *core);
-u8 BattleViewCore_GetSelectedPartyIndex(BtlvCore *core);
-u8 BattleViewCore_GetSelectedMoveSlot(BtlvCore *core);
-void BattleViewCore_SaveBagCursor(BtlvCore *core);
-void BattleViewCore_StartScenario(BtlvCore *core, u32 scene);
-void BattleViewCore_QuitScenario(BtlvCore *core);
-BOOL BattleViewCore_WaitScenario(BtlvCore *core);
-void BattleViewCore_StartChoice(BtlvCore *core);
-void BattleViewCore_SetupChoice(BtlvCore *core, u32 count, u32 *result);
-void BattleViewCore_SetChoiceString(BtlvCore *core, u32 index, StrBuf *value);
-BOOL BattleViewCore_WaitChoice(BtlvCore *core);
-void BattleViewCore_StartMoveEffect(BtlvCore *core, u8 attackerPosition, u8 targetPosition, u16 move, s32 moveTarget,
-                                    u32 variant, u8 effectParam2);
-BOOL BattleViewCore_WaitMoveEffect(BtlvCore *core);
-void BattleViewCore_StartDamage(BtlvCore *core, u16 move, u8 pos, u8 type);
-BOOL BattleViewCore_WaitDamage(BtlvCore *core);
+void BattleClientCommand_StartPokemonList(BattleViewCore *core, const BattleViewPokemonListCommand *cmd, s32 partyIndex,
+                                          u16 move, BattleViewPokemonSelectParam *select);
+void BattleClientCommand_QuitPokemonSelect(BattleViewCore *core);
+BOOL BattleClientCommand_WaitPokemonSelect(BattleViewCore *core);
+void BattleClientCommand_StartMoveInfoView(BattleViewCore *core, u8 partyIndex, u8 slot);
+void BattleClientCommand_StartItemSelect(BattleViewCore *core, u32 mode, u8 shooterEnergy, u8 shooterSpent,
+                                         u8 canUseItems, u8 targetHiding);
+void BattleViewCore_QuitItemSelect(BattleViewCore *core);
+BOOL BattleViewCore_WaitItemSelect(BattleViewCore *core);
+u16 BattleViewCore_GetSelectedItem(BattleViewCore *core);
+u8 BattleViewCore_GetItemCost(BattleViewCore *core);
+u8 BattleViewCore_GetSelectedPartyIndex(BattleViewCore *core);
+u8 BattleViewCore_GetSelectedMoveSlot(BattleViewCore *core);
+void BattleViewCore_SaveBagCursor(BattleViewCore *core);
+void BattleViewCore_StartScenario(BattleViewCore *core, u32 scene);
+void BattleViewCore_QuitScenario(BattleViewCore *core);
+BOOL BattleViewCore_WaitScenario(BattleViewCore *core);
+void BattleViewCore_StartChoice(BattleViewCore *core);
+void BattleViewCore_SetupChoice(BattleViewCore *core, u32 count, u32 *result);
+void BattleViewCore_SetChoiceString(BattleViewCore *core, u32 index, StringBuf *value);
+BOOL BattleViewCore_WaitChoice(BattleViewCore *core);
+void BattleViewCore_StartMoveEffect(BattleViewCore *core, u8 attackerPosition, u8 targetPosition, u16 move,
+                                    s32 moveTarget, u32 variant, u8 effectParam2);
+BOOL BattleViewCore_WaitMoveEffect(BattleViewCore *core);
+void BattleViewCore_StartDamage(BattleViewCore *core, u16 move, u8 pos, u8 type);
+BOOL BattleViewCore_WaitDamage(BattleViewCore *core);
 BOOL BattleViewCore_ProcDamage(s32 *seq, void *arg);
-void BattleViewCore_StartDamageEffect(BtlvCore *core, u16 move, u8 pos, u32 type);
-BOOL BattleViewCore_WaitDamageEffect(BtlvCore *core);
+void BattleViewCore_StartDamageEffect(BattleViewCore *core, u16 move, u8 pos, u32 type);
+BOOL BattleViewCore_WaitDamageEffect(BattleViewCore *core);
 BOOL BattleViewCore_ProcDamageEffect(s32 *seq, void *arg);
-void BattleViewCore_StartMultiDamage(BtlvCore *core, u16 count, u32 type, const u8 *monIds, u16 move);
-BOOL BattleViewCore_WaitMultiDamage(BtlvCore *core);
-void BattleViewCore_PlayDamageSE(BtlvCore *core, u32 type);
-void BattleViewCore_SetMonVisible(BtlvCore *core, u8 pos, u32 visible);
-void BattleViewCore_StartGaugeHP(BtlvCore *core, u8 pos);
-BOOL BattleViewCore_WaitGaugeHP(BtlvCore *core);
-void BattleViewCore_StartPositionEffect(BtlvCore *core, u32 pos, u16 effect);
-BOOL BattleViewCore_WaitPositionEffect(BtlvCore *core);
-void BattleViewCore_StartAtkDefEffect(BtlvCore *core, u32 atkPosition, u32 defPosition, u16 effect);
-BOOL BattleViewCore_WaitAtkDefEffect(BtlvCore *core);
-void BattleViewCore_StartFaint(BtlvCore *core, u8 pos);
-BOOL BattleViewCore_WaitFaint(BtlvCore *core);
-void BattleViewCore_StartShowMon(BtlvCore *core, u8 pos);
-BOOL BattleViewCore_WaitShowMon(BtlvCore *core);
-void BattleViewCore_StartSwitchOut(BtlvCore *core, u8 pos, u16 effect);
-BOOL BattleViewCore_WaitSwitchOut(BtlvCore *core);
-void BattleViewCore_StartSwitchIn(BtlvCore *core, u8 pos, u8 clientId, u8 slot);
-BOOL BattleViewCore_WaitSwitchIn(BtlvCore *core);
+void BattleViewCore_StartMultiDamage(BattleViewCore *core, u16 count, u32 type, const u8 *monIds, u16 move);
+BOOL BattleViewCore_WaitMultiDamage(BattleViewCore *core);
+void BattleViewCore_PlayDamageSE(BattleViewCore *core, u32 type);
+void BattleViewCore_SetMonVisible(BattleViewCore *core, u8 pos, u32 visible);
+void BattleViewCore_StartGaugeHP(BattleViewCore *core, u8 pos);
+BOOL BattleViewCore_WaitGaugeHP(BattleViewCore *core);
+void BattleViewCore_StartPositionEffect(BattleViewCore *core, u32 pos, u16 effect);
+BOOL BattleViewCore_WaitPositionEffect(BattleViewCore *core);
+void BattleViewCore_StartAtkDefEffect(BattleViewCore *core, u32 atkPosition, u32 defPosition, u16 effect);
+BOOL BattleViewCore_WaitAtkDefEffect(BattleViewCore *core);
+void BattleViewCore_StartFaint(BattleViewCore *core, u8 pos);
+BOOL BattleViewCore_WaitFaint(BattleViewCore *core);
+void BattleViewCore_StartShowMon(BattleViewCore *core, u8 pos);
+BOOL BattleViewCore_WaitShowMon(BattleViewCore *core);
+void BattleViewCore_StartSwitchOut(BattleViewCore *core, u8 pos, u16 effect);
+BOOL BattleViewCore_WaitSwitchOut(BattleViewCore *core);
+void BattleViewCore_StartSwitchIn(BattleViewCore *core, u8 pos, u8 clientId, u8 slot);
+BOOL BattleViewCore_WaitSwitchIn(BattleViewCore *core);
 BOOL BattleViewCore_ProcSwitchIn(s32 *seq, void *arg);
-void BattleViewCore_MakeString(const BtlvStringParam *param, StrBuf *stringBuffer);
-void BattleViewCore_CopyMessageString(BtlvCore *core, const StrBuf *src);
-void BattleViewCore_MakeMessage(BtlvCore *core, const BtlvStringParam *param);
-void BattleViewCore_StartMadeMessage(BtlvCore *core);
-void BattleViewCore_StartMessage(BtlvCore *core, const BtlvStringParam *param);
-void BattleViewCore_StartMessageCallback(BtlvCore *core, const BtlvStringParam *param,
+void BattleViewCore_MakeString(const BattleViewStringParam *param, StringBuf *stringBuffer);
+void BattleViewCore_CopyMessageString(BattleViewCore *core, const StringBuf *src);
+void BattleViewCore_MakeMessage(BattleViewCore *core, const BattleViewStringParam *param);
+void BattleViewCore_StartMadeMessage(BattleViewCore *core);
+void BattleViewCore_StartMessage(BattleViewCore *core, const BattleViewStringParam *param);
+void BattleViewCore_StartMessageCallback(BattleViewCore *core, const BattleViewStringParam *param,
                                          BattleViewMessageCallback callback);
-void BattleViewCore_PrintMessage(BtlvCore *core, const BtlvStringParam *param);
-void BattleViewCore_StartMessageStd(BtlvCore *core, u16 message, const u32 *args);
-void BattleViewCore_StartMessageSet(BtlvCore *core, u16 message, const u32 *args);
-BOOL BattleViewCore_StartMessageTrainer(BtlvCore *core, u32 trainerId, u32 messageId);
-void BattleViewCore_StartMessageMove(BtlvCore *core, u8 monId, u16 move);
-BOOL BattleViewCore_WaitMessage(BtlvCore *core);
-BOOL BattleViewCore_IsMessageJustDone(BtlvCore *core);
-void BattleViewCore_StartMessageString(BtlvCore *core, const StrBuf *stringBuffer, u16 wait,
+void BattleViewCore_PrintMessage(BattleViewCore *core, const BattleViewStringParam *param);
+void BattleViewCore_StartMessageStd(BattleViewCore *core, u16 message, const u32 *args);
+void BattleViewCore_StartMessageSet(BattleViewCore *core, u16 message, const u32 *args);
+BOOL BattleViewCore_StartMessageTrainer(BattleViewCore *core, u32 trainerId, u32 messageId);
+void BattleViewCore_StartMessageMove(BattleViewCore *core, u8 monId, u16 move);
+BOOL BattleViewCore_WaitMessage(BattleViewCore *core);
+BOOL BattleViewCore_IsMessageJustDone(BattleViewCore *core);
+void BattleViewCore_StartMessageString(BattleViewCore *core, const StringBuf *stringBuffer, u16 wait,
                                        BattleViewMessageCallback callback);
-void BattleViewCore_PrintMessageString(BtlvCore *core, const StrBuf *stringBuffer);
-void BattleViewCore_ShowAbilityWindow(BtlvCore *core, u8 pos, BOOL flash);
-BOOL BattleViewCore_WaitShowAbilityWindow(BtlvCore *core, u8 pos);
-void BattleViewCore_HideAbilityWindow(BtlvCore *core, u8 pos);
-BOOL BattleViewCore_WaitHideAbilityWindow(BtlvCore *core, u8 pos);
-void BattleViewCore_UpdateAbilityWindow(BtlvCore *core, u8 pos);
-BOOL BattleViewCore_WaitUpdateAbilityWindow(BtlvCore *core, u8 pos);
-void BattleViewCore_StartRankDownEffect(BtlvCore *core, u32 pos);
-void BattleViewCore_StartRankUpEffect(BtlvCore *core, u32 pos);
-BOOL BattleViewCore_WaitRankEffect(BtlvCore *core, u32 pos);
-void BattleViewCore_StartWaitMessage(BtlvCore *core);
-BOOL BattleViewCore_IsWaitMessageDone(BtlvCore *core);
-void BattleViewCore_EndWaitMessage(BtlvCore *core);
-void BattleViewCore_StartUseItemEffect(BtlvCore *core, u8 pos);
-BOOL BattleViewCore_WaitUseItemEffect(BtlvCore *core, u8 pos);
-void BattleViewCore_StartIllusionBreak(BtlvCore *core, u8 pos, u32 skip);
-BOOL BattleViewCore_WaitIllusionBreak(BtlvCore *core);
-void BattleViewCore_StartFormChange(BtlvCore *core, u32 pos);
-BOOL BattleViewCore_WaitFormChange(BtlvCore *core);
-void BattleViewCore_StartTransform(BtlvCore *core, u32 pos, u32 targetPosition);
-BOOL BattleViewCore_WaitTransform(BtlvCore *core);
-void BattleViewCore_StartHideMessageWindow(BtlvCore *core);
-BOOL BattleViewCore_WaitHideMessageWindow(BtlvCore *core);
-void BattleViewCore_StartSwapPokemon(BtlvCore *core, u8 clientId, u8 viewPosition1, u8 viewPosition2, u8 slot1,
+void BattleViewCore_PrintMessageString(BattleViewCore *core, const StringBuf *stringBuffer);
+void BattleViewCore_ShowAbilityWindow(BattleViewCore *core, u8 pos, BOOL flash);
+BOOL BattleViewCore_WaitShowAbilityWindow(BattleViewCore *core, u8 pos);
+void BattleViewCore_HideAbilityWindow(BattleViewCore *core, u8 pos);
+BOOL BattleViewCore_WaitHideAbilityWindow(BattleViewCore *core, u8 pos);
+void BattleViewCore_UpdateAbilityWindow(BattleViewCore *core, u8 pos);
+BOOL BattleViewCore_WaitUpdateAbilityWindow(BattleViewCore *core, u8 pos);
+void BattleViewCore_StartRankDownEffect(BattleViewCore *core, u32 pos);
+void BattleViewCore_StartRankUpEffect(BattleViewCore *core, u32 pos);
+BOOL BattleViewCore_WaitRankEffect(BattleViewCore *core, u32 pos);
+void BattleViewCore_StartWaitMessage(BattleViewCore *core);
+BOOL BattleViewCore_IsWaitMessageDone(BattleViewCore *core);
+void BattleViewCore_EndWaitMessage(BattleViewCore *core);
+void BattleViewCore_StartUseItemEffect(BattleViewCore *core, u8 pos);
+BOOL BattleViewCore_WaitUseItemEffect(BattleViewCore *core, u8 pos);
+void BattleViewCore_StartIllusionBreak(BattleViewCore *core, u8 pos, u32 skip);
+BOOL BattleViewCore_WaitIllusionBreak(BattleViewCore *core);
+void BattleViewCore_StartFormChange(BattleViewCore *core, u32 pos);
+BOOL BattleViewCore_WaitFormChange(BattleViewCore *core);
+void BattleViewCore_StartTransform(BattleViewCore *core, u32 pos, u32 targetPosition);
+BOOL BattleViewCore_WaitTransform(BattleViewCore *core);
+void BattleViewCore_StartHideMessageWindow(BattleViewCore *core);
+BOOL BattleViewCore_WaitHideMessageWindow(BattleViewCore *core);
+void BattleViewCore_StartSwapPokemon(BattleViewCore *core, u8 clientId, u8 viewPosition1, u8 viewPosition2, u8 slot1,
                                      u8 slot2);
-BOOL BattleViewCore_WaitSwapPokemon(BtlvCore *core);
+BOOL BattleViewCore_WaitSwapPokemon(BattleViewCore *core);
 BOOL BattleViewCore_ProcSwapPokemon(s32 *seq, void *arg);
-void BattleViewCore_ShowRotationScreen(BtlvCore *core, u8 dir);
-BOOL BattleViewCore_PollRotationInput(BtlvCore *core, u8 *out);
-void BattleViewCore_HideRotationScreen(BtlvCore *core);
-void BattleViewCore_StartRotation(BtlvCore *core, u8 clientId, u8 dir);
-BOOL BattleViewCore_WaitRotation(BtlvCore *core);
+void BattleViewCore_ShowRotationScreen(BattleViewCore *core, u8 dir);
+BOOL BattleViewCore_PollRotationInput(BattleViewCore *core, u8 *out);
+void BattleViewCore_HideRotationScreen(BattleViewCore *core);
+void BattleViewCore_StartRotation(BattleViewCore *core, u8 clientId, u8 dir);
+BOOL BattleViewCore_WaitRotation(BattleViewCore *core);
 BOOL BattleViewCore_ProcRotation(s32 *seq, void *arg);
-void BattleViewCore_ShowYesNumber(BtlvCore *core, const BtlvStringParam *yes, const BtlvStringParam *no, u32 canCancel);
-BOOL BattleViewCore_PollYesNumber(BtlvCore *core, u32 *answer);
-void BattleViewCore_StartForgetMoveSelect(BtlvCore *core, u8 partyIndex, u16 move);
-BOOL BattleViewCore_WaitForgetMoveSelect(BtlvCore *core, u8 *slot);
-void BattleViewCore_StartLevelUpWindow(BtlvCore *core, BattleMon *mon, const BattleMonLevelUp *levelUp);
-BOOL BattleViewCore_WaitLevelUpWindow(BtlvCore *core);
-void BattleViewCore_StartLevelUpStats(BtlvCore *core);
-BOOL BattleViewCore_WaitLevelUpStats(BtlvCore *core);
-void BattleViewCore_StartCloseLevelUpWindow(BtlvCore *core);
-BOOL BattleViewCore_WaitCloseLevelUpWindow(BtlvCore *core);
-void BattleViewCore_StartFadeOut(BtlvCore *core);
-BOOL BattleViewCore_WaitFadeOut(BtlvCore *core);
-void BattleViewCore_StartFadeIn(BtlvCore *core);
-BOOL BattleViewCore_WaitFadeIn(BtlvCore *core);
-void BattleClientCommand_ForceQuitInputNotify(BtlvCore *core);
-BOOL BattleClientCommand_ForceQuitInputWait(BtlvCore *core);
+void BattleViewCore_ShowYesNumber(BattleViewCore *core, const BattleViewStringParam *yes,
+                                  const BattleViewStringParam *no, u32 canCancel);
+BOOL BattleViewCore_PollYesNumber(BattleViewCore *core, u32 *answer);
+void BattleViewCore_StartForgetMoveSelect(BattleViewCore *core, u8 partyIndex, u16 move);
+BOOL BattleViewCore_WaitForgetMoveSelect(BattleViewCore *core, u8 *slot);
+void BattleViewCore_StartLevelUpWindow(BattleViewCore *core, BattleMon *mon, const BattleMonLevelUp *levelUp);
+BOOL BattleViewCore_WaitLevelUpWindow(BattleViewCore *core);
+void BattleViewCore_StartLevelUpStats(BattleViewCore *core);
+BOOL BattleViewCore_WaitLevelUpStats(BattleViewCore *core);
+void BattleViewCore_StartCloseLevelUpWindow(BattleViewCore *core);
+BOOL BattleViewCore_WaitCloseLevelUpWindow(BattleViewCore *core);
+void BattleViewCore_StartFadeOut(BattleViewCore *core);
+BOOL BattleViewCore_WaitFadeOut(BattleViewCore *core);
+void BattleViewCore_StartFadeIn(BattleViewCore *core);
+BOOL BattleViewCore_WaitFadeIn(BattleViewCore *core);
+void BattleClientCommand_ForceQuitInputNotify(BattleViewCore *core);
+BOOL BattleClientCommand_ForceQuitInputWait(BattleViewCore *core);
 // The recorder's buttons during a playback: the previous chapter, the next one, and quit
 enum {
     BATTLE_VIEW_RECORDER_PREVIOUS,
@@ -322,17 +324,17 @@ enum {
     BATTLE_VIEW_RECORDER_QUIT,
 };
 
-u32 BattleViewCore_CheckRecorderInput(BtlvCore *core);
-void BattleViewCore_ShowRecorderChapter(BtlvCore *core, u16 chapter, u16 targetChapter);
-void BattleViewCore_ShowRecorderSkipping(BtlvCore *core, u16 chapter);
-void BattleViewCore_ShowRecorderMessage(BtlvCore *core, u32 chapter, u32 mode);
-void BattleViewCore_PlaySE(BtlvCore *core, u32 se);
-void BattleView_StringParam_SetWait(BtlvStringParam *param, u8 mode);
-void BattleViewCore_SetCellActorGauge(BtlvCore *core, u32 count, u32 pos);
-void BattleViewCore_ShowCellActorPopup(BtlvCore *core, u32 number);
-BOOL BattleViewCore_IsCellActorPopupShowing(BtlvCore *core);
-void BattleViewCore_SetTypeIconVisible(BtlvCore *core, u32 visible, u32 index, u32 sequence);
-u32 BattleViewCore_GetTypeMask(BtlvCore *core);
-void BattleViewCore_StartTypeIconAnim(BtlvCore *core, u32 index);
+u32 BattleViewCore_CheckRecorderInput(BattleViewCore *core);
+void BattleViewCore_ShowRecorderChapter(BattleViewCore *core, u16 chapter, u16 targetChapter);
+void BattleViewCore_ShowRecorderSkipping(BattleViewCore *core, u16 chapter);
+void BattleViewCore_ShowRecorderMessage(BattleViewCore *core, u32 chapter, u32 mode);
+void BattleViewCore_PlaySE(BattleViewCore *core, u32 se);
+void BattleView_StringParam_SetWait(BattleViewStringParam *param, u8 mode);
+void BattleViewCore_SetCellActorGauge(BattleViewCore *core, u32 count, u32 pos);
+void BattleViewCore_ShowCellActorPopup(BattleViewCore *core, u32 number);
+BOOL BattleViewCore_IsCellActorPopupShowing(BattleViewCore *core);
+void BattleViewCore_SetTypeIconVisible(BattleViewCore *core, u32 visible, u32 index, u32 sequence);
+u32 BattleViewCore_GetTypeMask(BattleViewCore *core);
+void BattleViewCore_StartTypeIconAnim(BattleViewCore *core, u32 index);
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_CORE_H

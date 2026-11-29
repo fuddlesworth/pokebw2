@@ -406,7 +406,7 @@ typedef struct {
     NNSG2dScreenData *backScrn;
     u32 padding14;
     // NULL while the view does not exist
-    ButtonMan *buttonManager;
+    ButtonManager *buttonManager;
     // What is known of each friend, by friend number - 1: 0 nothing, 1 registered, 2 in the room
     u8 friendState[WIFIP2PMATCH_MEMBER_MAX];
     u8 page;
@@ -420,9 +420,9 @@ typedef struct {
     u8 buttonAnimCount;
     u8 lastTouchFriendNumber;
     BOOL redrawAll;
-    BmpWin *nameWindow[WIFIP2PMATCH_VIEW_FRIEND_NUMBER];
-    BmpWin *statusWindow[WIFIP2PMATCH_VIEW_FRIEND_NUMBER][2];
-    BmpWin *detailWindow[2];
+    BmpWindow *nameWindow[WIFIP2PMATCH_VIEW_FRIEND_NUMBER];
+    BmpWindow *statusWindow[WIFIP2PMATCH_VIEW_FRIEND_NUMBER][2];
+    BmpWindow *detailWindow[2];
     u8 paddingB0[0x44];
 } WIFIP2PMATCH_VIEW;
 
@@ -447,22 +447,22 @@ typedef struct {
     BmpMenuList *list;
     SaveControl *save;
     GameData *gameData;
-    PokeParty *party;
+    PokemonParty *party;
     // The Battle Box as a party, NULL if it is empty
-    PokeParty *battleBoxParty;
+    PokemonParty *battleBoxParty;
     u8 paddingD0[8];
     TrainerDataSave *trainerData;
     WordSet *wordSet;
-    MsgData *messageData;
+    MessageData *messageData;
     // The messages about Nintendo WFC
-    MsgData *systemMessageData;
+    MessageData *systemMessageData;
     Font *font;
     Font *smallFont;
     // Where a message is loaded, and where it is expanded for printing
-    StrBuf *expStringBuf;
-    StrBuf *talkString;
-    StrBuf *titleString;
-    StrBuf *extraText;
+    StringBuf *expStringBuf;
+    StringBuf *talkString;
+    StringBuf *titleString;
+    StringBuf *extraText;
     WaitIcon *waitIcon;
     u32 padding104;
     BmpMenu *yesNoMenu;
@@ -479,15 +479,15 @@ typedef struct {
     u32 trainerChars;
     u32 trainerPalette;
     u32 trainerCellAnims;
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     // The player's name and status
-    BmpWin *myInfoWindow;
-    BmpWin *titleWindow;
+    BmpWindow *myInfoWindow;
+    BmpWindow *titleWindow;
     // The window of the messages about Nintendo WFC, and of a battle's rules
-    BmpWin *systemMessageWindow;
-    BmpWin *subWindow;
-    BmpWin *listWindow;
-    BmpWin *extraWindow;
+    BmpWindow *systemMessageWindow;
+    BmpWindow *subWindow;
+    BmpWindow *listWindow;
+    BmpWindow *extraWindow;
     PrintWindow listPrintWindow;
     PrintQueue *listPrintQueue;
     PrintQueue *printQueue;
@@ -551,7 +551,7 @@ typedef struct {
     u8 bgmVolumeStart;
     u8 bgmVolumeTarget;
     u8 bgmFadeFrames;
-    RegulationPrintMsg *regulationPrintMessage;
+    RegulationPrintMessage *regulationPrintMessage;
     Regulation *regulation;
     // The battle chosen: single, double, triple or rotation, and no restrictions or flat
     u16 battleMode;
@@ -579,7 +579,7 @@ typedef int (*WifiP2PMatchSequenceFunction)(WIFIP2PMATCH_WORK *work, int seq);
 static void WifiP2PMatch_YesNoStart(WIFIP2PMATCH_WORK *work);
 static u32 WifiP2PMatch_YesNoMain(WIFIP2PMATCH_WORK *work);
 static void WifiP2PMatch_SetFriendNameWord(WIFIP2PMATCH_WORK *work, int friendIndex);
-static BmpWin *WifiP2PMatch_FreeWindow(BmpWin *window);
+static BmpWindow *WifiP2PMatch_FreeWindow(BmpWindow *window);
 static void WifiP2PMatch_FreeWaitIcon(WIFIP2PMATCH_WORK *work);
 static void WifiP2PMatch_EndMessage(WIFIP2PMATCH_WORK *work);
 static BOOL WifiP2PMatch_IsMessageEnd(WIFIP2PMATCH_WORK *work);
@@ -610,10 +610,10 @@ static void WifiP2PMatch_OpenBattleRulesMenu(WIFIP2PMATCH_WORK *work, BOOL fromP
 static void WifiP2PMatch_OpenBattleModeMenu(WIFIP2PMATCH_WORK *work);
 static void WifiP2PMatch_OpenBattleRuleMenu(WIFIP2PMATCH_WORK *work);
 static void WifiP2PMatch_OpenShooterMenu(WIFIP2PMATCH_WORK *work);
-static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *work, PokeParty *party);
+static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *work, PokemonParty *party);
 static void WifiP2PMatch_FreePartyWindow(WIFIP2PMATCH_WORK *work);
-static void WifiP2PMatch_CreatePartyIcons(WIFIP2PMATCH_WORK *work, PokeParty *party, int base, ArcTool *arc);
-static void WifiP2PMatch_CreatePokemonIcons(WIFIP2PMATCH_WORK *work, PokeParty *party, PokeParty *battleBox);
+static void WifiP2PMatch_CreatePartyIcons(WIFIP2PMATCH_WORK *work, PokemonParty *party, int base, ArcTool *arc);
+static void WifiP2PMatch_CreatePokemonIcons(WIFIP2PMATCH_WORK *work, PokemonParty *party, PokemonParty *battleBox);
 static void WifiP2PMatch_FreePokemonIcons(WIFIP2PMATCH_WORK *work);
 static void WifiP2PMatch_ShowPokemonIcons(WIFIP2PMATCH_WORK *work, BOOL first);
 static void WifiP2PMatch_HidePokemonIcons(WIFIP2PMATCH_WORK *work);
@@ -656,9 +656,9 @@ static int WifiP2PMatch_StateBattleRuleMenu(WIFIP2PMATCH_WORK *work, int seq);
 static int WifiP2PMatch_StateShooterMenuStart(WIFIP2PMATCH_WORK *work, int seq);
 static int WifiP2PMatch_StateShooterMenu(WIFIP2PMATCH_WORK *work, int seq);
 static u32 WifiP2PMatch_CheckParty(Regulation *regulation, GameData *gameData, u32 *flags);
-static PokeParty *WifiP2PMatch_CreateBattleBoxParty(GameData *gameData);
-static void WifiP2PMatch_FreeBattleBoxParty(PokeParty *party);
-static u32 WifiP2PMatch_CheckBattleBoxParty(Regulation *regulation, PokeParty *party, u32 *flags);
+static PokemonParty *WifiP2PMatch_CreateBattleBoxParty(GameData *gameData);
+static void WifiP2PMatch_FreeBattleBoxParty(PokemonParty *party);
+static u32 WifiP2PMatch_CheckBattleBoxParty(Regulation *regulation, PokemonParty *party, u32 *flags);
 static u32 WifiP2PMatch_LoadRegulation(WIFIP2PMATCH_WORK *work, int which);
 static u32 WifiP2PMatch_LoadMyRegulation(WIFIP2PMATCH_WORK *work);
 static void WifiP2PMatch_SetRegulationCode(WIFIP2PMATCH_WORK *work, u32 regulationCode);
@@ -889,9 +889,9 @@ static void WifiP2PMatch_ViewRequestRedrawAll(WIFIP2PMATCH_WORK *work);
 static void WifiP2PMatch_ViewPageChanged(WIFIP2PMATCH_WORK *work);
 static void WifiP2PMatch_ViewDrawButtons(WIFIP2PMATCH_WORK *work);
 static void WifiP2PMatch_ViewDrawButton(WIFIP2PMATCH_WORK *work, u8 x, u8 y, u8 type, u8 frame);
-static void WifiP2PMatch_ViewDrawFriendName(WIFIP2PMATCH_WORK *work, BmpWin *window, u32 friendNumber, u32 frame,
+static void WifiP2PMatch_ViewDrawFriendName(WIFIP2PMATCH_WORK *work, BmpWindow *window, u32 friendNumber, u32 frame,
                                             u32 index);
-static void WifiP2PMatch_ViewDrawFriendIcons(WIFIP2PMATCH_WORK *work, BmpWin **windows, u32 friendNumber, u32 frame,
+static void WifiP2PMatch_ViewDrawFriendIcons(WIFIP2PMATCH_WORK *work, BmpWindow **windows, u32 friendNumber, u32 frame,
                                              u32 x, u32 y);
 static void WifiP2PMatch_ViewSetFriendNameWord(WIFIP2PMATCH_WORK *work, int friendIndex);
 static WIFI_STATUS *WifiP2PMatch_GetFriendStatusData(int friendIndex);
@@ -1031,7 +1031,7 @@ static void WifiP2PMatch_SetFriendNameWord(WIFIP2PMATCH_WORK *work, int friendIn
 }
 
 // Frees a window and its frame. Returns NULL, for the window's pointer
-static BmpWin *WifiP2PMatch_FreeWindow(BmpWin *window) {
+static BmpWindow *WifiP2PMatch_FreeWindow(BmpWindow *window) {
     if (window != NULL) {
         BmpWindow_ClearFrame(window, WINFRAME_TRANSFER_NOW);
         BmpWindow_Free(window);
@@ -1252,7 +1252,7 @@ static void WifiP2PMatch_OpenFriendMenu(WIFIP2PMATCH_WORK *work) {
 // friend they are in a voice chat with
 static void WifiP2PMatch_DrawMyInfo(WIFIP2PMATCH_WORK *work) {
     PlayerInfo *info = SaveControl_GetPlayerInfo(work->save);
-    StrBuf *name;
+    StringBuf *name;
     u32 status;
     u32 gameMode;
     int messageId;
@@ -1643,9 +1643,9 @@ static void WifiP2PMatch_OpenShooterMenu(WIFIP2PMATCH_WORK *work) {
 }
 
 // The window over the party's icons: each Pokémon's level and gender
-static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *work, PokeParty *party) {
-    StrBuf *levelString;
-    StrBuf *string;
+static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *work, PokemonParty *party) {
+    StringBuf *levelString;
+    StringBuf *string;
     int count;
     int i;
 
@@ -1714,7 +1714,7 @@ static void WifiP2PMatch_FreePartyWindow(WIFIP2PMATCH_WORK *work) {
 }
 
 // The icons of a party's Pokémon, from icon base on
-static void WifiP2PMatch_CreatePartyIcons(WIFIP2PMATCH_WORK *work, PokeParty *party, int base, ArcTool *arc) {
+static void WifiP2PMatch_CreatePartyIcons(WIFIP2PMATCH_WORK *work, PokemonParty *party, int base, ArcTool *arc) {
     int count = PokemonParty_GetPkmCount(party);
     int i;
 
@@ -1737,7 +1737,7 @@ static void WifiP2PMatch_CreatePartyIcons(WIFIP2PMATCH_WORK *work, PokeParty *pa
 }
 
 // The icons of the party and of the Battle Box, hidden
-static void WifiP2PMatch_CreatePokemonIcons(WIFIP2PMATCH_WORK *work, PokeParty *party, PokeParty *battleBox) {
+static void WifiP2PMatch_CreatePokemonIcons(WIFIP2PMATCH_WORK *work, PokemonParty *party, PokemonParty *battleBox) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, WIFIP2PMATCH_HEAP);
 
     work->pokemonIconPalette =
@@ -1839,7 +1839,7 @@ static void WifiP2PMatch_DrawRulesWindow(WIFIP2PMATCH_WORK *work, u32 failBits, 
     work->regulationPrintMessage =
         PokemonRegulation_CreatePrintMessage(work->regulation, work->wordSet, WIFIP2PMATCH_HEAP, shooter);
     if (kind == WIFIP2PMATCH_RULES_BATTLE_TYPE) {
-        StrBuf *title = makeStringBufferLoadBattleTypeText(work->regulation, WIFIP2PMATCH_HEAP);
+        StringBuf *title = makeStringBufferLoadBattleTypeText(work->regulation, WIFIP2PMATCH_HEAP);
 
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->systemMessageWindow), 0, 0, title, work->font);
         GFL_StringBufFree(title);
@@ -2442,7 +2442,7 @@ static u32 WifiP2PMatch_CheckParty(Regulation *regulation, GameData *gameData, u
 }
 
 // The Battle Box as a new party, or NULL when it is empty
-static PokeParty *WifiP2PMatch_CreateBattleBoxParty(GameData *gameData) {
+static PokemonParty *WifiP2PMatch_CreateBattleBoxParty(GameData *gameData) {
     BattleBoxSave *battleBox = getBattleBox(GameData_GetSaveControl(gameData));
 
     if (BattleBoxSave_HasPkm(battleBox) == FALSE) {
@@ -2451,14 +2451,14 @@ static PokeParty *WifiP2PMatch_CreateBattleBoxParty(GameData *gameData) {
     return convertBoxedPokemonSetToParty(battleBox, WIFIP2PMATCH_HEAP);
 }
 
-static void WifiP2PMatch_FreeBattleBoxParty(PokeParty *party) {
+static void WifiP2PMatch_FreeBattleBoxParty(PokemonParty *party) {
     if (party != NULL) {
         GFL_HeapFree(party);
     }
 }
 
 // Checks the Battle Box's party against a regulation; every flag is set when there is none
-static u32 WifiP2PMatch_CheckBattleBoxParty(Regulation *regulation, PokeParty *party, u32 *flags) {
+static u32 WifiP2PMatch_CheckBattleBoxParty(Regulation *regulation, PokemonParty *party, u32 *flags) {
     u32 ret = 4;
 
     *flags = 0;
@@ -6802,7 +6802,7 @@ static void WifiP2PMatch_ViewDrawButton(WIFIP2PMATCH_WORK *work, u8 x, u8 y, u8 
 }
 
 // Draws a friend's name
-static void WifiP2PMatch_ViewDrawFriendName(WIFIP2PMATCH_WORK *work, BmpWin *window, u32 friendNumber, u32 frame,
+static void WifiP2PMatch_ViewDrawFriendName(WIFIP2PMATCH_WORK *work, BmpWindow *window, u32 friendNumber, u32 frame,
                                             u32 index) {
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
@@ -6814,7 +6814,7 @@ static void WifiP2PMatch_ViewDrawFriendName(WIFIP2PMATCH_WORK *work, BmpWin *win
 }
 
 // Draws the icons of what a friend is doing and of the friend's voice chat setting
-static void WifiP2PMatch_ViewDrawFriendIcons(WIFIP2PMATCH_WORK *work, BmpWin **windows, u32 friendNumber, u32 frame,
+static void WifiP2PMatch_ViewDrawFriendIcons(WIFIP2PMATCH_WORK *work, BmpWindow **windows, u32 friendNumber, u32 frame,
                                              u32 x, u32 y) {
     int add = 0;
     WIFI_STATUS *status;

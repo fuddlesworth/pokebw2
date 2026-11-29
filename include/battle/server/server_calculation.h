@@ -59,8 +59,8 @@ u8 GetNumberMonsOnField(u32 battleStyle, u8 count);
 BOOL BattleCalculation_IsGymLeaderClass(u32 trainerClass);
 BOOL BattleCalculation_IsEliteFourClass(u32 trainerClass);
 BOOL BattleCalculation_IsBossTrainerClass(u16 trainerClass);
-u32 BattleCalculation_GetPrizeMoney(BtlSetup *setup);
-u32 BattleCalculation_GetTrainerPrizeMoney(BtlSetupTrainer *trainer, PokeParty *party);
+u32 BattleCalculation_GetPrizeMoney(BattleSetup *setup);
+u32 BattleCalculation_GetTrainerPrizeMoney(BattleSetupTrainer *trainer, PokemonParty *party);
 u32 BattleCalculation_GetLostMoney(u32 index, BattleParty *party);
 void BattleCalculation_SetHeapID(HeapID heapId);
 void BattleCalculation_ExitItemData(void);
@@ -68,8 +68,8 @@ u32 ItemGetParam(u16 item, u32 param);
 u32 BattleCalculation_PackMonIDs(const u8 *values);
 void BattleCalculation_UnpackMonIDs(u32 packed, u8 *values);
 u32 BattleCalculation_GetCurseTarget(BattleMon *mon);
-u8 DecideMoveTargetAuto(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, BattleMon *mon, u16 move);
-u8 DecideMoveTargetAutoForClient(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, BattleMon *mon, u16 move,
+u8 DecideMoveTargetAuto(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon, BattleMon *mon, u16 move);
+u8 DecideMoveTargetAutoForClient(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon, BattleMon *mon, u16 move,
                                  MATHRandContext32 *saved);
 void BattleClientIDList_Init(BattleClientIDList *list);
 void BattleClientIDList_Add(BattleClientIDList *list, u8 clientId);

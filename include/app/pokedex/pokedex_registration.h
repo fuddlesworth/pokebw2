@@ -20,7 +20,7 @@ typedef struct {
     PartyPkm *pkm;
     BOOL nationalDex;
     // The message about the box the Pokémon goes to, or NULL when it joins the party
-    StrBuf *boxMessage;
+    StringBuf *boxMessage;
     BoxSaveAccessor *boxes;
     u32 box;
     GameData *gameData;

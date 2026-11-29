@@ -29,7 +29,7 @@ typedef struct {
     SaveControl *saveControl;
     GameData *gameData;
     // The battle of the movie, for its parties and, in the credits, how it ended
-    BtlSetup *setup;
+    BattleSetup *setup;
     // Set to keep the B Button from skipping the screen
     u32 noSkip;
     // Set by the screen when it was skipped

@@ -17,7 +17,7 @@ typedef struct {
     u32 mode;
     // The heap that the screen's own heap is a child of
     u16 parentHeapId;
-    StrBuf *name;
+    StringBuf *name;
     u16 medal;
     u16 medalCount;
     u8 rank;
@@ -29,7 +29,7 @@ typedef struct {
     u32 result;
     GameSystem *gsys;
     GameData *gameData;
-    StrBuf *nameBuf;
+    StringBuf *nameBuf;
 } MedalInfoParam;
 
 // The screen's process, suggested name MedalInfo_ProcFunctions

@@ -36,10 +36,12 @@ static const VecFx32 sBalloonPositions[] = {
     { FX32_CONST(93), FX32_CONST(-5), FX32_CONST(-60) },
 };
 
-CtvtGameBalloon *XtransceiverCommGameBalloon_Create(CtvtGame *game, u16 netId, u8 pos, BOOL active, HeapID heapId) {
+XtransceiverCommGameBalloon *XtransceiverCommGameBalloon_Create(XtransceiverCommGame *game, u16 netId, u8 pos,
+                                                                BOOL active, HeapID heapId) {
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 memberCount = GFL_NetGetNegotiatedCount();
-    CtvtGameBalloon *balloon = GFL_HeapAllocate(heapId, sizeof(CtvtGameBalloon), TRUE, "ctvt_game_balloon.c", 482);
+    XtransceiverCommGameBalloon *balloon =
+        GFL_HeapAllocate(heapId, sizeof(XtransceiverCommGameBalloon), TRUE, "ctvt_game_balloon.c", 482);
 
     balloon->active = active;
     balloon->tcb = NULL;
@@ -87,7 +89,7 @@ CtvtGameBalloon *XtransceiverCommGameBalloon_Create(CtvtGame *game, u16 netId, u
     return balloon;
 }
 
-void XtransceiverCommGameBalloon_Delete(CtvtGameBalloon *balloon) {
+void XtransceiverCommGameBalloon_Delete(XtransceiverCommGameBalloon *balloon) {
     if (balloon->tcb != NULL) {
         GFL_TCBRemove(balloon->tcb);
         balloon->tcb = NULL;
@@ -98,14 +100,14 @@ void XtransceiverCommGameBalloon_Delete(CtvtGameBalloon *balloon) {
 }
 
 // Turns the balloon by its wobble, reading the sine and cosine from the table as FX_SinIdx and FX_CosIdx do
-static inline void XtransceiverCommGameBalloon_SetRotation(CtvtGameBalloon *balloon) {
+static inline void XtransceiverCommGameBalloon_SetRotation(XtransceiverCommGameBalloon *balloon) {
     int index = ((u16)balloon->wobbleAngle >> 4) * 2;
 
     MTX_Identity33_(&balloon->srt.rotation);
     MTX_RotZ33_(&balloon->srt.rotation, FX_SinCosTable_[index], FX_SinCosTable_[index + 1]);
 }
 
-void XtransceiverCommGameBalloon_Update(CtvtGameBalloon *balloon) {
+void XtransceiverCommGameBalloon_Update(XtransceiverCommGameBalloon *balloon) {
     if (balloon->active == TRUE) {
         if (balloon->growing == TRUE) {
             if (balloon->grow < balloon->growMax) {
@@ -240,7 +242,7 @@ void XtransceiverCommGameBalloon_Update(CtvtGameBalloon *balloon) {
     }
 }
 
-void XtransceiverCommGameBalloon_Draw(CtvtGameBalloon *balloon) {
+void XtransceiverCommGameBalloon_Draw(XtransceiverCommGameBalloon *balloon) {
     G3DActor *actor;
     u16 first;
 
@@ -284,7 +286,7 @@ void XtransceiverCommGameBalloon_Draw(CtvtGameBalloon *balloon) {
     GFL_G3DSystemDrawObj(actor, &balloon->srt);
 }
 
-BOOL XtransceiverCommGameBalloon_Pump(CtvtGameBalloon *balloon) {
+BOOL XtransceiverCommGameBalloon_Pump(XtransceiverCommGameBalloon *balloon) {
     BOOL popped;
 
     switch (balloon->pumpCount) {
@@ -308,30 +310,31 @@ BOOL XtransceiverCommGameBalloon_Pump(CtvtGameBalloon *balloon) {
     return popped;
 }
 
-BOOL XtransceiverCommGameBalloon_IsIdle(CtvtGameBalloon *balloon) {
+BOOL XtransceiverCommGameBalloon_IsIdle(XtransceiverCommGameBalloon *balloon) {
     if (balloon->bounce != 0 || balloon->popShown == TRUE || balloon->popping == TRUE) {
         return FALSE;
     }
     return TRUE;
 }
 
-void XtransceiverCommGameBalloon_Wobble(CtvtGameBalloon *balloon) {
+void XtransceiverCommGameBalloon_Wobble(XtransceiverCommGameBalloon *balloon) {
     if (balloon->wobbling == FALSE && balloon->growing == FALSE && balloon->popping == FALSE &&
         balloon->pumpCount < XTRANSCEIVER_COMM_GAME_BALLOON_STAGES && balloon->bounce == 0) {
         balloon->wobbling = TRUE;
     }
 }
 
-BOOL XtransceiverCommGameBalloon_IsBusy(CtvtGameBalloon *balloon) {
+BOOL XtransceiverCommGameBalloon_IsBusy(XtransceiverCommGameBalloon *balloon) {
     if (balloon->growing == TRUE || balloon->popping == TRUE || balloon->popAnimating == TRUE || balloon->bounce != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-CtvtGameShot *XtransceiverCommGameShot_Create(CtvtGame *game, u16 scene, int x, u8 vanishOnHit, fx32 topY,
-                                              HeapID heapId) {
-    CtvtGameShot *shot = GFL_HeapAllocate(heapId, sizeof(CtvtGameShot), TRUE, "ctvt_game_balloon.c", 989);
+XtransceiverCommGameShot *XtransceiverCommGameShot_Create(XtransceiverCommGame *game, u16 scene, int x, u8 vanishOnHit,
+                                                          fx32 topY, HeapID heapId) {
+    XtransceiverCommGameShot *shot =
+        GFL_HeapAllocate(heapId, sizeof(XtransceiverCommGameShot), TRUE, "ctvt_game_balloon.c", 989);
 
     shot->active = TRUE;
     shot->hit = FALSE;
@@ -358,7 +361,7 @@ CtvtGameShot *XtransceiverCommGameShot_Create(CtvtGame *game, u16 scene, int x, 
     return shot;
 }
 
-void XtransceiverCommGameShot_Delete(CtvtGameShot *shot) {
+void XtransceiverCommGameShot_Delete(XtransceiverCommGameShot *shot) {
     if (shot->tcb != NULL) {
         GFL_TCBRemove(shot->tcb);
         shot->tcb = NULL;
@@ -368,7 +371,7 @@ void XtransceiverCommGameShot_Delete(CtvtGameShot *shot) {
     }
 }
 
-void XtransceiverCommGameShot_Update(CtvtGameShot *shot) {
+void XtransceiverCommGameShot_Update(XtransceiverCommGameShot *shot) {
     if (shot->active != TRUE) {
         return;
     }
@@ -405,7 +408,7 @@ void XtransceiverCommGameShot_Update(CtvtGameShot *shot) {
     }
 }
 
-void XtransceiverCommGameShot_Draw(CtvtGameShot *shot) {
+void XtransceiverCommGameShot_Draw(XtransceiverCommGameShot *shot) {
     G3DActor *actor;
     u16 index;
 

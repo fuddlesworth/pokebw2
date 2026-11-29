@@ -17,9 +17,9 @@ typedef struct {
     u16 weight;
 } FunfestSparkleSpecies;
 
-static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FunfestSparkleWork *work, FestMissionConfig *mission,
+static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FunfestSparkleWork *work, FunfestMissionConfig *mission,
                                            u16 zoneId, MATHRandContext32 *rand);
-static u16 FunfestSparklePlace_PickSpecies(FunfestSparkleWork *work, FestMissionConfig *mission,
+static u16 FunfestSparklePlace_PickSpecies(FunfestSparkleWork *work, FunfestMissionConfig *mission,
                                            MATHRandContext32 *rand);
 static BOOL FunfestSparklePlace_IsLastZoneUsed(FunfestSparkleWork *work);
 static void FunfestSparklePlace_AddZone(FunfestSparkleWork *work, u16 zoneId);
@@ -52,7 +52,7 @@ static const FunfestSparkleSpecies sSpecies[17][6] = {
 };
 
 void FunfestSparklePlace_OnZoneEnter(FunfestSparkleWork *work, GameSystem *gsys, LinkFestival *festival,
-                                     FestMissionConfig *mission, u16 zoneId) {
+                                     FunfestMissionConfig *mission, u16 zoneId) {
     MATHRandContext32 rand;
 
     work->zoneId = zoneId;
@@ -66,7 +66,7 @@ void FunfestSparklePlace_OnZoneEnter(FunfestSparkleWork *work, GameSystem *gsys,
     FunfestSparklePlace_AddZone(work, zoneId);
 }
 
-static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FunfestSparkleWork *work, FestMissionConfig *mission,
+static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FunfestSparkleWork *work, FunfestMissionConfig *mission,
                                            u16 zoneId, MATHRandContext32 *rand) {
     int count;
     u32 picked[8];
@@ -112,7 +112,7 @@ static BOOL FunfestSparklePlace_PickPlaces(GameSystem *gsys, FunfestSparkleWork 
     return TRUE;
 }
 
-static u16 FunfestSparklePlace_PickSpecies(FunfestSparkleWork *work, FestMissionConfig *mission,
+static u16 FunfestSparklePlace_PickSpecies(FunfestSparkleWork *work, FunfestMissionConfig *mission,
                                            MATHRandContext32 *rand) {
     const FunfestSparkleSpecies *set;
     int i;

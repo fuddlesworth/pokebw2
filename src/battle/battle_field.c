@@ -16,7 +16,7 @@
 #define FIELD_DEPEND_POKEMON_MAX 6
 #define WEATHER_TURNS_PERMANENT 0xff
 
-struct BtlField {
+struct BattleField {
     u32 weather;
     u32 weatherTurns;
     // The effect's event handlers, from overlay 169
@@ -29,14 +29,14 @@ struct BtlField {
     u32 active[FIELD_EFFECT_COUNT];
 };
 
-static void clearEffect(BtlField *field, u32 effect);
-static void initField(BtlField *field, u32 weather);
-static u32 getWeatherTurns(BtlField *field);
-static u8 decWeatherTurns(BtlField *field);
+static void clearEffect(BattleField *field, u32 effect);
+static void initField(BattleField *field, u32 weather);
+static u32 getWeatherTurns(BattleField *field);
+static u8 decWeatherTurns(BattleField *field);
 
-static BtlField sField;
+static BattleField sField;
 
-static void clearEffect(BtlField *field, u32 effect) {
+static void clearEffect(BattleField *field, u32 effect) {
     u32 i;
 
     field->events[effect] = NULL;
@@ -90,11 +90,11 @@ void FieldStatusRemoveDependPokemon(u8 monId) {
     BattleField_RemoveDependPokemon(&sField, monId);
 }
 
-BOOL FieldStatusCheckImprison(BtlPokeCon *pokemonCon, BattleMon *mon, u16 move) {
+BOOL FieldStatusCheckImprison(BattlePokemonCon *pokemonCon, BattleMon *mon, u16 move) {
     return CheckImprison(&sField, pokemonCon, mon, move);
 }
 
-void FieldStatusTurnCheck(void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow) {
+void FieldStatusTurnCheck(void (*callback)(u32 effect, BattleServerFlow *flow), BattleServerFlow *flow) {
     BattleField_TurnCheck(&sField, callback, flow);
 }
 
@@ -103,18 +103,18 @@ u32 IsFieldEffectActive(u32 fieldEffect) {
     return CheckFieldEffect(&sField, fieldEffect);
 }
 
-BtlField *BattleField_Create(HeapID heapId) {
-    BtlField *field = GFL_HeapAllocate(heapId, sizeof(BtlField), TRUE, "btl_field.c", 0x10c);
+BattleField *BattleField_Create(HeapID heapId) {
+    BattleField *field = GFL_HeapAllocate(heapId, sizeof(BattleField), TRUE, "btl_field.c", 0x10c);
 
     initField(field, 0);
     return field;
 }
 
-void BattleField_Delete(BtlField *field) {
+void BattleField_Delete(BattleField *field) {
     GFL_HeapFree(field);
 }
 
-static void initField(BtlField *field, u32 weather) {
+static void initField(BattleField *field, u32 weather) {
     u32 i;
 
     for (i = 0; i < FIELD_EFFECT_COUNT; i++) {
@@ -124,29 +124,29 @@ static void initField(BtlField *field, u32 weather) {
     field->weatherTurns = WEATHER_TURNS_PERMANENT;
 }
 
-u8 BattleField_GetWeather(BtlField *field) {
+u8 BattleField_GetWeather(BattleField *field) {
     return field->weather;
 }
 
-static u32 getWeatherTurns(BtlField *field) {
+static u32 getWeatherTurns(BattleField *field) {
     if (field->weather != 0) {
         return field->weatherTurns;
     }
     return 0;
 }
 
-void BattleField_SetWeather(BtlField *field, u8 weather, u16 turns) {
+void BattleField_SetWeather(BattleField *field, u8 weather, u16 turns) {
     field->weather = weather;
     field->weatherTurns = turns;
 }
 
-void BattleField_ClearWeather(BtlField *field) {
+void BattleField_ClearWeather(BattleField *field) {
     field->weather = 0;
     field->weatherTurns = 0;
 }
 
 // Counts down a weather that lasts some turns, and returns the weather that ended, or 0
-static u8 decWeatherTurns(BtlField *field) {
+static u8 decWeatherTurns(BattleField *field) {
     if (field->weather != 0 && field->weatherTurns != WEATHER_TURNS_PERMANENT) {
         if (--field->weatherTurns == 0) {
             u8 weather = field->weather;
@@ -159,7 +159,7 @@ static u8 decWeatherTurns(BtlField *field) {
 }
 
 // Function name from swan.
-BOOL FieldStatusaddEffectCore(BtlField *field, unsigned int effect, BattleCondition value, BOOL addEvent) {
+BOOL FieldStatusaddEffectCore(BattleField *field, unsigned int effect, BattleCondition value, BOOL addEvent) {
     u32 i;
     u8 monId;
 
@@ -186,7 +186,7 @@ BOOL FieldStatusaddEffectCore(BtlField *field, unsigned int effect, BattleCondit
     return FALSE;
 }
 
-BOOL BattleField_RemoveEffect(BtlField *field, u32 effect) {
+BOOL BattleField_RemoveEffect(BattleField *field, u32 effect) {
     if (CheckFieldEffect(field, effect)) {
         if (field->events[effect] != NULL) {
             FieldEffectEventRemove(field->events[effect]);
@@ -198,7 +198,7 @@ BOOL BattleField_RemoveEffect(BtlField *field, u32 effect) {
     return FALSE;
 }
 
-BOOL BattleField_AddDependPokemon(BtlField *field, u32 effect, u8 monId) {
+BOOL BattleField_AddDependPokemon(BattleField *field, u32 effect, u8 monId) {
     u32 count;
     u32 i;
 
@@ -219,7 +219,7 @@ BOOL BattleField_AddDependPokemon(BtlField *field, u32 effect, u8 monId) {
 }
 
 // Removes a Pokemon from every effect that depends on it, ending the effects that no other Pokemon keeps up
-void BattleField_RemoveDependPokemon(BtlField *field, u8 monId) {
+void BattleField_RemoveDependPokemon(BattleField *field, u8 monId) {
     u32 effect;
     u32 i;
     BOOL found;
@@ -253,7 +253,7 @@ void BattleField_RemoveDependPokemon(BtlField *field, u8 monId) {
 }
 
 // Function name from swan.
-BOOL CheckImprison(BtlField *field, BtlPokeCon *pokemonCon, BattleMon *mon, u16 move) {
+BOOL CheckImprison(BattleField *field, BattlePokemonCon *pokemonCon, BattleMon *mon, u16 move) {
     u8 attackerId = GetMonID(mon);
     u8 monId;
     u32 count = field->dependPokemonCounts[FIELD_EFFECT_IMPRISON];
@@ -269,7 +269,8 @@ BOOL CheckImprison(BtlField *field, BtlPokeCon *pokemonCon, BattleMon *mon, u16 
 }
 
 // Counts the turns of the timed effects, ending those whose turns ran out
-void BattleField_TurnCheck(BtlField *field, void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow) {
+void BattleField_TurnCheck(BattleField *field, void (*callback)(u32 effect, BattleServerFlow *flow),
+                           BattleServerFlow *flow) {
     u32 effect;
     u8 turns;
 
@@ -291,6 +292,6 @@ void BattleField_TurnCheck(BtlField *field, void (*callback)(u32 effect, BtlServ
 }
 
 // Function name from swan.
-BOOL CheckFieldEffect(BtlField *field, u32 effect) {
+BOOL CheckFieldEffect(BattleField *field, u32 effect) {
     return field->active[effect];
 }

@@ -21,7 +21,7 @@ enum {
 void BattleRecordTool_LoadPkm(BattleRecordPkm *record, PartyPkm *pkm);
 // Store a battle's setup in the loaded video, or in Pokéstar Studios' block when setup->studioMode is 1 or 2, and load
 // it from either, by BATTLE_REC_TOOL_SOURCE_*
-void BattleRecordTool_StoreSetup(BtlSetup *setup);
-void BattleRecordTool_LoadSetup(BtlSetup *setup, u32 source, HeapID heapId);
+void BattleRecordTool_StoreSetup(BattleSetup *setup);
+void BattleRecordTool_LoadSetup(BattleSetup *setup, u32 source, HeapID heapId);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_TOOL_H

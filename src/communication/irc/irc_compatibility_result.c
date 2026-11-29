@@ -101,15 +101,15 @@ typedef struct {
 
 typedef struct {
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *queue;
     WordSet *wordSet;
 } IrcCompatibilityText;
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     PrintWindow printWindow;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     u16 color;
 } IrcCompatibilityWindow;
 
@@ -198,7 +198,7 @@ static void IrcCompatibilityText_Free(IrcCompatibilityText *text);
 static BOOL IrcCompatibilityText_Update(IrcCompatibilityText *text);
 static Font *IrcCompatibilityText_GetFont(IrcCompatibilityText *text);
 static PrintQueue *IrcCompatibilityText_GetQueue(IrcCompatibilityText *text);
-static MsgData *IrcCompatibilityText_GetMessageData(IrcCompatibilityText *text);
+static MessageData *IrcCompatibilityText_GetMessageData(IrcCompatibilityText *text);
 static WordSet *IrcCompatibilityText_GetWordSet(IrcCompatibilityText *text);
 static void IrcCompatibilityWindow_Init(IrcCompatibilityWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                         HeapID heapId);
@@ -583,7 +583,7 @@ static PrintQueue *IrcCompatibilityText_GetQueue(IrcCompatibilityText *text) {
     return text->queue;
 }
 
-static MsgData *IrcCompatibilityText_GetMessageData(IrcCompatibilityText *text) {
+static MessageData *IrcCompatibilityText_GetMessageData(IrcCompatibilityText *text) {
     return text->messageData;
 }
 
@@ -626,7 +626,7 @@ static BOOL IrcCompatibilityWindow_Flush(IrcCompatibilityWindow *win, IrcCompati
 
 static void IrcCompatibilityWindow_PrintMessage(IrcCompatibilityWindow *win, IrcCompatibilityText *text, u32 messageId,
                                                 int x, s16 y) {
-    MsgData *messageData = IrcCompatibilityText_GetMessageData(text);
+    MessageData *messageData = IrcCompatibilityText_GetMessageData(text);
     PrintQueue *queue = IrcCompatibilityText_GetQueue(text);
     Font *font = IrcCompatibilityText_GetFont(text);
 
@@ -637,7 +637,7 @@ static void IrcCompatibilityWindow_PrintMessage(IrcCompatibilityWindow *win, Irc
 
 static void IrcCompatibilityWindow_PrintMessageCentered(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
                                                         u32 messageId) {
-    MsgData *messageData = IrcCompatibilityText_GetMessageData(text);
+    MessageData *messageData = IrcCompatibilityText_GetMessageData(text);
     PrintQueue *queue = IrcCompatibilityText_GetQueue(text);
     Font *font = IrcCompatibilityText_GetFont(text);
     u16 x;
@@ -657,8 +657,8 @@ static void IrcCompatibilityWindow_PrintMessageNumber(IrcCompatibilityWindow *wi
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
-    MsgData *messageData;
-    StrBuf *format;
+    MessageData *messageData;
+    StringBuf *format;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcCompatibilityText_GetWordSet(text);
@@ -678,8 +678,8 @@ static void IrcCompatibilityWindow_PrintMessagePlayers(IrcCompatibilityWindow *w
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
-    MsgData *messageData;
-    StrBuf *format;
+    MessageData *messageData;
+    StringBuf *format;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcCompatibilityText_GetWordSet(text);
@@ -699,8 +699,8 @@ static void IrcCompatibilityWindow_PrintMessageReward(IrcCompatibilityWindow *wi
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
-    MsgData *messageData;
-    StrBuf *format;
+    MessageData *messageData;
+    StringBuf *format;
     BOOL plural;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);

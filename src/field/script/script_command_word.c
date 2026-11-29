@@ -330,7 +330,7 @@ BOOL ScriptCommand_Word_WordSetFunfestMission(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_Word_WordSetLoadJoinAvenueName(VM *vm, FieldScriptEnv *env) {
     u16 name[22];
-    StrBuf *stringBuf;
+    StringBuf *stringBuf;
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     JoinAvenueInfo *info =
         JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env))));

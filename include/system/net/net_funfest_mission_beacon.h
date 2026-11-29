@@ -77,7 +77,7 @@ typedef struct {
 // A mission another player is running, which the player can join
 typedef struct {
     u16 name[8];
-    FestMissionConfig config;
+    FunfestMissionConfig config;
 } FunfestMissionOffer;
 
 #define FUNFEST_MISSION_OFFER_MAX 3
@@ -88,7 +88,7 @@ typedef struct {
 } FunfestMissionOffers;
 
 void FunfestMissionLogEntry_Clear(FunfestMissionLogEntry *entry);
-void FunfestMissionLogEntry_GetName(const FunfestMissionLogEntry *entry, StrBuf *dest);
+void FunfestMissionLogEntry_GetName(const FunfestMissionLogEntry *entry, StringBuf *dest);
 void FunfestMissionLog_Clear(FunfestMissionLog *log);
 // Logs what a beacon says its player did
 void FunfestMissionLog_AddBeacon(LinkFestival *festival, const GameBeacon *beacon, u32 score, u32 mode, u32 own);
@@ -107,7 +107,7 @@ void FunfestMissionOffers_AddBeacon(LinkFestival *festival, const GameBeacon *be
 // Drops the offers that are running out of time
 void FunfestMissionOffers_DropExpired(LinkFestival *festival);
 // Drops the offer of a mission
-void FunfestMissionOffers_Remove(LinkFestival *festival, FestMissionConfig *config);
+void FunfestMissionOffers_Remove(LinkFestival *festival, FunfestMissionConfig *config);
 // What a log entry's value is, by its kind
 u8 FunfestMission_GetLogCategory(u32 kind);
 // Whether a beacon's mission is not a valid one

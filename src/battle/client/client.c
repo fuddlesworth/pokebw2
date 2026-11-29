@@ -417,7 +417,7 @@ typedef struct {
     u32 usedEventMask;
     // What the staging effects have set up: 0x10 or 0x20 in the high nibble and 1 or 2 in the low one
     s32 stagingState;
-    StrBuf *stringBufs[4];
+    StringBuf *stringBufs[4];
     BattleClientStudioScore score;
     // The size of the audience, which picks how many leave and its sound effects
     u16 audienceCount;
@@ -427,29 +427,29 @@ typedef struct {
 } BattleClientStudioWork;
 
 // A step of what a client does for a command, run until it returns TRUE
-typedef BOOL (*BattleClientCommandProc)(BtlClient *client, s32 *seq);
+typedef BOOL (*BattleClientCommandProc)(BattleClient *client, s32 *seq);
 
 // A step of the client's handler of a server command, run until it returns TRUE
-typedef BOOL (*BattleClientServerCommandProc)(BtlClient *client, s32 *seq, const u32 *args);
+typedef BOOL (*BattleClientServerCommandProc)(BattleClient *client, s32 *seq, const u32 *args);
 
-struct BtlClient {
-    BtlMainModule *mainModule;
-    BtlPokeCon *pokemonCon;
+struct BattleClient {
+    BattleMainModule *mainModule;
+    BattlePokemonCon *pokemonCon;
     BattleMon *procMon;
     BattleAction *procAction;
-    BtlRecorder *recorder;
+    BattleRecorder *recorder;
     BattleRecordReader *recordReader;
     BattleClientRecordPlayer recordPlayer;
-    BOOL (*mainProc)(BtlClient *client);
+    BOOL (*mainProc)(BattleClient *client);
     BattleClientIDList clientIdList;
-    BtlField *field;
+    BattleField *field;
     MATHRandContext32 targetRand;
-    BtlAdapter *adapter;
-    BtlvCore *viewCore;
-    BtlvStringParam stringParam;
-    BtlvStringParam stringParam2;
-    BtlServer *commandCheckServer;
-    BtlvSelectTargetParam rotationParam;
+    BattleAdapter *adapter;
+    BattleViewCore *viewCore;
+    BattleViewStringParam stringParam;
+    BattleViewStringParam stringParam2;
+    BattleServer *commandCheckServer;
+    BattleViewSelectTargetParam rotationParam;
     // The rotation picked, which is returned to the server
     u8 rotationDirection;
     BattleClientCommandProc commandProc;
@@ -475,13 +475,13 @@ struct BtlClient {
     u8 unk129; // Written with the client's ID, never read
     BattleAction actions[3];
     u8 shooterCost[3];
-    BtlServerCmdQueue *commandQueue;
+    BattleServerCommandQueue *commandQueue;
     u32 commandArgs[16];
     u32 serverCommand;
     BattleClientServerCommandProc serverCommandProc;
     s32 serverCommandSequence;
-    BtlvPokeListCmd pokemonListCommand;
-    BtlvPokeSelectParam pokemonSelect;
+    BattleViewPokemonListCommand pokemonListCommand;
+    BattleViewPokemonSelectParam pokemonSelect;
     u16 heapId;
     u16 savedHp;
     u16 hintMessageId;
@@ -525,247 +525,248 @@ static s32 sExpSequence;
 static u32 sLearnIdx;
 static BattleMonLevelUp sLevelUp;
 
-static BattleClientCommandProc BattleClient_GetCommandProc(BtlClient *client, u32 cmd, u32 *locksRecordPlay);
-static void BattleClient_SetMainProc(BtlClient *client, BOOL (*mainProc)(BtlClient *client));
-static BOOL BattleClient_MainProcNormal(BtlClient *client);
-static BOOL BattleClient_MainProcRecordPlay(BtlClient *client);
-static void BattleClient_SetDummyReturnData(BtlClient *client);
+static BattleClientCommandProc BattleClient_GetCommandProc(BattleClient *client, u32 cmd, u32 *locksRecordPlay);
+static void BattleClient_SetMainProc(BattleClient *client, BOOL (*mainProc)(BattleClient *client));
+static BOOL BattleClient_MainProcNormal(BattleClient *client);
+static BOOL BattleClient_MainProcRecordPlay(BattleClient *client);
+static void BattleClient_SetDummyReturnData(BattleClient *client);
 static void Studio_InitAudienceTimers(BattleClientStudioWork *studio);
-static BOOL BattleClient_SetupView(BtlClient *client, s32 *seq);
-static BOOL BattleClient_RecordPlaySetupView(BtlClient *client, s32 *seq);
-static void BattleClient_SaveFrontMonHp(BtlClient *client);
-static u32 BattleClient_GetFrontMonHpLossRatio(BtlClient *client);
-static BattleMon *BattleClient_GetSingleBattleFrontMon(BtlClient *client);
-static BOOL BattleClient_PlayerSelectRotation(BtlClient *client, s32 *seq);
+static BOOL BattleClient_SetupView(BattleClient *client, s32 *seq);
+static BOOL BattleClient_RecordPlaySetupView(BattleClient *client, s32 *seq);
+static void BattleClient_SaveFrontMonHp(BattleClient *client);
+static u32 BattleClient_GetFrontMonHpLossRatio(BattleClient *client);
+static BattleMon *BattleClient_GetSingleBattleFrontMon(BattleClient *client);
+static BOOL BattleClient_PlayerSelectRotation(BattleClient *client, s32 *seq);
 static u8 BattleClient_PickRotation(u8 dir);
-static BOOL BattleClient_RecordPlaySelectRotation(BtlClient *client, s32 *seq);
-static BOOL BattleClient_AISelectRotation(BtlClient *client, s32 *seq);
-static void BattleClient_StartCommandLimitTimer(BtlClient *client);
-static BOOL CheckIfOverCommandLimit(BtlClient *client);
-static BOOL CheckActionSelectForceQuit(BtlClient *client, BattleClientCommandProc proc);
-static void BattleClient_HideCommandLimitTimer(BtlClient *client);
-static void BattleClient_SetActionPromptMessage(BtlClient *client, BattleMon *mon, BtlvStringParam *param);
-static void BattleClient_SetSelectActorProc(BtlClient *client, BattleClientCommandProc proc);
-static BOOL BattleClient_RunSelectActorProc(BtlClient *client);
+static BOOL BattleClient_RecordPlaySelectRotation(BattleClient *client, s32 *seq);
+static BOOL BattleClient_AISelectRotation(BattleClient *client, s32 *seq);
+static void BattleClient_StartCommandLimitTimer(BattleClient *client);
+static BOOL CheckIfOverCommandLimit(BattleClient *client);
+static BOOL CheckActionSelectForceQuit(BattleClient *client, BattleClientCommandProc proc);
+static void BattleClient_HideCommandLimitTimer(BattleClient *client);
+static void BattleClient_SetActionPromptMessage(BattleClient *client, BattleMon *mon, BattleViewStringParam *param);
+static void BattleClient_SetSelectActorProc(BattleClient *client, BattleClientCommandProc proc);
+static BOOL BattleClient_RunSelectActorProc(BattleClient *client);
 static s32 BattleClient_GetSelectSequence(void);
-static u32 Studio_GetTurnMessageId(BtlClient *client);
-static void Studio_SetLastChoiceResult(BtlClient *client, u32 value);
-static BOOL BattleClient_PlayerSelectActionNormal(BtlClient *client, s32 *seq);
-static BOOL BattleClient_PlayerSelectActionStudio(BtlClient *client, s32 *seq);
-static BOOL BattleClient_PlayerSelectAction(BtlClient *client, s32 *seq);
+static u32 Studio_GetTurnMessageId(BattleClient *client);
+static void Studio_SetLastChoiceResult(BattleClient *client, u32 value);
+static BOOL BattleClient_PlayerSelectActionNormal(BattleClient *client, s32 *seq);
+static BOOL BattleClient_PlayerSelectActionStudio(BattleClient *client, s32 *seq);
+static BOOL BattleClient_PlayerSelectAction(BattleClient *client, s32 *seq);
 static void Studio_SetSequence(BattleClientStudioWork *studio, u8 seq, u8 nextSequence);
-static BOOL Studio_PlayTurnMessages(BtlClient *client);
+static BOOL Studio_PlayTurnMessages(BattleClient *client);
 static s32 Studio_FindScene(const BattleScriptedRules *rules, BattleClientStudioWork *studio, s32 turn, s32 outcome);
 static BOOL Studio_HasChoiceScene(const BattleScriptedRules *rules, BattleClientStudioWork *studio, s32 turn);
 static void Studio_SetChoiceField(const BattleScriptedRules *rules, BattleClientStudioWork *studio);
 static BOOL Studio_IsStateReached(const BattleScriptedRules *rules, BattleClientStudioWork *studio);
-static u32 Studio_GetSavedChoice(BtlClient *client, BattleClientStudioWork *studio);
-static void Studio_SaveChoice(BtlClient *client, s32 scene, u32 value);
-static u32 Studio_GetEnding(BtlClient *client);
-static void Studio_SetEnding(BtlClient *client, u32 value);
-static void Studio_DecideEnding(BtlClient *client, const BattleScriptedRules *rules, s32 scene);
-static void Studio_ScoreEndScene(BtlClient *client, const BattleScriptedRules *rules, s32 scene);
+static u32 Studio_GetSavedChoice(BattleClient *client, BattleClientStudioWork *studio);
+static void Studio_SaveChoice(BattleClient *client, s32 scene, u32 value);
+static u32 Studio_GetEnding(BattleClient *client);
+static void Studio_SetEnding(BattleClient *client, u32 value);
+static void Studio_DecideEnding(BattleClient *client, const BattleScriptedRules *rules, s32 scene);
+static void Studio_ScoreEndScene(BattleClient *client, const BattleScriptedRules *rules, s32 scene);
 static void Studio_ClearSceneTriggers(BattleClientStudioWork *studio);
-static void Studio_StartChoiceSelect(BtlClient *client, const BattleScriptedRules *rules,
+static void Studio_StartChoiceSelect(BattleClient *client, const BattleScriptedRules *rules,
                                      BattleClientStudioWork *studio);
 static void Studio_FreeChoiceStringBufs(BattleClientStudioWork *studio);
-static BOOL Studio_PlayScene(BtlClient *client);
+static BOOL Studio_PlayScene(BattleClient *client);
 static void Studio_RecordChoice(const BattleScriptedRules *rules, BattleClientStudioWork *studio, s32 scene, u32 value);
 static s32 Studio_GetNextState(BattleClientStudioWork *studio, s32 event);
 static void Studio_SetStagingWait(BattleClientStudioWork *studio, u8 nextSequence);
-static BOOL Studio_UpdateStaging(const BattleScriptedRules *rules, BtlClient *client);
+static BOOL Studio_UpdateStaging(const BattleScriptedRules *rules, BattleClient *client);
 static s16 StudioRules_GetTurnEvent(const BattleScriptedRules *rules, u8 turn);
-static BOOL Studio_ChangeField(BtlClient *client);
-static u32 Studio_GetResultMessageId(BtlClient *client, const BattleScriptedRules *rules, BtlSetup *setup);
-static BOOL Studio_ShowResult(BtlClient *client);
-static BOOL RecordPlaySelectActionCore(BtlClient *client, s32 *seq, BOOL playStudioScene);
-static BOOL RecordPlaySelectAction(BtlClient *client, s32 *seq);
-static void SetNullReturnAction(BtlClient *client);
-static BOOL BattleClient_ActionSelectInit(BtlClient *client, s32 *seq);
-static void BattleClient_ShowSelectMessage(BtlClient *client, const BtlvStringParam *param);
-static BOOL BattleClient_ActionForceQuit(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ActionSelectRoot(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ActionTrainerHint(BtlClient *client, s32 *seq);
-static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *messageId);
-static BOOL BattleClient_ActionSelectFight(BtlClient *client, s32 *seq);
-static void SetupRotationSelectParam(BtlClient *client, BtlvSelectTargetParam *param);
-static BOOL BattleClient_ActionViewMoveInfo(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ActionSwitchPokemon(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ActionSelectItem(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ActionViewScript(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ActionSelectStudioChoice(BtlClient *client, s32 *seq);
-static BOOL IsPokemonBallTargetHiding(BtlClient *client);
-static BOOL BattleClient_ActionSelectEscape(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ActionSelectAutoRest(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ActionSelectFinish(BtlClient *client, s32 *seq);
-static void selectItemWork_Init(BtlClient *client);
-static void selectItemWork_Reserve(BtlClient *client, u8 index, u16 item);
-static void selectItemWork_Restore(BtlClient *client, u8 index);
-static void selectItemWork_Quit(BtlClient *client);
-static void shooterWork_Init(BtlClient *client);
-static void shooterWork_SetCost(BtlClient *client, u8 index, u8 cost);
-static u8 shooterWork_GetCost(BtlClient *client, u8 index);
-static u8 shooterWork_GetTotalCost(BtlClient *client);
-static BOOL AutoSelectAction(BtlClient *client, BattleMon *mon, BattleAction *action);
-static BOOL CheckForSelectableMove(BtlClient *client, BattleMon *mon, BattleAction *action);
-static void SetStruggleAction(BattleAction *action, BtlClient *client, BattleMon *mon);
-static BOOL IsUnselectableMove(BtlClient *client, BattleMon *mon, u16 move, BtlvStringParam *param);
-static u8 StoreSelectableMoveFlag(BtlClient *client, BattleMon *mon, u8 *selectable);
-static BOOL CanMonUseHeldItem(BtlClient *client, BattleMon *mon);
-static u32 CanMonSwitch(BtlClient *client, BattleMon *mon, u8 *trapMonId, u16 *trapAbility);
-static u32 CheckEscapeBlocked(BtlClient *client, u8 *trapMonId, u16 *trapAbility);
-static u32 IsMonTrapped(BtlClient *client, BattleMon *mon, u8 *trapMonId, u16 *trapAbility);
-static BOOL DoesMonHaveShadowTag(BtlClient *client, BattleMon *mon);
-static BOOL IsMonTrappedByArenaTrap(BtlClient *client, BattleMon *mon);
-static BOOL IsMonSteelType(BtlClient *client, BattleMon *mon);
-static void ClearAISwitchReserved(BtlClient *client);
-static BOOL IsAISwitchReserved(BtlClient *client, u8 slot);
-static void ReserveAISwitch(BtlClient *client, u8 index, u8 slot);
-static BOOL AISwitchChecks(BtlClient *client, BattleMon *mon, u8 index, u8 *slot);
-static BattleMon *PickRandomOpponent(BtlClient *client, u8 pos);
-static BOOL ShouldSwitchIfPerishSongLastTurn(BtlClient *client, BattleMon *mon);
-static BOOL ShouldSwitchIfWonderGuard(BtlClient *client, BattleMon *mon, BattleMon *target);
-static BOOL ShouldSwitchIfNoEffectiveMoves(BtlClient *client, BattleMon *mon, BattleMon *target);
-static BOOL ShouldSwitchIfChoicedIntoIneffectiveMove(BtlClient *client, BattleMon *mon, BattleMon *target);
-static BOOL ShouldSwitchIfTypeAbsorbingAbility(BtlClient *client, BattleMon *mon, BattleMon *target, u8 *slot);
-static BOOL ShouldSwitchIfAsleepWithNaturalCure(BtlClient *client, BattleMon *mon, u8 *slot);
-static BOOL FinalSwitchChecks(BtlClient *client, BattleMon *mon, BattleMon *target, u8 *slot);
-static BOOL CheckMonsForTypeAbsorbingAbility(BtlClient *client, u16 ability, u8 *slot);
-static BOOL CheckIfMonToSwitchToWithSEMove(BtlClient *client, BattleMon *target, s32 minEffectiveness);
-static BOOL FindPartyMonResistingType(BtlClient *client, u8 moveType, s32 maxEffect, u8 *partyIdx);
-static BOOL DoesMonHaveSuperEffectiveMove(BtlClient *client, BattleMon *attacker, BattleMon *defender, s32 minEffect);
-static u8 AIPickRotationPosition(BtlClient *client);
-static BOOL AISelectAction(BtlClient *client, s32 *seq);
-static u8 GetNumberBattleReadyPartyMons(BtlClient *client, u8 *list);
-static void PickBestMonToSwitchInto(BtlClient *client, u8 *list, u8 count, BattleMon *defender);
-static void BattleClient_SetupPokemonSelect(BtlClient *client, u8 mode, u8 count, BtlvPokeListCmd *cmd,
-                                            BtlvPokeSelectParam *select);
-static void BattleClient_SetSelectedChangeActions(BtlClient *client, const BtlvPokeSelectParam *select);
-static void BattleClient_SetAutoChangeActions(BtlClient *client);
-static u8 CollectOwnChangePositions(BtlClient *client, u8 *positions);
-static BOOL BattleClient_PlayerConfirmUseNextPokemon(BtlClient *client, s32 *seq);
-static BOOL BattleClient_PlayerSelectChangePokemonFainted(BtlClient *client, s32 *seq);
-static BOOL BattleClient_PlayerSelectChangePokemonMidTurn(BtlClient *client, s32 *seq);
-static BOOL AISelectChangePokemon(BtlClient *client, s32 *seq);
-static BOOL BattleClient_RecordPlaySelectChangePokemon(BtlClient *client, s32 *seq);
-static BOOL PlayerSelectChangePokemon(BtlClient *client, s32 *seq, u8 mode);
-static BOOL IsRotationFrontFainted(BtlClient *client);
-static u32 RotateToLivingMon(BtlClient *client, BattleAction *action);
-static BOOL BattleClient_PlayerConfirmShiftSwitch(BtlClient *client, s32 *seq);
-static BOOL BattleClient_StoreRecordData(BtlClient *client, s32 *seq);
-static BOOL BattleClient_RecordPlayExitCommBattle(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ExitCommBattle(BtlClient *client, s32 *seq);
-static u32 GetBattleResultForClient(BtlClient *client);
-static BOOL BattleClient_RecordPlayExitTrainerBattle(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ExitTrainerBattle(BtlClient *client, s32 *seq);
-static BOOL BattleClient_RecordPlayExitFacilityBattle(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ExitFacilityBattle(BtlClient *client, s32 *seq);
-static void ShowTrainerWinLoseMessage(BtlClient *client, u32 result, u8 which);
-static BOOL BattleClient_ExitWildBattleWin(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ExitWildBattleLose(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ShowTimeUpMessage(BtlClient *client, s32 *seq);
-static BOOL BattleClient_RecordPlayServerCommandLoop(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ServerCommandLoop(BtlClient *client, s32 *seq);
-static BOOL BattleClient_ScRecallMessage(BtlClient *client, s32 *seq, const u32 *args);
-static u16 BattleClient_GetRecallMessage(BtlClient *client, u8 clientId, BOOL *withName);
-static BOOL BattleClient_ScRecall(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScSendOut(BtlClient *client, s32 *seq, const u32 *args);
-static u16 BattleClient_GetPlayerSendOutMessage(BtlClient *client);
-static BOOL BattleClient_ScMessageStd(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScMessageStdSE(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScMessageSet(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScMessageSetSE(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScMoveMessage(BtlClient *client, s32 *seq, const u32 *args);
-static s32 BattleClient_GetMoveAnimType(BtlClient *client, u16 move, u8 pos);
-static BOOL BattleClient_ScMoveAnim(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScSetMonVisible(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScDamage(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScDamagePlural(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOneHitKO(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScSetGaugeStatus(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScConfusionDamage(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScFaint(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScShowMon(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScStatDownEffect(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScStatUpEffect(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScWeatherStart(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScWeatherEnd(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScUpdateHpGauge(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScUseHeldItem(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScFaintHpGauge(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScSwapPosition(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScMoveToCenter(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScSubstituteCreate(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScSubstituteDelete(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScTransform(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScDamageEffect(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScPlayBgm(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScHideMessageWindow(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScAddEVs(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScExpGain(BtlClient *client, s32 *seq, const u32 *args);
+static BOOL Studio_ChangeField(BattleClient *client);
+static u32 Studio_GetResultMessageId(BattleClient *client, const BattleScriptedRules *rules, BattleSetup *setup);
+static BOOL Studio_ShowResult(BattleClient *client);
+static BOOL RecordPlaySelectActionCore(BattleClient *client, s32 *seq, BOOL playStudioScene);
+static BOOL RecordPlaySelectAction(BattleClient *client, s32 *seq);
+static void SetNullReturnAction(BattleClient *client);
+static BOOL BattleClient_ActionSelectInit(BattleClient *client, s32 *seq);
+static void BattleClient_ShowSelectMessage(BattleClient *client, const BattleViewStringParam *param);
+static BOOL BattleClient_ActionForceQuit(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ActionSelectRoot(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ActionTrainerHint(BattleClient *client, s32 *seq);
+static BOOL CheckTrainerHintMessage(BattleClient *client, u16 *messageId);
+static BOOL BattleClient_ActionSelectFight(BattleClient *client, s32 *seq);
+static void SetupRotationSelectParam(BattleClient *client, BattleViewSelectTargetParam *param);
+static BOOL BattleClient_ActionViewMoveInfo(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ActionSwitchPokemon(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ActionSelectItem(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ActionViewScript(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ActionSelectStudioChoice(BattleClient *client, s32 *seq);
+static BOOL IsPokemonBallTargetHiding(BattleClient *client);
+static BOOL BattleClient_ActionSelectEscape(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ActionSelectAutoRest(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ActionSelectFinish(BattleClient *client, s32 *seq);
+static void selectItemWork_Init(BattleClient *client);
+static void selectItemWork_Reserve(BattleClient *client, u8 index, u16 item);
+static void selectItemWork_Restore(BattleClient *client, u8 index);
+static void selectItemWork_Quit(BattleClient *client);
+static void shooterWork_Init(BattleClient *client);
+static void shooterWork_SetCost(BattleClient *client, u8 index, u8 cost);
+static u8 shooterWork_GetCost(BattleClient *client, u8 index);
+static u8 shooterWork_GetTotalCost(BattleClient *client);
+static BOOL AutoSelectAction(BattleClient *client, BattleMon *mon, BattleAction *action);
+static BOOL CheckForSelectableMove(BattleClient *client, BattleMon *mon, BattleAction *action);
+static void SetStruggleAction(BattleAction *action, BattleClient *client, BattleMon *mon);
+static BOOL IsUnselectableMove(BattleClient *client, BattleMon *mon, u16 move, BattleViewStringParam *param);
+static u8 StoreSelectableMoveFlag(BattleClient *client, BattleMon *mon, u8 *selectable);
+static BOOL CanMonUseHeldItem(BattleClient *client, BattleMon *mon);
+static u32 CanMonSwitch(BattleClient *client, BattleMon *mon, u8 *trapMonId, u16 *trapAbility);
+static u32 CheckEscapeBlocked(BattleClient *client, u8 *trapMonId, u16 *trapAbility);
+static u32 IsMonTrapped(BattleClient *client, BattleMon *mon, u8 *trapMonId, u16 *trapAbility);
+static BOOL DoesMonHaveShadowTag(BattleClient *client, BattleMon *mon);
+static BOOL IsMonTrappedByArenaTrap(BattleClient *client, BattleMon *mon);
+static BOOL IsMonSteelType(BattleClient *client, BattleMon *mon);
+static void ClearAISwitchReserved(BattleClient *client);
+static BOOL IsAISwitchReserved(BattleClient *client, u8 slot);
+static void ReserveAISwitch(BattleClient *client, u8 index, u8 slot);
+static BOOL AISwitchChecks(BattleClient *client, BattleMon *mon, u8 index, u8 *slot);
+static BattleMon *PickRandomOpponent(BattleClient *client, u8 pos);
+static BOOL ShouldSwitchIfPerishSongLastTurn(BattleClient *client, BattleMon *mon);
+static BOOL ShouldSwitchIfWonderGuard(BattleClient *client, BattleMon *mon, BattleMon *target);
+static BOOL ShouldSwitchIfNoEffectiveMoves(BattleClient *client, BattleMon *mon, BattleMon *target);
+static BOOL ShouldSwitchIfChoicedIntoIneffectiveMove(BattleClient *client, BattleMon *mon, BattleMon *target);
+static BOOL ShouldSwitchIfTypeAbsorbingAbility(BattleClient *client, BattleMon *mon, BattleMon *target, u8 *slot);
+static BOOL ShouldSwitchIfAsleepWithNaturalCure(BattleClient *client, BattleMon *mon, u8 *slot);
+static BOOL FinalSwitchChecks(BattleClient *client, BattleMon *mon, BattleMon *target, u8 *slot);
+static BOOL CheckMonsForTypeAbsorbingAbility(BattleClient *client, u16 ability, u8 *slot);
+static BOOL CheckIfMonToSwitchToWithSEMove(BattleClient *client, BattleMon *target, s32 minEffectiveness);
+static BOOL FindPartyMonResistingType(BattleClient *client, u8 moveType, s32 maxEffect, u8 *partyIdx);
+static BOOL DoesMonHaveSuperEffectiveMove(BattleClient *client, BattleMon *attacker, BattleMon *defender,
+                                          s32 minEffect);
+static u8 AIPickRotationPosition(BattleClient *client);
+static BOOL AISelectAction(BattleClient *client, s32 *seq);
+static u8 GetNumberBattleReadyPartyMons(BattleClient *client, u8 *list);
+static void PickBestMonToSwitchInto(BattleClient *client, u8 *list, u8 count, BattleMon *defender);
+static void BattleClient_SetupPokemonSelect(BattleClient *client, u8 mode, u8 count, BattleViewPokemonListCommand *cmd,
+                                            BattleViewPokemonSelectParam *select);
+static void BattleClient_SetSelectedChangeActions(BattleClient *client, const BattleViewPokemonSelectParam *select);
+static void BattleClient_SetAutoChangeActions(BattleClient *client);
+static u8 CollectOwnChangePositions(BattleClient *client, u8 *positions);
+static BOOL BattleClient_PlayerConfirmUseNextPokemon(BattleClient *client, s32 *seq);
+static BOOL BattleClient_PlayerSelectChangePokemonFainted(BattleClient *client, s32 *seq);
+static BOOL BattleClient_PlayerSelectChangePokemonMidTurn(BattleClient *client, s32 *seq);
+static BOOL AISelectChangePokemon(BattleClient *client, s32 *seq);
+static BOOL BattleClient_RecordPlaySelectChangePokemon(BattleClient *client, s32 *seq);
+static BOOL PlayerSelectChangePokemon(BattleClient *client, s32 *seq, u8 mode);
+static BOOL IsRotationFrontFainted(BattleClient *client);
+static u32 RotateToLivingMon(BattleClient *client, BattleAction *action);
+static BOOL BattleClient_PlayerConfirmShiftSwitch(BattleClient *client, s32 *seq);
+static BOOL BattleClient_StoreRecordData(BattleClient *client, s32 *seq);
+static BOOL BattleClient_RecordPlayExitCommBattle(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ExitCommBattle(BattleClient *client, s32 *seq);
+static u32 GetBattleResultForClient(BattleClient *client);
+static BOOL BattleClient_RecordPlayExitTrainerBattle(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ExitTrainerBattle(BattleClient *client, s32 *seq);
+static BOOL BattleClient_RecordPlayExitFacilityBattle(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ExitFacilityBattle(BattleClient *client, s32 *seq);
+static void ShowTrainerWinLoseMessage(BattleClient *client, u32 result, u8 which);
+static BOOL BattleClient_ExitWildBattleWin(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ExitWildBattleLose(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ShowTimeUpMessage(BattleClient *client, s32 *seq);
+static BOOL BattleClient_RecordPlayServerCommandLoop(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ServerCommandLoop(BattleClient *client, s32 *seq);
+static BOOL BattleClient_ScRecallMessage(BattleClient *client, s32 *seq, const u32 *args);
+static u16 BattleClient_GetRecallMessage(BattleClient *client, u8 clientId, BOOL *withName);
+static BOOL BattleClient_ScRecall(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScSendOut(BattleClient *client, s32 *seq, const u32 *args);
+static u16 BattleClient_GetPlayerSendOutMessage(BattleClient *client);
+static BOOL BattleClient_ScMessageStd(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScMessageStdSE(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScMessageSet(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScMessageSetSE(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScMoveMessage(BattleClient *client, s32 *seq, const u32 *args);
+static s32 BattleClient_GetMoveAnimType(BattleClient *client, u16 move, u8 pos);
+static BOOL BattleClient_ScMoveAnim(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScSetMonVisible(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScDamage(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScDamagePlural(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOneHitKO(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScSetGaugeStatus(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScConfusionDamage(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScFaint(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScShowMon(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScStatDownEffect(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScStatUpEffect(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScWeatherStart(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScWeatherEnd(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScUpdateHpGauge(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScUseHeldItem(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScFaintHpGauge(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScSwapPosition(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScMoveToCenter(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScSubstituteCreate(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScSubstituteDelete(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScTransform(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScDamageEffect(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScPlayBgm(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScHideMessageWindow(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScAddEVs(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScExpGain(BattleClient *client, s32 *seq, const u32 *args);
 static BOOL BattleClient_ForgetMoveSECallback(u32 event);
-static BOOL BattleClient_LearnMoveSequence(BtlClient *client, s32 *seq, BattleMon *mon);
-static BOOL BattleClient_ScBallThrow(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScBallThrowTrainer(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScRotation(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScChangeAbility(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScSwapAbility(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScIllusionBreak(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScEffect(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScEffectByPosition(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScEffectBetweenPosition(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScChangeForm(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScAbilityPopupIn(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScAbilityPopupOut(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSubtractHp(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpAddHp(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSubtractPP(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSubtractOriginalPP(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetMoveUsed(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpZeroHp(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpAddPP(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpAddOriginalPP(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpRaiseStatStage(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpLowerStatStage(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetStatStages(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpRecoverStatStages(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpResetStatStages(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpAddCritStage(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetCondition(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpCureCondition(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpCureMoveCondition(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSendIn(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpChangeType(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpConditionTurnCheck(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpConsumeItem(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpUpdateUsedMove(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetConditionFlag(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpClearConditionFlag(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetTurnFlag(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpClearTurnFlag(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpChangeAbility(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetItem(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpUpdateMove(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpClearForSwitch(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpAddFieldEffect(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpAddFieldEffectDependMon(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpRemoveFieldEffectDependMon(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpRemoveFieldEffect(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetCounter(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpBatonPass(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpCreateSubstitute(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpDeleteSubstitute(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpAddShooterEnergy(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetupIllusion(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpClearConsumedItem(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpCureMonDependentConditions(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpAddDamageRecord(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpTurnCheck(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpFieldTurnCheck(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetBaseStat(BtlClient *client, s32 *seq, const u32 *args);
-static BOOL BattleClient_ScOpSetWeight(BtlClient *client, s32 *seq, const u32 *args);
-static void BattleClient_LoadAIItems(BtlClient *client);
-static u16 AICheckItemUse(BtlClient *client, BattleMon *mon, BattleParty *party);
+static BOOL BattleClient_LearnMoveSequence(BattleClient *client, s32 *seq, BattleMon *mon);
+static BOOL BattleClient_ScBallThrow(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScBallThrowTrainer(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScRotation(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScChangeAbility(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScSwapAbility(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScIllusionBreak(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScEffect(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScEffectByPosition(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScEffectBetweenPosition(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScChangeForm(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScAbilityPopupIn(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScAbilityPopupOut(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSubtractHp(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpAddHp(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSubtractPP(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSubtractOriginalPP(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetMoveUsed(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpZeroHp(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpAddPP(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpAddOriginalPP(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpRaiseStatStage(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpLowerStatStage(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetStatStages(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpRecoverStatStages(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpResetStatStages(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpAddCritStage(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetCondition(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpCureCondition(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpCureMoveCondition(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSendIn(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpChangeType(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpConditionTurnCheck(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpConsumeItem(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpUpdateUsedMove(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetConditionFlag(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpClearConditionFlag(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetTurnFlag(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpClearTurnFlag(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpChangeAbility(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetItem(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpUpdateMove(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpClearForSwitch(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpAddFieldEffect(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpAddFieldEffectDependMon(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpRemoveFieldEffectDependMon(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpRemoveFieldEffect(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetCounter(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpBatonPass(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpCreateSubstitute(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpDeleteSubstitute(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpAddShooterEnergy(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetupIllusion(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpClearConsumedItem(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpCureMonDependentConditions(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpAddDamageRecord(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpTurnCheck(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpFieldTurnCheck(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetBaseStat(BattleClient *client, s32 *seq, const u32 *args);
+static BOOL BattleClient_ScOpSetWeight(BattleClient *client, s32 *seq, const u32 *args);
+static void BattleClient_LoadAIItems(BattleClient *client);
+static u16 AICheckItemUse(BattleClient *client, BattleMon *mon, BattleParty *party);
 static BOOL IsXItem(u16 item, BattleMon *mon);
 static BOOL IsStatusCureItem(u16 item, BattleMon *mon);
 static void RecordPlayer_Init(BattleClientRecordPlayer *recordPlayer);
@@ -780,19 +781,19 @@ static u32 RecordPlayer_GetSkipTarget(BattleClientRecordPlayer *recordPlayer);
 static BOOL RecordPlayer_TryLock(BattleClientRecordPlayer *recordPlayer);
 static void RecordPlayer_Unlock(BattleClientRecordPlayer *recordPlayer);
 static void RecordPlayer_SetDataEnd(BattleClientRecordPlayer *recordPlayer);
-static void RecordPlayer_Update(BtlClient *client, BattleClientRecordPlayer *recordPlayer);
+static void RecordPlayer_Update(BattleClient *client, BattleClientRecordPlayer *recordPlayer);
 static void Studio_PlayAudienceSE(BattleClientStudioWork *studio, u32 reaction);
-static void Studio_ReactAudience(BtlvCore *core, BattleClientStudioWork *studio, u32 reaction);
-static void Studio_AudienceLeave(BtlvCore *core, BattleClientStudioWork *studio, u16 level);
-static void Studio_ReactToScenePoints(BtlvCore *core, BattleClientStudioWork *studio);
-static void Studio_ReactToFame(BtlvCore *core, BattleClientStudioWork *studio, int fame);
-static void Studio_AddFamePoints(BtlClient *client, BattleClientStudioWork *studio, BattleParty *party);
-static void StudioScore_AddScenePoints(BtlClient *client, BattleClientStudioScore *score, s32 scene);
-static void StudioScore_SetTurnPoints(BtlClient *client, BattleClientStudioScore *score);
-static void StudioScore_AddChoicePoints(BtlClient *client, BattleClientStudioScore *score, s32 scene, u32 index);
-static s32 StudioScore_CalculationTotal(BtlClient *client, BattleClientStudioScore *score);
-static void Studio_UpdateAudience(BtlClient *client);
-static void Studio_PlayEndingBgm(BtlMainModule *mainModule);
+static void Studio_ReactAudience(BattleViewCore *core, BattleClientStudioWork *studio, u32 reaction);
+static void Studio_AudienceLeave(BattleViewCore *core, BattleClientStudioWork *studio, u16 level);
+static void Studio_ReactToScenePoints(BattleViewCore *core, BattleClientStudioWork *studio);
+static void Studio_ReactToFame(BattleViewCore *core, BattleClientStudioWork *studio, int fame);
+static void Studio_AddFamePoints(BattleClient *client, BattleClientStudioWork *studio, BattleParty *party);
+static void StudioScore_AddScenePoints(BattleClient *client, BattleClientStudioScore *score, s32 scene);
+static void StudioScore_SetTurnPoints(BattleClient *client, BattleClientStudioScore *score);
+static void StudioScore_AddChoicePoints(BattleClient *client, BattleClientStudioScore *score, s32 scene, u32 index);
+static s32 StudioScore_CalculationTotal(BattleClient *client, BattleClientStudioScore *score);
+static void Studio_UpdateAudience(BattleClient *client);
+static void Studio_PlayEndingBgm(BattleMainModule *mainModule);
 
 // A server command a client handles, with its handler for each client type
 typedef struct {
@@ -802,7 +803,7 @@ typedef struct {
     BattleClientCommandProc procs[BATTLE_CLIENT_TYPE_MAX];
 } BattleClientCommandEntry;
 
-// The group of the studio's messages for each grade of the player's studio fame (BtlSetup.studioGrade)
+// The group of the studio's messages for each grade of the player's studio fame (BattleSetup.studioGrade)
 static const u8 sGradeMessageGroups[5] = { 0, 0, 0, 1, 2 };
 
 // 0x021d7070: the commands that the clients handle (also used by the other ranges' handlers)
@@ -904,10 +905,10 @@ typedef struct {
 static const u8 sAIItemMaxMons[4] = { 6, 4, 2, 1 };
 // The points a movie scores for its star's fame
 // The messages of an escape, by its kind
-BtlClient *BattleClient_Create(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u8 commMode, NetHandle *netHandle,
-                               u16 clientId, u16 numberCoverPosition, u8 isAI, u32 commCompetitor, BOOL recordPlay,
-                               MATHRandContext32 *rand, HeapID heapId) {
-    BtlClient *client = GFL_HeapAllocate(heapId, sizeof(BtlClient), TRUE, "btl_client.c", 0x281);
+BattleClient *BattleClient_Create(BattleMainModule *mainModule, BattlePokemonCon *pokemonCon, u8 commMode,
+                                  NetHandle *netHandle, u16 clientId, u16 numberCoverPosition, u8 isAI,
+                                  u32 commCompetitor, BOOL recordPlay, MATHRandContext32 *rand, HeapID heapId) {
+    BattleClient *client = GFL_HeapAllocate(heapId, sizeof(BattleClient), TRUE, "btl_client.c", 0x281);
     BOOL netFlag = TRUE;
     u32 i;
     u32 type;
@@ -928,7 +929,7 @@ BtlClient *BattleClient_Create(BtlMainModule *mainModule, BtlPokeCon *pokemonCon
     client->rotationDirection = 0;
     client->viewCore = NULL;
     client->savedHp = 0;
-    client->commandQueue = GFL_HeapAllocate(heapId, sizeof(BtlServerCmdQueue), TRUE, "btl_client.c", 0x292);
+    client->commandQueue = GFL_HeapAllocate(heapId, sizeof(BattleServerCommandQueue), TRUE, "btl_client.c", 0x292);
     client->mainProc = BattleClient_MainProcNormal;
     client->mainSequence = 0;
     client->commandCheckServer = NULL;
@@ -968,14 +969,14 @@ BtlClient *BattleClient_Create(BtlMainModule *mainModule, BtlPokeCon *pokemonCon
         client->recorder = NULL;
     }
     if (type == BTL_STUDIO_MODE_PLAYBACK) {
-        BtlSetup *setup = GetBattleSetup(client->mainModule);
+        BattleSetup *setup = GetBattleSetup(client->mainModule);
         client->studio.audienceCount = setup->audienceCount;
         client->studio.audienceMask = setup->audience;
     }
     return client;
 }
 
-void BattleClient_Delete(BtlClient *client) {
+void BattleClient_Delete(BattleClient *client) {
     if (client->recorder != NULL) {
         BattleRecorder_Delete(client->recorder);
     }
@@ -987,87 +988,87 @@ void BattleClient_Delete(BtlClient *client) {
     GFL_HeapFree(client);
 }
 
-void BattleClient_SetForceQuit(BtlClient *client) {
+void BattleClient_SetForceQuit(BattleClient *client) {
     client->forceQuit = TRUE;
 }
 
-void *BattleClient_GetRecordData(BtlClient *client, u32 *size) {
+void *BattleClient_GetRecordData(BattleClient *client, u32 *size) {
     if (client->recorder != NULL) {
         return BattleRecorder_GetData(client->recorder, size);
     }
     return NULL;
 }
 
-void BattleClient_SetRecordPlayData(BtlClient *client, BattleRecordReader *reader) {
+void BattleClient_SetRecordPlayData(BattleClient *client, BattleRecordReader *reader) {
     client->clientType = BATTLE_CLIENT_TYPE_RECORD_PLAY;
     client->recordReader = reader;
     RecordPlayer_SetMaxChapter(&client->recordPlayer, BattleRecordReader_CountChapters(reader));
 }
 
-void BattleClient_SetViewCore(BtlClient *client, BtlvCore *viewCore) {
+void BattleClient_SetViewCore(BattleClient *client, BattleViewCore *viewCore) {
     client->viewCore = viewCore;
 }
 
-void BattleClient_SetCommandCheckServer(BtlClient *client, BtlServer *server) {
+void BattleClient_SetCommandCheckServer(BattleClient *client, BattleServer *server) {
     client->commandCheckServer = server;
     client->commandCheckEnable = TRUE;
 }
 
-BtlAdapter *BattleClient_GetAdapter(BtlClient *client) {
+BattleAdapter *BattleClient_GetAdapter(BattleClient *client) {
     return client->adapter;
 }
 
-BOOL BattleClient_Main(BtlClient *client) {
+BOOL BattleClient_Main(BattleClient *client) {
     return client->mainProc(client);
 }
 
-void BattleClient_StartChapterSkip(BtlClient *client, u32 chapter) {
+void BattleClient_StartChapterSkip(BattleClient *client, u32 chapter) {
     BattleRecordReader_Reset(client->recordReader);
     BattleAdapter_ClearSendCommand(client->adapter);
     RecordPlayer_StartSkip(&client->recordPlayer, chapter);
     BattleClient_SetMainProc(client, BattleClient_MainProcRecordPlay);
 }
 
-void BattleClient_EndChapterSkip(BtlClient *client) {
+void BattleClient_EndChapterSkip(BattleClient *client) {
     RecordPlayer_EndSkip(&client->recordPlayer);
     BattleClient_SetMainProc(client, BattleClient_MainProcNormal);
 }
 
-BOOL BattleClient_IsRecordPlay(BtlClient *client) {
+BOOL BattleClient_IsRecordPlay(BattleClient *client) {
     if (client->clientType == BATTLE_CLIENT_TYPE_RECORD_PLAY) {
         return TRUE;
     }
     return FALSE;
 }
 
-u16 BattleClient_GetRecordMaxChapter(BtlClient *client) {
+u16 BattleClient_GetRecordMaxChapter(BattleClient *client) {
     return client->recordPlayer.maxChapter;
 }
 
-BOOL BattleClient_IsChapterSkipping(BtlClient *client) {
+BOOL BattleClient_IsChapterSkipping(BattleClient *client) {
     if (client->mainProc == BattleClient_MainProcRecordPlay) {
         return TRUE;
     }
     return FALSE;
 }
 
-u32 BattleClient_GetFirstActionMove(BtlClient *client) {
+u32 BattleClient_GetFirstActionMove(BattleClient *client) {
     return client->actions[0].bits.move;
 }
 
-void BattleClient_AddShooterEnergy(BtlClient *client, u8 value) {
+void BattleClient_AddShooterEnergy(BattleClient *client, u8 value) {
     client->shooterEnergy += value;
     if (client->shooterEnergy > SHOOTER_ENERGY_MAX) {
         client->shooterEnergy = SHOOTER_ENERGY_MAX;
     }
 }
 
-static void BattleClient_SetMainProc(BtlClient *client, BOOL (*mainProc)(BtlClient *client)) {
+static void BattleClient_SetMainProc(BattleClient *client, BOOL (*mainProc)(BattleClient *client)) {
     client->mainProc = mainProc;
     client->mainSequence = 0;
 }
 
-static BOOL BattleClient_MainProcNormal(BtlClient *client) {
+static BOOL BattleClient_MainProcNormal(BattleClient *client) {
     RecordPlayer_Update(client, &client->recordPlayer);
     switch (client->mainSequence) {
     case CLIENT_MAIN_SEQUENCE_RECV_COMMAND: {
@@ -1169,7 +1170,7 @@ static BOOL BattleClient_MainProcNormal(BtlClient *client) {
     return FALSE;
 }
 
-static BOOL BattleClient_MainProcRecordPlay(BtlClient *client) {
+static BOOL BattleClient_MainProcRecordPlay(BattleClient *client) {
     RecordPlayer_Update(client, &client->recordPlayer);
     switch (client->mainSequence) {
     case CLIENT_SKIP_SEQUENCE_INIT:
@@ -1228,13 +1229,13 @@ static BOOL BattleClient_MainProcRecordPlay(BtlClient *client) {
     return FALSE;
 }
 
-static void BattleClient_SetDummyReturnData(BtlClient *client) {
+static void BattleClient_SetDummyReturnData(BattleClient *client) {
     client->dummyReturnData = 0;
     client->returnData = &client->dummyReturnData;
     client->returnDataSize = sizeof(client->dummyReturnData);
 }
 
-static BattleClientCommandProc BattleClient_GetCommandProc(BtlClient *client, u32 cmd, u32 *locksRecordPlay) {
+static BattleClientCommandProc BattleClient_GetCommandProc(BattleClient *client, u32 cmd, u32 *locksRecordPlay) {
     u32 i;
 
     for (i = 0; i < NELEMS(sCommandProcTable); i++) {
@@ -1248,11 +1249,11 @@ static BattleClientCommandProc BattleClient_GetCommandProc(BtlClient *client, u3
     return NULL;
 }
 
-void BattleClient_GetClientIDList(BtlClient *client, BattleClientIDList *list) {
+void BattleClient_GetClientIDList(BattleClient *client, BattleClientIDList *list) {
     *list = client->clientIdList;
 }
 
-BOOL BattleClient_IsGameTimeUp(BtlClient *client) {
+BOOL BattleClient_IsGameTimeUp(BattleClient *client) {
     if (client->clientType != BATTLE_CLIENT_TYPE_RECORD_PLAY) {
         if (client->gameLimitTime != 0) {
             return BattleViewEffect_IsTimeUp(BATTLE_VIEW_TIMER_BATTLE);
@@ -1262,7 +1263,7 @@ BOOL BattleClient_IsGameTimeUp(BtlClient *client) {
     return client->recordTimeUp;
 }
 
-BOOL BattleClient_IsRecordPlayCanceled(BtlClient *client) {
+BOOL BattleClient_IsRecordPlayCanceled(BattleClient *client) {
     return client->recordCanceled;
 }
 
@@ -1282,7 +1283,7 @@ enum {
     SETUP_VIEW_SEQUENCE_WAIT_START,
 };
 
-static BOOL BattleClient_SetupView(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_SetupView(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case SETUP_VIEW_SEQUENCE_START:
         if (BattleSetup_GetBattleType(client->mainModule) != BTL_TYPE_CAPTURE_DEMO) {
@@ -1317,7 +1318,7 @@ static BOOL BattleClient_SetupView(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL BattleClient_RecordPlaySetupView(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_RecordPlaySetupView(BattleClient *client, s32 *seq) {
     if (client->viewCore != NULL) {
         BOOL done = BattleClient_SetupView(client, seq);
 
@@ -1330,7 +1331,7 @@ static BOOL BattleClient_RecordPlaySetupView(BtlClient *client, s32 *seq) {
     return TRUE;
 }
 
-static void BattleClient_SaveFrontMonHp(BtlClient *client) {
+static void BattleClient_SaveFrontMonHp(BattleClient *client) {
     BattleMon *mon = BattleClient_GetSingleBattleFrontMon(client);
 
     if (mon != NULL) {
@@ -1338,7 +1339,7 @@ static void BattleClient_SaveFrontMonHp(BtlClient *client) {
     }
 }
 
-static u32 BattleClient_GetFrontMonHpLossRatio(BtlClient *client) {
+static u32 BattleClient_GetFrontMonHpLossRatio(BattleClient *client) {
     BattleMon *mon = BattleClient_GetSingleBattleFrontMon(client);
 
     if (mon != NULL) {
@@ -1352,7 +1353,7 @@ static u32 BattleClient_GetFrontMonHpLossRatio(BtlClient *client) {
     return 0;
 }
 
-static BattleMon *BattleClient_GetSingleBattleFrontMon(BtlClient *client) {
+static BattleMon *BattleClient_GetSingleBattleFrontMon(BattleClient *client) {
     if (BattleSetup_GetBattleStyle(client->mainModule) == 0 && !GetCommMode(client->mainModule)) {
         u8 pos = GetOpponentClientID(client->mainModule, client->clientId, 0);
 
@@ -1371,7 +1372,7 @@ enum {
     ROTATION_SEQUENCE_RETURN,
 };
 
-static BOOL BattleClient_PlayerSelectRotation(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_PlayerSelectRotation(BattleClient *client, s32 *seq) {
     u8 select;
 
     switch (*seq) {
@@ -1435,25 +1436,25 @@ static u8 BattleClient_PickRotation(u8 dir) {
     return dir;
 }
 
-static BOOL BattleClient_RecordPlaySelectRotation(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_RecordPlaySelectRotation(BattleClient *client, s32 *seq) {
     return TRUE;
 }
 
-static BOOL BattleClient_AISelectRotation(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_AISelectRotation(BattleClient *client, s32 *seq) {
     client->rotationDirection = BattleClient_PickRotation(client->rotationDirection);
     client->returnData = &client->rotationDirection;
     client->returnDataSize = 1;
     return TRUE;
 }
 
-static void BattleClient_StartCommandLimitTimer(BtlClient *client) {
+static void BattleClient_StartCommandLimitTimer(BattleClient *client) {
     if (client->commandLimitTime != 0) {
         BattleViewEffect_SetTimerVisible(BATTLE_VIEW_TIMER_COMMAND, 1, 1);
         client->commandLimitOver = FALSE;
     }
 }
 
-static BOOL CheckIfOverCommandLimit(BtlClient *client) {
+static BOOL CheckIfOverCommandLimit(BattleClient *client) {
     if (client->commandLimitTime != 0) {
         if (!client->commandLimitOver && BattleViewEffect_IsTimeUp(BATTLE_VIEW_TIMER_COMMAND)) {
             client->commandLimitOver = TRUE;
@@ -1463,7 +1464,7 @@ static BOOL CheckIfOverCommandLimit(BtlClient *client) {
     return FALSE;
 }
 
-static BOOL CheckActionSelectForceQuit(BtlClient *client, BattleClientCommandProc proc) {
+static BOOL CheckActionSelectForceQuit(BattleClient *client, BattleClientCommandProc proc) {
     if (CheckIfOverCommandLimit(client)) {
         if (proc != NULL) {
             BattleClient_SetSelectActorProc(client, proc);
@@ -1473,13 +1474,13 @@ static BOOL CheckActionSelectForceQuit(BtlClient *client, BattleClientCommandPro
     return FALSE;
 }
 
-static void BattleClient_HideCommandLimitTimer(BtlClient *client) {
+static void BattleClient_HideCommandLimitTimer(BattleClient *client) {
     if (client->commandLimitTime != 0) {
         BattleViewEffect_SetTimerVisible(BATTLE_VIEW_TIMER_COMMAND, 0, 0);
     }
 }
 
-static void BattleClient_SetActionPromptMessage(BtlClient *client, BattleMon *mon, BtlvStringParam *param) {
+static void BattleClient_SetActionPromptMessage(BattleClient *client, BattleMon *mon, BattleViewStringParam *param) {
     if (BattleSetup_GetBattleStyle(client->mainModule) != BTL_STYLE_ROTATION) {
         BattleView_StringParam_Setup(param, BATTLE_VIEW_STRING_STD, 0x45);
         BattleView_StringParam_AddArg(param, GetMonID(mon));
@@ -1491,12 +1492,12 @@ static void BattleClient_SetActionPromptMessage(BtlClient *client, BattleMon *mo
     }
 }
 
-static void BattleClient_SetSelectActorProc(BtlClient *client, BattleClientCommandProc proc) {
+static void BattleClient_SetSelectActorProc(BattleClient *client, BattleClientCommandProc proc) {
     client->selectActorProc = proc;
     client->selectActorSequence = 0;
 }
 
-static BOOL BattleClient_RunSelectActorProc(BtlClient *client) {
+static BOOL BattleClient_RunSelectActorProc(BattleClient *client) {
     return client->selectActorProc(client, &client->selectActorSequence);
 }
 
@@ -1507,8 +1508,8 @@ static s32 BattleClient_GetSelectSequence(void) {
     return sSelectSequence;
 }
 
-static u32 Studio_GetTurnMessageId(BtlClient *client) {
-    BtlSetup *setup = GetBattleSetupParam(client->mainModule);
+static u32 Studio_GetTurnMessageId(BattleClient *client) {
+    BattleSetup *setup = GetBattleSetupParam(client->mainModule);
     const BattleScriptedRules *rules = GetStudioRules(client->mainModule);
     u8 group = sGradeMessageGroups[setup->studioGrade];
     u32 messageId;
@@ -1533,11 +1534,11 @@ static u32 Studio_GetTurnMessageId(BtlClient *client) {
     return messageId;
 }
 
-static void Studio_SetLastChoiceResult(BtlClient *client, u32 value) {
+static void Studio_SetLastChoiceResult(BattleClient *client, u32 value) {
     client->studio.score.lastChoiceResult = value;
 }
 
-static BOOL BattleClient_PlayerSelectActionNormal(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_PlayerSelectActionNormal(BattleClient *client, s32 *seq) {
     sSelectSequence = *seq;
     switch (*seq) {
     case SELECT_ACTION_SEQUENCE_INIT:
@@ -1557,7 +1558,7 @@ static BOOL BattleClient_PlayerSelectActionNormal(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL BattleClient_PlayerSelectActionStudio(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_PlayerSelectActionStudio(BattleClient *client, s32 *seq) {
     sSelectSequence = *seq;
     switch (*seq) {
     case SELECT_ACTION_SEQUENCE_INIT:
@@ -1627,7 +1628,7 @@ static BOOL BattleClient_PlayerSelectActionStudio(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL BattleClient_PlayerSelectAction(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_PlayerSelectAction(BattleClient *client, s32 *seq) {
     if (GetStudioMode(client->mainModule) == BTL_STUDIO_MODE_FILM) {
         return BattleClient_PlayerSelectActionStudio(client, seq);
     }
@@ -1639,7 +1640,7 @@ static void Studio_SetSequence(BattleClientStudioWork *studio, u8 seq, u8 nextSe
     studio->nextSequence = nextSequence;
 }
 
-static BOOL Studio_PlayTurnMessages(BtlClient *client) {
+static BOOL Studio_PlayTurnMessages(BattleClient *client) {
     const BattleScriptedRules *rules = GetStudioRules(client->mainModule);
     s16 messageId;
 
@@ -1785,31 +1786,31 @@ static BOOL Studio_IsStateReached(const BattleScriptedRules *rules, BattleClient
     return TRUE;
 }
 
-static u32 Studio_GetSavedChoice(BtlClient *client, BattleClientStudioWork *studio) {
-    BtlSetup *setup = GetBattleSetup(client->mainModule);
+static u32 Studio_GetSavedChoice(BattleClient *client, BattleClientStudioWork *studio) {
+    BattleSetup *setup = GetBattleSetup(client->mainModule);
 
     return setup->studioChoices[client->studio.scene];
 }
 
-static void Studio_SaveChoice(BtlClient *client, s32 scene, u32 value) {
-    BtlSetup *setup = GetBattleSetup(client->mainModule);
+static void Studio_SaveChoice(BattleClient *client, s32 scene, u32 value) {
+    BattleSetup *setup = GetBattleSetup(client->mainModule);
 
     setup->studioChoices[scene] = value;
 }
 
-static u32 Studio_GetEnding(BtlClient *client) {
-    BtlSetup *setup = GetBattleSetup(client->mainModule);
+static u32 Studio_GetEnding(BattleClient *client) {
+    BattleSetup *setup = GetBattleSetup(client->mainModule);
 
     return setup->studioEnding;
 }
 
-static void Studio_SetEnding(BtlClient *client, u32 value) {
-    BtlSetup *setup = GetBattleSetup(client->mainModule);
+static void Studio_SetEnding(BattleClient *client, u32 value) {
+    BattleSetup *setup = GetBattleSetup(client->mainModule);
 
     setup->studioEnding = value;
 }
 
-static void Studio_DecideEnding(BtlClient *client, const BattleScriptedRules *rules, s32 scene) {
+static void Studio_DecideEnding(BattleClient *client, const BattleScriptedRules *rules, s32 scene) {
     if (GetStudioMode(client->mainModule) == BTL_STUDIO_MODE_FILM) {
         if (rules->badEndingScene == scene) {
             Studio_SetEnding(client, STUDIO_ENDING_HIT);
@@ -1821,13 +1822,13 @@ static void Studio_DecideEnding(BtlClient *client, const BattleScriptedRules *ru
     }
 }
 
-static void Studio_ScoreEndScene(BtlClient *client, const BattleScriptedRules *rules, s32 scene) {
+static void Studio_ScoreEndScene(BattleClient *client, const BattleScriptedRules *rules, s32 scene) {
     int type = rules->scenes[scene].turn;
 
     if (type == STUDIO_TURN_WINDOW || type == STUDIO_TURN_LOSE) {
         StudioScore_AddScenePoints(client, &client->studio.score, scene);
         if (GetStudioMode(client->mainModule) == BTL_STUDIO_MODE_PLAYBACK) {
-            BtlSetup *setup;
+            BattleSetup *setup;
 
             Studio_ReactToScenePoints(client->viewCore, &client->studio);
             setup = GetBattleSetup(client->mainModule);
@@ -1841,7 +1842,7 @@ static void Studio_ClearSceneTriggers(BattleClientStudioWork *studio) {
     studio->faintedSpecies = 0;
 }
 
-static void Studio_StartChoiceSelect(BtlClient *client, const BattleScriptedRules *rules,
+static void Studio_StartChoiceSelect(BattleClient *client, const BattleScriptedRules *rules,
                                      BattleClientStudioWork *studio) {
     s32 count = 0;
     s32 i;
@@ -1871,10 +1872,10 @@ static void Studio_FreeChoiceStringBufs(BattleClientStudioWork *studio) {
     }
 }
 
-static BOOL Studio_PlayScene(BtlClient *client) {
+static BOOL Studio_PlayScene(BattleClient *client) {
     const BattleScriptedRules *rules = GetStudioRules(client->mainModule);
     BattleStudioWork *result = GetStudioWork(client->mainModule);
-    PokewoodCutin *cutin = GetPokestarCutin(client->mainModule);
+    PokestarCutin *cutin = GetPokestarCutin(client->mainModule);
     s16 messageId;
 
     switch (client->studio.seq) {
@@ -2120,7 +2121,7 @@ static void Studio_SetStagingWait(BattleClientStudioWork *studio, u8 nextSequenc
 
 // The staging's steps, the transition table's next values: each starts a staging effect (an effect ID that no
 // constant names) and sets its bit of the state, 0 checks the state, 9 waits for the effect and 10 ends
-static BOOL Studio_UpdateStaging(const BattleScriptedRules *rules, BtlClient *client) {
+static BOOL Studio_UpdateStaging(const BattleScriptedRules *rules, BattleClient *client) {
     switch (client->studio.stagingSequence) {
     case 0:
         if (Studio_IsStateReached(rules, &client->studio)) {
@@ -2210,7 +2211,7 @@ enum {
     FIELD_SEQUENCE_END,
 };
 
-static BOOL Studio_ChangeField(BtlClient *client) {
+static BOOL Studio_ChangeField(BattleClient *client) {
     const BattleScriptedRules *rules = GetStudioRules(client->mainModule);
 
     switch (client->studio.seq) {
@@ -2255,7 +2256,7 @@ static BOOL Studio_ChangeField(BtlClient *client) {
     return FALSE;
 }
 
-static u32 Studio_GetResultMessageId(BtlClient *client, const BattleScriptedRules *rules, BtlSetup *setup) {
+static u32 Studio_GetResultMessageId(BattleClient *client, const BattleScriptedRules *rules, BattleSetup *setup) {
     u32 messageId;
     s32 scene =
         Studio_FindScene(rules, &client->studio, client->turnCount, GetScriptedRulesOutcome(client->mainModule));
@@ -2272,8 +2273,8 @@ static u32 Studio_GetResultMessageId(BtlClient *client, const BattleScriptedRule
     return messageId;
 }
 
-static BOOL Studio_ShowResult(BtlClient *client) {
-    BtlSetup *setup;
+static BOOL Studio_ShowResult(BattleClient *client) {
+    BattleSetup *setup;
     const BattleScriptedRules *rules;
 
     switch (client->studio.seq) {
@@ -2338,7 +2339,7 @@ static BOOL Studio_ShowResult(BtlClient *client) {
     return FALSE;
 }
 
-static BOOL RecordPlaySelectActionCore(BtlClient *client, s32 *seq, BOOL playStudioScene) {
+static BOOL RecordPlaySelectActionCore(BattleClient *client, s32 *seq, BOOL playStudioScene) {
     switch (*seq) {
     case RECORD_SELECT_SEQUENCE_READ: {
         u8 count;
@@ -2437,18 +2438,18 @@ static BOOL RecordPlaySelectActionCore(BtlClient *client, s32 *seq, BOOL playStu
     return FALSE;
 }
 
-static BOOL RecordPlaySelectAction(BtlClient *client, s32 *seq) {
+static BOOL RecordPlaySelectAction(BattleClient *client, s32 *seq) {
     return RecordPlaySelectActionCore(client, seq, TRUE);
 }
 
-static void SetNullReturnAction(BtlClient *client) {
+static void SetNullReturnAction(BattleClient *client) {
     client->procAction = &client->actions[0];
     BattleAction_SetNull(client->procAction);
     client->returnData = client->procAction;
     client->returnDataSize = 4;
 }
 
-static BOOL BattleClient_ActionSelectInit(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionSelectInit(BattleClient *client, s32 *seq) {
     u32 i;
 
     client->procActionIdx = 0;
@@ -2472,7 +2473,7 @@ static BOOL BattleClient_ActionSelectInit(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static void BattleClient_ShowSelectMessage(BtlClient *client, const BtlvStringParam *param) {
+static void BattleClient_ShowSelectMessage(BattleClient *client, const BattleViewStringParam *param) {
     BattleViewCore_StartMessage(client->viewCore, param);
     client->forceActionMessage = TRUE;
 }
@@ -2485,7 +2486,7 @@ enum {
     FORCE_QUIT_SEQUENCE_RETURN,
 };
 
-static BOOL BattleClient_ActionForceQuit(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionForceQuit(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case FORCE_QUIT_SEQUENCE_NOTIFY:
         BattleClientCommand_ForceQuitInputNotify(client->viewCore);
@@ -2523,7 +2524,7 @@ static BOOL BattleClient_ActionForceQuit(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL BattleClient_ActionSelectRoot(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionSelectRoot(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case ROOT_SEQUENCE_INIT:
         client->procMon = PokemonCon_GetClientPartyMon(client->pokemonCon, client->clientId, client->procActionIdx);
@@ -2657,7 +2658,7 @@ enum {
     TRAINER_HINT_SEQUENCE_END,
 };
 
-static BOOL BattleClient_ActionTrainerHint(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionTrainerHint(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case TRAINER_HINT_SEQUENCE_START: {
         u8 clientId = GetPlayerOpponentClientID(client->mainModule, 0);
@@ -2701,7 +2702,7 @@ static BOOL BattleClient_ActionTrainerHint(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *messageId) {
+static BOOL CheckTrainerHintMessage(BattleClient *client, u16 *messageId) {
     static const u16 sTrainerHintMsgs[4] = { 0x12, 0x11, 0x13, 0x14 };
     u32 i;
     u8 clientId;
@@ -2777,7 +2778,7 @@ static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *messageId) {
     return FALSE;
 }
 
-static BOOL BattleClient_ActionSelectFight(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionSelectFight(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case FIGHT_SEQUENCE_INIT:
         if (BattleSetup_GetBattleStyle(client->mainModule) != BTL_STYLE_ROTATION) {
@@ -2881,7 +2882,7 @@ static BOOL BattleClient_ActionSelectFight(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static void SetupRotationSelectParam(BtlClient *client, BtlvSelectTargetParam *param) {
+static void SetupRotationSelectParam(BattleClient *client, BattleViewSelectTargetParam *param) {
     u32 i;
     u32 j;
 
@@ -2911,7 +2912,7 @@ enum {
     MOVE_INFO_SEQUENCE_WAIT_QUIT,
 };
 
-static BOOL BattleClient_ActionViewMoveInfo(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionViewMoveInfo(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case MOVE_INFO_SEQUENCE_START:
         BattleClientCommand_StartMoveInfoView(client->viewCore, client->moveInfoPosition, client->moveInfoIdx);
@@ -2943,7 +2944,7 @@ enum {
     POKEMON_LIST_SEQUENCE_WAIT_QUIT,
 };
 
-static BOOL BattleClient_ActionSwitchPokemon(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionSwitchPokemon(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case POKEMON_LIST_SEQUENCE_START: {
         u16 trapAbility;
@@ -2992,7 +2993,7 @@ enum {
     ITEM_SEQUENCE_WAIT_QUIT,
 };
 
-static BOOL BattleClient_ActionSelectItem(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionSelectItem(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case ITEM_SEQUENCE_START: {
         u8 cost = shooterWork_GetTotalCost(client);
@@ -3050,7 +3051,7 @@ enum {
     SCRIPT_SEQUENCE_WAIT_QUIT,
 };
 
-static BOOL BattleClient_ActionViewScript(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionViewScript(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case SCRIPT_SEQUENCE_START:
         BattleViewCore_StartScenario(client->viewCore, client->turnCount);
@@ -3081,7 +3082,7 @@ enum {
     CHOICE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ActionSelectStudioChoice(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionSelectStudioChoice(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case CHOICE_SEQUENCE_START:
         BattleViewCore_StartChoice(client->viewCore);
@@ -3096,7 +3097,7 @@ static BOOL BattleClient_ActionSelectStudioChoice(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL IsPokemonBallTargetHiding(BtlClient *client) {
+static BOOL IsPokemonBallTargetHiding(BattleClient *client) {
     if (BattleSetup_GetBattleType(client->mainModule) == 0) {
         BattleParty *party = GetClientParty(client->pokemonCon, 1);
         u32 numberMons = GetNumberMonsInParty(party);
@@ -3126,7 +3127,7 @@ static BOOL IsPokemonBallTargetHiding(BtlClient *client) {
     return FALSE;
 }
 
-static BOOL BattleClient_ActionSelectEscape(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionSelectEscape(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case ESCAPE_SEQUENCE_INIT: {
         u16 trapAbility;
@@ -3214,7 +3215,7 @@ enum {
     AUTO_REST_SEQUENCE_NEXT,
 };
 
-static BOOL BattleClient_ActionSelectAutoRest(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionSelectAutoRest(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case AUTO_REST_SEQUENCE_RESET:
         BattleViewCore_ResetScreen(client->viewCore);
@@ -3258,7 +3259,7 @@ enum {
     FINISH_SEQUENCE_WAIT_EFFECT,
 };
 
-static BOOL BattleClient_ActionSelectFinish(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ActionSelectFinish(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case FINISH_SEQUENCE_INIT:
         selectItemWork_Quit(client);
@@ -3288,21 +3289,21 @@ static BOOL BattleClient_ActionSelectFinish(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static void selectItemWork_Init(BtlClient *client) {
+static void selectItemWork_Init(BattleClient *client) {
     u32 i;
     for (i = 0; i < 3; i++) {
         client->reservedItems[i] = 0;
     }
 }
 
-static void selectItemWork_Reserve(BtlClient *client, u8 index, u16 item) {
+static void selectItemWork_Reserve(BattleClient *client, u8 index, u16 item) {
     if (client->bagMode == BATTLE_BAG_MODE_NORMAL && client->clientId == GetPlayerClientID(client->mainModule)) {
         client->reservedItems[index] = item;
         BattleClient_SubItem(client->mainModule, client->clientId, item);
     }
 }
 
-static void selectItemWork_Restore(BtlClient *client, u8 index) {
+static void selectItemWork_Restore(BattleClient *client, u8 index) {
     if (client->bagMode == BATTLE_BAG_MODE_NORMAL && client->clientId == GetPlayerClientID(client->mainModule)) {
         u16 item = client->reservedItems[index];
         if (item != 0) {
@@ -3312,7 +3313,7 @@ static void selectItemWork_Restore(BtlClient *client, u8 index) {
     }
 }
 
-static void selectItemWork_Quit(BtlClient *client) {
+static void selectItemWork_Quit(BattleClient *client) {
     u32 i;
     if (client->bagMode == BATTLE_BAG_MODE_NORMAL) {
         for (i = 0; i < 3; i++) {
@@ -3321,19 +3322,19 @@ static void selectItemWork_Quit(BtlClient *client) {
     }
 }
 
-static void shooterWork_Init(BtlClient *client) {
+static void shooterWork_Init(BattleClient *client) {
     MI_CpuFill8(client->shooterCost, 0, 3);
 }
 
-static void shooterWork_SetCost(BtlClient *client, u8 index, u8 cost) {
+static void shooterWork_SetCost(BattleClient *client, u8 index, u8 cost) {
     client->shooterCost[index] = cost;
 }
 
-static u8 shooterWork_GetCost(BtlClient *client, u8 index) {
+static u8 shooterWork_GetCost(BattleClient *client, u8 index) {
     return client->shooterCost[index];
 }
 
-static u8 shooterWork_GetTotalCost(BtlClient *client) {
+static u8 shooterWork_GetTotalCost(BattleClient *client) {
     u32 i;
     u32 total = 0;
     for (i = 0; i < client->procActionIdx; i++) {
@@ -3342,7 +3343,7 @@ static u8 shooterWork_GetTotalCost(BtlClient *client) {
     return total;
 }
 
-static BOOL AutoSelectAction(BtlClient *client, BattleMon *mon, BattleAction *action) {
+static BOOL AutoSelectAction(BattleClient *client, BattleMon *mon, BattleAction *action) {
     if (IsFainted(mon)) {
         if (action != NULL) {
             BattleAction_SetNull(action);
@@ -3376,7 +3377,7 @@ static BOOL AutoSelectAction(BtlClient *client, BattleMon *mon, BattleAction *ac
     return FALSE;
 }
 
-static BOOL CheckForSelectableMove(BtlClient *client, BattleMon *mon, BattleAction *action) {
+static BOOL CheckForSelectableMove(BattleClient *client, BattleMon *mon, BattleAction *action) {
     u8 moveCount = GetBattleMonMoveCount(mon);
     u32 selectable = 0;
     u32 i;
@@ -3392,13 +3393,13 @@ static BOOL CheckForSelectableMove(BtlClient *client, BattleMon *mon, BattleActi
     return FALSE;
 }
 
-static void SetStruggleAction(BattleAction *action, BtlClient *client, BattleMon *mon) {
+static void SetStruggleAction(BattleAction *action, BattleClient *client, BattleMon *mon) {
     u8 target =
         DecideMoveTargetAutoForClient(client->mainModule, client->pokemonCon, mon, MOVE_STRUGGLE, &client->targetRand);
     BattleAction_SetFightParam(action, MOVE_STRUGGLE, target);
 }
 
-static BOOL IsUnselectableMove(BtlClient *client, BattleMon *mon, u16 move, BtlvStringParam *param) {
+static BOOL IsUnselectableMove(BattleClient *client, BattleMon *mon, u16 move, BattleViewStringParam *param) {
     if (move == MOVE_STRUGGLE) {
         return FALSE;
     }
@@ -3478,7 +3479,7 @@ static BOOL IsUnselectableMove(BtlClient *client, BattleMon *mon, u16 move, Btlv
 }
 
 // Marks each of the mon's moves selectable, and returns the first selectable slot, or MOVE_SLOT_NONE
-static u8 StoreSelectableMoveFlag(BtlClient *client, BattleMon *mon, u8 *selectable) {
+static u8 StoreSelectableMoveFlag(BattleClient *client, BattleMon *mon, u8 *selectable) {
     u8 moveCount = GetBattleMonMoveCount(mon);
     u8 first = MOVE_SLOT_NONE;
     u8 i;
@@ -3498,7 +3499,7 @@ static u8 StoreSelectableMoveFlag(BtlClient *client, BattleMon *mon, u8 *selecta
     return first;
 }
 
-static BOOL CanMonUseHeldItem(BtlClient *client, BattleMon *mon) {
+static BOOL CanMonUseHeldItem(BattleClient *client, BattleMon *mon) {
     if (CheckFieldEffect(client->field, 7)) {
         return FALSE;
     }
@@ -3511,7 +3512,7 @@ static BOOL CanMonUseHeldItem(BtlClient *client, BattleMon *mon) {
     return FALSE;
 }
 
-static u32 CanMonSwitch(BtlClient *client, BattleMon *mon, u8 *trapMonId, u16 *trapAbility) {
+static u32 CanMonSwitch(BattleClient *client, BattleMon *mon, u8 *trapMonId, u16 *trapAbility) {
     u32 result;
     if (CanMonUseHeldItem(client, mon) && GetBattleMonHeldItem(mon) == ITEM_SHED_SHELL) {
         return TRAP_NONE;
@@ -3525,7 +3526,7 @@ static u32 CanMonSwitch(BtlClient *client, BattleMon *mon, u8 *trapMonId, u16 *t
     return result;
 }
 
-static u32 CheckEscapeBlocked(BtlClient *client, u8 *trapMonId, u16 *trapAbility) {
+static u32 CheckEscapeBlocked(BattleClient *client, u8 *trapMonId, u16 *trapAbility) {
     u32 i;
     for (i = 0; i < client->numberCoverPosition; i++) {
         BattleMon *mon = GetBattleMonFromParty(client->party, i);
@@ -3547,7 +3548,7 @@ static u32 CheckEscapeBlocked(BtlClient *client, u8 *trapMonId, u16 *trapAbility
     return TRAP_NONE;
 }
 
-static u32 IsMonTrapped(BtlClient *client, BattleMon *mon, u8 *trapMonId, u16 *trapAbility) {
+static u32 IsMonTrapped(BattleClient *client, BattleMon *mon, u8 *trapMonId, u16 *trapAbility) {
     u8 monIds[4];
     u8 count = ExpandPositionFlagsToMonIDs(
         client->mainModule, client->pokemonCon,
@@ -3585,14 +3586,14 @@ static u32 IsMonTrapped(BtlClient *client, BattleMon *mon, u8 *trapMonId, u16 *t
     return TRAP_NONE;
 }
 
-static BOOL DoesMonHaveShadowTag(BtlClient *client, BattleMon *mon) {
+static BOOL DoesMonHaveShadowTag(BattleClient *client, BattleMon *mon) {
     if (GetBattleMonStat(mon, BATTLEMON_EFFECTIVE_ABILITY) != ABILITY_SHADOW_TAG) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL IsMonTrappedByArenaTrap(BtlClient *client, BattleMon *mon) {
+static BOOL IsMonTrappedByArenaTrap(BattleClient *client, BattleMon *mon) {
     BOOL canUseItem = CanMonUseHeldItem(client, mon);
     if (CheckFieldEffect(client->field, FIELD_CONDITION_GRAVITY)) {
         return TRUE;
@@ -3624,21 +3625,21 @@ static BOOL IsMonTrappedByArenaTrap(BtlClient *client, BattleMon *mon) {
     return TRUE;
 }
 
-static BOOL IsMonSteelType(BtlClient *client, BattleMon *mon) {
+static BOOL IsMonSteelType(BattleClient *client, BattleMon *mon) {
     if (DoesMonHaveType(mon, TYPE_STEEL)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void ClearAISwitchReserved(BtlClient *client) {
+static void ClearAISwitchReserved(BattleClient *client) {
     u32 i;
     for (i = 0; i < 6; i++) {
         client->aiSwitchReserved[i] = -1;
     }
 }
 
-static BOOL IsAISwitchReserved(BtlClient *client, u8 slot) {
+static BOOL IsAISwitchReserved(BattleClient *client, u8 slot) {
     u32 i;
     for (i = 0; i < 6; i++) {
         if (slot == client->aiSwitchReserved[i]) {
@@ -3648,13 +3649,13 @@ static BOOL IsAISwitchReserved(BtlClient *client, u8 slot) {
     return FALSE;
 }
 
-static void ReserveAISwitch(BtlClient *client, u8 index, u8 slot) {
+static void ReserveAISwitch(BattleClient *client, u8 index, u8 slot) {
     if (index < 6) {
         client->aiSwitchReserved[index] = slot;
     }
 }
 
-static BOOL AISwitchChecks(BtlClient *client, BattleMon *mon, u8 index, u8 *slot) {
+static BOOL AISwitchChecks(BattleClient *client, BattleMon *mon, u8 index, u8 *slot) {
     // The party slot to switch to, or PARTY_SIZE before a check picks one
     u8 switchTo = PARTY_SIZE;
     u8 trapMonId;
@@ -3715,7 +3716,7 @@ static BOOL AISwitchChecks(BtlClient *client, BattleMon *mon, u8 index, u8 *slot
     return TRUE;
 }
 
-static BattleMon *PickRandomOpponent(BtlClient *client, u8 pos) {
+static BattleMon *PickRandomOpponent(BattleClient *client, u8 pos) {
     u8 monIds[4];
     u8 count = ExpandPositionFlagsToMonIDs(client->mainModule, client->pokemonCon,
                                            BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_FOES, pos), monIds);
@@ -3726,7 +3727,7 @@ static BattleMon *PickRandomOpponent(BtlClient *client, u8 pos) {
     return NULL;
 }
 
-static BOOL ShouldSwitchIfPerishSongLastTurn(BtlClient *client, BattleMon *mon) {
+static BOOL ShouldSwitchIfPerishSongLastTurn(BattleClient *client, BattleMon *mon) {
     if (CheckCondition(mon, CONDITION_PERISH_SONG)) {
         BattleConditionCont cont = GetConditionContinuationParam(mon, CONDITION_PERISH_SONG);
         u8 turns = Condition_GetTurns(cont);
@@ -3738,7 +3739,7 @@ static BOOL ShouldSwitchIfPerishSongLastTurn(BtlClient *client, BattleMon *mon) 
     return FALSE;
 }
 
-static BOOL ShouldSwitchIfWonderGuard(BtlClient *client, BattleMon *mon, BattleMon *target) {
+static BOOL ShouldSwitchIfWonderGuard(BattleClient *client, BattleMon *mon, BattleMon *target) {
     if (BattleSetup_GetBattleStyle(client->mainModule) != BTL_STYLE_SINGLE) {
         return FALSE;
     }
@@ -3751,7 +3752,7 @@ static BOOL ShouldSwitchIfWonderGuard(BtlClient *client, BattleMon *mon, BattleM
     return FALSE;
 }
 
-static BOOL ShouldSwitchIfNoEffectiveMoves(BtlClient *client, BattleMon *mon, BattleMon *target) {
+static BOOL ShouldSwitchIfNoEffectiveMoves(BattleClient *client, BattleMon *mon, BattleMon *target) {
     PokemonTypePair targetType = GetPokemonType(target);
     u8 moveCount = GetBattleMonMoveCount(mon);
     u32 i;
@@ -3780,7 +3781,7 @@ static BOOL ShouldSwitchIfNoEffectiveMoves(BtlClient *client, BattleMon *mon, Ba
     return FALSE;
 }
 
-static BOOL ShouldSwitchIfChoicedIntoIneffectiveMove(BtlClient *client, BattleMon *mon, BattleMon *target) {
+static BOOL ShouldSwitchIfChoicedIntoIneffectiveMove(BattleClient *client, BattleMon *mon, BattleMon *target) {
     if (CheckCondition(mon, CONDITION_CHOICE_LOCK)) {
         BattleConditionCont cont = GetConditionContinuationParam(mon, CONDITION_CHOICE_LOCK);
         u16 move = Condition_GetParam(cont);
@@ -3810,7 +3811,7 @@ static BOOL ShouldSwitchIfChoicedIntoIneffectiveMove(BtlClient *client, BattleMo
     return FALSE;
 }
 
-static BOOL ShouldSwitchIfTypeAbsorbingAbility(BtlClient *client, BattleMon *mon, BattleMon *target, u8 *slot) {
+static BOOL ShouldSwitchIfTypeAbsorbingAbility(BattleClient *client, BattleMon *mon, BattleMon *target, u8 *slot) {
     BattleMonDamageRecord record;
     u8 found;
     u32 i;
@@ -3841,7 +3842,7 @@ static BOOL ShouldSwitchIfTypeAbsorbingAbility(BtlClient *client, BattleMon *mon
     return FALSE;
 }
 
-static BOOL ShouldSwitchIfAsleepWithNaturalCure(BtlClient *client, BattleMon *mon, u8 *slot) {
+static BOOL ShouldSwitchIfAsleepWithNaturalCure(BattleClient *client, BattleMon *mon, u8 *slot) {
     BattleMonDamageRecord record;
     u8 found;
 
@@ -3863,7 +3864,7 @@ static BOOL ShouldSwitchIfAsleepWithNaturalCure(BtlClient *client, BattleMon *mo
     return FALSE;
 }
 
-static BOOL FinalSwitchChecks(BtlClient *client, BattleMon *mon, BattleMon *target, u8 *slot) {
+static BOOL FinalSwitchChecks(BattleClient *client, BattleMon *mon, BattleMon *target, u8 *slot) {
     BattleMonDamageRecord record;
     u32 stages;
     u32 stat;
@@ -3908,7 +3909,7 @@ static BOOL FinalSwitchChecks(BtlClient *client, BattleMon *mon, BattleMon *targ
     return FALSE;
 }
 
-static BOOL CheckMonsForTypeAbsorbingAbility(BtlClient *client, u16 ability, u8 *slot) {
+static BOOL CheckMonsForTypeAbsorbingAbility(BattleClient *client, u16 ability, u8 *slot) {
     u32 numberMons = GetNumberMonsInParty(client->party);
     u32 i;
     for (i = GetNumberMonsOnField(BattleSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
@@ -3924,7 +3925,7 @@ static BOOL CheckMonsForTypeAbsorbingAbility(BtlClient *client, u16 ability, u8 
     return FALSE;
 }
 
-static BOOL CheckIfMonToSwitchToWithSEMove(BtlClient *client, BattleMon *target, s32 minEffectiveness) {
+static BOOL CheckIfMonToSwitchToWithSEMove(BattleClient *client, BattleMon *target, s32 minEffectiveness) {
     u32 numberMons = GetNumberMonsInParty(client->party);
     u32 i;
     for (i = GetNumberMonsOnField(BattleSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
@@ -3937,18 +3938,18 @@ static BOOL CheckIfMonToSwitchToWithSEMove(BtlClient *client, BattleMon *target,
     return FALSE;
 }
 
-static inline void SetReturnData(BtlClient *client, const void *data, u32 size) {
+static inline void SetReturnData(BattleClient *client, const void *data, u32 size) {
     client->returnData = data;
     client->returnDataSize = size;
 }
 
 // The party mon at an index; the index is wider than GetBattleMonFromParty's, which narrows it at each call
-static inline BattleMon *GetPartyMonAt(BtlClient *client, u32 idx) {
+static inline BattleMon *GetPartyMonAt(BattleClient *client, u32 idx) {
     return GetBattleMonFromParty(client->party, idx);
 }
 
 // Finds a party mon in the back that takes at most maxEffect from moveType
-static BOOL FindPartyMonResistingType(BtlClient *client, u8 moveType, s32 maxEffect, u8 *partyIdx) {
+static BOOL FindPartyMonResistingType(BattleClient *client, u8 moveType, s32 maxEffect, u8 *partyIdx) {
     u8 count = GetNumberMonsInParty(client->party);
     u32 i;
     BattleMon *mon;
@@ -3967,7 +3968,8 @@ static BOOL FindPartyMonResistingType(BtlClient *client, u8 moveType, s32 maxEff
     return FALSE;
 }
 
-static BOOL DoesMonHaveSuperEffectiveMove(BtlClient *client, BattleMon *attacker, BattleMon *defender, s32 minEffect) {
+static BOOL DoesMonHaveSuperEffectiveMove(BattleClient *client, BattleMon *attacker, BattleMon *defender,
+                                          s32 minEffect) {
     PokemonTypePair types;
     u8 moveCount;
     u32 i;
@@ -3989,7 +3991,7 @@ static BOOL DoesMonHaveSuperEffectiveMove(BtlClient *client, BattleMon *attacker
 }
 
 // Picks a rotation position to rotate to at random among the ones whose mon can fight, or 1 to stay
-static u8 AIPickRotationPosition(BtlClient *client) {
+static u8 AIPickRotationPosition(BattleClient *client) {
     u8 positions[3];
     u32 count = 1;
 
@@ -4006,7 +4008,7 @@ static u8 AIPickRotationPosition(BtlClient *client) {
     return 1;
 }
 
-static BOOL AISelectAction(BtlClient *client, s32 *seq) {
+static BOOL AISelectAction(BattleClient *client, s32 *seq) {
     u8 usableMoves[4];
     u8 partyIdx;
     u16 item;
@@ -4123,7 +4125,7 @@ static BOOL AISelectAction(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static u8 GetNumberBattleReadyPartyMons(BtlClient *client, u8 *list) {
+static u8 GetNumberBattleReadyPartyMons(BattleClient *client, u8 *list) {
     u8 num;
     u8 count = GetNumberMonsInParty(client->party);
     u8 i = GetNumberMonsOnField(BattleSetup_GetBattleStyle(client->mainModule), client->numberCoverPosition);
@@ -4140,7 +4142,7 @@ static u8 GetNumberBattleReadyPartyMons(BtlClient *client, u8 *list) {
     return num;
 }
 
-static void PickBestMonToSwitchInto(BtlClient *client, u8 *list, u8 count, BattleMon *defender) {
+static void PickBestMonToSwitchInto(BattleClient *client, u8 *list, u8 count, BattleMon *defender) {
     u16 power[6];
     PokemonTypePair types;
     u8 i;
@@ -4208,14 +4210,14 @@ static void PickBestMonToSwitchInto(BtlClient *client, u8 *list, u8 count, Battl
     }
 }
 
-static void BattleClient_SetupPokemonSelect(BtlClient *client, u8 mode, u8 count, BtlvPokeListCmd *cmd,
-                                            BtlvPokeSelectParam *select) {
+static void BattleClient_SetupPokemonSelect(BattleClient *client, u8 mode, u8 count, BattleViewPokemonListCommand *cmd,
+                                            BattleViewPokemonSelectParam *select) {
     PokemonListCommand_Init(cmd, client->party, count, mode);
     PokemonListCommand_SetCoverSlots(cmd, client->numberCoverPosition);
     PokemonSelect_Init(select, cmd);
 }
 
-static void BattleClient_SetSelectedChangeActions(BtlClient *client, const BtlvPokeSelectParam *select) {
+static void BattleClient_SetSelectedChangeActions(BattleClient *client, const BattleViewPokemonSelectParam *select) {
     u8 i;
 
     for (i = 0; i < select->count; i++) {
@@ -4225,7 +4227,7 @@ static void BattleClient_SetSelectedChangeActions(BtlClient *client, const BtlvP
     client->returnDataSize = select->count * sizeof(BattleAction);
 }
 
-static void BattleClient_SetAutoChangeActions(BtlClient *client) {
+static void BattleClient_SetAutoChangeActions(BattleClient *client) {
     u8 start;
     u8 num = 0;
     u8 partyCount = GetNumberMonsInParty(client->party);
@@ -4250,7 +4252,7 @@ static void BattleClient_SetAutoChangeActions(BtlClient *client) {
 }
 
 // Collects the positions in the server's request that belong to this client
-static u8 CollectOwnChangePositions(BtlClient *client, u8 *positions) {
+static u8 CollectOwnChangePositions(BattleClient *client, u8 *positions) {
     const u8 *data;
     u8 size = BattleAdapter_GetRecvData(client->adapter, (const void **)&data);
     u32 i;
@@ -4271,7 +4273,7 @@ enum {
     NEXT_POKEMON_SEQUENCE_WAIT_ANSWER,
 };
 
-static BOOL BattleClient_PlayerConfirmUseNextPokemon(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_PlayerConfirmUseNextPokemon(BattleClient *client, s32 *seq) {
     u32 result;
     u8 yes;
 
@@ -4298,16 +4300,16 @@ static BOOL BattleClient_PlayerConfirmUseNextPokemon(BtlClient *client, s32 *seq
     return FALSE;
 }
 
-static BOOL BattleClient_PlayerSelectChangePokemonFainted(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_PlayerSelectChangePokemonFainted(BattleClient *client, s32 *seq) {
     return PlayerSelectChangePokemon(client, seq, BATTLE_PARTY_LIST_MODE_FAINTED);
 }
 
-static BOOL BattleClient_PlayerSelectChangePokemonMidTurn(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_PlayerSelectChangePokemonMidTurn(BattleClient *client, s32 *seq) {
     return PlayerSelectChangePokemon(client, seq, BATTLE_PARTY_LIST_MODE_MID_TURN);
 }
 
 // The AI's choice of the mons to send out
-static BOOL AISelectChangePokemon(BtlClient *client, s32 *seq) {
+static BOOL AISelectChangePokemon(BattleClient *client, s32 *seq) {
     u8 list[6];
     u8 idx;
     u8 clientId;
@@ -4364,12 +4366,12 @@ static BOOL AISelectChangePokemon(BtlClient *client, s32 *seq) {
     return TRUE;
 }
 
-static BOOL BattleClient_RecordPlaySelectChangePokemon(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_RecordPlaySelectChangePokemon(BattleClient *client, s32 *seq) {
     return RecordPlaySelectActionCore(client, seq, FALSE);
 }
 
 // The player's choice of the mons to send out
-static BOOL PlayerSelectChangePokemon(BtlClient *client, s32 *seq, u8 mode) {
+static BOOL PlayerSelectChangePokemon(BattleClient *client, s32 *seq, u8 mode) {
     u8 list[6];
     u8 clientId;
     u8 idx;
@@ -4466,7 +4468,7 @@ static BOOL PlayerSelectChangePokemon(BtlClient *client, s32 *seq, u8 mode) {
     return FALSE;
 }
 
-static BOOL IsRotationFrontFainted(BtlClient *client) {
+static BOOL IsRotationFrontFainted(BattleClient *client) {
     if (BattleSetup_GetBattleStyle(client->mainModule) == BTL_STYLE_ROTATION &&
         IsFainted(GetBattleMonFromParty(client->party, 0))) {
         return TRUE;
@@ -4475,7 +4477,7 @@ static BOOL IsRotationFrontFainted(BtlClient *client) {
 }
 
 // Rotates to the first position whose mon can fight, returning the action's size, or 0 when none can
-static u32 RotateToLivingMon(BtlClient *client, BattleAction *action) {
+static u32 RotateToLivingMon(BattleClient *client, BattleAction *action) {
     if (!IsFainted(GetPartyMonAt(client, GetRotationInSlot(2)))) {
         BattleAction_SetRotationParam(action, 2);
         return sizeof(BattleAction);
@@ -4487,7 +4489,7 @@ static u32 RotateToLivingMon(BtlClient *client, BattleAction *action) {
     return 0;
 }
 
-static BOOL BattleClient_PlayerConfirmShiftSwitch(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_PlayerConfirmShiftSwitch(BattleClient *client, s32 *seq) {
     const u8 *data;
     u32 result;
     u8 partyIdx;
@@ -4551,7 +4553,7 @@ static BOOL BattleClient_PlayerConfirmShiftSwitch(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL BattleClient_StoreRecordData(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_StoreRecordData(BattleClient *client, s32 *seq) {
     const void *data;
     u16 size = BattleAdapter_GetRecvData(client->adapter, &data);
 
@@ -4565,7 +4567,7 @@ static BOOL BattleClient_StoreRecordData(BtlClient *client, s32 *seq) {
     return TRUE;
 }
 
-static BOOL BattleClient_RecordPlayExitCommBattle(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_RecordPlayExitCommBattle(BattleClient *client, s32 *seq) {
     if (client->viewCore != NULL) {
         return BattleClient_ExitCommBattle(client, seq);
     }
@@ -4581,7 +4583,7 @@ enum {
     EXIT_COMM_SEQUENCE_WAIT_BGM_FADE,
 };
 
-static BOOL BattleClient_ExitCommBattle(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ExitCommBattle(BattleClient *client, s32 *seq) {
     u32 name;
     u32 result;
     u8 isMulti;
@@ -4644,7 +4646,7 @@ static BOOL BattleClient_ExitCommBattle(BtlClient *client, s32 *seq) {
 }
 
 // The battle's result for this client's side: a result for the other side is flipped
-static u32 GetBattleResultForClient(BtlClient *client) {
+static u32 GetBattleResultForClient(BattleClient *client) {
     const u16 *data;
 
     BattleAdapter_GetRecvData(client->adapter, (const void **)&data);
@@ -4663,19 +4665,19 @@ static u32 GetBattleResultForClient(BtlClient *client) {
     return data[1];
 }
 
-static BOOL BattleClient_RecordPlayExitTrainerBattle(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_RecordPlayExitTrainerBattle(BattleClient *client, s32 *seq) {
     if (client->viewCore != NULL) {
         return BattleClient_ExitTrainerBattle(client, seq);
     }
     return TRUE;
 }
 
-static BOOL BattleClient_ExitTrainerBattle(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ExitTrainerBattle(BattleClient *client, s32 *seq) {
     u32 name1;
     u32 name2;
     u32 result;
     u32 value;
-    BtlSetup *setup;
+    BattleSetup *setup;
     BattleScriptedRules *rules;
     u32 score;
 
@@ -4854,7 +4856,7 @@ static BOOL BattleClient_ExitTrainerBattle(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL BattleClient_RecordPlayExitFacilityBattle(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_RecordPlayExitFacilityBattle(BattleClient *client, s32 *seq) {
     if (client->viewCore != NULL) {
         return BattleClient_ExitFacilityBattle(client, seq);
     }
@@ -4871,7 +4873,7 @@ enum {
     EXIT_FACILITY_SEQUENCE_WAIT_SECOND_MESSAGE,
 };
 
-static BOOL BattleClient_ExitFacilityBattle(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ExitFacilityBattle(BattleClient *client, s32 *seq) {
     u32 result;
 
     switch (*seq) {
@@ -4938,10 +4940,10 @@ static BOOL BattleClient_ExitFacilityBattle(BtlClient *client, s32 *seq) {
 }
 
 // Shows a trainer's win or lose message: their easy chat sentence if they have one, else their trainer data's message
-static void ShowTrainerWinLoseMessage(BtlClient *client, u32 result, u8 which) {
+static void ShowTrainerWinLoseMessage(BattleClient *client, u32 result, u8 which) {
     u8 clientId = GetPlayerOpponentClientID(client->mainModule, which);
-    const PMSData *sentence = GetClientTrainerMessage(client->mainModule, clientId, result);
-    StrBuf *str;
+    const EasyChatData *sentence = GetClientTrainerMessage(client->mainModule, clientId, result);
+    StringBuf *str;
     u16 trainerId;
 
     if (sentence != NULL && EasyChatData_IsNotEmpty(sentence)) {
@@ -4965,7 +4967,7 @@ enum {
     WILD_WINDOW_SEQUENCE_WAIT_MESSAGE,
 };
 
-static BOOL BattleClient_ExitWildBattleWin(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ExitWildBattleWin(BattleClient *client, s32 *seq) {
     u32 value;
     u8 playerId;
 
@@ -5001,7 +5003,7 @@ enum {
     WILD_LOSE_SEQUENCE_WAIT_MESSAGE,
 };
 
-static BOOL BattleClient_ExitWildBattleLose(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ExitWildBattleLose(BattleClient *client, s32 *seq) {
     u32 value;
 
     switch (*seq) {
@@ -5163,7 +5165,7 @@ enum {
     TIME_UP_SEQUENCE_END,
 };
 
-static BOOL BattleClient_ShowTimeUpMessage(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ShowTimeUpMessage(BattleClient *client, s32 *seq) {
     switch (*seq) {
     case TIME_UP_SEQUENCE_SHOW_MESSAGE:
         BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_STD, 0xb7);
@@ -5181,14 +5183,14 @@ static BOOL BattleClient_ShowTimeUpMessage(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL BattleClient_RecordPlayServerCommandLoop(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_RecordPlayServerCommandLoop(BattleClient *client, s32 *seq) {
     if (client->viewCore != NULL) {
         return BattleClient_ServerCommandLoop(client, seq);
     }
     return TRUE;
 }
 
-static BOOL BattleClient_ServerCommandLoop(BtlClient *client, s32 *seq) {
+static BOOL BattleClient_ServerCommandLoop(BattleClient *client, s32 *seq) {
     while (TRUE) {
         switch (*seq) {
         case SERVER_COMMAND_SEQUENCE_RECV: {
@@ -5259,7 +5261,7 @@ enum {
     RECALL_MESSAGE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScRecallMessage(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScRecallMessage(BattleClient *client, s32 *seq, const u32 *args) {
     BOOL withName;
 
     switch (*seq) {
@@ -5282,7 +5284,7 @@ static BOOL BattleClient_ScRecallMessage(BtlClient *client, s32 *seq, const u32 
     return FALSE;
 }
 
-static u16 BattleClient_GetRecallMessage(BtlClient *client, u8 clientId, BOOL *withName) {
+static u16 BattleClient_GetRecallMessage(BattleClient *client, u8 clientId, BOOL *withName) {
     if (clientId == client->clientId) {
         *withName = FALSE;
         if (BattleSetup_GetBattleStyle(client->mainModule) == 0 && !GetCommMode(client->mainModule)) {
@@ -5318,7 +5320,7 @@ enum {
     RECALL_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScRecall(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScRecall(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case RECALL_SEQUENCE_START:
         BattleViewCore_StartSwitchOut(client->viewCore, BattlePositionToViewPosition(client->mainModule, args[0]),
@@ -5342,7 +5344,7 @@ enum {
     SEND_OUT_SEQUENCE_WAIT_SWITCH_IN,
 };
 
-static BOOL BattleClient_ScSendOut(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScSendOut(BattleClient *client, s32 *seq, const u32 *args) {
     u8 clientId = args[0];
     u8 slot = args[1];
     u8 showMessage = args[3];
@@ -5398,7 +5400,7 @@ static BOOL BattleClient_ScSendOut(BtlClient *client, s32 *seq, const u32 *args)
     return FALSE;
 }
 
-static u16 BattleClient_GetPlayerSendOutMessage(BtlClient *client) {
+static u16 BattleClient_GetPlayerSendOutMessage(BattleClient *client) {
     if (BattleSetup_GetBattleStyle(client->mainModule) == 0) {
         u8 clientId = GetOpponentClientID(client->mainModule, client->clientId, 0);
         BattleMon *mon = GetClientMonData(client->pokemonCon, clientId, 0);
@@ -5431,7 +5433,7 @@ enum {
     MESSAGE_STD_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScMessageStd(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScMessageStd(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MESSAGE_STD_SEQUENCE_START:
         if (BattleClient_IsChapterSkipping(client)) {
@@ -5455,7 +5457,7 @@ enum {
     MESSAGE_STD_SE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScMessageStdSE(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScMessageStdSE(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MESSAGE_STD_SE_SEQUENCE_START:
         if (BattleClient_IsChapterSkipping(client)) {
@@ -5482,7 +5484,7 @@ enum {
     MESSAGE_SET_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScMessageSet(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScMessageSet(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MESSAGE_SET_SEQUENCE_START:
         if (BattleClient_IsChapterSkipping(client)) {
@@ -5506,7 +5508,7 @@ enum {
     MESSAGE_SET_SE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScMessageSetSE(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScMessageSetSE(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MESSAGE_SET_SE_SEQUENCE_START:
         if (BattleClient_IsChapterSkipping(client)) {
@@ -5533,7 +5535,7 @@ enum {
     MOVE_MESSAGE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScMoveMessage(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScMoveMessage(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MOVE_MESSAGE_SEQUENCE_START:
         if (BattleClient_IsChapterSkipping(client)) {
@@ -5551,7 +5553,7 @@ static BOOL BattleClient_ScMoveMessage(BtlClient *client, s32 *seq, const u32 *a
     return FALSE;
 }
 
-static s32 BattleClient_GetMoveAnimType(BtlClient *client, u16 move, u8 pos) {
+static s32 BattleClient_GetMoveAnimType(BattleClient *client, u16 move, u8 pos) {
     if (move != MOVE_CURSE) {
         return PML_MoveGetParam(move, MOVE_PARAM_TARGET);
     } else {
@@ -5570,7 +5572,7 @@ enum {
     MOVE_ANIM_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScMoveAnim(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScMoveAnim(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MOVE_ANIM_SEQUENCE_START:
         if (BattleClient_IsChapterSkipping(client)) {
@@ -5609,7 +5611,7 @@ enum {
     MON_VISIBLE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScSetMonVisible(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScSetMonVisible(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MON_VISIBLE_SEQUENCE_START: {
         u8 pos = MonIDToViewPosition(client->mainModule, client->pokemonCon, args[0]);
@@ -5630,7 +5632,7 @@ enum {
     DAMAGE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScDamage(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScDamage(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case DAMAGE_SEQUENCE_START:
         BattleViewCore_StartDamage(client->viewCore, args[2],
@@ -5652,7 +5654,7 @@ enum {
     DAMAGE_PLURAL_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScDamagePlural(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScDamagePlural(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case DAMAGE_PLURAL_SEQUENCE_START: {
         u16 count = args[0];
@@ -5684,7 +5686,7 @@ enum {
     ONE_HIT_KO_SEQUENCE_WAIT_MESSAGE,
 };
 
-static BOOL BattleClient_ScOneHitKO(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOneHitKO(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case ONE_HIT_KO_SEQUENCE_START:
         BattleViewCore_StartGaugeHP(client->viewCore,
@@ -5712,7 +5714,7 @@ enum {
     GAUGE_STATUS_SEQUENCE_END,
 };
 
-static BOOL BattleClient_ScSetGaugeStatus(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScSetGaugeStatus(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case GAUGE_STATUS_SEQUENCE_START:
         BattleViewEffect_SetGaugeStatus(
@@ -5733,7 +5735,7 @@ enum {
     CONFUSION_SEQUENCE_WAIT_DAMAGE,
 };
 
-static BOOL BattleClient_ScConfusionDamage(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScConfusionDamage(BattleClient *client, s32 *seq, const u32 *args) {
     u8 pos;
 
     switch (*seq) {
@@ -5769,7 +5771,7 @@ enum {
     FAINT_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScFaint(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScFaint(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case FAINT_SEQUENCE_START:
         BattleViewCore_StartFaint(client->viewCore,
@@ -5793,7 +5795,7 @@ enum {
     SHOW_MON_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScShowMon(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScShowMon(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case SHOW_MON_SEQUENCE_START:
         BattleViewCore_StartShowMon(client->viewCore,
@@ -5815,7 +5817,7 @@ enum {
     STAT_DOWN_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScStatDownEffect(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScStatDownEffect(BattleClient *client, s32 *seq, const u32 *args) {
     u8 viewPosition = BattlePositionToViewPosition(
         client->mainModule, MonIDToBattlePosition(client->mainModule, client->pokemonCon, args[0]));
 
@@ -5845,7 +5847,7 @@ enum {
     STAT_UP_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScStatUpEffect(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScStatUpEffect(BattleClient *client, s32 *seq, const u32 *args) {
     u8 viewPosition = BattlePositionToViewPosition(
         client->mainModule, MonIDToBattlePosition(client->mainModule, client->pokemonCon, args[0]));
 
@@ -5877,7 +5879,7 @@ enum {
     WEATHER_START_SEQUENCE_MESSAGE,
 };
 
-static BOOL BattleClient_ScWeatherStart(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScWeatherStart(BattleClient *client, s32 *seq, const u32 *args) {
     u8 weather = args[0];
 
     switch (*seq) {
@@ -5912,7 +5914,7 @@ enum {
     WEATHER_END_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScWeatherEnd(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScWeatherEnd(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case WEATHER_END_SEQUENCE_MESSAGE: {
         u16 msg;
@@ -5953,7 +5955,7 @@ enum {
     HP_GAUGE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScUpdateHpGauge(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScUpdateHpGauge(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case HP_GAUGE_SEQUENCE_START:
         BattleViewCore_StartGaugeHP(client->viewCore,
@@ -5975,7 +5977,7 @@ enum {
     USE_ITEM_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScUseHeldItem(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScUseHeldItem(BattleClient *client, s32 *seq, const u32 *args) {
     u8 pos = MonIDToBattlePosition(client->mainModule, client->pokemonCon, args[0]);
 
     switch (*seq) {
@@ -6004,7 +6006,7 @@ enum {
     FAINT_HP_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScFaintHpGauge(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScFaintHpGauge(BattleClient *client, s32 *seq, const u32 *args) {
     u8 monId = args[0];
 
     switch (*seq) {
@@ -6030,7 +6032,7 @@ enum {
     SWAP_POSITION_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScSwapPosition(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScSwapPosition(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case SWAP_POSITION_SEQUENCE_START: {
         u8 clientId = args[0];
@@ -6064,7 +6066,7 @@ enum {
     MOVE_CENTER_SEQUENCE_WAIT_SWAP,
 };
 
-static BOOL BattleClient_ScMoveToCenter(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScMoveToCenter(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MOVE_CENTER_SEQUENCE_EFFECT:
         BattleViewEffect_Start(0x281);
@@ -6113,7 +6115,7 @@ enum {
     SUBSTITUTE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScSubstituteCreate(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScSubstituteCreate(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case SUBSTITUTE_SEQUENCE_START:
         BattleViewEffect_StartEffect26E(BattlePositionToViewPosition(client->mainModule, args[0]));
@@ -6134,7 +6136,7 @@ enum {
     SUBSTITUTE_DELETE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScSubstituteDelete(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScSubstituteDelete(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case SUBSTITUTE_DELETE_SEQUENCE_START: {
         u8 viewPosition = BattlePositionToViewPosition(client->mainModule, args[0]);
@@ -6164,7 +6166,7 @@ enum {
     TRANSFORM_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScTransform(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScTransform(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case TRANSFORM_SEQUENCE_START: {
         BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
@@ -6192,7 +6194,7 @@ enum {
     DAMAGE_EFFECT_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScDamageEffect(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScDamageEffect(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case DAMAGE_EFFECT_SEQUENCE_START:
         if (!BattleClient_IsChapterSkipping(client)) {
@@ -6213,7 +6215,7 @@ static BOOL BattleClient_ScDamageEffect(BtlClient *client, s32 *seq, const u32 *
     return FALSE;
 }
 
-static BOOL BattleClient_ScPlayBgm(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScPlayBgm(BattleClient *client, s32 *seq, const u32 *args) {
     BattleViewEffect_PlayBgm(args[0]);
     return TRUE;
 }
@@ -6224,7 +6226,7 @@ enum {
     HIDE_MESSAGE_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScHideMessageWindow(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScHideMessageWindow(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case HIDE_MESSAGE_SEQUENCE_START:
         BattleViewCore_StartHideMessageWindow(client->viewCore);
@@ -6239,7 +6241,7 @@ static BOOL BattleClient_ScHideMessageWindow(BtlClient *client, s32 *seq, const 
     return FALSE;
 }
 
-static BOOL BattleClient_ScAddEVs(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScAddEVs(BattleClient *client, s32 *seq, const u32 *args) {
     static const u16 sEVParams[] = {
         PKM_PARAM_EV_HP,     PKM_PARAM_EV_HP + 1, PKM_PARAM_EV_HP + 2,
         PKM_PARAM_EV_HP + 3, PKM_PARAM_EV_HP + 4, PKM_PARAM_EV_HP + 5,
@@ -6261,7 +6263,7 @@ static BOOL BattleClient_ScAddEVs(BtlClient *client, s32 *seq, const u32 *args) 
     return TRUE;
 }
 
-static BOOL BattleClient_ScExpGain(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScExpGain(BattleClient *client, s32 *seq, const u32 *args) {
     u8 monId = args[0];
     BattleMon *mon = GetPokemonParam(client->pokemonCon, monId);
     u32 pos = MonIDToViewPosition(client->mainModule, client->pokemonCon, monId);
@@ -6407,7 +6409,7 @@ static BOOL BattleClient_ForgetMoveSECallback(u32 event) {
     return FALSE;
 }
 
-static BOOL BattleClient_LearnMoveSequence(BtlClient *client, s32 *seq, BattleMon *mon) {
+static BOOL BattleClient_LearnMoveSequence(BattleClient *client, s32 *seq, BattleMon *mon) {
     u8 monId = GetMonID(mon);
 
     switch (*seq) {
@@ -6467,8 +6469,8 @@ static BOOL BattleClient_LearnMoveSequence(BtlClient *client, s32 *seq, BattleMo
         *seq = LEARN_SEQUENCE_WAIT_ASK_FORGET;
     case LEARN_SEQUENCE_WAIT_ASK_FORGET:
         if (BattleViewCore_IsMessageJustDone(client->viewCore)) {
-            BtlvStringParam yesParam;
-            BtlvStringParam noParam;
+            BattleViewStringParam yesParam;
+            BattleViewStringParam noParam;
 
             BattleView_StringParam_Setup(&yesParam, BATTLE_VIEW_STRING_YES_NUMBER, 2);
             BattleView_StringParam_Setup(&noParam, BATTLE_VIEW_STRING_YES_NUMBER, 3);
@@ -6529,8 +6531,8 @@ static BOOL BattleClient_LearnMoveSequence(BtlClient *client, s32 *seq, BattleMo
         break;
     case LEARN_SEQUENCE_WAIT_ASK_GIVE_UP:
         if (BattleViewCore_IsMessageJustDone(client->viewCore)) {
-            BtlvStringParam yesParam;
-            BtlvStringParam noParam;
+            BattleViewStringParam yesParam;
+            BattleViewStringParam noParam;
 
             BattleView_StringParam_Setup(&yesParam, BATTLE_VIEW_STRING_YES_NUMBER, 4);
             BattleView_StringParam_AddArg(&yesParam, sLearnMove);
@@ -6577,7 +6579,7 @@ enum {
     BALL_THROW_SEQUENCE_WAIT_CAUGHT_MESSAGE,
 };
 
-static BOOL BattleClient_ScBallThrow(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScBallThrow(BattleClient *client, s32 *seq, const u32 *args) {
     static const u16 sEscapeMessages[4] = { 0x3d, 0x3e, 0x3f, 0x40 };
     BattleMon *mon;
     u16 message;
@@ -6652,7 +6654,7 @@ enum {
     BALL_TRAINER_SEQUENCE_WAIT_MESSAGE,
 };
 
-static BOOL BattleClient_ScBallThrowTrainer(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScBallThrowTrainer(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case BALL_TRAINER_SEQUENCE_START:
         BattleViewEffect_StartEffect23D(BattlePositionToViewPosition(client->mainModule, args[0]), args[1]);
@@ -6682,7 +6684,7 @@ enum {
     ROTATION_COMMAND_SEQUENCE_WAIT_MESSAGE,
 };
 
-static BOOL BattleClient_ScRotation(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScRotation(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case ROTATION_COMMAND_SEQUENCE_START: {
         u8 clientId = args[0];
@@ -6728,7 +6730,7 @@ enum {
     CHANGE_ABILITY_SEQUENCE_WAIT_UPDATE,
 };
 
-static BOOL BattleClient_ScChangeAbility(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScChangeAbility(BattleClient *client, s32 *seq, const u32 *args) {
     u8 monId = args[0];
     u8 pos = MonIDToBattlePosition(client->mainModule, client->pokemonCon, monId);
 
@@ -6771,7 +6773,7 @@ enum {
     SWAP_ABILITY_SEQUENCE_WAIT_UPDATE,
 };
 
-static BOOL BattleClient_ScSwapAbility(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScSwapAbility(BattleClient *client, s32 *seq, const u32 *args) {
     u8 monId1 = args[0];
     u8 monId2 = args[1];
     u16 ability1 = args[2];
@@ -6850,7 +6852,7 @@ enum {
     ILLUSION_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScIllusionBreak(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScIllusionBreak(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case ILLUSION_SEQUENCE_START: {
         u8 monId = args[0];
@@ -6874,7 +6876,7 @@ static BOOL BattleClient_ScIllusionBreak(BtlClient *client, s32 *seq, const u32 
     return FALSE;
 }
 
-static BOOL BattleClient_ScEffect(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScEffect(BattleClient *client, s32 *seq, const u32 *args) {
     if (*seq == 0) {
         if (BattleClient_IsChapterSkipping(client)) {
             return TRUE;
@@ -6887,7 +6889,7 @@ static BOOL BattleClient_ScEffect(BtlClient *client, s32 *seq, const u32 *args) 
     return FALSE;
 }
 
-static BOOL BattleClient_ScEffectByPosition(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScEffectByPosition(BattleClient *client, s32 *seq, const u32 *args) {
     u8 pos = BattlePositionToViewPosition(client->mainModule, args[0]);
 
     if (*seq == 0) {
@@ -6905,7 +6907,7 @@ static BOOL BattleClient_ScEffectByPosition(BtlClient *client, s32 *seq, const u
     return FALSE;
 }
 
-static BOOL BattleClient_ScEffectBetweenPosition(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScEffectBetweenPosition(BattleClient *client, s32 *seq, const u32 *args) {
     if (*seq == 0) {
         u8 position1;
 
@@ -6928,7 +6930,7 @@ enum {
     CHANGE_FORM_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScChangeForm(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScChangeForm(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case CHANGE_FORM_SEQUENCE_START: {
         u8 pos = BattlePositionToViewPosition(client->mainModule,
@@ -6956,7 +6958,7 @@ enum {
     ABILITY_POPUP_IN_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScAbilityPopupIn(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScAbilityPopupIn(BattleClient *client, s32 *seq, const u32 *args) {
     u8 pos = MonIDToBattlePosition(client->mainModule, client->pokemonCon, args[0]);
 
     switch (*seq) {
@@ -6984,7 +6986,7 @@ enum {
     ABILITY_POPUP_OUT_SEQUENCE_WAIT,
 };
 
-static BOOL BattleClient_ScAbilityPopupOut(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScAbilityPopupOut(BattleClient *client, s32 *seq, const u32 *args) {
     u8 pos = MonIDToBattlePosition(client->mainModule, client->pokemonCon, args[0]);
 
     switch (*seq) {
@@ -7001,17 +7003,17 @@ static BOOL BattleClient_ScAbilityPopupOut(BtlClient *client, s32 *seq, const u3
     return FALSE;
 }
 
-static BOOL BattleClient_ScOpSubtractHp(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSubtractHp(BattleClient *client, s32 *seq, const u32 *args) {
     HPSub(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpAddHp(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpAddHp(BattleClient *client, s32 *seq, const u32 *args) {
     HPAdd(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSubtractPP(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSubtractPP(BattleClient *client, s32 *seq, const u32 *args) {
     u8 moveIdx = args[1];
     u8 amount = args[2];
     BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
@@ -7020,7 +7022,7 @@ static BOOL BattleClient_ScOpSubtractPP(BtlClient *client, s32 *seq, const u32 *
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSubtractOriginalPP(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSubtractOriginalPP(BattleClient *client, s32 *seq, const u32 *args) {
     u8 moveIdx = args[1];
     u8 amount = args[2];
     BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
@@ -7029,7 +7031,7 @@ static BOOL BattleClient_ScOpSubtractOriginalPP(BtlClient *client, s32 *seq, con
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetMoveUsed(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetMoveUsed(BattleClient *client, s32 *seq, const u32 *args) {
     u8 moveIdx = args[1];
     BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
 
@@ -7037,32 +7039,32 @@ static BOOL BattleClient_ScOpSetMoveUsed(BtlClient *client, s32 *seq, const u32 
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpZeroHp(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpZeroHp(BattleClient *client, s32 *seq, const u32 *args) {
     HPZero(GetPokemonParam(client->pokemonCon, args[0]));
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpAddPP(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpAddPP(BattleClient *client, s32 *seq, const u32 *args) {
     Move_IncrementPP(GetPokemonParam(client->pokemonCon, args[0]), args[1], args[2]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpAddOriginalPP(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpAddOriginalPP(BattleClient *client, s32 *seq, const u32 *args) {
     Move_IncrementPP_Org(GetPokemonParam(client->pokemonCon, args[0]), args[1], args[2]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpRaiseStatStage(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpRaiseStatStage(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_RaiseStatStage(GetPokemonParam(client->pokemonCon, args[0]), args[1], args[2]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpLowerStatStage(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpLowerStatStage(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_LowerStatStage(GetPokemonParam(client->pokemonCon, args[0]), args[1], args[2]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetStatStages(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetStatStages(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
 
     BattleMon_SetStatStage(mon, 1, args[1]);
@@ -7075,22 +7077,22 @@ static BOOL BattleClient_ScOpSetStatStages(BtlClient *client, s32 *seq, const u3
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpRecoverStatStages(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpRecoverStatStages(BattleClient *client, s32 *seq, const u32 *args) {
     StatStageRecover(GetPokemonParam(client->pokemonCon, args[0]));
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpResetStatStages(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpResetStatStages(BattleClient *client, s32 *seq, const u32 *args) {
     StatStageReset(GetPokemonParam(client->pokemonCon, args[0]));
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpAddCritStage(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpAddCritStage(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_AddCritStage(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetCondition(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetCondition(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
     BattleCondition value;
 
@@ -7099,17 +7101,17 @@ static BOOL BattleClient_ScOpSetCondition(BtlClient *client, s32 *seq, const u32
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpCureCondition(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpCureCondition(BattleClient *client, s32 *seq, const u32 *args) {
     CureCondition(GetPokemonParam(client->pokemonCon, args[0]));
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpCureMoveCondition(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpCureMoveCondition(BattleClient *client, s32 *seq, const u32 *args) {
     CureMoveCondition(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSendIn(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSendIn(BattleClient *client, s32 *seq, const u32 *args) {
     u8 position1 = client->commandArgs[1];
     u8 pos2 = client->commandArgs[2];
     BattleParty *party = GetPartyData(client->pokemonCon, (u8)client->commandArgs[0]);
@@ -7124,12 +7126,12 @@ static BOOL BattleClient_ScOpSendIn(BtlClient *client, s32 *seq, const u32 *args
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpChangeType(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpChangeType(BattleClient *client, s32 *seq, const u32 *args) {
     ChangePokemonType(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpConditionTurnCheck(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpConditionTurnCheck(BattleClient *client, s32 *seq, const u32 *args) {
     u8 monIds[6];
     u32 numberMons = args[0];
     u32 i;
@@ -7154,58 +7156,58 @@ static BOOL BattleClient_ScOpConditionTurnCheck(BtlClient *client, s32 *seq, con
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpConsumeItem(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpConsumeItem(BattleClient *client, s32 *seq, const u32 *args) {
     ConsumeItem(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpUpdateUsedMove(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpUpdateUsedMove(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_SetPreviousMove(GetPokemonParam(client->pokemonCon, args[0]), args[1], args[2], args[3], args[4],
                               args[5]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetConditionFlag(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetConditionFlag(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_SetConditionFlag(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpClearConditionFlag(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpClearConditionFlag(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_ClearConditionFlag(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetTurnFlag(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetTurnFlag(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_SetTurnFlag(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpClearTurnFlag(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpClearTurnFlag(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_ClearTurnFlag(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpChangeAbility(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpChangeAbility(BattleClient *client, s32 *seq, const u32 *args) {
     ChangeAbility(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetItem(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetItem(BattleClient *client, s32 *seq, const u32 *args) {
     SetItem(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpUpdateMove(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpUpdateMove(BattleClient *client, s32 *seq, const u32 *args) {
     Move_UpdateID(GetPokemonParam(client->pokemonCon, args[0]), args[1], args[4], args[2], args[3]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpClearForSwitch(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpClearForSwitch(BattleClient *client, s32 *seq, const u32 *args) {
     Clear_ForSwitch(GetPokemonParam(client->pokemonCon, args[0]));
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpAddFieldEffect(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpAddFieldEffect(BattleClient *client, s32 *seq, const u32 *args) {
     BattleCondition value;
 
     value.raw = args[1];
@@ -7213,44 +7215,44 @@ static BOOL BattleClient_ScOpAddFieldEffect(BtlClient *client, s32 *seq, const u
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpAddFieldEffectDependMon(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpAddFieldEffectDependMon(BattleClient *client, s32 *seq, const u32 *args) {
     BattleField_AddDependPokemon(client->field, args[0], args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpRemoveFieldEffectDependMon(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpRemoveFieldEffectDependMon(BattleClient *client, s32 *seq, const u32 *args) {
     BattleField_RemoveDependPokemon(client->field, args[0]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpRemoveFieldEffect(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpRemoveFieldEffect(BattleClient *client, s32 *seq, const u32 *args) {
     BattleField_RemoveEffect(client->field, args[0]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetCounter(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetCounter(BattleClient *client, s32 *seq, const u32 *args) {
     COUNTER_Set(GetPokemonParam(client->pokemonCon, args[0]), args[1], args[2]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpBatonPass(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpBatonPass(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon *source = GetPokemonParam(client->pokemonCon, args[0]);
 
     CopyBatonPassParams(GetPokemonParam(client->pokemonCon, args[1]), source);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpCreateSubstitute(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpCreateSubstitute(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_SetSubstituteHP(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpDeleteSubstitute(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpDeleteSubstitute(BattleClient *client, s32 *seq, const u32 *args) {
     ResetSpecialActorPriority(GetPokemonParam(client->pokemonCon, args[0]));
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpAddShooterEnergy(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpAddShooterEnergy(BattleClient *client, s32 *seq, const u32 *args) {
     u8 clientId = args[0];
     u8 value = args[1];
 
@@ -7262,24 +7264,24 @@ static BOOL BattleClient_ScOpAddShooterEnergy(BtlClient *client, s32 *seq, const
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetupIllusion(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetupIllusion(BattleClient *client, s32 *seq, const u32 *args) {
     u8 clientId = args[0];
 
     UpdatePartyIllusionDisguises(client->mainModule, GetPartyData(client->pokemonCon, clientId), clientId);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpClearConsumedItem(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpClearConsumedItem(BattleClient *client, s32 *seq, const u32 *args) {
     ClearConsumedItem(GetPokemonParam(client->pokemonCon, args[0]));
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpCureMonDependentConditions(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpCureMonDependentConditions(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon_CureConditionsFromMon(GetPokemonParam(client->pokemonCon, args[0]), (u8)args[1]);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpAddDamageRecord(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpAddDamageRecord(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
     BattleMonDamageRecord record;
 
@@ -7288,7 +7290,7 @@ static BOOL BattleClient_ScOpAddDamageRecord(BtlClient *client, s32 *seq, const 
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpTurnCheck(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpTurnCheck(BattleClient *client, s32 *seq, const u32 *args) {
     BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
 
     BattleMon_EndTurn(mon);
@@ -7296,12 +7298,12 @@ static BOOL BattleClient_ScOpTurnCheck(BtlClient *client, s32 *seq, const u32 *a
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpFieldTurnCheck(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpFieldTurnCheck(BattleClient *client, s32 *seq, const u32 *args) {
     BattleField_TurnCheck(client->field, NULL, NULL);
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetBaseStat(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetBaseStat(BattleClient *client, s32 *seq, const u32 *args) {
     u32 stat = args[1];
     BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
 
@@ -7309,36 +7311,36 @@ static BOOL BattleClient_ScOpSetBaseStat(BtlClient *client, s32 *seq, const u32 
     return TRUE;
 }
 
-static BOOL BattleClient_ScOpSetWeight(BtlClient *client, s32 *seq, const u32 *args) {
+static BOOL BattleClient_ScOpSetWeight(BattleClient *client, s32 *seq, const u32 *args) {
     SetWeight(GetPokemonParam(client->pokemonCon, args[0]), args[1]);
     return TRUE;
 }
 
-u8 BattleClient_GetClientId(BtlClient *client) {
+u8 BattleClient_GetClientId(BattleClient *client) {
     return client->clientId;
 }
 
-BattleParty *BattleClient_GetParty(BtlClient *client) {
+BattleParty *BattleClient_GetParty(BattleClient *client) {
     return client->party;
 }
 
-u8 BattleClient_GetWeather(BtlClient *client) {
+u8 BattleClient_GetWeather(BattleClient *client) {
     return BattleField_GetWeather(client->field);
 }
 
-u16 BattleClient_GetAudienceSize(BtlClient *client) {
+u16 BattleClient_GetAudienceSize(BattleClient *client) {
     return client->studio.audienceCount;
 }
 
-u32 BattleClient_GetAudienceMask(BtlClient *client) {
+u32 BattleClient_GetAudienceMask(BattleClient *client) {
     return client->studio.audienceMask;
 }
 
-u8 BattleClient_GetShooterEnergy(BtlClient *client) {
+u8 BattleClient_GetShooterEnergy(BattleClient *client) {
     return client->shooterEnergy;
 }
 
-static void BattleClient_LoadAIItems(BtlClient *client) {
+static void BattleClient_LoadAIItems(BattleClient *client) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -7346,7 +7348,7 @@ static void BattleClient_LoadAIItems(BtlClient *client) {
     }
 }
 
-static u16 AICheckItemUse(BtlClient *client, BattleMon *mon, BattleParty *party) {
+static u16 AICheckItemUse(BattleClient *client, BattleMon *mon, BattleParty *party) {
     u8 numberMons = GetNumberMonsInParty(party);
     u32 i;
 
@@ -7495,7 +7497,7 @@ static void RecordPlayer_SetDataEnd(BattleClientRecordPlayer *recordPlayer) {
     recordPlayer->dataEnd = TRUE;
 }
 
-static void RecordPlayer_Update(BtlClient *client, BattleClientRecordPlayer *recordPlayer) {
+static void RecordPlayer_Update(BattleClient *client, BattleClientRecordPlayer *recordPlayer) {
     if (client->clientType == BATTLE_CLIENT_TYPE_RECORD_PLAY && !recordPlayer->locked && !recordPlayer->dataEnd &&
         recordPlayer->maxChapter != 0) {
         BOOL update = FALSE;
@@ -7611,7 +7613,7 @@ static void Studio_PlayAudienceSE(BattleClientStudioWork *studio, u32 reaction) 
     }
 }
 
-static void Studio_ReactAudience(BtlvCore *core, BattleClientStudioWork *studio, u32 reaction) {
+static void Studio_ReactAudience(BattleViewCore *core, BattleClientStudioWork *studio, u32 reaction) {
     int i;
     int count = 0;
 
@@ -7627,7 +7629,7 @@ static void Studio_ReactAudience(BtlvCore *core, BattleClientStudioWork *studio,
     }
 }
 
-static void Studio_AudienceLeave(BtlvCore *core, BattleClientStudioWork *studio, u16 level) {
+static void Studio_AudienceLeave(BattleViewCore *core, BattleClientStudioWork *studio, u16 level) {
     static const BattleClientAudienceLeave sAudienceLeave[5] = {
         { 0, 9, 1, 3 }, { 10, 13, 3, 3 }, { 14, 17, 6, 3 }, { 18, 21, 11, 4 }, { 22, 22, 20, 1 },
     };
@@ -7663,7 +7665,7 @@ static void Studio_AudienceLeave(BtlvCore *core, BattleClientStudioWork *studio,
     }
 }
 
-static void Studio_ReactToScenePoints(BtlvCore *core, BattleClientStudioWork *studio) {
+static void Studio_ReactToScenePoints(BattleViewCore *core, BattleClientStudioWork *studio) {
     if (studio->score.points[STUDIO_SCORE_SCENE] < 0) {
         Studio_AudienceLeave(core, studio, studio->audienceCount);
         Studio_ReactAudience(core, studio, 5);
@@ -7672,13 +7674,13 @@ static void Studio_ReactToScenePoints(BtlvCore *core, BattleClientStudioWork *st
     }
 }
 
-static void Studio_ReactToFame(BtlvCore *core, BattleClientStudioWork *studio, int fame) {
+static void Studio_ReactToFame(BattleViewCore *core, BattleClientStudioWork *studio, int fame) {
     if (fame != 0) {
         Studio_ReactAudience(core, studio, 1);
     }
 }
 
-static void Studio_AddFamePoints(BtlClient *client, BattleClientStudioWork *studio, BattleParty *party) {
+static void Studio_AddFamePoints(BattleClient *client, BattleClientStudioWork *studio, BattleParty *party) {
     static const u8 sFameBonus[5] = { 0, 1, 5, 10, 15 };
     PartyPkm *pkm = GetSrcData(GetBattleMonFromParty(party, 0));
     int fame;
@@ -7690,14 +7692,14 @@ static void Studio_AddFamePoints(BtlClient *client, BattleClientStudioWork *stud
     Studio_ReactToFame(client->viewCore, &client->studio, fame);
 }
 
-static void StudioScore_AddScenePoints(BtlClient *client, BattleClientStudioScore *score, s32 scene) {
+static void StudioScore_AddScenePoints(BattleClient *client, BattleClientStudioScore *score, s32 scene) {
     BattleScriptedRules *rules = GetStudioRules(client->mainModule);
 
     score->counts[STUDIO_SCORE_SCENE] = scene;
     score->points[STUDIO_SCORE_SCENE] += rules->scenes[scene].points;
 }
 
-static void StudioScore_SetTurnPoints(BtlClient *client, BattleClientStudioScore *score) {
+static void StudioScore_SetTurnPoints(BattleClient *client, BattleClientStudioScore *score) {
     BattleScriptedRules *rules = GetStudioRules(client->mainModule);
     int points = 5 - MATH_ABS(rules->targetTurnCount - client->turnCount);
 
@@ -7708,7 +7710,7 @@ static void StudioScore_SetTurnPoints(BtlClient *client, BattleClientStudioScore
     score->counts[STUDIO_SCORE_TURN] = client->turnCount;
 }
 
-static void StudioScore_AddChoicePoints(BtlClient *client, BattleClientStudioScore *score, s32 scene, u32 index) {
+static void StudioScore_AddChoicePoints(BattleClient *client, BattleClientStudioScore *score, s32 scene, u32 index) {
     static const u32 sReactions[5][3] = {
         { 2, 5, 0 }, { 3, 6, 0 }, { 4, 6, 0 }, { 4, 5, 0 }, { 3, 6, 0 },
     };
@@ -7731,9 +7733,9 @@ static void StudioScore_AddChoicePoints(BtlClient *client, BattleClientStudioSco
     Studio_ReactAudience(client->viewCore, &client->studio, reaction);
 }
 
-static s32 StudioScore_CalculationTotal(BtlClient *client, BattleClientStudioScore *score) {
+static s32 StudioScore_CalculationTotal(BattleClient *client, BattleClientStudioScore *score) {
     BattleScriptedRules *rules = GetStudioRules(client->mainModule);
-    BtlSetup *setup = GetBattleSetupParam(client->mainModule);
+    BattleSetup *setup = GetBattleSetupParam(client->mainModule);
     s32 total;
     s32 sum;
 
@@ -7756,7 +7758,7 @@ static s32 StudioScore_CalculationTotal(BtlClient *client, BattleClientStudioSco
     return score->total;
 }
 
-static void Studio_UpdateAudience(BtlClient *client) {
+static void Studio_UpdateAudience(BattleClient *client) {
     int i;
 
     if (GetStudioMode(client->mainModule) == BTL_STUDIO_MODE_PLAYBACK && client->clientId == 0) {
@@ -7772,8 +7774,8 @@ static void Studio_UpdateAudience(BtlClient *client) {
     }
 }
 
-static void Studio_PlayEndingBgm(BtlMainModule *mainModule) {
-    BtlSetup *setup = GetBattleSetupParam(mainModule);
+static void Studio_PlayEndingBgm(BattleMainModule *mainModule) {
+    BattleSetup *setup = GetBattleSetupParam(mainModule);
 
     if (setup->studioEnding == STUDIO_ENDING_FLOP) {
         BattleViewEffect_PlayBgm(GetStudioEndingBGM0(mainModule));

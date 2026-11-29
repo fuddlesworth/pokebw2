@@ -537,8 +537,8 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
     PokemonStatusParam *status = &param->status;
     ColosseumBattleParam *battle = param->battle;
     u32 selfId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
-    PokeParty *tmpParty;
-    PokeParty *party;
+    PokemonParty *tmpParty;
+    PokemonParty *party;
     GameEvent *chain;
     WifiList *wifiList;
     u32 friendIndex;

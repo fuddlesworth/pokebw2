@@ -25,11 +25,11 @@
 #define STAGE_BUTTON_EQUIP_LEFT 7
 #define STAGE_BUTTON_EQUIP_RIGHT 8
 
-static void StageButton_InitGraphic(StaActButton *sys);
-static void StageButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId, u32 size);
+static void StageButton_InitGraphic(StageButton *sys);
+static void StageButton_LoadItemTexture(StageButton *sys, u8 index, u16 itemId, u32 size);
 
-StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *pokemon) {
-    StaActButton *sys = GFL_HeapAllocate(heapId, sizeof(StaActButton), FALSE, "sta_act_button.c", 87);
+StageButton *StageButton_InitSystem(HeapID heapId, StageActing *stage, MusicalPokemon *pokemon) {
+    StageButton *sys = GFL_HeapAllocate(heapId, sizeof(StageButton), FALSE, "sta_act_button.c", 87);
 
     sys->heapId = heapId;
     sys->stage = stage;
@@ -49,7 +49,7 @@ StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPok
     return sys;
 }
 
-void StageButton_TermSystem(StaActButton *sys) {
+void StageButton_TermSystem(StageButton *sys) {
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     if (sys->itemIds[0] != STAGE_ITEM_NONE) {
         CellActor_Delete(sys->buttons[0]);
@@ -71,7 +71,7 @@ void StageButton_TermSystem(StaActButton *sys) {
     GFL_HeapFree(sys);
 }
 
-void StageButton_UpdateSystem(StaActButton *sys) {
+void StageButton_UpdateSystem(StageButton *sys) {
     if (sys->active == TRUE) {
         TouchRect rects[] = {
             { 144, 176, 16, 48 },
@@ -119,7 +119,7 @@ void StageButton_UpdateSystem(StaActButton *sys) {
     }
 }
 
-static void StageButton_InitGraphic(StaActButton *sys) {
+static void StageButton_InitGraphic(StageButton *sys) {
     u8 i;
     MusicalItemTable *itemData = StageActing_GetItemData(sys->stage);
     ArcTool *arc;
@@ -176,7 +176,7 @@ static void StageButton_InitGraphic(StaActButton *sys) {
 }
 
 // Copies the prop's texture, of the BillboardActor size `size`, into the characters of the prop's cell
-static void StageButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId, u32 size) {
+static void StageButton_LoadItemTexture(StageButton *sys, u8 index, u16 itemId, u32 size) {
     void *file;
     NNSG3dResTex *tex;
     u32 plttOffset;
@@ -244,7 +244,7 @@ static void StageButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId,
     GFL_HeapFree(file);
 }
 
-void StageButton_SetShowFlag(StaActButton *sys, BOOL show) {
+void StageButton_SetShowFlag(StageButton *sys, BOOL show) {
     if (sys->itemIds[0] != STAGE_ITEM_NONE) {
         CellActor_SetVisible(sys->buttons[0], show);
         CellActor_SetVisible(sys->items[0], show);

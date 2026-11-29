@@ -33,9 +33,9 @@ typedef struct {
     u16 baseChar;
 } MailBoxWindowTemplate;
 
-static void MailBox_PrintString(BmpWin *window, StrBuf *str, MailBoxPrintState *state, PrintQueue *queue, int x, int y,
-                                Font *font, u16 color, u32 align);
-static void MailBox_PrintMessageId(MailBoxView *view, MsgData *messageData, u32 index, u32 messageId, int x, int y,
+static void MailBox_PrintString(BmpWindow *window, StringBuf *str, MailBoxPrintState *state, PrintQueue *queue, int x,
+                                int y, Font *font, u16 color, u32 align);
+static void MailBox_PrintMessageId(MailBoxView *view, MessageData *messageData, u32 index, u32 messageId, int x, int y,
                                    Font *font, u16 color, u32 align);
 static void MailBox_RegisterAuthorName(MailBoxWork *work, int unused);
 static void MailBox_PrintMessage(MailBoxWork *work);
@@ -59,7 +59,7 @@ static const MailBoxWindowTemplate sWindowTemplates[MAILBOX_WINDOW_COUNT] = {
 
 void MailBox_CreateWindows(MailBoxWork *work) {
     u32 i;
-    BmpWin *window;
+    BmpWindow *window;
 
     BmpWindow_InitAllocator(HEAPID_MAILBOX_VIEW);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_MAILBOX_VIEW);
@@ -99,8 +99,8 @@ void MailBox_FreeWindows(MailBoxWork *work) {
 }
 
 // Starts printing a string into the window the state belongs to
-static void MailBox_PrintString(BmpWin *window, StrBuf *str, MailBoxPrintState *state, PrintQueue *queue, int x, int y,
-                                Font *font, u16 color, u32 align) {
+static void MailBox_PrintString(BmpWindow *window, StringBuf *str, MailBoxPrintState *state, PrintQueue *queue, int x,
+                                int y, Font *font, u16 color, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
         x -= GFL_FontGetBlockWidth(str, font, 0);
     } else if (align == PRINT_ALIGN_CENTER) {
@@ -110,9 +110,9 @@ static void MailBox_PrintString(BmpWin *window, StrBuf *str, MailBoxPrintState *
     state->printing = TRUE;
 }
 
-static void MailBox_PrintMessageId(MailBoxView *view, MsgData *messageData, u32 index, u32 messageId, int x, int y,
+static void MailBox_PrintMessageId(MailBoxView *view, MessageData *messageData, u32 index, u32 messageId, int x, int y,
                                    Font *font, u16 color, u32 align) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     MailBox_PrintString(view->windows[index], str, &view->printStates[index], view->printQueue, x, y, font, color,
                         align);
@@ -123,7 +123,7 @@ void MailBox_DrawMailFrame(MailBoxWork *work, u32 frame, u32 windowIndex, u32 ma
     MailData *mail;
     GFLBitmap *tileA;
     GFLBitmap *tileB;
-    BmpWin *window;
+    BmpWindow *window;
     MailBoxPrintState *printState;
     u32 i;
 
@@ -153,7 +153,7 @@ void MailBox_DrawMailFrame(MailBoxWork *work, u32 frame, u32 windowIndex, u32 ma
 }
 
 void MailBox_PrintTitle(MailBoxWork *work) {
-    BmpWin *window;
+    BmpWindow *window;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->view->windows[MAILBOX_WINDOW_TITLE]), 0);
     MailBox_PrintMessageId(work->view, work->view->messageData, MAILBOX_WINDOW_TITLE, Mailbox_Text_Mailbox, 52, 0,
@@ -170,7 +170,7 @@ void MailBox_Nop2(MailBoxView *view) {
 
 static void MailBox_RegisterAuthorName(MailBoxWork *work, int unused) {
     MailData *mail = work->view->mails[work->mailIndex];
-    StrBuf *name = GFL_StringBufCreate(16, HEAPID_MAILBOX_VIEW);
+    StringBuf *name = GFL_StringBufCreate(16, HEAPID_MAILBOX_VIEW);
 
     // The original fetches the name twice and drops the first result
     MailData_GetTrainerName(mail);
@@ -180,7 +180,7 @@ static void MailBox_RegisterAuthorName(MailBoxWork *work, int unused) {
 }
 
 static void MailBox_PrintMessage(MailBoxWork *work) {
-    BmpWin *window = work->view->windows[MAILBOX_WINDOW_MESSAGE];
+    BmpWindow *window = work->view->windows[MAILBOX_WINDOW_MESSAGE];
 
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     work->view->stream =
@@ -189,7 +189,7 @@ static void MailBox_PrintMessage(MailBoxWork *work) {
 }
 
 void MailBox_PrintWhatWouldYouLike(MailBoxWork *work) {
-    StrBuf *str;
+    StringBuf *str;
 
     MailBox_RegisterAuthorName(work, 0);
     str = GFL_MessageDataLoadStringBufferNew(work->view->messageData, Mailbox_Text_WhatWouldLikeS);
@@ -199,7 +199,7 @@ void MailBox_PrintWhatWouldYouLike(MailBoxWork *work) {
 }
 
 void MailBox_ShowMessageWindow(MailBoxWork *work) {
-    BmpWin *window;
+    BmpWindow *window;
 
     BmpWindow_DrawFrame(work->view->windows[MAILBOX_WINDOW_MESSAGE], 2, 0x3e2, 13);
     window = work->view->windows[MAILBOX_WINDOW_MESSAGE];
@@ -238,10 +238,10 @@ void MailBox_SetMessage(MailBoxWork *work, u32 message) {
 
 void MailBox_PrintMail(MailBoxWork *work) {
     u32 i;
-    BmpWin *window;
+    BmpWindow *window;
 
     for (i = 0; i < 3; i++) {
-        PMSData *sentence = MailData_GetMessage(work->view->mails[work->mailIndex], i);
+        EasyChatData *sentence = MailData_GetMessage(work->view->mails[work->mailIndex], i);
 
         if (EasyChatData_IsNotEmpty(sentence)) {
             EasyChatDraw_Print(work->view->easyChatDraw, work->view->windows[MAILBOX_WINDOW_SENTENCE_1 + i], sentence,

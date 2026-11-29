@@ -60,9 +60,9 @@ enum {
 };
 
 // The saved battle videos, as the menus list them
-struct BrRecordInfo {
+struct BattleRecorderRecordInfo {
     BOOL isValid[BATTLE_RECORDER_RECORD_NUMBER];
-    StrBuf *name[BATTLE_RECORDER_RECORD_NUMBER];
+    StringBuf *name[BATTLE_RECORDER_RECORD_NUMBER];
     u32 sex[BATTLE_RECORDER_RECORD_NUMBER];
     u64 videoNumber[BATTLE_RECORDER_RECORD_NUMBER];
     // Whether a musical photo is saved
@@ -96,7 +96,7 @@ typedef struct {
     u64 downloadedVideoNumberLowWord;
     BattleRecorderProcSystemRecovery procRecovery;
     u32 recordMode;
-    BrRecordInfo recordInfo;
+    BattleRecorderRecordInfo recordInfo;
     BattleRecorderButtonRecovery buttonRecovery;
     // Set from the battle setup's recordReadComplete when the video has played
     u32 recordReadComplete;
@@ -131,10 +131,10 @@ typedef struct {
 typedef struct {
     u32 mode;
     CellActorUnit *unit;
-    BrFade *fade;
-    BrRes *res;
-    BrProcSys *procSystem;
-    BrSidebar *sidebar;
+    BattleRecorderFade *fade;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
+    BattleRecorderSidebar *sidebar;
 } BattleRecorderStartProcParam;
 
 typedef struct {
@@ -143,11 +143,11 @@ typedef struct {
     // What the screen that the menu starts does, such as the record screen's mode
     u32 nextMode;
     u32 fadeType;
-    BrFade *fade;
+    BattleRecorderFade *fade;
     CellActorUnit *unit;
-    BrRes *res;
-    BrProcSys *procSystem;
-    BrRecordInfo *recordInfo;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
+    BattleRecorderRecordInfo *recordInfo;
     BattleRecorderButtonRecovery *buttonRecovery;
     u32 *result;
 } BattleRecorderMenuProcParam;
@@ -157,34 +157,34 @@ typedef struct {
     u32 result;
     u32 isSecure;
     int mode;
-    BrFade *fade;
-    BrRes *res;
-    BrProcSys *procSystem;
+    BattleRecorderFade *fade;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
     CellActorUnit *unit;
     u64 videoNumber;
-    BrNet *net;
+    BattleRecorderNet *net;
     GameData *gameData;
     u64 *downloadedVideoNumberLowWord;
     BattleRecorderOutlineData *outline;
     BOOL isRecovery;
-    BrRecordInfo *recordInfo;
+    BattleRecorderRecordInfo *recordInfo;
     u32 *recordReadComplete;
 } BattleRecorderRecordProcParam;
 
 typedef struct {
-    BrFade *fade;
+    BattleRecorderFade *fade;
     CellActorUnit *unit;
-    BrRes *res;
-    BrProcSys *procSystem;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
     BSubwayScoreData *score;
     GameData *gameData;
 } BattleRecorderBattleSubwayProcParam;
 
 typedef struct {
     CellActorUnit *unit;
-    BrFade *fade;
-    BrRes *res;
-    BrProcSys *procSystem;
+    BattleRecorderFade *fade;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
     GameData *gameData;
     RndMatchData *record;
 } BattleRecorderRndMatchProcParam;
@@ -192,11 +192,11 @@ typedef struct {
 typedef struct {
     u32 mode;
     BOOL isReturn;
-    BrFade *fade;
+    BattleRecorderFade *fade;
     CellActorUnit *unit;
-    BrRes *res;
-    BrProcSys *procSystem;
-    BrNet *net;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
+    BattleRecorderNet *net;
     BattleRecorderOutlineData *p_outline;
     // What BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH searches for
     BattleRecorderNetVideoSearchData search;
@@ -205,53 +205,53 @@ typedef struct {
 } BattleRecorderBattleVideoRankProcParam;
 
 typedef struct {
-    BrFade *fade;
+    BattleRecorderFade *fade;
     CellActorUnit *unit;
-    BrRes *res;
-    BrProcSys *procSystem;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
     GameData *gameData;
     // What the player chose to search for
     BattleRecorderNetVideoSearchData search;
 } BattleRecorderBattleVideoSearchProcParam;
 
 typedef struct {
-    BrFade *fade;
+    BattleRecorderFade *fade;
     CellActorUnit *unit;
-    BrRes *res;
-    BrProcSys *procSystem;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
     u64 videoNumber;
 } BattleRecorderCodeInputProcParam;
 
 typedef struct {
-    BrFade *fade;
+    BattleRecorderFade *fade;
     CellActorUnit *unit;
-    BrRes *res;
-    BrProcSys *procSystem;
-    BrNet *net;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
+    BattleRecorderNet *net;
     GameData *gameData;
 } BattleRecorderBattleVideoSendProcParam;
 
 typedef struct {
     // The slot of the video to delete
     int mode;
-    BrFade *fade;
+    BattleRecorderFade *fade;
     CellActorUnit *unit;
-    BrRes *res;
-    BrProcSys *procSystem;
+    BattleRecorderResource *res;
+    BattleRecorderProcSystem *procSystem;
     GameData *gameData;
-    BrRecordInfo *recordInfo;
+    BattleRecorderRecordInfo *recordInfo;
     // TRUE if a video was deleted
     BOOL isDelete;
 } BattleRecorderBattleVideoDeleteProcParam;
 
 typedef struct {
-    BrFade *fade;
+    BattleRecorderFade *fade;
     CellActorUnit *unit;
-    BrRes *res;
-    BrNet *net;
-    BrProcSys *procSystem;
+    BattleRecorderResource *res;
+    BattleRecorderNet *net;
+    BattleRecorderProcSystem *procSystem;
     GameData *gameData;
-    BrRecordInfo *recordInfo;
+    BattleRecorderRecordInfo *recordInfo;
     u64 videoNumber;
     u32 isSecure;
     // TRUE if the video was saved, to the slot

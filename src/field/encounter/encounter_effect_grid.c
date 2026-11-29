@@ -19,14 +19,14 @@ enum {
 };
 
 static GameEventReturnCode EncounterEffectGrid_EventCallback(GameEvent *event, u32 *state, void *data);
-static BOOL EncounterEffectGrid_Update(EncEffGrid *grid);
+static BOOL EncounterEffectGrid_Update(EncounterEffectGrid *grid);
 
 static const VecFx32 sCellScale = { FX32_ONE, FX32_ONE, FX32_ONE };
 
 // mode picks the fade at the end: to white, or to black
-GameEvent *EncounterEffectGrid_CreateEvent(GameSystem *gsys, const EncEffGridParam *param, u32 mode) {
-    EncEffGrid *grid =
-        EncounterEffect_AllocWorkArea(Field_GetEncounterEffect(GSYS_GetField(gsys)), sizeof(EncEffGrid), 0x50);
+GameEvent *EncounterEffectGrid_CreateEvent(GameSystem *gsys, const EncounterEffectGridParam *param, u32 mode) {
+    EncounterEffectGrid *grid =
+        EncounterEffect_AllocWorkArea(Field_GetEncounterEffect(GSYS_GetField(gsys)), sizeof(EncounterEffectGrid), 0x50);
     GameEvent *event = GameEvent_Create(gsys, NULL, EncounterEffectGrid_EventCallback, 0);
     s32 cellWidth = param->cellWidth;
     s32 cellHeight = param->cellHeight;
@@ -41,7 +41,7 @@ GameEvent *EncounterEffectGrid_CreateEvent(GameSystem *gsys, const EncEffGridPar
     left = columns / 2 * width - width / 2;
     top = rows / 2 * height - height / 2;
     for (i = 0; i < columns * rows; i++) {
-        EncEffCell *cell = &grid->cells[i];
+        EncounterEffectCell *cell = &grid->cells[i];
         s32 column = i % columns;
         s32 row = i / columns;
 
@@ -70,7 +70,7 @@ GameEvent *EncounterEffectGrid_CreateEvent(GameSystem *gsys, const EncEffGridPar
 }
 
 static GameEventReturnCode EncounterEffectGrid_EventCallback(GameEvent *event, u32 *state, void *data) {
-    EncEffGrid *grid =
+    EncounterEffectGrid *grid =
         EncounterEffect_GetWorkArea(Field_GetEncounterEffect(GSYS_GetField(GameEvent_GetGameSystem(event))));
 
     switch (*state) {
@@ -90,14 +90,14 @@ static GameEventReturnCode EncounterEffectGrid_EventCallback(GameEvent *event, u
 }
 
 // Updates the grid and its visible cells, and returns whether every cell is done
-static BOOL EncounterEffectGrid_Update(EncEffGrid *grid) {
+static BOOL EncounterEffectGrid_Update(EncounterEffectGrid *grid) {
     s32 i, count, doneCount;
 
     grid->update(grid);
     count = grid->columns * grid->rows;
     doneCount = 0;
     for (i = 0; i < count; i++) {
-        EncEffCell *cell = &grid->cells[i];
+        EncounterEffectCell *cell = &grid->cells[i];
         BOOL done = FALSE;
 
         if (!cell->done) {
@@ -118,16 +118,16 @@ static BOOL EncounterEffectGrid_Update(EncEffGrid *grid) {
     return doneCount >= count;
 }
 
-void EncounterEffectGrid_ClearAndDraw(EncEff *effect) {
-    EncEffCaptureWork *eventData = EncounterEffect_GetEventData(effect);
-    EncEffGrid *grid = EncounterEffect_GetWorkArea(effect);
+void EncounterEffectGrid_ClearAndDraw(EncounterEffect *effect) {
+    EncounterEffectCaptureWork *eventData = EncounterEffect_GetEventData(effect);
+    EncounterEffectGrid *grid = EncounterEffect_GetWorkArea(effect);
 
     G3X_SetClearColor(grid->clearColor, 31, 0x7fff, 0, FALSE);
     EncounterEffectCapture_Draw(eventData);
 }
 
 // Draws each cell as a quad that shows its part of the screen
-void EncounterEffectGrid_Draw(EncEffGrid *grid) {
+void EncounterEffectGrid_Draw(EncounterEffectGrid *grid) {
     G3_PushMtx();
     G3_MaterialColorDiffAmb(GX_RGB(31, 31, 31), GX_RGB(31, 31, 31), FALSE);
     G3_MaterialColorSpecEmi(GX_RGB(16, 16, 16), GX_RGB(0, 0, 0), FALSE);
@@ -146,7 +146,7 @@ void EncounterEffectGrid_Draw(EncEffGrid *grid) {
         scale.x = (width / 8) * FX32_ONE;
         scale.y = (height / 8) * FX32_ONE;
         for (i = 0; i < count; i++) {
-            EncEffCell *cell = &grid->cells[i];
+            EncounterEffectCell *cell = &grid->cells[i];
             s32 column, row;
             fx32 s1, t1;
 

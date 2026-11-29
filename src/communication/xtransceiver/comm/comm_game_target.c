@@ -9,8 +9,8 @@
 // The faces that float up in the target game. No string names this file; ctvt_game_target.c is a guess, from the
 // order of ctvt_game.c's data, which ends before this file's bounds table
 
-static BOOL XtransceiverCommGameTarget_UpdateHit(CtvtGameTarget *target);
-static BOOL XtransceiverCommGameTarget_Fade(CtvtGameTarget *target);
+static BOOL XtransceiverCommGameTarget_UpdateHit(XtransceiverCommGameTarget *target);
+static BOOL XtransceiverCommGameTarget_Fade(XtransceiverCommGameTarget *target);
 
 // Where a target of each depth leaves the screen
 static const struct {
@@ -23,7 +23,7 @@ static const struct {
     { FX32_CONST(250), FX32_CONST(-200), FX32_CONST(200) },
 };
 
-void XtransceiverCommGameTarget_Init(CtvtGameTarget *target) {
+void XtransceiverCommGameTarget_Init(XtransceiverCommGameTarget *target) {
     target->srt.scale.x = FX32_ONE;
     target->srt.scale.y = FX32_ONE;
     target->srt.scale.z = FX32_ONE;
@@ -48,7 +48,7 @@ void XtransceiverCommGameTarget_Init(CtvtGameTarget *target) {
     target->tcb = NULL;
 }
 
-void XtransceiverCommGameTarget_Delete(CtvtGameTarget *target) {
+void XtransceiverCommGameTarget_Delete(XtransceiverCommGameTarget *target) {
     if (target->tcb != NULL) {
         GFL_TCBRemove(target->tcb);
         target->tcb = NULL;
@@ -56,7 +56,7 @@ void XtransceiverCommGameTarget_Delete(CtvtGameTarget *target) {
     XtransceiverCommGameTarget_Init(target);
 }
 
-void XtransceiverCommGameTarget_Update(CtvtGameTarget *target) {
+void XtransceiverCommGameTarget_Update(XtransceiverCommGameTarget *target) {
     u16 frame = XtransceiverCommGame_GetFrame(target->game);
     int elapsed = frame - target->frame;
     u8 i;
@@ -86,7 +86,7 @@ void XtransceiverCommGameTarget_Update(CtvtGameTarget *target) {
     }
 }
 
-void XtransceiverCommGameTarget_Draw(CtvtGameTarget *target) {
+void XtransceiverCommGameTarget_Draw(XtransceiverCommGameTarget *target) {
     G3DActor *actor;
     fx32 count;
     u16 first;
@@ -113,7 +113,7 @@ void XtransceiverCommGameTarget_Draw(CtvtGameTarget *target) {
     }
 }
 
-static BOOL XtransceiverCommGameTarget_UpdateHit(CtvtGameTarget *target) {
+static BOOL XtransceiverCommGameTarget_UpdateHit(XtransceiverCommGameTarget *target) {
     VecFx32 grow;
     u16 first;
 
@@ -145,7 +145,7 @@ static BOOL XtransceiverCommGameTarget_UpdateHit(CtvtGameTarget *target) {
     return FALSE;
 }
 
-static BOOL XtransceiverCommGameTarget_Fade(CtvtGameTarget *target) {
+static BOOL XtransceiverCommGameTarget_Fade(XtransceiverCommGameTarget *target) {
     target->alpha -= 3;
     if (target->alpha <= 0) {
         target->alpha = 0;

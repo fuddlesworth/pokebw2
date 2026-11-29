@@ -45,7 +45,7 @@ typedef struct {
     u32 mode;
     // The connected friend's zero-based index from DWCRap_GetFriendIndex
     u32 friendListIndex;
-    PokeParty *parties[2];
+    PokemonParty *parties[2];
     Regulation *regulation;
     // The Wonder Launcher setting remembered by the battle rules menu
     u8 launcherChoice;

@@ -313,7 +313,7 @@ typedef struct {
     PrintQueue *printQueue;
     PrintWindow subWindows[WINDOW_MAX];
     PrintWindow windows[WINDOW_MAX];
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     FrameList *list;
     s32 state;
@@ -441,8 +441,8 @@ static void PokestarRecordMonitor_CreateWindows(PokestarRecordMonitorWork *work,
 static void PokestarRecordMonitor_FreeWindows(PokestarRecordMonitorWork *work, u32 screen);
 static void PokestarRecordMonitor_FlushWindows(PokestarRecordMonitorWork *work);
 static void PokestarRecordMonitor_Print(PokestarRecordMonitorWork *work, u32 screen, u32 window, s32 x, s32 y,
-                                        StrBuf *stringBuffer, u32 align, u16 color);
-static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *work, StrBuf *stringBuffer, Font *font,
+                                        StringBuf *stringBuffer, u32 align, u16 color);
+static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *work, StringBuf *stringBuffer, Font *font,
                                              u32 align, u32 window);
 static void PokestarRecordMonitor_FillWindow(PokestarRecordMonitorWork *work, u32 screen, u32 window, u32 color);
 static void PokestarRecordMonitor_SetBGPosition(PokestarRecordMonitorWork *work, u32 page);
@@ -474,11 +474,11 @@ static void PokestarRecordMonitor_PrintListItem(void *work, u32 index, PrintWind
 static void PokestarRecordMonitor_OnListSelect(void *work, u32 index, BOOL moved);
 static void PokestarRecordMonitor_OnListScroll(void *work, s16 delta);
 static void PokestarRecordMonitor_PrintItem(PokestarRecordMonitorWork *work, u32 index, PrintWindow *window,
-                                            MsgData *messageData);
+                                            MessageData *messageData);
 static void PokestarRecordMonitor_PrintCentered(PokestarRecordMonitorWork *work, PrintWindow *window, PrintQueue *queue,
-                                                MsgData *messageData, u32 message, u16 color, s32 y);
+                                                MessageData *messageData, u32 message, u16 color, s32 y);
 static void PokestarRecordMonitor_PrintTitle(PokestarRecordMonitorWork *work, PrintWindow *window, PrintQueue *queue,
-                                             MsgData *messageData, u32 message);
+                                             MessageData *messageData, u32 message);
 static void PokestarRecordMonitor_ShowScrollBar(PokestarRecordMonitorWork *work);
 static void PokestarRecordMonitor_UpdateScrollBar(PokestarRecordMonitorWork *work);
 static void PokestarRecordMonitor_UpdateListMarks(PokestarRecordMonitorWork *work, BOOL reset);
@@ -1279,7 +1279,7 @@ static void PokestarRecordMonitor_FlushWindows(PokestarRecordMonitorWork *work) 
 
 // Prints a string into a window of a screen, aligned in it
 static void PokestarRecordMonitor_Print(PokestarRecordMonitorWork *work, u32 screen, u32 window, s32 x, s32 y,
-                                        StrBuf *stringBuffer, u32 align, u16 color) {
+                                        StringBuf *stringBuffer, u32 align, u16 color) {
     u16 offset;
 
     PokestarRecordMonitor_FillWindow(work, screen, window, 0);
@@ -1293,7 +1293,7 @@ static void PokestarRecordMonitor_Print(PokestarRecordMonitorWork *work, u32 scr
 
 // Where a string starts in a window for an alignment. It measures the lower screen's window for either screen, and
 // the upper screen's strings are never aligned
-static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *work, StrBuf *stringBuffer, Font *font,
+static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *work, StringBuf *stringBuffer, Font *font,
                                              u32 align, u32 window) {
     u32 spacing = 0;
     u32 x = 0;
@@ -1336,7 +1336,7 @@ static void PokestarRecordMonitor_PrintLabels(PokestarRecordMonitorWork *work, u
     for (i = 0; i < WINDOW_MAX; i++) {
         u16 message;
         u16 window;
-        StrBuf *stringBuffer;
+        StringBuf *stringBuffer;
 
         if (labels[i].message == LABEL_END) {
             break;
@@ -1573,8 +1573,8 @@ static void PokestarRecordMonitor_Input(PokestarRecordMonitorWork *work) {
 static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *work, BOOL movieOnly) {
     s32 movie = PokestarRecordMonitor_GetMovie(work, work->selected);
     PokestarRecord *record;
-    StrBuf *stringBuffer;
-    StrBuf *format;
+    StringBuf *stringBuffer;
+    StringBuf *format;
     s32 score;
     s32 tenths;
     u32 message;
@@ -1987,7 +1987,7 @@ static void PokestarRecordMonitor_OnListScroll(void *data, s16 delta) {
 }
 
 static void PokestarRecordMonitor_PrintItem(PokestarRecordMonitorWork *work, u32 index, PrintWindow *window,
-                                            MsgData *messageData) {
+                                            MessageData *messageData) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
     PokestarRecordMonitor_PrintTitle(work, window, queue, messageData, FrameList_GetValue(work->list, index));
@@ -1995,8 +1995,8 @@ static void PokestarRecordMonitor_PrintItem(PokestarRecordMonitorWork *work, u32
 
 // Prints a message in the middle of a window
 static void PokestarRecordMonitor_PrintCentered(PokestarRecordMonitorWork *work, PrintWindow *window, PrintQueue *queue,
-                                                MsgData *messageData, u32 message, u16 color, s32 y) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, message);
+                                                MessageData *messageData, u32 message, u16 color, s32 y) {
+    StringBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, message);
     s32 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
     s32 windowWidth = BmpWindow_GetSizeX(window->window) * 8;
 
@@ -2005,7 +2005,7 @@ static void PokestarRecordMonitor_PrintCentered(PokestarRecordMonitorWork *work,
 }
 
 static void PokestarRecordMonitor_PrintTitle(PokestarRecordMonitorWork *work, PrintWindow *window, PrintQueue *queue,
-                                             MsgData *messageData, u32 message) {
+                                             MessageData *messageData, u32 message) {
     PokestarRecordMonitor_PrintCentered(work, window, queue, messageData, message, PRINT_COLOR(15, 14, 0), 4);
 }
 

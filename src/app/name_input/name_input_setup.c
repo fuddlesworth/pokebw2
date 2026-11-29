@@ -11,8 +11,8 @@
 
 #define NAME_ENTRY_NAME_LENGTH 11
 
-NameEntryParam *setupNameEntry(HeapID heapId, u32 mode, u32 gender, u32 sexAndForm, u32 maxLength, const StrBuf *name,
-                               TrainerGameInfoSave *gameInfo) {
+NameEntryParam *setupNameEntry(HeapID heapId, u32 mode, u32 gender, u32 sexAndForm, u32 maxLength,
+                               const StringBuf *name, TrainerGameInfoSave *gameInfo) {
     NameEntryParam *param = GFL_HeapAllocate(heapId, sizeof(NameEntryParam), FALSE, "namein_setup.c", 55);
 
     MI_CpuFill8(param, 0, sizeof(NameEntryParam));
@@ -32,7 +32,7 @@ NameEntryParam *setupNameEntry(HeapID heapId, u32 mode, u32 gender, u32 sexAndFo
     return param;
 }
 
-NameEntryParam *setupPokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLength, const StrBuf *name,
+NameEntryParam *setupPokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLength, const StringBuf *name,
                                       TrainerGameInfoSave *gameInfo) {
     NameEntryParam *param = GFL_HeapAllocate(heapId, sizeof(NameEntryParam), FALSE, "namein_setup.c", 95);
     u32 form;
@@ -55,8 +55,9 @@ NameEntryParam *setupPokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLengt
     return param;
 }
 
-NameEntryParam *pokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLength, const StrBuf *name, StrBuf *boxMessage,
-                                 BoxSaveAccessor *boxes, u32 box, TrainerGameInfoSave *gameInfo) {
+NameEntryParam *pokemonNameEntry(HeapID heapId, PartyPkm *pkm, u32 maxLength, const StringBuf *name,
+                                 StringBuf *boxMessage, BoxSaveAccessor *boxes, u32 box,
+                                 TrainerGameInfoSave *gameInfo) {
     NameEntryParam *param = setupPokemonNameEntry(heapId, pkm, maxLength, name, gameInfo);
 
     param->boxMessage = boxMessage;
@@ -70,7 +71,7 @@ void NameEntryParam_Free(NameEntryParam *param) {
     GFL_HeapFree(param);
 }
 
-void NameEntryParam_GetName(NameEntryParam *param, StrBuf *dest) {
+void NameEntryParam_GetName(NameEntryParam *param, StringBuf *dest) {
     GFL_StringBufCopy(dest, param->name);
 }
 
@@ -78,6 +79,6 @@ BOOL NameEntryParam_IsCanceled(NameEntryParam *param) {
     return param->canceled;
 }
 
-BOOL NameEntryParam_CompareName(NameEntryParam *param, const StrBuf *str) {
+BOOL NameEntryParam_CompareName(NameEntryParam *param, const StringBuf *str) {
     return GFL_StringBufCmp(param->name, str);
 }

@@ -9,11 +9,11 @@
 // Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except InteractiveSoundZoneSystem_Free,
 // InteractiveSoundZoneSystem_Disable and InteractiveSoundZoneSystem_DisableCore
 
-ISSZoneSys *InteractiveSoundZoneSystem_Create(HeapID heapId);
-void InteractiveSoundZoneSystem_Free(ISSZoneSys *sys);
-void InteractiveSoundZoneSystem_Update(ISSZoneSys *sys);
-void InteractiveSoundZoneSystem_ChangeZone(ISSZoneSys *sys, u16 zoneId);
-void InteractiveSoundZoneSystem_Enable(ISSZoneSys *sys, u16 zoneId);
-void InteractiveSoundZoneSystem_Disable(ISSZoneSys *sys);
+InteractiveSoundZoneSystem *InteractiveSoundZoneSystem_Create(HeapID heapId);
+void InteractiveSoundZoneSystem_Free(InteractiveSoundZoneSystem *sys);
+void InteractiveSoundZoneSystem_Update(InteractiveSoundZoneSystem *sys);
+void InteractiveSoundZoneSystem_ChangeZone(InteractiveSoundZoneSystem *sys, u16 zoneId);
+void InteractiveSoundZoneSystem_Enable(InteractiveSoundZoneSystem *sys, u16 zoneId);
+void InteractiveSoundZoneSystem_Disable(InteractiveSoundZoneSystem *sys);
 
 #endif // POKEBW2_SYSTEM_SOUND_INTERACTIVE_SOUND_INTERACTIVE_SOUND_ZONE_SYSTEM_H

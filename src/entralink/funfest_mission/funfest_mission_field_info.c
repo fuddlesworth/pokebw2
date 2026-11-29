@@ -73,7 +73,7 @@ enum {
 #define FUNFEST_MISSION_SLIDE_FRAMES 8
 #define FUNFEST_MISSION_HIGHLIGHT_FRAMES 60
 
-struct FieldFMissionInfo {
+struct FieldFunfestMissionInfo {
     // This file never uses unk0, unk4 or unk24, which the allocation zeroes
     u32 unk0;
     u32 unk4;
@@ -82,7 +82,7 @@ struct FieldFMissionInfo {
     ArcTool *arc;
     HeapID heapId;
     LinkFestival *festival;
-    FestMissionConfig *config;
+    FunfestMissionConfig *config;
     u8 shown : 1;
     // Whether the group's label and digits are shown, with more than one player in the mission
     u8 groupVisible : 1;
@@ -107,7 +107,7 @@ struct FieldFMissionInfo {
 
 // A task that slides count actors from first into place, from yOffset away, over timer frames
 typedef struct {
-    FieldFMissionInfo *info;
+    FieldFunfestMissionInfo *info;
     u8 first;
     u8 count;
     int timer;
@@ -116,35 +116,37 @@ typedef struct {
 
 // A task that hides a highlight when the score's or the time's timer runs out
 typedef struct {
-    FieldFMissionInfo *info;
+    FieldFunfestMissionInfo *info;
 } FieldFunfestMissionBlink;
 
-static void FieldFunfestMissionInfo_LoadResources(FieldFMissionInfo *info, ArcTool *arc);
-static void FieldFunfestMissionInfo_FreeResources(FieldFMissionInfo *info);
-static CellActor *FieldFunfestMissionInfo_CreateActor(FieldFMissionInfo *info, s16 x, s16 y, u16 sequence, u8 priority);
-static void FieldFunfestMissionInfo_CreateActors(FieldFMissionInfo *info);
-static void FieldFunfestMissionInfo_DeleteActors(FieldFMissionInfo *info);
-static void FieldFunfestMissionInfo_SetActorsVisible(FieldFMissionInfo *info, BOOL visible);
-static void FieldFunfestMissionInfo_Hide(FieldFMissionInfo *info);
-static BOOL FieldFunfestMissionInfo_IsGroupVisible(FieldFMissionInfo *info);
+static void FieldFunfestMissionInfo_LoadResources(FieldFunfestMissionInfo *info, ArcTool *arc);
+static void FieldFunfestMissionInfo_FreeResources(FieldFunfestMissionInfo *info);
+static CellActor *FieldFunfestMissionInfo_CreateActor(FieldFunfestMissionInfo *info, s16 x, s16 y, u16 sequence,
+                                                      u8 priority);
+static void FieldFunfestMissionInfo_CreateActors(FieldFunfestMissionInfo *info);
+static void FieldFunfestMissionInfo_DeleteActors(FieldFunfestMissionInfo *info);
+static void FieldFunfestMissionInfo_SetActorsVisible(FieldFunfestMissionInfo *info, BOOL visible);
+static void FieldFunfestMissionInfo_Hide(FieldFunfestMissionInfo *info);
+static BOOL FieldFunfestMissionInfo_IsGroupVisible(FieldFunfestMissionInfo *info);
 static u32 FieldFunfestMissionInfo_GetDigit(u32 value, u8 digit);
-static void FieldFunfestMissionInfo_SetNumber(FieldFMissionInfo *info, u32 value, int digits, int firstActor,
+static void FieldFunfestMissionInfo_SetNumber(FieldFunfestMissionInfo *info, u32 value, int digits, int firstActor,
                                               BOOL showZeros);
-static void FieldFunfestMissionInfo_UpdateTime(FieldFMissionInfo *info, BOOL force);
-static void FieldFunfestMissionInfo_UpdateGroupCount(FieldFMissionInfo *info);
-static void FieldFunfestMissionInfo_SetActorX(FieldFMissionInfo *info, u8 actor, u16 x);
+static void FieldFunfestMissionInfo_UpdateTime(FieldFunfestMissionInfo *info, BOOL force);
+static void FieldFunfestMissionInfo_UpdateGroupCount(FieldFunfestMissionInfo *info);
+static void FieldFunfestMissionInfo_SetActorX(FieldFunfestMissionInfo *info, u8 actor, u16 x);
 static void FieldFunfestMissionInfo_GetScoreLayout(int targetKind, int score, u16 *iconX, u16 *scoreX);
-static void FieldFunfestMissionInfo_UpdateScore(FieldFMissionInfo *info);
-static void FieldFunfestMissionInfo_Show(FieldFMissionInfo *info);
-static void FieldFunfestMissionInfo_StartSlide(FieldFMissionInfo *info, u8 first, u8 count, int yOffset);
+static void FieldFunfestMissionInfo_UpdateScore(FieldFunfestMissionInfo *info);
+static void FieldFunfestMissionInfo_Show(FieldFunfestMissionInfo *info);
+static void FieldFunfestMissionInfo_StartSlide(FieldFunfestMissionInfo *info, u8 first, u8 count, int yOffset);
 static void FieldFunfestMissionInfo_SlideTask(TCBEx *task, void *data);
-static void FieldFunfestMissionInfo_UpdateScoreHighlight(FieldFMissionInfo *info);
+static void FieldFunfestMissionInfo_UpdateScoreHighlight(FieldFunfestMissionInfo *info);
 static void FieldFunfestMissionInfo_ScoreHighlightTask(TCBEx *task, void *data);
-static void FieldFunfestMissionInfo_UpdateTimeHighlight(FieldFMissionInfo *info);
+static void FieldFunfestMissionInfo_UpdateTimeHighlight(FieldFunfestMissionInfo *info);
 static void FieldFunfestMissionInfo_TimeHighlightTask(TCBEx *task, void *data);
 
-FieldFMissionInfo *FieldFunfestMissionInfo_Create(GameSystem *gsys, HeapID heapId) {
-    FieldFMissionInfo *info = GFL_HeapAllocate(heapId, sizeof(FieldFMissionInfo), TRUE, "field_fmission_info.c", 192);
+FieldFunfestMissionInfo *FieldFunfestMissionInfo_Create(GameSystem *gsys, HeapID heapId) {
+    FieldFunfestMissionInfo *info =
+        GFL_HeapAllocate(heapId, sizeof(FieldFunfestMissionInfo), TRUE, "field_fmission_info.c", 192);
 
     info->arc = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_FMISSION_INFO, heapId);
     info->heapId = heapId;
@@ -161,7 +163,7 @@ FieldFMissionInfo *FieldFunfestMissionInfo_Create(GameSystem *gsys, HeapID heapI
     return info;
 }
 
-void FieldFunfestMissionInfo_Free(FieldFMissionInfo *info) {
+void FieldFunfestMissionInfo_Free(FieldFunfestMissionInfo *info) {
     GFL_TCBExManagerFreeTasks(info->tasks);
     GFL_TCBExManagerFree(info->tasks);
     FieldFunfestMissionInfo_DeleteActors(info);
@@ -169,7 +171,7 @@ void FieldFunfestMissionInfo_Free(FieldFMissionInfo *info) {
     GFL_HeapFree(info);
 }
 
-void FieldFunfestMissionInfo_Update(FieldFMissionInfo *info) {
+void FieldFunfestMissionInfo_Update(FieldFunfestMissionInfo *info) {
     if (isFunfestMissionAvailable(info->config)) {
         BOOL running = Field_IsEventRunning(info->field);
 
@@ -188,7 +190,7 @@ void FieldFunfestMissionInfo_Update(FieldFMissionInfo *info) {
     }
 }
 
-void FieldFunfestMissionInfo_UpdateDisplay(FieldFMissionInfo *info) {
+void FieldFunfestMissionInfo_UpdateDisplay(FieldFunfestMissionInfo *info) {
     if (isFunfestMissionAvailable(info->config) && info->shown) {
         FieldFunfestMissionInfo_UpdateTime(info, FALSE);
         info->groupVisible = FieldFunfestMissionInfo_IsGroupVisible(info);
@@ -197,7 +199,7 @@ void FieldFunfestMissionInfo_UpdateDisplay(FieldFMissionInfo *info) {
     }
 }
 
-static void FieldFunfestMissionInfo_LoadResources(FieldFMissionInfo *info, ArcTool *arc) {
+static void FieldFunfestMissionInfo_LoadResources(FieldFunfestMissionInfo *info, ArcTool *arc) {
     info->unit = CellActorUnit_Create(FUNFEST_MISSION_ACTOR_COUNT, 0, info->heapId);
     {
         CellActorSurfaceSetup surface = { 0, 0, 256, 192, 0, 2 };
@@ -215,7 +217,7 @@ static void FieldFunfestMissionInfo_LoadResources(FieldFMissionInfo *info, ArcTo
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void FieldFunfestMissionInfo_FreeResources(FieldFMissionInfo *info) {
+static void FieldFunfestMissionInfo_FreeResources(FieldFunfestMissionInfo *info) {
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
     CellActorSystem_FreeCellAnims(info->cellAnims);
     CellActorSystem_FreeChars(info->chars);
@@ -224,7 +226,7 @@ static void FieldFunfestMissionInfo_FreeResources(FieldFMissionInfo *info) {
     CellActorUnit_Delete(info->unit);
 }
 
-static CellActor *FieldFunfestMissionInfo_CreateActor(FieldFMissionInfo *info, s16 x, s16 y, u16 sequence,
+static CellActor *FieldFunfestMissionInfo_CreateActor(FieldFunfestMissionInfo *info, s16 x, s16 y, u16 sequence,
                                                       u8 priority) {
     CellActorSetup setup;
     CellActor *actor;
@@ -242,7 +244,7 @@ static CellActor *FieldFunfestMissionInfo_CreateActor(FieldFMissionInfo *info, s
     return actor;
 }
 
-static void FieldFunfestMissionInfo_CreateActors(FieldFMissionInfo *info) {
+static void FieldFunfestMissionInfo_CreateActors(FieldFunfestMissionInfo *info) {
     int i;
 
     info->actors[FUNFEST_MISSION_ACTOR_GROUP_LABEL] =
@@ -284,7 +286,7 @@ static void FieldFunfestMissionInfo_CreateActors(FieldFMissionInfo *info) {
     }
 }
 
-static void FieldFunfestMissionInfo_DeleteActors(FieldFMissionInfo *info) {
+static void FieldFunfestMissionInfo_DeleteActors(FieldFunfestMissionInfo *info) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_ACTOR_COUNT; i++) {
@@ -293,7 +295,7 @@ static void FieldFunfestMissionInfo_DeleteActors(FieldFMissionInfo *info) {
     }
 }
 
-static void FieldFunfestMissionInfo_SetActorsVisible(FieldFMissionInfo *info, BOOL visible) {
+static void FieldFunfestMissionInfo_SetActorsVisible(FieldFunfestMissionInfo *info, BOOL visible) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_ACTOR_COUNT; i++) {
@@ -301,14 +303,14 @@ static void FieldFunfestMissionInfo_SetActorsVisible(FieldFMissionInfo *info, BO
     }
 }
 
-static void FieldFunfestMissionInfo_Hide(FieldFMissionInfo *info) {
+static void FieldFunfestMissionInfo_Hide(FieldFunfestMissionInfo *info) {
     FieldFunfestMissionInfo_SetActorsVisible(info, FALSE);
     info->shown = FALSE;
     CellActorUnit_SetActive(info->unit, FALSE);
     info->scoreTimer = 0;
 }
 
-static BOOL FieldFunfestMissionInfo_IsGroupVisible(FieldFMissionInfo *info) {
+static BOOL FieldFunfestMissionInfo_IsGroupVisible(FieldFunfestMissionInfo *info) {
     return LinkFestival_GetMemberCount(info->festival) > 1;
 }
 
@@ -318,7 +320,7 @@ static u32 FieldFunfestMissionInfo_GetDigit(u32 value, u8 digit) {
     return value % powers[digit + 1] / powers[digit];
 }
 
-static void FieldFunfestMissionInfo_SetNumber(FieldFMissionInfo *info, u32 value, int digits, int firstActor,
+static void FieldFunfestMissionInfo_SetNumber(FieldFunfestMissionInfo *info, u32 value, int digits, int firstActor,
                                               BOOL showZeros) {
     int i;
     BOOL started = FALSE;
@@ -342,7 +344,7 @@ static void FieldFunfestMissionInfo_SetNumber(FieldFMissionInfo *info, u32 value
     }
 }
 
-static void FieldFunfestMissionInfo_UpdateTime(FieldFMissionInfo *info, BOOL force) {
+static void FieldFunfestMissionInfo_UpdateTime(FieldFunfestMissionInfo *info, BOOL force) {
     int time = LinkFestival_GetSecondsLeft(info->festival);
     int minutes = time / 60;
 
@@ -358,7 +360,7 @@ static void FieldFunfestMissionInfo_UpdateTime(FieldFMissionInfo *info, BOOL for
     }
 }
 
-static void FieldFunfestMissionInfo_UpdateGroupCount(FieldFMissionInfo *info) {
+static void FieldFunfestMissionInfo_UpdateGroupCount(FieldFunfestMissionInfo *info) {
     if (info->groupVisible) {
         CellActor_SetVisible(info->actors[FUNFEST_MISSION_ACTOR_GROUP_LABEL], TRUE);
         FieldFunfestMissionInfo_SetNumber(info, LinkFestival_GetShownScore(info->festival),
@@ -366,7 +368,7 @@ static void FieldFunfestMissionInfo_UpdateGroupCount(FieldFMissionInfo *info) {
     }
 }
 
-static void FieldFunfestMissionInfo_SetActorX(FieldFMissionInfo *info, u8 actor, u16 x) {
+static void FieldFunfestMissionInfo_SetActorX(FieldFunfestMissionInfo *info, u8 actor, u16 x) {
     info->positions[actor].x = x;
     CellActor_SetSurfacePosition(info->actors[actor], &info->positions[actor], CELL_ACTOR_SURFACE_MAIN);
 }
@@ -377,7 +379,7 @@ static void FieldFunfestMissionInfo_GetScoreLayout(int targetKind, int score, u1
     *scoreX = 44;
 }
 
-static void FieldFunfestMissionInfo_UpdateScore(FieldFMissionInfo *info) {
+static void FieldFunfestMissionInfo_UpdateScore(FieldFunfestMissionInfo *info) {
     int i;
     int targetKind = info->config->info.targetKind;
     int score = LinkFestival_GetShownTotal(info->festival);
@@ -395,7 +397,7 @@ static void FieldFunfestMissionInfo_UpdateScore(FieldFMissionInfo *info) {
     }
 }
 
-static void FieldFunfestMissionInfo_Show(FieldFMissionInfo *info) {
+static void FieldFunfestMissionInfo_Show(FieldFunfestMissionInfo *info) {
     info->groupVisible = FieldFunfestMissionInfo_IsGroupVisible(info);
     // The bottom's actors, from the group's label or the score's, slide up, and the top's slide down
     if (info->groupVisible) {
@@ -416,7 +418,7 @@ static void FieldFunfestMissionInfo_Show(FieldFMissionInfo *info) {
     CellActorUnit_SetActive(info->unit, TRUE);
 }
 
-static void FieldFunfestMissionInfo_StartSlide(FieldFMissionInfo *info, u8 first, u8 count, int yOffset) {
+static void FieldFunfestMissionInfo_StartSlide(FieldFunfestMissionInfo *info, u8 first, u8 count, int yOffset) {
     FieldFunfestMissionSlide *slide;
     int i;
     TCBEx *task =
@@ -445,7 +447,7 @@ static void FieldFunfestMissionInfo_StartSlide(FieldFMissionInfo *info, u8 first
 
 static void FieldFunfestMissionInfo_SlideTask(TCBEx *task, void *data) {
     FieldFunfestMissionSlide *slide = data;
-    FieldFMissionInfo *info = slide->info;
+    FieldFunfestMissionInfo *info = slide->info;
     int i;
     CellActorPosition pos;
 
@@ -467,7 +469,7 @@ static void FieldFunfestMissionInfo_SlideTask(TCBEx *task, void *data) {
     }
 }
 
-static void FieldFunfestMissionInfo_UpdateScoreHighlight(FieldFMissionInfo *info) {
+static void FieldFunfestMissionInfo_UpdateScoreHighlight(FieldFunfestMissionInfo *info) {
     u32 score = LinkFestival_GetTotalScore(info->festival);
 
     if (LinkFestival_GetShownTotal(info->festival) < score) {
@@ -492,7 +494,7 @@ static void FieldFunfestMissionInfo_UpdateScoreHighlight(FieldFMissionInfo *info
 
 static void FieldFunfestMissionInfo_ScoreHighlightTask(TCBEx *task, void *data) {
     FieldFunfestMissionBlink *blink = data;
-    FieldFMissionInfo *info = blink->info;
+    FieldFunfestMissionInfo *info = blink->info;
 
     if (info->scoreTimer != 0) {
         info->scoreTimer--;
@@ -504,7 +506,7 @@ static void FieldFunfestMissionInfo_ScoreHighlightTask(TCBEx *task, void *data) 
     GFL_TCBExRequestEnd(task);
 }
 
-static void FieldFunfestMissionInfo_UpdateTimeHighlight(FieldFMissionInfo *info) {
+static void FieldFunfestMissionInfo_UpdateTimeHighlight(FieldFunfestMissionInfo *info) {
     if (LinkFestival_GetSecondsGained(info->festival)) {
         info->timeTimer = FUNFEST_MISSION_HIGHLIGHT_FRAMES;
         LinkFestival_ClearSecondsGained(info->festival);
@@ -526,7 +528,7 @@ static void FieldFunfestMissionInfo_UpdateTimeHighlight(FieldFMissionInfo *info)
 
 static void FieldFunfestMissionInfo_TimeHighlightTask(TCBEx *task, void *data) {
     FieldFunfestMissionBlink *blink = data;
-    FieldFMissionInfo *info = blink->info;
+    FieldFunfestMissionInfo *info = blink->info;
 
     if (info->timeTimer != 0) {
         info->timeTimer--;

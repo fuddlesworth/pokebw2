@@ -30,8 +30,8 @@
 
 struct PartySelectList {
     Field *field;
-    PokeParty *playerParty;
-    PokeParty *bbox;
+    PokemonParty *playerParty;
+    PokemonParty *bbox;
     HeapID heapId;
     // Set when the team fails the regulation
     int partyIneligible;
@@ -49,11 +49,11 @@ struct PartySelectList {
     u16 itemCells;
     u16 itemChars;
     WordSet *wordSet;
-    FieldMsgBG *messageBGSystem;
-    MsgData *messageData;
+    FieldMessageBG *messageBGSystem;
+    MessageData *messageData;
     ListMenuUI *list;
-    FieldMsgWin *infoWindow;
-    MoneyWin *moneyWindow;
+    FieldMessageWindow *infoWindow;
+    MoneyWindow *moneyWindow;
     Font *font;
     int cursor;
     u8 state;
@@ -92,7 +92,7 @@ static void PartySelectList_CursorCallback(BmpMenuList *list, s32 value, u8 init
 static void PartySelectList_RowColorCallback(BmpMenuList *list, s32 value, u8 y);
 static void PartySelectList_ShowPreview(PartySelectList *psl, u32 mode);
 static void PartySelectList_FreePreviewWindow(PartySelectList *psl);
-static void PartySelectList_DrawPartyDetails(PartySelectList *psl, PokeParty *party);
+static void PartySelectList_DrawPartyDetails(PartySelectList *psl, PokemonParty *party);
 static void PartySelectList_CreatePreviewWindow(PartySelectList *psl);
 
 static const ListMenuRow sPartySelectRows[] = {
@@ -117,7 +117,7 @@ static const ListMenuRequest sPartySelectRequest = {
     .height = 6,
 };
 
-PartySelectList *PartySelectList_Create(Field *field, PokeParty *playerParty, PokeParty *bbox, u8 partyIneligible,
+PartySelectList *PartySelectList_Create(Field *field, PokemonParty *playerParty, PokemonParty *bbox, u8 partyIneligible,
                                         u32 bboxIneligible, HeapID heapId) {
     PartySelectList *psl;
 
@@ -462,7 +462,7 @@ static void PartySelectList_ShowItemIcons(PartySelectList *psl, u32 mode) {
 }
 
 static void PartySelectList_CreateMessages(PartySelectList *psl) {
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(psl->field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(psl->field);
 
     psl->messageData = MessageBGPrinter_CreateMessageData(messageBGSystem, TEXT_BANK_0104);
     psl->messageBGSystem = messageBGSystem;
@@ -545,9 +545,9 @@ static void PartySelectList_FreePreviewWindow(PartySelectList *psl) {
     }
 }
 
-static void PartySelectList_DrawPartyDetails(PartySelectList *psl, PokeParty *party) {
-    StrBuf *text;
-    StrBuf *format;
+static void PartySelectList_DrawPartyDetails(PartySelectList *psl, PokemonParty *party) {
+    StringBuf *text;
+    StringBuf *format;
     int count;
     int i;
 
@@ -593,7 +593,7 @@ static void PartySelectList_DrawPartyDetails(PartySelectList *psl, PokeParty *pa
 }
 
 static void PartySelectList_ShowPreview(PartySelectList *psl, u32 mode) {
-    PokeParty *party;
+    PokemonParty *party;
 
     if (mode == PARTY_SELECT_PARTY) {
         party = psl->playerParty;

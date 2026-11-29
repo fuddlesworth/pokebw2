@@ -146,7 +146,7 @@ enum {
 
 GameEventReturnCode EventFieldFishing_Callback(GameEvent *event, u32 *state, void *data) {
     FishingEventWork *work;
-    PokeParty *party;
+    PokemonParty *party;
     PartyPkm *pkm;
     GameEvent *next;
     u32 result;

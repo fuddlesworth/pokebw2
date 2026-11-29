@@ -11,11 +11,11 @@
 
 // mus_comm_func.c, overlay 211, which the ROM names: the musical's communication between the players of a show
 
-void MusicalComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSys *comm, u16 value);
+void MusicalComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSystem *comm, u16 value);
 void MusicalComm_Quit(MusCommWork *comm);
 void MusicalComm_UpdateRole(MusCommWork *comm);
 void MusicalComm_RegisterCommands(MusCommWork *comm);
-void MusicalComm_SetUp(MusCommWork *comm, PlayerInfo *info, BoxPkm *pkm, GameCommSys *gameComm, Ov210Work *ov210,
+void MusicalComm_SetUp(MusCommWork *comm, PlayerInfo *info, BoxPkm *pkm, GameCommSystem *gameComm, Ov210Work *ov210,
                        HeapID heapId);
 // Sends a timing number to synchronize on, and whether the others reached it (or the connection failed)
 void MusicalComm_SendTiming(MusCommWork *comm, u8 timing);
@@ -25,7 +25,7 @@ void MusicalComm_StartSendingSound(MusCommWork *comm);
 BOOL MusicalComm_IsSoundReceived(MusCommWork *comm);
 PlayerInfo *MusicalComm_GetPlayerInfo(MusCommWork *comm, u8 index);
 BoxPkm *MusicalComm_GetPlayerPkm(MusCommWork *comm, u8 index);
-MusicalPoke *MusicalComm_GetPokemonByPosition(MusCommWork *comm, u8 index);
+MusicalPokemon *MusicalComm_GetPokemonByPosition(MusCommWork *comm, u8 index);
 BOOL MusicalComm_IsProgramReceived(MusCommWork *comm);
 BOOL MusicalComm_IsScriptReceived(MusCommWork *comm);
 u8 MusicalComm_GetSelfPosition(MusCommWork *comm);
@@ -46,13 +46,13 @@ BOOL MusicalComm_AreAllInfoReceived(MusCommWork *comm);
 BOOL MusicalComm_AreAllPokesReceived(MusCommWork *comm);
 void MusicalComm_BeginDataTiming(MusCommWork *comm, u32 programPoints, u32 programNpcs);
 void MusicalComm_BeginProgramTiming(MusCommWork *comm);
-void MusicalComm_BeginSendPokemon(MusCommWork *comm, MusicalPoke *pokemon);
+void MusicalComm_BeginSendPokemon(MusCommWork *comm, MusicalPokemon *pokemon);
 u32 MusicalComm_GetProgramPoints(MusCommWork *comm);
 u32 MusicalComm_GetProgramNpcs(MusCommWork *comm);
 u8 MusicalComm_GetPlayerEquip(MusCommWork *comm, u8 index, u8 equip);
 // The network init data, which overlay 174 gets as a number
 const GFLNetInitData *MusicalComm_GetNetInitData(GameData *gameData);
-// Its GameCommSys callbacks for GAME_COMM_NO_MUSICAL (see game_comm.c)
+// Its GameCommSystem callbacks for GAME_COMM_NO_MUSICAL (see game_comm.c)
 void *MusicalComm_Init(u32 *seq, void *param);
 BOOL MusicalComm_Exit(u32 *seq, void *param, void *work);
 BOOL MusicalComm_ExitWait(u32 *seq, void *param, void *work);

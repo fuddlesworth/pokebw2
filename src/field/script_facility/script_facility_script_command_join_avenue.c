@@ -50,7 +50,7 @@ enum {
 
 // The page of records that ScriptCommand_JoinAvenue_ShowRecords shows, while the script waits
 typedef struct {
-    MoneyWin *window;
+    MoneyWindow *window;
     s16 page;
     u16 state;
     u16 *var;
@@ -872,7 +872,7 @@ BOOL ScriptCommand_JoinAvenue_Visit(VM *vm, FieldScriptEnv *env) {
     Field *field;
     JoinAvenueSystem *sys;
     JoinAvenuePersonData *data;
-    ResortWork *joinAvenueWork;
+    JoinAvenueWork *joinAvenueWork;
     void *texts;
     void *datas;
     u16 argument;
@@ -1144,7 +1144,7 @@ BOOL ScriptCommand_JoinAvenue_SetOccupantWords(VM *vm, FieldScriptEnv *env) {
             if (value != 0) {
                 if (n == 0) {
                     WordSet *wordSet = ScriptWork_GetWordSet(data);
-                    StrBuf *stringBuffer = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
+                    StringBuf *stringBuffer = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
                     u32 gender = joinAveTextHandler(person, JOIN_AVE_PARAM_GENDER, NULL);
                     u16 text[64];
 
@@ -1185,8 +1185,8 @@ BOOL ScriptCommand_JoinAvenue_SetNPCWord(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet;
     HeapID heapId;
     void *npc;
-    MsgData *messageData;
-    StrBuf *stringBuffer;
+    MessageData *messageData;
+    StringBuf *stringBuffer;
 
     FieldScriptEnv_GetGameData(env);
     field = GSYS_GetField(gsys);
@@ -1240,7 +1240,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_6 = 19,
         JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_7 = 20,
     } mode;
-    MsgData *messageData;
+    MessageData *messageData;
     BOOL any;
     u16 *var;
     JoinAvenuePerson *person;
@@ -1252,7 +1252,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
     int i;
     u32 n;
     u32 count;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
 
     data = FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);
@@ -1683,7 +1683,7 @@ static BOOL JoinAvenueCommand_UpdateRecords(VM *vm, void *data) {
     void **ptr = ScriptWork_GetUserHeapPtr(arg);
     HeapID heapId = Field_GetHeapID(field);
     JoinAvenueRecordsWork *work = *ptr;
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
     WordSet *wordSet = ScriptWork_GetWordSet(arg);
 
     switch (work->state) {

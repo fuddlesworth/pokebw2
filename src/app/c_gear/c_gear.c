@@ -644,7 +644,7 @@ static void CGearSw_TurnLampsOff(CGearSw *work) {
 // Picks what each lamp shows, for the lamp of a pattern that has run out: the pattern and color are only taken if
 // they are for this lamp and pattern
 static void CGearSw_SetLampPattern(CGearSw *work, int pattern, int lamp, BOOL init, BOOL alert) {
-    GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(work->gsys);
     u32 busy;
     BOOL idle;
     u32 intrude;
@@ -2171,7 +2171,7 @@ static void CGearSw_VBlankTask(TCB *tcb, void *data) {
 
 static void CGearSw_Init(CGearSw *work, CGearSettings *settings, FieldSubscreen *subscreen, GameSystem *gsys,
                          BOOL startup) {
-    GameCommSys *comm;
+    GameCommSystem *comm;
     BOOL active;
 
     work->heapId = HEAPID_FIELD_MENU;
@@ -2232,7 +2232,7 @@ static void CGearSw_Init(CGearSw *work, CGearSettings *settings, FieldSubscreen 
 }
 
 static void CGearSw_Exit(CGearSw *work) {
-    GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
+    GameCommSystem *comm = GSYS_GetGameCommSystem(work->gsys);
 
     if (comm != NULL && Intrude_GetVisitProgress(comm) == INTRUDE_VISIT_DONE) {
         Intrude_SetCompleted(comm);

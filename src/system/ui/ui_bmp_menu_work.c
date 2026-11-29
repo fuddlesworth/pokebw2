@@ -31,7 +31,7 @@ void ListMenuCore_FreeOptionList(ListMenuOption *options) {
     GFL_HeapFree(options);
 }
 
-void ListMenuCore_AppendMessageOption(ListMenuOption *options, MsgData *messageData, u32 messageId, s32 value,
+void ListMenuCore_AppendMessageOption(ListMenuOption *options, MessageData *messageData, u32 messageId, s32 value,
                                       HeapID heapId) {
     u32 listHeapId;
     ListMenuOption *option = ListMenuCore_GetNextOptionPtr(options, &listHeapId);
@@ -42,7 +42,7 @@ void ListMenuCore_AppendMessageOption(ListMenuOption *options, MsgData *messageD
     }
 }
 
-void ListMenuCore_AppendStringBufOption(ListMenuOption *options, const StrBuf *text, s32 value, HeapID heapId) {
+void ListMenuCore_AppendStringBufOption(ListMenuOption *options, const StringBuf *text, s32 value, HeapID heapId) {
     u32 listHeapId;
     ListMenuOption *option = ListMenuCore_GetNextOptionPtr(options, &listHeapId);
 

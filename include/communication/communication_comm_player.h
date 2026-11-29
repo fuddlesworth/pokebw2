@@ -40,9 +40,9 @@ typedef struct {
     u8 busy : 1;
 } CommPlayerSent;
 
-struct CommPlayerSys {
+struct CommPlayerSystem {
     GameSystem *gsys;
-    FldCommActSys *actor_control;
+    FieldCommActorSystem *actor_control;
     CommPlayer players[COMM_PLAYER_MAX];
     CommPlayerSent last;
     u32 pad88;
@@ -54,18 +54,18 @@ struct CommPlayerSys {
     u8 allowRun;
 };
 
-CommPlayerSys *CommPlayer_Init(u8 count, GameSystem *gsys, HeapID heapId, u8 allowRun);
-void CommPlayer_Exit(GameSystem *gsys, CommPlayerSys *cps);
-void CommPlayer_Update(GameSystem *gsys, CommPlayerSys *cps);
-void CommPlayer_Add(CommPlayerSys *cps, int index, u16 modelId, const CommPlayerStatus *status);
+CommPlayerSystem *CommPlayer_Init(u8 count, GameSystem *gsys, HeapID heapId, u8 allowRun);
+void CommPlayer_Exit(GameSystem *gsys, CommPlayerSystem *cps);
+void CommPlayer_Update(GameSystem *gsys, CommPlayerSystem *cps);
+void CommPlayer_Add(CommPlayerSystem *cps, int index, u16 modelId, const CommPlayerStatus *status);
 // Takes the actors down before the field closes, and puts them back after
-void CommPlayer_HideActors(CommPlayerSys *cps);
-void CommPlayer_RestoreActors(CommPlayerSys *cps);
-BOOL CommPlayer_IsActive(CommPlayerSys *cps, int index);
-void CommPlayer_SetStatus(CommPlayerSys *cps, int index, const CommPlayerStatus *status);
+void CommPlayer_HideActors(CommPlayerSystem *cps);
+void CommPlayer_RestoreActors(CommPlayerSystem *cps);
+BOOL CommPlayer_IsActive(CommPlayerSystem *cps, int index);
+void CommPlayer_SetStatus(CommPlayerSystem *cps, int index, const CommPlayerStatus *status);
 // The player's own state, and whether it changed since it was last sent
-BOOL CommPlayer_GetMyStatus(CommPlayerSys *cps, CommPlayerStatus *status);
+BOOL CommPlayer_GetMyStatus(CommPlayerSystem *cps, CommPlayerStatus *status);
 // Whether another player's actor is at a grid position, with its network ID; *index is where to look from
-BOOL CommPlayer_FindActor(CommPlayerSys *cps, s16 x, s16 y, s16 z, u32 *netId, u32 *index);
+BOOL CommPlayer_FindActor(CommPlayerSystem *cps, s16 x, s16 y, s16 z, u32 *netId, u32 *index);
 
 #endif // POKEBW2_COMMUNICATION_COMMUNICATION_COMM_PLAYER_H

@@ -63,13 +63,13 @@ enum {
 // What the Professor says in a call on the Xtransceiver, named after the ROM's "local_tvt_person_doctor.c": how a
 // Pokémon of the party evolves, and how the Pokédex is coming along
 
-struct LocalTvtDoctor {
+struct LocalXtransceiverDoctor {
     int step;
     u32 timer;
-    LocalTvtPokeSelect *select;
+    LocalXtransceiverPokemonSelect *select;
     GameData *gameData;
-    MsgData *evolutionMessageData;
-    MsgData *pokedexMessageData;
+    MessageData *evolutionMessageData;
+    MessageData *pokedexMessageData;
     ArcTool *evolutionFile;
     u16 heapId;
     // What the evaluation of the Pokédex says after the count, the count and the jingle
@@ -81,44 +81,50 @@ struct LocalTvtDoctor {
 };
 
 // The message for a species, item or move
-struct LocalTvtEvolutionMsg {
+struct LocalXtransceiverEvolutionMessage {
     u16 key;
     u16 messageId;
 };
 
-static LocalTvtDoctor *LocalXtransceiverDoctor_Create(GameData *gameData, HeapID heapId);
-static void LocalXtransceiverDoctor_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverDoctor_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverDoctor_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverDoctor_Evolution(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalXtransceiverDoctor_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
+static LocalXtransceiverDoctor *LocalXtransceiverDoctor_Create(GameData *gameData, HeapID heapId);
+static void LocalXtransceiverDoctor_Free(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work);
+static BOOL LocalXtransceiverDoctor_Greet(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                          void *work);
+static BOOL LocalXtransceiverDoctor_Chat(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work);
+static BOOL LocalXtransceiverDoctor_Evolution(LocalXtransceiverPerson *person,
+                                              const LocalXtransceiverPersonSetup *setup, void *work);
+static BOOL LocalXtransceiverDoctor_Pokedex(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                            void *work);
+static BOOL LocalXtransceiverDoctor_Bye(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                        void *work);
 static u16 LocalXtransceiverDoctor_GetEvolutionMessage(ArcTool *evolutionFile, u16 species);
-static BOOL LocalXtransceiverDoctor_FindEvolutionMessage(const LocalTvtEvolutionMsg *table, u32 count, u32 key,
-                                                         u16 *messageId);
-static void LocalXtransceiverDoctor_EvaluatePokedex(PokeDexSave *pokedex, EventWork *eventWork, HeapID heapId,
+static BOOL LocalXtransceiverDoctor_FindEvolutionMessage(const LocalXtransceiverEvolutionMessage *table, u32 count,
+                                                         u32 key, u16 *messageId);
+static void LocalXtransceiverDoctor_EvaluatePokedex(PokemonDexSave *pokedex, EventWork *eventWork, HeapID heapId,
                                                     u16 *startMessage, u16 *messageId, u16 *count, u16 *jingle,
                                                     BOOL *award);
 
-static const LocalTvtEvolutionMsg sLocalXtransceiverLevelItemMsgs[] = {
+static const LocalXtransceiverEvolutionMessage sLocalXtransceiverLevelItemMsgs[] = {
     { ITEM_RAZOR_FANG, 40 },
     { ITEM_RAZOR_CLAW, 41 },
 };
 
-static const LocalTvtEvolutionMsg sLocalXtransceiverLevelMoveMsgs[] = {
+static const LocalXtransceiverEvolutionMessage sLocalXtransceiverLevelMoveMsgs[] = {
     { MOVE_MIMIC, 50 },
     { MOVE_DOUBLE_HIT, 51 },
     { MOVE_ROLLOUT, 52 },
     { MOVE_ANCIENT_POWER, 53 },
 };
 
-static const LocalTvtEvolutionMsg sLocalXtransceiverItemMsgs[] = {
+static const LocalXtransceiverEvolutionMessage sLocalXtransceiverItemMsgs[] = {
     { ITEM_THUNDERSTONE, 42 }, { ITEM_SUN_STONE, 43 },  { ITEM_MOON_STONE, 44 },  { ITEM_FIRE_STONE, 45 },
     { ITEM_WATER_STONE, 46 },  { ITEM_LEAF_STONE, 47 }, { ITEM_SHINY_STONE, 48 }, { ITEM_DUSK_STONE, 49 },
 };
 
 // clang-format off
-static const LocalTvtEvolutionMsg sLocalXtransceiverTradeItemMsgs[] = {
+static const LocalXtransceiverEvolutionMessage sLocalXtransceiverTradeItemMsgs[] = {
     { ITEM_UP_GRADE, 29 },     { ITEM_KINGS_ROCK, 30 },   { ITEM_DEEP_SEA_TOOTH, 31 }, { ITEM_DEEP_SEA_SCALE, 32 },
     { ITEM_METAL_COAT, 33 },   { ITEM_DRAGON_SCALE, 34 }, { ITEM_PROTECTOR, 35 },      { ITEM_ELECTIRIZER, 36 },
     { ITEM_MAGMARIZER, 37 },   { ITEM_DUBIOUS_DISC, 38 }, { ITEM_REAPER_CLOTH, 39 },
@@ -127,15 +133,15 @@ static const LocalTvtEvolutionMsg sLocalXtransceiverTradeItemMsgs[] = {
 // clang-format on
 
 // The species that evolve in more than one way
-static const LocalTvtEvolutionMsg sLocalXtransceiverSpeciesMsgs[] = {
+static const LocalXtransceiverEvolutionMessage sLocalXtransceiverSpeciesMsgs[] = {
     { SPECIES_GLOOM, 54 },   { SPECIES_POLIWHIRL, 55 }, { SPECIES_SLOWPOKE, 56 }, { SPECIES_EEVEE, 57 },
     { SPECIES_TYROGUE, 58 }, { SPECIES_WURMPLE, 59 },   { SPECIES_KIRLIA, 60 },   { SPECIES_NINCADA, 61 },
     { SPECIES_SNORUNT, 62 }, { SPECIES_CLAMPERL, 63 },  { SPECIES_BURMY, 64 },
 };
 
-void LocalXtransceiverDoctor_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData,
+void LocalXtransceiverDoctor_Setup(LocalXtransceiverPersonFuncs *funcs, MessageData *messageData, GameData *gameData,
                                    HeapID heapId) {
-    MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
+    MI_CpuFill8(funcs, 0, sizeof(LocalXtransceiverPersonFuncs));
     funcs->work = LocalXtransceiverDoctor_Create(gameData, heapId);
     funcs->messageData = messageData;
     funcs->free = LocalXtransceiverDoctor_Free;
@@ -152,8 +158,9 @@ void LocalXtransceiverDoctor_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageD
     funcs->menuMessage = 14;
 }
 
-static LocalTvtDoctor *LocalXtransceiverDoctor_Create(GameData *gameData, HeapID heapId) {
-    LocalTvtDoctor *doctor = GFL_HeapAllocate(heapId, sizeof(LocalTvtDoctor), TRUE, "local_tvt_person_doctor.c", 344);
+static LocalXtransceiverDoctor *LocalXtransceiverDoctor_Create(GameData *gameData, HeapID heapId) {
+    LocalXtransceiverDoctor *doctor =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverDoctor), TRUE, "local_tvt_person_doctor.c", 344);
 
     doctor->heapId = heapId;
     doctor->gameData = gameData;
@@ -165,8 +172,9 @@ static LocalTvtDoctor *LocalXtransceiverDoctor_Create(GameData *gameData, HeapID
     return doctor;
 }
 
-static void LocalXtransceiverDoctor_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtDoctor *doctor = work;
+static void LocalXtransceiverDoctor_Free(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work) {
+    LocalXtransceiverDoctor *doctor = work;
 
     GFL_ArcToolFree(doctor->evolutionFile);
     GFL_MessageDataFree(doctor->pokedexMessageData);
@@ -174,13 +182,14 @@ static void LocalXtransceiverDoctor_Free(LocalTvtPerson *person, const LocalTvtP
     GFL_HeapFree(doctor);
 }
 
-static BOOL LocalXtransceiverDoctor_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtDoctor *doctor = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+static BOOL LocalXtransceiverDoctor_Greet(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                          void *work) {
+    LocalXtransceiverDoctor *doctor = work;
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_TALK_START: {
-        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MessageData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
             face, messageData,
@@ -200,13 +209,14 @@ static BOOL LocalXtransceiverDoctor_Greet(LocalTvtPerson *person, const LocalTvt
     return FALSE;
 }
 
-static BOOL LocalXtransceiverDoctor_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtDoctor *doctor = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+static BOOL LocalXtransceiverDoctor_Chat(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                         void *work) {
+    LocalXtransceiverDoctor *doctor = work;
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_TALK_START: {
-        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MessageData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
             face, messageData,
@@ -226,10 +236,11 @@ static BOOL LocalXtransceiverDoctor_Chat(LocalTvtPerson *person, const LocalTvtP
     return FALSE;
 }
 
-static BOOL LocalXtransceiverDoctor_Evolution(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtDoctor *doctor = work;
+static BOOL LocalXtransceiverDoctor_Evolution(LocalXtransceiverPerson *person,
+                                              const LocalXtransceiverPersonSetup *setup, void *work) {
+    LocalXtransceiverDoctor *doctor = work;
     u16 messageId = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_EXPLAIN_PROMPT:
@@ -252,7 +263,7 @@ static BOOL LocalXtransceiverDoctor_Evolution(LocalTvtPerson *person, const Loca
             LocalXtransceiverPokemonSelect_SetActive(doctor->select, TRUE);
             LocalXtransceiverPokemonSelect_Restart(doctor->select);
         } else {
-            LocalTvtPokeSelectSetup selectSetup;
+            LocalXtransceiverPokemonSelectSetup selectSetup;
 
             MI_CpuFill8(&selectSetup, 0, sizeof(selectSetup));
             selectSetup.message = setup->message;
@@ -299,13 +310,14 @@ static BOOL LocalXtransceiverDoctor_Evolution(LocalTvtPerson *person, const Loca
     return FALSE;
 }
 
-static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtDoctor *doctor = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+static BOOL LocalXtransceiverDoctor_Pokedex(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                            void *work) {
+    LocalXtransceiverDoctor *doctor = work;
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_POKEDEX_COUNT: {
-        PokeDexSave *pokedex = GameData_GetPokedex(doctor->gameData);
+        PokemonDexSave *pokedex = GameData_GetPokedex(doctor->gameData);
         EventWork *eventWork = getConstDataBlock(GameData_GetSaveControl(doctor->gameData));
         u16 startMessage;
 
@@ -372,13 +384,14 @@ static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalT
     return FALSE;
 }
 
-static BOOL LocalXtransceiverDoctor_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
-    LocalTvtDoctor *doctor = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
+static BOOL LocalXtransceiverDoctor_Bye(LocalXtransceiverPerson *person, const LocalXtransceiverPersonSetup *setup,
+                                        void *work) {
+    LocalXtransceiverDoctor *doctor = work;
+    LocalXtransceiverFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_TALK_START: {
-        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MessageData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
             face, messageData,
@@ -436,12 +449,12 @@ static u16 LocalXtransceiverDoctor_GetEvolutionMessage(ArcTool *evolutionFile, u
     return messageId;
 }
 
-static BOOL LocalXtransceiverDoctor_FindEvolutionMessage(const LocalTvtEvolutionMsg *table, u32 count, u32 key,
-                                                         u16 *messageId) {
+static BOOL LocalXtransceiverDoctor_FindEvolutionMessage(const LocalXtransceiverEvolutionMessage *table, u32 count,
+                                                         u32 key, u16 *messageId) {
     u32 i;
 
     for (i = 0; i < count; i++) {
-        const LocalTvtEvolutionMsg *entry = &table[i];
+        const LocalXtransceiverEvolutionMessage *entry = &table[i];
 
         if (entry->key == key) {
             *messageId = entry->messageId;
@@ -452,7 +465,7 @@ static BOOL LocalXtransceiverDoctor_FindEvolutionMessage(const LocalTvtEvolution
     return FALSE;
 }
 
-static void LocalXtransceiverDoctor_EvaluatePokedex(PokeDexSave *pokedex, EventWork *eventWork, HeapID heapId,
+static void LocalXtransceiverDoctor_EvaluatePokedex(PokemonDexSave *pokedex, EventWork *eventWork, HeapID heapId,
                                                     u16 *startMessage, u16 *messageId, u16 *count, u16 *jingle,
                                                     BOOL *award) {
     u16 evalMessage;

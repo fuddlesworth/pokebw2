@@ -803,9 +803,9 @@ static void MBParent_LoadGraphics(MBParentWork *work) {
 static void MBParent_DrawTopScreen(MBParentWork *work) {
     u8 bg;
     ArcTool *arc;
-    BmpWin *window;
-    MsgData *messageData;
-    StrBuf *stringBuffer;
+    BmpWindow *window;
+    MessageData *messageData;
+    StringBuf *stringBuffer;
 
     if (work->startMenu == FALSE) {
         sTitleOnSub = TRUE;
@@ -841,9 +841,9 @@ static void MBParent_DrawTopScreen(MBParentWork *work) {
 
 static void MBParent_SetupGameInfo(MBParentWork *work) {
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(work->param->gameData);
-    StrBuf *src;
-    StrBuf *name;
-    StrBuf *intro;
+    StringBuf *src;
+    StringBuf *name;
+    StringBuf *intro;
     u16 nameLength;
     u16 introLength;
     int i;
@@ -1235,7 +1235,7 @@ static void MBParent_ReceivePokemon(MBParentWork *work) {
 
 static void MBParent_StorePokemon(MBParentWork *work) {
     BoxSaveAccessor *boxes = GameData_GetBoxSaveAccessor(work->param->gameData);
-    PokeDexSave *pokedex = GameData_GetPokedex(work->param->gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(work->param->gameData);
     u8 count = MBComm_GetPokemonCount(work->comm);
     u8 i;
 

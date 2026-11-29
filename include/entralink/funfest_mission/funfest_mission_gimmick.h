@@ -62,16 +62,16 @@ typedef struct {
 } FunfestMissionQuiz;
 
 // Overlay 36's Funfest gimmick, as Field_GetFunfestGimmick returns it. Overlays 26, 71 and 73 take it too
-struct FesGimmick {
+struct FunfestGimmick {
     GameSystem *gsys;
     GameData *gameData;
     LinkFestival *festival;
-    FestMissionConfig *mission;
+    FunfestMissionConfig *mission;
     // Whether overlay 71, 72 or 73 is loaded for the mission, and which
     BOOL overlayLoaded;
     u32 overlayId;
     Field *field;
-    MMSys *actors;
+    MMSystem *actors;
     FieldPlayer *player;
     FieldActor *playerActor;
     EventData *eventData;
@@ -89,16 +89,16 @@ struct FesGimmick {
 // The festival's total, at most 9999
 int LinkFestival_GetTotalScore(LinkFestival *festival);
 
-void FunfestMissionGimmick_LoadActorResource(FesGimmick *gimmick, FunfestMissionWork *work);
-void FunfestMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FunfestMissionWork *work);
-void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FunfestMissionWork *work, u16 zoneId, int index);
-BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FunfestMissionWork *work);
-void FunfestMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party);
-void FunfestMissionGimmick_GetItemExchangeInfo(FesGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1, u16 *item0,
-                                               u16 *item1);
-void FunfestMissionGimmick_GetItemSaleInfo(FesGimmick *gimmick, FieldActor *actor, u16 *item, u16 *price);
-void FunfestMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 *answer, u16 *answerChoice);
-u16 FunfestMissionGimmick_GetQuizSpecies(FesGimmick *gimmick, u8 index);
-u16 FunfestMissionGimmick_GetQuizChoice(FesGimmick *gimmick, u8 index);
+void FunfestMissionGimmick_LoadActorResource(FunfestGimmick *gimmick, FunfestMissionWork *work);
+void FunfestMissionGimmick_RemoveBlockedPeople(FunfestGimmick *gimmick, FunfestMissionWork *work);
+void FunfestMissionGimmick_RemovePerson(FunfestGimmick *gimmick, FunfestMissionWork *work, u16 zoneId, int index);
+BOOL FunfestMissionGimmick_End(FunfestGimmick *gimmick, FunfestMissionWork *work);
+void FunfestMissionGimmick_BoostPartyLevels(FunfestGimmick *gimmick, PokemonParty *party);
+void FunfestMissionGimmick_GetItemExchangeInfo(FunfestGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1,
+                                               u16 *item0, u16 *item1);
+void FunfestMissionGimmick_GetItemSaleInfo(FunfestGimmick *gimmick, FieldActor *actor, u16 *item, u16 *price);
+void FunfestMissionGimmick_MakePokemonQuiz(FunfestGimmick *gimmick, u16 *count, u16 *answer, u16 *answerChoice);
+u16 FunfestMissionGimmick_GetQuizSpecies(FunfestGimmick *gimmick, u8 index);
+u16 FunfestMissionGimmick_GetQuizChoice(FunfestGimmick *gimmick, u8 index);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_GIMMICK_H

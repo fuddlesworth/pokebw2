@@ -12,17 +12,17 @@
 // three pages that the touch screen or the keys turn. It sets done when it ends. Every name here is ours; swan has
 // none for this overlay.
 
-// What the battle passes to the scenario screen, 0x1c bytes, inside BtlvCore
+// What the battle passes to the scenario screen, 0x1c bytes, inside BattleViewCore
 typedef struct {
-    Font *font;       // 0x00
-    HeapID heapId;    // 0x04
-    u8 done;          // 0x06
-    u8 padding07;     // 0x07
-    PokeParty *party; // 0x08  the cast
-    u32 scenario;     // 0x0c  the film, 0 to 40
-    int scene;        // 0x10  the turn being filmed, from 1, which the script page marks
-    BOOL close;       // 0x14  1 leaves with the fade
-    BOOL abort;       // 0x18  1 leaves at once
+    Font *font;          // 0x00
+    HeapID heapId;       // 0x04
+    u8 done;             // 0x06
+    u8 padding07;        // 0x07
+    PokemonParty *party; // 0x08  the cast
+    u32 scenario;        // 0x0c  the film, 0 to 40
+    int scene;           // 0x10  the turn being filmed, from 1, which the script page marks
+    BOOL close;          // 0x14  1 leaves with the fade
+    BOOL abort;          // 0x18  1 leaves at once
 } BattleScenarioParam;
 
 #define BATTLE_SCENARIO_WINDOW_MAX 14
@@ -63,7 +63,7 @@ enum {
 #define BATTLE_SCENARIO_CHARS_COUNT 14
 
 typedef struct {
-    BmpWin *window;
+    BmpWindow *window;
     u8 dirty;
 } BattleScenarioWindow;
 
@@ -88,7 +88,7 @@ typedef struct BattleScenarioWork {
     Font *smallFont;                                          // 0x00c
     PrintQueue *printQueue;                                   // 0x010
     BattleScenarioWindow windows[BATTLE_SCENARIO_WINDOW_MAX]; // 0x014
-    MsgData *messageData[2];                                  // 0x084  the screen's texts, and the film's script
+    MessageData *messageData[2];                              // 0x084  the screen's texts, and the film's script
     WordSet *wordSet;                                         // 0x08c
     CellActorUnit *unit;                                      // 0x090
     CellActor *typeActors[6];                                 // 0x094

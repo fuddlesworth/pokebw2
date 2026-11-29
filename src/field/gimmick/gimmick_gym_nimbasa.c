@@ -166,7 +166,7 @@ typedef struct {
 } Follower;
 
 typedef struct {
-    MMSys *mmSystem;
+    MMSystem *mmSystem;
     u32 unk4;
     Follower followers[FOLLOWER_COUNT];
 } GymElecFollowers;
@@ -217,7 +217,7 @@ typedef struct {
     GymElecFog *fog;
     GymElecFollowers *followers;
     GymElecScene *scene;
-    ISSSwitchSys *switchSystem;
+    InteractiveSoundSwitchSystem *switchSystem;
     GymElecStageObjects *stageObjects;
     GymElecModels *models;
     GymElecEffects *effects;
@@ -226,7 +226,7 @@ typedef struct {
 
 typedef struct {
     GymElecFog *fog;
-    ISSSwitchSys *switchSystem;
+    InteractiveSoundSwitchSystem *switchSystem;
     GymElecStageObjects *stageObjects;
     GymElecEffects *effects;
     GameSystem *gsys;
@@ -280,7 +280,7 @@ static void GymElecFog_StartFade(GymElecFog *fog, s16 frames);
 static BOOL GymElecFog_IsFadeDone(GymElecFog *fog);
 static void GymElecFog_SetStage(GymElecFog *fog, u32 stage);
 static void GymElecFog_SetEnabled(GymElecFog *fog, BOOL enabled);
-static GymElecFollowers *GymElecFollowers_Create(MMSys *mmSystem, GymElecScene *scene, HeapID heapId);
+static GymElecFollowers *GymElecFollowers_Create(MMSystem *mmSystem, GymElecScene *scene, HeapID heapId);
 static void GymElecFollowers_Delete(GymElecFollowers *followers);
 static void GymElecFollowers_Update(GymElecFollowers *followers);
 static void GymElecFollowers_Attach(GymElecFollowers *followers, u16 actorId, u32 index);
@@ -717,7 +717,7 @@ static void GymElecObject_SetLooped(GymElecObject *obj, BOOL looped) {
 // Shows the animations' last frames
 static void GymElecObject_ShowEnd(GymElecObject *obj) {
     int i;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
 
     for (i = 0; i < sActors[obj->actor].animationCount; i++) {
         FieldExpObj_SetAnim(obj->expObj, obj->scene, obj->actor, i, TRUE);
@@ -818,7 +818,7 @@ static void GymElecFog_SetEnabled(GymElecFog *fog, BOOL enabled) {
     FieldFog_SetEnabled(fog->fog, enabled);
 }
 
-static GymElecFollowers *GymElecFollowers_Create(MMSys *mmSystem, GymElecScene *scene, HeapID heapId) {
+static GymElecFollowers *GymElecFollowers_Create(MMSystem *mmSystem, GymElecScene *scene, HeapID heapId) {
     GymElecFollowers *followers = GFL_HeapAllocate(heapId, sizeof(GymElecFollowers), TRUE, "gym_elec.c", 1947);
     int i;
 

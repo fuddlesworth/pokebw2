@@ -135,16 +135,16 @@ typedef struct {
     u8 ptcWork[HALL_OF_FAME_DEMO_PTC_COUNT][HALL_OF_FAME_DEMO_PTC_WORK_SIZE];
     Font *font;
     Font *fontSmall;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     CellActorUnit *cellUnit;
     CellActor *cellActor[HALL_OF_FAME_DEMO_OBJ_COUNT];
     u32 characterResource[HALL_OF_FAME_DEMO_CHARACTER_COUNT];
     u32 paletteResource[HALL_OF_FAME_DEMO_PALETTE_COUNT];
     u32 celResource[HALL_OF_FAME_DEMO_CEL_COUNT];
     CellActorRenderer *renderer;
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     HallOfFameDemoFontOam fontOam[HALL_OF_FAME_DEMO_FOAM_COUNT];
     // The team's Pokémon that are not Eggs, and the one being shown
     PartyPkm *mons[HALL_OF_FAME_DEMO_POKEMON_MAX];

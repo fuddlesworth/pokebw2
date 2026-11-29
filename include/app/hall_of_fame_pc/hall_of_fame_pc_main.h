@@ -68,9 +68,9 @@ typedef struct {
     PrintWindow win[HALL_OF_FAME_PC_BMP_WIN_MAX];
     Font *font;
     Font *smallFont;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    StrBuf *expandBuf;
+    StringBuf *expandBuf;
     PrintQueue *printQueue;
     CellActorUnit *unit;
     CellActor *actors[HALL_OF_FAME_PC_OBJ_MAX];
@@ -78,7 +78,7 @@ typedef struct {
     u32 palettes[HALL_OF_FAME_PC_OBJ_RESOURCE_MAX];
     u32 cellAnims[HALL_OF_FAME_PC_OBJ_RESOURCE_MAX];
     // The page number, a bitmap shown as OBJs
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     BmpOamActor *pageActor;
     GFLBitmap *pageBitmap;
     // The Pokémon at the front of the ring, and the one chosen to come there

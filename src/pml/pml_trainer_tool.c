@@ -456,9 +456,9 @@ BOOL TrainerMessage_CheckExists(int trainerId, u32 messageId, HeapID heapId) {
     return exists;
 }
 
-void TrainerMessage_Load(int trainerId, u32 messageId, StrBuf *stringBuffer, HeapID heapId) {
+void TrainerMessage_Load(int trainerId, u32 messageId, StringBuf *stringBuffer, HeapID heapId) {
     ArcTool *handle;
-    MsgData *messageData;
+    MessageData *messageData;
     u32 size;
     int offsetsSize;
     u16 offset;
@@ -592,7 +592,7 @@ u32 CheckOverridenTrainerBattleBG(u32 trainerClass, u32 bg) {
     return bg;
 }
 
-void TrainerUtil_LoadTrainer(GameData *gameData, int trainerId, BtlSetupTrainer *trainer, HeapID heapId) {
+void TrainerUtil_LoadTrainer(GameData *gameData, int trainerId, BattleSetupTrainer *trainer, HeapID heapId) {
     TrainerData *data = GFL_HeapAllocate(heapId, sizeof(TrainerData), FALSE, "tr_tool.c", 523);
 
     TrainerData_ReadTrainerData(trainerId, data);
@@ -603,7 +603,7 @@ void TrainerUtil_LoadTrainer(GameData *gameData, int trainerId, BtlSetupTrainer 
         GFL_StringBufLoadString(trainer->name,
                                 getPtrToRivalName(getHollow_RivalData(GameData_GetSaveControl(gameData))));
     } else {
-        MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRNAME_FILE, heapId);
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRNAME_FILE, heapId);
 
         GFL_MessageDataLoadStringBuffer(messageData, trainerId, trainer->name);
         GFL_MessageDataFree(messageData);
@@ -614,7 +614,7 @@ void TrainerUtil_LoadTrainer(GameData *gameData, int trainerId, BtlSetupTrainer 
     GFL_HeapFree(data);
 }
 
-void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
+void TrainerUtil_LoadParty(int trainerId, PokemonParty *party, HeapID heapId) {
     TrainerData *data;
     void *pokes;
     PartyPkm *pkm;

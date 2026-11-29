@@ -30,8 +30,8 @@ enum {
     BATTLE_BAG_GAUGE_ANIM_SPENT_TWO = 20,
 };
 
-void BattleBagObj_Init(BBagWork *work);
-void BattleBagObj_Exit(BBagWork *work);
-void BattleBagObj_SetPage(BBagWork *work, u8 page);
+void BattleBagObj_Init(BattleBagWork *work);
+void BattleBagObj_Exit(BattleBagWork *work);
+void BattleBagObj_SetPage(BattleBagWork *work, u8 page);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_BAG_OBJ_H

@@ -20,7 +20,7 @@
 
 typedef struct {
     PlayerInfo *playerInfo;
-    PokewoodSave *save;
+    PokestarSave *save;
     // The movie that was picked, or POKESTAR_BOOK_CANCEL. May be NULL
     s16 *result;
 } PokestarBookParam;

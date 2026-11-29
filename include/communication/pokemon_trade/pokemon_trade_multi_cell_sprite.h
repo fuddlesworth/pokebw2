@@ -8,7 +8,7 @@
 #include "struct_decls.h"
 
 // A Pokémon's sprite moving to a place over some frames, straight, bouncing or along a path of offsets
-struct TradeMcssMove {
+struct TradeMultiCellSpriteMove {
     MULTI_CELL_SPRITE *multiCellSprite;
     int duration;
     int frame;
@@ -25,13 +25,14 @@ struct TradeMcssMove {
 // The sounds of the animations, at each frame
 void PokemonTradeNegotiation_PlaySeByKeyA(int frame);
 void PokemonTradeNegotiation_PlaySeByKeyB(int frame);
-void TradeMultiCellSpriteMove_Start(TradeMcssMove *move, int duration, const VecFx32 *end);
-TradeMcssMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *multiCellSprite, int duration, const VecFx32 *end,
-                                               HeapID heapId);
-TradeMcssMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *multiCellSprite, int duration,
-                                                       const VecFx32 *end, const VecFx32 *path, HeapID heapId);
-void TradeMultiCellSpriteMove_Update(TradeMcssMove *move, PokemonTradeWork *work);
+void TradeMultiCellSpriteMove_Start(TradeMultiCellSpriteMove *move, int duration, const VecFx32 *end);
+TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *multiCellSprite, int duration,
+                                                          const VecFx32 *end, HeapID heapId);
+TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *multiCellSprite, int duration,
+                                                                  const VecFx32 *end, const VecFx32 *path,
+                                                                  HeapID heapId);
+void TradeMultiCellSpriteMove_Update(TradeMultiCellSpriteMove *move, PokemonTradeWork *work);
 void TradeMultiCellSpriteMove_StopAnimation(PokemonTradeWork *work);
-void TradeMultiCellSpriteMove_Free(TradeMcssMove *move);
+void TradeMultiCellSpriteMove_Free(TradeMultiCellSpriteMove *move);
 
 #endif // POKEBW2_COMMUNICATION_POKEMON_TRADE_POKEMON_TRADE_MULTI_CELL_SPRITE_H

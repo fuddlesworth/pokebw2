@@ -11,7 +11,7 @@ GameEvent *EncounterEffectCells_Create(GameSystem *gsys, Field *field) {
 }
 
 GameEvent *EncounterEffectCells_CreateGridEvent(GameSystem *gsys) {
-    EncEffGridParam param;
+    EncounterEffectGridParam param;
 
     param.cellWidth = 4;
     param.cellHeight = 4;
@@ -22,7 +22,7 @@ GameEvent *EncounterEffectCells_CreateGridEvent(GameSystem *gsys) {
 }
 
 // Shows one cell at a time
-void EncounterEffectCells_Update(EncEffGrid *grid) {
+void EncounterEffectCells_Update(EncounterEffectGrid *grid) {
     s32 *work = grid->work;
 
     if (work[0] < grid->columns * grid->rows) {
@@ -36,7 +36,7 @@ void EncounterEffectCells_Update(EncEffGrid *grid) {
     }
 }
 
-BOOL EncounterEffectCells_UpdateCell(EncEffCell *cell) {
+BOOL EncounterEffectCells_UpdateCell(EncounterEffectCell *cell) {
     if (cell->frame < 1) {
         cell->offset += FX32_ONE;
         if (cell->offset >= FX32_CONST(16)) {

@@ -19,8 +19,8 @@
 
 BeaconStatus *BeaconStatus_Create(HeapID heapId, HeapID messageHeapId) {
     BeaconStatus *status = GFL_HeapAllocate(heapId, sizeof(BeaconStatus), TRUE, "beacon_status.c", 33);
-    MsgData *messageData;
-    StrBuf *greeting;
+    MessageData *messageData;
+    StringBuf *greeting;
     u16 buf[BEACON_STATUS_GREETING_SIZE];
 
     status->greeting = GFL_StringBufCreate(BEACON_STATUS_GREETING_SIZE, heapId);
@@ -54,7 +54,7 @@ void BeaconStatus_SetLogTop(BeaconStatus *status, u8 value) {
     status->logTop = value;
 }
 
-StrBuf *BeaconStatus_GetGreeting(BeaconStatus *status) {
+StringBuf *BeaconStatus_GetGreeting(BeaconStatus *status) {
     return status->greeting;
 }
 

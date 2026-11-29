@@ -33,21 +33,21 @@ enum {
 // Sets up the adapters, sharing one per client unless commMode is set
 void BattleAdapter_InitSystem(u8 commMode);
 void BattleAdapter_QuitSystem(void);
-BtlAdapter *BattleAdapter_Create(NetHandle *netHandle, u8 clientId, BOOL isNet, HeapID heapId);
-void BattleAdapter_ResetState(BtlAdapter *adapter);
-void BattleAdapter_Delete(BtlAdapter *adapter);
+BattleAdapter *BattleAdapter_Create(NetHandle *netHandle, u8 clientId, BOOL isNet, HeapID heapId);
+void BattleAdapter_ResetState(BattleAdapter *adapter);
+void BattleAdapter_Delete(BattleAdapter *adapter);
 void BattleAdapter_ClearNetReplies(void);
 void BattleAdapter_Idle(void);
-void BattleAdapter_SetCommand(BtlAdapter *adapter, u32 cmd, const void *data, u32 size);
-BOOL BattleAdapter_WaitCommand(BtlAdapter *adapter);
+void BattleAdapter_SetCommand(BattleAdapter *adapter, u32 cmd, const void *data, u32 size);
+BOOL BattleAdapter_WaitCommand(BattleAdapter *adapter);
 // The client's reply to the last command, and its size if size isn't NULL
-void *BattleAdapter_GetReturnData(BtlAdapter *adapter, u32 *size);
-void BattleAdapter_SetIdle(BtlAdapter *adapter);
+void *BattleAdapter_GetReturnData(BattleAdapter *adapter, u32 *size);
+void BattleAdapter_SetIdle(BattleAdapter *adapter);
 
-void BattleAdapter_ClearSendCommand(BtlAdapter *adapter);
-u8 BattleAdapter_GetRecvCommand(BtlAdapter *adapter);
+void BattleAdapter_ClearSendCommand(BattleAdapter *adapter);
+u8 BattleAdapter_GetRecvCommand(BattleAdapter *adapter);
 // The data the adapter received, and its size
-u16 BattleAdapter_GetRecvData(BtlAdapter *adapter, const void **data);
-BOOL BattleAdapter_SetReturnData(BtlAdapter *adapter, const void *data, u32 size);
+u16 BattleAdapter_GetRecvData(BattleAdapter *adapter, const void **data);
+BOOL BattleAdapter_SetReturnData(BattleAdapter *adapter, const void *data, u32 size);
 
 #endif // POKEBW2_BATTLE_CLIENT_CLIENT_ADAPTER_H

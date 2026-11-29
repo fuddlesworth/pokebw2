@@ -230,12 +230,12 @@ typedef struct NameBox {
     u16 maxLength;
     u16 centered;
     BOOL dirty;
-    BmpWin *printWindow;
+    BmpWindow *printWindow;
     u8 printing;
     Font *font;
     PrintQueue *queue;
-    StrBuf *buf;
-    BmpWin *window;
+    StringBuf *buf;
+    BmpWindow *window;
     CellActor *slots[NAME_SLOT_COUNT];
     NameInputWordTable *words[NAME_INPUT_WORD_TABLE_MAX];
     NameInputConvTable *conv;
@@ -253,7 +253,7 @@ typedef struct KeyLayout {
 
 // The window that the keys are printed to, and whether they are still being printed
 typedef struct KeyPrint {
-    BmpWin *window;
+    BmpWindow *window;
     u8 printing;
 } KeyPrint;
 
@@ -268,7 +268,7 @@ typedef struct Keyboard {
     KeyLayout layout;
     KeyHighlight highlight;
     KeyPosition pos;
-    BmpWin *window;
+    BmpWindow *window;
     u32 state;
     u32 result;
     KeyPrint print;
@@ -292,14 +292,14 @@ typedef struct Keyboard {
 
 // The message at the bottom of the screen
 typedef struct NameEntryMessage {
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
-    BmpWin *printWindow;
+    BmpWindow *printWindow;
     u8 printing;
     PrintQueue *queue;
-    BmpWin *window;
+    BmpWindow *window;
     WordSet *wordSet;
-    StrBuf *buf;
+    StringBuf *buf;
     u16 fillColor;
 } NameEntryMessage;
 
@@ -329,7 +329,7 @@ typedef struct NameEntryIcon {
     BOOL bouncing;
     u16 frame;
     u32 labelPalette;
-    StrBuf *label;
+    StringBuf *label;
     BmpOamActor *labelActor;
     GFLBitmap *labelBitmap;
     BOOL labelDirty;
@@ -358,13 +358,13 @@ struct NameEntryWork {
     NameEntryTask task;
     Font *font;
     PrintQueue *queue;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
-    BmpOamSys *bmpOam;
+    BmpOamSystem *bmpOam;
     NameEntryParam *param;
     BOOL messagePending;
     ProfWordLists *profWord;
-    StrBuf *name;
+    StringBuf *name;
     BOOL usesPresetNames;
     BOOL presetNameFilled;
 };
@@ -383,8 +383,8 @@ static void KeyHighlight_Clear(KeyHighlight *highlight);
 static void KeyHighlight_Set(KeyHighlight *highlight, u32 mode, const KeyRect *rect, u32 qwertyPage, u32 type);
 static void KeyHighlight_Update(KeyHighlight *highlight, u32 type, const KeyRect *rect);
 static BOOL KeyHighlight_BlendColor(u16 *color, u16 *phase, u16 step, u32 palette, u8 index, u16 from, u16 to);
-static void NameBox_Init(NameBox *box, StrBuf *name, u8 maxLength, Font *font, PrintQueue *queue, NameEntryObjs *objs,
-                         HeapID heapId);
+static void NameBox_Init(NameBox *box, StringBuf *name, u8 maxLength, Font *font, PrintQueue *queue,
+                         NameEntryObjs *objs, HeapID heapId);
 static void NameBox_Free(NameBox *box);
 static BOOL NameBox_Update(NameBox *box);
 static BOOL NameBox_DeleteChar(NameBox *box);
@@ -393,7 +393,7 @@ static BOOL NameBox_AddComposeChar(NameBox *box, u16 c, int set);
 static BOOL NameBox_Compose(NameBox *box, int which);
 static BOOL NameBox_CycleLast(NameBox *box);
 static BOOL NameBox_IsPrintDone(NameBox *box);
-static void NameBox_GetString(NameBox *box, StrBuf *dest);
+static void NameBox_GetString(NameBox *box, StringBuf *dest);
 static void NameBox_ClearCompose(NameBox *box);
 static void NameBox_CommitCompose(NameBox *box);
 static void NameBox_Clear(NameBox *box);
@@ -445,7 +445,7 @@ static BOOL Keyboard_HandleKeysSlide(Keyboard *kb, KeyInput *input);
 static BOOL Keyboard_HandleButtonsSlide(Keyboard *kb, KeyInput *input);
 static BOOL Keyboard_HandleTouchSlide(Keyboard *kb, KeyInput *input);
 static void Keyboard_SelectSlide(Keyboard *kb, KeyInput *input);
-static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MsgData *messageData, PrintQueue *queue,
+static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MessageData *messageData, PrintQueue *queue,
                                   WordSet *wordSet, HeapID heapId);
 static void NameEntryMessage_Free(NameEntryMessage *message);
 static void NameEntryMessage_Print(NameEntryMessage *message, u32 messageId);
@@ -457,7 +457,7 @@ static void NameEntryTalk_Init(NameEntryTalk *talk, HeapID heapId);
 static void NameEntryTalk_Free(NameEntryTalk *talk);
 static void NameEntryTalk_Start(NameEntryTalk *talk, NameEntryMessage *message, NameEntryParam *param, HeapID heapId);
 static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 form, CellActorUnit *unit, Font *font,
-                               PrintQueue *queue, MsgData *messageData, BmpOamSys *bmpOam, HeapID heapId);
+                               PrintQueue *queue, MessageData *messageData, BmpOamSystem *bmpOam, HeapID heapId);
 static void NameEntryIcon_Free(NameEntryIcon *icon);
 static void NameEntryIcon_Update(NameEntryIcon *icon);
 static void NameEntryIcon_UpdateLabel(NameEntryIcon *icon);
@@ -467,13 +467,13 @@ static BOOL NameEntryIcon_Bounce(NameEntryIcon *icon);
 static u32 NameEntry_GetIconType(u32 mode, u32 species);
 static void NameEntryObjs_ShowSelectors(NameEntryObjs *objs, BOOL show);
 static int NameEntryObjs_UpdateSelectors(NameEntryObjs *objs);
-static StrBuf *NameEntry_LoadPresetName(NameEntryParam *param, u32 which, HeapID heapId);
+static StringBuf *NameEntry_LoadPresetName(NameEntryParam *param, u32 which, HeapID heapId);
 static BOOL NameEntry_PointInRect(const KeyRect *rect, const TouchPosition *touch);
-static StrBuf *NameEntry_GetPresetName(NameEntryWork *work, u32 mode, HeapID heapId);
+static StringBuf *NameEntry_GetPresetName(NameEntryWork *work, u32 mode, HeapID heapId);
 static void NameEntry_CheckChanged(NameEntryWork *work);
 static BOOL NameEntry_IsNameAcceptable(NameEntryWork *work);
 static BOOL NameEntry_IsGameSyncIdValid(NameEntryWork *work);
-static void NameEntry_UpperCaseName(StrBuf *name);
+static void NameEntry_UpperCaseName(StringBuf *name);
 static void NameEntryTask_Init(NameEntryTask *task, NameEntryWork *work, NameEntryTaskFunction func);
 static void NameEntryTask_Clear(NameEntryTask *task);
 static void NameEntryTask_Run(NameEntryTask *task);
@@ -880,9 +880,9 @@ static BOOL KeyHighlight_BlendColor(u16 *color, u16 *phase, u16 step, u32 palett
     return FALSE;
 }
 
-static void NameBox_Init(NameBox *box, StrBuf *name, u8 maxLength, Font *font, PrintQueue *queue, NameEntryObjs *objs,
-                         HeapID heapId) {
-    BmpWin *window;
+static void NameBox_Init(NameBox *box, StringBuf *name, u8 maxLength, Font *font, PrintQueue *queue,
+                         NameEntryObjs *objs, HeapID heapId) {
+    BmpWindow *window;
     CellActorPosition pos;
     int offset;
     int i;
@@ -1131,7 +1131,7 @@ static BOOL NameBox_IsPrintDone(NameBox *box) {
     return FALSE;
 }
 
-static void NameBox_GetString(NameBox *box, StrBuf *dest) {
+static void NameBox_GetString(NameBox *box, StringBuf *dest) {
     GFL_StringBufLoadFixedString(dest, box->text, box->length + 1);
 }
 
@@ -1364,7 +1364,7 @@ static void KeyLayout_Move(KeyLayout *layout, KeyPosition *pos, const KeyPositio
 
 // Prints the characters of the keys into the window
 static void KeyLayout_PrintKeys(KeyLayout *layout, KeyPrint *print, PrintQueue *queue, Font *font, u16 heapId) {
-    StrBuf *buf = GFL_StringBufCreate(2, heapId);
+    StringBuf *buf = GFL_StringBufCreate(2, heapId);
     KeyPosition pos;
     KeyRect rect;
     u16 c;
@@ -2060,7 +2060,7 @@ static void Keyboard_Init(Keyboard *kb, u32 type, Font *font, PrintQueue *queue,
     // The cursor starts on the top left key
     const int startX = 0;
     const int startY = 0;
-    BmpWin *window;
+    BmpWindow *window;
     KeyRect rect;
 
     MI_CpuFill8(kb, 0, sizeof(Keyboard));
@@ -2661,9 +2661,9 @@ static void Keyboard_SelectSlide(Keyboard *kb, KeyInput *input) {
     }
 }
 
-static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MsgData *messageData, PrintQueue *queue,
+static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MessageData *messageData, PrintQueue *queue,
                                   WordSet *wordSet, HeapID heapId) {
-    BmpWin *window;
+    BmpWindow *window;
 
     MI_CpuFill8(message, 0, sizeof(NameEntryMessage));
     message->fillColor = 15;
@@ -2712,7 +2712,7 @@ static void NameEntryMessage_PrintSpecies(NameEntryMessage *message, u32 message
 }
 
 static void NameEntryMessage_PrintPokemon(NameEntryMessage *message, u32 messageId, PartyPkm *pkm) {
-    StrBuf *format;
+    StringBuf *format;
     PrintQueue *queue;
 
     setPartyPokemonSpeciesNameToStringBuffer(message->wordSet, 0, pkm);
@@ -2756,7 +2756,7 @@ static void NameEntryTalk_Free(NameEntryTalk *talk) {
 // Prints the message that the name was given
 static void NameEntryTalk_Start(NameEntryTalk *talk, NameEntryMessage *message, NameEntryParam *param, HeapID heapId) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    StrBuf *name;
+    StringBuf *name;
 
     if (NameEntryParam_IsCanceled(param)) {
         loadPokemonNicknameToStringBuffer(wordSet, 0, param->pkm);
@@ -2782,7 +2782,7 @@ static void NameEntryTalk_Start(NameEntryTalk *talk, NameEntryMessage *message, 
 }
 
 static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 form, CellActorUnit *unit, Font *font,
-                               PrintQueue *queue, MsgData *messageData, BmpOamSys *bmpOam, HeapID heapId) {
+                               PrintQueue *queue, MessageData *messageData, BmpOamSystem *bmpOam, HeapID heapId) {
     BmpOamActorSetup labelSetup;
     CellActorSetup setup;
     BOOL hasLabel = FALSE;
@@ -3100,8 +3100,8 @@ static int NameEntryObjs_UpdateSelectors(NameEntryObjs *objs) {
 }
 
 // The name that the trainer card, or the avenue, already has
-static StrBuf *NameEntry_LoadPresetName(NameEntryParam *param, u32 which, HeapID heapId) {
-    StrBuf *buf = GFL_StringBufCreate(9, heapId);
+static StringBuf *NameEntry_LoadPresetName(NameEntryParam *param, u32 which, HeapID heapId) {
+    StringBuf *buf = GFL_StringBufCreate(9, heapId);
 
     switch (which) {
     case PRESET_NAME_GREETING:
@@ -3124,7 +3124,7 @@ static BOOL NameEntry_PointInRect(const KeyRect *rect, const TouchPosition *touc
 }
 
 // The name that touching the icon puts in the field
-static StrBuf *NameEntry_GetPresetName(NameEntryWork *work, u32 mode, HeapID heapId) {
+static StringBuf *NameEntry_GetPresetName(NameEntryWork *work, u32 mode, HeapID heapId) {
     switch (mode) {
     case NAME_ENTRY_PLAYER:
         return NULL;
@@ -3157,8 +3157,8 @@ static StrBuf *NameEntry_GetPresetName(NameEntryWork *work, u32 mode, HeapID hea
 
 // Settles what the name entry reports: whether the name is as it was, which preset name it matches
 static void NameEntry_CheckChanged(NameEntryWork *work) {
-    StrBuf *previous;
-    StrBuf *preset;
+    StringBuf *previous;
+    StringBuf *preset;
     int i;
 
     work->param->canceled = FALSE;
@@ -3225,7 +3225,7 @@ static BOOL NameEntry_IsGameSyncIdValid(NameEntryWork *work) {
     return NameBox_IsValidGameSyncId(&work->box);
 }
 
-static void NameEntry_UpperCaseName(StrBuf *name) {
+static void NameEntry_UpperCaseName(StringBuf *name) {
     u16 chars[12];
     int i;
 
@@ -3371,7 +3371,7 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
     int result;
     u32 page;
     BOOL success;
-    StrBuf *name;
+    StringBuf *name;
     int which;
 
     result = Keyboard_GetResult(&work->keyboard, &c);

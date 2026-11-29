@@ -18,21 +18,22 @@ enum {
     LOCAL_XTRANSCEIVER_SELECT_EXIT,
 };
 
-struct LocalTvtCallSelectSetup {
+struct LocalXtransceiverCallSelectSetup {
     RivalDataSave *rival;
-    LocalTvtMessage *message;
+    LocalXtransceiverMessage *message;
     CellActorUnit *unit;
-    MsgData *messageData;
+    MessageData *messageData;
     // The messages of the names
     u32 names[LOCAL_XTRANSCEIVER_SELECT_MAX];
     BOOL enabled[LOCAL_XTRANSCEIVER_SELECT_MAX];
     int count;
 };
 
-LocalTvtCallSelect *LocalXtransceiverCallSelect_Create(const LocalTvtCallSelectSetup *setup, HeapID heapId);
-void LocalXtransceiverCallSelect_Free(LocalTvtCallSelect *select);
-void LocalXtransceiverCallSelect_Main(LocalTvtCallSelect *select);
-u32 LocalXtransceiverCallSelect_GetResult(LocalTvtCallSelect *select);
-int LocalXtransceiverCallSelect_GetSelected(LocalTvtCallSelect *select);
+LocalXtransceiverCallSelect *LocalXtransceiverCallSelect_Create(const LocalXtransceiverCallSelectSetup *setup,
+                                                                HeapID heapId);
+void LocalXtransceiverCallSelect_Free(LocalXtransceiverCallSelect *select);
+void LocalXtransceiverCallSelect_Main(LocalXtransceiverCallSelect *select);
+u32 LocalXtransceiverCallSelect_GetResult(LocalXtransceiverCallSelect *select);
+int LocalXtransceiverCallSelect_GetSelected(LocalXtransceiverCallSelect *select);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_CALL_SELECT_H

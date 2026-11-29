@@ -447,7 +447,7 @@ static BOOL BeaconView_CheckPassPower(BeaconViewWork *work) {
 
 // Offers a Funfest mission that another player is running
 static BOOL BeaconView_CheckMission(BeaconViewWork *work) {
-    FestMissionConfig config;
+    FunfestMissionConfig config;
 
     if (getStatusOfFunfestMission(work->festival)) {
         return FALSE;

@@ -144,9 +144,9 @@ static int Search_SubSequenceCursorDecideWait(WorldTradeWork *work);
 static int Search_SubSequenceCursorQuitWait(WorldTradeWork *work);
 static int Search_SubSequenceCursorViewWait(WorldTradeWork *work);
 static void Search_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data);
-static void Search_WantLabelPrint(BmpWin **win, BmpWin **countryWindow, MsgData *messageManager,
+static void Search_WantLabelPrint(BmpWindow **win, BmpWindow **countryWindow, MessageData *messageManager,
                                   WorldTradePrint *print);
-static void Search_FriendViewButtonPrint(BmpWin *win, MsgData *messageManager, int flag, WorldTradePrint *print);
+static void Search_FriendViewButtonPrint(BmpWindow *win, MessageData *messageManager, int flag, WorldTradePrint *print);
 static BOOL Search_DpwSearchCompare(const Dpw_Tr_PokemonSearchData *s1, const Dpw_Tr_PokemonSearchData *s2,
                                     int countryCode1, int countryCode2);
 static void Search_SlideScreenVFunction(WorldTradeWork *work);
@@ -466,7 +466,7 @@ static const u16 sSearchInfoWindowPosition[6][2] = {
 };
 
 static void Search_BmpWindowInit(WorldTradeWork *work) {
-    BmpWin *win;
+    BmpWindow *win;
     int i;
 
     work->messageWindow = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
@@ -1063,7 +1063,7 @@ static int Search_SubSequenceSexSelectList(WorldTradeWork *work) {
 
 static int Search_SubSequenceSexSelectWait(WorldTradeWork *work) {
     u32 ret = WorldTrade_Input_Main(work->inputWork);
-    BmpWin *win;
+    BmpWindow *win;
 
     switch (ret) {
     case BMPMENULIST_CANCEL:
@@ -1142,7 +1142,7 @@ static int Search_SubSequenceCountrySelectList(WorldTradeWork *work) {
 
 static int Search_SubSequenceCountrySelectWait(WorldTradeWork *work) {
     u32 ret = WorldTrade_Input_Main(work->inputWork);
-    BmpWin *win;
+    BmpWindow *win;
 
     if (ret != BMPMENULIST_NULL) {
         if (ret == BMPMENULIST_CANCEL || ret == WorldTrade_CountryListNumber + 1) {
@@ -1309,7 +1309,7 @@ static int Search_SubSequenceCursorViewWait(WorldTradeWork *work) {
 }
 
 static void Search_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data) {
-    BmpWin *win;
+    BmpWindow *win;
 
     GFL_MessageDataLoadStringBuffer(work->messageManager, messageNumber, work->talkString);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
@@ -1321,9 +1321,9 @@ static void Search_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumb
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 }
 
-static void Search_WantLabelPrint(BmpWin **win, BmpWin **countryWindow, MsgData *messageManager,
+static void Search_WantLabelPrint(BmpWindow **win, BmpWindow **countryWindow, MessageData *messageManager,
                                   WorldTradePrint *print) {
-    StrBuf *str;
+    StringBuf *str;
 
     str = GFL_MessageDataLoadStringBufferNew(messageManager, 0x43);
     WorldTrade_SystemPrint(win[0], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
@@ -1346,8 +1346,9 @@ static void Search_WantLabelPrint(BmpWin **win, BmpWin **countryWindow, MsgData 
 }
 
 // The button that shows the trainers found, lit only when there are some
-static void Search_FriendViewButtonPrint(BmpWin *win, MsgData *messageManager, int flag, WorldTradePrint *print) {
-    StrBuf *str;
+static void Search_FriendViewButtonPrint(BmpWindow *win, MessageData *messageManager, int flag,
+                                         WorldTradePrint *print) {
+    StringBuf *str;
     u16 color = SEARCH_INFO_COLOR;
     u8 palette;
 

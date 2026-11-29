@@ -397,7 +397,7 @@ BOOL PokemonTradeNegotiation_AddSelectedAsOffer(PokemonTradeWork *work, int slot
 void PokemonTradeNegotiation_DrawPlayerNames(PokemonTradeWork *work) {
     u32 xs[] = { 1, 17 };
     PlayerInfo *infos[2];
-    BmpWin *window;
+    BmpWindow *window;
     int i;
     infos[0] = work->myInfo;
     infos[1] = work->partnerInfo;
@@ -450,7 +450,7 @@ void PokemonTradeNegotiation_DrawPlayerNames(PokemonTradeWork *work) {
 
 void PokemonTradeNegotiation_DrawOfferStatusLabel(PokemonTradeWork *work, int side, u32 msg, BOOL force) {
     u32 xs[] = { 2, 19 };
-    BmpWin *window;
+    BmpWindow *window;
     if (force || (work->statusLabels[side] != TRADE_STATUS_DRAWN && work->showStatusLabels &&
                   PokemonTrade_IsNegotiationType(work))) {
         if (work->sideWindows[side] != NULL) {
@@ -1288,9 +1288,9 @@ static void PokemonTradeNegotiation_StepPollMonCheck(PokemonTradeWork *work) {
                     PartyPkm *pkm = work->negotiationPkm[1][i];
                     if (NHttpRap_GetCheckResult(response, count)) {
                         u32 item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-                        MsgData *messageData =
+                        MessageData *messageData =
                             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, work->heapId);
-                        StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, MESSAGE_INVALID_PKM_TRAINER);
+                        StringBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, MESSAGE_INVALID_PKM_TRAINER);
                         GFL_MessageDataFree(messageData);
                         if (PML_ItemIsMail(item)) {
                             MailData *mail = CreateMailData(work->heapId);

@@ -126,7 +126,7 @@ enum {
     GFL_NET_DEVICE_STATUS_READY = 1007,
 };
 
-// What the network device does, wireless or Wi-Fi; the code calls each through GFLNetSys
+// What the network device does, wireless or Wi-Fi; the code calls each through GFLNetSystem
 typedef BOOL (*GFLNetRecvFunction)(u16 netId, u8 *data, u16 size);
 // Whether the infrared device links with a machine of the peer's game code
 typedef BOOL (*GFLNetPeerFilter)(int gameCode, int peerGameCode);
@@ -136,7 +136,7 @@ typedef struct {
     // Prepares the device before its heap is made (the Wi-Fi library's start)
     void (*prepare)(int heapId, int unused);
     // Starts the device; the callback, which the wireless device calls when its helper ends, is NULL from the net
-    BOOL (*init)(HeapID heapId, GFLNetSys *sys, BOOL (*callback)(BOOL success), void *work);
+    BOOL (*init)(HeapID heapId, GFLNetSystem *sys, BOOL (*callback)(BOOL success), void *work);
     BOOL (*start)(void (*callback)(BOOL ok));
     // Runs the device each frame with the connected machines, returning a negative error or a status
     int (*update)(u16 connectBits);
@@ -205,7 +205,7 @@ typedef struct {
 } GFLNetDevTable;
 
 // The network library's state, with a copy of the game's init data
-struct GFLNetSys {
+struct GFLNetSystem {
     GFLNetInitData aNetInit;
     NetHandle handles[GFL_NET_HANDLE_MAX];
     const GFLNetDevTable *pDevTable;
@@ -287,8 +287,8 @@ void GFL_NetErrClear(void);
 #define WIHDWC_STATUS_FRIEND_INVITE 0x8
 // The state of the wireless connections, as bits: 0x2 a local wireless one, 0x3c the signal, 0x3c0 Wi-Fi
 u32 WirelessScanDwc_GetStatus(WifiList *wifiList);
-WihDwcWork *WirelessScanDwc_Create(int num, HeapID heapId);
-void WirelessScanDwc_Destroy(WihDwcWork *work);
+WirelessScanDwcWork *WirelessScanDwc_Create(int num, HeapID heapId);
+void WirelessScanDwc_Destroy(WirelessScanDwcWork *work);
 void WirelessScanDwc_TickTimers(void);
 void GFL_NetErrAbort(void);
 void GFL_NetErrRecord(void);
@@ -381,7 +381,7 @@ u16 GFL_NetGetParentPacketSize(void);
 void GFL_NetNotifyChildConnect(void);
 void GFL_NetNotifyFatalError(int error);
 void GFL_NetNotifyError(int error);
-GFLNetSys *GFL_NetGetSystem(void);
+GFLNetSystem *GFL_NetGetSystem(void);
 GFLNetInitData *GFL_NetGetInitData(void);
 void GflNet_SetAutoExit(u8 autoExit);
 void GFL_NetSetDisconnectError(BOOL isError);

@@ -193,7 +193,7 @@ static GameEventReturnCode EventFaceUpStart_Callback(GameEvent *event, u32 *stat
 }
 
 static void FaceUp_LoadGraphics(FaceUpWork *work, Field *field) {
-    FieldMsgBG *messageBGSystem;
+    FieldMessageBG *messageBGSystem;
     BGSetup setup;
     u32 charFile;
     u32 scriptFile;
@@ -385,7 +385,7 @@ static BOOL FaceUp_UpdateFadeIn(FaceUpWork *work) {
 
 static void FaceUp_Task(TCB *tcb, void *data) {
     FaceUpWork *work = data;
-    InfoMsgWin *window;
+    InfoMessageWindow *window;
     u32 messageState;
 
     if (!work->talkEnded && FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MESSAGE) &&

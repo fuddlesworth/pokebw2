@@ -91,7 +91,7 @@ BOOL ScriptCommand_Encounter_PhenomenonGetItemID(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_Encounter_SpawnMovePokemonIfInactive(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    EncountSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
+    EncounterSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
     u8 slot = ScriptReadAny(vm, env);
 
     if (EncounterSave_GetRoamingPkmStatus(save, slot) == FALSE) {
@@ -115,7 +115,7 @@ static u16 LoadEventEncounterPokemonToBuffer(u16 *list, u16 count, u16 species) 
 
 // A random one of the Pokémon that can be fished in the fishing challenge's zones this season
 BOOL ScriptCommand_Encounter_FishingChallengeGetRandomPkm(VM *vm, FieldScriptEnv *env) {
-    EncData encounterData;
+    EncounterData encounterData;
     u8 season;
     u16 i;
     u16 j;
@@ -153,7 +153,7 @@ BOOL ScriptCommand_Encounter_FishingChallengeGetRandomPkm(VM *vm, FieldScriptEnv
 BOOL ScriptCommand_Encounter_RepelRearm(VM *vm, FieldScriptEnv *env) {
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    EncountSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
+    EncounterSave *save = SaveControl_GetEncounterSave(GameData_GetSaveControl(gameData));
     BagSave *bag = GameData_GetBag(gameData);
     u16 repel = EncounterSave_GetUsedRepelItemID(save);
     u16 *result = ScriptReadVar(vm, env);

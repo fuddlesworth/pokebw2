@@ -53,7 +53,7 @@ struct BattleRecorderSidebarWork {
     BattleRecorderSidebarData data;
 };
 
-struct BrSidebar {
+struct BattleRecorderSidebar {
     BattleRecorderSidebarWork work[BATTLE_RECORDER_SIDEBAR_MAX];
 };
 
@@ -65,8 +65,9 @@ enum {
     BATTLE_RECORDER_SIDEBAR_MOVE_CLOSE,
 };
 
-static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_work, CellActorUnit *unit, BrRes *res,
-                                           const BattleRecorderSidebarData *cp_data, HeapID heapId);
+static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_work, CellActorUnit *unit,
+                                           BattleRecorderResource *res, const BattleRecorderSidebarData *cp_data,
+                                           HeapID heapId);
 static void BattleRecorderSidebarWork_Exit(BattleRecorderSidebarWork *p_work);
 static void BattleRecorderSidebarWork_Main(BattleRecorderSidebarWork *p_work);
 static BOOL BattleRecorderSidebarWork_IsUse(const BattleRecorderSidebarWork *cp_work);
@@ -92,12 +93,13 @@ static const BattleRecorderSidebarData sc_sidebar_data[BATTLE_RECORDER_SIDEBAR_M
     { 210, 96, 0x199a, 14, 249, 96, 270, 4, CELL_ACTOR_SURFACE_SUB, TRUE },
 };
 
-BrSidebar *BattleRecorderSidebar_Init(CellActorUnit *unit, BrFade *fade, BrRes *res, HeapID heapId) {
-    BrSidebar *p_work;
+BattleRecorderSidebar *BattleRecorderSidebar_Init(CellActorUnit *unit, BattleRecorderFade *fade,
+                                                  BattleRecorderResource *res, HeapID heapId) {
+    BattleRecorderSidebar *p_work;
     int i;
 
-    p_work = GFL_HeapAllocate(heapId, sizeof(BrSidebar), FALSE, "br_sidebar.c", 306);
-    MI_CpuFill8(p_work, 0, sizeof(BrSidebar));
+    p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderSidebar), FALSE, "br_sidebar.c", 306);
+    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderSidebar));
     BattleRecorderResource_LoadOBJ(res, BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_M, heapId);
     BattleRecorderResource_LoadOBJ(res, BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_S, heapId);
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
@@ -106,7 +108,7 @@ BrSidebar *BattleRecorderSidebar_Init(CellActorUnit *unit, BrFade *fade, BrRes *
     return p_work;
 }
 
-void BattleRecorderSidebar_Exit(BrSidebar *p_work, BrRes *res) {
+void BattleRecorderSidebar_Exit(BattleRecorderSidebar *p_work, BattleRecorderResource *res) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
@@ -119,7 +121,7 @@ void BattleRecorderSidebar_Exit(BrSidebar *p_work, BrRes *res) {
     GFL_HeapFree(p_work);
 }
 
-void BattleRecorderSidebar_Main(BrSidebar *p_work) {
+void BattleRecorderSidebar_Main(BattleRecorderSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
@@ -129,7 +131,7 @@ void BattleRecorderSidebar_Main(BrSidebar *p_work) {
     }
 }
 
-void BattleRecorderSidebar_StartOpen(BrSidebar *p_work) {
+void BattleRecorderSidebar_StartOpen(BattleRecorderSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
@@ -139,7 +141,7 @@ void BattleRecorderSidebar_StartOpen(BrSidebar *p_work) {
     }
 }
 
-void BattleRecorderSidebar_StartBound(BrSidebar *p_work) {
+void BattleRecorderSidebar_StartBound(BattleRecorderSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
@@ -149,7 +151,7 @@ void BattleRecorderSidebar_StartBound(BrSidebar *p_work) {
     }
 }
 
-void BattleRecorderSidebar_StartClose(BrSidebar *p_work) {
+void BattleRecorderSidebar_StartClose(BattleRecorderSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
@@ -159,7 +161,7 @@ void BattleRecorderSidebar_StartClose(BrSidebar *p_work) {
     }
 }
 
-void BattleRecorderSidebar_SetEndPosition(BrSidebar *p_work) {
+void BattleRecorderSidebar_SetEndPosition(BattleRecorderSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
@@ -169,7 +171,7 @@ void BattleRecorderSidebar_SetEndPosition(BrSidebar *p_work) {
     }
 }
 
-void BattleRecorderSidebar_SetVisible(BrSidebar *p_work, u32 display, BOOL isVisible) {
+void BattleRecorderSidebar_SetVisible(BattleRecorderSidebar *p_work, u32 display, BOOL isVisible) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
@@ -179,8 +181,9 @@ void BattleRecorderSidebar_SetVisible(BrSidebar *p_work, u32 display, BOOL isVis
     }
 }
 
-static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_work, CellActorUnit *unit, BrRes *res,
-                                           const BattleRecorderSidebarData *cp_data, HeapID heapId) {
+static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_work, CellActorUnit *unit,
+                                           BattleRecorderResource *res, const BattleRecorderSidebarData *cp_data,
+                                           HeapID heapId) {
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
     BOOL ret;

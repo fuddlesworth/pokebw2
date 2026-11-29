@@ -125,7 +125,7 @@ typedef struct {
     u8 countryCode;
     u8 localCode;
     u8 playerId[4];
-    u8 leaderMessage[sizeof(PMSData)];
+    u8 leaderMessage[sizeof(EasyChatData)];
     u8 ngName : 1;
     u8 gender : 1;
     u8 : 6;
@@ -146,7 +146,7 @@ typedef struct {
     u8 area;
     // A 32-bit ID, lowest byte first
     u8 id[4];
-    PMSData message;
+    EasyChatData message;
     // The server's flags byte, whose bit 1 is the gender; the rest stays unnamed
     u8 unk20_0 : 1;
     u8 female : 1;

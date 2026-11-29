@@ -12,7 +12,7 @@
 typedef struct {
     GameSystem *gameSystem;
     GameData *gameData;
-    PokeParty *party;
+    PokemonParty *party;
     u8 offerIndex;
     u8 partyIndex;
     u8 paddingE[2];

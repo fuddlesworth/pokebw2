@@ -93,7 +93,7 @@ static void WorldTournamentStadiumGimmick_StartAnmsActor13(GimmickWork *work);
 static void WorldTournamentStadiumGimmick_StartAnmsActor14(GimmickWork *work);
 static void WorldTournamentStadiumGimmick_ShowActor4(GimmickWork *work);
 static void WorldTournamentStadiumGimmick_AddNamesTask(GimmickWork *work, u32 mode);
-static void WorldTournamentStadiumGimmick_DrawNamePlate(GimmickWork *work, Font *font, u32 plate, StrBuf *name,
+static void WorldTournamentStadiumGimmick_DrawNamePlate(GimmickWork *work, Font *font, u32 plate, StringBuf *name,
                                                         u16 heapId);
 static void WorldTournamentStadiumGimmick_DrawPortrait(GimmickWork *work, u32 mode, u16 file);
 static void WorldTournamentStadiumGimmick_AddPortraitsTask(GimmickWork *work);
@@ -182,7 +182,7 @@ void WorldTournamentStadiumGimmick_Update(Field *field) {
 }
 
 // Sets the paired or single name plates and stores the portrait files for their drawing tasks
-void WorldTournamentStadiumGimmick_SetNames(Field *field, u8 mode, StrBuf *name, StrBuf *playerName, u16 file,
+void WorldTournamentStadiumGimmick_SetNames(Field *field, u8 mode, StringBuf *name, StringBuf *playerName, u16 file,
                                             u16 playerFile) {
     GimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
     HeapID heapId = HEAPID_TAIL(work->heapId);
@@ -236,7 +236,7 @@ void WorldTournamentStadiumGimmick_LoadPortraitScene(Field *field, u8 position, 
     u32 resourceIds[4] = { 0x22, 0x23, 0x24, 0x25 };
     u8 i = 0;
     u8 n = 0;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     SRTMatrix *matrix;
 
     if (position == WORLD_TOURNAMENT_STADIUM_PORTRAIT_SINGLE_POSITION) {
@@ -291,7 +291,7 @@ void WorldTournamentStadiumGimmick_PlayIntro(Field *field) {
 
     FieldExpObj_SetActorHidden(work->expObj, 0, 5, FALSE);
     for (i = 0; i < 2; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 5, i);
+        FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 5, i);
 
         FieldExpObj_SetAnim(work->expObj, 0, 5, i, TRUE);
         FieldExpObjAnim_SetLooped(anm, FALSE);
@@ -384,7 +384,7 @@ static void WorldTournamentStadiumGimmick_UpdateAnimations(GimmickWork *work) {
             FieldExpObj_SetActorHidden(work->expObj, 0, 5, TRUE);
             FieldExpObj_SetActorHidden(work->expObj, 0, 6, FALSE);
             for (i = 0; i < 2; i++) {
-                FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 6, i);
+                FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 6, i);
 
                 FieldExpObj_SetAnim(work->expObj, 0, 6, i, TRUE);
                 FieldExpObjAnim_SetLooped(anm, TRUE);
@@ -408,7 +408,7 @@ static void WorldTournamentStadiumGimmick_SetupActor(FieldExpObjSystem *expObj, 
     FieldExpObj_SetActorCulling(expObj, 0, actor, TRUE);
     FieldExpObj_SetActorHidden(expObj, 0, actor, TRUE);
     for (i = 0; i < animCount; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 0, actor, i);
+        FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(expObj, 0, actor, i);
 
         FieldExpObjAnim_SetLooped(anm, FALSE);
         FieldExpObjAnim_SetPaused(anm, TRUE);
@@ -418,7 +418,7 @@ static void WorldTournamentStadiumGimmick_SetupActor(FieldExpObjSystem *expObj, 
 
 // Shows the actor and plays its animation from the start
 static void WorldTournamentStadiumGimmick_StartAnim(FieldExpObjSystem *expObj, u16 actor, u16 anm, BOOL looped) {
-    FieldExpObjAnm *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, actor, anm);
+    FieldExpObjAnim *animInfo = FieldExpObj_GetAnimInfo(expObj, 0, actor, anm);
 
     FieldExpObj_SetActorHidden(expObj, 0, actor, FALSE);
     FieldExpObjAnim_SetPaused(animInfo, FALSE);
@@ -454,7 +454,7 @@ static void WorldTournamentStadiumGimmick_ShowActor4(GimmickWork *work) {
 
     FieldExpObj_SetActorHidden(work->expObj, 0, 4, FALSE);
     for (i = 0; i < 1u; i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 4, i);
+        FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, 4, i);
 
         FieldExpObj_SetAnim(work->expObj, 0, 4, i, TRUE);
         FieldExpObjAnim_SetLooped(anm, TRUE);
@@ -475,7 +475,7 @@ static void WorldTournamentStadiumGimmick_AddNamesTask(GimmickWork *work, u32 mo
 }
 
 // Draws a Trainer's name on a plate of scene 0's actors: plates 0 and 1 on actor 1, plate 2 on actor 3
-static void WorldTournamentStadiumGimmick_DrawNamePlate(GimmickWork *work, Font *font, u32 plate, StrBuf *name,
+static void WorldTournamentStadiumGimmick_DrawNamePlate(GimmickWork *work, Font *font, u32 plate, StringBuf *name,
                                                         u16 heapId) {
     int x = 0;
     u16 actor;
@@ -701,7 +701,7 @@ static void WorldTournamentStadiumGimmick_LoadSinglePortraitScene(GimmickWork *w
     u32 resourceIds[6] = { 0xc2, 0xc3, 0xc6, 0xc7, 0xc8, 0xc9 };
     u8 i;
     u8 n = 0;
-    FieldExpObjAnm *anm;
+    FieldExpObjAnim *anm;
     SRTMatrix *matrix;
 
     for (i = 0; i < 2; i++) {
@@ -792,7 +792,7 @@ static BOOL WorldTournamentStadiumGimmick_EndTask(void *data) {
 
             FieldExpObj_SetActorHidden(expObj, 2, 1, FALSE);
             for (i = 0; i < 3; i++) {
-                FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 2, 1, i);
+                FieldExpObjAnim *anm = FieldExpObj_GetAnimInfo(expObj, 2, 1, i);
 
                 FieldExpObj_SetAnim(expObj, 2, 1, i, TRUE);
                 FieldExpObjAnim_SetLooped(anm, FALSE);

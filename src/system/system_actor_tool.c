@@ -10,7 +10,7 @@
 
 #define PALETTE_SLOT_FREE 0xff
 
-struct ActorPalSlots {
+struct ActorPaletteSlots {
     u32 padding0;
     // How many slots of each engine it hands out
     u8 count[2];
@@ -18,14 +18,14 @@ struct ActorPalSlots {
     u8 slots[2][16];
 };
 
-static int ActorPaletteSlots_Alloc(ActorPalSlots *slots, int count, BOOL sub);
-static void ActorPaletteSlots_Free(ActorPalSlots *slots, int first, BOOL sub);
-static u32 ActorTool_LoadPalettes(ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId);
-static u32 ActorTool_LoadPalette(ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId);
-static u32 ActorTool_GetPaletteSlot(ActorPalSlots *slots, u32 palette, BOOL sub);
+static int ActorPaletteSlots_Alloc(ActorPaletteSlots *slots, int count, BOOL sub);
+static void ActorPaletteSlots_Free(ActorPaletteSlots *slots, int first, BOOL sub);
+static u32 ActorTool_LoadPalettes(ActorPaletteSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId);
+static u32 ActorTool_LoadPalette(ActorPaletteSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId);
+static u32 ActorTool_GetPaletteSlot(ActorPaletteSlots *slots, u32 palette, BOOL sub);
 
-ActorPalSlots *ActorTool_CreatePaletteSlots(HeapID heapId, u8 mainCount, u8 subCount) {
-    ActorPalSlots *slots = GFL_HeapAllocate(heapId, sizeof(ActorPalSlots), TRUE, "actor_tool.c", 81);
+ActorPaletteSlots *ActorTool_CreatePaletteSlots(HeapID heapId, u8 mainCount, u8 subCount) {
+    ActorPaletteSlots *slots = GFL_HeapAllocate(heapId, sizeof(ActorPaletteSlots), TRUE, "actor_tool.c", 81);
     int i, j;
 
     slots->count[0] = mainCount;
@@ -38,11 +38,11 @@ ActorPalSlots *ActorTool_CreatePaletteSlots(HeapID heapId, u8 mainCount, u8 subC
     return slots;
 }
 
-void ActorTool_DeletePaletteSlots(ActorPalSlots *slots) {
+void ActorTool_DeletePaletteSlots(ActorPaletteSlots *slots) {
     GFL_HeapFree(slots);
 }
 
-static int ActorPaletteSlots_Alloc(ActorPalSlots *slots, int count, BOOL sub) {
+static int ActorPaletteSlots_Alloc(ActorPaletteSlots *slots, int count, BOOL sub) {
     int engine = sub ? 1 : 0;
     int i, j;
 
@@ -65,7 +65,7 @@ static int ActorPaletteSlots_Alloc(ActorPalSlots *slots, int count, BOOL sub) {
     return 0;
 }
 
-static void ActorPaletteSlots_Free(ActorPalSlots *slots, int first, BOOL sub) {
+static void ActorPaletteSlots_Free(ActorPaletteSlots *slots, int first, BOOL sub) {
     int engine = sub ? 1 : 0;
     unsigned int i;
 
@@ -74,20 +74,20 @@ static void ActorPaletteSlots_Free(ActorPalSlots *slots, int first, BOOL sub) {
     }
 }
 
-static u32 ActorTool_LoadPalettes(ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId) {
+static u32 ActorTool_LoadPalettes(ActorPaletteSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId) {
     int first = ActorPaletteSlots_Alloc(slots, count, sub);
 
     return CellActorSystem_LoadPlttRange(arc, fileId, sub, first * 32, 0, count, heapId);
 }
 
-static u32 ActorTool_LoadPalette(ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId) {
+static u32 ActorTool_LoadPalette(ActorPaletteSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count, u32 heapId) {
     int first = ActorPaletteSlots_Alloc(slots, count, sub);
 
     return CellActorSystem_LoadPlttEx(arc, fileId, sub, first * 32, heapId);
 }
 
-u32 ActorTool_LoadPalettesFade(PaletteFade *fade, ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count,
-                               u32 heapId) {
+u32 ActorTool_LoadPalettesFade(PaletteFade *fade, ActorPaletteSlots *slots, ArcTool *arc, u32 fileId, BOOL sub,
+                               u32 count, u32 heapId) {
     u16 vram;
     u32 palette;
 
@@ -101,8 +101,8 @@ u32 ActorTool_LoadPalettesFade(PaletteFade *fade, ActorPalSlots *slots, ArcTool 
     return palette;
 }
 
-u32 ActorTool_LoadPaletteFade(PaletteFade *fade, ActorPalSlots *slots, ArcTool *arc, u32 fileId, BOOL sub, u32 count,
-                              u32 heapId) {
+u32 ActorTool_LoadPaletteFade(PaletteFade *fade, ActorPaletteSlots *slots, ArcTool *arc, u32 fileId, BOOL sub,
+                              u32 count, u32 heapId) {
     u16 vram;
     u32 palette;
 
@@ -116,11 +116,11 @@ u32 ActorTool_LoadPaletteFade(PaletteFade *fade, ActorPalSlots *slots, ArcTool *
     return palette;
 }
 
-static u32 ActorTool_GetPaletteSlot(ActorPalSlots *slots, u32 palette, BOOL sub) {
+static u32 ActorTool_GetPaletteSlot(ActorPaletteSlots *slots, u32 palette, BOOL sub) {
     return CellActorSystem_GetPlttVramAddr(palette, sub) / 32;
 }
 
-void ActorTool_FreePalette(ActorPalSlots *slots, u32 palette, BOOL sub) {
+void ActorTool_FreePalette(ActorPaletteSlots *slots, u32 palette, BOOL sub) {
     ActorPaletteSlots_Free(slots, ActorTool_GetPaletteSlot(slots, palette, sub), sub);
     CellActorSystem_FreePltt(palette);
 }

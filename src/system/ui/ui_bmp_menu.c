@@ -237,9 +237,9 @@ static void BmpMenu_GetCursorXY(BmpMenu *menu, u8 *x, u8 *y, u8 pos) {
 BmpMenu *ShopUI_CreateConfirmDialog(const ConfirmDialogSetup *setup, u16 frameChar, u8 framePalette, u8 cursorPos,
                                     HeapID heapId) {
     BmpMenuHeader header;
-    MsgData *messageData;
+    MessageData *messageData;
     ListMenuOption *options;
-    BmpWin *window;
+    BmpWindow *window;
     BmpMenu *menu;
 
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_YESNO, heapId);
@@ -312,7 +312,7 @@ BOOL ConfirmDialog_IsPrinted(BmpMenu *menu) {
 }
 
 void ConfirmDialog_Free(BmpMenu *menu) {
-    BmpWin *window = menu->header.printWindow->window;
+    BmpWindow *window = menu->header.printWindow->window;
 
     PrintQueue_Clear(menu->header.queue);
     PrintQueue_Free(menu->header.queue);

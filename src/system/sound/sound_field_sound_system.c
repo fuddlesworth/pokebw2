@@ -69,7 +69,7 @@ struct FieldSound {
     u8 requestHead;
     u8 requestTail;
     PlayerVolumeFader *volumeFader;
-    RingtoneSys *ringtone;
+    RingtoneSystem *ringtone;
     // The looped ambient sound and its volume on players 1 and 2
     u16 ambienceSE[FIELD_SOUND_AMBIENCE_PLAYER_MAX];
     u16 ambienceVolume[FIELD_SOUND_AMBIENCE_PLAYER_MAX];

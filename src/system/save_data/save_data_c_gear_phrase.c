@@ -6,7 +6,7 @@
 // The C-Gear's phrases, at the start of the C-Gear's save block, which c_gear_savedata.c owns: their initial state
 // and their accessors. The ROM has no string for the file, so the name is a guess. Block 0x20.
 
-void CGearPhrases_Init(PMSData *phrases) {
+void CGearPhrases_Init(EasyChatData *phrases) {
     EasyChatData_InitGreeting(&phrases[0]);
     EasyChatData_InitPreset(&phrases[1], 0);
     EasyChatData_InitPreset(&phrases[2], 1);
@@ -22,10 +22,10 @@ CGearSave *getCGearDataBlkAddress(SaveControl *save) {
     return SaveControl_GetBlockPtr(save, SAVE_BLOCK_CGEAR);
 }
 
-void CGearPhrases_Get(CGearSave *cgear, u32 index, PMSData *sentence) {
+void CGearPhrases_Get(CGearSave *cgear, u32 index, EasyChatData *sentence) {
     *sentence = cgear->phrases[index];
 }
 
-void CGearPhrases_Set(CGearSave *cgear, u32 index, const PMSData *sentence) {
+void CGearPhrases_Set(CGearSave *cgear, u32 index, const EasyChatData *sentence) {
     cgear->phrases[index] = *sentence;
 }

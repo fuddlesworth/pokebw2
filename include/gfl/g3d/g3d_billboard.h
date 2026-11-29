@@ -226,10 +226,10 @@ struct BillboardActorSystem {
     BillboardActorTransferFunction transfer;
     BillboardActorTexMat *texMats;
     u16 texMatCount;
-    AreaMan *texMatAlloc;
+    AreaManager *texMatAlloc;
     BillboardActorHandle *handles;
     u16 handleCount;
-    AreaMan *handleAlloc;
+    AreaManager *handleAlloc;
 };
 
 // How a material's texture is kept: in main memory, without its image once in VRAM, or not loaded into the scene,

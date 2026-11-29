@@ -51,7 +51,7 @@ BOOL FieldMapProc_Init(GameProc *proc, u32 *seq, void *param, void *work) {
     case SEQUENCE_END_COMM:
         // Without the C-Gear, the beacon search and Entralink end
         if (!GSYS_IsCGearOn(gsys)) {
-            GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
+            GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
 
             switch (GameCommSystem_BootCheck(comm)) {
             case GAME_COMM_NO_BEACON_SEARCH:

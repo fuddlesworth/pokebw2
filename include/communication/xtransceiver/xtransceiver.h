@@ -20,7 +20,7 @@ enum {
 };
 
 // The Xtransceiver's parameters
-struct LocalTvtParam {
+struct LocalXtransceiverParam {
     u32 mode;
     // Whether the background takes the palette of the other sex's player (LocalXtransceiverBG_Create)
     u32 swapPalette;

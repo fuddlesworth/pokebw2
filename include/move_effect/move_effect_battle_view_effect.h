@@ -68,11 +68,12 @@ typedef struct {
 } BattleViewTexPaletteFade;
 
 // The setup that the init copies, and the init and end of the view
-BtlvEffectSetup *BattleViewEffect_Create(u32 battleStyle, u32 battleType, const BattleFieldEnv *fieldEnv, BOOL multi,
-                                         const u16 *trainerTypes, BtlMainModule *mainModule, BtlvScu *upperScreen,
-                                         HeapID heapId);
-BtlvEffectSetup *BattleViewEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *upperScreen, HeapID heapId);
-void BattleViewEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId);
+BattleViewEffectSetup *BattleViewEffect_Create(u32 battleStyle, u32 battleType, const BattleFieldEnv *fieldEnv,
+                                               BOOL multi, const u16 *trainerTypes, BattleMainModule *mainModule,
+                                               BattleViewUpperScreen *upperScreen, HeapID heapId);
+BattleViewEffectSetup *BattleViewEffect_CreateSetup(BattleMainModule *mainModule, BattleViewUpperScreen *upperScreen,
+                                                    HeapID heapId);
+void BattleViewEffect_Init(BattleViewEffectSetup *setup, Font *font, HeapID heapId);
 void BattleViewEffect_Exit(void);
 void BattleViewEffect_Main(void);
 
@@ -104,8 +105,8 @@ void BattleViewEffect_DelTrainer(BattleViewMultiCellSpritePosition pos);
 void BattleViewEffect_SetPokemonAnimSpeed(u8 viewPosition, fx32 speed);
 
 // The gauges and the ball gauges
-void BattleViewEffect_AddGauge(BtlMainModule *mainModule, BattleMon *mon, u32 viewPosition);
-void BattleViewEffect_AddGaugeByPkm(PokeDexSave *pokedex, PartyPkm *pkm, u32 viewPosition);
+void BattleViewEffect_AddGauge(BattleMainModule *mainModule, BattleMon *mon, u32 viewPosition);
+void BattleViewEffect_AddGaugeByPkm(PokemonDexSave *pokedex, PartyPkm *pkm, u32 viewPosition);
 void BattleViewEffect_DelGauge(u32 viewPosition);
 void BattleViewEffect_CalculationGaugeHP(u32 viewPosition, s32 hp);
 void BattleViewEffect_CalculationGaugeHPAtOnce(u32 viewPosition, s32 hp);
@@ -119,7 +120,7 @@ void BattleViewEffect_SetGaugeStatus(u32 status, u8 pos);
 void BattleViewEffect_GaugeAction(u32 viewPosition);
 BOOL BattleViewEffect_CheckGaugeExist(u32 viewPosition);
 BOOL BattleViewEffect_GetGaugeStatus(u32 viewPosition, u32 *color, u32 *status);
-void BattleViewEffect_AddBallGauge(const BattleViewBGaugeParam *param);
+void BattleViewEffect_AddBallGauge(const BattleViewBallGaugeParam *param);
 void BattleViewEffect_DelBallGauge(u32 side);
 BOOL BattleViewEffect_IsBallGaugeBusy(u32 side);
 
@@ -165,22 +166,22 @@ enum {
 void BattleViewEffect_ZoomCamera(u32 pos, u32 mode, int frames, int wait, int brakeFrames);
 
 // The work and its parts
-BtlvEffect *BattleViewEffect_GetWork(void);
-BtlvCamera *BattleViewEffect_GetCamera(void);
-BtlvMcss *BattleViewEffect_GetMultiCellSprite(void);
-BtlvStage *BattleViewEffect_GetStage(void);
-BtlvGauge *BattleViewEffect_GetGauge(void);
+BattleViewEffect *BattleViewEffect_GetWork(void);
+BattleViewCamera *BattleViewEffect_GetCamera(void);
+BattleViewMultiCellSprite *BattleViewEffect_GetMultiCellSprite(void);
+BattleViewStage *BattleViewEffect_GetStage(void);
+BattleViewGauge *BattleViewEffect_GetGauge(void);
 VM *BattleViewEffect_GetEffectVM(void);
 TCBManager *BattleViewEffect_GetTCBManager(void);
 PaletteFade *BattleViewEffect_GetPaletteFade(void);
-BtlvClact *BattleViewEffect_GetCellActor(void);
-BtlvBg *BattleViewEffect_GetBg(void);
+BattleViewCellActor *BattleViewEffect_GetCellActor(void);
+BattleViewBg *BattleViewEffect_GetBg(void);
 u32 BattleViewEffect_GetBattleStyle(void); // the battle style
 u32 BattleViewEffect_GetBattleType(void);  // the battle type
 BOOL BattleViewEffect_IsMulti(void);
 u16 BattleViewEffect_GetTrainerType(u32 pos);
-BtlMainModule *BattleViewEffect_GetMainModule(void);
-BtlvScu *BattleViewEffect_GetUpperScreen(void);
+BattleMainModule *BattleViewEffect_GetMainModule(void);
+BattleViewUpperScreen *BattleViewEffect_GetUpperScreen(void);
 
 // The BGM, with the gauges' pinch music
 BOOL BattleViewEffect_IsPinchBgm(void);

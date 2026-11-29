@@ -25,8 +25,8 @@ typedef struct {
     GameSystem *gsys;
     Field *field;
     PartySelectList *select;
-    PokeParty *party;
-    PokeParty *battleBoxParty;
+    PokemonParty *party;
+    PokemonParty *battleBoxParty;
     // Set when the team fails the regulation, which PartySelectList refuses
     u8 partyIneligible;
     u8 battleBoxIneligible;
@@ -91,7 +91,7 @@ static u16 Regulation_SetCaughtSpeciesWords(GameData *gameData, WordSet *wordSet
 // The species the regulation lists that the player has caught, at most 32
 static u16 *Regulation_ListCaughtSpecies(Regulation *regulation, GameData *gameData, u16 *count, HeapID heapId) {
     int i = 0;
-    PokeDexSave *pokedex;
+    PokemonDexSave *pokedex;
     u16 *species;
 
     *count = 0;
@@ -127,9 +127,9 @@ static BOOL TeamSelect_CheckTeams(GameSystem *gsys, u32 pickFromParty, Regulatio
                                   u32 *battleBoxResult, u16 *result, HeapID heapId) {
     u32 failFlags = 0;
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokeParty *party;
+    PokemonParty *party;
     BattleBoxSave *battleBox;
-    PokeParty *battleBoxParty;
+    PokemonParty *battleBoxParty;
 
     failFlags = 0;
     party = GameData_GetParty(gameData);
@@ -178,9 +178,9 @@ static GameEvent *TeamSelectEvent_Create(GameSystem *gsys, u32 partyResult, u32 
                                          HeapID heapId) {
     GameEvent *event;
     TeamSelectEvent *select;
-    PokeParty *battleBoxParty;
+    PokemonParty *battleBoxParty;
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokeParty *party = GameData_GetParty(gameData);
+    PokemonParty *party = GameData_GetParty(gameData);
     BattleBoxSave *battleBox = getBattleBox(GameData_GetSaveControl(gameData));
 
     if (BattleBoxSave_HasPkm(battleBox) == TRUE) {

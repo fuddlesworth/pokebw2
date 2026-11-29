@@ -38,27 +38,27 @@
 #endif
 
 static void PokemonStatus_VBlank(TCB *tcb, void *data);
-static void PokemonStatus_InitGraphics(PStatusWork *work);
-static void PokemonStatus_ExitGraphics(PStatusWork *work);
+static void PokemonStatus_InitGraphics(PokemonStatusWork *work);
+static void PokemonStatus_ExitGraphics(PokemonStatusWork *work);
 static void PokemonStatus_CreateBG(const BGSetup *setup, u8 bg, u8 mode);
-static void PokemonStatus_LoadResources(PStatusWork *work);
-static void PokemonStatus_FreeResources(PStatusWork *work);
-static void PokemonStatus_CreateActors(PStatusWork *work);
-static void PokemonStatus_FreeActors(PStatusWork *work);
-static void PokemonStatus_InitText(PStatusWork *work);
-static void PokemonStatus_ExitText(PStatusWork *work);
-static void PokemonStatus_CheckTouch(PStatusWork *work);
-static void PokemonStatus_HandleInput(PStatusWork *work);
-static BOOL PokemonStatus_HandleKeys(PStatusWork *work);
-static void PokemonStatus_HandleTouch(PStatusWork *work);
-static void PokemonStatus_AnimatePalettes(PStatusWork *work);
-static BOOL PokemonStatus_ChangePokemon(PStatusWork *work, u8 dir);
-static BOOL PokemonStatus_FindPokemon(PStatusWork *work, u8 dir, u16 *index);
-static void PokemonStatus_LoadPokemon(PStatusWork *work);
-static void PokemonStatus_StartRedraw(PStatusWork *work);
-static void PokemonStatus_UpdateRedraw(PStatusWork *work);
-static BOOL PokemonStatus_IsFromFieldMenu(PStatusWork *work);
-static BOOL PokemonStatus_HasRibbon(PStatusWork *work, BoxPkm *pkm);
+static void PokemonStatus_LoadResources(PokemonStatusWork *work);
+static void PokemonStatus_FreeResources(PokemonStatusWork *work);
+static void PokemonStatus_CreateActors(PokemonStatusWork *work);
+static void PokemonStatus_FreeActors(PokemonStatusWork *work);
+static void PokemonStatus_InitText(PokemonStatusWork *work);
+static void PokemonStatus_ExitText(PokemonStatusWork *work);
+static void PokemonStatus_CheckTouch(PokemonStatusWork *work);
+static void PokemonStatus_HandleInput(PokemonStatusWork *work);
+static BOOL PokemonStatus_HandleKeys(PokemonStatusWork *work);
+static void PokemonStatus_HandleTouch(PokemonStatusWork *work);
+static void PokemonStatus_AnimatePalettes(PokemonStatusWork *work);
+static BOOL PokemonStatus_ChangePokemon(PokemonStatusWork *work, u8 dir);
+static BOOL PokemonStatus_FindPokemon(PokemonStatusWork *work, u8 dir, u16 *index);
+static void PokemonStatus_LoadPokemon(PokemonStatusWork *work);
+static void PokemonStatus_StartRedraw(PokemonStatusWork *work);
+static void PokemonStatus_UpdateRedraw(PokemonStatusWork *work);
+static BOOL PokemonStatus_IsFromFieldMenu(PokemonStatusWork *work);
+static BOOL PokemonStatus_HasRibbon(PokemonStatusWork *work, BoxPkm *pkm);
 
 static const BGSystemVRAMConfig sPokemonStatusVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -82,7 +82,7 @@ static const VecFx32 sPokemonStatusCameraUp = { 0, FX32_ONE, 0 };
 
 static const GXRgb sPokemonStatusEdgeColors[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
-BOOL PokemonStatus_Init(PStatusWork *work) {
+BOOL PokemonStatus_Init(PokemonStatusWork *work) {
     u8 i;
 
     work->partyIndex = work->param->partyIndex;
@@ -161,7 +161,7 @@ BOOL PokemonStatus_Init(PStatusWork *work) {
     return TRUE;
 }
 
-BOOL PokemonStatus_Exit(PStatusWork *work) {
+BOOL PokemonStatus_Exit(PokemonStatusWork *work) {
     u8 i;
 
     GFL_TCBRemove(work->vblankTcb);
@@ -192,7 +192,7 @@ BOOL PokemonStatus_Exit(PStatusWork *work) {
     return TRUE;
 }
 
-int PokemonStatus_Main(PStatusWork *work) {
+int PokemonStatus_Main(PokemonStatusWork *work) {
     u32 vblankCount;
 
     work->previousTouchX = work->touchX;
@@ -293,7 +293,7 @@ static void PokemonStatus_VBlank(TCB *tcb, void *data) {
     CellActorSystem_VBlank();
 }
 
-static void PokemonStatus_InitGraphics(PStatusWork *work) {
+static void PokemonStatus_InitGraphics(PokemonStatusWork *work) {
     CellActorSystemSetup cellActorSetup;
 
     GFL_BGSystemDisableAllA();
@@ -343,7 +343,7 @@ static void PokemonStatus_InitGraphics(PStatusWork *work) {
     MultiCellSpriteSystem_SetOffsetScale(work->multiCellSpriteSystem, 0x10000);
 }
 
-static void PokemonStatus_ExitGraphics(PStatusWork *work) {
+static void PokemonStatus_ExitGraphics(PokemonStatusWork *work) {
     NNS_GfdClearVramTransferManagerTask();
     MultiCellSpriteSystem_Free(work->multiCellSpriteSystem);
     GFL_G3DCameraFree(work->camera);
@@ -368,7 +368,7 @@ static void PokemonStatus_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
     GFL_BGSystemLoadScript(bg);
 }
 
-static void PokemonStatus_LoadResources(PStatusWork *work) {
+static void PokemonStatus_LoadResources(PokemonStatusWork *work) {
     u8 i;
     ArcTool *uiArc;
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_P_STATUS, work->heapId);
@@ -457,7 +457,7 @@ static void PokemonStatus_LoadResources(PStatusWork *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void PokemonStatus_FreeResources(PStatusWork *work) {
+static void PokemonStatus_FreeResources(PokemonStatusWork *work) {
     u8 i;
 
     PokemonStatusRibbon_FreeResources(work, work->ribbon);
@@ -478,7 +478,7 @@ static void PokemonStatus_FreeResources(PStatusWork *work) {
     }
 }
 
-static void PokemonStatus_CreateActors(PStatusWork *work) {
+static void PokemonStatus_CreateActors(PokemonStatusWork *work) {
     u8 sequences[PSTA_BUTTON_COUNT] = { 0, 1, 2, 6, 3, 2, 0, 1 };
     u8 xs[PSTA_BUTTON_COUNT] = { 0, 40, 80, 124, 144, 168, 200, 232 };
     CellActorSetup setup;
@@ -532,7 +532,7 @@ static void PokemonStatus_CreateActors(PStatusWork *work) {
     PokemonStatusSkill_CreateActors(work, work->skill);
 }
 
-static void PokemonStatus_FreeActors(PStatusWork *work) {
+static void PokemonStatus_FreeActors(PokemonStatusWork *work) {
     u8 i;
 
     PokemonStatusRibbon_FreeActors(work, work->ribbon);
@@ -546,7 +546,7 @@ static void PokemonStatus_FreeActors(PStatusWork *work) {
     }
 }
 
-static void PokemonStatus_InitText(PStatusWork *work) {
+static void PokemonStatus_InitText(PokemonStatusWork *work) {
     GXRgb *pltt;
 
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
@@ -559,14 +559,14 @@ static void PokemonStatus_InitText(PStatusWork *work) {
     work->printQueue = PrintQueue_Create(0x1000, work->heapId);
 }
 
-static void PokemonStatus_ExitText(PStatusWork *work) {
+static void PokemonStatus_ExitText(PokemonStatusWork *work) {
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
     GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
 }
 
-static void PokemonStatus_CheckTouch(PStatusWork *work) {
+static void PokemonStatus_CheckTouch(PokemonStatusWork *work) {
     TouchRect rects[PSTA_BUTTON_COUNT + 1] = {
         { 168, 192, 0, 40 },
         { 168, 192, 40, 80 },
@@ -583,14 +583,14 @@ static void PokemonStatus_CheckTouch(PStatusWork *work) {
     work->touchHit = GFL_HIDGetTouchPressedRect(rects);
 }
 
-static void PokemonStatus_HandleInput(PStatusWork *work) {
+static void PokemonStatus_HandleInput(PokemonStatusWork *work) {
     if (work->isInputEnabled == TRUE && PrintQueue_IsEmpty(work->printQueue) == TRUE &&
         PokemonStatus_HandleKeys(work) == FALSE) {
         PokemonStatus_HandleTouch(work);
     }
 }
 
-static BOOL PokemonStatus_HandleKeys(PStatusWork *work) {
+static BOOL PokemonStatus_HandleKeys(PokemonStatusWork *work) {
     int lastPage;
 
     if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
@@ -670,7 +670,7 @@ static BOOL PokemonStatus_HandleKeys(PStatusWork *work) {
     return FALSE;
 }
 
-static void PokemonStatus_HandleTouch(PStatusWork *work) {
+static void PokemonStatus_HandleTouch(PokemonStatusWork *work) {
     switch (work->touchHit) {
     case PSTA_BUTTON_INFO:
         if (work->page != PSTATUS_PAGE_INFO) {
@@ -754,7 +754,7 @@ static void PokemonStatus_HandleTouch(PStatusWork *work) {
     }
 }
 
-static void PokemonStatus_AnimatePalettes(PStatusWork *work) {
+static void PokemonStatus_AnimatePalettes(PokemonStatusWork *work) {
     f32 ratio;
     u8 i;
 
@@ -885,7 +885,7 @@ static void PokemonStatus_AnimatePalettes(PStatusWork *work) {
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_OBJ_PLTT_MAIN, 0x1a0, work->buttonPltt, sizeof(work->buttonPltt));
 }
 
-void PokemonStatus_EnableInput(PStatusWork *work, BOOL enable) {
+void PokemonStatus_EnableInput(PokemonStatusWork *work, BOOL enable) {
     work->isInputEnabled = enable;
     if (enable == FALSE) {
         CellActor_SetVisible(work->buttons[PSTA_BUTTON_INFO], FALSE);
@@ -910,7 +910,7 @@ void PokemonStatus_EnableInput(PStatusWork *work, BOOL enable) {
     }
 }
 
-static BOOL PokemonStatus_ChangePokemon(PStatusWork *work, u8 dir) {
+static BOOL PokemonStatus_ChangePokemon(PokemonStatusWork *work, u8 dir) {
     u16 index;
     BOOL found = PokemonStatus_FindPokemon(work, dir, &index);
 
@@ -928,7 +928,7 @@ static BOOL PokemonStatus_ChangePokemon(PStatusWork *work, u8 dir) {
     return found;
 }
 
-static BOOL PokemonStatus_FindPokemon(PStatusWork *work, u8 dir, u16 *index) {
+static BOOL PokemonStatus_FindPokemon(PokemonStatusWork *work, u8 dir, u16 *index) {
     BOOL done = FALSE;
     BOOL found = FALSE;
     u16 start = work->partyIndex;
@@ -963,7 +963,7 @@ static BOOL PokemonStatus_FindPokemon(PStatusWork *work, u8 dir, u16 *index) {
     return found;
 }
 
-static void PokemonStatus_LoadPokemon(PStatusWork *work) {
+static void PokemonStatus_LoadPokemon(PokemonStatusWork *work) {
     PartyPkm *pkm = PokemonStatus_GetPartyPkm(work);
     BoxPkm *boxPkm = PokemonStatus_GetBoxPkm(work);
 
@@ -975,7 +975,7 @@ static void PokemonStatus_LoadPokemon(PStatusWork *work) {
     work->playCry = TRUE;
 }
 
-static void PokemonStatus_StartRedraw(PStatusWork *work) {
+static void PokemonStatus_StartRedraw(PokemonStatusWork *work) {
     PokemonStatus_SetDecrypted(work, TRUE);
     if (work->shownPartyIndex != work->partyIndex) {
         if (work->shownPartyIndex != PSTATUS_PARTY_INDEX_NONE) {
@@ -1024,7 +1024,7 @@ static void PokemonStatus_StartRedraw(PStatusWork *work) {
     work->isRedrawing = TRUE;
 }
 
-static void PokemonStatus_UpdateRedraw(PStatusWork *work) {
+static void PokemonStatus_UpdateRedraw(PokemonStatusWork *work) {
     PartyPkm *pkm;
     u32 species;
     u32 form;
@@ -1139,7 +1139,7 @@ static void PokemonStatus_UpdateRedraw(PStatusWork *work) {
     }
 }
 
-BoxPkm *PokemonStatus_GetBoxPkm(PStatusWork *work) {
+BoxPkm *PokemonStatus_GetBoxPkm(PokemonStatusWork *work) {
     switch (work->param->dataType) {
     case PSTATUS_DATA_PARTY_PKM:
         return PokemonParty_GetBoxPkm(work->param->party);
@@ -1151,7 +1151,7 @@ BoxPkm *PokemonStatus_GetBoxPkm(PStatusWork *work) {
     return NULL;
 }
 
-PartyPkm *PokemonStatus_GetPartyPkm(PStatusWork *work) {
+PartyPkm *PokemonStatus_GetPartyPkm(PokemonStatusWork *work) {
     switch (work->param->dataType) {
     case PSTATUS_DATA_PARTY_PKM:
         return work->param->party;
@@ -1163,7 +1163,7 @@ PartyPkm *PokemonStatus_GetPartyPkm(PStatusWork *work) {
     return NULL;
 }
 
-void PokemonStatus_SetDecrypted(PStatusWork *work, BOOL decrypt) {
+void PokemonStatus_SetDecrypted(PokemonStatusWork *work, BOOL decrypt) {
     PartyPkm *pkm;
     BoxPkm *boxPkm;
 
@@ -1197,29 +1197,29 @@ void PokemonStatus_SetDecrypted(PStatusWork *work, BOOL decrypt) {
     }
 }
 
-void PokemonStatus_Print(PStatusWork *work, GFLBitmap *bitmap, u32 messageId, u16 x, u16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonStatus_Print(PokemonStatusWork *work, GFLBitmap *bitmap, u32 messageId, u16 x, u16 y, u16 color) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     PrintQueue_PrintColor(work->printQueue, bitmap, x, y, str, work->font, color);
     GFL_StringBufFree(str);
 }
 
-void PokemonStatus_PrintToWindow(PStatusWork *work, BmpWin *window, u32 messageId, u16 x, u16 y, u16 color) {
+void PokemonStatus_PrintToWindow(PokemonStatusWork *work, BmpWindow *window, u32 messageId, u16 x, u16 y, u16 color) {
     PokemonStatus_Print(work, BmpWindow_GetBitmap(window), messageId, x, y, color);
 }
 
-void PokemonStatus_PrintCentered(PStatusWork *work, GFLBitmap *bitmap, u32 messageId, u16 x, u16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonStatus_PrintCentered(PokemonStatusWork *work, GFLBitmap *bitmap, u32 messageId, u16 x, u16 y, u16 color) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     u32 width = GFL_FontGetBlockWidth(str, work->font, 0);
 
     PrintQueue_PrintColor(work->printQueue, bitmap, x - width / 2, y, str, work->font, color);
     GFL_StringBufFree(str);
 }
 
-void PokemonStatus_PrintFormatted(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 messageId, u16 x, u16 y,
-                                  u16 color) {
-    StrBuf *str = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonStatus_PrintFormatted(PokemonStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 messageId, u16 x,
+                                  u16 y, u16 color) {
+    StringBuf *str = GFL_StringBufCreate(16, work->heapId);
+    StringBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
     PrintQueue_PrintColor(work->printQueue, bitmap, x, y, str, work->font, color);
@@ -1227,15 +1227,15 @@ void PokemonStatus_PrintFormatted(PStatusWork *work, GFLBitmap *bitmap, WordSet 
     GFL_StringBufFree(str);
 }
 
-void PokemonStatus_PrintFormattedToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, u16 x,
-                                          u16 y, u16 color) {
+void PokemonStatus_PrintFormattedToWindow(PokemonStatusWork *work, BmpWindow *window, WordSet *wordSet, u32 messageId,
+                                          u16 x, u16 y, u16 color) {
     PokemonStatus_PrintFormatted(work, BmpWindow_GetBitmap(window), wordSet, messageId, x, y, color);
 }
 
-void PokemonStatus_PrintFormattedRight(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 messageId, u16 x,
-                                       u16 y, u16 color) {
-    StrBuf *str = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+void PokemonStatus_PrintFormattedRight(PokemonStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 messageId,
+                                       u16 x, u16 y, u16 color) {
+    StringBuf *str = GFL_StringBufCreate(16, work->heapId);
+    StringBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     u32 width;
 
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
@@ -1245,19 +1245,19 @@ void PokemonStatus_PrintFormattedRight(PStatusWork *work, GFLBitmap *bitmap, Wor
     GFL_StringBufFree(str);
 }
 
-void PokemonStatus_PrintFormattedRightToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 messageId,
-                                               u16 x, u16 y, u16 color) {
+void PokemonStatus_PrintFormattedRightToWindow(PokemonStatusWork *work, BmpWindow *window, WordSet *wordSet,
+                                               u32 messageId, u16 x, u16 y, u16 color) {
     PokemonStatus_PrintFormattedRight(work, BmpWindow_GetBitmap(window), wordSet, messageId, x, y, color);
 }
 
-static BOOL PokemonStatus_IsFromFieldMenu(PStatusWork *work) {
+static BOOL PokemonStatus_IsFromFieldMenu(PokemonStatusWork *work) {
     if (work->param->fromFieldMenu == TRUE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL PokemonStatus_HasRibbon(PStatusWork *work, BoxPkm *pkm) {
+static BOOL PokemonStatus_HasRibbon(PokemonStatusWork *work, BoxPkm *pkm) {
     u8 i;
 
     for (i = 0; i < RIBBON_COUNT; i++) {

@@ -21,9 +21,9 @@
 #define FRAME_PALETTE MARINE_TUBE_BOARD_FRAME_PALETTE
 #define BACKGROUND_COLOR 15
 
-void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MsgData *messageData,
+void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MessageData *messageData,
                                        PrintQueue *printQueue, WordSet *wordSet, HeapID heapId) {
-    BmpWin *window;
+    BmpWindow *window;
 
     MI_CpuFill8(win, 0, sizeof(MarineTubeBoardMessageWindow));
     win->color = BACKGROUND_COLOR;

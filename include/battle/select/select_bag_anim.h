@@ -35,10 +35,10 @@ enum {
     BATTLE_BAG_BUTTON_ANIM_WAIT_RELEASE = 2,
 };
 
-void BattleBagAnim_CreateButtons(BBagWork *work);
-void BattleBagAnim_DeleteButtons(BBagWork *work);
-void BattleBagAnim_PutPageButtons(BBagWork *work, u8 page);
-void BattleBagAnim_StartButtonAnim(BBagWork *work, u8 button);
-void BattleBagAnim_MainButtonAnim(BBagWork *work);
+void BattleBagAnim_CreateButtons(BattleBagWork *work);
+void BattleBagAnim_DeleteButtons(BattleBagWork *work);
+void BattleBagAnim_PutPageButtons(BattleBagWork *work, u8 page);
+void BattleBagAnim_StartButtonAnim(BattleBagWork *work, u8 button);
+void BattleBagAnim_MainButtonAnim(BattleBagWork *work);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_BAG_ANIM_H

@@ -10,9 +10,9 @@
 
 // The Battle Recorder's connection to the Global Link (br_net.c), used by its online modes
 
-BrNet *BattleRecorderNet_Init(GameData *gameData, u32 loginBuffer, HeapID heapId);
-void BattleRecorderNet_Exit(BrNet *net);
-void BattleRecorderNet_Main(BrNet *net);
+BattleRecorderNet *BattleRecorderNet_Init(GameData *gameData, u32 loginBuffer, HeapID heapId);
+void BattleRecorderNet_Exit(BattleRecorderNet *net);
+void BattleRecorderNet_Main(BattleRecorderNet *net);
 
 // What a search for battle videos asks for
 typedef struct {
@@ -74,15 +74,15 @@ enum {
 };
 
 // Starts a request, BR_NET_REQUEST_*
-void BattleRecorderNet_StartRequest(BrNet *net, int type, const BattleRecorderNetRequestParam *param);
+void BattleRecorderNet_StartRequest(BattleRecorderNet *net, int type, const BattleRecorderNetRequestParam *param);
 // TRUE once the request has finished
-BOOL BattleRecorderNet_IsRequestEnd(BrNet *net);
+BOOL BattleRecorderNet_IsRequestEnd(BattleRecorderNet *net);
 // Returns a status from 0 to 3 and consumes any valid GDS result, including those returning 0.
 // messageID may be NULL and is written only for results that map to a message; otherwise it is unchanged.
 // No reported error includes deliberately ignored favorite-request failures. The default
 // error route need not write messageID; request errors have an optional mapped message.
 // Fatal errors record an HTTP-check failure and set isFailed. Keep the BOOL API type.
-BOOL BattleRecorderNet_GetResultMessage(BrNet *net, u32 *messageID);
+BOOL BattleRecorderNet_GetResultMessage(BattleRecorderNet *net, u32 *messageID);
 // What BattleRecorderNet_CheckError finds. BATTLE_RECORDER_NET_ERROR_FAILED ends the Battle Recorder's screens
 enum {
     BATTLE_RECORDER_NET_ERROR_NONE,
@@ -91,22 +91,22 @@ enum {
 };
 
 // Returns a BR_NET_ERROR_*
-u32 BattleRecorderNet_CheckError(BrNet *net);
+u32 BattleRecorderNet_CheckError(BattleRecorderNet *net);
 // TRUE once the connection has failed
-BOOL BattleRecorderNet_IsFailed(BrNet *net);
+BOOL BattleRecorderNet_IsFailed(BattleRecorderNet *net);
 // TRUE once the photos are downloaded, then giving up to tableMax of them in tbl and their number in recvNumber
-BOOL BattleRecorderNet_GetDownloadMusicalShot(BrNet *net, BattleRecorderMusicalShotRecv **tbl, int tableMax,
+BOOL BattleRecorderNet_GetDownloadMusicalShot(BattleRecorderNet *net, BattleRecorderMusicalShotRecv **tbl, int tableMax,
                                               int *recvNumber);
 
 // Once the video's upload is finished, TRUE and the video's number
-BOOL BattleRecorderNet_GetUploadVideoNumber(BrNet *net, u64 *number);
+BOOL BattleRecorderNet_GetUploadVideoNumber(BattleRecorderNet *net, u64 *number);
 // Once a video is downloaded, TRUE, a pointer to it and the value that goes with it
-BOOL BattleRecorderNet_GetDownloadVideo(BrNet *net, BattleRecVideo **video, u32 *value);
+BOOL BattleRecorderNet_GetDownloadVideo(BattleRecorderNet *net, BattleRecVideo **video, u32 *value);
 // Once a list of videos is downloaded, TRUE with up to listMax of its entries in list and their number in num. The
 // three are for the three lists the Battle Recorder can ask for
-BOOL BattleRecorderNet_GetDownloadVideoListA(BrNet *net, void *list, int listMax, int *num);
-BOOL BattleRecorderNet_GetDownloadVideoListB(BrNet *net, void *list, int listMax, int *num);
-BOOL BattleRecorderNet_GetDownloadVideoListC(BrNet *net, void *list, int listMax, int *num);
+BOOL BattleRecorderNet_GetDownloadVideoListA(BattleRecorderNet *net, void *list, int listMax, int *num);
+BOOL BattleRecorderNet_GetDownloadVideoListB(BattleRecorderNet *net, void *list, int listMax, int *num);
+BOOL BattleRecorderNet_GetDownloadVideoListC(BattleRecorderNet *net, void *list, int listMax, int *num);
 
 enum {
     BATTLE_RECORDER_NET_RESULT_NONE = 0,

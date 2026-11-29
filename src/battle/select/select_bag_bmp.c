@@ -31,19 +31,20 @@ typedef struct {
     u8 palette;
 } BattleBagWindowData;
 
-static void BattleBagBmp_CreateWindows(BBagWork *work, u8 page);
-static void BattleBagBmp_FreeWindows(BBagWork *work);
-static void BattleBagBmp_PrintCentered(BBagWork *work, u32 windowIdx, u32 messageId, u32 y, u16 color);
-static void BattleBagBmp_DrawPocketPage(BBagWork *work);
-static void BattleBagBmp_PrintSlotName(BBagWork *work, u32 index, u32 slot, u32 windowIdx, u32 x, u32 y);
-static void BattleBagBmp_PrintSlotCount(BBagWork *work, u32 index, u32 slot, u32 windowIdx, u32 x, u32 y, u32 unused);
-static void BattleBagBmp_DrawSlot(BBagWork *work, u32 slot);
-static void BattleBagBmp_PrintPocketName(BBagWork *work);
-static void BattleBagBmp_DrawItemPage(BBagWork *work);
-static void BattleBagBmp_PrintChosenName(BBagWork *work, u32 index);
-static void BattleBagBmp_PrintDescription(BBagWork *work, u32 index);
-static void BattleBagBmp_DrawChosenItemPage(BBagWork *work);
-static void BattleBagBmp_StartMessageStream(BBagWork *work);
+static void BattleBagBmp_CreateWindows(BattleBagWork *work, u8 page);
+static void BattleBagBmp_FreeWindows(BattleBagWork *work);
+static void BattleBagBmp_PrintCentered(BattleBagWork *work, u32 windowIdx, u32 messageId, u32 y, u16 color);
+static void BattleBagBmp_DrawPocketPage(BattleBagWork *work);
+static void BattleBagBmp_PrintSlotName(BattleBagWork *work, u32 index, u32 slot, u32 windowIdx, u32 x, u32 y);
+static void BattleBagBmp_PrintSlotCount(BattleBagWork *work, u32 index, u32 slot, u32 windowIdx, u32 x, u32 y,
+                                        u32 unused);
+static void BattleBagBmp_DrawSlot(BattleBagWork *work, u32 slot);
+static void BattleBagBmp_PrintPocketName(BattleBagWork *work);
+static void BattleBagBmp_DrawItemPage(BattleBagWork *work);
+static void BattleBagBmp_PrintChosenName(BattleBagWork *work, u32 index);
+static void BattleBagBmp_PrintDescription(BattleBagWork *work, u32 index);
+static void BattleBagBmp_DrawChosenItemPage(BattleBagWork *work);
+static void BattleBagBmp_StartMessageStream(BattleBagWork *work);
 
 static const u8 sBattleBagUsePageWindows[] = { BATTLE_BAG_WINDOW_ITEM_NAME, BATTLE_BAG_WINDOW_ITEM_COUNT,
                                                BATTLE_BAG_WINDOW_ITEM_DESCRIPTION, BATTLE_BAG_WINDOW_USE,
@@ -89,7 +90,7 @@ static const BattleBagWindowData sBattleBagWindowLayouts[BATTLE_BAG_WINDOW_MAX] 
 // The message window. Declared after the window table for MWCC's sort to lay the data out in the ROM's order
 static const BattleBagWindowData sBattleBagMessageWindowLayout = { 4, 1, 19, 30, 4, 12 };
 
-void BattleBagBmp_Init(BBagWork *work) {
+void BattleBagBmp_Init(BattleBagWork *work) {
     work->messageWindow =
         BmpWindow_CreateDynamic(sBattleBagMessageWindowLayout.bg, sBattleBagMessageWindowLayout.x,
                                 sBattleBagMessageWindowLayout.y, sBattleBagMessageWindowLayout.width,
@@ -98,7 +99,7 @@ void BattleBagBmp_Init(BBagWork *work) {
 }
 
 // page isn't used: every window is created at once
-static void BattleBagBmp_CreateWindows(BBagWork *work, u8 page) {
+static void BattleBagBmp_CreateWindows(BattleBagWork *work, u8 page) {
     const BattleBagWindowData *data = sBattleBagWindowLayouts;
     u32 i;
 
@@ -109,7 +110,7 @@ static void BattleBagBmp_CreateWindows(BBagWork *work, u8 page) {
     }
 }
 
-static void BattleBagBmp_FreeWindows(BBagWork *work) {
+static void BattleBagBmp_FreeWindows(BattleBagWork *work) {
     u32 i;
 
     for (i = 0; i < BATTLE_BAG_WINDOW_MAX; i++) {
@@ -117,12 +118,12 @@ static void BattleBagBmp_FreeWindows(BBagWork *work) {
     }
 }
 
-void BattleBagBmp_Exit(BBagWork *work) {
+void BattleBagBmp_Exit(BattleBagWork *work) {
     BattleBagBmp_FreeWindows(work);
     BmpWindow_Free(work->messageWindow);
 }
 
-void BattleBagBmp_DrawPage(BBagWork *work, u8 page) {
+void BattleBagBmp_DrawPage(BattleBagWork *work, u8 page) {
     switch (page) {
     case BATTLE_BAG_PAGE_POCKETS:
         BattleBagBmp_DrawPocketPage(work);
@@ -136,9 +137,9 @@ void BattleBagBmp_DrawPage(BBagWork *work, u8 page) {
     }
 }
 
-static void BattleBagBmp_PrintCentered(BBagWork *work, u32 windowIdx, u32 messageId, u32 y, u16 color) {
-    BmpWin *win = work->windows[windowIdx].window;
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
+static void BattleBagBmp_PrintCentered(BattleBagWork *work, u32 windowIdx, u32 messageId, u32 y, u16 color) {
+    BmpWindow *win = work->windows[windowIdx].window;
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     u32 width = GFL_FontGetBlockWidth(str, work->param->font, 0);
     u32 x = (BmpWindow_GetSizeX(win) * 8 - width) / 2;
 
@@ -146,7 +147,7 @@ static void BattleBagBmp_PrintCentered(BBagWork *work, u32 windowIdx, u32 messag
     GFL_StringBufFree(str);
 }
 
-static void BattleBagBmp_DrawPocketPage(BBagWork *work) {
+static void BattleBagBmp_DrawPocketPage(BattleBagWork *work) {
     u32 i;
 
     for (i = 0; i <= 4; i++) {
@@ -161,7 +162,7 @@ static void BattleBagBmp_DrawPocketPage(BBagWork *work) {
                                BATTLE_BAG_COLOR);
 
     if (work->lastItem != ITEM_NONE) {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattleBag_Text_LastUsedItem);
+        StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattleBag_Text_LastUsedItem);
 
         PrintWindow_Print(&work->windows[BATTLE_BAG_WINDOW_LAST_ITEM_LABEL], work->printQueue, 0, 0, str,
                           work->param->font, BATTLE_BAG_COLOR);
@@ -173,9 +174,9 @@ static void BattleBagBmp_DrawPocketPage(BBagWork *work) {
 }
 
 // x and y aren't used: the name is centred at y 7
-static void BattleBagBmp_PrintSlotName(BBagWork *work, u32 index, u32 slot, u32 windowIdx, u32 x, u32 y) {
-    BmpWin *win = work->windows[windowIdx].window;
-    StrBuf *tmpl;
+static void BattleBagBmp_PrintSlotName(BattleBagWork *work, u32 index, u32 slot, u32 windowIdx, u32 x, u32 y) {
+    BmpWindow *win = work->windows[windowIdx].window;
+    StringBuf *tmpl;
     u32 width;
     u32 nameX;
 
@@ -196,9 +197,10 @@ static void BattleBagBmp_PrintSlotName(BBagWork *work, u32 index, u32 slot, u32 
 }
 
 // x and the last argument aren't used: the count is printed at x 0
-static void BattleBagBmp_PrintSlotCount(BBagWork *work, u32 index, u32 slot, u32 windowIdx, u32 x, u32 y, u32 unused) {
-    BmpWin *win = work->windows[windowIdx].window;
-    StrBuf *tmpl;
+static void BattleBagBmp_PrintSlotCount(BattleBagWork *work, u32 index, u32 slot, u32 windowIdx, u32 x, u32 y,
+                                        u32 unused) {
+    BmpWindow *win = work->windows[windowIdx].window;
+    StringBuf *tmpl;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 0);
     if (work->items[work->pocket][index].count != 0 && work->param->mode != BATTLE_BAG_MODE_SHOOTER) {
@@ -214,7 +216,7 @@ static void BattleBagBmp_PrintSlotCount(BBagWork *work, u32 index, u32 slot, u32
     }
 }
 
-static void BattleBagBmp_DrawSlot(BBagWork *work, u32 slot) {
+static void BattleBagBmp_DrawSlot(BattleBagWork *work, u32 slot) {
     u32 index = work->param->pages[work->pocket] * BATTLE_BAG_ITEMS_PER_PAGE;
     u32 windowIdx = BATTLE_BAG_WINDOW_LIST_FIRST;
 
@@ -225,7 +227,7 @@ static void BattleBagBmp_DrawSlot(BBagWork *work, u32 slot) {
     BattleBagBmp_PrintSlotCount(work, slot + index, slot, windowIdx + 1 + slot * 2, 0, 4, 0);
 }
 
-void BattleBagBmp_DrawSlots(BBagWork *work) {
+void BattleBagBmp_DrawSlots(BattleBagWork *work) {
     u16 i;
 
     GFL_BGSystemFillScriptArea(5, 0, 0, 0, 32, 19, 17);
@@ -240,10 +242,10 @@ void BattleBagBmp_DrawSlots(BBagWork *work) {
     work->listBuf ^= 1;
 }
 
-void BattleBagBmp_PrintPageNumber(BBagWork *work) {
-    BmpWin *win = work->windows[BATTLE_BAG_WINDOW_PAGE_NUMBER].window;
+void BattleBagBmp_PrintPageNumber(BattleBagWork *work) {
+    BmpWindow *win = work->windows[BATTLE_BAG_WINDOW_PAGE_NUMBER].window;
     GFLBitmap *bitmap = BmpWindow_GetBitmap(win);
-    StrBuf *str;
+    StringBuf *str;
     u32 slashWidth;
     u32 x;
     u32 pageWidth;
@@ -271,7 +273,7 @@ void BattleBagBmp_PrintPageNumber(BBagWork *work) {
     GFL_StringBufFree(str);
 }
 
-static void BattleBagBmp_PrintPocketName(BBagWork *work) {
+static void BattleBagBmp_PrintPocketName(BattleBagWork *work) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[BATTLE_BAG_WINDOW_POCKET_NAME].window), 0);
     if (work->param->mode != BATTLE_BAG_MODE_SHOOTER) {
         switch (work->pocket) {
@@ -300,15 +302,15 @@ static void BattleBagBmp_PrintPocketName(BBagWork *work) {
     }
 }
 
-static void BattleBagBmp_DrawItemPage(BBagWork *work) {
+static void BattleBagBmp_DrawItemPage(BattleBagWork *work) {
     BattleBagBmp_DrawSlots(work);
     BattleBagBmp_PrintPocketName(work);
     BattleBagBmp_PrintPageNumber(work);
 }
 
-static void BattleBagBmp_PrintChosenName(BBagWork *work, u32 index) {
-    BmpWin *win = work->windows[BATTLE_BAG_WINDOW_ITEM_NAME].window;
-    StrBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, BattleBag_Text_Empty_3);
+static void BattleBagBmp_PrintChosenName(BattleBagWork *work, u32 index) {
+    BmpWindow *win = work->windows[BATTLE_BAG_WINDOW_ITEM_NAME].window;
+    StringBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, BattleBag_Text_Empty_3);
 
     loadItemNameToStringBuffer(work->wordSet, 0, work->items[work->pocket][index].item);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, tmpl);
@@ -318,8 +320,8 @@ static void BattleBagBmp_PrintChosenName(BBagWork *work, u32 index) {
     GFL_StringBufFree(tmpl);
 }
 
-static void BattleBagBmp_PrintDescription(BBagWork *work, u32 index) {
-    StrBuf *str = GFL_StringBufCreate(130, work->param->heapId);
+static void BattleBagBmp_PrintDescription(BattleBagWork *work, u32 index) {
+    StringBuf *str = GFL_StringBufCreate(130, work->param->heapId);
 
     setItemDescriptionTextToStringBuffer(str, work->items[work->pocket][index].item, work->param->heapId);
     PrintWindow_Print(&work->windows[BATTLE_BAG_WINDOW_ITEM_DESCRIPTION], work->printQueue, 4, 0, str,
@@ -327,7 +329,7 @@ static void BattleBagBmp_PrintDescription(BBagWork *work, u32 index) {
     GFL_StringBufFree(str);
 }
 
-static void BattleBagBmp_DrawChosenItemPage(BBagWork *work) {
+static void BattleBagBmp_DrawChosenItemPage(BattleBagWork *work) {
     u32 i;
     s16 row;
     s16 page;
@@ -344,23 +346,23 @@ static void BattleBagBmp_DrawChosenItemPage(BBagWork *work) {
     work->flushList = sBattleBagUsePageWindows;
 }
 
-void BattleBagBmp_OpenMessage(BBagWork *work) {
+void BattleBagBmp_OpenMessage(BattleBagWork *work) {
     BmpWindow_DrawFrame(work->messageWindow, WINFRAME_TRANSFER_NONE, 1, 11);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
     BattleBagBmp_StartMessageStream(work);
 }
 
-static void BattleBagBmp_StartMessageStream(BBagWork *work) {
+static void BattleBagBmp_StartMessageStream(BattleBagWork *work) {
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
     work->printStream = PrintStream_Create(work->messageWindow, 0, 0, work->stringBuf, work->param->font,
                                            TextSpeed_GetCurrentWait(), work->tcbExManager, 10, work->param->heapId, 15);
     BmpWindow_Transfer(work->messageWindow);
 }
 
-void BattleBagBmp_FlushWindows(BBagWork *work) {
+void BattleBagBmp_FlushWindows(BattleBagWork *work) {
     BattleAppTool_FlushPrintWindows(work->windows, work->printQueue, BATTLE_BAG_WINDOW_MAX);
 }
 
-void BattleBagBmp_TransferPage(BBagWork *work) {
+void BattleBagBmp_TransferPage(BattleBagWork *work) {
     BattleAppTool_QueueWindowScreens(work->windows, work->flushList);
 }

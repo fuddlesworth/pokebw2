@@ -209,10 +209,10 @@ typedef struct {
     CellActorUnit *unit;
     CellActor *actors[ACTOR_COUNT];
     u32 resources[RESOURCE_COUNT];
-    BmpWin *windows[WINDOW_COUNT];
-    BmpWin *messageWindow;
+    BmpWindow *windows[WINDOW_COUNT];
+    BmpWindow *messageWindow;
     Font *font;
-    MsgData *messageData[MESSAGE_COUNT];
+    MessageData *messageData[MESSAGE_COUNT];
     u8 subSequence;
     int view;
     int seq;
@@ -230,7 +230,7 @@ typedef struct {
     u8 previousCursor;
     int cursorMode;
     u32 sliderX;
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     AppTaskMenuItem menuItems[APP_TASKMENU_ITEM_MAX];
     AppTaskMenu *menu;
     int menuItemCount;
@@ -242,7 +242,7 @@ typedef struct {
     u32 touchX;
     int drag;
     BOOL dragging;
-    BlinkPalAnm *blinkAnim;
+    BlinkPaletteAnim *blinkAnim;
     TCBExManager *tcbManager;
     AppPrintSystemCommon printCommon;
     PrintQueue *printQueue;
@@ -328,7 +328,7 @@ static BOOL MedalBoxApp_SequenceFavorite(MedalBoxApp *work);
 static void MedalBoxApp_SetFavorite(MedalBoxApp *work, u16 medal, int result);
 static BOOL MedalBoxApp_SequenceSort(MedalBoxApp *work);
 static BOOL MedalBoxApp_SequenceManual(MedalBoxApp *work);
-static void MedalBoxApp_ShowMessage(MedalBoxApp *work, StrBuf *str);
+static void MedalBoxApp_ShowMessage(MedalBoxApp *work, StringBuf *str);
 static void MedalBoxApp_CloseMessage(MedalBoxApp *work);
 
 static const BGSystemLCDConfig sMedalBoxLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
@@ -1480,7 +1480,7 @@ static void MedalBoxApp_PrintName(MedalBoxApp *work, u32 medal, u8 slot) {
     u16 color = MedalBoxApp_GetNameColor();
 
     if (work->view == VIEW_NAMES) {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_MEDAL_NAMES], medal);
+        StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_MEDAL_NAMES], medal);
 
         PrintWindow_Print(&work->printWindows[WINDOW_NAMES], work->printQueue, sMedalBoxNamePosition[slot].x,
                           sMedalBoxNamePosition[slot].y, str, work->font, color);
@@ -1501,8 +1501,8 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
     int rank;
     WordSet *wordSet;
     CellActor *actor;
-    StrBuf *str;
-    StrBuf *buf;
+    StringBuf *str;
+    StringBuf *buf;
     u8 goal;
 
     color = MedalBoxApp_GetInfoColor();
@@ -1521,7 +1521,7 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO]), color & 0x1f);
     if (show == FALSE && rank != MEDAL_RANK_MAX) {
-        StrBuf *str =
+        StringBuf *str =
             GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_MedalCollectionGoal);
 
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 8, 8, str, work->font, color);
@@ -1555,8 +1555,8 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
         GFL_StringBufFree(buf);
     }
     if (show == FALSE && rank != MEDAL_RANK_MAX) {
-        StrBuf *buf = GFL_StringBufCreate(20, work->heapId);
-        StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_Empty);
+        StringBuf *buf = GFL_StringBufCreate(20, work->heapId);
+        StringBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_Empty);
 
         WordSetNumber(wordSet, 0, goal, 3, 1, TRUE);
         GFL_WordSetFormatStringBuffer(wordSet, buf, format);
@@ -1577,8 +1577,8 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
         GFL_StringBufFree(str);
     }
     if (show == TRUE) {
-        StrBuf *buf = GFL_StringBufCreate(30, work->heapId);
-        StrBuf *format;
+        StringBuf *buf = GFL_StringBufCreate(30, work->heapId);
+        StringBuf *format;
 
         WordSetNumber(wordSet, 0, medal->year, 2, 2, TRUE);
         WordSetNumber(wordSet, 1, medal->month, 3, 0, TRUE);
@@ -2213,7 +2213,7 @@ static void MedalBoxApp_OpenMenu(MedalBoxApp *work) {
     int sort = work->data.sort;
     u16 color = MedalBoxApp_GetInfoColor();
     AppTaskMenuInit init;
-    StrBuf *str;
+    StringBuf *str;
     int i;
 
     work->menuItemCount = 0;
@@ -2383,7 +2383,7 @@ enum {
 
 // The message after a favorite medal was registered or removed
 static BOOL MedalBoxApp_SequenceFavorite(MedalBoxApp *work) {
-    StrBuf *str;
+    StringBuf *str;
 
     switch (work->subSequence) {
     case FAVORITE_STEP_START:
@@ -2574,7 +2574,7 @@ static BOOL MedalBoxApp_SequenceManual(MedalBoxApp *work) {
         work->subSequence++;
         break;
     case MANUAL_STEP_SHOW: {
-        StrBuf *str =
+        StringBuf *str =
             GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_ManualWedgedInsideMedal);
 
         MedalBoxApp_ShowMessage(work, str);
@@ -2606,7 +2606,7 @@ static BOOL MedalBoxApp_SequenceManual(MedalBoxApp *work) {
     return FALSE;
 }
 
-static void MedalBoxApp_ShowMessage(MedalBoxApp *work, StrBuf *str) {
+static void MedalBoxApp_ShowMessage(MedalBoxApp *work, StringBuf *str) {
     work->messageWindow = BmpWindow_CreateDynamic(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 2, 18, 28, 4, 11, 1);
     BmpWindow_FlushMap(work->messageWindow);
     LoadSystemMessageBox(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 1, 12, 0, work->heapId);

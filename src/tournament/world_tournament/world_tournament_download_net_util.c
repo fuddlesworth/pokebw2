@@ -102,8 +102,8 @@ typedef struct {
     PrintStream *stream;
     TCBExManager *tcbManager;
     WaitIcon *waitIcon;
-    BmpWin *window;
-    StrBuf *stringBuffer;
+    BmpWindow *window;
+    StringBuf *stringBuffer;
     u16 color;
     u16 heapId;
     PrintWindow printWindow;
@@ -172,7 +172,7 @@ typedef struct {
     WorldTournamentDownloadNetBG bg;
     Font *font;
     PrintQueue *queue;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     WorldTournamentDownloadNetMessage *message;
 } WorldTournamentDownloadNetNetWork;
@@ -199,7 +199,7 @@ static WorldTournamentDownloadNetMessage *WorldTournamentDownloadNetMessage_Crea
 static void WorldTournamentDownloadNetMessage_Free(WorldTournamentDownloadNetMessage *p_work);
 static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetMessage *p_work);
 static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_work,
-                                                           MsgData *messageData, u32 messageId, u32 mode);
+                                                           MessageData *messageData, u32 messageId, u32 mode);
 static void WorldTournamentDownloadNetMessage_SetColor(WorldTournamentDownloadNetMessage *p_work, u16 color);
 static void WorldTournamentDownloadNetMessage_Print(WorldTournamentDownloadNetMessage *p_work, u32 mode);
 static u16 WorldTournamentDownloadNetMessage_IsDone(WorldTournamentDownloadNetMessage *p_work);
@@ -207,7 +207,7 @@ static void WorldTournamentDownloadNetMessage_StopWaitIcon(WorldTournamentDownlo
 static void WorldTournamentDownloadNetMessage_DrawFrame(WorldTournamentDownloadNetMessage *p_work, u16 frameChar,
                                                         u8 palette);
 static void WorldTournamentDownloadNetMessage_Align(u32 align, const WorldTournamentDownloadNetMessagePosition *origin,
-                                                    GFLBitmap *bitmap, const StrBuf *stringBuffer, Font *font,
+                                                    GFLBitmap *bitmap, const StringBuf *stringBuffer, Font *font,
                                                     WorldTournamentDownloadNetMessagePosition *out);
 static WorldTournamentDownloadNetStack *
 WorldTournamentDownloadNetStack_Create(int capacity, void *userData, WorldTournamentDownloadNetStackFunction func,
@@ -310,7 +310,7 @@ static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetM
 }
 
 static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_work,
-                                                           MsgData *messageData, u32 messageId, u32 mode) {
+                                                           MessageData *messageData, u32 messageId, u32 mode) {
     GFL_MessageDataLoadStringBuffer(messageData, messageId, p_work->stringBuffer);
     WorldTournamentDownloadNetMessage_Print(p_work, mode);
 }
@@ -404,7 +404,7 @@ static void WorldTournamentDownloadNetMessage_DrawFrame(WorldTournamentDownloadN
 }
 
 static void WorldTournamentDownloadNetMessage_Align(u32 align, const WorldTournamentDownloadNetMessagePosition *origin,
-                                                    GFLBitmap *bitmap, const StrBuf *stringBuffer, Font *font,
+                                                    GFLBitmap *bitmap, const StringBuf *stringBuffer, Font *font,
                                                     WorldTournamentDownloadNetMessagePosition *out) {
     switch (align) {
     case WORLD_TOURNAMENT_DOWNLOAD_NET_ALIGN_ORIGIN:

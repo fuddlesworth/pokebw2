@@ -12,9 +12,9 @@
 
 // The C-Gear's phrases, which the save keeps
 CGearSave *getCGearDataBlkAddress(SaveControl *save);
-void CGearPhrases_Init(PMSData *phrases);
-void CGearPhrases_Get(CGearSave *cgear, u32 index, PMSData *sentence);
-void CGearPhrases_Set(CGearSave *cgear, u32 index, const PMSData *sentence);
+void CGearPhrases_Init(EasyChatData *phrases);
+void CGearPhrases_Get(CGearSave *cgear, u32 index, EasyChatData *sentence);
+void CGearPhrases_Set(CGearSave *cgear, u32 index, const EasyChatData *sentence);
 // The same block, through the C-Gear's own accessor
 CGearSave *CGearPhrases_GetBlock(SaveControl *save);
 

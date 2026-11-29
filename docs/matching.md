@@ -1241,7 +1241,7 @@ Same code, other `sp` offsets or frame size.
 - A pointer local to a struct field whose offset is beyond the store's immediate range is kept as the base register
   plus the offset in a stack slot, and the store through it is `str r6, [r5, r0]`. The slot is written at entry from
   another offset the function already holds (`adds r0, r4, #0; str r0, [sp, #0x18]; adds r0, #0xc; str r0, [sp, #0x18]`).
-  `app/pokemon_select/pokemon_select.c`'s `PokemonSelectText_PrintType` declares `BOOL *done = &wk->windowDone[2];` right after `BmpWin *win = wk->win[2];` and
+  `app/pokemon_select/pokemon_select.c`'s `PokemonSelectText_PrintType` declares `BOOL *done = &wk->windowDone[2];` right after `BmpWindow *win = wk->win[2];` and
   ends with `*done = FALSE;`; the plain `wk->windowDone[2] = FALSE;` rebuilds the constant and has no slot, 8 bytes shorter.
 - A halfword local whose address is passed, stored through the register that is then the argument
   (`add r0, sp, #4; add r0, #2; strh r6, [r0]`), is a one-element array with an initializer, `u16 black[1] = { 0 };`,
@@ -1391,7 +1391,7 @@ Same code, other `sp` offsets or frame size.
   `GFL_TCBManagerCreate` stores its computed pointers last only when the source sets them first. Sweep the orders.
 - A pointer field read twice through a struct is reloaded after a store between; a block-local copy is read once
   before the first field read: `battle/battle_main.c`'s `BattleMain_CommExchangeSyncData` writes
-  `BtlSetup *setup = mainModule->setup;` before its two stores.
+  `BattleSetup *setup = mainModule->setup;` before its two stores.
 - The order of unrelated statements in a branch decides when a value is loaded: `app/battle_recorder/battle_recorder_sidebar.c`'s
   `BattleRecorderSidebarWork_Move_Close` loads the scale step before storing the count only with `cnt++` after
   `scale += dscale`.
@@ -1533,7 +1533,7 @@ Same instructions, scheduled in another order.
   schedules early, such as an argument loaded before the stack arguments are stored, points to a `const` parameter.
   A narrow parameter's spill to its stack slot at entry counts as a store: `battle/battle_main.c`'s `PokemonCon_GetPositionMonInner`
   loads `pokemonCon->mainModule` first and stores its `u8 pos` to `[sp]` just before its first call only with `const
-  BtlPokeCon *pokemonCon`, like the file's `GetPokemonParamConst`. Ours stored `pos` at entry, and its width and the
+  BattlePokemonCon *pokemonCon`, like the file's `GetPokemonParamConst`. Ours stored `pos` at entry, and its width and the
   callee's did not move it.
   The reverse also shows: a store the original keeps after loads through a pointer, which ours hoists above them, means
   the parameter isn't `const`. Multiboot's `MBi_get_blockinfo` (`mb_segment.c`) matched once its `file` lost the
@@ -1842,7 +1842,7 @@ Same instructions, scheduled in another order.
   width's reload move above the stack argument's store, where reusing `kindWidth` kept it below. In the same
   function two address locals set in one branch are spilled in statement order (`record` before `name`).
 - A pointer reused by later blocks of the same shape changes their registers: `national_pokedex_award.c`'s
-  `NationalPokedexAward_InitText` prints its three blocks through three `StrBuf *` locals (`strbuf`, `certifies`,
+  `NationalPokedexAward_InitText` prints its three blocks through three `StringBuf *` locals (`strbuf`, `certifies`,
   `staff`), declared together ahead of `wordSet`. One `strbuf` for
   all three stays in `r4`, the width takes `r6`, and the print colour is then shared across the last two prints
   where the original builds it again for each.
@@ -2383,7 +2383,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `(base + off) + 8` for a struct copy), only once `pml/pml_pokemon_tool.c`'s `PokemonParty_GetParam` takes a `const PartyPkm *`.
   A field loaded in an inline that takes a `const` pointer is not shared either: `gfl/text/text_message_data.c`'s
   `GFL_MessageDataPreloadFull` loads `msgData->header` again in its `else` after `GFL_MessageDataGetLangOffset`, which takes a
-  `const MsgData *`, read it. The same holds for a `static inline` that takes a `const` pointer from a caller whose
+  `const MessageData *`, read it. The same holds for a `static inline` that takes a `const` pointer from a caller whose
   pointer is not `const`: `bmp.c`'s `ClipCopyArea` takes `const GFLBitmap *dest`, and `GFL_BitmapCopyArea_IDX4`,
   `_IDX8` and `GFL_BitmapCopyAreaRebased_IDX8` load `dest->width` again after it for their tile counts, as the
   original does, where with a plain `dest` the clip's load stays live in a saved register and every register moves.
@@ -2775,7 +2775,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   each return of a function on its own.
 - `if (a == b) { return FALSE; } return TRUE;` is folded into `a != b`, which branches with `beq` to the `FALSE`
   return whatever the spelling. The original's `bne` to the `TRUE` return comes from a flag: `field/script/script_command_stadium.c`'s
-  `IsReturnLocationNonLeaguePokemonCen` matches with both calls in locals, `isLeague` set in an `if`/`else` from their
+  `IsReturnLocationNonLeaguePokemonCenter` matches with both calls in locals, `isLeague` set in an `if`/`else` from their
   comparison, and `if (isLeague) { return FALSE; } return TRUE;`.
 - A range check that adds the 16-bit negated constant (`adds r0, #0xc004`, narrowing, `cmp r0, #3`, `bhi`) is an
   `||` chain of `==` tests of consecutive constants; a written `(u16)(x - C) <= n` subtracts instead.
@@ -3407,10 +3407,10 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `IRCi_WaitCommand`): one `start` set before both waits swaps two registers (`r4`/`r6`), which it doesn't with the
   five passes above off.
   Two `_ull_mul` calls where ours multiplies once, in one function of a file, ask whether it reads an aligned object.
-- Where a member's alignment is written changes what it does. After the name (`BtlvMcss *work ATTRIBUTE_ALIGN(4);`), a
+- Where a member's alignment is written changes what it does. After the name (`BattleViewMultiCellSprite *work ATTRIBUTE_ALIGN(4);`), a
   store to the member anywhere in a function also turns off other optimizations there: `x == 4 || x == 5` is no longer
   folded into `subs #4; cmp #1; bhi`, and an element's address (`work + 8` and `index * 0x5c`) is not kept across a
-  struct copy. Written before the type (`ATTRIBUTE_ALIGN(4) BtlvMcss *work;`) or between the type and the `*`, the
+  struct copy. Written before the type (`ATTRIBUTE_ALIGN(4) BattleViewMultiCellSprite *work;`) or between the type and the `*`, the
   member is aligned all the same (8 grows the struct), and a load or store through it (`task->work->moveTasks`) turns
   those optimizations off as above, but a store to the member itself (`task->work = work`) leaves them on. Overlay 168's
   `battle/view/view_multi_cell_sprite.c` has the case. Its end callbacks `BattleViewMultiCellSprite_MoveTaskEnd_Circle` and `_Shake`, which only read through
@@ -3419,7 +3419,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `BattleViewMultiCellSprite_MoveCircle` and `BattleViewMultiCellSprite_Shake`, which fill the tasks and store `work`, match only with it before the type.
   Values 1, 2 and 4 give the same code; 8 and more grow the structs past the sizes they allocate. On `pos` or `seq`
   instead, the end callbacks match and `BattleViewMultiCellSprite_MoveTask_Circle`, `_Shake`, `BattleViewMultiCellSprite_MoveCircle` and `BattleViewMultiCellSprite_Shake`
-  break; on a member of `BtlvMcss`, the sibling `BattleViewMultiCellSprite_MoveTaskEnd_Position` breaks too, since it reads the same
+  break; on a member of `BattleViewMultiCellSprite`, the sibling `BattleViewMultiCellSprite_MoveTaskEnd_Position` breaks too, since it reads the same
   members. The tasks are allocated, so nothing in the ROM shows the alignment: the header says it is a guess.
 - A `for` loop whose body begins with another loop is not rotated either, in ARM and Thumb code: it is entered with a
   `b` to its test at the bottom. A statement before the inner loop, even the `j = 0` of an inner `for` or a `packet =

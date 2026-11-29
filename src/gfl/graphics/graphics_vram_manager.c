@@ -5,8 +5,8 @@
 #include "gfl/heap/heap_area_manager.h"
 #include "nitro/gx.h"
 
-struct VRAMMan {
-    AreaMan *areaManager;
+struct VRAMManager {
+    AreaManager *areaManager;
     u16 blockSize;
     u16 offset;
 };
@@ -59,8 +59,8 @@ u32 GFL_VRAMManagerCalculationBankSizeBytes(u32 banks) {
     return sizeKB * 1024;
 }
 
-VRAMMan *GFL_VRAMManagerCreate(HeapID heapId, u32 type, u32 banks, u32 offset, u32 objMode) {
-    VRAMMan *man = GFL_HeapAllocate(heapId, sizeof(VRAMMan), FALSE, "vman.c", 122);
+VRAMManager *GFL_VRAMManagerCreate(HeapID heapId, u32 type, u32 banks, u32 offset, u32 objMode) {
+    VRAMManager *man = GFL_HeapAllocate(heapId, sizeof(VRAMManager), FALSE, "vman.c", 122);
     u32 size = GFL_VRAMManagerCalculationBankSizeBytes(banks) - offset;
 
     if (type == VRAM_MANAGER_TYPE_OBJ) {
@@ -73,7 +73,7 @@ VRAMMan *GFL_VRAMManagerCreate(HeapID heapId, u32 type, u32 banks, u32 offset, u
     return man;
 }
 
-void GFL_VRAMManagerFree(VRAMMan *man) {
+void GFL_VRAMManagerFree(VRAMManager *man) {
     GFL_AreaManagerFree(man->areaManager);
     GFL_HeapFree(man);
 }
@@ -101,7 +101,7 @@ BOOL GFL_VRAMManagerAllocIsInvalid(const VRAMAlloc *alloc) {
     return FALSE;
 }
 
-BOOL GFL_VRAMManagerAlloc(VRAMMan *man, u32 size, VRAMAlloc *alloc) {
+BOOL GFL_VRAMManagerAlloc(VRAMManager *man, u32 size, VRAMAlloc *alloc) {
     u32 blockSize = man->blockSize;
     u32 blocks = size / blockSize;
     u32 pos;
@@ -118,11 +118,11 @@ BOOL GFL_VRAMManagerAlloc(VRAMMan *man, u32 size, VRAMAlloc *alloc) {
     return FALSE;
 }
 
-void GFL_VRAMManagerDeAlloc(VRAMMan *man, VRAMAlloc *alloc) {
+void GFL_VRAMManagerDeAlloc(VRAMManager *man, VRAMAlloc *alloc) {
     GFL_AreaManagerDeAlloc(man->areaManager, alloc->pos, alloc->size);
     GFL_VRAMManagerAllocInit(alloc);
 }
 
-u32 GFL_VRAMManagerGetAllocAddress(const VRAMMan *man, const VRAMAlloc *alloc) {
+u32 GFL_VRAMManagerGetAllocAddress(const VRAMManager *man, const VRAMAlloc *alloc) {
     return man->offset + alloc->pos * man->blockSize;
 }

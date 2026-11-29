@@ -16,7 +16,7 @@
 #define HEAPID_HALL_OF_FAME_DEMO 0x8d
 
 typedef struct {
-    PokeParty *party;
+    PokemonParty *party;
     PlayerInfo *playerInfo;
     PlayTime *playTime;
 } HallOfFameDemoParam;

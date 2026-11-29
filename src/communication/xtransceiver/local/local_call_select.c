@@ -56,7 +56,7 @@ enum {
 };
 
 // A person of the list
-struct LocalTvtCallItem {
+struct LocalXtransceiverCallItem {
     BOOL selected;
     BOOL cursor;
     // Dark while another person is selected
@@ -65,11 +65,11 @@ struct LocalTvtCallItem {
     CellActor *plate;
     CellActor *icon;
     u32 unk18;
-    BmpWin *window;
+    BmpWindow *window;
     int index;
 };
 
-struct LocalTvtCallScrollBar {
+struct LocalXtransceiverCallScrollBar {
     // Only a list longer than the screen has it
     BOOL enabled;
     BOOL held;
@@ -82,97 +82,99 @@ struct LocalTvtCallScrollBar {
 };
 
 // The bottom of the screen: a message while nobody is selected, then the button that makes the call
-struct LocalTvtCallButton {
-    BmpWin *window;
-    AppTaskMenuWin *button;
-    AppTaskMenuRes *res;
-    LocalTvtMessage *message;
-    StrBuf *callString;
-    StrBuf *promptString;
+struct LocalXtransceiverCallButton {
+    BmpWindow *window;
+    AppTaskMenuWindow *button;
+    AppTaskMenuResource *res;
+    LocalXtransceiverMessage *message;
+    StringBuf *callString;
+    StringBuf *promptString;
     u16 heapId;
     BOOL shown;
     BOOL active;
 };
 
-struct LocalTvtCallList {
+struct LocalXtransceiverCallList {
     u16 scroll;
     u16 count;
     // The button's when it is the count
     int cursor;
     BOOL changed;
-    LocalTvtCallItem items[LOCAL_XTRANSCEIVER_SELECT_MAX];
-    LocalTvtCallScrollBar scrollBar;
-    LocalTvtCallButton button;
+    LocalXtransceiverCallItem items[LOCAL_XTRANSCEIVER_SELECT_MAX];
+    LocalXtransceiverCallScrollBar scrollBar;
+    LocalXtransceiverCallButton button;
     // The next key moves the cursor to the button
     BOOL cursorToButton;
 };
 
-struct LocalTvtCallSelect {
+struct LocalXtransceiverCallSelect {
     u32 palette;
     u32 chars;
     u32 cellAnims;
     int seq;
     u32 result;
-    LocalTvtCallSelectSetup setup;
-    LocalTvtCallList list;
-    LocalTvtReturnBar *returnBar;
-    LocalTvtKeyTouch *keyTouch;
+    LocalXtransceiverCallSelectSetup setup;
+    LocalXtransceiverCallList list;
+    LocalXtransceiverReturnBar *returnBar;
+    LocalXtransceiverKeyTouch *keyTouch;
 };
 
-static void LocalXtransceiverCallSelect_LoadResources(LocalTvtCallSelect *select, HeapID heapId);
-static void LocalXtransceiverCallSelect_FreeResources(LocalTvtCallSelect *select);
+static void LocalXtransceiverCallSelect_LoadResources(LocalXtransceiverCallSelect *select, HeapID heapId);
+static void LocalXtransceiverCallSelect_FreeResources(LocalXtransceiverCallSelect *select);
 static int LocalXtransceiverCallSelect_Touch(void *work);
 static int LocalXtransceiverCallSelect_Key(void *work);
 static void LocalXtransceiverCallSelect_DrawCursor(void *work, BOOL touchMode);
-static void LocalXtransceiverCallList_Init(LocalTvtCallList *list, const LocalTvtCallSelect *select, HeapID heapId);
-static void LocalXtransceiverCallList_Exit(LocalTvtCallList *list);
-static void LocalXtransceiverCallList_Main(LocalTvtCallList *list);
-static void LocalXtransceiverCallList_UpdateButton(LocalTvtCallList *list);
-static BOOL LocalXtransceiverCallList_Touch(LocalTvtCallList *list);
-static BOOL LocalXtransceiverCallList_Key(LocalTvtCallList *list);
-static BOOL LocalXtransceiverCallList_GetTouchedItem(LocalTvtCallList *list, int *index);
-static int LocalXtransceiverCallList_GetSelected(LocalTvtCallList *list);
-static BOOL LocalXtransceiverCallList_IsAnySelected(LocalTvtCallList *list);
-static void LocalXtransceiverCallList_DrawCursor(LocalTvtCallList *list, BOOL touchMode);
-static BOOL LocalXtransceiverCallList_IsButtonFlashing(LocalTvtCallList *list);
-static BOOL LocalXtransceiverCallList_IsButtonFlashFinished(LocalTvtCallList *list);
-static BOOL LocalXtransceiverCallList_IsScrolling(LocalTvtCallList *list);
-static void LocalXtransceiverCallItem_Init(LocalTvtCallItem *item, const LocalTvtCallSelect *select,
-                                           CellActorUnit *unit, int index, StrBuf *name, LocalTvtMessage *message,
-                                           BOOL disabled, HeapID heapId);
-static void LocalXtransceiverCallItem_Exit(LocalTvtCallItem *item);
-static void LocalXtransceiverCallItem_Update(LocalTvtCallItem *item, u16 scroll);
-static void LocalXtransceiverCallItem_StartDecideAnim(LocalTvtCallItem *item);
-static BOOL LocalXtransceiverCallItem_SetSelected(LocalTvtCallItem *item, BOOL selected);
-static BOOL LocalXtransceiverCallItem_IsSelected(LocalTvtCallItem *item);
-static void LocalXtransceiverCallItem_SetBright(LocalTvtCallItem *item, BOOL bright);
-static BOOL LocalXtransceiverCallItem_IsBright(LocalTvtCallItem *item);
-static void LocalXtransceiverCallItem_SetCursor(LocalTvtCallItem *item, BOOL cursor);
-static void LocalXtransceiverCallScrollBar_Init(LocalTvtCallScrollBar *bar, const LocalTvtCallSelect *select,
-                                                HeapID heapId);
-static void LocalXtransceiverCallScrollBar_Exit(LocalTvtCallScrollBar *bar);
-static void LocalXtransceiverCallScrollBar_Main(LocalTvtCallScrollBar *bar);
-static BOOL LocalXtransceiverCallScrollBar_Touch(LocalTvtCallScrollBar *bar);
-static BOOL LocalXtransceiverCallScrollBar_IsScrolling(LocalTvtCallScrollBar *bar);
-static BOOL LocalXtransceiverCallScrollBar_IsMoved(LocalTvtCallScrollBar *bar);
-static fx32 LocalXtransceiverCallScrollBar_GetRate(LocalTvtCallScrollBar *bar);
-static void LocalXtransceiverCallScrollBar_SetTarget(LocalTvtCallScrollBar *bar, fx32 rate);
-static void LocalXtransceiverCallButton_Init(LocalTvtCallButton *button, const LocalTvtCallSelect *select,
-                                             HeapID heapId);
-static void LocalXtransceiverCallButton_Exit(LocalTvtCallButton *button);
-static void LocalXtransceiverCallButton_Main(LocalTvtCallButton *button);
-static void LocalXtransceiverCallButton_Update(LocalTvtCallButton *button, LocalTvtCallList *list);
-static void LocalXtransceiverCallButton_Decide(LocalTvtCallButton *button);
-static void LocalXtransceiverCallButton_SetShown(LocalTvtCallButton *button, BOOL shown);
-static void LocalXtransceiverCallButton_SetActive(LocalTvtCallButton *button, BOOL active);
-static BOOL LocalXtransceiverCallButton_IsShown(LocalTvtCallButton *button);
-static BOOL LocalXtransceiverCallButton_IsFlashing(LocalTvtCallButton *button);
-static BOOL LocalXtransceiverCallButton_IsFlashFinished(LocalTvtCallButton *button);
+static void LocalXtransceiverCallList_Init(LocalXtransceiverCallList *list, const LocalXtransceiverCallSelect *select,
+                                           HeapID heapId);
+static void LocalXtransceiverCallList_Exit(LocalXtransceiverCallList *list);
+static void LocalXtransceiverCallList_Main(LocalXtransceiverCallList *list);
+static void LocalXtransceiverCallList_UpdateButton(LocalXtransceiverCallList *list);
+static BOOL LocalXtransceiverCallList_Touch(LocalXtransceiverCallList *list);
+static BOOL LocalXtransceiverCallList_Key(LocalXtransceiverCallList *list);
+static BOOL LocalXtransceiverCallList_GetTouchedItem(LocalXtransceiverCallList *list, int *index);
+static int LocalXtransceiverCallList_GetSelected(LocalXtransceiverCallList *list);
+static BOOL LocalXtransceiverCallList_IsAnySelected(LocalXtransceiverCallList *list);
+static void LocalXtransceiverCallList_DrawCursor(LocalXtransceiverCallList *list, BOOL touchMode);
+static BOOL LocalXtransceiverCallList_IsButtonFlashing(LocalXtransceiverCallList *list);
+static BOOL LocalXtransceiverCallList_IsButtonFlashFinished(LocalXtransceiverCallList *list);
+static BOOL LocalXtransceiverCallList_IsScrolling(LocalXtransceiverCallList *list);
+static void LocalXtransceiverCallItem_Init(LocalXtransceiverCallItem *item, const LocalXtransceiverCallSelect *select,
+                                           CellActorUnit *unit, int index, StringBuf *name,
+                                           LocalXtransceiverMessage *message, BOOL disabled, HeapID heapId);
+static void LocalXtransceiverCallItem_Exit(LocalXtransceiverCallItem *item);
+static void LocalXtransceiverCallItem_Update(LocalXtransceiverCallItem *item, u16 scroll);
+static void LocalXtransceiverCallItem_StartDecideAnim(LocalXtransceiverCallItem *item);
+static BOOL LocalXtransceiverCallItem_SetSelected(LocalXtransceiverCallItem *item, BOOL selected);
+static BOOL LocalXtransceiverCallItem_IsSelected(LocalXtransceiverCallItem *item);
+static void LocalXtransceiverCallItem_SetBright(LocalXtransceiverCallItem *item, BOOL bright);
+static BOOL LocalXtransceiverCallItem_IsBright(LocalXtransceiverCallItem *item);
+static void LocalXtransceiverCallItem_SetCursor(LocalXtransceiverCallItem *item, BOOL cursor);
+static void LocalXtransceiverCallScrollBar_Init(LocalXtransceiverCallScrollBar *bar,
+                                                const LocalXtransceiverCallSelect *select, HeapID heapId);
+static void LocalXtransceiverCallScrollBar_Exit(LocalXtransceiverCallScrollBar *bar);
+static void LocalXtransceiverCallScrollBar_Main(LocalXtransceiverCallScrollBar *bar);
+static BOOL LocalXtransceiverCallScrollBar_Touch(LocalXtransceiverCallScrollBar *bar);
+static BOOL LocalXtransceiverCallScrollBar_IsScrolling(LocalXtransceiverCallScrollBar *bar);
+static BOOL LocalXtransceiverCallScrollBar_IsMoved(LocalXtransceiverCallScrollBar *bar);
+static fx32 LocalXtransceiverCallScrollBar_GetRate(LocalXtransceiverCallScrollBar *bar);
+static void LocalXtransceiverCallScrollBar_SetTarget(LocalXtransceiverCallScrollBar *bar, fx32 rate);
+static void LocalXtransceiverCallButton_Init(LocalXtransceiverCallButton *button,
+                                             const LocalXtransceiverCallSelect *select, HeapID heapId);
+static void LocalXtransceiverCallButton_Exit(LocalXtransceiverCallButton *button);
+static void LocalXtransceiverCallButton_Main(LocalXtransceiverCallButton *button);
+static void LocalXtransceiverCallButton_Update(LocalXtransceiverCallButton *button, LocalXtransceiverCallList *list);
+static void LocalXtransceiverCallButton_Decide(LocalXtransceiverCallButton *button);
+static void LocalXtransceiverCallButton_SetShown(LocalXtransceiverCallButton *button, BOOL shown);
+static void LocalXtransceiverCallButton_SetActive(LocalXtransceiverCallButton *button, BOOL active);
+static BOOL LocalXtransceiverCallButton_IsShown(LocalXtransceiverCallButton *button);
+static BOOL LocalXtransceiverCallButton_IsFlashing(LocalXtransceiverCallButton *button);
+static BOOL LocalXtransceiverCallButton_IsFlashFinished(LocalXtransceiverCallButton *button);
 
-LocalTvtCallSelect *LocalXtransceiverCallSelect_Create(const LocalTvtCallSelectSetup *setup, HeapID heapId) {
-    LocalTvtCallSelect *select =
-        GFL_HeapAllocate(heapId, sizeof(LocalTvtCallSelect), TRUE, "local_tvt_callselect.c", 241);
-    LocalTvtKeyTouchSetup keyTouchSetup;
+LocalXtransceiverCallSelect *LocalXtransceiverCallSelect_Create(const LocalXtransceiverCallSelectSetup *setup,
+                                                                HeapID heapId) {
+    LocalXtransceiverCallSelect *select =
+        GFL_HeapAllocate(heapId, sizeof(LocalXtransceiverCallSelect), TRUE, "local_tvt_callselect.c", 241);
+    LocalXtransceiverKeyTouchSetup keyTouchSetup;
 
     select->setup = *setup;
     LocalXtransceiverCallSelect_LoadResources(select, heapId);
@@ -187,7 +189,7 @@ LocalTvtCallSelect *LocalXtransceiverCallSelect_Create(const LocalTvtCallSelectS
     return select;
 }
 
-void LocalXtransceiverCallSelect_Free(LocalTvtCallSelect *select) {
+void LocalXtransceiverCallSelect_Free(LocalXtransceiverCallSelect *select) {
     LocalXtransceiverKeyTouch_Free(select->keyTouch);
     LocalXtransceiverCallList_Exit(&select->list);
     LocalXtransceiverReturnBar_Free(select->returnBar);
@@ -195,7 +197,7 @@ void LocalXtransceiverCallSelect_Free(LocalTvtCallSelect *select) {
     GFL_HeapFree(select);
 }
 
-void LocalXtransceiverCallSelect_Main(LocalTvtCallSelect *select) {
+void LocalXtransceiverCallSelect_Main(LocalXtransceiverCallSelect *select) {
     switch (select->seq) {
     case SEQUENCE_SELECT:
         LocalXtransceiverCallList_Main(&select->list);
@@ -230,15 +232,15 @@ void LocalXtransceiverCallSelect_Main(LocalTvtCallSelect *select) {
     LocalXtransceiverCallList_UpdateButton(&select->list);
 }
 
-u32 LocalXtransceiverCallSelect_GetResult(LocalTvtCallSelect *select) {
+u32 LocalXtransceiverCallSelect_GetResult(LocalXtransceiverCallSelect *select) {
     return select->result;
 }
 
-int LocalXtransceiverCallSelect_GetSelected(LocalTvtCallSelect *select) {
+int LocalXtransceiverCallSelect_GetSelected(LocalXtransceiverCallSelect *select) {
     return LocalXtransceiverCallList_GetSelected(&select->list);
 }
 
-static void LocalXtransceiverCallSelect_LoadResources(LocalTvtCallSelect *select, HeapID heapId) {
+static void LocalXtransceiverCallSelect_LoadResources(LocalXtransceiverCallSelect *select, HeapID heapId) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TVT, heapId);
 
     LoadSystemMessageBox(4, 0x140, 9, 0, heapId);
@@ -251,7 +253,7 @@ static void LocalXtransceiverCallSelect_LoadResources(LocalTvtCallSelect *select
     GFL_ArcToolFree(arc);
 }
 
-static void LocalXtransceiverCallSelect_FreeResources(LocalTvtCallSelect *select) {
+static void LocalXtransceiverCallSelect_FreeResources(LocalXtransceiverCallSelect *select) {
     GFL_BGSystemClearScript(4);
     GFL_BGSystemLoadScript(4);
     CellActorSystem_FreeCellAnims(select->cellAnims);
@@ -260,7 +262,7 @@ static void LocalXtransceiverCallSelect_FreeResources(LocalTvtCallSelect *select
 }
 
 static int LocalXtransceiverCallSelect_Touch(void *work) {
-    LocalTvtCallSelect *select = work;
+    LocalXtransceiverCallSelect *select = work;
     int result = LOCAL_XTRANSCEIVER_INPUT_NONE;
 
     if (LocalXtransceiverCallList_Touch(&select->list)) {
@@ -273,7 +275,7 @@ static int LocalXtransceiverCallSelect_Touch(void *work) {
 }
 
 static int LocalXtransceiverCallSelect_Key(void *work) {
-    LocalTvtCallSelect *select = work;
+    LocalXtransceiverCallSelect *select = work;
     int result = LOCAL_XTRANSCEIVER_INPUT_NONE;
 
     if (LocalXtransceiverCallList_Key(&select->list)) {
@@ -286,24 +288,25 @@ static int LocalXtransceiverCallSelect_Key(void *work) {
 }
 
 static void LocalXtransceiverCallSelect_DrawCursor(void *work, BOOL touchMode) {
-    LocalTvtCallSelect *select = work;
+    LocalXtransceiverCallSelect *select = work;
 
     LocalXtransceiverCallList_DrawCursor(&select->list, touchMode);
 }
 
-static void LocalXtransceiverCallList_Init(LocalTvtCallList *list, const LocalTvtCallSelect *select, HeapID heapId) {
+static void LocalXtransceiverCallList_Init(LocalXtransceiverCallList *list, const LocalXtransceiverCallSelect *select,
+                                           HeapID heapId) {
     int i;
     WordSet *wordSet;
 
-    MI_CpuFill8(list, 0, sizeof(LocalTvtCallList));
+    MI_CpuFill8(list, 0, sizeof(LocalXtransceiverCallList));
     list->count = select->setup.count;
     LocalXtransceiverCallScrollBar_Init(&list->scrollBar, select, heapId);
     LocalXtransceiverCallButton_Init(&list->button, select, heapId);
     wordSet = GFL_WordSetSystemCreateDefault(heapId);
     GFL_WordSetLoadString(wordSet, 1, getPtrToRivalName(select->setup.rival));
     for (i = 0; i < list->count; i++) {
-        StrBuf *format = GFL_MessageDataLoadStringBufferNew(select->setup.messageData, select->setup.names[i]);
-        StrBuf *name = GFL_StringBufCreate(64, heapId);
+        StringBuf *format = GFL_MessageDataLoadStringBufferNew(select->setup.messageData, select->setup.names[i]);
+        StringBuf *name = GFL_StringBufCreate(64, heapId);
         BOOL disabled;
 
         GFL_WordSetFormatStringBuffer(wordSet, name, format);
@@ -317,7 +320,7 @@ static void LocalXtransceiverCallList_Init(LocalTvtCallList *list, const LocalTv
     GFL_BGSystemMoveBGRequest(6, BG_MOVE_SET_Y, list->scroll);
 }
 
-static void LocalXtransceiverCallList_Exit(LocalTvtCallList *list) {
+static void LocalXtransceiverCallList_Exit(LocalXtransceiverCallList *list) {
     int i;
 
     GFL_BGSystemClearScript(6);
@@ -328,10 +331,10 @@ static void LocalXtransceiverCallList_Exit(LocalTvtCallList *list) {
     }
     LocalXtransceiverCallButton_Exit(&list->button);
     LocalXtransceiverCallScrollBar_Exit(&list->scrollBar);
-    MI_CpuFill8(list, 0, sizeof(LocalTvtCallList));
+    MI_CpuFill8(list, 0, sizeof(LocalXtransceiverCallList));
 }
 
-static void LocalXtransceiverCallList_Main(LocalTvtCallList *list) {
+static void LocalXtransceiverCallList_Main(LocalXtransceiverCallList *list) {
     int i;
     BOOL scrolled = FALSE;
 
@@ -367,12 +370,12 @@ static void LocalXtransceiverCallList_Main(LocalTvtCallList *list) {
     }
 }
 
-static void LocalXtransceiverCallList_UpdateButton(LocalTvtCallList *list) {
+static void LocalXtransceiverCallList_UpdateButton(LocalXtransceiverCallList *list) {
     LocalXtransceiverCallButton_Main(&list->button);
 }
 
 // Selects the person touched, or takes the selection back
-static BOOL LocalXtransceiverCallList_Touch(LocalTvtCallList *list) {
+static BOOL LocalXtransceiverCallList_Touch(LocalXtransceiverCallList *list) {
     u32 x;
     u32 y;
     int i;
@@ -403,7 +406,7 @@ static BOOL LocalXtransceiverCallList_Touch(LocalTvtCallList *list) {
 }
 
 // Moves the cursor over the persons and the button, and selects the person or presses the button at the cursor
-static BOOL LocalXtransceiverCallList_Key(LocalTvtCallList *list) {
+static BOOL LocalXtransceiverCallList_Key(LocalXtransceiverCallList *list) {
     BOOL anySelected = LocalXtransceiverCallList_IsAnySelected(list);
     BOOL decided = FALSE;
     BOOL moved = FALSE;
@@ -485,7 +488,7 @@ static BOOL LocalXtransceiverCallList_Key(LocalTvtCallList *list) {
     return decided;
 }
 
-static BOOL LocalXtransceiverCallList_GetTouchedItem(LocalTvtCallList *list, int *index) {
+static BOOL LocalXtransceiverCallList_GetTouchedItem(LocalXtransceiverCallList *list, int *index) {
     u32 x;
     u32 y;
 
@@ -500,7 +503,7 @@ static BOOL LocalXtransceiverCallList_GetTouchedItem(LocalTvtCallList *list, int
     return FALSE;
 }
 
-static int LocalXtransceiverCallList_GetSelected(LocalTvtCallList *list) {
+static int LocalXtransceiverCallList_GetSelected(LocalXtransceiverCallList *list) {
     int i;
 
     for (i = 0; i < list->count; i++) {
@@ -511,7 +514,7 @@ static int LocalXtransceiverCallList_GetSelected(LocalTvtCallList *list) {
     return 0;
 }
 
-static BOOL LocalXtransceiverCallList_IsAnySelected(LocalTvtCallList *list) {
+static BOOL LocalXtransceiverCallList_IsAnySelected(LocalXtransceiverCallList *list) {
     int i;
 
     for (i = 0; i < list->count; i++) {
@@ -523,7 +526,7 @@ static BOOL LocalXtransceiverCallList_IsAnySelected(LocalTvtCallList *list) {
 }
 
 // Shows the cursor of the keys, and hides it for the touch screen
-static void LocalXtransceiverCallList_DrawCursor(LocalTvtCallList *list, BOOL touchMode) {
+static void LocalXtransceiverCallList_DrawCursor(LocalXtransceiverCallList *list, BOOL touchMode) {
     int i;
 
     if (touchMode == TRUE) {
@@ -553,24 +556,24 @@ static void LocalXtransceiverCallList_DrawCursor(LocalTvtCallList *list, BOOL to
     }
 }
 
-static BOOL LocalXtransceiverCallList_IsButtonFlashing(LocalTvtCallList *list) {
+static BOOL LocalXtransceiverCallList_IsButtonFlashing(LocalXtransceiverCallList *list) {
     return LocalXtransceiverCallButton_IsFlashing(&list->button);
 }
 
-static BOOL LocalXtransceiverCallList_IsButtonFlashFinished(LocalTvtCallList *list) {
+static BOOL LocalXtransceiverCallList_IsButtonFlashFinished(LocalXtransceiverCallList *list) {
     return LocalXtransceiverCallButton_IsFlashFinished(&list->button);
 }
 
-static BOOL LocalXtransceiverCallList_IsScrolling(LocalTvtCallList *list) {
+static BOOL LocalXtransceiverCallList_IsScrolling(LocalXtransceiverCallList *list) {
     return LocalXtransceiverCallScrollBar_IsScrolling(&list->scrollBar);
 }
 
-static void LocalXtransceiverCallItem_Init(LocalTvtCallItem *item, const LocalTvtCallSelect *select,
-                                           CellActorUnit *unit, int index, StrBuf *name, LocalTvtMessage *message,
-                                           BOOL disabled, HeapID heapId) {
+static void LocalXtransceiverCallItem_Init(LocalXtransceiverCallItem *item, const LocalXtransceiverCallSelect *select,
+                                           CellActorUnit *unit, int index, StringBuf *name,
+                                           LocalXtransceiverMessage *message, BOOL disabled, HeapID heapId) {
     CellActorSetup setup;
 
-    MI_CpuFill8(item, 0, sizeof(LocalTvtCallItem));
+    MI_CpuFill8(item, 0, sizeof(LocalXtransceiverCallItem));
     item->index = index;
     item->disabled = disabled;
     setup.bgPriority = 3;
@@ -594,15 +597,15 @@ static void LocalXtransceiverCallItem_Init(LocalTvtCallItem *item, const LocalTv
     LocalXtransceiverCallItem_SetBright(item, TRUE);
 }
 
-static void LocalXtransceiverCallItem_Exit(LocalTvtCallItem *item) {
+static void LocalXtransceiverCallItem_Exit(LocalXtransceiverCallItem *item) {
     BmpWindow_Free(item->window);
     CellActor_Delete(item->icon);
     CellActor_Delete(item->plate);
-    MI_CpuFill8(item, 0, sizeof(LocalTvtCallItem));
+    MI_CpuFill8(item, 0, sizeof(LocalXtransceiverCallItem));
 }
 
 // Moves the plate with the list
-static void LocalXtransceiverCallItem_Update(LocalTvtCallItem *item, u16 scroll) {
+static void LocalXtransceiverCallItem_Update(LocalXtransceiverCallItem *item, u16 scroll) {
     static const u8 sLocalXtransceiverCallItemPlateSequences[] = { LIST_ANIM_PLATE, LIST_ANIM_PLATE_CURSOR };
     CellActorPosition pos;
     s16 y;
@@ -624,12 +627,12 @@ static void LocalXtransceiverCallItem_Update(LocalTvtCallItem *item, u16 scroll)
     }
 }
 
-static void LocalXtransceiverCallItem_StartDecideAnim(LocalTvtCallItem *item) {
+static void LocalXtransceiverCallItem_StartDecideAnim(LocalXtransceiverCallItem *item) {
     CellActor_SetSequence(item->plate, LIST_ANIM_PLATE_DECIDE);
 }
 
 // Returns whether it changed, which a person who cannot be called never does
-static BOOL LocalXtransceiverCallItem_SetSelected(LocalTvtCallItem *item, BOOL selected) {
+static BOOL LocalXtransceiverCallItem_SetSelected(LocalXtransceiverCallItem *item, BOOL selected) {
     if (item->disabled == TRUE || item->selected == selected) {
         return FALSE;
     }
@@ -638,11 +641,11 @@ static BOOL LocalXtransceiverCallItem_SetSelected(LocalTvtCallItem *item, BOOL s
     return TRUE;
 }
 
-static BOOL LocalXtransceiverCallItem_IsSelected(LocalTvtCallItem *item) {
+static BOOL LocalXtransceiverCallItem_IsSelected(LocalXtransceiverCallItem *item) {
     return item->selected;
 }
 
-static void LocalXtransceiverCallItem_SetBright(LocalTvtCallItem *item, BOOL bright) {
+static void LocalXtransceiverCallItem_SetBright(LocalXtransceiverCallItem *item, BOOL bright) {
     item->bright = bright;
     if (bright && !item->disabled) {
         if (item->selected) {
@@ -655,11 +658,11 @@ static void LocalXtransceiverCallItem_SetBright(LocalTvtCallItem *item, BOOL bri
     }
 }
 
-static BOOL LocalXtransceiverCallItem_IsBright(LocalTvtCallItem *item) {
+static BOOL LocalXtransceiverCallItem_IsBright(LocalXtransceiverCallItem *item) {
     return item->bright;
 }
 
-static void LocalXtransceiverCallItem_SetCursor(LocalTvtCallItem *item, BOOL cursor) {
+static void LocalXtransceiverCallItem_SetCursor(LocalXtransceiverCallItem *item, BOOL cursor) {
     static const u8 sLocalXtransceiverCallItemCursorSequences[] = { LIST_ANIM_PLATE, LIST_ANIM_PLATE_CURSOR };
 
     item->cursor = cursor;
@@ -668,11 +671,11 @@ static void LocalXtransceiverCallItem_SetCursor(LocalTvtCallItem *item, BOOL cur
     }
 }
 
-static void LocalXtransceiverCallScrollBar_Init(LocalTvtCallScrollBar *bar, const LocalTvtCallSelect *select,
-                                                HeapID heapId) {
+static void LocalXtransceiverCallScrollBar_Init(LocalXtransceiverCallScrollBar *bar,
+                                                const LocalXtransceiverCallSelect *select, HeapID heapId) {
     CellActorSetup setup;
 
-    MI_CpuFill8(bar, 0, sizeof(LocalTvtCallScrollBar));
+    MI_CpuFill8(bar, 0, sizeof(LocalXtransceiverCallScrollBar));
     if (select->setup.count > LIST_VISIBLE) {
         bar->enabled = TRUE;
     }
@@ -690,12 +693,12 @@ static void LocalXtransceiverCallScrollBar_Init(LocalTvtCallScrollBar *bar, cons
     }
 }
 
-static void LocalXtransceiverCallScrollBar_Exit(LocalTvtCallScrollBar *bar) {
+static void LocalXtransceiverCallScrollBar_Exit(LocalXtransceiverCallScrollBar *bar) {
     CellActor_Delete(bar->actor);
-    MI_CpuFill8(bar, 0, sizeof(LocalTvtCallScrollBar));
+    MI_CpuFill8(bar, 0, sizeof(LocalXtransceiverCallScrollBar));
 }
 
-static void LocalXtransceiverCallScrollBar_Main(LocalTvtCallScrollBar *bar) {
+static void LocalXtransceiverCallScrollBar_Main(LocalXtransceiverCallScrollBar *bar) {
     if (!bar->enabled) {
         return;
     }
@@ -729,7 +732,7 @@ static void LocalXtransceiverCallScrollBar_Main(LocalTvtCallScrollBar *bar) {
 }
 
 // The player takes the knob and drags it
-static BOOL LocalXtransceiverCallScrollBar_Touch(LocalTvtCallScrollBar *bar) {
+static BOOL LocalXtransceiverCallScrollBar_Touch(LocalXtransceiverCallScrollBar *bar) {
     u32 x;
     u32 y;
     u32 heldX;
@@ -768,29 +771,29 @@ static BOOL LocalXtransceiverCallScrollBar_Touch(LocalTvtCallScrollBar *bar) {
     return FALSE;
 }
 
-static BOOL LocalXtransceiverCallScrollBar_IsScrolling(LocalTvtCallScrollBar *bar) {
+static BOOL LocalXtransceiverCallScrollBar_IsScrolling(LocalXtransceiverCallScrollBar *bar) {
     return bar->scrolling;
 }
 
-static BOOL LocalXtransceiverCallScrollBar_IsMoved(LocalTvtCallScrollBar *bar) {
+static BOOL LocalXtransceiverCallScrollBar_IsMoved(LocalXtransceiverCallScrollBar *bar) {
     return bar->moved;
 }
 
 // How far down the knob is, up to FX32_ONE
-static fx32 LocalXtransceiverCallScrollBar_GetRate(LocalTvtCallScrollBar *bar) {
+static fx32 LocalXtransceiverCallScrollBar_GetRate(LocalXtransceiverCallScrollBar *bar) {
     return (bar->pos << FX32_SHIFT) / SCROLL_BAR_RANGE;
 }
 
-static void LocalXtransceiverCallScrollBar_SetTarget(LocalTvtCallScrollBar *bar, fx32 rate) {
+static void LocalXtransceiverCallScrollBar_SetTarget(LocalXtransceiverCallScrollBar *bar, fx32 rate) {
     bar->target = (SCROLL_BAR_RANGE * rate) >> FX32_SHIFT;
     bar->scrolling = TRUE;
 }
 
-static void LocalXtransceiverCallButton_Init(LocalTvtCallButton *button, const LocalTvtCallSelect *select,
-                                             HeapID heapId) {
-    MsgData *messageData;
+static void LocalXtransceiverCallButton_Init(LocalXtransceiverCallButton *button,
+                                             const LocalXtransceiverCallSelect *select, HeapID heapId) {
+    MessageData *messageData;
 
-    MI_CpuFill8(button, 0, sizeof(LocalTvtCallButton));
+    MI_CpuFill8(button, 0, sizeof(LocalXtransceiverCallButton));
     button->message = select->setup.message;
     button->heapId = heapId;
     button->res = AppTaskMenuResource_Create(4, 7, LocalXtransceiverMessage_GetFont(button->message),
@@ -806,7 +809,7 @@ static void LocalXtransceiverCallButton_Init(LocalTvtCallButton *button, const L
     GFL_BGSystemLoadScript(4);
 }
 
-static void LocalXtransceiverCallButton_Exit(LocalTvtCallButton *button) {
+static void LocalXtransceiverCallButton_Exit(LocalXtransceiverCallButton *button) {
     if (button->button != NULL) {
         AppTaskMenuWindow_Free(button->button);
         button->button = NULL;
@@ -818,10 +821,10 @@ static void LocalXtransceiverCallButton_Exit(LocalTvtCallButton *button) {
     GFL_BGSystemLoadScript(4);
     GFL_BGSystemMoveBGRequest(4, BG_MOVE_SET_Y, 0);
     AppTaskMenuResource_Free(button->res);
-    MI_CpuFill8(button, 0, sizeof(LocalTvtCallButton));
+    MI_CpuFill8(button, 0, sizeof(LocalXtransceiverCallButton));
 }
 
-static void LocalXtransceiverCallButton_Main(LocalTvtCallButton *button) {
+static void LocalXtransceiverCallButton_Main(LocalXtransceiverCallButton *button) {
     if (button->button != NULL) {
         if (!AppTaskMenuWindow_IsFlashing(button->button) && AppTaskMenuWindow_IsTouched(button->button) == TRUE) {
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
@@ -832,7 +835,7 @@ static void LocalXtransceiverCallButton_Main(LocalTvtCallButton *button) {
 }
 
 // The button is there while a person is selected
-static void LocalXtransceiverCallButton_Update(LocalTvtCallButton *button, LocalTvtCallList *list) {
+static void LocalXtransceiverCallButton_Update(LocalXtransceiverCallButton *button, LocalXtransceiverCallList *list) {
     BOOL shown = LocalXtransceiverCallList_IsAnySelected(list);
 
     if (button->shown != shown) {
@@ -841,18 +844,18 @@ static void LocalXtransceiverCallButton_Update(LocalTvtCallButton *button, Local
     }
 }
 
-static void LocalXtransceiverCallButton_Decide(LocalTvtCallButton *button) {
+static void LocalXtransceiverCallButton_Decide(LocalXtransceiverCallButton *button) {
     GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     AppTaskMenuWindow_SetFlashing(button->button, TRUE);
 }
 
 // Takes the window off the screen, which is copied at the next VBlank
-static inline void LocalXtransceiverCallButton_ClearWindow(BmpWin *window) {
+static inline void LocalXtransceiverCallButton_ClearWindow(BmpWindow *window) {
     BmpWindow_ClearScreen(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
-static void LocalXtransceiverCallButton_SetShown(LocalTvtCallButton *button, BOOL shown) {
+static void LocalXtransceiverCallButton_SetShown(LocalXtransceiverCallButton *button, BOOL shown) {
     if (shown) {
         LocalXtransceiverCallButton_ClearWindow(button->window);
         LocalXtransceiverMessage_ClearFrame(button->message, button->window);
@@ -878,28 +881,28 @@ static void LocalXtransceiverCallButton_SetShown(LocalTvtCallButton *button, BOO
     GFL_BGSystemLoadScript(4);
 }
 
-static void LocalXtransceiverCallButton_SetActive(LocalTvtCallButton *button, BOOL active) {
+static void LocalXtransceiverCallButton_SetActive(LocalXtransceiverCallButton *button, BOOL active) {
     if (LocalXtransceiverCallButton_IsShown(button)) {
         button->active = active;
         AppTaskMenuWindow_SetActive(button->button, active);
     }
 }
 
-static BOOL LocalXtransceiverCallButton_IsShown(LocalTvtCallButton *button) {
+static BOOL LocalXtransceiverCallButton_IsShown(LocalXtransceiverCallButton *button) {
     if (button->button != NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL LocalXtransceiverCallButton_IsFlashing(LocalTvtCallButton *button) {
+static BOOL LocalXtransceiverCallButton_IsFlashing(LocalXtransceiverCallButton *button) {
     if (button->button != NULL) {
         return AppTaskMenuWindow_IsFlashing(button->button);
     }
     return FALSE;
 }
 
-static BOOL LocalXtransceiverCallButton_IsFlashFinished(LocalTvtCallButton *button) {
+static BOOL LocalXtransceiverCallButton_IsFlashFinished(LocalXtransceiverCallButton *button) {
     if (button->button != NULL) {
         return AppTaskMenuWindow_IsFlashFinished(button->button);
     }

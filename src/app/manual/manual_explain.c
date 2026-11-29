@@ -38,7 +38,7 @@ struct ManualExplain {
     ManualCommon *common;
     u8 page;
     BOOL pageChanged;
-    BmpWin *windows[WINDOW_COUNT];
+    BmpWindow *windows[WINDOW_COUNT];
     PrintQueue *queues[WINDOW_COUNT];
     BOOL printing[WINDOW_COUNT];
     TCB *vblankTask;
@@ -170,7 +170,7 @@ static void ManualExplain_FreeGraphics(ManualExplain *explain) {
 
 static void ManualExplain_CreateWindows(ManualExplain *explain) {
     u8 i;
-    StrBuf *str;
+    StringBuf *str;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
         const ManualWindowSetup *setup = &sManualExplainWindows[i];
@@ -211,7 +211,7 @@ static void ManualExplain_UpdateWindows(ManualExplain *explain) {
     for (i = 0; i < WINDOW_COUNT; i++) {
         if (explain->printing[i]) {
             if (!PrintQueue_IsBitmapPending(explain->queues[i], BmpWindow_GetBitmap(explain->windows[i]))) {
-                BmpWin *window = explain->windows[i];
+                BmpWindow *window = explain->windows[i];
 
                 BmpWindow_FlushChar(window);
                 BmpWindow_FlushMap(window);
@@ -223,7 +223,7 @@ static void ManualExplain_UpdateWindows(ManualExplain *explain) {
 }
 
 static void ManualExplain_PrintPage(ManualExplain *explain) {
-    StrBuf *str;
+    StringBuf *str;
 
     PrintQueue_Clear(explain->queues[WINDOW_TEXT]);
     GFL_BitmapFill(BmpWindow_GetBitmap(explain->windows[WINDOW_TEXT]), 0);

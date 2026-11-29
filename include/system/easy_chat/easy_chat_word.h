@@ -23,23 +23,23 @@
 #define EASY_CHAT_WORD_CATEGORY_COUNT 13
 
 // The message files of the word categories, loaded for a while
-PMSWordBank *EasyChatWordBank_Create(u32 heapId);
-void EasyChatWordBank_Free(PMSWordBank *bank);
-void EasyChatWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *stringBuffer);
+EasyChatWordBank *EasyChatWordBank_Create(u32 heapId);
+void EasyChatWordBank_Free(EasyChatWordBank *bank);
+void EasyChatWordBank_LoadWord(EasyChatWordBank *bank, u16 word, StringBuf *stringBuffer);
 // Loads one word, or clears the string for EASY_CHAT_WORD_NULL
-void loadSayingToString(u16 saying, StrBuf *stringBuffer, HeapID heapId);
+void loadSayingToString(u16 saying, StringBuf *stringBuffer, HeapID heapId);
 // The word that message index of message file fileId is, or EASY_CHAT_WORD_NULL
 u16 EasyChatWord_FromMessage(u16 fileId, u16 index);
 // The category and message index of a word, FALSE if it is past the last category
 BOOL EasyChatWord_GetMessage(u32 word, u32 *category, u32 *index);
-PMSData *EasyChatWordSave_GetSentence(PMSWordSave *save, int index);
-void EasyChatWordSave_SetSentence(PMSWordSave *save, int index, const PMSData *sentence);
+EasyChatData *EasyChatWordSave_GetSentence(EasyChatWordSave *save, int index);
+void EasyChatWordSave_SetSentence(EasyChatWordSave *save, int index, const EasyChatData *sentence);
 u32 EasyChatWordSave_GetSize(void);
-void EasyChatWordSave_Init(PMSWordSave *save);
-PMSWordSave *getDexBlkAddress(SaveControl *save);
+void EasyChatWordSave_Init(EasyChatWordSave *save);
+EasyChatWordSave *getDexBlkAddress(SaveControl *save);
 // A flag for each of seven languages, by their order in the save's language table; a new save sets the game's own
-BOOL EasyChatWordSave_GetLanguageFlag(PMSWordSave *save, u32 bit);
-void EasyChatWordSave_SetLanguageFlag(PMSWordSave *save, u32 bit);
+BOOL EasyChatWordSave_GetLanguageFlag(EasyChatWordSave *save, u32 bit);
+void EasyChatWordSave_SetLanguageFlag(EasyChatWordSave *save, u32 bit);
 // Whether two words are the same word, or two of a group of words that count as the same
 BOOL EasyChatWord_AreEquivalent(u16 word, u16 other);
 

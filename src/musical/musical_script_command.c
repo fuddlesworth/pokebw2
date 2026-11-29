@@ -39,7 +39,7 @@ static char sFile[] = "script_command.c";
 
 // A value that goes from start to end over frames
 typedef struct {
-    StaActing *stage;
+    StageActing *stage;
     int start;
     int end;
     u16 frames;
@@ -48,7 +48,7 @@ typedef struct {
 
 // A position that goes from start to end over frames, by step each frame
 typedef struct {
-    StaActing *stage;
+    StageActing *stage;
     VecFx32 start;
     VecFx32 end;
     VecFx32 step;
@@ -58,8 +58,8 @@ typedef struct {
 
 // A position that follows a Pokémon at an offset for frames
 typedef struct {
-    StaActing *stage;
-    StaActPoke *pokemon;
+    StageActing *stage;
+    StagePokemon *pokemon;
     VecFx32 offset;
     u16 frames;
     u16 count;
@@ -67,7 +67,7 @@ typedef struct {
 
 // A period that repeats a number of times
 typedef struct {
-    StaActing *stage;
+    StageActing *stage;
     u32 count;
     u32 period;
     u32 repeat;
@@ -76,7 +76,7 @@ typedef struct {
 // The work of the curtain and scroll tasks
 typedef struct {
     StageScriptMoveValue move;
-    StaActScriptSys *sys;
+    StageScriptSystem *sys;
     StageScriptTask *task;
 } StageScriptValueWork;
 
@@ -84,43 +84,43 @@ typedef struct {
 typedef struct {
     void *target;
     StageScriptMoveVec move;
-    StaActScriptSys *sys;
+    StageScriptSystem *sys;
     StageScriptTask *task;
 } StageScriptMoveWork;
 
 typedef struct {
     StageScriptRepeat repeat;
-    StaActPoke *pokemon;
+    StagePokemon *pokemon;
     fx32 height;
-    StaActScriptSys *sys;
+    StageScriptSystem *sys;
     StageScriptTask *task;
 } StageScriptJumpWork;
 
 typedef struct {
     StageScriptMoveValue move;
     u32 unused[2];
-    StaActPoke *pokemon;
-    StaActScriptSys *sys;
+    StagePokemon *pokemon;
+    StageScriptSystem *sys;
     StageScriptTask *task;
 } StageScriptRotateWork;
 
 // Creates an emitter at a random position in a box every period
 typedef struct {
     StageScriptRepeat repeat;
-    StaActEffect *effect;
+    StageEffect *effect;
     VecFx32 min;
     VecFx32 range;
     u16 emitterNumber;
-    StaActScriptSys *sys;
+    StageScriptSystem *sys;
     StageScriptTask *task;
 } StageScriptEmitterWork;
 
 typedef struct {
     u8 pokemonPosition;
-    StaActLight *light;
+    StageLight *light;
     StageScriptFollow follow;
     u32 unused[2];
-    StaActScriptSys *sys;
+    StageScriptSystem *sys;
     StageScriptTask *task;
 } StageScriptLightFollowWork;
 
@@ -229,7 +229,7 @@ static void StageScript_LightFollowTask(TCB *tcb, void *data);
 
 static BOOL StageScriptCommand_CurtainOpen(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     BOOL wait = VM_Read32(script->vm);
     StageScriptValueWork *curtain = GFL_HeapAllocate(sys->heapId, sizeof(StageScriptValueWork), FALSE, sFile, 424);
 
@@ -249,7 +249,7 @@ static BOOL StageScriptCommand_CurtainOpen(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_CurtainClose(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     BOOL wait = VM_Read32(script->vm);
     StageScriptValueWork *curtain = GFL_HeapAllocate(sys->heapId, sizeof(StageScriptValueWork), FALSE, sFile, 453);
 
@@ -270,7 +270,7 @@ static BOOL StageScriptCommand_CurtainClose(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_CurtainMove(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 frames = VM_Read32(script->vm);
     u32 offset = VM_Read32(script->vm);
     BOOL wait = VM_Read32(script->vm);
@@ -308,7 +308,7 @@ static void StageScript_CurtainTask(TCB *tcb, void *data) {
 
 static BOOL StageScriptCommand_Scroll(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 frames = VM_Read32(script->vm);
     u32 offset = VM_Read32(script->vm);
     BOOL wait = VM_Read32(script->vm);
@@ -354,7 +354,7 @@ static BOOL StageScriptCommand_Nop2(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_ButtonEnable(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
 
     StageActing_EnableButtons(sys->stage);
     StageActing_SetNpcItemTiming(sys->stage, STAGE_ACTING_NPC_TIMING_PROGRAMMED_DELAY, 0);
@@ -378,9 +378,9 @@ static u32 StageScript_GetPokemonMask(StageScript *script, u32 target) {
 
 static BOOL StageScriptCommand_PokemonShow(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask;
-    StaActPokeSys *pokemonSystem;
+    StagePokemonSystem *pokemonSystem;
     BOOL show;
     u8 i;
 
@@ -398,15 +398,15 @@ static BOOL StageScriptCommand_PokemonShow(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonFlip(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
     u32 flip = VM_Read32(script->vm);
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
     u8 i;
 
     for (i = 0; i < 4; i++) {
         if ((1 << i) & mask) {
-            StaActPoke *pokemon = StageActing_GetPokemon(sys->stage, i);
+            StagePokemon *pokemon = StageActing_GetPokemon(sys->stage, i);
             BOOL isFlip = FALSE;
 
             if (flip) {
@@ -420,11 +420,11 @@ static BOOL StageScriptCommand_PokemonFlip(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonMove(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask;
     int frames;
     BOOL wait;
-    StaActPokeSys *pokemonSystem;
+    StagePokemonSystem *pokemonSystem;
     fx32 x;
     fx32 y;
     fx32 z;
@@ -440,7 +440,7 @@ static BOOL StageScriptCommand_PokemonMove(VM *vm, void *work) {
 
     for (i = 0; i < 4; i++) {
         if ((1 << i) & mask) {
-            StaActPoke *pokemon = StageActing_GetPokemon(sys->stage, i);
+            StagePokemon *pokemon = StageActing_GetPokemon(sys->stage, i);
 
             if (frames == 0) {
                 VecFx32 pos;
@@ -480,7 +480,7 @@ static BOOL StageScriptCommand_PokemonMove(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonMoveBy(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
     int frames = VM_Read32(script->vm);
     fx32 x = VM_Read32(script->vm);
@@ -488,11 +488,11 @@ static BOOL StageScriptCommand_PokemonMoveBy(VM *vm, void *work) {
     fx32 z = VM_Read32(script->vm);
     BOOL wait = VM_Read32(script->vm);
     u8 i;
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
 
     for (i = 0; i < 4; i++) {
         if ((1 << i) & mask) {
-            StaActPoke *pokemon = StageActing_GetPokemon(sys->stage, i);
+            StagePokemon *pokemon = StageActing_GetPokemon(sys->stage, i);
 
             if (frames == 0) {
                 VecFx32 pos;
@@ -529,7 +529,7 @@ static BOOL StageScriptCommand_PokemonMoveBy(VM *vm, void *work) {
 
 static void StageScript_PokemonMoveTask(TCB *tcb, void *data) {
     StageScriptMoveWork *move = data;
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(move->move.stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(move->move.stage);
     VecFx32 pos;
     BOOL end = StageScript_UpdateMoveVec(&move->move, &pos);
 
@@ -541,9 +541,9 @@ static void StageScript_PokemonMoveTask(TCB *tcb, void *data) {
 
 static BOOL StageScriptCommand_PokemonStopAnim(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -556,9 +556,9 @@ static BOOL StageScriptCommand_PokemonStopAnim(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonStartAnim(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -571,10 +571,10 @@ static BOOL StageScriptCommand_PokemonStartAnim(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonChangeAnim(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
     u32 anim = VM_Read32(script->vm);
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -587,10 +587,10 @@ static BOOL StageScriptCommand_PokemonChangeAnim(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonFront(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
     u32 front = VM_Read32(script->vm);
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -603,10 +603,10 @@ static BOOL StageScriptCommand_PokemonFront(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonShowItem(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
     u32 show = VM_Read32(script->vm);
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -619,14 +619,14 @@ static BOOL StageScriptCommand_PokemonShowItem(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonAppeal(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
     u8 i;
 
     for (i = 0; i < 4; i++) {
         if ((1 << i) & mask) {
-            StaActPoke *pokemon = StageActing_GetPokemon(sys->stage, i);
+            StagePokemon *pokemon = StageActing_GetPokemon(sys->stage, i);
 
             StageActing_StartAppealEffect(sys->stage, i);
         }
@@ -636,7 +636,7 @@ static BOOL StageScriptCommand_PokemonAppeal(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_AudienceFocus(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
     u8 i;
 
@@ -650,7 +650,7 @@ static BOOL StageScriptCommand_AudienceFocus(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_AudienceUnfocus(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
 
     StageActing_SetAudienceFocus(sys->stage, 0, FALSE);
     StageActing_SetAudienceFocus(sys->stage, 1, FALSE);
@@ -661,7 +661,7 @@ static BOOL StageScriptCommand_AudienceUnfocus(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_AppealScript(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 pos = VM_Read32(script->vm);
     u32 file = VM_Read32(script->vm);
 
@@ -672,7 +672,7 @@ static BOOL StageScriptCommand_AppealScript(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonScript(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
     u32 file = VM_Read32(script->vm);
 
@@ -682,13 +682,13 @@ static BOOL StageScriptCommand_PokemonScript(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PokemonJump(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask;
     BOOL wait;
     fx32 height;
     u32 period;
     u32 count;
-    StaActPokeSys *pokemonSystem;
+    StagePokemonSystem *pokemonSystem;
     u8 i;
 
     mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
@@ -721,7 +721,7 @@ static BOOL StageScriptCommand_PokemonJump(VM *vm, void *work) {
 
 static void StageScript_PokemonJumpTask(TCB *tcb, void *data) {
     StageScriptJumpWork *jump = data;
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(jump->repeat.stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(jump->repeat.stage);
 
     if (StageScript_UpdateRepeat(&jump->repeat) == STAGE_SCRIPT_REPEAT_DONE) {
         VecFx32 offset = { 0, 0, 0 };
@@ -740,13 +740,13 @@ static void StageScript_PokemonJumpTask(TCB *tcb, void *data) {
 
 static BOOL StageScriptCommand_PokemonRotate(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 mask = StageScript_GetPokemonMask(script, VM_Read32(script->vm));
     u32 frames = VM_Read32(script->vm);
     int start = VM_Read32(script->vm);
     int angle = VM_Read32(script->vm);
     BOOL wait = VM_Read32(script->vm);
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -773,7 +773,7 @@ static BOOL StageScriptCommand_PokemonRotate(VM *vm, void *work) {
 
 static void StageScript_PokemonRotateTask(TCB *tcb, void *data) {
     StageScriptRotateWork *rotate = data;
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(rotate->move.stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(rotate->move.stage);
     int angle;
 
     if (StageScript_UpdateMoveValue(&rotate->move, &angle) == TRUE) {
@@ -788,10 +788,10 @@ static void StageScript_PokemonRotateTask(TCB *tcb, void *data) {
 // hopping as they go, and scrolls to them
 static BOOL StageScriptCommand_LineUp(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     int frames = VM_Read32(script->vm);
     BOOL wait = VM_Read32(script->vm);
-    StaActPokeSys *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
+    StagePokemonSystem *pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
     u8 maxRank = 0;
     s8 ranks[4] = { 0, 0, 0, 0 };
     u16 maxPoints = 0;
@@ -924,7 +924,7 @@ static BOOL StageScriptCommand_SetPokemonMask(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_ObjAdd(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
     u32 objId = VM_Read32(script->vm);
 
@@ -934,9 +934,9 @@ static BOOL StageScriptCommand_ObjAdd(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_ObjDel(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
-    StaActObjSys *objSystem = StageActing_GetObjSystem(sys->stage);
+    StageObjSystem *objSystem = StageActing_GetObjSystem(sys->stage);
 
     StageObj_DelObj(objSystem, StageActing_GetObj(sys->stage, index));
     StageActing_SetObj(sys->stage, NULL, index);
@@ -945,9 +945,9 @@ static BOOL StageScriptCommand_ObjDel(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_ObjShow(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
-    StaActObjSys *objSystem = StageActing_GetObjSystem(sys->stage);
+    StageObjSystem *objSystem = StageActing_GetObjSystem(sys->stage);
 
     StageObj_SetShowFlag(objSystem, StageActing_GetObj(sys->stage, index), TRUE);
     return FALSE;
@@ -955,9 +955,9 @@ static BOOL StageScriptCommand_ObjShow(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_ObjHide(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
-    StaActObjSys *objSystem = StageActing_GetObjSystem(sys->stage);
+    StageObjSystem *objSystem = StageActing_GetObjSystem(sys->stage);
 
     StageObj_SetShowFlag(objSystem, StageActing_GetObj(sys->stage, index), FALSE);
     return FALSE;
@@ -965,13 +965,13 @@ static BOOL StageScriptCommand_ObjHide(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_ObjMove(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
     int frames = VM_Read32(script->vm);
     fx32 x = VM_Read32(script->vm);
     fx32 y = VM_Read32(script->vm);
     fx32 z = VM_Read32(script->vm);
-    StaActObjSys *objSystem = StageActing_GetObjSystem(sys->stage);
+    StageObjSystem *objSystem = StageActing_GetObjSystem(sys->stage);
     StageObj *obj = StageActing_GetObj(sys->stage, index);
 
     if (frames == 0) {
@@ -1005,7 +1005,7 @@ static BOOL StageScriptCommand_ObjMove(VM *vm, void *work) {
 
 static void StageScript_ObjMoveTask(TCB *tcb, void *data) {
     StageScriptMoveWork *move = data;
-    StaActObjSys *objSystem = StageActing_GetObjSystem(move->move.stage);
+    StageObjSystem *objSystem = StageActing_GetObjSystem(move->move.stage);
     VecFx32 pos;
     BOOL end = StageScript_UpdateMoveVec(&move->move, &pos);
 
@@ -1017,7 +1017,7 @@ static void StageScript_ObjMoveTask(TCB *tcb, void *data) {
 
 static BOOL StageScriptCommand_EffectAdd(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
     u32 effectNumber = VM_Read32(script->vm);
 
@@ -1028,9 +1028,9 @@ static BOOL StageScriptCommand_EffectAdd(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_EffectDel(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
-    StaActEffectSys *effectSystem = StageActing_GetEffectSystem(sys->stage);
+    StageEffectSystem *effectSystem = StageActing_GetEffectSystem(sys->stage);
 
     StageEffect_DelEffect(effectSystem, StageActing_GetEffect(sys->stage, index));
     StageActing_SetEffect(sys->stage, NULL, index);
@@ -1040,13 +1040,13 @@ static BOOL StageScriptCommand_EffectDel(VM *vm, void *work) {
 // Stage positions are in fixed point pixels from the top left, the particles' from the bottom left in 16ths
 static BOOL StageScriptCommand_EmitterCreate(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
     u32 emitterNumber = VM_Read32(script->vm);
     fx32 x = VM_Read32(script->vm);
     fx32 y = VM_Read32(script->vm);
     fx32 z = VM_Read32(script->vm);
-    StaActEffect *effect = StageActing_GetEffect(sys->stage, index);
+    StageEffect *effect = StageActing_GetEffect(sys->stage, index);
     VecFx32 pos;
 
     pos.x = x / 16;
@@ -1058,7 +1058,7 @@ static BOOL StageScriptCommand_EmitterCreate(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_EmitterDelete(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
     u32 emitterNumber = VM_Read32(script->vm);
 
@@ -1068,7 +1068,7 @@ static BOOL StageScriptCommand_EmitterDelete(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_EmitterRandom(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
     u32 emitterNumber = VM_Read32(script->vm);
     u32 period = VM_Read32(script->vm);
@@ -1079,7 +1079,7 @@ static BOOL StageScriptCommand_EmitterRandom(VM *vm, void *work) {
     fx32 maxX = VM_Read32(script->vm);
     fx32 maxY = VM_Read32(script->vm);
     fx32 maxZ = VM_Read32(script->vm);
-    StaActEffect *effect = StageActing_GetEffect(sys->stage, index);
+    StageEffect *effect = StageActing_GetEffect(sys->stage, index);
     StageScriptEmitterWork *emitter = GFL_HeapAllocate(sys->heapId, sizeof(StageScriptEmitterWork), FALSE, sFile, 1685);
 
     emitter->sys = sys;
@@ -1117,11 +1117,11 @@ static void StageScript_EmitterTask(TCB *tcb, void *data) {
 
 static BOOL StageScriptCommand_LightAdd(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
     u32 paramA = VM_Read32(script->vm);
-    StaActLightSys *lightSystem = StageActing_GetLightSystem(sys->stage);
-    StaActLight *light = StageLight_AddLight(lightSystem, 1);
+    StageLightSystem *lightSystem = StageActing_GetLightSystem(sys->stage);
+    StageLight *light = StageLight_AddLight(lightSystem, 1);
 
     StageLight_SetColor(lightSystem, light, GX_RGB(31, 31, 0), 16);
     StageLight_SetElemB(lightSystem, light, paramA, 0);
@@ -1132,9 +1132,9 @@ static BOOL StageScriptCommand_LightAdd(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_LightDel(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
-    StaActLightSys *lightSystem = StageActing_GetLightSystem(sys->stage);
+    StageLightSystem *lightSystem = StageActing_GetLightSystem(sys->stage);
 
     StageLight_DelLight(lightSystem, StageActing_GetLight(sys->stage, index));
     StageActing_SetLight(sys->stage, NULL, index);
@@ -1144,14 +1144,14 @@ static BOOL StageScriptCommand_LightDel(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_LightMove(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
     int frames = VM_Read32(script->vm);
     fx32 x = VM_Read32(script->vm);
     fx32 y = VM_Read32(script->vm);
     fx32 z = VM_Read32(script->vm);
-    StaActLightSys *lightSystem = StageActing_GetLightSystem(sys->stage);
-    StaActLight *light = StageActing_GetLight(sys->stage, index);
+    StageLightSystem *lightSystem = StageActing_GetLightSystem(sys->stage);
+    StageLight *light = StageActing_GetLight(sys->stage, index);
 
     if (frames == 0) {
         VecFx32 pos;
@@ -1184,7 +1184,7 @@ static BOOL StageScriptCommand_LightMove(VM *vm, void *work) {
 
 static void StageScript_LightMoveTask(TCB *tcb, void *data) {
     StageScriptMoveWork *move = data;
-    StaActLightSys *lightSystem = StageActing_GetLightSystem(move->move.stage);
+    StageLightSystem *lightSystem = StageActing_GetLightSystem(move->move.stage);
     VecFx32 pos;
     BOOL end = StageScript_UpdateMoveVec(&move->move, &pos);
 
@@ -1196,13 +1196,13 @@ static void StageScript_LightMoveTask(TCB *tcb, void *data) {
 
 static BOOL StageScriptCommand_LightFollow(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index;
     u32 mask;
     u32 frames;
-    StaActLightSys *lightSystem;
-    StaActLight *light;
-    StaActPokeSys *pokemonSystem;
+    StageLightSystem *lightSystem;
+    StageLight *light;
+    StagePokemonSystem *pokemonSystem;
     fx32 x;
     fx32 y;
     fx32 z;
@@ -1219,7 +1219,7 @@ static BOOL StageScriptCommand_LightFollow(VM *vm, void *work) {
     pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
 
     for (i = 0; i < 4; i++) {
-        StaActPoke *pokemon = StageActing_GetPokemon(sys->stage, i);
+        StagePokemon *pokemon = StageActing_GetPokemon(sys->stage, i);
 
         if ((1 << i) & mask) {
             if (frames == 0) {
@@ -1233,7 +1233,7 @@ static BOOL StageScriptCommand_LightFollow(VM *vm, void *work) {
                 VEC_Add(&pos, &offset, &pos);
                 StageLight_SetPosition(lightSystem, light, &pos);
             } else {
-                StaActAudience *audience = StageActing_GetAudience(sys->stage);
+                StageAudience *audience = StageActing_GetAudience(sys->stage);
                 StageScriptLightFollowWork *follow =
                     GFL_HeapAllocate(sys->heapId, sizeof(StageScriptLightFollowWork), FALSE, sFile, 1873);
 
@@ -1256,8 +1256,8 @@ static BOOL StageScriptCommand_LightFollow(VM *vm, void *work) {
 
 static void StageScript_LightFollowTask(TCB *tcb, void *data) {
     StageScriptLightFollowWork *follow = data;
-    StaActLightSys *lightSystem = StageActing_GetLightSystem(follow->follow.stage);
-    StaActAudience *audience = StageActing_GetAudience(follow->follow.stage);
+    StageLightSystem *lightSystem = StageActing_GetLightSystem(follow->follow.stage);
+    StageAudience *audience = StageActing_GetAudience(follow->follow.stage);
     VecFx32 pos;
     BOOL end = StageScript_UpdateFollow(&follow->follow, &pos);
 
@@ -1269,13 +1269,13 @@ static void StageScript_LightFollowTask(TCB *tcb, void *data) {
 
 static BOOL StageScriptCommand_LightColor(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 index = VM_Read32(script->vm);
     u32 r = VM_Read32(script->vm);
     u32 g = VM_Read32(script->vm);
     u32 b = VM_Read32(script->vm);
     u32 alpha = VM_Read32(script->vm);
-    StaActLightSys *lightSystem = StageActing_GetLightSystem(sys->stage);
+    StageLightSystem *lightSystem = StageActing_GetLightSystem(sys->stage);
 
     StageLight_SetColor(lightSystem, StageActing_GetLight(sys->stage, index), GX_RGB((u8)r, (u8)g, (u8)b), alpha);
     return FALSE;
@@ -1283,7 +1283,7 @@ static BOOL StageScriptCommand_LightColor(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PrintMessage(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 messageId = VM_Read32(script->vm);
     u32 wait = VM_Read32(script->vm);
 
@@ -1313,7 +1313,7 @@ static u16 StageScript_GetWaveArc(u32 seq);
 
 static BOOL StageScriptCommand_PlayStream(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
 
     StageActing_PlayStream(sys->stage, StageScript_ConvertSequence(VM_Read32(script->vm)));
     return FALSE;
@@ -1321,7 +1321,7 @@ static BOOL StageScriptCommand_PlayStream(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PlaySequence(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
 
     StageActing_PlaySequence(sys->stage, StageScript_ConvertSequence(VM_Read32(script->vm)));
     return FALSE;
@@ -1336,7 +1336,7 @@ static BOOL StageScriptCommand_StopSequence(VM *vm, void *work) {
 
 static BOOL StageScriptCommand_PlayWave(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
     u32 seq = VM_Read32(script->vm);
     u32 index = VM_Read32(script->vm);
     u32 srcIndex = VM_Read32(script->vm);
@@ -1376,7 +1376,7 @@ static u32 StageScript_ConvertSequence(u32 seq) {
 
 static BOOL StageScriptCommand_PlayBgm(VM *vm, void *work) {
     StageScript *script = work;
-    StaActScriptSys *sys = script->sys;
+    StageScriptSystem *sys = script->sys;
 
     StageActing_PlayBgm(sys->stage, VM_Read32(script->vm));
     return FALSE;

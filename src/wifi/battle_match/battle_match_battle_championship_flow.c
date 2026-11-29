@@ -193,7 +193,7 @@ typedef struct {
     WifiBattleMatchMessageBox *messageBox;
     Font *font;
     // The Entree Forest's messages
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *printQueue;
     u32 unk18;
     u32 unk1C;
@@ -211,7 +211,7 @@ typedef struct {
     u32 mode;
     WifiBattleMatchMessageBox *messageBox;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *printQueue;
     WifiBattleMatchResource *seq;
     WifiBattleMatchGraphic *net;
@@ -223,12 +223,12 @@ typedef struct {
     WifiBattleMatchMenu *list;
     u32 listKind;
     // Global script messages
-    MsgData *scriptMessageData;
+    MessageData *scriptMessageData;
     u32 result;
     BattleChampionshipMenuParam param;
     u16 heapId;
     WordSet *wordSet;
-    StrBuf *stringBuf;
+    StringBuf *stringBuf;
     DigitalCardCheck *cardCheck;
 } BattleChampionshipMenu;
 
@@ -957,7 +957,7 @@ static void BattleChampionshipFlow_MenuTaskWifiEntry(WifiBattleMatchTask *task, 
 static void BattleChampionshipFlow_MenuTaskReward(WifiBattleMatchTask *task, u32 *seq, void *data) {
     BattleChampionshipMenu *menu = data;
     RecordSave *record = getRecordBlkAddress(GameData_GetSaveControl(menu->param.gameData));
-    StrBuf *text;
+    StringBuf *text;
     BSubwayScoreData *score;
     u8 points;
 

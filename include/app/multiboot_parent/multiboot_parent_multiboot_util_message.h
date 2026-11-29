@@ -42,7 +42,7 @@ void MBUtilMsg_ForgetConfirm(MBUtilMsg *msg);
 int MBUtilMsg_UpdateConfirm(MBUtilMsg *msg);
 // Prints the message that the wireless is off, from the script messages
 void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait);
-MsgData *MBUtilMsg_GetMsgData(MBUtilMsg *msg);
+MessageData *MBUtilMsg_GetMsgData(MBUtilMsg *msg);
 WordSet *MBUtilMsg_GetWordSet(MBUtilMsg *msg);
 Font *MBUtilMsg_GetFont(MBUtilMsg *msg);
 BOOL MBUtilMsg_IsQueueDone(MBUtilMsg *msg);

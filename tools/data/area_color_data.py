@@ -11,7 +11,7 @@ An area (res/field/areas/) names one of each by number, as it names its lights:
   outlines that the 3D engine draws around the models, by the top three bits of their polygon IDs, which
   Field_LoadEdgeColorTable sets (G3X_SetEdgeColorTable) and whose last it replaces with gray.
 - actor_material_colors.json is the billboard actors' material colors, by an area's "actor_material_color": the
-  normal they are lit along and their diffuse, ambient, specular and emission colors (FldActMatColorPreset,
+  normal they are lit along and their diffuse, ambient, specular and emission colors (FieldActorMatColorPreset,
   field_bbd_color.c).
 
 Colors are red, green and blue, 0 to 31. Both versions have the same files. edge_colors.schema.json and
@@ -29,7 +29,7 @@ from tools.data.narc import read_narc, write_narc  # noqa: E402
 KINDS = {"edge_colors": "a/0/1/5", "actor_material_colors": "a/1/7/3"}
 EDGE_COLORS = 8
 EDGE_TABLE = struct.Struct(f"<{EDGE_COLORS}H")  # GXRgb[8]
-PRESET = struct.Struct("<3i12H")  # FldActMatColorPreset after its arcTool: the normal, then four colors' components
+PRESET = struct.Struct("<3i12H")  # FieldActorMatColorPreset after its arcTool: the normal, then four colors' components
 MATERIALS = ["diffuse", "ambient", "specular", "emission"]
 CHANNELS = ["red", "green", "blue"]
 

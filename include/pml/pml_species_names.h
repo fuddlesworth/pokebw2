@@ -6,7 +6,7 @@
 #include "struct_decls.h"
 
 // The species names' message data (species_names.c), loaded once by PML_SpeciesNamesResidentInit
-extern MsgData *g_PMLSpeciesNamesResident;
+extern MessageData *g_PMLSpeciesNamesResident;
 
 void PML_SpeciesNamesResidentInit(HeapID heapId);
 

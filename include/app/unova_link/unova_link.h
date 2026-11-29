@@ -214,7 +214,7 @@ typedef struct {
     u32 unk04;
     u32 frameChar;
     u32 palette;
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     u32 count;
     u32 cursor;
@@ -226,7 +226,7 @@ typedef struct {
 
 // A menu of choices, as KeySystemMenu_Create creates it
 typedef struct {
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     PrintQueue *printQueue;
     u32 messageIds[4];
@@ -315,14 +315,14 @@ typedef struct KeySystemKeyAnim {
     CellActor *plateActor;
     CellActor *lockActor;
     KeySystemOamText *text;
-    BmpOamSys *oamSystem;
+    BmpOamSystem *oamSystem;
     int state;
     u32 timer;
     u16 messageId;
-    StrBuf *str;
+    StringBuf *str;
     u32 key;
     BOOL active;
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     KeySystemTween tween;
     KeySystemAccelMove move;
@@ -354,7 +354,7 @@ struct KeySystemWork {
     KeySystemScrollList *scrollList;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     KeySystemBG *bg;
     KeySystemCellActor cellActor;
@@ -385,7 +385,7 @@ struct KeySystemWork {
     // The last choice of a list or menu, or the result of an exchange
     u32 choice;
     u32 timer;
-    StrBuf *stringBuf;
+    StringBuf *stringBuf;
     // Whether B can't cancel the exchange
     BOOL noCancel;
     // Whether this game is the parent of the exchange, which receives first
@@ -393,8 +393,8 @@ struct KeySystemWork {
     // data_convert_flow.c's
     BOOL loggedIn;
     BOOL transferResult;
-    StrBuf *enteredCode;
-    StrBuf *messageStrs[2];
+    StringBuf *enteredCode;
+    StringBuf *messageStrs[2];
     void *subProcParam;
     void *wbSave;
     u8 loginBuffer[0x174];
@@ -482,7 +482,7 @@ typedef struct {
 
 // A list that scrolls through ov139's list, with an actor for each item
 typedef struct {
-    MsgData *messageData;
+    MessageData *messageData;
     Font *font;
     CellActor *arrowDown;
     CellActor *arrowUp;
@@ -502,8 +502,9 @@ KeySystemMessageWindow *KeySystemMessageWindow_Create(u16 bg, u16 x, u16 y, u16 
 void KeySystemMessageWindow_Free(KeySystemMessageWindow *win);
 void KeySystemMessageWindow_Update(KeySystemMessageWindow *win);
 // Prints a message or a string, KEY_SYSTEM_MSG_*
-void KeySystemMessageWindow_PrintMessage(KeySystemMessageWindow *win, MsgData *messageData, u32 messageId, u32 mode);
-void KeySystemMessageWindow_PrintString(KeySystemMessageWindow *win, const StrBuf *str, u32 mode);
+void KeySystemMessageWindow_PrintMessage(KeySystemMessageWindow *win, MessageData *messageData, u32 messageId,
+                                         u32 mode);
+void KeySystemMessageWindow_PrintString(KeySystemMessageWindow *win, const StringBuf *str, u32 mode);
 void KeySystemMessageWindow_SetColor(KeySystemMessageWindow *win, u16 color);
 void KeySystemMessageWindow_SetPosition(KeySystemMessageWindow *win, s32 x, s32 y, u32 align);
 BOOL KeySystemMessageWindow_IsDone(KeySystemMessageWindow *win);
@@ -514,7 +515,7 @@ void KeySystemMessageWindow_ClearFrame(KeySystemMessageWindow *win);
 void KeySystemMessageWindow_CreateCursor(KeySystemMessageWindow *win);
 KeySystemMessageWindowGroup *KeySystemMessageWindowGroup_Create(const KeySystemMessageWindowTemplate *templates,
                                                                 u16 count, u16 bg, u16 palette, Font *font,
-                                                                MsgData *messageData, HeapID heapId);
+                                                                MessageData *messageData, HeapID heapId);
 void KeySystemMessageWindowGroup_Free(KeySystemMessageWindowGroup *group);
 void KeySystemMessageWindowGroup_Update(KeySystemMessageWindowGroup *group);
 BOOL KeySystemMessageWindowGroup_IsDone(KeySystemMessageWindowGroup *group);
@@ -554,9 +555,9 @@ void KeySystemScene_RequestEnd(KeySystemScene *scene);
 BOOL KeySystemScene_IsIdle(KeySystemScene *scene);
 void KeySystemScene_Abort(KeySystemScene *scene);
 KeySystemOamText *KeySystemOamText_Create(const CellActorSetup *setup, u16 width, u16 height, u32 palette,
-                                          u8 paletteOffset, u32 surface, BmpOamSys *oamSystem, HeapID heapId);
+                                          u8 paletteOffset, u32 surface, BmpOamSystem *oamSystem, HeapID heapId);
 void KeySystemOamText_Free(KeySystemOamText *text);
-void KeySystemOamText_Print(KeySystemOamText *text, MsgData *messageData, u32 messageId, Font *font);
+void KeySystemOamText_Print(KeySystemOamText *text, MessageData *messageData, u32 messageId, Font *font);
 void KeySystemOamText_SetColor(KeySystemOamText *text, u16 color);
 void KeySystemOamText_Update(KeySystemOamText *text);
 BOOL KeySystemOamText_IsDone(KeySystemOamText *text);
@@ -583,7 +584,7 @@ void KeySystemParticle_Emit(KeySystemParticle *particle, int resourceId);
 // Blends two palettes by the cosine of angle and uploads the result
 void KeySystem_BlendPalette(u32 type, u16 *dest, u16 angle, u32 palette, const u16 *from, const u16 *to);
 // Loads a message, formatted with the word set
-StrBuf *KeySystem_LoadFormattedString(WordSet *wordSet, MsgData *messageData, u32 messageId, HeapID heapId);
+StringBuf *KeySystem_LoadFormattedString(WordSet *wordSet, MessageData *messageData, u32 messageId, HeapID heapId);
 
 // key_system_net.c
 // The connection a KeySystemNet runs
@@ -643,8 +644,8 @@ typedef struct {
 
 // The parameters of KEY_SYSTEM_NET_REQUEST_OV181_START, the texts that the other system shows, and its result
 typedef struct {
-    StrBuf *text;
-    StrBuf *title;
+    StringBuf *text;
+    StringBuf *title;
     u32 result;
 } KeySystemNetOv181Start;
 

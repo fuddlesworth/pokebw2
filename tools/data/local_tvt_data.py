@@ -5,7 +5,7 @@ builds the two archives from them, which the build does.
     local_tvt_data.py dump extract/b2_us/files res/local_tvt
     local_tvt_data.py pack res/local_tvt CALL_DATA SCRIPTS
 
-- calls.json (ARCID_LOCAL_TVT_CALL_DATA, a/2/4/0, one file of CALL_DATA_COUNT LocalTvtCallEntry): the calls the player
+- calls.json (ARCID_LOCAL_TVT_CALL_DATA, a/2/4/0, one file of CALL_DATA_COUNT LocalXtransceiverCallEntry): the calls the player
   can make, each a person's call after a count of calls with them (local_tvt_calldata.c), with where the person is
   and the messages of TEXT_BANK_XTRANSCEIVER_CALL_TALK it says, by ID.
 - scripts.json (ARCID_LOCAL_TVT_SCRIPT, a/2/3/4): the calls the story makes, script n being file n - 1 with its
@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ARCHIVES = {"calls": "a/2/4/0", "scripts": "a/2/3/4"}
 
 CALL_COUNT = 142  # CALL_DATA_COUNT
-CALL = struct.Struct("<10H")  # LocalTvtCallEntry
+CALL = struct.Struct("<10H")  # LocalXtransceiverCallEntry
 # The persons the player can call (local_tvt_common.h) and where a call's face is
 PERSONS = ["LOCAL_XTRANSCEIVER_CALL_DOCTOR", "LOCAL_XTRANSCEIVER_CALL_RIVAL", "LOCAL_XTRANSCEIVER_CALL_CHEREN", "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
            "LOCAL_XTRANSCEIVER_CALL_MOTHER", "LOCAL_XTRANSCEIVER_CALL_SECRET"]
@@ -38,8 +38,8 @@ CALL_MESSAGES = ["greeting_message", "chat_message", "bye_message"]
 
 FACES = 4  # LOCAL_XTRANSCEIVER_FACES
 PERSON_NONE = 0xFF  # LOCAL_XTRANSCEIVER_PERSON_NONE
-HEADER = struct.Struct(f"<{FACES}B{FACES}H")  # LocalTvtScriptHeader
-COMMAND = struct.Struct("<BBH")  # LocalTvtScriptCommand
+HEADER = struct.Struct(f"<{FACES}B{FACES}H")  # LocalXtransceiverScriptHeader
+COMMAND = struct.Struct("<BBH")  # LocalXtransceiverScriptCommand
 COMMANDS = ["end", "talk", "wait", "se", "wait_se"]  # SCRIPT_COMMAND_*
 # What each command's param is: a message, frames to wait, a sound effect, or nothing it reads
 PARAMS = {"talk": "message", "wait": "frames", "se": "se", "wait_se": "param"}

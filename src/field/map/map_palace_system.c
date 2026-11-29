@@ -75,7 +75,7 @@ u8 *FieldPalaceSystem_GetLuminanceTable(FieldPalaceSystem *sys) {
 }
 
 void FieldPalaceSystem_InitPostFX(FieldPalaceSystem *sys, u16 zoneId, HeapID heapId) {
-    GameCommSys *commSystem;
+    GameCommSystem *commSystem;
     GameData *gameData;
     BOOL flag;
     u16 fileId;

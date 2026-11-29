@@ -32,9 +32,9 @@ enum {
 GameEventReturnCode EventFunfestMission_Callback(GameEvent *event, u32 *state, void *data) {
     GameSystem *gsys;
     Field *field;
-    GameCommSys *commSystem;
+    GameCommSystem *commSystem;
     LinkFestival *festival;
-    FestMissionEventArgs args;
+    FunfestMissionEventArgs args;
     VecFx32 position;
     s32 *positionPtr;
     GameData *gameData;

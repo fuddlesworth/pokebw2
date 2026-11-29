@@ -120,46 +120,46 @@ typedef enum {
 #define SC_MESSAGE_ARG_END 0xffff0000
 
 // The commands that the turn's flow writes, which the server then sends
-struct BtlServerCmdQueue {
+struct BattleServerCommandQueue {
     u32 writePtr;
     u32 readPtr;
     u8 buffer[BATTLE_SERVER_COMMAND_QUE_SIZE];
 };
 
-static inline void BattleServerCommandQueue_Init(BtlServerCmdQueue *queue) {
+static inline void BattleServerCommandQueue_Init(BattleServerCommandQueue *queue) {
     queue->writePtr = 0;
     queue->readPtr = 0;
 }
 
 // Fills the queue with a block of commands the server sent
-static inline void BattleServerCommandQueue_Setup(BtlServerCmdQueue *queue, const void *data, u16 size) {
+static inline void BattleServerCommandQueue_Setup(BattleServerCommandQueue *queue, const void *data, u16 size) {
     MIi_CpuCopy32(data, queue->buffer, size);
     queue->writePtr = size;
     queue->readPtr = 0;
 }
 
 // Whether every command has been read
-static inline BOOL BattleServerCommandQueue_IsEmpty(const BtlServerCmdQueue *queue) {
+static inline BOOL BattleServerCommandQueue_IsEmpty(const BattleServerCommandQueue *queue) {
     return queue->readPtr == queue->writePtr;
 }
 
-void BattleServerCommandQueue_Put(BtlServerCmdQueue *que, BattleServerCommand event, ...);
-u16 SCQUE_RESERVE_Position(BtlServerCmdQueue *que, BattleServerCommand event);
-void BattleServerCommandQueue_PutReserved(BtlServerCmdQueue *que, u32 reserve, BattleServerCommand event, ...);
-u16 BattleServerCommandQueue_Read(BtlServerCmdQueue *que, u32 *args);
-void BattleServerCommandQueue_PutByte(BtlServerCmdQueue *que, u8 value);
-u8 BattleServerCommandQueue_ReadByte(BtlServerCmdQueue *que);
-void BattleServerCommandQueue_PutMessage(BtlServerCmdQueue *que, u8 event, ...);
+void BattleServerCommandQueue_Put(BattleServerCommandQueue *que, BattleServerCommand event, ...);
+u16 SCQUE_RESERVE_Position(BattleServerCommandQueue *que, BattleServerCommand event);
+void BattleServerCommandQueue_PutReserved(BattleServerCommandQueue *que, u32 reserve, BattleServerCommand event, ...);
+u16 BattleServerCommandQueue_Read(BattleServerCommandQueue *que, u32 *args);
+void BattleServerCommandQueue_PutByte(BattleServerCommandQueue *que, u8 value);
+u8 BattleServerCommandQueue_ReadByte(BattleServerCommandQueue *que);
+void BattleServerCommandQueue_PutMessage(BattleServerCommandQueue *que, u8 event, ...);
 void BattleServerCommand_Init(void);
 
 // SC_OP_UPDATE_USED_MOVE, with its arguments' types
-static inline void BattleServerCommand_Put18(BtlServerCmdQueue *queue, u8 monId, u8 target, u8 result, u8 type,
+static inline void BattleServerCommand_Put18(BattleServerCommandQueue *queue, u8 monId, u8 target, u8 result, u8 type,
                                              u16 move, u16 selectedMove) {
     BattleServerCommandQueue_Put(queue, SC_OP_UPDATE_USED_MOVE, monId, target, result, type, move, selectedMove);
 }
 
 // SC_DAMAGE_EFFECT, with its arguments' types
-static inline void BattleServerCommand_Put54(BtlServerCmdQueue *queue, u8 monId, u8 effectiveness, u16 move) {
+static inline void BattleServerCommand_Put54(BattleServerCommandQueue *queue, u8 monId, u8 effectiveness, u16 move) {
     BattleServerCommandQueue_Put(queue, SC_DAMAGE_EFFECT, monId, effectiveness, move);
 }
 

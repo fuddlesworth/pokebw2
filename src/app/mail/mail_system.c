@@ -78,10 +78,10 @@ enum {
 typedef struct {
     u32 heapId;
     u32 padding4;
-    PMSIParam *easyChatInputParam;
+    EasyChatInputParam *easyChatInputParam;
     u32 paddingC;
     MailEdit *edit;
-    PMSData sentence;
+    EasyChatData sentence;
     GameProcManager *procManager;
 } MailProcWork;
 

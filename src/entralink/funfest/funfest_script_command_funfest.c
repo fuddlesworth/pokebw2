@@ -22,7 +22,7 @@
 BOOL ScriptCommand_Funfest_FunfestBGMReturn(VM *vm, FieldScriptEnv *env) {
     ScriptWork *scriptWork = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    FesGimmick *gimmick = Field_GetFunfestGimmick(GSYS_GetField(gsys));
+    FunfestGimmick *gimmick = Field_GetFunfestGimmick(GSYS_GetField(gsys));
     LinkFestival *festival = GSYS_GetLinkFestival(gsys);
     u32 bgm;
 
@@ -55,7 +55,7 @@ BOOL ScriptCommand_Funfest_FunfestActorDelete(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(gsys);
     u16 zoneId = GetScriptEnvZoneID(env);
     u8 actorIndex = GetActorUID(ScriptWork_GetParentActor(scriptWork)) - 0xec;
-    FesGimmick *gimmick = Field_GetFunfestGimmick(field);
+    FunfestGimmick *gimmick = Field_GetFunfestGimmick(field);
 
     if (!FunfestGimmick_IsCurrent(gimmick, 5)) {
         return TRUE;
@@ -67,7 +67,7 @@ BOOL ScriptCommand_Funfest_FunfestActorDelete(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_Funfest_FunfestGetGenericInfo(VM *vm, FieldScriptEnv *env) {
     ScriptWork *scriptWork = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    FesGimmick *gimmick = Field_GetFunfestGimmick(GSYS_GetField(gsys));
+    FunfestGimmick *gimmick = Field_GetFunfestGimmick(GSYS_GetField(gsys));
     u16 param = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
 
@@ -82,7 +82,7 @@ BOOL ScriptCommand_Funfest_FunfestGetGenericInfo(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_Funfest_FunfestGetItemExchangeInfo(VM *vm, FieldScriptEnv *env) {
     ScriptWork *scriptWork = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    FesGimmick *gimmick = Field_GetFunfestGimmick(GSYS_GetField(gsys));
+    FunfestGimmick *gimmick = Field_GetFunfestGimmick(GSYS_GetField(gsys));
     u16 firstItemSlot = ScriptReadAny(vm, env);
     u16 secondItemSlot = ScriptReadAny(vm, env);
     u16 *out0 = ScriptReadVar(vm, env);
@@ -100,7 +100,7 @@ BOOL ScriptCommand_Funfest_FunfestGetItemExchangeInfo(VM *vm, FieldScriptEnv *en
 BOOL ScriptCommand_Funfest_FunfestGetItemSaleInfo(VM *vm, FieldScriptEnv *env) {
     ScriptWork *scriptWork = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    FesGimmick *gimmick = Field_GetFunfestGimmick(GSYS_GetField(gsys));
+    FunfestGimmick *gimmick = Field_GetFunfestGimmick(GSYS_GetField(gsys));
     u16 *out0 = ScriptReadVar(vm, env);
     u16 *out1 = ScriptReadVar(vm, env);
 
@@ -115,7 +115,7 @@ BOOL ScriptCommand_Funfest_FunfestGetItemSaleInfo(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_Funfest_FunfestGetPokemonQuizInfo(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
-    FesGimmick *gimmick;
+    FunfestGimmick *gimmick;
     u16 *out0;
     u16 *out1;
     u16 *out2;
@@ -138,7 +138,7 @@ BOOL ScriptCommand_Funfest_FunfestGetPokemonQuizInfo(VM *vm, FieldScriptEnv *env
 
 BOOL ScriptCommand_Funfest_FunfestGetPokemonQuizSpecies(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
-    FesGimmick *gimmick;
+    FunfestGimmick *gimmick;
     u16 index;
     u16 *result;
 
@@ -158,7 +158,7 @@ BOOL ScriptCommand_Funfest_FunfestGetPokemonQuizSpecies(VM *vm, FieldScriptEnv *
 
 BOOL ScriptCommand_Funfest_FunfestGetPokemonQuizBogusSpecies(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
-    FesGimmick *gimmick;
+    FunfestGimmick *gimmick;
     u16 index;
     u16 *result;
 
@@ -178,7 +178,7 @@ BOOL ScriptCommand_Funfest_FunfestGetPokemonQuizBogusSpecies(VM *vm, FieldScript
 
 BOOL ScriptCommand_Funfest_IsFunfestMissionAvailable(VM *vm, FieldScriptEnv *env) {
     u16 *result;
-    FestMissionConfig *missionCfg;
+    FunfestMissionConfig *missionCfg;
 
     result = ScriptReadVar(vm, env);
     missionCfg = GetFunfestMissionCfg(GSYS_GetLinkFestival(FieldScriptEnv_GetGameSystem(env)));

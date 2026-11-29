@@ -58,9 +58,9 @@ typedef struct {
 
 // What a phenomenon starts from
 typedef struct {
-    EncountSystem *system;
+    EncounterSystem *system;
     FieldEffectEncounter *effect;
-    MMSys *actorSystem;
+    MMSystem *actorSystem;
     u32 unk0C;
     u16 x;
     u16 z;
@@ -76,7 +76,7 @@ typedef struct {
     u8 hidden;
     EncounterTaskParams params;
     u8 unk2C[8];
-    EncountSystem *system;
+    EncounterSystem *system;
 } EncounterTask;
 
 static FieldEffectEncounter *EncounterTask_Create(FieldEffects *effects, HeapID heapId, u32 kind);
@@ -255,7 +255,7 @@ static void EncounterEffect_FreeResources(FieldEffectEncounter *effect) {
 }
 
 // Start the phenomenon of the given kind on the tile, only on the grid
-FieldEffectTask *EncounterTask_Start(EncountSystem *system, FieldEffects *effects, u16 x, u16 z, fx32 height,
+FieldEffectTask *EncounterTask_Start(EncounterSystem *system, FieldEffects *effects, u16 x, u16 z, fx32 height,
                                      u32 kind) {
     Field *field = FieldEffects_GetField(effects);
     u32 effectIndex;

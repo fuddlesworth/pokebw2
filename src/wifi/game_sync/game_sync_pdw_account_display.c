@@ -43,7 +43,7 @@ typedef struct {
     u8 unk96D[3];
 } PdwAccPaletteCycle;
 
-struct PdwAccDisp {
+struct PdwAccDisplay {
     u8 unk0[8];
     PdwAccPaletteCycle cycle;
     u32 unk978;
@@ -57,13 +57,13 @@ struct PdwAccDisp {
     u8 unk9E6[0x18a];
 };
 
-static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp);
+static void PdwAccDisplay_CreateBGs(PdwAccDisplay *disp);
 static inline void PdwAccDisplay_CreateBG7(void);
 static inline void PdwAccDisplay_CreateBG6(void);
 static void PdwAccDisplay_VBlank(TCB *task, void *work);
-static void PdwAccDisplay_LoadGraphics(PdwAccDisp *disp);
+static void PdwAccDisplay_LoadGraphics(PdwAccDisplay *disp);
 static void PdwAccDisplay_CyclePalette(TCB *task, void *work);
-static void PdwAccDisplay_DeleteActors(PdwAccDisp *disp);
+static void PdwAccDisplay_DeleteActors(PdwAccDisplay *disp);
 
 static BGSystemVRAMConfig sPdwAccVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -73,8 +73,8 @@ static BGSystemVRAMConfig sPdwAccVRAMConfig = {
 
 static BGSystemLCDConfig sPdwAccLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-PdwAccDisp *PdwAccDisplay_Create(HeapID heapId) {
-    PdwAccDisp *disp = GFL_HeapAllocate(heapId, sizeof(PdwAccDisp), TRUE, "pdwacc_disp.c", 201);
+PdwAccDisplay *PdwAccDisplay_Create(HeapID heapId) {
+    PdwAccDisplay *disp = GFL_HeapAllocate(heapId, sizeof(PdwAccDisplay), TRUE, "pdwacc_disp.c", 201);
 
     disp->heapId = heapId;
     GFL_OvlLoad(OVERLAY_APP_UI);
@@ -96,11 +96,11 @@ PdwAccDisp *PdwAccDisplay_Create(HeapID heapId) {
     return disp;
 }
 
-void PdwAccDisplay_Main(PdwAccDisp *disp) {
+void PdwAccDisplay_Main(PdwAccDisplay *disp) {
     CellActorSystem_Draw();
 }
 
-void PdwAccDisplay_Free(PdwAccDisp *disp) {
+void PdwAccDisplay_Free(PdwAccDisplay *disp) {
     int i;
 
     PdwAccDisplay_DeleteActors(disp);
@@ -140,7 +140,7 @@ void PdwAccDisplay_Free(PdwAccDisp *disp) {
     GFL_OvlUnload(OVERLAY_APP_UI);
 }
 
-static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp) {
+static void PdwAccDisplay_CreateBGs(PdwAccDisplay *disp) {
     {
         BGSetup setup = {
             0,
@@ -373,7 +373,7 @@ static inline void PdwAccDisplay_InitCycle(PdwAccPaletteCycle *cycle, ArcTool *a
     cycle->scrollBg = 0;
 }
 
-static void PdwAccDisplay_LoadGraphics(PdwAccDisp *disp) {
+static void PdwAccDisplay_LoadGraphics(PdwAccDisplay *disp) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PDWACC, disp->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_SUB_BG, 0, 0, disp->heapId);
@@ -405,7 +405,7 @@ static void PdwAccDisplay_CyclePalette(TCB *task, void *work) {
     }
 }
 
-static void PdwAccDisplay_DeleteActors(PdwAccDisp *disp) {
+static void PdwAccDisplay_DeleteActors(PdwAccDisplay *disp) {
     int i;
 
     for (i = 0; i < PDW_ACCOUNT_DISPLAY_ACTOR_COUNT; i++) {

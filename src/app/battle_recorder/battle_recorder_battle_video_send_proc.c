@@ -26,11 +26,11 @@
 
 typedef struct {
     PrintQueue *que;
-    BrSeq *seq;
+    BattleRecorderSequence *seq;
     u16 heapId;
-    BrMsgWin *text;
+    BattleRecorderMessageWindow *text;
     // For the main and the sub screen
-    BrBallEffect *ballEffect[2];
+    BattleRecorderBallEffect *ballEffect[2];
     BattleRecorderBattleVideoSendProcParam *p_param;
     u32 cnt;
 } BattleRecorderBattleVideoSendWork;
@@ -38,9 +38,12 @@ typedef struct {
 static BOOL BattleRecorderBattleVideoSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoSend_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoSend_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderBattleVideoSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoSend_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderBattleVideoSend_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBattleVideoSend_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs);
+static void BattleRecorderBattleVideoSend_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs);
+static void BattleRecorderBattleVideoSend_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs);
 
 const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_SEND_PROC_FUNCTIONS = {
     BattleRecorderBattleVideoSend_ProcInit,
@@ -113,7 +116,8 @@ static BOOL BattleRecorderBattleVideoSend_ProcMain(GameProc *proc, u32 *state, v
     return FALSE;
 }
 
-static void BattleRecorderBattleVideoSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoSend_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                         void *p_work_adrs) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
@@ -138,7 +142,8 @@ static void BattleRecorderBattleVideoSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_
     }
 }
 
-static void BattleRecorderBattleVideoSend_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoSend_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                          void *p_work_adrs) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -165,7 +170,8 @@ static void BattleRecorderBattleVideoSend_SequenceFadeOut(BrSeq *p_seqwk, u32 *p
 }
 
 // Loads the player's video, uploads it and shows the result until the screen is touched
-static void BattleRecorderBattleVideoSend_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+static void BattleRecorderBattleVideoSend_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
+                                                       void *p_work_adrs) {
     enum {
         SEQUENCE_LOAD,
         SEQUENCE_UPLOAD_START,
@@ -205,10 +211,10 @@ static void BattleRecorderBattleVideoSend_SequenceMain(BrSeq *p_seqwk, u32 *p_se
 
                 if (ret == BATTLE_RECORDER_NET_RESULT_NONE) {
                     if (BattleRecorderNet_GetUploadVideoNumber(p_work->p_param->net, &number)) {
-                        MsgData *msg = BattleRecorderResource_GetMessageData(p_work->p_param->res);
+                        MessageData *msg = BattleRecorderResource_GetMessageData(p_work->p_param->res);
                         WordSet *wordSet = BattleRecorderResource_GetWordSet(p_work->p_param->res);
-                        StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, 0x14e);
-                        StrBuf *str = GFL_StringBufCreate(0x80, HEAPID_TAIL(HEAPID_BATTLE_RECORDER_SYSTEM));
+                        StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg, 0x14e);
+                        StringBuf *str = GFL_StringBufCreate(0x80, HEAPID_TAIL(HEAPID_BATTLE_RECORDER_SYSTEM));
                         // The video's number, in blocks of five digits
                         u64 high = number / 100000;
 

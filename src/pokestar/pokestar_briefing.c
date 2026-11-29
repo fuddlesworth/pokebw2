@@ -210,20 +210,20 @@ typedef struct {
 } PokestarBriefingSystem;
 
 typedef struct {
-    BmpWin *windows[WINDOW_COUNT];
+    BmpWindow *windows[WINDOW_COUNT];
     u32 unk90;
     PrintWindow printWindows[WINDOW_COUNT];
     u32 unk1B4;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *messageData;
+    MessageData *messageData;
     WordSet *wordSet;
     // The briefing's line and the next one, by turns
-    StrBuf *lines[2];
+    StringBuf *lines[2];
     // What a message with nothing to show reads
-    StrBuf *empty;
-    StrBuf *unusedCreditsText;
-    StrBuf *credits[CREDIT_COUNT];
+    StringBuf *empty;
+    StringBuf *unusedCreditsText;
+    StringBuf *credits[CREDIT_COUNT];
     u32 unk268[2];
     s32 alpha;
     // The briefing's line
@@ -237,8 +237,8 @@ typedef struct {
     u32 unk288;
     // The height of the credits, in tiles
     s32 height;
-    PokeParty *playerParty;
-    PokeParty *enemyParty;
+    PokemonParty *playerParty;
+    PokemonParty *enemyParty;
     // How many lines of text each line of the briefing has
     u8 lineHeights[LINE_COUNT];
     // Whether the player's role and the actor's swapped places in the credits
@@ -357,14 +357,15 @@ static void PokestarBriefingText_LoadBriefing(PokestarBriefingText *text, s32 mo
 static void PokestarBriefingText_FreeBriefing(PokestarBriefingText *text);
 static void PokestarBriefingText_SwapCredits(PokestarBriefingText *text, s32 a, s32 b);
 static void PokestarBriefingText_SetStar(PokestarBriefingText *text, s32 level, s32 starLevel);
-static StrBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, HeapID heapId);
+static StringBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, HeapID heapId);
 static void PokestarBriefing_LoadCredits(PokestarBriefingParam *param, PokestarBriefingText *text, s32 movie,
                                          HeapID heapId);
 static void PokestarBriefingText_FreeCredits(PokestarBriefingText *text);
 static void PokestarBriefingText_CreateBriefingWindows(PokestarBriefingText *text, HeapID heapId);
 static void PokestarBriefingText_FreeBriefingWindows(PokestarBriefingText *text);
-static void PokestarBriefingText_Print(PokestarBriefingText *text, s32 window, StrBuf *stringBuffer, u32 rightAligned);
-static StrBuf *PokestarBriefingText_GetCredit(PokestarBriefingText *text, u32 line);
+static void PokestarBriefingText_Print(PokestarBriefingText *text, s32 window, StringBuf *stringBuffer,
+                                       u32 rightAligned);
+static StringBuf *PokestarBriefingText_GetCredit(PokestarBriefingText *text, u32 line);
 static void PokestarBriefingText_PrintCredit(PokestarBriefingText *text, s32 window, u32 line, u32 rightAligned,
                                              HeapID heapId);
 static void PokestarBriefingText_CreateCreditsWindows(PokestarBriefingText *text, HeapID heapId, u32 layout);
@@ -403,7 +404,7 @@ static s32 PokestarBriefingAudience_PickPattern(PokestarBriefingAudience *audien
 static u32 PokestarBriefingAudience_Random(PokestarBriefingAudience *audience, u32 max);
 static void PokestarBriefing_UpdateAudience(PokestarBriefingWork *work);
 static void PokestarBriefing_RunCredits(PokestarBriefingWork *work);
-static void PokestarBriefing_React(PokestarBriefingWork *work, BtlSetup *setup);
+static void PokestarBriefing_React(PokestarBriefingWork *work, BattleSetup *setup);
 static void PokestarBriefing_CheckCreditsEnd(PokestarBriefingWork *work);
 static void PokestarBriefingText_ShowCreditsWindows(PokestarBriefingText *text);
 static void PokestarBriefing_ScrollCredits(PokestarBriefingWork *work, s32 scroll, u32 layout, HeapID heapId);
@@ -1403,7 +1404,7 @@ static void PokestarBriefingText_FreeBriefing(PokestarBriefingText *text) {
 }
 
 static void PokestarBriefingText_SwapCredits(PokestarBriefingText *text, s32 a, s32 b) {
-    StrBuf *stringBuffer = text->credits[a];
+    StringBuf *stringBuffer = text->credits[a];
 
     text->credits[a] = text->credits[b];
     text->credits[b] = stringBuffer;
@@ -1429,15 +1430,15 @@ static void PokestarBriefingText_SetStar(PokestarBriefingText *text, s32 level, 
 }
 
 // The name that the credits give the player: the player's own, or an actor's in the last movie
-static StrBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, HeapID heapId) {
-    StrBuf *name;
+static StringBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, HeapID heapId) {
+    StringBuf *name;
 
     if (param->movie < MOVIE_NO_PLAYER) {
         name = copyTrainerNameToNewStringBuffer(param->playerInfo->name, heapId);
     } else {
-        MsgData *messageData =
+        MessageData *messageData =
             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
-        StrBuf *compressed;
+        StringBuf *compressed;
 
         name = GFL_StringBufCreate(16, heapId);
         compressed = GFL_MessageDataLoadStringBufferNew(messageData, PokewoodCastNames_Text_PopRoxie);
@@ -1451,13 +1452,13 @@ static StrBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, H
 static void PokestarBriefing_LoadCredits(PokestarBriefingParam *param, PokestarBriefingText *text, s32 movie,
                                          HeapID heapId) {
     u32 sex = getTrainerGender(param->playerInfo);
-    PokewoodSave *save = PokestarSave_Get(param->gameData);
+    PokestarSave *save = PokestarSave_Get(param->gameData);
     s32 i;
     s32 starLevel;
-    MsgData *messageData;
+    MessageData *messageData;
     s32 actorName2;
     s32 actorName;
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     PokestarBriefingMovieFile *file;
 
     text->messageData =
@@ -1561,7 +1562,8 @@ static void PokestarBriefingText_FreeBriefingWindows(PokestarBriefingText *text)
 }
 
 // Prints a string in a window, from its left or ending at the middle of the screen
-static void PokestarBriefingText_Print(PokestarBriefingText *text, s32 window, StrBuf *stringBuffer, u32 rightAligned) {
+static void PokestarBriefingText_Print(PokestarBriefingText *text, s32 window, StringBuf *stringBuffer,
+                                       u32 rightAligned) {
     s32 x = 0;
 
     if (rightAligned == TRUE) {
@@ -1572,9 +1574,9 @@ static void PokestarBriefingText_Print(PokestarBriefingText *text, s32 window, S
 }
 
 // The string of a line of the credits, or NULL if it has none
-static StrBuf *PokestarBriefingText_GetCredit(PokestarBriefingText *text, u32 line) {
+static StringBuf *PokestarBriefingText_GetCredit(PokestarBriefingText *text, u32 line) {
     u32 source = sPokestarBriefingCreditSources[line];
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     int slot;
 
     switch (source) {
@@ -1627,7 +1629,7 @@ static StrBuf *PokestarBriefingText_GetCredit(PokestarBriefingText *text, u32 li
 
 static void PokestarBriefingText_PrintCredit(PokestarBriefingText *text, s32 window, u32 line, u32 rightAligned,
                                              HeapID heapId) {
-    StrBuf *stringBuffer = PokestarBriefingText_GetCredit(text, line);
+    StringBuf *stringBuffer = PokestarBriefingText_GetCredit(text, line);
 
     if (stringBuffer != NULL) {
         PokestarBriefingText_Print(text, window, stringBuffer, rightAligned);
@@ -1844,7 +1846,7 @@ static void PokestarBriefing_SetCreditsWindow(u32 side) {
 
 // Prints a line of the briefing in the middle of its window
 static void PokestarBriefingText_PrintLine(PokestarBriefingText *text, s32 line, u32 sex) {
-    StrBuf *stringBuffer;
+    StringBuf *stringBuffer;
     u8 height;
 
     if (sex == GENDER_MALE) {
@@ -1864,7 +1866,7 @@ static void PokestarBriefingText_CountLines(PokestarBriefingText *text, u32 sex)
     s32 i;
 
     for (i = 0; i < LINE_COUNT; i++) {
-        StrBuf *stringBuffer;
+        StringBuf *stringBuffer;
 
         if (sex == GENDER_MALE) {
             stringBuffer = GFL_MessageDataLoadStringBufferNew(text->messageData, i);
@@ -2219,7 +2221,7 @@ static void PokestarBriefing_RunCredits(PokestarBriefingWork *work) {
 }
 
 // Has the audience react to how the movie's battle went
-static void PokestarBriefing_React(PokestarBriefingWork *work, BtlSetup *setup) {
+static void PokestarBriefing_React(PokestarBriefingWork *work, BattleSetup *setup) {
     u32 result = STUDIO_ENDING_FLOP;
 
     if (setup != NULL) {

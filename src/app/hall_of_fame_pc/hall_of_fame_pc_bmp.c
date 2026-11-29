@@ -55,13 +55,14 @@ void HallOfFamePCBmp_PutTitle(HallOfFamePCWork *work) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window), 0);
 
     if (work->param->mode == HALL_OF_FAME_PC_MODE_FIRST_CLEAR) {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_CompletedFirstAdventure);
+        StringBuf *str =
+            GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_CompletedFirstAdventure);
 
         PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE], work->printQueue, 0, 0, str, work->font,
                            HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
         GFL_StringBufFree(str);
     } else {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_HallFameNo);
+        StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_HallFameNo);
 
         WordSetNumber(work->wordSet, 0, team->number, 4, 0, TRUE);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, str);
@@ -71,7 +72,7 @@ void HallOfFamePCBmp_PutTitle(HallOfFamePCWork *work) {
     }
 
     {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_20);
+        StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_20);
 
         WordSetNumber(work->wordSet, 0, team->date.year, 2, 2, TRUE);
         WordSetNumber(work->wordSet, 1, team->date.month, 2, 2, TRUE);
@@ -87,7 +88,7 @@ void HallOfFamePCBmp_PutTitle(HallOfFamePCWork *work) {
 }
 
 void HallOfFamePCBmp_PutPage(HallOfFamePCWork *work) {
-    StrBuf *str;
+    StringBuf *str;
     u8 slashWidth;
     u8 x;
 
@@ -120,7 +121,7 @@ void HallOfFamePCBmp_PutPage(HallOfFamePCWork *work) {
 
 void HallOfFamePCBmp_PutPokemonInfo(HallOfFamePCWork *work) {
     HallOfFamePokemon *pokemon = &work->teams[work->page].pokemon[work->pokemonPosition];
-    StrBuf *str;
+    StringBuf *str;
     u32 i;
     u32 width;
 

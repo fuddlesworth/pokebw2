@@ -356,7 +356,7 @@ static void FieldSurfTCB_Callback(TCB *tcb, void *work) {
     s16 gx;
     s16 gz;
     FieldEffectTask *task;
-    EncountSystem *encounter;
+    EncounterSystem *encounter;
 
     switch (surf->state) {
     case SURF_STATE_START:
@@ -753,7 +753,7 @@ static void FieldWaterfallTCB_Callback(TCB *tcb, void *work) {
 
 static FieldActor *FieldPlayerGrid_FindFrontActor(FieldPlayerGrid *grid, u16 dir) {
     FieldActor *player = FieldPlayerGrid_GetPlayerActor(grid);
-    MMSys *system = GetActorMModelSystem(player);
+    MMSystem *system = GetActorMModelSystem(player);
     int x = GetGPositionX(player) + GetDirectionVectorCompX(dir);
     int z = GetGPositionZ(player) + GetDirectionVectorCompZ(dir);
 

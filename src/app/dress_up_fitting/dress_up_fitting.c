@@ -174,9 +174,9 @@ struct DressUpFittingWork {
     CellActor *hand;
     // The palettes, characters and cells of the actors
     u32 cellActorResource[9];
-    MusPokeDrawSys *pokemonSystem;
+    MusicalPokemonDrawSystem *pokemonSystem;
     MusicalPokemonDraw *pokemon;
-    MusItemDrawSys *itemSystem;
+    MusicalItemDrawSystem *itemSystem;
     G3DCamera *camera;
     BillboardActorScene *billboardActor;
     CellActor *sparkles[8];
@@ -192,12 +192,12 @@ struct DressUpFittingWork {
     BOOL printing;
     BOOL messagePhase;
     u16 messageItemId;
-    MsgData *dressMessage;
-    MsgData *itemMessage;
-    MsgData *categoryMessage;
+    MessageData *dressMessage;
+    MessageData *itemMessage;
+    MessageData *categoryMessage;
     Font *font;
     PrintQueue *printQueue;
-    BmpWin *bmpWindow;
+    BmpWindow *bmpWindow;
 };
 
 static void DressUpFitting_VBlank(TCB *tcb, void *data);
@@ -2426,12 +2426,12 @@ static void DressUpFitting_FreeMessages(DressUpFittingWork *work) {
 }
 
 static void DressUpFitting_PrintMessage(DressUpFittingWork *work, u32 messageId, WordSet *wordSet) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->dressMessage, messageId);
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->dressMessage, messageId);
 
     PrintQueue_Clear(work->printQueue);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->bmpWindow), 15);
     if (wordSet != NULL) {
-        StrBuf *formatted = GFL_StringBufCreate(128, work->heapId);
+        StringBuf *formatted = GFL_StringBufCreate(128, work->heapId);
 
         GFL_WordSetFormatStringBuffer(wordSet, formatted, str);
         GFL_StringBufFree(str);
@@ -2456,9 +2456,9 @@ static void DressUpFitting_PrintItemName(DressUpFittingWork *work, DressUpFittin
     DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(node);
     s32 category = MusicalItemData_GetCategory(items, entry->itemId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    StrBuf *itemName =
+    StringBuf *itemName =
         GFL_MessageDataLoadStringBufferNew(work->itemMessage, entry->itemId + MusicalPropNames_Text_PinkBarrette);
-    StrBuf *categoryName;
+    StringBuf *categoryName;
 
     category += MusicalInfoWords_Text_Ear;
     categoryName = GFL_MessageDataLoadStringBufferNew(work->categoryMessage, category);
@@ -2473,7 +2473,7 @@ static void DressUpFitting_PrintItemName(DressUpFittingWork *work, DressUpFittin
 static void DressUpFitting_PrintCategory(DressUpFittingWork *work, s32 category) {
     u32 messageId;
     WordSet *wordSet;
-    StrBuf *name;
+    StringBuf *name;
 
     if (category == DRESS_UP_FITTING_CATEGORY_ORIGINAL) {
         DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_OrderPropsRestoredOriginal, NULL);

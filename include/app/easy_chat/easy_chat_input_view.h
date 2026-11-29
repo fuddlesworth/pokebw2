@@ -58,35 +58,39 @@ typedef struct {
     u32 cellAnims;
 } EasyChatInputViewObjResource;
 
-PMSInputView *EasyChatInputView_Create(const PMSInputWork *mwk, const PMSInputData *dwk);
-void EasyChatInputView_Delete(PMSInputView *vwk);
+EasyChatInputView *EasyChatInputView_Create(const EasyChatInputWork *mwk, const EasyChatInputData *dwk);
+void EasyChatInputView_Delete(EasyChatInputView *vwk);
 TCB *EasyChatInputView_AddVTask(TCBFunction func, void *work, u32 priority);
-void EasyChatInputView_SetCommand(PMSInputView *vwk, int cmd);
-BOOL EasyChatInputView_WaitCommandAll(PMSInputView *vwk);
-BOOL EasyChatInputView_WaitCommand(PMSInputView *vwk, int cmd);
-u32 EasyChatInputView_GetSentenceEditPositionMax(PMSInputView *vwk);
-u16 EasyChatInputView_GetSentenceWord(PMSInputView *vwk, u32 index);
-void EasyChatInputView_GetSentenceWordArea(PMSInputView *vwk, TouchRect *rect, u8 index);
+void EasyChatInputView_SetCommand(EasyChatInputView *vwk, int cmd);
+BOOL EasyChatInputView_WaitCommandAll(EasyChatInputView *vwk);
+BOOL EasyChatInputView_WaitCommand(EasyChatInputView *vwk, int cmd);
+u32 EasyChatInputView_GetSentenceEditPositionMax(EasyChatInputView *vwk);
+u16 EasyChatInputView_GetSentenceWord(EasyChatInputView *vwk, u32 index);
+void EasyChatInputView_GetSentenceWordArea(EasyChatInputView *vwk, TouchRect *rect, u8 index);
 // Returns 1 when the edit button flash ends, otherwise -1.
-int EasyChatInputView_GetButtonFlashResult(PMSInputView *vwk);
-void EasyChatInputView_SetSentenceArrow(PMSInputView *vwk, u32 which);
-PMSIVMenu *EasyChatInputView_GetMenu(PMSInputView *vwk);
-CellActorUnit *EasyChatInputView_GetActorUnit(PMSInputView *vwk);
-Font *EasyChatInputView_GetFont(PMSInputView *vwk);
-PrintQueue *EasyChatInputView_GetPrintQueue(PMSInputView *vwk);
-void EasyChatInputView_GetObjResource2(PMSInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd);
+int EasyChatInputView_GetButtonFlashResult(EasyChatInputView *vwk);
+void EasyChatInputView_SetSentenceArrow(EasyChatInputView *vwk, u32 which);
+EasyChatInputViewMenu *EasyChatInputView_GetMenu(EasyChatInputView *vwk);
+CellActorUnit *EasyChatInputView_GetActorUnit(EasyChatInputView *vwk);
+Font *EasyChatInputView_GetFont(EasyChatInputView *vwk);
+PrintQueue *EasyChatInputView_GetPrintQueue(EasyChatInputView *vwk);
+void EasyChatInputView_GetObjResource2(EasyChatInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd);
 // The resources of a screen's OBJ graphics. bgPriority is not used
-void EasyChatInputView_GetObjResource(PMSInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd, u32 bgPriority);
-CellActor *EasyChatInputView_AddActor(PMSInputView *vwk, const EasyChatInputViewObjResource *res, u32 x, u32 y,
+void EasyChatInputView_GetObjResource(EasyChatInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd,
+                                      u32 bgPriority);
+CellActor *EasyChatInputView_AddActor(EasyChatInputView *vwk, const EasyChatInputViewObjResource *res, u32 x, u32 y,
                                       u32 priority, int drawArea);
-int EasyChatInputView_GetWordWindowScrollDirection(PMSInputView *vwk, u32 unused, u32 pos);
-void EasyChatInputView_SetWordWindowScrollBarY(PMSInputView *vwk, u32 y);
-u32 EasyChatInputView_GetWordWindowScrollBarPosition(PMSInputView *vwk, u32 count);
+int EasyChatInputView_GetWordWindowScrollDirection(EasyChatInputView *vwk, u32 unused, u32 pos);
+void EasyChatInputView_SetWordWindowScrollBarY(EasyChatInputView *vwk, u32 y);
+u32 EasyChatInputView_GetWordWindowScrollBarPosition(EasyChatInputView *vwk, u32 count);
 // Loads the lower screen's background, the one with the category buttons or the plain one
-void EasyChatInputView_SetLowerScreen(PMSInputView *vwk, BOOL categories);
-void EasyChatInputView_ChangeKTEditArea(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk);
-void EasyChatInputView_ChangeKTCategory(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk);
-void EasyChatInputView_ChangeKTWordWindow(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk);
+void EasyChatInputView_SetLowerScreen(EasyChatInputView *vwk, BOOL categories);
+void EasyChatInputView_ChangeKTEditArea(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                        const EasyChatInputData *dwk);
+void EasyChatInputView_ChangeKTCategory(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                        const EasyChatInputData *dwk);
+void EasyChatInputView_ChangeKTWordWindow(EasyChatInputView *vwk, const EasyChatInputWork *mwk,
+                                          const EasyChatInputData *dwk);
 
 // The flash-result provider returns only these two values; 0 is not produced.
 enum {

@@ -53,7 +53,7 @@ typedef struct {
 typedef struct {
     u32 unk00;
     GameData *gameData;
-    PokeParty *party;
+    PokemonParty *party;
     SaveControl *save;
     GameRecords *records;
     u32 spinTradeStarted;
@@ -72,8 +72,8 @@ static BOOL UnionOneself_SetNextStepIfRunning(UnionSystem *unisys, u32 step);
 static u32 UnionOneself_GetRegulationFile(u32 activity);
 static BOOL UnionOneself_HasWonderLauncher(u32 activity);
 static BOOL UnionOneself_IsBattleActivity(u32 activity);
-static PokeParty *UnionOneself_CreateBoxParty(UnionSystem *unisys);
-static void UnionOneself_FreeBoxParty(PokeParty *party);
+static PokemonParty *UnionOneself_CreateBoxParty(UnionSystem *unisys);
+static void UnionOneself_FreeBoxParty(PokemonParty *party);
 static void UnionOneself_SetRegulation(UnionSystem *unisys, u32 activity);
 static u32 UnionOneself_CheckPartyRegulation(UnionSystem *unisys, u32 *result);
 static u32 UnionOneself_CheckBoxRegulation(UnionSystem *unisys, u32 *result);
@@ -335,7 +335,7 @@ static BOOL UnionOneself_IsBattleActivity(u32 activity) {
     return TRUE;
 }
 
-static PokeParty *UnionOneself_CreateBoxParty(UnionSystem *unisys) {
+static PokemonParty *UnionOneself_CreateBoxParty(UnionSystem *unisys) {
     BattleBoxSave *battleBox = getBattleBox(GameData_GetSaveControl(unisys->param->gameData));
 
     if (BattleBoxSave_HasPkm(battleBox) == FALSE) {
@@ -344,7 +344,7 @@ static PokeParty *UnionOneself_CreateBoxParty(UnionSystem *unisys) {
     return convertBoxedPokemonSetToParty(battleBox, HEAPID_UNION);
 }
 
-static void UnionOneself_FreeBoxParty(PokeParty *party) {
+static void UnionOneself_FreeBoxParty(PokemonParty *party) {
     GFL_ASSERT(party != NULL);
     GFL_HeapFree(party);
 }
@@ -364,7 +364,7 @@ static u32 UnionOneself_CheckPartyRegulation(UnionSystem *unisys, u32 *result) {
 }
 
 static u32 UnionOneself_CheckBoxRegulation(UnionSystem *unisys, u32 *result) {
-    PokeParty *party = UnionOneself_CreateBoxParty(unisys);
+    PokemonParty *party = UnionOneself_CreateBoxParty(unisys);
     u32 ret;
 
     *result = 0;
@@ -428,7 +428,7 @@ static BOOL UnionOneself_StepIdleBegin(UnionSystem *unisys, UnionSelf *situ, Fie
 
 static BOOL UnionOneself_StepIdleRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
     FieldPlayer *player = Field_GetPlayer(field);
-    MMSys *actorSystem = Field_GetActorSystem(field);
+    MMSystem *actorSystem = Field_GetActorSystem(field);
     s16 x, y, z;
 
     if (UnionOneself_CheckNetError(unisys) == TRUE) {
@@ -564,7 +564,7 @@ enum {
 
 static BOOL UnionOneself_StepGreeting(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
     EasyChatSelectParam *param;
-    PMSData *result;
+    EasyChatData *result;
 
     switch (*seq) {
     case UNION_ONESELF_GREETING_SEQUENCE_START_SELECT:
@@ -893,7 +893,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepParentRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    PokeParty *party;
+    PokemonParty *party;
     int choice;
 
     if (UnionOneself_CheckNetError(unisys) == TRUE) {
@@ -1074,7 +1074,7 @@ enum {
 
 static BOOL UnionOneself_StepOfferParty(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
     BOOL yes;
-    PokeParty *party;
+    PokemonParty *party;
 
     if (UnionOneself_CheckNetError(unisys) == TRUE) {
         return TRUE;
@@ -1567,7 +1567,7 @@ static BOOL UnionOneself_StepAnswerRun(UnionSystem *unisys, UnionSelf *situ, Fie
                                                 UnionMessage_GetDrawAcceptMessage(situ->mycomm.target->beacon.gender));
                     break;
                 case UNION_ACTIVITY_SPIN_TRADE: {
-                    PokeParty *party = GameData_GetParty(unisys->param->gameData);
+                    PokemonParty *party = GameData_GetParty(unisys->param->gameData);
 
                     if (countSanityEggsInParty(party) > 0) {
                         UnionMessage_CreateAndPrint(
@@ -2908,7 +2908,7 @@ static BOOL UnionOneself_StepPartySendRun(UnionSystem *unisys, UnionSelf *situ, 
             PokemonParty_Copy(GameData_GetParty(unisys->param->gameData), clsys->party[netId]);
             break;
         case 1: {
-            PokeParty *boxParty = UnionOneself_CreateBoxParty(unisys);
+            PokemonParty *boxParty = UnionOneself_CreateBoxParty(unisys);
 
             PokemonParty_Copy(boxParty, clsys->party[netId]);
             UnionOneself_FreeBoxParty(boxParty);

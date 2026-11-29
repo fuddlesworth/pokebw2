@@ -306,16 +306,16 @@ typedef struct {
 struct CommEntryMenu {
     Field *field;
     WordSet *wordSet;
-    MsgData *messageData;
+    MessageData *messageData;
     // The members' names and the title above them
-    MoneyWin *membersWindow;
-    MoneyWin *titleWindow;
-    FieldMsgWin *messageWindow;
-    StrBuf *messageBuf;
-    StrBuf *memberFmt;
-    StrBuf *memberBuf;
-    StrBuf *countFmt;
-    StrBuf *countBuf;
+    MoneyWindow *membersWindow;
+    MoneyWindow *titleWindow;
+    FieldMessageWindow *messageWindow;
+    StringBuf *messageBuf;
+    StringBuf *memberFmt;
+    StringBuf *memberBuf;
+    StringBuf *countFmt;
+    StringBuf *countBuf;
     u32 result;
     PlayerInfo self;
     CommEntryMember members[COMM_ENTRY_MEMBER_MAX];
@@ -516,7 +516,7 @@ static const NetCommand sCommEntryNetCommands[] = {
 
 CommEntryMenu *CommEntryMenu_Create(const PlayerInfo *info, Field *field, u32 minCount, u32 maxCount, HeapID heapId,
                                     u32 kind, u32 mode, const u8 *mac) {
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
     CommEntryMenu *menu = GFL_HeapAllocate(heapId, sizeof(CommEntryMenu), TRUE, "comm_entry_menu.c", 377);
 
     menu->wordSet = GFL_WordSetSystemCreateDefault(heapId);
@@ -1536,7 +1536,7 @@ static BOOL CommEntryMenu_IsIdle(CommEntryMenu *menu) {
 }
 
 static void CommEntryMenu_CreateWindows(CommEntryMenu *menu) {
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(menu->field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(menu->field);
     s16 bottom = 16;
 
     if (menu->kind != COMM_ENTRY_MENU_LEADER) {
@@ -1548,7 +1548,7 @@ static void CommEntryMenu_CreateWindows(CommEntryMenu *menu) {
 }
 
 static void CommEntryMenu_FreeWindows(CommEntryMenu *menu) {
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(menu->field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(menu->field);
 
     if (menu->titleWindow != NULL) {
         MessageBGPrinter_DeleteMessageWindow(menu->titleWindow);
@@ -1623,7 +1623,7 @@ static void CommEntryMenu_DrawMemberList(CommEntryMenu *menu) {
 static void CommEntryMenu_PrintMessage(CommEntryMenu *menu, int messageId) {
     if (messageId != CommunicationEntryMenu_Text_AwaitingParticipatingMembersB ||
         menu->lastMessage != CommunicationEntryMenu_Text_AwaitingParticipatingMembersB) {
-        StrBuf *str;
+        StringBuf *str;
 
         menu->lastMessage = messageId;
         str = GFL_MessageDataLoadStringBufferNew(menu->messageData, messageId);
@@ -1685,7 +1685,7 @@ static void CommEntryMenu_SetMemberList(CommEntryMenu *menu, const CommEntryMemb
 }
 
 static void CommEntryMenu_CreateLeaderList(CommEntryMenu *menu) {
-    FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(menu->field);
+    FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(menu->field);
 
     menu->list.options = InitListMenuOptionHeap(COMM_ENTRY_LEADER_MAX, menu->heapId);
     CommEntryMenu_BuildLeaderOptions(menu);
@@ -1899,10 +1899,10 @@ static void CommEntryMenu_RemoveLeader(CommEntryMenu *menu, int index) {
 // Builds the list's options: a numbered row for each leader, with its name and ID, or empty
 static void CommEntryMenu_BuildLeaderOptions(CommEntryMenu *menu) {
     u16 eom = GFL_StringBufGetTerminator();
-    StrBuf *line;
-    StrBuf *emptyFmt;
-    StrBuf *leaderFmt;
-    StrBuf *empty;
+    StringBuf *line;
+    StringBuf *emptyFmt;
+    StringBuf *leaderFmt;
+    StringBuf *empty;
     int i;
 
     if (menu->list.optionsBuilt == TRUE) {

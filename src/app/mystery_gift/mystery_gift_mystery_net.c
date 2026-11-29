@@ -113,7 +113,7 @@ typedef struct {
 
 struct MysteryNet {
     MysteryNetSequence seq;
-    WihDwcWork *wifiWork;
+    WirelessScanDwcWork *wifiWork;
     u8 info[0x20];
     u8 unk34[0x20];
     u32 beaconFlags;

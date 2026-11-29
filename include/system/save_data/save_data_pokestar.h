@@ -7,7 +7,7 @@
 #include "system/battle/battle_record.h"
 #include <stddef.h>
 
-// Pokéstar Studios, which the game calls Pokewood. Its progress is save block 0x47 (PokewoodSave), and the movies
+// Pokéstar Studios, which the game calls Pokewood. Its progress is save block 0x47 (PokestarSave), and the movies
 // downloaded into it are extra save data, which the Pokewood block is loaded from
 
 // The number of movies. Each of the save's flag lists has a flag for each
@@ -27,7 +27,7 @@ typedef struct {
     u8 padding13;
 } PokestarRecord;
 
-// BtlSetup fields that only Pokéstar Studios' block keeps
+// BattleSetup fields that only Pokéstar Studios' block keeps
 typedef struct {
     u32 movie;
     u32 ending;
@@ -93,7 +93,7 @@ enum {
 #define POKESTAR_LAST_SERIES_COUNT 4
 
 // Block 0x47 (pokewood_savedata.c, a descriptive name)
-struct PokewoodSave {
+struct PokestarSave {
     // Flag list 0, the movies that can be filmed
     u32 unlockedMovies[POKESTAR_FLAG_WORDS];
     // Flag list 1, the movies that have been filmed
@@ -118,37 +118,37 @@ struct PokewoodSave {
 
 // The block's size and its initial state
 u32 PokestarSave_GetSize(void);
-void PokestarSave_Init(PokewoodSave *save);
-PokewoodSave *PokestarSave_Get(GameData *gameData);
+void PokestarSave_Init(PokestarSave *save);
+PokestarSave *PokestarSave_Get(GameData *gameData);
 // Flag lists 0 to 6 of the save, with a flag for each movie
-BOOL PokestarSave_CheckFlag(PokewoodSave *save, u32 list, u32 movie);
-void PokestarSave_SetFlag(PokewoodSave *save, u32 list, u32 movie);
+BOOL PokestarSave_CheckFlag(PokestarSave *save, u32 list, u32 movie);
+void PokestarSave_SetFlag(PokestarSave *save, u32 list, u32 movie);
 // PokestarSave_CheckFlag for list 0, whether a movie is unlocked, and for list 1, whether it has been filmed
-BOOL PokestarSave_IsMovieUnlocked(PokewoodSave *save, u32 movie);
-BOOL PokestarSave_IsMovieFilmed(PokewoodSave *save, u32 movie);
+BOOL PokestarSave_IsMovieUnlocked(PokestarSave *save, u32 movie);
+BOOL PokestarSave_IsMovieFilmed(PokestarSave *save, u32 movie);
 // PokestarSave_SetFlag for list 1
-void PokestarSave_SetMovieFilmed(PokewoodSave *save, u32 movie);
+void PokestarSave_SetMovieFilmed(PokestarSave *save, u32 movie);
 // Keeps record as the movie's best if it scored at least as much
-void PokestarSave_UpdateRecord(PokewoodSave *save, u32 movie, const PokestarRecord *record);
+void PokestarSave_UpdateRecord(PokestarSave *save, u32 movie, const PokestarRecord *record);
 // Marks a movie's record as there and as seen
-void PokestarSave_MarkRecordSeen(PokewoodSave *save, u32 movie);
-PokestarRecord *PokestarSave_GetRecord(PokewoodSave *save, u32 movie);
+void PokestarSave_MarkRecordSeen(PokestarSave *save, u32 movie);
+PokestarRecord *PokestarSave_GetRecord(PokestarSave *save, u32 movie);
 // Whether the movie of a slot has been watched
-u8 PokestarSave_IsSlotWatched(PokewoodSave *save, u32 slot);
-void PokestarSave_SetSlotWatched(PokewoodSave *save, u32 slot, u8 value);
+u8 PokestarSave_IsSlotWatched(PokestarSave *save, u32 slot);
+void PokestarSave_SetSlotWatched(PokestarSave *save, u32 slot, u8 value);
 // The level points, 0 to 99, adding to them, and the level from 0 to 4 that points give
-s16 PokestarSave_GetLevelPoints(PokewoodSave *save);
-void PokestarSave_AddLevelPoints(PokewoodSave *save, int amount);
+s16 PokestarSave_GetLevelPoints(PokestarSave *save);
+void PokestarSave_AddLevelPoints(PokestarSave *save, int amount);
 int PokestarSave_GetLevelOfPoints(int value);
 // A bit for each of those levels
-BOOL PokestarSave_GetLevelBit(PokewoodSave *save, u32 bit);
-void PokestarSave_SetLevelBit(PokewoodSave *save, u32 bit, u32 value);
+BOOL PokestarSave_GetLevelBit(PokestarSave *save, u32 bit);
+void PokestarSave_SetLevelBit(PokestarSave *save, u32 bit, u32 value);
 // The series (plus 1, 0 for none) of the last four movies filmed, from the newest (0) to the oldest (3), which
 // PokestarSave_PushLastSeries pushes a series onto, keeping only those still in a slot of slotSeries
-u8 PokestarSave_GetLastSeries(PokewoodSave *save, u32 index);
-void PokestarSave_PushLastSeries(PokewoodSave *save, u32 slot, u32 series, u8 *slotSeries);
+u8 PokestarSave_GetLastSeries(PokestarSave *save, u32 index);
+void PokestarSave_PushLastSeries(PokestarSave *save, u32 slot, u32 series, u8 *slotSeries);
 // How many movies have their flag set in a list
-u32 PokestarSave_CountFlags(PokewoodSave *save, u32 list);
+u32 PokestarSave_CountFlags(PokestarSave *save, u32 list);
 
 // The Pokewood block is the buffer that a downloaded movie is loaded into (pokewood_rec.c). The size of the block
 // and its initial state, as an extra save block

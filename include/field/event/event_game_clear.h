@@ -51,7 +51,7 @@ struct GameClearWork {
     // The parameters of the procs that the event runs
     GameClearSaveParam ov295Param;
     struct {
-        PokeParty *party;
+        PokemonParty *party;
         PlayerInfo *playerInfo;
         PlayTime *playTime;
     } ov265Param;

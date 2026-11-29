@@ -42,6 +42,6 @@ GameEvent *EncounterEffectRipple_CreateWhite(GameSystem *gsys, Field *field);
 // Quicker and stronger drops, without the flashes, as the screen fades to black
 GameEvent *EncounterEffectRipple_CreateBlack(GameSystem *gsys, Field *field);
 // The effect's render function: clears the screen to gray, then draws the ripples with overlay 148
-void EncounterEffectRipple_ClearAndDraw(EncEff *effect);
+void EncounterEffectRipple_ClearAndDraw(EncounterEffect *effect);
 
 #endif // POKEBW2_FIELD_ENCOUNTER_ENCOUNTER_EFFECT_RIPPLE_H

@@ -92,7 +92,7 @@ enum {
 // The last point of a stroke before its first one
 #define DRAW_NO_POINT 0xffff
 
-struct CtvtDraw {
+struct XtransceiverCommDraw {
     int state;
     u8 slideTarget;
     u8 slide;
@@ -114,9 +114,9 @@ struct CtvtDraw {
     BOOL menuExpanded;
     BOOL titleWindowPending;
     BOOL messageWindowPending;
-    BmpWin *menuWindow;
-    BmpWin *titleWindow;
-    BmpWin *messageWindow;
+    BmpWindow *menuWindow;
+    BmpWindow *titleWindow;
+    BmpWindow *messageWindow;
     u16 waitFrames;
     CellActor *buttons[XTRANSCEIVER_COMM_DRAW_BUTTONS];
     CellActor *menuItems[XTRANSCEIVER_COMM_DRAW_MENU_ITEMS];
@@ -129,21 +129,21 @@ struct CtvtDraw {
     int syncState;
 };
 
-static void XtransceiverCommDraw_UpdateMenu(CommTvtWork *sys, CtvtDraw *draw);
-static void XtransceiverCommDraw_UpdateDraw(CommTvtWork *sys, CtvtDraw *draw);
-static void XtransceiverCommDraw_UpdateStroke(CommTvtWork *sys, CtvtDraw *draw);
-static void XtransceiverCommDraw_UpdateSlide(CommTvtWork *sys, CtvtDraw *draw);
-static void XtransceiverCommDraw_RefreshButtons(CommTvtWork *sys, CtvtDraw *draw);
-static void XtransceiverCommDraw_PrintMenu(CommTvtWork *sys, CtvtDraw *draw, BOOL expanded);
-static BOOL XtransceiverCommDraw_CheckDisconnect(CommTvtWork *sys, CtvtDraw *draw);
-static void XtransceiverCommDraw_PrintMessage(CommTvtWork *sys, CtvtDraw *draw, u32 messageId);
-static void XtransceiverCommDraw_CloseMenus(CommTvtWork *sys, CtvtDraw *draw);
-static void XtransceiverCommDraw_UpdateCancel(CommTvtWork *sys, CtvtDraw *draw);
+static void XtransceiverCommDraw_UpdateMenu(CommXtransceiverWork *sys, XtransceiverCommDraw *draw);
+static void XtransceiverCommDraw_UpdateDraw(CommXtransceiverWork *sys, XtransceiverCommDraw *draw);
+static void XtransceiverCommDraw_UpdateStroke(CommXtransceiverWork *sys, XtransceiverCommDraw *draw);
+static void XtransceiverCommDraw_UpdateSlide(CommXtransceiverWork *sys, XtransceiverCommDraw *draw);
+static void XtransceiverCommDraw_RefreshButtons(CommXtransceiverWork *sys, XtransceiverCommDraw *draw);
+static void XtransceiverCommDraw_PrintMenu(CommXtransceiverWork *sys, XtransceiverCommDraw *draw, BOOL expanded);
+static BOOL XtransceiverCommDraw_CheckDisconnect(CommXtransceiverWork *sys, XtransceiverCommDraw *draw);
+static void XtransceiverCommDraw_PrintMessage(CommXtransceiverWork *sys, XtransceiverCommDraw *draw, u32 messageId);
+static void XtransceiverCommDraw_CloseMenus(CommXtransceiverWork *sys, XtransceiverCommDraw *draw);
+static void XtransceiverCommDraw_UpdateCancel(CommXtransceiverWork *sys, XtransceiverCommDraw *draw);
 
 static const u16 sUnusedColors[] = { 0x1c13, 0x1313, 0x1c1c, 0x4e73, 0x739c };
 
-CtvtDraw *XtransceiverCommDraw_Create(CommTvtWork *sys, HeapID heapId) {
-    CtvtDraw *draw = GFL_HeapAllocate(heapId, sizeof(CtvtDraw), TRUE, "ctvt_draw.c", 219);
+XtransceiverCommDraw *XtransceiverCommDraw_Create(CommXtransceiverWork *sys, HeapID heapId) {
+    XtransceiverCommDraw *draw = GFL_HeapAllocate(heapId, sizeof(XtransceiverCommDraw), TRUE, "ctvt_draw.c", 219);
 
     draw->pen = DRAW_PEN_DOT;
     draw->stamp = DRAW_PEN_HEART;
@@ -153,26 +153,26 @@ CtvtDraw *XtransceiverCommDraw_Create(CommTvtWork *sys, HeapID heapId) {
     return draw;
 }
 
-void XtransceiverCommDraw_Delete(CommTvtWork *sys, CtvtDraw *draw) {
+void XtransceiverCommDraw_Delete(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     GFL_HeapFree(draw);
 }
 
 // The resources of the actors are the system's: characters, palette and cells
-static inline CellActor *XtransceiverCommDraw_CreateActor(CommTvtWork *sys, int chars, int palette, int cells,
+static inline CellActor *XtransceiverCommDraw_CreateActor(CommXtransceiverWork *sys, int chars, int palette, int cells,
                                                           const CellActorSetup *setup, u16 surface, HeapID heapId) {
     return CellActor_Create(CommXtransceiver_GetCellActorUnit(sys), CommXtransceiver_GetObjResource(sys, chars),
                             CommXtransceiver_GetObjResource(sys, palette), CommXtransceiver_GetObjResource(sys, cells),
                             setup, surface, heapId);
 }
 
-void XtransceiverCommDraw_Enter(CommTvtWork *sys, CtvtDraw *draw) {
+void XtransceiverCommDraw_Enter(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
     ArcTool *arc = CommXtransceiver_GetArc(sys);
     CellActorSetup setup;
     Font *font;
-    MsgData *messageData;
+    MessageData *messageData;
     PrintQueue *queue;
-    StrBuf *str;
+    StringBuf *str;
     u8 i;
 
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 16, 7, 0, 0, FALSE, heapId);
@@ -289,12 +289,12 @@ void XtransceiverCommDraw_Enter(CommTvtWork *sys, CtvtDraw *draw) {
     CommXtransceiver_HideSlotMarker(sys);
 }
 
-static inline void XtransceiverCommDraw_ClearWindow(BmpWin *window) {
+static inline void XtransceiverCommDraw_ClearWindow(BmpWindow *window) {
     BmpWindow_ClearScreen(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 }
 
-void XtransceiverCommDraw_Leave(CommTvtWork *sys, CtvtDraw *draw) {
+void XtransceiverCommDraw_Leave(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
     u8 i;
 
@@ -338,7 +338,7 @@ void XtransceiverCommDraw_Leave(CommTvtWork *sys, CtvtDraw *draw) {
     CommXtransceiver_ClearNameWindows(sys);
 }
 
-int XtransceiverCommDraw_Main(CommTvtWork *sys, CtvtDraw *draw) {
+int XtransceiverCommDraw_Main(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
     BOOL done;
     u8 i;
@@ -360,7 +360,7 @@ int XtransceiverCommDraw_Main(CommTvtWork *sys, CtvtDraw *draw) {
         }
         break;
     case DRAW_STATE_FADE_OUT: {
-        CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
+        XtransceiverCommCamera *camera = CommXtransceiver_GetCamera(sys);
 
         if (draw->waitSound && XtransceiverCommCamera_IsSoundDone(sys, camera) != TRUE) {
             break;
@@ -512,7 +512,7 @@ int XtransceiverCommDraw_Main(CommTvtWork *sys, CtvtDraw *draw) {
         }
     }
     if (draw->state <= DRAW_STATE_DRAW && CommXtransceiver_GetViewSwapped(sys) == FALSE) {
-        CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
+        XtransceiverCommCamera *camera = CommXtransceiver_GetCamera(sys);
 
         if (GCTX_HIDGetPressedKeys() & PAD_KEY_UP) {
             XtransceiverCommCamera_SetEffect(sys, camera, CAMERA_EFFECT_NONE);
@@ -546,7 +546,7 @@ int XtransceiverCommDraw_Main(CommTvtWork *sys, CtvtDraw *draw) {
     return COMM_XTRANSCEIVER_MODE_DRAW;
 }
 
-static void XtransceiverCommDraw_UpdateMenu(CommTvtWork *sys, CtvtDraw *draw) {
+static void XtransceiverCommDraw_UpdateMenu(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) && draw->menuWindowPending == FALSE) {
         if (CellActor_IsAnimActive(draw->buttons[DRAW_BUTTON_MENU]) == FALSE ||
             CellActor_GetSequence(draw->buttons[DRAW_BUTTON_MENU]) == 1) {
@@ -594,7 +594,7 @@ static const TouchRect sPenButtons[XTRANSCEIVER_COMM_DRAW_TOUCH_MAX] = {
     { TOUCH_RECT_END },
 };
 
-static void XtransceiverCommDraw_UpdateDraw(CommTvtWork *sys, CtvtDraw *draw) {
+static void XtransceiverCommDraw_UpdateDraw(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     s32 hit = GFL_HIDGetTouchPressedRect(sToolButtons);
 
     if (hit == DRAW_TOOL_PEN && CellActor_IsVisible(draw->menuCursor) == FALSE) {
@@ -740,10 +740,10 @@ static void XtransceiverCommDraw_UpdateDraw(CommTvtWork *sys, CtvtDraw *draw) {
     }
 }
 
-static void XtransceiverCommDraw_UpdateStroke(CommTvtWork *sys, CtvtDraw *draw) {
+static void XtransceiverCommDraw_UpdateStroke(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     u32 x, y;
     u8 memberCount;
-    CtvtComm *comm;
+    XtransceiverCommComm *comm;
     DrawSystem *drawSystem;
     DrawCommand *cmd;
 
@@ -860,7 +860,7 @@ static void XtransceiverCommDraw_UpdateStroke(CommTvtWork *sys, CtvtDraw *draw) 
     }
 }
 
-static void XtransceiverCommDraw_UpdateSlide(CommTvtWork *sys, CtvtDraw *draw) {
+static void XtransceiverCommDraw_UpdateSlide(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     BOOL moved = FALSE;
     u8 i;
 
@@ -889,7 +889,7 @@ static void XtransceiverCommDraw_UpdateSlide(CommTvtWork *sys, CtvtDraw *draw) {
     }
 }
 
-static void XtransceiverCommDraw_RefreshButtons(CommTvtWork *sys, CtvtDraw *draw) {
+static void XtransceiverCommDraw_RefreshButtons(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     CellActor_SetSequence(draw->buttons[0], sPenButtonAnims[draw->tool == DRAW_TOOL_PEN ? 1 : 0]);
     CellActor_SetSequence(draw->buttons[1], sPickButtonAnims[draw->tool == DRAW_TOOL_PICK ? 1 : 0]);
     CellActor_SetSequence(draw->buttons[2], sEraserButtonAnims[draw->tool == DRAW_TOOL_ERASER ? 1 : 0]);
@@ -917,19 +917,20 @@ static void XtransceiverCommDraw_RefreshButtons(CommTvtWork *sys, CtvtDraw *draw
     }
 }
 
-static inline void XtransceiverCommDraw_PrintMenuItem(PrintQueue *queue, CtvtDraw *draw, MsgData *messageData,
-                                                      u32 messageId, int x, int y, Font *font) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+static inline void XtransceiverCommDraw_PrintMenuItem(PrintQueue *queue, XtransceiverCommDraw *draw,
+                                                      MessageData *messageData, u32 messageId, int x, int y,
+                                                      Font *font) {
+    StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(draw->menuWindow), x, y, str, font, 0x440);
     GFL_StringBufFree(str);
 }
 
-static void XtransceiverCommDraw_PrintMenu(CommTvtWork *sys, CtvtDraw *draw, BOOL expanded) {
+static void XtransceiverCommDraw_PrintMenu(CommXtransceiverWork *sys, XtransceiverCommDraw *draw, BOOL expanded) {
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
+    MessageData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
-    BmpWin *oldWindow = draw->menuWindow;
+    BmpWindow *oldWindow = draw->menuWindow;
 
     if (oldWindow != NULL) {
         PrintQueue_Clear(queue);
@@ -963,7 +964,7 @@ static void XtransceiverCommDraw_PrintMenu(CommTvtWork *sys, CtvtDraw *draw, BOO
     }
 }
 
-static BOOL XtransceiverCommDraw_CheckDisconnect(CommTvtWork *sys, CtvtDraw *draw) {
+static BOOL XtransceiverCommDraw_CheckDisconnect(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     if (CommXtransceiver_GetEndRequested(sys) == TRUE) {
         if (XtransceiverCommComm_GetConnectType(sys, CommXtransceiver_GetComm(sys)) ==
             XTRANSCEIVER_COMM_CONNECT_EXISTING) {
@@ -980,11 +981,11 @@ static BOOL XtransceiverCommDraw_CheckDisconnect(CommTvtWork *sys, CtvtDraw *dra
     return FALSE;
 }
 
-static void XtransceiverCommDraw_PrintMessage(CommTvtWork *sys, CtvtDraw *draw, u32 messageId) {
+static void XtransceiverCommDraw_PrintMessage(CommXtransceiverWork *sys, XtransceiverCommDraw *draw, u32 messageId) {
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
+    MessageData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
-    StrBuf *str;
+    StringBuf *str;
     u8 y;
 
     if (draw->messageWindow != NULL) {
@@ -1006,7 +1007,7 @@ static void XtransceiverCommDraw_PrintMessage(CommTvtWork *sys, CtvtDraw *draw, 
     draw->messageWindowPending = TRUE;
 }
 
-static void XtransceiverCommDraw_CloseMenus(CommTvtWork *sys, CtvtDraw *draw) {
+static void XtransceiverCommDraw_CloseMenus(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
     draw->penMenuOpen = FALSE;
     draw->stampMenuOpen = FALSE;
     CellActor_RestartAnim(draw->penMenu);
@@ -1023,8 +1024,8 @@ static void XtransceiverCommDraw_CloseMenus(CommTvtWork *sys, CtvtDraw *draw) {
 }
 
 // A parent that leaves the drawing mode while a minigame is being cancelled waits for the others
-static void XtransceiverCommDraw_UpdateCancel(CommTvtWork *sys, CtvtDraw *draw) {
-    CtvtTalk *talk = CommXtransceiver_GetTalk(sys);
+static void XtransceiverCommDraw_UpdateCancel(CommXtransceiverWork *sys, XtransceiverCommDraw *draw) {
+    XtransceiverCommTalk *talk = CommXtransceiver_GetTalk(sys);
 
     if (XtransceiverCommTalk_IsGameCancelled(talk) == TRUE && draw->syncState == CANCEL_SYNC_NONE) {
         draw->syncState = CANCEL_SYNC_SEND;

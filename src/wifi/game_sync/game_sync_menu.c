@@ -90,15 +90,15 @@ struct GameSyncMenuWork {
     // The proc's result, a GSYNC_RESULT_*
     u32 result;
     u16 heapId;
-    BmpWin *buttonWins[GAME_SYNC_MENU_BUTTON_WIN_MAX];
-    ButtonMan *buttonManager;
-    MsgData *messageData;
+    BmpWindow *buttonWins[GAME_SYNC_MENU_BUTTON_WIN_MAX];
+    ButtonManager *buttonManager;
+    MessageData *messageData;
     // The messages for the Wi-Fi settings on a DSi
-    MsgData *dsiMessageData;
+    MessageData *dsiMessageData;
     u32 unk2C;
     Font *font;
     u32 unk34;
-    StrBuf *stringBuf;
+    StringBuf *stringBuf;
     // The message window's frame, as LoadCursorImageEndOfHeap gives it
     u32 frameChars;
     // The sub screen BG's characters
@@ -106,14 +106,14 @@ struct GameSyncMenuWork {
     // The sub screen's first 7 palettes, as loaded and brightened
     u16 palettes[2][7][16];
     u8 unk204[0x20];
-    BmpWin *messageWindow;
+    BmpWindow *messageWindow;
     PrintStream *printStream;
     KeyCursor *keyCursor;
     TCBExManager *tcbManager;
     PrintQueue *printQueue;
     AppTaskMenu *yesNoMenu;
     AppTaskMenuItem yesNoItems[2];
-    AppTaskMenuRes *menuResource;
+    AppTaskMenuResource *menuResource;
     EventGameSync *param;
     u32 buttonCount;
     GameData *gameData;
@@ -784,7 +784,7 @@ static BOOL GameSyncMenu_IsMessageFinished(GameSyncMenuWork *work) {
 
 // Prints stringBuf in the message window, at once or a character at a time
 static void GameSyncMenu_PrintMessage(GameSyncMenuWork *work, int height, BOOL stream) {
-    BmpWin *win;
+    BmpWindow *win;
 
     if (work->messageWindow == NULL) {
         work->messageWindow = BmpWindow_CreateDynamic(5, 1, 3, 30, height, 13, TRUE);
