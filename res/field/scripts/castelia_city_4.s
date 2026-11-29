@@ -29,8 +29,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 4 Ahead"
-    MsgPlaceSign CasteliaCity4_Text_Route4Ahead, 3
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity4_Text_Route4Ahead, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -40,9 +40,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Nimbasa City has\nthe Pokémon Musical.[f000]븁\u0000\nI've tried it several times.\nSigh. It never seems to go well.[f000]븁\u0000\nBut I'll keep trying until I get\nthe perfect Props for my Pokémon!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity4_Text_NimbasaCityHasPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity4_Text_NimbasaCityHasPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -53,9 +53,9 @@ Script_5:
     ActorSetEyeToEye
     // "Trainers and Pokémon make\nan amazing combination![f000]븁\u0000\nThey were responsible for\nexcavating the ruins on Route 4!"
     // "Trainers and Pokémon make\nan amazing combination![f000]븁\u0000\nThey were responsible for the row of\nbrand-new buildings on Route 4!"
-    ActorMsgVersioned 1024, CasteliaCity4_Text_TrainersPokemonMakeAmazing, CasteliaCity4_Text_TrainersPokemonMakeAmazing_2, 1, 0, 0
+    ActorMessageVersioned 1024, CasteliaCity4_Text_TrainersPokemonMakeAmazing, CasteliaCity4_Text_TrainersPokemonMakeAmazing_2, 1, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

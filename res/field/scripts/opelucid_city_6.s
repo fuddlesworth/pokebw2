@@ -44,9 +44,9 @@ L_007A:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BE
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nI want people all over the world\nto enjoy musicals. ♪"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge_2, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge_2, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_021C
 
 L_00BE:
@@ -55,23 +55,23 @@ L_00BE:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E7
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nIf you come see me again tomorrow,\nI'll give you a different Prop! ♪"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_021C
 
 L_00E7:
     // "Know what? I am a huge musical fan! ♪[f000]븁\u0000\nOh, you have a Prop Case! You must be\na huge musical fan, too! ♪[f000]븁\u0000\nWould you like a new Prop to use\nin the musical?"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatAmHuge_2, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatAmHuge_2, 0, 0, 0
     WorkSetConst 0x8020, 0
-    YesNoWin 0x8020
+    YesNoWindow 0x8020
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_020C
     // "I am so glad! ♪ You are also a huge\nmusical fan! ♪[f000]븁\u0000\nYou should try putting various Props\non your Pokémon! That would be fun. ♪[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_AmGladAlsoHuge, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_AmGladAlsoHuge, 0, 0, 0
+    ActorMessageClose
     WorkSetConst 0x8021, 0
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 0
@@ -81,9 +81,9 @@ L_00E7:
     WorkSetConst 0x8009, 1
     RTCallGlobal 10466
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nIf you come see me again tomorrow,\nI'll give you a different Prop! ♪"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0202
 
 L_015D:
@@ -95,9 +95,9 @@ L_015D:
     WorkSetConst 0x8009, 1
     RTCallGlobal 10466
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nIf you come see me again tomorrow,\nI'll give you a different Prop! ♪"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0202
 
 L_0196:
@@ -109,9 +109,9 @@ L_0196:
     WorkSetConst 0x8009, 1
     RTCallGlobal 10466
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nIf you come see me again tomorrow,\nI'll give you a different Prop! ♪"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0202
 
 L_01CF:
@@ -123,9 +123,9 @@ L_01CF:
     WorkSetConst 0x8009, 1
     RTCallGlobal 10466
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nI want people all over the world\nto enjoy musicals. ♪"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge_2, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge_2, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0202:
     FlagSet EVENT_FLAG_DAILY_0x0aaa
@@ -133,18 +133,18 @@ L_0202:
 
 L_020C:
     // "What?[f000]븁\u0000\nDon't you know how cute Pokémon\nwith Props are?!"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_WhatDontKnowHow, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_WhatDontKnowHow, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_021C:
     VMJump L_0232
 
 L_0222:
     // "Know what? I am a huge musical fan! ♪[f000]븁\u0000\nWhat's this? What's this, what's this? ♪[f000]븁\u0000\nOh, you don't have a Prop Case![f000]븁\u0000\nWhy don't you go watch the musical\nin Nimbasa City?"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatAmHuge, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatAmHuge, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0232:
     WorkSetConst 0x8021, 0
@@ -158,9 +158,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If you have a lot of Props, it makes you\nwant to put them on Pokémon.[f000]븁\u0000\nIf you put Props on Pokémon, it makes\nyou want to participate in a musical![f000]븁\u0000\nDon't you agree?"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_IfHaveLotProps, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_IfHaveLotProps, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -170,9 +170,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Know what? I hear there is a Prop\nyou can get on your birthday!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatHearThere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatHearThere, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

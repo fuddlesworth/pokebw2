@@ -11,15 +11,15 @@ Script_1:
     VMSleep 16
     FlagReset EVENT_FLAG_0x0382
     ActorAdd 0
-    ActorCmdExec 0, Movement_0084
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0084
+    ActorCommandWait
     VMSleep 8
     // "An everlasting dark dream...\nAn endless dream of darkness...[f000]븁\u0000\nDad, Mom, Abra...\nWhere are you...?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StrangeHouse3_Text_EverlastingDarkDreamEndless, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StrangeHouse3_Text_EverlastingDarkDreamEndless, 0, 0, 0
+    MessageWindowCloseAll
     VMSleep 16
-    ActorCmdExec 0, Movement_00D8
-    ActorCmdWait
+    ActorCommandExec 0, Movement_00D8
+    ActorCommandWait
     ActorDelete 0
     FlagSet EVENT_FLAG_0x0382
     WorkSetConst EVENT_WORK_0x4075, 1
@@ -31,9 +31,9 @@ Script_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The portrait has fallen..."
-    InfoMsg StrangeHouse3_Text_PortraitHasFallen, 2
+    InfoMessage StrangeHouse3_Text_PortraitHasFallen, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -42,9 +42,9 @@ Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "No one saw it change, but now\nthe picture is hanging upside down..."
-    InfoMsg StrangeHouse3_Text_NoOneSawChange, 2
+    InfoMessage StrangeHouse3_Text_NoOneSawChange, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

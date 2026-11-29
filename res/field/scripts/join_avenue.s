@@ -38,8 +38,8 @@ L_0065:
 
 L_0078:
     ActorDelete 0
-    ActorSetGPos 1, 15, 0, 70, 1
-    ActorSetGPos 2, 14, 0, 70, 1
+    ActorSetGPosition 1, 15, 0, 70, 1
+    ActorSetGPosition 2, 14, 0, 70, 1
     ActorDelete 3
     ActorDelete 4
     VMJump L_01C3
@@ -51,8 +51,8 @@ L_00A2:
 
 L_00B5:
     ActorDelete 0
-    ActorSetGPos 1, 15, 0, 70, 1
-    ActorSetGPos 2, 14, 0, 70, 1
+    ActorSetGPosition 1, 15, 0, 70, 1
+    ActorSetGPosition 2, 14, 0, 70, 1
     ActorDelete 3
     ActorDelete 4
     VMJump L_01C3
@@ -64,8 +64,8 @@ L_00DF:
 
 L_00F2:
     ActorDelete 0
-    ActorSetGPos 1, 15, 0, 70, 1
-    ActorSetGPos 2, 14, 0, 70, 1
+    ActorSetGPosition 1, 15, 0, 70, 1
+    ActorSetGPosition 2, 14, 0, 70, 1
     ActorDelete 3
     ActorDelete 4
     VMJump L_01C3
@@ -77,8 +77,8 @@ L_011C:
 
 L_012F:
     ActorDelete 0
-    ActorSetGPos 1, 15, 0, 70, 1
-    ActorSetGPos 2, 14, 0, 70, 1
+    ActorSetGPosition 1, 15, 0, 70, 1
+    ActorSetGPosition 2, 14, 0, 70, 1
     ActorDelete 3
     ActorDelete 4
     VMJump L_01C3
@@ -90,8 +90,8 @@ L_0159:
 
 L_016C:
     ActorDelete 0
-    ActorSetGPos 1, 15, 0, 70, 1
-    ActorSetGPos 2, 14, 0, 70, 1
+    ActorSetGPosition 1, 15, 0, 70, 1
+    ActorSetGPosition 2, 14, 0, 70, 1
     ActorDelete 3
     ActorDelete 4
     VMJump L_01C3
@@ -115,15 +115,15 @@ L_01C3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_023A
     WorkSetConst 0x8022, 0
-    ActorSetGPos 255, 15, 0, 70, 0
+    ActorSetGPosition 255, 15, 0, 70, 0
     AddRecordPerson 0, 0x8022
-    ActorSetGPos 0x8022, 14, 0, 71, 0
+    ActorSetGPosition 0x8022, 14, 0, 71, 0
     AddRecordPerson 1, 0x8022
-    ActorSetGPos 0x8022, 16, 0, 71, 0
+    ActorSetGPosition 0x8022, 16, 0, 71, 0
     AddRecordPerson 2, 0x8022
-    ActorSetGPos 0x8022, 13, 0, 72, 0
+    ActorSetGPosition 0x8022, 13, 0, 72, 0
     AddRecordPerson 3, 0x8022
-    ActorSetGPos 0x8022, 17, 0, 72, 0
+    ActorSetGPosition 0x8022, 17, 0, 72, 0
     SetOwnValue 23, 1
     StartSceneAnim 1
 
@@ -142,11 +142,11 @@ L_0250:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0277
-    ObjInitWarpGPos 1, 0, 0, 0
+    ObjInitWarpGPosition 1, 0, 0, 0
     VMJump L_0281
 
 L_0277:
-    ObjInitWarpGPos 0, 0, 0, 0
+    ObjInitWarpGPosition 0, 0, 0, 0
 
 L_0281:
     VMReturn
@@ -154,23 +154,23 @@ L_0281:
 Script_3:
     ActorsPauseAll
     // "Hmmmm... What should I do?\nI can't possibly manage everything.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_HmmmmWhatShouldCant, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_HmmmmWhatShouldCant, 0, 0, 0
+    MessageWindowCloseAll
     VMSleep 16
-    ActorCmdExec 0, Movement_04AC
-    ActorCmdExec 3, Movement_04B4
-    ActorCmdExec 4, Movement_04B4
-    ActorCmdWait
+    ActorCommandExec 0, Movement_04AC
+    ActorCommandExec 3, Movement_04B4
+    ActorCommandExec 4, Movement_04B4
+    ActorCommandWait
     // "Hello there![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_HelloThere, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_HelloThere, 0, 0, 0
+    MessageWindowCloseAll
     VMSleep 16
-    ActorCmdExec 255, Movement_04AC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04AC
+    ActorCommandWait
     ActorWalkRoute 255, 15, 72, 0, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     // "Welcome to Join Avenue![f000]븁\u0000\nWe don't have anything yet, as you see,\nso it's just an avenue at this point.[f000]븁\u0000\nOh, where are my manners?\nAllow me to introduce myself.[f000]븁\u0000\nI am the owner of Join Avenue.\nMy dream is to go around the world[f000]븀\u0000\nbuilding avenues that bustle with[f000]븀\u0000\nlots of people.[f000]븁\u0000\nThe problem is...I have no one\nI can trust to manage the avenue.[f000]븁\u0000\n...\n...[f000]븁\u0000\nSomething just struck me![f000]븁\u0000\nYou seem to be a Trainer traveling\naround, aren't you?[f000]븁\u0000\nYou naturally meet people from\nall over this region, don't you?[f000]븁\u0000\nI know it seems sudden, but will you\nmanage the avenue for me?"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_WelcomeJoinAvenueWe, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_WelcomeJoinAvenueWe, 0, 0, 0
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8024, 1
@@ -180,19 +180,19 @@ L_02FB:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_034F
-    YesNoWin 0x8023
+    YesNoWindow 0x8023
     VMStackPush 0x8023
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_033D
     // "Thank you so much![f000]븁\u0000\nOK, tell me what kind of a person you are.[f000]븁\u0000\nWhat would be your favorite phrase\nthat you'd use to greet everyone?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_ThankMuchOkTell, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_ThankMuchOkTell, 0, 0, 0
     WorkSetConst 0x8024, 0
     VMJump L_0349
 
 L_033D:
     // "I really need you to help me.\nYou know what that means, don't you?"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_ReallyNeedHelpKnow, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_ReallyNeedHelpKnow, 0, 0, 0
 
 L_0349:
     VMJump L_02FB
@@ -200,68 +200,68 @@ L_0349:
 L_034F:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8023, 0
-    MsgWinCloseAll
+    MessageWindowCloseAll
     // "[f000][ff00]\u0001\u0002[f000]봂\u0000Warning![f000][ff00]\u0001\u0000[f000]븁\u0000\nThe words you are about to enter\nmay be sent to other players.[f000]븁\u0000\nPlease consider them carefully\nbefore you register them.[f000]븁\u0000"
-    SystemMsg JoinAvenue_Text_WarningWordsAboutEnter, 2
-    SystemMsgClose
+    SystemMessage JoinAvenue_Text_WarningWordsAboutEnter, 2
+    SystemMessageClose
     NameEntry 2, 0
     // "That's a great line![f000]븁\u0000\nThen what would you say when\nsomething truly moves your heart?[f000]븁\u0000\nYou want to choose something universal,\na phrase that anyone will understand,[f000]븀\u0000\nyou know?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_ThatsGreatLineThen, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_ThatsGreatLineThen, 0, 0, 0
+    MessageWindowCloseAll
     // "[f000][ff00]\u0001\u0002[f000]봂\u0000Warning![f000][ff00]\u0001\u0000[f000]븁\u0000\nThe words you are about to enter\nmay be sent to other players.[f000]븁\u0000\nPlease consider them carefully\nbefore you register them.[f000]븁\u0000"
-    SystemMsg JoinAvenue_Text_WarningWordsAboutEnter, 2
-    SystemMsgClose
+    SystemMessage JoinAvenue_Text_WarningWordsAboutEnter, 2
+    SystemMessageClose
     NameEntry 3, 0
     SetWord 19, 255, 0, 0
     SetWord 20, 255, 0, 1
     // "[f000]ķ\u0001\u0000\n[f000]ķ\u0001\u0001[f000]븁\u0000\nI knew it!\nYou are the one![f000]븁\u0000\nWho else could be so well suited\nto managing the avenue?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_KnewOneWhoElse, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_KnewOneWhoElse, 0, 0, 0
+    MessageWindowCloseAll
     VMSleep 16
-    ActorCmdExec 3, Movement_04AC
-    ActorCmdWait
-    ActorCmdExec 3, Movement_04C4
-    ActorCmdWait
+    ActorCommandExec 3, Movement_04AC
+    ActorCommandWait
+    ActorCommandExec 3, Movement_04C4
+    ActorCommandWait
     // "Sir![f000]븁\u0000\nIt's almost time for\nyour next appointment...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_SirItsAlmostTime, 3, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_04BC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_SirItsAlmostTime, 3, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_04BC
+    ActorCommandWait
     // "Oh, I almost forgot.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_OhAlmostForgot, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_04CC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_OhAlmostForgot, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_04CC
+    ActorCommandWait
     // "My assistants![f000]븁\u0000\nYou heard me. I must leave now, so\nplease support our newest manager.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_AssistantsHeardMustLeave, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_AssistantsHeardMustLeave, 0, 0, 0
+    MessageWindowCloseAll
     // "Yes, sir! Please take care of yourself.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_YesSirPleaseTake, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_04F8
-    ActorCmdExec 3, Movement_04D4
-    ActorCmdExec 4, Movement_04E4
-    ActorCmdExec 255, Movement_0504
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_YesSirPleaseTake, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_04F8
+    ActorCommandExec 3, Movement_04D4
+    ActorCommandExec 4, Movement_04E4
+    ActorCommandExec 255, Movement_0504
+    ActorCommandWait
     ActorDelete 3
     ActorDelete 4
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
-    ActorCmdExec 1, Movement_0510
-    ActorCmdExec 2, Movement_0518
-    ActorCmdWait
-    ActorCmdExec 255, Movement_04CC
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0510
+    ActorCommandExec 2, Movement_0518
+    ActorCommandWait
+    ActorCommandExec 255, Movement_04CC
+    ActorCommandWait
     // "Pleased to meet you![f000]븁\u0000\nHow should we address you?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_PleasedMeetHowShould, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_PleasedMeetHowShould, 1, 0, 0
+    MessageWindowCloseAll
     NameEntry 1, 0
     SetWord 4, 255, 0, 0
     // "[f000]ĺ\u0001\u0000![f000]븁\u0000\nNow that you are the one to manage\nthe development of the avenue,[f000]븀\u0000\nplease turn it into a wonderful[f000]븀\u0000\nattraction where many people visit.[f000]븁\u0000\nI'll explain how to develop the avenue,\nso please talk to me when you are ready."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_NowOneManageDevelopment, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_NowOneManageDevelopment, 1, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     MedalDiscover 182
     MedalDiscover 186
     MedalDiscover 190
@@ -334,9 +334,9 @@ Script_4:
 
 L_0545:
     // "[f000]ĺ\u0001\u0000![f000]븁\u0000\nWe will explain what you need to know\nto become truly superior in this role."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat, 1, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0640
 
 L_055B:
@@ -346,9 +346,9 @@ L_055B:
 
 L_056E:
     // "To make it more attractive,\nyou'll want useful city improvements.[f000]븁\u0000\nFor example...shops![f000]븁\u0000\nIn order for you to make a shop,\nyou'll need someone who has a dream.[f000]븀\u0000\nYou then have to “invite\" that person[f000]븀\u0000\nto join the avenue.[f000]븁\u0000\nSpeaking of invitation,\nsomeone is coming this way.[f000]븁\u0000\nWhy don't you “invite\" that person?"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_MakeMoreAttractiveYoull, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_MakeMoreAttractiveYoull, 1, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     AddEntryOrRecord 1, 0
     WorkSetConst EVENT_WORK_0x4110, 2
     VMJump L_0640
@@ -360,9 +360,9 @@ L_0590:
 
 L_05A3:
     // "Let's build a shop first.[f000]븁\u0000\nYou need to talk to a person\nin the avenue to “invite\" that person[f000]븀\u0000\nso you can have the person build a shop."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_LetsBuildShopFirst, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_LetsBuildShopFirst, 1, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0640
 
 L_05B9:
@@ -372,9 +372,9 @@ L_05B9:
 
 L_05CC:
     // "Congratulations!\nYou've just made your first shop![f000]븁\u0000\nBut having a shop means nothing\nif you don't have any customers.[f000]븁\u0000\nYou'll need to talk to a customer and\n“recommend\" the shop.[f000]븁\u0000\nSpeaking of recommendation,\nsomeone is coming this way.[f000]븁\u0000\nWhy don't you “recommend\" our shop?"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_CongratulationsYouveJustMade, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_CongratulationsYouveJustMade, 1, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     AddEntryOrRecord 1, 1
     WorkSetConst EVENT_WORK_0x4110, 4
     VMJump L_0640
@@ -386,9 +386,9 @@ L_05EE:
 
 L_0601:
     // "Let's “recommend\" the shop to someone."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_LetsRecommendShopSomeone, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_LetsRecommendShopSomeone, 1, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0640
 
 L_0617:
@@ -398,9 +398,9 @@ L_0617:
 
 L_062A:
     // "[f000]ĺ\u0001\u0000![f000]븁\u0000\nWe will explain what you need to know\nto become truly superior in this role."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat, 1, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0640
 
 L_0640:
@@ -435,7 +435,7 @@ Script_5:
 
 L_0691:
     // "[f000]ĺ\u0001\u0000![f000]븁\u0000\nWe will explain what you need to know\nto become truly superior in this role."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_2, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_2, 2, 0, 0
     VMJump L_075C
 
 L_06A3:
@@ -445,7 +445,7 @@ L_06A3:
 
 L_06B6:
     // "[f000]ĺ\u0001\u0000![f000]븁\u0000\nWe will explain what you need to know\nto become truly superior in this role."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_2, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_2, 2, 0, 0
     VMJump L_075C
 
 L_06C8:
@@ -455,7 +455,7 @@ L_06C8:
 
 L_06DB:
     // "[f000]ĺ\u0001\u0000![f000]븁\u0000\nWe will explain what you need to know\nto become truly superior in this role."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_3, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_3, 2, 0, 0
     VMJump L_075C
 
 L_06ED:
@@ -465,7 +465,7 @@ L_06ED:
 
 L_0700:
     // "[f000]ĺ\u0001\u0000![f000]븁\u0000\nWe will explain what you need to know\nto become truly superior in this role."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_4, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_4, 2, 0, 0
     VMJump L_075C
 
 L_0712:
@@ -475,7 +475,7 @@ L_0712:
 
 L_0725:
     // "[f000]ĺ\u0001\u0000![f000]븁\u0000\nWe will explain what you need to know\nto become truly superior in this role."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_5, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_5, 2, 0, 0
     VMJump L_075C
 
 L_0737:
@@ -485,31 +485,31 @@ L_0737:
 
 L_074A:
     // "[f000]ĺ\u0001\u0000![f000]븁\u0000\nWe will explain what you need to know\nto become truly superior in this role."
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_6, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_WeWillExplainWhat_6, 2, 0, 0
     VMJump L_075C
 
 L_075C:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_6:
     ActorsPauseAll
-    ActorCmdExec 1, Movement_04B4
-    ActorCmdExec 2, Movement_04B4
-    ActorCmdWait
+    ActorCommandExec 1, Movement_04B4
+    ActorCommandExec 2, Movement_04B4
+    ActorCommandWait
     SetWord 4, 255, 0, 0
     // "Congratulations![f000]븁\u0000\nYou've just recommended the shop, and\nthat made the popularity of[f000]븀\u0000\nthe avenue go up![f000]븁\u0000\nRaise the popularities of shops and the\navenue to make it famous![f000]븁\u0000\nA good tip for bringing more customers\nis to use the communication features.[f000]븁\u0000\nYou should turn on the C-Gear to attract\nlots of passersby.[f000]븁\u0000\nYou should also try communication\nfacilities, such as the Union Room[f000]븀\u0000\nand the Global Terminal.[f000]븁\u0000\n[f000]ĺ\u0001\u0000,\nwe'll be serving as your assistants[f000]븀\u0000\nin the room over here.[f000]븁\u0000\nPlease come visit us.[f000]븁\u0000\nIf you'll excuse us...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_CongratulationsYouveJustRecommended, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_065C
-    ActorCmdExec 1, Movement_0648
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_CongratulationsYouveJustRecommended, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_065C
+    ActorCommandExec 1, Movement_0648
+    ActorCommandWait
     ActorDelete 2
-    ActorCmdExec 1, Movement_0654
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0654
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 1
     SEWait
@@ -528,8 +528,8 @@ Script_8:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ĺ\u0001\u0000\n[f000]ĺ\u0001\u0001's office[f000]븁\u0000"
-    MsgPlaceSign JoinAvenue_Text_SOffice, 2
-    MsgPlaceSignClose
+    MessagePlaceSign JoinAvenue_Text_SOffice, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -540,8 +540,8 @@ Script_9:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ĺ\u0001\u0000[f000]븁\u0000\nAn avenue that grows as you deepen\nexchanges with other people.[f000]븁\u0000"
-    MsgPlaceSign JoinAvenue_Text_AvenueGrowsDeepenExchanges, 2
-    MsgPlaceSignClose
+    MessagePlaceSign JoinAvenue_Text_AvenueGrowsDeepenExchanges, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -552,8 +552,8 @@ Script_10:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ĺ\u0001\u0000[f000]븁\u0000\nAn avenue that grows as you deepen\nexchanges with other people.[f000]븁\u0000"
-    MsgPlaceSign JoinAvenue_Text_AvenueGrowsDeepenExchanges, 2
-    MsgPlaceSignClose
+    MessagePlaceSign JoinAvenue_Text_AvenueGrowsDeepenExchanges, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -568,10 +568,10 @@ Script_11:
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
     WorkSetConst 0x802c, 0
-    ActorFindByGPos 0x8025, 0x8029, 14, 0, 71
-    ActorFindByGPos 0x8026, 0x8029, 16, 0, 71
-    ActorFindByGPos 0x8027, 0x8029, 13, 0, 72
-    ActorFindByGPos 0x8028, 0x8029, 17, 0, 72
+    ActorFindByGPosition 0x8025, 0x8029, 14, 0, 71
+    ActorFindByGPosition 0x8026, 0x8029, 16, 0, 71
+    ActorFindByGPosition 0x8027, 0x8029, 13, 0, 72
+    ActorFindByGPosition 0x8028, 0x8029, 17, 0, 72
     WorkSetConst 0x802a, 0
 
 L_08B8:
@@ -580,12 +580,12 @@ L_08B8:
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0A6B
     SetOwnValue 24, 1
-    ActorCmdExec 255, Movement_0D20
-    ActorCmdExec 0x8025, Movement_0D20
-    ActorCmdExec 0x8026, Movement_0D20
-    ActorCmdExec 0x8027, Movement_0D20
-    ActorCmdExec 0x8028, Movement_0D20
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0D20
+    ActorCommandExec 0x8025, Movement_0D20
+    ActorCommandExec 0x8026, Movement_0D20
+    ActorCommandExec 0x8027, Movement_0D20
+    ActorCommandExec 0x8028, Movement_0D20
+    ActorCommandWait
     WorkGet 0x802c, 0x802a
     WorkAdd 0x802c, 25
     GetValue 0x802c, 0x8029
@@ -609,22 +609,22 @@ L_08B8:
     VMStackCmp CMP_OR
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_0991
-    ActorCmdExec 255, Movement_04BC
-    ActorCmdExec 0x8025, Movement_04BC
-    ActorCmdExec 0x8026, Movement_04BC
-    ActorCmdExec 0x8027, Movement_04BC
-    ActorCmdExec 0x8028, Movement_04BC
+    ActorCommandExec 255, Movement_04BC
+    ActorCommandExec 0x8025, Movement_04BC
+    ActorCommandExec 0x8026, Movement_04BC
+    ActorCommandExec 0x8027, Movement_04BC
+    ActorCommandExec 0x8028, Movement_04BC
     VMJump L_09B9
 
 L_0991:
-    ActorCmdExec 255, Movement_04C4
-    ActorCmdExec 0x8025, Movement_04C4
-    ActorCmdExec 0x8026, Movement_04C4
-    ActorCmdExec 0x8027, Movement_04C4
-    ActorCmdExec 0x8028, Movement_04C4
+    ActorCommandExec 255, Movement_04C4
+    ActorCommandExec 0x8025, Movement_04C4
+    ActorCommandExec 0x8026, Movement_04C4
+    ActorCommandExec 0x8027, Movement_04C4
+    ActorCommandExec 0x8028, Movement_04C4
 
 L_09B9:
-    ActorCmdWait
+    ActorCommandWait
     WorkGet 0x802c, 0x802a
     WorkAdd 0x802c, 44
     GetValue 0x802c, 0x802b
@@ -634,8 +634,8 @@ L_09B9:
     SetWord 18, 0, 0x802a, 2
     SetWord 4, 255, 0, 3
     // "[f000]Ā\u0001\u0000: [f000]ķ\u0001\u0001\n[f000]ķ\u0001\u0002[f000]븀\u0000\n[f000]ĺ\u0001\u0003! Hurrah![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, JoinAvenue_Text_Hurrah_2, 0x802b, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_Hurrah_2, 0x802b, 2, 0
+    ActorMessageClose
     SetWord 0, 0, 0x802a, 0
     SetWord 21, 0, 0x802a, 1
     SetWord 22, 0, 0x802a, 2
@@ -643,14 +643,14 @@ L_09B9:
     SetWord 1, 0, 0x802a, 4
     SetWord 10, 0, 0x802a, 5
     // "[f000]Ā\u0001\u0000\nMet on [f000]ȁ\u0001\u0002/[f000]ȁ\u0001\u0003/20[f000]ȁ\u0001\u0001[f000]븁\u0000"
-    SystemMsg JoinAvenue_Text_Met20, 2
+    SystemMessage JoinAvenue_Text_Met20, 2
     SEPlay SEQ_SE_SW_JA_01
     SEPlay SEQ_SE_SW_JA_02
     // "[f000]ĸ\u0001\u0004\nRank [f000]ȁ\u0001\u0005"
-    SystemMsg JoinAvenue_Text_Rank, 2
+    SystemMessage JoinAvenue_Text_Rank, 2
     SEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
 
 L_0A5F:
     WorkAdd 0x802a, 1
@@ -658,20 +658,20 @@ L_0A5F:
 
 L_0A6B:
     SetOwnValue 24, 1
-    ActorCmdExec 255, Movement_0D28
-    ActorCmdExec 0x8025, Movement_0D28
-    ActorCmdExec 0x8026, Movement_0D28
-    ActorCmdExec 0x8027, Movement_0D28
-    ActorCmdExec 0x8028, Movement_0D28
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0D28
+    ActorCommandExec 0x8025, Movement_0D28
+    ActorCommandExec 0x8026, Movement_0D28
+    ActorCommandExec 0x8027, Movement_0D28
+    ActorCommandExec 0x8028, Movement_0D28
+    ActorCommandWait
     FadeEx 3, 0, 16, 2
     FadeExWait
     EndSceneAnim 1
-    ActorSetGPos 255, 15, 0, 40, 1
-    ActorSetGPos 0x8025, 14, 0, 39, 1
-    ActorSetGPos 0x8026, 16, 0, 39, 1
-    ActorSetGPos 0x8027, 13, 0, 38, 1
-    ActorSetGPos 0x8028, 17, 0, 38, 1
+    ActorSetGPosition 255, 15, 0, 40, 1
+    ActorSetGPosition 0x8025, 14, 0, 39, 1
+    ActorSetGPosition 0x8026, 16, 0, 39, 1
+    ActorSetGPosition 0x8027, 13, 0, 38, 1
+    ActorSetGPosition 0x8028, 17, 0, 38, 1
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 64037, 0, 0xe1000, 0xf8000, 0x24000, 0x247000, 1
@@ -724,8 +724,8 @@ L_0BA4:
 
 L_0BB0:
     VMSleep 10
-    ActorCmdExec 0x802b, Movement_0D30
-    ActorCmdWait
+    ActorCommandExec 0x802b, Movement_0D30
+    ActorCommandWait
     WorkGet 0x802c, 0x802a
     WorkAdd 0x802c, 1
     WordSetNumber 4, 0x802c, 1
@@ -736,10 +736,10 @@ L_0BB0:
     SEPlay SEQ_SE_SW_JA_01
     SEPlay SEQ_SE_SW_JA_02
     // "Assistant [f000]Ȁ\u0001\u0004: [f000]Ā\u0001\u0000\nMet on [f000]ȁ\u0001\u0002/[f000]ȁ\u0001\u0003/20[f000]ȁ\u0001\u0001"
-    SystemMsg JoinAvenue_Text_AssistantMet20, 1
+    SystemMessage JoinAvenue_Text_AssistantMet20, 1
     SEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
     WorkAdd 0x802a, 1
     VMJump L_0B21
 
@@ -751,21 +751,21 @@ L_0C19:
     SEPlay SEQ_SE_SW_JA_01
     SEPlay SEQ_SE_SW_JA_02
     // "[f000]ĺ\u0001\u0002's [f000]Ĺ\u0001\u0000\nRank [f000]Ȃ\u0001\u0001"
-    SystemMsg JoinAvenue_Text_SRank, 1
+    SystemMessage JoinAvenue_Text_SRank, 1
     SEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     RecordGet 127, 0x8029
     WordSetNumber 0, 0x8029, 7
     RecordGet 128, 0x8029
     WordSetNumber 1, 0x8029, 7
     SetWord 12, 255, 0, 2
     // "People recommended: [f000]Ȇ\u0001\u0000\nPeople invited: [f000]Ȇ\u0001\u0001[f000]븁\u0000\nPopularity of the avenue:\n“[f000]ł\u0001\u0002\"[f000]븁\u0000"
-    SystemMsg JoinAvenue_Text_PeopleRecommendedPeopleInvited, 1
+    SystemMessage JoinAvenue_Text_PeopleRecommendedPeopleInvited, 1
     SetWord 8, 255, 0, 0
     GetValue 63, 0x8029
     WorkAdd 0x8029, 36
-    SystemMsg 0x8029, 1
-    SystemMsgClose
+    SystemMessage 0x8029, 1
+    SystemMessageClose
     SEPlay SEQ_SE_MSCL_09
     FadeOutWhite
     FadeWait

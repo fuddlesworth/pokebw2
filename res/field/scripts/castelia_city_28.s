@@ -16,11 +16,11 @@ Script_2:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004B
-    ActorSetGPos 0, 9, 0, 2, 1
+    ActorSetGPosition 0, 9, 0, 2, 1
     VMJump L_0057
 
 L_004B:
-    ActorSetGPos 0, 7, 0, 2, 1
+    ActorSetGPosition 0, 7, 0, 2, 1
 
 L_0057:
     VMHalt
@@ -34,8 +34,8 @@ Script_1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CD
     // "Do you want to go up?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_WantGoUp, 0, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_WantGoUp, 0, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -45,12 +45,12 @@ Script_1:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0172
-    PlayerGetDir 0x8021
+    PlayerGetDirection 0x8021
     VMStackPush 0x8021
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D3
-    ActorCmdExec 0, Movement_03DC
+    ActorCommandExec 0, Movement_03DC
     VMJump L_00FC
 
 L_00D3:
@@ -58,22 +58,22 @@ L_00D3:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F4
-    ActorCmdExec 0, Movement_0408
+    ActorCommandExec 0, Movement_0408
     VMJump L_00FC
 
 L_00F4:
-    ActorCmdExec 0, Movement_0434
+    ActorCommandExec 0, Movement_0434
 
 L_00FC:
     // "I need to check you.[f000]븁\u0000\nFrisk, frisk...\nFrisk, frisk... And one more frisk...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_NeedCheckFriskFrisk, 0, 0, 0
-    ActorMsgClose
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_NeedCheckFriskFrisk, 0, 0, 0
+    ActorMessageClose
+    ActorCommandWait
     VMStackPush 0x8021
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012D
-    ActorCmdExec 0, Movement_03F4
+    ActorCommandExec 0, Movement_03F4
     VMJump L_0156
 
 L_012D:
@@ -81,25 +81,25 @@ L_012D:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_014E
-    ActorCmdExec 0, Movement_0420
+    ActorCommandExec 0, Movement_0420
     VMJump L_0156
 
 L_014E:
-    ActorCmdExec 0, Movement_044C
+    ActorCommandExec 0, Movement_044C
 
 L_0156:
-    ActorCmdWait
+    ActorCommandWait
     // "You don't seem to have\nanything suspicious.[f000]븁\u0000\nOK! You can go.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_DontSeemHaveAnything, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_DontSeemHaveAnything, 0, 0, 0
+    ActorMessageClose
     VMCall L_036F
     VMJump L_0188
 
 L_0172:
     // "OK! You can go."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_OkCanGo, 0, 0, 0
-    MsgWaitAdvance
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_OkCanGo, 0, 0, 0
+    MessageWaitAdvance
+    ActorMessageClose
     VMCall L_036F
 
 L_0188:
@@ -107,29 +107,29 @@ L_0188:
     VMJump L_01C7
 
 L_0194:
-    MsgWinCloseAll
-    PlayerGetDir 0x8021
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8021
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_01B7
-    ActorCmdExec 0, Movement_046C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_046C
+    ActorCommandWait
 
 L_01B7:
     // "...OK. That's fine, then."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_OkThatsFineThen, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_OkThatsFineThen, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_01C7:
     VMJump L_01DD
 
 L_01CD:
     // "OK! You can go."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_OkCanGo, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_OkCanGo, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_01DD:
     FinishAllEvents
@@ -138,19 +138,19 @@ L_01DD:
 
 Script_3:
     ActorsPauseAll
-    PlayerGetDir 0x8021
-    ActorCmdExec 0, Movement_03AC
+    PlayerGetDirection 0x8021
+    ActorCommandExec 0, Movement_03AC
     VMStackPush 0x8021
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_020C
-    ActorCmdExec 255, Movement_0460
+    ActorCommandExec 255, Movement_0460
 
 L_020C:
-    ActorCmdWait
+    ActorCommandWait
     // "Do you want to go up?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_WantGoUp, 0, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_WantGoUp, 0, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -160,12 +160,12 @@ L_020C:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_030C
-    PlayerGetDir 0x8021
+    PlayerGetDirection 0x8021
     VMStackPush 0x8021
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_026D
-    ActorCmdExec 0, Movement_03DC
+    ActorCommandExec 0, Movement_03DC
     VMJump L_0296
 
 L_026D:
@@ -173,22 +173,22 @@ L_026D:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_028E
-    ActorCmdExec 0, Movement_0408
+    ActorCommandExec 0, Movement_0408
     VMJump L_0296
 
 L_028E:
-    ActorCmdExec 0, Movement_0434
+    ActorCommandExec 0, Movement_0434
 
 L_0296:
     // "I need to check you.[f000]븁\u0000\nFrisk, frisk...\nFrisk, frisk... And one more frisk...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_NeedCheckFriskFrisk, 0, 0, 0
-    ActorMsgClose
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_NeedCheckFriskFrisk, 0, 0, 0
+    ActorMessageClose
+    ActorCommandWait
     VMStackPush 0x8021
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C7
-    ActorCmdExec 0, Movement_03F4
+    ActorCommandExec 0, Movement_03F4
     VMJump L_02F0
 
 L_02C7:
@@ -196,25 +196,25 @@ L_02C7:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E8
-    ActorCmdExec 0, Movement_0420
+    ActorCommandExec 0, Movement_0420
     VMJump L_02F0
 
 L_02E8:
-    ActorCmdExec 0, Movement_044C
+    ActorCommandExec 0, Movement_044C
 
 L_02F0:
-    ActorCmdWait
+    ActorCommandWait
     // "You don't seem to have\nanything suspicious.[f000]븁\u0000\nOK! You can go.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_DontSeemHaveAnything, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_DontSeemHaveAnything, 0, 0, 0
+    ActorMessageClose
     VMCall L_036F
     VMJump L_0322
 
 L_030C:
     // "OK! You can go."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_OkCanGo, 0, 0, 0
-    MsgWaitAdvance
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_OkCanGo, 0, 0, 0
+    MessageWaitAdvance
+    ActorMessageClose
     VMCall L_036F
 
 L_0322:
@@ -222,21 +222,21 @@ L_0322:
     VMJump L_0369
 
 L_032E:
-    MsgWinCloseAll
-    PlayerGetDir 0x8021
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8021
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0351
-    ActorCmdExec 0, Movement_046C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_046C
+    ActorCommandWait
 
 L_0351:
     // "...OK. That's fine, then.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_OkThatsFineThen_2, 0, 0, 0
-    ActorMsgClose
-    ActorCmdExec 255, Movement_0474
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_OkThatsFineThen_2, 0, 0, 0
+    ActorMessageClose
+    ActorCommandExec 255, Movement_0474
+    ActorCommandWait
 
 L_0369:
     FinishAllEvents
@@ -244,18 +244,18 @@ L_0369:
     VMHalt
 
 L_036F:
-    PlayerGetDir 0x8021
+    PlayerGetDirection 0x8021
     VMStackPush 0x8021
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0396
-    ActorCmdExec 0, Movement_03BC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_03BC
+    ActorCommandWait
     VMJump L_03A0
 
 L_0396:
-    ActorCmdExec 0, Movement_03D0
-    ActorCmdWait
+    ActorCommandExec 0, Movement_03D0
+    ActorCommandWait
 
 L_03A0:
     VMReturn
@@ -344,9 +344,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm invited to a party, but the person\nin front of the elevator wants[f000]븀\u0000\nto pat me down.[f000]븁\u0000\nOr is it just my imagination?"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_ImInvitedPartyBut, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_ImInvitedPartyBut, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -356,9 +356,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I talked with a lot of people upstairs.\nIt was fun!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_TalkedLotPeopleUpstairs, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_TalkedLotPeopleUpstairs, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -368,9 +368,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Where are you from?[f000]븁\u0000\nReally? You're from Aspertia City?\nIt's a great place![f000]븀\u0000\nThat outlook is fantastic!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity28_Text_WhereFromReallyYoure, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_WhereFromReallyYoure, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

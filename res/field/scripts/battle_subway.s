@@ -319,8 +319,8 @@ L_0543:
 L_055B:
     Tool 12, 0, 0, 16416
     ActorNew 0, 4, 3, 224, 162, 0
-    ActorCmdExec 224, Movement_0580
-    ActorCmdWait
+    ActorCommandExec 224, Movement_0580
+    ActorCommandWait
     VMReturn
     .balign 4, 0
 
@@ -342,8 +342,8 @@ L_058C:
     VMJumpIf CMP_STACK, L_05FF
     Tool 411, 0, 0, 16416
     ActorNew 0, 4, 3, 224, 162, 0
-    ActorCmdExec 224, Movement_0654
-    ActorCmdWait
+    ActorCommandExec 224, Movement_0654
+    ActorCommandWait
     Tool 412, 0, 0, 16417
     ActorNew 0, 4, 3, 225, 163, 0
     VMJump L_0639
@@ -351,15 +351,15 @@ L_058C:
 L_05FF:
     Tool 12, 0, 0, 16416
     ActorNew 0, 4, 3, 224, 162, 0
-    ActorCmdExec 224, Movement_0654
-    ActorCmdWait
+    ActorCommandExec 224, Movement_0654
+    ActorCommandWait
     Tool 31, 0, 0, 16417
     ActorNew 0, 4, 3, 225, 163, 0
 
 L_0639:
-    ActorCmdExec 224, Movement_0660
-    ActorCmdExec 225, Movement_0670
-    ActorCmdWait
+    ActorCommandExec 224, Movement_0660
+    ActorCommandExec 225, Movement_0670
+    ActorCommandWait
     WorkSetConst 0x8029, 0
     VMReturn
     .balign 4, 0
@@ -648,9 +648,9 @@ L_0A65:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0AAB
     // "Would you like to save the last battle as\nyour Battle Video?"
-    SystemMsg BattleSubway_Text_WouldLikeSaveLast, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage BattleSubway_Text_WouldLikeSaveLast, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -685,7 +685,7 @@ L_0B0B:
 L_0B0F:
     FadeOutBlackQ
     FadeWait
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x4179, 1
     Tool 347, 0, 0, 0
     Tool 202, 1, 0, 0
@@ -796,17 +796,17 @@ Movement_0C54:
     MoveEnd
 
 L_0C5C:
-    ActorCmdExec 226, Movement_0B4C
-    ActorCmdExec 224, Movement_0BDC
-    ActorCmdExec 255, Movement_0BEC
+    ActorCommandExec 226, Movement_0B4C
+    ActorCommandExec 224, Movement_0BDC
+    ActorCommandExec 255, Movement_0BEC
     VMReturn
 
 L_0C76:
-    ActorCmdExec 226, Movement_0B5C
-    ActorCmdExec 227, Movement_0B74
-    ActorCmdExec 224, Movement_0BFC
-    ActorCmdExec 225, Movement_0C1C
-    ActorCmdExec 255, Movement_0C0C
+    ActorCommandExec 226, Movement_0B5C
+    ActorCommandExec 227, Movement_0B74
+    ActorCommandExec 224, Movement_0BFC
+    ActorCommandExec 225, Movement_0C1C
+    ActorCommandExec 255, Movement_0C0C
     VMReturn
 
 L_0CA0:
@@ -873,7 +873,7 @@ L_0D9C:
     Tool 11, 0, 0, 32784
     WordSetNumber 1, 0x8010, 1
     // "Current winning streak: [f000]ȃ\u0001\u0000![f000]븁\u0000\nNext car: No. [f000]Ȁ\u0001\u0001.\nContinue to battle?"
-    SystemMsg BattleSubway_Text_CurrentWinningStreakNext, 2
+    SystemMessage BattleSubway_Text_CurrentWinningStreakNext, 2
     ListMenuAnchorTopRight 31, 1, 0, 0, 32784
     Tool 355, 0, 0, 32822
     VMStackPush 0x8036
@@ -898,7 +898,7 @@ L_0E1E:
     VMJump L_0E9A
 
 L_0E33:
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8035
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -936,8 +936,8 @@ L_0EB9:
 
 L_0ECC:
     // "Save and quit the game?"
-    SystemMsg BattleSubway_Text_SaveQuitGame, 2
-    YesNoWin 0x8010
+    SystemMessage BattleSubway_Text_SaveQuitGame, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -949,11 +949,11 @@ L_0ECC:
     Tool 202, 1, 0, 0
     FreeWork
     // "Saving...\nDon't turn off the power."
-    SystemMsg BattleSubway_Text_SavingDontTurnOff, 2
+    SystemMessage BattleSubway_Text_SavingDontTurnOff, 2
     SaveDataWrite 0x8010
     FadeEx 3, 0, 16, 2
     FadeExWait
-    SystemMsgClose
+    SystemMessageClose
     GameCommDisconnect 0x8010
     FieldSubscreenDisable
     VMSleep 8
@@ -969,9 +969,9 @@ L_0F4B:
 
 L_0F5E:
     // "Cancel your challenge?"
-    SystemMsg BattleSubway_Text_CancelChallenge, 2
+    SystemMessage BattleSubway_Text_CancelChallenge, 2
     Tool 44, 1, 0, 32784
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1026,7 +1026,7 @@ L_101F:
     Tool 11, 0, 0, 32784
     WordSetNumber 1, 0x8010, 1
     // "Current winning streak: [f000]ȃ\u0001\u0000![f000]븁\u0000\nNext car: No. [f000]Ȁ\u0001\u0001.\nContinue to battle?"
-    SystemMsg BattleSubway_Text_CurrentWinningStreakNext, 2
+    SystemMessage BattleSubway_Text_CurrentWinningStreakNext, 2
     ListMenuAnchorTopRight 31, 1, 0, 0, 32784
     Tool 355, 0, 0, 32825
     VMStackPush 0x8039
@@ -1051,14 +1051,14 @@ L_10AE:
 
 L_10C9:
     // "Awaiting your friend's selection."
-    SystemMsg BattleSubway_Text_AwaitingFriendsSelection, 2
+    SystemMessage BattleSubway_Text_AwaitingFriendsSelection, 2
     Tool 319, 0, 0, 0
     Tool 402, 52, 0, 32800
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1100
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_1916
     VMReturn
 
@@ -1070,13 +1070,13 @@ L_1100:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1137
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_1916
     VMReturn
 
 L_1137:
     Tool 406, 2, 0, 16384
-    SystemMsgClose
+    SystemMessageClose
     Tool 415, 0, 0, 32800
     VMStackPush 0x8020
     VMStackPushConst 1
@@ -1091,10 +1091,10 @@ L_1168:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11BC
     // "You have chosen to retire from\nthis challenge."
-    SystemMsg BattleSubway_Text_HaveChosenRetireFrom, 2
+    SystemMessage BattleSubway_Text_HaveChosenRetireFrom, 2
     VMSleep 30
     Tool 402, 54, 0, 32800
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1133,22 +1133,22 @@ L_1215:
 
 L_1221:
     // "Cancel your challenge?"
-    SystemMsg BattleSubway_Text_CancelChallenge, 2
+    SystemMessage BattleSubway_Text_CancelChallenge, 2
     Tool 44, 1, 0, 32784
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1326
     // "Awaiting your friend's selection."
-    SystemMsg BattleSubway_Text_AwaitingFriendsSelection, 2
+    SystemMessage BattleSubway_Text_AwaitingFriendsSelection, 2
     Tool 319, 0, 0, 0
     Tool 402, 52, 0, 32800
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_127D
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_1916
     VMReturn
 
@@ -1160,7 +1160,7 @@ L_127D:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12B4
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_1916
     VMReturn
 
@@ -1171,16 +1171,16 @@ L_12B4:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12E5
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_1916
     VMReturn
 
 L_12E5:
     // "You have chosen to retire from\nthis challenge."
-    SystemMsg BattleSubway_Text_HaveChosenRetireFrom, 2
+    SystemMessage BattleSubway_Text_HaveChosenRetireFrom, 2
     VMSleep 30
     Tool 402, 54, 0, 32800
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1204,32 +1204,32 @@ L_132C:
     VMReturn
 
 L_1340:
-    ActorCmdExec 226, Movement_0B4C
-    ActorCmdExec 224, Movement_0B84
-    ActorCmdExec 255, Movement_0B94
-    ActorCmdWait
+    ActorCommandExec 226, Movement_0B4C
+    ActorCommandExec 224, Movement_0B84
+    ActorCommandExec 255, Movement_0B94
+    ActorCommandWait
     VMReturn
 
 L_135C:
-    ActorCmdExec 226, Movement_0B5C
-    ActorCmdExec 227, Movement_0B74
-    ActorCmdExec 224, Movement_0BA8
-    ActorCmdExec 225, Movement_0BB8
-    ActorCmdExec 255, Movement_0BC8
-    ActorCmdWait
+    ActorCommandExec 226, Movement_0B5C
+    ActorCommandExec 227, Movement_0B74
+    ActorCommandExec 224, Movement_0BA8
+    ActorCommandExec 225, Movement_0BB8
+    ActorCommandExec 255, Movement_0BC8
+    ActorCommandWait
     VMReturn
 
 L_1388:
-    ActorCmdExec 224, Movement_0C34
-    ActorCmdExec 255, Movement_0C54
-    ActorCmdWait
+    ActorCommandExec 224, Movement_0C34
+    ActorCommandExec 255, Movement_0C54
+    ActorCommandWait
     VMReturn
 
 L_139C:
-    ActorCmdExec 224, Movement_0C34
-    ActorCmdExec 225, Movement_0C44
-    ActorCmdExec 255, Movement_0C54
-    ActorCmdWait
+    ActorCommandExec 224, Movement_0C34
+    ActorCommandExec 225, Movement_0C44
+    ActorCommandExec 255, Movement_0C54
+    ActorCommandWait
     VMReturn
 
 L_13B8:
@@ -1256,10 +1256,10 @@ L_142C:
     Tool 320, 1, 227, 0
     Tool 352, 0, 226, 0
     // "Communicating. Please stand by..."
-    SystemMsgAsync BattleSubway_Text_CommunicatingPleaseStandBy, 2
+    SystemMessageAsync BattleSubway_Text_CommunicatingPleaseStandBy, 2
     VMSleep 15
     Tool 402, 53, 0, 32800
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1390,9 +1390,9 @@ L_168B:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_16CD
     // "Would you like to save the last battle as\nyour Battle Video?"
-    SystemMsg BattleSubway_Text_WouldLikeSaveLast, 2
-    YesNoWin 0x803c
-    SystemMsgClose
+    SystemMessage BattleSubway_Text_WouldLikeSaveLast, 2
+    YesNoWindow 0x803c
+    SystemMessageClose
     VMStackPush 0x803c
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1519,10 +1519,10 @@ L_1890:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_1904
     // "Communicating. Please stand by..."
-    SystemMsg BattleSubway_Text_CommunicatingPleaseStandBy, 2
+    SystemMessage BattleSubway_Text_CommunicatingPleaseStandBy, 2
     VMSleep 30
     Tool 402, 53, 0, 32800
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -1557,9 +1557,9 @@ L_192A:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1990
     // "Delete your existing Battle Video and\nsave the last battle?"
-    SystemMsg BattleSubway_Text_DeleteExistingBattleVideo, 2
+    SystemMessage BattleSubway_Text_DeleteExistingBattleVideo, 2
     Tool 44, 1, 0, 32832
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8040
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -1572,16 +1572,16 @@ L_1990:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_19D4
     // "Saving your Battle Video...\nDon't turn off the power."
-    SystemMsg BattleSubway_Text_SavingBattleVideoDont, 2
+    SystemMessage BattleSubway_Text_SavingBattleVideoDont, 2
     VMSleep 1
-    MsgSetLoadingSpinner 0
+    MessageSetLoadingSpinner 0
     Tool 346, 0x8042, 0, 0
-    SystemMsgClose
+    SystemMessageClose
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000's battle has been saved as a\nBattle Video."
-    SystemMsg BattleSubway_Text_SBattleHasBeen, 2
+    SystemMessage BattleSubway_Text_SBattleHasBeen, 2
     ABKeyWait
-    SystemMsgClose
+    SystemMessageClose
     Tool 354, 1, 0, 0
 
 L_19D4:
@@ -1695,17 +1695,17 @@ L_1B5B:
     VMReturn
 
 L_1B6F:
-    ActorCmdExec 224, Movement_1BA8
-    ActorCmdExec 226, Movement_1BB0
-    ActorCmdWait
+    ActorCommandExec 224, Movement_1BA8
+    ActorCommandExec 226, Movement_1BB0
+    ActorCommandWait
     VMReturn
 
 L_1B83:
-    ActorCmdExec 224, Movement_1BA8
-    ActorCmdExec 225, Movement_1BA8
-    ActorCmdExec 226, Movement_1BB0
-    ActorCmdExec 227, Movement_1BB0
-    ActorCmdWait
+    ActorCommandExec 224, Movement_1BA8
+    ActorCommandExec 225, Movement_1BA8
+    ActorCommandExec 226, Movement_1BB0
+    ActorCommandExec 227, Movement_1BB0
+    ActorCommandWait
     VMReturn
     .balign 4, 0
 

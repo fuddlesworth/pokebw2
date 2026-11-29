@@ -24,23 +24,23 @@ enum {
     LOG_VALUE_SPECIES,
 };
 
-u8 FMissionLogFV_GetCount(FunfestMissionLog *log) {
+u8 FunfestMissionLogFV_GetCount(FunfestMissionLog *log) {
     return log->count;
 }
 
-u8 FMissionLogFV_GetTop(FunfestMissionLog *log) {
+u8 FunfestMissionLogFV_GetTop(FunfestMissionLog *log) {
     return log->top;
 }
 
-void FMissionLogFV_SetTop(FunfestMissionLog *log, u8 top) {
+void FunfestMissionLogFV_SetTop(FunfestMissionLog *log, u8 top) {
     log->top = top;
 }
 
-FunfestMissionLogEntry *FMissionLogFV_AllocEntry(HeapID heapId) {
+FunfestMissionLogEntry *FunfestMissionLogFV_AllocEntry(HeapID heapId) {
     return GFL_HeapAllocate(heapId, sizeof(FunfestMissionLogEntry), TRUE, "fmission_log_accessor_fv.c", 91);
 }
 
-BOOL FMissionLogFV_PopEntry(FunfestMissionLog *log, FunfestMissionLogEntry *dest) {
+BOOL FunfestMissionLogFV_PopEntry(FunfestMissionLog *log, FunfestMissionLogEntry *dest) {
     if (log->entries[0].kind == LOG_KIND_NONE) {
         return FALSE;
     }
@@ -51,7 +51,7 @@ BOOL FMissionLogFV_PopEntry(FunfestMissionLog *log, FunfestMissionLogEntry *dest
     return TRUE;
 }
 
-int FMissionLogFV_GetIndex(FunfestMissionLog *log, int offset) {
+int FunfestMissionLogFV_GetIndex(FunfestMissionLog *log, int offset) {
     int index = log->newestIndex;
 
     if (offset < 0) {
@@ -62,8 +62,8 @@ int FMissionLogFV_GetIndex(FunfestMissionLog *log, int offset) {
     return index % FUNFEST_MISSION_LOG_MAX;
 }
 
-int FMissionLogFV_PushEntry(FunfestMissionLog *log, FunfestMissionLogEntry *entry) {
-    int index = FMissionLogFV_GetIndex(log, -1);
+int FunfestMissionLogFV_PushEntry(FunfestMissionLog *log, FunfestMissionLogEntry *entry) {
+    int index = FunfestMissionLogFV_GetIndex(log, -1);
 
     log->entries[index] = *entry;
     log->newestIndex = index;
@@ -73,8 +73,8 @@ int FMissionLogFV_PushEntry(FunfestMissionLog *log, FunfestMissionLogEntry *entr
     return 0;
 }
 
-BOOL FMissionLogFV_GetEntry(FunfestMissionLog *log, FunfestMissionLogEntry *dest, int offset) {
-    FunfestMissionLogEntry *entry = &log->entries[FMissionLogFV_GetIndex(log, offset)];
+BOOL FunfestMissionLogFV_GetEntry(FunfestMissionLog *log, FunfestMissionLogEntry *dest, int offset) {
+    FunfestMissionLogEntry *entry = &log->entries[FunfestMissionLogFV_GetIndex(log, offset)];
 
     if (entry->kind == LOG_KIND_NONE) {
         return FALSE;
@@ -83,7 +83,7 @@ BOOL FMissionLogFV_GetEntry(FunfestMissionLog *log, FunfestMissionLogEntry *dest
     return TRUE;
 }
 
-u16 FMissionLogFV_GetPassPower(FunfestMissionPassPowers *passPowers, StrBuf *name, int *received) {
+u16 FunfestMissionLogFV_GetPassPower(FunfestMissionPassPowers *passPowers, StrBuf *name, int *received) {
     if (passPowers->own.passPower != PASS_POWER_NONE) {
         GFL_StringBufLoadFixedString(name, passPowers->own.name, NELEMS(passPowers->own.name));
         *received = passPowers->own.received;
@@ -97,7 +97,7 @@ u16 FMissionLogFV_GetPassPower(FunfestMissionPassPowers *passPowers, StrBuf *nam
     return passPowers->others[0].passPower;
 }
 
-void FMissionLogFV_RemovePassPower(FunfestMissionPassPowers *passPowers, BOOL received) {
+void FunfestMissionLogFV_RemovePassPower(FunfestMissionPassPowers *passPowers, BOOL received) {
     if (received) {
         if (passPowers->count != 0) {
             MI_CpuCopy8(&passPowers->others[1], &passPowers->others[0], sizeof(FunfestMissionPassPower));
@@ -109,38 +109,38 @@ void FMissionLogFV_RemovePassPower(FunfestMissionPassPowers *passPowers, BOOL re
     }
 }
 
-void FMissionLogEntryFV_GetText(FunfestMissionLogEntry *entry, StrBuf *dest) {
+void FunfestMissionLogEntryFV_GetText(FunfestMissionLogEntry *entry, StrBuf *dest) {
     GFL_StringBufLoadFixedString(dest, entry->text, NELEMS(entry->text));
 }
 
-u8 FMissionLogEntryFV_GetLook(FunfestMissionLogEntry *entry) {
+u8 FunfestMissionLogEntryFV_GetLook(FunfestMissionLogEntry *entry) {
     if (entry->gender == GENDER_MALE) {
         return entry->look;
     }
     return entry->look + 8;
 }
 
-u8 FMissionLogEntryFV_GetGender(FunfestMissionLogEntry *entry) {
+u8 FunfestMissionLogEntryFV_GetGender(FunfestMissionLogEntry *entry) {
     return entry->gender;
 }
 
-BOOL FMissionLogEntryFV_IsOwn(FunfestMissionLogEntry *entry) {
+BOOL FunfestMissionLogEntryFV_IsOwn(FunfestMissionLogEntry *entry) {
     return entry->own;
 }
 
-u8 FMissionLogEntryFV_GetKind(FunfestMissionLogEntry *entry) {
+u8 FunfestMissionLogEntryFV_GetKind(FunfestMissionLogEntry *entry) {
     return entry->kind;
 }
 
-u16 FMissionLogEntryFV_GetValue(FunfestMissionLogEntry *entry) {
+u16 FunfestMissionLogEntryFV_GetValue(FunfestMissionLogEntry *entry) {
     return entry->value;
 }
 
-u16 FMissionLogEntryFV_GetScore(FunfestMissionLogEntry *entry) {
+u16 FunfestMissionLogEntryFV_GetScore(FunfestMissionLogEntry *entry) {
     return entry->score;
 }
 
-void FMissionLogEntryFV_SetWords(FunfestMissionLogEntry *entry, WordSet *wordSet, HeapID heapId) {
+void FunfestMissionLogEntryFV_SetWords(FunfestMissionLogEntry *entry, WordSet *wordSet, HeapID heapId) {
     StrBuf *name;
 
     GFL_WordSetClearAll(wordSet);
@@ -159,7 +159,7 @@ void FMissionLogEntryFV_SetWords(FunfestMissionLogEntry *entry, WordSet *wordSet
         loadMoveNameToStringBuffer(wordSet, 0, entry->value);
         break;
     case LOG_VALUE_TEXT:
-        FMissionLogEntryFV_GetText(entry, name);
+        FunfestMissionLogEntryFV_GetText(entry, name);
         GFL_WordSetSetStringBuffer(wordSet, 0, name, entry->gender, 1, 2);
         break;
     case LOG_VALUE_PASS_POWER:

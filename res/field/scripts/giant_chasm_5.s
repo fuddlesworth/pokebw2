@@ -14,11 +14,11 @@ L_0026:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0049
-    ObjInitWarpGPos 0, 25, 0, 25
+    ObjInitWarpGPosition 0, 25, 0, 25
     VMJump L_0053
 
 L_0049:
-    ObjInitWarpGPos 1, 25, 0, 25
+    ObjInitWarpGPosition 1, 25, 0, 25
 
 L_0053:
     VMReturn

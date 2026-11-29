@@ -19,9 +19,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm very particular about a\nPokémon's Speed!"
-    ParentActorMsg MSGFILE_SCRIPT, Route414_Text_ImVeryParticularAbout, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route414_Text_ImVeryParticularAbout, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -60,13 +60,13 @@ L_00C8:
 
 L_00CC:
     // "I'm very particular about a\nPokémon's Attack!"
-    ParentActorMsg MSGFILE_SCRIPT, Route414_Text_ImVeryParticularAbout_2, 0, 0
-    MsgWaitAdvance
+    ParentActorMessage MSGFILE_SCRIPT, Route414_Text_ImVeryParticularAbout_2, 0, 0
+    MessageWaitAdvance
     WordSetNumber 1, EVENT_WORK_0x4187, 3
     // "That's why... You![f000]븁\u0000\nDo you have a Pokémon whose Attack\nstat is the same as or higher than [f000]Ȃ\u0001\u0001?"
-    ParentActorMsg MSGFILE_SCRIPT, Route414_Text_ThatsWhyHavePokemon, 0, 0
-    MsgWaitAdvance
-    PokePartyGetCount 0x8022, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route414_Text_ThatsWhyHavePokemon, 0, 0
+    MessageWaitAdvance
+    PokemonPartyGetCount 0x8022, 0
 
 L_00F1:
     VMStackPush 0x8022
@@ -77,9 +77,9 @@ L_00F1:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016B
-    PokePartyGetParam 0x8024, 0x8023, 162
-    PokePartyIsEgg 0x8027, 0x8023
-    PokePartyGetParam 0x8028, 0x8023, 160
+    PokemonPartyGetParam 0x8024, 0x8023, 162
+    PokemonPartyIsEgg 0x8027, 0x8023
+    PokemonPartyGetParam 0x8028, 0x8023, 160
     VMStackPush 0x8024
     VMStackPush EVENT_WORK_0x4187
     VMStackCmp CMP_EQ
@@ -92,7 +92,7 @@ L_00F1:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_016B
-    WordSetPartyPokeSpecies 0, 0x8023
+    WordSetPartyPokemonSpecies 0, 0x8023
     WorkSetConst 0x8026, 1
 
 L_016B:
@@ -115,9 +115,9 @@ L_0190:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_020A
-    PokePartyGetParam 0x8024, 0x8023, 162
-    PokePartyIsEgg 0x8027, 0x8023
-    PokePartyGetParam 0x8028, 0x8023, 160
+    PokemonPartyGetParam 0x8024, 0x8023, 162
+    PokemonPartyIsEgg 0x8027, 0x8023
+    PokemonPartyGetParam 0x8028, 0x8023, 160
     VMStackPush 0x8024
     VMStackPush EVENT_WORK_0x4187
     VMStackCmp CMP_GE
@@ -130,7 +130,7 @@ L_0190:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_020A
-    WordSetPartyPokeSpecies 0, 0x8023
+    WordSetPartyPokemonSpecies 0, 0x8023
     WorkSetConst 0x8025, 1
 
 L_020A:
@@ -142,12 +142,12 @@ L_0216:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0279
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_0310
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_0310
+    ActorCommandWait
     // "Your [f000]ā\u0001\u0000!\nIt truly has the Attack stat I like![f000]븁\u0000\nI'm very happy!\nI'll give you lots of these![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route414_Text_TrulyHasAttackStat, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route414_Text_TrulyHasAttackStat, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 570
@@ -156,9 +156,9 @@ L_0216:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Various Attacks. ♪\nVarious Pokémon. ♪[f000]븁\u0000\nI don't know why, but I feel happy!\nCome back again tomorrow."
-    ParentActorMsg MSGFILE_SCRIPT, Route414_Text_VariousAttacksVariousPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route414_Text_VariousAttacksVariousPokemon, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_DAILY_0x0ad4
     VMJump L_02F6
 
@@ -167,12 +167,12 @@ L_0279:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02DC
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_0310
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_0310
+    ActorCommandWait
     // "Your [f000]ā\u0001\u0000!\nI like its Attack stat![f000]븁\u0000\nI'm so happy, so I'll give you this![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route414_Text_LikeItsAttackStat, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route414_Text_LikeItsAttackStat, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 570
@@ -181,29 +181,29 @@ L_0279:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Various Attacks. ♪\nVarious Pokémon. ♪[f000]븁\u0000\nI don't know why, but I feel happy!\nCome back again tomorrow."
-    ParentActorMsg MSGFILE_SCRIPT, Route414_Text_VariousAttacksVariousPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route414_Text_VariousAttacksVariousPokemon, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_DAILY_0x0ad4
     VMJump L_02F6
 
 L_02DC:
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_0310
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_0310
+    ActorCommandWait
     // "That's quite all right! Good things about\nPokémon are not just Attack stats.[f000]븁\u0000\nBut, today I just feel like meeting\na Pokémon whose Attack stat is[f000]븀\u0000\nhigher than [f000]Ȃ\u0001\u0001."
-    ParentActorMsg MSGFILE_SCRIPT, Route414_Text_ThatsQuiteAllRight, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route414_Text_ThatsQuiteAllRight, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_02F6:
     VMJump L_030A
 
 L_02FC:
     // "Various Attacks. ♪\nVarious Pokémon. ♪[f000]븁\u0000\nI don't know why, but I feel happy!\nCome back again tomorrow."
-    ParentActorMsg MSGFILE_SCRIPT, Route414_Text_VariousAttacksVariousPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route414_Text_VariousAttacksVariousPokemon, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_030A:
     FinishAllEvents

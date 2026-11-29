@@ -79,7 +79,7 @@ typedef struct {
     CellActor *lowerActors[FUNFEST_MISSION_APP_LOWER_ACTOR_COUNT];
     CellActor *upperActors[FUNFEST_MISSION_APP_UPPER_ACTOR_COUNT];
     CellActor *recordActors[FUNFEST_MISSION_APP_RECORD_ACTOR_COUNT];
-    FMissionAppGraphic *graphic;
+    FunfestMissionAppGraphic *graphic;
     WifiList *wifiList;
     Font *font;
     PrintQueue *printQueue;
@@ -97,12 +97,12 @@ typedef struct {
     ArcTool *missionArc;
     FunfestMissionData *missions;
     LinkFestivalRanking ranking;
-    FMissionAppResult result;
+    FunfestMissionAppResult result;
     LinkFestivalBest *best;
     // The log's last lines as the festival has them, and as the screen keeps them
-    FMissionLogFApp *log;
+    FunfestMissionLogFApp *log;
     int logCount;
-    FMissionLogFAppEntry logEntries[FUNFEST_MISSION_LOG_FAPP_COUNT];
+    FunfestMissionLogFAppEntry logEntries[FUNFEST_MISSION_LOG_FAPP_COUNT];
     // The line the scrolling log shows
     StrBuf *shownName;
     u32 shownScore;
@@ -122,35 +122,37 @@ typedef struct {
     int lastTotal;
     int lastScore;
     s16 *positions;
-} FMissionApp;
+} FunfestMissionApp;
 
 // fmission_app_draw.c
 // mode is a FMISSION_APP_MODE_*
-void FMissionAppDraw_Init(FMissionApp *work, u32 mode);
-void FMissionAppDraw_Free(FMissionApp *work);
+void FunfestMissionAppDraw_Init(FunfestMissionApp *work, u32 mode);
+void FunfestMissionAppDraw_Free(FunfestMissionApp *work);
 // Prints a string into a window at x, aligned by a PRINT_ALIGN_*
-void FMissionAppDraw_Print(FMissionApp *work, int window, u32 x, u32 y, StrBuf *stringBuffer, u32 align, u16 color);
-void FMissionAppDraw_ClearWindow(FMissionApp *work, int window);
+void FunfestMissionAppDraw_Print(FunfestMissionApp *work, int window, u32 x, u32 y, StrBuf *stringBuffer, u32 align,
+                                 u16 color);
+void FunfestMissionAppDraw_ClearWindow(FunfestMissionApp *work, int window);
 // A value of the positions' table, which holds an x and a y for each position
-s16 FMissionAppDraw_GetPosition(FMissionApp *work, u32 index);
-void FMissionAppDraw_SetActorAnim(FMissionApp *work, int type, int index, u32 sequence);
-void FMissionAppDraw_SetActorVisible(FMissionApp *work, int type, int index, BOOL visible);
-BOOL FMissionAppDraw_IsActorAnimActive(FMissionApp *work, int type, int index);
-void FMissionAppDraw_SetActorPalette(FMissionApp *work, int type, int index, u32 palette);
+s16 FunfestMissionAppDraw_GetPosition(FunfestMissionApp *work, u32 index);
+void FunfestMissionAppDraw_SetActorAnim(FunfestMissionApp *work, int type, int index, u32 sequence);
+void FunfestMissionAppDraw_SetActorVisible(FunfestMissionApp *work, int type, int index, BOOL visible);
+BOOL FunfestMissionAppDraw_IsActorAnimActive(FunfestMissionApp *work, int type, int index);
+void FunfestMissionAppDraw_SetActorPalette(FunfestMissionApp *work, int type, int index, u32 palette);
 // Shows a number with the four digit actors from `first`, at x and y
-void FMissionAppDraw_SetNumber(FMissionApp *work, int type, int first, int number, int digits, BOOL pad, int x, int y);
+void FunfestMissionAppDraw_SetNumber(FunfestMissionApp *work, int type, int first, int number, int digits, BOOL pad,
+                                     int x, int y);
 // Shows a time with the five actors from `first`: two digits, a colon and two digits
-void FMissionAppDraw_SetTime(FMissionApp *work, int type, s32 first, int minutes, int seconds);
-void FMissionAppDraw_SetLevelIcon(FMissionApp *work, int index);
+void FunfestMissionAppDraw_SetTime(FunfestMissionApp *work, int type, s32 first, int minutes, int seconds);
+void FunfestMissionAppDraw_SetLevelIcon(FunfestMissionApp *work, int index);
 // What of the sub screen is touched this frame: 0 for the return button
-int FMissionAppDraw_CheckTouch(FMissionApp *work);
+int FunfestMissionAppDraw_CheckTouch(FunfestMissionApp *work);
 // Whether the message is still being printed
-BOOL FMissionAppDraw_UpdateMessage(FMissionApp *work);
+BOOL FunfestMissionAppDraw_UpdateMessage(FunfestMissionApp *work);
 // Shows one of the result's messages in a window, at once or as a stream
-void FMissionAppDraw_ShowMessage(FMissionApp *work, int window, int message, BOOL stream);
+void FunfestMissionAppDraw_ShowMessage(FunfestMissionApp *work, int window, int message, BOOL stream);
 // How many more of an item the bag takes
-int FMissionAppDraw_GetItemRoom(FMissionApp *work, u32 item);
+int FunfestMissionAppDraw_GetItemRoom(FunfestMissionApp *work, u32 item);
 // Draws or erases the cursor that waits for a key at the message's end
-void FMissionAppDraw_SetKeyCursor(FMissionApp *work, BOOL shown);
+void FunfestMissionAppDraw_SetKeyCursor(FunfestMissionApp *work, BOOL shown);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_APP_DRAW_H

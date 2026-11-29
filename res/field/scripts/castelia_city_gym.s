@@ -22,7 +22,7 @@ Script_10:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_005F
-    ActorSetGPos 0, 25, 20, 17, 2
+    ActorSetGPosition 0, 25, 20, 17, 2
     VMJump L_008E
 
 L_005F:
@@ -34,21 +34,21 @@ L_005F:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_008E
-    ActorSetGPos 0, 27, 20, 16, 1
+    ActorSetGPosition 0, 27, 20, 16, 1
 
 L_008E:
     VMHalt
 
 Script_1:
     WorkSetConst 0x8020, 0
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     GymInsectShowEffect
     WorkCmpConst 0x8020, 0
     VMJumpIf CMP_EQ, L_00AF
     VMJump L_00BD
 
 L_00AF:
-    ActorCmdExec 255, Movement_0280
+    ActorCommandExec 255, Movement_0280
     VMJump L_00FF
 
 L_00BD:
@@ -57,7 +57,7 @@ L_00BD:
     VMJump L_00DE
 
 L_00D0:
-    ActorCmdExec 255, Movement_02A0
+    ActorCommandExec 255, Movement_02A0
     VMJump L_00FF
 
 L_00DE:
@@ -66,13 +66,13 @@ L_00DE:
     VMJump L_00FF
 
 L_00F1:
-    ActorCmdExec 255, Movement_02C0
+    ActorCommandExec 255, Movement_02C0
     VMJump L_00FF
 
 L_00FF:
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0318
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0318
+    ActorCommandWait
     WorkSetConst 0x8020, 0
     VMHalt
 
@@ -81,14 +81,14 @@ Script_2:
     WorkSetConst 0x8022, 0
     WorkGet 0x8021, 0x8000
     WorkGet 0x8022, 0x8001
-    ActorCmdExec 255, Movement_0320
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0320
+    ActorCommandWait
     WorkCmpConst 0x8022, 1
     VMJumpIf CMP_EQ, L_0148
     VMJump L_0156
 
 L_0148:
-    ActorCmdExec 255, Movement_02E0
+    ActorCommandExec 255, Movement_02E0
     VMJump L_0198
 
 L_0156:
@@ -97,7 +97,7 @@ L_0156:
     VMJump L_0177
 
 L_0169:
-    ActorCmdExec 255, Movement_02E8
+    ActorCommandExec 255, Movement_02E8
     VMJump L_0198
 
 L_0177:
@@ -106,12 +106,12 @@ L_0177:
     VMJump L_0198
 
 L_018A:
-    ActorCmdExec 255, Movement_02F0
+    ActorCommandExec 255, Movement_02F0
     VMJump L_0198
 
 L_0198:
     SEPlay SEQ_SE_GYM_M03
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8021, 0
     VMHalt
@@ -133,16 +133,16 @@ L_01E3:
 L_01EF:
     FadeInBlackQ
     FadeWait
-    ActorCmdExec 255, Movement_02F8
+    ActorCommandExec 255, Movement_02F8
     SEPlay SEQ_SE_GYM_M03
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8023, 0
     VMHalt
 
 Script_4:
-    ActorCmdExec 255, Movement_0320
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0320
+    ActorCommandWait
     VMStackPushFlag EVENT_FLAG_0x0109
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -152,15 +152,15 @@ Script_4:
     FlagSet EVENT_FLAG_0x0109
 
 L_023A:
-    ActorCmdExec 255, Movement_0300
+    ActorCommandExec 255, Movement_0300
     SEPlay SEQ_SE_GYM_M03
-    ActorCmdWait
+    ActorCommandWait
     VMHalt
 
 Script_5:
-    ActorCmdExec 255, Movement_030C
+    ActorCommandExec 255, Movement_030C
     SEPlay SEQ_SE_GYM_M03
-    ActorCmdWait
+    ActorCommandWait
     VMHalt
 
 L_025A:
@@ -242,16 +242,16 @@ Movement_0320:
 Script_6:
     ActorsPauseAll
     GymInsectPlayObject 1
-    ActorCmdExec 255, Movement_03B0
+    ActorCommandExec 255, Movement_03B0
     VMCall L_025A
-    ActorCmdWait
+    ActorCommandWait
     FlagSet EVENT_FLAG_0x010a
     TrainerBGMPlayPush TRAINER_HARLEQUIN_JACK
-    ActorCmdExec 0, Movement_03B8
-    ActorCmdWait
+    ActorCommandExec 0, Movement_03B8
+    ActorCommandWait
     // "When the cocoon breaks open,\nthe one that pops out is--moi![f000]븁\u0000\nOn that note, have a battle with moi![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCityGym_Text_WhenCocoonBreaksOpen, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_WhenCocoonBreaksOpen, 0, 0, 0
+    ActorMessageClose
     CallTrainerBattle TRAINER_HARLEQUIN_JACK, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -267,10 +267,10 @@ L_0385:
 
 L_038B:
     // "Hiding makes battle instincts dull,\nyou know.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCityGym_Text_HidingMakesBattleInstincts, 0, 0, 0
-    ActorMsgClose
-    ActorCmdExec 0, Movement_03C4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_HidingMakesBattleInstincts, 0, 0, 0
+    ActorMessageClose
+    ActorCommandExec 0, Movement_03C4
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x409d, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -297,9 +297,9 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hiding makes battle instincts dull,\nyou know."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCityGym_Text_HidingMakesBattleInstincts_2, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_HidingMakesBattleInstincts_2, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -318,8 +318,8 @@ Script_8:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_046A
     // "Clyde: Hello! You're probably\ntired from wandering all over[f000]븀\u0000\nthe crowded streets of Castelia City[f000]븀\u0000\nlooking for Team Plasma and[f000]븀\u0000\nthe Gym Leader.[f000]븁\u0000\nSo, here,\nI'll give you this![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCityGym_Text_ClydeHelloYoureProbably, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_ClydeHelloYoureProbably, 0, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 30
@@ -328,26 +328,26 @@ Script_8:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "The theme of this Gym\nis none other than cocoons![f000]븁\u0000\nYou head upward by going inside\nthe cocoons and traveling[f000]븀\u0000\nup the threads![f000]븁\u0000\nThe threads are definitely\nconnected to Burgh...eventually!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCityGym_Text_ThemeGymNoneOther, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_ThemeGymNoneOther, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x006d
     VMJump L_0478
 
 L_046A:
     // "The theme of this Gym\nis none other than cocoons![f000]븁\u0000\nYou head upward by going inside\nthe cocoons and traveling[f000]븀\u0000\nup the threads![f000]븁\u0000\nThe threads are definitely\nconnected to Burgh...eventually!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCityGym_Text_ThemeGymNoneOther, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_ThemeGymNoneOther, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0478:
     VMJump L_048C
 
 L_047E:
     // "Wow! That's amazing![f000]븁\u0000\nYou swatted aside our Gym Leader\nBurgh's tricky attacks...[f000]븁\u0000\nI can barely imagine how much\nstronger you're going to get!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCityGym_Text_WowThatsAmazingSwatted, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_WowThatsAmazingSwatted, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_048C:
     FinishAllEvents
@@ -366,7 +366,7 @@ Script_9:
     VMJumpIf CMP_STACK, L_04C5
     WordSetPlayerName 0
     // "Castelia Pokémon Gym[f000]븁\u0000\nGym Leader: Burgh\nCertified Trainers:"
-    InfoMsg CasteliaCityGym_Text_CasteliaPokemonGymGym, 2
+    InfoMessage CasteliaCityGym_Text_CasteliaPokemonGymGym, 2
     VMJump L_04E8
 
 L_04C5:
@@ -375,16 +375,16 @@ L_04C5:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04E3
     // "Castelia Pokémon Gym[f000]븁\u0000\nGym Leader: Burgh\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0000"
-    InfoMsg CasteliaCityGym_Text_CasteliaPokemonGymGym_2, 2
+    InfoMessage CasteliaCityGym_Text_CasteliaPokemonGymGym_2, 2
     VMJump L_04E8
 
 L_04E3:
     // "Castelia Pokémon Gym[f000]븁\u0000\nGym Leader: Burgh\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0000, [f000]Ā\u0001\u0001"
-    InfoMsg CasteliaCityGym_Text_CasteliaPokemonGymGym_3, 2
+    InfoMessage CasteliaCityGym_Text_CasteliaPokemonGymGym_3, 2
 
 L_04E8:
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

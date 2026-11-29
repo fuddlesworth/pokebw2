@@ -24,8 +24,8 @@ Script_2:
 
 Script_3:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_0050
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0050
+    ActorCommandWait
     FieldSetNextZone 240, 1, 801, 5, 276
     CallDiving 1
     FinishAllEvents

@@ -12,9 +12,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hey! Stunfisk! Panpour!\nMy dear precious Pokémon![f000]븀\u0000\nKick back and relax today!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity14_Text_HeyStunfiskPanpourDear, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity14_Text_HeyStunfiskPanpourDear, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -25,10 +25,10 @@ Script_2:
     ActorSetEyeToEye
     PVPlay 515, 0
     // "Papur-pur!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity14_Text_PapurPur, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity14_Text_PapurPur, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -39,10 +39,10 @@ Script_3:
     ActorSetEyeToEye
     PVPlay 618, 0
     // "Stun!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity14_Text_Stun, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity14_Text_Stun, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

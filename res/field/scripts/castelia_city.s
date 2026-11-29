@@ -35,31 +35,31 @@ Script_22:
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
-    ActorGetRailPos 255, 0x8021, 0x8022, 0x8023
+    ActorGetRailPosition 255, 0x8021, 0x8022, 0x8023
     VMStackPush 0x8023
     VMStackPushConst 11
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_00A1
-    ActorCmdExec 0, Movement_0A0C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0A0C
+    ActorCommandWait
 
 L_00A1:
     // "Iris: Hey, c'mon![f000]븁\u0000\nThumb Pier is past here![f000]븁\u0000\nIf you mention a suspicious\nplace in Castelia City, the[f000]븀\u0000\nonly places that come to mind[f000]븀\u0000\nare Narrow Street and here![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_IrisHeyCmonThumb, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_IrisHeyCmonThumb, 0, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8023
     VMStackPushConst 11
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_00D4
     DebugPrint 300
-    ActorCmdExec 0, Movement_010C
+    ActorCommandExec 0, Movement_010C
     VMJump L_00DC
 
 L_00D4:
-    ActorCmdExec 0, Movement_0114
+    ActorCommandExec 0, Movement_0114
 
 L_00DC:
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x40b1, 2
     FlagSet EVENT_FLAG_0x02ef
     FlagReset EVENT_FLAG_0x0406
@@ -83,10 +83,10 @@ Movement_0114:
 Script_9:
     ActorsPauseAll
     // "Iris: This way! This way!\nC'mon! Have a look![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_IrisWayWayCmon, 12, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 12, Movement_015C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_IrisWayWayCmon, 12, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 12, Movement_015C
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 12
     SEWait
@@ -108,9 +108,9 @@ Script_20:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
-    ActorCmdExec 11, Movement_0A2C
-    ActorCmdWait
-    PlayerGetRailPos 0x8024, 0x8025, 0x8026
+    ActorCommandExec 11, Movement_0A2C
+    ActorCommandWait
+    PlayerGetRailPosition 0x8024, 0x8025, 0x8026
     VMStackPush 0x8024
     VMStackPushConst 5
     VMStackCmp CMP_EQ
@@ -123,7 +123,7 @@ Script_20:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01CB
-    ActorCmdExec 11, Movement_08D8
+    ActorCommandExec 11, Movement_08D8
     VMJump L_03CD
 
 L_01CB:
@@ -139,7 +139,7 @@ L_01CB:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_020C
-    ActorCmdExec 11, Movement_08E4
+    ActorCommandExec 11, Movement_08E4
     VMJump L_03CD
 
 L_020C:
@@ -155,7 +155,7 @@ L_020C:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_024D
-    ActorCmdExec 11, Movement_08F0
+    ActorCommandExec 11, Movement_08F0
     VMJump L_03CD
 
 L_024D:
@@ -171,7 +171,7 @@ L_024D:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_028E
-    ActorCmdExec 11, Movement_08FC
+    ActorCommandExec 11, Movement_08FC
     VMJump L_03CD
 
 L_028E:
@@ -187,7 +187,7 @@ L_028E:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_02CF
-    ActorCmdExec 11, Movement_0908
+    ActorCommandExec 11, Movement_0908
     VMJump L_03CD
 
 L_02CF:
@@ -203,7 +203,7 @@ L_02CF:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0310
-    ActorCmdExec 11, Movement_0914
+    ActorCommandExec 11, Movement_0914
     VMJump L_03CD
 
 L_0310:
@@ -219,7 +219,7 @@ L_0310:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0351
-    ActorCmdExec 11, Movement_091C
+    ActorCommandExec 11, Movement_091C
     VMJump L_03CD
 
 L_0351:
@@ -235,7 +235,7 @@ L_0351:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0392
-    ActorCmdExec 11, Movement_0928
+    ActorCommandExec 11, Movement_0928
     VMJump L_03CD
 
 L_0392:
@@ -251,13 +251,13 @@ L_0392:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_03CD
-    ActorCmdExec 11, Movement_0934
+    ActorCommandExec 11, Movement_0934
 
 L_03CD:
-    ActorCmdWait
+    ActorCommandWait
     // "Welcome to Castelia City!!\nIt's the Castelia Harlequin Hunt![f000]븁\u0000\nI bet this is your first visit to\nCastelia City.[f000]븁\u0000\nThat's great!\nHere, have this Bicycle![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_WelcomeCasteliaCityIts, 11, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_WelcomeCasteliaCityIts, 11, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 450
@@ -266,9 +266,9 @@ L_03CD:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "The Castelia Harlequin Hunt's\nrules are simple![f000]븁\u0000\nAll you have to do is visit specific\nplaces and talk to the Harlequin there![f000]븀\u0000\nWhether you participate is up to you![f000]븀\u0000\nThe places to look are...[f000]븁\u0000\nThe Medal Office![f000]븁\u0000\nPasserby Analytics HQ![f000]븁\u0000\nAnd the Battle Company![f000]븁\u0000\nRide the Bicycle I gave\nyou, and go, go, go!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_CasteliaHarlequinHuntsRules, 11, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_CasteliaHarlequinHuntsRules, 11, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMStackPush 0x8024
     VMStackPushConst 5
     VMStackCmp CMP_EQ
@@ -281,7 +281,7 @@ L_03CD:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_044E
-    ActorCmdExec 11, Movement_0940
+    ActorCommandExec 11, Movement_0940
     VMJump L_0650
 
 L_044E:
@@ -297,7 +297,7 @@ L_044E:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_048F
-    ActorCmdExec 11, Movement_0950
+    ActorCommandExec 11, Movement_0950
     VMJump L_0650
 
 L_048F:
@@ -313,7 +313,7 @@ L_048F:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_04D0
-    ActorCmdExec 11, Movement_0960
+    ActorCommandExec 11, Movement_0960
     VMJump L_0650
 
 L_04D0:
@@ -329,7 +329,7 @@ L_04D0:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0511
-    ActorCmdExec 11, Movement_0970
+    ActorCommandExec 11, Movement_0970
     VMJump L_0650
 
 L_0511:
@@ -345,7 +345,7 @@ L_0511:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0552
-    ActorCmdExec 11, Movement_0980
+    ActorCommandExec 11, Movement_0980
     VMJump L_0650
 
 L_0552:
@@ -361,7 +361,7 @@ L_0552:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0593
-    ActorCmdExec 11, Movement_0990
+    ActorCommandExec 11, Movement_0990
     VMJump L_0650
 
 L_0593:
@@ -377,7 +377,7 @@ L_0593:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_05D4
-    ActorCmdExec 11, Movement_099C
+    ActorCommandExec 11, Movement_099C
     VMJump L_0650
 
 L_05D4:
@@ -393,7 +393,7 @@ L_05D4:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0615
-    ActorCmdExec 11, Movement_09AC
+    ActorCommandExec 11, Movement_09AC
     VMJump L_0650
 
 L_0615:
@@ -409,10 +409,10 @@ L_0615:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0650
-    ActorCmdExec 11, Movement_09BC
+    ActorCommandExec 11, Movement_09BC
 
 L_0650:
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x40e2, 2
     MedalDiscover 19
     FlagSet EVENT_FLAG_ARRIVED_CASTELIA_CITY
@@ -432,14 +432,14 @@ Script_21:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_07E7
     // "Free-for-all! It's the Castelia\nHarlequin Hunt! You haven't visited...[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_FreeAllItsCastelia, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_FreeAllItsCastelia, 0, 0
     VMStackPush EVENT_WORK_0x40e2
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06F6
     // "You still need to visit\nthis many places: Wow! Zero![f000]븁\u0000\nThat means you've completed\nthe Castelia Harlequin Hunt![f000]븁\u0000\nCongratulations!\nThis is a small commemorative gift![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_StillNeedVisitMany_2, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_StillNeedVisitMany_2, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 50
@@ -448,9 +448,9 @@ Script_21:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "The Castelia Harlequin Hunt is a way\nto make more people love Castelia City![f000]븁\u0000\nThat's why we generously gave you a\nBicycle at the beginning. It's the best[f000]븀\u0000\nway to get around Castelia City![f000]븁\u0000\nKeep loving Castelia City![f000]븁\u0000\nCastelia City, Castelia City,\nCastelia City! ♪ Here we go! ♪"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_CasteliaHarlequinHuntWay, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_CasteliaHarlequinHuntWay, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40e2, 6
     VMJump L_07E1
 
@@ -472,7 +472,7 @@ L_0702:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0750
     // "The Medal Office![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_MedalOffice, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_MedalOffice, 11, 0, 0
     WorkAdd 0x8027, 1
     VMJump L_07C0
 
@@ -486,7 +486,7 @@ L_0750:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_078B
     // "Passerby Analytics HQ![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_PasserbyAnalyticsHq, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_PasserbyAnalyticsHq, 11, 0, 0
     WorkAdd 0x8027, 1
     VMJump L_07C0
 
@@ -500,7 +500,7 @@ L_078B:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_07C0
     // "The Battle Company![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_BattleCompany, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_BattleCompany, 11, 0, 0
     WorkAdd 0x8027, 1
 
 L_07C0:
@@ -510,18 +510,18 @@ L_07C0:
 L_07CC:
     WordSetNumber 0, 0x8027, 1
     // "You still need to visit\nthis many places: [f000]Ȁ\u0001\u0000![f000]븁\u0000\nSo explore Castelia City, and enjoy\nthe Castelia Harlequin Hunt!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_StillNeedVisitMany, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_StillNeedVisitMany, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_07E1:
     VMJump L_07F5
 
 L_07E7:
     // "The Castelia Harlequin Hunt is a way\nto make more people love Castelia City![f000]븁\u0000\nThat's why we generously gave you a\nBicycle at the beginning. It's the best[f000]븀\u0000\nway to get around Castelia City![f000]븁\u0000\nKeep loving Castelia City![f000]븁\u0000\nCastelia City, Castelia City,\nCastelia City! ♪ Here we go! ♪"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_CasteliaHarlequinHuntWay, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_CasteliaHarlequinHuntWay, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_07F5:
     WorkSetConst 0x8028, 0
@@ -535,8 +535,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Castelia City\nA City of Grandeur"
-    MsgPlaceSign CasteliaCity_Text_CasteliaCityCityGrandeur, 1
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity_Text_CasteliaCityCityGrandeur, 1
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -546,8 +546,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Castelia City\nA City of Grandeur"
-    MsgPlaceSign CasteliaCity_Text_CasteliaCityCityGrandeur, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity_Text_CasteliaCityCityGrandeur, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -557,8 +557,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Ahead: Castelia Street\nOcean Side: Cruise Dock"
-    MsgPlaceSign CasteliaCity_Text_AheadCasteliaStreetOcean, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity_Text_AheadCasteliaStreetOcean, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -568,8 +568,8 @@ Script_4:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Ahead: Mode Street\nOcean Side: Prime Pier"
-    MsgPlaceSign CasteliaCity_Text_AheadModeStreetOcean, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity_Text_AheadModeStreetOcean, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -579,8 +579,8 @@ Script_5:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Ahead: Narrow Street\nOcean Side: Unity Pier"
-    MsgPlaceSign CasteliaCity_Text_AheadNarrowStreetOcean, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity_Text_AheadNarrowStreetOcean, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -590,8 +590,8 @@ Script_6:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Ahead: Pokémon Gym\nOcean Side: Liberty Pier"
-    MsgPlaceSign CasteliaCity_Text_AheadPokemonGymOcean, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity_Text_AheadPokemonGymOcean, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -601,8 +601,8 @@ Script_7:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Passerby Analytics HQ\n...People pass by as they walk along."
-    MsgPlaceSign CasteliaCity_Text_PasserbyAnalyticsHqPeople, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity_Text_PasserbyAnalyticsHqPeople, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -612,8 +612,8 @@ Script_8:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Battle Company\nTalented Trainers Welcome!"
-    MsgPlaceSign CasteliaCity_Text_BattleCompanyTalentedTrainers, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity_Text_BattleCompanyTalentedTrainers, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -756,9 +756,9 @@ Script_10:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "To live surrounded by people,\ndo you have to grow to like everyone,[f000]븀\u0000\nor do you only have to like yourself?"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_LiveSurroundedByPeople, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_LiveSurroundedByPeople, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -768,9 +768,9 @@ Script_11:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I wonder what Castelia\nwas like before it got this big."
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_WonderWhatCasteliaLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_WonderWhatCasteliaLike, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -780,9 +780,9 @@ Script_12:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "It's wonderful how the Pokémon\nand women here are so full of life!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_ItsWonderfulHowPokemon, 6, 1, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_ItsWonderfulHowPokemon, 6, 1, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -792,9 +792,9 @@ Script_13:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Battle Company needs\npeople for focus testing.[f000]븁\u0000\nTrainers who are confident in\ntheir abilities should come try it!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_BattleCompanyNeedsPeople, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_BattleCompanyNeedsPeople, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -804,9 +804,9 @@ Script_14:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Seasons and trends always pass..."
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_SeasonsTrendsAlwaysPass, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_SeasonsTrendsAlwaysPass, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -816,9 +816,9 @@ Script_15:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "...When I fall asleep in my bed.[f000]븁\u0000\n...When my Pokémon's attack\nhits critically![f000]븁\u0000\nMy life is full of things\nthat bring me joy!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_WhenFallAsleepBed, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_WhenFallAsleepBed, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -828,9 +828,9 @@ Script_16:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm a battling Clerk ⑭!\nIf I don't give up, I'll win someday!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_ImBattlingClerkIf, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_ImBattlingClerkIf, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -840,9 +840,9 @@ Script_17:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Everyone's faces blend together!\nIs that because I'm tired?"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_EveryonesFacesBlendTogether, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_EveryonesFacesBlendTogether, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -852,9 +852,9 @@ Script_18:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "When you're tired, rest!\nDon't force yourself to be energetic!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_WhenYoureTiredRest, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_WhenYoureTiredRest, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -864,9 +864,9 @@ Script_19:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Should I change my Pokémon's moves\nor its held items?"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity_Text_ShouldChangePokemonsMoves, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_ShouldChangePokemonsMoves, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

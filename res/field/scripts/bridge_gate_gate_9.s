@@ -12,9 +12,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "How was it?\nFor Pokémon under the ocean,[f000]븀\u0000\nthe world looks like that, doesn't it?"
-    ParentActorMsg MSGFILE_SCRIPT, BridgeGateGate9_Text_HowPokemonUnderOcean, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate9_Text_HowPokemonUnderOcean, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -24,9 +24,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The path is to see rather than to move."
-    ParentActorMsg MSGFILE_SCRIPT, BridgeGateGate9_Text_PathSeeRatherThan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate9_Text_PathSeeRatherThan, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -63,8 +63,8 @@ Script_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a sign that explains\nthe Marine Tube.[f000]븁\u0000"
-    InfoMsg BridgeGateGate9_Text_ItsSignExplainsMarine, 2
-    MsgWinCloseAll
+    InfoMessage BridgeGateGate9_Text_ItsSignExplainsMarine, 2
+    MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
     FieldClose

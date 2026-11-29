@@ -45,17 +45,17 @@ Script_2:
     WordSetPlayerName 0
     WordSetMemoryLinkPlayerName 0, 1
     // "Cheren's Mom: Oh my...\nYou resemble [f000]Ā\u0001\u0001 somehow...[f000]븁\u0000\nYour name's [f000]Ā\u0001\u0000, you say?\nWow! You have a Pokédex, too![f000]븁\u0000\nEveryone grows up like this\nnow, don't they?"
-    ParentActorMsg MSGFILE_SCRIPT, NuvemaTown6_Text_CherensMomOhResemble, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NuvemaTown6_Text_CherensMomOhResemble, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_00C5
 
 L_00B4:
     WordSetPlayerName 0
     // "Cheren's Mom: Oh... So your name's\n[f000]Ā\u0001\u0000, then.[f000]븁\u0000\nWow! You have a Pokédex, too![f000]븁\u0000\nEveryone grows up like this now,\ndon't they?"
-    ParentActorMsg MSGFILE_SCRIPT, NuvemaTown6_Text_CherensMomOhNames, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NuvemaTown6_Text_CherensMomOhNames, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_00C5:
     FinishAllEvents

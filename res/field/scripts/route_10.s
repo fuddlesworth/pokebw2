@@ -10,8 +10,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "       "
-    MsgPlaceSign Route10_Text_Empty, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route10_Text_Empty, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -21,8 +21,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "                          "
-    MsgPlaceSign Route10_Text_Empty_2, 2
-    MsgPlaceSignClose
+    MessagePlaceSign Route10_Text_Empty_2, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

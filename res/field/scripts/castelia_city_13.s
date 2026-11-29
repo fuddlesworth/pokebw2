@@ -163,7 +163,7 @@ L_0297:
 L_02AA:
     VMCall L_4BE7
     // "Then, when you finish the survey,\nplease come and report it to me.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ThenWhenFinishSurvey_2, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ThenWhenFinishSurvey_2, 0x8011, 2, 0
     VMJump L_0306
 
 L_02C2:
@@ -297,7 +297,7 @@ L_0460:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0584
     // "Please choose a request on which\nyou are going to conduct a survey."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_PleaseChooseRequestWhich, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_PleaseChooseRequestWhich, 0x8011, 2, 0
     WorkGet 0x8008, 0x8025
     VMCall L_433B
     WorkGet 0x8024, 0x8010
@@ -339,7 +339,7 @@ L_0518:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0553
-    ActorMsgClose
+    ActorMessageClose
     WorkGet 0x8008, 0x8024
     VMCall L_0679
     VMCall L_3C42
@@ -3413,7 +3413,7 @@ L_2F26:
 L_2F28:
     SurveyGetCurrentQuestionID 0x804d
     // "What would you like to do today?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WhatWouldLikeToday, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WhatWouldLikeToday, 0x8011, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32784
     ListMenuAdd 12, 65535, 12
     VMStackPush 0x804d
@@ -4288,8 +4288,8 @@ L_3C32:
 
 L_3C34:
     SEPlay SEQ_SE_SYS_80
-    SystemMsg 0x804e, 2
-    SystemMsgClose
+    SystemMessage 0x804e, 2
+    SystemMessageClose
     VMReturn
 
 L_3C42:
@@ -4712,8 +4712,8 @@ L_41D8:
 
 L_41DA:
     SEPlay SEQ_SE_SYS_80
-    SystemMsg 0x804e, 2
-    SystemMsgClose
+    SystemMessage 0x804e, 2
+    SystemMessageClose
     VMReturn
 
 L_41E8:
@@ -4765,61 +4765,61 @@ L_427B:
 L_4287:
     SEPlay SEQ_SE_SYS_82
     WordSetPlayerName 1
-    SystemMsg 0x8041, 2
-    SystemMsgClose
+    SystemMessage 0x8041, 2
+    SystemMessageClose
     VMReturn
 
 L_4298:
     // "What are people's favorite things?\nWhat is popular right now?[f000]븁\u0000\nHave you ever wondered about\nthese things?[f000]븁\u0000\nWelcome to Passerby Analytics HQ![f000]븁\u0000\nThis is where you can find\nall the answers.[f000]븁\u0000\n...You have good eyes.\nEyes full of curiosity.[f000]븁\u0000\n...Good! I will specially appoint you\nas a statistician![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WhatPeoplesFavoriteThings, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WhatPeoplesFavoriteThings, 0x8011, 2, 0
+    ActorMessageClose
     SEPlay SEQ_SE_SYS_82
     WordSetPlayerName 1
     // "[f000]Ā\u0001\u0001 was appointed\nas a statistician![f000]븁\u0000"
-    SystemMsg CasteliaCity13_Text_AppointedStatistician, 2
-    SystemMsgClose
+    SystemMessage CasteliaCity13_Text_AppointedStatistician, 2
+    SystemMessageClose
     WordSetPlayerName 1
     // "Statisticians have only one task!\nThey conduct requested surveys.[f000]븁\u0000\nFirst, you'll receive survey requests\nfrom me.[f000]븁\u0000\nThen, with the Survey Radar, you'll\nchoose the survey you want to conduct.[f000]븁\u0000\nThen, if you pass by a lot of people,\nthe radar will collect the information.[f000]븁\u0000\nOf course, we've prepared compensation\nfor the survey.[f000]븁\u0000\nStatistician [f000]Ā\u0001\u0001!\nI expect you to do a great job![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_StatisticiansHaveOnlyOne, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_StatisticiansHaveOnlyOne, 0x8011, 2, 0
     VMReturn
 
 L_42C6:
     WordSetPlayerName 1
     // "Statistician [f000]Ā\u0001\u0001,\ngood to see you![f000]븁\u0000\nAre you surveying people vigorously?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_StatisticianGoodSeeSurveying, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_StatisticianGoodSeeSurveying, 0x8011, 2, 0
     VMReturn
 
 L_42D7:
     // "You've finished all the requests.[f000]븁\u0000\nFrom now on, feel free to survey\nwhatever you want to know!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_YouveFinishedAllRequests, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_YouveFinishedAllRequests, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_42E9:
     // "You've already accepted a survey\nrequest![f000]븁\u0000\nTry your best to conduct the survey.\nOr do you want to cancel the survey?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_YouveAlreadyAcceptedSurvey, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_YouveAlreadyAcceptedSurvey, 0x8011, 2, 0
     WorkSetConst 0x8008, 1
     VMCall L_017A
     VMReturn
 
 L_4303:
     // "You don't seem to have accepted\na survey request.[f000]븁\u0000\nPlease come back if you want\nto accept a request."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_DontSeemHaveAccepted, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_DontSeemHaveAccepted, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_4315:
     // "I see...[f000]븁\u0000\nI'm lonely, so\nplease come visit me sometimes."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_SeeImLonelyPlease, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_SeeImLonelyPlease, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_4327:
     // "Accept a survey request, right?[f000]븁\u0000\nFirst, choose a survey method."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_AcceptSurveyRequestRight, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_AcceptSurveyRequestRight, 0x8011, 2, 0
     VMCall L_2F78
     VMReturn
 
@@ -4859,103 +4859,103 @@ L_43AD:
 
 L_43BB:
     // "Will you accept this survey request?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WillAcceptSurveyRequest, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WillAcceptSurveyRequest, 0x8011, 2, 0
     WorkSetConst 0x8008, 0
     VMCall L_017A
     VMReturn
 
 L_43D5:
     // "Accept another request?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_AcceptAnotherRequest, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_AcceptAnotherRequest, 0x8011, 2, 0
     WorkSetConst 0x8008, 0
     VMCall L_017A
     VMReturn
 
 L_43EF:
     // "OK...[f000]븁\u0000\nPlease come back again\nif you want to accept a request."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_OkPleaseComeBack, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_OkPleaseComeBack, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_4401:
     // "OK...[f000]븁\u0000\nPlease come back again if you\nwant to accept a request."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_OkPleaseComeBack_2, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_OkPleaseComeBack_2, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_4413:
     // "Then, when you finish the survey,\nplease come and report it to me."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ThenWhenFinishSurvey, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ThenWhenFinishSurvey, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_4425:
     // "Then, please continue the survey."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ThenPleaseContinueSurvey, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ThenPleaseContinueSurvey, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_4437:
     // "You have finished the survey!\nPlease report the survey result.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_HaveFinishedSurveyPlease, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_HaveFinishedSurveyPlease, 0x8011, 2, 0
+    ActorMessageClose
     VMReturn
 
 L_4447:
     WordSetPlayerName 1
     // "It's an excellent survey![f000]븁\u0000\n[f000]Ā\u0001\u0001, you've come up to\nmy expectation.[f000]븁\u0000\nThis is the compensation for the survey.\nPlease accept this.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ItsExcellentSurveyYouve, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ItsExcellentSurveyYouve, 0x8011, 2, 0
+    ActorMessageClose
     VMReturn
 
 L_445A:
     WordSetPlayerName 1
     // "This completes all the survey requests.\n[f000]Ā\u0001\u0001, well done![f000]븀\u0000\nI'm incredibly moved![f000]븁\u0000\nThis is a token of my appreciation.\nPlease accept this.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_CompletesAllSurveyRequests, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_CompletesAllSurveyRequests, 0x8011, 2, 0
+    ActorMessageClose
     VMReturn
 
 L_446D:
     // "From now on, feel free to survey\nwhatever you want to know.[f000]븁\u0000\nI have high hopes for\nyour future success!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_FromNowFeelFree, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_FromNowFeelFree, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_447F:
     WordSetPlayerName 1
     // "I'm expecting great work\nfor the next survey, too![f000]븀\u0000\n[f000]Ā\u0001\u0001!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ImExpectingGreatWork, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ImExpectingGreatWork, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_4494:
     // "A head-count survey, right?[f000]븁\u0000\nThis is a survey to collect data for\na specified number of people.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_HeadCountSurveyRight, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_HeadCountSurveyRight, 0x8011, 2, 0
     VMReturn
 
 L_44A2:
     // "A timed survey, right?[f000]븁\u0000\nThis is a survey to collect data\nfor a specified time.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_TimedSurveyRightSurvey, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_TimedSurveyRightSurvey, 0x8011, 2, 0
     VMReturn
 
 L_44B0:
     WordSetPlayerName 1
     // "...Oh?[f000]븁\u0000\nYou've already got the data\nfor this survey![f000]븁\u0000\nI knew you could do it, [f000]Ā\u0001\u0001.\nPlease report the survey result to me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_OhYouveAlreadyGot, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_OhYouveAlreadyGot, 0x8011, 2, 0
+    ActorMessageClose
     VMReturn
 
 L_44C3:
     WordSetPlayerName 1
     // "...Oh?[f000]븁\u0000\nYou've passed by so many people already!\nI knew you could do it, [f000]Ā\u0001\u0001.[f000]븁\u0000\nI think the current data is enough.\nPlease report the survey results to me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_OhYouvePassedBy, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_OhYouvePassedBy, 0x8011, 2, 0
+    ActorMessageClose
     VMReturn
 
 L_44D6:
@@ -5005,8 +5005,8 @@ L_4569:
     VMJump L_4575
 
 L_4575:
-    ActorMsg MSGFILE_SCRIPT, 0x8041, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8041, 0x8011, 2, 0
+    ActorMessageClose
     VMReturn
 
 L_4585:
@@ -5058,7 +5058,7 @@ L_4618:
 L_4624:
     VMCall L_0C58
     WordSetNumber 1, 0x8010, 2
-    ActorMsg MSGFILE_SCRIPT, 0x8033, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8033, 0x8011, 2, 0
     VMReturn
 
 L_463F:
@@ -5480,7 +5480,7 @@ L_4BD7:
     VMReturn
 
 L_4BD9:
-    ActorMsg MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
     VMReturn
 
 L_4BE7:
@@ -5902,7 +5902,7 @@ L_517D:
     VMReturn
 
 L_517F:
-    ActorMsg MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
     VMReturn
 
 L_518D:
@@ -5912,21 +5912,21 @@ L_518D:
     VMStackPushConst 255
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_51B2
-    SurveyGetPopularOptionMsgID 0x802c, 0x802f
+    SurveyGetPopularOptionMessageID 0x802c, 0x802f
 
 L_51B2:
     VMStackPush 0x802d
     VMStackPushConst 255
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_51CB
-    SurveyGetPopularOptionMsgID 0x802d, 0x8030
+    SurveyGetPopularOptionMessageID 0x802d, 0x8030
 
 L_51CB:
     VMStackPush 0x802e
     VMStackPushConst 255
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_51E4
-    SurveyGetPopularOptionMsgID 0x802e, 0x8031
+    SurveyGetPopularOptionMessageID 0x802e, 0x8031
 
 L_51E4:
     WorkCmpConst 0x802b, 24
@@ -6367,7 +6367,7 @@ L_57A8:
     WordSetSurveyAnswer 2, 0x8031
 
 L_57C0:
-    ActorMsg MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
     VMReturn
 
 L_57CE:
@@ -7060,25 +7060,25 @@ L_60E3:
     VMReturn
 
 L_60E5:
-    ActorMsg MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
     WorkSetConst 0x8008, 1
     VMCall L_017A
     VMReturn
 
 Script_2:
     ActorsPauseAll
-    ActorCmdExec 10, Movement_7940
-    ActorCmdWait
+    ActorCommandExec 10, Movement_7940
+    ActorCommandWait
     VMCall L_791B
-    ActorCmdExec 255, Movement_794C
-    ActorCmdWait
-    ActorGetGPos 255, 0x8008, 0x8009
+    ActorCommandExec 255, Movement_794C
+    ActorCommandWait
+    ActorGetGPosition 255, 0x8008, 0x8009
     WorkCmpConst 0x8008, 6
     VMJumpIf CMP_EQ, L_6136
     VMJump L_6144
 
 L_6136:
-    ActorCmdExec 255, Movement_7958
+    ActorCommandExec 255, Movement_7958
     VMJump L_618E
 
 L_6144:
@@ -7087,7 +7087,7 @@ L_6144:
     VMJump L_6165
 
 L_6157:
-    ActorCmdExec 255, Movement_7964
+    ActorCommandExec 255, Movement_7964
     VMJump L_618E
 
 L_6165:
@@ -7096,16 +7096,16 @@ L_6165:
     VMJump L_6186
 
 L_6178:
-    ActorCmdExec 255, Movement_7978
+    ActorCommandExec 255, Movement_7978
     VMJump L_618E
 
 L_6186:
-    ActorCmdExec 255, Movement_7958
+    ActorCommandExec 255, Movement_7958
 
 L_618E:
-    ActorCmdWait
-    ActorCmdExec 10, Movement_798C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 10, Movement_798C
+    ActorCommandWait
     VMCall L_61E5
     FinishAllEvents
     ActorsUnpauseAll
@@ -8336,64 +8336,64 @@ L_72FF:
 
 L_7301:
     SEPlay SEQ_SE_SYS_82
-    SystemMsg 0x804d, 2
-    SystemMsgClose
+    SystemMessage 0x804d, 2
+    SystemMessageClose
     VMReturn
 
 L_730F:
     // "This is Passerby Analytics HQ.[f000]븁\u0000\nIf you want to join us,\nplease speak to the leader."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_PasserbyAnalyticsHqIf, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_PasserbyAnalyticsHqIf, 10, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_7321:
     WordSetPlayerName 1
     // "Hi, [f000]Ā\u0001\u0001.\nAre you conducting a survey vigorously?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_HiConductingSurveyVigorously, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_HiConductingSurveyVigorously, 10, 2, 0
     VMReturn
 
 L_7332:
     // "Actually, I have a favor to ask you.[f000]븁\u0000\nI'm asking statisticians to answer\na questionnaire.[f000]븁\u0000\nOK, here we go![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ActuallyHaveFavorAsk, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ActuallyHaveFavorAsk, 10, 2, 0
     VMReturn
 
 L_7340:
     // "I'd like to ask you to answer\na questionnaire again.[f000]븁\u0000\nWill you?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_IdLikeAskAnswer, 10, 2, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_IdLikeAskAnswer, 10, 2, 0
+    YesNoWindow 0x8010
     VMReturn
 
 L_7352:
     // "All right.[f000]븁\u0000\nIf you change your mind,\nplease speak to me."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_AllRightIfChange, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_AllRightIfChange, 10, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_7364:
     // "Oh? It looks like you've answered\nall the questionnaires.[f000]븁\u0000\nWould you like to reanswer\nthe questionnaires you did before?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_OhLooksLikeYouve, 10, 2, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_OhLooksLikeYouve, 10, 2, 0
+    YesNoWindow 0x8010
     VMReturn
 
 L_7376:
     // "Then, will you choose a questionnaire\nyou'd like to answer?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ThenWillChooseQuestionnaire, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ThenWillChooseQuestionnaire, 10, 2, 0
     VMCall L_6795
     VMReturn
 
 L_738A:
     // "Choose this questionnaire?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ChooseQuestionnaire, 10, 2, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ChooseQuestionnaire, 10, 2, 0
+    YesNoWindow 0x8010
     VMReturn
 
 L_739C:
     // "You can answer the questionnaires\nas many times as you want.[f000]븁\u0000\nIf you want to change your answers,\nplease let me know."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_CanAnswerQuestionnairesMany, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_CanAnswerQuestionnairesMany, 10, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_73AE:
@@ -8481,7 +8481,7 @@ L_74C5:
     VMReturn
 
 L_74C7:
-    ActorMsg MSGFILE_SCRIPT, 0x804d, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x804d, 10, 2, 0
     VMReturn
 
 L_74D5:
@@ -8571,7 +8571,7 @@ L_75F8:
     VMReturn
 
 L_75FA:
-    ActorMsg MSGFILE_SCRIPT, 0x8032, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8032, 10, 2, 0
     WorkGet 0x8008, 0x8034
     VMCall L_67F2
     VMReturn
@@ -8663,7 +8663,7 @@ L_7737:
     VMReturn
 
 L_7739:
-    ActorMsg MSGFILE_SCRIPT, 0x8032, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8032, 10, 2, 0
     WorkGet 0x8008, 0x8034
     VMCall L_67F2
     VMReturn
@@ -8755,69 +8755,69 @@ L_7876:
     VMReturn
 
 L_7878:
-    ActorMsg MSGFILE_SCRIPT, 0x8032, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8032, 10, 2, 0
     WorkGet 0x8008, 0x8034
     VMCall L_67F2
     VMReturn
 
 L_7892:
     // "I see, I see...\nUh-huh.[f000]븁\u0000\nNext up...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_SeeSeeUhHuh, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_SeeSeeUhHuh, 10, 2, 0
     VMReturn
 
 L_78A0:
     // "I see, I see...\nUh-huh.[f000]븁\u0000\n...OK. That's it![f000]븁\u0000\nThank you.\nI got a useful questionnaire.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_SeeSeeUhHuh_2, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_SeeSeeUhHuh_2, 10, 2, 0
     VMReturn
 
 L_78AE:
     // "Oh, I will give this questionnaire sheet\nto you, too.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_OhWillGiveQuestionnaire, 10, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_OhWillGiveQuestionnaire, 10, 2, 0
+    ActorMessageClose
     VMReturn
 
 L_78BE:
     // "And... This is a thank-you gift\nfor answering the questionnaire.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ThankGiftAnsweringQuestionnaire, 10, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ThankGiftAnsweringQuestionnaire, 10, 2, 0
+    ActorMessageClose
     VMReturn
 
 L_78CE:
     // "This is the end of\nall the questionnaires.[f000]븁\u0000\nIt was fun to get to know you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_EndAllQuestionnairesFun, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_EndAllQuestionnairesFun, 10, 2, 0
     VMReturn
 
 L_78DC:
     // "You can answer the questionnaires\nas many times as you want, so[f000]븀\u0000\nif you want to change your answers,[f000]븀\u0000\nplease let me know."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_CanAnswerQuestionnairesMany_2, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_CanAnswerQuestionnairesMany_2, 10, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_78EE:
     VMCall L_6997
     WordSetNumber 1, 0x8010, 1
     // "Now, you have...\nthis many questionnaires left: [f000]Ȁ\u0001\u0001.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_NowHaveManyQuestionnaires, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_NowHaveManyQuestionnaires, 10, 2, 0
     VMReturn
 
 L_7909:
     // "If you want to answer other\nquestionnaires, too, speak to me."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_IfWantAnswerOther, 10, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_IfWantAnswerOther, 10, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_791B:
     // "Excuse me, new statistician!\nPlease wait![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ExcuseNewStatisticianPlease, 10, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ExcuseNewStatisticianPlease, 10, 2, 0
+    ActorMessageClose
     VMReturn
 
 L_792B:
     // "Since you're here, why don't you\nanswer other questionnaires, too?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_SinceYoureHereWhy, 10, 2, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_SinceYoureHereWhy, 10, 2, 0
+    YesNoWindow 0x8010
     VMReturn
     .balign 4, 0
 
@@ -8859,7 +8859,7 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hello!\nGreeting is important, isn't it?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_HelloGreetingImportantIsnt, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_HelloGreetingImportantIsnt, 0x8011, 2, 0
     FlagGet EVENT_FLAG_0x00ce, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -8867,43 +8867,43 @@ Script_4:
     VMJumpIf CMP_STACK, L_79D7
     FlagSet EVENT_FLAG_0x00ce
     // "If you don't mind, would you tell me\nyour favorite greeting?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_IfDontMindWould, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_IfDontMindWould, 0x8011, 2, 0
     VMJump L_79E3
 
 L_79D7:
     // "If you don't mind, would you tell me\nyour favorite greeting again?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_IfDontMindWould_2, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_IfDontMindWould_2, 0x8011, 2, 0
 
 L_79E3:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_7A10
     // "Well, OK. See you again soon!\nLet's always have a cheerful greeting!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WellOkSeeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WellOkSeeAgain, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_7A4F
 
 L_7A10:
-    ActorMsgClose
+    ActorMessageClose
     CallGreetingPhraseInput 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_7A3F
     // "Yes, it's a good greeting!\nIt cheers me up![f000]븁\u0000\nPlease feel free to come and say hi again!\nI look forward to seeing you again!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_YesItsGoodGreeting, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_YesItsGoodGreeting, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_7A4F
 
 L_7A3F:
     // "Well, OK. See you again soon!\nLet's always have a cheerful greeting!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WellOkSeeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WellOkSeeAgain, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_7A4F:
     FinishAllEvents
@@ -8915,7 +8915,7 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hello! Do you always have a feeling\nof gratitude?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_HelloAlwaysHaveFeeling, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_HelloAlwaysHaveFeeling, 0x8011, 2, 0
     FlagGet EVENT_FLAG_0x00cf, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -8923,50 +8923,50 @@ Script_5:
     VMJumpIf CMP_STACK, L_7AB1
     FlagSet EVENT_FLAG_0x00cf
     // "Oh, you dropped your Poké Ball.\nHere you are.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_OhDroppedPokeBall, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_OhDroppedPokeBall, 0x8011, 2, 0
+    ActorMessageClose
     WordSetPlayerName 1
     // "[f000]Ā\u0001\u0001 received a Poké Ball.[f000]븁\u0000"
-    SystemMsg CasteliaCity13_Text_ReceivedPokeBall, 2
-    SystemMsgClose
+    SystemMessage CasteliaCity13_Text_ReceivedPokeBall, 2
+    SystemMessageClose
     // "Please remember to thank someone\nwho helps you![f000]븁\u0000\nIt may sound trivial, but it's important.[f000]븁\u0000\nNow, will you tell me your\nfeeling of gratitude?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_PleaseRememberThankSomeone, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_PleaseRememberThankSomeone, 0x8011, 2, 0
     VMJump L_7ABD
 
 L_7AB1:
     // "If you don't mind, will you show me your\nfeeling of gratitude again?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_IfDontMindWill, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_IfDontMindWill, 0x8011, 2, 0
 
 L_7ABD:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_7AEA
     // "Well, OK. See you again soon!\nDon't forget a feeling of gratitude!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WellOkSeeAgain_2, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WellOkSeeAgain_2, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_7B29
 
 L_7AEA:
-    ActorMsgClose
+    ActorMessageClose
     CallThanksPhraseInput 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_7B19
     // "What a wonderful phrase!\nIt warms my heart.[f000]븁\u0000\nIf somebody helps you,\nshow your feelings of gratitude.[f000]븁\u0000\nI am sure they will appreciate\nyour feelings."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WhatWonderfulPhraseWarms, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WhatWonderfulPhraseWarms, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_7B29
 
 L_7B19:
     // "Well, OK. See you again soon!\nDon't forget a feeling of gratitude!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WellOkSeeAgain_2, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WellOkSeeAgain_2, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_7B29:
     FinishAllEvents
@@ -8984,43 +8984,43 @@ Script_6:
     VMJumpIf CMP_STACK, L_7B66
     FlagSet EVENT_FLAG_0x0187
     // "When you're happy,\nwhat do you say?[f000]븁\u0000\nI say “Awesome!\"\nCould you teach me a new phrase?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WhenYoureHappyWhat, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WhenYoureHappyWhat, 0x8011, 2, 0
     VMJump L_7B72
 
 L_7B66:
     // "Tell me something you just\nblurt out when you're happy!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_TellSomethingJustBlurt, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_TellSomethingJustBlurt, 0x8011, 2, 0
 
 L_7B72:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_7B9F
     // "OK, then. See you next time.[f000]븁\u0000\nWhen you're happy, you have\nto express that joy, right?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_OkThenSeeNext, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_OkThenSeeNext, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_7BDE
 
 L_7B9F:
-    ActorMsgClose
+    ActorMessageClose
     CallHappyPhraseInput 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_7BCE
     // "What a wonderful phrase![f000]븁\u0000\nI registered it so I can\ninput it quickly in my[f000]븀\u0000\nTag Log comments!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_WhatWonderfulPhraseRegistered, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_WhatWonderfulPhraseRegistered, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_7BDE
 
 L_7BCE:
     // "OK, then. See you next time.[f000]븁\u0000\nWhen you're happy, you have\nto express that joy, right?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_OkThenSeeNext, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_OkThenSeeNext, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_7BDE:
     FinishAllEvents
@@ -9081,9 +9081,9 @@ L_7C8B:
     WordSetPlayerName 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -9142,9 +9142,9 @@ L_7D51:
     WordSetPlayerName 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -9194,9 +9194,9 @@ L_7DF8:
     WordSetPlayerName 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -9246,9 +9246,9 @@ L_7E9F:
     WordSetPlayerName 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -9289,9 +9289,9 @@ L_7F27:
     WordSetPlayerName 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -9323,9 +9323,9 @@ L_7F90:
     WordSetPlayerName 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -9348,9 +9348,9 @@ L_7FDA:
     WordSetPlayerName 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -9377,19 +9377,19 @@ Script_16:
     VMJumpIf CMP_STACK, L_8056
     SEPlay SEQ_SE_FLD_41
     // "I'm from the Castelia Harlequin Hunt![f000]븁\u0000\nYou found the Passerby Analytics HQ\nHarlequin! All riiight!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_ImFromCasteliaHarlequin, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_ImFromCasteliaHarlequin, 0, 0
     FlagSet EVENT_FLAG_0x0139
     WorkAdd EVENT_WORK_0x40e2, 1
     SEWait
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_8064
 
 L_8056:
     // "The statisticians research what's\npopular and what people like!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity13_Text_StatisticiansResearchWhatsPopular, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity13_Text_StatisticiansResearchWhatsPopular, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_8064:
     FinishAllEvents

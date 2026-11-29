@@ -863,7 +863,7 @@ L_0D5F:
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
     TrainerGetBattleType 0x8020, 0x8025
-    PokePartyGetCount 0x8026, 2
+    PokemonPartyGetCount 0x8026, 2
     VMStackPush 0x8025
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -929,7 +929,7 @@ L_0E5A:
     TrainerBGMPlayPush 0x8020
     TrainerGetMessageTypes 0x8021, 0x8022, 0x8023
     TrainerSayMessage 0x8020, 0x8021, 0x8011
-    ActorMsgClose
+    ActorMessageClose
     CallTrainerBattle 0x8020, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -951,7 +951,7 @@ L_0E9F:
     TrainerGetMessageTypes 0x8021, 0x8022, 0x8023
     TrainerSayMessage 0x8020, 0x8023, 0x8011
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0EB9:
@@ -959,46 +959,46 @@ L_0EB9:
     TrainerGetMessageTypes 0x8021, 0x8022, 0x8023
     TrainerSayMessage 0x8020, 0x8023, 0x8011
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0ED3:
     TrainerGetMessageTypes 0x8021, 0x8022, 0x8023
     TrainerSayMessage 0x8020, 0x8022, 0x8011
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0EE9:
     TrainerSayMessage 0x8020, TRAINER_STRIKER_TONY, 0x8011
-    ActorMsgClose
+    ActorMessageClose
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
     TrainerSayMessage 0x8020, TRAINER_STRIKER_ROBERTO, 0x8011
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0F21:
     TrainerSayMessage 0x8020, TRAINER_ROUGHNECK_FLETCHER, 0x8011
-    ActorMsgClose
+    ActorMessageClose
     TrainerGetPrizeItem 0x8020, 0x8000
     WorkSetConst 0x8001, 1
     RTCallGlobal 2805
     TrainerSayMessage 0x8020, TRAINER_YOUNGSTER_ABE, 0x8011
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0F49:
     TrainerSayMessage 0x8020, TRAINER_YOUNGSTER_ABE, 0x8011
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0F57:
@@ -1051,9 +1051,9 @@ L_0FF8:
     VMReturn
 
 L_0FFA:
-    ActorCmdExec 0x8011, Movement_1088
-    ActorCmdWait
-    PlayerGetDir 0x8010
+    ActorCommandExec 0x8011, Movement_1088
+    ActorCommandWait
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_101B
     VMJump L_1027
@@ -1161,7 +1161,7 @@ L_1156:
     TrainerEyeEventStart
     TrainerGetActorID 0, 0x8028
     TrainerSayMessage 0x8027, TRAINER_NONE, 0x8028
-    ActorMsgClose
+    ActorMessageClose
     CallTrainerBattle 0x8027, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1192,10 +1192,10 @@ L_11BD:
     TrainerEyeEventStart
     TrainerGetActorID 0, 0x802b
     TrainerSayMessage 0x8029, TRAINER_SMASHER_ASPEN, 0x802b
-    ActorMsgClose
+    ActorMessageClose
     TrainerGetActorID 1, 0x802b
     TrainerSayMessage 0x802a, TRAINER_WORKER_MATTHEW, 0x802b
-    ActorMsgClose
+    ActorMessageClose
     CallTrainerBattle 0x8029, 0x802a, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1227,13 +1227,13 @@ L_124E:
     TrainerEyeEventStart
     TrainerGetActorID 0, 0x802e
     TrainerSayMessage 0x802c, TRAINER_NONE, 0x802e
-    ActorMsgClose
+    ActorMessageClose
     TrainerBGMPlay 0x802d
     TrainerEyeEventInit 1
     TrainerEyeEventStart
     TrainerGetActorID 1, 0x802e
     TrainerSayMessage 0x802d, TRAINER_NONE, 0x802e
-    ActorMsgClose
+    ActorMessageClose
     CallTrainerBattle 0x802c, 0x802d, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1259,7 +1259,7 @@ L_12E5:
     WorkSetConst 0x8030, 0
     WorkSetConst 0x8031, 0
     WorkSetConst 0x8032, 0
-    ActorPairGetTrID 0x802f
+    ActorPairGetTrainerID 0x802f
     TrainerEyeGetTrainerID 0, 0x8030
     TrainerEyeGetTrainerID 1, 0x8031
     TrainerBGMPlayPush 0x8030
@@ -1267,25 +1267,25 @@ L_12E5:
     TrainerEyeEventStart
     TrainerGetActorID 0, 0x8032
     TrainerSayMessage 0x8030, TRAINER_NONE, 0x8032
-    ActorMsgClose
+    ActorMessageClose
     TrainerBGMPlay 0x8031
     TrainerEyeEventInit 1
     TrainerEyeEventStart
     TrainerGetActorID 1, 0x8032
     TrainerSayMessage 0x8031, TRAINER_NONE, 0x8032
-    ActorMsgClose
+    ActorMessageClose
     CallTrainerMultiBattle 0x802f, 0x8030, 0x8031, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1385
-    PokePartyGetCount 0x8008, 2
+    PokemonPartyGetCount 0x8008, 2
     VMStackPush 0x8008
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_137D
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
 
 L_137D:
     CallTrainerBattleEnd

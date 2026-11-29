@@ -46,8 +46,8 @@ Script_22:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B4
-    ActorSetGPos 0, 77, 3, 77, 1
-    ActorSetGPos 1, 77, 3, 77, 1
+    ActorSetGPosition 0, 77, 3, 77, 1
+    ActorSetGPosition 1, 77, 3, 77, 1
 
 L_00B4:
     VMHalt
@@ -57,24 +57,24 @@ Script_23:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E1
-    ActorSetGPos 0, 77, 3, 77, 1
-    ActorSetGPos 1, 77, 3, 77, 1
+    ActorSetGPosition 0, 77, 3, 77, 1
+    ActorSetGPosition 1, 77, 3, 77, 1
 
 L_00E1:
     VMHalt
 
 L_00E3:
     SEPlay SEQ_SE_MESSAGE
-    MsgPlaceSignFont4 0x8020, 0
+    MessagePlaceSignFont4 0x8020, 0
     VMStackPush EVENT_WORK_0x418f
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0108
-    MsgPlaceSignClose
-    MsgPlaceSign 0x8021, 0
+    MessagePlaceSignClose
+    MessagePlaceSign 0x8021, 0
 
 L_0108:
-    MsgPlaceSignClose
+    MessagePlaceSignClose
     VMReturn
 
 Script_1:
@@ -253,17 +253,17 @@ Script_19:
 L_030B:
     SEPlay SEQ_SE_MESSAGE
     // "HOJLFWBSCOPPH[f000]븁\u0000"
-    MsgPlaceSignFont4 AbyssalRuins5_Text_Hojlfwbscopph, 0
+    MessagePlaceSignFont4 AbyssalRuins5_Text_Hojlfwbscopph, 0
     VMStackPush EVENT_WORK_0x418f
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0330
-    MsgPlaceSignClose
+    MessagePlaceSignClose
     // "GNIKEVARBNOOG"
-    MsgPlaceSign AbyssalRuins5_Text_Gnikevarbnoog, 0
+    MessagePlaceSign AbyssalRuins5_Text_Gnikevarbnoog, 0
 
 L_0330:
-    MsgPlaceSignClose
+    MessagePlaceSignClose
 
 L_0332:
     FinishAllEvents
@@ -277,45 +277,45 @@ L_0338:
     VMJumpIf CMP_STACK, L_03B2
     SEPlay SEQ_SE_MESSAGE
     // "HOJLFWBSCOPPH[f000]븁\u0000"
-    MsgPlaceSignFont4 AbyssalRuins5_Text_Hojlfwbscopph, 0
+    MessagePlaceSignFont4 AbyssalRuins5_Text_Hojlfwbscopph, 0
     VMStackPush EVENT_WORK_0x418f
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0370
-    MsgPlaceSignClose
+    MessagePlaceSignClose
     // "GNIKEVARBNOOG"
-    MsgPlaceSign AbyssalRuins5_Text_Gnikevarbnoog, 0
+    MessagePlaceSign AbyssalRuins5_Text_Gnikevarbnoog, 0
 
 L_0370:
-    MsgPlaceSignClose
+    MessagePlaceSignClose
     EvCameraShake 0, 1, 3, 6, 1, 0, 1, 5
     SEPlay SEQ_SE_FLD_126
-    ActorCmdExec 0, Movement_03E0
-    ActorCmdExec 1, Movement_03E0
-    ActorCmdWait
+    ActorCommandExec 0, Movement_03E0
+    ActorCommandExec 1, Movement_03E0
+    ActorCommandWait
     SEWait
     // "The wall moved, and you can proceed now!"
-    SystemMsg AbyssalRuins5_Text_WallMovedCanProceed, 2
+    SystemMessage AbyssalRuins5_Text_WallMovedCanProceed, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst EVENT_WORK_0x4094, 1
     VMJump L_03DB
 
 L_03B2:
     SEPlay SEQ_SE_MESSAGE
     // "UTPMTUFHHOJLPO"
-    MsgPlaceSignFont4 AbyssalRuins5_Text_Utpmtufhhojlpo, 0
+    MessagePlaceSignFont4 AbyssalRuins5_Text_Utpmtufhhojlpo, 0
     VMStackPush EVENT_WORK_0x418f
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_03D7
-    MsgPlaceSignClose
+    MessagePlaceSignClose
     // "TSOLSTEGGNIKON"
-    MsgPlaceSign AbyssalRuins5_Text_Tsolsteggnikon, 0
+    MessagePlaceSign AbyssalRuins5_Text_Tsolsteggnikon, 0
 
 L_03D7:
     LastKeyWait
-    MsgPlaceSignClose
+    MessagePlaceSignClose
 
 L_03DB:
     VMReturn
@@ -329,22 +329,22 @@ Movement_03E0:
 Script_20:
     ActorsPauseAll
     // "It looks like you can climb up here![f000]븁\u0000\nWill you proceed to the upper floor?"
-    SystemMsg AbyssalRuins5_Text_LooksLikeCanClimb, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage AbyssalRuins5_Text_LooksLikeCanClimb, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04AC
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
-    PlayerGetGPos 0x8023, 0x8024
+    PlayerGetGPosition 0x8023, 0x8024
     WorkCmpConst 0x8023, 80
     VMJumpIf CMP_EQ, L_0432
     VMJump L_0440
 
 L_0432:
-    ActorCmdExec 255, Movement_0568
+    ActorCommandExec 255, Movement_0568
     VMJump L_0482
 
 L_0440:
@@ -353,7 +353,7 @@ L_0440:
     VMJump L_0461
 
 L_0453:
-    ActorCmdExec 255, Movement_0578
+    ActorCommandExec 255, Movement_0578
     VMJump L_0482
 
 L_0461:
@@ -362,11 +362,11 @@ L_0461:
     VMJump L_0482
 
 L_0474:
-    ActorCmdExec 255, Movement_0580
+    ActorCommandExec 255, Movement_0580
     VMJump L_0482
 
 L_0482:
-    ActorCmdWait
+    ActorCommandWait
     PlayerMoveToYAsync 0, 60, 64, 1
     VMSleep 20
     FadeOutBlack
@@ -377,14 +377,14 @@ L_0482:
 
 L_04AC:
     WorkSetConst 0x8025, 0
-    PlayerGetDir 0x8025
+    PlayerGetDirection 0x8025
     WorkCmpConst 0x8025, 0
     VMJumpIf CMP_EQ, L_04C9
     VMJump L_04D9
 
 L_04C9:
-    ActorCmdExec 255, Movement_0548
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0548
+    ActorCommandWait
     VMJump L_0542
 
 L_04D9:
@@ -393,8 +393,8 @@ L_04D9:
     VMJump L_04FC
 
 L_04EC:
-    ActorCmdExec 255, Movement_0550
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0550
+    ActorCommandWait
     VMJump L_0542
 
 L_04FC:
@@ -403,8 +403,8 @@ L_04FC:
     VMJump L_051F
 
 L_050F:
-    ActorCmdExec 255, Movement_0558
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0558
+    ActorCommandWait
     VMJump L_0542
 
 L_051F:
@@ -413,8 +413,8 @@ L_051F:
     VMJump L_0542
 
 L_0532:
-    ActorCmdExec 255, Movement_0560
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0560
+    ActorCommandWait
     VMJump L_0542
 
 L_0542:
@@ -460,8 +460,8 @@ Script_21:
     SEWait
     FadeInBlackQ
     FadeWait
-    ActorCmdExec 255, Movement_05AC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_05AC
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

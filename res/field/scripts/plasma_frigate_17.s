@@ -9,9 +9,9 @@ Script_1:
     SEPlay SEQ_SE_SW_PLAZMASHIP_09
     SEWait
     // "Warning! Warning!\nIntruders in the vessel![f000]븀\u0000\nEveryone, please respond."
-    InfoMsg PlasmaFrigate17_Text_WarningWarningIntrudersVessel, 2
+    InfoMessage PlasmaFrigate17_Text_WarningWarningIntrudersVessel, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     WorkSetConst EVENT_WORK_0x4149, 2
     FinishAllEvents
     ActorsUnpauseAll

@@ -10,94 +10,94 @@ Script_1:
     EvCameraUnbind
     EvCameraMoveTo 9694, 0, 0xecfca, 0x68000, 0x53000, 0x58000, 1
     EvCameraWait
-    ActorCmdExec 255, Movement_02A8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02A8
+    ActorCommandWait
     FadeInBlackQ
     EvCameraReturn 60
     EvCameraWait
     FadeWait
     // "Elesa: Skyla,\ncan I ask you a favor?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaSkylaCanAsk, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0290
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaSkylaCanAsk, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0290
+    ActorCommandWait
     // "Skyla: Sure, what's up?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_SkylaSureWhatsUp, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaSureWhatsUp, 0, 0, 0
+    MessageWindowCloseAll
     // "Elesa: I've decided I need\na PR makeover![f000]븁\u0000\nI wanted to try out my new ideas\nwith you, Skyla![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaIveDecidedNeed, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaIveDecidedNeed, 1, 0, 0
+    MessageWindowCloseAll
     // "Skyla: A PR makeover?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_SkylaPrMakeover, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_02B0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaPrMakeover, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_02B0
+    ActorCommandWait
     // "Elesa: That's right![f000]븁\u0000\nHere's the thing. I make what everyone\nthinks is cool into a reality, right?[f000]븁\u0000\nWell, I get to do what I want to do,\nand while being a model may be difficult,[f000]븀\u0000\nmost importantly, it's fun![f000]븁\u0000\nBut the hard parts are really hard.\nI mean, everyone judges me[f000]븀\u0000\nsimply based on my appearance.[f000]븁\u0000\nPeople say that I'm reserved,\nand that I don't look like the[f000]븀\u0000\ntype who would tell jokes![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaThatsRightHeres, 1, 0, 0
-    MsgWinCloseAll
-    MultiMsg 5, 8, 5, 1
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaThatsRightHeres, 1, 0, 0
+    MessageWindowCloseAll
+    MultiMessage 5, 8, 5, 1
     VMSleep 50
-    MsgWinCloseNo 1
-    ActorCmdExec 1, Movement_02B8
-    ActorCmdWait
+    MessageWindowCloseNumber 1
+    ActorCommandExec 1, Movement_02B8
+    ActorCommandWait
     // "Elesa: So, I've been thinking about\nit constantly since then![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaIveBeenThinking, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_02C4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaIveBeenThinking, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_02C4
+    ActorCommandWait
     // "A sophisticated joke![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_SophisticatedJoke, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_02CC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SophisticatedJoke, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_02CC
+    ActorCommandWait
     // "How should I put it...[f000]븁\u0000\nMy looks suggest that\nI'm not a lot of fun.[f000]븁\u0000\nBut I'll tear down that mistaken\nimage with my own hands![f000]븁\u0000\nI'll say something silly and give someone\nan opportunity to call me out,[f000]븀\u0000\nso we can all have a good laugh![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_HowShouldPutLooks, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_HowShouldPutLooks, 1, 0, 0
+    MessageWindowCloseAll
     // "Skyla: Uh... OK...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_SkylaUhOk, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_02B8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaUhOk, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_02B8
+    ActorCommandWait
     // "Elesa: OK, get a load of this![f000]븁\u0000\nThrow that misbehaving Klink\nin the clink![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaOkGetLoad, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_02C4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaOkGetLoad, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_02C4
+    ActorCommandWait
     // "Elesa: Cofagrigus is so cool!\nDon't you *cough* agree, Gus?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaCofagrigusCoolDont, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_02C4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaCofagrigusCoolDont, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_02C4
+    ActorCommandWait
     // "Elesa: You bought those Fossils from\nClay? Did you buy them on Clay-away?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaBoughtThoseFossils, 1, 0, 0
-    MsgWinCloseAll
-    MultiMsg 5, 8, 5, 1
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaBoughtThoseFossils, 1, 0, 0
+    MessageWindowCloseAll
+    MultiMessage 5, 8, 5, 1
     VMSleep 50
-    MsgWinCloseNo 1
+    MessageWindowCloseNumber 1
     // "Skyla: Elesa...[f000]븁\u0000\nThose are just a bunch of bad puns.\nWhere's the joke?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_SkylaElesaThoseJust, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_0288
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaElesaThoseJust, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_0288
+    ActorCommandWait
     // "Elesa: Exactly! If I make bad puns when\nI'm supposed to be telling a joke,[f000]븀\u0000\ndoesn't it give people even more[f000]븀\u0000\nof an opportunity to tease me[f000]븀\u0000\nand start a funny back-and-forth?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaExactlyIfMake, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaExactlyIfMake, 1, 0, 0
+    MessageWindowCloseAll
     // "Skyla: Um...[f000]븁\u0000\nThat's a little too sophisticated for me.\nActually, it's really hard to understand.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_SkylaUmThatsLittle, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaUmThatsLittle, 0, 0, 0
+    MessageWindowCloseAll
     // "Elesa: Really?[f000]븁\u0000\nI guess I'll just rethink\nmy fashion first.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaReallyGuessIll, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaReallyGuessIll, 1, 0, 0
+    MessageWindowCloseAll
     // "Skyla: Sounds good![f000]븁\u0000\nHey, as long as we're hanging out,\nsurely you wouldn't mind having[f000]븀\u0000\na Pokémon battle with me, right?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_SkylaSoundsGoodHey, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaSoundsGoodHey, 0, 0, 0
+    MessageWindowCloseAll
     // "Elesa: You bet!\nAnd don't call me Shirley![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_ElesaBetDontCall, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaBetDontCall, 1, 0, 0
+    MessageWindowCloseAll
     VMSleep 60
     // "Skyla: Oh, Elesa...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UndellaTown5_Text_SkylaOhElesa, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaOhElesa, 0, 0, 0
+    MessageWindowCloseAll
     EvCameraMoveTo 9694, 0, 0xecfca, 0x68000, 0x53000, 0x58000, 30
     FadeOutBlack
     FadeWait

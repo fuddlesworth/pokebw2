@@ -11,8 +11,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Desert Resort Ahead\nIt's nicer than the average desert!"
-    MsgPlaceSign DesertResort_Text_DesertResortAheadIts, 2
-    MsgPlaceSignClose
+    MessagePlaceSign DesertResort_Text_DesertResortAheadIts, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -22,9 +22,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Go through the gate, and just head\nstraight. That's how you get to[f000]븀\u0000\nthe Relic Castle."
-    ParentActorMsg MSGFILE_SCRIPT, DesertResort_Text_GoThroughGateJust, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DesertResort_Text_GoThroughGateJust, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -34,9 +34,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Desert Resort is vast, and\nthe Pokémon here are strong![f000]븀\u0000\nIt's an ideal place to test your skills!"
-    ParentActorMsg MSGFILE_SCRIPT, DesertResort_Text_DesertResortVastPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DesertResort_Text_DesertResortVastPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

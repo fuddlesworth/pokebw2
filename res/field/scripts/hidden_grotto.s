@@ -47,8 +47,8 @@ L_009F:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_00DE
-    ActorCmdExec 0x8011, Movement_0228
-    ActorCmdWait
+    ActorCommandExec 0x8011, Movement_0228
+    ActorCommandWait
     WorkOr 0x8024, 1024
     VMJump L_00E0
 
@@ -112,7 +112,7 @@ Script_3:
     VMStackPop 0x8000
     HiddenHollowReset
     FlagReset EVENT_FLAG_0x097f
-    ObjInitPointGPos 0, 15, 0, 31
+    ObjInitPointGPosition 0, 15, 0, 31
     RecordAdd 44, 1
     WorkSetConst 0x8027, 0
     FinishAllEvents
@@ -135,7 +135,7 @@ L_01DD:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0206
-    ObjInitPointGPos 0, 15, 0, 12
+    ObjInitPointGPosition 0, 15, 0, 12
 
 L_0206:
     WorkSetConst 0x8028, 0
@@ -143,8 +143,8 @@ L_0206:
 
 Script_5:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_0230
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0230
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     HiddenHollowCallWarpOut
     FinishAllEvents
@@ -169,23 +169,23 @@ Script_6:
     ActorWalkRoute 251, 14, 14, 1, 8, 1
     VMSleep 10
     ActorWalkRoute 255, 15, 14, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 251, Movement_02D8
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_02D8
+    ActorCommandWait
     // "Hey, a Pokémon![f000]븁\u0000\nA Pokémon that hides in a place\nlike this might be pretty amazing![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HiddenGrotto_Text_HeyPokemonPokemonHides, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_02F0
+    ActorMessage MSGFILE_SCRIPT, HiddenGrotto_Text_HeyPokemonPokemonHides, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_02F0
     VMSleep 8
-    ActorCmdExec 255, Movement_02E8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02E8
+    ActorCommandWait
     // "Amazing! This is a huge discovery!\nAn incredible find![f000]븁\u0000\nI'll go check a lot of other trees\nto see if there are more Hidden Grottoes![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HiddenGrotto_Text_AmazingHugeDiscoveryIncredible, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, HiddenGrotto_Text_AmazingHugeDiscoveryIncredible, 251, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 251, 15, 23, 1, 8, 1
     VMSleep 25
-    ActorCmdExec 255, Movement_02E0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02E0
+    ActorCommandWait
     ActorDelete 251
     FinishAllEvents
     ActorsUnpauseAll

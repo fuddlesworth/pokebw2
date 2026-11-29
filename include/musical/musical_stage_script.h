@@ -11,15 +11,15 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-#define STA_SCRIPT_MAX 10
+#define STAGE_SCRIPT_MAX 10
 
 // StageScript.flags
-#define STA_SCRIPT_FLAG_END 0x1
-// Runs in step with the other synced scripts, waiting for them at STA_SCRIPT_FLAG_WAIT_SYNC
-#define STA_SCRIPT_FLAG_SYNC 0x2
-#define STA_SCRIPT_FLAG_WAIT_SYNC 0x4
+#define STAGE_SCRIPT_FLAG_END 0x1
+// Runs in step with the other synced scripts, waiting for them at STAGE_SCRIPT_FLAG_WAIT_SYNC
+#define STAGE_SCRIPT_FLAG_SYNC 0x2
+#define STAGE_SCRIPT_FLAG_WAIT_SYNC 0x4
 // The script owns its file, which is freed with it
-#define STA_SCRIPT_FLAG_OWN_FILE 0x8
+#define STAGE_SCRIPT_FLAG_OWN_FILE 0x8
 
 typedef struct {
     StaActScriptSys *sys;
@@ -47,7 +47,7 @@ struct StaActScriptSys {
     HeapID heapId;
     TCBManager *tcbMgr;
     void *tcbWork;
-    StageScript *scripts[STA_SCRIPT_MAX];
+    StageScript *scripts[STAGE_SCRIPT_MAX];
     StaActing *stage;
     NNSFndList tasks;
 };
@@ -63,7 +63,7 @@ StageScriptTask *StageScript_AddTask(StaActScriptSys *sys, TCBFunction func, voi
 void StageScript_DelTask(StaActScriptSys *sys, StageScriptTask *task);
 
 // script_command.c's commands
-extern VMCommand STA_SCRIPT_COMMANDS[];
-#define STA_SCRIPT_COMMAND_COUNT 54
+extern VMCommand STAGE_SCRIPT_COMMANDS[];
+#define STAGE_SCRIPT_COMMAND_COUNT 54
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_SCRIPT_H

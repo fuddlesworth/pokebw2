@@ -84,7 +84,7 @@ enum {
     SEQUENCE_END = 10000,
 };
 
-// What FMissionApp_PrintText prints
+// What FunfestMissionApp_PrintText prints
 enum {
     TEXT_RESULT,
     TEXT_MISSION,
@@ -106,7 +106,7 @@ enum {
     JINGLE_FAILED,
 };
 
-// The steps of FMissionApp_Main
+// The steps of FunfestMissionApp_Main
 enum {
     MAIN_STEP_WAIT_WIPE_IN,
     MAIN_STEP_WAIT_END,
@@ -120,56 +120,56 @@ typedef struct {
     s16 unit;
     s16 log;
     s16 padding;
-} FMissionAppUnitText;
+} FunfestMissionAppUnitText;
 
 typedef struct {
     s16 message;
     s16 window;
-} FMissionAppLabel;
+} FunfestMissionAppLabel;
 
-typedef void (*FMissionAppFunction)(FMissionApp *work);
+typedef void (*FunfestMissionAppFunction)(FunfestMissionApp *work);
 
-static BOOL FMissionApp_Init(GameProc *proc, u32 *state, void *param, void *data);
-static BOOL FMissionApp_Exit(GameProc *proc, u32 *state, void *param, void *data);
-static BOOL FMissionApp_Main(GameProc *proc, u32 *state, void *param, void *data);
-static void FMissionApp_InitWork(FMissionApp *work);
-static void FMissionApp_Update(FMissionApp *work);
-static void FMissionApp_UpdateMode(FMissionApp *work);
-static void FMissionApp_FreeWork(FMissionApp *work);
-static void FMissionApp_UpdatePrint(FMissionApp *work);
-static void FMissionApp_ScrollLog(FMissionApp *work);
-static void FMissionApp_InitMission(FMissionApp *work);
-static void FMissionApp_UpdateMission(FMissionApp *work);
-static void FMissionApp_UpdateMissionMain(FMissionApp *work);
-static void FMissionApp_DrawMission(FMissionApp *work);
-static void FMissionApp_DrawRanking(FMissionApp *work);
-static void FMissionApp_CheckMission(FMissionApp *work);
-static void FMissionApp_ClearRanking(FMissionApp *work);
-static void FMissionApp_UpdateLog(FMissionApp *work);
-static void FMissionApp_InitResult(FMissionApp *work);
-static void FMissionApp_UpdateResult(FMissionApp *work);
-static void FMissionApp_UpdateResultMain(FMissionApp *work);
-static void FMissionApp_DrawResult(FMissionApp *work);
-static void FMissionApp_DrawResultRanking(FMissionApp *work);
-static void FMissionApp_PrintText(FMissionApp *work, int text, int window, int x, int y, u32 align);
-static void FMissionApp_DrawTotal(FMissionApp *work, BOOL result);
-static void FMissionApp_PrintLog(FMissionApp *work, int window);
-static void FMissionApp_ReadLog(FMissionApp *work);
-static void FMissionApp_AddLogEntry(FMissionApp *work, int index);
-static void FMissionApp_MoveLogEntry(FMissionApp *work, int from, int to);
-static void FMissionApp_PrintLabels(FMissionApp *work, u32 unused);
-static void FMissionApp_UpdateTimeline(FMissionApp *work);
-static BOOL FMissionApp_NextMessage(FMissionApp *work);
-static void FMissionApp_PlayJingle(FMissionApp *work, int jingle);
-static BOOL FMissionApp_IsJinglePlaying(FMissionApp *work);
-static void FMissionApp_Dummy(FMissionApp *work);
+static BOOL FunfestMissionApp_Init(GameProc *proc, u32 *state, void *param, void *data);
+static BOOL FunfestMissionApp_Exit(GameProc *proc, u32 *state, void *param, void *data);
+static BOOL FunfestMissionApp_Main(GameProc *proc, u32 *state, void *param, void *data);
+static void FunfestMissionApp_InitWork(FunfestMissionApp *work);
+static void FunfestMissionApp_Update(FunfestMissionApp *work);
+static void FunfestMissionApp_UpdateMode(FunfestMissionApp *work);
+static void FunfestMissionApp_FreeWork(FunfestMissionApp *work);
+static void FunfestMissionApp_UpdatePrint(FunfestMissionApp *work);
+static void FunfestMissionApp_ScrollLog(FunfestMissionApp *work);
+static void FunfestMissionApp_InitMission(FunfestMissionApp *work);
+static void FunfestMissionApp_UpdateMission(FunfestMissionApp *work);
+static void FunfestMissionApp_UpdateMissionMain(FunfestMissionApp *work);
+static void FunfestMissionApp_DrawMission(FunfestMissionApp *work);
+static void FunfestMissionApp_DrawRanking(FunfestMissionApp *work);
+static void FunfestMissionApp_CheckMission(FunfestMissionApp *work);
+static void FunfestMissionApp_ClearRanking(FunfestMissionApp *work);
+static void FunfestMissionApp_UpdateLog(FunfestMissionApp *work);
+static void FunfestMissionApp_InitResult(FunfestMissionApp *work);
+static void FunfestMissionApp_UpdateResult(FunfestMissionApp *work);
+static void FunfestMissionApp_UpdateResultMain(FunfestMissionApp *work);
+static void FunfestMissionApp_DrawResult(FunfestMissionApp *work);
+static void FunfestMissionApp_DrawResultRanking(FunfestMissionApp *work);
+static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int window, int x, int y, u32 align);
+static void FunfestMissionApp_DrawTotal(FunfestMissionApp *work, BOOL result);
+static void FunfestMissionApp_PrintLog(FunfestMissionApp *work, int window);
+static void FunfestMissionApp_ReadLog(FunfestMissionApp *work);
+static void FunfestMissionApp_AddLogEntry(FunfestMissionApp *work, int index);
+static void FunfestMissionApp_MoveLogEntry(FunfestMissionApp *work, int from, int to);
+static void FunfestMissionApp_PrintLabels(FunfestMissionApp *work, u32 unused);
+static void FunfestMissionApp_UpdateTimeline(FunfestMissionApp *work);
+static BOOL FunfestMissionApp_NextMessage(FunfestMissionApp *work);
+static void FunfestMissionApp_PlayJingle(FunfestMissionApp *work, int jingle);
+static BOOL FunfestMissionApp_IsJinglePlaying(FunfestMissionApp *work);
+static void FunfestMissionApp_Dummy(FunfestMissionApp *work);
 
-static const u16 sFMissionAppJingles[] = { SEQ_ME_ITEM, SEQ_ME_MISSION_CLEAR, SEQ_ME_MISSION_FAILED };
+static const u16 sFunfestMissionAppJingles[] = { SEQ_ME_ITEM, SEQ_ME_MISSION_CLEAR, SEQ_ME_MISSION_FAILED };
 // The frames at which the result's timeline goes a step further
-static const s16 sFMissionAppTimeline[] = { 0, 60, 120, 180, 240, 241, -1 };
-static const s16 sFMissionAppRankingWindows[] = { 8, 9, 10, 11, 13, 14, 15, -1 };
+static const s16 sFunfestMissionAppTimeline[] = { 0, 60, 120, 180, 240, 241, -1 };
+static const s16 sFunfestMissionAppRankingWindows[] = { 8, 9, 10, 11, 13, 14, 15, -1 };
 
-static const FMissionAppLabel sFMissionAppLabels[] = {
+static const FunfestMissionAppLabel sFunfestMissionAppLabels[] = {
     { FunfestMissionApp_Text_TimeLeft, 1 },
     { FunfestMissionApp_Text_NumberPlayers, 2 },
     { FunfestMissionApp_Text_Objective, 3 },
@@ -177,7 +177,7 @@ static const FMissionAppLabel sFMissionAppLabels[] = {
     { -1, -1 },
 };
 
-static const FMissionAppUnitText sFMissionAppUnitTexts[] = {
+static const FunfestMissionAppUnitText sFunfestMissionAppUnitTexts[] = {
     { FunfestMissionApp_Text_Empty_78, FunfestMissionApp_Text_Empty_74, FunfestMissionApp_Text_SScore_5 },
     { FunfestMissionApp_Text_Empty_75, FunfestMissionApp_Text_Empty_66, FunfestMissionApp_Text_SScore_2 },
     { FunfestMissionApp_Text_Empty_65, FunfestMissionApp_Text_Empty_69, FunfestMissionApp_Text_SScore },
@@ -185,25 +185,28 @@ static const FMissionAppUnitText sFMissionAppUnitTexts[] = {
     { FunfestMissionApp_Text_Empty_77, FunfestMissionApp_Text_Empty_73, FunfestMissionApp_Text_SScore_4 },
 };
 
-const GameProcFunctions FUNFEST_MISSION_APP_PROC_FUNCTIONS = { FMissionApp_Init, FMissionApp_Main, FMissionApp_Exit };
+const GameProcFunctions FUNFEST_MISSION_APP_PROC_FUNCTIONS = { FunfestMissionApp_Init, FunfestMissionApp_Main,
+                                                               FunfestMissionApp_Exit };
 
-static FMissionAppFunction sFMissionAppUpdateFuncs[FUNFEST_MISSION_APP_MODE_COUNT] = { FMissionApp_UpdateMission,
-                                                                                       FMissionApp_UpdateResult };
-static FMissionAppFunction sFMissionAppInitFuncs[FUNFEST_MISSION_APP_MODE_COUNT] = { FMissionApp_InitMission,
-                                                                                     FMissionApp_InitResult };
+static FunfestMissionAppFunction sFunfestMissionAppUpdateFuncs[FUNFEST_MISSION_APP_MODE_COUNT] = {
+    FunfestMissionApp_UpdateMission, FunfestMissionApp_UpdateResult
+};
+static FunfestMissionAppFunction sFunfestMissionAppInitFuncs[FUNFEST_MISSION_APP_MODE_COUNT] = {
+    FunfestMissionApp_InitMission, FunfestMissionApp_InitResult
+};
 
-static BOOL FMissionApp_Init(GameProc *proc, u32 *state, void *param, void *data) {
+static BOOL FunfestMissionApp_Init(GameProc *proc, u32 *state, void *param, void *data) {
     FestivalEventParam *eventParam = param;
-    FMissionApp *work;
+    FunfestMissionApp *work;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_FUNFEST_MISSION_APP, 0x30000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(FMissionApp), HEAPID_FUNFEST_MISSION_APP);
-    MI_CpuFill8(work, 0, sizeof(FMissionApp));
+    work = GFL_ProcInitSubsystem(proc, sizeof(FunfestMissionApp), HEAPID_FUNFEST_MISSION_APP);
+    MI_CpuFill8(work, 0, sizeof(FunfestMissionApp));
     work->heapId = HEAPID_FUNFEST_MISSION_APP;
     work->param = eventParam;
     work->wifiList = GameData_GetWifiList(eventParam->gameData);
-    work->graphic = FMissionAppGraphic_Create(0, work->heapId);
+    work->graphic = FunfestMissionAppGraphic_Create(0, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     work->msgData[0] =
@@ -219,9 +222,9 @@ static BOOL FMissionApp_Init(GameProc *proc, u32 *state, void *param, void *data
     work->missionArc = GFL_ArcSystemCreateFileHandle(ARCID_FMISSION_DATA, work->heapId);
     work->missions = FunfestMissionData_LoadAll(work->missionArc, work->heapId);
     work->best = LinkFestivalBest_Create(work->heapId);
-    work->log = FMissionLogFApp_Create(work->heapId);
+    work->log = FunfestMissionLogFApp_Create(work->heapId);
     LinkFestival_GetRanking(work->param->festival, &work->ranking);
-    FMissionApp_InitWork(work);
+    FunfestMissionApp_InitWork(work);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 8, 15, 15);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 4, 8, 15, 15);
     if (work->mode == FUNFEST_MISSION_APP_MODE_MISSION) {
@@ -232,12 +235,12 @@ static BOOL FMissionApp_Init(GameProc *proc, u32 *state, void *param, void *data
     return TRUE;
 }
 
-static BOOL FMissionApp_Exit(GameProc *proc, u32 *state, void *param, void *data) {
-    FMissionApp *work = data;
+static BOOL FunfestMissionApp_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    FunfestMissionApp *work = data;
     HeapID heapId;
     int i;
 
-    FMissionApp_FreeWork(work);
+    FunfestMissionApp_FreeWork(work);
     GFL_HeapFree(work->positions);
     for (i = 0; i < 2; i++) {
         if (work->msgData[i] != NULL) {
@@ -251,12 +254,12 @@ static BOOL FMissionApp_Exit(GameProc *proc, u32 *state, void *param, void *data
     GFL_ArcToolFree(work->missionArc);
     GFL_HeapFree(work->missions);
     LinkFestivalBest_Free(work->best);
-    FMissionLogFApp_Free(work->log);
+    FunfestMissionLogFApp_Free(work->log);
     KeyCursor_Free(work->keyCursor);
     PrintQueue_Free(work->printQueue);
     GFL_TCBExManagerFree(work->tcbManager);
     GFL_FontFree(work->font);
-    FMissionAppGraphic_Free(work->graphic);
+    FunfestMissionAppGraphic_Free(work->graphic);
     heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
@@ -264,8 +267,8 @@ static BOOL FMissionApp_Exit(GameProc *proc, u32 *state, void *param, void *data
     return TRUE;
 }
 
-static BOOL FMissionApp_Main(GameProc *proc, u32 *state, void *param, void *data) {
-    FMissionApp *work = data;
+static BOOL FunfestMissionApp_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    FunfestMissionApp *work = data;
 
     switch (*state) {
     case MAIN_STEP_WAIT_WIPE_IN:
@@ -292,17 +295,17 @@ static BOOL FMissionApp_Main(GameProc *proc, u32 *state, void *param, void *data
         }
         break;
     }
-    FMissionApp_Update(work);
+    FunfestMissionApp_Update(work);
     GFL_TCBExManagerUpdate(work->tcbManager);
-    FMissionApp_UpdatePrint(work);
-    FMissionAppGraphic_Update(work->graphic);
-    FMissionAppGraphic_Begin3D(work->graphic);
-    FMissionAppGraphic_End3D(work->graphic);
+    FunfestMissionApp_UpdatePrint(work);
+    FunfestMissionAppGraphic_Update(work->graphic);
+    FunfestMissionAppGraphic_Begin3D(work->graphic);
+    FunfestMissionAppGraphic_End3D(work->graphic);
     WirelessScanDwc_GetStatus(work->wifiList);
     return FALSE;
 }
 
-static void FMissionApp_InitWork(FMissionApp *work) {
+static void FunfestMissionApp_InitWork(FunfestMissionApp *work) {
     int i;
 
     work->seq = SEQUENCE_START;
@@ -335,25 +338,25 @@ static void FMissionApp_InitWork(FMissionApp *work) {
     }
     work->recordActors[0] = NULL;
     work->positions = GFL_ArcSystemReadHeapNew(ARCID_FMISSION_APP, 14, work->heapId);
-    FMissionAppDraw_Init(work, work->mode);
-    sFMissionAppInitFuncs[work->mode](work);
+    FunfestMissionAppDraw_Init(work, work->mode);
+    sFunfestMissionAppInitFuncs[work->mode](work);
     work->flags |= FLAG_REDRAW;
 }
 
-static void FMissionApp_Update(FMissionApp *work) {
-    FMissionApp_UpdateMode(work);
+static void FunfestMissionApp_Update(FunfestMissionApp *work) {
+    FunfestMissionApp_UpdateMode(work);
 }
 
-static void FMissionApp_UpdateMode(FMissionApp *work) {
+static void FunfestMissionApp_UpdateMode(FunfestMissionApp *work) {
     if (work->mode >= 0 && work->mode < FUNFEST_MISSION_APP_MODE_COUNT) {
-        sFMissionAppUpdateFuncs[work->mode](work);
+        sFunfestMissionAppUpdateFuncs[work->mode](work);
     }
 }
 
-static void FMissionApp_FreeWork(FMissionApp *work) {
+static void FunfestMissionApp_FreeWork(FunfestMissionApp *work) {
     int i;
 
-    FMissionAppDraw_Free(work);
+    FunfestMissionAppDraw_Free(work);
     if (work->shownName != NULL) {
         GFL_StringBufFree(work->shownName);
         work->shownName = NULL;
@@ -366,7 +369,7 @@ static void FMissionApp_FreeWork(FMissionApp *work) {
     }
 }
 
-static void FMissionApp_UpdatePrint(FMissionApp *work) {
+static void FunfestMissionApp_UpdatePrint(FunfestMissionApp *work) {
     int i;
 
     PrintQueue_Main(work->printQueue);
@@ -378,7 +381,7 @@ static void FMissionApp_UpdatePrint(FMissionApp *work) {
 }
 
 // Scrolls the sub screen's BG1, which is two screens wide and holds a line of the log on each
-static void FMissionApp_ScrollLog(FMissionApp *work) {
+static void FunfestMissionApp_ScrollLog(FunfestMissionApp *work) {
     if (!(work->flags & FLAG_NO_SCROLL)) {
         GFL_BGSystemMoveBG(5, BG_MOVE_SET_X, work->scroll >> 8);
         work->scroll += 0x80;
@@ -388,95 +391,95 @@ static void FMissionApp_ScrollLog(FMissionApp *work) {
     }
 }
 
-static void FMissionApp_InitMission(FMissionApp *work) {
+static void FunfestMissionApp_InitMission(FunfestMissionApp *work) {
     if (work->ranking.count <= 1) {
         work->flags |= FLAG_ALONE;
     }
 }
 
-static void FMissionApp_UpdateMission(FMissionApp *work) {
+static void FunfestMissionApp_UpdateMission(FunfestMissionApp *work) {
     switch (work->seq) {
     case SEQUENCE_START:
         work->seq = SEQUENCE_MAIN;
         // fallthrough
     case SEQUENCE_MAIN:
-        FMissionApp_UpdateMissionMain(work);
+        FunfestMissionApp_UpdateMissionMain(work);
         break;
     case SEQUENCE_MESSAGE:
-        if (!FMissionAppDraw_IsActorAnimActive(work, FUNFEST_MISSION_APP_ACTOR_LOWER, 0)) {
+        if (!FunfestMissionAppDraw_IsActorAnimActive(work, FUNFEST_MISSION_APP_ACTOR_LOWER, 0)) {
             work->seq = SEQUENCE_END;
         }
         break;
     case SEQUENCE_END:
         break;
     }
-    FMissionApp_UpdateLog(work);
-    FMissionApp_CheckMission(work);
-    FMissionApp_ScrollLog(work);
-    FMissionApp_Dummy(work);
+    FunfestMissionApp_UpdateLog(work);
+    FunfestMissionApp_CheckMission(work);
+    FunfestMissionApp_ScrollLog(work);
+    FunfestMissionApp_Dummy(work);
 }
 
-static void FMissionApp_UpdateMissionMain(FMissionApp *work) {
+static void FunfestMissionApp_UpdateMissionMain(FunfestMissionApp *work) {
     BOOL exit = FALSE;
 
-    if (FMissionAppDraw_CheckTouch(work) == 0) {
+    if (FunfestMissionAppDraw_CheckTouch(work) == 0) {
         exit = TRUE;
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         exit = TRUE;
     }
     if (exit == TRUE) {
         work->seq = SEQUENCE_MESSAGE;
-        FMissionAppDraw_SetActorAnim(work, FUNFEST_MISSION_APP_ACTOR_LOWER, 0, 9);
+        FunfestMissionAppDraw_SetActorAnim(work, FUNFEST_MISSION_APP_ACTOR_LOWER, 0, 9);
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     }
     if (work->flags & FLAG_REDRAW) {
-        FMissionApp_DrawMission(work);
-        FMissionApp_DrawRanking(work);
+        FunfestMissionApp_DrawMission(work);
+        FunfestMissionApp_DrawRanking(work);
         work->flags |= FLAG_DRAWN;
         work->flags &= ~FLAG_REDRAW;
     }
 }
 
-static void FMissionApp_DrawMission(FMissionApp *work) {
+static void FunfestMissionApp_DrawMission(FunfestMissionApp *work) {
     if (!(work->flags & FLAG_DRAWN)) {
-        FMissionApp_PrintText(work, TEXT_MISSION, 0, 0, 4, PRINT_ALIGN_LEFT);
-        FMissionAppDraw_SetLevelIcon(work, 2);
-        FMissionApp_PrintLabels(work, 0);
-        FMissionApp_PrintText(work, TEXT_GOAL, 6, 48, 0, PRINT_ALIGN_RIGHT);
-        FMissionApp_PrintText(work, TEXT_UNIT, 7, 48, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_MISSION, 0, 0, 4, PRINT_ALIGN_LEFT);
+        FunfestMissionAppDraw_SetLevelIcon(work, 2);
+        FunfestMissionApp_PrintLabels(work, 0);
+        FunfestMissionApp_PrintText(work, TEXT_GOAL, 6, 48, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_UNIT, 7, 48, 0, PRINT_ALIGN_RIGHT);
     }
-    FMissionAppDraw_ClearWindow(work, 5);
-    FMissionApp_PrintText(work, TEXT_PLAYERS, 5, 48, 0, PRINT_ALIGN_RIGHT);
-    FMissionApp_DrawTotal(work, FALSE);
+    FunfestMissionAppDraw_ClearWindow(work, 5);
+    FunfestMissionApp_PrintText(work, TEXT_PLAYERS, 5, 48, 0, PRINT_ALIGN_RIGHT);
+    FunfestMissionApp_DrawTotal(work, FALSE);
 }
 
-static void FMissionApp_DrawRanking(FMissionApp *work) {
+static void FunfestMissionApp_DrawRanking(FunfestMissionApp *work) {
     StrBuf *stringBuffer;
 
     if (!(work->flags & FLAG_DRAWN)) {
-        FMissionApp_PrintText(work, TEXT_RESULT, 12, 0, 0, PRINT_ALIGN_LEFT);
+        FunfestMissionApp_PrintText(work, TEXT_RESULT, 12, 0, 0, PRINT_ALIGN_LEFT);
     }
-    FMissionApp_ClearRanking(work);
+    FunfestMissionApp_ClearRanking(work);
     if (!(work->flags & FLAG_ALONE)) {
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Score);
-        FMissionAppDraw_Print(work, 8, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 8, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
-        FMissionApp_PrintText(work, TEXT_SCORE, 13, 64, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_SCORE, 13, 64, 0, PRINT_ALIGN_RIGHT);
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Rank);
-        FMissionAppDraw_Print(work, 9, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 9, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
-        FMissionApp_PrintText(work, TEXT_RANK, 14, 152, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_RANK, 14, 152, 0, PRINT_ALIGN_RIGHT);
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_TopScore);
-        FMissionAppDraw_Print(work, 10, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 10, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
-        FMissionApp_PrintText(work, TEXT_BEST_NAME, 11, 0, 0, PRINT_ALIGN_LEFT);
-        FMissionApp_PrintText(work, TEXT_BEST_SCORE, 15, 64, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_BEST_NAME, 11, 0, 0, PRINT_ALIGN_LEFT);
+        FunfestMissionApp_PrintText(work, TEXT_BEST_SCORE, 15, 64, 0, PRINT_ALIGN_RIGHT);
     }
 }
 
 // Asks for a redraw when the mission's players, total, the player's score or the best score changed, and shows the
 // time left
-static void FMissionApp_CheckMission(FMissionApp *work) {
+static void FunfestMissionApp_CheckMission(FunfestMissionApp *work) {
     int count;
     s16 total;
     s16 score;
@@ -491,10 +494,11 @@ static void FMissionApp_CheckMission(FMissionApp *work) {
         if (work->lastSeconds != seconds) {
             s16 i;
 
-            FMissionAppDraw_SetTime(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 3, (s16)(seconds / 60), (s16)(seconds % 60));
+            FunfestMissionAppDraw_SetTime(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 3, (s16)(seconds / 60),
+                                          (s16)(seconds % 60));
             if (seconds < 10) {
                 for (i = 0; i < 5; i++) {
-                    FMissionAppDraw_SetActorPalette(work, FUNFEST_MISSION_APP_ACTOR_UPPER, i + 3, 1);
+                    FunfestMissionAppDraw_SetActorPalette(work, FUNFEST_MISSION_APP_ACTOR_UPPER, i + 3, 1);
                 }
                 GFL_SoundSEPlay(SEQ_SE_DECIDE5);
             }
@@ -507,8 +511,8 @@ static void FMissionApp_CheckMission(FMissionApp *work) {
             work->flags |= FLAG_ALONE;
             work->flags |= FLAG_NO_SCROLL;
             work->scroll = 0;
-            FMissionAppDraw_ClearWindow(work, 16);
-            FMissionAppDraw_ClearWindow(work, 17);
+            FunfestMissionAppDraw_ClearWindow(work, 16);
+            FunfestMissionAppDraw_ClearWindow(work, 17);
         } else {
             work->flags &= ~FLAG_ALONE;
             work->flags &= ~FLAG_NO_SCROLL;
@@ -531,25 +535,25 @@ static void FMissionApp_CheckMission(FMissionApp *work) {
     }
 }
 
-static void FMissionApp_ClearRanking(FMissionApp *work) {
+static void FunfestMissionApp_ClearRanking(FunfestMissionApp *work) {
     int i;
 
     for (i = 0; i < 32; i++) {
-        if (sFMissionAppRankingWindows[i] == -1) {
+        if (sFunfestMissionAppRankingWindows[i] == -1) {
             break;
         }
-        FMissionAppDraw_ClearWindow(work, sFMissionAppRankingWindows[i]);
+        FunfestMissionAppDraw_ClearWindow(work, sFunfestMissionAppRankingWindows[i]);
     }
 }
 
 // Reads the log, and prints its next line into the half of the scrolling BG that has just left the screen
-static void FMissionApp_UpdateLog(FMissionApp *work) {
+static void FunfestMissionApp_UpdateLog(FunfestMissionApp *work) {
     u32 halves = 0;
 
     if (work->seq == SEQUENCE_END) {
         return;
     }
-    FMissionApp_ReadLog(work);
+    FunfestMissionApp_ReadLog(work);
     if (work->flags & FLAG_ALONE) {
         return;
     }
@@ -563,26 +567,26 @@ static void FMissionApp_UpdateLog(FMissionApp *work) {
         halves |= 2;
     }
     if (halves & 2) {
-        FMissionAppDraw_ClearWindow(work, 16);
-        FMissionApp_PrintLog(work, 16);
+        FunfestMissionAppDraw_ClearWindow(work, 16);
+        FunfestMissionApp_PrintLog(work, 16);
     }
     if (halves & 1) {
-        FMissionAppDraw_ClearWindow(work, 17);
-        FMissionApp_PrintLog(work, 17);
+        FunfestMissionAppDraw_ClearWindow(work, 17);
+        FunfestMissionApp_PrintLog(work, 17);
     }
 }
 
-static void FMissionApp_InitResult(FMissionApp *work) {
+static void FunfestMissionApp_InitResult(FunfestMissionApp *work) {
     FunfestRecords_GetFromSave(GameData_GetSaveControl(work->param->gameData));
-    FMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_LOWER, 0, FALSE);
+    FunfestMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_LOWER, 0, FALSE);
     if (work->ranking.count <= 1) {
         work->flags |= FLAG_ALONE;
     }
-    FMissionLogFApp_EndMission(work->param->festival, &work->result);
+    FunfestMissionLogFApp_EndMission(work->param->festival, &work->result);
     if (work->result.cleared == TRUE) {
         work->flags |= FLAG_CLEARED;
         if (work->result.itemCount != 0) {
-            if (FMissionAppDraw_GetItemRoom(work, work->result.item) > 0) {
+            if (FunfestMissionAppDraw_GetItemRoom(work, work->result.item) > 0) {
                 work->flags |= FLAG_ITEM_ROOM;
             }
         }
@@ -593,7 +597,7 @@ static void FMissionApp_InitResult(FMissionApp *work) {
     if (work->result.item2 != 0) {
         work->flags |= FLAG_ITEM2;
         if (work->result.item2Count != 0) {
-            if (FMissionAppDraw_GetItemRoom(work, work->result.item2) > 0) {
+            if (FunfestMissionAppDraw_GetItemRoom(work, work->result.item2) > 0) {
                 work->flags |= FLAG_ITEM2_ROOM;
             }
         }
@@ -612,19 +616,19 @@ static void FMissionApp_InitResult(FMissionApp *work) {
     }
 }
 
-static void FMissionApp_UpdateResult(FMissionApp *work) {
+static void FunfestMissionApp_UpdateResult(FunfestMissionApp *work) {
     switch (work->seq) {
     case SEQUENCE_START:
         work->seq = SEQUENCE_MAIN;
         // fallthrough
     case SEQUENCE_MAIN:
-        FMissionApp_UpdateResultMain(work);
+        FunfestMissionApp_UpdateResultMain(work);
         break;
     case SEQUENCE_JINGLE:
         if (!(work->flags & FLAG_JINGLE)) {
             break;
         }
-        if (FMissionApp_IsJinglePlaying(work)) {
+        if (FunfestMissionApp_IsJinglePlaying(work)) {
             break;
         }
         work->flags &= ~FLAG_JINGLE;
@@ -638,22 +642,22 @@ static void FMissionApp_UpdateResult(FMissionApp *work) {
             break;
         }
         if (work->flags & FLAG_KEY_WAIT) {
-            FMissionAppDraw_SetKeyCursor(work, TRUE);
+            FunfestMissionAppDraw_SetKeyCursor(work, TRUE);
         }
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
             work->flags &= ~FLAG_KEY_WAIT;
-            FMissionApp_NextMessage(work);
+            FunfestMissionApp_NextMessage(work);
             work->seq = SEQUENCE_MESSAGE;
             GFL_SoundSEPlay(SEQ_SE_MESSAGE);
         }
         break;
     case SEQUENCE_MESSAGE:
-        if (FMissionAppDraw_UpdateMessage(work)) {
+        if (FunfestMissionAppDraw_UpdateMessage(work)) {
             break;
         }
         if (work->flags & FLAG_MESSAGES_DONE) {
             if (work->flags & FLAG_JINGLE) {
-                if (FMissionApp_IsJinglePlaying(work)) {
+                if (FunfestMissionApp_IsJinglePlaying(work)) {
                     break;
                 }
                 work->flags &= ~FLAG_JINGLE;
@@ -666,7 +670,7 @@ static void FMissionApp_UpdateResult(FMissionApp *work) {
             break;
         }
         if (work->flags & FLAG_JINGLE) {
-            if (FMissionApp_IsJinglePlaying(work)) {
+            if (FunfestMissionApp_IsJinglePlaying(work)) {
                 break;
             }
             work->flags &= ~FLAG_JINGLE;
@@ -674,84 +678,84 @@ static void FMissionApp_UpdateResult(FMissionApp *work) {
             break;
         }
         if (work->flags & FLAG_KEY_WAIT) {
-            FMissionAppDraw_SetKeyCursor(work, TRUE);
+            FunfestMissionAppDraw_SetKeyCursor(work, TRUE);
         }
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
             work->flags &= ~FLAG_KEY_WAIT;
-            FMissionApp_NextMessage(work);
+            FunfestMissionApp_NextMessage(work);
             GFL_SoundSEPlay(SEQ_SE_MESSAGE);
         }
         break;
     case SEQUENCE_END:
         break;
     }
-    FMissionApp_UpdateTimeline(work);
-    FMissionApp_Dummy(work);
+    FunfestMissionApp_UpdateTimeline(work);
+    FunfestMissionApp_Dummy(work);
 }
 
-static void FMissionApp_UpdateResultMain(FMissionApp *work) {
+static void FunfestMissionApp_UpdateResultMain(FunfestMissionApp *work) {
     if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) && (work->flags & FLAG_MESSAGES_DONE)) {
         work->seq = SEQUENCE_END;
         GFL_SoundSEPlay(SEQ_SE_MESSAGE);
     }
     if (work->flags & FLAG_REDRAW) {
-        FMissionApp_DrawResult(work);
-        FMissionApp_DrawResultRanking(work);
+        FunfestMissionApp_DrawResult(work);
+        FunfestMissionApp_DrawResultRanking(work);
         work->flags &= ~FLAG_REDRAW;
         work->flags &= ~FLAG_STEPS;
     }
     if ((work->flags & FLAG_MESSAGES_DONE) && (work->flags & FLAG_KEY_WAIT)) {
-        FMissionAppDraw_SetKeyCursor(work, TRUE);
+        FunfestMissionAppDraw_SetKeyCursor(work, TRUE);
     }
 }
 
 // Draws the parts of the result that the timeline has reached: the mission, the players, the goal and the total
-static void FMissionApp_DrawResult(FMissionApp *work) {
+static void FunfestMissionApp_DrawResult(FunfestMissionApp *work) {
     BOOL record = FALSE;
     StrBuf *stringBuffer;
 
     if (work->flags & FLAG_STEP_TITLE) {
-        FMissionApp_PrintText(work, TEXT_MISSION, 0, 0, 4, PRINT_ALIGN_LEFT);
-        FMissionAppDraw_SetLevelIcon(work, 1);
+        FunfestMissionApp_PrintText(work, TEXT_MISSION, 0, 0, 4, PRINT_ALIGN_LEFT);
+        FunfestMissionAppDraw_SetLevelIcon(work, 1);
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_NumberPlayers);
-        FMissionAppDraw_Print(work, 1, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 1, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
-        FMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 0, TRUE);
+        FunfestMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 0, TRUE);
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Objective);
-        FMissionAppDraw_Print(work, 2, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 2, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_TotalScore);
-        FMissionAppDraw_Print(work, 3, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 3, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         if (work->flags & FLAG_TIMED) {
             stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_TimeLeft_2);
-            FMissionAppDraw_Print(work, 4, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+            FunfestMissionAppDraw_Print(work, 4, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
             GFL_StringBufFree(stringBuffer);
         }
     }
     if (work->flags & FLAG_STEP_SCORE) {
-        FMissionApp_PrintText(work, TEXT_PLAYERS, 5, 48, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_PLAYERS, 5, 48, 0, PRINT_ALIGN_RIGHT);
         GFL_SoundSEPlay(SEQ_SE_SW_FES_06);
     }
     if (work->flags & FLAG_STEP_GOAL) {
-        FMissionApp_PrintText(work, TEXT_GOAL, 6, 48, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_GOAL, 6, 48, 0, PRINT_ALIGN_RIGHT);
         GFL_SoundSEPlay(SEQ_SE_SW_FES_06);
     }
     if (work->flags & FLAG_STEP_TOTAL) {
-        FMissionApp_DrawTotal(work, TRUE);
+        FunfestMissionApp_DrawTotal(work, TRUE);
         stringBuffer = GFL_MessageDataLoadStringBufferNew(
             work->msgData[0],
-            sFMissionAppUnitTexts[work->missions[work->param->missionConfig->info.index].params.targetKind].unit);
-        FMissionAppDraw_Print(work, 7, 48, 0, stringBuffer, PRINT_ALIGN_RIGHT, FUNFEST_MISSION_APP_COLOR_TEXT);
+            sFunfestMissionAppUnitTexts[work->missions[work->param->missionConfig->info.index].params.targetKind].unit);
+        FunfestMissionAppDraw_Print(work, 7, 48, 0, stringBuffer, PRINT_ALIGN_RIGHT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         if (work->flags & FLAG_TIMED) {
             u16 seconds = work->result.seconds;
 
-            FMissionAppDraw_SetTime(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 2, seconds / 60, seconds % 60);
+            FunfestMissionAppDraw_SetTime(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 2, seconds / 60, seconds % 60);
         }
         if (work->flags & FLAG_NEW_COUNT) {
             record = TRUE;
-            FMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 11, TRUE);
+            FunfestMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 11, TRUE);
         }
         if (!record) {
             GFL_SoundSEPlay(SEQ_SE_SW_FES_06);
@@ -762,52 +766,52 @@ static void FMissionApp_DrawResult(FMissionApp *work) {
 }
 
 // Draws the last part of the result: the player's score and rank, the best score and the rewards
-static void FMissionApp_DrawResultRanking(FMissionApp *work) {
+static void FunfestMissionApp_DrawResultRanking(FunfestMissionApp *work) {
     StrBuf *stringBuffer;
 
     if (!(work->flags & FLAG_STEP_RANKING)) {
         return;
     }
     stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Score);
-    FMissionAppDraw_Print(work, 8, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+    FunfestMissionAppDraw_Print(work, 8, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
     GFL_StringBufFree(stringBuffer);
-    FMissionApp_PrintText(work, TEXT_SCORE, 15, 64, 0, PRINT_ALIGN_RIGHT);
+    FunfestMissionApp_PrintText(work, TEXT_SCORE, 15, 64, 0, PRINT_ALIGN_RIGHT);
     if (work->flags & FLAG_NEW_BEST) {
-        FMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_RECORD, 0, TRUE);
+        FunfestMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_RECORD, 0, TRUE);
     }
     stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Rank);
-    FMissionAppDraw_Print(work, 9, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+    FunfestMissionAppDraw_Print(work, 9, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
     GFL_StringBufFree(stringBuffer);
-    FMissionApp_PrintText(work, TEXT_RANK, 16, 152, 0, PRINT_ALIGN_RIGHT);
+    FunfestMissionApp_PrintText(work, TEXT_RANK, 16, 152, 0, PRINT_ALIGN_RIGHT);
     if (!(work->flags & FLAG_ALONE)) {
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_TopScore);
-        FMissionAppDraw_Print(work, 10, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 10, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
-        FMissionApp_PrintText(work, TEXT_BEST_NAME, 11, 0, 0, PRINT_ALIGN_LEFT);
-        FMissionApp_PrintText(work, TEXT_BEST_SCORE, 17, 64, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_BEST_NAME, 11, 0, 0, PRINT_ALIGN_LEFT);
+        FunfestMissionApp_PrintText(work, TEXT_BEST_SCORE, 17, 64, 0, PRINT_ALIGN_RIGHT);
     }
     if (work->flags & FLAG_CLEARED) {
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Reward);
-        FMissionAppDraw_Print(work, 12, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 12, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
-        FMissionApp_PrintText(work, TEXT_ITEM, 18, 128, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_ITEM, 18, 128, 0, PRINT_ALIGN_RIGHT);
     }
     if (work->flags & FLAG_BONUS) {
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_BonusScore);
-        FMissionAppDraw_Print(work, 13, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 13, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
-        FMissionApp_PrintText(work, TEXT_BONUS, 19, 48, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_BONUS, 19, 48, 0, PRINT_ALIGN_RIGHT);
     }
     if (work->flags & FLAG_ITEM2) {
         stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_DoubleScore);
-        FMissionAppDraw_Print(work, 14, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, 14, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
-        FMissionApp_PrintText(work, TEXT_ITEM2, 20, 128, 0, PRINT_ALIGN_RIGHT);
+        FunfestMissionApp_PrintText(work, TEXT_ITEM2, 20, 128, 0, PRINT_ALIGN_RIGHT);
     }
 }
 
 // Prints one of the screen's texts into a window
-static void FMissionApp_PrintText(FMissionApp *work, int text, int window, int x, int y, u32 align) {
+static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int window, int x, int y, u32 align) {
     // Nothing reads this pair of messages
     static const s16 unused[] = { FunfestMissionApp_Text_Empty_70, FunfestMissionApp_Text_Empty_79 };
     StrBuf *stringBuffer;
@@ -826,7 +830,7 @@ static void FMissionApp_PrintText(FMissionApp *work, int text, int window, int x
 
         WordSetNumber(work->wordSet, 0, work->missions[index].params.levels[level].count, 4, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(64, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppUnitTexts[unit].unit);
+        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppUnitTexts[unit].unit);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_PLAYERS) {
@@ -849,7 +853,7 @@ static void FMissionApp_PrintText(FMissionApp *work, int text, int window, int x
 
         WordSetNumber(work->wordSet, 0, work->ranking.score, 4, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppUnitTexts[unit].unit);
+        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppUnitTexts[unit].unit);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_BEST_SCORE) {
@@ -862,7 +866,7 @@ static void FMissionApp_PrintText(FMissionApp *work, int text, int window, int x
         unit = work->missions[index].params.targetKind;
         WordSetNumber(work->wordSet, 0, work->best->score, 4, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppUnitTexts[unit].unit);
+        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppUnitTexts[unit].unit);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_BEST_NAME) {
@@ -870,11 +874,11 @@ static void FMissionApp_PrintText(FMissionApp *work, int text, int window, int x
         if (work->best->name == NULL) {
             return;
         }
-        FMissionAppDraw_Print(work, window, x, y, work->best->name, align, FUNFEST_MISSION_APP_COLOR_TEXT);
+        FunfestMissionAppDraw_Print(work, window, x, y, work->best->name, align, FUNFEST_MISSION_APP_COLOR_TEXT);
         return;
     } else if (text == TEXT_UNIT) {
         stringBuffer = GFL_MessageDataLoadStringBufferNew(
-            work->msgData[0], sFMissionAppUnitTexts[work->missions[index].params.targetKind].unit);
+            work->msgData[0], sFunfestMissionAppUnitTexts[work->missions[index].params.targetKind].unit);
     } else if (text == TEXT_ITEM) {
         u32 count = work->result.itemCount;
         BOOL plural = TRUE;
@@ -908,35 +912,35 @@ static void FMissionApp_PrintText(FMissionApp *work, int text, int window, int x
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     }
-    FMissionAppDraw_Print(work, window, x, y, stringBuffer, align, FUNFEST_MISSION_APP_COLOR_TEXT);
+    FunfestMissionAppDraw_Print(work, window, x, y, stringBuffer, align, FUNFEST_MISSION_APP_COLOR_TEXT);
     GFL_StringBufFree(stringBuffer);
 }
 
 // Shows the total with digit actors, left of where its unit's text starts
-static void FMissionApp_DrawTotal(FMissionApp *work, BOOL result) {
+static void FunfestMissionApp_DrawTotal(FunfestMissionApp *work, BOOL result) {
     StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(
         work->msgData[0],
-        sFMissionAppUnitTexts[work->missions[work->param->missionConfig->info.index].params.targetKind].unit);
+        sFunfestMissionAppUnitTexts[work->missions[work->param->missionConfig->info.index].params.targetKind].unit);
     int offset = 24 - (u16)GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
     int x;
     int y;
 
     GFL_StringBufFree(stringBuffer);
     if (!result) {
-        x = FMissionAppDraw_GetPosition(work, 8);
-        y = FMissionAppDraw_GetPosition(work, 9);
-        FMissionAppDraw_SetNumber(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 8, work->ranking.total, 4, FALSE, x + offset,
-                                  y);
+        x = FunfestMissionAppDraw_GetPosition(work, 8);
+        y = FunfestMissionAppDraw_GetPosition(work, 9);
+        FunfestMissionAppDraw_SetNumber(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 8, work->ranking.total, 4, FALSE,
+                                        x + offset, y);
     } else {
-        x = FMissionAppDraw_GetPosition(work, 14);
-        y = FMissionAppDraw_GetPosition(work, 15);
-        FMissionAppDraw_SetNumber(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 7, work->result.total, 4, FALSE, x + offset,
-                                  y);
+        x = FunfestMissionAppDraw_GetPosition(work, 14);
+        y = FunfestMissionAppDraw_GetPosition(work, 15);
+        FunfestMissionAppDraw_SetNumber(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 7, work->result.total, 4, FALSE,
+                                        x + offset, y);
     }
 }
 
 // Prints the log's line after the one that was shown last
-static void FMissionApp_PrintLog(FMissionApp *work, int window) {
+static void FunfestMissionApp_PrintLog(FunfestMissionApp *work, int window) {
     u32 unit = work->missions[work->param->missionConfig->info.index].params.targetKind;
     int i;
     int shown;
@@ -968,24 +972,24 @@ static void FMissionApp_PrintLog(FMissionApp *work, int window) {
         work->shownScore = work->logEntries[next].score;
         work->shownTrainerId = work->logEntries[next].trainerId;
     }
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppUnitTexts[unit].log);
+    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppUnitTexts[unit].log);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, work->shownName, 0, 1, 2);
     WordSetNumber(work->wordSet, 1, work->shownScore, 4, 0, TRUE);
     stringBuffer = GFL_StringBufCreate(64, work->heapId);
     GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
-    FMissionAppDraw_Print(work, window, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
+    FunfestMissionAppDraw_Print(work, window, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
     GFL_StringBufFree(format);
     GFL_StringBufFree(stringBuffer);
 }
 
 // Takes the log's last lines from the festival, the oldest first so that the newest ends up in front
-static void FMissionApp_ReadLog(FMissionApp *work) {
+static void FunfestMissionApp_ReadLog(FunfestMissionApp *work) {
     int i;
     int count;
 
-    FMissionLogFApp_Read(LinkFestival_GetLog(work->param->festival), work->log);
+    FunfestMissionLogFApp_Read(LinkFestival_GetLog(work->param->festival), work->log);
     for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
-        FMissionApp_AddLogEntry(work, FUNFEST_MISSION_LOG_FAPP_COUNT - 1 - i);
+        FunfestMissionApp_AddLogEntry(work, FUNFEST_MISSION_LOG_FAPP_COUNT - 1 - i);
     }
     count = 0;
     for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
@@ -998,15 +1002,15 @@ static void FMissionApp_ReadLog(FMissionApp *work) {
 
 // Puts a line of the festival's log in front of the screen's lines, where each player has one line
 // Whether a line of the festival's log has no player
-static inline BOOL FMissionApp_IsLogEntryEmpty(FMissionApp *work, u32 index) {
+static inline BOOL FunfestMissionApp_IsLogEntryEmpty(FunfestMissionApp *work, u32 index) {
     return work->log->entries[index].trainerId == 0;
 }
 
-static void FMissionApp_AddLogEntry(FMissionApp *work, int index) {
+static void FunfestMissionApp_AddLogEntry(FunfestMissionApp *work, int index) {
     int found;
     int i;
 
-    if (FMissionApp_IsLogEntryEmpty(work, index)) {
+    if (FunfestMissionApp_IsLogEntryEmpty(work, index)) {
         return;
     }
     found = -1;
@@ -1025,7 +1029,7 @@ static void FMissionApp_AddLogEntry(FMissionApp *work, int index) {
         }
         work->logEntries[found].name = GFL_StringBufClone(work->log->entries[index].name, work->heapId);
     } else if (found == 1) {
-        FMissionApp_MoveLogEntry(work, 0, 1);
+        FunfestMissionApp_MoveLogEntry(work, 0, 1);
         work->logEntries[0].trainerId = work->log->entries[index].trainerId;
         work->logEntries[0].score = work->log->entries[index].score;
         if (work->logEntries[0].name != NULL) {
@@ -1034,10 +1038,10 @@ static void FMissionApp_AddLogEntry(FMissionApp *work, int index) {
         work->logEntries[0].name = GFL_StringBufClone(work->log->entries[index].name, work->heapId);
     } else if (found == 2 || found == -1) {
         if (work->logEntries[1].trainerId != 0) {
-            FMissionApp_MoveLogEntry(work, 1, 2);
+            FunfestMissionApp_MoveLogEntry(work, 1, 2);
         }
         if (work->logEntries[0].trainerId != 0) {
-            FMissionApp_MoveLogEntry(work, 0, 1);
+            FunfestMissionApp_MoveLogEntry(work, 0, 1);
         }
         work->logEntries[0].trainerId = work->log->entries[index].trainerId;
         work->logEntries[0].score = work->log->entries[index].score;
@@ -1049,7 +1053,7 @@ static void FMissionApp_AddLogEntry(FMissionApp *work, int index) {
 }
 
 // Copies one of the screen's lines over another, or clears it when from is -1
-static void FMissionApp_MoveLogEntry(FMissionApp *work, int from, int to) {
+static void FunfestMissionApp_MoveLogEntry(FunfestMissionApp *work, int from, int to) {
     if (from == -1) {
         work->logEntries[to].trainerId = 0;
         work->logEntries[to].score = 0;
@@ -1066,7 +1070,7 @@ static void FMissionApp_MoveLogEntry(FMissionApp *work, int from, int to) {
     work->logEntries[to].name = GFL_StringBufClone(work->logEntries[from].name, work->heapId);
 }
 
-static void FMissionApp_PrintLabels(FMissionApp *work, u32 unused) {
+static void FunfestMissionApp_PrintLabels(FunfestMissionApp *work, u32 unused) {
     // Nothing reads this table of the screen's messages
     static const s16 messages[] = {
         FunfestMissionApp_Text_TimeLeft,   FunfestMissionApp_Text_NumberPlayers, FunfestMissionApp_Text_Objective,
@@ -1081,18 +1085,18 @@ static void FMissionApp_PrintLabels(FMissionApp *work, u32 unused) {
     for (i = 0; i < 32; i++) {
         StrBuf *stringBuffer;
 
-        if (sFMissionAppLabels[i].message == -1) {
+        if (sFunfestMissionAppLabels[i].message == -1) {
             break;
         }
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppLabels[i].message);
-        FMissionAppDraw_Print(work, sFMissionAppLabels[i].window, 0, 0, stringBuffer, PRINT_ALIGN_LEFT,
-                              FUNFEST_MISSION_APP_COLOR_TEXT);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppLabels[i].message);
+        FunfestMissionAppDraw_Print(work, sFunfestMissionAppLabels[i].window, 0, 0, stringBuffer, PRINT_ALIGN_LEFT,
+                                    FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
     }
 }
 
 // Counts the result's frames: each step asks for the next part of the result, and the end starts its messages
-static void FMissionApp_UpdateTimeline(FMissionApp *work) {
+static void FunfestMissionApp_UpdateTimeline(FunfestMissionApp *work) {
     if (work->seq == SEQUENCE_END) {
         return;
     }
@@ -1100,13 +1104,13 @@ static void FMissionApp_UpdateTimeline(FMissionApp *work) {
         return;
     }
     work->timer++;
-    if (work->timer < sFMissionAppTimeline[work->step]) {
+    if (work->timer < sFunfestMissionAppTimeline[work->step]) {
         return;
     }
     work->step++;
-    if (sFMissionAppTimeline[work->step] == -1) {
+    if (sFunfestMissionAppTimeline[work->step] == -1) {
         work->flags |= FLAG_TIMELINE_DONE;
-        FMissionApp_NextMessage(work);
+        FunfestMissionApp_NextMessage(work);
         work->seq = SEQUENCE_JINGLE;
         return;
     }
@@ -1115,26 +1119,26 @@ static void FMissionApp_UpdateTimeline(FMissionApp *work) {
 }
 
 // Shows the next of the result's messages that applies; FALSE when there is none left
-static BOOL FMissionApp_NextMessage(FMissionApp *work) {
+static BOOL FunfestMissionApp_NextMessage(FunfestMissionApp *work) {
     int message;
 
     if (!(work->flags & FLAG_MESSAGE_RESULT)) {
         if (work->flags & FLAG_CLEARED) {
             message = FUNFEST_MISSION_APP_MESSAGE_CLEARED;
-            FMissionApp_PlayJingle(work, JINGLE_CLEARED);
+            FunfestMissionApp_PlayJingle(work, JINGLE_CLEARED);
         } else {
             message = FUNFEST_MISSION_APP_MESSAGE_FAILED;
-            FMissionApp_PlayJingle(work, JINGLE_FAILED);
+            FunfestMissionApp_PlayJingle(work, JINGLE_FAILED);
             work->flags |= FLAG_MESSAGES_DONE;
         }
-        FMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE, message, FALSE);
+        FunfestMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE, message, FALSE);
         work->flags |= FLAG_MESSAGE_RESULT;
         return TRUE;
     }
     if (!(work->flags & FLAG_MESSAGE_ITEM)) {
         if (work->flags & FLAG_ITEM_ROOM) {
             message = FUNFEST_MISSION_APP_MESSAGE_ITEM;
-            FMissionApp_PlayJingle(work, JINGLE_ITEM);
+            FunfestMissionApp_PlayJingle(work, JINGLE_ITEM);
         } else {
             message = FUNFEST_MISSION_APP_MESSAGE_ITEM_NO_ROOM;
             work->flags |= FLAG_KEY_WAIT;
@@ -1142,14 +1146,14 @@ static BOOL FMissionApp_NextMessage(FMissionApp *work) {
         if (!(work->flags & FLAG_ITEM2) && !(work->flags & FLAG_LEVEL_UP)) {
             work->flags |= FLAG_MESSAGES_DONE;
         }
-        FMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE, message, TRUE);
+        FunfestMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE, message, TRUE);
         work->flags |= FLAG_MESSAGE_ITEM;
         return TRUE;
     }
     if (!(work->flags & FLAG_MESSAGE_BONUS)) {
         if (work->flags & FLAG_ITEM2) {
-            FMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE, FUNFEST_MISSION_APP_MESSAGE_BONUS,
-                                        TRUE);
+            FunfestMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE,
+                                              FUNFEST_MISSION_APP_MESSAGE_BONUS, TRUE);
             work->flags |= FLAG_MESSAGE_BONUS;
             work->flags |= FLAG_KEY_WAIT;
             return TRUE;
@@ -1160,7 +1164,7 @@ static BOOL FMissionApp_NextMessage(FMissionApp *work) {
         if (work->flags & FLAG_ITEM2) {
             if (work->flags & FLAG_ITEM2_ROOM) {
                 message = FUNFEST_MISSION_APP_MESSAGE_ITEM2;
-                FMissionApp_PlayJingle(work, JINGLE_ITEM);
+                FunfestMissionApp_PlayJingle(work, JINGLE_ITEM);
             } else {
                 message = FUNFEST_MISSION_APP_MESSAGE_ITEM2_NO_ROOM;
                 work->flags |= FLAG_KEY_WAIT;
@@ -1168,7 +1172,7 @@ static BOOL FMissionApp_NextMessage(FMissionApp *work) {
             if (!(work->flags & FLAG_LEVEL_UP)) {
                 work->flags |= FLAG_MESSAGES_DONE;
             }
-            FMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE, message, TRUE);
+            FunfestMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE, message, TRUE);
             work->flags |= FLAG_MESSAGE_ITEM2;
             return TRUE;
         }
@@ -1181,7 +1185,7 @@ static BOOL FMissionApp_NextMessage(FMissionApp *work) {
             } else {
                 message = FUNFEST_MISSION_APP_MESSAGE_LEVEL;
             }
-            FMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE, message, TRUE);
+            FunfestMissionAppDraw_ShowMessage(work, FUNFEST_MISSION_APP_WINDOW_MESSAGE, message, TRUE);
             work->flags |= FLAG_MESSAGE_LEVEL;
             work->flags |= FLAG_MESSAGES_DONE;
             return TRUE;
@@ -1192,15 +1196,15 @@ static BOOL FMissionApp_NextMessage(FMissionApp *work) {
     return FALSE;
 }
 
-// Plays a jingle over the music, which FMissionApp_IsJinglePlaying brings back
-static void FMissionApp_PlayJingle(FMissionApp *work, int jingle) {
+// Plays a jingle over the music, which FunfestMissionApp_IsJinglePlaying brings back
+static void FunfestMissionApp_PlayJingle(FunfestMissionApp *work, int jingle) {
     GFL_SoundBGMSetPaused(TRUE);
     GFL_SoundBGMPush();
-    GFL_SoundBGMPlay(sFMissionAppJingles[jingle], 0xffff);
+    GFL_SoundBGMPlay(sFunfestMissionAppJingles[jingle], 0xffff);
     work->flags |= FLAG_JINGLE;
 }
 
-static BOOL FMissionApp_IsJinglePlaying(FMissionApp *work) {
+static BOOL FunfestMissionApp_IsJinglePlaying(FunfestMissionApp *work) {
     BOOL playing = TRUE;
 
     if (!GFL_SoundBGMIsPlaying()) {
@@ -1211,5 +1215,5 @@ static BOOL FMissionApp_IsJinglePlaying(FMissionApp *work) {
     return playing;
 }
 
-static void FMissionApp_Dummy(FMissionApp *work) {
+static void FunfestMissionApp_Dummy(FunfestMissionApp *work) {
 }

@@ -14,15 +14,15 @@ Script_1:
     WorkSetConst 0x8024, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    PokePartyGetCount 0x8020, 0
+    PokemonPartyGetCount 0x8020, 0
 
 L_0036:
     VMStackPush 0x8020
     VMStackPush 0x8021
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_008A
-    PokePartyIsFullHP 0x8022, 0x8021
-    PokePartyIsFullPP 0x8023, 0x8021
+    PokemonPartyIsFullHP 0x8022, 0x8021
+    PokemonPartyIsFullPP 0x8023, 0x8021
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -43,26 +43,26 @@ L_008A:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00DD
     // "Oh, your Pokémon look pretty tired.\nDon't be shy. Take a nice long rest![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge7_Text_OhPokemonLookPretty, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge7_Text_OhPokemonLookPretty, 0, 0
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
     // "Both you and your Pokémon are healthy\nand energetic![f000]븁\u0000\nIf you get tired, please talk to me.\nI'll let you take a nice long rest."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge7_Text_BothPokemonHealthyEnergetic, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge7_Text_BothPokemonHealthyEnergetic, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_00EB
 
 L_00DD:
     // "Both you and your Pokémon are healthy\nand energetic![f000]븁\u0000\nIf you get tired, please talk to me.\nI'll let you take a nice long rest."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge7_Text_BothPokemonHealthyEnergetic, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge7_Text_BothPokemonHealthyEnergetic, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_00EB:
     WorkSetConst 0x8024, 0
@@ -80,10 +80,10 @@ Script_2:
     ActorSetEyeToEye
     PVPlay 575, 0
     // "Gothoo. ♪"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge7_Text_Gothoo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge7_Text_Gothoo, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

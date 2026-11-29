@@ -16,34 +16,34 @@
 Script_1:
     WordSetPlayerName 0
     // "How is your Pokédex coming along?\nCan I see it?"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_HowPokedexComingAlong, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_HowPokedexComingAlong, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0102
-    PokeDexGetEvaluationParams 2, 0x8020, 0x8021, 0x8022
+    PokemonDexGetEvaluationParams 2, 0x8020, 0x8021, 0x8022
     VMStackPushFlag EVENT_FLAG_0x008d
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A1
     VMCall L_0142
     // "Let me see...[f000]븁\u0000\nOh, you've caught [f000]Ȃ\u0001\u0000 Pokémon in the\nUnova region!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_LetSeeOhYouve_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_LetSeeOhYouve_2, 0, 0
     MEPlay 0x8022
     MEWait
-    MsgWaitAdvance
-    ParentActorMsg MSGFILE_SCRIPT, 0x8020, 0, 0
+    MessageWaitAdvance
+    ParentActorMessage MSGFILE_SCRIPT, 0x8020, 0, 0
     VMJump L_00C3
 
 L_00A1:
     VMCall L_0112
     // "Let me see...[f000]븁\u0000\nOh, you've seen [f000]Ȃ\u0001\u0000 Pokémon in the\nUnova region!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_LetSeeOhYouve, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_LetSeeOhYouve, 0, 0
     MEPlay 0x8022
     MEWait
-    MsgWaitAdvance
-    ParentActorMsg MSGFILE_SCRIPT, 0x8020, 0, 0
+    MessageWaitAdvance
+    ParentActorMessage MSGFILE_SCRIPT, 0x8020, 0, 0
 
 L_00C3:
     VMCall L_02FC
@@ -52,28 +52,28 @@ L_00C3:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00EE
     // "It seems like you are meeting Pokémon at\na good clip![f000]븁\u0000\nHere! This is a gift to thank you for all\nyour hard work![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_SeemsLikeMeetingPokemon_2, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_SeemsLikeMeetingPokemon_2, 0, 0
+    ActorMessageClose
     VMCall L_03FA
 
 L_00EE:
     // "Keep up the good work!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_KeepUpGoodWork, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_KeepUpGoodWork, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0110
 
 L_0102:
     // "This Pokédex is full of memories from your\njourney. It's a treasure you can cherish[f000]븀\u0000\nfor your entire life."
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_PokedexFullMemoriesFrom, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_PokedexFullMemoriesFrom, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0110:
     RTEndGlobal
 
 L_0112:
-    PokeDexIsComplete 0x8010, 2
+    PokemonDexIsComplete 0x8010, 2
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -81,15 +81,15 @@ L_0112:
     FlagSet EVENT_FLAG_0x008d
 
 L_012F:
-    PokeDexGetEvaluationParams 2, 0x8020, 0x8021, 0x8022
+    PokemonDexGetEvaluationParams 2, 0x8020, 0x8021, 0x8022
     WordSetNumber 0, 0x8021, 3
     VMReturn
 
 L_0142:
-    PokeDexGetEvaluationParams 3, 0x8020, 0x8021, 0x8022
+    PokemonDexGetEvaluationParams 3, 0x8020, 0x8021, 0x8022
     WordSetNumber 0, 0x8021, 3
     VMReturn
-    PokeDexIsComplete 0x8010, 2
+    PokemonDexIsComplete 0x8010, 2
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -102,7 +102,7 @@ L_0178:
 
 L_017E:
     VMReturn
-    PokeDexIsComplete 0x8010, 3
+    PokemonDexIsComplete 0x8010, 3
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -161,7 +161,7 @@ L_023C:
 
 L_0240:
     VMReturn
-    PokeDexIsComplete 0x8010, 1
+    PokemonDexIsComplete 0x8010, 1
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -217,7 +217,7 @@ L_02FA:
 
 L_02FC:
     WorkSetConst 0x8023, 0
-    PokeDexIsComplete 0x8010, 2
+    PokemonDexIsComplete 0x8010, 2
     VMStackPushFlag EVENT_FLAG_0x0088
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -230,7 +230,7 @@ L_02FC:
     WorkSetConst 0x8023, 1
 
 L_0337:
-    PokeDexIsComplete 0x8010, 3
+    PokemonDexIsComplete 0x8010, 3
     VMStackPushFlag EVENT_FLAG_0x0089
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -247,7 +247,7 @@ L_0337:
     WorkSetConst 0x8023, 1
 
 L_037C:
-    PokeDexIsComplete 0x8010, 1
+    PokemonDexIsComplete 0x8010, 1
     VMStackPushFlag EVENT_FLAG_0x008a
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -268,7 +268,7 @@ L_03C1:
 
 L_03C3:
     WorkSetConst 0x8023, 0
-    PokeDexIsComplete 0x8010, 1
+    PokemonDexIsComplete 0x8010, 1
     VMStackPushFlag EVENT_FLAG_0x008a
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -301,7 +301,7 @@ L_0434:
     WorkSetConst 0x8001, 1
     RTCallGlobal 2805
     // "If you have a Permit,\nyou can go to the Nature Preserve[f000]븀\u0000\nfrom Mistralton City by plane![f000]븁\u0000\nGo check it out to see\nwhat kind of place it is![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_IfHavePermitCan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_IfHavePermitCan, 0, 0
     FlagSet EVENT_FLAG_0x0088
 
 L_0452:
@@ -323,7 +323,7 @@ L_048C:
     WorkSetConst 0x8001, 1
     RTCallGlobal 2805
     // "If you have an Oval Charm,\nwe don't know why,[f000]븀\u0000\nbut you'll have a better chance to[f000]븀\u0000\nfind Eggs at the Pokémon Day Care![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_IfHaveOvalCharm, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_IfHaveOvalCharm, 0, 0
     FlagSet EVENT_FLAG_0x0089
 
 L_04AA:
@@ -345,7 +345,7 @@ L_04E4:
     WorkSetConst 0x8001, 1
     RTCallGlobal 2805
     // "If you have a Shiny Charm,\nwe don't know why, but you'll have a[f000]븀\u0000\nbetter chance to find Shiny Pokémon![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_IfHaveShinyCharm, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_IfHaveShinyCharm, 0, 0
     FlagSet EVENT_FLAG_0x008a
 
 L_0502:
@@ -354,66 +354,66 @@ L_0502:
 Script_2:
     WordSetPlayerName 0
     // "You're here to show me how your\nPokédex is coming along, right?"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_YoureHereShowHow, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_YoureHereShowHow, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0584
-    PokeDexGetEvaluationParams 1, 0x8020, 0x8021, 0x8022
+    PokemonDexGetEvaluationParams 1, 0x8020, 0x8021, 0x8022
     WordSetNumber 0, 0x8021, 3
     // "I see![f000]븁\u0000\nYou've caught [f000]Ȃ\u0001\u0000 Pokémon, then..."
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_SeeYouveCaughtPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_SeeYouveCaughtPokemon, 0, 0
     MEPlay 0x8022
     MEWait
-    MsgWaitAdvance
-    ParentActorMsg MSGFILE_SCRIPT, 0x8020, 0, 0
+    MessageWaitAdvance
+    ParentActorMessage MSGFILE_SCRIPT, 0x8020, 0, 0
     VMCall L_03C3
     VMStackPush 0x8023
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_057A
-    MsgWaitAdvance
+    MessageWaitAdvance
     // "Oh! We have a gift for you.\nMy daughter has it.[f000]븀\u0000\nGo speak to her and get it!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_OhWeHaveGift, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_OhWeHaveGift, 0, 0
 
 L_057A:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0592
 
 L_0584:
     // "Oh, really...[f000]븁\u0000\nIf you want me to have a look at\nyour Pokédex, come here again!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10380_Text_OhReallyIfWant, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_OhReallyIfWant, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0592:
     RTEndGlobal
 
 Script_3:
-    PokeDexHaveNational 0x8010
+    PokemonDexHaveNational 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05F9
-    PokeDexGetEvaluationParams 1, 0x8020, 0x8021, 0x8022
+    PokemonDexGetEvaluationParams 1, 0x8020, 0x8021, 0x8022
     WordSetNumber 0, 0x8021, 3
     // "I see![f000]븁\u0000\nYou've caught [f000]Ȃ\u0001\u0000 Pokémon, then..."
-    SystemMsg Global10380_Text_SeeYouveCaughtPokemon, 2
+    SystemMessage Global10380_Text_SeeYouveCaughtPokemon, 2
     MEPlay 0x8022
     MEWait
-    MsgWaitAdvance
-    SystemMsg 0x8020, 2
-    MsgWaitAdvance
+    MessageWaitAdvance
+    SystemMessage 0x8020, 2
+    MessageWaitAdvance
     VMCall L_03C3
     VMStackPush 0x8023
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_05F3
     // "Oh! We have a gift for you.\nMy daughter has it.[f000]븀\u0000\nGo speak to her and get it!"
-    SystemMsg Global10380_Text_OhWeHaveGift, 2
-    MsgWaitAdvance
+    SystemMessage Global10380_Text_OhWeHaveGift, 2
+    MessageWaitAdvance
 
 L_05F3:
     VMJump L_0667
@@ -425,21 +425,21 @@ L_05F9:
     VMJumpIf CMP_STACK, L_062C
     VMCall L_0142
     // "Let me see...[f000]븁\u0000\nOh, you've caught [f000]Ȃ\u0001\u0000 Pokémon in the\nUnova region!"
-    SystemMsg Global10380_Text_LetSeeOhYouve_2, 2
+    SystemMessage Global10380_Text_LetSeeOhYouve_2, 2
     MEPlay 0x8022
     MEWait
-    MsgWaitAdvance
-    SystemMsg 0x8020, 2
+    MessageWaitAdvance
+    SystemMessage 0x8020, 2
     VMJump L_0646
 
 L_062C:
     VMCall L_0112
     // "Let me see...[f000]븁\u0000\nOh, you've seen [f000]Ȃ\u0001\u0000 Pokémon in the\nUnova region!"
-    SystemMsg Global10380_Text_LetSeeOhYouve, 2
+    SystemMessage Global10380_Text_LetSeeOhYouve, 2
     MEPlay 0x8022
     MEWait
-    MsgWaitAdvance
-    SystemMsg 0x8020, 2
+    MessageWaitAdvance
+    SystemMessage 0x8020, 2
 
 L_0646:
     VMCall L_02FC
@@ -448,8 +448,8 @@ L_0646:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0667
     // "It seems like you are meeting Pokémon at\na good clip![f000]븁\u0000\nI have something I want to give you!\nPlease come to the lab when you can."
-    SystemMsg Global10380_Text_SeemsLikeMeetingPokemon, 2
-    MsgWaitAdvance
+    SystemMessage Global10380_Text_SeemsLikeMeetingPokemon, 2
+    MessageWaitAdvance
 
 L_0667:
     RTEndGlobal

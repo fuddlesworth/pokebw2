@@ -31,12 +31,12 @@ Script_6:
     VMJumpIf CMP_STACK, L_00AC
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
-    ActorGetGPos 0, 0x8020, 0x8021
-    ActorSetGPos 0, 0x8020, 0, 0x8021, 1
-    ActorGetGPos 2, 0x8020, 0x8021
-    ActorSetGPos 2, 0x8020, 0, 0x8021, 1
-    ActorGetGPos 1, 0x8020, 0x8021
-    ActorSetGPos 1, 0x8020, 0, 0x8021, 1
+    ActorGetGPosition 0, 0x8020, 0x8021
+    ActorSetGPosition 0, 0x8020, 0, 0x8021, 1
+    ActorGetGPosition 2, 0x8020, 0x8021
+    ActorSetGPosition 2, 0x8020, 0, 0x8021, 1
+    ActorGetGPosition 1, 0x8020, 0x8021
+    ActorSetGPosition 1, 0x8020, 0, 0x8021, 1
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8020, 0
 
@@ -67,60 +67,60 @@ L_0105:
     PepQuizGenerate 0x8028, 0x8025, 0x8026, 0x8027
     WorkSetConst 0x8028, 0
     WordSetPlayerName 0
-    ActorCmdExec 0, Movement_03F8
-    ActorCmdWait
+    ActorCommandExec 0, Movement_03F8
+    ActorCommandWait
     BGMPlay SEQ_BGM_E_TSURETEKE2
-    ActorCmdExec 0, Movement_0400
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0400
+    ActorCommandWait
     // "Wye: Hi!\nThis way, pleeeeease![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_WyeHiWayPleeeeease, 0, 0, 0
-    ActorMsgClose
-    ActorCmdExec 0, Movement_040C
-    ActorCmdExec 255, Movement_0418
-    ActorCmdWait
-    ActorCmdExec 1, Movement_043C
-    ActorCmdExec 2, Movement_0444
-    ActorCmdWait
-    ActorCmdExec 0, Movement_0424
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeHiWayPleeeeease, 0, 0, 0
+    ActorMessageClose
+    ActorCommandExec 0, Movement_040C
+    ActorCommandExec 255, Movement_0418
+    ActorCommandWait
+    ActorCommandExec 1, Movement_043C
+    ActorCommandExec 2, Movement_0444
+    ActorCommandWait
+    ActorCommandExec 0, Movement_0424
+    ActorCommandWait
     // "Wye: Exciting! Thrilling! Zippy! Chilling!\nIt's “Pep Quiz\"![f000]븁\u0000\nToday's challenger is--this person![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_WyeExcitingThrillingZippy, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeExcitingThrillingZippy, 0, 0, 0
+    ActorMessageClose
     // "Aha: Hiya, welcome![f000]븁\u0000\n“Pep Quiz\" starts NOW![f000]븁\u0000\nAnswer lots of quizzy questions,\nand watch your brain get brainier![f000]븁\u0000\nLet's start...with...a question![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_AhaHiyaWelcomePep, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 2, Movement_044C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaHiyaWelcomePep, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 2, Movement_044C
+    ActorCommandWait
     // "Ditoh: Good luck![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_DitohGoodLuck, 2, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_DitohGoodLuck, 2, 0, 0
+    ActorMessageClose
     // "Aha: A question![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_AhaQuestion, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaQuestion, 1, 0, 0
     MEPlay SEQ_ME_QUIZ
     MEWait
-    ActorMsg MSGFILE_SCRIPT, 0x8025, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 0, Movement_0454
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, 0x8025, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 0, Movement_0454
+    ActorCommandWait
     // "Wye: Oh, my! It's tremendously difficult!\nCan the challenger answer this?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_WyeOhItsTremendously, 0, 0, 0
-    ActorMsgClose
-    ActorCmdExec 2, Movement_0488
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeOhItsTremendously, 0, 0, 0
+    ActorMessageClose
+    ActorCommandExec 2, Movement_0488
+    ActorCommandWait
     // "Ditoh: H-i-n-t! H-i-n-t![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_DitohHNT, 2, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_DitohHNT, 2, 0, 0
+    ActorMessageClose
     // "Aha: Oh-oh. The audience\nis asking for a hint![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_AhaOhOhAudience, 1, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaOhOhAudience, 1, 0, 0
+    ActorMessageClose
     // "Wye: OK.\nI'll give you a hint![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_WyeOkIllGive, 0, 0, 0
-    ActorMsg MSGFILE_SCRIPT, 0x8026, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeOkIllGive, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8026, 0, 0, 0
+    ActorMessageClose
     // "Aha: Ha ha, this is a good hint!\nChallenger, please answer![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_AhaHaHaGood, 1, 0, 0
-    ActorMsg MSGFILE_SCRIPT, 0x8025, 1, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaHaHaGood, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8025, 1, 0, 0
+    ActorMessageClose
     FadeOutBlackQ
     FadeWait
     FieldClose
@@ -150,21 +150,21 @@ L_0280:
     SEPlay SEQ_SE_FLD_41
     SEWait
     // "Aha: Woo-hoo!\nThat is c-o-r-r-e-c-t![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_AhaWooHooC, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 0, Movement_0498
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaWooHooC, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 0, Movement_0498
+    ActorCommandWait
     // "Wye: You go! Yeah, you do![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_WyeGoYeah, 0, 0, 0
-    ActorMsgClose
-    ActorCmdExec 2, Movement_0488
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeGoYeah, 0, 0, 0
+    ActorMessageClose
+    ActorCommandExec 2, Movement_0488
+    ActorCommandWait
     // "Ditoh: Yeah! Yeah! Good hustle![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_DitohYeahYeahGood, 2, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_DitohYeahYeahGood, 2, 0, 0
+    ActorMessageClose
     // "Aha: Congratulations![f000]븁\u0000\nNow--THIS is a prize.\nIt's an Antidote![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_AhaCongratulationsNowPrize, 1, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaCongratulationsNowPrize, 1, 0, 0
+    ActorMessageClose
     WorkSetConst 0x8024, 18
     VMJump L_0349
 
@@ -172,29 +172,29 @@ L_02F1:
     SEPlay SEQ_SE_FLD_42
     SEWait
     // "Aha: Oh, no. Too bad!\nThat's not right, 'cause you are wrong![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_AhaOhNoToo, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 0, Movement_04A0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaOhNoToo, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 0, Movement_04A0
+    ActorCommandWait
     // "Wye: Aww... Sadness...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_WyeAwwSadness, 0, 0, 0
-    ActorMsgClose
-    ActorCmdExec 2, Movement_0488
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeAwwSadness, 0, 0, 0
+    ActorMessageClose
+    ActorCommandExec 2, Movement_0488
+    ActorCommandWait
     // "Ditoh: Good hustle!\nGustle! Gustle![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_DitohGoodHustleGustle, 2, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_DitohGoodHustleGustle, 2, 0, 0
+    ActorMessageClose
     // "Aha: Yeah, you gustle![f000]븁\u0000\nHere ya go... Take this memento.\nIt's a Parlyz Heal![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_AhaYeahGustleHere, 1, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaYeahGustleHere, 1, 0, 0
+    ActorMessageClose
     WorkSetConst 0x8024, 22
 
 L_0349:
     SEPlay SEQ_SE_FLD_10
     ActorNew 4, 5, 1, 251, 110, 0
     SEWait
-    ActorCmdExec 255, Movement_0430
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0430
+    ActorCommandWait
     ActorDelete 251
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -204,9 +204,9 @@ L_0349:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Wye: Exciting! Thrilling! Zippy! Chilling!\nThat's “Pep Quiz\"![f000]븁\u0000\nSee ya tomorrow!"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_WyeExcitingThrillingZippy_2, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeExcitingThrillingZippy_2, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     BGMChangeMap
     FinishAllEvents
     ActorsUnpauseAll
@@ -217,9 +217,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Wye: I want to be on TV soon!"
-    ParentActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_WyeWantTvSoon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeWantTvSoon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -229,9 +229,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Aha: Do you like quiz shows?"
-    ParentActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_AhaLikeQuizShows, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaLikeQuizShows, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -241,9 +241,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Ditoh: Gussssssssstle!"
-    ParentActorMsg MSGFILE_SCRIPT, IcirrusCity4_Text_DitohGussssssssstle, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_DitohGussssssssstle, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

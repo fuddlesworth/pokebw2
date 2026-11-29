@@ -22,9 +22,9 @@
 
 L_0048:
     // "[f000]ć\u0001\u0000 can't be used if you have\nsomeone with you."
-    SystemMsg Global10000_Text_CantUsedIfHave, 2
+    SystemMessage Global10000_Text_CantUsedIfHave, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 Movement_0054:
@@ -33,8 +33,8 @@ Movement_0054:
 
 L_005C:
     PlayerSetSpecialSequence 128
-    ActorCmdExec 255, Movement_0054
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0054
+    ActorCommandWait
     VMReturn
 
 L_006C:
@@ -53,7 +53,7 @@ Script_1:
     VMJump L_00E7
 
 L_009D:
-    PokePartyHasMoveAny 0x8010, 70
+    PokemonPartyHasMoveAny 0x8010, 70
     VMStackPush 0x8010
     VMStackPushConst 6
     VMStackCmp CMP_EQ
@@ -63,9 +63,9 @@ L_009D:
 
 L_00C2:
     // "It's a big boulder, but a Pokémon\nmay be able to push it aside.[f000]븁\u0000\nWould you like to use Strength?"
-    SystemMsg Global10000_Text_ItsBigBoulderBut, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage Global10000_Text_ItsBigBoulderBut, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -79,34 +79,34 @@ L_00E7:
 
 L_00ED:
     // "Strength made it possible to move\nboulders around."
-    SystemMsg Global10000_Text_StrengthMadePossibleMove, 2
+    SystemMessage Global10000_Text_StrengthMadePossibleMove, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_00F9:
     // "It's a big boulder, but a Pokémon\nmay be able to push it aside."
-    SystemMsg Global10000_Text_ItsBigBoulderBut_2, 2
+    SystemMessage Global10000_Text_ItsBigBoulderBut_2, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_0105:
     WorkSetConst 0x8021, 0
     FlagSet EVENT_FLAG_0x0964
     BroadcastGameBeacon 1, 70, 0
-    PokePartyHasMoveAny 0x8021, 70
-    WordSetPartyPokeName 0, 0x8021
+    PokemonPartyHasMoveAny 0x8021, 70
+    WordSetPartyPokemonName 0, 0x8021
     // "[f000]Ă\u0001\u0000 used Strength![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedStrength, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedStrength, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8021
     VMCall L_006C
     // "[f000]Ă\u0001\u0000's Strength made it\npossible to move boulders around!"
-    SystemMsg Global10000_Text_SStrengthMadePossible, 2
+    SystemMessage Global10000_Text_SStrengthMadePossible, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8021, 0
     VMReturn
 
@@ -123,17 +123,17 @@ Script_2:
 L_0173:
     FlagSet EVENT_FLAG_0x0964
     BroadcastGameBeacon 1, 70, 0
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Strength![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedStrength, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedStrength, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8000
     VMCall L_006C
     // "[f000]Ă\u0001\u0000's Strength made it\npossible to move boulders around!"
-    SystemMsg Global10000_Text_SStrengthMadePossible, 2
+    SystemMessage Global10000_Text_SStrengthMadePossible, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_01A6:
     FinishAllEvents
@@ -143,7 +143,7 @@ L_01A6:
 Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    PokePartyHasMoveAny 0x8010, 57
+    PokemonPartyHasMoveAny 0x8010, 57
     VMStackPush 0x8010
     VMStackPushConst 6
     VMStackCmp CMP_EQ
@@ -162,9 +162,9 @@ L_01D7:
 
 L_01FB:
     // "The water is a deep blue...\nWould you like to surf on it?"
-    SystemMsg Global10000_Text_WaterDeepBlueWould, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage Global10000_Text_WaterDeepBlueWould, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -178,18 +178,18 @@ L_0220:
 
 L_0226:
     // "Surf can't be used if you have\nsomeone with you."
-    SystemMsg Global10000_Text_SurfCantUsedIf, 2
+    SystemMessage Global10000_Text_SurfCantUsedIf, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_0232:
-    PokePartyHasMoveAny 0x8010, 57
+    PokemonPartyHasMoveAny 0x8010, 57
     WorkGet 0x8008, 0x8010
-    WordSetPartyPokeName 0, 0x8010
+    WordSetPartyPokemonName 0, 0x8010
     // "[f000]Ă\u0001\u0000 used Surf![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedSurf, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedSurf, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8008
     PlayerSetSpecialSequence 1
@@ -199,10 +199,10 @@ L_0232:
 
 Script_4:
     ActorsPauseAll
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Surf![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedSurf, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedSurf, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8000
     VMCall L_006C
@@ -215,7 +215,7 @@ Script_4:
 Script_5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    PokePartyHasMoveAny 0x8010, 15
+    PokemonPartyHasMoveAny 0x8010, 15
     VMStackPush 0x8010
     VMStackPushConst 6
     VMStackCmp CMP_EQ
@@ -225,8 +225,8 @@ Script_5:
 
 L_02BF:
     // "This tree looks like it can be\ncut down! Would you like to cut it?"
-    SystemMsg Global10000_Text_TreeLooksLikeCan, 2
-    YesNoWin 0x8010
+    SystemMessage Global10000_Text_TreeLooksLikeCan, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -235,7 +235,7 @@ L_02BF:
     VMJump L_02EA
 
 L_02E8:
-    SystemMsgClose
+    SystemMessageClose
 
 L_02EA:
     FinishAllEvents
@@ -244,18 +244,18 @@ L_02EA:
 
 L_02F0:
     // "This tree looks like it can be\ncut down!"
-    SystemMsg Global10000_Text_TreeLooksLikeCan_2, 2
+    SystemMessage Global10000_Text_TreeLooksLikeCan_2, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_02FC:
-    PokePartyHasMoveAny 0x8010, 15
+    PokemonPartyHasMoveAny 0x8010, 15
     WorkGet 0x8008, 0x8010
-    WordSetPartyPokeName 0, 0x8010
+    WordSetPartyPokemonName 0, 0x8010
     // "[f000]Ă\u0001\u0000 used Cut![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedCut, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedCut, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8008
     VMCall L_006C
@@ -270,10 +270,10 @@ L_02FC:
 Script_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Cut![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedCut, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedCut, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8000
     VMCall L_006C
@@ -300,7 +300,7 @@ L_039B:
 Script_7:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    PokePartyHasMoveAny 0x8010, 127
+    PokemonPartyHasMoveAny 0x8010, 127
     VMStackPush 0x8010
     VMStackPushConst 6
     VMStackCmp CMP_EQ
@@ -319,9 +319,9 @@ L_03DC:
 
 L_0400:
     // "It's a large waterfall.\nWould you like to use Waterfall?"
-    SystemMsg Global10000_Text_ItsLargeWaterfallWould, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage Global10000_Text_ItsLargeWaterfallWould, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -335,18 +335,18 @@ L_0425:
 
 L_042B:
     // "A wall of water is crashing down with\na mighty roar."
-    SystemMsg Global10000_Text_WallWaterCrashingDown, 2
+    SystemMessage Global10000_Text_WallWaterCrashingDown, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_0437:
     WorkSetConst 0x8024, 0
-    PokePartyHasMoveAny 0x8024, 127
-    WordSetPartyPokeName 0, 0x8024
+    PokemonPartyHasMoveAny 0x8024, 127
+    WordSetPartyPokemonName 0, 0x8024
     // "[f000]Ă\u0001\u0000 used Waterfall![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedWaterfall, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedWaterfall, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8024
     VMCall L_006C
@@ -357,10 +357,10 @@ L_0437:
 
 Script_8:
     ActorsPauseAll
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Waterfall![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedWaterfall, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedWaterfall, 2
+    SystemMessageClose
     PlayHMCutInEffect 0x8000
     CallWaterfall 0x8000
     BroadcastGameBeacon 1, 127, 0
@@ -377,10 +377,10 @@ Script_16:
 
 Script_9:
     ActorsPauseAll
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Flash![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedFlash, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedFlash, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8000
     VMCall L_006C
@@ -390,10 +390,10 @@ Script_9:
 
 Script_10:
     ActorsPauseAll
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Teleport![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedTeleport, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedTeleport, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8000
     VMCall L_006C
@@ -403,10 +403,10 @@ Script_10:
 
 Script_11:
     ActorsPauseAll
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Dig![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedDig, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedDig, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8000
     VMCall L_006C
@@ -416,15 +416,15 @@ Script_11:
 
 Script_12:
     ActorsPauseAll
-    PokePartyHasMoveAny 0x8010, 291
+    PokemonPartyHasMoveAny 0x8010, 291
     VMStackPush 0x8010
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_053F
     // "It's a deep part of the sea, but a\nPokémon may be able to dive down."
-    SystemMsg Global10000_Text_ItsDeepPartSea, 2
+    SystemMessage Global10000_Text_ItsDeepPartSea, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_0599
 
 L_053F:
@@ -438,16 +438,16 @@ L_053F:
 
 L_0563:
     // "It's a deep part of the sea.\nWould you like to use Dive?"
-    SystemMsg Global10000_Text_ItsDeepPartSea_2, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage Global10000_Text_ItsDeepPartSea_2, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0599
-    PokePartyHasMoveAny 0x8010, 291
+    PokemonPartyHasMoveAny 0x8010, 291
     WorkGet 0x8008, 0x8010
-    WordSetPartyPokeName 0, 0x8010
+    WordSetPartyPokemonName 0, 0x8010
     VMCall L_059F
 
 L_0599:
@@ -457,8 +457,8 @@ L_0599:
 
 L_059F:
     // "[f000]Ă\u0001\u0000 used Dive![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedDive, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedDive, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8008
     VMCall L_006C
@@ -468,7 +468,7 @@ L_059F:
 
 Script_13:
     ActorsPauseAll
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     WorkGet 0x8008, 0x8000
     VMCall L_059F
     FinishAllEvents
@@ -482,10 +482,10 @@ Script_14:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0616
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Flash![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedFlash, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedFlash, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8000
     VMCall L_006C
@@ -502,10 +502,10 @@ Script_15:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0654
-    WordSetPartyPokeName 0, 0x8000
+    WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Strength![f000]븁\u0000"
-    SystemMsg Global10000_Text_UsedStrength, 2
-    SystemMsgClose
+    SystemMessage Global10000_Text_UsedStrength, 2
+    SystemMessageClose
     VMCall L_005C
     PlayHMCutInEffect 0x8000
     VMCall L_006C

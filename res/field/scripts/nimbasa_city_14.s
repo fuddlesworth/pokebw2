@@ -9,9 +9,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Battle Test...[f000]븁\u0000\nThis woman of mystery will show you\nthe ropes.[f000]븁\u0000\nBattle effectively, and keep your\nPokémon from fainting!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCity14_Text_BattleTestWomanMystery, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCity14_Text_BattleTestWomanMystery, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

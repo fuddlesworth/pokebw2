@@ -19,7 +19,7 @@ Script_1:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004D
-    ObjInitNPCGPos 1, 1, 32, 1, 46
+    ObjInitNPCGPosition 1, 1, 32, 1, 46
 
 L_004D:
     FlagSet EVENT_FLAG_0x016f
@@ -36,9 +36,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Pokémon League is a place where you\nboth pursue strength and express it.[f000]븁\u0000\nThe way to express it is simple...[f000]븁\u0000\nYou just have to beat the Elite Four and\nthe Champion![f000]븁\u0000\nYou can start your challenge by battling\nany of the Elite Four, and if you defeat[f000]븀\u0000\nthem all, you can challenge the Champion![f000]븁\u0000\nHowever! I warn you, once you start\nyour challenge, there's no turning back.[f000]븁\u0000\nIf you enter, you must keep battling\nuntil you defeat them all...[f000]븀\u0000\nor are defeated yourself."
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague_Text_PokemonLeaguePlaceWhere_2, 1, 1, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_PokemonLeaguePlaceWhere_2, 1, 1, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -48,38 +48,38 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Pokémon League is every Trainer's\ngreatest challenge![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague_Text_PokemonLeagueEveryTrainers, 0, 1, 0
-    PlayerGetDir 0x8010
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_PokemonLeagueEveryTrainers, 0, 1, 0
+    PlayerGetDirection 0x8010
     VMStackPush 0x8010
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00AC
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_01F0
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_01F0
+    ActorCommandWait
 
 L_00AC:
     // "You might want to prepare here.\nBecause if you lose even once,[f000]븀\u0000\nyou have to start all over again!"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague_Text_MightWantPrepareHere, 0, 1, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_01E8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_MightWantPrepareHere, 0, 1, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_01E8
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_6:
     ActorsPauseAll
-    ActorCmdExec 1, Movement_01D8
-    ActorCmdWait
-    PlayerGetDir 0x8010
+    ActorCommandExec 1, Movement_01D8
+    ActorCommandWait
+    PlayerGetDirection 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00F9
-    ActorCmdExec 255, Movement_01E0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_01E0
+    ActorCommandWait
 
 L_00F9:
     VMStackPushFlag EVENT_FLAG_0x016e
@@ -87,30 +87,30 @@ L_00F9:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0128
     // "The Pokémon League is a place where you\nboth pursue strength and express it.[f000]븁\u0000\nThe way to express it is simple...[f000]븁\u0000\nYou just have to beat the Elite Four and\nthe Champion![f000]븁\u0000\nYou can start your challenge by battling\nany of the Elite Four, and if you defeat[f000]븀\u0000\nthem all, you can challenge the Champion![f000]븁\u0000\nHowever! I warn you, once you start\nyour challenge, there's no turning back.[f000]븁\u0000\nYou must keep battling until you defeat\nthem all...or are defeated yourself.[f000]븁\u0000\nDo you want to go in?"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague_Text_PokemonLeaguePlaceWhere, 1, 5, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_PokemonLeaguePlaceWhere, 1, 5, 0
     FlagSet EVENT_FLAG_0x016e
     HollowRivalSetValue 1, 39
     VMJump L_0134
 
 L_0128:
     // "Once you start your challenge,\nyou cannot leave until you win against all[f000]븀\u0000\nor lose! Do you want to go in?"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague_Text_OnceStartChallengeCannot, 1, 5, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_OnceStartChallengeCannot, 1, 5, 0
 
 L_0134:
-    YesNoWin 0x8010
-    PlayerGetGPos 0x8008, 0x8009
+    YesNoWindow 0x8010
+    PlayerGetGPosition 0x8008, 0x8009
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B7
     // "Then, proceed![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague_Text_ThenProceed, 1, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_ThenProceed, 1, 5, 0
+    MessageWindowCloseAll
     VMStackPush 0x8008
     VMStackPushConst 31
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0180
-    ActorCmdExec 1, Movement_0200
+    ActorCommandExec 1, Movement_0200
     VMJump L_01A9
 
 L_0180:
@@ -118,23 +118,23 @@ L_0180:
     VMStackPushConst 32
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01A1
-    ActorCmdExec 1, Movement_0210
+    ActorCommandExec 1, Movement_0210
     VMJump L_01A9
 
 L_01A1:
-    ActorCmdExec 1, Movement_0224
+    ActorCommandExec 1, Movement_0224
 
 L_01A9:
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x4109, 1
     VMJump L_01CF
 
 L_01B7:
     // "Don't neglect preparation![f000]븁\u0000\nGo through the entrance there, and\nprepare as much as possible. Make sure[f000]븀\u0000\nyour Pokémon are fully recovered![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague_Text_DontNeglectPreparationGo, 1, 5, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0234
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_DontNeglectPreparationGo, 1, 5, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0234
+    ActorCommandWait
 
 L_01CF:
     FinishAllEvents
@@ -191,7 +191,7 @@ Script_7:
     EvCameraWait
     FadeInBlack
     EvCameraMoveTo 1055, 0, 0x150000, 0x208000, 0, 0x398000, 110
-    CallPlaceNameDisp
+    CallPlaceNameDisplay
     VMSleep 96
     FadeWait
     FadeEx 3, 0, 16, 4
@@ -202,9 +202,9 @@ Script_7:
     FadeEx 3, 16, 0, 4
     EvCameraMoveToDefault 60
     VMSleep 40
-    ActorCmdExec 255, Movement_02D4
+    ActorCommandExec 255, Movement_02D4
     EvCameraWait
-    ActorCmdWait
+    ActorCommandWait
     FadeExWait
     EvCameraWait
     EvCameraRebind

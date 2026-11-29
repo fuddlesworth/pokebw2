@@ -15,20 +15,20 @@ Script_1:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    PokePartyGetCount 0x8020, 0
+    PokemonPartyGetCount 0x8020, 0
 
 L_003C:
     VMStackPush 0x8020
     VMStackPush 0x8021
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_00A9
-    PokePartyIsEgg 0x8025, 0x8021
+    PokemonPartyIsEgg 0x8025, 0x8021
     VMStackPush 0x8025
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009D
-    PokePartyIsFullHP 0x8022, 0x8021
-    PokePartyIsFullPP 0x8023, 0x8021
+    PokemonPartyIsFullHP 0x8022, 0x8021
+    PokemonPartyIsFullPP 0x8023, 0x8021
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -49,27 +49,27 @@ L_00A9:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00FE
     // "Hmm? Aren't you a bit tired?\nDon't be shy. Take a rest!"
-    ParentActorMsg MSGFILE_SCRIPT, Route412_Text_HmmArentBitTired, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route412_Text_HmmArentBitTired, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
     // "Oh! Both you and your Pokémon\nare full of energy!"
-    ParentActorMsg MSGFILE_SCRIPT, Route412_Text_OhBothPokemonFull, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route412_Text_OhBothPokemonFull, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_010C
 
 L_00FE:
     // "Oh! Both you and your Pokémon\nare full of energy!"
-    ParentActorMsg MSGFILE_SCRIPT, Route412_Text_OhBothPokemonFull, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route412_Text_OhBothPokemonFull, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_010C:
     FinishAllEvents
@@ -82,10 +82,10 @@ Script_2:
     ActorSetEyeToEye
     PVPlay 524, 0
     // "Gellooo."
-    ParentActorMsg MSGFILE_SCRIPT, Route412_Text_Gellooo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route412_Text_Gellooo, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

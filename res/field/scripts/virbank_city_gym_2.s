@@ -95,9 +95,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
     // "It's too loud!\nShe can't hear your voice!"
-    InfoMsg VirbankCityGym2_Text_ItsTooLoudShe, 2
+    InfoMessage VirbankCityGym2_Text_ItsTooLoudShe, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_01CD
 
 L_0157:
@@ -121,16 +121,16 @@ L_0188:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BD
     // "Your Pokémon WANTED this win![f000]븁\u0000\nKeep on going on like this,\nand do all sorts of stuff!"
-    ActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_PokemonWantedWinKeep, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_PokemonWantedWinKeep, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_01CD
 
 L_01BD:
     // "Using the Pokémon I like and\ngetting through to people with[f000]븀\u0000\nthe music I like is who I am![f000]븁\u0000\nIf you can do what you enjoy\nin the way you want, then great![f000]븁\u0000\nJust be sure not to cause\nanyone any trouble!"
-    ActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_UsingPokemonLikeGetting, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_UsingPokemonLikeGetting, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_01CD:
     FinishAllEvents
@@ -139,8 +139,8 @@ L_01CD:
 
 L_01D3:
     // "Get ready! I'm gonna knock\nsome sense outta ya![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_GetReadyImGonna, 0, 0, 1
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_GetReadyImGonna, 0, 0, 1
+    MessageWindowCloseAll
     WorkSetConst 0x8024, 0
     GameGetDifficulty 0x8024
     VMStackPush 0x8024
@@ -164,13 +164,13 @@ L_0214:
     FlagReset EVENT_FLAG_0x02d1
     ActorDelete 0
     ActorAdd 4
-    PlayerGetDir 0x8010
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 1
     VMJumpIf CMP_EQ, L_0258
     VMJump L_0266
 
 L_0258:
-    ActorCmdExec 4, Movement_0744
+    ActorCommandExec 4, Movement_0744
     VMJump L_02A8
 
 L_0266:
@@ -179,7 +179,7 @@ L_0266:
     VMJump L_0287
 
 L_0279:
-    ActorCmdExec 4, Movement_075C
+    ActorCommandExec 4, Movement_075C
     VMJump L_02A8
 
 L_0287:
@@ -188,11 +188,11 @@ L_0287:
     VMJump L_02A8
 
 L_029A:
-    ActorCmdExec 4, Movement_0754
+    ActorCommandExec 4, Movement_0754
     VMJump L_02A8
 
 L_02A8:
-    ActorCmdWait
+    ActorCommandWait
     CallTrainerBattleEnd
     VMJump L_02B4
 
@@ -205,8 +205,8 @@ L_02B4:
     VirbankGymStopModelAnimations 1
     VirbankGymStopModelAnimations 2
     // "Sigh!\nWhat are you doing losing, Roxie?![f000]븁\u0000\nWell...\nI guess that means you're strong![f000]븁\u0000\nThis stinks,\nbut I gave it everything I had, and[f000]븀\u0000\nI feel revitalized and refreshed now![f000]븁\u0000\nHere!\nProof that you beat me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_SighWhatDoingLosing, 4, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_SighWhatDoingLosing, 4, 0, 0
+    ActorMessageClose
     TrainerCardSaveGymVictoryParty 1
     TrainerCardAddBadge 1
     WordSetPlayerName 0
@@ -227,11 +227,11 @@ L_030E:
     MEWait
     WorkSetConst 0x8025, 0
     // "[f000]Ā\u0001\u0000 received the\nToxic Badge from Roxie![f000]븁\u0000"
-    SystemMsg VirbankCityGym2_Text_ReceivedToxicBadgeFrom, 0
-    SystemMsgClose
+    SystemMessage VirbankCityGym2_Text_ReceivedToxicBadgeFrom, 0
+    SystemMessageClose
     // "Two Badges![f000]븁\u0000\nNow Pokémon up to Lv. 30,\neven Pokémon you got in trades,[f000]븀\u0000\nwill realize how good you are[f000]븀\u0000\nand won't ignore your commands![f000]븁\u0000\nAlso, here!\nUse this TM![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_TwoBadgesNowPokemon, 4, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_TwoBadgesNowPokemon, 4, 0, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 336
@@ -240,9 +240,9 @@ L_030E:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "TM09 is Venoshock!\nIt covers the target in[f000]븀\u0000\na special poisonous liquid![f000]븁\u0000\nEven better, if your target's already\npoisoned, it does double damage![f000]븀\u0000\nHeh heh! It almost packs too much[f000]븀\u0000\nof a punch!"
-    ActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_Tm09VenoshockCoversTarget, 4, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_Tm09VenoshockCoversTarget, 4, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     TrainerFlagSet TRAINER_ROUGHNECK_NICKY
     TrainerFlagSet TRAINER_GUITARIST_BILLY_JO
     WorkSetConst EVENT_WORK_0x40ad, 1
@@ -257,9 +257,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Your Pokémon WANTED this win![f000]븁\u0000\nKeep on going on like this,\nand do all sorts of stuff!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_PokemonWantedWinKeep, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_PokemonWantedWinKeep, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -337,25 +337,25 @@ L_0472:
     VMHalt
 
 L_0478:
-    ISSSwitchQuery 0x8010, 3
+    InteractiveSoundSwitchQuery 0x8010, 3
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_049B
-    ISSSwitchDisable 3
+    InteractiveSoundSwitchDisable 3
     WorkSetConst EVENT_WORK_0x4002, 1
 
 L_049B:
     VMReturn
 
 L_049D:
-    ISSSwitchQuery 0x8010, 1
+    InteractiveSoundSwitchQuery 0x8010, 1
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04CE
-    ISSSwitchDisable 1
-    ISSSwitchDisable 4
+    InteractiveSoundSwitchDisable 1
+    InteractiveSoundSwitchDisable 4
     VirbankGymSetActorFlag 1
     WorkSetConst EVENT_WORK_0x4000, 1
     WorkSetConst EVENT_WORK_0x4003, 1
@@ -364,12 +364,12 @@ L_04CE:
     VMReturn
 
 L_04D0:
-    ISSSwitchQuery 0x8010, 2
+    InteractiveSoundSwitchQuery 0x8010, 2
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04F7
-    ISSSwitchDisable 2
+    InteractiveSoundSwitchDisable 2
     VirbankGymSetActorFlag 2
     WorkSetConst EVENT_WORK_0x4001, 1
 
@@ -380,13 +380,13 @@ L_04F9:
     TrainerGetMessageTypes 0x8021, 0x8022, 0x8023
     TrainerSayMessage 0x8020, 0x8022, 0x8011
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_050F:
     TrainerGetMessageTypes 0x8021, 0x8022, 0x8023
     TrainerSayMessage 0x8020, 0x8021, 0x8011
-    ActorMsgClose
+    ActorMessageClose
     CallTrainerBattle 0x8020, 0, 0
     VMReturn
 
@@ -395,9 +395,9 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "That's a Gym Leader for you!\nShe really brings out the charms[f000]븀\u0000\nof her Pokémon![f000]븁\u0000\nBut she's too wrapped up\nin what she's doing here..."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_ThatsGymLeaderShe, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_ThatsGymLeaderShe, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -407,9 +407,9 @@ Script_9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm running the PA![f000]븁\u0000\nI balance the sound in the venue\nso it's easy to hear![f000]븁\u0000\nAre you a Trainer?[f000]븁\u0000\nSo does that mean you're thinking about\nthe type balance of the Pokémon in[f000]븀\u0000\nyour party?"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_ImRunningPaBalance, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_ImRunningPaBalance, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -418,36 +418,36 @@ Script_8:
     ActorsPauseAll
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
-    PlayerGetGPos 0x8026, 0x8027
-    ActorSetGPos 3, 13, 0, 6, 2
+    PlayerGetGPosition 0x8026, 0x8027
+    ActorSetGPosition 3, 13, 0, 6, 2
     BGMPlay SEQ_BGM_PW_LAND
     VMStackPush 0x8026
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05A8
-    ActorCmdExec 3, Movement_06C0
+    ActorCommandExec 3, Movement_06C0
     VMJump L_05B0
 
 L_05A8:
-    ActorCmdExec 3, Movement_06C8
+    ActorCommandExec 3, Movement_06C8
 
 L_05B0:
-    ActorCmdWait
-    ActorCmdExec 255, Movement_077C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_077C
+    ActorCommandWait
     // "Hey you![f000]븁\u0000\nI felt like you were something special\nduring your battle with Roxie.[f000]븁\u0000\nPlease come with me to Pokéstar Studios![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_HeyFeltLikeWere, 3, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_HeyFeltLikeWere, 3, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8026
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05EF
-    ActorCmdExec 3, Movement_06D0
+    ActorCommandExec 3, Movement_06D0
     VMSleep 10
     VMJump L_05FB
 
 L_05EF:
-    ActorCmdExec 3, Movement_06D8
+    ActorCommandExec 3, Movement_06D8
     VMSleep 10
 
 L_05FB:
@@ -457,15 +457,15 @@ L_05FB:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0622
     VMSleep 30
-    ActorCmdExec 4, Movement_06E0
+    ActorCommandExec 4, Movement_06E0
     VMJump L_062E
 
 L_0622:
     VMSleep 30
-    ActorCmdExec 4, Movement_06F8
+    ActorCommandExec 4, Movement_06F8
 
 L_062E:
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8026
     VMStackPushConst 3
     VMStackCmp CMP_EQ
@@ -473,27 +473,27 @@ L_062E:
     VMJump L_0653
 
 L_0649:
-    ActorCmdExec 255, Movement_0774
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0774
+    ActorCommandWait
 
 L_0653:
     // "You're going to Pokéstar Studios?![f000]븁\u0000\nOH! I forgot! The old man!\nI have to get him back to work[f000]븀\u0000\nas captain![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCityGym2_Text_YoureGoingPokestarStudios, 4, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_YoureGoingPokestarStudios, 4, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8026
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0682
-    ActorCmdExec 4, Movement_0710
+    ActorCommandExec 4, Movement_0710
     VMJump L_0696
 
 L_0682:
-    ActorCmdExec 4, Movement_0718
+    ActorCommandExec 4, Movement_0718
     VMSleep 20
-    ActorCmdExec 255, Movement_077C
+    ActorCommandExec 255, Movement_077C
 
 L_0696:
-    ActorCmdWait
+    ActorCommandWait
     ActorDelete 3
     ActorDelete 4
     WorkSetConst EVENT_WORK_0x40ad, 2

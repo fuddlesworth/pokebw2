@@ -45,10 +45,10 @@ L_0083:
 Script_2:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
-    ActorCmdExec 255, Movement_07CC
-    ActorCmdWait
-    ActorCmdExec 255, Movement_07C0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_07CC
+    ActorCommandWait
+    ActorCommandExec 255, Movement_07C0
+    ActorCommandWait
     OpelucidGymCallMove 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -57,10 +57,10 @@ Script_2:
 Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
-    ActorCmdExec 255, Movement_07DC
-    ActorCmdWait
-    ActorCmdExec 255, Movement_07C0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_07DC
+    ActorCommandWait
+    ActorCommandExec 255, Movement_07C0
+    ActorCommandWait
     OpelucidGymCallMove 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -69,10 +69,10 @@ Script_3:
 Script_4:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
-    ActorCmdExec 255, Movement_07EC
-    ActorCmdWait
-    ActorCmdExec 255, Movement_07C0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_07EC
+    ActorCommandWait
+    ActorCommandExec 255, Movement_07C0
+    ActorCommandWait
     OpelucidGymCallMove 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -81,10 +81,10 @@ Script_4:
 Script_5:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
-    ActorCmdExec 255, Movement_07FC
-    ActorCmdWait
-    ActorCmdExec 255, Movement_07C0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_07FC
+    ActorCommandWait
+    ActorCommandExec 255, Movement_07C0
+    ActorCommandWait
     OpelucidGymCallMove 3
     FinishAllEvents
     ActorsUnpauseAll
@@ -120,13 +120,13 @@ Script_6:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CE
     // "Always aim for the top,\nlike a dragon taking flight![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_AlwaysAimTopLike, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_AlwaysAimTopLike, 0, 0
+    MessageWindowCloseAll
     VMCall L_0133
     // "Trainers far stronger than I\nwait for you above![f000]븁\u0000\nThe ones on the right\nemphasize attack.[f000]븁\u0000\nThe ones on the left\nemphasize defense.[f000]븁\u0000\nReturn to the dragon's head,\nand step on the glowing triangle.[f000]븀\u0000\nThen, choose either right or left!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersFarStrongerThan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersFarStrongerThan, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush EVENT_WORK_0x40cf
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -138,9 +138,9 @@ L_01C8:
 
 L_01CE:
     // "Trainers far stronger than I\nwait for you above![f000]븁\u0000\nThe ones on the right\nemphasize attack.[f000]븁\u0000\nThe ones on the left\nemphasize defense.[f000]븁\u0000\nReturn to the dragon's head,\nand step on the glowing triangle.[f000]븀\u0000\nThen, choose either right or left!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersFarStrongerThan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersFarStrongerThan, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_01DC:
     WorkSetConst 0x8025, 0
@@ -160,21 +160,21 @@ Script_7:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0289
     WorkSetConst 0x8027, 0
-    PokePartyGetCount 0x8027, 2
+    PokemonPartyGetCount 0x8027, 2
     VMStackPush 0x8027
     VMStackPushConst 3
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0248
     // "If you want to battle with me,\nbring three or more healthy[f000]븀\u0000\nPokémon with you!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_IfWantBattleBring, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_IfWantBattleBring, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0283
 
 L_0248:
     // "Triple Battles![f000]븁\u0000\nIt's a combination that raises\nthree Pokémon's destructive power![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_TripleBattlesItsCombination, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_TripleBattlesItsCombination, 0, 0
+    MessageWindowCloseAll
     VMCall L_0133
     OpelucidGymRefreshVars
     VMStackPush EVENT_WORK_0x40d1
@@ -185,18 +185,18 @@ L_0248:
 
 L_0275:
     // "You are strong enough to challenge\nMayor Drayden![f000]븁\u0000\nYou have the power to unleash the\nfull force of your deep desire to win!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_StrongEnoughChallengeMayor, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_StrongEnoughChallengeMayor, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0283:
     VMJump L_0297
 
 L_0289:
     // "You are strong enough to challenge\nMayor Drayden![f000]븁\u0000\nYou have the power to unleash the\nfull force of your deep desire to win!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_StrongEnoughChallengeMayor, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_StrongEnoughChallengeMayor, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0297:
     WorkSetConst 0x8027, 0
@@ -217,21 +217,21 @@ Script_8:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_034A
     WorkSetConst 0x8029, 0
-    PokePartyGetCount 0x8029, 2
+    PokemonPartyGetCount 0x8029, 2
     VMStackPush 0x8029
     VMStackPushConst 3
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0309
     // "If you plan on battling with me,\nbring three or more healthy[f000]븀\u0000\nPokémon with you!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_IfPlanBattlingBring, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_IfPlanBattlingBring, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0344
 
 L_0309:
     // "In Rotation Battles, how the three\nPokémon follow one another is key.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_RotationBattlesHowThree, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_RotationBattlesHowThree, 0, 0
+    MessageWindowCloseAll
     VMCall L_0133
     OpelucidGymRefreshVars
     VMStackPush EVENT_WORK_0x40d1
@@ -242,18 +242,18 @@ L_0309:
 
 L_0336:
     // "A battle between you and Mayor\nDrayden must be stirring![f000]븁\u0000\nYou must desire victory\nmore than anything! Now, go!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_BattleBetweenMayorDrayden, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_BattleBetweenMayorDrayden, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0344:
     VMJump L_0358
 
 L_034A:
     // "A battle between you and Mayor\nDrayden must be stirring![f000]븁\u0000\nYou must desire victory\nmore than anything! Now, go!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_BattleBetweenMayorDrayden, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_BattleBetweenMayorDrayden, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0358:
     WorkSetConst 0x8029, 0
@@ -274,8 +274,8 @@ Script_10:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03D8
     // "Defense is everything![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_DefenseEverything, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_DefenseEverything, 0, 0
+    MessageWindowCloseAll
     VMCall L_0133
     OpelucidGymRefreshVars
     VMStackPush EVENT_WORK_0x40d0
@@ -286,16 +286,16 @@ Script_10:
 
 L_03C4:
     // "The Trainers that wait above\nhave different fighting styles.[f000]븁\u0000\nThe one on the right fights\nonly Triple Battles.[f000]븁\u0000\nThe one on the left fights\nonly Rotation Battles.[f000]븁\u0000\nChoose the style of battle\nyou're better at![f000]븁\u0000\nRemember, they won't even battle you\nif you don't have three or more[f000]븀\u0000\nPokémon with you!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersWaitAboveHave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersWaitAboveHave, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_03E6
 
 L_03D8:
     // "The Trainers that wait above\nhave different fighting styles.[f000]븁\u0000\nThe one on the right fights\nonly Triple Battles.[f000]븁\u0000\nThe one on the left fights\nonly Rotation Battles.[f000]븁\u0000\nChoose the style of battle\nyou're better at![f000]븁\u0000\nRemember, they won't even battle you\nif you don't have three or more[f000]븀\u0000\nPokémon with you!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersWaitAboveHave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersWaitAboveHave, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_03E6:
     WorkSetConst 0x802a, 0
@@ -315,8 +315,8 @@ Script_9:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0460
     // "Offense is everything![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_OffenseEverything, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_OffenseEverything, 0, 0
+    MessageWindowCloseAll
     VMCall L_0133
     OpelucidGymRefreshVars
     VMStackPush EVENT_WORK_0x40d0
@@ -327,16 +327,16 @@ Script_9:
 
 L_044C:
     // "As for the Trainers above me...[f000]븁\u0000\nThe one on the right fights\nonly Triple Battles.[f000]븁\u0000\nThe one on the left fights\nonly Rotation Battles.[f000]븁\u0000\nChoose the style of battle\nthat fits you better![f000]븁\u0000\nRemember, they won't even battle you\nif you don't have three or more[f000]븀\u0000\nPokémon with you!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersAboveOneRight, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersAboveOneRight, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_046E
 
 L_0460:
     // "As for the Trainers above me...[f000]븁\u0000\nThe one on the right fights\nonly Triple Battles.[f000]븁\u0000\nThe one on the left fights\nonly Rotation Battles.[f000]븁\u0000\nChoose the style of battle\nthat fits you better![f000]븁\u0000\nRemember, they won't even battle you\nif you don't have three or more[f000]븀\u0000\nPokémon with you!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersAboveOneRight, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersAboveOneRight, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_046E:
     WorkSetConst 0x802b, 0
@@ -346,23 +346,23 @@ L_046E:
 
 Script_15:
     ActorsPauseAll
-    ActorCmdExec 0, Movement_080C
-    ActorCmdWait
-    PlayerGetGPos 0x8021, 0x8022
+    ActorCommandExec 0, Movement_080C
+    ActorCommandWait
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 25
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_04BF
     WorkSub 0x8022, 1
     ActorWalkRoute 0, 0x8021, 0x8022, 4, 8, 0
-    ActorCmdWait
-    ActorCmdExec 0, Movement_081C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 0, Movement_081C
+    ActorCommandWait
 
 L_04BF:
     // "Welcome to the Opelucid City Gym![f000]븁\u0000\nHere's some Fresh Water. Stay hydrated![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_WelcomeOpelucidCityGym, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_WelcomeOpelucidCityGym, 0, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 30
@@ -372,18 +372,18 @@ L_04BF:
     VMStackPop 0x8000
     VMCall L_0588
     // "How do you like these dragon statues?[f000]븁\u0000\nThis Gym is the only place in Unova\nwith statues this size![f000]븁\u0000\nClimb on the dragon's head and aim\nfor the top of the other dragon, where[f000]븀\u0000\nDrayden, the Gym Leader, is waiting![f000]븁\u0000\nDragon-type Pokémon are his specialty.[f000]븁\u0000\nJust between you and me, Dragon types\nare weak to Ice-type moves as well as to[f000]븀\u0000\nmoves of their own type, meaning Dragon."
-    InfoMsg OpelucidCityGym_Text_HowLikeTheseDragon, 2
+    InfoMessage OpelucidCityGym_Text_HowLikeTheseDragon, 2
     VMCall L_05A6
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     VMStackPush 0x8021
     VMStackPushConst 25
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_052F
     ActorWalkRoute 0, 25, 51, 4, 8, 0
-    ActorCmdWait
-    ActorCmdExec 0, Movement_081C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 0, Movement_081C
+    ActorCommandWait
 
 L_052F:
     FlagSet EVENT_FLAG_0x0072
@@ -402,16 +402,16 @@ Script_11:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0574
     // "How do you like these dragon statues?[f000]븁\u0000\nThis Gym is the only place in Unova\nwith statues this size![f000]븁\u0000\nClimb on the dragon's head and aim\nfor the top of the other dragon, where[f000]븀\u0000\nDrayden, the Gym Leader, is waiting![f000]븁\u0000\nDragon-type Pokémon are his specialty.[f000]븁\u0000\nJust between you and me, Dragon types\nare weak to Ice-type moves as well as to[f000]븀\u0000\nmoves of their own type, meaning Dragon."
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_HowLikeTheseDragon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_HowLikeTheseDragon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0582
 
 L_0574:
     // "You defeated the Gym Leader!\nCongratulations![f000]븁\u0000\nThe collision of the two dragon statues\nhad quite an impact! Like something out[f000]븀\u0000\nof a Pokéstar Studios film!"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_DefeatedGymLeaderCongratulations, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_DefeatedGymLeaderCongratulations, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0582:
     FinishAllEvents
@@ -450,15 +450,15 @@ Script_12:
     VMJumpIf CMP_STACK, L_060C
     WordSetMemoryLinkPlayerName 0, 2
     // "Welcome. Thank you for coming. I am the\nOpelucid Pokémon Gym Leader, Drayden.[f000]븁\u0000\nAs the mayor, I've given everything\nto developing the city.[f000]븁\u0000\nAs a Trainer, I've simply been pursuing\ngreater strength.[f000]븁\u0000\nBut what I'm searching for now is a young\nTrainer who can show me a bright future.[f000]븁\u0000\nPerhaps you can show me that future,\nthe way [f000]Ā\u0001\u0002 and Iris have?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_WelcomeThankComingAm_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_WelcomeThankComingAm_2, 0, 0
     VMJump L_0616
 
 L_060C:
     // "Welcome. Thank you for coming. I am the\nOpelucid Pokémon Gym Leader, Drayden.[f000]븁\u0000\nAs the mayor, I've given everything\nto developing the city.[f000]븁\u0000\nAs a Trainer, I've simply been pursuing\ngreater strength.[f000]븁\u0000\nBut what I'm searching for now is a young\nTrainer who can show me a bright future.[f000]븁\u0000\nPerhaps you can show me that future,\nthe way Iris has?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_WelcomeThankComingAm, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_WelcomeThankComingAm, 0, 0
 
 L_0616:
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x802d, 0
     GameGetDifficulty 0x802d
     VMStackPush 0x802d
@@ -486,8 +486,8 @@ L_0670:
 
 L_0672:
     // "Wonderful.[f000]븁\u0000\nI'm grateful that we had a chance\nto meet and battle.[f000]븁\u0000\nIt reminded me that Pokémon battles\nare about working with others[f000]븀\u0000\nto meet our challenges together.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_WonderfulImGratefulWe, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_WonderfulImGratefulWe, 0, 0
+    ActorMessageClose
     TrainerCardSaveGymVictoryParty 6
     TrainerCardAddBadge 6
     MEPlay SEQ_ME_BADGE
@@ -510,11 +510,11 @@ L_06B7:
     WorkSetConst 0x802e, 0
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 received the Legend Badge\nfrom Drayden![f000]븁\u0000"
-    SystemMsg OpelucidCityGym_Text_ReceivedLegendBadgeFrom, 0
-    SystemMsgClose
+    SystemMessage OpelucidCityGym_Text_ReceivedLegendBadgeFrom, 0
+    SystemMessageClose
     // "Well, now. You've obtained seven of\nthe Gym Badges in Unova.[f000]븁\u0000\nThat means Pokémon up to Lv. 80,\nincluding those received in trades,[f000]븀\u0000\nwill follow your commands obediently.[f000]븁\u0000\nI also want you to have this.\nIt's a TM I'm particularly fond of.[f000]븁\u0000\nIt's called Dragon Tail.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_WellNowYouveObtained, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_WellNowYouveObtained, 0, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 409
@@ -523,11 +523,11 @@ L_06B7:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Dragon Tail is a move that returns the\ndamaged Pokémon to its Poké Ball.[f000]븁\u0000\nIn other words, it switches your\nopponent's Pokémon.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_DragonTailMoveReturns, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_DragonTailMoveReturns, 0, 0
     // "Professor Juniper asked me to tell you\nabout the legendary Dragon-type Pokémon[f000]븀\u0000\nthat created Unova.[f000]븁\u0000\nPlease wait outside."
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_ProfessorJuniperAskedTell, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_ProfessorJuniperAskedTell, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     TrainerFlagSet TRAINER_VETERAN_LUCIUS
     TrainerFlagSet TRAINER_VETERAN_RON
     TrainerFlagSet TRAINER_VETERAN_DENAE
@@ -540,9 +540,9 @@ L_06B7:
 
 L_073A:
     // "It is not the passage of time that\ncauses Pokémon and people to age.[f000]븁\u0000\nWhen the energy that flows in their\nheart dries up, that's when they get old.[f000]븁\u0000\nThe heart's energy is powered by\ntruth, ideals, or maybe dreams...[f000]븁\u0000\nNo doubt it changes depending on\nwhat you most hope for in life."
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCityGym_Text_NotPassageTimeCauses, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_NotPassageTimeCauses, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0748:
     WorkSetConst 0x802c, 0
@@ -577,16 +577,16 @@ Script_14:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07B1
     // "Opelucid Pokémon Gym[f000]븁\u0000\nGym Leader: Drayden\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0001"
-    InfoMsg OpelucidCityGym_Text_OpelucidPokemonGymGym, 2
+    InfoMessage OpelucidCityGym_Text_OpelucidPokemonGymGym, 2
     VMJump L_07B6
 
 L_07B1:
     // "Opelucid Pokémon Gym[f000]븁\u0000\nGym Leader: Drayden\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0000, [f000]Ā\u0001\u0001"
-    InfoMsg OpelucidCityGym_Text_OpelucidPokemonGymGym_2, 2
+    InfoMessage OpelucidCityGym_Text_OpelucidPokemonGymGym_2, 2
 
 L_07B6:
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

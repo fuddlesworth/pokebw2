@@ -13,27 +13,27 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The legendary Pokémon that\ncreated the Unova region, Reshiram.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate9_Text_LegendaryPokemonCreatedUnova, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate9_Text_LegendaryPokemonCreatedUnova, 0, 0
+    ActorMessageClose
     CallPokemonPreview 643, 0, 0, 0
-    PokeDexRegist 0, 643
+    PokemonDexRegist 0, 643
     // "Reshiram has been registered\nin the Pokédex."
-    SystemMsg PlasmaFrigate9_Text_ReshiramHasBeenRegistered, 0
-    MsgWaitAdvance
-    SystemMsgClose
+    SystemMessage PlasmaFrigate9_Text_ReshiramHasBeenRegistered, 0
+    MessageWaitAdvance
+    SystemMessageClose
     // "And the other legendary\nPokémon, Zekrom.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate9_Text_OtherLegendaryPokemonZekrom, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate9_Text_OtherLegendaryPokemonZekrom, 0, 0
+    ActorMessageClose
     CallPokemonPreview 644, 0, 0, 0
-    PokeDexRegist 0, 644
+    PokemonDexRegist 0, 644
     // "Zekrom has been registered\nin the Pokédex."
-    SystemMsg PlasmaFrigate9_Text_ZekromHasBeenRegistered, 0
-    MsgWaitAdvance
-    SystemMsgClose
+    SystemMessage PlasmaFrigate9_Text_ZekromHasBeenRegistered, 0
+    MessageWaitAdvance
+    SystemMessageClose
     // "If you have these Pokémon,\nit's so easy to control[f000]븀\u0000\nthe Unova region, right?"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate9_Text_IfHaveThesePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate9_Text_IfHaveThesePokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x01da
     VMJump L_0099
 
@@ -41,9 +41,9 @@ L_0085:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If you have these Pokémon,\nit's so easy to control[f000]븀\u0000\nthe Unova region, right?"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate9_Text_IfHaveThesePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate9_Text_IfHaveThesePokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0099:
     FinishAllEvents

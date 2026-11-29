@@ -21,7 +21,7 @@ L_0036:
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0053
-    ObjInitWarpGPos 2, 787, 65533, 247
+    ObjInitWarpGPosition 2, 787, 65533, 247
 
 L_0053:
     VMReturn
@@ -35,7 +35,7 @@ Script_2:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0082
-    ActorSetGPos 9, 797, 65531, 242, 3
+    ActorSetGPosition 9, 797, 65531, 242, 3
     VMJump L_00E6
 
 L_0082:
@@ -47,7 +47,7 @@ L_0082:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00B7
-    ActorSetGPos 9, 798, 65531, 241, 3
+    ActorSetGPosition 9, 798, 65531, 241, 3
     VMJump L_00E6
 
 L_00B7:
@@ -59,7 +59,7 @@ L_00B7:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00E6
-    ActorSetGPos 11, 796, 65531, 242, 3
+    ActorSetGPosition 11, 796, 65531, 242, 3
 
 L_00E6:
     VMHalt
@@ -86,28 +86,28 @@ Script_4:
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 9
     SEWait
-    ActorCmdExec 9, Movement_06B4
-    ActorCmdWait
-    PlayerGetGPos 0x8022, 0x8023
+    ActorCommandExec 9, Movement_06B4
+    ActorCommandWait
+    PlayerGetGPosition 0x8022, 0x8023
     WorkSub 0x8022, 1
     ActorWalkRoute 9, 0x8022, 0x8023, 1, 8, 1
     VMSleep 16
-    ActorCmdExec 255, Movement_06A4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06A4
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: You found them!\nI knew you could do it![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_FoundThemKnewCould, 9, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_FoundThemKnewCould, 9, 0, 0
+    MessageWindowCloseAll
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x3204000, 0xfffaffb1, 0xf28000, 26
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8023
     VMStackPushConst 239
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01C5
-    ActorCmdExec 9, Movement_02D0
+    ActorCommandExec 9, Movement_02D0
     VMSleep 20
-    ActorCmdExec 255, Movement_02A4
+    ActorCommandExec 255, Movement_02A4
     VMJump L_0242
 
 L_01C5:
@@ -115,9 +115,9 @@ L_01C5:
     VMStackPushConst 240
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F2
-    ActorCmdExec 9, Movement_02DC
+    ActorCommandExec 9, Movement_02DC
     VMSleep 20
-    ActorCmdExec 255, Movement_02B0
+    ActorCommandExec 255, Movement_02B0
     VMJump L_0242
 
 L_01F2:
@@ -125,9 +125,9 @@ L_01F2:
     VMStackPushConst 241
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_021F
-    ActorCmdExec 9, Movement_02E8
+    ActorCommandExec 9, Movement_02E8
     VMSleep 20
-    ActorCmdExec 255, Movement_02BC
+    ActorCommandExec 255, Movement_02BC
     VMJump L_0242
 
 L_021F:
@@ -135,23 +135,23 @@ L_021F:
     VMStackPushConst 242
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0242
-    ActorCmdExec 9, Movement_02F4
-    ActorCmdExec 255, Movement_02C4
+    ActorCommandExec 9, Movement_02F4
+    ActorCommandExec 255, Movement_02C4
 
 L_0242:
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     // "But...\nHow do we get in?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_ButHowWeGet, 9, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_ButHowWeGet, 9, 0, 0
+    MessageWindowCloseAll
     // "???: Hold up![f000]븁\u0000"
-    InfoMsg Route21_Text_HoldUp, 2
-    MsgWinCloseAll
+    InfoMessage Route21_Text_HoldUp, 2
+    MessageWindowCloseAll
     CallFieldFadeOut 1, 1
     SEPlay SEQ_SE_SW_RENBU_02
     // "A heavy gangplank fell\nwith a solid thud...[f000]븁\u0000"
-    InfoMsg Route21_Text_HeavyGangplankFellSolid, 2
-    MsgWinCloseAll
+    InfoMessage Route21_Text_HeavyGangplankFellSolid, 2
+    MessageWindowCloseAll
     SEWait
     EvCameraMoveToDefault 1
     EvCameraWait
@@ -209,69 +209,69 @@ Script_7:
     CallFieldFadeIn 1, 1
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 10, Movement_04BC
-    ActorCmdWait
+    ActorCommandExec 10, Movement_04BC
+    ActorCommandWait
     // "Marlon: Eh, this should do it![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_MarlonEhShould, 10, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_MarlonEhShould, 10, 0, 0
+    MessageWindowCloseAll
     // "[f000]Ā\u0001\u0001: I thought you weren't\ngoing to fight Team Plasma?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_ThoughtWerentGoingFight, 9, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_ThoughtWerentGoingFight, 9, 0, 0
+    MessageWindowCloseAll
     // "Marlon: Hey, friends!\nTeam Plasma's not botherin' me.[f000]븁\u0000\nThey could be up to no good\nfor reals, and...[f000]븁\u0000\nIt's not my style to go around\ndecidin' Team Plasma's bad[f000]븀\u0000\nwithout thinkin' 'bout it[f000]븀\u0000\njust 'cause everyone says so![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_MarlonHeyFriendsTeam, 10, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_MarlonHeyFriendsTeam, 10, 0, 0
     // "But, eh, you're havin' trouble,\nso I've got to help out![f000]븀\u0000\nThat's what I want to do![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_ButEhYoureHavin, 10, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_ButEhYoureHavin, 10, 0, 0
+    MessageWindowCloseAll
     // "[f000]Ā\u0001\u0001: Thanks...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_Thanks, 9, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_Thanks, 9, 0, 0
+    MessageWindowCloseAll
     // "Marlon: Listen, 'K.\nBelieve in somethin'![f000]븁\u0000\nSearchin' for stolen\nPokémon is fine![f000]븁\u0000\nKeepin' Unova from bein'\niced over's fine too![f000]븁\u0000\nIt's all good.\nBut think 'bout why you're doin' that.[f000]븁\u0000\nThe strength of your beliefs is what\ngives you and your Pokémon power![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_MarlonListenKBelieve, 10, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 10, Movement_06AC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_MarlonListenKBelieve, 10, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 10, Movement_06AC
+    ActorCommandWait
     // "I made some noise,\nso some people came out![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_MadeSomeNoiseSome, 10, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 10, Movement_06A4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_MadeSomeNoiseSome, 10, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 10, Movement_06A4
+    ActorCommandWait
     // "Hey, be careful, 'K![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_HeyCarefulK, 10, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_HeyCarefulK, 10, 0, 0
+    MessageWindowCloseAll
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x3198000, 0xfffaffb1, 0xf18000, 40
-    ActorCmdExec 10, Movement_04C4
+    ActorCommandExec 10, Movement_04C4
     VMSleep 32
-    ActorCmdExec 255, Movement_06A4
-    ActorCmdExec 9, Movement_06A4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06A4
+    ActorCommandExec 9, Movement_06A4
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 10
     SEWait
     EvCameraWait
     // "[f000]Ā\u0001\u0001: What was that?!\nThe guy sure doesn't follow through![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_WhatGuySureDoesnt, 9, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 9, Movement_0694
-    ActorCmdExec 255, Movement_069C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_WhatGuySureDoesnt, 9, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 9, Movement_0694
+    ActorCommandExec 255, Movement_069C
+    ActorCommandWait
     // "Well, I guess he was being\nkind in his own way...[f000]븁\u0000\nAll right, I'm going in![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_WellGuessHeBeing, 9, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 9, Movement_04D8
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_WellGuessHeBeing, 9, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 9, Movement_04D8
     VMSleep 4
-    ActorCmdExec 255, Movement_06AC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06AC
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
-    ActorCmdWait
+    ActorCommandWait
     SEWait
     EvCameraMoveToDefault 40
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ObjInitWarpGPos 2, 800, 65531, 241
+    ObjInitWarpGPosition 2, 800, 65531, 241
     WorkSetConst EVENT_WORK_0x4106, 3
     FlagSet EVENT_FLAG_0x0357
     FlagSet EVENT_FLAG_0x0358
@@ -329,51 +329,51 @@ Script_5:
     WordSetPlayerName 0
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Team Plasma![f000]븁\u0000\nNo matter where you fly,\nI won't let you get away![f000]븁\u0000\nBut, what's over there anyway?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_TeamPlasmaNoMatter, 9, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_TeamPlasmaNoMatter, 9, 0, 0
+    MessageWindowCloseAll
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 11
-    ActorCmdWait
+    ActorCommandWait
     SEWait
     ActorWalkRoute 11, 796, 242, 1, 8, 1
     VMSleep 8
-    ActorCmdExec 9, Movement_06A4
-    ActorCmdExec 255, Movement_06A4
-    ActorCmdWait
+    ActorCommandExec 9, Movement_06A4
+    ActorCommandExec 255, Movement_06A4
+    ActorCommandWait
     // "Cheren: Sorry I'm late...[f000]븁\u0000\nI suspect that they're flying\ntoward the Giant Chasm.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_CherenSorryImLate, 11, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_CherenSorryImLate, 11, 0, 0
+    MessageWindowCloseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: The Giant Chasm!\nThat's deep in Route 22, right?[f000]븁\u0000\nOK, I'm going!\n[f000]Ā\u0001\u0000! You come too![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_GiantChasmThatsDeep, 9, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 9, Movement_069C
-    ActorCmdExec 255, Movement_0694
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_GiantChasmThatsDeep, 9, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 9, Movement_069C
+    ActorCommandExec 255, Movement_0694
+    ActorCommandWait
     // "That Pokémon...[f000]븁\u0000\nKyurem, was it?[f000]븁\u0000\nIts cry sounded\nlonely somehow.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_PokemonKyuremItsCry, 9, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 9, Movement_0624
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_PokemonKyuremItsCry, 9, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 9, Movement_0624
     VMSleep 8
-    ActorCmdExec 11, Movement_06A4
-    ActorCmdExec 255, Movement_06A4
-    ActorCmdWait
+    ActorCommandExec 11, Movement_06A4
+    ActorCommandExec 255, Movement_06A4
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
     SEWait
-    ActorCmdExec 11, Movement_06AC
-    ActorCmdWait
+    ActorCommandExec 11, Movement_06AC
+    ActorCommandWait
     // "Cheren: Kyurem![f000]븁\u0000\nTeam Plasma is using Kyurem's\npower for evil?![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route21_Text_CherenKyuremTeamPlasma, 11, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 11, Movement_060C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route21_Text_CherenKyuremTeamPlasma, 11, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 11, Movement_060C
+    ActorCommandWait
     // "Then how should we stop\nTeam Plasma?[f000]븁\u0000\nIf Kyurem is, like Drayden said,\na legendary Dragon-type Pokémon,[f000]븀\u0000\nthe only ones who could stand up[f000]븀\u0000\nto it are Reshiram or Zekrom![f000]븁\u0000\nBut...\nNeither of them is here right now...[f000]븁\u0000\nWhere are the ones the legendary\nPokémon recognized as heroes, anyway?[f000]븀\u0000\nI guess I just have to find one of them!"
     // "Then how should we stop\nTeam Plasma?[f000]븁\u0000\nIf Kyurem is, like Drayden said,\na legendary Dragon-type Pokémon,[f000]븀\u0000\nthe only ones who could stand up[f000]븀\u0000\nto it are Zekrom or Reshiram![f000]븁\u0000\nBut...\nNeither of them is here right now...[f000]븁\u0000\nWhere are the ones the legendary\nPokémon recognized as heroes, anyway?[f000]븀\u0000\nI guess I just have to find one of them!"
-    ActorMsgVersioned 1024, Route21_Text_ThenHowShouldWe, Route21_Text_ThenHowShouldWe_2, 11, 0, 0
+    ActorMessageVersioned 1024, Route21_Text_ThenHowShouldWe, Route21_Text_ThenHowShouldWe_2, 11, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4106, 5
     WorkSetConst EVENT_WORK_0x4070, 1
     FlagSet EVENT_FLAG_0x0357
@@ -407,9 +407,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Cheren: Yeah...[f000]븁\u0000\nYou can get to the Giant Chasm\nfrom Route 22."
-    ParentActorMsg MSGFILE_SCRIPT, Route21_Text_CherenYeahCanGet, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route21_Text_CherenYeahCanGet, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

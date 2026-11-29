@@ -11,9 +11,9 @@ Script_1:
     WorkAdd 0x8020, EVENT_WORK_0x400b
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x8020, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8020, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8020, 0
     FinishAllEvents
     ActorsUnpauseAll

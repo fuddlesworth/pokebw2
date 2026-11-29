@@ -48,7 +48,7 @@ Script_2:
 
 Script_4:
     ActorsPauseAll
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -56,24 +56,24 @@ Script_4:
     VMJumpIf CMP_STACK, L_00CA
     PVPlay 381, 0
     // "Shuaaan!"
-    InfoMsg Dreamyard_Text_Shuaaan, 2
+    InfoMessage Dreamyard_Text_Shuaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_00DB
 
 L_00CA:
     PVPlay 380, 0
     // "Huaaaan!"
-    InfoMsg Dreamyard_Text_Huaaaan, 2
+    InfoMessage Dreamyard_Text_Huaaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
 
 L_00DB:
     FlagReset EVENT_FLAG_0x0355
     ActorAdd 7
-    ActorSetGPos 7, 19, 0, 0x8023, 2
+    ActorSetGPosition 7, 19, 0, 0x8023, 2
     ActorMoveLinear 7, 13, 0, 0x8023, 24
     VMSleep 16
     ActorMoveLinear 7, 12, 0, 0x8023, 8
@@ -86,23 +86,23 @@ L_00DB:
     VMJumpIf CMP_STACK, L_0149
     PVPlay 381, 0
     // "Shuaaan!"
-    InfoMsg Dreamyard_Text_Shuaaan, 2
+    InfoMessage Dreamyard_Text_Shuaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_015A
 
 L_0149:
     PVPlay 380, 0
     // "Huaaaan!"
-    InfoMsg Dreamyard_Text_Huaaaan, 2
+    InfoMessage Dreamyard_Text_Huaaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
 
 L_015A:
-    ActorCmdExec 7, Movement_06F4
-    ActorCmdWait
+    ActorCommandExec 7, Movement_06F4
+    ActorCommandWait
     ActorMoveLinear 7, 19, 0, 0x8023, 18
     ActorDelete 7
     FlagSet EVENT_FLAG_0x0355
@@ -113,7 +113,7 @@ L_015A:
 
 Script_5:
     ActorsPauseAll
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -121,24 +121,24 @@ Script_5:
     VMJumpIf CMP_STACK, L_01BA
     PVPlay 381, 0
     // "Shuaaan!"
-    InfoMsg Dreamyard_Text_Shuaaan, 1
+    InfoMessage Dreamyard_Text_Shuaaan, 1
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_01CB
 
 L_01BA:
     PVPlay 380, 0
     // "Huaaaan!"
-    InfoMsg Dreamyard_Text_Huaaaan, 1
+    InfoMessage Dreamyard_Text_Huaaaan, 1
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
 
 L_01CB:
     FlagReset EVENT_FLAG_0x0355
     ActorAdd 7
-    ActorSetGPos 7, 44, 2, 22, 2
+    ActorSetGPosition 7, 44, 2, 22, 2
     ActorMoveLinear 7, 26, 2, 22, 48
     ActorDelete 7
     FlagSet EVENT_FLAG_0x0355
@@ -149,7 +149,7 @@ L_01CB:
 
 Script_6:
     ActorsPauseAll
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -157,19 +157,19 @@ Script_6:
     VMJumpIf CMP_STACK, L_0235
     PVPlay 381, 0
     // "Shuaaan!"
-    InfoMsg Dreamyard_Text_Shuaaan, 1
+    InfoMessage Dreamyard_Text_Shuaaan, 1
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_0246
 
 L_0235:
     PVPlay 380, 0
     // "Huaaaan!"
-    InfoMsg Dreamyard_Text_Huaaaan, 1
+    InfoMessage Dreamyard_Text_Huaaaan, 1
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
 
 L_0246:
     FlagReset EVENT_FLAG_0x0355
@@ -178,7 +178,7 @@ L_0246:
     VMStackPushConst 26
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027F
-    ActorSetGPos 7, 17, 4, 12, 3
+    ActorSetGPosition 7, 17, 4, 12, 3
     ActorMoveLinear 7, 35, 4, 11, 48
     VMJump L_02DB
 
@@ -187,7 +187,7 @@ L_027F:
     VMStackPushConst 27
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02B0
-    ActorSetGPos 7, 18, 4, 12, 3
+    ActorSetGPosition 7, 18, 4, 12, 3
     ActorMoveLinear 7, 36, 4, 11, 48
     VMJump L_02DB
 
@@ -196,7 +196,7 @@ L_02B0:
     VMStackPushConst 28
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02DB
-    ActorSetGPos 7, 19, 4, 12, 3
+    ActorSetGPosition 7, 19, 4, 12, 3
     ActorMoveLinear 7, 37, 4, 11, 48
 
 L_02DB:
@@ -209,7 +209,7 @@ L_02DB:
 
 Script_7:
     ActorsPauseAll
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -217,19 +217,19 @@ Script_7:
     VMJumpIf CMP_STACK, L_0325
     PVPlay 381, 0
     // "Shuaaan!"
-    InfoMsg Dreamyard_Text_Shuaaan, 2
+    InfoMessage Dreamyard_Text_Shuaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_0336
 
 L_0325:
     PVPlay 380, 0
     // "Huaaaan!"
-    InfoMsg Dreamyard_Text_Huaaaan, 2
+    InfoMessage Dreamyard_Text_Huaaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
 
 L_0336:
     FlagReset EVENT_FLAG_0x0355
@@ -238,7 +238,7 @@ L_0336:
     VMStackPushConst 35
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_036F
-    ActorSetGPos 7, 44, 4, 11, 2
+    ActorSetGPosition 7, 44, 4, 11, 2
     ActorMoveLinear 7, 26, 4, 11, 48
     VMJump L_039A
 
@@ -247,7 +247,7 @@ L_036F:
     VMStackPushConst 36
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_039A
-    ActorSetGPos 7, 45, 4, 11, 2
+    ActorSetGPosition 7, 45, 4, 11, 2
     ActorMoveLinear 7, 27, 4, 11, 48
 
 L_039A:
@@ -260,7 +260,7 @@ L_039A:
 
 Script_8:
     ActorsPauseAll
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -268,19 +268,19 @@ Script_8:
     VMJumpIf CMP_STACK, L_03E4
     PVPlay 381, 0
     // "Shuaaan!"
-    InfoMsg Dreamyard_Text_Shuaaan, 2
+    InfoMessage Dreamyard_Text_Shuaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_03F5
 
 L_03E4:
     PVPlay 380, 0
     // "Huaaaan!"
-    InfoMsg Dreamyard_Text_Huaaaan, 2
+    InfoMessage Dreamyard_Text_Huaaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
 
 L_03F5:
     FlagReset EVENT_FLAG_0x0355
@@ -289,7 +289,7 @@ L_03F5:
     VMStackPushConst 22
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_042E
-    ActorSetGPos 7, 13, 4, 20, 3
+    ActorSetGPosition 7, 13, 4, 20, 3
     ActorMoveLinear 7, 26, 4, 15, 36
     VMJump L_0459
 
@@ -298,15 +298,15 @@ L_042E:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0459
-    ActorSetGPos 7, 14, 4, 20, 3
+    ActorSetGPosition 7, 14, 4, 20, 3
     ActorMoveLinear 7, 27, 4, 15, 36
 
 L_0459:
-    ActorCmdExec 7, Movement_06FC
-    ActorCmdWait
+    ActorCommandExec 7, Movement_06FC
+    ActorCommandWait
     VMSleep 8
-    ActorCmdExec 255, Movement_06F4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06F4
+    ActorCommandWait
     VMSleep 16
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -314,23 +314,23 @@ L_0459:
     VMJumpIf CMP_STACK, L_049F
     PVPlay 381, 0
     // "Shuaaan!"
-    InfoMsg Dreamyard_Text_Shuaaan, 2
+    InfoMessage Dreamyard_Text_Shuaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_04B0
 
 L_049F:
     PVPlay 380, 0
     // "Huaaaan!"
-    InfoMsg Dreamyard_Text_Huaaaan, 2
+    InfoMessage Dreamyard_Text_Huaaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
 
 L_04B0:
-    ActorCmdExec 7, Movement_06F4
-    ActorCmdWait
+    ActorCommandExec 7, Movement_06F4
+    ActorCommandWait
     VMStackPush 0x8022
     VMStackPushConst 22
     VMStackCmp CMP_EQ
@@ -355,7 +355,7 @@ L_04FE:
 
 Script_9:
     ActorsPauseAll
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -363,24 +363,24 @@ Script_9:
     VMJumpIf CMP_STACK, L_0548
     PVPlay 381, 0
     // "Shuaaan!"
-    InfoMsg Dreamyard_Text_Shuaaan, 2
+    InfoMessage Dreamyard_Text_Shuaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_0559
 
 L_0548:
     PVPlay 380, 0
     // "Huaaaan!"
-    InfoMsg Dreamyard_Text_Huaaaan, 2
+    InfoMessage Dreamyard_Text_Huaaaan, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
 
 L_0559:
     FlagReset EVENT_FLAG_0x0355
     ActorAdd 7
-    ActorSetGPos 7, 56, 4, 12, 2
+    ActorSetGPosition 7, 56, 4, 12, 2
     ActorMoveLinear 7, 50, 4, 12, 18
     VMSleep 32
     ActorMoveLinear 7, 48, 4, 12, 6
@@ -390,20 +390,20 @@ L_0559:
     VMJumpIf CMP_STACK, L_05BB
     PVPlay 381, 0
     // "Shuaaaann!"
-    ScreamMsg Dreamyard_Text_Shuaaaann, 2
+    ScreamMessage Dreamyard_Text_Shuaaaann, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     CallWildBattle 381, 68, 1
     VMJump L_05D4
 
 L_05BB:
     PVPlay 380, 0
     // "Huaaaaann!"
-    ScreamMsg Dreamyard_Text_Huaaaaann, 2
+    ScreamMessage Dreamyard_Text_Huaaaaann, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     CallWildBattle 380, 68, 1
 
 L_05D4:
@@ -453,16 +453,16 @@ L_065F:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0686
     // "Latios flew off into\nthe distant sky..."
-    SystemMsg Dreamyard_Text_LatiosFlewOffInto, 2
+    SystemMessage Dreamyard_Text_LatiosFlewOffInto, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_0690
 
 L_0686:
     // "Latias flew off into\nthe distant sky..."
-    SystemMsg Dreamyard_Text_LatiasFlewOffInto, 2
+    SystemMessage Dreamyard_Text_LatiasFlewOffInto, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_0690:
     VMJump L_0696

@@ -18,8 +18,8 @@ Script_1:
     RTCallGlobal 2814
     VMStackPop 0x8001
     VMStackPop 0x8000
-    PlayerGetGPos 0x8020, 0x8021
-    PlayerGetDir 0x8010
+    PlayerGetGPosition 0x8020, 0x8021
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_005D
     VMJump L_0069
@@ -57,17 +57,17 @@ L_00BA:
 
 L_00C6:
     ActorNew 0x8020, 0x8021, 0x8010, 251, 15, 0
-    ActorCmdExec 251, Movement_01CC
-    ActorCmdWait
+    ActorCommandExec 251, Movement_01CC
+    ActorCommandWait
     VMSleep 16
-    ActorCmdExec 255, Movement_01A4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_01A4
+    ActorCommandWait
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_00FF
     VMJump L_010D
 
 L_00FF:
-    ActorCmdExec 255, Movement_01B4
+    ActorCommandExec 255, Movement_01B4
     VMJump L_0170
 
 L_010D:
@@ -76,7 +76,7 @@ L_010D:
     VMJump L_012E
 
 L_0120:
-    ActorCmdExec 255, Movement_01AC
+    ActorCommandExec 255, Movement_01AC
     VMJump L_0170
 
 L_012E:
@@ -85,7 +85,7 @@ L_012E:
     VMJump L_014F
 
 L_0141:
-    ActorCmdExec 255, Movement_01BC
+    ActorCommandExec 255, Movement_01BC
     VMJump L_0170
 
 L_014F:
@@ -94,16 +94,16 @@ L_014F:
     VMJump L_0170
 
 L_0162:
-    ActorCmdExec 255, Movement_01C4
+    ActorCommandExec 255, Movement_01C4
     VMJump L_0170
 
 L_0170:
-    ActorCmdWait
+    ActorCommandWait
     // "Oh... The Lunar Wing...\nI can't take it now...[f000]븀\u0000\nBut it'll be OK...[f000]븁\u0000\nPlease return the wing\nto the Pokémon...[f000]븁\u0000\nI was waiting on the bridge\nso I could return it myself...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StrangeHouse5_Text_OhLunarWingCant, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_0220
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, StrangeHouse5_Text_OhLunarWingCant, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_0220
+    ActorCommandWait
     ActorDelete 251
     WorkSetConst EVENT_WORK_0x4073, 1
     FinishAllEvents

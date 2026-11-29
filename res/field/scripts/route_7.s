@@ -18,8 +18,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 7"
-    MsgPlaceSign Route7_Text_Route7, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route7_Text_Route7, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -29,8 +29,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Celestial Tower\nA place of rest for innocent spirits"
-    MsgPlaceSign Route7_Text_CelestialTowerPlaceRest, 2
-    MsgPlaceSignClose
+    MessagePlaceSign Route7_Text_CelestialTowerPlaceRest, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -40,8 +40,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Trainer Tips![f000]븁\u0000\n\nThe number of Exp. Points you get\nafter a battle is based on levels.[f000]븁\u0000\nWhen your Pokémon is weaker than\nits opponent, it will get more.[f000]븁\u0000\nBut if your Pokémon is stronger,\nit won't get as many."
-    MsgPlaceSign Route7_Text_TrainerTipsNumberExp, 0
-    MsgPlaceSignClose
+    MessagePlaceSign Route7_Text_TrainerTipsNumberExp, 0
+    MessagePlaceSignClose
     FlagSet EVENT_FLAG_0x0a6e
     FinishAllEvents
     ActorsUnpauseAll
@@ -52,9 +52,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If you stand still on the raised walkway,\nyou'll fall off!"
-    ParentActorMsg MSGFILE_SCRIPT, Route7_Text_IfStandStillRaised, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route7_Text_IfStandStillRaised, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -63,12 +63,12 @@ Script_5:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing."
-    SystemMsg Route7_Text_XtransceiverRinging, 2
+    SystemMessage Route7_Text_XtransceiverRinging, 2
     MEWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 picked up the Xtransceiver.[f000]븁\u0000"
-    SystemMsg Route7_Text_PickedUpXtransceiver, 2
-    MsgWinCloseAll
+    SystemMessage Route7_Text_PickedUpXtransceiver, 2
+    MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
     CallXTransceiver 4, 0

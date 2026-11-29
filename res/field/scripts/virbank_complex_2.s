@@ -19,7 +19,7 @@ Script_6:
     VMJump L_0055
 
 L_0043:
-    ActorSetGPos 7, 29, 0, 32, 0
+    ActorSetGPosition 7, 29, 0, 32, 0
     VMJump L_009F
 
 L_0055:
@@ -28,7 +28,7 @@ L_0055:
     VMJump L_007A
 
 L_0068:
-    ActorSetGPos 7, 8, 0, 47, 2
+    ActorSetGPosition 7, 8, 0, 47, 2
     VMJump L_009F
 
 L_007A:
@@ -37,7 +37,7 @@ L_007A:
     VMJump L_009F
 
 L_008D:
-    ActorSetGPos 7, 20, 65535, 58, 3
+    ActorSetGPosition 7, 20, 65535, 58, 3
     VMJump L_009F
 
 L_009F:
@@ -52,24 +52,24 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hey there, Trainer!\nIt looks like you've got energetic[f000]븀\u0000\nPokémon there with ya![f000]븁\u0000\nCan I ask a favor?[f000]븁\u0000\nI need to get the Workers\nin this complex fired up![f000]븁\u0000\nHow about it?\nHelp a guy out, will ya?"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_HeyThereTrainerLooks, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_HeyThereTrainerLooks, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F5
     // "Yeah! That's what I like to hear![f000]븁\u0000\nThere are some new Workers\nhere in the complex![f000]븁\u0000\nGo get those three raring to go!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_YeahThatsWhatLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_YeahThatsWhatLike, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0132
     VMJump L_0103
 
 L_00F5:
     // "Really? Nobody really wants\nanything enough anymore!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_ReallyNobodyReallyWants, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_ReallyNobodyReallyWants, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0103:
     VMJump L_01BA
@@ -115,9 +115,9 @@ L_01A6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "OK![f000]븁\u0000\nThe three new Workers are\nin different parts of the complex!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_OkThreeNewWorkers, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_OkThreeNewWorkers, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_01BA:
     FinishAllEvents
@@ -133,9 +133,9 @@ Script_2:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01EF
     // "Working at this complex\nwas my dream...[f000]븁\u0000\nBut now that it's come true,\nI've got everything I want..."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_WorkingComplexDreamBut, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_WorkingComplexDreamBut, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_025D
 
 L_01EF:
@@ -144,15 +144,15 @@ L_01EF:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0216
     // "I came to this complex so\nmy Pokémon could accomplish a lot![f000]븁\u0000\nThat means that as a Trainer,\nI have to work like crazy!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_CameComplexPokemonCould, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_CameComplexPokemonCould, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_025D
 
 L_0216:
     // "Working at this complex\nwas my dream...[f000]븁\u0000\nBut now that it's come true,\nI've got everything I want...[f000]븁\u0000\nWhat? The foreman said so? OK, fine.\nWe just have to battle, right?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_WorkingComplexDreamBut_2, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_WorkingComplexDreamBut_2, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_ISAAC, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -167,9 +167,9 @@ L_0249:
 
 L_024B:
     // "I came to this complex so\nmy Pokémon could accomplish a lot![f000]븁\u0000\nThat means that as a Trainer,\nI have to work like crazy!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_CameComplexPokemonCould, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_CameComplexPokemonCould, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0133
 
 L_025D:
@@ -186,9 +186,9 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0292
     // "I'm happy just to be with\nmy awesome Pokémon!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_ImHappyJustAwesome, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_ImHappyJustAwesome, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0300
 
 L_0292:
@@ -197,15 +197,15 @@ L_0292:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02B9
     // "I completely forgot![f000]븁\u0000\nIf I don't work really hard, my Pokémon\nwon't have a chance to shine![f000]븁\u0000\nAll riiight! Time to get to work!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_CompletelyForgotIfDont, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_CompletelyForgotIfDont, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0300
 
 L_02B9:
     // "I'm happy just to be with\nmy awesome Pokémon![f000]븁\u0000\nWhat? A battle?\nI guess so... I'll play a bit.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_ImHappyJustAwesome_2, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_ImHappyJustAwesome_2, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_MITCHELL, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -220,9 +220,9 @@ L_02EC:
 
 L_02EE:
     // "I completely forgot![f000]븁\u0000\nIf I don't work really hard, my Pokémon\nwon't have a chance to shine![f000]븁\u0000\nAll riiight! Time to get to work!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_CompletelyForgotIfDont, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_CompletelyForgotIfDont, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0134
 
 L_0300:
@@ -239,9 +239,9 @@ Script_4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0335
     // "Every day is the same..."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_EveryDaySame, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_EveryDaySame, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_03A3
 
 L_0335:
@@ -250,15 +250,15 @@ L_0335:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_035C
     // "It's OK if every day's the same\nwhen I'm working at this complex![f000]븀\u0000\nIt means there aren't any problems!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_ItsOkIfEvery, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_ItsOkIfEvery, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_03A3
 
 L_035C:
     // "Every day is the same...[f000]븁\u0000\nI get bored when things don't change,\nso I don't mind battling you![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_EveryDaySameGet, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_EveryDaySameGet, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_NATHAN, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -273,9 +273,9 @@ L_038F:
 
 L_0391:
     // "It's OK if every day's the same\nwhen I'm working at this complex![f000]븀\u0000\nIt means there aren't any problems!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_ItsOkIfEvery, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_ItsOkIfEvery, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0135
 
 L_03A3:
@@ -292,18 +292,18 @@ Script_5:
 
 L_03C2:
     // "Heating crude oil separates\nit into many different components...[f000]븀\u0000\nThat's what this distillation tower is for![f000]븁\u0000\nIt's also known as a topper,\nbut I want to call it a distillation tower."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_HeatingCrudeOilSeparates, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 7, Movement_0850
-    ActorCmdWait
-    PlayerGetDir 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_HeatingCrudeOilSeparates, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 7, Movement_0850
+    ActorCommandWait
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_03F1
     VMJump L_03FF
 
 L_03F1:
-    ActorCmdExec 7, Movement_0838
+    ActorCommandExec 7, Movement_0838
     VMJump L_0441
 
 L_03FF:
@@ -312,7 +312,7 @@ L_03FF:
     VMJump L_0420
 
 L_0412:
-    ActorCmdExec 7, Movement_0840
+    ActorCommandExec 7, Movement_0840
     VMJump L_0441
 
 L_0420:
@@ -321,21 +321,21 @@ L_0420:
     VMJump L_0441
 
 L_0433:
-    ActorCmdExec 7, Movement_0848
+    ActorCommandExec 7, Movement_0848
     VMJump L_0441
 
 L_0441:
-    ActorCmdWait
+    ActorCommandWait
     // "Oh! My knowledge overflowed,\nand it was overheard!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_OhKnowledgeOverflowedOverheard, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_OhKnowledgeOverflowedOverheard, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_0464
     VMJump L_0472
 
 L_0464:
-    ActorCmdExec 7, Movement_0780
+    ActorCommandExec 7, Movement_0780
     VMJump L_04A0
 
 L_0472:
@@ -346,14 +346,14 @@ L_0472:
     VMJump L_04A0
 
 L_0492:
-    ActorCmdExec 7, Movement_078C
+    ActorCommandExec 7, Movement_078C
     VMJump L_04A0
 
 L_04A0:
     VMSleep 16
-    ActorCmdExec 255, Movement_0838
-    ActorCmdWait
-    ActorSetGPos 7, 8, 0, 47, 2
+    ActorCommandExec 255, Movement_0838
+    ActorCommandWait
+    ActorSetGPosition 7, 8, 0, 47, 2
     WorkSetConst EVENT_WORK_0x40dd, 1
     VMJump L_0710
 
@@ -364,18 +364,18 @@ L_04C6:
 
 L_04D9:
     // "The smokestacks of the complex\nrise up into the sky.[f000]븁\u0000\nThat powerful silhouette\nis sure breathtaking, isn't it?[f000]븁\u0000\nBy the way, they're burning up\nwaste gas.[f000]븁\u0000\nRecently, they've found all sorts\nof uses for this gas, though."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_SmokestacksComplexRiseUp, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 7, Movement_0850
-    ActorCmdWait
-    PlayerGetDir 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_SmokestacksComplexRiseUp, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 7, Movement_0850
+    ActorCommandWait
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_0508
     VMJump L_0516
 
 L_0508:
-    ActorCmdExec 7, Movement_0838
+    ActorCommandExec 7, Movement_0838
     VMJump L_0558
 
 L_0516:
@@ -384,7 +384,7 @@ L_0516:
     VMJump L_0537
 
 L_0529:
-    ActorCmdExec 7, Movement_0848
+    ActorCommandExec 7, Movement_0848
     VMJump L_0558
 
 L_0537:
@@ -393,21 +393,21 @@ L_0537:
     VMJump L_0558
 
 L_054A:
-    ActorCmdExec 7, Movement_0830
+    ActorCommandExec 7, Movement_0830
     VMJump L_0558
 
 L_0558:
-    ActorCmdWait
+    ActorCommandWait
     // "Oh! You overheard some\nof my vast stock of knowledge!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_OhOverheardSomeVast, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_OhOverheardSomeVast, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_057B
     VMJump L_0589
 
 L_057B:
-    ActorCmdExec 7, Movement_0794
+    ActorCommandExec 7, Movement_0794
     VMJump L_05CB
 
 L_0589:
@@ -416,7 +416,7 @@ L_0589:
     VMJump L_05AA
 
 L_059C:
-    ActorCmdExec 7, Movement_07A8
+    ActorCommandExec 7, Movement_07A8
     VMJump L_05CB
 
 L_05AA:
@@ -425,14 +425,14 @@ L_05AA:
     VMJump L_05CB
 
 L_05BD:
-    ActorCmdExec 7, Movement_07B8
+    ActorCommandExec 7, Movement_07B8
     VMJump L_05CB
 
 L_05CB:
     VMSleep 16
-    ActorCmdExec 255, Movement_0848
-    ActorCmdWait
-    ActorSetGPos 7, 20, 65535, 58, 3
+    ActorCommandExec 255, Movement_0848
+    ActorCommandWait
+    ActorSetGPosition 7, 20, 65535, 58, 3
     WorkSetConst EVENT_WORK_0x40dd, 2
     VMJump L_0710
 
@@ -443,16 +443,16 @@ L_05F1:
 
 L_0604:
     // "Those gas holders are sure an\nexpression of harmony, aren't they?[f000]븁\u0000\nThere's a reason behind that shape.[f000]븁\u0000\nA sphere is best for withstanding\nthe tremendous pressure inside.[f000]븁\u0000\nIt would be nice if they would draw\na Pokémon on these gas holders, too."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_ThoseGasHoldersSure, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    PlayerGetDir 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_ThoseGasHoldersSure, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 3
     VMJumpIf CMP_EQ, L_0629
     VMJump L_0637
 
 L_0629:
-    ActorCmdExec 7, Movement_0840
+    ActorCommandExec 7, Movement_0840
     VMJump L_0658
 
 L_0637:
@@ -461,19 +461,19 @@ L_0637:
     VMJump L_0658
 
 L_064A:
-    ActorCmdExec 7, Movement_0830
+    ActorCommandExec 7, Movement_0830
     VMJump L_0658
 
 L_0658:
-    ActorCmdWait
+    ActorCommandWait
     VMStackPushFlag EVENT_FLAG_0x0136
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06F6
     // "Oh! You overheard some\nof my breathtaking knowledge.[f000]븁\u0000\nAre you actually...interested\nin what I have to say?[f000]븁\u0000\nThat would mean I have\na complex buddy![f000]븁\u0000\nThat makes me really happy!\nWell then, take this with you!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_OhOverheardSomeBreathtaking, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_OhOverheardSomeBreathtaking, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     ItemCheckSpace ITEM_ETHER, 1, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -498,17 +498,17 @@ L_06C6:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    ActorCmdExec 7, Movement_0848
-    ActorCmdWait
+    ActorCommandExec 7, Movement_0848
+    ActorCommandWait
 
 L_06F0:
     VMJump L_070A
 
 L_06F6:
     // "I know a lot about the complex, right?[f000]븁\u0000\nI was even scouted by the foreman,\nbut I'm happy just looking at it!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_KnowLotAboutComplex, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_KnowLotAboutComplex, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMCall L_0716
 
 L_070A:
@@ -520,13 +520,13 @@ L_0710:
     VMHalt
 
 L_0716:
-    PlayerGetDir 0x8010
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 3
     VMJumpIf CMP_EQ, L_072D
     VMJump L_073B
 
 L_072D:
-    ActorCmdExec 7, Movement_07E0
+    ActorCommandExec 7, Movement_07E0
     VMJump L_075C
 
 L_073B:
@@ -535,14 +535,14 @@ L_073B:
     VMJump L_075C
 
 L_074E:
-    ActorCmdExec 7, Movement_07CC
+    ActorCommandExec 7, Movement_07CC
     VMJump L_075C
 
 L_075C:
     VMSleep 16
-    ActorCmdExec 255, Movement_0840
-    ActorCmdWait
-    ActorSetGPos 7, 29, 0, 32, 0
+    ActorCommandExec 255, Movement_0840
+    ActorCommandWait
+    ActorSetGPosition 7, 29, 0, 32, 0
     WorkSetConst EVENT_WORK_0x40dd, 0
     VMReturn
     .balign 4, 0
@@ -637,15 +637,15 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh my! Why, you have a\nPokédex, don't you?[f000]븁\u0000\nI heard that the newest Pokédex\nhas an amazing function called[f000]븀\u0000\nthe Habitat List![f000]븁\u0000\nCould you use it to show me what kind\nof Pokémon live in this complex?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_OhWhyHavePokedex, 0, 0
-    PokeDexCheckHabitatList 456, 0, 0, 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_OhWhyHavePokedex, 0, 0
+    PokemonDexCheckHabitatList 456, 0, 0, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08DE
     // "Amazing!\nThe Habitat List is filled up![f000]븁\u0000\nSo amazing! There are so many\nPokémon living in this complex![f000]븁\u0000\nHere, take these as thanks![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_AmazingHabitatListFilled, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_AmazingHabitatListFilled, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 3
@@ -655,16 +655,16 @@ Script_7:
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_0x01d3
     // "If you fill up the Habitat Lists, you might\ncomplete the Pokédex before you know it!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_IfFillUpHabitat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_IfFillUpHabitat, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_08EC
 
 L_08DE:
     // "Oh? You don't have the\nHabitat List for the complex[f000]븀\u0000\nfilled up yet..."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_OhDontHaveHabitat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_OhDontHaveHabitat, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_08EC:
     VMJump L_0906
@@ -673,9 +673,9 @@ L_08F2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If you fill up the Habitat Lists, you might\ncomplete the Pokédex before you know it!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankComplex2_Text_IfFillUpHabitat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_IfFillUpHabitat, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0906:
     FinishAllEvents

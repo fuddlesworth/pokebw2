@@ -10,12 +10,12 @@ Script_1:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing!"
-    SystemMsg Global10860_Text_XtransceiverRinging, 2
+    SystemMessage Global10860_Text_XtransceiverRinging, 2
     MEWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 picked up\nthe Xtransceiver.[f000]븁\u0000"
-    SystemMsg Global10860_Text_PickedUpXtransceiver, 2
-    MsgWinCloseAll
+    SystemMessage Global10860_Text_PickedUpXtransceiver, 2
+    MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
     CallXTransceiverSecret 0

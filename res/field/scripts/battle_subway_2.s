@@ -18,14 +18,14 @@
 
 Script_1:
     Tool 21, 0, 0, 32803
-    ActorSetGPos 0, 17, 0, 14, 3
-    ActorSetGPos 1, 76, 0, 14, 2
+    ActorSetGPosition 0, 17, 0, 14, 3
+    ActorSetGPosition 1, 76, 0, 14, 2
     VMStackPush EVENT_WORK_0x4179
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_008B
     Tool 18, 0x8023, 1, 0
-    ActorSetGPos 255, 75, 0, 12, 1
+    ActorSetGPosition 255, 75, 0, 12, 1
     Tool 329, 0, 0, 0
 
 L_008B:
@@ -73,7 +73,7 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01AB
     // "What would you like to do?"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_WhatWouldLike, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_WhatWouldLike, 0x8011, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32784
     ListMenuAdd 16, 65535, 0
     ListMenuAdd 17, 65535, 1
@@ -84,7 +84,7 @@ Script_3:
     VMJump L_0184
 
 L_0176:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_01B7
     VMJump L_01A5
 
@@ -98,7 +98,7 @@ L_0197:
     VMJump L_01A5
 
 L_01A3:
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_01A5:
     VMJump L_01B1
@@ -196,9 +196,9 @@ L_02BB:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F0
     // "The selection was canceled."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8024, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8024, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_02F0:
@@ -209,9 +209,9 @@ L_02F0:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_031F
     // "The selection was canceled."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8008, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8008, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_031F:
@@ -228,16 +228,16 @@ L_031F:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8008, 2
     RTCallGlobal 10347
-    ActorCmdExec 255, Movement_03EC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_03EC
+    ActorCommandWait
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0391
     // "The selection was canceled."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8024, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8024, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_0391:
@@ -246,9 +246,9 @@ L_0391:
     Tool 322, 0, 0, 0
     Tool 316, 0, 0, 0
     // "Saving...\nDon't turn off the power."
-    SystemMsg BattleSubway2_Text_SavingDontTurnOff, 2
+    SystemMessage BattleSubway2_Text_SavingDontTurnOff, 2
     SaveDataWrite 0x8010
-    MsgWinCloseAll
+    MessageWindowCloseAll
     RecordAdd 48, 1
     VMCall L_157C
     FlagSet EVENT_FLAG_0x025c
@@ -267,22 +267,22 @@ L_03F4:
     FadeEx 3, 0, 16, 2
     FadeExWait
     Tool 35, 0, 3, 0
-    ActorSetGPos 255, 18, 0, 14, 3
-    ActorSetGPos 2, 19, 0, 14, 2
+    ActorSetGPosition 255, 18, 0, 14, 3
+    ActorSetGPosition 2, 19, 0, 14, 2
     Tool 36, 2, 0, 0
     FadeEx 3, 16, 0, 2
     VMReturn
 
 L_0438:
     // "Communicating. Please stand by..."
-    SystemMsg BattleSubway2_Text_CommunicatingPleaseStandBy, 2
+    SystemMessage BattleSubway2_Text_CommunicatingPleaseStandBy, 2
     Tool 319, 0, 0, 0
     Tool 402, 100, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0475
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -295,14 +295,14 @@ L_0475:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04B2
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
 
 L_04B2:
     Tool 406, 2, 0, 16384
-    MsgWinCloseAll
+    MessageWindowCloseAll
     Tool 415, 0, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 1
@@ -328,9 +328,9 @@ L_050E:
 
 L_0510:
     // "“Return to Nimbasa City\" was chosen, so\nyour challenge[f000]븀\u0000\nwill end for now."
-    ParentActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_ReturnNimbasaCityChosen, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_ReturnNimbasaCityChosen, 0, 0
     VMSleep 30
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_1718
     VMCall L_0A7C
     VMReturn
@@ -353,13 +353,13 @@ L_056F:
     WorkGet 0x8025, 0x8010
     VMSleep 30
     // "Awaiting your friend's response..."
-    SystemMsg BattleSubway2_Text_AwaitingFriendsResponse, 2
+    SystemMessage BattleSubway2_Text_AwaitingFriendsResponse, 2
     Tool 402, 106, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05B0
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -371,7 +371,7 @@ L_05B0:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05E7
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -383,7 +383,7 @@ L_05E7:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_061E
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -397,7 +397,7 @@ L_061E:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_06A5
-    SystemMsgClose
+    SystemMessageClose
     Tool 402, 107, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 0
@@ -413,16 +413,16 @@ L_066E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0693
     // "The challenge was interrupted."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_ChallengeInterrupted, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_ChallengeInterrupted, 0x8011, 2, 0
     VMJump L_069F
 
 L_0693:
     // "The selection was canceled."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8011, 2, 0
 
 L_069F:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_06A5:
@@ -431,24 +431,24 @@ L_06A5:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06D2
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
 
 L_06D2:
-    SystemMsgClose
+    SystemMessageClose
     WorkGet 0x8008, 0x8011
     RTCallGlobal 10346
     WorkGet 0x8025, 0x8010
     // "Awaiting your friend's response..."
-    SystemMsg BattleSubway2_Text_AwaitingFriendsResponse, 2
+    SystemMessage BattleSubway2_Text_AwaitingFriendsResponse, 2
     Tool 402, 109, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0717
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -460,7 +460,7 @@ L_0717:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_074E
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -472,7 +472,7 @@ L_074E:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0785
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -486,7 +486,7 @@ L_0785:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_080C
-    SystemMsgClose
+    SystemMessageClose
     Tool 402, 110, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 0
@@ -502,16 +502,16 @@ L_07D5:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_07FA
     // "The challenge was interrupted."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_ChallengeInterrupted, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_ChallengeInterrupted, 0x8011, 2, 0
     VMJump L_0806
 
 L_07FA:
     // "The selection was canceled."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_SelectionCanceled, 0x8011, 2, 0
 
 L_0806:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_080C:
@@ -521,7 +521,7 @@ L_080C:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0843
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -533,7 +533,7 @@ L_0843:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_087A
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -545,7 +545,7 @@ L_087A:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08B1
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -555,15 +555,15 @@ L_08B1:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_091F
-    SystemMsgClose
+    SystemMessageClose
     WorkGet 0x8008, 0x8011
     WorkGet 0x8009, 0x8026
     RTCallGlobal 10348
     // "Awaiting your friend's response..."
-    SystemMsgAsync BattleSubway2_Text_AwaitingFriendsResponse, 2
+    SystemMessageAsync BattleSubway2_Text_AwaitingFriendsResponse, 2
     Tool 402, 112, 0, 32802
     VMSleep 15
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -574,9 +574,9 @@ L_08B1:
 
 L_090D:
     // "The challenge was interrupted."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_ChallengeInterrupted, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_ChallengeInterrupted, 0x8011, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_091F:
@@ -585,14 +585,14 @@ L_091F:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_094C
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
 
 L_094C:
     // "Saving...\nDon't turn off the power."
-    SystemMsg BattleSubway2_Text_SavingDontTurnOff, 2
+    SystemMessage BattleSubway2_Text_SavingDontTurnOff, 2
     WorkSetConst EVENT_WORK_0x4176, 4
     WorkSetConst EVENT_WORK_0x4178, 1
     Tool 21, 0, 0, 32803
@@ -603,7 +603,7 @@ L_094C:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09A9
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
@@ -627,14 +627,14 @@ L_09EA:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A17
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMCall L_0A7C
     VMReturn
 
 L_0A17:
     SaveDataWrite 0x8010
-    MsgWinCloseAll
+    MessageWindowCloseAll
     Tool 402, 103, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 0
@@ -667,19 +667,19 @@ L_0A7C:
 L_0A9E:
     WorkSetConst 0x8027, 0
     // "Do you want to return to Nimbasa City?"
-    ParentActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_WantReturnNimbasaCity, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_WantReturnNimbasaCity, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0AC9
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_0AC9:
     // "Well then, we'll return to Nimbasa City.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_WellThenWellReturn, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_WellThenWellReturn, 0, 0
+    MessageWindowCloseAll
     Tool 331, 0, 0, 32807
     VMStackPush 0x8027
     VMStackPushConst 1
@@ -699,14 +699,14 @@ L_0AF8:
 
 L_0B20:
     // "Awaiting your friend's response..."
-    SystemMsg BattleSubway2_Text_AwaitingFriendsResponse, 2
+    SystemMessage BattleSubway2_Text_AwaitingFriendsResponse, 2
     Tool 319, 0, 0, 0
     Tool 402, 100, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B5B
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_16F4
     VMJump L_0B7D
 
@@ -715,7 +715,7 @@ L_0B5B:
     Tool 405, 2, EVENT_WORK_0x4000, 0
     Tool 406, 2, 0, 16384
     VMCall L_1718
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0B7D:
     VMReturn
@@ -768,9 +768,9 @@ L_0C21:
 L_0C3A:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x8020, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8020, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8029, 0
     WorkSetConst 0x8028, 0
     FinishAllEvents
@@ -802,9 +802,9 @@ L_0CBE:
     Tool 26, 0x8011, 0, 32800
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x8020, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8020, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0CDC:
     FinishAllEvents
@@ -941,28 +941,28 @@ L_0ECD:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FFE
     // "Congratulations![f000]븁\u0000\nYou had a seven-win streak and\nbrilliantly beat the Subway Boss![f000]븁\u0000\nTo commemorate this,\nI present you with these Battle Points.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_CongratulationsHadSevenWin, 0x802e, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_CongratulationsHadSevenWin, 0x802e, 2, 0
+    MessageWindowCloseAll
     Tool 313, 0, 0, 32816
     WordSetPlayerName 0
     WordSetNumber 1, 0x8030, 2
     // "[f000]Ā\u0001\u0000 received [f000]ȁ\u0001\u0001 BP!"
-    SystemMsg BattleSubway2_Text_ReceivedBp, 2
+    SystemMessage BattleSubway2_Text_ReceivedBp, 2
     MEPlay SEQ_ME_BPGET
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
     Tool 14, 0x8023, 0, 32784
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FF8
     // "Also, to commemorate this, I give you\nthis trophy.[f000]븁\u0000\nPlease display it in your home!"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_AlsoCommemorateGiveTrophy, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_AlsoCommemorateGiveTrophy, 0x802e, 2, 0
     MEPlay SEQ_ME_HYOUKA6
     MEWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     Tool 15, 0x8023, 0, 0
     BroadcastGameBeacon 8, 0, 0
     WorkCmpConst 0x8023, 5
@@ -1005,17 +1005,17 @@ L_0FF8:
 
 L_0FFE:
     // "Congratulations![f000]븁\u0000\nYou had a seven-win streak and\nbrilliantly beat the Subway Boss![f000]븁\u0000\nTo commemorate this,\nI present you with these Battle Points.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_CongratulationsHadSevenWin, 0x802e, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_CongratulationsHadSevenWin, 0x802e, 2, 0
+    MessageWindowCloseAll
     Tool 313, 0, 0, 32816
     WordSetPlayerName 0
     WordSetNumber 1, 0x8030, 2
     // "[f000]Ā\u0001\u0000 received [f000]ȁ\u0001\u0001 BP!"
-    SystemMsg BattleSubway2_Text_ReceivedBp, 2
+    SystemMessage BattleSubway2_Text_ReceivedBp, 2
     MEPlay SEQ_ME_BPGET
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
     Tool 358, 0, 0, 32784
     VMStackPush 0x8010
     VMStackPushConst 21
@@ -1033,7 +1033,7 @@ L_0FFE:
 
 L_1080:
     // "And, [f000]Ā\u0001\u0000, now you have earned\nthe right to challenge[f000]븀\u0000\nthe Super Single Train![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight, 0x802e, 2, 0
     VMJump L_1101
 
 L_1092:
@@ -1043,7 +1043,7 @@ L_1092:
 
 L_10A5:
     // "And, [f000]Ā\u0001\u0000, now you have earned\nthe right to challenge[f000]븀\u0000\nthe Super Double Train![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight_2, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight_2, 0x802e, 2, 0
     VMJump L_1101
 
 L_10B7:
@@ -1053,7 +1053,7 @@ L_10B7:
 
 L_10CA:
     // "And, [f000]Ā\u0001\u0000, now you have earned\nthe right to challenge[f000]븀\u0000\nthe Super Multi Train![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight_3, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight_3, 0x802e, 2, 0
     VMJump L_1101
 
 L_10DC:
@@ -1063,11 +1063,11 @@ L_10DC:
 
 L_10EF:
     // "And, [f000]Ā\u0001\u0000, now you have earned\nthe right to challenge[f000]븀\u0000\nthe Super Multi Train![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight_3, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight_3, 0x802e, 2, 0
     VMJump L_1101
 
 L_1101:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     Tool 15, 0x8023, 0, 0
 
 L_110D:
@@ -1075,17 +1075,17 @@ L_110D:
 
 L_1113:
     // "Congratulations! You've successfully\nreached a seven-win streak![f000]븁\u0000\nSince you've won seven in a row,\nI present you with these Battle Points![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_CongratulationsYouveSuccessfullyReached, 0x802e, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_CongratulationsYouveSuccessfullyReached, 0x802e, 2, 0
+    MessageWindowCloseAll
     Tool 313, 0, 0, 32816
     WordSetPlayerName 0
     WordSetNumber 1, 0x8030, 2
     // "[f000]Ā\u0001\u0000 received [f000]ȁ\u0001\u0001 BP!"
-    SystemMsg BattleSubway2_Text_ReceivedBp, 2
+    SystemMessage BattleSubway2_Text_ReceivedBp, 2
     MEPlay SEQ_ME_BPGET
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
     VMStackPush 0x8023
     VMStackPushConst 3
     VMStackCmp CMP_EQ
@@ -1101,8 +1101,8 @@ L_1113:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11AA
     // "And, [f000]Ā\u0001\u0000, now you have earned\nthe right to challenge[f000]븀\u0000\nthe Super Multi Train![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight_3, 0x802e, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_NowHaveEarnedRight_3, 0x802e, 2, 0
+    MessageWindowCloseAll
     Tool 15, 0x8023, 0, 0
 
 L_11AA:
@@ -1124,13 +1124,13 @@ L_11AA:
     WordSetPlayerName 0
     WordSetNumber 1, 0x8021, 2
     // "[f000]Ā\u0001\u0000, you have been promoted\nto Rank [f000]ȁ\u0001\u0001![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_HaveBeenPromotedRank, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_HaveBeenPromotedRank, 0x802e, 2, 0
 
 L_1217:
     // "Would you like to send these results\nusing Nintendo WFC?"
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_WouldLikeSendThese, 0x802e, 2, 0
-    YesNoWin 0x8010
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_WouldLikeSendThese, 0x802e, 2, 0
+    YesNoWindow 0x8010
+    MessageWindowCloseAll
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1162,22 +1162,22 @@ L_1288:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12B5
     // "Saving...\nDon't turn off the power."
-    SystemMsg BattleSubway2_Text_SavingDontTurnOff, 2
+    SystemMessage BattleSubway2_Text_SavingDontTurnOff, 2
     SaveDataWrite 0x8010
-    MsgWinCloseAll
+    MessageWindowCloseAll
     RTCallGlobal 10344
 
 L_12B5:
     // "Saving your record data...\nDon't turn off the power."
-    SystemMsg BattleSubway2_Text_SavingRecordDataDont, 2
+    SystemMessage BattleSubway2_Text_SavingRecordDataDont, 2
     SaveDataWrite 0x8010
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush EVENT_WORK_0x4179
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12E6
     // "Please enjoy your time here.[f000]븁\u0000\nIf you would like to continue your\nchallenge or go back to Nimbasa City,[f000]븀\u0000\nplease talk to me."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_PleaseEnjoyTimeHere, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_PleaseEnjoyTimeHere, 0x802e, 2, 0
     VMJump L_139F
 
 L_12E6:
@@ -1187,7 +1187,7 @@ L_12E6:
 
 L_12F9:
     // "This is the end of the Single Train line.[f000]븁\u0000\nWhen you want to return to Nimbasa City,\nplease talk to me again.[f000]븁\u0000\nPlease enjoy your time here."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_EndSingleTrainLine, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_EndSingleTrainLine, 0x802e, 2, 0
     VMJump L_139F
 
 L_130B:
@@ -1197,7 +1197,7 @@ L_130B:
 
 L_131E:
     // "This is the end of the Double Train line.[f000]븁\u0000\nWhen you want to return to Nimbasa City,\nplease talk to me again.[f000]븁\u0000\nPlease enjoy your time here."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_EndDoubleTrainLine, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_EndDoubleTrainLine, 0x802e, 2, 0
     VMJump L_139F
 
 L_1330:
@@ -1207,7 +1207,7 @@ L_1330:
 
 L_1343:
     // "This is the end of the Multi Train line.[f000]븁\u0000\nWhen you want to return to Nimbasa City,\nplease talk to me again.[f000]븁\u0000\nPlease enjoy your time here."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_EndMultiTrainLine, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_EndMultiTrainLine, 0x802e, 2, 0
     VMJump L_139F
 
 L_1355:
@@ -1217,7 +1217,7 @@ L_1355:
 
 L_1368:
     // "This is the end of the Multi Train line.[f000]븁\u0000\nWhen you want to return to Nimbasa City,\nplease talk to me again.[f000]븁\u0000\nPlease enjoy your time here."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_EndMultiTrainLine, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_EndMultiTrainLine, 0x802e, 2, 0
     VMJump L_139F
 
 L_137A:
@@ -1227,12 +1227,12 @@ L_137A:
 
 L_138D:
     // "This is the end of the Wi-Fi Train line.[f000]븁\u0000\nWhen you want to return to Nimbasa City,\nplease talk to me again.[f000]븁\u0000\nPlease enjoy your time here."
-    ActorMsg MSGFILE_SCRIPT, BattleSubway2_Text_EndWiFiTrain, 0x802e, 2, 0
+    ActorMessage MSGFILE_SCRIPT, BattleSubway2_Text_EndWiFiTrain, 0x802e, 2, 0
     VMJump L_139F
 
 L_139F:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     Tool 333, 0, 0, 0
     WorkSetConst 0x8031, 0
     WorkSetConst 0x8030, 0
@@ -1273,7 +1273,7 @@ L_1410:
     Tool 13, 2, 1, 0
     Tool 36, 2, 0, 0
     Tool 35, 2, 1, 0
-    ActorSetGPos 2, 75, 0, 12, 1
+    ActorSetGPosition 2, 75, 0, 12, 1
 
 L_147D:
     Tool 19, 2, 0, 0
@@ -1283,15 +1283,15 @@ L_147D:
     SEPlay SEQ_SE_BDEMO_03
     VMSleep 60
     SEPlay SEQ_SE_BDEMO_01
-    ActorCmdExec 255, Movement_1548
+    ActorCommandExec 255, Movement_1548
     VMStackPush 0x8032
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_14BE
-    ActorCmdExec 2, Movement_155C
+    ActorCommandExec 2, Movement_155C
 
 L_14BE:
-    ActorCmdWait
+    ActorCommandWait
     Tool 24, 255, 0, 0
     VMStackPush 0x8032
     VMStackPushConst 1
@@ -1360,13 +1360,13 @@ L_15D1:
     WorkSetConst 0x8033, 0
 
 L_15D7:
-    ActorSetGPos 255, 18, 0, 14, 2
+    ActorSetGPosition 255, 18, 0, 14, 2
     Tool 23, 255, 0, 0
     VMStackPush 0x8033
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1620
-    ActorSetGPos 2, 19, 0, 14, 2
+    ActorSetGPosition 2, 19, 0, 14, 2
     Tool 23, 2, 0, 0
     Tool 36, 2, 0, 0
 
@@ -1385,15 +1385,15 @@ L_1620:
 
 L_1661:
     FadeExWait
-    ActorCmdExec 255, Movement_16B0
+    ActorCommandExec 255, Movement_16B0
     VMStackPush 0x8033
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1686
-    ActorCmdExec 2, Movement_16C4
+    ActorCommandExec 2, Movement_16C4
 
 L_1686:
-    ActorCmdWait
+    ActorCommandWait
     Tool 19, 3, 1, 0
     SEPlay SEQ_SE_BDEMO_01
     VMSleep 30
@@ -1550,8 +1550,8 @@ Script_7:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a subway map of the Unova region.[f000]븁\u0000"
-    InfoMsg BattleSubway2_Text_ItsSubwayMapUnova, 2
-    MsgWinCloseAll
+    InfoMessage BattleSubway2_Text_ItsSubwayMapUnova, 2
+    MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
     FieldClose

@@ -26,42 +26,42 @@ Script_11:
     ActorWalkRoute 255, 9, 18, 0, 8, 0
     ActorNew 9, 20, 0, 251, 103, 0
     ActorDelete 254
-    ActorCmdWait
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x98000, 0, 0xf5000, 40
     ActorWalkRoute 251, 8, 18, 0, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     // "N: [f000]븉\u0001\u0001This place...\nwas my entire world...[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle3_Text_NPlaceEntireWorld, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NsCastle3_Text_NPlaceEntireWorld, 251, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 251, 9, 16, 0, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     // "[f000]븉\u0001\u0001When I was little, I was abandoned\ndeep in the woods.[f000]븁\u0000\nThe ones who took me in and raised me\nwere the Pokémon who lived there.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle3_Text_WhenLittleAbandonedDeep, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_028C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, NsCastle3_Text_WhenLittleAbandonedDeep, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_028C
+    ActorCommandWait
     // "[f000]븉\u0001\u0001Then, one day, a man appeared\nbefore me, claiming to be my father.[f000]븁\u0000\nThat...was Ghetsis.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle3_Text_ThenOneDayMan, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_015C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, NsCastle3_Text_ThenOneDayMan, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_015C
+    ActorCommandWait
     // "[f000]븉\u0001\u0001The things he gave me were...\nthe name “Harmonia\"...[f000]븁\u0000\nthe knowledge a king would need...[f000]븁\u0000\nPokémon with their hearts shut so very\ntightly I couldn't even talk to them...[f000]븁\u0000\nand this room...[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle3_Text_ThingsHeGaveWere, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NsCastle3_Text_ThingsHeGaveWere, 251, 0, 0
+    MessageWindowCloseAll
     VMSleep 8
-    ActorCmdExec 251, Movement_0174
-    ActorCmdWait
+    ActorCommandExec 251, Movement_0174
+    ActorCommandWait
     // "[f000]븉\u0001\u0001I'll be outside...[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle3_Text_IllOutside, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NsCastle3_Text_IllOutside, 251, 0, 0
+    MessageWindowCloseAll
     EvCameraMoveToDefault 40
     ActorWalkRoute 251, 8, 20, 0, 8, 0
     VMSleep 40
-    ActorCmdExec 255, Movement_028C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_028C
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 251
     SEWait
@@ -97,9 +97,9 @@ Script_1:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a slightly dirty basketball.\nThe name “Harmonia\" is written on it."
-    InfoMsg NsCastle3_Text_ItsSlightlyDirtyBasketball, 2
+    InfoMessage NsCastle3_Text_ItsSlightlyDirtyBasketball, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -108,9 +108,9 @@ Script_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a home-style basketball hoop.\nIt's been knocked over."
-    InfoMsg NsCastle3_Text_ItsHomeStyleBasketball, 2
+    InfoMessage NsCastle3_Text_ItsHomeStyleBasketball, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -119,9 +119,9 @@ Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a toy box, but its contents\nhave spilled out."
-    InfoMsg NsCastle3_Text_ItsToyBoxBut, 2
+    InfoMessage NsCastle3_Text_ItsToyBoxBut, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -130,9 +130,9 @@ Script_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The rubber of these wheels\nhas rotted away."
-    InfoMsg NsCastle3_Text_RubberTheseWheelsHas, 2
+    InfoMessage NsCastle3_Text_RubberTheseWheelsHas, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -141,9 +141,9 @@ Script_5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "A halfpipe for skateboards...[f000]븁\u0000\nIt has Pokémon scratch marks\non it here and there..."
-    InfoMsg NsCastle3_Text_HalfpipeSkateboardsHasPokemon, 2
+    InfoMessage NsCastle3_Text_HalfpipeSkateboardsHasPokemon, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -152,9 +152,9 @@ Script_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "An art panel with a\nprinted geometric pattern."
-    InfoMsg NsCastle3_Text_ArtPanelPrintedGeometric, 2
+    InfoMessage NsCastle3_Text_ArtPanelPrintedGeometric, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -163,9 +163,9 @@ Script_7:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This panel has a dart stuck in it."
-    InfoMsg NsCastle3_Text_PanelHasDartStuck, 2
+    InfoMessage NsCastle3_Text_PanelHasDartStuck, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -174,9 +174,9 @@ Script_8:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a set of trains and tracks.\nIt hasn't been touched in a long time."
-    InfoMsg NsCastle3_Text_ItsSetTrainsTracks, 2
+    InfoMessage NsCastle3_Text_ItsSetTrainsTracks, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -185,9 +185,9 @@ Script_9:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This toy box has been tipped over."
-    InfoMsg NsCastle3_Text_ToyBoxHasBeen, 2
+    InfoMessage NsCastle3_Text_ToyBoxHasBeen, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

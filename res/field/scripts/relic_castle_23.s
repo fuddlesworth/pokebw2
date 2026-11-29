@@ -9,10 +9,10 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     PVPlay 637, 0
     // "Vraahhbrbrbr!"
-    ScreamMsg RelicCastle23_Text_Vraahhbrbrbr, 2
+    ScreamMessage RelicCastle23_Text_Vraahhbrbrbr, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     VMStackPushFlag EVENT_FLAG_0x0194
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -57,9 +57,9 @@ L_0094:
 
 L_00B4:
     // "Volcarona quietly flew away..."
-    SystemMsg RelicCastle23_Text_VolcaronaQuietlyFlewAway, 2
+    SystemMessage RelicCastle23_Text_VolcaronaQuietlyFlewAway, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_00C4
 
 L_00C4:

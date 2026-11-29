@@ -29,9 +29,9 @@ Script_2:
     ActorsPauseAll
     WordSetPlayerName 0
     // "It's the Celestial Tower bell...\nWill you ring the bell?"
-    InfoMsg CelestialTower_Text_ItsCelestialTowerBell, 2
+    InfoMessage CelestialTower_Text_ItsCelestialTowerBell, 2
     SEPlay SEQ_SE_MESSAGE
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -47,18 +47,18 @@ L_0095:
     FadeBgmVolume 64, 30
     SEPlay SEQ_SE_FLD_151
     // "[f000]Ā\u0001\u0000 rang the bell..."
-    InfoMsg CelestialTower_Text_RangBell, 2
+    InfoMessage CelestialTower_Text_RangBell, 2
     WorkSetConst 0x8023, 0
-    BMCreateHandleByGPos 0x8023, 8, 16, 7
-    BMHndAudioVisualAnmPlay 0x8023, 0
-    BMHndAnmWait 0x8023
+    BMCreateHandleByGPosition 0x8023, 8, 16, 7
+    BMHndAudioVisualAnimPlay 0x8023, 0
+    BMHndAnimWait 0x8023
     BMReleaseHandle 0x8023
     SEWait
     RestoreBgmVolume 60
     // "The sound of the bell\nreverberates through the area..."
-    InfoMsg CelestialTower_Text_SoundBellReverberatesThrough, 2
+    InfoMessage CelestialTower_Text_SoundBellReverberatesThrough, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     VMStackPush EVENT_WORK_0x40ee
     VMStackPushConst 5
     VMStackCmp CMP_EQ
@@ -70,9 +70,9 @@ L_00EA:
 
 L_00F0:
     // "The bell was left untouched..."
-    InfoMsg CelestialTower_Text_BellLeftUntouched, 2
+    InfoMessage CelestialTower_Text_BellLeftUntouched, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
 
 L_00F9:
     WorkSetConst 0x8023, 0
@@ -83,44 +83,44 @@ L_00F9:
 Script_3:
     ActorsPauseAll
     // "A mysterious presence can be felt here!\nCheck the surrounding area?"
-    SystemMsg CelestialTower_Text_MysteriousPresenceCanFelt, 2
-    YesNoWin 0x8010
+    SystemMessage CelestialTower_Text_MysteriousPresenceCanFelt, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B0
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x0397
     WorkSetConst EVENT_WORK_0x4117, 2
     VMSleep 30
     PVPlay 481, 0
     // "Kyauun!"
-    InfoMsg CelestialTower_Text_Kyauun, 2
+    InfoMessage CelestialTower_Text_Kyauun, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
-    PlayerGetGPos 0x8021, 0x8022
+    MessageWaitAdvance
+    InfoMessageClose
+    PlayerGetGPosition 0x8021, 0x8022
     ActorAdd 0
-    ActorSetGPos 0, 24, 9, 26, 2
+    ActorSetGPosition 0, 24, 9, 26, 2
     WorkAdd 0x8022, 2
     ActorMoveLinear 0, 0x8021, 5, 0x8022, 48
-    ActorSetGPos 0, 0x8021, 5, 0x8022, 2
-    ActorCmdExec 0, Movement_0270
+    ActorSetGPosition 0, 0x8021, 5, 0x8022, 2
+    ActorCommandExec 0, Movement_0270
     VMSleep 8
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_01A4
-    ActorCmdExec 255, Movement_0278
+    ActorCommandExec 255, Movement_0278
 
 L_01A4:
-    ActorCmdWait
+    ActorCommandWait
     VMSleep 16
     VMJump L_01B2
 
 L_01B0:
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_01B2:
     FinishAllEvents
@@ -133,10 +133,10 @@ Script_4:
     ActorSetEyeToEye
     PVPlay 481, 0
     // "Kyauun!"
-    ScreamMsg CelestialTower_Text_Kyauun, 2
+    ScreamMessage CelestialTower_Text_Kyauun, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     CallWildBattle 481, 65, 1
     WildBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -171,9 +171,9 @@ L_0229:
 
 L_0249:
     // "Mesprit went flying off somewhere..."
-    SystemMsg CelestialTower_Text_MespritWentFlyingOff, 2
+    SystemMessage CelestialTower_Text_MespritWentFlyingOff, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_0259
 
 L_0259:

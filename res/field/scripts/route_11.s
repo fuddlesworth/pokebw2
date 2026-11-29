@@ -24,7 +24,7 @@ Script_6:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_005D
-    ActorSetGPos 0, 468, 0, 175, 3
+    ActorSetGPosition 0, 468, 0, 175, 3
 
 L_005D:
     VMHalt
@@ -34,8 +34,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 11"
-    MsgPlaceSign Route11_Text_Route11, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route11_Text_Route11, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -45,54 +45,54 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Village Bridge Ahead"
-    MsgPlaceSign Route11_Text_VillageBridgeAhead, 2
-    MsgPlaceSignClose
+    MessagePlaceSign Route11_Text_VillageBridgeAhead, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_3:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_028C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_028C
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x1d53000, 0, 0xa99000, 32
-    ActorCmdExec 255, Movement_027C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_027C
+    ActorCommandWait
     EvCameraWait
     VMSleep 32
-    ActorJumpToGPos 0, 468, 0, 173
+    ActorJumpToGPosition 0, 468, 0, 173
     EvCameraMoveToDefault 52
-    PlayerGetGPos 0x8021, 0x8022
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8022
     VMStackPushConst 173
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0102
-    ActorCmdExec 255, Movement_0274
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0274
+    ActorCommandWait
     VMJump L_0124
 
 L_0102:
     WorkSub 0x8021, 2
     ActorWalkRoute 0, 0x8021, 0x8022, 1, 8, 1
     VMSleep 8
-    ActorCmdExec 255, Movement_0274
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0274
+    ActorCommandWait
 
 L_0124:
-    ActorCmdExec 0, Movement_026C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_026C
+    ActorCommandWait
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
     VMSleep 8
     PVPlay 640, 0
     // "Kikwaaaa!"
-    ScreamMsg Route11_Text_Kikwaaaa, 1
+    ScreamMessage Route11_Text_Kikwaaaa, 1
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     WorkSetConst EVENT_WORK_0x40da, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -104,10 +104,10 @@ Script_4:
     ActorSetEyeToEye
     PVPlay 640, 0
     // "Kikwaaaa!"
-    ScreamMsg Route11_Text_Kikwaaaa, 1
+    ScreamMessage Route11_Text_Kikwaaaa, 1
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     VMCall L_017A
     FinishAllEvents
     ActorsUnpauseAll
@@ -172,9 +172,9 @@ L_0241:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_025E
     // "Virizion ran off\ndown the road and vanished..."
-    SystemMsg Route11_Text_VirizionRanOffDown, 0
+    SystemMessage Route11_Text_VirizionRanOffDown, 0
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_025E:
     VMReturn

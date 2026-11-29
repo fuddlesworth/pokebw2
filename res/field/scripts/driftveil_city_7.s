@@ -17,7 +17,7 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "There are medicinal herbs that make\nPokémon healthy.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_ThereMedicinalHerbsMake, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_ThereMedicinalHerbsMake, 0, 0, 0
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 15
@@ -38,9 +38,9 @@ Script_2:
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
-    MoneyWinDisp 31, 1
+    MoneyWindowDisplay 31, 1
     // "Welcome! This is straight from the farm![f000]븁\u0000\nMoomoo Milk--one bottle for $500.\nWould you like some for your trip?"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_WelcomeStraightFromFarm, 1, 4, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_WelcomeStraightFromFarm, 1, 4, 0
     ListMenuAnchorTopRight 31, 5, 0, 1, 32801
     ListMenuAdd 8, 65535, 0
     ListMenuAdd 9, 65535, 1
@@ -78,11 +78,11 @@ L_0105:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0161
-    MoneyWinClose
+    MoneyWindowClose
     // "Oh, my!\nYour Bag is full!"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_OhBagFull, 1, 4, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_OhBagFull, 1, 4, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_01FB
 
 L_0161:
@@ -90,17 +90,17 @@ L_0161:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018C
-    MoneyWinClose
+    MoneyWindowClose
     // "Oh, my!\nYou don't have enough money!"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_OhDontHaveEnough, 1, 4, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_OhDontHaveEnough, 1, 4, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_01FB
 
 L_018C:
     SEPlay SEQ_SE_SYS_22
     MoneySub 0x8022
-    MoneyWinUpdate
+    MoneyWindowUpdate
     SEWait
     RecordAdd 21, 1
     RecordAdd 22, 0x8022
@@ -109,17 +109,17 @@ L_018C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CB
     // "Here it is! Your Moomoo Milk![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_HereMoomooMilk, 1, 4, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_HereMoomooMilk, 1, 4, 0
+    MessageWindowCloseAll
     VMJump L_01D9
 
 L_01CB:
     // "A dozen! That's 12 bottles.\nHere it is, your Moomoo Milk![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_DozenThats12Bottles, 1, 4, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_DozenThats12Bottles, 1, 4, 0
+    MessageWindowCloseAll
 
 L_01D9:
-    MoneyWinClose
+    MoneyWindowClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 33
@@ -132,11 +132,11 @@ L_01FB:
     VMJump L_0213
 
 L_0201:
-    MoneyWinClose
+    MoneyWindowClose
     // "Please buy it next time![f000]븁\u0000\nJust so you know, our Moomoo Milk\nis straight from the farm.[f000]븁\u0000\nIt's super fresh!"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_PleaseBuyNextTime, 1, 4, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_PleaseBuyNextTime, 1, 4, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0213:
     FinishAllEvents
@@ -148,7 +148,7 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I used to be part of Team Plasma.\nI have various kinds of incense.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_UsedPartTeamPlasma, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_UsedPartTeamPlasma, 3, 0, 0
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 16
@@ -165,9 +165,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The medicinal herbs imported from\nanother region work very well![f000]븁\u0000\nBut Pokémon don't seem to like them,\nbecause they taste a little bitter."
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_MedicinalHerbsImportedFrom, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_MedicinalHerbsImportedFrom, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -177,9 +177,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh, I'm sorry. I'm all sold out.[f000]븁\u0000\nThat Charles guy bought\neverything I had."
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_OhImSorryIm, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_OhImSorryIm, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -190,9 +190,9 @@ Script_7:
     ActorSetEyeToEye
     // "There must be a convenient town where\neverything is imported and everything[f000]븀\u0000\nis available."
     // "Somewhere, there's a laid-back town\nwhere people value the year's seasons.[f000]븁\u0000\nI heard we've imported a lot of goods\nfrom that town!"
-    ActorMsgVersioned 1024, DriftveilCity7_Text_ThereMustConvenientTown, DriftveilCity7_Text_SomewhereTheresLaidBack, 7, 0, 0
+    ActorMessageVersioned 1024, DriftveilCity7_Text_ThereMustConvenientTown, DriftveilCity7_Text_SomewhereTheresLaidBack, 7, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -203,9 +203,9 @@ Script_9:
     ActorSetEyeToEye
     // "Looking at seasonal vegetables is fun.[f000]븁\u0000\nBecause when the seasons change,\nthe vegetables available change!"
     // "Whenever we come to the market,\nvegetables of all seasons are available.[f000]븁\u0000\nIsn't that a marvel?"
-    ActorMsgVersioned 1024, DriftveilCity7_Text_LookingSeasonalVegetablesFun, DriftveilCity7_Text_WheneverWeComeMarket, 9, 0, 0
+    ActorMessageVersioned 1024, DriftveilCity7_Text_LookingSeasonalVegetablesFun, DriftveilCity7_Text_WheneverWeComeMarket, 9, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -216,9 +216,9 @@ Script_8:
     ActorSetEyeToEye
     // "Goods carried away from Driftveil arrive\nin a town somewhere else...[f000]븁\u0000\nYeah. The world is connected."
     // "Goods carried away from a town\nsomewhere else arrive in Driftveil...[f000]븁\u0000\nYeah. The world is connected."
-    ActorMsgVersioned 1024, DriftveilCity7_Text_GoodsCarriedAwayFrom, DriftveilCity7_Text_GoodsCarriedAwayFrom_2, 8, 0, 0
+    ActorMessageVersioned 1024, DriftveilCity7_Text_GoodsCarriedAwayFrom, DriftveilCity7_Text_GoodsCarriedAwayFrom_2, 8, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -232,26 +232,26 @@ Script_5:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_040E
     // "You! Glad you came!\nYou want something good?"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_GladCameWantSomething, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_GladCameWantSomething, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03FA
     // "Then, show me a Pokémon Lv. 30 or more![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_ThenShowPokemonLv, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_ThenShowPokemonLv, 0, 0
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
-    PokePartyGetCount 0x8025, 0
+    PokemonPartyGetCount 0x8025, 0
 
 L_034F:
     VMStackPush 0x8025
     VMStackPush 0x8026
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_038F
-    PokePartyGetParam 0x8027, 0x8026, 158
+    PokemonPartyGetParam 0x8027, 0x8026, 158
     VMStackPush 0x8027
     VMStackPushConst 30
     VMStackCmp CMP_GE
@@ -268,8 +268,8 @@ L_038F:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_03E6
     // "Oh! Strong![f000]븁\u0000\nYou, great!\nTake this![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_OhStrongGreatTake, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_OhStrongGreatTake, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 268
@@ -278,35 +278,35 @@ L_038F:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "You! Glad you came!\nGet good at Expert Belts![f000]븁\u0000\nIf a Pokémon has an Expert Belt, the\npower of its moves is slightly boosted[f000]븀\u0000\nwhen they are super effective!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_GladCameGetGood, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_GladCameGetGood, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0144
     VMJump L_03F4
 
 L_03E6:
     // "Oh! You--not so good yet![f000]븁\u0000\nAfter training Pokémon,\ncome back here again!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_OhNotGoodYet, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_OhNotGoodYet, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_03F4:
     VMJump L_0408
 
 L_03FA:
     // "You, modest!\nYou should just want something good!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_ModestShouldJustWant, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_ModestShouldJustWant, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0408:
     VMJump L_041C
 
 L_040E:
     // "You! Glad you came!\nGet good at Expert Belts![f000]븁\u0000\nIf a Pokémon has an Expert Belt, the\npower of its moves is slightly boosted[f000]븀\u0000\nwhen they are super effective!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity7_Text_GladCameGetGood, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_GladCameGetGood, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_041C:
     FinishAllEvents

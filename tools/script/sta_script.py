@@ -5,16 +5,16 @@
     sta_script.py disasm SCRIPT OUTPUT.s [--program N]  # write a script file as source
     sta_script.py sync [--dry-run]                   # rename the commands after their handlers
 
-Overlay 209 runs them (sta_act_script.c), with the commands of script_command.c's STA_SCRIPT_COMMANDS. A script file
+Overlay 209 runs them (sta_act_script.c), with the commands of script_command.c's STAGE_SCRIPT_COMMANDS. A script file
 starts with a table of the offsets of its scripts from the file's start, which ends where the first script starts; a
 musical program's stage script (member 2 of its archive, tools/data/musical_program_data.py) has 14, of which the game
 reads the first, the program's script, and the third to sixth, the scripts of the four positions on the stage, which
 StageActing_StartScripts runs beside the first where they differ from it. A command is a 16-bit ID, the index of its
-handler in STA_SCRIPT_COMMANDS, followed by 32-bit arguments, which COMMANDS gives from what each handler reads.
+handler in STAGE_SCRIPT_COMMANDS, followed by 32-bit arguments, which COMMANDS gives from what each handler reads.
 There are no jumps: a script runs from its start to its End.
 
-The commands are named after their handlers, as the field scripts' are: StaScriptCommand_PokemonMove is PokeMove, and the
-macros follow STA_SCRIPT_COMMANDS, so that a handler renamed with rename_symbol.py renames its command with `sync`,
+The commands are named after their handlers, as the field scripts' are: StageScriptCommand_PokemonMove is PokeMove, and the
+macros follow STAGE_SCRIPT_COMMANDS, so that a handler renamed with rename_symbol.py renames its command with `sync`,
 which writes the macros again and renames the command in res/musicals.
 
 The .s files go through the C preprocessor, so that they can use the constants in include/constants, and assemble back
@@ -34,14 +34,14 @@ from tools.data.gen_constants import header_text  # noqa: E402
 SOURCE = ROOT / "src" / "musical" / "musical_script_command.c"
 INC = ROOT / "include" / "asm" / "sta_script.inc"
 SCRIPTS = ROOT / "res" / "musicals"
-HANDLER_PREFIX = "StaScriptCommand_"
+HANDLER_PREFIX = "StageScriptCommand_"
 
 # The arguments of each command, in ID order, with their kinds, and what the command does. The kinds:
 #   value  a 32-bit value
 #   fx     an fx32, 0x1000 for 1, written in hex
 #   bool   a flag the handler compares with TRUE or tests, TRUE or FALSE
-#   poke   the Pokémon at a position, 0 to 3, or STA_SCRIPT_OWN_POKEMON, those the script was started for
-#          (StaScript_GetPokemonMask)
+#   poke   the Pokémon at a position, 0 to 3, or STAGE_SCRIPT_OWN_POKEMON, those the script was started for
+#          (StageScript_GetPokemonMask)
 #   seq    a sequence, a SEQ_* constant
 # A move takes frames, and is done at once for 0; with wait TRUE the script waits for it.
 XYZ = [("x", "fx"), ("y", "fx"), ("z", "fx")]
@@ -65,7 +65,7 @@ COMMANDS = [
     ([("poke", "poke"), ("period", "value"), ("count", "value"), ("height", "fx"), ("wait", "bool")],
      "Makes Pokémon jump a number of times, each taking period frames"),
     ([("pokemon0", "bool"), ("pokemon1", "bool"), ("pokemon2", "bool"), ("pokemon3", "bool")],
-     "Sets the positions STA_SCRIPT_OWN_POKEMON means"),
+     "Sets the positions STAGE_SCRIPT_OWN_POKEMON means"),
     ([("index", "value"), ("objId", "value")], "Adds a stage object in a slot"),
     ([("index", "value")], "Removes the object of a slot"),
     ([("index", "value")], "Shows the object of a slot"),
@@ -113,8 +113,8 @@ COMMANDS = [
 # The headers the scripts include, and the prefix of the constants of each kind
 CONSTANTS = {"seq": ("constants/sound.h", "SEQ_")}
 # The VM's own codes, which the macros define
-OWN_POKE = 0xFFFFFFFF  # STA_SCRIPT_OWN_POKEMON in script_command.c
-CODES = {"poke": {OWN_POKE: "STA_SCRIPT_OWN_POKEMON"}, "bool": {0: "FALSE", 1: "TRUE"}}
+OWN_POKE = 0xFFFFFFFF  # STAGE_SCRIPT_OWN_POKEMON in script_command.c
+CODES = {"poke": {OWN_POKE: "STAGE_SCRIPT_OWN_POKEMON"}, "bool": {0: "FALSE", 1: "TRUE"}}
 
 # The names of a musical program's scripts, by their entry in the table (StageActing_StartScripts)
 PROGRAM_ENTRIES = {0: "Main", 2: "Position0", 3: "Position1", 4: "Position2", 5: "Position3"}
@@ -124,11 +124,11 @@ PROGRAM_COMMENTS = {0: "0: the program's script", 1: "1: not read",
 
 
 def command_names() -> list[str]:
-    """The commands' names, from their handlers in script_command.c's STA_SCRIPT_COMMANDS."""
-    table = re.search(r"STA_SCRIPT_COMMANDS\[\] = \{(.*?)\};", SOURCE.read_text(), re.DOTALL)[1]
+    """The commands' names, from their handlers in script_command.c's STAGE_SCRIPT_COMMANDS."""
+    table = re.search(r"STAGE_SCRIPT_COMMANDS\[\] = \{(.*?)\};", SOURCE.read_text(), re.DOTALL)[1]
     handlers = [h.strip() for h in table.split(",") if h.strip()]
     if len(handlers) != len(COMMANDS):
-        sys.exit(f"STA_SCRIPT_COMMANDS has {len(handlers)} commands, and COMMANDS {len(COMMANDS)}")
+        sys.exit(f"STAGE_SCRIPT_COMMANDS has {len(handlers)} commands, and COMMANDS {len(COMMANDS)}")
     return [h.removeprefix(HANDLER_PREFIX) for h in handlers]
 
 
@@ -155,8 +155,8 @@ def write_inc(path: Path):
         "    .set FALSE, 0",
         "    .set TRUE, 1",
         "",
-        "    // The Pokémon the script was started for, or that SetPokeMask set (StaScript_GetPokemonMask)",
-        "    .set STA_SCRIPT_OWN_POKEMON, -1",
+        "    // The Pokémon the script was started for, or that SetPokeMask set (StageScript_GetPokemonMask)",
+        "    .set STAGE_SCRIPT_OWN_POKEMON, -1",
         "",
         "    .macro StaScriptCommand id",
         "    .2byte \\id",
@@ -236,7 +236,7 @@ def disassemble(data: bytes, program: bool = False) -> str:
 
 
 def sync(dry_run: bool = False):
-    """Writes the macros again from STA_SCRIPT_COMMANDS, and renames the commands whose handlers were renamed in the
+    """Writes the macros again from STAGE_SCRIPT_COMMANDS, and renames the commands whose handlers were renamed in the
     scripts of res/musicals; with dry_run, only lists the renames. sync_handler_names.py runs it too."""
     old = {}
     if INC.exists():

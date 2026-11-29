@@ -43,9 +43,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Have you heard about the keys? They can\nswitch between black and white..."
-    ParentActorMsg MSGFILE_SCRIPT, BlackCityPokemonCenter_Text_HaveHeardAboutKeys, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BlackCityPokemonCenter_Text_HaveHeardAboutKeys, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

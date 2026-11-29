@@ -10,9 +10,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Welcome! Pass through the gate,\nand you'll arrive at Pokéstar Studios!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankGateGate_Text_WelcomePassThroughGate, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankGateGate_Text_WelcomePassThroughGate, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -22,9 +22,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Pokéstar Studios! That is a place\nwhere you can experience different lives!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankGateGate_Text_PokestarStudiosPlaceWhere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankGateGate_Text_PokestarStudiosPlaceWhere, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

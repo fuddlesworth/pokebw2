@@ -12,8 +12,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 9"
-    MsgPlaceSign Route9_Text_Route9, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route9_Text_Route9, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -23,8 +23,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Shopping Mall Nine\nColorful and wonderful!"
-    MsgPlaceSign Route9_Text_ShoppingMallNineColorful, 2
-    MsgPlaceSignClose
+    MessagePlaceSign Route9_Text_ShoppingMallNineColorful, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -34,8 +34,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Trainer Tips!\n[f000]븁\u0000\nOne kind of Pokémon\ncan have different Abilities.[f000]븁\u0000\nTry to catch Pokémon you've\nalready caught before!"
-    MsgPlaceSign Route9_Text_TrainerTipsOneKind, 0
-    MsgPlaceSignClose
+    MessagePlaceSign Route9_Text_TrainerTipsOneKind, 0
+    MessagePlaceSignClose
     FlagSet EVENT_FLAG_0x0a70
     FinishAllEvents
     ActorsUnpauseAll
@@ -46,8 +46,8 @@ Script_4:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Tubeline Bridge\nUnova's famous railway bridge"
-    MsgPlaceSign Route9_Text_TubelineBridgeUnovasFamous, 2
-    MsgPlaceSignClose
+    MessagePlaceSign Route9_Text_TubelineBridgeUnovasFamous, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

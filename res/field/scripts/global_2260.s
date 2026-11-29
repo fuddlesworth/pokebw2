@@ -21,31 +21,31 @@ L_003A:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EB
     // "OK, then.\nWhich move should be forgotten?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_OkThenWhichMove, 0, 0
-    ActorMsgClose
-    CallPokeMoveReplace 0x8025, 0x8022, 0x8020, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_OkThenWhichMove, 0, 0
+    ActorMessageClose
+    CallPokemonMoveReplace 0x8025, 0x8022, 0x8020, 0
     VMStackPush 0x8025
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00DF
-    PokePartyGetMove 0x8023, 0x8020, 0x8022
+    PokemonPartyGetMove 0x8023, 0x8020, 0x8022
     WordSetMoveName 0, 0x8023
     // "Hm! The move [f000]ć\u0001\u0000?\nShould that move be forgotten?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_HmMoveShouldMove, 0, 0
-    YesNoWin 0x8024
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_HmMoveShouldMove, 0, 0
+    YesNoWindow 0x8024
     VMStackPush 0x8024
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D9
-    PokePartyGetMove 0x8023, 0x8020, 0x8022
+    PokemonPartyGetMove 0x8023, 0x8020, 0x8022
     WordSetMoveName 0, 0x8023
     // "It worked perfectly![f000]븁\u0000\nYour Pokémon has forgotten the move\n[f000]ć\u0001\u0000 completely."
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_WorkedPerfectlyPokemonHas, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_WorkedPerfectlyPokemonHas, 0, 0
     MEPlay SEQ_ME_WASURE
     MEWait
     LastKeyWait
-    ActorMsgClose
-    PokePartyLearnMove 0x8020, 0x8022, 0
+    ActorMessageClose
+    PokemonPartyLearnMove 0x8020, 0x8022, 0
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8021, 0
 
@@ -76,38 +76,38 @@ L_0117:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CB
     // "Which Pokémon should forget a move?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_WhichPokemonShouldForget, 0, 0
-    ActorMsgClose
-    CallPokeSelect 0, 0x8028, 0x8020, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_WhichPokemonShouldForget, 0, 0
+    ActorMessageClose
+    CallPokemonSelect 0, 0x8028, 0x8020, 0
     VMStackPush 0x8028
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016D
     // "Remember me if there are moves that\nneed to be forgotten."
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_RememberIfThereMoves, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_RememberIfThereMoves, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8021, 0
     VMJump L_01C5
 
 L_016D:
-    PokePartyIsEgg 0x8028, 0x8020
+    PokemonPartyIsEgg 0x8028, 0x8020
     VMStackPush 0x8028
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0196
     // "What? That's an Egg.\nNo Egg should know any moves.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_WhatThatsEggNo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_WhatThatsEggNo, 0, 0
     VMJump L_01C5
 
 L_0196:
-    PokePartyGetMoveCount 0x8027, 0x8020
+    PokemonPartyGetMoveCount 0x8027, 0x8020
     VMStackPush 0x8027
     VMStackPushConst 2
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_01BF
     // "That Pokémon knows only one move,\nso it can't be forgotten...[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_PokemonKnowsOnlyOne, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_PokemonKnowsOnlyOne, 0, 0
     VMJump L_01C5
 
 L_01BF:
@@ -132,13 +132,13 @@ Script_1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_020E
     // "Er...\nWho was I again?[f000]븁\u0000\n...\n...[f000]븁\u0000\n...Oh, that's right!\nI am the Move Deleter![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_ErWhoAgainOh, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_ErWhoAgainOh, 0, 0
     FlagSet EVENT_FLAG_0x0001
 
 L_020E:
     // "You've come to make me force your\nPokémon to forget some moves?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_YouveComeMakeForce, 0, 0
-    YesNoWin 0x8029
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_YouveComeMakeForce, 0, 0
+    YesNoWindow 0x8029
     VMStackPush 0x8029
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -148,9 +148,9 @@ L_020E:
 
 L_023B:
     // "Remember me if there are moves that\nneed to be forgotten."
-    ParentActorMsg MSGFILE_SCRIPT, Global2260_Text_RememberIfThereMoves, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2260_Text_RememberIfThereMoves, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0249:
     WorkSetConst 0x8029, 0
@@ -171,7 +171,7 @@ Script_2:
     VMJumpIf CMP_STACK, L_0292
     FlagSet EVENT_FLAG_0x007c
     // "Everybody calls me the reminder girl.[f000]븁\u0000\nI know every move that Pokémon learn\nwhile they're leveling up.[f000]븁\u0000\nAnd I can make Pokémon remember\nthose moves![f000]븁\u0000\nIf you bring me a Heart Scale, I'll make\na Pokémon remember a move.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2260_Text_EverybodyCallsReminderGirl, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2260_Text_EverybodyCallsReminderGirl, 0x8011, 2, 0
 
 L_0292:
     WorkSetConst 0x802b, 0
@@ -187,8 +187,8 @@ L_02BF:
     WorkSetConst 0x802c, 0
     WorkSetConst 0x802d, 0
     // "Should a move be remembered?"
-    ActorMsg MSGFILE_SCRIPT, Global2260_Text_ShouldMoveRemembered_2, 0x8011, 2, 0
-    YesNoWin 0x802d
+    ActorMessage MSGFILE_SCRIPT, Global2260_Text_ShouldMoveRemembered_2, 0x8011, 2, 0
+    YesNoWindow 0x802d
     VMStackPush 0x802d
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -199,9 +199,9 @@ L_02F4:
     WorkSetConst 0x802d, 0
     WorkSetConst 0x802e, 0
     // "Which Pokémon should learn it?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2260_Text_WhichPokemonShouldLearn, 0x8011, 2, 0
-    ActorMsgClose
-    CallPokeSelect 0, 0x802e, 0x802a, 0
+    ActorMessage MSGFILE_SCRIPT, Global2260_Text_WhichPokemonShouldLearn, 0x8011, 2, 0
+    ActorMessageClose
+    CallPokemonSelect 0, 0x802e, 0x802a, 0
     VMStackPush 0x802e
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -210,7 +210,7 @@ L_02F4:
 
 L_0331:
     WorkSetConst 0x802f, 0
-    PokePartyIsEgg 0x802f, 0x802a
+    PokemonPartyIsEgg 0x802f, 0x802a
     VMStackPush 0x802f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -232,10 +232,10 @@ L_0381:
     WorkSetConst 0x802e, 0
     WorkSetConst 0x8031, 0
     WorkSetConst 0x8032, 0
-    WordSetPartyPokeName 0, 0x802a
+    WordSetPartyPokemonName 0, 0x802a
     // "Which move should\n[f000]Ă\u0001\u0000 remember?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2260_Text_WhichMoveShouldRemember, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global2260_Text_WhichMoveShouldRemember, 0x8011, 2, 0
+    ActorMessageClose
     MoveReminderCallMoveSelect 0x8031, 0x802a
     WorkCmpConst 0x8031, 0
     VMJumpIf CMP_EQ, L_03C5
@@ -267,31 +267,31 @@ L_03F0:
 
 L_0402:
     // "If any of your Pokémon needs to\nremember a move, bring me a Heart Scale!"
-    ActorMsg MSGFILE_SCRIPT, Global2260_Text_IfAnyPokemonNeeds, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2260_Text_IfAnyPokemonNeeds, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_046B
 
 L_0418:
     // "Eggs can't remember moves!"
-    ActorMsg MSGFILE_SCRIPT, Global2260_Text_EggsCantRememberMoves, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2260_Text_EggsCantRememberMoves, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_046B
 
 L_042E:
     // "This Pokémon hasn't forgotten\nany moves."
-    ActorMsg MSGFILE_SCRIPT, Global2260_Text_PokemonHasntForgottenAny, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2260_Text_PokemonHasntForgottenAny, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_046B
 
 L_0444:
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 handed over one\nHeart Scale in exchange."
-    SystemMsg Global2260_Text_HandedOverOneHeart, 2
+    SystemMessage Global2260_Text_HandedOverOneHeart, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8033, 0
     ItemSub ITEM_HEART_SCALE, 1, 0x8033
     WorkSetConst 0x8033, 0

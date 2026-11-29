@@ -53,8 +53,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 1"
-    MsgPlaceSign Route1_Text_Route1, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route1_Text_Route1, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -64,8 +64,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 1"
-    MsgPlaceSign Route1_Text_Route1_2, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route1_Text_Route1_2, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -75,8 +75,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Trainer Tips![f000]븁\u0000\n\nMake an effort to talk to all the\npeople you meet during your journey![f000]븁\u0000\nChances are they will have something\nuseful to tell you."
-    MsgPlaceSign Route1_Text_TrainerTipsMakeEffort, 0
-    MsgPlaceSignClose
+    MessagePlaceSign Route1_Text_TrainerTipsMakeEffort, 0
+    MessagePlaceSignClose
     FlagSet EVENT_FLAG_0x0a68
     FinishAllEvents
     ActorsUnpauseAll
@@ -121,18 +121,18 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Two years ago, [f000]Ā\u0001\u0000, a Trainer\nfrom Nuvema did some amazing things,[f000]븀\u0000\nincluding battling Team Plasma[f000]븀\u0000\nand saving Unova![f000]븁\u0000\nI was the one who told that Trainer that\nwild Pokémon are hiding in the tall grass.[f000]븁\u0000\nAnd that you can battle\nor capture wild Pokémon there![f000]븁\u0000\nSo, you could say that I'm one\nof the people who saved Unova, too!"
-    ParentActorMsg MSGFILE_SCRIPT, Route1_Text_TwoYearsAgoTrainer_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route1_Text_TwoYearsAgoTrainer_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_01AF
 
 L_019B:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Two years ago, a Trainer from Nuvema\ndid some amazing things, including[f000]븀\u0000\nbattling Team Plasma and saving Unova![f000]븁\u0000\nI was the one who told that Trainer that\nwild Pokémon are hiding in the tall grass.[f000]븁\u0000\nAnd that you can battle\nor capture wild Pokémon there![f000]븁\u0000\nSo, you could say that I'm one\nof the people who saved Unova, too!"
-    ParentActorMsg MSGFILE_SCRIPT, Route1_Text_TwoYearsAgoTrainer, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route1_Text_TwoYearsAgoTrainer, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_01AF:
     FinishAllEvents
@@ -144,9 +144,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'd like to land all of the\nPokémon beyond here, too!"
-    ParentActorMsg MSGFILE_SCRIPT, Route1_Text_IdLikeLandAll, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route1_Text_IdLikeLandAll, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -163,7 +163,7 @@ Script_7:
 
 L_0204:
     // "Bianca: Heeey![f000]븁\u0000"
-    InfoMsg Route1_Text_BiancaHeeey, 1
+    InfoMessage Route1_Text_BiancaHeeey, 1
     VMJump L_022D
 
 L_020F:
@@ -173,16 +173,16 @@ L_020F:
 
 L_0222:
     // "Bianca: Hi there![f000]븁\u0000"
-    InfoMsg Route1_Text_BiancaHiThere, 1
+    InfoMessage Route1_Text_BiancaHiThere, 1
     VMJump L_022D
 
 L_022D:
-    InfoMsgClose
+    InfoMessageClose
     BGMPlay SEQ_BGM_E_BERU
-    ActorCmdExec 255, Movement_0618
-    ActorCmdWait
-    ActorGetGPos 255, 0x8021, 0x8022
-    PlayerGetDir 0x8010
+    ActorCommandExec 255, Movement_0618
+    ActorCommandWait
+    ActorGetGPosition 255, 0x8021, 0x8022
+    PlayerGetDirection 0x8010
     ActorWalkRoute 251, 788, 730, 1, 8, 1
     WorkCmpConst 0x8021, 786
     VMJumpIf CMP_EQ, L_026A
@@ -193,11 +193,11 @@ L_026A:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_028B
-    ActorCmdExec 255, Movement_0634
+    ActorCommandExec 255, Movement_0634
     VMJump L_0293
 
 L_028B:
-    ActorCmdExec 255, Movement_0648
+    ActorCommandExec 255, Movement_0648
 
 L_0293:
     VMJump L_03E3
@@ -212,11 +212,11 @@ L_02AC:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_02CD
-    ActorCmdExec 255, Movement_0658
+    ActorCommandExec 255, Movement_0658
     VMJump L_02D5
 
 L_02CD:
-    ActorCmdExec 255, Movement_066C
+    ActorCommandExec 255, Movement_066C
 
 L_02D5:
     VMJump L_03E3
@@ -231,11 +231,11 @@ L_02EE:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_030F
-    ActorCmdExec 255, Movement_05D0
+    ActorCommandExec 255, Movement_05D0
     VMJump L_0317
 
 L_030F:
-    ActorCmdExec 255, Movement_05B0
+    ActorCommandExec 255, Movement_05B0
 
 L_0317:
     VMJump L_03E3
@@ -250,11 +250,11 @@ L_0330:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0351
-    ActorCmdExec 255, Movement_067C
+    ActorCommandExec 255, Movement_067C
     VMJump L_0359
 
 L_0351:
-    ActorCmdExec 255, Movement_0690
+    ActorCommandExec 255, Movement_0690
 
 L_0359:
     VMJump L_03E3
@@ -269,11 +269,11 @@ L_0372:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0393
-    ActorCmdExec 255, Movement_06A0
+    ActorCommandExec 255, Movement_06A0
     VMJump L_039B
 
 L_0393:
-    ActorCmdExec 255, Movement_06B4
+    ActorCommandExec 255, Movement_06B4
 
 L_039B:
     VMJump L_03E3
@@ -288,56 +288,56 @@ L_03B4:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_03D5
-    ActorCmdExec 255, Movement_06C4
+    ActorCommandExec 255, Movement_06C4
     VMJump L_03DD
 
 L_03D5:
-    ActorCmdExec 255, Movement_06D8
+    ActorCommandExec 255, Movement_06D8
 
 L_03DD:
     VMJump L_03E3
 
 L_03E3:
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0628
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0628
+    ActorCommandWait
     // "I have fond memories of this place...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route1_Text_HaveFondMemoriesPlace, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_05D8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route1_Text_HaveFondMemoriesPlace, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_05D8
+    ActorCommandWait
     WordSetMemoryLinkPlayerName 0, 1
     // "One day...[f000]븁\u0000\n[f000]Ā\u0001\u0001, Cheren, and I\nall gathered right here and took[f000]븀\u0000\nthe first step of our adventure.[f000]븁\u0000\nIt's a very special spot.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route1_Text_OneDayCherenAll, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route1_Text_OneDayCherenAll, 251, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 251, 789, 731, 1, 8, 0
     VMSleep 15
-    ActorCmdExec 255, Movement_05E8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_05E8
+    ActorCommandWait
     WordSetMemoryLinkPlayerName 0, 1
-    ActorCmdExec 251, Movement_05E0
-    ActorCmdWait
+    ActorCommandExec 251, Movement_05E0
+    ActorCommandWait
     // "Bianca: Hey, [f000]Ā\u0001\u0001![f000]븁\u0000\nLet's all take our first step\non Route 1 together![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route1_Text_BiancaHeyLetsAll, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_05D0
-    ActorCmdExec 251, Movement_05D0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route1_Text_BiancaHeyLetsAll, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_05D0
+    ActorCommandExec 251, Movement_05D0
+    ActorCommandWait
     // "One, two![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route1_Text_OneTwo, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0598
-    ActorCmdExec 251, Movement_0598
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route1_Text_OneTwo, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0598
+    ActorCommandExec 251, Movement_0598
+    ActorCommandWait
     VMSleep 30
-    ActorCmdExec 251, Movement_05E0
+    ActorCommandExec 251, Movement_05E0
     VMSleep 10
-    ActorCmdExec 255, Movement_05E8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_05E8
+    ActorCommandWait
     WordSetMemoryLinkPlayerName 0, 1
     // "Ha ha! That's what I said.[f000]븁\u0000\nHey, while we're here,\nhave a Pokémon battle with me![f000]븁\u0000\nTalking about [f000]Ā\u0001\u0001 put me\nin the mood for a Pokémon battle![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route1_Text_HaHaThatsWhat, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route1_Text_HaHaThatsWhat, 251, 0, 0
+    MessageWindowCloseAll
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
     MemoryLinkGetVar 0, 0x8023
@@ -383,12 +383,12 @@ L_054B:
 L_054D:
     WordSetMemoryLinkPlayerName 0, 1
     // "Tee-hee! You're so tough!\nYou're just like [f000]Ā\u0001\u0001![f000]븁\u0000\nOK![f000]븁\u0000\nI just have to remember what\nI felt like back then and work hard, too![f000]븁\u0000\nThanks!\nSee you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route1_Text_TeeHeeYoureTough, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route1_Text_TeeHeeYoureTough, 251, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 251, 789, 721, 4, 8, 1
     VMSleep 20
-    ActorCmdExec 255, Movement_05D0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_05D0
+    ActorCommandWait
     ActorDelete 251
     BGMChangeMap
     WorkSetConst EVENT_WORK_0x4136, 2
@@ -437,13 +437,13 @@ Movement_05E8:
     MoveEnd
     FinishAllEvents
     VMNop2
-    PokePartyGetSpecies 0, 49
+    PokemonPartyGetSpecies 0, 49
     VMNop2
-    PokePartyGetSpecies 0, 50
+    PokemonPartyGetSpecies 0, 50
     VMNop2
-    PokePartyGetSpecies 0, 51
+    PokemonPartyGetSpecies 0, 51
     VMNop2
-    PokePartyGetSpecies 0, 49
+    PokemonPartyGetSpecies 0, 49
     VMHalt
     .byte 0xfe
     .balign 4, 0

@@ -12,34 +12,34 @@
 
 Script_4:
     ActorsPauseAll
-    ActorCmdExec 2, Movement_041C
+    ActorCommandExec 2, Movement_041C
     VMSleep 4
-    ActorCmdExec 4, Movement_0410
-    ActorCmdExec 3, Movement_0410
-    ActorCmdWait
-    PlayerGetGPos 0x8021, 0x8022
+    ActorCommandExec 4, Movement_0410
+    ActorCommandExec 3, Movement_0410
+    ActorCommandWait
+    PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 1
     ActorWalkRoute 4, 0x8021, 0x8022, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 4, Movement_03F8
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 4, Movement_03F8
+    ActorCommandWait
     // "Hey! This is our secret spot![f000]븁\u0000\nYou can't come waltzin' in\nhere like you own the place![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_HeyOurSecretSpot, 4, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_HeyOurSecretSpot, 4, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_ROUGHNECK_RICKY, 0, 0
     VMCall L_0382
     // "You aren't one of us...\nBut I don't mind tough Trainers."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_ArentOneUsBut, 4, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_ArentOneUsBut, 4, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4147, 1
     TrainerFlagSet TRAINER_ROUGHNECK_RICKY
-    ActorCmdExec 4, Movement_03AC
+    ActorCommandExec 4, Movement_03AC
     VMSleep 8
-    ActorCmdExec 3, Movement_03BC
+    ActorCommandExec 3, Movement_03BC
     VMSleep 4
-    ActorCmdExec 255, Movement_0400
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0400
+    ActorCommandWait
     VMCall L_020B
     FinishAllEvents
     ActorsUnpauseAll
@@ -54,18 +54,18 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I recognize toughness when I see it.\nSo you're one of us now!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_RecognizeToughnessWhenSee, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_RecognizeToughnessWhenSee, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0111
 
 L_00FD:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If you beat all three of us, maybe\nwe will let you be in our group."
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_IfBeatAllThree, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_IfBeatAllThree, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0111:
     FinishAllEvents
@@ -82,9 +82,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You're our leader now, and Tina's\nthe second in command![f000]븀\u0000\nAll right! Let's dance!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_YoureOurLeaderNow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_YoureOurLeaderNow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_018B
 
 L_014C:
@@ -95,9 +95,9 @@ L_014C:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "We've always stuck together!\nI'm not going to trust some outsider!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_WeveAlwaysStuckTogether, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_WeveAlwaysStuckTogether, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_018B
 
 L_0179:
@@ -122,9 +122,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "New buildings create old places.[f000]븁\u0000\nGot it?\nEven Castelia City has an underbelly."
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_NewBuildingsCreateOld, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_NewBuildingsCreateOld, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0205
 
 L_01CC:
@@ -135,9 +135,9 @@ L_01CC:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If you want to battle me, you'll\nhave to defeat Jean-Paul first!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_IfWantBattleYoull, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_IfWantBattleYoull, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0205
 
 L_01F9:
@@ -152,36 +152,36 @@ L_0205:
 
 L_020B:
     // "This worn-out lot is our paradise![f000]븁\u0000\nWe're not gonna let some stranger\ncome in and trash the place![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_WornOutLotOur, 3, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_WornOutLotOur, 3, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_DANCER_JEAN_PAUL, 0, 0
     VMCall L_0382
     // "What's with you anyway?!\nYour fighting has a tight rhythm.[f000]븀\u0000\nI was groovin' with it before I knew it!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_WhatsAnywayFightingHas, 3, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 3, Movement_03CC
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_WhatsAnywayFightingHas, 3, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 3, Movement_03CC
     VMSleep 8
-    ActorCmdExec 2, Movement_03DC
+    ActorCommandExec 2, Movement_03DC
     VMSleep 4
-    ActorCmdExec 255, Movement_03F0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_03F0
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x4147, 2
     TrainerFlagSet TRAINER_DANCER_JEAN_PAUL
     VMReturn
 
 L_0265:
     // "You made my crew cry![f000]븁\u0000\nI'm gonna pay you back in spades![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_MadeCrewCryIm, 2, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_MadeCrewCryIm, 2, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_GUITARIST_TINA, 0, 0
     VMCall L_0382
     // "People like you deserve a Medal...[f000]븁\u0000\nOK. I've decided.\nYou're the new boss of this area!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity32_Text_PeopleLikeDeserveMedal, 2, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_03E4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_PeopleLikeDeserveMedal, 2, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_03E4
+    ActorCommandWait
     MedalGive 95
     WorkSetConst EVENT_WORK_0x4147, 3
     TrainerFlagSet TRAINER_GUITARIST_TINA
@@ -192,10 +192,10 @@ L_02AB:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F4
-    ActorSetGPos 255, 17, 0, 6, 3
-    ActorSetGPos 2, 17, 0, 4, 1
-    ActorSetGPos 4, 18, 0, 6, 2
-    ActorSetGPos 3, 15, 0, 5, 1
+    ActorSetGPosition 255, 17, 0, 6, 3
+    ActorSetGPosition 2, 17, 0, 4, 1
+    ActorSetGPosition 4, 18, 0, 6, 2
+    ActorSetGPosition 3, 15, 0, 5, 1
     VMJump L_0380
 
 L_02F4:
@@ -203,10 +203,10 @@ L_02F4:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_033D
-    ActorSetGPos 255, 17, 0, 6, 2
-    ActorSetGPos 2, 17, 0, 4, 1
-    ActorSetGPos 4, 19, 0, 5, 1
-    ActorSetGPos 3, 16, 0, 6, 3
+    ActorSetGPosition 255, 17, 0, 6, 2
+    ActorSetGPosition 2, 17, 0, 4, 1
+    ActorSetGPosition 4, 19, 0, 5, 1
+    ActorSetGPosition 3, 16, 0, 6, 3
     VMJump L_0380
 
 L_033D:
@@ -214,10 +214,10 @@ L_033D:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0380
-    ActorSetGPos 255, 17, 0, 6, 0
-    ActorSetGPos 2, 17, 0, 5, 1
-    ActorSetGPos 4, 19, 0, 5, 2
-    ActorSetGPos 3, 15, 0, 5, 3
+    ActorSetGPosition 255, 17, 0, 6, 0
+    ActorSetGPosition 2, 17, 0, 5, 1
+    ActorSetGPosition 4, 19, 0, 5, 2
+    ActorSetGPosition 3, 15, 0, 5, 3
 
 L_0380:
     VMReturn

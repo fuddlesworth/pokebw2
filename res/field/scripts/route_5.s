@@ -90,8 +90,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 5\nPerformer Street"
-    MsgPlaceSign Route5_Text_Route5PerformerStreet, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route5_Text_Route5PerformerStreet, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -101,8 +101,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Driftveil Drawbridge"
-    MsgPlaceSign Route5_Text_DriftveilDrawbridge, 2
-    MsgPlaceSignClose
+    MessagePlaceSign Route5_Text_DriftveilDrawbridge, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -112,8 +112,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Trainer Tips![f000]븁\u0000\n\nThere are different Cases\nfor each type of item.[f000]븁\u0000\nItems are placed automatically in\nthe correct Case by their type.[f000]븁\u0000\nThe name of the Case tells you\nwhat type of items will be kept there.[f000]븁\u0000\nAlso, you can place anything in\nFree Space, no matter what it is.[f000]븁\u0000\nSo you can keep items you often use\nin one place."
-    MsgPlaceSign Route5_Text_TrainerTipsThereDifferent, 0
-    MsgPlaceSignClose
+    MessagePlaceSign Route5_Text_TrainerTipsThereDifferent, 0
+    MessagePlaceSignClose
     FlagSet EVENT_FLAG_0x0a6c
     FinishAllEvents
     ActorsUnpauseAll
@@ -127,13 +127,13 @@ Script_18:
     SEWait
     // "Bianca: Heeey!"
     // "Bianca: Hey!"
-    ActorMsgGendered 1024, Route5_Text_BiancaHeeey, Route5_Text_BiancaHey, 251, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0E58
-    ActorCmdWait
-    PlayerGetGPos 0x8020, 0x8021
-    ActorCmdExec 251, Movement_0418
+    ActorMessageGendered 1024, Route5_Text_BiancaHeeey, Route5_Text_BiancaHey, 251, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0E58
+    ActorCommandWait
+    PlayerGetGPosition 0x8020, 0x8021
+    ActorCommandExec 251, Movement_0418
     VMSleep 8
     PlayerGetExState 0x8010
     VMStackPush 0x8010
@@ -149,23 +149,23 @@ L_01E0:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0211
     ActorWalkRoute 255, 372, 438, 1, 8, 0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0E08
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0E08
+    ActorCommandWait
 
 L_0211:
     VMStackPush 0x8021
     VMStackPushConst 438
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_022E
-    ActorCmdExec 255, Movement_0E08
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0E08
+    ActorCommandWait
 
 L_022E:
     // "Nice timing!\nI was wanting to give you this!"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_NiceTimingWantingGive, 251, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_NiceTimingWantingGive, 251, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 421
@@ -175,86 +175,86 @@ L_022E:
     VMStackPop 0x8000
     // "Ta-da![f000]븁\u0000\nIt's a Hidden Machine, Fly![f000]븁\u0000\nWhen you use this move outside of battle,\nyou can go to places you want to go,[f000]븀\u0000\nlike a Pokémon Center.[f000]븁\u0000\nBy the way, [f000]Ā\u0001\u0000,\ndo you know about Hidden Grottoes?"
     // "Ta-da![f000]븁\u0000\nIt's a Hidden Machine, Fly![f000]븁\u0000\nWhen you use this move outside of battle,\nyou can go to places you want to go,[f000]븀\u0000\nlike a Pokémon Center.[f000]븁\u0000\nBy the way, [f000]Ā\u0001\u0000,\ndo you know about Hidden Grottoes?"
-    ActorMsgGendered 1024, Route5_Text_TaDaItsHidden, Route5_Text_TaDaItsHidden_2, 251, 0, 0
-    YesNoWin 0x8010
+    ActorMessageGendered 1024, Route5_Text_TaDaItsHidden, Route5_Text_TaDaItsHidden_2, 251, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0295
     // "Great!\nYou might find one soon![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_GreatMightFindOne, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_GreatMightFindOne, 251, 0, 0
     VMJump L_02A1
 
 L_0295:
     // "OK! Then I'll explain![f000]븁\u0000\nSometimes you can find a grotto\namong trees where Pokémon[f000]븀\u0000\nlike to hide.[f000]븁\u0000\nThat place is called a Hidden Grotto.\nMakes sense, right?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_OkThenIllExplain, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_OkThenIllExplain, 251, 0, 0
 
 L_02A1:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMSleep 30
-    ActorCmdExec 251, Movement_0E58
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0DF0
-    ActorCmdWait
+    ActorCommandExec 251, Movement_0E58
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0DF0
+    ActorCommandWait
     // "Wait![f000]븁\u0000\n...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_Wait, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_Wait, 251, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 251, 372, 436, 1, 8, 1
     VMSleep 15
-    ActorCmdExec 255, Movement_0DF0
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0420
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0DF0
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0420
+    ActorCommandWait
     VMSleep 20
-    ActorCmdExec 251, Movement_0DF8
-    ActorCmdWait
+    ActorCommandExec 251, Movement_0DF8
+    ActorCommandWait
     // "Over there![f000]븁\u0000\nI heard something from that direction![f000]븁\u0000\nI have good ears.\nHey! Come with me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_OverThereHeardSomething, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_04B8
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_OverThereHeardSomething, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_04B8
     VMSleep 5
     ActorWalkRoute 251, 369, 425, 1, 8, 0
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0438
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0438
+    ActorCommandWait
     ActorWalkRoute 251, 374, 425, 1, 8, 0
     VMSleep 10
     ActorWalkRoute 255, 373, 425, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 251, Movement_045C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_045C
+    ActorCommandWait
     // "The sound is coming from\nsomewhere around here.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_SoundComingFromSomewhere, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_047C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_SoundComingFromSomewhere, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_047C
+    ActorCommandWait
     // "Wow! Here it is![f000]븁\u0000\nThere's a gap, and it looks like\nwe can fit through![f000]븁\u0000\nC'mon! Let's go have a look![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_WowHereTheresGap, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0DF0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_WowHereTheresGap, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0DF0
+    ActorCommandWait
     // "Look!\nYou've found a narrow path![f000]븁\u0000\nWill you follow it?"
-    SystemMsg Route5_Text_LookYouveFoundNarrow, 2
-    YesNoWin 0x8010
+    SystemMessage Route5_Text_LookYouveFoundNarrow, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03E8
-    SystemMsgClose
-    ActorCmdExec 251, Movement_0E00
+    SystemMessageClose
+    ActorCommandExec 251, Movement_0E00
     VMSleep 8
-    ActorCmdExec 255, Movement_0E08
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0E08
+    ActorCommandWait
     // "This is too good to pass up! Let's go in![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_TooGoodPassUp, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_0DF0
-    ActorCmdExec 255, Movement_0DF0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_TooGoodPassUp, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_0DF0
+    ActorCommandExec 255, Movement_0DF0
+    ActorCommandWait
     VMJump L_03EA
 
 L_03E8:
-    SystemMsgClose
+    SystemMessageClose
 
 L_03EA:
     HiddenHollowSet 1, 0, 0, 0
@@ -348,9 +348,9 @@ L_0508:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'll keep gathering Berries. Come back\ntomorrow if you want more!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_IllKeepGatheringBerries, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_IllKeepGatheringBerries, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_051C:
     FinishAllEvents
@@ -362,7 +362,7 @@ L_0522:
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
     WorkSetConst 0x8026, 200
-    MoneyWinDisp 31, 1
+    MoneyWindowDisplay 31, 1
     WorkCmpConst EVENT_WORK_0x4175, 0
     VMJumpIf CMP_EQ, L_0553
     VMJump L_0561
@@ -422,15 +422,15 @@ L_0606:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_062B
     // "Hi, Trainer! Will you buy the Berries\nI gathered?[f000]븁\u0000\nFive [f000]ĉ\u0001\u0000 for just $200!\nYou want them. You'll buy them, right?"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_HiTrainerWillBuy, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_HiTrainerWillBuy, 0, 2, 0
     VMJump L_0637
 
 L_062B:
     // "I'll sell you five [f000]ĉ\u0001\u0000\nfor just $200.[f000]븀\u0000\nYou want them. You'll buy them, right?"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_IllSellFiveJust, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_IllSellFiveJust, 0, 2, 0
 
 L_0637:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -494,11 +494,11 @@ L_0714:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0745
-    MoneyWinClose
+    MoneyWindowClose
     // "Oh! But your Bag is full!"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_OhButBagFull, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_OhButBagFull, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_08F8
 
 L_0745:
@@ -506,22 +506,22 @@ L_0745:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0770
-    MoneyWinClose
+    MoneyWindowClose
     // "Oh! But you don't have enough money."
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_OhButDontHave, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_OhButDontHave, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_08F8
 
 L_0770:
     SEPlay SEQ_SE_SYS_22
     MoneySub 0x8026
-    MoneyWinUpdate
+    MoneyWindowUpdate
     SEWait
     // "Five [f000]ĉ\u0001\u0000 for $200!\nYou're a smart shopper![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_Five200YoureSmart, 0, 2, 0
-    MsgWinCloseAll
-    MoneyWinClose
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_Five200YoureSmart, 0, 2, 0
+    MessageWindowCloseAll
+    MoneyWindowClose
     WorkCmpConst EVENT_WORK_0x4175, 0
     VMJumpIf CMP_EQ, L_079F
     VMJump L_07C5
@@ -613,21 +613,21 @@ L_08BC:
 
 L_08E2:
     // "I'll keep gathering Berries. Come back\ntomorrow if you want more!"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_IllKeepGatheringBerries, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_IllKeepGatheringBerries, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
-    MoneyWinClose
+    MessageWindowCloseAll
+    MoneyWindowClose
     FlagSet EVENT_FLAG_DAILY_0x0abf
 
 L_08F8:
     VMJump L_0910
 
 L_08FE:
-    MoneyWinClose
+    MoneyWindowClose
     // "Boo!\nAnd I went to all that trouble[f000]븀\u0000\nto gather Berries."
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_BooWentAllTrouble, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_BooWentAllTrouble, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0910:
     FlagSet EVENT_FLAG_DAILY_0x0abe
@@ -644,11 +644,11 @@ Script_5:
     VMJumpIf CMP_STACK, L_0959
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nNow, I'm having a Triple Battle\nwith the opponent in front of me!"
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nNow, I'm having a Rotation Battle\nwith the opponent in front of me!"
-    ActorMsgVersioned 1024, Route5_Text_ImHeartbreakerNameCharles, Route5_Text_ImHeartbreakerNameCharles_6, 8, 0, 0
+    ActorMessageVersioned 1024, Route5_Text_ImHeartbreakerNameCharles, Route5_Text_ImHeartbreakerNameCharles_6, 8, 0, 0
     LastKeyWait
-    ActorMsgClose
-    ActorCmdExec 8, Movement_0E48
-    ActorCmdWait
+    ActorMessageClose
+    ActorCommandExec 8, Movement_0E48
+    ActorCommandWait
     VMJump L_09D3
 
 L_0959:
@@ -660,8 +660,8 @@ L_0959:
     VMJumpIf CMP_STACK, L_09CD
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nI wanted to get the attention of a girl\nI like, so I mastered a new style of[f000]븀\u0000\nPokémon battling called Triple Battle.[f000]븁\u0000\nWant to learn about it?"
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nI wanted to get the attention of a girl\nI like, so I mastered a new style of[f000]븀\u0000\nPokémon battling called Rotation Battle.[f000]븁\u0000\nWant to learn about it?"
-    ActorMsgVersioned 1024, Route5_Text_ImHeartbreakerNameCharles_2, Route5_Text_ImHeartbreakerNameCharles_7, 8, 0, 0
-    YesNoWin 0x8010
+    ActorMessageVersioned 1024, Route5_Text_ImHeartbreakerNameCharles_2, Route5_Text_ImHeartbreakerNameCharles_7, 8, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -669,16 +669,16 @@ L_0959:
     FlagSet EVENT_FLAG_0x0119
     // "In Triple Battles, you send out three\nPokémon at a time and battle![f000]븁\u0000\nThe rules are simple: just make all of\nyour opponent's Pokémon faint.[f000]븁\u0000\nAnd that's a rough explanation\nof Triple Battles.[f000]븁\u0000"
     // "In Rotation Battles, you send out three\nPokémon at a time and battle![f000]븁\u0000\nOne Pokémon takes the lead position,\nand the other two stand on each side.[f000]븁\u0000\nThe trick is, each turn you can change\ntheir positions...[f000]븁\u0000\nAnd that's a rough explanation\nof Rotation Battles.[f000]븁\u0000"
-    ActorMsgVersioned 1024, Route5_Text_TripleBattlesSendOut, Route5_Text_RotationBattlesSendOut, 8, 0, 0
+    ActorMessageVersioned 1024, Route5_Text_TripleBattlesSendOut, Route5_Text_RotationBattlesSendOut, 8, 0, 0
     VMCall L_09D9
     VMJump L_09C7
 
 L_09B5:
     // "Oh, man! Getting someone's attention is\nreally hard."
     // "Oh, man! Getting someone's attention is\nreally hard."
-    ActorMsgVersioned 1024, Route5_Text_OhManGettingSomeones, Route5_Text_OhManGettingSomeones_2, 8, 0, 0
+    ActorMessageVersioned 1024, Route5_Text_OhManGettingSomeones, Route5_Text_OhManGettingSomeones_2, 8, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_09C7:
     VMJump L_09D3
@@ -694,30 +694,30 @@ L_09D3:
 L_09D9:
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nHey! If you're a Trainer, how about a\nTriple Battle?"
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nHey! If you're a Trainer, how about a\nRotation Battle?"
-    ActorMsgVersioned 1024, Route5_Text_ImHeartbreakerNameCharles_3, Route5_Text_ImHeartbreakerNameCharles_8, 8, 0, 0
-    YesNoWin 0x8010
+    ActorMessageVersioned 1024, Route5_Text_ImHeartbreakerNameCharles_3, Route5_Text_ImHeartbreakerNameCharles_8, 8, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C28
     WorkSetConst 0x8029, 0
-    PokePartyGetCount 0x8029, 2
+    PokemonPartyGetCount 0x8029, 2
     VMStackPush 0x8029
     VMStackPushConst 3
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0A35
     // "I hate to burst your bubble when you're\nall fired up, but...[f000]븁\u0000\nIn Triple Battles, you need three or\nmore Pokémon to battle."
     // "I hate to burst your bubble when you're\nall fired up, but...[f000]븁\u0000\nIn Rotation Battles, you need three or\nmore Pokémon to battle."
-    ActorMsgVersioned 1024, Route5_Text_HateBurstBubbleWhen, Route5_Text_HateBurstBubbleWhen_2, 8, 0, 0
+    ActorMessageVersioned 1024, Route5_Text_HateBurstBubbleWhen, Route5_Text_HateBurstBubbleWhen_2, 8, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0C22
 
 L_0A35:
     // "You've got a good attitude, don't you![f000]븁\u0000\nI'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nI'm always at full throttle.[f000]븁\u0000"
     // "You've got a good attitude, don't you![f000]븁\u0000\nI'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nI'm always at full throttle.[f000]븁\u0000"
-    ActorMsgVersioned 1024, Route5_Text_YouveGotGoodAttitude, Route5_Text_YouveGotGoodAttitude_2, 8, 0, 0
-    ActorMsgClose
+    ActorMessageVersioned 1024, Route5_Text_YouveGotGoodAttitude, Route5_Text_YouveGotGoodAttitude_2, 8, 0, 0
+    ActorMessageClose
     VMCall L_0C42
     GameGetVersion 0x8023
     WorkCmpConst 0x8023, 22
@@ -756,53 +756,53 @@ L_0ACE:
 L_0AD0:
     // "Sheesh. That's embarrassing. Getting\nschooled when I was planning to teach.[f000]븁\u0000\nStill, you have potential![f000]븁\u0000\nYou have to understand your Pokémon\nto win in a Triple Battle.[f000]븁\u0000"
     // "Sheesh. That's embarrassing. Getting\nschooled when I was planning to teach.[f000]븁\u0000\nStill, you have potential![f000]븁\u0000\nYou have to understand your Pokémon\nto win in a Rotation Battle.[f000]븁\u0000"
-    ActorMsgVersioned 1024, Route5_Text_SheeshThatsEmbarrassingGetting, Route5_Text_SheeshThatsEmbarrassingGetting_2, 8, 0, 0
-    ActorMsgClose
+    ActorMessageVersioned 1024, Route5_Text_SheeshThatsEmbarrassingGetting, Route5_Text_SheeshThatsEmbarrassingGetting_2, 8, 0, 0
+    ActorMessageClose
     VMCall L_0D4C
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nRiding a bike and becoming the wind fits\na bad boy like me.[f000]븁\u0000"
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nRiding a bike and becoming the wind fits a\nbad boy like me.[f000]븁\u0000"
-    ActorMsgVersioned 1024, Route5_Text_ImHeartbreakerNameCharles_5, Route5_Text_ImHeartbreakerNameCharles_10, 8, 0, 0
-    ActorMsgClose
+    ActorMessageVersioned 1024, Route5_Text_ImHeartbreakerNameCharles_5, Route5_Text_ImHeartbreakerNameCharles_10, 8, 0, 0
+    ActorMessageClose
     VMCall L_0DB6
     VMSleep 30
     EvCameraReturn 20
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCmdExec 9, Movement_0E20
+    ActorCommandExec 9, Movement_0E20
     VMSleep 8
-    ActorCmdExec 255, Movement_0DF8
-    ActorCmdExec 13, Movement_0E08
-    ActorCmdExec 14, Movement_0E08
-    ActorCmdExec 15, Movement_0E08
-    ActorCmdExec 16, Movement_0E08
-    ActorCmdExec 17, Movement_0E08
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0DF8
+    ActorCommandExec 13, Movement_0E08
+    ActorCommandExec 14, Movement_0E08
+    ActorCommandExec 15, Movement_0E08
+    ActorCommandExec 16, Movement_0E08
+    ActorCommandExec 17, Movement_0E08
+    ActorCommandWait
     // "You were great![f000]븁\u0000\nCharles, too.\nHe was great to some extent, I guess![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route5_Text_WereGreatCharlesToo, 9, 0, 0
-    MsgWinCloseAll
-    MultiMsg 68, 3, 3, 1
+    ActorMessage MSGFILE_SCRIPT, Route5_Text_WereGreatCharlesToo, 9, 0, 0
+    MessageWindowCloseAll
+    MultiMessage 68, 3, 3, 1
     VMSleep 10
-    MultiMsg 69, 20, 13, 2
+    MultiMessage 69, 20, 13, 2
     VMSleep 10
-    MultiMsg 70, 5, 20, 3
+    MultiMessage 70, 5, 20, 3
     VMSleep 30
-    MsgWinCloseNo 1
+    MessageWindowCloseNumber 1
     VMSleep 5
-    MsgWinCloseNo 2
+    MessageWindowCloseNumber 2
     VMSleep 5
-    MsgWinCloseNo 3
-    ActorCmdExec 9, Movement_0EAC
-    ActorCmdExec 10, Movement_0EBC
-    ActorCmdExec 11, Movement_0ECC
-    ActorCmdExec 12, Movement_0ED8
-    ActorCmdExec 13, Movement_0EE4
-    ActorCmdExec 14, Movement_0EEC
-    ActorCmdExec 15, Movement_0EF4
-    ActorCmdExec 16, Movement_0EFC
+    MessageWindowCloseNumber 3
+    ActorCommandExec 9, Movement_0EAC
+    ActorCommandExec 10, Movement_0EBC
+    ActorCommandExec 11, Movement_0ECC
+    ActorCommandExec 12, Movement_0ED8
+    ActorCommandExec 13, Movement_0EE4
+    ActorCommandExec 14, Movement_0EEC
+    ActorCommandExec 15, Movement_0EF4
+    ActorCommandExec 16, Movement_0EFC
     VMSleep 30
     FadeEx 3, 0, 16, 4
-    ActorCmdWait
+    ActorCommandWait
     FadeExWait
     ActorDelete 8
     ActorDelete 9
@@ -825,32 +825,32 @@ L_0C22:
 L_0C28:
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nI have some advice for you.\nChallenge is the essence of life!"
     // "I'm a heartbreaker...\nMy name... Charles.[f000]븁\u0000\nI have some advice for you.[f000]븁\u0000\nChallenge is the essence of life!"
-    ActorMsgVersioned 1024, Route5_Text_ImHeartbreakerNameCharles_4, Route5_Text_ImHeartbreakerNameCharles_9, 8, 0, 0
+    ActorMessageVersioned 1024, Route5_Text_ImHeartbreakerNameCharles_4, Route5_Text_ImHeartbreakerNameCharles_9, 8, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0C3A:
     WorkSetConst 0x8029, 0
     VMReturn
 
 L_0C42:
-    ActorCmdExec 9, Movement_0EA4
-    ActorCmdExec 10, Movement_0E18
-    ActorCmdExec 11, Movement_0E40
-    ActorCmdExec 12, Movement_0E40
-    ActorCmdExec 13, Movement_0E48
-    ActorCmdExec 14, Movement_0E48
-    ActorCmdExec 15, Movement_0E48
-    ActorCmdExec 16, Movement_0E48
-    ActorCmdWait
-    ActorCmdExec 9, Movement_0DF0
-    ActorCmdExec 10, Movement_0DF0
-    ActorCmdExec 17, Movement_0E48
-    ActorCmdWait
+    ActorCommandExec 9, Movement_0EA4
+    ActorCommandExec 10, Movement_0E18
+    ActorCommandExec 11, Movement_0E40
+    ActorCommandExec 12, Movement_0E40
+    ActorCommandExec 13, Movement_0E48
+    ActorCommandExec 14, Movement_0E48
+    ActorCommandExec 15, Movement_0E48
+    ActorCommandExec 16, Movement_0E48
+    ActorCommandWait
+    ActorCommandExec 9, Movement_0DF0
+    ActorCommandExec 10, Movement_0DF0
+    ActorCommandExec 17, Movement_0E48
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x1558000, 0, 0x1b18000, 20
-    PlayerGetDir 0x8022
+    PlayerGetDirection 0x8022
     WorkCmpConst 0x8022, 0
     VMJumpIf CMP_EQ, L_0CEB
     WorkCmpConst 0x8022, 2
@@ -869,45 +869,45 @@ L_0CFF:
     VMJump L_0D30
 
 L_0D12:
-    ActorCmdExec 255, Movement_0E18
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0E18
+    ActorCommandWait
     ActorWalkRoute 255, 342, 433, 0, 8, 0
     VMJump L_0D30
 
 L_0D30:
     VMSleep 8
-    ActorCmdExec 8, Movement_0E48
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0E00
-    ActorCmdWait
+    ActorCommandExec 8, Movement_0E48
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0E00
+    ActorCommandWait
     EvCameraWait
     VMReturn
 
 L_0D4C:
     ActorWalkRoute 8, 338, 433, 0, 6, 0
     VMSleep 8
-    ActorCmdExec 13, Movement_0E38
-    ActorCmdExec 14, Movement_0E20
-    ActorCmdExec 15, Movement_0E18
-    ActorCmdExec 16, Movement_0E40
-    ActorCmdWait
-    ActorCmdExec 14, Movement_0E38
-    ActorCmdExec 15, Movement_0E40
-    ActorCmdExec 17, Movement_0E40
-    ActorCmdWait
+    ActorCommandExec 13, Movement_0E38
+    ActorCommandExec 14, Movement_0E20
+    ActorCommandExec 15, Movement_0E18
+    ActorCommandExec 16, Movement_0E40
+    ActorCommandWait
+    ActorCommandExec 14, Movement_0E38
+    ActorCommandExec 15, Movement_0E40
+    ActorCommandExec 17, Movement_0E40
+    ActorCommandWait
     EvCameraMoveTo 9688, 0, 0xed000, 0x1528000, 0, 0x1b18000, 40
     EvCameraWait
     VMReturn
 
 L_0DB6:
-    ActorCmdExec 8, Movement_0E78
+    ActorCommandExec 8, Movement_0E78
     VMSleep 18
-    ActorCmdExec 13, Movement_0E50
-    ActorCmdExec 14, Movement_0E50
-    ActorCmdExec 15, Movement_0E50
-    ActorCmdExec 16, Movement_0E50
-    ActorCmdExec 17, Movement_0E50
-    ActorCmdWait
+    ActorCommandExec 13, Movement_0E50
+    ActorCommandExec 14, Movement_0E50
+    ActorCommandExec 15, Movement_0E50
+    ActorCommandExec 16, Movement_0E50
+    ActorCommandExec 17, Movement_0E50
+    ActorCommandWait
     VMReturn
     .balign 4, 0
 
@@ -1035,23 +1035,23 @@ Script_6:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F41
     SEPlay SEQ_SE_MESSAGE
-    ActorCmdExec 9, Movement_0E10
-    ActorCmdWait
+    ActorCommandExec 9, Movement_0E10
+    ActorCommandWait
     // "Am I going to lose to the heartbreaker?\nI have a girlfriend!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_AmGoingLoseHeartbreaker, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_AmGoingLoseHeartbreaker, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0F5F
 
 L_0F41:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 9, Movement_0E58
-    ActorCmdWait
+    ActorCommandExec 9, Movement_0E58
+    ActorCommandWait
     // "You have four Gym Badges...\nYou might be able to defeat Charles![f000]븁\u0000\nPlease beat him for me!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_HaveFourGymBadges, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_HaveFourGymBadges, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0F5F:
     FinishAllEvents
@@ -1063,9 +1063,9 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Because it's a battle, one person has\nto win and one person has to lose.[f000]븁\u0000\nI wish my boyfriend could just enjoy\nthe battle and not worry about losing.[f000]븀\u0000\nSometimes he gets too serious."
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_BecauseItsBattleOne, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_BecauseItsBattleOne, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1075,9 +1075,9 @@ Script_8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "There seems to be a lot to think about,\nbut it looks really fun!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_ThereSeemsLotThink, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_ThereSeemsLotThink, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1087,9 +1087,9 @@ Script_9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Battling with three Pokémon.\nThat itself makes me very excited!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_BattlingThreePokemonItself, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_BattlingThreePokemonItself, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1099,9 +1099,9 @@ Script_10:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Triple Battle and\nRotation Battle...[f000]븁\u0000\nThere are various styles of\nPokémon battling."
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_TripleBattleRotationBattle, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_TripleBattleRotationBattle, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1111,9 +1111,9 @@ Script_11:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Trainer called Charles\nis quite tough to beat.[f000]븁\u0000\nIf you have four Gym Badges,\nyou might be a match for him."
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_TrainerCalledCharlesQuite, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_TrainerCalledCharlesQuite, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1123,9 +1123,9 @@ Script_12:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "There are so many different Pokémon,\nit's difficult to decide which ones[f000]븀\u0000\nto battle with."
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_ThereManyDifferentPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_ThereManyDifferentPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1135,9 +1135,9 @@ Script_13:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "There are a lot of Pokémon.\nSo I like this!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_ThereLotPokemonLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_ThereLotPokemonLike, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1147,9 +1147,9 @@ Script_14:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Looking at this kind of battle\nmakes me curious about the[f000]븀\u0000\nPokémon World Tournament.[f000]븀\u0000\nI hear it will be held in Driftveil City."
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_LookingKindBattleMakes, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_LookingKindBattleMakes, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1159,9 +1159,9 @@ Script_15:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The drawbridge goes up\nwhen a ship needs to pass.[f000]븁\u0000\nThen, the Pokémon that are resting\non the bridge fly away all at once!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_DrawbridgeGoesUpWhen, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_DrawbridgeGoesUpWhen, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1175,24 +1175,24 @@ Script_16:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1090
     // "Cheren: I heard that you met\na Pokémon Trainer called N.[f000]븁\u0000\nThat's not really why I'm here, though.\nWill you battle me?"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_CherenHeardMetPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_CherenHeardMetPokemon, 0, 0
     FlagSet EVENT_FLAG_0x01b3
     VMJump L_109A
 
 L_1090:
     // "Cheren: There's something I want\nto check by having a battle with you.[f000]븁\u0000\nHow about it?"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_CherenTheresSomethingWant, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_CherenTheresSomethingWant, 0, 0
 
 L_109A:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11DA
     WordSetMemoryLinkPlayerName 0, 1
     // "You remind me of [f000]Ā\u0001\u0001.\nThat makes me excited about[f000]븀\u0000\nthis Pokémon battle![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_RemindMakesExcitedAbout, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_RemindMakesExcitedAbout, 0, 0
+    MessageWindowCloseAll
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
     MemoryLinkGetVar 0, 0x802a
@@ -1237,14 +1237,14 @@ L_1159:
 
 L_115B:
     WordSetMemoryLinkPlayerName 0, 1
-    ActorCmdExec 21, Movement_0DF8
-    ActorCmdWait
+    ActorCommandExec 21, Movement_0DF8
+    ActorCommandWait
     // "I talked with [f000]Ā\u0001\u0001 here before.[f000]븁\u0000\nWe all have our own brand of strength,\npeople and Pokémon both.[f000]븁\u0000\nThe strength to make our dreams\na reality, the strength to protect[f000]븀\u0000\nwhat we hold most dear...[f000]븀\u0000\nThat's what I said.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_TalkedHereBeforeWe, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_TalkedHereBeforeWe, 0, 0
     // "I was thinking about how I hope N can see\nthe same thing...but during our battle,[f000]븀\u0000\nI came to understand something.[f000]븁\u0000\nDuring his journey, N also saw\nwhat we saw.[f000]븁\u0000\nIf I tell this story, [f000]Ā\u0001\u0001\nwill probably be happy.[f000]븁\u0000\nThank you![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_ThinkingAboutHowHope, 0, 0
-    MsgWinCloseAll
-    PlayerGetDir 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_ThinkingAboutHowHope, 0, 0
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8010
     VMStackPush 0x8010
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -1257,8 +1257,8 @@ L_11AC:
 
 L_11BA:
     VMSleep 20
-    ActorCmdExec 255, Movement_0E08
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0E08
+    ActorCommandWait
     ActorDelete 21
     FlagSet EVENT_FLAG_0x03d2
     FlagSet EVENT_FLAG_0x01b6
@@ -1266,9 +1266,9 @@ L_11BA:
 
 L_11DA:
     // "Not interested?[f000]븁\u0000\nWell, I'll be here, so when you change\nyour mind, please come battle me."
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_NotInterestedWellIll, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_NotInterestedWellIll, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_11E8:
     FinishAllEvents
@@ -1291,8 +1291,8 @@ Script_19:
     VMJumpIf CMP_STACK, L_12C4
     TrainerBGMPlayPush TRAINER_MUSICIAN_PRESTON
     // "Hum fiercely! My battle song!\nBattle fiercely! My Pokémon![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_HumFiercelyBattleSong_2, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_HumFiercelyBattleSong_2, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_MUSICIAN_PRESTON, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1313,31 +1313,31 @@ L_1267:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12B0
     // "In battling you, I came to understand...[f000]븁\u0000\nYou're the best!\nHere! This is for you![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_BattlingCameUnderstandYoure, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_BattlingCameUnderstandYoure, 0, 0
+    MessageWindowCloseAll
     WorkSetConst 0x8008, 84
     WorkSetConst 0x8009, 1
     RTCallGlobal 10466
     // "If you want your Pokémon to\nhold this Electric Guitar,[f000]븀\u0000\ngo to the Musical Theater![f000]븀\u0000\nCooler than cool!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_IfWantPokemonHold, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_IfWantPokemonHold, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_12BE
 
 L_12B0:
     // "In battling you, I came to understand...[f000]븁\u0000\nYou're the best![f000]븁\u0000\nAfter all, you have the\nElectric Guitar Prop!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_BattlingCameUnderstandYoure_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_BattlingCameUnderstandYoure_2, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_12BE:
     VMJump L_12D2
 
 L_12C4:
     // "If you want your Pokémon to\nhold this Electric Guitar,[f000]븀\u0000\ngo to the Musical Theater![f000]븀\u0000\nCooler than cool!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_IfWantPokemonHold, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_IfWantPokemonHold, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_12D2:
     VMJump L_12EC
@@ -1346,9 +1346,9 @@ L_12D8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hum fiercely! My battle song!\nBattle fiercely! My Pokémon![f000]븁\u0000\nHuh?\nYou don't have a Prop Case, do you?[f000]븀\u0000\nThen I won't battle you!"
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_HumFiercelyBattleSong, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_HumFiercelyBattleSong, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_12EC:
     FinishAllEvents
@@ -1360,9 +1360,9 @@ Script_20:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "In hot summer, I want to cool down\nwith Water-type Pokémon.[f000]븁\u0000\nOn the other hand, in cold winter,\nI want to warm up with Fire-type Pokémon."
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_HotSummerWantCool, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_HotSummerWantCool, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1372,9 +1372,9 @@ Script_21:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "A Pokémon you are proud of\nwins with your favorite move![f000]븁\u0000\nThat's when a Trainer definitely smiles."
-    ParentActorMsg MSGFILE_SCRIPT, Route5_Text_PokemonProudWinsFavorite, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route5_Text_PokemonProudWinsFavorite, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -10,9 +10,9 @@ Script_1:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Lenora's research materials are stored\nin an orderly fashion."
-    InfoMsg NacreneCity4_Text_LenorasResearchMaterialsStored, 2
+    InfoMessage NacreneCity4_Text_LenorasResearchMaterialsStored, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -21,9 +21,9 @@ Script_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The bones Lenora is using for research\nare on display."
-    InfoMsg NacreneCity4_Text_BonesLenoraUsingResearch, 2
+    InfoMessage NacreneCity4_Text_BonesLenoraUsingResearch, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -39,14 +39,14 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0073
     // "Some problems you can't solve even if you\nthink about them your whole life.[f000]븁\u0000\nSome problems have different answers\ndepending on the person.[f000]븁\u0000\nStill, the reason I can't keep my\ncuriosity down is this:[f000]븀\u0000\nI want to figure out the truth, but I[f000]븀\u0000\nalso have a desire for adventure!"
-    ParentActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_SomeProblemsCantSolve, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_SomeProblemsCantSolve, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_020C
 
 L_0073:
     // "So, what would you like to do?[f000]븁\u0000\nWhich do you like better,\nthe Cover Fossil or the Plume Fossil?"
-    ActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_WhatWouldLikeWhich, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_WhatWouldLikeWhich, 0, 2, 0
 
 L_007F:
     VMStackPush 0x8021
@@ -64,15 +64,15 @@ L_007F:
 
 L_00C8:
     // "Do you really want to choose\nthe Cover Fossil?"
-    ActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_ReallyWantChooseCover, 0, 2, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_ReallyWantChooseCover, 0, 2, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0129
     // "The Cover Fossil!\nNow, that's a nice choice![f000]븁\u0000\nIf you want to restore it,\ngo to our reception counter![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_CoverFossilNowThats, 0, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_CoverFossilNowThats, 0, 2, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 572
@@ -86,7 +86,7 @@ L_00C8:
 
 L_0129:
     // "Which do you like better,\nthe Cover Fossil or the Plume Fossil?"
-    ActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_WhichLikeBetterCover, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_WhichLikeBetterCover, 0, 2, 0
 
 L_0135:
     VMJump L_0206
@@ -98,15 +98,15 @@ L_013B:
 
 L_014E:
     // "Do you really want to choose\nthe Plume Fossil?"
-    ActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_ReallyWantChoosePlume, 0, 2, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_ReallyWantChoosePlume, 0, 2, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01AF
     // "The Plume Fossil!\nNow, that's a nice choice![f000]븁\u0000\nIf you want to restore it,\ngo to our reception counter![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_PlumeFossilNowThats, 0, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_PlumeFossilNowThats, 0, 2, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 573
@@ -120,7 +120,7 @@ L_014E:
 
 L_01AF:
     // "Which do you like better,\nthe Cover Fossil or the Plume Fossil?"
-    ActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_WhichLikeBetterCover, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_WhichLikeBetterCover, 0, 2, 0
 
 L_01BB:
     VMJump L_0206
@@ -132,17 +132,17 @@ L_01C1:
 
 L_01D4:
     // "Oh, come now![f000]븁\u0000\nDon't be shy!\nYou're too young to be bashful!"
-    ActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_OhComeNowDont, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_OhComeNowDont, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8021, 1
     VMJump L_0206
 
 L_01F0:
     // "Oh, come now![f000]븁\u0000\nDon't be shy!\nYou're too young to be bashful!"
-    ActorMsg MSGFILE_SCRIPT, NacreneCity4_Text_OhComeNowDont, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, NacreneCity4_Text_OhComeNowDont, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8021, 1
 
 L_0206:

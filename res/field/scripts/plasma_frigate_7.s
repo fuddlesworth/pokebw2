@@ -89,7 +89,7 @@ Script_3:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0149
-    ActorSetGPos 7, 16, 0, 25, 1
+    ActorSetGPosition 7, 16, 0, 25, 1
 
 L_0149:
     VMStackPush EVENT_WORK_0x4100
@@ -100,7 +100,7 @@ L_0149:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0178
-    ActorSetGPos 0, 16, 0, 27, 0
+    ActorSetGPosition 0, 16, 0, 27, 0
 
 L_0178:
     VMHalt
@@ -117,116 +117,116 @@ Script_5:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01A9
-    ActorCmdExec 255, Movement_03E0
+    ActorCommandExec 255, Movement_03E0
     VMJump L_01B1
 
 L_01A9:
-    ActorCmdExec 255, Movement_03D4
+    ActorCommandExec 255, Movement_03D4
 
 L_01B1:
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01D8
     // "[f000]Ā\u0001\u0001: Again?![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_Again, 7, 5, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_Again, 7, 5, 0
     VMJump L_01E4
 
 L_01D8:
     // "[f000]Ā\u0001\u0001: Again?![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_Again, 7, 4, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_Again, 7, 4, 0
 
 L_01E4:
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_052C
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_052C
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0215
     // "Team Plasma: Wait![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_TeamPlasmaWait, 0, 6, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_TeamPlasmaWait, 0, 6, 0
     VMJump L_0221
 
 L_0215:
     // "Team Plasma: Wait![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_TeamPlasmaWait, 0, 3, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_TeamPlasmaWait, 0, 3, 0
 
 L_0221:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0248
     // "No need to be suspicious![f000]븁\u0000\nThis uniform is just a disguise.\nI'm ex-Team Plasma![f000]븁\u0000\nWhat I am now is a spy, to guard against\nanything bad they might cook up.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_NoNeedSuspiciousUniform, 0, 6, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_NoNeedSuspiciousUniform, 0, 6, 0
     VMJump L_0254
 
 L_0248:
     // "No need to be suspicious![f000]븁\u0000\nThis uniform is just a disguise.\nI'm ex-Team Plasma![f000]븁\u0000\nWhat I am now is a spy, to guard against\nanything bad they might cook up.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_NoNeedSuspiciousUniform, 0, 3, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_NoNeedSuspiciousUniform, 0, 3, 0
 
 L_0254:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027B
     // "[f000]Ā\u0001\u0001: It must be a hard job,\nkeeping an eye on your former allies.[f000]븁\u0000\nSay, you don't know anything about a\nPurrloin stolen in Aspertia, do you?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_MustHardJobKeeping, 7, 5, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_MustHardJobKeeping, 7, 5, 0
     VMJump L_0287
 
 L_027B:
     // "[f000]Ā\u0001\u0001: It must be a hard job,\nkeeping an eye on your former allies.[f000]븁\u0000\nSay, you don't know anything about a\nPurrloin stolen in Aspertia, do you?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_MustHardJobKeeping, 7, 4, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_MustHardJobKeeping, 7, 4, 0
 
 L_0287:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02AE
     // "S-sorry, but I don't know\nanything about that...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_SSorryButDont, 0, 6, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_SSorryButDont, 0, 6, 0
     VMJump L_02BA
 
 L_02AE:
     // "S-sorry, but I don't know\nanything about that...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_SSorryButDont, 0, 3, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_SSorryButDont, 0, 3, 0
 
 L_02BA:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E1
     // "[f000]Ā\u0001\u0001: That's what I figured.[f000]븁\u0000\nI wouldn't expect someone from a\ngroup bent on world domination[f000]븀\u0000\nto be all that quick on the uptake.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_ThatsWhatFiguredWouldnt, 7, 5, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_ThatsWhatFiguredWouldnt, 7, 5, 0
     VMJump L_02ED
 
 L_02E1:
     // "[f000]Ā\u0001\u0001: That's what I figured.[f000]븁\u0000\nI wouldn't expect someone from a\ngroup bent on world domination[f000]븀\u0000\nto be all that quick on the uptake.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_ThatsWhatFiguredWouldnt, 7, 4, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_ThatsWhatFiguredWouldnt, 7, 4, 0
 
 L_02ED:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0322
-    ActorCmdExec 7, Movement_0408
+    ActorCommandExec 7, Movement_0408
     VMSleep 4
-    ActorCmdExec 255, Movement_0524
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0524
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     VMJump L_0338
 
 L_0322:
-    ActorCmdExec 7, Movement_03FC
+    ActorCommandExec 7, Movement_03FC
     VMSleep 16
-    ActorCmdExec 255, Movement_0514
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0514
+    ActorCommandWait
 
 L_0338:
     ActorDelete 7
@@ -241,31 +241,31 @@ L_0351:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0372
-    ActorCmdExec 255, Movement_0514
+    ActorCommandExec 255, Movement_0514
     VMJump L_037A
 
 L_0372:
-    ActorCmdExec 255, Movement_050C
+    ActorCommandExec 255, Movement_050C
 
 L_037A:
-    ActorCmdWait
-    ActorCmdExec 0, Movement_053C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 0, Movement_053C
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03AB
     // "Oh...[f000]븁\u0000\nBut I honestly wanted\nto save Pokémon..."
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_OhButHonestlyWanted, 0, 6, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_OhButHonestlyWanted, 0, 6, 0
     VMJump L_03B7
 
 L_03AB:
     // "Oh...[f000]븁\u0000\nBut I honestly wanted\nto save Pokémon..."
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_OhButHonestlyWanted, 0, 3, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_OhButHonestlyWanted, 0, 3, 0
 
 L_03B7:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40ff, 2
     WorkSetConst EVENT_WORK_0x4149, 1
     FlagSet EVENT_FLAG_0x040c
@@ -305,9 +305,9 @@ Script_1:
     ActorSetEyeToEye
     // "In order to reach the heart of\nthis ship, you need a password.[f000]븁\u0000\nPlease get the password from\nthe members of Team Plasma."
     // "In this ship, the Plasma Frigate,\nyou move around by using warp panels.[f000]븀\u0000\nLook sharp!"
-    ActorMsgVersioned 1024, PlasmaFrigate7_Text_OrderReachHeartShip, PlasmaFrigate7_Text_ShipPlasmaFrigateMove, 0, 0, 0
+    ActorMessageVersioned 1024, PlasmaFrigate7_Text_OrderReachHeartShip, PlasmaFrigate7_Text_ShipPlasmaFrigateMove, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -321,18 +321,18 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma has disbanded...[f000]븁\u0000\nAnd I finally just learned how to\nuse the warp panels to get around![f000]븁\u0000\nI'm so frustrated![f000]븁\u0000\nSo I'm going to stay here and use\nthe warp panels as much as I want!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_TeamPlasmaHasDisbanded, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_TeamPlasmaHasDisbanded, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_047B
 
 L_0467:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I just joined Team Plasma, and\nthey won't give me a Pokémon yet.[f000]븁\u0000\nBut even a guy like me has\nsomething useful to share.[f000]븁\u0000\nYou need the Plasma Card\nto enter the password!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_JustJoinedTeamPlasma, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_JustJoinedTeamPlasma, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_047B:
     FinishAllEvents
@@ -348,18 +348,18 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma has disbanded...[f000]븁\u0000\nAnd I finally just learned how to\nuse the warp panels to get around![f000]븁\u0000\nI'm so frustrated![f000]븁\u0000\nSo I'm going to stay here and use\nthe warp panels as much as I want!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_TeamPlasmaHasDisbanded, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_TeamPlasmaHasDisbanded, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_04C4
 
 L_04B0:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I can't remember how to use\nthe warp panels to get around.[f000]븀\u0000\nAnd they won't give me a Pokémon yet...[f000]븁\u0000\nBut even a guy like me has\nsomething useful to share.[f000]븁\u0000\nYou step on four switches\nto remove the barrier!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate7_Text_CantRememberHowUse, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate7_Text_CantRememberHowUse, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_04C4:
     FinishAllEvents

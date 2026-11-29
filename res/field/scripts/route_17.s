@@ -9,8 +9,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 17\nBeware of rapidly flowing water!"
-    MsgPlaceSign Route17_Text_Route17BewareRapidly, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route17_Text_Route17BewareRapidly, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

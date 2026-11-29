@@ -32,19 +32,19 @@ typedef enum {
     FUNFEST_MISSION_VERSION_BLACK2,
 } FunfestMissionVersion;
 
-static void FMissionLogFAppEntry_Clear(FMissionLogFAppEntry *entry);
-static void FMissionLogFApp_GiveMedals(LinkFestival *festival, FMissionAppResult *result, MedalBox *medalBox,
-                                       FunfestSave *funfest);
+static void FunfestMissionLogFAppEntry_Clear(FunfestMissionLogFAppEntry *entry);
+static void FunfestMissionLogFApp_GiveMedals(LinkFestival *festival, FunfestMissionAppResult *result,
+                                             MedalBox *medalBox, FunfestSave *funfest);
 
 // The part of a total above the first value adds to the reward at the rate of the second
-static const fx32 sFMissionLogFAppBonuses[][2] = {
+static const fx32 sFunfestMissionLogFAppBonuses[][2] = {
     { 100, FX32_CONST(0.05) }, { 30, FX32_CONST(0.1) }, { 20, FX32_CONST(0.2) },
     { 10, FX32_CONST(0.5) },   { 0, FX32_CONST(1) },
 };
 
-FMissionLogFApp *FMissionLogFApp_Create(HeapID heapId) {
-    FMissionLogFApp *accessor =
-        GFL_HeapAllocate(heapId, sizeof(FMissionLogFApp), TRUE, "fmission_log_accessor_fapp.c", 55);
+FunfestMissionLogFApp *FunfestMissionLogFApp_Create(HeapID heapId) {
+    FunfestMissionLogFApp *accessor =
+        GFL_HeapAllocate(heapId, sizeof(FunfestMissionLogFApp), TRUE, "fmission_log_accessor_fapp.c", 55);
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
@@ -54,7 +54,7 @@ FMissionLogFApp *FMissionLogFApp_Create(HeapID heapId) {
     return accessor;
 }
 
-void FMissionLogFApp_Free(FMissionLogFApp *accessor) {
+void FunfestMissionLogFApp_Free(FunfestMissionLogFApp *accessor) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
@@ -65,18 +65,18 @@ void FMissionLogFApp_Free(FMissionLogFApp *accessor) {
     GFL_HeapFree(accessor);
 }
 
-BOOL FMissionLogFApp_Read(const FunfestMissionLog *log, FMissionLogFApp *accessor) {
+BOOL FunfestMissionLogFApp_Read(const FunfestMissionLog *log, FunfestMissionLogFApp *accessor) {
     int i;
 
     accessor->count = 0;
     for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
-        FMissionLogFAppEntry_Clear(&accessor->entries[i]);
+        FunfestMissionLogFAppEntry_Clear(&accessor->entries[i]);
     }
     if (log->count == 0) {
         return FALSE;
     }
     for (i = log->count - 1; i >= 0; i--) {
-        FMissionLogFAppEntry *entry = &accessor->entries[accessor->count];
+        FunfestMissionLogFAppEntry *entry = &accessor->entries[accessor->count];
 
         entry->trainerId = log->entries[i].trainerId;
         entry->score = log->entries[i].score;
@@ -89,20 +89,20 @@ BOOL FMissionLogFApp_Read(const FunfestMissionLog *log, FMissionLogFApp *accesso
     return TRUE;
 }
 
-static void FMissionLogFAppEntry_Clear(FMissionLogFAppEntry *entry) {
+static void FunfestMissionLogFAppEntry_Clear(FunfestMissionLogFAppEntry *entry) {
     GFL_StringBufClear(entry->name);
     entry->trainerId = 0;
     entry->score = 0;
 }
 
-void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *result) {
+void FunfestMissionLogFApp_EndMission(LinkFestival *festival, FunfestMissionAppResult *result) {
     SaveControl *save = GameData_GetSaveControl(festival->gameData);
     FunfestSave *funfest = FunfestRecords_GetFromSave(save);
     EventWork *eventWork = GameData_GetEventWork(festival->gameData);
     MedalBox *medalBox = SaveControl_GetMedalBox(save);
     int players;
 
-    MI_CpuFill8(result, 0, sizeof(FMissionAppResult));
+    MI_CpuFill8(result, 0, sizeof(FunfestMissionAppResult));
     LinkFestival_SetState(festival, 4);
     result->cleared = LinkFestival_IsTargetReached(festival, &result->total);
     if (!festival->info->isSpecial) {
@@ -166,8 +166,8 @@ void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *resul
 
             sum = FX32_CONST(score);
             rest = result->total - score;
-            for (i = 0; i < NELEMS(sFMissionLogFAppBonuses); i++) {
-                const fx32 *bonus = sFMissionLogFAppBonuses[i];
+            for (i = 0; i < NELEMS(sFunfestMissionLogFAppBonuses); i++) {
+                const fx32 *bonus = sFunfestMissionLogFAppBonuses[i];
 
                 if (rest > bonus[BONUS_OVER]) {
                     int over = rest - bonus[BONUS_OVER];
@@ -228,12 +228,12 @@ void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *resul
             result->levels = HighLinkSave_AddBlackLevel(levels, gained);
         }
         FunfestRecords_SetLevelPoints(funfest, festival->info->isBlack, (u16)points);
-        FMissionLogFApp_GiveMedals(festival, result, medalBox, funfest);
+        FunfestMissionLogFApp_GiveMedals(festival, result, medalBox, funfest);
     }
 }
 
-static void FMissionLogFApp_GiveMedals(LinkFestival *festival, FMissionAppResult *result, MedalBox *medalBox,
-                                       FunfestSave *funfest) {
+static void FunfestMissionLogFApp_GiveMedals(LinkFestival *festival, FunfestMissionAppResult *result,
+                                             MedalBox *medalBox, FunfestSave *funfest) {
     if (result->total >= 100) {
         MedalBox_GiveMedal(medalBox, 223);
         if (result->total >= 1000) {

@@ -102,7 +102,7 @@ L_01B2:
     WorkSetConst 0x800b, 2
 
 L_01CA:
-    ActorSetGPos 0x8021, 0x8008, 0, 0x8009, 0x800a
+    ActorSetGPosition 0x8021, 0x8008, 0, 0x8009, 0x800a
     VMJump L_01F2
 
 L_01DC:
@@ -197,7 +197,7 @@ L_0353:
     WorkSetConst 0x800a, 0
 
 L_0365:
-    ActorSetGPos 0x8021, 0x8008, 0, 0x8009, 0x800a
+    ActorSetGPosition 0x8021, 0x8008, 0, 0x8009, 0x800a
     VMJump L_038D
 
 L_0377:
@@ -291,12 +291,12 @@ L_0475:
     VMJumpIf CMP_STACK, L_04C5
     WorkSetConst 0x8008, 58
     VMCall L_3151
-    YesNoWin 0x8022
+    YesNoWindow 0x8022
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04BF
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_0585
     VMReturn
 
@@ -370,7 +370,7 @@ L_05AA:
     VMJumpIf CMP_STACK, L_05D7
     WorkSetConst 0x8008, 59
     VMCall L_3151
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_2D3B
 
 L_05D7:
@@ -450,7 +450,7 @@ L_06FE:
     VMJump L_06A3
 
 L_0704:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_0708:
@@ -499,7 +499,7 @@ L_07CE:
     VMJump L_0724
 
 L_07D4:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8028, 0
     WorkSetConst 0x8027, 0
     VMReturn
@@ -635,7 +635,7 @@ L_09A5:
 L_09D6:
     WorkSetConst 0x8008, 56
     VMCall L_3151
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -645,7 +645,7 @@ L_09D6:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A1E
-    MsgWinCloseAll
+    MessageWindowCloseAll
     RTCallGlobal 2005
     VMCall L_28A4
     VMReturn
@@ -755,7 +755,7 @@ L_0BC7:
 
 L_0BDD:
     VMCall L_2E8B
-    MsgWinCloseAll
+    MessageWindowCloseAll
     Tool 335, 0, 0, 0
     Tool 359, 0, 0, 0
     Tool 316, 0, 0, 0
@@ -787,7 +787,7 @@ L_0C72:
 
 L_0C78:
     VMCall L_3151
-    YesNoWin 0x8022
+    YesNoWindow 0x8022
     VMStackPush 0x8022
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -796,7 +796,7 @@ L_0C78:
     VMReturn
 
 L_0C9D:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_31EA
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -872,7 +872,7 @@ L_0D7D:
     VMReturn
 
 L_0DD7:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     Tool 400, 0, 0, 0
     VMStackPush 0x8022
     VMStackPushConst 0
@@ -917,7 +917,7 @@ L_0E58:
 
 L_0E83:
     // "Communicating. Please stand by..."
-    SystemMsgAsync Global10330_Text_CommunicatingPleaseStandBy, 2
+    SystemMessageAsync Global10330_Text_CommunicatingPleaseStandBy, 2
     Tool 330, 1, 0, 0
     Tool 319, 0, 0, 0
     Tool 402, 9, 0, 32806
@@ -925,7 +925,7 @@ L_0E83:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0ECA
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -937,7 +937,7 @@ L_0ECA:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F01
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -949,7 +949,7 @@ L_0F01:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F38
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -959,15 +959,15 @@ L_0F38:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FA4
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8008, 64
     VMCall L_3151
-    MsgWinCloseAll
+    MessageWindowCloseAll
     // "Communicating. Please stand by..."
-    SystemMsgAsync Global10330_Text_CommunicatingPleaseStandBy, 2
+    SystemMessageAsync Global10330_Text_CommunicatingPleaseStandBy, 2
     VMSleep 15
     Tool 402, 10, 0, 32806
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -990,7 +990,7 @@ L_0FA4:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FDB
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -1002,7 +1002,7 @@ L_0FDB:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1012
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -1014,7 +1014,7 @@ L_1012:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1049
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -1024,7 +1024,7 @@ L_1049:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_1124
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8022
     VMStackPushConst 3
     VMStackCmp CMP_NE
@@ -1040,25 +1040,25 @@ L_1094:
     Tool 336, 1, 0, 32802
 
 L_109E:
-    WordSetPokeSpecies 0, 0x8022
+    WordSetPokemonSpecies 0, 0x8022
     WorkSetConst 0x8008, 62
     VMJump L_10D3
 
 L_10AF:
     Tool 336, 0, 0, 32802
-    WordSetPokeSpecies 0, 0x8022
+    WordSetPokemonSpecies 0, 0x8022
     Tool 336, 1, 0, 32802
-    WordSetPokeSpecies 1, 0x8022
+    WordSetPokemonSpecies 1, 0x8022
     WorkSetConst 0x8008, 63
 
 L_10D3:
     VMCall L_3151
-    MsgWinCloseAll
+    MessageWindowCloseAll
     // "Communicating. Please stand by..."
-    SystemMsgAsync Global10330_Text_CommunicatingPleaseStandBy, 2
+    SystemMessageAsync Global10330_Text_CommunicatingPleaseStandBy, 2
     VMSleep 15
     Tool 402, 8, 0, 32806
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1081,7 +1081,7 @@ L_1124:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_115B
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -1093,7 +1093,7 @@ L_115B:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1192
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -1105,7 +1105,7 @@ L_1192:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11C9
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -1117,7 +1117,7 @@ L_11C9:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1200
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -1137,7 +1137,7 @@ L_1231:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_125E
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -1159,7 +1159,7 @@ L_128B:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12B8
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
@@ -1170,23 +1170,23 @@ L_12B8:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12E5
-    SystemMsgClose
+    SystemMessageClose
     VMCall L_291B
     VMCall L_28C4
     VMReturn
 
 L_12E5:
-    SystemMsgClose
+    SystemMessageClose
     VMSleep 30
     Tool 4, 0, 0, 0
     VMCall L_1F07
     VMCall L_2D3B
     VMCall L_1DB2
     // "Communicating. Please stand by..."
-    SystemMsgAsync Global10330_Text_CommunicatingPleaseStandBy, 2
+    SystemMessageAsync Global10330_Text_CommunicatingPleaseStandBy, 2
     VMSleep 15
     Tool 402, 3, 0, 32806
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1367,7 +1367,7 @@ L_15B8:
     VMJumpIf CMP_STACK, L_1667
     WorkSetConst 0x8008, 35
     VMCall L_3151
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1378,12 +1378,12 @@ L_15B8:
 L_15FA:
     WorkSetConst 0x8008, 39
     VMCall L_3151
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1661
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4176, 1
     Tool 322, 0, 0, 0
     Tool 306, 0, 0, 0
@@ -1400,7 +1400,7 @@ L_1661:
     VMJump L_15B8
 
 L_1667:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     RecordAdd 48, 1
     JoinAvenueRecordActivity 2
     FunfestBGMReturn
@@ -1420,8 +1420,8 @@ Script_5:
     VMJumpIf CMP_STACK, L_1788
     WorkSetConst 0x8008, 40
     VMCall L_3151
-    YesNoWin 0x8010
-    MsgWinCloseAll
+    YesNoWindow 0x8010
+    MessageWindowCloseAll
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_NE
@@ -1451,12 +1451,12 @@ L_1738:
 L_173E:
     Tool 4, 0, 0, 0
     // "Saving...\nDon't turn off the power."
-    SystemMsg Global10330_Text_SavingDontTurnOff, 2
+    SystemMessage Global10330_Text_SavingDontTurnOff, 2
     SaveDataWrite 0x8010
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8008, 42
     VMCall L_3151
-    MsgWinCloseAll
+    MessageWindowCloseAll
     BroadcastGameBeacon 6, 0, 0
     RecordAdd 48, 1
     JoinAvenueRecordActivity 2
@@ -1518,16 +1518,16 @@ Script_8:
     WordSetNumber 0, 0x8022, 2
     WorkSetConst 0x8008, 87
     VMCall L_3151
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_1877:
     Tool 100, 1, 0, 0
 
 L_1881:
     // "Saving...\nDon't turn off the power."
-    SystemMsg Global10330_Text_SavingDontTurnOff_2, 2
+    SystemMessage Global10330_Text_SavingDontTurnOff_2, 2
     SaveDataWrite 0x8010
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 4
     VMStackCmp CMP_EQ
@@ -1539,8 +1539,8 @@ L_1881:
     VMJumpIf CMP_STACK, L_190F
     WorkSetConst 0x8008, 101
     VMCall L_3151
-    YesNoWin 0x8022
-    MsgWinCloseAll
+    YesNoWindow 0x8022
+    MessageWindowCloseAll
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1552,7 +1552,7 @@ L_1881:
     VMJumpIf CMP_STACK, L_190F
     WorkSetConst 0x8008, 59
     VMCall L_3151
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_2D3B
 
 L_190F:
@@ -1709,7 +1709,7 @@ L_1B35:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1B56
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_1B56:
     WorkSetConst 0x802f, 0
@@ -1956,7 +1956,7 @@ L_1EC7:
 
 L_1ED3:
     VMCall L_3151
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_1EDD:
@@ -2005,15 +2005,15 @@ Movement_1F54:
 L_1F5C:
     VMCall L_2D49
     WorkGet 0x8021, 0x8010
-    ActorGetGPos 255, 0x8008, 0x8009
+    ActorGetGPosition 255, 0x8008, 0x8009
     WorkCmpConst 0x8009, 14
     VMJumpIf CMP_EQ, L_1F83
     VMJump L_1F9B
 
 L_1F83:
-    ActorCmdExec 255, Movement_1F44
-    ActorCmdExec 0x8021, Movement_1F3C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1F44
+    ActorCommandExec 0x8021, Movement_1F3C
+    ActorCommandWait
     VMJump L_1FF1
 
 L_1F9B:
@@ -2022,9 +2022,9 @@ L_1F9B:
     VMJump L_1FC6
 
 L_1FAE:
-    ActorCmdExec 255, Movement_1F3C
-    ActorCmdExec 0x8021, Movement_1F44
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1F3C
+    ActorCommandExec 0x8021, Movement_1F44
+    ActorCommandWait
     VMJump L_1FF1
 
 L_1FC6:
@@ -2033,9 +2033,9 @@ L_1FC6:
     VMJump L_1FF1
 
 L_1FD9:
-    ActorCmdExec 255, Movement_1FF4
-    ActorCmdExec 0x8021, Movement_1F44
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1FF4
+    ActorCommandExec 0x8021, Movement_1F44
+    ActorCommandWait
     VMJump L_1FF1
 
 L_1FF1:
@@ -2049,7 +2049,7 @@ Movement_1FF4:
 L_1FFC:
     VMCall L_2D49
     WorkGet 0x8021, 0x8010
-    ActorGetGPos 255, 0x8008, 0x8009
+    ActorGetGPosition 255, 0x8008, 0x8009
     VMStackPush 0x8009
     VMStackPushConst 14
     VMStackCmp CMP_EQ
@@ -2058,9 +2058,9 @@ L_1FFC:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_2045
-    ActorCmdExec 255, Movement_2048
-    ActorCmdExec 0x8021, Movement_1F4C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2048
+    ActorCommandExec 0x8021, Movement_1F4C
+    ActorCommandWait
 
 L_2045:
     VMReturn
@@ -2074,14 +2074,14 @@ L_2050:
     VMCall L_2E47
     WorkGet 0x8021, 0x8010
     VMCall L_2EE0
-    ActorSetGPos 0x8021, 2, 1, 12, 3
+    ActorSetGPosition 0x8021, 2, 1, 12, 3
     VMCall L_317D
     WorkCmpConst 0x800a, 0
     VMJumpIf CMP_EQ, L_2087
     VMJump L_2095
 
 L_2087:
-    ActorCmdExec 0x8021, Movement_219C
+    ActorCommandExec 0x8021, Movement_219C
     VMJump L_20DF
 
 L_2095:
@@ -2090,7 +2090,7 @@ L_2095:
     VMJump L_20B6
 
 L_20A8:
-    ActorCmdExec 0x8021, Movement_21AC
+    ActorCommandExec 0x8021, Movement_21AC
     VMJump L_20DF
 
 L_20B6:
@@ -2099,20 +2099,20 @@ L_20B6:
     VMJump L_20D7
 
 L_20C9:
-    ActorCmdExec 0x8021, Movement_21BC
+    ActorCommandExec 0x8021, Movement_21BC
     VMJump L_20DF
 
 L_20D7:
-    ActorCmdExec 0x8021, Movement_21CC
+    ActorCommandExec 0x8021, Movement_21CC
 
 L_20DF:
-    ActorCmdWait
+    ActorCommandWait
     WorkCmpConst 0x800a, 0
     VMJumpIf CMP_EQ, L_20F4
     VMJump L_2102
 
 L_20F4:
-    ActorCmdExec 255, Movement_1F4C
+    ActorCommandExec 255, Movement_1F4C
     VMJump L_214C
 
 L_2102:
@@ -2121,7 +2121,7 @@ L_2102:
     VMJump L_2123
 
 L_2115:
-    ActorCmdExec 255, Movement_1F4C
+    ActorCommandExec 255, Movement_1F4C
     VMJump L_214C
 
 L_2123:
@@ -2130,14 +2130,14 @@ L_2123:
     VMJump L_2144
 
 L_2136:
-    ActorCmdExec 255, Movement_1F4C
+    ActorCommandExec 255, Movement_1F4C
     VMJump L_214C
 
 L_2144:
-    ActorCmdExec 255, Movement_1F44
+    ActorCommandExec 255, Movement_1F44
 
 L_214C:
-    ActorCmdWait
+    ActorCommandWait
     Tool 16, 0, 0, 32784
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -2189,7 +2189,7 @@ L_21E0:
     VMJump L_2207
 
 L_21F9:
-    ActorCmdExec 255, Movement_1F44
+    ActorCommandExec 255, Movement_1F44
     VMJump L_2251
 
 L_2207:
@@ -2198,7 +2198,7 @@ L_2207:
     VMJump L_2228
 
 L_221A:
-    ActorCmdExec 255, Movement_1F3C
+    ActorCommandExec 255, Movement_1F3C
     VMJump L_2251
 
 L_2228:
@@ -2207,14 +2207,14 @@ L_2228:
     VMJump L_2249
 
 L_223B:
-    ActorCmdExec 255, Movement_1F54
+    ActorCommandExec 255, Movement_1F54
     VMJump L_2251
 
 L_2249:
-    ActorCmdExec 255, Movement_1F4C
+    ActorCommandExec 255, Movement_1F4C
 
 L_2251:
-    ActorCmdWait
+    ActorCommandWait
     VMReturn
     VMCall L_317D
     VMCall L_2D49
@@ -2224,7 +2224,7 @@ L_2251:
     VMJump L_2288
 
 L_227A:
-    ActorCmdExec 255, Movement_1F44
+    ActorCommandExec 255, Movement_1F44
     VMJump L_22D2
 
 L_2288:
@@ -2233,7 +2233,7 @@ L_2288:
     VMJump L_22A9
 
 L_229B:
-    ActorCmdExec 255, Movement_1F3C
+    ActorCommandExec 255, Movement_1F3C
     VMJump L_22D2
 
 L_22A9:
@@ -2242,14 +2242,14 @@ L_22A9:
     VMJump L_22CA
 
 L_22BC:
-    ActorCmdExec 255, Movement_1F54
+    ActorCommandExec 255, Movement_1F54
     VMJump L_22D2
 
 L_22CA:
-    ActorCmdExec 255, Movement_1F4C
+    ActorCommandExec 255, Movement_1F4C
 
 L_22D2:
-    ActorCmdWait
+    ActorCommandWait
     VMReturn
     VMCall L_2E47
     WorkGet 0x8021, 0x8010
@@ -2259,7 +2259,7 @@ L_22D2:
     VMJump L_2309
 
 L_22FB:
-    ActorCmdExec 0x8021, Movement_2364
+    ActorCommandExec 0x8021, Movement_2364
     VMJump L_2353
 
 L_2309:
@@ -2268,7 +2268,7 @@ L_2309:
     VMJump L_232A
 
 L_231C:
-    ActorCmdExec 0x8021, Movement_2378
+    ActorCommandExec 0x8021, Movement_2378
     VMJump L_2353
 
 L_232A:
@@ -2277,14 +2277,14 @@ L_232A:
     VMJump L_234B
 
 L_233D:
-    ActorCmdExec 0x8021, Movement_238C
+    ActorCommandExec 0x8021, Movement_238C
     VMJump L_2353
 
 L_234B:
-    ActorCmdExec 0x8021, Movement_23A0
+    ActorCommandExec 0x8021, Movement_23A0
 
 L_2353:
-    ActorCmdWait
+    ActorCommandWait
     VMCall L_2F21
     VMCall L_21E0
     VMReturn
@@ -2352,13 +2352,13 @@ L_242E:
     VMJump L_2482
 
 L_2451:
-    ActorCmdExec 0x8030, Movement_2578
-    ActorCmdExec 255, Movement_25CC
+    ActorCommandExec 0x8030, Movement_2578
+    ActorCommandExec 255, Movement_25CC
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_247C
-    ActorCmdExec 0x8031, Movement_2648
+    ActorCommandExec 0x8031, Movement_2648
 
 L_247C:
     VMJump L_254B
@@ -2369,13 +2369,13 @@ L_2482:
     VMJump L_24C6
 
 L_2495:
-    ActorCmdExec 0x8030, Movement_2584
-    ActorCmdExec 255, Movement_25E4
+    ActorCommandExec 0x8030, Movement_2584
+    ActorCommandExec 255, Movement_25E4
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_24C0
-    ActorCmdExec 0x8031, Movement_266C
+    ActorCommandExec 0x8031, Movement_266C
 
 L_24C0:
     VMJump L_254B
@@ -2386,13 +2386,13 @@ L_24C6:
     VMJump L_250A
 
 L_24D9:
-    ActorCmdExec 0x8030, Movement_2590
-    ActorCmdExec 255, Movement_25FC
+    ActorCommandExec 0x8030, Movement_2590
+    ActorCommandExec 255, Movement_25FC
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2504
-    ActorCmdExec 0x8031, Movement_2690
+    ActorCommandExec 0x8031, Movement_2690
 
 L_2504:
     VMJump L_254B
@@ -2402,17 +2402,17 @@ L_250A:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2533
-    ActorCmdExec 0x8030, Movement_259C
-    ActorCmdExec 255, Movement_2610
+    ActorCommandExec 0x8030, Movement_259C
+    ActorCommandExec 255, Movement_2610
     VMJump L_254B
 
 L_2533:
-    ActorCmdExec 0x8030, Movement_25B4
-    ActorCmdExec 255, Movement_2630
-    ActorCmdExec 0x8031, Movement_26AC
+    ActorCommandExec 0x8030, Movement_25B4
+    ActorCommandExec 255, Movement_2630
+    ActorCommandExec 0x8031, Movement_26AC
 
 L_254B:
-    ActorCmdWait
+    ActorCommandWait
     Tool 19, 3, 0, 0
     SEPlay SEQ_SE_BDEMO_01
     VMSleep 20
@@ -2554,7 +2554,7 @@ L_26D0:
 
 L_2715:
     Tool 23, 255, 0, 0
-    ActorSetGPos 255, 16, 0, 13, 1
+    ActorSetGPosition 255, 16, 0, 13, 1
     Tool 13, 255, 1, 0
     VMStackPush 0x8024
     VMStackPushConst 1
@@ -2564,44 +2564,44 @@ L_2715:
     WorkGet 0x8033, 0x8010
     VMCall L_2EE0
     Tool 13, 0x8033, 1, 0
-    ActorSetGPos 0x8033, 16, 0, 13, 1
+    ActorSetGPosition 0x8033, 16, 0, 13, 1
     Tool 23, 0x8033, 0, 0
 
 L_277A:
     VMCall L_2D49
     WorkGet 0x8032, 0x8010
-    ActorCmdExec 0x8032, Movement_2834
-    ActorCmdWait
+    ActorCommandExec 0x8032, Movement_2834
+    ActorCommandWait
     FadeInBlackQ
     FadeWait
     VMSleep 30
-    ActorCmdExec 0x8032, Movement_283C
-    ActorCmdExec 255, Movement_2854
+    ActorCommandExec 0x8032, Movement_283C
+    ActorCommandExec 255, Movement_2854
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_27C3
-    ActorCmdExec 0x8033, Movement_2870
+    ActorCommandExec 0x8033, Movement_2870
 
 L_27C3:
-    ActorCmdWait
+    ActorCommandWait
     Tool 24, 255, 0, 0
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2824
     Tool 24, 0x8033, 0, 0
-    ActorCmdExec 255, Movement_1F4C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1F4C
+    ActorCommandWait
     WorkSetConst 0x8008, 95
     WorkSetConst 0x8009, 96
     VMCall L_2E8B
-    MsgWinCloseAll
-    ActorCmdExec 0x8033, Movement_2890
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 0x8033, Movement_2890
+    ActorCommandWait
     VMCall L_2F21
-    ActorCmdExec 255, Movement_1F54
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1F54
+    ActorCommandWait
 
 L_2824:
     WorkSetConst 0x8033, 0
@@ -2652,7 +2652,7 @@ L_28A4:
     WorkSetConst 0x8008, 46
     VMCall L_3151
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FreeWork
     VMCall L_1FFC
     VMReturn
@@ -2690,7 +2690,7 @@ L_292D:
     Tool 0, 0, 0, 32800
     WorkSetConst 0x8008, 45
     VMCall L_3151
-    MsgWinCloseAll
+    MessageWindowCloseAll
     Tool 7, 0, 0, 32784
     VMStackPush 0x8020
     VMStackPushConst 4
@@ -2711,7 +2711,7 @@ L_292D:
     WorkSetConst 0x8008, 87
     VMCall L_3151
     ABKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_29BD:
     VMCall L_1EDD
@@ -2724,20 +2724,20 @@ L_29C9:
 L_29D1:
     FadeOutBlackQ
     FadeWait
-    ActorCmdWait
+    ActorCommandWait
     MapChangeCore ZONE_BATTLE_SUBWAY, 7, 0, 4, 0
     VMReturn
 
 L_29E5:
     // "Please select the Pokémon you wish\nto enter.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10330_Text_PleaseSelectPokemonWish, 0x8008, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Global10330_Text_PleaseSelectPokemonWish, 0x8008, 2, 0
+    MessageWindowCloseAll
     Tool 356, 0, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2A12
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
 
 L_2A12:
     Tool 300, 0, 0, 0
@@ -2938,9 +2938,9 @@ L_2D29:
 
 L_2D3B:
     // "Saving...\nDon't turn off the power."
-    SystemMsg Global10330_Text_SavingDontTurnOff_3, 2
+    SystemMessage Global10330_Text_SavingDontTurnOff_3, 2
     SaveDataWrite 0x8022
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_2D49:
@@ -3055,7 +3055,7 @@ L_2E8B:
 L_2EBA:
     VMCall L_2E47
     WorkGet 0x8038, 0x8010
-    ActorMsg MSGFILE_SCRIPT, 0x8023, 0x8038, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8023, 0x8038, 2, 0
     WorkSetConst 0x8038, 0
     WorkSetConst 0x8037, 0
     VMReturn
@@ -3232,12 +3232,12 @@ L_3151:
     WorkGet 0x8023, 0x8008
     VMCall L_2D49
     WorkGet 0x803a, 0x8010
-    ActorMsg MSGFILE_SCRIPT, 0x8023, 0x803a, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8023, 0x803a, 2, 0
     WorkSetConst 0x803a, 0
     VMReturn
 
 L_317D:
-    ActorGetGPos 255, 0x8008, 0x8009
+    ActorGetGPosition 255, 0x8008, 0x8009
     VMStackPush 0x8008
     VMStackPushConst 12
     VMStackCmp CMP_EQ
@@ -3355,7 +3355,7 @@ Script_18:
     WorkGet 0x803b, 0x8008
     // "What kinds of Pokémon\nshould I enter?"
     // "What kinds of Pokémon\nshould I enter?"
-    ActorMsgGendered 1024, Global10330_Text_WhatKindsPokemonShould_2, Global10330_Text_WhatKindsPokemonShould, 0x803b, 2, 0
+    ActorMessageGendered 1024, Global10330_Text_WhatKindsPokemonShould_2, Global10330_Text_WhatKindsPokemonShould, 0x803b, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 0, 32784
     ListMenuAdd 71, 65535, 0
     ListMenuAdd 72, 65535, 1
@@ -3369,7 +3369,7 @@ L_333E:
     Tool 314, 0, 0, 0
     // "OK. I'll focus on Attack!\nLet's show them we are the best pair![f000]븁\u0000"
     // "OK.\nI'll focus on Attack![f000]븁\u0000"
-    ActorMsgGendered 1024, Global10330_Text_OkIllFocusAttack_2, Global10330_Text_OkIllFocusAttack, 0x803b, 2, 0
+    ActorMessageGendered 1024, Global10330_Text_OkIllFocusAttack_2, Global10330_Text_OkIllFocusAttack, 0x803b, 2, 0
     WorkSetConst 0x8010, 1
     VMJump L_33B7
 
@@ -3382,7 +3382,7 @@ L_3375:
     Tool 314, 1, 0, 0
     // "OK. I'll focus on Defense!\nLet's show them we are the best pair![f000]븁\u0000"
     // "OK.\nI'll focus on Defense![f000]븁\u0000"
-    ActorMsgGendered 1024, Global10330_Text_OkIllFocusDefense_2, Global10330_Text_OkIllFocusDefense, 0x803b, 2, 0
+    ActorMessageGendered 1024, Global10330_Text_OkIllFocusDefense_2, Global10330_Text_OkIllFocusDefense, 0x803b, 2, 0
     WorkSetConst 0x8010, 1
     VMJump L_33B7
 
@@ -3390,11 +3390,11 @@ L_3399:
     Tool 314, 2, 0, 0
     // "OK. I'll focus on a balance between\nAttack and Defense.[f000]븀\u0000\nLet's show them we are the best pair![f000]븁\u0000"
     // "OK. I'll focus on a balance between\nAttack and Defense![f000]븁\u0000"
-    ActorMsgGendered 1024, Global10330_Text_OkIllFocusBalance_2, Global10330_Text_OkIllFocusBalance, 0x803b, 2, 0
+    ActorMessageGendered 1024, Global10330_Text_OkIllFocusBalance_2, Global10330_Text_OkIllFocusBalance, 0x803b, 2, 0
     WorkSetConst 0x8010, 1
 
 L_33B7:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -3422,21 +3422,21 @@ L_3416:
     Tool 336, 1, 0, 32802
 
 L_3420:
-    WordSetPokeSpecies 0, 0x8022
+    WordSetPokemonSpecies 0, 0x8022
     // "Both Trainers have chosen the\nPokémon [f000]ā\u0001\u0000.[f000]븁\u0000\nPlease confer with the other Trainer\nand choose different Pokémon.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10330_Text_BothTrainersHaveChosen, 0x8008, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10330_Text_BothTrainersHaveChosen, 0x8008, 2, 0
     VMJump L_3461
 
 L_3437:
     Tool 336, 0, 0, 32802
-    WordSetPokeSpecies 0, 0x8022
+    WordSetPokemonSpecies 0, 0x8022
     Tool 336, 1, 0, 32802
-    WordSetPokeSpecies 1, 0x8022
+    WordSetPokemonSpecies 1, 0x8022
     // "Both Trainers have chosen the Pokémon\n[f000]ā\u0001\u0000 and [f000]ā\u0001\u0001.[f000]븁\u0000\nPlease confer with the other Trainer\nand choose different Pokémon.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10330_Text_BothTrainersHaveChosen_2, 0x8008, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10330_Text_BothTrainersHaveChosen_2, 0x8008, 2, 0
 
 L_3461:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     RTEndGlobal
     VMReturn
 
@@ -3467,8 +3467,8 @@ L_34A7:
     WorkSetConst 0x803c, 0
     WorkGet 0x803c, 0x8008
     WorkSetConst 0x8023, 109
-    ActorMsg MSGFILE_SCRIPT, 0x8023, 0, 2, 0
-    YesNoWin 0x8022
+    ActorMessage MSGFILE_SCRIPT, 0x8023, 0, 2, 0
+    YesNoWindow 0x8022
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -3485,7 +3485,7 @@ L_34E8:
     WorkSetConst 0x8023, 112
 
 L_3507:
-    ActorMsg MSGFILE_SCRIPT, 0x8023, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8023, 0, 2, 0
     VMStackPush 0x8023
     VMStackPushConst 111
     VMStackCmp CMP_EQ
@@ -3493,7 +3493,7 @@ L_3507:
     LastKeyWait
 
 L_3528:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -3505,7 +3505,7 @@ L_3528:
     MapChangeCore ZONE_ANVILLE_TOWN, 22, 0, 54, 2
     FadeInBlackQ
     FadeWait
-    CallPlaceNameDisp
+    CallPlaceNameDisplay
     VMJump L_3569
 
 L_3563:
@@ -3517,14 +3517,14 @@ L_3569:
 
 L_3571:
     Tool 23, 255, 0, 0
-    PlayerGetDir 0x8010
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_3592
     VMJump L_35A8
 
 L_3592:
-    ActorCmdExec 0, Movement_2584
-    ActorCmdExec 255, Movement_25E4
+    ActorCommandExec 0, Movement_2584
+    ActorCommandExec 255, Movement_25E4
     VMJump L_360A
 
 L_35A8:
@@ -3533,8 +3533,8 @@ L_35A8:
     VMJump L_35D1
 
 L_35BB:
-    ActorCmdExec 0, Movement_2578
-    ActorCmdExec 255, Movement_25CC
+    ActorCommandExec 0, Movement_2578
+    ActorCommandExec 255, Movement_25CC
     VMJump L_360A
 
 L_35D1:
@@ -3543,16 +3543,16 @@ L_35D1:
     VMJump L_35FA
 
 L_35E4:
-    ActorCmdExec 0, Movement_259C
-    ActorCmdExec 255, Movement_2610
+    ActorCommandExec 0, Movement_259C
+    ActorCommandExec 255, Movement_2610
     VMJump L_360A
 
 L_35FA:
-    ActorCmdExec 0, Movement_2590
-    ActorCmdExec 255, Movement_25FC
+    ActorCommandExec 0, Movement_2590
+    ActorCommandExec 255, Movement_25FC
 
 L_360A:
-    ActorCmdWait
+    ActorCommandWait
     Tool 19, 3, 0, 0
     SEPlay SEQ_SE_BDEMO_01
     VMSleep 20
@@ -3564,16 +3564,16 @@ Script_13:
     WorkSetConst 0x803d, 0
     WorkSetConst 0x803d, 0
     Tool 23, 255, 0, 0
-    ActorSetGPos 255, 16, 0, 13, 1
+    ActorSetGPosition 255, 16, 0, 13, 1
     Tool 13, 255, 1, 0
-    ActorCmdExec 0x803d, Movement_2834
-    ActorCmdWait
+    ActorCommandExec 0x803d, Movement_2834
+    ActorCommandWait
     FadeInBlackQ
     FadeWait
     VMSleep 30
-    ActorCmdExec 0x803d, Movement_283C
-    ActorCmdExec 255, Movement_2854
-    ActorCmdWait
+    ActorCommandExec 0x803d, Movement_283C
+    ActorCommandExec 255, Movement_2854
+    ActorCommandWait
     Tool 24, 255, 0, 0
     RTEndGlobal
     WorkSetConst 0x803d, 0

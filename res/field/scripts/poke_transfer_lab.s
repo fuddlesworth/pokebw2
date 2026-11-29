@@ -13,8 +13,8 @@ Script_2:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_003F
-    ActorSetGPos 0, 10, 6, 4, 0
-    ActorSetGPos 1, 10, 0, 20, 1
+    ActorSetGPosition 0, 10, 6, 4, 0
+    ActorSetGPosition 1, 10, 0, 20, 1
 
 L_003F:
     VMHalt

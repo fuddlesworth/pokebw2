@@ -76,8 +76,8 @@ Script_1:
 
 Script_2:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_2BA0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2BA0
+    ActorCommandWait
     VMCall L_242D
     VMCall L_2611
     ChangeRoom 0, 8, 7
@@ -90,8 +90,8 @@ Script_2:
 
 Script_3:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_2BAC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2BAC
+    ActorCommandWait
     VMCall L_242D
     ChangeRoom 1, 8, 7
     VMCall L_247B
@@ -103,8 +103,8 @@ Script_3:
 
 Script_4:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_2BC4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2BC4
+    ActorCommandWait
     VMCall L_242D
     ChangeRoom 2, 8, 7
     VMCall L_247B
@@ -116,8 +116,8 @@ Script_4:
 
 Script_5:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_2BB8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2BB8
+    ActorCommandWait
     VMCall L_242D
     ChangeRoom 3, 8, 7
     VMCall L_247B
@@ -149,12 +149,12 @@ L_0243:
 
 L_025B:
     CallDoorEvent 0, 1
-    ActorCmdExec 255, Movement_2B90
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2B90
+    ActorCommandWait
     CallDoorEvent 0, 0
     EvCameraWait
     // "Where would you like to go to?"
-    SystemMsg Global10735_Text_WhereWouldLikeGo, 2
+    SystemMessage Global10735_Text_WhereWouldLikeGo, 2
     GetFloorInArea 0x8035
     GetArea 0x8021
     BlackTower_GetInfo 0, 0x8021, 0x8033
@@ -202,7 +202,7 @@ L_032E:
     ListMenuAdd 136, 65535, 240
     ListMenuAdd 137, 65535, 255
     ListMenuShow
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x802f
     VMStackPushConst 65534
     VMStackCmp CMP_NE
@@ -259,9 +259,9 @@ L_043B:
 
 L_0457:
     // "If you return to the lobby, you will\nquit your challenge of this area.[f000]븁\u0000\nWould you like to return to the lobby?[f000]븁\u0000"
-    SystemMsg Global10735_Text_IfReturnLobbyWill, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage Global10735_Text_IfReturnLobbyWill, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -288,8 +288,8 @@ L_04BF:
 
 L_04E3:
     CallDoorEvent 0, 1
-    ActorCmdExec 255, Movement_2C00
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2C00
+    ActorCommandWait
     EvCameraMoveToDefault 20
     CallDoorEvent 0, 0
     EvCameraWait
@@ -301,8 +301,8 @@ L_0503:
 
 L_0509:
     CallDoorEvent 0, 1
-    ActorCmdExec 255, Movement_2C00
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2C00
+    ActorCommandWait
     EvCameraMoveToDefault 20
     CallDoorEvent 0, 0
     EvCameraWait
@@ -348,12 +348,12 @@ L_0586:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05BB
     // "Welcome![f000]븁\u0000\nThis is Unova's Challenge--\nthe Black Tower![f000]븁\u0000\nPlease, let me know what you would\nlike to do."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_WelcomeUnovasChallengeBlack, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_WelcomeUnovasChallengeBlack, 0x8011, 4, 0
     VMJump L_05C7
 
 L_05BB:
     // "Hey! Welcome! Welcome![f000]븁\u0000\nThis is Unova's Challenge--\nthe White Treehollow![f000]븁\u0000\nWhat would you like to do today?"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_HeyWelcomeWelcomeUnovas, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_HeyWelcomeWelcomeUnovas, 0x8011, 4, 0
 
 L_05C7:
     ListMenuAnchorTopRight 31, 1, 0, 1, 32823
@@ -376,16 +376,16 @@ L_0610:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0644
     // "This facility was made to provide a\nplace where Trainers could come to[f000]븀\u0000\nfocus on training.[f000]븁\u0000\nInside, you will find many other\nTrainers who also came to this facility[f000]븀\u0000\nto challenge themselves.[f000]븁\u0000\nWhen you run into another Trainer,\nthey will surely challenge you to[f000]븀\u0000\na battle.[f000]븁\u0000\nDefeat all of the Trainers that block\nyour way to complete an area.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_FacilityMadeProvidePlace, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_FacilityMadeProvidePlace, 0x8011, 4, 0
     // "In order to complete an area, you must\nfind the Boss Trainer of the area and[f000]븀\u0000\ndefeat him or her in battle.[f000]븁\u0000\nBy defeating the Boss Trainer, you can\nadvance on to the next area.[f000]븁\u0000\nIf you'd like, you can simply battle with\nother Trainers to improve your skills.[f000]븁\u0000\nYou can also focus on finding the Boss\nTrainer to complete the area.[f000]븁\u0000\nSo how about it? Would you like to\nchallenge yourself and find out just[f000]븀\u0000\nhow strong you really are?[f000]븁\u0000\nA word of warning: once you enter the\nfacility, usage of items inside your[f000]븀\u0000\nBag is prohibited.[f000]븁\u0000\nWe thank you for your cooperation.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_OrderCompleteAreaMust, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_OrderCompleteAreaMust, 0x8011, 4, 0
     VMJump L_065C
 
 L_0644:
     // "This facility was made so that you\nTrainers can come and train to your[f000]븀\u0000\nheart's content.[f000]븁\u0000\nInside, you'll find lots of other\nTrainers who also came here to[f000]븀\u0000\nchallenge themselves.[f000]븁\u0000\nWhen you run into another Trainer,\nthey'll surely challenge you to a battle.[f000]븁\u0000\nDefeat all of the Trainers that are in\nyour way to complete an area.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_FacilityMadeTrainersCan, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_FacilityMadeTrainersCan, 0x8011, 4, 0
     // "If you want to complete an area, you've\ngot to find and defeat the Boss Trainer[f000]븀\u0000\nof that area.[f000]븁\u0000\nBy defeating the Boss Trainer, you can\nadvance on to the next area.[f000]븁\u0000\nIf you want, you can simply battle with\nother Trainers to improve your skills.[f000]븁\u0000\nYou can also focus on finding the Boss\nTrainer to complete the area.[f000]븁\u0000\nWell, what are you waiting for? Get in\nthere and test your strength![f000]븁\u0000\nThere's a ton of powerful\nTrainers inside![f000]븁\u0000\nOh yeah! Once you're inside, you can't\nuse any of the items in your Bag.[f000]븀\u0000\nDon't you forget it![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_IfWantCompleteArea, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_IfWantCompleteArea, 0x8011, 4, 0
 
 L_065C:
     WorkSetConst 0x8010, 1
@@ -402,12 +402,12 @@ L_067B:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06A0
     // "Which area would you like to challenge?"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_WhichAreaWouldLike, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_WhichAreaWouldLike, 0x8011, 4, 0
     VMJump L_06AC
 
 L_06A0:
     // "Which area do you want to challenge?"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_WhichAreaWantChallenge, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_WhichAreaWantChallenge, 0x8011, 4, 0
 
 L_06AC:
     VMCall L_075B
@@ -425,16 +425,16 @@ L_06D1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06F6
     // "Thank you. Please come again."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8011, 4, 0
     VMJump L_0702
 
 L_06F6:
     // "You come back, now."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8011, 4, 0
 
 L_0702:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8010, 0
     VMJump L_0712
 
@@ -447,16 +447,16 @@ L_0718:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_073D
     // "Thank you. Please come again."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8011, 4, 0
     VMJump L_0749
 
 L_073D:
     // "You come back, now."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8011, 4, 0
 
 L_0749:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8010, 0
 
 L_0753:
@@ -508,15 +508,15 @@ L_07DD:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_082F
     // "Would you like to challenge this area?"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_WouldLikeChallengeArea, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_WouldLikeChallengeArea, 0x8011, 4, 0
     VMJump L_083B
 
 L_082F:
     // "Do you want to challenge this area?"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_WantChallengeArea, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_WantChallengeArea, 0x8011, 4, 0
 
 L_083B:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -538,15 +538,15 @@ L_087B:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08A0
     // "We will recover your Pokémon before\nyou begin your challenge."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_WeWillRecoverPokemon, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_WeWillRecoverPokemon, 0x8011, 4, 0
     VMJump L_08AC
 
 L_08A0:
     // "We'll recover your Pokémon before\nyou start your challenge."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_WellRecoverPokemonBefore, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_WellRecoverPokemonBefore, 0x8011, 4, 0
 
 L_08AC:
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_SE_RECOVERY
     MEWait
     VMStackPush 0x8020
@@ -554,27 +554,27 @@ L_08AC:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08D9
     // "Are you all ready to go?\nGood luck to you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_AllReadyGoGood, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_AllReadyGoGood, 0x8011, 4, 0
     VMJump L_08E5
 
 L_08D9:
     // "You look all ready to go!\nBest of luck in there![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_LookAllReadyGo, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_LookAllReadyGo, 0x8011, 4, 0
 
 L_08E5:
-    ActorMsgClose
+    ActorMessageClose
     VMStackPush 0x8022
     VMStackPushConst 5
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0908
-    ActorCmdExec 0x8011, Movement_2B44
+    ActorCommandExec 0x8011, Movement_2B44
     VMJump L_0910
 
 L_0908:
-    ActorCmdExec 0x8011, Movement_2B30
+    ActorCommandExec 0x8011, Movement_2B30
 
 L_0910:
-    ActorCmdWait
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     VMStackPush 0x8020
@@ -610,14 +610,14 @@ L_09C1:
     VMStackPushConst 5
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_09E2
-    ActorCmdExec 255, Movement_2B70
+    ActorCommandExec 255, Movement_2B70
     VMJump L_09EA
 
 L_09E2:
-    ActorCmdExec 255, Movement_2B80
+    ActorCommandExec 255, Movement_2B80
 
 L_09EA:
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8022
     VMStackPushConst 5
     VMStackCmp CMP_LT
@@ -629,8 +629,8 @@ L_0A0B:
     CallDoorEvent 1, 1
 
 L_0A11:
-    ActorCmdExec 255, Movement_2B90
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2B90
+    ActorCommandWait
     EvCameraWait
     VMStackPush 0x8022
     VMStackPushConst 5
@@ -696,16 +696,16 @@ L_0B37:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B60
     // "Thank you. Please come again."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8011, 4, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0B70
 
 L_0B60:
     // "You come back, now."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8011, 4, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0B70:
     VMJump L_0BAF
@@ -716,16 +716,16 @@ L_0B76:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B9F
     // "Thank you. Please come again."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8011, 4, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0BAF
 
 L_0B9F:
     // "You come back, now."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8011, 4, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0BAF:
     WorkSetConst 0x803b, 0
@@ -836,27 +836,27 @@ L_0DAD:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCmdExec 255, Movement_2C00
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2C00
+    ActorCommandWait
     VMStackPush 0x8021
     VMStackPushConst 5
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0DF8
     CallDoorEvent 0, 0
-    ActorCmdExec 0x8023, Movement_2B44
-    ActorCmdExec 255, Movement_2BD0
-    ActorCmdWait
-    ActorCmdExec 0x8023, Movement_2B58
-    ActorCmdWait
+    ActorCommandExec 0x8023, Movement_2B44
+    ActorCommandExec 255, Movement_2BD0
+    ActorCommandWait
+    ActorCommandExec 0x8023, Movement_2B58
+    ActorCommandWait
     VMJump L_0E1A
 
 L_0DF8:
     CallDoorEvent 1, 0
-    ActorCmdExec 0x8023, Movement_2B30
-    ActorCmdExec 255, Movement_2BE8
-    ActorCmdWait
-    ActorCmdExec 0x8023, Movement_2B64
-    ActorCmdWait
+    ActorCommandExec 0x8023, Movement_2B30
+    ActorCommandExec 255, Movement_2BE8
+    ActorCommandWait
+    ActorCommandExec 0x8023, Movement_2B64
+    ActorCommandWait
 
 L_0E1A:
     IsInChallenge 0x803d
@@ -969,30 +969,30 @@ L_0F7F:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_101D
     // "[f000]Ā\u0001\u0000! Excuse me![f000]븁\u0000\nWe keep this a secret from the general\npublic, but this facility contains some[f000]븀\u0000\nvery special areas.[f000]븁\u0000\nAreas 6 and beyond are these\nspecial areas![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ExcuseWeKeepSecret, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ExcuseWeKeepSecret, 0x8023, 2, 0
     EvCameraMoveTo 9688, 0, 0xed000, 0xb5000, 0, 0x39000, 30
     // "Did you notice this elevator?[f000]븁\u0000\nRide this elevator if you want to\nchallenge Areas 6 and beyond.[f000]븁\u0000\nBut, be careful! Areas 6 and beyond\nare outside of our administration.[f000]븁\u0000\nWe don't actually know what kind of\nTrainers are in there...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_DidNoticeElevatorRide, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_DidNoticeElevatorRide, 0x8023, 2, 0
     // "Furthermore, it's rumored that Areas 6\nand beyond contain more floors per[f000]븀\u0000\narea than the earlier areas.[f000]븁\u0000\nIf you can't find the Trainer you're\nlooking for, try a different floor.[f000]븁\u0000\nJust use the elevator to move between\nthe floors of an area.[f000]븁\u0000\nAnyway, if you're thinking about\nchallenging Areas 6 and beyond, make[f000]븀\u0000\nsure you've trained your Pokémon[f000]븀\u0000\nsufficiently and are fully prepared![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_FurthermoreItsRumoredAreas, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_FurthermoreItsRumoredAreas, 0x8023, 2, 0
     // "Thank you. Please come again."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 4, 0
     VMJump L_1065
 
 L_101D:
     // "Hey! [f000]Ā\u0001\u0000![f000]븁\u0000\nI'm letting you in on a secret here, but\nthis facility actually contains some very[f000]븀\u0000\nspecial areas.[f000]븁\u0000\nI'm talking about Areas 6 and beyond![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_HeyImLettingSecret, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_HeyImLettingSecret, 0x8023, 2, 0
     EvCameraMoveTo 9688, 0, 0xed000, 0xb5000, 0, 0x39000, 30
     // "Did you ever wonder about this elevator?[f000]븁\u0000\nTake a ride on it if you want to\nchallenge Areas 6 and beyond.[f000]븁\u0000\nBut, be careful! Areas 6 and beyond\nare outside of our administration.[f000]븁\u0000\nWe don't actually know what kind of\nTrainers are in there...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_DidEverWonderAbout, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_DidEverWonderAbout, 0x8023, 2, 0
     // "Furthermore, it's rumored that Areas 6\nand beyond contain more floors per[f000]븀\u0000\narea than the earlier areas.[f000]븁\u0000\nIf you can't find the Trainer you're\nlooking for, try a different floor.[f000]븁\u0000\nJust use the elevator to move between\nthe floors of an area.[f000]븁\u0000\nAnyway, if you're thinking about\nchallenging Areas 6 and beyond, make[f000]븀\u0000\nsure you've trained your Pokémon[f000]븀\u0000\nsufficiently and are fully prepared![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_FurthermoreItsRumoredAreas_2, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_FurthermoreItsRumoredAreas_2, 0x8023, 2, 0
     // "You come back, now."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 4, 0
 
 L_1065:
-    MsgWaitAdvance
-    ActorMsgClose
+    MessageWaitAdvance
+    ActorMessageClose
     EvCameraWait
     CallMachineEvent
     EvCameraMoveToDefault 20
@@ -1050,16 +1050,16 @@ L_1103:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_112E
     // "Thank you. Please come again."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 2, 0
     VMJump L_113A
 
 L_112E:
     // "You come back, now."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 2, 0
 
 L_113A:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_113E:
     EvCameraRebind
@@ -1083,12 +1083,12 @@ L_1148:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_119E
     // "Excuse me, [f000]Ā\u0001\u0000.\nYou've decided to quit, then?[f000]븁\u0000\nI am quite sorry about this, but I'm\nafraid I have to take back the prize[f000]븀\u0000\nmoney you won during your challenge.[f000]븁\u0000\nThe total amount comes to $[f000]Ȇ\u0001\u0001.[f000]븁\u0000\nI wish you better luck next time!"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ExcuseYouveDecidedQuit, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ExcuseYouveDecidedQuit, 0x8023, 4, 0
     VMJump L_11AA
 
 L_119E:
     // "Hey! [f000]Ā\u0001\u0000!\nYou quit, eh?[f000]븁\u0000\nI'm sorry it's got to be like this, but\nI have to take back the prize money[f000]븀\u0000\nyou won during your challenge.[f000]븁\u0000\nThe total comes out to $[f000]Ȇ\u0001\u0001.[f000]븁\u0000\nBetter luck next time, huh?"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_HeyQuitEhIm, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_HeyQuitEhIm, 0x8023, 4, 0
 
 L_11AA:
     VMJump L_11E1
@@ -1099,12 +1099,12 @@ L_11B0:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11D5
     // "So, you've decided to quit, [f000]Ā\u0001\u0000?[f000]븁\u0000\nToo bad, but better luck next time!"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_YouveDecidedQuitToo, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_YouveDecidedQuitToo, 0x8023, 4, 0
     VMJump L_11E1
 
 L_11D5:
     // "[f000]Ā\u0001\u0000! You quit?[f000]븁\u0000\nToo bad, but better luck next time!"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_QuitTooBadBut, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_QuitTooBadBut, 0x8023, 4, 0
 
 L_11E1:
     VMJump L_1218
@@ -1115,21 +1115,21 @@ L_11E7:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_120C
     // "[f000]Ā\u0001\u0000! Excuse me!\nAre you OK?[f000]븁\u0000\nIt's too bad things didn't work out,\nbut better luck next time!"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ExcuseOkItsToo, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ExcuseOkItsToo, 0x8023, 4, 0
     VMJump L_1218
 
 L_120C:
     // "Hey! [f000]Ā\u0001\u0000!\nYou OK?[f000]븁\u0000\nIt's too bad things didn't work out,\nbut better luck next time!"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_HeyOkItsToo, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_HeyOkItsToo, 0x8023, 4, 0
 
 L_1218:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_121C:
     SetInChallenge 0
     PedometerEnd
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     WorkSetConst 0x803d, 0
     WorkSetConst 0x803c, 0
     FinishAllEvents
@@ -1203,24 +1203,24 @@ L_1366:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_13B5
     // "[f000]봂\u0000Black Tower\n[f000]봂\u0000Area [f000]ȁ\u0001\u0000: [f000]ȁ\u0001\u0001F"
-    SystemMsg Global10735_Text_BlackTowerAreaF, 2
+    SystemMessage Global10735_Text_BlackTowerAreaF, 2
     VMJump L_13BB
 
 L_13B5:
     // "[f000]봂\u0000White Treehollow\n[f000]봂\u0000Area [f000]ȁ\u0001\u0000: B[f000]ȁ\u0001\u0001"
-    SystemMsg Global10735_Text_WhiteTreehollowAreaB, 2
+    SystemMessage Global10735_Text_WhiteTreehollowAreaB, 2
 
 L_13BB:
     VMCall L_26B6
     SEWait
-    SystemMsgClose
+    SystemMessageClose
     EvCameraMoveToDefault 20
     CallDoorEvent 0, 1
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCmdExec 255, Movement_2C00
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2C00
+    ActorCommandWait
     CallDoorEvent 0, 0
     WorkSetConst 0x803f, 0
     WorkSetConst 0x803e, 0
@@ -1257,7 +1257,7 @@ Script_11:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1482
     VMCall L_158F
-    ActorMsgClose
+    ActorMessageClose
     VMCall L_2A2E
 
 L_1482:
@@ -1318,19 +1318,19 @@ L_14EE:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1553
     // "Hey, newcomer. You finally made it.\nI've been waiting for you.[f000]븁\u0000\nYou know what you have to do to\nopen that gate, right?[f000]븁\u0000\nLet's get this started, then!\nI'll determine whether you have the[f000]븀\u0000\nstrength to face the Boss Trainer[f000]븀\u0000\nor not![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_HeyNewcomerFinallyMade, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_HeyNewcomerFinallyMade, 0x8011, 0, 0
     VMJump L_155F
 
 L_1553:
     // "Hey, newcomer. You finally made it.\nI've been waiting for you.[f000]븁\u0000\nYou know what you have to do to\nopen that gate, right?[f000]븁\u0000\nLet's get this started, then!\nI'll determine whether you have the[f000]븀\u0000\nstrength to face the Boss Trainer[f000]븀\u0000\nor not![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_HeyNewcomerFinallyMade_2, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_HeyNewcomerFinallyMade_2, 0x8011, 0, 0
 
 L_155F:
     VMJump L_1577
 
 L_1565:
     GetNpcScriptByResult 1, 0x8031
-    ActorMsg MSGFILE_SCRIPT, 0x8031, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8031, 0x8011, 0, 0
 
 L_1577:
     VMJump L_1585
@@ -1339,7 +1339,7 @@ L_157D:
     TrainerSayMessage 0x8026, TRAINER_NONE, 0x8011
 
 L_1585:
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8040, 0
     VMReturn
 
@@ -1358,19 +1358,19 @@ L_158F:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_15E1
     // "I lost! You're pretty good![f000]븁\u0000\nWith that kind of strength, you\nshould be OK![f000]븁\u0000\nI'll open the gate for you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_LostYourePrettyGood, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_LostYourePrettyGood, 0x8011, 0, 0
     VMJump L_15ED
 
 L_15E1:
     // "I lost...\nYou're pretty good, you know?[f000]븁\u0000\nWith that kind of strength, you\nshould be OK![f000]븁\u0000\nI'll open the gate for you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_LostYourePrettyGood_2, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_LostYourePrettyGood_2, 0x8011, 0, 0
 
 L_15ED:
     VMJump L_1605
 
 L_15F3:
     GetNpcScriptByResult 0, 0x8031
-    ActorMsg MSGFILE_SCRIPT, 0x8031, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8031, 0x8011, 0, 0
 
 L_1605:
     WorkSetConst 0x8041, 0
@@ -1406,7 +1406,7 @@ Script_10:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_169E
     VMCall L_158F
-    ActorMsgClose
+    ActorMessageClose
     VMCall L_2A2E
 
 L_169E:
@@ -1500,14 +1500,14 @@ L_17DA:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_17FF
-    ActorMsg MSGFILE_SCRIPT, 0x8044, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8044, 0, 2, 0
     VMJump L_180B
 
 L_17FF:
-    ActorMsg MSGFILE_SCRIPT, 0x8044, 1, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8044, 1, 2, 0
 
 L_180B:
-    ActorMsgClose
+    ActorMessageClose
     CallTrainerBattle 0x8046, 0, 2
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1520,31 +1520,31 @@ L_180B:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1859
-    ActorMsg MSGFILE_SCRIPT, 0x8045, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8045, 0, 2, 0
     VMJump L_1865
 
 L_1859:
-    ActorMsg MSGFILE_SCRIPT, 0x8045, 1, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8045, 1, 2, 0
 
 L_1865:
-    ActorMsgClose
+    ActorMessageClose
     SetInChallenge 1
-    PlayerGetGPos 0x8047, 0x8048
+    PlayerGetGPosition 0x8047, 0x8048
     VMStackPush 0x8048
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_18BF
-    ActorCmdExec 255, Movement_2CAC
+    ActorCommandExec 255, Movement_2CAC
     VMSleep 8
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_18B1
-    ActorCmdExec 0, Movement_2CEC
+    ActorCommandExec 0, Movement_2CEC
     VMJump L_18B9
 
 L_18B1:
-    ActorCmdExec 1, Movement_2CEC
+    ActorCommandExec 1, Movement_2CEC
 
 L_18B9:
     VMJump L_190D
@@ -1560,18 +1560,18 @@ L_18BF:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1905
-    ActorCmdExec 0, Movement_2CD8
+    ActorCommandExec 0, Movement_2CD8
     VMJump L_190D
 
 L_1905:
-    ActorCmdExec 1, Movement_2CD8
+    ActorCommandExec 1, Movement_2CD8
 
 L_190D:
-    ActorCmdWait
+    ActorCommandWait
     ActorWalkRoute 255, 6, 14, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_2BAC
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_2BAC
+    ActorCommandWait
     VMCall L_242D
     ChangeRoom 4, 8, 7
     RTReserveScript 10742
@@ -1599,28 +1599,28 @@ Script_14:
     WorkSetConst 0x8049, 0
     GetVersion 0x8020
     GetArea 0x8021
-    ActorCmdExec 255, Movement_2CA4
-    ActorCmdWait
-    ActorCmdExec 255, Movement_2C10
-    ActorCmdWait
-    ActorCmdExec 251, Movement_2C08
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2CA4
+    ActorCommandWait
+    ActorCommandExec 255, Movement_2C10
+    ActorCommandWait
+    ActorCommandExec 251, Movement_2C08
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_19DA
     WorkSetConst 0x8049, 140
     WorkAdd 0x8049, 0x8021
-    ActorMsg MSGFILE_SCRIPT, 0x8049, 251, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8049, 251, 2, 0
     VMJump L_19F2
 
 L_19DA:
     WorkSetConst 0x8049, 146
     WorkAdd 0x8049, 0x8021
-    ActorMsg MSGFILE_SCRIPT, 0x8049, 251, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8049, 251, 2, 0
 
 L_19F2:
-    ActorMsgClose
+    ActorMessageClose
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1632,7 +1632,7 @@ L_1A1B:
     ActorWalkRoute 251, 14, 7, 4, 8, 1
 
 L_1A29:
-    ActorCmdWait
+    ActorCommandWait
     ActorDelete 251
     VMCall L_242D
     SEWait
@@ -1646,59 +1646,59 @@ Script_13:
     WorkSetConst 0x804a, 0
     GetVersion 0x8020
     GetArea 0x8021
-    ActorCmdExec 255, Movement_2CA4
-    ActorCmdWait
-    ActorCmdExec 255, Movement_2C10
-    ActorCmdWait
-    ActorCmdExec 251, Movement_2C08
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2CA4
+    ActorCommandWait
+    ActorCommandExec 255, Movement_2C10
+    ActorCommandWait
+    ActorCommandExec 251, Movement_2C08
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1AA2
     WorkSetConst 0x804a, 140
     WorkAdd 0x804a, 0x8021
-    ActorMsg MSGFILE_SCRIPT, 0x804a, 251, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x804a, 251, 2, 0
     VMJump L_1ABA
 
 L_1AA2:
     WorkSetConst 0x804a, 146
     WorkAdd 0x804a, 0x8021
-    ActorMsg MSGFILE_SCRIPT, 0x804a, 251, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x804a, 251, 2, 0
 
 L_1ABA:
-    ActorMsgClose
+    ActorMessageClose
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1ADD
-    ActorCmdExec 255, Movement_2C18
+    ActorCommandExec 255, Movement_2C18
     VMJump L_1AE5
 
 L_1ADD:
-    ActorCmdExec 255, Movement_2C30
+    ActorCommandExec 255, Movement_2C30
 
 L_1AE5:
-    ActorCmdWait
+    ActorCommandWait
     ActorWalkRoute 251, 6, 2, 4, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     CallDoorEvent 0, 1
-    ActorCmdExec 251, Movement_2C4C
-    ActorCmdWait
+    ActorCommandExec 251, Movement_2C4C
+    ActorCommandWait
     CallDoorEvent 0, 0
     ActorDelete 251
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1B32
-    ActorCmdExec 255, Movement_2C5C
+    ActorCommandExec 255, Movement_2C5C
     VMJump L_1B3A
 
 L_1B32:
-    ActorCmdExec 255, Movement_2C6C
+    ActorCommandExec 255, Movement_2C6C
 
 L_1B3A:
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x804a, 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -1707,13 +1707,13 @@ L_1B3A:
 Script_15:
     ActorsPauseAll
     GetVersion 0x8020
-    ActorCmdExec 255, Movement_2CB4
+    ActorCommandExec 255, Movement_2CB4
     ActorWalkRoute 251, 6, 1, 4, 8, 1
-    ActorCmdWait
-    ActorCmdExec 255, Movement_2C10
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_2C10
+    ActorCommandWait
     ActorWalkRoute 251, 3, 7, 4, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -1725,12 +1725,12 @@ L_1B9F:
     WorkSetConst 0x8031, 156
 
 L_1BA5:
-    ActorMsg MSGFILE_SCRIPT, 0x8031, 251, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8031, 251, 2, 0
+    ActorMessageClose
     ActorWalkRoute 251, 6, 0, 4, 8, 0
-    ActorCmdWait
-    ActorCmdExec 251, Movement_2C8C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_2C8C
+    ActorCommandWait
     ActorDelete 251
     VMCall L_242D
     SEWait
@@ -1741,12 +1741,12 @@ L_1BA5:
 Script_16:
     ActorsPauseAll
     GetVersion 0x8020
-    ActorCmdExec 255, Movement_2CB4
-    ActorCmdWait
-    ActorCmdExec 255, Movement_2C10
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2CB4
+    ActorCommandWait
+    ActorCommandExec 255, Movement_2C10
+    ActorCommandWait
     ActorWalkRoute 251, 3, 7, 4, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -1758,12 +1758,12 @@ L_1C28:
     WorkSetConst 0x8031, 155
 
 L_1C2E:
-    ActorMsg MSGFILE_SCRIPT, 0x8031, 251, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8031, 251, 2, 0
+    ActorMessageClose
     ActorWalkRoute 251, 6, 13, 4, 8, 0
-    ActorCmdWait
-    ActorCmdExec 251, Movement_2C94
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_2C94
+    ActorCommandWait
     ActorDelete 251
     VMCall L_242D
     SEWait
@@ -1775,12 +1775,12 @@ Script_17:
     ActorsPauseAll
     GetVersion 0x8020
     ActorWalkRoute 251, 1, 7, 0, 8, 0
-    ActorCmdExec 255, Movement_2CA4
-    ActorCmdWait
-    ActorCmdExec 255, Movement_2C10
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2CA4
+    ActorCommandWait
+    ActorCommandExec 255, Movement_2C10
+    ActorCommandWait
     ActorWalkRoute 251, 6, 4, 0, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -1792,12 +1792,12 @@ L_1CBF:
     WorkSetConst 0x8031, 157
 
 L_1CC5:
-    ActorMsg MSGFILE_SCRIPT, 0x8031, 251, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8031, 251, 2, 0
+    ActorMessageClose
     ActorWalkRoute 251, 0, 7, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 251, Movement_2CBC
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_2CBC
+    ActorCommandWait
     ActorDelete 251
     VMCall L_242D
     SEWait
@@ -1808,10 +1808,10 @@ L_1CC5:
 Script_18:
     ActorsPauseAll
     GetVersion 0x8020
-    ActorCmdExec 255, Movement_2C10
-    ActorCmdWait
-    ActorCmdExec 255, Movement_2C84
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2C10
+    ActorCommandWait
+    ActorCommandExec 255, Movement_2C84
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -1823,7 +1823,7 @@ L_1D40:
     ActorWalkRoute 0, 6, 10, 4, 8, 1
 
 L_1D4E:
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -1839,33 +1839,33 @@ L_1D75:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1D9A
-    ActorMsg MSGFILE_SCRIPT, 0x8031, 1, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8031, 1, 2, 0
     VMJump L_1DA6
 
 L_1D9A:
-    ActorMsg MSGFILE_SCRIPT, 0x8031, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8031, 0, 2, 0
 
 L_1DA6:
-    ActorCmdWait
-    ActorMsgClose
+    ActorCommandWait
+    ActorMessageClose
     ActorWalkRoute 255, 7, 11, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 255, Movement_2BC4
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_2BC4
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1DE5
-    ActorCmdExec 1, Movement_2C9C
+    ActorCommandExec 1, Movement_2C9C
     VMJump L_1DED
 
 L_1DE5:
-    ActorCmdExec 0, Movement_2C9C
+    ActorCommandExec 0, Movement_2C9C
 
 L_1DED:
     VMSleep 5
-    ActorCmdExec 255, Movement_2CC4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_2CC4
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -1880,9 +1880,9 @@ L_1E1C:
     VMCall L_242D
     SEWait
     ActorWalkRoute 255, 6, 11, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 255, Movement_2BA0
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_2BA0
+    ActorCommandWait
     FlagSet EVENT_FLAG_0x0352
     FlagSet EVENT_FLAG_0x0353
     FinishAllEvents
@@ -2087,32 +2087,32 @@ L_216E:
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_21EA
-    ActorMsg MSGFILE_SCRIPT, 0x804b, 0x8011, 2, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, 0x804b, 0x8011, 2, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_21D4
-    ActorMsgClose
+    ActorMessageClose
     VMCall L_2A0C
-    ActorMsg MSGFILE_SCRIPT, 0x804d, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x804d, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     SetSpecialTrainerFlag 0x8026, 1
     VMJump L_21E4
 
 L_21D4:
-    ActorMsg MSGFILE_SCRIPT, 0x804c, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x804c, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_21E4:
     VMJump L_21FA
 
 L_21EA:
-    ActorMsg MSGFILE_SCRIPT, 0x804d, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x804d, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_21FA:
     WorkSetConst 0x804e, 0
@@ -2136,15 +2136,15 @@ L_2214:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_226F
     // "[f000]Ā\u0001\u0000! Excuse me![f000]븁\u0000\nCongratulations on completing Area [f000]ȁ\u0001\u0001![f000]븁\u0000\nPlease accept this prize in honor of\nyour accomplishment![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ExcuseCongratulationsCompletingArea, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ExcuseCongratulationsCompletingArea, 0x8023, 2, 0
     VMJump L_227B
 
 L_226F:
     // "Hey! [f000]Ā\u0001\u0000![f000]븁\u0000\nLooks like you completed Area [f000]ȁ\u0001\u0001![f000]븁\u0000\nHere's a prize to commemorate\nyour success![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_HeyLooksLikeCompleted, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_HeyLooksLikeCompleted, 0x8023, 2, 0
 
 L_227B:
-    ActorMsgClose
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 0x804f
@@ -2185,24 +2185,24 @@ L_22F5:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_235A
     // "[f000]Ā\u0001\u0000! Excuse me![f000]븁\u0000\n...All of the areas? Can that be true?[f000]븁\u0000\nIncredible!\nCongratulations![f000]븁\u0000\nTo commemorate your conquering the\nareas, please accept this prize![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ExcuseAllAreasCan, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ExcuseAllAreasCan, 0x8023, 2, 0
+    ActorMessageClose
     VMCall L_22AB
     // "Please continue aiming to become\nthe top Trainer in the land! Good luck![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_PleaseContinueAimingBecome, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_PleaseContinueAimingBecome, 0x8023, 2, 0
     // "Thank you. Please come again."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 4, 0
     VMJump L_2386
 
 L_235A:
     // "Hey! [f000]Ā\u0001\u0000![f000]븁\u0000\n...All of the areas? Can that be true?[f000]븁\u0000\nYou sure know how to impress!\nCongratulations![f000]븁\u0000\nTo commemorate your conquering the\nareas, please accept this prize![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_HeyAllAreasCan, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_HeyAllAreasCan, 0x8023, 2, 0
+    ActorMessageClose
     VMCall L_22AB
     // "Don't get complacent, though![f000]븁\u0000\nKeep on aiming to become the top Trainer\nin the land![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_DontGetComplacentThough, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_DontGetComplacentThough, 0x8023, 2, 0
     // "You come back, now."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 4, 0
 
 L_2386:
     VMJump L_23C3
@@ -2214,16 +2214,16 @@ L_238C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_23B7
     // "Thank you. Please come again."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 2, 0
     VMJump L_23C3
 
 L_23B7:
     // "You come back, now."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 2, 0
 
 L_23C3:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_23C9:
@@ -2236,20 +2236,20 @@ L_23C9:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_240F
     // "In addition, you will now be able to\nchallenge Area [f000]ȁ\u0001\u0000![f000]븁\u0000\nWe look forward to your continued\nsuccess in future challenges.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_AdditionWillNowAble, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_AdditionWillNowAble, 0x8023, 2, 0
     // "Thank you. Please come again."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ThankPleaseComeAgain, 0x8023, 4, 0
     VMJump L_2427
 
 L_240F:
     // "Oh yeah, you can also challenge\nArea [f000]ȁ\u0001\u0000 now![f000]븁\u0000\nGood luck in your future challenges.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_OhYeahCanAlso, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_OhYeahCanAlso, 0x8023, 2, 0
     // "You come back, now."
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_ComeBackNow, 0x8023, 4, 0
 
 L_2427:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_242D:
@@ -2452,7 +2452,7 @@ L_26DD:
     VMJump L_2746
 
 L_273B:
-    WordSetPokeSpeciesWithArticle 1, 521
+    WordSetPokemonSpeciesWithArticle 1, 521
     VMJump L_2854
 
 L_2746:
@@ -2461,7 +2461,7 @@ L_2746:
     VMJump L_2764
 
 L_2759:
-    WordSetPokeSpeciesWithArticle 1, 505
+    WordSetPokemonSpeciesWithArticle 1, 505
     VMJump L_2854
 
 L_2764:
@@ -2470,7 +2470,7 @@ L_2764:
     VMJump L_2782
 
 L_2777:
-    WordSetPokeSpeciesWithArticle 1, 626
+    WordSetPokemonSpeciesWithArticle 1, 626
     VMJump L_2854
 
 L_2782:
@@ -2479,7 +2479,7 @@ L_2782:
     VMJump L_27A0
 
 L_2795:
-    WordSetPokeSpeciesWithArticle 1, 526
+    WordSetPokemonSpeciesWithArticle 1, 526
     VMJump L_2854
 
 L_27A0:
@@ -2488,7 +2488,7 @@ L_27A0:
     VMJump L_27BE
 
 L_27B3:
-    WordSetPokeSpeciesWithArticle 1, 437
+    WordSetPokemonSpeciesWithArticle 1, 437
     VMJump L_2854
 
 L_27BE:
@@ -2497,7 +2497,7 @@ L_27BE:
     VMJump L_27DC
 
 L_27D1:
-    WordSetPokeSpeciesWithArticle 1, 474
+    WordSetPokemonSpeciesWithArticle 1, 474
     VMJump L_2854
 
 L_27DC:
@@ -2506,7 +2506,7 @@ L_27DC:
     VMJump L_27FA
 
 L_27EF:
-    WordSetPokeSpeciesWithArticle 1, 130
+    WordSetPokemonSpeciesWithArticle 1, 130
     VMJump L_2854
 
 L_27FA:
@@ -2515,7 +2515,7 @@ L_27FA:
     VMJump L_2818
 
 L_280D:
-    WordSetPokeSpeciesWithArticle 1, 392
+    WordSetPokemonSpeciesWithArticle 1, 392
     VMJump L_2854
 
 L_2818:
@@ -2524,7 +2524,7 @@ L_2818:
     VMJump L_2836
 
 L_282B:
-    WordSetPokeSpeciesWithArticle 1, 635
+    WordSetPokemonSpeciesWithArticle 1, 635
     VMJump L_2854
 
 L_2836:
@@ -2533,7 +2533,7 @@ L_2836:
     VMJump L_2854
 
 L_2849:
-    WordSetPokeSpeciesWithArticle 1, 381
+    WordSetPokemonSpeciesWithArticle 1, 381
     VMJump L_2854
 
 L_2854:
@@ -2545,7 +2545,7 @@ L_285A:
     VMJump L_2878
 
 L_286D:
-    WordSetPokeSpeciesWithArticle 1, 505
+    WordSetPokemonSpeciesWithArticle 1, 505
     VMJump L_2986
 
 L_2878:
@@ -2554,7 +2554,7 @@ L_2878:
     VMJump L_2896
 
 L_288B:
-    WordSetPokeSpeciesWithArticle 1, 521
+    WordSetPokemonSpeciesWithArticle 1, 521
     VMJump L_2986
 
 L_2896:
@@ -2563,7 +2563,7 @@ L_2896:
     VMJump L_28B4
 
 L_28A9:
-    WordSetPokeSpeciesWithArticle 1, 508
+    WordSetPokemonSpeciesWithArticle 1, 508
     VMJump L_2986
 
 L_28B4:
@@ -2572,7 +2572,7 @@ L_28B4:
     VMJump L_28D2
 
 L_28C7:
-    WordSetPokeSpeciesWithArticle 1, 560
+    WordSetPokemonSpeciesWithArticle 1, 560
     VMJump L_2986
 
 L_28D2:
@@ -2581,7 +2581,7 @@ L_28D2:
     VMJump L_28F0
 
 L_28E5:
-    WordSetPokeSpeciesWithArticle 1, 344
+    WordSetPokemonSpeciesWithArticle 1, 344
     VMJump L_2986
 
 L_28F0:
@@ -2590,7 +2590,7 @@ L_28F0:
     VMJump L_290E
 
 L_2903:
-    WordSetPokeSpeciesWithArticle 1, 468
+    WordSetPokemonSpeciesWithArticle 1, 468
     VMJump L_2986
 
 L_290E:
@@ -2599,7 +2599,7 @@ L_290E:
     VMJump L_292C
 
 L_2921:
-    WordSetPokeSpeciesWithArticle 1, 350
+    WordSetPokemonSpeciesWithArticle 1, 350
     VMJump L_2986
 
 L_292C:
@@ -2608,7 +2608,7 @@ L_292C:
     VMJump L_294A
 
 L_293F:
-    WordSetPokeSpeciesWithArticle 1, 389
+    WordSetPokemonSpeciesWithArticle 1, 389
     VMJump L_2986
 
 L_294A:
@@ -2617,7 +2617,7 @@ L_294A:
     VMJump L_2968
 
 L_295D:
-    WordSetPokeSpeciesWithArticle 1, 373
+    WordSetPokemonSpeciesWithArticle 1, 373
     VMJump L_2986
 
 L_2968:
@@ -2626,7 +2626,7 @@ L_2968:
     VMJump L_2986
 
 L_297B:
-    WordSetPokeSpeciesWithArticle 1, 380
+    WordSetPokemonSpeciesWithArticle 1, 380
     VMJump L_2986
 
 L_2986:
@@ -2644,22 +2644,22 @@ L_2986:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_29D6
     // "The real battle awaits you.[f000]븁\u0000\nThe Boss Trainer is the strongest\nTrainer in this area.[f000]븁\u0000\nThe Boss Trainer is to the west\nof here.[f000]븁\u0000\nGo through the gate, and give it\nyour best!"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_RealBattleAwaitsBoss, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_RealBattleAwaitsBoss, 0x8011, 2, 0
     VMJump L_29E2
 
 L_29D6:
     // "The real battle awaits you.[f000]븁\u0000\nThe Boss Trainer is the strongest\nTrainer in this area.[f000]븁\u0000\nThe Boss Trainer is to the west\nof here.[f000]븁\u0000\nGo through the gate, and give it\nyour best!"
-    ActorMsg MSGFILE_SCRIPT, Global10735_Text_RealBattleAwaitsBoss_2, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10735_Text_RealBattleAwaitsBoss_2, 0x8011, 2, 0
 
 L_29E2:
     VMJump L_29F4
 
 L_29E8:
-    ActorMsg MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x802a, 0x8011, 2, 0
 
 L_29F4:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8057, 0
     WorkSetConst 0x8056, 0
     WorkSetConst 0x8055, 0
@@ -2668,7 +2668,7 @@ L_29F4:
 L_2A0C:
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2

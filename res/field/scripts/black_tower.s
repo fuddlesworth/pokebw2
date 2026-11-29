@@ -15,9 +15,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "What? That Trainer named Benga is\nAlder's grandson?[f000]븁\u0000\nI should ask Alder in Floccesy Town\nto train me, too."
-    ParentActorMsg MSGFILE_SCRIPT, BlackTower_Text_WhatTrainerNamedBenga, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BlackTower_Text_WhatTrainerNamedBenga, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -46,9 +46,9 @@ L_0080:
     WorkSetConst 0x8021, 2
 
 L_0086:
-    ParentActorMsg MSGFILE_SCRIPT, 0x8021, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8021, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -77,9 +77,9 @@ L_00E4:
     WorkSetConst 0x8021, 5
 
 L_00EA:
-    ParentActorMsg MSGFILE_SCRIPT, 0x8021, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8021, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

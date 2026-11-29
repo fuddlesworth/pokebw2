@@ -23,9 +23,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I heard there was a legendary Pokémon\nin Mistralton Cave..."
-    ParentActorMsg MSGFILE_SCRIPT, MistraltonCave_Text_HeardThereLegendaryPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, MistraltonCave_Text_HeardThereLegendaryPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

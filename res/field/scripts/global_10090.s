@@ -22,7 +22,7 @@ Script_1:
     PokecenPCOpen
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 booted up the PC.[f000]븁\u0000"
-    SystemMsg Global10090_Text_BootedUpPc, 2
+    SystemMessage Global10090_Text_BootedUpPc, 2
 
 L_005F:
     VMStackPush 0x8020
@@ -30,7 +30,7 @@ L_005F:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0226
     // "Which PC should be accessed?"
-    SystemMsg Global10090_Text_WhichPcShouldAccessed, 2
+    SystemMessage Global10090_Text_WhichPcShouldAccessed, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32804
     VMStackPush 0x8025
     VMStackPushConst 0
@@ -62,7 +62,7 @@ L_00EB:
     ListMenuAdd 7, 65535, 7
     ListMenuAdd 8, 65535, 8
     ListMenuShow2
-    SystemMsgClose
+    SystemMessageClose
     VMSleep 3
     WorkCmpConst 0x8024, 2
     VMJumpIf CMP_EQ, L_0116
@@ -167,7 +167,7 @@ L_0242:
     FlagGet EVENT_FLAG_0x00f9, 0x802b
     SEPlay SEQ_SE_PC_LOGIN
     // "The Pokémon Storage System\nwas accessed.[f000]븁\u0000"
-    SystemMsg Global10090_Text_PokemonStorageSystemAccessed, 2
+    SystemMessage Global10090_Text_PokemonStorageSystemAccessed, 2
     VMStackPush 0x802a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -180,7 +180,7 @@ L_0242:
     MEPlay SEQ_ME_ACCE
     MEWait
     // "Congratulations![f000]븁\u0000\nWallpapers were added to commemorate\nyour victory against the Champion.[f000]븁\u0000"
-    SystemMsg Global10090_Text_CongratulationsWallpapersWereAdded, 2
+    SystemMessage Global10090_Text_CongratulationsWallpapersWereAdded, 2
     FlagSet EVENT_FLAG_0x00f6
 
 L_02B2:
@@ -196,7 +196,7 @@ L_02B2:
     MEPlay SEQ_ME_ACCE
     MEWait
     // "Congratulations![f000]븁\u0000\nWallpapers were added to commemorate\nyour catching Kyurem.[f000]븁\u0000"
-    SystemMsg Global10090_Text_CongratulationsWallpapersWereAdded_2, 2
+    SystemMessage Global10090_Text_CongratulationsWallpapersWereAdded_2, 2
     FlagSet EVENT_FLAG_0x00f7
 
 L_02EE:
@@ -208,7 +208,7 @@ L_02F4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0481
     // ""
-    SystemMsg Global10090_Text_Empty_9, 2
+    SystemMessage Global10090_Text_Empty_9, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32808
     ListMenuAdd 15, 21, 15
     ListMenuAdd 16, 22, 16
@@ -217,7 +217,7 @@ L_02F4:
     ListMenuAdd 18, 24, 18
     ListMenuAdd 19, 25, 19
     ListMenuShow2
-    SystemMsgClose
+    SystemMessageClose
     WorkCmpConst 0x8028, 19
     VMJumpIf CMP_EQ, L_035D
     VMJump L_0365
@@ -327,8 +327,8 @@ L_04A1:
     SEPlay SEQ_SE_PC_LOGIN
     WordSetPlayerName 0
     // "Accessed [f000]Ā\u0001\u0000's PC.[f000]븁\u0000"
-    SystemMsg Global10090_Text_AccessedSPc, 2
-    SystemMsgClose
+    SystemMessage Global10090_Text_AccessedSPc, 2
+    SystemMessageClose
     WorkSetConst 0x802c, 0
 
 L_04C8:
@@ -337,12 +337,12 @@ L_04C8:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_059E
     // ""
-    SystemMsg Global10090_Text_Empty_9, 2
+    SystemMessage Global10090_Text_Empty_9, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32813
     ListMenuAdd 28, 30, 28
     ListMenuAdd 29, 31, 29
     ListMenuShow2
-    SystemMsgClose
+    SystemMessageClose
     WorkCmpConst 0x802d, 29
     VMJumpIf CMP_EQ, L_0511
     VMJump L_0519
@@ -402,7 +402,7 @@ L_059E:
 L_05B2:
     SEPlay SEQ_SE_PC_LOGIN
     // "Accessed Professor Juniper's PC.[f000]븁\u0000"
-    SystemMsg Global10090_Text_AccessedProfessorJunipersPc, 2
+    SystemMessage Global10090_Text_AccessedProfessorJunipersPc, 2
     RTCallGlobal 10382
     VMReturn
 
@@ -411,8 +411,8 @@ L_05C2:
     WorkSetConst 0x8030, 0
     SEPlay SEQ_SE_PC_LOGIN
     // "Accessed the Record System![f000]븁\u0000"
-    SystemMsg Global10090_Text_AccessedRecordSystem, 2
-    SystemMsgClose
+    SystemMessage Global10090_Text_AccessedRecordSystem, 2
+    SystemMessageClose
     VMStackPush 0x8023
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -430,8 +430,8 @@ L_0612:
 
 L_0618:
     // "Your Hall of Fame data is corrupted.[f000]븁\u0000\nIt will be fixed if you enter the\nHall of Fame again.[f000]븁\u0000"
-    SystemMsg Global10090_Text_HallFameDataCorrupted, 2
-    SystemMsgClose
+    SystemMessage Global10090_Text_HallFameDataCorrupted, 2
+    SystemMessageClose
 
 L_0620:
     WorkSetConst 0x8030, 0
@@ -441,8 +441,8 @@ L_0620:
 L_062E:
     SEPlay SEQ_SE_PC_LOGIN
     // "Accessed the Help System.[f000]븁\u0000"
-    SystemMsg Global10090_Text_AccessedHelpSystem, 2
-    SystemMsgClose
+    SystemMessage Global10090_Text_AccessedHelpSystem, 2
+    SystemMessageClose
     CallGameManual 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0

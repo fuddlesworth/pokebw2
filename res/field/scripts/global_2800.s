@@ -28,14 +28,14 @@ Script_1:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0077
-    ParentActorMsg 0x8006, 0x8005, 0, 0
+    ParentActorMessage 0x8006, 0x8005, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_00DA
 
 L_0077:
-    ParentActorMsg 0x8006, 0x8003, 0, 0
-    ActorMsgClose
+    ParentActorMessage 0x8006, 0x8003, 0, 0
+    ActorMessageClose
     ItemCheckSpace 0x8000, 0x8001, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -52,9 +52,9 @@ L_00B6:
     VMCall L_0369
 
 L_00C8:
-    ParentActorMsg 0x8006, 0x8004, 0, 0
+    ParentActorMessage 0x8006, 0x8004, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet 0x8002
 
 L_00DA:
@@ -156,7 +156,7 @@ L_01E5:
     VMCall L_04C9
     VMCall L_0419
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMCall L_02FB
     VMJump L_024A
 
@@ -188,7 +188,7 @@ L_0262:
     VMCall L_04C9
     VMCall L_0419
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMCall L_02DF
     VMJump L_02C7
 
@@ -211,8 +211,8 @@ Script_4:
 L_02DF:
     WordSetItemNameEx 0, 0x8008, 2, 0
     // "Too bad! There is no more room for\n[f000]ĉ\u0001\u0000![f000]븁\u0000"
-    SystemMsg Global7000_Text_TooBadThereNo, 0
-    SystemMsgClose
+    SystemMessage Global7000_Text_TooBadThereNo, 0
+    SystemMessageClose
     VMReturn
 
 Script_5:
@@ -223,9 +223,9 @@ Script_5:
 L_02FB:
     WordSetItemNameEx 0, 0x8008, 2, 0
     // "Too bad! There is no more room for\n[f000]ĉ\u0001\u0000!"
-    SystemMsg Global7000_Text_TooBadThereNo_2, 0
+    SystemMessage Global7000_Text_TooBadThereNo_2, 0
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_030F:
@@ -246,11 +246,11 @@ L_033C:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_035F
-    ActorCmdWait
+    ActorCommandWait
     VMCall L_05DD
 
 L_035F:
-    MsgWaitAdvance
+    MessageWaitAdvance
     WorkSetConst 0x8022, 0
     VMReturn
 
@@ -259,7 +259,7 @@ L_0369:
     VMCall L_04C9
     VMCall L_03A9
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMCall L_04A5
     VMReturn
 
@@ -268,7 +268,7 @@ L_0389:
     VMCall L_04C9
     VMCall L_03A9
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMCall L_0489
     VMReturn
 
@@ -283,7 +283,7 @@ L_03C2:
     WordSetItemNameWithArticle 1, 0x8008
     WordSetTMMoveName 2, 0x8008
     // "[f000]Ā\u0001\u0000 obtained\n[f000]ĉ\u0001\u0001 [f000]ć\u0001\u0002!"
-    SystemMsg Global7000_Text_Obtained_3, 0
+    SystemMessage Global7000_Text_Obtained_3, 0
     VMJump L_0417
 
 L_03DB:
@@ -296,14 +296,14 @@ L_03EE:
     WordSetPlayerName 0
     WordSetItemName 1, 0x8008
     // "[f000]Ā\u0001\u0000 obtained the [f000][ff00]\u0001\u0002[f000]ĉ\u0001\u0001[f000][ff00]\u0001\u0000!"
-    SystemMsg Global7000_Text_Obtained_2, 0
+    SystemMessage Global7000_Text_Obtained_2, 0
     VMJump L_0417
 
 L_0406:
     WordSetPlayerName 0
     WordSetItemNameEx 1, 0x8008, 0x8009, 1
     // "[f000]Ā\u0001\u0000 obtained [f000][ff00]\u0001\u0002[f000]ĉ\u0001\u0001[f000][ff00]\u0001\u0000!"
-    SystemMsg Global7000_Text_Obtained, 0
+    SystemMessage Global7000_Text_Obtained, 0
 
 L_0417:
     VMReturn
@@ -319,7 +319,7 @@ L_0432:
     WordSetItemNameWithArticle 1, 0x8008
     WordSetTMMoveName 2, 0x8008
     // "[f000]Ā\u0001\u0000 found\n[f000]ĉ\u0001\u0001 [f000]ć\u0001\u0002!"
-    SystemMsg Global7000_Text_Found_3, 0
+    SystemMessage Global7000_Text_Found_3, 0
     VMJump L_0487
 
 L_044B:
@@ -332,14 +332,14 @@ L_045E:
     WordSetPlayerName 0
     WordSetItemName 1, 0x8008
     // "[f000]Ā\u0001\u0000 found [f000][ff00]\u0001\u0002[f000]ĉ\u0001\u0001[f000][ff00]\u0001\u0000!"
-    SystemMsg Global7000_Text_Found, 0
+    SystemMessage Global7000_Text_Found, 0
     VMJump L_0487
 
 L_0476:
     WordSetPlayerName 0
     WordSetItemNameEx 1, 0x8008, 0x8009, 1
     // "[f000]Ā\u0001\u0000 found [f000][ff00]\u0001\u0002[f000]ĉ\u0001\u0001[f000][ff00]\u0001\u0000!"
-    SystemMsg Global7000_Text_Found_2, 0
+    SystemMessage Global7000_Text_Found_2, 0
 
 L_0487:
     VMReturn
@@ -349,9 +349,9 @@ L_0489:
     WordSetItemNameEx 1, 0x8008, 0x8009, 0
     WordSetItemPocketName 2, 0x8008
     // "[f000]Ā\u0001\u0000 put the [f000]ĉ\u0001\u0001 in the\n[f000][ff00]\u0001\u0002[f000]Ē\u0001\u0002[f000][ff00]\u0001\u0000 Case."
-    SystemMsg Global7000_Text_PutCase_2, 0
+    SystemMessage Global7000_Text_PutCase_2, 0
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_04A5:
@@ -359,8 +359,8 @@ L_04A5:
     WordSetItemNameEx 1, 0x8008, 0x8009, 0
     WordSetItemPocketName 2, 0x8008
     // "[f000]Ā\u0001\u0000 put the [f000]ĉ\u0001\u0001 in the\n[f000][ff00]\u0001\u0002[f000]Ē\u0001\u0002[f000][ff00]\u0001\u0000 Case.[f000]븁\u0000"
-    SystemMsg Global7000_Text_PutCase, 0
-    SystemMsgClose
+    SystemMessage Global7000_Text_PutCase, 0
+    SystemMessageClose
     VMReturn
 
 Script_9:
@@ -447,7 +447,7 @@ Script_11:
 
 L_05CF:
     PlayerSetSpecialSequence 16
-    ActorCmdExec 255, Movement_05E4
+    ActorCommandExec 255, Movement_05E4
     VMReturn
 
 L_05DD:
@@ -472,11 +472,11 @@ Script_13:
     VMCall L_04C9
     VMCall L_0419
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     // "Too bad! The Bag is full!\n[f000]Ā\u0001\u0000 gave up the hidden item."
-    SystemMsg Global7000_Text_TooBadBagFull, 0
+    SystemMessage Global7000_Text_TooBadBagFull, 0
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_066C
 
 L_063B:
@@ -487,13 +487,13 @@ L_063B:
     WordSetItemName 1, 0x8000
     WordSetItemPocketName 2, 0x8008
     // "[f000]Ā\u0001\u0000 put the [f000]ĉ\u0001\u0001 in the\n[f000][ff00]\u0001\u0002[f000]Ē\u0001\u0002[f000][ff00]\u0001\u0000 Case.[f000]븁\u0000"
-    SystemMsg Global7000_Text_PutCase, 0
+    SystemMessage Global7000_Text_PutCase, 0
     // "You find a note on the item.[f000]븁\u0000\n“Please make good use of this item on\nyour adventure! Sincerely, [f000]Ā\u0001\u0003\"[f000]븁\u0000\nIt looks like [f000]Ā\u0001\u0003 hid the item."
-    SystemMsg Global7000_Text_FindNoteItemPlease, 0
+    SystemMessage Global7000_Text_FindNoteItemPlease, 0
     LastKeyWait
 
 L_066C:
-    SystemMsgClose
+    SystemMessageClose
     WorkGet 0x8010, 0x8023
     WorkSetConst 0x8023, 0
     FinishAllEvents
@@ -514,7 +514,7 @@ Script_16:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06CB
     // "Too bad! There's no more\nroom for the [f000]ĉ\u0001\u0001![f000]븀\u0000\nGave up on taking the [f000]ĉ\u0001\u0001!"
-    SystemMsg Global7000_Text_TooBadTheresNo, 0
+    SystemMessage Global7000_Text_TooBadTheresNo, 0
     VMJump L_072D
 
 L_06CB:
@@ -532,13 +532,13 @@ L_06F0:
     WordSetItemNameEx 1, 0x8024, 0x8025, 0
     WordSetNumber 2, 0x8025, 3
     // "[f000]Ā\u0001\u0000 obtained\n[f000]Ȃ\u0001\u0002 [f000][ff00]\u0001\u0002[f000]ĉ\u0001\u0001[f000][ff00]\u0001\u0000!"
-    SystemMsg Global7000_Text_Obtained_4, 0
+    SystemMessage Global7000_Text_Obtained_4, 0
     MEWait
     VMStackPush 0x8028
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0725
-    ActorCmdWait
+    ActorCommandWait
     VMCall L_05DD
 
 L_0725:
@@ -546,7 +546,7 @@ L_0725:
 
 L_072D:
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8028, 0
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8026, 0
@@ -569,7 +569,7 @@ Script_17:
     ItemAdd 0x8029, 1, 0x8010
     VMCall L_030F
     // "The Funfest Mission score\nwent up by one![f000]븁\u0000"
-    SystemMsg Global7000_Text_FunfestMissionScoreWent, 0
+    SystemMessage Global7000_Text_FunfestMissionScoreWent, 0
     VMStackPush 0x802a
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -616,9 +616,9 @@ L_0831:
     WordSetItemNameEx 1, 0x8008, 0x8009, 0
     WordSetNumber 2, 0x8009, 1
     // "[f000]Ā\u0001\u0000 obtained\n[f000]Ȁ\u0001\u0002 [f000]ĉ\u0001\u0001!"
-    SystemMsg Global7000_Text_Obtained_5, 0
+    SystemMessage Global7000_Text_Obtained_5, 0
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMCall L_04A5
     VMReturn
     .balign 4, 0

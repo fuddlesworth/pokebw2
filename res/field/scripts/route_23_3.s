@@ -39,10 +39,10 @@ Script_2:
     ActorSetEyeToEye
     PVPlay 612, 0
     // "Gwwwooooo!"
-    ParentActorMsg MSGFILE_SCRIPT, Route233_Text_Gwwwooooo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route233_Text_Gwwwooooo, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

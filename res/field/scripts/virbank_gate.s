@@ -20,25 +20,25 @@ Script_1:
 
 Script_5:
     ActorsPauseAll
-    PlayerGetGPos 0x8021, 0x8022
-    ActorCmdExec 0, Movement_01E8
+    PlayerGetGPosition 0x8021, 0x8022
+    ActorCommandExec 0, Movement_01E8
     VMSleep 4
-    ActorCmdExec 255, Movement_01C8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_01C8
+    ActorCommandWait
     VMStackPush 0x8022
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0077
     // "Hello!\nOh, you...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankGate_Text_HelloOh, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VirbankGate_Text_HelloOh, 0, 0, 0
     VMJump L_007C
 
 L_0077:
     // "Hello!\nOh, you...[f000]븁\u0000"
-    InfoMsg VirbankGate_Text_HelloOh, 1
+    InfoMessage VirbankGate_Text_HelloOh, 1
 
 L_007C:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8022
     VMStackPushConst 4
     VMStackCmp CMP_NE
@@ -46,27 +46,27 @@ L_007C:
     ActorWalkRoute 255, 13, 4, 1, 8, 1
 
 L_009F:
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x8023, 0
-    PokePartyGetCount 0x8023, 1
+    PokemonPartyGetCount 0x8023, 1
     WorkSetConst 0x8024, 0
-    PokePartyGetMemberByType 0x8024, 2
-    WordSetPartyPokeSpecies 0, 0x8024
+    PokemonPartyGetMemberByType 0x8024, 2
+    WordSetPartyPokemonSpecies 0, 0x8024
     WordSetNumber 1, 0x8023, 1
     VMStackPush 0x8023
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EA
     // "You are with one Pokémon!\nYou love [f000]ā\u0001\u0000 very much, right?[f000]븁\u0000\nBut are you OK?\nYou'll be in trouble when you encounter[f000]븀\u0000\nPokémon that [f000]ā\u0001\u0000 is weak against.[f000]븁\u0000\nHere! I'll give you these,\nso you can have more Pokémon.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankGate_Text_OnePokemonLoveVery, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VirbankGate_Text_OnePokemonLoveVery, 0, 0, 0
     VMJump L_00F6
 
 L_00EA:
     // "You are with [f000]Ȁ\u0001\u0001 Pokémon.[f000]븁\u0000\nBut if you have more Pokémon,\nyour journey should be even more fun![f000]븁\u0000\nHere! I'll give you these,\nso why don't you catch more Pokémon?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankGate_Text_PokemonButIfHave, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VirbankGate_Text_PokemonButIfHave, 0, 0, 0
 
 L_00F6:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 3
@@ -75,9 +75,9 @@ L_00F6:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "You know what they say.\nCheerful company shortens the miles!"
-    ActorMsg MSGFILE_SCRIPT, VirbankGate_Text_KnowWhatTheySay, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VirbankGate_Text_KnowWhatTheySay, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4151, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -88,9 +88,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You know what they say.\nCheerful company shortens the miles!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankGate_Text_KnowWhatTheySay, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankGate_Text_KnowWhatTheySay, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -100,9 +100,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Do you know about Audino, the Pokémon\nwho hide in rustling grass?[f000]븁\u0000\nI wonder why Audino give other Pokémon\nso many Exp. Points."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankGate_Text_KnowAboutAudinoPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankGate_Text_KnowAboutAudinoPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -112,9 +112,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "When we walk, grass rustles!\nIt's Pokémon hide-and-seek!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankGate_Text_WhenWeWalkGrass, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankGate_Text_WhenWeWalkGrass, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

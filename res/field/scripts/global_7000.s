@@ -4027,7 +4027,7 @@ Script_401:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2F58
     PlayerSetSpecialSequence 16
-    ActorCmdExec 255, Movement_3018
+    ActorCommandExec 255, Movement_3018
 
 L_2F58:
     ItemIsTMHM 0x8008, 0x8010
@@ -4067,19 +4067,19 @@ L_2FB6:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2FEB
-    ActorCmdWait
+    ActorCommandWait
     RTCallGlobal 2810
 
 L_2FEB:
-    MsgWaitAdvance
+    MessageWaitAdvance
     WordSetPlayerName 0
     WordSetItemNameEx 1, 0x8008, 0x8009, 0
     WordSetItemPocketName 2, 0x8008
     // "[f000]Ā\u0001\u0000 put the [f000]ĉ\u0001\u0001 in the\n[f000][ff00]\u0001\u0002[f000]Ē\u0001\u0002[f000][ff00]\u0001\u0000 Case."
-    SystemMsg Global7000_Text_PutCase_2, 2
+    SystemMessage Global7000_Text_PutCase_2, 2
     LastKeyWait
     WorkSetConst 0x8010, 1
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8022, 0
     VMReturn
     .balign 4, 0
@@ -4093,24 +4093,24 @@ L_3020:
     WordSetItemNameWithArticle 1, 0x8008
     WordSetTMMoveName 2, 0x8008
     // "[f000]Ā\u0001\u0000 found\n[f000]ĉ\u0001\u0001 [f000]ć\u0001\u0002!"
-    SystemMsg Global7000_Text_Found_3, 2
+    SystemMessage Global7000_Text_Found_3, 2
     VMReturn
 
 L_3035:
     WordSetPlayerName 0
     WordSetItemNameEx 1, 0x8008, 0x8009, 1
     // "[f000]Ā\u0001\u0000 found [f000][ff00]\u0001\u0002[f000]ĉ\u0001\u0001[f000][ff00]\u0001\u0000!"
-    SystemMsg Global7000_Text_Found_2, 2
+    SystemMessage Global7000_Text_Found_2, 2
     VMReturn
 
 L_3048:
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     WordSetItemNameEx 0, 0x8008, 2, 0
     // "Too bad! There is no more room for\n[f000]ĉ\u0001\u0000!"
-    SystemMsg Global7000_Text_TooBadThereNo_2, 2
+    SystemMessage Global7000_Text_TooBadThereNo_2, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8010, 0
     VMReturn
     .balign 4, 0

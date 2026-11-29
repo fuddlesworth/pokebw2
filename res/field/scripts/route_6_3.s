@@ -18,9 +18,9 @@ Script_1:
     ActorSetEyeToEye
     // "Maybe I should go to\nCelestial Tower on Route 7.[f000]븁\u0000\nI have to ring the bell for my Petilil..."
     // "Maybe I should go to\nCelestial Tower on Route 7.[f000]븁\u0000\nI have to ring the bell for\nmy Cottonee..."
-    ActorMsgVersioned 1024, Route63_Text_MaybeShouldGoCelestial, Route63_Text_MaybeShouldGoCelestial_2, 2, 0, 0
+    ActorMessageVersioned 1024, Route63_Text_MaybeShouldGoCelestial, Route63_Text_MaybeShouldGoCelestial_2, 2, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -35,8 +35,8 @@ Script_2:
     VMJumpIf CMP_STACK, L_00B5
     // "Mister!\nHere, have this![f000]븁\u0000"
     // "Miss!\nHere, have this![f000]븁\u0000"
-    ActorMsgGendered 1024, Route63_Text_MisterHereHave, Route63_Text_MissHereHave, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessageGendered 1024, Route63_Text_MisterHereHave, Route63_Text_MissHereHave, 1, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 107
@@ -45,17 +45,17 @@ Script_2:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Know what? When I gave my Minccino a\nShiny Stone, it evolved and became a[f000]븀\u0000\ndifferent Pokémon!"
-    ParentActorMsg MSGFILE_SCRIPT, Route63_Text_KnowWhatWhenGave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route63_Text_KnowWhatWhenGave, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x017f
     VMJump L_00C3
 
 L_00B5:
     // "Know what? When I gave my Minccino a\nShiny Stone, it evolved and became a[f000]븀\u0000\ndifferent Pokémon!"
-    ParentActorMsg MSGFILE_SCRIPT, Route63_Text_KnowWhatWhenGave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route63_Text_KnowWhatWhenGave, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_00C3:
     FinishAllEvents
@@ -66,20 +66,20 @@ Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    PokePartyGetCount 0x8020, 0
+    PokemonPartyGetCount 0x8020, 0
 
 L_00D7:
     VMStackPush 0x8020
     VMStackPush 0x8021
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_0144
-    PokePartyIsEgg 0x8025, 0x8021
+    PokemonPartyIsEgg 0x8025, 0x8021
     VMStackPush 0x8025
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0138
-    PokePartyIsFullHP 0x8022, 0x8021
-    PokePartyIsFullPP 0x8023, 0x8021
+    PokemonPartyIsFullHP 0x8022, 0x8021
+    PokemonPartyIsFullPP 0x8023, 0x8021
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -100,27 +100,27 @@ L_0144:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0199
     // "Oh, dear! Your Pokémon...\nSomehow, they don't seem well.[f000]븁\u0000\nYou should rest here for a little while.\nYou can't go anywhere when you're not[f000]븀\u0000\nfeeling well."
-    ParentActorMsg MSGFILE_SCRIPT, Route63_Text_OhDearPokemonSomehow, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route63_Text_OhDearPokemonSomehow, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
     // "Good! Your Pokémon seem to be\nfull of energy!"
-    ParentActorMsg MSGFILE_SCRIPT, Route63_Text_GoodPokemonSeemFull, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route63_Text_GoodPokemonSeemFull, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_01A7
 
 L_0199:
     // "Good! Your Pokémon seem to be\nfull of energy!"
-    ParentActorMsg MSGFILE_SCRIPT, Route63_Text_GoodPokemonSeemFull, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route63_Text_GoodPokemonSeemFull, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_01A7:
     FinishAllEvents

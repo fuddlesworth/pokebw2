@@ -37,17 +37,17 @@ L_004E:
     VMJumpIf CMP_STACK, L_0083
     FlagSet EVENT_FLAG_0x007b
     // "...So! You![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_SoYou, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_SoYou, 0, 0, 0
     // "You are a fantastic Pokémon Trainer![f000]븁\u0000\nWill you participate in the great\nexperiment of the century?[f000]븁\u0000\nYou need two DS systems to use\nPoké Transfer![f000]븁\u0000\nWe will conduct the experiment with\nanother DS. Is that OK?"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_FantasticPokemonTrainerWill, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_FantasticPokemonTrainerWill, 0, 0, 0
     VMJump L_008F
 
 L_0083:
     // "Hey, le Trainer fantastique! Want to be\npart of the experiment of the century?[f000]븁\u0000\nYou need two DS systems to play with\nPoké Transfer![f000]븁\u0000\nDo you have a second DS system that you\ncan use?"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_HeyLeTrainerFantastique, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_HeyLeTrainerFantastique, 0, 0, 0
 
 L_008F:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -60,13 +60,13 @@ L_008F:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0187
     // "OK! But just remember! ¡Muy importante![f000]븁\u0000\nOnce you bring a Pokémon here, you can't\nsend it back. Do you still want to do it?"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_OkButJustRemember, 0, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_OkButJustRemember, 0, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_017B
-    ActorMsgClose
+    ActorMessageClose
     GameCommCheckDSiWiFi 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -78,9 +78,9 @@ L_008F:
 
 L_0119:
     // "DS Wireless Communications will\nbe launched."
-    SystemMsg Global10290_Text_DsWirelessCommunicationsWill, 0
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage Global10290_Text_DsWirelessCommunicationsWill, 0
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -126,9 +126,9 @@ L_019F:
     VMReturn
 
 L_01A1:
-    ActorMsg MSGFILE_SCRIPT, 0x8020, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8020, 0, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_01B3:
@@ -189,11 +189,11 @@ L_0261:
 L_0276:
     FunfestBGMReturn
     // "OK, OK. Come here. Stand right there![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_OkOkComeHere, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_OkOkComeHere, 0, 0, 0
+    ActorMessageClose
     VMCall L_0460
     WorkSetConst EVENT_WORK_0x408d, 1
-    CallMbParent
+    CallMultibootParent
     WorkSetConst EVENT_WORK_0x408d, 0
     VMCall L_04CA
     Palpark_GetInfo 0, 0x8024
@@ -218,13 +218,13 @@ L_02DD:
     VMJumpIf CMP_STACK, L_0308
     VMCall L_039D
     // "I put the Pokémon you caught\nin your PC Box.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_PutPokemonCaughtPc, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_PutPokemonCaughtPc, 0, 0, 0
     VMJump L_039B
 
 L_0308:
     WorkSetConst 0x8025, 0
     // "Great! Molto bene![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_GreatMoltoBene, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_GreatMoltoBene, 0, 0, 0
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -254,7 +254,7 @@ L_0383:
     WorkSetConst 0x8025, 16
 
 L_0389:
-    ActorMsg MSGFILE_SCRIPT, 0x8025, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8025, 0, 0, 0
     WorkSetConst 0x8025, 0
 
 L_039B:
@@ -262,7 +262,7 @@ L_039B:
 
 L_039D:
     // "Ugh...\nThere seems to be a communication error.[f000]븁\u0000\nI'm afraid you have to try it again![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_UghThereSeemsCommunication, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_UghThereSeemsCommunication, 0, 0, 0
     VMReturn
 
 L_03AB:
@@ -310,50 +310,50 @@ L_044C:
     WorkSetConst 0x8026, 9
 
 L_0452:
-    ActorMsg MSGFILE_SCRIPT, 0x8026, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8026, 0, 0, 0
     VMReturn
 
 L_0460:
     WorkSetConst 0x8027, 0
-    ActorCmdExec 0, Movement_0504
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0514
-    ActorCmdWait
-    ActorCmdExec 0, Movement_051C
-    ActorCmdWait
-    BMCreateHandleByGPos 0x8027, 9, 10, 3
+    ActorCommandExec 0, Movement_0504
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0514
+    ActorCommandWait
+    ActorCommandExec 0, Movement_051C
+    ActorCommandWait
+    BMCreateHandleByGPosition 0x8027, 9, 10, 3
     SEPlay SEQ_SE_FLD_125
-    BMHndAudioVisualAnmPlay 0x8027, 0
-    BMHndAnmWait 0x8027
-    BMHndAnmPlay 0x8027, 1
+    BMHndAudioVisualAnimPlay 0x8027, 0
+    BMHndAnimWait 0x8027
+    BMHndAnimPlay 0x8027, 1
     SEWait
-    ActorCmdExec 0, Movement_0534
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0534
+    ActorCommandWait
     // "Well, let's begin! Allons-y![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_WellLetsBeginAllons, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_WellLetsBeginAllons, 0, 0, 0
+    ActorMessageClose
     FadeOutBlackQ
     FadeWait
-    BMHndAnmPause 0x8027
+    BMHndAnimPause 0x8027
     BMReleaseHandle 0x8027
     VMReturn
 
 L_04CA:
     FadeInBlackQ
     FadeWait
-    ActorCmdExec 255, Movement_0544
-    ActorCmdWait
-    ActorCmdExec 0, Movement_054C
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0558
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0544
+    ActorCommandWait
+    ActorCommandExec 0, Movement_054C
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0558
+    ActorCommandWait
     VMReturn
 
 L_04EE:
-    ActorCmdExec 255, Movement_0544
-    ActorCmdWait
-    ActorCmdExec 0, Movement_054C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0544
+    ActorCommandWait
+    ActorCommandExec 0, Movement_054C
+    ActorCommandWait
     VMReturn
 
 Movement_0504:
@@ -396,12 +396,12 @@ Movement_0558:
 L_0560:
     WorkSetConst 0x8028, 0
     WorkSetConst 0x8029, 0
-    PlayerGetGPos 0x8028, 0x8029
+    PlayerGetGPosition 0x8028, 0x8029
     VMStackPush 0x8028
     VMStackPushConst 9
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0593
-    ActorCmdExec 1, Movement_0800
+    ActorCommandExec 1, Movement_0800
     VMJump L_05BC
 
 L_0593:
@@ -409,41 +409,41 @@ L_0593:
     VMStackPushConst 11
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05B4
-    ActorCmdExec 1, Movement_0814
+    ActorCommandExec 1, Movement_0814
     VMJump L_05BC
 
 L_05B4:
-    ActorCmdExec 1, Movement_0828
+    ActorCommandExec 1, Movement_0828
 
 L_05BC:
-    ActorCmdWait
+    ActorCommandWait
     // "Hi, hello![f000]븁\u0000\nYou came here.\nThat means you are a visitor?[f000]븁\u0000\nHuh? No?\nYou came all the way here?[f000]븁\u0000\nAh, you are a Trainer?\nAre you in the middle of your journey?[f000]븁\u0000\nAh, this is your Trainer Card?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_HiHelloCameHere, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_08D8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_HiHelloCameHere, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_08D8
+    ActorCommandWait
     // "W-w-what? You!\nYou have all the Gym Badges?![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_WWWhatHave, 1, 0, 1
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_WWWhatHave, 1, 0, 1
+    ActorMessageClose
     // "Great!\nYou may be able to...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_GreatMayAble, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_08E0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_GreatMayAble, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_08E0
+    ActorCommandWait
     // "Professor Paaaaaark![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_ProfessorPaaaaaark, 1, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_ProfessorPaaaaaark, 1, 0, 0
+    ActorMessageClose
     VMStackPush 0x8028
     VMStackPushConst 9
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_064B
-    ActorCmdExec 1, Movement_085C
-    ActorCmdWait
+    ActorCommandExec 1, Movement_085C
+    ActorCommandWait
     // "Quick, quick![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_QuickQuick, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_0894
-    ActorCmdExec 255, Movement_0834
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_QuickQuick, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_0894
+    ActorCommandExec 255, Movement_0834
     VMJump L_06B4
 
 L_064B:
@@ -451,76 +451,76 @@ L_064B:
     VMStackPushConst 11
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_068C
-    ActorCmdExec 1, Movement_0870
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0870
+    ActorCommandWait
     // "Quick, quick![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_QuickQuick, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_0894
-    ActorCmdExec 255, Movement_0844
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_QuickQuick, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_0894
+    ActorCommandExec 255, Movement_0844
     VMJump L_06B4
 
 L_068C:
-    ActorCmdExec 1, Movement_0884
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0884
+    ActorCommandWait
     // "Quick, quick![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_QuickQuick, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_0894
-    ActorCmdExec 255, Movement_0854
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_QuickQuick, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_0894
+    ActorCommandExec 255, Movement_0854
 
 L_06B4:
-    ActorCmdWait
+    ActorCommandWait
     // "Oh, there you are![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_OhThere, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_08D0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_OhThere, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_08D0
+    ActorCommandWait
     // "Professor![f000]븁\u0000\nDo you have a minute?\nI think you do. Listen![f000]븁\u0000\nThis kid is a Trainer who has all the\nGym Badges. All of them![f000]븁\u0000\nI am sure this Trainer can operate it![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_ProfessorHaveMinuteThink, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_08A0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_08B8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_ProfessorHaveMinuteThink, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_08A0
+    ActorCommandWait
+    ActorCommandExec 255, Movement_08B8
+    ActorCommandWait
     // "I have told you many times.[f000]븁\u0000\nThis invention is great indeed, but\nwithout a professional Trainer...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_HaveToldManyTimes, 0, 4, 0
-    ActorMsgClose
-    ActorCmdExec 0, Movement_08D8
-    ActorCmdWait
-    ActorCmdExec 0, Movement_08E8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_HaveToldManyTimes, 0, 4, 0
+    ActorMessageClose
+    ActorCommandExec 0, Movement_08D8
+    ActorCommandWait
+    ActorCommandExec 0, Movement_08E8
+    ActorCommandWait
     // "What? You have the Gym Badges?\nALL of them?![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_WhatHaveGymBadges, 0, 0, 1
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_WhatHaveGymBadges, 0, 0, 1
+    ActorMessageClose
     // "Fantastic![f000]븁\u0000\nFantastico![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_FantasticFantastico, 0, 0, 1
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_FantasticFantastico, 0, 0, 1
+    ActorMessageClose
     // "Yahoooooooooooooooo![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_Yahoooooooooooooooo, 0, 0, 1
-    ActorMsgClose
-    ActorCmdExec 0, Movement_08F4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_Yahoooooooooooooooo, 0, 0, 1
+    ActorMessageClose
+    ActorCommandExec 0, Movement_08F4
+    ActorCommandWait
     // "What a great day! Great! Unbelievable!\nHi, I am Professor Andrew Park![f000]븁\u0000\nYou!\nEr...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_WhatGreatDayGreat, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_WhatGreatDayGreat, 0, 0, 0
+    ActorMessageClose
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_Empty_2, 1, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_Empty_2, 1, 0, 0
+    ActorMessageClose
     // "[f000]Ā\u0001\u0000! Are you willing to\nparticipate in an ambitious experiment[f000]븀\u0000\nthat will make history?[f000]븁\u0000\nThis device is called Poké Transfer.[f000]븁\u0000\nIt connects...blah blah blah...\n...called DS system...meanwhile...[f000]븁\u0000\n...blah blah...of molecules...and then...\n...while evoking...blah blah...[f000]븁\u0000\n...ergo, energy particles will...\n...blah blah...and if the frequency...[f000]븁\u0000\n...as you see...with faraway Pokémon...\n...the Alpha waves...blah blah...[f000]븁\u0000\n...following which...reach convergence...\n...blah blah...spectacular results![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_WillingParticipateAmbitiousExperiment, 0, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_08C0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_08C8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_WillingParticipateAmbitiousExperiment, 0, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_08C0
+    ActorCommandWait
+    ActorCommandExec 255, Movement_08C8
+    ActorCommandWait
     // "To put it more simply, if you use this\ndevice, you may be able to bring Pokémon[f000]븀\u0000\nhere from other regions.[f000]븁\u0000\nBut just for safety's sake, the Pokémon\nyou're transferring shouldn't be holding[f000]븀\u0000\nanything! So make sure to take their[f000]븀\u0000\nitems first.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10290_Text_PutMoreSimplyIf, 1, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_08D0
-    ActorCmdExec 255, Movement_08D0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Global10290_Text_PutMoreSimplyIf, 1, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_08D0
+    ActorCommandExec 255, Movement_08D0
+    ActorCommandWait
     VMReturn
 
 Script_3:
@@ -528,9 +528,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Your Pokémon can't be holding items when\nyou transfer them. It's safer that way.[f000]븁\u0000\nIn rare cases, there are Pokémon that\ncannot be transferred, but[f000]븀\u0000\nProfessor Park will explain it to you."
-    ParentActorMsg MSGFILE_SCRIPT, Global10290_Text_PokemonCantHoldingItems, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10290_Text_PokemonCantHoldingItems, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -540,9 +540,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "With this research of mine, I also want to\nhave an impact on people in the future...[f000]븀\u0000\npeople living 100 or 200 years from now!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10290_Text_ResearchMineAlsoWant, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10290_Text_ResearchMineAlsoWant, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -552,9 +552,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Here, we are monitoring Poké Transfer.[f000]븁\u0000\nWe're keeping a careful eye to make sure\nall the Pokémon have safe travels!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10290_Text_HereWeMonitoringPoke, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10290_Text_HereWeMonitoringPoke, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

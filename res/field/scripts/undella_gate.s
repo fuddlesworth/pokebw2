@@ -18,9 +18,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The longest road in Unova...\nI heard it's Route 13."
-    ParentActorMsg MSGFILE_SCRIPT, UndellaGate_Text_LongestRoadUnovaHeard, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UndellaGate_Text_LongestRoadUnovaHeard, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -30,9 +30,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I love to clear my path by\nhaving Pokémon use Hidden Moves!"
-    ParentActorMsg MSGFILE_SCRIPT, UndellaGate_Text_LoveClearPathBy, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UndellaGate_Text_LoveClearPathBy, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

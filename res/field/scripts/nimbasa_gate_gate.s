@@ -18,9 +18,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "There are performers gathering on\nRoute 5!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaGateGate_Text_TherePerformersGatheringRoute, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaGateGate_Text_TherePerformersGatheringRoute, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -30,9 +30,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I wonder if the news on the bulletin\nboard is just someone's mutterings..."
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaGateGate_Text_WonderIfNewsBulletin, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaGateGate_Text_WonderIfNewsBulletin, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

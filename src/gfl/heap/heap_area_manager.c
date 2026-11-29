@@ -16,17 +16,17 @@ struct AreaMan {
     u8 bits[];
 };
 
-static u32 GFL_AreaManAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32 size);
-static u32 GFL_AreaManAllocHeadOptOver8(AreaMan *man, u32 start, u32 count, u32 size);
-static u32 GFL_AreaManAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32 size);
-static u32 GFL_AreaManAllocTailOptOver8(AreaMan *man, u32 start, u32 count, u32 size);
-static u32 GFL_AreaManGetAllocatableBitIndexHead(u8 bits, u32 bit, u32 size);
-static u32 GFL_AreaManGetAllocatableBitIndexTail(u8 bits, u32 bit, u32 size);
-static void GFL_AreaManFreeBitsOptOneByte(u8 *bits, u32 bit, u32 size);
-static BOOL GFL_AreaManSetBitsCore(AreaMan *man, int pos, u32 size);
-static void AreaManPrintByte(u8 bits);
-static void AreaManPrintBits(AreaMan *man);
-static void AreaManPrintAlloc(AreaMan *man, u32 pos, u32 size, u32 line);
+static u32 GFL_AreaManagerAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32 size);
+static u32 GFL_AreaManagerAllocHeadOptOver8(AreaMan *man, u32 start, u32 count, u32 size);
+static u32 GFL_AreaManagerAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32 size);
+static u32 GFL_AreaManagerAllocTailOptOver8(AreaMan *man, u32 start, u32 count, u32 size);
+static u32 GFL_AreaManagerGetAllocatableBitIndexHead(u8 bits, u32 bit, u32 size);
+static u32 GFL_AreaManagerGetAllocatableBitIndexTail(u8 bits, u32 bit, u32 size);
+static void GFL_AreaManagerFreeBitsOptOneByte(u8 *bits, u32 bit, u32 size);
+static BOOL GFL_AreaManagerSetBitsCore(AreaMan *man, int pos, u32 size);
+static void AreaManagerPrintByte(u8 bits);
+static void AreaManagerPrintBits(AreaMan *man);
+static void AreaManagerPrintAlloc(AreaMan *man, u32 pos, u32 size, u32 line);
 
 // The first n bits from the top of a byte, and the last n
 static const u8 sBitCountMasks[9] = { 0x00, 0x80, 0xc0, 0xe0, 0xf0, 0xf8, 0xfc, 0xfe, 0xff };
@@ -99,7 +99,7 @@ static const u8 sMaxContinuousZeroBits[256] = {
 
 // clang-format on
 
-AreaMan *GFL_AreaManCreate(u32 blocks, HeapID heapId) {
+AreaMan *GFL_AreaManagerCreate(u32 blocks, HeapID heapId) {
     AreaMan *man;
     u32 bytes = blocks / 8 + ((blocks % 8) ? 1 : 0);
     u16 size;
@@ -118,25 +118,25 @@ AreaMan *GFL_AreaManCreate(u32 blocks, HeapID heapId) {
     return man;
 }
 
-void GFL_AreaManFree(AreaMan *man) {
+void GFL_AreaManagerFree(AreaMan *man) {
     GFL_HeapFree(man);
 }
 
-u32 GFL_AreaManAllocDefault(AreaMan *man, u32 size) {
-    return GFL_AreaManAllocHead(man, 0, man->blocks, size);
+u32 GFL_AreaManagerAllocDefault(AreaMan *man, u32 size) {
+    return GFL_AreaManagerAllocHead(man, 0, man->blocks, size);
 }
 
-u32 GFL_AreaManAllocHead(AreaMan *man, u32 start, u32 count, u32 size) {
+u32 GFL_AreaManagerAllocHead(AreaMan *man, u32 start, u32 count, u32 size) {
     if (count < size || start + size > man->blocks) {
         return AREA_MANAGER_FAIL;
     }
     if (size < 8) {
-        return GFL_AreaManAllocHeadOptUntil8(man, start, count, size);
+        return GFL_AreaManagerAllocHeadOptUntil8(man, start, count, size);
     }
-    return GFL_AreaManAllocHeadOptOver8(man, start, count, size);
+    return GFL_AreaManagerAllocHeadOptOver8(man, start, count, size);
 }
 
-static u32 GFL_AreaManAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32 size) {
+static u32 GFL_AreaManagerAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32 size) {
     u32 pos;
     int last = start + count + 1 - size;
     int byte = start / 8;
@@ -147,7 +147,7 @@ static u32 GFL_AreaManAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32
     bit = start % 8;
 
     if (bit + size <= 8) {
-        u32 index = GFL_AreaManGetAllocatableBitIndexHead(man->bits[byte], bit, size);
+        u32 index = GFL_AreaManagerGetAllocatableBitIndexHead(man->bits[byte], bit, size);
 
         if (index != pos) {
             pos = index + byte * 8;
@@ -158,7 +158,7 @@ static u32 GFL_AreaManAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32
         u8 bits = man->bits[byte];
 
         if (sMaxContinuousZeroBits[bits] >= size) {
-            u32 index = GFL_AreaManGetAllocatableBitIndexHead(bits, 0, size);
+            u32 index = GFL_AreaManagerGetAllocatableBitIndexHead(bits, 0, size);
 
             if (index != AREA_MANAGER_FAIL) {
                 pos = index + byte * 8;
@@ -177,16 +177,16 @@ static u32 GFL_AreaManAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32
     }
 found:
     if (pos != AREA_MANAGER_FAIL && (int)pos <= last) {
-        if (!GFL_AreaManSetBitsCore(man, pos, size)) {
+        if (!GFL_AreaManagerSetBitsCore(man, pos, size)) {
             return AREA_MANAGER_FAIL;
         }
-        AreaManPrintAlloc(man, pos, size, 380);
+        AreaManagerPrintAlloc(man, pos, size, 380);
         return pos;
     }
     return AREA_MANAGER_FAIL;
 }
 
-static u32 GFL_AreaManAllocHeadOptOver8(AreaMan *man, u32 start, u32 count, u32 size) {
+static u32 GFL_AreaManagerAllocHeadOptOver8(AreaMan *man, u32 start, u32 count, u32 size) {
     int byte = start / 8;
     int lastByte = (start + count - size) / 8;
     int free = 8 - (start % 8);
@@ -217,10 +217,10 @@ static u32 GFL_AreaManAllocHeadOptOver8(AreaMan *man, u32 start, u32 count, u32 
                     pos = (8 - free) + byte * 8;
                 }
                 if (pos != AREA_MANAGER_FAIL) {
-                    if (!GFL_AreaManSetBitsCore(man, pos, size)) {
+                    if (!GFL_AreaManagerSetBitsCore(man, pos, size)) {
                         return AREA_MANAGER_FAIL;
                     }
-                    AreaManPrintAlloc(man, pos, size, 475);
+                    AreaManagerPrintAlloc(man, pos, size, 475);
                     return pos;
                 }
             }
@@ -233,22 +233,22 @@ static u32 GFL_AreaManAllocHeadOptOver8(AreaMan *man, u32 start, u32 count, u32 
     return AREA_MANAGER_FAIL;
 }
 
-u32 GFL_AreaManAllocTail(AreaMan *man, u32 start, u32 count, u32 size) {
+u32 GFL_AreaManagerAllocTail(AreaMan *man, u32 start, u32 count, u32 size) {
     u32 pos;
 
     if (count < size) {
         return AREA_MANAGER_FAIL;
     }
     if (size < 8) {
-        pos = GFL_AreaManAllocTailOptUntil8(man, start, count, size);
+        pos = GFL_AreaManagerAllocTailOptUntil8(man, start, count, size);
     } else {
-        pos = GFL_AreaManAllocTailOptOver8(man, start, count, size);
+        pos = GFL_AreaManagerAllocTailOptOver8(man, start, count, size);
     }
-    AreaManPrintAlloc(man, pos, size, 560);
+    AreaManagerPrintAlloc(man, pos, size, 560);
     return pos;
 }
 
-static u32 GFL_AreaManAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32 size) {
+static u32 GFL_AreaManagerAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32 size) {
     int last = start - count + 1;
     int byte = start / 8;
     int lastByte = last / 8;
@@ -256,7 +256,7 @@ static u32 GFL_AreaManAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32
     u32 pos = AREA_MANAGER_FAIL;
 
     if (bit != 0) {
-        u32 index = GFL_AreaManGetAllocatableBitIndexTail(man->bits[byte], bit, size);
+        u32 index = GFL_AreaManagerGetAllocatableBitIndexTail(man->bits[byte], bit, size);
 
         if (index != AREA_MANAGER_FAIL) {
             pos = index + byte * 8;
@@ -267,7 +267,7 @@ static u32 GFL_AreaManAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32
         u8 bits = man->bits[byte];
 
         if (sMaxContinuousZeroBits[bits] >= size) {
-            u32 index = GFL_AreaManGetAllocatableBitIndexTail(bits, 7, size);
+            u32 index = GFL_AreaManagerGetAllocatableBitIndexTail(bits, 7, size);
 
             if (index != AREA_MANAGER_FAIL) {
                 pos = index + byte * 8;
@@ -285,7 +285,7 @@ static u32 GFL_AreaManAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32
     }
 found:
     if (pos != AREA_MANAGER_FAIL && (int)pos >= last) {
-        if (!GFL_AreaManSetBitsCore(man, pos, size)) {
+        if (!GFL_AreaManagerSetBitsCore(man, pos, size)) {
             pos = AREA_MANAGER_FAIL;
         }
         return pos;
@@ -293,7 +293,7 @@ found:
     return AREA_MANAGER_FAIL;
 }
 
-static u32 GFL_AreaManAllocTailOptOver8(AreaMan *man, u32 start, u32 count, u32 size) {
+static u32 GFL_AreaManagerAllocTailOptOver8(AreaMan *man, u32 start, u32 count, u32 size) {
     u32 last = start - count + 1;
     int byte = start / 8;
     int lastByte = last / 8;
@@ -325,7 +325,7 @@ static u32 GFL_AreaManAllocTailOptOver8(AreaMan *man, u32 start, u32 count, u32 
                     pos = (8 - restBits) + i * 8;
                 }
                 if (pos != AREA_MANAGER_FAIL && pos >= last) {
-                    if (!GFL_AreaManSetBitsCore(man, pos, size)) {
+                    if (!GFL_AreaManagerSetBitsCore(man, pos, size)) {
                         pos = AREA_MANAGER_FAIL;
                     }
                     return pos;
@@ -340,20 +340,20 @@ static u32 GFL_AreaManAllocTailOptOver8(AreaMan *man, u32 start, u32 count, u32 
     return AREA_MANAGER_FAIL;
 }
 
-BOOL GFL_AreaManSetBits(AreaMan *man, u32 pos, u32 size) {
-    if (!GFL_AreaManSetBitsCore(man, pos, size)) {
+BOOL GFL_AreaManagerSetBits(AreaMan *man, u32 pos, u32 size) {
+    if (!GFL_AreaManagerSetBitsCore(man, pos, size)) {
         return FALSE;
     }
-    AreaManPrintAlloc(man, pos, size, 769);
+    AreaManagerPrintAlloc(man, pos, size, 769);
     return TRUE;
 }
 
-void GFL_AreaManDeAlloc(AreaMan *man, u32 pos, u32 size) {
+void GFL_AreaManagerDeAlloc(AreaMan *man, u32 pos, u32 size) {
     u32 bit = pos % 8;
 
     pos /= 8;
     if (bit + size <= 8) {
-        GFL_AreaManFreeBitsOptOneByte(&man->bits[pos], bit, size);
+        GFL_AreaManagerFreeBitsOptOneByte(&man->bits[pos], bit, size);
     } else {
         int first = 8 - bit;
         int rest = size - first;
@@ -366,10 +366,10 @@ void GFL_AreaManDeAlloc(AreaMan *man, u32 pos, u32 size) {
         }
         man->bits[pos] &= ~sBitCountMasks[restBits];
     }
-    AreaManPrintBits(man);
+    AreaManagerPrintBits(man);
 }
 
-static u32 GFL_AreaManGetAllocatableBitIndexHead(u8 bits, u32 bit, u32 size) {
+static u32 GFL_AreaManagerGetAllocatableBitIndexHead(u8 bits, u32 bit, u32 size) {
     if (size <= 8) {
         u8 mask = sBitCountMasks[size] >> bit;
         u32 end = 8 - size;
@@ -384,7 +384,7 @@ static u32 GFL_AreaManGetAllocatableBitIndexHead(u8 bits, u32 bit, u32 size) {
     return AREA_MANAGER_FAIL;
 }
 
-static u32 GFL_AreaManGetAllocatableBitIndexTail(u8 bits, u32 bit, u32 size) {
+static u32 GFL_AreaManagerGetAllocatableBitIndexTail(u8 bits, u32 bit, u32 size) {
     if (size < 8) {
         int i = bit + 1 - size;
         u8 mask = sBitCountMasks[size] >> i;
@@ -399,11 +399,11 @@ static u32 GFL_AreaManGetAllocatableBitIndexTail(u8 bits, u32 bit, u32 size) {
     return AREA_MANAGER_FAIL;
 }
 
-static void GFL_AreaManFreeBitsOptOneByte(u8 *bits, u32 bit, u32 size) {
+static void GFL_AreaManagerFreeBitsOptOneByte(u8 *bits, u32 bit, u32 size) {
     *bits &= ~(u8)(sBitCountMasks[size] >> bit);
 }
 
-static BOOL GFL_AreaManSetBitsCore(AreaMan *man, int pos, u32 size) {
+static BOOL GFL_AreaManagerSetBitsCore(AreaMan *man, int pos, u32 size) {
     int bit;
     int first;
     u32 mask;
@@ -428,8 +428,8 @@ static BOOL GFL_AreaManSetBitsCore(AreaMan *man, int pos, u32 size) {
     }
     if (mask & man->bits[pos]) {
         if (man->debugPrint) {
-            AreaManPrintByte(mask);
-            AreaManPrintByte(man->bits[pos]);
+            AreaManagerPrintByte(mask);
+            AreaManagerPrintByte(man->bits[pos]);
         }
         return FALSE;
     }
@@ -443,21 +443,21 @@ static BOOL GFL_AreaManSetBitsCore(AreaMan *man, int pos, u32 size) {
     return TRUE;
 }
 
-static void AreaManPrintByte(u8 bits) {
+static void AreaManagerPrintByte(u8 bits) {
 }
 
-static void AreaManPrintBits(AreaMan *man) {
+static void AreaManagerPrintBits(AreaMan *man) {
     int i;
 
     if (man->debugPrint) {
         for (i = 0; i < man->bytes; i++) {
-            AreaManPrintByte(man->bits[i]);
+            AreaManagerPrintByte(man->bits[i]);
         }
     }
 }
 
-static void AreaManPrintAlloc(AreaMan *man, u32 pos, u32 size, u32 line) {
+static void AreaManagerPrintAlloc(AreaMan *man, u32 pos, u32 size, u32 line) {
     if (man->debugPrint) {
-        AreaManPrintBits(man);
+        AreaManagerPrintBits(man);
     }
 }

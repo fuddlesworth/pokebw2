@@ -9,9 +9,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Please take your designated position\nand start the battle."
-    ParentActorMsg MSGFILE_SCRIPT, UnionRoomColosseum_Text_PleaseTakeDesignatedPosition, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UnionRoomColosseum_Text_PleaseTakeDesignatedPosition, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

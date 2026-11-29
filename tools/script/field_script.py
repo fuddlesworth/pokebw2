@@ -65,7 +65,7 @@ SIZES = {"u8": 1, "u16": 2, "any": 2, "var": 2, "u32": 4}
 DIRECTIVES = {1: ".byte", 2: ".2byte", 4: ".4byte"}
 # The arguments that are offsets, relative to their end: code, movement data and other data
 CODE_REFERENCES = {"VMCall": 0, "VMJump": 0, "VMJumpIf": 1, "VMCallIf": 1}
-MOVEMENT_REFERENCES = {"ActorCmdExec": 1}
+MOVEMENT_REFERENCES = {"ActorCommandExec": 1}
 DATA_REFERENCES = {"ElevatorSetTablePtr": 0}
 # Commands after which the script doesn't go on
 ENDS = {"VMHalt", "VMReturn", "VMJump", "RTEndGlobal"}

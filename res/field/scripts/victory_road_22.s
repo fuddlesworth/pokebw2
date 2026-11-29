@@ -19,7 +19,7 @@ Script_3:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004F
-    ActorSetGPos 9, 35, 2, 32, 1
+    ActorSetGPosition 9, 35, 2, 32, 1
     VMJump L_006E
 
 L_004F:
@@ -27,25 +27,25 @@ L_004F:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_006E
-    ActorSetGPos 9, 30, 2, 33, 2
+    ActorSetGPosition 9, 30, 2, 33, 2
 
 L_006E:
     VMHalt
 
 Script_2:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_012C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_012C
+    ActorCommandWait
     PVPlay 571, 0
     // "Kwaaaaan!"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad22_Text_Kwaaaaan, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad22_Text_Kwaaaaan, 9, 0, 0
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     ActorWalkRoute 9, 44, 19, 1, 6, 0
-    ActorCmdWait
-    ActorCmdExec 9, Movement_0114
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 9, Movement_0114
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
     SEWait
@@ -58,14 +58,14 @@ Script_5:
     ActorsPauseAll
     PVPlay 571, 0
     // "Kwaaaaan!"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad22_Text_Kwaaaaan, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad22_Text_Kwaaaaan, 9, 0, 0
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     ActorWalkRoute 9, 35, 32, 1, 6, 0
-    ActorCmdWait
-    ActorCmdExec 9, Movement_0114
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 9, Movement_0114
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
     SEWait
@@ -94,14 +94,14 @@ Script_4:
     ActorSetEyeToEye
     PVPlay 571, 0
     // "Kwaaan!"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad22_Text_Kwaaan, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad22_Text_Kwaaan, 9, 0, 0
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     // "The Pokémon won't move.\nIt might be protecting something..."
-    SystemMsg VictoryRoad22_Text_PokemonWontMoveMight, 2
+    SystemMessage VictoryRoad22_Text_PokemonWontMoveMight, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

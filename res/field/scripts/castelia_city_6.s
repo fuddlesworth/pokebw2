@@ -19,8 +19,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "GAME FREAK"
-    MsgPlaceSign CasteliaCity6_Text_GameFreak, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity6_Text_GameFreak, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

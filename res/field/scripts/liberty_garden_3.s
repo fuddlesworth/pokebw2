@@ -11,14 +11,14 @@
     WorkSetConst 0x8022, 0
 
 Script_1:
-    PokePartyGetCount 0x8020, 0
+    PokemonPartyGetCount 0x8020, 0
 
 L_002A:
     VMStackPush 0x8020
     VMStackPush 0x8022
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_006C
-    PokePartyGetSpecies 0x8021, 0x8022
+    PokemonPartyGetSpecies 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 494
     VMStackCmp CMP_EQ
@@ -45,59 +45,59 @@ Script_3:
 Script_4:
     ActorsPauseAll
     // "Victini seems to want to get out\nof the Poké Ball...[f000]븀\u0000\nWill you let it out?[f000]븁\u0000"
-    InfoMsg LibertyGarden3_Text_VictiniSeemsWantGet, 1
-    YesNoWin 0x8010
+    InfoMessage LibertyGarden3_Text_VictiniSeemsWantGet, 1
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_019F
-    MsgWinCloseAll
+    MessageWindowCloseAll
     ActorWalkRoute 255, 4, 7, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0298
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0298
+    ActorCommandWait
     ActorNew 4, 8, 1, 251, 125, 0
     PVPlay 494, 0
     // "Ta-ta-ta-tah!"
-    ActorMsg MSGFILE_SCRIPT, LibertyGarden3_Text_TaTaTaTah, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, LibertyGarden3_Text_TaTaTaTah, 251, 0, 0
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     ActorWalkRoute 251, 4, 4, 0, 8, 0
     VMSleep 20
-    ActorCmdExec 255, Movement_0290
+    ActorCommandExec 255, Movement_0290
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x48000, 0, 0x48000, 30
     EvCameraWait
-    ActorCmdWait
-    ActorCmdExec 251, Movement_01B4
-    ActorCmdWait
-    ActorCmdExec 251, Movement_01C8
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_01B4
+    ActorCommandWait
+    ActorCommandExec 251, Movement_01C8
+    ActorCommandWait
     PVPlay 494, 0
     PVWait
-    ActorCmdExec 251, Movement_01DC
-    ActorCmdWait
-    ActorCmdExec 251, Movement_01F0
-    ActorCmdWait
+    ActorCommandExec 251, Movement_01DC
+    ActorCommandWait
+    ActorCommandExec 251, Movement_01F0
+    ActorCommandWait
     PVPlay 494, 0
     // "Ta-ta-ta-tah!"
-    ActorMsg MSGFILE_SCRIPT, LibertyGarden3_Text_TaTaTaTah, 251, 0, 0
-    MsgWaitAdvance
+    ActorMessage MSGFILE_SCRIPT, LibertyGarden3_Text_TaTaTaTah, 251, 0, 0
+    MessageWaitAdvance
     PVWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     ActorWalkRoute 251, 4, 6, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 251, Movement_02B8
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_02B8
+    ActorCommandWait
     PVPlay 494, 0
     PVWait
     ActorDelete 251
     // "Victini has returned to its Poké Ball\nwith an air of satisfaction."
-    InfoMsg LibertyGarden3_Text_VictiniHasReturnedIts, 1
+    InfoMessage LibertyGarden3_Text_VictiniHasReturnedIts, 1
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     EvCameraReturn 20
     EvCameraWait
     EvCameraRebind
@@ -107,9 +107,9 @@ Script_4:
 
 L_019F:
     // "Victini seems lonely\nin the Poké Ball..."
-    InfoMsg LibertyGarden3_Text_VictiniSeemsLonelyPoke, 1
+    InfoMessage LibertyGarden3_Text_VictiniSeemsLonelyPoke, 1
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x400a, 0
 
 L_01AE:
@@ -202,9 +202,9 @@ Movement_02B8:
     MoveEnd
     LastKeyWait
     VMNop2
-    PokePartyGetSpecies 0, 51
+    PokemonPartyGetSpecies 0, 51
     VMNop2
-    PokePartyGetSpecies 0, 49
+    PokemonPartyGetSpecies 0, 49
     VMHalt
     .byte 0xfe
     .balign 4, 0

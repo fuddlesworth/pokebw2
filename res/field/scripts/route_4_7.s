@@ -11,9 +11,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hi!\nWelcome![f000]븁\u0000\nWell...\nThere is nothing here."
-    ParentActorMsg MSGFILE_SCRIPT, Route47_Text_HiWelcomeWellThere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route47_Text_HiWelcomeWellThere, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -23,9 +23,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You know, on Thursdays,\nsome Pokémon fly here."
-    ParentActorMsg MSGFILE_SCRIPT, Route47_Text_KnowThursdaysSomePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route47_Text_KnowThursdaysSomePokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -35,9 +35,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If I'm with a big Pokémon,\neven I look slim!"
-    ParentActorMsg MSGFILE_SCRIPT, Route47_Text_IfImBigPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route47_Text_IfImBigPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

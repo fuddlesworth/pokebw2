@@ -30,9 +30,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Of course it's dangerous\nto go out at night.[f000]븁\u0000\nMaybe you should stay inside\nduring the afternoon, too.[f000]븀\u0000\nThen there's no danger at all!"
-    ParentActorMsg MSGFILE_SCRIPT, LacunosaTown4_Text_CourseItsDangerousGo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LacunosaTown4_Text_CourseItsDangerousGo, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

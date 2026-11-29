@@ -24,10 +24,10 @@
 
 Script_5:
     ActorsPauseAll
-    CallPlaceNameDisp
-    ActorCmdExec 255, Movement_006C
-    ActorCmdWait
-    PlayerSetRailPos 2, 0, 1
+    CallPlaceNameDisplay
+    ActorCommandExec 255, Movement_006C
+    ActorCommandWait
+    PlayerSetRailPosition 2, 0, 1
     WorkSetConst EVENT_WORK_0x417c, 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -39,9 +39,9 @@ Movement_006C:
 
 Script_4:
     ActorsPauseAll
-    PlayerSetRailPos 6, 0, 0
-    ActorCmdExec 255, Movement_00A0
-    ActorCmdWait
+    PlayerSetRailPosition 6, 0, 0
+    ActorCommandExec 255, Movement_00A0
+    ActorCommandWait
     RTReserveScript 7
     LensFlareRequest
     MapChangeWarp ZONE_NIMBASA_CITY, 422, 459, 1
@@ -59,9 +59,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You can take the Battle Subway from\nGear Station!"
-    ParentActorMsg MSGFILE_SCRIPT, GearStation_Text_CanTakeBattleSubway, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GearStation_Text_CanTakeBattleSubway, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -71,9 +71,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Battle Subway is the subway\nwhere Trainers see who's strongest!"
-    ParentActorMsg MSGFILE_SCRIPT, GearStation_Text_BattleSubwaySubwayWhere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GearStation_Text_BattleSubwaySubwayWhere, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -87,16 +87,16 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_010B
     // "The Battle Subway has seven lines\nin total![f000]븁\u0000\nIf you can ride a train with “Super\" in\nits name, then you're quite the Trainer!"
-    ParentActorMsg MSGFILE_SCRIPT, GearStation_Text_BattleSubwayHasSeven_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GearStation_Text_BattleSubwayHasSeven_2, 0, 0
     VMJump L_0115
 
 L_010B:
     // "The Battle Subway has seven lines\nin total![f000]븁\u0000\nBut I heard that the only lines you can\ntake at the beginning are the Single,[f000]븀\u0000\nDouble, or Multi Trains!"
-    ParentActorMsg MSGFILE_SCRIPT, GearStation_Text_BattleSubwayHasSeven, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GearStation_Text_BattleSubwayHasSeven, 0, 0
 
 L_0115:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -134,9 +134,9 @@ L_0188:
     DebugPrint 0x8022
 
 L_0190:
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 0x8011, 4, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -146,7 +146,7 @@ L_01A6:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8023, 0
     // "Hi, hi![f000]븁\u0000\nPlease tell me how you introduce yourself\nbefore a battle and how you feel when[f000]븀\u0000\nyou win or lose."
-    ActorMsg MSGFILE_SCRIPT, GearStation_Text_HiHiPleaseTell, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, GearStation_Text_HiHiPleaseTell, 0x8011, 4, 0
 
 L_01C4:
     VMStackPush 0x8023
@@ -210,8 +210,8 @@ L_02BE:
     VMJump L_02D0
 
 L_02D0:
-    ActorMsg MSGFILE_SCRIPT, 0x8026, 0x8011, 4, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8026, 0x8011, 4, 0
+    ActorMessageClose
     FadeOutBlackQ
     FadeWait
     FieldClose
@@ -224,8 +224,8 @@ L_02D0:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_033C
     // "Thanks! Will you tell me your other\nfeelings, too?"
-    ActorMsg MSGFILE_SCRIPT, GearStation_Text_ThanksWillTellOther, 0x8011, 4, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, GearStation_Text_ThanksWillTellOther, 0x8011, 4, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_NE
@@ -270,9 +270,9 @@ Script_7:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03AB
     // "Under Construction"
-    SystemMsg GearStation_Text_UnderConstruction, 2
+    SystemMessage GearStation_Text_UnderConstruction, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_03B5
 
 L_03AB:
@@ -287,9 +287,9 @@ Script_8:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Single Trains"
-    SystemMsg GearStation_Text_PlatformSingleTrains, 2
+    SystemMessage GearStation_Text_PlatformSingleTrains, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -298,9 +298,9 @@ Script_9:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Double Trains"
-    SystemMsg GearStation_Text_PlatformDoubleTrains, 2
+    SystemMessage GearStation_Text_PlatformDoubleTrains, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -309,9 +309,9 @@ Script_10:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Multi Trains"
-    SystemMsg GearStation_Text_PlatformMultiTrains, 2
+    SystemMessage GearStation_Text_PlatformMultiTrains, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -320,9 +320,9 @@ Script_11:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Wi-Fi Trains"
-    SystemMsg GearStation_Text_PlatformWiFiTrains, 2
+    SystemMessage GearStation_Text_PlatformWiFiTrains, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -331,9 +331,9 @@ Script_12:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Super Single Trains"
-    SystemMsg GearStation_Text_PlatformSuperSingleTrains, 2
+    SystemMessage GearStation_Text_PlatformSuperSingleTrains, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -342,9 +342,9 @@ Script_13:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Super Double Trains"
-    SystemMsg GearStation_Text_PlatformSuperDoubleTrains, 2
+    SystemMessage GearStation_Text_PlatformSuperDoubleTrains, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -353,9 +353,9 @@ Script_14:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Super Multi Trains"
-    SystemMsg GearStation_Text_PlatformSuperMultiTrains, 2
+    SystemMessage GearStation_Text_PlatformSuperMultiTrains, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -364,9 +364,9 @@ Script_15:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Trains to Anville Town"
-    SystemMsg GearStation_Text_PlatformTrainsAnvilleTown, 2
+    SystemMessage GearStation_Text_PlatformTrainsAnvilleTown, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

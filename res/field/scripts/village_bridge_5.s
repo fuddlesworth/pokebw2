@@ -13,9 +13,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I wonder if veteran Pokémon raise\nor train young Pokémon."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge5_Text_WonderIfVeteranPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge5_Text_WonderIfVeteranPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -25,9 +25,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I wish somebody would raise me like this.\nWith three meals and a nap every day."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge5_Text_WishSomebodyWouldRaise, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge5_Text_WishSomebodyWouldRaise, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -37,9 +37,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Follow me, Ducklett!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge5_Text_FollowDucklett, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge5_Text_FollowDucklett, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -50,10 +50,10 @@ Script_4:
     ActorSetEyeToEye
     PVPlay 552, 0
     // "Buuuurp!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge5_Text_Buuuurp, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge5_Text_Buuuurp, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -64,10 +64,10 @@ Script_5:
     ActorSetEyeToEye
     PVPlay 580, 0
     // "Quak!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge5_Text_Quak, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge5_Text_Quak, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

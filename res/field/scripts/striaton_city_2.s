@@ -84,8 +84,8 @@ Script_16:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_015E
-    ActorSetGPos 255, 6, 0, 8, 2
-    ActorSetGPos 10, 5, 0, 8, 3
+    ActorSetGPosition 255, 6, 0, 8, 2
+    ActorSetGPosition 10, 5, 0, 8, 3
     VMJump L_01BA
 
 L_015E:
@@ -93,8 +93,8 @@ L_015E:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018F
-    ActorSetGPos 255, 15, 0, 14, 3
-    ActorSetGPos 9, 16, 0, 14, 2
+    ActorSetGPosition 255, 15, 0, 14, 3
+    ActorSetGPosition 9, 16, 0, 14, 2
     VMJump L_01BA
 
 L_018F:
@@ -102,8 +102,8 @@ L_018F:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BA
-    ActorSetGPos 255, 12, 0, 10, 3
-    ActorSetGPos 11, 13, 0, 10, 2
+    ActorSetGPosition 255, 12, 0, 10, 3
+    ActorSetGPosition 11, 13, 0, 10, 2
 
 L_01BA:
     VMHalt
@@ -195,18 +195,18 @@ L_02C1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Eeeooow! You're intense![f000]븁\u0000\nBattling together with you\ngot me all fired up, man![f000]븀\u0000\nCome battle again sometime!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_EeeooowYoureIntenseBattling, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_EeeooowYoureIntenseBattling, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0302
 
 L_02EE:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You look like you'd be fun to\nbattle together with![f000]븀\u0000\nAll right! Team up with me tomorrow!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_LookLikeYoudFun, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_LookLikeYoudFun, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0302:
     VMJump L_03BC
@@ -224,18 +224,18 @@ L_031B:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Battling together with you helped\nme find new potential in myself.[f000]븀\u0000\nThat's what I think.[f000]븁\u0000\nI'd like it if you were to team up\nwith me tomorrow as well."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_BattlingTogetherHelpedFind, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_BattlingTogetherHelpedFind, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_035C
 
 L_0348:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Losing made me realize something.[f000]븁\u0000\nIf I were to team up with you,\nour onslaught would be like a torrent!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_LosingMadeRealizeSomething, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_LosingMadeRealizeSomething, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_035C:
     VMJump L_03BC
@@ -253,18 +253,18 @@ L_0375:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "...What a surprise.\nYou...are very strong.[f000]븁\u0000\nWould you team up with me again sometime?\nThere's still much I want to learn."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WhatSurpriseVeryStrong, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WhatSurpriseVeryStrong, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_03B6
 
 L_03A2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "During the battle I was so\ntaken with your fighting style,[f000]븁\u0000\nI almost lost the timing for\ngiving my Pokémon directions![f000]븁\u0000\nNext time, I would like to\nteam up with you."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_DuringBattleTakenFighting, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_DuringBattleTakenFighting, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_03B6:
     VMJump L_03BC
@@ -285,13 +285,13 @@ L_03DB:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0402
     // "I'm Chili! My Fire-type Pokémon\nand I are too hot to handle![f000]븁\u0000\nWhat it boils down to is\nI want you to be my partner!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_ImChiliFireType, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ImChiliFireType, 0, 0
     FlagSet EVENT_FLAG_0x0199
     VMJump L_040C
 
 L_0402:
     // "C'mon! What it boils down to is\nI want you to be my partner!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_CmonWhatBoilsDown, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_CmonWhatBoilsDown, 0, 0
 
 L_040C:
     VMJump L_04A6
@@ -307,13 +307,13 @@ L_0425:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_044C
     // "I'm a Water-type specialist,\nand my name is Cress.[f000]븀\u0000\nPleased to make your acquaintance.[f000]븁\u0000\nYou there. Would you be so kind\nas to be my partner in a battle[f000]븀\u0000\nwith my siblings?"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_ImWaterTypeSpecialist, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ImWaterTypeSpecialist, 0, 0
     FlagSet EVENT_FLAG_0x019a
     VMJump L_0456
 
 L_044C:
     // "What do you think?\nWill you partner up with me[f000]븀\u0000\nand compete against my siblings?"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WhatThinkWillPartner, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WhatThinkWillPartner, 0, 0
 
 L_0456:
     VMJump L_04A6
@@ -329,19 +329,19 @@ L_046F:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0496
     // "Um. My name is Cilan.\nI like Grass-type Pokémon.[f000]븁\u0000\nWe were Gym Leaders, but\nin order to improve ourselves further,[f000]븀\u0000\nwe are working at this Restaurant[f000]븀\u0000\nand spending every day with Pokémon.[f000]븁\u0000\nHow about it? Would you team up with me\nand take part in a Double Battle?"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_UmNameCilanLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_UmNameCilanLike, 0, 0
     FlagSet EVENT_FLAG_0x019b
     VMJump L_04A0
 
 L_0496:
     // "How about it? Would you team up with me\nand take part in a Double Battle?"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_HowAboutWouldTeam, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HowAboutWouldTeam, 0, 0
 
 L_04A0:
     VMJump L_04A6
 
 L_04A6:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -352,7 +352,7 @@ L_04A6:
 
 L_04D0:
     // "Yeeeeooow![f000]븁\u0000\nI'm the strongest of us brothers,\nand I'll make sure you win![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_YeeeeooowImStrongestUs, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_YeeeeooowImStrongestUs, 0, 0
     VMJump L_0526
 
 L_04E0:
@@ -362,7 +362,7 @@ L_04E0:
 
 L_04F3:
     // "That's wonderful. With me, Cress,\nas your partner, victory is assured.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_ThatsWonderfulCressPartner, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ThatsWonderfulCressPartner, 0, 0
     VMJump L_0526
 
 L_0503:
@@ -372,11 +372,11 @@ L_0503:
 
 L_0516:
     // "OK. If you're fine with me,\nI will put everything I have into[f000]븀\u0000\nbeing your partner in battle![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_OkIfYoureFine, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkIfYoureFine, 0, 0
     VMJump L_0526
 
 L_0526:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
     FadeExWait
     EvCameraInit
@@ -387,21 +387,21 @@ L_0526:
     ActorAdd 1
     ActorAdd 2
     ActorAdd 3
-    ActorSetGPos 255, 9, 1, 1, 3
-    ActorSetGPos 0, 9, 0, 5, 0
-    ActorSetGPos 1, 10, 0, 5, 0
-    ActorSetGPos 2, 11, 0, 5, 0
-    ActorSetGPos 3, 12, 0, 5, 0
-    ActorSetGPos 7, 13, 0, 5, 0
-    ActorSetGPos 8, 8, 0, 5, 0
+    ActorSetGPosition 255, 9, 1, 1, 3
+    ActorSetGPosition 0, 9, 0, 5, 0
+    ActorSetGPosition 1, 10, 0, 5, 0
+    ActorSetGPosition 2, 11, 0, 5, 0
+    ActorSetGPosition 3, 12, 0, 5, 0
+    ActorSetGPosition 7, 13, 0, 5, 0
+    ActorSetGPosition 8, 8, 0, 5, 0
     WorkCmpConst EVENT_WORK_0x400a, 1
     VMJumpIf CMP_EQ, L_05C9
     VMJump L_05F3
 
 L_05C9:
-    ActorSetGPos 10, 9, 1, 2, 3
-    ActorSetGPos 9, 13, 1, 1, 2
-    ActorSetGPos 11, 13, 1, 2, 2
+    ActorSetGPosition 10, 9, 1, 2, 3
+    ActorSetGPosition 9, 13, 1, 1, 2
+    ActorSetGPosition 11, 13, 1, 2, 2
     VMJump L_066D
 
 L_05F3:
@@ -410,9 +410,9 @@ L_05F3:
     VMJump L_0630
 
 L_0606:
-    ActorSetGPos 9, 9, 1, 2, 3
-    ActorSetGPos 10, 13, 1, 1, 2
-    ActorSetGPos 11, 13, 1, 2, 2
+    ActorSetGPosition 9, 9, 1, 2, 3
+    ActorSetGPosition 10, 13, 1, 1, 2
+    ActorSetGPosition 11, 13, 1, 2, 2
     VMJump L_066D
 
 L_0630:
@@ -421,9 +421,9 @@ L_0630:
     VMJump L_066D
 
 L_0643:
-    ActorSetGPos 11, 9, 1, 2, 3
-    ActorSetGPos 9, 13, 1, 1, 2
-    ActorSetGPos 10, 13, 1, 2, 2
+    ActorSetGPosition 11, 9, 1, 2, 3
+    ActorSetGPosition 9, 13, 1, 1, 2
+    ActorSetGPosition 10, 13, 1, 2, 2
     VMJump L_066D
 
 L_066D:
@@ -436,11 +436,11 @@ L_066D:
 
 L_0690:
     // "That's that, then!\nI'm going to show you what[f000]븀\u0000\nme and my blazing Fire types can do![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_ThatsThenImGoing, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 10, Movement_1D18
-    ActorCmdExec 9, Movement_1D20
-    ActorCmdExec 11, Movement_1D20
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ThatsThenImGoing, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 10, Movement_1D18
+    ActorCommandExec 9, Movement_1D20
+    ActorCommandExec 11, Movement_1D20
     VMJump L_0734
 
 L_06BA:
@@ -450,11 +450,11 @@ L_06BA:
 
 L_06CD:
     // "That is correct![f000]븁\u0000\nIt shall be I and my esteemed Water\ntypes that you must face in battle![f000]븁\u0000\nLet us begin, then![f000]븁\u0000\nEn garde, user of Grass-type Pokémon--\nCilan--and of Fire-type Pokémon--Chili![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_CorrectShallEsteemedWater, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 9, Movement_1D18
-    ActorCmdExec 10, Movement_1D20
-    ActorCmdExec 11, Movement_1D20
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_CorrectShallEsteemedWater, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 9, Movement_1D18
+    ActorCommandExec 10, Movement_1D20
+    ActorCommandExec 11, Movement_1D20
     VMJump L_0734
 
 L_06F7:
@@ -464,16 +464,16 @@ L_06F7:
 
 L_070A:
     // "OK... So, um,\nI'm Cilan, I like Grass-type Pokémon,[f000]븀\u0000\nand this is my partner here![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_OkUmImCilan, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 11, Movement_1D18
-    ActorCmdExec 10, Movement_1D20
-    ActorCmdExec 9, Movement_1D20
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkUmImCilan, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 11, Movement_1D18
+    ActorCommandExec 10, Movement_1D20
+    ActorCommandExec 9, Movement_1D20
     VMJump L_0734
 
 L_0734:
-    ActorCmdExec 255, Movement_1D18
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1D18
+    ActorCommandWait
     WorkCmpConst EVENT_WORK_0x400a, 1
     VMJumpIf CMP_EQ, L_0751
     VMJump L_0761
@@ -506,12 +506,12 @@ L_07A7:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07E1
-    PokePartyGetCount 0x8008, 2
+    PokemonPartyGetCount 0x8008, 2
     VMStackPush 0x8008
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07D9
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
 
 L_07D9:
     CallTrainerBattleEnd
@@ -527,8 +527,8 @@ L_07E7:
     VMJump L_0810
 
 L_07FA:
-    ActorCmdExec 9, Movement_1DA0
-    ActorCmdExec 11, Movement_1DA0
+    ActorCommandExec 9, Movement_1DA0
+    ActorCommandExec 11, Movement_1DA0
     VMJump L_0862
 
 L_0810:
@@ -537,8 +537,8 @@ L_0810:
     VMJump L_0839
 
 L_0823:
-    ActorCmdExec 10, Movement_1DA0
-    ActorCmdExec 11, Movement_1DA0
+    ActorCommandExec 10, Movement_1DA0
+    ActorCommandExec 11, Movement_1DA0
     VMJump L_0862
 
 L_0839:
@@ -547,22 +547,22 @@ L_0839:
     VMJump L_0862
 
 L_084C:
-    ActorCmdExec 10, Movement_1DA0
-    ActorCmdExec 9, Movement_1DA0
+    ActorCommandExec 10, Movement_1DA0
+    ActorCommandExec 9, Movement_1DA0
     VMJump L_0862
 
 L_0862:
-    ActorCmdWait
+    ActorCommandWait
     VMSleep 20
     WorkCmpConst EVENT_WORK_0x400a, 1
     VMJumpIf CMP_EQ, L_087B
     VMJump L_0895
 
 L_087B:
-    ActorCmdExec 10, Movement_0B48
-    ActorCmdWait
+    ActorCommandExec 10, Movement_0B48
+    ActorCommandWait
     // "I was good, too,\nbut you aren't half bad![f000]븁\u0000\nHow about it,\nCilan and Cress?[f000]븁\u0000\nOut of the three of us,\nI'm the strongest Trainer, right?!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_GoodTooButArent, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_GoodTooButArent, 0, 0
     VMJump L_08EF
 
 L_0895:
@@ -571,10 +571,10 @@ L_0895:
     VMJump L_08C2
 
 L_08A8:
-    ActorCmdExec 9, Movement_0B48
-    ActorCmdWait
+    ActorCommandExec 9, Movement_0B48
+    ActorCommandWait
     // "My attacks flow like water.[f000]븁\u0000\nYou were blessed with an\namazing partner."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_AttacksFlowLikeWater, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_AttacksFlowLikeWater, 0, 0
     VMJump L_08EF
 
 L_08C2:
@@ -583,15 +583,15 @@ L_08C2:
     VMJump L_08EF
 
 L_08D5:
-    ActorCmdExec 11, Movement_0B78
-    ActorCmdWait
+    ActorCommandExec 11, Movement_0B78
+    ActorCommandWait
     // "OK... So, um,\nI'm Cilan, I like Grass-type Pokémon,[f000]븀\u0000\nand this was my partner here!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_OkUmImCilan_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkUmImCilan_2, 0, 0
     VMJump L_08EF
 
 L_08EF:
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
     FadeExWait
     WorkCmpConst EVENT_WORK_0x400a, 1
@@ -599,7 +599,7 @@ L_08EF:
     VMJump L_0924
 
 L_0912:
-    ActorSetGPos 255, 5, 0, 9, 0
+    ActorSetGPosition 255, 5, 0, 9, 0
     VMJump L_096E
 
 L_0924:
@@ -608,7 +608,7 @@ L_0924:
     VMJump L_0949
 
 L_0937:
-    ActorSetGPos 255, 15, 0, 14, 3
+    ActorSetGPosition 255, 15, 0, 14, 3
     VMJump L_096E
 
 L_0949:
@@ -617,19 +617,19 @@ L_0949:
     VMJump L_096E
 
 L_095C:
-    ActorSetGPos 255, 13, 0, 11, 0
+    ActorSetGPosition 255, 13, 0, 11, 0
     VMJump L_096E
 
 L_096E:
-    ActorSetGPos 0, 9, 1, 2, 1
-    ActorSetGPos 1, 11, 1, 1, 1
-    ActorSetGPos 2, 11, 1, 1, 1
-    ActorSetGPos 3, 11, 1, 1, 1
-    ActorSetGPos 7, 13, 0, 5, 0
-    ActorSetGPos 8, 4, 0, 14, 3
-    ActorSetGPos 10, 5, 0, 8, 1
-    ActorSetGPos 9, 16, 0, 14, 2
-    ActorSetGPos 11, 13, 0, 10, 1
+    ActorSetGPosition 0, 9, 1, 2, 1
+    ActorSetGPosition 1, 11, 1, 1, 1
+    ActorSetGPosition 2, 11, 1, 1, 1
+    ActorSetGPosition 3, 11, 1, 1, 1
+    ActorSetGPosition 7, 13, 0, 5, 0
+    ActorSetGPosition 8, 4, 0, 14, 3
+    ActorSetGPosition 10, 5, 0, 8, 1
+    ActorSetGPosition 9, 16, 0, 14, 2
+    ActorSetGPosition 11, 13, 0, 10, 1
     FlagSet EVENT_FLAG_0x03ae
     ActorDelete 1
     ActorDelete 2
@@ -645,7 +645,7 @@ L_096E:
 
 L_0A11:
     // "Eeeooow! You're intense![f000]븁\u0000\nBattling together with you\ngot me all fired up, man![f000]븀\u0000\nCome battle again sometime!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_EeeooowYoureIntenseBattling, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_EeeooowYoureIntenseBattling, 0, 0
     VMJump L_0A67
 
 L_0A21:
@@ -655,7 +655,7 @@ L_0A21:
 
 L_0A34:
     // "Battling together with you helped\nme find new potential in myself.[f000]븀\u0000\nThat's what I think.[f000]븁\u0000\nI'd like it if you were to team up\nwith me tomorrow as well."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_BattlingTogetherHelpedFind, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_BattlingTogetherHelpedFind, 0, 0
     VMJump L_0A67
 
 L_0A44:
@@ -665,12 +665,12 @@ L_0A44:
 
 L_0A57:
     // "...What a surprise.\nYou...are very strong.[f000]븁\u0000\nWould you team up with me again sometime?\nThere's still much I want to learn."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WhatSurpriseVeryStrong, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WhatSurpriseVeryStrong, 0, 0
     VMJump L_0A67
 
 L_0A67:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_DAILY_0x0ad8
     WorkCmpConst EVENT_WORK_0x400a, 1
     VMJumpIf CMP_EQ, L_0A82
@@ -708,7 +708,7 @@ L_0AD2:
 
 L_0AE5:
     // "Aww, man!\nI was all fired up, too!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_AwwManAllFired, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_AwwManAllFired, 0, 0
     VMJump L_0B3B
 
 L_0AF5:
@@ -718,7 +718,7 @@ L_0AF5:
 
 L_0B08:
     // "Oh, what's this?\nI'm amazed you turned me, Cress, down."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_OhWhatsImAmazed, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OhWhatsImAmazed, 0, 0
     VMJump L_0B3B
 
 L_0B18:
@@ -728,12 +728,12 @@ L_0B18:
 
 L_0B2B:
     // "...Ah, hmm. I must've timed...\nmy invitation poorly...[f000]븁\u0000\nTrue enough, I did want to...\nto have a Pokémon battle with you."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_AhHmmMustveTimed, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_AhHmmMustveTimed, 0, 0
     VMJump L_0B3B
 
 L_0B3B:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0B3F:
     WorkSetConst EVENT_WORK_0x400a, 0
@@ -788,7 +788,7 @@ L_0BA4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Let us tell you why the Trio Badge\nno longer exists![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_LetUsTellWhy, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_LetUsTellWhy, 0, 0
     VMCall L_0DF8
     VMJump L_0C64
 
@@ -800,9 +800,9 @@ L_0C0C:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hey! You've got the...\nOh yeah...[f000]븀\u0000\nThere's no Trio Badge now!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_HeyYouveGotOh, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HeyYouveGotOh, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x01cd
     VMJump L_0C64
 
@@ -814,9 +814,9 @@ L_0C3D:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hey! You've got the...\nOh yeah...[f000]븀\u0000\nThere's no Trio Badge now!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_HeyYouveGotOh, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HeyYouveGotOh, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0C64:
     VMJump L_0DF0
@@ -842,7 +842,7 @@ L_0C6A:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "A day that's important to me, Cress...[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_DayThatsImportantCress, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_DayThatsImportantCress, 0, 0
     VMCall L_0DF8
     VMJump L_0D2A
 
@@ -854,9 +854,9 @@ L_0CD2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I hope today is a special day for you."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_HopeTodaySpecialDay, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HopeTodaySpecialDay, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x01ce
     VMJump L_0D2A
 
@@ -868,9 +868,9 @@ L_0D03:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I hope today is a special day for you."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_HopeTodaySpecialDay, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HopeTodaySpecialDay, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0D2A:
     VMJump L_0DF0
@@ -896,7 +896,7 @@ L_0D30:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Well, why don't I tell you\nwhat happened...[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WellWhyDontTell, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WellWhyDontTell, 0, 0
     VMCall L_0DF8
     VMJump L_0DF0
 
@@ -908,9 +908,9 @@ L_0D98:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Welcome to Striaton Restaurant![f000]븁\u0000\nThis place used to be a\nPokémon Gym, but a lot happened..."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WelcomeStriatonRestaurantPlace, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WelcomeStriatonRestaurantPlace, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x01cf
     VMJump L_0DF0
 
@@ -922,16 +922,16 @@ L_0DC9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Welcome to Striaton Restaurant![f000]븁\u0000\nThis place used to be a\nPokémon Gym, but a lot happened..."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WelcomeStriatonRestaurantPlace, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WelcomeStriatonRestaurantPlace, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0DF0:
     WorkSetConst EVENT_WORK_0x400a, 0
     VMReturn
 
 L_0DF8:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FadeOutBlack
     RTReserveScript 1
     FadeWait
@@ -947,7 +947,7 @@ Script_15:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E3B
     // "The unobtainable Trio Badge...[f000]븁\u0000\nNo! One day we will make the\nTrio Badge shine again!"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_UnobtainableTrioBadgeNo, 10, 0, 0
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_UnobtainableTrioBadgeNo, 10, 0, 0
     VMJump L_0E7F
 
 L_0E3B:
@@ -956,7 +956,7 @@ L_0E3B:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E60
     // "Part of my past I want to forget...\nNo, I mustn't forget it."
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_PartPastWantForget, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_PartPastWantForget, 9, 0, 0
     VMJump L_0E7F
 
 L_0E60:
@@ -965,11 +965,11 @@ L_0E60:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E7F
     // "Because of that day, we can\ntruly aim for the top!"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_BecauseDayWeCan, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_BecauseDayWeCan, 11, 0, 0
 
 L_0E7F:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4045, 1
     WorkSetConst EVENT_WORK_0x4196, 4
     FinishAllEvents
@@ -981,9 +981,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hello! I'm giving out water!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_HelloImGivingOut, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HelloImGivingOut, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -993,9 +993,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Welcome![f000]븁\u0000\nThis is a lively restaurant where\nyou can enjoy a show!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WelcomeLivelyRestaurantWhere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WelcomeLivelyRestaurantWhere, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1013,7 +1013,7 @@ Script_18:
     VMJump L_0EF5
 
 L_0EEA:
-    WordSetPokeSpecies 1, 511
+    WordSetPokemonSpecies 1, 511
     VMJump L_0F31
 
 L_0EF5:
@@ -1022,7 +1022,7 @@ L_0EF5:
     VMJump L_0F13
 
 L_0F08:
-    WordSetPokeSpecies 1, 513
+    WordSetPokemonSpecies 1, 513
     VMJump L_0F31
 
 L_0F13:
@@ -1031,47 +1031,47 @@ L_0F13:
     VMJump L_0F31
 
 L_0F26:
-    WordSetPokeSpecies 1, 515
+    WordSetPokemonSpecies 1, 515
     VMJump L_0F31
 
 L_0F31:
     DebugPrint EVENT_WORK_0x418e
-    ActorCmdExec 0, Movement_21F4
-    ActorCmdWait
-    PlayerGetGPos 0x8021, 0x8022
+    ActorCommandExec 0, Movement_21F4
+    ActorCommandWait
+    PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 1
     ActorWalkRoute 0, 0x8021, 0x8022, 0, 8, 0
     VMSleep 16
-    ActorCmdExec 255, Movement_1D48
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1D48
+    ActorCommandWait
     // "Huh? Aren't you going to guess which\n[f000]ā\u0001\u0001 has the Big Mushroom?"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_HuhArentGoingGuess, 0, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HuhArentGoingGuess, 0, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_102E
     // "I see... Well, come talk to me\nif you change your mind![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_SeeWellComeTalk, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_SeeWellComeTalk, 0, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 0, 9, 2, 0, 8, 0
-    ActorCmdExec 1, Movement_1D08
-    ActorCmdExec 2, Movement_1D08
-    ActorCmdExec 3, Movement_1D08
-    ActorCmdWait
-    ActorSetGPos 1, 10, 1, 1, 1
-    ActorSetGPos 2, 11, 1, 1, 1
-    ActorSetGPos 3, 12, 1, 1, 1
-    ActorCmdExec 1, Movement_1E8C
-    ActorCmdExec 3, Movement_1EA4
+    ActorCommandExec 1, Movement_1D08
+    ActorCommandExec 2, Movement_1D08
+    ActorCommandExec 3, Movement_1D08
+    ActorCommandWait
+    ActorSetGPosition 1, 10, 1, 1, 1
+    ActorSetGPosition 2, 11, 1, 1, 1
+    ActorSetGPosition 3, 12, 1, 1, 1
+    ActorCommandExec 1, Movement_1E8C
+    ActorCommandExec 3, Movement_1EA4
     VMSleep 16
-    ActorCmdExec 2, Movement_1E98
-    ActorCmdWait
+    ActorCommandExec 2, Movement_1E98
+    ActorCommandWait
     ActorDelete 1
     ActorDelete 2
     ActorDelete 3
-    ActorCmdExec 0, Movement_1D50
-    ActorCmdWait
+    ActorCommandExec 0, Movement_1D50
+    ActorCommandWait
     FlagSet EVENT_FLAG_0x03ae
     WorkSetConst EVENT_WORK_0x400c, 0
     WorkSetConst EVENT_WORK_0x400b, 0
@@ -1079,14 +1079,14 @@ L_0F31:
 
 L_102E:
     // "OK! Find the [f000]ā\u0001\u0001 that\nI asked you to follow!"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_OkFindAskedFollow, 0, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkFindAskedFollow, 0, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     ActorWalkRoute 0, 9, 2, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 0, Movement_1D50
-    ActorCmdExec 255, Movement_1D10
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 0, Movement_1D50
+    ActorCommandExec 255, Movement_1D10
+    ActorCommandWait
 
 L_1060:
     FinishAllEvents
@@ -1100,7 +1100,7 @@ Script_6:
     VMJump L_1086
 
 L_107B:
-    WordSetPokeSpecies 1, 511
+    WordSetPokemonSpecies 1, 511
     VMJump L_10C2
 
 L_1086:
@@ -1109,7 +1109,7 @@ L_1086:
     VMJump L_10A4
 
 L_1099:
-    WordSetPokeSpecies 1, 513
+    WordSetPokemonSpecies 1, 513
     VMJump L_10C2
 
 L_10A4:
@@ -1118,7 +1118,7 @@ L_10A4:
     VMJump L_10C2
 
 L_10B7:
-    WordSetPokeSpecies 1, 515
+    WordSetPokemonSpecies 1, 515
     VMJump L_10C2
 
 L_10C2:
@@ -1129,9 +1129,9 @@ L_10C2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You want to see the [f000]ā\u0001\u0001 again?[f000]븁\u0000\nThere are a lot of preparations and\nsuch to make, so come back tomorrow!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WantSeeAgainThere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WantSeeAgainThere, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_11BF
 
 L_10EF:
@@ -1146,7 +1146,7 @@ L_10EF:
     VMJump L_1126
 
 L_111B:
-    WordSetPokeSpecies 1, 511
+    WordSetPokemonSpecies 1, 511
     VMJump L_1162
 
 L_1126:
@@ -1155,7 +1155,7 @@ L_1126:
     VMJump L_1144
 
 L_1139:
-    WordSetPokeSpecies 1, 513
+    WordSetPokemonSpecies 1, 513
     VMJump L_1162
 
 L_1144:
@@ -1164,14 +1164,14 @@ L_1144:
     VMJump L_1162
 
 L_1157:
-    WordSetPokeSpecies 1, 515
+    WordSetPokemonSpecies 1, 515
     VMJump L_1162
 
 L_1162:
     DebugPrint EVENT_WORK_0x418e
     // "Will you come see Striaton Restaurant's\nfamous [f000]ā\u0001\u0001 show?"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WillComeSeeStriaton, 0, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WillComeSeeStriaton, 0, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1181,9 +1181,9 @@ L_1162:
 
 L_1195:
     // "That's too bad...\nI guarantee it's great, though."
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_ThatsTooBadGuarantee, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ThatsTooBadGuarantee, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_11A5:
     VMJump L_11BF
@@ -1192,9 +1192,9 @@ L_11AB:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "OK! Find the [f000]ā\u0001\u0001 that\nI asked you to follow!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_OkFindAskedFollow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkFindAskedFollow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_11BF:
     FinishAllEvents
@@ -1203,41 +1203,41 @@ L_11BF:
 
 L_11C5:
     // "OK!\nI'm going to get all fired up![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_OkImGoingGet, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkImGoingGet, 0, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 255, 11, 3, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 255, Movement_1D48
-    ActorCmdExec 0, Movement_1DD0
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_1D48
+    ActorCommandExec 0, Movement_1DD0
+    ActorCommandWait
     // "Ready all [f000]ā\u0001\u0001!\nEveryone, gather up![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_ReadyAllEveryoneGather, 0, 0, 1
-    ActorMsgClose
-    ActorCmdExec 0, Movement_1DD0
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ReadyAllEveryoneGather, 0, 0, 1
+    ActorMessageClose
+    ActorCommandExec 0, Movement_1DD0
     VMSleep 10
     VMCall L_1389
     FlagReset EVENT_FLAG_0x03ae
     ActorAdd 1
     ActorAdd 2
     ActorAdd 3
-    ActorCmdExec 1, Movement_1E5C
-    ActorCmdExec 2, Movement_1E6C
-    ActorCmdExec 3, Movement_1E78
+    ActorCommandExec 1, Movement_1E5C
+    ActorCommandExec 2, Movement_1E6C
+    ActorCommandExec 3, Movement_1E78
     PVWait
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1E14
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1E14
     VMSleep 8
-    ActorCmdExec 2, Movement_1E14
+    ActorCommandExec 2, Movement_1E14
     VMSleep 8
-    ActorCmdExec 3, Movement_1E14
-    ActorCmdWait
+    ActorCommandExec 3, Movement_1E14
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xdd000, 0xb8000, 0x1000f, 49152, 30
     EvCameraWait
     // "The [f000]ā\u0001\u0001 that I will have you\nfollow today is...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_WillHaveFollowToday, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WillHaveFollowToday, 0, 0, 0
+    MessageWindowCloseAll
     WorkSetConst 0x8023, 0
     Random 0x8023, 3
     WordSetItemName 0, 87
@@ -1246,13 +1246,13 @@ L_11C5:
     VMJump L_12E9
 
 L_12B3:
-    ActorCmdExec 1, Movement_1D70
-    ActorCmdWait
+    ActorCommandExec 1, Movement_1D70
+    ActorCommandWait
     // "This--the [f000]ā\u0001\u0001 that's\nabsolutely raring to go![f000]븁\u0000\nIt's holding a [f000]ĉ\u0001\u0000!\nReady, set, go![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_ThatsAbsolutelyRaringGo, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_1D88
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ThatsAbsolutelyRaringGo, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_1D88
+    ActorCommandWait
     VMCall L_1389
     PVWait
     WorkSetConst EVENT_WORK_0x400b, 10
@@ -1264,13 +1264,13 @@ L_12E9:
     VMJump L_1332
 
 L_12FC:
-    ActorCmdExec 2, Movement_1D70
-    ActorCmdWait
+    ActorCommandExec 2, Movement_1D70
+    ActorCommandWait
     // "This--the [f000]ā\u0001\u0001 with the\ncute round eyes![f000]븁\u0000\nIt's holding a [f000]ĉ\u0001\u0000!\nReady, set, go![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_CuteRoundEyesIts, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_1D88
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_CuteRoundEyesIts, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_1D88
+    ActorCommandWait
     VMCall L_1389
     PVWait
     WorkSetConst EVENT_WORK_0x400b, 20
@@ -1282,13 +1282,13 @@ L_1332:
     VMJump L_137B
 
 L_1345:
-    ActorCmdExec 3, Movement_1D70
-    ActorCmdWait
+    ActorCommandExec 3, Movement_1D70
+    ActorCommandWait
     // "This--the [f000]ā\u0001\u0001 with the\npretty tail![f000]븁\u0000\nIt's holding a [f000]ĉ\u0001\u0000!\nReady, set, go![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_PrettyTailItsHolding, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 3, Movement_1D88
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_PrettyTailItsHolding, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 3, Movement_1D88
+    ActorCommandWait
     VMCall L_1389
     PVWait
     WorkSetConst EVENT_WORK_0x400b, 30
@@ -1367,42 +1367,42 @@ L_1447:
     VMJump L_1556
 
 L_1466:
-    ActorCmdExec 1, Movement_1F18
-    ActorCmdExec 2, Movement_1F18
-    ActorCmdExec 3, Movement_1EF0
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1FB0
-    ActorCmdExec 2, Movement_1EF0
-    ActorCmdExec 3, Movement_1EC8
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1F64
-    ActorCmdExec 2, Movement_1EC8
-    ActorCmdExec 3, Movement_1F64
-    ActorCmdWait
-    ActorCmdExec 1, Movement_2044
-    ActorCmdExec 2, Movement_208C
-    ActorCmdExec 3, Movement_1FF4
-    ActorCmdWait
-    ActorCmdExec 1, Movement_211C
-    ActorCmdExec 2, Movement_1FF4
-    ActorCmdExec 3, Movement_20D4
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1FF4
-    ActorCmdExec 2, Movement_2044
-    ActorCmdExec 3, Movement_208C
-    ActorCmdWait
-    ActorCmdExec 1, Movement_21D0
-    ActorCmdExec 2, Movement_21D0
-    ActorCmdExec 3, Movement_2164
-    ActorCmdWait
-    ActorCmdExec 1, Movement_2164
-    ActorCmdExec 2, Movement_21D0
-    ActorCmdExec 3, Movement_21D0
-    ActorCmdWait
-    ActorCmdExec 1, Movement_21D0
-    ActorCmdExec 2, Movement_2164
-    ActorCmdExec 3, Movement_21D0
-    ActorCmdWait
+    ActorCommandExec 1, Movement_1F18
+    ActorCommandExec 2, Movement_1F18
+    ActorCommandExec 3, Movement_1EF0
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1FB0
+    ActorCommandExec 2, Movement_1EF0
+    ActorCommandExec 3, Movement_1EC8
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1F64
+    ActorCommandExec 2, Movement_1EC8
+    ActorCommandExec 3, Movement_1F64
+    ActorCommandWait
+    ActorCommandExec 1, Movement_2044
+    ActorCommandExec 2, Movement_208C
+    ActorCommandExec 3, Movement_1FF4
+    ActorCommandWait
+    ActorCommandExec 1, Movement_211C
+    ActorCommandExec 2, Movement_1FF4
+    ActorCommandExec 3, Movement_20D4
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1FF4
+    ActorCommandExec 2, Movement_2044
+    ActorCommandExec 3, Movement_208C
+    ActorCommandWait
+    ActorCommandExec 1, Movement_21D0
+    ActorCommandExec 2, Movement_21D0
+    ActorCommandExec 3, Movement_2164
+    ActorCommandWait
+    ActorCommandExec 1, Movement_2164
+    ActorCommandExec 2, Movement_21D0
+    ActorCommandExec 3, Movement_21D0
+    ActorCommandWait
+    ActorCommandExec 1, Movement_21D0
+    ActorCommandExec 2, Movement_2164
+    ActorCommandExec 3, Movement_21D0
+    ActorCommandWait
     VMJump L_175C
 
 L_1556:
@@ -1411,42 +1411,42 @@ L_1556:
     VMJump L_1659
 
 L_1569:
-    ActorCmdExec 1, Movement_1FB0
-    ActorCmdExec 2, Movement_1F18
-    ActorCmdExec 3, Movement_1F64
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1EC8
-    ActorCmdExec 2, Movement_1F64
-    ActorCmdExec 3, Movement_1F64
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1F64
-    ActorCmdExec 2, Movement_1F64
-    ActorCmdExec 3, Movement_1EC8
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1FF4
-    ActorCmdExec 2, Movement_2044
-    ActorCmdExec 3, Movement_208C
-    ActorCmdWait
-    ActorCmdExec 1, Movement_211C
-    ActorCmdExec 2, Movement_1FF4
-    ActorCmdExec 3, Movement_20D4
-    ActorCmdWait
-    ActorCmdExec 1, Movement_2044
-    ActorCmdExec 2, Movement_208C
-    ActorCmdExec 3, Movement_1FF4
-    ActorCmdWait
-    ActorCmdExec 1, Movement_21D0
-    ActorCmdExec 2, Movement_2164
-    ActorCmdExec 3, Movement_21D0
-    ActorCmdWait
-    ActorCmdExec 1, Movement_21D0
-    ActorCmdExec 2, Movement_21D0
-    ActorCmdExec 3, Movement_2164
-    ActorCmdWait
-    ActorCmdExec 1, Movement_2164
-    ActorCmdExec 2, Movement_21D0
-    ActorCmdExec 3, Movement_21D0
-    ActorCmdWait
+    ActorCommandExec 1, Movement_1FB0
+    ActorCommandExec 2, Movement_1F18
+    ActorCommandExec 3, Movement_1F64
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1EC8
+    ActorCommandExec 2, Movement_1F64
+    ActorCommandExec 3, Movement_1F64
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1F64
+    ActorCommandExec 2, Movement_1F64
+    ActorCommandExec 3, Movement_1EC8
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1FF4
+    ActorCommandExec 2, Movement_2044
+    ActorCommandExec 3, Movement_208C
+    ActorCommandWait
+    ActorCommandExec 1, Movement_211C
+    ActorCommandExec 2, Movement_1FF4
+    ActorCommandExec 3, Movement_20D4
+    ActorCommandWait
+    ActorCommandExec 1, Movement_2044
+    ActorCommandExec 2, Movement_208C
+    ActorCommandExec 3, Movement_1FF4
+    ActorCommandWait
+    ActorCommandExec 1, Movement_21D0
+    ActorCommandExec 2, Movement_2164
+    ActorCommandExec 3, Movement_21D0
+    ActorCommandWait
+    ActorCommandExec 1, Movement_21D0
+    ActorCommandExec 2, Movement_21D0
+    ActorCommandExec 3, Movement_2164
+    ActorCommandWait
+    ActorCommandExec 1, Movement_2164
+    ActorCommandExec 2, Movement_21D0
+    ActorCommandExec 3, Movement_21D0
+    ActorCommandWait
     VMJump L_175C
 
 L_1659:
@@ -1455,59 +1455,59 @@ L_1659:
     VMJump L_175C
 
 L_166C:
-    ActorCmdExec 1, Movement_1EC8
-    ActorCmdExec 2, Movement_1FB0
-    ActorCmdExec 3, Movement_1EF0
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1EF0
-    ActorCmdExec 2, Movement_1F18
-    ActorCmdExec 3, Movement_1F18
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1EC8
-    ActorCmdExec 2, Movement_1F64
-    ActorCmdExec 3, Movement_1F64
-    ActorCmdWait
-    ActorCmdExec 1, Movement_208C
-    ActorCmdExec 2, Movement_1FF4
-    ActorCmdExec 3, Movement_2044
-    ActorCmdWait
-    ActorCmdExec 1, Movement_2044
-    ActorCmdExec 2, Movement_1FF4
-    ActorCmdExec 3, Movement_208C
-    ActorCmdWait
-    ActorCmdExec 1, Movement_208C
-    ActorCmdExec 2, Movement_1FF4
-    ActorCmdExec 3, Movement_2044
-    ActorCmdWait
-    ActorCmdExec 1, Movement_21AC
-    ActorCmdExec 2, Movement_21AC
-    ActorCmdExec 3, Movement_2188
-    ActorCmdWait
-    ActorCmdExec 1, Movement_21AC
-    ActorCmdExec 2, Movement_2188
-    ActorCmdExec 3, Movement_21AC
-    ActorCmdWait
-    ActorCmdExec 1, Movement_2188
-    ActorCmdExec 2, Movement_21AC
-    ActorCmdExec 3, Movement_21AC
-    ActorCmdWait
+    ActorCommandExec 1, Movement_1EC8
+    ActorCommandExec 2, Movement_1FB0
+    ActorCommandExec 3, Movement_1EF0
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1EF0
+    ActorCommandExec 2, Movement_1F18
+    ActorCommandExec 3, Movement_1F18
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1EC8
+    ActorCommandExec 2, Movement_1F64
+    ActorCommandExec 3, Movement_1F64
+    ActorCommandWait
+    ActorCommandExec 1, Movement_208C
+    ActorCommandExec 2, Movement_1FF4
+    ActorCommandExec 3, Movement_2044
+    ActorCommandWait
+    ActorCommandExec 1, Movement_2044
+    ActorCommandExec 2, Movement_1FF4
+    ActorCommandExec 3, Movement_208C
+    ActorCommandWait
+    ActorCommandExec 1, Movement_208C
+    ActorCommandExec 2, Movement_1FF4
+    ActorCommandExec 3, Movement_2044
+    ActorCommandWait
+    ActorCommandExec 1, Movement_21AC
+    ActorCommandExec 2, Movement_21AC
+    ActorCommandExec 3, Movement_2188
+    ActorCommandWait
+    ActorCommandExec 1, Movement_21AC
+    ActorCommandExec 2, Movement_2188
+    ActorCommandExec 3, Movement_21AC
+    ActorCommandWait
+    ActorCommandExec 1, Movement_2188
+    ActorCommandExec 2, Movement_21AC
+    ActorCommandExec 3, Movement_21AC
+    ActorCommandWait
     VMJump L_175C
 
 L_175C:
-    ActorCmdExec 1, Movement_1DB0
-    ActorCmdExec 2, Movement_1DB0
-    ActorCmdExec 3, Movement_1DB0
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1E14
+    ActorCommandExec 1, Movement_1DB0
+    ActorCommandExec 2, Movement_1DB0
+    ActorCommandExec 3, Movement_1DB0
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1E14
     VMSleep 8
-    ActorCmdExec 2, Movement_1E14
+    ActorCommandExec 2, Movement_1E14
     VMSleep 8
-    ActorCmdExec 3, Movement_1E14
-    ActorCmdWait
+    ActorCommandExec 3, Movement_1E14
+    ActorCommandWait
     // "OK! Find the [f000]ā\u0001\u0001 that\nI asked you to follow!"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_OkFindAskedFollow, 0, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkFindAskedFollow, 0, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     EvCameraMoveToDefault 30
     EvCameraWait
     EvCameraRebind
@@ -1550,7 +1550,7 @@ L_17F0:
     VMJump L_1827
 
 L_181C:
-    WordSetPokeSpecies 1, 511
+    WordSetPokemonSpecies 1, 511
     VMJump L_1863
 
 L_1827:
@@ -1559,7 +1559,7 @@ L_1827:
     VMJump L_1845
 
 L_183A:
-    WordSetPokeSpecies 1, 513
+    WordSetPokemonSpecies 1, 513
     VMJump L_1863
 
 L_1845:
@@ -1568,35 +1568,35 @@ L_1845:
     VMJump L_1863
 
 L_1858:
-    WordSetPokeSpecies 1, 515
+    WordSetPokemonSpecies 1, 515
     VMJump L_1863
 
 L_1863:
     WordSetItemName 0, 87
-    ActorCmdExec 0, Movement_1D28
-    ActorCmdWait
+    ActorCommandExec 0, Movement_1D28
+    ActorCommandWait
     // "That [f000]ā\u0001\u0001 is holding\na [f000]ĉ\u0001\u0000, right?"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_HoldingRight, 0, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HoldingRight, 0, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1917
-    MsgWinCloseAll
+    MessageWindowCloseAll
     ActorWalkRoute 255, 11, 3, 0, 8, 1
     VMSleep 16
-    ActorCmdExec 0, Movement_1D50
-    ActorCmdExec 1, Movement_1D50
-    ActorCmdExec 2, Movement_1D50
-    ActorCmdExec 3, Movement_1D50
-    ActorCmdWait
-    PlayerGetDir 0x8010
+    ActorCommandExec 0, Movement_1D50
+    ActorCommandExec 1, Movement_1D50
+    ActorCommandExec 2, Movement_1D50
+    ActorCommandExec 3, Movement_1D50
+    ActorCommandWait
+    PlayerGetDirection 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_18EC
-    ActorCmdExec 255, Movement_1D48
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1D48
+    ActorCommandWait
 
 L_18EC:
     VMStackPush EVENT_WORK_0x400b
@@ -1613,7 +1613,7 @@ L_1911:
     VMJump L_1919
 
 L_1917:
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_1919:
     VMReturn
@@ -1624,7 +1624,7 @@ L_191B:
     VMJump L_1939
 
 L_192E:
-    WordSetPokeSpecies 1, 513
+    WordSetPokemonSpecies 1, 513
     VMJump L_1975
 
 L_1939:
@@ -1633,7 +1633,7 @@ L_1939:
     VMJump L_1957
 
 L_194C:
-    WordSetPokeSpecies 1, 515
+    WordSetPokemonSpecies 1, 515
     VMJump L_1975
 
 L_1957:
@@ -1642,20 +1642,20 @@ L_1957:
     VMJump L_1975
 
 L_196A:
-    WordSetPokeSpecies 1, 511
+    WordSetPokemonSpecies 1, 511
     VMJump L_1975
 
 L_1975:
     WordSetItemName 0, 87
     // "You are...\n...[f000]븀\u0000\ntotally correct![f000]븁\u0000\nReceive your prize, a [f000]ĉ\u0001\u0000,\nfrom that [f000]ā\u0001\u0001![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_TotallyCorrectReceivePrize, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_TotallyCorrectReceivePrize, 0, 0, 0
+    MessageWindowCloseAll
     ActorAdd 13
     VMCall L_13E8
     ActorWalkRoute 13, 10, 3, 0, 4, 1
     VMSleep 16
-    ActorCmdExec 255, Movement_1D58
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1D58
+    ActorCommandWait
     PVWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -1665,10 +1665,10 @@ L_1975:
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMCall L_13E8
-    ActorCmdExec 13, Movement_1EB4
+    ActorCommandExec 13, Movement_1EB4
     VMSleep 16
-    ActorCmdExec 255, Movement_1D48
-    ActorCmdWait
+    ActorCommandExec 255, Movement_1D48
+    ActorCommandWait
     PVWait
     ActorDelete 13
     WorkSetConst EVENT_WORK_0x400b, 77
@@ -1682,7 +1682,7 @@ L_1A04:
     VMJump L_1A22
 
 L_1A17:
-    WordSetPokeSpecies 1, 511
+    WordSetPokemonSpecies 1, 511
     VMJump L_1A5E
 
 L_1A22:
@@ -1691,7 +1691,7 @@ L_1A22:
     VMJump L_1A40
 
 L_1A35:
-    WordSetPokeSpecies 1, 513
+    WordSetPokemonSpecies 1, 513
     VMJump L_1A5E
 
 L_1A40:
@@ -1700,21 +1700,21 @@ L_1A40:
     VMJump L_1A5E
 
 L_1A53:
-    WordSetPokeSpecies 1, 515
+    WordSetPokemonSpecies 1, 515
     VMJump L_1A5E
 
 L_1A5E:
     // "You are...\n...[f000]븀\u0000\ninconceivably incorrect! I'm sorry...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_InconceivablyIncorrectImSorry, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_InconceivablyIncorrectImSorry, 0, 0, 0
+    MessageWindowCloseAll
     WorkCmpConst EVENT_WORK_0x400b, 10
     VMJumpIf CMP_EQ, L_1A7F
     VMJump L_1A97
 
 L_1A7F:
-    ActorCmdExec 1, Movement_1D08
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1D70
+    ActorCommandExec 1, Movement_1D08
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1D70
     VMJump L_1AED
 
 L_1A97:
@@ -1723,9 +1723,9 @@ L_1A97:
     VMJump L_1AC2
 
 L_1AAA:
-    ActorCmdExec 2, Movement_1D08
-    ActorCmdWait
-    ActorCmdExec 2, Movement_1D70
+    ActorCommandExec 2, Movement_1D08
+    ActorCommandWait
+    ActorCommandExec 2, Movement_1D70
     VMJump L_1AED
 
 L_1AC2:
@@ -1734,13 +1734,13 @@ L_1AC2:
     VMJump L_1AED
 
 L_1AD5:
-    ActorCmdExec 3, Movement_1D08
-    ActorCmdWait
-    ActorCmdExec 3, Movement_1D70
+    ActorCommandExec 3, Movement_1D08
+    ActorCommandWait
+    ActorCommandExec 3, Movement_1D70
     VMJump L_1AED
 
 L_1AED:
-    ActorCmdWait
+    ActorCommandWait
     VMCall L_1AF7
     VMReturn
 
@@ -1750,7 +1750,7 @@ L_1AF7:
     VMJump L_1B15
 
 L_1B0A:
-    WordSetPokeSpecies 1, 511
+    WordSetPokemonSpecies 1, 511
     VMJump L_1B51
 
 L_1B15:
@@ -1759,7 +1759,7 @@ L_1B15:
     VMJump L_1B33
 
 L_1B28:
-    WordSetPokeSpecies 1, 513
+    WordSetPokemonSpecies 1, 513
     VMJump L_1B51
 
 L_1B33:
@@ -1768,20 +1768,20 @@ L_1B33:
     VMJump L_1B51
 
 L_1B46:
-    WordSetPokeSpecies 1, 515
+    WordSetPokemonSpecies 1, 515
     VMJump L_1B51
 
 L_1B51:
     // "That marks the grand finale of\nour [f000]ā\u0001\u0001 show![f000]븀\u0000\nThank you, one and all![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_MarksGrandFinaleOur, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_MarksGrandFinaleOur, 0, 0, 0
+    MessageWindowCloseAll
     WorkCmpConst EVENT_WORK_0x400b, 10
     VMJumpIf CMP_EQ, L_1B72
     VMJump L_1B88
 
 L_1B72:
-    ActorCmdExec 2, Movement_1D08
-    ActorCmdExec 3, Movement_1D08
+    ActorCommandExec 2, Movement_1D08
+    ActorCommandExec 3, Movement_1D08
     VMJump L_1C0B
 
 L_1B88:
@@ -1790,8 +1790,8 @@ L_1B88:
     VMJump L_1BB1
 
 L_1B9B:
-    ActorCmdExec 1, Movement_1D08
-    ActorCmdExec 3, Movement_1D08
+    ActorCommandExec 1, Movement_1D08
+    ActorCommandExec 3, Movement_1D08
     VMJump L_1C0B
 
 L_1BB1:
@@ -1800,8 +1800,8 @@ L_1BB1:
     VMJump L_1BDA
 
 L_1BC4:
-    ActorCmdExec 1, Movement_1D08
-    ActorCmdExec 2, Movement_1D08
+    ActorCommandExec 1, Movement_1D08
+    ActorCommandExec 2, Movement_1D08
     VMJump L_1C0B
 
 L_1BDA:
@@ -1810,25 +1810,25 @@ L_1BDA:
     VMJump L_1C0B
 
 L_1BED:
-    ActorCmdExec 1, Movement_1D08
-    ActorCmdExec 2, Movement_1D08
-    ActorCmdExec 3, Movement_1D08
+    ActorCommandExec 1, Movement_1D08
+    ActorCommandExec 2, Movement_1D08
+    ActorCommandExec 3, Movement_1D08
     VMJump L_1C0B
 
 L_1C0B:
-    ActorCmdWait
-    ActorSetGPos 1, 10, 1, 1, 1
-    ActorSetGPos 2, 11, 1, 1, 1
-    ActorSetGPos 3, 12, 1, 1, 1
-    ActorCmdExec 1, Movement_1E14
-    ActorCmdExec 2, Movement_1E14
-    ActorCmdExec 3, Movement_1E14
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1E8C
-    ActorCmdExec 3, Movement_1EA4
+    ActorCommandWait
+    ActorSetGPosition 1, 10, 1, 1, 1
+    ActorSetGPosition 2, 11, 1, 1, 1
+    ActorSetGPosition 3, 12, 1, 1, 1
+    ActorCommandExec 1, Movement_1E14
+    ActorCommandExec 2, Movement_1E14
+    ActorCommandExec 3, Movement_1E14
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1E8C
+    ActorCommandExec 3, Movement_1EA4
     VMSleep 16
-    ActorCmdExec 2, Movement_1E98
-    ActorCmdWait
+    ActorCommandExec 2, Movement_1E98
+    ActorCommandWait
     ActorDelete 1
     ActorDelete 2
     ActorDelete 3
@@ -1843,10 +1843,10 @@ Script_10:
     ActorSetEyeToEye
     PVPlay 505, 0
     // "Waaatch!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_Waaatch, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_Waaatch, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1857,10 +1857,10 @@ Script_11:
     ActorSetEyeToEye
     PVPlay 505, 0
     // "Tch-hooog!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_TchHooog, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_TchHooog, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1870,9 +1870,9 @@ Script_12:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh? This show doesn't\nfeature Patrat..."
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_OhShowDoesntFeature, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OhShowDoesntFeature, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1882,9 +1882,9 @@ Script_13:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Striaton City's triplets\nmake a fantastic combination![f000]븁\u0000\nThe user of Grass-type Pokémon, Cilan,\ncan pick the finest leaves.[f000]븁\u0000\nThe user of Water-type Pokémon, Cress,\ncan bring the finest water.[f000]븁\u0000\nThe user of Fire-type Pokémon, Chili, can\nheat water to the perfect temperature.[f000]븁\u0000\nNow I get it!\nThey can make the perfect tea!"
-    ParentActorMsg MSGFILE_SCRIPT, StriatonCity2_Text_StriatonCitysTripletsMake, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_StriatonCitysTripletsMake, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1962,7 +1962,7 @@ Movement_1DB0:
     Move 49, 1
     MoveEnd
     // "Yeeeeooow![f000]븁\u0000\nI'm the strongest of us brothers,\nand I'll make sure you win![f000]븁\u0000"
-    CheckerMsg StriatonCity2_Text_YeeeeooowImStrongestUs, 254, 0, 0
+    CheckerMessage StriatonCity2_Text_YeeeeooowImStrongestUs, 254, 0, 0
     VMStackMul
     VMHalt
     Move 33, 1

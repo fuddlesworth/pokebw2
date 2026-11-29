@@ -9,9 +9,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Apparently, this is where\nit all began for Castelia City."
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity31_Text_ApparentlyWhereAllBegan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity31_Text_ApparentlyWhereAllBegan, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

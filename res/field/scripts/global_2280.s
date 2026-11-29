@@ -25,16 +25,16 @@ Script_1:
 
 L_004C:
     // "Drayden: If you wish, I can teach your\nPokémon the strongest[f000]븀\u0000\nDragon-type move.[f000]븁\u0000\nWould you like your Pokémon to learn\nthat move?"
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_DraydenIfWishCan, 0x8011, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_DraydenIfWishCan, 0x8011, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0081
     // "Understood.\nCome again if you change your mind."
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_UnderstoodComeAgainIf, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_UnderstoodComeAgainIf, 0x8011, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0081:
@@ -44,9 +44,9 @@ L_0081:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B2
     // "I see...[f000]븁\u0000\nBut there are no Pokémon with\nyou right now that can learn this move."
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_SeeButThereNo, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_SeeButThereNo, 0x8011, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_00D7
 
@@ -56,36 +56,36 @@ L_00B2:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D7
     // "Hmm...[f000]븁\u0000\nThis Pokémon can learn this move, but\nyour bond of friendship is not yet[f000]븀\u0000\nstrong enough.[f000]븁\u0000\nThat means I cannot teach\nit this move."
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_HmmPokemonCanLearn, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_HmmPokemonCanLearn, 0x8011, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_00D7:
     // "Which Pokémon should\nlearn this move?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_WhichPokemonShouldLearn, 0x8011, 0, 0
-    ActorMsgClose
-    MoveTutorCallPokeSelect 0, 0x8010, 0x8020
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_WhichPokemonShouldLearn, 0x8011, 0, 0
+    ActorMessageClose
+    MoveTutorCallPokemonSelect 0, 0x8010, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0112
     // "Understood.\nCome again if you change your mind."
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_UnderstoodComeAgainIf, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_UnderstoodComeAgainIf, 0x8011, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0112:
-    PokePartyIsEgg 0x8010, 0x8020
+    PokemonPartyIsEgg 0x8010, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013D
     // "That's an interesting request, but...\nNot even I can teach a move to an Egg."
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_ThatsInterestingRequestBut, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_ThatsInterestingRequestBut, 0x8011, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_013D:
@@ -96,9 +96,9 @@ L_013D:
 
 L_0158:
     // "Hmm...[f000]븁\u0000\nThis Pokémon can learn this move, but\nyour bond of friendship is not yet[f000]븀\u0000\nstrong enough.[f000]븁\u0000\nThat means I cannot teach\nit this move."
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_HmmPokemonCanLearn, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_HmmPokemonCanLearn, 0x8011, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_01CB
 
@@ -109,9 +109,9 @@ L_0170:
 
 L_0183:
     // "I'm very sorry, but...[f000]븁\u0000\nThis Pokémon cannot learn this move."
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_ImVerySorryBut, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_ImVerySorryBut, 0x8011, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_01CB
 
@@ -123,9 +123,9 @@ L_019B:
 L_01AE:
     WordSetMoveName 0, MOVE_DRACO_METEOR
     // "Hmm... It looks like this Pokémon\nalready knows [f000]ć\u0001\u0000."
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_HmmLooksLikePokemon, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_HmmLooksLikePokemon, 0x8011, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_01CB
 
@@ -139,9 +139,9 @@ L_01CB:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0206
     // "Drayden: Draco Meteor's power is\nexceptional, but using it lowers[f000]븀\u0000\nthe user's Sp. Atk stat."
-    ActorMsg MSGFILE_SCRIPT, Global2280_Text_DraydenDracoMeteorsPower, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2280_Text_DraydenDracoMeteorsPower, 0x8011, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0206:
     VMReturn
@@ -157,16 +157,16 @@ Script_2:
 
 L_021C:
     // "Your quest for power has brought\nyou here...[f000]븁\u0000\nVery well.[f000]븁\u0000\nLet me reward your passion with some\nabsolutely astounding moves.[f000]븁\u0000\nThey're the ultimate moves![f000]븁\u0000\nShall I teach them to\nyour Pokémon?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_QuestPowerHasBrought, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_QuestPowerHasBrought, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_024D
     // "Hmm... Well, that is fine, as well.\nVisit if you have a change of heart."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_HmmWellFineWell, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_HmmWellFineWell, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_024D:
@@ -176,9 +176,9 @@ L_024D:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027C
     // "The Pokémon with you can't\nlearn these moves![f000]븁\u0000\nGo talk to my wife! Keh!!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_PokemonCantLearnThese, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_PokemonCantLearnThese, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_029F
 
@@ -188,36 +188,36 @@ L_027C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_029F
     // "The bond with your Pokémon\nis not strong enough! Keh!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_BondPokemonNotStrong, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_BondPokemonNotStrong, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_029F:
     // "Well, which Pokémon should I teach?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_WellWhichPokemonShould, 0, 0
-    ActorMsgClose
-    MoveTutorCallPokeSelect 1, 0x8010, 0x8020
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_WellWhichPokemonShould, 0, 0
+    ActorMessageClose
+    MoveTutorCallPokemonSelect 1, 0x8010, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02D6
     // "Hmm... Well, that is fine, as well.\nVisit if you have a change of heart."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_HmmWellFineWell, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_HmmWellFineWell, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_02D6:
-    PokePartyIsEgg 0x8010, 0x8020
+    PokemonPartyIsEgg 0x8010, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02FF
     // "Teach a move to an Egg?\nImpossible, even for me! Keh!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_TeachMoveEggImpossible, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_TeachMoveEggImpossible, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_02FF:
@@ -228,9 +228,9 @@ L_02FF:
 
 L_031A:
     // "The bond with your Pokémon\nis not strong enough! Keh!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_BondPokemonNotStrong, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_BondPokemonNotStrong, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_0382
 
@@ -241,9 +241,9 @@ L_0330:
 
 L_0343:
     // "That Pokémon can't learn a move!\nGo talk to my wife! Keh!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_PokemonCantLearnMove, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_PokemonCantLearnMove, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_0382
 
@@ -254,31 +254,31 @@ L_0359:
 
 L_036C:
     // "That Pokémon already knows\nthat move! Keh!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_PokemonAlreadyKnowsMove, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_PokemonAlreadyKnowsMove, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_0382
 
 L_0382:
     MoveTutorGetMoveID 1, 0x8020, 0x8021
-    WordSetPartyPokeName 0, 0x8020
+    WordSetPartyPokemonName 0, 0x8020
     WordSetMoveName 1, 0x8021
     // "I should teach [f000]ć\u0001\u0001 to\n[f000]ā\u0001\u0000, right? Keh!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_ShouldTeachRightKeh, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ShouldTeachRightKeh, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C5
     // "Hmm... Well, that is fine, as well.\nVisit if you have a change of heart."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_HmmWellFineWell, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_HmmWellFineWell, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_03C5:
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
     VMCall L_098A
@@ -305,24 +305,24 @@ L_0402:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0429
     // "Heya![f000]븁\u0000\nThe professor gave you a Pokémon to\nstart your journey, right?[f000]븁\u0000\nIf that Pokémon is still with you, and if\nyou two have a strong bond, there's a[f000]븀\u0000\nspecial move it can learn...[f000]븁\u0000\nWant me to teach it a battle-combo move?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_HeyaProfessorGavePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_HeyaProfessorGavePokemon, 0, 0
     FlagSet EVENT_FLAG_0x00fd
     VMJump L_0433
 
 L_0429:
     // "A special move...\nShould I teach it a battle-combo move?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_SpecialMoveShouldTeach, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_SpecialMoveShouldTeach, 0, 0
 
 L_0433:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_045A
     // "Is that so...\nWell, come on back now, y'hear?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_WellComeBackNow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_WellComeBackNow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_045A:
@@ -332,9 +332,9 @@ L_045A:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0489
     // "I can't teach these Pokémon."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_CantTeachThesePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_CantTeachThesePokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_04AC
 
@@ -344,36 +344,36 @@ L_0489:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04AC
     // "This Pokémon... Well, it doesn't look\nlike it's too comfortable with you yet."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_PokemonWellDoesntLook, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_PokemonWellDoesntLook, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_04AC:
     // "Which Pokémon should learn the move?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_WhichPokemonShouldLearn_2, 0, 0
-    ActorMsgClose
-    MoveTutorCallPokeSelect 2, 0x8010, 0x8020
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_WhichPokemonShouldLearn_2, 0, 0
+    ActorMessageClose
+    MoveTutorCallPokemonSelect 2, 0x8010, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04E3
     // "Is that so...\nWell, come on back now, y'hear?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_WellComeBackNow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_WellComeBackNow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_04E3:
-    PokePartyIsEgg 0x8010, 0x8020
+    PokemonPartyIsEgg 0x8010, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_050C
     // "Teach a move to an Egg?\nWhat kinda crazy talk is that?!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_TeachMoveEggWhat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_TeachMoveEggWhat, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_050C:
@@ -384,9 +384,9 @@ L_050C:
 
 L_0527:
     // "This Pokémon... Well, it doesn't look\nlike it's too comfortable with you yet."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_PokemonWellDoesntLook, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_PokemonWellDoesntLook, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_058F
 
@@ -397,9 +397,9 @@ L_053D:
 
 L_0550:
     // "Now, that Pokémon can't learn this\nspecial move![f000]븁\u0000\nI told ya, it's only for the Pokémon who\nstarted your journey with you."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_NowPokemonCantLearn, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_NowPokemonCantLearn, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_058F
 
@@ -410,31 +410,31 @@ L_0566:
 
 L_0579:
     // "I can't teach it twice. This Pokémon\nalready knows the special move!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_CantTeachTwicePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_CantTeachTwicePokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_058F
 
 L_058F:
     MoveTutorGetMoveID 2, 0x8020, 0x8021
-    WordSetPartyPokeName 0, 0x8020
+    WordSetPartyPokemonName 0, 0x8020
     WordSetMoveName 1, 0x8021
     // "Want me to teach [f000]ć\u0001\u0001\nto [f000]ā\u0001\u0000?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_WantTeach, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_WantTeach, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05D2
     // "Is that so...\nWell, come on back now, y'hear?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_WellComeBackNow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_WellComeBackNow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_05D2:
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
     VMCall L_098A
@@ -457,13 +457,13 @@ Script_4:
     VMJumpIf CMP_STACK, L_0638
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "I'm the master Move Tutor![f000]븁\u0000\nAnd I'm also obsessed with\n[f000]ĉ\u0001\u0000![f000]븁\u0000\nGive me [f000]ĉ\u0001\u0000,\nand I'll thank you by teaching[f000]븀\u0000\nyour Pokémon a move![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
     FlagSet EVENT_FLAG_0x0145
     VMJump L_0642
 
 L_0638:
     // "I'm the master Move Tutor![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor_2, 0, 0
 
 L_0642:
     VMCall L_0747
@@ -482,13 +482,13 @@ Script_5:
     VMJumpIf CMP_STACK, L_068B
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "I'm the master Move Tutor![f000]븁\u0000\nAnd I'm also obsessed with\n[f000]ĉ\u0001\u0000![f000]븁\u0000\nGive me [f000]ĉ\u0001\u0000,\nand I'll thank you by teaching[f000]븀\u0000\nyour Pokémon a move![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
     FlagSet EVENT_FLAG_0x0146
     VMJump L_0695
 
 L_068B:
     // "I'm the master Move Tutor![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor_2, 0, 0
 
 L_0695:
     VMCall L_0747
@@ -507,13 +507,13 @@ Script_6:
     VMJumpIf CMP_STACK, L_06DE
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "I'm the master Move Tutor![f000]븁\u0000\nAnd I'm also obsessed with\n[f000]ĉ\u0001\u0000![f000]븁\u0000\nGive me [f000]ĉ\u0001\u0000,\nand I'll thank you by teaching[f000]븀\u0000\nyour Pokémon a move![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
     FlagSet EVENT_FLAG_0x0147
     VMJump L_06E8
 
 L_06DE:
     // "I'm the master Move Tutor![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor_2, 0, 0
 
 L_06E8:
     VMCall L_0747
@@ -532,13 +532,13 @@ Script_7:
     VMJumpIf CMP_STACK, L_0731
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "I'm the master Move Tutor![f000]븁\u0000\nAnd I'm also obsessed with\n[f000]ĉ\u0001\u0000![f000]븁\u0000\nGive me [f000]ĉ\u0001\u0000,\nand I'll thank you by teaching[f000]븀\u0000\nyour Pokémon a move![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
     FlagSet EVENT_FLAG_0x0148
     VMJump L_073B
 
 L_0731:
     // "I'm the master Move Tutor![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor_2, 0, 0
 
 L_073B:
     VMCall L_0747
@@ -548,22 +548,22 @@ L_073B:
 
 L_0747:
     // "Want me to teach your\nPokémon a move?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_WantTeachPokemonMove, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_WantTeachPokemonMove, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0780
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "If you collect some [f000]ĉ\u0001\u0000,\nyou come back now."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_IfCollectSomeCome, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_IfCollectSomeCome, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0780:
     // "Well, that's just fine![f000]븁\u0000\nPick the move you want\nme to teach![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_WellThatsJustFine, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_WellThatsJustFine, 0, 0
     WorkSetConst EVENT_WORK_0x400c, 0
     WorkSetConst EVENT_WORK_0x400d, 0
     WorkSetConst EVENT_WORK_0x400e, 0
@@ -638,9 +638,9 @@ L_0886:
     VMJumpIf CMP_STACK, L_08C1
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "If you collect some [f000]ĉ\u0001\u0000,\nyou come back now."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_IfCollectSomeCome, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_IfCollectSomeCome, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_08C1:
@@ -649,21 +649,21 @@ L_08C1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08E4
     // "This Pokémon can't learn\nthat move!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_PokemonCantLearnMove_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_PokemonCantLearnMove_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_08E4:
-    PokePartyHasMove 0x8010, EVENT_WORK_0x400d, EVENT_WORK_0x400e
+    PokemonPartyHasMove 0x8010, EVENT_WORK_0x400d, EVENT_WORK_0x400e
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_090F
     // "This Pokémon already knows that move!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_PokemonAlreadyKnowsMove_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_PokemonAlreadyKnowsMove_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_090F:
@@ -678,9 +678,9 @@ L_090F:
     VMJumpIf CMP_STACK, L_0956
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "If you collect some [f000]ĉ\u0001\u0000,\nyou come back now."
-    ParentActorMsg MSGFILE_SCRIPT, Global2280_Text_IfCollectSomeCome, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_IfCollectSomeCome, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0956:
     VMReturn
@@ -690,8 +690,8 @@ Script_8:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "The Pokémon I've taken a shine to are\nthe ones you get from the professor![f000]븁\u0000\nTo teach all of these Pokémon a\nspecial move, a battle-combo move...[f000]븀\u0000\nThat's my pledge!"
-    MsgPlaceSign Global2280_Text_PokemonIveTakenShine, 1
-    MsgPlaceSignClose
+    MessagePlaceSign Global2280_Text_PokemonIveTakenShine, 1
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -702,16 +702,16 @@ Script_8:
 
 L_098A:
     WorkSetConst 0x8028, 0
-    PokePartyGetMoveCount 0x8010, 0x8020
+    PokemonPartyGetMoveCount 0x8010, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 4
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0A39
-    WordSetPartyPokeName 0, 0x8020
+    WordSetPartyPokemonName 0, 0x8020
     WordSetMoveName 1, 0x8021
     MEPlay SEQ_ME_LVUP
     // "[f000]Ă\u0001\u0000 learned\n[f000]ć\u0001\u0001!"
-    SystemMsg Global2280_Text_Learned, 0
+    SystemMessage Global2280_Text_Learned, 0
     MEWait
     VMStackPush 0x8023
     VMStackPushConst 0
@@ -721,7 +721,7 @@ L_098A:
     VMJump L_09DC
 
 L_09DA:
-    MsgWaitAdvance
+    MessageWaitAdvance
 
 L_09DC:
     VMStackPush EVENT_WORK_0x400c
@@ -738,13 +738,13 @@ L_09DC:
     WordSetItemNameEx 1, 0x8024, EVENT_WORK_0x400f, 0
     WordSetNumber 2, EVENT_WORK_0x400f, 2
     // "[f000]Ā\u0001\u0000 handed over\n[f000]ȁ\u0001\u0002 [f000]ĉ\u0001\u0001 in exchange."
-    SystemMsg Global2280_Text_HandedOverExchange, 0
+    SystemMessage Global2280_Text_HandedOverExchange, 0
     LastKeyWait
     WorkSetConst 0x8029, 0
 
 L_0A2D:
-    SystemMsgClose
-    PokePartyLearnMove 0x8020, 0x8010, 0x8021
+    SystemMessageClose
+    PokemonPartyLearnMove 0x8020, 0x8010, 0x8021
     VMReturn
 
 L_0A39:
@@ -782,16 +782,16 @@ L_0AA8:
 L_0AAA:
     WordSetMoveName 0, 0x8021
     // "Give up on learning the\nmove [f000]ć\u0001\u0000?"
-    SystemMsg Global2280_Text_GiveUpLearningMove, 0
-    YesNoWin 0x8010
+    SystemMessage Global2280_Text_GiveUpLearningMove, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B03
-    WordSetPartyPokeName 0, 0x8020
+    WordSetPartyPokemonName 0, 0x8020
     WordSetMoveName 1, 0x8021
     // "[f000]Ă\u0001\u0000 did not learn [f000]ć\u0001\u0001!"
-    SystemMsg Global2280_Text_DidNotLearn, 0
+    SystemMessage Global2280_Text_DidNotLearn, 0
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -800,10 +800,10 @@ L_0AAA:
     VMJump L_0AF9
 
 L_0AF7:
-    MsgWaitAdvance
+    MessageWaitAdvance
 
 L_0AF9:
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8028, 1
     VMReturn
 
@@ -813,11 +813,11 @@ L_0B03:
 
 L_0B0B:
     WorkSetConst 0x8028, 0
-    WordSetPartyPokeName 0, 0x8020
+    WordSetPartyPokemonName 0, 0x8020
     WordSetMoveName 1, 0x8021
     // "[f000]Ă\u0001\u0000 is trying to\nlearn [f000]ć\u0001\u0001![f000]븁\u0000\nBut [f000]Ă\u0001\u0000 can't learn more than\nfour moves.[f000]븁\u0000\nDelete a move to make room\nfor [f000]ć\u0001\u0001?"
-    SystemMsg Global2280_Text_TryingLearnButCant, 0
-    YesNoWin 0x8010
+    SystemMessage Global2280_Text_TryingLearnButCant, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -825,8 +825,8 @@ L_0B0B:
     VMReturn
 
 L_0B3A:
-    SystemMsgClose
-    CallPokeMoveReplace 0x8010, 0x8025, 0x8020, 0x8021
+    SystemMessageClose
+    CallPokemonMoveReplace 0x8010, 0x8025, 0x8020, 0x8021
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -834,11 +834,11 @@ L_0B3A:
     VMReturn
 
 L_0B5B:
-    PokePartyGetMove 0x8026, 0x8020, 0x8025
+    PokemonPartyGetMove 0x8026, 0x8020, 0x8025
     WordSetMoveName 0, 0x8026
     // "Is it OK to forget the\nmove [f000]ć\u0001\u0000?"
-    SystemMsg Global2280_Text_OkForgetMove, 0
-    YesNoWin 0x8010
+    SystemMessage Global2280_Text_OkForgetMove, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -846,14 +846,14 @@ L_0B5B:
     VMReturn
 
 L_0B87:
-    PokePartyGetMove 0x8026, 0x8020, 0x8025
-    WordSetPartyPokeName 0, 0x8020
+    PokemonPartyGetMove 0x8026, 0x8020, 0x8025
+    WordSetPartyPokemonName 0, 0x8020
     WordSetMoveName 1, 0x8026
     WordSetMoveName 2, 0x8021
     // "1, [f000]븂\u0001\u00142, and[f000]븂\u0001\u0014... [f000]븂\u0001\u0014... [f000]븂\u0001\u0014... Ta-da![f000]븅\u0001\u0003[f000]븅\u0001\u0006[f000]븁\u0000\n[f000]Ă\u0001\u0000 forgot how to\nuse [f000]ć\u0001\u0001.[f000]븁\u0000\nAnd...[f000]븁\u0000"
-    SystemMsg Global2280_Text_12TaDa, 0
+    SystemMessage Global2280_Text_12TaDa, 0
     // "[f000]Ă\u0001\u0000 learned [f000]ć\u0001\u0002!"
-    SystemMsg Global2280_Text_Learned_2, 0
+    SystemMessage Global2280_Text_Learned_2, 0
     MEPlay SEQ_ME_LVUP
     MEWait
     VMStackPush 0x8023
@@ -864,7 +864,7 @@ L_0B87:
     VMJump L_0BCD
 
 L_0BCB:
-    MsgWaitAdvance
+    MessageWaitAdvance
 
 L_0BCD:
     VMStackPush EVENT_WORK_0x400c
@@ -881,13 +881,13 @@ L_0BCD:
     WordSetItemNameEx 1, 0x8024, EVENT_WORK_0x400f, 0
     WordSetNumber 2, EVENT_WORK_0x400f, 2
     // "[f000]Ā\u0001\u0000 handed over\n[f000]ȁ\u0001\u0002 [f000]ĉ\u0001\u0001 in exchange."
-    SystemMsg Global2280_Text_HandedOverExchange, 0
+    SystemMessage Global2280_Text_HandedOverExchange, 0
     LastKeyWait
     WorkSetConst 0x802a, 0
 
 L_0C1E:
-    SystemMsgClose
-    PokePartyLearnMove 0x8020, 0x8025, 0x8021
+    SystemMessageClose
+    PokemonPartyLearnMove 0x8020, 0x8025, 0x8021
     WorkSetConst 0x8028, 1
     VMReturn
     WorkSetConst 0x8028, 0

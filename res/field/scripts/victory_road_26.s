@@ -22,14 +22,14 @@ Script_2:
     ActorsPauseAll
     PVPlay 571, 0
     // "Kwaaaaan!"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad26_Text_Kwaaaaan, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad26_Text_Kwaaaaan, 0, 0, 0
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     ActorWalkRoute 0, 4, 7, 1, 6, 1
-    ActorCmdWait
+    ActorCommandWait
     ActorWalkRoute 0, 28, 7, 1, 6, 0
-    ActorCmdWait
+    ActorCommandWait
     ActorDelete 0
     WorkSetConst EVENT_WORK_0x4123, 4
     FlagSet EVENT_FLAG_0x03c6

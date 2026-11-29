@@ -1394,7 +1394,7 @@ Pokémon's table (`a/2/0/8`) gives them. The table has the codes in the list's o
 models and then the sprites, each in the order of the codes that show them, and the packer writes each code's place
 in it into the table. To add an actor, add its constant to the list, with a value of its own, and its directory, as a
 copy of one to start from. Two places in the code still load sprites by their place in the graphics archive, the
-Funfest Missions' player icons (`sFMissionViewPlayerModels`) and an entrant's default sprite in `tournament/world_tournament/world_tournament_setup.c`, so adding a 3D model moves the sprites those name. Only a 3D model has a `model.nsbmd` or a
+Funfest Missions' player icons (`sFunfestMissionViewPlayerModels`) and an entrant's default sprite in `tournament/world_tournament/world_tournament_setup.c`, so adding a 3D model moves the sprites those name. Only a 3D model has a `model.nsbmd` or a
 `"model"`, and the code it names must have a `model.nsbmd` of its own.
 `tools/data/field_actor_data.py` writes the sprites' texture sets as the game's are, so the sources pack both archives
 byte for byte; `.venv/bin/python tools/data/field_actor_data.py dump extract/b2_us/files res/field/actors` writes

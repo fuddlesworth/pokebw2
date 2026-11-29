@@ -24,12 +24,12 @@ Script_9:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0093
-    ActorSetGPos 3, 26, 0, 65, 1
-    ActorSetGPos 13, 24, 0, 62, 1
-    ActorSetGPos 4, 28, 0, 69, 2
-    ActorSetGPos 5, 28, 0, 70, 2
-    ActorSetGPos 0, 25, 0, 65, 0
-    ActorSetGPos 1, 27, 0, 65, 0
+    ActorSetGPosition 3, 26, 0, 65, 1
+    ActorSetGPosition 13, 24, 0, 62, 1
+    ActorSetGPosition 4, 28, 0, 69, 2
+    ActorSetGPosition 5, 28, 0, 70, 2
+    ActorSetGPosition 0, 25, 0, 65, 0
+    ActorSetGPosition 1, 27, 0, 65, 0
 
 L_0093:
     VMHalt
@@ -38,102 +38,102 @@ Script_1:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 6, Movement_06DC
-    ActorCmdWait
+    ActorCommandExec 6, Movement_06DC
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: Come here.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_ComeHere, 6, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_ComeHere, 6, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 255, 25, 70, 1, 8, 0
-    ActorCmdExec 6, Movement_06E4
-    ActorCmdWait
-    ActorCmdExec 255, Movement_06EC
-    ActorCmdWait
+    ActorCommandExec 6, Movement_06E4
+    ActorCommandWait
+    ActorCommandExec 255, Movement_06EC
+    ActorCommandWait
     // "Wait a sec.[f000]븁\u0000\nHe said he wants to talk to them\nso his old allies won't get hurt.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_WaitSecHeSaid, 6, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_06D4
-    ActorCmdExec 6, Movement_06D4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_WaitSecHeSaid, 6, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_06D4
+    ActorCommandExec 6, Movement_06D4
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x1a8000, 0, 0x428000, 40
-    ActorCmdExec 6, Movement_06D4
-    ActorCmdWait
+    ActorCommandExec 6, Movement_06D4
+    ActorCommandWait
     EvCameraWait
     // "Rood: Aah! I will say it as many times\nas it takes until you understand![f000]븁\u0000\nGhetsis's real plan was\nto take over the Unova region![f000]븁\u0000\nLiberating Pokémon was nothing\nmore than an excuse![f000]븁\u0000\nIf anything, it would've made\nPokémon suffer![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_RoodAahWillSay, 2, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodAahWillSay, 2, 6, 0
+    MessageWindowCloseAll
     // "Team Plasma: Uh-huh, yeah.\nThat's a pretty speech, gramps![f000]븁\u0000\nYou fool![f000]븁\u0000\nWe're not going to listen\nto what a traitor has to say![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_TeamPlasmaUhHuh, 4, 3, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_TeamPlasmaUhHuh, 4, 3, 0
+    MessageWindowCloseAll
     EvCameraMoveToDefault 40
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCmdExec 6, Movement_04A4
-    ActorCmdWait
+    ActorCommandExec 6, Movement_04A4
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: Well, that didn't work...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_WellDidntWork, 6, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_WellDidntWork, 6, 6, 0
+    MessageWindowCloseAll
     ActorWalkRoute 6, 26, 69, 1, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: Hey![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_Hey, 6, 6, 1
-    ActorMsgClose
-    ActorCmdExec 4, Movement_06F4
-    ActorCmdExec 7, Movement_06FC
-    ActorCmdExec 8, Movement_06FC
-    ActorCmdExec 12, Movement_06FC
-    ActorCmdExec 5, Movement_06F4
-    ActorCmdExec 2, Movement_054C
-    ActorCmdExec 0, Movement_0540
-    ActorCmdExec 1, Movement_0540
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_Hey, 6, 6, 1
+    ActorMessageClose
+    ActorCommandExec 4, Movement_06F4
+    ActorCommandExec 7, Movement_06FC
+    ActorCommandExec 8, Movement_06FC
+    ActorCommandExec 12, Movement_06FC
+    ActorCommandExec 5, Movement_06F4
+    ActorCommandExec 2, Movement_054C
+    ActorCommandExec 0, Movement_0540
+    ActorCommandExec 1, Movement_0540
+    ActorCommandWait
     // "Let me through![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_LetThrough, 6, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_LetThrough, 6, 6, 0
+    MessageWindowCloseAll
     // "Team Plasma: What are you saying?\nLooking to get hurt?[f000]븁\u0000"
-    InfoMsg GiantChasm4_Text_TeamPlasmaWhatSaying, 1
-    MsgWinCloseAll
+    InfoMessage GiantChasm4_Text_TeamPlasmaWhatSaying, 1
+    MessageWindowCloseAll
     // "[f000]Ā\u0001\u0001: I'm going to get a\nstolen Pokémon back![f000]븁\u0000\nI'm not gonna listen to villains\nlike you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_ImGoingGetStolen, 6, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_ImGoingGetStolen, 6, 6, 0
+    MessageWindowCloseAll
     // "Rood!\nEx-Team Plasma![f000]븁\u0000\nWhy do you have\nPokémon by your sides?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_RoodExTeamPlasma, 6, 6, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_06FC
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodExTeamPlasma, 6, 6, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_06FC
     VMSleep 8
-    ActorCmdExec 0, Movement_06FC
-    ActorCmdExec 1, Movement_06FC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_06FC
+    ActorCommandExec 1, Movement_06FC
+    ActorCommandWait
     // "To protect what's important\nto you, right?[f000]븁\u0000\nEven if your precious Pokémon get hurt,\neven if your ideals are damaged,[f000]븀\u0000\nthe time to fight is NOW![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_ProtectWhatsImportantRight, 6, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_ProtectWhatsImportantRight, 6, 6, 0
+    MessageWindowCloseAll
     // "Team Plasma: You're just a kid!\nQuit trying to act so cool![f000]븁\u0000\nWhatever! Nobody's getting\nclose to the Plasma Frigate![f000]븀\u0000\nWipe them ALL out![f000]븁\u0000"
-    InfoMsg GiantChasm4_Text_TeamPlasmaYoureJust, 1
-    MsgWinCloseAll
+    InfoMessage GiantChasm4_Text_TeamPlasmaYoureJust, 1
+    MessageWindowCloseAll
     ActorWalkRoute 4, 28, 69, 1, 8, 0
     ActorWalkRoute 5, 28, 70, 1, 8, 0
-    ActorCmdWait
-    ActorCmdExec 4, Movement_06E4
-    ActorCmdExec 5, Movement_06E4
-    ActorCmdWait
-    ActorCmdExec 6, Movement_06EC
-    ActorCmdExec 255, Movement_06EC
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 4, Movement_06E4
+    ActorCommandExec 5, Movement_06E4
+    ActorCommandWait
+    ActorCommandExec 6, Movement_06EC
+    ActorCommandExec 255, Movement_06EC
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: [f000]Ā\u0001\u0000!\nAs usual, take the other one![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_UsualTakeOtherOne, 6, 5, 0
-    MsgWinCloseAll
-    ActorCmdExec 6, Movement_06EC
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_UsualTakeOtherOne, 6, 5, 0
+    MessageWindowCloseAll
+    ActorCommandExec 6, Movement_06EC
     ActorWalkRoute 255, 26, 70, 1, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     ActorWalkRoute 4, 27, 69, 1, 8, 0
     VMSleep 4
     ActorWalkRoute 5, 27, 70, 1, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     // "Team Plasma: Like he said![f000]븁\u0000\nWe're going to crush you\nalong with the traitors![f000]븁\u0000\nBecause Team Plasma exists\nto cause trouble![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_TeamPlasmaLikeHe, 5, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_TeamPlasmaLikeHe, 5, 6, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_46, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -150,20 +150,20 @@ L_02EC:
     CallTrainerLose
 
 L_02EE:
-    ActorCmdExec 4, Movement_0530
+    ActorCommandExec 4, Movement_0530
     VMSleep 4
-    ActorCmdExec 5, Movement_0530
-    ActorCmdWait
-    ActorCmdExec 2, Movement_0500
+    ActorCommandExec 5, Movement_0530
+    ActorCommandWait
+    ActorCommandExec 2, Movement_0500
     VMSleep 24
-    ActorCmdExec 6, Movement_06E4
-    ActorCmdExec 255, Movement_06E4
-    ActorCmdWait
-    ActorCmdExec 2, Movement_06EC
-    ActorCmdWait
+    ActorCommandExec 6, Movement_06E4
+    ActorCommandExec 255, Movement_06E4
+    ActorCommandWait
+    ActorCommandExec 2, Movement_06EC
+    ActorCommandWait
     // "Rood: Are your Pokémon OK?\nYou should take these with you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_RoodPokemonOkShould, 2, 3, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodPokemonOkShould, 2, 3, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 29
@@ -173,51 +173,51 @@ L_02EE:
     VMStackPop 0x8000
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 2, Movement_0514
-    ActorCmdWait
-    ActorCmdExec 2, Movement_06EC
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0514
+    ActorCommandWait
+    ActorCommandExec 2, Movement_06EC
+    ActorCommandWait
     // "You, too.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_Too, 2, 3, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_Too, 2, 3, 0
+    MessageWindowCloseAll
     // "[f000]Ā\u0001\u0001: Thanks...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_Thanks, 6, 5, 0
-    MsgWinCloseAll
-    ActorCmdExec 6, Movement_06D4
-    ActorCmdExec 255, Movement_06D4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_Thanks, 6, 5, 0
+    MessageWindowCloseAll
+    ActorCommandExec 6, Movement_06D4
+    ActorCommandExec 255, Movement_06D4
+    ActorCommandWait
     // "I'm passing through![f000]븁\u0000\nOh, it looks like their backup\nhas arrived.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_ImPassingThroughOh, 6, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_ImPassingThroughOh, 6, 5, 0
+    MessageWindowCloseAll
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x1a8000, 0, 0x428000, 40
-    ActorCmdExec 3, Movement_04B0
-    ActorCmdExec 13, Movement_04D8
-    ActorCmdWait
+    ActorCommandExec 3, Movement_04B0
+    ActorCommandExec 13, Movement_04D8
+    ActorCommandWait
     EvCameraWait
-    ActorCmdExec 2, Movement_0520
+    ActorCommandExec 2, Movement_0520
     ActorWalkRoute 0, 25, 65, 1, 8, 1
     ActorWalkRoute 1, 27, 65, 1, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     // "Rood: At times like these,\nthose whose hearts weaken,[f000]븀\u0000\nthose whose determination falters,[f000]븀\u0000\ncan accomplish nothing![f000]븁\u0000\nTo save our old allies,\nto protect Unova,[f000]븀\u0000\nwe will fight![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_RoodTimesLikeThese, 2, 3, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_06DC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodTimesLikeThese, 2, 3, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_06DC
+    ActorCommandWait
     // "Both of you, go![f000]븁\u0000\nNo, just a moment...\n[f000]Ā\u0001\u0001, was it?[f000]븁\u0000\nAbout the Pokémon you're looking for...\nIn all likelihood, it is in the possession[f000]븀\u0000\nof the Shadow Triad--the dark warriors[f000]븀\u0000\nwho appear silently.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_BothGoNoJust, 2, 3, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_BothGoNoJust, 2, 3, 0
+    MessageWindowCloseAll
     // "[f000]Ā\u0001\u0001: Got it![f000]븁\u0000\nIf I rescue it, that helps you guys\nabsolve your guilt, doesn't it?[f000]븀\u0000\nGuess I'll help you out![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_GotIfRescueHelps, 6, 5, 0
-    MsgWinCloseAll
-    ActorCmdExec 6, Movement_0558
-    ActorCmdExec 2, Movement_06D4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_GotIfRescueHelps, 6, 5, 0
+    MessageWindowCloseAll
+    ActorCommandExec 6, Movement_0558
+    ActorCommandExec 2, Movement_06D4
+    ActorCommandWait
     // "Rood: At that time, I believed\nwe were on the side of justice.[f000]븁\u0000\nBy serving my king, N,\nI was going to make a world without war.[f000]븁\u0000\nBut I was conceited, and I couldn't\nsee the unhappiness we were causing.[f000]븁\u0000\nThat's why I can't let it happen again!"
-    ActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_RoodTimeBelievedWe, 2, 3, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodTimeBelievedWe, 2, 3, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     EvCameraMoveToDefault 40
     EvCameraWait
     EvCameraRebind
@@ -318,9 +318,9 @@ Script_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Rood: At that time, I believed\nwe were on the side of justice.[f000]븁\u0000\nBy serving my king, N,\nI was going to make a world without war.[f000]븁\u0000\nBut I was conceited, and I couldn't\nsee the unhappiness we were causing.[f000]븁\u0000\nThat's why I can't let it happen again!"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_RoodTimeBelievedWe, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodTimeBelievedWe, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -329,9 +329,9 @@ Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Don't ignore Pokémon's feelings\nand separate them from their Trainers!"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_DontIgnorePokemonsFeelings, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_DontIgnorePokemonsFeelings, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -340,9 +340,9 @@ Script_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Is this where you come to an\nunderstanding by trading blows?[f000]븀\u0000\nThis is what being young is, right?"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_WhereComeUnderstandingBy, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_WhereComeUnderstandingBy, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -352,9 +352,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "That's what I would expect from\nsomeone who binds their Pokémon[f000]븀\u0000\nwith Poké Balls!"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_ThatsWhatWouldExpect, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_ThatsWhatWouldExpect, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -363,9 +363,9 @@ Script_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "We're going to conquer Unova and\nmake all the Pokémon ours![f000]븁\u0000\nThen our failure two years ago\nwon't matter anymore!"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_WereGoingConquerUnova, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_WereGoingConquerUnova, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -374,9 +374,9 @@ Script_7:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Oh! I can feel how strongly\nthis person feels![f000]븀\u0000\nI-it's making me doubt myself!"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_OhCanFeelHow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_OhCanFeelHow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -385,9 +385,9 @@ Script_10:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "That traitorous Sage!\nI'm going to pound him into a pulp!"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_TraitorousSageImGoing, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_TraitorousSageImGoing, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -397,9 +397,9 @@ Script_11:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "What you're doing now is nothing\nmore than a futile struggle!"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_WhatYoureDoingNow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_WhatYoureDoingNow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -409,9 +409,9 @@ Script_12:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I don't care about you at all!\n'Cause you can't beat our boss![f000]븁\u0000\nI'll stay here and pound these traitors!"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_DontCareAboutAll, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_DontCareAboutAll, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -421,9 +421,9 @@ Script_13:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "We're gonna freeze Unova solid\nand steal everyone's Pokémon!"
-    ParentActorMsg MSGFILE_SCRIPT, GiantChasm4_Text_WereGonnaFreezeUnova, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_WereGonnaFreezeUnova, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

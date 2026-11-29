@@ -11,9 +11,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "So, I'm a “curiosee\"!\nDo you know what a “curiosee\" is?[f000]븁\u0000\nIt's a person who is curious about\neverything, who checks places[f000]븀\u0000\nwith nothing there, and who talks[f000]븀\u0000\nto all sorts of people!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity24_Text_ImCurioseeKnowWhat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity24_Text_ImCurioseeKnowWhat, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -52,10 +52,10 @@ Script_3:
     ActorSetEyeToEye
     PVPlay 507, 0
     // "Whooon!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity24_Text_Whooon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity24_Text_Whooon, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

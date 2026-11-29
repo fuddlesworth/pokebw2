@@ -29,14 +29,14 @@ Script_12:
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_012F
-    PokePartyGetCount 0x8020, 0
+    PokemonPartyGetCount 0x8020, 0
 
 L_007A:
     VMStackPush 0x8020
     VMStackPush 0x8022
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_00BC
-    PokePartyGetSpecies 0x8021, 0x8022
+    PokemonPartyGetSpecies 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 494
     VMStackCmp CMP_EQ
@@ -57,7 +57,7 @@ L_00BC:
     VMJump L_012F
 
 L_00DB:
-    PokeDexIsRegist 1, SPECIES_VICTINI, 0x8023
+    PokemonDexIsRegist 1, SPECIES_VICTINI, 0x8023
     VMStackPush 0x8023
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -67,7 +67,7 @@ L_00DB:
     VMJump L_012F
 
 L_0108:
-    PokeDexIsRegist 0, SPECIES_VICTINI, 0x8023
+    PokemonDexIsRegist 0, SPECIES_VICTINI, 0x8023
     VMStackPush 0x8023
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -80,23 +80,23 @@ L_012F:
 
 Script_13:
     ActorsPauseAll
-    CallPlaceNameDisp
+    CallPlaceNameDisplay
     VMSleep 70
     ActorNew 308, 747, 2, 251, 105, 0
     ActorWalkRoute 251, 299, 747, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 251, Movement_052C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_052C
+    ActorCommandWait
     BGMPlay SEQ_BGM_E_DOCTOR
-    ActorCmdExec 251, Movement_0244
-    ActorCmdWait
+    ActorCommandExec 251, Movement_0244
+    ActorCommandWait
     WorkCmpConst EVENT_WORK_0x400a, 1
     VMJumpIf CMP_EQ, L_0182
     VMJump L_0194
 
 L_0182:
     // "Professor Juniper: Oh?\nVictini![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_ProfessorJuniperOhVictini, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_ProfessorJuniperOhVictini, 251, 0, 0
     VMJump L_01DE
 
 L_0194:
@@ -106,7 +106,7 @@ L_0194:
 
 L_01A7:
     // "Professor Juniper: Oh?\nYour Pokédex...[f000]븁\u0000\nYou've caught Victini![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_ProfessorJuniperOhPokedex, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_ProfessorJuniperOhPokedex, 251, 0, 0
     VMJump L_01DE
 
 L_01B9:
@@ -116,26 +116,26 @@ L_01B9:
 
 L_01CC:
     // "Professor Juniper: Oh?\nYour Pokédex...[f000]븁\u0000\nYou've seen Victini![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_ProfessorJuniperOhPokedex_2, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_ProfessorJuniperOhPokedex_2, 251, 0, 0
     VMJump L_01DE
 
 L_01DE:
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_04B4
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_04B4
+    ActorCommandWait
     VMSleep 30
     // "In the Unova Pokédex, Victini was\nassigned a special number: zero.[f000]븁\u0000\nI've heard the special number was\nassigned in the hope that Victini's power[f000]븀\u0000\nto bring victory would be shared with the[f000]븀\u0000\nTrainer who travels with this Pokédex...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_UnovaPokedexVictiniAssigned, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_04BC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_UnovaPokedexVictiniAssigned, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_04BC
+    ActorCommandWait
     // "How do you relate to Pokémon?[f000]븁\u0000\nAs you fill your Pokédex,\nyou'll find your own answer.[f000]븁\u0000\nThat's what I'm hoping for.\nSee you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_HowRelatePokemonFill, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_HowRelatePokemonFill, 251, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 251, 298, 762, 0, 8, 1
     VMSleep 20
-    ActorCmdExec 255, Movement_04EC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04EC
+    ActorCommandWait
     BGMChangeMap
     ActorDelete 251
     WorkSetConst EVENT_WORK_0x4138, 2
@@ -157,11 +157,11 @@ Script_11:
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_026B
-    CallPlaceNameDisp
+    CallPlaceNameDisplay
 
 L_026B:
-    ActorCmdExec 255, Movement_04AC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04AC
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -171,19 +171,19 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Do you want to go back to Castelia City?"
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_WantGoBackCastelia, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_WantGoBackCastelia, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E6
     // "We are just about to leave, so please\nget on board and wait a moment.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_WeJustAboutLeave, 0, 0
-    ActorMsgClose
-    ActorCmdExec 0, Movement_04BC
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_WeJustAboutLeave, 0, 0
+    ActorMessageClose
+    ActorCommandExec 0, Movement_04BC
     VMSleep 8
-    ActorCmdExec 255, Movement_04BC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04BC
+    ActorCommandWait
     RTReserveScript 4
     FadeOutBlackQ
     FadeWait
@@ -194,9 +194,9 @@ Script_1:
 
 L_02E6:
     // "Just come talk to me when you want\nto return to Castelia City!"
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_JustComeTalkWhen, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_JustComeTalkWhen, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_02F4:
     FinishAllEvents
@@ -208,9 +208,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Somehow, coming here gives me power!"
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_SomehowComingHereGives, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_SomehowComingHereGives, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -226,18 +226,18 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Have you heard about this?[f000]븁\u0000\nA rich person was protecting\na Pokémon from bad people here!"
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_HaveHeardAboutRich, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_HaveHeardAboutRich, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0363
 
 L_034F:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Have you heard about this?[f000]븁\u0000\nA rich person was protecting\na Pokémon from bad people here!"
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_HaveHeardAboutRich_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_HaveHeardAboutRich_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0363:
     FinishAllEvents
@@ -249,23 +249,23 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I wonder how the Pokémon felt\nwhile it was in that room...[f000]븀\u0000\nIt must have been lonely for a long time."
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_WonderHowPokemonFelt, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_WonderHowPokemonFelt, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_5:
     ActorsPauseAll
-    PokePartyGetCount 0x8020, 0
+    PokemonPartyGetCount 0x8020, 0
 
 L_038D:
     VMStackPush 0x8020
     VMStackPush 0x8022
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_03CF
-    PokePartyGetSpecies 0x8021, 0x8022
+    PokemonPartyGetSpecies 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 494
     VMStackCmp CMP_EQ
@@ -285,18 +285,18 @@ L_03CF:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Th...that... Your Pokémon...\nIs that the Victory Pokémon, Victini?![f000]븁\u0000\nIs it true?\nHave you just kept winning and winning[f000]븀\u0000\nwith Victini's help?[f000]븁\u0000\nI wish I had your luck..."
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_ThPokemonVictoryPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_ThPokemonVictoryPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0410
 
 L_03FC:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Victory Pokémon, Victini...[f000]븁\u0000\nThey say it can give its Trainer\nincredible power.[f000]븁\u0000\nI wonder who has access\nto that power now..."
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_VictoryPokemonVictiniThey, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_VictoryPokemonVictiniThey, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0410:
     FinishAllEvents
@@ -308,9 +308,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Pokémon follow their Trainers'\norders without question.[f000]븁\u0000\nAnd yet, some people try\nto make Pokémon do bad things!"
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_PokemonFollowTheirTrainers, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_PokemonFollowTheirTrainers, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -320,9 +320,9 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Nowadays, there aren't as many tourists\nvisiting here. It's boring...[f000]븁\u0000\nBut if the alternative is guys like\nTeam Plasma, I'm OK with being bored!"
-    ParentActorMsg MSGFILE_SCRIPT, LibertyGarden_Text_NowadaysThereArentMany, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_NowadaysThereArentMany, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -332,8 +332,8 @@ Script_8:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Two hundred years ago, an ultra-rich\nfamily bought this island.\nThey named it Liberty Garden.\n\nIt's a place where people and Pokémon\ncan live freely."
-    MsgPlaceSign LibertyGarden_Text_TwoHundredYearsAgo, 2
-    MsgPlaceSignClose
+    MessagePlaceSign LibertyGarden_Text_TwoHundredYearsAgo, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -343,8 +343,8 @@ Script_9:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Dock 2\nTo board the tour boat, go to Dock 1."
-    MsgPlaceSign LibertyGarden_Text_Dock2BoardTour, 2
-    MsgPlaceSignClose
+    MessagePlaceSign LibertyGarden_Text_Dock2BoardTour, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -354,8 +354,8 @@ Script_10:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "This lighthouse shines with the light\nof freedom.[f000]븁\u0000\nOnly authorized personnel may enter."
-    MsgPlaceSign LibertyGarden_Text_LighthouseShinesLightFreedom, 2
-    MsgPlaceSignClose
+    MessagePlaceSign LibertyGarden_Text_LighthouseShinesLightFreedom, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -393,17 +393,17 @@ Movement_04EC:
     Move 33, 1
     MoveEnd
     FieldGetContinueFlag 1
-    PokePartyGetSpecies 0, 35
+    PokemonPartyGetSpecies 0, 35
     VMNop2
-    PokePartyGetSpecies 0, 48
+    PokemonPartyGetSpecies 0, 48
     VMNop2
-    PokePartyGetSpecies 0, 49
+    PokemonPartyGetSpecies 0, 49
     VMNop2
-    PokePartyGetSpecies 0, 50
+    PokemonPartyGetSpecies 0, 50
     VMNop2
-    PokePartyGetSpecies 0, 51
+    PokemonPartyGetSpecies 0, 51
     VMNop2
-    PokePartyGetSpecies 0, 49
+    PokemonPartyGetSpecies 0, 49
     VMHalt
     .byte 0xfe
     .balign 4, 0

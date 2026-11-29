@@ -75,42 +75,42 @@ Script_2:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    CallPlaceNameDisp
+    CallPlaceNameDisplay
     VMSleep 70
     WordSetPlayerName 0
     WordSetLoadRivalName 1
     // "Everyone, we've arrived at\nCastelia City![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_EveryoneWeveArrivedCastelia, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_02BC
-    ActorCmdExec 255, Movement_02BC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_EveryoneWeveArrivedCastelia, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_02BC
+    ActorCommandExec 255, Movement_02BC
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: So this is Castelia City...\nIt's much bigger than I'd heard![f000]븁\u0000\nBut, it doesn't matter![f000]븁\u0000\nI'm going to find Team Plasma\nno matter where they run![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_CasteliaCityItsMuch, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_02C4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_CasteliaCityItsMuch, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_02C4
+    ActorCommandWait
     // "Oh yeah. [f000]Ā\u0001\u0000![f000]븁\u0000\nHere, let's register each other's\nXtransceiver number.[f000]븁\u0000\nWe didn't even need to in Aspertia.\nWe could see each other anytime![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_OhYeahHereLets, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_OhYeahHereLets, 1, 0, 0
+    MessageWindowCloseAll
     SEPlay SEQ_SE_SW_LC_NO
     SEWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9467, 0, 0x17b000, 0x136000, 0, 0x98000, 56
     ActorWalkRoute 1, 16, 9, 1, 8, 0
-    ActorCmdExec 255, Movement_02D4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02D4
+    ActorCommandWait
     EvCameraWait
     // "That's a strange ship.\nA sailing ship in this day and age?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_ThatsStrangeShipSailing, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_ThatsStrangeShipSailing, 1, 0, 0
+    MessageWindowCloseAll
     EvCameraMoveToDefault 56
-    ActorCmdExec 1, Movement_0208
+    ActorCommandExec 1, Movement_0208
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCmdWait
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 1
     SEWait
@@ -133,15 +133,15 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "What can I do for you?\nWould you like to sail to Virbank City?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_WhatCanWouldLike, 0, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_WhatCanWouldLike, 0, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0263
     // "Of course!\nPlease, step this way![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_CoursePleaseStepWay, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_CoursePleaseStepWay, 0, 0, 0
+    MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
     RTReserveScript 5
@@ -150,9 +150,9 @@ Script_1:
 
 L_0263:
     // "OK then! Please come talk to me\nwhenever you'd like to board!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_OkThenPleaseCome, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_OkThenPleaseCome, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0273:
     FinishAllEvents
@@ -205,7 +205,7 @@ Script_3:
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_030B
-    CallPlaceNameDisp
+    CallPlaceNameDisplay
     DebugPrint 22
 
 L_030B:
@@ -218,9 +218,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "When you just can't stand it anymore,\nscream at the ocean!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_WhenJustCantStand, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_WhenJustCantStand, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -234,18 +234,18 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "That black sailing ship...\nWhat could it be?"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_BlackSailingShipWhat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_BlackSailingShipWhat, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0370
 
 L_035C:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "That black sailing ship...\nWhat could it have been?"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity10_Text_BlackSailingShipWhat_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_BlackSailingShipWhat_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0370:
     FinishAllEvents

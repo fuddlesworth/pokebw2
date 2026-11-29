@@ -26,21 +26,21 @@ Script_3:
     FadeWait
     DriftveilLiftCallMove 2
     WorkSetConst EVENT_WORK_0x4000, 1
-    ActorCmdExec 251, Movement_01A0
+    ActorCommandExec 251, Movement_01A0
     VMSleep 20
-    ActorCmdExec 255, Movement_01A8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_01A8
+    ActorCommandWait
     // "Clay: Good dancers are crucial\nfer puttin' on a good show![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym2_Text_ClayGoodDancersCrucial, 251, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_0168
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym2_Text_ClayGoodDancersCrucial, 251, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_0168
     VMSleep 20
-    ActorCmdExec 255, Movement_0198
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0198
+    ActorCommandWait
     ActorDelete 251
     WorkSetConst EVENT_WORK_0x40c3, 4
     FlagReset EVENT_FLAG_0x02cd
-    ObjInitPointGPos 2, 31, 0, 0
+    ObjInitPointGPosition 2, 31, 0, 0
     HollowRivalSetValue 1, 11
     FinishAllEvents
     ActorsUnpauseAll
@@ -48,7 +48,7 @@ Script_3:
 
 Script_1:
     ActorsPauseAll
-    PlayerGetDir 0x8010
+    PlayerGetDirection 0x8010
     DebugPrint EVENT_WORK_0x4000
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -62,10 +62,10 @@ Script_1:
     WordSetPlayerName 0
     SEPlay SEQ_SE_FLD_61
     // "[f000]Ā\u0001\u0000 pressed the\nswitch on the elevator!"
-    InfoMsg DriftveilCityGym2_Text_PressedSwitchElevator, 2
+    InfoMessage DriftveilCityGym2_Text_PressedSwitchElevator, 2
     SEWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     FadeOutBlack
     DriftveilLiftCallMove 1
     FadeWait
@@ -88,16 +88,16 @@ Script_4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013B
     // "Driftveil Pokémon Gym[f000]븁\u0000\nGym Leader: Clay\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0001"
-    InfoMsg DriftveilCityGym2_Text_DriftveilPokemonGymGym, 2
+    InfoMessage DriftveilCityGym2_Text_DriftveilPokemonGymGym, 2
     VMJump L_0140
 
 L_013B:
     // "Driftveil Pokémon Gym[f000]븁\u0000\nGym Leader: Clay\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0000, [f000]Ā\u0001\u0001"
-    InfoMsg DriftveilCityGym2_Text_DriftveilPokemonGymGym_2, 2
+    InfoMessage DriftveilCityGym2_Text_DriftveilPokemonGymGym_2, 2
 
 L_0140:
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -107,9 +107,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Welcome to the Driftveil Pokémon Gym![f000]븁\u0000\nIn this Gym, elevators are provided for\nyour use."
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym2_Text_WelcomeDriftveilPokemonGym, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym2_Text_WelcomeDriftveilPokemonGym, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

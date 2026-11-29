@@ -32,7 +32,7 @@ Script_2:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0083
-    ActorSetGPos 0, 22, 2, 32, 1
+    ActorSetGPosition 0, 22, 2, 32, 1
     VMJump L_00CD
 
 L_0083:
@@ -40,7 +40,7 @@ L_0083:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A8
-    ActorSetGPos 0, 22, 3, 13, 1
+    ActorSetGPosition 0, 22, 3, 13, 1
     VMJump L_00CD
 
 L_00A8:
@@ -48,7 +48,7 @@ L_00A8:
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00CD
-    ActorSetGPos 0, 47, 2, 13, 1
+    ActorSetGPosition 0, 47, 2, 13, 1
     VMJump L_00CD
 
 L_00CD:
@@ -60,9 +60,9 @@ L_00CD:
     VMStackCmp CMP_NE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_011A
-    ActorSetGPos 1, 43, 2, 46, 2
-    ActorSetGPos 2, 43, 2, 45, 2
-    ActorSetGPos 10, 44, 2, 46, 2
+    ActorSetGPosition 1, 43, 2, 46, 2
+    ActorSetGPosition 2, 43, 2, 45, 2
+    ActorSetGPosition 10, 44, 2, 46, 2
     VMJump L_015D
 
 L_011A:
@@ -70,26 +70,26 @@ L_011A:
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_015D
-    ActorSetGPos 1, 46, 2, 42, 1
-    ActorSetGPos 2, 47, 2, 42, 1
-    ActorSetGPos 10, 45, 2, 40, 3
-    ActorSetGPos 3, 47, 2, 40, 2
+    ActorSetGPosition 1, 46, 2, 42, 1
+    ActorSetGPosition 2, 47, 2, 42, 1
+    ActorSetGPosition 10, 45, 2, 40, 3
+    ActorSetGPosition 3, 47, 2, 40, 2
 
 L_015D:
     VMHalt
 
 Script_3:
     ActorsPauseAll
-    PlayerGetGPos 0x8021, 0x8022
-    ActorSetGPos 0, 33, 2, 0x8022, 2
+    PlayerGetGPosition 0x8021, 0x8022
+    ActorSetGPosition 0, 33, 2, 0x8022, 2
     WorkSub 0x8021, 1
     ActorWalkRoute 0, 0x8021, 0x8022, 1, 8, 0
     BGMPlayPush SEQ_BGM_E_HUE
-    ActorCmdWait
+    ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Oh! Nice!\nYou've come here to toughen up![f000]븁\u0000\nAll right! Let's see how much\nstronger you've become! Come at me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_OhNiceYouveCome, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OhNiceYouveCome, 0, 0, 0
+    MessageWindowCloseAll
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -114,8 +114,8 @@ L_01E8:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_021F
-    ActorSetGPos 0, 42, 2, 46, 0
-    ActorSetGPos 255, 42, 2, 45, 1
+    ActorSetGPosition 0, 42, 2, 46, 0
+    ActorSetGPosition 255, 42, 2, 45, 1
     CallTrainerBattleEnd
     VMJump L_0221
 
@@ -125,17 +125,17 @@ L_021F:
 L_0221:
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Not bad...[f000]븁\u0000\nYou're thinking about how to bring out\nyour Pokémon's strength.[f000]븁\u0000\nI should be able to count\non you for backup![f000]븁\u0000\nWhat are you doing here anyway?[f000]븁\u0000\nHuh?\nA Town Map?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_NotBadYoureThinking, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_NotBadYoureThinking, 0, 0, 0
+    MessageWindowCloseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_ARDEMO_01
     // "[f000]Ā\u0001\u0000 handed over\nthe Town Map![f000]븁\u0000"
-    SystemMsg FloccesyRanch2_Text_HandedOverTownMap, 0
-    SystemMsgClose
+    SystemMessage FloccesyRanch2_Text_HandedOverTownMap, 0
+    SystemMessageClose
     SEWait
     // "[f000]Ā\u0001\u0001: Tch...\nShe didn't have to do that...[f000]븁\u0000\nThanks to you, too. We just left,\nand you've already helped me out.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_TchSheDidntHave, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_TchSheDidntHave, 0, 0, 0
+    MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x02d7
     ActorAdd 2
     ActorWalkRoute 2, 44, 45, 1, 8, 1
@@ -145,25 +145,25 @@ L_0221:
     ActorAdd 10
     ActorWalkRoute 10, 45, 46, 1, 8, 1
     VMSleep 24
-    ActorCmdExec 255, Movement_0F3C
-    ActorCmdExec 0, Movement_0F3C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0F3C
+    ActorCommandExec 0, Movement_0F3C
+    ActorCommandWait
     // "???: I thought it was lively around here!\nYou were having a Pokémon battle, huh?[f000]븀\u0000\nIsn't it nice to be young![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_ThoughtLivelyAroundHere, 1, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_ThoughtLivelyAroundHere, 1, 6, 0
+    MessageWindowCloseAll
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Who are you?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_Who, 0, 4, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_Who, 0, 4, 0
+    MessageWindowCloseAll
     // "???: Who am I?[f000]븁\u0000\nI'm the owner of this ranch!\nAnd this is my wife![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_WhoAmImOwner, 1, 6, 0
-    MsgWinCloseAll
-    PlayerGetGPos 0x8021, 0x8022
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_WhoAmImOwner, 1, 6, 0
+    MessageWindowCloseAll
+    PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 2, 43, 45, 1, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     // "Wife: After a Pokémon battle, you\nshould heal your Pokémon's HP, right?[f000]븀\u0000\nHere, I'll give you this![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_WifeAfterPokemonBattle, 2, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_WifeAfterPokemonBattle, 2, 5, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 17
@@ -172,43 +172,43 @@ L_0221:
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorWalkRoute 2, 43, 46, 1, 8, 0
-    ActorCmdWait
-    ActorCmdExec 2, Movement_0F34
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 2, Movement_0F34
+    ActorCommandWait
     // "And one for you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_One, 2, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_One, 2, 5, 0
+    MessageWindowCloseAll
     VMSleep 12
     ActorWalkRoute 2, 44, 45, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 2, Movement_0F34
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 2, Movement_0F34
+    ActorCommandWait
     // "It's nice to have Potions when\nyou're far away from a Pokémon Center.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_ItsNiceHavePotions, 2, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_ItsNiceHavePotions, 2, 5, 0
+    MessageWindowCloseAll
     // "Owner: By the way, you didn't happen\nto see a Herdier around here, did you?[f000]븁\u0000\nI can't figure out where it went.[f000]븁\u0000\nOur two Herdier are always together\nand this is the first time one has[f000]븀\u0000\nwandered off, so I'm a little worried...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerByWayDidnt, 1, 6, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0F44
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerByWayDidnt, 1, 6, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0F44
+    ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: You're a little worried?\nAre you KIDDING me?![f000]븁\u0000\nYour Pokémon might be lost forever![f000]븁\u0000\nWhatever! I'll look!\n[f000]Ā\u0001\u0000! Help out![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_YoureLittleWorriedKidding, 0, 4, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0F34
-    ActorCmdExec 0, Movement_040C
-    ActorCmdWait
-    ActorCmdExec 1, Movement_0F4C
-    ActorCmdExec 255, Movement_0F3C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_YoureLittleWorriedKidding, 0, 4, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0F34
+    ActorCommandExec 0, Movement_040C
+    ActorCommandWait
+    ActorCommandExec 1, Movement_0F4C
+    ActorCommandExec 255, Movement_0F3C
+    ActorCommandWait
     // "Owner: Why did he get so mad?[f000]븁\u0000\nI think it's probably just\nplaying somewhere in the ranch.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerWhyDidHe, 1, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerWhyDidHe, 1, 6, 0
+    MessageWindowCloseAll
     // "Wife: I wonder...[f000]븁\u0000\nBy the way, dear, if your Pokémon\nget hurt, let me know.[f000]븀\u0000\nI'll make them feel better for you!"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_WifeWonderByWay, 2, 5, 0
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_WifeWonderByWay, 2, 5, 0
     LastKeyWait
-    MsgWinCloseAll
-    ActorSetGPos 0, 25, 2, 44, 0
+    MessageWindowCloseAll
+    ActorSetGPosition 0, 25, 2, 44, 0
     WorkSetConst EVENT_WORK_0x40a7, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -232,32 +232,32 @@ Movement_040C:
 
 Script_4:
     ActorsPauseAll
-    PlayerGetGPos 0x8021, 0x8022
+    PlayerGetGPosition 0x8021, 0x8022
     WorkAdd 0x8022, 2
-    ActorSetGPos 0, 21, 2, 42, 0
+    ActorSetGPosition 0, 21, 2, 42, 0
     ActorWalkRoute 0, 0x8021, 0x8022, 1, 8, 0
     VMSleep 24
-    ActorCmdExec 255, Movement_0F2C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0F2C
+    ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Did Herdier...\nwander somewhere back here?[f000]븁\u0000\nLet's have a look![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_DidHerdierWanderSomewhere, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_DidHerdierWanderSomewhere, 0, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8021
     VMStackPushConst 21
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_047C
-    ActorCmdExec 0, Movement_04AC
+    ActorCommandExec 0, Movement_04AC
     VMJump L_0484
 
 L_047C:
-    ActorCmdExec 0, Movement_04B8
+    ActorCommandExec 0, Movement_04B8
 
 L_0484:
     VMSleep 8
-    ActorCmdExec 255, Movement_0F24
-    ActorCmdWait
-    ActorSetGPos 0, 22, 3, 22, 0
+    ActorCommandExec 255, Movement_0F24
+    ActorCommandWait
+    ActorSetGPosition 0, 22, 3, 22, 0
     WorkSetConst EVENT_WORK_0x40a7, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -276,13 +276,13 @@ Movement_04B8:
 
 Script_5:
     ActorsPauseAll
-    ActorSetGPos 0, 22, 3, 19, 0
-    PlayerGetGPos 0x8021, 0x8022
+    ActorSetGPosition 0, 22, 3, 19, 0
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8022
     VMStackPushConst 11
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04FD
-    ActorCmdExec 0, Movement_05BC
+    ActorCommandExec 0, Movement_05BC
     VMSleep 40
     VMJump L_0541
 
@@ -291,7 +291,7 @@ L_04FD:
     VMStackPushConst 12
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0522
-    ActorCmdExec 0, Movement_05C8
+    ActorCommandExec 0, Movement_05C8
     VMSleep 32
     VMJump L_0541
 
@@ -300,15 +300,15 @@ L_0522:
     VMStackPushConst 13
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0541
-    ActorCmdExec 0, Movement_05D4
+    ActorCommandExec 0, Movement_05D4
     VMSleep 24
 
 L_0541:
-    ActorCmdExec 255, Movement_0F34
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0F34
+    ActorCommandWait
     // "Oh! Here! I'll share something\ngood with you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_OhHereIllShare, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OhHereIllShare, 0, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 22
@@ -318,16 +318,16 @@ L_0541:
     VMStackPop 0x8000
     WordSetLoadRivalName 1
     // "If your Pokémon is paralyzed,\nuse one of these on it![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_IfPokemonParalyzedUse, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_05E0
-    ActorCmdWait
-    ActorCmdExec 0, Movement_0F3C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_IfPokemonParalyzedUse, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_05E0
+    ActorCommandWait
+    ActorCommandExec 0, Movement_0F3C
+    ActorCommandWait
     // "Still, Pokémon don't just wander\noff on their own.[f000]븁\u0000\nIn a worst-case scenario,\nit might be involved in some trouble!"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_StillPokemonDontJust, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_StillPokemonDontJust, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40a7, 3
     FinishAllEvents
     ActorsUnpauseAll
@@ -358,20 +358,20 @@ Script_6:
     ActorsPauseAll
     PVPlay 507, 0
     // "Yawrp!"
-    InfoMsg FloccesyRanch2_Text_Yawrp, 2
+    InfoMessage FloccesyRanch2_Text_Yawrp, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorSetGPos 0, 35, 2, 11, 3
-    ActorCmdExec 0, Movement_06D0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorSetGPosition 0, 35, 2, 11, 3
+    ActorCommandExec 0, Movement_06D0
     VMSleep 48
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     WorkCmpConst 0x8020, 3
     VMJumpIf CMP_EQ, L_062E
     VMJump L_063C
 
 L_062E:
-    ActorCmdExec 255, Movement_0F34
+    ActorCommandExec 255, Movement_0F34
     VMJump L_0665
 
 L_063C:
@@ -380,36 +380,36 @@ L_063C:
     VMJump L_065D
 
 L_064F:
-    ActorCmdExec 255, Movement_0F24
+    ActorCommandExec 255, Movement_0F24
     VMJump L_0665
 
 L_065D:
-    ActorCmdExec 255, Movement_0F24
+    ActorCommandExec 255, Movement_0F24
 
 L_0665:
-    ActorCmdWait
+    ActorCommandWait
     WordSetLoadRivalName 1
     // "Did you hear that just now?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_DidHearJustNow, 0, 0, 0
-    MsgWinCloseAll
-    PlayerGetGPos 0x8021, 0x8022
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_DidHearJustNow, 0, 0, 0
+    MessageWindowCloseAll
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8022
     VMStackPushConst 12
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_069F
-    ActorCmdExec 0, Movement_06E0
+    ActorCommandExec 0, Movement_06E0
     VMJump L_06A7
 
 L_069F:
-    ActorCmdExec 0, Movement_06EC
+    ActorCommandExec 0, Movement_06EC
 
 L_06A7:
     VMSleep 16
-    ActorCmdExec 255, Movement_0F3C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0F3C
+    ActorCommandWait
     // "I'll check this area![f000]븁\u0000\nYou go deeper in the grove\nand look![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_IllCheckAreaGo, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_IllCheckAreaGo, 0, 0, 0
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40a7, 4
     FinishAllEvents
     ActorsUnpauseAll
@@ -436,52 +436,52 @@ Script_7:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x338000, 0x2001f, 0x148000, 40
-    PlayerGetGPos 0x8021, 0x8022
+    PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 255, 51, 23, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0F24
-    ActorCmdExec 3, Movement_09A4
-    ActorCmdExec 16, Movement_0EFC
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0F24
+    ActorCommandExec 3, Movement_09A4
+    ActorCommandExec 16, Movement_0EFC
+    ActorCommandWait
     EvCameraWait
     PVPlay 507, 0
     // "Herdier: Yaarrrp..."
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_HerdierYaarrrp, 3, 3, 0
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_HerdierYaarrrp, 3, 3, 0
     PVWait
-    MsgWaitAdvance
-    ActorMsgClose
+    MessageWaitAdvance
+    ActorMessageClose
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: That cry!\nYou found it![f000]븁\u0000\nWhat a relief![f000]븁\u0000\nOK, I'll go call its Trainer,\nso you stay here with it![f000]븁\u0000"
-    InfoMsg FloccesyRanch2_Text_CryFoundWhatRelief, 1
-    MsgWinCloseAll
-    ActorCmdExec 16, Movement_0F2C
+    InfoMessage FloccesyRanch2_Text_CryFoundWhatRelief, 1
+    MessageWindowCloseAll
+    ActorCommandExec 16, Movement_0F2C
     ActorWalkRoute 0, 42, 12, 1, 4, 0
-    ActorCmdWait
+    ActorCommandWait
     // "???: Tch...\nYou little pest![f000]븁\u0000\nI'm a member of a group that strikes\nfear into the hearts of those who[f000]븀\u0000\nstand before it: Team Plasma![f000]븁\u0000\nEver heard of it?"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_TchLittlePestIm, 16, 5, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_TchLittlePestIm, 16, 5, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07B3
     // "That's right! We're the righteous group\nthat tried to conquer Unova two years[f000]븀\u0000\nback in order to liberate Pokémon![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_ThatsRightWereRighteous, 16, 5, 0
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_ThatsRightWereRighteous, 16, 5, 0
     VMJump L_07BF
 
 L_07B3:
     // "Really? We're the righteous group\nthat tried to conquer Unova two years[f000]븀\u0000\nback in order to liberate Pokémon![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_ReallyWereRighteousGroup, 16, 5, 0
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_ReallyWereRighteousGroup, 16, 5, 0
 
 L_07BF:
     // "Whatever...[f000]븁\u0000\nFools will never understand us...[f000]븁\u0000\nStill...[f000]븁\u0000\nFirst I got lost chasing Herdier...\nand now some nosy kid caught me![f000]븁\u0000\nAll of this is your fault!\nTake this![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_WhateverFoolsWillNever, 16, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_WhateverFoolsWillNever, 16, 5, 0
+    MessageWindowCloseAll
     ActorNew 51, 20, 1, 251, 110, 0
     VMSleep 4
     ActorWalkRoute 251, 51, 23, 1, 4, 1
     VMSleep 16
     SEPlay SEQ_SE_W003_01
-    ActorCmdWait
+    ActorCommandWait
     SEWait
     ActorDelete 251
     VMStackPush 0x8000
@@ -492,67 +492,67 @@ L_07BF:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "OK! I'll use this opportunity\nto retreat for now![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_OkIllUseOpportunity, 16, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OkIllUseOpportunity, 16, 5, 0
+    MessageWindowCloseAll
     EvCameraMoveToDefault 32
-    ActorCmdExec 16, Movement_09B4
+    ActorCommandExec 16, Movement_09B4
     VMSleep 20
-    ActorCmdExec 255, Movement_0F2C
-    ActorCmdWait
-    ActorCmdExec 3, Movement_0A2C
-    ActorCmdExec 255, Movement_0F24
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0F2C
+    ActorCommandWait
+    ActorCommandExec 3, Movement_0A2C
+    ActorCommandExec 255, Movement_0F24
+    ActorCommandWait
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
     PVPlay 507, 0
     // "Yap! Bwoof!"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_YapBwoof, 3, 3, 0
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_YapBwoof, 3, 3, 0
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorSetGPos 0, 46, 2, 14, 1
-    ActorSetGPos 1, 46, 2, 15, 1
-    ActorCmdExec 1, Movement_0A5C
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorSetGPosition 0, 46, 2, 14, 1
+    ActorSetGPosition 1, 46, 2, 15, 1
+    ActorCommandExec 1, Movement_0A5C
     VMSleep 4
-    ActorCmdExec 0, Movement_0A6C
+    ActorCommandExec 0, Movement_0A6C
     VMSleep 80
-    ActorCmdExec 255, Movement_0F2C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0F2C
+    ActorCommandWait
     WordSetLoadRivalName 1
     // "Owner: Herdier![f000]븁\u0000\nWhat made you come all\nthe way back here?[f000]븁\u0000\nWell, at any rate, I'm really grateful\nfor your help, you two![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerHerdierWhatMade, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 3, Movement_0A8C
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerHerdierWhatMade, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 3, Movement_0A8C
     VMSleep 48
-    ActorCmdExec 0, Movement_0F3C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0F3C
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: You're awfully calm\nabout this![f000]븁\u0000\nYour Pokémon might have\nbeen gone for good![f000]븁\u0000\nTake better care of it![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_YoureAwfullyCalmAbout, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0A04
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_YoureAwfullyCalmAbout, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0A04
     VMSleep 8
-    ActorCmdExec 1, Movement_0F34
-    ActorCmdExec 255, Movement_0F34
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0F34
+    ActorCommandExec 255, Movement_0F34
+    ActorCommandWait
     ActorDelete 0
     ActorDelete 16
-    ActorCmdExec 255, Movement_0F2C
-    ActorCmdExec 1, Movement_0F24
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0F2C
+    ActorCommandExec 1, Movement_0F24
+    ActorCommandWait
     // "Owner: Hmm...\nI wonder if something happened to him...[f000]븁\u0000\nIt's like he's afraid of\nlosing Pokémon...[f000]븁\u0000\nCome on, Herdier!\nEveryone's waiting! Let's go home![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerHmmWonderIf, 1, 4, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerHmmWonderIf, 1, 4, 0
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 4
-    ActorCmdExec 1, Movement_0AEC
+    ActorCommandExec 1, Movement_0AEC
     VMSleep 8
-    ActorCmdExec 3, Movement_0ADC
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0ADC
+    ActorCommandWait
     FadeExWait
-    ActorSetGPos 1, 46, 2, 42, 1
-    ActorSetGPos 2, 47, 2, 42, 1
-    ActorSetGPos 10, 45, 2, 40, 3
-    ActorSetGPos 3, 47, 2, 40, 2
+    ActorSetGPosition 1, 46, 2, 42, 1
+    ActorSetGPosition 2, 47, 2, 42, 1
+    ActorSetGPosition 10, 45, 2, 40, 3
+    ActorSetGPosition 3, 47, 2, 40, 2
     FadeEx 3, 16, 0, 4
     FadeExWait
     WorkSetConst EVENT_WORK_0x40a7, 5
@@ -581,13 +581,13 @@ Movement_09B4:
     DebugPrint 18
     VMReturn
     VMStackPushFlag EVENT_FLAG_0x000e
-    PokePartyGetSpecies 0, 34
+    PokemonPartyGetSpecies 0, 34
     VMNop
     FlagSet 0
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMNop2
     VMStackCmp CMP_EQ
-    PokePartyGetSpecies 0, 17
+    PokemonPartyGetSpecies 0, 17
     VMStackPop 19
     VMReturn
     Move 32, 0
@@ -691,9 +691,9 @@ Script_8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Herdier, where did you go?"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_HerdierWhereDidGo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_HerdierWhereDidGo, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0BAF
 
 L_0B2E:
@@ -704,9 +704,9 @@ L_0B2E:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Wow, this ranch is really big!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_WowRanchReallyBig, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_WowRanchReallyBig, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0BAF
 
 L_0B5B:
@@ -717,9 +717,9 @@ L_0B5B:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Still, Pokémon don't just wander\noff on their own.[f000]븁\u0000\nIn a worst-case scenario,\nit might be involved in some trouble!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_StillPokemonDontJust, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_StillPokemonDontJust, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0BAF
 
 L_0B88:
@@ -730,9 +730,9 @@ L_0B88:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Look deeper in the grove!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_LookDeeperGrove, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_LookDeeperGrove, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0BAF:
     FinishAllEvents
@@ -752,9 +752,9 @@ Script_9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Owner: Thanks! It's all thanks\nto you and your Pokémon![f000]븁\u0000\nYou're really great! Hey, is that it?\nDid Alder train you?"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerThanksItsAll, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerThanksItsAll, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x01e2
     VMJump L_0C49
 
@@ -770,18 +770,18 @@ L_0BF8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "This ranch started when a fence\nwas made to protect Pokémon!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_RanchStartedWhenFence, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_RanchStartedWhenFence, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0C49
 
 L_0C35:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Owner: It is strange for Herdier\nto wander off on its own.[f000]븁\u0000\nIt always plays with the other\none or works on the ranch..."
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerStrangeHerdierWander, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerStrangeHerdierWander, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0C49:
     FinishAllEvents
@@ -801,9 +801,9 @@ Script_10:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You and your Pokémon\nfound Herdier! Great!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_PokemonFoundHerdierGreat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_PokemonFoundHerdierGreat, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x010c
     VMJump L_0D69
 
@@ -815,15 +815,15 @@ L_0C92:
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
-    PokePartyGetCount 0x8023, 0
+    PokemonPartyGetCount 0x8023, 0
 
 L_0CBC:
     VMStackPush 0x8023
     VMStackPush 0x8024
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_0D10
-    PokePartyIsFullHP 0x8025, 0x8024
-    PokePartyIsFullPP 0x8026, 0x8024
+    PokemonPartyIsFullHP 0x8025, 0x8024
+    PokemonPartyIsFullPP 0x8026, 0x8024
     VMStackPush 0x8025
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -844,11 +844,11 @@ L_0D10:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0D5B
     // "You and your Pokémon\nlook a little worn out...[f000]븁\u0000\nRest here a minute--you won't\nget anywhere all tired like that![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_PokemonLookLittleWorn, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_PokemonLookLittleWorn, 0, 0
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2
@@ -858,9 +858,9 @@ L_0D10:
 
 L_0D5B:
     // "Yup! You and your Pokémon\nare full of energy!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_YupPokemonFullEnergy, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_YupPokemonFullEnergy, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0D69:
     WorkSetConst 0x8027, 0
@@ -878,10 +878,10 @@ Script_11:
     ActorSetEyeToEye
     PVPlay 507, 0
     // "Ba woof! Bawoof!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_BaWoofBawoof, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_BaWoofBawoof, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -896,10 +896,10 @@ Script_12:
     ActorSetEyeToEye
     PVPlay 507, 0
     // "Bawoof! Ba woof!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_BawoofBaWoof, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_BawoofBaWoof, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0E04
 
 L_0DE8:
@@ -907,10 +907,10 @@ L_0DE8:
     ActorSetEyeToEye
     PVPlay 507, 0
     // "Herdier: Bawoo..."
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_HerdierBawoo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_HerdierBawoo, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0E04:
     FinishAllEvents
@@ -923,10 +923,10 @@ Script_13:
     ActorSetEyeToEye
     PVPlay 179, 0
     // "Baaah!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_Baaah, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_Baaah, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -937,10 +937,10 @@ Script_14:
     ActorSetEyeToEye
     PVPlay 179, 0
     // "Baa!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_Baa, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_Baa, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -951,10 +951,10 @@ Script_15:
     ActorSetEyeToEye
     PVPlay 179, 0
     // "Baawn!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_Baawn, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_Baawn, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -965,10 +965,10 @@ Script_16:
     ActorSetEyeToEye
     PVPlay 179, 0
     // "Baa baa!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_BaaBaa, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_BaaBaa, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -979,10 +979,10 @@ Script_17:
     ActorSetEyeToEye
     PVPlay 179, 0
     // "Baa haa!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_BaaHaa, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_BaaHaa, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -993,10 +993,10 @@ Script_18:
     ActorSetEyeToEye
     PVPlay 179, 0
     // "Ba baaa!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyRanch2_Text_BaBaaa, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_BaBaaa, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

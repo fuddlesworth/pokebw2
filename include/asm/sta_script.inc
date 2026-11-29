@@ -8,8 +8,8 @@
     .set FALSE, 0
     .set TRUE, 1
 
-    // The Pokémon the script was started for, or that SetPokeMask set (StaScript_GetPokemonMask)
-    .set STA_SCRIPT_OWN_POKEMON, -1
+    // The Pokémon the script was started for, or that SetPokeMask set (StageScript_GetPokemonMask)
+    .set STAGE_SCRIPT_OWN_POKEMON, -1
 
     .macro StaScriptCommand id
     .2byte \id
@@ -83,21 +83,21 @@ ScriptStart:
     .endm
 
     // Shows or hides Pokémon
-    .macro PokeShow poke, show
+    .macro PokemonShow poke, show
     StaScriptCommand 9
     .4byte \poke
     .4byte \show
     .endm
 
     // Turns Pokémon to face the other way, or back
-    .macro PokeFlip poke, flip
+    .macro PokemonFlip poke, flip
     StaScriptCommand 10
     .4byte \poke
     .4byte \flip
     .endm
 
     // Moves Pokémon to a position
-    .macro PokeMove poke, frames, x, y, z, wait
+    .macro PokemonMove poke, frames, x, y, z, wait
     StaScriptCommand 11
     .4byte \poke
     .4byte \frames
@@ -108,7 +108,7 @@ ScriptStart:
     .endm
 
     // Moves Pokémon by an offset
-    .macro PokeMoveBy poke, frames, x, y, z, wait
+    .macro PokemonMoveBy poke, frames, x, y, z, wait
     StaScriptCommand 12
     .4byte \poke
     .4byte \frames
@@ -119,26 +119,26 @@ ScriptStart:
     .endm
 
     // Stops Pokémon's animation
-    .macro PokeStopAnime poke
+    .macro PokemonStopAnim poke
     StaScriptCommand 13
     .4byte \poke
     .endm
 
     // Starts Pokémon's animation
-    .macro PokeStartAnime poke
+    .macro PokemonStartAnim poke
     StaScriptCommand 14
     .4byte \poke
     .endm
 
     // Changes Pokémon's animation
-    .macro PokeChangeAnime poke, anime
+    .macro PokemonChangeAnim poke, anime
     StaScriptCommand 15
     .4byte \poke
     .4byte \anime
     .endm
 
     // Makes Pokémon jump a number of times, each taking period frames
-    .macro PokeJump poke, period, count, height, wait
+    .macro PokemonJump poke, period, count, height, wait
     StaScriptCommand 16
     .4byte \poke
     .4byte \period
@@ -147,8 +147,8 @@ ScriptStart:
     .4byte \wait
     .endm
 
-    // Sets the positions STA_SCRIPT_OWN_POKEMON means
-    .macro SetPokeMask pokemon0, pokemon1, pokemon2, pokemon3
+    // Sets the positions STAGE_SCRIPT_OWN_POKEMON means
+    .macro SetPokemonMask pokemon0, pokemon1, pokemon2, pokemon3
     StaScriptCommand 17
     .4byte \pokemon0
     .4byte \pokemon1
@@ -301,18 +301,18 @@ ScriptStart:
     .endm
 
     // Plays a sequence
-    .macro PlaySeq seq
+    .macro PlaySequence seq
     StaScriptCommand 36
     .4byte \seq
     .endm
 
     // Stops the sequence
-    .macro StopSeq
+    .macro StopSequence
     StaScriptCommand 37
     .endm
 
     // Rotates Pokémon from an angle by an angle
-    .macro PokeRotate poke, frames, start, angle, wait
+    .macro PokemonRotate poke, frames, start, angle, wait
     StaScriptCommand 38
     .4byte \poke
     .4byte \frames
@@ -322,21 +322,21 @@ ScriptStart:
     .endm
 
     // Turns Pokémon to the front, or back
-    .macro PokeFront poke, front
+    .macro PokemonFront poke, front
     StaScriptCommand 39
     .4byte \poke
     .4byte \front
     .endm
 
     // Shows or hides Pokémon's props
-    .macro PokeShowItem poke, show
+    .macro PokemonShowItem poke, show
     StaScriptCommand 40
     .4byte \poke
     .4byte \show
     .endm
 
     // Makes Pokémon appeal
-    .macro PokeAppeal poke
+    .macro PokemonAppeal poke
     StaScriptCommand 41
     .4byte \poke
     .endm
@@ -394,7 +394,7 @@ ScriptStart:
     .endm
 
     // Starts a Pokémon script
-    .macro PokeScript poke, file
+    .macro PokemonScript poke, file
     StaScriptCommand 51
     .4byte \poke
     .4byte \file
@@ -409,7 +409,7 @@ ScriptStart:
     .endm
 
     // Plays the program's own sequence and bank as a sequence's
-    .macro PlayStrm seq
+    .macro PlayStream seq
     StaScriptCommand 53
     .4byte \seq
     .endm

@@ -67,8 +67,8 @@ L_00DE:
     VMReturn
 
 L_00E0:
-    ActorGetGPos 0x8020, 0x8023, 0x8024
-    PlayerGetGPos 0x8021, 0x8022
+    ActorGetGPosition 0x8020, 0x8023, 0x8024
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPush 0x8023
     VMStackCmp CMP_EQ
@@ -78,7 +78,7 @@ L_00E0:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0123
     WorkAdd 0x8023, 1
-    ActorSetGPos 0x8020, 0x8023, 0, 0x8024, 1
+    ActorSetGPosition 0x8020, 0x8023, 0, 0x8024, 1
 
 L_0123:
     VMReturn
@@ -100,9 +100,9 @@ L_0139:
     VMJumpIf CMP_STACK, L_0166
     DebugPrint 0x8010
     // "I haven't received any other gifts\nfor you.[f000]븁\u0000\nWe look forward to your next visit."
-    ParentActorMsg MSGFILE_SCRIPT, Global10395_Text_HaventReceivedAnyOther, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10395_Text_HaventReceivedAnyOther, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_0166:
@@ -114,7 +114,7 @@ L_0166:
 
 L_0180:
     // "Good morning. You must be [f000]Ā\u0001\u0000.[f000]븁\u0000\nI've received a Mystery Gift for you.\nHere you go![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10395_Text_GoodMorningMustIve, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10395_Text_GoodMorningMustIve, 0, 0
     VMJump L_01BD
 
 L_0190:
@@ -124,15 +124,15 @@ L_0190:
 
 L_01A3:
     // "Good day. You must be [f000]Ā\u0001\u0000.[f000]븁\u0000\nI've received a Mystery Gift for you.\nHere you go![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10395_Text_GoodDayMustIve, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10395_Text_GoodDayMustIve, 0, 0
     VMJump L_01BD
 
 L_01B3:
     // "Good evening. You must be [f000]Ā\u0001\u0000.[f000]븁\u0000\nI've received a Mystery Gift for you.\nHere you go![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10395_Text_GoodEveningMustIve, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10395_Text_GoodEveningMustIve, 0, 0
 
 L_01BD:
-    ActorMsgClose
+    ActorMessageClose
     MysteryGifts 1, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -141,16 +141,16 @@ L_01BD:
     VMCall L_0208
     JoinAvenueRecordActivity 29
     // "We look forward to your next visit."
-    ParentActorMsg MSGFILE_SCRIPT, Global10395_Text_WeLookForwardNext, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10395_Text_WeLookForwardNext, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0206
 
 L_01F6:
     MysteryGifts 3, 0x8025
-    SystemMsg 0x8025, 2
+    SystemMessage 0x8025, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_0206:
     VMReturn
@@ -164,7 +164,7 @@ L_0208:
 
 L_0227:
     MEPlay SEQ_ME_POKEGET
-    SystemMsg 0x8025, 0
+    SystemMessage 0x8025, 0
     MEWait
     VMJump L_02F6
 
@@ -175,7 +175,7 @@ L_0239:
 
 L_024C:
     MEPlay SEQ_ME_TAMAGO_GET
-    SystemMsg 0x8025, 0
+    SystemMessage 0x8025, 0
     MEWait
     VMJump L_02F6
 
@@ -186,7 +186,7 @@ L_025E:
 
 L_0271:
     RTCallGlobal 2808
-    SystemMsg 0x8025, 0
+    SystemMessage 0x8025, 0
     MEWait
     VMJump L_02F6
 
@@ -198,7 +198,7 @@ L_0283:
 L_0296:
     MEPlay SEQ_ME_KEYITEM
     PlayFieldEffect 54
-    SystemMsg 0x8025, 0
+    SystemMessage 0x8025, 0
     MEWait
     VMJump L_02F6
 
@@ -209,7 +209,7 @@ L_02AC:
 
 L_02BF:
     SEPlay SEQ_SE_FLD_133
-    SystemMsg 0x8025, 0
+    SystemMessage 0x8025, 0
     SEWait
     VMJump L_02F6
 
@@ -220,13 +220,13 @@ L_02D1:
 
 L_02E4:
     SEPlay SEQ_SE_FLD_133
-    SystemMsg 0x8025, 0
+    SystemMessage 0x8025, 0
     SEWait
     VMJump L_02F6
 
 L_02F6:
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
     MysteryGifts 4, 0x8010
     VMReturn
     .balign 4, 0

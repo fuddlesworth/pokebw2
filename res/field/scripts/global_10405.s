@@ -51,7 +51,7 @@ Script_19:
 
 Data_00A8:
     VMNop2
-    ActorCmdExec 3, Movement_00B2
+    ActorCommandExec 3, Movement_00B2
 
 Movement_00B2:
     VMReturn
@@ -383,7 +383,7 @@ Script_11:
 
 Data_02E4:
     VMNop2
-    SystemMsgClose
+    SystemMessageClose
     DebugStack 0
     VMNop
     VMReturn
@@ -518,18 +518,18 @@ Data_03D0:
     VMNop
     VMStackAdd
     // "                                            "
-    ParentActorMsg 7, BlackCity4_Text_Empty, 0, 65535
+    ParentActorMessage 7, BlackCity4_Text_Empty, 0, 65535
 
 L_03E6:
     SEPlay SEQ_SE_MESSAGE
     VMCall L_045C
     // "Which floor would you like to go to?"
-    SystemMsg Global10405_Text_WhichFloorWouldLike, 2
+    SystemMessage Global10405_Text_WhichFloorWouldLike, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32784
     ElevatorBuildListMenu
     ListMenuAdd 0, 65535, 255
     ListMenuShow
-    SystemMsgClose
+    SystemMessageClose
     DebugPrint 0x8010
     VMStackPush 0x8010
     VMStackPushConst 255
@@ -557,29 +557,29 @@ L_0454:
 
 L_045C:
     VMSleep 15
-    PlayerGetGPos 0x8021, 0x8022
+    PlayerGetGPosition 0x8021, 0x8022
     WorkAdd 0x8021, 2
     WorkSub 0x8022, 1
-    BMCreateHandleByGPos 0x8023, 1, 0x8021, 0x8022
-    BMHndAudioVisualAnmPlay 0x8023, 0
-    BMHndAnmWait 0x8023
+    BMCreateHandleByGPosition 0x8023, 1, 0x8021, 0x8022
+    BMHndAudioVisualAnimPlay 0x8023, 0
+    BMHndAnimWait 0x8023
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04A7
-    ActorCmdExec 255, Movement_04D4
+    ActorCommandExec 255, Movement_04D4
     VMJump L_04AF
 
 L_04A7:
-    ActorCmdExec 255, Movement_04CC
+    ActorCommandExec 255, Movement_04CC
 
 L_04AF:
-    ActorCmdWait
-    BMHndAudioVisualAnmPlay 0x8023, 1
-    BMHndAnmWait 0x8023
+    ActorCommandWait
+    BMHndAudioVisualAnimPlay 0x8023, 1
+    BMHndAnimWait 0x8023
     BMReleaseHandle 0x8023
-    ActorCmdExec 255, Movement_04E0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04E0
+    ActorCommandWait
     VMReturn
     .balign 4, 0
 
@@ -597,15 +597,15 @@ Movement_04E0:
     MoveEnd
 
 L_04E8:
-    PlayerGetGPos 0x8021, 0x8022
+    PlayerGetGPosition 0x8021, 0x8022
     WorkAdd 0x8022, 1
-    BMCreateHandleByGPos 0x8023, 1, 0x8021, 0x8022
-    BMHndAudioVisualAnmPlay 0x8023, 0
-    BMHndAnmWait 0x8023
-    ActorCmdExec 255, Movement_0524
-    ActorCmdWait
-    BMHndAudioVisualAnmPlay 0x8023, 1
-    BMHndAnmWait 0x8023
+    BMCreateHandleByGPosition 0x8023, 1, 0x8021, 0x8022
+    BMHndAudioVisualAnimPlay 0x8023, 0
+    BMHndAnimWait 0x8023
+    ActorCommandExec 255, Movement_0524
+    ActorCommandWait
+    BMHndAudioVisualAnimPlay 0x8023, 1
+    BMHndAnimWait 0x8023
     BMReleaseHandle 0x8023
     VMReturn
     .balign 4, 0

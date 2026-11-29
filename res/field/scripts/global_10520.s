@@ -9,8 +9,8 @@ Script_1:
     WorkSetConst 0x8020, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 0x8011, Movement_0128
-    ActorCmdWait
+    ActorCommandExec 0x8011, Movement_0128
+    ActorCommandWait
     ActorGetUserParam 0x8011, 0, 0x8020
     VMStackPush 0x8020
     VMStackPushConst 0
@@ -46,8 +46,8 @@ Script_2:
     WorkSetConst 0x8021, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 0x8011, Movement_0128
-    ActorCmdWait
+    ActorCommandExec 0x8011, Movement_0128
+    ActorCommandWait
     ActorGetUserParam 0x8011, 0, 0x8021
     VMStackPush 0x8021
     VMStackPushConst 0

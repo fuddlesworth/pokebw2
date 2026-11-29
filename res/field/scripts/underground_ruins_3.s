@@ -11,10 +11,10 @@
 
 Script_1:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_0044
+    ActorCommandExec 255, Movement_0044
     VMSleep 4
     FadeOutBlack
-    ActorCmdWait
+    ActorCommandWait
     FadeWait
     RTReserveScript 5
     MapChangeCore ZONE_UNDERGROUND_RUINS, 15, 0, 0, 1
@@ -29,8 +29,8 @@ Movement_0044:
 Script_2:
     ActorsPauseAll
     FadeInBlack
-    ActorCmdExec 255, Movement_0064
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0064
+    ActorCommandWait
     FadeWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -45,9 +45,9 @@ Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Chamber of the one that joins\nthe moon in protecting this place."
-    InfoMsg UndergroundRuins3_Text_ChamberOneJoinsMoon, 2
+    InfoMessage UndergroundRuins3_Text_ChamberOneJoinsMoon, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -56,9 +56,9 @@ Script_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Two answers are needed to\nfind the true path.[f000]븁\u0000\nCourageous one,\nlet me tell you the answer I know.[f000]븁\u0000\nCheck the ground nine steps right and\n● steps down from the eyeball.[f000]븁\u0000\nThe other answer can only be found\nwhen the sun is in the sky."
-    InfoMsg UndergroundRuins3_Text_TwoAnswersNeededFind, 2
+    InfoMessage UndergroundRuins3_Text_TwoAnswersNeededFind, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -67,9 +67,9 @@ Script_5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The world is split into two:\nday and night...black and white..."
-    InfoMsg UndergroundRuins3_Text_WorldSplitIntoTwo, 2
+    InfoMessage UndergroundRuins3_Text_WorldSplitIntoTwo, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -78,9 +78,9 @@ Script_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The protectors were born\nout of rock, ice, and magma..."
-    InfoMsg UndergroundRuins3_Text_ProtectorsWereBornOut, 2
+    InfoMessage UndergroundRuins3_Text_ProtectorsWereBornOut, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

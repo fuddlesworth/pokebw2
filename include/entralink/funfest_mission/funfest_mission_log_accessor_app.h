@@ -17,13 +17,13 @@ typedef struct {
     StrBuf *name;
     u16 score;
     u16 trainerId;
-} FMissionLogFAppEntry;
+} FunfestMissionLogFAppEntry;
 
 // The log's last lines, the newest first
 typedef struct {
     int count;
-    FMissionLogFAppEntry entries[FUNFEST_MISSION_LOG_FAPP_COUNT];
-} FMissionLogFApp;
+    FunfestMissionLogFAppEntry entries[FUNFEST_MISSION_LOG_FAPP_COUNT];
+} FunfestMissionLogFApp;
 
 // How a mission ended, and what the player gets for it
 typedef struct {
@@ -43,13 +43,13 @@ typedef struct {
     // The second reward
     u16 item2;
     u16 item2Count;
-} FMissionAppResult;
+} FunfestMissionAppResult;
 
-FMissionLogFApp *FMissionLogFApp_Create(HeapID heapId);
-void FMissionLogFApp_Free(FMissionLogFApp *accessor);
+FunfestMissionLogFApp *FunfestMissionLogFApp_Create(HeapID heapId);
+void FunfestMissionLogFApp_Free(FunfestMissionLogFApp *accessor);
 // Reads the log's last lines; FALSE when the log is empty
-BOOL FMissionLogFApp_Read(const FunfestMissionLog *log, FMissionLogFApp *accessor);
+BOOL FunfestMissionLogFApp_Read(const FunfestMissionLog *log, FunfestMissionLogFApp *accessor);
 // Ends the mission: fills result, and keeps its records, medals and Entralink level in the save
-void FMissionLogFApp_EndMission(LinkFestival *festival, FMissionAppResult *result);
+void FunfestMissionLogFApp_EndMission(LinkFestival *festival, FunfestMissionAppResult *result);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_LOG_ACCESSOR_APP_H

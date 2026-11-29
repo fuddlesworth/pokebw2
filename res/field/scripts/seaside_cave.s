@@ -22,9 +22,9 @@ Script_1:
 
 L_0041:
     // "Hm![f000]븁\u0000\nIf you want past here,\nyou have to defeat me,[f000]븀\u0000\nand my Roggenrola![f000]븀\u0000\nAnd we're as sturdy as rock![f000]븁\u0000\nBut, my Roggenrola and I\nonly battle strong Trainers.[f000]븁\u0000\nThat is my, and my Roggenrola's,\npolicy! It's as sturdy as rock!"
-    ParentActorMsg MSGFILE_SCRIPT, SeasideCave_Text_HmIfWantPast, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, SeasideCave_Text_HmIfWantPast, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_004F:
     FinishAllEvents
@@ -34,20 +34,20 @@ L_004F:
 Script_2:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4152, 1
-    ActorCmdExec 12, Movement_035C
-    ActorCmdWait
+    ActorCommandExec 12, Movement_035C
+    ActorCommandWait
     WorkSetConst 0x8020, 0
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_008C
-    ActorCmdExec 255, Movement_0320
+    ActorCommandExec 255, Movement_0320
 
 L_008C:
     WorkSetConst 0x8020, 0
-    ActorCmdExec 12, Movement_0314
-    ActorCmdWait
+    ActorCommandExec 12, Movement_0314
+    ActorCommandWait
     VMCall L_00A8
     FinishAllEvents
     ActorsUnpauseAll
@@ -55,21 +55,21 @@ L_008C:
 
 L_00A8:
     // "Mmm![f000]븁\u0000\nMy Roggenrola and I\nhave been waiting for[f000]븀\u0000\na strong Trainer like you![f000]븁\u0000\nIf you want to pass, you must beat\nmy Roggenrola and me![f000]븁\u0000\nCan you defeat our rock-hard will?"
-    ActorMsg MSGFILE_SCRIPT, SeasideCave_Text_MmmRoggenrolaHaveBeen, 12, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, SeasideCave_Text_MmmRoggenrolaHaveBeen, 12, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0137
     // "Just to let you know, my Roggenrola and\nI are the sturdiest things that were[f000]븀\u0000\never sturdy![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, SeasideCave_Text_JustLetKnowRoggenrola, 12, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, SeasideCave_Text_JustLetKnowRoggenrola, 12, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_BLACK_BELT_ROCKY, 0, 0
     VMCall L_0149
     // "Mmm![f000]븁\u0000\nYour strength is the real thing![f000]븁\u0000\nMy Roggenrola and I must\nbecome even sturdier,[f000]븀\u0000\nso we're off to continue our training![f000]븁\u0000\nFarewell!"
-    ActorMsg MSGFILE_SCRIPT, SeasideCave_Text_MmmStrengthRealThing, 12, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, SeasideCave_Text_MmmStrengthRealThing, 12, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMSleep 15
     FadeEx 3, 0, 16, 4
     FadeExWait
@@ -86,9 +86,9 @@ L_00A8:
 
 L_0137:
     // "What a flimsy answer!"
-    ActorMsg MSGFILE_SCRIPT, SeasideCave_Text_WhatFlimsyAnswer, 12, 0, 0
+    ActorMessage MSGFILE_SCRIPT, SeasideCave_Text_WhatFlimsyAnswer, 12, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0147:
     VMReturn
@@ -114,10 +114,10 @@ Script_3:
     ActorSetEyeToEye
     PVPlay 524, 0
     // "Stur! Stur!"
-    ParentActorMsg MSGFILE_SCRIPT, SeasideCave_Text_SturStur, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, SeasideCave_Text_SturStur, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -128,10 +128,10 @@ Script_4:
     ActorSetEyeToEye
     PVPlay 524, 0
     // "De deee!"
-    ParentActorMsg MSGFILE_SCRIPT, SeasideCave_Text_DeDeee, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, SeasideCave_Text_DeDeee, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -142,10 +142,10 @@ Script_5:
     ActorSetEyeToEye
     PVPlay 524, 0
     // "Rorooog!"
-    ParentActorMsg MSGFILE_SCRIPT, SeasideCave_Text_Rorooog, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, SeasideCave_Text_Rorooog, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -162,9 +162,9 @@ Script_6:
 
 L_01FD:
     // "It's a big boulder, but it doesn't\nlook like a Pokémon can move it..."
-    SystemMsg SeasideCave_Text_ItsBigBoulderBut, 2
+    SystemMessage SeasideCave_Text_ItsBigBoulderBut, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0207:
     FinishAllEvents
@@ -173,22 +173,22 @@ L_0207:
 
 L_020D:
     // "Use the Colress Machine on the\nbig boulder?"
-    SystemMsg SeasideCave_Text_UseColressMachineBig, 2
-    YesNoWin 0x8010
+    SystemMessage SeasideCave_Text_UseColressMachineBig, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02EE
-    MsgWinCloseAll
+    MessageWindowCloseAll
     SEPlay SEQ_SE_SHINKA_W025
     SEWait
     WorkSetConst 0x8021, 0
-    PlayerGetDir 0x8021
+    PlayerGetDirection 0x8021
     VMStackPush 0x8021
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_025D
-    ActorCmdExec 9, Movement_033C
+    ActorCommandExec 9, Movement_033C
     VMJump L_0286
 
 L_025D:
@@ -196,21 +196,21 @@ L_025D:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027E
-    ActorCmdExec 9, Movement_0344
+    ActorCommandExec 9, Movement_0344
     VMJump L_0286
 
 L_027E:
-    ActorCmdExec 9, Movement_034C
+    ActorCommandExec 9, Movement_034C
 
 L_0286:
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x8021, 0
     PVPlay 558, 0
     // "Crus chul!"
-    InfoMsg SeasideCave_Text_CrusChul, 2
+    InfoMessage SeasideCave_Text_CrusChul, 2
     PVWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     CallWildBattle 558, 42, 128
     WildBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -227,15 +227,15 @@ L_02CE:
 
 L_02D0:
     // "The Colress Machine broke..."
-    SystemMsg SeasideCave_Text_ColressMachineBroke, 2
+    SystemMessage SeasideCave_Text_ColressMachineBroke, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8022, 0
     ItemSub ITEM_COLRESS_MCHN, 1, 0x8022
     VMJump L_02F0
 
 L_02EE:
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_02F0:
     VMReturn

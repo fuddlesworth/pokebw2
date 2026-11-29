@@ -14,17 +14,17 @@
 Script_1:
     ActorsPauseAll
     // "The one radiating such a\ntremendous presence before you[f000]븀\u0000\nis none other than Terrakion![f000]븁\u0000"
-    InfoMsg Route22_Text_OneRadiatingSuchTremendous, 1
-    InfoMsgClose
-    ActorCmdExec 255, Movement_0550
-    ActorCmdWait
-    PlayerGetDir 0x8020
+    InfoMessage Route22_Text_OneRadiatingSuchTremendous, 1
+    InfoMessageClose
+    ActorCommandExec 255, Movement_0550
+    ActorCommandWait
+    PlayerGetDirection 0x8020
     WorkCmpConst 0x8020, 2
     VMJumpIf CMP_EQ, L_004A
     VMJump L_0058
 
 L_004A:
-    ActorCmdExec 255, Movement_0558
+    ActorCommandExec 255, Movement_0558
     VMJump L_0079
 
 L_0058:
@@ -33,14 +33,14 @@ L_0058:
     VMJump L_0079
 
 L_006B:
-    ActorCmdExec 255, Movement_0570
+    ActorCommandExec 255, Movement_0570
     VMJump L_0079
 
 L_0079:
-    ActorCmdWait
+    ActorCommandWait
     FlagReset EVENT_FLAG_0x032b
     ActorAdd 7
-    PlayerGetGPos 0x8021, 0x8022
+    PlayerGetGPosition 0x8021, 0x8022
     BGMPlay SEQ_BGM_E_ACHROMA
     WorkCmpConst 0x8020, 2
     VMJumpIf CMP_EQ, L_00A0
@@ -57,14 +57,14 @@ L_00B2:
     VMJump L_00DD
 
 L_00C5:
-    ActorSetGPos 7, 723, 0, 146, 0
+    ActorSetGPosition 7, 723, 0, 146, 0
     WorkAdd 0x8022, 2
     VMJump L_00DD
 
 L_00DD:
     ActorWalkRoute 7, 0x8021, 0x8022, 1, 8, 1
-    ActorCmdWait
-    PlayerGetGPos 0x8021, 0x8022
+    ActorCommandWait
+    PlayerGetGPosition 0x8021, 0x8022
     WorkCmpConst 0x8020, 2
     VMJumpIf CMP_EQ, L_0106
     VMJump L_0139
@@ -75,9 +75,9 @@ L_0106:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0133
     ActorWalkRoute 7, 729, 0x8022, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 7, Movement_0560
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 7, Movement_0560
+    ActorCommandWait
 
 L_0133:
     VMJump L_016F
@@ -92,22 +92,22 @@ L_014C:
     VMStackPushConst 724
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0169
-    ActorCmdExec 7, Movement_0568
-    ActorCmdWait
+    ActorCommandExec 7, Movement_0568
+    ActorCommandWait
 
 L_0169:
     VMJump L_016F
 
 L_016F:
     // "Colress: It's been a long time.[f000]븁\u0000\nTerrakion is one of the three Pokémon\nwho protected Pokémon from[f000]븀\u0000\nthe flames of a human conflict![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route22_Text_ColressItsBeenLong, 7, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route22_Text_ColressItsBeenLong, 7, 0, 0
+    MessageWindowCloseAll
     WorkCmpConst 0x8021, 727
     VMJumpIf CMP_EQ, L_0190
     VMJump L_019E
 
 L_0190:
-    ActorCmdExec 7, Movement_0570
+    ActorCommandExec 7, Movement_0570
     VMJump L_01CC
 
 L_019E:
@@ -118,20 +118,20 @@ L_019E:
     VMJump L_01CC
 
 L_01BE:
-    ActorCmdExec 7, Movement_0558
+    ActorCommandExec 7, Movement_0558
     VMJump L_01CC
 
 L_01CC:
-    ActorCmdWait
+    ActorCommandWait
     // "It seems likely that Terrakion has\npicked up the scent of danger that[f000]븀\u0000\nemanates from Team Plasma.[f000]븁\u0000\nIt's probably seeking a Pokémon\nTrainer who has the strength[f000]븀\u0000\nto stand up to them.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route22_Text_SeemsLikelyTerrakionHas, 7, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route22_Text_SeemsLikelyTerrakionHas, 7, 0, 0
+    MessageWindowCloseAll
     WorkCmpConst 0x8021, 727
     VMJumpIf CMP_EQ, L_01EF
     VMJump L_01FD
 
 L_01EF:
-    ActorCmdExec 7, Movement_0560
+    ActorCommandExec 7, Movement_0560
     VMJump L_022B
 
 L_01FD:
@@ -142,27 +142,27 @@ L_01FD:
     VMJump L_022B
 
 L_021D:
-    ActorCmdExec 7, Movement_0568
+    ActorCommandExec 7, Movement_0568
     VMJump L_022B
 
 L_022B:
-    ActorCmdWait
+    ActorCommandWait
     // "It's very interesting indeed that\nTerrakion appeared before you![f000]븁\u0000\nThat aside, do you plan\nto confront Team Plasma?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route22_Text_ItsVeryInterestingIndeed, 7, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, Route22_Text_ItsVeryInterestingIndeed, 7, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0264
     // "I see. If that's the case,\nyou must have the power to protect[f000]븀\u0000\nyour own Pokémon![f000]븁\u0000\nBeing protected by Pokémon\nalone doesn't make you a Trainer![f000]븁\u0000\nIt's because Trainers are strong,\nbecause they care about their Pokémon,[f000]븀\u0000\nthat these Pokémon can also be strong![f000]븁\u0000\nHere!\nThis is from me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route22_Text_SeeIfThatsCase, 7, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route22_Text_SeeIfThatsCase, 7, 0, 0
+    MessageWindowCloseAll
     VMJump L_0272
 
 L_0264:
     // "I see!\nThat works as well.[f000]븁\u0000\nYou and your Pokémon\ncan proceed down your own path![f000]븁\u0000\nWhat you should do is care\nabout your Pokémon to bring out[f000]븀\u0000\ntheir power to its fullest potential![f000]븁\u0000\nHere!\nThis is from me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route22_Text_SeeWorksWellPokemon, 7, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route22_Text_SeeWorksWellPokemon, 7, 0, 0
+    MessageWindowCloseAll
 
 L_0272:
     WorkCmpConst 0x8021, 727
@@ -170,7 +170,7 @@ L_0272:
     VMJump L_0293
 
 L_0285:
-    ActorCmdExec 7, Movement_0590
+    ActorCommandExec 7, Movement_0590
     VMJump L_02C1
 
 L_0293:
@@ -181,11 +181,11 @@ L_0293:
     VMJump L_02C1
 
 L_02B3:
-    ActorCmdExec 7, Movement_0580
+    ActorCommandExec 7, Movement_0580
     VMJump L_02C1
 
 L_02C1:
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 635
@@ -194,8 +194,8 @@ L_02C1:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "This is a prototype of my device\nthat energizes Pokémon![f000]븁\u0000\nIt doesn't work on battling Pokémon,\nbut you may find it useful for something![f000]븁\u0000\nWell then, I wish you and your Pokémon\na safe journey![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route22_Text_PrototypeDeviceEnergizesPokemon, 7, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route22_Text_PrototypeDeviceEnergizesPokemon, 7, 0, 0
+    MessageWindowCloseAll
     EvCameraInit
     EvCameraUnbind
     WorkCmpConst 0x8021, 727
@@ -205,8 +205,8 @@ L_02C1:
 L_0308:
     EvCameraMoveTo 9688, 0, 0xed000, 0x2db8000, 0xfffefff1, 0x8a8000, 40
     ActorWalkRoute 7, 730, 138, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 7, Movement_05A8
+    ActorCommandWait
+    ActorCommandExec 7, Movement_05A8
     VMJump L_0394
 
 L_033E:
@@ -219,18 +219,18 @@ L_033E:
 L_035E:
     EvCameraMoveTo 9688, 0, 0xed000, 0x2d48000, 0, 0x918000, 40
     ActorWalkRoute 7, 724, 144, 1, 8, 0
-    ActorCmdWait
-    ActorCmdExec 7, Movement_0598
+    ActorCommandWait
+    ActorCommandExec 7, Movement_0598
     VMJump L_0394
 
 L_0394:
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     // "Now that I think about it![f000]븁\u0000\nIn the Seaside Cave on Route 21,\nI saw something that reminded[f000]븀\u0000\nme of when we met on Route 4.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route22_Text_NowThinkAboutSeaside, 7, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 7, Movement_05D8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route22_Text_NowThinkAboutSeaside, 7, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 7, Movement_05D8
+    ActorCommandWait
     EvCameraReturn 30
     WorkCmpConst 0x8021, 727
     VMJumpIf CMP_EQ, L_03C7
@@ -255,7 +255,7 @@ L_040F:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCmdWait
+    ActorCommandWait
     ActorDelete 7
     BGMChangeMap
     MapReplaceSetEvent 5, 1, 1
@@ -276,10 +276,10 @@ Script_2:
     ActorSetEyeToEye
     PVPlay 639, 0
     // "Gurooooohhh!"
-    ScreamMsg Route22_Text_Gurooooohhh, 1
+    ScreamMessage Route22_Text_Gurooooohhh, 1
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     VMStackPushFlag EVENT_FLAG_0x0149
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -336,9 +336,9 @@ L_0529:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0546
     // "Terrakion ran away past\nthe end of the route..."
-    SystemMsg Route22_Text_TerrakionRanAwayPast, 2
-    MsgWaitAdvance
-    SystemMsgClose
+    SystemMessage Route22_Text_TerrakionRanAwayPast, 2
+    MessageWaitAdvance
+    SystemMessageClose
 
 L_0546:
     FlagSet EVENT_FLAG_0x0149
@@ -413,8 +413,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 22"
-    MsgPlaceSign Route22_Text_Route22, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route22_Text_Route22, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

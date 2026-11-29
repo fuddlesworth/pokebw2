@@ -149,9 +149,9 @@ Script_8:
     .byte 0x64
     .byte 0x0a
     VMNop
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 2, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015c
     WorkSetConst EVENT_WORK_0x414a, 1
     FinishAllEvents
@@ -286,9 +286,9 @@ Script_9:
     .byte 0xc3
     .byte 0x09
     VMNop
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 4, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 4, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015d
     WorkSetConst EVENT_WORK_0x414b, 1
     FinishAllEvents
@@ -415,9 +415,9 @@ Script_10:
     .byte 0x22
     .byte 0x09
     VMNop
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 5, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 5, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015e
     WorkSetConst EVENT_WORK_0x414c, 1
     FinishAllEvents
@@ -552,9 +552,9 @@ Script_11:
     .byte 0x81
     .byte 0x08
     VMNop
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 7, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 7, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015f
     WorkSetConst EVENT_WORK_0x414d, 1
     FinishAllEvents
@@ -689,9 +689,9 @@ Script_12:
     .byte 0xe0
     .byte 0x07
     VMNop
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0161
     WorkSetConst EVENT_WORK_0x414e, 1
     FinishAllEvents
@@ -796,9 +796,9 @@ Script_13:
     .byte 0x5c
     .byte 0x07
     VMNop
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015c
     WorkSetConst EVENT_WORK_0x414a, 1
     FinishAllEvents
@@ -903,9 +903,9 @@ Script_14:
     .byte 0xd8
     .byte 0x06
     VMNop
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015d
     WorkSetConst EVENT_WORK_0x414b, 1
     FinishAllEvents
@@ -1010,9 +1010,9 @@ Script_15:
     .byte 0x54
     .byte 0x06
     VMNop
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015e
     WorkSetConst EVENT_WORK_0x414c, 1
     FinishAllEvents
@@ -1118,9 +1118,9 @@ Script_16:
     .byte 0xd0
     VMReturn
     .byte 0x00
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015f
     WorkSetConst EVENT_WORK_0x414d, 1
     FinishAllEvents
@@ -1224,9 +1224,9 @@ Script_17:
     .byte 0x4c
     VMReturn
     .byte 0x00
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0161
     WorkSetConst EVENT_WORK_0x414e, 1
     FinishAllEvents
@@ -1384,15 +1384,15 @@ Script_1:
     .byte 0x8d
     .byte 0x04
     VMNop
-    ParentActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015c
     WorkSetConst EVENT_WORK_0x414a, 1
     VMJump L_06EE
-    ParentActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_06EE:
     FinishAllEvents
@@ -1553,15 +1553,15 @@ Script_2:
     .byte 0xbc
     .byte 0x03
     VMNop
-    ParentActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015d
     WorkSetConst EVENT_WORK_0x414b, 1
     VMJump L_07BF
-    ParentActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_07BF:
     FinishAllEvents
@@ -1718,15 +1718,15 @@ Script_3:
     .byte 0xeb
     VMHalt
     .byte 0x00
-    ParentActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015e
     WorkSetConst EVENT_WORK_0x414c, 1
     VMJump L_0890
-    ParentActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0890:
     FinishAllEvents
@@ -1819,7 +1819,7 @@ Script_4:
     .byte 0xbc
     .byte 0x01
     .byte 0x64
-    PokePartyCheckPokerus 56320
+    PokemonPartyCheckPokerus 56320
     VMHalt
     .byte 0x00
     .byte 0x65
@@ -1882,15 +1882,15 @@ Script_4:
     .byte 0x1a
     VMHalt
     .byte 0x00
-    ParentActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x015f
     WorkSetConst EVENT_WORK_0x414d, 1
     VMJump L_0961
-    ParentActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0961:
     FinishAllEvents
@@ -1902,9 +1902,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Tee hee hee... A Trainer who battles\nlooking for the password.[f000]븁\u0000\nEven if you win a battle,\nyou won't necessarily get the answer.[f000]븁\u0000\nYou might get something else, though."
-    ParentActorMsg MSGFILE_SCRIPT, Global10885_Text_TeeHeeHeeTrainer, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_TeeHeeHeeTrainer, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1976,7 +1976,7 @@ Script_6:
     .byte 0xb6
     .byte 0x01
     .byte 0x64
-    PokePartyCheckPokerus 768
+    PokemonPartyCheckPokerus 768
     VMHalt
     .byte 0x00
     .byte 0x65
@@ -2060,13 +2060,13 @@ Script_6:
     VMNop
     VMNop
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0161
     WorkSetConst EVENT_WORK_0x414e, 1
     VMJump L_0A4E
-    ParentActorMsg MSGFILE_SCRIPT, 0x8022, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0A4E:
     FinishAllEvents
@@ -2093,19 +2093,19 @@ Script_7:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0AAA
     TrainerBGMPlayPush TRAINER_TEAM_PLASMA_GRUNT_24
-    ActorCmdExec 0, Movement_0BD4
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0BD4
+    ActorCommandWait
     VMJump L_0AB8
 
 L_0AAA:
     TrainerBGMPlayPush TRAINER_TEAM_PLASMA_GRUNT_36
-    ActorCmdExec 1, Movement_0BD4
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0BD4
+    ActorCommandWait
 
 L_0AB8:
     // "Team Plasma: I have what you want![f000]븁\u0000\nBut if you want it...\nYou know, don't you? Battle me![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10885_Text_TeamPlasmaHaveWhat, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_TeamPlasmaHaveWhat, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -2119,8 +2119,8 @@ L_0AE5:
 L_0AED:
     VMCall L_0B4F
     // "Phew!\nYou're good![f000]븁\u0000\nI'll give you this, then![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10885_Text_PhewYoureGoodIll, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_PhewYoureGoodIll, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 633
@@ -2130,17 +2130,17 @@ L_0AED:
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_0x0164
     // "With the Plasma Card,\nyou can enter the password![f000]븁\u0000\nDo the rest by yourself."
-    ParentActorMsg MSGFILE_SCRIPT, Global10885_Text_PlasmaCardCanEnter, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_PlasmaCardCanEnter, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0162
     VMJump L_0B49
 
 L_0B3B:
     // "With the Plasma Card,\nyou can enter the password![f000]븁\u0000\nDo the rest by yourself."
-    ParentActorMsg MSGFILE_SCRIPT, Global10885_Text_PlasmaCardCanEnter, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_PlasmaCardCanEnter, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0B49:
     FinishAllEvents

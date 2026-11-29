@@ -51,10 +51,10 @@ BillboardActorSystem *BillboardActorSystem_Create(u16 texMatCount, u16 handleCou
     sys->scene = BillboardActorScene_Create(&setup, heapId);
     sys->texMats =
         GFL_HeapAllocate(heapId, sys->texMatCount * sizeof(BillboardActorTexMat), TRUE, "billboard_act.c", 119);
-    sys->texMatAlloc = GFL_AreaManCreate(sys->texMatCount, heapId);
+    sys->texMatAlloc = GFL_AreaManagerCreate(sys->texMatCount, heapId);
     sys->handles =
         GFL_HeapAllocate(heapId, sys->handleCount * sizeof(BillboardActorHandle), TRUE, "billboard_act.c", 123);
-    sys->handleAlloc = GFL_AreaManCreate(sys->handleCount, heapId);
+    sys->handleAlloc = GFL_AreaManagerCreate(sys->handleCount, heapId);
     for (i = 0; i < sys->texMatCount; i++) {
         BillboardActorTexMat_Reset(&sys->texMats[i]);
     }
@@ -72,9 +72,9 @@ void BillboardActorSystem_Free(BillboardActorSystem *sys) {
             BillboardActorScene_ClearActorMaterial(sys->scene, sys->handles[i].actor);
         }
     }
-    GFL_AreaManFree(sys->handleAlloc);
+    GFL_AreaManagerFree(sys->handleAlloc);
     GFL_HeapFree(sys->handles);
-    GFL_AreaManFree(sys->texMatAlloc);
+    GFL_AreaManagerFree(sys->texMatAlloc);
     GFL_HeapFree(sys->texMats);
     BillboardActorScene_Delete(sys->scene);
     GFL_HeapFree(sys);
@@ -109,7 +109,7 @@ static void BillboardActorHandle_Reset(BillboardActorHandle *handle) {
 
 u16 BillboardActorSystem_ExecMatLoadRequests(BillboardActorSystem *sys, const BillboardActorMatRequest *requests,
                                              u32 count) {
-    u32 first = GFL_AreaManAllocDefault(sys->texMatAlloc, count);
+    u32 first = GFL_AreaManagerAllocDefault(sys->texMatAlloc, count);
     u32 i;
 
     // BUG: unlike BillboardActorSystem_ExecActorRequests, this does not check that the materials fit, and writes before
@@ -147,7 +147,7 @@ u16 BillboardActorSystem_ExecMatLoadRequests(BillboardActorSystem *sys, const Bi
 }
 
 u16 BillboardActorSystem_AddTexMat(BillboardActorSystem *sys, u32 material, G3DResource *texResource) {
-    u32 idx = GFL_AreaManAllocDefault(sys->texMatAlloc, 1);
+    u32 idx = GFL_AreaManagerAllocDefault(sys->texMatAlloc, 1);
 
     sys->texMats[idx].material = material;
     sys->texMats[idx].texResource = texResource;
@@ -166,12 +166,12 @@ void BillboardActorSystem_FreeMaterials(BillboardActorSystem *sys, u16 first, u3
         }
         BillboardActorTexMat_Reset(&sys->texMats[first + i]);
     }
-    GFL_AreaManDeAlloc(sys->texMatAlloc, first, count);
+    GFL_AreaManagerDeAlloc(sys->texMatAlloc, first, count);
 }
 
 void BillboardActorSystem_FreeTexMat(BillboardActorSystem *sys, u32 texMat) {
     BillboardActorTexMat_Reset(&sys->texMats[texMat]);
-    GFL_AreaManDeAlloc(sys->texMatAlloc, texMat, 1);
+    GFL_AreaManagerDeAlloc(sys->texMatAlloc, texMat, 1);
 }
 
 u16 BillboardActorSystem_GetTexMatMaterial(BillboardActorSystem *sys, u32 texMat) {
@@ -184,7 +184,7 @@ static inline BillboardActorHandle *BillboardActorSystem_GetHandle(BillboardActo
 
 u16 BillboardActorSystem_ExecActorRequests(BillboardActorSystem *sys, u16 firstTexMat,
                                            const BillboardActorRequest *requests, u32 count, u32 type) {
-    u32 first = GFL_AreaManAllocDefault(sys->handleAlloc, count);
+    u32 first = GFL_AreaManagerAllocDefault(sys->handleAlloc, count);
     u32 i;
 
     if (first == AREA_MANAGER_FAIL) {
@@ -215,7 +215,7 @@ void BillboardActorSystem_DeleteActors(BillboardActorSystem *sys, u32 first, u32
         BillboardActorScene_ClearActorMaterial(sys->scene, sys->handles[first + i].actor);
         BillboardActorHandle_Reset(&sys->handles[first + i]);
     }
-    GFL_AreaManDeAlloc(sys->handleAlloc, first, count);
+    GFL_AreaManagerDeAlloc(sys->handleAlloc, first, count);
 }
 
 void BillboardActorSystem_UpdateActors(BillboardActorSystem *sys) {

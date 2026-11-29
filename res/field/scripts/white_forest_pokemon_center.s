@@ -43,9 +43,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Do you enjoy spending time\nin undisturbed nature?[f000]븁\u0000\nOr do you prefer nature sculpted into\na shape that pleases people?[f000]븁\u0000\nWhich suits you better?"
-    ParentActorMsg MSGFILE_SCRIPT, WhiteForestPokemonCenter_Text_EnjoySpendingTimeUndisturbed, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, WhiteForestPokemonCenter_Text_EnjoySpendingTimeUndisturbed, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

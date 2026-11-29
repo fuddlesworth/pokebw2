@@ -17,15 +17,15 @@ L_002A:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0065
-    ObjInitWarpGPos 1, 655, 65534, 289
-    ObjInitWarpGPos 3, 667, 65535, 304
-    ObjInitWarpGPos 5, 671, 65535, 299
+    ObjInitWarpGPosition 1, 655, 65534, 289
+    ObjInitWarpGPosition 3, 667, 65535, 304
+    ObjInitWarpGPosition 5, 671, 65535, 299
     VMJump L_0083
 
 L_0065:
-    ObjInitWarpGPos 0, 655, 65534, 289
-    ObjInitWarpGPos 2, 667, 65535, 304
-    ObjInitWarpGPos 4, 671, 65535, 299
+    ObjInitWarpGPosition 0, 655, 65534, 289
+    ObjInitWarpGPosition 2, 667, 65535, 304
+    ObjInitWarpGPosition 4, 671, 65535, 299
 
 L_0083:
     VMReturn
@@ -53,8 +53,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Reversal Mountain Ahead"
-    MsgPlaceSign ReversalMountain_Text_ReversalMountainAhead, 2
-    MsgPlaceSignClose
+    MessagePlaceSign ReversalMountain_Text_ReversalMountainAhead, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -9,9 +9,9 @@ Script_1:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    CallPlaceNameDisp
-    ActorCmdExec 255, Movement_0024
-    ActorCmdWait
+    CallPlaceNameDisplay
+    ActorCommandExec 255, Movement_0024
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -26,15 +26,15 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Return to Castelia City?"
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower_Text_ReturnCasteliaCity, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower_Text_ReturnCasteliaCity, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0100
     // "Well then, please board the ship![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower_Text_WellThenPleaseBoard, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower_Text_WellThenPleaseBoard, 0, 0
+    MessageWindowCloseAll
     PlayerGetExState 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -43,14 +43,14 @@ Script_2:
     PlayerSetSpecialSequence 1
 
 L_007C:
-    PlayerGetDir 0x8008
+    PlayerGetDirection 0x8008
     WorkCmpConst 0x8008, 0
     VMJumpIf CMP_EQ, L_0093
     VMJump L_00A9
 
 L_0093:
-    ActorCmdExec 255, Movement_0114
-    ActorCmdExec 0, Movement_0134
+    ActorCommandExec 255, Movement_0114
+    ActorCommandExec 0, Movement_0134
     VMJump L_00DE
 
 L_00A9:
@@ -59,16 +59,16 @@ L_00A9:
     VMJump L_00CA
 
 L_00BC:
-    ActorCmdExec 255, Movement_011C
+    ActorCommandExec 255, Movement_011C
     VMJump L_00DE
 
 L_00CA:
-    ActorCmdExec 255, Movement_0128
+    ActorCommandExec 255, Movement_0128
     VMSleep 16
-    ActorCmdExec 0, Movement_0134
+    ActorCommandExec 0, Movement_0134
 
 L_00DE:
-    ActorCmdWait
+    ActorCommandWait
     RTReserveScript 3
     FadeOutBlackQ
     FadeWait
@@ -79,9 +79,9 @@ L_00DE:
 
 L_0100:
     // "Please board the ship\nat your convenience."
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower_Text_PleaseBoardShipConvenience, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower_Text_PleaseBoardShipConvenience, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_010E:
     FinishAllEvents

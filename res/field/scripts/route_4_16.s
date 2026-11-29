@@ -64,17 +64,17 @@ L_00DB:
 
 Script_2:
     ActorsPauseAll
-    PlayerGetGPos 0x8021, 0x8022
-    PlayerGetDir 0x8020
+    PlayerGetGPosition 0x8021, 0x8022
+    PlayerGetDirection 0x8020
     VMStackPush 0x8021
     VMStackPushConst 407
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_011E
-    ActorCmdExec 14, Movement_03DC
-    ActorCmdWait
-    ActorCmdExec 14, Movement_03E8
-    ActorCmdExec 255, Movement_040C
-    ActorCmdWait
+    ActorCommandExec 14, Movement_03DC
+    ActorCommandWait
+    ActorCommandExec 14, Movement_03E8
+    ActorCommandExec 255, Movement_040C
+    ActorCommandWait
     VMJump L_01DE
 
 L_011E:
@@ -83,11 +83,11 @@ L_011E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0161
     ActorWalkRoute 14, 406, 577, 0, 8, 0
-    ActorCmdExec 255, Movement_064C
-    ActorCmdWait
-    ActorCmdExec 14, Movement_0694
-    ActorCmdExec 255, Movement_069C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_064C
+    ActorCommandWait
+    ActorCommandExec 14, Movement_0694
+    ActorCommandExec 255, Movement_069C
+    ActorCommandWait
     VMJump L_01DE
 
 L_0161:
@@ -95,81 +95,81 @@ L_0161:
     VMStackPushConst 406
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0196
-    ActorCmdExec 14, Movement_03F0
-    ActorCmdWait
-    ActorCmdExec 14, Movement_0694
-    ActorCmdExec 255, Movement_03FC
-    ActorCmdWait
+    ActorCommandExec 14, Movement_03F0
+    ActorCommandWait
+    ActorCommandExec 14, Movement_0694
+    ActorCommandExec 255, Movement_03FC
+    ActorCommandWait
     VMJump L_01DE
 
 L_0196:
     WorkSub 0x8022, 1
     ActorWalkRoute 14, 0x8021, 0x8022, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 14, Movement_068C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 14, Movement_068C
+    ActorCommandWait
     ActorWalkRoute 14, 406, 577, 4, 8, 0
     ActorWalkRoute 255, 405, 577, 4, 8, 1
-    ActorCmdWait
-    ActorCmdExec 14, Movement_0694
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 14, Movement_0694
+    ActorCommandWait
 
 L_01DE:
     // "Colress: I've been waiting for you![f000]븁\u0000\nWhat's the matter?\nInterested in what's behind me?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route416_Text_ColressIveBeenWaiting, 14, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Route416_Text_ColressIveBeenWaiting, 14, 0, 0
     // "These are not mere rocks, but\nthe Pokémon known as Crustle.[f000]븁\u0000\nObserve.[f000]븁\u0000\nWith this device I created\nto energize Pokémon, I'll...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route416_Text_TheseNotMereRocks, 14, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 14, Movement_0684
+    ActorMessage MSGFILE_SCRIPT, Route416_Text_TheseNotMereRocks, 14, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 14, Movement_0684
     VMSleep 4
-    ActorCmdExec 255, Movement_0684
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0684
+    ActorCommandWait
     SEPlay SEQ_SE_SHINKA_W025
-    ActorCmdExec 14, Movement_041C
-    ActorCmdWait
+    ActorCommandExec 14, Movement_041C
+    ActorCommandWait
     SEWait
-    ActorCmdExec 15, Movement_0430
-    ActorCmdExec 17, Movement_0424
-    ActorCmdExec 18, Movement_068C
+    ActorCommandExec 15, Movement_0430
+    ActorCommandExec 17, Movement_0424
+    ActorCommandExec 18, Movement_068C
     VMSleep 4
-    ActorCmdExec 16, Movement_0424
-    ActorCmdExec 19, Movement_068C
+    ActorCommandExec 16, Movement_0424
+    ActorCommandExec 19, Movement_068C
     VMSleep 4
-    ActorCmdExec 21, Movement_0424
-    ActorCmdExec 20, Movement_068C
+    ActorCommandExec 21, Movement_0424
+    ActorCommandExec 20, Movement_068C
     VMSleep 4
-    ActorCmdExec 22, Movement_068C
-    ActorCmdWait
-    ActorCmdExec 20, Movement_0444
+    ActorCommandExec 22, Movement_068C
+    ActorCommandWait
+    ActorCommandExec 20, Movement_0444
     VMSleep 4
-    ActorCmdExec 21, Movement_043C
-    ActorCmdExec 15, Movement_043C
-    ActorCmdExec 16, Movement_043C
+    ActorCommandExec 21, Movement_043C
+    ActorCommandExec 15, Movement_043C
+    ActorCommandExec 16, Movement_043C
     VMSleep 4
-    ActorCmdExec 19, Movement_043C
+    ActorCommandExec 19, Movement_043C
     VMSleep 4
-    ActorCmdExec 17, Movement_043C
+    ActorCommandExec 17, Movement_043C
     VMSleep 4
-    ActorCmdExec 18, Movement_043C
-    ActorCmdExec 22, Movement_043C
-    ActorCmdWait
+    ActorCommandExec 18, Movement_043C
+    ActorCommandExec 22, Movement_043C
+    ActorCommandWait
     // "Colress: Those Crustle...[f000]븁\u0000\nWere they just lying here,\nout of energy, with their[f000]븀\u0000\nboulders on their backs?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route416_Text_ColressThoseCrustleWere, 14, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route416_Text_ColressThoseCrustleWere, 14, 0, 0
+    MessageWindowCloseAll
     BGMPlay SEQ_BGM_E_ACHROMA
-    ActorCmdExec 14, Movement_0694
+    ActorCommandExec 14, Movement_0694
     VMSleep 4
-    ActorCmdExec 255, Movement_069C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_069C
+    ActorCommandWait
     // "Team Plasma said we should recognize\nthe potential in Pokémon and[f000]븀\u0000\nliberate them from humans.[f000]븁\u0000\nI disagree.[f000]븁\u0000\nConversely, it should be humans who bring\nout the hidden potential in Pokémon![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route416_Text_TeamPlasmaSaidWe, 14, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 14, Movement_041C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Route416_Text_TeamPlasmaSaidWe, 14, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 14, Movement_041C
+    ActorCommandWait
     WordSetPlayerName 0
     // "Now that I think of it,\nI never asked your name.[f000]븁\u0000\n...\n...[f000]븁\u0000\n[f000]Ā\u0001\u0000...\nI'll remember that name.[f000]븁\u0000\nWell then, I will test you to see if\nyou're a Trainer who can bring out[f000]븀\u0000\nthe hidden potential of Pokémon![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route416_Text_NowThinkNeverAsked, 14, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route416_Text_NowThinkNeverAsked, 14, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_COLRESS, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -185,8 +185,8 @@ L_0336:
 L_0338:
     WordSetPlayerName 0
     // "Colress: I see! Just like the\nGym Leaders in each area or the[f000]븀\u0000\nElite Four and Champion in the[f000]븀\u0000\nPokémon League, you bring out the[f000]븀\u0000\npower in Pokémon by being kind to them![f000]븁\u0000\nThat's the kind of person you are.[f000]븁\u0000\nI'm extremely grateful for your help.\nThis is a token of my gratitude.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route416_Text_ColressSeeJustLike, 14, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route416_Text_ColressSeeJustLike, 14, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 46
@@ -196,13 +196,13 @@ L_0338:
     VMStackPop 0x8000
     WordSetPlayerName 0
     // "Colress: It's so frustrating![f000]븁\u0000\nIf only we could talk to Pokémon\nin order to bring out their power![f000]븁\u0000\nBut there's no way a person\nlike that could ever exist![f000]븁\u0000\nWell then, [f000]Ā\u0001\u0000,\nI hope to see you again sometime.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route416_Text_ColressItsFrustratingIf, 14, 0, 0
-    MsgWinCloseAll
-    PlayerGetGPos 0x8021, 0x8022
+    ActorMessage MSGFILE_SCRIPT, Route416_Text_ColressItsFrustratingIf, 14, 0, 0
+    MessageWindowCloseAll
+    PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 14, 406, 563, 4, 8, 0
     VMSleep 8
-    ActorCmdExec 255, Movement_0684
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0684
+    ActorCommandWait
     BGMChangeMap
     ActorDelete 14
     ActorDelete 15
@@ -279,18 +279,18 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I never would have guessed\nthey were Crustle...[f000]븁\u0000\nIf you're interested in Crustle,\nyou'll find them in the Desert Resort,[f000]븀\u0000\nwhich is just past here!"
-    ParentActorMsg MSGFILE_SCRIPT, Route416_Text_NeverWouldHaveGuessed, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route416_Text_NeverWouldHaveGuessed, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_048F
 
 L_047B:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hey, Trainer![f000]븁\u0000\nThese boulders suddenly\nlined up like this...[f000]븁\u0000\nWhat's more, the HM Strength\nwon't budge them."
-    ParentActorMsg MSGFILE_SCRIPT, Route416_Text_HeyTrainerTheseBoulders, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route416_Text_HeyTrainerTheseBoulders, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_048F:
     FinishAllEvents
@@ -302,9 +302,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma said we should recognize\nthe potential in Pokémon and[f000]븀\u0000\nliberate them from humans.[f000]븁\u0000\nI disagree.[f000]븁\u0000\nConversely, it should be humans who bring\nout the hidden potential in Pokémon![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route416_Text_TeamPlasmaSaidWe, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route416_Text_TeamPlasmaSaidWe, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -314,9 +314,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
     // "It's a big boulder, but it doesn't\nlook like a Pokémon can move it..."
-    SystemMsg Route416_Text_ItsBigBoulderBut, 2
+    SystemMessage Route416_Text_ItsBigBoulderBut, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -326,9 +326,9 @@ Script_11:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "All I do is look at the cars\ndriving down the freeway."
-    ParentActorMsg MSGFILE_SCRIPT, Route416_Text_AllLookCarsDriving, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route416_Text_AllLookCarsDriving, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -338,9 +338,9 @@ Script_12:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh! Trainer, take a look at the sand.[f000]븁\u0000\nDo you see how some areas are lighter?\nAnd some of the sand looks...darker...[f000]븁\u0000\nPokémon are hiding in the darker sand!"
-    ParentActorMsg MSGFILE_SCRIPT, Route416_Text_OhTrainerTakeLook, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route416_Text_OhTrainerTakeLook, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -350,9 +350,9 @@ Script_13:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "When the ruins were discovered,\nnew construction was stopped...[f000]븁\u0000\nGuess you can't compete\nagainst the weight of history."
-    ParentActorMsg MSGFILE_SCRIPT, Route416_Text_WhenRuinsWereDiscovered, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route416_Text_WhenRuinsWereDiscovered, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -362,8 +362,8 @@ Script_6:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 4"
-    MsgPlaceSign Route416_Text_Route4, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route416_Text_Route4, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -373,8 +373,8 @@ Script_7:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Trainer Tips![f000]븁\u0000\n\nPokémon have a source of energy\nfor using moves.[f000]븁\u0000\nIt's called PP, meaning Power Points.\nThey have PP for each move.[f000]븁\u0000\nWhen a move has no PP remaining,\nthat Pokémon cannot use that move.[f000]븁\u0000\nThat's a good time to head for\nthe Pokémon Center!"
-    MsgPlaceSign Route416_Text_TrainerTipsPokemonHave, 0
-    MsgPlaceSignClose
+    MessagePlaceSign Route416_Text_TrainerTipsPokemonHave, 0
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -384,8 +384,8 @@ Script_8:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Desert Resort Ahead\nRight: Nimbasa City"
-    MsgPlaceSign Route416_Text_DesertResortAheadRight, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route416_Text_DesertResortAheadRight, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -395,8 +395,8 @@ Script_9:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Trainer Tips![f000]븁\u0000\n\nPokémon have a source of energy\nfor using moves.[f000]븁\u0000\nIt's called PP, meaning Power Points.\nThey have PP for each move.[f000]븁\u0000\nWhen a move has no PP remaining,\nthat Pokémon cannot use that move.[f000]븁\u0000\nThat's a good time to head for\nthe Pokémon Center!"
-    MsgPlaceSign Route416_Text_TrainerTipsPokemonHave, 0
-    MsgPlaceSignClose
+    MessagePlaceSign Route416_Text_TrainerTipsPokemonHave, 0
+    MessagePlaceSignClose
     FlagSet EVENT_FLAG_0x0a6b
     FinishAllEvents
     ActorsUnpauseAll
@@ -407,10 +407,10 @@ Script_10:
     SEPlay SEQ_SE_MESSAGE
     PVPlay 628, 0
     // "Ra ra ra ra!"
-    ScreamMsg Route416_Text_RaRaRaRa, 2
+    ScreamMessage Route416_Text_RaRaRaRa, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8024, 128
     WorkOr 0x8024, 8
@@ -448,9 +448,9 @@ L_060B:
 
 L_062B:
     // "Braviary flew off into the sky..."
-    SystemMsg Route416_Text_BraviaryFlewOffInto, 2
+    SystemMessage Route416_Text_BraviaryFlewOffInto, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_063B
 
 L_063B:

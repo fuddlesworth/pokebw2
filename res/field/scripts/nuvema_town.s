@@ -31,8 +31,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Nuvema Town\nThe Start of Something Big!"
-    MsgPlaceSign NuvemaTown_Text_NuvemaTownStartSomething, 1
-    MsgPlaceSignClose
+    MessagePlaceSign NuvemaTown_Text_NuvemaTownStartSomething, 1
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -48,16 +48,16 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ā\u0001\u0000's House"
-    MsgPlaceSign NuvemaTown_Text_SHouse, 2
-    MsgPlaceSignClose
+    MessagePlaceSign NuvemaTown_Text_SHouse, 2
+    MessagePlaceSignClose
     VMJump L_00B6
 
 L_00A4:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "...'s House"
-    MsgPlaceSign NuvemaTown_Text_SHouse_2, 2
-    MsgPlaceSignClose
+    MessagePlaceSign NuvemaTown_Text_SHouse_2, 2
+    MessagePlaceSignClose
 
 L_00B6:
     FinishAllEvents
@@ -69,8 +69,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Cheren's House"
-    MsgPlaceSign NuvemaTown_Text_CherensHouse, 2
-    MsgPlaceSignClose
+    MessagePlaceSign NuvemaTown_Text_CherensHouse, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -80,8 +80,8 @@ Script_4:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Bianca's House"
-    MsgPlaceSign NuvemaTown_Text_BiancasHouse, 2
-    MsgPlaceSignClose
+    MessagePlaceSign NuvemaTown_Text_BiancasHouse, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -91,8 +91,8 @@ Script_5:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Juniper Pokémon Lab"
-    MsgPlaceSign NuvemaTown_Text_JuniperPokemonLab, 2
-    MsgPlaceSignClose
+    MessagePlaceSign NuvemaTown_Text_JuniperPokemonLab, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -102,9 +102,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The power of science is amazing![f000]븁\u0000\nNow you can use infrared to trade\nPokémon and have battles--[f000]븀\u0000\nall in the blink of an eye!"
-    ParentActorMsg MSGFILE_SCRIPT, NuvemaTown_Text_PowerScienceAmazingNow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NuvemaTown_Text_PowerScienceAmazingNow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -114,23 +114,23 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Do you think traveling with Pokémon\nchanges people?"
-    ParentActorMsg MSGFILE_SCRIPT, NuvemaTown_Text_ThinkTravelingPokemonChanges, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, NuvemaTown_Text_ThinkTravelingPokemonChanges, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0163
     // "Me too! Traveling and thinking about many\nthings can definitely make a difference!"
-    ParentActorMsg MSGFILE_SCRIPT, NuvemaTown_Text_TooTravelingThinkingAbout, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NuvemaTown_Text_TooTravelingThinkingAbout, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0171
 
 L_0163:
     // "You're right! It's fine to just enjoy the\njourney without overthinking it!"
-    ParentActorMsg MSGFILE_SCRIPT, NuvemaTown_Text_YoureRightItsFine, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NuvemaTown_Text_YoureRightItsFine, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0171:
     FinishAllEvents
@@ -142,9 +142,9 @@ Script_8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Know what? On my next birthday,\nProfessor Juniper is going to[f000]븀\u0000\ngive me a Pokémon as a present![f000]븁\u0000\nI'll get a Pokédex, too, of course![f000]븁\u0000\nMaybe I'll grow up to be a Pokémon\nprofessor, or a Champion![f000]븁\u0000\nI haven't decided yet, but\nI'll pick my own dream to pursue!"
-    ParentActorMsg MSGFILE_SCRIPT, NuvemaTown_Text_KnowWhatNextBirthday, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NuvemaTown_Text_KnowWhatNextBirthday, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

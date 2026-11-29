@@ -130,8 +130,8 @@ L_01AF:
 
 L_01B5:
     // "Well, since you came all the way here...[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, IcirrusCity2_Text_WellSinceCameAll, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_WellSinceCameAll, 0, 0
+    MessageWindowCloseAll
     FadeOutBlack
     RTReserveScript 1
     FadeWait
@@ -144,9 +144,9 @@ Script_16:
     FadeInBlackQ
     FadeWait
     // "I'm grateful for everyone's support..."
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity2_Text_ImGratefulEveryonesSupport, 10, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_ImGratefulEveryonesSupport, 10, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMStackPushFlag EVENT_FLAG_0x01d0
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -161,15 +161,15 @@ L_020C:
 
 L_0218:
     // "Brycen: In the past, when I was hurt and\ndepressed, Alder shared this with me...[f000]븁\u0000\nThere is strength in being with other\npeople and Pokémon.[f000]븁\u0000\nReceiving their support makes\nyou stronger.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity2_Text_BrycenPastWhenHurt, 10, 0, 0
-    MsgWinCloseAll
-    PlayerGetDir 0x8020
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_BrycenPastWhenHurt, 10, 0, 0
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8020
     WorkCmpConst 0x8020, 0
     VMJumpIf CMP_EQ, L_023D
     VMJump L_024B
 
 L_023D:
-    ActorCmdExec 10, Movement_05F8
+    ActorCommandExec 10, Movement_05F8
     VMJump L_02AE
 
 L_024B:
@@ -178,7 +178,7 @@ L_024B:
     VMJump L_026C
 
 L_025E:
-    ActorCmdExec 10, Movement_0600
+    ActorCommandExec 10, Movement_0600
     VMJump L_02AE
 
 L_026C:
@@ -187,7 +187,7 @@ L_026C:
     VMJump L_028D
 
 L_027F:
-    ActorCmdExec 10, Movement_05F0
+    ActorCommandExec 10, Movement_05F0
     VMJump L_02AE
 
 L_028D:
@@ -196,21 +196,21 @@ L_028D:
     VMJump L_02AE
 
 L_02A0:
-    ActorCmdExec 10, Movement_0608
+    ActorCommandExec 10, Movement_0608
     VMJump L_02AE
 
 L_02AE:
-    ActorCmdWait
+    ActorCommandWait
     // "I worked as a Gym Leader,\nand I came to understand[f000]븀\u0000\nwhat he meant by that.[f000]븁\u0000\nMy desire became to strengthen\nthis relationship that makes everyone[f000]븀\u0000\nstronger--the relationship between[f000]븀\u0000\npeople and Pokémon.[f000]븁\u0000\nBy focusing on the path of an actor,\nI want to make everyone think[f000]븀\u0000\nthat living together with Pokémon[f000]븀\u0000\nis exciting and wonderful.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity2_Text_WorkedGymLeaderCame, 10, 0, 0
-    MsgWinCloseAll
-    PlayerGetDir 0x8020
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_WorkedGymLeaderCame, 10, 0, 0
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8020
     WorkCmpConst 0x8020, 0
     VMJumpIf CMP_EQ, L_02D5
     VMJump L_02E3
 
 L_02D5:
-    ActorCmdExec 10, Movement_0608
+    ActorCommandExec 10, Movement_0608
     VMJump L_0346
 
 L_02E3:
@@ -219,7 +219,7 @@ L_02E3:
     VMJump L_0304
 
 L_02F6:
-    ActorCmdExec 10, Movement_05F8
+    ActorCommandExec 10, Movement_05F8
     VMJump L_0346
 
 L_0304:
@@ -228,7 +228,7 @@ L_0304:
     VMJump L_0325
 
 L_0317:
-    ActorCmdExec 10, Movement_0600
+    ActorCommandExec 10, Movement_0600
     VMJump L_0346
 
 L_0325:
@@ -237,14 +237,14 @@ L_0325:
     VMJump L_0346
 
 L_0338:
-    ActorCmdExec 10, Movement_05F0
+    ActorCommandExec 10, Movement_05F0
     VMJump L_0346
 
 L_0346:
-    ActorCmdWait
+    ActorCommandWait
     // "Teaching is being taught...\nExcuse me, it's time for training.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, IcirrusCity2_Text_TeachingBeingTaughtExcuse, 10, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_TeachingBeingTaughtExcuse, 10, 0, 0
+    MessageWindowCloseAll
     VMStackPush EVENT_WORK_0x4047
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -256,7 +256,7 @@ L_036F:
     VMReturn
 
 L_0375:
-    PlayerGetGPos 0x8021, 0x8022
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 17
     VMStackCmp CMP_EQ
@@ -267,16 +267,16 @@ L_0375:
     VMJumpIf CMP_STACK, L_03BE
     ActorWalkRoute 10, 16, 23, 1, 8, 0
     VMSleep 16
-    ActorCmdExec 255, Movement_0608
+    ActorCommandExec 255, Movement_0608
     VMJump L_03D8
 
 L_03BE:
     ActorWalkRoute 10, 17, 23, 1, 8, 1
     VMSleep 8
-    ActorCmdExec 255, Movement_0608
+    ActorCommandExec 255, Movement_0608
 
 L_03D8:
-    ActorCmdWait
+    ActorCommandWait
     ActorDelete 10
     FlagSet EVENT_FLAG_0x038b
     VMReturn
@@ -290,18 +290,18 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "So cool, isn't it?[f000]븁\u0000\nThat strong figure standing\nthere in the background!"
-    ParentActorMsg MSGFILE_SCRIPT, IcirrusCity2_Text_CoolIsntStrongFigure, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_CoolIsntStrongFigure, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0427
 
 L_0413:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh, I'm so sorry.[f000]븁\u0000\nBrycen decided to try to\nreturn to his acting roots.[f000]븁\u0000\nCurrently, he's working hard at\nPokéstar Studios!"
-    ParentActorMsg MSGFILE_SCRIPT, IcirrusCity2_Text_OhImSorryBrycen, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_OhImSorryBrycen, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0427:
     FinishAllEvents
@@ -312,9 +312,9 @@ Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Former Icirrus City\nPokémon Gym"
-    InfoMsg IcirrusCity2_Text_FormerIcirrusCityPokemon, 2
+    InfoMessage IcirrusCity2_Text_FormerIcirrusCityPokemon, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -328,14 +328,14 @@ Script_4:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0487
-    ActorSetGPos 2, 19, 0, 54, 1
-    ActorSetGPos 3, 18, 0, 53, 1
+    ActorSetGPosition 2, 19, 0, 54, 1
+    ActorSetGPosition 3, 18, 0, 53, 1
     WorkSetConst EVENT_WORK_0x4001, 1
     VMJump L_04A5
 
 L_0487:
-    ActorSetGPos 2, 18, 0, 55, 1
-    ActorSetGPos 3, 17, 0, 54, 1
+    ActorSetGPosition 2, 18, 0, 55, 1
+    ActorSetGPosition 3, 17, 0, 54, 1
     WorkSetConst EVENT_WORK_0x4001, 0
 
 L_04A5:
@@ -352,14 +352,14 @@ Script_5:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04F0
-    ActorSetGPos 5, 55, 3, 42, 1
-    ActorSetGPos 6, 54, 3, 43, 1
+    ActorSetGPosition 5, 55, 3, 42, 1
+    ActorSetGPosition 6, 54, 3, 43, 1
     WorkSetConst EVENT_WORK_0x4002, 1
     VMJump L_050E
 
 L_04F0:
-    ActorSetGPos 5, 55, 3, 44, 1
-    ActorSetGPos 6, 56, 3, 43, 1
+    ActorSetGPosition 5, 55, 3, 44, 1
+    ActorSetGPosition 6, 56, 3, 43, 1
     WorkSetConst EVENT_WORK_0x4002, 0
 
 L_050E:
@@ -376,14 +376,14 @@ Script_6:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0559
-    ActorSetGPos 8, 17, 6, 32, 1
-    ActorSetGPos 9, 18, 6, 33, 1
+    ActorSetGPosition 8, 17, 6, 32, 1
+    ActorSetGPosition 9, 18, 6, 33, 1
     WorkSetConst EVENT_WORK_0x4003, 1
     VMJump L_0577
 
 L_0559:
-    ActorSetGPos 8, 16, 6, 33, 1
-    ActorSetGPos 9, 17, 6, 34, 1
+    ActorSetGPosition 8, 16, 6, 33, 1
+    ActorSetGPosition 9, 17, 6, 34, 1
     WorkSetConst EVENT_WORK_0x4003, 0
 
 L_0577:

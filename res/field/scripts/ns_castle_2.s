@@ -21,7 +21,7 @@ Script_5:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0055
-    ActorSetGPos 0, 9, 0, 9, 3
+    ActorSetGPosition 0, 9, 0, 9, 3
 
 L_0055:
     VMHalt
@@ -46,8 +46,8 @@ L_007E:
 L_0084:
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    PlayerGetGPos 0x8021, 0x8022
-    ActorGetGPos 0, 0x8023, 0x8024
+    PlayerGetGPosition 0x8021, 0x8022
+    ActorGetGPosition 0, 0x8023, 0x8024
     WorkAdd 0x8021, 2
     VMStackPush 0x8022
     VMStackPush 0x8024
@@ -58,39 +58,39 @@ L_0084:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_00D1
     ActorWalkRoute 0, 0x8021, 0x8022, 0, 16, 0
-    ActorCmdWait
+    ActorCommandWait
 
 L_00D1:
     VMStackPush 0x8022
     VMStackPush 0x8024
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00EE
-    ActorCmdExec 0, Movement_04EC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_04EC
+    ActorCommandWait
 
 L_00EE:
     // "N: [f000]븉\u0001\u0001You came...[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_NCame, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_04F4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_NCame, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_04F4
+    ActorCommandWait
     // "[f000]븉\u0001\u0001This...[f000]븁\u0000\nThis is Team Plasma's castle.[f000]븁\u0000\nThe ruins of Ghetsis's dreams...[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_TeamPlasmasCastleRuins, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_04EC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_TeamPlasmasCastleRuins, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_04EC
+    ActorCommandWait
     // "[f000]븉\u0001\u0001The deepest chamber of this castle...[f000]븁\u0000\nIt's a place that holds a special\nmeaning to me...[f000]븀\u0000\nI have to face you there![f000]븁\u0000\nFollow me![f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_DeepestChamberCastleIts, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_DeepestChamberCastleIts, 0, 0, 0
     // "[f000]븉\u0001\u0001Actually...[f000]븁\u0000\nRather than just leading you there,\nI'd prefer to follow. That way, I can[f000]븀\u0000\nsee which path you choose and observe[f000]븀\u0000\nwhat catches your interest.[f000]븁\u0000\nSo, I ask this of you![f000]븁\u0000\nTake me to the deepest chamber\nof this castle![f000]븉\u0001\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_ActuallyRatherThanJust, 0, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_ActuallyRatherThanJust, 0, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FF
     // "[f000]븉\u0001\u0001You lead and I'll follow![f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_LeadIllFollow, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_LeadIllFollow, 0, 0, 0
+    MessageWindowCloseAll
     PlayerGetExState 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -99,8 +99,8 @@ L_00EE:
     PlayerSetSpecialSequence 1
 
 L_0176:
-    ActorCmdExec 255, Movement_04AC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04AC
+    ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
     VMStackPush 0x8002
@@ -132,10 +132,10 @@ L_01F9:
 
 L_01FF:
     // "[f000]븉\u0001\u0001Fine...\nI'll be waiting here for you, then.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_FineIllWaitingHere, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_04B4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_FineIllWaitingHere, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_04B4
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x400f, 1
 
 L_021D:
@@ -143,13 +143,13 @@ L_021D:
 
 L_021F:
     WordSetPlayerName 0
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_024F
-    ActorCmdExec 255, Movement_04DC
-    ActorCmdExec 254, Movement_04C4
+    ActorCommandExec 255, Movement_04DC
+    ActorCommandExec 254, Movement_04C4
     VMJump L_02B1
 
 L_024F:
@@ -157,8 +157,8 @@ L_024F:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0278
-    ActorCmdExec 255, Movement_04EC
-    ActorCmdExec 254, Movement_04D4
+    ActorCommandExec 255, Movement_04EC
+    ActorCommandExec 254, Movement_04D4
     VMJump L_02B1
 
 L_0278:
@@ -166,26 +166,26 @@ L_0278:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02A1
-    ActorCmdExec 255, Movement_04F4
-    ActorCmdExec 254, Movement_04CC
+    ActorCommandExec 255, Movement_04F4
+    ActorCommandExec 254, Movement_04CC
     VMJump L_02B1
 
 L_02A1:
-    ActorCmdExec 255, Movement_04E4
-    ActorCmdExec 254, Movement_04BC
+    ActorCommandExec 255, Movement_04E4
+    ActorCommandExec 254, Movement_04BC
 
 L_02B1:
-    ActorCmdWait
+    ActorCommandWait
     // "[f000]븉\u0001\u0001What?[f000]븁\u0000\nYou're leaving at a time like this?[f000]븁\u0000\nMy formula didn't account\nfor this variable...[f000]븉\u0001\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_WhatYoureLeavingTime, 254, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_WhatYoureLeavingTime, 254, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_033E
     // "[f000]븉\u0001\u0001Fine...\nI'll be waiting here for you, then.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_FineIllWaitingHere, 254, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_FineIllWaitingHere, 254, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 10537
@@ -194,10 +194,10 @@ L_02B1:
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorWalkRoute 254, 12, 14, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 254, Movement_04EC
-    ActorCmdExec 255, Movement_04B4
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 254, Movement_04EC
+    ActorCommandExec 255, Movement_04B4
+    ActorCommandWait
     FlagReset EVENT_FLAG_0x038f
     ActorAdd 0
     ActorDelete 254
@@ -206,11 +206,11 @@ L_02B1:
 
 L_033E:
     // "[f000]븉\u0001\u0001Fine...\nThen take me to the deepest chamber.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_FineThenTakeDeepest, 254, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_FineThenTakeDeepest, 254, 0, 0
+    MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCmdExec 255, Movement_04AC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04AC
+    ActorCommandWait
     ActorPairSetMoveEnable 0
 
 L_035C:
@@ -218,13 +218,13 @@ L_035C:
 
 Script_2:
     ActorsPauseAll
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_038D
-    ActorCmdExec 255, Movement_04DC
-    ActorCmdExec 254, Movement_04C4
+    ActorCommandExec 255, Movement_04DC
+    ActorCommandExec 254, Movement_04C4
     VMJump L_03EF
 
 L_038D:
@@ -232,8 +232,8 @@ L_038D:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03B6
-    ActorCmdExec 255, Movement_04EC
-    ActorCmdExec 254, Movement_04D4
+    ActorCommandExec 255, Movement_04EC
+    ActorCommandExec 254, Movement_04D4
     VMJump L_03EF
 
 L_03B6:
@@ -241,22 +241,22 @@ L_03B6:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03DF
-    ActorCmdExec 255, Movement_04F4
-    ActorCmdExec 254, Movement_04CC
+    ActorCommandExec 255, Movement_04F4
+    ActorCommandExec 254, Movement_04CC
     VMJump L_03EF
 
 L_03DF:
-    ActorCmdExec 255, Movement_04E4
-    ActorCmdExec 254, Movement_04BC
+    ActorCommandExec 255, Movement_04E4
+    ActorCommandExec 254, Movement_04BC
 
 L_03EF:
-    ActorCmdWait
+    ActorCommandWait
     // "[f000]븉\u0001\u0001There's nothing more of interest there.\nLet's keep moving.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_TheresNothingMoreInterest, 254, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_TheresNothingMoreInterest, 254, 0, 0
+    MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCmdExec 255, Movement_049C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_049C
+    ActorCommandWait
     ActorPairSetMoveEnable 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -264,11 +264,11 @@ L_03EF:
 
 Script_3:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_04EC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04EC
+    ActorCommandWait
     // "[f000]븉\u0001\u0001You lead and I'll follow![f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle2_Text_LeadIllFollow, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_LeadIllFollow, 0, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     VMStackPush 0x8002
@@ -286,8 +286,8 @@ Script_3:
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorPairSetMoveEnable 1
-    ActorCmdExec 255, Movement_049C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_049C
+    ActorCommandWait
     ActorPairSetMoveEnable 0
     WorkSetConst EVENT_WORK_0x4113, 3
     FlagSet EVENT_FLAG_0x038f

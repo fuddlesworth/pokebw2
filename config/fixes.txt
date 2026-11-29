@@ -4648,7 +4648,7 @@ overlays/ov309 0x0219e238 reloc_addend 2
 overlays/ov309 0x0219e2f4 reloc_addend 2
 overlays/ov309 0x0219e448 reloc_addend 4
 overlays/ov309 0x0219eca0 reloc_addend 0x380
-overlays/ov309 0x021a01a8 add_data sFMissionAppUnitTexts
+overlays/ov309 0x021a01a8 add_data sFunfestMissionAppUnitTexts
 overlays/ov309 0x021a01aa remove_symbol
 overlays/ov309 0x021a01ac remove_symbol
 overlays/ov309 0x021a0214 remove_symbol

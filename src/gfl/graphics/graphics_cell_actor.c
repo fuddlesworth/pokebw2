@@ -57,7 +57,7 @@ typedef struct {
     // Where in OBJ VRAM the resources go, in 32-byte units
     u16 offsetMain;
     u16 offsetSub;
-} CellActorResourceManSetup;
+} CellActorResourceManagerSetup;
 
 typedef struct {
     NNSG2dOamRegisterFunction oamRegister;
@@ -106,20 +106,22 @@ static void CellActorSystem_ResetOamBuffersIfReady(void);
 static void CellActorSystem_DrawUnits(void);
 static void CellActorUnit_Link(CellActorUnit *unit);
 static void CellActorUnit_Unlink(CellActorUnit *unit);
-static void CellActorOamMan_InitAll(CellActorOamMan *mans, u8 fromMain, u8 numberMain, u8 fromSub, u8 numberSub);
-static void CellActorOamMan_ShutdownAll(CellActorOamMan *mans);
-static void CellActorOamMan_ApplyAll(CellActorOamMan *mans);
-static void CellActorOamMan_ResetAll(CellActorOamMan *mans);
-static void CellActorOamMan_Init(CellActorOamMan *man, u8 from, u8 num, u32 type);
-static void CellActorOamMan_Apply(CellActorOamMan *man);
-static void CellActorOamMan_Reset(CellActorOamMan *man);
+static void CellActorOamManager_InitAll(CellActorOamManager *mans, u8 fromMain, u8 numberMain, u8 fromSub,
+                                        u8 numberSub);
+static void CellActorOamManager_ShutdownAll(CellActorOamManager *mans);
+static void CellActorOamManager_ApplyAll(CellActorOamManager *mans);
+static void CellActorOamManager_ResetAll(CellActorOamManager *mans);
+static void CellActorOamManager_Init(CellActorOamManager *man, u8 from, u8 num, u32 type);
+static void CellActorOamManager_Apply(CellActorOamManager *man);
+static void CellActorOamManager_Reset(CellActorOamManager *man);
 static void CellActorRenderer_Init(CellActorRenderer *renderer, const CellActorSurfaceSetup *setups, u16 count,
                                    HeapID heapId);
 static void CellActorRenderer_Free(CellActorRenderer *renderer);
 static void CellActorRenderer_SetCullCallback(CellActorRenderer *renderer, BOOL cull);
 static void CellActorSurface_Init(NNSG2dRenderSurface *surface, const CellActorSurfaceSetup *setup);
 static void CellActorSurface_SetType(NNSG2dRenderSurface *surface, u32 screen);
-static BOOL CellActorOamMan_EntryOam(CellActorOamMan *man, const GXOamAttr *oam, u16 affineIdx, u16 palette, u32 mode);
+static BOOL CellActorOamManager_EntryOam(CellActorOamManager *man, const GXOamAttr *oam, u16 affineIdx, u16 palette,
+                                         u32 mode);
 static BOOL CellActorOam_EntryMain(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine);
 static BOOL CellActorOam_EntrySub(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine);
 static u16 CellActorAffine_EntryMain(const MtxFx22 *mtx);
@@ -207,26 +209,28 @@ static u32 CellActorAnim_GetSequenceCountVramTransfer(CellActorAnim *anim);
 static u32 CellActorAnim_GetSequenceCountMultiCell(CellActorAnim *anim);
 static void CellActorAnim_SetCallback(CellActorAnim *anim, const CellActorCallback *callback);
 static void CellActorAnim_ClearCallback(CellActorAnim *anim);
-static void CellActorVRAMManager_Init(CellActorResourceMan *man, HeapID heapId, const BGSystemVRAMConfig *vramConfig,
-                                      const CellActorResourceManSetup *setup);
-static void CellActorResourceMan_Free(CellActorResourceMan *man);
+static void CellActorVRAMManager_Init(CellActorResourceManager *man, HeapID heapId,
+                                      const BGSystemVRAMConfig *vramConfig, const CellActorResourceManagerSetup *setup);
+static void CellActorResourceManager_Free(CellActorResourceManager *man);
 static BOOL CellActor_VramTypeIncludes(u32 vramType, u32 which);
 static void *CellActor_ReadCharFile(ArcTool *arc, u32 fileId, BOOL compressed, HeapID heapId);
 static CellActorCharResource *CellActorCharResource_AllocArray(HeapID heapId, u32 count);
-static void CellActorResourceMan_SetupChars(CellActorResourceMan *man, u32 idx, NNSG2dCharacterData *charData,
-                                            NNSG2dCellDataBank *transferCells, u32 vramType);
+static void CellActorResourceManager_SetupChars(CellActorResourceManager *man, u32 idx, NNSG2dCharacterData *charData,
+                                                NNSG2dCellDataBank *transferCells, u32 vramType);
 static void CellActorCharResource_FreeArray(CellActorCharResource *chars);
 static void CellActor_SetCharMapping(NNSG2dCharacterData *charData, NNS_G2D_VRAM_TYPE type);
 static CellActorPlttResource *CellActorPlttResource_AllocArray(HeapID heapId, u32 count);
-static void CellActorResourceMan_SetupPlttRange(CellActorResourceMan *man, u32 idx, void *file, u32 vramType,
-                                                u16 offset, u16 start, u16 count);
-static void CellActorResourceMan_SetupPlttEx(CellActorResourceMan *man, u32 idx, void *file, u32 vramType, u16 offset);
+static void CellActorResourceManager_SetupPlttRange(CellActorResourceManager *man, u32 idx, void *file, u32 vramType,
+                                                    u16 offset, u16 start, u16 count);
+static void CellActorResourceManager_SetupPlttEx(CellActorResourceManager *man, u32 idx, void *file, u32 vramType,
+                                                 u16 offset);
 static void CellActorPlttResource_FreeArray(CellActorPlttResource *pltts);
 static CellActorCellAnimResource *CellActorCellAnimResource_AllocArray(HeapID heapId, u32 count);
-static BOOL CellActorResourceMan_SetupCellAnims(CellActorResourceMan *man, u32 idx, void *cellFile, void *animFile);
+static BOOL CellActorResourceManager_SetupCellAnims(CellActorResourceManager *man, u32 idx, void *cellFile,
+                                                    void *animFile);
 static void CellActorCellAnimResource_FreeArray(CellActorCellAnimResource *cellAnims);
-static void CellActorResourceMan_SetupCharsFromFile(CellActorResourceMan *man, u32 idx, void *file, u32 vramType,
-                                                    NNSG2dCellDataBank *transferCells);
+static void CellActorResourceManager_SetupCharsFromFile(CellActorResourceManager *man, u32 idx, void *file,
+                                                        u32 vramType, NNSG2dCellDataBank *transferCells);
 
 // MWCC sorts a file's data by size, in an order that depends on where each object is declared; these are declared in
 // the order that lays them out as in the ROM
@@ -348,7 +352,7 @@ static inline u32 CellActor_GetTransferSize(const NNSG2dCellDataBank *bank) {
     return has ? data->szByteMax : 0;
 }
 
-static inline u32 CellActor_FindFreeChar(const CellActorResourceMan *man) {
+static inline u32 CellActor_FindFreeChar(const CellActorResourceManager *man) {
     u32 i;
 
     for (i = 0; i < man->charCount; i++) {
@@ -359,7 +363,7 @@ static inline u32 CellActor_FindFreeChar(const CellActorResourceMan *man) {
     return CELL_ACTOR_RESOURCE_NONE;
 }
 
-static inline u32 CellActor_FindFreePltt(const CellActorResourceMan *man) {
+static inline u32 CellActor_FindFreePltt(const CellActorResourceManager *man) {
     u32 i;
 
     for (i = 0; i < man->plttCount; i++) {
@@ -370,7 +374,7 @@ static inline u32 CellActor_FindFreePltt(const CellActorResourceMan *man) {
     return CELL_ACTOR_RESOURCE_NONE;
 }
 
-static inline u32 CellActor_FindFreeCellAnim(const CellActorResourceMan *man) {
+static inline u32 CellActor_FindFreeCellAnim(const CellActorResourceManager *man) {
     u32 i;
 
     for (i = 0; i < man->cellAnimCount; i++) {
@@ -382,7 +386,7 @@ static inline u32 CellActor_FindFreeCellAnim(const CellActorResourceMan *man) {
 }
 
 void CellActorSystem_Create(const CellActorSystemSetup *setup, const BGSystemVRAMConfig *vramConfig, HeapID heapId) {
-    CellActorResourceManSetup resourceSetup;
+    CellActorResourceManagerSetup resourceSetup;
     int i = 0;
 
     g_CellActorSystem = GFL_HeapAllocate(heapId, sizeof(CellActorSystem), FALSE, "clact.c", 671);
@@ -394,8 +398,8 @@ void CellActorSystem_Create(const CellActorSystemSetup *setup, const BGSystemVRA
     resourceSetup.offsetMain = setup->charOffsetMain;
     resourceSetup.offsetSub = setup->charOffsetSub;
     CellActorVRAMManager_Init(&g_CellActorSystem->res, heapId, vramConfig, &resourceSetup);
-    CellActorOamMan_InitAll(g_CellActorSystem->oamMans, setup->oamStartMain, setup->oamCountMain, setup->oamStartSub,
-                            setup->oamCountSub);
+    CellActorOamManager_InitAll(g_CellActorSystem->oamMans, setup->oamStartMain, setup->oamCountMain,
+                                setup->oamStartSub, setup->oamCountSub);
     CellActorRenderer_InitForSystem(&g_CellActorSystem->renderer, setup, heapId);
     CellActorTransfer_Init(&g_CellActorSystem->transfer, setup->transferCount, heapId);
     for (; i < 2; i++) {
@@ -407,10 +411,10 @@ void CellActorSystem_Create(const CellActorSystemSetup *setup, const BGSystemVRA
 
 void CellActorSystem_Delete(void) {
     CellActorSystem_SetUpdating(FALSE);
-    CellActorOamMan_ShutdownAll(g_CellActorSystem->oamMans);
+    CellActorOamManager_ShutdownAll(g_CellActorSystem->oamMans);
     CellActorRenderer_Free(&g_CellActorSystem->renderer);
     CellActorTransfer_Free(&g_CellActorSystem->transfer);
-    CellActorResourceMan_Free(&g_CellActorSystem->res);
+    CellActorResourceManager_Free(&g_CellActorSystem->res);
     GFL_HeapFree(g_CellActorSystem);
     g_CellActorSystem = NULL;
 }
@@ -429,7 +433,7 @@ void CellActorSystem_Draw(void) {
 
 void CellActorSystem_VBlank(void) {
     if (g_CellActorSystem != NULL && CellActorSystem_IsUpdating()) {
-        CellActorOamMan_ApplyAll(g_CellActorSystem->oamMans);
+        CellActorOamManager_ApplyAll(g_CellActorSystem->oamMans);
         CellActor_RunTransfers(&g_CellActorSystem->transfer);
         CellActorSystem_SetOamReady(TRUE);
     }
@@ -450,7 +454,7 @@ u32 CellActorSystem_LoadChars(ArcTool *arc, u32 fileId, BOOL compressed, u32 vra
         CellActorCharResource *res = &g_CellActorSystem->res.chars[idx];
         void *data = CellActor_ReadCharFile(arc, fileId, compressed, HEAPID_TAIL(heapId));
 
-        CellActorResourceMan_SetupCharsFromFile(&g_CellActorSystem->res, idx, data, vramType, NULL);
+        CellActorResourceManager_SetupCharsFromFile(&g_CellActorSystem->res, idx, data, vramType, NULL);
         GFL_HeapFree(data);
         res->data = NULL;
         res->extData = FALSE;
@@ -472,7 +476,7 @@ u32 CellActorSystem_AllocChars(u32 size, u32 vramType, HeapID heapId) {
     charData.mappingType = GX_GetOBJVRamModeChar();
     charData.szByte = size;
     charData.pRawData = GFL_HeapAllocate(HEAPID_TAIL(heapId), size, TRUE, "clact.c", 992);
-    CellActorResourceMan_SetupChars(&g_CellActorSystem->res, idx, &charData, NULL, vramType);
+    CellActorResourceManager_SetupChars(&g_CellActorSystem->res, idx, &charData, NULL, vramType);
     res->free = FALSE;
     res->data = NULL;
     res->extData = FALSE;
@@ -559,7 +563,7 @@ u32 CellActorSystem_LoadPlttRange(ArcTool *arc, u32 fileId, u32 vramType, u16 of
     if (idx != CELL_ACTOR_RESOURCE_NONE) {
         void *data = GFL_ArcToolReadHeapNew(arc, fileId, HEAPID_TAIL(heapId));
 
-        CellActorResourceMan_SetupPlttRange(&g_CellActorSystem->res, idx, data, vramType, offset, start, count);
+        CellActorResourceManager_SetupPlttRange(&g_CellActorSystem->res, idx, data, vramType, offset, start, count);
         GFL_HeapFree(data);
         return idx;
     }
@@ -572,7 +576,7 @@ u32 CellActorSystem_LoadPlttEx(ArcTool *arc, u32 fileId, u32 vramType, u16 offse
     if (idx != CELL_ACTOR_RESOURCE_NONE) {
         void *data = GFL_ArcToolReadHeapNew(arc, fileId, HEAPID_TAIL(heapId));
 
-        CellActorResourceMan_SetupPlttEx(&g_CellActorSystem->res, idx, data, vramType, offset);
+        CellActorResourceManager_SetupPlttEx(&g_CellActorSystem->res, idx, data, vramType, offset);
         GFL_HeapFree(data);
         return idx;
     }
@@ -634,7 +638,7 @@ u32 CellActorSystem_LoadCellAnims(ArcTool *arc, u32 cellFileId, u32 animFileId, 
 #endif
     cellAnims[idx].cellFile = GFL_ArcToolReadHeapNew(arc, cellFileId, heapId);
     res->animFile = GFL_ArcToolReadHeapNew(arc, animFileId, heapId);
-    CellActorResourceMan_SetupCellAnims(&g_CellActorSystem->res, idx, cellAnims[idx].cellFile, res->animFile);
+    CellActorResourceManager_SetupCellAnims(&g_CellActorSystem->res, idx, cellAnims[idx].cellFile, res->animFile);
     return idx;
 }
 
@@ -1124,7 +1128,7 @@ static BOOL CellActorSystem_IsOamReady(void) {
 
 static void CellActorSystem_ResetOamBuffersIfReady(void) {
     if (g_CellActorSystem != NULL && CellActorSystem_IsOamReady()) {
-        CellActorOamMan_ResetAll(g_CellActorSystem->oamMans);
+        CellActorOamManager_ResetAll(g_CellActorSystem->oamMans);
         CellActorSystem_SetOamReady(FALSE);
     }
 }
@@ -1179,35 +1183,36 @@ static void CellActorUnit_Unlink(CellActorUnit *unit) {
     unit->prev = NULL;
 }
 
-static void CellActorOamMan_InitAll(CellActorOamMan *mans, u8 fromMain, u8 numberMain, u8 fromSub, u8 numberSub) {
+static void CellActorOamManager_InitAll(CellActorOamManager *mans, u8 fromMain, u8 numberMain, u8 fromSub,
+                                        u8 numberSub) {
     NNS_G2dInitOamManagerModule();
-    CellActorOamMan_Init(&mans[0], fromMain, numberMain, NNS_G2D_OAMTYPE_MAIN);
-    CellActorOamMan_Init(&mans[1], fromSub, numberSub, NNS_G2D_OAMTYPE_SUB);
+    CellActorOamManager_Init(&mans[0], fromMain, numberMain, NNS_G2D_OAMTYPE_MAIN);
+    CellActorOamManager_Init(&mans[1], fromSub, numberSub, NNS_G2D_OAMTYPE_SUB);
 }
 
-static void CellActorOamMan_ShutdownAll(CellActorOamMan *mans) {
-    CellActorOamMan_ResetAll(mans);
-    CellActorOamMan_ApplyAll(mans);
+static void CellActorOamManager_ShutdownAll(CellActorOamManager *mans) {
+    CellActorOamManager_ResetAll(mans);
+    CellActorOamManager_ApplyAll(mans);
     NNS_G2dInitOamManagerModule();
 }
 
-static void CellActorOamMan_ApplyAll(CellActorOamMan *mans) {
+static void CellActorOamManager_ApplyAll(CellActorOamManager *mans) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        CellActorOamMan_Apply(&mans[i]);
+        CellActorOamManager_Apply(&mans[i]);
     }
 }
 
-static void CellActorOamMan_ResetAll(CellActorOamMan *mans) {
+static void CellActorOamManager_ResetAll(CellActorOamManager *mans) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        CellActorOamMan_Reset(&mans[i]);
+        CellActorOamManager_Reset(&mans[i]);
     }
 }
 
-static void CellActorOamMan_Init(CellActorOamMan *man, u8 from, u8 num, u32 type) {
+static void CellActorOamManager_Init(CellActorOamManager *man, u8 from, u8 num, u32 type) {
     if (num == 0) {
         man->active = FALSE;
     } else {
@@ -1216,13 +1221,13 @@ static void CellActorOamMan_Init(CellActorOamMan *man, u8 from, u8 num, u32 type
     }
 }
 
-static void CellActorOamMan_Apply(CellActorOamMan *man) {
+static void CellActorOamManager_Apply(CellActorOamManager *man) {
     if (man->active) {
         NNS_G2dApplyOamManagerToHW(&man->man);
     }
 }
 
-static void CellActorOamMan_Reset(CellActorOamMan *man) {
+static void CellActorOamManager_Reset(CellActorOamManager *man) {
     if (man->active) {
         NNS_G2dResetOamManagerBuffer(&man->man);
     }
@@ -1282,7 +1287,8 @@ static void CellActorSurface_SetType(NNSG2dRenderSurface *surface, u32 screen) {
     surface->type = sSurfaceTypes[screen];
 }
 
-static BOOL CellActorOamMan_EntryOam(CellActorOamMan *man, const GXOamAttr *oam, u16 affineIdx, u16 palette, u32 mode) {
+static BOOL CellActorOamManager_EntryOam(CellActorOamManager *man, const GXOamAttr *oam, u16 affineIdx, u16 palette,
+                                         u32 mode) {
     GXOamAttr attr;
 
     MI_CpuCopy8(oam, &attr, sizeof(GXOamAttr));
@@ -1295,13 +1301,13 @@ static BOOL CellActorOamMan_EntryOam(CellActorOamMan *man, const GXOamAttr *oam,
 }
 
 static BOOL CellActorOam_EntryMain(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine) {
-    return CellActorOamMan_EntryOam(&g_CellActorSystem->oamMans[0], oam, affineIdx, g_CellActorSystem->palettes[0],
-                                    g_CellActorSystem->paletteMode);
+    return CellActorOamManager_EntryOam(&g_CellActorSystem->oamMans[0], oam, affineIdx, g_CellActorSystem->palettes[0],
+                                        g_CellActorSystem->paletteMode);
 }
 
 static BOOL CellActorOam_EntrySub(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine) {
-    return CellActorOamMan_EntryOam(&g_CellActorSystem->oamMans[1], oam, affineIdx, g_CellActorSystem->palettes[1],
-                                    g_CellActorSystem->paletteMode);
+    return CellActorOamManager_EntryOam(&g_CellActorSystem->oamMans[1], oam, affineIdx, g_CellActorSystem->palettes[1],
+                                        g_CellActorSystem->paletteMode);
 }
 
 static u16 CellActorAffine_EntryMain(const MtxFx22 *mtx) {
@@ -1969,8 +1975,9 @@ static void CellActorAnim_ClearCallback(CellActorAnim *anim) {
     NNS_G2dSetAnimCtrlCallBackFunctor(CellActorAnim_GetControl(anim), NNS_G2D_ANMCALLBACKTYPE_NONE, 0, NULL);
 }
 
-static void CellActorVRAMManager_Init(CellActorResourceMan *man, HeapID heapId, const BGSystemVRAMConfig *vramConfig,
-                                      const CellActorResourceManSetup *setup) {
+static void CellActorVRAMManager_Init(CellActorResourceManager *man, HeapID heapId,
+                                      const BGSystemVRAMConfig *vramConfig,
+                                      const CellActorResourceManagerSetup *setup) {
     man->vramManagerMain = GFL_VRAMManagerCreate(heapId, VRAM_MANAGER_TYPE_OBJ, vramConfig->objMain,
                                                  setup->offsetMain << 5, vramConfig->objMappingMain);
     man->vramManagerSub = GFL_VRAMManagerCreate(heapId, VRAM_MANAGER_TYPE_OBJ, vramConfig->objSub,
@@ -1986,7 +1993,7 @@ static void CellActorVRAMManager_Init(CellActorResourceMan *man, HeapID heapId, 
     man->offsetSub = setup->offsetSub;
 }
 
-static void CellActorResourceMan_Free(CellActorResourceMan *man) {
+static void CellActorResourceManager_Free(CellActorResourceManager *man) {
     u32 i;
 
     for (i = 0; i < man->charCount; i++) {
@@ -2054,8 +2061,8 @@ static CellActorCharResource *CellActorCharResource_AllocArray(HeapID heapId, u3
     return chars;
 }
 
-static void CellActorResourceMan_SetupChars(CellActorResourceMan *man, u32 idx, NNSG2dCharacterData *charData,
-                                            NNSG2dCellDataBank *transferCells, u32 vramType) {
+static void CellActorResourceManager_SetupChars(CellActorResourceManager *man, u32 idx, NNSG2dCharacterData *charData,
+                                                NNSG2dCellDataBank *transferCells, u32 vramType) {
     CellActorCharResource *res = &man->chars[idx];
     u32 size;
     BOOL vramTransfer;
@@ -2125,8 +2132,8 @@ static CellActorPlttResource *CellActorPlttResource_AllocArray(HeapID heapId, u3
     return pltts;
 }
 
-static void CellActorResourceMan_SetupPlttRange(CellActorResourceMan *man, u32 idx, void *file, u32 vramType,
-                                                u16 offset, u16 start, u16 count) {
+static void CellActorResourceManager_SetupPlttRange(CellActorResourceManager *man, u32 idx, void *file, u32 vramType,
+                                                    u16 offset, u16 start, u16 count) {
     CellActorPlttResource *res = &man->pltts[idx];
     u32 limit = 0x200;
     BOOL extended;
@@ -2183,7 +2190,8 @@ static void CellActorResourceMan_SetupPlttRange(CellActorResourceMan *man, u32 i
     }
 }
 
-static void CellActorResourceMan_SetupPlttEx(CellActorResourceMan *man, u32 idx, void *file, u32 vramType, u16 offset) {
+static void CellActorResourceManager_SetupPlttEx(CellActorResourceManager *man, u32 idx, void *file, u32 vramType,
+                                                 u16 offset) {
     CellActorPlttResource *res = &man->pltts[idx];
     BOOL extended;
     NNSG2dPaletteData *pltt;
@@ -2239,7 +2247,8 @@ static CellActorCellAnimResource *CellActorCellAnimResource_AllocArray(HeapID he
     return cellAnims;
 }
 
-static BOOL CellActorResourceMan_SetupCellAnims(CellActorResourceMan *man, u32 idx, void *cellFile, void *animFile) {
+static BOOL CellActorResourceManager_SetupCellAnims(CellActorResourceManager *man, u32 idx, void *cellFile,
+                                                    void *animFile) {
     CellActorCellAnimResource *res = &man->cellAnims[idx];
 
     if (NNS_G2dGetUnpackedCellBank(cellFile, &res->cells) && NNS_G2dGetUnpackedAnimBank(animFile, &res->anims)) {
@@ -2253,12 +2262,12 @@ static void CellActorCellAnimResource_FreeArray(CellActorCellAnimResource *cellA
     GFL_HeapFree(cellAnims);
 }
 
-static void CellActorResourceMan_SetupCharsFromFile(CellActorResourceMan *man, u32 idx, void *file, u32 vramType,
-                                                    NNSG2dCellDataBank *transferCells) {
+static void CellActorResourceManager_SetupCharsFromFile(CellActorResourceManager *man, u32 idx, void *file,
+                                                        u32 vramType, NNSG2dCellDataBank *transferCells) {
     NNSG2dCharacterData *charData;
 
     if (NNS_G2dGetUnpackedCharacterData(file, &charData)) {
-        CellActorResourceMan_SetupChars(man, idx, charData, transferCells, vramType);
+        CellActorResourceManager_SetupChars(man, idx, charData, transferCells, vramType);
         man->chars[idx].free = FALSE;
     }
 }

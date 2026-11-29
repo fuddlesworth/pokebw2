@@ -32,11 +32,11 @@ L_0044:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0067
-    ObjInitWarpGPos 0, 0, 0, 0
+    ObjInitWarpGPosition 0, 0, 0, 0
     VMJump L_0071
 
 L_0067:
-    ObjInitWarpGPos 6, 0, 0, 0
+    ObjInitWarpGPosition 6, 0, 0, 0
 
 L_0071:
     VMReturn
@@ -92,17 +92,17 @@ Script_9:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 0, Movement_02A0
+    ActorCommandExec 0, Movement_02A0
     ActorWalkRoute 255, 11, 12, 1, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     // "Team Plasma: Who are you?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate2_Text_TeamPlasmaWho, 2, 5, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_02B0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate2_Text_TeamPlasmaWho, 2, 5, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_02B0
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: Just to let you know...\nYou're about to feel my rage![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate2_Text_JustLetKnowYoure, 0, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate2_Text_JustLetKnowYoure, 0, 6, 0
+    MessageWindowCloseAll
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -124,45 +124,45 @@ L_0195:
 L_019F:
     VMCall L_060F
     // "Team Plasma: Ugh!\nWe have to tell the others.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate2_Text_TeamPlasmaUghWe, 2, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate2_Text_TeamPlasmaUghWe, 2, 5, 0
+    MessageWindowCloseAll
     // "Team Plasma: Oh no!\nWe have to protect the switches![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate2_Text_TeamPlasmaOhNo, 1, 3, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_06C0
-    ActorCmdExec 1, Movement_06C8
-    ActorCmdWait
-    ActorCmdExec 2, Movement_02CC
-    ActorCmdExec 1, Movement_02B8
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate2_Text_TeamPlasmaOhNo, 1, 3, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_06C0
+    ActorCommandExec 1, Movement_06C8
+    ActorCommandWait
+    ActorCommandExec 2, Movement_02CC
+    ActorCommandExec 1, Movement_02B8
     VMSleep 6
-    ActorCmdExec 255, Movement_06B8
-    ActorCmdExec 0, Movement_06B8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06B8
+    ActorCommandExec 0, Movement_06B8
+    ActorCommandWait
     ActorDelete 1
-    ActorCmdExec 2, Movement_02DC
-    ActorCmdWait
+    ActorCommandExec 2, Movement_02DC
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 2
     SEWait
     // "[f000]Ā\u0001\u0001: They didn't have\nPurrloin with them![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate2_Text_TheyDidntHavePurrloin, 0, 6, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_06B0
-    ActorCmdExec 0, Movement_06B0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate2_Text_TheyDidntHavePurrloin, 0, 6, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_06B0
+    ActorCommandExec 0, Movement_06B0
+    ActorCommandWait
     // "Barriers, huh...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate2_Text_BarriersHuh, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_06C0
-    ActorCmdExec 255, Movement_06C8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate2_Text_BarriersHuh, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_06C0
+    ActorCommandExec 255, Movement_06C8
+    ActorCommandWait
     // "The Team Plasma member was saying...[f000]븁\u0000\nOh, I got it. We should press the\nswitches to deactivate the barriers![f000]븁\u0000\n[f000]Ā\u0001\u0000! Let's split up and\nlook for them![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate2_Text_TeamPlasmaMemberSaying, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_02E4
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate2_Text_TeamPlasmaMemberSaying, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_02E4
     VMSleep 4
-    ActorCmdExec 255, Movement_06B8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06B8
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
@@ -214,7 +214,7 @@ Script_4:
     WorkSetConst EVENT_WORK_0x40f5, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "From behind the wall,\nyou heard the sound[f000]븀\u0000\nof a barrier being deactivated!"
-    InfoMsg PlasmaFrigate2_Text_FromBehindWallHeard, 2
+    InfoMessage PlasmaFrigate2_Text_FromBehindWallHeard, 2
     VMStackPush EVENT_WORK_0x40f5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -231,14 +231,14 @@ Script_4:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0350
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMJump L_0352
 
 L_0350:
     LastKeyWait
 
 L_0352:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     SEWait
     PlaySwitchAnim 0
     PlaySwitchLightAnim 0
@@ -259,9 +259,9 @@ L_0352:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_03AA
     // "All the barriers were deactivated,\nand now you can proceed!"
-    InfoMsg PlasmaFrigate2_Text_AllBarriersWereDeactivated, 2
+    InfoMessage PlasmaFrigate2_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_03AA:
     FinishAllEvents
@@ -273,7 +273,7 @@ Script_5:
     WorkSetConst EVENT_WORK_0x40f6, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "From behind the wall,\nyou heard the sound[f000]븀\u0000\nof a barrier being deactivated!"
-    InfoMsg PlasmaFrigate2_Text_FromBehindWallHeard, 2
+    InfoMessage PlasmaFrigate2_Text_FromBehindWallHeard, 2
     VMStackPush EVENT_WORK_0x40f5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -290,14 +290,14 @@ Script_5:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_040C
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMJump L_040E
 
 L_040C:
     LastKeyWait
 
 L_040E:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     SEWait
     PlaySwitchAnim 1
     PlaySwitchLightAnim 1
@@ -318,9 +318,9 @@ L_040E:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0466
     // "All the barriers were deactivated,\nand now you can proceed!"
-    InfoMsg PlasmaFrigate2_Text_AllBarriersWereDeactivated, 2
+    InfoMessage PlasmaFrigate2_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0466:
     FinishAllEvents
@@ -332,7 +332,7 @@ Script_6:
     WorkSetConst EVENT_WORK_0x40f7, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "From behind the wall,\nyou heard the sound[f000]븀\u0000\nof a barrier being deactivated!"
-    InfoMsg PlasmaFrigate2_Text_FromBehindWallHeard, 2
+    InfoMessage PlasmaFrigate2_Text_FromBehindWallHeard, 2
     VMStackPush EVENT_WORK_0x40f5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -349,14 +349,14 @@ Script_6:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_04C8
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMJump L_04CA
 
 L_04C8:
     LastKeyWait
 
 L_04CA:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     SEWait
     PlaySwitchAnim 2
     PlaySwitchLightAnim 2
@@ -377,9 +377,9 @@ L_04CA:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0522
     // "All the barriers were deactivated,\nand now you can proceed!"
-    InfoMsg PlasmaFrigate2_Text_AllBarriersWereDeactivated, 2
+    InfoMessage PlasmaFrigate2_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0522:
     FinishAllEvents
@@ -391,7 +391,7 @@ Script_7:
     WorkSetConst EVENT_WORK_0x40f8, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "From behind the wall,\nyou heard the sound[f000]븀\u0000\nof a barrier being deactivated!"
-    InfoMsg PlasmaFrigate2_Text_FromBehindWallHeard, 2
+    InfoMessage PlasmaFrigate2_Text_FromBehindWallHeard, 2
     VMStackPush EVENT_WORK_0x40f5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -408,14 +408,14 @@ Script_7:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0584
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMJump L_0586
 
 L_0584:
     LastKeyWait
 
 L_0586:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     SEWait
     PlaySwitchAnim 3
     PlaySwitchLightAnim 3
@@ -436,9 +436,9 @@ L_0586:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_05DE
     // "All the barriers were deactivated,\nand now you can proceed!"
-    InfoMsg PlasmaFrigate2_Text_AllBarriersWereDeactivated, 2
+    InfoMessage PlasmaFrigate2_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_05DE:
     FinishAllEvents
@@ -447,16 +447,16 @@ L_05DE:
 
 Script_1:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_0650
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0650
+    ActorCommandWait
     SEPlay SEQ_SE_SW_PLAZMASHIP_08
-    ActorCmdExec 255, Movement_065C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_065C
+    ActorCommandWait
     SEWait
     // "Be careful!\nThe barriers are electrified!"
-    InfoMsg PlasmaFrigate2_Text_CarefulBarriersElectrified, 2
+    InfoMessage PlasmaFrigate2_Text_CarefulBarriersElectrified, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -467,12 +467,12 @@ L_060F:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0649
-    PokePartyGetCount 0x8008, 2
+    PokemonPartyGetCount 0x8008, 2
     VMStackPush 0x8008
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0641
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
 
 L_0641:
     CallTrainerBattleEnd

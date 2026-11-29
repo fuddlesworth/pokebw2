@@ -75,59 +75,62 @@ typedef struct {
     int seq;
     GameSystem *gsys;
     Field *field;
-    FMissionView *view;
+    FunfestMissionView *view;
     GameEvent *next;
     int type;
     // A FMISSION_VIEW_BUTTON_ for CALL_BUTTON, an AppTaskMenuWin for CALL_MENU_BUTTON
     u32 param;
-} FMissionViewCallEvent;
+} FunfestMissionViewCallEvent;
 
 // How many resources of a kind there are, and the first one's file
 typedef struct {
     u16 count;
     u16 fileId;
-} FMissionViewResourceSetup;
+} FunfestMissionViewResourceSetup;
 
 typedef struct {
     u8 x;
     u8 y;
-} FMissionViewButtonPosition;
+} FunfestMissionViewButtonPosition;
 
-static GameEvent *FMissionViewSetup_CreateCallEvent(FMissionView *view, GameEvent *next, int type, u32 param);
-static GameEventReturnCode FMissionViewSetup_CallEvent(GameEvent *event, u32 *state, void *data);
-static BOOL FMissionViewSetup_CallButton(FMissionView *view, FMissionViewCallEvent *call);
-static BOOL FMissionViewSetup_CallTasks(FMissionView *view, FMissionViewCallEvent *call);
-static BOOL FMissionViewSetup_CallMenuButton(FMissionView *view, FMissionViewCallEvent *call);
-static void FMissionViewSetup_VBlank(TCB *tcb, void *data);
-static void FMissionViewSetup_InitData(FMissionView *view);
-static void FMissionViewSetup_FreeData(FMissionView *view);
-static void FMissionViewSetup_InitSystems(FMissionView *view);
-static void FMissionViewSetup_FreeSystems(FMissionView *view);
-static void FMissionViewSetup_InitBG(FMissionView *view, ArcTool *arc);
-static void FMissionViewSetup_FreeBG(FMissionView *view);
-static void FMissionViewSetup_InitMenu(FMissionView *view);
-static void FMissionViewSetup_FreeMenu(FMissionView *view);
-static void FMissionViewSetup_LoadResources(FMissionView *view, ArcTool *arc);
-static void FMissionViewSetup_FreeResources(FMissionView *view);
-static void FMissionViewSetup_InitActors(FMissionView *view, ArcTool *arc);
-static void FMissionViewSetup_FreeActors(FMissionView *view);
-static void FMissionViewSetup_InitWindow(FMissionView *view, BeaconViewWindow *win, u8 bg, u8 palette, u8 x, u8 y,
-                                         u8 width, u8 height);
-static void FMissionViewSetup_InitWins(FMissionView *view);
-static void FMissionViewSetup_FreeWins(FMissionView *view);
-static void FMissionViewSetup_LoadResource(FMissionView *view, FMissionViewResource *res,
-                                           const FMissionViewResourceSetup *setup, ArcTool *arc, BOOL compressed);
-static void FMissionViewSetup_FreeResource(FMissionView *view, FMissionViewResource *res);
-static CellActor *FMissionViewSetup_AddActor(FMissionView *view, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
-                                             u8 sequence, u8 bgPriority, u8 priority);
-static void FMissionViewSetup_InitButtons(FMissionView *view);
-static void FMissionViewSetup_FreeButtons(FMissionView *view);
-static void FMissionViewSetup_InitLine(FMissionView *view, BeaconViewOam *line, u8 width, u8 height, s16 x, s16 y);
-static void FMissionViewSetup_InitPanel(FMissionView *view, u8 index);
-static void FMissionViewSetup_FreePanel(FMissionView *view, u8 index);
+static GameEvent *FunfestMissionViewSetup_CreateCallEvent(FunfestMissionView *view, GameEvent *next, int type,
+                                                          u32 param);
+static GameEventReturnCode FunfestMissionViewSetup_CallEvent(GameEvent *event, u32 *state, void *data);
+static BOOL FunfestMissionViewSetup_CallButton(FunfestMissionView *view, FunfestMissionViewCallEvent *call);
+static BOOL FunfestMissionViewSetup_CallTasks(FunfestMissionView *view, FunfestMissionViewCallEvent *call);
+static BOOL FunfestMissionViewSetup_CallMenuButton(FunfestMissionView *view, FunfestMissionViewCallEvent *call);
+static void FunfestMissionViewSetup_VBlank(TCB *tcb, void *data);
+static void FunfestMissionViewSetup_InitData(FunfestMissionView *view);
+static void FunfestMissionViewSetup_FreeData(FunfestMissionView *view);
+static void FunfestMissionViewSetup_InitSystems(FunfestMissionView *view);
+static void FunfestMissionViewSetup_FreeSystems(FunfestMissionView *view);
+static void FunfestMissionViewSetup_InitBG(FunfestMissionView *view, ArcTool *arc);
+static void FunfestMissionViewSetup_FreeBG(FunfestMissionView *view);
+static void FunfestMissionViewSetup_InitMenu(FunfestMissionView *view);
+static void FunfestMissionViewSetup_FreeMenu(FunfestMissionView *view);
+static void FunfestMissionViewSetup_LoadResources(FunfestMissionView *view, ArcTool *arc);
+static void FunfestMissionViewSetup_FreeResources(FunfestMissionView *view);
+static void FunfestMissionViewSetup_InitActors(FunfestMissionView *view, ArcTool *arc);
+static void FunfestMissionViewSetup_FreeActors(FunfestMissionView *view);
+static void FunfestMissionViewSetup_InitWindow(FunfestMissionView *view, BeaconViewWindow *win, u8 bg, u8 palette, u8 x,
+                                               u8 y, u8 width, u8 height);
+static void FunfestMissionViewSetup_InitWins(FunfestMissionView *view);
+static void FunfestMissionViewSetup_FreeWins(FunfestMissionView *view);
+static void FunfestMissionViewSetup_LoadResource(FunfestMissionView *view, FunfestMissionViewResource *res,
+                                                 const FunfestMissionViewResourceSetup *setup, ArcTool *arc,
+                                                 BOOL compressed);
+static void FunfestMissionViewSetup_FreeResource(FunfestMissionView *view, FunfestMissionViewResource *res);
+static CellActor *FunfestMissionViewSetup_AddActor(FunfestMissionView *view, u32 chars, u32 palette, u32 cellAnims,
+                                                   s16 x, s16 y, u8 sequence, u8 bgPriority, u8 priority);
+static void FunfestMissionViewSetup_InitButtons(FunfestMissionView *view);
+static void FunfestMissionViewSetup_FreeButtons(FunfestMissionView *view);
+static void FunfestMissionViewSetup_InitLine(FunfestMissionView *view, BeaconViewOam *line, u8 width, u8 height, s16 x,
+                                             s16 y);
+static void FunfestMissionViewSetup_InitPanel(FunfestMissionView *view, u8 index);
+static void FunfestMissionViewSetup_FreePanel(FunfestMissionView *view, u8 index);
 
 // The four BGs of the sub screen, from the front: the menu's buttons, the windows, the message and the background
-static const BGSetup sFMissionViewBGSetups[4] = {
+static const BGSetup sFunfestMissionViewBGSetups[4] = {
     { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x7800), GX_BG_CHARBASE(0x0000), 0x6000,
       GX_BG_EXTPLTT_01, 0, 0, 0 },
     { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x7000), GX_BG_CHARBASE(0x0000), 0x6000,
@@ -138,8 +141,9 @@ static const BGSetup sFMissionViewBGSetups[4] = {
       GX_BG_EXTPLTT_01, 3, 0, 0 },
 };
 
-FMissionView *FMissionViewSetup_Create(GameSystem *gsys, FieldSubscreen *subscreen) {
-    FMissionView *view = GFL_HeapAllocate(HEAPID_FIELD_MENU, sizeof(FMissionView), TRUE, "fmission_view_setup.c", 93);
+FunfestMissionView *FunfestMissionViewSetup_Create(GameSystem *gsys, FieldSubscreen *subscreen) {
+    FunfestMissionView *view =
+        GFL_HeapAllocate(HEAPID_FIELD_MENU, sizeof(FunfestMissionView), TRUE, "fmission_view_setup.c", 93);
 
     view->gsys = gsys;
     view->gameData = GSYS_GetGameData(gsys);
@@ -153,40 +157,40 @@ FMissionView *FMissionViewSetup_Create(GameSystem *gsys, FieldSubscreen *subscre
     view->fieldHeapId = HEAPID_FIELD_MAP;
     view->tmpHeapId = HEAPID_TAIL(HEAPID_FIELD_MENU);
     view->archive = GFL_ArcSystemCreateFileHandle(ARCID_FMISSION_VIEW, view->heapId);
-    FMissionViewSetup_InitData(view);
-    FMissionViewSetup_InitSystems(view);
-    FMissionViewSetup_InitBG(view, view->archive);
-    FMissionViewSetup_InitMenu(view);
-    FMissionViewSetup_LoadResources(view, view->archive);
-    FMissionViewSetup_InitActors(view, view->archive);
-    FMissionViewSetup_InitWins(view);
+    FunfestMissionViewSetup_InitData(view);
+    FunfestMissionViewSetup_InitSystems(view);
+    FunfestMissionViewSetup_InitBG(view, view->archive);
+    FunfestMissionViewSetup_InitMenu(view);
+    FunfestMissionViewSetup_LoadResources(view, view->archive);
+    FunfestMissionViewSetup_InitActors(view, view->archive);
+    FunfestMissionViewSetup_InitWins(view);
     return view;
 }
 
-void FMissionViewSetup_Free(FMissionView *view) {
+void FunfestMissionViewSetup_Free(FunfestMissionView *view) {
     GFL_TCBExManagerFreeTasks(view->tcbManager);
-    FMissionViewSetup_FreeWins(view);
-    FMissionViewSetup_FreeActors(view);
-    FMissionViewSetup_FreeResources(view);
-    FMissionViewSetup_FreeMenu(view);
-    FMissionViewSetup_FreeBG(view);
-    FMissionViewSetup_FreeSystems(view);
-    FMissionViewSetup_FreeData(view);
+    FunfestMissionViewSetup_FreeWins(view);
+    FunfestMissionViewSetup_FreeActors(view);
+    FunfestMissionViewSetup_FreeResources(view);
+    FunfestMissionViewSetup_FreeMenu(view);
+    FunfestMissionViewSetup_FreeBG(view);
+    FunfestMissionViewSetup_FreeSystems(view);
+    FunfestMissionViewSetup_FreeData(view);
     GFL_ArcToolFree(view->archive);
     GFL_HeapFree(view);
 }
 
-void FMissionViewSetup_RequestEvent(FMissionView *view, u16 request) {
+void FunfestMissionViewSetup_RequestEvent(FunfestMissionView *view, u16 request) {
     view->eventRequest = request;
     view->eventDone = FALSE;
 }
 
-void FMissionViewSetup_ClearEventRequest(FMissionView *view) {
+void FunfestMissionViewSetup_ClearEventRequest(FunfestMissionView *view) {
     view->eventRequest = FUNFEST_MISSION_VIEW_EVENT_NONE;
 }
 
 // Makes the event of the screen that was asked for, wrapped in an event that lets the view finish first
-GameEvent *FMissionViewSetup_CheckEvent(FMissionView *view, BOOL enabled) {
+GameEvent *FunfestMissionViewSetup_CheckEvent(FunfestMissionView *view, BOOL enabled) {
     GameEvent *event;
 
     if (!enabled) {
@@ -198,29 +202,29 @@ GameEvent *FMissionViewSetup_CheckEvent(FMissionView *view, BOOL enabled) {
         // fallthrough
     case FUNFEST_MISSION_VIEW_EVENT_MENU:
     case FUNFEST_MISSION_VIEW_EVENT_MENU_3:
-        FMissionLogFV_SetTop(view->log, 0);
-        event = FMissionViewSetup_CreateCallEvent(view, EventFieldMenuReturn_Create(view->gsys, view->field, 0),
-                                                  CALL_BUTTON, FUNFEST_MISSION_VIEW_BUTTON_QUIT);
+        FunfestMissionLogFV_SetTop(view->log, 0);
+        event = FunfestMissionViewSetup_CreateCallEvent(view, EventFieldMenuReturn_Create(view->gsys, view->field, 0),
+                                                        CALL_BUTTON, FUNFEST_MISSION_VIEW_BUTTON_QUIT);
         break;
     case FUNFEST_MISSION_VIEW_EVENT_INFO: {
         u32 args = 0;
 
-        event = FMissionViewSetup_CreateCallEvent(
+        event = FunfestMissionViewSetup_CreateCallEvent(
             view, GameEvent_CreateOverlayDelegate(view->gsys, OVERLAY_EVENT_FESTIVAL, EventFestival_Create, &args),
             CALL_BUTTON, FUNFEST_MISSION_VIEW_BUTTON_INFO);
         break;
     }
     case FUNFEST_MISSION_VIEW_EVENT_QUIT:
-        event = FMissionViewSetup_CreateCallEvent(view,
-                                                  GameEvent_CreateOverlayDelegate(view->gsys, OVERLAY_FUNFEST_MISSION,
-                                                                                  EventFunfestMissionRetire_Create,
-                                                                                  view->field),
-                                                  CALL_MENU_BUTTON, (u32)BeaconViewMenu_GetButton(view->menu, 0));
+        event = FunfestMissionViewSetup_CreateCallEvent(
+            view,
+            GameEvent_CreateOverlayDelegate(view->gsys, OVERLAY_FUNFEST_MISSION, EventFunfestMissionRetire_Create,
+                                            view->field),
+            CALL_MENU_BUTTON, (u32)BeaconViewMenu_GetButton(view->menu, 0));
         break;
     case FUNFEST_MISSION_VIEW_EVENT_PASS_POWER: {
         u32 args = 1;
 
-        event = FMissionViewSetup_CreateCallEvent(
+        event = FunfestMissionViewSetup_CreateCallEvent(
             view,
             GameEvent_CreateOverlayDelegate(view->gsys, OVERLAY_EVENT_PASS_POWER,
                                             (GameEventProvider)EventPassPower_Create, &args),
@@ -232,7 +236,7 @@ GameEvent *FMissionViewSetup_CheckEvent(FMissionView *view, BOOL enabled) {
 
         args[0] = view->usePassPower;
         args[1] = view->paidPassPower;
-        event = FMissionViewSetup_CreateCallEvent(
+        event = FunfestMissionViewSetup_CreateCallEvent(
             view,
             GameEvent_CreateOverlayDelegate(view->gsys, OVERLAY_FIELD_PASS_POWER, EventPassPowerActivate_Create, args),
             CALL_MENU_BUTTON, (u32)BeaconViewMenu_GetButton(view->menu, PASS_POWER_MENU_USE));
@@ -240,14 +244,14 @@ GameEvent *FMissionViewSetup_CheckEvent(FMissionView *view, BOOL enabled) {
         break;
     }
     case FUNFEST_MISSION_VIEW_EVENT_PASS_POWER_LIST:
-        event = FMissionViewSetup_CreateCallEvent(
+        event = FunfestMissionViewSetup_CreateCallEvent(
             view,
             GameEvent_CreateOverlayDelegate(view->gsys, OVERLAY_FIELD_PASS_POWER,
                                             (GameEventProvider)EventPassPowerList_Create, view->field),
             CALL_MENU_BUTTON, (u32)BeaconViewMenu_GetButton(view->menu, PASS_POWER_MENU_LIST));
         break;
     case FUNFEST_MISSION_VIEW_EVENT_PASS_POWER_LIST_9:
-        event = FMissionViewSetup_CreateCallEvent(
+        event = FunfestMissionViewSetup_CreateCallEvent(
             view,
             GameEvent_CreateOverlayDelegate(view->gsys, OVERLAY_FIELD_PASS_POWER,
                                             (GameEventProvider)EventPassPowerList_Create, view->field),
@@ -255,7 +259,7 @@ GameEvent *FMissionViewSetup_CheckEvent(FMissionView *view, BOOL enabled) {
         view->unk80 = 0;
         break;
     case FUNFEST_MISSION_VIEW_EVENT_GREETING:
-        event = FMissionViewSetup_CreateCallEvent(
+        event = FunfestMissionViewSetup_CreateCallEvent(
             view,
             EventPhraseInput_Create(view->gsys, view->field, NULL, NAME_ENTRY_TRAINER_MESSAGE,
                                     (u16 *)BeaconStatus_GetGreetingChanged(view->beaconStatus)),
@@ -264,13 +268,15 @@ GameEvent *FMissionViewSetup_CheckEvent(FMissionView *view, BOOL enabled) {
     default:
         return NULL;
     }
-    FMissionViewSetup_ClearEventRequest(view);
+    FunfestMissionViewSetup_ClearEventRequest(view);
     return event;
 }
 
-static GameEvent *FMissionViewSetup_CreateCallEvent(FMissionView *view, GameEvent *next, int type, u32 param) {
-    GameEvent *event = GameEvent_Create(view->gsys, NULL, FMissionViewSetup_CallEvent, sizeof(FMissionViewCallEvent));
-    FMissionViewCallEvent *call = GameEvent_GetData(event);
+static GameEvent *FunfestMissionViewSetup_CreateCallEvent(FunfestMissionView *view, GameEvent *next, int type,
+                                                          u32 param) {
+    GameEvent *event =
+        GameEvent_Create(view->gsys, NULL, FunfestMissionViewSetup_CallEvent, sizeof(FunfestMissionViewCallEvent));
+    FunfestMissionViewCallEvent *call = GameEvent_GetData(event);
 
     call->view = view;
     call->gsys = view->gsys;
@@ -282,20 +288,20 @@ static GameEvent *FMissionViewSetup_CreateCallEvent(FMissionView *view, GameEven
     return event;
 }
 
-static GameEventReturnCode FMissionViewSetup_CallEvent(GameEvent *event, u32 *state, void *data) {
-    FMissionViewCallEvent *call = data;
+static GameEventReturnCode FunfestMissionViewSetup_CallEvent(GameEvent *event, u32 *state, void *data) {
+    FunfestMissionViewCallEvent *call = data;
     BOOL done = FALSE;
-    FMissionView *view = call->view;
+    FunfestMissionView *view = call->view;
 
     switch (call->type) {
     case CALL_BUTTON:
-        done = FMissionViewSetup_CallButton(view, call);
+        done = FunfestMissionViewSetup_CallButton(view, call);
         break;
     case CALL_TASKS:
-        done = FMissionViewSetup_CallTasks(view, call);
+        done = FunfestMissionViewSetup_CallTasks(view, call);
         break;
     case CALL_MENU_BUTTON:
-        done = FMissionViewSetup_CallMenuButton(view, call);
+        done = FunfestMissionViewSetup_CallMenuButton(view, call);
         break;
     }
     if (done) {
@@ -311,14 +317,14 @@ enum {
     STEP_WAIT_BUTTON_ANIM,
 };
 
-static BOOL FMissionViewSetup_CallButton(FMissionView *view, FMissionViewCallEvent *call) {
+static BOOL FunfestMissionViewSetup_CallButton(FunfestMissionView *view, FunfestMissionViewCallEvent *call) {
     switch (call->seq) {
     case STEP_PRESS_BUTTON:
-        FMissionView_SetButtonState(view, call->param, FUNFEST_MISSION_VIEW_BUTTON_STATE_PRESSED);
+        FunfestMissionView_SetButtonState(view, call->param, FUNFEST_MISSION_VIEW_BUTTON_STATE_PRESSED);
         call->seq++;
         return FALSE;
     case STEP_WAIT_BUTTON_ANIM:
-        if (FMissionView_IsButtonAnimating(view, call->param)) {
+        if (FunfestMissionView_IsButtonAnimating(view, call->param)) {
             return FALSE;
         }
         break;
@@ -326,7 +332,7 @@ static BOOL FMissionViewSetup_CallButton(FMissionView *view, FMissionViewCallEve
     return TRUE;
 }
 
-static BOOL FMissionViewSetup_CallTasks(FMissionView *view, FMissionViewCallEvent *call) {
+static BOOL FunfestMissionViewSetup_CallTasks(FunfestMissionView *view, FunfestMissionViewCallEvent *call) {
     GFL_TCBExManagerUpdate(view->tcbManager);
     if (view->pending == 0) {
         return TRUE;
@@ -339,7 +345,7 @@ enum {
     STEP_WAIT_MENU_FLASH,
 };
 
-static BOOL FMissionViewSetup_CallMenuButton(FMissionView *view, FMissionViewCallEvent *call) {
+static BOOL FunfestMissionViewSetup_CallMenuButton(FunfestMissionView *view, FunfestMissionViewCallEvent *call) {
     AppTaskMenuWin *button = (AppTaskMenuWin *)call->param;
 
     switch (call->seq) {
@@ -358,16 +364,16 @@ static BOOL FMissionViewSetup_CallMenuButton(FMissionView *view, FMissionViewCal
     return FALSE;
 }
 
-static void FMissionViewSetup_VBlank(TCB *tcb, void *data) {
-    FMissionView *view = data;
+static void FunfestMissionViewSetup_VBlank(TCB *tcb, void *data) {
+    FunfestMissionView *view = data;
 
     if (view->fade != NULL) {
         PaletteFade_Transfer(view->fade);
     }
-    FMissionView_TransferPanels(view);
+    FunfestMissionView_TransferPanels(view);
 }
 
-static void FMissionViewSetup_InitData(FMissionView *view) {
+static void FunfestMissionViewSetup_InitData(FunfestMissionView *view) {
     SaveControl *save;
     PlayerInfo *info;
 
@@ -375,8 +381,8 @@ static void FMissionViewSetup_InitData(FMissionView *view) {
     view->newLog = LinkFestival_GetLog(view->festival);
     view->log = LinkFestival_GetViewLog(view->festival);
     view->passPowers = LinkFestival_GetPassPowers(view->festival);
-    view->logCount = FMissionLogFV_GetCount(view->log);
-    view->logTop = FMissionLogFV_GetTop(view->log);
+    view->logCount = FunfestMissionLogFV_GetCount(view->log);
+    view->logTop = FunfestMissionLogFV_GetTop(view->log);
     if (view->logCount < FUNFEST_MISSION_VIEW_PANEL_COUNT) {
         view->logVisible = view->logCount;
     } else {
@@ -395,14 +401,14 @@ static void FMissionViewSetup_InitData(FMissionView *view) {
     view->gender = getTrainerGender(info);
     view->unionView = PlayerInfo_GetUnionView(info);
     view->version = GAME_VERSION;
-    view->entry = FMissionLogFV_AllocEntry(view->heapId);
-    view->unk54 = FMissionLogFV_AllocEntry(view->heapId);
-    view->newEntry = FMissionLogFV_AllocEntry(view->heapId);
+    view->entry = FunfestMissionLogFV_AllocEntry(view->heapId);
+    view->unk54 = FunfestMissionLogFV_AllocEntry(view->heapId);
+    view->newEntry = FunfestMissionLogFV_AllocEntry(view->heapId);
     view->passPowerData = PassPowerData_Create(view->heapId);
     view->funfestText = getTextFileForFunfestMissions(view->heapId);
 }
 
-static void FMissionViewSetup_FreeData(FMissionView *view) {
+static void FunfestMissionViewSetup_FreeData(FunfestMissionView *view) {
     FestivalText_Free(view->funfestText);
     PassPowerData_Free(view->passPowerData);
     GFL_HeapFree(view->newEntry);
@@ -410,9 +416,9 @@ static void FMissionViewSetup_FreeData(FMissionView *view) {
     GFL_HeapFree(view->entry);
 }
 
-static void FMissionViewSetup_InitSystems(FMissionView *view) {
+static void FunfestMissionViewSetup_InitSystems(FunfestMissionView *view) {
     view->tcbManager = GFL_TCBExManagerCreate(view->heapId, view->heapId, 16, 128);
-    view->vblankTask = GFL_VBlankTCBAdd(FMissionViewSetup_VBlank, view, 0);
+    view->vblankTask = GFL_VBlankTCBAdd(FunfestMissionViewSetup_VBlank, view, 0);
     view->fade = PaletteFade_Create(view->heapId);
     PaletteFade_AllocBuffer(view->fade, PALFADE_BUFFER_SUB_BG, 0x1c0, view->heapId);
     PaletteFade_AllocBuffer(view->fade, PALFADE_BUFFER_SUB_OBJ, 0x200, view->heapId);
@@ -428,7 +434,7 @@ static void FMissionViewSetup_InitSystems(FMissionView *view) {
     view->messageCopy = GFL_StringBufCreate(217, view->heapId);
 }
 
-static void FMissionViewSetup_FreeSystems(FMissionView *view) {
+static void FunfestMissionViewSetup_FreeSystems(FunfestMissionView *view) {
     GFL_StringBufFree(view->messageCopy);
     GFL_StringBufFree(view->message);
     GFL_StringBufFree(view->tmpString);
@@ -446,11 +452,11 @@ static void FMissionViewSetup_FreeSystems(FMissionView *view) {
     GFL_TCBExManagerFree(view->tcbManager);
 }
 
-static void FMissionViewSetup_InitBG(FMissionView *view, ArcTool *arc) {
-    GFL_BGSystemCreateBG(4, &sFMissionViewBGSetups[0], BGMODE_TEXT);
-    GFL_BGSystemCreateBG(5, &sFMissionViewBGSetups[1], BGMODE_TEXT);
-    GFL_BGSystemCreateBG(6, &sFMissionViewBGSetups[2], BGMODE_TEXT);
-    GFL_BGSystemCreateBG(7, &sFMissionViewBGSetups[3], BGMODE_TEXT);
+static void FunfestMissionViewSetup_InitBG(FunfestMissionView *view, ArcTool *arc) {
+    GFL_BGSystemCreateBG(4, &sFunfestMissionViewBGSetups[0], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(5, &sFunfestMissionViewBGSetups[1], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(6, &sFunfestMissionViewBGSetups[2], BGMODE_TEXT);
+    GFL_BGSystemCreateBG(7, &sFunfestMissionViewBGSetups[3], BGMODE_TEXT);
     MIi_CpuClear32(0, (void *)HW_DB_BG_VRAM, HW_DB_BG_VRAM_SIZE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     G2S_BlendNone();
@@ -469,7 +475,7 @@ static void FMissionViewSetup_InitBG(FMissionView *view, ArcTool *arc) {
     GFL_BGSystemSetBGEnabled(7, TRUE);
 }
 
-static void FMissionViewSetup_FreeBG(FMissionView *view) {
+static void FunfestMissionViewSetup_FreeBG(FunfestMissionView *view) {
     GFL_BGSystemSetBGEnabled(4, FALSE);
     GFL_BGSystemSetBGEnabled(5, FALSE);
     GFL_BGSystemSetBGEnabled(6, FALSE);
@@ -481,31 +487,34 @@ static void FMissionViewSetup_FreeBG(FMissionView *view) {
     GFL_BGSystemReleaseBG(7);
 }
 
-static void FMissionViewSetup_InitMenu(FMissionView *view) {
+static void FunfestMissionViewSetup_InitMenu(FunfestMissionView *view) {
     view->keyCursor = KeyCursor_Create(9, FALSE, TRUE, view->heapId);
     view->menu = BeaconViewMenu_Create(4, 14, view->font, view->printQueue, view->heapId);
 }
 
-static void FMissionViewSetup_FreeMenu(FMissionView *view) {
+static void FunfestMissionViewSetup_FreeMenu(FunfestMissionView *view) {
     BeaconViewMenu_Free(view->menu);
     KeyCursor_Free(view->keyCursor);
 }
 
-static void FMissionViewSetup_LoadResources(FMissionView *view, ArcTool *arc) {
+static void FunfestMissionViewSetup_LoadResources(FunfestMissionView *view, ArcTool *arc) {
     ArcTool *iconArc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_UNIONCHAR, view->tmpHeapId);
     int i;
 
     {
-        FMissionViewResourceSetup setup[FUNFEST_MISSION_VIEW_RESOURCE_TYPE_COUNT] = { { 1, 0 }, { 1, 1 }, { 1, 2 } };
+        FunfestMissionViewResourceSetup setup[FUNFEST_MISSION_VIEW_RESOURCE_TYPE_COUNT] = { { 1, 0 },
+                                                                                            { 1, 1 },
+                                                                                            { 1, 2 } };
 
-        FMissionViewSetup_LoadResource(view, &view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN], setup, arc, TRUE);
+        FunfestMissionViewSetup_LoadResource(view, &view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN], setup, arc, TRUE);
     }
     {
-        FMissionViewResourceSetup setup[FUNFEST_MISSION_VIEW_RESOURCE_TYPE_COUNT] = {
+        FunfestMissionViewResourceSetup setup[FUNFEST_MISSION_VIEW_RESOURCE_TYPE_COUNT] = {
             { 0, 0 }, { FUNFEST_MISSION_VIEW_PANEL_COUNT, 49 }, { 1, 65 }
         };
 
-        FMissionViewSetup_LoadResource(view, &view->res[FUNFEST_MISSION_VIEW_RESOURCE_ICON], setup, iconArc, FALSE);
+        FunfestMissionViewSetup_LoadResource(view, &view->res[FUNFEST_MISSION_VIEW_RESOURCE_ICON], setup, iconArc,
+                                             FALSE);
     }
     PaletteFade_LoadArcNCLR(view->fade, arc, 0, view->tmpHeapId, PALFADE_BUFFER_SUB_OBJ, 0x1c0, 0);
     PaletteFade_LoadNCLR(view->fade, 0, 1, view->tmpHeapId, PALFADE_BUFFER_SUB_OBJ, 0x20, 0xe0);
@@ -520,18 +529,18 @@ static void FMissionViewSetup_LoadResources(FMissionView *view, ArcTool *arc) {
     GFL_ArcToolFree(iconArc);
 }
 
-static void FMissionViewSetup_FreeResources(FMissionView *view) {
+static void FunfestMissionViewSetup_FreeResources(FunfestMissionView *view) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_VIEW_LOOK_COUNT; i++) {
         GFL_HeapFree(view->iconChars[i].file);
     }
     GFL_HeapFree(view->iconPaletteFile);
-    FMissionViewSetup_FreeResource(view, &view->res[FUNFEST_MISSION_VIEW_RESOURCE_ICON]);
-    FMissionViewSetup_FreeResource(view, &view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN]);
+    FunfestMissionViewSetup_FreeResource(view, &view->res[FUNFEST_MISSION_VIEW_RESOURCE_ICON]);
+    FunfestMissionViewSetup_FreeResource(view, &view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN]);
 }
 
-static void FMissionViewSetup_InitActors(FMissionView *view, ArcTool *arc) {
+static void FunfestMissionViewSetup_InitActors(FunfestMissionView *view, ArcTool *arc) {
     int i;
 
     view->cellUnit = CellActorUnit_Create(64, 0, view->fieldHeapId);
@@ -542,28 +551,28 @@ static void FMissionViewSetup_InitActors(FMissionView *view, ArcTool *arc) {
     }
     CellActorUnit_SetRenderer(view->cellUnit, view->renderer);
     view->bmpOam = BmpOam_Init(view->heapId, view->cellUnit);
-    FMissionViewSetup_InitButtons(view);
+    FunfestMissionViewSetup_InitButtons(view);
     for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_COUNT; i++) {
-        FMissionViewSetup_InitPanel(view, i);
+        FunfestMissionViewSetup_InitPanel(view, i);
     }
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void FMissionViewSetup_FreeActors(FMissionView *view) {
+static void FunfestMissionViewSetup_FreeActors(FunfestMissionView *view) {
     int i;
 
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
     for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_COUNT; i++) {
-        FMissionViewSetup_FreePanel(view, i);
+        FunfestMissionViewSetup_FreePanel(view, i);
     }
-    FMissionViewSetup_FreeButtons(view);
+    FunfestMissionViewSetup_FreeButtons(view);
     BmpOam_Exit(view->bmpOam);
     CellActorRenderer_Delete(view->renderer);
     CellActorUnit_Delete(view->cellUnit);
 }
 
-static void FMissionViewSetup_InitWindow(FMissionView *view, BeaconViewWindow *win, u8 bg, u8 palette, u8 x, u8 y,
-                                         u8 width, u8 height) {
+static void FunfestMissionViewSetup_InitWindow(FunfestMissionView *view, BeaconViewWindow *win, u8 bg, u8 palette, u8 x,
+                                               u8 y, u8 width, u8 height) {
     win->font = view->font;
     win->queue = view->printQueue;
     win->tcbManager = view->tcbManager;
@@ -573,14 +582,14 @@ static void FMissionViewSetup_InitWindow(FMissionView *view, BeaconViewWindow *w
     BmpWindow_TransferNow(win->window);
 }
 
-static void FMissionViewSetup_InitWins(FMissionView *view) {
-    FMissionViewSetup_InitWindow(view, &view->wins[FUNFEST_MISSION_VIEW_WINDOW_MESSAGE].win, 6, 1, 2, 22, 28, 6);
-    FMissionViewSetup_InitWindow(view, &view->wins[FUNFEST_MISSION_VIEW_WINDOW_MISSION].win, 5, 1, 5, 0, 23, 3);
-    FMissionViewSetup_InitWindow(view, &view->wins[FUNFEST_MISSION_VIEW_WINDOW_GOAL].win, 5, 1, 2, 3, 15, 2);
-    FMissionViewSetup_InitWindow(view, &view->wins[FUNFEST_MISSION_VIEW_WINDOW_MEMBERS].win, 5, 1, 18, 3, 12, 2);
+static void FunfestMissionViewSetup_InitWins(FunfestMissionView *view) {
+    FunfestMissionViewSetup_InitWindow(view, &view->wins[FUNFEST_MISSION_VIEW_WINDOW_MESSAGE].win, 6, 1, 2, 22, 28, 6);
+    FunfestMissionViewSetup_InitWindow(view, &view->wins[FUNFEST_MISSION_VIEW_WINDOW_MISSION].win, 5, 1, 5, 0, 23, 3);
+    FunfestMissionViewSetup_InitWindow(view, &view->wins[FUNFEST_MISSION_VIEW_WINDOW_GOAL].win, 5, 1, 2, 3, 15, 2);
+    FunfestMissionViewSetup_InitWindow(view, &view->wins[FUNFEST_MISSION_VIEW_WINDOW_MEMBERS].win, 5, 1, 18, 3, 12, 2);
 }
 
-static void FMissionViewSetup_FreeWins(FMissionView *view) {
+static void FunfestMissionViewSetup_FreeWins(FunfestMissionView *view) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_VIEW_WIN_COUNT; i++) {
@@ -591,11 +600,12 @@ static void FMissionViewSetup_FreeWins(FMissionView *view) {
 }
 
 // Loads the palettes, characters and cells with animations that the setup lists, from consecutive files
-static void FMissionViewSetup_LoadResource(FMissionView *view, FMissionViewResource *res,
-                                           const FMissionViewResourceSetup *setup, ArcTool *arc, BOOL compressed) {
+static void FunfestMissionViewSetup_LoadResource(FunfestMissionView *view, FunfestMissionViewResource *res,
+                                                 const FunfestMissionViewResourceSetup *setup, ArcTool *arc,
+                                                 BOOL compressed) {
     int i;
 
-    MI_CpuFill8(res, 0, sizeof(FMissionViewResource));
+    MI_CpuFill8(res, 0, sizeof(FunfestMissionViewResource));
     for (i = 0; i < FUNFEST_MISSION_VIEW_RESOURCE_TYPE_COUNT; i++) {
         res->lists[i].count = setup[i].count;
         if (res->lists[i].count != 0) {
@@ -619,7 +629,7 @@ static void FMissionViewSetup_LoadResource(FMissionView *view, FMissionViewResou
     }
 }
 
-static void FMissionViewSetup_FreeResource(FMissionView *view, FMissionViewResource *res) {
+static void FunfestMissionViewSetup_FreeResource(FunfestMissionView *view, FunfestMissionViewResource *res) {
     int i;
 
     for (i = 0; i < res->lists[FUNFEST_MISSION_VIEW_RESOURCE_CELL_ANIMS].count; i++) {
@@ -638,8 +648,8 @@ static void FMissionViewSetup_FreeResource(FMissionView *view, FMissionViewResou
     }
 }
 
-static CellActor *FMissionViewSetup_AddActor(FMissionView *view, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
-                                             u8 sequence, u8 bgPriority, u8 priority) {
+static CellActor *FunfestMissionViewSetup_AddActor(FunfestMissionView *view, u32 chars, u32 palette, u32 cellAnims,
+                                                   s16 x, s16 y, u8 sequence, u8 bgPriority, u8 priority) {
     CellActorSetup setup;
     CellActor *actor;
 
@@ -655,25 +665,26 @@ static CellActor *FMissionViewSetup_AddActor(FMissionView *view, u32 chars, u32 
     return actor;
 }
 
-static void FMissionViewSetup_InitButtons(FMissionView *view) {
-    static const FMissionViewButtonPosition sFMissionViewButtonPosition[FUNFEST_MISSION_VIEW_BUTTON_COUNT] = {
-        { 164, 172 }, { 196, 172 }, { 228, 172 }, { 16, 172 }, { 88, 172 }, { 112, 172 },
-    };
+static void FunfestMissionViewSetup_InitButtons(FunfestMissionView *view) {
+    static const FunfestMissionViewButtonPosition
+        sFunfestMissionViewButtonPosition[FUNFEST_MISSION_VIEW_BUTTON_COUNT] = {
+            { 164, 172 }, { 196, 172 }, { 228, 172 }, { 16, 172 }, { 88, 172 }, { 112, 172 },
+        };
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_VIEW_BUTTON_COUNT; i++) {
-        view->buttons[i] = FMissionViewSetup_AddActor(
+        view->buttons[i] = FunfestMissionViewSetup_AddActor(
             view, view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_CHARS].ids[0],
             view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_PALETTE].ids[0],
             view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_CELL_ANIMS].ids[0],
-            sFMissionViewButtonPosition[i].x, sFMissionViewButtonPosition[i].y,
+            sFunfestMissionViewButtonPosition[i].x, sFunfestMissionViewButtonPosition[i].y,
             (i + 1) * FUNFEST_MISSION_VIEW_BUTTON_STATE_COUNT, 1, 1);
         CellActor_SetVisible(view->buttons[i], TRUE);
         CellActor_SetAutoAnim(view->buttons[i], TRUE);
     }
 }
 
-static void FMissionViewSetup_FreeButtons(FMissionView *view) {
+static void FunfestMissionViewSetup_FreeButtons(FunfestMissionView *view) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_VIEW_BUTTON_COUNT; i++) {
@@ -683,7 +694,8 @@ static void FMissionViewSetup_FreeButtons(FMissionView *view) {
 }
 
 // Makes the bitmap of a panel's line, width by height tiles, and its actors
-static void FMissionViewSetup_InitLine(FMissionView *view, BeaconViewOam *line, u8 width, u8 height, s16 x, s16 y) {
+static void FunfestMissionViewSetup_InitLine(FunfestMissionView *view, BeaconViewOam *line, u8 width, u8 height, s16 x,
+                                             s16 y) {
     BmpOamActorSetup setup;
 
     setup.bitmap = GFL_BitmapCreate(width, height, 0x20, view->heapId);
@@ -701,49 +713,49 @@ static void FMissionViewSetup_InitLine(FMissionView *view, BeaconViewOam *line, 
     BmpOam_ActorSetDrawEnable(line->actor, FALSE);
 }
 
-static void FMissionViewSetup_InitPanel(FMissionView *view, u8 index) {
-    FMissionViewPanel *panel = &view->panels[index];
+static void FunfestMissionViewSetup_InitPanel(FunfestMissionView *view, u8 index) {
+    FunfestMissionViewPanel *panel = &view->panels[index];
 
-    MI_CpuFill8(panel, 0, sizeof(FMissionViewPanel));
+    MI_CpuFill8(panel, 0, sizeof(FunfestMissionViewPanel));
     panel->index = index;
     panel->logIndex = FUNFEST_MISSION_VIEW_PANEL_NONE;
     panel->slot = 0;
     panel->queue = view->printQueue;
     panel->x = FUNFEST_MISSION_VIEW_PANEL_X;
     panel->y = index * FUNFEST_MISSION_VIEW_PANEL_HEIGHT + FUNFEST_MISSION_VIEW_PANEL_Y;
-    panel->frame = FMissionViewSetup_AddActor(
+    panel->frame = FunfestMissionViewSetup_AddActor(
         view, view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_CHARS].ids[0],
         view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_PALETTE].ids[0],
         view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_CELL_ANIMS].ids[0], panel->x,
         panel->y, index % 3 + 1, 3, index + 12);
-    panel->markActor = FMissionViewSetup_AddActor(
+    panel->markActor = FunfestMissionViewSetup_AddActor(
         view, view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_CHARS].ids[0],
         view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_PALETTE].ids[0],
         view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_CELL_ANIMS].ids[0],
         panel->x + 16, panel->y, 21, 3, index + 3);
-    panel->icon = FMissionViewSetup_AddActor(
+    panel->icon = FunfestMissionViewSetup_AddActor(
         view, view->res[FUNFEST_MISSION_VIEW_RESOURCE_ICON].lists[FUNFEST_MISSION_VIEW_RESOURCE_CHARS].ids[index],
         view->res[FUNFEST_MISSION_VIEW_RESOURCE_MAIN].lists[FUNFEST_MISSION_VIEW_RESOURCE_PALETTE].ids[0],
         view->res[FUNFEST_MISSION_VIEW_RESOURCE_ICON].lists[FUNFEST_MISSION_VIEW_RESOURCE_CELL_ANIMS].ids[0],
         panel->x + 16, panel->y + 16, 0, 3, index + 6);
     CellActor_SetPalette(panel->icon, (u8)(index + 9), 1);
-    FMissionViewSetup_InitLine(view, &panel->lines[FUNFEST_MISSION_VIEW_PANEL_LINE_NAME], 8, 2, panel->x + 48,
-                               panel->y + 4);
+    FunfestMissionViewSetup_InitLine(view, &panel->lines[FUNFEST_MISSION_VIEW_PANEL_LINE_NAME], 8, 2, panel->x + 48,
+                                     panel->y + 4);
     panel->strs[FUNFEST_MISSION_VIEW_PANEL_LINE_NAME] = GFL_StringBufCreate(8, view->heapId);
-    FMissionViewSetup_InitLine(view, &panel->lines[FUNFEST_MISSION_VIEW_PANEL_LINE_MESSAGE], 24, 2, panel->x + 48,
-                               panel->y + 20);
+    FunfestMissionViewSetup_InitLine(view, &panel->lines[FUNFEST_MISSION_VIEW_PANEL_LINE_MESSAGE], 24, 2, panel->x + 48,
+                                     panel->y + 20);
     panel->strs[FUNFEST_MISSION_VIEW_PANEL_LINE_MESSAGE] = GFL_StringBufCreate(41, view->heapId);
-    FMissionViewSetup_InitLine(view, &panel->lines[FUNFEST_MISSION_VIEW_PANEL_LINE_SCORE], 12, 2, panel->x + 128,
-                               panel->y + 4);
+    FunfestMissionViewSetup_InitLine(view, &panel->lines[FUNFEST_MISSION_VIEW_PANEL_LINE_SCORE], 12, 2, panel->x + 128,
+                                     panel->y + 4);
     panel->strs[FUNFEST_MISSION_VIEW_PANEL_LINE_SCORE] = GFL_StringBufCreate(24, view->heapId);
     CellActor_SetVisible(panel->frame, FALSE);
     CellActor_SetVisible(panel->markActor, FALSE);
     CellActor_SetVisible(panel->icon, FALSE);
 }
 
-static void FMissionViewSetup_FreePanel(FMissionView *view, u8 index) {
+static void FunfestMissionViewSetup_FreePanel(FunfestMissionView *view, u8 index) {
     int i;
-    FMissionViewPanel *panel = &view->panels[index];
+    FunfestMissionViewPanel *panel = &view->panels[index];
 
     for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT; i++) {
         GFL_StringBufFree(panel->strs[i]);
@@ -755,5 +767,5 @@ static void FMissionViewSetup_FreePanel(FMissionView *view, u8 index) {
     CellActor_Delete(panel->markActor);
     CellActor_SetVisible(panel->frame, FALSE);
     CellActor_Delete(panel->frame);
-    MI_CpuFill8(panel, 0, sizeof(FMissionViewPanel));
+    MI_CpuFill8(panel, 0, sizeof(FunfestMissionViewPanel));
 }

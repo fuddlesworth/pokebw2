@@ -11,15 +11,15 @@ Script_1:
     VMSleep 16
     FlagReset EVENT_FLAG_0x0382
     ActorAdd 0
-    ActorCmdExec 0, Movement_0084
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0084
+    ActorCommandWait
     VMSleep 8
     // "In the dark dream...\nI heard my dad's voice...[f000]븁\u0000\nForget about the Lunar Wing...\nPlease stay here with me...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, StrangeHouse6_Text_DarkDreamHeardDads, 0, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, StrangeHouse6_Text_DarkDreamHeardDads, 0, 2, 0
+    MessageWindowCloseAll
     VMSleep 16
-    ActorCmdExec 0, Movement_00D8
-    ActorCmdWait
+    ActorCommandExec 0, Movement_00D8
+    ActorCommandWait
     ActorDelete 0
     FlagSet EVENT_FLAG_0x0382
     WorkSetConst EVENT_WORK_0x4075, 2
@@ -31,9 +31,9 @@ Script_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "There are markings on the wall\nwhere the portrait was hung..."
-    InfoMsg StrangeHouse6_Text_ThereMarkingsWallWhere, 2
+    InfoMessage StrangeHouse6_Text_ThereMarkingsWallWhere, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -42,9 +42,9 @@ Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Could there be another painting\nbehind the scratches?"
-    InfoMsg StrangeHouse6_Text_CouldThereAnotherPainting, 2
+    InfoMessage StrangeHouse6_Text_CouldThereAnotherPainting, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

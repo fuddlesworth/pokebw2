@@ -21,9 +21,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "                                                              "
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGate_Text_Empty, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGate_Text_Empty, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -33,9 +33,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "                                                                         "
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGate_Text_Empty_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGate_Text_Empty_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -29,8 +29,8 @@ Main:
     SyncWait 1
     Nop 1
     PlayBgm SEQ_BGM_MSL_BEFORE
-    SetPokeMask TRUE, TRUE, TRUE, TRUE
-    PokeScript STA_SCRIPT_OWN_POKEMON, 1
+    SetPokemonMask TRUE, TRUE, TRUE, TRUE
+    PokemonScript STAGE_SCRIPT_OWN_POKEMON, 1
     Wait 700
     StopBgm
     SyncWait 2
@@ -72,34 +72,34 @@ Main:
     Nop 8
     LightAdd 0, 0
     LightFollow 0, 0, 288, 0, -0x28000, 0
-    PokeMoveBy 0, 0, 0, 0, 0x64000, FALSE
+    PokemonMoveBy 0, 0, 0, 0, 0x64000, FALSE
     Wait 288
-    PokeMoveBy 0, 0, 0, 0, -0x64000, FALSE
+    PokemonMoveBy 0, 0, 0, 0, -0x64000, FALSE
     LightDel 0
     AudienceUnfocus
     SyncWait 9
     LightAdd 1, 0
     LightFollow 1, 1, 288, 0, -0x28000, 0
-    PokeMoveBy 1, 0, 0, 0, 0x46000, FALSE
+    PokemonMoveBy 1, 0, 0, 0, 0x46000, FALSE
     Wait 288
-    PokeMoveBy 1, 0, 0, 0, -0x46000, FALSE
+    PokemonMoveBy 1, 0, 0, 0, -0x46000, FALSE
     LightDel 1
     SyncWait 10
     LightAdd 2, 0
     LightFollow 2, 2, 288, 0, -0x28000, 0
-    PokeMoveBy 2, 0, 0, 0, 0x28000, FALSE
-    PokeMoveBy 3, 0, 0, 0, -0x1e000, FALSE
+    PokemonMoveBy 2, 0, 0, 0, 0x28000, FALSE
+    PokemonMoveBy 3, 0, 0, 0, -0x1e000, FALSE
     Wait 288
-    PokeMoveBy 2, 0, 0, 0, -0x28000, FALSE
-    PokeMoveBy 3, 0, 0, 0, 0x1e000, FALSE
+    PokemonMoveBy 2, 0, 0, 0, -0x28000, FALSE
+    PokemonMoveBy 3, 0, 0, 0, 0x1e000, FALSE
     LightDel 2
     SyncWait 11
     LightAdd 3, 0
     LightFollow 3, 3, 288, 0, -0x28000, 0
-    PokeMoveBy 3, 0, 0, 0, 0xa000, FALSE
+    PokemonMoveBy 3, 0, 0, 0, 0xa000, FALSE
     Wait 288
     Wait 36
-    PokeMoveBy 3, 0, 0, 0, -0xa000, FALSE
+    PokemonMoveBy 3, 0, 0, 0, -0xa000, FALSE
     LightDel 3
     SyncWait 12
     AudienceUnfocus
@@ -148,11 +148,11 @@ Main:
 
 Position0:
     Nop 0
-    SetPokeMask TRUE, FALSE, FALSE, FALSE
-    PokeMove STA_SCRIPT_OWN_POKEMON, 0, 0x231000, 0x9b000, 0x50000, FALSE
-    PokeShow STA_SCRIPT_OWN_POKEMON, TRUE
+    SetPokemonMask TRUE, FALSE, FALSE, FALSE
+    PokemonMove STAGE_SCRIPT_OWN_POKEMON, 0, 0x231000, 0x9b000, 0x50000, FALSE
+    PokemonShow STAGE_SCRIPT_OWN_POKEMON, TRUE
     SyncWait 0
-    PokeStartAnime 0
+    PokemonStartAnim 0
     SyncWait 1
     Nop 1
     SyncWait 2
@@ -161,139 +161,139 @@ Position0:
     AudienceFocus 0
     LightAdd 0, 0
     LightFollow 0, 0, 60, 0, -0x28000, 0
-    PokeScript 0, 0
+    PokemonScript 0, 0
     Wait 30
     LightDel 0
     SyncWait 3
     Nop 3
-    SetPokeMask TRUE, TRUE, TRUE, TRUE
+    SetPokemonMask TRUE, TRUE, TRUE, TRUE
     Wait 10
-    PokeJump STA_SCRIPT_OWN_POKEMON, 26, 1, 0xc000, TRUE
-    PokeFlip STA_SCRIPT_OWN_POKEMON, FALSE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -20, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 36, -0x14000, 0, 0, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -20, 20, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 26, 1, 0xc000, TRUE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -20, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 36, -0x14000, 0, 0, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -20, 20, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -20, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 36, -0x14000, 0, 0, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -20, 20, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -20, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 36, -0x14000, 0, 0, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -20, 20, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, TRUE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, TRUE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 20, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 36, 0x14000, 0, 0, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 20, -20, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 20, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 36, 0x14000, 0, 0, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 20, -20, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 20, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 36, 0x14000, 0, 0, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 20, -20, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 20, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 36, 0x14000, 0, 0, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 20, -20, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 36
     SyncWait 4
     Nop 4
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 72, 0x1e000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 72, 1, 0x20000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 72, 0x1e000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 72, 1, 0x20000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 36
-    SetPokeMask TRUE, FALSE, TRUE, FALSE
-    PokeFlip STA_SCRIPT_OWN_POKEMON, TRUE
+    SetPokemonMask TRUE, FALSE, TRUE, FALSE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, TRUE
     Wait 18
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, 0x5000, 0, 0, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, 0x5000, 0, 0, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, -0x5000, 0, 0, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, -0x5000, 0, 0, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, 0x5000, 0, 0, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, 0x5000, 0, 0, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, -0x5000, 0, 0, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, -0x5000, 0, 0, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 36, 1, 0x20000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 36, 1, 0x20000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 18
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
-    SetPokeMask TRUE, FALSE, FALSE, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    SetPokemonMask TRUE, FALSE, FALSE, FALSE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, TRUE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, TRUE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 36, 1, 0x20000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 36, 1, 0x20000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, TRUE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, TRUE
     Wait 18
     SyncWait 5
     Nop 5
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
-    SetPokeMask TRUE, TRUE, TRUE, TRUE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 72, 0x14000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 72, 1, 0x20000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    SetPokemonMask TRUE, TRUE, TRUE, TRUE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 72, 0x14000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 72, 1, 0x20000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 72, 0x14000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 72, 1, 0x20000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 72, 0x14000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 72, 1, 0x20000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 18
     SyncWait 6
     Nop 6
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 36, 0, -20, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 36, -0x23000, 0, 0, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 36, -20, 20, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 36, 0, -20, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 36, -0x23000, 0, 0, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 36, -20, 20, FALSE
     Wait 36
-    PokeJump STA_SCRIPT_OWN_POKEMON, 36, 1, 0x18000, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 36, 1, 0x18000, FALSE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, FALSE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, FALSE
     Wait 18
     Wait 36
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 54, -0x23000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 3, 0x10000, TRUE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 54, -0x23000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 3, 0x10000, TRUE
     Wait 16
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 20, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 25, -0xa000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 25, 1, 0x10000, TRUE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 13, 0xa000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 13, 1, 0xc000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 20, -20, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 20, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 25, -0xa000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 25, 1, 0x10000, TRUE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 13, 0xa000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 13, 1, 0xc000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 20, -20, FALSE
     SyncWait 7
     Nop 7
     SyncWait 8
@@ -304,38 +304,38 @@ Position0:
     SyncWait 11
     SyncWait 12
     Nop 12
-    SetPokeMask TRUE, TRUE, TRUE, TRUE
+    SetPokemonMask TRUE, TRUE, TRUE, TRUE
     Wait 36
-    PokeFlip STA_SCRIPT_OWN_POKEMON, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 20, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 36, 0x14000, 0, 0, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 20, -20, FALSE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 20, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 36, 0x14000, 0, 0, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 20, -20, FALSE
     Wait 18
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, FALSE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -20, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 36, -0x14000, 0, 0, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -20, 20, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -20, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 36, -0x14000, 0, 0, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -20, 20, FALSE
     Wait 18
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0x10000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0x10000, TRUE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0x10000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0x10000, TRUE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
     Wait 18
     SyncWait 13
     Nop 13
@@ -349,11 +349,11 @@ Position0:
 
 Position1:
     Nop 0
-    SetPokeMask FALSE, TRUE, FALSE, FALSE
-    PokeMove STA_SCRIPT_OWN_POKEMON, 0, 0x277000, 0x9b000, 0x6e000, FALSE
-    PokeShow STA_SCRIPT_OWN_POKEMON, TRUE
+    SetPokemonMask FALSE, TRUE, FALSE, FALSE
+    PokemonMove STAGE_SCRIPT_OWN_POKEMON, 0, 0x277000, 0x9b000, 0x6e000, FALSE
+    PokemonShow STAGE_SCRIPT_OWN_POKEMON, TRUE
     SyncWait 0
-    PokeStartAnime 1
+    PokemonStartAnim 1
     SyncWait 1
     Nop 1
     SyncWait 2
@@ -362,7 +362,7 @@ Position1:
     AudienceFocus 1
     LightAdd 1, 0
     LightFollow 1, 1, 60, 0, -0x28000, 0
-    PokeScript 1, 0
+    PokemonScript 1, 0
     Wait 30
     LightDel 1
     SyncWait 3
@@ -370,45 +370,45 @@ Position1:
     SyncWait 4
     Nop 4
     Wait 108
-    SetPokeMask FALSE, TRUE, FALSE, TRUE
-    PokeFlip STA_SCRIPT_OWN_POKEMON, FALSE
+    SetPokemonMask FALSE, TRUE, FALSE, TRUE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, FALSE
     Wait 18
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, -0x5000, 0, 0, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, -0x5000, 0, 0, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, 0x5000, 0, 0, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, 0x5000, 0, 0, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, -0x5000, 0, 0, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, -0x5000, 0, 0, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, 0x5000, 0, 0, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, 0x5000, 0, 0, FALSE
     Wait 36
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 36, 1, 0x20000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 36, 1, 0x20000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
     Wait 18
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
-    SetPokeMask FALSE, TRUE, FALSE, FALSE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    SetPokemonMask FALSE, TRUE, FALSE, FALSE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, TRUE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, TRUE
     Wait 18
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, -15, TRUE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 36, 1, 0x1c000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, -15, 15, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, -15, TRUE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 36, 1, 0x1c000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, -15, 15, TRUE
     Wait 18
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, TRUE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, TRUE
     Wait 18
     SyncWait 5
     Nop 5
@@ -435,11 +435,11 @@ Position1:
     End
 
 Position2:
-    SetPokeMask FALSE, FALSE, TRUE, FALSE
-    PokeMove STA_SCRIPT_OWN_POKEMON, 0, 0x2bd000, 0x9b000, 0x8c000, FALSE
-    PokeShow STA_SCRIPT_OWN_POKEMON, TRUE
+    SetPokemonMask FALSE, FALSE, TRUE, FALSE
+    PokemonMove STAGE_SCRIPT_OWN_POKEMON, 0, 0x2bd000, 0x9b000, 0x8c000, FALSE
+    PokemonShow STAGE_SCRIPT_OWN_POKEMON, TRUE
     SyncWait 0
-    PokeStartAnime 2
+    PokemonStartAnim 2
     SyncWait 1
     Nop 1
     SyncWait 2
@@ -448,7 +448,7 @@ Position2:
     AudienceFocus 2
     LightAdd 2, 0
     LightFollow 2, 2, 60, 0, -0x28000, 0
-    PokeScript 2, 0
+    PokemonScript 2, 0
     Wait 30
     LightDel 2
     SyncWait 3
@@ -456,21 +456,21 @@ Position2:
     SyncWait 4
     Nop 4
     Wait 396
-    SetPokeMask FALSE, FALSE, TRUE, FALSE
+    SetPokemonMask FALSE, FALSE, TRUE, FALSE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, FALSE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, FALSE
     Wait 18
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, -0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, TRUE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 36, 1, 0x1c000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, TRUE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 36, 1, 0x1c000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, TRUE
     Wait 18
-    PokeMoveBy STA_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
+    PokemonMoveBy STAGE_SCRIPT_OWN_POKEMON, 18, 0xf000, 0, 0, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 18, 1, 0xc000, TRUE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, TRUE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, TRUE
     Wait 18
     SyncWait 5
     Nop 5
@@ -497,11 +497,11 @@ Position2:
     End
 
 Position3:
-    SetPokeMask FALSE, FALSE, FALSE, TRUE
-    PokeMove STA_SCRIPT_OWN_POKEMON, 0, 0x303000, 0x9b000, 0xaa000, FALSE
-    PokeShow STA_SCRIPT_OWN_POKEMON, TRUE
+    SetPokemonMask FALSE, FALSE, FALSE, TRUE
+    PokemonMove STAGE_SCRIPT_OWN_POKEMON, 0, 0x303000, 0x9b000, 0xaa000, FALSE
+    PokemonShow STAGE_SCRIPT_OWN_POKEMON, TRUE
     SyncWait 0
-    PokeStartAnime 3
+    PokemonStartAnim 3
     SyncWait 1
     Nop 1
     SyncWait 2
@@ -510,7 +510,7 @@ Position3:
     AudienceFocus 3
     LightAdd 3, 0
     LightFollow 3, 3, 60, 0, -0x28000, 0
-    PokeScript 3, 0
+    PokemonScript 3, 0
     Wait 30
     LightDel 3
     SyncWait 3
@@ -518,23 +518,23 @@ Position3:
     SyncWait 4
     Nop 4
     Wait 396
-    SetPokeMask FALSE, FALSE, FALSE, TRUE
+    SetPokemonMask FALSE, FALSE, FALSE, TRUE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, FALSE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
     Wait 18
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
-    PokeJump STA_SCRIPT_OWN_POKEMON, 36, 1, 0x20000, TRUE
-    PokeRotate STA_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 0, 15, FALSE
+    PokemonJump STAGE_SCRIPT_OWN_POKEMON, 36, 1, 0x20000, TRUE
+    PokemonRotate STAGE_SCRIPT_OWN_POKEMON, 0, 15, -15, FALSE
     Wait 18
-    PokeFlip STA_SCRIPT_OWN_POKEMON, TRUE
+    PokemonFlip STAGE_SCRIPT_OWN_POKEMON, TRUE
     Wait 18
     SyncWait 5
     Nop 5

@@ -30,7 +30,7 @@ Script_14:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0083
-    ActorSetRailPos 8, 8, 2, 12
+    ActorSetRailPosition 8, 8, 2, 12
 
 L_0083:
     VMHalt
@@ -40,8 +40,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Village Bridge"
-    MsgPlaceSign VillageBridge_Text_VillageBridge, 3
-    MsgPlaceSignClose
+    MessagePlaceSign VillageBridge_Text_VillageBridge, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -51,8 +51,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Village Bridge"
-    MsgPlaceSign VillageBridge_Text_VillageBridge, 3
-    MsgPlaceSignClose
+    MessagePlaceSign VillageBridge_Text_VillageBridge, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -62,15 +62,15 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Village Bridge Restaurant\nVillage Sandwiches are our specialty!"
-    MsgPlaceSign VillageBridge_Text_VillageBridgeRestaurantVillage, 2
-    MsgPlaceSignClose
+    MessagePlaceSign VillageBridge_Text_VillageBridgeRestaurantVillage, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_4:
     ActorsPauseAll
-    ISSSwitchQuery 0x8010, 1
+    InteractiveSoundSwitchQuery 0x8010, 1
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -79,23 +79,23 @@ Script_4:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_011F
-    ISSSwitchEnable 1
+    InteractiveSoundSwitchEnable 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Derleth: Fweet fweet...\nFweeeeeet fweet fweet..."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_DerlethFweetFweetFweeeeeet, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_DerlethFweetFweetFweeeeeet, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0137
 
 L_011F:
-    ISSSwitchEnable 1
+    InteractiveSoundSwitchEnable 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Derleth: Fwee... Fwee...\nFffweeet fweet..."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_DerlethFweeFweeFffweeet, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_DerlethFweeFweeFffweeet, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0137:
     VMJump L_018C
@@ -105,24 +105,24 @@ L_013D:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0174
-    ISSSwitchDisable 1
+    InteractiveSoundSwitchDisable 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Derleth: What is piercing my mind is\na sad sound.[f000]븁\u0000\nWhat is piercing my heart is\na cold night wind."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_DerlethWhatPiercingMind, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_DerlethWhatPiercingMind, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst EVENT_WORK_0x400a, 1
     VMJump L_018C
 
 L_0174:
-    ISSSwitchDisable 1
+    InteractiveSoundSwitchDisable 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Derleth: The only things that come out\nof my mouth are my whistle tunes and[f000]븀\u0000\ncomplaints about my life.[f000]븁\u0000\nThis bridge is a meeting place for people\nlike me who like to complain."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_DerlethOnlyThingsCome, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_DerlethOnlyThingsCome, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_018C:
     FinishAllEvents
@@ -131,7 +131,7 @@ L_018C:
 
 Script_5:
     ActorsPauseAll
-    ISSSwitchQuery 0x8010, 3
+    InteractiveSoundSwitchQuery 0x8010, 3
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -140,23 +140,23 @@ Script_5:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01DE
-    ISSSwitchEnable 3
+    InteractiveSoundSwitchEnable 3
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Aickman: How about this? This sound!\nDoesn't it get to your heart? Your mind?"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_AickmanHowAboutSound, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_AickmanHowAboutSound, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_01F6
 
 L_01DE:
-    ISSSwitchEnable 3
+    InteractiveSoundSwitchEnable 3
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Aickman: This is my best friend, my pal.\nIt knows all my sorrow, all my tears."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_AickmanBestFriendPal, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_AickmanBestFriendPal, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_01F6:
     VMJump L_024B
@@ -166,24 +166,24 @@ L_01FC:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0233
-    ISSSwitchDisable 3
+    InteractiveSoundSwitchDisable 3
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Aickman: I know my sound doesn't fit\nthis city, this town.[f000]븁\u0000\nBut I... I cannot change\nmy life, my style."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_AickmanKnowSoundDoesnt, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_AickmanKnowSoundDoesnt, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst EVENT_WORK_0x400b, 1
     VMJump L_024B
 
 L_0233:
-    ISSSwitchDisable 3
+    InteractiveSoundSwitchDisable 3
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Aickman: Y-you have great sparkles...\nSparkles in your eyes.[f000]븁\u0000\nPlease make our hopes, our dreams,\ncome true for us.[f000]븁\u0000\nGo grab the glory--go take on the world!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_AickmanYHaveGreat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_AickmanYHaveGreat, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_024B:
     FinishAllEvents
@@ -192,7 +192,7 @@ L_024B:
 
 Script_6:
     ActorsPauseAll
-    ISSSwitchQuery 0x8010, 2
+    InteractiveSoundSwitchQuery 0x8010, 2
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -201,23 +201,23 @@ Script_6:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_029D
-    ISSSwitchEnable 2
+    InteractiveSoundSwitchEnable 2
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Russo: La la la la la..."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_RussoLaLaLa, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_RussoLaLaLa, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_02B5
 
 L_029D:
-    ISSSwitchEnable 2
+    InteractiveSoundSwitchEnable 2
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Russo: Testing...\nCheck one, check two, check, check, yup."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_RussoTestingCheckOne, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_RussoTestingCheckOne, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_02B5:
     VMJump L_030A
@@ -227,24 +227,24 @@ L_02BB:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F2
-    ISSSwitchDisable 2
+    InteractiveSoundSwitchDisable 2
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Russo: Ahem, ahem!\nNow, something's not quite right.[f000]븁\u0000\nThis here microphone's all screwy.\nI can sing real good, promise!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_RussoAhemAhemNow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_RussoAhemAhemNow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst EVENT_WORK_0x400c, 1
     VMJump L_030A
 
 L_02F2:
-    ISSSwitchDisable 2
+    InteractiveSoundSwitchDisable 2
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Russo: Now, you're the first person in an\nawful long time who's hung around to[f000]븀\u0000\nlisten and hear what I was singin' about.[f000]븁\u0000\nMuch obliged!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_RussoNowYoureFirst, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_RussoNowYoureFirst, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_030A:
     FinishAllEvents
@@ -253,7 +253,7 @@ L_030A:
 
 Script_7:
     ActorsPauseAll
-    ISSSwitchQuery 0x8010, 4
+    InteractiveSoundSwitchQuery 0x8010, 4
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -265,20 +265,20 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Koontz: Singing gives life to my spirit.\nWill you listen to the voice of my spirit?"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_KoontzSingingGivesLife, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_KoontzSingingGivesLife, 0, 0
     LastKeyWait
-    ActorMsgClose
-    ISSSwitchEnable 4
+    ActorMessageClose
+    InteractiveSoundSwitchEnable 4
     VMJump L_0374
 
 L_035C:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Koontz: Oh, you want to listen to my song\nafter all! Yes!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_KoontzOhWantListen, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_KoontzOhWantListen, 0, 0
     LastKeyWait
-    ActorMsgClose
-    ISSSwitchEnable 4
+    ActorMessageClose
+    InteractiveSoundSwitchEnable 4
 
 L_0374:
     VMJump L_03C9
@@ -288,24 +288,24 @@ L_037A:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03B1
-    ISSSwitchDisable 4
+    InteractiveSoundSwitchDisable 4
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Koontz: Huh? Are you leaving already?\nI am always here."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_KoontzHuhLeavingAlready, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_KoontzHuhLeavingAlready, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst EVENT_WORK_0x400d, 1
     VMJump L_03C9
 
 L_03B1:
-    ISSSwitchDisable 4
+    InteractiveSoundSwitchDisable 4
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Koontz: My song...\nDon't you like it?"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_KoontzSongDontLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_KoontzSongDontLike, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_03C9:
     FinishAllEvents
@@ -317,9 +317,9 @@ Script_8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I've steadily extended my win streak\nfor two years... And now it's over...[f000]븁\u0000\nBut I have a strong will.\nI declare that I'll try again[f000]븀\u0000\nto have a 1,000-win streak![f000]븁\u0000\nI won't battle you next time, though.\nYou'll just break my streak."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_IveSteadilyExtendedWin, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_IveSteadilyExtendedWin, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -341,13 +341,13 @@ L_040C:
 
 Script_9:
     ActorsPauseAll
-    PlayerGetDir 0x8010
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 2
     VMJumpIf CMP_EQ, L_0427
     VMJump L_0435
 
 L_0427:
-    ActorCmdExec 8, Movement_0C14
+    ActorCommandExec 8, Movement_0C14
     VMJump L_0456
 
 L_0435:
@@ -356,20 +356,20 @@ L_0435:
     VMJump L_0456
 
 L_0448:
-    ActorCmdExec 8, Movement_0C0C
+    ActorCommandExec 8, Movement_0C0C
     VMJump L_0456
 
 L_0456:
-    ActorCmdWait
-    ActorCmdExec 8, Movement_0C88
-    ActorCmdWait
-    PlayerGetRailPos 0x8023, 0x8024, 0x8025
+    ActorCommandWait
+    ActorCommandExec 8, Movement_0C88
+    ActorCommandWait
+    PlayerGetRailPosition 0x8023, 0x8024, 0x8025
     WorkCmpConst 0x8025, 5
     VMJumpIf CMP_EQ, L_047D
     VMJump L_048B
 
 L_047D:
-    ActorCmdExec 8, Movement_0AD4
+    ActorCommandExec 8, Movement_0AD4
     VMJump L_056A
 
 L_048B:
@@ -378,7 +378,7 @@ L_048B:
     VMJump L_04AC
 
 L_049E:
-    ActorCmdExec 8, Movement_0AE0
+    ActorCommandExec 8, Movement_0AE0
     VMJump L_056A
 
 L_04AC:
@@ -387,7 +387,7 @@ L_04AC:
     VMJump L_04CD
 
 L_04BF:
-    ActorCmdExec 8, Movement_0AEC
+    ActorCommandExec 8, Movement_0AEC
     VMJump L_056A
 
 L_04CD:
@@ -404,7 +404,7 @@ L_04E6:
     VMJump L_0507
 
 L_04F9:
-    ActorCmdExec 8, Movement_0AF8
+    ActorCommandExec 8, Movement_0AF8
     VMJump L_056A
 
 L_0507:
@@ -413,7 +413,7 @@ L_0507:
     VMJump L_0528
 
 L_051A:
-    ActorCmdExec 8, Movement_0B04
+    ActorCommandExec 8, Movement_0B04
     VMJump L_056A
 
 L_0528:
@@ -422,7 +422,7 @@ L_0528:
     VMJump L_0549
 
 L_053B:
-    ActorCmdExec 8, Movement_0B10
+    ActorCommandExec 8, Movement_0B10
     VMJump L_056A
 
 L_0549:
@@ -431,18 +431,18 @@ L_0549:
     VMJump L_056A
 
 L_055C:
-    ActorCmdExec 8, Movement_0B1C
+    ActorCommandExec 8, Movement_0B1C
     VMJump L_056A
 
 L_056A:
-    ActorCmdWait
-    PlayerGetDir 0x8010
+    ActorCommandWait
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 2
     VMJumpIf CMP_EQ, L_0583
     VMJump L_0591
 
 L_0583:
-    ActorCmdExec 8, Movement_0BDC
+    ActorCommandExec 8, Movement_0BDC
     VMJump L_05B2
 
 L_0591:
@@ -451,35 +451,35 @@ L_0591:
     VMJump L_05B2
 
 L_05A4:
-    ActorCmdExec 8, Movement_0BE4
+    ActorCommandExec 8, Movement_0BE4
     VMJump L_05B2
 
 L_05B2:
-    ActorCmdWait
+    ActorCommandWait
     // "Wait! Waaait![f000]븁\u0000\nI've been waiting for this day!\nYou're the 1,000th opponent![f000]븁\u0000\nI've got a 999-win streak.\nBe my battle opponent!"
-    ActorMsg MSGFILE_SCRIPT, VillageBridge_Text_WaitWaaaitIveBeen, 8, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, VillageBridge_Text_WaitWaaaitIveBeen, 8, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0719
     // "Gwa ha ha!\nEven though you're just a fledgling,[f000]븀\u0000\nyou'll still be my 1,000th win in a row![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VillageBridge_Text_GwaHaHaEven, 8, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VillageBridge_Text_GwaHaHaEven, 8, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_GENTLEMAN_STONEWALL, 0, 0
     VMCall L_03EB
     WorkSetConst EVENT_WORK_0x40d4, 1
     // "I've steadily extended my win streak\nfor two years... And now it's over...[f000]븁\u0000\nBut I have a strong will.\nI declare that I'll try again[f000]븀\u0000\nto have a 1,000-win streak![f000]븁\u0000\nI won't battle you next time, though.\nYou'll just break my streak."
-    ActorMsg MSGFILE_SCRIPT, VillageBridge_Text_IveSteadilyExtendedWin, 8, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    PlayerGetRailPos 0x8023, 0x8024, 0x8025
+    ActorMessage MSGFILE_SCRIPT, VillageBridge_Text_IveSteadilyExtendedWin, 8, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    PlayerGetRailPosition 0x8023, 0x8024, 0x8025
     WorkCmpConst 0x8025, 5
     VMJumpIf CMP_EQ, L_0624
     VMJump L_0632
 
 L_0624:
-    ActorCmdExec 8, Movement_0B60
+    ActorCommandExec 8, Movement_0B60
     VMJump L_0711
 
 L_0632:
@@ -488,7 +488,7 @@ L_0632:
     VMJump L_0653
 
 L_0645:
-    ActorCmdExec 8, Movement_0B6C
+    ActorCommandExec 8, Movement_0B6C
     VMJump L_0711
 
 L_0653:
@@ -497,7 +497,7 @@ L_0653:
     VMJump L_0674
 
 L_0666:
-    ActorCmdExec 8, Movement_0B78
+    ActorCommandExec 8, Movement_0B78
     VMJump L_0711
 
 L_0674:
@@ -506,7 +506,7 @@ L_0674:
     VMJump L_0695
 
 L_0687:
-    ActorCmdExec 8, Movement_0B84
+    ActorCommandExec 8, Movement_0B84
     VMJump L_0711
 
 L_0695:
@@ -515,7 +515,7 @@ L_0695:
     VMJump L_06B6
 
 L_06A8:
-    ActorCmdExec 8, Movement_0B90
+    ActorCommandExec 8, Movement_0B90
     VMJump L_0711
 
 L_06B6:
@@ -524,7 +524,7 @@ L_06B6:
     VMJump L_06D7
 
 L_06C9:
-    ActorCmdExec 8, Movement_0B9C
+    ActorCommandExec 8, Movement_0B9C
     VMJump L_0711
 
 L_06D7:
@@ -533,7 +533,7 @@ L_06D7:
     VMJump L_06F8
 
 L_06EA:
-    ActorCmdExec 8, Movement_0BA8
+    ActorCommandExec 8, Movement_0BA8
     VMJump L_0711
 
 L_06F8:
@@ -545,22 +545,22 @@ L_070B:
     VMJump L_0711
 
 L_0711:
-    ActorCmdWait
+    ActorCommandWait
     VMJump L_0913
 
 L_0719:
     // "I understand. I've got a 999-win streak!\nIt's natural to be intimidated.[f000]븁\u0000\nBut I can't let you go further\nunless you battle me![f000]븁\u0000\nAnd there's definitely no way around me.\nNope. You shouldn't use Surf[f000]븀\u0000\nto cross the river, for example."
-    ActorMsg MSGFILE_SCRIPT, VillageBridge_Text_UnderstandIveGot999, 8, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    PlayerGetDir 0x8010
+    ActorMessage MSGFILE_SCRIPT, VillageBridge_Text_UnderstandIveGot999, 8, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 2
     VMJumpIf CMP_EQ, L_0740
     VMJump L_0756
 
 L_0740:
-    ActorCmdExec 8, Movement_0BCC
-    ActorCmdExec 255, Movement_0BCC
+    ActorCommandExec 8, Movement_0BCC
+    ActorCommandExec 255, Movement_0BCC
     VMJump L_077F
 
 L_0756:
@@ -569,18 +569,18 @@ L_0756:
     VMJump L_077F
 
 L_0769:
-    ActorCmdExec 8, Movement_0BD4
-    ActorCmdExec 255, Movement_0BD4
+    ActorCommandExec 8, Movement_0BD4
+    ActorCommandExec 255, Movement_0BD4
     VMJump L_077F
 
 L_077F:
-    ActorCmdWait
+    ActorCommandWait
     WorkCmpConst 0x8010, 2
     VMJumpIf CMP_EQ, L_0794
     VMJump L_07A2
 
 L_0794:
-    ActorCmdExec 8, Movement_0BF4
+    ActorCommandExec 8, Movement_0BF4
     VMJump L_07C3
 
 L_07A2:
@@ -589,18 +589,18 @@ L_07A2:
     VMJump L_07C3
 
 L_07B5:
-    ActorCmdExec 8, Movement_0BEC
+    ActorCommandExec 8, Movement_0BEC
     VMJump L_07C3
 
 L_07C3:
-    ActorCmdWait
-    PlayerGetRailPos 0x8023, 0x8024, 0x8025
+    ActorCommandWait
+    PlayerGetRailPosition 0x8023, 0x8024, 0x8025
     WorkCmpConst 0x8025, 5
     VMJumpIf CMP_EQ, L_07E0
     VMJump L_07EE
 
 L_07E0:
-    ActorCmdExec 8, Movement_0B28
+    ActorCommandExec 8, Movement_0B28
     VMJump L_08CD
 
 L_07EE:
@@ -609,7 +609,7 @@ L_07EE:
     VMJump L_080F
 
 L_0801:
-    ActorCmdExec 8, Movement_0B30
+    ActorCommandExec 8, Movement_0B30
     VMJump L_08CD
 
 L_080F:
@@ -618,7 +618,7 @@ L_080F:
     VMJump L_0830
 
 L_0822:
-    ActorCmdExec 8, Movement_0B38
+    ActorCommandExec 8, Movement_0B38
     VMJump L_08CD
 
 L_0830:
@@ -635,7 +635,7 @@ L_0849:
     VMJump L_086A
 
 L_085C:
-    ActorCmdExec 8, Movement_0B40
+    ActorCommandExec 8, Movement_0B40
     VMJump L_08CD
 
 L_086A:
@@ -644,7 +644,7 @@ L_086A:
     VMJump L_088B
 
 L_087D:
-    ActorCmdExec 8, Movement_0B48
+    ActorCommandExec 8, Movement_0B48
     VMJump L_08CD
 
 L_088B:
@@ -653,7 +653,7 @@ L_088B:
     VMJump L_08AC
 
 L_089E:
-    ActorCmdExec 8, Movement_0B50
+    ActorCommandExec 8, Movement_0B50
     VMJump L_08CD
 
 L_08AC:
@@ -662,17 +662,17 @@ L_08AC:
     VMJump L_08CD
 
 L_08BF:
-    ActorCmdExec 8, Movement_0B58
+    ActorCommandExec 8, Movement_0B58
     VMJump L_08CD
 
 L_08CD:
-    ActorCmdWait
+    ActorCommandWait
     WorkCmpConst 0x8010, 2
     VMJumpIf CMP_EQ, L_08E2
     VMJump L_08F0
 
 L_08E2:
-    ActorCmdExec 8, Movement_0C60
+    ActorCommandExec 8, Movement_0C60
     VMJump L_0911
 
 L_08F0:
@@ -681,11 +681,11 @@ L_08F0:
     VMJump L_0911
 
 L_0903:
-    ActorCmdExec 8, Movement_0C58
+    ActorCommandExec 8, Movement_0C58
     VMJump L_0911
 
 L_0911:
-    ActorCmdWait
+    ActorCommandWait
 
 L_0913:
     FinishAllEvents
@@ -697,9 +697,9 @@ Script_10:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "My favorite thing nowadays\nis to compete in the PWT!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_FavoriteThingNowadaysCompete, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_FavoriteThingNowadaysCompete, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -709,9 +709,9 @@ Script_11:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Practice as if it were a real game! Play\nin a real game as if it were a practice!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_PracticeIfWereReal, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_PracticeIfWereReal, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -721,9 +721,9 @@ Script_12:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'll cross all the bridges\nin the Unova region![f000]븁\u0000\nEven the Marine Tube from Undella Town!\nHmm! I am so looking forward to it!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_IllCrossAllBridges, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_IllCrossAllBridges, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -733,9 +733,9 @@ Script_16:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I tried to ask for directions, but\nit turned out I was talking to a[f000]븀\u0000\nPokémon Trainer![f000]븁\u0000\nYou need to be careful, too."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_TriedAskDirectionsBut, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_TriedAskDirectionsBut, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -749,8 +749,8 @@ Script_13:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A87
     // "[f000]븉\u0001\u0002Oh... Oh...\nSo...thirsty...[f000]븁\u0000\nI met you on\nthe Tubeline Bridge...[f000]븁\u0000\nG-g-give me...\nFresh Water...?[f000]븉\u0001\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_OhOhThirstyMet, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_OhOhThirstyMet, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -760,31 +760,31 @@ Script_13:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A5F
-    MsgWinCloseAll
+    MessageWindowCloseAll
     SEPlay SEQ_SE_ARDEMO_01
     SEWait
     // "Refreshed!![f000]븁\u0000\nI'm 100% rehydrated!\nI feel better now! Thank you![f000]븁\u0000\nI'll dash to the next bridge!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_RefreshedIm100Rehydrated, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_RefreshedIm100Rehydrated, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
-    PlayerGetRailPos 0x8026, 0x8027, 0x8028
+    PlayerGetRailPosition 0x8026, 0x8027, 0x8028
     VMStackPush 0x8027
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A31
-    ActorCmdExec 18, Movement_0AB0
+    ActorCommandExec 18, Movement_0AB0
     VMJump L_0A39
 
 L_0A31:
-    ActorCmdExec 18, Movement_0AC0
+    ActorCommandExec 18, Movement_0AC0
 
 L_0A39:
     VMSleep 20
-    ActorCmdExec 255, Movement_0ACC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0ACC
+    ActorCommandWait
     ActorDelete 18
     WorkSetConst EVENT_WORK_0x4108, 4
     FlagSet EVENT_FLAG_0x035d
@@ -793,18 +793,18 @@ L_0A39:
 
 L_0A5F:
     // "[f000]븉\u0001\u0002But... You don't have Fresh Water...\nI appreciate the thought, though...[f000]븉\u0001\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_ButDontHaveFresh, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_ButDontHaveFresh, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0A6D:
     VMJump L_0A81
 
 L_0A73:
     // "[f000]븉\u0001\u0002Thank...[f000]븁\u0000\nWhat?\nOh...[f000]븁\u0000\nWithout Fresh Water...\nI can't run on bridges anymore.[f000]븉\u0001\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_ThankWhatOhWithout, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_ThankWhatOhWithout, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0A81:
     VMJump L_0AA8
@@ -815,9 +815,9 @@ L_0A87:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0AA8
     // "Refreshed!![f000]븁\u0000\nI'm 100% rehydrated!\nI feel better now! Thank you![f000]븁\u0000\nI'll dash to the next bridge!"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_RefreshedIm100Rehydrated, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_RefreshedIm100Rehydrated, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0AA8:
     FinishAllEvents
@@ -981,7 +981,7 @@ Movement_0C14:
     MoveEnd
     VMStackDiv
     VMHalt
-    PokePartyGetSpecies 0, 14
+    PokemonPartyGetSpecies 0, 14
     VMHalt
     .byte 0xfe
     .balign 4, 0
@@ -1032,9 +1032,9 @@ Script_15:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Keep somebody's secret.\nOtherwise, your secret will be out."
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_KeepSomebodysSecretOtherwise, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_KeepSomebodysSecretOtherwise, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0D68
 
 L_0CD7:
@@ -1070,9 +1070,9 @@ L_0D54:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I hear a sound from somewhere.\nSometimes it sounds sad.[f000]븀\u0000\nSometimes it sounds a little goofy...[f000]븀\u0000\nDo you think it could be a ghost?"
-    ParentActorMsg MSGFILE_SCRIPT, VillageBridge_Text_HearSoundFromSomewhere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_HearSoundFromSomewhere, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0D68:
     FinishAllEvents

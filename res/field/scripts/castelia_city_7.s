@@ -13,8 +13,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Café Sonata"
-    MsgPlaceSign CasteliaCity7_Text_CafeSonata, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity7_Text_CafeSonata, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -23,18 +23,18 @@ Script_2:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
-    PlayerGetGPos 0x8020, 0x8021
+    PlayerGetGPosition 0x8020, 0x8021
     // "Where did I put those sunglasses?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity7_Text_WhereDidPutThose, 0, 3, 1
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity7_Text_WhereDidPutThose, 0, 3, 1
+    ActorMessageClose
     WorkCmpConst 0x8020, 14
     VMJumpIf CMP_EQ, L_0065
     VMJump L_007D
 
 L_0065:
-    ActorCmdExec 255, Movement_0200
-    ActorCmdExec 0, Movement_020C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0200
+    ActorCommandExec 0, Movement_020C
+    ActorCommandWait
     VMJump L_0129
 
 L_007D:
@@ -43,9 +43,9 @@ L_007D:
     VMJump L_00A8
 
 L_0090:
-    ActorCmdExec 255, Movement_0200
-    ActorCmdExec 0, Movement_0214
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0200
+    ActorCommandExec 0, Movement_0214
+    ActorCommandWait
     VMJump L_0129
 
 L_00A8:
@@ -54,9 +54,9 @@ L_00A8:
     VMJump L_00D3
 
 L_00BB:
-    ActorCmdExec 255, Movement_0200
-    ActorCmdExec 0, Movement_0220
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0200
+    ActorCommandExec 0, Movement_0220
+    ActorCommandWait
     VMJump L_0129
 
 L_00D3:
@@ -65,9 +65,9 @@ L_00D3:
     VMJump L_00FE
 
 L_00E6:
-    ActorCmdExec 255, Movement_0200
-    ActorCmdExec 0, Movement_022C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0200
+    ActorCommandExec 0, Movement_022C
+    ActorCommandWait
     VMJump L_0129
 
 L_00FE:
@@ -76,15 +76,15 @@ L_00FE:
     VMJump L_0129
 
 L_0111:
-    ActorCmdExec 255, Movement_0200
-    ActorCmdExec 0, Movement_0238
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0200
+    ActorCommandExec 0, Movement_0238
+    ActorCommandWait
     VMJump L_0129
 
 L_0129:
     // "Ah, I found them.[f000]븁\u0000\nAnd you've really got to have more\nlight to see your way by.[f000]븁\u0000\nTake this--it'll help you see in\ndark places.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity7_Text_AhFoundThemYouve, 0, 3, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity7_Text_AhFoundThemYouve, 0, 3, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 397
@@ -93,15 +93,15 @@ L_0129:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "If you use the move Flash, the accuracy\nof the opponent's moves goes down.[f000]븁\u0000\nWhen you use it twice, the rate to get\nhit by a move will be about half.[f000]븁\u0000\n'Cause it means more light![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity7_Text_IfUseMoveFlash, 0, 3, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity7_Text_IfUseMoveFlash, 0, 3, 0
+    MessageWindowCloseAll
     WorkCmpConst 0x8020, 15
     VMJumpIf CMP_EQ, L_0178
     VMJump L_0188
 
 L_0178:
-    ActorCmdExec 0, Movement_0244
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0244
+    ActorCommandWait
     VMJump L_01F1
 
 L_0188:
@@ -110,8 +110,8 @@ L_0188:
     VMJump L_01AB
 
 L_019B:
-    ActorCmdExec 0, Movement_0250
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0250
+    ActorCommandWait
     VMJump L_01F1
 
 L_01AB:
@@ -120,8 +120,8 @@ L_01AB:
     VMJump L_01CE
 
 L_01BE:
-    ActorCmdExec 0, Movement_025C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_025C
+    ActorCommandWait
     VMJump L_01F1
 
 L_01CE:
@@ -130,8 +130,8 @@ L_01CE:
     VMJump L_01F1
 
 L_01E1:
-    ActorCmdExec 0, Movement_0268
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0268
+    ActorCommandWait
     VMJump L_01F1
 
 L_01F1:
@@ -199,8 +199,8 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02D9
     // "Meow!\nHow did you find me?![f000]븁\u0000\nYou are something else!\nSo, I'm going to give you something. This![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity7_Text_MeowHowDidFind, 0, 3, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity7_Text_MeowHowDidFind, 0, 3, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 397
@@ -209,17 +209,17 @@ Script_3:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "If you use the move Flash, the accuracy\nof the opponent's moves goes down.[f000]븁\u0000\nWhen you use it twice, the rate to get\nhit by a move will be about half.[f000]븁\u0000\n'Cause it means more light!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity7_Text_IfUseMoveFlash_2, 0, 3, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity7_Text_IfUseMoveFlash_2, 0, 3, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4137, 1
     VMJump L_02E9
 
 L_02D9:
     // "If you use the move Flash, the accuracy\nof the opponent's moves goes down.[f000]븁\u0000\nWhen you use it twice, the rate to get\nhit by a move will be about half.[f000]븁\u0000\n'Cause it means more light!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity7_Text_IfUseMoveFlash_2, 0, 3, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity7_Text_IfUseMoveFlash_2, 0, 3, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_02E9:
     FinishAllEvents
@@ -242,36 +242,36 @@ Script_5:
 
 L_030B:
     SEPlay SEQ_SE_MESSAGE
-    MultiMsg 5, 22, 21, 1
+    MultiMessage 5, 22, 21, 1
     VMSleep 20
-    MultiMsg 6, 15, 12, 2
+    MultiMessage 6, 15, 12, 2
     VMSleep 20
-    MsgWinCloseNo 1
+    MessageWindowCloseNumber 1
     VMSleep 10
-    MultiMsg 7, 22, 21, 3
+    MultiMessage 7, 22, 21, 3
     VMSleep 20
-    MsgWinCloseNo 2
+    MessageWindowCloseNumber 2
     VMSleep 10
-    MultiMsg 8, 15, 12, 4
+    MultiMessage 8, 15, 12, 4
     VMSleep 20
-    MsgWinCloseNo 3
+    MessageWindowCloseNumber 3
     VMSleep 10
-    MultiMsg 9, 22, 21, 5
+    MultiMessage 9, 22, 21, 5
     VMSleep 20
-    MsgWinCloseNo 4
+    MessageWindowCloseNumber 4
     VMSleep 10
-    MultiMsg 10, 15, 12, 6
+    MultiMessage 10, 15, 12, 6
     VMSleep 20
-    MsgWinCloseNo 5
+    MessageWindowCloseNumber 5
     VMSleep 10
-    MultiMsg 11, 22, 21, 7
+    MultiMessage 11, 22, 21, 7
     VMSleep 20
-    MsgWinCloseNo 6
+    MessageWindowCloseNumber 6
     VMSleep 10
-    MultiMsg 12, 15, 12, 8
+    MultiMessage 12, 15, 12, 8
     VMSleep 20
-    MsgWinCloseNo 7
+    MessageWindowCloseNumber 7
     VMSleep 10
-    MsgWinCloseNo 8
+    MessageWindowCloseNumber 8
     VMReturn
     .balign 4, 0

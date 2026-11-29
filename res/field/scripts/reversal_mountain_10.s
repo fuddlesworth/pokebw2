@@ -46,21 +46,21 @@ Script_3:
     PlayerSetSpecialSequence 1
 
 L_0094:
-    ActorCmdExec 13, Movement_01D4
-    ActorCmdWait
+    ActorCommandExec 13, Movement_01D4
+    ActorCommandWait
     // "Bianca: Heeey! [f000]Ā\u0001\u0000![f000]븁\u0000"
     // "Bianca: Hi there, [f000]Ā\u0001\u0000![f000]븁\u0000"
-    ActorMsgGendered 1024, ReversalMountain10_Text_BiancaHeeey, ReversalMountain10_Text_BiancaHiThere, 13, 0, 0
+    ActorMessageGendered 1024, ReversalMountain10_Text_BiancaHeeey, ReversalMountain10_Text_BiancaHiThere, 13, 0, 0
     // "Um, you know what?[f000]븁\u0000\nThere's something I want to investigate\nhere in Reversal Mountain.[f000]븁\u0000\nBut the wild Pokémon here are really\ntough, and I'm having trouble with them![f000]븁\u0000\nCould you come with me? Please?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_UmKnowWhatTheres, 13, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 13, Movement_0550
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_UmKnowWhatTheres, 13, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 13, Movement_0550
+    ActorCommandWait
     // "Oh! Don't worry![f000]븁\u0000\nI'll take care of healing\nour Pokémon, OK?[f000]븁\u0000\nReady? Let's go![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_OhDontWorryIll, 13, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0500
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OhDontWorryIll, 13, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0500
+    ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
     VMStackPush 0x8002
@@ -91,13 +91,13 @@ L_013C:
     PlayerSetSpecialSequence 1
 
 L_0157:
-    ActorCmdExec 13, Movement_01D4
-    ActorCmdWait
+    ActorCommandExec 13, Movement_01D4
+    ActorCommandWait
     // "There's still something I want to\nlook for in Reversal Mountain.[f000]븀\u0000\nCome with me![f000]븁\u0000\nDon't worry. I'll take care of healing\nour Pokémon, OK?[f000]븁\u0000\nOK, here we go![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_TheresStillSomethingWant, 13, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0500
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_TheresStillSomethingWant, 13, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0500
+    ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
     VMStackPush 0x8002
@@ -133,8 +133,8 @@ Script_4:
     WordSetPlayerName 0
     VMCall L_038F
     // "Oh! I want to do a little\nmore looking around.[f000]븀\u0000\nWant to split up for now?"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_OhWantLittleMore, 254, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OhWantLittleMore, 254, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -144,7 +144,7 @@ Script_4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0241
     // "OK, then![f000]븁\u0000\nI want to do a little more research\nabout where Heatran might be![f000]븁\u0000\nThank you for coming with me!\nBe careful on the rest of your journey![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_OkThenWantLittle, 254, 0, 0
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OkThenWantLittle, 254, 0, 0
     WorkSetConst EVENT_WORK_0x4120, 3
     FlagSet EVENT_FLAG_0x03bf
     FlagReset EVENT_FLAG_0x03c0
@@ -152,15 +152,15 @@ Script_4:
 
 L_0241:
     // "Oh, OK![f000]븁\u0000\nI want to do a little more\ninvestigating about Heatran.[f000]븁\u0000\nHeatran is a very rarely seen Pokémon,\nso if I find out more about it,[f000]븀\u0000\nProfessor Juniper will be really happy![f000]븁\u0000\nThanks for helping me!\nBe careful on your journey![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_OhOkWantLittle, 254, 0, 0
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OhOkWantLittle, 254, 0, 0
     FlagReset EVENT_FLAG_0x03bf
 
 L_0251:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     ActorWalkRoute 254, 8, 9, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 254, Movement_0540
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 254, Movement_0540
+    ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 6
@@ -172,8 +172,8 @@ L_0251:
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_02B8
-    ActorCmdExec 255, Movement_0508
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0508
+    ActorCommandWait
     RTReserveScript 1
     MapChangeWarp ZONE_REVERSAL_MOUNTAIN_8, 29, 4, 2
 
@@ -182,11 +182,11 @@ L_02B8:
 
 L_02BE:
     // "OK! Then let's do a little more\nlooking around![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_OkThenLetsLittle, 254, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OkThenLetsLittle, 254, 0, 0
+    MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCmdExec 255, Movement_0500
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0500
+    ActorCommandWait
     ActorPairSetMoveEnable 0
 
 L_02DC:
@@ -197,39 +197,39 @@ L_02DC:
 Script_5:
     ActorsPauseAll
     WordSetPlayerName 0
-    PlayerGetDir 0x8020
-    ActorCmdExec 254, Movement_0550
+    PlayerGetDirection 0x8020
+    ActorCommandExec 254, Movement_0550
     VMSleep 8
     VMStackPush 0x8020
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0318
-    ActorCmdExec 255, Movement_0540
+    ActorCommandExec 255, Movement_0540
     VMJump L_0320
 
 L_0318:
-    ActorCmdExec 255, Movement_0548
+    ActorCommandExec 255, Movement_0548
 
 L_0320:
-    ActorCmdWait
-    ActorCmdExec 254, Movement_0530
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 254, Movement_0530
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_034D
-    ActorCmdExec 254, Movement_0548
+    ActorCommandExec 254, Movement_0548
     VMJump L_0355
 
 L_034D:
-    ActorCmdExec 254, Movement_0540
+    ActorCommandExec 254, Movement_0540
 
 L_0355:
-    ActorCmdWait
+    ActorCommandWait
     // "Oh! [f000]Ā\u0001\u0000![f000]븁\u0000\nHere! This is the place!\nLet's look around a little![f000]븁\u0000"
     // "Oh! [f000]Ā\u0001\u0000![f000]븁\u0000\nHere! This is the place!\nLet's look around a little![f000]븁\u0000"
-    ActorMsgGendered 1024, ReversalMountain10_Text_OhHerePlaceLets, ReversalMountain10_Text_OhHerePlaceLets_2, 254, 0, 0
-    MsgWinCloseAll
+    ActorMessageGendered 1024, ReversalMountain10_Text_OhHerePlaceLets, ReversalMountain10_Text_OhHerePlaceLets_2, 254, 0, 0
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4121, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -240,22 +240,22 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Reversal Mountain... I wonder...\nCould a Magma Stone be in there?[f000]븁\u0000\nHave you heard of it?\nThey say a Magma Stone was found[f000]븀\u0000\nin a volcano in the distant Sinnoh region.[f000]븁\u0000\nApparently, it had something\nto do with Heatran!"
-    ParentActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_ReversalMountainWonderCould, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_ReversalMountainWonderCould, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 L_038F:
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     WorkCmpConst 0x8020, 2
     VMJumpIf CMP_EQ, L_03A6
     VMJump L_03BC
 
 L_03A6:
-    ActorCmdExec 255, Movement_0548
-    ActorCmdExec 254, Movement_0520
+    ActorCommandExec 255, Movement_0548
+    ActorCommandExec 254, Movement_0520
     VMJump L_0437
 
 L_03BC:
@@ -264,8 +264,8 @@ L_03BC:
     VMJump L_03E5
 
 L_03CF:
-    ActorCmdExec 255, Movement_0540
-    ActorCmdExec 254, Movement_0528
+    ActorCommandExec 255, Movement_0540
+    ActorCommandExec 254, Movement_0528
     VMJump L_0437
 
 L_03E5:
@@ -274,8 +274,8 @@ L_03E5:
     VMJump L_040E
 
 L_03F8:
-    ActorCmdExec 255, Movement_0538
-    ActorCmdExec 254, Movement_0510
+    ActorCommandExec 255, Movement_0538
+    ActorCommandExec 254, Movement_0510
     VMJump L_0437
 
 L_040E:
@@ -284,12 +284,12 @@ L_040E:
     VMJump L_0437
 
 L_0421:
-    ActorCmdExec 255, Movement_0530
-    ActorCmdExec 254, Movement_0518
+    ActorCommandExec 255, Movement_0530
+    ActorCommandExec 254, Movement_0518
     VMJump L_0437
 
 L_0437:
-    ActorCmdWait
+    ActorCommandWait
     VMReturn
 
 Script_7:
@@ -301,15 +301,15 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You strike me as the type\nwho fills out the Habitat List![f000]븁\u0000\nC'mon, tell me what kind of Pokémon\nlive in Reversal Mountain![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_StrikeTypeWhoFills, 0, 0
-    PokeDexCheckHabitatList 461, 0, 0, 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_StrikeTypeWhoFills, 0, 0
+    PokemonDexCheckHabitatList 461, 0, 0, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04C1
     // "Huh! That's amazing.\nSo these Pokémon live here, then![f000]븁\u0000\nThanks for showing me something good!\nLet me pay you back with this![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_HuhThatsAmazingThese, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_HuhThatsAmazingThese, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 381
@@ -319,16 +319,16 @@ Script_7:
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_0x01d5
     // "False Swipe leaves a Pokémon\nwith 1 HP when it would have fainted.[f000]븁\u0000\nIt's a very restrained move.[f000]븁\u0000\nIt's a great TM to use for catching\nPokémon and filling out the Habitat List!"
-    ParentActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_FalseSwipeLeavesPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_FalseSwipeLeavesPokemon, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_04CF
 
 L_04C1:
     // "Oh... Still looking into it, huh?[f000]븁\u0000\nSome of the Pokémon are on the\noutside of Reversal Mountain as well."
-    ParentActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_OhStillLookingInto, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OhStillLookingInto, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_04CF:
     VMJump L_04E9
@@ -337,9 +337,9 @@ L_04D5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "False Swipe leaves a Pokémon\nwith 1 HP when it would have fainted.[f000]븁\u0000\nIt's a very restrained move.[f000]븁\u0000\nIt's a great TM to use for catching\nPokémon and filling out the Habitat List!"
-    ParentActorMsg MSGFILE_SCRIPT, ReversalMountain10_Text_FalseSwipeLeavesPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_FalseSwipeLeavesPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_04E9:
     FinishAllEvents

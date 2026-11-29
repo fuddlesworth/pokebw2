@@ -6,7 +6,7 @@
 #include "nitro/gx.h"
 
 struct VRAMMan {
-    AreaMan *areaMan;
+    AreaMan *areaManager;
     u16 blockSize;
     u16 offset;
 };
@@ -68,13 +68,13 @@ VRAMMan *GFL_VRAMManagerCreate(HeapID heapId, u32 type, u32 banks, u32 offset, u
     } else {
         man->blockSize = 0x20;
     }
-    man->areaMan = GFL_AreaManCreate(size / man->blockSize, heapId);
+    man->areaManager = GFL_AreaManagerCreate(size / man->blockSize, heapId);
     man->offset = offset;
     return man;
 }
 
 void GFL_VRAMManagerFree(VRAMMan *man) {
-    GFL_AreaManFree(man->areaMan);
+    GFL_AreaManagerFree(man->areaManager);
     GFL_HeapFree(man);
 }
 
@@ -109,7 +109,7 @@ BOOL GFL_VRAMManagerAlloc(VRAMMan *man, u32 size, VRAMAlloc *alloc) {
     if (size % blockSize != 0) {
         blocks++;
     }
-    pos = GFL_AreaManAllocDefault(man->areaMan, blocks);
+    pos = GFL_AreaManagerAllocDefault(man->areaManager, blocks);
     if (pos != AREA_MANAGER_FAIL) {
         alloc->pos = pos;
         alloc->size = blocks;
@@ -119,7 +119,7 @@ BOOL GFL_VRAMManagerAlloc(VRAMMan *man, u32 size, VRAMAlloc *alloc) {
 }
 
 void GFL_VRAMManagerDeAlloc(VRAMMan *man, VRAMAlloc *alloc) {
-    GFL_AreaManDeAlloc(man->areaMan, alloc->pos, alloc->size);
+    GFL_AreaManagerDeAlloc(man->areaManager, alloc->pos, alloc->size);
     GFL_VRAMManagerAllocInit(alloc);
 }
 

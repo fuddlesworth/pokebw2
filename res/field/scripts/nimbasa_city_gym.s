@@ -84,7 +84,7 @@ L_010D:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0132
-    ActorSetGPos 2, 9, 6, 2, 3
+    ActorSetGPosition 2, 9, 6, 2, 3
     VMJump L_01F5
 
 L_0132:
@@ -92,8 +92,8 @@ L_0132:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0163
-    ActorSetGPos 2, 9, 6, 2, 3
-    ActorSetGPos 3, 9, 6, 3, 3
+    ActorSetGPosition 2, 9, 6, 2, 3
+    ActorSetGPosition 3, 9, 6, 3, 3
     VMJump L_01F5
 
 L_0163:
@@ -101,10 +101,10 @@ L_0163:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01AC
-    ActorSetGPos 2, 9, 6, 2, 3
-    ActorSetGPos 3, 9, 6, 3, 3
-    ActorSetGPos 0, 21, 6, 2, 2
-    ActorSetGPos 4, 15, 6, 4, 1
+    ActorSetGPosition 2, 9, 6, 2, 3
+    ActorSetGPosition 3, 9, 6, 3, 3
+    ActorSetGPosition 0, 21, 6, 2, 2
+    ActorSetGPosition 4, 15, 6, 4, 1
     VMJump L_01F5
 
 L_01AC:
@@ -112,10 +112,10 @@ L_01AC:
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F5
-    ActorSetGPos 2, 9, 6, 2, 3
-    ActorSetGPos 3, 9, 6, 3, 3
-    ActorSetGPos 0, 21, 6, 2, 2
-    ActorSetGPos 4, 15, 6, 4, 1
+    ActorSetGPosition 2, 9, 6, 2, 3
+    ActorSetGPosition 3, 9, 6, 3, 3
+    ActorSetGPosition 0, 21, 6, 2, 2
+    ActorSetGPosition 4, 15, 6, 4, 1
     VMJump L_01F5
 
 L_01F5:
@@ -165,9 +165,9 @@ L_0269:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02A3
     // "A shining example of a Trainer...[f000]븁\u0000\nSince that's what you are, you should\nbe able to collect all the Gym Badges[f000]븀\u0000\nand reach the Pokémon League![f000]븁\u0000\nThen, you and your Pokémon\nwill shine even brighter!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_ShiningExampleTrainerSince, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_ShiningExampleTrainerSince, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_02D8
 
 L_02A3:
@@ -176,25 +176,25 @@ L_02A3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02CA
     // "I want my relationship with my Pokémon\nto be less like sun and moon[f000]븀\u0000\nand more like two blazing suns![f000]븁\u0000\nThere'd be no limit to how bright\nwe could shine!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_WantRelationshipPokemonLess, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WantRelationshipPokemonLess, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_02D8
 
 L_02CA:
     // "What my Pokémon want to do\nand what I want to do...[f000]븀\u0000\nWhen they are the same...[f000]븁\u0000\nWe have more than twice\nthe energy to shine!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_WhatPokemonWantWhat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WhatPokemonWantWhat, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_02D8:
     VMJump L_02EC
 
 L_02DE:
     // "Elesa: A model always has to make\nother people's dreams a reality[f000]븀\u0000\nwithout losing sight of herself.[f000]븁\u0000\nIt's similar for Trainers and Pokémon.\nTrainers have to give everything they[f000]븀\u0000\nhave to make their Pokémon feel like[f000]븀\u0000\nthey can win, no matter the situation.[f000]븁\u0000\nWhen I realized that, modeling\nbecame that much more fun."
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_ElesaModelAlwaysHas, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_ElesaModelAlwaysHas, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_02EC:
     FinishAllEvents
@@ -203,8 +203,8 @@ L_02EC:
 
 L_02F2:
     // "Welcome to the main stage![f000]븁\u0000\nMy beloved Pokémon\nand your Pokémon shall compete![f000]븁\u0000\nWe're going to see whose\nstar shines brightest![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_WelcomeMainStageBeloved, 4, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WelcomeMainStageBeloved, 4, 2, 0
+    ActorMessageClose
     WorkSetConst 0x8020, 0
     GameGetDifficulty 0x8020
     VMStackPush 0x8020
@@ -228,10 +228,10 @@ L_0333:
     EvCameraUnbind
     EvCameraMoveTo 3672, 0, 0xed000, 0xf8000, 0x6802f, 0x3f000, 1
     EvCameraWait
-    ActorCmdExec 2, Movement_124C
-    ActorCmdExec 3, Movement_124C
-    ActorCmdExec 0, Movement_124C
-    ActorCmdWait
+    ActorCommandExec 2, Movement_124C
+    ActorCommandExec 3, Movement_124C
+    ActorCommandExec 0, Movement_124C
+    ActorCommandWait
     GymElecSetStage 4
     GymElecSetStage 5
     CallTrainerBattleEnd
@@ -242,8 +242,8 @@ L_0398:
 
 L_039A:
     // "Well...[f000]븁\u0000\nNow, you...you're an even more wonderful\nTrainer than I expected.[f000]븁\u0000\nYour sweet fighting style\nswept me off my feet![f000]븀\u0000\nTake this![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_WellNowYoureEven, 4, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WellNowYoureEven, 4, 2, 0
+    ActorMessageClose
     TrainerCardSaveGymVictoryParty 3
     TrainerCardAddBadge 3
     MEPlay SEQ_ME_BADGE
@@ -265,11 +265,11 @@ L_03DF:
     GymElecSetStage 2
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 received the\nBolt Badge from Elesa![f000]븁\u0000"
-    SystemMsg NimbasaCityGym_Text_ReceivedBoltBadgeFrom, 2
-    SystemMsgClose
+    SystemMessage NimbasaCityGym_Text_ReceivedBoltBadgeFrom, 2
+    SystemMessageClose
     // "If you have four Badges, including this\nBolt Badge, Pokémon up to Lv. 50,[f000]븀\u0000\nincluding traded Pokémon, will obey you.[f000]븁\u0000\nAlso, here's this move I like.\nFeel free to use it, um, if you want to.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_IfHaveFourBadges, 4, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_IfHaveFourBadges, 4, 2, 0
+    ActorMessageClose
     GymElecSetStage 0
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -280,9 +280,9 @@ L_03DF:
     VMStackPop 0x8000
     GymElecSetStage 2
     // "Volt Switch lets the Pokémon switch with\na different Pokémon after attacking.[f000]븁\u0000\nOf course, if you don't have another\nPokémon in your party, you can't switch."
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_VoltSwitchLetsPokemon, 4, 2, 0
-    MsgWaitAdvance
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_VoltSwitchLetsPokemon, 4, 2, 0
+    MessageWaitAdvance
+    ActorMessageClose
     EvCameraMoveToDefault 30
     EvCameraWait
     EvCameraRebind
@@ -306,18 +306,18 @@ Script_4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_055F
     TrainerBGMPlayPush TRAINER_BEAUTY_NIKOLA
-    ActorCmdExec 2, Movement_09B0
-    ActorCmdWait
+    ActorCommandExec 2, Movement_09B0
+    ActorCommandWait
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     WorkCmpConst 0x8022, 14
     VMJumpIf CMP_EQ, L_04C2
     VMJump L_04D2
 
 L_04C2:
-    ActorCmdExec 2, Movement_09B8
-    ActorCmdWait
+    ActorCommandExec 2, Movement_09B8
+    ActorCommandWait
     VMJump L_0522
 
 L_04D2:
@@ -326,8 +326,8 @@ L_04D2:
     VMJump L_04F5
 
 L_04E5:
-    ActorCmdExec 2, Movement_0AA4
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0AA4
+    ActorCommandWait
     VMJump L_0522
 
 L_04F5:
@@ -336,18 +336,18 @@ L_04F5:
     VMJump L_0518
 
 L_0508:
-    ActorCmdExec 2, Movement_0C78
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0C78
+    ActorCommandWait
     VMJump L_0522
 
 L_0518:
-    ActorCmdExec 2, Movement_0AA4
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0AA4
+    ActorCommandWait
 
 L_0522:
     // "Welcome to the Nimbasa Gym![f000]븁\u0000\nA stylish Pokémon battle and\nfashion show created by Pokémon[f000]븀\u0000\nand Trainers is starting now![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_WelcomeNimbasaGymStylish, 2, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WelcomeNimbasaGymStylish, 2, 0, 0
+    ActorMessageClose
     CallTrainerBattle TRAINER_BEAUTY_NIKOLA, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -364,8 +364,8 @@ L_0559:
     VMJump L_0569
 
 L_055F:
-    ActorCmdExec 2, Movement_0B78
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0B78
+    ActorCommandWait
 
 L_0569:
     GymElecSetFollower 0, 2, 0
@@ -381,8 +381,8 @@ L_0569:
     VMJump L_05B3
 
 L_05A3:
-    ActorCmdExec 2, Movement_0D64
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0D64
+    ActorCommandWait
     VMJump L_0603
 
 L_05B3:
@@ -391,8 +391,8 @@ L_05B3:
     VMJump L_05D6
 
 L_05C6:
-    ActorCmdExec 2, Movement_0DAC
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0DAC
+    ActorCommandWait
     VMJump L_0603
 
 L_05D6:
@@ -401,23 +401,23 @@ L_05D6:
     VMJump L_05F9
 
 L_05E9:
-    ActorCmdExec 2, Movement_0DF0
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0DF0
+    ActorCommandWait
     VMJump L_0603
 
 L_05F9:
-    ActorCmdExec 2, Movement_0DAC
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0DAC
+    ActorCommandWait
 
 L_0603:
     VMJump L_0613
 
 L_0609:
-    ActorCmdExec 2, Movement_0DAC
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0DAC
+    ActorCommandWait
 
 L_0613:
-    ActorSetGPos 2, 9, 6, 2, 3
+    ActorSetGPosition 2, 9, 6, 2, 3
     WorkSetConst EVENT_WORK_0x409b, 1
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8022, 0
@@ -434,18 +434,18 @@ Script_5:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0728
     TrainerBGMPlayPush TRAINER_BEAUTY_FLEMING
-    ActorCmdExec 3, Movement_09B0
-    ActorCmdWait
+    ActorCommandExec 3, Movement_09B0
+    ActorCommandWait
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
-    PlayerGetGPos 0x8024, 0x8025
+    PlayerGetGPosition 0x8024, 0x8025
     WorkCmpConst 0x8024, 14
     VMJumpIf CMP_EQ, L_068B
     VMJump L_069B
 
 L_068B:
-    ActorCmdExec 3, Movement_09EC
-    ActorCmdWait
+    ActorCommandExec 3, Movement_09EC
+    ActorCommandWait
     VMJump L_06EB
 
 L_069B:
@@ -454,8 +454,8 @@ L_069B:
     VMJump L_06BE
 
 L_06AE:
-    ActorCmdExec 3, Movement_0AD0
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0AD0
+    ActorCommandWait
     VMJump L_06EB
 
 L_06BE:
@@ -464,18 +464,18 @@ L_06BE:
     VMJump L_06E1
 
 L_06D1:
-    ActorCmdExec 3, Movement_0CAC
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0CAC
+    ActorCommandWait
     VMJump L_06EB
 
 L_06E1:
-    ActorCmdExec 3, Movement_0AD0
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0AD0
+    ActorCommandWait
 
 L_06EB:
     // "Are you beautiful as a Trainer?\nSurprise me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_BeautifulTrainerSurprise, 3, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_BeautifulTrainerSurprise, 3, 0, 0
+    ActorMessageClose
     CallTrainerBattle TRAINER_BEAUTY_FLEMING, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -492,8 +492,8 @@ L_0722:
     VMJump L_0732
 
 L_0728:
-    ActorCmdExec 3, Movement_0BA4
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0BA4
+    ActorCommandWait
 
 L_0732:
     GymElecSetFollower 0, 3, 0
@@ -509,8 +509,8 @@ L_0732:
     VMJump L_077C
 
 L_076C:
-    ActorCmdExec 3, Movement_0D64
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0D64
+    ActorCommandWait
     VMJump L_07CC
 
 L_077C:
@@ -519,8 +519,8 @@ L_077C:
     VMJump L_079F
 
 L_078F:
-    ActorCmdExec 3, Movement_0DAC
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0DAC
+    ActorCommandWait
     VMJump L_07CC
 
 L_079F:
@@ -529,23 +529,23 @@ L_079F:
     VMJump L_07C2
 
 L_07B2:
-    ActorCmdExec 3, Movement_0DF0
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0DF0
+    ActorCommandWait
     VMJump L_07CC
 
 L_07C2:
-    ActorCmdExec 3, Movement_0DAC
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0DAC
+    ActorCommandWait
 
 L_07CC:
     VMJump L_07DC
 
 L_07D2:
-    ActorCmdExec 3, Movement_0DAC
-    ActorCmdWait
+    ActorCommandExec 3, Movement_0DAC
+    ActorCommandWait
 
 L_07DC:
-    ActorSetGPos 3, 9, 6, 3, 3
+    ActorSetGPosition 3, 9, 6, 3, 3
     WorkSetConst EVENT_WORK_0x409b, 2
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8024, 0
@@ -562,18 +562,18 @@ Script_6:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0964
     TrainerBGMPlayPush TRAINER_BEAUTY_AMP_RE
-    ActorCmdExec 0, Movement_09B0
-    ActorCmdWait
+    ActorCommandExec 0, Movement_09B0
+    ActorCommandWait
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
-    PlayerGetGPos 0x8026, 0x8027
+    PlayerGetGPosition 0x8026, 0x8027
     WorkCmpConst 0x8026, 14
     VMJumpIf CMP_EQ, L_0854
     VMJump L_0864
 
 L_0854:
-    ActorCmdExec 0, Movement_0A3C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0A3C
+    ActorCommandWait
     VMJump L_08B4
 
 L_0864:
@@ -582,8 +582,8 @@ L_0864:
     VMJump L_0887
 
 L_0877:
-    ActorCmdExec 0, Movement_0B18
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0B18
+    ActorCommandWait
     VMJump L_08B4
 
 L_0887:
@@ -592,18 +592,18 @@ L_0887:
     VMJump L_08AA
 
 L_089A:
-    ActorCmdExec 0, Movement_0CFC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0CFC
+    ActorCommandWait
     VMJump L_08B4
 
 L_08AA:
-    ActorCmdExec 0, Movement_0B18
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0B18
+    ActorCommandWait
 
 L_08B4:
     // "The show is coming to its finale.\nNow, I'll see if you are worthy[f000]븀\u0000\nto stand on the same stage as Elesa![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_ShowComingItsFinale, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_ShowComingItsFinale, 0, 0, 0
+    ActorMessageClose
     CallTrainerBattle TRAINER_BEAUTY_AMP_RE, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -622,8 +622,8 @@ L_08EB:
     VMJump L_090E
 
 L_08FE:
-    ActorCmdExec 0, Movement_0D64
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0D64
+    ActorCommandWait
     VMJump L_095E
 
 L_090E:
@@ -632,8 +632,8 @@ L_090E:
     VMJump L_0931
 
 L_0921:
-    ActorCmdExec 0, Movement_0DAC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0DAC
+    ActorCommandWait
     VMJump L_095E
 
 L_0931:
@@ -642,24 +642,24 @@ L_0931:
     VMJump L_0954
 
 L_0944:
-    ActorCmdExec 0, Movement_0DF0
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0DF0
+    ActorCommandWait
     VMJump L_095E
 
 L_0954:
-    ActorCmdExec 0, Movement_0DAC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0DAC
+    ActorCommandWait
 
 L_095E:
     VMJump L_096E
 
 L_0964:
-    ActorCmdExec 0, Movement_0BEC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0BEC
+    ActorCommandWait
 
 L_096E:
     GymElecSetFollower 0, 0, 0
-    ActorSetGPos 0, 21, 6, 2, 2
+    ActorSetGPosition 0, 21, 6, 2, 2
     VMCall L_0E38
     BGMAmbienceResume
     WorkSetConst EVENT_WORK_0x409b, 3
@@ -1010,8 +1010,8 @@ L_0E38:
     VMSleep 12
     GymElecSetFollower 1, 4, 2
     VMSleep 12
-    ActorCmdExec 4, Movement_0F0C
-    ActorCmdWait
+    ActorCommandExec 4, Movement_0F0C
+    ActorCommandWait
     GymElecSetStage 3
     FadeEx 12, 0, 16, 2
     FadeExWait
@@ -1056,32 +1056,32 @@ Script_12:
 
 L_0F26:
     WordSetPlayerName 0
-    ActorSetGPos 2, 14, 3, 24, 1
-    ActorSetGPos 3, 15, 3, 24, 1
-    ActorSetGPos 0, 16, 3, 24, 1
-    ActorSetGPos 4, 15, 3, 26, 1
-    ActorCmdExec 2, Movement_11D4
-    ActorCmdExec 3, Movement_11D4
-    ActorCmdExec 0, Movement_11D4
-    ActorCmdExec 4, Movement_11D4
-    ActorCmdWait
-    ActorCmdExec 255, Movement_1264
-    ActorCmdWait
+    ActorSetGPosition 2, 14, 3, 24, 1
+    ActorSetGPosition 3, 15, 3, 24, 1
+    ActorSetGPosition 0, 16, 3, 24, 1
+    ActorSetGPosition 4, 15, 3, 26, 1
+    ActorCommandExec 2, Movement_11D4
+    ActorCommandExec 3, Movement_11D4
+    ActorCommandExec 0, Movement_11D4
+    ActorCommandExec 4, Movement_11D4
+    ActorCommandWait
+    ActorCommandExec 255, Movement_1264
+    ActorCommandWait
     // "Wait![f000]븁\u0000\nPlease walk with us.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_WaitPleaseWalkUs, 4, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WaitPleaseWalkUs, 4, 0, 0
+    ActorMessageClose
     WorkSetConst 0x8028, 0
     WorkSetConst 0x8029, 0
-    PlayerGetGPos 0x8028, 0x8029
+    PlayerGetGPosition 0x8028, 0x8029
     WorkCmpConst 0x8028, 14
     VMJumpIf CMP_EQ, L_0FB8
     VMJump L_0FD4
 
 L_0FB8:
-    ActorCmdExec 4, Movement_11F4
+    ActorCommandExec 4, Movement_11F4
     VMSleep 16
-    ActorCmdExec 255, Movement_11DC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_11DC
+    ActorCommandWait
     VMJump L_1048
 
 L_0FD4:
@@ -1090,10 +1090,10 @@ L_0FD4:
     VMJump L_1003
 
 L_0FE7:
-    ActorCmdExec 4, Movement_120C
+    ActorCommandExec 4, Movement_120C
     VMSleep 24
-    ActorCmdExec 255, Movement_11E4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_11E4
+    ActorCommandWait
     VMJump L_1048
 
 L_1003:
@@ -1102,62 +1102,62 @@ L_1003:
     VMJump L_1032
 
 L_1016:
-    ActorCmdExec 4, Movement_121C
+    ActorCommandExec 4, Movement_121C
     VMSleep 16
-    ActorCmdExec 255, Movement_11EC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_11EC
+    ActorCommandWait
     VMJump L_1048
 
 L_1032:
-    ActorCmdExec 4, Movement_121C
+    ActorCommandExec 4, Movement_121C
     VMSleep 24
-    ActorCmdExec 255, Movement_11EC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_11EC
+    ActorCommandWait
 
 L_1048:
     GymElecSetStage 2
-    MultiMsg 25, 3, 5, 1
+    MultiMessage 25, 3, 5, 1
     VMSleep 10
-    MultiMsg 26, 19, 8, 2
+    MultiMessage 26, 19, 8, 2
     VMSleep 10
-    MultiMsg 27, 2, 15, 3
+    MultiMessage 27, 2, 15, 3
     VMSleep 30
-    MsgWinCloseNo 1
+    MessageWindowCloseNumber 1
     VMSleep 5
-    MsgWinCloseNo 2
+    MessageWindowCloseNumber 2
     VMSleep 5
-    MsgWinCloseNo 3
+    MessageWindowCloseNumber 3
     SEWait
-    ActorCmdExec 2, Movement_1234
-    ActorCmdExec 3, Movement_1234
-    ActorCmdExec 0, Movement_1234
-    ActorCmdWait
-    ActorCmdExec 255, Movement_123C
+    ActorCommandExec 2, Movement_1234
+    ActorCommandExec 3, Movement_1234
+    ActorCommandExec 0, Movement_1234
+    ActorCommandWait
+    ActorCommandExec 255, Movement_123C
     VMSleep 4
-    ActorCmdExec 2, Movement_123C
-    ActorCmdExec 3, Movement_123C
-    ActorCmdExec 0, Movement_123C
-    ActorCmdExec 4, Movement_123C
-    MultiMsg 28, 22, 6, 1
+    ActorCommandExec 2, Movement_123C
+    ActorCommandExec 3, Movement_123C
+    ActorCommandExec 0, Movement_123C
+    ActorCommandExec 4, Movement_123C
+    MultiMessage 28, 22, 6, 1
     VMSleep 10
-    MultiMsg 29, 2, 9, 2
+    MultiMessage 29, 2, 9, 2
     VMSleep 10
-    MultiMsg 30, 19, 13, 3
+    MultiMessage 30, 19, 13, 3
     VMSleep 30
-    MsgWinCloseNo 1
+    MessageWindowCloseNumber 1
     VMSleep 5
-    MsgWinCloseNo 2
+    MessageWindowCloseNumber 2
     VMSleep 5
-    MsgWinCloseNo 3
-    ActorCmdWait
+    MessageWindowCloseNumber 3
+    ActorCommandWait
     WorkCmpConst 0x8028, 14
     VMJumpIf CMP_EQ, L_1125
     VMJump L_113D
 
 L_1125:
-    ActorCmdExec 4, Movement_127C
-    ActorCmdExec 255, Movement_126C
-    ActorCmdWait
+    ActorCommandExec 4, Movement_127C
+    ActorCommandExec 255, Movement_126C
+    ActorCommandWait
     VMJump L_11A5
 
 L_113D:
@@ -1166,9 +1166,9 @@ L_113D:
     VMJump L_1168
 
 L_1150:
-    ActorCmdExec 4, Movement_126C
-    ActorCmdExec 255, Movement_127C
-    ActorCmdWait
+    ActorCommandExec 4, Movement_126C
+    ActorCommandExec 255, Movement_127C
+    ActorCommandWait
     VMJump L_11A5
 
 L_1168:
@@ -1177,21 +1177,21 @@ L_1168:
     VMJump L_1193
 
 L_117B:
-    ActorCmdExec 4, Movement_126C
-    ActorCmdExec 255, Movement_127C
-    ActorCmdWait
+    ActorCommandExec 4, Movement_126C
+    ActorCommandExec 255, Movement_127C
+    ActorCommandWait
     VMJump L_11A5
 
 L_1193:
-    ActorCmdExec 4, Movement_126C
-    ActorCmdExec 255, Movement_127C
-    ActorCmdWait
+    ActorCommandExec 4, Movement_126C
+    ActorCommandExec 255, Movement_127C
+    ActorCommandWait
 
 L_11A5:
     // "A shining example of a Trainer...[f000]븁\u0000\nSince that's what you are, you should\nbe able to collect all the Gym Badges[f000]븀\u0000\nand reach the Pokémon League![f000]븁\u0000\nThen, you and your Pokémon\nwill shine even brighter!"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_ShiningExampleTrainerSince, 4, 0, 0
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_ShiningExampleTrainerSince, 4, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     GymElecSetStage 0
     WorkSetConst EVENT_WORK_0x409c, 2
     WorkSetConst EVENT_WORK_0x4001, 1
@@ -1284,18 +1284,18 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Isn't this Gym beautiful when it's lit up?[f000]븁\u0000\nThe Pokémon also look beautiful\nin this lighting!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_IsntGymBeautifulWhen, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_IsntGymBeautifulWhen, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_12C7
 
 L_12B3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You and your Pokémon\nsparkle and shine!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_PokemonSparkleShine, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_PokemonSparkleShine, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_12C7:
     FinishAllEvents
@@ -1311,18 +1311,18 @@ Script_8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Ms. Elesa is strong and beautiful...[f000]븁\u0000\nDon't make the mistake of thinking\nshe's the same as us."
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_MsElesaStrongBeautiful, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_MsElesaStrongBeautiful, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_1310
 
 L_12FC:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Beauty isn't just about looks.[f000]븁\u0000\nStrength is a part of beauty,\nboth for you and for Elesa."
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_BeautyIsntJustAbout, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_BeautyIsntJustAbout, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_1310:
     FinishAllEvents
@@ -1338,18 +1338,18 @@ Script_9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Being able to see a match between\na challenger and Elesa this close...[f000]븁\u0000\nThat makes even us gleam with joy!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_BeingAbleSeeMatch, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_BeingAbleSeeMatch, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_1359
 
 L_1345:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "That was a beautiful Pokémon battle\nyou and Elesa had![f000]븁\u0000\nI was captivated by it!\nWhat an absolutely marvelous show!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_BeautifulPokemonBattleElesa, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_BeautifulPokemonBattleElesa, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_1359:
     FinishAllEvents
@@ -1370,8 +1370,8 @@ Script_10:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_13D7
     // "What do you think? Surprised, right?[f000]븁\u0000\nThis Gym is, speaking frankly, a glittering\nfashion show and a dazzling stage![f000]븁\u0000\nWell, for now, I'll give you this![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_WhatThinkSurprisedRight, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WhatThinkSurprisedRight, 0, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 30
@@ -1380,26 +1380,26 @@ Script_10:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "In this Pokémon Gym, we'll have you\nproceed by defeating the Trainers waiting[f000]븀\u0000\non the catwalk![f000]븁\u0000\nBy the way, Electric-type Pokémon don't\ndo well against Ground-type moves...[f000]븁\u0000\nOh![f000]븁\u0000\nBut Ground-type moves don't work\nagainst a Pokémon called Emolga,[f000]븀\u0000\nso please be careful!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_PokemonGymWellHave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_PokemonGymWellHave, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x006e
     VMJump L_13E5
 
 L_13D7:
     // "In this Pokémon Gym, we'll have you\nproceed by defeating the Trainers waiting[f000]븀\u0000\non the catwalk![f000]븁\u0000\nBy the way, Electric-type Pokémon don't\ndo well against Ground-type moves...[f000]븁\u0000\nOh![f000]븁\u0000\nBut Ground-type moves don't work\nagainst a Pokémon called Emolga,[f000]븀\u0000\nso please be careful!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_PokemonGymWellHave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_PokemonGymWellHave, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_13E5:
     VMJump L_13F9
 
 L_13EB:
     // "Elesa uses sparkling, bright\nElectric-type attacks![f000]븁\u0000\nBut the combination of you and your\nPokémon shone even brighter![f000]븁\u0000\nWhy, you're...you're...\na supermodel![f000]븁\u0000\nWell, no. You're just a really good\nTrainer with great Pokémon!"
-    ParentActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_ElesaUsesSparklingBright, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_ElesaUsesSparklingBright, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_13F9:
     FinishAllEvents
@@ -1410,16 +1410,16 @@ Script_14:
     ActorsPauseAll
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
-    PlayerGetGPos 0x802a, 0x802b
-    ActorCmdExec 1, Movement_09A8
-    ActorCmdWait
+    PlayerGetGPosition 0x802a, 0x802b
+    ActorCommandExec 1, Movement_09A8
+    ActorCommandWait
     ActorWalkRoute 1, 0x802a, 58, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1274
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1274
+    ActorCommandWait
     // "What do you think? Surprised, right?[f000]븁\u0000\nThis Gym is, speaking frankly, a glittering\nfashion show and a dazzling stage![f000]븁\u0000\nWell, for now, I'll give you this![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_WhatThinkSurprisedRight, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WhatThinkSurprisedRight, 1, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 30
@@ -1428,13 +1428,13 @@ Script_14:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "In this Pokémon Gym, we'll have you\nproceed by defeating the Trainers waiting[f000]븀\u0000\non the catwalk![f000]븁\u0000\nBy the way, Electric-type Pokémon don't\ndo well against Ground-type moves...[f000]븁\u0000\nOh![f000]븁\u0000\nBut Ground-type moves don't work\nagainst a Pokémon called Emolga,[f000]븀\u0000\nso please be careful!"
-    ActorMsg MSGFILE_SCRIPT, NimbasaCityGym_Text_PokemonGymWellHave, 1, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_PokemonGymWellHave, 1, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     ActorWalkRoute 1, 17, 58, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 1, Movement_1274
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 1, Movement_1274
+    ActorCommandWait
     FlagSet EVENT_FLAG_0x006e
     WorkSetConst EVENT_WORK_0x4142, 1
     FinishAllEvents
@@ -1452,7 +1452,7 @@ Script_11:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_14CF
     // "Nimbasa City Pokémon Gym[f000]븁\u0000\nLeader: Elesa\nCertified Trainers:"
-    InfoMsg NimbasaCityGym_Text_NimbasaCityPokemonGym, 2
+    InfoMessage NimbasaCityGym_Text_NimbasaCityPokemonGym, 2
     VMJump L_14F2
 
 L_14CF:
@@ -1461,16 +1461,16 @@ L_14CF:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_14ED
     // "Nimbasa City Pokémon Gym[f000]븁\u0000\nLeader: Elesa\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0000"
-    InfoMsg NimbasaCityGym_Text_NimbasaCityPokemonGym_2, 2
+    InfoMessage NimbasaCityGym_Text_NimbasaCityPokemonGym_2, 2
     VMJump L_14F2
 
 L_14ED:
     // "Nimbasa City Pokémon Gym[f000]븁\u0000\nLeader: Elesa\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0000, [f000]Ā\u0001\u0001"
-    InfoMsg NimbasaCityGym_Text_NimbasaCityPokemonGym_3, 2
+    InfoMessage NimbasaCityGym_Text_NimbasaCityPokemonGym_3, 2
 
 L_14F2:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

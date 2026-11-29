@@ -15,9 +15,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8023, 1
-    MoneyWinDisp 31, 1
+    MoneyWindowDisplay 31, 1
     // "It's a vending machine.\nWhich drink would you like?"
-    SystemMsg Global10400_Text_ItsVendingMachineWhich, 2
+    SystemMessage Global10400_Text_ItsVendingMachineWhich, 2
     WorkSetConst 0x8024, 0
 
 L_004E:
@@ -36,7 +36,7 @@ L_004E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B1
     // "Decided not to buy a drink."
-    SystemMsg Global10400_Text_DecidedNotBuyDrink, 2
+    SystemMessage Global10400_Text_DecidedNotBuyDrink, 2
     WorkSetConst 0x8023, 0
     VMJump L_0157
 
@@ -46,7 +46,7 @@ L_00B1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D6
     // "Decided not to buy a drink."
-    SystemMsg Global10400_Text_DecidedNotBuyDrink, 2
+    SystemMessage Global10400_Text_DecidedNotBuyDrink, 2
     WorkSetConst 0x8023, 0
     VMJump L_0157
 
@@ -109,11 +109,11 @@ L_01A1:
     SEPlay SEQ_SE_FLD_06
     SEWait
     MoneySub 0x8022
-    MoneyWinUpdate
+    MoneyWindowUpdate
     WordSetItemName 0, 0x8021
     // "A [f000]ĉ\u0001\u0000 dropped down![f000]븁\u0000"
-    SystemMsg Global10400_Text_DroppedDown, 2
-    SystemMsgClose
+    SystemMessage Global10400_Text_DroppedDown, 2
+    SystemMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8021
@@ -137,8 +137,8 @@ L_01A1:
     SEWait
     WordSetItemName 0, 0x8021
     // "Bonus! Another [f000]ĉ\u0001\u0000\ndropped down.[f000]븁\u0000"
-    SystemMsg Global10400_Text_BonusAnotherDroppedDown, 2
-    SystemMsgClose
+    SystemMessage Global10400_Text_BonusAnotherDroppedDown, 2
+    SystemMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8021
@@ -150,12 +150,12 @@ L_01A1:
 
 L_026E:
     // "Would you like to buy another one?"
-    SystemMsg Global10400_Text_WouldLikeBuyAnother, 2
+    SystemMessage Global10400_Text_WouldLikeBuyAnother, 2
     VMJump L_0286
 
 L_027A:
     // "Not enough money..."
-    SystemMsg Global10400_Text_NotEnoughMoney, 2
+    SystemMessage Global10400_Text_NotEnoughMoney, 2
     WorkSetConst 0x8023, 0
 
 L_0286:
@@ -167,10 +167,10 @@ L_028C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02A3
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_02A3:
-    MoneyWinClose
+    MoneyWindowClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -64,10 +64,10 @@ Script_2:
     VMJumpIf CMP_STACK, L_011C
     PVPlay 593, 0
     // "Jelliiii!"
-    ScreamMsg UndellaBay_Text_Jelliiii, 2
+    ScreamMessage UndellaBay_Text_Jelliiii, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8025, 128
     WorkOr 0x8025, 8
@@ -83,10 +83,10 @@ L_011C:
     VMJumpIf CMP_STACK, L_0166
     PVPlay 593, 0
     // "Jeeelliii. ♪"
-    ScreamMsg UndellaBay_Text_Jeeelliii, 2
+    ScreamMessage UndellaBay_Text_Jeeelliii, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8026, 128
     WorkOr 0x8026, 8
@@ -132,9 +132,9 @@ L_01D0:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F7
     // "Jellicent dove down into\nthe depths of the ocean..."
-    SystemMsg UndellaBay_Text_JellicentDoveDownInto, 2
+    SystemMessage UndellaBay_Text_JellicentDoveDownInto, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_0214
 
 L_01F7:
@@ -143,9 +143,9 @@ L_01F7:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0214
     // "Jellicent dove down into\nthe depths of the ocean..."
-    SystemMsg UndellaBay_Text_JellicentDoveDownInto_2, 2
+    SystemMessage UndellaBay_Text_JellicentDoveDownInto_2, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_0214:
     VMJump L_021A
@@ -159,12 +159,12 @@ Script_3:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing."
-    SystemMsg UndellaBay_Text_XtransceiverRinging, 2
+    SystemMessage UndellaBay_Text_XtransceiverRinging, 2
     MEWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 picked up the Xtransceiver.[f000]븁\u0000"
-    SystemMsg UndellaBay_Text_PickedUpXtransceiver, 2
-    MsgWinCloseAll
+    SystemMessage UndellaBay_Text_PickedUpXtransceiver, 2
+    MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
     CallXTransceiver 8, 0

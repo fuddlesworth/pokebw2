@@ -134,7 +134,7 @@ def main():
 
     # The battle effect VM's commands take their names from btlv_effvm.c's MOVE_SCRIPT_COMMAND
     btlv_effvm_script.sync(args.dry_run)
-    # The musical stage's, from script_command.c's STA_SCRIPT_COMMANDS
+    # The musical stage's, from script_command.c's STAGE_SCRIPT_COMMANDS
     sta_script.sync(args.dry_run)
     raw = MANIFEST.read_text()
     by_address = symbols_by_address()
@@ -149,7 +149,8 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         old_table, new_table = Path(tmp) / "old.json", Path(tmp) / "new.json"
-        old_table.write_text(raw)
+        # the macros the scripts use were made from the base's manifest, which is the working tree's until a sync
+        old_table.write_text(head or raw)
         new_table.write_text(new_raw)
         old, new = macro_names(old_table, head_generator(Path(tmp))), macro_names(new_table)
     field_script.TABLE = MANIFEST

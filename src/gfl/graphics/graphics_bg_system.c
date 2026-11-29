@@ -86,8 +86,8 @@ void GFL_BGSystemCreate(HeapID heapId) {
     sBGSystem->heapId = heapId;
     sBGSystem->transformRequests = 0;
     sBGSystem->screenRequests = 0;
-    sBGSystem->charAreas[BGSYS_ENGINE_MAIN] = GFL_AreaManCreate(0x1000, heapId);
-    sBGSystem->charAreas[BGSYS_ENGINE_SUB] = GFL_AreaManCreate(0x1000, heapId);
+    sBGSystem->charAreas[BGSYS_ENGINE_MAIN] = GFL_AreaManagerCreate(0x1000, heapId);
+    sBGSystem->charAreas[BGSYS_ENGINE_SUB] = GFL_AreaManagerCreate(0x1000, heapId);
     for (i = 0; i < BGSYS_BG_COUNT; i++) {
         sBGSystem->charBase[i] = 0;
         sBGSystem->screenBase[i] = 0;
@@ -101,8 +101,8 @@ void GFL_BGSystemFree(void) {
     for (i = 0; i < BGSYS_BG_COUNT; i++) {
         GFL_BGSystemReleaseBG(i);
     }
-    GFL_AreaManFree(sBGSystem->charAreas[BGSYS_ENGINE_MAIN]);
-    GFL_AreaManFree(sBGSystem->charAreas[BGSYS_ENGINE_SUB]);
+    GFL_AreaManagerFree(sBGSystem->charAreas[BGSYS_ENGINE_MAIN]);
+    GFL_AreaManagerFree(sBGSystem->charAreas[BGSYS_ENGINE_SUB]);
     GFL_HeapFree(sBGSystem);
     sBGSystem = NULL;
 }
@@ -123,9 +123,9 @@ u32 GFL_BGSystemAllocChar(u32 bg, u32 size, u32 fromEnd) {
     tiles = size / tileSize;
     area = bg < BGSYS_BG_SUB ? sBGSystem->charAreas[BGSYS_ENGINE_MAIN] : sBGSystem->charAreas[BGSYS_ENGINE_SUB];
     if (fromEnd == FALSE) {
-        pos = GFL_AreaManAllocHead(area, start, count, tiles + partial);
+        pos = GFL_AreaManagerAllocHead(area, start, count, tiles + partial);
     } else {
-        pos = GFL_AreaManAllocTail(area, start + count - 1, count, tiles + partial);
+        pos = GFL_AreaManagerAllocTail(area, start + count - 1, count, tiles + partial);
     }
     if (pos != AREA_MANAGER_FAIL) {
         return (pos * tileSize - sBGSystem->charBase[bg]) / tileSize;
@@ -139,7 +139,7 @@ BOOL GFL_BGSystemAllocCharAt(u32 bg, u32 pos, u32 size) {
     AreaMan *area =
         bg < BGSYS_BG_SUB ? sBGSystem->charAreas[BGSYS_ENGINE_MAIN] : sBGSystem->charAreas[BGSYS_ENGINE_SUB];
 
-    return GFL_AreaManSetBits(area, start + pos, size);
+    return GFL_AreaManagerSetBits(area, start + pos, size);
 }
 
 void GFL_BGSystemFreeCharMemory(u32 bg, u32 pos, u32 size) {
@@ -151,13 +151,13 @@ void GFL_BGSystemFreeCharMemory(u32 bg, u32 pos, u32 size) {
     case 1:
     case 2:
     case 3:
-        GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN], pos, size / tileSize + (size % tileSize != 0));
+        GFL_AreaManagerDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN], pos, size / tileSize + (size % tileSize != 0));
         break;
     case 4:
     case 5:
     case 6:
     case 7:
-        GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB], pos, size / tileSize + (size % tileSize != 0));
+        GFL_AreaManagerDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB], pos, size / tileSize + (size % tileSize != 0));
         break;
     }
 }
@@ -540,11 +540,12 @@ void GFL_BGSystemFillChar(u32 bg, u32 fillIndex, u32 tileCount, u32 offset) {
     case 2:
     case 3:
         if (sBGSystem->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
-            GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
-                               (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount);
+            GFL_AreaManagerSetBits(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
+                                   (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount);
         } else {
-            GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
-                               (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount * 2);
+            GFL_AreaManagerSetBits(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
+                                   (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20,
+                                   tileCount * 2);
         }
         break;
     case 4:
@@ -552,11 +553,12 @@ void GFL_BGSystemFillChar(u32 bg, u32 fillIndex, u32 tileCount, u32 offset) {
     case 6:
     case 7:
         if (sBGSystem->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
-            GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
-                               (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount);
+            GFL_AreaManagerSetBits(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
+                                   (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount);
         } else {
-            GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
-                               (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount * 2);
+            GFL_AreaManagerSetBits(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
+                                   (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20,
+                                   tileCount * 2);
         }
         break;
     }
@@ -581,11 +583,12 @@ void GFL_BGSystemFreeFilledChar(u32 bg, u32 tileCount, u32 offset) {
     case 2:
     case 3:
         if (sBGSystem->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
-            GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
-                               (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount);
+            GFL_AreaManagerDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
+                                   (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount);
         } else {
-            GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
-                               (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount * 2);
+            GFL_AreaManagerDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
+                                   (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20,
+                                   tileCount * 2);
         }
         break;
     case 4:
@@ -593,11 +596,12 @@ void GFL_BGSystemFreeFilledChar(u32 bg, u32 tileCount, u32 offset) {
     case 6:
     case 7:
         if (sBGSystem->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
-            GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
-                               (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount);
+            GFL_AreaManagerDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
+                                   (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount);
         } else {
-            GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
-                               (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount * 2);
+            GFL_AreaManagerDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
+                                   (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20,
+                                   tileCount * 2);
         }
         break;
     }
@@ -1514,16 +1518,16 @@ static void GFL_BGSystemAllocScreen(u8 bg, u32 offset, u32 size) {
     case 2:
     case 3:
         partial = (size % 0x20) != 0 ? 1 : 0;
-        GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_MAIN], (offset + sBGSystem->screenBase[bg]) / 0x20,
-                           size / 0x20 + partial);
+        GFL_AreaManagerSetBits(sBGSystem->charAreas[BGSYS_ENGINE_MAIN], (offset + sBGSystem->screenBase[bg]) / 0x20,
+                               size / 0x20 + partial);
         break;
     case 4:
     case 5:
     case 6:
     case 7:
         partial = (size % 0x20) != 0 ? 1 : 0;
-        GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_SUB], (offset + sBGSystem->screenBase[bg]) / 0x20,
-                           size / 0x20 + partial);
+        GFL_AreaManagerSetBits(sBGSystem->charAreas[BGSYS_ENGINE_SUB], (offset + sBGSystem->screenBase[bg]) / 0x20,
+                               size / 0x20 + partial);
         break;
     }
 }
@@ -1537,16 +1541,16 @@ static void GFL_BGSystemFreeScreenMemory(u8 bg, u32 offset, u32 size) {
     case 2:
     case 3:
         partial = (size % 0x20) != 0 ? 1 : 0;
-        GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN], (offset + sBGSystem->screenBase[bg]) / 0x20,
-                           size / 0x20 + partial);
+        GFL_AreaManagerDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN], (offset + sBGSystem->screenBase[bg]) / 0x20,
+                               size / 0x20 + partial);
         break;
     case 4:
     case 5:
     case 6:
     case 7:
         partial = (size % 0x20) != 0 ? 1 : 0;
-        GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB], (offset + sBGSystem->screenBase[bg]) / 0x20,
-                           size / 0x20 + partial);
+        GFL_AreaManagerDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB], (offset + sBGSystem->screenBase[bg]) / 0x20,
+                               size / 0x20 + partial);
         break;
     }
 }

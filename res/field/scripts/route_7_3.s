@@ -16,42 +16,42 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Long ago, I was a sharp-lookin' young\nman, and my wife was a fine-lookin' girl.[f000]븀\u0000\nThis is a story from way back then.[f000]븁\u0000\nRight around here, a certain Pokémon\ntaught Tornadus and Thundurus a lesson.[f000]븁\u0000\nFor about 30 years after that, those\ntwo Pokémon kept it calm and quiet.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route73_Text_LongAgoSharpLookin, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route73_Text_LongAgoSharpLookin, 1, 0, 0
+    MessageWindowCloseAll
     // "Those two Pokémon were quieted\nby a Pokémon known as Landorus.[f000]븁\u0000\nI remember hearin' that there's a\nshrine built in honor of Landorus[f000]븀\u0000\nsomewhere on Route 14."
-    ActorMsg MSGFILE_SCRIPT, Route73_Text_ThoseTwoPokemonWere, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Route73_Text_ThoseTwoPokemonWere, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_00D5
 
 L_0051:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Long ago, I was a sharp-lookin' young\nman, and my wife was a fine-lookin' girl.[f000]븀\u0000\nThis is a story from way back then.[f000]븁\u0000\nRight around here, a certain Pokémon\ntaught Tornadus and Thundurus a lesson.[f000]븁\u0000\nFor about 30 years after that, those\ntwo Pokémon kept it calm and quiet.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route73_Text_LongAgoSharpLookin_2, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Route73_Text_LongAgoSharpLookin_2, 1, 0, 0
     // "I'll show them to you.\nThis is Tornadus.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route73_Text_IllShowThemTornadus, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route73_Text_IllShowThemTornadus, 1, 0, 0
+    MessageWindowCloseAll
     CallPokemonPreview 641, 0, 0, 0
-    PokeDexRegist 0, 641
+    PokemonDexRegist 0, 641
     // "And this is Thundurus![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route73_Text_Thundurus, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route73_Text_Thundurus, 1, 0, 0
+    MessageWindowCloseAll
     CallPokemonPreview 642, 0, 0, 0
-    PokeDexRegist 0, 642
+    PokemonDexRegist 0, 642
     // "Tornadus and Thundurus have been\nregistered in the Pokédex."
-    SystemMsg Route73_Text_TornadusThundurusHaveBeen, 0
-    MsgWaitAdvance
-    SystemMsgClose
+    SystemMessage Route73_Text_TornadusThundurusHaveBeen, 0
+    MessageWaitAdvance
+    SystemMessageClose
     // "The Pokémon who quieted the others\nis known as Landorus.[f000]븁\u0000\nFeast yer eyes![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Route73_Text_PokemonWhoQuietedOthers, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Route73_Text_PokemonWhoQuietedOthers, 1, 0, 0
+    MessageWindowCloseAll
     CallPokemonPreview 645, 0, 0, 0
-    PokeDexRegist 0, 645
+    PokemonDexRegist 0, 645
     // "Landorus has been registered\nin the Pokédex."
-    SystemMsg Route73_Text_LandorusHasBeenRegistered, 0
-    MsgWaitAdvance
-    SystemMsgClose
+    SystemMessage Route73_Text_LandorusHasBeenRegistered, 0
+    MessageWaitAdvance
+    SystemMessageClose
     FlagSet EVENT_FLAG_0x01e5
 
 L_00D5:
@@ -64,9 +64,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "In the Unova region, you see,\nthere's a Pokémon called Thundurus[f000]븀\u0000\nthat causes thunder, and another called[f000]븀\u0000\nTornadus that causes heavy rain.[f000]븁\u0000\nThey fly around the region lettin' wild\nwinds loose while the rain pounds and[f000]븀\u0000\nthe lightnin' crashes.[f000]븁\u0000\nThey ruin the crops I work so hard\nto raise."
-    ParentActorMsg MSGFILE_SCRIPT, Route73_Text_UnovaRegionSeeTheres, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route73_Text_UnovaRegionSeeTheres, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -76,9 +76,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I saw them![f000]븁\u0000\nTheir appearances were totally\ndifferent, but they must be Landorus,[f000]븀\u0000\nTornadus, and Thundurus!"
-    ParentActorMsg MSGFILE_SCRIPT, Route73_Text_SawThemTheirAppearances, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route73_Text_SawThemTheirAppearances, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -92,15 +92,15 @@ Script_4:
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
-    PokePartyGetCount 0x8020, 0
+    PokemonPartyGetCount 0x8020, 0
 
 L_013F:
     VMStackPush 0x8020
     VMStackPush 0x8021
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_0193
-    PokePartyIsFullHP 0x8022, 0x8021
-    PokePartyIsFullPP 0x8023, 0x8021
+    PokemonPartyIsFullHP 0x8022, 0x8021
+    PokemonPartyIsFullPP 0x8023, 0x8021
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -121,26 +121,26 @@ L_0193:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_01E6
     // "Oh, dear. Your Pokémon team...\nIt seems a bit sluggish.[f000]븁\u0000\nRest for just a moment now![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route73_Text_OhDearPokemonTeam, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route73_Text_OhDearPokemonTeam, 0, 0
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
     // "Walking on the raised walkways is\nmore tiring than you think, right?"
-    ParentActorMsg MSGFILE_SCRIPT, Route73_Text_WalkingRaisedWalkwaysMore, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route73_Text_WalkingRaisedWalkwaysMore, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_01F4
 
 L_01E6:
     // "Walking on the raised walkways is\nmore tiring than you think, right?"
-    ParentActorMsg MSGFILE_SCRIPT, Route73_Text_WalkingRaisedWalkwaysMore, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route73_Text_WalkingRaisedWalkwaysMore, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_01F4:
     WorkSetConst 0x8024, 0

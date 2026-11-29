@@ -13,9 +13,9 @@ Script_1:
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     SEPlay SEQ_SE_MESSAGE
-    PokePartyGetCountBySpecies 378, 0x8020
-    PokePartyGetCountBySpecies 377, 0x8021
-    PokePartyGetCountBySpecies 379, 0x8022
+    PokemonPartyGetCountBySpecies 378, 0x8020
+    PokemonPartyGetCountBySpecies 377, 0x8021
+    PokemonPartyGetCountBySpecies 379, 0x8022
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -29,9 +29,9 @@ Script_1:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_007F
     // "It's a statue of a Pokémon.\nIt exudes tremendous power..."
-    SystemMsg TwistMountain8_Text_ItsStatuePokemonExudes, 2
+    SystemMessage TwistMountain8_Text_ItsStatuePokemonExudes, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_0085
 
 L_007F:
@@ -44,15 +44,15 @@ L_0085:
 
 L_008B:
     // "It's a statue of a Pokémon.\nIt exudes tremendous power...[f000]븁\u0000\n..."
-    SystemMsg TwistMountain8_Text_ItsStatuePokemonExudes_2, 2
-    MsgWaitAdvance
-    SystemMsgClose
+    SystemMessage TwistMountain8_Text_ItsStatuePokemonExudes_2, 2
+    MessageWaitAdvance
+    SystemMessageClose
     PVPlay 486, 0
     // "...Zut zutt!"
-    ScreamMsg TwistMountain8_Text_ZutZutt, 2
+    ScreamMessage TwistMountain8_Text_ZutZutt, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     CallWildBattle 486, 68, 1
     WildBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -86,9 +86,9 @@ L_00F8:
 
 L_0118:
     // "Regigigas disappeared\nsomewhere into the passage..."
-    SystemMsg TwistMountain8_Text_RegigigasDisappearedSomewhereInto, 2
+    SystemMessage TwistMountain8_Text_RegigigasDisappearedSomewhereInto, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_0128
 
 L_0128:
@@ -99,9 +99,9 @@ Script_2:
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ā\u0001\u0000 read the\nengraved writing...[f000]븁\u0000\n“A body of rock.\nTo summon the king,[f000]븀\u0000\nsuch a thing must be obtained...\""
-    InfoMsg TwistMountain8_Text_ReadEngravedWritingBody, 2
+    InfoMessage TwistMountain8_Text_ReadEngravedWritingBody, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -111,9 +111,9 @@ Script_3:
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ā\u0001\u0000 read the\nengraved writing...[f000]븁\u0000\n“A body of ice.\nTo summon the king,[f000]븀\u0000\nsuch a thing must be obtained...\""
-    InfoMsg TwistMountain8_Text_ReadEngravedWritingBody_2, 2
+    InfoMessage TwistMountain8_Text_ReadEngravedWritingBody_2, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -123,9 +123,9 @@ Script_4:
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ā\u0001\u0000 read the\nengraved writing...[f000]븁\u0000\n“A body of steel.\nTo summon the king,[f000]븀\u0000\nsuch a thing must be obtained...\""
-    InfoMsg TwistMountain8_Text_ReadEngravedWritingBody_3, 2
+    InfoMessage TwistMountain8_Text_ReadEngravedWritingBody_3, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

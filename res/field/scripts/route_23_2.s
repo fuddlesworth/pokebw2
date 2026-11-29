@@ -15,15 +15,15 @@ Script_1:
     WorkSetConst 0x8024, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    PokePartyGetCount 0x8020, 0
+    PokemonPartyGetCount 0x8020, 0
 
 L_003A:
     VMStackPush 0x8020
     VMStackPush 0x8021
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_008E
-    PokePartyIsFullHP 0x8022, 0x8021
-    PokePartyIsFullPP 0x8023, 0x8021
+    PokemonPartyIsFullHP 0x8022, 0x8021
+    PokemonPartyIsFullPP 0x8023, 0x8021
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -44,26 +44,26 @@ L_008E:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00E1
     // "Your Pokémon...\nNot in perfect condition.[f000]븁\u0000\nCome. Don't be so reserved.\nTake a rest![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route232_Text_PokemonNotPerfectCondition, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route232_Text_PokemonNotPerfectCondition, 0, 0
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
     // "Yes! The team of you and your Pokémon\ncan go as far as you want!"
-    ParentActorMsg MSGFILE_SCRIPT, Route232_Text_YesTeamPokemonCan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route232_Text_YesTeamPokemonCan, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_00EF
 
 L_00E1:
     // "Yes! The team of you and your Pokémon\ncan go as far as you want!"
-    ParentActorMsg MSGFILE_SCRIPT, Route232_Text_YesTeamPokemonCan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route232_Text_YesTeamPokemonCan, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_00EF:
     FinishAllEvents
@@ -76,10 +76,10 @@ Script_2:
     ActorSetEyeToEye
     PVPlay 531, 0
     // "Chu!"
-    ParentActorMsg MSGFILE_SCRIPT, Route232_Text_Chu, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route232_Text_Chu, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -90,10 +90,10 @@ Script_3:
     ActorSetEyeToEye
     PVPlay 610, 0
     // "Achoo!"
-    ParentActorMsg MSGFILE_SCRIPT, Route232_Text_Achoo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route232_Text_Achoo, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

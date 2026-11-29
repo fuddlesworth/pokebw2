@@ -18,9 +18,9 @@ Script_2:
     ActorSetEyeToEye
     // "Trainer who came to Opelucid City! Hello![f000]븁\u0000\nTrainer who is going to Route 11!\nPlease come again!"
     // "Trainer who came to Opelucid City! Hello![f000]븁\u0000\nTrainer who is going to Route 11!\nPlease come again!"
-    ActorMsgVersioned 1024, OpelucidGateGate2_Text_TrainerWhoCameOpelucid, OpelucidGateGate2_Text_TrainerWhoCameOpelucid_2, 0, 0, 0
+    ActorMessageVersioned 1024, OpelucidGateGate2_Text_TrainerWhoCameOpelucid, OpelucidGateGate2_Text_TrainerWhoCameOpelucid_2, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

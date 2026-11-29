@@ -10,7 +10,7 @@ Script_1:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     SEPlay SEQ_SE_MESSAGE
-    PokePartyGetCountBySpecies 386, 0x8022
+    PokemonPartyGetCountBySpecies 386, 0x8022
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -21,8 +21,8 @@ Script_1:
 
 L_0049:
     // "Deoxys is reacting to the meteor...[f000]븁\u0000\nWould you like to bring the Deoxys\nin your party closer to the meteor?"
-    SystemMsg Global10270_Text_DeoxysReactingMeteorWould, 2
-    YesNoWin 0x8010
+    SystemMessage Global10270_Text_DeoxysReactingMeteorWould, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -31,7 +31,7 @@ L_0049:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A6
-    PokePartyFindBySpecies 386, 0x8010, 0x8020
+    PokemonPartyFindBySpecies 386, 0x8010, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -44,9 +44,9 @@ L_00A0:
 
 L_00A6:
     // "Which Deoxys would you like to\nbring closer to the meteor?[f000]븁\u0000"
-    SystemMsg Global10270_Text_WhichDeoxysWouldLike, 2
-    SystemMsgClose
-    CallPokeSelect 0, 0x8010, 0x8020, 0
+    SystemMessage Global10270_Text_WhichDeoxysWouldLike, 2
+    SystemMessageClose
+    CallPokemonSelect 0, 0x8010, 0x8020, 0
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -57,7 +57,7 @@ L_00D1:
     VMJump L_00D9
 
 L_00D7:
-    SystemMsgClose
+    SystemMessageClose
 
 L_00D9:
     FinishAllEvents
@@ -66,7 +66,7 @@ L_00D9:
 
 L_00DF:
     WorkSetConst 0x8023, 0
-    PokePartyIsEgg 0x8010, 0x8020
+    PokemonPartyIsEgg 0x8010, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -76,7 +76,7 @@ L_00DF:
     VMJump L_0141
 
 L_0110:
-    PokePartyGetSpecies 0x8023, 0x8020
+    PokemonPartyGetSpecies 0x8023, 0x8020
     VMStackPush 0x8023
     VMStackPushConst 386
     VMStackCmp CMP_EQ
@@ -95,7 +95,7 @@ L_0141:
 L_0149:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
-    PokePartyGetForme 0x8024, 0x8020
+    PokemonPartyGetForme 0x8024, 0x8020
     WorkAdd 0x8024, 1
     VMStackPush 0x8024
     VMStackPushConst 3
@@ -104,8 +104,8 @@ L_0149:
     WorkSetConst 0x8024, 0
 
 L_017A:
-    PokePartySetForme 0x8020, 0x8024
-    WordSetPartyPokeName 0, 0x8020
+    PokemonPartySetForme 0x8020, 0x8024
+    WordSetPartyPokemonName 0, 0x8020
     PVPlay 386, 0
     VMStackPush 0x8024
     VMStackPushConst 0
@@ -142,15 +142,15 @@ L_0207:
     WorkSetConst 0x8025, 4
 
 L_020D:
-    SystemMsg 0x8025, 2
+    SystemMessage 0x8025, 2
     PVWait
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_021B:
-    SystemMsg 0x8021, 2
+    SystemMessage 0x8021, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
     .balign 4, 0

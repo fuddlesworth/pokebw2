@@ -9,9 +9,9 @@ Script_1:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a rock covered with ice.\nTouching it could make you freeze."
-    InfoMsg TwistMountain6_Text_ItsRockCoveredIce, 2
+    InfoMessage TwistMountain6_Text_ItsRockCoveredIce, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

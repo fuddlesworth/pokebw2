@@ -74,10 +74,10 @@ Script_9:
 Script_8:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    ActorCmdExec 6, Movement_04DC
-    ActorCmdWait
-    ActorCmdExec 255, Movement_04E4
-    ActorCmdWait
+    ActorCommandExec 6, Movement_04DC
+    ActorCommandWait
+    ActorCommandExec 255, Movement_04E4
+    ActorCommandWait
     VMCall L_0117
     FinishAllEvents
     ActorsUnpauseAll
@@ -86,13 +86,13 @@ Script_8:
 L_0117:
     WorkSetConst 0x8022, 0
     // "Return to the entrance?"
-    ActorMsg MSGFILE_SCRIPT, UnityTower3_Text_ReturnEntrance, 6, 2, 0
+    ActorMessage MSGFILE_SCRIPT, UnityTower3_Text_ReturnEntrance, 6, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32802
     ListMenuAdd 65, 65535, 0
     ListMenuAdd 66, 65535, 1
     ListMenuAdd 67, 65535, 2
     ListMenuShow
-    ActorMsgClose
+    ActorMessageClose
     VMStackPush 0x8022
     VMStackPushConst 65534
     VMStackCmp CMP_NE
@@ -203,9 +203,9 @@ L_02E4:
 
 L_02EA:
     WordSetNumber 2, 0x8028, 3
-    ParentActorMsg MSGFILE_SCRIPT, 0x8027, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8027, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -276,35 +276,35 @@ L_03B4:
     UnityTowerInitVisitorMessage EVENT_WORK_0x4000, 0, 0x802a
 
 L_03BC:
-    ParentActorMsg MSGFILE_SCRIPT, 0x802a, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x802a, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_03CC:
-    BMCreateHandleByGPos 0x8020, 1, 10, 6
-    BMHndAudioVisualAnmPlay 0x8020, 0
-    BMHndAnmWait 0x8020
-    ActorCmdExec 255, Movement_04A4
-    ActorCmdWait
-    BMHndAudioVisualAnmPlay 0x8020, 1
-    BMHndAnmWait 0x8020
+    BMCreateHandleByGPosition 0x8020, 1, 10, 6
+    BMHndAudioVisualAnimPlay 0x8020, 0
+    BMHndAnimWait 0x8020
+    ActorCommandExec 255, Movement_04A4
+    ActorCommandWait
+    BMHndAudioVisualAnimPlay 0x8020, 1
+    BMHndAnimWait 0x8020
     BMReleaseHandle 0x8020
     VMReturn
 
 L_03FA:
-    BMCreateHandleByGPos 0x8020, 1, 10, 6
-    BMHndAudioVisualAnmPlay 0x8020, 0
-    BMHndAnmWait 0x8020
+    BMCreateHandleByGPosition 0x8020, 1, 10, 6
+    BMHndAudioVisualAnimPlay 0x8020, 0
+    BMHndAnimWait 0x8020
     WorkSetConst 0x802b, 0
     WorkSetConst 0x802c, 0
-    PlayerGetGPos 0x802b, 0x802c
+    PlayerGetGPosition 0x802b, 0x802c
     WorkCmpConst 0x802b, 8
     VMJumpIf CMP_EQ, L_0433
     VMJump L_0441
 
 L_0433:
-    ActorCmdExec 255, Movement_04B8
+    ActorCommandExec 255, Movement_04B8
     VMJump L_0483
 
 L_0441:
@@ -313,7 +313,7 @@ L_0441:
     VMJump L_0462
 
 L_0454:
-    ActorCmdExec 255, Movement_04CC
+    ActorCommandExec 255, Movement_04CC
     VMJump L_0483
 
 L_0462:
@@ -322,15 +322,15 @@ L_0462:
     VMJump L_0483
 
 L_0475:
-    ActorCmdExec 255, Movement_04AC
+    ActorCommandExec 255, Movement_04AC
     VMJump L_0483
 
 L_0483:
     WorkSetConst 0x802c, 0
     WorkSetConst 0x802b, 0
-    ActorCmdWait
-    BMHndAudioVisualAnmPlay 0x8020, 1
-    BMHndAnmWait 0x8020
+    ActorCommandWait
+    BMHndAudioVisualAnimPlay 0x8020, 1
+    BMHndAnimWait 0x8020
     BMReleaseHandle 0x8020
     VMReturn
     .balign 4, 0

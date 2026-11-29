@@ -22,7 +22,7 @@ Script_5:
     VMStackPushConst 1
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0055
-    ActorSetGPos 0, 11, 65535, 21, 3
+    ActorSetGPosition 0, 11, 65535, 21, 3
 
 L_0055:
     VMHalt
@@ -35,62 +35,62 @@ Script_1:
     EvCameraUnbind
     EvCameraMoveTo 9467, 0, 0x123000, 0x81000, 0, 0xdb000, 40
     ActorWalkRoute 255, 8, 14, 0, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     // "Iris: You can go inside\nthe sewers from here![f000]븁\u0000\nWhaddaya think?\nSeems pretty suspicious, right?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_IrisCanGoInside, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_03C8
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_IrisCanGoInside, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_03C8
     EvCameraMoveTo 9688, 4480, 0xed000, 0x114000, 0, 0x11a000, 50
     VMSleep 120
     EvCameraMoveTo 9467, 0, 0x123000, 0x81000, 0, 0xdb000, 40
-    ActorCmdWait
+    ActorCommandWait
     FlagReset EVENT_FLAG_0x02f2
     ActorAdd 2
-    ActorCmdExec 1, Movement_03C0
+    ActorCommandExec 1, Movement_03C0
     ActorWalkRoute 2, 8, 15, 0, 4, 1
-    ActorCmdWait
-    ActorCmdExec 2, Movement_03B0
-    ActorCmdExec 255, Movement_03B8
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 2, Movement_03B0
+    ActorCommandExec 255, Movement_03B8
+    ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0001: [f000]Ā\u0001\u0000!\nDid you find Team Plasma?!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_DidFindTeamPlasma, 2, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_DidFindTeamPlasma, 2, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0143
     // "Uh, thanks...[f000]븁\u0000\nBut you don't need to lie just\nso I won't be disappointed![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_UhThanksButDont, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_UhThanksButDont, 2, 0, 0
     VMJump L_014F
 
 L_0143:
     // "Augh! Those dirty Pokémon thieves![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_AughThoseDirtyPokemon, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_AughThoseDirtyPokemon, 2, 0, 0
 
 L_014F:
     // "That means the only place\nI still haven't checked is...[f000]븁\u0000\n[f000]Ā\u0001\u0000!\nHelp me out![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_MeansOnlyPlaceStill, 2, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_MeansOnlyPlaceStill, 2, 0, 0
+    MessageWindowCloseAll
     EvCameraMoveToDefault 40
-    ActorCmdExec 2, Movement_01C0
+    ActorCommandExec 2, Movement_01C0
     VMSleep 16
-    ActorCmdExec 1, Movement_03B8
-    ActorCmdWait
+    ActorCommandExec 1, Movement_03B8
+    ActorCommandWait
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 2
     SEWait
-    ActorCmdExec 1, Movement_03C0
-    ActorCmdExec 255, Movement_03C8
-    ActorCmdWait
+    ActorCommandExec 1, Movement_03C0
+    ActorCommandExec 255, Movement_03C8
+    ActorCommandWait
     // "Iris: Yep! The sewers are\na perfect place for hiding!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_IrisYepSewersPerfect, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_IrisYepSewersPerfect, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40b2, 2
     FlagSet EVENT_FLAG_0x02f2
     HollowRivalSetValue 1, 1
@@ -112,18 +112,18 @@ Script_6:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 1, Movement_03D0
-    ActorCmdWait
-    PlayerGetGPos 0x8021, 0x8022
+    ActorCommandExec 1, Movement_03D0
+    ActorCommandWait
+    PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 2
     ActorWalkRoute 1, 0x8021, 0x8022, 0, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     // "Iris: Your friend...[f000]븁\u0000\nHe seemed pretty mad.\nDid everything go OK in the sewers?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_IrisFriendHeSeemed, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_IrisFriendHeSeemed, 1, 0, 0
     // "So what are you going to do now?[f000]븁\u0000\nYou ran into Gym Leader Burgh\nin the sewers, didn't you?[f000]븁\u0000\nMaybe you should go to the Pokémon Gym\nand see how far you've come![f000]븁\u0000\nI'm sure battling will help your Pokémon\ncome to understand you better[f000]븀\u0000\nas a Trainer, too!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_WhatGoingNowRan, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_WhatGoingNowRan, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40b2, 4
     FlagSet EVENT_FLAG_0x02f0
     FinishAllEvents
@@ -134,19 +134,19 @@ Script_7:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 1, Movement_03D0
-    ActorCmdWait
-    PlayerGetGPos 0x8021, 0x8022
+    ActorCommandExec 1, Movement_03D0
+    ActorCommandWait
+    PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 1, 6, 0x8022, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 1, Movement_03C0
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 1, Movement_03C0
+    ActorCommandWait
     // "Iris: Your friend...[f000]븁\u0000\nHe seemed pretty mad.\nDid everything go OK in the sewers?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_IrisFriendHeSeemed, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_IrisFriendHeSeemed, 1, 0, 0
     // "So what are you going to do now?[f000]븁\u0000\nYou ran into Gym Leader Burgh\nin the sewers, didn't you?[f000]븁\u0000\nMaybe you should go to the Pokémon Gym\nand see how far you've come![f000]븁\u0000\nI'm sure battling will help your Pokémon\ncome to understand you better[f000]븀\u0000\nas a Trainer, too!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_WhatGoingNowRan, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_WhatGoingNowRan, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40b2, 4
     FlagSet EVENT_FLAG_0x02f0
     FinishAllEvents
@@ -162,18 +162,18 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "So what are you going to do now?[f000]븁\u0000\nYou ran into Gym Leader Burgh\nin the sewers, didn't you?[f000]븁\u0000\nMaybe you should go to the Pokémon Gym\nand see how far you've come![f000]븁\u0000\nI'm sure battling will help your Pokémon\ncome to understand you better[f000]븀\u0000\nas a Trainer, too!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_WhatGoingNowRan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_WhatGoingNowRan, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_02D7
 
 L_02C3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Iris: Yep! The sewers are\na perfect place for hiding!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_IrisYepSewersPerfect, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_IrisYepSewersPerfect, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_02D7:
     FinishAllEvents
@@ -185,9 +185,9 @@ Script_8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Stick up your thumbs, and curl in\nyour fingers.[f000]븁\u0000\nThis is a thumbs-up pose. That means OK!\nIn some places, it also means well done!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_StickUpThumbsCurl, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_StickUpThumbsCurl, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -200,9 +200,9 @@ Script_3:
     VMJumpIf CMP_STACK, L_0328
     SEPlay SEQ_SE_MESSAGE
     // "Some Trainers even toughen up\ntheir Pokémon in the sewers..."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_SomeTrainersEvenToughen, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_SomeTrainersEvenToughen, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0369
 
 L_0328:
@@ -213,18 +213,18 @@ L_0328:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Because of the tide, you sometimes\nmight not be able to get into[f000]븀\u0000\nthe Castelia Sewers.[f000]븀\u0000\nIt depends on the season."
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_BecauseTideSometimesMight, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_BecauseTideSometimesMight, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0369
 
 L_0355:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "What?\nYou want to go into the sewers?[f000]븁\u0000\nWell, OK... But watch out\nfor wild Pokémon."
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity12_Text_WhatWantGoInto, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_WhatWantGoInto, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0369:
     FinishAllEvents

@@ -9,19 +9,19 @@ Script_1:
     ActorsPauseAll
     FadeInBlack
     FadeWait
-    ActorCmdExec 0, Movement_0204
-    ActorCmdWait
-    ActorCmdExec 255, Movement_022C
-    ActorCmdWait
-    ActorCmdExec 0, Movement_0220
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0204
+    ActorCommandWait
+    ActorCommandExec 255, Movement_022C
+    ActorCommandWait
+    ActorCommandExec 0, Movement_0220
+    ActorCommandWait
     VMStackPush EVENT_WORK_0x417b
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E8
     // "Congratulations![f000]븁\u0000\nYou've defeated all the Trainers\non the ship![f000]븁\u0000\nPlease accept this prize.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_CongratulationsYouveDefeatedAll, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_CongratulationsYouveDefeatedAll, 0, 0, 0
+    MessageWindowCloseAll
     WorkSetConst 0x8020, 0
     RTCGetWeekDay 0x8020
     WorkCmpConst 0x8020, 1
@@ -130,9 +130,9 @@ L_01C2:
 
 L_01E8:
     // "Thank you for sailing with us on the\nRoyal Unova.[f000]븁\u0000\nHave a nice day!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_ThankSailingUsRoyal, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_ThankSailingUsRoyal, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x417b, 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -174,9 +174,9 @@ Script_2:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03FE
-    MoneyWinDisp 31, 1
+    MoneyWindowDisplay 31, 1
     // "Welcome to the Royal Unova![f000]븁\u0000\nThe scenery is exhilarating.\nThe battles are exciting.[f000]븁\u0000\nThe ticket is $1,000.\nWould you like to get on board?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_WelcomeRoyalUnovaScenery, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_WelcomeRoyalUnovaScenery, 0, 2, 0
     WorkSetConst 0x8024, 0
 
 L_029A:
@@ -207,8 +207,8 @@ L_02E3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0366
     // "The power of the C-Gear will be turned\noff. Is that OK?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_PowerCGearWill, 0, 2, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_PowerCGearWill, 0, 2, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -217,11 +217,11 @@ L_02E3:
     VMJump L_0360
 
 L_034E:
-    MoneyWinClose
+    MoneyWindowClose
     // "Certainly.\nPlease come back again."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_CertainlyPleaseComeBack, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_CertainlyPleaseComeBack, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0360:
     VMJump L_036C
@@ -233,11 +233,11 @@ L_036C:
     VMJump L_0384
 
 L_0372:
-    MoneyWinClose
+    MoneyWindowClose
     // "I'm sorry, you don't have enough money.\nPlease come back again."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_ImSorryDontHave, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_ImSorryDontHave, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0384:
     VMJump L_03F2
@@ -257,21 +257,21 @@ L_03A9:
     VMJump L_03DA
 
 L_03BC:
-    MoneyWinClose
+    MoneyWindowClose
     WorkSetConst 0x8024, 1
     // "Certainly.\nPlease come back again."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_CertainlyPleaseComeBack, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_CertainlyPleaseComeBack, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_03F2
 
 L_03DA:
-    MoneyWinClose
+    MoneyWindowClose
     WorkSetConst 0x8024, 1
     // "Certainly.\nPlease come back again."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_CertainlyPleaseComeBack, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_CertainlyPleaseComeBack, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_03F2:
     VMJump L_029A
@@ -281,18 +281,18 @@ L_03F8:
 
 L_03FE:
     // "The Royal Unova operates only in\nthe evening.[f000]븀\u0000\nPlease come back again."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_RoyalUnovaOperatesOnly, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_RoyalUnovaOperatesOnly, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_040E:
     VMJump L_0424
 
 L_0414:
     // "We are closed for the day.\nPlease come again tomorrow."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_WeClosedDayPlease, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_WeClosedDayPlease, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0424:
     FinishAllEvents
@@ -315,15 +315,15 @@ Movement_0444:
 
 L_0450:
     MoneySub 1000
-    MoneyWinUpdate
+    MoneyWindowUpdate
     SEPlay SEQ_SE_SYS_22
     SEWait
     FieldSubscreenDisable
     FunfestBGMReturn
     // "We are leaving the port shortly.\nBon voyage![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_WeLeavingPortShortly, 0, 2, 0
-    MsgWinCloseAll
-    MoneyWinClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_WeLeavingPortShortly, 0, 2, 0
+    MessageWindowCloseAll
+    MoneyWindowClose
     PlayerGetExState 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -332,9 +332,9 @@ L_0450:
     PlayerSetSpecialSequence 1
 
 L_048B:
-    ActorCmdExec 0, Movement_042C
-    ActorCmdExec 255, Movement_0444
-    ActorCmdWait
+    ActorCommandExec 0, Movement_042C
+    ActorCommandExec 255, Movement_0444
+    ActorCommandWait
     RecordAdd 126, 1
     WorkSetConst EVENT_WORK_0x417b, 0
     FlagSet EVENT_FLAG_DAILY_0x0ab8
@@ -344,13 +344,13 @@ L_048B:
 
 L_04BD:
     // "The Royal Unova leaves once a day.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_RoyalUnovaLeavesOnce, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_RoyalUnovaLeavesOnce, 0, 2, 0
     // "The ship goes under a big bridge called\nthe Skyarrow Bridge in the Unova region,[f000]븀\u0000\nthen turns around at Marvelous Bridge[f000]븀\u0000\nand returns to Castelia City.[f000]븁\u0000\nWhen the whistle blows five times,\nit means we've arrived at the dock.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_ShipGoesUnderBig, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_ShipGoesUnderBig, 0, 2, 0
     // "From the deck of the world-famous Royal\nUnova, you can enjoy a spectacular view.[f000]븁\u0000\nAnd the passenger cabins are full of\nTrainers who love to battle.[f000]븁\u0000\nPlease enjoy both the view and\nthe battles![f000]븁\u0000\nNote that as C-Gears may affect radio\nsignals or instruments in the ship,[f000]븀\u0000\nwe ask that you refrain from using them.[f000]븀\u0000\nThank you.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_FromDeckWorldFamous, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_FromDeckWorldFamous, 0, 2, 0
     // "The ticket is $1,000.\nWould you like to get on board?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity11_Text_Ticket1000Would, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_Ticket1000Would, 0, 2, 0
     VMReturn
     .balign 4, 0
     Move 13, 1

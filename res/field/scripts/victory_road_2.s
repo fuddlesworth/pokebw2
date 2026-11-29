@@ -8,11 +8,11 @@ Script_1:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 6043, 65423, 0x158000, 0x2026c1, 0x196000, 0xfff53c61, 56
-    ActorCmdExec 255, Movement_0050
+    ActorCommandExec 255, Movement_0050
     VMSleep 48
     FadeOutBlack
     FadeWait
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     EvCameraEnd
     RTReserveScript 7

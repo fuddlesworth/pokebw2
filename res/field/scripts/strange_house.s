@@ -9,9 +9,9 @@ Script_1:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's impossible to tell\nwhen this portrait was painted..."
-    InfoMsg StrangeHouse_Text_ItsImpossibleTellWhen, 2
+    InfoMessage StrangeHouse_Text_ItsImpossibleTellWhen, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -20,9 +20,9 @@ Script_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "If you look at it closely, you can see\nit's covered in scratches."
-    InfoMsg StrangeHouse_Text_IfLookCloselyCan, 2
+    InfoMessage StrangeHouse_Text_IfLookCloselyCan, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

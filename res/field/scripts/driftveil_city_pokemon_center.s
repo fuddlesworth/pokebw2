@@ -72,9 +72,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hotels now line Driftveil.[f000]븁\u0000\nI guess Driftveil's heartbreaker,\nCharles, isn't the big attraction now..."
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityPokemonCenter_Text_HotelsNowLineDriftveil, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityPokemonCenter_Text_HotelsNowLineDriftveil, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

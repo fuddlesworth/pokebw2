@@ -38,16 +38,16 @@ L_004D:
     VMJumpIf CMP_STACK, L_007C
     DebugPrint 0x8010
     // "I've given you all the Dream Remnants.[f000]븁\u0000\nNext time your Pokémon dreams, come\nback and see me again."
-    ActorMsg MSGFILE_SCRIPT, Global10390_Text_IveGivenAllDream, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10390_Text_IveGivenAllDream, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_007C:
     WordSetPlayerName 0
     // "This is a remnant of your\nPokémon's dream.[f000]븀\u0000\nHere, take it.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10390_Text_RemnantPokemonsDreamHere, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global10390_Text_RemnantPokemonsDreamHere, 0x8011, 2, 0
+    ActorMessageClose
     DreamWorldItems 1, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -55,10 +55,10 @@ L_007C:
     VMJumpIf CMP_STACK, L_00C2
     MEPlay SEQ_ME_ITEM
     // "[f000]Ā\u0001\u0000 received\nthe item(s)!"
-    SystemMsg Global10390_Text_ReceivedItemS, 0
+    SystemMessage Global10390_Text_ReceivedItemS, 0
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
     DreamWorldItems 2, 0x8010
     DreamWorldItems 3, 0x8010
 
@@ -77,13 +77,13 @@ L_00E1:
     VMJumpIf CMP_STACK, L_0112
     DreamWorldItems 5, 0x8010
     // "You have no more room in your Bag\nfor [f000]ĉ\u0001\u0000. If you remove some,[f000]븀\u0000\nI'll give you the rest.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10390_Text_HaveNoMoreRoom, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10390_Text_HaveNoMoreRoom, 0x8011, 2, 0
     WorkAdd 0x8010, 1
     VMJump L_00E1
 
 L_0112:
     // "When your Pokémon has another dream,\ncome back and see me again."
-    ActorMsg MSGFILE_SCRIPT, Global10390_Text_WhenPokemonHasAnother, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10390_Text_WhenPokemonHasAnother, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn

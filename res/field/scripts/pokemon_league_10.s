@@ -6,70 +6,70 @@
 
 Script_1:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_0210
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0210
+    ActorCommandWait
     VMSleep 8
     SEPlay SEQ_SE_KAIDAN
     ActorNew 8, 19, 0, 251, 298, 0
     SEWait
-    ActorCmdExec 251, Movement_01DC
-    ActorCmdWait
+    ActorCommandExec 251, Movement_01DC
+    ActorCommandWait
     WordSetPlayerName 0
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005E
     // "Iris: So, this room is\nthe Hall of Fame![f000]븁\u0000\nYour name and your Pokémon's\nnames will be recorded here[f000]븀\u0000\nso these important things will never[f000]븀\u0000\nbe forgotten:[f000]븁\u0000\nThat you are an excellent and\nkind Trainer![f000]븁\u0000\nThat you are considerate toward\nyour Pokémon, and you give them[f000]븀\u0000\nyour whole heart![f000]븁\u0000\nAnd that your wonderful Pokémon\nbelieve in their Trainer with all[f000]븀\u0000\ntheir hearts, and together you have[f000]븀\u0000\na strength that knows no bounds![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague10_Text_IrisRoomHallFame, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague10_Text_IrisRoomHallFame, 251, 0, 0
+    MessageWindowCloseAll
     VMJump L_006C
 
 L_005E:
     // "Iris: You've made it here again![f000]븁\u0000\nYour name and your Pokémon's\nnames will be recorded here[f000]븀\u0000\nso these important things will never[f000]븀\u0000\nbe forgotten:[f000]븁\u0000\nThat you are an excellent and\nkind Trainer![f000]븁\u0000\nThat you are considerate toward\nyour Pokémon, and you give them[f000]븀\u0000\nyour whole heart![f000]븁\u0000\nAnd that your wonderful Pokémon\nbelieve in their Trainer with all[f000]븀\u0000\ntheir hearts, and together you have[f000]븀\u0000\na strength that knows no bounds![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague10_Text_IrisYouveMadeHere, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague10_Text_IrisYouveMadeHere, 251, 0, 0
+    MessageWindowCloseAll
 
 L_006C:
-    ActorCmdExec 251, Movement_01F8
-    ActorCmdExec 255, Movement_01F0
-    ActorCmdWait
+    ActorCommandExec 251, Movement_01F8
+    ActorCommandExec 255, Movement_01F0
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x88000, 0x2001f, 0x48000, 20
     EvCameraWait
     WorkSetConst 0x8020, 0
     TrainerCardGetSex 0x8020
-    ActorCmdExec 251, Movement_0270
+    ActorCommandExec 251, Movement_0270
     VMSleep 8
-    ActorCmdExec 255, Movement_0278
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0278
+    ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E3
     // "Hey, c'mon![f000]븁\u0000\nOh, excuse me...\n[f000]ă\u0001\u0000![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague10_Text_HeyCmonOhExcuse, 251, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague10_Text_HeyCmonOhExcuse, 251, 0, 0
+    ActorMessageClose
     VMJump L_00F1
 
 L_00E3:
     // "Hey, c'mon![f000]븁\u0000\nOh, excuse me...\n[f000]ă\u0001\u0000![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague10_Text_HeyCmonOhExcuse_2, 251, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague10_Text_HeyCmonOhExcuse_2, 251, 0, 0
+    ActorMessageClose
 
 L_00F1:
-    ActorCmdExec 255, Movement_0260
+    ActorCommandExec 255, Movement_0260
     VMSleep 8
-    ActorCmdExec 251, Movement_0260
-    ActorCmdWait
+    ActorCommandExec 251, Movement_0260
+    ActorCommandWait
     // "To the Trainer standing before me!\nAnd to the Pokémon at your side![f000]븁\u0000\nYour beautiful bond has\ngrown strong through battle![f000]븁\u0000\nIn order to make this\nbond an eternal treasure,[f000]븀\u0000\nyour names shall be recorded here![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague10_Text_TrainerStandingBeforePokemon, 251, 0, 0
-    ActorMsgClose
-    BMPlayHOFMachineSeq
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague10_Text_TrainerStandingBeforePokemon, 251, 0, 0
+    ActorMessageClose
+    BMPlayHOFMachineSequence
     EvCameraEnd
     MedalIsObtained EVENT_WORK_0x400e, 253
-    PokePartyGetCount EVENT_WORK_0x400f, 0
-    PokePartyGetCount EVENT_WORK_0x400d, 3
+    PokemonPartyGetCount EVENT_WORK_0x400f, 0
+    PokemonPartyGetCount EVENT_WORK_0x400d, 3
     WorkSub EVENT_WORK_0x400f, EVENT_WORK_0x400d
     VMStackPush EVENT_WORK_0x400e
     VMStackPushConst 0
@@ -147,19 +147,19 @@ Movement_0210:
     MoveEnd
     VMStackDiv
     VMNop2
-    PokePartyGetSpecies 0, 14
+    PokemonPartyGetSpecies 0, 14
     VMNop2
-    PokePartyGetSpecies 0, 0
+    PokemonPartyGetSpecies 0, 0
     VMNop2
-    PokePartyGetSpecies 0, 1
+    PokemonPartyGetSpecies 0, 1
     VMNop2
-    PokePartyGetSpecies 0, 2
+    PokemonPartyGetSpecies 0, 2
     VMNop2
-    PokePartyGetSpecies 0, 3
+    PokemonPartyGetSpecies 0, 3
     VMNop2
-    PokePartyGetSpecies 0, 15
+    PokemonPartyGetSpecies 0, 15
     VMHalt
-    PokePartyGetSpecies 0, 14
+    PokemonPartyGetSpecies 0, 14
     VMHalt
     .byte 0xfe
     .balign 4, 0

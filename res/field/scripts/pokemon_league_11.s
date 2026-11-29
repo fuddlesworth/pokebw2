@@ -44,9 +44,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "No matter how many times the Elite Four\ndefeat me...[f000]븁\u0000\nI'll keep moving forward\nwith my Pokémon!"
-    ParentActorMsg MSGFILE_SCRIPT, PokemonLeague11_Text_NoMatterHowMany, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PokemonLeague11_Text_NoMatterHowMany, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -56,9 +56,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Understand what type of Pokémon\neach of the Elite Four uses.[f000]븀\u0000\nThat is a shortcut for victory!"
-    ParentActorMsg MSGFILE_SCRIPT, PokemonLeague11_Text_UnderstandWhatTypePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PokemonLeague11_Text_UnderstandWhatTypePokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -5,8 +5,8 @@
 
 Script_1:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_0038
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0038
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x4120, 1
     FinishAllEvents
     ActorsUnpauseAll

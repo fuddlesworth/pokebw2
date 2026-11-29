@@ -39,7 +39,8 @@
 #define FUNFEST_MISSION_VIEW_PANEL_Y 48
 #define FUNFEST_MISSION_VIEW_PANEL_HEIGHT 40
 
-// The buttons, which are actors. FUNFEST_MISSION_VIEW_BUTTON_ALL stands for all of them in FMissionView_SetButtonState
+// The buttons, which are actors. FUNFEST_MISSION_VIEW_BUTTON_ALL stands for all of them in
+// FunfestMissionView_SetButtonState
 enum {
     FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER,
     FUNFEST_MISSION_VIEW_BUTTON_GREETING,
@@ -94,11 +95,11 @@ enum {
 typedef struct {
     u32 count;
     u32 *ids;
-} FMissionViewResourceList;
+} FunfestMissionViewResourceList;
 
 typedef struct {
-    FMissionViewResourceList lists[FUNFEST_MISSION_VIEW_RESOURCE_TYPE_COUNT];
-} FMissionViewResource;
+    FunfestMissionViewResourceList lists[FUNFEST_MISSION_VIEW_RESOURCE_TYPE_COUNT];
+} FunfestMissionViewResource;
 
 // The view's own resources, and those of the players' icons
 enum {
@@ -111,7 +112,7 @@ enum {
 typedef struct {
     BeaconViewWindow win;
     u32 unk1C;
-} FMissionViewWindow;
+} FunfestMissionViewWindow;
 
 // The frame selected from the log kind and the mission target; constructor animations are separate.
 enum {
@@ -156,15 +157,15 @@ typedef struct {
     // The task that takes the mark away again
     TCBEx *markTask;
     PrintQueue *queue;
-} FMissionViewPanel;
+} FunfestMissionViewPanel;
 
 // The characters of a look's icon
 typedef struct {
     NNSG2dCharacterData *data;
     void *file;
-} FMissionViewIconChars;
+} FunfestMissionViewIconChars;
 
-struct FMissionView {
+struct FunfestMissionView {
     GameSystem *gsys;
     GameData *gameData;
     Field *field;
@@ -257,15 +258,15 @@ struct FMissionView {
     CellActorUnit *cellUnit;
     CellActorRenderer *renderer;
     u32 unk120;
-    FMissionViewResource res[FUNFEST_MISSION_VIEW_RESOURCE_COUNT];
+    FunfestMissionViewResource res[FUNFEST_MISSION_VIEW_RESOURCE_COUNT];
     u8 unk154[0x18];
-    FMissionViewWindow wins[FUNFEST_MISSION_VIEW_WIN_COUNT];
-    FMissionViewPanel panels[FUNFEST_MISSION_VIEW_PANEL_COUNT];
+    FunfestMissionViewWindow wins[FUNFEST_MISSION_VIEW_WIN_COUNT];
+    FunfestMissionViewPanel panels[FUNFEST_MISSION_VIEW_PANEL_COUNT];
     CellActor *buttons[FUNFEST_MISSION_VIEW_BUTTON_COUNT];
     u32 passerbyCount;
     u8 unk340[0x60];
     // The icons' characters and palettes, which are copied into a panel's own
-    FMissionViewIconChars iconChars[FUNFEST_MISSION_VIEW_LOOK_COUNT];
+    FunfestMissionViewIconChars iconChars[FUNFEST_MISSION_VIEW_LOOK_COUNT];
     NNSG2dPaletteData *iconPaletteData;
     u16 *iconPalettes;
     void *iconPaletteFile;
@@ -273,16 +274,16 @@ struct FMissionView {
 };
 
 // fmission_view.c
-void FMissionView_SetButtonState(FMissionView *view, u32 button, u32 state);
-BOOL FMissionView_IsButtonAnimating(FMissionView *view, int button);
+void FunfestMissionView_SetButtonState(FunfestMissionView *view, u32 button, u32 state);
+BOOL FunfestMissionView_IsButtonAnimating(FunfestMissionView *view, int button);
 // Copies the panels' bitmaps that changed to VRAM
-void FMissionView_TransferPanels(FMissionView *view);
+void FunfestMissionView_TransferPanels(FunfestMissionView *view);
 
 // fmission_view_setup.c
-FMissionView *FMissionViewSetup_Create(GameSystem *gsys, FieldSubscreen *subscreen);
-void FMissionViewSetup_Free(FMissionView *view);
-void FMissionViewSetup_RequestEvent(FMissionView *view, u16 request);
-void FMissionViewSetup_ClearEventRequest(FMissionView *view);
-GameEvent *FMissionViewSetup_CheckEvent(FMissionView *view, BOOL enabled);
+FunfestMissionView *FunfestMissionViewSetup_Create(GameSystem *gsys, FieldSubscreen *subscreen);
+void FunfestMissionViewSetup_Free(FunfestMissionView *view);
+void FunfestMissionViewSetup_RequestEvent(FunfestMissionView *view, u16 request);
+void FunfestMissionViewSetup_ClearEventRequest(FunfestMissionView *view);
+GameEvent *FunfestMissionViewSetup_CheckEvent(FunfestMissionView *view, BOOL enabled);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_VIEW_LOCAL_H

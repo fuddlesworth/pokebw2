@@ -105,20 +105,20 @@ L_0106:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Waaah! Waaaaah!\nI got lost! Waaaah![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_WaaahWaaaaahGotLost, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_WaaahWaaaaahGotLost, 0, 0
+    MessageWindowCloseAll
     // "Showed him your Town Map![f000]븁\u0000"
-    SystemMsg Global10785_Text_ShowedHimTownMap, 0
-    MsgWinCloseAll
+    SystemMessage Global10785_Text_ShowedHimTownMap, 0
+    MessageWindowCloseAll
     // "...\n...Sniff. Thank you.[f000]븀\u0000\nNow I know where my home is...[f000]븁\u0000\nI'll go home![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_SniffThankNowKnow, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_SniffThankNowKnow, 0, 0
+    MessageWindowCloseAll
     FunfestMissionBroadcast 30, 0
     VMCall L_00E6
     // "The boy went home..."
-    SystemMsg Global10785_Text_BoyWentHome, 0
+    SystemMessage Global10785_Text_BoyWentHome, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_0144:
@@ -129,16 +129,16 @@ L_0144:
     FunfestGetGenericInfo 0, 0x8024
     WordSetItemName 0, 0x8024
     // "Waaah! Waaah!\n[f000]ĉ\u0001\u0000! I want one![f000]븀\u0000\nGive one to me!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_WaaahWaaahWantOne, 0, 0
-    YesNoWin 0x8025
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_WaaahWaaahWantOne, 0, 0
+    YesNoWindow 0x8025
     VMStackPush 0x8025
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0192
     // "Stingy! You're stingy!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_StingyYoureStingy, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_StingyYoureStingy, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_0192:
@@ -148,22 +148,22 @@ L_0192:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BD
     // "You don't have one!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_DontHaveOne, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_DontHaveOne, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_01BD:
     // "Yay!\nThank you![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_YayThank, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_YayThank, 0, 0
+    MessageWindowCloseAll
     FunfestMissionBroadcast 31, 0x8024
     // "Gave the [f000]ĉ\u0001\u0000 to him.[f000]븁\u0000"
-    SystemMsg Global10785_Text_GaveHim, 0
-    MsgWinCloseAll
+    SystemMessage Global10785_Text_GaveHim, 0
+    MessageWindowCloseAll
     // "I'll take good care of it![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_IllTakeGoodCare, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_IllTakeGoodCare, 0, 0
+    MessageWindowCloseAll
     VMCall L_00E6
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8024, 0
@@ -190,7 +190,7 @@ L_0220:
     WorkSetConst 0x8029, 0
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
-    FunfestDispSalesmanMessage 15, 9, 2
+    FunfestDisplaySalesmanMessage 15, 9, 2
     Random 0x8029, 6
     Random 0x802a, 6
     WorkSetConst 0x8026, 0
@@ -203,7 +203,7 @@ L_025E:
     FunfestGetItemExchangeInfo 0x8029, 0x802a, 0x8027, 0x8028
     WordSetItemName 0, 0x8027
     WordSetItemName 1, 0x8028
-    FunfestDispSalesmanMessage 16, 9, 2
+    FunfestDisplaySalesmanMessage 16, 9, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32811
     ListMenuAdd 12, 65535, 2
     ListMenuAdd 13, 65535, 1
@@ -217,9 +217,9 @@ L_025E:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_02ED
-    FunfestDispSalesmanMessage 17, 9, 2
+    FunfestDisplaySalesmanMessage 17, 9, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8020, 0
     VMReturn
     VMJump L_0398
@@ -234,9 +234,9 @@ L_02ED:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_032F
-    FunfestDispSalesmanMessage 20, 9, 2
+    FunfestDisplaySalesmanMessage 20, 9, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8020, 0
     VMReturn
 
@@ -246,25 +246,25 @@ L_032F:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_035E
-    FunfestDispSalesmanMessage 21, 9, 2
+    FunfestDisplaySalesmanMessage 21, 9, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8020, 0
     VMReturn
 
 L_035E:
-    FunfestDispSalesmanMessage 22, 9, 2
-    MsgWinCloseAll
+    FunfestDisplaySalesmanMessage 22, 9, 2
+    MessageWindowCloseAll
     ItemSub 0x8027, 1, 0x802b
     FunfestMissionBroadcast 32, 0
     MEPlay SEQ_ME_ITEM
     // "Gave the [f000]ĉ\u0001\u0000 in exchange for\nthe [f000]ĉ\u0001\u0001!"
-    SystemMsg Global10785_Text_GaveExchange, 0
+    SystemMessage Global10785_Text_GaveExchange, 0
     MEWait
-    MsgWaitAdvance
-    MsgWinCloseAll
-    FunfestDispSalesmanMessage 23, 9, 2
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    FunfestDisplaySalesmanMessage 23, 9, 2
+    MessageWindowCloseAll
     WorkSetConst 0x8020, 1
     VMReturn
 
@@ -275,13 +275,13 @@ L_0398:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C5
-    FunfestDispSalesmanMessage 19, 9, 2
+    FunfestDisplaySalesmanMessage 19, 9, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_03C5:
-    FunfestDispSalesmanMessage 18, 9, 2
+    FunfestDisplaySalesmanMessage 18, 9, 2
     WorkAdd 0x802a, 1
     VMStackPush 0x802a
     VMStackPushConst 6
@@ -351,19 +351,19 @@ L_04AE:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     FunfestGetItemSaleInfo 0x802e, 0x802f
-    MoneyWinDisp 31, 1
+    MoneyWindowDisplay 31, 1
     WordSetItemName 0, 0x802e
     WordSetNumber 1, 0x802f, 5
-    FunfestDispSalesmanMessage 34, 6, 2
-    YesNoWin 0x8030
+    FunfestDisplaySalesmanMessage 34, 6, 2
+    YesNoWindow 0x8030
     VMStackPush 0x8030
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_050D
-    FunfestDispSalesmanMessage 35, 6, 2
+    FunfestDisplaySalesmanMessage 35, 6, 2
     LastKeyWait
-    MsgWinCloseAll
-    MoneyWinClose
+    MessageWindowCloseAll
+    MoneyWindowClose
     VMReturn
 
 L_050D:
@@ -373,10 +373,10 @@ L_050D:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_053C
     FunfestMissionBroadcast 39, 0
-    FunfestDispSalesmanMessage 36, 6, 2
+    FunfestDisplaySalesmanMessage 36, 6, 2
     LastKeyWait
-    MsgWinCloseAll
-    MoneyWinClose
+    MessageWindowCloseAll
+    MoneyWindowClose
     VMReturn
 
 L_053C:
@@ -385,27 +385,27 @@ L_053C:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0567
-    FunfestDispSalesmanMessage 37, 6, 2
+    FunfestDisplaySalesmanMessage 37, 6, 2
     LastKeyWait
-    MsgWinCloseAll
-    MoneyWinClose
+    MessageWindowCloseAll
+    MoneyWindowClose
     VMReturn
 
 L_0567:
-    FunfestDispSalesmanMessage 38, 6, 2
-    MsgWinCloseAll
+    FunfestDisplaySalesmanMessage 38, 6, 2
+    MessageWindowCloseAll
     MoneySub 0x802f
     FunfestMissionBroadcast 33, 0x802e
     SEPlay SEQ_SE_SYS_22
-    MoneyWinUpdate
+    MoneyWindowUpdate
     // "Bought the [f000]ĉ\u0001\u0000\nfor $[f000]ȅ\u0001\u0001."
-    SystemMsg Global10785_Text_Bought, 2
+    SystemMessage Global10785_Text_Bought, 2
     SEWait
-    MsgWaitAdvance
-    MsgWinCloseAll
-    FunfestDispSalesmanMessage 39, 6, 2
-    MsgWinCloseAll
-    MoneyWinClose
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    FunfestDisplaySalesmanMessage 39, 6, 2
+    MessageWindowCloseAll
+    MoneyWindowClose
     VMCall L_00E6
     WorkSetConst 0x8030, 0
     WorkSetConst 0x802f, 0
@@ -422,16 +422,16 @@ L_05B3:
     VMJumpIf CMP_STACK, L_05E8
     FunfestMissionBroadcast 40, 0
     // "Yay!\nYou lose."
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_YayLose, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_YayLose, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_05E8:
     FunfestMissionBroadcast 34, 0
     // "Whaa. I lost...\nYou won![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_WhaaLostWon, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_WhaaLostWon, 0, 0
+    MessageWindowCloseAll
     VMCall L_00E6
     VMReturn
 
@@ -443,7 +443,7 @@ L_0602:
     WorkSetConst 0x8035, 0
     WorkSetConst 0x8036, 0
     // "Hi!\nPlay rock-paper-scissors![f000]븁\u0000\nRock, paper, scissors..."
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_HiPlayRockPaper, 2, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_HiPlayRockPaper, 2, 0
     WorkSetConst 0x8031, 1
 
 L_0636:
@@ -457,24 +457,24 @@ L_0636:
     ListMenuAdd 47, 65535, 1
     ListMenuAdd 48, 65535, 2
     ListMenuShow
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8032
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0692
     // "Shoot!"
-    ScreamMsg Global10785_Text_Shoot, 2
+    ScreamMessage Global10785_Text_Shoot, 2
     VMJump L_0697
 
 L_0692:
     // "Shoot!"
-    ScreamMsg Global10785_Text_Shoot_2, 2
+    ScreamMessage Global10785_Text_Shoot_2, 2
 
 L_0697:
     WorkGet 0x8021, 0x8034
     WorkGet 0x8022, 0x8035
     VMCall L_0786
-    InfoMsgClose
+    InfoMessageClose
     WorkCmpConst 0x8034, 0
     VMJumpIf CMP_EQ, L_06BE
     VMJump L_06CA
@@ -507,7 +507,7 @@ L_0708:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0731
     // "Rock, paper, scissors..."
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_RockPaperScissors, 2, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_RockPaperScissors, 2, 0
     WorkSetConst 0x8032, 1
     VMJump L_075A
 
@@ -548,7 +548,7 @@ L_0786:
     WorkAdd 0x8038, 46
     WorkGet 0x8039, 0x8022
     WorkAdd 0x8039, 46
-    PlayerGetDir 0x8037
+    PlayerGetDirection 0x8037
     WorkCmpConst 0x8037, 0
     VMJumpIf CMP_EQ, L_07DF
     VMJump L_07FD
@@ -597,12 +597,12 @@ L_0872:
     VMJump L_0890
 
 L_0890:
-    MultiMsg 0x8038, 0x803a, 0x803b, 0
-    MultiMsg 0x8039, 0x803c, 0x803d, 1
+    MultiMessage 0x8038, 0x803a, 0x803b, 0
+    MultiMessage 0x8039, 0x803c, 0x803d, 1
     VMSleep 16
-    MsgWaitAdvance
-    MsgWinCloseNo 0
-    MsgWinCloseNo 1
+    MessageWaitAdvance
+    MessageWindowCloseNumber 0
+    MessageWindowCloseNumber 1
     WorkSetConst 0x803d, 0
     WorkSetConst 0x803c, 0
     WorkSetConst 0x803b, 0
@@ -623,7 +623,7 @@ L_08DE:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "OK, here's the question![f000]븁\u0000\nPlease remember the names\nof these Pokémon.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_OkHeresQuestionPlease, 2, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_OkHeresQuestionPlease, 2, 0
     FunfestGetPokemonQuizInfo 0x8040, 0x8041, 0x8042
     WorkSetConst 0x803f, 0
 
@@ -633,12 +633,12 @@ L_0926:
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0964
     FunfestGetPokemonQuizSpecies 0x803f, 0x8044
-    WordSetPokeSpecies 0, 0x8044
+    WordSetPokemonSpecies 0, 0x8044
     PVPlay 0x8044, 0
     // "[f000]ā\u0001\u0000!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_Empty_2, 2, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_Empty_2, 2, 0
     PVWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     WorkAdd 0x803f, 1
     VMJump L_0926
 
@@ -647,7 +647,7 @@ L_0964:
     WorkAdd 0x8043, 1
     WordSetNumber 6, 0x8043, 2
     // "Now!\nWhat is the name of the Pokémon[f000]븀\u0000\nin position [f000]ȁ\u0001\u0006?"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_NowWhatNamePokemon, 2, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_NowWhatNamePokemon, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 0, 32830
     WorkSetConst 0x803f, 0
 
@@ -657,7 +657,7 @@ L_0990:
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_09C2
     FunfestGetPokemonQuizBogusSpecies 0x803f, 0x8044
-    WordSetPokeSpecies 1, 0x8044
+    WordSetPokemonSpecies 1, 0x8044
     ListMenuAdd 57, 65535, 0x803f
     WorkAdd 0x803f, 1
     VMJump L_0990
@@ -670,18 +670,18 @@ L_09C2:
     VMJumpIf CMP_STACK, L_09ED
     FunfestMissionBroadcast 41, 0
     // "Too bad! Incorrect!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_TooBadIncorrect, 2, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_TooBadIncorrect, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_09ED:
     FunfestMissionBroadcast 35, 0
     // "Correct!\nExcellent![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_CorrectExcellent, 2, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_CorrectExcellent, 2, 0
     // "Then, see you again somewhere...\nGood-bye![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_ThenSeeAgainSomewhere, 2, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_ThenSeeAgainSomewhere, 2, 0
+    MessageWindowCloseAll
     VMCall L_00E6
     WorkSetConst 0x8044, 0
     WorkSetConst 0x8043, 0
@@ -699,20 +699,20 @@ L_0A3B:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     FunfestGetGenericInfo 0, 0x8046
-    FunfestDispSalesmanMessage 67, 6, 0
-    YesNoWin 0x8045
+    FunfestDisplaySalesmanMessage 67, 6, 0
+    YesNoWindow 0x8045
     VMStackPush 0x8045
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A86
-    FunfestDispSalesmanMessage 68, 6, 0
+    FunfestDisplaySalesmanMessage 68, 6, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_0A86:
-    FunfestDispSalesmanMessage 69, 6, 0
-    MsgWinCloseAll
+    FunfestDisplaySalesmanMessage 69, 6, 0
+    MessageWindowCloseAll
     WorkSetConst 0x8047, 4
     WorkOr 0x8047, 1
     CallTrainerBattle 0x8046, 0, 0x8047
@@ -722,17 +722,17 @@ L_0A86:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0ACD
-    PokePartyRecoverAll
-    FunfestDispSalesmanMessage 72, 6, 0
+    PokemonPartyRecoverAll
+    FunfestDisplaySalesmanMessage 72, 6, 0
     VMJump L_0AE3
 
 L_0ACD:
     FunfestMissionBroadcast 36, 0
-    FunfestDispSalesmanMessage 70, 6, 0
-    FunfestDispSalesmanMessage 71, 6, 0
+    FunfestDisplaySalesmanMessage 70, 6, 0
+    FunfestDisplaySalesmanMessage 71, 6, 0
 
 L_0AE3:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMCall L_00E6
     WorkSetConst 0x8047, 0
     WorkSetConst 0x8046, 0
@@ -744,7 +744,7 @@ L_0AFF:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hello!\nIt's a present for Pokémon Trainers![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_HelloItsPresentPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_HelloItsPresentPokemon, 0, 0
     FunfestGetGenericInfo 0, 0x8048
     ItemCheckSpace 0x8048, 1, 0x8010
     VMStackPush 0x8010
@@ -753,13 +753,13 @@ L_0AFF:
     VMJumpIf CMP_STACK, L_0B4E
     WordSetItemNameEx 0, 0x8048, 2, 0
     // "Oh, you don't have enough room\nfor [f000]ĉ\u0001\u0000!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_OhDontHaveEnough, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_OhDontHaveEnough, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_0B4E:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8048
@@ -768,8 +768,8 @@ L_0B4E:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "When tired, taking a rest is best for\nboth Pokémon and Trainers.[f000]븁\u0000\nPlease visit Pokémon Centers![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_WhenTiredTakingRest, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_WhenTiredTakingRest, 0, 0
+    MessageWindowCloseAll
     FunfestMissionBroadcast 37, 0x8048
     VMCall L_00E6
     WorkSetConst 0x8048, 0
@@ -780,16 +780,16 @@ L_0B90:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Pokémon Trainers!\nHello![f000]븁\u0000\nIt's a bit sudden, but I have a question.\nDo you know this Pokémon?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_PokemonTrainersHelloIts, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_PokemonTrainersHelloIts, 0, 0
+    MessageWindowCloseAll
     FunfestGetGenericInfo 0, 0x8049
     PVPlay 0x8049, 0
     CallPokemonPreview 0x8049, 0, 0, 0
     PVWait
     // "Please answer with the name of\nthis Pokémon.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_PleaseAnswerNamePokemon, 0, 0
-    MsgWinCloseAll
-    CallWordSetPokeNameInput 0x8049, 0, 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_PleaseAnswerNamePokemon, 0, 0
+    MessageWindowCloseAll
+    CallWordSetPokemonNameInput 0x8049, 0, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_NE
@@ -800,28 +800,28 @@ L_0B90:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C10
     // "Hmmm...\nWas it a bit difficult?"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_HmmmBitDifficult, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_HmmmBitDifficult, 0, 0
     VMJump L_0C20
 
 L_0C10:
     SEPlay SEQ_SE_FLD_42
     // "Ah, that's too bad!\nIt's not [f000]ā\u0001\u0000!"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_AhThatsTooBad, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_AhThatsTooBad, 0, 0
     SEWait
 
 L_0C20:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_0C26:
     SEPlay SEQ_SE_FLD_41
     // "Correct!\nThe name is [f000]ā\u0001\u0000![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_CorrectName, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_CorrectName, 0, 0
     SEWait
     // "Then, see you again somewhere.\nBye![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10785_Text_ThenSeeAgainSomewhere_2, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global10785_Text_ThenSeeAgainSomewhere_2, 0, 0
+    MessageWindowCloseAll
     FunfestMissionBroadcast 38, 0
     VMCall L_00E6
     WorkSetConst 0x8049, 0

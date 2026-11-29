@@ -11,9 +11,9 @@ Script_4:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    CallPlaceNameDisp
-    ActorCmdExec 255, Movement_01AC
-    ActorCmdWait
+    CallPlaceNameDisplay
+    ActorCommandExec 255, Movement_01AC
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -23,9 +23,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Liberty Garden, huh?[f000]븁\u0000\nA long time ago, an extremely rich\nperson hid a very amazing[f000]븀\u0000\nPokémon called Victini there!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity8_Text_LibertyGardenHuhLong, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_LibertyGardenHuhLong, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -35,9 +35,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Ho ho! Trying to become stronger\nby misusing Victini's powers...[f000]븁\u0000\nTeam Plasma fell apart exactly because\nthey planned to do things like that!"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity8_Text_HoHoTryingBecome, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_HoHoTryingBecome, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -56,18 +56,18 @@ Script_3:
     VMJumpIf CMP_STACK, L_009E
     FlagSet EVENT_FLAG_0x00f8
     // "It is small compared to a luxury liner.[f000]븁\u0000\nBut the size of a ship doesn't change the\nfeeling of adventure when you're out on[f000]븀\u0000\nthe open sea.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity8_Text_SmallComparedLuxuryLiner, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_SmallComparedLuxuryLiner, 0, 0
 
 L_009E:
     // "Would you like to go to Liberty Garden?"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity8_Text_WouldLikeGoLiberty, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_WouldLikeGoLiberty, 0, 0
+    YesNoWindow 0x8010
     VMJump L_00C0
 
 L_00B2:
     // "Would you like to go\nto Liberty Garden again?"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity8_Text_WouldLikeGoLiberty_2, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_WouldLikeGoLiberty_2, 0, 0
+    YesNoWindow 0x8010
 
 L_00C0:
     VMStackPush 0x8010
@@ -75,8 +75,8 @@ L_00C0:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_010D
     // "Your timing is perfect.[f000]븁\u0000\nThe ship is about to leave.\nPlease get aboard the ship and wait.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity8_Text_TimingPerfectShipAbout, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_TimingPerfectShipAbout, 0, 0
+    MessageWindowCloseAll
     VMCall L_0129
     RTReserveScript 11
     FlagSet EVENT_FLAG_0x01be
@@ -90,10 +90,10 @@ L_00C0:
 
 L_010D:
     // "If you'd like to go to Liberty Garden,\nplease let me know.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, CasteliaCity8_Text_IfYoudLikeGo, 0, 0
-    ActorMsgClose
-    ActorCmdExec 1, Movement_01A4
-    ActorCmdWait
+    ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_IfYoudLikeGo, 0, 0
+    ActorMessageClose
+    ActorCommandExec 1, Movement_01A4
+    ActorCommandWait
 
 L_0123:
     FinishAllEvents
@@ -110,12 +110,12 @@ L_0129:
     PlayerSetSpecialSequence 1
 
 L_014A:
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016F
-    ActorCmdExec 255, Movement_01B4
+    ActorCommandExec 255, Movement_01B4
     VMJump L_0198
 
 L_016F:
@@ -123,14 +123,14 @@ L_016F:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0190
-    ActorCmdExec 255, Movement_01C4
+    ActorCommandExec 255, Movement_01C4
     VMJump L_0198
 
 L_0190:
-    ActorCmdExec 255, Movement_01D0
+    ActorCommandExec 255, Movement_01D0
 
 L_0198:
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x8020, 0
     VMReturn
     .balign 4, 0

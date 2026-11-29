@@ -22,30 +22,30 @@ Script_1:
     VMJumpIf CMP_STACK, L_0093
     VMSleep 30
     // "Welcome, challenger![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague9_Text_WelcomeChallenger, 0, 1, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_WelcomeChallenger, 0, 1, 0
+    MessageWindowCloseAll
     CallChampionChangeEvent
     HideChampionActorShadow 0
     HideChampionActorShadow 255
     SEPlay SEQ_SE_SW_CHAMPIRIS_01
     VMSleep 60
-    ActorCmdExec 0, Movement_044C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_044C
+    ActorCommandWait
     // "I've been waiting for this!"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague9_Text_IveBeenWaiting, 0, 1, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_IveBeenWaiting, 0, 1, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4001, 1
     VMJump L_00A1
 
 L_0093:
     // "Whaa?!\nWhere are you going?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague9_Text_WhaaWhereGoing, 0, 1, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_WhaaWhereGoing, 0, 1, 0
+    MessageWindowCloseAll
 
 L_00A1:
-    ActorCmdExec 255, Movement_04C4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04C4
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -58,13 +58,13 @@ Script_2:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 10317, 0, 0x72000, 0x108000, 0xd00cf, 0x31b000, 60
-    PlayerGetDir 0x8010
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 2
     VMJumpIf CMP_EQ, L_00EE
     VMJump L_00FC
 
 L_00EE:
-    ActorCmdExec 255, Movement_0414
+    ActorCommandExec 255, Movement_0414
     VMJump L_013E
 
 L_00FC:
@@ -73,7 +73,7 @@ L_00FC:
     VMJump L_011D
 
 L_010F:
-    ActorCmdExec 255, Movement_0400
+    ActorCommandExec 255, Movement_0400
     VMJump L_013E
 
 L_011D:
@@ -82,17 +82,17 @@ L_011D:
     VMJump L_013E
 
 L_0130:
-    ActorCmdExec 255, Movement_0428
+    ActorCommandExec 255, Movement_0428
     VMJump L_013E
 
 L_013E:
     VMSleep 24
     ActorWalkRoute 0, 18, 40, 0, 8, 0
     EvCameraWait
-    ActorCmdWait
+    ActorCommandWait
     EvCameraEnd
-    ActorCmdExec 0, Movement_04AC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_04AC
+    ActorCommandWait
     VMSleep 30
     SetChampionRoomOpen
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -100,11 +100,11 @@ L_013E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FF
     // "Know what?[f000]븁\u0000\nI really look forward to having\nserious battles with strong Trainers![f000]븁\u0000\nI mean, come on! The Trainers who\nmake it here are Trainers who desire[f000]븀\u0000\nvictory with every fiber of their being![f000]븁\u0000\nAnd they are battling alongside\nPokémon that have been through[f000]븀\u0000\ncountless difficult battles![f000]븁\u0000\nIf I battle with people like that,\nnot only will I get stronger,[f000]븀\u0000\nmy Pokémon will, too![f000]븁\u0000\nAnd we'll get to know\neach other even better![f000]븁\u0000\nOK! Brace yourself![f000]븁\u0000\nI'm Iris, the Pokémon League Champion,\nand I'm going to defeat you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague9_Text_KnowWhatReallyLook, 0, 1, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_04D4
-    ActorCmdExec 255, Movement_04CC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_KnowWhatReallyLook, 0, 1, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_04D4
+    ActorCommandExec 255, Movement_04CC
+    ActorCommandWait
     WorkSetConst 0x8027, 0
     GameGetDifficulty 0x8027
     VMStackPush 0x8027
@@ -136,11 +136,11 @@ L_01F9:
 
 L_01FF:
     // "The Trainers who come here\nare Trainers who desire victory[f000]븀\u0000\nwith every fiber of their being![f000]븁\u0000\nAnd they are battling alongside\nPokémon that have been through[f000]븀\u0000\ncountless difficult battles![f000]븁\u0000\nIf I battle with people like that,\nnot only will I get stronger,[f000]븀\u0000\nmy Pokémon will, too![f000]븁\u0000\nAnd we'll get to know\neach other even better![f000]븁\u0000\nOK! Brace yourself![f000]븁\u0000\nI'm Iris, the Pokémon League Champion,\nand I'm going to defeat you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague9_Text_TrainersWhoComeHere, 0, 1, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_04D4
-    ActorCmdExec 255, Movement_04CC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_TrainersWhoComeHere, 0, 1, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_04D4
+    ActorCommandExec 255, Movement_04CC
+    ActorCommandWait
     WorkSetConst 0x8028, 0
     GameGetDifficulty 0x8028
     VMStackPush 0x8028
@@ -170,13 +170,13 @@ L_027D:
 L_027F:
     VMSleep 8
     // "Iris: I'm upset I couldn't win![f000]븁\u0000\nBut you know what?\nMore than that, I'm happy![f000]븁\u0000\nI mean, come on.\nBy having a serious battle,[f000]븀\u0000\nyou and your Pokémon,[f000]븀\u0000\nand me and my Pokémon,[f000]븀\u0000\nwe all got to know one another[f000]븀\u0000\nbetter than before![f000]븁\u0000\nYep, we sure did!\nOK, let's go![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague9_Text_IrisImUpsetCouldnt, 0, 1, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_IrisImUpsetCouldnt, 0, 1, 0
+    MessageWindowCloseAll
     EvCameraReturn 60
-    ActorCmdExec 0, Movement_049C
+    ActorCommandExec 0, Movement_049C
     VMSleep 8
-    ActorCmdExec 251, Movement_049C
-    ActorCmdWait
+    ActorCommandExec 251, Movement_049C
+    ActorCommandWait
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
@@ -191,27 +191,27 @@ L_027F:
     SEPlay SEQ_SE_SW_CHAMPIRIS_05
     VMSleep 58
     VMSleep 16
-    ActorCmdExec 0, Movement_04D4
+    ActorCommandExec 0, Movement_04D4
     VMSleep 8
-    ActorCmdExec 251, Movement_04B4
-    ActorCmdWait
+    ActorCommandExec 251, Movement_04B4
+    ActorCommandWait
     // "OK! Go on ahead! Hurry![f000]븁\u0000"
     // "OK! Go on ahead! Hurry![f000]븁\u0000"
-    ActorMsgGendered 1024, PokemonLeague9_Text_OkGoAheadHurry, PokemonLeague9_Text_OkGoAheadHurry_2, 0, 1, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_048C
+    ActorMessageGendered 1024, PokemonLeague9_Text_OkGoAheadHurry, PokemonLeague9_Text_OkGoAheadHurry_2, 0, 1, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_048C
     VMSleep 2
-    ActorCmdExec 251, Movement_048C
-    ActorCmdWait
-    ActorCmdExec 0, Movement_047C
+    ActorCommandExec 251, Movement_048C
+    ActorCommandWait
+    ActorCommandExec 0, Movement_047C
     VMSleep 6
-    ActorCmdExec 251, Movement_04A4
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0444
-    ActorCmdExec 255, Movement_0444
+    ActorCommandExec 251, Movement_04A4
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0444
+    ActorCommandExec 255, Movement_0444
     VMSleep 2
-    ActorCmdExec 0, Movement_0474
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0474
+    ActorCommandWait
     ShowChampionActorShadow 0
     ShowChampionActorShadow 255
     ShowChampionActorShadow 251
@@ -222,9 +222,9 @@ L_027F:
     VMHalt
 
 L_036B:
-    ActorSetGPos 255, 16, 13, 40, 3
-    ActorCmdExec 255, Movement_04DC
-    ActorCmdWait
+    ActorSetGPosition 255, 16, 13, 40, 3
+    ActorCommandExec 255, Movement_04DC
+    ActorCommandWait
     TrainerCardGetSex 0x8026
     WorkCmpConst 0x8026, 0
     VMJumpIf CMP_EQ, L_0398
@@ -289,7 +289,7 @@ Movement_044C:
     VMStackSub
     VMHalt
     FieldGetContinueFlag 1
-    PokePartyGetSpecies 0, 13
+    PokemonPartyGetSpecies 0, 13
     VMHalt
     Move 15, 1
     Move 34, 1

@@ -49,7 +49,7 @@ typedef struct {
     u8 file;
     u8 offset;
     u8 count;
-} FMissionAppDrawBGFile;
+} FunfestMissionAppDrawBGFile;
 
 // A screen of the screen's archive, for one of the screen's modes
 typedef struct {
@@ -57,14 +57,14 @@ typedef struct {
     u8 file;
     u8 offset;
     u8 mode;
-} FMissionAppDrawScreenFile;
+} FunfestMissionAppDrawScreenFile;
 
 typedef struct {
     s16 file;
     s16 resource;
     u16 offset;
     u16 count;
-} FMissionAppDrawObjFile;
+} FunfestMissionAppDrawObjFile;
 
 // The resources of a group of actors, how many they are and which they are
 typedef struct {
@@ -73,7 +73,7 @@ typedef struct {
     s16 cells;
     s16 count;
     s16 type;
-} FMissionAppDrawActorGroup;
+} FunfestMissionAppDrawActorGroup;
 
 typedef struct {
     u8 sequence;
@@ -84,7 +84,7 @@ typedef struct {
     u8 flags;
     u8 pos;
     u8 pad;
-} FMissionAppDrawActorSetup;
+} FunfestMissionAppDrawActorSetup;
 
 typedef struct {
     u8 bg;
@@ -93,54 +93,59 @@ typedef struct {
     u8 width;
     u8 height;
     u8 palette;
-} FMissionAppDrawWindowSetup;
+} FunfestMissionAppDrawWindowSetup;
 
-static void FMissionAppDraw_LoadBG(FMissionApp *work, u32 mode);
-static void FMissionAppDraw_LoadTouchBar(FMissionApp *work, u32 bg, u32 palette);
-static void FMissionAppDraw_InitWindows(FMissionApp *work, u32 mode);
-static void FMissionAppDraw_AddActors(FMissionApp *work, u32 vramType, const FMissionAppDrawActorSetup *setups,
-                                      const FMissionAppDrawActorGroup *group);
-static void FMissionAppDraw_LoadObjResources(FMissionApp *work, u32 vramType, const FMissionAppDrawObjFile *files);
-static void FMissionAppDraw_LoadCommonObjResources(FMissionApp *work, u32 vramType);
-static void FMissionAppDraw_InitObj(FMissionApp *work);
-static void FMissionAppDraw_FreeObj(FMissionApp *work);
-static void FMissionAppDraw_StartMessage(FMissionApp *work, int window, int message);
+static void FunfestMissionAppDraw_LoadBG(FunfestMissionApp *work, u32 mode);
+static void FunfestMissionAppDraw_LoadTouchBar(FunfestMissionApp *work, u32 bg, u32 palette);
+static void FunfestMissionAppDraw_InitWindows(FunfestMissionApp *work, u32 mode);
+static void FunfestMissionAppDraw_AddActors(FunfestMissionApp *work, u32 vramType,
+                                            const FunfestMissionAppDrawActorSetup *setups,
+                                            const FunfestMissionAppDrawActorGroup *group);
+static void FunfestMissionAppDraw_LoadObjResources(FunfestMissionApp *work, u32 vramType,
+                                                   const FunfestMissionAppDrawObjFile *files);
+static void FunfestMissionAppDraw_LoadCommonObjResources(FunfestMissionApp *work, u32 vramType);
+static void FunfestMissionAppDraw_InitObj(FunfestMissionApp *work);
+static void FunfestMissionAppDraw_FreeObj(FunfestMissionApp *work);
+static void FunfestMissionAppDraw_StartMessage(FunfestMissionApp *work, int window, int message);
 
 // The level icon's animations
-static const s16 sFMissionAppDrawLevelSequences[] = { 2, 3, 4, 5 };
+static const s16 sFunfestMissionAppDrawLevelSequences[] = { 2, 3, 4, 5 };
 // The return button
-static const TouchRect sFMissionAppDrawTouchRects[] = { { 168, 192, 232, 255 }, { TOUCH_RECT_END, 0, 0, 0 } };
-static const FMissionAppDrawActorGroup sFMissionAppDrawUpperActorGroup = { 0, 1, 2, 20,
-                                                                           FUNFEST_MISSION_APP_ACTOR_UPPER };
-static const FMissionAppDrawActorGroup sFMissionAppDrawRecordActorGroup = { 6, 7, 8, 1,
-                                                                            FUNFEST_MISSION_APP_ACTOR_RECORD };
-static const FMissionAppDrawActorGroup sFMissionAppDrawReturnActorGroup = { 3, 4, 5, 20,
-                                                                            FUNFEST_MISSION_APP_ACTOR_LOWER };
+static const TouchRect sFunfestMissionAppDrawTouchRects[] = { { 168, 192, 232, 255 }, { TOUCH_RECT_END, 0, 0, 0 } };
+static const FunfestMissionAppDrawActorGroup sFunfestMissionAppDrawUpperActorGroup = {
+    0, 1, 2, 20, FUNFEST_MISSION_APP_ACTOR_UPPER
+};
+static const FunfestMissionAppDrawActorGroup sFunfestMissionAppDrawRecordActorGroup = {
+    6, 7, 8, 1, FUNFEST_MISSION_APP_ACTOR_RECORD
+};
+static const FunfestMissionAppDrawActorGroup sFunfestMissionAppDrawReturnActorGroup = {
+    3, 4, 5, 20, FUNFEST_MISSION_APP_ACTOR_LOWER
+};
 
-static const FMissionAppDrawBGFile sFMissionAppDrawMissionPalettes[] = {
+static const FunfestMissionAppDrawBGFile sFunfestMissionAppDrawMissionPalettes[] = {
     { PALTYPE_SUB_BG, 4, 0, 2 },
     { PALTYPE_MAIN_BG, 6, 0, 2 },
     { TABLE_END },
 };
 
-static const FMissionAppDrawBGFile sFMissionAppDrawResultPalettes[] = {
+static const FunfestMissionAppDrawBGFile sFunfestMissionAppDrawResultPalettes[] = {
     { PALTYPE_SUB_BG, 4, 2, 2 },
     { PALTYPE_MAIN_BG, 6, 2, 2 },
     { TABLE_END },
 };
 
-static const FMissionAppDrawActorSetup sFMissionAppDrawRecordActorSetups[] = {
+static const FunfestMissionAppDrawActorSetup sFunfestMissionAppDrawRecordActorSetups[] = {
     { 8, 64, 1, FALSE, 0, ACTOR_AUTO_ANIM, 12 },
     { TABLE_END },
 };
 
-static const FMissionAppDrawActorSetup sFMissionAppDrawReturnActorSetups[] = {
+static const FunfestMissionAppDrawActorSetup sFunfestMissionAppDrawReturnActorSetups[] = {
     { 1, 48, 1, TRUE, 0, ACTOR_AUTO_ANIM, 11 },
     { TABLE_END },
 };
 
 // The result's messages
-static const s16 sFMissionAppDrawMessages[] = {
+static const s16 sFunfestMissionAppDrawMessages[] = {
     FunfestMissionApp_Text_MissionAccomplished,
     FunfestMissionApp_Text_MissionFailed,
     FunfestMissionApp_Text_Obtained,
@@ -152,18 +157,18 @@ static const s16 sFMissionAppDrawMessages[] = {
     FunfestMissionApp_Text_Black,
 };
 
-static const FMissionAppDrawBGFile sFMissionAppDrawChars[] = {
+static const FunfestMissionAppDrawBGFile sFunfestMissionAppDrawChars[] = {
     { 7, 5 }, { 6, 5 }, { 3, 7 }, { 2, 7 }, { TABLE_END },
 };
 
-static const FMissionAppDrawObjFile sFMissionAppDrawObjFiles[] = {
+static const FunfestMissionAppDrawObjFile sFunfestMissionAppDrawObjFiles[] = {
     { 0, 0, 0, 3 },
     { 1, 1 },
     { 2, 2 },
     { 3, -1 },
 };
 
-static const FMissionAppDrawObjFile sFMissionAppDrawRecordObjFiles[] = {
+static const FunfestMissionAppDrawObjFile sFunfestMissionAppDrawRecordObjFiles[] = {
     { 0, 6, 2 * 32, 3 },
     { 1, 7 },
     { 2, 8 },
@@ -171,7 +176,7 @@ static const FMissionAppDrawObjFile sFMissionAppDrawRecordObjFiles[] = {
 };
 
 // clang-format off
-static const FMissionAppDrawScreenFile sFMissionAppDrawScreens[] = {
+static const FunfestMissionAppDrawScreenFile sFunfestMissionAppDrawScreens[] = {
     { 7, 10, 0, FUNFEST_MISSION_APP_MODE_MISSION }, { 6, 8, 0, FUNFEST_MISSION_APP_MODE_MISSION },
     { 3, 13, 0, FUNFEST_MISSION_APP_MODE_MISSION }, { 2, 11, 0, FUNFEST_MISSION_APP_MODE_MISSION },
     { 7, 10, 0, FUNFEST_MISSION_APP_MODE_RESULT },  { 6, 9, 0, FUNFEST_MISSION_APP_MODE_RESULT },
@@ -182,7 +187,7 @@ static const FMissionAppDrawScreenFile sFMissionAppDrawScreens[] = {
 // clang-format on
 
 // clang-format off
-static const FMissionAppDrawActorSetup sFMissionAppDrawMissionActorSetups[] = {
+static const FunfestMissionAppDrawActorSetup sFunfestMissionAppDrawMissionActorSetups[] = {
     { 6, 64, 1, TRUE, 0, ACTOR_AUTO_ANIM, 0 },  { 7, 64, 1, TRUE, 0, ACTOR_AUTO_ANIM, 1 },
     { 5, 64, 1, TRUE, 0, ACTOR_AUTO_ANIM, 2 },  { 0, 64, 1, TRUE, 0, 0, 3 },
     { 0, 64, 1, TRUE, 0, 0, 3 },                { 1, 64, 1, TRUE, 0, 0, 3 },
@@ -195,7 +200,7 @@ static const FMissionAppDrawActorSetup sFMissionAppDrawMissionActorSetups[] = {
 // clang-format on
 
 // clang-format off
-static const FMissionAppDrawActorSetup sFMissionAppDrawResultActorSetups[] = {
+static const FunfestMissionAppDrawActorSetup sFunfestMissionAppDrawResultActorSetups[] = {
     { 7, 64, 1, FALSE, 0, ACTOR_AUTO_ANIM, 5 }, { 5, 64, 1, FALSE, 0, ACTOR_AUTO_ANIM, 6 },
     { 0, 64, 1, FALSE, 0, 0, 8 },               { 0, 64, 1, FALSE, 0, 0, 8 },
     { 1, 64, 1, FALSE, 0, 0, 8 },               { 0, 64, 1, FALSE, 0, 0, 8 },
@@ -208,7 +213,7 @@ static const FMissionAppDrawActorSetup sFMissionAppDrawResultActorSetups[] = {
 // clang-format on
 
 // clang-format off
-static const FMissionAppDrawWindowSetup sFMissionAppDrawMissionWindows[] = {
+static const FunfestMissionAppDrawWindowSetup sFunfestMissionAppDrawMissionWindows[] = {
     { 4, 1, 0, 24, 3, 8 },  { 4, 5, 7, 12, 2, 8 },  { 4, 5, 10, 12, 2, 8 }, { 4, 3, 13, 20, 2, 8 },
     { 4, 3, 16, 12, 2, 8 }, { 4, 23, 10, 6, 2, 8 }, { 4, 23, 13, 6, 2, 8 }, { 4, 23, 16, 6, 2, 8 },
     { 0, 3, 1, 8, 2, 8 },   { 0, 3, 4, 7, 2, 8 },   { 0, 3, 7, 10, 2, 8 },  { 0, 13, 7, 8, 2, 8 },
@@ -219,7 +224,7 @@ static const FMissionAppDrawWindowSetup sFMissionAppDrawMissionWindows[] = {
 // clang-format on
 
 // clang-format off
-static const FMissionAppDrawWindowSetup sFMissionAppDrawResultWindows[] = {
+static const FunfestMissionAppDrawWindowSetup sFunfestMissionAppDrawResultWindows[] = {
     { 4, 1, 0, 24, 3, 8 },  { 4, 5, 5, 12, 2, 8 },  { 4, 3, 8, 20, 2, 8 },   { 4, 3, 11, 12, 2, 8 },
     { 4, 3, 14, 12, 2, 8 }, { 4, 23, 5, 6, 2, 8 },  { 4, 23, 8, 6, 2, 8 },   { 4, 23, 11, 6, 2, 8 },
     { 0, 3, 1, 8, 2, 8 },   { 0, 3, 4, 7, 2, 8 },   { 0, 3, 7, 10, 2, 8 },   { 0, 13, 7, 8, 2, 8 },
@@ -230,30 +235,30 @@ static const FMissionAppDrawWindowSetup sFMissionAppDrawResultWindows[] = {
 
 // clang-format on
 
-static const FMissionAppDrawBGFile *sFMissionAppDrawPalettes[FUNFEST_MISSION_APP_MODE_COUNT] = {
-    sFMissionAppDrawMissionPalettes,
-    sFMissionAppDrawResultPalettes,
+static const FunfestMissionAppDrawBGFile *sFunfestMissionAppDrawPalettes[FUNFEST_MISSION_APP_MODE_COUNT] = {
+    sFunfestMissionAppDrawMissionPalettes,
+    sFunfestMissionAppDrawResultPalettes,
 };
 
-static const FMissionAppDrawWindowSetup *sFMissionAppDrawWindows[FUNFEST_MISSION_APP_MODE_COUNT] = {
-    sFMissionAppDrawMissionWindows,
-    sFMissionAppDrawResultWindows,
+static const FunfestMissionAppDrawWindowSetup *sFunfestMissionAppDrawWindows[FUNFEST_MISSION_APP_MODE_COUNT] = {
+    sFunfestMissionAppDrawMissionWindows,
+    sFunfestMissionAppDrawResultWindows,
 };
 
-static const FMissionAppDrawActorSetup *sFMissionAppDrawActorSetups[] = {
-    sFMissionAppDrawMissionActorSetups,
-    sFMissionAppDrawResultActorSetups,
-    sFMissionAppDrawRecordActorSetups,
+static const FunfestMissionAppDrawActorSetup *sFunfestMissionAppDrawActorSetups[] = {
+    sFunfestMissionAppDrawMissionActorSetups,
+    sFunfestMissionAppDrawResultActorSetups,
+    sFunfestMissionAppDrawRecordActorSetups,
 };
 
-void FMissionAppDraw_Init(FMissionApp *work, u32 mode) {
-    FMissionAppDraw_LoadBG(work, mode);
-    FMissionAppDraw_LoadTouchBar(work, 1, 6);
-    FMissionAppDraw_InitWindows(work, mode);
-    FMissionAppDraw_InitObj(work);
+void FunfestMissionAppDraw_Init(FunfestMissionApp *work, u32 mode) {
+    FunfestMissionAppDraw_LoadBG(work, mode);
+    FunfestMissionAppDraw_LoadTouchBar(work, 1, 6);
+    FunfestMissionAppDraw_InitWindows(work, mode);
+    FunfestMissionAppDraw_InitObj(work);
 }
 
-void FMissionAppDraw_Free(FMissionApp *work) {
+void FunfestMissionAppDraw_Free(FunfestMissionApp *work) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_APP_WINDOW_COUNT; i++) {
@@ -270,13 +275,13 @@ void FMissionAppDraw_Free(FMissionApp *work) {
         PrintStream_Delete(work->stream);
         work->stream = NULL;
     }
-    FMissionAppDraw_FreeObj(work);
+    FunfestMissionAppDraw_FreeObj(work);
 }
 
-static void FMissionAppDraw_LoadBG(FMissionApp *work, u32 mode) {
-    const FMissionAppDrawBGFile *palette = sFMissionAppDrawPalettes[mode];
-    const FMissionAppDrawBGFile *chars = sFMissionAppDrawChars;
-    const FMissionAppDrawScreenFile *screen = sFMissionAppDrawScreens;
+static void FunfestMissionAppDraw_LoadBG(FunfestMissionApp *work, u32 mode) {
+    const FunfestMissionAppDrawBGFile *palette = sFunfestMissionAppDrawPalettes[mode];
+    const FunfestMissionAppDrawBGFile *chars = sFunfestMissionAppDrawChars;
+    const FunfestMissionAppDrawScreenFile *screen = sFunfestMissionAppDrawScreens;
     int i;
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_FMISSION_APP, work->heapId);
 
@@ -309,7 +314,7 @@ static void FMissionAppDraw_LoadBG(FMissionApp *work, u32 mode) {
 }
 
 // Loads the touch bar's BG and gives its screen a palette
-static void FMissionAppDraw_LoadTouchBar(FMissionApp *work, u32 bg, u32 palette) {
+static void FunfestMissionAppDraw_LoadTouchBar(FunfestMissionApp *work, u32 bg, u32 palette) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), work->heapId);
     u16 *screen;
     int x;
@@ -329,9 +334,9 @@ static void FMissionAppDraw_LoadTouchBar(FMissionApp *work, u32 bg, u32 palette)
     GFL_ArcToolFree(arc);
 }
 
-static void FMissionAppDraw_InitWindows(FMissionApp *work, u32 mode) {
+static void FunfestMissionAppDraw_InitWindows(FunfestMissionApp *work, u32 mode) {
     int i;
-    const FMissionAppDrawWindowSetup *setup = sFMissionAppDrawWindows[mode];
+    const FunfestMissionAppDrawWindowSetup *setup = sFunfestMissionAppDrawWindows[mode];
     ArcTool *arc;
 
     for (i = 0; i < FUNFEST_MISSION_APP_WINDOW_COUNT; i++) {
@@ -350,26 +355,28 @@ static void FMissionAppDraw_InitWindows(FMissionApp *work, u32 mode) {
     GFL_ArcToolFree(arc);
 }
 
-void FMissionAppDraw_Print(FMissionApp *work, int window, u32 x, u32 y, StrBuf *stringBuffer, u32 align, u16 color) {
+void FunfestMissionAppDraw_Print(FunfestMissionApp *work, int window, u32 x, u32 y, StrBuf *stringBuffer, u32 align,
+                                 u16 color) {
     PrintStringAligned(&work->windows[window], work->printQueue, x, y, stringBuffer, work->font, color, align);
 }
 
-void FMissionAppDraw_ClearWindow(FMissionApp *work, int window) {
+void FunfestMissionAppDraw_ClearWindow(FunfestMissionApp *work, int window) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[window].window), 0);
     work->windows[window].flushPending = TRUE;
 }
 
-s16 FMissionAppDraw_GetPosition(FMissionApp *work, u32 index) {
+s16 FunfestMissionAppDraw_GetPosition(FunfestMissionApp *work, u32 index) {
     if (index >= FUNFEST_MISSION_APP_POSITION_COUNT * 2) {
         return 0;
     }
     return work->positions[index];
 }
 
-static void FMissionAppDraw_AddActors(FMissionApp *work, u32 vramType, const FMissionAppDrawActorSetup *setups,
-                                      const FMissionAppDrawActorGroup *group) {
+static void FunfestMissionAppDraw_AddActors(FunfestMissionApp *work, u32 vramType,
+                                            const FunfestMissionAppDrawActorSetup *setups,
+                                            const FunfestMissionAppDrawActorGroup *group) {
     int i;
-    CellActorUnit *unit = FMissionAppGraphic_GetCellActorUnit(work->graphic);
+    CellActorUnit *unit = FunfestMissionAppGraphic_GetCellActorUnit(work->graphic);
     CellActorSetup setup;
     CellActor **actors;
     s16 count;
@@ -402,8 +409,8 @@ static void FMissionAppDraw_AddActors(FMissionApp *work, u32 vramType, const FMi
             break;
         }
         pos = setups->pos * 2;
-        x = FMissionAppDraw_GetPosition(work, pos);
-        y = FMissionAppDraw_GetPosition(work, pos + 1);
+        x = FunfestMissionAppDraw_GetPosition(work, pos);
+        y = FunfestMissionAppDraw_GetPosition(work, pos + 1);
         setup.x = x;
         setup.y = y;
         setup.sequence = setups->sequence;
@@ -432,10 +439,11 @@ static void FMissionAppDraw_AddActors(FMissionApp *work, u32 vramType, const FMi
 }
 
 // Loads a palette, characters, and cells and animations of the screen's archive
-static void FMissionAppDraw_LoadObjResources(FMissionApp *work, u32 vramType, const FMissionAppDrawObjFile *files) {
+static void FunfestMissionAppDraw_LoadObjResources(FunfestMissionApp *work, u32 vramType,
+                                                   const FunfestMissionAppDrawObjFile *files) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_FMISSION_APP, work->heapId);
 
-    FMissionAppGraphic_GetCellActorUnit(work->graphic);
+    FunfestMissionAppGraphic_GetCellActorUnit(work->graphic);
     work->resources[files[0].resource] =
         CellActorSystem_LoadPlttRange(arc, files[0].file, vramType, files[0].offset, 0, files[0].count, work->heapId);
     work->resources[files[1].resource] = CellActorSystem_LoadChars(arc, files[1].file, TRUE, vramType, work->heapId);
@@ -444,14 +452,14 @@ static void FMissionAppDraw_LoadObjResources(FMissionApp *work, u32 vramType, co
 }
 
 // Loads the touch bar's icons, for the return button
-static void FMissionAppDraw_LoadCommonObjResources(FMissionApp *work, u32 vramType) {
+static void FunfestMissionAppDraw_LoadCommonObjResources(FunfestMissionApp *work, u32 vramType) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), work->heapId);
     u32 palette;
     u32 chars;
     u32 cells;
     u32 anims;
 
-    FMissionAppGraphic_GetCellActorUnit(work->graphic);
+    FunfestMissionAppGraphic_GetCellActorUnit(work->graphic);
     palette = AppMenuCommon_GetTouchBarPaletteFile();
     chars = AppMenuCommon_GetTouchBarCharFile();
     cells = AppMenuCommon_GetTouchBarCellFile(2);
@@ -462,24 +470,24 @@ static void FMissionAppDraw_LoadCommonObjResources(FMissionApp *work, u32 vramTy
     GFL_ArcToolFree(arc);
 }
 
-static void FMissionAppDraw_InitObj(FMissionApp *work) {
-    CellActorUnit *unit = FMissionAppGraphic_GetCellActorUnit(work->graphic);
-    const FMissionAppDrawActorSetup *setups = sFMissionAppDrawActorSetups[work->mode];
+static void FunfestMissionAppDraw_InitObj(FunfestMissionApp *work) {
+    CellActorUnit *unit = FunfestMissionAppGraphic_GetCellActorUnit(work->graphic);
+    const FunfestMissionAppDrawActorSetup *setups = sFunfestMissionAppDrawActorSetups[work->mode];
 
-    FMissionAppDraw_LoadObjResources(work, CELL_ACTOR_VRAM_SUB, sFMissionAppDrawObjFiles);
-    FMissionAppDraw_LoadCommonObjResources(work, CELL_ACTOR_VRAM_MAIN);
-    FMissionAppDraw_AddActors(work, CELL_ACTOR_VRAM_SUB, setups, &sFMissionAppDrawUpperActorGroup);
-    FMissionAppDraw_AddActors(work, CELL_ACTOR_VRAM_MAIN, sFMissionAppDrawReturnActorSetups,
-                              &sFMissionAppDrawReturnActorGroup);
+    FunfestMissionAppDraw_LoadObjResources(work, CELL_ACTOR_VRAM_SUB, sFunfestMissionAppDrawObjFiles);
+    FunfestMissionAppDraw_LoadCommonObjResources(work, CELL_ACTOR_VRAM_MAIN);
+    FunfestMissionAppDraw_AddActors(work, CELL_ACTOR_VRAM_SUB, setups, &sFunfestMissionAppDrawUpperActorGroup);
+    FunfestMissionAppDraw_AddActors(work, CELL_ACTOR_VRAM_MAIN, sFunfestMissionAppDrawReturnActorSetups,
+                                    &sFunfestMissionAppDrawReturnActorGroup);
     if (work->mode == FUNFEST_MISSION_APP_MODE_RESULT) {
-        FMissionAppDraw_LoadObjResources(work, CELL_ACTOR_VRAM_MAIN, sFMissionAppDrawRecordObjFiles);
-        FMissionAppDraw_AddActors(work, CELL_ACTOR_VRAM_MAIN, sFMissionAppDrawActorSetups[2],
-                                  &sFMissionAppDrawRecordActorGroup);
+        FunfestMissionAppDraw_LoadObjResources(work, CELL_ACTOR_VRAM_MAIN, sFunfestMissionAppDrawRecordObjFiles);
+        FunfestMissionAppDraw_AddActors(work, CELL_ACTOR_VRAM_MAIN, sFunfestMissionAppDrawActorSetups[2],
+                                        &sFunfestMissionAppDrawRecordActorGroup);
     }
     GFL_NetSetIconScreen(FALSE, work->heapId);
 }
 
-static void FMissionAppDraw_FreeObj(FMissionApp *work) {
+static void FunfestMissionAppDraw_FreeObj(FunfestMissionApp *work) {
     int i;
 
     for (i = 0; i < FUNFEST_MISSION_APP_UPPER_ACTOR_COUNT; i++) {
@@ -511,7 +519,7 @@ static void FMissionAppDraw_FreeObj(FMissionApp *work) {
     }
 }
 
-void FMissionAppDraw_SetActorAnim(FMissionApp *work, int type, int index, u32 sequence) {
+void FunfestMissionAppDraw_SetActorAnim(FunfestMissionApp *work, int type, int index, u32 sequence) {
     if (type == FUNFEST_MISSION_APP_ACTOR_UPPER) {
         CellActor_SetSequence(work->upperActors[index], (u16)sequence);
         CellActor_SetAutoAnim(work->upperActors[index], TRUE);
@@ -524,7 +532,7 @@ void FMissionAppDraw_SetActorAnim(FMissionApp *work, int type, int index, u32 se
     }
 }
 
-void FMissionAppDraw_SetActorVisible(FMissionApp *work, int type, int index, BOOL visible) {
+void FunfestMissionAppDraw_SetActorVisible(FunfestMissionApp *work, int type, int index, BOOL visible) {
     if (type == FUNFEST_MISSION_APP_ACTOR_UPPER) {
         CellActor_SetVisible(work->upperActors[index], visible);
     } else if (type == FUNFEST_MISSION_APP_ACTOR_LOWER) {
@@ -534,7 +542,7 @@ void FMissionAppDraw_SetActorVisible(FMissionApp *work, int type, int index, BOO
     }
 }
 
-BOOL FMissionAppDraw_IsActorAnimActive(FMissionApp *work, int type, int index) {
+BOOL FunfestMissionAppDraw_IsActorAnimActive(FunfestMissionApp *work, int type, int index) {
     BOOL active = TRUE;
 
     if (type == FUNFEST_MISSION_APP_ACTOR_UPPER) {
@@ -553,7 +561,7 @@ BOOL FMissionAppDraw_IsActorAnimActive(FMissionApp *work, int type, int index) {
     return active;
 }
 
-void FMissionAppDraw_SetActorPalette(FMissionApp *work, int type, int index, u32 palette) {
+void FunfestMissionAppDraw_SetActorPalette(FunfestMissionApp *work, int type, int index, u32 palette) {
     if (type == FUNFEST_MISSION_APP_ACTOR_UPPER) {
         CellActor_SetPalette(work->upperActors[index], (u8)palette, 1);
     } else if (type == FUNFEST_MISSION_APP_ACTOR_LOWER) {
@@ -563,7 +571,8 @@ void FMissionAppDraw_SetActorPalette(FMissionApp *work, int type, int index, u32
     }
 }
 
-void FMissionAppDraw_SetNumber(FMissionApp *work, int type, int first, int number, int digits, BOOL pad, int x, int y) {
+void FunfestMissionAppDraw_SetNumber(FunfestMissionApp *work, int type, int first, int number, int digits, BOOL pad,
+                                     int x, int y) {
     int values[DIGIT_COUNT];
     CellActorPosition pos;
     int i;
@@ -596,7 +605,7 @@ void FMissionAppDraw_SetNumber(FMissionApp *work, int type, int first, int numbe
 
 // `first` is a long, the SDK's s32: MWCC then shares one `first * 4` among the position, the digit loops and the
 // colon, as the original does
-void FMissionAppDraw_SetTime(FMissionApp *work, int type, s32 first, int minutes, int seconds) {
+void FunfestMissionAppDraw_SetTime(FunfestMissionApp *work, int type, s32 first, int minutes, int seconds) {
     int values[4];
     CellActorPosition pos;
     int i;
@@ -641,20 +650,21 @@ void FMissionAppDraw_SetTime(FMissionApp *work, int type, s32 first, int minutes
     }
 }
 
-void FMissionAppDraw_SetLevelIcon(FMissionApp *work, int index) {
+void FunfestMissionAppDraw_SetLevelIcon(FunfestMissionApp *work, int index) {
     u32 level = work->param->missionConfig->info.level;
 
     CellActor_SetVisible(work->upperActors[index], TRUE);
-    FMissionAppDraw_SetActorAnim(work, FUNFEST_MISSION_APP_ACTOR_UPPER, index, sFMissionAppDrawLevelSequences[level]);
+    FunfestMissionAppDraw_SetActorAnim(work, FUNFEST_MISSION_APP_ACTOR_UPPER, index,
+                                       sFunfestMissionAppDrawLevelSequences[level]);
 }
 
-int FMissionAppDraw_CheckTouch(FMissionApp *work) {
-    return GFL_HIDGetTouchPressedRect(sFMissionAppDrawTouchRects);
+int FunfestMissionAppDraw_CheckTouch(FunfestMissionApp *work) {
+    return GFL_HIDGetTouchPressedRect(sFunfestMissionAppDrawTouchRects);
 }
 
 // Makes one of the result's messages, gives the player what it says, and starts printing it
 // Sets an item message's count and returns whether the item's name is to be plural
-static inline BOOL FMissionAppDraw_SetCountWord(FMissionApp *work, int count) {
+static inline BOOL FunfestMissionAppDraw_SetCountWord(FunfestMissionApp *work, int count) {
     BOOL plural = TRUE;
 
     WordSetNumber(work->wordSet, 2, count, 3, 0, TRUE);
@@ -664,7 +674,7 @@ static inline BOOL FMissionAppDraw_SetCountWord(FMissionApp *work, int count) {
     return plural;
 }
 
-static void FMissionAppDraw_StartMessage(FMissionApp *work, int window, int message) {
+static void FunfestMissionAppDraw_StartMessage(FunfestMissionApp *work, int window, int message) {
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
         work->stream = NULL;
@@ -682,14 +692,14 @@ static void FMissionAppDraw_StartMessage(FMissionApp *work, int window, int mess
 
         textCopy(playerInfo->name, name);
         GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
-        room = FMissionAppDraw_GetItemRoom(work, work->result.item);
+        room = FunfestMissionAppDraw_GetItemRoom(work, work->result.item);
         count = work->result.itemCount + work->result.bonusCount;
         if (count > room) {
             count = room;
         }
-        loadItemText(work->wordSet, 1, work->result.item, FMissionAppDraw_SetCountWord(work, count), FALSE);
+        loadItemText(work->wordSet, 1, work->result.item, FunfestMissionAppDraw_SetCountWord(work, count), FALSE);
         work->message = GFL_StringBufCreate(256, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppDrawMessages[message]);
+        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppDrawMessages[message]);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->message, format);
         GFL_StringBufFree(name);
         GFL_StringBufFree(format);
@@ -699,7 +709,7 @@ static void FMissionAppDraw_StartMessage(FMissionApp *work, int window, int mess
 
         loadItemsNameToStringBuffer(work->wordSet, 0, work->result.item);
         work->message = GFL_StringBufCreate(256, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppDrawMessages[message]);
+        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppDrawMessages[message]);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->message, format);
         GFL_StringBufFree(format);
     } else if (message == FUNFEST_MISSION_APP_MESSAGE_ITEM2) {
@@ -711,12 +721,12 @@ static void FMissionAppDraw_StartMessage(FMissionApp *work, int window, int mess
 
         textCopy(playerInfo->name, name);
         GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
-        room = FMissionAppDraw_GetItemRoom(work, work->result.item2);
+        room = FunfestMissionAppDraw_GetItemRoom(work, work->result.item2);
         count = work->result.item2Count;
         if (count > room) {
             count = room;
         }
-        loadItemText(work->wordSet, 1, work->result.item2, FMissionAppDraw_SetCountWord(work, count), FALSE);
+        loadItemText(work->wordSet, 1, work->result.item2, FunfestMissionAppDraw_SetCountWord(work, count), FALSE);
         work->message = GFL_StringBufCreate(256, work->heapId);
         format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Obtained);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->message, format);
@@ -741,34 +751,34 @@ static void FMissionAppDraw_StartMessage(FMissionApp *work, int window, int mess
         GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
         GFL_StringBufFree(name);
         side = GFL_MessageDataLoadStringBufferNew(
-            work->msgData[0], sFMissionAppDrawMessages[work->result.isBlack + FUNFEST_MISSION_APP_MESSAGE_WHITE]);
+            work->msgData[0], sFunfestMissionAppDrawMessages[work->result.isBlack + FUNFEST_MISSION_APP_MESSAGE_WHITE]);
         GFL_WordSetSetStringBuffer(work->wordSet, 1, side, 0, 1, 2);
         WordSetNumber(work->wordSet, 2, work->result.levels, 3, 0, TRUE);
         work->message = GFL_StringBufCreate(256, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppDrawMessages[message]);
+        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppDrawMessages[message]);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->message, format);
         GFL_StringBufFree(side);
         GFL_StringBufFree(format);
     } else if (message == FUNFEST_MISSION_APP_MESSAGE_LEVEL) {
         StrBuf *side = GFL_MessageDataLoadStringBufferNew(
-            work->msgData[0], sFMissionAppDrawMessages[work->result.isBlack + FUNFEST_MISSION_APP_MESSAGE_WHITE]);
+            work->msgData[0], sFunfestMissionAppDrawMessages[work->result.isBlack + FUNFEST_MISSION_APP_MESSAGE_WHITE]);
         StrBuf *format;
 
         GFL_WordSetSetStringBuffer(work->wordSet, 0, side, 0, 1, 2);
         WordSetNumber(work->wordSet, 1, work->result.levels, 3, 0, TRUE);
         work->message = GFL_StringBufCreate(256, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppDrawMessages[message]);
+        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppDrawMessages[message]);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->message, format);
         GFL_StringBufFree(side);
         GFL_StringBufFree(format);
     } else {
-        work->message = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppDrawMessages[message]);
+        work->message = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppDrawMessages[message]);
     }
     work->stream = PrintStream_Create(work->windows[window].window, 0, 0, work->message, work->font,
                                       TextSpeed_GetCurrentWait(), work->tcbManager, 4, work->heapId, 15);
 }
 
-BOOL FMissionAppDraw_UpdateMessage(FMissionApp *work) {
+BOOL FunfestMissionAppDraw_UpdateMessage(FunfestMissionApp *work) {
     if (work->stream == NULL) {
         return FALSE;
     }
@@ -779,7 +789,7 @@ BOOL FMissionAppDraw_UpdateMessage(FMissionApp *work) {
     return FALSE;
 }
 
-void FMissionAppDraw_ShowMessage(FMissionApp *work, int window, int message, BOOL stream) {
+void FunfestMissionAppDraw_ShowMessage(FunfestMissionApp *work, int window, int message, BOOL stream) {
     LoadSystemMessageBox(5, 1, 4, 0, work->heapId);
     BmpWindow_DrawFrame(work->windows[window].window, FALSE, 1, 4);
     BmpWindow_FlushMap(work->windows[window].window);
@@ -787,16 +797,17 @@ void FMissionAppDraw_ShowMessage(FMissionApp *work, int window, int message, BOO
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[window].window), 15);
     BmpWindow_FlushChar(work->windows[window].window);
     if (!stream) {
-        StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFMissionAppDrawMessages[message]);
+        StrBuf *stringBuffer =
+            GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppDrawMessages[message]);
 
-        FMissionAppDraw_Print(work, window, 120, 0, stringBuffer, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
+        FunfestMissionAppDraw_Print(work, window, 120, 0, stringBuffer, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
         GFL_StringBufFree(stringBuffer);
     } else {
-        FMissionAppDraw_StartMessage(work, window, message);
+        FunfestMissionAppDraw_StartMessage(work, window, message);
     }
 }
 
-int FMissionAppDraw_GetItemRoom(FMissionApp *work, u32 item) {
+int FunfestMissionAppDraw_GetItemRoom(FunfestMissionApp *work, u32 item) {
     if (item == 0) {
         return 0;
     }
@@ -804,7 +815,7 @@ int FMissionAppDraw_GetItemRoom(FMissionApp *work, u32 item) {
            BagSave_GetItemCountByID(GameData_GetBag(work->param->gameData), item, work->heapId);
 }
 
-void FMissionAppDraw_SetKeyCursor(FMissionApp *work, BOOL shown) {
+void FunfestMissionAppDraw_SetKeyCursor(FunfestMissionApp *work, BOOL shown) {
     if (shown == TRUE) {
         KeyCursor_Draw(work->keyCursor, BmpWindow_GetBitmap(work->windows[FUNFEST_MISSION_APP_WINDOW_MESSAGE].window),
                        15);

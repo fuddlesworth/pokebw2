@@ -23,9 +23,9 @@ Script_5:
     WorkAdd 0x8008, EVENT_WORK_0x4181
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 254, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 254, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush EVENT_WORK_0x4181
     VMStackPushConst 2
     VMStackCmp CMP_NE
@@ -46,9 +46,9 @@ Script_6:
     WorkAdd 0x8008, EVENT_WORK_0x4174
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 254, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 254, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush EVENT_WORK_0x4174
     VMStackPushConst 4
     VMStackCmp CMP_NE
@@ -70,18 +70,18 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "[f000]븉\u0001\u0001I remember...[f000]븁\u0000\nThis is the place where Anthea and\nConcordia took care of me as a human.[f000]븁\u0000\nThe Seven Sages all taught\nme many different things...[f000]븉\u0001\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10535_Text_RememberPlaceWhereAnthea, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10535_Text_RememberPlaceWhereAnthea, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_010D
 
 L_00F9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "[f000]븉\u0001\u0001I...want to see things no one can see.[f000]븉\u0001\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10535_Text_WantSeeThingsNo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10535_Text_WantSeeThingsNo, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_010D:
     FinishAllEvents
@@ -96,9 +96,9 @@ Script_4:
     WorkAdd 0x8008, EVENT_WORK_0x4195
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorMsg MSGFILE_SCRIPT, 0x8008, 254, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8008, 254, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMStackPush EVENT_WORK_0x4195
     VMStackPushConst 4
     VMStackCmp CMP_NE

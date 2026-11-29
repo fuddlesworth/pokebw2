@@ -24,12 +24,12 @@ L_004D:
     WorkAdd 0x8024, 5
 
 L_005F:
-    SystemMsg 0x8024, 2
+    SystemMessage 0x8024, 2
     RegisterAllowedSpecies 0x8022, 0x8023
     WorkSetConst 0x8024, 13
     WorkAdd 0x8024, 0x8023
-    SystemMsg 0x8024, 2
-    SystemMsgClose
+    SystemMessage 0x8024, 2
+    SystemMessageClose
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8022, 0
@@ -45,8 +45,8 @@ Script_2:
     RegisterAllowedSpecies 0x8025, 0x8026
     WorkSetConst 0x8027, 13
     WorkAdd 0x8027, 0x8026
-    SystemMsg 0x8027, 2
-    SystemMsgClose
+    SystemMessage 0x8027, 2
+    SystemMessageClose
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8025, 0

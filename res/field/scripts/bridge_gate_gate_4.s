@@ -18,9 +18,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "As its name suggests, Village Bridge\nis a bridge with a village on it![f000]븁\u0000\nThat's right! No matter what anyone\nelse says, that's what I think it is!"
-    ParentActorMsg MSGFILE_SCRIPT, BridgeGateGate4_Text_ItsNameSuggestsVillage, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate4_Text_ItsNameSuggestsVillage, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -30,9 +30,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Dark musicians of\nVillage Bridge aren't too bad..."
-    ParentActorMsg MSGFILE_SCRIPT, BridgeGateGate4_Text_DarkMusiciansVillageBridge, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate4_Text_DarkMusiciansVillageBridge, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

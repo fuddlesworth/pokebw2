@@ -25,9 +25,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm thinking about becoming\nLoblolly's apprentice!"
-    ParentActorMsg MSGFILE_SCRIPT, NacreneCity5_Text_ImThinkingAboutBecoming, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NacreneCity5_Text_ImThinkingAboutBecoming, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -37,9 +37,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Loblolly's furniture is the finest around!\nIt's like furniture out of a dream."
-    ParentActorMsg MSGFILE_SCRIPT, NacreneCity5_Text_LoblollysFurnitureFinestAround, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NacreneCity5_Text_LoblollysFurnitureFinestAround, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -49,9 +49,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "She said, even if I'm clumsy,\nif I keep at it, I can make furniture!"
-    ParentActorMsg MSGFILE_SCRIPT, NacreneCity5_Text_SheSaidEvenIf, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NacreneCity5_Text_SheSaidEvenIf, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -61,9 +61,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm surrounded by furniture I admire!\nNow THIS is a dream world!"
-    ParentActorMsg MSGFILE_SCRIPT, NacreneCity5_Text_ImSurroundedByFurniture, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, NacreneCity5_Text_ImSurroundedByFurniture, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

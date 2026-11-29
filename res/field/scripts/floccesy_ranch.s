@@ -9,8 +9,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Meet lots of Pokémon!\nFloccesy Ranch, just off Floccesy Town"
-    MsgPlaceSign FloccesyRanch_Text_MeetLotsPokemonFloccesy, 2
-    MsgPlaceSignClose
+    MessagePlaceSign FloccesyRanch_Text_MeetLotsPokemonFloccesy, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

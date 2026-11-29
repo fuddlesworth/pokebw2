@@ -12,9 +12,9 @@ Script_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Nothing happens!\nIt seems you can't go back until you win."
-    InfoMsg PokemonLeague3_Text_NothingHappensSeemsCant, 2
+    InfoMessage PokemonLeague3_Text_NothingHappensSeemsCant, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

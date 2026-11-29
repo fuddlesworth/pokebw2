@@ -100,7 +100,7 @@ L_0185:
 
 Script_2:
     ActorsPauseAll
-    Wbt_Create
+    WorldTournament_Create
     SetTournament 4
     SetStyle 0
     SetRound 2
@@ -121,7 +121,7 @@ Script_2:
 
 Script_3:
     ActorsPauseAll
-    Wbt_Create
+    WorldTournament_Create
     SetTournament 4
     SetStyle 0
     SetRound 3
@@ -160,10 +160,10 @@ L_0256:
     VMJumpIf CMP_STACK, L_0315
     GetOpponentObjCode EVENT_WORK_0x4020
     ActorNew 3, 15, 3, 251, 162, 0
-    ActorSetGPos 255, 42, 0, 15, 2
-    ActorCmdExec 251, Movement_0AD4
-    ActorCmdExec 255, Movement_0AD4
-    ActorCmdWait
+    ActorSetGPosition 255, 42, 0, 15, 2
+    ActorCommandExec 251, Movement_0AD4
+    ActorCommandExec 255, Movement_0AD4
+    ActorCommandWait
     ShowPortraits 3
     EvCameraInit
     EvCameraUnbind
@@ -174,13 +174,13 @@ L_0256:
     FadeWait
     WordSetPlayerName 1
     // "The Driftveil Tournament\nstarts now![f000]븁\u0000\nFirst-timer [f000]Ā\u0001\u0001 enters![f000]븁\u0000"
-    InfoMsg Global10665_Text_DriftveilTournamentStartsNow, 1
-    InfoMsgClose
-    ActorCmdExec 255, Movement_0ADC
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0AE4
+    InfoMessage Global10665_Text_DriftveilTournamentStartsNow, 1
+    InfoMessageClose
+    ActorCommandExec 255, Movement_0ADC
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0AE4
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 146
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     VMSleep 30
     VMJump L_037F
@@ -188,8 +188,8 @@ L_0256:
 L_0315:
     GetOpponentObjCode EVENT_WORK_0x4020
     ActorNew 3, 15, 3, 251, 162, 0
-    ActorCmdExec 251, Movement_0AD4
-    ActorCmdWait
+    ActorCommandExec 251, Movement_0AD4
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x4a5bf, 0xe7000, 1
@@ -197,10 +197,10 @@ L_0315:
     ShowPortraits 3
     FadeInBlack
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 48
-    ActorCmdExec 255, Movement_0A84
+    ActorCommandExec 255, Movement_0A84
     EvCameraWait
     FadeWait
-    ActorCmdWait
+    ActorCommandWait
     VMSleep 30
 
 L_037F:
@@ -211,10 +211,10 @@ L_037F:
     FadeEx 3, 16, 0, 2
     FadeExWait
     ShowOpponentLine7 1
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_0ADC
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0A8C
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_0ADC
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0A8C
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 78
     VMSleep 20
     FadeEx 3, 0, 16, 2
@@ -223,7 +223,7 @@ L_037F:
     VMSleep 50
     FadeEx 3, 16, 0, 2
     FadeExWait
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     MakeOpponentParty
     VMStackPush 0x8029
@@ -240,8 +240,8 @@ L_0436:
     WordSetOpponentName 0
     WordSetPlayerName 1
     // "The first round!\n[f000]Ā\u0001\u0000 vs. [f000]Ā\u0001\u0001.[f000]븁\u0000"
-    InfoMsg Global10665_Text_FirstRoundVs, 1
-    InfoMsgClose
+    InfoMessage Global10665_Text_FirstRoundVs, 1
+    InfoMessageClose
     SEPlay SEQ_SE_SW_WBT_16
     ShowPortraits 0
     VMSleep 29
@@ -250,11 +250,11 @@ L_0436:
     SEPlay SEQ_SE_SW_WBT_22
     VMSleep 30
     ShowOpponentLine 0, 251
-    ActorMsgClose
+    ActorMessageClose
     SEStop
-    ActorCmdExec 255, Movement_0B08
-    ActorCmdExec 251, Movement_0AFC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0B08
+    ActorCommandExec 251, Movement_0AFC
+    ActorCommandWait
     CallBattle 0x8027
     SEPlay SEQ_SE_SW_WBT_07
     ShowPortraits 3
@@ -271,7 +271,7 @@ L_0436:
     WordSetPlayerName 0
     SEPlay SEQ_SE_SW_WBT_02
     // "The winner of the first round is...\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    ScreamMsg Global10665_Text_WinnerFirstRound, 1
+    ScreamMessage Global10665_Text_WinnerFirstRound, 1
     VMStackPush 0x8029
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -283,13 +283,13 @@ L_0436:
     VMCall L_0DA8
 
 L_04F1:
-    InfoMsgClose
+    InfoMessageClose
     ShowOpponentLine 5, 251
-    ActorMsgClose
-    ActorCmdExec 251, Movement_0A9C
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0AA4
-    ActorCmdWait
+    ActorMessageClose
+    ActorCommandExec 251, Movement_0A9C
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0AA4
+    ActorCommandWait
     ActorDelete 251
     VMJump L_0539
 
@@ -297,12 +297,12 @@ L_0519:
     WordSetOpponentName 0
     SEPlay SEQ_SE_SW_WBT_02
     // "The winner of the first round is...\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    ScreamMsg Global10665_Text_WinnerFirstRound, 1
-    InfoMsgClose
+    ScreamMessage Global10665_Text_WinnerFirstRound, 1
+    InfoMessageClose
     ShowOpponentLine 6, 251
-    ActorMsgClose
-    ActorCmdExec 255, Movement_0AF4
-    ActorCmdWait
+    ActorMessageClose
+    ActorCommandExec 255, Movement_0AF4
+    ActorCommandWait
 
 L_0539:
     EvCameraEnd
@@ -310,8 +310,8 @@ L_0539:
 
 L_053D:
     // "Let's check out\nthe other matches![f000]븁\u0000\nTurn your attention to\nthe giant screen![f000]븁\u0000"
-    InfoMsg Global10665_Text_LetsCheckOutOther, 1
-    InfoMsgClose
+    InfoMessage Global10665_Text_LetsCheckOutOther, 1
+    InfoMessageClose
     FadeOutBlack
     SEPlay SEQ_SE_SW_WBT_20
     EvCameraMoveTo 3554, 0, 0xecf4c, 0x170000, 0x2a01f, 0x56000, 18
@@ -321,9 +321,9 @@ L_053D:
     SetRound 3
     GetOpponentObjCode EVENT_WORK_0x4020
     ActorNew 3, 15, 3, 251, 162, 0
-    ActorSetGPos 255, 31, 0, 15, 2
-    ActorCmdExec 251, Movement_0AD4
-    ActorCmdWait
+    ActorSetGPosition 255, 31, 0, 15, 2
+    ActorCommandExec 251, Movement_0AD4
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x4a5bf, 0xe7000, 1
@@ -332,12 +332,12 @@ L_053D:
     FadeInBlack
     SEPlay SEQ_SE_SW_WBT_02
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 30
-    ActorCmdExec 255, Movement_0AAC
+    ActorCommandExec 255, Movement_0AAC
     EvCameraWait
     FadeWait
     WorkSetConst 0x802c, 0
     VMCall L_0E8B
-    ActorCmdWait
+    ActorCommandWait
     VMSleep 30
     EvCameraMoveTo 3544, 0, 0xed000, 0x33000, 0x2001f, 0x108000, 60
     FadeEx 3, 0, 16, 2
@@ -346,11 +346,11 @@ L_053D:
     FadeEx 3, 16, 0, 2
     FadeExWait
     ShowOpponentLine7 1
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_0ADC
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_0ADC
+    ActorCommandWait
     SEPlay SEQ_SE_SW_WBT_07
-    ActorCmdExec 251, Movement_0AB4
+    ActorCommandExec 251, Movement_0AB4
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 78
     VMSleep 20
     FadeEx 3, 0, 16, 2
@@ -361,7 +361,7 @@ L_053D:
     FadeExWait
     WorkSetConst 0x802c, 1
     VMCall L_0E8B
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     MakeOpponentParty
     VMStackPush 0x8029
@@ -379,8 +379,8 @@ L_06BB:
     WordSetPlayerName 1
     VMSleep 30
     // "The second round!\n[f000]Ā\u0001\u0000 vs. [f000]Ā\u0001\u0001.[f000]븁\u0000"
-    InfoMsg Global10665_Text_SecondRoundVs, 1
-    InfoMsgClose
+    InfoMessage Global10665_Text_SecondRoundVs, 1
+    InfoMessageClose
     SEPlay SEQ_SE_SW_WBT_16
     ShowPortraits 0
     VMSleep 29
@@ -389,11 +389,11 @@ L_06BB:
     SEPlay SEQ_SE_SW_WBT_22
     VMSleep 30
     ShowOpponentLine 1, 251
-    ActorMsgClose
+    ActorMessageClose
     SEStop
-    ActorCmdExec 255, Movement_0B08
-    ActorCmdExec 251, Movement_0AFC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0B08
+    ActorCommandExec 251, Movement_0AFC
+    ActorCommandWait
     CallBattle 0x8027
     SEPlay SEQ_SE_SW_WBT_07
     ShowPortraits 3
@@ -411,7 +411,7 @@ L_06BB:
     WordSetPlayerName 0
     SEPlay SEQ_SE_SW_WBT_02
     // "The winner of the second round is...\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    ScreamMsg Global10665_Text_WinnerSecondRound, 1
+    ScreamMessage Global10665_Text_WinnerSecondRound, 1
     VMStackPush 0x8029
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -423,16 +423,16 @@ L_06BB:
     VMCall L_0DA8
 
 L_077E:
-    InfoMsgClose
+    InfoMessageClose
     SEPlay SEQ_SE_SW_WBT_17
     PlayCrowd 2
     VMSleep 60
     ShowOpponentLine 5, 251
-    ActorMsgClose
-    ActorCmdExec 251, Movement_0AC4
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0ACC
-    ActorCmdWait
+    ActorMessageClose
+    ActorCommandExec 251, Movement_0AC4
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0ACC
+    ActorCommandWait
     ActorDelete 251
     VMJump L_07DE
 
@@ -440,23 +440,23 @@ L_07B2:
     WordSetOpponentName 0
     SEPlay SEQ_SE_SW_WBT_02
     // "The winner of the second round is...\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    ScreamMsg Global10665_Text_WinnerSecondRound, 1
-    InfoMsgClose
+    ScreamMessage Global10665_Text_WinnerSecondRound, 1
+    InfoMessageClose
     SEPlay SEQ_SE_SW_WBT_17
     PlayCrowd 2
     VMSleep 60
     ShowOpponentLine 6, 251
-    ActorMsgClose
-    ActorCmdExec 255, Movement_0AF4
-    ActorCmdWait
+    ActorMessageClose
+    ActorCommandExec 255, Movement_0AF4
+    ActorCommandWait
 
 L_07DE:
     VMReturn
 
 L_07E0:
     // "Let's check out the other match\non the giant screen![f000]븁\u0000"
-    InfoMsg Global10665_Text_LetsCheckOutOther_2, 1
-    InfoMsgClose
+    InfoMessage Global10665_Text_LetsCheckOutOther_2, 1
+    InfoMessageClose
     FadeOutBlack
     SEPlay SEQ_SE_SW_WBT_20
     EvCameraMoveTo 3554, 0, 0xecf4c, 0x170000, 0x2a01f, 0x56000, 18
@@ -466,10 +466,10 @@ L_07E0:
     SetRound 4
     GetOpponentObjCode EVENT_WORK_0x4020
     ActorNew 3, 15, 3, 251, 162, 0
-    ActorSetGPos 255, 42, 0, 15, 2
-    ActorCmdExec 251, Movement_0AD4
-    ActorCmdExec 255, Movement_0AD4
-    ActorCmdWait
+    ActorSetGPosition 255, 42, 0, 15, 2
+    ActorCommandExec 251, Movement_0AD4
+    ActorCommandExec 255, Movement_0AD4
+    ActorCommandWait
     ShowPortraits 3
     SwitchLights 0, 1
     EvCameraInit
@@ -483,8 +483,8 @@ L_07E0:
     VMSleep 30
     VMCall L_16D1
     SEPlay SEQ_SE_SW_WBT_07
-    ActorCmdExec 255, Movement_0ADC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0ADC
+    ActorCommandWait
     SwitchLights 1, 1
     BGMChangeMap
     VMCall L_17EE
@@ -497,10 +497,10 @@ L_07E0:
 
 L_08B6:
     SEPlay SEQ_SE_SW_WBT_01
-    ActorCmdExec 255, Movement_0AE4
+    ActorCommandExec 255, Movement_0AE4
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 146
     VMCall L_0FEF
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     SEPlay SEQ_SE_SW_WBT_18
     PlayCrowd 1
@@ -508,8 +508,8 @@ L_08B6:
     GetTournament 0x8010
     SetTournamentNameWord 0, 0x8010
     // "[f000]Ļ\u0001\u0000!\nThe final round![f000]븀\u0000\nThe opponent is entering the arena![f000]븁\u0000"
-    InfoMsg Global10665_Text_FinalRoundOpponentEntering, 1
-    InfoMsgClose
+    InfoMessage Global10665_Text_FinalRoundOpponentEntering, 1
+    InfoMessageClose
     EvCameraMoveTo 3544, 0, 0xed000, 0x33000, 0x2001f, 0x108000, 60
     FadeEx 3, 0, 16, 2
     FadeExWait
@@ -520,9 +520,9 @@ L_08B6:
     FadeEx 3, 16, 0, 2
     FadeExWait
     ShowOpponentLine7 1
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_0ADC
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_0ADC
+    ActorCommandWait
     SwitchLights 1, 0
     VMCall L_17EE
     LoadPortraitScene 0x802a, 0
@@ -534,10 +534,10 @@ L_08B6:
 
 L_0979:
     SEPlay SEQ_SE_SW_WBT_01
-    ActorCmdExec 251, Movement_0AEC
+    ActorCommandExec 251, Movement_0AEC
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 146
     VMCall L_11FA
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     SEPlay SEQ_SE_SW_WBT_18
     PlayCrowd 0
@@ -557,8 +557,8 @@ L_09DE:
     WordSetOpponentName 0
     WordSetPlayerName 1
     // "The final round!\n[f000]Ā\u0001\u0000 vs. [f000]Ā\u0001\u0001.[f000]븁\u0000"
-    InfoMsg Global10665_Text_FinalRoundVs, 1
-    InfoMsgClose
+    InfoMessage Global10665_Text_FinalRoundVs, 1
+    InfoMessageClose
     SEPlay SEQ_SE_SW_WBT_16
     ShowPortraits 0
     VMSleep 29
@@ -567,11 +567,11 @@ L_09DE:
     SEPlay SEQ_SE_SW_WBT_22
     VMSleep 30
     ShowOpponentLine 2, 251
-    ActorMsgClose
+    ActorMessageClose
     SEStop
-    ActorCmdExec 255, Movement_0B08
-    ActorCmdExec 251, Movement_0AFC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0B08
+    ActorCommandExec 251, Movement_0AFC
+    ActorCommandWait
     SEPlay SEQ_SE_SW_WBT_19
     PlayCrowd 3
     VMSleep 30
@@ -667,8 +667,8 @@ Movement_0B08:
 
 L_0B14:
     // "The winner is...[f000]븁\u0000"
-    InfoMsg Global10665_Text_Winner, 1
-    InfoMsgClose
+    InfoMessage Global10665_Text_Winner, 1
+    InfoMessageClose
     VMSleep 30
     VMStackPush 0x8027
     VMStackPushConst 1
@@ -698,11 +698,11 @@ L_0B63:
     SEPlay SEQ_SE_SW_WBT_07
     SEPlay SEQ_SE_SW_WBT_03
     // "[f000]Ā\u0001\u0000!"
-    ScreamMsg Global10665_Text_Empty, 1
+    ScreamMessage Global10665_Text_Empty, 1
     BGMPlay SEQ_BGM_WBT_FANFARE
     VMSleep 120
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     VMStackPush 0x8027
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -714,12 +714,12 @@ L_0BA1:
     ShowOpponentLine 6, 251
 
 L_0BA7:
-    ActorMsgClose
+    ActorMessageClose
     GetTournament 0x8010
     SetTournamentNameWord 0, 0x8010
     // "This concludes the\n[f000]Ļ\u0001\u0000![f000]븀\u0000\nSee you in the next tournament![f000]븁\u0000"
-    InfoMsg Global10665_Text_ConcludesSeeNextTournament, 1
-    InfoMsgClose
+    InfoMessage Global10665_Text_ConcludesSeeNextTournament, 1
+    InfoMessageClose
     VMSleep 60
     VMReturn
     WorkSetConst 0x802d, 0
@@ -731,10 +731,10 @@ L_0BA7:
 L_0BDD:
     ResetPicks_1031
     // "How strong are your Pokémon\nwhen they face your own party?[f000]븁\u0000\nLet's mix them![f000]븁\u0000"
-    ScreamMsg Global10665_Text_HowStrongPokemonWhen, 1
+    ScreamMessage Global10665_Text_HowStrongPokemonWhen, 1
     SEPlay SEQ_SE_SW_WBT_01
     VMSleep 30
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8030, 0
     WorkSetConst 0x8031, 2
     VMCall L_0C3C
@@ -744,10 +744,10 @@ L_0BDD:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C38
     // "Let's swap another Pokémon![f000]븁\u0000"
-    ScreamMsg Global10665_Text_LetsSwapAnotherPokemon, 1
+    ScreamMessage Global10665_Text_LetsSwapAnotherPokemon, 1
     SEPlay SEQ_SE_SW_WBT_01
     VMSleep 30
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8030, 1
     WorkSetConst 0x8031, 3
     VMCall L_0C3C
@@ -761,7 +761,7 @@ L_0C3C:
     WordSetOpponentName 0
     WordSetPickSpecies 1, 0x8030
     // "[f000]Ā\u0001\u0000 chose\n[f000]ā\u0001\u0001.[f000]븁\u0000"
-    SystemMsg Global10665_Text_Chose, 1
+    SystemMessage Global10665_Text_Chose, 1
     WorkSetConst 0x802d, 1
 
 L_0C54:
@@ -771,7 +771,7 @@ L_0C54:
     VMJumpIf CMP_STACK, L_0CE9
     ShowPartyList
     // "Select one Pokémon\nfrom the opponent's party."
-    SystemMsg Global10665_Text_SelectOnePokemonFrom, 1
+    SystemMessage Global10665_Text_SelectOnePokemonFrom, 1
     ListMenuAnchorTopRight 31, 7, 0, 0, 32815
     ListPartyPokemon
     ListMenuShow
@@ -786,8 +786,8 @@ L_0C54:
     SetPick 0x8031, 0x802f
     WordSetPickSpecies 0, 0x8031
     // "Are you OK with [f000]ā\u0001\u0000?"
-    SystemMsg Global10665_Text_Ok, 1
-    YesNoWin 0x8010
+    SystemMessage Global10665_Text_Ok, 1
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -803,36 +803,36 @@ L_0CD7:
 
 L_0CDD:
     // "You've selected\nthat Pokémon already.[f000]븁\u0000"
-    SystemMsg Global10665_Text_YouveSelectedPokemonAlready, 1
+    SystemMessage Global10665_Text_YouveSelectedPokemonAlready, 1
 
 L_0CE3:
     VMJump L_0C54
 
 L_0CE9:
-    SystemMsgClose
+    SystemMessageClose
     // "Let's mix them![f000]븁\u0000"
-    ScreamMsg Global10665_Text_LetsMixThem, 1
-    MsgWinCloseAll
-    ActorCmdExec 251, Movement_0D80
-    ActorCmdExec 255, Movement_0D78
-    ActorCmdWait
+    ScreamMessage Global10665_Text_LetsMixThem, 1
+    MessageWindowCloseAll
+    ActorCommandExec 251, Movement_0D80
+    ActorCommandExec 255, Movement_0D78
+    ActorCommandWait
     WordSetPickSpecies 0, 0x8030
-    MultiMsg 56, 3, 3, 1
+    MultiMessage 56, 3, 3, 1
     WordSetPickSpecies 0, 0x8031
-    MultiMsg 56, 19, 16, 2
+    MultiMessage 56, 19, 16, 2
     VMSleep 60
-    MsgWinCloseNo 1
-    MsgWinCloseNo 2
-    ActorCmdExec 251, Movement_0D98
-    ActorCmdExec 255, Movement_0D88
-    ActorCmdWait
+    MessageWindowCloseNumber 1
+    MessageWindowCloseNumber 2
+    ActorCommandExec 251, Movement_0D98
+    ActorCommandExec 255, Movement_0D88
+    ActorCommandWait
     WordSetPlayerName 0
     WordSetPickSpecies 1, 0x8030
     WordSetOpponentName 2
     WordSetPickSpecies 3, 0x8031
     // "[f000]ā\u0001\u0001 from [f000]Ā\u0001\u0000's party\nand [f000]ā\u0001\u0003 from [f000]Ā\u0001\u0002's party[f000]븀\u0000\nhave been swapped.[f000]븁\u0000"
-    SystemMsg Global10665_Text_FromSPartyFrom, 1
-    SystemMsgClose
+    SystemMessage Global10665_Text_FromSPartyFrom, 1
+    SystemMessageClose
     VMReturn
     .byte 0x28
     .byte 0x00
@@ -891,7 +891,7 @@ L_0DA8:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DCA
     // "In this tough tournament, where\neverybody is expected to face a[f000]븀\u0000\ntough road, we just witnessed a[f000]븀\u0000\ntotal victory! Great![f000]븁\u0000"
-    ScreamMsg Global10665_Text_ToughTournamentWhereEverybody, 1
+    ScreamMessage Global10665_Text_ToughTournamentWhereEverybody, 1
     VMJump L_0DFB
 
 L_0DCA:
@@ -901,13 +901,13 @@ L_0DCA:
     VMJumpIf CMP_STACK, L_0DEF
     WordSetNumber 0, 0x8010, 1
     // "[f000]Ȁ\u0001\u0000 Pokémon left![f000]븁\u0000\nCan we still call this raw power?[f000]븁\u0000"
-    ScreamMsg Global10665_Text_PokemonLeftCanWe, 1
+    ScreamMessage Global10665_Text_PokemonLeftCanWe, 1
     VMJump L_0DFB
 
 L_0DEF:
     WordSetNumber 0, 0x8010, 1
     // "Is this what they call raw power?\nA great victory with [f000]Ȁ\u0001\u0000 Pokémon left![f000]븁\u0000"
-    ScreamMsg Global10665_Text_WhatTheyCallRaw, 1
+    ScreamMessage Global10665_Text_WhatTheyCallRaw, 1
 
 L_0DFB:
     VMReturn
@@ -1038,14 +1038,14 @@ L_0FBB:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FD6
-    MsgWinCloseNo 1
+    MessageWindowCloseNumber 1
 
 L_0FD6:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FED
-    MsgWinCloseNo 2
+    MessageWindowCloseNumber 2
 
 L_0FED:
     VMReturn
@@ -1083,7 +1083,7 @@ L_106E:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1085
-    MsgWinCloseNo 1
+    MessageWindowCloseNumber 1
 
 L_1085:
     VMSleep 20
@@ -1104,7 +1104,7 @@ L_10C4:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_10DB
-    MsgWinCloseNo 2
+    MessageWindowCloseNumber 2
 
 L_10DB:
     VMSleep 20
@@ -1125,7 +1125,7 @@ L_111A:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1131
-    MsgWinCloseNo 3
+    MessageWindowCloseNumber 3
 
 L_1131:
     VMSleep 20
@@ -1146,7 +1146,7 @@ L_1170:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1187
-    MsgWinCloseNo 4
+    MessageWindowCloseNumber 4
 
 L_1187:
     VMSleep 20
@@ -1167,7 +1167,7 @@ L_11C6:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11DD
-    MsgWinCloseNo 5
+    MessageWindowCloseNumber 5
 
 L_11DD:
     VMSleep 20
@@ -1175,7 +1175,7 @@ L_11DD:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11F8
-    MsgWinCloseNo 6
+    MessageWindowCloseNumber 6
 
 L_11F8:
     VMReturn
@@ -1213,7 +1213,7 @@ L_1279:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1290
-    MsgWinCloseNo 1
+    MessageWindowCloseNumber 1
 
 L_1290:
     VMSleep 20
@@ -1234,7 +1234,7 @@ L_12CF:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12E6
-    MsgWinCloseNo 2
+    MessageWindowCloseNumber 2
 
 L_12E6:
     VMSleep 20
@@ -1255,7 +1255,7 @@ L_1325:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_133C
-    MsgWinCloseNo 3
+    MessageWindowCloseNumber 3
 
 L_133C:
     VMSleep 20
@@ -1276,7 +1276,7 @@ L_137B:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1392
-    MsgWinCloseNo 4
+    MessageWindowCloseNumber 4
 
 L_1392:
     VMSleep 20
@@ -1297,7 +1297,7 @@ L_13D1:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_13E8
-    MsgWinCloseNo 5
+    MessageWindowCloseNumber 5
 
 L_13E8:
     VMSleep 20
@@ -1305,7 +1305,7 @@ L_13E8:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1403
-    MsgWinCloseNo 6
+    MessageWindowCloseNumber 6
 
 L_1403:
     VMReturn
@@ -1317,7 +1317,7 @@ L_1405:
     VMJump L_142E
 
 L_141E:
-    MultiMsg 11, 0x8024, 0x8025, 0x8026
+    MultiMessage 11, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_142E:
@@ -1326,7 +1326,7 @@ L_142E:
     VMJump L_1451
 
 L_1441:
-    MultiMsg 12, 0x8024, 0x8025, 0x8026
+    MultiMessage 12, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_1451:
@@ -1335,7 +1335,7 @@ L_1451:
     VMJump L_1474
 
 L_1464:
-    MultiMsg 13, 0x8024, 0x8025, 0x8026
+    MultiMessage 13, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_1474:
@@ -1344,7 +1344,7 @@ L_1474:
     VMJump L_1497
 
 L_1487:
-    MultiMsg 14, 0x8024, 0x8025, 0x8026
+    MultiMessage 14, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_1497:
@@ -1353,7 +1353,7 @@ L_1497:
     VMJump L_14BA
 
 L_14AA:
-    MultiMsg 15, 0x8024, 0x8025, 0x8026
+    MultiMessage 15, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_14BA:
@@ -1362,7 +1362,7 @@ L_14BA:
     VMJump L_14DD
 
 L_14CD:
-    MultiMsg 16, 0x8024, 0x8025, 0x8026
+    MultiMessage 16, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_14DD:
@@ -1371,7 +1371,7 @@ L_14DD:
     VMJump L_1500
 
 L_14F0:
-    MultiMsg 17, 0x8024, 0x8025, 0x8026
+    MultiMessage 17, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_1500:
@@ -1380,7 +1380,7 @@ L_1500:
     VMJump L_1523
 
 L_1513:
-    MultiMsg 18, 0x8024, 0x8025, 0x8026
+    MultiMessage 18, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_1523:
@@ -1389,7 +1389,7 @@ L_1523:
     VMJump L_1546
 
 L_1536:
-    MultiMsg 19, 0x8024, 0x8025, 0x8026
+    MultiMessage 19, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_1546:
@@ -1398,7 +1398,7 @@ L_1546:
     VMJump L_1569
 
 L_1559:
-    MultiMsg 20, 0x8024, 0x8025, 0x8026
+    MultiMessage 20, 0x8024, 0x8025, 0x8026
     VMJump L_1569
 
 L_1569:
@@ -1411,7 +1411,7 @@ L_156B:
     VMJump L_1594
 
 L_1584:
-    MultiMsg 21, 0x8024, 0x8025, 0x8026
+    MultiMessage 21, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_1594:
@@ -1420,7 +1420,7 @@ L_1594:
     VMJump L_15B7
 
 L_15A7:
-    MultiMsg 22, 0x8024, 0x8025, 0x8026
+    MultiMessage 22, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_15B7:
@@ -1429,7 +1429,7 @@ L_15B7:
     VMJump L_15DA
 
 L_15CA:
-    MultiMsg 23, 0x8024, 0x8025, 0x8026
+    MultiMessage 23, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_15DA:
@@ -1438,7 +1438,7 @@ L_15DA:
     VMJump L_15FD
 
 L_15ED:
-    MultiMsg 24, 0x8024, 0x8025, 0x8026
+    MultiMessage 24, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_15FD:
@@ -1447,7 +1447,7 @@ L_15FD:
     VMJump L_1620
 
 L_1610:
-    MultiMsg 25, 0x8024, 0x8025, 0x8026
+    MultiMessage 25, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_1620:
@@ -1456,7 +1456,7 @@ L_1620:
     VMJump L_1643
 
 L_1633:
-    MultiMsg 26, 0x8024, 0x8025, 0x8026
+    MultiMessage 26, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_1643:
@@ -1465,7 +1465,7 @@ L_1643:
     VMJump L_1666
 
 L_1656:
-    MultiMsg 27, 0x8024, 0x8025, 0x8026
+    MultiMessage 27, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_1666:
@@ -1474,7 +1474,7 @@ L_1666:
     VMJump L_1689
 
 L_1679:
-    MultiMsg 28, 0x8024, 0x8025, 0x8026
+    MultiMessage 28, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_1689:
@@ -1483,7 +1483,7 @@ L_1689:
     VMJump L_16AC
 
 L_169C:
-    MultiMsg 29, 0x8024, 0x8025, 0x8026
+    MultiMessage 29, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_16AC:
@@ -1492,7 +1492,7 @@ L_16AC:
     VMJump L_16CF
 
 L_16BF:
-    MultiMsg 30, 0x8024, 0x8025, 0x8026
+    MultiMessage 30, 0x8024, 0x8025, 0x8026
     VMJump L_16CF
 
 L_16CF:
@@ -1506,7 +1506,7 @@ L_16D1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_16FA
     // "It comes down to this match!\n[f000]Ā\u0001\u0000 enters![f000]븀\u0000\nThis would be the first title win![f000]븁\u0000"
-    InfoMsg Global10665_Text_ComesDownMatchEnters, 1
+    InfoMessage Global10665_Text_ComesDownMatchEnters, 1
     VMJump L_17EA
 
 L_16FA:
@@ -1515,7 +1515,7 @@ L_16FA:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1718
     // "There are two groups who participate\nin this tournament...[f000]븀\u0000\nThe ones who've won and those[f000]븀\u0000\nwho haven't.[f000]븁\u0000\nHere comes someone who has!\n[f000]Ā\u0001\u0000 enters![f000]븁\u0000"
-    InfoMsg Global10665_Text_ThereTwoGroupsWho, 1
+    InfoMessage Global10665_Text_ThereTwoGroupsWho, 1
     VMJump L_17EA
 
 L_1718:
@@ -1524,7 +1524,7 @@ L_1718:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1736
     // "This Trainer has achieved over\n100 victories![f000]븁\u0000\nBut the pursuit for true strength\nbeyond mere numbers continues![f000]븁\u0000\nI present you [f000]Ā\u0001\u0000![f000]븁\u0000"
-    InfoMsg Global10665_Text_TrainerHasAchievedOver, 1
+    InfoMessage Global10665_Text_TrainerHasAchievedOver, 1
     VMJump L_17EA
 
 L_1736:
@@ -1533,7 +1533,7 @@ L_1736:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1754
     // "The one who tasted many victories\nand witnessed many lose their battles.[f000]븁\u0000\nWhat is going through the mind of\nthis amazing Trainer?[f000]븀\u0000\n[f000]Ā\u0001\u0000 enters![f000]븁\u0000"
-    InfoMsg Global10665_Text_OneWhoTastedMany, 1
+    InfoMessage Global10665_Text_OneWhoTastedMany, 1
     VMJump L_17EA
 
 L_1754:
@@ -1542,7 +1542,7 @@ L_1754:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1772
     // "Call down a storm!\nGenerate a cyclone![f000]븁\u0000\nHere comes the highflyer of\nthis tournament![f000]븀\u0000\n[f000]Ā\u0001\u0000![f000]븀\u0000\nYou are the eye of the typhoon![f000]븁\u0000"
-    InfoMsg Global10665_Text_CallDownStormGenerate, 1
+    InfoMessage Global10665_Text_CallDownStormGenerate, 1
     VMJump L_17EA
 
 L_1772:
@@ -1551,7 +1551,7 @@ L_1772:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1790
     // "This Trainer makes the crowds go\nmad with excitement simply by[f000]븀\u0000\nparticipating in a tournament![f000]븁\u0000\n[f000]Ā\u0001\u0000 makes\na dramatic appearance![f000]븁\u0000"
-    InfoMsg Global10665_Text_TrainerMakesCrowdsGo, 1
+    InfoMessage Global10665_Text_TrainerMakesCrowdsGo, 1
     VMJump L_17EA
 
 L_1790:
@@ -1560,7 +1560,7 @@ L_1790:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_17AE
     // "We need both hands to count\nhow many times this Trainer has won[f000]븀\u0000\nthe tournament![f000]븁\u0000\nStarting to have the presence of\na winner, I should say![f000]븀\u0000\nCome on down! [f000]Ā\u0001\u0000![f000]븁\u0000"
-    InfoMsg Global10665_Text_WeNeedBothHands, 1
+    InfoMessage Global10665_Text_WeNeedBothHands, 1
     VMJump L_17EA
 
 L_17AE:
@@ -1569,7 +1569,7 @@ L_17AE:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_17CC
     // "Recently winning a few times,\nthis Trainer is becoming popular[f000]븀\u0000\naround Driftveil City![f000]븀\u0000\nHere comes our [f000]Ā\u0001\u0000![f000]븁\u0000"
-    InfoMsg Global10665_Text_RecentlyWinningFewTimes, 1
+    InfoMessage Global10665_Text_RecentlyWinningFewTimes, 1
     VMJump L_17EA
 
 L_17CC:
@@ -1578,11 +1578,11 @@ L_17CC:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_17EA
     // "Go all out![f000]븁\u0000\nGet another win,\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    InfoMsg Global10665_Text_GoAllOutGet, 1
+    InfoMessage Global10665_Text_GoAllOutGet, 1
     VMJump L_17EA
 
 L_17EA:
-    InfoMsgClose
+    InfoMessageClose
     VMReturn
 
 L_17EE:

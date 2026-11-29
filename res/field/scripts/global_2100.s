@@ -290,11 +290,11 @@ L_03A8:
 L_03CB:
     WordSetPlayerName 0
     // "Great to see you, [f000]Ā\u0001\u0000!\nYou want the usual, right?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_GreatSeeWantUsual, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_GreatSeeWantUsual, 0, 0
 
 L_03D8:
-    YesNoWin 0x8022
-    ActorMsgClose
+    YesNoWindow 0x8022
+    ActorMessageClose
     VMStackPush 0x8022
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -307,22 +307,22 @@ L_03D8:
 
 L_040A:
     PlayerSetSpecialSequence 64
-    ActorCmdExec 255, Movement_05A0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_05A0
+    ActorCommandWait
     PlayerSetSpecialSequence 8
-    ActorCmdExec 255, Movement_05A8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_05A8
+    ActorCommandWait
     // "OK, I'll take your Pokémon for\na few seconds."
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_OkIllTakePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_OkIllTakePokemon, 0, 0
     VMCall L_0625
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     RecordAdd 11, 1
-    ActorMsgClose
+    ActorMessageClose
     PlayerSetSpecialSequence 64
-    ActorCmdExec 255, Movement_05B0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_05B0
+    ActorCommandWait
     PlayerSetSpecialSequence 8
-    PokePartyCheckPokerus 0x8020
+    PokemonPartyCheckPokerus 0x8020
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -333,14 +333,14 @@ L_040A:
     VMJumpIf CMP_STACK, L_0491
     FlagSet EVENT_FLAG_0x0065
     // "Oh... It looks like your Pokémon may be\ninfected with the Pokérus.[f000]븁\u0000\nLittle is known about the Pokérus,\nexcept that it is a microscopic life-form[f000]븀\u0000\nthat attaches to Pokémon.[f000]븁\u0000\nWhile infected, Pokémon are said to\ngrow exceptionally well."
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_OhLooksLikePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_OhLooksLikePokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_04A1
 
 L_0491:
     // "Thank you for waiting.[f000]븁\u0000\nWe've restored your Pokémon\nto full health.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_ThankWaitingWeveRestored, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_ThankWaitingWeveRestored, 0, 0
     VMCall L_0578
 
 L_04A1:
@@ -371,7 +371,7 @@ L_04E3:
 
 L_0500:
     // "Good morning! Welcome to\nthe Pokémon Center.[f000]븁\u0000\nWe restore your tired Pokémon\nto full health.[f000]븁\u0000\nWould you like to rest your Pokémon?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_GoodMorningWelcomePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_GoodMorningWelcomePokemon, 0, 0
     VMJump L_0570
 
 L_0510:
@@ -381,7 +381,7 @@ L_0510:
 
 L_0523:
     // "Hello, and welcome to\nthe Pokémon Center.[f000]븁\u0000\nWe restore your tired Pokémon\nto full health.[f000]븁\u0000\nWould you like to rest your Pokémon?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_HelloWelcomePokemonCenter_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_HelloWelcomePokemonCenter_2, 0, 0
     VMJump L_0570
 
 L_0533:
@@ -395,7 +395,7 @@ L_0533:
 
 L_0560:
     // "Hello, and welcome to\nthe Pokémon Center.[f000]븁\u0000\nWe restore your tired Pokémon\nto full health.[f000]븁\u0000\nWould you like to rest your Pokémon?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_HelloWelcomePokemonCenter, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_HelloWelcomePokemonCenter, 0, 0
     VMJump L_0570
 
 L_0570:
@@ -403,12 +403,12 @@ L_0570:
     VMReturn
 
 L_0578:
-    ActorCmdExec 0x8011, Movement_0594
-    ActorCmdWait
+    ActorCommandExec 0x8011, Movement_0594
+    ActorCommandWait
     // "We hope to see you again!"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_WeHopeSeeAgain, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_WeHopeSeeAgain, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     .balign 4, 0
 
@@ -431,13 +431,13 @@ Movement_05B0:
 
 L_05B8:
     // "Hello, and welcome to\nthe Pokémon Center.[f000]븁\u0000\nWe restore your tired Pokémon\nto full health.[f000]븁\u0000\nWould you like to...[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_HelloWelcomePokemonCenter_3, 0, 0
-    ActorCmdExec 0x8011, Movement_05E0
-    ActorCmdWait
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_HelloWelcomePokemonCenter_3, 0, 0
+    ActorCommandExec 0x8011, Movement_05E0
+    ActorCommandWait
+    ActorMessageClose
     WordSetPlayerName 0
     // "Th-that Trainer Card!\nThat wonderful shade! That sparkle![f000]븁\u0000\nI've seen several Trainers with\nSilver Trainer Cards already...[f000]븁\u0000\nBut you're the first to top them all with\nthat impressive Trainer Card.[f000]븁\u0000\nOh, [f000]Ā\u0001\u0000, may I please heal\nyour Pokémon?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_ThTrainerCardWonderful, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_ThTrainerCardWonderful, 0, 0
     VMReturn
     .balign 4, 0
 
@@ -447,31 +447,31 @@ Movement_05E0:
 
 L_05E8:
     // "Welcome to the Pokémon Center.[f000]븁\u0000\nHey! Is today your birthday?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_WelcomePokemonCenterHey, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_WelcomePokemonCenterHey, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0619
     // "Happy birthday![f000]븁\u0000\nPlease keep visiting the Pokémon Center\nfor many years to come.[f000]븁\u0000\nNow, would you like to rest\nyour Pokémon?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_HappyBirthdayPleaseKeep, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_HappyBirthdayPleaseKeep, 0, 0
     VMJump L_0623
 
 L_0619:
     // "It isn't? Oh, I must have been confused.[f000]븁\u0000\nWould you like to rest your Pokémon?"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_IsntOhMustHave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_IsntOhMustHave, 0, 0
 
 L_0623:
     VMReturn
 
 L_0625:
     WorkSetConst 0x8029, 0
-    ActorCmdExec 0x8011, Movement_0654
-    ActorCmdWait
-    PokePartyGetCount 0x8029, 1
+    ActorCommandExec 0x8011, Movement_0654
+    ActorCommandWait
+    PokemonPartyGetCount 0x8029, 1
     PokecenPlayHealingSequence 0x8029
-    ActorCmdExec 0x8011, Movement_065C
-    ActorCmdWait
+    ActorCommandExec 0x8011, Movement_065C
+    ActorCommandWait
     VMReturn
     .byte 0x28
     .byte 0x00
@@ -499,7 +499,7 @@ Script_2:
     FlagGet EVENT_FLAG_0x006a, 0x802a
     WorkSetConst 0x802b, 0
     WorkSetConst 0x802c, 0
-    PokePartyGetCount 0x802d, 4
+    PokemonPartyGetCount 0x802d, 4
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     VMStackPush 0x802a
@@ -507,7 +507,7 @@ Script_2:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_06C1
     // "I am sorry...\nYou can't enter the Union Room yet.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_AmSorryCantEnter, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_AmSorryCantEnter, 0x8011, 4, 0
 
 L_06C1:
     VMStackPush 0x802d
@@ -515,7 +515,7 @@ L_06C1:
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_06E0
     // "You have at least one Pokémon\nthat can't be taken in.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_HaveLeastOnePokemon, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_HaveLeastOnePokemon, 0x8011, 4, 0
 
 L_06E0:
     VMStackPush 0x802a
@@ -527,7 +527,7 @@ L_06E0:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0797
     // "Welcome to the Pokémon Wireless\nClub Union Room.[f000]븁\u0000\nYou may interact directly with\nmany Trainers here.[f000]븁\u0000\nWould you like to enter the room?"
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_WelcomePokemonWirelessClub, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_WelcomePokemonWirelessClub, 0x8011, 4, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32814
     ListMenuAdd 18, 65535, 18
     ListMenuAdd 20, 65535, 20
@@ -566,8 +566,8 @@ L_0797:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07D3
     // "The Trainers in the Union Room\nwill be those players around you[f000]븀\u0000\nwho have also entered the room.[f000]븁\u0000\nYou may trade your Pokémon here\nor have battles for two or four.[f000]븁\u0000\nAlso, you may exchange Eggs\nor draw pictures with other players.[f000]븁\u0000\nYou may also chat with other\nplayers in the room.[f000]븁\u0000\nOr you may locate friends in the room\nby touching their spoken words.[f000]븁\u0000\nWould you like to enter the room?"
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_TrainersUnionRoomWill, 0x8011, 4, 0
-    YesNoWin 0x802e
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_TrainersUnionRoomWill, 0x8011, 4, 0
+    YesNoWindow 0x802e
     VMStackPush 0x802e
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -584,7 +584,7 @@ L_07D3:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0809
-    ActorMsgClose
+    ActorMessageClose
     RTCallGlobal 2005
     WorkSetConst 0x802b, 0
 
@@ -600,7 +600,7 @@ L_0809:
     VMJumpIf CMP_STACK, L_0846
     WordSetTrainerClassName 0, 0x8009
     // "Wait, Trainer![f000]븁\u0000\nYour title on your Trainer Card\nis still just “Pokémon Trainer,\" isn't it?[f000]븁\u0000\nIf you change your title, you can easily\nproject your image to others when you[f000]븀\u0000\ngreet them in the Union Room.[f000]븁\u0000\nLet's see...\nHow about [f000]Ď\u0001\u0000?[f000]븀\u0000\nWhat do you think?[f000]븁\u0000\nThat is the impression I got from you.\nFirst, let's change your title.[f000]븁\u0000\nIf you don't like the new one, you can\nchange it by selecting your Trainer Card.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_WaitTrainerTitleTrainer, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_WaitTrainerTitleTrainer, 0x8011, 4, 0
 
 L_0846:
     VMStackPush 0x802b
@@ -608,8 +608,8 @@ L_0846:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0882
     // "DS Wireless Communications\nwill be launched."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_DsWirelessCommunicationsWill, 0x8011, 4, 0
-    YesNoWin 0x802e
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_DsWirelessCommunicationsWill, 0x8011, 4, 0
+    YesNoWindow 0x802e
     VMStackPush 0x802e
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -621,7 +621,7 @@ L_0882:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08EA
-    ActorMsgClose
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     VMStackPush 0x8002
@@ -673,10 +673,10 @@ L_0947:
     JoinAvenueRecordActivity 16
     FunfestBGMReturn
     // "I hope you enjoy your time in\nthe Union Room.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_HopeEnjoyTimeUnion, 0x8011, 4, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_HopeEnjoyTimeUnion, 0x8011, 4, 0
+    ActorMessageClose
     VMCall L_09CD
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     FieldSetNextZoneHere
     FlagSet EVENT_FLAG_CONTINUE_SCRIPT
     MapChangeUnionRoom
@@ -687,9 +687,9 @@ L_097E:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_09A1
     // "Please do visit again."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_PleaseVisitAgain, 0x8011, 4, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_PleaseVisitAgain, 0x8011, 4, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_09A1:
     WorkSetConst 0x802e, 0
@@ -711,31 +711,31 @@ L_09CD:
     WorkSetConst 0x8031, 0
     WorkSetConst 0x8032, 0
     WorkSetConst EVENT_WORK_CONTINUE_SCRIPT, 1
-    PlayerGetGPos 0x802f, 0x8030
+    PlayerGetGPosition 0x802f, 0x8030
     WorkSub 0x8030, 3
-    BMCreateHandleByGPos 0x8031, 5, 0x802f, 0x8030
-    ActorCmdExec 0x8011, Movement_0A94
+    BMCreateHandleByGPosition 0x8031, 5, 0x802f, 0x8030
+    ActorCommandExec 0x8011, Movement_0A94
     VMSleep 16
-    ActorCmdExec 255, Movement_0AA4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0AA4
+    ActorCommandWait
     SEPlay SEQ_SE_FLD_22
-    BMHndAudioVisualAnmPlay 0x8031, 0
-    BMHndAnmWait 0x8031
+    BMHndAudioVisualAnimPlay 0x8031, 0
+    BMHndAnimWait 0x8031
     SEWait
-    ActorCmdExec 255, Movement_0AAC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0AAC
+    ActorCommandWait
     SEPlay SEQ_SE_FLD_22
-    BMHndAudioVisualAnmPlay 0x8031, 1
-    BMHndAnmWait 0x8031
+    BMHndAudioVisualAnimPlay 0x8031, 1
+    BMHndAnimWait 0x8031
     SEWait
     BMReleaseHandle 0x8031
     EvCameraInit
     EvCameraUnbind
-    BMCreateHandleByGPos 0x8032, 6, 0x802f, 0x8030
+    BMCreateHandleByGPosition 0x8032, 6, 0x802f, 0x8030
     SEPlay SEQ_SE_FLD_23
-    BMHndAudioVisualAnmPlay 0x8032, 1
+    BMHndAudioVisualAnimPlay 0x8032, 1
     PlayerMoveToYAsync_0248 0, 40, 64, 0
-    BMHndAnmWait 0x8032
+    BMHndAnimWait 0x8032
     FadeOutBlackQ
     FadeWait
     SEStop
@@ -802,27 +802,27 @@ L_0ADA:
     WorkSetConst 0x8039, 0
     WorkSetConst EVENT_WORK_CONTINUE_SCRIPT, 0
     FlagReset EVENT_FLAG_CONTINUE_SCRIPT
-    PlayerGetGPos 0x8034, 0x8035
+    PlayerGetGPosition 0x8034, 0x8035
     WorkAdd 0x8035, 3
-    ActorFindByGPos 0x8036, 0x8010, 0x8034, 3, 0x8035
+    ActorFindByGPosition 0x8036, 0x8010, 0x8034, 3, 0x8035
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B51
     WorkSub 0x8034, 1
     WorkSub 0x8035, 1
-    ActorSetGPos 0x8036, 0x8034, 3, 0x8035, 3
+    ActorSetGPosition 0x8036, 0x8034, 3, 0x8035, 3
     WorkGet 0x8011, 0x8036
 
 L_0B51:
     EvCameraInit
     EvCameraUnbind
-    ActorCmdExec 255, Movement_0C50
-    ActorCmdWait
-    PlayerGetGPos 0x8034, 0x8035
-    BMCreateHandleByGPos 0x8037, 6, 0x8034, 0x8035
-    BMHndAudioVisualAnmPlay 0x8037, 0
-    BMHndAnmPause 0x8037
+    ActorCommandExec 255, Movement_0C50
+    ActorCommandWait
+    PlayerGetGPosition 0x8034, 0x8035
+    BMCreateHandleByGPosition 0x8037, 6, 0x8034, 0x8035
+    BMHndAudioVisualAnimPlay 0x8037, 0
+    BMHndAnimPause 0x8037
     VMStackPush 0x8033
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -836,28 +836,28 @@ L_0B94:
 L_0B96:
     FadeWait
     SEPlay SEQ_SE_FLD_23
-    BMHndAudioVisualAnmPlay 0x8037, 0
+    BMHndAudioVisualAnimPlay 0x8037, 0
     PlayerMoveToYAsync_0248 1, 40, 64, 0
     VMSleep 2
-    ActorCmdExec 255, Movement_0C58
-    ActorCmdWait
-    BMHndAnmWait 0x8037
+    ActorCommandExec 255, Movement_0C58
+    ActorCommandWait
+    BMHndAnimWait 0x8037
     SEStop
     BMReleaseHandle 0x8037
-    BMCreateHandleByGPos 0x8038, 5, 0x8034, 0x8035
+    BMCreateHandleByGPosition 0x8038, 5, 0x8034, 0x8035
     SEPlay SEQ_SE_FLD_22
-    BMHndAudioVisualAnmPlay 0x8038, 0
-    BMHndAnmWait 0x8038
+    BMHndAudioVisualAnimPlay 0x8038, 0
+    BMHndAnimWait 0x8038
     SEWait
     EvCameraRebind
     EvCameraEnd
-    ActorCmdExec 255, Movement_0C70
-    ActorCmdWait
-    ActorCmdExec 0x8011, Movement_0C64
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0C70
+    ActorCommandWait
+    ActorCommandExec 0x8011, Movement_0C64
+    ActorCommandWait
     SEPlay SEQ_SE_FLD_22
-    BMHndAudioVisualAnmPlay 0x8038, 1
-    BMHndAnmWait 0x8038
+    BMHndAudioVisualAnimPlay 0x8038, 1
+    BMHndAnimWait 0x8038
     SEWait
     BMReleaseHandle 0x8038
     GetMatchState 4, 0x8039
@@ -935,9 +935,9 @@ Script_9:
 
 L_0C99:
     // "It seems you can't use it yet."
-    InfoMsg Global2100_Text_SeemsCantUseYet, 2
+    InfoMessage Global2100_Text_SeemsCantUseYet, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
 
 L_0CA2:
     FinishAllEvents
@@ -953,8 +953,8 @@ Script_10:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh?\nYou're...[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_OhYoure, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_OhYoure, 0, 0
+    MessageWindowCloseAll
     RTGetZoneID EVENT_WORK_0x4192
     FadeOutBlack
     RTReserveScript 1
@@ -966,9 +966,9 @@ L_0CED:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ParentActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0D01:
     FinishAllEvents
@@ -985,7 +985,7 @@ Script_11:
 
 L_0D20:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0D32:
@@ -995,7 +995,7 @@ L_0D32:
 
 L_0D45:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0D57:
@@ -1005,7 +1005,7 @@ L_0D57:
 
 L_0D6A:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 12, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 12, 0, 0
     VMJump L_0FF1
 
 L_0D7C:
@@ -1015,7 +1015,7 @@ L_0D7C:
 
 L_0D8F:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0DA1:
@@ -1025,7 +1025,7 @@ L_0DA1:
 
 L_0DB4:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 10, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 10, 0, 0
     VMJump L_0FF1
 
 L_0DC6:
@@ -1035,7 +1035,7 @@ L_0DC6:
 
 L_0DD9:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0DEB:
@@ -1045,7 +1045,7 @@ L_0DEB:
 
 L_0DFE:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0E10:
@@ -1055,7 +1055,7 @@ L_0E10:
 
 L_0E23:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 12, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 12, 0, 0
     VMJump L_0FF1
 
 L_0E35:
@@ -1065,7 +1065,7 @@ L_0E35:
 
 L_0E48:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 6, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 6, 0, 0
     VMJump L_0FF1
 
 L_0E5A:
@@ -1075,7 +1075,7 @@ L_0E5A:
 
 L_0E6D:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 9, 0, 0
     VMJump L_0FF1
 
 L_0E7F:
@@ -1085,7 +1085,7 @@ L_0E7F:
 
 L_0E92:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 9, 0, 0
     VMJump L_0FF1
 
 L_0EA4:
@@ -1095,7 +1095,7 @@ L_0EA4:
 
 L_0EB7:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0EC9:
@@ -1105,7 +1105,7 @@ L_0EC9:
 
 L_0EDC:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0EEE:
@@ -1115,7 +1115,7 @@ L_0EEE:
 
 L_0F01:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 10, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 10, 0, 0
     VMJump L_0FF1
 
 L_0F13:
@@ -1125,7 +1125,7 @@ L_0F13:
 
 L_0F26:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 10, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 10, 0, 0
     VMJump L_0FF1
 
 L_0F38:
@@ -1135,7 +1135,7 @@ L_0F38:
 
 L_0F4B:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 9, 0, 0
     VMJump L_0FF1
 
 L_0F5D:
@@ -1145,7 +1145,7 @@ L_0F5D:
 
 L_0F70:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0F82:
@@ -1155,7 +1155,7 @@ L_0F82:
 
 L_0F95:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0FA7:
@@ -1165,7 +1165,7 @@ L_0FA7:
 
 L_0FBA:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 11, 0, 0
     VMJump L_0FF1
 
 L_0FCC:
@@ -1175,12 +1175,12 @@ L_0FCC:
 
 L_0FDF:
     // "Sorry...[f000]븁\u0000\nWhen I saw you,\nI just started talking for some reason."
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 6, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_SorryWhenSawJust, 6, 0, 0
     VMJump L_0FF1
 
 L_0FF1:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x404c, 1
     WorkSetConst EVENT_WORK_0x4192, 0
     FlagSet EVENT_FLAG_0x03dd
@@ -1193,15 +1193,15 @@ L_100F:
     WorkSetConst 0x803a, 0
     WorkSetConst 0x803b, 0
     GetMatchState 0, 0x803a
-    ActorCmdExec 255, Movement_10D0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_10D0
+    ActorCommandWait
     VMStackPush 0x803a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1052
     // "I'm sorry![f000]븁\u0000\nYour system's power was turned\noff during a Random Matchup![f000]븁\u0000\nYou will not be able to participate\nin a Random Matchup[f000]븀\u0000\nor Wi-Fi Competition for an hour.[f000]븁\u0000\nPlease come back later.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2100_Text_ImSorrySystemsPower, 0x8011, 4, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global2100_Text_ImSorrySystemsPower, 0x8011, 4, 0
+    ActorMessageClose
     VMJump L_108F
 
 L_1052:
@@ -1213,21 +1213,21 @@ L_1052:
     AddBattlePoints 0x803b
     WordSetPlayerName 0
     // "In honor of your achievement in battle,\nI present you with these Battle Points![f000]븁\u0000"
-    SystemMsg Global2100_Text_HonorAchievementBattlePresent, 2
+    SystemMessage Global2100_Text_HonorAchievementBattlePresent, 2
     WordSetNumber 1, 0x803b, 2
     MEPlay SEQ_ME_BPGET
     // "[f000]Ā\u0001\u0000 received [f000]ȁ\u0001\u0001 BP!"
-    SystemMsg Global2100_Text_ReceivedBp, 2
+    SystemMessage Global2100_Text_ReceivedBp, 2
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
 
 L_108F:
     SetMatchState 4, 0
     // "Saving...\nDon't turn off the power."
-    SystemMsg Global2100_Text_SavingDontTurnOff, 2
+    SystemMessage Global2100_Text_SavingDontTurnOff, 2
     VMSleep 1
-    MsgSetLoadingSpinner 0
+    MessageSetLoadingSpinner 0
     SaveDataWrite 0x803b
     VMStackPush 0x803a
     VMStackPushConst 0
@@ -1236,7 +1236,7 @@ L_108F:
     SetSoftResetBlocked 1, 0
 
 L_10C0:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x803b, 0
     WorkSetConst 0x803a, 0
     VMReturn

@@ -30,9 +30,9 @@ L_0051:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "But if you change your mind,\nI don't mind asking you to walk[f000]븀\u0000\nwith my Mienfoo again."
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_ButIfChangeMind, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_ButIfChangeMind, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_032A
 
 L_007E:
@@ -47,23 +47,23 @@ L_007E:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hey, you!\nWould you walk with my dear Mienfoo?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_HeyWouldWalkDear, 1, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_HeyWouldWalkDear, 1, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CD
     WorkSetConst EVENT_WORK_0x400e, 0
     // "Oh my!\nYou're very understanding![f000]븁\u0000\nWonderful. Please walk a lot\nwith my cute Mienfoo![f000]븁\u0000\nBut...\nPlease don't go out of this house![f000]븁\u0000\nIt's dangerous outside.\nAll right. Take good care of my Mienfoo![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_OhYoureVeryUnderstanding, 1, 0, 0
-    MsgWinCloseAll
-    PlayerGetDir 0x8020
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_OhYoureVeryUnderstanding, 1, 0, 0
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8020
     WorkCmpConst 0x8020, 0
     VMJumpIf CMP_EQ, L_00F5
     VMJump L_0111
 
 L_00F5:
-    ActorCmdExec 255, Movement_0A70
+    ActorCommandExec 255, Movement_0A70
     ActorWalkRoute 0, 5, 4, 0, 8, 0
     VMJump L_016F
 
@@ -73,7 +73,7 @@ L_0111:
     VMJump L_0140
 
 L_0124:
-    ActorCmdExec 255, Movement_0A70
+    ActorCommandExec 255, Movement_0A70
     ActorWalkRoute 0, 5, 2, 0, 8, 0
     VMJump L_016F
 
@@ -83,12 +83,12 @@ L_0140:
     VMJump L_016F
 
 L_0153:
-    ActorCmdExec 255, Movement_0A60
+    ActorCommandExec 255, Movement_0A60
     ActorWalkRoute 0, 7, 2, 0, 8, 0
     VMJump L_016F
 
 L_016F:
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
     VMStackPush 0x8002
@@ -112,9 +112,9 @@ L_016F:
 
 L_01CD:
     // "Oh my![f000]븁\u0000\nYou turned down my request.\nYou're mean.[f000]븁\u0000\nSome people say that I should walk\nmy Mienfoo myself.[f000]븁\u0000\nBut, it's impossible, because I've never\ncarried anything heavier than[f000]븀\u0000\na Poké Ball![f000]븁\u0000\n...But if you change your mind,\nI don't mind asking you to walk[f000]븀\u0000\nmy Mienfoo again."
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_OhTurnedDownRequest, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_OhTurnedDownRequest, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_01DD:
     VMJump L_032A
@@ -132,7 +132,7 @@ L_01E3:
     ActorSetEyeToEye
     WorkSetConst 0x8025, 0
     // "You've just started walking.\nPlease walk more![f000]븁\u0000\n...Whaaat?[f000]븁\u0000\nYou're not going to say\nyou will quit in the middle of[f000]븀\u0000\nwalking my cute Mienfoo, are you?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_YouveJustStartedWalking, 1, 4, 0
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_YouveJustStartedWalking, 1, 4, 0
     ListMenuAnchorTopRight 31, 5, 0, 1, 32805
     ListMenuAdd 6, 65535, 0
     ListMenuAdd 7, 65535, 1
@@ -142,8 +142,8 @@ L_01E3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0296
     // "Oh my!\nWhat's the matter with you?[f000]븁\u0000\nIt looks like my cute Mienfoo still\nwants to walk![f000]븁\u0000\nIn that case, I can't give you a\nthank-you gift.[f000]븁\u0000\n...But if you change your mind,\nI don't mind asking you to walk[f000]븀\u0000\nwith my Mienfoo again.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_OhWhatsMatterLooks, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_OhWhatsMatterLooks, 1, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 2
@@ -160,9 +160,9 @@ L_01E3:
 
 L_0296:
     // "Of course![f000]븁\u0000\nPlease walk my cute Mienfoo\nuntil it is totally satisfied."
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_CoursePleaseWalkCute, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_CoursePleaseWalkCute, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_02A6:
     VMJump L_032A
@@ -171,8 +171,8 @@ L_02AC:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh my![f000]븁\u0000\nMy cute Mienfoo\nlooks very tough now.[f000]븁\u0000\nThank you very much\nfor walking my Mienfoo.[f000]븁\u0000\nI'll give this to you\nas a token of my appreciation.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_OhCuteMienfooLooks, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_OhCuteMienfooLooks, 1, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 88
@@ -189,9 +189,9 @@ L_02AC:
     VMStackPop 0x8000
     VMCall L_0330
     // "Please walk my cute Mienfoo again!"
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_PleaseWalkCuteMienfoo, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_PleaseWalkCuteMienfoo, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     PedometerEnd
     WorkSetConst EVENT_WORK_0x400f, 0
     FlagSet EVENT_FLAG_DAILY_0x0ad0
@@ -204,9 +204,9 @@ L_032A:
     VMHalt
 
 L_0330:
-    PlayerGetGPos 0x8021, 0x8022
-    PlayerGetDir 0x8020
-    ActorGetGPos 0, 0x8023, 0x8024
+    PlayerGetGPosition 0x8021, 0x8022
+    PlayerGetDirection 0x8020
+    ActorGetGPosition 0, 0x8023, 0x8024
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -219,7 +219,7 @@ L_0330:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0383
-    ActorCmdExec 0, Movement_0684
+    ActorCommandExec 0, Movement_0684
     VMJump L_0633
 
 L_0383:
@@ -235,7 +235,7 @@ L_0383:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_03C4
-    ActorCmdExec 0, Movement_0690
+    ActorCommandExec 0, Movement_0690
     VMJump L_0633
 
 L_03C4:
@@ -251,7 +251,7 @@ L_03C4:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0405
-    ActorCmdExec 0, Movement_06A4
+    ActorCommandExec 0, Movement_06A4
     VMJump L_0633
 
 L_0405:
@@ -267,7 +267,7 @@ L_0405:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0446
-    ActorCmdExec 0, Movement_06B4
+    ActorCommandExec 0, Movement_06B4
     VMJump L_0633
 
 L_0446:
@@ -283,7 +283,7 @@ L_0446:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0487
-    ActorCmdExec 0, Movement_06C8
+    ActorCommandExec 0, Movement_06C8
     VMJump L_0633
 
 L_0487:
@@ -299,7 +299,7 @@ L_0487:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_04C8
-    ActorCmdExec 0, Movement_06D8
+    ActorCommandExec 0, Movement_06D8
     VMJump L_0633
 
 L_04C8:
@@ -315,7 +315,7 @@ L_04C8:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0509
-    ActorCmdExec 0, Movement_06EC
+    ActorCommandExec 0, Movement_06EC
     VMJump L_0633
 
 L_0509:
@@ -331,7 +331,7 @@ L_0509:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_054A
-    ActorCmdExec 0, Movement_06FC
+    ActorCommandExec 0, Movement_06FC
     VMJump L_0633
 
 L_054A:
@@ -347,8 +347,8 @@ L_054A:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0593
-    ActorCmdExec 0, Movement_0708
-    ActorCmdExec 255, Movement_0660
+    ActorCommandExec 0, Movement_0708
+    ActorCommandExec 255, Movement_0660
     VMJump L_0633
 
 L_0593:
@@ -364,8 +364,8 @@ L_0593:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_05DC
-    ActorCmdExec 0, Movement_0714
-    ActorCmdExec 255, Movement_0674
+    ActorCommandExec 0, Movement_0714
+    ActorCommandExec 255, Movement_0674
     VMJump L_0633
 
 L_05DC:
@@ -381,15 +381,15 @@ L_05DC:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0625
-    ActorCmdExec 0, Movement_071C
-    ActorCmdExec 255, Movement_0674
+    ActorCommandExec 0, Movement_071C
+    ActorCommandExec 255, Movement_0674
     VMJump L_0633
 
 L_0625:
     ActorWalkRoute 0, 5, 3, 1, 8, 0
 
 L_0633:
-    ActorCmdWait
+    ActorCommandWait
     VMReturn
     .balign 4, 0
     Move 0, 1
@@ -493,10 +493,10 @@ Script_2:
     ActorSetEyeToEye
     PVPlay 619, 0
     // "...Yeep?"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_Yeep, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_Yeep, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_08B0
 
 L_076F:
@@ -512,10 +512,10 @@ L_076F:
     ActorSetEyeToEye
     PVPlay 619, 0
     // "Yeeeep. ♪"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_Yeeeep, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_Yeeeep, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_08B0
 
 L_07B4:
@@ -531,10 +531,10 @@ L_07B4:
     ActorSetEyeToEye
     PVPlay 619, 0
     // "Yeep!"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_Yeep_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_Yeep_2, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_08B0
 
 L_07F9:
@@ -549,10 +549,10 @@ L_07F9:
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_0835
     // "The steps of the Mienfoo walking\nwith [f000]Ā\u0001\u0000 are somewhat clumsy."
-    SystemMsg HumilauCity6_Text_StepsMienfooWalkingSomewhat, 2
+    SystemMessage HumilauCity6_Text_StepsMienfooWalkingSomewhat, 2
     PVWait
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_08B0
 
 L_0835:
@@ -561,10 +561,10 @@ L_0835:
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_085A
     // "The steps of the Mienfoo walking\nwith [f000]Ā\u0001\u0000 are still clumsy."
-    SystemMsg HumilauCity6_Text_StepsMienfooWalkingStill, 2
+    SystemMessage HumilauCity6_Text_StepsMienfooWalkingStill, 2
     PVWait
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_08B0
 
 L_085A:
@@ -573,10 +573,10 @@ L_085A:
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_087F
     // "The steps of the Mienfoo walking\nwith [f000]Ā\u0001\u0000 are getting smooth."
-    SystemMsg HumilauCity6_Text_StepsMienfooWalkingGetting, 2
+    SystemMessage HumilauCity6_Text_StepsMienfooWalkingGetting, 2
     PVWait
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_08B0
 
 L_087F:
@@ -585,18 +585,18 @@ L_087F:
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_08A4
     // "The steps of the Mienfoo walking\nwith [f000]Ā\u0001\u0000 are light!"
-    SystemMsg HumilauCity6_Text_StepsMienfooWalkingLight, 2
+    SystemMessage HumilauCity6_Text_StepsMienfooWalkingLight, 2
     PVWait
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_08B0
 
 L_08A4:
     // "The steps of the Mienfoo walking\nwith [f000]Ā\u0001\u0000 are very light![f000]븁\u0000\nMienfoo seems to be\nsatisfied with the walk!"
-    SystemMsg HumilauCity6_Text_StepsMienfooWalkingVery, 2
+    SystemMessage HumilauCity6_Text_StepsMienfooWalkingVery, 2
     PVWait
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_08B0:
     FinishAllEvents
@@ -611,27 +611,27 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08DF
     // "Is this a home video?\nMienfoo is in it!"
-    SystemMsg HumilauCity6_Text_HomeVideoMienfoo, 2
+    SystemMessage HumilauCity6_Text_HomeVideoMienfoo, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_091A
 
 L_08DF:
-    ActorCmdExec 1, Movement_0A38
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0A38
+    ActorCommandWait
     SEPlay SEQ_SE_SYS_58
     // "Hey, you!"
-    ScreamMsg HumilauCity6_Text_Hey, 2
+    ScreamMessage HumilauCity6_Text_Hey, 2
     SEWait
-    MsgWaitAdvance
-    InfoMsgClose
-    ActorCmdExec 255, Movement_0A60
-    ActorCmdWait
+    MessageWaitAdvance
+    InfoMessageClose
+    ActorCommandExec 255, Movement_0A60
+    ActorCommandWait
     // "What are you doing?[f000]븁\u0000\nIn front of my very eyes,\nyou disrupt Mienfoo's walk...[f000]븁\u0000\nOn top of that, you got engrossed\nin watching TV.[f000]븀\u0000\nWhat nerve![f000]븁\u0000\nStop taking a break, and walk\nmy Mienfoo![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_WhatDoingFrontVery, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_0A60
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_WhatDoingFrontVery, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_0A60
+    ActorCommandWait
 
 L_091A:
     FinishAllEvents
@@ -646,30 +646,30 @@ Script_4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0949
     // "A somewhat expensive-looking...\nbut ordinary trash can."
-    SystemMsg HumilauCity6_Text_SomewhatExpensiveLookingBut, 2
+    SystemMessage HumilauCity6_Text_SomewhatExpensiveLookingBut, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_09A2
 
 L_0949:
-    ActorCmdExec 1, Movement_0A50
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0A50
+    ActorCommandWait
     SEPlay SEQ_SE_SYS_58
     // "Hey, you!"
-    ScreamMsg HumilauCity6_Text_Hey, 2
+    ScreamMessage HumilauCity6_Text_Hey, 2
     SEWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     ActorWalkRoute 1, 7, 5, 1, 4, 1
-    ActorCmdExec 255, Movement_0A68
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0A68
+    ActorCommandWait
     // "What are you doing?[f000]븁\u0000\nYou have the audacity to check\nthe trash can in my house.[f000]븁\u0000\nIt's not good for the education of\nmy Mienfoo.[f000]븁\u0000\nNo matter how many times you check,\nthe trash can is empty![f000]븁\u0000\nPlease focus on walking![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_WhatDoingHaveAudacity, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_WhatDoingHaveAudacity, 1, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 1, 6, 3, 1, 8, 0
-    ActorCmdWait
-    ActorCmdExec 1, Movement_0A60
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 1, Movement_0A60
+    ActorCommandWait
 
 L_09A2:
     FinishAllEvents
@@ -679,25 +679,25 @@ L_09A2:
 Script_5:
     ActorsPauseAll
     SEPlay SEQ_SE_SYS_58
-    ActorCmdExec 1, Movement_0A40
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0A40
+    ActorCommandWait
     // "Hey, you!"
-    ScreamMsg HumilauCity6_Text_Hey, 2
+    ScreamMessage HumilauCity6_Text_Hey, 2
     SEWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     ActorWalkRoute 1, 5, 6, 1, 4, 1
-    ActorCmdExec 255, Movement_0A58
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0A58
+    ActorCommandWait
     // "What are you doing?[f000]븁\u0000\nI can understand very well\nthat my Mienfoo is so cute[f000]븀\u0000\nthat you want to take it out,[f000]븀\u0000\nbut you can't do that![f000]븁\u0000\nIt's dangerous outside![f000]븁\u0000\nWill you take responsibility\nif my Mienfoo gets hurt?[f000]븁\u0000\nPlease walk INSIDE the room![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, HumilauCity6_Text_WhatDoingCanUnderstand, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_WhatDoingCanUnderstand, 1, 0, 0
+    MessageWindowCloseAll
     ActorPairSetMoveEnable 1
     ActorWalkRoute 1, 6, 3, 1, 8, 0
-    ActorCmdExec 255, Movement_0A20
-    ActorCmdWait
-    ActorCmdExec 1, Movement_0A60
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0A20
+    ActorCommandWait
+    ActorCommandExec 1, Movement_0A60
+    ActorCommandWait
     ActorPairSetMoveEnable 0
     FinishAllEvents
     ActorsUnpauseAll

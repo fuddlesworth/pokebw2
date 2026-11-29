@@ -24,51 +24,51 @@ Script_2:
     FadeInBlackQ_01A8
     FadeWait
     PlayerSetSpecialSequence 64
-    ActorCmdExec 255, Movement_0120
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0120
+    ActorCommandWait
     PlayerSetSpecialSequence 8
-    ActorCmdExec 255, Movement_0128
-    ActorCmdWait
-    PlayerGetGPos 0x8020, 0x8021
+    ActorCommandExec 255, Movement_0128
+    ActorCommandWait
+    PlayerGetGPosition 0x8020, 0x8021
     WorkSub 0x8021, 2
-    ActorFindByGPos 0x8011, 0x8022, 0x8020, 0, 0x8021
-    PokePartyRecoverAll
+    ActorFindByGPosition 0x8011, 0x8022, 0x8020, 0, 0x8021
+    PokemonPartyRecoverAll
     VMStackPush 0x8022
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009B
     // "First, let's restore your Pokémon\nto full health."
-    ActorMsg MSGFILE_SCRIPT, Global10520_Text_FirstLetsRestorePokemon, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10520_Text_FirstLetsRestorePokemon, 0x8011, 0, 0
     VMCall L_0144
-    ActorMsgClose
+    ActorMessageClose
 
 L_009B:
     PlayerSetSpecialSequence 64
-    ActorCmdExec 255, Movement_0130
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0130
+    ActorCommandWait
     PlayerSetSpecialSequence 8
     VMStackPush 0x8022
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0105
-    ActorCmdExec 0x8011, Movement_0138
-    ActorCmdWait
+    ActorCommandExec 0x8011, Movement_0138
+    ActorCommandWait
     TrainerCardHasBadge 0x8010, 0
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F5
     // "Please visit a Pokémon Center when your\nPokémon's HP goes down.[f000]븁\u0000\nIf you're planning to travel any\ndistance, you should stock up on Potions[f000]븀\u0000\nat a Poké Mart.[f000]븁\u0000\nGood luck, Trainer!"
-    ActorMsg MSGFILE_SCRIPT, Global10520_Text_PleaseVisitPokemonCenter, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10520_Text_PleaseVisitPokemonCenter, 0x8011, 0, 0
     VMJump L_0101
 
 L_00F5:
     // "There! All happy and healthy![f000]븁\u0000\nGood luck and take care!"
-    ActorMsg MSGFILE_SCRIPT, Global10520_Text_ThereAllHappyHealthy, 0x8011, 0, 0
+    ActorMessage MSGFILE_SCRIPT, Global10520_Text_ThereAllHappyHealthy, 0x8011, 0, 0
 
 L_0101:
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0105:
     WorkSetConst 0x8022, 0
@@ -98,12 +98,12 @@ Movement_0138:
 
 L_0144:
     WorkSetConst 0x8023, 0
-    ActorCmdExec 0x8011, Movement_0170
-    ActorCmdWait
-    PokePartyGetCount 0x8023, 1
+    ActorCommandExec 0x8011, Movement_0170
+    ActorCommandWait
+    PokemonPartyGetCount 0x8023, 1
     PokecenPlayHealingSequence 0x8023
-    ActorCmdExec 0x8011, Movement_0178
-    ActorCmdWait
+    ActorCommandExec 0x8011, Movement_0178
+    ActorCommandWait
     VMReturn
     .byte 0x28
     .byte 0x00
@@ -163,8 +163,8 @@ L_01DC:
     SaveDataGetStatus 0x8026, 0x8027, 0x8028
     FieldSubscreenChange 0
     // "Would you like to save the game?"
-    SystemMsg Global10520_Text_WouldLikeSaveGame, 2
-    YesNoWin 0x8029
+    SystemMessage Global10520_Text_WouldLikeSaveGame, 2
+    YesNoWindow 0x8029
     VMStackPush 0x8029
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -172,7 +172,7 @@ L_01DC:
     WorkSetConst 0x8025, 1
 
 L_0247:
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8025
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -186,8 +186,8 @@ L_0247:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_028A
     // "There is already a saved game file.\nIt is impossible to save.[f000]븁\u0000\nPlease refer to the Instruction\nBooklet for details.[f000]븁\u0000\nPress Up + SELECT + B Button on\nthe title screen if you want to erase[f000]븀\u0000\nthe current saved game file.[f000]븁\u0000"
-    SystemMsg Global10520_Text_ThereAlreadySavedGame_2, 2
-    SystemMsgClose
+    SystemMessage Global10520_Text_ThereAlreadySavedGame_2, 2
+    SystemMessageClose
     WorkSetConst 0x8025, 0
 
 L_028A:
@@ -201,7 +201,7 @@ L_028A:
 
 L_02B0:
     // "Saving...\nDon't turn off the power."
-    SystemMsgAsync Global10520_Text_SavingDontTurnOff, 2
+    SystemMessageAsync Global10520_Text_SavingDontTurnOff, 2
     VMJump L_02DB
 
 L_02BC:
@@ -211,15 +211,15 @@ L_02BC:
 
 L_02CF:
     // "Saving a lot of data...\nDon't turn off the power."
-    SystemMsgAsync Global10520_Text_SavingLotDataDont, 2
+    SystemMessageAsync Global10520_Text_SavingLotDataDont, 2
     VMJump L_02DB
 
 L_02DB:
     VMSleep 1
-    MsgSetLoadingSpinner 0
+    MessageSetLoadingSpinner 0
     SaveDataWrite 0x8029
     SEStop
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8029
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -227,16 +227,16 @@ L_02DB:
     SEPlay SEQ_SE_SAVE
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 saved the game."
-    SystemMsg Global10520_Text_SavedGame, 2
-    MsgWaitAdvance
-    SystemMsgClose
+    SystemMessage Global10520_Text_SavedGame, 2
+    MessageWaitAdvance
+    SystemMessageClose
     WorkSetConst 0x8000, 0
     VMJump L_0329
 
 L_031B:
     // "Save error.[f000]븁\u0000"
-    SystemMsg Global10520_Text_SaveError, 2
-    SystemMsgClose
+    SystemMessage Global10520_Text_SaveError, 2
+    SystemMessageClose
     WorkSetConst 0x8000, 1
 
 L_0329:
@@ -275,21 +275,21 @@ L_038D:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03D9
     // "It looks like you are connecting\nwith somebody. Is it OK to disconnect?"
-    SystemMsg Global10520_Text_LooksLikeConnectingSomebody, 2
-    YesNoWin 0x8010
+    SystemMessage Global10520_Text_LooksLikeConnectingSomebody, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C7
     WorkSetConst 0x8000, 1
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_03C7:
     // "Ending communication.\nPlease wait."
-    SystemMsg Global10520_Text_EndingCommunicationPleaseWait, 2
+    SystemMessage Global10520_Text_EndingCommunicationPleaseWait, 2
     GameCommDisconnect 0x8000
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_03DD
 
 L_03D9:
@@ -300,8 +300,8 @@ L_03DD:
 
 Script_6:
     // "Wireless communications are turned OFF.\nTurn wireless communications ON[f000]븀\u0000\nin the System Settings.[f000]븀\u0000\nError code: 50699[f000]븁\u0000"
-    SystemMsg Global10520_Text_WirelessCommunicationsTurnedOff, 2
-    SystemMsgClose
+    SystemMessage Global10520_Text_WirelessCommunicationsTurnedOff, 2
+    SystemMessageClose
     RTEndGlobal
 
 Script_7:
@@ -311,9 +311,9 @@ Script_7:
     WorkAdd 0x802a, 0x8000
     WordSetPlayerName 0
     WordSetItemName 1, 0x8001
-    SystemMsg 0x802a, 2
+    SystemMessage 0x802a, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x802a, 0
     FinishAllEvents
     ActorsUnpauseAll

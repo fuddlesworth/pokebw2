@@ -14,10 +14,10 @@ Script_1:
 
 Script_2:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_0048
+    ActorCommandExec 255, Movement_0048
     VMSleep 4
     FadeOutBlack
-    ActorCmdWait
+    ActorCommandWait
     FadeWait
     RTReserveScript 5
     MapChangeCore ZONE_UNDERGROUND_RUINS, 15, 0, 0, 1
@@ -33,8 +33,8 @@ Movement_0048:
 Script_3:
     ActorsPauseAll
     FadeInBlack
-    ActorCmdExec 255, Movement_0068
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0068
+    ActorCommandWait
     FadeWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -49,9 +49,9 @@ Script_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Iron Chamber"
-    InfoMsg IronChamber_Text_IronChamber, 2
+    InfoMessage IronChamber_Text_IronChamber, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -60,9 +60,9 @@ Script_5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It protects this place\nwith the power of steel."
-    InfoMsg IronChamber_Text_ProtectsPlacePowerSteel, 2
+    InfoMessage IronChamber_Text_ProtectsPlacePowerSteel, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -71,15 +71,15 @@ Script_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The Pokémon statue that exudes the\npower of steel started moving![f000]븁\u0000"
-    SystemMsg IronChamber_Text_PokemonStatueExudesPower, 2
-    SystemMsgClose
-    PlayerGetDir 0x8010
+    SystemMessage IronChamber_Text_PokemonStatueExudesPower, 2
+    SystemMessageClose
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_00BF
     VMJump L_00CD
 
 L_00BF:
-    ActorCmdExec 0, Movement_01D4
+    ActorCommandExec 0, Movement_01D4
     VMJump L_0130
 
 L_00CD:
@@ -88,7 +88,7 @@ L_00CD:
     VMJump L_00EE
 
 L_00E0:
-    ActorCmdExec 0, Movement_01CC
+    ActorCommandExec 0, Movement_01CC
     VMJump L_0130
 
 L_00EE:
@@ -97,7 +97,7 @@ L_00EE:
     VMJump L_010F
 
 L_0101:
-    ActorCmdExec 0, Movement_01E4
+    ActorCommandExec 0, Movement_01E4
     VMJump L_0130
 
 L_010F:
@@ -106,17 +106,17 @@ L_010F:
     VMJump L_0130
 
 L_0122:
-    ActorCmdExec 0, Movement_01DC
+    ActorCommandExec 0, Movement_01DC
     VMJump L_0130
 
 L_0130:
-    ActorCmdWait
+    ActorCommandWait
     PVPlay 379, 0
     // "Ji-ji-ze-ji-zoh..."
-    ScreamMsg IronChamber_Text_JiJiZeJi, 2
+    ScreamMessage IronChamber_Text_JiJiZeJi, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     CallWildBattle 379, 65, 1
     WildBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -141,9 +141,9 @@ L_0174:
 
 L_0198:
     // "Registeel disappeared deep\ninto the ruins..."
-    SystemMsg IronChamber_Text_RegisteelDisappearedDeepInto, 2
+    SystemMessage IronChamber_Text_RegisteelDisappearedDeepInto, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_01C5
 
 L_01A8:

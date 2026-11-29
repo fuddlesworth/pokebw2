@@ -11,8 +11,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Twist Mountain ahead.\nWatch out for wild Pokémon."
-    MsgPlaceSign TwistMountain_Text_TwistMountainAheadWatch, 2
-    MsgPlaceSignClose
+    MessagePlaceSign TwistMountain_Text_TwistMountainAheadWatch, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -26,35 +26,35 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm Marshal, one of the Elite Four![f000]븁\u0000\nYou look like you're a\nPokémon Trainer with potential,[f000]븀\u0000\nbut I can't let you into Twist Mountain![f000]븁\u0000\nThe inside collapsed,\nand you can't get through!"
-    ParentActorMsg MSGFILE_SCRIPT, TwistMountain_Text_ImMarshalOneElite, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, TwistMountain_Text_ImMarshalOneElite, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x01e9
     VMJump L_0152
 
 L_005B:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    PlayerGetDir 0x8010
+    PlayerGetDirection 0x8010
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000![f000]븁\u0000\nOh, I see! So, you travel all around\nlike this and toughen yourself up, then."
-    ParentActorMsg MSGFILE_SCRIPT, TwistMountain_Text_OhSeeTravelAll, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0288
+    ParentActorMessage MSGFILE_SCRIPT, TwistMountain_Text_OhSeeTravelAll, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0288
     VMSleep 10
-    ActorCmdExec 255, Movement_02D0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02D0
+    ActorCommandWait
     // "Well, I suppose you have\nmany battles ahead of you.[f000]븁\u0000\nPokémon battles as a Pokémon Trainer.[f000]븁\u0000\nBattles about how you\nshould live your life...[f000]븁\u0000\nYou'll lose sometimes,\nbut I think what matters[f000]븀\u0000\nis that you do things your own way.[f000]븁\u0000\nIf you surpass what you've done before,\nyou have bested yourself."
-    ParentActorMsg MSGFILE_SCRIPT, TwistMountain_Text_WellSupposeHaveMany, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, TwistMountain_Text_WellSupposeHaveMany, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     WorkCmpConst 0x8010, 2
     VMJumpIf CMP_EQ, L_00AD
     VMJump L_00BB
 
 L_00AD:
-    ActorCmdExec 0, Movement_0254
+    ActorCommandExec 0, Movement_0254
     VMJump L_00DC
 
 L_00BB:
@@ -63,22 +63,22 @@ L_00BB:
     VMJump L_00DC
 
 L_00CE:
-    ActorCmdExec 0, Movement_0260
+    ActorCommandExec 0, Movement_0260
     VMJump L_00DC
 
 L_00DC:
-    ActorCmdWait
+    ActorCommandWait
     // "Well then. I'll be waiting for\nyour challenge at the Pokémon League![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, TwistMountain_Text_WellThenIllWaiting, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_02B0
-    ActorCmdWait
+    ParentActorMessage MSGFILE_SCRIPT, TwistMountain_Text_WellThenIllWaiting, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_02B0
+    ActorCommandWait
     WorkCmpConst 0x8010, 2
     VMJumpIf CMP_EQ, L_0107
     VMJump L_0117
 
 L_0107:
-    ActorJumpToGPos 0, 143, 0, 206
+    ActorJumpToGPosition 0, 143, 0, 206
     VMJump L_013A
 
 L_0117:
@@ -87,12 +87,12 @@ L_0117:
     VMJump L_013A
 
 L_012A:
-    ActorJumpToGPos 0, 141, 0, 206
+    ActorJumpToGPosition 0, 141, 0, 206
     VMJump L_013A
 
 L_013A:
-    ActorCmdExec 0, Movement_026C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_026C
+    ActorCommandWait
     ActorDelete 0
     FlagSet EVENT_FLAG_0x029c
     WorkSetConst EVENT_WORK_0x413b, 1
@@ -108,50 +108,50 @@ Script_3:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01AD
-    ActorCmdExec 0, Movement_02E8
-    ActorCmdWait
-    ActorCmdExec 0, Movement_02B0
-    ActorCmdExec 255, Movement_02C8
-    ActorCmdWait
+    ActorCommandExec 0, Movement_02E8
+    ActorCommandWait
+    ActorCommandExec 0, Movement_02B0
+    ActorCommandExec 255, Movement_02C8
+    ActorCommandWait
     // "I'm Marshal, one of the Elite Four![f000]븁\u0000\nYou look like you're a\nPokémon Trainer with potential,[f000]븀\u0000\nbut I can't let you into Twist Mountain![f000]븁\u0000\nThe inside collapsed,\nand you can't get through!"
-    ActorMsg MSGFILE_SCRIPT, TwistMountain_Text_ImMarshalOneElite, 0, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0298
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, TwistMountain_Text_ImMarshalOneElite, 0, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0298
+    ActorCommandWait
     FlagSet EVENT_FLAG_0x01e9
     VMJump L_024E
 
 L_01AD:
-    ActorCmdExec 0, Movement_02E8
-    ActorCmdWait
-    ActorCmdExec 0, Movement_02B0
-    ActorCmdExec 255, Movement_02C8
-    ActorCmdWait
+    ActorCommandExec 0, Movement_02E8
+    ActorCommandWait
+    ActorCommandExec 0, Movement_02B0
+    ActorCommandExec 255, Movement_02C8
+    ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000![f000]븁\u0000\nOh, I see! So, you travel all around\nlike this and toughen yourself up, then."
-    ActorMsg MSGFILE_SCRIPT, TwistMountain_Text_OhSeeTravelAll, 0, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0274
+    ActorMessage MSGFILE_SCRIPT, TwistMountain_Text_OhSeeTravelAll, 0, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0274
     VMSleep 10
-    ActorCmdExec 255, Movement_02E0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02E0
+    ActorCommandWait
     // "Well, I suppose you have\nmany battles ahead of you.[f000]븁\u0000\nPokémon battles as a Pokémon Trainer.[f000]븁\u0000\nBattles about how you\nshould live your life...[f000]븁\u0000\nYou'll lose sometimes,\nbut I think what matters[f000]븀\u0000\nis that you do things your own way.[f000]븁\u0000\nIf you surpass what you've done before,\nyou have bested yourself."
-    ActorMsg MSGFILE_SCRIPT, TwistMountain_Text_WellSupposeHaveMany, 0, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_02D8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, TwistMountain_Text_WellSupposeHaveMany, 0, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_02D8
+    ActorCommandWait
     // "Well then. I'll be waiting for\nyour challenge at the Pokémon League![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, TwistMountain_Text_WellThenIllWaiting, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_02B0
-    ActorCmdWait
-    ActorJumpToGPos 0, 143, 0, 206
-    ActorCmdExec 255, Movement_02B0
-    ActorCmdExec 0, Movement_026C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, TwistMountain_Text_WellThenIllWaiting, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_02B0
+    ActorCommandWait
+    ActorJumpToGPosition 0, 143, 0, 206
+    ActorCommandExec 255, Movement_02B0
+    ActorCommandExec 0, Movement_026C
+    ActorCommandWait
     ActorDelete 0
     FlagSet EVENT_FLAG_0x029c
     WorkSetConst EVENT_WORK_0x413b, 1

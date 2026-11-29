@@ -20,7 +20,7 @@ Script_10:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005B
-    ActorSetGPos 0, 13, 0, 10, 3
+    ActorSetGPosition 0, 13, 0, 10, 3
     VMJump L_0061
 
 L_005B:
@@ -44,15 +44,15 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hello, and welcome to Unity Tower!\nWould you like to go upstairs?"
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_HelloWelcomeUnityTower, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_HelloWelcomeUnityTower, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0141
     // "Please select a floor.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_PleaseSelectFloor, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_PleaseSelectFloor, 0, 0
+    ActorMessageClose
     FadeOutBlackQ
     FadeWait
     FieldClose
@@ -65,16 +65,16 @@ Script_1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F5
     // "Please come again."
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_PleaseComeAgain, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_PleaseComeAgain, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_013B
 
 L_00F5:
     UnityTowerSetFloor 0x8022, 0x8021
     // "Indeed.\nPlease step inside the elevator.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_IndeedPleaseStepInside, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_IndeedPleaseStepInside, 0, 0
+    ActorMessageClose
     VMCall L_06C5
     WorkSetConst EVENT_WORK_0x417e, 1
     RTReserveScript 9
@@ -94,9 +94,9 @@ L_013B:
 
 L_0141:
     // "Please come again."
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_PleaseComeAgain, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_PleaseComeAgain, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_014F:
     FinishAllEvents
@@ -108,9 +108,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "This is Unity Tower.[f000]븁\u0000\nTrainers from all over the world cross\nborders and oceans to gather here.[f000]븁\u0000\nVisit whichever floor you like![f000]븁\u0000\nThe more people you know worldwide,\nthe more floors you can visit.[f000]븁\u0000\nPlease enjoy all that we have to offer!"
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_UnityTowerTrainersFrom, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_UnityTowerTrainersFrom, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -123,9 +123,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Right now, the number of visitors in\nUnity Tower is [f000]ȁ\u0001\u000b."
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_RightNowNumberVisitors, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_RightNowNumberVisitors, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -138,9 +138,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Wow! So you like\n[f000]ď\u0001\u0006, then!"
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_WowLikeThen, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_WowLikeThen, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -150,9 +150,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Awesome! The ceiling is sooo high![f000]븁\u0000\nI wonder how many of me\nyou'd have to stack up to reach it?"
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_AwesomeCeilingSoooHigh, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_AwesomeCeilingSoooHigh, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -162,9 +162,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Coming to Unity Tower always\ngets me excited![f000]븁\u0000\nBeing here always reminds me of how big\nthe world really is!"
-    ParentActorMsg MSGFILE_SCRIPT, UnityTower2_Text_ComingUnityTowerAlways, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UnityTower2_Text_ComingUnityTowerAlways, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -331,9 +331,9 @@ L_041E:
 
 L_0424:
     WordSetPlayerName 3
-    ActorMsg MSGFILE_SCRIPT, 0x8025, 4, 0, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8025, 4, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -345,21 +345,21 @@ Script_8:
     WorkSetConst 0x8026, 1
     SEPlay SEQ_SE_FLD_124
     SEWait
-    ActorCmdExec 4, Movement_0BC0
-    ActorCmdWait
+    ActorCommandExec 4, Movement_0BC0
+    ActorCommandWait
     // "Hey, you over there!\nCome here for a second.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UnityTower2_Text_HeyOverThereCome, 4, 6, 0
-    ActorMsgClose
-    ActorCmdExec 4, Movement_0BC8
-    ActorCmdExec 255, Movement_0BD4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, UnityTower2_Text_HeyOverThereCome, 4, 6, 0
+    ActorMessageClose
+    ActorCommandExec 4, Movement_0BC8
+    ActorCommandExec 255, Movement_0BD4
+    ActorCommandWait
     VMStackPush EVENT_WORK_0x4086
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04AE
     // "You're a new face.\nIs this your first time here?[f000]븁\u0000\nUnity Tower is the place where\nTrainers come from all over the world.[f000]븁\u0000\nThat's why I work hard every day doing\nsecurity checks to protect those[f000]븀\u0000\nyoung Trainers.[f000]븁\u0000\nDon't loiter around here\nand cause trouble.[f000]븀\u0000\n...'Kay, you can pass.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, UnityTower2_Text_YoureNewFaceFirst, 4, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, UnityTower2_Text_YoureNewFaceFirst, 4, 0, 0
+    ActorMessageClose
     WorkSetConst EVENT_WORK_0x4086, 1
     VMJump L_06AF
 
@@ -507,46 +507,46 @@ L_0685:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06AF
     WordSetPlayerName 3
-    ActorMsg MSGFILE_SCRIPT, 0x8027, 4, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8027, 4, 0, 0
+    ActorMessageClose
     WorkGet EVENT_WORK_0x4086, EVENT_WORK_0x4002
 
 L_06AF:
-    ActorCmdExec 4, Movement_0BDC
-    ActorCmdWait
+    ActorCommandExec 4, Movement_0BDC
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x4001, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 L_06C5:
-    ActorCmdExec 0, Movement_074C
-    ActorCmdWait
-    ActorCmdExec 255, Movement_075C
-    ActorCmdWait
-    BMCreateHandleByGPos 0x8020, 1, 14, 6
-    BMHndAudioVisualAnmPlay 0x8020, 0
-    BMHndAnmWait 0x8020
-    ActorCmdExec 255, Movement_0764
-    ActorCmdWait
-    BMHndAudioVisualAnmPlay 0x8020, 1
-    BMHndAnmWait 0x8020
+    ActorCommandExec 0, Movement_074C
+    ActorCommandWait
+    ActorCommandExec 255, Movement_075C
+    ActorCommandWait
+    BMCreateHandleByGPosition 0x8020, 1, 14, 6
+    BMHndAudioVisualAnimPlay 0x8020, 0
+    BMHndAnimWait 0x8020
+    ActorCommandExec 255, Movement_0764
+    ActorCommandWait
+    BMHndAudioVisualAnimPlay 0x8020, 1
+    BMHndAnimWait 0x8020
     BMReleaseHandle 0x8020
     VMReturn
 
 L_0707:
-    BMCreateHandleByGPos 0x8020, 1, 14, 6
-    BMHndAudioVisualAnmPlay 0x8020, 0
-    BMHndAnmWait 0x8020
-    ActorCmdExec 255, Movement_0770
-    ActorCmdWait
-    BMHndAudioVisualAnmPlay 0x8020, 1
-    ActorCmdExec 255, Movement_0778
-    ActorCmdWait
-    BMHndAnmWait 0x8020
+    BMCreateHandleByGPosition 0x8020, 1, 14, 6
+    BMHndAudioVisualAnimPlay 0x8020, 0
+    BMHndAnimWait 0x8020
+    ActorCommandExec 255, Movement_0770
+    ActorCommandWait
+    BMHndAudioVisualAnimPlay 0x8020, 1
+    ActorCommandExec 255, Movement_0778
+    ActorCommandWait
+    BMHndAnimWait 0x8020
     BMReleaseHandle 0x8020
-    ActorCmdExec 0, Movement_0780
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0780
+    ActorCommandWait
     VMReturn
     .balign 4, 0
 

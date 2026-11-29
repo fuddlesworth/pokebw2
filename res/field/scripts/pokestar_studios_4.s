@@ -53,9 +53,9 @@ Script_24:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Movies are wonderful!\nThey get two thumbs up!"
-    ParentActorMsg MSGFILE_SCRIPT, PokestarStudios4_Text_MoviesWonderfulTheyGet, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PokestarStudios4_Text_MoviesWonderfulTheyGet, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -65,9 +65,9 @@ Script_25:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The records set by Pokéstar Studios\nmovies are left on this board!"
-    ParentActorMsg MSGFILE_SCRIPT, PokestarStudios4_Text_RecordsSetByPokestar, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PokestarStudios4_Text_RecordsSetByPokestar, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -417,8 +417,8 @@ L_0686:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WordSetPlayerName 0
-    ActorMsg MSGFILE_SCRIPT, 0x8020, 0x8011, 2, 0
-    MsgWaitAdvance
+    ActorMessage MSGFILE_SCRIPT, 0x8020, 0x8011, 2, 0
+    MessageWaitAdvance
     GetFanGift EVENT_WORK_0x4002, 0x8021, 0x8027, 0x8028
     VMStackPush 0x8029
     VMStackPushConst 0
@@ -440,7 +440,7 @@ L_06E6:
 
 L_06EC:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMReturn
 
 L_06F2:
@@ -450,7 +450,7 @@ L_06F2:
     VMJump L_071D
 
 L_070B:
-    ActorMsg MSGFILE_SCRIPT, 0x8022, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8022, 0x8011, 2, 0
     VMJump L_0767
 
 L_071D:
@@ -459,7 +459,7 @@ L_071D:
     VMJump L_0742
 
 L_0730:
-    ActorMsg MSGFILE_SCRIPT, 0x8023, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8023, 0x8011, 2, 0
     VMJump L_0767
 
 L_0742:
@@ -468,7 +468,7 @@ L_0742:
     VMJump L_0767
 
 L_0755:
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8011, 2, 0
     VMJump L_0767
 
 L_0767:
@@ -476,9 +476,9 @@ L_0767:
 
 L_0769:
     WorkSetConst 0x802a, 0
-    ActorMsg MSGFILE_SCRIPT, 0x8025, 0x8011, 2, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, 0x8025, 0x8011, 2, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     ItemCheckSpace 0x8027, 0x8028, 0x802a
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -491,7 +491,7 @@ L_0769:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07CC
-    ActorMsg MSGFILE_SCRIPT, 0x8026, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8026, 0x8011, 2, 0
     VMJump L_07D8
 
 L_07CC:

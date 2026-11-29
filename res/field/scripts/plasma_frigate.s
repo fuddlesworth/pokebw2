@@ -70,15 +70,15 @@ Script_1:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_011D
     DebugPrint 12
-    ActorSetGPos 0, 12, 0, 29, 3
-    ActorSetGPos 255, 8, 0, 30, 3
+    ActorSetGPosition 0, 12, 0, 29, 3
+    ActorSetGPosition 255, 8, 0, 30, 3
 
 L_011D:
     VMStackPush EVENT_WORK_0x40f0
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013C
-    ActorSetGPos 255, 9, 0, 30, 3
+    ActorSetGPosition 255, 9, 0, 30, 3
 
 L_013C:
     VMStackPush EVENT_WORK_0x40f0
@@ -90,29 +90,29 @@ L_013C:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_020B
     DebugPrint 22
-    ActorSetGPos 0, 13, 0, 34, 1
-    ActorSetGPos 1, 11, 0, 28, 0
-    ActorSetGPos 2, 10, 0, 31, 3
-    ActorSetGPos 4, 14, 0, 31, 2
-    ActorSetGPos 5, 12, 0, 27, 1
-    ActorSetGPos 6, 11, 0, 27, 1
-    ActorSetGPos 7, 13, 0, 35, 0
-    ActorSetGPos 8, 12, 0, 35, 0
-    ActorSetGPos 3, 14, 0, 36, 0
-    ActorSetGPos 9, 11, 0, 36, 0
-    ActorSetGPos 10, 15, 0, 35, 2
-    ActorSetGPos 11, 14, 0, 28, 2
-    ActorSetGPos 12, 13, 0, 26, 1
-    ActorSetGPos 13, 14, 0, 27, 2
+    ActorSetGPosition 0, 13, 0, 34, 1
+    ActorSetGPosition 1, 11, 0, 28, 0
+    ActorSetGPosition 2, 10, 0, 31, 3
+    ActorSetGPosition 4, 14, 0, 31, 2
+    ActorSetGPosition 5, 12, 0, 27, 1
+    ActorSetGPosition 6, 11, 0, 27, 1
+    ActorSetGPosition 7, 13, 0, 35, 0
+    ActorSetGPosition 8, 12, 0, 35, 0
+    ActorSetGPosition 3, 14, 0, 36, 0
+    ActorSetGPosition 9, 11, 0, 36, 0
+    ActorSetGPosition 10, 15, 0, 35, 2
+    ActorSetGPosition 11, 14, 0, 28, 2
+    ActorSetGPosition 12, 13, 0, 26, 1
+    ActorSetGPosition 13, 14, 0, 27, 2
 
 L_020B:
     VMStackPush EVENT_WORK_0x40f1
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0248
-    ActorSetGPos 14, 18, 0, 45, 0
-    ActorSetGPos 15, 19, 0, 46, 0
-    ActorSetGPos 0, 18, 0, 16, 0
+    ActorSetGPosition 14, 18, 0, 45, 0
+    ActorSetGPosition 15, 19, 0, 46, 0
+    ActorSetGPosition 0, 18, 0, 16, 0
     VMJump L_0267
 
 L_0248:
@@ -120,7 +120,7 @@ L_0248:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0267
-    ActorSetGPos 0, 18, 0, 16, 0
+    ActorSetGPosition 0, 18, 0, 16, 0
 
 L_0267:
     VMCall L_0277
@@ -137,8 +137,8 @@ L_0277:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02AE
-    ObjInitWarpGPos 2, 0, 0, 0
-    ObjInitWarpGPos 3, 0, 0, 0
+    ObjInitWarpGPosition 2, 0, 0, 0
+    ObjInitWarpGPosition 3, 0, 0, 0
     VMJump L_02D5
 
 L_02AE:
@@ -146,16 +146,16 @@ L_02AE:
     VMStackPushConst 22
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02D5
-    ObjInitWarpGPos 1, 0, 0, 0
-    ObjInitWarpGPos 0, 0, 0, 0
+    ObjInitWarpGPosition 1, 0, 0, 0
+    ObjInitWarpGPosition 0, 0, 0, 0
 
 L_02D5:
     VMStackPush EVENT_WORK_0x40c6
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0302
-    ObjInitWarpGPos 6, 0, 0, 0
-    ObjInitWarpGPos 7, 0, 0, 0
+    ObjInitWarpGPosition 6, 0, 0, 0
+    ObjInitWarpGPosition 7, 0, 0, 0
     VMJump L_0343
 
 L_0302:
@@ -163,13 +163,13 @@ L_0302:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_032F
-    ObjInitWarpGPos 4, 0, 0, 0
-    ObjInitWarpGPos 7, 0, 0, 0
+    ObjInitWarpGPosition 4, 0, 0, 0
+    ObjInitWarpGPosition 7, 0, 0, 0
     VMJump L_0343
 
 L_032F:
-    ObjInitWarpGPos 4, 0, 0, 0
-    ObjInitWarpGPos 6, 0, 0, 0
+    ObjInitWarpGPosition 4, 0, 0, 0
+    ObjInitWarpGPosition 6, 0, 0, 0
 
 L_0343:
     WorkSetConst 0x8024, 0
@@ -181,116 +181,116 @@ Script_22:
     ActorWalkRoute 255, 12, 31, 1, 8, 1
     ActorWalkRoute 0, 13, 32, 1, 8, 1
     ActorWalkRoute 1, 14, 31, 1, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 0, Movement_1408
-    ActorCmdWait
+    ActorCommandExec 0, Movement_1408
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: This ship...[f000]븁\u0000\nWhy is it so cold?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ShipWhyCold, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_13E4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ShipWhyCold, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_13E4
+    ActorCommandWait
     // "Cheren: And...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_Cheren, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_063C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_Cheren, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_063C
+    ActorCommandWait
     // "It seems like it's disguised\nas an old sailboat...[f000]븀\u0000\nBut that can't be it, right?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_SeemsLikeItsDisguised, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_SeemsLikeItsDisguised, 1, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 2, 13, 29, 1, 8, 1
     VMSleep 16
-    ActorCmdExec 0, Movement_13D4
-    ActorCmdExec 1, Movement_13D4
-    ActorCmdExec 255, Movement_13D4
-    ActorCmdWait
-    ActorCmdWait
+    ActorCommandExec 0, Movement_13D4
+    ActorCommandExec 1, Movement_13D4
+    ActorCommandExec 255, Movement_13D4
+    ActorCommandWait
+    ActorCommandWait
     // "Team Plasma: Why should you care?[f000]븁\u0000\nBy the time we're done with you,\nit won't matter anyway![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaWhyShould, 2, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaWhyShould, 2, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 5, 12, 27, 1, 8, 1
     ActorWalkRoute 6, 11, 27, 1, 8, 1
     ActorWalkRoute 11, 14, 28, 1, 8, 1
     ActorWalkRoute 12, 13, 26, 1, 8, 1
     ActorWalkRoute 13, 14, 27, 1, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     WordSetLoadRivalName 1
     BGMPlay SEQ_BGM_SW_D_27_F_AJITO
     FlagReset EVENT_FLAG_0x0a00
     BGMAmbienceResume
     // "[f000]Ā\u0001\u0001: You guys...\nSeriously, this is Team Plasma's base?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_GuysSeriouslyTeamPlasmas, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_GuysSeriouslyTeamPlasmas, 0, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 4, 14, 33, 1, 8, 1
     VMSleep 32
-    ActorCmdExec 1, Movement_13F4
+    ActorCommandExec 1, Movement_13F4
     VMSleep 8
-    ActorCmdExec 0, Movement_13F4
-    ActorCmdExec 255, Movement_13F4
-    ActorCmdWait
+    ActorCommandExec 0, Movement_13F4
+    ActorCommandExec 255, Movement_13F4
+    ActorCommandWait
     // "Team Plasma: Correct answer![f000]븁\u0000\nSo that's why, as you can see...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaCorrectAnswer, 4, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaCorrectAnswer, 4, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 8, 12, 35, 1, 8, 1
     ActorWalkRoute 7, 13, 35, 1, 8, 1
     ActorWalkRoute 3, 14, 36, 1, 8, 1
     ActorWalkRoute 9, 11, 36, 1, 8, 1
     ActorWalkRoute 10, 15, 35, 1, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     // "There are so many of us here![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ThereManyUsHere, 4, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ThereManyUsHere, 4, 0, 0
+    MessageWindowCloseAll
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Is this all?\nI think you need more backup.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_AllThinkNeedMore, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_AllThinkNeedMore, 0, 0, 0
+    MessageWindowCloseAll
     // "Team Plasma: Ha ha ha! Oooh, I'm\nso scared, big tough guy![f000]븁\u0000\nOK!\nPulverize these punks![f000]븀\u0000\nPlasmaaaa![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaHaHa, 2, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_13D4
-    ActorCmdExec 1, Movement_13E4
-    ActorCmdExec 255, Movement_13EC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaHaHa, 2, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_13D4
+    ActorCommandExec 1, Movement_13E4
+    ActorCommandExec 255, Movement_13EC
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: Hey, just to let you know...[f000]븁\u0000\nI'm about to unleash my rage![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_HeyJustLetKnow, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_0678
-    ActorCmdExec 4, Movement_0688
-    ActorCmdExec 0, Movement_06A4
-    ActorCmdExec 1, Movement_0694
-    ActorCmdExec 255, Movement_13DC
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_HeyJustLetKnow, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_0678
+    ActorCommandExec 4, Movement_0688
+    ActorCommandExec 0, Movement_06A4
+    ActorCommandExec 1, Movement_0694
+    ActorCommandExec 255, Movement_13DC
     VMSleep 16
-    ActorCmdExec 13, Movement_13E4
-    ActorCmdExec 10, Movement_13E4
-    ActorCmdExec 11, Movement_13E4
-    ActorCmdWait
+    ActorCommandExec 13, Movement_13E4
+    ActorCommandExec 10, Movement_13E4
+    ActorCommandExec 11, Movement_13E4
+    ActorCommandWait
     // "Team Plasma: You're first![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaYoureFirst, 2, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_13A4
-    ActorCmdExec 255, Movement_13E4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaYoureFirst, 2, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_13A4
+    ActorCommandExec 255, Movement_13E4
+    ActorCommandWait
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_5, 0, 0
     VMCall L_1268
-    ActorCmdExec 2, Movement_06AC
-    ActorCmdWait
+    ActorCommandExec 2, Movement_06AC
+    ActorCommandWait
     // "Team Plasma: Next! Next!\nHurry up already![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaNextNext, 2, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaNextNext, 2, 0, 0
+    MessageWindowCloseAll
     // "Team Plasma: It's my turn!\nActually, it's Trubbish time![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaItsTurn, 4, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 4, Movement_13AC
-    ActorCmdExec 255, Movement_13EC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaItsTurn, 4, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 4, Movement_13AC
+    ActorCommandExec 255, Movement_13EC
+    ActorCommandWait
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_6, 0, 0
     VMCall L_1268
     // "Team Plasma: What's with this Trainer?![f000]븁\u0000\nThis reminds me of that Trainer who\nmessed with us two years ago...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaWhatsTrainer, 4, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 4, Movement_06BC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaWhatsTrainer, 4, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 4, Movement_06BC
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x40f0, 2
     HollowRivalSetValue 0, 0
     HollowRivalSetValue 1, 16
@@ -361,9 +361,9 @@ Script_6:
     VMJumpIf CMP_STACK, L_0701
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ā\u0001\u0001: This is a piece of cake!\nGo back up Cheren!"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_PieceCakeGoBack, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_PieceCakeGoBack, 0, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_08AF
 
 L_0701:
@@ -373,9 +373,9 @@ L_0701:
     VMJumpIf CMP_STACK, L_0852
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ā\u0001\u0001: I'm gonna end this,\nso back me up![f000]븁\u0000\nOK, Plasma punk, are YOU the thief\nwho stole a Purrloin in Aspertia[f000]븀\u0000\nfive years back?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ImGonnaEndBack, 0, 0, 0
-    MsgWinCloseAll
-    PlayerGetGPos 0x8022, 0x8023
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ImGonnaEndBack, 0, 0, 0
+    MessageWindowCloseAll
+    PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8022
     VMStackPushConst 14
     VMStackCmp CMP_EQ
@@ -384,7 +384,7 @@ L_0701:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_075D
-    ActorCmdExec 255, Movement_08B8
+    ActorCommandExec 255, Movement_08B8
     VMJump L_0796
 
 L_075D:
@@ -396,16 +396,16 @@ L_075D:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_078E
-    ActorCmdExec 255, Movement_08C8
+    ActorCommandExec 255, Movement_08C8
     VMJump L_0796
 
 L_078E:
-    ActorCmdExec 255, Movement_13DC
+    ActorCommandExec 255, Movement_13DC
 
 L_0796:
-    ActorCmdExec 7, Movement_13B4
-    ActorCmdExec 8, Movement_13B4
-    ActorCmdWait
+    ActorCommandExec 7, Movement_13B4
+    ActorCommandExec 8, Movement_13B4
+    ActorCommandWait
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -458,9 +458,9 @@ L_0852:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "[f000]Ā\u0001\u0001: Take care of that guy!\nHe's no problem for you, right?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TakeCareGuyHes, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TakeCareGuyHes, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_08AF
 
 L_0895:
@@ -469,9 +469,9 @@ L_0895:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "[f000]Ā\u0001\u0001: I'm fine...\nLet's try to find a way inside."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ImFineLetsTry, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ImFineLetsTry, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_08AF:
     FinishAllEvents
@@ -500,14 +500,14 @@ Script_7:
     VMJumpIf CMP_STACK, L_0A28
     SEPlay SEQ_SE_MESSAGE
     // "Team Plasma: Tch!\nIt's two against one now![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaTchIts, 5, 0, 0
-    MsgWinCloseAll
-    PlayerGetDir 0x8021
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaTchIts, 5, 0, 0
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8021
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0926
-    ActorCmdExec 1, Movement_13DC
+    ActorCommandExec 1, Movement_13DC
     VMJump L_094F
 
 L_0926:
@@ -515,18 +515,18 @@ L_0926:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0947
-    ActorCmdExec 1, Movement_13E4
+    ActorCommandExec 1, Movement_13E4
     VMJump L_094F
 
 L_0947:
-    ActorCmdExec 1, Movement_13EC
+    ActorCommandExec 1, Movement_13EC
 
 L_094F:
-    ActorCmdWait
+    ActorCommandWait
     // "Cheren: [f000]Ā\u0001\u0000![f000]븁\u0000\nI'd like to show them what the two of us\ncan do, so could you help me out?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenIdLikeShow, 1, 0, 0
-    MsgWinCloseAll
-    PlayerGetGPos 0x8022, 0x8023
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenIdLikeShow, 1, 0, 0
+    MessageWindowCloseAll
+    PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8022
     VMStackPushConst 10
     VMStackCmp CMP_EQ
@@ -535,7 +535,7 @@ L_094F:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0996
-    ActorCmdExec 255, Movement_0A44
+    ActorCommandExec 255, Movement_0A44
     VMJump L_09CF
 
 L_0996:
@@ -547,26 +547,26 @@ L_0996:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_09C7
-    ActorCmdExec 255, Movement_0A54
+    ActorCommandExec 255, Movement_0A54
     VMJump L_09CF
 
 L_09C7:
-    ActorCmdExec 255, Movement_13D4
+    ActorCommandExec 255, Movement_13D4
 
 L_09CF:
-    ActorCmdExec 5, Movement_13BC
-    ActorCmdExec 6, Movement_13BC
-    ActorCmdExec 1, Movement_13D4
-    ActorCmdWait
+    ActorCommandExec 5, Movement_13BC
+    ActorCommandExec 6, Movement_13BC
+    ActorCommandExec 1, Movement_13D4
+    ActorCommandWait
     CallTrainerMultiBattle 371, 374, 375, 0
     VMCall L_1268
     WordSetPlayerName 0
-    ActorCmdExec 255, Movement_13E4
-    ActorCmdExec 1, Movement_13EC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_13E4
+    ActorCommandExec 1, Movement_13EC
+    ActorCommandWait
     // "Cheren: Thanks!\nYou've really become much stronger![f000]븁\u0000\nHelp out [f000]Ā\u0001\u0001\nnext, OK?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenThanksYouveReally, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenThanksYouveReally, 1, 0, 0
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40f0, 3
     VMJump L_0A3C
 
@@ -574,9 +574,9 @@ L_0A28:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Cheren: There are so many of them.\nWhat a bother!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenThereManyThem, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenThereManyThem, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0A3C:
     FinishAllEvents
@@ -598,27 +598,27 @@ Movement_0A54:
 L_0A60:
     WordSetLoadRivalName 1
     WordSetPlayerName 0
-    MultiMsg 63, 6, 20, 1
+    MultiMessage 63, 6, 20, 1
     VMSleep 26
-    MultiMsg 64, 4, 11, 2
+    MultiMessage 64, 4, 11, 2
     VMSleep 26
-    MsgWinCloseNo 1
-    MultiMsg 65, 13, 2, 3
+    MessageWindowCloseNumber 1
+    MultiMessage 65, 13, 2, 3
     VMSleep 26
-    MsgWinCloseNo 2
-    MultiMsg 66, 18, 14, 4
+    MessageWindowCloseNumber 2
+    MultiMessage 66, 18, 14, 4
     VMSleep 26
-    MsgWinCloseNo 3
+    MessageWindowCloseNumber 3
     VMSleep 26
-    MsgWinCloseNo 4
+    MessageWindowCloseNumber 4
     // "[f000]Ā\u0001\u0001: That's the last of 'em![f000]븁\u0000\nWell now... Why don't you tell me\neverything you know about Purrloin?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ThatsLastEmWell, 0, 3, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_13E4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ThatsLastEmWell, 0, 3, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_13E4
+    ActorCommandWait
     // "Cheren: Good idea...[f000]븁\u0000\nThere are a lot of things I want\nto ask about as well.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenGoodIdeaThere, 1, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenGoodIdeaThere, 1, 5, 0
+    MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x0341
     FlagReset EVENT_FLAG_0x0342
     SEPlay SEQ_SE_KAIDAN
@@ -626,57 +626,57 @@ L_0A60:
     SEWait
     BGMPlay SEQ_BGM_E_7_SAGE
     // "???: What is going on?[f000]븁\u0000"
-    InfoMsg PlasmaFrigate_Text_WhatGoing, 1
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_13D4
+    InfoMessage PlasmaFrigate_Text_WhatGoing, 1
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_13D4
     ActorWalkRoute 16, 13, 30, 1, 8, 1
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xd8000, 0, 0x1f9000, 30
-    ActorCmdExec 5, Movement_0BF8
-    ActorCmdExec 12, Movement_0C10
+    ActorCommandExec 5, Movement_0BF8
+    ActorCommandExec 12, Movement_0C10
     VMSleep 10
-    ActorCmdExec 6, Movement_13EC
-    ActorCmdExec 11, Movement_13E4
-    ActorCmdExec 13, Movement_13E4
-    ActorCmdWait
+    ActorCommandExec 6, Movement_13EC
+    ActorCommandExec 11, Movement_13E4
+    ActorCommandExec 13, Movement_13E4
+    ActorCommandWait
     EvCameraWait
-    ActorCmdExec 16, Movement_0C24
-    ActorCmdWait
+    ActorCommandExec 16, Movement_0C24
+    ActorCommandWait
     // "Cheren: Oh, good grief...[f000]븁\u0000\nYou're the person who was\nshivering in the Cold Storage, right?[f000]븁\u0000\nWasn't your name Zinzolin?[f000]븁\u0000\nYou're going to have to tell me what\nyou're planning to do with this ship.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenOhGoodGrief, 1, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenOhGoodGrief, 1, 6, 0
+    MessageWindowCloseAll
     // "Zinzolin: YOU![f000]븁\u0000\nOnce again, we will use the\nlegendary Dragon-type Pokémon[f000]븀\u0000\nand we will rule the Unova region![f000]븁\u0000\nCurious Trainers, we shall not\nlet you run around as you please![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ZinzolinOnceAgainWe, 16, 5, 0
-    MsgWinCloseAll
-    ActorCmdExec 16, Movement_0C30
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ZinzolinOnceAgainWe, 16, 5, 0
+    MessageWindowCloseAll
+    ActorCommandExec 16, Movement_0C30
+    ActorCommandWait
     // "Shadow Triad!\nGet them out of here![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ShadowTriadGetThem, 16, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ShadowTriadGetThem, 16, 5, 0
+    MessageWindowCloseAll
     BGMChangeMap
     EvCameraMoveToDefault 24
     ActorAdd 17
-    ActorCmdExec 17, Movement_0C50
+    ActorCommandExec 17, Movement_0C50
     ActorAdd 18
     ActorAdd 19
-    ActorCmdExec 18, Movement_0C50
-    ActorCmdExec 19, Movement_0C50
-    ActorCmdWait
+    ActorCommandExec 18, Movement_0C50
+    ActorCommandExec 19, Movement_0C50
+    ActorCommandWait
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
     // "Shadow Triad: By the way,\nwe are not your...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ShadowTriadByWay, 17, 4, 0
-    MsgWinCloseAll
-    ActorCmdExec 16, Movement_13DC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ShadowTriadByWay, 17, 4, 0
+    MessageWindowCloseAll
+    ActorCommandExec 16, Movement_13DC
+    ActorCommandWait
     // "Zinzolin: I know!\nBut kick them out of here now![f000]븁\u0000"
-    InfoMsg PlasmaFrigate_Text_ZinzolinKnowButKick, 1
-    MsgWinCloseAll
+    InfoMessage PlasmaFrigate_Text_ZinzolinKnowButKick, 1
+    MessageWindowCloseAll
     // "Shadow Triad: Move.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ShadowTriadMove, 17, 4, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ShadowTriadMove, 17, 4, 0
+    MessageWindowCloseAll
     VMReturn
     .balign 4, 0
 
@@ -722,9 +722,9 @@ Script_8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: Go! Go![f000]븁\u0000\nSomebody avenge me\nand take these guys out!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaGoGo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaGoGo, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -734,9 +734,9 @@ Script_9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: What's with this Trainer?![f000]븁\u0000\nThis reminds me of that Trainer who\nmessed with us two years ago..."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaWhatsTrainer_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaWhatsTrainer_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -750,18 +750,18 @@ Script_10:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: The Gym Leader is\nirritating, but you...[f000]븀\u0000\nYou are a horrible little brat!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaGymLeader, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaGymLeader, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0CDF
 
 L_0CCB:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: Hey, I remember you!\nYou're gonna pay for Virbank![f000]븁\u0000\nYou and the Gym Leader are going\ndown, so you'd better brace yourself!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaHeyRemember, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaHeyRemember, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0CDF:
     FinishAllEvents
@@ -773,9 +773,9 @@ Script_11:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: Tch!\nIt's two against one now![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaTchIts, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaTchIts, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -784,9 +784,9 @@ Script_12:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Team Plasma: This guy...\nMore than strong, he's scary![f000]븀\u0000\nHe's really cheesed off!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaGuyMore, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaGuyMore, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -796,9 +796,9 @@ Script_13:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: Look around you![f000]븁\u0000\nSee how many of us there are?\nJust surrender already!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaLookAround, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaLookAround, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -808,9 +808,9 @@ Script_14:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: Ooogz...\nStrong for such a little brat!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaOoogzStrong, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaOoogzStrong, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -820,9 +820,9 @@ Script_15:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: That little punk\nwas too intense![f000]븁\u0000\nEspecially for someone whose head\nlooks like a Qwilfish!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaLittlePunk, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaLittlePunk, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -832,9 +832,9 @@ Script_16:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: I'm not losing![f000]븁\u0000\nWell, actually, I haven't\nreceived a Pokémon yet!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaImNot, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaImNot, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -844,9 +844,9 @@ Script_17:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: What's this?[f000]븁\u0000\nAre the Gym Leaders\ngoing to interfere with us again?"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaWhatsGym, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaWhatsGym, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -856,9 +856,9 @@ Script_18:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: I didn't stand a chance...[f000]븁\u0000\nAnd I bullied--I mean trained--my\nPokémon for two whole years, too!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaDidntStand, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaDidntStand, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -868,9 +868,9 @@ Script_19:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: Sniff...\nOur plans might fail again..."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaSniffOur, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaSniffOur, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -879,9 +879,9 @@ Script_20:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Intruders!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_Intruders, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_Intruders, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -890,9 +890,9 @@ Script_21:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "For now, let them through!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_NowLetThemThrough, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_NowLetThemThrough, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -901,9 +901,9 @@ Script_27:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Don't try to get out of your\nwatch with stupid talk like that!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_DontTryGetOut, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_DontTryGetOut, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -912,9 +912,9 @@ Script_28:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "And, um, did you find the swimsuit\nguy who lowered the gangplank?"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_UmDidFindSwimsuit, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_UmDidFindSwimsuit, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -923,24 +923,24 @@ Script_23:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 0, Movement_13E4
-    ActorCmdWait
+    ActorCommandExec 0, Movement_13E4
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: Take care of that guy!\nHe's no problem for you, right?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TakeCareGuyHes, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_13EC
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TakeCareGuyHes, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_13EC
     ActorWalkRoute 14, 10, 30, 1, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     // "Team Plasma: You![f000]븁\u0000\nYou must be friends of Smiley Swimsuit,\nthat guy who lowered the gangplank![f000]븁\u0000\nAaargh! You even got the roadblock\nCrustle out of the way![f000]븁\u0000\nHere I come!\nPlasmaaaa![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaMustFriends, 14, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaMustFriends, 14, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_40, 0, 0
     VMCall L_1268
-    ActorCmdExec 14, Movement_0FC0
-    ActorCmdWait
+    ActorCommandExec 14, Movement_0FC0
+    ActorCommandWait
     // "Team Plasma: Oh no!\nThe hatch is still open![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaOhNo, 14, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaOhNo, 14, 0, 0
+    MessageWindowCloseAll
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -948,7 +948,7 @@ Script_23:
     VMJumpIf CMP_STACK, L_0F04
     ActorWalkRoute 14, 13, 20, 1, 4, 0
     ActorWalkRoute 15, 13, 20, 1, 4, 0
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x40f2, 2
     ActorDelete 14
     ActorDelete 15
@@ -959,23 +959,23 @@ Script_23:
 L_0F04:
     ActorWalkRoute 14, 13, 38, 1, 4, 0
     ActorWalkRoute 15, 14, 38, 1, 4, 0
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst EVENT_WORK_0x40f1, 2
-    ActorSetGPos 14, 18, 0, 45, 0
-    ActorSetGPos 15, 19, 0, 46, 0
+    ActorSetGPosition 14, 18, 0, 45, 0
+    ActorSetGPosition 15, 19, 0, 46, 0
 
 L_0F40:
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 0, Movement_13E4
-    ActorCmdWait
+    ActorCommandExec 0, Movement_13E4
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: OK!\nThis time we'll check out the ship![f000]븁\u0000\nWhen we were in Driftveil City,\nZinzolin came from this direction![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_OkTimeWellCheck, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_OkTimeWellCheck, 0, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 0, 12, 20, 1, 4, 0
-    ActorCmdExec 255, Movement_13D4
-    ActorCmdWait
-    ActorSetGPos 0, 18, 0, 16, 0
+    ActorCommandExec 255, Movement_13D4
+    ActorCommandWait
+    ActorSetGPosition 0, 18, 0, 16, 0
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -1022,31 +1022,31 @@ Script_4:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8022
     VMStackPushConst 16
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_104B
-    ActorCmdExec 0, Movement_13E4
+    ActorCommandExec 0, Movement_13E4
     VMJump L_1053
 
 L_104B:
-    ActorCmdExec 0, Movement_13EC
+    ActorCommandExec 0, Movement_13EC
 
 L_1053:
-    ActorCmdWait
+    ActorCommandWait
     // "This is the place...[f000]븁\u0000\nOK! I'm going![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_PlaceOkImGoing, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_10A8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_PlaceOkImGoing, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_10A8
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
     ActorWalkRoute 255, 18, 15, 1, 8, 0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_139C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_139C
+    ActorCommandWait
     RTReserveScript 6
     MapChangeWarp ZONE_PLASMA_FRIGATE_12, 11, 15, 1
     FinishAllEvents
@@ -1062,31 +1062,31 @@ Script_5:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8022
     VMStackPushConst 16
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_10DF
-    ActorCmdExec 0, Movement_13E4
+    ActorCommandExec 0, Movement_13E4
     VMJump L_10E7
 
 L_10DF:
-    ActorCmdExec 0, Movement_13EC
+    ActorCommandExec 0, Movement_13EC
 
 L_10E7:
-    ActorCmdWait
+    ActorCommandWait
     // "This is the place...[f000]븁\u0000\nOK! I'm going![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_PlaceOkImGoing, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_10A8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_PlaceOkImGoing, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_10A8
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
     ActorWalkRoute 255, 18, 15, 1, 8, 0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_139C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_139C
+    ActorCommandWait
     RTReserveScript 9
     MapChangeWarp ZONE_PLASMA_FRIGATE_2, 11, 15, 1
     FinishAllEvents
@@ -1096,12 +1096,12 @@ L_10E7:
 Script_24:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    ActorCmdExec 22, Movement_1410
-    ActorCmdWait
+    ActorCommandExec 22, Movement_1410
+    ActorCommandWait
     // "Zzz...\nZzz...[f000]븁\u0000\nLooks like he's asleep."
-    InfoMsg PlasmaFrigate_Text_ZzzZzzLooksLike, 1
+    InfoMessage PlasmaFrigate_Text_ZzzZzzLooksLike, 1
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1119,23 +1119,23 @@ Script_29:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_119A
     // "Even the same Pokémon\ncan exhibit different strengths[f000]븀\u0000\ndepending on the Trainer![f000]븁\u0000\nIt's so interesting!\nVery, very interesting![f000]븁\u0000\nWell, now!\nGive me but a moment of your time!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_EvenSamePokemonCan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_EvenSamePokemonCan, 0, 0
     FlagSet EVENT_FLAG_0x01ed
     VMJump L_11A4
 
 L_119A:
     // "Well, now!\nGive me but a moment of your time!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_WellNowGiveBut, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_WellNowGiveBut, 0, 0
 
 L_11A4:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1208
     // "The invisible force that exists between\nyou and Pokémon...[f000]븀\u0000\nThis time I will determine what it is![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_InvisibleForceExistsBetween, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_InvisibleForceExistsBetween, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_COLRESS_2, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1150,26 +1150,26 @@ L_11EE:
 
 L_11F0:
     // "The things you and your Pokémon\nhave seen and felt...[f000]븀\u0000\nDo they belong to you and you alone?[f000]븁\u0000\nIf you would, please have another\nPokémon battle with me.[f000]븁\u0000\nBy facing you, I feel as if I can see\nwhat I should do from now on."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ThingsPokemonHaveSeen, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ThingsPokemonHaveSeen, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_DAILY_0x0ae9
     VMJump L_1216
 
 L_1208:
     // "And I went to all the\ntrouble to come here, too...[f000]븀\u0000\nYou're an unkind person."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_WentAllTroubleCome, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_WentAllTroubleCome, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_1216:
     VMJump L_122A
 
 L_121C:
     // "The things you and your Pokémon\nhave seen and felt...[f000]븀\u0000\nDo they belong to you and you alone?[f000]븁\u0000\nIf you would, please have another\nPokémon battle with me.[f000]븁\u0000\nBy facing you, I feel as if I can see\nwhat I should do from now on."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_ThingsPokemonHaveSeen, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ThingsPokemonHaveSeen, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_122A:
     FinishAllEvents
@@ -1181,9 +1181,9 @@ Script_25:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: The sky sure is vast."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaSkySure, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaSkySure, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1193,9 +1193,9 @@ Script_26:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: I knew...[f000]븁\u0000\nI knew that Ghetsis\nwas using me...[f000]븁\u0000\nBut I had friends here..."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaKnewKnew, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaKnewKnew, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1218,21 +1218,21 @@ L_1298:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1369
     VMCall L_1375
-    ActorSetGPos 2, 10, 0, 30, 3
-    ActorSetGPos 4, 10, 0, 32, 3
-    ActorSetGPos 5, 12, 0, 27, 1
-    ActorSetGPos 6, 11, 0, 27, 1
-    ActorSetGPos 7, 13, 0, 35, 0
-    ActorSetGPos 8, 12, 0, 35, 0
-    ActorSetGPos 3, 14, 0, 36, 0
-    ActorSetGPos 9, 11, 0, 36, 0
-    ActorSetGPos 10, 15, 0, 35, 0
-    ActorSetGPos 11, 14, 0, 28, 1
-    ActorSetGPos 12, 13, 0, 26, 1
-    ActorSetGPos 13, 14, 0, 27, 1
-    ActorSetGPos 0, 12, 0, 32, 0
-    ActorSetGPos 1, 14, 0, 32, 0
-    ActorSetGPos 255, 13, 0, 33, 0
+    ActorSetGPosition 2, 10, 0, 30, 3
+    ActorSetGPosition 4, 10, 0, 32, 3
+    ActorSetGPosition 5, 12, 0, 27, 1
+    ActorSetGPosition 6, 11, 0, 27, 1
+    ActorSetGPosition 7, 13, 0, 35, 0
+    ActorSetGPosition 8, 12, 0, 35, 0
+    ActorSetGPosition 3, 14, 0, 36, 0
+    ActorSetGPosition 9, 11, 0, 36, 0
+    ActorSetGPosition 10, 15, 0, 35, 0
+    ActorSetGPosition 11, 14, 0, 28, 1
+    ActorSetGPosition 12, 13, 0, 26, 1
+    ActorSetGPosition 13, 14, 0, 27, 1
+    ActorSetGPosition 0, 12, 0, 32, 0
+    ActorSetGPosition 1, 14, 0, 32, 0
+    ActorSetGPosition 255, 13, 0, 33, 0
     FlagSet EVENT_FLAG_0x033f
 
 L_1369:
@@ -1246,12 +1246,12 @@ L_1373:
     VMReturn
 
 L_1375:
-    PokePartyGetCount 0x8008, 2
+    PokemonPartyGetCount 0x8008, 2
     VMStackPush 0x8008
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1390
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
 
 L_1390:
     VMReturn

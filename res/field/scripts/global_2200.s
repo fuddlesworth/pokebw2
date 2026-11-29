@@ -24,8 +24,8 @@ L_004C:
     VMReturn
 
 L_0062:
-    PokePartyGetCount 0x8029, 0
-    PokePartyGetCount 0x802a, 2
+    PokemonPartyGetCount 0x8029, 0
+    PokemonPartyGetCount 0x802a, 2
     VMReturn
 
 Script_1:
@@ -41,8 +41,8 @@ Script_1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_017C
     // "Ah, it's you![f000]븁\u0000\nWe were raising your Pokémon,\nand my goodness, were we surprised![f000]븁\u0000\nYour Pokémon was holding an Egg![f000]븁\u0000\nWe don't know how it got there,\nbut your Pokémon had it.[f000]븁\u0000\nYou do want it, don't you?"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_AhItsWeWere, 0x8011, 2, 0
-    YesNoWin 0x8021
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_AhItsWeWere, 0x8011, 2, 0
+    YesNoWindow 0x8021
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -52,8 +52,8 @@ Script_1:
 
 L_00D2:
     // "I really will keep it.\nYou do want this Egg, yes?"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_ReallyWillKeepWant, 0x8011, 2, 0
-    YesNoWin 0x8021
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_ReallyWillKeepWant, 0x8011, 2, 0
+    YesNoWindow 0x8021
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -70,25 +70,25 @@ L_00FB:
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_014E
     DayCareBreed
-    ActorMsgClose
+    ActorMessageClose
     WordSetPlayerName 0
     MEPlay SEQ_ME_TAMAGO_GET
     // "[f000]Ā\u0001\u0000 received the Egg from\nthe Day-Care Man."
-    SystemMsg Global2200_Text_ReceivedEggFromDay, 0
+    SystemMessage Global2200_Text_ReceivedEggFromDay, 0
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
     // "You take good care of it."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_TakeGoodCare, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_TakeGoodCare, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_015E
 
 L_014E:
     // "You have no room for it right now...\nCome back when you've made room."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_HaveNoRoomRight, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_HaveNoRoomRight, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_015E:
     VMJump L_0176
@@ -96,9 +96,9 @@ L_015E:
 L_0164:
     DayCareResetSeed
     // "Well then, I'll hang on to it.\nThanks!"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_WellThenIllHang, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_WellThenIllHang, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0176:
     VMJump L_01D9
@@ -109,9 +109,9 @@ L_017C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01A5
     // "I'm the Day-Care Man.[f000]븁\u0000\nWe take care of the precious Pokémon\nof other Trainers.[f000]븁\u0000\nIf you'd like us to raise your\nPokémon, have a word with my wife."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_ImDayCareMan, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_ImDayCareMan, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_01D9
 
 L_01A5:
@@ -119,11 +119,11 @@ L_01A5:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01D3
-    WordSetDaycarePokeName 0, 0
+    WordSetDaycarePokemonName 0, 0
     // "Glad you came!\nYour [f000]Ă\u0001\u0000's doing just fine."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_GladCameSDoing, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_GladCameSDoing, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_01D9
 
 L_01D3:
@@ -137,7 +137,7 @@ L_01D9:
 
 L_01E5:
     WorkSetConst 0x802c, 0
-    DayCareCalcEggSpawnChance 0x802c
+    DayCareCalculationEggSpawnChance 0x802c
     WorkCmpConst 0x802c, 88
     VMJumpIf CMP_EQ, L_0202
     VMJump L_020E
@@ -201,11 +201,11 @@ L_02BC:
     VMJump L_02C8
 
 L_02C8:
-    WordSetDaycarePokeName 0, 0
-    WordSetDaycarePokeName 1, 1
-    ActorMsg MSGFILE_SCRIPT, 0x8020, 0x8011, 2, 0
+    WordSetDaycarePokemonName 0, 0
+    WordSetDaycarePokemonName 1, 1
+    ActorMessage MSGFILE_SCRIPT, 0x8020, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x802c, 0
     VMReturn
 
@@ -221,25 +221,25 @@ Script_2:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_032D
     // "Ah, there you are!\nMy husband was looking for you."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_AhThereHusbandLooking, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_AhThereHusbandLooking, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0427
 
 L_032D:
-    MoneyWinDisp 31, 1
+    MoneyWindowDisplay 31, 1
     VMStackPush 0x8025
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_035C
     // "I'm the Day-Care Lady.\nWe can raise Pokémon for you.[f000]븁\u0000\nWould you like us to raise\nyour Pokémon?"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_ImDayCareLady, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_ImDayCareLady, 0x8011, 2, 0
     FlagSet EVENT_FLAG_0x0069
     VMJump L_0368
 
 L_035C:
     // "I'm the Day-Care Lady.[f000]븁\u0000\nWe can raise Pokémon for you.\nWhat do you want to do today?"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_ImDayCareLady_2, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_ImDayCareLady_2, 0x8011, 2, 0
 
 L_0368:
     ListMenuAnchorTopRight 31, 5, 0, 1, 32813
@@ -285,13 +285,13 @@ L_03EF:
 
 L_040F:
     // "Very good.\nCome again."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0425
 
 L_0425:
-    MoneyWinClose
+    MoneyWindowClose
 
 L_0427:
     WorkSetConst 0x802d, 0
@@ -304,13 +304,13 @@ L_0433:
     WorkSetConst 0x802f, 0
     WorkSetConst 0x8030, 0
     WorkSetConst 0x8031, 0
-    DayCareCallPokeSelect 0x802e
-    MoneyWinDisp 31, 1
+    DayCareCallPokemonSelect 0x802e
+    MoneyWindowDisplay 31, 1
     VMStackPush 0x802e
     VMStackPush 0x8029
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_04C6
-    PokePartyIsEgg 0x802f, 0x802e
+    PokemonPartyIsEgg 0x802f, 0x802e
     VMStackPush 0x802f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -319,12 +319,12 @@ L_0433:
     VMJump L_04C0
 
 L_048D:
-    PokePartyGetSpecies 0x8030, 0x802e
-    PokePartyGetForme 0x8031, 0x802e
-    PokeVoicePlay 0x8030, 0x8031
-    WordSetPartyPokeName 0, 0x802e
+    PokemonPartyGetSpecies 0x8030, 0x802e
+    PokemonPartyGetForme 0x8031, 0x802e
+    PokemonVoicePlay 0x8030, 0x8031
+    WordSetPartyPokemonName 0, 0x802e
     // "Fine, we'll raise your [f000]Ă\u0001\u0000\nfor a while.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_FineWellRaiseWhile, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_FineWellRaiseWhile, 0x8011, 2, 0
     DayCareDeposit 0x802e
     RecordAdd 24, 1
     WorkSetConst 0x8022, 2
@@ -359,9 +359,9 @@ L_0504:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_053C
     // "You can't leave your only Pokémon\nwith me! How would you battle?[f000]븁\u0000\nCome back another time."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_CantLeaveOnlyPokemon, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_CantLeaveOnlyPokemon, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_053C:
@@ -375,15 +375,15 @@ L_053C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_057A
     // "Huh? Now, now.[f000]븁\u0000\nIf you leave that Pokémon with\nme, you'll be left with just one.[f000]븁\u0000\nYou will be better off if you catch\nsome more, if I do say so myself."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_HuhNowNowIf, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_HuhNowNowIf, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_057A:
     // "Which Pokémon should we raise\nfor you?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_WhichPokemonShouldWe, 0x8011, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_WhichPokemonShouldWe, 0x8011, 2, 0
+    ActorMessageClose
     VMCall L_0433
     WorkCmpConst 0x8022, 0
     VMJumpIf CMP_EQ, L_05A1
@@ -391,9 +391,9 @@ L_057A:
 
 L_05A1:
     // "Very good.\nCome again."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_0645
 
@@ -404,9 +404,9 @@ L_05B9:
 
 L_05CC:
     // "Now, now.\nThat is merely an Egg!"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_NowNowMerelyEgg, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_NowNowMerelyEgg, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
     VMJump L_0645
 
@@ -421,8 +421,8 @@ L_05F7:
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0639
     // "We can raise two of your Pokémon.\nWould you like us to raise another?"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_WeCanRaiseTwo, 0x8011, 2, 0
-    YesNoWin 0x8021
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_WeCanRaiseTwo, 0x8011, 2, 0
+    YesNoWindow 0x8021
     VMStackPush 0x8021
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -443,9 +443,9 @@ L_0645:
 
 L_064B:
     // "Come back for it later."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_ComeBackLater, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_ComeBackLater, 0x8011, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8033, 0
     WorkSetConst 0x8032, 0
     VMReturn
@@ -470,8 +470,8 @@ L_06AE:
     VMJumpIf CMP_STACK, L_0756
     DayCareGetSpecies 0x8039, 0x803c
     DayCareGetSex 0x803b, 0x803c
-    DayCareCalcNewLevel 0x8035, 0x803c
-    WordSetDaycarePokeName 0, 0x803c
+    DayCareCalculationNewLevel 0x8035, 0x803c
+    WordSetDaycarePokemonName 0, 0x803c
     WordSetNumber 1, 0x8035, 3
     DayCareGetSexForNamePrint 0x8010, 0, 0x803c
     WorkCmpConst 0x8010, 0
@@ -519,23 +519,23 @@ L_0756:
     VMReturn
 
 L_078B:
-    DayCareCalcLevelGain 0x8036, 0x8034
-    DayCareCalcWithdrawCost 0x8037, 0x8034
+    DayCareCalculationLevelGain 0x8036, 0x8034
+    DayCareCalculationWithdrawCost 0x8037, 0x8034
     VMStackPush 0x8036
     VMStackPushConst 0
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_07C2
-    WordSetDaycarePokeName 0, 0x8034
+    WordSetDaycarePokemonName 0, 0x8034
     WordSetNumber 1, 0x8036, 2
     // "By level, your [f000]ā\u0001\u0000 has\ngrown by about [f000]ȁ\u0001\u0001.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_ByLevelHasGrown, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_ByLevelHasGrown, 0x8011, 2, 0
 
 L_07C2:
-    WordSetDaycarePokeName 0, 0x8034
+    WordSetDaycarePokemonName 0, 0x8034
     WordSetNumber 1, 0x8037, 5
     // "If you want your [f000]ā\u0001\u0000 back,\nit will cost $[f000]Ȅ\u0001\u0001.[f000]븀\u0000\nDo you want it back?"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_IfWantBackWill, 0x8011, 2, 0
-    YesNoWin 0x8021
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_IfWantBackWill, 0x8011, 2, 0
+    YesNoWindow 0x8021
     VMStackPush 0x8021
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -553,7 +553,7 @@ L_07F9:
     VMReturn
 
 L_081A:
-    PokePartyGetCount 0x8010, 5
+    PokemonPartyGetCount 0x8010, 5
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -563,20 +563,20 @@ L_081A:
 
 L_083B:
     MoneySub 0x8037
-    MoneyWinUpdate
+    MoneyWindowUpdate
     SEPlay SEQ_SE_SYS_22
     SEWait
-    ActorMsgClose
-    ActorCmdExec 0, Movement_08B8
-    ActorCmdWait
+    ActorMessageClose
+    ActorCommandExec 0, Movement_08B8
+    ActorCommandWait
     DayCareGetSpecies 0x8039, 0x8034
     DayCareGetForme 0x803a, 0x8034
-    PokeVoicePlay 0x8039, 0x803a
-    WordSetDaycarePokeName 0, 0x8034
+    PokemonVoicePlay 0x8039, 0x803a
+    WordSetDaycarePokemonName 0, 0x8034
     WordSetPlayerName 1
     // "[f000]Ā\u0001\u0001 took [f000]ā\u0001\u0000 back\nfrom the Day-Care Lady.[f000]븁\u0000"
-    SystemMsg Global2200_Text_TookBackFromDay, 2
-    SystemMsgClose
+    SystemMessage Global2200_Text_TookBackFromDay, 2
+    SystemMessageClose
     DayCareWithdraw 0x8034
     WorkSetConst 0x8023, 2
     WorkSetConst 0x803c, 0
@@ -603,7 +603,7 @@ Movement_08B8:
 L_08D4:
     WorkSetConst 0x803d, 0
     // "You have energetic Pokémon.\nDo you want your Pokémon back?"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_HaveEnergeticPokemonWant, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_HaveEnergeticPokemonWant, 0x8011, 2, 0
     WorkSetConst 0x803d, 1
 
 L_08EC:
@@ -620,7 +620,7 @@ L_08EC:
 
 L_0924:
     // "You don't have enough money..."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_DontHaveEnoughMoney, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_DontHaveEnoughMoney, 0x8011, 2, 0
     LastKeyWait
     WorkSetConst 0x803d, 0
     VMJump L_0A15
@@ -632,7 +632,7 @@ L_093E:
 
 L_0951:
     // "You have no room for it right now...\nCome back when you've made room."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_HaveNoRoomRight, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_HaveNoRoomRight, 0x8011, 2, 0
     LastKeyWait
     WorkSetConst 0x803d, 0
     VMJump L_0A15
@@ -644,7 +644,7 @@ L_096B:
 
 L_097E:
     // "Very good.\nCome again."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
     LastKeyWait
     WorkSetConst 0x803d, 0
     VMJump L_0A15
@@ -660,21 +660,21 @@ L_09AB:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09D8
     // "Very good.\nCome again."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
     LastKeyWait
     WorkSetConst 0x803d, 0
     VMJump L_0A0F
 
 L_09D8:
     // "Do you want to take back the other\none, too?"
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_WantTakeBackOther, 0x8011, 2, 0
-    YesNoWin 0x8021
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_WantTakeBackOther, 0x8011, 2, 0
+    YesNoWindow 0x8021
     VMStackPush 0x8021
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A0F
     // "Very good.\nCome again."
-    ActorMsg MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global2200_Text_VeryGoodComeAgain, 0x8011, 2, 0
     LastKeyWait
     WorkSetConst 0x803d, 0
 
@@ -685,7 +685,7 @@ L_0A15:
     VMJump L_08EC
 
 L_0A1B:
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x803d, 0
     VMReturn
     .balign 4, 0

@@ -19,9 +19,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If you pass through this gate...\nWhere could it be connected to?"
-    ParentActorMsg MSGFILE_SCRIPT, BlackGateGate_Text_IfPassThroughGate, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BlackGateGate_Text_IfPassThroughGate, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -31,9 +31,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "People come and go from\nthe cities and the country while[f000]븀\u0000\nsearching for a place where they belong."
-    ParentActorMsg MSGFILE_SCRIPT, BlackGateGate_Text_PeopleComeGoFrom, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BlackGateGate_Text_PeopleComeGoFrom, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -43,9 +43,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Unova's Challenge...\nBlack Tower or White Treehollow...[f000]븀\u0000\nWhat in the world are they like?"
-    ParentActorMsg MSGFILE_SCRIPT, BlackGateGate_Text_UnovasChallengeBlackTower, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BlackGateGate_Text_UnovasChallengeBlackTower, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

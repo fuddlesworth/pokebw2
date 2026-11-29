@@ -27,14 +27,14 @@ Script_2:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0058
-    ActorSetGPos 0, 15, 22, 7, 1
+    ActorSetGPosition 0, 15, 22, 7, 1
 
 L_0058:
     VMStackPushFlag EVENT_FLAG_0x0969
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0073
-    BMAnmPlayLoop 7, 17, 9
+    BMAnimPlayLoop 7, 17, 9
 
 L_0073:
     VMHalt
@@ -49,14 +49,14 @@ Script_3:
     VMJump L_00A2
 
 L_0096:
-    ActorSetGPos 0, 15, 22, 7, 1
+    ActorSetGPosition 0, 15, 22, 7, 1
 
 L_00A2:
     VMStackPushFlag EVENT_FLAG_0x0969
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BD
-    BMAnmPlayLoop 7, 17, 9
+    BMAnimPlayLoop 7, 17, 9
 
 L_00BD:
     VMHalt
@@ -78,14 +78,14 @@ Script_4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0114
     // "Greetings, challenger.\nMy name is Marshal.[f000]븁\u0000\nI am the No. 1 pupil of my mentor, Alder.[f000]븁\u0000\nIn order to master the art of fighting,\nI've kept training.[f000]븁\u0000\nYou're also walking a similar path\nwith your Pokémon.[f000]븁\u0000\nIt is my intention to test you--to take\nyou to the limits of your strength. Kiai![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_GreetingsChallengerNameMarshal, 0, 1, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_GreetingsChallengerNameMarshal, 0, 1, 0
+    MessageWindowCloseAll
     VMJump L_0122
 
 L_0114:
     // "You look familiar...\nAh, yes. I met you at Twist Mountain.[f000]븁\u0000\nThe strength you are radiating\nis far greater now than before![f000]븁\u0000\nGreetings, challenger.\nMy name is Marshal.[f000]븁\u0000\nI am the No. 1 pupil of my mentor, Alder.[f000]븁\u0000\nIn order to master the art of fighting,\nI've kept training.[f000]븁\u0000\nYou're also walking a similar path\nwith your Pokémon.[f000]븁\u0000\nIt is my intention to test you--to take\nyou to the limits of your strength. Kiai![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_LookFamiliarAhYes, 0, 1, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_LookFamiliarAhYes, 0, 1, 0
+    MessageWindowCloseAll
 
 L_0122:
     FlagSet EVENT_FLAG_0x0969
@@ -133,16 +133,16 @@ L_0186:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01DB
     // "Now... You have become the strongest\nTrainer in this Pokémon League.[f000]븁\u0000\nThe statue in the central chamber will\ntake you to the Champion's room."
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_NowHaveBecomeStrongest, 0, 1, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_NowHaveBecomeStrongest, 0, 1, 0
     VMJump L_01E7
 
 L_01DB:
     // "Whew! Well done![f000]븁\u0000\nAs your battles continue,\naim for even greater heights!"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_WhewWellDoneBattles, 0, 1, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_WhewWellDoneBattles, 0, 1, 0
 
 L_01E7:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0256
 
 L_01F1:
@@ -163,16 +163,16 @@ L_01F1:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0246
     // "Now... You have become the strongest\nTrainer in this Pokémon League.[f000]븁\u0000\nThe statue in the central chamber will\ntake you to the Champion's room."
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_NowHaveBecomeStrongest, 0, 1, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_NowHaveBecomeStrongest, 0, 1, 0
     VMJump L_0252
 
 L_0246:
     // "You are a strong challenger.[f000]븁\u0000\nWalk the path you believe in\nwith the Pokémon you believe in.[f000]븁\u0000\nThe other members of the Elite Four\nare far more powerful than I am.[f000]븁\u0000\nDo not underestimate them!"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_StrongChallengerWalkPath, 0, 1, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_StrongChallengerWalkPath, 0, 1, 0
 
 L_0252:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0256:
     VMJump L_03B1
@@ -183,8 +183,8 @@ L_025C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_034C
     // "I thank you deeply for the chance for\nanother round of combat against you.[f000]븁\u0000\nIn myself, I seek to develop\nthe strength of a fighter.[f000]븁\u0000\nAnd shatter any weakness in myself![f000]븁\u0000\nPrevailing with the force of\nmy convictions![f000]븁\u0000\nVictory, decisive victory, is my intention!\nChallenger, here I come![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_ThankDeeplyChanceAnother, 0, 1, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_ThankDeeplyChanceAnother, 0, 1, 0
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x0969
     WorkSetConst EVENT_WORK_0x400a, 555
     WorkSetConst 0x8021, 0
@@ -230,16 +230,16 @@ L_02E1:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0336
     // "The strength shown by you and your\nPokémon has deeply impressed me...[f000]븁\u0000\nPlease, continue to the next room\nto face the strongest Trainer[f000]븀\u0000\nof the Unova region!"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_StrengthShownByPokemon, 0, 1, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_StrengthShownByPokemon, 0, 1, 0
     VMJump L_0342
 
 L_0336:
     // "There are still many strong Trainers\nin this Pokémon League.[f000]븁\u0000\nYou should deepen your bonds with\nyour Pokémon by battling with them."
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_ThereStillManyStrong, 0, 1, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_ThereStillManyStrong, 0, 1, 0
 
 L_0342:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_03B1
 
 L_034C:
@@ -260,16 +260,16 @@ L_034C:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_03A1
     // "The strength shown by you and your\nPokémon has deeply impressed me...[f000]븁\u0000\nPlease, continue to the next room\nto face the strongest Trainer[f000]븀\u0000\nof the Unova region!"
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_StrengthShownByPokemon, 0, 1, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_StrengthShownByPokemon, 0, 1, 0
     VMJump L_03AD
 
 L_03A1:
     // "During the days when I was young,\nI was wandering all the regions[f000]븀\u0000\nof the world.[f000]븁\u0000\nI was devoted only to training,\nin order to surpass my mentor.[f000]븁\u0000\nAnd when I felt so ashamed\ntwo years ago...[f000]븁\u0000\nMy Pokémon were always there for me.[f000]븁\u0000\nThat thought crossed my mind\neven though I was completely focused[f000]븀\u0000\non our battle...[f000]븁\u0000\nYou're a mysterious Trainer."
-    ActorMsg MSGFILE_SCRIPT, PokemonLeague7_Text_DuringDaysWhenYoung, 0, 1, 0
+    ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_DuringDaysWhenYoung, 0, 1, 0
 
 L_03AD:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_03B1:
     FinishAllEvents
@@ -294,15 +294,15 @@ Script_6:
     ActorsPauseAll
     DisableRailLines 3
     SetCamera 3
-    ActorCmdExec 255, Movement_043C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_043C
+    ActorCommandWait
     PlayMarshalModel3Animation 1
     SEPlay SEQ_SE_SW_RENBU_03
     VMSleep 30
     CallMarshalPlatformEvent
     VMSleep 30
-    ActorCmdExec 0, Movement_0444
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0444
+    ActorCommandWait
     VMSleep 10
     PlayMarshalModel1
     SEPlay SEQ_SE_SW_RENBU_05

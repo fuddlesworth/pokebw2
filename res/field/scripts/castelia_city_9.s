@@ -29,7 +29,7 @@ L_004F:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00F7
     // "Hello, hello!\nWould you like to go to Unity Tower?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity9_Text_HelloHelloWouldLike, 1, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity9_Text_HelloHelloWouldLike, 1, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32801
     ListMenuAdd 5, 65535, 0
     ListMenuAdd 6, 65535, 1
@@ -51,14 +51,14 @@ L_00B6:
 
 L_00C9:
     // "Unity Tower is a place where Trainers\ngather from all over the world![f000]븁\u0000\nIf you have friends who live far away,\nyou may be able to have a merry reunion![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity9_Text_UnityTowerPlaceWhere, 1, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity9_Text_UnityTowerPlaceWhere, 1, 2, 0
     VMJump L_00F1
 
 L_00DB:
     // "Please come again!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity9_Text_PleaseComeAgain, 1, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity9_Text_PleaseComeAgain, 1, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8020, 555
 
 L_00F1:
@@ -69,9 +69,9 @@ L_00F7:
 
 L_00FD:
     // "Hello! This is the ship for Unity Tower."
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity9_Text_HelloShipUnityTower, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity9_Text_HelloShipUnityTower, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_010D:
     WorkSetConst 0x8021, 0
@@ -82,8 +82,8 @@ L_010D:
 
 L_011F:
     // "One person will be on board!\nPlease get on board![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity9_Text_OnePersonWillBoard, 1, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity9_Text_OnePersonWillBoard, 1, 2, 0
+    MessageWindowCloseAll
     PlayerGetExState 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -92,12 +92,12 @@ L_011F:
     PlayerSetSpecialSequence 1
 
 L_0148:
-    PlayerGetDir 0x8010
+    PlayerGetDirection 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016D
-    ActorCmdExec 255, Movement_01DC
+    ActorCommandExec 255, Movement_01DC
     VMJump L_01B7
 
 L_016D:
@@ -105,7 +105,7 @@ L_016D:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018E
-    ActorCmdExec 255, Movement_01E4
+    ActorCommandExec 255, Movement_01E4
     VMJump L_01B7
 
 L_018E:
@@ -113,14 +113,14 @@ L_018E:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01AF
-    ActorCmdExec 255, Movement_01F4
+    ActorCommandExec 255, Movement_01F4
     VMJump L_01B7
 
 L_01AF:
-    ActorCmdExec 255, Movement_0200
+    ActorCommandExec 255, Movement_0200
 
 L_01B7:
-    ActorCmdWait
+    ActorCommandWait
     FadeOutBlackQ
     FadeWait
     FieldClose
@@ -154,9 +154,9 @@ Script_3:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    CallPlaceNameDisp
-    ActorCmdExec 255, Movement_0220
-    ActorCmdWait
+    CallPlaceNameDisplay
+    ActorCommandExec 255, Movement_0220
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

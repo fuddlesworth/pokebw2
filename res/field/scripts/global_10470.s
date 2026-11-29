@@ -19,16 +19,16 @@ Script_2:
     SEPlay SEQ_SE_FLD_68
     SEWait
     // "Click![f000]븁\u0000\nThe sound reverberates."
-    InfoMsg Global10470_Text_ClickSoundReverberates, 2
+    InfoMessage Global10470_Text_ClickSoundReverberates, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FlagReset EVENT_FLAG_0x00d7
     FlagReset EVENT_FLAG_0x00d6
     WorkSetConst EVENT_WORK_0x4094, 0
     WorkSetConst EVENT_WORK_0x4095, 0
     WorkSetConst EVENT_WORK_0x4096, 0
-    ActorSetGPos 0, 80, 3, 79, 1
-    ActorSetGPos 1, 80, 3, 77, 1
+    ActorSetGPosition 0, 80, 3, 79, 1
+    ActorSetGPosition 1, 80, 3, 77, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -38,9 +38,9 @@ Script_3:
     SEPlay SEQ_SE_FLD_153
     SEWait
     // "A dull sound came from far away."
-    InfoMsg Global10470_Text_DullSoundCameFrom, 2
+    InfoMessage Global10470_Text_DullSoundCameFrom, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -51,9 +51,9 @@ Script_4:
     EvCameraShake 5, 0, 3, 8, 1, 0, 1, 5
     SEWait
     // "A dull sound echoed."
-    InfoMsg Global10470_Text_DullSoundEchoed, 2
+    InfoMessage Global10470_Text_DullSoundEchoed, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -64,9 +64,9 @@ Script_5:
     EvCameraShake 8, 0, 3, 15, 1, 0, 1, 5
     SEWait
     // "The dull sound is close!"
-    InfoMsg Global10470_Text_DullSoundClose, 2
+    InfoMessage Global10470_Text_DullSoundClose, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -74,9 +74,9 @@ Script_5:
 Script_6:
     ActorsPauseAll
     // "It's a torrent of water!"
-    InfoMsg Global10470_Text_ItsTorrentWater, 2
+    InfoMessage Global10470_Text_ItsTorrentWater, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     SEPlay SEQ_SE_FLD_156
     EvCameraShake 10, 0, 3, 20, 1, 0, 1, 5
     SEWait
@@ -98,14 +98,14 @@ Script_7:
     VMJumpIf CMP_STACK, L_016F
     EvCameraShake 0, 1, 3, 6, 1, 0, 1, 5
     SEPlay SEQ_SE_FLD_126
-    ActorCmdExec 0, Movement_01D0
-    ActorCmdExec 1, Movement_01D0
-    ActorCmdWait
+    ActorCommandExec 0, Movement_01D0
+    ActorCommandExec 1, Movement_01D0
+    ActorCommandWait
     SEWait
     // "The wall moved, and you can proceed now!"
-    InfoMsg Global10470_Text_WallMovedCanProceed, 2
+    InfoMessage Global10470_Text_WallMovedCanProceed, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FlagSet EVENT_FLAG_0x00d7
     WorkSetConst EVENT_WORK_0x4095, 1
 
@@ -122,14 +122,14 @@ Script_8:
     VMJumpIf CMP_STACK, L_01C7
     EvCameraShake 0, 1, 3, 6, 1, 0, 1, 5
     SEPlay SEQ_SE_FLD_126
-    ActorCmdExec 0, Movement_01DC
-    ActorCmdExec 1, Movement_01DC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_01DC
+    ActorCommandExec 1, Movement_01DC
+    ActorCommandWait
     SEWait
     // "The wall moved, and you can proceed now!"
-    InfoMsg Global10470_Text_WallMovedCanProceed, 2
+    InfoMessage Global10470_Text_WallMovedCanProceed, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FlagSet EVENT_FLAG_0x00d6
     WorkSetConst EVENT_WORK_0x4096, 1
 

@@ -9,9 +9,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
     // "                                                                                                         "
-    SystemMsg NuvemaTown5_Text_Empty, 2
+    SystemMessage NuvemaTown5_Text_Empty, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

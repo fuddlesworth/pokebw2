@@ -40,7 +40,7 @@ Script_30:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0099
-    ActorSetGPos 0, 29, 3, 28, 1
+    ActorSetGPosition 0, 29, 3, 28, 1
 
 L_0099:
     VMHalt
@@ -67,8 +67,8 @@ Script_1:
     ActorsPauseAll
     SEWait
     // "Thank you for sailing with us.[f000]븁\u0000\nThis cruise ship will arrive\nin Castelia City shortly.[f000]븁\u0000"
-    SystemMsg RoyalUnova_Text_ThankSailingUsCruise, 2
-    SystemMsgClose
+    SystemMessage RoyalUnova_Text_ThankSailingUsCruise, 2
+    SystemMessageClose
     StopClock
     FadeOutBlack
     FadeWait
@@ -95,7 +95,7 @@ Script_2:
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_01AD
     // "The number of Trainers aboard the\nRoyal Unova today is [f000]Ȁ\u0001\u0003.[f000]븀\u0000\nYou... Congratulations![f000]븁\u0000\nYou've won against every Trainer\non the ship![f000]븁\u0000\nThe ship is nearing the port.\nWould you like to get off the ship?"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_NumberTrainersAboardRoyal, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_NumberTrainersAboardRoyal, 0, 0
     VMJump L_01DA
 
 L_01AD:
@@ -104,22 +104,22 @@ L_01AD:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01D0
     // "The number of Trainers on the\nRoyal Unova today is [f000]Ȁ\u0001\u0003.[f000]븁\u0000\nThe ship is nearing the port.\nWould you like to get off the ship?"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_NumberTrainersRoyalUnova_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_NumberTrainersRoyalUnova_2, 0, 0
     VMJump L_01DA
 
 L_01D0:
     // "The number of Trainers on the\nRoyal Unova today is [f000]Ȁ\u0001\u0003.[f000]븀\u0000\nAnd you've won against [f000]Ȁ\u0001\u0004.[f000]븁\u0000\nThe ship is nearing the port.\nWould you like to get off the ship?"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_NumberTrainersRoyalUnova, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_NumberTrainersRoyalUnova, 0, 0
 
 L_01DA:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_020F
     // "Certainly. Just a moment, please.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_CertainlyJustMomentPlease, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_CertainlyJustMomentPlease, 0, 0
+    ActorMessageClose
     StopClock
     FadeOutBlack
     FadeWait
@@ -128,9 +128,9 @@ L_01DA:
 
 L_020F:
     // "Certainly.\nPlease continue to have a great time!"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_CertainlyPleaseContinueHave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_CertainlyPleaseContinueHave, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_021D:
     FinishAllEvents
@@ -146,16 +146,16 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0252
     // "There are a lot of cabins in this big ship!\nI would like to give you advice 'cause[f000]븀\u0000\nyou need help finding Trainers![f000]븁\u0000\nDo you want to listen to my hint?"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_ThereLotCabinsBig, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_ThereLotCabinsBig, 0, 0
     FlagSet EVENT_FLAG_0x00e4
     VMJump L_025C
 
 L_0252:
     // "Do you want to know a hint\nabout looking for Trainers?"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_WantKnowHintAbout, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_WantKnowHintAbout, 0, 0
 
 L_025C:
-    YesNoWin 0x8010
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -171,9 +171,9 @@ L_025C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C0
     // "Today...[f000]븁\u0000\nThe number of people on the starboard\nside is [f000]Ȁ\u0001\u0001, and...none on the port side."
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_TodayNumberPeopleStarboard, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_TodayNumberPeopleStarboard, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_02F5
 
 L_02C0:
@@ -182,25 +182,25 @@ L_02C0:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E7
     // "Today...[f000]븁\u0000\nThe number of people on the port side is\n[f000]Ȁ\u0001\u0000, and...none on the starboard side."
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_TodayNumberPeoplePort, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_TodayNumberPeoplePort, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_02F5
 
 L_02E7:
     // "Today...[f000]븁\u0000\nAs for people, we have [f000]Ȁ\u0001\u0000 on the\nport side and [f000]Ȁ\u0001\u0001 on the starboard side."
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_TodayPeopleWeHave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_TodayPeopleWeHave, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_02F5:
     VMJump L_0309
 
 L_02FB:
     // "If you're so inclined, speak to me.\nI will give you a hint anytime."
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_IfYoureInclinedSpeak, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_IfYoureInclinedSpeak, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0309:
     FinishAllEvents
@@ -212,9 +212,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Some guests like to tell really long\nstories, and they just keep talking[f000]븀\u0000\nuntil they hear a whistle!"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_SomeGuestsLikeTell, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_SomeGuestsLikeTell, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -224,9 +224,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Royal Unova's renowned observation\ndeck is just ahead."
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_RoyalUnovasRenownedObservation, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_RoyalUnovasRenownedObservation, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -242,9 +242,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If you’re looking in the cabins with\nblue doors for someone to battle,[f000]븀\u0000\nyou’ll find only one Trainer there today."
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_IfYoureLookingCabins, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_IfYoureLookingCabins, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_039D
 
 L_0382:
@@ -252,9 +252,9 @@ L_0382:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "It seems the number of Trainers in the\ncabins with blue doors today is [f000]Ȁ\u0001\u0002."
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_SeemsNumberTrainersCabins, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_SeemsNumberTrainersCabins, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_039D:
     FinishAllEvents
@@ -266,9 +266,9 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "It's running on the ocean!\nWhat a peculiar thing to see!"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_ItsRunningOceanWhat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_ItsRunningOceanWhat, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -278,9 +278,9 @@ Script_8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I can't make up my mind whether to go to\nthe observation deck or battle some[f000]븀\u0000\nTrainers in the cabins."
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_CantMakeUpMind, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_CantMakeUpMind, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -290,9 +290,9 @@ Script_9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm running with the rhythm of the waves,\nbut it's a real challenge!"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_ImRunningRhythmWaves, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_ImRunningRhythmWaves, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -302,9 +302,9 @@ Script_10:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Having battles on the ship and seeing\nthe scenery from the deck...[f000]븀\u0000\nThis ship is the best!"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_HavingBattlesShipSeeing, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_HavingBattlesShipSeeing, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -314,9 +314,9 @@ Script_11:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I've been wondering which cabin to enter\nthis whole time!"
-    ParentActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_IveBeenWonderingWhich, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_IveBeenWonderingWhich, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -484,9 +484,9 @@ L_05CE:
     PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 0x8028, 0x8026
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x8026, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8026, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_06FC
 
 L_0627:
@@ -500,8 +500,8 @@ L_0627:
     DebugPrint 0x8027
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x8026, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, 0x8026, 0, 0
+    ActorMessageClose
     CallTrainerBattle 0x8027, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -525,9 +525,9 @@ L_0693:
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_06D2
     // "Won against every Trainer on the ship!"
-    SystemMsg RoyalUnova_Text_WonAgainstEveryTrainer, 2
+    SystemMessage RoyalUnova_Text_WonAgainstEveryTrainer, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_06D2:
     VMJump L_06FC
@@ -537,9 +537,9 @@ L_06D8:
     PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 0x8028, 0x8026
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x8026, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8026, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_06FC:
     VMReturn
@@ -550,9 +550,9 @@ L_06FE:
     DebugPrint 0x802b
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x802b, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x802b, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     AdvanceClock 10, 1
     VMReturn
 
@@ -561,16 +561,16 @@ L_072E:
     PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 0, 0x802c
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x802c, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, 0x802c, 0, 0
+    ActorMessageClose
     SEPlay SEQ_SE_FLD_78
     SEWait
     PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 1, 0x802c
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x802c, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x802c, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     AdvanceClock 45, 0
     VMReturn
 
@@ -584,8 +584,8 @@ Script_28:
     CallRoyalUnovaView 0x8010
     FieldOpen
     FadeInBlackQ
-    ActorCmdExec 255, Movement_07D4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_07D4
+    ActorCommandWait
     FadeWait
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -594,8 +594,8 @@ Script_28:
     SEPlay SEQ_SE_FLD_78
     SEWait
     // "Thank you for sailing with us.[f000]븁\u0000\nThis cruise ship will arrive\nin Castelia City shortly.[f000]븁\u0000"
-    SystemMsg RoyalUnova_Text_ThankSailingUsCruise, 2
-    SystemMsgClose
+    SystemMessage RoyalUnova_Text_ThankSailingUsCruise, 2
+    SystemMessageClose
     StopClock
     FadeOutBlack
     FadeWait
@@ -616,13 +616,13 @@ Script_29:
     WorkSetConst 0x802d, 0
     PleasureBoat_Create EVENT_FLAG_0x0960
     PleasureBoat_GetInfo 4, 0x802d
-    ActorCmdExec 0, Movement_0884
-    ActorCmdExec 255, Movement_08AC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0884
+    ActorCommandExec 255, Movement_08AC
+    ActorCommandWait
     WordSetNumber 3, 0x802d, 1
     // "Thank you very much for sailing with us\non the Royal Unova.[f000]븁\u0000\nThe number of Trainers aboard the\nRoyal Unova today is [f000]Ȁ\u0001\u0003.[f000]븀\u0000\nPlease enjoy the trip.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, RoyalUnova_Text_ThankVeryMuchSailing, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_ThankVeryMuchSailing, 0, 0, 0
+    ActorMessageClose
     WorkSetConst 0x802d, 0
     FadeOutBlackQ
     FadeWait

@@ -35,69 +35,69 @@ L_006B:
     StartLeagueCenterAnimations
     VMSleep 90
     EvCameraMoveTo 5080, 0, 0xdd000, 0x1f8000, 0x3192ef, 0x78000, 120
-    FadeOutSeq 2406
-    FadeOutSeq 2407
-    FadeOutSeq 2408
+    FadeOutSequence 2406
+    FadeOutSequence 2407
+    FadeOutSequence 2408
     EvCameraWait
-    ActorCmdExec 255, Movement_0294
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0294
+    ActorCommandWait
     VMSleep 16
     ActorAdd 4
-    ActorCmdExec 4, Movement_02AC
+    ActorCommandExec 4, Movement_02AC
     VMSleep 16
-    ActorCmdExec 255, Movement_02B4
-    ActorCmdWait
-    ActorCmdExec 4, Movement_02C4
+    ActorCommandExec 255, Movement_02B4
+    ActorCommandWait
+    ActorCommandExec 4, Movement_02C4
     VMSleep 8
-    ActorCmdExec 255, Movement_02CC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02CC
+    ActorCommandWait
     VMSleep 30
     EvCameraMoveTo 5080, 0, 0xdd000, 0x1f8000, 0x278213, 0xf8000, 120
     ActorWalkRoute 255, 31, 14, 0, 16, 1
     VMSleep 4
     ActorWalkRoute 4, 31, 13, 0, 16, 1
-    ActorCmdWait
-    ActorCmdExec 4, Movement_02BC
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 4, Movement_02BC
+    ActorCommandWait
     EvCameraWait
-    ActorCmdExec 0, Movement_02E4
+    ActorCommandExec 0, Movement_02E4
     VMSleep 8
-    ActorCmdExec 255, Movement_02C4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02C4
+    ActorCommandWait
     VMSleep 30
-    ActorCmdExec 2, Movement_02EC
+    ActorCommandExec 2, Movement_02EC
     VMSleep 8
-    ActorCmdExec 255, Movement_02CC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02CC
+    ActorCommandWait
     VMSleep 30
     ActorWalkRoute 255, 31, 16, 0, 16, 1
     VMSleep 8
-    ActorCmdExec 0, Movement_02BC
-    ActorCmdExec 2, Movement_02BC
-    ActorCmdWait
-    ActorCmdExec 1, Movement_02E4
+    ActorCommandExec 0, Movement_02BC
+    ActorCommandExec 2, Movement_02BC
+    ActorCommandWait
+    ActorCommandExec 1, Movement_02E4
     VMSleep 8
-    ActorCmdExec 255, Movement_02C4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02C4
+    ActorCommandWait
     VMSleep 30
-    ActorCmdExec 3, Movement_02EC
+    ActorCommandExec 3, Movement_02EC
     VMSleep 8
-    ActorCmdExec 255, Movement_02CC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02CC
+    ActorCommandWait
     VMSleep 30
     EvCameraMoveTo 8536, 0, 0xed000, 0x1f8000, 0x260213, 0x11e000, 30
     ActorWalkRoute 255, 31, 18, 0, 16, 1
     VMSleep 8
-    ActorCmdExec 1, Movement_02BC
-    ActorCmdExec 3, Movement_02BC
-    ActorCmdWait
+    ActorCommandExec 1, Movement_02BC
+    ActorCommandExec 3, Movement_02BC
+    ActorCommandWait
     EvCameraWait
-    ActorCmdExec 255, Movement_02B4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02B4
+    ActorCommandWait
     ActorWalkRoute 0, 29, 15, 0, 16, 0
     ActorWalkRoute 2, 33, 15, 0, 16, 0
     ActorWalkRoute 4, 31, 17, 0, 16, 1
-    ActorCmdWait
+    ActorCommandWait
     VMSleep 45
     EvCameraMoveTo 9688, 0, 0xed000, 0x1f8000, 0x1e8213, 0x188000, 30
     GameGetVersion 0x8010
@@ -112,8 +112,8 @@ L_0270:
     FadeEx 4, 0, 16, 4
 
 L_027A:
-    ActorCmdExec 255, Movement_0314
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0314
+    ActorCommandWait
     FadeExWait
     EvCameraWait
     EvCameraRebind

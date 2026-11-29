@@ -10,8 +10,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 16"
-    MsgPlaceSign Route16_Text_Route16, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route16_Text_Route16, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -21,8 +21,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Marvelous Bridge\nTruly marvelous! And also a bridge!"
-    MsgPlaceSign Route16_Text_MarvelousBridgeTrulyMarvelous, 2
-    MsgPlaceSignClose
+    MessagePlaceSign Route16_Text_MarvelousBridgeTrulyMarvelous, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

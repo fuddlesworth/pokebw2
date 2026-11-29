@@ -39,9 +39,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Every Monday, Pokémon fly here\nfrom somewhere."
-    ParentActorMsg MSGFILE_SCRIPT, Route411_Text_EveryMondayPokemonFly, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route411_Text_EveryMondayPokemonFly, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -51,9 +51,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If Pokémon are released\nand demonstrate their true skills...[f000]븁\u0000\nWill we be used by Pokémon\nand battle for them someday...?"
-    ParentActorMsg MSGFILE_SCRIPT, Route411_Text_IfPokemonReleasedDemonstrate, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route411_Text_IfPokemonReleasedDemonstrate, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -265,7 +265,7 @@ Script_2:
     VMCall L_06DD
 
 L_03E3:
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     FieldSetTeleportZone 18
     FieldSetNextZone 428, 2, 13, 0, 5
     FlagSet EVENT_FLAG_CONTINUE_SCRIPT

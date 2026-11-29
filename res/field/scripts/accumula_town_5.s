@@ -40,9 +40,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Your Pokédex is full of\nweak Pokémon, strong Pokémon,[f000]븀\u0000\ncool Pokémon, cute Pokémon...[f000]븁\u0000\nAt any rate, there sure are lots\nof Pokémon in there!"
-    ParentActorMsg MSGFILE_SCRIPT, AccumulaTown5_Text_PokedexFullWeakPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, AccumulaTown5_Text_PokedexFullWeakPokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -52,9 +52,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The moment my Lillipup evolved into\nHerdier, my eyes started watering.[f000]븁\u0000\nI was just so happy somehow..."
-    ParentActorMsg MSGFILE_SCRIPT, AccumulaTown5_Text_MomentLillipupEvolvedInto, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, AccumulaTown5_Text_MomentLillipupEvolvedInto, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -65,10 +65,10 @@ Script_4:
     ActorSetEyeToEye
     PVPlay 507, 0
     // "Woo uff!"
-    ParentActorMsg MSGFILE_SCRIPT, AccumulaTown5_Text_WooUff, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, AccumulaTown5_Text_WooUff, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

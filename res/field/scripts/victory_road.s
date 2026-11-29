@@ -29,11 +29,11 @@ L_004C:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0079
-    ObjInitWarpGPos 1, 65288, 80, 248
+    ObjInitWarpGPosition 1, 65288, 80, 248
     VMJump L_0083
 
 L_0079:
-    ObjInitWarpGPos 0, 65288, 80, 248
+    ObjInitWarpGPosition 0, 65288, 80, 248
 
 L_0083:
     WorkSetConst 0x8023, 0
@@ -216,9 +216,9 @@ Script_2:
     ActorsPauseAll
     PlayCheck 0
     // "Basic Badge confirmed!"
-    SystemMsg VictoryRoad_Text_BasicBadgeConfirmed, 2
+    SystemMessage VictoryRoad_Text_BasicBadgeConfirmed, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst EVENT_WORK_0x40e4, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -228,9 +228,9 @@ Script_3:
     ActorsPauseAll
     PlayCheck 1
     // "Toxic Badge confirmed!"
-    SystemMsg VictoryRoad_Text_ToxicBadgeConfirmed, 2
+    SystemMessage VictoryRoad_Text_ToxicBadgeConfirmed, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst EVENT_WORK_0x40e5, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -240,9 +240,9 @@ Script_4:
     ActorsPauseAll
     PlayCheck 2
     // "Insect Badge confirmed!"
-    SystemMsg VictoryRoad_Text_InsectBadgeConfirmed, 2
+    SystemMessage VictoryRoad_Text_InsectBadgeConfirmed, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst EVENT_WORK_0x40e6, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -252,9 +252,9 @@ Script_5:
     ActorsPauseAll
     PlayCheck 3
     // "Bolt Badge confirmed!"
-    SystemMsg VictoryRoad_Text_BoltBadgeConfirmed, 2
+    SystemMessage VictoryRoad_Text_BoltBadgeConfirmed, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst EVENT_WORK_0x40e7, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -264,9 +264,9 @@ Script_6:
     ActorsPauseAll
     PlayCheck 4
     // "Quake Badge confirmed!"
-    SystemMsg VictoryRoad_Text_QuakeBadgeConfirmed, 2
+    SystemMessage VictoryRoad_Text_QuakeBadgeConfirmed, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst EVENT_WORK_0x40e8, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -276,9 +276,9 @@ Script_7:
     ActorsPauseAll
     PlayCheck 5
     // "Jet Badge confirmed!"
-    SystemMsg VictoryRoad_Text_JetBadgeConfirmed, 2
+    SystemMessage VictoryRoad_Text_JetBadgeConfirmed, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst EVENT_WORK_0x40e9, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -288,9 +288,9 @@ Script_8:
     ActorsPauseAll
     PlayCheck 6
     // "Legend Badge confirmed!"
-    SystemMsg VictoryRoad_Text_LegendBadgeConfirmed, 2
+    SystemMessage VictoryRoad_Text_LegendBadgeConfirmed, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst EVENT_WORK_0x40ea, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -300,9 +300,9 @@ Script_9:
     ActorsPauseAll
     PlayCheck 7
     // "Wave Badge confirmed!"
-    SystemMsg VictoryRoad_Text_WaveBadgeConfirmed, 2
+    SystemMessage VictoryRoad_Text_WaveBadgeConfirmed, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst EVENT_WORK_0x40eb, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -316,7 +316,7 @@ Script_10:
     VMJumpIf CMP_STACK, L_047C
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
-    ActorGetGPos 255, 0x8026, 0x8027
+    ActorGetGPosition 255, 0x8026, 0x8027
     VMStackPush 0x8026
     VMStackPushConst 31
     VMStackCmp CMP_NE
@@ -326,9 +326,9 @@ Script_10:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_045E
     ActorWalkRoute 255, 31, 44, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_06A0
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_06A0
+    ActorCommandWait
 
 L_045E:
     VMCall L_0498
@@ -339,8 +339,8 @@ L_045E:
     VMJump L_0486
 
 L_047C:
-    ActorCmdExec 255, Movement_06AC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06AC
+    ActorCommandWait
 
 L_0486:
     WorkSetConst 0x8027, 0
@@ -364,45 +364,45 @@ L_049E:
 
 Script_11:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_06C4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06C4
+    ActorCommandWait
     ActorWalkRoute 255, 80, 50, 1, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     VMSleep 16
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x508000, 0x5004f, 0x308000, 30
     ActorWalkRoute 0, 80, 47, 1, 14, 1
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     // "N: [f000]븉\u0001\u0001You came...[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad_Text_NCame, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_06DC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_NCame, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_06DC
+    ActorCommandWait
     // "[f000]븉\u0001\u0001The Pokémon League is\njust past Victory Road.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad_Text_PokemonLeagueJustPast, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_06EC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_PokemonLeagueJustPast, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_06EC
+    ActorCommandWait
     // "[f000]븉\u0001\u0001Pokémon battles do nothing\nmore than hurt Pokémon...[f000]븁\u0000\nThat's how I understood it,\nand that's why I hated battles.[f000]븁\u0000\nBut it's not that simple.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad_Text_PokemonBattlesNothingMore, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_06BC
-    ActorCmdWait
-    ActorCmdExec 0, Movement_06CC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_PokemonBattlesNothingMore, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_06BC
+    ActorCommandWait
+    ActorCommandExec 0, Movement_06CC
+    ActorCommandWait
     // "[f000]븉\u0001\u0001Pokémon battles decide\nwinners and losers, it's true.[f000]븁\u0000\nYet they do so much more.[f000]븁\u0000\nYour Pokémon! You!\nYour opponents! And their Pokémon![f000]븁\u0000\nEveryone can see what wonderful\nthings the others have to contribute![f000]븁\u0000\nThat's right! Accepting different ideas--\ndifferent beings--changes the world[f000]븀\u0000\nlike a chemical reaction![f000]븁\u0000\nPokémon battles are like a catalyst:\na small component that leads to[f000]븀\u0000\nbig changes![f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad_Text_PokemonBattlesDecideWinners, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_PokemonBattlesDecideWinners, 0, 0, 0
     // "[f000]븉\u0001\u0001My friend Reshiram taught me that...[f000]븁\u0000\nAnd it's the formula I've\nderived from traveling the world.[f000]븁\u0000\nI want you to think for\nyourself about what it means.[f000]븉\u0001\u0000[f000]븁\u0000"
     // "[f000]븉\u0001\u0001My friend Zekrom taught me that...[f000]븁\u0000\nAnd it's the formula I've derived\nfrom traveling the world.[f000]븁\u0000\nI want you to think for\nyourself about what it means.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsgVersioned 1024, VictoryRoad_Text_FriendReshiramTaughtIts, VictoryRoad_Text_FriendZekromTaughtIts, 0, 0, 0
+    ActorMessageVersioned 1024, VictoryRoad_Text_FriendReshiramTaughtIts, VictoryRoad_Text_FriendZekromTaughtIts, 0, 0, 0
     VMCall L_05F8
     // "[f000]븉\u0001\u0001Here!\nTake this with you![f000]븁\u0000\nThe new Victory Road has areas that\nare only accessible with Waterfall.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad_Text_HereTakeNewVictory, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_06CC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_HereTakeNewVictory, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_06CC
+    ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 424
@@ -412,13 +412,13 @@ Script_11:
     VMStackPop 0x8000
     // "[f000]븉\u0001\u0001Yes!\nIf it's your Pokémon and you...[f000]븁\u0000\nYou will get past the Pokémon League\nand recognize your own truth![f000]븁\u0000\nThat's what I see in store for you![f000]븁\u0000"
     // "[f000]븉\u0001\u0001Yes!\nIf it's your Pokémon and you...[f000]븁\u0000\nYou will get past the Pokémon League\nand recognize your own ideals![f000]븁\u0000\nThat's what I see in store for you![f000]븁\u0000"
-    ActorMsgVersioned 1024, VictoryRoad_Text_YesIfItsPokemon_2, VictoryRoad_Text_YesIfItsPokemon, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessageVersioned 1024, VictoryRoad_Text_YesIfItsPokemon_2, VictoryRoad_Text_YesIfItsPokemon, 0, 0, 0
+    MessageWindowCloseAll
     EvCameraMoveToDefault 30
     ActorWalkRoute 0, 81, 56, 1, 8, 0
     VMSleep 16
-    ActorCmdExec 255, Movement_06EC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06EC
+    ActorCommandWait
     ActorDelete 0
     EvCameraWait
     EvCameraRebind
@@ -437,20 +437,20 @@ L_05F8:
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
     WorkSetConst 0x802c, 0
-    PokePartyGetCount 0x8028, 0
+    PokemonPartyGetCount 0x8028, 0
 
 L_061C:
     VMStackPush 0x8028
     VMStackPush 0x8029
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_0667
-    PokePartyGetParam 0x802b, 0x8029, 178
+    PokemonPartyGetParam 0x802b, 0x8029, 178
     VMStackPush 0x802b
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_065B
-    PokePartyGetSpecies 0x802a, 0x8029
-    WordSetPokeSpecies 0, 0x802a
+    PokemonPartyGetSpecies 0x802a, 0x8029
+    WordSetPokemonSpecies 0, 0x802a
     WorkSetConst 0x802c, 1
 
 L_065B:
@@ -462,12 +462,12 @@ L_0667:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0694
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0698
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0698
+    ActorCommandWait
     // "[f000]븉\u0001\u0001What's this?\nWhy, you're the...[f000]븁\u0000\nYou're the [f000]ā\u0001\u0000 that helped me\nthat time, aren't you?[f000]븀\u0000\nHey, thanks![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VictoryRoad_Text_WhatsWhyYoureYoure, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_WhatsWhyYoureYoure, 0, 0, 0
+    MessageWindowCloseAll
 
 L_0694:
     VMReturn
@@ -517,8 +517,8 @@ Script_12:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Badge Check Gate Ahead"
-    MsgPlaceSign VictoryRoad_Text_BadgeCheckGateAhead, 2
-    MsgPlaceSignClose
+    MessagePlaceSign VictoryRoad_Text_BadgeCheckGateAhead, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -528,8 +528,8 @@ Script_13:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "The Pokémon League\nis through this tunnel!"
-    MsgPlaceSign VictoryRoad_Text_PokemonLeagueThroughTunnel, 2
-    MsgPlaceSignClose
+    MessagePlaceSign VictoryRoad_Text_PokemonLeagueThroughTunnel, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

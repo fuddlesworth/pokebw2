@@ -96,14 +96,14 @@ L_0143:
 L_0155:
     WorkSetConst 0x8025, 0
     // "Which channel will you watch?"
-    SystemMsg Global10530_Text_WhichChannelWillWatch, 2
+    SystemMessage Global10530_Text_WhichChannelWillWatch, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32805
     ListMenuAdd 189, 65535, 1
     ListMenuAdd 190, 65535, 2
     ListMenuAdd 191, 65535, 3
     ListMenuAdd 192, 65535, 255
     ListMenuShow
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8025
     VMStackPushConst 65534
     VMStackCmp CMP_EQ
@@ -120,8 +120,8 @@ L_01B3:
 
 L_01BB:
     // "Keep watching?"
-    SystemMsg Global10530_Text_KeepWatching, 2
-    YesNoWin 0x8010
+    SystemMessage Global10530_Text_KeepWatching, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -133,15 +133,15 @@ L_01E4:
     WorkSetConst 0x8020, 255
 
 L_01EA:
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_01EE:
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
     RecordAdd 23, 1
-    TVGenProgramMsgID 0x8021, 0x8026
-    SystemMsg 0x8026, 2
+    TVGenProgramMessageID 0x8021, 0x8026
+    SystemMessage 0x8026, 2
     LastKeyWait
     TVCheckCommercial 0x8022, 0x8027
     VMStackPush 0x8027
@@ -149,12 +149,12 @@ L_01EE:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0239
     WorkSetConst 0x8022, 1
-    TVGenCommercialMsgID 0x8026
-    SystemMsg 0x8026, 2
+    TVGenCommercialMessageID 0x8026
+    SystemMessage 0x8026, 2
     LastKeyWait
 
 L_0239:
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8026, 0
     VMReturn

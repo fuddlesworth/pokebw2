@@ -58,18 +58,18 @@ Script_2:
     SetWord 0, 254, 0, 0
     SetWord 6, 254, 0, 2
     GetScriptValue 50, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     SetWord 8, 255, 0, 0
     GetScriptValue 51, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     GetValue 3, 0x8026
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0187
     GetScriptValue 57, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8026
@@ -82,7 +82,7 @@ Script_2:
     VMJump L_0189
 
 L_0187:
-    ActorMsgClose
+    ActorMessageClose
 
 L_0189:
     WorkSetConst 0x8021, 1
@@ -154,7 +154,7 @@ L_0257:
     WorkSetConst 0x803a, 0
     WorkSetConst 0x803b, 0
     // ""
-    SystemMsg Global10685_Text_Empty_253, 2
+    SystemMessage Global10685_Text_Empty_253, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 174, 235, 0
     GetValue 6, 0x803a
@@ -193,7 +193,7 @@ L_02C2:
 L_0312:
     ListMenuAdd 183, 244, 7
     ListMenuShow
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8020
     VMStackPushConst 65534
     VMStackCmp CMP_EQ
@@ -211,12 +211,12 @@ L_034B:
     WorkSetConst 0x8030, 0
     GetValue 10, 0x803c
     GetScriptValue 5, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 207, 65535, 0
     ListMenuAdd 208, 65535, 1
     ListMenuShow
-    ActorMsgClose
+    ActorMessageClose
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -233,8 +233,8 @@ L_03B1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03F7
     // "There is no room for a new building.[f000]븁\u0000\nPlease choose a building\nto be replaced.[f000]븁\u0000"
-    SystemMsg Global10685_Text_ThereNoRoomNew_2, 2
-    SystemMsgClose
+    SystemMessage Global10685_Text_ThereNoRoomNew_2, 2
+    SystemMessageClose
     JoinAvenueStoreStart
     Open_1011 1, 3, 0, 0x8029, 0x802a, 0x802b, 0x802c, 0x802d
     JoinAvenueStoreEnd
@@ -250,8 +250,8 @@ L_03F7:
     SetWord 6, 254, 0, 1
     SetWord 18, 254, 0, 2
     GetScriptValue 59, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     SetWord 15, 254, 0, 0
     SetWord 14, 254, 0, 1
     FadeOutBlack
@@ -274,15 +274,15 @@ L_0462:
     FadeInBlack
     FadeWait
     // "...!![f000]븁\u0000"
-    SystemMsg Global10685_Text_Empty_41, 2
+    SystemMessage Global10685_Text_Empty_41, 2
     MEPlay SEQ_ME_AVENUE_01
     // "A nice [f000]Ł\u0001\u0000 called\n[f000]ĸ\u0001\u0001[f000]븀\u0000\nwas built!"
-    SystemMsg Global10685_Text_NiceCalledBuilt, 2
+    SystemMessage Global10685_Text_NiceCalledBuilt, 2
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     // "Let's visit\n[f000]ĸ\u0001\u0001![f000]븁\u0000"
-    SystemMsg Global10685_Text_LetsVisit, 2
-    SystemMsgClose
+    SystemMessage Global10685_Text_LetsVisit, 2
+    SystemMessageClose
     VMCall L_17BC
     WorkCmpConst 0x802e, 0
     VMJumpIf CMP_EQ, L_04BD
@@ -370,11 +370,11 @@ L_05B6:
 L_05CF:
     SetWord 18, 254, 0, 0
     GetScriptValue 52, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     // "Please choose an assistant\nto be replaced.[f000]븁\u0000"
-    SystemMsg Global10685_Text_PleaseChooseAssistantReplaced, 2
-    SystemMsgClose
+    SystemMessage Global10685_Text_PleaseChooseAssistantReplaced, 2
+    SystemMessageClose
     JoinAvenueStoreStart
     Open_1011 1, 1, 0, 0x8029, 0x802a, 0x802b, 0x802c, 0x802d
     JoinAvenueStoreEnd
@@ -386,8 +386,8 @@ L_05CF:
     SetWord 6, 254, 0, 1
     SetWord 18, 254, 0, 2
     GetScriptValue 53, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     FadeEx 3, 0, 16, 2
     FadeExWait
     RemovePerson 0, 3, 0x802c
@@ -407,8 +407,8 @@ L_068A:
 
 L_069D:
     GetScriptValue 54, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     VMJump L_06E4
 
 L_06B7:
@@ -418,8 +418,8 @@ L_06B7:
 
 L_06CA:
     GetScriptValue 55, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     VMJump L_06E4
 
 L_06E4:
@@ -437,7 +437,7 @@ L_06FE:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0965
     // "What do you want to hear?"
-    SystemMsg Global10685_Text_WhatWantHear, 2
+    SystemMessage Global10685_Text_WhatWantHear, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     GetValue 15, 0x8026
     VMStackPush 0x8026
@@ -464,7 +464,7 @@ L_0762:
     WorkSetConst 0x8020, 2
 
 L_0785:
-    SystemMsgClose
+    SystemMessageClose
     WorkCmpConst 0x8020, 0
     VMJumpIf CMP_EQ, L_079A
     VMJump L_08D8
@@ -491,7 +491,7 @@ L_07B9:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0898
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     WorkAdd 0x803e, 1
     WorkSetConst 0x8026, 0
     WorkGet 0x802e, 0x803e
@@ -520,7 +520,7 @@ L_086D:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0892
     GetScriptValue 10, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_0892:
     VMJump L_089E
@@ -538,10 +538,10 @@ L_08AA:
     SetWord 6, 254, 0, 0
     SetWord 0, 254, 0, 1
     GetScriptValue 11, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_08D0:
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_095F
 
 L_08D8:
@@ -556,15 +556,15 @@ L_08EB:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0920
     GetScriptValue 8, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     ShowMedalInfo
     VMJump L_0934
 
 L_0920:
     GetScriptValue 9, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
 
 L_0934:
     VMJump L_095F
@@ -597,8 +597,8 @@ L_0979:
     WorkSetConst 0x8030, 0
     WorkSetConst 0x8038, 0
     GetScriptValue 4, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     JoinAvenueStoreStart
     Open_1011 1, 2, 0, 0x8029, 0x802a, 0x802b, 0x802c, 0x802d
     JoinAvenueStoreEnd
@@ -610,8 +610,8 @@ L_0979:
     SetWord 0, 254, 0, 0
     SetWord 18, 254, 0, 1
     GetScriptValue 56, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     GetPersonVisit 0x802c, 0x8035, 0x8024, 0x8025, 0x8040
     WorkGet 0x8034, 0x8040
     WorkGet 0x8041, 0x8040
@@ -659,14 +659,14 @@ L_0ACB:
     VMJumpIf CMP_STACK, L_0AEC
     WorkGet 0x8034, 0x8041
     VMCall L_10B2
-    SystemMsgClose
+    SystemMessageClose
 
 L_0AEC:
     VMStackPush 0x8031
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B0B
-    ActorSetGPos 255, 15, 0, 71, 0
+    ActorSetGPosition 255, 15, 0, 71, 0
 
 L_0B0B:
     VMCall L_20B4
@@ -688,9 +688,9 @@ L_0B0B:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0B66
     // "To celebrate the building of so many\nwonderful shops, all the shops decided[f000]븀\u0000\nto have a promotion![f000]븁\u0000\nIt lasts for 7 days!\nCheck out all the shops!"
-    SystemMsg Global10685_Text_CelebrateBuildingManyWonderful, 2
+    SystemMessage Global10685_Text_CelebrateBuildingManyWonderful, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_0B66:
     WorkSetConst 0x8021, 0
@@ -712,7 +712,7 @@ L_0B86:
     SetWord 0, 254, 0, 0
     SetWord 1, 0, 0x802c, 1
     // "[f000]Ā\u0001\u0000 has come to\n[f000]ĸ\u0001\u0001![f000]븁\u0000"
-    SystemMsg Global10685_Text_HasCome, 2
+    SystemMessage Global10685_Text_HasCome, 2
     Visit 0x802c, 0, 0x8036, 0x8037
     GetValue 60, 0x8026
     GetOwnValue 27, 0x8027
@@ -759,7 +759,7 @@ L_0C73:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0C96
     SetWord 0, 0, 0x802c, 0
-    SystemMsg 0x8043, 2
+    SystemMessage 0x8043, 2
 
 L_0C96:
     VMJump L_0D9C
@@ -792,7 +792,7 @@ L_0CF3:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0D16
     SetWord 0, 0, 0x802c, 0
-    SystemMsg 0x8043, 2
+    SystemMessage 0x8043, 2
 
 L_0D16:
     VMJump L_0D9C
@@ -825,7 +825,7 @@ L_0D73:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0D96
     SetWord 0, 0, 0x802c, 0
-    SystemMsg 0x8043, 2
+    SystemMessage 0x8043, 2
 
 L_0D96:
     VMJump L_0D9C
@@ -835,18 +835,18 @@ L_0D9C:
     SetWord 0, 0, 0x802c, 2
     SetWord 6, 0, 0x802c, 3
     // "[f000]Ā\u0001\u0002: [f000]ķ\u0001\u0003[f000]븁\u0000"
-    SystemMsg Global10685_Text_Empty_48, 2
+    SystemMessage Global10685_Text_Empty_48, 2
     SetWord 0, 254, 0, 0
     SetWord 6, 254, 0, 4
     GetScriptValue 60, 0x8043
-    SystemMsg 0x8043, 2
+    SystemMessage 0x8043, 2
     VMStackPush 0x8035
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E19
     SetWord 0, 254, 0, 0
     SetWord 1, 0, 0x802c, 1
-    SystemMsg 0x8024, 2
+    SystemMessage 0x8024, 2
     WorkSetConst 0x8033, 0
     VMJump L_1090
 
@@ -860,11 +860,11 @@ L_0E19:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E5C
-    SystemMsg 0x8025, 2
+    SystemMessage 0x8025, 2
 
 L_0E5C:
     SetWord 0, 254, 0, 0
-    SystemMsg 0x8024, 2
+    SystemMessage 0x8024, 2
     AddShopExperience 0x802c, 0x8034, 0x8026, 0x8044
     WorkAdd 0x8044, 1
     VMStackPush 0x8026
@@ -874,7 +874,7 @@ L_0E5C:
     WorkSetConst 0x8038, 1
     WordSetNumber 5, 0x8034, 5
     // "[f000]ĸ\u0001\u0001's\npopularity went up by [f000]Ȃ\u0001\u0005 points![f000]븁\u0000"
-    SystemMsg Global10685_Text_SPopularityWentUp, 2
+    SystemMessage Global10685_Text_SPopularityWentUp, 2
     SEWait
     SEPlay SEQ_SE_SW_JA_EXP
     SEWait
@@ -885,14 +885,14 @@ L_0E5C:
 
 L_0EC4:
     // "...!![f000]븂\u0001<"
-    SystemMsg Global10685_Text_Empty_45, 2
+    SystemMessage Global10685_Text_Empty_45, 2
     MEPlay SEQ_ME_AVENUE_01
     // "[f000]ĸ\u0001\u0001 reached\nRank [f000]Ȃ\u0001\u0006!"
-    SystemMsg Global10685_Text_ReachedRank, 2
+    SystemMessage Global10685_Text_ReachedRank, 2
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     // "[f000]ĸ\u0001\u0001 has\nupgraded services![f000]븁\u0000"
-    SystemMsg Global10685_Text_HasUpgradedServices, 2
+    SystemMessage Global10685_Text_HasUpgradedServices, 2
     VMJump L_0F61
 
 L_0EE4:
@@ -902,13 +902,13 @@ L_0EE4:
 
 L_0EF7:
     // "...!![f000]븂\u0001<"
-    SystemMsg Global10685_Text_Empty_45, 2
+    SystemMessage Global10685_Text_Empty_45, 2
     MEPlay SEQ_ME_AVENUE_01
     // "[f000]ĸ\u0001\u0001 reached\nRank [f000]Ȃ\u0001\u0006!"
-    SystemMsg Global10685_Text_ReachedRank, 2
+    SystemMessage Global10685_Text_ReachedRank, 2
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
     FadeOutWhite
     FadeWait
     VMCall L_17DC
@@ -924,12 +924,12 @@ L_0EF7:
     SetWord 1, 0, 0x802c, 0
     MEPlay SEQ_ME_AVENUE_02
     // "[f000]ĸ\u0001\u0001\nis now [f000]ĸ\u0001\u0000!"
-    SystemMsg Global10685_Text_Now, 2
+    SystemMessage Global10685_Text_Now, 2
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     SetWord 1, 0, 0x802c, 1
     // "[f000]ĸ\u0001\u0001 has\nupgraded services![f000]븁\u0000"
-    SystemMsg Global10685_Text_HasUpgradedServices, 2
+    SystemMessage Global10685_Text_HasUpgradedServices, 2
     VMJump L_0F61
 
 L_0F61:
@@ -942,19 +942,19 @@ L_0F74:
     SetWord 0, 254, 0, 1
     SetWord 6, 0, 0x802c, 2
     GetScriptValue 89, 0x8024
-    SystemMsg 0x8024, 2
+    SystemMessage 0x8024, 2
     SetWord 0, 254, 0, 1
     SetWord 18, 254, 0, 2
     SetWord 6, 254, 0, 3
     GetScriptValue 91, 0x8024
-    SystemMsg 0x8024, 2
+    SystemMessage 0x8024, 2
     SetWord 0, 0, 0x802c, 0
     SetWord 0, 254, 0, 1
     SetWord 1, 0, 0x8037, 2
     SetWord 6, 254, 0, 3
     SetWord 18, 0, 0x802c, 4
     GetScriptValue 90, 0x8024
-    SystemMsg 0x8024, 2
+    SystemMessage 0x8024, 2
     WorkSetConst 0x8033, 2
     VMJump L_1090
 
@@ -977,15 +977,15 @@ L_1044:
     SetWord 0, 254, 0, 1
     SetWord 6, 0, 0x802c, 2
     GetScriptValue 89, 0x8024
-    SystemMsg 0x8024, 2
+    SystemMessage 0x8024, 2
     SetWord 18, 254, 0, 3
     GetScriptValue 92, 0x8024
-    SystemMsg 0x8024, 2
+    SystemMessage 0x8024, 2
     WorkSetConst 0x8033, 1
     VMJump L_1090
 
 L_1090:
-    SystemMsgClose
+    SystemMessageClose
     FadeEx 3, 0, 16, 2
     FadeExWait
     VMCall L_20B4
@@ -1002,15 +1002,15 @@ L_10B2:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_11F4
     VMCall L_20B4
-    ActorCmdExec 0x8023, Movement_1204
-    ActorCmdWait
+    ActorCommandExec 0x8023, Movement_1204
+    ActorCommandWait
     VMCall L_179C
     FadeEx 3, 16, 0, 2
     FadeExWait
     SetWord 8, 255, 0, 0
     WordSetNumber 7, 0x8034, 5
     // "[f000]Ĺ\u0001\u0000's\npopularity went up by [f000]ȃ\u0001\u0007 points![f000]븁\u0000"
-    SystemMsg Global10685_Text_SPopularityWentUp_2, 2
+    SystemMessage Global10685_Text_SPopularityWentUp_2, 2
     SEWait
     SEPlay SEQ_SE_SW_JA_EXP
     SEWait
@@ -1033,12 +1033,12 @@ L_10B2:
     StartSceneAnim 0
     WordSetNumber 8, 0x8046, 4
     // "...!![f000]븂\u0001<"
-    SystemMsg Global10685_Text_Empty_50, 2
+    SystemMessage Global10685_Text_Empty_50, 2
     MEPlay SEQ_ME_AVENUE_02
     // "[f000]Ĺ\u0001\u0000 reached\nRank [f000]ȃ\u0001\b!"
-    SystemMsg Global10685_Text_ReachedRank_2, 2
+    SystemMessage Global10685_Text_ReachedRank_2, 2
     MEWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     VMStackPush 0x8045
     VMStackPushConst 4
     VMStackCmp CMP_EQ
@@ -1049,7 +1049,7 @@ L_10B2:
     VMJumpIf CMP_STACK, L_11AF
     SetWord 12, 255, 0, 2
     // "This place's reputation as\n“[f000]ł\u0001\u0002\"[f000]븀\u0000\nis spreading![f000]븁\u0000"
-    SystemMsg Global10685_Text_PlacesReputationSpreading, 2
+    SystemMessage Global10685_Text_PlacesReputationSpreading, 2
 
 L_11AF:
     VMStackPush 0x8045
@@ -1062,7 +1062,7 @@ L_11AF:
     VMJumpIf CMP_STACK, L_11E8
     SetWord 4, 255, 0, 0
     // "...Oh?[f000]븁\u0000\nThe owner is here![f000]븁\u0000\nGo to [f000]ĺ\u0001\u0000's office.[f000]븁\u0000"
-    SystemMsg Global10685_Text_OhOwnerHereGo, 2
+    SystemMessage Global10685_Text_OhOwnerHereGo, 2
     WorkSetConst EVENT_WORK_0x4119, 1
 
 L_11E8:
@@ -1398,9 +1398,9 @@ L_17DC:
 L_17EE:
     GetScriptValue 58, 0x8024
     SetWord 6, 254, 0, 1
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8021, 0
     VMReturn
 
@@ -1422,7 +1422,7 @@ L_1834:
     SetWord 0, 254, 0, 0
     SetWord 4, 255, 0, 1
     SetWord 6, 254, 0, 2
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     GetScriptValue 88, 0x8024
     GetValue 40, 0x802e
     VMStackPush 0x8024
@@ -1514,7 +1514,7 @@ L_19B1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_19E4
     SetWord 18, 254, 0, 0
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     SetWord 0, 254, 0, 0
 
 L_19E4:
@@ -1530,7 +1530,7 @@ L_19E4:
     SetWord 8, 255, 0, 0
     SetWord 17, 255, 0, 1
     GetScriptValue 87, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     WorkSetConst EVENT_WORK_0x4008, 1
 
 L_1A39:
@@ -1624,9 +1624,9 @@ L_1B69:
     SetWord 0, 254, 0, 1
     SetWord 18, 254, 0, 2
     GetScriptValue 81, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8021, 0
     VMJump L_1CC4
 
@@ -1636,7 +1636,7 @@ L_1BA9:
     VMJump L_1BCA
 
 L_1BBC:
-    ActorMsgClose
+    ActorMessageClose
     VMCall L_06E6
     VMJump L_1CC4
 
@@ -1651,7 +1651,7 @@ L_1BDD:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_1C02
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_1C02:
     SetWord 9, 254, 0, 0
@@ -1660,7 +1660,7 @@ L_1C02:
     SetWord 4, 255, 0, 3
     SetWord 18, 254, 0, 4
     GetScriptValue 86, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMJump L_1CC4
 
 L_1C4C:
@@ -1682,9 +1682,9 @@ L_1C7E:
     SetWord 0, 254, 0, 1
     SetWord 18, 254, 0, 2
     GetScriptValue 81, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8021, 0
     VMJump L_1CC4
 
@@ -1702,7 +1702,7 @@ L_1CD2:
     WorkSetConst 0x8049, 0
     GetScriptValue 6, 0x8024
     SetWord 1, 254, 0, 0
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     GetValue 2, 0x8049
     SetWord 2, 254, 0, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
@@ -1751,8 +1751,8 @@ L_1DA6:
     VMJumpIf CMP_STACK, L_1E39
     GetScriptValue 82, 0x8024
     SetWord 15, 254, 0, 0
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    YesNoWin 0x8027
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    YesNoWindow 0x8027
     VMStackPush 0x8027
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1763,8 +1763,8 @@ L_1DA6:
 
 L_1DFE:
     GetScriptValue 83, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    YesNoWin 0x8027
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    YesNoWindow 0x8027
     VMStackPush 0x8027
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1783,8 +1783,8 @@ L_1E39:
     SetWord 6, 254, 0, 0
     SetWord 18, 254, 0, 1
     GetScriptValue 84, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     SetWord 15, 254, 0, 0
     SetWord 14, 254, 0, 1
     FadeOutBlack
@@ -1800,10 +1800,10 @@ L_1E39:
     FadeWait
     MEPlay SEQ_ME_AVENUE_01
     // "Changed into\n[f000]ĸ\u0001\u0000!"
-    SystemMsg Global10685_Text_ChangedInto, 2
+    SystemMessage Global10685_Text_ChangedInto, 2
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
+    MessageWaitAdvance
+    SystemMessageClose
     RecordAdd 128, 1
     VMCall L_17BC
     WorkSetConst 0x8021, 0
@@ -1811,7 +1811,7 @@ L_1E39:
 
 L_1ED2:
     GetScriptValue 85, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_1EE4:
     WorkSetConst 0x804a, 0
@@ -1824,8 +1824,8 @@ L_1EEC:
 
 L_1EFA:
     VMCall L_209E
-    ActorCmdExec 255, Movement_4748
-    ActorCmdWait
+    ActorCommandExec 255, Movement_4748
+    ActorCommandWait
     VMCall L_1F12
     VMReturn
 
@@ -1911,14 +1911,14 @@ L_209E:
 
 L_20A4:
     HideActors 3
-    ActorCmdExec 255, Movement_4748
-    ActorCmdWait
+    ActorCommandExec 255, Movement_4748
+    ActorCommandWait
     VMReturn
 
 L_20B4:
     HideActors 2
-    ActorCmdExec 255, Movement_4750
-    ActorCmdWait
+    ActorCommandExec 255, Movement_4750
+    ActorCommandWait
     VMReturn
 
 L_20C4:
@@ -1928,7 +1928,7 @@ L_20C4:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_215E
-    ActorMsgClose
+    ActorMessageClose
     FadeEx 3, 0, 16, 2
     FadeExWait
     EvCameraInit
@@ -1945,7 +1945,7 @@ L_20C4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2150
     GetScriptValue 145, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
     WorkSetConst 0x802e, 1
     VMCall L_2178
 
@@ -1956,7 +1956,7 @@ L_2150:
 
 L_215E:
     GetScriptValue 142, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_2170:
     WorkSetConst 0x804b, 0
@@ -1966,13 +1966,13 @@ L_2178:
     WorkSetConst 0x804c, 0
     RaffleShopItem 0x802e, 0x804c, 0x8026
     GetScriptValue 143, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_21C3
     GetScriptValue 141, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
     VMJump L_2230
 
 L_21C3:
@@ -1982,16 +1982,16 @@ L_21C3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_21ED
     GetScriptValue 144, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
 
 L_21ED:
     WordSetNumber 0, 0x8026, 2
     GetScriptValue 140, 0x8024
     MEPlay SEQ_ME_AVENUE_03
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 1, 0
     MEWait
-    MsgWaitAdvance
-    ActorMsgClose
+    MessageWaitAdvance
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 0x804c
@@ -2033,7 +2033,7 @@ L_2268:
     VMReturn
 
 L_2270:
-    ActorMsgClose
+    ActorMessageClose
     JoinAvenueStoreStart
     Open_1011 0, 0, 1, 0x8029, 0x802a, 0x802b, 0x802c, 0x802d
     JoinAvenueStoreEnd
@@ -2192,28 +2192,28 @@ L_248B:
 
 L_248D:
     VMCall L_2B26
-    CallPokeSelect 0, 0x8026, 0x8028, 0
+    CallPokemonSelect 0, 0x8026, 0x8028, 0
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_27FC
-    PokePartyIsEgg 0x8026, 0x8028
+    PokemonPartyIsEgg 0x8026, 0x8028
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_24DD
     GetScriptValue 164, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMReturn
 
 L_24DD:
-    PokePartyGetParam 0x8026, 0x8028, 160
+    PokemonPartyGetParam 0x8026, 0x8028, 160
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_250C
     GetScriptValue 176, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMReturn
 
 L_250C:
@@ -2401,35 +2401,35 @@ L_27EA:
     GetScriptValue 166, 0x8024
 
 L_27F0:
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_27FC:
     VMReturn
 
 L_27FE:
     VMCall L_2B26
-    CallPokeSelect 0, 0x8026, 0x8028, 0
+    CallPokemonSelect 0, 0x8026, 0x8028, 0
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_28C2
-    PokePartyIsEgg 0x8026, 0x8028
+    PokemonPartyIsEgg 0x8026, 0x8028
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_284E
     GetScriptValue 164, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMReturn
 
 L_284E:
-    PokePartyGetParam 0x8026, 0x8028, 160
+    PokemonPartyGetParam 0x8026, 0x8028, 160
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_287D
     GetScriptValue 176, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMReturn
 
 L_287D:
@@ -2445,7 +2445,7 @@ L_287D:
 
 L_28B0:
     GetScriptValue 168, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_28C2:
     VMReturn
@@ -2453,12 +2453,12 @@ L_28C2:
 L_28C4:
     WorkSetConst 0x804d, 0
     VMCall L_2B26
-    CallPokeSelect 1, 0x8026, 0x8028, 0
+    CallPokemonSelect 1, 0x8026, 0x8028, 0
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_29F5
-    PokePartyIsEgg 0x8026, 0x8028
+    PokemonPartyIsEgg 0x8026, 0x8028
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -2500,8 +2500,8 @@ L_2990:
     GetScriptValue 162, 0x8024
 
 L_2996:
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -2510,7 +2510,7 @@ L_2996:
     JoinAvenueRecordActivity 8
     CallEggHatch 0x8026
     GetScriptValue 156, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_29D7:
     VMCall L_2C4D
@@ -2518,7 +2518,7 @@ L_29D7:
 
 L_29E3:
     GetScriptValue 165, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_29F5:
     WorkSetConst 0x804d, 0
@@ -2526,28 +2526,28 @@ L_29F5:
 
 L_29FD:
     VMCall L_2B26
-    CallPokeSelect 0, 0x8026, 0x8028, 0
+    CallPokemonSelect 0, 0x8026, 0x8028, 0
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2AC1
-    PokePartyIsEgg 0x8026, 0x8028
+    PokemonPartyIsEgg 0x8026, 0x8028
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2A4D
     GetScriptValue 164, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMReturn
 
 L_2A4D:
-    PokePartyGetParam 0x8026, 0x8028, 160
+    PokemonPartyGetParam 0x8026, 0x8028, 160
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2A7C
     GetScriptValue 176, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMReturn
 
 L_2A7C:
@@ -2563,7 +2563,7 @@ L_2A7C:
 
 L_2AAF:
     GetScriptValue 169, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_2AC1:
     VMReturn
@@ -2579,11 +2579,11 @@ L_2AC3:
     FadeExWait
     SetWord 0, 254, 0, 0
     SetWord 6, 254, 0, 1
-    WordSetPartyPokeName 2, 0x8028
+    WordSetPartyPokemonName 2, 0x8028
     SetWord 18, 254, 0, 3
     GetGoodsValue 0x802c, 0, 0x8024
-    SystemMsg 0x8024, 2
-    SystemMsgClose
+    SystemMessage 0x8024, 2
+    SystemMessageClose
     VMCall L_17BC
     VMReturn
 
@@ -2629,8 +2629,8 @@ L_2BAE:
     GetScriptValue 151, 0x8024
 
 L_2BB4:
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     WorkSetConst 0x804e, 0
     VMReturn
 
@@ -2667,23 +2667,23 @@ L_2C33:
     GetScriptValue 150, 0x8024
 
 L_2C39:
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     WorkSetConst 0x804f, 0
     VMReturn
 
 L_2C4D:
-    MoneyWinDisp 31, 1
+    MoneyWindowDisplay 31, 1
     GetScriptValue 163, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     PayAndSetShopFlag 0x802d, 0x802c
     SEPlay SEQ_SE_SYS_22
-    MoneyWinUpdate
+    MoneyWindowUpdate
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 paid\n$[f000]ȅ\u0001\u0001![f000]븁\u0000"
-    SystemMsg Global10685_Text_Paid, 2
-    SystemMsgClose
-    MoneyWinClose
+    SystemMessage Global10685_Text_Paid, 2
+    SystemMessageClose
+    MoneyWindowClose
     VMReturn
 
 Script_4:
@@ -2709,7 +2709,7 @@ L_2CC4:
     SetWord 13, 255, 0, 1
     SetWord 12, 255, 0, 2
     GetScriptValue 102, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     GetOwnValue 19, 0x8026
     VMStackPush 0x8026
     VMStackPushConst 1
@@ -2718,7 +2718,7 @@ L_2CC4:
     SetWord 8, 255, 0, 3
     SetWord 17, 255, 0, 4
     GetScriptValue 108, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_2D33:
     VMJump L_2E60
@@ -2729,7 +2729,7 @@ L_2D39:
     VMJump L_2D5A
 
 L_2D4C:
-    ActorMsgClose
+    ActorMessageClose
     NameEntry 0, 1
     VMJump L_2E60
 
@@ -2739,7 +2739,7 @@ L_2D5A:
     VMJump L_2D7B
 
 L_2D6D:
-    ActorMsgClose
+    ActorMessageClose
     NameEntry 1, 1
     VMJump L_2E60
 
@@ -2749,7 +2749,7 @@ L_2D7B:
     VMJump L_2D9C
 
 L_2D8E:
-    ActorMsgClose
+    ActorMessageClose
     NameEntry 2, 1
     VMJump L_2E60
 
@@ -2759,7 +2759,7 @@ L_2D9C:
     VMJump L_2DBD
 
 L_2DAF:
-    ActorMsgClose
+    ActorMessageClose
     NameEntry 3, 1
     VMJump L_2E60
 
@@ -2770,13 +2770,13 @@ L_2DBD:
 
 L_2DD0:
     GetScriptValue 115, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    YesNoWin 0x8027
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    YesNoWindow 0x8027
     VMStackPush 0x8027
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2E15
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst EVENT_WORK_0x413a, 1
     FlagSet EVENT_FLAG_0x09f1
     MapChangeWarp ZONE_JOIN_AVENUE, 15, 70, 0
@@ -2793,9 +2793,9 @@ L_2E1B:
 L_2E2E:
     GetScriptValue 101, 0x8024
     SetWord 4, 255, 0, 0
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8021, 0
     VMJump L_2E60
 
@@ -2817,7 +2817,7 @@ L_2E6E:
     SetWord 4, 255, 0, 2
     SetWord 18, 254, 0, 3
     GetScriptValue 100, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 185, 65535, 0
     GetValue 34, 0x8026
@@ -2863,7 +2863,7 @@ L_2F56:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_30FC
     GetScriptValue 106, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 215, 65535, 0
     ListMenuAdd 216, 65535, 1
@@ -2887,11 +2887,11 @@ L_2FC7:
     VMJump L_30F6
 
 L_2FEC:
-    ActorMsgClose
+    ActorMessageClose
     SetOwnValue 17, 0x8020
     FadeOutBlackQ
     FadeWait
-    PlayerGetGPos 0x8050, 0x8051
+    PlayerGetGPosition 0x8050, 0x8051
     MapChangeCore ZONE_JOIN_AVENUE, 0, 0, 0, 0
     EvCameraInit
     EvCameraUnbind
@@ -2900,9 +2900,9 @@ L_2FEC:
     FadeWait
     WorkGet 0x8024, 0x8020
     WorkAdd 0x8024, 149
-    SystemMsg 0x8024, 2
-    YesNoWin 0x8027
-    SystemMsgClose
+    SystemMessage 0x8024, 2
+    YesNoWindow 0x8027
+    SystemMessageClose
     FadeOutBlackQ
     FadeWait
     EvCameraRebind
@@ -2936,7 +2936,7 @@ L_30A7:
     MapChangeCore ZONE_JOIN_AVENUE_2, 11, 0, 12, 0
 
 L_30B3:
-    ActorFindByGPos 0x8023, 0x8026, 11, 0, 11
+    ActorFindByGPosition 0x8023, 0x8026, 11, 0, 11
     SetOwnValue 26, 0x8023
     ActorSetEyeToEye
     FadeInBlackQ
@@ -2946,7 +2946,7 @@ L_30B3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_30F6
     GetScriptValue 105, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     WorkSetConst 0x8022, 0
 
 L_30F6:
@@ -2968,7 +2968,7 @@ L_311C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_31E2
     GetScriptValue 107, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 226, 65535, 0
     ListMenuAdd 227, 65535, 1
@@ -2996,7 +2996,7 @@ L_31B5:
     VMJump L_31DC
 
 L_31D4:
-    ActorMsgClose
+    ActorMessageClose
     ShowRecords 0x8020, 0x8020
 
 L_31DC:
@@ -3018,10 +3018,10 @@ Script_5:
     SetWord 4, 255, 0, 2
     SetWord 18, 254, 0, 3
     GetScriptValue 100, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     // "            "
-    SystemMsg Global10685_Text_Empty_31, 2
+    SystemMessage Global10685_Text_Empty_31, 2
     WorkSetConst 0x8021, 1
 
 L_3248:
@@ -3042,8 +3042,8 @@ L_3274:
 
 L_328D:
     // "            "
-    SystemMsg Global10685_Text_Empty_31, 2
-    SystemMsgClose
+    SystemMessage Global10685_Text_Empty_31, 2
+    SystemMessageClose
     EndTalk
     MapChangeWarp ZONE_JOIN_AVENUE, 42, 52, 1
     WorkSetConst 0x8021, 0
@@ -3055,7 +3055,7 @@ L_32AD:
     VMJump L_32DA
 
 L_32C0:
-    SystemMsgClose
+    SystemMessageClose
     EndTalk
     MapChangeWarp ZONE_JOIN_AVENUE, 31, 39, 1
     WorkSetConst 0x8021, 0
@@ -3067,7 +3067,7 @@ L_32DA:
     VMJump L_3307
 
 L_32ED:
-    SystemMsgClose
+    SystemMessageClose
     EndTalk
     MapChangeWarp ZONE_JOIN_AVENUE, 31, 27, 1
     WorkSetConst 0x8021, 0
@@ -3079,7 +3079,7 @@ L_3307:
     VMJump L_3334
 
 L_331A:
-    SystemMsgClose
+    SystemMessageClose
     EndTalk
     MapChangeWarp ZONE_JOIN_AVENUE, 31, 15, 1
     WorkSetConst 0x8021, 0
@@ -3103,7 +3103,7 @@ L_3359:
     VMJump L_33A3
 
 L_336C:
-    SystemMsgClose
+    SystemMessageClose
     EndTalk
     FadeOutBlackQ
     FadeWait
@@ -3126,18 +3126,18 @@ L_33A3:
     VMJump L_33E6
 
 L_33B6:
-    SystemMsgClose
+    SystemMessageClose
     GetScriptValue 101, 0x8024
     SetWord 4, 255, 0, 0
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     EndTalk
     WorkSetConst 0x8021, 0
     VMJump L_33F0
 
 L_33E6:
-    SystemMsgClose
+    SystemMessageClose
     EndTalk
     WorkSetConst 0x8021, 0
 
@@ -3195,11 +3195,11 @@ Script_6:
     SetWord 4, 255, 0, 2
     SetWord 18, 254, 0, 3
     GetScriptValue 100, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2
@@ -3227,14 +3227,14 @@ L_3528:
     SetWord 4, 255, 0, 2
     SetWord 18, 254, 0, 3
     GetScriptValue 100, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMCall L_369E
     WorkCmpConst 0x8020, 0
     VMJumpIf CMP_EQ, L_358E
     VMJump L_35A4
 
 L_358E:
-    ActorMsgClose
+    ActorMessageClose
     FadeOutBlackQ
     FadeWait
     CallPC 0x8026, 2
@@ -3272,7 +3272,7 @@ L_35F5:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_3626
     GetScriptValue 116, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMJump L_362C
 
 L_3626:
@@ -3298,9 +3298,9 @@ L_3651:
 L_3664:
     GetScriptValue 101, 0x8024
     SetWord 4, 255, 0, 0
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8021, 0
     VMJump L_3690
 
@@ -3339,7 +3339,7 @@ L_370B:
     VMReturn
 
 L_370D:
-    ActorMsgClose
+    ActorMessageClose
     JoinAvenueStoreStart
     Open_1011 2, 0, 2, 0x8029, 0x802a, 0x802b, 0x802c, 0x802d
     JoinAvenueStoreEnd
@@ -3348,8 +3348,8 @@ L_370D:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_3762
     GetScriptValue 103, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     FadeOutBlack
     FadeWait
     FieldClose
@@ -3363,7 +3363,7 @@ L_3762:
     VMReturn
 
 L_3764:
-    ActorMsgClose
+    ActorMessageClose
     JoinAvenueStoreStart
     Open_1011 2, 1, 2, 0x8029, 0x802a, 0x802b, 0x802c, 0x802d
     JoinAvenueStoreEnd
@@ -3372,8 +3372,8 @@ L_3764:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_37B5
     GetScriptValue 104, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     FadeOutBlack
     FadeWait
     FieldClose
@@ -3397,7 +3397,7 @@ Script_8:
     SetWord 4, 255, 0, 2
     SetWord 18, 254, 0, 3
     GetScriptValue 100, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     GetValue 17, 0x8026
     VMStackPush 0x8026
     VMStackPushConst 1
@@ -3469,7 +3469,7 @@ L_38FF:
     SetWord 16, 255, 0, 0
     SetWord 8, 255, 0, 1
     GetScriptValue 113, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMJump L_396A
 
 L_393E:
@@ -3477,14 +3477,14 @@ L_393E:
     SetWord 16, 255, 0, 0
     SetWord 8, 255, 0, 1
     GetScriptValue 114, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_396A:
     SetWord 4, 255, 0, 0
     GetScriptValue 101, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     EndTalk
     WorkSetConst 0x8055, 0
     FinishAllEvents
@@ -3493,7 +3493,7 @@ L_396A:
 
 L_3998:
     GetScriptValue 112, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 0, 32800
     GetValue 17, 0x8026
     VMStackPush 0x8026
@@ -3573,15 +3573,15 @@ Script_9:
     SetWord 4, 255, 0, 1
     SetWord 6, 254, 0, 2
     GetScriptValue 120, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     GetValue 3, 0x8026
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_3B60
     GetScriptValue 57, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8026
@@ -3594,7 +3594,7 @@ Script_9:
     VMJump L_3B62
 
 L_3B60:
-    ActorMsgClose
+    ActorMessageClose
 
 L_3B62:
     WorkSetConst 0x8021, 1
@@ -3646,7 +3646,7 @@ L_3BEA:
 L_3BF2:
     WorkSetConst 0x8056, 0
     // ""
-    SystemMsg Global10685_Text_Empty_253, 2
+    SystemMessage Global10685_Text_Empty_253, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 174, 235, 0
     GetValue 6, 0x8056
@@ -3659,7 +3659,7 @@ L_3BF2:
 L_3C30:
     ListMenuAdd 183, 244, 7
     ListMenuShow
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8020
     VMStackPushConst 65534
     VMStackCmp CMP_EQ
@@ -3685,13 +3685,13 @@ Script_10:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_3CC0
     GetNPCValue 0x8023, 28, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     VMCall L_3E50
     VMJump L_3D4E
 
 L_3CC0:
     GetNPCValue 0x8023, 29, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 1719, 65535, 0
     ListMenuAdd 1720, 65535, 1
@@ -3722,7 +3722,7 @@ L_3D42:
     VMJump L_3D4E
 
 L_3D4E:
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8057, 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -3736,7 +3736,7 @@ L_3D5C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_3D99
     GetNPCValue 0x8023, 32, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     LastKeyWait
     VMJump L_3D9F
 
@@ -3761,7 +3761,7 @@ L_3DA7:
     WorkSub 0x8026, 1
     DebugPrint 0x8026
     GetNPCValue 0x8023, 0x8026, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     SetOccupantWords 0x802e, EVENT_WORK_0x400b, 0x8026
     VMStackPush 0x8026
     VMStackPushConst 0
@@ -3772,8 +3772,8 @@ L_3DA7:
 
 L_3E17:
     GetNPCValue 0x8023, 31, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    YesNoWin 0x8027
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    YesNoWindow 0x8027
     VMStackPush 0x8027
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -3795,7 +3795,7 @@ L_3E50:
     SetWord 19, 255, 0, 1
     SetWord 20, 255, 0, 2
     GetNPCValue 0x8023, 2, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 0, 32800
 
 L_3EA7:
@@ -3812,7 +3812,7 @@ L_3EA7:
 L_3EDA:
     ListMenuShow
     GetNPCValue 0x8023, 30, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     LastKeyWait
     GetNPCValue 0x8023, 33, 0x802e
     WorkGet 0x8058, 0x802e
@@ -3833,7 +3833,7 @@ Script_11:
     GetNPCValue 0x8023, 0, 0x8023
     SetWord 8, 255, 0, 0
     // "I love [f000]Ĺ\u0001\u0000![f000]븁\u0000\nI love people in this avenue, too![f000]븁\u0000\nThat's why I'm checking\neveryone's history.[f000]븁\u0000\nWhose history do you want to know?"
-    ActorMsg MSGFILE_SCRIPT, Global10685_Text_LoveLovePeopleAvenue, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10685_Text_LoveLovePeopleAvenue, 0x8023, 2, 0
     VMCall L_412C
     VMStackPush 0x8020
     VMStackPushConst 65534
@@ -3842,41 +3842,41 @@ Script_11:
     WorkGet 0x802e, 0x8020
     SetWord 0, 0, 0x802e, 0
     // "Then, I'll tell\nas much of [f000]Ā\u0001\u0000's history[f000]븀\u0000\nas I know.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10685_Text_ThenIllTellMuch, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10685_Text_ThenIllTellMuch, 0x8023, 2, 0
     DescribeOccupant 0x802e, 0, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     DescribeOccupant 0x802e, 1, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     DescribeOccupant 0x802e, 2, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     DescribeOccupant 0x802e, 3, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     DescribeOccupant 0x802e, 5, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     // "That is [f000]Ā\u0001\u0000's history.[f000]븁\u0000\nDo you want to know more\nabout [f000]Ā\u0001\u0000?"
-    ActorMsg MSGFILE_SCRIPT, Global10685_Text_SHistoryWantKnow, 0x8023, 2, 0
-    YesNoWin 0x8027
+    ActorMessage MSGFILE_SCRIPT, Global10685_Text_SHistoryWantKnow, 0x8023, 2, 0
+    YesNoWindow 0x8027
     VMStackPush 0x8027
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_40FC
     DescribeOccupant 0x802e, 6, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     DescribeOccupant 0x802e, 7, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     DescribeOccupant 0x802e, 8, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     DescribeOccupant 0x802e, 9, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     // "On [f000]Ā\u0001\u0000's\nJoin Avenue...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10685_Text_SJoinAvenue, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10685_Text_SJoinAvenue, 0x8023, 2, 0
     DescribeOccupant 0x802e, 10, 0x8026
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_409B
     // "I don't know what kind of shops\nthey are...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Global10685_Text_DontKnowWhatKind, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10685_Text_DontKnowWhatKind, 0x8023, 2, 0
     VMJump L_40FC
 
 L_409B:
@@ -3891,21 +3891,21 @@ L_40A9:
     WorkGet 0x805b, 0x805a
     WorkAdd 0x805b, 13
     DescribeOccupant 0x802e, 0x805b, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
     WorkAdd 0x805a, 1
     VMJump L_40A9
 
 L_40E8:
     DescribeOccupant 0x802e, 12, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
 
 L_40FC:
     SetOccupantsLocked 0
     SetWord 8, 255, 0, 0
     // "I love [f000]Ĺ\u0001\u0000![f000]븁\u0000\nI love people in this avenue, too![f000]븁\u0000\nI'll keep watching this avenue forever.[f000]븁\u0000\nPlease speak to me again!"
-    ActorMsg MSGFILE_SCRIPT, Global10685_Text_LoveLovePeopleAvenue_2, 0x8023, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10685_Text_LoveLovePeopleAvenue_2, 0x8023, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x805b, 0
     WorkSetConst 0x805a, 0
     FinishAllEvents
@@ -3994,7 +3994,7 @@ Script_12:
     ActorsPauseAll
     WorkSetConst 0x805c, 0
     WorkSetConst 0x805d, 0
-    PlayerGetGPos 0x805c, 0x805d
+    PlayerGetGPosition 0x805c, 0x805d
     WorkSetConst 0x802e, 0
     VMStackPush 0x805d
     VMStackPushConst 60
@@ -4095,8 +4095,8 @@ L_4425:
     GetScriptValue 0x802e, 0x8024
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
-    MsgPlaceSign 0x8024, 2
-    MsgPlaceSignClose
+    MessagePlaceSign 0x8024, 2
+    MessagePlaceSignClose
     WorkSetConst 0x805d, 0
     WorkSetConst 0x805c, 0
     FinishAllEvents
@@ -4112,8 +4112,8 @@ Script_13:
     SetWord 0, 254, 0, 0
     SetWord 6, 254, 0, 2
     GetScriptValue 125, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     WorkSetConst 0x8021, 1
 
 L_4493:
@@ -4160,12 +4160,12 @@ L_450F:
 
 L_4517:
     // ""
-    SystemMsg Global10685_Text_Empty_253, 2
+    SystemMessage Global10685_Text_Empty_253, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 174, 235, 0
     ListMenuAdd 183, 244, 7
     ListMenuShow
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8020
     VMStackPushConst 65534
     VMStackCmp CMP_EQ
@@ -4185,8 +4185,8 @@ Script_14:
     SetWord 0, 254, 0, 0
     SetWord 6, 254, 0, 2
     GetScriptValue 130, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     WorkSetConst 0x8021, 1
 
 L_4599:
@@ -4234,12 +4234,12 @@ L_4619:
 
 L_4621:
     // ""
-    SystemMsg Global10685_Text_Empty_253, 2
+    SystemMessage Global10685_Text_Empty_253, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 176, 237, 2
     ListMenuAdd 183, 244, 7
     ListMenuShow
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8020
     VMStackPushConst 65534
     VMStackCmp CMP_EQ
@@ -4258,8 +4258,8 @@ Script_15:
     SetWord 8, 255, 0, 1
     WordSetPlayerName 0
     GetScriptValue 170, 0x8024
-    ActorMsg MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
+    ActorMessageClose
     WorkSetConst 0x8021, 1
 
 L_4696:
@@ -4299,13 +4299,13 @@ L_46F9:
 
 L_4701:
     // ""
-    SystemMsg Global10685_Text_Empty_253, 2
+    SystemMessage Global10685_Text_Empty_253, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32800
     ListMenuAdd 176, 237, 0
     GetOwnValue 22, 0x8026
     ListMenuAdd 183, 244, 1
     ListMenuShow
-    SystemMsgClose
+    SystemMessageClose
     VMStackPush 0x8020
     VMStackPushConst 65534
     VMStackCmp CMP_EQ

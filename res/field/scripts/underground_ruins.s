@@ -78,13 +78,13 @@ Script_4:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
-    PlayerGetGPos 0x8020, 0x8021
+    PlayerGetGPosition 0x8020, 0x8021
     WorkCmpConst 0x8020, 13
     VMJumpIf CMP_EQ, L_00F0
     VMJump L_00FE
 
 L_00F0:
-    ActorCmdExec 255, Movement_0298
+    ActorCommandExec 255, Movement_0298
     VMJump L_0161
 
 L_00FE:
@@ -93,7 +93,7 @@ L_00FE:
     VMJump L_011F
 
 L_0111:
-    ActorCmdExec 255, Movement_02A4
+    ActorCommandExec 255, Movement_02A4
     VMJump L_0161
 
 L_011F:
@@ -102,7 +102,7 @@ L_011F:
     VMJump L_0140
 
 L_0132:
-    ActorCmdExec 255, Movement_02B0
+    ActorCommandExec 255, Movement_02B0
     VMJump L_0161
 
 L_0140:
@@ -111,11 +111,11 @@ L_0140:
     VMJump L_0161
 
 L_0153:
-    ActorCmdExec 255, Movement_02BC
+    ActorCommandExec 255, Movement_02BC
     VMJump L_0161
 
 L_0161:
-    ActorCmdWait
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 5720, 0, 0xed000, 0xf8000, 0, 0x15000, 40
@@ -124,10 +124,10 @@ L_0161:
     PlayRuinsAnim 1
     SEPlay SEQ_SE_SW_RELIC_02
     VMSleep 30
-    ActorCmdExec 255, Movement_0290
+    ActorCommandExec 255, Movement_0290
     VMSleep 10
     FadeOutBlack
-    ActorCmdWait
+    ActorCommandWait
     FadeWait
     EvCameraRebind
     EvCameraEnd
@@ -269,11 +269,11 @@ Script_5:
     EvCameraMoveTo 5720, 0, 0xed000, 0xf8000, 0, 0x15000, 1
     EvCameraWait
     FadeInBlack
-    ActorCmdExec 255, Movement_03CC
+    ActorCommandExec 255, Movement_03CC
     VMSleep 20
     PlayRuinsAnim 0
     SEPlay SEQ_SE_SW_RELIC_03
-    ActorCmdWait
+    ActorCommandWait
     FadeWait
     VMSleep 15
     SEStop
@@ -298,8 +298,8 @@ Script_6:
     VMJumpIf CMP_STACK, L_047E
     SEPlay SEQ_SE_MESSAGE
     // "An old switch is at your feet!\nStep on it?"
-    InfoMsg UndergroundRuins_Text_OldSwitchFeetStep, 2
-    YesNoWin 0x8010
+    InfoMessage UndergroundRuins_Text_OldSwitchFeetStep, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -312,7 +312,7 @@ Script_6:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0475
-    InfoMsgClose
+    InfoMessageClose
     SEPlay SEQ_SE_SW_RELIC_01
     EvCameraShake 6, 0, 3, 10, 1, 0, 1, 3
     FadeEx 3, 0, 16, 4
@@ -322,19 +322,19 @@ Script_6:
     FadeEx 3, 16, 0, 4
     FadeExWait
     // "A loud, heavy sound echoed\non the other side of the door..."
-    InfoMsg UndergroundRuins_Text_LoudHeavySoundEchoed, 2
+    InfoMessage UndergroundRuins_Text_LoudHeavySoundEchoed, 2
     WorkSetConst EVENT_WORK_0x4001, 1
     VMJump L_047A
 
 L_0475:
     // "Nothing seems to happen..."
-    InfoMsg UndergroundRuins_Text_NothingSeemsHappen, 2
+    InfoMessage UndergroundRuins_Text_NothingSeemsHappen, 2
 
 L_047A:
     LastKeyWait
 
 L_047C:
-    InfoMsgClose
+    InfoMessageClose
 
 L_047E:
     FinishAllEvents
@@ -355,18 +355,18 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "What is going on\nwith this door?[f000]븁\u0000\nIt leads to a different place\ndepending on whether the[f000]븀\u0000\nsun is up or not!"
-    ParentActorMsg MSGFILE_SCRIPT, UndergroundRuins_Text_WhatGoingDoorLeads, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UndergroundRuins_Text_WhatGoingDoorLeads, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_04DD
 
 L_04C9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "What is going on\nwith this door?[f000]븁\u0000\nIt leads to a different place\ndepending on whether the[f000]븀\u0000\nmoon is out or not!"
-    ParentActorMsg MSGFILE_SCRIPT, UndergroundRuins_Text_WhatGoingDoorLeads_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, UndergroundRuins_Text_WhatGoingDoorLeads_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_04DD:
     FinishAllEvents

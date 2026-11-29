@@ -20,7 +20,7 @@ Script_2:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0051
-    ActorSetGPos 0, 31, 0, 18, 2
+    ActorSetGPosition 0, 31, 0, 18, 2
 
 L_0051:
     VMHalt
@@ -43,8 +43,8 @@ L_007A:
     VMHalt
 
 L_0080:
-    PlayerGetGPos 0x8021, 0x8022
-    ActorGetGPos 0, 0x8023, 0x8024
+    PlayerGetGPosition 0x8021, 0x8022
+    ActorGetGPosition 0, 0x8023, 0x8024
     VMStackPush 0x8022
     VMStackPushConst 17
     VMStackCmp CMP_EQ
@@ -53,8 +53,8 @@ L_0080:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00C1
-    ActorCmdExec 0, Movement_0268
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0268
+    ActorCommandWait
     VMJump L_0187
 
 L_00C1:
@@ -66,8 +66,8 @@ L_00C1:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00F4
-    ActorCmdExec 0, Movement_0268
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0268
+    ActorCommandWait
     VMJump L_0187
 
 L_00F4:
@@ -79,8 +79,8 @@ L_00F4:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0127
-    ActorCmdExec 0, Movement_0270
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0270
+    ActorCommandWait
     VMJump L_0187
 
 L_0127:
@@ -92,8 +92,8 @@ L_0127:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_015A
-    ActorCmdExec 0, Movement_0268
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0268
+    ActorCommandWait
     VMJump L_0187
 
 L_015A:
@@ -105,22 +105,22 @@ L_015A:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0187
-    ActorCmdExec 0, Movement_0270
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0270
+    ActorCommandWait
 
 L_0187:
     // "[f000]븉\u0001\u0001I want you to go inside.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle4_Text_WantGoInside, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, NsCastle4_Text_WantGoInside, 0, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8022
     VMStackPush 0x8024
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_01B0
-    ActorCmdExec 0, Movement_0278
+    ActorCommandExec 0, Movement_0278
 
 L_01B0:
-    ActorCmdExec 255, Movement_0240
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0240
+    ActorCommandWait
     VMReturn
 
 L_01BC:
@@ -133,16 +133,16 @@ L_01BC:
     RTCallGlobal 10536
     VMStackPop 0x8001
     VMStackPop 0x8000
-    PlayerGetGPos 0x8021, 0x8022
+    PlayerGetGPosition 0x8021, 0x8022
     WorkAdd 0x8021, 1
     ActorAdd 0
-    ActorSetGPos 0, 0x8021, 0, 0x8022, 2
+    ActorSetGPosition 0, 0x8021, 0, 0x8022, 2
     ActorDelete 254
     // "[f000]븉\u0001\u0001This is our destination...\nGo inside.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, NsCastle4_Text_OurDestinationGoInside, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0240
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, NsCastle4_Text_OurDestinationGoInside, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0240
+    ActorCommandWait
     VMReturn
 
 Script_4:

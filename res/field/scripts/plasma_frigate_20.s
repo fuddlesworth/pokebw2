@@ -12,9 +12,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Ah. I slept very well![f000]븁\u0000\nYou're wearing strange clothes.\nAre you new here?[f000]븁\u0000\nAny bed in this room is available.\nFeel free to use them if you're tired!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate20_Text_AhSleptVeryWell, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate20_Text_AhSleptVeryWell, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -24,28 +24,28 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
     // "The bed looks nice and comfortable.\nWill you take a quick rest?"
-    SystemMsg PlasmaFrigate20_Text_BedLooksNiceComfortable, 0
-    YesNoWin 0x8010
+    SystemMessage PlasmaFrigate20_Text_BedLooksNiceComfortable, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007C
     // "[f000]Ā\u0001\u0000 hopped into bed and\nfell asleep...[f000]븁\u0000"
-    SystemMsg PlasmaFrigate20_Text_HoppedIntoBedFell, 0
-    SystemMsgClose
+    SystemMessage PlasmaFrigate20_Text_HoppedIntoBedFell, 0
+    SystemMessageClose
     FadeEx 3, 0, 16, 2
     FadeExWait
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
     MEPlay SEQ_ME_ASA
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
     // "[f000]Ā\u0001\u0000 and the Pokémon\ntook a nap and regained energy!"
-    SystemMsg PlasmaFrigate20_Text_PokemonTookNapRegained, 0
+    SystemMessage PlasmaFrigate20_Text_PokemonTookNapRegained, 0
     LastKeyWait
 
 L_007C:
-    SystemMsgClose
+    SystemMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

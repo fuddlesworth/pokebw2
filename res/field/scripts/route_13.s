@@ -17,8 +17,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 13"
-    MsgPlaceSign Route13_Text_Route13, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route13_Text_Route13, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -28,8 +28,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 13"
-    MsgPlaceSign Route13_Text_Route13_2, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route13_Text_Route13_2, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -39,8 +39,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Trainer Tips!\n[f000]븁\u0000\nChange your type on the Trainer Card\nto change how other players see you.[f000]븁\u0000\nYou'll look different to others in the\nUnion Room and the Tag Log![f000]븁\u0000\nMatch it with your introduction or\ncharacter to show your individuality!"
-    MsgPlaceSign Route13_Text_TrainerTipsChangeType, 0
-    MsgPlaceSignClose
+    MessagePlaceSign Route13_Text_TrainerTipsChangeType, 0
+    MessagePlaceSignClose
     FlagSet EVENT_FLAG_0x0a72
     FinishAllEvents
     ActorsUnpauseAll
@@ -48,9 +48,9 @@ Script_3:
 
 Script_4:
     ActorsPauseAll
-    PlayerGetGPos 0x8021, 0x8022
-    ActorCmdExec 255, Movement_03B4
-    ActorCmdWait
+    PlayerGetGPosition 0x8021, 0x8022
+    ActorCommandExec 255, Movement_03B4
+    ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x2ac8000, 0, 0xbe8000, 32
@@ -59,16 +59,16 @@ Script_4:
     VMStackPushConst 187
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00CB
-    ActorCmdExec 21, Movement_03CC
-    ActorCmdWait
+    ActorCommandExec 21, Movement_03CC
+    ActorCommandWait
 
 L_00CB:
     PVPlay 638, 0
     // "Kawbraa!"
-    ScreamMsg Route13_Text_Kawbraa, 1
+    ScreamMessage Route13_Text_Kawbraa, 1
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     EvCameraMoveToDefault 32
     EvCameraWait
     EvCameraRebind
@@ -84,10 +84,10 @@ Script_5:
     ActorSetEyeToEye
     PVPlay 638, 0
     // "Kawbraa!"
-    ScreamMsg Route13_Text_Kawbraa, 1
+    ScreamMessage Route13_Text_Kawbraa, 1
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     VMStackPushFlag EVENT_FLAG_0x012e
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -145,9 +145,9 @@ L_01CC:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E9
     // "Cobalion ran away\nbeyond the road..."
-    SystemMsg Route13_Text_CobalionRanAwayBeyond, 2
+    SystemMessage Route13_Text_CobalionRanAwayBeyond, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_01E9:
     FinishAllEvents
@@ -163,13 +163,13 @@ Script_6:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0238
     // "What am I doing?\nI'm hunting for TREASURE![f000]븁\u0000\nTreasure hunting is fun. Sometimes things\nare buried in the sand dunes.[f000]븁\u0000\nActually, I just found something![f000]븁\u0000\nBut it's the same one as I found before,\nso I will give this to you.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route13_Text_WhatAmDoingIm, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route13_Text_WhatAmDoingIm, 0, 0
+    MessageWindowCloseAll
     VMCall L_0289
     // "I'll be hunting for treasure here\ntomorrow, too.[f000]븁\u0000\nI may find something, so if you have\ntime, stop by.[f000]븁\u0000\nI don't find as many things\nas I used to, though..."
-    ParentActorMsg MSGFILE_SCRIPT, Route13_Text_IllHuntingTreasureHere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route13_Text_IllHuntingTreasureHere, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_DAILY_0x0ab2
     FlagSet EVENT_FLAG_0x00da
     VMJump L_0283
@@ -180,21 +180,21 @@ L_0238:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0275
     // "I just found a treasure.[f000]븁\u0000\nBut it's the same one as I found before,\nso I'll give you this one.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Route13_Text_JustFoundTreasureBut, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, Route13_Text_JustFoundTreasureBut, 0, 0
+    MessageWindowCloseAll
     VMCall L_0289
     // "I'll be hunting for treasure here\ntomorrow, too.[f000]븁\u0000\nI may find something, so if you have\ntime, stop by.[f000]븁\u0000\nI don't find as many things\nas I used to, though..."
-    ParentActorMsg MSGFILE_SCRIPT, Route13_Text_IllHuntingTreasureHere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route13_Text_IllHuntingTreasureHere, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_DAILY_0x0ab2
     VMJump L_0283
 
 L_0275:
     // "I'll be hunting for treasure here\ntomorrow, too.[f000]븁\u0000\nI may find something, so if you have\ntime, stop by.[f000]븁\u0000\nI don't find as many things\nas I used to, though..."
-    ParentActorMsg MSGFILE_SCRIPT, Route13_Text_IllHuntingTreasureHere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route13_Text_IllHuntingTreasureHere, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0283:
     FinishAllEvents

@@ -25,18 +25,18 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Marine Tube is just ahead.[f000]븁\u0000\nBut please wait for a little bit longer.\nJust a little bit..."
-    ParentActorMsg MSGFILE_SCRIPT, BridgeGateGate8_Text_MarineTubeJustAhead, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate8_Text_MarineTubeJustAhead, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0075
 
 L_0061:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Marine Tube is ahead!\nPlease enjoy the stunning scenery!"
-    ParentActorMsg MSGFILE_SCRIPT, BridgeGateGate8_Text_MarineTubeAheadPlease, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate8_Text_MarineTubeAheadPlease, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0075:
     FinishAllEvents
@@ -48,9 +48,9 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I moved here just to be the first person\nto go through the Marine Tube."
-    ParentActorMsg MSGFILE_SCRIPT, BridgeGateGate8_Text_MovedHereJustFirst, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate8_Text_MovedHereJustFirst, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -60,29 +60,29 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Marine Tube.[f000]븁\u0000\nIt's an undersea tunnel, so to speak.\nDo you know how such tunnels are made?[f000]븁\u0000\nIt's quite simple!\nThey're built on land[f000]븀\u0000\nand then sunk into the sea![f000]븁\u0000\nWithout Pokémon, the construction\nwould've been impossible."
-    ParentActorMsg MSGFILE_SCRIPT, BridgeGateGate8_Text_MarineTubeItsUndersea, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate8_Text_MarineTubeItsUndersea, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_5:
     ActorsPauseAll
-    PlayerGetGPos 0x8021, 0x8022
-    ActorCmdExec 1, Movement_0114
-    ActorCmdWait
+    PlayerGetGPosition 0x8021, 0x8022
+    ActorCommandExec 1, Movement_0114
+    ActorCommandWait
     WorkAdd 0x8021, 2
     ActorWalkRoute 1, 0x8021, 0x8022, 1, 4, 1
-    ActorCmdWait
+    ActorCommandWait
     // "Sorry, I'll be finished with the cleaning\nsoon. Please wait until then![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, BridgeGateGate8_Text_SorryIllFinishedCleaning, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_017C
+    ActorMessage MSGFILE_SCRIPT, BridgeGateGate8_Text_SorryIllFinishedCleaning, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_017C
     ActorWalkRoute 1, 18, 8, 1, 4, 0
-    ActorCmdWait
-    ActorCmdExec 1, Movement_01AC
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 1, Movement_01AC
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -108,8 +108,8 @@ Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a sign that explains\nthe Marine Tube.[f000]븁\u0000"
-    InfoMsg BridgeGateGate8_Text_ItsSignExplainsMarine, 2
-    MsgWinCloseAll
+    InfoMessage BridgeGateGate8_Text_ItsSignExplainsMarine, 2
+    MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
     FieldClose

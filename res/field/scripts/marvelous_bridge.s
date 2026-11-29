@@ -59,7 +59,7 @@ L_00C4:
 L_00C6:
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
-    PlayerGetGPos 0x8023, 0x8024
+    PlayerGetGPosition 0x8023, 0x8024
     VMStackPush 0x8023
     VMStackPushConst 147
     VMStackCmp CMP_EQ
@@ -118,9 +118,9 @@ L_019E:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Man: Oh, yeah...\nReturns not accepted, got that?"
-    ParentActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_ManOhYeahReturns, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_ManOhYeahReturns, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_01B2:
     FinishAllEvents
@@ -132,27 +132,27 @@ L_01B8:
     ActorSetEyeToEye
     // "Man: Son!\nI have a deal for YOU! And for you alone.[f000]븁\u0000\nHere's your chance. I will sell you the\nsecret Pokémon Magikarp...[f000]븀\u0000\nFor an unbelievable $500![f000]븁\u0000\nHow about it? Interested?"
     // "Man: Miss!\nI have a deal for YOU! And for you alone.[f000]븁\u0000\nHere's your chance. I will sell you the\nsecret Pokémon Magikarp...[f000]븀\u0000\nFor an unbelievable $500![f000]븁\u0000\nHow about it? Interested?"
-    ActorMsgGendered 1024, MarvelousBridge_Text_ManSonHaveDeal, MarvelousBridge_Text_ManMissHaveDeal, 0, 2, 0
-    MoneyWinDisp 31, 1
+    ActorMessageGendered 1024, MarvelousBridge_Text_ManSonHaveDeal, MarvelousBridge_Text_ManMissHaveDeal, 0, 2, 0
+    MoneyWindowDisplay 31, 1
     WorkSetConst 0x8025, 0
-    YesNoWin 0x8025
+    YesNoWindow 0x8025
     VMStackPush 0x8025
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F7
     WorkSetConst 0x8026, 0
-    PokePartyGetCount 0x8026, 0
+    PokemonPartyGetCount 0x8026, 0
     WorkSetConst 0x8027, 0
     MoneyCheck 0x8027, 500
     VMStackPush 0x8027
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0232
-    MoneyWinClose
+    MoneyWindowClose
     // "Looks like you don't have enough money."
-    ActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_LooksLikeDontHave, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_LooksLikeDontHave, 0, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_02D9
 
 L_0232:
@@ -160,45 +160,45 @@ L_0232:
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_025D
-    MoneyWinClose
+    MoneyWindowClose
     // "You have no room in your party!"
-    ActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_HaveNoRoomParty, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_HaveNoRoomParty, 0, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_02D9
 
 L_025D:
-    ActorMsgClose
+    ActorMessageClose
     WordSetPlayerName 0
     MEPlay SEQ_ME_POKEGET
     MoneySub 500
-    MoneyWinUpdate
+    MoneyWindowUpdate
     // "[f000]Ā\u0001\u0000 bought the Magikarp\nfor $500."
-    SystemMsg MarvelousBridge_Text_BoughtMagikarp500, 2
+    SystemMessage MarvelousBridge_Text_BoughtMagikarp500, 2
     MEWait
-    MsgWaitAdvance
-    MsgWinCloseAll
-    MoneyWinClose
-    PokePartyAdd 0x8010, 129, 0, 5
-    PokePartySetIV 0x8026, 73, 31
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    MoneyWindowClose
+    PokemonPartyAdd 0x8010, 129, 0, 5
+    PokemonPartySetIV 0x8026, 73, 31
     // "Would you like to give a\nnickname to this Magikarp?"
-    SystemMsg MarvelousBridge_Text_WouldLikeGiveNickname, 2
+    SystemMessage MarvelousBridge_Text_WouldLikeGiveNickname, 2
     WorkSetConst 0x8028, 0
-    YesNoWin 0x8028
-    SystemMsgClose
+    YesNoWindow 0x8028
+    SystemMessageClose
     VMStackPush 0x8028
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C5
     WorkSetConst 0x8029, 0
-    CallPokeNameInput 0x8029, 0x8026, 1
+    CallPokemonNameInput 0x8029, 0x8026, 1
     VMJump L_02C5
 
 L_02C5:
     // "Man: Oh, yeah...\nReturns not accepted, got that?"
-    ActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_ManOhYeahReturns, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_ManOhYeahReturns, 0, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x00fa
 
 L_02D9:
@@ -209,11 +209,11 @@ L_02D9:
     VMJump L_0309
 
 L_02F7:
-    MoneyWinClose
+    MoneyWindowClose
     // "Oh, that's too bad..."
-    ActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_OhThatsTooBad, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_OhThatsTooBad, 0, 2, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0309:
     VMReturn
@@ -227,8 +227,8 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03F3
     // "[f000]븉\u0001\u0002Oh... Oh...\nSo...thirsty...[f000]븁\u0000\nI met you on Village Bridge...[f000]븁\u0000\nG-g-give me...\nFresh Water...?[f000]븉\u0001\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_OhOhThirstyMet, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_OhOhThirstyMet, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -238,28 +238,28 @@ Script_3:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03CB
-    MsgWinCloseAll
+    MessageWindowCloseAll
     SEPlay SEQ_SE_ARDEMO_01
     SEWait
     // "Refreshed!![f000]븁\u0000\nI'm 100% rehydrated!\nI feel better now! Thank you![f000]븁\u0000\nI'll dash to the next bridge...\nNo, I'll leave for the Marine Tube!"
-    ParentActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_RefreshedIm100Rehydrated, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_RefreshedIm100Rehydrated, 0, 0
     LastKeyWait
-    MsgWinCloseAll
-    PlayerGetDir 0x8010
+    MessageWindowCloseAll
+    PlayerGetDirection 0x8010
     VMStackPush 0x8010
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_039D
-    ActorCmdExec 1, Movement_041C
+    ActorCommandExec 1, Movement_041C
     VMJump L_03A5
 
 L_039D:
-    ActorCmdExec 1, Movement_0430
+    ActorCommandExec 1, Movement_0430
 
 L_03A5:
     VMSleep 20
-    ActorCmdExec 255, Movement_0440
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0440
+    ActorCommandWait
     ActorDelete 1
     WorkSetConst EVENT_WORK_0x4108, 5
     FlagSet EVENT_FLAG_0x035e
@@ -268,18 +268,18 @@ L_03A5:
 
 L_03CB:
     // "[f000]븉\u0001\u0002But... You don't have Fresh Water...\nI appreciate the thought, though...[f000]븉\u0001\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_ButDontHaveFresh, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_ButDontHaveFresh, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_03D9:
     VMJump L_03ED
 
 L_03DF:
     // "[f000]븉\u0001\u0002Thank...[f000]븁\u0000\nWhat?\nOh...[f000]븁\u0000\nWithout Fresh Water...\nI can't run on bridges anymore.[f000]븉\u0001\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_ThankWhatOhWithout, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_ThankWhatOhWithout, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_03ED:
     VMJump L_0414
@@ -290,9 +290,9 @@ L_03F3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0414
     // "Refreshed!![f000]븁\u0000\nI'm 100% rehydrated!\nI feel better now! Thank you![f000]븁\u0000\nI'll dash to the next bridge...\nNo, I'll leave for the Marine Tube!"
-    ParentActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_RefreshedIm100Rehydrated, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_RefreshedIm100Rehydrated, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0414:
     FinishAllEvents
@@ -320,42 +320,42 @@ Movement_0440:
 Script_4:
     ActorsPauseAll
     // "The Lunar Wing started shining!\nDo you want to hold it up high?"
-    SystemMsg MarvelousBridge_Text_LunarWingStartedShining, 2
-    YesNoWin 0x8010
+    SystemMessage MarvelousBridge_Text_LunarWingStartedShining, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04F6
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x0381
     WorkSetConst EVENT_WORK_0x4073, 2
-    ActorCmdExec 255, Movement_05DC
-    ActorCmdWait
-    ActorCmdExec 255, Movement_05E4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_05DC
+    ActorCommandWait
+    ActorCommandExec 255, Movement_05E4
+    ActorCommandWait
     VMSleep 30
     PVPlay 488, 0
     // "Lunaaan..."
-    InfoMsg MarvelousBridge_Text_Lunaaan, 1
+    InfoMessage MarvelousBridge_Text_Lunaaan, 1
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
-    ActorCmdExec 255, Movement_05D4
-    PlayerGetGPos 0x8021, 0x8022
+    MessageWaitAdvance
+    InfoMessageClose
+    ActorCommandExec 255, Movement_05D4
+    PlayerGetGPosition 0x8021, 0x8022
     ActorAdd 2
-    ActorSetGPos 2, 110, 2, 14, 3
+    ActorSetGPosition 2, 110, 2, 14, 3
     WorkAdd 0x8021, 2
     ActorMoveLinear 2, 0x8021, 0, 0x8022, 64
-    ActorSetGPos 2, 0x8021, 0, 0x8022, 2
-    ActorCmdExec 2, Movement_05CC
-    ActorCmdWait
-    ActorCmdExec 255, Movement_05C4
-    ActorCmdWait
+    ActorSetGPosition 2, 0x8021, 0, 0x8022, 2
+    ActorCommandExec 2, Movement_05CC
+    ActorCommandWait
+    ActorCommandExec 255, Movement_05C4
+    ActorCommandWait
     VMSleep 16
     VMJump L_04F8
 
 L_04F6:
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_04F8:
     FinishAllEvents
@@ -370,10 +370,10 @@ Script_5:
     ActorSetEyeToEye
     PVPlay 488, 0
     // "Lunaaan..."
-    ScreamMsg MarvelousBridge_Text_Lunaaan, 2
+    ScreamMessage MarvelousBridge_Text_Lunaaan, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     CallWildBattle 488, 68, 1
     WildBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -415,9 +415,9 @@ L_059F:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05BC
     // "Cresselia disappeared somewhere..."
-    SystemMsg MarvelousBridge_Text_CresseliaDisappearedSomewhere, 2
+    SystemMessage MarvelousBridge_Text_CresseliaDisappearedSomewhere, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_05BC:
     FinishAllEvents
@@ -447,15 +447,15 @@ Movement_05E4:
 
 Script_8:
     ActorsPauseAll
-    ActorCmdExec 3, Movement_062C
-    ActorCmdWait
+    ActorCommandExec 3, Movement_062C
+    ActorCommandWait
     ActorDelete 3
-    ActorCmdExec 4, Movement_0694
-    ActorCmdWait
+    ActorCommandExec 4, Movement_0694
+    ActorCommandWait
     // "Huh... Wha...\nD-did she just disappear?"
-    ActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_HuhWhaDDid, 4, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_HuhWhaDDid, 4, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x414f, 2
     FlagSet EVENT_FLAG_0x0403
     FlagSet EVENT_FLAG_0x0102
@@ -510,9 +510,9 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Ahh...\nSuch magnificent scenery..."
-    ParentActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_AhhSuchMagnificentScenery, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_AhhSuchMagnificentScenery, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0720
 
 L_06DF:
@@ -523,18 +523,18 @@ L_06DF:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Huh... Wha...\nD-did she just disappear?"
-    ParentActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_HuhWhaDDid, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_HuhWhaDDid, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0720
 
 L_070C:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Ahh...\nSuch magnificent scenery..."
-    ParentActorMsg MSGFILE_SCRIPT, MarvelousBridge_Text_AhhSuchMagnificentScenery, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_AhhSuchMagnificentScenery, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0720:
     FinishAllEvents

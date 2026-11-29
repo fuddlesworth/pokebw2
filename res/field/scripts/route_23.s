@@ -27,44 +27,44 @@ L_004D:
 Script_2:
     ActorsPauseAll
     // "A mysterious presence can be felt here!\nCheck the surrounding area?"
-    SystemMsg Route23_Text_MysteriousPresenceCanFelt, 2
-    YesNoWin 0x8010
+    SystemMessage Route23_Text_MysteriousPresenceCanFelt, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F8
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x0398
     WorkSetConst EVENT_WORK_0x4118, 2
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 2
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_009B
-    ActorCmdExec 255, Movement_01B0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_01B0
+    ActorCommandWait
 
 L_009B:
     VMSleep 30
     PVPlay 482, 0
     // "Kyuuun!"
-    InfoMsg Route23_Text_Kyuuun, 1
+    InfoMessage Route23_Text_Kyuuun, 1
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
-    PlayerGetGPos 0x8021, 0x8022
+    MessageWaitAdvance
+    InfoMessageClose
+    PlayerGetGPosition 0x8021, 0x8022
     ActorAdd 16
-    ActorSetGPos 16, 575, 8, 90, 3
+    ActorSetGPosition 16, 575, 8, 90, 3
     WorkSub 0x8021, 2
     ActorMoveLinear 16, 0x8021, 6, 0x8022, 32
-    ActorSetGPos 16, 0x8021, 6, 0x8022, 2
-    ActorCmdExec 16, Movement_01C0
-    ActorCmdWait
+    ActorSetGPosition 16, 0x8021, 6, 0x8022, 2
+    ActorCommandExec 16, Movement_01C0
+    ActorCommandWait
     VMSleep 16
     VMJump L_00FA
 
 L_00F8:
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_00FA:
     FinishAllEvents
@@ -77,10 +77,10 @@ Script_3:
     ActorSetEyeToEye
     PVPlay 482, 0
     // "Kyuuun!"
-    ScreamMsg Route23_Text_Kyuuun, 2
+    ScreamMessage Route23_Text_Kyuuun, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     CallWildBattle 482, 65, 1
     WildBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -115,9 +115,9 @@ L_0171:
 
 L_0191:
     // "Azelf went flying off somewhere..."
-    SystemMsg Route23_Text_AzelfWentFlyingOff, 2
+    SystemMessage Route23_Text_AzelfWentFlyingOff, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_01A1
 
 L_01A1:

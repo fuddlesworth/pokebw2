@@ -13,16 +13,16 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm here collecting Shards so that\nI can have my Pokémon be taught moves.[f000]븁\u0000\nThey can be found in the dust clouds,\nbut rarely you'll find a Pokémon instead."
-    ParentActorMsg MSGFILE_SCRIPT, RelicPassage3_Text_ImHereCollectingShards, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, RelicPassage3_Text_ImHereCollectingShards, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     WordSetFunfestMission 0, 15, 0
     SEPlay SEQ_SE_FLD_133
     // "The Funfest Mission\n“[f000]ŀ\u0001\u0000\"[f000]븀\u0000\nhas been added to the Entralink."
-    SystemMsg RelicPassage3_Text_FunfestMissionHasBeen, 0
+    SystemMessage RelicPassage3_Text_FunfestMissionHasBeen, 0
     SEWait
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FlagSet EVENT_FLAG_0x099a
     VMJump L_0064
 
@@ -30,9 +30,9 @@ L_0050:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I'm here collecting Shards so that\nI can have my Pokémon be taught moves.[f000]븁\u0000\nThey can be found in the dust clouds,\nbut rarely you'll find a Pokémon instead."
-    ParentActorMsg MSGFILE_SCRIPT, RelicPassage3_Text_ImHereCollectingShards, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, RelicPassage3_Text_ImHereCollectingShards, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0064:
     FinishAllEvents

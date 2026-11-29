@@ -38,9 +38,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Balloon! Balloon! Balloon!\nXtransceiver minigames![f000]븁\u0000\nMy elegant hobby is\nminigames on the Xtransceiver!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity10_Text_BalloonBalloonBalloonXtransceiver, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity10_Text_BalloonBalloonBalloonXtransceiver, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -28,17 +28,17 @@ L_0051:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0080
     // "Uihaa!"
-    ActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_Uihaa, 0, 0, 0
-    MsgWaitAdvance
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_Uihaa, 0, 0, 0
+    MessageWaitAdvance
+    ActorMessageClose
     VMCall L_0250
     VMJump L_0096
 
 L_0080:
     // "Waves can be rough or calm,\nbut it's still the same sea![f000]븁\u0000\nEh, there're lots of ways\nto look at the same thing!"
-    ActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_WavesCanRoughCalm, 0, 0, 0
-    MsgWaitAdvance
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_WavesCanRoughCalm, 0, 0, 0
+    MessageWaitAdvance
+    ActorMessageClose
     VMCall L_0250
 
 L_0096:
@@ -48,8 +48,8 @@ L_0096:
 
 L_009C:
     // "Sup! Here already, huh?[f000]븁\u0000\nYou look strong!\nShoots! Let's start![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_SupHereAlreadyHuh, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_SupHereAlreadyHuh, 0, 0
+    ActorMessageClose
     WorkSetConst 0x8023, 0
     GameGetDifficulty 0x8023
     VMStackPush 0x8023
@@ -77,8 +77,8 @@ L_0100:
 
 L_0102:
     // "Marlon: You don't just look\nstrong, you're strong fo' reals![f000]븁\u0000\nEh, I was swept away, too![f000]븁\u0000\nOh yeah, yo. I was so surprised that\nI forgot! I gotta give this to you![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_MarlonDontJustLook, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_MarlonDontJustLook, 0, 0
+    ActorMessageClose
     TrainerCardSaveGymVictoryParty 7
     TrainerCardAddBadge 7
     WordSetPlayerName 0
@@ -99,11 +99,11 @@ L_0148:
     MEWait
     WorkSetConst 0x8024, 0
     // "[f000]Ā\u0001\u0000 received the Wave Badge\nfrom Marlon![f000]븁\u0000"
-    SystemMsg HumilauCityGym_Text_ReceivedWaveBadgeFrom, 0
-    SystemMsgClose
+    SystemMessage HumilauCityGym_Text_ReceivedWaveBadgeFrom, 0
+    SystemMessageClose
     // "That's the Wave Badge,\nthe Unova region's new[f000]븀\u0000\nGym Badge! Pretty sweet, right?[f000]븁\u0000\nNow you got all eight Badges,\nso you can be tight with any Pokémon![f000]븁\u0000\nOh yeah, got a TM for you, too![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_ThatsWaveBadgeUnova, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_ThatsWaveBadgeUnova, 0, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 382
@@ -112,10 +112,10 @@ L_0148:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "So Scald sometimes burns\nthe target, 'K.[f000]븁\u0000\nOh, and you can even use\nit when you're all frozen and[f000]븀\u0000\nchillin' and stuff![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_ScaldSometimesBurnsTarget, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_ScaldSometimesBurnsTarget, 0, 0
     // "Shoots! I'm off then!\nHope it's useful![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_ShootsImOffThen, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_ShootsImOffThen, 0, 0
+    ActorMessageClose
     TrainerFlagSet TRAINER_ACE_TRAINER_DOYLE
     TrainerFlagSet TRAINER_ACE_TRAINER_ENZIO
     TrainerFlagSet TRAINER_ACE_TRAINER_SANTINO
@@ -128,13 +128,13 @@ L_0148:
     FlagReset EVENT_FLAG_0x032a
     FlagSet EVENT_FLAG_0x03ea
     HollowRivalSetValue 1, 27
-    PlayerGetDir 0x8020
-    ActorCmdExec 0, Movement_0434
+    PlayerGetDirection 0x8020
+    ActorCommandExec 0, Movement_0434
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FD
-    ActorCmdExec 255, Movement_043C
+    ActorCommandExec 255, Movement_043C
     VMJump L_022C
 
 L_01FD:
@@ -147,27 +147,27 @@ L_01FD:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_022C
     VMSleep 4
-    ActorCmdExec 255, Movement_049C
+    ActorCommandExec 255, Movement_049C
 
 L_022C:
-    ActorCmdWait
-    ActorJumpToGPos 0, 16, 65532, 1
+    ActorCommandWait
+    ActorJumpToGPosition 0, 16, 65532, 1
     HumilauGymPlayLeaderSplash
-    ActorCmdExec 0, Movement_0454
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0454
+    ActorCommandWait
     VMSleep 35
     HumilauGymPlayLeaderWaves
     VMSleep 80
     VMReturn
 
 L_0250:
-    PlayerGetDir 0x8020
-    ActorCmdExec 0, Movement_0434
+    PlayerGetDirection 0x8020
+    ActorCommandExec 0, Movement_0434
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027D
-    ActorCmdExec 255, Movement_043C
+    ActorCommandExec 255, Movement_043C
     VMJump L_02AC
 
 L_027D:
@@ -180,14 +180,14 @@ L_027D:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_02AC
     VMSleep 4
-    ActorCmdExec 255, Movement_049C
+    ActorCommandExec 255, Movement_049C
 
 L_02AC:
-    ActorCmdWait
-    ActorJumpToGPos 0, 16, 65532, 1
+    ActorCommandWait
+    ActorJumpToGPosition 0, 16, 65532, 1
     HumilauGymPlayLeaderSplash
-    ActorCmdExec 0, Movement_0454
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0454
+    ActorCommandWait
     VMSleep 35
     HumilauGymPlayLeaderWaves
     VMSleep 80
@@ -195,17 +195,17 @@ L_02AC:
 
 Script_4:
     ActorsPauseAll
-    ActorCmdExec 7, Movement_0310
+    ActorCommandExec 7, Movement_0310
     VMSleep 16
-    ActorCmdExec 255, Movement_04A4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04A4
+    ActorCommandWait
     // "If you're looking for the Gym Leader,\nhe went swimming off into the ocean[f000]븀\u0000\nyelling about the sea![f000]븁\u0000\nPlease look for him if you'd like."
-    ActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_IfYoureLookingGym, 7, 0, 0
-    MsgWaitAdvance
-    ActorMsgClose
-    ActorCmdExec 7, Movement_04A4
-    ActorCmdExec 255, Movement_045C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_IfYoureLookingGym, 7, 0, 0
+    MessageWaitAdvance
+    ActorMessageClose
+    ActorCommandExec 7, Movement_04A4
+    ActorCommandExec 255, Movement_045C
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -224,9 +224,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If you're looking for the Gym Leader,\nhe went swimming off into the ocean[f000]븀\u0000\nyelling about the sea![f000]븁\u0000\nPlease look for him if you'd like."
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_IfYoureLookingGym, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_IfYoureLookingGym, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_03EF
 
 L_034B:
@@ -242,8 +242,8 @@ L_034B:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "This Gym may feel like a resort,\nbut the Gym Leader's no picnic![f000]븁\u0000\nThis is a present from me.\nPlease focus and prepare![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_GymMayFeelLike, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_GymMayFeelLike, 0, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 30
@@ -252,9 +252,9 @@ L_034B:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "In Humilau's Pokémon Gym,\nyou proceed by hopping on the lily pads[f000]븀\u0000\nand sliding across the water's surface.[f000]븁\u0000\nHere's another piece of advice![f000]븁\u0000\nWater-type Pokémon really don't\nlike Electric- or Grass-type moves![f000]븁\u0000\nBut I'm sure the Gym Leader\nhas planned for that!"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_HumilausPokemonGymProceed, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_HumilausPokemonGymProceed, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x0075
     VMJump L_03D5
 
@@ -262,9 +262,9 @@ L_03C1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "In Humilau's Pokémon Gym,\nyou proceed by hopping on the lily pads[f000]븀\u0000\nand sliding across the water's surface.[f000]븁\u0000\nHere's another piece of advice![f000]븁\u0000\nWater-type Pokémon really don't\nlike Electric- or Grass-type moves![f000]븁\u0000\nBut I'm sure the Gym Leader\nhas planned for that!"
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_HumilausPokemonGymProceed, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_HumilausPokemonGymProceed, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_03D5:
     VMJump L_03EF
@@ -273,9 +273,9 @@ L_03DB:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Marlon's swimming around, isn't he..."
-    ParentActorMsg MSGFILE_SCRIPT, HumilauCityGym_Text_MarlonsSwimmingAroundIsnt, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_MarlonsSwimmingAroundIsnt, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_03EF:
     FinishAllEvents
@@ -293,16 +293,16 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0425
     // "Humilau City Pokémon Gym[f000]븁\u0000\nGym Leader: Marlon\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0001"
-    InfoMsg HumilauCityGym_Text_HumilauCityPokemonGym, 2
+    InfoMessage HumilauCityGym_Text_HumilauCityPokemonGym, 2
     VMJump L_042A
 
 L_0425:
     // "Humilau City Pokémon Gym[f000]븁\u0000\nGym Leader: Marlon\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0000, [f000]Ā\u0001\u0001"
-    InfoMsg HumilauCityGym_Text_HumilauCityPokemonGym_2, 2
+    InfoMessage HumilauCityGym_Text_HumilauCityPokemonGym_2, 2
 
 L_042A:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

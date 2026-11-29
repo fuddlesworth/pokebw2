@@ -20,9 +20,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "A town is something\nthat keeps changing..."
-    ParentActorMsg MSGFILE_SCRIPT, BlackGate_Text_TownSomethingKeepsChanging, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BlackGate_Text_TownSomethingKeepsChanging, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -32,9 +32,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Of course! When you compare\ndifferent things, it's natural to find[f000]븀\u0000\ngood points and bad points!"
-    ParentActorMsg MSGFILE_SCRIPT, BlackGate_Text_CourseWhenCompareDifferent, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BlackGate_Text_CourseWhenCompareDifferent, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -44,9 +44,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Today, we're dancing for no reason. ♪\nSomeday, we'll disappear for no reason."
-    ParentActorMsg MSGFILE_SCRIPT, BlackGate_Text_TodayWereDancingNo_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, BlackGate_Text_TodayWereDancingNo_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

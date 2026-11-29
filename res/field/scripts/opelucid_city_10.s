@@ -16,18 +16,18 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Pursuing ideals...\nWhat does that really mean?[f000]븁\u0000\nYou see, there was this guy called N,\nwho the legendary Pokémon Zekrom[f000]븀\u0000\nrecognized as the hero..."
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCity10_Text_PursuingIdealsWhatDoes, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCity10_Text_PursuingIdealsWhatDoes, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0057
 
 L_0043:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Pursuing truth...\nWhat does that really mean?[f000]븁\u0000\nYou see, there was this guy called N,\nwho the legendary Pokémon Reshiram[f000]븀\u0000\nrecognized as the hero..."
-    ParentActorMsg MSGFILE_SCRIPT, OpelucidCity10_Text_PursuingTruthWhatDoes, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OpelucidCity10_Text_PursuingTruthWhatDoes, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0057:
     FinishAllEvents

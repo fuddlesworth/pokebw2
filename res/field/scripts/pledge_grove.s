@@ -10,40 +10,40 @@
 Script_1:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    PokePartyFindEx 647, 0, 0x8020, 0x8010
+    PokemonPartyFindEx 647, 0, 0x8020, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0074
     // "Three sharp marks are deeply\ncut into the rock."
-    InfoMsg PledgeGrove_Text_ThreeSharpMarksDeeply, 2
-    MsgWaitAdvance
-    WordSetPartyPokeName 0, 0x8020
+    InfoMessage PledgeGrove_Text_ThreeSharpMarksDeeply, 2
+    MessageWaitAdvance
+    WordSetPartyPokemonName 0, 0x8020
     // "[f000]Ă\u0001\u0000 seems to want to get out of\nthe Poké Ball![f000]븁\u0000\nWill you let it out?"
-    InfoMsg PledgeGrove_Text_SeemsWantGetOut, 2
-    YesNoWin 0x8010
+    InfoMessage PledgeGrove_Text_SeemsWantGetOut, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0065
-    InfoMsgClose
+    InfoMessageClose
     VMCall L_0083
     VMJump L_006E
 
 L_0065:
     // "The Poké Ball has stopped moving..."
-    InfoMsg PledgeGrove_Text_PokeBallHasStopped, 2
+    InfoMessage PledgeGrove_Text_PokeBallHasStopped, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
 
 L_006E:
     VMJump L_007D
 
 L_0074:
     // "Three sharp marks are deeply\ncut into the rock."
-    InfoMsg PledgeGrove_Text_ThreeSharpMarksDeeply, 2
+    InfoMessage PledgeGrove_Text_ThreeSharpMarksDeeply, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
 
 L_007D:
     FinishAllEvents
@@ -51,42 +51,42 @@ L_007D:
     VMHalt
 
 L_0083:
-    ActorCmdExec 255, Movement_0498
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0498
+    ActorCommandWait
     VMCall L_01A1
     PVPlay 647, 0
     PVWait
-    ActorCmdExec 251, Movement_04F0
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0510
+    ActorCommandExec 251, Movement_04F0
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0510
     VMSleep 16
-    ActorCmdExec 255, Movement_04A0
-    ActorCmdWait
-    ActorCmdExec 251, Movement_052C
+    ActorCommandExec 255, Movement_04A0
+    ActorCommandWait
+    ActorCommandExec 251, Movement_052C
     VMSleep 16
-    ActorCmdExec 255, Movement_0498
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0538
-    ActorCmdExec 255, Movement_04A8
-    ActorCmdWait
-    ActorCmdExec 251, Movement_055C
+    ActorCommandExec 255, Movement_0498
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0538
+    ActorCommandExec 255, Movement_04A8
+    ActorCommandWait
+    ActorCommandExec 251, Movement_055C
     VMSleep 60
-    ActorCmdExec 255, Movement_04A0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_05BC
+    ActorCommandExec 255, Movement_04A0
+    ActorCommandWait
+    ActorCommandExec 255, Movement_05BC
     VMSleep 8
-    ActorCmdExec 251, Movement_0498
-    ActorCmdWait
+    ActorCommandExec 251, Movement_0498
+    ActorCommandWait
     VMSleep 8
-    ActorCmdExec 251, Movement_059C
-    ActorCmdWait
+    ActorCommandExec 251, Movement_059C
+    ActorCommandWait
     PVPlay 647, 0
     PVWait
-    ActorCmdExec 251, Movement_05A8
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0498
-    ActorCmdWait
-    PokePartyHasMove 0x8010, 548, 0x8020
+    ActorCommandExec 251, Movement_05A8
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0498
+    ActorCommandWait
+    PokemonPartyHasMove 0x8010, 548, 0x8020
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -96,8 +96,8 @@ L_0083:
 
 L_0160:
     // "The determination carved into the rock\nby Cobalion, Virizion, and Terrakion[f000]븀\u0000\nreminded [f000]Ă\u0001\u0000 of Secret Sword!"
-    SystemMsg PledgeGrove_Text_DeterminationCarvedIntoRock, 2
-    MsgWaitAdvance
+    SystemMessage PledgeGrove_Text_DeterminationCarvedIntoRock, 2
+    MessageWaitAdvance
     WorkGet 0x8000, 0x8020
     WorkSetConst 0x8001, 548
     VMCall L_02C5
@@ -113,27 +113,27 @@ L_0199:
     VMReturn
 
 L_01A1:
-    SpPokeJump 0, 15, 3, 15, 3, 8
-    SpPokeAppear 0, 15, 3, 15
-    SpPokeWaitFrame 0
+    SpecialPokemonJump 0, 15, 3, 15, 3, 8
+    SpecialPokemonAppear 0, 15, 3, 15
+    SpecialPokemonWaitFrame 0
     FadeEx 12, 0, 16, 2
     FadeExWait
     ActorNew 15, 15, 1, 251, 122, 0
     FadeEx 12, 16, 0, 2
     FadeExWait
-    SpPokeWaitAnimEnd 0
+    SpecialPokemonWaitAnimEnd 0
     VMReturn
 
 L_01E9:
-    SpPokeAppear 1, 15, 4, 13
-    SpPokeWaitFrame 1
+    SpecialPokemonAppear 1, 15, 4, 13
+    SpecialPokemonWaitFrame 1
     FadeEx 12, 0, 16, 2
     FadeExWait
     ActorDelete 251
     FadeEx 12, 16, 0, 2
     FadeExWait
-    SpPokeWaitAnimEnd 1
-    SpPokeJump 1, 15, 0, 15, 3, 8
+    SpecialPokemonWaitAnimEnd 1
+    SpecialPokemonJump 1, 15, 0, 15, 3, 8
     VMReturn
 
 L_0227:
@@ -142,8 +142,8 @@ L_0227:
     EvCameraMoveTo 7768, 0, 0xed000, 0xf8000, 45056, 0xbb000, 40
     EvCameraWait
     // "What?\n[f000]Ă\u0001\u0000 is...[f000]븁\u0000"
-    InfoMsg PledgeGrove_Text_What, 2
-    InfoMsgClose
+    InfoMessage PledgeGrove_Text_What, 2
+    InfoMessageClose
     CallFormEvent
     FadeEx 12, 0, 16, 4
     FadeExWait
@@ -155,11 +155,11 @@ L_0227:
     FadeEx 12, 16, 0, 4
     FadeExWait
     PVWait
-    PokePartySetForme 0x8020, 1
+    PokemonPartySetForme 0x8020, 1
     // "[f000]Ă\u0001\u0000 has resolved to battle\nand has changed into Resolute Form!"
-    InfoMsg PledgeGrove_Text_HasResolvedBattleHas, 2
+    InfoMessage PledgeGrove_Text_HasResolvedBattleHas, 2
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     EvCameraReturn 30
     EvCameraWait
     EvCameraRebind
@@ -175,19 +175,19 @@ L_0227:
 L_02C5:
     WorkGet 0x8021, 0x8000
     WorkGet 0x8022, 0x8001
-    PokePartyGetMoveCount 0x8010, 0x8021
+    PokemonPartyGetMoveCount 0x8010, 0x8021
     VMStackPush 0x8010
     VMStackPushConst 4
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_030F
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     // "[f000]Ă\u0001\u0000 remembered the move\nSecret Sword!"
-    SystemMsg PledgeGrove_Text_RememberedMoveSecretSword, 0
+    SystemMessage PledgeGrove_Text_RememberedMoveSecretSword, 0
     MEPlay SEQ_ME_LVUP
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
-    PokePartyLearnMove 0x8021, 0x8010, 0x8022
+    MessageWaitAdvance
+    SystemMessageClose
+    PokemonPartyLearnMove 0x8021, 0x8010, 0x8022
     WorkSetConst 0x8010, 1
     VMReturn
 
@@ -225,16 +225,16 @@ L_037E:
 
 L_0380:
     // "Give up on remembering the\nmove Secret Sword?"
-    SystemMsg PledgeGrove_Text_GiveUpRememberingMove, 0
-    YesNoWin 0x8010
+    SystemMessage PledgeGrove_Text_GiveUpRememberingMove, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03B2
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     // "[f000]Ă\u0001\u0000 did not remember the\nmove Secret Sword.[f000]븁\u0000"
-    SystemMsg PledgeGrove_Text_DidNotRememberMove, 0
-    SystemMsgClose
+    SystemMessage PledgeGrove_Text_DidNotRememberMove, 0
+    SystemMessageClose
     WorkSetConst 0x8026, 1
     VMReturn
 
@@ -244,10 +244,10 @@ L_03B2:
 
 L_03BA:
     WorkSetConst 0x8026, 0
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     // "But [f000]Ă\u0001\u0000 can't know more\nthan four moves.[f000]븁\u0000\nDelete an existing move to make\nroom for Secret Sword?[f000]븁\u0000"
-    SystemMsg PledgeGrove_Text_ButCantKnowMore, 0
-    YesNoWin 0x8010
+    SystemMessage PledgeGrove_Text_ButCantKnowMore, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -255,8 +255,8 @@ L_03BA:
     VMReturn
 
 L_03E4:
-    SystemMsgClose
-    CallPokeMoveReplace 0x8010, 0x8023, 0x8021, 0x8022
+    SystemMessageClose
+    CallPokemonMoveReplace 0x8010, 0x8023, 0x8021, 0x8022
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -264,11 +264,11 @@ L_03E4:
     VMReturn
 
 L_0405:
-    PokePartyGetMove 0x8024, 0x8021, 0x8023
+    PokemonPartyGetMove 0x8024, 0x8021, 0x8023
     WordSetMoveName 1, 0x8024
     // "Is it OK to forget the\nmove [f000]ć\u0001\u0001?"
-    SystemMsg PledgeGrove_Text_OkForgetMove, 0
-    YesNoWin 0x8010
+    SystemMessage PledgeGrove_Text_OkForgetMove, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -276,18 +276,18 @@ L_0405:
     VMReturn
 
 L_0431:
-    PokePartyGetMove 0x8024, 0x8021, 0x8023
-    WordSetPartyPokeName 0, 0x8021
+    PokemonPartyGetMove 0x8024, 0x8021, 0x8023
+    WordSetPartyPokemonName 0, 0x8021
     WordSetMoveName 1, 0x8024
     // "1, [f000]븂\u0001\u00142, and[f000]븂\u0001\u0014... [f000]븂\u0001\u0014... [f000]븂\u0001\u0014... Ta-da![f000]븅\u0001\u0003[f000]븆\u0001\u0002[f000]븇\u0000[f000]븄\u0000[f000]븁\u0000\n[f000]Ă\u0001\u0000 forgot how to\nuse [f000]ć\u0001\u0001.[f000]븁\u0000\nAnd...[f000]븁\u0000"
-    SystemMsg PledgeGrove_Text_12TaDa, 0
+    SystemMessage PledgeGrove_Text_12TaDa, 0
     // "[f000]Ă\u0001\u0000 remembered the move\nSecret Sword!"
-    SystemMsg PledgeGrove_Text_RememberedMoveSecretSword, 0
+    SystemMessage PledgeGrove_Text_RememberedMoveSecretSword, 0
     MEPlay SEQ_ME_LVUP
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
-    PokePartyLearnMove 0x8021, 0x8023, 0x8022
+    MessageWaitAdvance
+    SystemMessageClose
+    PokemonPartyLearnMove 0x8021, 0x8023, 0x8022
     WorkSetConst 0x8026, 1
     VMReturn
     .byte 0x28

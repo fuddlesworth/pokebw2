@@ -10,61 +10,61 @@ Script_1:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xe8000, 0x5d000, 0xf8000, 1
     EvCameraWait
-    ActorCmdExec 255, Movement_0214
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0214
+    ActorCommandWait
     FadeInBlackQ
     EvCameraReturn 60
     EvCameraWait
     FadeWait
     WordSetMemoryLinkPlayerName 1, 0
     // "Leaving the Prop Case behind...\nHuh. Did [f000]Ā\u0001\u0000 do that[f000]븀\u0000\naccidentally or on purpose?[f000]븁\u0000\nWhatever the reason, there's no doubt\nthat [f000]Ā\u0001\u0000 had a great talent[f000]븀\u0000\nfor coordinating Pokémon Props![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_LeavingPropCaseBehind, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0194
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_LeavingPropCaseBehind, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0194
+    ActorCommandWait
     // "Open the Prop Case--and voilà!\nColorful Props for Pokémon![f000]븁\u0000\nAw, yeah! It is time to play Dress Up![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_OpenPropCaseVoil, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_021C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_OpenPropCaseVoil, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_021C
+    ActorCommandWait
     // "The Top Hat is an elegant Prop that\nadds class to any Pokémon's head![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_TopHatElegantProp, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0240
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_TopHatElegantProp, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0240
+    ActorCommandWait
     // "How about popping some cute\nBlue Barrettes on a Pokémon's ears?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_HowAboutPoppingSome, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0264
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_HowAboutPoppingSome, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0264
+    ActorCommandWait
     // "The Square Glasses are eye catching.\nThey nicely frame a Pokémon's face![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_SquareGlassesEyeCatching, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_029C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_SquareGlassesEyeCatching, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_029C
+    ActorCommandWait
     // "Maraca, Maraca, Maraca!\nIt's a sharp look for a Pokémon's arm.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_MaracaMaracaMaracaIts, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_02B8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_MaracaMaracaMaracaIts, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_02B8
+    ActorCommandWait
     // "The Umber Belt accentuates a waistline!\nBelts are decorative as well as useful.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_UmberBeltAccentuatesWaistline, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_02E0
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_UmberBeltAccentuatesWaistline, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_02E0
+    ActorCommandWait
     // "Putting a Tie on a Pokémon's body makes\nit look dignified or charming--or both![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_PuttingTiePokemonsBody, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_PuttingTiePokemonsBody, 0, 0, 0
     // "There's nothing to worry about.[f000]븁\u0000\nIf [f000]Ā\u0001\u0000 comes back, we'll return\nthis trusty Prop Case in a trice.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_TheresNothingWorryAbout, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_TheresNothingWorryAbout, 0, 0, 0
     // "In the meantime, we see in you a\nworthy successor to [f000]Ā\u0001\u0000.[f000]븁\u0000\nYes! You'll do!\nWith your talent and this Prop Case,[f000]븀\u0000\nwe foresee the rising of a future star![f000]븁\u0000\nProps to you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater3_Text_MeantimeWeSeeWorthy, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0320
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_MeantimeWeSeeWorthy, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0320
     EvCameraMoveTo 9688, 0, 0xed000, 0xe8000, 0x5d000, 0xf8000, 30
     FadeOutBlack
     FadeWait
     EvCameraWait
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush EVENT_WORK_0x4087
     VMStackPushConst 1
     VMStackCmp CMP_EQ

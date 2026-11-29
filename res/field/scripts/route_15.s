@@ -12,8 +12,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 15"
-    MsgPlaceSign Route15_Text_Route15, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route15_Text_Route15, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -23,8 +23,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Route 15"
-    MsgPlaceSign Route15_Text_Route15_2, 3
-    MsgPlaceSignClose
+    MessagePlaceSign Route15_Text_Route15_2, 3
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -34,8 +34,8 @@ Script_3:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Poké Transfer Lab\nWhat's Poké Transfer? Come find out!"
-    MsgPlaceSign Route15_Text_PokeTransferLabWhats, 2
-    MsgPlaceSignClose
+    MessagePlaceSign Route15_Text_PokeTransferLabWhats, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -45,8 +45,8 @@ Script_4:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Marvelous Bridge\nTruly marvelous! And also a bridge!"
-    MsgPlaceSign Route15_Text_MarvelousBridgeTrulyMarvelous, 2
-    MsgPlaceSignClose
+    MessagePlaceSign Route15_Text_MarvelousBridgeTrulyMarvelous, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

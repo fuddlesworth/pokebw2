@@ -42,22 +42,22 @@ Script_2:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0160
     // "The Dark Stone...\nIt's trembling inside the Bag![f000]븁\u0000\nTake the Dark Stone\nout of the Bag?"
-    SystemMsg DragonspiralTower9_Text_DarkStoneItsTrembling, 2
-    YesNoWin 0x8010
+    SystemMessage DragonspiralTower9_Text_DarkStoneItsTrembling, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013D
-    MsgWinCloseAll
-    PlayerGetGPos 0x8021, 0x8022
+    MessageWindowCloseAll
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 16
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00E5
     ActorWalkRoute 255, 16, 0x8022, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0670
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0670
+    ActorCommandWait
 
 L_00E5:
     ItemSub ITEM_DARK_STONE, 1, 0x8010
@@ -72,44 +72,44 @@ L_00E5:
     WorkSetConst EVENT_WORK_0x411b, 2
     WorkSetConst EVENT_WORK_0x4020, 365
     // "The Dark Stone draws in the aura of\nthe surroundings and converts it into[f000]븀\u0000\na powerful force, which is...now...[f000]븁\u0000\nBeing released!"
-    SystemMsg DragonspiralTower9_Text_DarkStoneDrawsAura, 2
-    MsgWaitAdvance
-    MsgWinCloseAll
+    SystemMessage DragonspiralTower9_Text_DarkStoneDrawsAura, 2
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMCall L_022D
     VMJump L_015A
 
 L_013D:
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0698
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0698
+    ActorCommandWait
     VMSleep 8
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 was pushed back\nby a mysterious force..."
-    SystemMsg DragonspiralTower9_Text_PushedBackByMysterious, 2
+    SystemMessage DragonspiralTower9_Text_PushedBackByMysterious, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_015A:
     VMJump L_0227
 
 L_0160:
     // "The Light Stone...\nIt's trembling inside the Bag![f000]븁\u0000\nTake the Light Stone\nout of the Bag?"
-    SystemMsg DragonspiralTower9_Text_LightStoneItsTrembling, 2
-    YesNoWin 0x8010
+    SystemMessage DragonspiralTower9_Text_LightStoneItsTrembling, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_020A
-    MsgWinCloseAll
-    PlayerGetGPos 0x8021, 0x8022
+    MessageWindowCloseAll
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 16
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_01B2
     ActorWalkRoute 255, 16, 0x8022, 0, 8, 0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0670
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0670
+    ActorCommandWait
 
 L_01B2:
     ItemSub ITEM_LIGHT_STONE, 1, 0x8010
@@ -124,22 +124,22 @@ L_01B2:
     WorkSetConst EVENT_WORK_0x411b, 2
     WorkSetConst EVENT_WORK_0x4020, 364
     // "The Light Stone draws in the aura of\nthe surroundings and converts it into[f000]븀\u0000\na powerful force, which is...now...[f000]븁\u0000\nBeing released!"
-    SystemMsg DragonspiralTower9_Text_LightStoneDrawsAura, 2
-    MsgWaitAdvance
-    MsgWinCloseAll
+    SystemMessage DragonspiralTower9_Text_LightStoneDrawsAura, 2
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMCall L_022D
     VMJump L_0227
 
 L_020A:
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0698
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0698
+    ActorCommandWait
     VMSleep 8
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 was pushed back\nby a mysterious force..."
-    SystemMsg DragonspiralTower9_Text_PushedBackByMysterious_2, 2
+    SystemMessage DragonspiralTower9_Text_PushedBackByMysterious_2, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0227:
     FinishAllEvents
@@ -178,13 +178,13 @@ Script_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x8023, 0
-    PlayerGetDir 0x8023
+    PlayerGetDirection 0x8023
     WorkCmpConst 0x8023, 1
     VMJumpIf CMP_EQ, L_029B
     VMJump L_02A9
 
 L_029B:
-    ActorCmdExec 255, Movement_0648
+    ActorCommandExec 255, Movement_0648
     VMJump L_02EB
 
 L_02A9:
@@ -193,7 +193,7 @@ L_02A9:
     VMJump L_02CA
 
 L_02BC:
-    ActorCmdExec 255, Movement_0628
+    ActorCommandExec 255, Movement_0628
     VMJump L_02EB
 
 L_02CA:
@@ -202,11 +202,11 @@ L_02CA:
     VMJump L_02EB
 
 L_02DD:
-    ActorCmdExec 255, Movement_0638
+    ActorCommandExec 255, Movement_0638
     VMJump L_02EB
 
 L_02EB:
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x8023, 0
     EvCameraInit
     EvCameraUnbind
@@ -217,14 +217,14 @@ L_02EB:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0336
-    ActorCmdExec 0, Movement_0620
+    ActorCommandExec 0, Movement_0620
     VMJump L_033E
 
 L_0336:
-    ActorCmdExec 0, Movement_0618
+    ActorCommandExec 0, Movement_0618
 
 L_033E:
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8024, 1
     WorkOr 0x8024, 16
@@ -235,20 +235,20 @@ L_033E:
     VMJumpIf CMP_STACK, L_0388
     PVPlay 644, 0
     // "Bazzazzazzash!"
-    ScreamMsg DragonspiralTower9_Text_Bazzazzazzash, 0
+    ScreamMessage DragonspiralTower9_Text_Bazzazzazzash, 0
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     CallWildBattle 644, 70, 0x8024
     VMJump L_03A1
 
 L_0388:
     PVPlay 643, 0
     // "Preeeeaah!"
-    ScreamMsg DragonspiralTower9_Text_Preeeeaah, 0
+    ScreamMessage DragonspiralTower9_Text_Preeeeaah, 0
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     CallWildBattle 643, 70, 0x8024
 
 L_03A1:
@@ -296,16 +296,16 @@ L_041F:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0446
     // "Zekrom went flying off somewhere..."
-    SystemMsg DragonspiralTower9_Text_ZekromWentFlyingOff, 2
+    SystemMessage DragonspiralTower9_Text_ZekromWentFlyingOff, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMJump L_0450
 
 L_0446:
     // "Reshiram went flying off somewhere..."
-    SystemMsg DragonspiralTower9_Text_ReshiramWentFlyingOff, 2
+    SystemMessage DragonspiralTower9_Text_ReshiramWentFlyingOff, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_0450:
     VMJump L_0456
@@ -325,9 +325,9 @@ L_046F:
 L_0475:
     ActorNew 16, 20, 0, 251, 103, 0
     ActorWalkRoute 251, 16, 14, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0680
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0680
+    ActorCommandWait
     GameGetVersion 0x8020
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_04B4
@@ -339,12 +339,12 @@ L_04B4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04D9
     // "N: [f000]븉\u0001\u0001Zekrom has recognized\nyou as the new hero.[f000]븁\u0000\nThat's right! As a Trainer with a will\nstrong enough to change the world![f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DragonspiralTower9_Text_NZekromHasRecognized, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_NZekromHasRecognized, 251, 0, 0
     VMJump L_04E5
 
 L_04D9:
     // "N: [f000]븉\u0001\u0001Reshiram has recognized\nyou as the new hero.[f000]븁\u0000\nThat's right! As a Trainer with a will\nstrong enough to change the world![f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DragonspiralTower9_Text_NReshiramHasRecognized, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_NReshiramHasRecognized, 251, 0, 0
 
 L_04E5:
     VMJump L_057F
@@ -360,12 +360,12 @@ L_04FE:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0523
     // "N: [f000]븉\u0001\u0001You showed Zekrom\nthe strength of your Pokémon.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DragonspiralTower9_Text_NShowedZekromStrength, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_NShowedZekromStrength, 251, 0, 0
     VMJump L_052F
 
 L_0523:
     // "N: [f000]븉\u0001\u0001You showed Reshiram\nthe strength of your Pokémon.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DragonspiralTower9_Text_NShowedReshiramStrength, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_NShowedReshiramStrength, 251, 0, 0
 
 L_052F:
     VMJump L_057F
@@ -381,40 +381,40 @@ L_0548:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_056D
     // "N: [f000]븉\u0001\u0001You're walking away from\na battle with Zekrom?[f000]븀\u0000\nWhat an amusing Trainer.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DragonspiralTower9_Text_NYoureWalkingAway, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_NYoureWalkingAway, 251, 0, 0
     VMJump L_0579
 
 L_056D:
     // "N: [f000]븉\u0001\u0001You're walking away from\na battle with Reshiram?[f000]븀\u0000\nWhat an amusing Trainer.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DragonspiralTower9_Text_NYoureWalkingAway_2, 251, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_NYoureWalkingAway_2, 251, 0, 0
 
 L_0579:
     VMJump L_057F
 
 L_057F:
     // "[f000]븉\u0001\u0001I have something to tell you.[f000]븁\u0000\nGo to the Giant Chasm!\nKyurem has returned.[f000]븁\u0000\nThat's what my friend\nhas told me.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DragonspiralTower9_Text_HaveSomethingTellGo, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_HaveSomethingTellGo, 251, 0, 0
+    MessageWindowCloseAll
     VMSleep 20
     WordSetPlayerName 0
     // "[f000]븉\u0001\u0001[f000]Ā\u0001\u0000![f000]븁\u0000\nThe world that you desire\nfor Pokémon and humans...[f000]븁\u0000\nI look forward to seeing how\nfull of love that world is.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DragonspiralTower9_Text_WorldDesirePokemonHumans, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_WorldDesirePokemonHumans, 251, 0, 0
+    MessageWindowCloseAll
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x108000, 0, 0x118000, 32
-    ActorCmdExec 251, Movement_06AC
+    ActorCommandExec 251, Movement_06AC
     EvCameraWait
-    ActorCmdWait
-    ActorCmdExec 251, Movement_0690
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 251, Movement_0690
+    ActorCommandWait
     // "[f000]븉\u0001\u0001Someday...[f000]븁\u0000\nPokémon and humans will be bound\ntogether without Poké Balls.[f000]븁\u0000\nThey will simply trust\nand help one another.[f000]븀\u0000\nMake that kind of world.[f000]븉\u0001\u0000[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DragonspiralTower9_Text_SomedayPokemonHumansWill, 251, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_SomedayPokemonHumansWill, 251, 0, 0
+    MessageWindowCloseAll
     EvCameraReturn 40
     ActorWalkRoute 251, 16, 23, 0, 8, 1
     EvCameraWait
-    ActorCmdWait
+    ActorCommandWait
     ActorDelete 251
     FlagSet EVENT_FLAG_0x01e0
     FlagSet EVENT_FLAG_0x0390

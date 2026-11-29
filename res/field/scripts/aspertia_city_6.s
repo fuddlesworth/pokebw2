@@ -14,18 +14,18 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Since Poké Balls were invented,\nanyone can be with Pokémon![f000]븁\u0000\nWe take it for granted now, but\nif you think about it, it's amazing!"
-    ParentActorMsg MSGFILE_SCRIPT, AspertiaCity6_Text_SincePokeBallsWere, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, AspertiaCity6_Text_SincePokeBallsWere, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_004D
 
 L_0039:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "What kind of relationship do you want\nwith the Pokémon you meet?[f000]븁\u0000\nI'm happy just having them by my side!"
-    ParentActorMsg MSGFILE_SCRIPT, AspertiaCity6_Text_WhatKindRelationshipWant, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, AspertiaCity6_Text_WhatKindRelationshipWant, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_004D:
     FinishAllEvents
@@ -42,18 +42,18 @@ Script_2:
     ActorSetEyeToEye
     // "Hey! Is that your Pokémon?\nWhoa! Cool!"
     // "Hey! Is that your Pokémon?\nWhoa! Cool!"
-    ActorMsgGendered 1024, AspertiaCity6_Text_HeyPokemonWhoaCool, AspertiaCity6_Text_HeyPokemonWhoaCool_2, 1, 2, 0
+    ActorMessageGendered 1024, AspertiaCity6_Text_HeyPokemonWhoaCool, AspertiaCity6_Text_HeyPokemonWhoaCool_2, 1, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_009A
 
 L_0086:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I want to have a Pokémon battle soon!"
-    ParentActorMsg MSGFILE_SCRIPT, AspertiaCity6_Text_WantHavePokemonBattle, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, AspertiaCity6_Text_WantHavePokemonBattle, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_009A:
     FinishAllEvents

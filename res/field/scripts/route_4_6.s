@@ -10,9 +10,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Even when I feel sad, looking at my\nPokémon's cute, round eyes[f000]븀\u0000\nmakes my sad feeling melt away."
-    ParentActorMsg MSGFILE_SCRIPT, Route46_Text_EvenWhenFeelSad, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route46_Text_EvenWhenFeelSad, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -23,10 +23,10 @@ Script_2:
     ActorSetEyeToEye
     PVPlay 506, 0
     // "Yip! Yip!"
-    ParentActorMsg MSGFILE_SCRIPT, Route46_Text_YipYip, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route46_Text_YipYip, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

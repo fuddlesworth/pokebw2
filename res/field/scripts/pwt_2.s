@@ -32,9 +32,9 @@ Script_9:
     FlagReset EVENT_FLAG_0x037b
     ActorAdd 14
     ActorAdd 5
-    ActorSetGPos 13, 15, 0, 11, 0
-    ActorSetGPos 14, 14, 0, 11, 0
-    ActorSetGPos 5, 14, 0, 9, 1
+    ActorSetGPosition 13, 15, 0, 11, 0
+    ActorSetGPosition 14, 14, 0, 11, 0
+    ActorSetGPosition 5, 14, 0, 9, 1
 
 L_0091:
     VMHalt
@@ -47,51 +47,51 @@ Script_8:
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 5
     SEWait
-    ActorCmdWait
-    ActorCmdExec 255, Movement_04DC
-    ActorCmdExec 5, Movement_0508
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_04DC
+    ActorCommandExec 5, Movement_0508
+    ActorCommandWait
     // "Clay: This time, I'm gonna have ya\nparticipate in the Driftveil Tournament.[f000]븁\u0000\nAnything goes in this here tournament![f000]븁\u0000\nEight people will be participatin', and if\nya win three times, yer the champion![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Pwt2_Text_ClayTimeImGonna, 13, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 14, Movement_04BC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClayTimeImGonna, 13, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 14, Movement_04BC
+    ActorCommandWait
     // "Cheren: Why did you call me, too?\nI'm busy looking into something![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Pwt2_Text_CherenWhyDidCall, 14, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 13, Movement_04C4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, Pwt2_Text_CherenWhyDidCall, 14, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 13, Movement_04C4
+    ActorCommandWait
     // "Clay: Ya know somethin', Cheren.\nThe one who's gotta show everyone[f000]븀\u0000\nwhat Pokémon battlin' means--is you.[f000]븁\u0000\nAnd yer pal ain't here, either![f000]븁\u0000\nI'm countin' on the power of youth,\n'cause everyone likes[f000]븀\u0000\nup-and-comin' stars![f000]븁\u0000\nOK! Whenever yer ready,\nget on over to reception![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Pwt2_Text_ClayYaKnowSomethin, 13, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClayYaKnowSomethin, 13, 0, 0
+    MessageWindowCloseAll
     // "Cheren: Man oh man...\nYou never change, Clay.[f000]븁\u0000\nBut the tournament itself\ndoes look pretty fun![f000]븁\u0000\nOK!\nI'll go register![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Pwt2_Text_CherenManOhMan, 14, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 14, Movement_04E4
+    ActorMessage MSGFILE_SCRIPT, Pwt2_Text_CherenManOhMan, 14, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 14, Movement_04E4
     VMSleep 8
-    ActorCmdExec 13, Movement_04CC
+    ActorCommandExec 13, Movement_04CC
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Me, too![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Pwt2_Text_Too, 5, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 5, Movement_04C4
+    ActorMessage MSGFILE_SCRIPT, Pwt2_Text_Too, 5, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 5, Movement_04C4
     VMSleep 3
-    ActorCmdExec 255, Movement_04BC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04BC
+    ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000. C'mon! Let's have some fun.\nWe'll battle, plain and simple![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Pwt2_Text_CmonLetsHaveSome, 5, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 5, Movement_0518
+    ActorMessage MSGFILE_SCRIPT, Pwt2_Text_CmonLetsHaveSome, 5, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 5, Movement_0518
     VMSleep 8
-    ActorCmdExec 255, Movement_04CC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_04CC
+    ActorCommandWait
     VMSleep 30
-    ActorCmdExec 0, Movement_04EC
+    ActorCommandExec 0, Movement_04EC
     VMSleep 16
-    ActorCmdExec 14, Movement_04E4
-    ActorCmdExec 5, Movement_0528
-    ActorCmdWait
+    ActorCommandExec 14, Movement_04E4
+    ActorCommandExec 5, Movement_0528
+    ActorCommandWait
     ActorDelete 14
     ActorDelete 5
     FlagSet EVENT_FLAG_0x037c
@@ -106,40 +106,40 @@ Script_8:
 Script_12:
     ActorsPauseAll
     ActorWalkRoute 255, 15, 9, 1, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     // "Clay: An outstandin' battle, runts![f000]븁\u0000\nNow everybody's gonna want to\njoin in on this here tournament[f000]븀\u0000\nan' show their stuff![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Pwt2_Text_ClayOutstandinBattleRunts, 13, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClayOutstandinBattleRunts, 13, 0, 0
+    MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x037e
     ActorAdd 16
-    ActorCmdExec 16, Movement_0530
+    ActorCommandExec 16, Movement_0530
     VMSleep 32
-    ActorCmdExec 255, Movement_04BC
-    ActorCmdExec 13, Movement_04BC
+    ActorCommandExec 255, Movement_04BC
+    ActorCommandExec 13, Movement_04BC
     VMSleep 3
-    ActorCmdExec 5, Movement_04BC
-    ActorCmdExec 14, Movement_04BC
-    ActorCmdWait
+    ActorCommandExec 5, Movement_04BC
+    ActorCommandExec 14, Movement_04BC
+    ActorCommandWait
     WordSetPlayerName 0
     // "Roxie: Hey! You two![f000]븁\u0000\nHaven't you got any wild and crazy\nPokémon battles to show me?![f000]븁\u0000\nGuess I'll have to enter the\ntournament myself and rock the[f000]븀\u0000\naudience right outta their seats![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Pwt2_Text_RoxieHeyTwoHavent, 16, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 16, Movement_053C
+    ActorMessage MSGFILE_SCRIPT, Pwt2_Text_RoxieHeyTwoHavent, 16, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 16, Movement_053C
     VMSleep 24
-    ActorCmdExec 13, Movement_04CC
+    ActorCommandExec 13, Movement_04CC
     VMSleep 3
-    ActorCmdExec 255, Movement_04D4
+    ActorCommandExec 255, Movement_04D4
     VMSleep 3
-    ActorCmdExec 5, Movement_04D4
-    ActorCmdExec 14, Movement_04CC
-    ActorCmdWait
+    ActorCommandExec 5, Movement_04D4
+    ActorCommandExec 14, Movement_04CC
+    ActorCommandWait
     // "Clay: See what I mean?\nPeople are pourin' in already![f000]븁\u0000\nIf the strongest Trainers from\nall over join in, it'll raise up[f000]븀\u0000\neverybody's level of skill![f000]븁\u0000\nAn' then, li'l ol' Driftveil City\nwill grow even more and make[f000]븀\u0000\na heap of money![f000]븁\u0000\nSo keep on bustin' those battles\nand rilin' everybody up! See ya![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, Pwt2_Text_ClaySeeWhatMean, 13, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClaySeeWhatMean, 13, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 13, 15, 19, 1, 8, 1
     VMSleep 8
-    ActorCmdExec 14, Movement_04D4
-    ActorCmdWait
+    ActorCommandExec 14, Movement_04D4
+    ActorCommandWait
     ActorDelete 16
     ActorDelete 13
     MapReplaceSetEvent 4, 1, 1
@@ -166,9 +166,9 @@ Script_10:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Clay: Whenever yer ready,\nget on over to reception!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_ClayWheneverYerReady, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClayWheneverYerReady, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -178,9 +178,9 @@ Script_11:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Colress: By having battles with\nmany Trainers, I can bring out[f000]븀\u0000\nPokémon's abilities![f000]븁\u0000\nEventually, as I continue to battle,\nthe truth of my theory[f000]븀\u0000\nwill be evident to all!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_ColressByHavingBattles, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_ColressByHavingBattles, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -192,9 +192,9 @@ Script_13:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Cheren: The Unova Gym Leaders\nwill probably participate in order[f000]븀\u0000\nto improve their skills."
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_CherenUnovaGymLeaders, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_CherenUnovaGymLeaders, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -206,9 +206,9 @@ Script_14:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "[f000]Ā\u0001\u0001: Aww...[f000]븁\u0000\nI wanted to win the tournament\nthe first time I participated!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_AwwWantedWinTournament, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_AwwWantedWinTournament, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -218,9 +218,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Someday, I'll be a famous guy![f000]븁\u0000\nBut for now, I'm just a spectator here."
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_SomedayIllFamousGuy, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_SomedayIllFamousGuy, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -230,9 +230,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Many Trainers from far away will come\nto participate!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_ManyTrainersFromFar, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_ManyTrainersFromFar, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -242,9 +242,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Clay is awesome![f000]븁\u0000\nI heard he started all this to encourage\nDriftveil City's development!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_ClayAwesomeHeardHe, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClayAwesomeHeardHe, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -254,9 +254,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Two years ago, this was\nthe Cold Storage area!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_TwoYearsAgoCold, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_TwoYearsAgoCold, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -266,9 +266,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "That's the Pokémon World Tournament\nfor you! It's packed with spectators!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_ThatsPokemonWorldTournament, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_ThatsPokemonWorldTournament, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -278,9 +278,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "It's crazy popular! This is what\npacked to the rafters means!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_ItsCrazyPopularWhat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_ItsCrazyPopularWhat, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -290,9 +290,9 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "What can I do when\neverything's sold out?"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_WhatCanWhenEverythings, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_WhatCanWhenEverythings, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -302,9 +302,9 @@ Script_15:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "It's the Pokémon World Tournament!\nIt's all in the name![f000]븁\u0000\nTrainers have gathered\nfrom all over the world!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_ItsPokemonWorldTournament, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_ItsPokemonWorldTournament, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -314,9 +314,9 @@ Script_18:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hello there, Trainer.\nLet me fill you in about Battle Points.[f000]븁\u0000\nBattle Points, also known as BP, are\npoints you get for winning streaks in[f000]븀\u0000\neither Nimbasa City's Battle Subway[f000]븀\u0000\nor this tournament.[f000]븁\u0000\nWin a lot, save up lots of points, and\nyou can exchange them for useful items!"
-    ParentActorMsg MSGFILE_SCRIPT, Pwt2_Text_HelloThereTrainerLet, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Pwt2_Text_HelloThereTrainerLet, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -40,14 +40,14 @@ Script_3:
     VMJumpIf CMP_STACK, L_01E2
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
-    PlayerGetGPos 0x8020, 0x8021
+    PlayerGetGPosition 0x8020, 0x8021
     WorkCmpConst 0x8020, 8
     VMJumpIf CMP_EQ, L_00A1
     VMJump L_00B1
 
 L_00A1:
-    ActorCmdExec 0, Movement_01F4
-    ActorCmdWait
+    ActorCommandExec 0, Movement_01F4
+    ActorCommandWait
     VMJump L_0101
 
 L_00B1:
@@ -56,8 +56,8 @@ L_00B1:
     VMJump L_00D4
 
 L_00C4:
-    ActorCmdExec 0, Movement_0200
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0200
+    ActorCommandWait
     VMJump L_0101
 
 L_00D4:
@@ -66,24 +66,24 @@ L_00D4:
     VMJump L_00F7
 
 L_00E7:
-    ActorCmdExec 0, Movement_020C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_020C
+    ActorCommandWait
     VMJump L_0101
 
 L_00F7:
-    ActorCmdExec 0, Movement_01F4
-    ActorCmdWait
+    ActorCommandExec 0, Movement_01F4
+    ActorCommandWait
 
 L_0101:
-    ActorCmdExec 255, Movement_0238
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0238
+    ActorCommandWait
     VMStackPushFlag EVENT_FLAG_0x0074
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0150
     // "This is a Pokémon Gym, and\nit's also a rock club![f000]븁\u0000\nThe Gym Leader and the others\nare practicing inside, but please[f000]븀\u0000\nfeel free to challenge all of them![f000]븁\u0000\nOh! You'll need to stay hydrated.\nHere you go![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCityGym_Text_PokemonGymItsAlso, 0, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, VirbankCityGym_Text_PokemonGymItsAlso, 0, 0, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 30
@@ -99,8 +99,8 @@ L_0150:
     VMJump L_0173
 
 L_0163:
-    ActorCmdExec 0, Movement_0218
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0218
+    ActorCommandWait
     VMJump L_01DC
 
 L_0173:
@@ -109,8 +109,8 @@ L_0173:
     VMJump L_0196
 
 L_0186:
-    ActorCmdExec 0, Movement_0220
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0220
+    ActorCommandWait
     VMJump L_01DC
 
 L_0196:
@@ -119,8 +119,8 @@ L_0196:
     VMJump L_01B9
 
 L_01A9:
-    ActorCmdExec 0, Movement_022C
-    ActorCmdWait
+    ActorCommandExec 0, Movement_022C
+    ActorCommandWait
     VMJump L_01DC
 
 L_01B9:
@@ -129,8 +129,8 @@ L_01B9:
     VMJump L_01DC
 
 L_01CC:
-    ActorCmdExec 0, Movement_0218
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0218
+    ActorCommandWait
     VMJump L_01DC
 
 L_01DC:
@@ -186,16 +186,16 @@ Script_4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0275
     // "The Trainers in this Pokémon Gym\nall use Poison-type Pokémon![f000]븁\u0000\nGrass- and Bug-type attacks\ndon't work well against Poison types,[f000]븀\u0000\nso be careful![f000]븁\u0000\nAlso, if your Pokémon are poisoned,\ntheir HP will keep decreasing. Watch out![f000]븁\u0000\nAnd you should know that Poison-type\nPokémon can't be poisoned!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCityGym_Text_TrainersPokemonGymAll, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCityGym_Text_TrainersPokemonGymAll, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0283
 
 L_0275:
     // "The shining Gym Badge is important\nbecause you and your Pokémon[f000]븀\u0000\nwon it together![f000]븀\u0000\nPlease remember that always!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCityGym_Text_ShiningGymBadgeImportant, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCityGym_Text_ShiningGymBadgeImportant, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0283:
     FinishAllEvents
@@ -213,7 +213,7 @@ Script_5:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02B9
     // "Virbank City Pokémon Gym[f000]븁\u0000\nLeader: Roxie\nCertified Trainers:"
-    InfoMsg VirbankCityGym_Text_VirbankCityPokemonGym, 2
+    InfoMessage VirbankCityGym_Text_VirbankCityPokemonGym, 2
     VMJump L_02DC
 
 L_02B9:
@@ -222,16 +222,16 @@ L_02B9:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_02D7
     // "Virbank City Pokémon Gym[f000]븁\u0000\nLeader: Roxie\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0000, [f000]Ā\u0001\u0001"
-    InfoMsg VirbankCityGym_Text_VirbankCityPokemonGym_3, 2
+    InfoMessage VirbankCityGym_Text_VirbankCityPokemonGym_3, 2
     VMJump L_02DC
 
 L_02D7:
     // "Virbank City Pokémon Gym[f000]븁\u0000\nLeader: Roxie\nCertified Trainers:[f000]븀\u0000\n[f000]Ā\u0001\u0000"
-    InfoMsg VirbankCityGym_Text_VirbankCityPokemonGym_2, 2
+    InfoMessage VirbankCityGym_Text_VirbankCityPokemonGym_2, 2
 
 L_02DC:
     LastKeyWait
-    InfoMsgClose
+    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -240,9 +240,9 @@ Script_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "I can sing!\nWanted: The rest of a band!"
-    InfoMsg VirbankCityGym_Text_CanSingWantedRest, 2
+    InfoMessage VirbankCityGym_Text_CanSingWantedRest, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

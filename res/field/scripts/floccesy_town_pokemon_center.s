@@ -15,9 +15,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Here is a little advice!\nKeep a lot of Potions![f000]븁\u0000\nHere is some more advice!\nKeep a lot of Poké Balls, too!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_HereLittleAdviceKeep, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_HereLittleAdviceKeep, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -27,18 +27,18 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WorkSetConst 0x8020, 0
-    PokePartyGetMemberByType 0x8020, 2
-    WordSetPartyPokeSpecies 0, 0x8020
+    PokemonPartyGetMemberByType 0x8020, 2
+    WordSetPartyPokemonSpecies 0, 0x8020
     WorkSetConst 0x8021, 0
-    PokePartyGetParam 0x8021, 0x8020, 110
+    PokemonPartyGetParam 0x8021, 0x8020, 110
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0082
     // "Your [f000]ā\u0001\u0000 is male![f000]븁\u0000\nI wonder what the difference is\nbetween male and female Pokémon."
-    ActorMsg MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_MaleWonderWhatDifference, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_MaleWonderWhatDifference, 9, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_00BB
 
 L_0082:
@@ -47,16 +47,16 @@ L_0082:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AB
     // "Your [f000]ā\u0001\u0000 is female![f000]븁\u0000\nI wonder what the difference is\nbetween male and female Pokémon."
-    ActorMsg MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_FemaleWonderWhatDifference, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_FemaleWonderWhatDifference, 9, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_00BB
 
 L_00AB:
     // "Your [f000]ā\u0001\u0000...\nIts gender is unknown.[f000]븁\u0000\nI wonder what the difference is between\nmale and female Pokémon."
-    ActorMsg MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_ItsGenderUnknownWonder, 9, 0, 0
+    ActorMessage MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_ItsGenderUnknownWonder, 9, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_00BB:
     WorkSetConst 0x8021, 0
@@ -70,9 +70,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I read the Help on the PC.\nI feel I became smarter!"
-    ParentActorMsg MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_ReadHelpPcFeel, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, FloccesyTownPokemonCenter_Text_ReadHelpPcFeel, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

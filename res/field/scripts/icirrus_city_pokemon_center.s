@@ -73,10 +73,10 @@ Script_4:
     ActorSetEyeToEye
     PVPlay 613, 0
     // "Cuuub!"
-    ParentActorMsg MSGFILE_SCRIPT, IcirrusCityPokemonCenter_Text_Cuuub, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, IcirrusCityPokemonCenter_Text_Cuuub, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

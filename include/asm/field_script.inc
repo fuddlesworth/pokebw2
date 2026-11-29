@@ -325,43 +325,43 @@
     FieldCommand 50
     .endm
 
-    .macro MsgSetAutoscrolls a0
+    .macro MessageSetAutoscrolls a0
     FieldCommand 51
     .2byte \a0
     .endm
 
-    .macro SystemMsg a0, a1
+    .macro SystemMessage a0, a1
     FieldCommand 52
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro SystemMsgAsync a0, a1
+    .macro SystemMessageAsync a0, a1
     FieldCommand 53
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro SystemMsgClose
+    .macro SystemMessageClose
     FieldCommand 54
     .endm
 
-    .macro MsgSetLoadingSpinner a0
+    .macro MessageSetLoadingSpinner a0
     FieldCommand 55
     .2byte \a0
     .endm
 
-    .macro InfoMsg a0, a1
+    .macro InfoMessage a0, a1
     FieldCommand 56
     .2byte \a0
     .byte \a1
     .endm
 
-    .macro InfoMsgClose
+    .macro InfoMessageClose
     FieldCommand 57
     .endm
 
-    .macro MultiMsg a0, a1, a2, a3
+    .macro MultiMessage a0, a1, a2, a3
     FieldCommand 58
     .2byte \a0
     .2byte \a1
@@ -369,12 +369,12 @@
     .2byte \a3
     .endm
 
-    .macro MsgWinCloseNo a0
+    .macro MessageWindowCloseNumber a0
     FieldCommand 59
     .2byte \a0
     .endm
 
-    .macro ActorMsg a0, a1, a2, a3, a4
+    .macro ActorMessage a0, a1, a2, a3, a4
     FieldCommand 60
     .2byte \a0
     .2byte \a1
@@ -383,7 +383,7 @@
     .2byte \a4
     .endm
 
-    .macro ParentActorMsg a0, a1, a2, a3
+    .macro ParentActorMessage a0, a1, a2, a3
     FieldCommand 61
     .2byte \a0
     .2byte \a1
@@ -391,39 +391,39 @@
     .2byte \a3
     .endm
 
-    .macro ActorMsgClose
+    .macro ActorMessageClose
     FieldCommand 62
     .endm
 
-    .macro MsgWinCloseAll
+    .macro MessageWindowCloseAll
     FieldCommand 63
     .endm
 
-    .macro MoneyWinDisp a0, a1
+    .macro MoneyWindowDisplay a0, a1
     FieldCommand 64
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro MoneyWinClose
+    .macro MoneyWindowClose
     FieldCommand 65
     .endm
 
-    .macro MoneyWinUpdate
+    .macro MoneyWindowUpdate
     FieldCommand 66
     .endm
 
-    .macro MsgPlaceSign a0, a1
+    .macro MessagePlaceSign a0, a1
     FieldCommand 67
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro MsgPlaceSignClose
+    .macro MessagePlaceSignClose
     FieldCommand 68
     .endm
 
-    .macro CheckerMsg a0, a1, a2, a3
+    .macro CheckerMessage a0, a1, a2, a3
     FieldCommand 69
     .2byte \a0
     .byte \a1
@@ -431,16 +431,16 @@
     .2byte \a3
     .endm
 
-    .macro CheckerMsgClose
+    .macro CheckerMessageClose
     FieldCommand 70
     .endm
 
-    .macro YesNoWin a0
+    .macro YesNoWindow a0
     FieldCommand 71
     .2byte \a0
     .endm
 
-    .macro ActorMsgGendered a0, a1, a2, a3, a4, a5
+    .macro ActorMessageGendered a0, a1, a2, a3, a4, a5
     FieldCommand 72
     .2byte \a0
     .2byte \a1
@@ -450,7 +450,7 @@
     .2byte \a5
     .endm
 
-    .macro ActorMsgVersioned a0, a1, a2, a3, a4, a5
+    .macro ActorMessageVersioned a0, a1, a2, a3, a4, a5
     FieldCommand 73
     .2byte \a0
     .2byte \a1
@@ -460,13 +460,13 @@
     .2byte \a5
     .endm
 
-    .macro ScreamMsg a0, a1
+    .macro ScreamMessage a0, a1
     FieldCommand 74
     .2byte \a0
     .byte \a1
     .endm
 
-    .macro MsgWaitAdvance
+    .macro MessageWaitAdvance
     FieldCommand 75
     .endm
 
@@ -513,37 +513,37 @@
     .2byte \a1
     .endm
 
-    .macro WordSetPartyPokeSpecies a0, a1
+    .macro WordSetPartyPokemonSpecies a0, a1
     FieldCommand 83
     .byte \a0
     .2byte \a1
     .endm
 
-    .macro WordSetPartyPokeName a0, a1
+    .macro WordSetPartyPokemonName a0, a1
     FieldCommand 84
     .byte \a0
     .2byte \a1
     .endm
 
-    .macro WordSetDaycarePokeSpecies a0, a1
+    .macro WordSetDaycarePokemonSpecies a0, a1
     FieldCommand 85
     .byte \a0
     .2byte \a1
     .endm
 
-    .macro WordSetPokeTypeName a0, a1
+    .macro WordSetPokemonTypeName a0, a1
     FieldCommand 86
     .byte \a0
     .2byte \a1
     .endm
 
-    .macro WordSetPokeSpecies a0, a1
+    .macro WordSetPokemonSpecies a0, a1
     FieldCommand 87
     .byte \a0
     .2byte \a1
     .endm
 
-    .macro WordSetPokeSpeciesWithArticle a0, a1
+    .macro WordSetPokemonSpeciesWithArticle a0, a1
     FieldCommand 88
     .byte \a0
     .2byte \a1
@@ -561,7 +561,7 @@
     .2byte \a1
     .endm
 
-    .macro WordSetDaycarePokeName a0, a1
+    .macro WordSetDaycarePokemonName a0, a1
     FieldCommand 91
     .byte \a0
     .2byte \a1
@@ -617,13 +617,13 @@
     .2byte \a1
     .endm
 
-    .macro ActorCmdExec a0, a1
+    .macro ActorCommandExec a0, a1
     FieldCommand 100
     .2byte \a0
     .4byte \a1 - (. + 4)
     .endm
 
-    .macro ActorCmdWait
+    .macro ActorCommandWait
     FieldCommand 101
     .endm
 
@@ -633,14 +633,14 @@
     .2byte \a1
     .endm
 
-    .macro ActorGetGPos a0, a1, a2
+    .macro ActorGetGPosition a0, a1, a2
     FieldCommand 103
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PlayerGetGPos a0, a1
+    .macro PlayerGetGPosition a0, a1
     FieldCommand 104
     .2byte \a0
     .2byte \a1
@@ -672,7 +672,7 @@
     .2byte \a0
     .endm
 
-    .macro ActorSetGPos a0, a1, a2, a3, a4
+    .macro ActorSetGPosition a0, a1, a2, a3, a4
     FieldCommand 109
     .2byte \a0
     .2byte \a1
@@ -681,7 +681,7 @@
     .2byte \a4
     .endm
 
-    .macro PlayerGetDir a0
+    .macro PlayerGetDirection a0
     FieldCommand 110
     .2byte \a0
     .endm
@@ -692,7 +692,7 @@
     .2byte \a1
     .endm
 
-    .macro ActorFindByGPos a0, a1, a2, a3, a4
+    .macro ActorFindByGPosition a0, a1, a2, a3, a4
     FieldCommand 112
     .2byte \a0
     .2byte \a1
@@ -701,14 +701,14 @@
     .2byte \a4
     .endm
 
-    .macro PlayerGetRailPos a0, a1, a2
+    .macro PlayerGetRailPosition a0, a1, a2
     FieldCommand 113
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro ActorGetRailPos a0, a1, a2, a3
+    .macro ActorGetRailPosition a0, a1, a2, a3
     FieldCommand 114
     .2byte \a0
     .2byte \a1
@@ -760,7 +760,7 @@
     .2byte \a0
     .endm
 
-    .macro ActorJumpToGPos a0, a1, a2, a3
+    .macro ActorJumpToGPosition a0, a1, a2, a3
     FieldCommand 123
     .2byte \a0
     .2byte \a1
@@ -768,14 +768,14 @@
     .2byte \a3
     .endm
 
-    .macro PlayerSetRailPos a0, a1, a2
+    .macro PlayerSetRailPosition a0, a1, a2
     FieldCommand 124
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro ActorSetRailPos a0, a1, a2, a3
+    .macro ActorSetRailPosition a0, a1, a2, a3
     FieldCommand 125
     .2byte \a0
     .2byte \a1
@@ -783,7 +783,7 @@
     .2byte \a3
     .endm
 
-    .macro ActorPlayTeleportSeq a0
+    .macro ActorPlayTeleportSequence a0
     FieldCommand 126
     .2byte \a0
     .endm
@@ -953,17 +953,17 @@
     .2byte \a1
     .endm
 
-    .macro ISSSwitchEnable a0
+    .macro InteractiveSoundSwitchEnable a0
     FieldCommand 163
     .2byte \a0
     .endm
 
-    .macro ISSSwitchDisable a0
+    .macro InteractiveSoundSwitchDisable a0
     FieldCommand 164
     .2byte \a0
     .endm
 
-    .macro ISSSwitchQuery a0, a1
+    .macro InteractiveSoundSwitchQuery a0, a1
     FieldCommand 165
     .2byte \a0
     .2byte \a1
@@ -1293,19 +1293,19 @@
     .2byte \a4
     .endm
 
-    .macro PokeDexGetCount a0, a1
+    .macro PokemonDexGetCount a0, a1
     FieldCommand 221
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokeDexRegist a0, a1
+    .macro PokemonDexRegist a0, a1
     FieldCommand 222
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokeDexIsRegist a0, a1, a2
+    .macro PokemonDexIsRegist a0, a1, a2
     FieldCommand 223
     .2byte \a0
     .2byte \a1
@@ -1382,7 +1382,7 @@
     .2byte \a0
     .endm
 
-    .macro DayCareCalcEggSpawnChance a0
+    .macro DayCareCalculationEggSpawnChance a0
     FieldCommand 239
     .2byte \a0
     .endm
@@ -1409,25 +1409,25 @@
     .2byte \a1
     .endm
 
-    .macro DayCareCalcNewLevel a0, a1
+    .macro DayCareCalculationNewLevel a0, a1
     FieldCommand 244
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro DayCareCalcLevelGain a0, a1
+    .macro DayCareCalculationLevelGain a0, a1
     FieldCommand 245
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro DayCareCalcWithdrawCost a0, a1
+    .macro DayCareCalculationWithdrawCost a0, a1
     FieldCommand 246
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro DayCareCallPokeSelect a0
+    .macro DayCareCallPokemonSelect a0
     FieldCommand 247
     .2byte \a0
     .endm
@@ -1454,59 +1454,59 @@
     .2byte \a1
     .endm
 
-    .macro PokePartyGetHappiness a0, a1
+    .macro PokemonPartyGetHappiness a0, a1
     FieldCommand 252
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyAdjustHappiness a0, a1, a2
+    .macro PokemonPartyAdjustHappiness a0, a1, a2
     FieldCommand 253
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartyGetSpecies a0, a1
+    .macro PokemonPartyGetSpecies a0, a1
     FieldCommand 254
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyGetForme a0, a1
+    .macro PokemonPartyGetForme a0, a1
     FieldCommand 255
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyCheckPokerus a0
+    .macro PokemonPartyCheckPokerus a0
     FieldCommand 256
     .2byte \a0
     .endm
 
-    .macro PokePartyIsFullHP a0, a1
+    .macro PokemonPartyIsFullHP a0, a1
     FieldCommand 257
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyIsEgg a0, a1
+    .macro PokemonPartyIsEgg a0, a1
     FieldCommand 258
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyGetCount a0, a1
+    .macro PokemonPartyGetCount a0, a1
     FieldCommand 259
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyRecoverAll
+    .macro PokemonPartyRecoverAll
     FieldCommand 260
     .endm
 
-    .macro CallPokeNameInput a0, a1, a2
+    .macro CallPokemonNameInput a0, a1, a2
     FieldCommand 261
     .2byte \a0
     .2byte \a1
@@ -1518,7 +1518,7 @@
     .2byte \a0
     .endm
 
-    .macro CallPokeSelect a0, a1, a2, a3
+    .macro CallPokemonSelect a0, a1, a2, a3
     FieldCommand 263
     .2byte \a0
     .2byte \a1
@@ -1526,13 +1526,13 @@
     .2byte \a3
     .endm
 
-    .macro PokePartyGetMoveCount a0, a1
+    .macro PokemonPartyGetMoveCount a0, a1
     FieldCommand 264
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro CallPokeMoveReplace a0, a1, a2, a3
+    .macro CallPokemonMoveReplace a0, a1, a2, a3
     FieldCommand 265
     .2byte \a0
     .2byte \a1
@@ -1540,21 +1540,21 @@
     .2byte \a3
     .endm
 
-    .macro PokePartyGetMove a0, a1, a2
+    .macro PokemonPartyGetMove a0, a1, a2
     FieldCommand 266
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartyLearnMove a0, a1, a2
+    .macro PokemonPartyLearnMove a0, a1, a2
     FieldCommand 267
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartyAdd a0, a1, a2, a3
+    .macro PokemonPartyAdd a0, a1, a2, a3
     FieldCommand 268
     .2byte \a0
     .2byte \a1
@@ -1562,13 +1562,13 @@
     .2byte \a3
     .endm
 
-    .macro PokePartyGetMemberByType a0, a1
+    .macro PokemonPartyGetMemberByType a0, a1
     FieldCommand 269
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyAddEx a0, a1, a2, a3, a4, a5, a6, a7, a8
+    .macro PokemonPartyAddEx a0, a1, a2, a3, a4, a5, a6, a7, a8
     FieldCommand 270
     .2byte \a0
     .2byte \a1
@@ -1581,79 +1581,79 @@
     .2byte \a8
     .endm
 
-    .macro PokePartyAddEgg a0, a1, a2
+    .macro PokemonPartyAddEgg a0, a1, a2
     FieldCommand 271
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartyGetParam a0, a1, a2
+    .macro PokemonPartyGetParam a0, a1, a2
     FieldCommand 272
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartySetIV a0, a1, a2
+    .macro PokemonPartySetIV a0, a1, a2
     FieldCommand 273
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartyGetEVTotal a0, a1
+    .macro PokemonPartyGetEVTotal a0, a1
     FieldCommand 274
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyIsOriginGame a0, a1
+    .macro PokemonPartyIsOriginGame a0, a1
     FieldCommand 275
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyGetCountBySpecies a0, a1
+    .macro PokemonPartyGetCountBySpecies a0, a1
     FieldCommand 276
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyHasMove a0, a1, a2
+    .macro PokemonPartyHasMove a0, a1, a2
     FieldCommand 277
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartyHasMoveAny a0, a1
+    .macro PokemonPartyHasMoveAny a0, a1
     FieldCommand 278
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartySetForme a0, a1
+    .macro PokemonPartySetForme a0, a1
     FieldCommand 279
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyFindBySpecies a0, a1, a2
+    .macro PokemonPartyFindBySpecies a0, a1, a2
     FieldCommand 280
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartyIsFromWhiteForest a0, a1, a2
+    .macro PokemonPartyIsFromWhiteForest a0, a1, a2
     FieldCommand 281
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartyGetMetDate a0, a1, a2, a3
+    .macro PokemonPartyGetMetDate a0, a1, a2, a3
     FieldCommand 282
     .2byte \a0
     .2byte \a1
@@ -1661,14 +1661,14 @@
     .2byte \a3
     .endm
 
-    .macro PokePartyGetTypes a0, a1, a2
+    .macro PokemonPartyGetTypes a0, a1, a2
     FieldCommand 283
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro PokePartyChangeRotomForme a0, a1, a2
+    .macro PokemonPartyChangeRotomForme a0, a1, a2
     FieldCommand 284
     .2byte \a0
     .2byte \a1
@@ -1724,13 +1724,13 @@
     .2byte \a8
     .endm
 
-    .macro BMHndAnmPlay a0, a1
+    .macro BMHndAnimPlay a0, a1
     FieldCommand 292
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro BMPlayHOFMachineSeq
+    .macro BMPlayHOFMachineSequence
     FieldCommand 293
     .endm
 
@@ -1742,7 +1742,7 @@
     .2byte \a3
     .endm
 
-    .macro BMCreateHandleByGPos a0, a1, a2, a3
+    .macro BMCreateHandleByGPosition a0, a1, a2, a3
     FieldCommand 295
     .2byte \a0
     .2byte \a1
@@ -1755,25 +1755,25 @@
     .2byte \a0
     .endm
 
-    .macro BMHndAudioVisualAnmPlay a0, a1
+    .macro BMHndAudioVisualAnimPlay a0, a1
     FieldCommand 297
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro BMHndAnmWait a0
+    .macro BMHndAnimWait a0
     FieldCommand 298
     .2byte \a0
     .endm
 
-    .macro BMAnmPlayInv a0, a1, a2
+    .macro BMAnimPlayInv a0, a1, a2
     FieldCommand 299
     .2byte \a0
     .2byte \a1
     .2byte \a2
     .endm
 
-    .macro BMHndAnmPause a0
+    .macro BMHndAnimPause a0
     FieldCommand 300
     .2byte \a0
     .endm
@@ -1786,7 +1786,7 @@
     .2byte \a3
     .endm
 
-    .macro BMAnmPlayLoop a0, a1, a2
+    .macro BMAnimPlayLoop a0, a1, a2
     FieldCommand 302
     .2byte \a0
     .2byte \a1
@@ -1971,7 +1971,7 @@
     FieldCommand 338
     .endm
 
-    .macro callPoke3Select a0
+    .macro callPokemon3Select a0
     FieldCommand 339
     .2byte \a0
     .endm
@@ -2091,7 +2091,7 @@
     .2byte \a0
     .endm
 
-    .macro MusicalSelectPoke a0, a1
+    .macro MusicalSelectPokemon a0, a1
     FieldCommand 362
     .2byte \a0
     .2byte \a1
@@ -2106,7 +2106,7 @@
     .2byte \a0
     .endm
 
-    .macro IsFestMissionAvailable a0
+    .macro IsFunfestMissionAvailable a0
     FieldCommand 370
     .2byte \a0
     .endm
@@ -2346,13 +2346,13 @@
     .2byte \a0
     .endm
 
-    .macro PokeDexIsComplete a0, a1
+    .macro PokemonDexIsComplete a0, a1
     FieldCommand 452
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokeDexGetEvaluationParams a0, a1, a2, a3
+    .macro PokemonDexGetEvaluationParams a0, a1, a2, a3
     FieldCommand 453
     .2byte \a0
     .2byte \a1
@@ -2360,16 +2360,16 @@
     .2byte \a3
     .endm
 
-    .macro PokeDexGiveNational
+    .macro PokemonDexGiveNational
     FieldCommand 454
     .endm
 
-    .macro PokeDexHaveNational a0
+    .macro PokemonDexHaveNational a0
     FieldCommand 455
     .2byte \a0
     .endm
 
-    .macro PokeDexEnable
+    .macro PokemonDexEnable
     FieldCommand 456
     .endm
 
@@ -2438,7 +2438,7 @@
     .2byte \a2
     .endm
 
-    .macro MoveTutorCallPokeSelect a0, a1, a2
+    .macro MoveTutorCallPokemonSelect a0, a1, a2
     FieldCommand 468
     .2byte \a0
     .2byte \a1
@@ -2457,7 +2457,7 @@
     .2byte \a1
     .endm
 
-    .macro ObjInitPointGPos a0, a1, a2, a3
+    .macro ObjInitPointGPosition a0, a1, a2, a3
     FieldCommand 471
     .2byte \a0
     .2byte \a1
@@ -2465,7 +2465,7 @@
     .2byte \a3
     .endm
 
-    .macro ObjInitWarpGPos a0, a1, a2, a3
+    .macro ObjInitWarpGPosition a0, a1, a2, a3
     FieldCommand 472
     .2byte \a0
     .2byte \a1
@@ -2473,7 +2473,7 @@
     .2byte \a3
     .endm
 
-    .macro ObjInitNPCGPos a0, a1, a2, a3, a4
+    .macro ObjInitNPCGPosition a0, a1, a2, a3, a4
     FieldCommand 473
     .2byte \a0
     .2byte \a1
@@ -2582,7 +2582,7 @@
     .2byte \a1
     .endm
 
-    .macro TrialHouseMsgDisp a0, a1
+    .macro TrialHouseMessageDisplay a0, a1
     FieldCommand 491
     .2byte \a0
     .2byte \a1
@@ -2612,7 +2612,7 @@
     .2byte \a0
     .endm
 
-    .macro TrialHouseCalcPointsStars a0, a1
+    .macro TrialHouseCalculationPointsStars a0, a1
     FieldCommand 497
     .2byte \a0
     .2byte \a1
@@ -2661,7 +2661,7 @@
     .2byte \a1
     .endm
 
-    .macro CheckPmsWordPair a0, a1, a2, a3
+    .macro CheckEasyChatWordPair a0, a1, a2, a3
     FieldCommand 505
     .2byte \a0
     .2byte \a1
@@ -2714,7 +2714,7 @@
     .2byte \a2
     .endm
 
-    .macro SurveyGetPopularOptionMsgID a0, a1
+    .macro SurveyGetPopularOptionMessageID a0, a1
     FieldCommand 513
     .2byte \a0
     .2byte \a1
@@ -2775,7 +2775,7 @@
     FieldCommand 524
     .endm
 
-    .macro PokePartyFindEx a0, a1, a2, a3
+    .macro PokemonPartyFindEx a0, a1, a2, a3
     FieldCommand 525
     .2byte \a0
     .2byte \a1
@@ -2783,7 +2783,7 @@
     .2byte \a3
     .endm
 
-    .macro SpPokeJump a0, a1, a2, a3, a4, a5
+    .macro SpecialPokemonJump a0, a1, a2, a3, a4, a5
     FieldCommand 526
     .2byte \a0
     .2byte \a1
@@ -2793,7 +2793,7 @@
     .2byte \a5
     .endm
 
-    .macro SpPokeAppear a0, a1, a2, a3
+    .macro SpecialPokemonAppear a0, a1, a2, a3
     FieldCommand 527
     .2byte \a0
     .2byte \a1
@@ -2801,12 +2801,12 @@
     .2byte \a3
     .endm
 
-    .macro SpPokeWaitAnimEnd a0
+    .macro SpecialPokemonWaitAnimEnd a0
     FieldCommand 528
     .2byte \a0
     .endm
 
-    .macro SpPokeWaitFrame a0
+    .macro SpecialPokemonWaitFrame a0
     FieldCommand 529
     .2byte \a0
     .endm
@@ -2818,7 +2818,7 @@
     .2byte \a2
     .endm
 
-    .macro ActorHoldPos a0
+    .macro ActorHoldPosition a0
     FieldCommand 531
     .2byte \a0
     .endm
@@ -2909,13 +2909,13 @@
     .2byte \a0
     .endm
 
-    .macro PokePartyGetHiddenPowerType a0, a1
+    .macro PokemonPartyGetHiddenPowerType a0, a1
     FieldCommand 547
     .2byte \a0
     .2byte \a1
     .endm
 
-    .macro PokePartyGetIV a0, a1, a2
+    .macro PokemonPartyGetIV a0, a1, a2
     FieldCommand 548
     .2byte \a0
     .2byte \a1
@@ -2944,7 +2944,7 @@
     .2byte \a1
     .endm
 
-    .macro TVGenProgramMsgID a0, a1
+    .macro TVGenProgramMessageID a0, a1
     FieldCommand 554
     .2byte \a0
     .2byte \a1
@@ -2972,7 +2972,7 @@
     .2byte \a1
     .endm
 
-    .macro MsgPlaceSignFont4 a0, a1
+    .macro MessagePlaceSignFont4 a0, a1
     FieldCommand 560
     .2byte \a0
     .2byte \a1
@@ -3032,7 +3032,7 @@
     .2byte \a0
     .endm
 
-    .macro PokeVoicePlay a0, a1
+    .macro PokemonVoicePlay a0, a1
     FieldCommand 570
     .2byte \a0
     .2byte \a1
@@ -3057,7 +3057,7 @@
     .2byte \a2
     .endm
 
-    .macro CallPlaceNameDisp
+    .macro CallPlaceNameDisplay
     FieldCommand 575
     .endm
 
@@ -3126,7 +3126,7 @@
     FieldCommand 589
     .endm
 
-    .macro PokePartyIsFullPP a0, a1
+    .macro PokemonPartyIsFullPP a0, a1
     FieldCommand 590
     .2byte \a0
     .2byte \a1
@@ -3157,7 +3157,7 @@
     .2byte \a1
     .endm
 
-    .macro ActorPairGetTrID a0
+    .macro ActorPairGetTrainerID a0
     FieldCommand 594
     .2byte \a0
     .endm
@@ -3289,7 +3289,7 @@
     FieldCommand 631
     .endm
 
-    .macro FunfestDispSalesmanMessage a0, a1, a2
+    .macro FunfestDisplaySalesmanMessage a0, a1, a2
     FieldCommand 632
     .2byte \a0
     .2byte \a1
@@ -3345,7 +3345,7 @@
     .2byte \a1
     .endm
 
-    .macro CallWordSetPokeNameInput a0, a1, a2
+    .macro CallWordSetPokemonNameInput a0, a1, a2
     FieldCommand 645
     .2byte \a0
     .2byte \a1
@@ -3575,7 +3575,7 @@
     .2byte \a1
     .endm
 
-    .macro TVGenCommercialMsgID a0
+    .macro TVGenCommercialMessageID a0
     FieldCommand 701
     .2byte \a0
     .endm
@@ -3627,12 +3627,12 @@
     .2byte \a0
     .endm
 
-    .macro PokewoodGetLevel a0
+    .macro PokestarGetLevel a0
     FieldCommand 715
     .2byte \a0
     .endm
 
-    .macro PokeDexCheckHabitatList a0, a1, a2, a3
+    .macro PokemonDexCheckHabitatList a0, a1, a2, a3
     FieldCommand 719
     .2byte \a0
     .2byte \a1
@@ -3640,7 +3640,7 @@
     .2byte \a3
     .endm
 
-    .macro PokeDexEnableHabitatList
+    .macro PokemonDexEnableHabitatList
     FieldCommand 720
     .endm
 
@@ -3664,7 +3664,7 @@
     .2byte \a0
     .endm
 
-    .macro WbtIsTrainerBeaten a0, a1
+    .macro WorldTournamentIsTrainerBeaten a0, a1
     FieldCommand 725
     .2byte \a0
     .2byte \a1
@@ -3752,7 +3752,7 @@
     .2byte \a1
     .endm
 
-    .macro PokePartyAddNPoke a0, a1, a2, a3, a4, a5
+    .macro PokemonPartyAddNPokemon a0, a1, a2, a3, a4, a5
     FieldCommand 746
     .2byte \a0
     .2byte \a1
@@ -3953,7 +3953,7 @@
 
     // Plugin 4
 
-    .macro CallMbParent
+    .macro CallMultibootParent
     FieldCommand 1000
     .endm
 
@@ -3976,11 +3976,11 @@
 
     // Plugin 6
 
-    .macro Wbt_Create
+    .macro WorldTournament_Create
     FieldCommand 1000
     .endm
 
-    .macro Wbt_Free
+    .macro WorldTournament_Free
     FieldCommand 1001
     .endm
 
@@ -4142,7 +4142,7 @@
     .2byte \a0
     .endm
 
-    .macro WbtEntrance_CallPokeSelect a0
+    .macro WorldTournamentEntrance_CallPokemonSelect a0
     FieldCommand 1048
     .2byte \a0
     .endm
@@ -4794,11 +4794,11 @@
     .2byte \a1
     .endm
 
-    .macro Pokewood_Create
+    .macro Pokestar_Create
     FieldCommand 1011
     .endm
 
-    .macro Pokewood_Free
+    .macro Pokestar_Free
     FieldCommand 1012
     .endm
 
@@ -5025,7 +5025,7 @@
     FieldCommand 1009
     .endm
 
-    .macro FadeOutSeq a0
+    .macro FadeOutSequence a0
     FieldCommand 1010
     .2byte \a0
     .endm

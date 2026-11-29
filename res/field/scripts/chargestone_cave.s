@@ -9,8 +9,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Chargestone Cave\nA shocking experience!"
-    MsgPlaceSign ChargestoneCave_Text_ChargestoneCaveShockingExperience, 2
-    MsgPlaceSignClose
+    MessagePlaceSign ChargestoneCave_Text_ChargestoneCaveShockingExperience, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

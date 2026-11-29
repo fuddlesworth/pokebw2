@@ -175,8 +175,8 @@ tools that show the differences.
   itself, not copied to a local: `arrow.c`'s `Arrow_SetPathCore` steps `startX -= PIECE_SIZE` rather than an
   `x = startX - PIECE_SIZE`. A parameter copied to another register at entry (`mov r3, r1`), with a value derived
   from it in a register the parameter never had (`lsr r0, r3, #0x3`), was reassigned too, which starts a variable of
-  its own: `gfl/heap/heap_area_manager.c`'s `GFL_AreaManDeAlloc` and `GFL_AreaManSetBitsCore` match only with `pos /= 8;` and
-  `man->bits[pos++]`, not a `u32 byte = pos / 8;`, and `GFL_AreaManSetBitsCore` subtracts in its parameter's register
+  its own: `gfl/heap/heap_area_manager.c`'s `GFL_AreaManagerDeAlloc` and `GFL_AreaManagerSetBitsCore` match only with `pos /= 8;` and
+  `man->bits[pos++]`, not a `u32 byte = pos / 8;`, and `GFL_AreaManagerSetBitsCore` subtracts in its parameter's register
   as `size -= first;`, not into a `rest` local.
 - A value that the original keeps where ours gives it a new local can live in a variable the function already has: a
   parameter it never reads, or a variable that an earlier branch used for something else. DWC's `DWC_ReallocEx`
@@ -922,8 +922,8 @@ Same code, other `sp` offsets or frame size.
 - Stack locals are laid out in reverse declaration order.
   When values must be read in one order (a script's arguments, say) but the original's slots follow another, declare
   the locals without initializers in the slot order and assign them in the read order: `script_command.c`'s
-  `StaScriptCommand_PokemonMove` matched with `mask; frames; wait; pokemonSystem; x; y; z;` declared and the arguments read as
-  `mask, frames, x, y, z, wait`, and `StaScriptCommand_LightFollow` with the three system pointers declared before the
+  `StageScriptCommand_PokemonMove` matched with `mask; frames; wait; pokemonSystem; x; y; z;` declared and the arguments read as
+  `mask, frames, x, y, z, wait`, and `StageScriptCommand_LightFollow` with the three system pointers declared before the
   offsets they are read after.
 - A local initializer inside a loop is copied from `.rodata` once, before the loop, into a compiler temporary at the
   bottom of the frame, and copied from there into the local on each pass. `musical/musical_shot_photo.c`'s
@@ -1661,9 +1661,9 @@ Same instructions, scheduled in another order.
   the float calls of its depth offset only as `const MtxFx44 *proj = NNS_G3dGlbGetProjectionMtx();` declared first
   and `saved = *proj;` after the offset. `saved = NNS_G3dGlb.projMtx;`, with or without the offset in a local first,
   loads the address after the calls into another register. A static table's address that MWCC gathers into a saved
-  register by itself goes the other way: `entralink/funfest_mission/funfest_mission_app_draw.c`'s `FMissionAppDraw_StartMessage` loads
-  `sFMissionAppDrawMessages` into `r7` at entry, ahead of the spill of its `window` parameter (`str r1, [sp, #0x18]`),
-  only with the table indexed at each use; `const s16 *messages = sFMissionAppDrawMessages;` gives the same registers
+  register by itself goes the other way: `entralink/funfest_mission/funfest_mission_app_draw.c`'s `FunfestMissionAppDraw_StartMessage` loads
+  `sFunfestMissionAppDrawMessages` into `r7` at entry, ahead of the spill of its `window` parameter (`str r1, [sp, #0x18]`),
+  only with the table indexed at each use; `const s16 *messages = sFunfestMissionAppDrawMessages;` gives the same registers
   with the load after the spill. A branch that loads the address again from the pool, as one does there, hints that
   no local held it.
 - A pointer local initialized with a global's address, `T *p = &g;`, is copy-propagated into its uses, and the
@@ -2803,7 +2803,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   file-local anonymous enum, `int label = which == 0 ? TIMER_SEQUENCE_BATTLE_LABEL : TIMER_SEQUENCE_COMMAND_LABEL;`; the
   condition must stay `which == 0`, since `which ? B : A` still builds 1 first.
 - A flag set to 0 and then to 1 under a branch (`movs #0`, `cmp`, `beq`, `movs #1`) is
-  `BOOL b = FALSE; if (x) { b = TRUE; }`; `x != 0` builds 1 first. `script_command.c`'s `StaScriptCommand_PokemonFlip`
+  `BOOL b = FALSE; if (x) { b = TRUE; }`; `x != 0` builds 1 first. `script_command.c`'s `StageScriptCommand_PokemonFlip`
   also needs the call before it in the argument list read into a local first. For a `u16` parameter the local also
   saves the narrowing that a comparison or a ternary as the argument gets (`lsls`, `lsrs`): `wcm_dsi.c`'s
   `func_02769b80` passes `NWM_SetWEPKey` its `u16 authMode = 0;`, set to 1 under the shared-key option.
@@ -3138,7 +3138,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   that wants the `long` shape now has it from the SDK's types (`RivalDataSave.metTrainerCount`: `arr[s->count - 1]`
   compiles to `adds; subs #4; str` only with an `unsigned long` count). When a row says a constant is folded into an
   index or an offset the wrong way, or two index registers are swapped, try each 32-bit index as `u32`, `s32`, `int`
-  and `unsigned int`. With `int first`, `entralink/funfest_mission/funfest_mission_app_draw.c`'s `FMissionAppDraw_SetTime` computes
+  and `unsigned int`. With `int first`, `entralink/funfest_mission/funfest_mission_app_draw.c`'s `FunfestMissionAppDraw_SetTime` computes
   `(first + 2) * 4` for `work->upperActors[first + 2]` and shares `first * 4` with either the digit loops' hoisted
   address or that later use, never both, so `first` stays on the stack; with `long first` MWCC folds the 2 into the
   base (`(work + 0x38)[first * 4]`), shares one spilled `first * 4` among all the uses and drops `first`. It matches

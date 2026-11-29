@@ -14,9 +14,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "My Pokémon used to be wimpy,\nbut they've trained in the complex,[f000]븀\u0000\nand now they are very buff!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity3_Text_PokemonUsedWimpyBut, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity3_Text_PokemonUsedWimpyBut, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -54,9 +54,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Children teach me many things,\nso they are my teachers.[f000]븀\u0000\nPokémon are your teachers!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity3_Text_ChildrenTeachManyThings, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity3_Text_ChildrenTeachManyThings, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -66,9 +66,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Clerks in Poké Marts\nsell different items!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity3_Text_ClerksPokeMartsSell, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity3_Text_ClerksPokeMartsSell, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -78,9 +78,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "When you use a Repel,\nwild Pokémon won't come out as much![f000]븀\u0000\nDid you know that?"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity3_Text_WhenUseRepelWild, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity3_Text_WhenUseRepelWild, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -90,9 +90,9 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "A Pokémon that jumps out in a battle is\nthe Pokémon on the top left in the list.[f000]븁\u0000\nSo have a weak Pokémon\non the top left![f000]븁\u0000\nWhen a battle starts,\nswitch it to a strong Pokémon![f000]븀\u0000\nSee? I know a great thing, don't I?"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity3_Text_PokemonJumpsOutBattle, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity3_Text_PokemonJumpsOutBattle, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

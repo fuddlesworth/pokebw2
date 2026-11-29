@@ -123,7 +123,7 @@ runs beside `Main` where they differ from it. Each script runs from its label to
 
 ```
     SetPokeMask TRUE, TRUE, TRUE, TRUE
-    PokeScript STA_SCRIPT_OWN_POKEMON, 1
+    PokeScript STAGE_SCRIPT_OWN_POKEMON, 1
     Wait 700
     StopBgm
     SyncWait 2
@@ -133,16 +133,16 @@ runs beside `Main` where they differ from it. Each script runs from its label to
     LightFollow 0, 0, 2175, 0, -0x28000, 0
 ```
 
-Each macro is one command of `script_command.c`'s `STA_SCRIPT_COMMANDS`, named after its handler as the field's are:
-`StaScriptCommand_PokemonMove` is `PokeMove`. Its arguments are 32-bit, in the order the handler reads them, named after the
-handler's variables. Pokémon are positions, 0 to 3, or `STA_SCRIPT_OWN_POKEMON`, those the script was started for or
+Each macro is one command of `script_command.c`'s `STAGE_SCRIPT_COMMANDS`, named after its handler as the field's are:
+`StageScriptCommand_PokemonMove` is `PokeMove`. Its arguments are 32-bit, in the order the handler reads them, named after the
+handler's variables. Pokémon are positions, 0 to 3, or `STAGE_SCRIPT_OWN_POKEMON`, those the script was started for or
 that `SetPokeMask` set; a flag the handler compares with `TRUE` or tests is `TRUE` or `FALSE`, as a move's `wait`,
 which makes the script wait for it; sequences are `SEQ_*` constants; and fx32 values are written in hex, 0x1000 for 1.
 `SyncWait` makes a synced script wait until every synced script waits, so that `Main` and the positions' scripts keep
 in step; `PrintMessage` prints a message of the program's `messages.txt` by its line.
 
 The scripts are source, edited by hand. `tools/script/sta_script.py` disassembled them, and writes the macros from
-`STA_SCRIPT_COMMANDS`; after handlers are renamed, its `sync`, which `sync_handler_names.py` runs too, writes the
+`STAGE_SCRIPT_COMMANDS`; after handlers are renamed, its `sync`, which `sync_handler_names.py` runs too, writes the
 macros again and renames the commands in the scripts:
 
 ```sh

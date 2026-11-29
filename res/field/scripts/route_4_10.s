@@ -9,9 +9,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "People say they are brats,\nbut they are just hanging out.[f000]븀\u0000\nNever judge a book by its cover."
-    ParentActorMsg MSGFILE_SCRIPT, Route410_Text_PeopleSayTheyBrats, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route410_Text_PeopleSayTheyBrats, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

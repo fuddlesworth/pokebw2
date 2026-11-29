@@ -52,7 +52,7 @@ Script_2:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00C2
-    ActorSetGPos 10, 15, 0, 16, 0
+    ActorSetGPosition 10, 15, 0, 16, 0
 
 L_00C2:
     VMCall L_00D2
@@ -77,24 +77,24 @@ L_00FD:
 
 Script_13:
     ActorsPauseAll
-    ActorCmdExec 11, Movement_0754
-    ActorCmdExec 255, Movement_074C
-    ActorCmdWait
-    ActorCmdExec 11, Movement_070C
-    ActorCmdWait
+    ActorCommandExec 11, Movement_0754
+    ActorCommandExec 255, Movement_074C
+    ActorCommandWait
+    ActorCommandExec 11, Movement_070C
+    ActorCommandWait
     // "Team Plasma: At last, we meet again![f000]븁\u0000\nRemember me? Formerly of Team Plasma?\nI've been waiting for you.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_TeamPlasmaLastWe, 11, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 11, Movement_073C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_TeamPlasmaLastWe, 11, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 11, Movement_073C
+    ActorCommandWait
     // "Gah! Spying is such a rotten job.\nI contacted Rood of the Seven Sages,[f000]븀\u0000\nbut nobody showed up to help me.[f000]븁\u0000\nI can't stand it. Everybody around me is\nalways saying bad stuff about Lord N.[f000]븁\u0000\nBut Lord N learned the error of his ways\nand changed course to a better path.[f000]븁\u0000\nYet they call him a betrayer!\nPeople really stink sometimes.[f000]븁\u0000\nThey selfishly counted on him, and\nnow they selfishly make a big fuss[f000]븀\u0000\nabout being betrayed.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_GahSpyingSuchRotten, 11, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 11, Movement_0744
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_GahSpyingSuchRotten, 11, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 11, Movement_0744
+    ActorCommandWait
     // "Oh! I nearly forgot to tell you!\nThis floor is a maze of pipes.[f000]븁\u0000\nYou've got to step on switches\nto connect or disconnect the pipes.[f000]븁\u0000\nIt's a good thing you can walk\non the pipes.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_OhNearlyForgotTell, 11, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_OhNearlyForgotTell, 11, 0, 0
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4102, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -105,9 +105,9 @@ Script_14:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "You know what troubles me...[f000]븁\u0000\nHow come all of us who were in\nTeam Plasma together--thinking we[f000]븀\u0000\nknew what was right--are now divided[f000]븀\u0000\ninto former Team Plasma members and[f000]븀\u0000\ncontinuing Team Plasma members,[f000]븀\u0000\nboth with opposing points of view?[f000]븁\u0000\nWhere's the line between friend and foe?\nI spend a lot of time asking myself that.[f000]븁\u0000\nAs for you, on this floor, you'll need\nto enter a password to continue on.[f000]븀\u0000\nAnd that password is...[f000]븁\u0000\nHa! You didn't think I was just going\nto tell you the password, did you?[f000]븁\u0000\nYou'll have to figure it out\nfrom the others!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_KnowWhatTroublesHow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_KnowWhatTroublesHow, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -117,9 +117,9 @@ Script_24:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Zinzolin: Beaten again?![f000]븁\u0000\nNo matter!\nTeam Plasma will get the last laugh!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_ZinzolinBeatenAgainNo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_ZinzolinBeatenAgainNo, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -132,22 +132,22 @@ Script_15:
     EvCameraMoveTo 9688, 0, 0xed000, 0xf8000, 0, 0xaf000, 28
     EvCameraWait
     // "Zinzolin: The device is indestructible![f000]븁\u0000\nYou will never be able to release Kyurem![f000]븁\u0000"
-    InfoMsg PlasmaFrigate10_Text_ZinzolinDeviceIndestructibleWill, 2
-    MsgWinCloseAll
+    InfoMessage PlasmaFrigate10_Text_ZinzolinDeviceIndestructibleWill, 2
+    MessageWindowCloseAll
     ActorAdd 10
     BGMPlayPush SEQ_BGM_E_7_SAGE
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     WorkAdd 0x8023, 2
     ActorWalkRoute 10, 0x8022, 0x8023, 1, 16, 0
-    ActorCmdExec 255, Movement_073C
+    ActorCommandExec 255, Movement_073C
     EvCameraMoveToDefault 20
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCmdWait
+    ActorCommandWait
     // "You don't have the sense to know\nwhen to quit, it seems.[f000]븁\u0000\nIt's an act of mercy on my part\nto bring this to an end now![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_DontHaveSenseKnow, 10, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_DontHaveSenseKnow, 10, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_TEAM_PLASMA_ZINZOLIN_2, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -162,12 +162,12 @@ L_0235:
     CallTrainerLose
 
 L_023B:
-    ActorCmdExec 10, Movement_0268
-    ActorCmdWait
+    ActorCommandExec 10, Movement_0268
+    ActorCommandWait
     // "Zinzolin: Beaten again?![f000]븁\u0000\nNo matter!\nTeam Plasma will get the last laugh!"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_ZinzolinBeatenAgainNo, 10, 0, 0
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_ZinzolinBeatenAgainNo, 10, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4104, 1
     WorkSetConst EVENT_WORK_0x40f3, 1
     FinishAllEvents
@@ -185,18 +185,18 @@ Script_16:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It looks like it controls the\ntemperature inside the ship."
-    SystemMsg PlasmaFrigate10_Text_LooksLikeControlsTemperature, 2
+    SystemMessage PlasmaFrigate10_Text_LooksLikeControlsTemperature, 2
     VMStackPushFlag EVENT_FLAG_0x038d
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02A1
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_02A5
 
 L_02A1:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_02A5:
     VMStackPushFlag EVENT_FLAG_0x038d
@@ -205,10 +205,10 @@ L_02A5:
     VMJumpIf CMP_STACK, L_02C9
     PVPlay 646, 0
     // "Haahra..."
-    InfoMsg PlasmaFrigate10_Text_Haahra, 2
+    InfoMessage PlasmaFrigate10_Text_Haahra, 2
     PVWait
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_02C9:
     FinishAllEvents
@@ -219,18 +219,18 @@ Script_17:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a device to control\nthe ship's energy system."
-    SystemMsg PlasmaFrigate10_Text_ItsDeviceControlShips, 2
+    SystemMessage PlasmaFrigate10_Text_ItsDeviceControlShips, 2
     VMStackPushFlag EVENT_FLAG_0x038d
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F8
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_02FC
 
 L_02F8:
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_02FC:
     VMStackPushFlag EVENT_FLAG_0x038d
@@ -239,10 +239,10 @@ L_02FC:
     VMJumpIf CMP_STACK, L_0320
     PVPlay 646, 0
     // "Haahra..."
-    InfoMsg PlasmaFrigate10_Text_Haahra, 2
+    InfoMessage PlasmaFrigate10_Text_Haahra, 2
     PVWait
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0320:
     FinishAllEvents
@@ -251,32 +251,32 @@ L_0320:
 
 Script_21:
     ActorsPauseAll
-    ActorCmdExec 9, Movement_0754
-    ActorCmdWait
-    ActorCmdExec 9, Movement_073C
-    ActorCmdExec 255, Movement_0734
-    ActorCmdWait
+    ActorCommandExec 9, Movement_0754
+    ActorCommandWait
+    ActorCommandExec 9, Movement_073C
+    ActorCommandExec 255, Movement_0734
+    ActorCommandWait
     // "Humph! If you intend to continue,\nstep on the other warp panel.[f000]븁\u0000\nKeep in mind that you're going\nto get beaten up if you do!"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_HumphIfIntendContinue, 9, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 9, Movement_074C
-    ActorCmdExec 255, Movement_0704
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_HumphIfIntendContinue, 9, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 9, Movement_074C
+    ActorCommandExec 255, Movement_0704
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_22:
     ActorsPauseAll
-    ActorCmdExec 9, Movement_0754
-    ActorCmdWait
-    ActorCmdExec 9, Movement_073C
-    ActorCmdExec 255, Movement_0734
-    ActorCmdWait
+    ActorCommandExec 9, Movement_0754
+    ActorCommandWait
+    ActorCommandExec 9, Movement_073C
+    ActorCommandExec 255, Movement_0734
+    ActorCommandWait
     // "What?! You beat Colress?![f000]븁\u0000\nWaaah! I pretended to be strong,\nbut I don't have any Pokémon![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_WhatBeatColressWaaah, 9, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_WhatBeatColressWaaah, 9, 0, 0
+    MessageWindowCloseAll
     VMCall L_03FB
     FinishAllEvents
     ActorsUnpauseAll
@@ -291,18 +291,18 @@ Script_23:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Humph! If you intend to continue,\nstep on the other warp panel.[f000]븁\u0000\nKeep in mind that you're going\nto get beaten up if you do!"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_HumphIfIntendContinue, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_HumphIfIntendContinue, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_03F5
 
 L_03D3:
     SEPlay SEQ_SE_MESSAGE
-    ActorCmdExec 9, Movement_0754
-    ActorCmdWait
+    ActorCommandExec 9, Movement_0754
+    ActorCommandWait
     // "What?! You beat Colress?![f000]븁\u0000\nWaaah! I pretended to be strong,\nbut I don't have any Pokémon![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_WhatBeatColressWaaah, 9, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_WhatBeatColressWaaah, 9, 0, 0
+    MessageWindowCloseAll
     VMCall L_03FB
 
 L_03F5:
@@ -311,12 +311,12 @@ L_03F5:
     VMHalt
 
 L_03FB:
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8022
     VMStackPushConst 9
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0422
-    ActorCmdExec 9, Movement_0450
+    ActorCommandExec 9, Movement_0450
     VMJump L_0430
 
 L_0422:
@@ -324,8 +324,8 @@ L_0422:
 
 L_0430:
     VMSleep 8
-    ActorCmdExec 255, Movement_074C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_074C
+    ActorCommandWait
     ActorDelete 9
     FlagSet EVENT_FLAG_0x0348
     WorkSetConst EVENT_WORK_0x4125, 2
@@ -343,9 +343,9 @@ Script_18:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh, poor Kyurem.\nIt was cruelly forced to work.[f000]븁\u0000\nIt must have felt terrible."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_OhPoorKyuremCruelly, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_OhPoorKyuremCruelly, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -355,9 +355,9 @@ Script_19:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "The Plasma Frigate is a ship designed\nto be ecological. It runs on[f000]븀\u0000\nKyurem's ice energy and solar panels.[f000]븁\u0000\nYou've got to keep the environment in\nmind when ruling a region like Unova."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_PlasmaFrigateShipDesigned, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_PlasmaFrigateShipDesigned, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -367,16 +367,16 @@ Script_20:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Colress doesn't know N.\nI wonder how he'll react if he meets him."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate10_Text_ColressDoesntKnowN, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_ColressDoesntKnowN, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_4:
     ActorsPauseAll
-    PlayerGetDir 0x8021
+    PlayerGetDirection 0x8021
     MapChangeWarpPad ZONE_PLASMA_FRIGATE_3, 11, 5, 32801
     FinishAllEvents
     ActorsUnpauseAll
@@ -384,7 +384,7 @@ Script_4:
 
 Script_5:
     ActorsPauseAll
-    PlayerGetDir 0x8021
+    PlayerGetDirection 0x8021
     MapChangeWarpPad ZONE_PLASMA_FRIGATE_4, 7, 14, 32801
     FinishAllEvents
     ActorsUnpauseAll
@@ -392,7 +392,7 @@ Script_5:
 
 Script_6:
     ActorsPauseAll
-    PlayerGetDir 0x8021
+    PlayerGetDirection 0x8021
     MapChangeWarpPad ZONE_PLASMA_FRIGATE_6, 8, 9, 32801
     FinishAllEvents
     ActorsUnpauseAll
@@ -450,9 +450,9 @@ Script_12:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05AF
     // "There is a device...[f000]븁\u0000\nIt seems that a card key is necessary\nto enter a password."
-    SystemMsg PlasmaFrigate10_Text_ThereDeviceSeemsCard, 2
+    SystemMessage PlasmaFrigate10_Text_ThereDeviceSeemsCard, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_067A
 
 L_05AF:
@@ -465,13 +465,13 @@ L_05AF:
     SEPlay SEQ_SE_SW_PLAZMASHIP_01
     SEWait
     // "There is a device...\nIt seems to be for entering a password.[f000]븁\u0000\nWill you enter a password?"
-    SystemMsg PlasmaFrigate10_Text_ThereDeviceSeemsEntering, 2
-    YesNoWin 0x8010
+    SystemMessage PlasmaFrigate10_Text_ThereDeviceSeemsEntering, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0668
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8024, 0
     EnterPassword 0x8024
     VMStackPush 0x8024
@@ -480,10 +480,10 @@ L_05AF:
     VMJumpIf CMP_STACK, L_0652
     SEPlay SEQ_SE_SW_PLAZMASHIP_02
     // "You succeeded in\nentering the password!"
-    SystemMsg PlasmaFrigate10_Text_SucceededEnteringPassword, 2
+    SystemMessage PlasmaFrigate10_Text_SucceededEnteringPassword, 2
     SEWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     PlayGroupASecond 0
     VMSleep 8
     PlayGroupASecond 1
@@ -492,9 +492,9 @@ L_05AF:
     VMSleep 8
     PlayGroupASecond 3
     // "All barriers were deactivated,\nand you can proceed now."
-    SystemMsg PlasmaFrigate10_Text_AllBarriersWereDeactivated, 2
+    SystemMessage PlasmaFrigate10_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40fa, 1
     FlagSet EVENT_FLAG_0x0165
     VMJump L_0662
@@ -503,24 +503,24 @@ L_0652:
     SEPlay SEQ_SE_SW_PLAZMASHIP_03
     SEWait
     // "The password is not correct."
-    SystemMsg PlasmaFrigate10_Text_PasswordNotCorrect, 2
+    SystemMessage PlasmaFrigate10_Text_PasswordNotCorrect, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0662:
     VMJump L_066A
 
 L_0668:
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_066A:
     VMJump L_067A
 
 L_0670:
     // "All barriers were deactivated,\nand you can proceed now."
-    SystemMsg PlasmaFrigate10_Text_AllBarriersWereDeactivated, 2
+    SystemMessage PlasmaFrigate10_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_067A:
     WorkSetConst 0x8024, 0
@@ -530,16 +530,16 @@ L_067A:
 
 Script_11:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_06D4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06D4
+    ActorCommandWait
     SEPlay SEQ_SE_SW_PLAZMASHIP_08
-    ActorCmdExec 255, Movement_06E0
-    ActorCmdWait
+    ActorCommandExec 255, Movement_06E0
+    ActorCommandWait
     SEWait
     // "Be careful!\nThe barriers are electrified!"
-    InfoMsg PlasmaFrigate10_Text_CarefulBarriersElectrified, 2
+    InfoMessage PlasmaFrigate10_Text_CarefulBarriersElectrified, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -16,11 +16,11 @@ L_001A:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_003D
-    ObjInitWarpGPos 0, 0, 0, 0
+    ObjInitWarpGPosition 0, 0, 0, 0
     VMJump L_0047
 
 L_003D:
-    ObjInitWarpGPos 2, 0, 0, 0
+    ObjInitWarpGPosition 2, 0, 0, 0
 
 L_0047:
     VMReturn
@@ -55,17 +55,17 @@ Script_6:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCmdExec 0, Movement_024C
+    ActorCommandExec 0, Movement_024C
     ActorWalkRoute 255, 11, 12, 1, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     // "Team Plasma: Who are you?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate12_Text_TeamPlasmaWho, 2, 5, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_025C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TeamPlasmaWho, 2, 5, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_025C
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: Just to let you know...\nYou're about to feel my rage![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate12_Text_JustLetKnowYoure, 0, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_JustLetKnowYoure, 0, 6, 0
+    MessageWindowCloseAll
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -86,52 +86,52 @@ L_0120:
 
 L_012A:
     VMCall L_03EC
-    ActorCmdExec 2, Movement_047C
-    ActorCmdExec 1, Movement_0484
-    ActorCmdWait
+    ActorCommandExec 2, Movement_047C
+    ActorCommandExec 1, Movement_0484
+    ActorCommandWait
     // "Team Plasma: Ugh...!\nWe have to tell the others.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate12_Text_TeamPlasmaUghWe, 2, 5, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TeamPlasmaUghWe, 2, 5, 0
+    MessageWindowCloseAll
     // "Team Plasma: Oh no! At this rate,\nthey'll get through our barriers![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate12_Text_TeamPlasmaOhNo, 1, 3, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_0278
-    ActorCmdExec 1, Movement_0264
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TeamPlasmaOhNo, 1, 3, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_0278
+    ActorCommandExec 1, Movement_0264
     VMSleep 6
-    ActorCmdExec 255, Movement_0474
-    ActorCmdExec 0, Movement_0474
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0474
+    ActorCommandExec 0, Movement_0474
+    ActorCommandWait
     ActorDelete 1
-    ActorCmdExec 2, Movement_0288
-    ActorCmdWait
+    ActorCommandExec 2, Movement_0288
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 2
     SEWait
     // "[f000]Ā\u0001\u0001: They didn't have\nPurrloin with them![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate12_Text_TheyDidntHavePurrloin, 0, 6, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_046C
-    ActorCmdExec 0, Movement_046C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TheyDidntHavePurrloin, 0, 6, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_046C
+    ActorCommandExec 0, Movement_046C
+    ActorCommandWait
     // "Barriers, huh...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate12_Text_BarriersHuh, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_BarriersHuh, 0, 0, 0
+    MessageWindowCloseAll
     // "And there's a device where\nyou enter a password here...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate12_Text_TheresDeviceWhereEnter, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0484
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TheresDeviceWhereEnter, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0484
+    ActorCommandWait
     VMSleep 16
-    ActorCmdExec 0, Movement_047C
-    ActorCmdExec 255, Movement_0484
-    ActorCmdWait
+    ActorCommandExec 0, Movement_047C
+    ActorCommandExec 255, Movement_0484
+    ActorCommandWait
     // "That means...[f000]븁\u0000\nWe either have to find the password,\nor get it out of Team Plasma,[f000]븀\u0000\nto deactivate the barriers.[f000]븁\u0000\n[f000]Ā\u0001\u0000!\nLet's split up and find that password![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, PlasmaFrigate12_Text_MeansWeEitherHave, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0290
+    ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_MeansWeEitherHave, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0290
     VMSleep 4
-    ActorCmdExec 255, Movement_0474
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0474
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
@@ -187,9 +187,9 @@ Script_2:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C9
     // "There is a device...[f000]븁\u0000\nIt seems that a card key is necessary\nto enter a password."
-    SystemMsg PlasmaFrigate12_Text_ThereDeviceSeemsCard, 2
+    SystemMessage PlasmaFrigate12_Text_ThereDeviceSeemsCard, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0394
 
 L_02C9:
@@ -202,13 +202,13 @@ L_02C9:
     SEPlay SEQ_SE_SW_PLAZMASHIP_01
     SEWait
     // "There is a device...\nIt seems to be for entering a password.[f000]븁\u0000\nWill you enter a password?"
-    SystemMsg PlasmaFrigate12_Text_ThereDeviceSeemsEntering, 2
-    YesNoWin 0x8010
+    SystemMessage PlasmaFrigate12_Text_ThereDeviceSeemsEntering, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0382
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst 0x8020, 0
     EnterPassword 0x8020
     VMStackPush 0x8020
@@ -217,10 +217,10 @@ L_02C9:
     VMJumpIf CMP_STACK, L_036C
     SEPlay SEQ_SE_SW_PLAZMASHIP_02
     // "You succeeded in\nentering the password!"
-    SystemMsg PlasmaFrigate12_Text_SucceededEnteringPassword, 2
+    SystemMessage PlasmaFrigate12_Text_SucceededEnteringPassword, 2
     SEWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     PlaySwitchLightAnim 0
     VMSleep 8
     PlaySwitchLightAnim 1
@@ -229,9 +229,9 @@ L_02C9:
     VMSleep 8
     PlaySwitchLightAnim 3
     // "All the barriers were deactivated,\nand now you can proceed!"
-    SystemMsg PlasmaFrigate12_Text_AllBarriersWereDeactivated, 2
+    SystemMessage PlasmaFrigate12_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40fb, 1
     FlagSet EVENT_FLAG_0x0165
     VMJump L_037C
@@ -240,24 +240,24 @@ L_036C:
     SEPlay SEQ_SE_SW_PLAZMASHIP_03
     SEWait
     // "The password is not correct."
-    SystemMsg PlasmaFrigate12_Text_PasswordNotCorrect, 2
+    SystemMessage PlasmaFrigate12_Text_PasswordNotCorrect, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_037C:
     VMJump L_0384
 
 L_0382:
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0384:
     VMJump L_0394
 
 L_038A:
     // "All the barriers were deactivated,\nand now you can proceed!"
-    SystemMsg PlasmaFrigate12_Text_AllBarriersWereDeactivated, 2
+    SystemMessage PlasmaFrigate12_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0394:
     WorkSetConst 0x8020, 0
@@ -267,16 +267,16 @@ L_0394:
 
 Script_1:
     ActorsPauseAll
-    ActorCmdExec 255, Movement_03CC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_03CC
+    ActorCommandWait
     SEPlay SEQ_SE_SW_PLAZMASHIP_08
-    ActorCmdExec 255, Movement_03D8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_03D8
+    ActorCommandWait
     SEWait
     // "Be careful!\nThe barriers are electrified!"
-    InfoMsg PlasmaFrigate12_Text_CarefulBarriersElectrified, 2
+    InfoMessage PlasmaFrigate12_Text_CarefulBarriersElectrified, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -300,12 +300,12 @@ L_03EC:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0426
-    PokePartyGetCount 0x8008, 2
+    PokemonPartyGetCount 0x8008, 2
     VMStackPush 0x8008
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_041E
-    PokePartyRecoverAll
+    PokemonPartyRecoverAll
 
 L_041E:
     CallTrainerBattleEnd

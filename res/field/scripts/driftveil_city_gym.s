@@ -37,12 +37,12 @@ Script_10:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AE
-    ActorSetGPos 0, 9, 0, 84, 1
+    ActorSetGPosition 0, 9, 0, 84, 1
     VMStackPushFlag EVENT_FLAG_0x03e9
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AE
-    ActorSetGPos 7, 11, 1, 72, 1
+    ActorSetGPosition 7, 11, 1, 72, 1
 
 L_00AE:
     VMHalt
@@ -67,8 +67,8 @@ Script_1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E9
     // "Harrumph! Kept me waitin', didn't ya, kid?[f000]븁\u0000\nAll right, time to see what\nya can do![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_HarrumphKeptWaitinDidnt, 7, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HarrumphKeptWaitinDidnt, 7, 0, 0
+    ActorMessageClose
     WorkSetConst 0x8021, 0
     GameGetDifficulty 0x8021
     VMStackPush 0x8021
@@ -96,8 +96,8 @@ L_0149:
 
 L_014B:
     // "Phew...\nYou're really somethin'![f000]븁\u0000\nLi'l whippersnapper Trainers\nwho pack a real punch keep[f000]븀\u0000\nshowin' up one after another.[f000]븁\u0000\nMrmph.\nHere! Take this![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_PhewYoureReallySomethin, 7, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_PhewYoureReallySomethin, 7, 0, 0
+    ActorMessageClose
     TrainerCardSaveGymVictoryParty 4
     TrainerCardAddBadge 4
     MEPlay SEQ_ME_BADGE
@@ -118,11 +118,11 @@ L_0190:
     WorkSetConst 0x8022, 0
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 received the Quake Badge\nfrom Clay![f000]븁\u0000"
-    SystemMsg DriftveilCityGym_Text_ReceivedQuakeBadgeFrom, 0
-    SystemMsgClose
+    SystemMessage DriftveilCityGym_Text_ReceivedQuakeBadgeFrom, 0
+    SystemMessageClose
     // "So this is yer fifth Badge, huh?[f000]븁\u0000\nIf that's so, Pokémon up to Lv. 60\nwill obey ya.[f000]븁\u0000\nHere!\nTake this, too![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_YerFifthBadgeHuh, 7, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_YerFifthBadgeHuh, 7, 0, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 405
@@ -138,16 +138,16 @@ L_0190:
     TrainerFlagSet TRAINER_WORKER_NOEL
     TrainerFlagSet TRAINER_WORKER_FRIEDRICH
     FlagSet EVENT_FLAG_0x0972
-    ActorCmdExec 7, Movement_073C
-    ActorCmdWait
+    ActorCommandExec 7, Movement_073C
+    ActorCommandWait
     VMSleep 30
-    PlayerGetDir 0x8010
+    PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_0216
     VMJump L_0224
 
 L_0216:
-    ActorCmdExec 7, Movement_072C
+    ActorCommandExec 7, Movement_072C
     VMJump L_0245
 
 L_0224:
@@ -156,24 +156,24 @@ L_0224:
     VMJump L_0245
 
 L_0237:
-    ActorCmdExec 7, Movement_0734
+    ActorCommandExec 7, Movement_0734
     VMJump L_0245
 
 L_0245:
-    ActorCmdWait
+    ActorCommandWait
     // "Well, I suppose...\nCome thisaway![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_WellSupposeComeThisaway, 7, 0, 0
-    ActorMsgClose
-    ActorCmdExec 7, Movement_06A4
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_WellSupposeComeThisaway, 7, 0, 0
+    ActorMessageClose
+    ActorCommandExec 7, Movement_06A4
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_0270
     VMJump L_028C
 
 L_0270:
-    ActorCmdExec 255, Movement_0690
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0690
+    ActorCommandWait
     VMSleep 10
-    ActorCmdExec 255, Movement_072C
+    ActorCommandExec 255, Movement_072C
     VMJump L_02B1
 
 L_028C:
@@ -183,11 +183,11 @@ L_028C:
 
 L_029F:
     VMSleep 10
-    ActorCmdExec 255, Movement_06A4
+    ActorCommandExec 255, Movement_06A4
     VMJump L_02B1
 
 L_02B1:
-    ActorCmdWait
+    ActorCommandWait
     FadeOutBlack
     DriftveilGymCallFreight 2
     FadeWait
@@ -208,16 +208,16 @@ L_02E9:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0312
     // "Clay: Mrrmph! You, huh?\nRemember what I done told ya?[f000]븁\u0000\nIf ya think ya can go, go wherever,\nand if ya think ya can do somethin',[f000]븀\u0000\nkeep doin' it.[f000]븁\u0000\nDo things how ya want!\nDecide yer own limits."
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_ClayMrrmphHuhRemember, 7, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_ClayMrrmphHuhRemember, 7, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_0322
 
 L_0312:
     // "I don't know how much potential ya got,\nbut if ya think ya can go, go wherever,[f000]븀\u0000\nand if ya think ya can do somethin',[f000]븀\u0000\nkeep doin' it.[f000]븁\u0000\nDo things how ya want!\nDecide yer own limits."
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_DontKnowHowMuch, 7, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DontKnowHowMuch, 7, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0322:
     FinishAllEvents
@@ -238,8 +238,8 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03A0
     // "Welcome to the Driftveil Gym!\nThis is for you![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_WelcomeDriftveilGym, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_WelcomeDriftveilGym, 0, 0
+    ActorMessageClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 30
@@ -248,26 +248,26 @@ Script_3:
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Gym Leader Clay uses\nGround-type Pokémon![f000]븁\u0000\nWell, just between you and me,\nGround-type Pokémon aren't good against[f000]븀\u0000\nWater-type attacks.[f000]븁\u0000\nThey also don't like Grass-\nor Ice-type attacks![f000]븁\u0000\nOh, and in this Gym, the area you\nwalk on will light up.[f000]븁\u0000\nWhere you've been is a hint\nfor where you need to go!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_GymLeaderClayUses, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_GymLeaderClayUses, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FlagSet EVENT_FLAG_0x006f
     VMJump L_03AE
 
 L_03A0:
     // "Gym Leader Clay uses\nGround-type Pokémon![f000]븁\u0000\nWell, just between you and me,\nGround-type Pokémon aren't good against[f000]븀\u0000\nWater-type attacks.[f000]븁\u0000\nThey also don't like Grass-\nor Ice-type attacks![f000]븁\u0000\nOh, and in this Gym, the area you\nwalk on will light up.[f000]븁\u0000\nWhere you've been is a hint\nfor where you need to go!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_GymLeaderClayUses, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_GymLeaderClayUses, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_03AE:
     VMJump L_03C2
 
 L_03B4:
     // "Every now and again, I hope you look at\nthe Quake Badge you won here and[f000]븀\u0000\nremember your battle with Clay!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_EveryNowAgainHope, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_EveryNowAgainHope, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_03C2:
     FinishAllEvents
@@ -342,9 +342,9 @@ L_04B0:
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 pressed the\nswitch on the elevator!"
-    InfoMsg DriftveilCityGym_Text_PressedSwitchElevator, 2
-    MsgWaitAdvance
-    MsgWinCloseAll
+    InfoMessage DriftveilCityGym_Text_PressedSwitchElevator, 2
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMReturn
 
 L_04C2:
@@ -440,10 +440,10 @@ Script_8:
     WordSetPlayerName 0
     SEPlay SEQ_SE_FLD_61
     // "[f000]Ā\u0001\u0000 pressed the\nswitch on the elevator!"
-    InfoMsg DriftveilCityGym_Text_PressedSwitchElevator, 2
+    InfoMessage DriftveilCityGym_Text_PressedSwitchElevator, 2
     SEWait
-    MsgWaitAdvance
-    MsgWinCloseAll
+    MessageWaitAdvance
+    MessageWindowCloseAll
     FadeOutBlack
     DriftveilGymCallFreight 1
     FadeWait
@@ -473,9 +473,9 @@ Movement_06B4:
     MoveEnd
     VMStackMul
     VMNop2
-    PokePartyGetSpecies 0, 13
+    PokemonPartyGetSpecies 0, 13
     VMHalt
-    PokePartyGetSpecies 0, 12
+    PokemonPartyGetSpecies 0, 12
     VMHalt
     .byte 0xfe
     .balign 4, 0
@@ -544,12 +544,12 @@ Script_11:
     VMJumpIf CMP_STACK, L_07C4
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 6, Movement_0744
+    ActorCommandExec 6, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_NOEL
-    ActorCmdWait
+    ActorCommandWait
     // "My Pokémon dig because they\nbelieve they're gonna find something,[f000]븀\u0000\nand they battle because they believe[f000]븀\u0000\nthey're gonna win![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonDigBecauseThey, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonDigBecauseThey, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_NOEL, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -564,9 +564,9 @@ L_07A8:
 
 L_07AA:
     // "Clay's awesome!\nHe can just tell if minerals will be there![f000]븁\u0000\nGot it? Another way to say it is\nthat Clay will be wherever[f000]븀\u0000\nthere are oodles of ores!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_ClaysAwesomeHeCan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_ClaysAwesomeHeCan, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40b9, 1
     VMJump L_07D8
 
@@ -574,9 +574,9 @@ L_07C4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Clay's awesome!\nHe can just tell if minerals will be there![f000]븁\u0000\nGot it? Another way to say it is\nthat Clay will be wherever[f000]븀\u0000\nthere are oodles of ores!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_ClaysAwesomeHeCan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_ClaysAwesomeHeCan, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_07D8:
     FinishAllEvents
@@ -585,18 +585,18 @@ L_07D8:
 
 Script_18:
     ActorsPauseAll
-    ActorCmdExec 6, Movement_0744
+    ActorCommandExec 6, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_NOEL
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
-    PlayerGetGPos 0x8023, 0x8024
+    PlayerGetGPosition 0x8023, 0x8024
     WorkCmpConst 0x8023, 5
     VMJumpIf CMP_EQ, L_0813
     VMJump L_0821
 
 L_0813:
-    ActorCmdExec 6, Movement_071C
+    ActorCommandExec 6, Movement_071C
     VMJump L_088C
 
 L_0821:
@@ -605,7 +605,7 @@ L_0821:
     VMJump L_0842
 
 L_0834:
-    ActorCmdExec 6, Movement_06B4
+    ActorCommandExec 6, Movement_06B4
     VMJump L_088C
 
 L_0842:
@@ -614,7 +614,7 @@ L_0842:
     VMJump L_0863
 
 L_0855:
-    ActorCmdExec 6, Movement_06D4
+    ActorCommandExec 6, Movement_06D4
     VMJump L_088C
 
 L_0863:
@@ -623,19 +623,19 @@ L_0863:
     VMJump L_0884
 
 L_0876:
-    ActorCmdExec 6, Movement_06F4
+    ActorCommandExec 6, Movement_06F4
     VMJump L_088C
 
 L_0884:
-    ActorCmdExec 6, Movement_0724
+    ActorCommandExec 6, Movement_0724
 
 L_088C:
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0714
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0714
+    ActorCommandWait
     // "My Pokémon dig because they\nbelieve they're gonna find something,[f000]븀\u0000\nand they battle because they believe[f000]븀\u0000\nthey're gonna win![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonDigBecauseThey, 6, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonDigBecauseThey, 6, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_NOEL, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -650,9 +650,9 @@ L_08CD:
 
 L_08CF:
     // "Clay's awesome!\nHe can just tell if minerals will be there![f000]븁\u0000\nGot it? Another way to say it is\nthat Clay will be wherever[f000]븀\u0000\nthere are oodles of ores!"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_ClaysAwesomeHeCan, 6, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_ClaysAwesomeHeCan, 6, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40b9, 1
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8023, 0
@@ -668,12 +668,12 @@ Script_12:
     VMJumpIf CMP_STACK, L_096F
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 1, Movement_0744
+    ActorCommandExec 1, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_TAVARIUS
-    ActorCmdWait
+    ActorCommandWait
     // "The one you meet when you get on this\nconveyor is none other than me![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_OneMeetWhenGet, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_OneMeetWhenGet, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_TAVARIUS, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -688,9 +688,9 @@ L_0953:
 
 L_0955:
     // "Have you used the elevator?[f000]븁\u0000\nIf you get on the elevator,\nyou can figure out where you[f000]븀\u0000\nhaven't been, right?"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveUsedElevatorIf, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveUsedElevatorIf, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40ba, 1
     VMJump L_0983
 
@@ -698,9 +698,9 @@ L_096F:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Have you used the elevator?[f000]븁\u0000\nIf you get on the elevator,\nyou can figure out where you[f000]븀\u0000\nhaven't been, right?"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveUsedElevatorIf, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveUsedElevatorIf, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0983:
     FinishAllEvents
@@ -709,30 +709,30 @@ L_0983:
 
 Script_19:
     ActorsPauseAll
-    ActorCmdExec 1, Movement_0744
+    ActorCommandExec 1, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_TAVARIUS
-    ActorCmdWait
+    ActorCommandWait
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
-    PlayerGetGPos 0x8025, 0x8026
+    PlayerGetGPosition 0x8025, 0x8026
     WorkCmpConst 0x8026, 61
     VMJumpIf CMP_EQ, L_09BE
     VMJump L_09CC
 
 L_09BE:
-    ActorCmdExec 1, Movement_06AC
+    ActorCommandExec 1, Movement_06AC
     VMJump L_09D4
 
 L_09CC:
-    ActorCmdExec 1, Movement_0724
+    ActorCommandExec 1, Movement_0724
 
 L_09D4:
-    ActorCmdWait
-    ActorCmdExec 255, Movement_070C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_070C
+    ActorCommandWait
     // "The one you meet when you get on this\nconveyor is none other than me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_OneMeetWhenGet, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_OneMeetWhenGet, 1, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_TAVARIUS, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -747,9 +747,9 @@ L_0A15:
 
 L_0A17:
     // "Have you used the elevator?[f000]븁\u0000\nIf you get on the elevator,\nyou can figure out where you[f000]븀\u0000\nhaven't been, right?"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveUsedElevatorIf, 1, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveUsedElevatorIf, 1, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40ba, 1
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8025, 0
@@ -765,12 +765,12 @@ Script_13:
     VMJumpIf CMP_STACK, L_0AB7
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 2, Movement_0744
+    ActorCommandExec 2, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_TIBOR
-    ActorCmdWait
+    ActorCommandWait
     // "I have a riddle for you!\nDo you know what is distant but close?[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveRiddleKnowWhat, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveRiddleKnowWhat, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_TIBOR, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -785,9 +785,9 @@ L_0A9B:
 
 L_0A9D:
     // "Something distant but close...[f000]븁\u0000\nI'm talking about Clay, who is near here\nbut is rather reserved.[f000]븁\u0000\nSorry... I think you were expecting\nsomething more interesting!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_SomethingDistantButClose, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_SomethingDistantButClose, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40bb, 1
     VMJump L_0ACB
 
@@ -795,9 +795,9 @@ L_0AB7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Something distant but close...[f000]븁\u0000\nI'm talking about Clay, who is near here\nbut is rather reserved.[f000]븁\u0000\nSorry... I think you were expecting\nsomething more interesting!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_SomethingDistantButClose, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_SomethingDistantButClose, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0ACB:
     FinishAllEvents
@@ -806,14 +806,14 @@ L_0ACB:
 
 Script_20:
     ActorsPauseAll
-    ActorCmdExec 2, Movement_0744
+    ActorCommandExec 2, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_TIBOR
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0704
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0704
+    ActorCommandWait
     // "I have a riddle for you!\nDo you know what is distant but close?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveRiddleKnowWhat, 2, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveRiddleKnowWhat, 2, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_TIBOR, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -828,9 +828,9 @@ L_0B20:
 
 L_0B22:
     // "Something distant but close...[f000]븁\u0000\nI'm talking about Clay, who is near here\nbut is rather reserved.[f000]븁\u0000\nSorry... I think you were expecting\nsomething more interesting!"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_SomethingDistantButClose, 2, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_SomethingDistantButClose, 2, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40bb, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -844,12 +844,12 @@ Script_14:
     VMJumpIf CMP_STACK, L_0BB6
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 3, Movement_0744
+    ActorCommandExec 3, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_NIEL
-    ActorCmdWait
+    ActorCommandWait
     // "Just because you work hard doesn't\nmean you're gonna get what you want![f000]븁\u0000\nBut if you don't work hard,\nthere are many things you can't do.[f000]븁\u0000\nLet me show you how tough\nmy hard work has made me![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_JustBecauseWorkHard, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_JustBecauseWorkHard, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_NIEL, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -864,9 +864,9 @@ L_0B9A:
 
 L_0B9C:
     // "Driftveil City's Pokémon Gym is soaked in\nthe sweat and tears of the Pokémon that[f000]븀\u0000\nworked so hard to dig it out of the rock.[f000]븀\u0000\nSo...well...it smells kinda funny!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_DriftveilCitysPokemonGym, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DriftveilCitysPokemonGym, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40bc, 1
     VMJump L_0BCA
 
@@ -874,9 +874,9 @@ L_0BB6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Driftveil City's Pokémon Gym is soaked in\nthe sweat and tears of the Pokémon that[f000]븀\u0000\nworked so hard to dig it out of the rock.[f000]븀\u0000\nSo...well...it smells kinda funny!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_DriftveilCitysPokemonGym, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DriftveilCitysPokemonGym, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0BCA:
     FinishAllEvents
@@ -885,14 +885,14 @@ L_0BCA:
 
 Script_21:
     ActorsPauseAll
-    ActorCmdExec 3, Movement_0744
+    ActorCommandExec 3, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_NIEL
-    ActorCmdWait
-    ActorCmdExec 3, Movement_06F4
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 3, Movement_06F4
+    ActorCommandWait
     // "Just because you work hard doesn't\nmean you're gonna get what you want![f000]븁\u0000\nBut if you don't work hard,\nthere are many things you can't do.[f000]븁\u0000\nLet me show you how tough\nmy hard work has made me![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_JustBecauseWorkHard, 3, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_JustBecauseWorkHard, 3, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_NIEL, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -907,9 +907,9 @@ L_0C1F:
 
 L_0C21:
     // "Driftveil City's Pokémon Gym is soaked in\nthe sweat and tears of the Pokémon that[f000]븀\u0000\nworked so hard to dig it out of the rock.[f000]븀\u0000\nSo...well...it smells kinda funny!"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_DriftveilCitysPokemonGym, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DriftveilCitysPokemonGym, 3, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40bc, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -923,12 +923,12 @@ Script_15:
     VMJumpIf CMP_STACK, L_0CB5
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 4, Movement_0744
+    ActorCommandExec 4, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_PASQUAL
-    ActorCmdWait
+    ActorCommandWait
     // "Me and my Pokémon are\nprofessional tunnelers![f000]븁\u0000\nMy Pokémon can't be outdug\nor outburrowed! We have no rival![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonProfessionalTunnelersPokemon, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonProfessionalTunnelersPokemon, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_PASQUAL, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -943,9 +943,9 @@ L_0C99:
 
 L_0C9B:
     // "Drilbur and Excadrill know the move\nDrill Run![f000]븁\u0000\nWhen I order them to use that move,\nI get all wound up!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_DrilburExcadrillKnowMove, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DrilburExcadrillKnowMove, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40bd, 1
     VMJump L_0CC9
 
@@ -953,9 +953,9 @@ L_0CB5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Drilbur and Excadrill know the move\nDrill Run![f000]븁\u0000\nWhen I order them to use that move,\nI get all wound up!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_DrilburExcadrillKnowMove, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DrilburExcadrillKnowMove, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0CC9:
     FinishAllEvents
@@ -964,14 +964,14 @@ L_0CC9:
 
 Script_22:
     ActorsPauseAll
-    ActorCmdExec 4, Movement_0744
+    ActorCommandExec 4, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_PASQUAL
-    ActorCmdWait
-    ActorCmdExec 255, Movement_070C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_070C
+    ActorCommandWait
     // "Me and my Pokémon are\nprofessional tunnelers![f000]븁\u0000\nMy Pokémon can't be outdug\nor outburrowed! We have no rival![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonProfessionalTunnelersPokemon, 4, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonProfessionalTunnelersPokemon, 4, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_PASQUAL, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -986,9 +986,9 @@ L_0D1E:
 
 L_0D20:
     // "Drilbur and Excadrill know the move\nDrill Run![f000]븁\u0000\nWhen I order them to use that move,\nI get all wound up!"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_DrilburExcadrillKnowMove, 4, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DrilburExcadrillKnowMove, 4, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40bd, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -1002,12 +1002,12 @@ Script_16:
     VMJumpIf CMP_STACK, L_0DB4
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 5, Movement_0744
+    ActorCommandExec 5, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_MAYNARD
-    ActorCmdWait
+    ActorCommandWait
     // "Here in the darkness...[f000]븁\u0000\nI proceeded step by step\nwhile feeling my Pokémon's every breath![f000]븁\u0000\nI'll show you the power of the bonds\nmy Pokémon and I built in this way![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_HereDarknessProceededStep, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HereDarknessProceededStep, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_MAYNARD, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1022,9 +1022,9 @@ L_0D98:
 
 L_0D9A:
     // "Isn't darkness great?[f000]븁\u0000\nIt's the space of dreams where\nyou don't know what's even there!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_IsntDarknessGreatIts, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_IsntDarknessGreatIts, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40be, 1
     VMJump L_0DC8
 
@@ -1032,9 +1032,9 @@ L_0DB4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Isn't darkness great?[f000]븁\u0000\nIt's the space of dreams where\nyou don't know what's even there!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_IsntDarknessGreatIts, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_IsntDarknessGreatIts, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0DC8:
     FinishAllEvents
@@ -1043,14 +1043,14 @@ L_0DC8:
 
 Script_23:
     ActorsPauseAll
-    ActorCmdExec 5, Movement_0744
+    ActorCommandExec 5, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_MAYNARD
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0704
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0704
+    ActorCommandWait
     // "Here in the darkness...[f000]븁\u0000\nI proceeded step by step\nwhile feeling my Pokémon's every breath![f000]븁\u0000\nI'll show you the power of the bonds\nmy Pokémon and I built in this way![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_HereDarknessProceededStep, 5, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HereDarknessProceededStep, 5, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_MAYNARD, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1065,9 +1065,9 @@ L_0E1D:
 
 L_0E1F:
     // "Isn't darkness great?[f000]븁\u0000\nIt's the space of dreams where\nyou don't know what's even there!"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_IsntDarknessGreatIts, 5, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_IsntDarknessGreatIts, 5, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40be, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -1081,12 +1081,12 @@ Script_17:
     VMJumpIf CMP_STACK, L_0EB3
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCmdExec 8, Movement_0744
+    ActorCommandExec 8, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_FRIEDRICH
-    ActorCmdWait
+    ActorCommandWait
     // "When I say dig,\nyou say, “How low?\"[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_WhenSayDigSay, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_WhenSayDigSay, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_FRIEDRICH, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1101,9 +1101,9 @@ L_0E97:
 
 L_0E99:
     // "Life is filled with pitfalls!\nIf you fall in, do your best to crawl out!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_LifeFilledPitfallsIf, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_LifeFilledPitfallsIf, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40bf, 1
     VMJump L_0EC7
 
@@ -1111,9 +1111,9 @@ L_0EB3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Life is filled with pitfalls!\nIf you fall in, do your best to crawl out!"
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_LifeFilledPitfallsIf, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_LifeFilledPitfallsIf, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
 
 L_0EC7:
     FinishAllEvents
@@ -1122,14 +1122,14 @@ L_0EC7:
 
 Script_24:
     ActorsPauseAll
-    ActorCmdExec 8, Movement_0744
+    ActorCommandExec 8, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_FRIEDRICH
-    ActorCmdWait
-    ActorCmdExec 8, Movement_06FC
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 8, Movement_06FC
+    ActorCommandWait
     // "When I say dig,\nyou say, “How low?\"[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_WhenSayDigSay, 8, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_WhenSayDigSay, 8, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_WORKER_FRIEDRICH, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -1144,9 +1144,9 @@ L_0F1C:
 
 L_0F1E:
     // "Life is filled with pitfalls!\nIf you fall in, do your best to crawl out!"
-    ActorMsg MSGFILE_SCRIPT, DriftveilCityGym_Text_LifeFilledPitfallsIf, 8, 0, 0
+    ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_LifeFilledPitfallsIf, 8, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40bf, 1
     FinishAllEvents
     ActorsUnpauseAll

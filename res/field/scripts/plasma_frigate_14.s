@@ -10,9 +10,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "This Pokémon... I feel sorry for it\nbecause it's been left alone.[f000]븁\u0000\nWhat should I do? Should I ask the guys\nin Driftveil City to take care of it...?"
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate14_Text_PokemonFeelSorryBecause, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate14_Text_PokemonFeelSorryBecause, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -23,10 +23,10 @@ Script_2:
     ActorSetEyeToEye
     PVPlay 505, 0
     // "Squuu..."
-    ParentActorMsg MSGFILE_SCRIPT, PlasmaFrigate14_Text_Squuu, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate14_Text_Squuu, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -24,7 +24,7 @@ L_0048:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0074
     // "Good job![f000]븁\u0000\nIt was a musical with some very\nexciting moments![f000]븁\u0000\nBy the way, I received comments for you\nfrom the audience.[f000]븁\u0000\nI am quite pleased.\nI will give them to you in order.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_GoodJobMusicalSome, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_GoodJobMusicalSome, 3, 0, 0
     VMJump L_00D1
 
 L_0074:
@@ -34,7 +34,7 @@ L_0074:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00A0
     // "Good job!\nThe Pokémon were in total sync![f000]븁\u0000\nIt was the best musical ever! I am the\nowner, but even I was greatly moved.[f000]븁\u0000\nSince it's the best musical ever seen,\nwe have received many comments from[f000]븀\u0000\nthe audience![f000]븁\u0000\nThere are comments for everyone,\nso let me give them to you in order![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_GoodJobPokemonWere, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_GoodJobPokemonWere, 3, 0, 0
     VMJump L_00D1
 
 L_00A0:
@@ -43,15 +43,15 @@ L_00A0:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00C5
     // "Hmmm... Good job!\nIt was a great musical![f000]븁\u0000\nIn fact, I've received comments for you\nfrom the audience![f000]븁\u0000\nI am really pleased.\nI will give them to you in order![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_HmmmGoodJobGreat, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_HmmmGoodJobGreat, 3, 0, 0
     VMJump L_00D1
 
 L_00C5:
     // "Good job!\nIt was quite an interesting musical![f000]븁\u0000\nI've received comments for you\nfrom the audience![f000]븁\u0000\nWell, I am so pleased.\nI will give them to you in order![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_GoodJobQuiteInteresting, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_GoodJobQuiteInteresting, 3, 0, 0
 
 L_00D1:
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_00D5:
@@ -65,7 +65,7 @@ L_00E8:
     VMJump L_0109
 
 L_00FB:
-    ActorCmdExec 3, Movement_0BBC
+    ActorCommandExec 3, Movement_0BBC
     VMJump L_016C
 
 L_0109:
@@ -74,7 +74,7 @@ L_0109:
     VMJump L_012A
 
 L_011C:
-    ActorCmdExec 3, Movement_0BCC
+    ActorCommandExec 3, Movement_0BCC
     VMJump L_016C
 
 L_012A:
@@ -83,7 +83,7 @@ L_012A:
     VMJump L_014B
 
 L_013D:
-    ActorCmdExec 3, Movement_0BDC
+    ActorCommandExec 3, Movement_0BDC
     VMJump L_016C
 
 L_014B:
@@ -92,7 +92,7 @@ L_014B:
     VMJump L_016C
 
 L_015E:
-    ActorCmdExec 3, Movement_0B6C
+    ActorCommandExec 3, Movement_0B6C
     VMJump L_016C
 
 L_016C:
@@ -109,7 +109,7 @@ L_0185:
     VMJump L_01A6
 
 L_0198:
-    ActorCmdExec 3, Movement_0BEC
+    ActorCommandExec 3, Movement_0BEC
     VMJump L_0209
 
 L_01A6:
@@ -118,7 +118,7 @@ L_01A6:
     VMJump L_01C7
 
 L_01B9:
-    ActorCmdExec 3, Movement_0BBC
+    ActorCommandExec 3, Movement_0BBC
     VMJump L_0209
 
 L_01C7:
@@ -127,7 +127,7 @@ L_01C7:
     VMJump L_01E8
 
 L_01DA:
-    ActorCmdExec 3, Movement_0BCC
+    ActorCommandExec 3, Movement_0BCC
     VMJump L_0209
 
 L_01E8:
@@ -136,7 +136,7 @@ L_01E8:
     VMJump L_0209
 
 L_01FB:
-    ActorCmdExec 3, Movement_0B80
+    ActorCommandExec 3, Movement_0B80
     VMJump L_0209
 
 L_0209:
@@ -153,7 +153,7 @@ L_0222:
     VMJump L_0243
 
 L_0235:
-    ActorCmdExec 3, Movement_0BFC
+    ActorCommandExec 3, Movement_0BFC
     VMJump L_02A6
 
 L_0243:
@@ -162,7 +162,7 @@ L_0243:
     VMJump L_0264
 
 L_0256:
-    ActorCmdExec 3, Movement_0BEC
+    ActorCommandExec 3, Movement_0BEC
     VMJump L_02A6
 
 L_0264:
@@ -171,7 +171,7 @@ L_0264:
     VMJump L_0285
 
 L_0277:
-    ActorCmdExec 3, Movement_0BBC
+    ActorCommandExec 3, Movement_0BBC
     VMJump L_02A6
 
 L_0285:
@@ -180,7 +180,7 @@ L_0285:
     VMJump L_02A6
 
 L_0298:
-    ActorCmdExec 3, Movement_0B94
+    ActorCommandExec 3, Movement_0B94
     VMJump L_02A6
 
 L_02A6:
@@ -197,7 +197,7 @@ L_02BF:
     VMJump L_02E0
 
 L_02D2:
-    ActorCmdExec 3, Movement_0C0C
+    ActorCommandExec 3, Movement_0C0C
     VMJump L_0343
 
 L_02E0:
@@ -206,7 +206,7 @@ L_02E0:
     VMJump L_0301
 
 L_02F3:
-    ActorCmdExec 3, Movement_0BFC
+    ActorCommandExec 3, Movement_0BFC
     VMJump L_0343
 
 L_0301:
@@ -215,7 +215,7 @@ L_0301:
     VMJump L_0322
 
 L_0314:
-    ActorCmdExec 3, Movement_0BEC
+    ActorCommandExec 3, Movement_0BEC
     VMJump L_0343
 
 L_0322:
@@ -224,7 +224,7 @@ L_0322:
     VMJump L_0343
 
 L_0335:
-    ActorCmdExec 3, Movement_0BA8
+    ActorCommandExec 3, Movement_0BA8
     VMJump L_0343
 
 L_0343:
@@ -241,7 +241,7 @@ L_035C:
     VMJump L_037D
 
 L_036F:
-    ActorCmdExec 3, Movement_0B1C
+    ActorCommandExec 3, Movement_0B1C
     VMJump L_03E0
 
 L_037D:
@@ -250,7 +250,7 @@ L_037D:
     VMJump L_039E
 
 L_0390:
-    ActorCmdExec 3, Movement_0B30
+    ActorCommandExec 3, Movement_0B30
     VMJump L_03E0
 
 L_039E:
@@ -259,7 +259,7 @@ L_039E:
     VMJump L_03BF
 
 L_03B1:
-    ActorCmdExec 3, Movement_0B44
+    ActorCommandExec 3, Movement_0B44
     VMJump L_03E0
 
 L_03BF:
@@ -268,14 +268,14 @@ L_03BF:
     VMJump L_03E0
 
 L_03D2:
-    ActorCmdExec 3, Movement_0B58
+    ActorCommandExec 3, Movement_0B58
     VMJump L_03E0
 
 L_03E0:
     VMJump L_03E6
 
 L_03E6:
-    ActorCmdWait
+    ActorCommandWait
     VMReturn
 
 L_03EA:
@@ -290,12 +290,12 @@ L_03EA:
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0438
     // "[f000]Ā\u0001\u0000's Dress Up performance\nwas very [f000]ģ\u0001\u0001![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_SDressUpPerformance, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_SDressUpPerformance, 3, 0, 0
     VMJump L_0444
 
 L_0438:
     // "[f000]Ā\u0001\u0000's Dress Up performance\nwas very distinctive![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_SDressUpPerformance_2, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_SDressUpPerformance_2, 3, 0, 0
 
 L_0444:
     MusicalGetInfo 33, 0x8024, 0x8022
@@ -306,7 +306,7 @@ L_0444:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0480
     // "In this musical, it's not an\noverstatement to say that [f000]Ā\u0001\u0000's[f000]븀\u0000\nPokémon was the lead role.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_MusicalItsNotOverstatement, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_MusicalItsNotOverstatement, 3, 0, 0
     VMJump L_0520
 
 L_0480:
@@ -315,7 +315,7 @@ L_0480:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_04A5
     // "The Pokémon used Props to convey such\nabundant expression, just as if they[f000]븀\u0000\nwere actors![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_PokemonUsedPropsConvey, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_PokemonUsedPropsConvey, 3, 0, 0
     VMJump L_0520
 
 L_04A5:
@@ -324,7 +324,7 @@ L_04A5:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_04CA
     // "Watching your Pokémon's sharp moves,\nI also felt [f000]ģ\u0001\u0001![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_WatchingPokemonsSharpMoves, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_WatchingPokemonsSharpMoves, 3, 0, 0
     VMJump L_0520
 
 L_04CA:
@@ -333,7 +333,7 @@ L_04CA:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_04EF
     // "Your Pokémon played its role very well.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_PokemonPlayedItsRole, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_PokemonPlayedItsRole, 3, 0, 0
     VMJump L_0520
 
 L_04EF:
@@ -342,15 +342,15 @@ L_04EF:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0514
     // "It looked like your Pokémon was making an\neffort to live up to your expectations.[f000]븁\u0000\nI will support your Pokémon on the side![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_LookedLikePokemonMaking, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_LookedLikePokemonMaking, 3, 0, 0
     VMJump L_0520
 
 L_0514:
     // "It was not highly noticeable...\nBut I liked it! Keep it up![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_NotHighlyNoticeableBut, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_NotHighlyNoticeableBut, 3, 0, 0
 
 L_0520:
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 Script_1:
@@ -386,45 +386,45 @@ Script_3:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05C8
-    MsgSetAutoscrolls 1
+    MessageSetAutoscrolls 1
 
 L_05C8:
     MusicalGetInfo 36, 0, 0x8023
     WordSetMusicalInfo 2, 0, 0
     WordSetMusicalInfo 3, 1, 0x8023
     // "Welcome to the musical!\nI'm very pleased with your participation![f000]븁\u0000\nParticipants for this musical are:[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_WelcomeMusicalImVery, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_WelcomeMusicalImVery, 3, 0, 0
     MusicalComm 14, 111, 0, 0
     WordSetMusicalInfo 6, 2, 0
     WordSetMusicalInfo 5, 3, 0
     // "[f000]Ā\u0001\u0003 will participate\nwith [f000]ā\u0001\u0002![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_WillParticipate, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_WillParticipate, 3, 0, 0
     MusicalComm 14, 112, 0, 0
     WordSetMusicalInfo 6, 2, 1
     WordSetMusicalInfo 5, 3, 1
     // "[f000]Ā\u0001\u0003 will participate\nwith [f000]ā\u0001\u0002![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_WillParticipate, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_WillParticipate, 3, 0, 0
     MusicalComm 14, 113, 0, 0
     WordSetMusicalInfo 6, 2, 2
     WordSetMusicalInfo 5, 3, 2
     // "[f000]Ā\u0001\u0003 will participate\nwith [f000]ā\u0001\u0002![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_WillParticipate, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_WillParticipate, 3, 0, 0
     MusicalComm 14, 114, 0, 0
     WordSetMusicalInfo 6, 2, 3
     WordSetMusicalInfo 5, 3, 3
     // "[f000]Ā\u0001\u0003 will participate\nwith [f000]ā\u0001\u0002![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_WillParticipate, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_WillParticipate, 3, 0, 0
     MusicalComm 14, 115, 0, 0
     // "And the show you'll be performing\nis [f000]Ģ\u0001\u0000.[f000]븁\u0000\nThat is a popular show\namong [f000]ĳ\u0001\u0001.[f000]븁\u0000\nWell, without further ado...\nLet's play Dress Up![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_ShowYoullPerformingPopular, 2, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_ShowYoullPerformingPopular, 2, 0, 0
+    ActorMessageClose
     MusicalComm 14, 11, 0, 0
     MusicalComm 20, 0, 0, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06B2
-    MsgSetAutoscrolls 0
+    MessageSetAutoscrolls 0
 
 L_06B2:
     FadeOutBlackQ
@@ -447,12 +447,12 @@ Script_4:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0703
-    MsgSetAutoscrolls 1
+    MessageSetAutoscrolls 1
 
 L_0703:
     // "I guess everyone is ready.\nLet's go up on stage![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_GuessEveryoneReadyLets, 3, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_GuessEveryoneReadyLets, 3, 0, 0
+    ActorMessageClose
     MusicalComm 17, 0, 0, 0
     FadeOutBlackQ
     FadeWait
@@ -462,7 +462,7 @@ L_0703:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0742
-    MsgSetAutoscrolls 0
+    MessageSetAutoscrolls 0
 
 L_0742:
     FinishAllEvents
@@ -483,7 +483,7 @@ Script_5:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0793
-    MsgSetAutoscrolls 1
+    MessageSetAutoscrolls 1
 
 L_0793:
     MusicalComm 14, 12, 0, 0
@@ -520,9 +520,9 @@ L_0813:
     WorkSetConst 0x8024, 5
     VMCall L_00D5
     // "Thank you very much for participating in\nthe musical today![f000]븁\u0000\nPlease join another musical again!\nHave a great day![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, MusicalTheater2_Text_ThankVeryMuchParticipating, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, MusicalTheater2_Text_ThankVeryMuchParticipating, 3, 0, 0
     MusicalComm 20, 0, 0, 0x8010
-    ActorMsgClose
+    ActorMessageClose
     MusicalComm 14, 142, 0, 0
     WorkSetConst 0x8029, 0
     MusicalGetAudienceGift 0, 0, 0x8029
@@ -663,7 +663,7 @@ L_0A0C:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A33
-    MsgSetAutoscrolls 0
+    MessageSetAutoscrolls 0
 
 L_0A33:
     FinishAllEvents
@@ -681,7 +681,7 @@ L_0A33:
     VMNop2
     VMStackAdd
     VMNop2
-    PokePartyGetSpecies 0, 0
+    PokemonPartyGetSpecies 0, 0
     VMNop2
     VMStackAdd
     VMStackPush 3
@@ -691,7 +691,7 @@ L_0A33:
     VMNop2
     VMStackAdd
     VMNop2
-    PokePartyGetSpecies 0, 0
+    PokemonPartyGetSpecies 0, 0
     VMNop2
     VMStackAdd
     VMStackPush 3
@@ -701,7 +701,7 @@ L_0A33:
     VMNop2
     VMStackAdd
     VMNop2
-    PokePartyGetSpecies 0, 0
+    PokemonPartyGetSpecies 0, 0
     VMNop2
     VMStackAdd
     VMStackPush 3
@@ -712,7 +712,7 @@ L_0A33:
     VMNop2
     VMStackAdd
     VMNop2
-    PokePartyGetSpecies 0, 1
+    PokemonPartyGetSpecies 0, 1
     VMNop2
     VMStackSub
     VMNop2

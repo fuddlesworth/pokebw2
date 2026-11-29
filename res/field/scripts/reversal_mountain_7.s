@@ -13,8 +13,8 @@ Script_1:
     WordSetPlayerName 0
     VMCall L_0138
     // "Oh! Undella Town is right through here!\nI want to keep looking around a bit more.[f000]븁\u0000\nWhat do you want to do?\nShould we say bye for now?"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain7_Text_OhUndellaTownRight, 254, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain7_Text_OhUndellaTownRight, 254, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -24,26 +24,26 @@ Script_1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_006F
     // "OK, then! I want to do a little more\nresearch about Heatran anyway![f000]븁\u0000\nThank you for coming with me!\nBe careful on the rest of your journey![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain7_Text_OkThenWantLittle, 254, 0, 0
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain7_Text_OkThenWantLittle, 254, 0, 0
     VMJump L_007B
 
 L_006F:
     // "OK, then![f000]븁\u0000\nI want to do a little more research\nabout where Heatran might be![f000]븁\u0000\nThank you for coming with me!\nBe careful on the rest of your journey![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain7_Text_OkThenWantLittle_2, 254, 0, 0
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain7_Text_OkThenWantLittle_2, 254, 0, 0
 
 L_007B:
-    MsgWinCloseAll
+    MessageWindowCloseAll
     ActorWalkRoute 254, 25, 15, 1, 8, 0
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00AE
     VMSleep 16
-    ActorCmdExec 255, Movement_0224
+    ActorCommandExec 255, Movement_0224
 
 L_00AE:
-    ActorCmdWait
+    ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 2
@@ -62,11 +62,11 @@ L_00AE:
 
 L_00F8:
     // "OK! Then, let's look around a bit more![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain7_Text_OkThenLetsLook, 254, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain7_Text_OkThenLetsLook, 254, 0, 0
+    MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCmdExec 255, Movement_01FC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_01FC
+    ActorCommandWait
     ActorPairSetMoveEnable 0
 
 L_0116:
@@ -79,22 +79,22 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Reversal Mountain... I wonder...\nCould a Magma Stone be in there?[f000]븁\u0000\nHave you heard of it?\nThey say a Magma Stone was found[f000]븀\u0000\nin a volcano in the distant Sinnoh region.[f000]븁\u0000\nApparently, it had something\nto do with Heatran!"
-    ParentActorMsg MSGFILE_SCRIPT, ReversalMountain7_Text_ReversalMountainWonderCould, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ReversalMountain7_Text_ReversalMountainWonderCould, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 L_0138:
-    PlayerGetDir 0x8020
+    PlayerGetDirection 0x8020
     WorkCmpConst 0x8020, 2
     VMJumpIf CMP_EQ, L_014F
     VMJump L_0165
 
 L_014F:
-    ActorCmdExec 255, Movement_023C
-    ActorCmdExec 254, Movement_0214
+    ActorCommandExec 255, Movement_023C
+    ActorCommandExec 254, Movement_0214
     VMJump L_01E0
 
 L_0165:
@@ -103,8 +103,8 @@ L_0165:
     VMJump L_018E
 
 L_0178:
-    ActorCmdExec 255, Movement_0234
-    ActorCmdExec 254, Movement_021C
+    ActorCommandExec 255, Movement_0234
+    ActorCommandExec 254, Movement_021C
     VMJump L_01E0
 
 L_018E:
@@ -113,8 +113,8 @@ L_018E:
     VMJump L_01B7
 
 L_01A1:
-    ActorCmdExec 255, Movement_022C
-    ActorCmdExec 254, Movement_0204
+    ActorCommandExec 255, Movement_022C
+    ActorCommandExec 254, Movement_0204
     VMJump L_01E0
 
 L_01B7:
@@ -123,12 +123,12 @@ L_01B7:
     VMJump L_01E0
 
 L_01CA:
-    ActorCmdExec 255, Movement_0224
-    ActorCmdExec 254, Movement_020C
+    ActorCommandExec 255, Movement_0224
+    ActorCommandExec 254, Movement_020C
     VMJump L_01E0
 
 L_01E0:
-    ActorCmdWait
+    ActorCommandWait
     VMReturn
     Move 13, 1
     MoveEnd

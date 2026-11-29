@@ -10,9 +10,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Welcome to the Driftveil Chateau Hotel.\nWe're currently all booked up,[f000]븀\u0000\nbut feel free to enjoy the ambiance."
-    ParentActorMsg MSGFILE_SCRIPT, DriftveilCity2_Text_WelcomeDriftveilChateauHotel, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, DriftveilCity2_Text_WelcomeDriftveilChateauHotel, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -25,9 +25,9 @@ Script_2:
     WorkAdd 0x8020, EVENT_WORK_0x400b
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ParentActorMsg MSGFILE_SCRIPT, 0x8020, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8020, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     WorkSetConst 0x8020, 0
     FinishAllEvents
     ActorsUnpauseAll

@@ -134,12 +134,12 @@ typedef struct {
     u16 spareCount;
     u16 offsetMain;
     u16 offsetSub;
-} CellActorResourceMan;
+} CellActorResourceManager;
 
 typedef struct {
     NNSG2dOamManagerInstance man;
     BOOL active;
-} CellActorOamMan;
+} CellActorOamManager;
 
 struct CellActorRenderer {
     NNSG2dRendererInstance renderer;
@@ -157,7 +157,7 @@ typedef struct {
 } CellActorTransfer;
 
 struct CellActorSystem {
-    CellActorOamMan oamMans[2];
+    CellActorOamManager oamMans[2];
     CellActorRenderer renderer;
     CellActorTransfer transfer;
     // What the OAMs' palettes are offset or set to, which the renderers set for each actor they draw
@@ -166,7 +166,7 @@ struct CellActorSystem {
     BOOL updating;
     BOOL oamReady;
     CellActorUnit *units;
-    CellActorResourceMan res;
+    CellActorResourceManager res;
 };
 
 struct CellActorUnit {

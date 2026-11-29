@@ -11,9 +11,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "We moved here because I heard\nthis place would be developed more..."
-    ParentActorMsg MSGFILE_SCRIPT, Route44_Text_WeMovedHereBecause, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route44_Text_WeMovedHereBecause, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -23,9 +23,9 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Since construction won't be finished,\nguys like them hang around!"
-    ParentActorMsg MSGFILE_SCRIPT, Route44_Text_SinceConstructionWontFinished, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route44_Text_SinceConstructionWontFinished, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -35,9 +35,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I love this place![f000]븁\u0000\nIt's very convenient, because it's\nclose to both Castelia and Nimbasa!"
-    ParentActorMsg MSGFILE_SCRIPT, Route44_Text_LovePlaceItsVery, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Route44_Text_LovePlaceItsVery, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

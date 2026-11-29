@@ -10,35 +10,35 @@ Script_1:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x98000, 0, 0x98000, 30
     EvCameraWait
-    MultiMsg 0, 8, 6, 1
+    MultiMessage 0, 8, 6, 1
     VMSleep 60
-    MsgWinCloseNo 1
-    MultiMsg 1, 18, 13, 2
+    MessageWindowCloseNumber 1
+    MultiMessage 1, 18, 13, 2
     VMSleep 60
-    MsgWinCloseNo 2
+    MessageWindowCloseNumber 2
     VMSleep 30
-    ActorCmdExec 0, Movement_00E4
-    ActorCmdWait
+    ActorCommandExec 0, Movement_00E4
+    ActorCommandWait
     VMSleep 30
-    ActorCmdExec 0, Movement_00FC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_00FC
+    ActorCommandWait
     // "Eeek![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VillageBridge9_Text_Eeek, 0, 1, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VillageBridge9_Text_Eeek, 0, 1, 0
+    MessageWindowCloseAll
     EvCameraReturn 20
     ActorWalkRoute 0, 14, 9, 1, 4, 0
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCmdExec 0, Movement_00EC
-    ActorCmdWait
+    ActorCommandExec 0, Movement_00EC
+    ActorCommandWait
     // "I'm practicing.\nGet out!![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VillageBridge9_Text_ImPracticingGetOut, 0, 1, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_00F4
-    ActorCmdExec 255, Movement_00F4
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VillageBridge9_Text_ImPracticingGetOut, 0, 1, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_00F4
+    ActorCommandExec 255, Movement_00F4
+    ActorCommandWait
     MapChangeWarp ZONE_VILLAGE_BRIDGE, 31, 39, 3
     FlagSet EVENT_FLAG_0x01d2
     FinishAllEvents

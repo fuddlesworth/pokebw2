@@ -10,144 +10,144 @@ Script_1:
     EvCameraUnbind
     EvCameraMoveTo 9694, 0, 0xecf12, 0x68000, 0x5d007, 0x38000, 1
     EvCameraWait
-    ActorCmdExec 255, Movement_03B8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_03B8
+    ActorCommandWait
     FadeInBlackQ
     EvCameraReturn 60
     EvCameraWait
     FadeWait
-    MultiMsg 0, 8, 5, 1
+    MultiMessage 0, 8, 5, 1
     VMSleep 25
-    MultiMsg 1, 19, 14, 2
+    MultiMessage 1, 19, 14, 2
     VMSleep 25
-    MsgWinCloseNo 1
+    MessageWindowCloseNumber 1
     VMSleep 10
-    MsgWinCloseNo 2
+    MessageWindowCloseNumber 2
     VMSleep 40
-    MultiMsg 2, 8, 5, 3
+    MultiMessage 2, 8, 5, 3
     VMSleep 25
-    MultiMsg 3, 19, 14, 4
+    MultiMessage 3, 19, 14, 4
     VMSleep 25
-    MsgWinCloseNo 3
+    MessageWindowCloseNumber 3
     VMSleep 10
-    MsgWinCloseNo 4
+    MessageWindowCloseNumber 4
     VMSleep 40
-    MultiMsg 4, 8, 5, 5
+    MultiMessage 4, 8, 5, 5
     VMSleep 40
-    MsgWinCloseNo 5
+    MessageWindowCloseNumber 5
     VMSleep 50
     // "Sensei!\nYou called?[f000]븁\u0000"
-    ScreamMsg FloccesyTown5_Text_SenseiCalled, 0
-    InfoMsgClose
-    ActorCmdExec 0, Movement_0360
+    ScreamMessage FloccesyTown5_Text_SenseiCalled, 0
+    InfoMessageClose
+    ActorCommandExec 0, Movement_0360
     VMSleep 10
-    ActorCmdExec 1, Movement_0360
-    ActorCmdWait
-    ActorCmdExec 2, Movement_03D8
+    ActorCommandExec 1, Movement_0360
+    ActorCommandWait
+    ActorCommandExec 2, Movement_03D8
     // "Alder: You're looking well![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_AlderYoureLookingWell, 0, 0, 0
-    ActorCmdWait
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_AlderYoureLookingWell, 0, 0, 0
+    ActorCommandWait
+    MessageWindowCloseAll
     VMSleep 20
-    ActorCmdExec 2, Movement_03E0
+    ActorCommandExec 2, Movement_03E0
     VMSleep 20
-    ActorCmdExec 0, Movement_0370
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0370
+    ActorCommandWait
     // "Marshal: Hey, I heard you're\ngoing back to acting![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalHeyHeardYoure, 2, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalHeyHeardYoure, 2, 0, 0
+    MessageWindowCloseAll
     // "Brycen: Indeed![f000]븁\u0000\nTeam Plasma's actions\nstirred the hearts of the public.[f000]븁\u0000\nPeople even worry about\nhow to interact with Pokémon.[f000]븁\u0000\nOf course, it's good to think\nabout that relationship, but still...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_BrycenIndeedTeamPlasmas, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_0368
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_BrycenIndeedTeamPlasmas, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_0368
     VMSleep 10
-    ActorCmdExec 1, Movement_0368
-    ActorCmdWait
+    ActorCommandExec 1, Movement_0368
+    ActorCommandWait
     // "Alder: Even if you're told to find\nan answer on your own...[f000]븁\u0000\nIt's not exactly an easy thing\nto do now, is it?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_AlderEvenIfYoure, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_03C8
-    ActorCmdWait
-    ActorCmdExec 0, Movement_0358
-    ActorCmdExec 2, Movement_0358
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_AlderEvenIfYoure, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_03C8
+    ActorCommandWait
+    ActorCommandExec 0, Movement_0358
+    ActorCommandExec 2, Movement_0358
+    ActorCommandWait
     // "Brycen: That's why...[f000]븁\u0000\nIf people can see my bond with my Pokémon\nwhen they're watching my movies,[f000]븀\u0000\nit might ease their worries...[f000]븁\u0000\nThat was my reasoning...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_BrycenThatsWhyIf, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_0318
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_BrycenThatsWhyIf, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_0318
+    ActorCommandWait
     // "Marshal: Oh! I get it now![f000]븁\u0000\nCan't communicate that just\nby holing up in the Gym and[f000]븀\u0000\ntalking to challengers.[f000]븁\u0000\nBut, are you gonna be all right?\nWhat if you get hurt during filming again?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalOhGetNow, 2, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_0368
-    ActorCmdExec 0, Movement_0370
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalOhGetNow, 2, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_0368
+    ActorCommandExec 0, Movement_0370
+    ActorCommandWait
     // "Alder: Marshal...\nBrycen has already decided.[f000]븁\u0000\nSometimes worrying can\ndestroy potential.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_AlderMarshalBrycenHas, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_0380
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_AlderMarshalBrycenHas, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_0380
+    ActorCommandWait
     // "Brycen: I'm fine.\nI have no doubts about my decision.[f000]븁\u0000\nAlso, I appreciate Marshal's concern.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_BrycenImFineHave, 1, 0, 0
-    ActorCmdExec 1, Movement_0378
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_BrycenImFineHave, 1, 0, 0
+    ActorCommandExec 1, Movement_0378
+    ActorCommandWait
     // "I was young...[f000]븁\u0000\nI thought I could do\nany kind of action scene.[f000]븁\u0000\nSo I would put myself in\nunnecessary danger.[f000]븁\u0000\nI thought this bravery was\nmy value as a person.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_YoungThoughtCouldAny, 1, 0, 0
-    ActorCmdExec 1, Movement_0380
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_YoungThoughtCouldAny, 1, 0, 0
+    ActorCommandExec 1, Movement_0380
+    ActorCommandWait
     // "So... Instead of trying to communicate\nsomething through my acting,[f000]븀\u0000\nI simply sought amazing action.[f000]븁\u0000\nThat was how I got hurt.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_InsteadTryingCommunicateSomething, 1, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_InsteadTryingCommunicateSomething, 1, 0, 0
+    MessageWindowCloseAll
     // "Marshal: I think I understand.[f000]븁\u0000\nIf you seek strength for its own sake,\nthe reason why you wanted it[f000]븀\u0000\nin the first place becomes vague.[f000]븁\u0000\nAnd you end up desiring\nvictory and nothing else.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalThinkUnderstandIf, 2, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_03F8
-    ActorCmdWait
-    ActorCmdExec 1, Movement_0368
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalThinkUnderstandIf, 2, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_03F8
+    ActorCommandWait
+    ActorCommandExec 1, Movement_0368
+    ActorCommandWait
     // "Alder: That's why I've also made\nan important decision.[f000]븁\u0000\nI'm going to resign as Champion![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_AlderThatsWhyIve, 0, 0, 0
-    ActorCmdExec 0, Movement_0388
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_AlderThatsWhyIve, 0, 0, 0
+    ActorCommandExec 0, Movement_0388
+    ActorCommandWait
     // "We in particular need to take another\nlook at what it means to live together[f000]븀\u0000\nwith Pokémon.[f000]븁\u0000\nThe world at large is still shaken\nby uncertainty.[f000]븁\u0000\nSo I have to show everyone\na new hope.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_WeParticularNeedTake, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_WeParticularNeedTake, 0, 0, 0
+    MessageWindowCloseAll
     // "Marshal: Well, if that's what\nyou've decided, Sensei.[f000]븁\u0000\nEven if I argue, that won't\nchange your decision, will it?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalWellIfThats, 2, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0390
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalWellIfThats, 2, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0390
+    ActorCommandWait
     // "Alder: You've grown so much since you\nsought me out and asked to be my pupil.[f000]븁\u0000\nCould that be it?[f000]븁\u0000\nDid becoming part of the Elite Four\nhelp you grow up in its own way?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_AlderYouveGrownMuch, 0, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_AlderYouveGrownMuch, 0, 0, 0
+    MessageWindowCloseAll
     // "Marshal: I thought that if I were strong,\nmy Pokémon would become stronger.[f000]븁\u0000\nMaybe I grew up because my Pokémon\ntaught me that this isn't always[f000]븀\u0000\nthe case...[f000]븁\u0000\nWell then, will you spar with me?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalThoughtIfWere, 2, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_040C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalThoughtIfWere, 2, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_040C
+    ActorCommandWait
     // "Brycen: I will observe.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_BrycenWillObserve, 1, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_0414
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_BrycenWillObserve, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_0414
     VMSleep 15
-    ActorCmdExec 0, Movement_0360
-    ActorCmdWait
+    ActorCommandExec 0, Movement_0360
+    ActorCommandWait
     // "Alder: Thank you.[f000]븁\u0000\nI want to be sure my Pokémon are in\ntop condition to challenge the Trainer[f000]븀\u0000\nwho will become the next Champion.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_AlderThankWantSure, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_0388
-    ActorCmdExec 0, Movement_0390
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_AlderThankWantSure, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_0388
+    ActorCommandExec 0, Movement_0390
+    ActorCommandWait
     // "Alder: To strength![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_AlderStrength, 0, 0, 1
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_AlderStrength, 0, 0, 1
+    ActorMessageClose
     VMSleep 20
     // "Marshal: To Pokémon![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalPokemon, 2, 0, 1
-    ActorMsgClose
-    ActorCmdExec 2, Movement_034C
-    ActorCmdExec 0, Movement_0340
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, FloccesyTown5_Text_MarshalPokemon, 2, 0, 1
+    ActorMessageClose
+    ActorCommandExec 2, Movement_034C
+    ActorCommandExec 0, Movement_0340
+    ActorCommandWait
     EvCameraMoveTo 9694, 0, 0xecf12, 0x68000, 0x5d007, 0x38000, 30
     FadeOutBlack
     FadeWait

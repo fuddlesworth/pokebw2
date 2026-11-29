@@ -57,8 +57,8 @@ Script_1:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Studio Castelia"
-    MsgPlaceSign CasteliaCity5_Text_StudioCastelia, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity5_Text_StudioCastelia, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -68,8 +68,8 @@ Script_2:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Castelia's Famous Casteliacone"
-    MsgPlaceSign CasteliaCity5_Text_CasteliasFamousCasteliacone, 2
-    MsgPlaceSignClose
+    MessagePlaceSign CasteliaCity5_Text_CasteliasFamousCasteliacone, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -95,13 +95,13 @@ Script_3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_014F
     // "Wah ha ha ha![f000]븁\u0000\nThere's a rumor the new Champion\nloves our Casteliacones.[f000]븁\u0000\nAnd suddenly an avalanche of customers\nare screaming for our ice cream![f000]븁\u0000\nI'm screaming for joy! Eeeek!\nIt's the super-popular Casteliacone![f000]븀\u0000\nHow many do you want?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_WahHaHaHa, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_WahHaHaHa, 0, 0, 0
     FlagSet EVENT_FLAG_0x0124
     VMJump L_015B
 
 L_014F:
     // "The Champion loves them, too!\nA Casteliacone is a perfect[f000]븀\u0000\nsouvenir of Castelia City![f000]븁\u0000\nIt's $100.\nWould you like to buy one?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_ChampionLovesThemToo, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_ChampionLovesThemToo, 0, 0, 0
 
 L_015B:
     VMJump L_0196
@@ -112,16 +112,16 @@ L_0161:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018A
     // "Castelia City's Casteliacone\nis the perfect souvenir![f000]븁\u0000\nA while ago, our store\nwas really popular.[f000]븁\u0000\nRecently, however, we don't\nget as many customers as we used to.[f000]븁\u0000\nBut, whining won't accomplish anything.\nI just have to work hard to sell them![f000]븁\u0000\nWell then, how about a Casteliacone?[f000]븁\u0000\nIt's $100.\nWould you like to buy one?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_CasteliaCitysCasteliaconePerfect, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_CasteliaCitysCasteliaconePerfect, 0, 0, 0
     FlagSet EVENT_FLAG_0x0123
     VMJump L_0196
 
 L_018A:
     // "A Casteliacone is a perfect\nsouvenir of Castelia City![f000]븁\u0000\nIt's $100.\nWould you like to buy one?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_CasteliaconePerfectSouvenirCastelia, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_CasteliaconePerfectSouvenirCastelia, 0, 0, 0
 
 L_0196:
-    MoneyWinDisp 31, 1
+    MoneyWindowDisplay 31, 1
     ListMenuAnchorTopRight 31, 5, 0, 1, 32804
     ListMenuAdd 10, 65535, 0
     ListMenuAdd 11, 65535, 1
@@ -159,10 +159,10 @@ L_0209:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0263
-    MoneyWinClose
+    MoneyWindowClose
     // "Thank you very much![f000]븁\u0000\n...Huh? Oh, dear!\nIt looks like you don't have enough[f000]븀\u0000\nmoney. Please come again sometime.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_ThankVeryMuchHuh, 0, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_ThankVeryMuchHuh, 0, 2, 0
+    MessageWindowCloseAll
     VMJump L_02F5
 
 L_0263:
@@ -170,23 +170,23 @@ L_0263:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_028C
-    MoneyWinClose
+    MoneyWindowClose
     // "Thank you very much![f000]븁\u0000\n...Huh? Oh, dear!\nIt looks like your Bag is full.[f000]븁\u0000\nPlease come again sometime.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_ThankVeryMuchHuh_2, 0, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_ThankVeryMuchHuh_2, 0, 2, 0
+    MessageWindowCloseAll
     VMJump L_02F5
 
 L_028C:
     SEPlay SEQ_SE_SYS_22
     MoneySub 0x8025
-    MoneyWinUpdate
+    MoneyWindowUpdate
     SEWait
     RecordAdd 21, 1
     RecordAdd 22, 0x8025
     // "Thank you for your business!\nPlease come again![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_ThankBusinessPleaseCome, 0, 2, 0
-    MsgWinCloseAll
-    MoneyWinClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_ThankBusinessPleaseCome, 0, 2, 0
+    MessageWindowCloseAll
+    MoneyWindowClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 591
@@ -206,7 +206,7 @@ L_02F5:
     VMJump L_0346
 
 L_02FB:
-    MoneyWinClose
+    MoneyWindowClose
     VMStackPushFlag EVENT_FLAG_0x0125
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -216,40 +216,40 @@ L_02FB:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0336
     // "Even though you waited in line...\nWell, please come again, OK?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_EvenThoughWaitedLine, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_EvenThoughWaitedLine, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_0346
 
 L_0336:
     // "Even though you came to the store...\nWell, please come again, OK?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_EvenThoughCameStore, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_EvenThoughCameStore, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0346:
     VMJump L_035C
 
 L_034C:
     // "You bought the last of\nour supply for today...[f000]븁\u0000\nPlease come again, OK?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_BoughtLastOurSupply, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_BoughtLastOurSupply, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_035C:
     VMStackPush EVENT_WORK_0x40c8
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03CC
-    ActorCmdExec 255, Movement_0B9C
-    ActorCmdWait
-    ActorCmdExec 2, Movement_0B5C
-    ActorCmdExec 3, Movement_0B6C
-    ActorCmdExec 4, Movement_0B6C
-    ActorCmdExec 5, Movement_0B6C
+    ActorCommandExec 255, Movement_0B9C
+    ActorCommandWait
+    ActorCommandExec 2, Movement_0B5C
+    ActorCommandExec 3, Movement_0B6C
+    ActorCommandExec 4, Movement_0B6C
+    ActorCommandExec 5, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 6, Movement_0B74
-    ActorCmdWait
+    ActorCommandExec 6, Movement_0B74
+    ActorCommandWait
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -269,17 +269,17 @@ Script_4:
     FlagReset EVENT_FLAG_0x0303
     ActorAdd 1
     ActorWalkRoute 1, 14, 35, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 1, Movement_0B44
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0B7C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 1, Movement_0B44
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0B7C
+    ActorCommandWait
     // "Hmm? There's a shop that sells\nice cream here? Is it good?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_HmmTheresShopSells, 1, 2, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_HmmTheresShopSells, 1, 2, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     ActorWalkRoute 1, 14, 18, 1, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     ActorDelete 1
     FlagSet EVENT_FLAG_0x0303
     VMReturn
@@ -289,11 +289,11 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I rode the train and came clear\nfrom Anville Town to get one!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_RodeTrainCameClear, 2, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 2, Movement_0B84
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_RodeTrainCameClear, 2, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 2, Movement_0B84
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -303,11 +303,11 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Boy oh boy! If the Champion\nbuys them, too, these have to be cool!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_BoyOhBoyIf, 3, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 3, Movement_0B8C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_BoyOhBoyIf, 3, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 3, Movement_0B8C
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -317,11 +317,11 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I can't wait to eat one!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_CantWaitEatOne, 4, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 4, Movement_0B8C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_CantWaitEatOne, 4, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 4, Movement_0B8C
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -331,11 +331,11 @@ Script_8:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "My daughter asked me to get\nthem for her, but look at this line!"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_DaughterAskedGetThem, 5, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 5, Movement_0B8C
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_DaughterAskedGetThem, 5, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 5, Movement_0B8C
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -349,17 +349,17 @@ Script_9:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06F1
     // "Huh? Oh, here you can buy the dessert\nthat everyone in Castelia City[f000]븀\u0000\nis talking about![f000]븁\u0000\nAre you going to get in line?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_HuhOhHereCan, 6, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_HuhOhHereCan, 6, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06DD
     WorkSetConst EVENT_WORK_0x40c8, 2
     // "The line gets reeeally long!\nBut, it's worth lining up![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_LineGetsReeeallyLong, 6, 0, 0
-    MsgWinCloseAll
-    PlayerGetGPos 0x8021, 0x8022
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_LineGetsReeeallyLong, 6, 0, 0
+    MessageWindowCloseAll
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 12
     VMStackCmp CMP_NE
@@ -369,184 +369,184 @@ Script_9:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_055D
     ActorWalkRoute 255, 12, 40, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0B8C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0B8C
+    ActorCommandWait
 
 L_055D:
-    ActorCmdExec 6, Movement_0B8C
-    ActorCmdWait
-    ActorCmdExec 2, Movement_0B50
+    ActorCommandExec 6, Movement_0B8C
+    ActorCommandWait
+    ActorCommandExec 2, Movement_0B50
     VMSleep 16
-    ActorCmdExec 3, Movement_0B5C
-    ActorCmdExec 4, Movement_0B6C
-    ActorCmdExec 5, Movement_0B6C
-    ActorCmdExec 6, Movement_0B6C
-    ActorCmdExec 255, Movement_0B6C
-    ActorCmdWait
-    ActorSetGPos 2, 12, 0, 47, 0
+    ActorCommandExec 3, Movement_0B5C
+    ActorCommandExec 4, Movement_0B6C
+    ActorCommandExec 5, Movement_0B6C
+    ActorCommandExec 6, Movement_0B6C
+    ActorCommandExec 255, Movement_0B6C
+    ActorCommandWait
+    ActorSetGPosition 2, 12, 0, 47, 0
     VMSleep 8
-    ActorCmdExec 3, Movement_0B50
+    ActorCommandExec 3, Movement_0B50
     VMSleep 16
-    ActorCmdExec 4, Movement_0B5C
-    ActorCmdExec 5, Movement_0B6C
-    ActorCmdExec 6, Movement_0B6C
-    ActorCmdExec 255, Movement_0B6C
+    ActorCommandExec 4, Movement_0B5C
+    ActorCommandExec 5, Movement_0B6C
+    ActorCommandExec 6, Movement_0B6C
+    ActorCommandExec 255, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 2, Movement_0B74
-    ActorCmdWait
-    ActorSetGPos 3, 12, 0, 47, 0
+    ActorCommandExec 2, Movement_0B74
+    ActorCommandWait
+    ActorSetGPosition 3, 12, 0, 47, 0
     VMSleep 8
-    ActorCmdExec 4, Movement_0B50
+    ActorCommandExec 4, Movement_0B50
     VMSleep 16
-    ActorCmdExec 5, Movement_0B5C
-    ActorCmdExec 6, Movement_0B6C
-    ActorCmdExec 255, Movement_0B6C
-    ActorCmdExec 2, Movement_0B6C
+    ActorCommandExec 5, Movement_0B5C
+    ActorCommandExec 6, Movement_0B6C
+    ActorCommandExec 255, Movement_0B6C
+    ActorCommandExec 2, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 3, Movement_0B74
-    ActorCmdWait
-    ActorSetGPos 4, 12, 0, 47, 0
+    ActorCommandExec 3, Movement_0B74
+    ActorCommandWait
+    ActorSetGPosition 4, 12, 0, 47, 0
     VMSleep 8
-    ActorCmdExec 5, Movement_0B50
+    ActorCommandExec 5, Movement_0B50
     VMSleep 16
-    ActorCmdExec 6, Movement_0B5C
-    ActorCmdExec 255, Movement_0B6C
-    ActorCmdExec 2, Movement_0B6C
-    ActorCmdExec 3, Movement_0B6C
+    ActorCommandExec 6, Movement_0B5C
+    ActorCommandExec 255, Movement_0B6C
+    ActorCommandExec 2, Movement_0B6C
+    ActorCommandExec 3, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 4, Movement_0B74
-    ActorCmdWait
-    ActorSetGPos 5, 12, 0, 47, 0
+    ActorCommandExec 4, Movement_0B74
+    ActorCommandWait
+    ActorSetGPosition 5, 12, 0, 47, 0
     VMSleep 8
-    ActorCmdExec 6, Movement_0B50
+    ActorCommandExec 6, Movement_0B50
     VMSleep 16
-    ActorCmdExec 255, Movement_0B5C
-    ActorCmdExec 2, Movement_0B6C
-    ActorCmdExec 3, Movement_0B6C
-    ActorCmdExec 4, Movement_0B6C
+    ActorCommandExec 255, Movement_0B5C
+    ActorCommandExec 2, Movement_0B6C
+    ActorCommandExec 3, Movement_0B6C
+    ActorCommandExec 4, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 5, Movement_0B74
-    ActorCmdWait
-    ActorSetGPos 6, 12, 0, 47, 0
+    ActorCommandExec 5, Movement_0B74
+    ActorCommandWait
+    ActorSetGPosition 6, 12, 0, 47, 0
     VMCall Script_3
     VMJump L_06EB
 
 L_06DD:
     // "Yeah...\nThis line is way too long.[f000]븁\u0000\nBut, just between you and me,\nI hear the Champion loves them, too![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_YeahLineWayToo, 6, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_YeahLineWayToo, 6, 0, 0
+    MessageWindowCloseAll
 
 L_06EB:
     VMJump L_06FF
 
 L_06F1:
     // "Huh? Oh, here you can buy the dessert\nthat everyone in Castelia City[f000]븀\u0000\nis talking about![f000]븁\u0000\nBut it looks like I got the last one.\nThey're sold out for today![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_HuhOhHereCan_2, 6, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_HuhOhHereCan_2, 6, 0, 0
+    MessageWindowCloseAll
 
 L_06FF:
-    ActorCmdExec 6, Movement_0B8C
-    ActorCmdWait
+    ActorCommandExec 6, Movement_0B8C
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_11:
     ActorsPauseAll
-    ActorCmdExec 6, Movement_0B94
+    ActorCommandExec 6, Movement_0B94
     VMSleep 3
-    ActorCmdExec 255, Movement_0B8C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0B8C
+    ActorCommandWait
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0905
     // "Huh? Oh, here you can buy the dessert\nthat everyone in Castelia City[f000]븀\u0000\nis talking about![f000]븁\u0000\nAre you going to get in line?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_HuhOhHereCan, 6, 0, 0
-    YesNoWin 0x8010
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_HuhOhHereCan, 6, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08F1
     WorkSetConst EVENT_WORK_0x40c8, 2
     // "The line gets reeeally long!\nBut, it's worth lining up![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_LineGetsReeeallyLong, 6, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 6, Movement_0B8C
-    ActorCmdWait
-    ActorCmdExec 2, Movement_0B50
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_LineGetsReeeallyLong, 6, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 6, Movement_0B8C
+    ActorCommandWait
+    ActorCommandExec 2, Movement_0B50
     VMSleep 16
-    ActorCmdExec 3, Movement_0B5C
-    ActorCmdExec 4, Movement_0B6C
-    ActorCmdExec 5, Movement_0B6C
-    ActorCmdExec 6, Movement_0B6C
-    ActorCmdExec 255, Movement_0B6C
-    ActorCmdWait
-    ActorSetGPos 2, 12, 0, 47, 0
+    ActorCommandExec 3, Movement_0B5C
+    ActorCommandExec 4, Movement_0B6C
+    ActorCommandExec 5, Movement_0B6C
+    ActorCommandExec 6, Movement_0B6C
+    ActorCommandExec 255, Movement_0B6C
+    ActorCommandWait
+    ActorSetGPosition 2, 12, 0, 47, 0
     VMSleep 8
-    ActorCmdExec 3, Movement_0B50
+    ActorCommandExec 3, Movement_0B50
     VMSleep 16
-    ActorCmdExec 4, Movement_0B5C
-    ActorCmdExec 5, Movement_0B6C
-    ActorCmdExec 6, Movement_0B6C
-    ActorCmdExec 255, Movement_0B6C
+    ActorCommandExec 4, Movement_0B5C
+    ActorCommandExec 5, Movement_0B6C
+    ActorCommandExec 6, Movement_0B6C
+    ActorCommandExec 255, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 2, Movement_0B74
-    ActorCmdWait
-    ActorSetGPos 3, 12, 0, 47, 0
+    ActorCommandExec 2, Movement_0B74
+    ActorCommandWait
+    ActorSetGPosition 3, 12, 0, 47, 0
     VMSleep 8
-    ActorCmdExec 4, Movement_0B50
+    ActorCommandExec 4, Movement_0B50
     VMSleep 16
-    ActorCmdExec 5, Movement_0B5C
-    ActorCmdExec 6, Movement_0B6C
-    ActorCmdExec 255, Movement_0B6C
-    ActorCmdExec 2, Movement_0B6C
+    ActorCommandExec 5, Movement_0B5C
+    ActorCommandExec 6, Movement_0B6C
+    ActorCommandExec 255, Movement_0B6C
+    ActorCommandExec 2, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 3, Movement_0B74
-    ActorCmdWait
-    ActorSetGPos 4, 12, 0, 47, 0
+    ActorCommandExec 3, Movement_0B74
+    ActorCommandWait
+    ActorSetGPosition 4, 12, 0, 47, 0
     VMSleep 8
-    ActorCmdExec 5, Movement_0B50
+    ActorCommandExec 5, Movement_0B50
     VMSleep 16
-    ActorCmdExec 6, Movement_0B5C
-    ActorCmdExec 255, Movement_0B6C
-    ActorCmdExec 2, Movement_0B6C
-    ActorCmdExec 3, Movement_0B6C
+    ActorCommandExec 6, Movement_0B5C
+    ActorCommandExec 255, Movement_0B6C
+    ActorCommandExec 2, Movement_0B6C
+    ActorCommandExec 3, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 4, Movement_0B74
-    ActorCmdWait
-    ActorSetGPos 5, 12, 0, 47, 0
+    ActorCommandExec 4, Movement_0B74
+    ActorCommandWait
+    ActorSetGPosition 5, 12, 0, 47, 0
     VMSleep 8
-    ActorCmdExec 6, Movement_0B50
+    ActorCommandExec 6, Movement_0B50
     VMSleep 16
-    ActorCmdExec 255, Movement_0B5C
-    ActorCmdExec 2, Movement_0B6C
-    ActorCmdExec 3, Movement_0B6C
-    ActorCmdExec 4, Movement_0B6C
+    ActorCommandExec 255, Movement_0B5C
+    ActorCommandExec 2, Movement_0B6C
+    ActorCommandExec 3, Movement_0B6C
+    ActorCommandExec 4, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 5, Movement_0B74
-    ActorCmdWait
-    ActorSetGPos 6, 12, 0, 47, 0
+    ActorCommandExec 5, Movement_0B74
+    ActorCommandWait
+    ActorSetGPosition 6, 12, 0, 47, 0
     VMCall Script_12
     VMJump L_08FF
 
 L_08F1:
     // "Yeah...\nThis line is way too long.[f000]븁\u0000\nBut, just between you and me,\nI hear the Champion loves them, too![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_YeahLineWayToo, 6, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_YeahLineWayToo, 6, 0, 0
+    MessageWindowCloseAll
 
 L_08FF:
     VMJump L_0913
 
 L_0905:
     // "Huh? Oh, here you can buy the dessert\nthat everyone in Castelia City[f000]븀\u0000\nis talking about![f000]븁\u0000\nBut it looks like I got the last one.\nThey're sold out for today![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_HuhOhHereCan_2, 6, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_HuhOhHereCan_2, 6, 0, 0
+    MessageWindowCloseAll
 
 L_0913:
-    ActorCmdExec 6, Movement_0B8C
-    ActorCmdWait
+    ActorCommandExec 6, Movement_0B8C
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -561,16 +561,16 @@ Script_12:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_095F
     // "Wah ha ha ha![f000]븁\u0000\nThere's a rumor the new Champion\nloves our Casteliacones.[f000]븁\u0000\nAnd suddenly an avalanche of customers\nare screaming for our ice cream![f000]븁\u0000\nI'm screaming for joy! Eeeek!\nIt's the super-popular Casteliacone![f000]븀\u0000\nHow many do you want?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_WahHaHaHa, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_WahHaHaHa, 0, 0, 0
     FlagSet EVENT_FLAG_0x0124
     VMJump L_096B
 
 L_095F:
     // "The Champion loves them, too!\nA Casteliacone is a perfect[f000]븀\u0000\nsouvenir of Castelia City![f000]븁\u0000\nIt's $100.\nWould you like to buy one?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_ChampionLovesThemToo, 0, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_ChampionLovesThemToo, 0, 0, 0
 
 L_096B:
-    MoneyWinDisp 31, 1
+    MoneyWindowDisplay 31, 1
     ListMenuAnchorTopRight 31, 5, 0, 1, 32804
     ListMenuAdd 10, 65535, 0
     ListMenuAdd 11, 65535, 1
@@ -608,10 +608,10 @@ L_09DE:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A38
-    MoneyWinClose
+    MoneyWindowClose
     // "Thank you very much![f000]븁\u0000\n...Huh? Oh, dear!\nIt looks like you don't have enough[f000]븀\u0000\nmoney. Please come again sometime.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_ThankVeryMuchHuh, 0, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_ThankVeryMuchHuh, 0, 2, 0
+    MessageWindowCloseAll
     VMJump L_0AA1
 
 L_0A38:
@@ -619,21 +619,21 @@ L_0A38:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A61
-    MoneyWinClose
+    MoneyWindowClose
     // "Thank you very much![f000]븁\u0000\n...Huh? Oh, dear!\nIt looks like your Bag is full.[f000]븁\u0000\nPlease come again sometime.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_ThankVeryMuchHuh_2, 0, 2, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_ThankVeryMuchHuh_2, 0, 2, 0
+    MessageWindowCloseAll
     VMJump L_0AA1
 
 L_0A61:
     SEPlay SEQ_SE_SYS_22
     MoneySub 0x8025
-    MoneyWinUpdate
+    MoneyWindowUpdate
     SEWait
     // "Thank you for your business!\nPlease come again![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_ThankBusinessPleaseCome, 0, 2, 0
-    MsgWinCloseAll
-    MoneyWinClose
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_ThankBusinessPleaseCome, 0, 2, 0
+    MessageWindowCloseAll
+    MoneyWindowClose
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 591
@@ -647,35 +647,35 @@ L_0AA1:
     VMJump L_0AB9
 
 L_0AA7:
-    MoneyWinClose
+    MoneyWindowClose
     // "Even though you waited in line...\nWell, please come again, OK?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_EvenThoughWaitedLine, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_EvenThoughWaitedLine, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0AB9:
     VMJump L_0ACF
 
 L_0ABF:
     // "You bought the last of\nour supply for today...[f000]븁\u0000\nPlease come again, OK?"
-    ActorMsg MSGFILE_SCRIPT, CasteliaCity5_Text_BoughtLastOurSupply, 0, 2, 0
+    ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_BoughtLastOurSupply, 0, 2, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0ACF:
     VMStackPush EVENT_WORK_0x40c8
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B3F
-    ActorCmdExec 255, Movement_0B9C
-    ActorCmdWait
-    ActorCmdExec 2, Movement_0B5C
-    ActorCmdExec 3, Movement_0B6C
-    ActorCmdExec 4, Movement_0B6C
-    ActorCmdExec 5, Movement_0B6C
+    ActorCommandExec 255, Movement_0B9C
+    ActorCommandWait
+    ActorCommandExec 2, Movement_0B5C
+    ActorCommandExec 3, Movement_0B6C
+    ActorCommandExec 4, Movement_0B6C
+    ActorCommandExec 5, Movement_0B6C
     VMSleep 4
-    ActorCmdExec 6, Movement_0B74
-    ActorCmdWait
+    ActorCommandExec 6, Movement_0B74
+    ActorCommandWait
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
     VMStackPushConst 1
     VMStackCmp CMP_EQ

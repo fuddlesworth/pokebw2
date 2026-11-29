@@ -34,11 +34,11 @@ Script_24:
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C3
-    ObjInitNPCGPos 8, 3, 240, 0, 671
-    ObjInitNPCGPos 7, 3, 240, 0, 669
-    ObjInitNPCGPos 9, 2, 240, 0, 670
-    ObjInitNPCGPos 11, 2, 241, 0, 671
-    ObjInitNPCGPos 10, 2, 241, 0, 669
+    ObjInitNPCGPosition 8, 3, 240, 0, 671
+    ObjInitNPCGPosition 7, 3, 240, 0, 669
+    ObjInitNPCGPosition 9, 2, 240, 0, 670
+    ObjInitNPCGPosition 11, 2, 241, 0, 671
+    ObjInitNPCGPosition 10, 2, 241, 0, 669
     VMJump L_00EE
 
 L_00C3:
@@ -46,8 +46,8 @@ L_00C3:
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EE
-    ObjInitNPCGPos 1, 3, 241, 0, 670
-    ObjInitNPCGPos 0, 2, 243, 0, 670
+    ObjInitNPCGPosition 1, 3, 241, 0, 670
+    ObjInitNPCGPosition 0, 2, 243, 0, 670
 
 L_00EE:
     VMHalt
@@ -57,11 +57,11 @@ Script_14:
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013F
-    ActorSetGPos 8, 240, 0, 671, 3
-    ActorSetGPos 7, 240, 0, 669, 3
-    ActorSetGPos 9, 240, 0, 670, 2
-    ActorSetGPos 11, 241, 0, 671, 2
-    ActorSetGPos 10, 241, 0, 669, 2
+    ActorSetGPosition 8, 240, 0, 671, 3
+    ActorSetGPosition 7, 240, 0, 669, 3
+    ActorSetGPosition 9, 240, 0, 670, 2
+    ActorSetGPosition 11, 241, 0, 671, 2
+    ActorSetGPosition 10, 241, 0, 669, 2
 
 L_013F:
     VMHalt
@@ -73,26 +73,26 @@ Script_1:
     EvCameraMoveTo 9688, 0, 0xed000, 0xd28000, 0, 0x28b8000, 45
     EvCameraWait
     // "???: Roxie,\ndon't try to stop me![f000]븁\u0000\nI'm off to Pokéstar Studios\nto live up to my true potential![f000]븁\u0000\nMy dream is to be a ship captain\nand a movie star![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxieDontTryStop, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_0214
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieDontTryStop, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_0214
+    ActorCommandWait
     // "Roxie: Get real!\nYou're a captain already, aren't you?[f000]븁\u0000\nIf that ship doesn't move,\nyou're going to cause lots of trouble![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxieGetRealYoure, 1, 4, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0254
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieGetRealYoure, 1, 4, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0254
+    ActorCommandWait
     // "Captain: Oh, dear daughter.[f000]븁\u0000\nYou split your time between your\nresponsibilities as a Gym Leader and[f000]븀\u0000\nwith your band, right?[f000]븀\u0000\nI can do that, too![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_CaptainOhDearDaughter, 0, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_01E8
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_CaptainOhDearDaughter, 0, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_01E8
+    ActorCommandWait
     ActorDelete 0
     // "Roxie: AAAAAAH![f000]븁\u0000\nYou dim-witted...dense...dumb...daft...\ndippy...dorky...doltish DOOFUS![f000]븁\u0000\nDoing double duty isn't the problem!\nYou're causing problems for people![f000]븁\u0000\nKeeping people from getting where\nthey're going because of sheer[f000]븀\u0000\nselfishness is unforgivable![f000]븁\u0000\nI've HAD it!\nI'm going to the Gym![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxieAaaaaahDimWitted, 1, 4, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_01FC
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieAaaaaahDimWitted, 1, 4, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_01FC
+    ActorCommandWait
     ActorDelete 1
     EvCameraMoveToDefault 45
     EvCameraWait
@@ -185,17 +185,17 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Roxie's poison is intense!\nIt stings, stings, and stiiiings![f000]븁\u0000\nBut, know what I did?\nI caught a Magnemite in the complex,[f000]븀\u0000\nand I was just fine!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxiesPoisonIntenseStings_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxiesPoisonIntenseStings_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMJump L_02EB
 
 L_02B3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Roxie's poison is intense!\nIt stings, stings, and stiiiings![f000]븁\u0000\nBut, know what I did?\nI caught a Magnemite in the complex,[f000]븀\u0000\nand I was just fine![f000]븁\u0000\nHere, I'll give you these,\nso go catch a Magnemite or something![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxiesPoisonIntenseStings, 2, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxiesPoisonIntenseStings, 2, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 4
@@ -215,9 +215,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "If I didn't have Pokémon, all of the work\nat the complex would make me a wreck!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_IfDidntHavePokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_IfDidntHavePokemon, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -227,9 +227,9 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Kid!\nDo you know about the Battle Box?[f000]븁\u0000\nIt's a convenient feature you can use\non the PCs at the Pokémon Center."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_KidKnowAboutBattle, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_KidKnowAboutBattle, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -239,9 +239,9 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "This Watchog has been with me\nsince I was born![f000]븁\u0000\nIts Keen Eye Ability\nhas helped me so many times!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_WatchogHasBeenSince, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_WatchogHasBeenSince, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -250,9 +250,9 @@ Script_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Roxie's band![f000]븁\u0000\nIt's getting hard to buy\ntickets to their shows lately! ♪[f000]븁\u0000\nMaybe they'll go on a world\ntour soon!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxiesBandItsGetting, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxiesBandItsGetting, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -262,24 +262,24 @@ Script_7:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Past here is the charming wonderland--\nPokéstar Studios![f000]븁\u0000\nIt's a movie studio, but right\nnow auditions are in progress...[f000]븁\u0000\nThey're having a look at the captain's\nacting. No unauthorized people allowed!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_PastHereCharmingWonderland, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_PastHereCharmingWonderland, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Script_8:
     ActorsPauseAll
-    PlayerGetGPos 0x8020, 0x8021
+    PlayerGetGPosition 0x8020, 0x8021
     WorkCmpConst 0x8020, 215
     VMJumpIf CMP_EQ, L_0396
     VMJump L_03AE
 
 L_0396:
-    ActorCmdExec 6, Movement_04C4
-    ActorCmdWait
-    ActorCmdExec 255, Movement_025C
+    ActorCommandExec 6, Movement_04C4
+    ActorCommandWait
+    ActorCommandExec 255, Movement_025C
     VMJump L_042F
 
 L_03AE:
@@ -288,9 +288,9 @@ L_03AE:
     VMJump L_03D9
 
 L_03C1:
-    ActorCmdExec 6, Movement_04D4
-    ActorCmdWait
-    ActorCmdExec 255, Movement_025C
+    ActorCommandExec 6, Movement_04D4
+    ActorCommandWait
+    ActorCommandExec 255, Movement_025C
     VMJump L_042F
 
 L_03D9:
@@ -299,9 +299,9 @@ L_03D9:
     VMJump L_0404
 
 L_03EC:
-    ActorCmdExec 6, Movement_04E0
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0254
+    ActorCommandExec 6, Movement_04E0
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0254
     VMJump L_042F
 
 L_0404:
@@ -310,24 +310,24 @@ L_0404:
     VMJump L_042F
 
 L_0417:
-    ActorCmdExec 6, Movement_04EC
-    ActorCmdWait
-    ActorCmdExec 255, Movement_0254
+    ActorCommandExec 6, Movement_04EC
+    ActorCommandWait
+    ActorCommandExec 255, Movement_0254
     VMJump L_042F
 
 L_042F:
-    ActorCmdWait
+    ActorCommandWait
     // "Past here is the charming wonderland--\nPokéstar Studios![f000]븁\u0000\nIt's a movie studio, but right\nnow auditions are in progress...[f000]븁\u0000\nThey're having a look at the captain's\nacting. No unauthorized people allowed![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_PastHereCharmingWonderland_2, 6, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0204
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_PastHereCharmingWonderland_2, 6, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0204
+    ActorCommandWait
     WorkCmpConst 0x8020, 215
     VMJumpIf CMP_EQ, L_045C
     VMJump L_046A
 
 L_045C:
-    ActorCmdExec 6, Movement_04FC
+    ActorCommandExec 6, Movement_04FC
     VMJump L_04B9
 
 L_046A:
@@ -338,7 +338,7 @@ L_046A:
     VMJump L_0498
 
 L_048A:
-    ActorCmdExec 6, Movement_022C
+    ActorCommandExec 6, Movement_022C
     VMJump L_04B9
 
 L_0498:
@@ -347,11 +347,11 @@ L_0498:
     VMJump L_04B9
 
 L_04AB:
-    ActorCmdExec 6, Movement_0508
+    ActorCommandExec 6, Movement_0508
     VMJump L_04B9
 
 L_04B9:
-    ActorCmdWait
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -393,12 +393,12 @@ Script_9:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing!"
-    SystemMsg VirbankCity_Text_XtransceiverRinging, 2
+    SystemMessage VirbankCity_Text_XtransceiverRinging, 2
     MEWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 picked up the\nXtransceiver![f000]븁\u0000"
-    SystemMsg VirbankCity_Text_PickedUpXtransceiver, 2
-    MsgWinCloseAll
+    SystemMessage VirbankCity_Text_PickedUpXtransceiver, 2
+    MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
     CallXTransceiver 1, 0
@@ -419,40 +419,40 @@ Script_10:
 L_0555:
     BGMPlay SEQ_BGM_E_PLASMA
     // "Roxie: So, are you guys\nTeam Plasma, then?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxieGuysTeamPlasma, 7, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieGuysTeamPlasma, 7, 0, 0
+    MessageWindowCloseAll
     // "That's right!\nWe're Team Plasma![f000]븁\u0000\nTwo years ago...\nWe were betrayed by the man[f000]븀\u0000\nwe respected as our king and hero![f000]븁\u0000\nSo our conquest of the Unova region\nended in failure![f000]븁\u0000\nHowever! We'll never give up!\nWe will persevere![f000]븁\u0000\nWe already have another\nplan in motion.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_ThatsRightWereTeam, 9, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 8, Movement_0214
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_ThatsRightWereTeam, 9, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 8, Movement_0214
+    ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Shut it![f000]븁\u0000\nYou guys are the worst.\nYou talk about saving Pokémon,[f000]븀\u0000\nbut you're just Pokémon thieves![f000]븀\u0000\nDon't think I'll ever forgive you![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_ShutGuysWorstTalk, 8, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_ShutGuysWorstTalk, 8, 0, 0
+    MessageWindowCloseAll
     // "Team Plasma: In the ranch,\nwe got chased by Lillipup...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaRanchWe, 11, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaRanchWe, 11, 0, 0
+    MessageWindowCloseAll
     // "Team Plasma: And now we're getting\ninvolved in trouble. This kinda stinks.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaNowWere, 10, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaNowWere, 10, 0, 0
+    MessageWindowCloseAll
     // "Team Plasma: Well, it's OK, isn't it?\nIf we steal their Pokémon...[f000]븁\u0000\nOK, kiddos, when you're\nready, give it your best shot![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaWellIts, 9, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 9, Movement_021C
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaWellIts, 9, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 9, Movement_021C
     VMSleep 8
-    ActorCmdExec 11, Movement_021C
-    ActorCmdExec 10, Movement_021C
-    ActorCmdWait
+    ActorCommandExec 11, Movement_021C
+    ActorCommandExec 10, Movement_021C
+    ActorCommandWait
     VMSleep 20
-    ActorCmdExec 8, Movement_0214
-    ActorCmdExec 7, Movement_0214
-    ActorCmdWait
-    ActorCmdExec 8, Movement_0988
-    ActorCmdWait
+    ActorCommandExec 8, Movement_0214
+    ActorCommandExec 7, Movement_0214
+    ActorCommandWait
+    ActorCommandExec 8, Movement_0988
+    ActorCommandWait
     // "[f000]Ā\u0001\u0001: I'll crush you\nand your new plans![f000]븁\u0000\nI can never forgive Team Plasma![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_IllCrushNewPlans, 8, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_IllCrushNewPlans, 8, 0, 0
+    MessageWindowCloseAll
     BGMChangeMap
     WorkSetConst EVENT_WORK_0x40ac, 5
     VMReturn
@@ -467,17 +467,17 @@ Script_11:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Roxie: [f000]Ā\u0001\u0000!\nHelp out!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxieHelpOut, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
-    ActorCmdExec 7, Movement_025C
-    ActorCmdWait
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieHelpOut, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    ActorCommandExec 7, Movement_025C
+    ActorCommandWait
     VMJump L_0666
 
 L_064C:
     SEPlay SEQ_SE_MESSAGE
     ActorWalkRoute 255, 239, 670, 0, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     VMCall L_0555
 
 L_0666:
@@ -495,15 +495,15 @@ Script_12:
     WordSetLoadRivalName 1
     SEPlay SEQ_SE_MESSAGE
     // "[f000]Ā\u0001\u0001: Dirty Pokémon thieves..."
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_DirtyPokemonThieves, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_DirtyPokemonThieves, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     VMJump L_0703
 
 L_069F:
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x8022, 0
-    PlayerGetDir 0x8022
+    PlayerGetDirection 0x8022
     WorkCmpConst 0x8022, 3
     VMJumpIf CMP_EQ, L_06C0
     VMJump L_06D4
@@ -522,7 +522,7 @@ L_06E7:
     VMJump L_06FB
 
 L_06FB:
-    ActorCmdWait
+    ActorCommandWait
     VMCall L_0555
 
 L_0703:
@@ -535,16 +535,16 @@ Script_13:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Team Plasma: What?\nThink you can beat me?"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaWhatThink, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaWhatThink, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_091B
     TrainerBGMPlayPush TRAINER_TEAM_PLASMA_GRUNT_47
     // "Ha ha! Your Pokémon will be\nhelping us take over the world[f000]븀\u0000\nin a few seconds![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_HaHaPokemonWill, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_HaHaPokemonWill, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_44, 0, 0
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -558,50 +558,50 @@ L_0769:
     CallTrainerLose
 
 L_076B:
-    ActorCmdExec 8, Movement_023C
-    ActorCmdExec 7, Movement_023C
-    ActorCmdWait
-    ActorCmdExec 9, Movement_09B0
+    ActorCommandExec 8, Movement_023C
+    ActorCommandExec 7, Movement_023C
+    ActorCommandWait
+    ActorCommandExec 9, Movement_09B0
     VMSleep 8
-    ActorCmdExec 11, Movement_09B0
-    ActorCmdExec 10, Movement_09B0
-    ActorCmdWait
+    ActorCommandExec 11, Movement_09B0
+    ActorCommandExec 10, Movement_09B0
+    ActorCommandWait
     // "Team Plasma: I can't believe\nkids like these caught us off guard![f000]븁\u0000\nTch... Let's run![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaCantBelieve, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 9, Movement_09C0
-    ActorCmdWait
-    ActorCmdExec 9, Movement_09CC
-    ActorCmdExec 255, Movement_0990
-    ActorCmdWait
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaCantBelieve, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 9, Movement_09C0
+    ActorCommandWait
+    ActorCommandExec 9, Movement_09CC
+    ActorCommandExec 255, Movement_0990
+    ActorCommandWait
     ActorWalkRoute 9, 228, 670, 1, 4, 0
     ActorWalkRoute 10, 228, 670, 1, 4, 1
     VMSleep 4
     ActorWalkRoute 11, 228, 670, 1, 4, 1
     VMSleep 16
-    ActorCmdExec 255, Movement_0254
-    ActorCmdExec 7, Movement_0254
-    ActorCmdExec 8, Movement_0254
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0254
+    ActorCommandExec 7, Movement_0254
+    ActorCommandExec 8, Movement_0254
+    ActorCommandWait
     ActorDelete 9
     ActorDelete 10
     ActorDelete 11
-    ActorCmdExec 8, Movement_021C
-    ActorCmdWait
+    ActorCommandExec 8, Movement_021C
+    ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Tsk!\nWhat a bunch of creeps![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_TskWhatBunchCreeps, 8, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_TskWhatBunchCreeps, 8, 0, 0
+    MessageWindowCloseAll
     // "Roxie: Split up! You,\ngo check Route 20![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxieSplitUpGo, 7, 0, 0
-    MsgWinCloseAll
-    ActorCmdExec 7, Movement_0930
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieSplitUpGo, 7, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 7, Movement_0930
+    ActorCommandWait
     ActorWalkRoute 7, 237, 669, 0, 8, 1
-    ActorCmdWait
+    ActorCommandWait
     // "If I'd lost, my precious\nPokémon would've been taken![f000]븁\u0000\nThanks, you two![f000]븁\u0000\nUse this![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_IfIdLostPrecious, 7, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_IfIdLostPrecious, 7, 0, 0
+    MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 420
@@ -610,22 +610,22 @@ L_076B:
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorWalkRoute 7, 228, 669, 0, 4, 0
-    ActorCmdWait
+    ActorCommandWait
     ActorDelete 7
     ActorWalkRoute 8, 238, 670, 0, 8, 1
-    ActorCmdWait
-    ActorCmdExec 8, Movement_0244
+    ActorCommandWait
+    ActorCommandExec 8, Movement_0244
     VMSleep 8
-    ActorCmdExec 255, Movement_024C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_024C
+    ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: That's...\na Hidden Machine, right?[f000]븀\u0000\nIt's Cut![f000]븁\u0000\nPokémon that know Cut\ncan use it even when they're not[f000]븀\u0000\nin battle to cut down small trees![f000]븁\u0000\nOh! But more importantly,\nlet's go after Team Plasma![f000]븁\u0000\nC’mon! We’re splitting up\nand searching Route 20![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_ThatsHiddenMachineRight, 8, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_ThatsHiddenMachineRight, 8, 0, 0
+    MessageWindowCloseAll
     ActorWalkRoute 8, 228, 670, 0, 4, 0
     VMSleep 8
-    ActorCmdExec 255, Movement_0254
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0254
+    ActorCommandWait
     ActorDelete 8
     SEWait
     WorkSetConst EVENT_WORK_0x40ac, 6
@@ -638,9 +638,9 @@ L_076B:
 
 L_091B:
     // "That's right!\nDon't try opposing us!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_ThatsRightDontTry, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_ThatsRightDontTry, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0929:
     FinishAllEvents
@@ -708,8 +708,8 @@ Script_15:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "This is Virbank City!\nCity of falling fog and rising stars!"
-    MsgPlaceSign VirbankCity_Text_VirbankCityCityFalling, 1
-    MsgPlaceSignClose
+    MessagePlaceSign VirbankCity_Text_VirbankCityCityFalling, 1
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -719,8 +719,8 @@ Script_16:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Pokéstar Studios Ahead\nBringing a new golden age of cinema!"
-    MsgPlaceSign VirbankCity_Text_PokestarStudiosAheadBringing, 2
-    MsgPlaceSignClose
+    MessagePlaceSign VirbankCity_Text_PokestarStudiosAheadBringing, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -730,8 +730,8 @@ Script_17:
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
     // "Virbank City Pokémon Gym\nLeader: Roxie[f000]븀\u0000\nPoison days, poison on the stage!"
-    MsgPlaceSign VirbankCity_Text_VirbankCityPokemonGym, 2
-    MsgPlaceSignClose
+    MessagePlaceSign VirbankCity_Text_VirbankCityPokemonGym, 2
+    MessagePlaceSignClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -742,10 +742,10 @@ Script_18:
     ActorSetEyeToEye
     PVPlay 505, 0
     // "Hoooog!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_Hoooog, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_Hoooog, 0, 0
     PVWait
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -755,9 +755,9 @@ Script_19:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "My Medal's really pretty, isn't it?![f000]븁\u0000\nIf you solve the Hint Medal riddles,\nyou can collect more and more of them!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_MedalsReallyPrettyIsnt, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_MedalsReallyPrettyIsnt, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -767,9 +767,9 @@ Script_20:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "First, turn the C-Gear's power on![f000]븁\u0000\nThen tap [f000][ff00]\u0001\u0001CONNECTED[f000][ff00]\u0001\u0000\nin the center of the C-Gear screen[f000]븀\u0000\nto check the Tag Log!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_FirstTurnCGears, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_FirstTurnCGears, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -779,9 +779,9 @@ Script_21:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "First, turn the C-Gear's power on![f000]븁\u0000\nThen tap [f000][ff00]\u0001\u0001WIRELESS[f000][ff00]\u0001\u0000.\nFinally, tap [f000][ff00]\u0001\u0001ENTRALINK[f000][ff00]\u0001\u0000![f000]븀\u0000\nIf you have some time, give it a try![f000]븀\u0000\nIt's amazing!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_FirstTurnCGears_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_FirstTurnCGears_2, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -791,9 +791,9 @@ Script_22:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "One, two, three, four, five, six![f000]븁\u0000\nThe number of Poké Balls\nyou can put in your belt is six.[f000]븀\u0000\nSo you can take six Pokémon with you!"
-    ParentActorMsg MSGFILE_SCRIPT, VirbankCity_Text_OneTwoThreeFour, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_OneTwoThreeFour, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -805,21 +805,21 @@ Script_23:
     EvCameraMoveTo 9688, 0, 0xed000, 0xf18000, 0, 0x29e8000, 20
     EvCameraWait
     // "Roxie: I thought your movie\nwas pretty good.[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxieThoughtMoviePretty, 1, 4, 0
-    MsgWinCloseAll
-    ActorCmdExec 0, Movement_0274
-    ActorCmdWait
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieThoughtMoviePretty, 1, 4, 0
+    MessageWindowCloseAll
+    ActorCommandExec 0, Movement_0274
+    ActorCommandWait
     // "Pop Roxie: So you saw it...[f000]븁\u0000\nThat movie was...[f000]븁\u0000\nNo, it wasn't the movie. It was me.\nI was so excited that I didn't really[f000]븀\u0000\nbecome Riolu-Man![f000]븁\u0000\nActing like that won't\nthrill or excite anyone...[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_PopRoxieSawMovie, 0, 6, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_PopRoxieSawMovie, 0, 6, 0
+    MessageWindowCloseAll
     // "Roxie: C'mon!\nDon't get down![f000]븁\u0000\nYou can keep trying while\nyou continue on as captain![f000]븁\u0000\nAs long as you don't cause anyone\ntrouble, I won't get mad.[f000]븁\u0000\nI don't know how the Pokéstar Studios\npeople feel about that, though![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_RoxieCmonDontGet, 1, 4, 0
-    MsgWinCloseAll
-    ActorCmdExec 1, Movement_0254
-    ActorCmdWait
-    ActorCmdExec 1, Movement_0264
-    ActorCmdWait
-    PlayerGetGPos 0x8020, 0x8021
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieCmonDontGet, 1, 4, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, Movement_0254
+    ActorCommandWait
+    ActorCommandExec 1, Movement_0264
+    ActorCommandWait
+    PlayerGetGPosition 0x8020, 0x8021
     WorkCmpConst 0x8021, 669
     VMJumpIf CMP_EQ, L_0B37
     VMJump L_0B43
@@ -848,17 +848,17 @@ L_0B75:
 
 L_0B81:
     ActorWalkRoute 1, 0x8020, 0x8021, 1, 8, 1
-    ActorCmdWait
-    PlayerGetGPos 0x8020, 0x8021
+    ActorCommandWait
+    PlayerGetGPosition 0x8020, 0x8021
     WorkCmpConst 0x8021, 669
     VMJumpIf CMP_EQ, L_0BAA
     VMJump L_0BC6
 
 L_0BAA:
-    ActorCmdExec 1, Movement_0244
+    ActorCommandExec 1, Movement_0244
     VMSleep 8
-    ActorCmdExec 255, Movement_024C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_024C
+    ActorCommandWait
     VMJump L_0C0E
 
 L_0BC6:
@@ -875,18 +875,18 @@ L_0BDF:
     VMJump L_0C0E
 
 L_0BF2:
-    ActorCmdExec 1, Movement_024C
+    ActorCommandExec 1, Movement_024C
     VMSleep 8
-    ActorCmdExec 255, Movement_0244
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0244
+    ActorCommandWait
     VMJump L_0C0E
 
 L_0C0E:
     WordSetLoadRivalName 1
     // "Oh...\nDid you hear us?[f000]븁\u0000\nWell, it looks like everyone\nfrom Team Plasma got away...[f000]븁\u0000\nI don't feel really good about it,\nbut at least they're gone.[f000]븁\u0000\nOh! There was a lot of ruckus, but\nyou can sail to Castelia City now![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_OhDidHearUs, 1, 0, 0
-    MsgWinCloseAll
-    PlayerGetGPos 0x8020, 0x8021
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_OhDidHearUs, 1, 0, 0
+    MessageWindowCloseAll
+    PlayerGetGPosition 0x8020, 0x8021
     WorkCmpConst 0x8021, 669
     VMJumpIf CMP_EQ, L_0C38
     VMJump L_0C44
@@ -916,17 +916,17 @@ L_0C76:
 L_0C82:
     ActorWalkRoute 1, 228, 0x8021, 1, 8, 1
     VMSleep 12
-    ActorCmdExec 255, Movement_0254
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0254
+    ActorCommandWait
     ActorDelete 1
     // "Pop Roxie: OK! I guess\nI'll do my best as a captain![f000]븁\u0000\nI'll excite and thrill everyone\nby barreling through rough waves![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, VirbankCity_Text_PopRoxieOkGuess, 0, 6, 0
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_025C
+    ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_PopRoxieOkGuess, 0, 6, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_025C
     ActorWalkRoute 0, 242, 669, 1, 8, 0
-    ActorCmdWait
-    ActorCmdExec 0, Movement_020C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 0, Movement_020C
+    ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait

@@ -74,8 +74,8 @@ Script_7:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a subway map of the Unova region.[f000]븁\u0000"
-    InfoMsg GearStation6_Text_ItsSubwayMapUnova, 2
-    MsgWinCloseAll
+    InfoMessage GearStation6_Text_ItsSubwayMapUnova, 2
+    MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
     FieldClose

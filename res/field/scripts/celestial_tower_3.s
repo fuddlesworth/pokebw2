@@ -19,7 +19,7 @@ Script_1:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0053
-    ActorSetGPos 2, 14, 0, 7, 1
+    ActorSetGPosition 2, 14, 0, 7, 1
 
 L_0053:
     VMHalt
@@ -33,16 +33,16 @@ Script_2:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0107
     // "I'm invincible now!\n'Cause I'm full of hate![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, CelestialTower3_Text_ImInvincibleNowCause, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_ImInvincibleNowCause, 0, 0
+    MessageWindowCloseAll
     CallTrainerBattle TRAINER_NURSERY_AIDE_ILSE, 0, 0
     VMCall L_01AB
     // "Why... How come?[f000]븁\u0000\nAll I wanted to do was raise the same\nPokémon as he did and battle together!"
-    ParentActorMsg MSGFILE_SCRIPT, CelestialTower3_Text_WhyHowComeAll, 0, 0
-    MsgWaitAdvance
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_WhyHowComeAll, 0, 0
+    MessageWaitAdvance
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x40ee, 3
-    PlayerGetGPos 0x8021, 0x8022
+    PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 14
     VMStackCmp CMP_EQ
@@ -52,16 +52,16 @@ Script_2:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00E7
     ActorWalkRoute 2, 14, 9, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 2, Movement_024C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 2, Movement_024C
+    ActorCommandWait
     VMJump L_0101
 
 L_00E7:
     ActorWalkRoute 2, 14, 7, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 2, Movement_0254
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 2, Movement_0254
+    ActorCommandWait
 
 L_0101:
     VMJump L_0128
@@ -72,9 +72,9 @@ L_0107:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0128
     // "Why... How come?[f000]븁\u0000\nAll I wanted to do was raise the same\nPokémon as he did and battle together!"
-    ParentActorMsg MSGFILE_SCRIPT, CelestialTower3_Text_WhyHowComeAll, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_WhyHowComeAll, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0128:
     FinishAllEvents
@@ -92,8 +92,8 @@ Script_3:
     VMJumpIf CMP_STACK, L_0197
     TrainerBGMPlayPush TRAINER_SCHOOL_KID_ALBERTA
     // "Thanks to my little Litwick's light,\nmy victory is coming into view![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, CelestialTower3_Text_ThanksLittleLitwicksLight, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_ThanksLittleLitwicksLight, 0, 0
+    ActorMessageClose
     CallTrainerBattle TRAINER_SCHOOL_KID_ALBERTA, 0, 0
     VMCall L_01AB
     WorkSetConst EVENT_WORK_0x40ef, 1
@@ -102,16 +102,16 @@ Script_3:
     FlagReset EVENT_FLAG_0x033c
     TrainerFlagSet TRAINER_SCHOOL_KID_ALBERTA
     // "Losing a battle is so draining.\nI feel really burned out somehow."
-    ParentActorMsg MSGFILE_SCRIPT, CelestialTower3_Text_LosingBattleDrainingFeel, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_LosingBattleDrainingFeel, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMJump L_01A5
 
 L_0197:
     // "Losing a battle is so draining.\nI feel really burned out somehow."
-    ParentActorMsg MSGFILE_SCRIPT, CelestialTower3_Text_LosingBattleDrainingFeel, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_LosingBattleDrainingFeel, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_01A5:
     FinishAllEvents
@@ -136,17 +136,17 @@ L_01CC:
 Script_4:
     ActorsPauseAll
     TrainerBGMPlayPush TRAINER_SCHOOL_KID_ALBERTA
-    ActorCmdExec 3, Movement_026C
-    ActorCmdWait
-    PlayerGetGPos 0x8021, 0x8022
+    ActorCommandExec 3, Movement_026C
+    ActorCommandWait
+    PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 1
     ActorWalkRoute 3, 0x8021, 0x8022, 1, 8, 1
-    ActorCmdWait
-    ActorCmdExec 255, Movement_024C
-    ActorCmdWait
+    ActorCommandWait
+    ActorCommandExec 255, Movement_024C
+    ActorCommandWait
     // "Thanks to my little Litwick's light,\nmy victory is coming into view![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, CelestialTower3_Text_ThanksLittleLitwicksLight, 3, 0, 0
-    ActorMsgClose
+    ActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_ThanksLittleLitwicksLight, 3, 0, 0
+    ActorMessageClose
     CallTrainerBattle TRAINER_SCHOOL_KID_ALBERTA, 0, 0
     VMCall L_01AB
     WorkSetConst EVENT_WORK_0x40ef, 1
@@ -155,9 +155,9 @@ Script_4:
     FlagReset EVENT_FLAG_0x033c
     TrainerFlagSet TRAINER_SCHOOL_KID_ALBERTA
     // "Losing a battle is so draining.\nI feel really burned out somehow."
-    ActorMsg MSGFILE_SCRIPT, CelestialTower3_Text_LosingBattleDrainingFeel, 3, 0, 0
+    ActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_LosingBattleDrainingFeel, 3, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

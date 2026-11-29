@@ -13,7 +13,7 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I am researching Pokémon Fossils here.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10280_Text_AmResearchingPokemonFossils, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10280_Text_AmResearchingPokemonFossils, 0, 0
     VMStackPush EVENT_WORK_0x417a
     VMStackPushConst 0
     VMStackCmp CMP_NE
@@ -28,8 +28,8 @@ L_004F:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00A7
     // "You have a Fossil, don't you?\nShall I turn it back into a Pokémon?"
-    ParentActorMsg MSGFILE_SCRIPT, Global10280_Text_HaveFossilDontShall, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, Global10280_Text_HaveFossilDontShall, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -54,9 +54,9 @@ L_00B3:
     VMHalt
 
 L_00B9:
-    ParentActorMsg MSGFILE_SCRIPT, 0x8020, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, 0x8020, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     VMReturn
 
 L_00C9:
@@ -89,7 +89,7 @@ L_011B:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
     // "Which Fossil should I turn back\ninto a Pokémon?"
-    ActorMsg MSGFILE_SCRIPT, Global10280_Text_WhichFossilShouldTurn, 6, 2, 0
+    ActorMessage MSGFILE_SCRIPT, Global10280_Text_WhichFossilShouldTurn, 6, 2, 0
     WorkSetConst 0x8022, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32804
     WorkSetConst 0x8025, 99
@@ -206,16 +206,16 @@ L_031D:
 L_031F:
     WordSetItemName 0, 0x8022
     // "OK, then![f000]븁\u0000\nI'll turn that [f000]ĉ\u0001\u0000\nback into a Pokémon for you![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10280_Text_OkThenIllTurn, 0, 0
-    ActorMsgClose
+    ParentActorMessage MSGFILE_SCRIPT, Global10280_Text_OkThenIllTurn, 0, 0
+    ActorMessageClose
     ItemSub 0x8022, 1, 0x8010
     RecordAdd 89, 1
     JoinAvenueRecordActivity 15
-    ActorCmdExec 6, Movement_06E4
-    ActorCmdWait
+    ActorCommandExec 6, Movement_06E4
+    ActorCommandWait
     VMSleep 90
-    ActorCmdExec 6, Movement_06F0
-    ActorCmdWait
+    ActorCommandExec 6, Movement_06F0
+    ActorCommandWait
     VMCall L_05C9
     VMCall L_0368
     VMReturn
@@ -223,10 +223,10 @@ L_031F:
 L_0368:
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
-    WordSetPokeSpecies 0, 0x8023
+    WordSetPokemonSpecies 0, 0x8023
     // "The Fossil you gave me turned back into\na Pokémon![f000]븁\u0000\nThis is [f000]ā\u0001\u0000!\nPlease take good care of it.[f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, Global10280_Text_FossilGaveTurnedBack, 0, 0
-    PokePartyGetCount 0x8027, 0
+    ParentActorMessage MSGFILE_SCRIPT, Global10280_Text_FossilGaveTurnedBack, 0, 0
+    PokemonPartyGetCount 0x8027, 0
     VMStackPush 0x8027
     VMStackPushConst 6
     VMStackCmp CMP_EQ
@@ -237,27 +237,27 @@ L_0368:
     VMJump L_0410
 
 L_03B4:
-    ActorMsgClose
+    ActorMessageClose
     WordSetPlayerName 0
-    WordSetPokeSpecies 1, 0x8023
+    WordSetPokemonSpecies 1, 0x8023
     MEPlay SEQ_ME_POKEGET
     // "[f000]Ā\u0001\u0000 received\n[f000]ā\u0001\u0001!"
-    SystemMsg Global10280_Text_Received, 2
+    SystemMessage Global10280_Text_Received, 2
     MEWait
-    MsgWaitAdvance
-    SystemMsgClose
-    PokePartyAdd 0x8010, 0x8023, 0, 25
-    WordSetPokeSpecies 0, 0x8023
+    MessageWaitAdvance
+    SystemMessageClose
+    PokemonPartyAdd 0x8010, 0x8023, 0, 25
+    WordSetPokemonSpecies 0, 0x8023
     // "Would you like to give a nickname to the\nnewly received [f000]ā\u0001\u0000?"
-    SystemMsg Global10280_Text_WouldLikeGiveNickname, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage Global10280_Text_WouldLikeGiveNickname, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_040A
     WorkGet 0x8026, 0x8027
-    CallPokeNameInput 0x8010, 0x8026, 1
+    CallPokemonNameInput 0x8010, 0x8026, 1
 
 L_040A:
     WorkSetConst EVENT_WORK_0x417a, 0

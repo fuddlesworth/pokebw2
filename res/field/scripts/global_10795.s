@@ -27,9 +27,9 @@
 L_0058:
     SEPlay SEQ_SE_MESSAGE
     // "Look!\nYou've found a narrow path![f000]븁\u0000\nWill you follow it?"
-    SystemMsg Global10795_Text_LookYouveFoundNarrow, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage Global10795_Text_LookYouveFoundNarrow, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     SEWait
     VMStackPush 0x8010
     VMStackPushConst 0

@@ -15,11 +15,11 @@ L_002A:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004D
-    ObjInitWarpGPos 1, 23, 0, 1
+    ObjInitWarpGPosition 1, 23, 0, 1
     VMJump L_0057
 
 L_004D:
-    ObjInitWarpGPos 0, 23, 0, 1
+    ObjInitWarpGPosition 0, 23, 0, 1
 
 L_0057:
     VMReturn
@@ -38,7 +38,7 @@ Script_4:
 Script_1:
     ActorsPauseAll
     GameGetVersion 0x8020
-    PlayerGetDir 0x8021
+    PlayerGetDirection 0x8021
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ

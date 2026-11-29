@@ -10,15 +10,15 @@
 // What the allocators return when no run of blocks is free
 #define AREA_MANAGER_FAIL 0xffffffff
 
-AreaMan *GFL_AreaManCreate(u32 blocks, HeapID heapId);
-void GFL_AreaManFree(AreaMan *man);
+AreaMan *GFL_AreaManagerCreate(u32 blocks, HeapID heapId);
+void GFL_AreaManagerFree(AreaMan *man);
 // Finds a free run of size blocks anywhere, searching up from the first block
-u32 GFL_AreaManAllocDefault(AreaMan *man, u32 size);
+u32 GFL_AreaManagerAllocDefault(AreaMan *man, u32 size);
 // Finds a free run of size blocks within the count blocks from start, searching up from start or down from it
-u32 GFL_AreaManAllocHead(AreaMan *man, u32 start, u32 count, u32 size);
-u32 GFL_AreaManAllocTail(AreaMan *man, u32 start, u32 count, u32 size);
+u32 GFL_AreaManagerAllocHead(AreaMan *man, u32 start, u32 count, u32 size);
+u32 GFL_AreaManagerAllocTail(AreaMan *man, u32 start, u32 count, u32 size);
 // Marks a run of blocks as used, returning whether they were free, or marks them free again
-BOOL GFL_AreaManSetBits(AreaMan *man, u32 pos, u32 size);
-void GFL_AreaManDeAlloc(AreaMan *man, u32 pos, u32 size);
+BOOL GFL_AreaManagerSetBits(AreaMan *man, u32 pos, u32 size);
+void GFL_AreaManagerDeAlloc(AreaMan *man, u32 pos, u32 size);
 
 #endif // POKEBW2_GFL_HEAP_HEAP_AREA_MANAGER_H

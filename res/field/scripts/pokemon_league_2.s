@@ -23,9 +23,9 @@ Script_2:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x016f
     BMSetVisible 8, 31, 50, 1
-    BMCreateHandleByGPos 0x8020, 8, 31, 50
-    BMHndAudioVisualAnmPlay 0x8020, 0
-    BMHndAnmWait 0x8020
+    BMCreateHandleByGPosition 0x8020, 8, 31, 50
+    BMHndAudioVisualAnimPlay 0x8020, 0
+    BMHndAnimWait 0x8020
     BMReleaseHandle 0x8020
     SEPlay SEQ_SE_FLD_118
     FinishAllEvents
@@ -64,9 +64,9 @@ Script_3:
 L_00EC:
     SEPlay SEQ_SE_MESSAGE
     // "Words are engraved on the statue:[f000]븁\u0000\n“Four great warriors form\n this Pokémon League.[f000]븁\u0000\n To the southwest is one who\n does not fear the Ghost type.[f000]븁\u0000\n To the southeast is one who\n channels the power of the Fighting type.[f000]븁\u0000\n To the northwest is one who\n has mastered the Dark type.[f000]븁\u0000\n To the northeast is one who\n knows the mind of the Psychic type.[f000]븁\u0000\n If you can defeat these warriors with\n your courage and wisdom,[f000]븀\u0000\n you shall be led to the summit,[f000]븀\u0000\n where the strongest Champion awaits.\""
-    InfoMsg PokemonLeague2_Text_WordsEngravedStatueFour, 2
+    InfoMessage PokemonLeague2_Text_WordsEngravedStatueFour, 2
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_00F9:
     WorkSetConst 0x8024, 0

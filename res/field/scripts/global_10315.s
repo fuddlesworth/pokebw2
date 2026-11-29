@@ -16,7 +16,7 @@ Script_1:
     ActorsPauseAll
     WorkSetConst 0x8028, 0
     SEPlay SEQ_SE_MESSAGE
-    PokePartyGetCountBySpecies 479, 0x8028
+    PokemonPartyGetCountBySpecies 479, 0x8028
     VMStackPush 0x8028
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -27,8 +27,8 @@ Script_1:
 
 L_006D:
     // "It's full of cardboard boxes with\nelectrical appliances in them.[f000]븁\u0000\nOh? Rotom would like to investigate the\nmotors of the electrical appliances...[f000]븁\u0000\nIs that OK?"
-    SystemMsg Global10315_Text_ItsFullCardboardBoxes_2, 2
-    YesNoWin 0x8010
+    SystemMessage Global10315_Text_ItsFullCardboardBoxes_2, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -37,7 +37,7 @@ L_006D:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C4
-    PokePartyFindBySpecies 479, 0x8010, 0x8021
+    PokemonPartyFindBySpecies 479, 0x8010, 0x8021
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -49,9 +49,9 @@ L_00BE:
 
 L_00C4:
     // "Which Rotom will you allow\nto enter a motor?[f000]븁\u0000"
-    SystemMsg Global10315_Text_WhichRotomWillAllow, 2
-    SystemMsgClose
-    CallPokeSelect 0, 0x8010, 0x8021, 0
+    SystemMessage Global10315_Text_WhichRotomWillAllow, 2
+    SystemMessageClose
+    CallPokemonSelect 0, 0x8010, 0x8021, 0
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -83,24 +83,24 @@ L_012C:
     VMHalt
 
 L_0132:
-    SystemMsg 0x8022, 2
+    SystemMessage 0x8022, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_013E:
-    SystemMsg 0x8022, 2
+    SystemMessage 0x8022, 2
     MEPlay SEQ_ME_LVUP
     MEWait
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
     VMReturn
 
 L_0150:
     WorkSetConst 0x8029, 0
     WorkSetConst 0x802a, 0
     WorkSetConst 0x8010, 0
-    PokePartyIsEgg 0x802a, 0x8021
+    PokemonPartyIsEgg 0x802a, 0x8021
     VMStackPush 0x802a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -111,7 +111,7 @@ L_0150:
     VMJump L_01CA
 
 L_0193:
-    PokePartyGetSpecies 0x8029, 0x8021
+    PokemonPartyGetSpecies 0x8029, 0x8021
     VMStackPush 0x8029
     VMStackPushConst 479
     VMStackCmp CMP_EQ
@@ -132,8 +132,8 @@ L_01CC:
     WorkSetConst 0x802c, 0
     WorkSetConst 0x802d, 0
     WorkSetConst 0x802c, 0
-    PokePartyGetForme 0x8020, 0x8021
-    WordSetPartyPokeName 0, 0x8021
+    PokemonPartyGetForme 0x8020, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
 
 L_01EF:
     VMStackPush 0x802c
@@ -141,7 +141,7 @@ L_01EF:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02FF
     // "Which appliance's motor will you\nallow [f000]Ă\u0001\u0000 to enter?"
-    SystemMsg Global10315_Text_WhichAppliancesMotorWill, 2
+    SystemMessage Global10315_Text_WhichAppliancesMotorWill, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32813
     ListMenuAdd 7, 65535, 1
     ListMenuAdd 8, 65535, 2
@@ -182,15 +182,15 @@ L_0293:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E2
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     // "[f000]Ă\u0001\u0000 hasn't entered a motor.[f000]븁\u0000"
-    SystemMsg Global10315_Text_HasntEnteredMotor, 2
+    SystemMessage Global10315_Text_HasntEnteredMotor, 2
     VMJump L_02ED
 
 L_02E2:
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     // "This [f000]Ă\u0001\u0000 has already entered\nthat appliance motor.[f000]븁\u0000"
-    SystemMsg Global10315_Text_HasAlreadyEnteredAppliance, 2
+    SystemMessage Global10315_Text_HasAlreadyEnteredAppliance, 2
 
 L_02ED:
     VMJump L_02F9
@@ -207,19 +207,19 @@ L_02FF:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0335
     VMCall L_044B
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     WorkSetConst 0x8022, 23
     VMCall L_0132
     WorkSetConst 0x8010, 1
     VMJump L_0356
 
 L_0335:
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     PVPlay 479, 0
     // "[f000]Ă\u0001\u0000 entered the motor."
-    SystemMsg Global10315_Text_EnteredMotor, 2
+    SystemMessage Global10315_Text_EnteredMotor, 2
     PVWait
-    MsgWaitAdvance
+    MessageWaitAdvance
     WorkSetConst 0x8023, 0
     VMCall L_04C1
 
@@ -228,11 +228,11 @@ L_0356:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0377
-    PokePartyChangeRotomForme 0x8021, 0x8023, 0x802b
+    PokemonPartyChangeRotomForme 0x8021, 0x8023, 0x802b
     VMJump L_038D
 
 L_0377:
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     WordSetMoveName 1, 0x8024
     WorkSetConst 0x8022, 17
     VMCall L_0132
@@ -303,8 +303,8 @@ L_044B:
     WorkGet 0x8026, 0x8020
     VMCall L_038F
     WorkGet 0x802e, 0x8027
-    PokePartyHasMove 0x8010, 0x802e, 0x8021
-    PokePartyGetMoveCount 0x802f, 0x8021
+    PokemonPartyHasMove 0x8010, 0x802e, 0x8021
+    PokemonPartyGetMoveCount 0x802f, 0x8021
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -318,10 +318,10 @@ L_044B:
     VMJump L_04BF
 
 L_04AF:
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     WordSetMoveName 2, 0x802e
     // "[f000]Ă\u0001\u0000 forgot [f000]ć\u0001\u0002...[f000]븁\u0000"
-    SystemMsg Global10315_Text_Forgot, 2
+    SystemMessage Global10315_Text_Forgot, 2
 
 L_04BF:
     VMReturn
@@ -335,7 +335,7 @@ L_04C1:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_04FA
-    PokePartyHasMove 0x8010, 0x8030, 0x8021
+    PokemonPartyHasMove 0x8010, 0x8030, 0x8021
     VMJump L_0500
 
 L_04FA:
@@ -353,7 +353,7 @@ L_0500:
 
 L_052B:
     WorkSetConst 0x8031, 0
-    PokePartyGetMoveCount 0x8031, 0x8021
+    PokemonPartyGetMoveCount 0x8031, 0x8021
     VMStackPush 0x8031
     VMStackPushConst 4
     VMStackCmp CMP_EQ
@@ -363,7 +363,7 @@ L_052B:
 
 L_0556:
     WorkSetConst 0x8010, 1
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     WordSetMoveName 2, 0x8024
     WorkSetConst 0x8022, 20
     VMCall L_013E
@@ -372,11 +372,11 @@ L_0572:
     VMReturn
 
 L_0574:
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     WordSetMoveName 1, 0x8025
     WordSetMoveName 2, 0x8024
     // "1, [f000]븂\u0001\u00142, and[f000]븂\u0001\u0014... [f000]븂\u0001\u0014... [f000]븂\u0001\u0014... Ta-da![f000]븅\u0001\u0003[f000]븅\u0001\u0006[f000]븁\u0000\n[f000]Ă\u0001\u0000 forgot how to\nuse [f000]ć\u0001\u0001.[f000]븁\u0000\nAnd...[f000]븁\u0000"
-    SystemMsg Global10315_Text_12TaDa, 2
+    SystemMessage Global10315_Text_12TaDa, 2
     WorkSetConst 0x8022, 20
     VMCall L_013E
     VMReturn
@@ -390,17 +390,17 @@ L_05A3:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06C5
-    WordSetPartyPokeName 0, 0x8021
+    WordSetPartyPokemonName 0, 0x8021
     WordSetMoveName 1, 0x8024
     // "[f000]Ă\u0001\u0000 is trying to\nlearn [f000]ć\u0001\u0001.[f000]븁\u0000\nBut [f000]Ă\u0001\u0000 can't learn\nmore than four moves.[f000]븁\u0000\nDelete a move to make\nroom for [f000]ć\u0001\u0001?"
-    SystemMsg Global10315_Text_TryingLearnButCant, 2
-    YesNoWin 0x8010
+    SystemMessage Global10315_Text_TryingLearnButCant, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0698
-    SystemMsgClose
-    CallPokeMoveReplace 0x8010, 0x8023, 0x8021, 0x8024
+    SystemMessageClose
+    CallPokemonMoveReplace 0x8010, 0x8023, 0x8021, 0x8024
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -410,7 +410,7 @@ L_05A3:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0623
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8010, 0
     WorkSetConst 0x8032, 1
 
@@ -418,11 +418,11 @@ L_0623:
     VMJump L_0692
 
 L_0629:
-    PokePartyGetMove 0x8025, 0x8021, 0x8023
+    PokemonPartyGetMove 0x8025, 0x8021, 0x8023
     WordSetMoveName 1, 0x8025
     // "Is it OK to forget\nthe move [f000]ć\u0001\u0001?"
-    SystemMsg Global10315_Text_OkForgetMove, 2
-    YesNoWin 0x8010
+    SystemMessage Global10315_Text_OkForgetMove, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -438,7 +438,7 @@ L_066B:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0692
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8010, 0
     WorkSetConst 0x8032, 1
 
@@ -451,7 +451,7 @@ L_0698:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06BF
-    SystemMsgClose
+    SystemMessageClose
     WorkSetConst 0x8010, 0
     WorkSetConst 0x8032, 1
 
@@ -464,6 +464,6 @@ L_06C5:
 L_06C7:
     WordSetMoveName 1, 0x8024
     // "Give up on learning the\nmove [f000]ć\u0001\u0001?"
-    SystemMsg Global10315_Text_GiveUpLearningMove, 2
-    YesNoWin 0x8010
+    SystemMessage Global10315_Text_GiveUpLearningMove, 2
+    YesNoWindow 0x8010
     VMReturn

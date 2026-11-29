@@ -45,9 +45,9 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "A cool mind feels no heat!"
-    ParentActorMsg MSGFILE_SCRIPT, LentimasTownPokemonCenter_Text_CoolMindFeelsNo, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LentimasTownPokemonCenter_Text_CoolMindFeelsNo, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -85,9 +85,9 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hmm?\nAre you going to check the volcano, too?[f000]븁\u0000\nThe volcano here is the same kind of\nvolcano as Stark Mountain in the[f000]븀\u0000\nSinnoh region."
-    ParentActorMsg MSGFILE_SCRIPT, LentimasTownPokemonCenter_Text_HmmGoingCheckVolcano, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LentimasTownPokemonCenter_Text_HmmGoingCheckVolcano, 0, 0
     LastKeyWait
-    ActorMsgClose
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

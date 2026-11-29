@@ -15,19 +15,19 @@ Script_1:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh, Trainer!\nWant to ride this mining cart?"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0085
     // "Oh!\nLet's go by mining cart![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
+    MessageWindowCloseAll
     FadeOutBlack
-    ActorCmdExec 8, Movement_037C
+    ActorCommandExec 8, Movement_037C
     FadeWait
-    ActorCmdWait
+    ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
     FlagSet EVENT_FLAG_0x03bc
@@ -38,9 +38,9 @@ Script_1:
 
 L_0085:
     // "Oh! Anytime you'd like to ride it,\ntalk to me!"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_0093:
     FinishAllEvents
@@ -52,19 +52,19 @@ Script_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh, Trainer!\nWant to ride this mining cart?"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0100
     // "Oh!\nLet's go by mining cart![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
+    MessageWindowCloseAll
     FadeOutBlack
-    ActorCmdExec 13, Movement_037C
+    ActorCommandExec 13, Movement_037C
     FadeWait
-    ActorCmdWait
+    ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
     FlagSet EVENT_FLAG_0x03bd
@@ -75,9 +75,9 @@ Script_2:
 
 L_0100:
     // "Oh! Anytime you'd like to ride it,\ntalk to me!"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_010E:
     FinishAllEvents
@@ -89,26 +89,26 @@ Script_3:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh, Trainer!\nWant to ride this mining cart?"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0197
     // "Oh!\nLet's go by mining cart![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
-    ActorCmdExec 9, Movement_0394
+    ActorCommandExec 9, Movement_0394
     FadeExWait
-    ActorCmdWait
+    ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
     FlagSet EVENT_FLAG_0x03b8
     FlagReset EVENT_FLAG_0x03b9
     ActorDelete 9
     ActorAdd 12
-    ActorSetGPos 255, 26, 0, 73, 2
+    ActorSetGPosition 255, 26, 0, 73, 2
     VMSleep 60
     FadeEx 3, 16, 0, 2
     FadeExWait
@@ -116,9 +116,9 @@ Script_3:
 
 L_0197:
     // "Oh! Anytime you'd like to ride it,\ntalk to me!"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_01A5:
     FinishAllEvents
@@ -130,26 +130,26 @@ Script_4:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh, Trainer!\nWant to ride this mining cart?"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_022E
     // "Oh!\nLet's go by mining cart![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
-    ActorCmdExec 12, Movement_0394
+    ActorCommandExec 12, Movement_0394
     FadeExWait
-    ActorCmdWait
+    ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
     FlagSet EVENT_FLAG_0x03b9
     FlagReset EVENT_FLAG_0x03b8
     ActorDelete 12
     ActorAdd 9
-    ActorSetGPos 255, 58, 0, 90, 2
+    ActorSetGPosition 255, 58, 0, 90, 2
     VMSleep 60
     FadeEx 3, 16, 0, 2
     FadeExWait
@@ -157,9 +157,9 @@ Script_4:
 
 L_022E:
     // "Oh! Anytime you'd like to ride it,\ntalk to me!"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_023C:
     FinishAllEvents
@@ -171,26 +171,26 @@ Script_5:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh, Trainer!\nWant to ride this mining cart?"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C5
     // "Oh!\nLet's go by mining cart![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
-    ActorCmdExec 10, Movement_037C
+    ActorCommandExec 10, Movement_037C
     FadeExWait
-    ActorCmdWait
+    ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
     FlagSet EVENT_FLAG_0x03ba
     FlagReset EVENT_FLAG_0x03bb
     ActorDelete 10
     ActorAdd 11
-    ActorSetGPos 255, 26, 0, 48, 2
+    ActorSetGPosition 255, 26, 0, 48, 2
     VMSleep 60
     FadeEx 3, 16, 0, 2
     FadeExWait
@@ -198,9 +198,9 @@ Script_5:
 
 L_02C5:
     // "Oh! Anytime you'd like to ride it,\ntalk to me!"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_02D3:
     FinishAllEvents
@@ -212,26 +212,26 @@ Script_6:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Oh, Trainer!\nWant to ride this mining cart?"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
-    YesNoWin 0x8010
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhTrainerWantRide, 0, 0
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_035C
     // "Oh!\nLet's go by mining cart![f000]븁\u0000"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
-    MsgWinCloseAll
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
+    MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
-    ActorCmdExec 11, Movement_0394
+    ActorCommandExec 11, Movement_0394
     FadeExWait
-    ActorCmdWait
+    ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
     FlagSet EVENT_FLAG_0x03bb
     FlagReset EVENT_FLAG_0x03ba
     ActorDelete 11
     ActorAdd 10
-    ActorSetGPos 255, 47, 0, 88, 1
+    ActorSetGPosition 255, 47, 0, 88, 1
     VMSleep 60
     FadeEx 3, 16, 0, 2
     FadeExWait
@@ -239,9 +239,9 @@ Script_6:
 
 L_035C:
     // "Oh! Anytime you'd like to ride it,\ntalk to me!"
-    ParentActorMsg MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhAnytimeYoudLike, 0, 0
     LastKeyWait
-    MsgWinCloseAll
+    MessageWindowCloseAll
 
 L_036A:
     FinishAllEvents

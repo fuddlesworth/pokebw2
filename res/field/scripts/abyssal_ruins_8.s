@@ -28,10 +28,10 @@ Script_1:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait
-    ActorCmdExec 255, Movement_006C
+    ActorCommandExec 255, Movement_006C
     FadeInBlack
     FadeWait
-    ActorCmdWait
+    ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -44,16 +44,16 @@ Movement_006C:
 
 L_0078:
     SEPlay SEQ_SE_MESSAGE
-    MsgPlaceSignFont4 0x8020, 0
+    MessagePlaceSignFont4 0x8020, 0
     VMStackPush EVENT_WORK_0x418f
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_009D
-    MsgPlaceSignClose
-    MsgPlaceSign 0x8021, 0
+    MessagePlaceSignClose
+    MessagePlaceSign 0x8021, 0
 
 L_009D:
-    MsgPlaceSignClose
+    MessagePlaceSignClose
     VMReturn
 
 Script_2:
@@ -104,22 +104,22 @@ Script_7:
 Script_3:
     ActorsPauseAll
     // "It looks like you can climb down here![f000]븁\u0000\nWill you return to the lower floor?"
-    SystemMsg AbyssalRuins8_Text_LooksLikeCanClimb, 2
-    YesNoWin 0x8010
-    SystemMsgClose
+    SystemMessage AbyssalRuins8_Text_LooksLikeCanClimb, 2
+    YesNoWindow 0x8010
+    SystemMessageClose
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E3
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
-    PlayerGetGPos 0x8022, 0x8023
+    PlayerGetGPosition 0x8022, 0x8023
     WorkCmpConst 0x8022, 12
     VMJumpIf CMP_EQ, L_0169
     VMJump L_0177
 
 L_0169:
-    ActorCmdExec 255, Movement_02B4
+    ActorCommandExec 255, Movement_02B4
     VMJump L_01B9
 
 L_0177:
@@ -128,7 +128,7 @@ L_0177:
     VMJump L_0198
 
 L_018A:
-    ActorCmdExec 255, Movement_02C4
+    ActorCommandExec 255, Movement_02C4
     VMJump L_01B9
 
 L_0198:
@@ -137,11 +137,11 @@ L_0198:
     VMJump L_01B9
 
 L_01AB:
-    ActorCmdExec 255, Movement_02CC
+    ActorCommandExec 255, Movement_02CC
     VMJump L_01B9
 
 L_01B9:
-    ActorCmdWait
+    ActorCommandWait
     PlayerMoveToYAsync 0, 60, 64, 0
     VMSleep 40
     FadeOutBlack
@@ -152,14 +152,14 @@ L_01B9:
 
 L_01E3:
     WorkSetConst 0x8024, 0
-    PlayerGetDir 0x8024
+    PlayerGetDirection 0x8024
     WorkCmpConst 0x8024, 0
     VMJumpIf CMP_EQ, L_0200
     VMJump L_0210
 
 L_0200:
-    ActorCmdExec 255, Movement_0294
-    ActorCmdWait
+    ActorCommandExec 255, Movement_0294
+    ActorCommandWait
     VMJump L_0279
 
 L_0210:
@@ -168,8 +168,8 @@ L_0210:
     VMJump L_0233
 
 L_0223:
-    ActorCmdExec 255, Movement_029C
-    ActorCmdWait
+    ActorCommandExec 255, Movement_029C
+    ActorCommandWait
     VMJump L_0279
 
 L_0233:
@@ -178,8 +178,8 @@ L_0233:
     VMJump L_0256
 
 L_0246:
-    ActorCmdExec 255, Movement_02A4
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02A4
+    ActorCommandWait
     VMJump L_0279
 
 L_0256:
@@ -188,8 +188,8 @@ L_0256:
     VMJump L_0279
 
 L_0269:
-    ActorCmdExec 255, Movement_02AC
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02AC
+    ActorCommandWait
     VMJump L_0279
 
 L_0279:

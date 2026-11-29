@@ -12,16 +12,16 @@ L_0014:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0053
-    ObjInitWarpGPos 6, 65288, 80, 248
-    ObjInitWarpGPos 7, 65288, 80, 232
-    ObjInitWarpGPos 8, 65288, 80, 216
+    ObjInitWarpGPosition 6, 65288, 80, 248
+    ObjInitWarpGPosition 7, 65288, 80, 232
+    ObjInitWarpGPosition 8, 65288, 80, 216
     FlagSet EVENT_FLAG_0x036b
     VMJump L_0075
 
 L_0053:
-    ObjInitWarpGPos 3, 65288, 80, 248
-    ObjInitWarpGPos 4, 65288, 80, 232
-    ObjInitWarpGPos 5, 65288, 80, 216
+    ObjInitWarpGPosition 3, 65288, 80, 248
+    ObjInitWarpGPosition 4, 65288, 80, 232
+    ObjInitWarpGPosition 5, 65288, 80, 216
     FlagSet EVENT_FLAG_0x036a
 
 L_0075:

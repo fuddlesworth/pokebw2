@@ -29,11 +29,11 @@ L_0057:
 Script_4:
     ActorsPauseAll
     WordSetPlayerName 0
-    ActorCmdExec 254, Movement_02E8
+    ActorCommandExec 254, Movement_02E8
     VMSleep 8
-    ActorCmdExec 255, Movement_02D0
-    ActorCmdWait
-    PlayerGetGPos 0x8021, 0x8023
+    ActorCommandExec 255, Movement_02D0
+    ActorCommandWait
+    PlayerGetGPosition 0x8021, 0x8023
     WorkGet 0x8022, 0x8021
     VMStackPush 0x8021
     VMStackPushConst 11
@@ -51,36 +51,36 @@ L_00A5:
     EvCameraMoveTo 9688, 0, 0xed000, 0xa8000, 0xffff8000, 0xf8000, 32
     ActorWalkRoute 254, 0x8021, 15, 0, 8, 0
     VMSleep 16
-    ActorCmdExec 255, Movement_02C8
-    ActorCmdWait
+    ActorCommandExec 255, Movement_02C8
+    ActorCommandWait
     EvCameraWait
     // "What is this place?\nIt feels very strange.[f000]븁\u0000\nCould this be the place where\nReversal Mountain started from--[f000]븀\u0000\nthe lair of the Pokémon Heatran?[f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain11_Text_WhatPlaceFeelsVery, 254, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain11_Text_WhatPlaceFeelsVery, 254, 0, 0
+    MessageWindowCloseAll
     EvCameraMoveToDefault 32
     ActorWalkRoute 254, 0x8021, 18, 0, 8, 0
-    ActorCmdWait
+    ActorCommandWait
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    PlayerGetGPos 0x8021, 0x8023
+    PlayerGetGPosition 0x8021, 0x8023
     VMStackPush 0x8021
     VMStackPushConst 11
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0136
-    ActorCmdExec 254, Movement_02E0
-    ActorCmdExec 255, Movement_02D8
+    ActorCommandExec 254, Movement_02E0
+    ActorCommandExec 255, Movement_02D8
     VMJump L_0146
 
 L_0136:
-    ActorCmdExec 254, Movement_02D8
-    ActorCmdExec 255, Movement_02E0
+    ActorCommandExec 254, Movement_02D8
+    ActorCommandExec 255, Movement_02E0
 
 L_0146:
-    ActorCmdWait
+    ActorCommandWait
     // "Heatran is a Pokémon with\nmagma-like blood flowing through it![f000]븁\u0000"
-    ActorMsg MSGFILE_SCRIPT, ReversalMountain11_Text_HeatranPokemonMagmaLike, 254, 0, 0
-    MsgWinCloseAll
+    ActorMessage MSGFILE_SCRIPT, ReversalMountain11_Text_HeatranPokemonMagmaLike, 254, 0, 0
+    MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4121, 3
     FinishAllEvents
     ActorsUnpauseAll
@@ -89,31 +89,31 @@ L_0146:
 Script_2:
     ActorsPauseAll
     // "The Magma Stone is reacting\nto something...[f000]븀\u0000\nWill you set it down here?"
-    SystemMsg ReversalMountain11_Text_MagmaStoneReactingSomething, 2
-    YesNoWin 0x8010
+    SystemMessage ReversalMountain11_Text_MagmaStoneReactingSomething, 2
+    YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BA
-    MsgWinCloseAll
+    MessageWindowCloseAll
     VMSleep 8
     FlagReset EVENT_FLAG_0x0384
     WorkSetConst EVENT_WORK_0x4074, 2
     PVPlay 485, 0
     // "Gwogobo gwobobobo!"
-    InfoMsg ReversalMountain11_Text_GwogoboGwobobobo, 1
+    InfoMessage ReversalMountain11_Text_GwogoboGwobobobo, 1
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     ActorAdd 0
     ActorFallDownToXZ 0, 10, 12, 1
     VMSleep 60
     VMJump L_01C6
 
 L_01BA:
-    MsgWinCloseAll
-    ActorCmdExec 255, Movement_0288
-    ActorCmdWait
+    MessageWindowCloseAll
+    ActorCommandExec 255, Movement_0288
+    ActorCommandWait
 
 L_01C6:
     FinishAllEvents
@@ -126,10 +126,10 @@ Script_3:
     ActorSetEyeToEye
     PVPlay 485, 0
     // "Gwogobo gwobobobo!"
-    ScreamMsg ReversalMountain11_Text_GwogoboGwobobobo, 2
+    ScreamMessage ReversalMountain11_Text_GwogoboGwobobobo, 2
     PVWait
-    MsgWaitAdvance
-    InfoMsgClose
+    MessageWaitAdvance
+    InfoMessageClose
     CallWildBattle 485, 68, 1
     WildBattleIsVictory 0x8010
     VMStackPush 0x8010
@@ -171,9 +171,9 @@ L_0263:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0280
     // "Heatran vanished into the\ndepths of the volcano..."
-    SystemMsg ReversalMountain11_Text_HeatranVanishedIntoDepths, 2
+    SystemMessage ReversalMountain11_Text_HeatranVanishedIntoDepths, 2
     LastKeyWait
-    SystemMsgClose
+    SystemMessageClose
 
 L_0280:
     FinishAllEvents
