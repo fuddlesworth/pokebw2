@@ -3,8 +3,14 @@
 
 #include "types.h"
 #include "communication/irc/irc_compatible_irc_system.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/task/task_proc_system.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
+#include "system/ui/ui_gf_font.h"
+#include "system/ui/ui_print_system.h"
+#include "system/ui/ui_word_set.h"
 
 // Overlay 175's irc_compatible.c: the compatibility checker (the Link Compatibility check between two players over the
 // infrared port), which runs the screens of overlays 176 to 180 in turn through a process manager of its own. Names are
@@ -65,5 +71,33 @@ typedef struct {
 extern const GameProcFunctions IRC_COMPATIBILITY_RESULT_PROC_FUNCTIONS;
 
 #define IRC_CONNECTED_FRAMES 60
+
+// What the infrared minigames share
+typedef struct {
+    Font *font;
+    MessageData *messageData;
+    PrintQueue *queue;
+    WordSet *wordSet;
+} IrcCompatibleText;
+
+// What the infrared minigames share
+typedef struct {
+    BmpWindow *window;
+    PrintWindow printWindow;
+    StringBuf *stringBuffer;
+    u16 color;
+} IrcCompatibleWindow;
+
+// What the infrared minigames share
+typedef struct {
+    int x;
+    int y;
+} IrcCompatiblePoint;
+
+// What the infrared minigames share
+typedef struct {
+    // The characters of the window frame
+    u32 frameChars;
+} IrcCompatibleBG;
 
 #endif // POKEBW2_COMMUNICATION_IRC_IRC_COMPATIBLE_H

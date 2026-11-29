@@ -129,14 +129,9 @@ enum {
     RESULT_FINISH,
 };
 
-typedef struct {
-    int x;
-    int y;
-} IrcSyncPoint;
-
 // The points that one thumb passes through
 typedef struct {
-    IrcSyncPoint points[TRACE_POINT_COUNT];
+    IrcCompatiblePoint points[TRACE_POINT_COUNT];
     u16 index;
     u32 frames;
     u32 phase;
@@ -145,8 +140,8 @@ typedef struct {
 
 // What a player sends the other
 typedef struct {
-    IrcSyncPoint first;
-    IrcSyncPoint second;
+    IrcCompatiblePoint first;
+    IrcCompatiblePoint second;
     IrcSyncTrace traceA;
     IrcSyncTrace traceB;
     int retries;
@@ -177,11 +172,6 @@ typedef struct {
     CellActor *actors[CELL_ACTOR_COUNT + 1];
 } IrcSyncCheckCellActor;
 
-typedef struct {
-    // The characters of the window frame
-    u32 frameChars;
-} IrcSyncCheckBG;
-
 // A 3D model with two animations
 typedef struct {
     G3DResource *resource;
@@ -207,27 +197,13 @@ typedef struct {
 } IrcSyncCheckThumbs;
 
 typedef struct {
-    IrcSyncCheckBG bg;
+    IrcCompatibleBG bg;
     IrcSyncCheckG3d g3d;
     u32 unkC8;
     IrcSyncCheckCellActor cellActor;
     IrcSyncCheckThumbs thumbs;
     TCB *vblankTask;
 } IrcSyncCheckGraphic;
-
-typedef struct {
-    Font *font;
-    MessageData *messageData;
-    PrintQueue *queue;
-    WordSet *wordSet;
-} IrcSyncCheckText;
-
-typedef struct {
-    BmpWindow *window;
-    PrintWindow printWindow;
-    StringBuf *stringBuffer;
-    u16 color;
-} IrcSyncCheckWindow;
 
 typedef struct {
     CellActor *actor;
@@ -248,9 +224,9 @@ typedef void (*IrcSyncCheckStepFunction)(IrcSyncCheckWork *work, u16 *state);
 
 struct IrcSyncCheckWork {
     IrcSyncCheckGraphic graphic;
-    IrcSyncCheckText text;
+    IrcCompatibleText text;
     // The message
-    IrcSyncCheckWindow messageWindow;
+    IrcCompatibleWindow messageWindow;
     IrcSyncCheckSparkles sparkles;
     IrcSyncCheckStepFunction step;
     u16 stepState;
@@ -263,12 +239,12 @@ struct IrcSyncCheckWork {
     u32 hintTimer;
     BOOL hintToggle;
     // The title
-    IrcSyncCheckWindow titleWindow;
+    IrcCompatibleWindow titleWindow;
     IrcSyncNet net;
     u32 unk9F0[18];
     IrcAppBar *button;
-    IrcSyncPoint first;
-    IrcSyncPoint second;
+    IrcCompatiblePoint first;
+    IrcCompatiblePoint second;
     IrcSyncTrace traceA;
     IrcSyncTrace traceB;
     IrcCompatibleParam1 *param;
@@ -284,9 +260,9 @@ static CellActor *IrcSyncCheckGraphic_GetActor(IrcSyncCheckGraphic *graphic, int
 static CellActorUnit *IrcSyncCheckGraphic_GetUnit(IrcSyncCheckGraphic *graphic);
 static IrcSyncCheckThumbs *IrcSyncCheckGraphic_GetThumbs(IrcSyncCheckGraphic *graphic);
 static void IrcSyncCheckGraphic_VBlank(TCB *tcb, void *data);
-static void IrcSyncCheckBG_Init(IrcSyncCheckBG *bg, HeapID heapId);
-static void IrcSyncCheckBG_Free(IrcSyncCheckBG *bg);
-static void IrcSyncCheckBG_VBlank(IrcSyncCheckBG *bg);
+static void IrcSyncCheckBG_Init(IrcCompatibleBG *bg, HeapID heapId);
+static void IrcSyncCheckBG_Free(IrcCompatibleBG *bg);
+static void IrcSyncCheckBG_VBlank(IrcCompatibleBG *bg);
 static void IrcSyncCheckCellActor_Init(IrcSyncCheckCellActor *cellActor, const BGSystemVRAMConfig *vramConfig,
                                        HeapID heapId);
 static void IrcSyncCheckCellActor_Free(IrcSyncCheckCellActor *cellActor);
@@ -308,26 +284,26 @@ static BOOL IrcSyncCheckModel_IsAnimationDone(IrcSyncCheckModel *model);
 static void IrcSyncCheckModel_SetPosition(IrcSyncCheckModel *model, const VecFx32 *position);
 static void IrcSyncCheckModel_SetAnimation(IrcSyncCheckModel *model, int animation);
 static int IrcSyncCheckModel_GetAnimation(IrcSyncCheckModel *model);
-static void IrcSyncCheckText_Init(IrcSyncCheckText *text, BOOL keepFont, HeapID heapId);
-static void IrcSyncCheckText_Free(IrcSyncCheckText *text);
-static BOOL IrcSyncCheckText_Update(IrcSyncCheckText *text);
-static Font *IrcSyncCheckText_GetFont(IrcSyncCheckText *text);
-static PrintQueue *IrcSyncCheckText_GetQueue(IrcSyncCheckText *text);
-static MessageData *IrcSyncCheckText_GetMessageData(IrcSyncCheckText *text);
-static WordSet *IrcSyncCheckText_GetWordSet(IrcSyncCheckText *text);
-static void IrcSyncCheckWindow_Init(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
+static void IrcSyncCheckText_Init(IrcCompatibleText *text, BOOL keepFont, HeapID heapId);
+static void IrcSyncCheckText_Free(IrcCompatibleText *text);
+static BOOL IrcSyncCheckText_Update(IrcCompatibleText *text);
+static Font *IrcSyncCheckText_GetFont(IrcCompatibleText *text);
+static PrintQueue *IrcSyncCheckText_GetQueue(IrcCompatibleText *text);
+static MessageData *IrcSyncCheckText_GetMessageData(IrcCompatibleText *text);
+static WordSet *IrcSyncCheckText_GetWordSet(IrcCompatibleText *text);
+static void IrcSyncCheckWindow_Init(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                     HeapID heapId);
-static void IrcSyncCheckWindow_InitWithColor(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
+static void IrcSyncCheckWindow_InitWithColor(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                              u8 palette, u16 color, u8 fromEnd, HeapID heapId);
-static void IrcSyncCheckWindow_Free(IrcSyncCheckWindow *win);
-static BOOL IrcSyncCheckWindow_Flush(IrcSyncCheckWindow *win, IrcSyncCheckText *text);
-static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId, int x,
+static void IrcSyncCheckWindow_Free(IrcCompatibleWindow *win);
+static BOOL IrcSyncCheckWindow_Flush(IrcCompatibleWindow *win, IrcCompatibleText *text);
+static void IrcSyncCheckWindow_PrintMessage(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId, int x,
                                             s16 y);
-static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId);
-static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId,
+static void IrcSyncCheckWindow_PrintMessageCentered(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId);
+static void IrcSyncCheckWindow_PrintMessagePlayer(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId,
                                                   CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId);
-static void IrcSyncCheckWindow_Clear(IrcSyncCheckWindow *win);
-static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *work, u32 messageId);
+static void IrcSyncCheckWindow_Clear(IrcCompatibleWindow *win);
+static void IrcSyncCheck_PrintMessageNamed(IrcCompatibleWindow *win, IrcSyncCheckWork *work, u32 messageId);
 static void IrcSyncCheck_SetStep(IrcSyncCheckWork *work, IrcSyncCheckStepFunction step);
 static void IrcSyncCheck_SetStepAt(IrcSyncCheckWork *work, IrcSyncCheckStepFunction step, u16 state);
 static void IrcSyncCheck_SetStepDone(IrcSyncCheckWork *work);
@@ -347,11 +323,11 @@ static void IrcSyncCheckThumbs_Free(IrcSyncCheckThumbs *thumbs);
 static void IrcSyncCheckThumbs_Update(IrcSyncCheckThumbs *thumbs);
 static void IrcSyncCheckThumbs_SetAnimation(IrcSyncCheckThumbs *thumbs, int index, int animation);
 static void IrcSyncCheckThumbs_Place(IrcSyncCheckThumbs *thumbs, int index, int x, int y);
-static BOOL IrcSyncRect_IsPressed(const IrcSyncRect *rect, IrcSyncPoint *point);
-static BOOL IrcSyncRect_IsHeld(const IrcSyncRect *rect, IrcSyncPoint *point);
+static BOOL IrcSyncRect_IsPressed(const IrcSyncRect *rect, IrcCompatiblePoint *point);
+static BOOL IrcSyncRect_IsHeld(const IrcSyncRect *rect, IrcCompatiblePoint *point);
 static u8 IrcSyncCheck_ComputeScore(IrcSyncCheckWork *work);
-static u8 IrcSyncCheck_CompareTraces(const IrcSyncPoint *ownStart, const IrcSyncPoint *own,
-                                     const IrcSyncPoint *peerStart, const IrcSyncPoint *peer);
+static u8 IrcSyncCheck_CompareTraces(const IrcCompatiblePoint *ownStart, const IrcCompatiblePoint *own,
+                                     const IrcCompatiblePoint *peerStart, const IrcCompatiblePoint *peer);
 static void IrcSyncCheck_LoadScreenArea(ArcTool *arc, u32 fileId, u32 bg, u32 tileOffset, u8 srcX, u8 srcY, u8 srcWidth,
                                         u8 srcHeight, u8 x, u8 y, u8 width, u8 height, u8 palette, BOOL compressed,
                                         HeapID heapId);
@@ -584,7 +560,7 @@ static void IrcSyncCheckGraphic_VBlank(TCB *tcb, void *data) {
     IrcSyncCheckCellActor_VBlank(&graphic->cellActor);
 }
 
-static void IrcSyncCheckBG_Init(IrcSyncCheckBG *bg, HeapID heapId) {
+static void IrcSyncCheckBG_Init(IrcCompatibleBG *bg, HeapID heapId) {
     ArcTool *arc;
     int i;
 
@@ -615,7 +591,7 @@ static void IrcSyncCheckBG_Init(IrcSyncCheckBG *bg, HeapID heapId) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 5, 12, 13, 8);
 }
 
-static void IrcSyncCheckBG_Free(IrcSyncCheckBG *bg) {
+static void IrcSyncCheckBG_Free(IrcCompatibleBG *bg) {
     int i;
 
     G2_BlendNone();
@@ -628,7 +604,7 @@ static void IrcSyncCheckBG_Free(IrcSyncCheckBG *bg) {
     GFL_BGSystemFree();
 }
 
-static void IrcSyncCheckBG_VBlank(IrcSyncCheckBG *bg) {
+static void IrcSyncCheckBG_VBlank(IrcCompatibleBG *bg) {
     GFL_BGSystemUpdate();
 }
 
@@ -836,8 +812,8 @@ static int IrcSyncCheckModel_GetAnimation(IrcSyncCheckModel *model) {
     return model->animation;
 }
 
-static void IrcSyncCheckText_Init(IrcSyncCheckText *text, BOOL keepFont, HeapID heapId) {
-    MI_CpuFill8(text, 0, sizeof(IrcSyncCheckText));
+static void IrcSyncCheckText_Init(IrcCompatibleText *text, BOOL keepFont, HeapID heapId) {
+    MI_CpuFill8(text, 0, sizeof(IrcCompatibleText));
     GFL_TextRndInitColorIndexLUT();
     if (!keepFont) {
         text->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
@@ -847,37 +823,37 @@ static void IrcSyncCheckText_Init(IrcSyncCheckText *text, BOOL keepFont, HeapID 
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
 }
 
-static void IrcSyncCheckText_Free(IrcSyncCheckText *text) {
+static void IrcSyncCheckText_Free(IrcCompatibleText *text) {
     GFL_WordSetSystemFree(text->wordSet);
     GFL_MessageDataFree(text->messageData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
-    MI_CpuFill8(text, 0, sizeof(IrcSyncCheckText));
+    MI_CpuFill8(text, 0, sizeof(IrcCompatibleText));
 }
 
-static BOOL IrcSyncCheckText_Update(IrcSyncCheckText *text) {
+static BOOL IrcSyncCheckText_Update(IrcCompatibleText *text) {
     return PrintQueue_Main(text->queue);
 }
 
-static Font *IrcSyncCheckText_GetFont(IrcSyncCheckText *text) {
+static Font *IrcSyncCheckText_GetFont(IrcCompatibleText *text) {
     return text->font;
 }
 
-static PrintQueue *IrcSyncCheckText_GetQueue(IrcSyncCheckText *text) {
+static PrintQueue *IrcSyncCheckText_GetQueue(IrcCompatibleText *text) {
     return text->queue;
 }
 
-static MessageData *IrcSyncCheckText_GetMessageData(IrcSyncCheckText *text) {
+static MessageData *IrcSyncCheckText_GetMessageData(IrcCompatibleText *text) {
     return text->messageData;
 }
 
-static WordSet *IrcSyncCheckText_GetWordSet(IrcSyncCheckText *text) {
+static WordSet *IrcSyncCheckText_GetWordSet(IrcCompatibleText *text) {
     return text->wordSet;
 }
 
-static void IrcSyncCheckWindow_Init(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
+static void IrcSyncCheckWindow_Init(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                     HeapID heapId) {
-    MI_CpuFill8(win, 0, sizeof(IrcSyncCheckWindow));
+    MI_CpuFill8(win, 0, sizeof(IrcCompatibleWindow));
     win->color = 15;
     win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
     win->stringBuffer = GFL_StringBufCreate(255, heapId);
@@ -886,9 +862,9 @@ static void IrcSyncCheckWindow_Init(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, 
     BmpWindow_TransferNow(win->window);
 }
 
-static void IrcSyncCheckWindow_InitWithColor(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
+static void IrcSyncCheckWindow_InitWithColor(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                              u8 palette, u16 color, u8 fromEnd, HeapID heapId) {
-    MI_CpuFill8(win, 0, sizeof(IrcSyncCheckWindow));
+    MI_CpuFill8(win, 0, sizeof(IrcCompatibleWindow));
     win->color = color;
     win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
     win->stringBuffer = GFL_StringBufCreate(255, heapId);
@@ -897,18 +873,18 @@ static void IrcSyncCheckWindow_InitWithColor(IrcSyncCheckWindow *win, u8 bg, u8 
     BmpWindow_TransferNow(win->window);
 }
 
-static void IrcSyncCheckWindow_Free(IrcSyncCheckWindow *win) {
+static void IrcSyncCheckWindow_Free(IrcCompatibleWindow *win) {
     GFL_StringBufFree(win->stringBuffer);
     BmpWindow_Free(win->window);
-    MI_CpuFill8(win, 0, sizeof(IrcSyncCheckWindow));
+    MI_CpuFill8(win, 0, sizeof(IrcCompatibleWindow));
 }
 
-static BOOL IrcSyncCheckWindow_Flush(IrcSyncCheckWindow *win, IrcSyncCheckText *text) {
+static BOOL IrcSyncCheckWindow_Flush(IrcCompatibleWindow *win, IrcCompatibleText *text) {
     PrintWindow_Flush(&win->printWindow, text->queue);
     return PrintWindow_IsPrinted(&win->printWindow);
 }
 
-static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId, int x,
+static void IrcSyncCheckWindow_PrintMessage(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId, int x,
                                             s16 y) {
     MessageData *messageData = IrcSyncCheckText_GetMessageData(text);
     PrintQueue *queue = IrcSyncCheckText_GetQueue(text);
@@ -920,7 +896,7 @@ static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncChec
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
-static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId) {
+static void IrcSyncCheckWindow_PrintMessageCentered(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId) {
     MessageData *messageData = IrcSyncCheckText_GetMessageData(text);
     PrintQueue *queue = IrcSyncCheckText_GetQueue(text);
     Font *font = IrcSyncCheckText_GetFont(text);
@@ -937,7 +913,7 @@ static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, Irc
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, PRINT_COLOR(15, 14, 4));
 }
 
-static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId,
+static void IrcSyncCheckWindow_PrintMessagePlayer(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId,
                                                   CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId) {
     WordSet *wordSet;
     PrintQueue *queue;
@@ -959,7 +935,7 @@ static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSy
 }
 
 // Prints a message with the other player's name in it, if there is a link
-static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *work, u32 messageId) {
+static void IrcSyncCheck_PrintMessageNamed(IrcCompatibleWindow *win, IrcSyncCheckWork *work, u32 messageId) {
     if (work->param->gsys != NULL) {
         IrcSyncCheckWindow_PrintMessagePlayer(win, &work->text, messageId, work->param->profile, 0, 0,
                                               HEAPID_IRC_SYNC_CHECK);
@@ -968,7 +944,7 @@ static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheck
     }
 }
 
-static void IrcSyncCheckWindow_Clear(IrcSyncCheckWindow *win) {
+static void IrcSyncCheckWindow_Clear(IrcCompatibleWindow *win) {
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     BmpWindow_FlushChar(win->window);
 }
@@ -990,7 +966,7 @@ static void IrcSyncCheck_SetStepDone(IrcSyncCheckWork *work) {
 // Waits for a thumb on the first outline
 static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *work, u16 *state) {
     IrcSyncCheckThumbs *thumbs;
-    IrcSyncPoint *first = &work->first;
+    IrcCompatiblePoint *first = &work->first;
     int i;
 
     if (IrcAppBar_GetResult(work->button) == 1) {
@@ -1069,9 +1045,9 @@ static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *work, u16 *state) {
 
 // Traces the first thumb while it is held
 static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *work, u16 *state) {
-    IrcSyncPoint point;
+    IrcCompatiblePoint point;
     IrcSyncCheckThumbs *thumbs;
-    IrcSyncPoint *second = &work->second;
+    IrcCompatiblePoint *second = &work->second;
     IrcSyncTrace *trace = &work->traceA;
 
     if (IrcAppBar_GetResult(work->button) == 1) {
@@ -1135,7 +1111,7 @@ static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *work, u16 *state) {
 
 // Traces the second thumb while it is held
 static void IrcSyncCheck_StepTraceB(IrcSyncCheckWork *work, u16 *state) {
-    IrcSyncPoint point;
+    IrcCompatiblePoint point;
     IrcSyncCheckThumbs *thumbs;
     IrcSyncTrace *trace = &work->traceB;
 
@@ -1421,7 +1397,7 @@ static void IrcSyncCheckThumbs_Place(IrcSyncCheckThumbs *thumbs, int index, int 
 }
 
 // Whether the stylus was put down inside a rectangle this frame, and where
-static BOOL IrcSyncRect_IsPressed(const IrcSyncRect *rect, IrcSyncPoint *point) {
+static BOOL IrcSyncRect_IsPressed(const IrcSyncRect *rect, IrcCompatiblePoint *point) {
     u32 x;
     u32 y;
 
@@ -1437,7 +1413,7 @@ static BOOL IrcSyncRect_IsPressed(const IrcSyncRect *rect, IrcSyncPoint *point) 
 }
 
 // Whether the stylus is on the screen inside a rectangle, and where
-static BOOL IrcSyncRect_IsHeld(const IrcSyncRect *rect, IrcSyncPoint *point) {
+static BOOL IrcSyncRect_IsHeld(const IrcSyncRect *rect, IrcCompatiblePoint *point) {
     u32 x;
     u32 y;
 
@@ -1460,8 +1436,8 @@ static u8 IrcSyncCheck_ComputeScore(IrcSyncCheckWork *work) {
     u32 pointScore;
     u32 traceScoreA;
     u32 traceScoreB;
-    IrcSyncPoint ownFirst;
-    IrcSyncPoint peerFirst;
+    IrcCompatiblePoint ownFirst;
+    IrcCompatiblePoint peerFirst;
     int dx;
     int dy;
 
@@ -1496,8 +1472,8 @@ static u8 IrcSyncCheck_ComputeScore(IrcSyncCheckWork *work) {
 }
 
 // How alike two traces are, by how far each of their points is from the first
-static u8 IrcSyncCheck_CompareTraces(const IrcSyncPoint *ownStart, const IrcSyncPoint *own,
-                                     const IrcSyncPoint *peerStart, const IrcSyncPoint *peer) {
+static u8 IrcSyncCheck_CompareTraces(const IrcCompatiblePoint *ownStart, const IrcCompatiblePoint *own,
+                                     const IrcCompatiblePoint *peerStart, const IrcCompatiblePoint *peer) {
     int i;
     u32 total = 0;
 

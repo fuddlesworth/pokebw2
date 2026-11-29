@@ -136,12 +136,7 @@ enum {
     RESULT_FINISH,
 };
 
-typedef struct {
-    int x;
-    int y;
-} IrcRhythmPoint;
-
-static inline void IrcRhythmPoint_Set(IrcRhythmPoint *point, int x, int y) {
+static inline void IrcRhythmPoint_Set(IrcCompatiblePoint *point, int x, int y) {
     point->x = x;
     point->y = y;
 }
@@ -184,29 +179,10 @@ typedef struct {
 } IrcRhythmCellActor;
 
 typedef struct {
-    // The characters of the window frame
-    u32 frameChars;
-} IrcRhythmBG;
-
-typedef struct {
-    IrcRhythmBG bg;
+    IrcCompatibleBG bg;
     IrcRhythmCellActor cellActor;
     TCB *vblankTask;
 } IrcRhythmGraphic;
-
-typedef struct {
-    Font *font;
-    MessageData *messageData;
-    PrintQueue *queue;
-    WordSet *wordSet;
-} IrcRhythmText;
-
-typedef struct {
-    BmpWindow *window;
-    PrintWindow printWindow;
-    StringBuf *stringBuffer;
-    u16 color;
-} IrcRhythmWindow;
 
 // A sparkle that flies from a point to another
 typedef struct {
@@ -251,17 +227,17 @@ typedef void (*IrcRhythmStepFunction)(IrcRhythmCheckWork *work, u16 *state);
 
 struct IrcRhythmCheckWork {
     IrcRhythmGraphic graphic;
-    IrcRhythmText text;
+    IrcCompatibleText text;
     // The message
-    IrcRhythmWindow messageWindow;
+    IrcCompatibleWindow messageWindow;
     IrcRhythmNet net;
     IrcRhythmParticles particles;
     IrcAppBar *button;
     IrcRhythmCountdown countdown;
     IrcRhythmFlash flash;
     // The title
-    IrcRhythmWindow titleWindow;
-    IrcRhythmWindow hintWindow;
+    IrcCompatibleWindow titleWindow;
+    IrcCompatibleWindow hintWindow;
     IrcRhythmStepFunction step;
     u16 stepState;
     u16 timer;
@@ -289,35 +265,36 @@ static void IrcRhythmGraphic_Update(IrcRhythmGraphic *graphic);
 static CellActor *IrcRhythmGraphic_GetActor(IrcRhythmGraphic *graphic, int index);
 static CellActorUnit *IrcRhythmGraphic_GetUnit(IrcRhythmGraphic *graphic);
 static void IrcRhythmGraphic_VBlank(TCB *tcb, void *data);
-static void IrcRhythmBG_Init(IrcRhythmBG *bg, HeapID heapId);
-static void IrcRhythmBG_Free(IrcRhythmBG *bg);
-static void IrcRhythmBG_VBlank(IrcRhythmBG *bg);
+static void IrcRhythmBG_Init(IrcCompatibleBG *bg, HeapID heapId);
+static void IrcRhythmBG_Free(IrcCompatibleBG *bg);
+static void IrcRhythmBG_VBlank(IrcCompatibleBG *bg);
 static void IrcRhythmCellActor_Init(IrcRhythmCellActor *cellActor, const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void IrcRhythmCellActor_Free(IrcRhythmCellActor *cellActor);
 static void IrcRhythmCellActor_Update(IrcRhythmCellActor *cellActor);
 static void IrcRhythmCellActor_VBlank(IrcRhythmCellActor *cellActor);
 static CellActor *IrcRhythmCellActor_GetActor(IrcRhythmCellActor *cellActor, int index);
 static CellActorUnit *IrcRhythmCellActor_GetUnit(IrcRhythmCellActor *cellActor);
-static void IrcRhythmText_Init(IrcRhythmText *text, int fontType, HeapID heapId);
-static void IrcRhythmText_Free(IrcRhythmText *text);
-static BOOL IrcRhythmText_Update(IrcRhythmText *text);
-static Font *IrcRhythmText_GetFont(IrcRhythmText *text);
-static PrintQueue *IrcRhythmText_GetQueue(IrcRhythmText *text);
-static MessageData *IrcRhythmText_GetMessageData(IrcRhythmText *text);
-static WordSet *IrcRhythmText_GetWordSet(IrcRhythmText *text);
-static void IrcRhythmWindow_Init(IrcRhythmWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
+static void IrcRhythmText_Init(IrcCompatibleText *text, int fontType, HeapID heapId);
+static void IrcRhythmText_Free(IrcCompatibleText *text);
+static BOOL IrcRhythmText_Update(IrcCompatibleText *text);
+static Font *IrcRhythmText_GetFont(IrcCompatibleText *text);
+static PrintQueue *IrcRhythmText_GetQueue(IrcCompatibleText *text);
+static MessageData *IrcRhythmText_GetMessageData(IrcCompatibleText *text);
+static WordSet *IrcRhythmText_GetWordSet(IrcCompatibleText *text);
+static void IrcRhythmWindow_Init(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                  HeapID heapId);
-static void IrcRhythmWindow_InitWithColor(IrcRhythmWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
+static void IrcRhythmWindow_InitWithColor(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                           u16 color, u8 fromEnd, HeapID heapId);
-static void IrcRhythmWindow_Free(IrcRhythmWindow *win);
-static BOOL IrcRhythmWindow_Flush(IrcRhythmWindow *win, IrcRhythmText *text);
-static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId, int x, s16 y);
-static void IrcRhythmWindow_PrintMessageCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId);
-static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId,
+static void IrcRhythmWindow_Free(IrcCompatibleWindow *win);
+static BOOL IrcRhythmWindow_Flush(IrcCompatibleWindow *win, IrcCompatibleText *text);
+static void IrcRhythmWindow_PrintMessage(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId, int x,
+                                         s16 y);
+static void IrcRhythmWindow_PrintMessageCentered(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId);
+static void IrcRhythmWindow_PrintMessageCenteredColor(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId,
                                                       u16 color);
-static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId,
+static void IrcRhythmWindow_PrintMessagePlayer(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId,
                                                CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId);
-static void IrcRhythmWindow_Clear(IrcRhythmWindow *win);
+static void IrcRhythmWindow_Clear(IrcCompatibleWindow *win);
 static void IrcRhythmCountdown_Init(IrcRhythmCountdown *countdown, IrcRhythmGraphic *graphic, HeapID heapId);
 static void IrcRhythmCountdown_Free(IrcRhythmCountdown *countdown);
 static void IrcRhythmCountdown_Update(IrcRhythmCountdown *countdown);
@@ -341,18 +318,18 @@ static BOOL IrcRhythmNet_Send(IrcRhythmNet *net, const IrcRhythmData *data);
 static void IrcRhythmNet_GetReceived(IrcRhythmNet *net, IrcRhythmData *dest);
 static void IrcRhythmNet_OnReceive(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void *IrcRhythmNet_GetBuffer(int netId, void *work, int size);
-static BOOL IrcRhythm_GetTouch(IrcRhythmPoint *point);
+static BOOL IrcRhythm_GetTouch(IrcCompatiblePoint *point);
 static u8 IrcRhythmCheck_ComputeScore(IrcRhythmCheckWork *work);
 static void IrcRhythm_BlendColor(NNS_GFD_DST_TYPE type, u16 *dest, int angle, u32 palette, u8 index, u16 from, u16 to);
 static void IrcRhythmParticles_Init(IrcRhythmParticles *particles, IrcRhythmGraphic *graphic, int mode, int firstActor,
                                     u32 surface);
 static void IrcRhythmParticles_Free(IrcRhythmParticles *particles);
 static void IrcRhythmParticles_Update(IrcRhythmParticles *particles);
-static void IrcRhythmParticles_Burst(IrcRhythmParticles *particles, const IrcRhythmPoint *origin, int palette);
+static void IrcRhythmParticles_Burst(IrcRhythmParticles *particles, const IrcCompatiblePoint *origin, int palette);
 static void IrcRhythmParticle_Init(IrcRhythmParticle *particle, CellActor *actor, u32 surface);
 static void IrcRhythmParticle_Update(IrcRhythmParticle *particle);
-static void IrcRhythmParticle_Start(IrcRhythmParticle *particle, const IrcRhythmPoint *from, const IrcRhythmPoint *to,
-                                    int palette, u32 duration);
+static void IrcRhythmParticle_Start(IrcRhythmParticle *particle, const IrcCompatiblePoint *from,
+                                    const IrcCompatiblePoint *to, int palette, u32 duration);
 static BOOL IrcRhythmParticle_IsActive(IrcRhythmParticle *particle);
 static void IrcRhythmFlash_Init(IrcRhythmFlash *flash, HeapID heapId);
 static void IrcRhythmFlash_Free(IrcRhythmFlash *flash);
@@ -558,7 +535,7 @@ static void IrcRhythmGraphic_VBlank(TCB *tcb, void *data) {
     IrcRhythmCellActor_VBlank(&graphic->cellActor);
 }
 
-static void IrcRhythmBG_Init(IrcRhythmBG *bg, HeapID heapId) {
+static void IrcRhythmBG_Init(IrcCompatibleBG *bg, HeapID heapId) {
     ArcTool *arc;
     int i;
 
@@ -586,7 +563,7 @@ static void IrcRhythmBG_Init(IrcRhythmBG *bg, HeapID heapId) {
     GFL_BGSystemFillChar(2, 0, 1, 0);
 }
 
-static void IrcRhythmBG_Free(IrcRhythmBG *bg) {
+static void IrcRhythmBG_Free(IrcCompatibleBG *bg) {
     int i;
 
     GFL_BGSystemFreeFilledChar(2, 1, 0);
@@ -599,7 +576,7 @@ static void IrcRhythmBG_Free(IrcRhythmBG *bg) {
     GFL_BGSystemFree();
 }
 
-static void IrcRhythmBG_VBlank(IrcRhythmBG *bg) {
+static void IrcRhythmBG_VBlank(IrcCompatibleBG *bg) {
     GFL_BGSystemUpdate();
 }
 
@@ -684,8 +661,8 @@ static CellActorUnit *IrcRhythmCellActor_GetUnit(IrcRhythmCellActor *cellActor) 
     return cellActor->unit;
 }
 
-static void IrcRhythmText_Init(IrcRhythmText *text, int fontType, HeapID heapId) {
-    MI_CpuFill8(text, 0, sizeof(IrcRhythmText));
+static void IrcRhythmText_Init(IrcCompatibleText *text, int fontType, HeapID heapId) {
+    MI_CpuFill8(text, 0, sizeof(IrcCompatibleText));
     GFL_TextRndInitColorIndexLUT();
     switch (fontType) {
     case 0:
@@ -702,37 +679,37 @@ static void IrcRhythmText_Init(IrcRhythmText *text, int fontType, HeapID heapId)
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x1c0, 0x20, heapId);
 }
 
-static void IrcRhythmText_Free(IrcRhythmText *text) {
+static void IrcRhythmText_Free(IrcCompatibleText *text) {
     GFL_WordSetSystemFree(text->wordSet);
     GFL_MessageDataFree(text->messageData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
-    MI_CpuFill8(text, 0, sizeof(IrcRhythmText));
+    MI_CpuFill8(text, 0, sizeof(IrcCompatibleText));
 }
 
-static BOOL IrcRhythmText_Update(IrcRhythmText *text) {
+static BOOL IrcRhythmText_Update(IrcCompatibleText *text) {
     return PrintQueue_Main(text->queue);
 }
 
-static Font *IrcRhythmText_GetFont(IrcRhythmText *text) {
+static Font *IrcRhythmText_GetFont(IrcCompatibleText *text) {
     return text->font;
 }
 
-static PrintQueue *IrcRhythmText_GetQueue(IrcRhythmText *text) {
+static PrintQueue *IrcRhythmText_GetQueue(IrcCompatibleText *text) {
     return text->queue;
 }
 
-static MessageData *IrcRhythmText_GetMessageData(IrcRhythmText *text) {
+static MessageData *IrcRhythmText_GetMessageData(IrcCompatibleText *text) {
     return text->messageData;
 }
 
-static WordSet *IrcRhythmText_GetWordSet(IrcRhythmText *text) {
+static WordSet *IrcRhythmText_GetWordSet(IrcCompatibleText *text) {
     return text->wordSet;
 }
 
-static void IrcRhythmWindow_Init(IrcRhythmWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
+static void IrcRhythmWindow_Init(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                  HeapID heapId) {
-    MI_CpuFill8(win, 0, sizeof(IrcRhythmWindow));
+    MI_CpuFill8(win, 0, sizeof(IrcCompatibleWindow));
     win->color = 15;
     win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
     win->stringBuffer = GFL_StringBufCreate(255, heapId);
@@ -741,9 +718,9 @@ static void IrcRhythmWindow_Init(IrcRhythmWindow *win, u8 bg, u8 x, u8 y, u8 wid
     BmpWindow_TransferNow(win->window);
 }
 
-static void IrcRhythmWindow_InitWithColor(IrcRhythmWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
+static void IrcRhythmWindow_InitWithColor(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                           u16 color, u8 fromEnd, HeapID heapId) {
-    MI_CpuFill8(win, 0, sizeof(IrcRhythmWindow));
+    MI_CpuFill8(win, 0, sizeof(IrcCompatibleWindow));
     win->color = color;
     win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
     win->stringBuffer = GFL_StringBufCreate(255, heapId);
@@ -752,18 +729,19 @@ static void IrcRhythmWindow_InitWithColor(IrcRhythmWindow *win, u8 bg, u8 x, u8 
     BmpWindow_TransferNow(win->window);
 }
 
-static void IrcRhythmWindow_Free(IrcRhythmWindow *win) {
+static void IrcRhythmWindow_Free(IrcCompatibleWindow *win) {
     GFL_StringBufFree(win->stringBuffer);
     BmpWindow_Free(win->window);
-    MI_CpuFill8(win, 0, sizeof(IrcRhythmWindow));
+    MI_CpuFill8(win, 0, sizeof(IrcCompatibleWindow));
 }
 
-static BOOL IrcRhythmWindow_Flush(IrcRhythmWindow *win, IrcRhythmText *text) {
+static BOOL IrcRhythmWindow_Flush(IrcCompatibleWindow *win, IrcCompatibleText *text) {
     PrintWindow_Flush(&win->printWindow, text->queue);
     return PrintWindow_IsPrinted(&win->printWindow);
 }
 
-static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId, int x, s16 y) {
+static void IrcRhythmWindow_PrintMessage(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId, int x,
+                                         s16 y) {
     MessageData *messageData = IrcRhythmText_GetMessageData(text);
     PrintQueue *queue = IrcRhythmText_GetQueue(text);
     Font *font = IrcRhythmText_GetFont(text);
@@ -773,11 +751,11 @@ static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *te
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
-static void IrcRhythmWindow_PrintMessageCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId) {
+static void IrcRhythmWindow_PrintMessageCentered(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId) {
     IrcRhythmWindow_PrintMessageCenteredColor(win, text, messageId, PRINT_COLOR(15, 14, 4));
 }
 
-static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId,
+static void IrcRhythmWindow_PrintMessageCenteredColor(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId,
                                                       u16 color) {
     MessageData *messageData = IrcRhythmText_GetMessageData(text);
     PrintQueue *queue = IrcRhythmText_GetQueue(text);
@@ -794,7 +772,7 @@ static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcR
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, color);
 }
 
-static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId,
+static void IrcRhythmWindow_PrintMessagePlayer(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId,
                                                CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId) {
     WordSet *wordSet;
     PrintQueue *queue;
@@ -814,7 +792,7 @@ static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmTe
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
-static void IrcRhythmWindow_Clear(IrcRhythmWindow *win) {
+static void IrcRhythmWindow_Clear(IrcCompatibleWindow *win) {
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     BmpWindow_FlushChar(win->window);
 }
@@ -915,7 +893,7 @@ static void IrcRhythmCheck_StepCountdown(IrcRhythmCheckWork *work, u16 *state) {
 
 // Takes the taps, and scores them once there are ten
 static void IrcRhythmCheck_StepTap(IrcRhythmCheckWork *work, u16 *state) {
-    IrcRhythmPoint touch;
+    IrcCompatiblePoint touch;
     IrcRhythmData *data = &work->data;
 
     work->tapped = FALSE;
@@ -1199,7 +1177,7 @@ static void *IrcRhythmNet_GetBuffer(int netId, void *arg, int size) {
 }
 
 // Reads a touch inside the area of the screen that counts
-static BOOL IrcRhythm_GetTouch(IrcRhythmPoint *point) {
+static BOOL IrcRhythm_GetTouch(IrcCompatiblePoint *point) {
     u32 x;
     u32 y;
 
@@ -1317,8 +1295,8 @@ static void IrcRhythmParticles_Free(IrcRhythmParticles *particles) {
 }
 
 static void IrcRhythmParticles_Update(IrcRhythmParticles *particles) {
-    IrcRhythmPoint b;
-    IrcRhythmPoint a;
+    IrcCompatiblePoint b;
+    IrcCompatiblePoint a;
     u32 duration;
     u8 side;
     int palette;
@@ -1379,11 +1357,11 @@ static void IrcRhythmParticles_Update(IrcRhythmParticles *particles) {
 }
 
 // Sends sparkles out from a tap, in the color of its grade
-static void IrcRhythmParticles_Burst(IrcRhythmParticles *particles, const IrcRhythmPoint *origin, int palette) {
+static void IrcRhythmParticles_Burst(IrcRhythmParticles *particles, const IrcCompatiblePoint *origin, int palette) {
     VecFx32 center;
     VecFx32 ring;
     VecFx32 dir;
-    IrcRhythmPoint target;
+    IrcCompatiblePoint target;
     u16 angle;
     int burst;
     int i;
@@ -1448,8 +1426,8 @@ static void IrcRhythmParticle_Update(IrcRhythmParticle *particle) {
     }
 }
 
-static void IrcRhythmParticle_Start(IrcRhythmParticle *particle, const IrcRhythmPoint *from, const IrcRhythmPoint *to,
-                                    int palette, u32 duration) {
+static void IrcRhythmParticle_Start(IrcRhythmParticle *particle, const IrcCompatiblePoint *from,
+                                    const IrcCompatiblePoint *to, int palette, u32 duration) {
     particle->active = TRUE;
     VEC_Set(&particle->start, FX32_CONST(from->x), FX32_CONST(from->y), 0);
     VEC_Set(&particle->end, FX32_CONST(to->x), FX32_CONST(to->y), 0);

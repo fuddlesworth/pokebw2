@@ -72,11 +72,6 @@ enum {
 // The color of text, shadow and background of the labels
 #define LABEL_COLOR PRINT_COLOR(1, 2, 0)
 
-typedef struct {
-    int x;
-    int y;
-} IrcRankingPoint;
-
 // A trainer of the trainer log, ranked by the value the scripts match against the fortune
 typedef struct {
     StringBuf *name;
@@ -169,10 +164,10 @@ typedef struct {
 
 // The stylus and the Control Pad that scroll the list
 typedef struct {
-    IrcRankingPoint start;
-    IrcRankingPoint end;
-    IrcRankingPoint last;
-    IrcRankingPoint delta;
+    IrcCompatiblePoint start;
+    IrcCompatiblePoint end;
+    IrcCompatiblePoint last;
+    IrcCompatiblePoint delta;
     u32 moveFrames;
     u32 idleFrames;
     u32 keyFrames;
@@ -192,7 +187,7 @@ typedef struct {
     GFLBitmap *bitmap;
     u16 color;
     BOOL busy;
-    IrcRankingPoint offset;
+    IrcCompatiblePoint offset;
     int align;
     StringBuf *stringBuffer;
     BmpOamActor *actor;
@@ -303,9 +298,9 @@ static u32 IrcRankingData_GetCount(IrcRankingData *ranking);
 static void IrcRankingTouch_Init(IrcRankingTouch *touch, HeapID heapId);
 static void IrcRankingTouch_Free(IrcRankingTouch *touch);
 static void IrcRankingTouch_Update(IrcRankingTouch *touch);
-static BOOL IrcRankingTouch_GetMove(IrcRankingTouch *touch, IrcRankingPoint *start, IrcRankingPoint *end,
-                                    IrcRankingPoint *delta);
-static BOOL IrcRankingTouch_GetRelease(IrcRankingTouch *touch, IrcRankingPoint *start, IrcRankingPoint *end,
+static BOOL IrcRankingTouch_GetMove(IrcRankingTouch *touch, IrcCompatiblePoint *start, IrcCompatiblePoint *end,
+                                    IrcCompatiblePoint *delta);
+static BOOL IrcRankingTouch_GetRelease(IrcRankingTouch *touch, IrcCompatiblePoint *start, IrcCompatiblePoint *end,
                                        VecFx32 *vec, u32 *moveFrames);
 static u32 IrcRankingTouch_GetHeldKeys(IrcRankingTouch *touch, u32 *keyFrames);
 static void IrcRankingFling_Init(IrcRankingFling *fling);
@@ -326,7 +321,7 @@ static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MessageData *me
 static void IrcRankingLabel_SetColor(IrcRankingLabel *label, u16 color);
 static void IrcRankingLabel_SetPosition(IrcRankingLabel *label, int x, int y, int align);
 static BOOL IrcRankingLabel_Update(IrcRankingLabel *label);
-static void IrcRankingLabel_GetPosition(IrcRankingLabel *label, Font *font, IrcRankingPoint *pos);
+static void IrcRankingLabel_GetPosition(IrcRankingLabel *label, Font *font, IrcCompatiblePoint *pos);
 
 const GameProcFunctions IRC_RANKING_PROC_FUNCTIONS = {
     IrcRanking_Init,
@@ -559,7 +554,7 @@ static void IrcRanking_StepFadeOut(IrcRankingStepMan *mgr, int *state, IrcRankin
 // Scrolls the list with the stylus, the Control Pad and the fling that follows
 static void IrcRanking_StepInput(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work) {
     u32 keyFrames;
-    IrcRankingPoint delta;
+    IrcCompatiblePoint delta;
     u32 moveFrames;
     VecFx32 release;
 
@@ -1302,8 +1297,8 @@ static void IrcRankingTouch_Update(IrcRankingTouch *touch) {
     }
 }
 
-static BOOL IrcRankingTouch_GetMove(IrcRankingTouch *touch, IrcRankingPoint *start, IrcRankingPoint *end,
-                                    IrcRankingPoint *delta) {
+static BOOL IrcRankingTouch_GetMove(IrcRankingTouch *touch, IrcCompatiblePoint *start, IrcCompatiblePoint *end,
+                                    IrcCompatiblePoint *delta) {
     if (GFL_HIDIsTouchHeld()) {
         if (start != NULL) {
             *start = touch->start;
@@ -1319,7 +1314,7 @@ static BOOL IrcRankingTouch_GetMove(IrcRankingTouch *touch, IrcRankingPoint *sta
     return FALSE;
 }
 
-static BOOL IrcRankingTouch_GetRelease(IrcRankingTouch *touch, IrcRankingPoint *start, IrcRankingPoint *end,
+static BOOL IrcRankingTouch_GetRelease(IrcRankingTouch *touch, IrcCompatiblePoint *start, IrcCompatiblePoint *end,
                                        VecFx32 *vec, u32 *moveFrames) {
     VecFx32 from;
     VecFx32 to;
@@ -1481,7 +1476,7 @@ static void IrcRankingLabel_Free(IrcRankingLabel *label) {
 }
 
 static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MessageData *messageData, u32 messageId, Font *font) {
-    IrcRankingPoint pos;
+    IrcCompatiblePoint pos;
 
     GFL_BitmapFill(label->bitmap, label->color & 0x1f);
     GFL_MessageDataLoadStringBuffer(messageData, messageId, label->stringBuffer);
@@ -1513,7 +1508,7 @@ static BOOL IrcRankingLabel_Update(IrcRankingLabel *label) {
     return FALSE;
 }
 
-static void IrcRankingLabel_GetPosition(IrcRankingLabel *label, Font *font, IrcRankingPoint *pos) {
+static void IrcRankingLabel_GetPosition(IrcRankingLabel *label, Font *font, IrcCompatiblePoint *pos) {
     u32 halfWidth;
     u32 halfHeight;
     int y;

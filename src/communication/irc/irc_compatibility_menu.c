@@ -144,20 +144,6 @@ typedef struct {
     TCB *vblankTask;
 } IrcCompatibilityMenuBG;
 
-typedef struct {
-    Font *font;
-    MessageData *messageData;
-    PrintQueue *queue;
-    WordSet *wordSet;
-} IrcCompatibilityMenuText;
-
-typedef struct {
-    BmpWindow *window;
-    PrintWindow printWindow;
-    StringBuf *stringBuffer;
-    u16 color;
-} IrcCompatibilityMenuWindow;
-
 // A button: the message on it, and its place in tiles
 typedef struct {
     u16 messageId;
@@ -225,15 +211,15 @@ typedef void (*IrcCompatibilityMenuStepFunction)(IrcCompatibilityMenuWork *work,
 struct IrcCompatibilityMenuWork {
     IrcCompatibilityMenuGraphic graphic;
     IrcCompatibilityMenuBG bg;
-    IrcCompatibilityMenuText text;
+    IrcCompatibleText text;
     // The message of the step
-    IrcCompatibilityMenuWindow messageWindow;
+    IrcCompatibleWindow messageWindow;
     IrcCompatibilityMenuButtons buttons;
     IrcCompatibilityMenuScroll scroll;
     IrcCompatibilityMenuHearts hearts;
     IrcAppBar *button;
     // The title
-    IrcCompatibilityMenuWindow titleWindow;
+    IrcCompatibleWindow titleWindow;
     IrcCompatibilityMenuStepFunction step;
     u16 stepState;
     u16 timer;
@@ -267,22 +253,22 @@ static void IrcCompatibilityMenuCellActor_Update(IrcCompatibilityMenuCellActor *
 static void IrcCompatibilityMenuCellActor_VBlank(IrcCompatibilityMenuCellActor *cellActor);
 static CellActor *IrcCompatibilityMenuCellActor_GetActor(IrcCompatibilityMenuCellActor *cellActor, int index);
 static CellActorUnit *IrcCompatibilityMenuCellActor_GetUnit(IrcCompatibilityMenuCellActor *cellActor);
-static void IrcCompatibilityMenuText_Init(IrcCompatibilityMenuText *text, HeapID heapId);
-static void IrcCompatibilityMenuText_Free(IrcCompatibilityMenuText *text);
-static BOOL IrcCompatibilityMenuText_Update(IrcCompatibilityMenuText *text);
-static Font *IrcCompatibilityMenuText_GetFont(IrcCompatibilityMenuText *text);
-static PrintQueue *IrcCompatibilityMenuText_GetQueue(IrcCompatibilityMenuText *text);
-static MessageData *IrcCompatibilityMenuText_GetMessageData(IrcCompatibilityMenuText *text);
-static void IrcCompatibilityMenuWindow_Init(IrcCompatibilityMenuWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
+static void IrcCompatibilityMenuText_Init(IrcCompatibleText *text, HeapID heapId);
+static void IrcCompatibilityMenuText_Free(IrcCompatibleText *text);
+static BOOL IrcCompatibilityMenuText_Update(IrcCompatibleText *text);
+static Font *IrcCompatibilityMenuText_GetFont(IrcCompatibleText *text);
+static PrintQueue *IrcCompatibilityMenuText_GetQueue(IrcCompatibleText *text);
+static MessageData *IrcCompatibilityMenuText_GetMessageData(IrcCompatibleText *text);
+static void IrcCompatibilityMenuWindow_Init(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                             u8 palette, HeapID heapId);
-static void IrcCompatibilityMenuWindow_InitWithColor(IrcCompatibilityMenuWindow *win, u8 bg, u8 x, u8 y, u8 width,
-                                                     u8 height, u8 palette, u16 color, u8 fromEnd, HeapID heapId);
-static void IrcCompatibilityMenuWindow_Free(IrcCompatibilityMenuWindow *win);
-static BOOL IrcCompatibilityMenuWindow_Flush(IrcCompatibilityMenuWindow *win, IrcCompatibilityMenuText *text);
-static void IrcCompatibilityMenuWindow_PrintMessage(IrcCompatibilityMenuWindow *win, IrcCompatibilityMenuText *text,
-                                                    u32 messageId, int x, s16 y);
-static void IrcCompatibilityMenuWindow_PrintMessageCentered(IrcCompatibilityMenuWindow *win,
-                                                            IrcCompatibilityMenuText *text, u32 messageId);
+static void IrcCompatibilityMenuWindow_InitWithColor(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
+                                                     u8 palette, u16 color, u8 fromEnd, HeapID heapId);
+static void IrcCompatibilityMenuWindow_Free(IrcCompatibleWindow *win);
+static BOOL IrcCompatibilityMenuWindow_Flush(IrcCompatibleWindow *win, IrcCompatibleText *text);
+static void IrcCompatibilityMenuWindow_PrintMessage(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId,
+                                                    int x, s16 y);
+static void IrcCompatibilityMenuWindow_PrintMessageCentered(IrcCompatibleWindow *win, IrcCompatibleText *text,
+                                                            u32 messageId);
 static void IrcCompatibilityMenu_SetStep(IrcCompatibilityMenuWork *work, IrcCompatibilityMenuStepFunction step);
 static void IrcCompatibilityMenu_SetStepDone(IrcCompatibilityMenuWork *work);
 static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *work, u16 *state);
@@ -294,7 +280,7 @@ static void IrcCompatibilityMenu_StepPeerStarted(IrcCompatibilityMenuWork *work,
 static void IrcCompatibilityMenu_UpdateAll(IrcCompatibilityMenuWork *work);
 static void IrcCompatibilityMenuButtons_Init(IrcCompatibilityMenuButtons *buttons, u8 bg,
                                              const IrcCompatibilityMenuButtonDef *defs, u16 count,
-                                             IrcCompatibilityMenuText *text, HeapID heapId);
+                                             IrcCompatibleText *text, HeapID heapId);
 static void IrcCompatibilityMenuButtons_Free(IrcCompatibilityMenuButtons *buttons);
 static void IrcCompatibilityMenuButtons_Update(IrcCompatibilityMenuButtons *buttons);
 static void IrcCompatibilityMenuButtons_SetEnabled(IrcCompatibilityMenuButtons *buttons, BOOL enabled);
@@ -636,8 +622,8 @@ static CellActorUnit *IrcCompatibilityMenuCellActor_GetUnit(IrcCompatibilityMenu
     return cellActor->unit;
 }
 
-static void IrcCompatibilityMenuText_Init(IrcCompatibilityMenuText *text, HeapID heapId) {
-    MI_CpuFill8(text, 0, sizeof(IrcCompatibilityMenuText));
+static void IrcCompatibilityMenuText_Init(IrcCompatibleText *text, HeapID heapId) {
+    MI_CpuFill8(text, 0, sizeof(IrcCompatibleText));
     GFL_TextRndInitColorIndexLUT();
     text->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     text->queue = PrintQueue_CreateDefault(heapId);
@@ -647,33 +633,33 @@ static void IrcCompatibilityMenuText_Init(IrcCompatibilityMenuText *text, HeapID
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x20, heapId);
 }
 
-static void IrcCompatibilityMenuText_Free(IrcCompatibilityMenuText *text) {
+static void IrcCompatibilityMenuText_Free(IrcCompatibleText *text) {
     GFL_WordSetSystemFree(text->wordSet);
     GFL_MessageDataFree(text->messageData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
-    MI_CpuFill8(text, 0, sizeof(IrcCompatibilityMenuText));
+    MI_CpuFill8(text, 0, sizeof(IrcCompatibleText));
 }
 
-static BOOL IrcCompatibilityMenuText_Update(IrcCompatibilityMenuText *text) {
+static BOOL IrcCompatibilityMenuText_Update(IrcCompatibleText *text) {
     return PrintQueue_Main(text->queue);
 }
 
-static Font *IrcCompatibilityMenuText_GetFont(IrcCompatibilityMenuText *text) {
+static Font *IrcCompatibilityMenuText_GetFont(IrcCompatibleText *text) {
     return text->font;
 }
 
-static PrintQueue *IrcCompatibilityMenuText_GetQueue(IrcCompatibilityMenuText *text) {
+static PrintQueue *IrcCompatibilityMenuText_GetQueue(IrcCompatibleText *text) {
     return text->queue;
 }
 
-static MessageData *IrcCompatibilityMenuText_GetMessageData(IrcCompatibilityMenuText *text) {
+static MessageData *IrcCompatibilityMenuText_GetMessageData(IrcCompatibleText *text) {
     return text->messageData;
 }
 
-static void IrcCompatibilityMenuWindow_Init(IrcCompatibilityMenuWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
+static void IrcCompatibilityMenuWindow_Init(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                             u8 palette, HeapID heapId) {
-    MI_CpuFill8(win, 0, sizeof(IrcCompatibilityMenuWindow));
+    MI_CpuFill8(win, 0, sizeof(IrcCompatibleWindow));
     win->color = 15;
     win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
     win->stringBuffer = GFL_StringBufCreate(255, heapId);
@@ -682,9 +668,9 @@ static void IrcCompatibilityMenuWindow_Init(IrcCompatibilityMenuWindow *win, u8 
     BmpWindow_TransferNow(win->window);
 }
 
-static void IrcCompatibilityMenuWindow_InitWithColor(IrcCompatibilityMenuWindow *win, u8 bg, u8 x, u8 y, u8 width,
-                                                     u8 height, u8 palette, u16 color, u8 fromEnd, HeapID heapId) {
-    MI_CpuFill8(win, 0, sizeof(IrcCompatibilityMenuWindow));
+static void IrcCompatibilityMenuWindow_InitWithColor(IrcCompatibleWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height,
+                                                     u8 palette, u16 color, u8 fromEnd, HeapID heapId) {
+    MI_CpuFill8(win, 0, sizeof(IrcCompatibleWindow));
     win->color = color;
     win->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
     win->stringBuffer = GFL_StringBufCreate(255, heapId);
@@ -693,19 +679,19 @@ static void IrcCompatibilityMenuWindow_InitWithColor(IrcCompatibilityMenuWindow 
     BmpWindow_TransferNow(win->window);
 }
 
-static void IrcCompatibilityMenuWindow_Free(IrcCompatibilityMenuWindow *win) {
+static void IrcCompatibilityMenuWindow_Free(IrcCompatibleWindow *win) {
     GFL_StringBufFree(win->stringBuffer);
     BmpWindow_Free(win->window);
-    MI_CpuFill8(win, 0, sizeof(IrcCompatibilityMenuWindow));
+    MI_CpuFill8(win, 0, sizeof(IrcCompatibleWindow));
 }
 
-static BOOL IrcCompatibilityMenuWindow_Flush(IrcCompatibilityMenuWindow *win, IrcCompatibilityMenuText *text) {
+static BOOL IrcCompatibilityMenuWindow_Flush(IrcCompatibleWindow *win, IrcCompatibleText *text) {
     PrintWindow_Flush(&win->printWindow, text->queue);
     return PrintWindow_IsPrinted(&win->printWindow);
 }
 
-static void IrcCompatibilityMenuWindow_PrintMessage(IrcCompatibilityMenuWindow *win, IrcCompatibilityMenuText *text,
-                                                    u32 messageId, int x, s16 y) {
+static void IrcCompatibilityMenuWindow_PrintMessage(IrcCompatibleWindow *win, IrcCompatibleText *text, u32 messageId,
+                                                    int x, s16 y) {
     MessageData *messageData = IrcCompatibilityMenuText_GetMessageData(text);
     PrintQueue *queue = IrcCompatibilityMenuText_GetQueue(text);
     Font *font = IrcCompatibilityMenuText_GetFont(text);
@@ -715,8 +701,8 @@ static void IrcCompatibilityMenuWindow_PrintMessage(IrcCompatibilityMenuWindow *
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
-static void IrcCompatibilityMenuWindow_PrintMessageCentered(IrcCompatibilityMenuWindow *win,
-                                                            IrcCompatibilityMenuText *text, u32 messageId) {
+static void IrcCompatibilityMenuWindow_PrintMessageCentered(IrcCompatibleWindow *win, IrcCompatibleText *text,
+                                                            u32 messageId) {
     MessageData *messageData = IrcCompatibilityMenuText_GetMessageData(text);
     PrintQueue *queue = IrcCompatibilityMenuText_GetQueue(text);
     Font *font = IrcCompatibilityMenuText_GetFont(text);
@@ -997,7 +983,7 @@ static void IrcCompatibilityMenu_UpdateAll(IrcCompatibilityMenuWork *work) {
 
 static void IrcCompatibilityMenuButtons_Init(IrcCompatibilityMenuButtons *buttons, u8 bg,
                                              const IrcCompatibilityMenuButtonDef *defs, u16 count,
-                                             IrcCompatibilityMenuText *text, HeapID heapId) {
+                                             IrcCompatibleText *text, HeapID heapId) {
     int i;
 
     MI_CpuFill8(buttons, 0, sizeof(IrcCompatibilityMenuButtons));
