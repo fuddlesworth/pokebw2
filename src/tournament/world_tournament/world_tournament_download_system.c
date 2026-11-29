@@ -1,11 +1,11 @@
 // The ROM names this file wbt_download_sys.c.
 #include "types.h"
 #include "constants/sound.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "system/sound/sound_system.h"
 #include "tournament/world_tournament/world_tournament.h"
 #include "tournament/world_tournament/world_tournament_download.h"

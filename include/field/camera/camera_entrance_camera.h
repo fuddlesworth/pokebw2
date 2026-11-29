@@ -9,7 +9,7 @@
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // What the entrance camera plays: the warp's transition, coming out of the entrance or going into it
 typedef struct {

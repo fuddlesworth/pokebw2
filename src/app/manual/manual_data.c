@@ -2,16 +2,16 @@
 #include "app/manual/manual.h"
 #include "app/manual/manual_data.h"
 #include "constants/flags.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/heap/heap.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/player/player_medal_box.h"
 #include "system/save_data/save_data_c_gear.h"
 #include "system/save_data/save_data_misc.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_medal_box.h"
 
 // The manual's tables, named after the ROM's "manual_data.c". The titles and the categories are each a file of
 // records of 16-bit words, with a file of the records' offsets after their count

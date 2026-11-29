@@ -2,7 +2,7 @@
 #include "constants/arc.h"
 #include "constants/battle.h"
 #include "constants/moves.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_move_tool.h"
 

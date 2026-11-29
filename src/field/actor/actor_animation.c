@@ -4,12 +4,12 @@
 #include "field/actor/actor_animation.h"
 #include "field/map/map.h"
 #include "field/script/script.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
-#include "system/system_vm.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_vm.h"
+#include "system/zone/zone_data.h"
 
 struct EventActorAnmProcWaitWork {
     FieldActorAnmProc *proc;

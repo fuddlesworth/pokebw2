@@ -1,8 +1,8 @@
 // The ROM names this file mystery_net.c.
 #include "types.h"
 #include "app/mystery_gift/mystery_gift_mystery_net.h"
-#include "communication/communication_delivery_beacon.h"
-#include "communication/communication_delivery_irc.h"
+#include "communication/delivery/delivery_beacon.h"
+#include "communication/delivery/delivery_irc.h"
 #include "constants/version.h"
 #include "dwc/dwc.h"
 #include "dwc/nd.h"
@@ -13,8 +13,8 @@
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_state.h"
 #include "nitro/gx.h"
-#include "system/system_mystery_data.h"
-#include "system/system_version.h"
+#include "system/game/game_version.h"
+#include "system/player/player_mystery_data.h"
 #include "wifi/device/device_dwc_wrapper.h"
 
 enum {

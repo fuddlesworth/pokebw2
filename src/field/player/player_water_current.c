@@ -10,8 +10,8 @@
 #include "field/map/map_attribute.h"
 #include "field/player/player.h"
 #include "field/player/player_water_current.h"
+#include "system/game/game_event.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
 
 typedef struct WaterCurrentTile {
     u16 tileClass;

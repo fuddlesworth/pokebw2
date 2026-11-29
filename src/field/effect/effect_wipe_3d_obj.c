@@ -13,8 +13,8 @@
 #include "nitro/fx.h"
 #include "nitro/mi.h"
 #include "nnsys/g3d.h"
-#include "system/system_field_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 
 struct FieldFlashG3D {
     G3DResource *resource;

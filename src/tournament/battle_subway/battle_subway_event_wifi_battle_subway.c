@@ -1,8 +1,8 @@
 #include "types.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 #include "tournament/battle_subway/battle_subway_event_wifi_battle_subway.h"
 #include "tournament/battle_subway/battle_subway_wifi_battle_subway.h"
 

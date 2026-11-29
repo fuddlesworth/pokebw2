@@ -9,9 +9,9 @@
 #include "field/player/player_state.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "system/system_field_status.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/zone/zone_field_status.h"
 
 // Game Freak's name for GSYS_CheckField, which the asserts keep
 #define GAMESYSTEM_CheckFieldMapWork GSYS_CheckField

@@ -6,7 +6,7 @@
 
 // The Pokédex's habitat list (pokedex_habitat_savedata.c, a descriptive name), which the save keeps at the end of the
 // medal box's block. Its clearing, its getter and the functions that the Pokédex calls are declared in
-// system/system_medal_box.h
+// system/player/player_medal_box.h
 
 #define POKEDEX_HABITAT_SAVE_COUNT 70
 

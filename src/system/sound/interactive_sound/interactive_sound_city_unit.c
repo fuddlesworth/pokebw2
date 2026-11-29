@@ -1,7 +1,7 @@
 // The ROM names this file iss_city_unit.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"

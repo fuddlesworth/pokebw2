@@ -18,13 +18,13 @@
 #include "field/map/map_no_grid_mapper.h"
 #include "field/rail/rail_field_rail.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_field_sound.h"
 #include "system/sound/sound_system.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // The steps of the arrival's event, which it plays in the order of its steps array
 enum {

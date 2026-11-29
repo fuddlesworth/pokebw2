@@ -15,10 +15,10 @@
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_survey.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
 
 // The steps of LocalTvtSecret_WholeCall
 enum {

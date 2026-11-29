@@ -1,8 +1,8 @@
 // The ROM names this file backup_system.c.
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_ui.h"
 #include "gfl/save/save_backup_card.h"
 #include "gfl/save/save_backup_system.h"
 #include "gfl/save/save_data.h"

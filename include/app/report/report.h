@@ -2,8 +2,8 @@
 #define POKEBW2_APP_REPORT_REPORT_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
 
 // The report's touch screen, shown while the game saves: the player's name, the date, the time, the location, the

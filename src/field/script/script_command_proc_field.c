@@ -20,16 +20,16 @@
 #include "field/script/script.h"
 #include "field/script/script_command_proc_field.h"
 #include "gfl/heap/heap.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_c_gear.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // What the PC Box's callback stores its result from
 typedef struct {

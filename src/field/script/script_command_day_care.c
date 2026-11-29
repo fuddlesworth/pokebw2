@@ -8,13 +8,13 @@
 #include "field/script/script.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_pokedex.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 BOOL Scrcmd_DayCare_DayCareCheckSpawnFlag(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);

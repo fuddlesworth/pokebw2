@@ -15,10 +15,10 @@
 #include "nitro/gx.h"
 #include "nitro/mi.h"
 #include "nitro/os.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
 #include "system/ui/ui_wipe.h"
+#include "system/zone/zone_data.h"
 
 typedef struct {
     GameSystem *gsys;

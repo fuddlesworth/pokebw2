@@ -2,7 +2,7 @@
 #define POKEBW2_GFL_GRAPHICS_GRAPHICS_CELL_ACTOR_H
 
 #include "types.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"

@@ -8,9 +8,9 @@
 #include "gfl/graphics/graphics_fade.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 #include "system/ui/ui_screen_texture.h"
 
 // The encounter effects that play an animated 3D model, textured with a capture of the screen. The name is

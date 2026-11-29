@@ -5,7 +5,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_SpPoke_NuvemaGimmickSetVisible(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_SpPoke_NuvemaGimmickPlay(VM *vm, FieldScriptEnv *env);

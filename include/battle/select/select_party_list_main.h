@@ -3,10 +3,10 @@
 
 #include "types.h"
 #include "battle/select/select_app_tool.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_tcb.h"
 #include "struct_decls.h"
 #include "system/ui/ui_print_system.h"
 

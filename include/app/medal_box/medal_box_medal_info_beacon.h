@@ -2,8 +2,8 @@
 #define POKEBW2_APP_MEDAL_BOX_MEDAL_BOX_MEDAL_INFO_BEACON_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 

@@ -4,9 +4,9 @@
 #include "types.h"
 #include "app/ui/ui_touch_bar.h"
 #include "communication/gts/gts_negotiation.h"
-#include "gfl/gfl_button_manager.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_button_manager.h"
 #include "struct_decls.h"
 #include "system/ui/ui_app_task_menu.h"
 

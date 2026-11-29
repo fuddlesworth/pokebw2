@@ -12,10 +12,10 @@
 #include "field/map/map_expansion_obj.h"
 #include "field/player/player_state.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 #define WORK_ID 1
 

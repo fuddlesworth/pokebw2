@@ -4,10 +4,10 @@
 #include "field/event/event_pleasure_boat.h"
 #include "field/script/script.h"
 #include "gfl/heap/heap.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 // The Royal Unova's view of the city at night, a 3D demo (a descriptive name). Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)

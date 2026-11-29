@@ -8,8 +8,8 @@
 #include "field/map/map_g3d_mapper.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 
 // field_gimmick_bsubway.c, named by the string it passes to GFL_HeapAllocate. Each of the Battle Subway's zones 67
 // to 76 keeps this in its gimmick state's user data. Zone 75's train shakes the map now and then; the others load

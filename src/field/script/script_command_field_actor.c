@@ -23,11 +23,11 @@
 #include "field/script/script_command_field_actor.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 u8 g_ScrEventActorFlags;
 

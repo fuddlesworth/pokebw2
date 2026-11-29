@@ -1,10 +1,10 @@
 // The ROM names this file dwc_raputil.c.
 #include "types.h"
 #include "dwc/utility.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "nitro/hw.h"
 #include "nitro/os.h"
 #include "system/net/net_wireless_scan_dwc.h"

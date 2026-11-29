@@ -7,7 +7,7 @@
 #include "system/join_avenue/join_avenue_binary.h"
 #include "system/join_avenue/join_avenue_data.h"
 #include "system/join_avenue/join_avenue_layout.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 ResortMapCreateWork *ResortMapCreate_Create(HeapID heapId) {
     ResortMapCreateWork *work;

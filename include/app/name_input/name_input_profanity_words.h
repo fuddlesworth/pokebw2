@@ -2,8 +2,8 @@
 #define POKEBW2_APP_NAME_INPUT_NAME_INPUT_PROFANITY_WORDS_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
 
 // The check of names against the lists of profane words (prof_word.c), in overlay 281, used by name entry
 #define OVERLAY_PROF_WORD OVERLAY_ID(281)

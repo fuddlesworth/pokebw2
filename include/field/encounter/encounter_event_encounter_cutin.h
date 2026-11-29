@@ -5,7 +5,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 GameEvent *EventFieldEffect_CreateBattleCutin(GameSystem *gsys, Fld3DCi *ci, u32 selection, u32 param);
 

@@ -1,7 +1,7 @@
 // The ROM names this file iss_zone_sys.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "system/sound/interactive_sound/interactive_sound_zone_system.h"
 #include "system/sound/sound_system.h"

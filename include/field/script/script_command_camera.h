@@ -7,7 +7,7 @@
 #include "types.h"
 #include "field/script/script.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_Camera_EvCameraInit(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_Camera_EvCameraEnd(VM *vm, FieldScriptEnv *env);

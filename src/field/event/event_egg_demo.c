@@ -4,9 +4,9 @@
 #include "field/beacon/beacon_game_beacon_set.h"
 #include "field/event/event_egg_demo.h"
 #include "pml/pml_pokemon_party.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 
 struct EventEggDemo {
     GameSystem *gsys;

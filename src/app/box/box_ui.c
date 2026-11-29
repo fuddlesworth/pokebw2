@@ -5,10 +5,10 @@
 #include "app/box/box_obj.h"
 #include "app/box/box_ui.h"
 #include "constants/pokemon.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/input/input_ui.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/ui/ui_cursor_move.h"
 

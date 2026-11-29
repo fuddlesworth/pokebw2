@@ -1,10 +1,10 @@
 #include "battle/handler/handler_position_handlers.h"
 #include "types.h"
-#include "battle/battle_calculation.h"
 #include "battle/battle_event.h"
 #include "battle/battle_handler.h"
 #include "battle/battle_pokemon_param.h"
-#include "battle/battle_server_flow.h"
+#include "battle/server/server_calculation.h"
+#include "battle/server/server_flow.h"
 #include "constants/battle.h"
 
 // One entry of the position effect table: an effect and the function that returns its handlers

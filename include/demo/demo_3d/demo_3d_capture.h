@@ -5,8 +5,8 @@
 // for this file; demo3d_capture.c is a guess
 
 #include "types.h"
-#include "gfl/gfl_tcb_list.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb_list.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
 

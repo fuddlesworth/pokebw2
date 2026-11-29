@@ -6,16 +6,16 @@
 #include "app/research_radar/research_radar_research_list_recovery.h"
 #include "app/research_radar/research_radar_research_top.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
+#include "gfl/task/task_proc_system.h"
 #include "nitro/gx.h"
 #include "nnsys/g2d.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 
 // The Research Radar's proc, which shows the results of the surveys. The game doesn't name this file; it is named
 // after the app. It runs one of three screens at a time, the top screen, the list of surveys and a survey's graph,

@@ -2,15 +2,15 @@
 #define POKEBW2_APP_UNOVA_LINK_UNOVA_LINK_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_message_data.h"
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_memory_link.h"
-#include "system/system_my_status.h"
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"

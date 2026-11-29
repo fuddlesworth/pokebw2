@@ -5,9 +5,9 @@
 #include "gfl/heap/heap.h"
 #include "poke_net/poke_net_gds.h"
 #include "struct_decls.h"
+#include "system/battle/battle_record.h"
 #include "system/net/net_gds_profile.h"
 #include "system/save_data/save_data_musical.h"
-#include "system/system_battle_record.h"
 #include "wifi/device/device_nhttp_wrapper.h"
 
 // The game's side of the Global Data Server (GDS) client, in overlay 201: gds_rap.c, which the ROM's string names, and

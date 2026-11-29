@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "gfl/g3d/g3d_particle.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "struct_decls.h"
 
 // Overlay 36's fld_particle.c and fld3d_ci.c: the field's particle system, and the field effects that run 3D scenes

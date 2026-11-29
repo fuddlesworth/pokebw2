@@ -2,7 +2,7 @@
 #include "types.h"
 #include "communication/xtransceiver/comm/comm.h"
 #include "system/net/net_wifi_list.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 // What the main module reads of an Xtransceiver's beacon, as it finds the machines calling this one. The file's
 // name is a guess

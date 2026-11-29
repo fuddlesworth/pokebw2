@@ -4,7 +4,7 @@
 #include "types.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // Where the player saved
 typedef struct {

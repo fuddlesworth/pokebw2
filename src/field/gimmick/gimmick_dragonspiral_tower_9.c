@@ -8,10 +8,10 @@
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "nitro/fx.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_version.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_version.h"
 
 #define GIMMICK_WORK_ID 1
 

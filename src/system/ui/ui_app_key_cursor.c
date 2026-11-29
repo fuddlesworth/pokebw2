@@ -1,10 +1,10 @@
 // The ROM names this file app_keycursor.c.
 #include "types.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
 #include "system/ui/ui_app_key_cursor.h"
 #include "system/ui/ui_print_system.h"
 

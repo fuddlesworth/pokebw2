@@ -2,15 +2,15 @@
 #include "communication/world_trade/world_trade.h"
 #include "communication/world_trade/world_trade_event_world_trade.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
 #include "system/net/net_wifi_list.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/sound/sound_system.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 typedef struct {
     u32 bgm;

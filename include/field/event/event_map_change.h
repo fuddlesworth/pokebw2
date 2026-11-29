@@ -4,8 +4,8 @@
 #include "types.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_event.h"
+#include "system/zone/zone_data.h"
 
 GameEvent *CreateGameEntryPointEvent(GameSystem *gsys, GameSystemProcData *procData);
 GameEvent *EventGameOpening_Create(GameSystem *gsys, GameSystemProcData *procData);

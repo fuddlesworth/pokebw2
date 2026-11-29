@@ -2,9 +2,9 @@
 #include "field/gimmick/gimmick_underwater_effect.h"
 #include "field/map/map_function.h"
 #include "field/script/script.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 
 // The script plugin of the Abyssal Ruins (plugin 5), commands from 1000
 

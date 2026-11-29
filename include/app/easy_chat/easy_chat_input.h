@@ -2,8 +2,8 @@
 #define POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 

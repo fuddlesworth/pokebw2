@@ -3,16 +3,16 @@
 #include "types.h"
 #include "constants/version.h"
 #include "field/menu/menu_place_name_letter.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-#include "system/system_version.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_version.h"
 #include "system/ui/ui_bmp_oam.h"
 #include "system/ui/ui_print_system.h"
+#include "system/zone/zone_data.h"
 
 typedef void (*LetterInitFn)(PlaceNameLetter *letter, void *work, const void *arg);
 typedef void (*LetterExitFn)(PlaceNameLetter *letter, void *work);

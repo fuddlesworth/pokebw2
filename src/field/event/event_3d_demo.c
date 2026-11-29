@@ -4,14 +4,14 @@
 #include "field/event/event_3d_demo.h"
 #include "gfl/gfl_gf_standard.h"
 #include "nitro/rtc.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
+#include "system/player/player_my_status.h"
 #include "system/sound/sound_event_sound.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
-#include "system/system_season.h"
-#include "system/system_zone_weather.h"
+#include "system/zone/zone_season.h"
+#include "system/zone/zone_weather.h"
 
 // The demos the event reacts to: the Ferris wheel, whose beacon its start sends, and the two cargo plane flights
 // between Mistralton City and Lentimas Town, which mistralton_city_3.s and lentimas_town.s start with these ids

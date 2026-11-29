@@ -3,15 +3,15 @@
 
 #include "types.h"
 #include "demo/title/title_background_save.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/fx.h"
 #include "pml/pml_multi_cell_sprite.h"
 #include "struct_decls.h"
-#include "system/system_config.h"
+#include "system/game/game_config.h"
 
 // The intro of a new game, overlay 294, which ov162 runs before and after the name entry
 #define OVERLAY_INTRO OVERLAY_ID(294)

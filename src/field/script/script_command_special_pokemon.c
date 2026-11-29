@@ -5,9 +5,9 @@
 #include "field/map/map_attribute.h"
 #include "field/script/script.h"
 #include "field/script/script_command_special_pokemon.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 static void NuvemaGimmick_SetVisible(GameSystem *gsys);
 

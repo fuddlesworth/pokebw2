@@ -1,7 +1,7 @@
 // The ROM names this file sta_act_light.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "musical/musical_stage_acting.h"

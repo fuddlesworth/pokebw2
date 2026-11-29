@@ -1,9 +1,9 @@
 #include "battle/record/record_battle_pokemon_set.h"
 #include "types.h"
-#include "battle/battle_calculation.h"
 #include "battle/battle_main.h"
 #include "battle/battle_pokemon_param.h"
-#include "battle/battle_server_flow.h"
+#include "battle/server/server_calculation.h"
+#include "battle/server/server_flow.h"
 #include "gfl/gfl_gf_standard.h"
 
 void BtlMonSet_Clear(BtlMonSet *set) {

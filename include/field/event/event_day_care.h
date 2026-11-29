@@ -6,7 +6,7 @@
 #include "app/pokemon_status/pokemon_status.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // The event that picks a party Pokémon to leave at the day care
 typedef struct {

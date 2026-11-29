@@ -1,9 +1,9 @@
 // The ROM names this file save_control.c.
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/save/save_backup_system.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "system/save_data/save_data_cygnus_save_control.h"
 #include "system/save_data/save_data_download_data.h"
 #include "system/save_data/save_data_memory_link.h"

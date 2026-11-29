@@ -2,8 +2,8 @@
 #define POKEBW2_APP_C_GEAR_C_GEAR_POWER_ON_OFF_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
 
 // The touch screen that asks whether to turn the C-Gear on or off, or says that wireless communication is disabled,

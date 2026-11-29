@@ -9,10 +9,10 @@
 #include "field/map/map_attribute.h"
 #include "field/player/player.h"
 #include "field/weather/weather_fog.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
+#include "system/game/game_event.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
 
 // The steps of diving: sink the player, play the dive's sound once it is under, change the map when the sound ends,
 // and wait for the player's animation in the new map

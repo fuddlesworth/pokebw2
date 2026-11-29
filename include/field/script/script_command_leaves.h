@@ -4,7 +4,7 @@
 // Overlay 36's scrcmd_leaves.c: the fallen leaves effect, the Habitat List checks and the Unity Tower commands
 
 #include "types.h"
-#include "gfl/gfl_tcb.h"
+#include "gfl/task/task_tcb.h"
 #include "struct_decls.h"
 #include "system/save_data/save_data_pokedex.h"
 

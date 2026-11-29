@@ -1,7 +1,7 @@
 // The ROM names this file iss_3ds_sys.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "system/sound/interactive_sound/interactive_sound_3d_sound_system.h"

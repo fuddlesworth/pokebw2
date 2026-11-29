@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_IRC_IRC_COMPATIBILITY_MENU_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 
 // irc_compat_menu.c, overlay 176: the first screen of the compatibility checker (the Feeling Check of the infrared
 // link): a title and two buttons, BEGIN CHECK and RANKING, with hearts floating up the background. Choosing BEGIN CHECK

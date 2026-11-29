@@ -12,8 +12,8 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
-#include "system/system_game_data.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/zone/zone_data.h"
 
 // A message starts, waits for its face, then finishes
 enum {

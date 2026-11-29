@@ -5,8 +5,8 @@
 #include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_place_name.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_PlaceName_CallPlaceNameDisp(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));

@@ -2,8 +2,8 @@
 #include "constants/language.h"
 #include "constants/version.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_unity_tower.h"
-#include "system/system_my_status.h"
 #include "system/ui/ui_string_tool.h"
 #include "wifi/device/device_dpw_profile.h"
 

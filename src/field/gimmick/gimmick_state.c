@@ -2,8 +2,8 @@
 #include "field/gimmick/gimmick_roller_coaster.h"
 #include "field/gimmick/gimmick_state.h"
 #include "field/map/map_attribute.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 
 // The saved state of gimmick 10, zone 121 in Opelucid City
 typedef struct {

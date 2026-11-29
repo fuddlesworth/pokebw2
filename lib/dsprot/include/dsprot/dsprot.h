@@ -2,7 +2,7 @@
 #define POKEBW2_DSPROT_DSPROT_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "nitro/hw.h"
 
 // DS Protect's anti-piracy checks run from overlay 337

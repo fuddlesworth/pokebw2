@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "field/map/map_function.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
 
 // Overlay 121: the crowds of Castelia City's streets, a field process. Its function and data names are our own;

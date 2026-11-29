@@ -1,8 +1,8 @@
 // The ROM names this file script_command.c.
 #include "types.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "musical/musical_stage_acting.h"
 #include "musical/musical_stage_effect.h"
 #include "musical/musical_stage_light.h"
@@ -13,7 +13,7 @@
 #include "nitro/gx.h"
 #include "nitro/math.h"
 #include "nnsys/snd.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 #include "system/ui/ui_gf_font.h"
 
 // The repeat timer keeps running, ends a period, or finishes its final period

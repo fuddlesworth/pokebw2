@@ -11,14 +11,14 @@
 #include "field/gimmick/gimmick_castelia_rush.h"
 #include "field/map/map.h"
 #include "field/menu/menu_message_bg.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
 #include "nitro/fx.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/zone/zone_data.h"
 
 // File 5 of archive 183: the zones that have a crowd, as u32s, in the order of their files
 #define CASTELIA_RUSH_FILE_ZONES 5

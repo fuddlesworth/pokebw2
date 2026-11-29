@@ -3,8 +3,8 @@
 #include "app/hall_of_fame_pc/hall_of_fame_pc_main.h"
 #include "app/hall_of_fame_pc/hall_of_fame_pc_sequence.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 
 // The Hall of Fame PC's proc. The ROM doesn't name this file; the name is a guess, after the screen's subject
 

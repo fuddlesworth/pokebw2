@@ -2,8 +2,8 @@
 #include "app/hall_of_fame_pc/hall_of_fame_pc_main.h"
 #include "app/hall_of_fame_pc/hall_of_fame_pc_obj.h"
 #include "app/hall_of_fame_pc/hall_of_fame_pc_ui.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
 
 // The Hall of Fame PC's input: the buttons, the keys and the Pokémon touched on the ring. The ROM doesn't name this
 // file; the name is a guess, after box2_ui.c

@@ -17,13 +17,13 @@
 #include "nitro/fx.h"
 #include "nitro/hw.h"
 #include "nitro/os.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/player/player_my_status.h"
 #include "system/sound/interactive_sound/interactive_sound_switch_system.h"
 #include "system/sound/interactive_sound/interactive_sound_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
 
 // Nimbasa City's gym. Its progress, from 0 to 4, is saved, and each step fades fog out of more of the gym, unmutes more
 // of the gym's music and shows more of its objects. Objects follow field actors, effects burst around the player, and

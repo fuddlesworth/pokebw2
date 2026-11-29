@@ -7,19 +7,19 @@
 #include "app/battle_recorder/battle_recorder_core.h"
 #include "app/battle_recorder/battle_recorder_start_proc.h"
 #include "field/event/event_one_time_gifts.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "gfl/net/net_gfl_net.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "gfl/text/text_string_buffer.h"
+#include "system/battle/battle_record.h"
+#include "system/game/game_data.h"
+#include "system/game/game_record.h"
 #include "system/join_avenue/join_avenue_data.h"
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/sound/sound_field_sound.h"
 #include "system/sound/sound_system.h"
-#include "system/system_battle_record.h"
-#include "system/system_game_data.h"
-#include "system/system_record.h"
 
 typedef struct {
     BrGraphic *graphic;

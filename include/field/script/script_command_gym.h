@@ -5,7 +5,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_Gym_GymElecReapplyProgress(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_Gym_GymElecSetFollower(VM *vm, FieldScriptEnv *env);

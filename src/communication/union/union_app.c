@@ -8,7 +8,7 @@
 #include "gfl/net/net_handle.h"
 #include "nitro/math.h"
 #include "nitro/os.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 static void UnionApp_CheckJoinedLeft(UnionApp *app);
 static void UnionApp_SendStatus(UnionApp *app);

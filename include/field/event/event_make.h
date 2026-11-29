@@ -6,7 +6,7 @@
 #include "types.h"
 #include "battle/battle_proc.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // The event that runs overlay 10's battle proc
 struct EventMakeArgs {

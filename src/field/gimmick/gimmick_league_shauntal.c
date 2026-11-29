@@ -8,12 +8,12 @@
 #include "field/map/map_expansion_obj.h"
 #include "field/weather/weather_fog.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_tcb.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 #include "system/ui/ui_wipe.h"
 
 #define GIMMICK_WORK_ID 1

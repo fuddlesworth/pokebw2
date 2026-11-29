@@ -2,7 +2,7 @@
 #include "types.h"
 #include "app/name_input/name_input_data.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
 #include "system/ui/ui_string_tool.h"

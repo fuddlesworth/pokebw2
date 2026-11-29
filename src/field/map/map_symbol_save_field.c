@@ -1,5 +1,5 @@
 #include "types.h"
-#include "entralink/entralink_entree_forest.h"
+#include "entralink/entree_forest/entree_forest.h"
 #include "field/map/map_symbol_save_field.h"
 #include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_save_control.h"

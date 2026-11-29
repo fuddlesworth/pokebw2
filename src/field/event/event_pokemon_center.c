@@ -7,10 +7,10 @@
 #include "gfl/gfl_calculation_tool.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_event_sound.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // Where the balls go on the healing machine, from its position
 // clang-format off

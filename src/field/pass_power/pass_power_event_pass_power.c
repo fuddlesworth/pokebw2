@@ -4,17 +4,17 @@
 #include "field/map/map.h"
 #include "field/pass_power/pass_power.h"
 #include "field/pass_power/pass_power_event_pass_power.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
+#include "system/player/player_pass_power.h"
 #include "system/save_data/save_data_bag.h"
 #include "system/save_data/save_data_high_link.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/sound/sound_event_sound.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_pass_power.h"
 
 // The steps of the event: the field closes for the Pass Power screen and opens again, then what the screen chose
 // follows

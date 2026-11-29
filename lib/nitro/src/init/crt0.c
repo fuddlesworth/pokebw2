@@ -15,7 +15,7 @@
 // script defines them under NitroSDK's and TwlSDK's names, as NitroSDK's linker script template does.
 #include "nitro/mi.h"
 #include "nitro/os.h"
-#include "system/system_main.h"
+#include "system/game/game_main.h"
 // MSL's floating-point and static initializers' set-up, which _start calls before main
 #include "../../../msl/src/fp/fp_fastI.h"
 #include "../../../msl/src/runtime/call_static_initializers.h"

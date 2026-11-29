@@ -4,13 +4,13 @@
 #include "types.h"
 #include "battle/battle_action.h"
 #include "battle/battle_action_order.h"
-#include "battle/battle_handler_work.h"
 #include "battle/battle_pokemon_param.h"
-#include "battle/battle_server.h"
 #include "battle/record/record_battle_pokemon_set.h"
 #include "battle/record/record_faint_record.h"
 #include "battle/record/record_move_record.h"
 #include "battle/select/select_position_pokemon.h"
+#include "battle/server/server.h"
+#include "battle/server/server_handler_work.h"
 #include "struct_decls.h"
 
 // The start of every handler command's parameters

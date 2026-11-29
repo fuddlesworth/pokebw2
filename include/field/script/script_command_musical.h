@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // What Scrcmd_Musical_MusicalGetInfo gets, the number the script passes: the shows played and won, the last show's
 // points and the kinds of prop its Pokémon wore, the program, the props saved to wear, the party's eligibilities, and

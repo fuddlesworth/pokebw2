@@ -2,9 +2,9 @@
 #define POKEBW2_SYSTEM_UI_UI_PALETTE_ANIM_H
 
 #include "types.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_tcb.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "struct_decls.h"
 
 // ColorFilter_ApplyLUT, ColorFilter_ApplyVintage and the static g_FieldColorPostFXWeightG are swan's names

@@ -18,12 +18,12 @@
 #include "field/player/player_grid.h"
 #include "field/player/player_grid_event.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
+#include "system/game/game_event.h"
+#include "system/player/player_action_perms.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
-#include "system/system_player_action_perms.h"
 
 #define HEIGHT_TO_GRID(height) ((s16)(((height) >> 4) / FX32_ONE))
 

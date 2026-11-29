@@ -8,7 +8,7 @@
 #include "constants/items.h"
 #include "constants/pokemon.h"
 #include "constants/text_banks.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_bmp_window.h"

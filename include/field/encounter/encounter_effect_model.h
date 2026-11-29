@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // Overlay 149 runs the encounter effects that play an animated 3D model over a capture of the screen. The file name
 // is descriptive, since the overlay embeds no name

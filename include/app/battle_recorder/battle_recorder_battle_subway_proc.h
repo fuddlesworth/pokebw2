@@ -2,7 +2,7 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_BATTLE_SUBWAY_PROC_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 
 // The Battle Recorder's Battle Subway records screen (br_btlsubway_proc.c, overlay 268), which br_core.c runs as
 // BR_PROCID_BTLSUBWAY with a BrBtlSubwayProcParam. The name is a guess: the ROM gives none

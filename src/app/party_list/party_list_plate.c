@@ -4,7 +4,7 @@
 #include "constants/battle.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_bmp_window.h"

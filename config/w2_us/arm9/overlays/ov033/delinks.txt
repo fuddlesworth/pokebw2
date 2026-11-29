@@ -4,21 +4,21 @@
     .data       start:0x0217c640 end:0x0217c6a0 kind:data align:32
     .bss        start:0x0217c6a0 end:0x0217c6a0 kind:bss align:32
 
-src/entralink/entralink_entree_forest.c:
+src/entralink/entree_forest/entree_forest.c:
     complete
     .text       start:0x02176b40 end:0x02176dc8
     .rodata     start:0x0217c380 end:0x0217c428
 
-src/entralink/entralink_event_funfest_mission.c:
+src/entralink/funfest/funfest_event_funfest_mission.c:
     complete
     .text       start:0x02176dc8 end:0x02176f04
 
-src/entralink/entralink_entree_forest_first_warp.c:
+src/entralink/entree_forest/entree_forest_first_warp.c:
     complete
     .text       start:0x02176f04 end:0x02176fd0
     .rodata     start:0x0217c428 end:0x0217c434
 
-src/entralink/entralink_script_command_funfest.c:
+src/entralink/funfest/funfest_script_command_funfest.c:
     complete
     .text       start:0x02176fd0 end:0x021773b0
 

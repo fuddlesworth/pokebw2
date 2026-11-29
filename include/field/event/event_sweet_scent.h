@@ -1,7 +1,7 @@
 #ifndef POKEBW2_FIELD_EVENT_EVENT_SWEET_SCENT_H
 #define POKEBW2_FIELD_EVENT_EVENT_SWEET_SCENT_H
 
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct SweetScentEventData {
     u8 partySlot;

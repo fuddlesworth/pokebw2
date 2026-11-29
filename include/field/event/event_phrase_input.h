@@ -5,7 +5,7 @@
 
 #include "app/name_input/name_input_setup.h"
 #include "gfl/text/text_string_buffer.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct EventPhraseInputData {
     GameSystem *gsys;

@@ -3,7 +3,7 @@
 #include "field/event/event_map_change.h"
 #include "field/map/map.h"
 #include "gfl/heap/heap.h"
-#include "system/system_game_data.h"
+#include "system/game/game_data.h"
 
 struct FieldWFBC {
     u8 city;

@@ -5,7 +5,7 @@
 // Forest, which the save keeps in its area NPC data, encrypted
 
 #include "types.h"
-#include "entralink/entralink_entree_forest.h"
+#include "entralink/entree_forest/entree_forest.h"
 #include "struct_decls.h"
 #include "system/save_data/save_data_symbol.h"
 

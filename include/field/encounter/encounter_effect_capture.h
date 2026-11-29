@@ -6,7 +6,7 @@
 #include "nitro/fx.h"
 #include "nnsys/gfd.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // Overlay 148, the event around the encounter effects that draw the captured screen in 3D, such as overlay 150's
 // grid of cells: it captures the 3D screen to VRAM bank D, maps the bank as a texture, then chains the effect's event.

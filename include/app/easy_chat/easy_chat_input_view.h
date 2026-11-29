@@ -2,9 +2,9 @@
 #define POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_VIEW_H
 
 #include "types.h"
-#include "gfl/gfl_tcb.h"
-#include "gfl/gfl_touch_panel.h"
 #include "gfl/graphics/graphics_cell_actor.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/task/task_tcb.h"
 #include "struct_decls.h"
 #include "system/ui/ui_print_system.h"
 

@@ -1,7 +1,7 @@
 // The ROM names this file bgwinfrm.c.
 #include "system/ui/ui_bg_window_frame.h"
 #include "types.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp_window.h"

@@ -5,8 +5,8 @@
 
 #include "types.h"
 #include "gfl/g3d/g3d_billboard.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 

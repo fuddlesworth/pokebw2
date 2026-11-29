@@ -7,7 +7,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 void PlayerActionPerms_Create(PlayerActionPerms *perms, GameSystem *gsys, Field *field);
 // The field's common events, by their place in FIELD_COMMON_EVENTS

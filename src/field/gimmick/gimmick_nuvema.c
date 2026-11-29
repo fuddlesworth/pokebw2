@@ -9,11 +9,11 @@
 #include "field/map/map_expansion_obj.h"
 #include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_rtc.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_rtc.h"
 
 typedef struct {
     BOOL playing;

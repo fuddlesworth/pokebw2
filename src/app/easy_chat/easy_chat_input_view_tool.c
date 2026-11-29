@@ -2,8 +2,8 @@
 #include "types.h"
 #include "app/easy_chat/easy_chat_input_view.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/hw.h"
 
 // The phrase input's BG effects: a BG scrolled by a step each frame, and a blend or a brightness changed by a step

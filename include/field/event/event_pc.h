@@ -4,7 +4,7 @@
 // Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 #include "types.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct PCSoundEventData {
     GameSystem *gameSystem;

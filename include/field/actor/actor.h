@@ -9,8 +9,8 @@
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_event.h"
+#include "system/zone/zone_data.h"
 
 // The UID of the player's actor
 #define ACTOR_UID_PLAYER 0xff

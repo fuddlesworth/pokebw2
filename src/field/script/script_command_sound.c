@@ -5,15 +5,15 @@
 #include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_sound.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/sound/interactive_sound/interactive_sound_switch_system.h"
 #include "system/sound/interactive_sound/interactive_sound_system.h"
 #include "system/sound/sound_event_sound.h"
 #include "system/sound/sound_field_sound.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 // The players of the sound effects that ScriptWork_GetSEBitMask tracks
 #define SE_PLAYER_COUNT 5

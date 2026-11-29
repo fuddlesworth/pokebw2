@@ -10,7 +10,7 @@
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 typedef struct {
     FieldEffects *effects;

@@ -109,9 +109,9 @@ every section.
   code only uses pointers to it. A struct that only one file uses, such as an event's work, is defined in that file.
   A layout is defined once: two files that need the same struct share it through the owner's header, and a partial
   layout with padding is still the one definition.
-- Headers are grouped like the game's code: `system/` (game system, game data, events), `field/`, `system/save_data/`, `gfl/`
-  (Game Freak's library), `pml/` (Pokémon data), `battle/`, `demo/` and `constants/`, whose ID lists, such as species
-  and items, are generated from `generated/` (see [Constant lists](data.md#constant-lists)). The libraries'
+- `include/` mirrors `src/`: a source's header is at the same path (`src/system/save_data/save_data_box.c`'s is
+  `include/system/save_data/save_data_box.h`; `docs/module-map.md` lists the modules), and `constants/` holds the ID
+  lists, such as species and items, generated from `generated/` (see [Constant lists](data.md#constant-lists)). The libraries'
   headers are in `lib/`, as `lib/nitro/include/nitro/`, `lib/nnsys/include/nnsys/`, `lib/spl/include/spl/`,
   `lib/dsprot/include/dsprot/`, `lib/dwc/include/dwc/` (Nintendo's Wi-Fi Connection library),
   `lib/nitrowifi/include/nitrowifi/` (NitroWiFi, under DWC), `lib/twl/include/twl/` (TwlSDK),

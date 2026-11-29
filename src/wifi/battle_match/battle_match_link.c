@@ -4,9 +4,9 @@
 // one of the Wi-Fi competition, which the title screen's menu starts
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "system/sound/sound_system.h"
 #include "wifi/battle_match/battle_match_link.h"
 

@@ -1,13 +1,13 @@
 // The ROM names this file pmsi_param.c.
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_ui.h"
 #include "system/easy_chat/easy_chat_data.h"
 #include "system/easy_chat/easy_chat_input_param.h"
 #include "system/easy_chat/easy_chat_word.h"
+#include "system/game/game_event_work.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_event_work.h"
 
 // The parameters of the sentence input screen
 

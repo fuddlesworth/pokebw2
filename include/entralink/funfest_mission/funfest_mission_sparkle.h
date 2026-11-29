@@ -8,7 +8,7 @@
 #include "field/effect/effect.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 #define FEST_SPARKLE_MAX 8
 

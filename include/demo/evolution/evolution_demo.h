@@ -2,10 +2,10 @@
 #define POKEBW2_DEMO_EVOLUTION_EVOLUTION_DEMO_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The evolution demo

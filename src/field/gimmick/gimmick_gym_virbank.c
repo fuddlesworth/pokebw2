@@ -9,11 +9,11 @@
 #include "field/map/map_expansion_obj.h"
 #include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
 #include "system/sound/interactive_sound/interactive_sound_switch_system.h"
 #include "system/sound/interactive_sound/interactive_sound_system.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 
 #define GIMMICK_WORK_ID 1
 

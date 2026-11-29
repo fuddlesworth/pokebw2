@@ -7,9 +7,9 @@
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_personal.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
 
 // The Pokédex's save block: the species caught, the ones seen by sex, shininess and form, which of them the Pokédex
 // shows, and the languages of the entries. The ROM has no string for the file, so the name is a guess. The names

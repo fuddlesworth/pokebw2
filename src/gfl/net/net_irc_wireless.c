@@ -1,7 +1,7 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_ui.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
 #include "gfl/net/net_irc_wireless.h"

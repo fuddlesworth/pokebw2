@@ -7,7 +7,7 @@
 #include "field/map/map_g3d_mapper.h"
 #include "field/map/map_palace_system.h"
 #include "gfl/g3d/g3d_billboard.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // The gimmick work of Field_AllocGimmickWorkBlock, password FIELD_GIMMICK_PASSWORD_NONE for none
 #define FIELD_GIMMICK_PASSWORD_NONE 0xffffffff

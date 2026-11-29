@@ -1,9 +1,9 @@
 // The ROM names this file musical_dressup_sys.c.
 #include "types.h"
 #include "app/dress_up_fitting/dress_up_fitting.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "musical/musical_dress_up_system.h"
 #include "musical/musical_event.h"
 #include "system/save_data/save_data_musical.h"

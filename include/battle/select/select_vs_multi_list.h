@@ -2,7 +2,7 @@
 #define POKEBW2_BATTLE_SELECT_SELECT_VS_MULTI_LIST_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // Overlay 171, vs_multi_list.c: the screen before a multi battle that lists the Pokémon of both teams, which the

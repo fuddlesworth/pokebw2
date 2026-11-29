@@ -7,17 +7,17 @@
 #include "field/menu/menu_message_bg.h"
 #include "field/script/script.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/input/input_ui.h"
 #include "gfl/text/text_message_data.h"
 #include "gfl/text/text_string_buffer.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/ui/ui_bmp_menu_list.h"
 #include "system/ui/ui_word_set.h"
+#include "system/zone/zone_data.h"
 
 ScriptSubwork *InitScriptSubwork(ScriptWork *work, HeapID heapId) {
     ScriptSubwork *subwork = GFL_HeapAllocate(heapId, sizeof(ScriptSubwork), TRUE, "scrcmd_work.c", 0x7b);

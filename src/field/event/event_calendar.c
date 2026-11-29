@@ -1,10 +1,10 @@
 // The ROM names this file calender.c.
 #include "types.h"
 #include "field/event/event_calendar.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
-#include "system/system_game_data.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/zone/zone_data.h"
 
 #define CALENDAR_ZONE_MAX 24
 // The weather of a zone with no weather by date

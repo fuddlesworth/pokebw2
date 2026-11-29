@@ -2,7 +2,7 @@
 #define POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_BATTLE_CHAMPIONSHIP_FLOW_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 #include "wifi/battle_match/battle_match.h"
 #include "wifi/battle_match/battle_match_live_battle_match_flow.h"

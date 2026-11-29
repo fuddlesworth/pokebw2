@@ -1,6 +1,6 @@
 #include "types.h"
-#include "system/system_game_data.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/zone/zone_data.h"
 
 void CityState_ApplyVersionZones(CityState *state) {
     if (state->city == 1) {

@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_IRC_IRC_RHYTHM_CHECK_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 
 // irc_rhythm_check.c, overlay 178: a screen of the compatibility checker (the Feeling Check of the infrared link) that
 // the ROM calls "Rhythm Check": both players tap the touch screen ten times in a rhythm of their own, a countdown

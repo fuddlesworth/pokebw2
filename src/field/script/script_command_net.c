@@ -8,12 +8,12 @@
 #include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_net.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/net/net_wifi_list.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 #include "wifi/wifi_event_wifi_club.h"
 
 BOOL Scrcmd_Net_GameCommGetStatus(VM *vm, FieldScriptEnv *env) {

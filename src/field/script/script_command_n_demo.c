@@ -1,10 +1,10 @@
 #include "types.h"
 #include "field/gimmick/gimmick_face_up.h"
 #include "field/script/script.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 // The scenes with N, which overlay 155 plays (a descriptive name). Command names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)

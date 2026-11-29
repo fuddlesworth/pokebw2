@@ -8,18 +8,18 @@
 #include "field/map/map_expansion_obj.h"
 #include "field/script/script.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "nnsys/g3d.h"
 #include "nnsys/snd.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_gimmick.h"
 #include "system/sound/sound_field_sound.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // The roller coaster of Nimbasa City's zone 585. Overlay 102 has no name string, so the name is a guess: it is gimmick
 // 48 of overlay 36's gimmick table, which archive 102 gives only zone 585, whose scripts are the roller coaster's

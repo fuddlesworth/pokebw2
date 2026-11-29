@@ -9,7 +9,7 @@
 #include "field/map/map.h"
 #include "nitro/math.h"
 #include "nitro/os.h"
-#include "system/system_game_system.h"
+#include "system/game/game_system.h"
 #include "system/system_link_festival.h"
 
 typedef struct {

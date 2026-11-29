@@ -4,8 +4,8 @@
 #include "types.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_my_status.h"
-#include "system/system_zone_data.h"
+#include "system/player/player_my_status.h"
+#include "system/zone/zone_data.h"
 
 // How the player is moving, which FieldPlayerState_GetExState returns. Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)

@@ -4,9 +4,9 @@
 
 #include "battle/view/view_bg.h"
 #include "types.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "move_effect/move_effect_battle_view_effect.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"

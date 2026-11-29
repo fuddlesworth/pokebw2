@@ -4,15 +4,15 @@
 #include "constants/pokemon.h"
 #include "constants/text_banks.h"
 #include "constants/types.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
 #include "nitro/math.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
 #include "system/save_data/save_data_world_tournament.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
 #include "tournament/world_tournament/world_tournament.h"
 
 typedef struct {

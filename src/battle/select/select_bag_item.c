@@ -2,9 +2,9 @@
 #include "battle/select/select_bag_main.h"
 #include "constants/arc.h"
 #include "constants/items.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
-#include "system/system_shooter_item.h"
+#include "system/player/player_shooter_item.h"
 
 // The battle bag's item lists (b_bag_item.c, our guess after the ROM's b_bag_main.c and Diamond and Pearl's
 // b_bag_item.c): the four battle pockets filled from the bag, from the Wonder Launcher's items or with the catching

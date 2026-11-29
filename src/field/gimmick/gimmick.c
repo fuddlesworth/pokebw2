@@ -42,10 +42,10 @@
 #include "field/gimmick/gimmick_underground_ruins.h"
 #include "field/join_avenue/join_avenue.h"
 #include "field/map/map.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_gimmick.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 #include "tournament/world_tournament/world_tournament_stadium_gimmick.h"
 
 typedef struct GimmickInfo {

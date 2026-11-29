@@ -1,7 +1,7 @@
 // The ROM names this file iss_switch_sys.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "system/sound/interactive_sound/interactive_sound_switch_set.h"

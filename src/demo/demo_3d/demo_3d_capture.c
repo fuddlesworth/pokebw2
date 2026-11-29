@@ -2,9 +2,9 @@
 #include "demo/demo_3d/demo_3d_capture.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_tcb.h"
-#include "gfl/gfl_tcb_list.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
+#include "gfl/task/task_tcb_list.h"
 #include "nitro/gx.h"
 
 // The 3D demos' motion blur: every frame is captured to a VRAM bank, blended with the frame captured before it, and

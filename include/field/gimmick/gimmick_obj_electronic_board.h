@@ -5,7 +5,7 @@
 #include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // The electric news board in the gates of field_gimmick_gate.c
 

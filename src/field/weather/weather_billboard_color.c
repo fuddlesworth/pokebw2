@@ -5,11 +5,11 @@
 #include "field/actor/actor.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_billboard.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/gx.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // The material colors of the billboard actors (field_bbd_color.c, after the file name that its allocation passes), and
 // the dive spots of Undella Bay. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0); the

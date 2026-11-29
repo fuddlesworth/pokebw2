@@ -14,12 +14,12 @@
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
+#include "system/player/player_my_status.h"
 #include "system/sound/sound_system.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
 
 // The Driftveil City gym's upper floor, named after the zone: the overlay has no string. The floor has 82 pads, each
 // on a tile and facing one way, that slide the player 4 to 18 tiles when he stands on one; two pads share a tile

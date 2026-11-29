@@ -7,7 +7,7 @@
 // and plays the evolutions of the Pokémon that leveled up (overlay 284)
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 typedef struct {

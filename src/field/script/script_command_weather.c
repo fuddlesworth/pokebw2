@@ -4,10 +4,10 @@
 #include "field/script/script.h"
 #include "field/weather/weather.h"
 #include "field/weather/weather_light.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
-#include "system/system_zone_weather.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
+#include "system/zone/zone_weather.h"
 
 // The script command that sets the field's weather (a descriptive name). Scrcmd_Weather_FieldSetWeather is swan's name
 

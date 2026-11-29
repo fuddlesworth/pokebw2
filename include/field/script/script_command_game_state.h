@@ -7,7 +7,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // What Scrcmd_GameState_PokeDexRegist, _PokeDexIsRegist and _PokeDexGetCount ask of a species: whether it is seen or
 // caught. Regist's caught mode does nothing, as the scripts register a species as seen

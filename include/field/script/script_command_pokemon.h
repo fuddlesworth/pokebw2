@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // What Scrcmd_Pokemon_PokePartyAdjustHappiness does with the happiness: sets it, adds to it, or subtracts from it
 enum {

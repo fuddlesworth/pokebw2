@@ -6,16 +6,16 @@
 #include "communication/union/union_colosseum.h"
 #include "communication/union/union_comm.h"
 #include "field/event/event_colosseum_battle.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_command.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "pml/pml_pokemon_party.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 
 // The net commands, from the base 0x1500
 enum {

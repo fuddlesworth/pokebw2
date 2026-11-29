@@ -13,9 +13,9 @@
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 #define WORK_ID 1
 #define WORK_SIZE 0x30

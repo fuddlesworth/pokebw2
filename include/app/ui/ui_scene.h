@@ -2,9 +2,9 @@
 #define POKEBW2_APP_UI_UI_SCENE_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
 
 // Overlay 139 holds the parts of the lower screen that applications share, each its own original file: OBJ
 // resources and their actors (ui_scene.c), the bar of icons at the bottom (touchbar.c), printing (print_msg.c), a

@@ -3,7 +3,7 @@
 #include "constants/arc.h"
 #include "constants/text_banks.h"
 #include "entralink/funfest_mission/funfest_mission_data.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"

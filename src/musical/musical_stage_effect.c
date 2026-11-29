@@ -2,8 +2,8 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "gfl/g3d/g3d_particle.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "musical/musical_stage_effect.h"
 
 // Overlay 209's sta_act_effect.c: the stage's particle effects

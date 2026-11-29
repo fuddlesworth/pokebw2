@@ -3,9 +3,9 @@
 #include "field/gimmick/gimmick_underground_ruins.h"
 #include "field/map/map.h"
 #include "field/script/script.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 // Script plugin 16 (overlay 68), commands from 1000. The first three drive zone 565's gimmick (overlay 114), the
 // others the gimmick of zones 53 and 614 (overlay 129)

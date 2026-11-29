@@ -11,10 +11,10 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 #define GIMMICK_ID 13
 #define STONE_ACTOR_ID 0xfd

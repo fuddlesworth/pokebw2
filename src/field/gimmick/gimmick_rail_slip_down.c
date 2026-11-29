@@ -10,11 +10,11 @@
 #include "field/map/map_no_grid_mapper.h"
 #include "field/player/player.h"
 #include "field/rail/rail_field_rail.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "system/sound/sound_system.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 #include "tournament/battle_subway/battle_subway_script.h"
 
 enum {

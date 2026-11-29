@@ -15,10 +15,10 @@
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp_window.h"
 #include "struct_decls.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_weather.h"
+#include "system/zone/zone_weather.h"
 
 static const SweetScentPalette sPalette = { 0, 0x5d5f };
 

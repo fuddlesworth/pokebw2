@@ -16,12 +16,12 @@
 #include "field/player/player_state.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/player/player_action_perms.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_player_action_perms.h"
-#include "system/system_season.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
+#include "system/zone/zone_season.h"
 
 // The field player's movement on the grid: each frame the held direction and the tile ahead decide a command, by
 // whether the player walks, cycles or surfs, and the command sets the actor's next animation command

@@ -2,8 +2,8 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "field/weather/weather_fog.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/heap/heap.h"
 
 // The zone's fog data controller (field_zonefog.c, after the file name that its allocation passes): loads the

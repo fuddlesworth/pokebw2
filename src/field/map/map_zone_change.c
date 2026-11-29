@@ -4,11 +4,11 @@
 #include "field/event/event_data.h"
 #include "field/event/event_hidden_item.h"
 #include "field/map/map_zone_change.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_event_work.h"
-#include "system/system_field_status.h"
-#include "system/system_game_data.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
+#include "system/zone/zone_field_status.h"
 
 void ZoneChange_OnSeamless(GameData *gameData, Field *field) {
     SaveControl_GetEncountSave(GameData_GetSaveControl(gameData));

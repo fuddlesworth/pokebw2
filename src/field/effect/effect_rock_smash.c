@@ -5,8 +5,8 @@
 #include "field/actor/actor.h"
 #include "field/effect/effect.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 
 #define ROCK_SMASH_ANM_COUNT 4

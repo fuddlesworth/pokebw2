@@ -9,7 +9,7 @@
 #include "field/effect/effect_encounter_effect.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // The mesh's vertices, one more than its quads in each direction
 #define ENCEFF_RIPPLE_COLUMNS 33

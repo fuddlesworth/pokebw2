@@ -5,7 +5,7 @@
 
 #include "app/town_map/town_map_data.h"
 #include "types.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/heap/heap.h"
 
 #define ARCID_TOWNMAP_DATA 85

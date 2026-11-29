@@ -10,8 +10,8 @@
 #include "gfl/graphics/graphics_fade.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 
 // The middle vertex, where the drops land
 #define CENTER_VERTEX (ENCEFF_RIPPLE_ROWS / 2 * ENCEFF_RIPPLE_COLUMNS + ENCEFF_RIPPLE_COLUMNS / 2)

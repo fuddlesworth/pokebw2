@@ -15,14 +15,14 @@
 #include "field/weather/weather_fog.h"
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_calculation_tool.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // Castelia City's gym. Stepping onto a ride sends the player along a 3D curve with a model around them, then to a
 // destination. Two objects of the gym show whether event flags 0x109 and 0x10a are set, and the first opens a ride.

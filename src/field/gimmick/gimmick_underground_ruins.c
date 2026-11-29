@@ -5,7 +5,7 @@
 #include "field/map/map_expansion_obj.h"
 #include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
-#include "system/system_game_system.h"
+#include "system/game/game_system.h"
 
 // The gimmick of the Underground Ruins (zone 565): one animated model and four others, of which the scripts show one.
 // The file's name is a guess, since the overlay holds no string

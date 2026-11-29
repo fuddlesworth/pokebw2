@@ -4,9 +4,9 @@
 #include "constants/species.h"
 #include "field/event/event_shaymin_form.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/game/game_rtc.h"
 #include "system/save_data/save_data_pokedex.h"
-#include "system/system_game_data.h"
-#include "system/system_rtc.h"
 
 #define SHAYMIN_FORM_SKY 1
 

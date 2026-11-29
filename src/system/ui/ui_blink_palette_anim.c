@@ -1,7 +1,7 @@
 // The ROM names this file blink_palanm.c.
 #include "system/ui/ui_blink_palette_anim.h"
 #include "types.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/heap/heap.h"

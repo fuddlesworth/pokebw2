@@ -10,11 +10,11 @@
 #include "field/script/script_command_save.h"
 #include "gfl/save/save_backup_system.h"
 #include "pokestar/pokestar_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_record.h"
-#include "system/system_vm.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_record.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 // The save's steps: start it with the saving icon, wait for it, stop the report screen's bar if it failed, wait for the
 // bar to fill, and take the icon away

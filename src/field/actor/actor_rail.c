@@ -15,7 +15,7 @@
 #include "nitro/fx.h"
 #include "nitro/mi.h"
 #include "system/sound/sound_system.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // The place an actor holds on the rail, with the rail unit that follows it, at the start of the actor's work for its
 // move code

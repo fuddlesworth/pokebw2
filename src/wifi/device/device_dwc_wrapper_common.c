@@ -3,11 +3,11 @@
 
 #include "types.h"
 #include "dwc/dwc.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_state.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "nitro/os.h"
 #include "nnsys/fnd.h"
 #include "text/system/wifi_error.h"

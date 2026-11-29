@@ -5,14 +5,14 @@
 #include "constants/zones.h"
 #include "entralink/entralink_intrude_work.h"
 #include "field/map/map_palace_system.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
+#include "system/zone/zone_data.h"
 
 // No luminance file, for an area owner of a version class other than 1 and 2
 #define LUMINANCE_FILE_NONE 0xffff

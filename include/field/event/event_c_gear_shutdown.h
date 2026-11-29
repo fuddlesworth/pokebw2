@@ -3,7 +3,7 @@
 
 // Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct CGearShutdownData {
     Field *field;

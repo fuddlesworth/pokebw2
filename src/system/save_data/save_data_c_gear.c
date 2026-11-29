@@ -1,10 +1,10 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_c_gear.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_shortcut.h"
 #include "system/system_easy_chat.h"
-#include "system/system_game_data.h"
 
 // The C-Gear's save block, which the C-Gear's phrases, the shortcuts and a name share, and the C-Gear's own
 // settings in it: the order of its panels, its colors and its downloaded skin. The ROM has no string for the file,

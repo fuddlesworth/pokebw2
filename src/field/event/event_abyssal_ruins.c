@@ -3,9 +3,9 @@
 #include "field/map/map.h"
 #include "field/script/script_event.h"
 #include "struct_decls.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 
 // The script that plays at each count of steps
 static const struct {

@@ -4,8 +4,8 @@
 #include "field/map/map.h"
 #include "field/menu/menu_subscreen.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 
 GameEvent *EventCGearShutdown_Create(GameSystem *gsys) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventCGearShutdown_Callback, sizeof(struct CGearShutdownData));

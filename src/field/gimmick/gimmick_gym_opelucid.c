@@ -18,11 +18,11 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // The Opelucid City gym's statues, named after the zone: the overlay has no string. Two giant dragon statues carry the
 // player up to the Gym Leader. The gym has four tiers and three columns; the player stands in one, and each move of the

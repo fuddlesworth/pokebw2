@@ -14,8 +14,8 @@
 #include "field/actor/actor_move_code_pair.h"
 #include "field/effect/effect.h"
 #include "field/map/map.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "system/sound/sound_system.h"
 

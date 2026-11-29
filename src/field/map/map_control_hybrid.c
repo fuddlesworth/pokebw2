@@ -11,14 +11,14 @@
 #include "field/player/player.h"
 #include "field/player/player_state.h"
 #include "field/rail/rail_field_rail.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/input/input_ui.h"
 #include "nitro/fx.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/zone/zone_data.h"
 
 // What FieldPlayer_GetMoveDirByKey returns when no direction is held
 #define MOVE_DIR_NONE 9

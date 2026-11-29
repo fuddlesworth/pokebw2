@@ -12,11 +12,11 @@
 #include "field/player/player.h"
 #include "field/player/player_state.h"
 #include "gfl/gfl_gf_standard.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_player_action_perms.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/player/player_action_perms.h"
+#include "system/zone/zone_data.h"
 
 typedef FieldActionResult (*FieldActionBlockCheck)(GameData *gameData, Field *field, PlayerState *state);
 

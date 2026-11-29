@@ -3,10 +3,10 @@
 
 #include "types.h"
 #include "app/hall_of_fame_pc/hall_of_fame_pc.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
+#include "gfl/task/task_tcb.h"
 #include "gfl/text/text_message_data.h"
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/rtc.h"

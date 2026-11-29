@@ -1,7 +1,7 @@
 #include "types.h"
 #include "field/gimmick/gimmick_badge_gate.h"
 #include "field/script/script.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // The script plugin of the badge gates on the way to Victory Road (plugin 11), commands from 1000
 

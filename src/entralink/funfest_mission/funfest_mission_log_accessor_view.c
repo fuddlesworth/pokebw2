@@ -5,10 +5,10 @@
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
 #include "system/net/net_funfest_mission_beacon.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_high_link.h"
-#include "system/system_my_status.h"
-#include "system/system_zone_data.h"
 #include "system/ui/ui_word_set.h"
+#include "system/zone/zone_data.h"
 
 // How the Funfest mission's view reads the festival's lists, named after the ROM's "fmission_log_accessor_fv.c". The
 // names are ours

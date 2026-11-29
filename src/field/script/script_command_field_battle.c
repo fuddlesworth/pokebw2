@@ -9,13 +9,13 @@
 #include "field/script/script_command_field_battle.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_regulation.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 #include "system/ui/ui_word_set.h"
 
 #define REGULATION_SPECIES_COUNT 686

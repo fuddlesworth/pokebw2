@@ -2,7 +2,7 @@
 #define POKEBW2_DEMO_ENDING_ENDING_BATTLE_LOSE_MESSAGE_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The message after a lost battle (overlay 295): the Trainer scurried to a Pokémon Center or back home. Its parameter

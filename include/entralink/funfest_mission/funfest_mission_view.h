@@ -2,7 +2,7 @@
 #define POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_VIEW_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
 
 // The touch screen during a Funfest mission, overlay 85: the mission, its players and a log of what they did, with

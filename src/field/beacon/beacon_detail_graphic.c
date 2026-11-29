@@ -2,11 +2,11 @@
 #include "types.h"
 #include "field/beacon/beacon_detail_graphic.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/gx.h"
 #include "system/ui/ui_gf_font.h"
 

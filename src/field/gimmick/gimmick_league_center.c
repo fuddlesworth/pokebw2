@@ -4,15 +4,15 @@
 #include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
 #include "field/weather/weather_light.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
-#include "system/system_game_system.h"
+#include "system/game/game_system.h"
 
 // The gimmick of the Pokémon League's central room once the Elite Four are beaten (zone 139, which shares zone 138's
 // map): a model with three animations, a flash of light and a picture on BG 3. The file name is a guess

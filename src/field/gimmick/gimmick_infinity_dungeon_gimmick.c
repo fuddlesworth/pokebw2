@@ -24,12 +24,12 @@
 #include "gfl/graphics/graphics_fade.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/sound/sound_system.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // The door animation.
 enum {

@@ -7,7 +7,7 @@
 #include "types.h"
 #include "field/script/script.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_Sound_BGMPlay(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_Sound_BGMPlayEx(VM *vm, FieldScriptEnv *env);

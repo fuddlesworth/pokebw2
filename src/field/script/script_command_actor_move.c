@@ -6,9 +6,9 @@
 #include "field/script/script.h"
 #include "field/script/script_command_actor_move.h"
 #include "nitro/fx.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 typedef struct {
     fx32 distance;

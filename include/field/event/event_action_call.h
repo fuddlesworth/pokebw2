@@ -21,7 +21,7 @@ struct PrepareResidentActorsWork {
 #define RESIDENT_ACTOR_PLAYER 1
 #define RESIDENT_ACTOR_FOLLOWER 2
 #define RESIDENT_ACTOR_THIRD 4
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct EventActionCallWork {
     GameSystem *gameSystem;

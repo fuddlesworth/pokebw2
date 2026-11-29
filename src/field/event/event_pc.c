@@ -5,12 +5,12 @@
 #include "field/map/map.h"
 #include "field/map/map_build_model.h"
 #include "field/map/map_g3d_mapper.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 struct PCSubprocessEventData {
     GameSystem *gsys;

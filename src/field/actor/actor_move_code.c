@@ -11,8 +11,8 @@
 #include "field/actor/actor_internal.h"
 #include "field/actor/actor_move_code.h"
 #include "field/event/event_trainer_eye.h"
-#include "gfl/gfl_key.h"
 #include "gfl/gfl_random.h"
+#include "gfl/input/input_key.h"
 
 // Ends the tables of move codes, and stands for no move code where one is looked for in them
 #define MOVE_CODE_LIST_END 0xff

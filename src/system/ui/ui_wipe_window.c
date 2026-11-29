@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gfl/gfl_tcb.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/gx.h"
 #include "system/ui/ui_wipe_window.h"
 

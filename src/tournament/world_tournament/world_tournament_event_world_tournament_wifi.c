@@ -2,10 +2,10 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 #include "tournament/world_tournament/world_tournament_download_net.h"
 #include "tournament/world_tournament/world_tournament_event_world_tournament_wifi.h"
 

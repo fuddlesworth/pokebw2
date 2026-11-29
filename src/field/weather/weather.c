@@ -11,11 +11,11 @@
 #include "field/weather/weather_rain.h"
 #include "field/weather/weather_sandstorm.h"
 #include "field/weather/weather_tint.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "system/system_zone_weather.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_tcb.h"
+#include "system/zone/zone_weather.h"
 
 struct FieldWeather {
     Field3DBg *layers[2];

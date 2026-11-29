@@ -4,7 +4,7 @@
 // of the overlay, which the ROM has no name for
 #include "field/gimmick/gimmick_infinity_dungeon.h"
 #include "types.h"
-#include "battle/battle_facility_tool.h"
+#include "battle/facility/facility_tool.h"
 #include "constants/items.h"
 #include "constants/pokemon.h"
 #include "constants/version.h"
@@ -21,9 +21,9 @@
 #include "nitro/math.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_trainer_tool.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 #include "tournament/battle_subway/battle_subway_script.h"
 
 // Which side of the target room the current room occupies; equality follows the north branch.

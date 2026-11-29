@@ -7,7 +7,7 @@
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // Function names from swan.
 // Only the fields needed by the current C accessors are known.

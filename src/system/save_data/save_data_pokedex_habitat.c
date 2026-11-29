@@ -1,7 +1,7 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/player/player_medal_box.h"
 #include "system/save_data/save_data_pokedex_habitat.h"
-#include "system/system_medal_box.h"
 
 // The Pokédex's habitat list in the save: what the player has done of each habitat, and the zone, season and kind
 // of habitat that the list shows. The ROM has no string for the file, so the name is a guess. The list is not a save

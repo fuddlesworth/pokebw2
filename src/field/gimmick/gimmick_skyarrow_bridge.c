@@ -12,18 +12,18 @@
 #include "field/map/map_attribute.h"
 #include "field/map/map_expansion_obj.h"
 #include "field/player/player.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/sound/interactive_sound/interactive_sound_3d_sound_system.h"
 #include "system/sound/interactive_sound/interactive_sound_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 
 #define GIMMICK_STATE_ID 1
 #define OBJ_COUNT 5

@@ -3,17 +3,17 @@
 #include "field/effect/effect_go_out_effect.h"
 #include "field/event/event_season_banner.h"
 #include "field/map/map.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_key.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
 #include "nitro/hw.h"
 #include "nnsys/g2d.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
-#include "system/system_season.h"
+#include "system/game/game_event.h"
+#include "system/zone/zone_season.h"
 
 typedef enum {
     SEASON_BANNER_TYPE_FIELD,

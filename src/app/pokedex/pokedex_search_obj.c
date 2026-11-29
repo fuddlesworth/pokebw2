@@ -4,13 +4,13 @@
 #include "app/pokedex/pokedex_search_obj.h"
 #include "app/ui/ui_frame_list.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
 #include "nitro/math.h"
-#include "system/system_game_data.h"
+#include "system/game/game_data.h"
 #include "system/ui/ui_app_menu_common.h"
 
 // The actors of the Pokédex's search screen: the touch bar's buttons, the scroll bar, the marks of the chosen items

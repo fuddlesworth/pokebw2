@@ -9,13 +9,13 @@
 #include "app/pokedex/pokedex_open.h"
 #include "app/pokedex/pokedex_search.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
+#include "system/game/game_data.h"
+#include "system/player/player_medal_box.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_medal_box.h"
-#include "system/system_season.h"
+#include "system/zone/zone_season.h"
 
 // The Pokédex: a state machine that starts the process of each of its screens, waits for it, and picks the next from
 // what it returns

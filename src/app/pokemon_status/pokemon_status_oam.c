@@ -1,7 +1,7 @@
 // The ROM names this file p_sta_oam.c.
 #include "app/pokemon_status/pokemon_status_local.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/heap/heap.h"
 #include "nitro/gx.h"

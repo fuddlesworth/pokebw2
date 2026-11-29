@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "nnsys/gfd.h"
 #include "spl/spl.h"

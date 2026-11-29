@@ -5,12 +5,12 @@
 #include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script_facility/script_facility_script_command_join_avenue.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "gfl/text/text_string_buffer.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 // The Join Avenue's command that shows a visitor's medals
 

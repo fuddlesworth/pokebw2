@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
-#include "system/system_player_action_perms.h"
+#include "system/game/game_event.h"
+#include "system/player/player_action_perms.h"
 
 struct HiddenArea {
     u16 x;

@@ -6,7 +6,7 @@
 #include "types.h"
 #include "app/manual/manual_data.h"
 #include "app/manual/manual_graphic.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
 #include "struct_decls.h"

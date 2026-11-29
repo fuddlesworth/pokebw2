@@ -2,7 +2,7 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "system/sound/interactive_sound/interactive_sound_city_system.h"
 #include "system/sound/interactive_sound/interactive_sound_city_unit.h"

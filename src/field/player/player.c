@@ -15,10 +15,10 @@
 #include "field/rail/rail_field_rail.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
+#include "system/zone/zone_data.h"
 
 // The field's player: the core, and the grid and rail movement that the map's controller sets up
 

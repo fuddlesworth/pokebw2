@@ -4,9 +4,9 @@
 // The subway map. The ROM names subway_map_graphic.c; subway_map.c, the proc file before it, is a guess
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The subway map, overlay 317 (subway_map.c and subway_map_graphic.c): a map of the Unova subway on the screens, in the

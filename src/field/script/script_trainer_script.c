@@ -3,7 +3,7 @@
 #include "field/script/script_trainer_script.h"
 #include "nitro/os.h"
 #include "pml/pml_trainer_tool.h"
-#include "system/system_event_work.h"
+#include "system/game/game_event_work.h"
 
 // The Trainers whose battles resetRebattleTrainers resets, by Trainer ID less 0x5f0
 const int REBATTLE_TRAINER_COUNT = 12;

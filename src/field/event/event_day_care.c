@@ -10,7 +10,7 @@
 #include "field/beacon/beacon_game_beacon_set.h"
 #include "field/event/event_day_care.h"
 #include "field/map/map.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
@@ -22,13 +22,13 @@
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_personal.h"
 #include "pml/pml_species_names.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_bag.h"
 #include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_pokedex.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
 
 // Default parameter tables copied into the local work arrays used by move and IV inheritance.
 typedef struct {

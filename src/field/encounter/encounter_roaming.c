@@ -5,14 +5,14 @@
 #include "field/encounter/encounter.h"
 #include "field/map/map.h"
 #include "field/player/player.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/os.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_encounter.h"
-#include "system/system_game_data.h"
-#include "system/system_zone_data.h"
-#include "system/system_zone_weather.h"
+#include "system/zone/zone_data.h"
+#include "system/zone/zone_weather.h"
 
 // A group of ROAMING_POKEMON_ZONES's indices. The groups hold indices 0 to 15 once each, but nothing reads them, so
 // what they are for is unknown

@@ -9,12 +9,12 @@
 #include "field/menu/menu_subscreen.h"
 #include "field/script/script_event.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_ui.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_player_action_perms.h"
-#include "system/system_zone_data.h"
+#include "gfl/input/input_ui.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/player/player_action_perms.h"
+#include "system/zone/zone_data.h"
 
 // The field menu event's states: the touch screen's menu opens and is chosen from, then the app, the hidden move, the
 // common event or the script it asks for runs, or the menu closes

@@ -8,7 +8,7 @@
 #include "battle/entree_forest_capture/entree_forest_capture_capture.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_config.h"
+#include "system/game/game_config.h"
 
 typedef struct PdcMsg PdcMsg;
 

@@ -7,7 +7,7 @@
 #include "communication/communication_field_trade.h"
 #include "demo/evolution/evolution_demo.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 typedef struct {
     GameSystem *gameSystem;

@@ -5,8 +5,8 @@
 // trainer card screen and the screens it calls (the greeting's phrase select, overlay 187's medals)
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 #include "system/system_easy_chat.h"
 

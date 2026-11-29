@@ -4,10 +4,10 @@
 // Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 #include "types.h"
-#include "communication/communication_delivery_beacon.h"
+#include "communication/delivery/delivery_beacon.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 #include "tournament/battle_subway/battle_subway_script.h"
 
 struct TrialHouseWork {

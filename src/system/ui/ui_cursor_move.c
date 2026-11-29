@@ -1,11 +1,11 @@
 // The ROM names this file cursor_move.c.
 #include "system/ui/ui_cursor_move.h"
 #include "types.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
 #include "gfl/heap/heap_system.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/input/input_ui.h"
 
 // A cursor that moves between the positions of a table with the keys or the touch screen. A touch hides the cursor;
 // a key shows it again

@@ -15,13 +15,13 @@
 #include "field/player/player_no_grid.h"
 #include "field/player/player_state.h"
 #include "field/rail/rail_field_rail.h"
-#include "gfl/gfl_key.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
 #include "nitro/mi.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // What the player is doing, which the next command depends on
 enum {

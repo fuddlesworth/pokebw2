@@ -5,7 +5,7 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/text/text_message_data.h"
 #include "gfl/text/text_string_buffer.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 #include "system/ui/ui_app_key_cursor.h"
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_print_system.h"

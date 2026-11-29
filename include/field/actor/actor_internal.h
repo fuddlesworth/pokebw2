@@ -6,8 +6,8 @@
 
 #include "types.h"
 #include "field/actor/actor.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 

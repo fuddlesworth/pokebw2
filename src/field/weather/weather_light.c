@@ -4,14 +4,14 @@
 #include "field/map/map.h"
 #include "field/weather/weather_fog.h"
 #include "field/weather/weather_light.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nnsys/g3d.h"
-#include "system/system_rtc.h"
+#include "system/game/game_rtc.h"
 #include "system/ui/ui_palette_anim.h"
 
 // The field's lights (field_light.c, after the file name that its allocation passes): the light setups of the times of

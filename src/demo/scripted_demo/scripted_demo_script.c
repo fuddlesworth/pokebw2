@@ -1,5 +1,5 @@
 #include "demo/scripted_demo/scripted_demo.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/gx.h"

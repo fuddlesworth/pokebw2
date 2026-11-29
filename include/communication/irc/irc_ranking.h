@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_IRC_IRC_RANKING_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 
 // irc_ranking.c, overlay 180: the compatibility checker's ranking (the "Feeling Ranking" of the infrared link), the
 // last of its screens. It lists the trainers of the player's trainer log from the best compatibility value down, with

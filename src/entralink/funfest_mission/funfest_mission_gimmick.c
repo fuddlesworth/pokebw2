@@ -11,7 +11,7 @@
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_personal.h"
 #include "system/system_link_festival.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // What the Pokémon quiz's answerChoice holds while the answer isn't among the choices
 #define QUIZ_NO_ANSWER_CHOICE 0xff

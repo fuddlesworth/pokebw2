@@ -12,9 +12,9 @@
 #include "field/script/script.h"
 #include "field/script/script_command_build_model.h"
 #include "nitro/fx.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 u16 g_ScrBMAnmWaitHandleID;
 

@@ -5,8 +5,8 @@
 // names are ours; swan has none for this file
 
 #include "types.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 

@@ -17,10 +17,10 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/net/net_union_view.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 
 #define UNION_ACTOR_ID_MEMBER_BASE 0x20
 

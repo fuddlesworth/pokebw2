@@ -4,7 +4,7 @@
 #include "types.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_mystery_data.h"
+#include "system/player/player_mystery_data.h"
 
 // save_outside.c (overlay 331): data kept on the card outside the game's save, which survives deleting it. The
 // mystery gift cards, in two copies, and the key system's data. The game reads it when it creates the save, and

@@ -6,12 +6,12 @@
 #include "field/player/player.h"
 #include "gfl/net/net_gfl_net.h"
 #include "struct_decls.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 struct EntralinkWarpReturnWork {
     GameSystem *gsys;

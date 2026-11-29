@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_Fade_FadeEx(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_Fade_CallSeasonBanner(VM *vm, FieldScriptEnv *env);

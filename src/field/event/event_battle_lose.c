@@ -4,13 +4,13 @@
 #include "field/event/event_game_clear.h"
 #include "field/event/event_pleasure_boat.h"
 #include "field/script/script.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/ui/ui_brightness.h"
+#include "system/zone/zone_data.h"
 
 // EventBattleLose_Callback's steps: the message and the screen's fade, the blackout, the script, and the end
 enum {

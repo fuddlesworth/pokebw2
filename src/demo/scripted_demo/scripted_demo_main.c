@@ -1,7 +1,7 @@
 // The ROM names this file cdemo_main.c.
 #include "constants/sound.h"
 #include "demo/scripted_demo/scripted_demo.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/gfl_calculation_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_gx_layers.h"

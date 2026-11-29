@@ -6,8 +6,8 @@
 #include "field/map/map.h"
 #include "field/map/map_controller.h"
 #include "field/player/player.h"
-#include "gfl/gfl_key.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
 
 typedef struct {
     u16 heapId;

@@ -5,10 +5,10 @@
 #include "field/map/map.h"
 #include "field/menu/menu_subscreen.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 static void EventCGearPowerOn_SubscreenCallback(void *work) {
     CGearPowerOnData *data = work;

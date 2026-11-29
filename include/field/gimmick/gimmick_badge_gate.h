@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // The badge gates on the way to Victory Road, in Victory Road's gimmick (overlay 103)
 

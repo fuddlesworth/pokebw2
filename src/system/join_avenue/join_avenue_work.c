@@ -3,8 +3,8 @@
 #include "types.h"
 #include "field/event/event_one_time_gifts.h"
 #include "gfl/heap/heap.h"
+#include "system/game/game_record.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_record.h"
 
 // The Join Avenue's values that GameData keeps. Our names
 

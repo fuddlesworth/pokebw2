@@ -13,8 +13,8 @@
 #include "gfl/text/text_string_buffer.h"
 #include "pml/pml_trainer_tool.h"
 #include "stdarg.h"
-#include "system/system_battle_setup.h"
-#include "system/system_my_status.h"
+#include "system/battle/battle_setup.h"
+#include "system/player/player_my_status.h"
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"
 

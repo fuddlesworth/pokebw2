@@ -11,13 +11,13 @@
 #include "musical/musical_system.h"
 #include "nitro/os.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
 
 // Overlay 211's mus_comm_func.c, named after its string: the musical's communication between the players of a show,
 // the callbacks of GAME_COMM_NO_MUSICAL. The players trade their Pokémon and trainer data, the parent decides their

@@ -6,11 +6,11 @@
 #include "field/script/script_command_download_data.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_download_data.h"
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 #include "system/ui/ui_word_set.h"
 
 BOOL Scrcmd_DownloadData_MemoryLinkCheckFlag(VM *vm, FieldScriptEnv *env) {

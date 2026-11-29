@@ -2,8 +2,8 @@
 #define POKEBW2_SYSTEM_UI_UI_CURSOR_MOVE_H
 
 #include "types.h"
-#include "gfl/gfl_touch_panel.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_touch_panel.h"
 #include "struct_decls.h"
 
 // A cursor that moves between the positions of a table with the keys or the touch screen (cursor_move.c). The names

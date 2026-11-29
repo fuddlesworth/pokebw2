@@ -5,11 +5,11 @@
 #include "field/actor/actor.h"
 #include "field/map/map.h"
 #include "gfl/gfl_random.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_area_data.h"
-#include "system/system_game_data.h"
 #include "system/system_link_festival.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_area_data.h"
+#include "system/zone/zone_data.h"
 
 RivalEntry *RivalSelect_GetEntry(FesGimmick *gimmick, u32 id) {
     RivalEntry *entries = LinkFestival_GetMissionWork(gimmick->festival)->hollows;

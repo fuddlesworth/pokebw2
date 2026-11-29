@@ -14,10 +14,10 @@
 #include "gfl/net/net_command.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/net/net_wifi_list.h"
 #include "system/save_data/save_data_unity_tower.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 #include "wifi/device/device_net_wh_pipe.h"
 
 // The Union Room's communication: the system work that GameCommSys boots for GAME_COMM_NO_UNION, which restarts the

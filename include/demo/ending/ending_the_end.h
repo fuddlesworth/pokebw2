@@ -4,9 +4,9 @@
 // The end screen after the credits. The ROM names the_end_graphic.c; the_end.c, the proc file before it, is a guess
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The "THE END" picture that the game shows once the credits are over, overlay 267 (the_end.c and

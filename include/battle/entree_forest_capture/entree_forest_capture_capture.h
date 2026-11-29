@@ -6,10 +6,10 @@
 // scrcmd_entree_forest.c; its other files, pdc_main.c and pdc_msg.c, read the work through the getters
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
-#include "system/system_field_event.h"
+#include "system/game/game_field_event.h"
 
 // What the scene is given, 0x20 bytes. Only pdc.c reads the fields
 typedef struct PdcWork PdcWork;

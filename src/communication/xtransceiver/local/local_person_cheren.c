@@ -14,7 +14,7 @@
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
 #include "pml/pml_pokemon_party.h"
-#include "system/system_game_data.h"
+#include "system/game/game_data.h"
 
 // The party selection and explanation of a selected Pokemon
 enum {

@@ -2,13 +2,13 @@
 #include "types.h"
 #include "app/multiboot_parent/multiboot_parent_data_convert_system.h"
 #include "field/script/script.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/game/game_data.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 // The script plugin of the Poké Transfer Lab (plugin 4), commands from 1000
 

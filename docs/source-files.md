@@ -218,8 +218,8 @@ a file still to find.
 | `musical_stage_system.c` | `0x02151f90`–`0x021522d8` | 9 | complete | ROM's `musical_stage_sys.c`, string at `0x0216dff4` |
 | `musical_program.c` | `0x021522d8`–`0x0215264c` | 15 | complete | string at `0x0216e008` |
 | `event_colosseum_battle.c` | `0x0215264c`–`0x0215291c` | 3 | complete | descriptive |
-| `communication_delivery_beacon.c` | `0x0215291c`–`0x02152c0c` | 22 | complete | ROM's `delivery_beacon.c`, string at `0x0216e0a8` |
-| `communication_delivery_irc.c` | `0x02152c0c`–`0x02153160` | 27 | complete | ROM's `delivery_irc.c`, string at `0x0216e180` |
+| `delivery_beacon.c` | `0x0215291c`–`0x02152c0c` | 22 | complete | string at `0x0216e0a8` |
+| `delivery_irc.c` | `0x02152c0c`–`0x02153160` | 27 | complete | string at `0x0216e180` |
 | `mystery_gift_pokemon.c` | `0x02153160`–`0x021535dc` | 1 | complete | descriptive |
 | `entralink_intrude_work.c` | `0x021535dc`–`0x0215366c` | 12 | complete | descriptive |
 | `script_system.c` | `0x0215366c`–`0x02153da4` | 41 | complete | ROM's `script_sys.c`, string at `0x0216e190` |
@@ -269,8 +269,8 @@ a file still to find.
 | `map_symbol_save_field.c` | `0x02161260`–`0x021613d0` | 8 | complete | descriptive |
 | `communication_comm_player.c` | `0x021613d0`–`0x02161844` | 12 | complete | ROM's `comm_player.c`, string at `0x0216e2e4` |
 | `battle_subway_comm.c` | `0x02161844`–`0x02161c88` | 27 | complete | descriptive |
-| `battle_facility_event.c` | `0x02161c88`–`0x02161f6c` | 4 | complete | descriptive |
-| `battle_facility_tool.c` | `0x02161f6c`–`0x02162b64` | 22 | complete | ROM's `fld_btl_inst_tool.c`, string at `0x0216e36c` |
+| `facility_event.c` | `0x02161c88`–`0x02161f6c` | 4 | complete | descriptive |
+| `facility_tool.c` | `0x02161f6c`–`0x02162b64` | 22 | complete | ROM's `fld_btl_inst_tool.c`, string at `0x0216e36c` |
 | `event_c_gear_power_on.c` | `0x02162b64`–`0x02162c48` | 3 | complete | descriptive |
 | `event_trial_house.c` | `0x02162c48`–`0x02162f44` | 6 | complete | descriptive |
 | `event_ev_time.c` | `0x02162f44`–`0x021631c8` | 13 | complete | descriptive |
@@ -301,7 +301,7 @@ a file still to find.
 | `script_command_key_system.c` | `0x0216a82c`–`0x0216a950` | 5 | complete | ROM's `scrcmd_keysystem.c`, string at `0x0216e618` |
 | `script_command_download_data.c` | `0x0216a950`–`0x0216abc0` | 6 | complete | descriptive |
 | `script_command_pedometer.c` | `0x0216abc0`–`0x0216ac28` | 3 | complete | descriptive |
-| `entralink_hidden_hollow.c` | `0x0216ac28`–`0x0216acc4` | 2 | complete | descriptive |
+| `hidden_hollow.c` | `0x0216ac28`–`0x0216acc4` | 2 | complete | descriptive |
 | `script_command_join_avenue_store.c` | `0x0216acc4`–`0x0216ad3c` | 4 | complete | descriptive |
 | `event_open_lcd.c` | `0x0216ad3c`–`0x0216adcc` | 3 | complete | descriptive |
 
@@ -367,7 +367,7 @@ a file still to find.
 
 | File | `.text` (Black 2) | Functions | Status | Name |
 | --- | --- | --- | --- | --- |
-| `entralink_event_festival.c` | `0x0216e660`–`0x0216e884` | 3 | complete | descriptive |
+| `funfest_event_festival.c` | `0x0216e660`–`0x0216e884` | 3 | complete | descriptive |
 
 ### Overlay 22
 
@@ -483,10 +483,10 @@ a file still to find.
 
 | File | `.text` (Black 2) | Functions | Status | Name |
 | --- | --- | --- | --- | --- |
-| `entralink_entree_forest.c` | `0x02176b00`–`0x02176d88` | 5 | complete | descriptive |
-| `entralink_event_funfest_mission.c` | `0x02176d88`–`0x02176ec4` | 2 | complete | descriptive |
-| `entralink_entree_forest_first_warp.c` | `0x02176ec4`–`0x02176f90` | 1 | complete | descriptive |
-| `entralink_script_command_funfest.c` | `0x02176f90`–`0x02177370` | 13 | complete | descriptive |
+| `entree_forest.c` | `0x02176b00`–`0x02176d88` | 5 | complete | descriptive |
+| `funfest_event_funfest_mission.c` | `0x02176d88`–`0x02176ec4` | 2 | complete | descriptive |
+| `entree_forest_first_warp.c` | `0x02176ec4`–`0x02176f90` | 1 | complete | descriptive |
+| `funfest_script_command_funfest.c` | `0x02176f90`–`0x02177370` | 13 | complete | descriptive |
 | `entralink_warp.c` | `0x02177370`–`0x02177574` | 3 | complete | descriptive |
 | `event_c_gear_shutdown.c` | `0x02177574`–`0x021775e8` | 2 | complete | descriptive |
 | `event_phrase_input.c` | `0x021775e8`–`0x02177998` | 6 | complete | descriptive |
@@ -631,7 +631,7 @@ a file still to find.
 | `effect_reflect.c` | `0x021b496c`–`0x021b4eb4` | 15 | complete | ROM's `fldeff_reflect.c`, string at `0x021d5338` |
 | `menu_place_name.c` | `0x021b4eb4`–`0x021b5b7c` | 96 | complete | ROM's `field_place_name.c`, string at `0x021d534c` |
 | `funfest_mission_field_info.c` | `0x021b5b7c`–`0x021b64b0` | 26 | complete | ROM's `field_fmission_info.c`, string at `0x021d5360` |
-| `entralink_funfest_gimmick.c` | `0x021b64b0`–`0x021b6824` | 18 | complete | ROM's `fes_gimmick.c`, string at `0x021d5378` |
+| `funfest_gimmick.c` | `0x021b64b0`–`0x021b6824` | 18 | complete | ROM's `fes_gimmick.c`, string at `0x021d5378` |
 | `menu_place_name_letter.c` | `0x021b6824`–`0x021b733c` | 39 | complete | ROM's `place_name_letter.c`, string at `0x021d53b0` |
 | `camera_entrance_camera.c` | `0x021b733c`–`0x021b7f7c` | 53 | complete | ROM's `entrance_camera.c`, string at `0x021d53c4` |
 | `gimmick.c` | `0x021b7f7c`–`0x021b804c` | 4 | complete | descriptive |
@@ -679,7 +679,7 @@ a file still to find.
 | `effect_go_out_effect.c` | `0x021c83e8`–`0x021c8808` | 11 | complete | ROM's `field_goout_effect.c`, string at `0x021d5710` |
 | `effect_go_out_effect_data.c` | `0x021c8808`–`0x021c8954` | 9 | complete | ROM's `field_goout_effect_data.c`, string at `0x021d5728` |
 | `join_avenue_map_create.c` | `0x021c8954`–`0x021c8c34` | 6 | complete | ROM's `resort_mapcreate.c`, string at `0x021d5744` |
-| `entralink_hidden_hollow_generate.c` | `0x021c8c34`–`0x021c8cd0` | 1 | complete | descriptive |
+| `hidden_hollow_generate.c` | `0x021c8c34`–`0x021c8cd0` | 1 | complete | descriptive |
 | `script_command_hidden_hollow.c` | `0x021c8cd0`–`0x021c944c` | 18 | complete | descriptive |
 | `effect_leaves.c` | `0x021c944c`–`0x021c97b8` | 12 | complete | ROM's `fldeff_ochiba.c`, string at `0x021d5758` |
 | `script_command_leaves.c` | `0x021c97b8`–`0x021c9eb8` | 22 | complete | ROM's `scrcmd_ochiba.c`, string at `0x021d5768` |
@@ -1572,7 +1572,7 @@ a file still to find.
 
 | File | `.text` (Black 2) | Functions | Status | Name |
 | --- | --- | --- | --- | --- |
-| `entralink_event_funfest.c` | `0x021f59e0`–`0x021f6268` | 20 | complete | descriptive |
+| `funfest_event_funfest.c` | `0x021f59e0`–`0x021f6268` | 20 | complete | descriptive |
 
 ### Overlay 162
 
@@ -1631,16 +1631,16 @@ a file still to find.
 | File | `.text` (Black 2) | Functions | Status | Name |
 | --- | --- | --- | --- | --- |
 | `battle_main.c` | `0x021998c0`–`0x0219e3cc` | 231 | complete | ROM's `btl_main.c`, string at `0x021dae80` |
-| `battle_server.c` | `0x0219e3cc`–`0x0219f390` | 55 | complete | ROM's `btl_server.c`, string at `0x021dae8c` |
-| `battle_server_flow.c` | `0x0219f390`–`0x021ae32c` | 997 | complete | ROM's `btl_server_flow.c`, string at `0x021dae9c` |
-| `battle_server_flow_sub.c` | `0x021ae32c`–`0x021b083c` | 151 | complete | descriptive |
-| `battle_handler_work.c` | `0x021b083c`–`0x021b0a1c` | 11 | complete | descriptive |
-| `battle_server_command.c` | `0x021b0a1c`–`0x021b1674` | 19 | complete | descriptive |
-| `battle_client.c` | `0x021b1674`–`0x021b9950` | 311 | complete | ROM's `btl_client.c`, string at `0x021daf60` |
-| `battle_net.c` | `0x021b9950`–`0x021ba584` | 63 | complete | ROM's `btl_net.c`, string at `0x021daf70` |
+| `server.c` | `0x0219e3cc`–`0x0219f390` | 55 | complete | ROM's `btl_server.c`, string at `0x021dae8c` |
+| `server_flow.c` | `0x0219f390`–`0x021ae32c` | 997 | complete | ROM's `btl_server_flow.c`, string at `0x021dae9c` |
+| `server_flow_sub.c` | `0x021ae32c`–`0x021b083c` | 151 | complete | descriptive |
+| `server_handler_work.c` | `0x021b083c`–`0x021b0a1c` | 11 | complete | descriptive |
+| `server_command.c` | `0x021b0a1c`–`0x021b1674` | 19 | complete | descriptive |
+| `client.c` | `0x021b1674`–`0x021b9950` | 311 | complete | ROM's `btl_client.c`, string at `0x021daf60` |
+| `client_net.c` | `0x021b9950`–`0x021ba584` | 63 | complete | ROM's `btl_net.c`, string at `0x021daf70` |
 | `battle_pokemon_param.c` | `0x021ba584`–`0x021bc6bc` | 154 | complete | ROM's `btl_pokeparam.c`, string at `0x021daf7c` |
 | `battle_event.c` | `0x021bc6bc`–`0x021bd054` | 46 | complete | descriptive |
-| `battle_calculation.c` | `0x021bd054`–`0x021bdaf8` | 58 | complete | ROM's `btl_calc.c`, string at `0x021daf94` |
+| `server_calculation.c` | `0x021bd054`–`0x021bdaf8` | 58 | complete | ROM's `btl_calc.c`, string at `0x021daf94` |
 | `battle_action.c` | `0x021bdaf8`–`0x021bdcac` | 17 | complete | descriptive |
 | `handler_ability_handlers.c` | `0x021bdcac`–`0x021c26ec` | 442 | complete | descriptive |
 | `handler_item_handlers.c` | `0x021c26ec`–`0x021c5b04` | 431 | complete | descriptive |
@@ -1652,7 +1652,7 @@ a file still to find.
 | `view_core.c` | `0x021ce604`–`0x021d0c24` | 295 | complete | ROM's `btlv_core.c`, string at `0x021dafa0` |
 | `view_upper_screen.c` | `0x021d0c24`–`0x021d45b0` | 124 | complete | ROM's `btlv_scu.c`, string at `0x021dafac` |
 | `battle_record.c` | `0x021d45b0`–`0x021d4a1c` | 18 | complete | ROM's `btl_rec.c`, string at `0x021dafb8` |
-| `battle_adapter.c` | `0x021d4a1c`–`0x021d4c64` | 17 | complete | ROM's `btl_adapter.c`, string at `0x021dafc4` |
+| `client_adapter.c` | `0x021d4a1c`–`0x021d4c64` | 17 | complete | ROM's `btl_adapter.c`, string at `0x021dafc4` |
 | `battle_string.c` | `0x021d4c64`–`0x021d5968` | 33 | complete | descriptive |
 | `battle_field.c` | `0x021d5968`–`0x021d5e1c` | 36 | complete | ROM's `btl_field.c`, string at `0x021dafd4` |
 | `battle_pokestar_cutin.c` | `0x021d5e1c`–`0x021d6c24` | 48 | complete | ROM's `pokewood_cutin.c`, string at `0x021dafe0` |
@@ -3016,7 +3016,7 @@ a file still to find.
 
 | File | `.text` (Black 2) | Functions | Status | Name |
 | --- | --- | --- | --- | --- |
-| `save_outside.c` | `0x021bea20`–`0x021beea4` | 14 | complete | string at `0x021beec0` |
+| `save_data_outside.c` | `0x021bea20`–`0x021beea4` | 14 | complete | ROM's `save_outside.c`, string at `0x021beec0` |
 
 ### Overlay 332
 

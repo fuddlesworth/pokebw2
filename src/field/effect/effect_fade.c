@@ -14,14 +14,14 @@
 #include "field/map/map.h"
 #include "field/map/map_build_model.h"
 #include "field/map/map_g3d_mapper.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
+#include "gfl/task/task_tcb.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
 #include "system/sound/sound_system.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
 
 typedef struct {
     GameSystem *gsys;

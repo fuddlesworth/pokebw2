@@ -2,7 +2,7 @@
 #define POKEBW2_APP_MONOLITH_MONOLITH_POWER_INFO_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The Entralink monolith's top screen with the equipped pass powers and the description of the one the list's cursor

@@ -1,14 +1,14 @@
 // The ROM names this file pokewood_rec.c.
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_tool.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_rtc_cache.h"
 #include "gfl/heap/heap.h"
 #include "pokestar/pokestar_system.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_pokestar.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
 
 // pokewood_rec.c, the name its allocation passes: the movie of Pokéstar Studios that is loaded, which the save keeps
 // in an extra block for each of the eight downloaded movies.

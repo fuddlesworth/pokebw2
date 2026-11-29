@@ -1,8 +1,8 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
 #include "nitro/os.h"
+#include "system/game/game_record.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_record.h"
 
 // The save block of the records, which the trainer card shows (the ROM has no string for the file, so the name is a
 // guess). Block 0x26.

@@ -8,8 +8,8 @@
 #include "field/camera/camera_scene_area.h"
 #include "field/map/map.h"
 #include "field/map/map_controller.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 

@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_Encount_CallWildBattle(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_Encount_CallWildBattleEx(VM *vm, FieldScriptEnv *env);

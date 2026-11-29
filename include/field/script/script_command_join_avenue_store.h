@@ -7,7 +7,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_JoinAvenueStore_JoinAvenueStoreStart(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_JoinAvenueStore_JoinAvenueStoreEnd(VM *vm, FieldScriptEnv *env);

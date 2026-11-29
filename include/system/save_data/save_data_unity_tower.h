@@ -4,10 +4,10 @@
 // Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 // The visitors on the floor of the Unity Tower the player is on, which the game data keeps
 typedef struct {

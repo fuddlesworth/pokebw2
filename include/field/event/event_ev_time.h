@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_EVENT_EVENT_EV_TIME_H
 
 // Overlay 12's ev_time.c, the game's clock. EvTime_Update is in field/map/map.h, and the getters of the date and
-// time in system/system_game_data.h. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
+// time in system/game/game_data.h. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 #include "types.h"
 #include "nitro/rtc.h"

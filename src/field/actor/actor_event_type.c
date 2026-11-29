@@ -8,7 +8,7 @@
 #include "constants/directions.h"
 #include "field/actor/actor.h"
 #include "field/actor/actor_internal.h"
-#include "gfl/gfl_key.h"
+#include "gfl/input/input_key.h"
 
 // The 9-byte block of the codes that turn in place: a state machine in state, one in phase
 typedef struct {

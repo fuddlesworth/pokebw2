@@ -3,9 +3,9 @@
 #include "app/research_radar/research_radar.h"
 #include "app/research_radar/research_radar_event_research_radar.h"
 #include "gfl/heap/heap.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 
 // The steps of the event
 enum {

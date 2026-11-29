@@ -9,15 +9,15 @@
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
 #include "system/net/net_funfest_mission_beacon.h"
+#include "system/player/player_medal_box.h"
 #include "system/save_data/save_data_funfest.h"
 #include "system/save_data/save_data_high_link.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_event_work.h"
 #include "system/system_funfest_mission.h"
-#include "system/system_game_data.h"
 #include "system/system_link_festival.h"
-#include "system/system_medal_box.h"
 
 // What the Funfest mission screen takes from the festival: the last lines of the mission's log and the mission's
 // result, named after the ROM's "fmission_log_accessor_fapp.c"

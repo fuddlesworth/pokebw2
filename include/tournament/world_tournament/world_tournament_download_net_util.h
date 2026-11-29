@@ -2,7 +2,7 @@
 #define POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_DOWNLOAD_NET_UTIL_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // wbt_download_net_util.c, overlay 327: the process that downloads the tournaments from the Wi-Fi server, run by

@@ -2,7 +2,7 @@
 #define POKEBW2_PML_PML_POKEMON_GRAPHIC_H
 
 #include "types.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "nnsys/g2d.h"
 #include "struct_decls.h"
 

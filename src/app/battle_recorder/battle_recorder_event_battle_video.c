@@ -1,12 +1,12 @@
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_battle_video.h"
 #include "app/battle_recorder/battle_recorder_event_battle_video.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
 #include "system/sound/sound_system.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // The steps of the event
 enum {

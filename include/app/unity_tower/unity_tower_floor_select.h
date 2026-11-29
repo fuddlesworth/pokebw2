@@ -2,8 +2,8 @@
 #define POKEBW2_APP_UNITY_TOWER_UNITY_TOWER_FLOOR_SELECT_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "system/save_data/save_data_unity_tower.h"
 
 // The Unity Tower's floor select, overlay 311: un_select.c, and un_select_graphic.c (app/un_select_graphic.h), which

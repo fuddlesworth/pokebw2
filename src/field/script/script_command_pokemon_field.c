@@ -11,10 +11,10 @@
 #include "gfl/heap/heap.h"
 #include "pml/pml_item.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/player/player_mail.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_box.h"
-#include "system/system_game_data.h"
-#include "system/system_mail.h"
-#include "system/system_my_status.h"
 
 // The dragon of the version, which the player catches
 #ifdef BLACK2

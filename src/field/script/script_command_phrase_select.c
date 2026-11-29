@@ -1,15 +1,15 @@
 #include "types.h"
 #include "field/script/script.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_easy_chat.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 // The script command that lets the player pick a phrase (a descriptive name). Scrcmd_PhraseSelect_CallPhraseSelect is
 // swan's name

@@ -2,11 +2,11 @@
 #define POKEBW2_FIELD_BEACON_BEACON_VIEW_COMMON_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/ui/ui_app_task_menu.h"

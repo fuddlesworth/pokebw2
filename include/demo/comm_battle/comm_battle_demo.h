@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "battle/battle_proc.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The screen before and after a link battle, overlay 305 (comm_btl_demo.c): the trainers' names and their parties as

@@ -12,10 +12,10 @@
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
 #include "struct_decls.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // Where the balls go, from the machine's position
 // clang-format off

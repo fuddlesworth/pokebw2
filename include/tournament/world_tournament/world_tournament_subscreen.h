@@ -2,7 +2,7 @@
 #define POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_SUBSCREEN_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
 
 // The Pokémon World Tournament's touch screen (FLD_SUBSCREEN_ID_PWT), overlay 81, named after the ROM's

@@ -4,9 +4,9 @@
 #include "constants/pokemon.h"
 #include "constants/species.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_pokedex.h"
-#include "system/system_game_data.h"
-#include "system/system_season.h"
+#include "system/zone/zone_season.h"
 
 void TransformVsPokePartyBySeason(GameData *gameData, PokeParty *party, u8 season) {
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);

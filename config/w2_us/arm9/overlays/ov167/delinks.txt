@@ -10,29 +10,29 @@ src/battle/battle_main.c:
     .rodata     start:0x021d6c64 end:0x021d6d2c
     .data       start:0x021daec0 end:0x021daecc
 
-src/battle/battle_server.c:
+src/battle/server/server.c:
     complete
     .text       start:0x0219e40c end:0x0219f3d0
     .data       start:0x021daecc end:0x021daedc
 
-src/battle/battle_server_flow.c:
+src/battle/server/server_flow.c:
     complete
     .text       start:0x0219f3d0 end:0x021ae36c
     .rodata     start:0x021d6d2c end:0x021d6d3c
     .data       start:0x021daedc end:0x021daef0
     .bss        start:0x021db040 end:0x021db064
 
-src/battle/battle_server_flow_sub.c:
+src/battle/server/server_flow_sub.c:
     complete
     .text       start:0x021ae36c end:0x021b087c
     .rodata     start:0x021d6d3c end:0x021d6e18
 
-src/battle/battle_handler_work.c:
+src/battle/server/server_handler_work.c:
     complete
     .text       start:0x021b087c end:0x021b0a5c
     .rodata     start:0x021d6e18 end:0x021d6e90
 
-src/battle/battle_server_command.c:
+src/battle/server/server_command.c:
     complete
     .text       start:0x021b0a5c end:0x021b16b4
     .rodata     start:0x021d6e90 end:0x021d6ef0
@@ -52,7 +52,7 @@ src/battle/battle_event.c:
     .data       start:0x021dafcc end:0x021dafd4
     .bss        start:0x021db1d4 end:0x021dd884
 
-src/battle/battle_calculation.c:
+src/battle/server/server_calculation.c:
     complete
     .text       start:0x021bd094 end:0x021bdb38
     .rodata     start:0x021d74e0 end:0x021d7664
@@ -112,7 +112,7 @@ src/battle/battle_record.c:
     .text       start:0x021d45f0 end:0x021d4a5c
     .data       start:0x021daff8 end:0x021db004
 
-src/battle/battle_adapter.c:
+src/battle/client/client_adapter.c:
     complete
     .text       start:0x021d4a5c end:0x021d4ca4
     .data       start:0x021db004 end:0x021db014
@@ -136,14 +136,14 @@ src/battle/battle_pokestar_cutin.c:
     .rodata     start:0x021dab2c end:0x021daea4
     .data       start:0x021db020 end:0x021db040
 
-src/battle/battle_client.c:
+src/battle/client/client.c:
     complete
     .text       start:0x021b16b4 end:0x021b9990
     .rodata     start:0x021d6ef0 end:0x021d7488
     .data       start:0x021dafa0 end:0x021dafb0
     .bss        start:0x021db084 end:0x021db0ac
 
-src/battle/battle_net.c:
+src/battle/client/client_net.c:
     complete
     .text       start:0x021b9990 end:0x021ba5c4
     .rodata     start:0x021d7488 end:0x021d74d0

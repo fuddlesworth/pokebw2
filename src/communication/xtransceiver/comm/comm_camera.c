@@ -5,14 +5,14 @@
 #include "communication/xtransceiver/comm/comm_system.h"
 #include "communication/xtransceiver/xtransceiver_camera_system.h"
 #include "constants/sound.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
 #include "nitro/os.h"
+#include "system/game/game_dsi.h"
 #include "system/sound/sound_system.h"
-#include "system/system_dsi.h"
 #include "twl/camera.h"
 
 // The Xtransceiver's video. Each member of the call has a window on the top screen, BG 3 of the main engine, a

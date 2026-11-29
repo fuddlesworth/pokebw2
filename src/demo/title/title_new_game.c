@@ -2,12 +2,12 @@
 #include "constants/items.h"
 #include "demo/title/title_new_game.h"
 #include "gfl/gfl_random.h"
+#include "system/game/game_data.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_bag.h"
 #include "system/save_data/save_data_cygnus_save_control.h"
 #include "system/save_data/save_data_dream_world.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_my_status.h"
 
 // Overlay 279 is only loaded to set up the save data of a new game
 

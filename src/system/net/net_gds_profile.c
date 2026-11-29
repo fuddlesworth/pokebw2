@@ -12,13 +12,13 @@
 #include "pml/pml_pokemon_party.h"
 #include "system/easy_chat/easy_chat_data.h"
 #include "system/easy_chat/easy_chat_word.h"
+#include "system/game/game_data.h"
 #include "system/net/net_gds_profile.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_trainer_game_info.h"
 #include "system/save_data/save_data_unity_tower.h"
 #include "system/system_easy_chat.h"
-#include "system/system_game_data.h"
-#include "system/system_my_status.h"
 #include "system/ui/ui_string_tool.h"
 #include <stddef.h>
 

@@ -5,7 +5,7 @@
 #include "field/event/event_proc_link.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct FieldMenuWork {
     u16 code;

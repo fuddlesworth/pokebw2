@@ -7,8 +7,8 @@
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_gf_standard.h"
 #include "nitro/fx.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 
 #define GIMMICK_WORK_ID 1
 #define GIMMICK_STATE_ID 50

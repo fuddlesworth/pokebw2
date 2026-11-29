@@ -5,7 +5,7 @@
 // categories, each with its titles
 
 #include "types.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 

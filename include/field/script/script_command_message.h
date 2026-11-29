@@ -11,7 +11,7 @@
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // Where a script's message window opens: across the top or the bottom of the screen, AUTO away from the player for a
 // balloon over an actor, and the balloons offset to the left or the right of their actor. The positions are stored as

@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "communication/xtransceiver/xtransceiver_comm_xtransceiver.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // comm_tvt_field.c, overlay 198: the Xtransceiver's screen in the field, where the player starts or answers a call.

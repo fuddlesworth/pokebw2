@@ -7,7 +7,7 @@
 #include "pml/pml_pokemon_friendship.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/save_data/save_data_high_link.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // The changes of a Pokémon's friendship. The file's name is a guess, from what it does: the ROM has no string for
 // it. The functions' names are swan's (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)

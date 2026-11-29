@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "communication/xtransceiver/xtransceiver_comm_xtransceiver.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"

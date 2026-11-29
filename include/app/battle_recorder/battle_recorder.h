@@ -2,7 +2,7 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The Battle Recorder, whose proc is overlay 272's br_main.c. It runs overlay 271's core proc (app/battle_recorder/),

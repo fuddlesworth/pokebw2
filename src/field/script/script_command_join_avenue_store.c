@@ -5,11 +5,11 @@
 #include "types.h"
 #include "field/script/script.h"
 #include "field/script/script_command_join_avenue_store.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/save_data/save_data_pokestar.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 BOOL Scrcmd_JoinAvenueStore_JoinAvenueStoreStart(VM *vm, FieldScriptEnv *env) {
     GFL_OvlUnload(OVERLAY_ID(59));

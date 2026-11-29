@@ -5,9 +5,9 @@
 #include "field/map/map_symbol_map.h"
 #include "field/map/map_symbol_save_field.h"
 #include "gfl/heap/heap.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 
 #define SYMBOL_MAP_WIDTH 3
 #define SYMBOL_MAP_SIZE 30

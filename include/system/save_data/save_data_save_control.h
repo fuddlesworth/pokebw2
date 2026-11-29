@@ -6,11 +6,11 @@
 #include "nitro/fx.h"
 #include "nitro/rtc.h"
 #include "struct_decls.h"
+#include "system/game/game_playtime.h"
 #include "system/save_data/save_data_memory_link.h"
 #include "system/save_data/save_data_player.h"
 #include "system/save_data/save_data_time_signature.h"
 #include "system/save_data/save_data_trainer_data.h"
-#include "system/system_playtime.h"
 
 // The game's save (save_control.c, the ROM's name): the main save with its backup copy, and the extra saves that
 // follow it on the card, each loaded on its own. Names from swan (https://github.com/ds-pokemon-hacking/swan,

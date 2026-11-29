@@ -6,9 +6,9 @@
 #include "field/script/script.h"
 #include "field/script/script_command_item.h"
 #include "pml/pml_item.h"
+#include "system/game/game_data.h"
+#include "system/game/game_vm.h"
 #include "system/save_data/save_data_bag.h"
-#include "system/system_game_data.h"
-#include "system/system_vm.h"
 
 static u16 isMoveMachine(u16 item);
 

@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // A floor of an elevator: its name, and where it goes. A script's table of them follows Scrcmd_Misc_ElevatorSetTablePtr
 struct ElevatorFloor {

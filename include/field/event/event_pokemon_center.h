@@ -4,7 +4,7 @@
 #include "types.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // Partial layout for the healing machine's animation state.
 struct EventPokeCenHealData {

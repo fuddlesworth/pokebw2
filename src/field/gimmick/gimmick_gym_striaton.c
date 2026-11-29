@@ -2,8 +2,8 @@
 #include "field/gimmick/gimmick_gym_striaton.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 
 void GymStriaton_Init(Field *field) {
     GimmickState_GetUserData(GameData_GetGimmickState(GSYS_GetGameData(Field_GetGameSystem(field))), 4);

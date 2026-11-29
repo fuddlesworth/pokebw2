@@ -2,8 +2,8 @@
 #define POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_VIEW_EDIT_H
 
 #include "types.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_touch_panel.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/input/input_touch_panel.h"
 #include "struct_decls.h"
 
 // The phrase input's edit area, the sentence being written, drawn on both screens, of overlay 185's pmsiv_edit.c.

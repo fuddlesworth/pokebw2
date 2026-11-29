@@ -11,14 +11,14 @@
 #include "gfl/text/text_string_buffer.h"
 #include "pml/pml_item.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/join_avenue/join_avenue_data.h"
 #include "system/save_data/save_data_bag.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
-#include "system/system_zone_data.h"
 #include "system/ui/ui_word_set.h"
+#include "system/zone/zone_data.h"
 
 typedef void (*WordSetLoadFunc)(WordSet *wordSet, u32 index, u32 value);
 // The trainer class loaders take the class as a u8

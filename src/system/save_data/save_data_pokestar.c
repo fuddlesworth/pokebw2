@@ -1,8 +1,8 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_pokestar.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
 
 // The save block of Pokéstar Studios, which the game calls Pokewood: the flag lists with a flag for each movie, each
 // movie's best result and the last series filmed. The ROM has no string for the file, so the name is a guess; the

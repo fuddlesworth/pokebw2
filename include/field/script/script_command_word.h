@@ -7,7 +7,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_Word_WordSetPlayerName(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_Word_WordSetLoadRivalName(VM *vm, FieldScriptEnv *env);

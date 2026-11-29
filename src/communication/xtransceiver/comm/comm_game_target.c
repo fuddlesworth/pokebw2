@@ -2,7 +2,7 @@
 #include "types.h"
 #include "communication/xtransceiver/comm/comm_game.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_tcb.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "nnsys/g3d.h"
 

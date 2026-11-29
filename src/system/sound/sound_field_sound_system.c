@@ -5,11 +5,11 @@
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nnsys/snd.h"
+#include "system/game/game_data.h"
 #include "system/sound/sound_field_sound.h"
 #include "system/sound/sound_player_volume_fader.h"
 #include "system/sound/sound_ringtone_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
 
 // The field's sound system: a queue of BGM requests (fades, a push and pop of one BGM, changes) run by a state machine,
 // the ambient sound effects, the player volume fader and the ringtone. Names from swan

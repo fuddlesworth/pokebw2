@@ -2,11 +2,11 @@
 #include "types.h"
 #include "app/pokemon_status/pokemon_status.h"
 #include "communication/world_trade/world_trade_local.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
-#include "system/system_game_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
+#include "system/game/game_system.h"
 
 // The Global Trade Station's summary screen of a Pokémon in the boxes, which runs overlay 207's summary. The names
 // are ours, guessed

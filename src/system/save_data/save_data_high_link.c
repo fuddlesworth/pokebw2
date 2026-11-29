@@ -1,9 +1,9 @@
 #include "types.h"
 #include "field/event/event_survey.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/game/game_playtime.h"
 #include "system/save_data/save_data_high_link.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_playtime.h"
 
 // The Entralink's save block: the player's levels, the three pass powers in use, the special pass powers received
 // and the time played while a pass power ran. The ROM has no string for the file, so the name is a guess.

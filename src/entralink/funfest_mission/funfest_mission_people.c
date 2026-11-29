@@ -3,14 +3,14 @@
 #include "entralink/funfest_mission/funfest_mission_people.h"
 #include "field/actor/actor.h"
 #include "field/event/event_data.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/system_link_festival.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // A kind of person a mission's target places: the object code of their model and which of the salesman messages they
 // use

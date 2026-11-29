@@ -2,9 +2,9 @@
 #define POKEBW2_COMMUNICATION_IRC_IRC_BATTLE_MATCH_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/net/net_gfl_net.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // Overlay 174's ircbattlematch.c, named after its string: the infrared match screen. The players hold their consoles

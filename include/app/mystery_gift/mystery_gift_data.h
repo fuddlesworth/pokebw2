@@ -16,10 +16,10 @@
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_species_names.h"
 #include "struct_decls.h"
-#include "system/system_game_data.h"
-#include "system/system_my_status.h"
-#include "system/system_mystery_data.h"
-#include "system/system_version.h"
+#include "system/game/game_data.h"
+#include "system/game/game_version.h"
+#include "system/player/player_my_status.h"
+#include "system/player/player_mystery_data.h"
 
 // The ribbons a gift can give, by bit
 static const u32 sRibbonParams[15] = {

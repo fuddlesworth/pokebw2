@@ -9,10 +9,10 @@
 #include "gfl/gfl_random.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_field_sound.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 
 // A gimmick of models that cross the zone along a road, one way in one lane and the other way in the other, waiting a
 // random time between crossings. The models are the six of archive 217, each twice: a pair of models make one vehicle,

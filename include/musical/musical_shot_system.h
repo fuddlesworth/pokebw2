@@ -4,7 +4,7 @@
 // Overlay 209's musical_shot_sys.c: the proc that shows a musical's photo
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_save_control.h"

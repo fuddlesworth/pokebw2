@@ -8,9 +8,9 @@
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
 #include "musical/musical_event.h"
+#include "system/game/game_data.h"
 #include "system/net/net_game_comm.h"
-#include "system/system_game_data.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 // The game's communication system: one at a time, it boots a communication (a GameCommNo), runs its callbacks through
 // a sequence of states, and ends it on request. It also logs the last players met over a communication

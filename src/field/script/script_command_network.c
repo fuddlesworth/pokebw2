@@ -4,11 +4,11 @@
 #include "field/script/script.h"
 #include "field/script/script_network.h"
 #include "gfl/heap/heap.h"
+#include "system/game/game_data.h"
+#include "system/game/game_dsi.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/net/net_game_comm.h"
-#include "system/system_dsi.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 BOOL ScriptNative_WaitGameCommDisconnect(VM *vm, void *arg) {
     FieldScriptEnv *env = arg;

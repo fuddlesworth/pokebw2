@@ -5,7 +5,7 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
-#include "system/system_game_data.h"
+#include "system/game/game_data.h"
 
 // The mail screens' params (overlay 215's mailtool.c): what the field app call allocates, and reads the result of
 

@@ -3,7 +3,7 @@
 #include "app/research_radar/research_radar_palette_anim.h"
 #include "app/research_radar/research_radar_research_common.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/graphics/graphics_cell_actor.h"
@@ -11,7 +11,7 @@
 #include "gfl/heap/heap.h"
 #include "nitro/gx.h"
 #include "nitro/hw.h"
-#include "system/system_game_system.h"
+#include "system/game/game_system.h"
 #include "system/ui/ui_palette_anim.h"
 
 #define OBJ_RES_COUNT 3

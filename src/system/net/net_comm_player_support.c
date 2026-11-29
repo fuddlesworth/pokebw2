@@ -3,7 +3,7 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 // The support that another player gives over communication, used once by the next battle. Our names
 

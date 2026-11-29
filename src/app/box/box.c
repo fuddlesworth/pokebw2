@@ -3,8 +3,8 @@
 #include "app/box/box_main.h"
 #include "app/box/box_sequence.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "system/save_data/save_data_box.h"
 
 // The PC box's proc. The ROM doesn't name this file; it is named after the proc's overlay, box2, since its other files

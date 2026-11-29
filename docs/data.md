@@ -939,7 +939,7 @@ Species and items are their `SPECIES_*` and `ITEM_*` constants, and each directo
 A battle facility's trainers and the Pokémon sets they pick from are in `res/trainers/facilities/<facility>/`, as
 pokeplatinum's `res/trainers/frontier/`: `trainers/<trainer>.json` has a trainer's class, its sets by name, and its
 name and messages, which the text takes (see [Text](#text)); `pokemon/<set>.json` is a set (`BSubwayPokemonData` in
-`battle/battle_facility_tool.h`), named after its species and numbered from 1, as `gengar_4.json`; and `order.json`
+`battle/facility/facility_tool.h`), named after its species and numbered from 1, as `gengar_4.json`; and `order.json`
 lists both in archive order. `tools/data/facility_data.py pack` builds the facility's trainers and Pokémon
 archives, and `res/trainers/facilities/facility.schema.json` and `set.schema.json` document the fields.
 
@@ -1189,12 +1189,12 @@ is empty, so its one set goes unused. A zone's fog is in `res/field/fog/fog.json
 `ARCID_ZONE_FOG_TABLE`): the 29 fogs, each the depth where it starts and its slope, how fast it thickens, which
 `FieldFogCtrl` loads and the sunny weather fades in, and the table of the zones that have one (`GetZoneFogIndex`).
 Zones are their `ZONE_*` constants. As the code reads each table from a fixed file, the last (`ZONE_FOG_TABLE_FILE`
-and `ZONE_LIGHT_TABLE_FILE` in `system/system_zone_data.c`), the number of fogs and sets is fixed. `tools/data/zone_fog_data.py` and
+and `ZONE_LIGHT_TABLE_FILE` in `system/zone/zone_data.c`), the number of fogs and sets is fixed. `tools/data/zone_fog_data.py` and
 `tools/data/zone_light_data.py` pack them, and both versions have the same.
 
 Twenty-four zones have a weather for each day of the year: `res/field/weather/calendar.json` (`a/0/9/6`,
 `ARCID_CALENDAR`), which `Calendar_GetWeather` (`field/event/event_calendar.c`) reads when the season is the real one, and which gives
-each zone, by its constant, the weather of each day of each month by its `WEATHER_*` name of `system/system_zone_weather.h`,
+each zone, by its constant, the weather of each day of each month by its `WEATHER_*` name of `system/zone/zone_weather.h`,
 February with 29 days. A zone it doesn't have keeps its header's weather. The code reads all 24 zones, so the
 calendar has 24. `tools/data/weather_calendar_data.py` packs it, the same in both versions, and
 `calendar.schema.json` describes the fields.
@@ -1218,7 +1218,7 @@ except the setups' clipping planes and target and the circles, which are in 4096
 
 A few zones have camera areas, where the camera changes as the player moves (`field/camera/camera_scene_area_loader.c`), which
 `tools/data/camera_area_data.py` packs, the same in both versions: `areas/<n>.json` (`a/1/5/6`) are the files that
-`GetCameraIDForZone` gives a zone from `ZONE_CAMERA_ASSIGNMENTS` in `system/system_zone_data.c`, and `rail_areas/<n>.json`
+`GetCameraIDForZone` gives a zone from `ZONE_CAMERA_ASSIGNMENTS` in `system/zone/zone_data.c`, and `rail_areas/<n>.json`
 (`a/0/7/9`) the files that a rail map's header names (see below). Each lists its areas (`CameraArea`): a rectangle of
 tiles, across which the camera blends its pitch, yaw and distance, and with some functions the target's offset and the
 field of view, from the setting at its start to the one at its end, or a ring around a point, where the camera looks
@@ -1227,7 +1227,7 @@ enters the area, stays in it and leaves it. `area.schema.json` describes the fie
 
 The maps without a grid, where the player walks on rails, have their data in `res/field/rails/`, which
 `tools/data/rail_data.py` packs, the same in both versions. `GetRailIDForZone` gives such a zone a rail ID from
-`ZONE_RAIL_ASSIGNMENTS` in `system/system_zone_data.c`, and `headers.json` (`a/1/1/0`) gives each rail ID its rail file and its
+`ZONE_RAIL_ASSIGNMENTS` in `system/zone/zone_data.c`, and `headers.json` (`a/1/1/0`) gives each rail ID its rail file and its
 camera areas, of `res/field/cameras/rail_areas/` (`NoGridMapperHeader`), null for none. A rail file, `<n>.json`
 (`a/0/7/8`'s file n), is the width of a tile, the points, where up to four lines meet, the lines between them, the
 cameras, which name their function of `RAIL_CAMERA_CURVE_FUNC_SET` and its eight parameters, and the curves that bend

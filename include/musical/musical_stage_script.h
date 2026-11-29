@@ -5,11 +5,11 @@
 // script_command.c, and the tasks the commands start
 
 #include "types.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nnsys/fnd.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 #define STA_SCRIPT_MAX 10
 

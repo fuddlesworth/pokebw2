@@ -2,10 +2,10 @@
 #include "app/name_input/name_input_setup.h"
 #include "field/beacon/beacon_game_beacon_set.h"
 #include "gfl/text/text_string_buffer.h"
+#include "system/game/game_data.h"
 #include "system/net/net_game_comm.h"
 #include "system/save_data/save_data_high_link.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
 #include "system/ui/ui_string_tool.h"
 
 static void GameBeacon_TryWildBattleStart(u16 value);

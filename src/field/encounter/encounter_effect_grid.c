@@ -9,8 +9,8 @@
 #include "gfl/graphics/graphics_fade.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 
 // The steps of the event
 enum {

@@ -4,8 +4,8 @@
 // The phrases made of a sentence and words, and the parameter of overlay 185's phrase select, of ARM9 main
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 #include "system/easy_chat/easy_chat_data.h"
 #include "system/easy_chat/easy_chat_input_param.h"

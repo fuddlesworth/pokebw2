@@ -5,7 +5,7 @@
 #include "communication/xtransceiver/xtransceiver_draw_system.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 // The Xtransceiver's communication: the wireless connection, the members of the call and what they send each other
 

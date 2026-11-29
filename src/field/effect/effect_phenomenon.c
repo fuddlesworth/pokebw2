@@ -22,9 +22,9 @@
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_high_link.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
 #include "system/system_link_festival.h"
 
 // The phenomena that the zone's encounter tables allow: of land, with shaking grass, and of water, with rare surfing

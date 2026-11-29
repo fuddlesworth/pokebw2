@@ -1,7 +1,7 @@
 // The ROM names this file mus_item_data.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/heap/heap.h"
 #include "musical/musical_item_data.h"
 #include "musical/musical_pokemon_draw.h"

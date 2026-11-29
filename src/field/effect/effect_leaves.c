@@ -13,12 +13,12 @@
 #include "field/script/script.h"
 #include "field/script/script_command_leaves.h"
 #include "gfl/gfl_calculation_tool.h"
-#include "gfl/gfl_key.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
 #include "nitro/fx.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 typedef struct {
     FieldEffects *effects;

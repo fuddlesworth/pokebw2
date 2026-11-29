@@ -8,9 +8,9 @@
 #include "field/event/event_actor_move.h"
 #include "field/map/map.h"
 #include "nitro/fx.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 const u32 ACMD_QUEUE_WALK_N_8F[2] = { ACMD(ACMD_WALK_8F + DIR_UP, 1), ACMD_END };
 const u32 ACMD_QUEUE_WALK_S_8F[2] = { ACMD(ACMD_WALK_8F + DIR_DOWN, 1), ACMD_END };

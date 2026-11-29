@@ -3,15 +3,15 @@
 #include "communication/union/union_oneself.h"
 #include "field/event/event_colosseum_battle.h"
 #include "field/event/event_make.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_handle.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/battle/battle_setup.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_event_sound.h"
-#include "system/system_battle_setup.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // No rule picked yet
 #define RULE_NONE 41

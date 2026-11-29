@@ -7,7 +7,7 @@
 #include "app/battle_recorder/battle_recorder_gds_wrapper.h"
 #include "gfl/gfl_gf_standard.h"
 #include "poke_net/poke_net_gds.h"
-#include "system/system_battle_record.h"
+#include "system/battle/battle_record.h"
 
 // Each answer's result is 0 for a success; the others are the server's errors of the request
 

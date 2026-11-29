@@ -7,16 +7,16 @@
 #include "field/effect/effect.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_billboard.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nnsys/g3d.h"
-#include "system/system_area_data.h"
-#include "system/system_season.h"
 #include "system/ui/ui_palette_anim.h"
+#include "system/zone/zone_area_data.h"
+#include "system/zone/zone_season.h"
 
 // What an effect loads and frees
 typedef struct {

@@ -7,8 +7,8 @@
 // they do, as is gEnterBuildingLCDConfig. The code was first written by mariano54 on their parallel-decomp branch.
 #include "types.h"
 #include "field/map/map_expansion_obj.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"

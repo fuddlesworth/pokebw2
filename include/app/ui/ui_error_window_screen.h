@@ -2,7 +2,7 @@
 #define POKEBW2_APP_UI_UI_ERROR_WINDOW_SCREEN_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
 
 // An empty error window on the main screen, shown until the game is reset (error_window_screen.c). Nothing in the game
 // loads the overlay

@@ -9,8 +9,8 @@
 #include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
 #include "field/menu/menu_message_bg.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/graphics/graphics_bmp.h"
@@ -21,8 +21,8 @@
 #include "nitro/os.h"
 #include "nnsys/g3d.h"
 #include "nnsys/gfd.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/ui/ui_print_system.h"
 
 typedef struct {

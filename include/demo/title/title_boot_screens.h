@@ -2,7 +2,7 @@
 #define POKEBW2_DEMO_TITLE_TITLE_BOOT_SCREENS_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 
 // The Pokémon Company and Nintendo logos, then the copyright notice, which the game shows when it starts (ov162)
 

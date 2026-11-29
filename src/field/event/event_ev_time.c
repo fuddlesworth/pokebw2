@@ -9,6 +9,10 @@
 #include "gfl/gfl_rtc_cache.h"
 #include "nitro/rtc.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_record.h"
+#include "system/game/game_rtc.h"
 #include "system/join_avenue/join_avenue_data.h"
 #include "system/save_data/save_data_adventure.h"
 #include "system/save_data/save_data_encounter.h"
@@ -16,10 +20,6 @@
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_trainer_log.h"
 #include "system/save_data/save_data_unity_tower.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_record.h"
-#include "system/system_rtc.h"
 
 static BOOL calcPokerusDecay(AdventureTime *adventureTime, const RTCDate *date, const RTCTime *time, s32 *days,
                              s32 *minutes);

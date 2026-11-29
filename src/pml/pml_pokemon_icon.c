@@ -2,7 +2,7 @@
 #include "constants/arc.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "nitro/gx.h"
 #include "pml/pml_pokemon_icon.h"
 #include "pml/pml_pokemon_party.h"

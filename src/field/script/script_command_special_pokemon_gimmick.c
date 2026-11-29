@@ -11,11 +11,11 @@
 #include "nitro/fx.h"
 #include "pml/pml_met_data.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/save_data/save_data_encounter.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 #define MOVE_RELIC_SONG 547
 // Any form

@@ -7,7 +7,7 @@
 #include "app/battle_recorder/battle_recorder_code_input_private.h"
 #include "app/battle_recorder/battle_recorder_resource.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_cell_actor.h"

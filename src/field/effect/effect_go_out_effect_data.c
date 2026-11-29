@@ -2,8 +2,8 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "field/effect/effect_go_out_effect.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/heap/heap.h"
 #include "system/system_aeabi.h"
 

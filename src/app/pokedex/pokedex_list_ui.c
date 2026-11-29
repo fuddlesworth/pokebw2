@@ -2,9 +2,9 @@
 #include "app/pokedex/pokedex_list_main.h"
 #include "app/pokedex/pokedex_list_ui.h"
 #include "app/ui/ui_frame_list.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
-#include "gfl/gfl_ui.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/input/input_ui.h"
 #include "system/save_data/save_data_pokedex.h"
 
 // The keys and touches of the Pokédex's list, besides those of the list itself. The ROM doesn't name this file;

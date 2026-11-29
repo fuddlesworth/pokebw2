@@ -17,15 +17,15 @@
 #include "gfl/gfl_random.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_personal.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_bag.h"
 #include "system/save_data/save_data_encounter.h"
 #include "system/save_data/save_data_high_link.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_aeabi.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_my_status.h"
-#include "system/system_zone_weather.h"
+#include "system/zone/zone_weather.h"
 
 // The event flag that starts the swarms, which other systems wait for too
 #define FLAG_SWARMS EVENT_FLAG_0x0960

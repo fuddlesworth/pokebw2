@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "demo/title/title_background_save.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 

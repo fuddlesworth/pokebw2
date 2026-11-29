@@ -8,12 +8,12 @@
 #include "field/player/player_core.h"
 #include "field/player/player_state.h"
 #include "gfl/g3d/g3d_billboard.h"
-#include "gfl/gfl_key.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_field_sound.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 
 // The part of the field's player that grid and rail movement share: the player's actor, how it moves and which model
 // it wears, and the steps that change the model when the player starts or stops cycling, surfing or diving

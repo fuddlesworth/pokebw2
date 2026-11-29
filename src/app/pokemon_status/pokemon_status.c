@@ -4,13 +4,13 @@
 #include "constants/moves.h"
 #include "constants/pokemon.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_ui.h"
+#include "gfl/task/task_proc_system.h"
 #include "pml/pml_pokemon_party.h"
-#include "system/system_game_data.h"
+#include "system/game/game_data.h"
 
 // The summary screen's process. Started without a parameter, as from a debug menu, it makes one of its own: a party
 // of five test Pokémon, or with X held a box of thirty, some of them empty

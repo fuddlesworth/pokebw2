@@ -3,11 +3,11 @@
 
 #include "types.h"
 #include "battle/battle_action.h"
-#include "battle/battle_calculation.h"
 #include "battle/battle_field.h"
 #include "battle/battle_pokemon_param.h"
 #include "battle/handler/handler_condition_effects.h"
 #include "battle/select/select_position_pokemon.h"
+#include "battle/server/server_calculation.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
 #include "constants/items.h"

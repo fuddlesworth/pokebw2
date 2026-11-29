@@ -12,11 +12,11 @@
 #include "field/script/script_command_map_change.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
+#include "system/zone/zone_data.h"
 
 // The world position of a tile
 #define GRID_TO_FX32(n) ((n) * FX32_CONST(16))

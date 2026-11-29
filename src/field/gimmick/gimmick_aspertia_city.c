@@ -3,17 +3,17 @@
 #include "field/gimmick/gimmick_aspertia_city.h"
 #include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_season.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/zone/zone_season.h"
 
 // The gimmick of zone 427 (the constant says Aspertia City), which overlay 36's gimmick table loads: four models, one
 // for each season, each with two animations, and a picture on BG 3 that script plugin 14 asks for. The file name is a

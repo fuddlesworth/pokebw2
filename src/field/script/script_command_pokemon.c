@@ -17,15 +17,15 @@
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_personal.h"
 #include "pml/pml_species_names.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_version.h"
+#include "system/game/game_vm.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
-#include "system/system_version.h"
-#include "system/system_vm.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 BOOL CheckGetPartyPokemon(FieldScriptEnv *env, u32 index, PartyPkm **pkm) {
     PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));

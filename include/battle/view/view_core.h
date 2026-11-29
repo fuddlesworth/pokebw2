@@ -6,10 +6,10 @@
 #include "battle/battle_pokemon_param.h"
 #include "battle/select/select_party_list_main.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "struct_decls.h"
 
 // How a BtlvStringParam's message is made (BtlvCore_MakeString): a standard message (BtlString_FormatStdMsgArgs), a

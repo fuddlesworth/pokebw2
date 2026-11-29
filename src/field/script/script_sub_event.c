@@ -5,7 +5,7 @@
 #include "types.h"
 #include "field/script/script.h"
 #include "gfl/gfl_gf_standard.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // A bit for each of the script's sub events that is running, by the IDs of FieldScriptSubEvent_Register
 static u32 g_ActiveFieldScriptSubEvents;

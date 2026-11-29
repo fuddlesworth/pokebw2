@@ -9,12 +9,12 @@
 #include "app/battle_recorder/battle_recorder_resource.h"
 #include "app/battle_recorder/battle_recorder_util.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_button_manager.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_button_manager.h"
+#include "gfl/task/task_tcb.h"
 #include "gfl/text/text_string_buffer.h"
 
 static void BrCodeIn_VBlank(TCB *tcb, void *data);

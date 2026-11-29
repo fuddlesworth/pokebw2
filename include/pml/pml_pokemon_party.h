@@ -6,7 +6,7 @@
 #include "gfl/text/text_message_data.h"
 #include "nitro/rtc.h"
 #include "struct_decls.h"
-#include "system/system_mail.h"
+#include "system/player/player_mail.h"
 
 // Logical Pokemon data blocks, before the PID chooses their physical buffer offsets
 enum {

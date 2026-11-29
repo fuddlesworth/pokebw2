@@ -15,8 +15,8 @@
 #include "system/net/net_game_beacon.h"
 #include "system/save_data/save_data_high_link.h"
 #include "system/save_data/save_data_survey.h"
-#include "system/system_zone_data.h"
 #include "system/ui/ui_word_set.h"
+#include "system/zone/zone_data.h"
 
 // The tables of received beacons and the readers of a beacon's fields, which give a default for a value out of range.
 // The file's name is from the ROM's string.

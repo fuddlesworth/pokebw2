@@ -6,9 +6,9 @@
 #include "gfl/gfl_calculation_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_system.h"
 #include "system/sound/interactive_sound/interactive_sound_3d_sound_system.h"
 #include "system/sound/interactive_sound/interactive_sound_system.h"
-#include "system/system_game_system.h"
 
 // The field's sound emitters: a 3D sound unit that follows a matrix, which a motion curve can move. The name is the
 // ROM's own, from GFL_HeapAllocate's file argument. Function names from swan

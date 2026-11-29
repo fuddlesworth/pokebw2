@@ -9,9 +9,9 @@
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
 #include "pml/pml_pokemon_party.h"
-#include "system/system_battle_setup.h"
-#include "system/system_config.h"
-#include "system/system_my_status.h"
+#include "system/battle/battle_setup.h"
+#include "system/game/game_config.h"
+#include "system/player/player_my_status.h"
 
 // Positions in the movie conversion helpers, independent of BATTLE_REC_CLIENT_* tags; both current callers pass one
 // client

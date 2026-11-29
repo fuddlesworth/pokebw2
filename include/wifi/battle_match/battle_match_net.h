@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "dwc/competition.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 #include "wifi/battle_match/battle_match_link.h"
 

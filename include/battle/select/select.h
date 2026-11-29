@@ -2,7 +2,7 @@
 #define POKEBW2_BATTLE_SELECT_SELECT_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // Overlay 213 (battle_select.c, a guessed name): the Wi-Fi Club's selection of the team for a battle, which runs

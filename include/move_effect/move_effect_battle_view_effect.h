@@ -8,11 +8,11 @@
 #include "types.h"
 #include "battle/view/view_ball_gauge.h"
 #include "battle/view/view_multi_cell_sprite.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_battle_setup.h"
+#include "system/battle/battle_setup.h"
 
 // The move effect BtlvScu_StartMoveEffect starts, which BtlvEffect_StartMove reads
 typedef struct BtlvMoveEffectParam {

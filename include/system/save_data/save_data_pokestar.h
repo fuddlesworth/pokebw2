@@ -4,7 +4,7 @@
 #include "types.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_battle_record.h"
+#include "system/battle/battle_record.h"
 #include <stddef.h>
 
 // Pokéstar Studios, which the game calls Pokewood. Its progress is save block 0x47 (PokewoodSave), and the movies

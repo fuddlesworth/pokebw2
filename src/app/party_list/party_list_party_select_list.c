@@ -10,7 +10,7 @@
 #include "constants/text_banks.h"
 #include "field/map/map.h"
 #include "field/menu/menu_message_bg.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"

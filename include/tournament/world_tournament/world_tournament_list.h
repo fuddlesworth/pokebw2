@@ -2,8 +2,8 @@
 #define POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_LIST_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 
 // The Pokémon World Tournament's list of Trainers, overlay 320 (which names wbt_list_graphic.c). It runs with a
 // WbtSetup of field/wbt.h

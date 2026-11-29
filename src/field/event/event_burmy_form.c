@@ -6,8 +6,8 @@
 #include "constants/pokemon.h"
 #include "constants/species.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_pokedex.h"
-#include "system/system_game_data.h"
 
 // Burmy's form for each terrain
 typedef struct {

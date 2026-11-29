@@ -18,19 +18,19 @@
 #include "constants/zones.h"
 #include "field/player/player_state.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
+#include "gfl/task/task_tcb.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_zone_data.h"
 #include "system/ui/ui_bmp_window_frame.h"
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_time_icon.h"
+#include "system/zone/zone_data.h"
 
 // The steps of LocalTvtCallMode_SeqFadeOut
 enum {

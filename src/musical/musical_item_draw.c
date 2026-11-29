@@ -1,9 +1,9 @@
 // The ROM names this file mus_item_draw.c.
 #include "types.h"
 #include "constants/arc.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_billboard.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/heap/heap.h"
 #include "musical/musical_event.h"

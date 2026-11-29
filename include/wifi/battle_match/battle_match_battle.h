@@ -3,9 +3,9 @@
 
 #include "types.h"
 #include "battle/battle_proc.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
-#include "system/system_battle_setup.h"
+#include "system/battle/battle_setup.h"
 
 // wifibattlematch_battle.c, in overlay 290 (a guessed name; the file has no string): the proc that
 // wifibattlematch_sys.c's battle step runs

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pml/pml_pokemon_party.h"
 #include "struct_decls.h"
-#include "system/system_game_data.h"
+#include "system/game/game_data.h"
 
 // Save block 0x2b, which swan calls ReshZek: the Reshiram or Zekrom fused with Kyurem, kept while they are one
 struct ReshZekSave {

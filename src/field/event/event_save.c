@@ -7,9 +7,9 @@
 #include "field/map/map.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 
 GameEvent *EventSave_Create(GameSystem *gsys, Field *field, u16 heapId, FieldMsgBG *msgBgSys, u32 screenId,
                             u32 *result) {

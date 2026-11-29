@@ -4,7 +4,7 @@
 // Overlay 279, which sets up the save data of a new game
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
 
 #define OVERLAY_NEW_GAME OVERLAY_ID(279)

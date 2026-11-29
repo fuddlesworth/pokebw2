@@ -4,12 +4,12 @@
 #include "app/medal_box/medal_box_medal_info_viewer.h"
 #include "constants/version.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
+#include "system/game/game_data.h"
 #include "system/net/net_beacon_status.h"
 #include "system/net/net_game_beacon.h"
-#include "system/system_game_data.h"
 
 // The processes of overlay 187's medal screens, named after the ROM's "medal_info_beacon.c" (our guess at the name's
 // meaning: the file also serves the Join Avenue and the Trainer Card). The names are ours

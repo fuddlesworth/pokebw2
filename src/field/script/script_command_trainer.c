@@ -11,13 +11,13 @@
 #include "field/script/script_command_trainer.h"
 #include "field/script/script_trainer_script.h"
 #include "pml/pml_trainer_tool.h"
+#include "system/game/game_data.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_record.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/sound/sound_event_sound.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_record.h"
-#include "system/system_vm.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 static void RecordNimbasaStadiumBattle(FieldScriptEnv *env);
 

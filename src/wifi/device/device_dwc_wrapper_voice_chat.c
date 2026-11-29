@@ -11,7 +11,7 @@
 #include "nitro/os.h"
 #include "nitro/pm.h"
 #include "nnsys/snd.h"
-#include "system/system_dsi.h"
+#include "system/game/game_dsi.h"
 #include "wifi/device/device_dwc_wrapper.h"
 #include "wifi/device/device_dwc_wrapper_common.h"
 #include "wifi/device/device_dwc_wrapper_voice_chat.h"

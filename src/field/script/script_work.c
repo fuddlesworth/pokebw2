@@ -5,9 +5,9 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
 #include "system/ui/ui_word_set.h"
 
 void UpdateScriptFieldWk(ScriptFieldWork *fieldWork, GameSystem *gsys) {

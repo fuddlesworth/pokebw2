@@ -522,7 +522,7 @@ src/entralink/funfest_mission/funfest_mission_field_info.c:
     .rodata     start:0x021d1140 end:0x021d1170
     .data       start:0x021d5360 end:0x021d5378
 
-src/entralink/entralink_funfest_gimmick.c:
+src/entralink/funfest/funfest_gimmick.c:
     complete
     .text       start:0x021b64b0 end:0x021b6824
     .data       start:0x021d5378 end:0x021d5388
@@ -770,7 +770,7 @@ src/field/map/map_proc.c:
     .rodata     start:0x021c9eb8 end:0x021c9ec4
     .bss        start:0x021d57a0 end:0x021e57a0
 
-src/entralink/entralink_hidden_hollow_generate.c:
+src/entralink/hidden_hollow/hidden_hollow_generate.c:
     complete
     .text       start:0x021c8c34 end:0x021c8cd0
     .rodata     start:0x021d4818 end:0x021d48e0

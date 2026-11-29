@@ -1,12 +1,12 @@
 // The ROM names this file save_outside.c.
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_ui.h"
 #include "gfl/save/save_backup_system.h"
+#include "system/player/player_mystery_data.h"
 #include "system/save_data/save_data_outside.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_mystery_data.h"
 #include "system/ui/ui_key_info.h"
 
 // Data outside the save, at the end of the card: the gifts at GIFTS_ADDR and their backup copy at GIFTS_BACKUP_ADDR,

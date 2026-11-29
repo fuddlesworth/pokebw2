@@ -1,8 +1,8 @@
 // The ROM names this file save_control_intr.c.
 #include "types.h"
 #include "demo/title/title_background_save.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_ui.h"
 #include "gfl/save/save_backup_system.h"
 #include "system/save_data/save_data_save_control.h"
 

@@ -8,12 +8,12 @@
 #include "gfl/g3d/g3d_double_3d_display.h"
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
-#include "system/system_field_light_status.h"
-#include "system/system_rtc.h"
+#include "system/game/game_rtc.h"
+#include "system/zone/zone_field_light_status.h"
 
 // What plays a 3D demo, named after the ROM's "demo3d_engine.c": it steps the camera's animation and the models'
 // by the same frames, runs the commands of each frame and draws the models

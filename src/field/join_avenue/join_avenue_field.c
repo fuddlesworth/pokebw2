@@ -15,16 +15,16 @@
 #include "gfl/text/text_message_data.h"
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
 #include "system/join_avenue/join_avenue_binary.h"
 #include "system/join_avenue/join_avenue_data.h"
 #include "system/join_avenue/join_avenue_layout.h"
 #include "system/join_avenue/join_avenue_work.h"
 #include "system/net/net_game_beacon.h"
+#include "system/player/player_medal_box.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_medal_box.h"
 
 // The sources of text displayed in a balloon
 enum {

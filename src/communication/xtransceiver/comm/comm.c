@@ -17,9 +17,9 @@
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
 #include "gfl/net/net_lower_data.h"
-#include "system/system_dsi.h"
-#include "system/system_game_data.h"
-#include "system/system_my_status.h"
+#include "system/game/game_data.h"
+#include "system/game/game_dsi.h"
+#include "system/player/player_my_status.h"
 #include "twl/ssp.h"
 #include "wifi/device/device_wireless_scan.h"
 

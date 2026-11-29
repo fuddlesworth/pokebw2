@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_Net_GameCommGetStatus(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_Net_WifiListHasValidProfile(VM *vm, FieldScriptEnv *env);

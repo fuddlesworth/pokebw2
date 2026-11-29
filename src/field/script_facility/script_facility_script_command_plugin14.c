@@ -10,9 +10,9 @@
 #include "gfl/gfl_graphics.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "nitro/hw.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 // Script plugin 14 (overlay 66), commands from 1000, of zones with story events: the release of the Dark Stone's power
 // at the top of Dragonspiral Tower (zone 213, whose gimmick is overlay 132), the Giant Chasm's innermost cave (zone

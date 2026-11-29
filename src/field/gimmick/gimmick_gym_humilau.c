@@ -13,13 +13,13 @@
 #include "field/player/player.h"
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_calculation_tool.h"
-#include "gfl/gfl_tcb.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_gimmick.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // The Humilau City gym's floating platforms, named after the zone: the overlay has no string. Eleven platforms float
 // on the water, each a cross of five squares. Stepping from a ride spot onto the platform in front starts a ride: the

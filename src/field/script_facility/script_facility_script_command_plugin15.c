@@ -1,7 +1,7 @@
 #include "types.h"
 #include "field/gimmick/gimmick_humilau.h"
 #include "field/script/script.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // Script plugin 15 (overlay 67), commands from 1000, of zones 463, 465 and 474, whose gimmick is overlay 113
 

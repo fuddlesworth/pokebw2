@@ -1,7 +1,7 @@
 #ifndef POKEBW2_FIELD_EVENT_EVENT_GAME_MANUAL_H
 #define POKEBW2_FIELD_EVENT_EVENT_GAME_MANUAL_H
 
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct GameManualSubwork {
     GameData *gameData;

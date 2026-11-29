@@ -10,8 +10,8 @@
 #include "field/script/script_command_field_move.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 BOOL ScriptNative_SurfTCBWait(VM *vm, void *env) {
     TCB *tcb;

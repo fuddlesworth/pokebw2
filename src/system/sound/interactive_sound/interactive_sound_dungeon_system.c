@@ -2,13 +2,13 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nnsys/snd.h"
+#include "system/game/game_data.h"
 #include "system/sound/interactive_sound/interactive_sound_dungeon_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_season.h"
+#include "system/zone/zone_season.h"
 
 // The interactive sound system's dungeons. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 

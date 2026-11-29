@@ -2,11 +2,11 @@
 #define POKEBW2_FIELD_EVENT_EVENT_PROC_LINK_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
-#include "system/system_player_action_perms.h"
+#include "system/game/game_event.h"
+#include "system/player/player_action_perms.h"
 
 // Called with the app call's input and its arg
 typedef BOOL (*FieldAppCallPredicate)(FieldAppCallInput *input, void *arg);

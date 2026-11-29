@@ -1,11 +1,11 @@
 // The ROM names this file sta_act_script.c.
 #include "types.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "musical/musical_stage_acting.h"
 #include "musical/musical_stage_script.h"
 #include "nnsys/fnd.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // Overlay 209's sta_act_script.c: the stage's scripts and the tasks of their commands
 

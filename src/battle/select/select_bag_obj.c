@@ -5,15 +5,15 @@
 #include "battle/view/view_finger_cursor.h"
 #include "constants/arc.h"
 #include "constants/items.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
 #include "move_effect/move_effect_battle_view_effect.h"
 #include "nitro/gx.h"
 #include "pml/pml_item.h"
-#include "system/system_shooter_item.h"
+#include "system/player/player_shooter_item.h"
 #include "system/ui/ui_palette_anim.h"
 
 // The battle bag's OBJ resources and cell actors: the item icons, the Wonder Launcher's costs and energy gauges,

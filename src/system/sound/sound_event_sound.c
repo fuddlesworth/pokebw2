@@ -4,11 +4,11 @@
 
 #include "types.h"
 #include "constants/sound.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_event_sound.h"
 #include "system/sound/sound_field_sound.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // The work of every event in this file; each uses only some of it
 typedef struct {

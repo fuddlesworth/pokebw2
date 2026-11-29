@@ -1,7 +1,7 @@
 // The ROM names this file pm_voice.c.
 #include "types.h"
 #include "constants/species.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
 #include "nitro/os.h"

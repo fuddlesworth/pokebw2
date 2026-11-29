@@ -2,12 +2,12 @@
 #define POKEBW2_BATTLE_BATTLE_MAIN_H
 
 #include "types.h"
-#include "battle/battle_calculation.h"
 #include "battle/battle_record.h"
+#include "battle/server/server_calculation.h"
 #include "constants/battle.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
-#include "system/system_battle_setup.h"
+#include "system/battle/battle_setup.h"
 
 // What IsAdjacentOpponent looks up for a position
 struct AdjacentOpponentData {

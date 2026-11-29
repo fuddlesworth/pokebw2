@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_EVENT_EVENT_HALL_OF_FAME_MACHINE_H
 
 #include "nitro/fx.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct EventHallOfFameMachineData {
     u16 heapId;

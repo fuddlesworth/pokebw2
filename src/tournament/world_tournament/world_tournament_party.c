@@ -1,10 +1,10 @@
 // The ROM names this file wbt_party.c.
 #include "types.h"
-#include "battle/battle_facility_tool.h"
+#include "battle/facility/facility_tool.h"
 #include "constants/arc.h"
 #include "constants/pokemon.h"
 #include "constants/text_banks.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"

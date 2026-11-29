@@ -17,16 +17,16 @@
 #include "field/script/script_event.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/input/input_ui.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/player/player_action_perms.h"
 #include "system/save_data/save_data_shortcut.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_player_action_perms.h"
 
 // The menu's event, for two or more shortcuts: the menu slides in and is chosen from, then the app, the common event
 // or the hidden move it asks for runs, or a message says why it can't, and the menu comes back after an app

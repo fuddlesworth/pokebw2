@@ -4,12 +4,12 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/text_banks.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
 #include "pml/pml_item.h"
 #include "pml/pml_pokemon_party.h"
-#include "system/system_shooter_item.h"
+#include "system/player/player_shooter_item.h"
 
 // Item data. The file's name is a guess: the ROM has no string for it. The tables are named by swan except
 // DUMMY_ITEMS, UNHOLDABLE_ITEMS and LIST_ITEM_GRAPHICS, which are ours

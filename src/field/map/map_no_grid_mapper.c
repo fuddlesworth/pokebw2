@@ -5,9 +5,9 @@
 #include "field/camera/camera_scene_area.h"
 #include "field/rail/rail_field_rail.h"
 #include "field/rail/rail_loader.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // The mapper of the maps without a grid, where the player walks on rails: the rail system, the loader of its data,
 // the rails' tile attributes and the camera areas. The layout is swan's (https://github.com/ds-pokemon-hacking/swan,

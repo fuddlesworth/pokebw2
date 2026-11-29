@@ -3,8 +3,8 @@
 #include "app/manual/manual_common.h"
 #include "app/manual/manual_data.h"
 #include "app/manual/manual_list.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 
 // The manual's list of categories, named after the ROM's "manual_category.c": the categories that have a title the
 // player can read

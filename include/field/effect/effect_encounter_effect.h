@@ -5,7 +5,7 @@
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // Overlay 150 runs the encounter effects that split the screen into a grid of cells, which overlays 152 to 154 set
 // up. Overlay 148 runs the event around such an effect

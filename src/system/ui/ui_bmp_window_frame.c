@@ -1,6 +1,6 @@
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp_window.h"
 #include "system/ui/ui_bmp_window_frame.h"

@@ -2,7 +2,7 @@
 // from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "field/event/event_one_time_gifts.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 #define ONESHOT_DR_COUNT 8
 

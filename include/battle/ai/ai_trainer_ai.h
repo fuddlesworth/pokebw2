@@ -2,8 +2,8 @@
 #define POKEBW2_BATTLE_AI_AI_TRAINER_AI_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
 
 // The trainer AI, which scores each of the Pokemon's moves by running an AI script for every flag in its AI flags,

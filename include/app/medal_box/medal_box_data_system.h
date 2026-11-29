@@ -4,7 +4,7 @@
 #include "types.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_medal_box.h"
+#include "system/player/player_medal_box.h"
 
 // The medals that the Medal Box screen (overlay 145) shows, and their order. Named after the ROM's
 // "medalbox_data_sys.c"; the function names are ours

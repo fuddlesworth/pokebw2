@@ -8,7 +8,7 @@
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 #include "system/ui/ui_time_icon.h"
 
 // What ScriptWork_GetFieldWork returns: the field's message BG system and the field, or NULLs outside the field

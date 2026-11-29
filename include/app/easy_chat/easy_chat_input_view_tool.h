@@ -2,8 +2,8 @@
 #define POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_VIEW_TOOL_H
 
 #include "types.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_cell_actor.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 
 // The phrase input's BG effects that the categories and the word window share: a BG scrolled over some frames, and

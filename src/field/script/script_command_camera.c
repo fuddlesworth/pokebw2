@@ -8,10 +8,10 @@
 #include "field/map/map_no_grid_mapper.h"
 #include "field/script/script.h"
 #include "field/script/script_command_camera.h"
-#include "gfl/gfl_arc_tool.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 // A stored camera position, from archive 161
 typedef struct {

@@ -9,8 +9,8 @@
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
 #include "field/player/player_slope_slip.h"
+#include "system/game/game_event.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
 
 typedef struct {
     u16 tileClass;

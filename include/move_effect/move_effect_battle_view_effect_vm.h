@@ -8,7 +8,7 @@
 #include "types.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // What btlv_effect.c tells BtlvEffvm_Start of the effect, 0x10 bytes; BtlvEffvmParam_Clear clears it. The scripts
 // read the fields as their variables 9 to 15

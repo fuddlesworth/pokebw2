@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "app/pokedex/pokedex_common.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // pokedex_search.c: the process of the Pokédex's search screen (overlay 300). The ROM doesn't name this file;

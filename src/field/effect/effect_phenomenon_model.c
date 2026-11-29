@@ -14,8 +14,8 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
 #include "system/sound/sound_field_sound.h"
-#include "system/system_game_data.h"
 
 // The effects of the phenomena, the slots of ENCOUNT_EFFECT_SPECS, in the order of field_effect.h's FLDEFF_ENCOUNT_*
 enum {

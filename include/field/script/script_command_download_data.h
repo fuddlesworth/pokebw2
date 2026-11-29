@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // MemoryLinkCheckMusical's mode: whether the downloaded Musical props were added, or whether the Musical's program
 // is at least the downloaded one

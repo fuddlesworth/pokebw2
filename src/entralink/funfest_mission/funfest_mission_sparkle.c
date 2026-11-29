@@ -13,7 +13,7 @@
 #include "nitro/fx.h"
 #include "nitro/mi.h"
 #include "system/system_link_festival.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 #define POS_TO_GRID(pos) (((pos) >> 4) / FX32_ONE)
 // How far above or below a sparkle the player still finds it

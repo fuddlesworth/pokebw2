@@ -1,5 +1,5 @@
 #include "types.h"
-#include "battle/battle_facility_tool.h"
+#include "battle/facility/facility_tool.h"
 #include "constants/version.h"
 #include "field/actor/actor.h"
 #include "field/gimmick/gimmick_infinity_dungeon.h"
@@ -9,10 +9,10 @@
 #include "field/script/script.h"
 #include "gfl/gfl_random.h"
 #include "gfl/text/text_string_buffer.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 #include "system/ui/ui_word_set.h"
 
 // The script plugin of the Black Tower and White Treehollow (plugin 9), commands from 1000. The actors that the

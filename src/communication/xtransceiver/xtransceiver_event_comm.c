@@ -2,12 +2,12 @@
 #include "communication/xtransceiver/comm/comm_field.h"
 #include "communication/xtransceiver/xtransceiver_comm_xtransceiver.h"
 #include "communication/xtransceiver/xtransceiver_event_comm.h"
-#include "gfl/gfl_gf_overlay.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 enum {
     STEP_FADE_OUT,

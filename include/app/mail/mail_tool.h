@@ -4,8 +4,8 @@
 #include "types.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
+#include "system/player/player_mail.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_mail.h"
 
 // The mail screen's callers' interface (overlay 215's mailtool.c): the params that the field app call allocates for the
 // mail screens, and reads the result of. The names are ours, guessed

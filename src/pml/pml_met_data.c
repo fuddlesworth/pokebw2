@@ -9,8 +9,8 @@
 #include "nitro/rtc.h"
 #include "pml/pml_met_data.h"
 #include "pml/pml_pokemon_party.h"
-#include "system/system_my_status.h"
-#include "system/system_zone_data.h"
+#include "system/player/player_my_status.h"
+#include "system/zone/zone_data.h"
 
 // Where, when and by whom a Pokémon was met. The file's name is a guess, from swan's PML_PkmSetMetParams and
 // PokeParty_SetupMetData: the ROM has no string for it

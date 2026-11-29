@@ -14,9 +14,9 @@
 #include "nitro/os.h"
 #include "nitro/rtc.h"
 #include "pml/pml_pokemon_party.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/player/player_my_status.h"
 
 // compatible_irc_sys.c, a ROM name: the infrared link under the compatibility checker's screens. It sets up the
 // network, negotiates with the other player, and exchanges the numbers and the profiles that the checker compares. The

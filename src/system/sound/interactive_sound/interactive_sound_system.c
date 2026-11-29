@@ -2,6 +2,7 @@
 #include "types.h"
 #include "field/player/player_state.h"
 #include "gfl/heap/heap.h"
+#include "system/game/game_data.h"
 #include "system/sound/interactive_sound/interactive_sound_3d_sound_system.h"
 #include "system/sound/interactive_sound/interactive_sound_city_system.h"
 #include "system/sound/interactive_sound/interactive_sound_dungeon_system.h"
@@ -10,7 +11,6 @@
 #include "system/sound/interactive_sound/interactive_sound_system.h"
 #include "system/sound/interactive_sound/interactive_sound_zone_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
 
 // The interactive sound system. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except
 // ISS_ChangeRoadSysZone

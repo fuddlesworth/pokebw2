@@ -7,8 +7,8 @@
 #include "field/camera/camera.h"
 #include "field/field_animation_curve.h"
 #include "field/map/map.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 
 typedef struct {

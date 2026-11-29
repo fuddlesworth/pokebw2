@@ -1,6 +1,6 @@
 #include "types.h"
 #include "field/effect/effect_building_enter_effect.h"
-#include "gfl/gfl_tcb.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
 

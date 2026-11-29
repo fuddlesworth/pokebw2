@@ -2,7 +2,7 @@
 #define POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_DATA_H
 
 #include "types.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
 #include "gfl/text/text_string_buffer.h"

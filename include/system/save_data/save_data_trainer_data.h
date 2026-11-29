@@ -3,9 +3,9 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_config.h"
-#include "system/system_my_status.h"
-#include "system/system_playtime.h"
+#include "system/game/game_config.h"
+#include "system/game/game_playtime.h"
+#include "system/player/player_my_status.h"
 
 #define TRAINER_DATA_MARKER_COUNT 22
 #define TRAINER_DATA_MARKER_SET 0xc21e

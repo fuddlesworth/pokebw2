@@ -6,10 +6,10 @@
 #include "field/event/event_data.h"
 #include "gfl/gfl_gf_standard.h"
 #include "nitro/math.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/system_link_festival.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // A Pokémon a sparkle can give and the weight it has, out of 100
 typedef struct {

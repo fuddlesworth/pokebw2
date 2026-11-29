@@ -6,7 +6,7 @@
 #include "constants/species.h"
 #include "constants/text_banks.h"
 #include "constants/types.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"

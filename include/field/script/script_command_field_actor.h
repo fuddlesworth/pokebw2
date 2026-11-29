@@ -7,7 +7,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_FieldActor_ActorCmdExec(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_FieldActor_ActorWalkRoute(VM *vm, FieldScriptEnv *env);

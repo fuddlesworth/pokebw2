@@ -15,17 +15,17 @@
 #include "constants/script_text_banks.h"
 #include "constants/species.h"
 #include "constants/text_banks.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_personal.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/sound/sound_system.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
 
 // The steps of LocalTvtDoctor_Pokedex
 enum {

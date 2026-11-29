@@ -14,9 +14,9 @@
 #include "field/map/map_expansion_obj.h"
 #include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
 #include "system/sound/sound_system.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
 
 typedef struct {
     GameSystem *gsys;

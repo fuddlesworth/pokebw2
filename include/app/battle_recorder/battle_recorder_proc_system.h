@@ -2,8 +2,8 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_PROC_SYSTEM_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The Battle Recorder's screens (br_proc_sys.c): a stack of procs, each started with the parameter its before

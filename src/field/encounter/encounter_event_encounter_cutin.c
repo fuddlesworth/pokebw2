@@ -3,8 +3,8 @@
 #include "field/encounter/encounter_event_encounter_cutin.h"
 #include "field/map/map.h"
 #include "gfl/graphics/graphics_fade.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 
 // The steps of the event: the screens flash white, then the cut-in plays
 enum {

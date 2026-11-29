@@ -2,10 +2,10 @@
 #include "app/pokedex/pokedex_search_main.h"
 #include "app/pokedex/pokedex_search_ui.h"
 #include "app/ui/ui_frame_list.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/graphics/graphics_bg_system.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/input/input_ui.h"
 #include "system/ui/ui_blink_palette_anim.h"
 #include "system/ui/ui_cursor_move.h"
 

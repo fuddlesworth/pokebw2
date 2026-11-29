@@ -3,15 +3,15 @@
 #include "constants/town_map.h"
 #include "constants/vars.h"
 #include "constants/zones.h"
-#include "entralink/entralink_hidden_hollow.h"
 #include "entralink/entralink_rival_select.h"
+#include "entralink/hidden_hollow/hidden_hollow.h"
 #include "field/event/event_one_time_gifts.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_unity_tower.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_zone_data.h"
 #include "system/ui/ui_key_info.h"
+#include "system/zone/zone_data.h"
 
 // The Union Room, the Plasma Frigate, the Hidden Grottoes and the Black Tower or White Treehollow with Black City's or
 // White Forest's gates show on the map where the player entered them, or where the game state puts them

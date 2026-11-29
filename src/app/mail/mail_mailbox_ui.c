@@ -1,7 +1,7 @@
 #include "types.h"
 #include "app/mail/mail_mailbox_local.h"
-#include "gfl/gfl_key.h"
-#include "gfl/gfl_touch_panel.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
 #include "system/ui/ui_cursor_move.h"
 
 // The mailbox screen's input: the touch screen's buttons, the cursor over the list and the keys. The ROM doesn't name

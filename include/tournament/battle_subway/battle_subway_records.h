@@ -2,7 +2,7 @@
 #define POKEBW2_TOURNAMENT_BATTLE_SUBWAY_BATTLE_SUBWAY_RECORDS_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // Overlay 141, the Battle Subway's records screen: the list of players' records, ten to a page, with each one's

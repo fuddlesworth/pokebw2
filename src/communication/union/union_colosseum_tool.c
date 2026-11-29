@@ -11,7 +11,7 @@
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
 #include "nitro/fx.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 static u16 UnionEff_GetMemberLook(PlayerInfo *info);
 

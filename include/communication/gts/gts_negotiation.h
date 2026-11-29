@@ -2,8 +2,8 @@
 #define POKEBW2_COMMUNICATION_GTS_GTS_NEGOTIATION_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 #define OVERLAY_GTSNEGO OVERLAY_ID(195)

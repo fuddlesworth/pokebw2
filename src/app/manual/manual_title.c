@@ -3,8 +3,8 @@
 #include "app/manual/manual_data.h"
 #include "app/manual/manual_list.h"
 #include "app/manual/manual_title.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 
 // The manual's list of titles, named after the ROM's "manual_title.c": the titles the player can read, of a category
 // or of them all, with a mark on those not read yet

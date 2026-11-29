@@ -1,7 +1,7 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/battle/battle_examination.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_battle_examination.h"
 
 // The save block of the Battle Institute (the trial house): the results of the challenges, and the data of the file
 // that follows the battle examination's. The ROM has no string for the file, so the name is descriptive. Block 0x3f.

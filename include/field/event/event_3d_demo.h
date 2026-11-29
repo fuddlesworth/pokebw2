@@ -6,7 +6,7 @@
 #include "types.h"
 #include "demo/demo_3d/demo_3d_3d.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct Event3DDemoWork {
     GameSystem *gameSystem;

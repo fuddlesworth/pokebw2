@@ -5,8 +5,8 @@
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
 #include "gfl/save/save_backup_system.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_net.h"
-#include "system/system_game_data.h"
 
 // Saving the game on two machines at once, each waiting for the other between the steps so that both saves end
 // together or not at all. The name is the ROM's string.

@@ -2,11 +2,11 @@
 #define POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 #include "system/easy_chat/easy_chat_data.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 // Overlay 290's wifibattlematch_sys.c (named by its embedded string): the Battle Competition, which chains the Wi-Fi
 // login, the Wi-Fi (overlay 260) or infrared (overlay 261) link, the team selection and exchange of overlay 263, the

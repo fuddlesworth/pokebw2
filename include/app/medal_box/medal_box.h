@@ -2,8 +2,8 @@
 #define POKEBW2_APP_MEDAL_BOX_MEDAL_BOX_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The Medal Box screen (overlay 145, medalbox.c, a name guessed from the ROM's "medalbox_data_sys.c"): the medal case

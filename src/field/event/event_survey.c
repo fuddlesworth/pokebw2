@@ -5,9 +5,9 @@
 #include "field/event/event_survey.h"
 #include "gfl/gfl_rtc_cache.h"
 #include "nitro/rtc.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
 
 // The most an answer counts
 #define SURVEY_COUNT_MAX 999999

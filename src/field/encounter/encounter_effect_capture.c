@@ -4,14 +4,14 @@
 #include "field/map/map.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_fade.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
 #include "nnsys/gfd.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 
 // The capture is a 256x256 direct color texture in a whole VRAM bank
 #define CAPTURE_TEX_SIZE (256 * 256 * sizeof(u16))

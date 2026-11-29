@@ -7,7 +7,7 @@
 #include "types.h"
 #include "battle/battle_proc.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // The players of the battle that overlay 28's Colosseum_BuildBattlePlayers builds: battle_proc.h's BattlePlayers, then
 // the records

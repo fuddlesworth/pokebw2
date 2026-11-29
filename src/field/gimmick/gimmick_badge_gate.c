@@ -9,11 +9,11 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // The value of a gate's event work once the gate is open
 #define GATE_WORK_OPENED 2

@@ -9,12 +9,12 @@
 #include "app/manual/manual_top.h"
 #include "field/event/event_game_manual.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_proc_system.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
+#include "gfl/task/task_proc_system.h"
+#include "gfl/task/task_tcb.h"
 
 // The in-game manual's process: it goes between the top screen, the categories, the titles and a title's pages. The
 // ROM has no name for this file; "manual.c" is a guess from its nine others

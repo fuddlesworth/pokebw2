@@ -12,11 +12,11 @@
 #include "gfl/gfl_calculation_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 #define GIMMICK_WORK_ID 1
 #define GIMMICK_STATE_ID 43

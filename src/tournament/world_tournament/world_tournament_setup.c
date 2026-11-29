@@ -3,14 +3,14 @@
 #include "constants/arc.h"
 #include "field/actor/actor.h"
 #include "field/actor/actor_draw_data.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/math.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_world_tournament.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
 #include "tournament/world_tournament/world_tournament.h"
 
 static const u16 sMatchScoreMessages[] = { 8, 13, 18, 23, 28 };

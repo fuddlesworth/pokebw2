@@ -2,8 +2,8 @@
 #define POKEBW2_DEMO_DEMO_3D_DEMO_3D_3D_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The 3D demos, overlay 293 (demo3d.c; the headers of its other files are in app/demo3d/)

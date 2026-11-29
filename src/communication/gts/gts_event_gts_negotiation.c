@@ -9,13 +9,13 @@
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_state.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
+#include "system/player/player_my_status.h"
 #include "system/sound/sound_system.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
 #include "wifi/login/login.h"
 
 typedef struct {

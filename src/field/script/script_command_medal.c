@@ -5,16 +5,16 @@
 #include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_medal.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/rtc.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/net/net_game_beacon.h"
 #include "system/net/net_game_comm.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_medal_box.h"
-#include "system/system_vm.h"
+#include "system/player/player_medal_box.h"
 
 // The script of Mr. Medal, whose actor and NPC the medal commands look for
 #define SCRID_MR_MEDAL 0x298e

@@ -8,8 +8,8 @@
 #include "gfl/gfl_gf_standard.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"
-#include "system/system_season.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
+#include "system/zone/zone_season.h"
 
 // The grid height of a height on the map
 #define HEIGHT_TO_GRID(height) ((s16)(((height) >> 4) / FX32_ONE))

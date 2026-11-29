@@ -5,7 +5,7 @@
 #include "entralink/funfest_mission/funfest_mission_data.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // The field side of the Funfest missions of type 5, overlay 72: the people they place on the field, the item sale,
 // the Pokémon quiz and the level boost of a mission's battle. Overlay 36's Funfest gimmick (FesGimmick_*) and the

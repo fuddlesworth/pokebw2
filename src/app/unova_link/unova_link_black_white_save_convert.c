@@ -3,7 +3,7 @@
 #include "app/unova_link/unova_link.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 // Reads what the Memory Link needs from a Black or White save: its player, and the event flags, event work and other
 // data that unlock the memories. Named after the ROM's assertion string

@@ -6,7 +6,7 @@
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_calculation_tool.h"
 #include "nitro/fx.h"
-#include "system/system_game_system.h"
+#include "system/game/game_system.h"
 
 // Overlay 118 has no name string. It is gimmick 45 of overlay 36's table, which only zone 552 uses: the Plasma
 // Frigate's deck, where the player boards the ship and fights its grunts with Cheren. The name is a guess. It places

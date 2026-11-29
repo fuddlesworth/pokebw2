@@ -7,11 +7,11 @@
 #include "field/player/player_state.h"
 #include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
 #include "system/save_data/save_data_high_link.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
 
 #define GIMMICK_WORK_ID 0
 

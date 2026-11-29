@@ -5,9 +5,9 @@
 #include "battle/battle_proc.h"
 #include "communication/irc/irc_battle_match.h"
 #include "communication/pokemon_trade/pokemon_trade.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // The infrared event of overlay 12's event_ircbattle.c: battles and trades with nearby players. Function names from
 // swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0) where it has them

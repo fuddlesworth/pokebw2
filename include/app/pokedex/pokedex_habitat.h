@@ -2,8 +2,8 @@
 #define POKEBW2_APP_POKEDEX_POKEDEX_HABITAT_H
 
 #include "types.h"
-#include "gfl/gfl_gf_overlay.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
 
 // The Pokédex's Habitat List, overlay 303: the screen that shows, area by area, the Pokémon that live in the tall
 // grass, on the water and at the end of a fishing rod, and stamps an area once all of them are seen or caught. The

@@ -3,9 +3,9 @@
 #include "types.h"
 #include "field/map/map.h"
 #include "gfl/graphics/graphics_gx_layers.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 
 typedef struct {
     GameSystem *gsys;

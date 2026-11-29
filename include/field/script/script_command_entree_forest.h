@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // What Scrcmd_EntreeForest_EntreeForestGetInfo asks the forest, by the mode the script passes: whether the player's
 // area is the top one or the entrance, the talked-to Pokémon's species and form, and whether it can join the party,

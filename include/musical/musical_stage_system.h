@@ -4,8 +4,8 @@
 // Overlay 12's musical_stage_sys.c: the proc that runs overlay 209's stage, and the Pokémon on it
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 struct MusicalStageParam {

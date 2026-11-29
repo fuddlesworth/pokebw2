@@ -21,7 +21,7 @@ struct WbtSave {
     u8 padding48[4];
 };
 
-// WbtSave_Init, which clears it, is declared in system/system_battle_examination.h, whose block it is part of
+// WbtSave_Init, which clears it, is declared in system/battle/battle_examination.h, whose block it is part of
 WbtSave *TrialHouseSave_GetWbtSave(SaveControl *save);
 u16 WbtSave_GetCount(WbtSave *save, u32 tournament);
 void WbtSave_IncrementCount(WbtSave *save, u32 tournament);

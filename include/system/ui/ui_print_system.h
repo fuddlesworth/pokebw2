@@ -2,9 +2,9 @@
 #define POKEBW2_SYSTEM_UI_UI_PRINT_SYSTEM_H
 
 #include "types.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/ui/ui_word_set.h"

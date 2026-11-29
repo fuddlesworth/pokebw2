@@ -1,7 +1,7 @@
 #ifndef POKEBW2_FIELD_EVENT_EVENT_DIVE_H
 #define POKEBW2_FIELD_EVENT_EVENT_DIVE_H
 
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 struct DiveEventData {
     GameSystem *gsys;

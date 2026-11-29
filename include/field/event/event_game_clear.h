@@ -5,9 +5,9 @@
 #include "app/unova_link/unova_link.h"
 #include "demo/ending/ending_game_clear_save.h"
 #include "demo/ending/ending_staff_roll.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
-#include "system/system_game_event.h"
+#include "system/game/game_event.h"
 
 // The game clear event's states, which SetGameClearStatusSequence puts in the order they run in: the Hall of Fame,
 // the credits, the save and the end, then the two warps of the ending with their scripts and the music

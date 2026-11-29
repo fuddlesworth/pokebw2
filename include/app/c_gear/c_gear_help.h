@@ -2,7 +2,7 @@
 #define POKEBW2_APP_C_GEAR_C_GEAR_HELP_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The C-Gear's help (cg_help.c, overlay 200): 15 pages of text with a picture, which the touch screen's buttons or

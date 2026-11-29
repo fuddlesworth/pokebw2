@@ -2,10 +2,10 @@
 #include "field/event/event_pleasure_boat.h"
 #include "field/map/map.h"
 #include "field/script/script.h"
-#include "system/system_event_work.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 
 // The script plugin of the Royal Unova (plugin 2), commands from 1000
 

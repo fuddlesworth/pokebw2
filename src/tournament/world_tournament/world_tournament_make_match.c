@@ -1,7 +1,7 @@
 // The ROM names this file wbt_makematch.c.
 #include "tournament/world_tournament/world_tournament_make_match.h"
 #include "types.h"
-#include "battle/battle_facility_tool.h"
+#include "battle/facility/facility_tool.h"
 #include "constants/pokemon.h"
 #include "constants/types.h"
 #include "gfl/gfl_gf_standard.h"
@@ -11,12 +11,12 @@
 #include "nitro/math.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_trainer_tool.h"
+#include "system/game/game_data.h"
+#include "system/player/player_my_status.h"
 #include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_world_tournament.h"
-#include "system/system_game_data.h"
-#include "system/system_my_status.h"
 #include "tournament/world_tournament/world_tournament.h"
 
 // wbt_makematch.c, named after the string the ROM keeps for its asserts (overlay 135, whose only file it is): the

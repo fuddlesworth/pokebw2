@@ -1,6 +1,6 @@
 # Scripts
 
-The script VM in `src/system/system_vm.c` runs four sets of commands: field events, the trainer AI, battle animations and
+The script VM in `src/system/game/game_vm.c` runs four sets of commands: field events, the trainer AI, battle animations and
 musicals. Scripts are files in the ROM's NARC archives. Each command is a 16-bit ID followed by its arguments.
 
 The trainer AI scripts are built from source. Archive `a/1/6/9` holds 14 scripts, one per AI flag, which run in turn
@@ -62,7 +62,7 @@ unless `--labels` gives names.
 
 The battle effect VM, `move_effect/move_effect_battle_view_effect_vm.c`, plays the animations of the moves and of the battle's other effects,
 which the encounters' openings and the sending in of Pokémon (`battle/view/view_upper_screen.c`), the server's effect commands
-(`battle/view/view_core.c`) and Pokéstar Studios' battles (`battle/battle_client.c`) start. Its scripts are built from source in `res/battle/animations/`, with the macros in `include/asm/btlv_effvm.inc`. An effect number below
+(`battle/view/view_core.c`) and Pokéstar Studios' battles (`battle/client/client.c`) start. Its scripts are built from source in `res/battle/animations/`, with the macros in `include/asm/btlv_effvm.inc`. An effect number below
 `BTLV_EFFECT_FIRST` (0x231) is a move, whose script is the member of archive `a/0/6/5` with the move's number, written
 in `moves/<move>.s` after `generated/moves.txt`; the 41 members past the last move are copies of Pound's, numbered
 `560.s` to `600.s`, which nothing plays. The other effects are the 115 members of `a/0/6/6`, from `BTLV_EFFECT_FIRST`
@@ -205,7 +205,7 @@ Our files take those names where the overlay has them, and otherwise follow them
 
 Conditions are computed on a stack: `VMStackPush 0x8010`, `VMStackPushConst 0`, `VMStackCmp CMP_EQ`, and then
 `VMJumpIf CMP_STACK` jumps if the result is TRUE. `VMJumpIf` can also test the comparison register that
-`WorkCmpConst` and the other Cmp commands set (`cmpResult` in `system/system_vm.h`). The comparisons are in
+`WorkCmpConst` and the other Cmp commands set (`cmpResult` in `system/game/game_vm.h`). The comparisons are in
 `include/constants/field_script.h`. Arguments that take a value can take a variable instead: IDs from `0x4000` are
 saved event work and from `0x8000` the script's own work, and the scripts write them in hex.
 

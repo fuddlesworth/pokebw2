@@ -5,10 +5,10 @@
 #include "field/map/map.h"
 #include "field/map/map_no_grid_mapper.h"
 #include "field/script/script.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/sound/sound_field_sound.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 // The script plugin of the Pokémon League's rooms (plugin 3), commands from 1000. The Elite Four's rooms are numbered
 // from 1 in the order of their cameras

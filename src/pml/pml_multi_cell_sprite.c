@@ -1,10 +1,10 @@
 // The ROM names this file mcss.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_tcb.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "math.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"

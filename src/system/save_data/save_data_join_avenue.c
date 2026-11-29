@@ -1,8 +1,8 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/game/game_data.h"
 #include "system/join_avenue/join_avenue_data.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
 #include <stddef.h>
 
 // The Join Avenue's save block, and adding a visitor, a person or an entry to it: merged into the one who is already

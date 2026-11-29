@@ -36,13 +36,13 @@ src/field/event/event_colosseum_battle.c:
     .text       start:0x0215268c end:0x0215295c
     .data       start:0x0216e05c end:0x0216e074
 
-src/communication/communication_delivery_beacon.c:
+src/communication/delivery/delivery_beacon.c:
     complete
     .text       start:0x0215295c end:0x02152c4c
     .rodata     start:0x0216af74 end:0x0216af7c
     .data       start:0x0216e074 end:0x0216e150
 
-src/communication/communication_delivery_irc.c:
+src/communication/delivery/delivery_irc.c:
     complete
     .text       start:0x02152c4c end:0x021531a0
     .rodata     start:0x0216af7c end:0x0216af9c
@@ -289,11 +289,11 @@ src/tournament/battle_subway/battle_subway_comm.c:
     .text       start:0x02161884 end:0x02161cc8
     .rodata     start:0x0216d93c end:0x0216d9ec
 
-src/battle/battle_facility_event.c:
+src/battle/facility/facility_event.c:
     complete
     .text       start:0x02161cc8 end:0x02161fac
 
-src/battle/battle_facility_tool.c:
+src/battle/facility/facility_tool.c:
     complete
     .text       start:0x02161fac end:0x02162ba4
     .rodata     start:0x0216d9ec end:0x0216dac8
@@ -419,7 +419,7 @@ src/field/script/script_command_pedometer.c:
     complete
     .text       start:0x0216ac00 end:0x0216ac68
 
-src/entralink/entralink_hidden_hollow.c:
+src/entralink/hidden_hollow/hidden_hollow.c:
     complete
     .text       start:0x0216ac68 end:0x0216ad04
     .rodata     start:0x0216de98 end:0x0216dfd8

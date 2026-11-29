@@ -10,10 +10,10 @@
 #include "field/map/map_no_grid_mapper.h"
 #include "field/player/player.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_key.h"
 #include "gfl/heap/heap.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "gfl/input/input_key.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 
 typedef struct {
     FieldPlayer *player;

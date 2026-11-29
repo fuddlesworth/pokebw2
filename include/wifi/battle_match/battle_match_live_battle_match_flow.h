@@ -5,7 +5,7 @@
 #include "gfl/heap/heap.h"
 #include "pml/pml_regulation.h"
 #include "struct_decls.h"
-#include "system/system_battle_record.h"
+#include "system/battle/battle_record.h"
 #include "wifi/battle_match/battle_match.h"
 #include "wifi/battle_match/battle_match_graphic.h"
 #include "wifi/battle_match/battle_match_util.h"

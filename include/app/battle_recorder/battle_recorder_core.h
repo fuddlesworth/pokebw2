@@ -13,13 +13,13 @@
 #include "app/battle_recorder/battle_recorder_resource.h"
 #include "app/battle_recorder/battle_recorder_sidebar.h"
 #include "app/battle_recorder/battle_recorder_util.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
+#include "system/battle/battle_record.h"
 #include "system/net/net_gds_profile.h"
 #include "system/save_data/save_data_battle_subway.h"
 #include "system/save_data/save_data_musical.h"
-#include "system/system_battle_record.h"
 
 // The Battle Recorder's core proc (br_core.c), which overlay 272's br_main.c runs. It holds the systems its screens
 // share and runs the screens, the procs of overlays 268, 269 and 270, with br_proc_sys.c. The screens' parameters and

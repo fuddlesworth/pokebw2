@@ -18,12 +18,12 @@
 #include "gfl/gfl_calculation_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "nitro/fx.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_field_sound.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // Mistralton City's gym. A long room with a grid of fans and a cannon at the top: the player steps on the cannon, is
 // shot down the room past the fans and a pair of doors, and ends up in the next room by a warp. The fans spin faster

@@ -2,8 +2,8 @@
 #include "field/gimmick/gimmick_gym_nacrene.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 
 void GymNacrene_Init(Field *field) {
     Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), 4);

@@ -9,7 +9,7 @@
 #include "constants/trainer_classes.h"
 #include "constants/trainer_messages.h"
 #include "constants/trainer_sprites.h"
-#include "gfl/gfl_arc_tool.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
@@ -18,10 +18,10 @@
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_personal.h"
 #include "pml/pml_trainer_tool.h"
+#include "system/battle/battle_setup.h"
 #include "system/easy_chat/easy_chat_data.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_battle_setup.h"
-#include "system/system_game_data.h"
 
 // The trainers' records, parties and messages, and the trainer classes' tables. Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except the structs, the constants and the fields

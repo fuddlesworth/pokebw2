@@ -3,12 +3,12 @@
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_code_input.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_button_manager.h"
-#include "gfl/gfl_tcb.h"
-#include "gfl/gfl_touch_panel.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_button_manager.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/task/task_tcb.h"
 #include "system/ui/ui_bmp_oam.h"
 #include "system/ui/ui_gf_font.h"
 

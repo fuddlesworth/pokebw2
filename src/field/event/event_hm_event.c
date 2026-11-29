@@ -21,13 +21,13 @@
 #include "field/script/script.h"
 #include "gfl/heap/heap.h"
 #include "nitro/os.h"
-#include "system/system_event_work.h"
-#include "system/system_field_status.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_player_action_perms.h"
-#include "system/system_zone_data.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_system.h"
+#include "system/player/player_action_perms.h"
+#include "system/zone/zone_data.h"
+#include "system/zone/zone_field_status.h"
 
 // The places in the Abyssal Ruins where Flash and Strength can be used
 static const HiddenArea ABYSSAL_RUINS_FLASH_ROCK_RADIUS = { 14, 26, 1, 2 };

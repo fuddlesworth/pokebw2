@@ -1,11 +1,11 @@
 // The ROM names this file particle.c.
 #include "types.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_particle.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_tcb.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
 #include "nitro/mi.h"

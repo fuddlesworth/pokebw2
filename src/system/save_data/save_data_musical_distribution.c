@@ -1,15 +1,15 @@
 // The ROM names this file musical_dist_save.c.
 #include "types.h"
-#include "gfl/gfl_arc_tool.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
 #include "gfl/text/text_string_buffer.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_musical_distribution.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_game_data.h"
 
 // The downloaded musical, extra save block 6: reading it for the musical, and writing the one Game Sync downloaded.
 // The name is the ROM's string, from GFL_HeapAllocate's calls. The function names are ours

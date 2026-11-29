@@ -1,7 +1,7 @@
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
+#include "system/battle/battle_examination.h"
 #include "system/save_data/save_data_world_tournament.h"
-#include "system/system_battle_examination.h"
 
 // The Pokémon World Tournament's part of the Trial House's save block: how often each tournament was won, the
 // Trainers beaten and three slots. The ROM has no string for the file, so the name is descriptive.

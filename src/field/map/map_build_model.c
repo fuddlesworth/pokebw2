@@ -7,15 +7,15 @@
 #include "field/map/map_attribute.h"
 #include "field/map/map_build_model.h"
 #include "field/map/map_g3d_mapper.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_rtc.h"
 #include "system/sound/sound_system.h"
-#include "system/system_area_data.h"
-#include "system/system_rtc.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_area_data.h"
+#include "system/zone/zone_data.h"
 
 // The sounds of a prop type's animations
 typedef struct {

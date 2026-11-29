@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 // What Scrcmd_Proc_CallPokedexDiploma opens: the regional and the national Pokédex awards, the Battle Subway's map and
 // the Marine Tube's board

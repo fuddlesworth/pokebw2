@@ -2,8 +2,8 @@
 #define POKEBW2_APP_MULTIBOOT_PARENT_MULTIBOOT_PARENT_DATA_CONVERT_SYSTEM_H
 
 #include "types.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
 // The parent of a DS Download Play session (ov181, mb_parent_sys.c), which the Poké Transfer Lab starts for Poké

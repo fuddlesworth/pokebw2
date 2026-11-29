@@ -2,9 +2,9 @@
 #include "field/event/event_game_manual.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/system_field_event.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 
 GameEvent *EventGameManual_Create(GameSystem *gsys, u16 *result) {
     GameData *gameData;

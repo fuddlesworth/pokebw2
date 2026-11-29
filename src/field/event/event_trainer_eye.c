@@ -14,12 +14,12 @@
 #include "field/script/script_event.h"
 #include "field/script/script_trainer_script.h"
 #include "gfl/heap/heap.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_system.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
-#include "system/system_zone_data.h"
+#include "system/zone/zone_data.h"
 
 // The script of a Trainer's battle, and of the Trainer whose actor uses SCRID_SPECIAL_TRAINER
 #define SCRID_TRAINER_CLASH 0xee8

@@ -8,13 +8,13 @@
 #include "field/actor/actor.h"
 #include "field/map/map.h"
 #include "field/player/player_state.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/game/game_system.h"
 #include "system/net/net_wifi_list.h"
-#include "system/system_game_system.h"
 
 // The archive of the effects' models and animations
 #define UNION_EFF_ARC_ID 0x58

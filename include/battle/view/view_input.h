@@ -7,8 +7,8 @@
 // were the source of our understanding of the screens and their transitions, not of names or code
 
 #include "types.h"
-#include "gfl/gfl_touch_panel.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_touch_panel.h"
 #include "struct_decls.h"
 
 // Flags shared by input button sets and their producers.

@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_Item_ItemAdd(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_Item_ItemSub(VM *vm, FieldScriptEnv *env);

@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/system_vm.h"
+#include "system/game/game_vm.h"
 
 BOOL Scrcmd_SpPokeGimmick_SpPokeJump(VM *vm, FieldScriptEnv *env);
 BOOL Scrcmd_SpPokeGimmick_SpPokeAppear(VM *vm, FieldScriptEnv *env);

@@ -6,7 +6,7 @@
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 
 // Names from swan: getSizeofWifiData, populateWifiList, copyWifilist, initWifi, WifiList and
 // getPalPadFriendListAddress. WifiList_GetMyGSID, WifiListFriend and PalPadFriendList are ours

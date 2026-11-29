@@ -6,9 +6,9 @@
 #include "field/map/map_expansion_obj.h"
 #include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
+#include "system/game/game_event.h"
+#include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-#include "system/system_game_event.h"
-#include "system/system_game_system.h"
 
 // Overlay 113 has no name string. It is gimmick 54 of overlay 36's table, which Route 21, Humilau City and Route 22
 // (zones 463, 465 and 474) use, so the name is a guess. It loads a model of archive 0x114 with two animations, which

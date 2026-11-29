@@ -5,7 +5,7 @@
 #include "constants/pokemon.h"
 #include "constants/text_banks.h"
 #include "constants/version.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/heap/heap.h"
@@ -14,7 +14,7 @@
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_personal.h"
 #include "pml/pml_species_names.h"
-#include "system/system_game_data.h"
+#include "system/game/game_data.h"
 #include "system/ui/ui_app_menu_common.h"
 
 // The summary screen's info page: the Pokédex number, species, original trainer, ID and experience, and the trainer

@@ -1,18 +1,18 @@
 // The ROM names this file game_beacon_search.c.
 #include "types.h"
-#include "communication/communication_delivery_beacon.h"
+#include "communication/delivery/delivery_beacon.h"
 #include "field/beacon/beacon_game_beacon_search.h"
 #include "gfl/gfl_gf_standard.h"
-#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_ui.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_system.h"
 #include "nitro/os.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_beacon.h"
 #include "system/net/net_game_comm.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_my_status.h"
+#include "system/player/player_my_status.h"
 #include "wifi/device/device_net_wh_pipe.h"
 
 // The beacon this game sends, and reads from others

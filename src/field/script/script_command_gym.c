@@ -14,10 +14,10 @@
 #include "field/gimmick/gimmick_roller_coaster.h"
 #include "field/script/script.h"
 #include "field/script/script_command_gym.h"
+#include "system/game/game_data.h"
+#include "system/game/game_system.h"
+#include "system/game/game_vm.h"
 #include "system/sound/sound_field_sound.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_vm.h"
 
 // What Scrcmd_Gym_GymElecSetStage does: set the effects to one of three modes, show the first model or the player's,
 // fade in or play stage object 5, or brighten the screen and reset it

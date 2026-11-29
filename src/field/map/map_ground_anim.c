@@ -4,8 +4,8 @@
 // file argument. Function names and layouts from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "field/map/map_ground_anim.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/heap/heap.h"

@@ -2,7 +2,7 @@
 #include "system/join_avenue/join_avenue_binary.h"
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc_util.h"
+#include "gfl/archive/archive_arc_util.h"
 #include "gfl/heap/heap.h"
 #include "system/join_avenue/join_avenue_data.h"
 

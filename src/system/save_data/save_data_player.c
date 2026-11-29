@@ -4,7 +4,7 @@
 #include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_player.h"
 #include "system/save_data/save_data_save_control.h"
-#include "system/system_field_status.h"
+#include "system/zone/zone_field_status.h"
 
 // The save block with the player's place, the places to return to, the follower and the step counters. The ROM has no
 // string for the file, so the name is a guess. Block 0x1c.

@@ -22,13 +22,13 @@
 #include "nitro/rtc.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_trainer_tool.h"
-#include "system/system_battle_setup.h"
-#include "system/system_field_event.h"
-#include "system/system_game_data.h"
-#include "system/system_game_system.h"
-#include "system/system_record.h"
-#include "system/system_zone_data.h"
-#include "system/system_zone_weather.h"
+#include "system/battle/battle_setup.h"
+#include "system/game/game_data.h"
+#include "system/game/game_field_event.h"
+#include "system/game/game_record.h"
+#include "system/game/game_system.h"
+#include "system/zone/zone_data.h"
+#include "system/zone/zone_weather.h"
 
 static int FieldEncount_DecideTypeByTerrain(u32 tileType, u32 mode);
 static const EncountRateConfig *EncSys_GetEncountRateConfig(EncountSystem *system, int encType);

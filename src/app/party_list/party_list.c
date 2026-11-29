@@ -1,7 +1,7 @@
 #include "app/party_list/party_list.h"
 #include "dsprot/dsprot.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
 
 // The party list's proc. The ROM doesn't name this file: it is named for the proc, which runs the list that
 // plist_sys.c sets up, updates and frees

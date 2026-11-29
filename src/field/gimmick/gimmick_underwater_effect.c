@@ -2,8 +2,8 @@
 #include "constants/arc.h"
 #include "field/gimmick/gimmick_underwater_effect.h"
 #include "field/map/map.h"
+#include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_system.h"
-#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 
 struct UnderwaterEffectWork {

@@ -8,10 +8,10 @@
 #include "field/field_internal.h"
 #include "field/map/map.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/task/task_proc_system.h"
+#include "system/game/game_system.h"
 #include "system/net/net_game_comm.h"
-#include "system/system_game_system.h"
 
 // The field menu's heap, which the field map's heap leaves room for, and the cell actors' heap, in memory of its own
 #define FIELD_MENU_HEAP_SIZE 0xf000
