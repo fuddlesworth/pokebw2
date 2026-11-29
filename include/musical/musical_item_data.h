@@ -10,25 +10,25 @@
 
 // The active prop record categories, named by the category text; the two face records share a displayed name
 enum {
-    MUS_ITEM_CATEGORY_EAR = 0,
-    MUS_ITEM_CATEGORY_HEAD = 1,
-    MUS_ITEM_CATEGORY_FACE = 2,
-    MUS_ITEM_CATEGORY_FACE_2 = 3,
-    MUS_ITEM_CATEGORY_BODY = 4,
-    MUS_ITEM_CATEGORY_WAIST = 5,
-    MUS_ITEM_CATEGORY_ARM = 6,
+    MUSICAL_ITEM_CATEGORY_EAR = 0,
+    MUSICAL_ITEM_CATEGORY_HEAD = 1,
+    MUSICAL_ITEM_CATEGORY_FACE = 2,
+    MUSICAL_ITEM_CATEGORY_FACE_2 = 3,
+    MUSICAL_ITEM_CATEGORY_BODY = 4,
+    MUSICAL_ITEM_CATEGORY_WAIST = 5,
+    MUSICAL_ITEM_CATEGORY_ARM = 6,
 };
 
 // Combinable equip flags and numeric depth/marker-flip choices
-#define MUS_ITEM_FLAG_EQUIP_EAR 0x1
-#define MUS_ITEM_FLAG_EQUIP_HEAD 0x2
-#define MUS_ITEM_FLAG_EQUIP_FACE 0x4
-#define MUS_ITEM_FLAG_EQUIP_FACE_2 0x8
-#define MUS_ITEM_FLAG_EQUIP_BODY 0x10
-#define MUS_ITEM_FLAG_EQUIP_WAIST 0x20
-#define MUS_ITEM_FLAG_EQUIP_ARM 0x40
-#define MUS_ITEM_FLAG_LOWER_DRAW_DEPTH 0x80
-#define MUS_ITEM_FLAG_MARKER_FLIP 0x200
+#define MUSICAL_ITEM_FLAG_EQUIP_EAR 0x1
+#define MUSICAL_ITEM_FLAG_EQUIP_HEAD 0x2
+#define MUSICAL_ITEM_FLAG_EQUIP_FACE 0x4
+#define MUSICAL_ITEM_FLAG_EQUIP_FACE_2 0x8
+#define MUSICAL_ITEM_FLAG_EQUIP_BODY 0x10
+#define MUSICAL_ITEM_FLAG_EQUIP_WAIST 0x20
+#define MUSICAL_ITEM_FLAG_EQUIP_ARM 0x40
+#define MUSICAL_ITEM_FLAG_LOWER_DRAW_DEPTH 0x80
+#define MUSICAL_ITEM_FLAG_MARKER_FLIP 0x200
 
 // The kinds of prop, which the category messages are named after; the second of the ears and of the arms is its own
 enum {
@@ -78,25 +78,25 @@ typedef struct {
     MusicalItemData *items;
 } MusItemData;
 
-MusItemData *MusItemData_Init(HeapID heapId);
-void MusItemData_Free(MusItemData *items);
+MusItemData *MusicalItemData_Init(HeapID heapId);
+void MusicalItemData_Free(MusItemData *items);
 MusicalItemData *MusItemData_GetItem(MusItemData *items, u16 itemId);
 // The prop's offset from where it is worn, x then y
-void MusItemData_GetOffset(MusicalItemData *item, s32 *offset);
+void MusicalItemData_GetOffset(MusicalItemData *item, s32 *offset);
 // The BillboardActor size of its texture
 u32 MusItemData_GetTexSize(MusicalItemData *item);
 // Whether the prop can be worn at a position, by its flags
-BOOL MusItemData_CanEquipAtPos(MusicalItemData *item, s32 pos);
-BOOL MusItemData_CanEquipInGroup(MusicalItemData *item, s32 group);
+BOOL MusicalItemData_CanEquipAtPosition(MusicalItemData *item, s32 pos);
+BOOL MusicalItemData_CanEquipInGroup(MusicalItemData *item, s32 group);
 // Whether the prop record category matches a conflict/sort group
-BOOL MusItemData_IsCategoryOfGroup(MusicalItemData *item, s32 group);
+BOOL MusicalItemData_IsCategoryOfGroup(MusicalItemData *item, s32 group);
 // Whether it selects the lower numeric draw depth or follows a mirrored marker
-BOOL MusItemData_UsesLowerDrawDepth(MusicalItemData *item);
-BOOL MusItemData_UsesMarkerFlip(MusicalItemData *item);
+BOOL MusicalItemData_UsesLowerDrawDepth(MusicalItemData *item);
+BOOL MusicalItemData_UsesMarkerFlip(MusicalItemData *item);
 s32 MusItemData_GetPosGroup(s32 pos);
-u32 MusItemData_GetKind(MusItemData *items, u16 itemId);
+u32 MusicalItemData_GetKind(MusItemData *items, u16 itemId);
 // The kind of a prop's effect when it is used
-u8 MusItemData_GetEffect(MusItemData *items, u16 itemId);
+u8 MusicalItemData_GetEffect(MusItemData *items, u16 itemId);
 u8 MusItemData_GetCategory(MusItemData *items, u16 itemId);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_ITEM_DATA_H

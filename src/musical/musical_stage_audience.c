@@ -16,80 +16,80 @@
 // a little left and left
 
 enum {
-    STA_ACT_AUDIENCE_LOOK_LEFT,
-    STA_ACT_AUDIENCE_LOOK_LEFT_A_LITTLE,
-    STA_ACT_AUDIENCE_LOOK_RIGHT_A_LITTLE,
-    STA_ACT_AUDIENCE_LOOK_RIGHT,
+    STAGE_AUDIENCE_LOOK_LEFT,
+    STAGE_AUDIENCE_LOOK_LEFT_A_LITTLE,
+    STAGE_AUDIENCE_LOOK_RIGHT_A_LITTLE,
+    STAGE_AUDIENCE_LOOK_RIGHT,
 };
 
-static void StaActAudience_InitGraphic(StaActAudience *sys);
-static void StaActAudience_TermGraphic(StaActAudience *sys);
-static void StaActAudience_InitMembers(StaActAudience *sys, MusicalStageParam *param);
-static void StaActAudience_TermMembers(StaActAudience *sys);
-static void StaActAudience_UpdateMembers(StaActAudience *sys);
-static void StaActAudience_UpdateMember(StaActAudience *sys, StaActAudienceMember *member);
-static void StaActAudience_DrawMember(StaActAudience *sys, StaActAudienceMember *member, u8 look);
-static void StaActAudience_SetCheerTargets(StaActAudience *sys);
-static void StaActAudience_ClearTargets(StaActAudience *sys);
+static void StageAudience_InitGraphic(StaActAudience *sys);
+static void StageAudience_TermGraphic(StaActAudience *sys);
+static void StageAudience_InitMembers(StaActAudience *sys, MusicalStageParam *param);
+static void StageAudience_TermMembers(StaActAudience *sys);
+static void StageAudience_UpdateMembers(StaActAudience *sys);
+static void StageAudience_UpdateMember(StaActAudience *sys, StageAudienceMember *member);
+static void StageAudience_DrawMember(StaActAudience *sys, StageAudienceMember *member, u8 look);
+static void StageAudience_SetCheerTargets(StaActAudience *sys);
+static void StageAudience_ClearTargets(StaActAudience *sys);
 
-// The last column of a spectator's four, which StaActAudience_DrawMember counts back from to mirror one. The
+// The last column of a spectator's four, which StageAudience_DrawMember counts back from to mirror one. The
 // read is folded, so no code refers to the table, but only a referenced static lies in the section of
-// STA_ACT_AUDIENCE_CHARS, as the original's does
-static const u16 STA_ACT_AUDIENCE_LAST_COLUMN[] = { 3 };
+// STAGE_AUDIENCE_CHARS, as the original's does
+static const u16 STAGE_AUDIENCE_LAST_COLUMN[] = { 3 };
 
 // The first character of each type's spectator
-static const u16 STA_ACT_AUDIENCE_CHARS[] = { 0x10, 0x90, 0x08, 0x88 };
+static const u16 STAGE_AUDIENCE_CHARS[] = { 0x10, 0x90, 0x08, 0x88 };
 
-StaActAudience *StaActAudience_InitSystem(HeapID heapId, StaActing *stage, MusicalStageParam *param) {
+StaActAudience *StageAudience_InitSystem(HeapID heapId, StaActing *stage, MusicalStageParam *param) {
     u8 i;
     StaActAudience *sys = GFL_HeapAllocate(heapId, sizeof(StaActAudience), FALSE, "sta_act_audience.c", 115);
 
     sys->heapId = heapId;
-    StaActAudience_InitGraphic(sys);
-    StaActAudience_InitMembers(sys, param);
+    StageAudience_InitGraphic(sys);
+    StageAudience_InitMembers(sys, param);
     sys->stage = stage;
     sys->refresh = FALSE;
     for (i = 0; i < 4; i++) {
         sys->cheer[i] = FALSE;
     }
-    sys->lookTarget = STA_ACT_AUDIENCE_NONE;
+    sys->lookTarget = STAGE_AUDIENCE_NONE;
     return sys;
 }
 
-void StaActAudience_TermSystem(StaActAudience *sys) {
-    StaActAudience_TermMembers(sys);
-    StaActAudience_TermGraphic(sys);
+void StageAudience_TermSystem(StaActAudience *sys) {
+    StageAudience_TermMembers(sys);
+    StageAudience_TermGraphic(sys);
     GFL_HeapFree(sys);
 }
 
-void StaActAudience_UpdateSystem(StaActAudience *sys) {
-    if (StaActing_GetCurtainOffset(sys->stage) == 0) {
+void StageAudience_UpdateSystem(StaActAudience *sys) {
+    if (StageActing_GetCurtainOffset(sys->stage) == 0) {
         if (GFL_RandomLCAlt(10) == 0) {
             u8 i;
 
             for (i = 0; i < 3; i++) {
                 u8 look = GFL_RandomLCAlt(4);
-                u8 index = GFL_RandomLCAlt(STA_ACT_AUDIENCE_COUNT);
+                u8 index = GFL_RandomLCAlt(STAGE_AUDIENCE_COUNT);
 
-                StaActAudience_DrawMember(sys, &sys->members[index], look);
+                StageAudience_DrawMember(sys, &sys->members[index], look);
             }
         }
     } else {
         if (sys->refresh == TRUE) {
-            StaActAudience_SetCheerTargets(sys);
+            StageAudience_SetCheerTargets(sys);
             sys->refresh = FALSE;
         }
-        StaActAudience_UpdateMembers(sys);
+        StageAudience_UpdateMembers(sys);
     }
 }
 
-static void StaActAudience_InitGraphic(StaActAudience *sys) {
+static void StageAudience_InitGraphic(StaActAudience *sys) {
 }
 
-static void StaActAudience_TermGraphic(StaActAudience *sys) {
+static void StageAudience_TermGraphic(StaActAudience *sys) {
 }
 
-static void StaActAudience_InitMembers(StaActAudience *sys, MusicalStageParam *param) {
+static void StageAudience_InitMembers(StaActAudience *sys, MusicalStageParam *param) {
     u8 y;
     u8 i;
     u8 j;
@@ -98,7 +98,7 @@ static void StaActAudience_InitMembers(StaActAudience *sys, MusicalStageParam *p
     u16 total = 0;
     u8 points[4];
     u8 shares[4] = { 0, 0, 0, 0 };
-    u8 types[STA_ACT_AUDIENCE_COUNT];
+    u8 types[STAGE_AUDIENCE_COUNT];
 
     sum = 0;
     for (i = 0; i < 4; i++) {
@@ -106,10 +106,10 @@ static void StaActAudience_InitMembers(StaActAudience *sys, MusicalStageParam *p
         total += points[i];
     }
     for (i = 0; i < 4; i++) {
-        shares[i] = points[i] * STA_ACT_AUDIENCE_COUNT / total;
+        shares[i] = points[i] * STAGE_AUDIENCE_COUNT / total;
         sum += shares[i];
     }
-    for (; sum < STA_ACT_AUDIENCE_COUNT; sum++) {
+    for (; sum < STAGE_AUDIENCE_COUNT; sum++) {
         shares[GFL_RandomLCAlt(4)]++;
     }
     n = 0;
@@ -120,8 +120,8 @@ static void StaActAudience_InitMembers(StaActAudience *sys, MusicalStageParam *p
         }
     }
     for (j = 0; j < 3; j++) {
-        for (i = 0; i < STA_ACT_AUDIENCE_COUNT; i++) {
-            u8 k = GFL_RandomLCAlt(STA_ACT_AUDIENCE_COUNT);
+        for (i = 0; i < STAGE_AUDIENCE_COUNT; i++) {
+            u8 k = GFL_RandomLCAlt(STAGE_AUDIENCE_COUNT);
             u8 type = types[i];
 
             types[i] = types[k];
@@ -136,79 +136,79 @@ static void StaActAudience_InitMembers(StaActAudience *sys, MusicalStageParam *p
             sys->members[index].y = y;
             sys->members[index].type = types[index];
             sys->members[index].timer = GFL_RandomLCAlt(60) + 1;
-            sys->members[index].target = STA_ACT_AUDIENCE_NONE;
+            sys->members[index].target = STAGE_AUDIENCE_NONE;
             if (i < 2) {
-                StaActAudience_DrawMember(sys, &sys->members[index], STA_ACT_AUDIENCE_LOOK_RIGHT);
+                StageAudience_DrawMember(sys, &sys->members[index], STAGE_AUDIENCE_LOOK_RIGHT);
             } else if (i < 4) {
-                StaActAudience_DrawMember(sys, &sys->members[index], STA_ACT_AUDIENCE_LOOK_RIGHT_A_LITTLE);
+                StageAudience_DrawMember(sys, &sys->members[index], STAGE_AUDIENCE_LOOK_RIGHT_A_LITTLE);
             } else if (i < 6) {
-                StaActAudience_DrawMember(sys, &sys->members[index], STA_ACT_AUDIENCE_LOOK_LEFT_A_LITTLE);
+                StageAudience_DrawMember(sys, &sys->members[index], STAGE_AUDIENCE_LOOK_LEFT_A_LITTLE);
             } else {
-                StaActAudience_DrawMember(sys, &sys->members[index], STA_ACT_AUDIENCE_LOOK_LEFT);
+                StageAudience_DrawMember(sys, &sys->members[index], STAGE_AUDIENCE_LOOK_LEFT);
             }
         }
     }
 }
 
-static void StaActAudience_TermMembers(StaActAudience *sys) {
+static void StageAudience_TermMembers(StaActAudience *sys) {
 }
 
-static void StaActAudience_UpdateMembers(StaActAudience *sys) {
+static void StageAudience_UpdateMembers(StaActAudience *sys) {
     u8 i;
 
-    for (i = 0; i < STA_ACT_AUDIENCE_COUNT; i++) {
-        StaActAudience_UpdateMember(sys, &sys->members[i]);
+    for (i = 0; i < STAGE_AUDIENCE_COUNT; i++) {
+        StageAudience_UpdateMember(sys, &sys->members[i]);
     }
 }
 
-static void StaActAudience_UpdateMember(StaActAudience *sys, StaActAudienceMember *member) {
+static void StageAudience_UpdateMember(StaActAudience *sys, StageAudienceMember *member) {
     if (member->timer != 0) {
         member->timer--;
     }
     if (member->timer == 0) {
-        if (member->target == STA_ACT_AUDIENCE_NONE && sys->lookTarget == STA_ACT_AUDIENCE_NONE) {
+        if (member->target == STAGE_AUDIENCE_NONE && sys->lookTarget == STAGE_AUDIENCE_NONE) {
             member->hidden = 0xffff;
             if (member->x < 2) {
-                StaActAudience_DrawMember(sys, member, STA_ACT_AUDIENCE_LOOK_RIGHT);
+                StageAudience_DrawMember(sys, member, STAGE_AUDIENCE_LOOK_RIGHT);
             } else if (member->x < 4) {
-                StaActAudience_DrawMember(sys, member, STA_ACT_AUDIENCE_LOOK_RIGHT_A_LITTLE);
+                StageAudience_DrawMember(sys, member, STAGE_AUDIENCE_LOOK_RIGHT_A_LITTLE);
             } else if (member->x < 6) {
-                StaActAudience_DrawMember(sys, member, STA_ACT_AUDIENCE_LOOK_LEFT_A_LITTLE);
+                StageAudience_DrawMember(sys, member, STAGE_AUDIENCE_LOOK_LEFT_A_LITTLE);
             } else {
-                StaActAudience_DrawMember(sys, member, STA_ACT_AUDIENCE_LOOK_LEFT);
+                StageAudience_DrawMember(sys, member, STAGE_AUDIENCE_LOOK_LEFT);
             }
         } else {
             u16 memberX;
             s16 dx;
             VecFx32 pos;
 
-            StaActing_GetScrollOffset(sys->stage);
+            StageActing_GetScrollOffset(sys->stage);
             memberX = (member->x * 32 - 64) * 4 / 3;
-            if (member->target != STA_ACT_AUDIENCE_NONE) {
-                StaActPokeSys *pokeSys = StaActing_GetPokeSys(sys->stage);
+            if (member->target != STAGE_AUDIENCE_NONE) {
+                StaActPokeSys *pokeSys = StageActing_GetPokemonSystem(sys->stage);
 
-                StaActPoke_GetPosition(pokeSys, StaActing_GetPoke(sys->stage, member->target), &pos);
+                StagePokemon_GetPosition(pokeSys, StageActing_GetPokemon(sys->stage, member->target), &pos);
             } else {
-                StaActLightSys *lightSys = StaActing_GetLightSys(sys->stage);
+                StaActLightSys *lightSystem = StageActing_GetLightSystem(sys->stage);
 
-                StaActLight_GetPosition(lightSys, StaActing_GetLight(sys->stage, sys->lookTarget), &pos);
+                StageLight_GetPosition(lightSystem, StageActing_GetLight(sys->stage, sys->lookTarget), &pos);
             }
             dx = FX_FX32_TO_F32(pos.x) - memberX;
             if (dx < -64) {
-                StaActAudience_DrawMember(sys, member, STA_ACT_AUDIENCE_LOOK_LEFT);
+                StageAudience_DrawMember(sys, member, STAGE_AUDIENCE_LOOK_LEFT);
             } else if (dx > 64) {
-                StaActAudience_DrawMember(sys, member, STA_ACT_AUDIENCE_LOOK_RIGHT);
+                StageAudience_DrawMember(sys, member, STAGE_AUDIENCE_LOOK_RIGHT);
             } else if (dx < 0) {
-                StaActAudience_DrawMember(sys, member, STA_ACT_AUDIENCE_LOOK_LEFT_A_LITTLE);
+                StageAudience_DrawMember(sys, member, STAGE_AUDIENCE_LOOK_LEFT_A_LITTLE);
             } else {
-                StaActAudience_DrawMember(sys, member, STA_ACT_AUDIENCE_LOOK_RIGHT_A_LITTLE);
+                StageAudience_DrawMember(sys, member, STAGE_AUDIENCE_LOOK_RIGHT_A_LITTLE);
             }
         }
         member->timer = GFL_RandomLCAlt(60) + 1;
     }
 }
 
-static void StaActAudience_DrawMember(StaActAudience *sys, StaActAudienceMember *member, u8 look) {
+static void StageAudience_DrawMember(StaActAudience *sys, StageAudienceMember *member, u8 look) {
     u16 base;
     BOOL flip = FALSE;
     u8 x;
@@ -216,25 +216,25 @@ static void StaActAudience_DrawMember(StaActAudience *sys, StaActAudienceMember 
     u8 col;
 
     switch (look) {
-    case STA_ACT_AUDIENCE_LOOK_RIGHT:
+    case STAGE_AUDIENCE_LOOK_RIGHT:
         flip = TRUE;
-        base = STA_ACT_AUDIENCE_CHARS[member->type] + (flip << 10);
+        base = STAGE_AUDIENCE_CHARS[member->type] + (flip << 10);
         break;
-    case STA_ACT_AUDIENCE_LOOK_RIGHT_A_LITTLE:
+    case STAGE_AUDIENCE_LOOK_RIGHT_A_LITTLE:
         flip = TRUE;
-        base = STA_ACT_AUDIENCE_CHARS[member->type] + 0x404;
+        base = STAGE_AUDIENCE_CHARS[member->type] + 0x404;
         break;
-    case STA_ACT_AUDIENCE_LOOK_LEFT_A_LITTLE:
-        base = STA_ACT_AUDIENCE_CHARS[member->type] + 4;
+    case STAGE_AUDIENCE_LOOK_LEFT_A_LITTLE:
+        base = STAGE_AUDIENCE_CHARS[member->type] + 4;
         break;
-    case STA_ACT_AUDIENCE_LOOK_LEFT:
-        base = STA_ACT_AUDIENCE_CHARS[member->type];
+    case STAGE_AUDIENCE_LOOK_LEFT:
+        base = STAGE_AUDIENCE_CHARS[member->type];
         break;
     }
     for (y = 0; y < 4; y++) {
         for (x = 0; x < 4; x++) {
             if (flip == TRUE) {
-                col = STA_ACT_AUDIENCE_LAST_COLUMN[0] - x + member->x * 4;
+                col = STAGE_AUDIENCE_LAST_COLUMN[0] - x + member->x * 4;
             } else {
                 col = x + member->x * 4;
             }
@@ -246,7 +246,7 @@ static void StaActAudience_DrawMember(StaActAudience *sys, StaActAudienceMember 
     GFL_BGSysQueueScrLoad(6);
 }
 
-static void StaActAudience_SetCheerTargets(StaActAudience *sys) {
+static void StageAudience_SetCheerTargets(StaActAudience *sys) {
     u8 count = 0;
     u8 i;
     u8 targets[4] = { 0, 0, 0, 0 };
@@ -258,35 +258,35 @@ static void StaActAudience_SetCheerTargets(StaActAudience *sys) {
         }
     }
     if (count == 0) {
-        StaActAudience_ClearTargets(sys);
+        StageAudience_ClearTargets(sys);
         return;
     }
-    for (i = 0; i < STA_ACT_AUDIENCE_COUNT; i++) {
+    for (i = 0; i < STAGE_AUDIENCE_COUNT; i++) {
         sys->members[i].timer = GFL_RandomLCAlt(60) + 1;
         sys->members[i].target = targets[GFL_RandomLCAlt(count)];
     }
 }
 
-static void StaActAudience_ClearTargets(StaActAudience *sys) {
+static void StageAudience_ClearTargets(StaActAudience *sys) {
     u8 i;
 
-    for (i = 0; i < STA_ACT_AUDIENCE_COUNT; i++) {
+    for (i = 0; i < STAGE_AUDIENCE_COUNT; i++) {
         sys->members[i].timer = GFL_RandomLCAlt(60) + 1;
-        sys->members[i].target = STA_ACT_AUDIENCE_NONE;
+        sys->members[i].target = STAGE_AUDIENCE_NONE;
     }
 }
 
-void StaActAudience_SetCheerPoke(StaActAudience *sys, u8 pos, BOOL cheer) {
+void StageAudience_SetCheerPokemon(StaActAudience *sys, u8 pos, BOOL cheer) {
     sys->cheer[pos] = cheer;
     sys->refresh = TRUE;
 }
 
-void StaActAudience_SetLookLight(StaActAudience *sys, u8 light) {
+void StageAudience_SetLookLight(StaActAudience *sys, u8 light) {
     sys->lookTarget = light;
     sys->refresh = TRUE;
 }
 
-void StaActAudience_SetScrollOffset(StaActAudience *sys, int scroll) {
+void StageAudience_SetScrollOffset(StaActAudience *sys, int scroll) {
     u16 bgX = scroll * 128 / 256 + 64;
 
     GFL_BGSysMoveBG(4, BG_MOVE_SET_X, bgX);

@@ -46,44 +46,44 @@
 #include "system/ui/ui_wipe.h"
 
 // Print through the immediate queue instead of a timed stream
-#define STA_ACTING_PRINT_NOW 0xff
+#define STAGE_ACTING_PRINT_NOW 0xff
 
 // Overlay 209's sta_acting.c: the musical's stage. It plays the program's scripts with the Pokémon, the background,
 // the objects, the effects, the lights and the audience, follows the Pokémon in the limelight, and runs the props
 // the Pokémon use, the player's from the buttons and the others' at random or over the connection
 
 // The Pokémon in the limelight and the light the stage follows, when there is none
-#define STA_ACTING_NO_POKE 4
-#define STA_ACTING_NO_LIGHT 4
+#define STAGE_ACTING_NO_POKEMON 4
+#define STAGE_ACTING_NO_LIGHT 4
 
 // What the communication reports when a Pokémon uses no prop
-#define STA_ACTING_EQUIP_NONE 10
+#define STAGE_ACTING_EQUIP_NONE 10
 
 // MusicalPoke.handPropUse of a Pokémon that uses a hand prop when it appeals, and at random, often or now and then;
 // smaller values are the frame to use it on
 enum {
-    STA_ACTING_USE_ON_APPEAL = 0xfffd,
-    STA_ACTING_USE_SOMETIMES,
-    STA_ACTING_USE_OFTEN,
+    STAGE_ACTING_USE_ON_APPEAL = 0xfffd,
+    STAGE_ACTING_USE_SOMETIMES,
+    STAGE_ACTING_USE_OFTEN,
 };
 
 // How far the stage scrolls, and the curtain opens
-#define STA_ACTING_SCROLL_MAX 256
-#define STA_ACTING_CURTAIN_OPEN 0xe0
+#define STAGE_ACTING_SCROLL_MAX 256
+#define STAGE_ACTING_CURTAIN_OPEN 0xe0
 
 // The frames a Pokémon stays in the limelight after it uses a prop
-#define STA_ACTING_LIGHT_UP_FRAMES 180
+#define STAGE_ACTING_LIGHT_UP_FRAMES 180
 
 enum {
-    STA_ACTING_SEQ_FADE_IN,
-    STA_ACTING_SEQ_WAIT_FADE_IN,
-    STA_ACTING_SEQ_FADE_OUT,
-    STA_ACTING_SEQ_WAIT_FADE_OUT,
-    STA_ACTING_SEQ_WAIT,
-    STA_ACTING_SEQ_START,
-    STA_ACTING_SEQ_PLAY,
-    STA_ACTING_SEQ_SYNC,
-    STA_ACTING_SEQ_END = 0xff,
+    STAGE_ACTING_SEQUENCE_FADE_IN,
+    STAGE_ACTING_SEQUENCE_WAIT_FADE_IN,
+    STAGE_ACTING_SEQUENCE_FADE_OUT,
+    STAGE_ACTING_SEQUENCE_WAIT_FADE_OUT,
+    STAGE_ACTING_SEQUENCE_WAIT,
+    STAGE_ACTING_SEQUENCE_START,
+    STAGE_ACTING_SEQUENCE_PLAY,
+    STAGE_ACTING_SEQUENCE_SYNC,
+    STAGE_ACTING_SEQUENCE_END = 0xff,
 };
 
 struct StaActing {
@@ -101,25 +101,25 @@ struct StaActing {
     ArcTool *arc;
     u32 seq;
     TCB *vblankTcb;
-    BOOL strmPlaying;
-    BOOL seqPlaying;
+    BOOL streamPlaying;
+    BOOL sequencePlaying;
     BOOL bgmPlaying;
     MusicalStageParam *param;
-    MusPokeDrawSys *pokeDraw;
+    MusPokeDrawSys *pokemonDraw;
     MusItemDrawSys *itemDraw;
     StaActBg *bg;
     StaActPokeSys *pokeSys;
     StaActPoke *pokes[4];
     StaActObjSys *objSys;
-    StaActObj *objs[5];
-    StaActEffectSys *effectSys;
+    StageObj *objs[5];
+    StaActEffectSys *effectSystem;
     StaActEffect *effects[8];
-    StaActLightSys *lightSys;
+    StaActLightSys *lightSystem;
     StaActLight *lights[4];
     StaActButton *button;
     G3DCamera *camera;
     BillboardActorScene *billboardActor;
-    StaActScriptSys *scriptSys;
+    StaActScriptSys *scriptSystem;
     u32 *script;
     StaActAudience *audience;
     StaActEffect *appealEffect;
@@ -136,9 +136,9 @@ struct StaActing {
     PrintQueue *printQueue;
     // Whether the audience is to look again at what is happening
     BOOL audienceRefresh;
-    u8 audienceFocusPos;
+    u8 audienceFocusPosition;
     // The Pokémon or the light the stage and the audience follow
-    u8 followPos;
+    u8 followPosition;
     u8 followLight;
     // How many Pokémon have more points than each
     u8 ranks[4];
@@ -147,7 +147,7 @@ struct StaActing {
     BOOL useRequest[4];
     u32 useEquip[4];
     // The Pokémon in the limelight after it used a prop, which one, for how long, and whether it scores then
-    u8 lightUpPos;
+    u8 lightUpPosition;
     u8 lightUpEquip;
     u16 lightUpTimer;
     BOOL lightUpScores;
@@ -173,48 +173,48 @@ struct StaActing {
     u32 lastVBlankCount;
 };
 
-static void StaActing_VBlank(TCB *tcb, void *work);
-static void StaActing_InitGraphics(StaActing *stage);
-static void StaActing_InitBg(StaActing *stage);
-static void StaActing_LoadBg(StaActing *stage, u32 unused);
-static void StaActing_InitBG(const BGSetup *setup, u8 bg, u8 mode);
-static void StaActing_InitPoke(StaActing *stage);
-static void StaActing_InitObj(StaActing *stage);
-static void StaActing_InitEffect(StaActing *stage);
-static void StaActing_UpdateScroll(StaActing *stage);
-static void StaActing_StartScripts(StaActing *stage);
-static void StaActing_UpdatePalette(StaActing *stage);
-static void StaActing_InitMessage(StaActing *stage);
-static void StaActing_UpdateMessage(StaActing *stage);
-static void StaActing_UpdateAudience(StaActing *stage);
-static void StaActing_UpdateRanks(StaActing *stage);
-static void StaActing_RequestItemUse(StaActing *stage, u8 pos, u32 equip);
-static BOOL StaActing_IsPokeUsingItem(StaActing *stage, u8 pos);
-static void StaActing_UpdateItemUse(StaActing *stage);
-static u32 StaActing_ScoreItem(StaActing *stage, u8 pos, u8 equip);
-static void StaActing_UpdateNpcItemUse(StaActing *stage);
-static void StaActing_InitAppealEffect(StaActing *stage);
-static void StaActing_TermAppealEffect(StaActing *stage);
-static void StaActing_DrawDebug(StaActing *stage);
+static void StageActing_VBlank(TCB *tcb, void *work);
+static void StageActing_InitGraphics(StaActing *stage);
+static void StageActing_InitBg(StaActing *stage);
+static void StageActing_LoadBg(StaActing *stage, u32 unused);
+static void StageActing_InitBG(const BGSetup *setup, u8 bg, u8 mode);
+static void StageActing_InitPokemon(StaActing *stage);
+static void StageActing_InitObj(StaActing *stage);
+static void StageActing_InitEffect(StaActing *stage);
+static void StageActing_UpdateScroll(StaActing *stage);
+static void StageActing_StartScripts(StaActing *stage);
+static void StageActing_UpdatePalette(StaActing *stage);
+static void StageActing_InitMessage(StaActing *stage);
+static void StageActing_UpdateMessage(StaActing *stage);
+static void StageActing_UpdateAudience(StaActing *stage);
+static void StageActing_UpdateRanks(StaActing *stage);
+static void StageActing_RequestItemUse(StaActing *stage, u8 pos, u32 equip);
+static BOOL StageActing_IsPokemonUsingItem(StaActing *stage, u8 pos);
+static void StageActing_UpdateItemUse(StaActing *stage);
+static u32 StageActing_ScoreItem(StaActing *stage, u8 pos, u8 equip);
+static void StageActing_UpdateNpcItemUse(StaActing *stage);
+static void StageActing_InitAppealEffect(StaActing *stage);
+static void StageActing_TermAppealEffect(StaActing *stage);
+static void StageActing_DrawDebug(StaActing *stage);
 
-// Read by StaActing_Main, which runs no script while it is set; nothing sets it
-static BOOL sStaActingPause;
+// Read by StageActing_Main, which runs no script while it is set; nothing sets it
+static BOOL sStageActingPause;
 
-static const BGSysVRAMConfig STA_ACTING_VRAM_CONFIG = {
+static const BGSysVRAMConfig STAGE_ACTING_VRAM_CONFIG = {
     GX_VRAM_BG_128_D,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_16_F,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_01_AB, GX_VRAM_TEXPLTT_0123_E,  GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static const VecFx32 STA_ACTING_CAMERA_UP = { 0, FX32_ONE, 0 };
-static const VecFx32 STA_ACTING_CAMERA_TARGET = { 0, 0, 0 };
-static const VecFx32 STA_ACTING_CAMERA_POS = { 0, 0, FX32_CONST(301) };
+static const VecFx32 STAGE_ACTING_CAMERA_UP = { 0, FX32_ONE, 0 };
+static const VecFx32 STAGE_ACTING_CAMERA_TARGET = { 0, 0, 0 };
+static const VecFx32 STAGE_ACTING_CAMERA_POSITION = { 0, 0, FX32_CONST(301) };
 
-static const GXRgb STA_ACTING_EDGE_COLORS[8] = { 0 };
+static const GXRgb STAGE_ACTING_EDGE_COLORS[8] = { 0 };
 
-static const BGSysLCDConfig STA_ACTING_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const BGSysLCDConfig STAGE_ACTING_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
-static const BGSetup STA_ACTING_BG5_SETUP = {
+static const BGSetup STAGE_ACTING_BG5_SETUP = {
     0,
     0,
     0x1000,
@@ -230,7 +230,7 @@ static const BGSetup STA_ACTING_BG5_SETUP = {
     FALSE,
 };
 
-static const BGSetup STA_ACTING_BG6_SETUP = {
+static const BGSetup STAGE_ACTING_BG6_SETUP = {
     0,
     0,
     0x1000,
@@ -246,7 +246,7 @@ static const BGSetup STA_ACTING_BG6_SETUP = {
     FALSE,
 };
 
-static const BGSetup STA_ACTING_BG4_SETUP = {
+static const BGSetup STAGE_ACTING_BG4_SETUP = {
     0,
     0,
     0x1000,
@@ -262,7 +262,7 @@ static const BGSetup STA_ACTING_BG4_SETUP = {
     FALSE,
 };
 
-static const BGSetup STA_ACTING_BG7_SETUP = {
+static const BGSetup STAGE_ACTING_BG7_SETUP = {
     0,
     0,
     0x800,
@@ -278,7 +278,7 @@ static const BGSetup STA_ACTING_BG7_SETUP = {
     FALSE,
 };
 
-static const BGSetup STA_ACTING_BG1_SETUP = {
+static const BGSetup STAGE_ACTING_BG1_SETUP = {
     0,
     0,
     0x800,
@@ -294,7 +294,7 @@ static const BGSetup STA_ACTING_BG1_SETUP = {
     FALSE,
 };
 
-static const BGSetup STA_ACTING_BG2_SETUP = {
+static const BGSetup STAGE_ACTING_BG2_SETUP = {
     0,
     0,
     0x2000,
@@ -310,7 +310,7 @@ static const BGSetup STA_ACTING_BG2_SETUP = {
     FALSE,
 };
 
-static const BGSetup STA_ACTING_BG3_SETUP = {
+static const BGSetup STAGE_ACTING_BG3_SETUP = {
     0,
     0,
     0x1000,
@@ -326,7 +326,7 @@ static const BGSetup STA_ACTING_BG3_SETUP = {
     FALSE,
 };
 
-StaActing *StaActing_Init(MusicalStageParam *param, HeapID heapId) {
+StaActing *StageActing_Init(MusicalStageParam *param, HeapID heapId) {
     u8 i;
     StaActing *stage = GFL_HeapAllocate(heapId, sizeof(StaActing), TRUE, "sta_acting.c", 282);
 
@@ -337,18 +337,18 @@ StaActing *StaActing_Init(MusicalStageParam *param, HeapID heapId) {
     stage->scrollTarget = 128;
     stage->curtainOffset = 0;
     stage->script = NULL;
-    stage->seq = STA_ACTING_SEQ_FADE_IN;
+    stage->seq = STAGE_ACTING_SEQUENCE_FADE_IN;
     stage->abortRequested = 0;
     stage->curtainClosed = TRUE;
     stage->scriptScroll = FALSE;
     stage->scrollFixed = FALSE;
-    stage->strmPlaying = FALSE;
-    stage->seqPlaying = FALSE;
+    stage->streamPlaying = FALSE;
+    stage->sequencePlaying = FALSE;
     stage->bgmPlaying = FALSE;
-    stage->vblankTcb = GFL_VBlankTCBAdd(StaActing_VBlank, stage, 64);
+    stage->vblankTcb = GFL_VBlankTCBAdd(StageActing_VBlank, stage, 64);
     if (stage->param->comm == NULL) {
         for (i = 0; i < 4; i++) {
-            if (stage->param->pokes[i]->owner == MUSICAL_POKE_OWNER_EVENT) {
+            if (stage->param->pokes[i]->owner == MUSICAL_POKEMON_OWNER_EVENT) {
                 stage->playerPos = i;
                 break;
             }
@@ -357,17 +357,17 @@ StaActing *StaActing_Init(MusicalStageParam *param, HeapID heapId) {
             stage->playerPos = 1;
         }
     } else {
-        stage->playerPos = MusComm_GetSelfPos(stage->param->comm);
+        stage->playerPos = MusicalComm_GetSelfPosition(stage->param->comm);
     }
     for (i = 0; i < 4; i++) {
         stage->bonusPoints[i] = 0;
     }
-    StaActing_UpdateRanks(stage);
+    StageActing_UpdateRanks(stage);
     stage->audienceRefresh = TRUE;
-    stage->audienceFocusPos = STA_ACTING_NO_POKE;
-    stage->followPos = STA_ACTING_NO_POKE;
-    stage->followLight = STA_ACTING_NO_LIGHT;
-    stage->lightUpPos = STA_ACTING_NO_POKE;
+    stage->audienceFocusPosition = STAGE_ACTING_NO_POKEMON;
+    stage->followPosition = STAGE_ACTING_NO_POKEMON;
+    stage->followLight = STAGE_ACTING_NO_LIGHT;
+    stage->lightUpPosition = STAGE_ACTING_NO_POKEMON;
     stage->lightUpTimer = 0;
     stage->commSendPending = FALSE;
     stage->paletteAnimPhase = 0;
@@ -378,19 +378,19 @@ StaActing *StaActing_Init(MusicalStageParam *param, HeapID heapId) {
         stage->handPropUsed[i][1] = FALSE;
     }
     stage->arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL, stage->heapId);
-    StaActing_InitGraphics(stage);
-    StaActing_InitBg(stage);
-    StaActing_InitMessage(stage);
-    StaActing_InitPoke(stage);
-    StaActing_InitObj(stage);
-    StaActing_InitEffect(stage);
-    stage->lightSys = StaActLight_InitSystem(stage->heapId, stage);
-    stage->audience = StaActAudience_InitSystem(stage->heapId, stage, stage->param);
-    stage->button = StaActButton_InitSystem(stage->heapId, stage, stage->param->pokes[stage->playerPos]);
-    stage->scriptSys = StaActScript_InitSystem(stage->heapId, stage);
-    StaActing_InitAppealEffect(stage);
+    StageActing_InitGraphics(stage);
+    StageActing_InitBg(stage);
+    StageActing_InitMessage(stage);
+    StageActing_InitPokemon(stage);
+    StageActing_InitObj(stage);
+    StageActing_InitEffect(stage);
+    stage->lightSystem = StageLight_InitSystem(stage->heapId, stage);
+    stage->audience = StageAudience_InitSystem(stage->heapId, stage, stage->param);
+    stage->button = StageButton_InitSystem(stage->heapId, stage, stage->param->pokes[stage->playerPos]);
+    stage->scriptSystem = StageScript_InitSystem(stage->heapId, stage);
+    StageActing_InitAppealEffect(stage);
     GFL_NetSetIconScreen(FALSE, stage->heapId);
-    StaActing_LoadBg(stage, 0);
+    StageActing_LoadBg(stage, 0);
     stage->sound[MUSICAL_SOUND_SEQUENCE] = stage->param->ov210->sound[MUSICAL_SOUND_SEQUENCE];
     stage->sound[MUSICAL_SOUND_BANK] = stage->param->ov210->sound[MUSICAL_SOUND_BANK];
     stage->sound[MUSICAL_SOUND_WAVE_ARCHIVE] = stage->param->ov210->sound[MUSICAL_SOUND_WAVE_ARCHIVE];
@@ -398,22 +398,22 @@ StaActing *StaActing_Init(MusicalStageParam *param, HeapID heapId) {
     return stage;
 }
 
-void StaActing_Term(StaActing *stage) {
+void StageActing_Term(StaActing *stage) {
     if (stage->bgmPlaying == TRUE) {
         GFL_SndBGMStopImmediate();
     }
-    if (stage->seqPlaying == TRUE) {
+    if (stage->sequencePlaying == TRUE) {
         GFL_SndBGMStopSeq();
     }
-    if (stage->strmPlaying == TRUE) {
+    if (stage->streamPlaying == TRUE) {
         GFL_SndBGMClearLoadedData();
     }
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 0, 31, 31);
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
-    StaActing_TermAppealEffect(stage);
-    StaActScript_TermSystem(stage->scriptSys);
+    StageActing_TermAppealEffect(stage);
+    StageScript_TermSystem(stage->scriptSystem);
     if (stage->msgStr != NULL) {
         GFL_StrBufFree(stage->msgStr);
     }
@@ -423,14 +423,14 @@ void StaActing_Term(StaActing *stage) {
     BmpWin_Free(stage->msgWin);
     GFL_FontFree(stage->font);
     GFL_TCBExMgrFree(stage->tcbExMgr);
-    StaActButton_TermSystem(stage->button);
-    StaActAudience_TermSystem(stage->audience);
-    StaActBg_TermSystem(stage->bg);
-    StaActLight_TermSystem(stage->lightSys);
-    StaActEffect_TermSystem(stage->effectSys);
-    StaActObj_TermSystem(stage->objSys);
-    StaActPoke_TermSystem(stage->pokeSys);
-    MusPokeDraw_TermSystem(stage->pokeDraw);
+    StageButton_TermSystem(stage->button);
+    StageAudience_TermSystem(stage->audience);
+    StageBg_TermSystem(stage->bg);
+    StageLight_TermSystem(stage->lightSystem);
+    StageEffect_TermSystem(stage->effectSystem);
+    StageObj_TermSystem(stage->objSys);
+    StagePokemon_TermSystem(stage->pokeSys);
+    MusPokeDraw_TermSystem(stage->pokemonDraw);
     MusItemDraw_TermSystem(stage->itemDraw);
     ClActSys_Delete();
     BillboardActorScene_Delete(stage->billboardActor);
@@ -450,106 +450,106 @@ void StaActing_Term(StaActing *stage) {
 }
 
 // TRUE once the stage has faded out at the end
-BOOL StaActing_Main(StaActing *stage) {
+BOOL StageActing_Main(StaActing *stage) {
     u32 vblankCount = OS_GetVBlankCount();
 
     stage->updateCount = vblankCount - stage->lastVBlankCount;
     stage->lastVBlankCount = vblankCount;
     switch (stage->seq) {
-    case STA_ACTING_SEQ_FADE_IN:
+    case STAGE_ACTING_SEQUENCE_FADE_IN:
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, stage->heapId);
-        stage->seq = STA_ACTING_SEQ_WAIT_FADE_IN;
+        stage->seq = STAGE_ACTING_SEQUENCE_WAIT_FADE_IN;
         break;
-    case STA_ACTING_SEQ_WAIT_FADE_IN:
+    case STAGE_ACTING_SEQUENCE_WAIT_FADE_IN:
         if (GFL_WipeIsFinished() == TRUE) {
             if (stage->param->comm != NULL) {
-                stage->seq = STA_ACTING_SEQ_SYNC;
+                stage->seq = STAGE_ACTING_SEQUENCE_SYNC;
                 MusComm_SendTiming(stage->param->comm, 200);
             } else {
-                stage->seq = STA_ACTING_SEQ_WAIT;
+                stage->seq = STAGE_ACTING_SEQUENCE_WAIT;
             }
         }
         break;
-    case STA_ACTING_SEQ_FADE_OUT:
+    case STAGE_ACTING_SEQUENCE_FADE_OUT:
         if (GFL_SndPlayerIsActiveAny() == FALSE) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, stage->heapId);
-            stage->seq = STA_ACTING_SEQ_WAIT_FADE_OUT;
+            stage->seq = STAGE_ACTING_SEQUENCE_WAIT_FADE_OUT;
         }
         break;
-    case STA_ACTING_SEQ_WAIT_FADE_OUT:
+    case STAGE_ACTING_SEQUENCE_WAIT_FADE_OUT:
         if (GFL_WipeIsFinished() == TRUE) {
             return TRUE;
         }
         break;
-    case STA_ACTING_SEQ_WAIT:
+    case STAGE_ACTING_SEQUENCE_WAIT:
         if (stage->waitCount++ >= 60) {
-            stage->seq = STA_ACTING_SEQ_START;
+            stage->seq = STAGE_ACTING_SEQUENCE_START;
         }
         break;
-    case STA_ACTING_SEQ_START:
+    case STAGE_ACTING_SEQUENCE_START:
         if (stage->abortRequested == 0) {
             stage->script = stage->param->ov210->script;
-            StaActing_StartScripts(stage);
-            stage->seq = STA_ACTING_SEQ_PLAY;
+            StageActing_StartScripts(stage);
+            stage->seq = STAGE_ACTING_SEQUENCE_PLAY;
         }
         break;
-    case STA_ACTING_SEQ_PLAY:
-        if (StaActScript_GetScriptNum(stage->scriptSys) == 0) {
+    case STAGE_ACTING_SEQUENCE_PLAY:
+        if (StageScript_GetScriptNumber(stage->scriptSystem) == 0) {
             stage->script = NULL;
             if (stage->abortRequested == 0) {
-                stage->seq = STA_ACTING_SEQ_FADE_OUT;
+                stage->seq = STAGE_ACTING_SEQUENCE_FADE_OUT;
             } else {
-                stage->seq = STA_ACTING_SEQ_END;
+                stage->seq = STAGE_ACTING_SEQUENCE_END;
             }
         }
         break;
-    case STA_ACTING_SEQ_SYNC:
+    case STAGE_ACTING_SEQUENCE_SYNC:
         if (MusComm_IsTimingReached(stage->param->comm, 200) == TRUE) {
-            stage->seq = STA_ACTING_SEQ_WAIT;
+            stage->seq = STAGE_ACTING_SEQUENCE_WAIT;
         }
         break;
     }
-    StaActing_UpdateScroll(stage);
-    StaActButton_UpdateSystem(stage->button);
-    StaActing_UpdateItemUse(stage);
-    if (sStaActingPause == FALSE) {
-        StaActScript_UpdateSystem(stage->scriptSys);
+    StageActing_UpdateScroll(stage);
+    StageButton_UpdateSystem(stage->button);
+    StageActing_UpdateItemUse(stage);
+    if (sStageActingPause == FALSE) {
+        StageScript_UpdateSystem(stage->scriptSystem);
     }
-    StaActBg_UpdateSystem(stage->bg);
-    StaActPoke_UpdateSystem(stage->pokeSys);
-    StaActObj_UpdateSystem(stage->objSys);
-    StaActEffect_UpdateSystem(stage->effectSys);
-    StaActing_UpdateMessage(stage);
-    MusPokeDraw_UpdateSystem(stage->pokeDraw);
-    StaActLight_UpdateSystem(stage->lightSys);
-    StaActing_UpdateAudience(stage);
-    StaActAudience_UpdateSystem(stage->audience);
-    StaActing_UpdatePalette(stage);
+    StageBg_UpdateSystem(stage->bg);
+    StagePokemon_UpdateSystem(stage->pokeSys);
+    StageObj_UpdateSystem(stage->objSys);
+    StageEffect_UpdateSystem(stage->effectSystem);
+    StageActing_UpdateMessage(stage);
+    MusPokeDraw_UpdateSystem(stage->pokemonDraw);
+    StageLight_UpdateSystem(stage->lightSystem);
+    StageActing_UpdateAudience(stage);
+    StageAudience_UpdateSystem(stage->audience);
+    StageActing_UpdatePalette(stage);
     GFL_G3DSysReset();
     GFL_G3DSysMtxViewFlush();
-    StaActLight_DrawSystem(stage->lightSys);
-    StaActPoke_DrawSystem(stage->pokeSys);
-    MusPokeDraw_DrawSystem(stage->pokeDraw);
-    StaActPoke_UpdateSystem_Item(stage->pokeSys);
-    StaActBg_DrawSystem(stage->bg);
+    StageLight_DrawSystem(stage->lightSystem);
+    StagePokemon_DrawSystem(stage->pokeSys);
+    MusPokeDraw_DrawSystem(stage->pokemonDraw);
+    StagePokemon_UpdateSystem_Item(stage->pokeSys);
+    StageBg_DrawSystem(stage->bg);
     BillboardActorScene_Draw(stage->billboardActor, stage->camera, NULL);
-    StaActEffect_DrawSystem(stage->effectSys);
-    StaActing_DrawDebug(stage);
+    StageEffect_DrawSystem(stage->effectSystem);
+    StageActing_DrawDebug(stage);
     GFL_G3DSysReqSwapBuffers();
     ClActSys_Draw();
-    if (stage->param->comm != NULL && stage->seq != STA_ACTING_SEQ_FADE_IN &&
-        stage->seq != STA_ACTING_SEQ_WAIT_FADE_IN && stage->seq != STA_ACTING_SEQ_FADE_OUT &&
-        stage->seq != STA_ACTING_SEQ_WAIT_FADE_OUT && GFL_NetErrCheck() != FALSE) {
-        stage->seq = STA_ACTING_SEQ_FADE_OUT;
+    if (stage->param->comm != NULL && stage->seq != STAGE_ACTING_SEQUENCE_FADE_IN &&
+        stage->seq != STAGE_ACTING_SEQUENCE_WAIT_FADE_IN && stage->seq != STAGE_ACTING_SEQUENCE_FADE_OUT &&
+        stage->seq != STAGE_ACTING_SEQUENCE_WAIT_FADE_OUT && GFL_NetErrCheck() != FALSE) {
+        stage->seq = STAGE_ACTING_SEQUENCE_FADE_OUT;
     }
     return FALSE;
 }
 
-static void StaActing_VBlank(TCB *tcb, void *work) {
+static void StageActing_VBlank(TCB *tcb, void *work) {
     ClActSys_VBlank();
 }
 
-static void StaActing_InitGraphics(StaActing *stage) {
+static void StageActing_InitGraphics(StaActing *stage) {
     GFL_BGSysDisableAllA();
     GFL_BGSysDisableAllB();
     GX_SetVisiblePlane(0);
@@ -559,26 +559,26 @@ static void StaActing_InitGraphics(StaActing *stage) {
     Wipe_HideWindows(0);
     Wipe_HideWindows(1);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    GFL_BGSysSetVRAMBanks(&STA_ACTING_VRAM_CONFIG);
+    GFL_BGSysSetVRAMBanks(&STAGE_ACTING_VRAM_CONFIG);
     GFL_BGSysCreate(stage->heapId);
     BmpWin_InitAllocator(stage->heapId);
-    GFL_BGSysSetLCDConfig(&STA_ACTING_LCD_CONFIG);
-    StaActing_InitBG(&STA_ACTING_BG1_SETUP, 1, 0);
-    StaActing_InitBG(&STA_ACTING_BG2_SETUP, 2, 0);
-    StaActing_InitBG(&STA_ACTING_BG3_SETUP, 3, 0);
-    StaActing_InitBG(&STA_ACTING_BG5_SETUP, 5, 0);
-    StaActing_InitBG(&STA_ACTING_BG6_SETUP, 6, 0);
-    StaActing_InitBG(&STA_ACTING_BG4_SETUP, 4, 0);
-    StaActing_InitBG(&STA_ACTING_BG7_SETUP, 7, 0);
+    GFL_BGSysSetLCDConfig(&STAGE_ACTING_LCD_CONFIG);
+    StageActing_InitBG(&STAGE_ACTING_BG1_SETUP, 1, 0);
+    StageActing_InitBG(&STAGE_ACTING_BG2_SETUP, 2, 0);
+    StageActing_InitBG(&STAGE_ACTING_BG3_SETUP, 3, 0);
+    StageActing_InitBG(&STAGE_ACTING_BG5_SETUP, 5, 0);
+    StageActing_InitBG(&STAGE_ACTING_BG6_SETUP, 6, 0);
+    StageActing_InitBG(&STAGE_ACTING_BG4_SETUP, 4, 0);
+    StageActing_InitBG(&STAGE_ACTING_BG7_SETUP, 7, 0);
     GFL_BGSysSetBGEnabled(0, TRUE);
     GFL_G3DSysCreate(FALSE, 2, FALSE, 4, 0, stage->heapId, NULL);
     GFL_BGSysSet3DBGPriority(3);
     GFL_G3DSysSetSwapBufferParams(0, 1);
-    stage->camera =
-        GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(12), 0, 0, FX32_CONST(16), FX32_ONE, FX32_CONST(1000),
-                            0, &STA_ACTING_CAMERA_POS, &STA_ACTING_CAMERA_UP, &STA_ACTING_CAMERA_TARGET, stage->heapId);
+    stage->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(12), 0, 0, FX32_CONST(16), FX32_ONE,
+                                        FX32_CONST(1000), 0, &STAGE_ACTING_CAMERA_POSITION, &STAGE_ACTING_CAMERA_UP,
+                                        &STAGE_ACTING_CAMERA_TARGET, stage->heapId);
     GFL_G3DCameraFlush(stage->camera);
-    G3X_SetEdgeColorTable(STA_ACTING_EDGE_COLORS);
+    G3X_SetEdgeColorTable(STAGE_ACTING_EDGE_COLORS);
     G3X_EdgeMarking(FALSE);
     G3X_AntiAlias(TRUE);
     G3X_AlphaBlend(TRUE);
@@ -590,7 +590,7 @@ static void StaActing_InitGraphics(StaActing *stage) {
         stage->billboardActor = BillboardActorScene_Create(&setup, stage->heapId);
         BillboardActorScene_SetScale(stage->billboardActor, &scale);
     }
-    ClActSys_Create(&gClActSysSetupSplitScreens, &STA_ACTING_VRAM_CONFIG, stage->heapId);
+    ClActSys_Create(&gClActSysSetupSplitScreens, &STAGE_ACTING_VRAM_CONFIG, stage->heapId);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG0, 0, 10);
@@ -599,7 +599,7 @@ static void StaActing_InitGraphics(StaActing *stage) {
     G2_SetWndOutsidePlane(GX_PLANEMASK_ALL, TRUE);
 }
 
-static void StaActing_InitBg(StaActing *stage) {
+static void StageActing_InitBg(StaActing *stage) {
     u16 palette[16];
     u8 i;
 
@@ -631,53 +631,53 @@ static void StaActing_InitBg(StaActing *stage) {
     }
     GFL_BGSysLoadScr(3);
     GFL_BGSysLoadScr(5);
-    stage->bg = StaActBg_InitSystem(stage->heapId, stage);
+    stage->bg = StageBg_InitSystem(stage->heapId, stage);
 }
 
-static void StaActing_LoadBg(StaActing *stage, u32 unused) {
-    StaActBg_LoadBg(stage->bg, MusicalProgram_GetBaseProgramId(stage->param->program));
+static void StageActing_LoadBg(StaActing *stage, u32 unused) {
+    StageBg_LoadBg(stage->bg, MusicalProgram_GetBaseProgramId(stage->param->program));
 }
 
-static void StaActing_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
+static void StageActing_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
     GFL_BGSysCreateBG(bg, setup, mode);
     GFL_BGSysSetBGEnabled(bg, TRUE);
     GFL_BGSysClearBG(bg);
     GFL_BGSysLoadScr(bg);
 }
 
-static void StaActing_InitPoke(StaActing *stage) {
+static void StageActing_InitPokemon(StaActing *stage) {
     VecFx32 pos = { FX32_CONST(256), FX32_CONST(160), FX32_CONST(170) };
     u8 i;
 
-    stage->pokeDraw = MusPokeDraw_InitSystem(stage->heapId);
-    MusPokeDraw_SetTexBase(stage->pokeDraw, 0x20000);
+    stage->pokemonDraw = MusPokeDraw_InitSystem(stage->heapId);
+    MusPokeDraw_SetTexBase(stage->pokemonDraw, 0x20000);
     stage->itemDraw = MusItemDraw_InitSystem(stage->billboardActor, 36, stage->heapId);
     stage->pokeSys =
-        StaActPoke_InitSystem(stage->heapId, stage, stage->pokeDraw, stage->itemDraw, stage->billboardActor);
+        StagePokemon_InitSystem(stage->heapId, stage, stage->pokemonDraw, stage->itemDraw, stage->billboardActor);
     for (i = 0; i < 4; i++) {
         stage->pokes[i] = NULL;
     }
     for (i = 0; i < 4; i++) {
-        stage->pokes[i] = StaActPoke_CreatePoke(stage->pokeSys, stage->param->pokes[i]);
-        StaActPoke_SetPosition(stage->pokeSys, stage->pokes[i], &pos);
+        stage->pokes[i] = StagePokemon_CreatePokemon(stage->pokeSys, stage->param->pokes[i]);
+        StagePokemon_SetPosition(stage->pokeSys, stage->pokes[i], &pos);
         pos.z -= FX32_CONST(30);
     }
 }
 
-static void StaActing_InitObj(StaActing *stage) {
+static void StageActing_InitObj(StaActing *stage) {
     VecFx32 unused = { 0, 0, 0 };
     int i;
 
     for (i = 0; i < 5; i++) {
         stage->objs[i] = NULL;
     }
-    stage->objSys = StaActObj_InitSystem(stage->heapId, stage->billboardActor);
+    stage->objSys = StageObj_InitSystem(stage->heapId, stage->billboardActor);
 }
 
-static void StaActing_InitEffect(StaActing *stage) {
+static void StageActing_InitEffect(StaActing *stage) {
     int i;
 
-    stage->effectSys = StaActEffect_InitSystem(stage->heapId);
+    stage->effectSystem = StageEffect_InitSystem(stage->heapId);
     for (i = 0; i < 8; i++) {
         stage->effects[i] = NULL;
     }
@@ -685,15 +685,15 @@ static void StaActing_InitEffect(StaActing *stage) {
 
 // The stage follows the Pokémon in the limelight, or the player's, or the light the audience looks at, unless a
 // script scrolls it; left and right scroll it by hand
-static void StaActing_UpdateScroll(StaActing *stage) {
+static void StageActing_UpdateScroll(StaActing *stage) {
     s16 target;
     VecFx32 pos;
 
     if (GCTX_HIDGetHeldKeys() & PAD_KEY_RIGHT) {
-        if (stage->scrollTarget + 2 < STA_ACTING_SCROLL_MAX) {
+        if (stage->scrollTarget + 2 < STAGE_ACTING_SCROLL_MAX) {
             stage->scrollTarget += 2;
         } else {
-            stage->scrollTarget = STA_ACTING_SCROLL_MAX;
+            stage->scrollTarget = STAGE_ACTING_SCROLL_MAX;
         }
     }
     if (GCTX_HIDGetHeldKeys() & PAD_KEY_LEFT) {
@@ -705,22 +705,22 @@ static void StaActing_UpdateScroll(StaActing *stage) {
     }
     if (!(GCTX_HIDGetHeldKeys() & (PAD_KEY_RIGHT | PAD_KEY_LEFT)) && stage->scriptScroll == FALSE &&
         stage->scrollFixed == FALSE && stage->curtainClosed == FALSE) {
-        if (stage->followLight == STA_ACTING_NO_LIGHT) {
-            u8 followPos = stage->followPos;
+        if (stage->followLight == STAGE_ACTING_NO_LIGHT) {
+            u8 followPosition = stage->followPosition;
 
-            if (followPos == STA_ACTING_NO_POKE) {
-                followPos = stage->playerPos;
+            if (followPosition == STAGE_ACTING_NO_POKEMON) {
+                followPosition = stage->playerPos;
             }
-            if (stage->pokes[followPos] != NULL) {
-                StaActPoke_GetPosition(stage->pokeSys, stage->pokes[followPos], &pos);
+            if (stage->pokes[followPosition] != NULL) {
+                StagePokemon_GetPosition(stage->pokeSys, stage->pokes[followPosition], &pos);
                 target = FX_FX32_TO_F32(pos.x) - 128.0f;
             }
         } else {
-            StaActLight_GetPosition(stage->lightSys, stage->lights[stage->followLight], &pos);
+            StageLight_GetPosition(stage->lightSystem, stage->lights[stage->followLight], &pos);
             target = FX_FX32_TO_F32(pos.x) - 128.0f;
         }
-        if (target > STA_ACTING_SCROLL_MAX) {
-            target = STA_ACTING_SCROLL_MAX;
+        if (target > STAGE_ACTING_SCROLL_MAX) {
+            target = STAGE_ACTING_SCROLL_MAX;
         } else if (target < 0) {
             target = 0;
         }
@@ -751,54 +751,54 @@ static void StaActing_UpdateScroll(StaActing *stage) {
         GFL_G3DCameraSetLookatTarget(stage->camera, &camTarget);
         GFL_G3DCameraFlush(stage->camera);
         GFL_BGSysMoveBG(2, BG_MOVE_SET_X, stage->scrollOffset);
-        StaActBg_SetScrollOffset(stage->bg, stage->scrollOffset);
-        StaActPoke_SetScrollOffset(stage->pokeSys, stage->scrollOffset);
-        StaActObj_SetScrollOffset(stage->objSys, stage->scrollOffset);
-        StaActAudience_SetScrollOffset(stage->audience, stage->scrollOffset);
+        StageBg_SetScrollOffset(stage->bg, stage->scrollOffset);
+        StagePokemon_SetScrollOffset(stage->pokeSys, stage->scrollOffset);
+        StageObj_SetScrollOffset(stage->objSys, stage->scrollOffset);
+        StageAudience_SetScrollOffset(stage->audience, stage->scrollOffset);
     }
-    if (stage->curtainOffset == STA_ACTING_CURTAIN_OPEN) {
+    if (stage->curtainOffset == STAGE_ACTING_CURTAIN_OPEN) {
         stage->curtainClosed = FALSE;
     }
     GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, stage->curtainOffset);
 }
 
-// Read only by StaActing_GetUnused. Defined after StaActing_UpdateScroll, with STA_ACTING_VRAM_CONFIG first among the
-// tables: one of the orders that lay out the file's data as the original does
-const u32 STA_ACTING_UNUSED = 0x01600002;
+// Read only by StageActing_GetUnused. Defined after StageActing_UpdateScroll, with STAGE_ACTING_VRAM_CONFIG first among
+// the tables: one of the orders that lay out the file's data as the original does
+const u32 STAGE_ACTING_UNUSED = 0x01600002;
 
 // Runs the program's first script, synced with the scripts of the four positions that differ from it
-static void StaActing_StartScripts(StaActing *stage) {
+static void StageActing_StartScripts(StaActing *stage) {
     u8 i;
     u32 *script = stage->script;
     u8 indexes[4] = { 2, 3, 4, 5 };
 
-    StaActScript_CreateScript(stage->scriptSys, (u8 *)script + script[0], TRUE);
+    StageScript_CreateScript(stage->scriptSystem, (u8 *)script + script[0], TRUE);
     for (i = 0; i < 4; i++) {
         if (script[0] != script[indexes[i]]) {
-            StaActScript_CreateScript(stage->scriptSys, (u8 *)stage->script + script[indexes[i]], TRUE);
+            StageScript_CreateScript(stage->scriptSystem, (u8 *)stage->script + script[indexes[i]], TRUE);
         }
     }
 }
 
-void StaActing_StartAppealScript(StaActing *stage, u8 file, u8 pos) {
+void StageActing_StartAppealScript(StaActing *stage, u8 file, u8 pos) {
     u32 *script = GFL_ArcToolReadHeapNewLZ(stage->arc, file + 55, FALSE, stage->heapId);
 
     if (stage->param->pokes[pos]->points >= 70) {
-        StaActScript_CreateScriptFile(stage->scriptSys, script, 0, 1 << pos);
+        StageScript_CreateScriptFile(stage->scriptSystem, script, 0, 1 << pos);
     } else if (stage->param->pokes[pos]->points >= 40) {
-        StaActScript_CreateScriptFile(stage->scriptSys, script, 1, 1 << pos);
+        StageScript_CreateScriptFile(stage->scriptSystem, script, 1, 1 << pos);
     } else {
-        StaActScript_CreateScriptFile(stage->scriptSys, script, 2, 1 << pos);
+        StageScript_CreateScriptFile(stage->scriptSystem, script, 2, 1 << pos);
     }
 }
 
-void StaActing_StartPokeScript(StaActing *stage, u8 file, u8 pokeMask) {
+void StageActing_StartPokemonScript(StaActing *stage, u8 file, u8 pokemonMask) {
     u32 *script = GFL_ArcToolReadHeapNewLZ(stage->arc, file + 75, FALSE, stage->heapId);
 
-    StaActScript_CreateScriptFile(stage->scriptSys, script, 0, pokeMask);
+    StageScript_CreateScriptFile(stage->scriptSystem, script, 0, pokemonMask);
 }
 
-static void StaActing_UpdatePalette(StaActing *stage) {
+static void StageActing_UpdatePalette(StaActing *stage) {
     u8 i;
     fx32 ratio;
 
@@ -819,13 +819,13 @@ static void StaActing_UpdatePalette(StaActing *stage) {
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_SUB, 0, stage->paletteWork, 0x20);
 }
 
-static void StaActing_InitMessage(StaActing *stage) {
+static void StageActing_InitMessage(StaActing *stage) {
     stage->msgWin = BmpWin_CreateDynamic(1, 4, 20, 24, 4, 15, 1);
     BmpWin_FlushChar(stage->msgWin);
     BmpWin_FlushMap(stage->msgWin);
     GFL_BGSysLoadScr(1);
     stage->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, stage->heapId);
-    stage->msgData = GFL_MsgDataCreateFromHandle(stage->param->ov210->msgArc, stage->heapId);
+    stage->msgData = GFL_MsgDataCreateFromHandle(stage->param->ov210->messageArc, stage->heapId);
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, stage->heapId);
     stage->tcbExMgr = GFL_TCBExMgrCreate(stage->heapId, stage->heapId, 3, 0x100);
     stage->printStream = NULL;
@@ -834,7 +834,7 @@ static void StaActing_InitMessage(StaActing *stage) {
     stage->printQueue = PrintQueue_CreateDefault(stage->heapId);
 }
 
-static void StaActing_UpdateMessage(StaActing *stage) {
+static void StageActing_UpdateMessage(StaActing *stage) {
     GFL_TCBExMgrUpdate(stage->tcbExMgr);
     if (stage->printStream != NULL && PrintStream_GetState(stage->printStream) == PRINT_STREAM_DONE) {
         PrintStream_Delete(stage->printStream);
@@ -849,7 +849,7 @@ static void StaActing_UpdateMessage(StaActing *stage) {
     }
 }
 
-void StaActing_PrintMessage(StaActing *stage, u16 msgId, u32 wait) {
+void StageActing_PrintMessage(StaActing *stage, u16 msgId, u32 wait) {
     if (stage->printStream != NULL) {
         PrintStream_Delete(stage->printStream);
         stage->printStream = NULL;
@@ -860,7 +860,7 @@ void StaActing_PrintMessage(StaActing *stage, u16 msgId, u32 wait) {
     }
     GFL_BitmapFill(BmpWin_GetBitmap(stage->msgWin), 0);
     stage->msgStr = GFL_MsgDataLoadStrbufNew(stage->msgData, msgId);
-    if (wait != STA_ACTING_PRINT_NOW) {
+    if (wait != STAGE_ACTING_PRINT_NOW) {
         stage->printStream = PrintStream_Create(stage->msgWin, 0, 0, stage->msgStr, stage->font, wait, stage->tcbExMgr,
                                                 2, stage->heapId, 0);
     } else {
@@ -871,7 +871,7 @@ void StaActing_PrintMessage(StaActing *stage, u16 msgId, u32 wait) {
     }
 }
 
-void StaActing_ClearMessage(StaActing *stage) {
+void StageActing_ClearMessage(StaActing *stage) {
     if (stage->printStream != NULL) {
         PrintStream_Delete(stage->printStream);
         stage->printStream = NULL;
@@ -885,37 +885,37 @@ void StaActing_ClearMessage(StaActing *stage) {
 }
 
 // The audience cheers the Pokémon in the limelight or in focus, or looks at the only light, or cheers the leaders
-static void StaActing_UpdateAudience(StaActing *stage) {
+static void StageActing_UpdateAudience(StaActing *stage) {
     if (stage->audienceRefresh == TRUE) {
         u8 lightCount = 0;
         u8 light;
         u8 i;
 
         for (i = 0; i < 4; i++) {
-            StaActAudience_SetCheerPoke(stage->audience, i, FALSE);
+            StageAudience_SetCheerPokemon(stage->audience, i, FALSE);
         }
-        StaActAudience_SetLookLight(stage->audience, STA_ACT_AUDIENCE_NONE);
-        stage->followPos = STA_ACTING_NO_POKE;
-        stage->followLight = STA_ACTING_NO_LIGHT;
+        StageAudience_SetLookLight(stage->audience, STAGE_AUDIENCE_NONE);
+        stage->followPosition = STAGE_ACTING_NO_POKEMON;
+        stage->followLight = STAGE_ACTING_NO_LIGHT;
         for (i = 0; i < 4; i++) {
             if (stage->lights[i] != NULL) {
                 light = i;
                 lightCount++;
             }
         }
-        if (stage->lightUpPos < STA_ACTING_NO_POKE) {
-            stage->followPos = stage->lightUpPos;
-            StaActAudience_SetCheerPoke(stage->audience, stage->lightUpPos, TRUE);
-        } else if (stage->audienceFocusPos < STA_ACTING_NO_POKE) {
-            stage->followPos = stage->audienceFocusPos;
-            StaActAudience_SetCheerPoke(stage->audience, stage->audienceFocusPos, TRUE);
+        if (stage->lightUpPosition < STAGE_ACTING_NO_POKEMON) {
+            stage->followPosition = stage->lightUpPosition;
+            StageAudience_SetCheerPokemon(stage->audience, stage->lightUpPosition, TRUE);
+        } else if (stage->audienceFocusPosition < STAGE_ACTING_NO_POKEMON) {
+            stage->followPosition = stage->audienceFocusPosition;
+            StageAudience_SetCheerPokemon(stage->audience, stage->audienceFocusPosition, TRUE);
         } else if (lightCount == 1) {
             stage->followLight = light;
-            StaActAudience_SetLookLight(stage->audience, light);
+            StageAudience_SetLookLight(stage->audience, light);
         } else {
             for (i = 0; i < 4; i++) {
                 if (stage->ranks[i] == 0) {
-                    StaActAudience_SetCheerPoke(stage->audience, i, TRUE);
+                    StageAudience_SetCheerPokemon(stage->audience, i, TRUE);
                 }
             }
         }
@@ -923,20 +923,20 @@ static void StaActing_UpdateAudience(StaActing *stage) {
     }
 }
 
-void StaActing_SetAudienceFocus(StaActing *stage, u8 pos, BOOL focus) {
+void StageActing_SetAudienceFocus(StaActing *stage, u8 pos, BOOL focus) {
     if (focus == TRUE) {
-        stage->audienceFocusPos = pos;
+        stage->audienceFocusPosition = pos;
     } else {
-        stage->audienceFocusPos = STA_ACTING_NO_POKE;
+        stage->audienceFocusPosition = STAGE_ACTING_NO_POKEMON;
     }
     stage->audienceRefresh = TRUE;
 }
 
-void StaActing_RefreshAudience(StaActing *stage) {
+void StageActing_RefreshAudience(StaActing *stage) {
     stage->audienceRefresh = TRUE;
 }
 
-static void StaActing_UpdateRanks(StaActing *stage) {
+static void StageActing_UpdateRanks(StaActing *stage) {
     u8 i;
     u8 j;
 
@@ -954,36 +954,36 @@ static void StaActing_UpdateRanks(StaActing *stage) {
     }
 }
 
-void StaActing_PlayStrm(StaActing *stage, u16 seq) {
-    stage->strmPlaying = TRUE;
+void StageActing_PlayStream(StaActing *stage, u16 seq) {
+    stage->streamPlaying = TRUE;
     GFL_SndBGMSetLoadedData(stage->sound[MUSICAL_SOUND_SEQUENCE], stage->sound[MUSICAL_SOUND_BANK], seq);
 }
 
-void StaActing_PlaySeq(StaActing *stage, u16 seq) {
-    stage->seqPlaying = TRUE;
+void StageActing_PlaySequence(StaActing *stage, u16 seq) {
+    stage->sequencePlaying = TRUE;
     GFL_SndBGMStartSeq(seq);
 }
 
-void StaActing_StopSeq(StaActing *stage) {
-    stage->seqPlaying = FALSE;
+void StageActing_StopSequence(StaActing *stage) {
+    stage->sequencePlaying = FALSE;
     GFL_SndBGMStopSeq();
 }
 
-void StaActing_PlayWave(StaActing *stage, u16 waveArc, u16 index, u16 srcIndex) {
+void StageActing_PlayWave(StaActing *stage, u16 waveArc, u16 index, u16 srcIndex) {
     GFL_SndReplaceWave(waveArc, index, stage->sound[MUSICAL_SOUND_WAVE_ARCHIVE], srcIndex);
 }
 
-void StaActing_PlayBgm(StaActing *stage, u32 bgm) {
+void StageActing_PlayBgm(StaActing *stage, u32 bgm) {
     stage->bgmPlaying = TRUE;
     GFL_SndBGMPlay(bgm, SND_CHANNEL_MASK_ALL);
 }
 
-void StaActing_StopBgm(StaActing *stage) {
+void StageActing_StopBgm(StaActing *stage) {
     stage->bgmPlaying = FALSE;
     GFL_SndBGMStopImmediate();
 }
 
-void StaActing_PlayApplause(StaActing *stage) {
+void StageActing_PlayApplause(StaActing *stage) {
     u8 i;
     u8 minPoints = 0xff;
 
@@ -1003,95 +1003,95 @@ void StaActing_PlayApplause(StaActing *stage) {
     }
 }
 
-void StaActing_UseItem(StaActing *stage, u32 equipPos) {
+void StageActing_UseItem(StaActing *stage, u32 equipPos) {
     if (stage->param->comm == NULL) {
-        StaActing_RequestItemUse(stage, stage->playerPos, equipPos);
+        StageActing_RequestItemUse(stage, stage->playerPos, equipPos);
     } else {
         stage->commSendPending = TRUE;
         stage->commSendEquip = equipPos;
     }
 }
 
-static void StaActing_RequestItemUse(StaActing *stage, u8 pos, u32 equip) {
+static void StageActing_RequestItemUse(StaActing *stage, u8 pos, u32 equip) {
     stage->useRequest[pos] = TRUE;
     stage->useEquip[pos] = equip;
 }
 
-BOOL StaActing_IsUsingItem(StaActing *stage) {
-    return StaActing_IsPokeUsingItem(stage, stage->playerPos);
+BOOL StageActing_IsUsingItem(StaActing *stage) {
+    return StageActing_IsPokemonUsingItem(stage, stage->playerPos);
 }
 
-static BOOL StaActing_IsPokeUsingItem(StaActing *stage, u8 pos) {
-    if (StaActPoke_IsItemEffect(stage->pokeSys, stage->pokes[pos]) == TRUE) {
+static BOOL StageActing_IsPokemonUsingItem(StaActing *stage, u8 pos) {
+    if (StagePokemon_IsItemEffect(stage->pokeSys, stage->pokes[pos]) == TRUE) {
         return TRUE;
     }
     return stage->useRequest[pos];
 }
 
 // Starts the props the Pokémon asked to use, puts one of them in the limelight, and when its time ends scores it
-static void StaActing_UpdateItemUse(StaActing *stage) {
+static void StageActing_UpdateItemUse(StaActing *stage) {
     u8 userCount = 0;
     u8 users[4];
     u8 i;
 
-    StaActing_UpdateNpcItemUse(stage);
+    StageActing_UpdateNpcItemUse(stage);
     if (stage->param->comm != NULL && stage->commSendPending == TRUE &&
-        MusComm_RequestEquip(stage->param->comm, stage->commSendEquip) == TRUE) {
+        MusicalComm_RequestEquip(stage->param->comm, stage->commSendEquip) == TRUE) {
         stage->commSendPending = FALSE;
     }
     if (stage->param->comm == NULL) {
         for (i = 0; i < 4; i++) {
             if (stage->useRequest[i] == TRUE) {
-                StaActPoke_StartItemEffect(stage->pokeSys, stage->pokes[i], stage->useEquip[i]);
+                StagePokemon_StartItemEffect(stage->pokeSys, stage->pokes[i], stage->useEquip[i]);
                 users[userCount] = i;
                 userCount++;
                 stage->useRequest[i] = FALSE;
-                if (stage->useEquip[i] == MUS_POKE_DRAW_EQUIP_HAND_R) {
+                if (stage->useEquip[i] == MUSICAL_POKEMON_DRAW_EQUIP_HAND_R) {
                     stage->handPropUsed[i][0] = TRUE;
-                } else if (stage->useEquip[i] == MUS_POKE_DRAW_EQUIP_HAND_L) {
+                } else if (stage->useEquip[i] == MUSICAL_POKEMON_DRAW_EQUIP_HAND_L) {
                     stage->handPropUsed[i][1] = TRUE;
                 }
-                StaActing_SetNpcItemTiming(stage, STA_ACTING_NPC_TIMING_ON_ITEM_USE, i);
+                StageActing_SetNpcItemTiming(stage, STAGE_ACTING_NPC_TIMING_ON_ITEM_USE, i);
             }
         }
         if (userCount != 0) {
-            if (stage->lightUpPos == STA_ACTING_NO_POKE) {
+            if (stage->lightUpPosition == STAGE_ACTING_NO_POKEMON) {
                 stage->lightUpScores = TRUE;
             } else {
                 stage->lightUpScores = FALSE;
             }
-            stage->lightUpTimer = STA_ACTING_LIGHT_UP_FRAMES;
-            stage->lightUpPos = users[GFL_RandomLCAlt(userCount)];
-            stage->lightUpEquip = stage->useEquip[stage->lightUpPos];
+            stage->lightUpTimer = STAGE_ACTING_LIGHT_UP_FRAMES;
+            stage->lightUpPosition = users[GFL_RandomLCAlt(userCount)];
+            stage->lightUpEquip = stage->useEquip[stage->lightUpPosition];
             stage->audienceRefresh = TRUE;
         }
     } else {
-        u8 lightUpPos = MusComm_GetLimelightPos(stage->param->comm);
+        u8 lightUpPosition = MusicalComm_GetLimelightPosition(stage->param->comm);
 
-        if (lightUpPos < STA_ACTING_NO_POKE) {
-            if (stage->lightUpPos == STA_ACTING_NO_POKE) {
+        if (lightUpPosition < STAGE_ACTING_NO_POKEMON) {
+            if (stage->lightUpPosition == STAGE_ACTING_NO_POKEMON) {
                 stage->lightUpScores = TRUE;
             } else {
                 stage->lightUpScores = FALSE;
             }
-            stage->lightUpTimer = STA_ACTING_LIGHT_UP_FRAMES;
-            stage->lightUpPos = lightUpPos;
-            stage->lightUpEquip = MusComm_GetEquipUsed(stage->param->comm, lightUpPos);
+            stage->lightUpTimer = STAGE_ACTING_LIGHT_UP_FRAMES;
+            stage->lightUpPosition = lightUpPosition;
+            stage->lightUpEquip = MusicalComm_GetEquipUsed(stage->param->comm, lightUpPosition);
             stage->audienceRefresh = TRUE;
-            MusComm_ClearLimelightPos(stage->param->comm);
+            MusicalComm_ClearLimelightPosition(stage->param->comm);
         }
         for (i = 0; i < 4; i++) {
-            u8 equip = MusComm_GetEquipUsed(stage->param->comm, i);
+            u8 equip = MusicalComm_GetEquipUsed(stage->param->comm, i);
 
-            if (equip != STA_ACTING_EQUIP_NONE) {
-                StaActPoke_StartItemEffect(stage->pokeSys, stage->pokes[i], equip);
-                MusComm_ClearEquipUsed(stage->param->comm, i);
-                if (equip == MUS_POKE_DRAW_EQUIP_HAND_R) {
+            if (equip != STAGE_ACTING_EQUIP_NONE) {
+                StagePokemon_StartItemEffect(stage->pokeSys, stage->pokes[i], equip);
+                MusicalComm_ClearEquipUsed(stage->param->comm, i);
+                if (equip == MUSICAL_POKEMON_DRAW_EQUIP_HAND_R) {
                     stage->handPropUsed[i][0] = TRUE;
-                } else if (equip == MUS_POKE_DRAW_EQUIP_HAND_L) {
+                } else if (equip == MUSICAL_POKEMON_DRAW_EQUIP_HAND_L) {
                     stage->handPropUsed[i][1] = TRUE;
                 }
-                StaActing_SetNpcItemTiming(stage, STA_ACTING_NPC_TIMING_ON_ITEM_USE, i);
+                StageActing_SetNpcItemTiming(stage, STAGE_ACTING_NPC_TIMING_ON_ITEM_USE, i);
             }
         }
     }
@@ -1102,39 +1102,41 @@ static void StaActing_UpdateItemUse(StaActing *stage) {
             stage->lightUpTimer = 0;
             if (stage->lightUpScores == TRUE) {
                 if (stage->param->comm == NULL) {
-                    u32 se = StaActing_ScoreItem(stage, stage->lightUpPos, stage->lightUpEquip);
+                    u32 se = StageActing_ScoreItem(stage, stage->lightUpPosition, stage->lightUpEquip);
 
-                    stage->param->pokes[stage->lightUpPos]->likedEquips[stage->lightUpEquip] = TRUE;
+                    stage->param->pokes[stage->lightUpPosition]->likedEquips[stage->lightUpEquip] = TRUE;
                     GFL_SndSEPlay(se);
                 } else if (GFL_NetIsParent() == TRUE) {
-                    if (StaActing_ScoreItem(stage, stage->lightUpPos, stage->lightUpEquip) == SEQ_SE_MSCL_11) {
-                        MusComm_QueueEquipResult(stage->param->comm, stage->lightUpPos, stage->lightUpEquip, 1);
+                    if (StageActing_ScoreItem(stage, stage->lightUpPosition, stage->lightUpEquip) == SEQ_SE_MSCL_11) {
+                        MusicalComm_QueueEquipResult(stage->param->comm, stage->lightUpPosition, stage->lightUpEquip,
+                                                     1);
                     } else {
-                        MusComm_QueueEquipResult(stage->param->comm, stage->lightUpPos, stage->lightUpEquip, 2);
+                        MusicalComm_QueueEquipResult(stage->param->comm, stage->lightUpPosition, stage->lightUpEquip,
+                                                     2);
                     }
                 }
             }
-            stage->lightUpPos = STA_ACTING_NO_POKE;
+            stage->lightUpPosition = STAGE_ACTING_NO_POKEMON;
             stage->audienceRefresh = TRUE;
         }
     }
 }
 
 // Adds the points of a prop to the Pokémon's, and returns the sound of the audience's reaction
-static u32 StaActing_ScoreItem(StaActing *stage, u8 pos, u8 equip) {
+static u32 StageActing_ScoreItem(StaActing *stage, u8 pos, u8 equip) {
     u8 points = MusicalProgram_GetPropPoints(
         stage->param->program,
-        MusItemData_GetKind(StaActing_GetItemData(stage), stage->param->pokes[pos]->equips[equip].itemId));
+        MusicalItemData_GetKind(StageActing_GetItemData(stage), stage->param->pokes[pos]->equips[equip].itemId));
 
     stage->bonusPoints[pos] += points;
-    StaActing_UpdateRanks(stage);
+    StageActing_UpdateRanks(stage);
     if (points >= 7) {
         return SEQ_SE_MSCL_10;
     }
     return SEQ_SE_MSCL_11;
 }
 
-static void StaActing_UpdateNpcItemUse(StaActing *stage) {
+static void StageActing_UpdateNpcItemUse(StaActing *stage) {
     u8 i;
 
     if (stage->param->comm == NULL || GFL_NetIsParent() == TRUE) {
@@ -1143,9 +1145,9 @@ static void StaActing_UpdateNpcItemUse(StaActing *stage) {
                 stage->npcUseWait[i]--;
                 if (stage->npcUseWait[i] == 0) {
                     if (stage->param->comm == NULL) {
-                        StaActing_RequestItemUse(stage, i, stage->npcUseEquip[i]);
+                        StageActing_RequestItemUse(stage, i, stage->npcUseEquip[i]);
                     } else {
-                        MusComm_SetEquipRequest(stage->param->comm, i, stage->npcUseEquip[i]);
+                        MusicalComm_SetEquipRequest(stage->param->comm, i, stage->npcUseEquip[i]);
                     }
                 }
             }
@@ -1153,14 +1155,14 @@ static void StaActing_UpdateNpcItemUse(StaActing *stage) {
     }
 }
 
-static inline u8 StaActing_RandomHand(void) {
+static inline u8 StageActing_RandomHand(void) {
     if ((u8)GFL_RandomMTRange(2) == 0) {
-        return MUS_POKE_DRAW_EQUIP_HAND_R;
+        return MUSICAL_POKEMON_DRAW_EQUIP_HAND_R;
     }
-    return MUS_POKE_DRAW_EQUIP_HAND_L;
+    return MUSICAL_POKEMON_DRAW_EQUIP_HAND_L;
 }
 
-void StaActing_SetNpcItemTiming(StaActing *stage, u32 timing, u8 pos) {
+void StageActing_SetNpcItemTiming(StaActing *stage, u32 timing, u8 pos) {
     u8 i;
 
     if (stage->param->comm == NULL || GFL_NetIsParent() == TRUE) {
@@ -1168,13 +1170,13 @@ void StaActing_SetNpcItemTiming(StaActing *stage, u32 timing, u8 pos) {
             BOOL hand[2] = { FALSE, FALSE };
             MusicalPoke *poke = stage->param->pokes[i];
 
-            if (poke->owner == MUSICAL_POKE_OWNER_STAGE && StaActing_IsPokeUsingItem(stage, i) != TRUE &&
+            if (poke->owner == MUSICAL_POKEMON_OWNER_STAGE && StageActing_IsPokemonUsingItem(stage, i) != TRUE &&
                 stage->npcUseWait[i] == 0) {
-                if (poke->equips[MUS_POKE_DRAW_EQUIP_HAND_R].itemId != MUSICAL_ITEM_NONE &&
+                if (poke->equips[MUSICAL_POKEMON_DRAW_EQUIP_HAND_R].itemId != MUSICAL_ITEM_NONE &&
                     stage->handPropUsed[i][0] == FALSE) {
                     hand[0] = TRUE;
                 }
-                if (poke->equips[MUS_POKE_DRAW_EQUIP_HAND_L].itemId != MUSICAL_ITEM_NONE &&
+                if (poke->equips[MUSICAL_POKEMON_DRAW_EQUIP_HAND_L].itemId != MUSICAL_ITEM_NONE &&
                     stage->handPropUsed[i][1] == FALSE) {
                     hand[1] = TRUE;
                 }
@@ -1182,31 +1184,31 @@ void StaActing_SetNpcItemTiming(StaActing *stage, u32 timing, u8 pos) {
                     u8 equip;
 
                     if (hand[0] == TRUE && hand[1] == FALSE) {
-                        equip = MUS_POKE_DRAW_EQUIP_HAND_R;
+                        equip = MUSICAL_POKEMON_DRAW_EQUIP_HAND_R;
                     } else if (hand[1] == TRUE && hand[0] == FALSE) {
-                        equip = MUS_POKE_DRAW_EQUIP_HAND_L;
+                        equip = MUSICAL_POKEMON_DRAW_EQUIP_HAND_L;
                     } else {
-                        equip = StaActing_RandomHand();
+                        equip = StageActing_RandomHand();
                     }
                     switch (timing) {
-                    case STA_ACTING_NPC_TIMING_ON_APPEAL:
-                        if (poke->handPropUse == STA_ACTING_USE_ON_APPEAL && i == pos) {
+                    case STAGE_ACTING_NPC_TIMING_ON_APPEAL:
+                        if (poke->handPropUse == STAGE_ACTING_USE_ON_APPEAL && i == pos) {
                             stage->npcUseWait[i] = 30 + GFL_RandomMTRange(30);
                             stage->npcUseEquip[i] = equip;
                         }
                         break;
-                    case STA_ACTING_NPC_TIMING_ON_ITEM_USE:
-                        if (poke->handPropUse == STA_ACTING_USE_OFTEN && GFL_RandomMTRange(100) < 50) {
+                    case STAGE_ACTING_NPC_TIMING_ON_ITEM_USE:
+                        if (poke->handPropUse == STAGE_ACTING_USE_OFTEN && GFL_RandomMTRange(100) < 50) {
                             stage->npcUseWait[i] = 60 + GFL_RandomMTRange(60);
                             stage->npcUseEquip[i] = equip;
                         }
-                        if (poke->handPropUse == STA_ACTING_USE_SOMETIMES && GFL_RandomMTRange(100) < 25) {
+                        if (poke->handPropUse == STAGE_ACTING_USE_SOMETIMES && GFL_RandomMTRange(100) < 25) {
                             stage->npcUseWait[i] = 60 + GFL_RandomMTRange(60);
                             stage->npcUseEquip[i] = equip;
                         }
                         break;
-                    case STA_ACTING_NPC_TIMING_PROGRAMMED_DELAY:
-                        if (poke->handPropUse != 0 && poke->handPropUse < STA_ACTING_USE_ON_APPEAL) {
+                    case STAGE_ACTING_NPC_TIMING_PROGRAMMED_DELAY:
+                        if (poke->handPropUse != 0 && poke->handPropUse < STAGE_ACTING_USE_ON_APPEAL) {
                             s8 jitter = GFL_RandomMTRange(121) - 60;
                             int wait = poke->handPropUse + jitter;
 
@@ -1225,127 +1227,127 @@ void StaActing_SetNpcItemTiming(StaActing *stage, u32 timing, u8 pos) {
     }
 }
 
-static void StaActing_InitAppealEffect(StaActing *stage) {
-    stage->appealEffect = StaActEffect_AddEffect(stage->effectSys, 54);
+static void StageActing_InitAppealEffect(StaActing *stage) {
+    stage->appealEffect = StageEffect_AddEffect(stage->effectSystem, 54);
 }
 
-static void StaActing_TermAppealEffect(StaActing *stage) {
-    StaActEffect_DelEffect(stage->effectSys, stage->appealEffect);
+static void StageActing_TermAppealEffect(StaActing *stage) {
+    StageEffect_DelEffect(stage->effectSystem, stage->appealEffect);
 }
 
-void StaActing_StartAppealEffect(StaActing *stage, u8 pos) {
-    VecFx32 pokePos;
+void StageActing_StartAppealEffect(StaActing *stage, u8 pos) {
+    VecFx32 pokemonPosition;
     u8 i;
 
-    StaActPoke_GetPosition(stage->pokeSys, stage->pokes[pos], &pokePos);
-    pokePos.x = pokePos.x / 16;
-    pokePos.y = (FX32_CONST(192) - (pokePos.y - FX32_CONST(32))) / 16;
-    pokePos.z = FX32_CONST(180);
+    StagePokemon_GetPosition(stage->pokeSys, stage->pokes[pos], &pokemonPosition);
+    pokemonPosition.x = pokemonPosition.x / 16;
+    pokemonPosition.y = (FX32_CONST(192) - (pokemonPosition.y - FX32_CONST(32))) / 16;
+    pokemonPosition.z = FX32_CONST(180);
     for (i = 0; i < 3; i++) {
-        StaActEffect_CreateEmitter(stage->appealEffect, i, &pokePos);
+        StageEffect_CreateEmitter(stage->appealEffect, i, &pokemonPosition);
     }
     GFL_SndSEPlay(SEQ_SE_MSCL_20);
 }
 
-void StaActing_EnableButtons(StaActing *stage) {
-    StaActButton_SetShowFlg(stage->button, TRUE);
+void StageActing_EnableButtons(StaActing *stage) {
+    StageButton_SetShowFlag(stage->button, TRUE);
 }
 
-void StaActing_DisableButtons(StaActing *stage) {
-    StaActButton_SetShowFlg(stage->button, FALSE);
+void StageActing_DisableButtons(StaActing *stage) {
+    StageButton_SetShowFlag(stage->button, FALSE);
 }
 
-StaActPokeSys *StaActing_GetPokeSys(StaActing *stage) {
+StaActPokeSys *StageActing_GetPokemonSystem(StaActing *stage) {
     return stage->pokeSys;
 }
 
-StaActPoke *StaActing_GetPoke(StaActing *stage, u8 pos) {
+StaActPoke *StageActing_GetPokemon(StaActing *stage, u8 pos) {
     return stage->pokes[pos];
 }
 
-StaActObjSys *StaActing_GetObjSys(StaActing *stage) {
+StaActObjSys *StageActing_GetObjSystem(StaActing *stage) {
     return stage->objSys;
 }
 
-StaActObj *StaActing_GetObj(StaActing *stage, u8 index) {
+StageObj *StageActing_GetObj(StaActing *stage, u8 index) {
     return stage->objs[index];
 }
 
-void StaActing_SetObj(StaActing *stage, StaActObj *obj, u8 index) {
+void StageActing_SetObj(StaActing *stage, StageObj *obj, u8 index) {
     stage->objs[index] = obj;
 }
 
-StaActEffectSys *StaActing_GetEffectSys(StaActing *stage) {
-    return stage->effectSys;
+StaActEffectSys *StageActing_GetEffectSystem(StaActing *stage) {
+    return stage->effectSystem;
 }
 
-StaActEffect *StaActing_GetEffect(StaActing *stage, u8 index) {
+StaActEffect *StageActing_GetEffect(StaActing *stage, u8 index) {
     return stage->effects[index];
 }
 
-void StaActing_SetEffect(StaActing *stage, StaActEffect *effect, u8 index) {
+void StageActing_SetEffect(StaActing *stage, StaActEffect *effect, u8 index) {
     stage->effects[index] = effect;
 }
 
-StaActLightSys *StaActing_GetLightSys(StaActing *stage) {
-    return stage->lightSys;
+StaActLightSys *StageActing_GetLightSystem(StaActing *stage) {
+    return stage->lightSystem;
 }
 
-StaActLight *StaActing_GetLight(StaActing *stage, u8 index) {
+StaActLight *StageActing_GetLight(StaActing *stage, u8 index) {
     return stage->lights[index];
 }
 
-void StaActing_SetLight(StaActing *stage, StaActLight *light, u8 index) {
+void StageActing_SetLight(StaActing *stage, StaActLight *light, u8 index) {
     stage->lights[index] = light;
 }
 
-StaActAudience *StaActing_GetAudience(StaActing *stage) {
+StaActAudience *StageActing_GetAudience(StaActing *stage) {
     return stage->audience;
 }
 
-u16 StaActing_GetCurtainOffset(StaActing *stage) {
+u16 StageActing_GetCurtainOffset(StaActing *stage) {
     return stage->curtainOffset;
 }
 
-void StaActing_SetCurtainOffset(StaActing *stage, u16 offset) {
+void StageActing_SetCurtainOffset(StaActing *stage, u16 offset) {
     stage->curtainOffset = offset;
 }
 
-u16 StaActing_GetScrollOffset(StaActing *stage) {
+u16 StageActing_GetScrollOffset(StaActing *stage) {
     return stage->scrollOffset;
 }
 
-void StaActing_SetScrollTarget(StaActing *stage, u16 target) {
+void StageActing_SetScrollTarget(StaActing *stage, u16 target) {
     stage->scrollTarget = target;
 }
 
-MusItemData *StaActing_GetItemData(StaActing *stage) {
+MusItemData *StageActing_GetItemData(StaActing *stage) {
     return MusItemDraw_GetItemData(stage->itemDraw);
 }
 
-u8 StaActing_GetLightUpPoke(StaActing *stage) {
-    return stage->lightUpPos;
+u8 StageActing_GetLightUpPokemon(StaActing *stage) {
+    return stage->lightUpPosition;
 }
 
-u8 StaActing_GetPoints(StaActing *stage, u8 pos) {
+u8 StageActing_GetPoints(StaActing *stage, u8 pos) {
     return stage->param->pokes[pos]->points;
 }
 
-u8 StaActing_GetBonusPoints(StaActing *stage, u8 pos) {
+u8 StageActing_GetBonusPoints(StaActing *stage, u8 pos) {
     return stage->bonusPoints[pos];
 }
 
-void StaActing_SetScrollFixed(StaActing *stage, BOOL fixed) {
+void StageActing_SetScrollFixed(StaActing *stage, BOOL fixed) {
     stage->scrollFixed = fixed;
 }
 
-void StaActing_SetScriptScroll(StaActing *stage, BOOL scroll) {
+void StageActing_SetScriptScroll(StaActing *stage, BOOL scroll) {
     stage->scriptScroll = scroll;
 }
 
-u32 StaActing_GetUpdateCount(StaActing *stage) {
+u32 StageActing_GetUpdateCount(StaActing *stage) {
     return stage->updateCount;
 }
 
-static void StaActing_DrawDebug(StaActing *stage) {
+static void StageActing_DrawDebug(StaActing *stage) {
 }

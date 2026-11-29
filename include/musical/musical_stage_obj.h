@@ -16,25 +16,25 @@ typedef struct {
     VecFx32 pos;
     u32 material;
     u32 actor;
-} StaActObj;
+} StageObj;
 
 struct StaActObjSys {
     HeapID heapId;
     // How far the stage has scrolled, in pixels
     u16 scroll;
     BillboardActorScene *billboardActor;
-    StaActObj objs[5];
+    StageObj objs[5];
 };
 
-StaActObjSys *StaActObj_InitSystem(HeapID heapId, BillboardActorScene *billboardActor);
-void StaActObj_TermSystem(StaActObjSys *sys);
-void StaActObj_UpdateSystem(StaActObjSys *sys);
-void StaActObj_SetScrollOffset(StaActObjSys *sys, u16 scroll);
+StaActObjSys *StageObj_InitSystem(HeapID heapId, BillboardActorScene *billboardActor);
+void StageObj_TermSystem(StaActObjSys *sys);
+void StageObj_UpdateSystem(StaActObjSys *sys);
+void StageObj_SetScrollOffset(StaActObjSys *sys, u16 scroll);
 // The id is not used, and the actor is made with the slot's material, which nothing in this file sets
-StaActObj *StaActObj_AddObj(StaActObjSys *sys, u16 objId);
-void StaActObj_DelObj(StaActObjSys *sys, StaActObj *obj);
-void StaActObj_SetPosition(StaActObjSys *sys, StaActObj *obj, VecFx32 *pos);
-void StaActObj_GetPosition(StaActObjSys *sys, StaActObj *obj, VecFx32 *pos);
-void StaActObj_SetShowFlg(StaActObjSys *sys, StaActObj *obj, BOOL show);
+StageObj *StageObj_AddObj(StaActObjSys *sys, u16 objId);
+void StageObj_DelObj(StaActObjSys *sys, StageObj *obj);
+void StageObj_SetPosition(StaActObjSys *sys, StageObj *obj, VecFx32 *pos);
+void StageObj_GetPosition(StaActObjSys *sys, StageObj *obj, VecFx32 *pos);
+void StageObj_SetShowFlag(StaActObjSys *sys, StageObj *obj, BOOL show);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_OBJ_H

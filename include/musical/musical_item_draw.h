@@ -50,11 +50,11 @@ BOOL MusItemDraw_CanEquipPos(MusItemDraw *item, s32 pos);
 BOOL MusItemDraw_ItemCanEquipPos(MusItemDrawSys *sys, u16 itemId, s32 pos);
 BOOL MusItemDraw_IsItemOfPos(MusItemDrawSys *sys, u16 itemId, s32 pos);
 BOOL MusItemDraw_UsesLowerDrawDepth(MusItemDraw *item);
-BOOL MusItemDraw_UsesMarkerFlip(MusItemDraw *item);
+BOOL MusicalItemDraw_UsesMarkerFlip(MusItemDraw *item);
 // The texture of a prop, as a 3D resource
 G3DResource *MusItemDraw_LoadTexResource(u16 itemId);
 void MusItemDraw_FreeTexResource(G3DResource *resource);
-MusItemDraw *MusItemDraw_AddItem(MusItemDrawSys *sys, u16 itemId, G3DResource *texResource, const VecFx32 *pos);
+MusItemDraw *MusicalItemDraw_AddItem(MusItemDrawSys *sys, u16 itemId, G3DResource *texResource, const VecFx32 *pos);
 // Adds a prop that draws with a material the scene already has
 MusItemDraw *MusItemDraw_AddItemWithMaterial(MusItemDrawSys *sys, u16 itemId, u32 material, const VecFx32 *pos);
 void MusItemDraw_DelItem(MusItemDrawSys *sys, MusItemDraw *item);

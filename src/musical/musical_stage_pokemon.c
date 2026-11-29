@@ -22,43 +22,43 @@
 
 // The kinds of a prop's effect, as overlay 210's table gives them
 enum {
-    STA_ACT_POKE_ITEM_SPIN,
-    STA_ACT_POKE_ITEM_PARTICLE,
-    STA_ACT_POKE_ITEM_FALL,
-    STA_ACT_POKE_ITEM_THROW,
-    STA_ACT_POKE_ITEM_PULSE,
+    STAGE_POKEMON_ITEM_SPIN,
+    STAGE_POKEMON_ITEM_PARTICLE,
+    STAGE_POKEMON_ITEM_FALL,
+    STAGE_POKEMON_ITEM_THROW,
+    STAGE_POKEMON_ITEM_PULSE,
 };
 
 // How many frames a prop's effect lasts
-#define STA_ACT_POKE_ITEM_FRAMES 180
+#define STAGE_POKEMON_ITEM_FRAMES 180
 
-static void StaActPoke_UpdatePoke(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_UpdateItems(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_DrawPoke(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_SetScaleBySpecies(StaActPokeSys *sys, StaActPoke *poke, u16 species);
-static void StaActPoke_ItemSpinInit(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_ItemSpin(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_ItemParticleInit(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_ItemParticle(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_ItemFallInit(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_ItemFall(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_ItemThrowInit(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_ItemThrow(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_ItemPulseInit(StaActPokeSys *sys, StaActPoke *poke);
-static void StaActPoke_ItemPulse(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_UpdatePokemon(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_UpdateItems(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_DrawPokemon(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_SetScaleBySpecies(StaActPokeSys *sys, StaActPoke *poke, u16 species);
+static void StagePokemon_ItemSpinInit(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_ItemSpin(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_ItemParticleInit(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_ItemParticle(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_ItemFallInit(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_ItemFall(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_ItemThrowInit(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_ItemThrow(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_ItemPulseInit(StaActPokeSys *sys, StaActPoke *poke);
+static void StagePokemon_ItemPulse(StaActPokeSys *sys, StaActPoke *poke);
 
-static const u32 STA_ACT_POKE_ITEM_SE[] = {
+static const u32 STAGE_POKEMON_ITEM_SE[] = {
     SEQ_SE_MSCL_16, SEQ_SE_MSCL_17, SEQ_SE_MSCL_18, SEQ_SE_W319_02, SEQ_SE_MSCL_19,
 };
 
-StaActPokeSys *StaActPoke_InitSystem(HeapID heapId, StaActing *stage, MusPokeDrawSys *pokeDraw,
-                                     MusItemDrawSys *itemDraw, BillboardActorScene *billboardActor) {
+StaActPokeSys *StagePokemon_InitSystem(HeapID heapId, StaActing *stage, MusPokeDrawSys *pokemonDraw,
+                                       MusItemDrawSys *itemDraw, BillboardActorScene *billboardActor) {
     u8 i;
     StaActPokeSys *sys = GFL_HeapAllocate(heapId, sizeof(StaActPokeSys), FALSE, "sta_act_poke.c", 147);
 
     sys->heapId = heapId;
     sys->stage = stage;
-    sys->pokeDraw = pokeDraw;
+    sys->pokemonDraw = pokemonDraw;
     sys->itemDraw = itemDraw;
     sys->scroll = 0;
     sys->billboardActor = billboardActor;
@@ -72,40 +72,40 @@ StaActPokeSys *StaActPoke_InitSystem(HeapID heapId, StaActing *stage, MusPokeDra
     return sys;
 }
 
-void StaActPoke_TermSystem(StaActPokeSys *sys) {
+void StagePokemon_TermSystem(StaActPokeSys *sys) {
     int i;
 
     for (i = 0; i < 4; i++) {
         if (sys->pokes[i].active == TRUE) {
-            StaActPoke_DeletePoke(sys, &sys->pokes[i]);
+            StagePokemon_DeletePokemon(sys, &sys->pokes[i]);
         }
     }
     BillboardActorScene_FreeMaterial(sys->billboardActor, sys->shadowMaterial);
     GFL_HeapFree(sys);
 }
 
-void StaActPoke_UpdateSystem(StaActPokeSys *sys) {
+void StagePokemon_UpdateSystem(StaActPokeSys *sys) {
     int i;
 
     for (i = 0; i < 4; i++) {
         if (sys->pokes[i].active == TRUE) {
-            StaActPoke_UpdatePoke(sys, &sys->pokes[i]);
+            StagePokemon_UpdatePokemon(sys, &sys->pokes[i]);
         }
     }
 }
 
-void StaActPoke_UpdateSystem_Item(StaActPokeSys *sys) {
+void StagePokemon_UpdateSystem_Item(StaActPokeSys *sys) {
     int i;
 
     for (i = 0; i < 4; i++) {
         if (sys->pokes[i].active == TRUE) {
-            StaActPoke_UpdateItems(sys, &sys->pokes[i]);
+            StagePokemon_UpdateItems(sys, &sys->pokes[i]);
             if (sys->stage != NULL) {
                 u32 j;
 
-                for (j = 0; j < StaActing_GetUpdateCount(sys->stage); j++) {
-                    if (sys->pokes[i].itemFunc != NULL) {
-                        sys->pokes[i].itemFunc(sys, &sys->pokes[i]);
+                for (j = 0; j < StageActing_GetUpdateCount(sys->stage); j++) {
+                    if (sys->pokes[i].itemFunction != NULL) {
+                        sys->pokes[i].itemFunction(sys, &sys->pokes[i]);
                     }
                 }
             }
@@ -114,9 +114,9 @@ void StaActPoke_UpdateSystem_Item(StaActPokeSys *sys) {
     MusItemDraw_UpdateSystem(sys->itemDraw);
 }
 
-static void StaActPoke_UpdatePoke(StaActPokeSys *sys, StaActPoke *poke) {
+static void StagePokemon_UpdatePokemon(StaActPokeSys *sys, StaActPoke *poke) {
     VecFx32 *mark4 = MusPokeDraw_GetMarkPos4(poke->draw);
-    VecFx32 *mark5 = MusPokeDraw_GetMarkPos5(poke->draw);
+    VecFx32 *mark5 = MusicalPokemonDraw_GetMarkPosition5(poke->draw);
     VecFx32 pos;
     VecFx32 scale;
     VecFx32 center;
@@ -133,21 +133,21 @@ static void StaActPoke_UpdatePoke(StaActPokeSys *sys, StaActPoke *poke) {
     pos.x = (pos.x - mark4->x - poke->rotOffset.x) / 16;
     pos.y = (FX32_CONST(192) - (poke->rotOffset.y + (pos.y - mark4->y))) / 16;
     MusPokeDraw_SetPosition(poke->draw, &pos);
-    MusPokeDraw_SetRotation(poke->draw, poke->rotation);
+    MusicalPokemonDraw_SetRotation(poke->draw, poke->rotation);
     scale.x = poke->scale.x * 16;
     scale.y = poke->scale.y * 16;
     scale.z = poke->scale.z * 16;
     if (poke->flip == TRUE) {
         scale.x *= -1;
     }
-    MusPokeDraw_SetScale(poke->draw, &scale);
+    MusicalPokemonDraw_SetScale(poke->draw, &scale);
     poke->update = FALSE;
     if (poke->animating == TRUE) {
         poke->blinkTimer += GFL_RandomLC(2);
         if (poke->blinkTimer > 120) {
-            MusPokeDraw_SetFlip(poke->draw, TRUE);
+            MusicalPokemonDraw_SetFlip(poke->draw, TRUE);
         } else {
-            MusPokeDraw_SetFlip(poke->draw, FALSE);
+            MusicalPokemonDraw_SetFlip(poke->draw, FALSE);
         }
         if (poke->blinkTimer > 125) {
             poke->blinkTimer = GFL_RandomLC(120) / 3;
@@ -155,7 +155,7 @@ static void StaActPoke_UpdatePoke(StaActPokeSys *sys, StaActPoke *poke) {
     }
 }
 
-static void StaActPoke_UpdateItems(StaActPokeSys *sys, StaActPoke *poke) {
+static void StagePokemon_UpdateItems(StaActPokeSys *sys, StaActPoke *poke) {
     int i;
     VecFx32 pos;
 
@@ -164,14 +164,14 @@ static void StaActPoke_UpdateItems(StaActPokeSys *sys, StaActPoke *poke) {
 
         // A Pokémon facing the other way wears its left props on the right
         if (poke->flip == TRUE) {
-            if (i == MUS_POKE_DRAW_EQUIP_HAND_R) {
-                equipPos = MUS_POKE_DRAW_EQUIP_HAND_L;
-            } else if (i == MUS_POKE_DRAW_EQUIP_HAND_L) {
-                equipPos = MUS_POKE_DRAW_EQUIP_HAND_R;
-            } else if (i == MUS_POKE_DRAW_EQUIP_EAR) {
-                equipPos = MUS_POKE_DRAW_EQUIP_EAR_2;
-            } else if (i == MUS_POKE_DRAW_EQUIP_EAR_2) {
-                equipPos = MUS_POKE_DRAW_EQUIP_EAR;
+            if (i == MUSICAL_POKEMON_DRAW_EQUIP_HAND_R) {
+                equipPos = MUSICAL_POKEMON_DRAW_EQUIP_HAND_L;
+            } else if (i == MUSICAL_POKEMON_DRAW_EQUIP_HAND_L) {
+                equipPos = MUSICAL_POKEMON_DRAW_EQUIP_HAND_R;
+            } else if (i == MUSICAL_POKEMON_DRAW_EQUIP_EAR) {
+                equipPos = MUSICAL_POKEMON_DRAW_EQUIP_EAR_2;
+            } else if (i == MUSICAL_POKEMON_DRAW_EQUIP_EAR_2) {
+                equipPos = MUSICAL_POKEMON_DRAW_EQUIP_EAR;
             }
         }
         if (poke->items[i] != NULL && poke->showItem[i] == TRUE) {
@@ -194,7 +194,7 @@ static void StaActPoke_UpdateItems(StaActPokeSys *sys, StaActPoke *poke) {
                     if (flipped == TRUE) {
                         itemRot = 0x10000 - itemRot;
                     }
-                    if (MusItemDraw_UsesMarkerFlip(poke->items[i]) == FALSE && flipped == TRUE) {
+                    if (MusicalItemDraw_UsesMarkerFlip(poke->items[i]) == FALSE && flipped == TRUE) {
                         scaleX = -scaleX;
                     }
                     MTX_MultVec33(&equip->info.center, &rotation, &center);
@@ -204,7 +204,8 @@ static void StaActPoke_UpdateItems(StaActPokeSys *sys, StaActPoke *poke) {
                     if (MusItemDraw_UsesLowerDrawDepth(poke->items[i]) == TRUE) {
                         pos.z = poke->pos.z - FX32_CONST(20);
                     } else {
-                        if (equipPos == MUS_POKE_DRAW_EQUIP_HAND_R || equipPos == MUS_POKE_DRAW_EQUIP_HAND_L) {
+                        if (equipPos == MUSICAL_POKEMON_DRAW_EQUIP_HAND_R ||
+                            equipPos == MUSICAL_POKEMON_DRAW_EQUIP_HAND_L) {
                             pos.z = poke->pos.z + FX32_CONST(10) - (poke->equips[i]->slot << 11);
                         } else {
                             pos.z = poke->pos.z + FX32_CONST(5) - (poke->equips[i]->slot << 11);
@@ -227,20 +228,20 @@ static void StaActPoke_UpdateItems(StaActPokeSys *sys, StaActPoke *poke) {
     BillboardActorScene_SetActorPos(sys->billboardActor, poke->shadowActor, &pos);
 }
 
-void StaActPoke_DrawSystem(StaActPokeSys *sys) {
+void StagePokemon_DrawSystem(StaActPokeSys *sys) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (sys->pokes[i].active == TRUE && StaActPoke_GetShowFlg(sys, &sys->pokes[i]) == TRUE) {
-            StaActPoke_DrawPoke(sys, &sys->pokes[i]);
+        if (sys->pokes[i].active == TRUE && StagePokemon_GetShowFlag(sys, &sys->pokes[i]) == TRUE) {
+            StagePokemon_DrawPokemon(sys, &sys->pokes[i]);
         }
     }
 }
 
-static void StaActPoke_DrawPoke(StaActPokeSys *sys, StaActPoke *poke) {
+static void StagePokemon_DrawPokemon(StaActPokeSys *sys, StaActPoke *poke) {
 }
 
-void StaActPoke_SetScrollOffset(StaActPokeSys *sys, u16 scroll) {
+void StagePokemon_SetScrollOffset(StaActPokeSys *sys, u16 scroll) {
     u8 i;
 
     sys->scroll = scroll;
@@ -256,7 +257,7 @@ void StaActPoke_SetScrollOffset(StaActPokeSys *sys, u16 scroll) {
     }
 }
 
-StaActPoke *StaActPoke_CreatePoke(StaActPokeSys *sys, MusicalPoke *musPoke) {
+StaActPoke *StagePokemon_CreatePokemon(StaActPokeSys *sys, MusicalPoke *musicalPokemon) {
     u8 i;
     StaActPoke *poke;
     PersonalData *personal;
@@ -279,9 +280,9 @@ StaActPoke *StaActPoke_CreatePoke(StaActPokeSys *sys, MusicalPoke *musPoke) {
     poke->showItems = FALSE;
     poke->noBounce = FALSE;
     poke->noFlip = FALSE;
-    poke->itemFunc = NULL;
-    poke->draw = MusPokeDraw_AddPoke(sys->pokeDraw, musPoke, TRUE);
-    personal = PML_PersonalLoad(musPoke->species, musPoke->form, sys->heapId);
+    poke->itemFunction = NULL;
+    poke->draw = MusPokeDraw_AddPoke(sys->pokemonDraw, musicalPokemon, TRUE);
+    personal = PML_PersonalLoad(musicalPokemon->species, musicalPokemon->form, sys->heapId);
     if (PML_PersonalGetParam(personal, PERSONAL_NO_BOUNCE) == TRUE) {
         poke->noBounce = TRUE;
     }
@@ -298,21 +299,21 @@ StaActPoke *StaActPoke_CreatePoke(StaActPokeSys *sys, MusicalPoke *musPoke) {
     poke->scale.x = FX32_ONE;
     poke->scale.y = FX32_ONE;
     poke->scale.z = FX32_ONE;
-    StaActPoke_SetScaleBySpecies(sys, poke, musPoke->species);
+    StagePokemon_SetScaleBySpecies(sys, poke, musicalPokemon->species);
     poke->rotation = 0;
     for (i = 0; i < 9; i++) {
-        u16 itemId = musPoke->equips[i].itemId;
+        u16 itemId = musicalPokemon->equips[i].itemId;
 
-        poke->equips[i] = &musPoke->equips[i];
+        poke->equips[i] = &musicalPokemon->equips[i];
         if (itemId != MUSICAL_ITEM_NONE) {
             poke->showItem[i] = TRUE;
-            poke->itemRes[i] = MusItemDraw_LoadTexResource(itemId);
-            poke->items[i] = MusItemDraw_AddItem(sys->itemDraw, itemId, poke->itemRes[i], &poke->pos);
+            poke->itemResource[i] = MusItemDraw_LoadTexResource(itemId);
+            poke->items[i] = MusicalItemDraw_AddItem(sys->itemDraw, itemId, poke->itemResource[i], &poke->pos);
             MusItemDraw_SetSize(sys->itemDraw, poke->items[i], FX32_ONE / 4, FX32_ONE / 4);
             MusItemDraw_SetVisible(sys->itemDraw, poke->items[i], FALSE);
         } else {
             poke->showItem[i] = FALSE;
-            poke->itemRes[i] = NULL;
+            poke->itemResource[i] = NULL;
             poke->items[i] = NULL;
         }
     }
@@ -325,24 +326,24 @@ StaActPoke *StaActPoke_CreatePoke(StaActPokeSys *sys, MusicalPoke *musPoke) {
     return poke;
 }
 
-void StaActPoke_DeletePoke(StaActPokeSys *sys, StaActPoke *poke) {
+void StagePokemon_DeletePokemon(StaActPokeSys *sys, StaActPoke *poke) {
     u8 i;
 
     BillboardActorScene_ClearActorMaterial(sys->billboardActor, poke->shadowActor);
     for (i = 0; i < 9; i++) {
         if (poke->items[i] != NULL) {
             MusItemDraw_DelItem(sys->itemDraw, poke->items[i]);
-            MusItemDraw_FreeTexResource(poke->itemRes[i]);
-            poke->itemRes[i] = NULL;
+            MusItemDraw_FreeTexResource(poke->itemResource[i]);
+            poke->itemResource[i] = NULL;
             poke->items[i] = NULL;
         }
     }
-    MusPokeDraw_DelPoke(sys->pokeDraw, poke->draw);
+    MusPokeDraw_DelPoke(sys->pokemonDraw, poke->draw);
     poke->active = FALSE;
 }
 
 // The species whose sprites are drawn a little narrower, wider or shorter
-static void StaActPoke_SetScaleBySpecies(StaActPokeSys *sys, StaActPoke *poke, u16 species) {
+static void StagePokemon_SetScaleBySpecies(StaActPokeSys *sys, StaActPoke *poke, u16 species) {
     if (species == SPECIES_DONPHAN) {
         poke->scale.x = 0xfb3;
     } else if (species == SPECIES_GROTLE || species == SPECIES_STOUTLAND) {
@@ -381,56 +382,56 @@ static void StaActPoke_SetScaleBySpecies(StaActPokeSys *sys, StaActPoke *poke, u
     }
 }
 
-void StaActPoke_StartItemEffect(StaActPokeSys *sys, StaActPoke *poke, u32 pos) {
-    if (poke->items[pos] != NULL && poke->itemFunc == NULL) {
-        u8 type = MusItemData_GetEffect(MusItemDraw_GetItemData(sys->itemDraw), poke->equips[pos]->itemId);
+void StagePokemon_StartItemEffect(StaActPokeSys *sys, StaActPoke *poke, u32 pos) {
+    if (poke->items[pos] != NULL && poke->itemFunction == NULL) {
+        u8 type = MusicalItemData_GetEffect(MusItemDraw_GetItemData(sys->itemDraw), poke->equips[pos]->itemId);
 
         poke->itemWork.timer = 0;
         poke->itemWork.pos = pos;
         poke->itemWork.effect = NULL;
-        GFL_SEPlayKeepVol(STA_ACT_POKE_ITEM_SE[type], 2);
+        GFL_SEPlayKeepVol(STAGE_POKEMON_ITEM_SE[type], 2);
         sys->effectCount++;
         switch (type) {
-        case STA_ACT_POKE_ITEM_SPIN:
-            StaActPoke_ItemSpinInit(sys, poke);
-            poke->itemFunc = StaActPoke_ItemSpin;
+        case STAGE_POKEMON_ITEM_SPIN:
+            StagePokemon_ItemSpinInit(sys, poke);
+            poke->itemFunction = StagePokemon_ItemSpin;
             break;
-        case STA_ACT_POKE_ITEM_PARTICLE:
-            StaActPoke_ItemParticleInit(sys, poke);
-            poke->itemFunc = StaActPoke_ItemParticle;
+        case STAGE_POKEMON_ITEM_PARTICLE:
+            StagePokemon_ItemParticleInit(sys, poke);
+            poke->itemFunction = StagePokemon_ItemParticle;
             break;
-        case STA_ACT_POKE_ITEM_FALL:
-            StaActPoke_ItemFallInit(sys, poke);
-            poke->itemFunc = StaActPoke_ItemFall;
+        case STAGE_POKEMON_ITEM_FALL:
+            StagePokemon_ItemFallInit(sys, poke);
+            poke->itemFunction = StagePokemon_ItemFall;
             break;
-        case STA_ACT_POKE_ITEM_THROW:
-            StaActPoke_ItemThrowInit(sys, poke);
-            poke->itemFunc = StaActPoke_ItemThrow;
+        case STAGE_POKEMON_ITEM_THROW:
+            StagePokemon_ItemThrowInit(sys, poke);
+            poke->itemFunction = StagePokemon_ItemThrow;
             break;
-        case STA_ACT_POKE_ITEM_PULSE:
-            StaActPoke_ItemPulseInit(sys, poke);
-            poke->itemFunc = StaActPoke_ItemPulse;
+        case STAGE_POKEMON_ITEM_PULSE:
+            StagePokemon_ItemPulseInit(sys, poke);
+            poke->itemFunction = StagePokemon_ItemPulse;
             break;
         }
     }
 }
 
-BOOL StaActPoke_IsItemEffect(StaActPokeSys *sys, StaActPoke *poke) {
-    if (poke->itemFunc != NULL) {
+BOOL StagePokemon_IsItemEffect(StaActPokeSys *sys, StaActPoke *poke) {
+    if (poke->itemFunction != NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void StaActPoke_ItemSpinInit(StaActPokeSys *sys, StaActPoke *poke) {
+static void StagePokemon_ItemSpinInit(StaActPokeSys *sys, StaActPoke *poke) {
 }
 
-static void StaActPoke_ItemSpin(StaActPokeSys *sys, StaActPoke *poke) {
-    StaActPokeItemWork *work = &poke->itemWork;
+static void StagePokemon_ItemSpin(StaActPokeSys *sys, StaActPoke *poke) {
+    StagePokemonItemWork *work = &poke->itemWork;
     poke->equips[work->pos]->rotation += 0x1000;
     work->timer++;
     if (work->timer >= 192) {
-        poke->itemFunc = NULL;
+        poke->itemFunction = NULL;
         sys->effectCount--;
         if (sys->effectCount == 0) {
             GFL_SndPlayerStop(2);
@@ -438,29 +439,29 @@ static void StaActPoke_ItemSpin(StaActPokeSys *sys, StaActPoke *poke) {
     }
 }
 
-static void StaActPoke_ItemParticleInit(StaActPokeSys *sys, StaActPoke *poke) {
-    StaActPokeItemWork *work = &poke->itemWork;
+static void StagePokemon_ItemParticleInit(StaActPokeSys *sys, StaActPoke *poke) {
+    StagePokemonItemWork *work = &poke->itemWork;
     VecFx32 pos;
-    StaActEffectSys *effectSys = StaActing_GetEffectSys(sys->stage);
+    StaActEffectSys *effectSystem = StageActing_GetEffectSystem(sys->stage);
     MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(poke->draw, poke->itemWork.pos);
 
-    work->effect = StaActEffect_AddEffect(effectSys, 53);
+    work->effect = StageEffect_AddEffect(effectSystem, 53);
     if (poke->isFront == TRUE && equip->valid == TRUE) {
         MusItemDraw_GetPosition(sys->itemDraw, poke->items[work->pos], &pos);
         pos.x = pos.x / 16;
         pos.y = (FX32_CONST(192) - pos.y) / 16;
         pos.z = pos.z + FX32_ONE;
     } else {
-        VEC_Add(&poke->pos, MusPokeDraw_GetMarkPos5(poke->draw), &pos);
+        VEC_Add(&poke->pos, MusicalPokemonDraw_GetMarkPosition5(poke->draw), &pos);
         pos.x = pos.x / 16;
         pos.y = (FX32_CONST(192) - pos.y) / 16;
         pos.z = pos.z - FX32_CONST(28);
     }
-    StaActEffect_CreateEmitter(work->effect, 0, &pos);
+    StageEffect_CreateEmitter(work->effect, 0, &pos);
 }
 
-static void StaActPoke_ItemParticle(StaActPokeSys *sys, StaActPoke *poke) {
-    StaActPokeItemWork *work = &poke->itemWork;
+static void StagePokemon_ItemParticle(StaActPokeSys *sys, StaActPoke *poke) {
+    StagePokemonItemWork *work = &poke->itemWork;
     VecFx32 pos;
     MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(poke->draw, poke->itemWork.pos);
 
@@ -470,19 +471,19 @@ static void StaActPoke_ItemParticle(StaActPokeSys *sys, StaActPoke *poke) {
         pos.y = (FX32_CONST(192) - pos.y) / 16;
         pos.z = pos.z + FX32_ONE;
     } else {
-        VEC_Add(&poke->pos, MusPokeDraw_GetMarkPos5(poke->draw), &pos);
+        VEC_Add(&poke->pos, MusicalPokemonDraw_GetMarkPosition5(poke->draw), &pos);
         pos.x = pos.x / 16;
         pos.y = (FX32_CONST(192) - pos.y) / 16;
         pos.z = pos.z - FX32_CONST(28);
     }
-    StaActEffect_SetPosition(work->effect, 0, &pos);
+    StageEffect_SetPosition(work->effect, 0, &pos);
     work->timer++;
-    if (work->timer >= STA_ACT_POKE_ITEM_FRAMES) {
-        StaActEffectSys *effectSys = StaActing_GetEffectSys(sys->stage);
+    if (work->timer >= STAGE_POKEMON_ITEM_FRAMES) {
+        StaActEffectSys *effectSystem = StageActing_GetEffectSystem(sys->stage);
 
-        StaActEffect_DeleteEmitter(work->effect, 0);
-        StaActEffect_DelEffect(effectSys, work->effect);
-        poke->itemFunc = NULL;
+        StageEffect_DeleteEmitter(work->effect, 0);
+        StageEffect_DelEffect(effectSystem, work->effect);
+        poke->itemFunction = NULL;
         sys->effectCount--;
         if (sys->effectCount == 0) {
             GFL_SndPlayerStop(2);
@@ -490,15 +491,15 @@ static void StaActPoke_ItemParticle(StaActPokeSys *sys, StaActPoke *poke) {
     }
 }
 
-static void StaActPoke_ItemFallInit(StaActPokeSys *sys, StaActPoke *poke) {
-    StaActPokeItemWork *work = &poke->itemWork;
+static void StagePokemon_ItemFallInit(StaActPokeSys *sys, StaActPoke *poke) {
+    StagePokemonItemWork *work = &poke->itemWork;
     MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(poke->draw, poke->itemWork.pos);
 
     poke->showItem[poke->itemWork.pos] = FALSE;
     if (poke->isFront == FALSE || equip->valid == FALSE) {
         VecFx32 pos;
 
-        VEC_Add(&poke->pos, MusPokeDraw_GetMarkPos5(poke->draw), &pos);
+        VEC_Add(&poke->pos, MusicalPokemonDraw_GetMarkPosition5(poke->draw), &pos);
         pos.z -= FX32_CONST(28);
         MusItemDraw_SetPosition(sys->itemDraw, poke->items[work->pos], &pos);
     }
@@ -507,8 +508,8 @@ static void StaActPoke_ItemFallInit(StaActPokeSys *sys, StaActPoke *poke) {
     MusItemDraw_SetSize(sys->itemDraw, poke->items[work->pos], FX32_ONE / 4, FX32_ONE / 4);
 }
 
-static void StaActPoke_ItemFall(StaActPokeSys *sys, StaActPoke *poke) {
-    StaActPokeItemWork *work = &poke->itemWork;
+static void StagePokemon_ItemFall(StaActPokeSys *sys, StaActPoke *poke) {
+    StagePokemonItemWork *work = &poke->itemWork;
     u16 timer = work->timer;
     fx16 sin = FX_SinIdx((timer * 0x200) % 0x10000);
     VecFx32 pos;
@@ -519,9 +520,9 @@ static void StaActPoke_ItemFall(StaActPokeSys *sys, StaActPoke *poke) {
     MusItemDraw_SetPosition(sys->itemDraw, poke->items[work->pos], &pos);
     MusItemDraw_SetRotation(sys->itemDraw, poke->items[work->pos], sin >> 1);
     work->timer++;
-    if (work->timer >= STA_ACT_POKE_ITEM_FRAMES) {
+    if (work->timer >= STAGE_POKEMON_ITEM_FRAMES) {
         MusItemDraw_SetVisible(sys->itemDraw, poke->items[work->pos], FALSE);
-        poke->itemFunc = NULL;
+        poke->itemFunction = NULL;
         sys->effectCount--;
         if (sys->effectCount == 0) {
             GFL_SndPlayerStop(2);
@@ -529,15 +530,15 @@ static void StaActPoke_ItemFall(StaActPokeSys *sys, StaActPoke *poke) {
     }
 }
 
-static void StaActPoke_ItemThrowInit(StaActPokeSys *sys, StaActPoke *poke) {
-    StaActPokeItemWork *work = &poke->itemWork;
+static void StagePokemon_ItemThrowInit(StaActPokeSys *sys, StaActPoke *poke) {
+    StagePokemonItemWork *work = &poke->itemWork;
     MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(poke->draw, poke->itemWork.pos);
 
     poke->showItem[poke->itemWork.pos] = FALSE;
     if (poke->isFront == FALSE || equip->valid == FALSE) {
         VecFx32 pos;
 
-        VEC_Add(&poke->pos, MusPokeDraw_GetMarkPos5(poke->draw), &pos);
+        VEC_Add(&poke->pos, MusicalPokemonDraw_GetMarkPosition5(poke->draw), &pos);
         MusItemDraw_SetPosition(sys->itemDraw, poke->items[work->pos], &pos);
     }
     work->speed = FX32_CONST(-3);
@@ -546,8 +547,8 @@ static void StaActPoke_ItemThrowInit(StaActPokeSys *sys, StaActPoke *poke) {
     MusItemDraw_SetSize(sys->itemDraw, poke->items[work->pos], FX32_ONE / 4, FX32_ONE / 4);
 }
 
-static void StaActPoke_ItemThrow(StaActPokeSys *sys, StaActPoke *poke) {
-    StaActPokeItemWork *work = &poke->itemWork;
+static void StagePokemon_ItemThrow(StaActPokeSys *sys, StaActPoke *poke) {
+    StagePokemonItemWork *work = &poke->itemWork;
     VecFx32 pos;
     s16 scaleX;
     s16 scaleY;
@@ -563,9 +564,9 @@ static void StaActPoke_ItemThrow(StaActPokeSys *sys, StaActPoke *poke) {
     scaleY += 12;
     MusItemDraw_SetSize(sys->itemDraw, poke->items[work->pos], scaleX, scaleY);
     work->timer++;
-    if (work->timer >= STA_ACT_POKE_ITEM_FRAMES) {
+    if (work->timer >= STAGE_POKEMON_ITEM_FRAMES) {
         MusItemDraw_SetVisible(sys->itemDraw, poke->items[work->pos], FALSE);
-        poke->itemFunc = NULL;
+        poke->itemFunction = NULL;
         sys->effectCount--;
         if (sys->effectCount == 0) {
             GFL_SndPlayerStop(2);
@@ -573,16 +574,16 @@ static void StaActPoke_ItemThrow(StaActPokeSys *sys, StaActPoke *poke) {
     }
 }
 
-static void StaActPoke_ItemPulseInit(StaActPokeSys *sys, StaActPoke *poke) {
+static void StagePokemon_ItemPulseInit(StaActPokeSys *sys, StaActPoke *poke) {
 }
 
-static void StaActPoke_ItemPulse(StaActPokeSys *sys, StaActPoke *poke) {
-    StaActPokeItemWork *work = &poke->itemWork;
+static void StagePokemon_ItemPulse(StaActPokeSys *sys, StaActPoke *poke) {
+    StagePokemonItemWork *work = &poke->itemWork;
     u16 idx = (work->timer * 0x800) % 0x10000;
 
     work->timer++;
-    if (work->timer >= STA_ACT_POKE_ITEM_FRAMES) {
-        poke->itemFunc = NULL;
+    if (work->timer >= STAGE_POKEMON_ITEM_FRAMES) {
+        poke->itemFunction = NULL;
         sys->effectCount--;
         if (sys->effectCount == 0) {
             GFL_SndPlayerStop(2);
@@ -593,20 +594,20 @@ static void StaActPoke_ItemPulse(StaActPokeSys *sys, StaActPoke *poke) {
     }
 }
 
-void StaActPoke_GetPosition(StaActPokeSys *sys, StaActPoke *poke, VecFx32 *pos) {
+void StagePokemon_GetPosition(StaActPokeSys *sys, StaActPoke *poke, VecFx32 *pos) {
     pos->x = poke->pos.x;
     pos->y = poke->pos.y;
     pos->z = poke->pos.z;
 }
 
-void StaActPoke_SetPosition(StaActPokeSys *sys, StaActPoke *poke, VecFx32 *pos) {
+void StagePokemon_SetPosition(StaActPokeSys *sys, StaActPoke *poke, VecFx32 *pos) {
     poke->pos.x = pos->x;
     poke->pos.y = pos->y;
     poke->pos.z = pos->z;
     poke->update = TRUE;
 }
 
-void StaActPoke_SetRotate(StaActPokeSys *sys, StaActPoke *poke, u16 rotation) {
+void StagePokemon_SetRotate(StaActPokeSys *sys, StaActPoke *poke, u16 rotation) {
     poke->rotation = rotation;
     if (poke->noBounce == TRUE) {
         poke->rotation = 0;
@@ -614,7 +615,7 @@ void StaActPoke_SetRotate(StaActPokeSys *sys, StaActPoke *poke, u16 rotation) {
     poke->update = TRUE;
 }
 
-void StaActPoke_SetPositionOffset(StaActPokeSys *sys, StaActPoke *poke, VecFx32 *offset) {
+void StagePokemon_SetPositionOffset(StaActPokeSys *sys, StaActPoke *poke, VecFx32 *offset) {
     poke->offset.x = offset->x;
     poke->offset.y = offset->y;
     poke->offset.z = offset->z;
@@ -624,25 +625,25 @@ void StaActPoke_SetPositionOffset(StaActPokeSys *sys, StaActPoke *poke, VecFx32 
     poke->update = TRUE;
 }
 
-void StaActPoke_StartAnime(StaActPokeSys *sys, StaActPoke *poke) {
-    MusPokeDraw_StartAnime(poke->draw);
+void StagePokemon_StartAnim(StaActPokeSys *sys, StaActPoke *poke) {
+    MusicalPokemonDraw_StartAnim(poke->draw);
     poke->animating = TRUE;
 }
 
-void StaActPoke_StopAnime(StaActPokeSys *sys, StaActPoke *poke) {
-    MusPokeDraw_StopAnime(poke->draw);
+void StagePokemon_StopAnim(StaActPokeSys *sys, StaActPoke *poke) {
+    MusicalPokemonDraw_StopAnim(poke->draw);
     poke->animating = FALSE;
-    MusPokeDraw_SetFlip(poke->draw, FALSE);
+    MusicalPokemonDraw_SetFlip(poke->draw, FALSE);
 }
 
-void StaActPoke_ChangeAnime(StaActPokeSys *sys, StaActPoke *poke, u8 anime) {
-    MusPokeDraw_ChangeAnime(poke->draw, anime);
+void StagePokemon_ChangeAnim(StaActPokeSys *sys, StaActPoke *poke, u8 anime) {
+    MusicalPokemonDraw_ChangeAnim(poke->draw, anime);
 }
 
-void StaActPoke_SetShowFlg(StaActPokeSys *sys, StaActPoke *poke, const BOOL show) {
+void StagePokemon_SetShowFlag(StaActPokeSys *sys, StaActPoke *poke, const BOOL show) {
     int i;
 
-    MusPokeDraw_SetVisible(poke->draw, show);
+    MusicalPokemonDraw_SetVisible(poke->draw, show);
     for (i = 0; i < 9; i++) {
         if (poke->items[i] != NULL && poke->showItem[i] == TRUE) {
             MusItemDraw_SetVisible(sys->itemDraw, poke->items[i], show);
@@ -651,11 +652,11 @@ void StaActPoke_SetShowFlg(StaActPokeSys *sys, StaActPoke *poke, const BOOL show
     BillboardActorScene_SetActorHidden(sys->billboardActor, poke->shadowActor, &show);
 }
 
-BOOL StaActPoke_GetShowFlg(StaActPokeSys *sys, StaActPoke *poke) {
-    return MusPokeDraw_IsVisible(poke->draw);
+BOOL StagePokemon_GetShowFlag(StaActPokeSys *sys, StaActPoke *poke) {
+    return MusicalPokemonDraw_IsVisible(poke->draw);
 }
 
-void StaActPoke_SetFlip(StaActPokeSys *sys, StaActPoke *poke, BOOL flip) {
+void StagePokemon_SetFlip(StaActPokeSys *sys, StaActPoke *poke, BOOL flip) {
     if (poke->noFlip == TRUE) {
         poke->flip = FALSE;
     } else {
@@ -664,13 +665,13 @@ void StaActPoke_SetFlip(StaActPokeSys *sys, StaActPoke *poke, BOOL flip) {
     poke->update = TRUE;
 }
 
-void StaActPoke_SetFront(StaActPokeSys *sys, StaActPoke *poke, BOOL front) {
+void StagePokemon_SetFront(StaActPokeSys *sys, StaActPoke *poke, BOOL front) {
     poke->isFront = front;
-    MusPokeDraw_SetFront(poke->draw, front);
+    MusicalPokemonDraw_SetFront(poke->draw, front);
     poke->update = TRUE;
 }
 
-void StaActPoke_SetShowItem(StaActPokeSys *sys, StaActPoke *poke, BOOL show) {
+void StagePokemon_SetShowItem(StaActPokeSys *sys, StaActPoke *poke, BOOL show) {
     poke->showItems = show;
     poke->update = TRUE;
 }

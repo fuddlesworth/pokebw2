@@ -7,11 +7,11 @@
 
 // Overlay 209's sta_act_obj.c: the stage's objects, billboard actors placed in pixels and scrolled with the stage
 
-static void StaActObj_UpdateObj(StaActObjSys *sys, StaActObj *obj);
+static void StageObj_UpdateObj(StaActObjSys *sys, StageObj *obj);
 
-static const BOOL STA_ACT_OBJ_SHOW = TRUE;
+static const BOOL STAGE_OBJ_SHOW = TRUE;
 
-StaActObjSys *StaActObj_InitSystem(HeapID heapId, BillboardActorScene *billboardActor) {
+StaActObjSys *StageObj_InitSystem(HeapID heapId, BillboardActorScene *billboardActor) {
     u8 i;
     StaActObjSys *sys = GFL_HeapAllocate(heapId, sizeof(StaActObjSys), FALSE, "sta_act_obj.c", 79);
 
@@ -25,28 +25,28 @@ StaActObjSys *StaActObj_InitSystem(HeapID heapId, BillboardActorScene *billboard
     return sys;
 }
 
-void StaActObj_TermSystem(StaActObjSys *sys) {
+void StageObj_TermSystem(StaActObjSys *sys) {
     u8 i;
 
     for (i = 0; i < 5; i++) {
         if (sys->objs[i].active == TRUE) {
-            StaActObj_DelObj(sys, &sys->objs[i]);
+            StageObj_DelObj(sys, &sys->objs[i]);
         }
     }
     GFL_HeapFree(sys);
 }
 
-void StaActObj_UpdateSystem(StaActObjSys *sys) {
+void StageObj_UpdateSystem(StaActObjSys *sys) {
     int i;
 
     for (i = 0; i < 5; i++) {
         if (sys->objs[i].active == TRUE) {
-            StaActObj_UpdateObj(sys, &sys->objs[i]);
+            StageObj_UpdateObj(sys, &sys->objs[i]);
         }
     }
 }
 
-static void StaActObj_UpdateObj(StaActObjSys *sys, StaActObj *obj) {
+static void StageObj_UpdateObj(StaActObjSys *sys, StageObj *obj) {
     if (obj->update == TRUE) {
         VecFx32 pos;
         fx32 scroll = FX32_CONST(sys->scroll);
@@ -59,7 +59,7 @@ static void StaActObj_UpdateObj(StaActObjSys *sys, StaActObj *obj) {
     }
 }
 
-void StaActObj_SetScrollOffset(StaActObjSys *sys, u16 scroll) {
+void StageObj_SetScrollOffset(StaActObjSys *sys, u16 scroll) {
     u8 i;
 
     sys->scroll = scroll;
@@ -70,9 +70,9 @@ void StaActObj_SetScrollOffset(StaActObjSys *sys, u16 scroll) {
     }
 }
 
-StaActObj *StaActObj_AddObj(StaActObjSys *sys, u16 objId) {
+StageObj *StageObj_AddObj(StaActObjSys *sys, u16 objId) {
     u8 i;
-    StaActObj *obj;
+    StageObj *obj;
 
     for (i = 0; i < 5; i++) {
         if (sys->objs[i].active == FALSE) {
@@ -87,29 +87,29 @@ StaActObj *StaActObj_AddObj(StaActObjSys *sys, u16 objId) {
     obj->pos.z = 0;
     obj->actor =
         BillboardActorScene_AddNewActor(sys->billboardActor, obj->material, FX32_ONE, FX32_ONE, &obj->pos, 31, 0, 0);
-    BillboardActorScene_SetActorHidden(sys->billboardActor, obj->actor, &STA_ACT_OBJ_SHOW);
+    BillboardActorScene_SetActorHidden(sys->billboardActor, obj->actor, &STAGE_OBJ_SHOW);
     return obj;
 }
 
-void StaActObj_DelObj(StaActObjSys *sys, StaActObj *obj) {
+void StageObj_DelObj(StaActObjSys *sys, StageObj *obj) {
     BillboardActorScene_ClearActorMaterial(sys->billboardActor, obj->actor);
     BillboardActorScene_FreeMaterial(sys->billboardActor, obj->material);
     obj->active = FALSE;
 }
 
-void StaActObj_SetPosition(StaActObjSys *sys, StaActObj *obj, VecFx32 *pos) {
+void StageObj_SetPosition(StaActObjSys *sys, StageObj *obj, VecFx32 *pos) {
     obj->pos.x = pos->x;
     obj->pos.y = pos->y;
     obj->pos.z = pos->z;
     obj->update = TRUE;
 }
 
-void StaActObj_GetPosition(StaActObjSys *sys, StaActObj *obj, VecFx32 *pos) {
+void StageObj_GetPosition(StaActObjSys *sys, StageObj *obj, VecFx32 *pos) {
     pos->x = obj->pos.x;
     pos->y = obj->pos.y;
     pos->z = obj->pos.z;
 }
 
-void StaActObj_SetShowFlg(StaActObjSys *sys, StaActObj *obj, BOOL show) {
+void StageObj_SetShowFlag(StaActObjSys *sys, StageObj *obj, BOOL show) {
     BillboardActorScene_SetActorHidden(sys->billboardActor, obj->actor, &show);
 }

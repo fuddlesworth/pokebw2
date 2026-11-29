@@ -9,13 +9,13 @@
 
 // Overlay 209's sta_act_script.c: the stage's scripts and the tasks of their commands
 
-static BOOL StaActScript_RunScript(StaActScriptSys *sys, StaActScript *script);
+static BOOL StageScript_RunScript(StaActScriptSys *sys, StageScript *script);
 
-static const VMInitParam STA_ACT_SCRIPT_VM_PARAM = {
+static const VMInitParam STAGE_SCRIPT_VM_PARAM = {
     16, 8, STA_SCRIPT_COMMANDS, STA_SCRIPT_COMMAND_COUNT, NULL, 0, 0,
 };
 
-StaActScriptSys *StaActScript_InitSystem(HeapID heapId, StaActing *stage) {
+StaActScriptSys *StageScript_InitSystem(HeapID heapId, StaActing *stage) {
     u8 i;
     StaActScriptSys *sys = GFL_HeapAllocate(heapId, sizeof(StaActScriptSys), FALSE, "sta_act_script.c", 63);
 
@@ -30,9 +30,9 @@ StaActScriptSys *StaActScript_InitSystem(HeapID heapId, StaActing *stage) {
     return sys;
 }
 
-void StaActScript_TermSystem(StaActScriptSys *sys) {
+void StageScript_TermSystem(StaActScriptSys *sys) {
     u8 i;
-    StaActScriptTask *task;
+    StageScriptTask *task;
 
     for (i = 0; i < STA_SCRIPT_MAX; i++) {
         if (sys->scripts[i] != NULL) {
@@ -47,9 +47,9 @@ void StaActScript_TermSystem(StaActScriptSys *sys) {
     }
     task = NNS_FndGetNextListObject(&sys->tasks, NULL);
     while (task != NULL) {
-        StaActScriptTask *next = NNS_FndGetNextListObject(&sys->tasks, task);
+        StageScriptTask *next = NNS_FndGetNextListObject(&sys->tasks, task);
 
-        StaActScript_DelTask(sys, task);
+        StageScript_DelTask(sys, task);
         task = next;
     }
     GFL_TCBMgrDelete(sys->tcbMgr);
@@ -57,16 +57,16 @@ void StaActScript_TermSystem(StaActScriptSys *sys) {
     GFL_HeapFree(sys);
 }
 
-void StaActScript_UpdateSystem(StaActScriptSys *sys) {
+void StageScript_UpdateSystem(StaActScriptSys *sys) {
     BOOL allWaiting = TRUE;
     u32 count;
 
-    for (count = StaActing_GetUpdateCount(sys->stage); count != 0; count--) {
+    for (count = StageActing_GetUpdateCount(sys->stage); count != 0; count--) {
         u8 i;
 
         for (i = 0; i < STA_SCRIPT_MAX; i++) {
             if (sys->scripts[i] != NULL) {
-                if (StaActScript_RunScript(sys, sys->scripts[i]) == TRUE) {
+                if (StageScript_RunScript(sys, sys->scripts[i]) == TRUE) {
                     GFL_HeapFree(sys->scripts[i]);
                     sys->scripts[i] = NULL;
                 } else if ((sys->scripts[i]->flags & STA_SCRIPT_FLAG_SYNC) &&
@@ -88,7 +88,7 @@ void StaActScript_UpdateSystem(StaActScriptSys *sys) {
     }
 }
 
-StaActScript *StaActScript_CreateScript(StaActScriptSys *sys, const void *data, BOOL sync) {
+StageScript *StageScript_CreateScript(StaActScriptSys *sys, const void *data, BOOL sync) {
     u8 i;
 
     for (i = 0; i < STA_SCRIPT_MAX; i++) {
@@ -96,33 +96,33 @@ StaActScript *StaActScript_CreateScript(StaActScriptSys *sys, const void *data, 
             break;
         }
     }
-    sys->scripts[i] = GFL_HeapAllocate(sys->heapId, sizeof(StaActScript), FALSE, "sta_act_script.c", 196);
+    sys->scripts[i] = GFL_HeapAllocate(sys->heapId, sizeof(StageScript), FALSE, "sta_act_script.c", 196);
     sys->scripts[i]->data = data;
     sys->scripts[i]->file = NULL;
     sys->scripts[i]->wait = 0;
     sys->scripts[i]->frame = 0;
     sys->scripts[i]->flags = 0;
-    sys->scripts[i]->pokeNo = 0;
+    sys->scripts[i]->pokemonNumber = 0;
     sys->scripts[i]->index = i;
     if (sync == TRUE) {
         sys->scripts[i]->flags |= STA_SCRIPT_FLAG_SYNC;
     }
     sys->scripts[i]->sys = sys;
-    sys->scripts[i]->vm = VM_Create(sys->heapId, &STA_ACT_SCRIPT_VM_PARAM);
+    sys->scripts[i]->vm = VM_Create(sys->heapId, &STAGE_SCRIPT_VM_PARAM);
     VM_ChangeEnv(sys->scripts[i]->vm, sys->scripts[i]);
     VM_LoadScript(sys->scripts[i]->vm, sys->scripts[i]->data);
     return sys->scripts[i];
 }
 
-void StaActScript_CreateScriptFile(StaActScriptSys *sys, u32 *file, u32 index, u8 pokeNo) {
-    StaActScript *script = StaActScript_CreateScript(sys, (u8 *)file + file[index], FALSE);
+void StageScript_CreateScriptFile(StaActScriptSys *sys, u32 *file, u32 index, u8 pokemonNumber) {
+    StageScript *script = StageScript_CreateScript(sys, (u8 *)file + file[index], FALSE);
 
     script->file = file;
     script->flags |= STA_SCRIPT_FLAG_OWN_FILE;
-    script->pokeNo = pokeNo;
+    script->pokemonNumber = pokemonNumber;
 }
 
-static BOOL StaActScript_RunScript(StaActScriptSys *sys, StaActScript *script) {
+static BOOL StageScript_RunScript(StaActScriptSys *sys, StageScript *script) {
     if (script->wait != 0) {
         script->wait--;
     }
@@ -141,7 +141,7 @@ static BOOL StaActScript_RunScript(StaActScriptSys *sys, StaActScript *script) {
     return FALSE;
 }
 
-u8 StaActScript_GetScriptNum(StaActScriptSys *sys) {
+u8 StageScript_GetScriptNumber(StaActScriptSys *sys) {
     u8 i;
     u8 count = 0;
 
@@ -153,8 +153,8 @@ u8 StaActScript_GetScriptNum(StaActScriptSys *sys) {
     return count;
 }
 
-StaActScriptTask *StaActScript_AddTask(StaActScriptSys *sys, TCBFunc func, void *work, u32 priority) {
-    StaActScriptTask *task = GFL_HeapAllocate(sys->heapId, sizeof(StaActScriptTask), FALSE, "sta_act_script.c", 277);
+StageScriptTask *StageScript_AddTask(StaActScriptSys *sys, TCBFunc func, void *work, u32 priority) {
+    StageScriptTask *task = GFL_HeapAllocate(sys->heapId, sizeof(StageScriptTask), FALSE, "sta_act_script.c", 277);
 
     task->tcb = GFL_TCBMgrAddTask(sys->tcbMgr, func, work, priority);
     if (task->tcb != NULL) {
@@ -166,7 +166,7 @@ StaActScriptTask *StaActScript_AddTask(StaActScriptSys *sys, TCBFunc func, void 
     return NULL;
 }
 
-void StaActScript_DelTask(StaActScriptSys *sys, StaActScriptTask *task) {
+void StageScript_DelTask(StaActScriptSys *sys, StageScriptTask *task) {
     GFL_HeapFree(task->work);
     GFL_TCBRemove(task->tcb);
     NNS_FndRemoveListObject(&sys->tasks, task);

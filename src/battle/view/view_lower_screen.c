@@ -755,9 +755,9 @@ static BOOL BtlvScd_CommandInit(s32 *seq, void *arg) {
     MI_CpuClear16(&param, sizeof(param));
     param.scdState = scd->scdState;
     param.launcherPoints = scd->shooterEnergy;
-    param.pokePos =
+    param.pokemonPosition =
         BattlePosToViewPos(scd->mainModule, MonIDToBattlePos(scd->mainModule, scd->pokeCon, GetMonID(scd->mon)));
-    BtlvEffect_GaugeAction(param.pokePos);
+    BtlvEffect_GaugeAction(param.pokemonPosition);
     style = BtlSetup_GetBattleStyle(scd->mainModule);
     for (; side < 2; side++) {
         u8 playerClient;

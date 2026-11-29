@@ -9,24 +9,24 @@
 #include "musical/musical_stage_system.h"
 #include "struct_decls.h"
 
-#define STA_ACT_AUDIENCE_COUNT 60
+#define STAGE_AUDIENCE_COUNT 60
 
 // What a spectator looks at when no Pokémon or light is picked
-#define STA_ACT_AUDIENCE_NONE 0xff
+#define STAGE_AUDIENCE_NONE 0xff
 
 typedef struct {
-    // The position of the Pokémon looked at, or STA_ACT_AUDIENCE_NONE
+    // The position of the Pokémon looked at, or STAGE_AUDIENCE_NONE
     u8 target;
     // Frames until the spectator turns again
     u8 timer;
     // Which Pokémon's fan it is, which picks its look
     u8 type;
-    // Set to STA_ACT_AUDIENCE_NONE once the member is hidden
+    // Set to STAGE_AUDIENCE_NONE once the member is hidden
     u16 hidden;
     // Where it sits, in 4 by 4 tile blocks
     u8 x;
     u8 y;
-} StaActAudienceMember;
+} StageAudienceMember;
 
 struct StaActAudience {
     HeapID heapId;
@@ -34,18 +34,18 @@ struct StaActAudience {
     StaActing *stage;
     // Whether each Pokémon is being cheered for
     BOOL cheer[4];
-    // The light everyone looks at, or STA_ACT_AUDIENCE_NONE
+    // The light everyone looks at, or STAGE_AUDIENCE_NONE
     u8 lookTarget;
     // Whether the spectators pick what to look at again
     BOOL refresh;
-    StaActAudienceMember members[STA_ACT_AUDIENCE_COUNT];
+    StageAudienceMember members[STAGE_AUDIENCE_COUNT];
 };
 
-StaActAudience *StaActAudience_InitSystem(HeapID heapId, StaActing *stage, MusicalStageParam *param);
-void StaActAudience_TermSystem(StaActAudience *sys);
-void StaActAudience_UpdateSystem(StaActAudience *sys);
-void StaActAudience_SetCheerPoke(StaActAudience *sys, u8 pos, BOOL cheer);
-void StaActAudience_SetLookLight(StaActAudience *sys, u8 light);
-void StaActAudience_SetScrollOffset(StaActAudience *sys, int scroll);
+StaActAudience *StageAudience_InitSystem(HeapID heapId, StaActing *stage, MusicalStageParam *param);
+void StageAudience_TermSystem(StaActAudience *sys);
+void StageAudience_UpdateSystem(StaActAudience *sys);
+void StageAudience_SetCheerPokemon(StaActAudience *sys, u8 pos, BOOL cheer);
+void StageAudience_SetLookLight(StaActAudience *sys, u8 light);
+void StageAudience_SetScrollOffset(StaActAudience *sys, int scroll);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_AUDIENCE_H

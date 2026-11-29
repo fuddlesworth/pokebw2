@@ -41,7 +41,7 @@ MusicalPoke *MusicalSystem_InitPokeFromPkm(PartyPkm *pkm, HeapID heapId) {
     int i;
     MusicalPoke *poke = GFL_HeapAllocate(heapId, sizeof(MusicalPoke), TRUE, "musical_system.c", 147);
 
-    poke->owner = MUSICAL_POKE_OWNER_NONE;
+    poke->owner = MUSICAL_POKEMON_OWNER_NONE;
     poke->pkm = pkm;
     poke->points = 0;
     for (i = 0; i < 9; i++) {
@@ -57,11 +57,11 @@ MusicalPoke *MusicalSystem_InitPokeFromPkm(PartyPkm *pkm, HeapID heapId) {
     return poke;
 }
 
-MusicalPoke *MusicalSystem_InitPoke(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId) {
+MusicalPoke *MusicalSystem_InitPokemon(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId) {
     int i;
     MusicalPoke *poke = GFL_HeapAllocate(heapId, sizeof(MusicalPoke), TRUE, "musical_system.c", 171);
 
-    poke->owner = MUSICAL_POKE_OWNER_NONE;
+    poke->owner = MUSICAL_POKEMON_OWNER_NONE;
     poke->pkm = NULL;
     poke->points = 0;
     for (i = 0; i < 9; i++) {
@@ -85,7 +85,7 @@ Ov210Work *MusicalSystem_InitProgramData(HeapID heapId) {
     Ov210Work *work = GFL_HeapAllocate(heapId, sizeof(Ov210Work), FALSE, "musical_system.c", 200);
 
     work->programData = NULL;
-    work->msgArc = NULL;
+    work->messageArc = NULL;
     work->script = NULL;
     work->soundData = NULL;
     work->sound[MUSICAL_SOUND_SEQUENCE] = NULL;
@@ -98,8 +98,8 @@ void MusicalSystem_FreeProgramData(Ov210Work *work) {
     if (work->programData != NULL) {
         GFL_HeapFree(work->programData);
     }
-    if (work->msgArc != NULL) {
-        GFL_HeapFree(work->msgArc);
+    if (work->messageArc != NULL) {
+        GFL_HeapFree(work->messageArc);
     }
     if (work->script != NULL) {
         GFL_HeapFree(work->script);
@@ -128,7 +128,8 @@ void MusicalSystem_LoadProgramData(Ov210Work *work, SaveControl *save, GameData 
     }
 
     work->programData = GFL_ArcToolReadHeapNewLZGetLen(arc, MUSICAL_PROGRAM_FILE_DATA, FALSE, heapId, &work->size[0]);
-    work->msgArc = GFL_ArcToolReadHeapNewLZGetLen(arc, MUSICAL_PROGRAM_FILE_MESSAGES, FALSE, heapId, &work->size[1]);
+    work->messageArc =
+        GFL_ArcToolReadHeapNewLZGetLen(arc, MUSICAL_PROGRAM_FILE_MESSAGES, FALSE, heapId, &work->size[1]);
     work->script = GFL_ArcToolReadHeapNewLZGetLen(arc, MUSICAL_PROGRAM_FILE_SCRIPT, FALSE, heapId, &work->size[2]);
 
     sequenceSize = GFL_ArcToolGetDataLength(arc, MUSICAL_PROGRAM_FILE_SOUND_SEQUENCE);

@@ -172,7 +172,7 @@ static u32 HallOfFamePCSeq_PageMain(HallOfFamePCWork *wk) {
         return HallOfFamePCSeq_SetButtonAnime(wk, HALL_OF_FAME_PC_OBJ_RETURN, 9, HALL_OF_FAME_PC_SEQ_END_SET);
     case HALL_OF_FAME_PC_UI_DECIDE:
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        wk->pokeNext = wk->pokePos;
+        wk->pokeNext = wk->pokemonPosition;
         return HALL_OF_FAME_PC_SEQ_POKE_IN;
     case HALL_OF_FAME_PC_UI_POKE:
     case HALL_OF_FAME_PC_UI_POKE + 1:
@@ -188,7 +188,7 @@ static u32 HallOfFamePCSeq_PageMain(HallOfFamePCWork *wk) {
 }
 
 static u32 HallOfFamePCSeq_PageChange(HallOfFamePCWork *wk) {
-    wk->pokePos = 0;
+    wk->pokemonPosition = 0;
     HallOfFamePCObj_LoadPokemon(wk);
     HallOfFamePCBmp_PutTitle(wk);
     HallOfFamePCBmp_PutPage(wk);
@@ -217,13 +217,13 @@ static u32 HallOfFamePCSeq_PokeIn(HallOfFamePCWork *wk) {
     case HALL_OF_FAME_PC_SUBSEQ_WAIT_FADE:
         if (HallOfFamePCMain_IsPaletteFading(wk) == FALSE) {
             wk->subSeq = HALL_OF_FAME_PC_SUBSEQ_START_FADE;
-            pos = wk->pokePos;
+            pos = wk->pokemonPosition;
             if (wk->pokeNext == pos) {
-                wk->pokePos = wk->pokeNext;
+                wk->pokemonPosition = wk->pokeNext;
                 HallOfFamePCBmp_PutPokeInfo(wk);
                 return HALL_OF_FAME_PC_SEQ_POKE_MAIN;
             }
-            wk->pokePos = wk->pokeNext;
+            wk->pokemonPosition = wk->pokeNext;
             if (HallOfFamePCSeq_IsPokeOnLeft(wk, wk->pokeNext) == TRUE) {
                 wk->speed = -sHallOfFamePCSeqTurnSpeed[wk->teams[wk->page].count - 1];
                 HallOfFamePCSeq_SetTurn(wk, -HallOfFamePCSeq_CountTurnSteps(wk, pos, wk->pokeNext, 1));
@@ -274,9 +274,9 @@ static u32 HallOfFamePCSeq_PokeMain(HallOfFamePCWork *wk) {
     case HALL_OF_FAME_PC_UI_POKE + 3:
     case HALL_OF_FAME_PC_UI_POKE + 4:
     case HALL_OF_FAME_PC_UI_POKE + 5:
-        pos = wk->pokePos;
+        pos = wk->pokemonPosition;
         if (ret - HALL_OF_FAME_PC_UI_POKE != pos) {
-            wk->pokePos = ret - HALL_OF_FAME_PC_UI_POKE;
+            wk->pokemonPosition = ret - HALL_OF_FAME_PC_UI_POKE;
             if (HallOfFamePCSeq_IsPokeOnLeft(wk, ret - HALL_OF_FAME_PC_UI_POKE) == TRUE) {
                 wk->speed = -sHallOfFamePCSeqTurnSpeed[wk->teams[wk->page].count - 1];
                 HallOfFamePCSeq_SetTurn(wk, -HallOfFamePCSeq_CountTurnSteps(wk, pos, ret - HALL_OF_FAME_PC_UI_POKE, 1));
@@ -380,15 +380,15 @@ static BOOL HallOfFamePCSeq_MovePage(HallOfFamePCWork *wk, s8 move) {
 }
 
 static BOOL HallOfFamePCSeq_MovePoke(HallOfFamePCWork *wk, s8 move) {
-    s8 old = wk->pokePos;
+    s8 old = wk->pokemonPosition;
 
-    wk->pokePos += move;
-    if (wk->pokePos < 0) {
-        wk->pokePos = wk->teams[wk->page].count - 1;
-    } else if (wk->pokePos >= wk->teams[wk->page].count) {
-        wk->pokePos = 0;
+    wk->pokemonPosition += move;
+    if (wk->pokemonPosition < 0) {
+        wk->pokemonPosition = wk->teams[wk->page].count - 1;
+    } else if (wk->pokemonPosition >= wk->teams[wk->page].count) {
+        wk->pokemonPosition = 0;
     }
-    if (wk->pokePos != old) {
+    if (wk->pokemonPosition != old) {
         return TRUE;
     }
     return FALSE;
@@ -425,7 +425,7 @@ static u8 HallOfFamePCSeq_CountTurnSteps(HallOfFamePCWork *wk, s8 from, s8 to, s
 // Starts turning the ring by a number of places: each Pokémon goes to where the one that many places on is
 static void HallOfFamePCSeq_SetTurn(HallOfFamePCWork *wk, s8 move) {
     u32 i;
-    s16 pos = wk->pokePos;
+    s16 pos = wk->pokemonPosition;
     s16 next = pos + move;
     s32 speed, places, frames;
 

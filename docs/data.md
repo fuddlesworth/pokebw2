@@ -425,7 +425,7 @@ up to Arceus and `shared/footprint_*` for the rest (`app/pokedex/pokedex_info.c`
 The older musical sprite archive has its own `musical/` subfolder. Files identical to the regular sprite are omitted
 there; the packer uses the regular file for those entries, so an edit of one shows in both. Sprite forms have
 `form_<n>/` folders under their species, numbered by the forms' `sprite_offset` (`GetPokemonDataIDBase`); the musical
-sprites' follow Black and White's species data instead (`MusicalMcss_GetDataIDBase`), so a form's `musical/` is where
+sprites' follow Black and White's species data instead (`MusicalMultiCellSprite_GetDataIDBase`), so a form's `musical/` is where
 it has one. `egg/` holds the egg's sprites and icon, which every egg shows, and `species_icon.png`, the icon file of
 `SPECIES_EGG` itself; Manaphy's egg is `manaphy/egg/`. The Substitute doll is `shared/substitute/`
 (`BtlvMcss_SetSubstitute`), and `shared/substitute/musical/` is Black and White's copy, which nothing loads.

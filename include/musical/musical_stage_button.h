@@ -11,7 +11,7 @@
 #include "struct_decls.h"
 
 // What StaActButton.selected holds when no button was touched
-#define STA_ACT_BUTTON_NONE 2
+#define STAGE_BUTTON_NONE 2
 
 struct StaActButton {
     HeapID heapId;
@@ -35,9 +35,9 @@ struct StaActButton {
     CellActor *effect;
 };
 
-StaActButton *StaActButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *poke);
-void StaActButton_TermSystem(StaActButton *sys);
-void StaActButton_UpdateSystem(StaActButton *sys);
-void StaActButton_SetShowFlg(StaActButton *sys, BOOL show);
+StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *poke);
+void StageButton_TermSystem(StaActButton *sys);
+void StageButton_UpdateSystem(StaActButton *sys);
+void StageButton_SetShowFlag(StaActButton *sys, BOOL show);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_BUTTON_H

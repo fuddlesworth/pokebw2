@@ -23,11 +23,11 @@ struct StaActBg {
     G3DActor *actor;
 };
 
-StaActBg *StaActBg_InitSystem(HeapID heapId, StaActing *stage);
-void StaActBg_TermSystem(StaActBg *bg);
-void StaActBg_UpdateSystem(StaActBg *bg);
-void StaActBg_DrawSystem(StaActBg *bg);
-void StaActBg_LoadBg(StaActBg *bg, u8 bgNo);
-void StaActBg_SetScrollOffset(StaActBg *bg, u16 scroll);
+StaActBg *StageBg_InitSystem(HeapID heapId, StaActing *stage);
+void StageBg_TermSystem(StaActBg *bg);
+void StageBg_UpdateSystem(StaActBg *bg);
+void StageBg_DrawSystem(StaActBg *bg);
+void StageBg_LoadBg(StaActBg *bg, u8 bgNo);
+void StageBg_SetScrollOffset(StaActBg *bg, u16 scroll);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_BG_H

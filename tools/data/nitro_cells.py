@@ -33,7 +33,7 @@ docs/cells-and-animations.md describes the JSON, with its units and the values i
 A battle sprite's MULTI_CELL_SPRITE file (*_info.bin, the bin of MCSSLoadInfo in src/pml/pml_multi_cell_sprite.c) is its image's size and offset,
 each cell's quads, which are what MULTI_CELL_SPRITE draws for the cells that the animations index (a position and size, and the
 texture coordinates of the sprite's image), and the cells that keep animating while its idle animation stops the others,
-a list ended by a 0 and padded to 4 bytes. The musical's MULTI_CELL_SPRITE files (musical/*_info.bin, MusicalMcssBin in
+a list ended by a 0 and padded to 4 bytes. The musical's MULTI_CELL_SPRITE files (musical/*_info.bin, MusicalMultiCellSpriteBin in
 src/ov209/musical_mcss.c) are each cell's quads and the marker cells it carries, which aren't drawn but place the props,
 then the markers.
 
@@ -437,7 +437,7 @@ def write_mcss(data: dict) -> bytes:
     return pad4(blob + tail)
 
 
-# The musical's MULTI_CELL_SPRITE files (musical/*_info.bin, MusicalMcssBin in src/ov209/musical_mcss.c): each cell's quads and the
+# The musical's MULTI_CELL_SPRITE files (musical/*_info.bin, MusicalMultiCellSpriteBin in src/ov209/musical_mcss.c): each cell's quads and the
 # marker cells it carries, which aren't drawn but place the props, then the markers' table
 
 MARK = ("unknown", "kind", "x", "y", "rotation")

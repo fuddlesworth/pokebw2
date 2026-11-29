@@ -400,7 +400,7 @@ void HallOfFamePCObj_SortPriority(HallOfFamePCWork *wk) {
 }
 
 void HallOfFamePCObj_SetPokeFade(HallOfFamePCWork *wk, BOOL on) {
-    u16 pos = wk->pokePos;
+    u16 pos = wk->pokemonPosition;
     u16 i;
 
     for (i = 0; i < wk->teams[wk->page].count; i++) {

@@ -119,7 +119,7 @@ void HallOfFamePCBmp_PutPage(HallOfFamePCWork *wk) {
 }
 
 void HallOfFamePCBmp_PutPokeInfo(HallOfFamePCWork *wk) {
-    HallOfFamePokemon *poke = &wk->teams[wk->page].pokemon[wk->pokePos];
+    HallOfFamePokemon *poke = &wk->teams[wk->page].pokemon[wk->pokemonPosition];
     StrBuf *str;
     u32 i;
     u32 width;

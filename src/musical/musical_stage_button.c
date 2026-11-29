@@ -16,19 +16,19 @@
 #include "nitro/os.h"
 #include "nnsys/g3d.h"
 
-#define STA_ACT_ITEM_NONE 0xff
+#define STAGE_ITEM_NONE 0xff
 
 // Overlay 209's sta_act_button.c: the buttons of the props in the player's Pokémon's hands, which show the prop's
 // texture copied into the button's characters
 
 // The equip positions of the props in the hands
-#define STA_ACT_BUTTON_EQUIP_LEFT 7
-#define STA_ACT_BUTTON_EQUIP_RIGHT 8
+#define STAGE_BUTTON_EQUIP_LEFT 7
+#define STAGE_BUTTON_EQUIP_RIGHT 8
 
-static void StaActButton_InitGraphic(StaActButton *sys);
-static void StaActButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId, u32 size);
+static void StageButton_InitGraphic(StaActButton *sys);
+static void StageButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId, u32 size);
 
-StaActButton *StaActButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *poke) {
+StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *poke) {
     StaActButton *sys = GFL_HeapAllocate(heapId, sizeof(StaActButton), FALSE, "sta_act_button.c", 87);
 
     sys->heapId = heapId;
@@ -36,12 +36,12 @@ StaActButton *StaActButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPo
     sys->poke = poke;
     sys->active = FALSE;
     sys->pressed = FALSE;
-    sys->selected = STA_ACT_BUTTON_NONE;
-    sys->itemIds[0] = poke->equips[STA_ACT_BUTTON_EQUIP_LEFT].itemId;
-    sys->itemIds[1] = sys->poke->equips[STA_ACT_BUTTON_EQUIP_RIGHT].itemId;
+    sys->selected = STAGE_BUTTON_NONE;
+    sys->itemIds[0] = poke->equips[STAGE_BUTTON_EQUIP_LEFT].itemId;
+    sys->itemIds[1] = sys->poke->equips[STAGE_BUTTON_EQUIP_RIGHT].itemId;
     sys->used[0] = FALSE;
     sys->used[1] = FALSE;
-    StaActButton_InitGraphic(sys);
+    StageButton_InitGraphic(sys);
     GXS_SetVisibleWnd(GX_WNDMASK_W0);
     G2S_SetWnd0InsidePlane(GX_PLANEMASK_ALL, TRUE);
     G2S_SetWndOutsidePlane(GX_PLANEMASK_ALL, FALSE);
@@ -49,12 +49,12 @@ StaActButton *StaActButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPo
     return sys;
 }
 
-void StaActButton_TermSystem(StaActButton *sys) {
+void StageButton_TermSystem(StaActButton *sys) {
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    if (sys->itemIds[0] != STA_ACT_ITEM_NONE) {
+    if (sys->itemIds[0] != STAGE_ITEM_NONE) {
         ClActor_Delete(sys->buttons[0]);
     }
-    if (sys->itemIds[1] != STA_ACT_ITEM_NONE) {
+    if (sys->itemIds[1] != STAGE_ITEM_NONE) {
         ClActor_Delete(sys->buttons[1]);
     }
     ClActor_Delete(sys->effect);
@@ -71,7 +71,7 @@ void StaActButton_TermSystem(StaActButton *sys) {
     GFL_HeapFree(sys);
 }
 
-void StaActButton_UpdateSystem(StaActButton *sys) {
+void StageButton_UpdateSystem(StaActButton *sys) {
     if (sys->active == TRUE) {
         TouchRect rects[] = {
             { 144, 176, 16, 48 },
@@ -81,13 +81,13 @@ void StaActButton_UpdateSystem(StaActButton *sys) {
         s32 hit = GFL_HIDGetTouchPressedRect(rects);
 
         G2x_SetBlendBrightness_(REG_DB_BLDCNT_ADDR, 0x10, 0);
-        if (hit != TOUCH_RECT_NONE && sys->itemIds[hit] != STA_ACT_ITEM_NONE && sys->used[hit] == FALSE) {
+        if (hit != TOUCH_RECT_NONE && sys->itemIds[hit] != STAGE_ITEM_NONE && sys->used[hit] == FALSE) {
             ClActorPos pos;
 
             if (hit == 0) {
-                StaActing_UseItem(sys->stage, STA_ACT_BUTTON_EQUIP_LEFT);
+                StageActing_UseItem(sys->stage, STAGE_BUTTON_EQUIP_LEFT);
             } else {
-                StaActing_UseItem(sys->stage, STA_ACT_BUTTON_EQUIP_RIGHT);
+                StageActing_UseItem(sys->stage, STAGE_BUTTON_EQUIP_RIGHT);
             }
             G2x_SetBlendBrightness_(REG_DB_BLDCNT_ADDR, 0x10, -8);
             sys->used[hit] = TRUE;
@@ -102,13 +102,13 @@ void StaActButton_UpdateSystem(StaActButton *sys) {
             GCTX_HIDSetUsingTouch(TRUE);
         }
     }
-    if (sys->selected != STA_ACT_BUTTON_NONE) {
-        if (StaActing_IsUsingItem(sys->stage) == FALSE) {
+    if (sys->selected != STAGE_BUTTON_NONE) {
+        if (StageActing_IsUsingItem(sys->stage) == FALSE) {
             if (sys->pressed == FALSE) {
                 sys->active = TRUE;
                 ClActor_SetVisible(sys->buttons[sys->selected], FALSE);
                 ClActor_SetVisible(sys->items[sys->selected], FALSE);
-                sys->selected = STA_ACT_BUTTON_NONE;
+                sys->selected = STAGE_BUTTON_NONE;
             }
         } else if (sys->pressed == TRUE) {
             sys->pressed = FALSE;
@@ -119,9 +119,9 @@ void StaActButton_UpdateSystem(StaActButton *sys) {
     }
 }
 
-static void StaActButton_InitGraphic(StaActButton *sys) {
+static void StageButton_InitGraphic(StaActButton *sys) {
     u8 i;
-    MusItemData *itemData = StaActing_GetItemData(sys->stage);
+    MusItemData *itemData = StageActing_GetItemData(sys->stage);
     ArcTool *arc;
     ClActorSetup setup;
     ClActorSetup effectSetup;
@@ -142,7 +142,7 @@ static void StaActButton_InitGraphic(StaActButton *sys) {
     sys->cellAnims[2] = ClActSys_LoadCellAnims(arc, 18, 22, sys->heapId);
     GFL_ArcToolFree(arc);
     for (i = 0; i < 2; i++) {
-        if (sys->itemIds[i] != STA_ACT_ITEM_NONE) {
+        if (sys->itemIds[i] != STAGE_ITEM_NONE) {
             u32 size = MusItemData_GetTexSize(MusItemData_GetItem(itemData, sys->itemIds[i]));
 
             if (i == 0) {
@@ -161,7 +161,7 @@ static void StaActButton_InitGraphic(StaActButton *sys) {
                                            CLACT_SURFACE_SUB, sys->heapId);
             ClActor_SetVisible(sys->buttons[i], FALSE);
             ClActor_SetVisible(sys->items[i], FALSE);
-            StaActButton_LoadItemTexture(sys, i, sys->itemIds[i], size);
+            StageButton_LoadItemTexture(sys, i, sys->itemIds[i], size);
         }
     }
     effectSetup.x = 128;
@@ -176,10 +176,10 @@ static void StaActButton_InitGraphic(StaActButton *sys) {
 }
 
 // Copies the prop's texture, of the BillboardActor size `size`, into the characters of the prop's cell
-static void StaActButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId, u32 size) {
+static void StageButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId, u32 size) {
     void *file;
     NNSG3dResTex *tex;
-    u32 plttOfs;
+    u32 plttOffset;
     u32 texSize;
     u32 plttSize;
     u32 charAddr;
@@ -195,14 +195,14 @@ static void StaActButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId
     file = GFL_ArcSysReadHeapNewLZ(ARCID_MUSICAL_ITEM, itemId, FALSE, sys->heapId);
     tex = NNS_G3dGetTex(file);
     texData = (u8 *)tex + tex->texInfo.ofsTex;
-    plttOfs = tex->plttInfo.ofsPlttData;
+    plttOffset = tex->plttInfo.ofsPlttData;
     texSize = tex->texInfo.sizeTex << 3;
     plttSize = tex->plttInfo.sizePltt << 3;
     charAddr = ClActSys_GetCharVramAddr(sys->chars[0], TRUE);
     charAddr += index << 11;
 
-    DC_FlushRange((u8 *)tex + plttOfs, plttSize);
-    GXS_LoadOBJPltt((u8 *)tex + plttOfs, index << 5, plttSize);
+    DC_FlushRange((u8 *)tex + plttOffset, plttSize);
+    GXS_LoadOBJPltt((u8 *)tex + plttOffset, index << 5, plttSize);
     DC_FlushRange(texData, texSize);
     yStart = 0;
     switch (size) {
@@ -244,12 +244,12 @@ static void StaActButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId
     GFL_HeapFree(file);
 }
 
-void StaActButton_SetShowFlg(StaActButton *sys, BOOL show) {
-    if (sys->itemIds[0] != STA_ACT_ITEM_NONE) {
+void StageButton_SetShowFlag(StaActButton *sys, BOOL show) {
+    if (sys->itemIds[0] != STAGE_ITEM_NONE) {
         ClActor_SetVisible(sys->buttons[0], show);
         ClActor_SetVisible(sys->items[0], show);
     }
-    if (sys->itemIds[1] != STA_ACT_ITEM_NONE) {
+    if (sys->itemIds[1] != STAGE_ITEM_NONE) {
         ClActor_SetVisible(sys->buttons[1], show);
         ClActor_SetVisible(sys->items[1], show);
     }

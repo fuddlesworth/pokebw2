@@ -38,19 +38,19 @@
 // keep the photo, replacing the one in the save; otherwise it waits for the return button
 
 enum {
-    MUS_SHOT_INFO_STATE_START,
-    MUS_SHOT_INFO_STATE_WAIT_WIPE,
-    MUS_SHOT_INFO_STATE_WAIT_MESSAGE,
-    MUS_SHOT_INFO_STATE_MENU,
+    MUSICAL_SHOT_INFO_STATE_START,
+    MUSICAL_SHOT_INFO_STATE_WAIT_WIPE,
+    MUSICAL_SHOT_INFO_STATE_WAIT_MESSAGE,
+    MUSICAL_SHOT_INFO_STATE_MENU,
     // Waiting for the other players before leaving
-    MUS_SHOT_INFO_STATE_SYNC,
-    MUS_SHOT_INFO_STATE_WAIT_RETURN,
-    MUS_SHOT_INFO_STATE_RETURN,
-    MUS_SHOT_INFO_STATE_END,
+    MUSICAL_SHOT_INFO_STATE_SYNC,
+    MUSICAL_SHOT_INFO_STATE_WAIT_RETURN,
+    MUSICAL_SHOT_INFO_STATE_RETURN,
+    MUSICAL_SHOT_INFO_STATE_END,
 };
 
 // The message of the musical's system messages that the communication waits with
-#define MUS_SHOT_INFO_SYNC_ID 71
+#define MUSICAL_SHOT_INFO_SYNC_ID 71
 
 struct MusShotInfo {
     HeapID heapId;
@@ -82,20 +82,20 @@ struct MusShotInfo {
     CellActor *returnButton;
 };
 
-static void MusShotInfo_InitGraphics(MusShotInfo *info);
-static void MusShotInfo_InitBG(const BGSetup *setup, u8 bg, u8 mode);
-static void MusShotInfo_InitMessage(MusShotInfo *info);
-static void MusShotInfo_ExitMessage(MusShotInfo *info);
-static void MusShotInfo_PrintMessage(MusShotInfo *info, u32 msgId);
-static void MusShotInfo_PrintMessageNow(MusShotInfo *info, u32 msgId);
-static void MusShotInfo_CreateMenu(MusShotInfo *info);
+static void MusicalShotInfo_InitGraphics(MusShotInfo *info);
+static void MusicalShotInfo_InitBG(const BGSetup *setup, u8 bg, u8 mode);
+static void MusicalShotInfo_InitMessage(MusShotInfo *info);
+static void MusicalShotInfo_ExitMessage(MusShotInfo *info);
+static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 msgId);
+static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 msgId);
+static void MusicalShotInfo_CreateMenu(MusShotInfo *info);
 
-static const TouchRect MUS_SHOT_INFO_RETURN_RECT[] = {
+static const TouchRect MUSICAL_SHOT_INFO_RETURN_RECT[] = {
     { 168, 192, 232, 255 },
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static const BGSetup MUS_SHOT_INFO_BG4_SETUP = {
+static const BGSetup MUSICAL_SHOT_INFO_BG4_SETUP = {
     0,
     0,
     0x1000,
@@ -111,7 +111,7 @@ static const BGSetup MUS_SHOT_INFO_BG4_SETUP = {
     FALSE,
 };
 
-static const BGSetup MUS_SHOT_INFO_BG6_SETUP = {
+static const BGSetup MUSICAL_SHOT_INFO_BG6_SETUP = {
     0,
     0,
     0x800,
@@ -127,7 +127,7 @@ static const BGSetup MUS_SHOT_INFO_BG6_SETUP = {
     FALSE,
 };
 
-static const BGSetup MUS_SHOT_INFO_BG7_SETUP = {
+static const BGSetup MUSICAL_SHOT_INFO_BG7_SETUP = {
     0,
     0,
     0x800,
@@ -143,7 +143,8 @@ static const BGSetup MUS_SHOT_INFO_BG7_SETUP = {
     FALSE,
 };
 
-MusShotInfo *MusShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave, MusCommWork *comm, HeapID heapId) {
+MusShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave, MusCommWork *comm,
+                                    HeapID heapId) {
     MusShotInfo *info = GFL_HeapAllocate(heapId, sizeof(MusShotInfo), TRUE, "mus_shot_info.c", 141);
 
     info->heapId = heapId;
@@ -154,19 +155,19 @@ MusShotInfo *MusShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSa
     info->msgStr = NULL;
     info->scrollTimer = 0;
     if (askSave == TRUE) {
-        info->state = MUS_SHOT_INFO_STATE_START;
+        info->state = MUSICAL_SHOT_INFO_STATE_START;
     } else {
-        info->state = MUS_SHOT_INFO_STATE_WAIT_WIPE;
+        info->state = MUSICAL_SHOT_INFO_STATE_WAIT_WIPE;
     }
-    MusShotInfo_InitGraphics(info);
-    MusShotInfo_InitMessage(info);
+    MusicalShotInfo_InitGraphics(info);
+    MusicalShotInfo_InitMessage(info);
     info->menuRes = AppTaskMenuRes_Create(4, 12, info->font, info->printQueue, info->heapId);
     GFL_NetSetIconScreen(FALSE, heapId);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     return info;
 }
 
-void MusShotInfo_Delete(MusShotInfo *info) {
+void MusicalShotInfo_Delete(MusShotInfo *info) {
     AppTaskMenuRes_Free(info->menuRes);
     if (info->askSave == FALSE) {
         ClActSys_FreePltt(info->returnPalette);
@@ -175,38 +176,38 @@ void MusShotInfo_Delete(MusShotInfo *info) {
         ClActor_Delete(info->returnButton);
     }
     ClActUnit_Delete(info->clactUnit);
-    MusShotInfo_ExitMessage(info);
+    MusicalShotInfo_ExitMessage(info);
     GFL_BGSysReleaseBG(4);
     GFL_BGSysReleaseBG(6);
     GFL_BGSysReleaseBG(7);
     GFL_HeapFree(info);
 }
 
-void MusShotInfo_Main(MusShotInfo *info) {
+void MusicalShotInfo_Main(MusShotInfo *info) {
     u8 pos;
 
     switch (info->state) {
-    case MUS_SHOT_INFO_STATE_START:
-        info->state = MUS_SHOT_INFO_STATE_WAIT_WIPE;
+    case MUSICAL_SHOT_INFO_STATE_START:
+        info->state = MUSICAL_SHOT_INFO_STATE_WAIT_WIPE;
         GFL_SndSEPlay(SEQ_SE_MSCL_14);
         // fallthrough
-    case MUS_SHOT_INFO_STATE_WAIT_WIPE:
+    case MUSICAL_SHOT_INFO_STATE_WAIT_WIPE:
         if (GFL_WipeIsFinished() == TRUE) {
             if (info->askSave == TRUE) {
-                MusShotInfo_PrintMessage(info, 3);
-                info->state = MUS_SHOT_INFO_STATE_WAIT_MESSAGE;
+                MusicalShotInfo_PrintMessage(info, 3);
+                info->state = MUSICAL_SHOT_INFO_STATE_WAIT_MESSAGE;
             } else {
-                info->state = MUS_SHOT_INFO_STATE_WAIT_RETURN;
+                info->state = MUSICAL_SHOT_INFO_STATE_WAIT_RETURN;
             }
         }
         break;
-    case MUS_SHOT_INFO_STATE_WAIT_MESSAGE:
+    case MUSICAL_SHOT_INFO_STATE_WAIT_MESSAGE:
         if (info->stream == NULL) {
-            MusShotInfo_CreateMenu(info);
-            info->state = MUS_SHOT_INFO_STATE_MENU;
+            MusicalShotInfo_CreateMenu(info);
+            info->state = MUSICAL_SHOT_INFO_STATE_MENU;
         }
         break;
-    case MUS_SHOT_INFO_STATE_MENU:
+    case MUSICAL_SHOT_INFO_STATE_MENU:
         AppTaskMenu_Update(info->menu);
         if (AppTaskMenu_IsFlashFinished(info->menu) == TRUE) {
             pos = AppTaskMenu_GetCursorPos(info->menu);
@@ -215,38 +216,39 @@ void MusShotInfo_Main(MusShotInfo *info) {
                 MI_CpuCopy8(info->shot, MusicalSave_GetShot(info->save), sizeof(MusicalShot));
             }
             if (info->comm != NULL) {
-                info->state = MUS_SHOT_INFO_STATE_SYNC;
-                MusComm_SendTiming(info->comm, MUS_SHOT_INFO_SYNC_ID);
-                MusShotInfo_PrintMessageNow(info, 6);
+                info->state = MUSICAL_SHOT_INFO_STATE_SYNC;
+                MusComm_SendTiming(info->comm, MUSICAL_SHOT_INFO_SYNC_ID);
+                MusicalShotInfo_PrintMessageNow(info, 6);
             } else {
-                info->state = MUS_SHOT_INFO_STATE_END;
+                info->state = MUSICAL_SHOT_INFO_STATE_END;
             }
         } else if (GFL_NetErrCheck()) {
             AppTaskMenu_Free(info->menu);
-            info->state = MUS_SHOT_INFO_STATE_END;
+            info->state = MUSICAL_SHOT_INFO_STATE_END;
         }
         break;
-    case MUS_SHOT_INFO_STATE_SYNC:
-        if (MusComm_IsTimingReached(info->comm, MUS_SHOT_INFO_SYNC_ID) == TRUE) {
-            info->state = MUS_SHOT_INFO_STATE_END;
+    case MUSICAL_SHOT_INFO_STATE_SYNC:
+        if (MusComm_IsTimingReached(info->comm, MUSICAL_SHOT_INFO_SYNC_ID) == TRUE) {
+            info->state = MUSICAL_SHOT_INFO_STATE_END;
         } else if (GFL_NetErrCheck()) {
-            info->state = MUS_SHOT_INFO_STATE_END;
+            info->state = MUSICAL_SHOT_INFO_STATE_END;
         }
         break;
-    case MUS_SHOT_INFO_STATE_WAIT_RETURN:
-        if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) || GFL_HIDGetTouchPressedRect(MUS_SHOT_INFO_RETURN_RECT) == 0) {
+    case MUSICAL_SHOT_INFO_STATE_WAIT_RETURN:
+        if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) ||
+            GFL_HIDGetTouchPressedRect(MUSICAL_SHOT_INFO_RETURN_RECT) == 0) {
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
-            info->state = MUS_SHOT_INFO_STATE_RETURN;
+            info->state = MUSICAL_SHOT_INFO_STATE_RETURN;
             ClActor_SetSequence(info->returnButton, 9);
             ClActor_SetAutoAnim(info->returnButton, TRUE);
         }
         break;
-    case MUS_SHOT_INFO_STATE_RETURN:
+    case MUSICAL_SHOT_INFO_STATE_RETURN:
         if (ClActor_IsAnimActive(info->returnButton) == FALSE) {
-            info->state = MUS_SHOT_INFO_STATE_END;
+            info->state = MUSICAL_SHOT_INFO_STATE_END;
         }
         break;
-    case MUS_SHOT_INFO_STATE_END:
+    case MUSICAL_SHOT_INFO_STATE_END:
         break;
     }
 
@@ -269,19 +271,19 @@ void MusShotInfo_Main(MusShotInfo *info) {
     }
 }
 
-BOOL MusShotInfo_IsFinished(MusShotInfo *info) {
-    if (info->state == MUS_SHOT_INFO_STATE_END) {
+BOOL MusicalShotInfo_IsFinished(MusShotInfo *info) {
+    if (info->state == MUSICAL_SHOT_INFO_STATE_END) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void MusShotInfo_InitGraphics(MusShotInfo *info) {
+static void MusicalShotInfo_InitGraphics(MusShotInfo *info) {
     ArcTool *arc;
 
-    MusShotInfo_InitBG(&MUS_SHOT_INFO_BG4_SETUP, 4, 0);
-    MusShotInfo_InitBG(&MUS_SHOT_INFO_BG6_SETUP, 6, 0);
-    MusShotInfo_InitBG(&MUS_SHOT_INFO_BG7_SETUP, 7, 0);
+    MusicalShotInfo_InitBG(&MUSICAL_SHOT_INFO_BG4_SETUP, 4, 0);
+    MusicalShotInfo_InitBG(&MUSICAL_SHOT_INFO_BG6_SETUP, 6, 0);
+    MusicalShotInfo_InitBG(&MUSICAL_SHOT_INFO_BG7_SETUP, 7, 0);
     info->clactUnit = ClActUnit_Create(8, 0, info->heapId);
     ClActUnit_UseSystemRenderer(info->clactUnit);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
@@ -319,14 +321,14 @@ static void MusShotInfo_InitGraphics(MusShotInfo *info) {
     }
 }
 
-static void MusShotInfo_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
+static void MusicalShotInfo_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
     GFL_BGSysCreateBG(bg, setup, mode);
     GFL_BGSysSetBGEnabled(bg, TRUE);
     GFL_BGSysClearBG(bg);
     GFL_BGSysLoadScr(bg);
 }
 
-static void MusShotInfo_InitMessage(MusShotInfo *info) {
+static void MusicalShotInfo_InitMessage(MusShotInfo *info) {
     info->msgWin = BmpWin_CreateDynamic(4, 1, 1, 30, 4, 10, TRUE);
     BmpWin_FlushChar(info->msgWin);
     BmpWin_FlushMap(info->msgWin);
@@ -344,7 +346,7 @@ static void MusShotInfo_InitMessage(MusShotInfo *info) {
     info->printQueue = PrintQueue_CreateDefault(info->heapId);
 }
 
-static void MusShotInfo_ExitMessage(MusShotInfo *info) {
+static void MusicalShotInfo_ExitMessage(MusShotInfo *info) {
     PrintQueue_Clear(info->printQueue);
     PrintQueue_Free(info->printQueue);
     if (info->waitIcon != NULL) {
@@ -363,7 +365,7 @@ static void MusShotInfo_ExitMessage(MusShotInfo *info) {
     GFL_TCBExMgrFree(info->tcbManager);
 }
 
-static void MusShotInfo_PrintMessage(MusShotInfo *info, u32 msgId) {
+static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 msgId) {
     if (info->stream != NULL) {
         PrintStream_Delete(info->stream);
         info->stream = NULL;
@@ -379,7 +381,7 @@ static void MusShotInfo_PrintMessage(MusShotInfo *info, u32 msgId) {
     BmpWin_DrawFrame(info->msgWin, TRUE, 1, 11);
 }
 
-static void MusShotInfo_PrintMessageNow(MusShotInfo *info, u32 msgId) {
+static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 msgId) {
     if (info->msgStr != NULL) {
         GFL_StrBufFree(info->msgStr);
         info->msgStr = NULL;
@@ -391,7 +393,7 @@ static void MusShotInfo_PrintMessageNow(MusShotInfo *info, u32 msgId) {
     BmpWin_DrawFrame(info->msgWin, TRUE, 1, 11);
 }
 
-static void MusShotInfo_CreateMenu(MusShotInfo *info) {
+static void MusicalShotInfo_CreateMenu(MusShotInfo *info) {
     AppTaskMenuItem items[2];
     AppTaskMenuInit init;
 

@@ -37,15 +37,15 @@ struct StaActLightSys {
     u32 cellAnims;
 };
 
-StaActLightSys *StaActLight_InitSystem(HeapID heapId, StaActing *stage);
-void StaActLight_TermSystem(StaActLightSys *sys);
-void StaActLight_UpdateSystem(StaActLightSys *sys);
-void StaActLight_DrawSystem(StaActLightSys *sys);
-StaActLight *StaActLight_AddLight(StaActLightSys *sys, u32 type);
-void StaActLight_DelLight(StaActLightSys *sys, StaActLight *light);
-void StaActLight_SetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos);
-void StaActLight_GetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos);
-void StaActLight_SetColor(StaActLightSys *sys, StaActLight *light, GXRgb color, u8 alpha);
-void StaActLight_SetElemB(StaActLightSys *sys, StaActLight *light, u32 paramA, u32 paramB);
+StaActLightSys *StageLight_InitSystem(HeapID heapId, StaActing *stage);
+void StageLight_TermSystem(StaActLightSys *sys);
+void StageLight_UpdateSystem(StaActLightSys *sys);
+void StageLight_DrawSystem(StaActLightSys *sys);
+StaActLight *StageLight_AddLight(StaActLightSys *sys, u32 type);
+void StageLight_DelLight(StaActLightSys *sys, StaActLight *light);
+void StageLight_SetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos);
+void StageLight_GetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos);
+void StageLight_SetColor(StaActLightSys *sys, StaActLight *light, GXRgb color, u8 alpha);
+void StageLight_SetElemB(StaActLightSys *sys, StaActLight *light, u32 paramA, u32 paramB);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_LIGHT_H

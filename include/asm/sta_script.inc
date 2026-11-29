@@ -8,8 +8,8 @@
     .set FALSE, 0
     .set TRUE, 1
 
-    // The Pokémon the script was started for, or that SetPokeMask set (StaScript_GetPokeMask)
-    .set STA_SCRIPT_OWN_POKE, -1
+    // The Pokémon the script was started for, or that SetPokeMask set (StaScript_GetPokemonMask)
+    .set STA_SCRIPT_OWN_POKEMON, -1
 
     .macro StaScriptCommand id
     .2byte \id
@@ -147,13 +147,13 @@ ScriptStart:
     .4byte \wait
     .endm
 
-    // Sets the positions STA_SCRIPT_OWN_POKE means
-    .macro SetPokeMask poke0, poke1, poke2, poke3
+    // Sets the positions STA_SCRIPT_OWN_POKEMON means
+    .macro SetPokeMask pokemon0, pokemon1, pokemon2, pokemon3
     StaScriptCommand 17
-    .4byte \poke0
-    .4byte \poke1
-    .4byte \poke2
-    .4byte \poke3
+    .4byte \pokemon0
+    .4byte \pokemon1
+    .4byte \pokemon2
+    .4byte \pokemon3
     .endm
 
     // Adds a stage object in a slot
@@ -205,27 +205,27 @@ ScriptStart:
     .endm
 
     // Creates an emitter of a slot's effect at a position
-    .macro EmitterCreate index, emitterNo, x, y, z
+    .macro EmitterCreate index, emitterNumber, x, y, z
     StaScriptCommand 25
     .4byte \index
-    .4byte \emitterNo
+    .4byte \emitterNumber
     .4byte \x
     .4byte \y
     .4byte \z
     .endm
 
     // Deletes an emitter of a slot's effect
-    .macro EmitterDelete index, emitterNo
+    .macro EmitterDelete index, emitterNumber
     StaScriptCommand 26
     .4byte \index
-    .4byte \emitterNo
+    .4byte \emitterNumber
     .endm
 
     // Creates an emitter at random positions in a box, count times, every period frames
-    .macro EmitterRandom index, emitterNo, period, count, minX, minY, minZ, maxX, maxY, maxZ
+    .macro EmitterRandom index, emitterNumber, period, count, minX, minY, minZ, maxX, maxY, maxZ
     StaScriptCommand 27
     .4byte \index
-    .4byte \emitterNo
+    .4byte \emitterNumber
     .4byte \period
     .4byte \count
     .4byte \minX

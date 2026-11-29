@@ -13,7 +13,7 @@
 
 #define STA_SCRIPT_MAX 10
 
-// StaActScript.flags
+// StageScript.flags
 #define STA_SCRIPT_FLAG_END 0x1
 // Runs in step with the other synced scripts, waiting for them at STA_SCRIPT_FLAG_WAIT_SYNC
 #define STA_SCRIPT_FLAG_SYNC 0x2
@@ -32,35 +32,35 @@ typedef struct {
     u16 wait;
     u16 flags;
     // The Pokémon the script moves
-    u8 pokeNo;
+    u8 pokemonNumber;
     u8 index;
-} StaActScript;
+} StageScript;
 
 // A task a script command started, and its work, which is freed with it
 typedef struct {
     NNSFndLink link;
     void *work;
     TCB *tcb;
-} StaActScriptTask;
+} StageScriptTask;
 
 struct StaActScriptSys {
     HeapID heapId;
     TCBManager *tcbMgr;
     void *tcbWork;
-    StaActScript *scripts[STA_SCRIPT_MAX];
+    StageScript *scripts[STA_SCRIPT_MAX];
     StaActing *stage;
     NNSFndList tasks;
 };
 
-StaActScriptSys *StaActScript_InitSystem(HeapID heapId, StaActing *stage);
-void StaActScript_TermSystem(StaActScriptSys *sys);
-void StaActScript_UpdateSystem(StaActScriptSys *sys);
-StaActScript *StaActScript_CreateScript(StaActScriptSys *sys, const void *data, BOOL sync);
+StaActScriptSys *StageScript_InitSystem(HeapID heapId, StaActing *stage);
+void StageScript_TermSystem(StaActScriptSys *sys);
+void StageScript_UpdateSystem(StaActScriptSys *sys);
+StageScript *StageScript_CreateScript(StaActScriptSys *sys, const void *data, BOOL sync);
 // Runs the script at an index of a file of scripts, a table of their offsets, which the script frees
-void StaActScript_CreateScriptFile(StaActScriptSys *sys, u32 *file, u32 index, u8 pokeNo);
-u8 StaActScript_GetScriptNum(StaActScriptSys *sys);
-StaActScriptTask *StaActScript_AddTask(StaActScriptSys *sys, TCBFunc func, void *work, u32 priority);
-void StaActScript_DelTask(StaActScriptSys *sys, StaActScriptTask *task);
+void StageScript_CreateScriptFile(StaActScriptSys *sys, u32 *file, u32 index, u8 pokemonNumber);
+u8 StageScript_GetScriptNumber(StaActScriptSys *sys);
+StageScriptTask *StageScript_AddTask(StaActScriptSys *sys, TCBFunc func, void *work, u32 priority);
+void StageScript_DelTask(StaActScriptSys *sys, StageScriptTask *task);
 
 // script_command.c's commands
 extern VMCommand STA_SCRIPT_COMMANDS[];

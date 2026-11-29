@@ -26,14 +26,14 @@ struct Ov210Work {
     // The program's data, which the program (overlay 12) reads
     void *programData;
     // The archive of the program's messages
-    void *msgArc;
+    void *messageArc;
     // The program's script for overlay 209's stage, a table of the offsets of its scripts
     u32 *script;
     // One allocation holding the sizes of the three sound files, then the files
     u32 *soundData;
     // The program's sound data, which the stage passes to the sound functions
     void *sound[3];
-    // The sizes of programData, msgArc and script
+    // The sizes of programData, messageArc and script
     u32 size[3];
     // The size of soundData
     u32 soundDataSize;
@@ -45,14 +45,14 @@ typedef struct {
     s16 rotation;
     // The slot it is worn on
     u8 slot;
-} MusicalPokeEquip;
+} MusicalPokemonEquip;
 
 // Who frees a MusicalPoke: the event, the communication or the stage, and none yet when it is made
 enum {
-    MUSICAL_POKE_OWNER_EVENT,
-    MUSICAL_POKE_OWNER_COMM,
-    MUSICAL_POKE_OWNER_STAGE,
-    MUSICAL_POKE_OWNER_NONE = 4,
+    MUSICAL_POKEMON_OWNER_EVENT,
+    MUSICAL_POKEMON_OWNER_COMM,
+    MUSICAL_POKEMON_OWNER_STAGE,
+    MUSICAL_POKEMON_OWNER_NONE = 4,
 };
 
 // A Pokémon on the stage
@@ -66,7 +66,7 @@ struct MusicalPoke {
     u8 form;
     u8 rare;
     u32 personality;
-    MusicalPokeEquip equips[9];
+    MusicalPokemonEquip equips[9];
     u16 points;
     // The points of its props of each kind
     u16 kindPoints[4];
@@ -79,7 +79,7 @@ struct MusicalPoke {
 // Whether a party Pokémon can join the musical: not an egg, and not in a form it would lose in a box
 BOOL MusicalSystem_CanJoin(PartyPkm *pkm);
 MusicalPoke *MusicalSystem_InitPokeFromPkm(PartyPkm *pkm, HeapID heapId);
-MusicalPoke *MusicalSystem_InitPoke(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId);
+MusicalPoke *MusicalSystem_InitPokemon(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId);
 Ov210Work *MusicalSystem_InitProgramData(HeapID heapId);
 void MusicalSystem_FreeProgramData(Ov210Work *work);
 // Loads a program's data

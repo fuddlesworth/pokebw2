@@ -225,7 +225,7 @@ The image is 256×128 pixels, so `s` and `t` stay below 1048576 and 524288.
 
 ## The musical's MULTI_CELL_SPRITE files (`musical/*_info.bin`)
 
-The Pokémon Musical's older sprites (`MusicalMcssBin` in `musical/musical_multi_cell_sprite.c`): each cell's quads as above, the
+The Pokémon Musical's older sprites (`MusicalMultiCellSpriteBin` in `musical/musical_multi_cell_sprite.c`): each cell's quads as above, the
 marker cells it carries, which aren't drawn but tell the musical where to put the props, and the markers.
 
 | Field | Meaning |

@@ -120,8 +120,8 @@ void MusicalProgram_Free(MusicalProgram *program) {
 }
 
 // Shares out each kind's points among the props of that kind on the stage, and gives the Pokémon their points
-void MusicalProgram_CalcPoints(HeapID heapId, MusicalProgram *program, MusicalStageParam *stage) {
-    void *items = MusItemData_Init(heapId);
+void MusicalProgram_CalculationPoints(HeapID heapId, MusicalProgram *program, MusicalStageParam *stage) {
+    void *items = MusicalItemData_Init(heapId);
     u8 i;
     u8 j;
     u8 totals[4];
@@ -139,7 +139,7 @@ void MusicalProgram_CalcPoints(HeapID heapId, MusicalProgram *program, MusicalSt
 
         for (slot = 0; slot < 9; slot++) {
             if (poke->equips[slot].itemId != MUSICAL_ITEM_NONE) {
-                u8 kind = MusItemData_GetKind(items, poke->equips[slot].itemId);
+                u8 kind = MusicalItemData_GetKind(items, poke->equips[slot].itemId);
 
                 counts[i][kind]++;
                 totals[kind]++;
@@ -159,7 +159,7 @@ void MusicalProgram_CalcPoints(HeapID heapId, MusicalProgram *program, MusicalSt
             poke->kindPoints[j] = value;
         }
     }
-    MusItemData_Free(items);
+    MusicalItemData_Free(items);
 }
 
 u8 MusicalProgram_GetKindPoints(MusicalProgram *program, u8 kind) {
@@ -207,10 +207,10 @@ void MusicalProgram_PutNpcOnStage(MusicalProgram *program, MusicalStageParam *st
     MusicalNpc *npc = &program->data->npcs[program->npcs[cpu]];
     u8 i;
 
-    MusicalStageParam_CreateNpcPoke(stage, pos, npc->species, npc->form,
-                                    npc->trainerClass + (npc->name << 8) + (npc->personalityByte2 << 16) +
-                                        (npc->form << 24),
-                                    npc->handPropUse, heapId);
+    MusicalStageParam_CreateNpcPokemon(stage, pos, npc->species, npc->form,
+                                       npc->trainerClass + (npc->name << 8) + (npc->personalityByte2 << 16) +
+                                           (npc->form << 24),
+                                       npc->handPropUse, heapId);
     for (i = 0; i < 8; i++) {
         if (npc->equips[i].itemId != 0x1fe && npc->equips[i].itemId != MUSICAL_PROGRAM_PROP_NONE) {
             MusicalStageParam_SetEquip(stage, pos, npc->equips[i].slot, npc->equips[i].itemId, 0, i);
@@ -230,7 +230,7 @@ u8 MusicalProgram_GetNpcTrainerClass(MusicalProgram *program, u8 cpu) {
     return program->data->npcs[program->npcs[cpu]].trainerClass;
 }
 
-u8 MusicalProgram_GetNpcNameMsg(MusicalProgram *program, u8 cpu) {
+u8 MusicalProgram_GetNpcNameMessage(MusicalProgram *program, u8 cpu) {
     return program->data->npcs[program->npcs[cpu]].name;
 }
 

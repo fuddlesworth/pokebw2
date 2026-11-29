@@ -680,9 +680,9 @@ Same instructions, registers swapped.
   first Berry through `const u32 *range = sBonusItems[count];`. The tell is a function that matches when the table is
   made non-`const` although it sits in `.rodata`.
 - A copy's size computed by a call and held in a local before the `MI_CpuCopy8` or `MI_CpuFill8` is scheduled
-  differently from the call written as the size argument: the musical's `MusComm_SendAllPokes`,
-  `MusComm_RecvAllPokes`, `MusComm_RecvAllPlayerData` and `MusComm_SetUp` all matched with
-  `u32 size = ...GetSize();` first. In `MusComm_Main`, `requesters[count] = i; count++;` in place of
+  differently from the call written as the size argument: the musical's `MusicalComm_SendAllPokes`,
+  `MusicalComm_RecvAllPokes`, `MusicalComm_RecvAllPlayerData` and `MusicalComm_SetUp` all matched with
+  `u32 size = ...GetSize();` first. In `MusicalComm_Main`, `requesters[count] = i; count++;` in place of
   `requesters[count++] = i;` and `requests += chosen << 16;` as its own statement before the call were each needed.
 - A struct field that is a pointer to `const` explains several users at once: loop bounds read through it are loaded
   again on each pass, and a `u64` copied through it is `ldr, ldr, str, str`. The World Tournament's
@@ -691,10 +691,10 @@ Same instructions, registers swapped.
   own code is the same either way (`WbtEntrant_SetTableForDownloaded`'s `u8 index` matched `WbtMakeMatch_SetEntrants`):
   sweep callee types when only the argument order differs.
 - A `const` by-value parameter stays in a register although its address is passed on: the musical stage's
-  `StaActPoke_SetShowFlg` has `const BOOL show` in its definition. In the same overlay `a = x; a += y;` fixed a load
-  order that `a = x + y` leaves to MWCC (`charAddr += index << 11` in `StaActButton_LoadItemTexture`), `u32`
+  `StagePokemon_SetShowFlag` has `const BOOL show` in its definition. In the same overlay `a = x; a += y;` fixed a load
+  order that `a = x + y` leaves to MWCC (`charAddr += index << 11` in `StageButton_LoadItemTexture`), `u32`
   per-case switch locals took their declared slots where `u8` ones sank to the bottom, and
-  `StaActButton_InitSystem`'s "wrong register" was a wrong constant (`GX_WNDMASK_W0`, not `OW`): check the values
+  `StageButton_InitSystem`'s "wrong register" was a wrong constant (`GX_WNDMASK_W0`, not `OW`): check the values
   before the registers.
 - `s8 -= u8` loads the right side with `ldrsb`, and `step *= -1` on an `s8` gives `mvns; muls`: the frame list's
   `FrameListLayout.speed` is `u8[6]` (`HandleEvent`, `UpdateBar`), and `ScrollToTouched` and `StartFlick` negate
@@ -922,12 +922,12 @@ Same code, other `sp` offsets or frame size.
 - Stack locals are laid out in reverse declaration order.
   When values must be read in one order (a script's arguments, say) but the original's slots follow another, declare
   the locals without initializers in the slot order and assign them in the read order: `script_command.c`'s
-  `StaScriptCmd_PokeMove` matched with `mask; frames; wait; pokeSys; x; y; z;` declared and the arguments read as
-  `mask, frames, x, y, z, wait`, and `StaScriptCmd_LightFollow` with the three system pointers declared before the
+  `StaScriptCommand_PokemonMove` matched with `mask; frames; wait; pokeSys; x; y; z;` declared and the arguments read as
+  `mask, frames, x, y, z, wait`, and `StaScriptCommand_LightFollow` with the three system pointers declared before the
   offsets they are read after.
 - A local initializer inside a loop is copied from `.rodata` once, before the loop, into a compiler temporary at the
   bottom of the frame, and copied from there into the local on each pass. `musical/musical_shot_photo.c`'s
-  `MusShotPhoto_InitPokes` declares `VecFx32 offset = { 0, FX32_CONST(-35), 0 };` in the branch for the top Pokémon,
+  `MusicalShotPhoto_InitPokes` declares `VecFx32 offset = { 0, FX32_CONST(-35), 0 };` in the branch for the top Pokémon,
   which gives the original's two copies (`sp+0x14` before the loop, `sp+0x20` in the branch).
 - Spilled variables get their stack slots in the order they are first assigned, the first at the lowest address,
   whatever their declaration order or use counts, in small functions. A value that sits above values assigned after
@@ -1396,7 +1396,7 @@ Same code, other `sp` offsets or frame size.
   `BrSidebarWork_Move_Close` loads the scale step before storing the count only with `cnt++` after
   `scale += dscale`.
 - `const` can be wrong as well as missing: through a `const` pointer MWCC loads a call's field arguments before its
-  constant ones. `musical/musical_multi_cell_sprite.c`'s `MusicalMcss_Load` builds the `compressed` argument first, as the original does,
+  constant ones. `musical/musical_multi_cell_sprite.c`'s `MusicalMultiCellSprite_Load` builds the `compressed` argument first, as the original does,
   only with its `info` not `const`. And a `const` parameter is what counts: a `const` local copy of a plain pointer
   parameter doesn't schedule like it, so the `NetCommand` callbacks take `const void *data`, which matched four of
   them; MWCC won't convert between function pointer types that differ only in a parameter's `const`. NitroWiFi's
@@ -2068,7 +2068,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 
 - A last call that passes four arguments in registers is a `bl` with a frame, not a tail call: MWCC's tail call
   loads the callee's address into `r3`, which the fourth argument holds. When the original saves a register and
-  calls where the C tail-calls, the callee takes one argument more: `musical/musical_stage_acting.c`'s `StaActing_PlayWave` matched
+  calls where the C tail-calls, the callee takes one argument more: `musical/musical_stage_acting.c`'s `StageActing_PlayWave` matched
   once `func_02006528` took the fourth argument its code reads, which the caller passes on from its own `r3`.
   The register is always `r3` in Thumb: a tail jump through another, `ldr r1, =f; bx r1`, is no compiler output under
   any flags tried, so it is the SDK's assembly, an `asm` function (in `lib/` only), as `os_spinLock.c`'s
@@ -2292,8 +2292,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   original's registers (the offset in r2, the pointer in r3) with the same local, where a literal or any integer
   local is folded into the sum.
   An enum-typed index local stays a variable of its own too, which decides which register the copy for a multiply
-  gets: overlay 209's `MusPokeDraw_CellCallback` keeps `kind - 7` in `r4` and multiplies a copy in `r1`, as the
-  original does, only with `MusPokeDrawEquipNo pos = kind - MUS_POKE_DRAW_CELL_EQUIP;` and `poke->equips[pos]`
+  gets: overlay 209's `MusicalPokemonDraw_CellCallback` keeps `kind - 7` in `r4` and multiplies a copy in `r1`, as the
+  original does, only with `MusicalPokemonDrawEquipNumber pos = kind - MUSICAL_POKEMON_DRAW_CELL_EQUIP;` and `poke->equips[pos]`
   indexed in place; an `int`, `u32` or `s32` local gives the reverse.
 - A value that the original carries through a function as an enum, where ours has an integer type, is typed so at
   every step, the callee's parameter and the field included; one integer step keeps ours. `battle/server/server_command.c`'s
@@ -2365,7 +2365,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   its first `FieldCamera_GetAnimationCoords`, `VecFx32 unused = { 0, 0, 0 };` in the block that reads the
   destination's coordinates. `VEC_Set` or member stores to such a local are dropped as dead, and declared at the
   top of the function or of the enclosing `if` it is zeroed before the calls (86 and 127 bytes differ).
-  `musical/musical_stage_acting.c`'s `StaActing_InitObj` zeroes its leftover first, at the top.
+  `musical/musical_stage_acting.c`'s `StageActing_InitObj` zeroes its leftover first, at the top.
 - A switch of three cases can compile to a compare chain that tests them in value order. When the original tests 1,
   then 2, then 0, the source is an `if`/`else if` chain in that order: `field/script/script_command_message.c`'s `SystemMsgWin_Open`.
 - A struct member set from a C99 compound literal, `request.pos = (VecFx32){ 0, 0, 0 };`, builds the literal in a
@@ -2803,7 +2803,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   file-local anonymous enum, `int label = which == 0 ? TIMER_SEQ_BATTLE_LABEL : TIMER_SEQ_COMMAND_LABEL;`; the
   condition must stay `which == 0`, since `which ? B : A` still builds 1 first.
 - A flag set to 0 and then to 1 under a branch (`movs #0`, `cmp`, `beq`, `movs #1`) is
-  `BOOL b = FALSE; if (x) { b = TRUE; }`; `x != 0` builds 1 first. `script_command.c`'s `StaScriptCmd_PokeFlip`
+  `BOOL b = FALSE; if (x) { b = TRUE; }`; `x != 0` builds 1 first. `script_command.c`'s `StaScriptCommand_PokemonFlip`
   also needs the call before it in the argument list read into a local first. For a `u16` parameter the local also
   saves the narrowing that a comparison or a ternary as the argument gets (`lsls`, `lsrs`): `wcm_dsi.c`'s
   `func_02769b80` passes `NWM_SetWEPKey` its `u16 authMode = 0;`, set to 1 under the shared-key option.
@@ -4184,7 +4184,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `sceneinit.c`'s seven message paths the ROM's order, which no order of the combined file's data did: MWCC sorts a
   file's literals with its other data by size, so another object's data in the file moves them.
 - A global that no code refers to can be declared anywhere in the file, after functions too, and where it sits in
-  the heapsort's list moves the local initializers around it: `musical/musical_shot_photo.c` declares `MUS_SHOT_PHOTO_UNUSED`
+  the heapsort's list moves the local initializers around it: `musical/musical_shot_photo.c` declares `MUSICAL_SHOT_PHOTO_UNUSED`
   just before its last function, which gives the original's `.rodata` with no code change.
 - Uninitialized statics take part in the same heapsort as string literals and the other data, and seem to join
   the list after everything else, so their position among the tables doesn't matter but their order among
@@ -4258,8 +4258,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   a section of their own ahead of that file's 8-byte table, as the ROM has them.
 - A global the file never reads can be defined anywhere in it, and moving its definition past functions changes
   MWCC's listing. Try that before assuming objects the link stripped: overlay 209's `musical/musical_stage_acting.c`, whose three
-  12-byte initializers no table order fixed, matches with `STA_ACTING_UNUSED` (read only by an uncalled header
-  inline) defined after `StaActing_UpdateScroll` and `STA_ACTING_VRAM_CONFIG` first among the tables. Sections of
+  12-byte initializers no table order fixed, matches with `STAGE_ACTING_UNUSED` (read only by an uncalled header
+  inline) defined after `StageActing_UpdateScroll` and `STAGE_ACTING_VRAM_CONFIG` first among the tables. Sections of
   their own are created in sorted order, so among equal sizes which sorts first also decides whether the shared
   section comes before small initializers; check the object's section order, not only its symbol table.
 - A global nothing refers to that the ROM has after the shared section, where ours sorts it first, needs an object

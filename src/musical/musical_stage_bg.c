@@ -9,19 +9,19 @@
 // Overlay 209's sta_act_bg.c: the stage's background, a 3D model with three animations, from ARCID_MUSICAL's
 // files 30 (the models), 36, 41 and 46 (their animations) on
 
-#define STA_ACT_BG_FILE_MODEL 30
-#define STA_ACT_BG_FILE_ANIME1 36
-#define STA_ACT_BG_FILE_ANIME2 46
-#define STA_ACT_BG_FILE_ANIME3 41
+#define STAGE_BG_FILE_MODEL 30
+#define STAGE_BG_FILE_ANIM1 36
+#define STAGE_BG_FILE_ANIM2 46
+#define STAGE_BG_FILE_ANIM3 41
 
-static void StaActBg_UnloadBg(StaActBg *bg);
+static void StageBg_UnloadBg(StaActBg *bg);
 
-static SRTMatrix sStaActBgMatrix = {
+static SRTMatrix sStageBgMatrix = {
     { FX32_CONST(16), FX32_CONST(3), FX32_CONST(-6) },
     { FX32_CONST(0.2), FX32_CONST(0.2), FX32_CONST(0.2) },
 };
 
-StaActBg *StaActBg_InitSystem(HeapID heapId, StaActing *stage) {
+StaActBg *StageBg_InitSystem(HeapID heapId, StaActing *stage) {
     StaActBg *bg = GFL_HeapAllocate(heapId, sizeof(StaActBg), FALSE, "sta_act_bg.c", 81);
 
     bg->heapId = heapId;
@@ -31,14 +31,14 @@ StaActBg *StaActBg_InitSystem(HeapID heapId, StaActing *stage) {
     return bg;
 }
 
-void StaActBg_TermSystem(StaActBg *bg) {
+void StageBg_TermSystem(StaActBg *bg) {
     if (bg->mdlRes != NULL) {
-        StaActBg_UnloadBg(bg);
+        StageBg_UnloadBg(bg);
     }
     GFL_HeapFree(bg);
 }
 
-void StaActBg_UpdateSystem(StaActBg *bg) {
+void StageBg_UpdateSystem(StaActBg *bg) {
     u8 i;
 
     if (bg->mdlRes != NULL) {
@@ -48,23 +48,23 @@ void StaActBg_UpdateSystem(StaActBg *bg) {
     }
 }
 
-void StaActBg_DrawSystem(StaActBg *bg) {
+void StageBg_DrawSystem(StaActBg *bg) {
     if (bg->mdlRes != NULL) {
-        MTX_Identity33_(&sStaActBgMatrix.rotation);
-        GFL_G3DSysDrawObj(bg->actor, &sStaActBgMatrix);
+        MTX_Identity33_(&sStageBgMatrix.rotation);
+        GFL_G3DSysDrawObj(bg->actor, &sStageBgMatrix);
     }
 }
 
-void StaActBg_LoadBg(StaActBg *bg, u8 bgNo) {
+void StageBg_LoadBg(StaActBg *bg, u8 bgNo) {
     u8 i;
 
     if (bg->mdlRes != NULL) {
-        StaActBg_UnloadBg(bg);
+        StageBg_UnloadBg(bg);
     }
-    bg->mdlRes = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STA_ACT_BG_FILE_MODEL);
-    bg->anmRes[0] = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STA_ACT_BG_FILE_ANIME1);
-    bg->anmRes[1] = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STA_ACT_BG_FILE_ANIME2);
-    bg->anmRes[2] = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STA_ACT_BG_FILE_ANIME3);
+    bg->mdlRes = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_MODEL);
+    bg->anmRes[0] = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_ANIM1);
+    bg->anmRes[1] = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_ANIM2);
+    bg->anmRes[2] = GFL_G3DSysReadArcSysResource(ARCID_MUSICAL, bgNo + STAGE_BG_FILE_ANIM3);
     if (GFL_G3DResUploadTexData(bg->mdlRes)) {
         bg->mdl = GFL_G3DMdlCreate(bg->mdlRes, 0, bg->mdlRes);
         for (i = 0; i < 3; i++) {
@@ -77,7 +77,7 @@ void StaActBg_LoadBg(StaActBg *bg, u8 bgNo) {
     }
 }
 
-static void StaActBg_UnloadBg(StaActBg *bg) {
+static void StageBg_UnloadBg(StaActBg *bg) {
     u8 i;
 
     GFL_G3DActorFree(bg->actor);
@@ -93,6 +93,6 @@ static void StaActBg_UnloadBg(StaActBg *bg) {
     bg->mdlRes = NULL;
 }
 
-void StaActBg_SetScrollOffset(StaActBg *bg, u16 scroll) {
+void StageBg_SetScrollOffset(StaActBg *bg, u16 scroll) {
     bg->scroll = scroll;
 }

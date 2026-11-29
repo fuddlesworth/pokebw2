@@ -32,19 +32,19 @@ typedef struct {
     MusicalShotParam *param;
     MusShotPhoto *photo;
     MusShotInfo *info;
-} MusicalShotSys;
+} MusicalShotSystem;
 
-static BOOL MusicalShotSys_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL MusicalShotSys_Main(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL MusicalShotSys_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static void MusicalShotSys_VBlank(TCB *tcb, void *data);
-static void MusicalShotSys_InitGraphics(MusicalShotSys *sys);
-static void MusicalShotSys_ExitGraphics(MusicalShotSys *sys);
+static BOOL MusicalShotSystem_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL MusicalShotSystem_Main(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL MusicalShotSystem_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static void MusicalShotSystem_VBlank(TCB *tcb, void *data);
+static void MusicalShotSystem_InitGraphics(MusicalShotSystem *sys);
+static void MusicalShotSystem_ExitGraphics(MusicalShotSystem *sys);
 
 GameProcFunctions MUSICAL_SHOT_PROC_FUNCTIONS = {
-    MusicalShotSys_Init,
-    MusicalShotSys_Main,
-    MusicalShotSys_Exit,
+    MusicalShotSystem_Init,
+    MusicalShotSystem_Main,
+    MusicalShotSystem_Exit,
 };
 
 static const BGSysLCDConfig MUSICAL_SHOT_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
@@ -55,15 +55,15 @@ static const BGSysVRAMConfig MUSICAL_SHOT_VRAM_CONFIG = {
     GX_VRAM_TEX_012_ABC, GX_VRAM_TEXPLTT_0123_E,  GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static BOOL MusicalShotSys_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MusicalShotSystem_Init(GameProc *proc, u32 *state, void *param, void *work) {
     MusicalShotParam *shotParam = param;
-    MusicalShotSys *sys;
+    MusicalShotSystem *sys;
     MusicalShot *shot;
     RTCDate date;
     u8 i, j;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_MUSICAL_SHOT, 0x80000);
-    sys = GFL_ProcInitSubsystem(proc, sizeof(MusicalShotSys), HEAPID_MUSICAL_SHOT);
+    sys = GFL_ProcInitSubsystem(proc, sizeof(MusicalShotSystem), HEAPID_MUSICAL_SHOT);
     sys->heapId = HEAPID_MUSICAL_SHOT;
     if (shotParam == NULL) {
         // Started without a parameter, from a debug menu: a made-up photo of four Reshiram
@@ -113,10 +113,10 @@ static BOOL MusicalShotSys_Init(GameProc *proc, u32 *state, void *param, void *w
             }
             shot->pokes[i].equips[0].itemId = 11;
             shot->pokes[i].equips[0].rotation = 0;
-            shot->pokes[i].equips[0].pos = MUS_POKE_DRAW_EQUIP_HAND_R;
+            shot->pokes[i].equips[0].pos = MUSICAL_POKEMON_DRAW_EQUIP_HAND_R;
             shot->pokes[i].equips[1].itemId = 11;
             shot->pokes[i].equips[1].rotation = 0;
-            shot->pokes[i].equips[1].pos = MUS_POKE_DRAW_EQUIP_HAND_L;
+            shot->pokes[i].equips[1].pos = MUSICAL_POKEMON_DRAW_EQUIP_HAND_L;
             shot->pokes[i].equips[2].itemId = 11;
             shot->pokes[i].equips[2].rotation = 0;
             shot->pokes[i].equips[2].pos = 6;
@@ -148,17 +148,17 @@ static BOOL MusicalShotSys_Init(GameProc *proc, u32 *state, void *param, void *w
     if (sys->param->loadComm == TRUE) {
         GFL_OvlLoad(OVERLAY_ID(211));
     }
-    sys->vblankTcb = GFL_VBlankTCBAdd(MusicalShotSys_VBlank, sys, 0x40);
-    MusicalShotSys_InitGraphics(sys);
+    sys->vblankTcb = GFL_VBlankTCBAdd(MusicalShotSystem_VBlank, sys, 0x40);
+    MusicalShotSystem_InitGraphics(sys);
     sys->photo = MusShotPhoto_Create(sys->param->shot, sys->heapId);
     sys->info =
-        MusShotInfo_Create(sys->param->shot, sys->param->save, sys->param->askSave, sys->param->comm, sys->heapId);
+        MusicalShotInfo_Create(sys->param->shot, sys->param->save, sys->param->askSave, sys->param->comm, sys->heapId);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, sys->heapId);
     return TRUE;
 }
 
-static BOOL MusicalShotSys_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    MusicalShotSys *sys = work;
+static BOOL MusicalShotSystem_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+    MusicalShotSystem *sys = work;
 
     if (GFL_WipeIsFinished() == FALSE) {
         return FALSE;
@@ -166,9 +166,9 @@ static BOOL MusicalShotSys_Exit(GameProc *proc, u32 *state, void *param, void *w
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 0, 31, 31);
-    MusShotInfo_Delete(sys->info);
+    MusicalShotInfo_Delete(sys->info);
     MusShotPhoto_Delete(sys->photo);
-    MusicalShotSys_ExitGraphics(sys);
+    MusicalShotSystem_ExitGraphics(sys);
     GFL_TCBRemove(sys->vblankTcb);
     if (sys->param->loadComm == TRUE) {
         GFL_OvlUnload(OVERLAY_ID(211));
@@ -186,24 +186,24 @@ static BOOL MusicalShotSys_Exit(GameProc *proc, u32 *state, void *param, void *w
     return TRUE;
 }
 
-static BOOL MusicalShotSys_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    MusicalShotSys *sys = work;
+static BOOL MusicalShotSystem_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    MusicalShotSystem *sys = work;
 
     MusShotPhoto_Main(sys->photo);
-    MusShotInfo_Main(sys->info);
+    MusicalShotInfo_Main(sys->info);
     ClActSys_Draw();
-    if (MusShotInfo_IsFinished(sys->info) == TRUE) {
+    if (MusicalShotInfo_IsFinished(sys->info) == TRUE) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, sys->heapId);
         return TRUE;
     }
     return FALSE;
 }
 
-static void MusicalShotSys_VBlank(TCB *tcb, void *data) {
+static void MusicalShotSystem_VBlank(TCB *tcb, void *data) {
     ClActSys_VBlank();
 }
 
-static void MusicalShotSys_InitGraphics(MusicalShotSys *sys) {
+static void MusicalShotSystem_InitGraphics(MusicalShotSystem *sys) {
     GFL_BGSysDisableAllA();
     GFL_BGSysDisableAllB();
     GX_SetVisiblePlane(0);
@@ -221,7 +221,7 @@ static void MusicalShotSys_InitGraphics(MusicalShotSys *sys) {
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void MusicalShotSys_ExitGraphics(MusicalShotSys *sys) {
+static void MusicalShotSystem_ExitGraphics(MusicalShotSystem *sys) {
     ClActSys_Delete();
     BmpWin_FreeAllocator();
     GFL_BGSysFree();

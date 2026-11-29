@@ -18,7 +18,7 @@
 #include "pml/pml_pokemon_personal.h"
 
 // The terminator of a cell's marker list, not a prop ID
-#define MUSICAL_MCSS_MARK_END 0xff
+#define MUSICAL_MULTI_CELL_SPRITE_MARK_END 0xff
 
 // Overlay 209's musical_mcss.c: the musical's copy of MULTI_CELL_SPRITE. Each sprite is a multi-cell animation whose
 // cells are drawn as textured quads of one image in texture VRAM, described by the sprite's bin file: for each cell,
@@ -33,15 +33,15 @@ typedef struct {
     fx32 height;
     fx32 s;
     fx32 t;
-} MusicalMcssQuad;
+} MusicalMultiCellSpriteQuad;
 
 typedef struct {
-    MusicalMcssQuad quad;
+    MusicalMultiCellSpriteQuad quad;
     // Drawn when its width is not 0
-    MusicalMcssQuad quad2;
+    MusicalMultiCellSpriteQuad quad2;
     // The marker cells, 0xff after the last
     u8 marks[8];
-} MusicalMcssCell;
+} MusicalMultiCellSpriteCell;
 
 typedef struct {
     // Reserved, never read
@@ -51,12 +51,12 @@ typedef struct {
     fx32 y;
     // In units of 0x800
     u32 rotation;
-} MusicalMcssMark;
+} MusicalMultiCellSpriteMark;
 
 typedef struct {
     u32 count;
-    MusicalMcssCell cells[];
-} MusicalMcssBin;
+    MusicalMultiCellSpriteCell cells[];
+} MusicalMultiCellSpriteBin;
 
 struct MusicalMcssSys {
     int count;
@@ -79,8 +79,8 @@ struct MusicalMcss {
     NNSG2dAnimBankData *animBank;
     void *mcAnimFile;
     NNSG2dAnimBankData *mcAnimBank;
-    MusicalMcssBin *bin;
-    MusicalMcssMark *marks;
+    MusicalMultiCellSpriteBin *bin;
+    MusicalMultiCellSpriteMark *marks;
     NNSG2dMultiCellAnimation mcAnim;
     void *mcWork;
     NNSG2dImageProxy imageProxy;
@@ -89,7 +89,7 @@ struct MusicalMcss {
     VecFx32 scale;
     VecFx32 unkE0;
     u32 flip : 1;
-    u32 stopAnime : 1;
+    u32 stopAnim : 1;
     u32 hidden : 1;
     // Its slot in the system
     u32 index;
@@ -114,13 +114,13 @@ typedef struct {
     u32 charAddr;
     u32 plttAddr;
     MusicalMcss *mcss;
-} MusicalMcssLoad;
+} MusicalMultiCellSpriteLoad;
 
 // The files of Black and White's layout of the Pokémon graphics archive
-#define MUSICAL_POKEGRA_EGG 650
-#define MUSICAL_POKEGRA_FORM_FILES 0x32f0
-#define MUSICAL_POKEGRA_FORM_PALETTES 0x37ad
-#define MUSICAL_POKEGRA_SPINDA_BIN (SPECIES_SPINDA * POKEGRA_FILE_COUNT + POKEGRA_FILE_BIN)
+#define MUSICAL_POKEMON_GRAPHIC_EGG 650
+#define MUSICAL_POKEMON_GRAPHIC_FORM_FILES 0x32f0
+#define MUSICAL_POKEMON_GRAPHIC_FORM_PALETTES 0x37ad
+#define MUSICAL_POKEMON_GRAPHIC_SPINDA_BIN (SPECIES_SPINDA * POKEGRA_FILE_COUNT + POKEGRA_FILE_BIN)
 
 // The files of each species' sprite, as in pokegra.c
 #define POKEGRA_FILE_SINGLE_CELL_CHARS 0
@@ -134,23 +134,23 @@ typedef struct {
 #define POKEGRA_FILE_PALETTE 18
 #define POKEGRA_FILE_COUNT 20
 
-static void MusicalMcss_DrawQuad(MusicalMcss *mcss, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t,
-                                 const NNSG2dAnimDataSRT *cellSrt, const NNSG2dAnimDataSRT *mcSrt, u32 node, BOOL ortho,
-                                 fx32 *z, u8 flip);
-static void MusicalMcss_Load(MusicalMcssSys *sys, int index, MCSSLoadInfo *info, BOOL atVBlank);
-static void MusicalMcss_LoadTask(TCB *tcb, void *data);
-static void MusicalMcss_InitMCAnime(MusicalMcss *mcss, u32 mcType);
-static void MusicalMcss_SetMaterial(void);
-static void MusicalMcss_MulVecMtx44(const VecFx32 *vec, const MtxFx44 *mtx, VecFx32 *dest, fx32 *w);
-static void MusicalMcss_GetDataIDBase(u32 arcId, int species, int form, u32 sex, BOOL rare, u32 dir, BOOL egg,
-                                      u32 *base, u32 *dirOffset, u32 *sexOffset, u32 *rareOffset, u32 *formPalette,
-                                      BOOL singleCell);
+static void MusicalMultiCellSprite_DrawQuad(MusicalMcss *mcss, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t,
+                                            const NNSG2dAnimDataSRT *cellSrt, const NNSG2dAnimDataSRT *mcSrt, u32 node,
+                                            BOOL ortho, fx32 *z, u8 flip);
+static void MusicalMultiCellSprite_Load(MusicalMcssSys *sys, int index, MCSSLoadInfo *info, BOOL atVBlank);
+static void MusicalMultiCellSprite_LoadTask(TCB *tcb, void *data);
+static void MusicalMultiCellSprite_InitMCAnim(MusicalMcss *mcss, u32 mcType);
+static void MusicalMultiCellSprite_SetMaterial(void);
+static void MusicalMultiCellSprite_MulVecMtx44(const VecFx32 *vec, const MtxFx44 *mtx, VecFx32 *dest, fx32 *w);
+static void MusicalMultiCellSprite_GetDataIDBase(u32 arcId, int species, int form, u32 sex, BOOL rare, u32 dir,
+                                                 BOOL egg, u32 *base, u32 *dirOffset, u32 *sexOffset, u32 *rareOffset,
+                                                 u32 *formPalette, BOOL singleCell);
 
-static const VecFx32 MUSICAL_MCSS_ORTHO_POS = { 0, 0, FX32_CONST(301) };
-static const VecFx32 MUSICAL_MCSS_ORTHO_TARGET = { 0, 0, 0 };
-static const VecFx32 MUSICAL_MCSS_ORTHO_UP = { 0, FX32_ONE, 0 };
+static const VecFx32 MUSICAL_MULTI_CELL_SPRITE_ORTHO_POSITION = { 0, 0, FX32_CONST(301) };
+static const VecFx32 MUSICAL_MULTI_CELL_SPRITE_ORTHO_TARGET = { 0, 0, 0 };
+static const VecFx32 MUSICAL_MULTI_CELL_SPRITE_ORTHO_UP = { 0, FX32_ONE, 0 };
 
-MusicalMcssSys *MusicalMcss_InitSystem(u32 count, HeapID heapId) {
+MusicalMcssSys *MusicalMultiCellSprite_InitSystem(u32 count, HeapID heapId) {
     MusicalMcssSys *sys = GFL_HeapAllocate(heapId, sizeof(MusicalMcssSys), TRUE, "musical_mcss.c", 132);
 
     sys->count = count;
@@ -162,25 +162,25 @@ MusicalMcssSys *MusicalMcss_InitSystem(u32 count, HeapID heapId) {
     return sys;
 }
 
-void MusicalMcss_TermSystem(MusicalMcssSys *sys) {
+void MusicalMultiCellSprite_TermSystem(MusicalMcssSys *sys) {
     int i;
 
     for (i = 0; i < sys->count; i++) {
         if (sys->mcss[i] != NULL) {
-            MusicalMcss_Del(sys, sys->mcss[i]);
+            MusicalMultiCellSprite_Del(sys, sys->mcss[i]);
         }
     }
     GFL_HeapFree(sys->mcss);
     GFL_HeapFree(sys);
 }
 
-void MusicalMcss_UpdateSystem(MusicalMcssSys *sys) {
+void MusicalMultiCellSprite_UpdateSystem(MusicalMcssSys *sys) {
     int i;
     u32 vblankCount = OS_GetVBlankCount();
     u32 frames = vblankCount - sys->vblankCount;
 
     for (i = 0; i < sys->count; i++) {
-        if (sys->mcss[i] != NULL && sys->mcss[i]->stopAnime == FALSE) {
+        if (sys->mcss[i] != NULL && sys->mcss[i]->stopAnim == FALSE) {
             NNS_G2dTickMCAnimation(&sys->mcss[i]->mcAnim, frames * FX32_ONE);
         }
     }
@@ -188,7 +188,7 @@ void MusicalMcss_UpdateSystem(MusicalMcssSys *sys) {
 }
 
 // The current frame of an animation, as the SRT it may hold
-static inline void MusicalMcss_GetAnimSrt(const NNSG2dAnimController *animCtrl, NNSG2dAnimDataSRT *srt) {
+static inline void MusicalMultiCellSprite_GetAnimSrt(const NNSG2dAnimController *animCtrl, NNSG2dAnimDataSRT *srt) {
     switch ((u16)animCtrl->pAnimSequence->animType) {
     case NNS_G2D_ANIMELEMENT_INDEX:
         srt->index = *(u16 *)animCtrl->pCurrent->pContent;
@@ -215,8 +215,8 @@ static inline void MusicalMcss_GetAnimSrt(const NNSG2dAnimController *animCtrl, 
     }
 }
 
-void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callback) {
-    const MusicalMcssCell *cell;
+void MusicalMultiCellSprite_DrawSystem(MusicalMcssSys *sys, MusicalMultiCellSpriteCellCallback callback) {
+    const MusicalMultiCellSpriteCell *cell;
     MusicalMcss *mcss;
     NNSG2dImageProxy *imageProxy;
     int i;
@@ -231,7 +231,7 @@ void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callbac
     MtxFx44 viewProj;
     MtxFx44 viewport;
     MtxFx33 centerRotation;
-    MusicalMcssCellInfo info;
+    MusicalMultiCellSpriteCellInfo info;
     fx32 x;
     fx32 y;
     fx32 z;
@@ -253,7 +253,8 @@ void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callbac
     if (sys->ortho == FALSE) {
         G3i_LookAt_(&NNS_G3dGlb.camPos, &NNS_G3dGlb.camUp, &NNS_G3dGlb.camTarget, TRUE, NULL);
     } else {
-        G3i_LookAt_(&MUSICAL_MCSS_ORTHO_POS, &MUSICAL_MCSS_ORTHO_UP, &MUSICAL_MCSS_ORTHO_TARGET, TRUE, NULL);
+        G3i_LookAt_(&MUSICAL_MULTI_CELL_SPRITE_ORTHO_POSITION, &MUSICAL_MULTI_CELL_SPRITE_ORTHO_UP,
+                    &MUSICAL_MULTI_CELL_SPRITE_ORTHO_TARGET, TRUE, NULL);
     }
     MTX_Inverse43(&NNS_G3dGlb.cameraMtx, &invCamera);
     MI_Copy36B(&invCamera, &rotation);
@@ -271,7 +272,7 @@ void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callbac
         mcAnim = &mcss->mcAnim;
         cellAnims = (NNSG2dMCCellAnimation **)&mcss->mcAnim.multiCellInstance.pCellAnimInstasnces;
         z = 0;
-        MusicalMcss_GetAnimSrt(&mcAnim->animCtrl, &mcSrt);
+        MusicalMultiCellSprite_GetAnimSrt(&mcAnim->animCtrl, &mcSrt);
         pos.x = mcss->pos.x;
         pos.y = mcss->pos.y;
         pos.z = mcss->pos.z;
@@ -297,10 +298,10 @@ void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callbac
             viewport.m[3][3] = -FX32_ONE;
             MTX_Copy43To44_(&NNS_G3dGlb.cameraMtx, &viewProj);
             MTX_Concat44(&viewProj, &NNS_G3dGlb.projMtx, &viewProj);
-            MusicalMcss_MulVecMtx44(&pos, &viewProj, &pos, &w);
+            MusicalMultiCellSprite_MulVecMtx44(&pos, &viewProj, &pos, &w);
             pos.x = FX_Div(pos.x, w);
             pos.y = FX_Div(pos.y, w);
-            MusicalMcss_MulVecMtx44(&pos, &viewport, &pos, &w);
+            MusicalMultiCellSprite_MulVecMtx44(&pos, &viewport, &pos, &w);
             x = FX32_CONST(mcSrt.px);
             y = FX32_CONST(-mcSrt.py);
         }
@@ -326,7 +327,7 @@ void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callbac
         mcss->centerOffset.x = FX_Div(mcss->centerOffset.x, mcss->scale.x);
         mcss->centerOffset.y = FX_Div(mcss->centerOffset.y, mcss->scale.y);
         G3_StoreMtx(29);
-        MusicalMcss_SetMaterial();
+        MusicalMultiCellSprite_SetMaterial();
         G3_TexImageParam(imageProxy->attr.fmt, GX_TEXGEN_TEXCOORD, imageProxy->attr.sizeS, imageProxy->attr.sizeT,
                          GX_TEXREPEAT_ST, GX_TEXFLIP_ST, imageProxy->attr.plttUse,
                          imageProxy->vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_3DMAIN]);
@@ -339,20 +340,21 @@ void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callbac
                     [(mcss->mcAnim.pMultiCellDataBank->pMultiCellDataArray[mcSrt.index].pHierDataArray[j].nodeAttr &
                       0xff00) >>
                      8];
-            MusicalMcss_GetAnimSrt(&cellAnim->cellAnim.animCtrl, &cellSrt);
+            MusicalMultiCellSprite_GetAnimSrt(&cellAnim->cellAnim.animCtrl, &cellSrt);
             cell = &mcss->bin->cells[cellSrt.index];
             if (cell->quad2.width != 0) {
                 if (mcss->flip) {
-                    MusicalMcss_DrawQuad(mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width, cell->quad2.height,
-                                         cell->quad2.s, cell->quad2.t + cell->quad2.height, &cellSrt, &mcSrt, j,
-                                         sys->ortho, &z, flip);
+                    MusicalMultiCellSprite_DrawQuad(
+                        mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width, cell->quad2.height, cell->quad2.s,
+                        cell->quad2.t + cell->quad2.height, &cellSrt, &mcSrt, j, sys->ortho, &z, flip);
                 } else {
-                    MusicalMcss_DrawQuad(mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width, cell->quad2.height,
-                                         cell->quad2.s, cell->quad2.t, &cellSrt, &mcSrt, j, sys->ortho, &z, flip);
+                    MusicalMultiCellSprite_DrawQuad(mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width,
+                                                    cell->quad2.height, cell->quad2.s, cell->quad2.t, &cellSrt, &mcSrt,
+                                                    j, sys->ortho, &z, flip);
                 }
             }
-            MusicalMcss_DrawQuad(mcss, cell->quad.x, cell->quad.y, cell->quad.width, cell->quad.height, cell->quad.s,
-                                 cell->quad.t, &cellSrt, &mcSrt, j, sys->ortho, &z, flip);
+            MusicalMultiCellSprite_DrawQuad(mcss, cell->quad.x, cell->quad.y, cell->quad.width, cell->quad.height,
+                                            cell->quad.s, cell->quad.t, &cellSrt, &mcSrt, j, sys->ortho, &z, flip);
 
             for (k = 0; k < 8; k++) {
                 u8 mark;
@@ -364,7 +366,7 @@ void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callbac
                 fx32 scaleY;
 
                 mark = cell->marks[k];
-                if (mark == MUSICAL_MCSS_MARK_END) {
+                if (mark == MUSICAL_MULTI_CELL_SPRITE_MARK_END) {
                     break;
                 }
                 rot = (u16)(mcSrt.rotZ + cellSrt.rotZ);
@@ -395,7 +397,7 @@ void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callbac
                 info.scale = mcss->scale;
                 info.cellRotation = rot + mcss->marks[mark].rotation * 0x800;
                 callback((u8)mcss->marks[mark].kind, &info, mcss->work);
-                if (mcss->marks[mark].kind == MUS_POKE_DRAW_CELL_MARK5) {
+                if (mcss->marks[mark].kind == MUSICAL_POKEMON_DRAW_CELL_MARK5) {
                     VEC_Set(&mcss->center, info.offset.x, info.offset.y, 0);
                 }
             }
@@ -405,9 +407,9 @@ void MusicalMcss_DrawSystem(MusicalMcssSys *sys, MusicalMcssCellCallback callbac
     G3_PopMtx(1);
 }
 
-static void MusicalMcss_DrawQuad(MusicalMcss *mcss, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t,
-                                 const NNSG2dAnimDataSRT *cellSrt, const NNSG2dAnimDataSRT *mcSrt, u32 node, BOOL ortho,
-                                 fx32 *z, u8 flip) {
+static void MusicalMultiCellSprite_DrawQuad(MusicalMcss *mcss, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t,
+                                            const NNSG2dAnimDataSRT *cellSrt, const NNSG2dAnimDataSRT *mcSrt, u32 node,
+                                            BOOL ortho, fx32 *z, u8 flip) {
     u16 rot;
     fx32 nodeX;
     fx32 nodeY;
@@ -465,8 +467,8 @@ static void MusicalMcss_DrawQuad(MusicalMcss *mcss, fx32 x, fx32 y, fx32 width, 
     }
 }
 
-MusicalMcss *MusicalMcss_Add(MusicalMcssSys *sys, fx32 x, fx32 y, fx32 z, MCSSLoadInfo *info, void *work,
-                             BOOL loadAtVBlank) {
+MusicalMcss *MusicalMultiCellSprite_Add(MusicalMcssSys *sys, fx32 x, fx32 y, fx32 z, MCSSLoadInfo *info, void *work,
+                                        BOOL loadAtVBlank) {
     int i;
 
     for (i = 0; i < sys->count; i++) {
@@ -482,14 +484,14 @@ MusicalMcss *MusicalMcss_Add(MusicalMcssSys *sys, fx32 x, fx32 y, fx32 z, MCSSLo
             sys->mcss[i]->scale.y = FX32_ONE;
             sys->mcss[i]->scale.z = FX32_ONE;
             sys->mcss[i]->work = work;
-            MusicalMcss_Load(sys, i, info, loadAtVBlank);
+            MusicalMultiCellSprite_Load(sys, i, info, loadAtVBlank);
             break;
         }
     }
     return sys->mcss[i];
 }
 
-void MusicalMcss_Del(MusicalMcssSys *sys, MusicalMcss *mcss) {
+void MusicalMultiCellSprite_Del(MusicalMcssSys *sys, MusicalMcss *mcss) {
     GFL_HeapFree(mcss->cellFile);
     GFL_HeapFree(mcss->animFile);
     GFL_HeapFree(mcss->mcFile);
@@ -500,89 +502,89 @@ void MusicalMcss_Del(MusicalMcssSys *sys, MusicalMcss *mcss) {
     GFL_HeapFree(mcss);
 }
 
-void MusicalMcss_SetOrthoMode(MusicalMcssSys *sys) {
+void MusicalMultiCellSprite_SetOrthoMode(MusicalMcssSys *sys) {
     sys->ortho = TRUE;
 }
 
-void MusicalMcss_SetTexBase(MusicalMcssSys *sys, u32 base) {
+void MusicalMultiCellSprite_SetTexBase(MusicalMcssSys *sys, u32 base) {
     sys->texBase = base;
 }
 
-void MusicalMcss_SetPlttBase(MusicalMcssSys *sys, u32 base) {
+void MusicalMultiCellSprite_SetPlttBase(MusicalMcssSys *sys, u32 base) {
     sys->plttBase = base;
 }
 
-void MusicalMcss_SetPosition(MusicalMcss *mcss, VecFx32 *pos) {
+void MusicalMultiCellSprite_SetPosition(MusicalMcss *mcss, VecFx32 *pos) {
     mcss->pos.x = pos->x;
     mcss->pos.y = pos->y;
     mcss->pos.z = pos->z;
 }
 
-void MusicalMcss_SetScale(MusicalMcss *mcss, VecFx32 *scale) {
+void MusicalMultiCellSprite_SetScale(MusicalMcss *mcss, VecFx32 *scale) {
     mcss->scale.x = scale->x;
     mcss->scale.y = scale->y;
     mcss->scale.z = scale->z;
 }
 
-void MusicalMcss_SetRotation(MusicalMcss *mcss, u16 rotation) {
+void MusicalMultiCellSprite_SetRotation(MusicalMcss *mcss, u16 rotation) {
     mcss->rotation = rotation;
 }
 
-void MusicalMcss_SetFlip(MusicalMcss *mcss) {
+void MusicalMultiCellSprite_SetFlip(MusicalMcss *mcss) {
     mcss->flip = TRUE;
 }
 
-void MusicalMcss_ResetFlip(MusicalMcss *mcss) {
+void MusicalMultiCellSprite_ResetFlip(MusicalMcss *mcss) {
     mcss->flip = FALSE;
 }
 
-void MusicalMcss_StopAnime(MusicalMcss *mcss) {
-    mcss->stopAnime = TRUE;
+void MusicalMultiCellSprite_StopAnim(MusicalMcss *mcss) {
+    mcss->stopAnim = TRUE;
 }
 
-void MusicalMcss_StartAnime(MusicalMcss *mcss) {
-    mcss->stopAnime = FALSE;
+void MusicalMultiCellSprite_StartAnim(MusicalMcss *mcss) {
+    mcss->stopAnim = FALSE;
 }
 
-void MusicalMcss_ChangeAnime(MusicalMcss *mcss, u16 anime) {
+void MusicalMultiCellSprite_ChangeAnim(MusicalMcss *mcss, u16 anime) {
     const NNSG2dAnimSequence *seq = NNS_G2dGetAnimSequenceByIdx(mcss->mcAnimBank, anime);
 
     // BUG: The work of the old animation is never freed
 #ifdef BUGFIX
     GFL_HeapFree(mcss->mcWork);
 #endif
-    MusicalMcss_InitMCAnime(mcss, NNS_G2D_MCTYPE_SHARE_CELLANIM);
+    MusicalMultiCellSprite_InitMCAnim(mcss, NNS_G2D_MCTYPE_SHARE_CELLANIM);
     NNS_G2dSetAnimSequenceToMCAnimation(&mcss->mcAnim, seq);
 }
 
-BOOL MusicalMcss_IsHidden(MusicalMcss *mcss) {
+BOOL MusicalMultiCellSprite_IsHidden(MusicalMcss *mcss) {
     return mcss->hidden;
 }
 
-void MusicalMcss_Hide(MusicalMcss *mcss) {
+void MusicalMultiCellSprite_Hide(MusicalMcss *mcss) {
     mcss->hidden = TRUE;
 }
 
-void MusicalMcss_Show(MusicalMcss *mcss) {
+void MusicalMultiCellSprite_Show(MusicalMcss *mcss) {
     mcss->hidden = FALSE;
 }
 
-void MusicalMcss_CopyState(MusicalMcss *src, MusicalMcss *dst) {
+void MusicalMultiCellSprite_CopyState(MusicalMcss *src, MusicalMcss *dst) {
     dst->pos = src->pos;
     dst->scale = src->scale;
     dst->unkE0 = src->unkE0;
     dst->flip = src->flip;
-    dst->stopAnime = src->stopAnime;
+    dst->stopAnim = src->stopAnim;
     dst->hidden = src->hidden;
     dst->rotation = src->rotation;
     dst->center = src->center;
     dst->centerOffset = src->centerOffset;
 }
 
-static void MusicalMcss_Load(MusicalMcssSys *sys, int index, MCSSLoadInfo *info, BOOL atVBlank) {
+static void MusicalMultiCellSprite_Load(MusicalMcssSys *sys, int index, MCSSLoadInfo *info, BOOL atVBlank) {
     MusicalMcss *mcss = sys->mcss[index];
     const NNSG2dAnimSequence *seq;
-    MusicalMcssLoad *load;
+    MusicalMultiCellSpriteLoad *load;
 
     mcss->hidden = TRUE;
     NNS_G2dInitImageProxy(&mcss->imageProxy);
@@ -592,12 +594,12 @@ static void MusicalMcss_Load(MusicalMcssSys *sys, int index, MCSSLoadInfo *info,
     mcss->mcFile = GFL_G2DIOReadNMCR(info->arcId, info->multiCells, FALSE, &mcss->mcBank, mcss->heapId);
     mcss->mcAnimFile = GFL_G2DIOReadNMAR(info->arcId, info->multiCellAnime, FALSE, &mcss->mcAnimBank, mcss->heapId);
     seq = NNS_G2dGetAnimSequenceByIdx(mcss->mcAnimBank, 0);
-    MusicalMcss_InitMCAnime(mcss, NNS_G2D_MCTYPE_SHARE_CELLANIM);
+    MusicalMultiCellSprite_InitMCAnim(mcss, NNS_G2D_MCTYPE_SHARE_CELLANIM);
     NNS_G2dSetAnimSequenceToMCAnimation(&mcss->mcAnim, seq);
     mcss->bin = GFL_ArcSysReadHeapNew(info->arcId, info->bin, mcss->heapId);
-    mcss->marks = (MusicalMcssMark *)&mcss->bin->cells[mcss->bin->count];
+    mcss->marks = (MusicalMultiCellSpriteMark *)&mcss->bin->cells[mcss->bin->count];
 
-    load = GFL_HeapAllocate(mcss->heapId, sizeof(MusicalMcssLoad), TRUE, "musical_mcss.c", 1104);
+    load = GFL_HeapAllocate(mcss->heapId, sizeof(MusicalMultiCellSpriteLoad), TRUE, "musical_mcss.c", 1104);
     load->imageProxy = &mcss->imageProxy;
     load->plttProxy = &mcss->plttProxy;
     load->charAddr = sys->texBase + index * 0x4000;
@@ -605,18 +607,18 @@ static void MusicalMcss_Load(MusicalMcssSys *sys, int index, MCSSLoadInfo *info,
     load->mcss = mcss;
     load->charFile = GFL_G2DIOReadBGNCGR(info->arcId, info->character, TRUE, &load->chars, mcss->heapId);
     load->plttFile = GFL_G2DIOReadNCLR(info->arcId, info->palette, &load->pltt, mcss->heapId);
-    if (info->bin == MUSICAL_POKEGRA_SPINDA_BIN) {
+    if (info->bin == MUSICAL_POKEMON_GRAPHIC_SPINDA_BIN) {
         MCSS_DrawSpindaSpots(load->chars->pRawData, info->unk20);
     }
     if (atVBlank == TRUE) {
-        GFL_VBlankTCBAdd(MusicalMcss_LoadTask, load, 0);
+        GFL_VBlankTCBAdd(MusicalMultiCellSprite_LoadTask, load, 0);
     } else {
-        MusicalMcss_LoadTask(NULL, load);
+        MusicalMultiCellSprite_LoadTask(NULL, load);
     }
 }
 
-static void MusicalMcss_LoadTask(TCB *tcb, void *data) {
-    MusicalMcssLoad *load = data;
+static void MusicalMultiCellSprite_LoadTask(TCB *tcb, void *data) {
+    MusicalMultiCellSpriteLoad *load = data;
 
     if (load->mcss != NULL) {
         load->mcss->hidden = FALSE;
@@ -635,20 +637,20 @@ static void MusicalMcss_LoadTask(TCB *tcb, void *data) {
     }
 }
 
-static void MusicalMcss_InitMCAnime(MusicalMcss *mcss, u32 mcType) {
+static void MusicalMultiCellSprite_InitMCAnim(MusicalMcss *mcss, u32 mcType) {
     u32 size = NNS_G2dGetMCWorkAreaSize(mcss->mcBank, mcType);
 
     mcss->mcWork = GFL_HeapAllocate(mcss->heapId, size, FALSE, "musical_mcss.c", 1216);
     NNS_G2dInitMCAnimationInstance(&mcss->mcAnim, mcss->mcWork, mcss->animBank, mcss->cellBank, mcss->mcBank, mcType);
 }
 
-static void MusicalMcss_SetMaterial(void) {
+static void MusicalMultiCellSprite_SetMaterial(void) {
     G3_MaterialColorDiffAmb(GX_RGB(31, 31, 31), GX_RGB(16, 16, 16), TRUE);
     G3_MaterialColorSpecEmi(GX_RGB(16, 16, 16), GX_RGB(0, 0, 0), FALSE);
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 31, 0);
 }
 
-static void MusicalMcss_MulVecMtx44(const VecFx32 *vec, const MtxFx44 *mtx, VecFx32 *dest, fx32 *w) {
+static void MusicalMultiCellSprite_MulVecMtx44(const VecFx32 *vec, const MtxFx44 *mtx, VecFx32 *dest, fx32 *w) {
     fx64 y = vec->y;
     fx64 x = vec->x;
     fx64 z = vec->z;
@@ -663,66 +665,77 @@ static void MusicalMcss_MulVecMtx44(const VecFx32 *vec, const MtxFx44 *mtx, VecF
     *w += mtx->m[3][3];
 }
 
-u32 MusicalMcss_GetCharacterDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 MusicalMultiCellSprite_GetCharacterDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir,
+                                                  BOOL egg) {
     u32 base, dirOffset, sexOffset;
 
-    MusicalMcss_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, &sexOffset, NULL, NULL,
-                              FALSE);
+    MusicalMultiCellSprite_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, &sexOffset, NULL,
+                                         NULL, FALSE);
     return base + dirOffset + POKEGRA_FILE_CHARS + sexOffset;
 }
 
-u32 MusicalMcss_GetPaletteDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 MusicalMultiCellSprite_GetPaletteDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir,
+                                                BOOL egg) {
     u32 base, rareOffset;
     u32 formPalette = 0;
 
-    MusicalMcss_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, NULL, NULL, &rareOffset, &formPalette,
-                              FALSE);
+    MusicalMultiCellSprite_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, NULL, NULL, &rareOffset,
+                                         &formPalette, FALSE);
     if (formPalette == 0) {
         formPalette = base + POKEGRA_FILE_PALETTE + rareOffset;
     }
     return formPalette;
 }
 
-u32 MusicalMcss_GetCellsDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 MusicalMultiCellSprite_GetCellsDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
     u32 base, dirOffset;
 
-    MusicalMcss_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
+    MusicalMultiCellSprite_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL,
+                                         FALSE);
     return base + dirOffset + POKEGRA_FILE_CELLS;
 }
 
-u32 MusicalMcss_GetCellAnimeDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 MusicalMultiCellSprite_GetCellAnimDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir,
+                                                 BOOL egg) {
     u32 base, dirOffset;
 
-    MusicalMcss_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
+    MusicalMultiCellSprite_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL,
+                                         FALSE);
     return base + dirOffset + POKEGRA_FILE_CELL_ANIMS;
 }
 
-u32 MusicalMcss_GetMultiCellsDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 MusicalMultiCellSprite_GetMultiCellsDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir,
+                                                   BOOL egg) {
     u32 base, dirOffset;
 
-    MusicalMcss_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
+    MusicalMultiCellSprite_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL,
+                                         FALSE);
     return base + dirOffset + POKEGRA_FILE_MULTI_CELLS;
 }
 
-u32 MusicalMcss_GetMultiCellAnimeDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 MusicalMultiCellSprite_GetMultiCellAnimDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir,
+                                                      BOOL egg) {
     u32 base, dirOffset;
 
-    MusicalMcss_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
+    MusicalMultiCellSprite_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL,
+                                         FALSE);
     return base + dirOffset + POKEGRA_FILE_MULTI_CELL_ANIMS;
 }
 
-u32 MusicalMcss_GetBinFileDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 MusicalMultiCellSprite_GetBinFileDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir,
+                                                BOOL egg) {
     u32 base, dirOffset;
 
-    MusicalMcss_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
+    MusicalMultiCellSprite_GetDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL,
+                                         FALSE);
     return base + dirOffset + POKEGRA_FILE_BIN;
 }
 
 // pokegra.c's GetPokemonDataIDBase for the older layout, where the egg's sprite comes earlier and the species' files
 // start at the first species
-static void MusicalMcss_GetDataIDBase(u32 arcId, int species, int form, u32 sex, BOOL rare, u32 dir, BOOL egg,
-                                      u32 *base, u32 *dirOffset, u32 *sexOffset, u32 *rareOffset, u32 *formPalette,
-                                      BOOL singleCell) {
+static void MusicalMultiCellSprite_GetDataIDBase(u32 arcId, int species, int form, u32 sex, BOOL rare, u32 dir,
+                                                 BOOL egg, u32 *base, u32 *dirOffset, u32 *sexOffset, u32 *rareOffset,
+                                                 u32 *formPalette, BOOL singleCell) {
     u32 file = species * POKEGRA_FILE_COUNT;
     u32 dirFile = dir == POKEGRA_DIR_FRONT ? 0 : POKEGRA_FILE_BACK;
     u32 charsFile;
@@ -735,7 +748,7 @@ static void MusicalMcss_GetDataIDBase(u32 arcId, int species, int form, u32 sex,
     }
 
     if (egg) {
-        file = (MUSICAL_POKEGRA_EGG + (species == SPECIES_MANAPHY)) * POKEGRA_FILE_COUNT;
+        file = (MUSICAL_POKEMON_GRAPHIC_EGG + (species == SPECIES_MANAPHY)) * POKEGRA_FILE_COUNT;
     } else if (form != 0) {
         u32 spriteOffset = PML_PersonalGetParamSingleBW1(species, 0, PERSONAL_FORM_SPRITE_OFFSET);
         u32 paletteForms = PML_PersonalGetParamSingleBW1(species, 0, PERSONAL_PALETTE_FORMS);
@@ -746,10 +759,10 @@ static void MusicalMcss_GetDataIDBase(u32 arcId, int species, int form, u32 sex,
         }
         if (paletteForms) {
             if (formPalette != NULL && form != 0) {
-                *formPalette = MUSICAL_POKEGRA_FORM_PALETTES + (spriteOffset + form - 1) * 2 + rare;
+                *formPalette = MUSICAL_POKEMON_GRAPHIC_FORM_PALETTES + (spriteOffset + form - 1) * 2 + rare;
             }
         } else if (form != 0) {
-            file = MUSICAL_POKEGRA_FORM_FILES + (spriteOffset + form - 1) * POKEGRA_FILE_COUNT;
+            file = MUSICAL_POKEMON_GRAPHIC_FORM_FILES + (spriteOffset + form - 1) * POKEGRA_FILE_COUNT;
         }
     }
 

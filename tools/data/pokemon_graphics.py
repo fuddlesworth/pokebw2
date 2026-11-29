@@ -61,7 +61,7 @@ def national_species():
 def form_names(musical=False):
     """Returns the species and form of each form sprite group, from its species' forms (sprite_offset and count) in
     res/pokemon. The musical sprites follow Black and White's species data instead (ARCID_PERSONAL_BW1, a/3/0/2,
-    which MusicalMcss_GetDataIDBase reads), whose offsets differ and which has no source. Forms told apart only by
+    which MusicalMultiCellSprite_GetDataIDBase reads), whose offsets differ and which has no source. Forms told apart only by
     their palette (palette_forms, Arceus) have no groups."""
     records = read_narc((EXTRACTED / "a/3/0/2").read_bytes()) if musical else None
     result = {}

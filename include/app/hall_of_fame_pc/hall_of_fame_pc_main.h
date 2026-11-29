@@ -82,7 +82,7 @@ typedef struct {
     BmpOamActor *pageActor;
     GFLBitmap *pageBitmap;
     // The Pokémon at the front of the ring, and the one chosen to come there
-    s8 pokePos;
+    s8 pokemonPosition;
     s8 pokeNext;
     s8 page;
     u8 pageMax;

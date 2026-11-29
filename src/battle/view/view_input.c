@@ -146,7 +146,7 @@ struct BtlvInput {
     u16 lastMove[3];                      // 0x2ea  [pokeIndex]
     u16 moves[4];                         // 0x2f0
     u8 *keyCursorFlag;                    // 0x2f8
-    u32 pokePos;                          // 0x2fc
+    u32 pokemonPosition;                  // 0x2fc
     s32 pokeIndex;                        // 0x300
     BOOL noMoveInfo;                      // 0x304  the move screen's parameter
     u16 savedPalette[16];                 // 0x308
@@ -1040,17 +1040,17 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
         int i;
 
         task = GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(BtlvInputScreenTask), TRUE, "btlv_input.c", 0x60e);
-        work->pokePos = cmd->pokePos;
+        work->pokemonPosition = cmd->pokemonPosition;
         BtlvInput_StartFingerCursor(work);
         BtlvEffect_SetIdleEffectMode(BTLV_IDLE_EFFECT_COMMAND);
-        if (cmd->pokePos >= 2) {
-            cmd->pokePos = (cmd->pokePos - 2) / 2;
+        if (cmd->pokemonPosition >= 2) {
+            cmd->pokemonPosition = (cmd->pokemonPosition - 2) / 2;
         }
         work->busy = TRUE;
         work->laterPoke = cmd->laterPoke;
         task->work = work;
-        task->pos = cmd->pokePos;
-        work->pokeIndex = cmd->pokePos;
+        task->pos = cmd->pokemonPosition;
+        work->pokeIndex = cmd->pokemonPosition;
         if (work->screen == BTLV_INPUT_SCREEN_STANDBY) {
             BtlvInput_ForgetCursorOnPokeChange(work);
         }
@@ -2994,7 +2994,7 @@ static void BtlvInput_CreatePartyIcons(BtlvInput *work, const BtlvInputCommandPa
                                                    work->iconCellAnims, &ACTOR_SETUP, CLACT_SURFACE_SUB, work->heapId);
         ClActor_SetSurfacePos(work->iconActors[i].actor, &PARTY_ICON_POS[work->rule][i], CLACT_SURFACE_SUB);
         ClActor_SetAutoAnim(work->iconActors[i].actor, TRUE);
-        if (param->pokePos == i) {
+        if (param->pokemonPosition == i) {
             ClActor_SetSequence(work->iconActors[i].actor, 1);
         } else if (windows == 0) {
             x = PARTY_ICON_POS[work->rule][i].x;
@@ -3550,14 +3550,14 @@ static void BtlvInput_PrintLauncherPoints(BtlvInput *work, BtlvInputCommandParam
 
 static void BtlvInput_StartFingerCursor(BtlvInput *work) {
     BtlvEffect_RestartIdleEffect(BTLV_IDLE_EFFECT_COMMAND);
-    BtlvEffect_ZoomCamera(work->pokePos, BTLV_EFFECT_ZOOM_MOVE, 10, 0, 8);
+    BtlvEffect_ZoomCamera(work->pokemonPosition, BTLV_EFFECT_ZOOM_MOVE, 10, 0, 8);
 }
 
 // Forgets the Pokémon's cursor stops when it changed
 static void BtlvInput_ForgetCursorOnPokeChange(BtlvInput *work) {
-    BOOL changed = BtlvGauge_CheckChanged(BtlvEffect_GetGauge(), work->pokePos);
+    BOOL changed = BtlvGauge_CheckChanged(BtlvEffect_GetGauge(), work->pokemonPosition);
 
-    if ((changed | BtlvMcss_CheckChanged(BtlvEffect_GetMcss(), work->pokePos)) == TRUE) {
+    if ((changed | BtlvMcss_CheckChanged(BtlvEffect_GetMcss(), work->pokemonPosition)) == TRUE) {
         int i;
 
         for (i = 0; i < 8; i++) {
@@ -3691,12 +3691,12 @@ static u32 BtlvInput_ChooseButtonMap(BtlvInput *work) {
     if (!work->laterPoke) {
         if (work->rule == BTL_STYLE_TRIPLE) {
             if (BtlvEffect_GetState() == 1) {
-                if (work->pokePos == BTLV_MCSS_POS_PLAYER_2) {
+                if (work->pokemonPosition == BTLV_MCSS_POS_PLAYER_2) {
                     return BtlvInput_FileId(369, work);
                 }
                 return BtlvInput_FileId(363, work);
             }
-            if (work->pokePos == BTLV_MCSS_POS_PLAYER_2) {
+            if (work->pokemonPosition == BTLV_MCSS_POS_PLAYER_2) {
                 return BtlvInput_FileId(361, work);
             }
             return BtlvInput_FileId(362, work);
@@ -3706,7 +3706,7 @@ static u32 BtlvInput_ChooseButtonMap(BtlvInput *work) {
         }
         return BtlvInput_FileId(361, work);
     }
-    if (work->rule == BTL_STYLE_TRIPLE && work->pokePos != BTLV_MCSS_POS_PLAYER_2) {
+    if (work->rule == BTL_STYLE_TRIPLE && work->pokemonPosition != BTLV_MCSS_POS_PLAYER_2) {
         if (BtlvEffect_GetState() == 1) {
             return BtlvInput_FileId(371, work);
         }

@@ -20,17 +20,17 @@ struct MusicalStageParam {
 MusicalStageParam *MusicalStageParam_Create(HeapID heapId, MusCommWork *comm);
 void MusicalStageParam_Free(MusicalStageParam *param);
 // Puts a Pokémon on the stage
-void MusicalStageParam_SetPlayerPoke(MusicalStageParam *param, u8 pos, MusicalPoke *poke);
-void MusicalStageParam_CreateNpcPoke(MusicalStageParam *param, u8 pos, u16 species, u8 form, u32 personality,
-                                     u16 handPropUse, HeapID heapId);
-void MusicalStageParam_SetCommPoke(MusicalStageParam *param, u8 pos, MusicalPoke *poke);
+void MusicalStageParam_SetPlayerPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *poke);
+void MusicalStageParam_CreateNpcPokemon(MusicalStageParam *param, u8 pos, u16 species, u8 form, u32 personality,
+                                        u16 handPropUse, HeapID heapId);
+void MusicalStageParam_SetCommPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *poke);
 void MusicalStageParam_SetEquip(MusicalStageParam *param, u8 pos, u8 slot, u16 itemId, s16 rotation, u8 order);
 
 extern GameProcFunctions MUSICAL_STAGE_PROC_FUNCTIONS;
 
 // Overlay 209's stage (sta_acting.c), whose main function returns TRUE once the show has faded out
-StaActing *StaActing_Init(MusicalStageParam *param, HeapID heapId);
-void StaActing_Term(StaActing *stage);
-BOOL StaActing_Main(StaActing *stage);
+StaActing *StageActing_Init(MusicalStageParam *param, HeapID heapId);
+void StageActing_Term(StaActing *stage);
+BOOL StageActing_Main(StaActing *stage);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_SYSTEM_H

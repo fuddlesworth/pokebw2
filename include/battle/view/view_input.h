@@ -57,7 +57,7 @@ typedef struct {
     u32 species[3];                   // 0x98  the party icons of the mons on the field
     u32 forms[3];                     // 0xa4
     u32 sexes[3];                     // 0xb0
-    s32 pokePos;                      // 0xbc  the battle position, halved in place from 2 on into a slot
+    s32 pokemonPosition;              // 0xbc  the battle position, halved in place from 2 on into a slot
     u32 scdState;                     // 0xc0  the creator's scdState, which nothing reads
     u8 launcherPoints;                // 0xc4  the Wonder Launcher's points
     u8 ballSlide;                     // 0xc5  the ball count's slide, 0 for none

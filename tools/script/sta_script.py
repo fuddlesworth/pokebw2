@@ -9,11 +9,11 @@ Overlay 209 runs them (sta_act_script.c), with the commands of script_command.c'
 starts with a table of the offsets of its scripts from the file's start, which ends where the first script starts; a
 musical program's stage script (member 2 of its archive, tools/data/musical_program_data.py) has 14, of which the game
 reads the first, the program's script, and the third to sixth, the scripts of the four positions on the stage, which
-StaActing_StartScripts runs beside the first where they differ from it. A command is a 16-bit ID, the index of its
+StageActing_StartScripts runs beside the first where they differ from it. A command is a 16-bit ID, the index of its
 handler in STA_SCRIPT_COMMANDS, followed by 32-bit arguments, which COMMANDS gives from what each handler reads.
 There are no jumps: a script runs from its start to its End.
 
-The commands are named after their handlers, as the field scripts' are: StaScriptCmd_PokeMove is PokeMove, and the
+The commands are named after their handlers, as the field scripts' are: StaScriptCommand_PokemonMove is PokeMove, and the
 macros follow STA_SCRIPT_COMMANDS, so that a handler renamed with rename_symbol.py renames its command with `sync`,
 which writes the macros again and renames the command in res/musicals.
 
@@ -40,8 +40,8 @@ HANDLER_PREFIX = "StaScriptCmd_"
 #   value  a 32-bit value
 #   fx     an fx32, 0x1000 for 1, written in hex
 #   bool   a flag the handler compares with TRUE or tests, TRUE or FALSE
-#   poke   the Pokémon at a position, 0 to 3, or STA_SCRIPT_OWN_POKE, those the script was started for
-#          (StaScript_GetPokeMask)
+#   poke   the Pokémon at a position, 0 to 3, or STA_SCRIPT_OWN_POKEMON, those the script was started for
+#          (StaScript_GetPokemonMask)
 #   seq    a sequence, a SEQ_* constant
 # A move takes frames, and is done at once for 0; with wait TRUE the script waits for it.
 XYZ = [("x", "fx"), ("y", "fx"), ("z", "fx")]
@@ -64,8 +64,8 @@ COMMANDS = [
     ([("poke", "poke"), ("anime", "value")], "Changes Pokémon's animation"),
     ([("poke", "poke"), ("period", "value"), ("count", "value"), ("height", "fx"), ("wait", "bool")],
      "Makes Pokémon jump a number of times, each taking period frames"),
-    ([("poke0", "bool"), ("poke1", "bool"), ("poke2", "bool"), ("poke3", "bool")],
-     "Sets the positions STA_SCRIPT_OWN_POKE means"),
+    ([("pokemon0", "bool"), ("pokemon1", "bool"), ("pokemon2", "bool"), ("pokemon3", "bool")],
+     "Sets the positions STA_SCRIPT_OWN_POKEMON means"),
     ([("index", "value"), ("objId", "value")], "Adds a stage object in a slot"),
     ([("index", "value")], "Removes the object of a slot"),
     ([("index", "value")], "Shows the object of a slot"),
@@ -73,9 +73,9 @@ COMMANDS = [
     ([("index", "value"), ("frames", "value"), *XYZ], "Moves the object of a slot"),
     ([("index", "value"), ("effectNo", "value")], "Adds a particle effect in a slot"),
     ([("index", "value")], "Removes the effect of a slot"),
-    ([("index", "value"), ("emitterNo", "value"), *XYZ], "Creates an emitter of a slot's effect at a position"),
-    ([("index", "value"), ("emitterNo", "value")], "Deletes an emitter of a slot's effect"),
-    ([("index", "value"), ("emitterNo", "value"), ("period", "value"), ("count", "value"), ("minX", "fx"),
+    ([("index", "value"), ("emitterNumber", "value"), *XYZ], "Creates an emitter of a slot's effect at a position"),
+    ([("index", "value"), ("emitterNumber", "value")], "Deletes an emitter of a slot's effect"),
+    ([("index", "value"), ("emitterNumber", "value"), ("period", "value"), ("count", "value"), ("minX", "fx"),
       ("minY", "fx"), ("minZ", "fx"), ("maxX", "fx"), ("maxY", "fx"), ("maxZ", "fx")],
      "Creates an emitter at random positions in a box, count times, every period frames"),
     ([("index", "value"), ("unk", "value")], "Adds a spotlight in a slot"),
@@ -113,10 +113,10 @@ COMMANDS = [
 # The headers the scripts include, and the prefix of the constants of each kind
 CONSTANTS = {"seq": ("constants/sound.h", "SEQ_")}
 # The VM's own codes, which the macros define
-OWN_POKE = 0xFFFFFFFF  # STA_SCRIPT_OWN_POKE in script_command.c
-CODES = {"poke": {OWN_POKE: "STA_SCRIPT_OWN_POKE"}, "bool": {0: "FALSE", 1: "TRUE"}}
+OWN_POKE = 0xFFFFFFFF  # STA_SCRIPT_OWN_POKEMON in script_command.c
+CODES = {"poke": {OWN_POKE: "STA_SCRIPT_OWN_POKEMON"}, "bool": {0: "FALSE", 1: "TRUE"}}
 
-# The names of a musical program's scripts, by their entry in the table (StaActing_StartScripts)
+# The names of a musical program's scripts, by their entry in the table (StageActing_StartScripts)
 PROGRAM_ENTRIES = {0: "Main", 2: "Position0", 3: "Position1", 4: "Position2", 5: "Position3"}
 PROGRAM_COMMENTS = {0: "0: the program's script", 1: "1: not read",
                     2: "2 to 5: the four positions' scripts, run beside the first where they differ from it",
@@ -155,8 +155,8 @@ def write_inc(path: Path):
         "    .set FALSE, 0",
         "    .set TRUE, 1",
         "",
-        "    // The Pokémon the script was started for, or that SetPokeMask set (StaScript_GetPokeMask)",
-        "    .set STA_SCRIPT_OWN_POKE, -1",
+        "    // The Pokémon the script was started for, or that SetPokeMask set (StaScript_GetPokemonMask)",
+        "    .set STA_SCRIPT_OWN_POKEMON, -1",
         "",
         "    .macro StaScriptCommand id",
         "    .2byte \\id",

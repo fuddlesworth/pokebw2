@@ -12,13 +12,13 @@
 // Overlay 209's sta_act_light.c: the stage's spotlights, 2D cell actors over the 3D stage, placed in fixed point
 // pixels and scrolled with the stage
 
-// The position of StaActing_GetLightUpPoke when no Pokémon is in the limelight
-#define STA_ACT_LIGHT_NO_POKE 4
+// The position of StageActing_GetLightUpPokemon when no Pokémon is in the limelight
+#define STAGE_LIGHT_NO_POKEMON 4
 
-static void StaActLight_UpdateLight(StaActLightSys *sys, StaActLight *light);
-static void StaActLight_UpdateFollowLight(StaActLightSys *sys);
+static void StageLight_UpdateLight(StaActLightSys *sys, StaActLight *light);
+static void StageLight_UpdateFollowLight(StaActLightSys *sys);
 
-StaActLightSys *StaActLight_InitSystem(HeapID heapId, StaActing *stage) {
+StaActLightSys *StageLight_InitSystem(HeapID heapId, StaActing *stage) {
     u8 i;
     ArcTool *arc;
     StaActLightSys *sys = GFL_HeapAllocate(heapId, sizeof(StaActLightSys), FALSE, "sta_act_light.c", 87);
@@ -39,7 +39,7 @@ StaActLightSys *StaActLight_InitSystem(HeapID heapId, StaActing *stage) {
     return sys;
 }
 
-void StaActLight_TermSystem(StaActLightSys *sys) {
+void StageLight_TermSystem(StaActLightSys *sys) {
     ClActSys_FreePltt(sys->palette);
     ClActSys_FreeChars(sys->chars);
     ClActSys_FreeCellAnims(sys->cellAnims);
@@ -47,21 +47,21 @@ void StaActLight_TermSystem(StaActLightSys *sys) {
     GFL_HeapFree(sys);
 }
 
-void StaActLight_UpdateSystem(StaActLightSys *sys) {
+void StageLight_UpdateSystem(StaActLightSys *sys) {
     int i;
 
     for (i = 0; i < 4; i++) {
         if (sys->lights[i].type != 0) {
-            StaActLight_UpdateLight(sys, &sys->lights[i]);
+            StageLight_UpdateLight(sys, &sys->lights[i]);
         }
     }
     if (sys->stage != NULL) {
-        StaActLight_UpdateFollowLight(sys);
+        StageLight_UpdateFollowLight(sys);
     }
 }
 
-static void StaActLight_UpdateLight(StaActLightSys *sys, StaActLight *light) {
-    u16 scroll = sys->stage == NULL ? 128 : StaActing_GetScrollOffset(sys->stage);
+static void StageLight_UpdateLight(StaActLightSys *sys, StaActLight *light) {
+    u16 scroll = sys->stage == NULL ? 128 : StageActing_GetScrollOffset(sys->stage);
 
     if (light->type == 1) {
         ClActorPos pos;
@@ -69,7 +69,7 @@ static void StaActLight_UpdateLight(StaActLightSys *sys, StaActLight *light) {
         pos.x = FX_FX32_TO_F32(light->pos.x) - scroll;
         pos.y = FX_FX32_TO_F32(light->pos.y);
         ClActor_SetSurfacePos(light->actor, &pos, CLACT_SURFACE_MAIN);
-        if (sys->stage != NULL && StaActing_GetLightUpPoke(sys->stage) != STA_ACT_LIGHT_NO_POKE) {
+        if (sys->stage != NULL && StageActing_GetLightUpPokemon(sys->stage) != STAGE_LIGHT_NO_POKEMON) {
             ClActor_SetVisible(light->actor, FALSE);
         } else {
             ClActor_SetVisible(light->actor, TRUE);
@@ -77,8 +77,8 @@ static void StaActLight_UpdateLight(StaActLightSys *sys, StaActLight *light) {
     }
 }
 
-static void StaActLight_UpdateFollowLight(StaActLightSys *sys) {
-    if (sys->followActive == FALSE && StaActing_GetLightUpPoke(sys->stage) != STA_ACT_LIGHT_NO_POKE) {
+static void StageLight_UpdateFollowLight(StaActLightSys *sys) {
+    if (sys->followActive == FALSE && StageActing_GetLightUpPokemon(sys->stage) != STAGE_LIGHT_NO_POKEMON) {
         ClActorSetup setup;
 
         sys->followActive = TRUE;
@@ -95,28 +95,28 @@ static void StaActLight_UpdateFollowLight(StaActLightSys *sys) {
         StaActPokeSys *pokeSys;
         StaActPoke *poke;
         u16 scroll;
-        VecFx32 pokePos;
+        VecFx32 pokemonPosition;
         ClActorPos pos;
 
-        if (StaActing_GetLightUpPoke(sys->stage) == STA_ACT_LIGHT_NO_POKE) {
+        if (StageActing_GetLightUpPokemon(sys->stage) == STAGE_LIGHT_NO_POKEMON) {
             ClActor_Delete(sys->followActor);
             sys->followActive = FALSE;
             return;
         }
-        pokeSys = StaActing_GetPokeSys(sys->stage);
-        poke = StaActing_GetPoke(sys->stage, StaActing_GetLightUpPoke(sys->stage));
-        scroll = StaActing_GetScrollOffset(sys->stage);
-        StaActPoke_GetPosition(pokeSys, poke, &pokePos);
-        pos.x = FX_FX32_TO_F32(pokePos.x) - scroll;
-        pos.y = FX_FX32_TO_F32(pokePos.y) - 32.0f;
+        pokeSys = StageActing_GetPokemonSystem(sys->stage);
+        poke = StageActing_GetPokemon(sys->stage, StageActing_GetLightUpPokemon(sys->stage));
+        scroll = StageActing_GetScrollOffset(sys->stage);
+        StagePokemon_GetPosition(pokeSys, poke, &pokemonPosition);
+        pos.x = FX_FX32_TO_F32(pokemonPosition.x) - scroll;
+        pos.y = FX_FX32_TO_F32(pokemonPosition.y) - 32.0f;
         ClActor_SetSurfacePos(sys->followActor, &pos, CLACT_SURFACE_MAIN);
     }
 }
 
-void StaActLight_DrawSystem(StaActLightSys *sys) {
+void StageLight_DrawSystem(StaActLightSys *sys) {
 }
 
-StaActLight *StaActLight_AddLight(StaActLightSys *sys, u32 type) {
+StaActLight *StageLight_AddLight(StaActLightSys *sys, u32 type) {
     u8 i;
     StaActLight *light;
     ClActorSetup setup;
@@ -139,29 +139,29 @@ StaActLight *StaActLight_AddLight(StaActLightSys *sys, u32 type) {
     return light;
 }
 
-void StaActLight_DelLight(StaActLightSys *sys, StaActLight *light) {
+void StageLight_DelLight(StaActLightSys *sys, StaActLight *light) {
     ClActor_Delete(light->actor);
     light->type = 0;
 }
 
-void StaActLight_SetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos) {
+void StageLight_SetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos) {
     light->pos.x = pos->x;
     light->pos.y = pos->y;
     light->pos.z = pos->z;
 }
 
-void StaActLight_GetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos) {
+void StageLight_GetPosition(StaActLightSys *sys, StaActLight *light, VecFx32 *pos) {
     pos->x = light->pos.x;
     pos->y = light->pos.y;
     pos->z = light->pos.z;
 }
 
-void StaActLight_SetColor(StaActLightSys *sys, StaActLight *light, GXRgb color, u8 alpha) {
+void StageLight_SetColor(StaActLightSys *sys, StaActLight *light, GXRgb color, u8 alpha) {
     light->color = color;
     light->alpha = alpha;
 }
 
-void StaActLight_SetElemB(StaActLightSys *sys, StaActLight *light, u32 paramA, u32 paramB) {
+void StageLight_SetElemB(StaActLightSys *sys, StaActLight *light, u32 paramA, u32 paramB) {
     // The script supplies these values, but the current light implementation has no reader for them.
     light->paramA = paramA;
     light->paramB = paramB;
