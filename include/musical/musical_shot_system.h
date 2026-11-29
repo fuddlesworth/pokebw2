@@ -19,7 +19,7 @@ typedef struct {
     MusicalShot *shot;
     MusicalSave *save;
     // Overlay 211's communication work
-    MusCommWork *comm;
+    MusicalCommFunctionWork *comm;
 } MusicalShotParam;
 
 extern GameProcFunctions MUSICAL_SHOT_PROC_FUNCTIONS;

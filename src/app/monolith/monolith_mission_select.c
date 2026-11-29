@@ -78,7 +78,7 @@ enum {
 #define MONOLITH_MISSION_BG_LIST 6
 
 // The list holds every mission, with an empty row above and below
-#define MONOLITH_MISSION_LIST_MAX (FEST_MISSION_COUNT + 2)
+#define MONOLITH_MISSION_LIST_MAX (FUNFEST_MISSION_COUNT + 2)
 
 // The rows of the list on the screen, each 32 pixels tall
 #define MONOLITH_MISSION_ROW_COUNT 7
@@ -860,7 +860,7 @@ static void MonolithMission_CreateList(MonolithScreenParam *screen, MonolithMiss
     mfw->ids[count] = 0;
     mfw->listBitmaps[count] = GFL_BitmapCreate(23, 2, 0x20, HEAPID_MONOLITH);
     count++;
-    for (i = 0; i < FEST_MISSION_COUNT; i++) {
+    for (i = 0; i < FUNFEST_MISSION_COUNT; i++) {
         if (MonolithMission_IsAvailable(screen, mfw, i) == TRUE) {
             MonolithMission_LoadRecord(screen, mfw, count, i);
             mfw->ids[count] = i;

@@ -147,7 +147,7 @@ void FunfestGimmick_OnZoneEnter(FunfestGimmick *funfest) {
 }
 
 BOOL FunfestGimmick_EndMission(FunfestGimmick *funfest) {
-    FestMissionWork *work = LinkFestival_GetMissionWork(funfest->festival);
+    LinkFestivalMissionWork *work = LinkFestival_GetMissionWork(funfest->festival);
 
     if (!getStatusOfFunfestMission(funfest->festival)) {
         return FALSE;
@@ -205,7 +205,7 @@ BOOL FunfestGimmick_IsSparkleOnTile(FunfestGimmick *funfest, u16 x, u16 z, fx32 
 }
 
 void DeleteFunfestActor(FunfestGimmick *funfest, u16 zoneId, u8 actorIndex) {
-    FestMissionWork *work = LinkFestival_GetMissionWork(funfest->festival);
+    LinkFestivalMissionWork *work = LinkFestival_GetMissionWork(funfest->festival);
 
     if (getStatusOfFunfestMission(funfest->festival)) {
         if (funfest->mission->header.kind == MISSION_PEOPLE) {

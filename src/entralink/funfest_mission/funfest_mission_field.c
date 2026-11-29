@@ -67,7 +67,7 @@ u32 FunfestMission_RandExcluding(MATHRandContext32 *rand, u32 max, const u32 *li
 
 void FunfestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId) {
     LinkFestival *festival = GSYS_GetLinkFestival(gsys);
-    FestMissionWork *work = LinkFestival_GetMissionWork(festival);
+    LinkFestivalMissionWork *work = LinkFestival_GetMissionWork(festival);
     FunfestMissionConfig *config;
 
     OS_GetTick();

@@ -9,8 +9,8 @@
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_save_control.h"
 
-MusicalShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave, MusCommWork *comm,
-                                        HeapID heapId);
+MusicalShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave,
+                                        MusicalCommFunctionWork *comm, HeapID heapId);
 void MusicalShotInfo_Delete(MusicalShotInfo *info);
 void MusicalShotInfo_Main(MusicalShotInfo *info);
 BOOL MusicalShotInfo_IsFinished(MusicalShotInfo *info);

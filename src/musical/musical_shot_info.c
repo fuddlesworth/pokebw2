@@ -74,7 +74,7 @@ struct MusicalShotInfo {
     AppTaskMenu *menu;
     AppTaskMenuResource *menuResource;
     // Overlay 211's communication work, or NULL
-    MusCommWork *comm;
+    MusicalCommFunctionWork *comm;
     CellActorUnit *cellActorUnit;
     u32 returnPalette;
     u32 returnChars;
@@ -143,8 +143,8 @@ static const BGSetup MUSICAL_SHOT_INFO_BG7_SETUP = {
     FALSE,
 };
 
-MusicalShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave, MusCommWork *comm,
-                                        HeapID heapId) {
+MusicalShotInfo *MusicalShotInfo_Create(MusicalShot *shot, MusicalSave *save, BOOL askSave,
+                                        MusicalCommFunctionWork *comm, HeapID heapId) {
     MusicalShotInfo *info = GFL_HeapAllocate(heapId, sizeof(MusicalShotInfo), TRUE, "mus_shot_info.c", 141);
 
     info->heapId = heapId;

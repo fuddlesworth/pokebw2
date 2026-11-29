@@ -34,7 +34,7 @@ The rules, with their wrong and right forms and when they don't apply, are in
     not numbers; a parameter takes the struct it always points to, not `void *`; a type is defined once, in its
     owner's header; a table of records is an array of a struct. Storage keeps its original type.
 16. **Pointers of one of several types**: never strip a type a pointer evidently has. Inline storage of one of several
-    structs is a `union` (`FestMissionWork`); a pointer to one of several separately allocated structs, or a parameter
+    structs is a `union` (`LinkFestivalMissionWork`); a pointer to one of several separately allocated structs, or a parameter
     a kind picks, is `void *` with a comment listing its types, and each use takes a typed local with no cast
     (`FieldMapControlGrid *controller = Field_GetController(field);`); a union of pointers only where the same struct
     holds the mode field that picks the member.

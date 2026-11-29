@@ -82,7 +82,7 @@ struct FunfestGimmick {
     // The sparkles of a mission of type 4, which overlay 71 shows
     FieldEffectTask *sparkles;
     // The mission's work, which the festival keeps
-    FestMissionWork *work;
+    LinkFestivalMissionWork *work;
     FunfestMissionQuiz quiz;
 };
 

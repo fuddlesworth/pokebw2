@@ -111,7 +111,7 @@ static BOOL MusicalStageProc_Main(GameProc *proc, u32 *state, void *param, void 
     return FALSE;
 }
 
-MusicalStageParam *MusicalStageParam_Create(HeapID heapId, MusCommWork *comm) {
+MusicalStageParam *MusicalStageParam_Create(HeapID heapId, MusicalCommFunctionWork *comm) {
     MusicalStageParam *param;
     u8 i;
 

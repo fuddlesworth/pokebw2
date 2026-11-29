@@ -10,13 +10,13 @@
 #include "struct_decls.h"
 #include "system/zone/zone_data.h"
 
-#define FEST_SPARKLE_MAX 8
+#define FUNFEST_SPARKLE_MAX 8
 
 // The sparkles already found in one zone
 typedef struct {
     u16 zoneId;
     u16 count;
-    u8 found[FEST_SPARKLE_MAX];
+    u8 found[FUNFEST_SPARKLE_MAX];
 } FunfestSparkleZone;
 
 // The mission's work, which the festival keeps (LinkFestival_GetMissionWork) and overlay 24 fills on entering a zone
@@ -27,9 +27,9 @@ typedef struct {
     u8 count;
     // The places a sparkle can be, and which of them each sparkle is at
     ZoneBGEntity places[20];
-    u8 placeIndex[FEST_SPARKLE_MAX];
+    u8 placeIndex[FUNFEST_SPARKLE_MAX];
     // What a sparkle gives, passed to the script that finds it
-    u16 values[FEST_SPARKLE_MAX];
+    u16 values[FUNFEST_SPARKLE_MAX];
     int zoneCount;
     FunfestSparkleZone zones[6];
 } FunfestSparkleWork;

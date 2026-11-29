@@ -49,7 +49,7 @@ struct MusicalEventWork {
     GameCommSystem *gameComm;
     Ov210Work *ov210;
     // Overlay 211's communication work
-    MusCommWork *comm;
+    MusicalCommFunctionWork *comm;
     MusicalDressUpParam *dressUp;
     MusicalStageParam *stage;
     MusicalShotParam *shot;

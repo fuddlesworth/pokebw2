@@ -11,7 +11,7 @@
 
 typedef struct {
     // Overlay 211's communication work, or NULL
-    MusCommWork *comm;
+    MusicalCommFunctionWork *comm;
     MusicalPokemon *pokemon;
     MusicalSave *save;
 } MusicalDressUpParam;

@@ -7,6 +7,7 @@
 #include "gfl/text/text_message_data.h"
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_funfest.h"
 
 // The availability codes stored in FunfestMissionHeader.version; download codes name their receipt flag
 enum {
@@ -86,8 +87,6 @@ enum {
 
 // The target-word kind for each FunfestMissionHeader.kind; only species and item kinds are handled
 extern const u8 gFunfestMissionTargetWordKinds[8];
-
-#define FEST_MISSION_COUNT 55
 
 FestivalText *getTextFileForFunfestMissions(HeapID heapId);
 void FestivalText_Free(FestivalText *text);

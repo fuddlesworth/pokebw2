@@ -335,14 +335,14 @@ void *Field_GetController(Field *field);
 
     FieldMapControlGrid *controller = Field_GetController(field);
 
-union FestMissionWork {
+union LinkFestivalMissionWork {
     RivalEntry hollows[224];
     FunfestMissionWork people;
     FunfestSparkleWork sparkle;
 };
 struct LinkFestival {
     /* ... */
-    FestMissionWork missionWork;
+    LinkFestivalMissionWork missionWork;
 };
 ```
 

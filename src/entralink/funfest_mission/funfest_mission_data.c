@@ -50,8 +50,8 @@ FunfestMissionData *FunfestMissionData_LoadAll(ArcTool *arc, HeapID heapId) {
     FunfestMissionData *missions;
 
     missions =
-        GFL_HeapAllocate(heapId, sizeof(FunfestMissionData) * FEST_MISSION_COUNT, TRUE, "fest_mission_data.c", 0x91);
-    for (i = 0; i < FEST_MISSION_COUNT; i++) {
+        GFL_HeapAllocate(heapId, sizeof(FunfestMissionData) * FUNFEST_MISSION_COUNT, TRUE, "fest_mission_data.c", 0x91);
+    for (i = 0; i < FUNFEST_MISSION_COUNT; i++) {
         FunfestMissionData_Load(arc, i, &missions[i]);
     }
     return missions;

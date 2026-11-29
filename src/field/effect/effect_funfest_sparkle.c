@@ -2,14 +2,13 @@
 // fldeff_fes_kira.c, by GFL_HeapAllocate's file argument ("kira" is sparkle). Function names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
+#include "entralink/funfest_mission/funfest_mission_sparkle.h"
 #include "field/effect/effect.h"
 #include "field/map/map.h"
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-
-#define FES_SPARKLE_MAX 8
 
 // The model and animations of the sparkle
 typedef struct {
@@ -47,7 +46,7 @@ typedef struct {
 
 typedef struct {
     FunfestSparkleTaskParams params;
-    FunfestSparkle sparkles[FES_SPARKLE_MAX];
+    FunfestSparkle sparkles[FUNFEST_SPARKLE_MAX];
 } FunfestSparkleTask;
 
 static FieldEffectFunfestSparkle *FieldEffectFunfestSparkle_CreateCore(FieldEffects *effects, HeapID heapId);
@@ -163,7 +162,7 @@ FieldEffectTask *FieldEffectFunfestSparkle_Start(FieldEffects *effects) {
 void FieldEffectFunfestSparkle_Show(FieldEffectTask *task, u8 idx, u16 value, const VecFx32 *pos) {
     FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
-    if (idx < FES_SPARKLE_MAX) {
+    if (idx < FUNFEST_SPARKLE_MAX) {
         sparkleTask->sparkles[idx].active = TRUE;
         sparkleTask->sparkles[idx].pos = *pos;
         sparkleTask->sparkles[idx].value = value;
@@ -174,7 +173,7 @@ void FieldEffectFunfestSparkle_Show(FieldEffectTask *task, u8 idx, u16 value, co
 void FieldEffectFunfestSparkle_Hide(FieldEffectTask *task, u8 idx) {
     FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
-    if (idx < FES_SPARKLE_MAX) {
+    if (idx < FUNFEST_SPARKLE_MAX) {
         sparkleTask->sparkles[idx].active = FALSE;
     }
 }
@@ -183,7 +182,7 @@ void FieldEffectFunfestSparkle_HideAll(FieldEffectTask *task) {
     int i;
     FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
-    for (i = 0; i < FES_SPARKLE_MAX; i++) {
+    for (i = 0; i < FUNFEST_SPARKLE_MAX; i++) {
         sparkleTask->sparkles[i].active = FALSE;
     }
 }
@@ -192,7 +191,7 @@ void FieldEffectFunfestSparkle_HideAll(FieldEffectTask *task) {
 u16 FieldEffectFunfestSparkle_IsShown(FieldEffectTask *task, u8 idx) {
     FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
-    if (idx >= FES_SPARKLE_MAX) {
+    if (idx >= FUNFEST_SPARKLE_MAX) {
         return 0;
     }
     return sparkleTask->sparkles[idx].active;
@@ -201,7 +200,7 @@ u16 FieldEffectFunfestSparkle_IsShown(FieldEffectTask *task, u8 idx) {
 u16 FieldEffectFunfestSparkle_GetValue(FieldEffectTask *task, u8 idx) {
     FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
-    if (idx >= FES_SPARKLE_MAX) {
+    if (idx >= FUNFEST_SPARKLE_MAX) {
         return 0;
     }
     return sparkleTask->sparkles[idx].value;
@@ -234,7 +233,7 @@ static void FieldEffectFunfestSparkle_Draw(FieldEffectTask *task, void *work) {
     FieldEffectFunfestSparkle *effect = sparkleTask->params.effect;
 
     MTX_Identity33_(&srt.rotation);
-    for (i = 0; i < FES_SPARKLE_MAX; i++) {
+    for (i = 0; i < FUNFEST_SPARKLE_MAX; i++) {
         if (sparkleTask->sparkles[i].active) {
             srt.translation = sparkleTask->sparkles[i].pos;
             GFL_G3DSystemDrawObjBBoxCull(effect->obj.actor, &srt);

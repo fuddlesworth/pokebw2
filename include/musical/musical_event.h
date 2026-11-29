@@ -20,7 +20,7 @@
 struct MusicalCommWork {
     MusicalEventWork *event;
     // Overlay 211's communication work
-    MusCommWork *comm;
+    MusicalCommFunctionWork *comm;
     // Overlay 36's menu
     CommEntryMenu *menu;
     IrcBattleMatchParam ircMatch;

@@ -402,7 +402,7 @@ void WordSet_LoadFestivalMission(WordSet *wordSet, u32 index, u8 mission, s32 le
     FunfestMissionConfig *buffer;
     FestivalText *text;
 
-    if (mission >= FEST_MISSION_COUNT) {
+    if (mission >= FUNFEST_MISSION_COUNT) {
         GFL_WordSetClearBuf(wordSet, index);
         return;
     }

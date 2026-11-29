@@ -296,7 +296,7 @@ BOOL FunfestMission_IsBeaconInvalid(LinkFestival *festival, const GameBeacon *be
 
     FunfestMissionConfig_FromBeacon(&config, beacon);
     header = &config.header;
-    if (info->index >= FEST_MISSION_COUNT || info->level >= 4 || config.missionId > FUNFEST_MISSION_SCORE_MAX) {
+    if (info->index >= FUNFEST_MISSION_COUNT || info->level >= 4 || config.missionId > FUNFEST_MISSION_SCORE_MAX) {
         return TRUE;
     }
     FetchFunfestMissionCfgGimmickID(festival, info->index, header);

@@ -159,7 +159,7 @@ typedef struct {
 typedef BOOL (*JoinAvenueShopUpdateFunction)(GameSystem *gsys, JoinAvenueShopWork *work, u8 mode, u8 subMode);
 typedef void (*JoinAvenueShopFunction)(GameSystem *gsys, JoinAvenueShopWork *work, u8 mode, u8 subMode);
 typedef void (*JoinAvenueShopListFunction)(JoinAvenueShopWork *work, u8 mode, u8 subMode);
-typedef BOOL (*JoinAvenueShopFadeFunction)(ResortShop *shop, Field *field, int *seq);
+typedef BOOL (*JoinAvenueShopFadeFunction)(JoinAvenueShopCommand *shop, Field *field, int *seq);
 
 struct JoinAvenueShopWork {
     u8 state;
@@ -227,7 +227,7 @@ struct JoinAvenueShopWork {
     u16 order[8];
 };
 
-struct ResortShop {
+struct JoinAvenueShopCommand {
     u8 state;
     u8 unk1;
     u8 mode;
@@ -379,9 +379,9 @@ static const JoinAvenueShopWindowSetup *sWindowSetups[] = {
 
 static BOOL JoinAvenueShop_Run(VM *vm, void *env);
 static void JoinAvenueShop_LoadPriceStrings(JoinAvenueShopWork *work);
-static void JoinAvenueShop_Create(ResortShop *shop);
-static BOOL JoinAvenueShop_ShowList(ResortShop *shop);
-static void JoinAvenueShop_Destroy(ResortShop *shop);
+static void JoinAvenueShop_Create(JoinAvenueShopCommand *shop);
+static BOOL JoinAvenueShop_ShowList(JoinAvenueShopCommand *shop);
+static void JoinAvenueShop_Destroy(JoinAvenueShopCommand *shop);
 static BOOL JoinAvenueShop_UpdateShop(GameSystem *gsys, JoinAvenueShopWork *work, u8 mode, u8 subMode);
 static BOOL JoinAvenueShop_UpdateRecords(GameSystem *gsys, JoinAvenueShopWork *work, u8 mode, u8 subMode);
 static BOOL JoinAvenueShop_UpdateOrder(GameSystem *gsys, JoinAvenueShopWork *work, u8 mode, u8 subMode);
@@ -442,9 +442,9 @@ static void JoinAvenueShop_ApplyPersonOrder(JoinAvenueShopWork *work, u8 mode, u
 static u8 JoinAvenueShop_GetTextureIndex(u32 index);
 static void JoinAvenueShop_GetModelTexture(ArcTool *handle, u16 objCode, u8 *texture, u16 *fileId);
 static u32 JoinAvenueShop_GetDiscountedPrice(JoinAvenueShopWork *work, u32 price);
-static void JoinAvenueShop_SetCamera(ResortShop *shop, Field *field, u16 cameraMode);
-static BOOL JoinAvenueShop_FadeIn(ResortShop *shop, Field *field, int *seq);
-static BOOL JoinAvenueShop_FadeOut(ResortShop *shop, Field *field, int *seq);
+static void JoinAvenueShop_SetCamera(JoinAvenueShopCommand *shop, Field *field, u16 cameraMode);
+static BOOL JoinAvenueShop_FadeIn(JoinAvenueShopCommand *shop, Field *field, int *seq);
+static BOOL JoinAvenueShop_FadeOut(JoinAvenueShopCommand *shop, Field *field, int *seq);
 
 BOOL ScriptCommand_JoinAvenueShop_Open(VM *vm, FieldScriptEnv *env) {
     u16 mode = ScriptReadAny(vm, env);
@@ -461,7 +461,8 @@ BOOL ScriptCommand_JoinAvenueShop_Open(VM *vm, FieldScriptEnv *env) {
     void **ptr = ScriptWork_GetUserHeapPtr(FieldScriptEnv_GetScriptWork(env));
     FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
     JoinAvenueSystem *sys = JoinAvenueSystem_Get(field);
-    ResortShop *shop = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(ResortShop), TRUE, "scrcmd_resort_shop.c", 375);
+    JoinAvenueShopCommand *shop =
+        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(JoinAvenueShopCommand), TRUE, "scrcmd_resort_shop.c", 375);
 
     *ptr = shop;
     shop->work.font = MessageBGPrinter_GetFont(messageBGSystem);
@@ -586,7 +587,7 @@ BOOL ScriptCommand_JoinAvenueShop_Open(VM *vm, FieldScriptEnv *env) {
 
 static BOOL JoinAvenueShop_Run(VM *vm, void *env) {
     void **ptr = ScriptWork_GetUserHeapPtr(FieldScriptEnv_GetScriptWork(env));
-    ResortShop *shop = *ptr;
+    JoinAvenueShopCommand *shop = *ptr;
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
 
@@ -775,7 +776,7 @@ static void JoinAvenueShop_Pay(JoinAvenueShopWork *work, u32 price) {
     RecordAddOne(work->records, 21);
 }
 
-static void JoinAvenueShop_Create(ResortShop *shop) {
+static void JoinAvenueShop_Create(JoinAvenueShopCommand *shop) {
     JoinAvenueShopWork *work = &shop->work;
 
     JoinAvenueShopCommand_Init(shop->gsys, work, shop->mode, shop->subMode);
@@ -788,7 +789,7 @@ static void JoinAvenueShop_Create(ResortShop *shop) {
 }
 
 // Shows the list's window once everything is printed
-static BOOL JoinAvenueShop_ShowList(ResortShop *shop) {
+static BOOL JoinAvenueShop_ShowList(JoinAvenueShopCommand *shop) {
     JoinAvenueShopWork *work = &shop->work;
 
     if (!PrintQueue_IsEmpty(work->printQueue)) {
@@ -802,7 +803,7 @@ static BOOL JoinAvenueShop_ShowList(ResortShop *shop) {
     return FALSE;
 }
 
-static void JoinAvenueShop_Destroy(ResortShop *shop) {
+static void JoinAvenueShop_Destroy(JoinAvenueShopCommand *shop) {
     JoinAvenueShopWork *work = &shop->work;
 
     work->destroy(shop->gsys, work, shop->mode, shop->subMode);
@@ -2061,7 +2062,7 @@ static u32 JoinAvenueShop_GetDiscountedPrice(JoinAvenueShopWork *work, u32 price
 }
 
 // Points the camera at the shop, from the side of the avenue the player is on or the person's side
-static void JoinAvenueShop_SetCamera(ResortShop *shop, Field *field, u16 cameraMode) {
+static void JoinAvenueShop_SetCamera(JoinAvenueShopCommand *shop, Field *field, u16 cameraMode) {
     FieldCamera *camera = Field_GetCameraSystem(field);
     int cameraIndex = 0;
     VecFx32 target;
@@ -2114,7 +2115,7 @@ static void JoinAvenueShop_SetCamera(ResortShop *shop, Field *field, u16 cameraM
     FieldCamera_CoordsSetTarget(camera, &target);
 }
 
-static BOOL JoinAvenueShop_FadeIn(ResortShop *shop, Field *field, int *seq) {
+static BOOL JoinAvenueShop_FadeIn(JoinAvenueShopCommand *shop, Field *field, int *seq) {
     switch (*seq) {
     case JOIN_AVENUE_SHOP_FADE_IN_BLACKEN:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 1);
@@ -2154,7 +2155,7 @@ static BOOL JoinAvenueShop_FadeIn(ResortShop *shop, Field *field, int *seq) {
     return FALSE;
 }
 
-static BOOL JoinAvenueShop_FadeOut(ResortShop *shop, Field *field, int *seq) {
+static BOOL JoinAvenueShop_FadeOut(JoinAvenueShopCommand *shop, Field *field, int *seq) {
     FieldCamera *camera = Field_GetCameraSystem(field);
 
     switch (*seq) {

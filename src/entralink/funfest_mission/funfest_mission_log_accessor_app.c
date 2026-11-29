@@ -257,7 +257,7 @@ static void FunfestMissionLogFApp_GiveMedals(LinkFestival *festival, FunfestMiss
         } else {
             excluded = FUNFEST_MISSION_VERSION_BLACK2;
         }
-        for (i = 1; i < FEST_MISSION_COUNT; i++) {
+        for (i = 1; i < FUNFEST_MISSION_COUNT; i++) {
             u8 kind = ((FunfestMissionHeader *)festival->headers)[i].version;
 
             if (kind >= 3 || excluded == kind || i == 44) {
@@ -267,7 +267,7 @@ static void FunfestMissionLogFApp_GiveMedals(LinkFestival *festival, FunfestMiss
                 break;
             }
         }
-        if (i == FEST_MISSION_COUNT) {
+        if (i == FUNFEST_MISSION_COUNT) {
             MedalBox_GiveMedal(medalBox, 231);
         }
     }

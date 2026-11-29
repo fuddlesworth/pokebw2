@@ -51,7 +51,7 @@ typedef struct {
 
 // The current mission's work, which the festival keeps and each kind of mission uses as its own: the hollows'
 // rivals, the people's places and actors, or the sparkles' places
-union FestMissionWork {
+union LinkFestivalMissionWork {
     RivalEntry hollows[224];
     FunfestMissionWork people;
     FunfestSparkleWork sparkle;
@@ -96,7 +96,7 @@ struct LinkFestival {
     FunfestMissionLog log;
     FunfestMissionPassPowers passPowers;
     FunfestMissionOffers offers;
-    FestMissionWork missionWork;
+    LinkFestivalMissionWork missionWork;
 };
 
 // A mission taken from a beacon (FunfestMissionEntry_Clear, FunfestMissionConfig_FromBeacon, LinkFestival_UpdateMember)
@@ -186,7 +186,7 @@ void FunfestGimmick_BindPlayer(FunfestGimmick *gimmick, FieldEffects *effects, F
 void FunfestGimmick_DeleteSparkles(FunfestGimmick *gimmick);
 void FunfestGimmick_OnZoneEnter(FunfestGimmick *gimmick);
 
-FestMissionWork *LinkFestival_GetMissionWork(LinkFestival *festival);
+LinkFestivalMissionWork *LinkFestival_GetMissionWork(LinkFestival *festival);
 
 // GetNormalChangeBGMID leaves the current music in place.
 #define LINK_FESTIVAL_BGM_NO_CHANGE 0xffffffff

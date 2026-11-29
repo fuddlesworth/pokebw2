@@ -945,12 +945,12 @@ static BmpWindow *PokedexHabitatGraphic_GetWindow(PokedexHabitatGraphic *graphic
 }
 
 void PokedexHabitatGraphic_StartActorAnim(PokedexHabitatGraphic *graphic, u32 actor, u32 anim) {
-    CellActor *act = PokedexHabitatGraphic_GetActor(graphic, actor);
+    CellActor *cellActor = PokedexHabitatGraphic_GetActor(graphic, actor);
 
-    CellActor_SetSequence(act, anim);
-    CellActor_SetAnimTime(act, 0);
-    CellActor_SetAutoAnim(act, TRUE);
-    CellActor_SetVisible(act, TRUE);
+    CellActor_SetSequence(cellActor, anim);
+    CellActor_SetAnimTime(cellActor, 0);
+    CellActor_SetAutoAnim(cellActor, TRUE);
+    CellActor_SetVisible(cellActor, TRUE);
 }
 
 void PokedexHabitatGraphic_UpdatePlayerMarker(PokedexHabitatGraphic *graphic) {

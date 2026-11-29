@@ -244,7 +244,7 @@ BOOL LinkFestival_IsNewZoneFromOutside(LinkFestival *festival, u16 zoneId) {
     return FALSE;
 }
 
-FestMissionWork *LinkFestival_GetMissionWork(LinkFestival *festival) {
+LinkFestivalMissionWork *LinkFestival_GetMissionWork(LinkFestival *festival) {
     return &festival->missionWork;
 }
 

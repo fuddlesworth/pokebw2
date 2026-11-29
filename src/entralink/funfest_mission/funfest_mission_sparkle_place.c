@@ -140,7 +140,7 @@ static BOOL FunfestSparklePlace_IsLastZoneUsed(FunfestSparkleWork *work) {
     if (work->zoneCount == 0) {
         return TRUE;
     }
-    for (i = 0; i < FEST_SPARKLE_MAX; i++) {
+    for (i = 0; i < FUNFEST_SPARKLE_MAX; i++) {
         if (work->zones[work->zoneCount - 1].found[i] != 0) {
             return TRUE;
         }
