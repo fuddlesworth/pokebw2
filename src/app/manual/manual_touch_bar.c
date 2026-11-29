@@ -269,7 +269,7 @@ static void ManualTouchBar_CreateBar(ManualTouchBar *bar) {
     MI_CpuFill8(&setup, 0, sizeof(TouchBarSetup));
     setup.items = items;
     setup.count = NELEMS(items);
-    setup.unit = ManualGraphic_GetClActUnit(bar->common->graphic);
+    setup.unit = ManualGraphic_GetCellActorUnit(bar->common->graphic);
     setup.bg = 6;
     setup.bgPalette = 3;
     setup.objPalette = 1;
@@ -335,7 +335,7 @@ static void ManualTouchBar_PrintCategoryPrompt(ManualTouchBar *bar) {
 
     PrintQueue_Clear(bar->common->touchBarQueue);
     GFL_BitmapFill(BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
-    str = GFL_MsgDataLoadStrbufNew(bar->common->msgSystem, ManualMenu_Text_PleaseSelectCategory);
+    str = GFL_MsgDataLoadStrbufNew(bar->common->messageSystem, ManualMenu_Text_PleaseSelectCategory);
     PrintQueue_PrintColor(bar->common->touchBarQueue, BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]),
                           sManualTouchBarTextX[MANUAL_TOUCHBAR_MODE_CATEGORY], 4, str, bar->common->font, TEXT_COLOR);
     GFL_StrBufFree(str);
@@ -348,7 +348,7 @@ static void ManualTouchBar_PrintTitlePrompt(ManualTouchBar *bar) {
 
     PrintQueue_Clear(bar->common->touchBarQueue);
     GFL_BitmapFill(BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
-    str = GFL_MsgDataLoadStrbufNew(bar->common->msgSystem, ManualMenu_Text_PleaseSelectWhatWant);
+    str = GFL_MsgDataLoadStrbufNew(bar->common->messageSystem, ManualMenu_Text_PleaseSelectWhatWant);
     PrintQueue_PrintColor(bar->common->touchBarQueue, BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]),
                           sManualTouchBarTextX[MANUAL_TOUCHBAR_MODE_TITLE], 4, str, bar->common->font, TEXT_COLOR);
     GFL_StrBufFree(str);
@@ -364,7 +364,7 @@ static void ManualTouchBar_PrintPage(ManualTouchBar *bar) {
     PrintQueue_Clear(bar->common->touchBarQueue);
     GFL_BitmapFill(BmpWin_GetBitmap(bar->windows[WINDOW_TEXT]), 0);
     wordSet = GFL_WordSetSystemCreateDefault(bar->common->heapId);
-    format = GFL_MsgDataLoadStrbufNew(bar->common->msgSystem, ManualMenu_Text_Empty);
+    format = GFL_MsgDataLoadStrbufNew(bar->common->messageSystem, ManualMenu_Text_Empty);
     str = GFL_StrBufCreate(16, bar->common->heapId);
     WordSetNumber(wordSet, 0, bar->page + 1, 1, 0, TRUE);
     WordSetNumber(wordSet, 1, bar->pageCount, 1, 0, TRUE);
@@ -390,7 +390,7 @@ static void ManualTouchBar_CreateArrows(ManualTouchBar *bar) {
                                             AppMenuCommon_GetTouchBarAnimFile(0), bar->common->heapId);
     GFL_ArcToolFree(arc);
     for (i = 0; i < ARROW_COUNT; i++) {
-        bar->arrows[i] = ClActor_Create(ManualGraphic_GetClActUnit(bar->common->graphic), bar->chars, bar->palette,
+        bar->arrows[i] = ClActor_Create(ManualGraphic_GetCellActorUnit(bar->common->graphic), bar->chars, bar->palette,
                                         bar->cellAnims, &sManualTouchBarArrows[i].setup, 1, bar->common->heapId);
         ClActor_SetVisible(bar->arrows[i], FALSE);
         ClActor_SetAutoAnim(bar->arrows[i], TRUE);

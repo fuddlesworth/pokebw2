@@ -6,29 +6,29 @@
 #include "nitro/mb.h"
 
 // The DS Download Play parent of NitroSDK's demos (mbp.c), as Game Freak adapted it. The names are the demo's, except
-// MBP_FreeBuffers and MBP_IsStarted, which are ours
+// MultibootParent_FreeBuffers and MultibootParent_IsStarted, which are ours
 
 // The parent's states
 enum {
-    MBP_STATE_STOP,
-    MBP_STATE_IDLE,
-    MBP_STATE_ENTRY,
-    MBP_STATE_DATASENDING,
-    MBP_STATE_REBOOTING,
-    MBP_STATE_COMPLETE,
-    MBP_STATE_CANCEL,
-    MBP_STATE_ERROR,
+    MULTIBOOT_PARENT_STATE_STOP,
+    MULTIBOOT_PARENT_STATE_IDLE,
+    MULTIBOOT_PARENT_STATE_ENTRY,
+    MULTIBOOT_PARENT_STATE_DATASENDING,
+    MULTIBOOT_PARENT_STATE_REBOOTING,
+    MULTIBOOT_PARENT_STATE_COMPLETE,
+    MULTIBOOT_PARENT_STATE_CANCEL,
+    MULTIBOOT_PARENT_STATE_ERROR,
 };
 
-void MBP_Init(HeapID heapId, u32 ggid, u32 tgid);
-void MBP_Start(const MBGameRegistry *gameInfo, u16 channel);
-BOOL MBP_IsBootableAll(void);
-void MBP_StartRebootAll(void);
-void MBP_Cancel(void);
-u16 MBP_GetState(void);
+void MultibootParent_Init(HeapID heapId, u32 ggid, u32 tgid);
+void MultibootParent_Start(const MBGameRegistry *gameInfo, u16 channel);
+BOOL MultibootParent_IsBootableAll(void);
+void MultibootParent_StartRebootAll(void);
+void MultibootParent_Cancel(void);
+u16 MultibootParent_GetState(void);
 // Frees the file buffer and the library's work
-void MBP_FreeBuffers(void);
-// Whether the library runs, from MBP_Start until it is ended
-BOOL MBP_IsStarted(void);
+void MultibootParent_FreeBuffers(void);
+// Whether the library runs, from MultibootParent_Start until it is ended
+BOOL MultibootParent_IsStarted(void);
 
 #endif // POKEBW2_APP_MULTIBOOT_PARENT_MULTIBOOT_PARENT_H

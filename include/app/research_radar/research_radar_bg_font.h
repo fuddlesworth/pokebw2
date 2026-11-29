@@ -35,8 +35,8 @@ typedef struct {
 
 BGFont *BGFont_Create(const BGFontSetup *setup, Font *font, MsgData *msgData, HeapID heapId);
 void BGFont_Delete(BGFont *bgFont);
-void BGFont_PrintMsg(BGFont *bgFont, u32 strId);
-void BGFont_PrintStr(BGFont *bgFont, const StrBuf *str);
+void BGFont_PrintMessage(BGFont *bgFont, u32 stringId);
+void BGFont_PrintString(BGFont *bgFont, const StrBuf *str);
 void BGFont_SetVisible(BGFont *bgFont, BOOL visible);
 void BGFont_SetPalette(BGFont *bgFont, u8 palette);
 

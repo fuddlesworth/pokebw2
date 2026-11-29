@@ -25,7 +25,7 @@ typedef struct {
     PokedexDetailTouchbar *touchbar;
     PokedexDetailHeadbar *headbar;
     PokedexDetailCommon *common;
-    PokedexDetailProcSys *procSys;
+    PokedexDetailProcSystem *procSystem;
     void *pageParam;
     // The page to switch to once the current one has exited, or POKEDEX_DETAIL_PAGE_NONE
     int nextPage;
@@ -61,7 +61,7 @@ static BOOL PokedexDetail_Init(GameProc *proc, u32 *state, void *param_, void *w
     wk->headbar = PokedexDetailHeadbar_Create(wk->heapId, wk->font);
     wk->common = PokedexDetailCommon_Create(wk->heapId, param->gameData, wk->graphic, wk->font, wk->printQueue,
                                             wk->touchbar, wk->headbar, param->list, param->count, &param->index);
-    wk->procSys = NULL;
+    wk->procSystem = NULL;
     wk->pageParam = NULL;
     PokedexDetail_StartPage(param, wk);
     wk->nextPage = POKEDEX_DETAIL_PAGE_NONE;
@@ -75,8 +75,8 @@ static BOOL PokedexDetail_Exit(GameProc *proc, u32 *state, void *param, void *wo
     PokedexDetailWork *wk = work;
 
     GFL_FadeSet(3, 16, 16, 0);
-    if (wk->procSys != NULL) {
-        PokedexDetailProcSys_Free(wk->procSys);
+    if (wk->procSystem != NULL) {
+        PokedexDetailProcSystem_Free(wk->procSystem);
     }
     if (wk->pageParam != NULL) {
         GFL_HeapFree(wk->pageParam);
@@ -105,7 +105,7 @@ static BOOL PokedexDetail_Main(GameProc *proc, u32 *state, void *param_, void *w
         (*state)++;
     }
 
-    if (PokedexDetailProcSys_Main(wk->procSys, wk->common)) {
+    if (PokedexDetailProcSystem_Main(wk->procSystem, wk->common)) {
         if (wk->nextPage != POKEDEX_DETAIL_PAGE_NONE) {
             param->page = wk->nextPage;
             PokedexDetail_StartPage(param, wk);
@@ -118,30 +118,30 @@ static BOOL PokedexDetail_Main(GameProc *proc, u32 *state, void *param_, void *w
 
     if (!pageChanged) {
         command = PokedexDetailTouchbar_GetTrigger(wk->touchbar);
-        if (command == POKEDEX_DETAIL_CMD_NONE) {
+        if (command == POKEDEX_DETAIL_COMMAND_NONE) {
             command = PokedexDetailTouchbar_GetTouch(wk->touchbar);
         }
-        PokedexDetailProcSys_Command(wk->procSys, wk->common, command);
+        PokedexDetailProcSystem_Command(wk->procSystem, wk->common, command);
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CLOSE:
+        case POKEDEX_DETAIL_COMMAND_CLOSE:
             param->result = POKEDEX_DETAIL_RESULT_CLOSE;
             break;
-        case POKEDEX_DETAIL_CMD_RETURN:
+        case POKEDEX_DETAIL_COMMAND_RETURN:
             param->result = POKEDEX_DETAIL_RESULT_RETURN;
             break;
-        case POKEDEX_DETAIL_CMD_INFO:
+        case POKEDEX_DETAIL_COMMAND_INFO:
             wk->nextPage = POKEDEX_DETAIL_PAGE_INFO;
             break;
-        case POKEDEX_DETAIL_CMD_MAP:
+        case POKEDEX_DETAIL_COMMAND_MAP:
             wk->nextPage = POKEDEX_DETAIL_PAGE_MAP;
             break;
-        case POKEDEX_DETAIL_CMD_VOICE:
+        case POKEDEX_DETAIL_COMMAND_VOICE:
             wk->nextPage = POKEDEX_DETAIL_PAGE_VOICE;
             break;
-        case POKEDEX_DETAIL_CMD_FORM:
+        case POKEDEX_DETAIL_COMMAND_FORM:
             wk->nextPage = POKEDEX_DETAIL_PAGE_FORM;
             break;
-        case POKEDEX_DETAIL_CMD_MAP_PLACE_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_MAP_PLACE_TOUCH:
             param->place = ((PokedexDetailMapParam *)wk->pageParam)->place;
             param->result = POKEDEX_DETAIL_RESULT_PLACE;
             break;
@@ -154,7 +154,7 @@ static BOOL PokedexDetail_Main(GameProc *proc, u32 *state, void *param_, void *w
     PokedexDetailGraphic_Update(wk->graphic);
     PokedexDetailGraphic_Begin3D(wk->graphic);
     if (!pageChanged) {
-        PokedexDetailProcSys_Draw(wk->procSys, wk->common);
+        PokedexDetailProcSystem_Draw(wk->procSystem, wk->common);
     }
     PokedexDetailGraphic_End3D(wk->graphic);
     return FALSE;
@@ -166,8 +166,8 @@ static void PokedexDetail_VBlank(TCB *tcb, void *data) {
 static void PokedexDetail_StartPage(PokedexDetailParam *param, PokedexDetailWork *wk) {
     const PokedexDetailProcFuncs *funcs;
 
-    if (wk->procSys != NULL) {
-        PokedexDetailProcSys_Free(wk->procSys);
+    if (wk->procSystem != NULL) {
+        PokedexDetailProcSystem_Free(wk->procSystem);
     }
     if (wk->pageParam != NULL) {
         GFL_HeapFree(wk->pageParam);
@@ -208,5 +208,5 @@ static void PokedexDetail_StartPage(PokedexDetailParam *param, PokedexDetailWork
     }
     }
 
-    wk->procSys = PokedexDetailProcSys_Create(funcs, wk->pageParam, wk->heapId);
+    wk->procSystem = PokedexDetailProcSystem_Create(funcs, wk->pageParam, wk->heapId);
 }

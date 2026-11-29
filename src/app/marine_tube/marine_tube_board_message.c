@@ -21,11 +21,11 @@
 #define FRAME_PALETTE MARINE_TUBE_BOARD_FRAME_PALETTE
 #define BACKGROUND_COLOR 15
 
-void MarineTubeBoardMsgWin_Init(MarineTubeBoardMsgWin *win, Font *font, MsgData *msgData, PrintQueue *printQueue,
-                                WordSet *wordSet, HeapID heapId) {
+void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MsgData *msgData,
+                                       PrintQueue *printQueue, WordSet *wordSet, HeapID heapId) {
     BmpWin *window;
 
-    MI_CpuFill8(win, 0, sizeof(MarineTubeBoardMsgWin));
+    MI_CpuFill8(win, 0, sizeof(MarineTubeBoardMessageWindow));
     win->color = BACKGROUND_COLOR;
     win->font = font;
     win->wordSet = wordSet;
@@ -43,10 +43,10 @@ void MarineTubeBoardMsgWin_Init(MarineTubeBoardMsgWin *win, Font *font, MsgData 
     GFL_BGSysLoadScr(BmpWin_GetBGIndex(window));
 }
 
-void MarineTubeBoardMsgWin_Free(MarineTubeBoardMsgWin *win) {
+void MarineTubeBoardMessageWindow_Free(MarineTubeBoardMessageWindow *win) {
     BmpWin_Free(win->window);
     GFL_StrBufFree(win->strBuf);
-    MI_CpuFill8(win, 0, sizeof(MarineTubeBoardMsgWin));
+    MI_CpuFill8(win, 0, sizeof(MarineTubeBoardMessageWindow));
 }
 
 void MarineTubeBoardPrinter_Init(MarineTubeBoardPrinter *printer, HeapID heapId) {
@@ -64,7 +64,7 @@ void MarineTubeBoardPrinter_Free(MarineTubeBoardPrinter *printer) {
     MI_CpuFill8(printer, 0, sizeof(MarineTubeBoardPrinter));
 }
 
-void MarineTubeBoardPrinter_Print(MarineTubeBoardPrinter *printer, MarineTubeBoardMsgWin *win, u32 messageId,
+void MarineTubeBoardPrinter_Print(MarineTubeBoardPrinter *printer, MarineTubeBoardMessageWindow *win, u32 messageId,
                                   HeapID heapId) {
     GFL_MsgDataLoadStrbuf(win->msgData, messageId, win->strBuf);
     if (printer->stream != NULL) {
@@ -82,7 +82,7 @@ void MarineTubeBoardPrinter_Print(MarineTubeBoardPrinter *printer, MarineTubeBoa
     printer->unk08 = 0;
 }
 
-BOOL MarineTubeBoardPrinter_Update(MarineTubeBoardPrinter *printer, MarineTubeBoardMsgWin *win) {
+BOOL MarineTubeBoardPrinter_Update(MarineTubeBoardPrinter *printer, MarineTubeBoardMessageWindow *win) {
     GFL_TCBExMgrUpdate(printer->tcbMgr);
     if (printer->stream != NULL && win->window != NULL) {
         KeyCursor_Update(printer->keyCursor, printer->stream, win->window);

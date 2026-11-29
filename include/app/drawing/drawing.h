@@ -29,28 +29,28 @@
 #define DRAWING_MEMBER_MAX UNION_APP_MEMBER_MAX
 
 // The base of the net commands, and the commands
-#define DRAWING_NET_CMD_BASE 0x2900
+#define DRAWING_NET_COMMAND_BASE 0x2900
 enum {
     // A chunk of the picture, which the parent sends a newcomer. It goes to every member, and the parent's own copy
     // makes it send the next
-    DRAWING_NET_CMD_PICTURE = DRAWING_NET_CMD_BASE,
+    DRAWING_NET_COMMAND_PICTURE = DRAWING_NET_COMMAND_BASE,
     // A child's DrawingTouchInfo, to the parent
-    DRAWING_NET_CMD_TOUCH,
+    DRAWING_NET_COMMAND_TOUCH,
     // Every member's DrawingTouchInfo, from the parent
-    DRAWING_NET_CMD_ALL_TOUCH,
+    DRAWING_NET_COMMAND_ALL_TOUCH,
     // A member joined: its net ID
-    DRAWING_NET_CMD_NEWCOMER,
+    DRAWING_NET_COMMAND_NEWCOMER,
     // The whole picture has been sent, and drawing goes on
-    DRAWING_NET_CMD_PICTURE_END,
+    DRAWING_NET_COMMAND_PICTURE_END,
     // An DrawingSignal, to the parent or from it
-    DRAWING_NET_CMD_SIGNAL,
+    DRAWING_NET_COMMAND_SIGNAL,
     // The parent ends the session
-    DRAWING_NET_CMD_PARENT_END,
+    DRAWING_NET_COMMAND_PARENT_END,
     // A child that was allowed to leave is leaving
-    DRAWING_NET_CMD_LEAVING,
-    DRAWING_NET_CMD_END,
+    DRAWING_NET_COMMAND_LEAVING,
+    DRAWING_NET_COMMAND_END,
 };
-#define DRAWING_NET_CMD_COUNT (DRAWING_NET_CMD_END - DRAWING_NET_CMD_BASE)
+#define DRAWING_NET_COMMAND_COUNT (DRAWING_NET_COMMAND_END - DRAWING_NET_COMMAND_BASE)
 
 // The proc's param, which is union_main.c's UnionProcParam
 typedef struct {
@@ -61,44 +61,44 @@ typedef struct {
 
 // The proc's sequences
 enum {
-    DRAWING_PROC_SEQ_FADE_IN,
-    DRAWING_PROC_SEQ_MAIN,
-    // Only the sequences that sSeqTable flags run
-    DRAWING_PROC_SEQ_END,
-    DRAWING_PROC_SEQ_FADE_OUT,
-    DRAWING_PROC_SEQ_START_WAIT,
+    DRAWING_PROC_SEQUENCE_FADE_IN,
+    DRAWING_PROC_SEQUENCE_MAIN,
+    // Only the sequences that sSequenceTable flags run
+    DRAWING_PROC_SEQUENCE_END,
+    DRAWING_PROC_SEQUENCE_FADE_OUT,
+    DRAWING_PROC_SEQUENCE_START_WAIT,
 };
 
-// The screen's sequences, the rows of sSeqTable. The net commands set some of them with Drawing_SetStatus
+// The screen's sequences, the rows of sSequenceTable. The net commands set some of them with Drawing_SetStatus
 enum {
-    DRAWING_SEQ_NONE,
-    DRAWING_SEQ_NEWCOMER,
-    DRAWING_SEQ_NEWCOMER_WAIT,
-    DRAWING_SEQ_NEWCOMER_END,
-    DRAWING_SEQ_MAIN,
-    DRAWING_SEQ_END_SELECT_MSG_WAIT,
-    DRAWING_SEQ_END_SELECT,
-    DRAWING_SEQ_END_ANSWER_WAIT,
-    DRAWING_SEQ_END_REQUEST,
-    DRAWING_SEQ_END_OK,
-    DRAWING_SEQ_END_LEAVE,
-    DRAWING_SEQ_END_REFUSED,
-    DRAWING_SEQ_END_MSG,
-    DRAWING_SEQ_END_MSG_WAIT,
-    DRAWING_SEQ_END_WAIT,
-    DRAWING_SEQ_PARENT_END_SELECT_MSG_WAIT,
-    DRAWING_SEQ_PARENT_END_SELECT,
-    DRAWING_SEQ_PARENT_END_SEND,
-    DRAWING_SEQ_PARENT_END_MSG,
-    DRAWING_SEQ_PARENT_END_MSG_WAIT,
-    DRAWING_SEQ_PARENT_END_SYNC_WAIT,
-    DRAWING_SEQ_21,
-    DRAWING_SEQ_NO_MEMBERS_MSG,
-    DRAWING_SEQ_NO_MEMBERS_MSG_WAIT,
-    DRAWING_SEQ_MEMBER_LEFT,
-    DRAWING_SEQ_MEMBER_LEFT_MSG_WAIT,
-    DRAWING_SEQ_MEMBER_LEFT_WAIT,
-    DRAWING_SEQ_COUNT,
+    DRAWING_SEQUENCE_NONE,
+    DRAWING_SEQUENCE_NEWCOMER,
+    DRAWING_SEQUENCE_NEWCOMER_WAIT,
+    DRAWING_SEQUENCE_NEWCOMER_END,
+    DRAWING_SEQUENCE_MAIN,
+    DRAWING_SEQUENCE_END_SELECT_MESSAGE_WAIT,
+    DRAWING_SEQUENCE_END_SELECT,
+    DRAWING_SEQUENCE_END_ANSWER_WAIT,
+    DRAWING_SEQUENCE_END_REQUEST,
+    DRAWING_SEQUENCE_END_OK,
+    DRAWING_SEQUENCE_END_LEAVE,
+    DRAWING_SEQUENCE_END_REFUSED,
+    DRAWING_SEQUENCE_END_MESSAGE,
+    DRAWING_SEQUENCE_END_MESSAGE_WAIT,
+    DRAWING_SEQUENCE_END_WAIT,
+    DRAWING_SEQUENCE_PARENT_END_SELECT_MESSAGE_WAIT,
+    DRAWING_SEQUENCE_PARENT_END_SELECT,
+    DRAWING_SEQUENCE_PARENT_END_SEND,
+    DRAWING_SEQUENCE_PARENT_END_MESSAGE,
+    DRAWING_SEQUENCE_PARENT_END_MESSAGE_WAIT,
+    DRAWING_SEQUENCE_PARENT_END_SYNC_WAIT,
+    DRAWING_SEQUENCE_21,
+    DRAWING_SEQUENCE_NO_MEMBERS_MESSAGE,
+    DRAWING_SEQUENCE_NO_MEMBERS_MESSAGE_WAIT,
+    DRAWING_SEQUENCE_MEMBER_LEFT,
+    DRAWING_SEQUENCE_MEMBER_LEFT_MESSAGE_WAIT,
+    DRAWING_SEQUENCE_MEMBER_LEFT_WAIT,
+    DRAWING_SEQUENCE_COUNT,
 };
 
 // What a member draws in a frame: a line from the first point to the second
@@ -144,7 +144,7 @@ typedef struct {
 #define DRAWING_PICTURE_SIZE (30 * 15 * 0x20)
 #define DRAWING_CHUNK_SIZE 1000
 
-// What DRAWING_NET_CMD_PICTURE carries
+// What DRAWING_NET_COMMAND_PICTURE carries
 typedef struct {
     u32 data[DRAWING_CHUNK_SIZE / 4];
     // The data's words, exclusive-ored
@@ -152,7 +152,7 @@ typedef struct {
     u8 index;
 } DrawingPictureChunk;
 
-// What DRAWING_NET_CMD_SIGNAL carries
+// What DRAWING_NET_COMMAND_SIGNAL carries
 typedef struct {
     u8 netId;
     // The parent's answer to a request to leave: how many members there are
@@ -172,10 +172,10 @@ enum {
 
 // The actors' resources: the screen's own on each screen, and the menus' common ones
 enum {
-    DRAWING_RES_MAIN,
-    DRAWING_RES_COMMON,
-    DRAWING_RES_SUB,
-    DRAWING_RES_COUNT,
+    DRAWING_RESOURCE_MAIN,
+    DRAWING_RESOURCE_COMMON,
+    DRAWING_RESOURCE_SUB,
+    DRAWING_RESOURCE_COUNT,
 };
 
 typedef struct {
@@ -210,7 +210,7 @@ typedef struct DrawingWork {
     StrBuf *msgBuf;
     u32 padding34;
     CellActorUnit *actorUnit;
-    DrawingResource resources[DRAWING_RES_COUNT];
+    DrawingResource resources[DRAWING_RESOURCE_COUNT];
     // Each member's pen
     CellActor *cursors[DRAWING_MEMBER_MAX];
     u8 unk74[0x24];
@@ -225,7 +225,7 @@ typedef struct DrawingWork {
     u8 padding120[0xc];
     PrintWindow namePrint[DRAWING_MEMBER_MAX];
     u8 padding154[8];
-    PrintWindow msgPrint;
+    PrintWindow messagePrint;
     PrintQueue *nameQueue;
     PrintQueue *printQueue;
     PrintStream *stream;
@@ -234,7 +234,7 @@ typedef struct DrawingWork {
     AppTaskMenu *menu;
     AppTaskMenuItem menuItems[2];
     // The proc's sequence, an DRAWING_PROC_SEQ_*
-    int procSeq;
+    int procSequence;
     // DRAWING_SEQ_*: the sequence, and the one that the next frame changes to
     int seq;
     int nextSeq;
@@ -243,7 +243,7 @@ typedef struct DrawingWork {
     // How many members there were the frame before
     int memberCount;
     // The members that share the picture: how many, and their net ID bits
-    int shareNum;
+    int shareNumber;
     u32 shareBit;
     int newcomerId;
     u8 padding1B8[0x10];
@@ -282,7 +282,7 @@ typedef struct DrawingWork {
     // Whether the parent has ended the session
     u16 parentEnded;
     DrawingQueue queue;
-    // What the parent sends with DRAWING_NET_CMD_ALL_TOUCH
+    // What the parent sends with DRAWING_NET_COMMAND_ALL_TOUCH
     DrawingTouchInfo sendTouch[DRAWING_MEMBER_MAX];
     // The parent's DRAWING_BAN_*
     int banFlag;

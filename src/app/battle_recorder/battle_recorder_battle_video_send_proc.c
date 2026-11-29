@@ -1,6 +1,6 @@
 // The Battle Recorder's battle video upload screen: it loads the player's own battle video, sends it to the Global
 // Link and shows the number the video was given, or the error. The name is a guess: the ROM gives none, and br_core.c
-// runs it as BR_PROCID_BV_SEND
+// runs it as BATTLE_RECORDER_PROCID_BATTLE_VIDEO_SEND
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_battle_video_send_proc.h"
@@ -30,179 +30,182 @@ typedef struct {
     u16 heapId;
     BrMsgWin *text;
     // For the main and the sub screen
-    BrBallEffect *ballEff[2];
-    BrBvSendProcParam *p_param;
+    BrBallEffect *ballEffect[2];
+    BattleRecorderBattleVideoSendProcParam *p_param;
     u32 cnt;
-} BrBvSendWork;
+} BattleRecorderBattleVideoSendWork;
 
-static BOOL BrBvSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL BrBvSend_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL BrBvSend_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BrBvSend_SeqFadeIn(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBvSend_SeqFadeOut(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBvSend_SeqMain(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
+static BOOL BattleRecorderBattleVideoSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL BattleRecorderBattleVideoSend_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL BattleRecorderBattleVideoSend_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
+static void BattleRecorderBattleVideoSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBattleVideoSend_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBattleVideoSend_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 
-const GameProcFunctions BR_BVSEND_PROC_FUNCTIONS = {
-    BrBvSend_ProcInit,
-    BrBvSend_ProcMain,
-    BrBvSend_ProcExit,
+const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_SEND_PROC_FUNCTIONS = {
+    BattleRecorderBattleVideoSend_ProcInit,
+    BattleRecorderBattleVideoSend_ProcMain,
+    BattleRecorderBattleVideoSend_ProcExit,
 };
 
-static BOOL BrBvSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    BrBvSendProcParam *p_param = param;
-    BrBvSendWork *p_wk;
+static BOOL BattleRecorderBattleVideoSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+    BattleRecorderBattleVideoSendProcParam *p_param = param;
+    BattleRecorderBattleVideoSendWork *p_wk;
     int i;
 
-    p_wk = GFL_ProcInitSubsystem(proc, sizeof(BrBvSendWork), BrProcSys_GetHeapID(p_param->procSys));
-    MI_CpuFill8(p_wk, 0, sizeof(BrBvSendWork));
+    p_wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderBattleVideoSendWork),
+                                 BattleRecorderProcSystem_GetHeapID(p_param->procSystem));
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderBattleVideoSendWork));
     p_wk->p_param = p_param;
-    p_wk->heapId = BrProcSys_GetHeapID(p_param->procSys);
+    p_wk->heapId = BattleRecorderProcSystem_GetHeapID(p_param->procSystem);
 
-    p_wk->seq = BrSeq_Init(p_wk, BrBvSend_SeqFadeIn, p_wk->heapId);
+    p_wk->seq = BattleRecorderSequence_Init(p_wk, BattleRecorderBattleVideoSend_SequenceFadeIn, p_wk->heapId);
     p_wk->que = PrintQueue_CreateDefault(p_wk->heapId);
-    p_wk->text = BrText_Init(p_param->res, p_wk->que, p_wk->heapId);
-    BrText_Print(p_wk->text, p_param->res, 0x6f);
+    p_wk->text = BattleRecorderText_Init(p_param->res, p_wk->que, p_wk->heapId);
+    BattleRecorderText_Print(p_wk->text, p_param->res, 0x6f);
     for (i = 0; i < 2; i++) {
-        p_wk->ballEff[i] = BrBallEff_Init(p_param->unit, p_param->res, i, p_wk->heapId);
+        p_wk->ballEffect[i] = BattleRecorderBallEffect_Init(p_param->unit, p_param->res, i, p_wk->heapId);
     }
     {
-        BrPoint pos = { 0x80, 0x60 };
+        BattleRecorderPoint pos = { 0x80, 0x60 };
 
-        BrBallEff_Start(p_wk->ballEff[CLACT_SURFACE_MAIN], BR_BALL_EFFECT_ROT, &pos);
+        BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT, &pos);
     }
     return TRUE;
 }
 
-static BOOL BrBvSend_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    BrBvSendProcParam *p_param = param;
-    BrBvSendWork *p_wk = work;
+static BOOL BattleRecorderBattleVideoSend_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+    BattleRecorderBattleVideoSendProcParam *p_param = param;
+    BattleRecorderBattleVideoSendWork *p_wk = work;
     int i;
 
     for (i = 0; i < 2; i++) {
-        BrBallEff_Exit(p_wk->ballEff[i]);
+        BattleRecorderBallEffect_Exit(p_wk->ballEffect[i]);
     }
-    BrText_Exit(p_wk->text, p_param->res);
+    BattleRecorderText_Exit(p_wk->text, p_param->res);
     PrintQueue_Free(p_wk->que);
-    BrSeq_Exit(p_wk->seq);
+    BattleRecorderSequence_Exit(p_wk->seq);
     GFL_ProcReleaseSubsystem(proc);
     return TRUE;
 }
 
-static BOOL BrBvSend_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BrBvSendWork *p_wk = work;
+static BOOL BattleRecorderBattleVideoSend_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+    BattleRecorderBattleVideoSendWork *p_wk = work;
     int i;
 
     if (!GameData_CheckEventsPaused(p_wk->p_param->gameData) &&
-        BrNet_CheckError(p_wk->p_param->net) == BR_NET_ERROR_FAILED) {
-        BrProcSys_Abort(p_wk->p_param->procSys);
+        BattleRecorderNet_CheckError(p_wk->p_param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {
+        BattleRecorderProcSystem_Abort(p_wk->p_param->procSystem);
         return TRUE;
     }
 
-    BrSeq_Main(p_wk->seq);
-    if (BrSeq_IsEnd(p_wk->seq)) {
+    BattleRecorderSequence_Main(p_wk->seq);
+    if (BattleRecorderSequence_IsEnd(p_wk->seq)) {
         return TRUE;
     }
 
     for (i = 0; i < 2; i++) {
-        BrBallEff_Main(p_wk->ballEff[i]);
+        BattleRecorderBallEffect_Main(p_wk->ballEffect[i]);
     }
     PrintQueue_Main(p_wk->que);
-    BrText_Main(p_wk->text);
+    BattleRecorderText_Main(p_wk->text);
     return FALSE;
 }
 
-static void BrBvSend_SeqFadeIn(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
+static void BattleRecorderBattleVideoSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
-        SEQ_FADEIN_START,
-        SEQ_FADEIN_WAIT,
-        SEQ_NEXT,
+        SEQUENCE_FADEIN_START,
+        SEQUENCE_FADEIN_WAIT,
+        SEQUENCE_NEXT,
     };
-    BrBvSendWork *p_wk = p_wk_adrs;
+    BattleRecorderBattleVideoSendWork *p_wk = p_work_adrs;
 
-    switch (*p_seq) {
-    case SEQ_FADEIN_START:
-        BrFade_StartFade(p_wk->p_param->fade, BR_FADE_TYPE_ALPHA_BG012, BR_FADE_DISPLAY_BOTH, BR_FADE_DIR_IN);
-        *p_seq = SEQ_FADEIN_WAIT;
+    switch (*p_sequence) {
+    case SEQUENCE_FADEIN_START:
+        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+                                     BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
+        *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
-    case SEQ_FADEIN_WAIT:
-        if (BrFade_IsEnd(p_wk->p_param->fade)) {
-            *p_seq = SEQ_NEXT;
+    case SEQUENCE_FADEIN_WAIT:
+        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+            *p_sequence = SEQUENCE_NEXT;
         }
         break;
-    case SEQ_NEXT:
-        BrSeq_SetNext(p_seqwk, BrBvSend_SeqMain);
+    case SEQUENCE_NEXT:
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoSend_SequenceMain);
         break;
     }
 }
 
-static void BrBvSend_SeqFadeOut(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
+static void BattleRecorderBattleVideoSend_SequenceFadeOut(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
-        SEQ_FADEOUT_START,
-        SEQ_FADEOUT_WAIT,
+        SEQUENCE_FADEOUT_START,
+        SEQUENCE_FADEOUT_WAIT,
         SEQ_END,
     };
-    BrBvSendWork *p_wk = p_wk_adrs;
+    BattleRecorderBattleVideoSendWork *p_wk = p_work_adrs;
 
-    switch (*p_seq) {
-    case SEQ_FADEOUT_START:
-        BrFade_StartFade(p_wk->p_param->fade, BR_FADE_TYPE_ALPHA_BG012, BR_FADE_DISPLAY_BOTH, BR_FADE_DIR_OUT);
-        *p_seq = SEQ_FADEOUT_WAIT;
+    switch (*p_sequence) {
+    case SEQUENCE_FADEOUT_START:
+        BattleRecorderFade_StartFade(p_wk->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+                                     BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
+        *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
-    case SEQ_FADEOUT_WAIT:
-        if (BrFade_IsEnd(p_wk->p_param->fade)) {
-            *p_seq = SEQ_END;
+    case SEQUENCE_FADEOUT_WAIT:
+        if (BattleRecorderFade_IsEnd(p_wk->p_param->fade)) {
+            *p_sequence = SEQ_END;
         }
         break;
     case SEQ_END:
-        BrProcSys_Pop(p_wk->p_param->procSys);
-        BrSeq_End(p_seqwk);
+        BattleRecorderProcSystem_Pop(p_wk->p_param->procSystem);
+        BattleRecorderSequence_End(p_seqwk);
         break;
     }
 }
 
 // Loads the player's video, uploads it and shows the result until the screen is touched
-static void BrBvSend_SeqMain(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
+static void BattleRecorderBattleVideoSend_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
-        SEQ_LOAD,
-        SEQ_UPLOAD_START,
-        SEQ_UPLOAD_WAIT,
+        SEQUENCE_LOAD,
+        SEQUENCE_UPLOAD_START,
+        SEQUENCE_UPLOAD_WAIT,
         SEQ_END,
-        SEQ_MSG_WAIT,
+        SEQUENCE_MESSAGE_WAIT,
     };
-    BrBvSendWork *p_wk = p_wk_adrs;
+    BattleRecorderBattleVideoSendWork *p_wk = p_work_adrs;
 
-    switch (*p_seq) {
-    case SEQ_LOAD: {
+    switch (*p_sequence) {
+    case SEQUENCE_LOAD: {
         u32 result;
 
         BattleRec_LoadToCurrent(GameData_GetSaveControl(p_wk->p_param->gameData), HEAPID_BATTLE_RECORDER_SYS, &result,
                                 0);
         if (result == BATTLE_REC_LOAD_RESULT_VALID) {
-            *p_seq = SEQ_UPLOAD_START;
+            *p_sequence = SEQUENCE_UPLOAD_START;
         } else {
-            BrSeq_SetNext(p_seqwk, BrBvSend_SeqFadeOut);
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoSend_SequenceFadeOut);
         }
         break;
     }
-    case SEQ_UPLOAD_START:
+    case SEQUENCE_UPLOAD_START:
         p_wk->cnt = 0;
-        BrNet_StartRequest(p_wk->p_param->net, BR_NET_REQUEST_UPLOAD_VIDEO, NULL);
-        *p_seq = SEQ_UPLOAD_WAIT;
+        BattleRecorderNet_StartRequest(p_wk->p_param->net, BATTLE_RECORDER_NET_REQUEST_UPLOAD_VIDEO, NULL);
+        *p_sequence = SEQUENCE_UPLOAD_WAIT;
         break;
-    case SEQ_UPLOAD_WAIT:
+    case SEQUENCE_UPLOAD_WAIT:
         // The balls turn for at least 96 frames
         p_wk->cnt++;
-        if (BrNet_IsRequestEnd(p_wk->p_param->net)) {
+        if (BattleRecorderNet_IsRequestEnd(p_wk->p_param->net)) {
             u64 number = 0;
 
             if (p_wk->cnt >= 96) {
-                u32 msgID;
-                u32 ret = BrNet_GetResultMsg(p_wk->p_param->net, &msgID);
+                u32 messageID;
+                u32 ret = BattleRecorderNet_GetResultMessage(p_wk->p_param->net, &messageID);
 
-                if (ret == BR_NET_RESULT_NONE) {
-                    if (BrNet_GetUploadVideoNumber(p_wk->p_param->net, &number)) {
-                        MsgData *msg = BrRes_GetMsgData(p_wk->p_param->res);
-                        WordSet *wordSet = BrRes_GetWordSet(p_wk->p_param->res);
+                if (ret == BATTLE_RECORDER_NET_RESULT_NONE) {
+                    if (BattleRecorderNet_GetUploadVideoNumber(p_wk->p_param->net, &number)) {
+                        MsgData *msg = BattleRecorderResource_GetMessageData(p_wk->p_param->res);
+                        WordSet *wordSet = BattleRecorderResource_GetWordSet(p_wk->p_param->res);
                         StrBuf *src = GFL_MsgDataLoadStrbufNew(msg, 0x14e);
                         StrBuf *str = GFL_StrBufCreate(0x80, HEAPID_TAIL(HEAPID_BATTLE_RECORDER_SYS));
                         // The video's number, in blocks of five digits
@@ -212,37 +215,39 @@ static void BrBvSend_SeqMain(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
                         WordSetNumber(wordSet, 1, high % 100000, 5, 2, TRUE);
                         WordSetNumber(wordSet, 0, high / 100000, 2, 2, TRUE);
                         GFL_WordSetFormatStrbuf(wordSet, str, src);
-                        BrText_PrintBuf(p_wk->text, p_wk->p_param->res, str);
+                        BattleRecorderText_PrintBuf(p_wk->text, p_wk->p_param->res, str);
                         GFL_StrBufFree(str);
                         GFL_StrBufFree(src);
                     }
-                } else if (ret == BR_NET_RESULT_FATAL_ERROR) {
-                    BrProcSys_Abort(p_wk->p_param->procSys);
-                    BrSeq_End(p_seqwk);
+                } else if (ret == BATTLE_RECORDER_NET_RESULT_FATAL_ERROR) {
+                    BattleRecorderProcSystem_Abort(p_wk->p_param->procSystem);
+                    BattleRecorderSequence_End(p_seqwk);
                     return;
                 } else {
-                    BrText_Print(p_wk->text, p_wk->p_param->res, msgID);
+                    BattleRecorderText_Print(p_wk->text, p_wk->p_param->res, messageID);
                 }
-                BrBallEff_Start(p_wk->ballEff[CLACT_SURFACE_MAIN], BR_BALL_EFFECT_NONE, NULL);
-                *p_seq = SEQ_MSG_WAIT;
+                BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
+                                               NULL);
+                *p_sequence = SEQUENCE_MESSAGE_WAIT;
             }
         }
         break;
     case SEQ_END:
-        BrSeq_SetNext(p_seqwk, BrBvSend_SeqFadeOut);
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoSend_SequenceFadeOut);
         break;
-    case SEQ_MSG_WAIT:
+    case SEQUENCE_MESSAGE_WAIT:
         if (GFL_HIDIsTouchPressed()) {
             u32 x;
             u32 y;
-            BrPoint pos;
+            BattleRecorderPoint pos;
 
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BrBallEff_Start(p_wk->ballEff[CLACT_SURFACE_SUB], BR_BALL_EFFECT_SPREAD, &pos);
+            BattleRecorderBallEffect_Start(p_wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+                                           &pos);
             GFL_SndSEPlay(SEQ_SE_BREC_06);
-            *p_seq = SEQ_END;
+            *p_sequence = SEQ_END;
         }
         break;
     }

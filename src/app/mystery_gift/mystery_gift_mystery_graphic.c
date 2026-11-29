@@ -24,17 +24,17 @@ typedef struct {
 typedef struct {
     CellActorUnit *unit;
     CellActorRenderer *renderer;
-} MysteryGraphicClAct;
+} MysteryGraphicCellActor;
 
 typedef struct {
     G3DCamera *camera;
     BOOL active;
-} MysteryG3dSys;
+} MysteryG3dSystem;
 
 struct MysteryGraphic {
     MysteryGraphicBG bg;
-    MysteryGraphicClAct cellActor;
-    MysteryG3dSys g3d;
+    MysteryGraphicCellActor cellActor;
+    MysteryG3dSystem g3d;
     TCB *vblankTask;
     u16 heapId;
 };
@@ -52,15 +52,16 @@ static void MysteryGraphicBG_Init(MysteryGraphicBG *bg, HeapID heapId);
 static void MysteryGraphicBG_Free(MysteryGraphicBG *bg);
 static void MysteryGraphicBG_Update(MysteryGraphicBG *bg);
 static void MysteryGraphicBG_VBlank(MysteryGraphicBG *bg);
-static void MysteryGraphicClAct_Init(MysteryGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void MysteryGraphicClAct_Free(MysteryGraphicClAct *cellActor);
-static void MysteryGraphicClAct_Update(MysteryGraphicClAct *cellActor);
-static void MysteryGraphicClAct_VBlank(MysteryGraphicClAct *cellActor);
-static CellActorUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *cellActor);
-static void MysteryG3dSys_Init(MysteryG3dSys *g3d, HeapID heapId);
-static void MysteryG3dSys_Free(MysteryG3dSys *g3d);
-static void MysteryG3dSys_Begin(MysteryG3dSys *g3d);
-static void MysteryG3dSys_End(MysteryG3dSys *g3d);
+static void MysteryGraphicCellActor_Init(MysteryGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                         HeapID heapId);
+static void MysteryGraphicCellActor_Free(MysteryGraphicCellActor *cellActor);
+static void MysteryGraphicCellActor_Update(MysteryGraphicCellActor *cellActor);
+static void MysteryGraphicCellActor_VBlank(MysteryGraphicCellActor *cellActor);
+static CellActorUnit *MysteryGraphicCellActor_GetUnit(MysteryGraphicCellActor *cellActor);
+static void MysteryG3dSystem_Init(MysteryG3dSystem *g3d, HeapID heapId);
+static void MysteryG3dSystem_Free(MysteryG3dSystem *g3d);
+static void MysteryG3dSystem_Begin(MysteryG3dSystem *g3d);
+static void MysteryG3dSystem_End(MysteryG3dSystem *g3d);
 
 static const VecFx32 sCameraUpVector = { 0, FX32_ONE, 0 };
 static const VecFx32 sCameraTarget = { 0, 0, 0 };
@@ -162,14 +163,14 @@ MysteryGraphic *MysteryGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     MysteryGraphicBG_Init(&graphic->bg, heapId);
-    MysteryGraphicClAct_Init(&graphic->cellActor, &sVRAMConfig, heapId);
+    MysteryGraphicCellActor_Init(&graphic->cellActor, &sVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(MysteryGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void MysteryGraphic_Delete(MysteryGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    MysteryGraphicClAct_Free(&graphic->cellActor);
+    MysteryGraphicCellActor_Free(&graphic->cellActor);
     MysteryGraphicBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -181,20 +182,20 @@ void MysteryGraphic_Delete(MysteryGraphic *graphic) {
 }
 
 void MysteryGraphic_Update(MysteryGraphic *graphic) {
-    MysteryGraphicClAct_Update(&graphic->cellActor);
+    MysteryGraphicCellActor_Update(&graphic->cellActor);
     MysteryGraphicBG_Update(&graphic->bg);
 }
 
 void MysteryGraphic_BeginFrame3D(MysteryGraphic *graphic) {
-    MysteryG3dSys_Begin(&graphic->g3d);
+    MysteryG3dSystem_Begin(&graphic->g3d);
 }
 
 void MysteryGraphic_EndFrame3D(MysteryGraphic *graphic) {
-    MysteryG3dSys_End(&graphic->g3d);
+    MysteryG3dSystem_End(&graphic->g3d);
 }
 
-CellActorUnit *MysteryGraphic_GetClactUnit(MysteryGraphic *graphic) {
-    return MysteryGraphicClAct_GetUnit(&graphic->cellActor);
+CellActorUnit *MysteryGraphic_GetCellActorUnit(MysteryGraphic *graphic) {
+    return MysteryGraphicCellActor_GetUnit(&graphic->cellActor);
 }
 
 void MysteryGraphic_Start3D(MysteryGraphic *graphic) {
@@ -204,14 +205,14 @@ void MysteryGraphic_Start3D(MysteryGraphic *graphic) {
     lcdConfig = sLCDConfig;
     lcdConfig.bg0Is3D = GX_BG0_AS_3D;
     GFL_BGSysSetLCDConfig(&lcdConfig);
-    MysteryG3dSys_Init(&graphic->g3d, graphic->heapId);
+    MysteryG3dSystem_Init(&graphic->g3d, graphic->heapId);
     Particle_Init(graphic->heapId);
 }
 
 void MysteryGraphic_End3D(MysteryGraphic *graphic) {
     GFL_BGSysSetBGEnabled(0, FALSE);
     Particle_Free();
-    MysteryG3dSys_Free(&graphic->g3d);
+    MysteryG3dSystem_Free(&graphic->g3d);
     GFL_BGSysSetLCDConfig(&sLCDConfig);
 }
 
@@ -219,7 +220,7 @@ static void MysteryGraphic_VBlank(TCB *tcb, void *data) {
     MysteryGraphic *graphic = data;
 
     MysteryGraphicBG_VBlank(&graphic->bg);
-    MysteryGraphicClAct_VBlank(&graphic->cellActor);
+    MysteryGraphicCellActor_VBlank(&graphic->cellActor);
 }
 
 static void MysteryGraphicBG_Init(MysteryGraphicBG *bg, HeapID heapId) {
@@ -254,8 +255,9 @@ static void MysteryGraphicBG_VBlank(MysteryGraphicBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void MysteryGraphicClAct_Init(MysteryGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(MysteryGraphicClAct));
+static void MysteryGraphicCellActor_Init(MysteryGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                         HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(MysteryGraphicCellActor));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
     cellActor->unit = ClActUnit_Create(128, 0, heapId);
     cellActor->renderer = ClActRenderer_Create(sSurfaceSetups, NELEMS(sSurfaceSetups), heapId);
@@ -264,26 +266,26 @@ static void MysteryGraphicClAct_Init(MysteryGraphicClAct *cellActor, const BGSys
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void MysteryGraphicClAct_Free(MysteryGraphicClAct *cellActor) {
+static void MysteryGraphicCellActor_Free(MysteryGraphicCellActor *cellActor) {
     ClActRenderer_Delete(cellActor->renderer);
     ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(MysteryGraphicClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(MysteryGraphicCellActor));
 }
 
-static void MysteryGraphicClAct_Update(MysteryGraphicClAct *cellActor) {
+static void MysteryGraphicCellActor_Update(MysteryGraphicCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void MysteryGraphicClAct_VBlank(MysteryGraphicClAct *cellActor) {
+static void MysteryGraphicCellActor_VBlank(MysteryGraphicCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *cellActor) {
+static CellActorUnit *MysteryGraphicCellActor_GetUnit(MysteryGraphicCellActor *cellActor) {
     return cellActor->unit;
 }
 
-static void MysteryG3dSys_Init(MysteryG3dSys *g3d, HeapID heapId) {
+static void MysteryG3dSystem_Init(MysteryG3dSystem *g3d, HeapID heapId) {
     GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, MysteryGraphic_G3DInit);
     g3d->camera =
         GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(24), -FX32_CONST(24), -FX32_CONST(32), FX32_CONST(32),
@@ -291,13 +293,13 @@ static void MysteryG3dSys_Init(MysteryG3dSys *g3d, HeapID heapId) {
     g3d->active = TRUE;
 }
 
-static void MysteryG3dSys_Free(MysteryG3dSys *g3d) {
+static void MysteryG3dSystem_Free(MysteryG3dSystem *g3d) {
     g3d->active = FALSE;
     GFL_G3DCameraFree(g3d->camera);
     GFL_G3DSysFree();
 }
 
-static void MysteryG3dSys_Begin(MysteryG3dSys *g3d) {
+static void MysteryG3dSystem_Begin(MysteryG3dSystem *g3d) {
     if (g3d->active) {
         GFL_G3DSysReset();
         GFL_G3DCameraFlush(g3d->camera);
@@ -306,7 +308,7 @@ static void MysteryG3dSys_Begin(MysteryG3dSys *g3d) {
     }
 }
 
-static void MysteryG3dSys_End(MysteryG3dSys *g3d) {
+static void MysteryG3dSystem_End(MysteryG3dSystem *g3d) {
     if (g3d->active) {
         GFL_G3DSysReqSwapBuffers();
     }

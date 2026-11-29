@@ -120,10 +120,10 @@ static BOOL PokedexRegistration_Init(GameProc *proc, u32 *state, void *param, vo
         cryOnly = TRUE;
     }
     wk->info = PokedexInfo_CreateForPartyPkm(wk->heapId, prm->pkm, prm->nationalDex, TRUE, cryOnly, 0, 0,
-                                             PokedexRegistrationGraphic_GetClActUnit(wk->graphic), wk->font,
+                                             PokedexRegistrationGraphic_GetCellActorUnit(wk->graphic), wk->font,
                                              wk->printQueue, NULL, NULL, NULL);
     wk->nickname = PokedexNickname_Create(wk->heapId, prm->pkm, prm->boxMessage, prm->boxes, prm->box,
-                                          PokedexRegistrationGraphic_GetClActUnit(wk->graphic), wk->font,
+                                          PokedexRegistrationGraphic_GetCellActorUnit(wk->graphic), wk->font,
                                           wk->printQueue, prm->gameData);
     GFL_NetSetIconScreen(FALSE, wk->heapId);
     if (wk->phase == PHASE_NICKNAME) {
@@ -247,7 +247,7 @@ static BOOL PokedexRegistration_Main(GameProc *proc, u32 *state, void *param, vo
         case NICKNAME_WAIT_FADE_OUT:
             if (!GFL_FadeIsRunning()) {
                 switch (PokedexNickname_GetAnswer(wk->nickname)) {
-                case POKEDEX_NICKNAME_NO:
+                case POKEDEX_NICKNAME_NUMBER:
                     prm->nickname = FALSE;
                     break;
                 case POKEDEX_NICKNAME_YES:

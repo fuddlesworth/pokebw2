@@ -35,12 +35,12 @@
 #define SPECIES_SPINDA 327
 
 enum {
-    INFO_SEQ_INIT,
-    INFO_SEQ_FADE_IN,
-    INFO_SEQ_WAIT_FADE_IN,
-    INFO_SEQ_MAIN,
-    INFO_SEQ_WAIT_FADE_OUT,
-    INFO_SEQ_EXIT,
+    INFO_SEQUENCE_INIT,
+    INFO_SEQUENCE_FADE_IN,
+    INFO_SEQUENCE_WAIT_FADE_IN,
+    INFO_SEQUENCE_MAIN,
+    INFO_SEQUENCE_WAIT_FADE_OUT,
+    INFO_SEQUENCE_EXIT,
 };
 
 // How the page ends
@@ -101,13 +101,13 @@ typedef struct {
     MsgData *msgData[3];
 } PokedexDetailInfoWork;
 
-static BOOL PokedexDetailInfo_Init(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailInfo_Init(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                    PokedexDetailCommon *common);
-static BOOL PokedexDetailInfo_Exit(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailInfo_Exit(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                    PokedexDetailCommon *common);
-static BOOL PokedexDetailInfo_Main(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailInfo_Main(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                    PokedexDetailCommon *common);
-static void PokedexDetailInfo_Command(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailInfo_Command(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                       PokedexDetailCommon *common, int command);
 static void PokedexDetailInfo_VBlank(TCB *tcb, void *data);
 static BOOL PokedexDetailInfo_CheckTouch(PokedexDetailInfoParam *param, PokedexDetailInfoWork *wk,
@@ -155,14 +155,14 @@ void PokedexDetailInfo_InitParam(PokedexDetailInfoParam *param, HeapID heapId) {
     param->heapId = heapId;
 }
 
-static BOOL PokedexDetailInfo_Init(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailInfo_Init(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                    PokedexDetailCommon *common) {
     PokedexDetailInfoParam *param = param_;
     PokedexDetailInfoWork *wk;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_OvlLoad(OVERLAY_POKEDEX_INFO);
-    wk = PokedexDetailProcSys_AllocWork(sys, sizeof(PokedexDetailInfoWork), param->heapId);
+    wk = PokedexDetailProcSystem_AllocWork(sys, sizeof(PokedexDetailInfoWork), param->heapId);
     MI_CpuFill8(wk, 0, sizeof(PokedexDetailInfoWork));
     wk->vblankTcb = GFL_VBlankTCBAdd(PokedexDetailInfo_VBlank, wk, 1);
     wk->pushed = LANGUAGE_NONE;
@@ -179,7 +179,7 @@ static BOOL PokedexDetailInfo_Init(PokedexDetailProcSys *sys, int *seq, void *pa
     return TRUE;
 }
 
-static BOOL PokedexDetailInfo_Exit(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailInfo_Exit(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                    PokedexDetailCommon *common) {
     PokedexDetailInfoParam *param = param_;
     PokedexDetailInfoWork *wk = work;
@@ -196,13 +196,13 @@ static BOOL PokedexDetailInfo_Exit(PokedexDetailProcSys *sys, int *seq, void *pa
     PokedexDetailBlend_Free(wk->blendSub);
     PokedexDetailBlend_Free(wk->blendMain);
     GFL_TCBRemove(wk->vblankTcb);
-    PokedexDetailProcSys_FreeWork(sys);
+    PokedexDetailProcSystem_FreeWork(sys);
     GFL_OvlUnload(OVERLAY_POKEDEX_INFO);
     GFL_OvlUnload(OVERLAY_APP_UI);
     return TRUE;
 }
 
-static BOOL PokedexDetailInfo_Main(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailInfo_Main(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                    PokedexDetailCommon *common) {
     PokedexDetailInfoParam *param = param_;
     PokedexDetailInfoWork *wk = work;
@@ -210,7 +210,7 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSys *sys, int *seq, void *pa
     PokedexDetailHeadbar *headbar = PokedexDetailCommon_GetHeadbar(common);
 
     switch (*seq) {
-    case INFO_SEQ_INIT: {
+    case INFO_SEQUENCE_INIT: {
         u8 bg;
         PokeDexSave *pokedex;
         CellActorUnit *unit;
@@ -223,7 +223,7 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSys *sys, int *seq, void *pa
         BOOL caught;
         BOOL languages[LANGUAGE_BUTTON_COUNT];
 
-        *seq = INFO_SEQ_FADE_IN;
+        *seq = INFO_SEQUENCE_FADE_IN;
         wk->font = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, param->heapId);
         wk->msgData[0] = GFL_MsgSysLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_CATEGORIES, param->heapId);
         wk->msgData[1] = GFL_MsgSysLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_HEIGHTS, param->heapId);
@@ -253,7 +253,7 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSys *sys, int *seq, void *pa
 
         PokedexDetailInfo_CreateButtons(param, wk, common);
         pokedex = GameData_GetPokedex(PokedexDetailCommon_GetGameData(common));
-        unit = PokedexDetailGraphic_GetClActUnit(PokedexDetailCommon_GetGraphic(common));
+        unit = PokedexDetailGraphic_GetCellActorUnit(PokedexDetailCommon_GetGraphic(common));
         switch (PokeDex_GetMode(pokedex)) {
         case DEX_REGIONAL:
             national = FALSE;
@@ -278,23 +278,23 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSys *sys, int *seq, void *pa
         PokedexDetailInfo_StartGlow(param, wk, common);
         break;
     }
-    case INFO_SEQ_FADE_IN:
-        *seq = INFO_SEQ_WAIT_FADE_IN;
+    case INFO_SEQUENCE_FADE_IN:
+        *seq = INFO_SEQUENCE_WAIT_FADE_IN;
         PokedexDetailBlend_StartIn(wk->blendMain);
         PokedexDetailBlend_StartIn(wk->blendSub);
         break;
-    case INFO_SEQ_WAIT_FADE_IN:
+    case INFO_SEQUENCE_WAIT_FADE_IN:
         if (!PokedexDetailBlend_IsActive(wk->blendMain) &&
             PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
             PokedexDetailTouchbar_Unlock(touchbar);
             PokedexDetailTouchbar_SetActive(touchbar, TRUE);
-            *seq = INFO_SEQ_MAIN;
+            *seq = INFO_SEQUENCE_MAIN;
         }
         break;
-    case INFO_SEQ_MAIN:
+    case INFO_SEQUENCE_MAIN:
         if (wk->exit != INFO_EXIT_NONE) {
-            *seq = INFO_SEQ_WAIT_FADE_OUT;
+            *seq = INFO_SEQUENCE_WAIT_FADE_OUT;
             PokedexDetailBlend_StartOut(wk->blendMain);
             PokedexDetailBlend_StartOut(wk->blendSub);
             PokedexDetailHeadbar_Disappear(headbar);
@@ -307,23 +307,23 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSys *sys, int *seq, void *pa
             }
         }
         break;
-    case INFO_SEQ_WAIT_FADE_OUT:
+    case INFO_SEQUENCE_WAIT_FADE_OUT:
         if (!PokedexDetailBlend_IsActive(wk->blendMain) && !PokedexDetailBlend_IsActive(wk->blendSub) &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
             if (wk->exit == INFO_EXIT_SCREEN) {
                 if (PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
-                    *seq = INFO_SEQ_EXIT;
+                    *seq = INFO_SEQUENCE_EXIT;
                 }
             } else {
-                *seq = INFO_SEQ_EXIT;
+                *seq = INFO_SEQUENCE_EXIT;
             }
         }
         break;
-    case INFO_SEQ_EXIT:
+    case INFO_SEQUENCE_EXIT:
         return TRUE;
     }
 
-    if (*seq >= INFO_SEQ_WAIT_FADE_IN) {
+    if (*seq >= INFO_SEQUENCE_WAIT_FADE_IN) {
         PokedexDetailInfo_UpdateButton(param, wk, common);
         PokedexInfo_Update(wk->infoMain);
         PokedexInfo_Update(wk->infoSub);
@@ -335,7 +335,7 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSys *sys, int *seq, void *pa
     return FALSE;
 }
 
-static void PokedexDetailInfo_Command(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailInfo_Command(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                       PokedexDetailCommon *common, int command) {
     PokedexDetailInfoWork *wk = work;
 
@@ -345,33 +345,33 @@ static void PokedexDetailInfo_Command(PokedexDetailProcSys *sys, int *seq, void 
 
         // Input waits while the bar's icons play their animations
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CLOSE_TOUCH:
-        case POKEDEX_DETAIL_CMD_RETURN_TOUCH:
-        case POKEDEX_DETAIL_CMD_CUR_D_TOUCH:
-        case POKEDEX_DETAIL_CMD_CUR_U_TOUCH:
-        case POKEDEX_DETAIL_CMD_CHECK_TOUCH:
-        case POKEDEX_DETAIL_CMD_MAP_TOUCH:
-        case POKEDEX_DETAIL_CMD_VOICE_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CLOSE_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_RETURN_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_D_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_U_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CHECK_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_MAP_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_VOICE_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_TOUCH:
             wk->inputEnabled = FALSE;
             break;
         }
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CLOSE:
-        case POKEDEX_DETAIL_CMD_RETURN:
-        case POKEDEX_DETAIL_CMD_CUR_D:
-        case POKEDEX_DETAIL_CMD_CUR_U:
-        case POKEDEX_DETAIL_CMD_CHECK:
-        case POKEDEX_DETAIL_CMD_MAP:
-        case POKEDEX_DETAIL_CMD_VOICE:
-        case POKEDEX_DETAIL_CMD_FORM:
+        case POKEDEX_DETAIL_COMMAND_CLOSE:
+        case POKEDEX_DETAIL_COMMAND_RETURN:
+        case POKEDEX_DETAIL_COMMAND_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_CHECK:
+        case POKEDEX_DETAIL_COMMAND_MAP:
+        case POKEDEX_DETAIL_COMMAND_VOICE:
+        case POKEDEX_DETAIL_COMMAND_FORM:
             unlock = TRUE;
             wk->inputEnabled = TRUE;
             break;
         }
 
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CUR_D_TOUCH: {
+        case POKEDEX_DETAIL_COMMAND_CUR_D_TOUCH: {
             u16 species = PokedexDetailCommon_GetSpecies(common);
 
             PokedexDetailCommon_GoNext(common);
@@ -380,10 +380,10 @@ static void PokedexDetailInfo_Command(PokedexDetailProcSys *sys, int *seq, void 
             }
             break;
         }
-        case POKEDEX_DETAIL_CMD_CUR_U_TOUCH: {
+        case POKEDEX_DETAIL_COMMAND_CUR_U_TOUCH: {
             u16 species = PokedexDetailCommon_GetSpecies(common);
 
-            PokedexDetailCommon_GoPrev(common);
+            PokedexDetailCommon_GoPrevious(common);
             if (species != PokedexDetailCommon_GetSpecies(common)) {
                 PokedexDetailInfo_ChangePokemon(param, wk, common);
             }
@@ -392,24 +392,24 @@ static void PokedexDetailInfo_Command(PokedexDetailProcSys *sys, int *seq, void 
         }
 
         switch (command) {
-        case POKEDEX_DETAIL_CMD_NONE:
+        case POKEDEX_DETAIL_COMMAND_NONE:
             break;
-        case POKEDEX_DETAIL_CMD_CLOSE:
-        case POKEDEX_DETAIL_CMD_RETURN:
+        case POKEDEX_DETAIL_COMMAND_CLOSE:
+        case POKEDEX_DETAIL_COMMAND_RETURN:
             wk->exit = INFO_EXIT_SCREEN;
             break;
-        case POKEDEX_DETAIL_CMD_MAP:
-        case POKEDEX_DETAIL_CMD_VOICE:
-        case POKEDEX_DETAIL_CMD_FORM:
+        case POKEDEX_DETAIL_COMMAND_MAP:
+        case POKEDEX_DETAIL_COMMAND_VOICE:
+        case POKEDEX_DETAIL_COMMAND_FORM:
             wk->exit = INFO_EXIT_PAGE;
             break;
-        case POKEDEX_DETAIL_CMD_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_CUR_D:
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_CUR_U:
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_CHECK:
+        case POKEDEX_DETAIL_COMMAND_CHECK:
             GameData_SetKeyItemRegistration(PokedexDetailCommon_GetGameData(common), SHORTCUT_POKEDEX_INFO,
                                             PokedexDetailTouchbar_GetCheck(touchbar));
             PokedexDetailTouchbar_Unlock(touchbar);
@@ -577,7 +577,7 @@ static void PokedexDetailInfo_SetLanguage(PokedexDetailInfoParam *param, Pokedex
 static void PokedexDetailInfo_CreateButtons(PokedexDetailInfoParam *param, PokedexDetailInfoWork *wk,
                                             PokedexDetailCommon *common) {
     PokedexDetailTouchbar *touchbar = PokedexDetailCommon_GetTouchbar(common);
-    CellActorUnit *unit = PokedexDetailGraphic_GetClActUnit(PokedexDetailCommon_GetGraphic(common));
+    CellActorUnit *unit = PokedexDetailGraphic_GetCellActorUnit(PokedexDetailCommon_GetGraphic(common));
     CellActorSurface surface = CLACT_SURFACE_MAIN;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, param->heapId);
     ClActorSetup setup;

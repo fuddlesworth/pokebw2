@@ -38,14 +38,14 @@ typedef struct {
     u32 textPalette;
     // The OBJ palettes of the gift's icon and of the gift's Pokémon
     u32 iconPalette;
-    u32 pokePalette;
+    u32 pokemonPalette;
     CellActorUnit *unit;
     MysteryGiftSave *giftSave;
     MsgData *msgData;
     Font *font;
     PrintQueue *queue;
     WordSet *wordSet;
-} MysteryCardResSetup;
+} MysteryCardResourceSetup;
 
 MysteryCardView *MysteryCardView_Create(const MysteryCardViewSetup *setup, HeapID heapId);
 void MysteryCardView_Delete(MysteryCardView *view);
@@ -53,8 +53,8 @@ void MysteryCardView_Main(MysteryCardView *view);
 void MysteryCardView_Draw(MysteryCardView *view);
 BOOL MysteryCardView_IsEnd(MysteryCardView *view);
 
-MysteryCardRes *MysteryCardRes_Create(const MysteryCardResSetup *setup, HeapID heapId);
-void MysteryCardRes_Delete(MysteryCardRes *res);
+MysteryCardRes *MysteryCardResource_Create(const MysteryCardResourceSetup *setup, HeapID heapId);
+void MysteryCardResource_Delete(MysteryCardRes *res);
 
 // A card drawn with the BGs and actors of res: its text, its icon, and the Pokémon of a Pokémon gift
 MysteryAlbum *MysteryAlbum_CreateReceived(MysteryGift *gift, MysteryCardRes *res, GameData *gameData, HeapID heapId);

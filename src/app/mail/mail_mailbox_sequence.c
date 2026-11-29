@@ -54,13 +54,13 @@ enum {
 
 // What a yes/no question does for each answer
 typedef struct {
-    MailBoxStateFunc yes;
-    MailBoxStateFunc no;
-} MailBoxYesNo;
+    MailBoxStateFunction yes;
+    MailBoxStateFunction no;
+} MailBoxYesNumber;
 
 typedef struct {
-    MailBoxStateFunc start;
-    MailBoxStateFunc end;
+    MailBoxStateFunction start;
+    MailBoxStateFunction end;
     u32 nextState;
 } MailBoxChildProc;
 
@@ -68,7 +68,7 @@ static u32 MailBox_StateInit(MailBoxWork *work);
 static u32 MailBox_StateExit(MailBoxWork *work);
 static u32 MailBox_StateWaitWipe(MailBoxWork *work);
 static u32 MailBox_StateWaitMessage(MailBoxWork *work);
-static u32 MailBox_StateWaitYesNo(MailBoxWork *work);
+static u32 MailBox_StateWaitYesNumber(MailBoxWork *work);
 static u32 MailBox_StateWaitPaletteFx(MailBoxWork *work);
 static u32 MailBox_StateStartChild(MailBoxWork *work);
 static u32 MailBox_StateWaitChild(MailBoxWork *work);
@@ -94,7 +94,7 @@ static u32 MailBox_StateBackToList(MailBoxWork *work);
 static u32 MailBox_StartWipeIn(MailBoxWork *work, u32 nextState);
 static u32 MailBox_StartWipeOut(MailBoxWork *work, u32 nextState);
 static u32 MailBox_StartMessage(MailBoxWork *work, u8 waitForInput, u32 nextState);
-static u32 MailBox_StartYesNo(MailBoxWork *work, u32 index);
+static u32 MailBox_StartYesNumber(MailBoxWork *work, u32 index);
 static u32 MailBox_StartFrameFx(MailBoxWork *work, u32 frame, u32 nextState);
 static u32 MailBox_StartPageFx(MailBoxWork *work, u32 actorIndex, u32 nextState);
 static void MailBox_SetDimmed(MailBoxView *view, BOOL dimmed);
@@ -108,30 +108,30 @@ static u32 MailBox_StartPartyList(MailBoxWork *work);
 static u32 MailBox_EndPartyListCancel(MailBoxWork *work);
 static u32 MailBox_EndPartyListPick(MailBoxWork *work);
 static u32 MailBox_EndPartyListCancelAsk(MailBoxWork *work);
-static u32 MailBox_StartMailSys(MailBoxWork *work);
-static u32 MailBox_EndMailSys(MailBoxWork *work);
+static u32 MailBox_StartMailSystem(MailBoxWork *work);
+static u32 MailBox_EndMailSystem(MailBoxWork *work);
 static u32 MailBox_EraseYes(MailBoxWork *work);
 static u32 MailBox_GiveYes(MailBoxWork *work);
-static u32 MailBox_GiveNo(MailBoxWork *work);
+static u32 MailBox_GiveNumber(MailBoxWork *work);
 
-static const GameProcFunctions sMailSysProc = { MailSys_ProcInit, MailSys_ProcMain, MailSys_ProcExit };
+static const GameProcFunctions sMailSystemProc = { MailSystem_ProcInit, MailSystem_ProcMain, MailSystem_ProcExit };
 
-static const MailBoxYesNo sYesNoFuncs[2] = {
+static const MailBoxYesNumber sYesNoFuncs[2] = {
     { MailBox_EraseYes, MailBox_StateBackToList },
-    { MailBox_GiveYes, MailBox_GiveNo },
+    { MailBox_GiveYes, MailBox_GiveNumber },
 };
 
 static const MailBoxChildProc sChildProcs[MAILBOX_CHILD_COUNT] = {
     { MailBox_StartPartyList, MailBox_EndPartyListCancel, MAILBOX_STATE_INIT },
     { MailBox_StartPartyList, MailBox_EndPartyListPick, MAILBOX_STATE_PARTY_RETURN },
-    { MailBox_StartMailSys, MailBox_EndMailSys, MAILBOX_STATE_MAIL_WRITTEN },
+    { MailBox_StartMailSystem, MailBox_EndMailSystem, MAILBOX_STATE_MAIL_WRITTEN },
     { MailBox_StartPartyList, MailBox_EndPartyListCancelAsk, MAILBOX_STATE_INIT },
 };
 
 // clang-format off
-static const MailBoxStateFunc sStateFuncs[] = {
+static const MailBoxStateFunction sStateFuncs[] = {
     MailBox_StateInit,       MailBox_StateExit,         MailBox_StateWaitWipe,    MailBox_StateWaitMessage,
-    MailBox_StateWaitYesNo,  MailBox_StateWaitPaletteFx, MailBox_StateStartChild, MailBox_StateWaitChild,
+    MailBox_StateWaitYesNumber,  MailBox_StateWaitPaletteFx, MailBox_StateStartChild, MailBox_StateWaitChild,
     MailBox_StateWipeIn,     MailBox_StateSelectMail,   MailBox_StateWipeOut,     MailBox_StateChangePage,
     MailBox_StateOpenMenu,   MailBox_StateCreateMenu,   MailBox_StateWaitMenu,    MailBox_StateReadMail,
     MailBox_StateCloseMail,  MailBox_StateAskErase,     MailBox_StateEraseNotice, MailBox_StateAskGive,
@@ -148,12 +148,12 @@ BOOL MailBox_Update(MailBoxWork *work, u32 *state) {
     }
     if (work->view != NULL) {
         BGWinFrame_UpdateMoves(work->view->frames);
-        MailBox_UpdateClActUnit(work->view);
+        MailBox_UpdateCellActorUnit(work->view);
         if (work->view->printQueue != NULL) {
             int i;
 
             PrintQueue_Main(work->view->printQueue);
-            for (i = 0; i < MAILBOX_WIN_SENTENCE_1; i++) {
+            for (i = 0; i < MAILBOX_WINDOW_SENTENCE_1; i++) {
                 PrintQueue *queue = work->view->printQueue;
                 MailBoxPrintState *printState = &work->view->printStates[i];
 
@@ -168,12 +168,12 @@ BOOL MailBox_Update(MailBoxWork *work, u32 *state) {
         if (work->view->tcbManager != NULL) {
             GFL_TCBExMgrUpdate(work->view->tcbManager);
         }
-        if (work->view->pmsPrintQueue != NULL) {
+        if (work->view->easyChatPrintQueue != NULL) {
             int i;
 
             PMSDraw_Main(work->view->pmsDraw);
-            PrintQueue_Main(work->view->pmsPrintQueue);
-            for (i = MAILBOX_WIN_SENTENCE_1; i < MAILBOX_WINDOW_COUNT; i++) {
+            PrintQueue_Main(work->view->easyChatPrintQueue);
+            for (i = MAILBOX_WINDOW_SENTENCE_1; i < MAILBOX_WINDOW_COUNT; i++) {
                 PrintQueue *queue = work->view->printQueue;
                 MailBoxPrintState *printState = &work->view->printStates[i];
 
@@ -210,7 +210,7 @@ static u32 MailBox_StateInit(MailBoxWork *work) {
     MailBox_CreateWindows(work);
     MailBox_CreateFrames(work);
     MailBox_CreateOBJs(work);
-    MailBox_CreatePMSDraw(work);
+    MailBox_CreateEasyChatDraw(work);
     MailBox_CreateCursor(work);
     MailBox_LoadMessages(work->view);
     MailBox_PrintTitle(work);
@@ -229,7 +229,7 @@ static u32 MailBox_StateExit(MailBoxWork *work) {
     MailBox_FreeMenuResources(work);
     MailBox_FreeMessages(work->view);
     MailBox_FreeCursor(work);
-    MailBox_FreePMSDraw(work);
+    MailBox_FreeEasyChatDraw(work);
     MailBox_FreeOBJs(work);
     MailBox_FreeFrames(work);
     MailBox_FreeWindows(work);
@@ -267,20 +267,20 @@ static u32 MailBox_StateWaitMessage(MailBoxWork *work) {
     return MAILBOX_STATE_WAIT_MESSAGE;
 }
 
-static u32 MailBox_StateWaitYesNo(MailBoxWork *work) {
+static u32 MailBox_StateWaitYesNumber(MailBoxWork *work) {
     AppTaskMenu_Update(work->view->menu);
     if (!AppTaskMenu_IsFlashFinished(work->view->menu)) {
-        return MAILBOX_STATE_WAIT_YES_NO;
+        return MAILBOX_STATE_WAIT_YES_NUMBER;
     }
     switch (AppTaskMenu_GetCursorPos(work->view->menu)) {
     case MAIL_ANSWER_YES:
         AppTaskMenu_Free(work->view->menu);
         return sYesNoFuncs[work->view->yesNoIndex].yes(work);
-    case MAIL_ANSWER_NO:
+    case MAIL_ANSWER_NUMBER:
         AppTaskMenu_Free(work->view->menu);
         return sYesNoFuncs[work->view->yesNoIndex].no(work);
     default:
-        return MAILBOX_STATE_WAIT_YES_NO;
+        return MAILBOX_STATE_WAIT_YES_NUMBER;
     }
 }
 
@@ -319,7 +319,7 @@ static u32 MailBox_StateSelectMail(MailBoxWork *work) {
         if (work->page != 0) {
             work->page--;
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            return MailBox_StartPageFx(work, MAILBOX_ACTOR_PREV_PAGE, MAILBOX_STATE_CHANGE_PAGE);
+            return MailBox_StartPageFx(work, MAILBOX_ACTOR_PREVIOUS_PAGE, MAILBOX_STATE_CHANGE_PAGE);
         }
         return MAILBOX_STATE_SELECT_MAIL;
     case MAILBOX_TOUCH_NEXT_PAGE:
@@ -377,7 +377,7 @@ static u32 MailBox_StateSelectMail(MailBoxWork *work) {
         if (work->page != 0) {
             work->page--;
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            return MailBox_StartPageFx(work, MAILBOX_ACTOR_PREV_PAGE, MAILBOX_STATE_CHANGE_PAGE);
+            return MailBox_StartPageFx(work, MAILBOX_ACTOR_PREVIOUS_PAGE, MAILBOX_STATE_CHANGE_PAGE);
         }
         break;
     case CURSOR_MOVE_MOVED:
@@ -404,10 +404,10 @@ static u32 MailBox_StateWipeOut(MailBoxWork *work) {
 
 static u32 MailBox_StateChangePage(MailBoxWork *work) {
     if (work->page == 0) {
-        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREV_PAGE, FALSE);
+        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREVIOUS_PAGE, FALSE);
         MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_NEXT_PAGE, TRUE);
     } else {
-        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREV_PAGE, TRUE);
+        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREVIOUS_PAGE, TRUE);
         MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_NEXT_PAGE, FALSE);
     }
     MailBox_UpdateMailList(work);
@@ -450,7 +450,7 @@ static u32 MailBox_StateWaitMenu(MailBoxWork *work) {
         return MailBox_StartMessage(work, FALSE, MAILBOX_STATE_ASK_ERASE);
     case MAILBOX_MENU_ACTION_GIVE:
         MailBox_FreeMenu(work);
-        MailBox_CreatePartyParam(work, POKELIST_MODE_GIVE_MAIL,
+        MailBox_CreatePartyParam(work, PARTY_LIST_MODE_GIVE_MAIL,
                                  PML_ItemGetMailItemID(MailData_GetDesign(work->view->mails[work->mailIndex])),
                                  work->mailIndex);
         work->childProc = MAILBOX_CHILD_PARTY_GIVE;
@@ -490,7 +490,7 @@ static u32 MailBox_StateCloseMail(MailBoxWork *work) {
 }
 
 static u32 MailBox_StateAskErase(MailBoxWork *work) {
-    return MailBox_StartYesNo(work, MAILBOX_QUESTION_ERASE);
+    return MailBox_StartYesNumber(work, MAILBOX_QUESTION_ERASE);
 }
 
 static u32 MailBox_StateEraseNotice(MailBoxWork *work) {
@@ -499,15 +499,15 @@ static u32 MailBox_StateEraseNotice(MailBoxWork *work) {
 }
 
 static u32 MailBox_StateAskGive(MailBoxWork *work) {
-    return MailBox_StartYesNo(work, MAILBOX_QUESTION_GIVE);
+    return MailBox_StartYesNumber(work, MAILBOX_QUESTION_GIVE);
 }
 
 static u32 MailBox_StatePartyReturn(MailBoxWork *work) {
-    if (work->partyResult != POKELIST_RESULT_WRITE_MAIL) {
+    if (work->partyResult != PARTY_LIST_RESULT_WRITE_MAIL) {
         work->nextState = MAILBOX_STATE_GIVE_FADE_IN;
         return MAILBOX_STATE_INIT;
     }
-    work->childProc = MAILBOX_CHILD_MAIL_SYS;
+    work->childProc = MAILBOX_CHILD_MAIL_SYSTEM;
     return MAILBOX_STATE_START_CHILD;
 }
 
@@ -519,7 +519,7 @@ static u32 MailBox_StateGiveFadeIn(MailBoxWork *work) {
 
 static u32 MailBox_StateGiveResult(MailBoxWork *work) {
     MailBox_ShowMessageWindow(work);
-    return MailBox_GiveNo(work);
+    return MailBox_GiveNumber(work);
 }
 
 static u32 MailBox_StateMailWritten(MailBoxWork *work) {
@@ -527,7 +527,7 @@ static u32 MailBox_StateMailWritten(MailBoxWork *work) {
         work->nextState = MAILBOX_STATE_GIVE_FADE_IN;
         return MAILBOX_STATE_INIT;
     }
-    MailBox_CreatePartyParam(work, POKELIST_MODE_GIVE_ITEM_EXIT, work->item, work->partyPos);
+    MailBox_CreatePartyParam(work, PARTY_LIST_MODE_GIVE_ITEM_EXIT, work->item, work->partyPos);
     work->childProc = MAILBOX_CHILD_PARTY_PICK;
     return MAILBOX_STATE_START_CHILD;
 }
@@ -576,10 +576,10 @@ static u32 MailBox_StartMessage(MailBoxWork *work, u8 waitForInput, u32 nextStat
     return MAILBOX_STATE_WAIT_MESSAGE;
 }
 
-static u32 MailBox_StartYesNo(MailBoxWork *work, u32 index) {
+static u32 MailBox_StartYesNumber(MailBoxWork *work, u32 index) {
     work->view->yesNoIndex = index;
     MailBox_CreateYesNoMenu(work);
-    return MAILBOX_STATE_WAIT_YES_NO;
+    return MAILBOX_STATE_WAIT_YES_NUMBER;
 }
 
 static u32 MailBox_StartFrameFx(MailBoxWork *work, u32 frame, u32 nextState) {
@@ -621,13 +621,13 @@ static u32 MailBox_StartPageFx(MailBoxWork *work, u32 actorIndex, u32 nextState)
 
 static void MailBox_SetDimmed(MailBoxView *view, BOOL dimmed) {
     if (dimmed == TRUE) {
-        MailBox_SetActorBlend(view, MAILBOX_ACTOR_PREV_PAGE, TRUE);
+        MailBox_SetActorBlend(view, MAILBOX_ACTOR_PREVIOUS_PAGE, TRUE);
         MailBox_SetActorBlend(view, MAILBOX_ACTOR_NEXT_PAGE, TRUE);
         MailBox_SetActorBlend(view, MAILBOX_ACTOR_RETURN_BUTTON, TRUE);
         MailBox_SetActorBlend(view, MAILBOX_ACTOR_CLOSE_BUTTON, TRUE);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 8, 4, 12);
     } else {
-        MailBox_SetActorBlend(view, MAILBOX_ACTOR_PREV_PAGE, FALSE);
+        MailBox_SetActorBlend(view, MAILBOX_ACTOR_PREVIOUS_PAGE, FALSE);
         MailBox_SetActorBlend(view, MAILBOX_ACTOR_NEXT_PAGE, FALSE);
         MailBox_SetActorBlend(view, MAILBOX_ACTOR_RETURN_BUTTON, FALSE);
         MailBox_SetActorBlend(view, MAILBOX_ACTOR_CLOSE_BUTTON, FALSE);
@@ -636,7 +636,7 @@ static void MailBox_SetDimmed(MailBoxView *view, BOOL dimmed) {
 }
 
 static void MailBox_SetDimmedForReading(MailBoxView *view) {
-    MailBox_SetActorBlend(view, MAILBOX_ACTOR_PREV_PAGE, TRUE);
+    MailBox_SetActorBlend(view, MAILBOX_ACTOR_PREVIOUS_PAGE, TRUE);
     MailBox_SetActorBlend(view, MAILBOX_ACTOR_NEXT_PAGE, TRUE);
     MailBox_SetActorBlend(view, MAILBOX_ACTOR_RETURN_BUTTON, FALSE);
     MailBox_SetActorBlend(view, MAILBOX_ACTOR_CLOSE_BUTTON, FALSE);
@@ -714,14 +714,14 @@ static u32 MailBox_EndPartyListCancelAsk(MailBoxWork *work) {
     return MAILBOX_STATE_WIPE_IN;
 }
 
-static u32 MailBox_StartMailSys(MailBoxWork *work) {
+static u32 MailBox_StartMailSystem(MailBoxWork *work) {
     work->childParam = MailTool_CreateWriteParam(work->param->gameData, 2, work->partyPos,
                                                  PML_ItemGetMailID(work->item), HEAPID_MAILBOX_PROC);
-    QueueGameProc(work->procManager, OVERLAY_NONE, &sMailSysProc, work->childParam);
+    QueueGameProc(work->procManager, OVERLAY_NONE, &sMailSystemProc, work->childParam);
     return 0;
 }
 
-static u32 MailBox_EndMailSys(MailBoxWork *work) {
+static u32 MailBox_EndMailSystem(MailBoxWork *work) {
     work->mailGiven = MailTool_IsWritten(work->childParam);
     if (work->mailGiven == TRUE) {
         MailTool_GiveMail(work->childParam, PokeParty_GetPkm(GameData_GetParty(work->param->gameData), work->partyPos));
@@ -737,7 +737,7 @@ static u32 MailBox_EraseYes(MailBoxWork *work) {
     MailBox_FreeMails(work);
     MailBox_LoadMails(work);
     if (work->view->mailCount <= MAILBOX_PAGE_SIZE) {
-        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREV_PAGE, FALSE);
+        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREVIOUS_PAGE, FALSE);
         MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_NEXT_PAGE, FALSE);
     }
     if (work->page > work->view->maxPage) {
@@ -751,13 +751,13 @@ static u32 MailBox_EraseYes(MailBoxWork *work) {
 }
 
 static u32 MailBox_GiveYes(MailBoxWork *work) {
-    MailBox_CreatePartyParam(work, POKELIST_MODE_GIVE_ITEM, work->item, 0);
+    MailBox_CreatePartyParam(work, PARTY_LIST_MODE_GIVE_ITEM, work->item, 0);
     work->childProc = MAILBOX_CHILD_PARTY_ASK;
     work->nextState = MAILBOX_STATE_START_CHILD;
     return MailBox_StartWipeOut(work, MAILBOX_STATE_EXIT);
 }
 
-static u32 MailBox_GiveNo(MailBoxWork *work) {
+static u32 MailBox_GiveNumber(MailBoxWork *work) {
     if (!work->bagFull) {
         MailBox_SetMessage(work, MAILBOX_MESSAGE_HOLD_DONE);
     } else {

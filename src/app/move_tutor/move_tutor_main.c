@@ -90,15 +90,15 @@ enum {
 
 // The cursor's positions: the list's rows, then
 enum {
-    POS_ROW_0,
-    POS_ROW_1,
-    POS_ROW_2,
-    POS_ROW_3,
-    POS_ARROW_DOWN,
-    POS_ARROW_UP,
-    POS_RETURN,
-    POS_TEACH,
-    POS_QUIT,
+    POSITION_ROW_0,
+    POSITION_ROW_1,
+    POSITION_ROW_2,
+    POSITION_ROW_3,
+    POSITION_ARROW_DOWN,
+    POSITION_ARROW_UP,
+    POSITION_RETURN,
+    POSITION_TEACH,
+    POSITION_QUIT,
 };
 
 // The events of the messages' stream
@@ -118,38 +118,38 @@ enum {
 
 // The sequences of the process
 enum {
-    SEQ_FADE_WAIT,
+    SEQUENCE_FADE_WAIT,
     SEQ_SELECT,
     SEQ_MESSAGE,
-    SEQ_YES_NO_INIT,
-    SEQ_YES_NO,
-    SEQ_SET_MOVE,
-    SEQ_FORGOT,
-    SEQ_STATUS_RESULT,
-    SEQ_FADE_OUT,
+    SEQUENCE_YES_NO_INIT,
+    SEQUENCE_YES_NUMBER,
+    SEQUENCE_SET_MOVE,
+    SEQUENCE_FORGOT,
+    SEQUENCE_STATUS_RESULT,
+    SEQUENCE_FADE_OUT,
     SEQ_END,
-    SEQ_STATUS_FADE_OUT,
-    SEQ_STATUS_CALL,
-    SEQ_STATUS_RETURN,
-    SEQ_DECIDE_WAIT,
+    SEQUENCE_STATUS_FADE_OUT,
+    SEQUENCE_STATUS_CALL,
+    SEQUENCE_STATUS_RETURN,
+    SEQUENCE_DECIDE_WAIT,
     SEQ_QUIT,
-    SEQ_MOVE_CHOSEN,
+    SEQUENCE_MOVE_CHOSEN,
 };
 
 // The messages, which index a row of sMoveTutorMessages
 enum {
-    MSG_SELECT,
-    MSG_LEARN,
-    MSG_QUIT,
-    MSG_LEARNED,
-    MSG_REPLACE,
+    MESSAGE_SELECT,
+    MESSAGE_LEARN,
+    MESSAGE_QUIT,
+    MESSAGE_LEARNED,
+    MESSAGE_REPLACE,
     // "1, 2, and... Ta-da!"
-    MSG_FORGET,
-    MSG_FORGOT,
-    MSG_GIVE_UP,
-    MSG_NOT_LEARNED,
-    MSG_PAID,
-    MSG_FORGET_CONFIRM,
+    MESSAGE_FORGET,
+    MESSAGE_FORGOT,
+    MESSAGE_GIVE_UP,
+    MESSAGE_NOT_LEARNED,
+    MESSAGE_PAID,
+    MESSAGE_FORGET_CONFIRM,
     MESSAGE_COUNT,
 };
 
@@ -162,7 +162,7 @@ enum {
     YES_NO_FORGET,
 };
 
-// What SEQ_DECIDE_WAIT waits for
+// What SEQUENCE_DECIDE_WAIT waits for
 enum {
     DECIDE_ACTOR,
     DECIDE_BUTTON,
@@ -180,7 +180,7 @@ typedef struct {
     BOOL dirty;
 } MoveTutorTypeIcon;
 
-// What SEQ_DECIDE_WAIT waits for: an actor's animation or a button's flash, and the sequence that follows
+// What SEQUENCE_DECIDE_WAIT waits for: an actor's animation or a button's flash, and the sequence that follows
 typedef struct {
     u8 padding00[6]; // Never read or written; six bytes before index
     u16 index;
@@ -241,11 +241,11 @@ typedef struct {
     u32 type;
 } MoveTutorMenuItem;
 
-typedef u32 (*MoveTutorYesNoFunc)(MoveTutorWork *work);
+typedef u32 (*MoveTutorYesNoFunction)(MoveTutorWork *work);
 
 typedef struct {
-    MoveTutorYesNoFunc yes;
-    MoveTutorYesNoFunc no;
+    MoveTutorYesNoFunction yes;
+    MoveTutorYesNoFunction no;
 } MoveTutorYesNoFuncs;
 
 typedef struct {
@@ -291,17 +291,17 @@ static void MoveTutor_LoadBG(MoveTutorWork *work, ArcTool *arc);
 static void MoveTutor_FreeScreenBuffer(MoveTutorWork *work);
 static void MoveTutor_InitWindows(MoveTutorWork *work);
 static void MoveTutor_FreeWindows(MoveTutorWork *work);
-static void MoveTutor_InitMsg(MoveTutorWork *work);
-static void MoveTutor_FreeMsg(MoveTutorWork *work);
-static u32 MoveTutor_SeqFadeWait(MoveTutorWork *work);
-static u32 MoveTutor_SeqSelect(MoveTutorWork *work);
-static u32 MoveTutor_SeqMessage(MoveTutorWork *work);
-static u32 MoveTutor_SeqYesNoInit(MoveTutorWork *work);
-static u32 MoveTutor_SeqYesNo(MoveTutorWork *work);
-static u32 MoveTutor_SeqSetMove(MoveTutorWork *work);
-static u32 MoveTutor_SeqForgot(MoveTutorWork *work);
-static u32 MoveTutor_SeqStatusResult(MoveTutorWork *work);
-static u32 MoveTutor_SeqFadeOut(MoveTutorWork *work);
+static void MoveTutor_InitMessage(MoveTutorWork *work);
+static void MoveTutor_FreeMessage(MoveTutorWork *work);
+static u32 MoveTutor_SequenceFadeWait(MoveTutorWork *work);
+static u32 MoveTutor_SequenceSelect(MoveTutorWork *work);
+static u32 MoveTutor_SequenceMessage(MoveTutorWork *work);
+static u32 MoveTutor_SequenceYesNoInit(MoveTutorWork *work);
+static u32 MoveTutor_SequenceYesNumber(MoveTutorWork *work);
+static u32 MoveTutor_SequenceSetMove(MoveTutorWork *work);
+static u32 MoveTutor_SequenceForgot(MoveTutorWork *work);
+static u32 MoveTutor_SequenceStatusResult(MoveTutorWork *work);
+static u32 MoveTutor_SequenceFadeOut(MoveTutorWork *work);
 static void MoveTutor_DrawCursorMoveInfo(MoveTutorWork *work);
 static void MoveTutor_PrintText(MoveTutorWork *work, u32 window, Font *font, u16 color, u32 align, u8 y);
 static void MoveTutor_FormatNumber(MoveTutorWork *work, u32 msg, u32 number, u32 digits, u8 pad);
@@ -320,16 +320,16 @@ static void MoveTutor_ClearMessage(MoveTutorWork *work);
 static BOOL MoveTutor_StreamCallback(u32 event);
 static u8 MoveTutor_CountKnownMoves(MoveTutorWork *work);
 static u32 MoveTutor_LearnYes(MoveTutorWork *work);
-static u32 MoveTutor_LearnNo(MoveTutorWork *work);
+static u32 MoveTutor_LearnNumber(MoveTutorWork *work);
 static u32 MoveTutor_QuitYes(MoveTutorWork *work);
-static u32 MoveTutor_QuitNo(MoveTutorWork *work);
+static u32 MoveTutor_QuitNumber(MoveTutorWork *work);
 static u32 MoveTutor_ReplaceYes(MoveTutorWork *work);
-static u32 MoveTutor_ReplaceNo(MoveTutorWork *work);
+static u32 MoveTutor_ReplaceNumber(MoveTutorWork *work);
 static u32 MoveTutor_GiveUpYes(MoveTutorWork *work);
-static u32 MoveTutor_GiveUpNo(MoveTutorWork *work);
+static u32 MoveTutor_GiveUpNumber(MoveTutorWork *work);
 static u32 MoveTutor_ForgetYes(MoveTutorWork *work);
-static u32 MoveTutor_ForgetNo(MoveTutorWork *work);
-static void MoveTutor_InitActorSys(MoveTutorWork *work);
+static u32 MoveTutor_ForgetNumber(MoveTutorWork *work);
+static void MoveTutor_InitActorSystem(MoveTutorWork *work);
 static void MoveTutor_FreeActors(MoveTutorWork *work);
 static void MoveTutor_LoadActorResources(MoveTutorWork *work, ArcTool *arc);
 static void MoveTutor_ReplaceChars(ArcTool *arc, u32 chars, u32 fileId, BOOL compressed, HeapID heapId);
@@ -339,9 +339,9 @@ static void MoveTutor_UpdateListTypes(MoveTutorWork *work);
 static void MoveTutor_SetCategory(MoveTutorWork *work, u16 move);
 static void MoveTutor_InitActors(MoveTutorWork *work, ArcTool *arc);
 static void MoveTutor_SetCursorActor(MoveTutorWork *work, u8 pos, u32 unused);
-static u32 MoveTutor_SeqStatusFadeOut(MoveTutorWork *work);
-static u32 MoveTutor_SeqStatusCall(MoveTutorWork *work);
-static u32 MoveTutor_SeqStatusReturn(MoveTutorWork *work);
+static u32 MoveTutor_SequenceStatusFadeOut(MoveTutorWork *work);
+static u32 MoveTutor_SequenceStatusCall(MoveTutorWork *work);
+static u32 MoveTutor_SequenceStatusReturn(MoveTutorWork *work);
 static void MoveTutor_InitCursor(MoveTutorWork *work);
 static void MoveTutor_FreeCursor(MoveTutorWork *work);
 static void MoveTutor_CursorDummy(void *data, int pos, int prevPos);
@@ -355,9 +355,9 @@ static void MoveTutor_InitArrows(MoveTutorWork *work);
 static u32 MoveTutor_DecideActor(MoveTutorWork *work, u16 seq);
 static u32 MoveTutor_DecideTeach(MoveTutorWork *work, u16 seq);
 static u32 MoveTutor_DecideQuit(MoveTutorWork *work, u16 seq);
-static u32 MoveTutor_SeqDecideWait(MoveTutorWork *work);
-static u32 MoveTutor_SeqQuit(MoveTutorWork *work);
-static u32 MoveTutor_SeqMoveChosen(MoveTutorWork *work);
+static u32 MoveTutor_SequenceDecideWait(MoveTutorWork *work);
+static u32 MoveTutor_SequenceQuit(MoveTutorWork *work);
+static u32 MoveTutor_SequenceMoveChosen(MoveTutorWork *work);
 static void MoveTutor_SetDimmed(BOOL dimmed);
 
 // BmpWin_ClearScreenNow with the screen copied at the next VBlank
@@ -443,16 +443,16 @@ static const u32 sMoveTutorMessages[2][MESSAGE_COUNT] = {
 
 // clang-format off
 static const MoveTutorYesNoFuncs sMoveTutorYesNoFuncs[5] = {
-    { MoveTutor_LearnYes, MoveTutor_LearnNo },
-    { MoveTutor_QuitYes, MoveTutor_QuitNo },
-    { MoveTutor_ReplaceYes, MoveTutor_ReplaceNo },
-    { MoveTutor_GiveUpYes, MoveTutor_GiveUpNo },
-    { MoveTutor_ForgetYes, MoveTutor_ForgetNo },
+    { MoveTutor_LearnYes, MoveTutor_LearnNumber },
+    { MoveTutor_QuitYes, MoveTutor_QuitNumber },
+    { MoveTutor_ReplaceYes, MoveTutor_ReplaceNumber },
+    { MoveTutor_GiveUpYes, MoveTutor_GiveUpNumber },
+    { MoveTutor_ForgetYes, MoveTutor_ForgetNumber },
 };
 
 // clang-format on
 
-static const ClActSysSetup sMoveTutorActorSysSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 9, 5, 6, 32, 16, 16 };
+static const ClActSysSetup sMoveTutorActorSystemSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 9, 5, 6, 32, 16, 16 };
 
 static BOOL MoveTutorProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
     MoveTutorWork *wk;
@@ -474,52 +474,52 @@ static BOOL MoveTutorProc_Main(GameProc *proc, u32 *state, void *param, void *wo
     MoveTutorWork *wk = work;
 
     switch (*state) {
-    case SEQ_FADE_WAIT:
-        *state = MoveTutor_SeqFadeWait(wk);
+    case SEQUENCE_FADE_WAIT:
+        *state = MoveTutor_SequenceFadeWait(wk);
         break;
     case SEQ_SELECT:
-        *state = MoveTutor_SeqSelect(wk);
+        *state = MoveTutor_SequenceSelect(wk);
         break;
     case SEQ_MESSAGE:
-        *state = MoveTutor_SeqMessage(wk);
+        *state = MoveTutor_SequenceMessage(wk);
         break;
-    case SEQ_YES_NO_INIT:
-        *state = MoveTutor_SeqYesNoInit(wk);
+    case SEQUENCE_YES_NO_INIT:
+        *state = MoveTutor_SequenceYesNoInit(wk);
         break;
-    case SEQ_YES_NO:
-        *state = MoveTutor_SeqYesNo(wk);
+    case SEQUENCE_YES_NUMBER:
+        *state = MoveTutor_SequenceYesNumber(wk);
         break;
-    case SEQ_SET_MOVE:
-        *state = MoveTutor_SeqSetMove(wk);
+    case SEQUENCE_SET_MOVE:
+        *state = MoveTutor_SequenceSetMove(wk);
         break;
-    case SEQ_FORGOT:
-        *state = MoveTutor_SeqForgot(wk);
+    case SEQUENCE_FORGOT:
+        *state = MoveTutor_SequenceForgot(wk);
         break;
-    case SEQ_STATUS_RESULT:
-        *state = MoveTutor_SeqStatusResult(wk);
+    case SEQUENCE_STATUS_RESULT:
+        *state = MoveTutor_SequenceStatusResult(wk);
         break;
-    case SEQ_FADE_OUT:
-        *state = MoveTutor_SeqFadeOut(wk);
+    case SEQUENCE_FADE_OUT:
+        *state = MoveTutor_SequenceFadeOut(wk);
         break;
     case SEQ_END:
         return TRUE;
-    case SEQ_STATUS_FADE_OUT:
-        *state = MoveTutor_SeqStatusFadeOut(wk);
+    case SEQUENCE_STATUS_FADE_OUT:
+        *state = MoveTutor_SequenceStatusFadeOut(wk);
         break;
-    case SEQ_STATUS_CALL:
-        *state = MoveTutor_SeqStatusCall(wk);
+    case SEQUENCE_STATUS_CALL:
+        *state = MoveTutor_SequenceStatusCall(wk);
         return FALSE;
-    case SEQ_STATUS_RETURN:
-        *state = MoveTutor_SeqStatusReturn(wk);
+    case SEQUENCE_STATUS_RETURN:
+        *state = MoveTutor_SequenceStatusReturn(wk);
         return FALSE;
-    case SEQ_DECIDE_WAIT:
-        *state = MoveTutor_SeqDecideWait(wk);
+    case SEQUENCE_DECIDE_WAIT:
+        *state = MoveTutor_SequenceDecideWait(wk);
         break;
     case SEQ_QUIT:
-        *state = MoveTutor_SeqQuit(wk);
+        *state = MoveTutor_SequenceQuit(wk);
         break;
-    case SEQ_MOVE_CHOSEN:
-        *state = MoveTutor_SeqMoveChosen(wk);
+    case SEQUENCE_MOVE_CHOSEN:
+        *state = MoveTutor_SequenceMoveChosen(wk);
         break;
     }
     MoveTutor_UpdateButtons(wk);
@@ -588,7 +588,7 @@ static void MoveTutor_InitScreen(MoveTutorWork *work) {
     MoveTutor_InitBG();
     MoveTutor_LoadBG(work, arc);
     MoveTutor_InitActors(work, arc);
-    MoveTutor_InitMsg(work);
+    MoveTutor_InitMessage(work);
     MoveTutor_InitWindows(work);
     MoveTutor_InitList(work);
     MoveTutor_DrawCursorMoveInfo(work);
@@ -609,7 +609,7 @@ static void MoveTutor_FreeScreen(MoveTutorWork *work) {
     MoveTutor_FreeWindows(work);
     MoveTutor_FreeScreenBuffer(work);
     MoveTutor_FreeBG();
-    MoveTutor_FreeMsg(work);
+    MoveTutor_FreeMessage(work);
     MoveTutor_FreeActors(work);
     GFL_TCBRemove(work->vblankTcb);
 }
@@ -809,7 +809,7 @@ static void MoveTutor_FreeWindows(MoveTutorWork *work) {
     BmpWin_FreeAllocator();
 }
 
-static void MoveTutor_InitMsg(MoveTutorWork *work) {
+static void MoveTutor_InitMessage(MoveTutorWork *work) {
     work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_LEARNING, HEAPID_MOVE_TUTOR);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MOVE_TUTOR);
     work->stringBuffer = GFL_StrBufCreate(0x100, HEAPID_MOVE_TUTOR);
@@ -817,7 +817,7 @@ static void MoveTutor_InitMsg(MoveTutorWork *work) {
     work->ppFormat = GFL_MsgDataLoadStrbufNew(work->msgData, MoveLearning_Text_Empty_12);
 }
 
-static void MoveTutor_FreeMsg(MoveTutorWork *work) {
+static void MoveTutor_FreeMessage(MoveTutorWork *work) {
     GFL_MsgDataFree(work->msgData);
     GFL_WordSetSystemFree(work->wordSet);
     GFL_StrBufFree(work->stringBuffer);
@@ -825,27 +825,27 @@ static void MoveTutor_FreeMsg(MoveTutorWork *work) {
     GFL_StrBufFree(work->ppFormat);
 }
 
-static u32 MoveTutor_SeqFadeWait(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceFadeWait(MoveTutorWork *work) {
     if (GFL_WipeIsFinished() == TRUE) {
         return work->nextSeq;
     }
-    return SEQ_FADE_WAIT;
+    return SEQUENCE_FADE_WAIT;
 }
 
-static u32 MoveTutor_SeqSelect(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceSelect(MoveTutorWork *work) {
     u32 pos;
 
     work->prevPos = CursorMove_GetPos(work->cursor);
     pos = CursorMove_Update(work->cursor);
     switch (pos) {
-    case POS_ROW_0:
-    case POS_ROW_1:
-    case POS_ROW_2:
-    case POS_ROW_3:
+    case POSITION_ROW_0:
+    case POSITION_ROW_1:
+    case POSITION_ROW_2:
+    case POSITION_ROW_3:
         if (!GFL_HIDIsTouchPressed()) {
             if (work->param->scroll + pos < work->moveCount) {
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                return MoveTutor_SeqMoveChosen(work);
+                return MoveTutor_SequenceMoveChosen(work);
             }
         } else {
             if (work->param->scroll + pos < work->moveCount) {
@@ -853,8 +853,8 @@ static u32 MoveTutor_SeqSelect(MoveTutorWork *work) {
             }
         }
         break;
-    case POS_RETURN:
-    case POS_QUIT:
+    case POSITION_RETURN:
+    case POSITION_QUIT:
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         if (MoveTutor_AreButtonsShown(work)) {
             return MoveTutor_DecideQuit(work, SEQ_QUIT);
@@ -864,10 +864,10 @@ static u32 MoveTutor_SeqSelect(MoveTutorWork *work) {
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         MoveTutor_ShowButtons(work, FALSE);
         return MoveTutor_DecideActor(work, SEQ_QUIT);
-    case POS_TEACH:
+    case POSITION_TEACH:
         if (MoveTutor_AreButtonsShown(work)) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            return MoveTutor_DecideTeach(work, SEQ_MOVE_CHOSEN);
+            return MoveTutor_DecideTeach(work, SEQUENCE_MOVE_CHOSEN);
         }
         break;
     case CURSOR_MOVE_EDGE_UP:
@@ -888,7 +888,7 @@ static u32 MoveTutor_SeqSelect(MoveTutorWork *work) {
     return SEQ_SELECT;
 }
 
-static u32 MoveTutor_SeqMessage(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceMessage(MoveTutorWork *work) {
     u32 state = PrintStream_GetState(work->stream);
 
     KeyCursor_Update(work->keyCursor, work->stream, work->windows[WINDOW_MESSAGE]);
@@ -908,7 +908,7 @@ static u32 MoveTutor_SeqMessage(MoveTutorWork *work) {
     return SEQ_MESSAGE;
 }
 
-static u32 MoveTutor_SeqYesNoInit(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceYesNoInit(MoveTutorWork *work) {
     AppTaskMenuInit init;
 
     init.heapId = HEAPID_MOVE_TUTOR;
@@ -921,11 +921,11 @@ static u32 MoveTutor_SeqYesNoInit(MoveTutorWork *work) {
     init.height = 3;
     work->menu = AppTaskMenu_Create(&init, work->menuRes);
     MoveTutor_SetDimmed(TRUE);
-    return SEQ_YES_NO;
+    return SEQUENCE_YES_NUMBER;
 }
 
-static u32 MoveTutor_SeqYesNo(MoveTutorWork *work) {
-    u32 seq = SEQ_YES_NO;
+static u32 MoveTutor_SequenceYesNumber(MoveTutorWork *work) {
+    u32 seq = SEQUENCE_YES_NUMBER;
 
     if (AppTaskMenu_IsFlashFinished(work->menu)) {
         if (AppTaskMenu_GetCursorPos(work->menu) == 0) {
@@ -936,43 +936,43 @@ static u32 MoveTutor_SeqYesNo(MoveTutorWork *work) {
         MoveTutor_SetDimmed(FALSE);
     }
     AppTaskMenu_Update(work->menu);
-    if (seq != SEQ_YES_NO) {
+    if (seq != SEQUENCE_YES_NUMBER) {
         AppTaskMenu_Free(work->menu);
     }
     return seq;
 }
 
-static u32 MoveTutor_SeqSetMove(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceSetMove(MoveTutorWork *work) {
     PokeParty_SetParam(work->param->pkm, PKM_PARAM_MOVE1 + work->param->slot, MoveTutor_GetCursorMove(work));
     PokeParty_SetParam(work->param->pkm, PKM_PARAM_MOVE1_PP_UP + work->param->slot, 0);
     PokeParty_SetParam(work->param->pkm, PKM_PARAM_MOVE1_PP + work->param->slot,
                        PML_MoveGetMaxPP(MoveTutor_GetCursorMove(work), 0));
     work->param->status = MOVE_REMINDER_STATUS_LEARNED;
-    return SEQ_FADE_OUT;
+    return SEQUENCE_FADE_OUT;
 }
 
-static u32 MoveTutor_SeqForgot(MoveTutorWork *work) {
-    MoveTutor_PrintMessage(work, MSG_FORGOT);
-    work->nextSeq = SEQ_SET_MOVE;
+static u32 MoveTutor_SequenceForgot(MoveTutorWork *work) {
+    MoveTutor_PrintMessage(work, MESSAGE_FORGOT);
+    work->nextSeq = SEQUENCE_SET_MOVE;
     return SEQ_MESSAGE;
 }
 
-static u32 MoveTutor_SeqStatusResult(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceStatusResult(MoveTutorWork *work) {
     if (work->param->slot < 4) {
-        MoveTutor_PrintMessage(work, MSG_FORGET_CONFIRM);
+        MoveTutor_PrintMessage(work, MESSAGE_FORGET_CONFIRM);
         work->yesNo = YES_NO_FORGET;
     } else {
-        MoveTutor_PrintMessage(work, MSG_GIVE_UP);
+        MoveTutor_PrintMessage(work, MESSAGE_GIVE_UP);
         work->yesNo = YES_NO_GIVE_UP;
     }
-    work->nextSeq = SEQ_YES_NO_INIT;
+    work->nextSeq = SEQUENCE_YES_NO_INIT;
     return SEQ_MESSAGE;
 }
 
-static u32 MoveTutor_SeqFadeOut(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceFadeOut(MoveTutorWork *work) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, HEAPID_MOVE_TUTOR);
     work->nextSeq = SEQ_END;
-    return SEQ_FADE_WAIT;
+    return SEQUENCE_FADE_WAIT;
 }
 
 static void MoveTutor_DrawCursorMoveInfo(MoveTutorWork *work) {
@@ -1203,42 +1203,42 @@ static void MoveTutor_FormatMessage(MoveTutorWork *work, u32 msg) {
     StrBuf *str;
 
     switch (msg) {
-    case MSG_SELECT:
+    case MESSAGE_SELECT:
         loadPokemonNicknameToStrbuf(work->wordSet, 0, work->param->pkm);
         break;
-    case MSG_LEARN:
+    case MESSAGE_LEARN:
         loadMoveNameToStrbuf(work->wordSet, 1, MoveTutor_GetCursorMove(work));
         break;
-    case MSG_QUIT:
+    case MESSAGE_QUIT:
         loadPokemonNicknameToStrbuf(work->wordSet, 0, work->param->pkm);
         break;
-    case MSG_LEARNED:
-        loadPokemonNicknameToStrbuf(work->wordSet, 0, work->param->pkm);
-        loadMoveNameToStrbuf(work->wordSet, 1, MoveTutor_GetCursorMove(work));
-        break;
-    case MSG_REPLACE:
+    case MESSAGE_LEARNED:
         loadPokemonNicknameToStrbuf(work->wordSet, 0, work->param->pkm);
         loadMoveNameToStrbuf(work->wordSet, 1, MoveTutor_GetCursorMove(work));
         break;
-    case MSG_FORGET:
+    case MESSAGE_REPLACE:
+        loadPokemonNicknameToStrbuf(work->wordSet, 0, work->param->pkm);
+        loadMoveNameToStrbuf(work->wordSet, 1, MoveTutor_GetCursorMove(work));
+        break;
+    case MESSAGE_FORGET:
         loadPokemonNicknameToStrbuf(work->wordSet, 0, work->param->pkm);
         loadMoveNameToStrbuf(work->wordSet, 1, MoveTutor_GetReplacedMove(work));
         break;
-    case MSG_FORGOT:
+    case MESSAGE_FORGOT:
         loadPokemonNicknameToStrbuf(work->wordSet, 0, work->param->pkm);
         loadMoveNameToStrbuf(work->wordSet, 1, MoveTutor_GetCursorMove(work));
         break;
-    case MSG_GIVE_UP:
+    case MESSAGE_GIVE_UP:
         loadMoveNameToStrbuf(work->wordSet, 1, MoveTutor_GetCursorMove(work));
         break;
-    case MSG_NOT_LEARNED:
+    case MESSAGE_NOT_LEARNED:
         loadPokemonNicknameToStrbuf(work->wordSet, 0, work->param->pkm);
         loadMoveNameToStrbuf(work->wordSet, 1, MoveTutor_GetCursorMove(work));
         break;
-    case MSG_PAID:
+    case MESSAGE_PAID:
         copyVarForText(work->wordSet, 2, work->param->playerInfo);
         break;
-    case MSG_FORGET_CONFIRM:
+    case MESSAGE_FORGET_CONFIRM:
         loadMoveNameToStrbuf(work->wordSet, 0, MoveTutor_GetReplacedMove(work));
         break;
     }
@@ -1308,66 +1308,66 @@ static u8 MoveTutor_CountKnownMoves(MoveTutorWork *work) {
 }
 
 static u32 MoveTutor_LearnYes(MoveTutorWork *work) {
-    MoveTutor_PrintMessage(work, MSG_LEARNED);
+    MoveTutor_PrintMessage(work, MESSAGE_LEARNED);
     work->param->slot = MoveTutor_CountKnownMoves(work);
-    work->nextSeq = SEQ_SET_MOVE;
+    work->nextSeq = SEQUENCE_SET_MOVE;
     return SEQ_MESSAGE;
 }
 
-static u32 MoveTutor_LearnNo(MoveTutorWork *work) {
+static u32 MoveTutor_LearnNumber(MoveTutorWork *work) {
     MoveTutor_ClearMessage(work);
     return SEQ_SELECT;
 }
 
 static u32 MoveTutor_QuitYes(MoveTutorWork *work) {
     work->param->status = MOVE_REMINDER_STATUS_CANCELLED;
-    return SEQ_FADE_OUT;
+    return SEQUENCE_FADE_OUT;
 }
 
-static u32 MoveTutor_QuitNo(MoveTutorWork *work) {
+static u32 MoveTutor_QuitNumber(MoveTutorWork *work) {
     MoveTutor_ClearMessage(work);
     return SEQ_SELECT;
 }
 
 static u32 MoveTutor_ReplaceYes(MoveTutorWork *work) {
-    work->nextSeq = SEQ_STATUS_FADE_OUT;
-    return SEQ_FADE_WAIT;
+    work->nextSeq = SEQUENCE_STATUS_FADE_OUT;
+    return SEQUENCE_FADE_WAIT;
 }
 
-static u32 MoveTutor_ReplaceNo(MoveTutorWork *work) {
-    MoveTutor_PrintMessage(work, MSG_GIVE_UP);
+static u32 MoveTutor_ReplaceNumber(MoveTutorWork *work) {
+    MoveTutor_PrintMessage(work, MESSAGE_GIVE_UP);
     work->yesNo = YES_NO_GIVE_UP;
-    work->nextSeq = SEQ_YES_NO_INIT;
+    work->nextSeq = SEQUENCE_YES_NO_INIT;
     return SEQ_MESSAGE;
 }
 
 static u32 MoveTutor_GiveUpYes(MoveTutorWork *work) {
-    MoveTutor_PrintMessage(work, MSG_NOT_LEARNED);
-    work->nextSeq = SEQ_FADE_OUT;
+    MoveTutor_PrintMessage(work, MESSAGE_NOT_LEARNED);
+    work->nextSeq = SEQUENCE_FADE_OUT;
     work->param->status = MOVE_REMINDER_STATUS_CANCELLED;
     return SEQ_MESSAGE;
 }
 
-static u32 MoveTutor_GiveUpNo(MoveTutorWork *work) {
-    MoveTutor_PrintMessage(work, MSG_REPLACE);
+static u32 MoveTutor_GiveUpNumber(MoveTutorWork *work) {
+    MoveTutor_PrintMessage(work, MESSAGE_REPLACE);
     work->yesNo = YES_NO_REPLACE;
-    work->nextSeq = SEQ_YES_NO_INIT;
+    work->nextSeq = SEQUENCE_YES_NO_INIT;
     return SEQ_MESSAGE;
 }
 
 static u32 MoveTutor_ForgetYes(MoveTutorWork *work) {
-    MoveTutor_PrintMessage(work, MSG_FORGET);
-    work->nextSeq = SEQ_FORGOT;
+    MoveTutor_PrintMessage(work, MESSAGE_FORGET);
+    work->nextSeq = SEQUENCE_FORGOT;
     return SEQ_MESSAGE;
 }
 
-static u32 MoveTutor_ForgetNo(MoveTutorWork *work) {
-    work->nextSeq = SEQ_STATUS_FADE_OUT;
-    return SEQ_FADE_WAIT;
+static u32 MoveTutor_ForgetNumber(MoveTutorWork *work) {
+    work->nextSeq = SEQUENCE_STATUS_FADE_OUT;
+    return SEQUENCE_FADE_WAIT;
 }
 
-static void MoveTutor_InitActorSys(MoveTutorWork *work) {
-    ClActSys_Create(&sMoveTutorActorSysSetup, &sMoveTutorVRAMConfig, HEAPID_MOVE_TUTOR);
+static void MoveTutor_InitActorSystem(MoveTutorWork *work) {
+    ClActSys_Create(&sMoveTutorActorSystemSetup, &sMoveTutorVRAMConfig, HEAPID_MOVE_TUTOR);
     work->unit = ClActUnit_Create(ACTOR_COUNT, 0, HEAPID_MOVE_TUTOR);
     ClActUnit_UseSystemRenderer(work->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
@@ -1387,7 +1387,7 @@ static void MoveTutor_FreeActors(MoveTutorWork *work) {
 
 static void MoveTutor_LoadActorResources(MoveTutorWork *work, ArcTool *arc) {
     ArcTool *commonArc;
-    ArcTool *pokeArc;
+    ArcTool *pokemonArc;
     BoxPkm *boxPkm;
     BOOL wasEncrypted;
     u32 i;
@@ -1418,17 +1418,17 @@ static void MoveTutor_LoadActorResources(MoveTutorWork *work, ArcTool *arc) {
     work->cellAnims[4] = ClActSys_LoadCellAnims(arc, 27, 28, HEAPID_MOVE_TUTOR);
     GFL_ArcToolFree(commonArc);
 
-    pokeArc = MakePokeGraArcHandle(HEAPID_MOVE_TUTOR);
+    pokemonArc = MakePokeGraArcHandle(HEAPID_MOVE_TUTOR);
     boxPkm = PokeParty_GetBoxPkm(work->param->pkm);
     wasEncrypted = PML_PkmDecrypt(boxPkm);
     work->chars[8] =
-        PokeGra_LoadClActCharsByBoxData(pokeArc, boxPkm, POKEGRA_DIR_FRONT, CLACT_VRAM_MAIN, HEAPID_MOVE_TUTOR);
-    work->palettes[4] = PokeGra_LoadClActPaletteByBoxData(pokeArc, boxPkm, POKEGRA_DIR_FRONT, CLACT_VRAM_MAIN, 4 * 0x20,
-                                                          HEAPID_MOVE_TUTOR);
+        PokeGra_LoadClActCharsByBoxData(pokemonArc, boxPkm, POKEGRA_DIR_FRONT, CLACT_VRAM_MAIN, HEAPID_MOVE_TUTOR);
+    work->palettes[4] = PokeGra_LoadClActPaletteByBoxData(pokemonArc, boxPkm, POKEGRA_DIR_FRONT, CLACT_VRAM_MAIN,
+                                                          4 * 0x20, HEAPID_MOVE_TUTOR);
     work->cellAnims[5] =
         PokeGra_LoadClActCellAnimsByBoxData(boxPkm, POKEGRA_DIR_FRONT, 1, CLACT_VRAM_MAIN, HEAPID_MOVE_TUTOR);
     PML_PkmReEncrypt(boxPkm, wasEncrypted);
-    GFL_ArcToolFree(pokeArc);
+    GFL_ArcToolFree(pokemonArc);
 }
 
 static void MoveTutor_ReplaceChars(ArcTool *arc, u32 chars, u32 fileId, BOOL compressed, HeapID heapId) {
@@ -1506,7 +1506,7 @@ static void MoveTutor_InitActors(MoveTutorWork *work, ArcTool *arc) {
     u32 i;
     ClActorSetup setup;
 
-    MoveTutor_InitActorSys(work);
+    MoveTutor_InitActorSystem(work);
     MoveTutor_LoadActorResources(work, arc);
     work->commonArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_MOVE_TUTOR);
     for (i = 0; i < ACTOR_COUNT; i++) {
@@ -1535,8 +1535,8 @@ static void MoveTutor_SetCursorActor(MoveTutorWork *work, u8 pos, u32 unused) {
         actorPos.y = pos * 24 + 84;
         ClActor_SetSurfacePos(work->actors[ACTOR_CURSOR], &actorPos, CLACT_SURFACE_SUB);
         ClActor_SetAnimTime(work->actors[ACTOR_CURSOR], 0);
-    } else if (pos < POS_RETURN) {
-        actorPos.x = (pos - POS_ARROW_DOWN) * 40;
+    } else if (pos < POSITION_RETURN) {
+        actorPos.x = (pos - POSITION_ARROW_DOWN) * 40;
         actorPos.y = 168;
         ClActor_SetSurfacePos(work->actors[ACTOR_CURSOR], &actorPos, CLACT_SURFACE_SUB);
         ClActor_SetAnimTime(work->actors[ACTOR_CURSOR], 1);
@@ -1548,14 +1548,14 @@ static void MoveTutor_SetCursorActor(MoveTutorWork *work, u8 pos, u32 unused) {
     }
 }
 
-static u32 MoveTutor_SeqStatusFadeOut(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceStatusFadeOut(MoveTutorWork *work) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, HEAPID_MOVE_TUTOR);
-    work->nextSeq = SEQ_STATUS_CALL;
-    return SEQ_FADE_WAIT;
+    work->nextSeq = SEQUENCE_STATUS_CALL;
+    return SEQUENCE_FADE_WAIT;
 }
 
 // Ends the screen's graphics and runs the summary screen to pick the move to forget
-static u32 MoveTutor_SeqStatusCall(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceStatusCall(MoveTutorWork *work) {
     MoveTutor_FreeScreen(work);
     work->status.party = work->param->pkm;
     work->status.trainerData = work->param->trainerData;
@@ -1568,10 +1568,10 @@ static u32 MoveTutor_SeqStatusCall(MoveTutorWork *work) {
     work->status.page = PSTATUS_PAGE_INFO;
     work->status.isNationalDex = FALSE;
     GSYS_QueueProc(work->param->gsys, OVERLAY_PSTATUS, &PSTATUS_PROC_FUNCTIONS, &work->status);
-    return SEQ_STATUS_RETURN;
+    return SEQUENCE_STATUS_RETURN;
 }
 
-static u32 MoveTutor_SeqStatusReturn(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceStatusReturn(MoveTutorWork *work) {
     MoveTutor_InitScreen(work);
     MoveTutor_SetCursorActor(work, work->param->cursorPos, 3);
     GFL_NetSetIconScreen(TRUE, HEAPID_MOVE_TUTOR);
@@ -1580,8 +1580,8 @@ static u32 MoveTutor_SeqStatusReturn(MoveTutorWork *work) {
     } else {
         work->param->slot = 4;
     }
-    work->nextSeq = SEQ_STATUS_RESULT;
-    return SEQ_FADE_WAIT;
+    work->nextSeq = SEQUENCE_STATUS_RESULT;
+    return SEQUENCE_FADE_WAIT;
 }
 
 // The list's rows, the arrows, the return icon and the two buttons
@@ -1611,7 +1611,7 @@ static const CursorMoveCallbacks sMoveTutorCursorCallbacks = {
 static void MoveTutor_InitCursor(MoveTutorWork *work) {
     work->cursor =
         CursorMove_Create(sMoveTutorCursorData, &sMoveTutorCursorCallbacks, work, TRUE, 0, HEAPID_MOVE_TUTOR);
-    CursorMove_DisablePos(work->cursor, POS_QUIT);
+    CursorMove_DisablePos(work->cursor, POSITION_QUIT);
     MoveTutor_UpdateArrowPositions(work);
 }
 
@@ -1635,7 +1635,7 @@ static void MoveTutor_CursorMove(void *data, int pos, int prevPos) {
         } else {
             MoveTutor_DrawMoveInfo(work, NO_MOVE);
         }
-    } else if (pos == POS_RETURN) {
+    } else if (pos == POSITION_RETURN) {
         if (prevPos == LIST_ROWS - 1 && work->param->scroll + LIST_ROWS < work->moveCount) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             pos = 3;
@@ -1679,7 +1679,7 @@ static void MoveTutor_CursorTouch(void *data, int pos, int prevPos) {
             MoveTutor_ShowButtons(work, FALSE);
             MoveTutor_DrawMoveInfo(work, NO_MOVE);
         }
-    } else if (pos == POS_ARROW_DOWN) {
+    } else if (pos == POSITION_ARROW_DOWN) {
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         pos = work->param->cursorPos;
         work->param->scroll++;
@@ -1689,7 +1689,7 @@ static void MoveTutor_CursorTouch(void *data, int pos, int prevPos) {
         MoveTutor_UpdateArrowPositions(work);
         MoveTutor_AnimateArrows(work, 1);
         CursorMove_SetPos(work->cursor, pos);
-    } else if (pos == POS_ARROW_UP) {
+    } else if (pos == POSITION_ARROW_UP) {
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         pos = work->param->cursorPos;
         work->param->scroll--;
@@ -1699,16 +1699,16 @@ static void MoveTutor_CursorTouch(void *data, int pos, int prevPos) {
         MoveTutor_UpdateArrowPositions(work);
         MoveTutor_AnimateArrows(work, -1);
         CursorMove_SetPos(work->cursor, pos);
-    } else if (pos == POS_RETURN) {
-        if (work->prevPos != POS_RETURN) {
+    } else if (pos == POSITION_RETURN) {
+        if (work->prevPos != POSITION_RETURN) {
             pos = work->param->cursorPos;
             CursorMove_SetPos(work->cursor, pos);
         }
-    } else if (pos == POS_TEACH) {
+    } else if (pos == POSITION_TEACH) {
         pos = work->param->cursorPos;
         CursorMove_SetPos(work->cursor, pos);
-    } else if (pos == POS_QUIT) {
-        if (work->prevPos != POS_RETURN) {
+    } else if (pos == POSITION_QUIT) {
+        if (work->prevPos != POSITION_RETURN) {
             pos = work->param->cursorPos;
             CursorMove_SetPos(work->cursor, pos);
         }
@@ -1724,7 +1724,7 @@ static void MoveTutor_ShowButtons(MoveTutorWork *work, BOOL show) {
                 AppTaskMenuWin_Create(work->menuRes, &work->buttonItems[BUTTON_TEACH], 13, 21, 9, HEAPID_MOVE_TUTOR);
             work->buttons[BUTTON_QUIT] =
                 AppTaskMenuWin_Create(work->menuRes, &work->buttonItems[BUTTON_QUIT], 22, 21, 9, HEAPID_MOVE_TUTOR);
-            CursorMove_EnablePos(work->cursor, POS_QUIT);
+            CursorMove_EnablePos(work->cursor, POSITION_QUIT);
             work->buttonsShown = TRUE;
         }
     } else {
@@ -1735,7 +1735,7 @@ static void MoveTutor_ShowButtons(MoveTutorWork *work, BOOL show) {
             work->buttons[BUTTON_TEACH] = NULL;
             work->buttons[BUTTON_QUIT] = NULL;
         }
-        CursorMove_DisablePos(work->cursor, POS_QUIT);
+        CursorMove_DisablePos(work->cursor, POSITION_QUIT);
         work->buttonsShown = FALSE;
     }
 }
@@ -1750,19 +1750,19 @@ static BOOL MoveTutor_AreButtonsShown(MoveTutorWork *work) {
 // Lets the cursor onto the arrows that can scroll the list
 static void MoveTutor_UpdateArrowPositions(MoveTutorWork *work) {
     if (work->moveCount < LIST_ROWS) {
-        CursorMove_DisablePos(work->cursor, POS_ARROW_DOWN);
-        CursorMove_DisablePos(work->cursor, POS_ARROW_UP);
+        CursorMove_DisablePos(work->cursor, POSITION_ARROW_DOWN);
+        CursorMove_DisablePos(work->cursor, POSITION_ARROW_UP);
         return;
     }
     if (work->param->scroll == 0) {
-        CursorMove_DisablePos(work->cursor, POS_ARROW_UP);
+        CursorMove_DisablePos(work->cursor, POSITION_ARROW_UP);
     } else {
-        CursorMove_EnablePos(work->cursor, POS_ARROW_UP);
+        CursorMove_EnablePos(work->cursor, POSITION_ARROW_UP);
     }
     if (work->param->scroll + LIST_ROWS >= work->moveCount) {
-        CursorMove_DisablePos(work->cursor, POS_ARROW_DOWN);
+        CursorMove_DisablePos(work->cursor, POSITION_ARROW_DOWN);
     } else {
-        CursorMove_EnablePos(work->cursor, POS_ARROW_DOWN);
+        CursorMove_EnablePos(work->cursor, POSITION_ARROW_DOWN);
     }
 }
 
@@ -1808,7 +1808,7 @@ static u32 MoveTutor_DecideActor(MoveTutorWork *work, u16 seq) {
     decide->index = ACTOR_RETURN;
     decide->seq = seq;
     ClActor_SetSequence(work->actors[ACTOR_RETURN], 9);
-    return SEQ_DECIDE_WAIT;
+    return SEQUENCE_DECIDE_WAIT;
 }
 
 static u32 MoveTutor_DecideTeach(MoveTutorWork *work, u16 seq) {
@@ -1818,7 +1818,7 @@ static u32 MoveTutor_DecideTeach(MoveTutorWork *work, u16 seq) {
     decide->index = BUTTON_TEACH;
     decide->seq = seq;
     AppTaskMenuWin_SetFlashing(work->buttons[decide->index], TRUE);
-    return SEQ_DECIDE_WAIT;
+    return SEQUENCE_DECIDE_WAIT;
 }
 
 static u32 MoveTutor_DecideQuit(MoveTutorWork *work, u16 seq) {
@@ -1828,10 +1828,10 @@ static u32 MoveTutor_DecideQuit(MoveTutorWork *work, u16 seq) {
     decide->index = BUTTON_QUIT;
     decide->seq = seq;
     AppTaskMenuWin_SetFlashing(work->buttons[decide->index], TRUE);
-    return SEQ_DECIDE_WAIT;
+    return SEQUENCE_DECIDE_WAIT;
 }
 
-static u32 MoveTutor_SeqDecideWait(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceDecideWait(MoveTutorWork *work) {
     MoveTutorDecide *decide = &work->decide;
 
     if (decide->type == DECIDE_ACTOR) {
@@ -1844,28 +1844,28 @@ static u32 MoveTutor_SeqDecideWait(MoveTutorWork *work) {
             return decide->seq;
         }
     }
-    return SEQ_DECIDE_WAIT;
+    return SEQUENCE_DECIDE_WAIT;
 }
 
-static u32 MoveTutor_SeqQuit(MoveTutorWork *work) {
-    MoveTutor_PrintMessage(work, MSG_QUIT);
+static u32 MoveTutor_SequenceQuit(MoveTutorWork *work) {
+    MoveTutor_PrintMessage(work, MESSAGE_QUIT);
     work->yesNo = YES_NO_QUIT;
-    work->nextSeq = SEQ_YES_NO_INIT;
+    work->nextSeq = SEQUENCE_YES_NO_INIT;
     return SEQ_MESSAGE;
 }
 
-static u32 MoveTutor_SeqMoveChosen(MoveTutorWork *work) {
+static u32 MoveTutor_SequenceMoveChosen(MoveTutorWork *work) {
     u8 yesNo;
 
     if (MoveTutor_CountKnownMoves(work) < 4) {
-        MoveTutor_PrintMessage(work, MSG_LEARN);
+        MoveTutor_PrintMessage(work, MESSAGE_LEARN);
         yesNo = YES_NO_LEARN;
     } else {
-        MoveTutor_PrintMessage(work, MSG_REPLACE);
+        MoveTutor_PrintMessage(work, MESSAGE_REPLACE);
         yesNo = YES_NO_REPLACE;
     }
     work->yesNo = yesNo;
-    work->nextSeq = SEQ_YES_NO_INIT;
+    work->nextSeq = SEQUENCE_YES_NO_INIT;
     return SEQ_MESSAGE;
 }
 

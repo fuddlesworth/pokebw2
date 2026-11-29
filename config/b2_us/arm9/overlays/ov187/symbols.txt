@@ -11,10 +11,10 @@ MedalInfoViewer_Delete kind:function(thumb,size=0x20) addr:0x021e9034
 MedalInfoViewer_HandleInput kind:function(thumb,size=0xd8) addr:0x021e9054
 MedalInfoViewer_ExitToField kind:function(thumb,size=0x2c) addr:0x021e912c
 MedalInfoViewer_Back kind:function(thumb,size=0x2c) addr:0x021e9158
-MedalInfoViewer_Prev kind:function(thumb,size=0x44) addr:0x021e9184
+MedalInfoViewer_Previous kind:function(thumb,size=0x44) addr:0x021e9184
 MedalInfoViewer_Next kind:function(thumb,size=0x44) addr:0x021e91c8
 MedalInfoViewer_ShowNext kind:function(thumb,size=0x28) addr:0x021e920c
-MedalInfoViewer_ShowPrev kind:function(thumb,size=0x28) addr:0x021e9234
+MedalInfoViewer_ShowPrevious kind:function(thumb,size=0x28) addr:0x021e9234
 MedalInfoViewer_ChangeEntry kind:function(thumb,size=0x14e) addr:0x021e925c
 MedalInfoViewer_SetEntry kind:function(thumb,size=0xe) addr:0x021e93ac
 MedalInfoViewer_SetState kind:function(thumb,size=0x8) addr:0x021e93bc
@@ -32,8 +32,8 @@ MedalInfoViewer_PrintQueueInit kind:function(thumb,size=0xe) addr:0x021e97d0
 MedalInfoViewer_PrintQueueExit kind:function(thumb,size=0x12) addr:0x021e97e0
 MedalInfoViewer_PrintMedal kind:function(thumb,size=0x2bc) addr:0x021e97f4
 MedalInfoViewer_PrintNoMedal kind:function(thumb,size=0x18a) addr:0x021e9ab0
-MedalInfoViewer_ClActInit kind:function(thumb,size=0x278) addr:0x021e9c3c
-MedalInfoViewer_ClActExit kind:function(thumb,size=0x4e) addr:0x021e9eb4
+MedalInfoViewer_CellActorInit kind:function(thumb,size=0x278) addr:0x021e9c3c
+MedalInfoViewer_CellActorExit kind:function(thumb,size=0x4e) addr:0x021e9eb4
 MedalInfoViewer_VBlank kind:function(thumb,size=0x8) addr:0x021e9f04
 sMedalInfoLCDConfig kind:data(any) addr:0x021e9f0c
 sMedalInfoTouchRects kind:data(any) addr:0x021e9f1c

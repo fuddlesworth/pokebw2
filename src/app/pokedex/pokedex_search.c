@@ -30,7 +30,7 @@ static BOOL PokedexSearch_ProcInit(GameProc *proc, u32 *state, void *param, void
 }
 
 static BOOL PokedexSearch_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    if (PokedexSearchSeq_Main(work) == FALSE) {
+    if (PokedexSearchSequence_Main(work) == FALSE) {
         return TRUE;
     }
     return FALSE;

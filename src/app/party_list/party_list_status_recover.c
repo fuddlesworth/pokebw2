@@ -18,13 +18,13 @@ enum {
     HP_RESTORE_ALL = 255,
 };
 
-static BOOL StatusRcv_PPUp(PartyPkm *pkm, u32 slot, u32 count);
-static void StatusRcv_RestoreHp(PartyPkm *pkm, u32 hp, u32 maxHp, u32 amount);
-static s32 StatusRcv_AddEffort(s32 effort, s32 total, s32 add, s32 noLimit);
-static BOOL StatusRcv_CanChangeFriendship(PartyPkm *pkm, ItemData *data);
-static BOOL StatusRcv_ChangeFriendship(PartyPkm *pkm, s32 friendship, s32 add, u16 item, u16 zoneId, u32 heapId);
+static BOOL StatusRecover_PPUp(PartyPkm *pkm, u32 slot, u32 count);
+static void StatusRecover_RestoreHp(PartyPkm *pkm, u32 hp, u32 maxHp, u32 amount);
+static s32 StatusRecover_AddEffort(s32 effort, s32 total, s32 add, s32 noLimit);
+static BOOL StatusRecover_CanChangeFriendship(PartyPkm *pkm, ItemData *data);
+static BOOL StatusRecover_ChangeFriendship(PartyPkm *pkm, s32 friendship, s32 add, u16 item, u16 zoneId, u32 heapId);
 
-BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
+BOOL StatusRecover_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
     void *data;
     u32 status;
     u32 hp;
@@ -32,8 +32,8 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
     s32 atkEffort;
     s32 defEffort;
     s32 speedEffort;
-    s32 spAtkEffort;
-    s32 spDefEffort;
+    s32 specialAtkEffort;
+    s32 specialDefEffort;
     s32 hpEffort;
     s32 noLimit;
     s32 effort;
@@ -108,15 +108,15 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
     atkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 1, NULL);
     defEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 2, NULL);
     speedEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 3, NULL);
-    spAtkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 4, NULL);
-    spDefEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 5, NULL);
+    specialAtkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 4, NULL);
+    specialDefEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 5, NULL);
     noLimit = PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_UP_1);
 
     if (PML_ItemGetParam(data, ITEM_PARAM_HP_EV_UP) != 0) {
         effort = PML_ItemGetParam(data, ITEM_PARAM_HP_EV);
         if (effort > 0 && PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_SHEDINJA) {
             if ((hpEffort < 100 || noLimit != 0) && hpEffort < 255 &&
-                hpEffort + atkEffort + defEffort + speedEffort + spAtkEffort + spDefEffort < 510) {
+                hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort < 510) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -125,7 +125,7 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
-            if (StatusRcv_CanChangeFriendship(pkm, data) == TRUE) {
+            if (StatusRecover_CanChangeFriendship(pkm, data) == TRUE) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -135,7 +135,7 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
         effort = PML_ItemGetParam(data, ITEM_PARAM_ATTACK_EV);
         if (effort > 0) {
             if ((atkEffort < 100 || noLimit != 0) && atkEffort < 255 &&
-                hpEffort + atkEffort + defEffort + speedEffort + spAtkEffort + spDefEffort < 510) {
+                hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort < 510) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -144,7 +144,7 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
-            if (StatusRcv_CanChangeFriendship(pkm, data) == TRUE) {
+            if (StatusRecover_CanChangeFriendship(pkm, data) == TRUE) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -154,7 +154,7 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
         effort = PML_ItemGetParam(data, ITEM_PARAM_DEFENSE_EV);
         if (effort > 0) {
             if ((defEffort < 100 || noLimit != 0) && defEffort < 255 &&
-                hpEffort + atkEffort + defEffort + speedEffort + spAtkEffort + spDefEffort < 510) {
+                hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort < 510) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -163,7 +163,7 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
-            if (StatusRcv_CanChangeFriendship(pkm, data) == TRUE) {
+            if (StatusRecover_CanChangeFriendship(pkm, data) == TRUE) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -173,7 +173,7 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
         effort = PML_ItemGetParam(data, ITEM_PARAM_SPEED_EV);
         if (effort > 0) {
             if ((speedEffort < 100 || noLimit != 0) && speedEffort < 255 &&
-                hpEffort + atkEffort + defEffort + speedEffort + spAtkEffort + spDefEffort < 510) {
+                hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort < 510) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -182,7 +182,7 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
-            if (StatusRcv_CanChangeFriendship(pkm, data) == TRUE) {
+            if (StatusRecover_CanChangeFriendship(pkm, data) == TRUE) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -191,17 +191,17 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
     if (PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_EV_UP) != 0) {
         effort = PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_EV);
         if (effort > 0) {
-            if ((spAtkEffort < 100 || noLimit != 0) && spAtkEffort < 255 &&
-                hpEffort + atkEffort + defEffort + speedEffort + spAtkEffort + spDefEffort < 510) {
+            if ((specialAtkEffort < 100 || noLimit != 0) && specialAtkEffort < 255 &&
+                hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort < 510) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
         } else if (effort < 0) {
-            if (spAtkEffort > 0) {
+            if (specialAtkEffort > 0) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
-            if (StatusRcv_CanChangeFriendship(pkm, data) == TRUE) {
+            if (StatusRecover_CanChangeFriendship(pkm, data) == TRUE) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -210,17 +210,17 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
     if (PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_EV_UP) != 0) {
         effort = PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_EV);
         if (effort > 0) {
-            if ((spDefEffort < 100 || noLimit != 0) && spDefEffort < 255 &&
-                hpEffort + atkEffort + defEffort + speedEffort + spAtkEffort + spDefEffort < 510) {
+            if ((specialDefEffort < 100 || noLimit != 0) && specialDefEffort < 255 &&
+                hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort < 510) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
         } else if (effort < 0) {
-            if (spDefEffort > 0) {
+            if (specialDefEffort > 0) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
-            if (StatusRcv_CanChangeFriendship(pkm, data) == TRUE) {
+            if (StatusRecover_CanChangeFriendship(pkm, data) == TRUE) {
                 GFL_HeapFree(data);
                 return TRUE;
             }
@@ -231,14 +231,14 @@ BOOL StatusRcv_CanUseItem(PartyPkm *pkm, u16 item, u16 pos, u32 heapId) {
     return FALSE;
 }
 
-BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId) {
+BOOL StatusRecover_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId) {
     void *data;
     BOOL changed = FALSE;
     BOOL hasEffect;
     u32 status;
     u32 newStatus;
-    s32 spAtkEffort;
-    s32 spDefEffort;
+    s32 specialAtkEffort;
+    s32 specialDefEffort;
     s32 noLimit;
     s32 add;
     s32 hpEffort;
@@ -291,13 +291,13 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
     if ((PML_ItemGetParam(data, ITEM_PARAM_REVIVE) != 0 || PML_ItemGetParam(data, ITEM_PARAM_REVIVE_ALL) != 0) &&
         PML_ItemGetParam(data, ITEM_PARAM_LEVEL_UP) == 0) {
         if (hp == 0) {
-            StatusRcv_RestoreHp(pkm, hp, maxHp, PML_ItemGetParam(data, ITEM_PARAM_HP_RESTORE_AMOUNT));
+            StatusRecover_RestoreHp(pkm, hp, maxHp, PML_ItemGetParam(data, ITEM_PARAM_HP_RESTORE_AMOUNT));
             changed = TRUE;
         }
         hasEffect = TRUE;
     } else if (PML_ItemGetParam(data, ITEM_PARAM_HP_RESTORE) != 0) {
         if (hp < maxHp) {
-            StatusRcv_RestoreHp(pkm, hp, maxHp, PML_ItemGetParam(data, ITEM_PARAM_HP_RESTORE_AMOUNT));
+            StatusRecover_RestoreHp(pkm, hp, maxHp, PML_ItemGetParam(data, ITEM_PARAM_HP_RESTORE_AMOUNT));
             changed = TRUE;
         }
         hasEffect = TRUE;
@@ -314,7 +314,7 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
             if (hp == 0) {
                 u32 newMaxHp = PokeParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
 
-                StatusRcv_RestoreHp(pkm, hp, newMaxHp, newMaxHp - maxHp);
+                StatusRecover_RestoreHp(pkm, hp, newMaxHp, newMaxHp - maxHp);
             }
             changed = TRUE;
         }
@@ -326,12 +326,12 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
     }
 
     if (PML_ItemGetParam(data, ITEM_PARAM_PP_UP) != 0) {
-        if (StatusRcv_PPUp(pkm, pos, 1) == TRUE) {
+        if (StatusRecover_PPUp(pkm, pos, 1) == TRUE) {
             changed = TRUE;
         }
         hasEffect = TRUE;
     } else if (PML_ItemGetParam(data, ITEM_PARAM_PP_MAX) != 0) {
-        if (StatusRcv_PPUp(pkm, pos, 3) == TRUE) {
+        if (StatusRecover_PPUp(pkm, pos, 3) == TRUE) {
             changed = TRUE;
         }
         hasEffect = TRUE;
@@ -355,8 +355,8 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
     atkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 1, NULL);
     defEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 2, NULL);
     speedEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 3, NULL);
-    spAtkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 4, NULL);
-    spDefEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 5, NULL);
+    specialAtkEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 4, NULL);
+    specialDefEffort = PokeParty_GetParam(pkm, PKM_PARAM_EV_HP + 5, NULL);
     noLimit = PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_UP_1);
 
     if (PML_ItemGetParam(data, ITEM_PARAM_HP_EV_UP) != 0) {
@@ -365,8 +365,8 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
             GFL_HeapFree(data);
             return FALSE;
         }
-        effort = StatusRcv_AddEffort(hpEffort, atkEffort + defEffort + speedEffort + spAtkEffort + spDefEffort, add,
-                                     noLimit);
+        effort = StatusRecover_AddEffort(
+            hpEffort, atkEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort, add, noLimit);
         if (effort != -1) {
             hpEffort = effort;
             PokeParty_SetParam(pkm, PKM_PARAM_EV_HP, hpEffort);
@@ -379,8 +379,8 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
     }
     if (PML_ItemGetParam(data, ITEM_PARAM_ATTACK_EV_UP) != 0) {
         add = PML_ItemGetParam(data, ITEM_PARAM_ATTACK_EV);
-        effort = StatusRcv_AddEffort(atkEffort, hpEffort + defEffort + speedEffort + spAtkEffort + spDefEffort, add,
-                                     noLimit);
+        effort = StatusRecover_AddEffort(
+            atkEffort, hpEffort + defEffort + speedEffort + specialAtkEffort + specialDefEffort, add, noLimit);
 
         if (effort != -1) {
             atkEffort = effort;
@@ -394,8 +394,8 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
     }
     if (PML_ItemGetParam(data, ITEM_PARAM_DEFENSE_EV_UP) != 0) {
         add = PML_ItemGetParam(data, ITEM_PARAM_DEFENSE_EV);
-        effort = StatusRcv_AddEffort(defEffort, hpEffort + atkEffort + speedEffort + spAtkEffort + spDefEffort, add,
-                                     noLimit);
+        effort = StatusRecover_AddEffort(
+            defEffort, hpEffort + atkEffort + speedEffort + specialAtkEffort + specialDefEffort, add, noLimit);
 
         if (effort != -1) {
             defEffort = effort;
@@ -409,8 +409,8 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
     }
     if (PML_ItemGetParam(data, ITEM_PARAM_SPEED_EV_UP) != 0) {
         add = PML_ItemGetParam(data, ITEM_PARAM_SPEED_EV);
-        effort = StatusRcv_AddEffort(speedEffort, hpEffort + atkEffort + defEffort + spAtkEffort + spDefEffort, add,
-                                     noLimit);
+        effort = StatusRecover_AddEffort(
+            speedEffort, hpEffort + atkEffort + defEffort + specialAtkEffort + specialDefEffort, add, noLimit);
 
         if (effort != -1) {
             speedEffort = effort;
@@ -424,12 +424,12 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
     }
     if (PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_EV_UP) != 0) {
         add = PML_ItemGetParam(data, ITEM_PARAM_SP_ATTACK_EV);
-        effort = StatusRcv_AddEffort(spAtkEffort, hpEffort + atkEffort + defEffort + speedEffort + spDefEffort, add,
-                                     noLimit);
+        effort = StatusRecover_AddEffort(
+            specialAtkEffort, hpEffort + atkEffort + defEffort + speedEffort + specialDefEffort, add, noLimit);
 
         if (effort != -1) {
-            spAtkEffort = effort;
-            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 4, spAtkEffort);
+            specialAtkEffort = effort;
+            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 4, specialAtkEffort);
             PokeParty_RecalcStats(pkm);
             changed = TRUE;
         }
@@ -439,12 +439,12 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
     }
     if (PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_EV_UP) != 0) {
         add = PML_ItemGetParam(data, ITEM_PARAM_SP_DEFENSE_EV);
-        effort = StatusRcv_AddEffort(spDefEffort, hpEffort + atkEffort + defEffort + speedEffort + spAtkEffort, add,
-                                     noLimit);
+        effort = StatusRecover_AddEffort(
+            specialDefEffort, hpEffort + atkEffort + defEffort + speedEffort + specialAtkEffort, add, noLimit);
 
         if (effort != -1) {
-            spDefEffort = effort;
-            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 5, spDefEffort);
+            specialDefEffort = effort;
+            PokeParty_SetParam(pkm, PKM_PARAM_EV_HP + 5, specialDefEffort);
             PokeParty_RecalcStats(pkm);
             changed = TRUE;
         }
@@ -461,22 +461,22 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
     friendship = PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
     if (friendship < 100) {
         if (PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_UP_2) != 0) {
-            StatusRcv_ChangeFriendship(pkm, friendship, PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_1), item, zoneId,
-                                       heapId);
+            StatusRecover_ChangeFriendship(pkm, friendship, PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_1), item,
+                                           zoneId, heapId);
             GFL_HeapFree(data);
             return changed;
         }
     } else if (friendship >= 100 && friendship < 200) {
         if (PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_UP_3) != 0) {
-            StatusRcv_ChangeFriendship(pkm, friendship, PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_2), item, zoneId,
-                                       heapId);
+            StatusRecover_ChangeFriendship(pkm, friendship, PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_2), item,
+                                           zoneId, heapId);
             GFL_HeapFree(data);
             return changed;
         }
     } else if (friendship >= 200 && friendship <= 255) {
         if (PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_UP_4) != 0) {
-            StatusRcv_ChangeFriendship(pkm, friendship, PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_3), item, zoneId,
-                                       heapId);
+            StatusRecover_ChangeFriendship(pkm, friendship, PML_ItemGetParam(data, ITEM_PARAM_FRIENDSHIP_3), item,
+                                           zoneId, heapId);
             GFL_HeapFree(data);
             return changed;
         }
@@ -487,7 +487,7 @@ BOOL StatusRcv_UseItem(PartyPkm *pkm, u16 item, u16 pos, u16 zoneId, u32 heapId)
 }
 
 // Raises a move's PP Ups by count, up to 3, and its PP by as much as its maximum rose
-static BOOL StatusRcv_PPUp(PartyPkm *pkm, u32 slot, u32 count) {
+static BOOL StatusRecover_PPUp(PartyPkm *pkm, u32 slot, u32 count) {
     u8 ppUp;
     u8 pp;
     u16 move;
@@ -515,7 +515,7 @@ static BOOL StatusRcv_PPUp(PartyPkm *pkm, u32 slot, u32 count) {
 }
 
 // Restores amount HP, or all of it for 255, half for 254 and a quarter for 253
-static void StatusRcv_RestoreHp(PartyPkm *pkm, u32 hp, u32 maxHp, u32 amount) {
+static void StatusRecover_RestoreHp(PartyPkm *pkm, u32 hp, u32 maxHp, u32 amount) {
     if (maxHp == 1) {
         amount = 1;
     } else if (amount == HP_RESTORE_ALL) {
@@ -534,7 +534,7 @@ static void StatusRcv_RestoreHp(PartyPkm *pkm, u32 hp, u32 maxHp, u32 amount) {
 
 // The effort value after adding add, within 0 to 255, 100 unless noLimit is set, and 510 for all of them with the
 // others' total, or -1 if it can't change
-static s32 StatusRcv_AddEffort(s32 effort, s32 total, s32 add, s32 noLimit) {
+static s32 StatusRecover_AddEffort(s32 effort, s32 total, s32 add, s32 noLimit) {
     if (effort == 0 && add < 0) {
         return -1;
     }
@@ -560,7 +560,7 @@ static s32 StatusRcv_AddEffort(s32 effort, s32 total, s32 add, s32 noLimit) {
 }
 
 // Whether the item raises the Pokémon's friendship, by the amount for its range
-static BOOL StatusRcv_CanChangeFriendship(PartyPkm *pkm, ItemData *data) {
+static BOOL StatusRecover_CanChangeFriendship(PartyPkm *pkm, ItemData *data) {
     s32 friendship = PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
 
     if (friendship >= 255) {
@@ -590,7 +590,7 @@ static BOOL StatusRcv_CanChangeFriendship(PartyPkm *pkm, ItemData *data) {
     return FALSE;
 }
 
-static BOOL StatusRcv_ChangeFriendship(PartyPkm *pkm, s32 friendship, s32 add, u16 item, u16 zoneId, u32 heapId) {
+static BOOL StatusRecover_ChangeFriendship(PartyPkm *pkm, s32 friendship, s32 add, u16 item, u16 zoneId, u32 heapId) {
     if (friendship == 255 && add > 0) {
         return FALSE;
     }

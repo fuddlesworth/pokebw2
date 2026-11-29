@@ -42,7 +42,7 @@ typedef struct {
     StrBuf *strBuf;
     // The background color index
     u16 color;
-} MarineTubeBoardMsgWin;
+} MarineTubeBoardMessageWindow;
 
 // What prints a message a character at a time
 typedef struct {
@@ -58,15 +58,15 @@ typedef struct {
 extern const GameProcFunctions MARINE_TUBE_BOARD_PROC_FUNCTIONS;
 
 // marine_tube_board_message.c
-void MarineTubeBoardMsgWin_Init(MarineTubeBoardMsgWin *win, Font *font, MsgData *msgData, PrintQueue *printQueue,
-                                WordSet *wordSet, HeapID heapId);
-void MarineTubeBoardMsgWin_Free(MarineTubeBoardMsgWin *win);
+void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MsgData *msgData,
+                                       PrintQueue *printQueue, WordSet *wordSet, HeapID heapId);
+void MarineTubeBoardMessageWindow_Free(MarineTubeBoardMessageWindow *win);
 void MarineTubeBoardPrinter_Init(MarineTubeBoardPrinter *printer, HeapID heapId);
 void MarineTubeBoardPrinter_Free(MarineTubeBoardPrinter *printer);
-void MarineTubeBoardPrinter_Print(MarineTubeBoardPrinter *printer, MarineTubeBoardMsgWin *win, u32 messageId,
+void MarineTubeBoardPrinter_Print(MarineTubeBoardPrinter *printer, MarineTubeBoardMessageWindow *win, u32 messageId,
                                   HeapID heapId);
 // Returns TRUE once the message is all shown and the player has seen it
-BOOL MarineTubeBoardPrinter_Update(MarineTubeBoardPrinter *printer, MarineTubeBoardMsgWin *win);
+BOOL MarineTubeBoardPrinter_Update(MarineTubeBoardPrinter *printer, MarineTubeBoardMessageWindow *win);
 
 // marine_tube_board_graphic.c
 MarineTubeBoardGraphic *MarineTubeBoardGraphic_Create(u32 layout, HeapID heapId);

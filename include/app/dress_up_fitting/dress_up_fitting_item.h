@@ -14,7 +14,7 @@
 typedef struct {
     s32 x;
     s32 y;
-} DupFittingPoint;
+} DressUpFittingPoint;
 
 // A prop that the player owns, as the dressing room keeps it
 typedef struct {
@@ -26,27 +26,27 @@ typedef struct {
     BOOL used;
     // Whether the game flags it, which sorts it first
     BOOL isNew;
-} DupFittingItemEntry;
+} DressUpFittingItemEntry;
 
-typedef struct DupFittingItemNode DupFittingItemNode;
+typedef struct DressUpFittingItemNode DressUpFittingItemNode;
 
-struct DupFittingItemNode {
+struct DressUpFittingItemNode {
     u32 unk0;
     // The prop that it shows now, and the one that it will show when the drawing is next updated
-    DupFittingItemEntry *entry;
-    DupFittingItemEntry *nextEntry;
+    DressUpFittingItemEntry *entry;
+    DressUpFittingItemEntry *nextEntry;
     MusItemDraw *draw;
     // Where it is on the touch screen
-    DupFittingPoint pos;
+    DressUpFittingPoint pos;
     s32 scale;
     // How many frames it still moves for, when it goes back to the shelf
     u16 frames;
     // The position of the Pokémon that it is worn at, or 10 when it is not worn
     s32 equipPos;
     // Where it was before it moved
-    DupFittingPoint origin;
+    DressUpFittingPoint origin;
     s32 baseScale;
-    DupFittingItemNode *next;
+    DressUpFittingItemNode *next;
 };
 
 // A list of nodes, with the most that it holds
@@ -55,46 +55,47 @@ typedef struct {
     u16 unk2;
     u16 count;
     u16 max;
-    DupFittingItemNode *head;
-    DupFittingItemNode *tail;
-} DupFittingItemList;
+    DressUpFittingItemNode *head;
+    DressUpFittingItemNode *tail;
+} DressUpFittingItemList;
 
 // Creates a list that holds at most max nodes
-DupFittingItemList *DupFittingItemList_Create(HeapID heapId, u16 max);
-void DupFittingItemList_Free(DupFittingItemList *list);
+DressUpFittingItemList *DressUpFittingItemList_Create(HeapID heapId, u16 max);
+void DressUpFittingItemList_Free(DressUpFittingItemList *list);
 // Adds a node after the last one, or before the first one. Nothing happens when the list is full
-void DupFittingItemList_AddTail(DupFittingItemList *list, DupFittingItemNode *node);
-void DupFittingItemList_AddHead(DupFittingItemList *list, DupFittingItemNode *node);
-void DupFittingItemList_Remove(DupFittingItemList *list, DupFittingItemNode *node);
-DupFittingItemNode *DupFittingItemList_GetHead(DupFittingItemList *list);
-u16 DupFittingItemList_GetCount(DupFittingItemList *list);
-BOOL DupFittingItemList_IsFull(DupFittingItemList *list);
+void DressUpFittingItemList_AddTail(DressUpFittingItemList *list, DressUpFittingItemNode *node);
+void DressUpFittingItemList_AddHead(DressUpFittingItemList *list, DressUpFittingItemNode *node);
+void DressUpFittingItemList_Remove(DressUpFittingItemList *list, DressUpFittingItemNode *node);
+DressUpFittingItemNode *DressUpFittingItemList_GetHead(DressUpFittingItemList *list);
+u16 DressUpFittingItemList_GetCount(DressUpFittingItemList *list);
+BOOL DressUpFittingItemList_IsFull(DressUpFittingItemList *list);
 // Makes a node that shows an entry's prop at a position of the scene
-DupFittingItemNode *DupFittingItemNode_Create(HeapID heapId, MusItemDrawSys *sys, DupFittingItemEntry *entry,
-                                              const VecFx32 *pos);
-void DupFittingItemNode_Delete(DupFittingItemNode *node, MusItemDrawSys *sys);
+DressUpFittingItemNode *DressUpFittingItemNode_Create(HeapID heapId, MusItemDrawSys *sys,
+                                                      DressUpFittingItemEntry *entry, const VecFx32 *pos);
+void DressUpFittingItemNode_Delete(DressUpFittingItemNode *node, MusItemDrawSys *sys);
 // Shows another entry's prop
-void DupFittingItemNode_ChangeEntry(DupFittingItemNode *node, MusItemDrawSys *sys, DupFittingItemEntry *entry);
-DupFittingItemNode *DupFittingItemNode_GetNext(DupFittingItemNode *node);
-DupFittingItemEntry *DupFittingItemNode_GetEntry(DupFittingItemNode *node);
-void DupFittingItemNode_SetNextEntry(DupFittingItemNode *node, DupFittingItemEntry *entry);
-DupFittingItemEntry *DupFittingItemNode_GetNextEntry(DupFittingItemNode *node);
-MusItemDraw *DupFittingItemNode_GetDraw(DupFittingItemNode *node);
-void DupFittingItemNode_SetPos(DupFittingItemNode *node, const DupFittingPoint *pos);
-DupFittingPoint *DupFittingItemNode_GetPos(DupFittingItemNode *node);
-void DupFittingItemNode_SetOrigin(DupFittingItemNode *node, const DupFittingPoint *origin);
-DupFittingPoint *DupFittingItemNode_GetOrigin(DupFittingItemNode *node);
-void DupFittingItemNode_SetBaseScale(DupFittingItemNode *node, s32 baseScale);
-s32 DupFittingItemNode_GetBaseScale(DupFittingItemNode *node);
-void DupFittingItemNode_SetScale(DupFittingItemNode *node, s32 scale);
-s32 DupFittingItemNode_GetScale(DupFittingItemNode *node);
-void DupFittingItemNode_SetFrames(DupFittingItemNode *node, u16 frames);
-u16 DupFittingItemNode_GetFrames(DupFittingItemNode *node);
-void DupFittingItemNode_SetEquipPos(DupFittingItemNode *node, s32 equipPos);
-s32 DupFittingItemNode_GetEquipPos(DupFittingItemNode *node);
+void DressUpFittingItemNode_ChangeEntry(DressUpFittingItemNode *node, MusItemDrawSys *sys,
+                                        DressUpFittingItemEntry *entry);
+DressUpFittingItemNode *DressUpFittingItemNode_GetNext(DressUpFittingItemNode *node);
+DressUpFittingItemEntry *DressUpFittingItemNode_GetEntry(DressUpFittingItemNode *node);
+void DressUpFittingItemNode_SetNextEntry(DressUpFittingItemNode *node, DressUpFittingItemEntry *entry);
+DressUpFittingItemEntry *DressUpFittingItemNode_GetNextEntry(DressUpFittingItemNode *node);
+MusItemDraw *DressUpFittingItemNode_GetDraw(DressUpFittingItemNode *node);
+void DressUpFittingItemNode_SetPosition(DressUpFittingItemNode *node, const DressUpFittingPoint *pos);
+DressUpFittingPoint *DressUpFittingItemNode_GetPosition(DressUpFittingItemNode *node);
+void DressUpFittingItemNode_SetOrigin(DressUpFittingItemNode *node, const DressUpFittingPoint *origin);
+DressUpFittingPoint *DressUpFittingItemNode_GetOrigin(DressUpFittingItemNode *node);
+void DressUpFittingItemNode_SetBaseScale(DressUpFittingItemNode *node, s32 baseScale);
+s32 DressUpFittingItemNode_GetBaseScale(DressUpFittingItemNode *node);
+void DressUpFittingItemNode_SetScale(DressUpFittingItemNode *node, s32 scale);
+s32 DressUpFittingItemNode_GetScale(DressUpFittingItemNode *node);
+void DressUpFittingItemNode_SetFrames(DressUpFittingItemNode *node, u16 frames);
+u16 DressUpFittingItemNode_GetFrames(DressUpFittingItemNode *node);
+void DressUpFittingItemNode_SetEquipPosition(DressUpFittingItemNode *node, s32 equipPos);
+s32 DressUpFittingItemNode_GetEquipPosition(DressUpFittingItemNode *node);
 // Whether a point of the touch screen is on the node's prop, within 16 pixels of where its center is
-BOOL DupFittingItemNode_IsAtPoint(DupFittingItemNode *node, s32 x, s32 y);
+BOOL DressUpFittingItemNode_IsAtPoint(DressUpFittingItemNode *node, s32 x, s32 y);
 // How far a point is from the node's prop, squared
-u32 DupFittingItemNode_GetDistanceSq(DupFittingItemNode *node, s32 x, s32 y);
+u32 DressUpFittingItemNode_GetDistanceSq(DressUpFittingItemNode *node, s32 x, s32 y);
 
 #endif // POKEBW2_APP_DRESS_UP_FITTING_DRESS_UP_FITTING_ITEM_H

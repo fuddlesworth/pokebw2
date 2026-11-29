@@ -219,7 +219,7 @@ void PokedexSearchList_InitType(PokedexSearchWork *wk) {
     GFL_ArcToolFree(arc);
     for (i = 0; i <= POKEDEX_SEARCH_TYPE_COUNT - 1; i++) {
         FrameList_AddItem(wk->frameList, 0, i);
-        wk->itemNames[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_GetListPosTypeMsg(wk, i));
+        wk->itemNames[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_GetListPositionTypeMessage(wk, i));
     }
 }
 
@@ -311,10 +311,10 @@ static void PokedexSearchList_TypePrint(void *work, u32 index, PrintWindow *wind
     PokedexSearchWork *wk = work;
 
     PokedexSearchBmp_PrintItem(wk, window, wk->itemNames[index]);
-    if (index == PokedexSearchMain_TypeToListPos(wk, wk->param->criteria->type1)) {
+    if (index == PokedexSearchMain_TypeToListPosition(wk, wk->param->criteria->type1)) {
         PokedexSearchObj_PutMark(wk, 0, y, firstBG);
     }
-    if (index == PokedexSearchMain_TypeToListPos(wk, wk->param->criteria->type2)) {
+    if (index == PokedexSearchMain_TypeToListPosition(wk, wk->param->criteria->type2)) {
         PokedexSearchObj_PutMark(wk, 1, y, firstBG);
     }
 }

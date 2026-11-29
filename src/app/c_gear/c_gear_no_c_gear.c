@@ -13,11 +13,11 @@
 #include "system/game/game_system.h"
 #include "system/player/player_my_status.h"
 
-typedef void (*NoGearFunc)(NoGearWork *work);
+typedef void (*NoGearFunction)(NoGearWork *work);
 
 struct NoGearWork {
     // Called each frame, once set
-    NoGearFunc func;
+    NoGearFunction func;
     u32 unk_04;
     u16 heapId;
     u32 unk_0c;
@@ -28,8 +28,8 @@ struct NoGearWork {
     u32 unk_1c;
 };
 
-static void NoGear_SetFuncCore(NoGearWork *work, NoGearFunc func, int line);
-static void NoGear_SetFunc(NoGearWork *work, NoGearFunc func, int line);
+static void NoGear_SetFunctionCore(NoGearWork *work, NoGearFunction func, int line);
+static void NoGear_SetFunction(NoGearWork *work, NoGearFunction func, int line);
 static void NoGear_LoadGraphics(NoGearWork *work);
 static void NoGear_SetupBGs(void);
 static void NoGear_Init(NoGearWork *work);
@@ -88,12 +88,12 @@ static const BGSetup sBG4Setup = {
 };
 
 // The line is unused
-static void NoGear_SetFuncCore(NoGearWork *work, NoGearFunc func, int line) {
+static void NoGear_SetFunctionCore(NoGearWork *work, NoGearFunction func, int line) {
     work->func = func;
 }
 
-static void NoGear_SetFunc(NoGearWork *work, NoGearFunc func, int line) {
-    NoGear_SetFuncCore(work, func, line);
+static void NoGear_SetFunction(NoGearWork *work, NoGearFunction func, int line) {
+    NoGear_SetFunctionCore(work, func, line);
 }
 
 static void NoGear_LoadGraphics(NoGearWork *work) {
@@ -147,7 +147,7 @@ static void NoGear_SetupBGs(void) {
 static void NoGear_Init(NoGearWork *work) {
     NoGear_SetupBGs();
     NoGear_LoadGraphics(work);
-    NoGear_SetFunc(work, NoGear_Idle, 327);
+    NoGear_SetFunction(work, NoGear_Idle, 327);
 }
 
 static void NoGear_Release(NoGearWork *work) {

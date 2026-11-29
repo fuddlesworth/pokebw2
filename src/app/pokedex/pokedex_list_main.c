@@ -391,7 +391,7 @@ void PokedexListMain_ExitWindow(void) {
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
 }
 
-void PokedexListMain_InitMsg(PokedexListWork *wk) {
+void PokedexListMain_InitMessage(PokedexListWork *wk) {
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_LIST, HEAPID_POKEDEX_LIST);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_LIST);
@@ -399,7 +399,7 @@ void PokedexListMain_InitMsg(PokedexListWork *wk) {
     wk->stringBuffer = GFL_StrBufCreate(0x80, HEAPID_POKEDEX_LIST);
 }
 
-void PokedexListMain_ExitMsg(PokedexListWork *wk) {
+void PokedexListMain_ExitMessage(PokedexListWork *wk) {
     GFL_StrBufFree(wk->stringBuffer);
     PrintQueue_Free(wk->printQueue);
     GFL_WordSetSystemFree(wk->wordSet);
@@ -415,16 +415,16 @@ void PokedexListMain_FreeRegionalNumbers(PokedexListWork *wk) {
     GFL_HeapFree(wk->regionalNumbers);
 }
 
-void PokedexListMain_InitFramePos(PokedexListWork *wk) {
+void PokedexListMain_InitFramePosition(PokedexListWork *wk) {
     u32 i;
     s16 x, y;
 
     GFL_BGSysMoveBGReq(5, BG_MOVE_SET_Y, TOUCHBAR_SLIDE);
     GFL_BGSysMoveBGReq(1, BG_MOVE_SET_Y, -TOUCHBAR_SLIDE);
     for (i = POKEDEX_LIST_OBJ_RETURN; i <= POKEDEX_LIST_OBJ_START; i++) {
-        PokedexListObj_GetPos(wk, i, &x, &y, CLACT_SURFACE_MAIN);
+        PokedexListObj_GetPosition(wk, i, &x, &y, CLACT_SURFACE_MAIN);
         y += TOUCHBAR_SLIDE;
-        PokedexListObj_SetPos(wk, i, x, y, CLACT_SURFACE_MAIN);
+        PokedexListObj_SetPosition(wk, i, x, y, CLACT_SURFACE_MAIN);
     }
 }
 
@@ -443,9 +443,9 @@ BOOL PokedexListMain_UpdateFrameMove(PokedexListWork *wk) {
     GFL_BGSysMoveBGReq(5, BG_MOVE_DOWN, wk->frameMoveSpeed);
     GFL_BGSysMoveBGReq(1, BG_MOVE_UP, wk->frameMoveSpeed);
     for (i = POKEDEX_LIST_OBJ_RETURN; i <= POKEDEX_LIST_OBJ_START; i++) {
-        PokedexListObj_GetPos(wk, i, &x, &y, CLACT_SURFACE_MAIN);
+        PokedexListObj_GetPosition(wk, i, &x, &y, CLACT_SURFACE_MAIN);
         y += wk->frameMoveSpeed;
-        PokedexListObj_SetPos(wk, i, x, y, CLACT_SURFACE_MAIN);
+        PokedexListObj_SetPosition(wk, i, x, y, CLACT_SURFACE_MAIN);
     }
     wk->frameMoveLeft -= MATH_ABS(wk->frameMoveSpeed);
     return TRUE;

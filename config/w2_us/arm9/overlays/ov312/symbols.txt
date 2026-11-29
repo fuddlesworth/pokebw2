@@ -56,11 +56,11 @@ sGeonetLightList kind:data(any) addr:0x0217ec00
 sGeonetLights kind:data(any) addr:0x0217ec08
 sGeonetTouchRects kind:data(any) addr:0x0217ec12
 sGeonetCameraTarget kind:data(any) addr:0x0217ec20
-sGeonetCameraPos kind:data(any) addr:0x0217ec2c
+sGeonetCameraPosition kind:data(any) addr:0x0217ec2c
 sGeonetButtonRects kind:data(any) addr:0x0217ec38
 sGeonetMarkFiles kind:data(any) addr:0x0217ec44
 sGeonetMenuItems kind:data(any) addr:0x0217ec54
-sGeonetButtonPos kind:data(any) addr:0x0217ec6c
+sGeonetButtonPosition kind:data(any) addr:0x0217ec6c
 sGeonetTextBGSetup kind:data(any) addr:0x0217ec84
 sGeonetBackBGSetup kind:data(any) addr:0x0217eca4
 sGeonetMenuHeader kind:data(any) addr:0x0217ecc4

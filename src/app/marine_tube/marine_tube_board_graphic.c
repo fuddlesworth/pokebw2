@@ -18,11 +18,11 @@ typedef struct {
 
 typedef struct {
     CellActorUnit *unit;
-} MarineTubeBoardClAct;
+} MarineTubeBoardCellActor;
 
 struct MarineTubeBoardGraphic {
     MarineTubeBoardBG bg;
-    MarineTubeBoardClAct cellActor;
+    MarineTubeBoardCellActor cellActor;
     u32 unk08;
     TCB *vblankTask;
 };
@@ -39,15 +39,15 @@ static void MarineTubeBoardBG_Init(MarineTubeBoardBG *bg, HeapID heapId);
 static void MarineTubeBoardBG_Free(MarineTubeBoardBG *bg);
 static void MarineTubeBoardBG_Update(MarineTubeBoardBG *bg);
 static void MarineTubeBoardBG_VBlank(MarineTubeBoardBG *bg);
-static void MarineTubeBoardClAct_Init(MarineTubeBoardClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                      HeapID heapId);
-static void MarineTubeBoardClAct_Free(MarineTubeBoardClAct *cellActor);
-static void MarineTubeBoardClAct_Update(MarineTubeBoardClAct *cellActor);
-static void MarineTubeBoardClAct_VBlank(MarineTubeBoardClAct *cellActor);
+static void MarineTubeBoardCellActor_Init(MarineTubeBoardCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                          HeapID heapId);
+static void MarineTubeBoardCellActor_Free(MarineTubeBoardCellActor *cellActor);
+static void MarineTubeBoardCellActor_Update(MarineTubeBoardCellActor *cellActor);
+static void MarineTubeBoardCellActor_VBlank(MarineTubeBoardCellActor *cellActor);
 
 static const BGSysLCDConfig sMarineTubeBoardLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
                                                           GX_BG0_AS_3D };
-static const ClActSysSetup sMarineTubeBoardClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const ClActSysSetup sMarineTubeBoardCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
 static const BGSysVRAMConfig sMarineTubeBoardVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -90,14 +90,14 @@ MarineTubeBoardGraphic *MarineTubeBoardGraphic_Create(u32 layout, HeapID heapId)
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     MarineTubeBoardBG_Init(&graphic->bg, heapId);
-    MarineTubeBoardClAct_Init(&graphic->cellActor, &sMarineTubeBoardVRAMConfig, heapId);
+    MarineTubeBoardCellActor_Init(&graphic->cellActor, &sMarineTubeBoardVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(MarineTubeBoardGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void MarineTubeBoardGraphic_Free(MarineTubeBoardGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    MarineTubeBoardClAct_Free(&graphic->cellActor);
+    MarineTubeBoardCellActor_Free(&graphic->cellActor);
     MarineTubeBoardBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -109,7 +109,7 @@ void MarineTubeBoardGraphic_Free(MarineTubeBoardGraphic *graphic) {
 }
 
 void MarineTubeBoardGraphic_Update(MarineTubeBoardGraphic *graphic) {
-    MarineTubeBoardClAct_Update(&graphic->cellActor);
+    MarineTubeBoardCellActor_Update(&graphic->cellActor);
     MarineTubeBoardBG_Update(&graphic->bg);
 }
 
@@ -117,7 +117,7 @@ static void MarineTubeBoardGraphic_VBlank(TCB *tcb, void *data) {
     MarineTubeBoardGraphic *graphic = data;
 
     MarineTubeBoardBG_VBlank(&graphic->bg);
-    MarineTubeBoardClAct_VBlank(&graphic->cellActor);
+    MarineTubeBoardCellActor_VBlank(&graphic->cellActor);
 }
 
 static void MarineTubeBoardBG_Init(MarineTubeBoardBG *bg, HeapID heapId) {
@@ -153,26 +153,26 @@ static void MarineTubeBoardBG_VBlank(MarineTubeBoardBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void MarineTubeBoardClAct_Init(MarineTubeBoardClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                      HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(MarineTubeBoardClAct));
-    ClActSys_Create(&sMarineTubeBoardClActSetup, vramConfig, heapId);
+static void MarineTubeBoardCellActor_Init(MarineTubeBoardCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                          HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(MarineTubeBoardCellActor));
+    ClActSys_Create(&sMarineTubeBoardCellActorSetup, vramConfig, heapId);
     cellActor->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void MarineTubeBoardClAct_Free(MarineTubeBoardClAct *cellActor) {
+static void MarineTubeBoardCellActor_Free(MarineTubeBoardCellActor *cellActor) {
     ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(MarineTubeBoardClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(MarineTubeBoardCellActor));
 }
 
-static void MarineTubeBoardClAct_Update(MarineTubeBoardClAct *cellActor) {
+static void MarineTubeBoardCellActor_Update(MarineTubeBoardCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void MarineTubeBoardClAct_VBlank(MarineTubeBoardClAct *cellActor) {
+static void MarineTubeBoardCellActor_VBlank(MarineTubeBoardCellActor *cellActor) {
     ClActSys_VBlank();
 }

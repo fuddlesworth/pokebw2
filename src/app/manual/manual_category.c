@@ -49,7 +49,7 @@ ManualCategory *ManualCategory_Create(ManualCategoryParam *param, ManualCommon *
         if (open != 0) {
             category->listParam.items[category->listParam.count].id = i;
             category->listParam.items[category->listParam.count].msg =
-                ManualData_GetCategoryMsg(category->common->data, i);
+                ManualData_GetCategoryMessage(category->common->data, i);
             category->listParam.items[category->listParam.count].mark = MANUAL_LIST_MARK_NONE;
             category->listParam.count++;
         }

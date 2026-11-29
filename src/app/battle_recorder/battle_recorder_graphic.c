@@ -14,7 +14,7 @@
 #include "nitro/gx.h"
 #include "system/ui/ui_gf_font.h"
 
-#define BR_GRAPHIC_BG_NUM 7
+#define BATTLE_RECORDER_GRAPHIC_BG_NUMBER 7
 
 // A BG the Battle Recorder sets up
 typedef struct {
@@ -22,37 +22,39 @@ typedef struct {
     BGSetup setup;
     u32 mode;
     BOOL isVisible;
-} BrGraphicBGData;
+} BattleRecorderGraphicBGData;
 
 typedef struct {
     u32 dummy;
-} BrGraphicBG;
+} BattleRecorderGraphicBG;
 
 typedef struct {
     CellActorUnit *unit;
-} BrGraphicOBJ;
+} BattleRecorderGraphicOBJ;
 
 struct BrGraphic {
-    BrGraphicBG bg;
-    BrGraphicOBJ obj;
+    BattleRecorderGraphicBG bg;
+    BattleRecorderGraphicOBJ obj;
     // The slot of a 3D system in the other apps' graphics works; unused here
     u32 unused8;
     TCB *vblankTask;
 };
 
-static void BrGraphic_VBlankTask(TCB *tcb, void *p_wk_adrs);
-static void BrGraphic_BG_Init(BrGraphicBG *p_wk, HeapID heapId);
-static void BrGraphic_BG_Exit(BrGraphicBG *p_wk);
-static void BrGraphic_BG_Main(BrGraphicBG *p_wk);
-static void BrGraphic_BG_VBlank(BrGraphicBG *p_wk);
-static void BrGraphic_OBJ_Init(BrGraphicOBJ *p_wk, const BGSysVRAMConfig *cp_vram, HeapID heapId);
-static void BrGraphic_OBJ_Exit(BrGraphicOBJ *p_wk);
-static void BrGraphic_OBJ_Main(BrGraphicOBJ *p_wk);
-static void BrGraphic_OBJ_VBlank(BrGraphicOBJ *p_wk);
-static CellActorUnit *BrGraphic_OBJ_GetClunit(const BrGraphicOBJ *p_wk);
+static void BattleRecorderGraphic_VBlankTask(TCB *tcb, void *p_work_adrs);
+static void BattleRecorderGraphic_BG_Init(BattleRecorderGraphicBG *p_wk, HeapID heapId);
+static void BattleRecorderGraphic_BG_Exit(BattleRecorderGraphicBG *p_wk);
+static void BattleRecorderGraphic_BG_Main(BattleRecorderGraphicBG *p_wk);
+static void BattleRecorderGraphic_BG_VBlank(BattleRecorderGraphicBG *p_wk);
+static void BattleRecorderGraphic_OBJ_Init(BattleRecorderGraphicOBJ *p_wk, const BGSysVRAMConfig *cp_vram,
+                                           HeapID heapId);
+static void BattleRecorderGraphic_OBJ_Exit(BattleRecorderGraphicOBJ *p_wk);
+static void BattleRecorderGraphic_OBJ_Main(BattleRecorderGraphicOBJ *p_wk);
+static void BattleRecorderGraphic_OBJ_VBlank(BattleRecorderGraphicOBJ *p_wk);
+static CellActorUnit *BattleRecorderGraphic_OBJ_GetClunit(const BattleRecorderGraphicOBJ *p_wk);
 
 static const BGSysLCDConfig sc_bgsys_header = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-const BGSysLCDConfig BR_GRAPHIC_LCD_CONFIG_3D = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+const BGSysLCDConfig BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                               GX_BG0_AS_3D };
 
 static const ClActSysSetup sc_clsys_init = {
     0, 0, 0, 512, 4, 124, 4, 124, 0, 64, 32, 64, 64, 16, 16,
@@ -71,7 +73,7 @@ static const BGSysVRAMConfig sc_vram_bank_musical = {
 };
 
 // The BGs: the main engine's four and the sub engine's first three
-static const BrGraphicBGData sc_bgcnt_data[BR_GRAPHIC_BG_NUM] = {
+static const BattleRecorderGraphicBGData sc_bgcnt_data[BATTLE_RECORDER_GRAPHIC_BG_NUMBER] = {
     { 0,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x0000), GX_BG_CHARBASE(0x04000), 0x8000,
         GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
@@ -109,16 +111,16 @@ static const BrGraphicBGData sc_bgcnt_data[BR_GRAPHIC_BG_NUM] = {
       TRUE },
 };
 
-BrGraphic *BrGraphic_Init(u32 type, u32 displayLayout, HeapID heapId) {
+BrGraphic *BattleRecorderGraphic_Init(u32 type, u32 displayLayout, HeapID heapId) {
     BrGraphic *p_wk = GFL_HeapAllocate(heapId, sizeof(BrGraphic), FALSE, "br_graphic.c", 469);
     const BGSysVRAMConfig *cp_vram;
 
     MI_CpuFill8(p_wk, 0, sizeof(BrGraphic));
     switch (type) {
-    case BR_GRAPHIC_TYPE_NORMAL:
+    case BATTLE_RECORDER_GRAPHIC_TYPE_NORMAL:
         cp_vram = &sc_vram_bank;
         break;
-    case BR_GRAPHIC_TYPE_MUSICAL:
+    case BATTLE_RECORDER_GRAPHIC_TYPE_MUSICAL:
         cp_vram = &sc_vram_bank_musical;
         break;
     }
@@ -135,16 +137,16 @@ BrGraphic *BrGraphic_Init(u32 type, u32 displayLayout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
 
-    BrGraphic_BG_Init(&p_wk->bg, heapId);
-    BrGraphic_OBJ_Init(&p_wk->obj, cp_vram, heapId);
-    p_wk->vblankTask = GFL_VBlankTCBAdd(BrGraphic_VBlankTask, p_wk, 0);
+    BattleRecorderGraphic_BG_Init(&p_wk->bg, heapId);
+    BattleRecorderGraphic_OBJ_Init(&p_wk->obj, cp_vram, heapId);
+    p_wk->vblankTask = GFL_VBlankTCBAdd(BattleRecorderGraphic_VBlankTask, p_wk, 0);
     return p_wk;
 }
 
-void BrGraphic_Exit(BrGraphic *p_wk) {
+void BattleRecorderGraphic_Exit(BrGraphic *p_wk) {
     GFL_TCBRemove(p_wk->vblankTask);
-    BrGraphic_OBJ_Exit(&p_wk->obj);
-    BrGraphic_BG_Exit(&p_wk->bg);
+    BattleRecorderGraphic_OBJ_Exit(&p_wk->obj);
+    BattleRecorderGraphic_BG_Exit(&p_wk->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
     G2S_BlendNone();
@@ -154,56 +156,57 @@ void BrGraphic_Exit(BrGraphic *p_wk) {
     GFL_HeapFree(p_wk);
 }
 
-void BrGraphic_Main(BrGraphic *p_wk) {
-    BrGraphic_OBJ_Main(&p_wk->obj);
-    BrGraphic_BG_Main(&p_wk->bg);
+void BattleRecorderGraphic_Main(BrGraphic *p_wk) {
+    BattleRecorderGraphic_OBJ_Main(&p_wk->obj);
+    BattleRecorderGraphic_BG_Main(&p_wk->bg);
 }
 
-CellActorUnit *BrGraphic_GetClunit(const BrGraphic *p_wk) {
-    return BrGraphic_OBJ_GetClunit(&p_wk->obj);
+CellActorUnit *BattleRecorderGraphic_GetClunit(const BrGraphic *p_wk) {
+    return BattleRecorderGraphic_OBJ_GetClunit(&p_wk->obj);
 }
 
-static void BrGraphic_VBlankTask(TCB *tcb, void *p_wk_adrs) {
-    BrGraphic *p_wk = p_wk_adrs;
+static void BattleRecorderGraphic_VBlankTask(TCB *tcb, void *p_work_adrs) {
+    BrGraphic *p_wk = p_work_adrs;
 
-    BrGraphic_BG_VBlank(&p_wk->bg);
-    BrGraphic_OBJ_VBlank(&p_wk->obj);
+    BattleRecorderGraphic_BG_VBlank(&p_wk->bg);
+    BattleRecorderGraphic_OBJ_VBlank(&p_wk->obj);
 }
 
-static void BrGraphic_BG_Init(BrGraphicBG *p_wk, HeapID heapId) {
+static void BattleRecorderGraphic_BG_Init(BattleRecorderGraphicBG *p_wk, HeapID heapId) {
     u32 i;
 
-    MI_CpuFill8(p_wk, 0, sizeof(BrGraphicBG));
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderGraphicBG));
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
     GFL_BGSysSetLCDConfig(&sc_bgsys_header);
-    for (i = 0; i < BR_GRAPHIC_BG_NUM; i++) {
+    for (i = 0; i < BATTLE_RECORDER_GRAPHIC_BG_NUMBER; i++) {
         GFL_BGSysCreateBG(sc_bgcnt_data[i].frame, &sc_bgcnt_data[i].setup, sc_bgcnt_data[i].mode);
         GFL_BGSysClearBG(sc_bgcnt_data[i].frame);
         GFL_BGSysSetBGEnabled(sc_bgcnt_data[i].frame, sc_bgcnt_data[i].isVisible);
     }
 }
 
-static void BrGraphic_BG_Exit(BrGraphicBG *p_wk) {
+static void BattleRecorderGraphic_BG_Exit(BattleRecorderGraphicBG *p_wk) {
     u32 i;
 
-    for (i = 0; i < BR_GRAPHIC_BG_NUM; i++) {
+    for (i = 0; i < BATTLE_RECORDER_GRAPHIC_BG_NUMBER; i++) {
         GFL_BGSysReleaseBG(sc_bgcnt_data[i].frame);
     }
     BmpWin_FreeAllocator();
     GFL_BGSysFree();
-    MI_CpuFill8(p_wk, 0, sizeof(BrGraphicBG));
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderGraphicBG));
 }
 
-static void BrGraphic_BG_Main(BrGraphicBG *p_wk) {
+static void BattleRecorderGraphic_BG_Main(BattleRecorderGraphicBG *p_wk) {
 }
 
-static void BrGraphic_BG_VBlank(BrGraphicBG *p_wk) {
+static void BattleRecorderGraphic_BG_VBlank(BattleRecorderGraphicBG *p_wk) {
     GFL_BGSysUpdate();
 }
 
-static void BrGraphic_OBJ_Init(BrGraphicOBJ *p_wk, const BGSysVRAMConfig *cp_vram, HeapID heapId) {
-    MI_CpuFill8(p_wk, 0, sizeof(BrGraphicOBJ));
+static void BattleRecorderGraphic_OBJ_Init(BattleRecorderGraphicOBJ *p_wk, const BGSysVRAMConfig *cp_vram,
+                                           HeapID heapId) {
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderGraphicOBJ));
     ClActSys_Create(&sc_clsys_init, cp_vram, heapId);
     p_wk->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(p_wk->unit);
@@ -211,29 +214,29 @@ static void BrGraphic_OBJ_Init(BrGraphicOBJ *p_wk, const BGSysVRAMConfig *cp_vra
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void BrGraphic_OBJ_Exit(BrGraphicOBJ *p_wk) {
+static void BattleRecorderGraphic_OBJ_Exit(BattleRecorderGraphicOBJ *p_wk) {
     ClActUnit_Delete(p_wk->unit);
     ClActSys_Delete();
-    MI_CpuFill8(p_wk, 0, sizeof(BrGraphicOBJ));
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderGraphicOBJ));
 }
 
-static void BrGraphic_OBJ_Main(BrGraphicOBJ *p_wk) {
+static void BattleRecorderGraphic_OBJ_Main(BattleRecorderGraphicOBJ *p_wk) {
     ClActSys_Draw();
 }
 
-static void BrGraphic_OBJ_VBlank(BrGraphicOBJ *p_wk) {
+static void BattleRecorderGraphic_OBJ_VBlank(BattleRecorderGraphicOBJ *p_wk) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *BrGraphic_OBJ_GetClunit(const BrGraphicOBJ *p_wk) {
+static CellActorUnit *BattleRecorderGraphic_OBJ_GetClunit(const BattleRecorderGraphicOBJ *p_wk) {
     return p_wk->unit;
 }
 
 // Releases the main engine's BGs and makes BG0 3D, for the musical photos
-void BrGraphic_StartMain3D(BrGraphic *p_wk, HeapID heapId) {
+void BattleRecorderGraphic_StartMain3D(BrGraphic *p_wk, HeapID heapId) {
     u32 i;
 
-    for (i = 0; i < BR_GRAPHIC_BG_NUM; i++) {
+    for (i = 0; i < BATTLE_RECORDER_GRAPHIC_BG_NUMBER; i++) {
         if (sc_bgcnt_data[i].frame < BGSYS_BG_SUB) {
             GFL_BGSysReleaseBG(sc_bgcnt_data[i].frame);
         }
@@ -241,13 +244,13 @@ void BrGraphic_StartMain3D(BrGraphic *p_wk, HeapID heapId) {
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
 }
 
-void BrGraphic_EndMain3D(BrGraphic *p_wk, HeapID heapId) {
+void BattleRecorderGraphic_EndMain3D(BrGraphic *p_wk, HeapID heapId) {
     u32 i;
 
     G2_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
-    for (i = 0; i < BR_GRAPHIC_BG_NUM; i++) {
+    for (i = 0; i < BATTLE_RECORDER_GRAPHIC_BG_NUMBER; i++) {
         if (sc_bgcnt_data[i].frame < BGSYS_BG_SUB) {
             GFL_BGSysCreateBG(sc_bgcnt_data[i].frame, &sc_bgcnt_data[i].setup, sc_bgcnt_data[i].mode);
             GFL_BGSysClearBG(sc_bgcnt_data[i].frame);

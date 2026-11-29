@@ -6,18 +6,18 @@
 #include "struct_decls.h"
 
 // The Battle Recorder's musical photo viewing screen (br_musical_look_proc.c, overlay 270), which br_core.c runs as
-// BR_PROCID_MUSICAL_LOOK. The name is a guess: the ROM gives none
+// BATTLE_RECORDER_PROCID_MUSICAL_LOOK. The name is a guess: the ROM gives none
 
 typedef struct {
     BrFade *fade;
     BrSidebar *sidebar;
     BrGraphic *graphic;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     BrNet *net;
     GameData *gameData;
-} BrMusicalLookProcParam;
+} BattleRecorderMusicalLookProcParam;
 
-extern const GameProcFunctions BR_MUSICAL_LOOK_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_MUSICAL_LOOK_PROC_FUNCTIONS;
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_MUSICAL_LOOK_PROC_H

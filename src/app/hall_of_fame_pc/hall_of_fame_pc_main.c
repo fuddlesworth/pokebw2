@@ -225,7 +225,7 @@ void HallOfFamePCMain_ExitPaletteFade(HallOfFamePCWork *wk) {
     PaletteFade_Free(wk->palFade);
 }
 
-void HallOfFamePCMain_BlendPokePalettes(HallOfFamePCWork *wk) {
+void HallOfFamePCMain_BlendPokemonPalettes(HallOfFamePCWork *wk) {
     u32 i;
 
     // Both sets of actors, of which one is shown
@@ -249,7 +249,7 @@ void HallOfFamePCMain_SetBlend(void) {
                        GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_OBJ, 16, 8);
 }
 
-void HallOfFamePCMain_InitMsg(HallOfFamePCWork *wk) {
+void HallOfFamePCMain_InitMessage(HallOfFamePCWork *wk) {
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_HALL_OF_FAME_PC, HEAPID_HALL_OF_FAME_PC);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
     wk->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
@@ -258,7 +258,7 @@ void HallOfFamePCMain_InitMsg(HallOfFamePCWork *wk) {
     wk->expandBuf = GFL_StrBufCreate(0x400, HEAPID_HALL_OF_FAME_PC);
 }
 
-void HallOfFamePCMain_ExitMsg(HallOfFamePCWork *wk) {
+void HallOfFamePCMain_ExitMessage(HallOfFamePCWork *wk) {
     GFL_StrBufFree(wk->expandBuf);
     PrintQueue_Free(wk->printQueue);
     GFL_WordSetSystemFree(wk->wordSet);

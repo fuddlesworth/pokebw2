@@ -13,36 +13,36 @@
 // whose names start with them are listed. The names are ours, guessed
 
 // The words of the others' initial that the search leaves out
-#define PMSI_SEARCH_EXCLUDED_COUNT 10
+#define EASY_CHAT_INPUT_SEARCH_EXCLUDED_COUNT 10
 // How many words a search lists
-#define PMSI_SEARCH_RESULT_MAX 264
+#define EASY_CHAT_INPUT_SEARCH_RESULT_MAX 264
 
 struct PMSISearch {
     const PMSInputWork *mwk;
     const PMSInputData *dwk;
     u16 heapId;
     // The names of the words of each initial
-    MsgData *msgData[PMSI_INITIAL_COUNT];
-    MsgSearch *search;
-    MsgSearchResult results[PMSI_SEARCH_RESULT_MAX];
-    u16 words[PMSI_SEARCH_RESULT_MAX + 2];
-    StrBuf *inputStr;
-    u16 input[PMSI_SEARCH_INPUT_MAX + 1];
+    MsgData *msgData[EASY_CHAT_INPUT_INITIAL_COUNT];
+    MessageSearch *search;
+    MessageSearchResult results[EASY_CHAT_INPUT_SEARCH_RESULT_MAX];
+    u16 words[EASY_CHAT_INPUT_SEARCH_RESULT_MAX + 2];
+    StrBuf *inputString;
+    u16 input[EASY_CHAT_INPUT_SEARCH_INPUT_MAX + 1];
     u8 inputLen;
     u8 resultCount;
 };
 
-static const u16 sPMSISearchExcludedWords[PMSI_SEARCH_EXCLUDED_COUNT] = {
+static const u16 sEasyChatInputSearchExcludedWords[EASY_CHAT_INPUT_SEARCH_EXCLUDED_COUNT] = {
     1732, 1733, 1734, 1735, 1736, 1737, 1738, 1739, 1740, 1741,
 };
 
 // The message files of the words of each initial
-static const u16 sPMSISearchInitialMsgFiles[PMSI_INITIAL_COUNT] = {
+static const u16 sEasyChatInputSearchInitialMessageFiles[EASY_CHAT_INPUT_INITIAL_COUNT] = {
     113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
     127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139,
 };
 
-PMSISearch *PMSISearch_Create(const PMSInputWork *mwk, const PMSInputData *dwk, HeapID heapId) {
+PMSISearch *EasyChatInputSearch_Create(const PMSInputWork *mwk, const PMSInputData *dwk, HeapID heapId) {
     int i;
     PMSISearch *ss;
 
@@ -50,98 +50,100 @@ PMSISearch *PMSISearch_Create(const PMSInputWork *mwk, const PMSInputData *dwk, 
     ss->mwk = mwk;
     ss->dwk = dwk;
     ss->heapId = heapId;
-    PMSISearch_Reset(ss);
-    for (i = 0; i < PMSI_INITIAL_COUNT; i++) {
-        ss->msgData[i] = GFL_MsgSysLoadData(TRUE, ARCID_SYSTEM_MESSAGE, sPMSISearchInitialMsgFiles[i], heapId);
+    EasyChatInputSearch_Reset(ss);
+    for (i = 0; i < EASY_CHAT_INPUT_INITIAL_COUNT; i++) {
+        ss->msgData[i] =
+            GFL_MsgSysLoadData(TRUE, ARCID_SYSTEM_MESSAGE, sEasyChatInputSearchInitialMessageFiles[i], heapId);
     }
-    ss->search = MsgSearch_Create(ss->msgData, PMSI_INITIAL_COUNT, ss->heapId);
-    ss->inputStr = GFL_StrBufCreate(27, heapId);
+    ss->search = MessageSearch_Create(ss->msgData, EASY_CHAT_INPUT_INITIAL_COUNT, ss->heapId);
+    ss->inputString = GFL_StrBufCreate(27, heapId);
     return ss;
 }
 
-void PMSISearch_Delete(PMSISearch *ss) {
+void EasyChatInputSearch_Delete(PMSISearch *ss) {
     int i;
 
-    GFL_StrBufFree(ss->inputStr);
-    MsgSearch_Free(ss->search);
-    for (i = 0; i < PMSI_INITIAL_COUNT; i++) {
+    GFL_StrBufFree(ss->inputString);
+    MessageSearch_Free(ss->search);
+    for (i = 0; i < EASY_CHAT_INPUT_INITIAL_COUNT; i++) {
         GFL_MsgDataFree(ss->msgData[i]);
     }
     GFL_HeapFree(ss);
 }
 
-void PMSISearch_AddChar(PMSISearch *ss, u16 initial) {
+void EasyChatInputSearch_AddChar(PMSISearch *ss, u16 initial) {
     int len;
 
     ss->input[ss->inputLen] = initial;
     len = ss->inputLen + 1;
-    ss->inputLen = len > PMSI_SEARCH_INPUT_MAX - 1 ? PMSI_SEARCH_INPUT_MAX - 1 : (len < 0 ? 0 : len);
+    ss->inputLen =
+        len > EASY_CHAT_INPUT_SEARCH_INPUT_MAX - 1 ? EASY_CHAT_INPUT_SEARCH_INPUT_MAX - 1 : (len < 0 ? 0 : len);
 }
 
-BOOL PMSISearch_DelChar(PMSISearch *ss) {
+BOOL EasyChatInputSearch_DelChar(PMSISearch *ss) {
     if (ss->inputLen == 0) {
         return FALSE;
     }
-    if (ss->input[PMSI_SEARCH_INPUT_MAX - 1] == PMSI_SEARCH_INPUT_NONE) {
+    if (ss->input[EASY_CHAT_INPUT_SEARCH_INPUT_MAX - 1] == EASY_CHAT_INPUT_SEARCH_INPUT_NONE) {
         ss->inputLen--;
     }
-    ss->input[ss->inputLen] = PMSI_SEARCH_INPUT_NONE;
+    ss->input[ss->inputLen] = EASY_CHAT_INPUT_SEARCH_INPUT_NONE;
     return TRUE;
 }
 
-u8 PMSISearch_GetInputLen(PMSISearch *ss) {
+u8 EasyChatInputSearch_GetInputLen(PMSISearch *ss) {
     return ss->inputLen;
 }
 
-void PMSISearch_Reset(PMSISearch *ss) {
+void EasyChatInputSearch_Reset(PMSISearch *ss) {
     int i;
 
-    for (i = 0; i < PMSI_SEARCH_INPUT_MAX; i++) {
-        ss->input[i] = PMSI_SEARCH_INPUT_NONE;
+    for (i = 0; i < EASY_CHAT_INPUT_SEARCH_INPUT_MAX; i++) {
+        ss->input[i] = EASY_CHAT_INPUT_SEARCH_INPUT_NONE;
     }
     ss->inputLen = 0;
     ss->resultCount = 0;
 }
 
-void PMSISearch_GetInputStr(PMSISearch *ss, StrBuf *buf) {
-    u16 str[PMSI_SEARCH_INPUT_MAX + 1];
+void EasyChatInputSearch_GetInputString(PMSISearch *ss, StrBuf *buf) {
+    u16 str[EASY_CHAT_INPUT_SEARCH_INPUT_MAX + 1];
     int i;
 
-    for (i = 0; i < PMSI_SEARCH_INPUT_MAX; i++) {
-        if (ss->input[i] == PMSI_SEARCH_INPUT_NONE) {
+    for (i = 0; i < EASY_CHAT_INPUT_SEARCH_INPUT_MAX; i++) {
+        if (ss->input[i] == EASY_CHAT_INPUT_SEARCH_INPUT_NONE) {
             str[i] = GFL_StrBufGetTerminator();
             break;
         }
-        str[i] = PMSIInitial_GetCode(ss->input[i]);
+        str[i] = EasyChatInputInitial_GetCode(ss->input[i]);
     }
-    str[PMSI_SEARCH_INPUT_MAX] = GFL_StrBufGetTerminator();
+    str[EASY_CHAT_INPUT_SEARCH_INPUT_MAX] = GFL_StrBufGetTerminator();
     GFL_StrBufLoadString(buf, str);
 }
 
-BOOL PMSISearch_Search(PMSISearch *ss) {
+BOOL EasyChatInputSearch_Search(PMSISearch *ss) {
     u32 count;
     u32 initial;
     u32 i;
 
     initial = ss->input[0];
-    if (initial >= PMSI_INITIAL_COUNT) {
+    if (initial >= EASY_CHAT_INPUT_INITIAL_COUNT) {
         ss->resultCount = 0;
         return FALSE;
     }
-    GFL_StrBufClear(ss->inputStr);
-    PMSISearch_GetInputStr(ss, ss->inputStr);
-    if (initial == PMSI_INITIAL_COUNT - 1) {
+    GFL_StrBufClear(ss->inputString);
+    EasyChatInputSearch_GetInputString(ss, ss->inputString);
+    if (initial == EASY_CHAT_INPUT_INITIAL_COUNT - 1) {
         count = GFL_MsgDataGetLineCount(ss->msgData[initial]);
         u32 n = 0;
-        u16 words[PMSI_SEARCH_RESULT_MAX + 1] = { 0 };
+        u16 words[EASY_CHAT_INPUT_SEARCH_RESULT_MAX + 1] = { 0 };
 
         for (i = 0; i < count; i++) {
-            u16 word = PMSIData_GetInitialWordCode(ss->dwk, initial, i);
+            u16 word = EasyChatInputData_GetInitialWordCode(ss->dwk, initial, i);
             BOOL excluded = FALSE;
             u32 j;
 
-            for (j = 0; j < PMSI_SEARCH_EXCLUDED_COUNT; j++) {
-                if (word == sPMSISearchExcludedWords[j]) {
+            for (j = 0; j < EASY_CHAT_INPUT_SEARCH_EXCLUDED_COUNT; j++) {
+                if (word == sEasyChatInputSearchExcludedWords[j]) {
                     excluded = TRUE;
                     break;
                 }
@@ -153,22 +155,22 @@ BOOL PMSISearch_Search(PMSISearch *ss) {
                 n++;
             }
         }
-        words[n] = PMSIData_GetEndWord(ss->dwk);
-        ss->resultCount = PMSIData_CountTableWords(ss->dwk, words, ss->words);
+        words[n] = EasyChatInputData_GetEndWord(ss->dwk);
+        ss->resultCount = EasyChatInputData_CountTableWords(ss->dwk, words, ss->words);
         if (ss->resultCount) {
             return TRUE;
         }
         return FALSE;
     } else {
-        u16 words[PMSI_SEARCH_RESULT_MAX + 1] = { 0 };
+        u16 words[EASY_CHAT_INPUT_SEARCH_RESULT_MAX + 1] = { 0 };
         u32 n;
 
-        n = MsgSearch_Find(ss->search, initial, 0, ss->inputStr, ss->results, PMSI_SEARCH_RESULT_MAX);
+        n = MessageSearch_Find(ss->search, initial, 0, ss->inputString, ss->results, EASY_CHAT_INPUT_SEARCH_RESULT_MAX);
         for (i = 0; i < n; i++) {
-            words[i] = PMSIData_GetInitialWordCode(ss->dwk, initial, ss->results[i].line);
+            words[i] = EasyChatInputData_GetInitialWordCode(ss->dwk, initial, ss->results[i].line);
         }
-        words[n] = PMSIData_GetEndWord(ss->dwk);
-        ss->resultCount = PMSIData_CountTableWords(ss->dwk, words, ss->words);
+        words[n] = EasyChatInputData_GetEndWord(ss->dwk);
+        ss->resultCount = EasyChatInputData_CountTableWords(ss->dwk, words, ss->words);
         if (ss->resultCount) {
             return TRUE;
         }
@@ -176,14 +178,14 @@ BOOL PMSISearch_Search(PMSISearch *ss) {
     }
 }
 
-u8 PMSISearch_GetResultCount(PMSISearch *ss) {
+u8 EasyChatInputSearch_GetResultCount(PMSISearch *ss) {
     return ss->resultCount;
 }
 
-void PMSISearch_GetResultStr(PMSISearch *ss, u8 index, StrBuf *buf) {
-    PMSIData_GetWordStr(ss->dwk, ss->words[index], buf);
+void EasyChatInputSearch_GetResultString(PMSISearch *ss, u8 index, StrBuf *buf) {
+    EasyChatInputData_GetWordString(ss->dwk, ss->words[index], buf);
 }
 
-u16 PMSISearch_GetResultWord(PMSISearch *ss, u32 index) {
+u16 EasyChatInputSearch_GetResultWord(PMSISearch *ss, u32 index) {
     return ss->words[index];
 }

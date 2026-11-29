@@ -26,13 +26,13 @@ struct Percentage {
 static void Percentage_SetVisibleCore(Percentage *percentage, BOOL visible);
 static void Percentage_UpdateActors(Percentage *percentage);
 static void Percentage_SetValueCore(Percentage *percentage, u8 value);
-static void Percentage_SetPosCore(Percentage *percentage, int x, int y);
+static void Percentage_SetPositionCore(Percentage *percentage, int x, int y);
 static u8 Percentage_GetOnes(Percentage *percentage);
 static u8 Percentage_GetTens(Percentage *percentage);
 static u8 Percentage_GetHundreds(Percentage *percentage);
-static void Percentage_GetOnesPos(const Percentage *percentage, s16 *x, s16 *y);
-static void Percentage_GetTensPos(const Percentage *percentage, s16 *x, s16 *y);
-static void Percentage_GetHundredsPos(const Percentage *percentage, s16 *x, s16 *y);
+static void Percentage_GetOnesPosition(const Percentage *percentage, s16 *x, s16 *y);
+static void Percentage_GetTensPosition(const Percentage *percentage, s16 *x, s16 *y);
+static void Percentage_GetHundredsPosition(const Percentage *percentage, s16 *x, s16 *y);
 static Percentage *Percentage_Alloc(HeapID heapId);
 static void Percentage_Free(Percentage *percentage);
 static void Percentage_InitWork(Percentage *percentage, HeapID heapId);
@@ -56,8 +56,8 @@ void Percentage_Delete(Percentage *percentage) {
     Percentage_Free(percentage);
 }
 
-void Percentage_SetPos(Percentage *percentage, int x, int y) {
-    Percentage_SetPosCore(percentage, x, y);
+void Percentage_SetPosition(Percentage *percentage, int x, int y) {
+    Percentage_SetPositionCore(percentage, x, y);
     Percentage_UpdateActors(percentage);
 }
 
@@ -96,7 +96,7 @@ static void Percentage_UpdateActors(Percentage *percentage) {
     ClActor_SetVisible(actor, FALSE);
 
     actor = percentage->actors[ACTOR_HUNDREDS];
-    Percentage_GetHundredsPos(percentage, &pos.x, &pos.y);
+    Percentage_GetHundredsPosition(percentage, &pos.x, &pos.y);
     ClActor_SetSurfacePos(actor, &pos, resources->surface);
     ClActor_SetSequence(actor, resources->digitSequence);
     ClActor_SetAnimTime(actor, Percentage_GetHundreds(percentage) * FX32_ONE);
@@ -104,7 +104,7 @@ static void Percentage_UpdateActors(Percentage *percentage) {
     ClActor_SetVisible(actor, FALSE);
 
     actor = percentage->actors[ACTOR_TENS];
-    Percentage_GetTensPos(percentage, &pos.x, &pos.y);
+    Percentage_GetTensPosition(percentage, &pos.x, &pos.y);
     ClActor_SetSurfacePos(actor, &pos, resources->surface);
     ClActor_SetSequence(actor, resources->digitSequence);
     ClActor_SetAnimTime(actor, Percentage_GetTens(percentage) * FX32_ONE);
@@ -112,7 +112,7 @@ static void Percentage_UpdateActors(Percentage *percentage) {
     ClActor_SetVisible(actor, FALSE);
 
     actor = percentage->actors[ACTOR_ONES];
-    Percentage_GetOnesPos(percentage, &pos.x, &pos.y);
+    Percentage_GetOnesPosition(percentage, &pos.x, &pos.y);
     ClActor_SetSurfacePos(actor, &pos, resources->surface);
     ClActor_SetSequence(actor, resources->digitSequence);
     ClActor_SetAnimTime(actor, Percentage_GetOnes(percentage) * FX32_ONE);
@@ -124,7 +124,7 @@ static void Percentage_SetValueCore(Percentage *percentage, u8 value) {
     percentage->value = value;
 }
 
-static void Percentage_SetPosCore(Percentage *percentage, int x, int y) {
+static void Percentage_SetPositionCore(Percentage *percentage, int x, int y) {
     percentage->x = x;
     percentage->y = y;
 }
@@ -141,17 +141,17 @@ static u8 Percentage_GetHundreds(Percentage *percentage) {
     return percentage->value / 100;
 }
 
-static void Percentage_GetOnesPos(const Percentage *percentage, s16 *x, s16 *y) {
+static void Percentage_GetOnesPosition(const Percentage *percentage, s16 *x, s16 *y) {
     *x = percentage->x + 20;
     *y = percentage->y - 8;
 }
 
-static void Percentage_GetTensPos(const Percentage *percentage, s16 *x, s16 *y) {
+static void Percentage_GetTensPosition(const Percentage *percentage, s16 *x, s16 *y) {
     *x = percentage->x + 15;
     *y = percentage->y - 8;
 }
 
-static void Percentage_GetHundredsPos(const Percentage *percentage, s16 *x, s16 *y) {
+static void Percentage_GetHundredsPosition(const Percentage *percentage, s16 *x, s16 *y) {
     *x = percentage->x + 10;
     *y = percentage->y - 8;
 }

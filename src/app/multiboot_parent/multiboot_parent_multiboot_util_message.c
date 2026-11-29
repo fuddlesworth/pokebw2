@@ -44,7 +44,7 @@ enum {
 
 struct MBUtilMsg {
     HeapID heapId;
-    u8 msgBg;
+    u8 messageBg;
     u8 menuBg;
     u32 windowType;
     // Whether the messages wait for the keys too
@@ -76,19 +76,19 @@ struct MBUtilMsg {
 
 static void MBUtilMsg_FreeSubWindow(MBUtilMsg *msg);
 
-MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 msgBg, u8 menuBg, u32 fileId, BOOL useTalkWin, BOOL useKeys) {
+MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 messageBg, u8 menuBg, u32 fileId, BOOL useTalkWindow, BOOL useKeys) {
     u32 keyCursorUseKeys = useKeys;
     MBUtilMsg *msg = GFL_HeapAllocate(heapId, sizeof(MBUtilMsg), TRUE, "mb_util_msg.c", 104);
 
     msg->heapId = heapId;
-    msg->msgBg = msgBg;
+    msg->messageBg = messageBg;
     msg->menuBg = menuBg;
     msg->useKeys = keyCursorUseKeys;
     msg->window = NULL;
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
     msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
-    LoadSysMsgBox(msgBg, 1, 13, 0, msg->heapId);
-    if (msgBg < 4) {
+    LoadSysMsgBox(messageBg, 1, 13, 0, msg->heapId);
+    if (messageBg < 4) {
         GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, msg->heapId);
     } else {
         GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, msg->heapId);
@@ -103,7 +103,7 @@ MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 msgBg, u8 menuBg, u32 fileId, BOOL
     msg->menu = NULL;
     msg->confirm = NULL;
     msg->cursor = KeyCursor_Create(15, keyCursorUseKeys, TRUE, msg->heapId);
-    if (useTalkWin == TRUE) {
+    if (useTalkWindow == TRUE) {
         TalkMsgWinSetup setup;
 
         GFL_OvlLoad(OVERLAY_ID(36));
@@ -111,7 +111,7 @@ MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 msgBg, u8 menuBg, u32 fileId, BOOL
         setup.camera = NULL;
         setup.font = msg->font;
         setup.frameChar = 10;
-        setup.bg = msgBg;
+        setup.bg = messageBg;
         setup.framePalette = 12;
         setup.winPalette = 14;
         msg->talkWin = TalkMsgWinSys_Create(&setup);
@@ -205,26 +205,26 @@ void MBUtilMsg_SetWindow(MBUtilMsg *msg, u32 type) {
         case MB_UTIL_MSG_WINDOW_NONE:
             break;
         case MB_UTIL_MSG_WINDOW_MIDDLE:
-            msg->window = BmpWin_CreateDynamic(msg->msgBg, 3, 8, 26, 8, 14, TRUE);
+            msg->window = BmpWin_CreateDynamic(msg->messageBg, 3, 8, 26, 8, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_TALL:
-            msg->window = BmpWin_CreateDynamic(msg->msgBg, 3, 2, 26, 18, 14, TRUE);
+            msg->window = BmpWin_CreateDynamic(msg->messageBg, 3, 2, 26, 18, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_TALLER:
-            msg->window = BmpWin_CreateDynamic(msg->msgBg, 3, 2, 26, 20, 14, TRUE);
+            msg->window = BmpWin_CreateDynamic(msg->messageBg, 3, 2, 26, 20, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_BOTTOM_2:
-            msg->window = BmpWin_CreateDynamic(msg->msgBg, 1, 21, 30, 2, 14, TRUE);
+            msg->window = BmpWin_CreateDynamic(msg->messageBg, 1, 21, 30, 2, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_BOTTOM_4:
         case MB_UTIL_MSG_WINDOW_TALK:
-            msg->window = BmpWin_CreateDynamic(msg->msgBg, 1, 19, 30, 4, 14, TRUE);
+            msg->window = BmpWin_CreateDynamic(msg->messageBg, 1, 19, 30, 4, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_BOTTOM_6:
-            msg->window = BmpWin_CreateDynamic(msg->msgBg, 1, 17, 30, 6, 14, TRUE);
+            msg->window = BmpWin_CreateDynamic(msg->messageBg, 1, 17, 30, 6, 14, TRUE);
             break;
         case MB_UTIL_MSG_WINDOW_TOP_4:
-            msg->window = BmpWin_CreateDynamic(msg->msgBg, 1, 1, 30, 4, 14, TRUE);
+            msg->window = BmpWin_CreateDynamic(msg->messageBg, 1, 1, 30, 4, 14, TRUE);
             break;
         }
         msg->windowType = type;
@@ -232,7 +232,7 @@ void MBUtilMsg_SetWindow(MBUtilMsg *msg, u32 type) {
     GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 0);
     BmpWin_FlushChar(msg->window);
     BmpWin_FlushMap(msg->window);
-    GFL_BGSysLoadScr(msg->msgBg);
+    GFL_BGSysLoadScr(msg->messageBg);
 }
 
 void MBUtilMsg_Print(MBUtilMsg *msg, u32 msgId, s32 wait) {
@@ -299,7 +299,7 @@ void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 msgId) {
     msg->queued = TRUE;
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
         TalkMsgWin_DrawWindowFrame(msg->talkWin, msg->window, TALKMSG_WIN_FRAME_NORMAL);
-        GFL_BGSysLoadScr(msg->msgBg);
+        GFL_BGSysLoadScr(msg->messageBg);
     } else {
         BmpWin_DrawFrame(msg->window, TRUE, 1, 13);
     }
@@ -309,7 +309,7 @@ void MBUtilMsg_ClearWindow(MBUtilMsg *msg) {
     GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 0);
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
         TalkMsgWin_ClearWindowFrame(msg->talkWin, msg->window);
-        GFL_BGSysLoadScr(msg->msgBg);
+        GFL_BGSysLoadScr(msg->messageBg);
     } else {
         BmpWin_ClearFrame(msg->window, TRUE);
     }
@@ -466,7 +466,7 @@ BOOL MBUtilMsg_IsPrintDone(MBUtilMsg *msg) {
 void MBUtilMsg_ShowWindow(MBUtilMsg *msg, BOOL shown) {
     msg->mapShown = shown;
     BmpWin_FlushMap(msg->window);
-    GFL_BGSysLoadScr(msg->msgBg);
+    GFL_BGSysLoadScr(msg->messageBg);
 }
 
 void MBUtilMsg_SetShowWaitIcon(MBUtilMsg *msg, BOOL show) {

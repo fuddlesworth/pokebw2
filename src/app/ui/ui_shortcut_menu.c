@@ -81,7 +81,7 @@ struct ShortcutMenuApp {
     u16 palette;
     u16 chars;
     u16 cellAnims;
-    CellActor *clactActors[ACTORS];
+    CellActor *cellActorActors[ACTORS];
     MsgData *menuMsgData;
     Font *menuFont;
     PrintQueue *menuQueue;
@@ -126,7 +126,7 @@ static const BmpMenuListHeader sListHeader = {
 };
 
 static void FreeList(ShortcutMenuList *menu, u16 *listTop, u16 *cursorRow);
-static void ClampListPos(u16 *listTop, u16 *cursorRow, u16 count);
+static void ClampListPosition(u16 *listTop, u16 *cursorRow, u16 count);
 static void CreateList(ShortcutMenuList *menu, u16 listTop, u16 cursorRow, HeapID heapId);
 static void SetActorsY(ShortcutMenuList *menu, u32 y);
 static void ScrollBgIn(TCB *tcb, void *data);
@@ -176,10 +176,10 @@ ShortcutMenuApp *ShortcutMenu_Create(GameData *gameData, u32 mode, ShortcutMenuP
     for (i = 0; i < ACTORS; i++) {
         setup.sequence = i;
         setup.x = sActorX[i];
-        work->clactActors[i] =
+        work->cellActorActors[i] =
             ClActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup, 0, heapId);
-        ClActor_SetVisible(work->clactActors[i], FALSE);
-        ClActor_SetAutoAnim(work->clactActors[i], TRUE);
+        ClActor_SetVisible(work->cellActorActors[i], FALSE);
+        ClActor_SetAutoAnim(work->cellActorActors[i], TRUE);
     }
 
     work->menuMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SHORTCUT_MENU, heapId);
@@ -187,7 +187,7 @@ ShortcutMenuApp *ShortcutMenu_Create(GameData *gameData, u32 mode, ShortcutMenuP
     work->menuQueue = PrintQueue_Create(0x1000, heapId);
     shortcut = SaveControl_GetShortcutSaveCore(GameData_GetSaveControl(gameData));
     SetupMenu(&work->menu, work->listPos, work->menuMsgData, work->menuFont, work->menuQueue, shortcut,
-              work->clactActors, menuHeapId);
+              work->cellActorActors, menuHeapId);
     GFL_BGSysQueueScrLoad(BG);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_OBJ, 12, 4);
 
@@ -213,7 +213,7 @@ void ShortcutMenu_Delete(ShortcutMenuApp *work) {
     GFL_BGSysSetBGEnabled(BG, FALSE);
     FreeMenu(&work->menu, work->listPos);
     for (i = 0; i < ACTORS; i++) {
-        ClActor_Delete(work->clactActors[i]);
+        ClActor_Delete(work->cellActorActors[i]);
     }
     PrintQueue_Clear(work->menuQueue);
     PrintQueue_Free(work->menuQueue);
@@ -269,7 +269,7 @@ void ShortcutMenu_Main(ShortcutMenuApp *work) {
     }
     case STATE_CLOSING:
         for (i = 0; i < ACTORS; i++) {
-            ClActor_SetVisible(work->clactActors[i], FALSE);
+            ClActor_SetVisible(work->cellActorActors[i], FALSE);
         }
         work->scroll = 4;
         work->state = STATE_SCROLL_OUT;
@@ -544,7 +544,7 @@ static void RedrawHighlight(BmpMenuList *list, u8 unused1, u8 unused2) {
     }
 }
 
-static void ClampListPos(u16 *listTop, u16 *cursorRow, u16 count) {
+static void ClampListPosition(u16 *listTop, u16 *cursorRow, u16 count) {
     s32 total = *listTop + *cursorRow;
 
     if (count <= 5) {
@@ -587,7 +587,7 @@ static void CreateList(ShortcutMenuList *menu, u16 listTop, u16 cursorRow, HeapI
         listTop = top;
         cursorRow = row;
     }
-    ClampListPos(&listTop, &cursorRow, count);
+    ClampListPosition(&listTop, &cursorRow, count);
 
     header = sListHeader;
     header.options = menu->options;

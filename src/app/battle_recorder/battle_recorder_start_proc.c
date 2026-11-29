@@ -1,6 +1,6 @@
 // The Battle Recorder's opening and closing screen: it shows the start-up message and opens the sidebars, closes them
 // when the player leaves, or opens the menu at once after a battle video. The name is a guess: the ROM gives none, and
-// br_core.c runs it as BR_PROCID_START
+// br_core.c runs it as BATTLE_RECORDER_PROCID_START
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_core.h"
@@ -25,69 +25,70 @@ typedef struct {
     PrintQueue *que;
     u32 cnt;
     // For the main and the sub screen
-    BrBallEffect *ballEff[2];
-    BrStartProcParam *param;
-} BrStartWork;
+    BrBallEffect *ballEffect[2];
+    BattleRecorderStartProcParam *param;
+} BattleRecorderStartWork;
 
-static BOOL BrStart_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL BrStart_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL BrStart_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BrStart_SeqOpen(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrStart_SeqClose(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrStart_SeqReturn(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrStart_SeqEnd(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
+static BOOL BattleRecorderStart_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL BattleRecorderStart_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL BattleRecorderStart_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
+static void BattleRecorderStart_SequenceOpen(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderStart_SequenceClose(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderStart_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderStart_SequenceEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 
-const GameProcFunctions BR_START_PROC_FUNCTIONS = {
-    BrStart_ProcInit,
-    BrStart_ProcMain,
-    BrStart_ProcExit,
+const GameProcFunctions BATTLE_RECORDER_START_PROC_FUNCTIONS = {
+    BattleRecorderStart_ProcInit,
+    BattleRecorderStart_ProcMain,
+    BattleRecorderStart_ProcExit,
 };
 
-static BOOL BrStart_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    BrStartProcParam *p = param;
-    BrStartWork *wk;
-    BrSeqFunc seqFunc;
+static BOOL BattleRecorderStart_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+    BattleRecorderStartProcParam *p = param;
+    BattleRecorderStartWork *wk;
+    BattleRecorderSequenceFunction sequenceFunction;
 
-    wk = GFL_ProcInitSubsystem(proc, sizeof(BrStartWork), BrProcSys_GetHeapID(p->procSys));
-    MI_CpuFill8(wk, 0, sizeof(BrStartWork));
+    wk =
+        GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderStartWork), BattleRecorderProcSystem_GetHeapID(p->procSystem));
+    MI_CpuFill8(wk, 0, sizeof(BattleRecorderStartWork));
     wk->param = p;
-    wk->heapId = BrProcSys_GetHeapID(p->procSys);
+    wk->heapId = BattleRecorderProcSystem_GetHeapID(p->procSystem);
     wk->que = PrintQueue_CreateDefault(wk->heapId);
-    wk->ballEff[CLACT_SURFACE_MAIN] = BrBallEff_Init(p->unit, p->res, CLACT_SURFACE_MAIN, wk->heapId);
-    wk->ballEff[CLACT_SURFACE_SUB] = BrBallEff_Init(p->unit, p->res, CLACT_SURFACE_SUB, wk->heapId);
-    BrBallEff_SetAnmSeq(wk->ballEff[CLACT_SURFACE_MAIN], 1);
-    BrBallEff_SetAnmSeq(wk->ballEff[CLACT_SURFACE_SUB], 1);
+    wk->ballEffect[CLACT_SURFACE_MAIN] = BattleRecorderBallEffect_Init(p->unit, p->res, CLACT_SURFACE_MAIN, wk->heapId);
+    wk->ballEffect[CLACT_SURFACE_SUB] = BattleRecorderBallEffect_Init(p->unit, p->res, CLACT_SURFACE_SUB, wk->heapId);
+    BattleRecorderBallEffect_SetAnimSequence(wk->ballEffect[CLACT_SURFACE_MAIN], 1);
+    BattleRecorderBallEffect_SetAnimSequence(wk->ballEffect[CLACT_SURFACE_SUB], 1);
 
-    if (p->mode == BR_START_MODE_OPEN) {
-        seqFunc = BrStart_SeqOpen;
-    } else if (p->mode == BR_START_MODE_CLOSE) {
-        seqFunc = BrStart_SeqClose;
+    if (p->mode == BATTLE_RECORDER_START_MODE_OPEN) {
+        sequenceFunction = BattleRecorderStart_SequenceOpen;
+    } else if (p->mode == BATTLE_RECORDER_START_MODE_CLOSE) {
+        sequenceFunction = BattleRecorderStart_SequenceClose;
     } else {
-        seqFunc = BrStart_SeqReturn;
+        sequenceFunction = BattleRecorderStart_SequenceReturn;
     }
-    wk->seq = BrSeq_Init(wk, seqFunc, wk->heapId);
+    wk->seq = BattleRecorderSequence_Init(wk, sequenceFunction, wk->heapId);
     return TRUE;
 }
 
-static BOOL BrStart_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    BrStartWork *wk = work;
+static BOOL BattleRecorderStart_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+    BattleRecorderStartWork *wk = work;
 
-    BrBallEff_Exit(wk->ballEff[CLACT_SURFACE_MAIN]);
-    BrBallEff_Exit(wk->ballEff[CLACT_SURFACE_SUB]);
+    BattleRecorderBallEffect_Exit(wk->ballEffect[CLACT_SURFACE_MAIN]);
+    BattleRecorderBallEffect_Exit(wk->ballEffect[CLACT_SURFACE_SUB]);
     PrintQueue_Free(wk->que);
-    BrSeq_Exit(wk->seq);
+    BattleRecorderSequence_Exit(wk->seq);
     GFL_ProcReleaseSubsystem(proc);
     return TRUE;
 }
 
-static BOOL BrStart_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BrStartWork *wk = work;
+static BOOL BattleRecorderStart_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+    BattleRecorderStartWork *wk = work;
 
-    BrSeq_Main(wk->seq);
+    BattleRecorderSequence_Main(wk->seq);
     PrintQueue_Main(wk->que);
-    BrBallEff_Main(wk->ballEff[CLACT_SURFACE_MAIN]);
-    BrBallEff_Main(wk->ballEff[CLACT_SURFACE_SUB]);
-    if (BrSeq_IsEnd(wk->seq)) {
+    BattleRecorderBallEffect_Main(wk->ballEffect[CLACT_SURFACE_MAIN]);
+    BattleRecorderBallEffect_Main(wk->ballEffect[CLACT_SURFACE_SUB]);
+    if (BattleRecorderSequence_IsEnd(wk->seq)) {
         return TRUE;
     }
     return FALSE;
@@ -95,197 +96,205 @@ static BOOL BrStart_ProcMain(GameProc *proc, u32 *state, void *param, void *work
 
 // Starts the Battle Recorder up: the balls gather, the start-up message waits for a touch, then the sidebars open and
 // the menu follows
-static void BrStart_SeqOpen(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
+static void BattleRecorderStart_SequenceOpen(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
-        SEQ_BALL_MAIN_START,
-        SEQ_BALL_MAIN_WAIT,
-        SEQ_BALL_SUB_START,
-        SEQ_BALL_SUB_WAIT,
-        SEQ_MSG_FADEIN_START,
-        SEQ_MSG_FADEIN_WAIT,
-        SEQ_MSG_FADEIN2_START,
-        SEQ_MSG_FADEIN2_WAIT,
-        SEQ_TOUCH_WAIT,
-        SEQ_OPEN_START,
-        SEQ_OPEN_WAIT,
-        SEQ_FADEOUT_START,
-        SEQ_FADEOUT_WAIT,
+        SEQUENCE_BALL_MAIN_START,
+        SEQUENCE_BALL_MAIN_WAIT,
+        SEQUENCE_BALL_SUB_START,
+        SEQUENCE_BALL_SUB_WAIT,
+        SEQUENCE_MESSAGE_FADEIN_START,
+        SEQUENCE_MESSAGE_FADEIN_WAIT,
+        SEQUENCE_MESSAGE_FADEIN2_START,
+        SEQUENCE_MESSAGE_FADEIN2_WAIT,
+        SEQUENCE_TOUCH_WAIT,
+        SEQUENCE_OPEN_START,
+        SEQUENCE_OPEN_WAIT,
+        SEQUENCE_FADEOUT_START,
+        SEQUENCE_FADEOUT_WAIT,
         SEQ_END,
     };
-    BrStartWork *wk = p_wk_adrs;
+    BattleRecorderStartWork *wk = p_work_adrs;
 
-    switch (*p_seq) {
-    case SEQ_BALL_MAIN_START: {
-        BrPoint pos;
+    switch (*p_sequence) {
+    case SEQUENCE_BALL_MAIN_START: {
+        BattleRecorderPoint pos;
 
         pos.x = 0x80;
         pos.y = 0x60;
-        BrBallEff_Start(wk->ballEff[CLACT_SURFACE_MAIN], BR_BALL_EFFECT_LINE, &pos);
+        BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_LINE, &pos);
         GFL_SndSEPlay(SEQ_SE_BREC_03);
-        *p_seq = SEQ_BALL_MAIN_WAIT;
+        *p_sequence = SEQUENCE_BALL_MAIN_WAIT;
         break;
     }
-    case SEQ_BALL_MAIN_WAIT:
-        if (BrBallEff_IsEnd(wk->ballEff[CLACT_SURFACE_MAIN])) {
-            *p_seq = SEQ_BALL_SUB_START;
+    case SEQUENCE_BALL_MAIN_WAIT:
+        if (BattleRecorderBallEffect_IsEnd(wk->ballEffect[CLACT_SURFACE_MAIN])) {
+            *p_sequence = SEQUENCE_BALL_SUB_START;
         }
         break;
-    case SEQ_BALL_SUB_START: {
-        BrPoint pos;
+    case SEQUENCE_BALL_SUB_START: {
+        BattleRecorderPoint pos;
 
         pos.x = 0x80;
         pos.y = -8;
-        BrBallEff_Start(wk->ballEff[CLACT_SURFACE_SUB], BR_BALL_EFFECT_LINE_ROT, &pos);
-        *p_seq = SEQ_BALL_SUB_WAIT;
+        BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_LINE_ROT, &pos);
+        *p_sequence = SEQUENCE_BALL_SUB_WAIT;
         break;
     }
-    case SEQ_BALL_SUB_WAIT:
-        if (BrBallEff_IsEnd(wk->ballEff[CLACT_SURFACE_SUB])) {
-            *p_seq = SEQ_MSG_FADEIN_START;
+    case SEQUENCE_BALL_SUB_WAIT:
+        if (BattleRecorderBallEffect_IsEnd(wk->ballEffect[CLACT_SURFACE_SUB])) {
+            *p_sequence = SEQUENCE_MESSAGE_FADEIN_START;
         }
         break;
-    case SEQ_MSG_FADEIN_START: {
+    case SEQUENCE_MESSAGE_FADEIN_START: {
         Font *font;
         MsgData *msg;
 
-        wk->msgWin = BrMsgWin_Init(4, 8, 16, 16, 2, 14, wk->que, wk->heapId);
-        font = BrRes_GetFont(wk->param->res);
-        msg = BrRes_GetMsgData(wk->param->res);
-        BrMsgWin_Print(wk->msgWin, msg, 0xe4, font, 0x440);
-        BrFade_StartFadeEx(wk->param->fade, BR_FADE_TYPE_PLTT, BR_FADE_PLTT_SUB_BG12_13_WHITE, BR_FADE_DIR_OUT, 4);
-        *p_seq = SEQ_MSG_FADEIN_WAIT;
+        wk->msgWin = BattleRecorderMessageWindow_Init(4, 8, 16, 16, 2, 14, wk->que, wk->heapId);
+        font = BattleRecorderResource_GetFont(wk->param->res);
+        msg = BattleRecorderResource_GetMessageData(wk->param->res);
+        BattleRecorderMessageWindow_Print(wk->msgWin, msg, 0xe4, font, 0x440);
+        BattleRecorderFade_StartFadeEx(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_PLTT,
+                                       BATTLE_RECORDER_FADE_PLTT_SUB_BG12_13_WHITE, BATTLE_RECORDER_FADE_DIRECTION_OUT,
+                                       4);
+        *p_sequence = SEQUENCE_MESSAGE_FADEIN_WAIT;
         break;
     }
-    case SEQ_MSG_FADEIN_WAIT:
-        if (BrFade_IsEnd(wk->param->fade)) {
-            *p_seq = SEQ_MSG_FADEIN2_START;
+    case SEQUENCE_MESSAGE_FADEIN_WAIT:
+        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+            *p_sequence = SEQUENCE_MESSAGE_FADEIN2_START;
         }
         break;
-    case SEQ_MSG_FADEIN2_START:
-        BrFade_StartFadeEx(wk->param->fade, BR_FADE_TYPE_PLTT, BR_FADE_PLTT_SUB_BG12_13_WHITE, BR_FADE_DIR_IN, 4);
-        *p_seq = SEQ_MSG_FADEIN2_WAIT;
+    case SEQUENCE_MESSAGE_FADEIN2_START:
+        BattleRecorderFade_StartFadeEx(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_PLTT,
+                                       BATTLE_RECORDER_FADE_PLTT_SUB_BG12_13_WHITE, BATTLE_RECORDER_FADE_DIRECTION_IN,
+                                       4);
+        *p_sequence = SEQUENCE_MESSAGE_FADEIN2_WAIT;
         break;
-    case SEQ_MSG_FADEIN2_WAIT:
-        if (BrFade_IsEnd(wk->param->fade)) {
-            *p_seq = SEQ_TOUCH_WAIT;
+    case SEQUENCE_MESSAGE_FADEIN2_WAIT:
+        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+            *p_sequence = SEQUENCE_TOUCH_WAIT;
         }
         break;
-    case SEQ_TOUCH_WAIT:
+    case SEQUENCE_TOUCH_WAIT:
         if (GFL_HIDIsTouchPressed()) {
             GFL_SndSEPlay(SEQ_SE_BREC_02);
-            BrMsgWin_Exit(wk->msgWin);
+            BattleRecorderMessageWindow_Exit(wk->msgWin);
             wk->msgWin = NULL;
             GFL_BGSysLoadScr(4);
-            *p_seq = SEQ_OPEN_START;
+            *p_sequence = SEQUENCE_OPEN_START;
         }
         break;
-    case SEQ_OPEN_START:
-        BrFade_StartFadeEx(wk->param->fade, BR_FADE_TYPE_PLTT, BR_FADE_DISPLAY_BOTH, BR_FADE_DIR_IN, 48);
-        BrSidebar_StartOpen(wk->param->sidebar);
-        *p_seq = SEQ_OPEN_WAIT;
+    case SEQUENCE_OPEN_START:
+        BattleRecorderFade_StartFadeEx(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_PLTT,
+                                       BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN, 48);
+        BattleRecorderSidebar_StartOpen(wk->param->sidebar);
+        *p_sequence = SEQUENCE_OPEN_WAIT;
         break;
-    case SEQ_OPEN_WAIT: {
+    case SEQUENCE_OPEN_WAIT: {
         BOOL isEnd = TRUE;
 
-        isEnd &= BrFade_IsEnd(wk->param->fade);
+        isEnd &= BattleRecorderFade_IsEnd(wk->param->fade);
         if (isEnd) {
-            BrBallEff_Start(wk->ballEff[CLACT_SURFACE_SUB], BR_BALL_EFFECT_RING, NULL);
-            *p_seq = SEQ_FADEOUT_START;
+            BattleRecorderBallEffect_Start(wk->ballEffect[CLACT_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_RING, NULL);
+            *p_sequence = SEQUENCE_FADEOUT_START;
         }
         break;
     }
-    case SEQ_FADEOUT_START:
-        BrFade_StartFadeEx(wk->param->fade, BR_FADE_TYPE_ALPHA_BG012, BR_FADE_DISPLAY_BOTH, BR_FADE_DIR_OUT, 1);
-        *p_seq = SEQ_FADEOUT_WAIT;
+    case SEQUENCE_FADEOUT_START:
+        BattleRecorderFade_StartFadeEx(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+                                       BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT, 1);
+        *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
-    case SEQ_FADEOUT_WAIT:
-        if (BrFade_IsEnd(wk->param->fade)) {
-            *p_seq = SEQ_END;
+    case SEQUENCE_FADEOUT_WAIT:
+        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+            *p_sequence = SEQ_END;
         }
         break;
     case SEQ_END:
-        if (BrBallEff_IsEnd(wk->ballEff[CLACT_SURFACE_SUB])) {
-            BrProcSys_Push(wk->param->procSys, BR_PROCID_MENU);
-            BrSeq_SetNext(p_seqwk, BrStart_SeqEnd);
+        if (BattleRecorderBallEffect_IsEnd(wk->ballEffect[CLACT_SURFACE_SUB])) {
+            BattleRecorderProcSystem_Push(wk->param->procSystem, BATTLE_RECORDER_PROCID_MENU);
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderStart_SequenceEnd);
         }
         break;
     }
 
     if (wk->msgWin != NULL) {
-        BrMsgWin_Main(wk->msgWin);
+        BattleRecorderMessageWindow_Main(wk->msgWin);
     }
 }
 
 // Closes the sidebars and leaves the Battle Recorder
-static void BrStart_SeqClose(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
+static void BattleRecorderStart_SequenceClose(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
         SEQ_INIT,
-        SEQ_CLOSE_START,
+        SEQUENCE_CLOSE_START,
         SEQ_WAIT,
-        SEQ_FADEOUT_WAIT,
+        SEQUENCE_FADEOUT_WAIT,
         SEQ_END,
     };
-    BrStartWork *wk = p_wk_adrs;
+    BattleRecorderStartWork *wk = p_work_adrs;
 
-    switch (*p_seq) {
+    switch (*p_sequence) {
     case SEQ_INIT:
-        *p_seq = SEQ_CLOSE_START;
+        *p_sequence = SEQUENCE_CLOSE_START;
         break;
-    case SEQ_CLOSE_START:
-        BrSidebar_StartClose(wk->param->sidebar);
-        *p_seq = SEQ_WAIT;
+    case SEQUENCE_CLOSE_START:
+        BattleRecorderSidebar_StartClose(wk->param->sidebar);
+        *p_sequence = SEQ_WAIT;
         break;
     case SEQ_WAIT:
         if (wk->cnt++ > 0) {
             wk->cnt = 0;
-            BrFade_StartFadeEx(wk->param->fade, BR_FADE_TYPE_PLTT, BR_FADE_DISPLAY_BOTH, BR_FADE_DIR_OUT, 26);
-            *p_seq = SEQ_FADEOUT_WAIT;
+            BattleRecorderFade_StartFadeEx(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_PLTT,
+                                           BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT, 26);
+            *p_sequence = SEQUENCE_FADEOUT_WAIT;
         }
         break;
-    case SEQ_FADEOUT_WAIT: {
+    case SEQUENCE_FADEOUT_WAIT: {
         BOOL isEnd = TRUE;
 
-        isEnd &= BrFade_IsEnd(wk->param->fade);
+        isEnd &= BattleRecorderFade_IsEnd(wk->param->fade);
         if (isEnd) {
-            *p_seq = SEQ_END;
+            *p_sequence = SEQ_END;
         }
         break;
     }
     case SEQ_END:
-        BrProcSys_Pop(wk->param->procSys);
-        BrSeq_SetNext(p_seqwk, BrStart_SeqEnd);
+        BattleRecorderProcSystem_Pop(wk->param->procSystem);
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderStart_SequenceEnd);
         break;
     }
 }
 
 // Opens the menu at once, with the sidebars already open
-static void BrStart_SeqReturn(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
+static void BattleRecorderStart_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
     enum {
-        SEQ_FADEOUT_START,
-        SEQ_FADEOUT_WAIT,
+        SEQUENCE_FADEOUT_START,
+        SEQUENCE_FADEOUT_WAIT,
         SEQ_END,
     };
-    BrStartWork *wk = p_wk_adrs;
+    BattleRecorderStartWork *wk = p_work_adrs;
 
-    switch (*p_seq) {
-    case SEQ_FADEOUT_START:
-        BrFade_StartFadeEx(wk->param->fade, BR_FADE_TYPE_ALPHA_BG012, BR_FADE_DISPLAY_BOTH, BR_FADE_DIR_OUT, 1);
-        *p_seq = SEQ_FADEOUT_WAIT;
+    switch (*p_sequence) {
+    case SEQUENCE_FADEOUT_START:
+        BattleRecorderFade_StartFadeEx(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+                                       BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT, 1);
+        *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
-    case SEQ_FADEOUT_WAIT:
-        if (BrFade_IsEnd(wk->param->fade)) {
-            *p_seq = SEQ_END;
+    case SEQUENCE_FADEOUT_WAIT:
+        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+            *p_sequence = SEQ_END;
         }
         break;
     case SEQ_END:
-        BrSidebar_SetEndPos(wk->param->sidebar);
-        BrSidebar_StartBound(wk->param->sidebar);
-        BrProcSys_Push(wk->param->procSys, BR_PROCID_MENU);
-        BrSeq_SetNext(p_seqwk, BrStart_SeqEnd);
+        BattleRecorderSidebar_SetEndPosition(wk->param->sidebar);
+        BattleRecorderSidebar_StartBound(wk->param->sidebar);
+        BattleRecorderProcSystem_Push(wk->param->procSystem, BATTLE_RECORDER_PROCID_MENU);
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderStart_SequenceEnd);
         break;
     }
 }
 
-static void BrStart_SeqEnd(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrSeq_End(p_seqwk);
+static void BattleRecorderStart_SequenceEnd(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BattleRecorderSequence_End(p_seqwk);
 }

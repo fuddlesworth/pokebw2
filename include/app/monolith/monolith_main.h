@@ -113,11 +113,11 @@ typedef struct {
     u32 chars;
     u32 cellAnims;
     u32 fontPalette;
-} MonolithActorRes;
+} MonolithActorResource;
 
 struct MonolithWork {
     PaletteFade *fade;
-    ActorPalSlots *palSlots;
+    ActorPalSlots *paletteSlots;
     PrintQueue *printQueue;
     Font *font;
     WordSet *wordSet;
@@ -125,21 +125,21 @@ struct MonolithWork {
     TCBExManager *tcbMgr;
     // Message files 87 (lines of spaces), 263 (the pass powers' names), 264 (their descriptions) and 89 (the
     // monolith's own text)
-    MsgData *msgBlank;
-    MsgData *msgPowerNames;
-    MsgData *msgPowerInfo;
-    MsgData *msgMonolith;
+    MsgData *messageBlank;
+    MsgData *messagePowerNames;
+    MsgData *messagePowerInfo;
+    MsgData *messageMonolith;
     BmpOamSys *bmpOam;
     ArcTool *arc;
     PassPowerData *passPowerData;
     AppPrintsysCommon printsys;
-    MonolithActorRes actorRes[2];
+    MonolithActorResource actorResource[2];
     u8 unk60[0x90];
     MonolithState state;
     MonolithScreenParam screen;
     TCB *vblankTask;
-    GameProcManager *topProcMgr;
-    GameProcManager *bottomProcMgr;
+    GameProcManager *topProcManager;
+    GameProcManager *bottomProcManager;
     // The screen shown, and whether its procs were started
     u8 current;
     u8 topStarted;

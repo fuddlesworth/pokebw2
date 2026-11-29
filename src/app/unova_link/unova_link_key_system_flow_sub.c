@@ -64,12 +64,12 @@ enum {
 
 // Message columns after expanding the version-dependent city key into two city messages.
 enum {
-    KEY_EXCHANGE_MSG_COLUMN_EASY = 0,
-    KEY_EXCHANGE_MSG_COLUMN_CHALLENGE = 1,
-    KEY_EXCHANGE_MSG_COLUMN_TREEHOLLOW = 2,
-    KEY_EXCHANGE_MSG_COLUMN_TOWER = 3,
-    KEY_EXCHANGE_MSG_COLUMN_IRON = 4,
-    KEY_EXCHANGE_MSG_COLUMN_ICEBERG = 5,
+    KEY_EXCHANGE_MESSAGE_COLUMN_EASY = 0,
+    KEY_EXCHANGE_MESSAGE_COLUMN_CHALLENGE = 1,
+    KEY_EXCHANGE_MESSAGE_COLUMN_TREEHOLLOW = 2,
+    KEY_EXCHANGE_MESSAGE_COLUMN_TOWER = 3,
+    KEY_EXCHANGE_MESSAGE_COLUMN_IRON = 4,
+    KEY_EXCHANGE_MESSAGE_COLUMN_ICEBERG = 5,
 };
 
 // The Key System's helpers: the key state, the key lists, the key messages and the key animations, and the scene
@@ -241,8 +241,9 @@ void KeySystemSaveInfo_Init(KeySystemSaveInfo *info, GameData *gameData) {
     }
 }
 
-void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemClAct *cellActor, KeySystemList **list,
-                             MsgData *msgData, Font *font, KeyInfoSave *keyInfo, GameData *gameData, HeapID heapId) {
+void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemCellActor *cellActor,
+                             KeySystemList **list, MsgData *msgData, Font *font, KeyInfoSave *keyInfo,
+                             GameData *gameData, HeapID heapId) {
     KeySystemListSetup setup;
     ClActorPos pos;
     int i;
@@ -265,10 +266,10 @@ void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemC
     }
     // The locks of the items
     for (i = KEY_SYSTEM_ACTOR_LOCK_FIRST; i <= KEY_SYSTEM_ACTOR_LOCK_THIRD; i++) {
-        ClActor_SetVisible(KeySystemClAct_Create(cellActor, i, heapId), FALSE);
+        ClActor_SetVisible(KeySystemCellActor_Create(cellActor, i, heapId), FALSE);
     }
     // The cursor at the setting
-    ClActor_SetVisible(KeySystemClAct_Create(cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING, heapId), FALSE);
+    ClActor_SetVisible(KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING, heapId), FALSE);
     MI_CpuFill8(&setup, 0, sizeof(KeySystemListSetup));
     setup.bg = 1;
     setup.unk04 = 14;
@@ -285,7 +286,7 @@ void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemC
         setup.items[i].x = 16;
         setup.items[i].y = i * (setup.items[0].height + 2) + 3;
         if (i + KEY_SYSTEM_ACTOR_LOCK_FIRST <= KEY_SYSTEM_ACTOR_LOCK_THIRD) {
-            CellActor *lock = KeySystemClAct_GetActor(cellActor, i + KEY_SYSTEM_ACTOR_LOCK_FIRST);
+            CellActor *lock = KeySystemCellActor_GetActor(cellActor, i + KEY_SYSTEM_ACTOR_LOCK_FIRST);
 
             pos.x = (setup.items[i].x + setup.items[i].width - 1) * 8;
             pos.y = (setup.items[i].y + 1) * 8;
@@ -301,10 +302,10 @@ void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemC
 void KeySystemKeySelect_Free(KeySystemKeySelect *keySelect) {
     KeySystemList_Free(*keySelect->list);
     *keySelect->list = NULL;
-    KeySystemClAct_Delete(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD);
-    KeySystemClAct_Delete(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND);
-    KeySystemClAct_Delete(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_FIRST);
-    KeySystemClAct_Delete(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
+    KeySystemCellActor_Delete(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD);
+    KeySystemCellActor_Delete(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND);
+    KeySystemCellActor_Delete(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_FIRST);
+    KeySystemCellActor_Delete(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
 }
 
 void KeySystemKeySelect_Update(KeySystemKeySelect *keySelect) {
@@ -376,12 +377,12 @@ static void KeySystemKeySelect_SetupDifficulty(KeySystemKeySelect *keySelect, Ke
     setup->items[KEY_DIFFICULTY_MENU_BACK].msgId = KeySystem_Text_Back;
     keySelect->select = KeySystemKeySelect_SelectDifficulty;
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_EASY)) {
-        ClActor_SetVisible(KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_FIRST), TRUE);
+        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_FIRST), TRUE);
     }
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_CHALLENGE)) {
-        ClActor_SetVisible(KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD), TRUE);
+        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD), TRUE);
     }
-    cursor = KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
+    cursor = KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
     KeySystemKeySelect_MoveCursor(cursor, setup, GetGameDifficulty(keySelect->keyInfo));
 }
 
@@ -406,8 +407,8 @@ static int KeySystemKeySelect_SelectDifficulty(int index, KeySystemKeySelect *ke
         }
         SetGameDifficulty(keySelect->keyInfo, index);
         setup = KeySystemList_GetSetup(*keySelect->list);
-        KeySystemKeySelect_MoveCursor(KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING),
-                                      setup, index);
+        KeySystemKeySelect_MoveCursor(
+            KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING), setup, index);
     }
     return KEY_SELECT_DONE;
 }
@@ -426,9 +427,9 @@ static void KeySystemKeySelect_SetupCity(KeySystemKeySelect *keySelect, KeySyste
     setup->items[KEY_CITY_MENU_BACK].msgId = KeySystem_Text_Back;
     keySelect->select = KeySystemKeySelect_SelectCity;
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_CITY)) {
-        ClActor_SetVisible(KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
+        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
     }
-    cursor = KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
+    cursor = KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
     KeySystemKeySelect_MoveCursor(cursor, setup, KeyInfo_GetCityKey(keySelect->keyInfo));
 }
 
@@ -461,8 +462,8 @@ static int KeySystemKeySelect_SelectCity(int index, KeySystemKeySelect *keySelec
         }
         KeyInfo_SetCityKey(keySelect->keyInfo, index);
         setup = KeySystemList_GetSetup(*keySelect->list);
-        KeySystemKeySelect_MoveCursor(KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING),
-                                      setup, index);
+        KeySystemKeySelect_MoveCursor(
+            KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING), setup, index);
     }
     return KEY_SELECT_DONE;
 }
@@ -477,12 +478,12 @@ static void KeySystemKeySelect_SetupChamber(KeySystemKeySelect *keySelect, KeySy
     setup->items[KEY_CHAMBER_MENU_BACK].msgId = KeySystem_Text_Back;
     keySelect->select = KeySystemKeySelect_SelectChamber;
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_IRON)) {
-        ClActor_SetVisible(KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
+        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
     }
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_ICEBERG)) {
-        ClActor_SetVisible(KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD), TRUE);
+        ClActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_THIRD), TRUE);
     }
-    cursor = KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
+    cursor = KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING);
     KeySystemKeySelect_MoveCursor(cursor, setup, KeyInfo_GetChamberKey(keySelect->keyInfo));
 }
 
@@ -507,17 +508,17 @@ static int KeySystemKeySelect_SelectChamber(int index, KeySystemKeySelect *keySe
         }
         KeyInfo_SetChamberKey(keySelect->keyInfo, index);
         setup = KeySystemList_GetSetup(*keySelect->list);
-        KeySystemKeySelect_MoveCursor(KeySystemClAct_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING),
-                                      setup, index);
+        KeySystemKeySelect_MoveCursor(
+            KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_CURRENT_SETTING), setup, index);
     }
     return KEY_SELECT_DONE;
 }
 
-u16 KeySystemFlow_GetDifficultyMsg(KeyInfoSave *keyInfo) {
+u16 KeySystemFlow_GetDifficultyMessage(KeyInfoSave *keyInfo) {
     return GetGameDifficulty(keyInfo) + KeySystem_Text_ChangeDifficultyCurrentMode;
 }
 
-u16 KeySystemFlow_GetCityMsg(KeyInfoSave *keyInfo) {
+u16 KeySystemFlow_GetCityMessage(KeyInfoSave *keyInfo) {
 #ifdef BLACK2
     return KeyInfo_GetCityKey(keyInfo) + KeySystem_Text_SwapWhiteForestBlack;
 #else
@@ -525,18 +526,18 @@ u16 KeySystemFlow_GetCityMsg(KeyInfoSave *keyInfo) {
 #endif
 }
 
-u16 KeySystemFlow_GetChamberMsg(KeyInfoSave *keyInfo) {
+u16 KeySystemFlow_GetChamberMessage(KeyInfoSave *keyInfo) {
     return KeyInfo_GetChamberKey(keyInfo) + KeySystem_Text_ChangeWhatLiesBeyond;
 }
 
-u16 KeySystemFlow_GetSettingsMsg(KeyInfoSave *keyInfo, u16 item) {
+u16 KeySystemFlow_GetSettingsMessage(KeyInfoSave *keyInfo, u16 item) {
     switch (item) {
     case KEY_LIST_DIFFICULTY:
-        return KeySystemFlow_GetDifficultyMsg(keyInfo);
+        return KeySystemFlow_GetDifficultyMessage(keyInfo);
     case KEY_LIST_CITY:
-        return KeySystemFlow_GetCityMsg(keyInfo);
+        return KeySystemFlow_GetCityMessage(keyInfo);
     case KEY_LIST_CHAMBER:
-        return KeySystemFlow_GetChamberMsg(keyInfo);
+        return KeySystemFlow_GetChamberMessage(keyInfo);
     case KEY_LIST_BACK:
         return KeySystem_Text_GoBackKeySystems;
     }
@@ -544,7 +545,7 @@ u16 KeySystemFlow_GetSettingsMsg(KeyInfoSave *keyInfo, u16 item) {
 }
 
 // Formats into wk->strBuf what receiving or sending a key says, and returns whether the key goes
-BOOL KeySystemFlow_FormatKeyMsg(KeySystemWork *wk, int key, BOOL receive) {
+BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *wk, int key, BOOL receive) {
     BOOL exchange;
     u16 msgId;
     StrBuf *str;
@@ -573,9 +574,9 @@ BOOL KeySystemFlow_FormatKeyMsg(KeySystemWork *wk, int key, BOOL receive) {
         // The city key has a message for each city
         if (key == KEY_SYSTEM_KEY_CITY) {
 #ifdef BLACK2
-            key = receive ? KEY_EXCHANGE_MSG_COLUMN_TREEHOLLOW : KEY_EXCHANGE_MSG_COLUMN_TOWER;
+            key = receive ? KEY_EXCHANGE_MESSAGE_COLUMN_TREEHOLLOW : KEY_EXCHANGE_MESSAGE_COLUMN_TOWER;
 #else
-            key = receive ? KEY_EXCHANGE_MSG_COLUMN_TOWER : KEY_EXCHANGE_MSG_COLUMN_TREEHOLLOW;
+            key = receive ? KEY_EXCHANGE_MESSAGE_COLUMN_TOWER : KEY_EXCHANGE_MESSAGE_COLUMN_TREEHOLLOW;
 #endif
         } else if (key > KEY_SYSTEM_KEY_CITY) {
             key++;
@@ -592,36 +593,36 @@ BOOL KeySystemFlow_FormatKeyMsg(KeySystemWork *wk, int key, BOOL receive) {
     return FALSE;
 }
 
-void KeySystemKeyAnim_Init(KeySystemKeyAnim *anim, KeySystemClAct *cellActor, KeySystemMsgWin *msgWin, Font *font,
-                           HeapID heapId) {
+void KeySystemKeyAnim_Init(KeySystemKeyAnim *anim, KeySystemCellActor *cellActor, KeySystemMessageWindow *msgWin,
+                           Font *font, HeapID heapId) {
     MI_CpuFill8(anim, 0, sizeof(KeySystemKeyAnim));
     anim->cellActor = cellActor;
     anim->msgWin = msgWin;
     anim->font = font;
-    anim->oamSys = BmpOam_Init(heapId, KeySystemClAct_GetUnit(cellActor));
+    anim->oamSystem = BmpOam_Init(heapId, KeySystemCellActor_GetUnit(cellActor));
     anim->str = GFL_StrBufCreate(281, heapId);
-    anim->keyActor = KeySystemClAct_Create(cellActor, KEY_SYSTEM_ACTOR_KEY, heapId);
-    anim->effectActor = KeySystemClAct_Create(cellActor, KEY_SYSTEM_ACTOR_UNLOCK_EFFECT, heapId);
-    anim->lockActor = KeySystemClAct_Create(cellActor, KEY_SYSTEM_ACTOR_ANIMATED_LOCK, heapId);
-    anim->plateActor = KeySystemClAct_Create(cellActor, KEY_SYSTEM_ACTOR_NAMEPLATE, heapId);
+    anim->keyActor = KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_KEY, heapId);
+    anim->effectActor = KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_UNLOCK_EFFECT, heapId);
+    anim->lockActor = KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_ANIMATED_LOCK, heapId);
+    anim->plateActor = KeySystemCellActor_Create(cellActor, KEY_SYSTEM_ACTOR_NAMEPLATE, heapId);
     {
         ClActorSetup setup = { 192, 98, 0, 1, 1 };
 
-        anim->text =
-            KeySystemOamText_Create(&setup, 16, 2, KeySystemClAct_GetResource(cellActor, KEY_SYSTEM_RESOURCE_PALETTE),
-                                    3, CLACT_SURFACE_MAIN, anim->oamSys, heapId);
+        anim->text = KeySystemOamText_Create(&setup, 16, 2,
+                                             KeySystemCellActor_GetResource(cellActor, KEY_SYSTEM_RESOURCE_PALETTE), 3,
+                                             CLACT_SURFACE_MAIN, anim->oamSystem, heapId);
         BmpOam_ActorSetDrawEnable(KeySystemOamText_GetActor(anim->text), FALSE);
     }
 }
 
 void KeySystemKeyAnim_Free(KeySystemKeyAnim *anim) {
     KeySystemOamText_Free(anim->text);
-    KeySystemClAct_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_NAMEPLATE);
-    KeySystemClAct_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_ANIMATED_LOCK);
-    KeySystemClAct_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_UNLOCK_EFFECT);
-    KeySystemClAct_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_KEY);
+    KeySystemCellActor_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_NAMEPLATE);
+    KeySystemCellActor_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_ANIMATED_LOCK);
+    KeySystemCellActor_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_UNLOCK_EFFECT);
+    KeySystemCellActor_Delete(anim->cellActor, KEY_SYSTEM_ACTOR_KEY);
     GFL_StrBufFree(anim->str);
-    BmpOam_Exit(anim->oamSys);
+    BmpOam_Exit(anim->oamSystem);
 }
 
 void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MsgData *msgData, u16 msgId, StrBuf *str, BOOL enabled) {
@@ -693,7 +694,7 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         if (KeySystemAccelMove_Update(&anim->move)) {
             anim->state++;
         }
-        KeySystemAccelMove_GetPos(&anim->move, &pos);
+        KeySystemAccelMove_GetPosition(&anim->move, &pos);
         actorPos = pos;
         ClActor_SetSurfacePos(anim->plateActor, &actorPos, CLACT_SURFACE_MAIN);
         actorPos = pos;
@@ -726,7 +727,7 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
             ClActor_StopAnim(anim->keyActor);
             anim->state++;
         }
-        KeySystemTween_GetPos(&anim->tween, &pos);
+        KeySystemTween_GetPosition(&anim->tween, &pos);
         ClActor_SetSurfacePos(anim->keyActor, &pos, CLACT_SURFACE_MAIN);
         break;
     }
@@ -748,7 +749,7 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
             ClActor_SetVisible(anim->keyActor, FALSE);
             anim->state++;
         }
-        KeySystemTween_GetPos(&anim->tween, &pos);
+        KeySystemTween_GetPosition(&anim->tween, &pos);
         ClActor_SetSurfacePos(anim->keyActor, &pos, CLACT_SURFACE_MAIN);
         break;
     }
@@ -764,7 +765,7 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         }
         break;
     case KEY_UNLOCK_STEP_START_EFFECT:
-        ClActor_SetSurfacePos(anim->effectActor, &sEffectPos, CLACT_SURFACE_MAIN);
+        ClActor_SetSurfacePos(anim->effectActor, &sEffectPosition, CLACT_SURFACE_MAIN);
         ClActor_SetVisible(anim->effectActor, TRUE);
         ClActor_SetSequence(anim->effectActor, KEY_SYSTEM_ANIM_UNLOCK_EFFECT);
         ClActor_SetAutoAnim(anim->effectActor, TRUE);
@@ -784,12 +785,12 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         }
         break;
     case KEY_UNLOCK_STEP_PRINT_RESULT:
-        KeySystemMsgWin_PrintStr(anim->msgWin, anim->str, KEY_SYSTEM_MSG_STREAM_FAST);
+        KeySystemMessageWindow_PrintString(anim->msgWin, anim->str, KEY_SYSTEM_MESSAGE_STREAM_FAST);
         GFL_BGSysQueueScrLoad(0);
         anim->state++;
         break;
     case KEY_UNLOCK_STEP_WAIT_RESULT:
-        if (KeySystemMsgWin_IsDone(anim->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(anim->msgWin)) {
             anim->state++;
         }
         break;
@@ -807,7 +808,7 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
             BmpOam_ActorSetDrawEnable(KeySystemOamText_GetActor(anim->text), FALSE);
             anim->state++;
         }
-        KeySystemTween_GetPos(&anim->tween, &pos);
+        KeySystemTween_GetPosition(&anim->tween, &pos);
         actorPos = pos;
         ClActor_SetSurfacePos(anim->plateActor, &actorPos, CLACT_SURFACE_MAIN);
         actorPos = pos;
@@ -847,7 +848,7 @@ static BOOL KeySystemKeyAnim_Show(KeySystemKeyAnim *anim) {
             ClActor_StopAnim(anim->keyActor);
             anim->state++;
         }
-        KeySystemTween_GetPos(&anim->tween, &pos);
+        KeySystemTween_GetPosition(&anim->tween, &pos);
         ClActor_SetSurfacePos(anim->keyActor, &pos, CLACT_SURFACE_MAIN);
         break;
     }
@@ -858,12 +859,12 @@ static BOOL KeySystemKeyAnim_Show(KeySystemKeyAnim *anim) {
         }
         break;
     case KEY_SHOW_STEP_PRINT_RESULT:
-        KeySystemMsgWin_PrintStr(anim->msgWin, anim->str, KEY_SYSTEM_MSG_STREAM_FAST);
+        KeySystemMessageWindow_PrintString(anim->msgWin, anim->str, KEY_SYSTEM_MESSAGE_STREAM_FAST);
         GFL_BGSysQueueScrLoad(0);
         anim->state++;
         break;
     case KEY_SHOW_STEP_WAIT_RESULT:
-        if (KeySystemMsgWin_IsDone(anim->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(anim->msgWin)) {
             anim->state++;
         }
         break;
@@ -876,7 +877,7 @@ static BOOL KeySystemKeyAnim_Show(KeySystemKeyAnim *anim) {
         if (KeySystemTween_Update(&anim->tween)) {
             anim->state++;
         }
-        KeySystemTween_GetPos(&anim->tween, &pos);
+        KeySystemTween_GetPosition(&anim->tween, &pos);
         ClActor_SetSurfacePos(anim->keyActor, &pos, CLACT_SURFACE_MAIN);
         break;
     }

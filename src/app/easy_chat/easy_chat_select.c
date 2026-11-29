@@ -50,7 +50,7 @@
 #define SENTENCE_MAX 20
 
 // No phrase under the cursor
-#define POS_NONE 0xff
+#define POSITION_NONE 0xff
 
 // The scroll bar's range of y
 #define SCROLL_BAR_TOP 16
@@ -59,21 +59,21 @@
 
 enum {
     SEQ_START,
-    SEQ_TOUCHBAR_ON,
-    SEQ_FADE_IN,
-    SEQ_FADE_IN_WAIT,
+    SEQUENCE_TOUCHBAR_ON,
+    SEQUENCE_FADE_IN,
+    SEQUENCE_FADE_IN_WAIT,
     SEQ_SELECT,
-    SEQ_FADE_OUT,
-    SEQ_FADE_OUT_WAIT,
-    SEQ_TOUCHBAR_OFF,
-    SEQ_MENU_OPEN,
-    SEQ_MENU,
-    SEQ_MENU_CLOSE,
-    SEQ_INPUT_FADE_OUT,
-    SEQ_INPUT_FADE_OUT_WAIT,
-    SEQ_INPUT_RELEASE,
-    SEQ_INPUT_CALL,
-    SEQ_INPUT_RETURN,
+    SEQUENCE_FADE_OUT,
+    SEQUENCE_FADE_OUT_WAIT,
+    SEQUENCE_TOUCHBAR_OFF,
+    SEQUENCE_MENU_OPEN,
+    SEQUENCE_MENU,
+    SEQUENCE_MENU_CLOSE,
+    SEQUENCE_INPUT_FADE_OUT,
+    SEQUENCE_INPUT_FADE_OUT_WAIT,
+    SEQUENCE_INPUT_RELEASE,
+    SEQUENCE_INPUT_CALL,
+    SEQUENCE_INPUT_RETURN,
     SEQ_END,
 };
 
@@ -90,7 +90,7 @@ typedef struct {
     u8 blinkCount;
     BmpWin *titleWindow;
     BOOL titleFlushPending;
-} PMSSelectBG;
+} EasyChatSelectBG;
 
 typedef struct {
     PMSSelectParam *param;
@@ -99,8 +99,8 @@ typedef struct {
     UIObjRes objRes;
     SaveControl *save;
     PMSWordSave *wordSave;
-    PMSSelectBG bg;
-    PMSSelectGraphic *graphic;
+    EasyChatSelectBG bg;
+    EasyChatSelectGraphic *graphic;
     TouchBar *touchBar;
     Font *font;
     PrintQueue *queue;
@@ -124,7 +124,7 @@ typedef struct {
     BOOL listActive;
     BOOL touchMode;
     GameProcManager *procMgr;
-} PMSSelectWork;
+} EasyChatSelectWork;
 
 // A color of a palette that fades from start to end and back
 typedef struct {
@@ -132,79 +132,79 @@ typedef struct {
     u16 color;
     GXRgb start;
     GXRgb end;
-} PMSSelectColorFade;
+} EasyChatSelectColorFade;
 
-static BOOL PMSSelect_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL PMSSelect_Main(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL PMSSelect_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL PMSSelect_IsPrintEnd(PMSSelectWork *wk);
-static void PMSSelect_SetSeq(u32 *state, PMSSelectWork *wk, u32 seq);
-static void PMSSelect_SetupScreen(PMSSelectWork *wk);
-static void PMSSelect_ReleaseScreen(PMSSelectWork *wk);
-static void PMSSelect_BGLoad(PMSSelectBG *bg, HeapID heapId, Font *font, PrintQueue *queue, MsgData *msgData);
-static void PMSSelect_BGUnload(PMSSelectBG *bg);
-static void PMSSelect_BGDrawPlate(PMSSelectBG *bg, u8 line, u32 palette, BOOL active);
-static void PMSSelect_FadeColors(u16 *angle, GXRgb *colors, const PMSSelectColorFade *fades, u8 count);
-static void PMSSelect_BGUpdatePlateFade(PMSSelectBG *bg);
-static void PMSSelect_BGResetPlateFade(PMSSelectBG *bg);
-static void PMSSelect_BGDrawPlateEdge(PMSSelectBG *bg, u32 palette);
-static TouchBar *PMSSelect_CreateTouchBar(PMSSelectWork *wk, CellActorUnit *unit, HeapID heapId);
-static void PMSSelect_DeleteTouchBar(PMSSelectWork *wk);
-static void PMSSelect_UpdateTouchBar(TouchBar *touchBar);
-static AppTaskMenu *PMSSelect_CreateMenu(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId);
-static void PMSSelect_DeleteMenu(AppTaskMenu *menu);
-static void PMSSelect_UpdateMenu(AppTaskMenu *menu);
-static void PMSSelect_SetupList(PMSSelectWork *wk);
-static void PMSSelect_DeleteList(PMSSelectWork *wk);
-static void PMSSelect_UpdateList(PMSSelectWork *wk);
-static void PMSSelect_DrawList(PMSSelectWork *wk);
-static void PMSSelect_RedrawList(PMSSelectWork *wk);
-static void PMSSelect_DrawListEx(PMSSelectWork *wk, BOOL waitPrint);
-static void PMSSelect_UpdateScrollBar(PMSSelectWork *wk, BOOL force);
-static BOOL PMSSelect_CheckScrollBarTouch(PMSSelectWork *wk);
-static void PMSSelect_GetScrollPos(u32 y, u8 lineCount, u16 *top, s16 *barY);
-static BOOL PMSSelect_ScrollByTouch(PMSSelectWork *wk);
-static BOOL PMSSelect_ListInput(PMSSelectWork *wk);
-static void PMSSelect_FlushWindows(PMSSelectWork *wk);
-static BOOL PMSSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *flushPending);
-static void PMSSelect_DrawNewPlate(PMSSelectWork *wk, u8 line, u8 index, BOOL active);
-static void PMSSelect_DrawSentencePlate(PMSSelectWork *wk, u8 line, u8 index, BOOL active);
-static int PMSSelect_GetTouchedPlate(void);
-static BOOL PMSSelect_SeqTouchBarOn(u32 *seq, PMSSelectWork *wk);
-static BOOL PMSSelect_SeqSelect(u32 *seq, PMSSelectWork *wk);
-static BOOL PMSSelect_SeqTouchBarOff(u32 *seq, PMSSelectWork *wk);
-static BOOL PMSSelect_SeqMenuOpen(u32 *seq, PMSSelectWork *wk);
-static BOOL PMSSelect_SeqMenu(u32 *seq, PMSSelectWork *wk);
-static BOOL PMSSelect_SeqMenuClose(u32 *seq, PMSSelectWork *wk);
-static BOOL PMSSelect_SeqCallInput(u32 *seq, PMSSelectWork *wk);
-static BOOL PMSSelect_SeqInputReturn(u32 *seq, PMSSelectWork *wk);
+static BOOL EasyChatSelect_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL EasyChatSelect_Main(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL EasyChatSelect_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL EasyChatSelect_IsPrintEnd(EasyChatSelectWork *wk);
+static void EasyChatSelect_SetSequence(u32 *state, EasyChatSelectWork *wk, u32 seq);
+static void EasyChatSelect_SetupScreen(EasyChatSelectWork *wk);
+static void EasyChatSelect_ReleaseScreen(EasyChatSelectWork *wk);
+static void EasyChatSelect_BGLoad(EasyChatSelectBG *bg, HeapID heapId, Font *font, PrintQueue *queue, MsgData *msgData);
+static void EasyChatSelect_BGUnload(EasyChatSelectBG *bg);
+static void EasyChatSelect_BGDrawPlate(EasyChatSelectBG *bg, u8 line, u32 palette, BOOL active);
+static void EasyChatSelect_FadeColors(u16 *angle, GXRgb *colors, const EasyChatSelectColorFade *fades, u8 count);
+static void EasyChatSelect_BGUpdatePlateFade(EasyChatSelectBG *bg);
+static void EasyChatSelect_BGResetPlateFade(EasyChatSelectBG *bg);
+static void EasyChatSelect_BGDrawPlateEdge(EasyChatSelectBG *bg, u32 palette);
+static TouchBar *EasyChatSelect_CreateTouchBar(EasyChatSelectWork *wk, CellActorUnit *unit, HeapID heapId);
+static void EasyChatSelect_DeleteTouchBar(EasyChatSelectWork *wk);
+static void EasyChatSelect_UpdateTouchBar(TouchBar *touchBar);
+static AppTaskMenu *EasyChatSelect_CreateMenu(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId);
+static void EasyChatSelect_DeleteMenu(AppTaskMenu *menu);
+static void EasyChatSelect_UpdateMenu(AppTaskMenu *menu);
+static void EasyChatSelect_SetupList(EasyChatSelectWork *wk);
+static void EasyChatSelect_DeleteList(EasyChatSelectWork *wk);
+static void EasyChatSelect_UpdateList(EasyChatSelectWork *wk);
+static void EasyChatSelect_DrawList(EasyChatSelectWork *wk);
+static void EasyChatSelect_RedrawList(EasyChatSelectWork *wk);
+static void EasyChatSelect_DrawListEx(EasyChatSelectWork *wk, BOOL waitPrint);
+static void EasyChatSelect_UpdateScrollBar(EasyChatSelectWork *wk, BOOL force);
+static BOOL EasyChatSelect_CheckScrollBarTouch(EasyChatSelectWork *wk);
+static void EasyChatSelect_GetScrollPosition(u32 y, u8 lineCount, u16 *top, s16 *barY);
+static BOOL EasyChatSelect_ScrollByTouch(EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_ListInput(EasyChatSelectWork *wk);
+static void EasyChatSelect_FlushWindows(EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *flushPending);
+static void EasyChatSelect_DrawNewPlate(EasyChatSelectWork *wk, u8 line, u8 index, BOOL active);
+static void EasyChatSelect_DrawSentencePlate(EasyChatSelectWork *wk, u8 line, u8 index, BOOL active);
+static int EasyChatSelect_GetTouchedPlate(void);
+static BOOL EasyChatSelect_SequenceTouchBarOn(u32 *seq, EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_SequenceSelect(u32 *seq, EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_SequenceTouchBarOff(u32 *seq, EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_SequenceMenuOpen(u32 *seq, EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_SequenceMenu(u32 *seq, EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_SequenceMenuClose(u32 *seq, EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_SequenceCallInput(u32 *seq, EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_SequenceInputReturn(u32 *seq, EasyChatSelectWork *wk);
 
 const GameProcFunctions PMS_SELECT_PROC_FUNCTIONS = {
-    PMSSelect_Init,
-    PMSSelect_Main,
-    PMSSelect_Exit,
+    EasyChatSelect_Init,
+    EasyChatSelect_Main,
+    EasyChatSelect_Exit,
 };
 
 // The colors of the plate under the cursor
-static const PMSSelectColorFade sPMSSelectPlateFades[] = {
+static const EasyChatSelectColorFade sEasyChatSelectPlateFades[] = {
     { 7, 5, 0x7e80, 0x7fef },
     { 7, 9, 0x5164, 0x7f22 },
     { 7, 10, 0x69ea, 0x7fa5 },
 };
 
 // The menu of a phrase: choose it, edit it, or back
-static u8 sPMSSelectMenuMessages[] = { 13, 16, 15 };
+static u8 sEasyChatSelectMenuMessages[] = { 13, 16, 15 };
 
-static BOOL PMSSelect_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    PMSSelectWork *wk;
+static BOOL EasyChatSelect_Init(GameProc *proc, u32 *state, void *param, void *work) {
+    EasyChatSelectWork *wk;
     PMSSelectParam *selectParam = param;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_PMS_SELECT, 0x1c000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PMSSelectWork), HEAPID_PMS_SELECT);
-    MI_CpuFill8(wk, 0, sizeof(PMSSelectWork));
+    wk = GFL_ProcInitSubsystem(proc, sizeof(EasyChatSelectWork), HEAPID_PMS_SELECT);
+    MI_CpuFill8(wk, 0, sizeof(EasyChatSelectWork));
     wk->heapId = HEAPID_PMS_SELECT;
     wk->save = selectParam->save;
     wk->wordSave = getDexBlkAddress(selectParam->save);
@@ -213,16 +213,16 @@ static BOOL PMSSelect_Init(GameProc *proc, u32 *state, void *param, void *work) 
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PMS_INPUT, wk->heapId);
     wk->queue = PrintQueue_CreateDefault(wk->heapId);
     wk->procMgr = CreateGameProcManager(wk->heapId);
-    wk->prevPos = POS_NONE;
-    wk->pos = POS_NONE;
-    PMSSelect_SetupScreen(wk);
+    wk->prevPos = POSITION_NONE;
+    wk->pos = POSITION_NONE;
+    EasyChatSelect_SetupScreen(wk);
     return TRUE;
 }
 
-static BOOL PMSSelect_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    PMSSelectWork *wk = work;
+static BOOL EasyChatSelect_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+    EasyChatSelectWork *wk = work;
 
-    PMSSelect_ReleaseScreen(wk);
+    EasyChatSelect_ReleaseScreen(wk);
     FreeGameProcManager(wk->procMgr);
     PrintQueue_Clear(wk->queue);
     PrintQueue_Free(wk->queue);
@@ -234,20 +234,20 @@ static BOOL PMSSelect_Exit(GameProc *proc, u32 *state, void *param, void *work) 
     return TRUE;
 }
 
-static BOOL PMSSelect_IsPrintEnd(PMSSelectWork *wk) {
+static BOOL EasyChatSelect_IsPrintEnd(EasyChatSelectWork *wk) {
     if (PrintQueue_IsEmpty(wk->queue) && PMSDraw_IsPrintEnd(wk->pmsDraw)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void PMSSelect_SetSeq(u32 *state, PMSSelectWork *wk, u32 seq) {
+static void EasyChatSelect_SetSequence(u32 *state, EasyChatSelectWork *wk, u32 seq) {
     *state = seq;
     wk->subSeq = 0;
 }
 
-static BOOL PMSSelect_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    PMSSelectWork *wk = work;
+static BOOL EasyChatSelect_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    EasyChatSelectWork *wk = work;
     BOOL running = GFL_ProcMgrUpdate(wk->procMgr);
 
     if (running == PROCMGR_RUNNING) {
@@ -258,85 +258,85 @@ static BOOL PMSSelect_Main(GameProc *proc, u32 *state, void *param, void *work) 
     case SEQ_START:
         if (PMSData_IsComplete(PMSWordSave_GetSentence(wk->wordSave, 0), wk->heapId) == FALSE) {
             wk->pos = 0;
-            PMSSelect_SetSeq(state, wk, SEQ_INPUT_RELEASE);
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_RELEASE);
         } else {
-            PMSSelect_SetSeq(state, wk, SEQ_TOUCHBAR_ON);
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_TOUCHBAR_ON);
         }
         break;
-    case SEQ_TOUCHBAR_ON:
-        if (PMSSelect_SeqTouchBarOn(&wk->subSeq, wk)) {
-            PMSSelect_SetSeq(state, wk, SEQ_FADE_IN);
+    case SEQUENCE_TOUCHBAR_ON:
+        if (EasyChatSelect_SequenceTouchBarOn(&wk->subSeq, wk)) {
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_FADE_IN);
         }
         break;
-    case SEQ_FADE_IN:
+    case SEQUENCE_FADE_IN:
         GFL_FadeSet(3, 16, 0, 0);
-        PMSSelect_SetSeq(state, wk, SEQ_FADE_IN_WAIT);
+        EasyChatSelect_SetSequence(state, wk, SEQUENCE_FADE_IN_WAIT);
         break;
-    case SEQ_FADE_IN_WAIT:
+    case SEQUENCE_FADE_IN_WAIT:
         if (!GFL_FadeIsRunning()) {
-            PMSSelect_SetSeq(state, wk, SEQ_SELECT);
+            EasyChatSelect_SetSequence(state, wk, SEQ_SELECT);
         }
         break;
     case SEQ_SELECT:
-        if (PMSSelect_IsPrintEnd(wk) && PMSSelect_SeqSelect(&wk->subSeq, wk)) {
-            PMSSelect_SetSeq(state, wk, wk->nextSeq);
+        if (EasyChatSelect_IsPrintEnd(wk) && EasyChatSelect_SequenceSelect(&wk->subSeq, wk)) {
+            EasyChatSelect_SetSequence(state, wk, wk->nextSeq);
         }
         break;
-    case SEQ_FADE_OUT:
+    case SEQUENCE_FADE_OUT:
         GFL_FadeSet(3, 0, 16, 0);
-        PMSSelect_SetSeq(state, wk, SEQ_FADE_OUT_WAIT);
+        EasyChatSelect_SetSequence(state, wk, SEQUENCE_FADE_OUT_WAIT);
         break;
-    case SEQ_FADE_OUT_WAIT:
+    case SEQUENCE_FADE_OUT_WAIT:
         if (!GFL_FadeIsRunning()) {
-            PMSSelect_SetSeq(state, wk, SEQ_TOUCHBAR_OFF);
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_TOUCHBAR_OFF);
         }
         break;
-    case SEQ_TOUCHBAR_OFF:
-        if (PMSSelect_SeqTouchBarOff(&wk->subSeq, wk)) {
-            PMSSelect_SetSeq(state, wk, SEQ_END);
+    case SEQUENCE_TOUCHBAR_OFF:
+        if (EasyChatSelect_SequenceTouchBarOff(&wk->subSeq, wk)) {
+            EasyChatSelect_SetSequence(state, wk, SEQ_END);
         }
         break;
-    case SEQ_MENU_OPEN:
-        if (PMSSelect_SeqMenuOpen(&wk->subSeq, wk)) {
-            PMSSelect_SetSeq(state, wk, SEQ_MENU);
+    case SEQUENCE_MENU_OPEN:
+        if (EasyChatSelect_SequenceMenuOpen(&wk->subSeq, wk)) {
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_MENU);
         }
         break;
-    case SEQ_MENU:
-        if (PMSSelect_SeqMenu(&wk->subSeq, wk)) {
-            PMSSelect_SetSeq(state, wk, SEQ_MENU_CLOSE);
+    case SEQUENCE_MENU:
+        if (EasyChatSelect_SequenceMenu(&wk->subSeq, wk)) {
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_MENU_CLOSE);
         }
         break;
-    case SEQ_MENU_CLOSE:
-        if (PMSSelect_SeqMenuClose(&wk->subSeq, wk)) {
-            PMSSelect_SetSeq(state, wk, wk->nextSeq);
+    case SEQUENCE_MENU_CLOSE:
+        if (EasyChatSelect_SequenceMenuClose(&wk->subSeq, wk)) {
+            EasyChatSelect_SetSequence(state, wk, wk->nextSeq);
         }
         break;
-    case SEQ_INPUT_FADE_OUT:
-        if (PMSSelect_IsPrintEnd(wk)) {
+    case SEQUENCE_INPUT_FADE_OUT:
+        if (EasyChatSelect_IsPrintEnd(wk)) {
             GFL_FadeSet(3, 0, 16, 0);
-            PMSSelect_SetSeq(state, wk, SEQ_INPUT_FADE_OUT_WAIT);
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_FADE_OUT_WAIT);
         }
         break;
-    case SEQ_INPUT_FADE_OUT_WAIT:
+    case SEQUENCE_INPUT_FADE_OUT_WAIT:
         if (!GFL_FadeIsRunning()) {
-            PMSSelect_SetSeq(state, wk, SEQ_INPUT_RELEASE);
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_RELEASE);
         }
         break;
-    case SEQ_INPUT_RELEASE:
-        PMSSelect_ReleaseScreen(wk);
+    case SEQUENCE_INPUT_RELEASE:
+        EasyChatSelect_ReleaseScreen(wk);
         GFL_OvlUnload(OVERLAY_APP_UI);
-        PMSSelect_SetSeq(state, wk, SEQ_INPUT_CALL);
+        EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_CALL);
         return FALSE;
-    case SEQ_INPUT_CALL:
-        if (PMSSelect_SeqCallInput(&wk->subSeq, wk)) {
-            PMSSelect_SetSeq(state, wk, SEQ_INPUT_RETURN);
+    case SEQUENCE_INPUT_CALL:
+        if (EasyChatSelect_SequenceCallInput(&wk->subSeq, wk)) {
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_RETURN);
         }
         return FALSE;
-    case SEQ_INPUT_RETURN:
-        if (running != PROCMGR_RUNNING && PMSSelect_SeqInputReturn(&wk->subSeq, wk)) {
+    case SEQUENCE_INPUT_RETURN:
+        if (running != PROCMGR_RUNNING && EasyChatSelect_SequenceInputReturn(&wk->subSeq, wk)) {
             GFL_OvlLoad(OVERLAY_APP_UI);
-            PMSSelect_SetupScreen(wk);
-            PMSSelect_SetSeq(state, wk, SEQ_TOUCHBAR_ON);
+            EasyChatSelect_SetupScreen(wk);
+            EasyChatSelect_SetSequence(state, wk, SEQUENCE_TOUCHBAR_ON);
         }
         return FALSE;
     case SEQ_END:
@@ -348,13 +348,13 @@ static BOOL PMSSelect_Main(GameProc *proc, u32 *state, void *param, void *work) 
         BmpWin_Transfer(wk->bg.titleWindow);
         wk->bg.titleFlushPending = FALSE;
     }
-    PMSSelect_FlushWindows(wk);
-    PMSSelect_UpdateList(wk);
-    PMSSelectGraphic_Main(wk->graphic);
+    EasyChatSelect_FlushWindows(wk);
+    EasyChatSelect_UpdateList(wk);
+    EasyChatSelectGraphic_Main(wk->graphic);
     return FALSE;
 }
 
-static void PMSSelect_SetupScreen(PMSSelectWork *wk) {
+static void EasyChatSelect_SetupScreen(EasyChatSelectWork *wk) {
     CellActorUnit *unit;
     UIObjResSetup setup;
 
@@ -362,7 +362,7 @@ static void PMSSelect_SetupScreen(PMSSelectWork *wk) {
     wk->listActive = TRUE;
     wk->touchMode = GCTX_HIDIsUsingTouch() == TRUE;
     wk->prevPos = wk->pos;
-    if (wk->pos == POS_NONE) {
+    if (wk->pos == POSITION_NONE) {
         if (wk->touchMode) {
             wk->top = 0;
         } else {
@@ -370,11 +370,11 @@ static void PMSSelect_SetupScreen(PMSSelectWork *wk) {
             wk->top = 0;
         }
     } else if (wk->touchMode) {
-        wk->pos = POS_NONE;
+        wk->pos = POSITION_NONE;
     }
 
-    wk->graphic = PMSSelectGraphic_Create(0, wk->heapId);
-    unit = PMSSelectGraphic_GetClActUnit(wk->graphic);
+    wk->graphic = EasyChatSelectGraphic_Create(0, wk->heapId);
+    unit = EasyChatSelectGraphic_GetCellActorUnit(wk->graphic);
     setup.arcId = ARCID_PMSI;
     setup.paletteFile = 7;
     setup.charFile = 13;
@@ -389,17 +389,17 @@ static void PMSSelect_SetupScreen(PMSSelectWork *wk) {
     wk->scrollBar = UIObjRes_CreateActor(&wk->objRes, unit, 240, SCROLL_BAR_TOP, 16, wk->heapId);
     ClActor_SetBgPriority(wk->scrollBar, 1);
     ClActor_SetAutoAnim(wk->scrollBar, TRUE);
-    PMSSelect_BGLoad(&wk->bg, wk->heapId, wk->font, wk->queue, wk->msgData);
-    PMSSelect_BGResetPlateFade(&wk->bg);
+    EasyChatSelect_BGLoad(&wk->bg, wk->heapId, wk->font, wk->queue, wk->msgData);
+    EasyChatSelect_BGResetPlateFade(&wk->bg);
     wk->bg.blinkCount = 0;
     wk->bg.decided = FALSE;
-    wk->touchBar = PMSSelect_CreateTouchBar(wk, PMSSelectGraphic_GetClActUnit(wk->graphic), wk->heapId);
+    wk->touchBar = EasyChatSelect_CreateTouchBar(wk, EasyChatSelectGraphic_GetCellActorUnit(wk->graphic), wk->heapId);
     wk->menuRes = AppTaskMenuRes_Create(0, 12, wk->font, wk->queue, wk->heapId);
-    PMSSelect_SetupList(wk);
+    EasyChatSelect_SetupList(wk);
     GFL_NetSetIconScreen(TRUE, wk->heapId);
 }
 
-static void PMSSelect_ReleaseScreen(PMSSelectWork *wk) {
+static void EasyChatSelect_ReleaseScreen(EasyChatSelectWork *wk) {
     u8 i;
 
     PrintQueue_Clear(wk->queue);
@@ -408,15 +408,16 @@ static void PMSSelect_ReleaseScreen(PMSSelectWork *wk) {
     }
     wk->bg.titleFlushPending = FALSE;
     UIObjRes_Free(&wk->objRes);
-    PMSSelect_DeleteTouchBar(wk);
+    EasyChatSelect_DeleteTouchBar(wk);
     AppTaskMenuRes_Free(wk->menuRes);
-    PMSSelect_DeleteList(wk);
-    PMSSelect_BGUnload(&wk->bg);
-    PMSSelectGraphic_Delete(wk->graphic);
+    EasyChatSelect_DeleteList(wk);
+    EasyChatSelect_BGUnload(&wk->bg);
+    EasyChatSelectGraphic_Delete(wk->graphic);
     GCTX_HIDSetUsingTouch(wk->touchMode ? TRUE : FALSE);
 }
 
-static void PMSSelect_BGLoad(PMSSelectBG *bg, HeapID heapId, Font *font, PrintQueue *queue, MsgData *msgData) {
+static void EasyChatSelect_BGLoad(EasyChatSelectBG *bg, HeapID heapId, Font *font, PrintQueue *queue,
+                                  MsgData *msgData) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PMSI, heapId);
     StrBuf *stringBuffer;
 
@@ -454,13 +455,13 @@ static void PMSSelect_BGLoad(PMSSelectBG *bg, HeapID heapId, Font *font, PrintQu
     GFL_ArcToolFree(arc);
 }
 
-static void PMSSelect_BGUnload(PMSSelectBG *bg) {
+static void EasyChatSelect_BGUnload(EasyChatSelectBG *bg) {
     BmpWin_Free(bg->titleWindow);
     GFL_BGSysFreeCharMemory(3, CHAR_POS(bg->chars), CHAR_SIZE(bg->chars));
     GFL_HeapFree(bg->screenFile);
 }
 
-static void PMSSelect_BGDrawPlate(PMSSelectBG *bg, u8 line, u32 palette, BOOL active) {
+static void EasyChatSelect_BGDrawPlate(EasyChatSelectBG *bg, u8 line, u32 palette, BOOL active) {
     int i;
     NNSG2dScreenData *screen = bg->screen;
     int width = screen->screenWidth / 8;
@@ -477,7 +478,7 @@ static void PMSSelect_BGDrawPlate(PMSSelectBG *bg, u8 line, u32 palette, BOOL ac
     GFL_BGSysQueueScrLoad(2);
 }
 
-static void PMSSelect_FadeColors(u16 *angle, GXRgb *colors, const PMSSelectColorFade *fades, u8 count) {
+static void EasyChatSelect_FadeColors(u16 *angle, GXRgb *colors, const EasyChatSelectColorFade *fades, u8 count) {
     u8 i;
     fx16 t;
 
@@ -508,7 +509,7 @@ static void PMSSelect_FadeColors(u16 *angle, GXRgb *colors, const PMSSelectColor
     }
 }
 
-static void PMSSelect_BGUpdatePlateFade(PMSSelectBG *bg) {
+static void EasyChatSelect_BGUpdatePlateFade(EasyChatSelectBG *bg) {
     if (bg->decided) {
         BOOL on = TRUE;
 
@@ -518,14 +519,15 @@ static void PMSSelect_BGUpdatePlateFade(PMSSelectBG *bg) {
         }
         bg->fadeAngle = (on ? 0x3f : 0x1f) << 10;
     }
-    PMSSelect_FadeColors(&bg->fadeAngle, bg->fadeColors, sPMSSelectPlateFades, NELEMS(sPMSSelectPlateFades));
+    EasyChatSelect_FadeColors(&bg->fadeAngle, bg->fadeColors, sEasyChatSelectPlateFades,
+                              NELEMS(sEasyChatSelectPlateFades));
 }
 
-static void PMSSelect_BGResetPlateFade(PMSSelectBG *bg) {
+static void EasyChatSelect_BGResetPlateFade(EasyChatSelectBG *bg) {
     bg->fadeAngle = 0;
 }
 
-static void PMSSelect_BGDrawPlateEdge(PMSSelectBG *bg, u32 palette) {
+static void EasyChatSelect_BGDrawPlateEdge(EasyChatSelectBG *bg, u32 palette) {
     int i;
     NNSG2dScreenData *screen = bg->screen;
     int width = screen->screenWidth / 8;
@@ -539,7 +541,7 @@ static void PMSSelect_BGDrawPlateEdge(PMSSelectBG *bg, u32 palette) {
     GFL_BGSysQueueScrLoad(2);
 }
 
-static TouchBar *PMSSelect_CreateTouchBar(PMSSelectWork *wk, CellActorUnit *unit, HeapID heapId) {
+static TouchBar *EasyChatSelect_CreateTouchBar(EasyChatSelectWork *wk, CellActorUnit *unit, HeapID heapId) {
     TouchBarSetup setup = { 0 };
     TouchBarItem items[] = {
         { TOUCHBAR_ICON_RETURN, { 232, 168 } },
@@ -558,11 +560,11 @@ static TouchBar *PMSSelect_CreateTouchBar(PMSSelectWork *wk, CellActorUnit *unit
     return touchBar;
 }
 
-static void PMSSelect_DeleteTouchBar(PMSSelectWork *wk) {
+static void EasyChatSelect_DeleteTouchBar(EasyChatSelectWork *wk) {
     TouchBar_Free(wk->touchBar);
 }
 
-static void PMSSelect_UpdateTouchBar(TouchBar *touchBar) {
+static void EasyChatSelect_UpdateTouchBar(TouchBar *touchBar) {
     TouchBar_Main(touchBar);
 }
 
@@ -572,14 +574,14 @@ enum {
     PMSSELECT_MENU_BACK = 2,
 };
 
-static AppTaskMenu *PMSSelect_CreateMenu(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId) {
+static AppTaskMenu *EasyChatSelect_CreateMenu(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId) {
     AppTaskMenuInit init;
     AppTaskMenuItem items[3];
     AppTaskMenu *menu;
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        items[i].str = GFL_MsgDataLoadStrbufNew(msgData, sPMSSelectMenuMessages[i]);
+        items[i].str = GFL_MsgDataLoadStrbufNew(msgData, sEasyChatSelectMenuMessages[i]);
         items[i].color = PRINT_COLOR(14, 15, 3);
         items[i].type = 0;
     }
@@ -599,19 +601,19 @@ static AppTaskMenu *PMSSelect_CreateMenu(AppTaskMenuRes *res, MsgData *msgData, 
     return menu;
 }
 
-static void PMSSelect_DeleteMenu(AppTaskMenu *menu) {
+static void EasyChatSelect_DeleteMenu(AppTaskMenu *menu) {
     AppTaskMenu_Free(menu);
 }
 
-static void PMSSelect_UpdateMenu(AppTaskMenu *menu) {
+static void EasyChatSelect_UpdateMenu(AppTaskMenu *menu) {
     AppTaskMenu_Update(menu);
 }
 
-static void PMSSelect_SetupList(PMSSelectWork *wk) {
+static void EasyChatSelect_SetupList(EasyChatSelectWork *wk) {
     int i;
 
-    wk->pmsDraw = PMSDraw_Create(PMSSelectGraphic_GetClActUnit(wk->graphic), CLACT_VRAM_MAIN, wk->queue, wk->font, 8,
-                                 PLATE_COUNT, wk->heapId);
+    wk->pmsDraw = PMSDraw_Create(EasyChatSelectGraphic_GetCellActorUnit(wk->graphic), CLACT_VRAM_MAIN, wk->queue,
+                                 wk->font, 8, PLATE_COUNT, wk->heapId);
     wk->sentenceCount = 0;
     for (i = 0; i < SENTENCE_MAX; i++) {
         if (PMSData_IsComplete(PMSWordSave_GetSentence(wk->wordSave, i), wk->heapId) == FALSE) {
@@ -627,11 +629,11 @@ static void PMSSelect_SetupList(PMSSelectWork *wk) {
     for (i = 0; i < PLATE_COUNT; i++) {
         wk->windows[i] = BmpWin_CreateDynamic(2, 2, i * 6 + 2, 25, 4, 9, TRUE);
     }
-    PMSSelect_DrawList(wk);
-    PMSSelect_UpdateScrollBar(wk, TRUE);
+    EasyChatSelect_DrawList(wk);
+    EasyChatSelect_UpdateScrollBar(wk, TRUE);
 }
 
-static void PMSSelect_DeleteList(PMSSelectWork *wk) {
+static void EasyChatSelect_DeleteList(EasyChatSelectWork *wk) {
     int i;
 
     PMSDraw_Delete(wk->pmsDraw);
@@ -640,20 +642,20 @@ static void PMSSelect_DeleteList(PMSSelectWork *wk) {
     }
 }
 
-static void PMSSelect_UpdateList(PMSSelectWork *wk) {
+static void EasyChatSelect_UpdateList(EasyChatSelectWork *wk) {
     PMSDraw_Main(wk->pmsDraw);
 }
 
-static void PMSSelect_DrawList(PMSSelectWork *wk) {
-    PMSSelect_DrawListEx(wk, FALSE);
+static void EasyChatSelect_DrawList(EasyChatSelectWork *wk) {
+    EasyChatSelect_DrawListEx(wk, FALSE);
 }
 
-static void PMSSelect_RedrawList(PMSSelectWork *wk) {
-    PMSSelect_DrawListEx(wk, TRUE);
-    PMSSelect_BGResetPlateFade(&wk->bg);
+static void EasyChatSelect_RedrawList(EasyChatSelectWork *wk) {
+    EasyChatSelect_DrawListEx(wk, TRUE);
+    EasyChatSelect_BGResetPlateFade(&wk->bg);
 }
 
-static void PMSSelect_DrawListEx(PMSSelectWork *wk, BOOL waitPrint) {
+static void EasyChatSelect_DrawListEx(EasyChatSelectWork *wk, BOOL waitPrint) {
     int i;
     u8 index;
 
@@ -662,7 +664,8 @@ static void PMSSelect_DrawListEx(PMSSelectWork *wk, BOOL waitPrint) {
     }
     GFL_BGSysFillScrAsync(2, 0);
     if (wk->top != 0) {
-        PMSSelect_BGDrawPlateEdge(&wk->bg, PMSData_GetType(PMSWordSave_GetSentence(wk->wordSave, (u8)(wk->top - 1))));
+        EasyChatSelect_BGDrawPlateEdge(&wk->bg,
+                                       PMSData_GetType(PMSWordSave_GetSentence(wk->wordSave, (u8)(wk->top - 1))));
     }
     for (i = 0; i < PLATE_COUNT; i++) {
         if (PMSDraw_IsDrawn(wk->pmsDraw, i)) {
@@ -671,15 +674,15 @@ static void PMSSelect_DrawListEx(PMSSelectWork *wk, BOOL waitPrint) {
     }
     for (i = 0; wk->top + i < wk->sentenceCount && i < PLATE_COUNT; i++) {
         index = wk->top + i;
-        PMSSelect_DrawSentencePlate(wk, i, index, index == wk->pos);
+        EasyChatSelect_DrawSentencePlate(wk, i, index, index == wk->pos);
     }
     if (wk->sentenceCount < SENTENCE_MAX && i < PLATE_COUNT) {
         index = wk->top + i;
-        PMSSelect_DrawNewPlate(wk, i, 0, index == wk->pos);
+        EasyChatSelect_DrawNewPlate(wk, i, 0, index == wk->pos);
     }
 }
 
-static void PMSSelect_UpdateScrollBar(PMSSelectWork *wk, BOOL force) {
+static void EasyChatSelect_UpdateScrollBar(EasyChatSelectWork *wk, BOOL force) {
     int max;
     int top;
     s16 y;
@@ -719,7 +722,7 @@ static void PMSSelect_UpdateScrollBar(PMSSelectWork *wk, BOOL force) {
     ClActor_SetPosAxis(wk->scrollBar, y, 1);
 }
 
-static BOOL PMSSelect_CheckScrollBarTouch(PMSSelectWork *wk) {
+static BOOL EasyChatSelect_CheckScrollBarTouch(EasyChatSelectWork *wk) {
     u32 x, y;
 
     if (!ClActor_IsVisible(wk->scrollBar)) {
@@ -735,7 +738,7 @@ static BOOL PMSSelect_CheckScrollBarTouch(PMSSelectWork *wk) {
     return FALSE;
 }
 
-static void PMSSelect_GetScrollPos(u32 y, u8 lineCount, u16 *top, s16 *barY) {
+static void EasyChatSelect_GetScrollPosition(u32 y, u8 lineCount, u16 *top, s16 *barY) {
     int max = lineCount - 2;
     int i;
 
@@ -766,7 +769,7 @@ static void PMSSelect_GetScrollPos(u32 y, u8 lineCount, u16 *top, s16 *barY) {
     *barY = y;
 }
 
-static BOOL PMSSelect_ScrollByTouch(PMSSelectWork *wk) {
+static BOOL EasyChatSelect_ScrollByTouch(EasyChatSelectWork *wk) {
     u32 x, y;
     u16 top;
     s16 barY;
@@ -775,7 +778,7 @@ static BOOL PMSSelect_ScrollByTouch(PMSSelectWork *wk) {
         wk->scrollTouch = FALSE;
         return FALSE;
     }
-    PMSSelect_GetScrollPos(y, wk->lineCount, &top, &barY);
+    EasyChatSelect_GetScrollPosition(y, wk->lineCount, &top, &barY);
     ClActor_SetPosAxis(wk->scrollBar, barY, 1);
     if (top != wk->top) {
         wk->top = top;
@@ -784,7 +787,7 @@ static BOOL PMSSelect_ScrollByTouch(PMSSelectWork *wk) {
     return FALSE;
 }
 
-static BOOL PMSSelect_ListInput(PMSSelectWork *wk) {
+static BOOL EasyChatSelect_ListInput(EasyChatSelectWork *wk) {
     BOOL decided = FALSE;
     BOOL cont = TRUE;
 
@@ -794,23 +797,23 @@ static BOOL PMSSelect_ListInput(PMSSelectWork *wk) {
         if (GCTX_HIDGetPressedKeys() & ~PAD_BUTTON_B) {
             key = TRUE;
         }
-        if (key && wk->pos == POS_NONE) {
-            if (wk->prevPos == POS_NONE) {
+        if (key && wk->pos == POSITION_NONE) {
+            if (wk->prevPos == POSITION_NONE) {
                 wk->pos = wk->top;
             } else if (wk->top <= wk->prevPos && wk->prevPos < wk->top + 3) {
                 wk->pos = wk->prevPos;
             } else {
                 wk->pos = wk->top;
             }
-            wk->prevPos = POS_NONE;
+            wk->prevPos = POSITION_NONE;
             cont = FALSE;
             wk->touchMode = FALSE;
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            PMSSelect_RedrawList(wk);
+            EasyChatSelect_RedrawList(wk);
         }
     }
 
-    if (cont && wk->pos != POS_NONE && !wk->scrollTouch) {
+    if (cont && wk->pos != POSITION_NONE && !wk->scrollTouch) {
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
             decided = TRUE;
             cont = FALSE;
@@ -822,8 +825,8 @@ static BOOL PMSSelect_ListInput(PMSSelectWork *wk) {
                 if (wk->pos + 1 == wk->top) {
                     wk->top--;
                 }
-                PMSSelect_UpdateScrollBar(wk, FALSE);
-                PMSSelect_RedrawList(wk);
+                EasyChatSelect_UpdateScrollBar(wk, FALSE);
+                EasyChatSelect_RedrawList(wk);
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
             }
             cont = FALSE;
@@ -835,8 +838,8 @@ static BOOL PMSSelect_ListInput(PMSSelectWork *wk) {
                 if (wk->pos == wk->top + 3) {
                     wk->top++;
                 }
-                PMSSelect_UpdateScrollBar(wk, FALSE);
-                PMSSelect_RedrawList(wk);
+                EasyChatSelect_UpdateScrollBar(wk, FALSE);
+                EasyChatSelect_RedrawList(wk);
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
             }
             cont = FALSE;
@@ -846,13 +849,13 @@ static BOOL PMSSelect_ListInput(PMSSelectWork *wk) {
 
     if (cont) {
         if (wk->scrollTouch) {
-            if (PMSSelect_ScrollByTouch(wk)) {
-                PMSSelect_RedrawList(wk);
+            if (EasyChatSelect_ScrollByTouch(wk)) {
+                EasyChatSelect_RedrawList(wk);
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
             }
             wk->touchMode = TRUE;
         } else {
-            int plate = PMSSelect_GetTouchedPlate();
+            int plate = EasyChatSelect_GetTouchedPlate();
 
             if (plate != -1 && plate > wk->lineCount - 1) {
                 plate = -1;
@@ -860,18 +863,18 @@ static BOOL PMSSelect_ListInput(PMSSelectWork *wk) {
             if (plate != -1) {
                 wk->prevPos = wk->pos;
                 wk->pos = wk->top + plate;
-                PMSSelect_RedrawList(wk);
+                EasyChatSelect_RedrawList(wk);
                 decided = TRUE;
                 wk->touchMode = TRUE;
             } else {
                 if (!wk->scrollTouch) {
-                    PMSSelect_CheckScrollBarTouch(wk);
+                    EasyChatSelect_CheckScrollBarTouch(wk);
                 }
                 if (wk->scrollTouch == TRUE) {
-                    if (PMSSelect_ScrollByTouch(wk) || wk->pos != POS_NONE) {
+                    if (EasyChatSelect_ScrollByTouch(wk) || wk->pos != POSITION_NONE) {
                         wk->prevPos = wk->pos;
-                        wk->pos = POS_NONE;
-                        PMSSelect_RedrawList(wk);
+                        wk->pos = POSITION_NONE;
+                        EasyChatSelect_RedrawList(wk);
                     }
                     GFL_SndSEPlay(SEQ_SE_SELECT1);
                     wk->touchMode = TRUE;
@@ -882,15 +885,15 @@ static BOOL PMSSelect_ListInput(PMSSelectWork *wk) {
     return decided;
 }
 
-static void PMSSelect_FlushWindows(PMSSelectWork *wk) {
+static void EasyChatSelect_FlushWindows(EasyChatSelectWork *wk) {
     int i;
 
     for (i = 0; i < PLATE_COUNT; i++) {
-        PMSSelect_FlushWindow(wk->queue, wk->windows[i], &wk->flushPending[i]);
+        EasyChatSelect_FlushWindow(wk->queue, wk->windows[i], &wk->flushPending[i]);
     }
 }
 
-static BOOL PMSSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *flushPending) {
+static BOOL EasyChatSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *flushPending) {
     GFLBitmap *bitmap = BmpWin_GetBitmap(window);
 
     if (*flushPending == TRUE && !PrintQueue_IsBitmapPending(queue, bitmap)) {
@@ -901,11 +904,11 @@ static BOOL PMSSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *flush
     return FALSE;
 }
 
-static void PMSSelect_DrawNewPlate(PMSSelectWork *wk, u8 line, u8 index, BOOL active) {
+static void EasyChatSelect_DrawNewPlate(EasyChatSelectWork *wk, u8 line, u8 index, BOOL active) {
     StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PmsInput_Text_AddNewMessages);
     u16 color;
 
-    PMSSelect_BGDrawPlate(&wk->bg, line, 6, active);
+    EasyChatSelect_BGDrawPlate(&wk->bg, line, 6, active);
     if (active) {
         GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[line]), 14);
         color = PRINT_COLOR(1, 2, 14);
@@ -920,10 +923,10 @@ static void PMSSelect_DrawNewPlate(PMSSelectWork *wk, u8 line, u8 index, BOOL ac
     wk->flushPending[line] = TRUE;
 }
 
-static void PMSSelect_DrawSentencePlate(PMSSelectWork *wk, u8 line, u8 index, BOOL active) {
+static void EasyChatSelect_DrawSentencePlate(EasyChatSelectWork *wk, u8 line, u8 index, BOOL active) {
     PMSData *sentence = PMSWordSave_GetSentence(wk->wordSave, index);
 
-    PMSSelect_BGDrawPlate(&wk->bg, line, PMSData_GetType(sentence), active);
+    EasyChatSelect_BGDrawPlate(&wk->bg, line, PMSData_GetType(sentence), active);
     if (active) {
         GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[line]), 14);
         PMSDraw_SetColor(wk->pmsDraw, PRINT_COLOR(1, 2, 14));
@@ -939,7 +942,7 @@ static void PMSSelect_DrawSentencePlate(PMSSelectWork *wk, u8 line, u8 index, BO
     }
 }
 
-static int PMSSelect_GetTouchedPlate(void) {
+static int EasyChatSelect_GetTouchedPlate(void) {
     u32 x, y;
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y) && x < 232 && y >= 8) {
@@ -952,24 +955,24 @@ static int PMSSelect_GetTouchedPlate(void) {
     return -1;
 }
 
-static BOOL PMSSelect_SeqTouchBarOn(u32 *seq, PMSSelectWork *wk) {
+static BOOL EasyChatSelect_SequenceTouchBarOn(u32 *seq, EasyChatSelectWork *wk) {
     TouchBar_SetVisible(wk->touchBar, TRUE);
     return TRUE;
 }
 
-static BOOL PMSSelect_SeqSelect(u32 *seq, PMSSelectWork *wk) {
+static BOOL EasyChatSelect_SequenceSelect(u32 *seq, EasyChatSelectWork *wk) {
     BOOL end;
     int touch;
 
     touch = -1;
     end = FALSE;
-    PMSSelect_BGUpdatePlateFade(&wk->bg);
+    EasyChatSelect_BGUpdatePlateFade(&wk->bg);
     if (wk->bg.decided == FALSE) {
         BOOL decided = FALSE;
 
         if (!wk->scrollTouch) {
             GCTX_HIDSetUsingTouch(wk->touchMode ? TRUE : FALSE);
-            PMSSelect_UpdateTouchBar(wk->touchBar);
+            EasyChatSelect_UpdateTouchBar(wk->touchBar);
             if (TouchBar_GetTouched(wk->touchBar) != TOUCHBAR_ICON_NONE) {
                 wk->listActive = FALSE;
             }
@@ -984,14 +987,14 @@ static BOOL PMSSelect_SeqSelect(u32 *seq, PMSSelectWork *wk) {
             case TOUCHBAR_ICON_RETURN:
                 wk->param->cancel = TRUE;
                 wk->param->result = NULL;
-                wk->nextSeq = SEQ_FADE_OUT;
+                wk->nextSeq = SEQUENCE_FADE_OUT;
                 return TRUE;
             case TOUCHBAR_ICON_CUSTOM:
                 break;
             }
         }
         if (wk->listActive) {
-            decided = PMSSelect_ListInput(wk);
+            decided = EasyChatSelect_ListInput(wk);
         }
         if (decided) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
@@ -1002,38 +1005,38 @@ static BOOL PMSSelect_SeqSelect(u32 *seq, PMSSelectWork *wk) {
     }
     if (end) {
         if (PMSData_IsComplete(PMSWordSave_GetSentence(wk->wordSave, wk->pos), wk->heapId)) {
-            wk->nextSeq = SEQ_MENU_OPEN;
+            wk->nextSeq = SEQUENCE_MENU_OPEN;
         } else {
-            wk->nextSeq = SEQ_INPUT_FADE_OUT;
+            wk->nextSeq = SEQUENCE_INPUT_FADE_OUT;
         }
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL PMSSelect_SeqTouchBarOff(u32 *seq, PMSSelectWork *wk) {
+static BOOL EasyChatSelect_SequenceTouchBarOff(u32 *seq, EasyChatSelectWork *wk) {
     TouchBar_SetVisible(wk->touchBar, FALSE);
     return TRUE;
 }
 
-static BOOL PMSSelect_SeqMenuOpen(u32 *seq, PMSSelectWork *wk) {
+static BOOL EasyChatSelect_SequenceMenuOpen(u32 *seq, EasyChatSelectWork *wk) {
     GCTX_HIDSetUsingTouch(wk->touchMode ? TRUE : FALSE);
-    wk->menu = PMSSelect_CreateMenu(wk->menuRes, wk->msgData, wk->heapId);
+    wk->menu = EasyChatSelect_CreateMenu(wk->menuRes, wk->msgData, wk->heapId);
     BrightnessController_SetScreenBrightness(-8, 30, 1);
     return TRUE;
 }
 
-static BOOL PMSSelect_SeqMenu(u32 *seq, PMSSelectWork *wk) {
-    PMSSelect_UpdateMenu(wk->menu);
+static BOOL EasyChatSelect_SequenceMenu(u32 *seq, EasyChatSelectWork *wk) {
+    EasyChatSelect_UpdateMenu(wk->menu);
     if (AppTaskMenu_IsFlashFinished(wk->menu)) {
         switch (AppTaskMenu_GetCursorPos(wk->menu)) {
         case PMSSELECT_MENU_SELECT:
-            wk->nextSeq = SEQ_FADE_OUT;
+            wk->nextSeq = SEQUENCE_FADE_OUT;
             wk->param->result = PMSWordSave_GetSentence(wk->wordSave, wk->pos);
             wk->param->cancel = FALSE;
             break;
         case PMSSELECT_MENU_EDIT:
-            wk->nextSeq = SEQ_INPUT_FADE_OUT;
+            wk->nextSeq = SEQUENCE_INPUT_FADE_OUT;
             break;
         case PMSSELECT_MENU_BACK:
             wk->nextSeq = SEQ_SELECT;
@@ -1044,18 +1047,18 @@ static BOOL PMSSelect_SeqMenu(u32 *seq, PMSSelectWork *wk) {
     return FALSE;
 }
 
-static BOOL PMSSelect_SeqMenuClose(u32 *seq, PMSSelectWork *wk) {
-    PMSSelect_DeleteMenu(wk->menu);
+static BOOL EasyChatSelect_SequenceMenuClose(u32 *seq, EasyChatSelectWork *wk) {
+    EasyChatSelect_DeleteMenu(wk->menu);
     wk->touchMode = GCTX_HIDIsUsingTouch() == TRUE;
     if (wk->nextSeq == SEQ_SELECT) {
         BrightnessController_SetScreenBrightness(0, 30, 1);
-        PMSSelect_BGResetPlateFade(&wk->bg);
+        EasyChatSelect_BGResetPlateFade(&wk->bg);
         wk->bg.blinkCount = 0;
         wk->bg.decided = FALSE;
         if (wk->touchMode) {
             wk->prevPos = wk->pos;
-            wk->pos = POS_NONE;
-            PMSSelect_RedrawList(wk);
+            wk->pos = POSITION_NONE;
+            EasyChatSelect_RedrawList(wk);
         }
     }
     return TRUE;
@@ -1066,7 +1069,7 @@ enum {
     PMSSELECT_CALL_STEP_START_INPUT = 1,
 };
 
-static BOOL PMSSelect_SeqCallInput(u32 *seq, PMSSelectWork *wk) {
+static BOOL EasyChatSelect_SequenceCallInput(u32 *seq, EasyChatSelectWork *wk) {
     PMSIParam *param;
 
     switch (*seq) {
@@ -1088,7 +1091,7 @@ enum {
     PMSSELECT_RETURN_STEP_END = 1,
 };
 
-static BOOL PMSSelect_SeqInputReturn(u32 *seq, PMSSelectWork *wk) {
+static BOOL EasyChatSelect_SequenceInputReturn(u32 *seq, EasyChatSelectWork *wk) {
     PMSData sentence;
 
     switch (*seq) {

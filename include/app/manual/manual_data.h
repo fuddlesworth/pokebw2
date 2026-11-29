@@ -25,15 +25,15 @@ enum {
 
 ManualData *ManualData_Create(ArcTool *arc, HeapID heapId);
 void ManualData_Free(ManualData *data);
-u16 ManualData_GetTitleMsg(ManualData *data, u16 title);
+u16 ManualData_GetTitleMessage(ManualData *data, u16 title);
 u16 ManualData_GetTitleCondition(ManualData *data, u16 title);
 // The flag of the miscellaneous save data that says the title was read
 u16 ManualData_GetTitleReadFlag(ManualData *data, u16 title);
 u16 ManualData_GetTitlePageCount(ManualData *data, u16 title);
-u16 ManualData_GetPageMsg(ManualData *data, u16 title, u16 page);
+u16 ManualData_GetPageMessage(ManualData *data, u16 title, u16 page);
 u16 ManualData_GetPageImage(ManualData *data, u16 title, u16 page);
 u16 ManualData_GetTitleCount(ManualData *data);
-u16 ManualData_GetCategoryMsg(ManualData *data, u16 category);
+u16 ManualData_GetCategoryMessage(ManualData *data, u16 category);
 u16 ManualData_GetCategoryTitleCount(ManualData *data, u16 category);
 u16 ManualData_GetCategoryTitle(ManualData *data, u16 category, u16 index);
 u16 ManualData_GetCategoryCount(ManualData *data);

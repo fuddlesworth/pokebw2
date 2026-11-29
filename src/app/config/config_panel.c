@@ -155,9 +155,9 @@ enum {
 
 // How the message window prints
 enum {
-    MSG_MODE_NONE,
-    MSG_MODE_STREAM,
-    MSG_MODE_QUEUE,
+    MESSAGE_MODE_NONE,
+    MESSAGE_MODE_STREAM,
+    MESSAGE_MODE_QUEUE,
 };
 
 // The items that change the text speed: the first three
@@ -190,7 +190,7 @@ enum {
     INPUT_STEP_PRINT_WIRELESS_OFF,
     INPUT_STEP_PRINT_WIRELESS_OFF_2,
     INPUT_STEP_PRINT_EMPTY,
-    INPUT_STEP_WAIT_MSG,
+    INPUT_STEP_WAIT_MESSAGE,
 };
 
 // The steps of the question about the changes
@@ -203,7 +203,7 @@ enum {
 
 // The steps of the question's window: its message, its menu and the choice
 enum {
-    CONFIRM_WINDOW_WAIT_MSG,
+    CONFIRM_WINDOW_WAIT_MESSAGE,
     CONFIRM_WINDOW_CREATE_MENU,
     CONFIRM_WINDOW_WAIT_CHOICE,
     CONFIRM_WINDOW_DONE,
@@ -213,7 +213,7 @@ enum {
 enum {
     CONFIRM_NONE,
     CONFIRM_YES,
-    CONFIRM_NO,
+    CONFIRM_NUMBER,
 };
 
 typedef struct {
@@ -296,11 +296,11 @@ typedef struct {
     TCB *vblankTcb;
 } ConfigPanelGraphic;
 
-typedef struct ConfigPanelSeq ConfigPanelSeq;
-typedef void (*ConfigPanelSeqFunc)(ConfigPanelSeq *seq, u32 *state, void *data);
+typedef struct ConfigPanelSequence ConfigPanelSequence;
+typedef void (*ConfigPanelSequenceFunction)(ConfigPanelSequence *seq, u32 *state, void *data);
 
-struct ConfigPanelSeq {
-    ConfigPanelSeqFunc func;
+struct ConfigPanelSequence {
+    ConfigPanelSequenceFunction func;
     BOOL ended;
     u32 state;
     void *data;
@@ -328,7 +328,7 @@ typedef struct {
     u32 mode;
     AppPrintsysCommon common;
     u32 unk34;
-} ConfigPanelMsg;
+} ConfigPanelMessage;
 
 typedef struct {
     Font *font;
@@ -360,7 +360,7 @@ typedef struct {
 } ConfigPanelScroll;
 
 typedef struct {
-    ConfigPanelMsg msg;
+    ConfigPanelMessage msg;
     AppTaskMenu *menu;
     AppTaskMenuItem items[2];
     u16 result;
@@ -371,19 +371,19 @@ typedef struct {
 
 typedef struct {
     ConfigPanelGraphic graphic;
-    ConfigPanelSeq seq;
+    ConfigPanelSequence seq;
     ConfigPanelUi ui;
     ConfigPanelAppBar appBar;
     ConfigPanelScroll scroll;
-    ConfigPanelMsg msg;
+    ConfigPanelMessage msg;
     ConfigPanelConfirm confirm;
     // The options as they were
     ConfigPanelOptions saved;
     Font *font;
     PrintQueue *queue;
     MsgData *msgData;
-    AppTaskMenuRes *buttonRes;
-    AppTaskMenuRes *confirmRes;
+    AppTaskMenuRes *buttonResource;
+    AppTaskMenuRes *confirmResource;
     TCBExManager *tcbManager;
     ConfigPanelParam *param;
 } ConfigPanelWork;
@@ -421,12 +421,12 @@ static void ConfigPanelUi_Exit(ConfigPanelUi *ui);
 static void ConfigPanelUi_Main(ConfigPanelUi *ui);
 static u32 ConfigPanelUi_GetInput(ConfigPanelUi *ui);
 static void ConfigPanelUi_GetPoint(ConfigPanelUi *ui, u32 kind, ConfigPanelPoint *point);
-static void ConfigPanelMsg_Init(ConfigPanelMsg *msg, BmpWin *window, Font *font, MsgData *msgData,
-                                TCBExManager *tcbManager, PrintQueue *queue, u16 heapId);
-static void ConfigPanelMsg_Exit(ConfigPanelMsg *msg);
-static void ConfigPanelMsg_Print(ConfigPanelMsg *msg, u32 msgId, s32 wait, BOOL stream);
-static void ConfigPanelMsg_PrintFrom(ConfigPanelMsg *msg, MsgData *msgData, u32 msgId, s32 wait, BOOL stream);
-static BOOL ConfigPanelMsg_IsDone(ConfigPanelMsg *msg);
+static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWin *window, Font *font, MsgData *msgData,
+                                    TCBExManager *tcbManager, PrintQueue *queue, u16 heapId);
+static void ConfigPanelMessage_Exit(ConfigPanelMessage *msg);
+static void ConfigPanelMessage_Print(ConfigPanelMessage *msg, u32 msgId, s32 wait, BOOL stream);
+static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MsgData *msgData, u32 msgId, s32 wait, BOOL stream);
+static BOOL ConfigPanelMessage_IsDone(ConfigPanelMessage *msg);
 static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, CellActorUnit *unit, Font *font, PrintQueue *queue,
                                    MsgData *msgData, AppTaskMenuRes *res, GameData *gameData, u16 heapId);
 static void ConfigPanelAppBar_Exit(ConfigPanelAppBar *appBar);
@@ -440,7 +440,7 @@ static BOOL ConfigPanelAppBar_IsTouched(ConfigPanelAppBar *appBar);
 static void ConfigPanelScroll_Init(ConfigPanelScroll *scroll, u16 textBg, u16 rowsBg, ConfigPanelGraphic *graphic,
                                    const ConfigPanelOptions *options, HeapID heapId);
 static void ConfigPanelScroll_Exit(ConfigPanelScroll *scroll);
-static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui, ConfigPanelMsg *msg,
+static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui, ConfigPanelMessage *msg,
                                    ConfigPanelGraphic *graphic, ConfigPanelAppBar *appBar);
 static void ConfigPanelScroll_HideCursor(ConfigPanelScroll *scroll, ConfigPanelGraphic *graphic);
 static s32 ConfigPanelScroll_GetCursor(ConfigPanelScroll *scroll);
@@ -460,9 +460,9 @@ static void ConfigPanelConfirm_Exit(ConfigPanelConfirm *confirm);
 static void ConfigPanelConfirm_Main(ConfigPanelConfirm *confirm);
 static void ConfigPanelConfirm_Start(ConfigPanelConfirm *confirm, s32 wait);
 static u32 ConfigPanelConfirm_GetResult(ConfigPanelConfirm *confirm);
-static void ConfigPanelConfirm_PrintScriptMsg(ConfigPanelConfirm *confirm, u32 msgId, s32 wait);
-static void ConfigPanelConfirm_PrintMsg(ConfigPanelConfirm *confirm, u32 msgId, s32 wait);
-static BOOL ConfigPanelConfirm_IsMsgDone(ConfigPanelConfirm *confirm);
+static void ConfigPanelConfirm_PrintScriptMessage(ConfigPanelConfirm *confirm, u32 msgId, s32 wait);
+static void ConfigPanelConfirm_PrintMessage(ConfigPanelConfirm *confirm, u32 msgId, s32 wait);
+static BOOL ConfigPanelConfirm_IsMessageDone(ConfigPanelConfirm *confirm);
 static void ConfigPanelOptions_Init(ConfigPanelOptions *options, Config *config);
 static void ConfigPanelOptions_Exit(ConfigPanelOptions *options);
 static void ConfigPanelOptions_Apply(const ConfigPanelOptions *options);
@@ -472,18 +472,18 @@ static BOOL ConfigPanelOptions_IsSet(const ConfigPanelOptions *options, u32 item
 static s32 ConfigPanelOptions_GetTextWait(const ConfigPanelOptions *options);
 static u32 ConfigPanelOptions_PopChanged(ConfigPanelOptions *options);
 static BOOL ConfigPanelOptions_Equals(const ConfigPanelOptions *a, const ConfigPanelOptions *b);
-static void ConfigPanelSeq_Init(ConfigPanelSeq *seq, void *data, ConfigPanelSeqFunc func);
-static void ConfigPanelSeq_Exit(ConfigPanelSeq *seq);
-static void ConfigPanelSeq_Main(ConfigPanelSeq *seq);
-static BOOL ConfigPanelSeq_IsEnded(ConfigPanelSeq *seq);
-static void ConfigPanelSeq_SetNext(ConfigPanelSeq *seq, ConfigPanelSeqFunc func);
-static void ConfigPanelSeq_End(ConfigPanelSeq *seq);
-static void ConfigPanelSeq_FadeIn(ConfigPanelSeq *seq, u32 *state, void *data);
-static void ConfigPanelSeq_FadeOut(ConfigPanelSeq *seq, u32 *state, void *data);
-static void ConfigPanelSeq_Input(ConfigPanelSeq *seq, u32 *state, void *data);
-static void ConfigPanelSeq_Confirm(ConfigPanelSeq *seq, u32 *state, void *data);
-static void ConfigPanelSeq_Quit(ConfigPanelSeq *seq, u32 *state, void *data);
-static void ConfigPanelSeq_Save(ConfigPanelSeq *seq, u32 *state, void *data);
+static void ConfigPanelSequence_Init(ConfigPanelSequence *seq, void *data, ConfigPanelSequenceFunction func);
+static void ConfigPanelSequence_Exit(ConfigPanelSequence *seq);
+static void ConfigPanelSequence_Main(ConfigPanelSequence *seq);
+static BOOL ConfigPanelSequence_IsEnded(ConfigPanelSequence *seq);
+static void ConfigPanelSequence_SetNext(ConfigPanelSequence *seq, ConfigPanelSequenceFunction func);
+static void ConfigPanelSequence_End(ConfigPanelSequence *seq);
+static void ConfigPanelSequence_FadeIn(ConfigPanelSequence *seq, u32 *state, void *data);
+static void ConfigPanelSequence_FadeOut(ConfigPanelSequence *seq, u32 *state, void *data);
+static void ConfigPanelSequence_Input(ConfigPanelSequence *seq, u32 *state, void *data);
+static void ConfigPanelSequence_Confirm(ConfigPanelSequence *seq, u32 *state, void *data);
+static void ConfigPanelSequence_Quit(ConfigPanelSequence *seq, u32 *state, void *data);
+static void ConfigPanelSequence_Save(ConfigPanelSequence *seq, u32 *state, void *data);
 static BOOL ConfigPanel_IsInRect(const ConfigPanelRect *rect, const ConfigPanelPoint *point);
 
 const GameProcFunctions CONFIG_PANEL_PROC_FUNCTIONS = { ConfigPanel_Init, ConfigPanel_Main, ConfigPanel_Exit };
@@ -577,22 +577,22 @@ static BOOL ConfigPanel_Init(GameProc *proc, u32 *state, void *param, void *work
     ConfigPanelGraphic_Init(&wk->graphic, HEAPID_CONFIG_PANEL);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CONFIG_PANEL);
     wk->queue = PrintQueue_CreateDefault(HEAPID_CONFIG_PANEL);
-    wk->buttonRes = AppTaskMenuRes_Create(BG_BAR, 13, wk->font, wk->queue, HEAPID_CONFIG_PANEL);
-    wk->confirmRes = AppTaskMenuRes_Create(BG_CONFIRM, 9, wk->font, wk->queue, HEAPID_CONFIG_PANEL);
+    wk->buttonResource = AppTaskMenuRes_Create(BG_BAR, 13, wk->font, wk->queue, HEAPID_CONFIG_PANEL);
+    wk->confirmResource = AppTaskMenuRes_Create(BG_CONFIRM, 9, wk->font, wk->queue, HEAPID_CONFIG_PANEL);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CONFIG_PANEL, HEAPID_CONFIG_PANEL);
     wk->tcbManager = GFL_TCBExMgrCreate(HEAPID_CONFIG_PANEL, HEAPID_CONFIG_PANEL, 32, 32);
     ConfigPanelOptions_Init(
         &wk->saved, (Config *)getTrainerDataBlkAddress(GameData_GetSaveControl(GSYS_GetGameData(wk->param->gsys))));
-    ConfigPanelSeq_Init(&wk->seq, wk, ConfigPanelSeq_FadeIn);
+    ConfigPanelSequence_Init(&wk->seq, wk, ConfigPanelSequence_FadeIn);
     gameData = GSYS_GetGameData(wk->param->gsys);
     ConfigPanelAppBar_Init(&wk->appBar, ConfigPanelGraphic_GetUnit(&wk->graphic), wk->font, wk->queue, wk->msgData,
-                           wk->buttonRes, gameData, HEAPID_CONFIG_PANEL);
+                           wk->buttonResource, gameData, HEAPID_CONFIG_PANEL);
     ConfigPanelScroll_Init(&wk->scroll, BG_TEXT, BG_ROWS, &wk->graphic, &wk->saved, HEAPID_CONFIG_PANEL);
     ConfigPanelUi_Init(&wk->ui, HEAPID_CONFIG_PANEL);
-    ConfigPanelMsg_Init(&wk->msg, ConfigPanelGraphic_GetWindow(&wk->graphic, WINDOW_MESSAGE), wk->font, wk->msgData,
-                        wk->tcbManager, wk->queue, HEAPID_CONFIG_PANEL);
+    ConfigPanelMessage_Init(&wk->msg, ConfigPanelGraphic_GetWindow(&wk->graphic, WINDOW_MESSAGE), wk->font, wk->msgData,
+                            wk->tcbManager, wk->queue, HEAPID_CONFIG_PANEL);
     ConfigPanelConfirm_Init(&wk->confirm, ConfigPanelGraphic_GetWindow(&wk->graphic, WINDOW_CONFIRM), wk->font,
-                            wk->msgData, wk->tcbManager, wk->confirmRes, wk->queue, HEAPID_CONFIG_PANEL);
+                            wk->msgData, wk->tcbManager, wk->confirmResource, wk->queue, HEAPID_CONFIG_PANEL);
     return TRUE;
 }
 
@@ -600,16 +600,16 @@ static BOOL ConfigPanel_Exit(GameProc *proc, u32 *state, void *param, void *work
     ConfigPanelWork *wk = work;
 
     ConfigPanelConfirm_Exit(&wk->confirm);
-    ConfigPanelMsg_Exit(&wk->msg);
+    ConfigPanelMessage_Exit(&wk->msg);
     ConfigPanelUi_Exit(&wk->ui);
     ConfigPanelScroll_Exit(&wk->scroll);
     ConfigPanelAppBar_Exit(&wk->appBar);
-    ConfigPanelSeq_Exit(&wk->seq);
+    ConfigPanelSequence_Exit(&wk->seq);
     ConfigPanelOptions_Exit(&wk->saved);
     GFL_TCBExMgrFree(wk->tcbManager);
     GFL_MsgDataFree(wk->msgData);
-    AppTaskMenuRes_Free(wk->confirmRes);
-    AppTaskMenuRes_Free(wk->buttonRes);
+    AppTaskMenuRes_Free(wk->confirmResource);
+    AppTaskMenuRes_Free(wk->buttonResource);
     PrintQueue_Free(wk->queue);
     GFL_FontFree(wk->font);
     ConfigPanelGraphic_Exit(&wk->graphic);
@@ -622,12 +622,12 @@ static BOOL ConfigPanel_Exit(GameProc *proc, u32 *state, void *param, void *work
 static BOOL ConfigPanel_Main(GameProc *proc, u32 *state, void *param, void *work) {
     ConfigPanelWork *wk = work;
 
-    ConfigPanelSeq_Main(&wk->seq);
+    ConfigPanelSequence_Main(&wk->seq);
     ConfigPanelGraphic_Main(&wk->graphic);
     PrintQueue_Main(wk->queue);
     GFL_TCBExMgrUpdate(wk->tcbManager);
     ConfigPanelAppBar_UpdateButtons(&wk->appBar);
-    if (ConfigPanelSeq_IsEnded(&wk->seq)) {
+    if (ConfigPanelSequence_IsEnded(&wk->seq)) {
         return TRUE;
     }
     return FALSE;
@@ -1026,9 +1026,9 @@ static void ConfigPanelUi_GetPoint(ConfigPanelUi *ui, u32 kind, ConfigPanelPoint
     }
 }
 
-static void ConfigPanelMsg_Init(ConfigPanelMsg *msg, BmpWin *window, Font *font, MsgData *msgData,
-                                TCBExManager *tcbManager, PrintQueue *queue, u16 heapId) {
-    MI_CpuFill8(msg, 0, sizeof(ConfigPanelMsg));
+static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWin *window, Font *font, MsgData *msgData,
+                                    TCBExManager *tcbManager, PrintQueue *queue, u16 heapId) {
+    MI_CpuFill8(msg, 0, sizeof(ConfigPanelMessage));
     msg->clearColor = 4;
     msg->window = window;
     msg->heapId = heapId;
@@ -1038,7 +1038,7 @@ static void ConfigPanelMsg_Init(ConfigPanelMsg *msg, BmpWin *window, Font *font,
     msg->tcbManager = tcbManager;
     msg->stream = NULL;
     msg->queue = queue;
-    msg->mode = MSG_MODE_NONE;
+    msg->mode = MESSAGE_MODE_NONE;
     AppPrintsysCommon_Init(&msg->common,
                            APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_TOUCH | APP_PRINTSYS_COMMON_NO_SKIP);
     BmpWin_DrawFrame(msg->window, 2, 1, BmpWin_GetPalette(window));
@@ -1047,21 +1047,21 @@ static void ConfigPanelMsg_Init(ConfigPanelMsg *msg, BmpWin *window, Font *font,
     PrintWindow_Init(&msg->printWindow, msg->window);
 }
 
-static void ConfigPanelMsg_Exit(ConfigPanelMsg *msg) {
+static void ConfigPanelMessage_Exit(ConfigPanelMessage *msg) {
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
         msg->stream = NULL;
     }
     GFL_StrBufFree(msg->stringBuffer);
-    MI_CpuFill8(msg, 0, sizeof(ConfigPanelMsg));
+    MI_CpuFill8(msg, 0, sizeof(ConfigPanelMessage));
 }
 
-static void ConfigPanelMsg_Print(ConfigPanelMsg *msg, u32 msgId, s32 wait, BOOL stream) {
-    ConfigPanelMsg_PrintFrom(msg, msg->msgData, msgId, wait, stream);
+static void ConfigPanelMessage_Print(ConfigPanelMessage *msg, u32 msgId, s32 wait, BOOL stream) {
+    ConfigPanelMessage_PrintFrom(msg, msg->msgData, msgId, wait, stream);
 }
 
 // Prints a message at once, or a character at a time with the wait
-static void ConfigPanelMsg_PrintFrom(ConfigPanelMsg *msg, MsgData *msgData, u32 msgId, s32 wait, BOOL stream) {
+static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MsgData *msgData, u32 msgId, s32 wait, BOOL stream) {
     GFL_BitmapFill(BmpWin_GetBitmap(msg->window), msg->clearColor);
     GFL_MsgDataLoadStrbuf(msgData, msgId, msg->stringBuffer);
     if (msg->stream != NULL) {
@@ -1070,23 +1070,23 @@ static void ConfigPanelMsg_PrintFrom(ConfigPanelMsg *msg, MsgData *msgData, u32 
     }
     if (!stream) {
         PrintWindow_PrintNoColor(&msg->printWindow, msg->queue, 0, 0, msg->stringBuffer, msg->font);
-        msg->mode = MSG_MODE_QUEUE;
+        msg->mode = MESSAGE_MODE_QUEUE;
     } else {
         msg->stream = PrintStream_Create(msg->window, 0, 0, msg->stringBuffer, msg->font, wait, msg->tcbManager, 0,
                                          msg->heapId, msg->clearColor);
-        msg->mode = MSG_MODE_STREAM;
+        msg->mode = MESSAGE_MODE_STREAM;
     }
 }
 
-static BOOL ConfigPanelMsg_IsDone(ConfigPanelMsg *msg) {
+static BOOL ConfigPanelMessage_IsDone(ConfigPanelMessage *msg) {
     switch (msg->mode) {
-    case MSG_MODE_NONE:
+    case MESSAGE_MODE_NONE:
     default:
         return TRUE;
-    case MSG_MODE_QUEUE:
+    case MESSAGE_MODE_QUEUE:
         PrintWindow_Flush(&msg->printWindow, msg->queue);
         return PrintWindow_IsPrinted(&msg->printWindow);
-    case MSG_MODE_STREAM:
+    case MESSAGE_MODE_STREAM:
         return AppPrintsysCommon_Update(&msg->common, msg->stream);
     }
 }
@@ -1355,7 +1355,7 @@ static void ConfigPanelScroll_Exit(ConfigPanelScroll *scroll) {
     MI_CpuFill8(scroll, 0, sizeof(ConfigPanelScroll));
 }
 
-static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui, ConfigPanelMsg *msg,
+static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui, ConfigPanelMessage *msg,
                                    ConfigPanelGraphic *graphic, ConfigPanelAppBar *appBar) {
     u32 input = ConfigPanelUi_GetInput(ui);
     ConfigPanelPoint point;
@@ -1473,13 +1473,13 @@ static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui,
                 wait = 0;
             }
             GFL_BGSysSetBGEnabled(BG_MESSAGE, TRUE);
-            ConfigPanelMsg_Print(msg, sConfigPanelOptions[scroll->cursor].msgId, wait, stream);
+            ConfigPanelMessage_Print(msg, sConfigPanelOptions[scroll->cursor].msgId, wait, stream);
         } else {
             GFL_BGSysSetBGEnabled(BG_MESSAGE, FALSE);
         }
         scroll->update = FALSE;
     }
-    ConfigPanelMsg_IsDone(msg);
+    ConfigPanelMessage_IsDone(msg);
     ConfigPanelScroll_Tick(scroll);
 }
 
@@ -1657,7 +1657,7 @@ static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWin *window,
     MI_CpuFill8(confirm, 0, sizeof(ConfigPanelConfirm));
     confirm->result = CONFIRM_NONE;
     confirm->res = res;
-    ConfigPanelMsg_Init(&confirm->msg, window, font, msgData, tcbManager, queue, heapId);
+    ConfigPanelMessage_Init(&confirm->msg, window, font, msgData, tcbManager, queue, heapId);
     for (i = 0; i < 2; i++) {
         confirm->items[i].str = GFL_MsgDataLoadStrbufNew(msgData, ConfigPanel_Text_Yes + i);
         confirm->items[i].color = PRINT_COLOR(14, 15, 3);
@@ -1679,14 +1679,14 @@ static void ConfigPanelConfirm_Exit(ConfigPanelConfirm *confirm) {
     for (i = 0; i < 2; i++) {
         GFL_StrBufFree(confirm->items[i].str);
     }
-    ConfigPanelMsg_Exit(&confirm->msg);
+    ConfigPanelMessage_Exit(&confirm->msg);
     MI_CpuFill8(confirm, 0, sizeof(ConfigPanelConfirm));
 }
 
 static void ConfigPanelConfirm_Main(ConfigPanelConfirm *confirm) {
     switch (confirm->state) {
-    case CONFIRM_WINDOW_WAIT_MSG:
-        if (ConfigPanelMsg_IsDone(&confirm->msg)) {
+    case CONFIRM_WINDOW_WAIT_MESSAGE:
+        if (ConfigPanelMessage_IsDone(&confirm->msg)) {
             confirm->state = CONFIRM_WINDOW_CREATE_MENU;
         }
         break;
@@ -1711,7 +1711,7 @@ static void ConfigPanelConfirm_Start(ConfigPanelConfirm *confirm, s32 wait) {
         REG_BLDCNT_ADDR,
         GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_OBJ, 8);
     GFL_BGSysSetBGEnabled(BG_CONFIRM, TRUE);
-    ConfigPanelMsg_Print(&confirm->msg, ConfigPanel_Text_WouldLikeMakeThese, wait, FALSE);
+    ConfigPanelMessage_Print(&confirm->msg, ConfigPanel_Text_WouldLikeMakeThese, wait, FALSE);
 }
 
 static u32 ConfigPanelConfirm_GetResult(ConfigPanelConfirm *confirm) {
@@ -1719,7 +1719,7 @@ static u32 ConfigPanelConfirm_GetResult(ConfigPanelConfirm *confirm) {
 }
 
 // Prints a message of the script's text over the faded screen
-static void ConfigPanelConfirm_PrintScriptMsg(ConfigPanelConfirm *confirm, u32 msgId, s32 wait) {
+static void ConfigPanelConfirm_PrintScriptMessage(ConfigPanelConfirm *confirm, u32 msgId, s32 wait) {
     MsgData *msgData;
 
     G2x_SetBlendBrightness_(
@@ -1728,20 +1728,20 @@ static void ConfigPanelConfirm_PrintScriptMsg(ConfigPanelConfirm *confirm, u32 m
     GFL_BGSysSetBGEnabled(BG_CONFIRM, TRUE);
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520,
                                  HEAPID_CONFIG_PANEL | HEAPID_TAIL_BIT);
-    ConfigPanelMsg_PrintFrom(&confirm->msg, msgData, msgId, wait, TRUE);
+    ConfigPanelMessage_PrintFrom(&confirm->msg, msgData, msgId, wait, TRUE);
     GFL_MsgDataFree(msgData);
 }
 
-static void ConfigPanelConfirm_PrintMsg(ConfigPanelConfirm *confirm, u32 msgId, s32 wait) {
+static void ConfigPanelConfirm_PrintMessage(ConfigPanelConfirm *confirm, u32 msgId, s32 wait) {
     G2x_SetBlendBrightness_(
         REG_BLDCNT_ADDR,
         GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_OBJ, 8);
     GFL_BGSysSetBGEnabled(BG_CONFIRM, TRUE);
-    ConfigPanelMsg_Print(&confirm->msg, msgId, wait, TRUE);
+    ConfigPanelMessage_Print(&confirm->msg, msgId, wait, TRUE);
 }
 
-static BOOL ConfigPanelConfirm_IsMsgDone(ConfigPanelConfirm *confirm) {
-    if (ConfigPanelMsg_IsDone(&confirm->msg)) {
+static BOOL ConfigPanelConfirm_IsMessageDone(ConfigPanelConfirm *confirm) {
+    if (ConfigPanelMessage_IsDone(&confirm->msg)) {
         G2_BlendNone();
         GFL_BGSysSetBGEnabled(BG_CONFIRM, FALSE);
         return TRUE;
@@ -1830,36 +1830,36 @@ static BOOL ConfigPanelOptions_Equals(const ConfigPanelOptions *a, const ConfigP
     return FALSE;
 }
 
-static void ConfigPanelSeq_Init(ConfigPanelSeq *seq, void *data, ConfigPanelSeqFunc func) {
-    MI_CpuFill8(seq, 0, sizeof(ConfigPanelSeq));
+static void ConfigPanelSequence_Init(ConfigPanelSequence *seq, void *data, ConfigPanelSequenceFunction func) {
+    MI_CpuFill8(seq, 0, sizeof(ConfigPanelSequence));
     seq->data = data;
-    ConfigPanelSeq_SetNext(seq, func);
+    ConfigPanelSequence_SetNext(seq, func);
 }
 
-static void ConfigPanelSeq_Exit(ConfigPanelSeq *seq) {
-    MI_CpuFill8(seq, 0, sizeof(ConfigPanelSeq));
+static void ConfigPanelSequence_Exit(ConfigPanelSequence *seq) {
+    MI_CpuFill8(seq, 0, sizeof(ConfigPanelSequence));
 }
 
-static void ConfigPanelSeq_Main(ConfigPanelSeq *seq) {
+static void ConfigPanelSequence_Main(ConfigPanelSequence *seq) {
     if (!seq->ended) {
         seq->func(seq, &seq->state, seq->data);
     }
 }
 
-static BOOL ConfigPanelSeq_IsEnded(ConfigPanelSeq *seq) {
+static BOOL ConfigPanelSequence_IsEnded(ConfigPanelSequence *seq) {
     return seq->ended;
 }
 
-static void ConfigPanelSeq_SetNext(ConfigPanelSeq *seq, ConfigPanelSeqFunc func) {
+static void ConfigPanelSequence_SetNext(ConfigPanelSequence *seq, ConfigPanelSequenceFunction func) {
     seq->func = func;
     seq->state = 0;
 }
 
-static void ConfigPanelSeq_End(ConfigPanelSeq *seq) {
+static void ConfigPanelSequence_End(ConfigPanelSequence *seq) {
     seq->ended = TRUE;
 }
 
-static void ConfigPanelSeq_FadeIn(ConfigPanelSeq *seq, u32 *state, void *data) {
+static void ConfigPanelSequence_FadeIn(ConfigPanelSequence *seq, u32 *state, void *data) {
     switch (*state) {
     case FADE_STEP_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
@@ -1871,12 +1871,12 @@ static void ConfigPanelSeq_FadeIn(ConfigPanelSeq *seq, u32 *state, void *data) {
         }
         break;
     case FADE_STEP_DONE:
-        ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_Input);
+        ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_Input);
         break;
     }
 }
 
-static void ConfigPanelSeq_FadeOut(ConfigPanelSeq *seq, u32 *state, void *data) {
+static void ConfigPanelSequence_FadeOut(ConfigPanelSequence *seq, u32 *state, void *data) {
     switch (*state) {
     case FADE_STEP_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 0);
@@ -1888,12 +1888,12 @@ static void ConfigPanelSeq_FadeOut(ConfigPanelSeq *seq, u32 *state, void *data) 
         }
         break;
     case FADE_STEP_DONE:
-        ConfigPanelSeq_End(seq);
+        ConfigPanelSequence_End(seq);
         break;
     }
 }
 
-static void ConfigPanelSeq_Input(ConfigPanelSeq *seq, u32 *state, void *data) {
+static void ConfigPanelSequence_Input(ConfigPanelSequence *seq, u32 *state, void *data) {
     ConfigPanelWork *wk = data;
     s32 button;
 
@@ -1916,7 +1916,7 @@ static void ConfigPanelSeq_Input(ConfigPanelSeq *seq, u32 *state, void *data) {
             switch (button) {
             case BUTTON_CONFIRM:
                 if (ConfigPanelAppBar_IsFlashFinished(&wk->appBar)) {
-                    ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_Save);
+                    ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_Save);
                 }
                 break;
             case BUTTON_CLOSE: {
@@ -1925,10 +1925,10 @@ static void ConfigPanelSeq_Input(ConfigPanelSeq *seq, u32 *state, void *data) {
                 wk->param->result = TRUE;
                 ConfigPanelScroll_GetOptions(&wk->scroll, &options);
                 if (ConfigPanelOptions_Equals(&wk->saved, &options)) {
-                    ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_Quit);
+                    ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_Quit);
                 } else {
                     ConfigPanelAppBar_ResetButtons(&wk->appBar);
-                    ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_Confirm);
+                    ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_Confirm);
                 }
                 break;
             }
@@ -1938,10 +1938,10 @@ static void ConfigPanelSeq_Input(ConfigPanelSeq *seq, u32 *state, void *data) {
 
                     ConfigPanelScroll_GetOptions(&wk->scroll, &options);
                     if (ConfigPanelOptions_Equals(&wk->saved, &options)) {
-                        ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_Quit);
+                        ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_Quit);
                     } else {
                         ConfigPanelAppBar_ResetButtons(&wk->appBar);
-                        ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_Confirm);
+                        ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_Confirm);
                     }
                 }
                 break;
@@ -1963,43 +1963,44 @@ static void ConfigPanelSeq_Input(ConfigPanelSeq *seq, u32 *state, void *data) {
         ConfigPanelOptions options;
 
         ConfigPanelScroll_GetOptions(&wk->scroll, &options);
-        ConfigPanelConfirm_PrintMsg(&wk->confirm, ConfigPanel_Text_HaveSavedDataAlready,
-                                    ConfigPanelOptions_GetTextWait(&options));
+        ConfigPanelConfirm_PrintMessage(&wk->confirm, ConfigPanel_Text_HaveSavedDataAlready,
+                                        ConfigPanelOptions_GetTextWait(&options));
         ConfigPanelScroll_SetSaveBeforeIr(&wk->scroll, CONFIG_SAVE_BEFORE_IR_SAVE);
-        *state = INPUT_STEP_WAIT_MSG;
+        *state = INPUT_STEP_WAIT_MESSAGE;
         break;
     }
     case INPUT_STEP_PRINT_WIRELESS_OFF: {
         ConfigPanelOptions options;
 
         ConfigPanelScroll_GetOptions(&wk->scroll, &options);
-        ConfigPanelConfirm_PrintScriptMsg(&wk->confirm, Global10520_Text_WirelessCommunicationsTurnedOff,
-                                          ConfigPanelOptions_GetTextWait(&options));
+        ConfigPanelConfirm_PrintScriptMessage(&wk->confirm, Global10520_Text_WirelessCommunicationsTurnedOff,
+                                              ConfigPanelOptions_GetTextWait(&options));
         ConfigPanelScroll_Redraw(&wk->scroll, FALSE);
-        *state = INPUT_STEP_WAIT_MSG;
+        *state = INPUT_STEP_WAIT_MESSAGE;
         break;
     }
     case INPUT_STEP_PRINT_WIRELESS_OFF_2: {
         ConfigPanelOptions options;
 
         ConfigPanelScroll_GetOptions(&wk->scroll, &options);
-        ConfigPanelConfirm_PrintScriptMsg(&wk->confirm, Global10520_Text_WirelessCommunicationsTurnedOff,
-                                          ConfigPanelOptions_GetTextWait(&options));
+        ConfigPanelConfirm_PrintScriptMessage(&wk->confirm, Global10520_Text_WirelessCommunicationsTurnedOff,
+                                              ConfigPanelOptions_GetTextWait(&options));
         ConfigPanelScroll_Redraw(&wk->scroll, FALSE);
-        *state = INPUT_STEP_WAIT_MSG;
+        *state = INPUT_STEP_WAIT_MESSAGE;
         break;
     }
     case INPUT_STEP_PRINT_EMPTY: {
         ConfigPanelOptions options;
 
         ConfigPanelScroll_GetOptions(&wk->scroll, &options);
-        ConfigPanelConfirm_PrintMsg(&wk->confirm, ConfigPanel_Text_Empty_8, ConfigPanelOptions_GetTextWait(&options));
+        ConfigPanelConfirm_PrintMessage(&wk->confirm, ConfigPanel_Text_Empty_8,
+                                        ConfigPanelOptions_GetTextWait(&options));
         ConfigPanelScroll_Redraw(&wk->scroll, TRUE);
-        *state = INPUT_STEP_WAIT_MSG;
+        *state = INPUT_STEP_WAIT_MESSAGE;
         break;
     }
-    case INPUT_STEP_WAIT_MSG:
-        if (ConfigPanelConfirm_IsMsgDone(&wk->confirm)) {
+    case INPUT_STEP_WAIT_MESSAGE:
+        if (ConfigPanelConfirm_IsMessageDone(&wk->confirm)) {
             *state = INPUT_STEP_MAIN;
         }
         break;
@@ -2007,7 +2008,7 @@ static void ConfigPanelSeq_Input(ConfigPanelSeq *seq, u32 *state, void *data) {
 }
 
 // Asks whether to make the changes, then saves them or quits
-static void ConfigPanelSeq_Confirm(ConfigPanelSeq *seq, u32 *state, void *data) {
+static void ConfigPanelSequence_Confirm(ConfigPanelSequence *seq, u32 *state, void *data) {
     ConfigPanelWork *wk = data;
 
     switch (*state) {
@@ -2025,38 +2026,38 @@ static void ConfigPanelSeq_Confirm(ConfigPanelSeq *seq, u32 *state, void *data) 
         case CONFIRM_YES:
             *state = CONFIRM_STEP_SAVE;
             break;
-        case CONFIRM_NO:
+        case CONFIRM_NUMBER:
             *state = CONFIRM_STEP_QUIT;
             break;
         }
         break;
     case CONFIRM_STEP_SAVE:
-        ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_Save);
+        ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_Save);
         break;
     case CONFIRM_STEP_QUIT:
-        ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_Quit);
+        ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_Quit);
         break;
     }
     ConfigPanelConfirm_Main(&wk->confirm);
 }
 
 // Puts the options back as they were
-static void ConfigPanelSeq_Quit(ConfigPanelSeq *seq, u32 *state, void *data) {
+static void ConfigPanelSequence_Quit(ConfigPanelSequence *seq, u32 *state, void *data) {
     ConfigPanelWork *wk = data;
 
     ConfigPanelOptions_Apply(&wk->saved);
     ConfigPanelScroll_ApplySound(&wk->scroll, wk->saved.values[OPTION_SOUND], TRUE);
-    ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_FadeOut);
+    ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_FadeOut);
 }
 
-static void ConfigPanelSeq_Save(ConfigPanelSeq *seq, u32 *state, void *data) {
+static void ConfigPanelSequence_Save(ConfigPanelSequence *seq, u32 *state, void *data) {
     ConfigPanelWork *wk = data;
     ConfigPanelOptions options;
 
     ConfigPanelScroll_GetOptions(&wk->scroll, &options);
     ConfigPanelOptions_Apply(&options);
     GFL_SndSEPlay(SEQ_SE_SAVE);
-    ConfigPanelSeq_SetNext(seq, ConfigPanelSeq_FadeOut);
+    ConfigPanelSequence_SetNext(seq, ConfigPanelSequence_FadeOut);
 }
 
 static BOOL ConfigPanel_IsInRect(const ConfigPanelRect *rect, const ConfigPanelPoint *point) {

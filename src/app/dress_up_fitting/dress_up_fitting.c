@@ -50,71 +50,71 @@
 // owns turns on the touch screen, and the player pulls them off it to put them on the Pokémon on the top screen.
 // The names are guessed from what the code does
 
-#define DUP_FITTING_ENTRY_MAX 250
+#define DRESS_UP_FITTING_ENTRY_MAX 250
 // How far apart the props of the ring are, in angle (0x10000 for a full turn, over 14 props)
-#define DUP_FITTING_RING_STEP 0x1249
-#define DUP_FITTING_RING_PROPS 14
+#define DRESS_UP_FITTING_RING_STEP 0x1249
+#define DRESS_UP_FITTING_RING_PROPS 14
 // The positions of the Pokémon that a prop is worn at, and the one of a prop that is not worn
 typedef enum {
-    DUP_FITTING_EQUIP_FIRST,
-    DUP_FITTING_EQUIP_MAX = 9,
-    DUP_FITTING_EQUIP_NONE = 10,
-} DupFittingEquipPos;
-#define DUP_FITTING_MSG_ID_NONE 0xff
+    DRESS_UP_FITTING_EQUIP_FIRST,
+    DRESS_UP_FITTING_EQUIP_MAX = 9,
+    DRESS_UP_FITTING_EQUIP_NONE = 10,
+} DressUpFittingEquipPosition;
+#define DRESS_UP_FITTING_MESSAGE_ID_NONE 0xff
 
 enum {
-    DUP_FITTING_STATE_DEMO,
-    DUP_FITTING_STATE_DRESS,
-    DUP_FITTING_STATE_CONFIRM_IN,
-    DUP_FITTING_STATE_CONFIRM,
-    DUP_FITTING_STATE_WAIT_TIMING,
-    DUP_FITTING_STATE_WAIT_SOUND,
-    DUP_FITTING_STATE_CONFIRM_OUT,
-    DUP_FITTING_STATE_START,
-    DUP_FITTING_STATE_FADE_IN,
-    DUP_FITTING_STATE_FADE_OUT,
-    DUP_FITTING_STATE_DONE_WAIT,
+    DRESS_UP_FITTING_STATE_DEMO,
+    DRESS_UP_FITTING_STATE_DRESS,
+    DRESS_UP_FITTING_STATE_CONFIRM_IN,
+    DRESS_UP_FITTING_STATE_CONFIRM,
+    DRESS_UP_FITTING_STATE_WAIT_TIMING,
+    DRESS_UP_FITTING_STATE_WAIT_SOUND,
+    DRESS_UP_FITTING_STATE_CONFIRM_OUT,
+    DRESS_UP_FITTING_STATE_START,
+    DRESS_UP_FITTING_STATE_FADE_IN,
+    DRESS_UP_FITTING_STATE_FADE_OUT,
+    DRESS_UP_FITTING_STATE_DONE_WAIT,
 };
 
 // How the held prop is held, and where it was taken from
 enum {
-    DUP_FITTING_HOLD_NONE,
-    DUP_FITTING_HOLD_RING,
-    DUP_FITTING_HOLD_PULLED,
+    DRESS_UP_FITTING_HOLD_NONE,
+    DRESS_UP_FITTING_HOLD_RING,
+    DRESS_UP_FITTING_HOLD_PULLED,
 };
 
 enum {
-    DUP_FITTING_FROM_NONE,
-    DUP_FITTING_FROM_RING,
-    DUP_FITTING_FROM_STAGE,
-    DUP_FITTING_FROM_POKEMON,
+    DRESS_UP_FITTING_FROM_NONE,
+    DRESS_UP_FITTING_FROM_RING,
+    DRESS_UP_FITTING_FROM_STAGE,
+    DRESS_UP_FITTING_FROM_POKEMON,
 };
 
 // What the confirmation screen gives back each frame, and its two buttons
 enum {
-    DUP_FITTING_CONFIRM_PENDING,
-    DUP_FITTING_CONFIRM_ACCEPTED = 2,
+    DRESS_UP_FITTING_CONFIRM_PENDING,
+    DRESS_UP_FITTING_CONFIRM_ACCEPTED = 2,
 };
 
 enum {
-    DUP_FITTING_CONFIRM_BUTTON_OK,
-    DUP_FITTING_CONFIRM_BUTTON_BACK,
+    DRESS_UP_FITTING_CONFIRM_BUTTON_OK,
+    DRESS_UP_FITTING_CONFIRM_BUTTON_BACK,
 };
 
 // The steps of the demonstration: the ring spins to a prop and back, then the hand drags a prop out and back
 enum {
-    DUP_FITTING_DEMO_SPIN = 1,
-    DUP_FITTING_DEMO_SPIN_WAIT,
-    DUP_FITTING_DEMO_SPIN_BACK,
-    DUP_FITTING_DEMO_SPIN_BACK_WAIT,
-    DUP_FITTING_DEMO_DRAG_OUT,
-    DUP_FITTING_DEMO_DRAG_OUT_WAIT,
-    DUP_FITTING_DEMO_DRAG_BACK,
-    DUP_FITTING_DEMO_DRAG_BACK_WAIT,
-    DUP_FITTING_DEMO_END,
+    DRESS_UP_FITTING_DEMO_SPIN = 1,
+    DRESS_UP_FITTING_DEMO_SPIN_WAIT,
+    DRESS_UP_FITTING_DEMO_SPIN_BACK,
+    DRESS_UP_FITTING_DEMO_SPIN_BACK_WAIT,
+    DRESS_UP_FITTING_DEMO_DRAG_OUT,
+    DRESS_UP_FITTING_DEMO_DRAG_OUT_WAIT,
+    DRESS_UP_FITTING_DEMO_DRAG_BACK,
+    DRESS_UP_FITTING_DEMO_DRAG_BACK_WAIT,
+    DRESS_UP_FITTING_DEMO_END,
 };
 
-struct DupFittingWork {
+struct DressUpFittingWork {
     HeapID heapId;
     MusicalDressUpParam *param;
     TCB *vblankTcb;
@@ -126,41 +126,41 @@ struct DupFittingWork {
     BOOL touching;
     u32 touchX;
     u32 touchY;
-    u32 prevTouchX;
-    u32 prevTouchY;
-    u16 prevAngle;
+    u32 previousTouchX;
+    u32 previousTouchY;
+    u16 previousAngle;
     BOOL dragging;
-    // The position of the Pokémon that the held prop is over, or DUP_FITTING_EQUIP_NONE
-    s32 hoverPos;
-    DupFittingItemNode *heldNode;
+    // The position of the Pokémon that the held prop is over, or DRESS_UP_FITTING_EQUIP_NONE
+    s32 hoverPosition;
+    DressUpFittingItemNode *heldNode;
     // How the held prop is held: 1 on the ring, 2 pulled off it
     s32 holdState;
     // Where it was taken from: 1 the ring, 2 the stage, 3 the Pokémon
     s32 holdKind;
-    DupFittingPoint holdOrigin;
+    DressUpFittingPoint holdOrigin;
     // The prop that shows what the held prop looks like when it is worn, as a shadow
     MusItemDraw *shadowDraw;
     u16 shadowItemId;
     u32 shadowMaterial;
     u32 badgeMaterial;
-    u32 badgeActors[DUP_FITTING_RING_PROPS];
+    u32 badgeActors[DRESS_UP_FITTING_RING_PROPS];
     u16 badgeFrame;
     BOOL autoScroll;
     u32 scrolled;
     u32 scrollTarget;
     s32 category;
     u16 entryCount;
-    DupFittingItemEntry entries[DUP_FITTING_ENTRY_MAX];
-    DupFittingItemEntry *sorted[DUP_FITTING_ENTRY_MAX];
+    DressUpFittingItemEntry entries[DRESS_UP_FITTING_ENTRY_MAX];
+    DressUpFittingItemEntry *sorted[DRESS_UP_FITTING_ENTRY_MAX];
     // The props on the ring, on the stage, worn, and going back to the ring
-    DupFittingItemList *carouselList;
-    DupFittingItemList *stageList;
-    DupFittingItemList *wornList;
-    DupFittingItemList *returnList;
+    DressUpFittingItemList *carouselList;
+    DressUpFittingItemList *stageList;
+    DressUpFittingItemList *wornList;
+    DressUpFittingItemList *returnList;
     u16 angle;
     s16 angleSpeed;
     u16 dragAccum;
-    s32 carouselPos;
+    s32 carouselPosition;
     s16 tilt;
     s16 tiltSpeed;
     // The demonstration of the first visit: whether it plays, and the stage it is at
@@ -176,7 +176,7 @@ struct DupFittingWork {
     u32 clactRes[9];
     MusPokeDrawSys *pokeSys;
     MusPokeDraw *poke;
-    MusItemDrawSys *itemSys;
+    MusItemDrawSys *itemSystem;
     G3DCamera *camera;
     BillboardActorScene *billboardActor;
     CellActor *sparkles[8];
@@ -185,139 +185,140 @@ struct DupFittingWork {
     u8 sparkleTimer[8];
     u8 confirmTimer;
     u8 bgScrollFrame;
-    u16 sndCooldown;
+    u16 soundCooldown;
     s16 rotateAccum;
-    u8 msgSlide;
-    BOOL msgClosed;
+    u8 messageSlide;
+    BOOL messageClosed;
     BOOL printing;
-    BOOL msgPhase;
-    u16 msgItemId;
-    MsgData *dressMsg;
-    MsgData *itemMsg;
-    MsgData *categoryMsg;
+    BOOL messagePhase;
+    u16 messageItemId;
+    MsgData *dressMessage;
+    MsgData *itemMessage;
+    MsgData *categoryMessage;
     Font *font;
     PrintQueue *printQueue;
     BmpWin *bmpWin;
 };
 
-static void DupFitting_VBlank(TCB *tcb, void *data);
-static void DupFitting_InitGraphics(DupFittingWork *work);
-static void DupFitting_LoadResources(DupFittingWork *work);
-static void DupFitting_InitBG(const BGSetup *setup, u8 bg);
-static void DupFitting_InitPoke(DupFittingWork *work);
-static void DupFitting_InitItems(DupFittingWork *work);
-static void DupFitting_AddStageItem(DupFittingWork *work, u16 itemId);
-static void DupFitting_GetRandomStagePos(DupFittingWork *work, DupFittingPoint *pos);
-static void DupFitting_FreeItems(DupFittingWork *work);
-static void DupFitting_UpdateDress(DupFittingWork *work);
-static DupFittingItemNode *DupFitting_UpdateCarousel(DupFittingWork *work, u16 angle, s16 delta, u16 radiusX,
-                                                     u16 radiusY);
-static void DupFitting_RefreshCarouselItems(DupFittingWork *work);
-static void DupFitting_UpdateInput(DupFittingWork *work);
-static void DupFitting_UpdateCarouselDrag(DupFittingWork *work, s16 x, s16 y);
-static BOOL DupFitting_PickFromList(DupFittingWork *work, DupFittingItemList *list, s32 kind);
-static void DupFitting_UpdateHeldItem(DupFittingWork *work, BOOL playSound);
-static void DupFitting_PullOffCopy(DupFittingWork *work);
-static void DupFitting_RaiseHeldItem(DupFittingWork *work);
-static void DupFitting_StartReturn(DupFittingWork *work, BOOL unused);
-static void DupFitting_WearItem(DupFittingWork *work);
-static void DupFitting_ReleaseHeld(DupFittingWork *work);
-static BOOL DupFitting_SelectCategory(DupFittingWork *work);
-static void DupFitting_UpdateAutoScroll(DupFittingWork *work);
-static void DupFitting_UpdateTilt(DupFittingWork *work);
-static BOOL DupFitting_HasWornInCategory(DupFittingWork *work, s32 pos);
-static s32 DupFitting_FindNearestEquipPos(DupFittingWork *work, MusItemDraw *draw, const s32 *pos, u16 *distance);
-static void DupFitting_UpdateReturning(DupFittingWork *work);
-static void DupFitting_UpdateShadow(DupFittingWork *work);
-static BOOL DupFitting_IsInEllipse(s16 x, s16 y, int radius, f32 xScale);
-static void DupFitting_SortEntries(DupFittingWork *work, s32 category, u16 start);
-static u16 DupFitting_GetSortKey(DupFittingWork *work, DupFittingItemEntry *entry, s32 pos);
-static void DupFitting_UpdateTransition(DupFittingWork *work);
-static u32 DupFitting_UpdateConfirm(DupFittingWork *work);
-static void DupFitting_ResetRotations(DupFittingWork *work);
-static void DupFitting_UpdateConfirmTouch(DupFittingWork *work);
-static void DupFitting_RotateHeld(DupFittingWork *work);
-static void DupFitting_SaveWornItems(DupFittingWork *work);
-static void DupFitting_UpdateButtons(DupFittingWork *work);
-static void DupFitting_StartDemo(DupFittingWork *work);
-static void DupFitting_EndDemo(DupFittingWork *work);
-static void DupFitting_UpdateDemo(DupFittingWork *work);
-static void DupFitting_DemoRotate(DupFittingWork *work, u16 target, s32 total, u16 frames);
-static void DupFitting_DemoWait(DupFittingWork *work, u16 frames);
-static void DupFitting_DemoMoveHand(DupFittingWork *work, const DupFittingPoint *from, const DupFittingPoint *to,
-                                    u16 frames);
-static void DupFitting_InitMessages(DupFittingWork *work);
-static void DupFitting_FreeMessages(DupFittingWork *work);
-static void DupFitting_PrintMessage(DupFittingWork *work, u32 messageId, WordSet *wordSet);
-static void DupFitting_PrintPokeName(DupFittingWork *work);
-static void DupFitting_PrintItemName(DupFittingWork *work, DupFittingItemNode *node);
-static void DupFitting_PrintCategory(DupFittingWork *work, s32 category);
-static void DupFitting_InitSparkles(DupFittingWork *work);
-static void DupFitting_FreeSparkles(DupFittingWork *work);
-static void DupFitting_UpdateSparkles(DupFittingWork *work);
-static void DupFitting_ShowTouchEffect(DupFittingWork *work);
-static void DupFitting_Trace(DupFittingWork *work, u8 id);
+static void DressUpFitting_VBlank(TCB *tcb, void *data);
+static void DressUpFitting_InitGraphics(DressUpFittingWork *work);
+static void DressUpFitting_LoadResources(DressUpFittingWork *work);
+static void DressUpFitting_InitBG(const BGSetup *setup, u8 bg);
+static void DressUpFitting_InitPokemon(DressUpFittingWork *work);
+static void DressUpFitting_InitItems(DressUpFittingWork *work);
+static void DressUpFitting_AddStageItem(DressUpFittingWork *work, u16 itemId);
+static void DressUpFitting_GetRandomStagePosition(DressUpFittingWork *work, DressUpFittingPoint *pos);
+static void DressUpFitting_FreeItems(DressUpFittingWork *work);
+static void DressUpFitting_UpdateDress(DressUpFittingWork *work);
+static DressUpFittingItemNode *DressUpFitting_UpdateCarousel(DressUpFittingWork *work, u16 angle, s16 delta,
+                                                             u16 radiusX, u16 radiusY);
+static void DressUpFitting_RefreshCarouselItems(DressUpFittingWork *work);
+static void DressUpFitting_UpdateInput(DressUpFittingWork *work);
+static void DressUpFitting_UpdateCarouselDrag(DressUpFittingWork *work, s16 x, s16 y);
+static BOOL DressUpFitting_PickFromList(DressUpFittingWork *work, DressUpFittingItemList *list, s32 kind);
+static void DressUpFitting_UpdateHeldItem(DressUpFittingWork *work, BOOL playSound);
+static void DressUpFitting_PullOffCopy(DressUpFittingWork *work);
+static void DressUpFitting_RaiseHeldItem(DressUpFittingWork *work);
+static void DressUpFitting_StartReturn(DressUpFittingWork *work, BOOL unused);
+static void DressUpFitting_WearItem(DressUpFittingWork *work);
+static void DressUpFitting_ReleaseHeld(DressUpFittingWork *work);
+static BOOL DressUpFitting_SelectCategory(DressUpFittingWork *work);
+static void DressUpFitting_UpdateAutoScroll(DressUpFittingWork *work);
+static void DressUpFitting_UpdateTilt(DressUpFittingWork *work);
+static BOOL DressUpFitting_HasWornInCategory(DressUpFittingWork *work, s32 pos);
+static s32 DressUpFitting_FindNearestEquipPosition(DressUpFittingWork *work, MusItemDraw *draw, const s32 *pos,
+                                                   u16 *distance);
+static void DressUpFitting_UpdateReturning(DressUpFittingWork *work);
+static void DressUpFitting_UpdateShadow(DressUpFittingWork *work);
+static BOOL DressUpFitting_IsInEllipse(s16 x, s16 y, int radius, f32 xScale);
+static void DressUpFitting_SortEntries(DressUpFittingWork *work, s32 category, u16 start);
+static u16 DressUpFitting_GetSortKey(DressUpFittingWork *work, DressUpFittingItemEntry *entry, s32 pos);
+static void DressUpFitting_UpdateTransition(DressUpFittingWork *work);
+static u32 DressUpFitting_UpdateConfirm(DressUpFittingWork *work);
+static void DressUpFitting_ResetRotations(DressUpFittingWork *work);
+static void DressUpFitting_UpdateConfirmTouch(DressUpFittingWork *work);
+static void DressUpFitting_RotateHeld(DressUpFittingWork *work);
+static void DressUpFitting_SaveWornItems(DressUpFittingWork *work);
+static void DressUpFitting_UpdateButtons(DressUpFittingWork *work);
+static void DressUpFitting_StartDemo(DressUpFittingWork *work);
+static void DressUpFitting_EndDemo(DressUpFittingWork *work);
+static void DressUpFitting_UpdateDemo(DressUpFittingWork *work);
+static void DressUpFitting_DemoRotate(DressUpFittingWork *work, u16 target, s32 total, u16 frames);
+static void DressUpFitting_DemoWait(DressUpFittingWork *work, u16 frames);
+static void DressUpFitting_DemoMoveHand(DressUpFittingWork *work, const DressUpFittingPoint *from,
+                                        const DressUpFittingPoint *to, u16 frames);
+static void DressUpFitting_InitMessages(DressUpFittingWork *work);
+static void DressUpFitting_FreeMessages(DressUpFittingWork *work);
+static void DressUpFitting_PrintMessage(DressUpFittingWork *work, u32 messageId, WordSet *wordSet);
+static void DressUpFitting_PrintPokemonName(DressUpFittingWork *work);
+static void DressUpFitting_PrintItemName(DressUpFittingWork *work, DressUpFittingItemNode *node);
+static void DressUpFitting_PrintCategory(DressUpFittingWork *work, s32 category);
+static void DressUpFitting_InitSparkles(DressUpFittingWork *work);
+static void DressUpFitting_FreeSparkles(DressUpFittingWork *work);
+static void DressUpFitting_UpdateSparkles(DressUpFittingWork *work);
+static void DressUpFitting_ShowTouchEffect(DressUpFittingWork *work);
+static void DressUpFitting_Trace(DressUpFittingWork *work, u8 id);
 
 // The index of the prop at a position of the ring, which wraps around once
-static inline u16 DupFitting_GetRingIndexAt(DupFittingWork *work, u32 pos) {
-    u32 total = work->entryCount * DUP_FITTING_RING_STEP;
+static inline u16 DressUpFitting_GetRingIndexAt(DressUpFittingWork *work, u32 pos) {
+    u32 total = work->entryCount * DRESS_UP_FITTING_RING_STEP;
 
     if (pos >= total) {
-        return (pos - total) / DUP_FITTING_RING_STEP;
+        return (pos - total) / DRESS_UP_FITTING_RING_STEP;
     }
-    return pos / DUP_FITTING_RING_STEP;
+    return pos / DRESS_UP_FITTING_RING_STEP;
 }
 
 // The index of the prop on the ring that is "offset" turns past the front of the carousel
-static inline u16 DupFitting_GetRingIndex(DupFittingWork *work, u32 offset) {
-    return DupFitting_GetRingIndexAt(work, work->carouselPos + offset);
+static inline u16 DressUpFitting_GetRingIndex(DressUpFittingWork *work, u32 offset) {
+    return DressUpFitting_GetRingIndexAt(work, work->carouselPosition + offset);
 }
 
-DupFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId) {
-    DupFittingWork *work = GFL_HeapAllocate(heapId, sizeof(DupFittingWork), TRUE, "dup_fitting.c", 480);
+DressUpFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId) {
+    DressUpFittingWork *work = GFL_HeapAllocate(heapId, sizeof(DressUpFittingWork), TRUE, "dup_fitting.c", 480);
     u32 pos;
 
     work->heapId = heapId;
     work->param = param;
-    work->state = DUP_FITTING_STATE_START;
+    work->state = DRESS_UP_FITTING_STATE_START;
     work->transition = 0;
     work->touchStart = FALSE;
     work->touching = FALSE;
     work->dragging = FALSE;
     work->heldNode = NULL;
-    work->holdState = DUP_FITTING_HOLD_NONE;
-    work->holdKind = DUP_FITTING_FROM_NONE;
+    work->holdState = DRESS_UP_FITTING_HOLD_NONE;
+    work->holdKind = DRESS_UP_FITTING_FROM_NONE;
     work->autoScroll = FALSE;
     work->category = DUP_FITTING_CATEGORY_ORIGINAL;
     work->angle = 0;
     work->tilt = 0;
     work->tiltSpeed = 0;
     work->demo = FALSE;
-    work->msgSlide = 0;
-    work->msgClosed = FALSE;
-    work->msgPhase = FALSE;
+    work->messageSlide = 0;
+    work->messageClosed = FALSE;
+    work->messagePhase = FALSE;
     work->printing = FALSE;
-    work->msgItemId = DUP_FITTING_MSG_ID_NONE;
+    work->messageItemId = DRESS_UP_FITTING_MESSAGE_ID_NONE;
     work->bgScrollFrame = 0;
-    work->carouselPos = 0;
+    work->carouselPosition = 0;
     work->bmpWin = NULL;
     work->angleSpeed = 0;
-    work->hoverPos = DUP_FITTING_EQUIP_NONE;
-    DupFitting_InitGraphics(work);
-    DupFitting_LoadResources(work);
-    DupFitting_InitPoke(work);
-    DupFitting_InitItems(work);
-    DupFitting_InitSparkles(work);
-    DupFitting_InitMessages(work);
-    work->vblankTcb = GFL_VBlankTCBAdd(DupFitting_VBlank, work, 8);
+    work->hoverPosition = DRESS_UP_FITTING_EQUIP_NONE;
+    DressUpFitting_InitGraphics(work);
+    DressUpFitting_LoadResources(work);
+    DressUpFitting_InitPokemon(work);
+    DressUpFitting_InitItems(work);
+    DressUpFitting_InitSparkles(work);
+    DressUpFitting_InitMessages(work);
+    work->vblankTcb = GFL_VBlankTCBAdd(DressUpFitting_VBlank, work, 8);
     GFL_WipeSet(WIPE_MODE_SUB_FIRST, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_WHITE, 18, 1, work->heapId);
-    pos = work->carouselPos + 6 * 0x4000;
-    work->sndCooldown = 10;
-    DupFitting_SortEntries(work, DUP_FITTING_CATEGORY_ORIGINAL, DupFitting_GetRingIndexAt(work, pos));
+    pos = work->carouselPosition + 6 * 0x4000;
+    work->soundCooldown = 10;
+    DressUpFitting_SortEntries(work, DUP_FITTING_CATEGORY_ORIGINAL, DressUpFitting_GetRingIndexAt(work, pos));
     work->category = DUP_FITTING_CATEGORY_ORIGINAL;
     work->autoScroll = TRUE;
     work->scrolled = 0;
-    work->scrollTarget = work->angle % DUP_FITTING_RING_STEP + 0x10000;
+    work->scrollTarget = work->angle % DRESS_UP_FITTING_RING_STEP + 0x10000;
     if (MusicalSave_GetDressingRoomVisited(work->param->save) == FALSE) {
         MusicalSave_SetDressingRoomVisited(work->param->save, TRUE);
         work->showDemo = TRUE;
@@ -329,14 +330,14 @@ DupFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId) {
     return work;
 }
 
-void DupFitting_Free(DupFittingWork *work) {
+void DupFitting_Free(DressUpFittingWork *work) {
     u8 i;
 
     GCTX_HIDSetUsingTouch(TRUE);
     MusicalSave_ClearNewProps(work->param->save);
     GFL_SndBGMStopImmediate();
-    DupFitting_FreeMessages(work);
-    DupFitting_FreeSparkles(work);
+    DressUpFitting_FreeMessages(work);
+    DressUpFitting_FreeSparkles(work);
     ClActor_Delete(work->buttons[0]);
     ClActor_Delete(work->buttons[1]);
     ClActor_Delete(work->hand);
@@ -354,7 +355,7 @@ void DupFitting_Free(DupFittingWork *work) {
     }
     ClActUnit_Delete(work->clactUnit);
     ClActSys_Delete();
-    DupFitting_FreeItems(work);
+    DressUpFitting_FreeItems(work);
     MusPokeDraw_DelPoke(work->pokeSys, work->poke);
     MusPokeDraw_TermSystem(work->pokeSys);
     GFL_TCBRemove(work->vblankTcb);
@@ -374,102 +375,102 @@ void DupFitting_Free(DupFittingWork *work) {
     GFL_HeapFree(work);
 }
 
-static inline void DupFitting_SlideMessageBGs(DupFittingWork *work) {
-    GFL_BGSysMoveBGReq(6, BG_MOVE_SET_X, 128 - work->msgSlide);
-    GFL_BGSysMoveBGReq(5, BG_MOVE_SET_X, work->msgSlide - 128);
+static inline void DressUpFitting_SlideMessageBGs(DressUpFittingWork *work) {
+    GFL_BGSysMoveBGReq(6, BG_MOVE_SET_X, 128 - work->messageSlide);
+    GFL_BGSysMoveBGReq(5, BG_MOVE_SET_X, work->messageSlide - 128);
 }
 
-u32 DupFitting_Main(DupFittingWork *work) {
+u32 DupFitting_Main(DressUpFittingWork *work) {
     switch (work->state) {
-    case DUP_FITTING_STATE_START:
+    case DRESS_UP_FITTING_STATE_START:
         GFL_SndSEPlay(SEQ_SE_DECIDE3);
-        work->state = DUP_FITTING_STATE_FADE_IN;
+        work->state = DRESS_UP_FITTING_STATE_FADE_IN;
         // fallthrough
-    case DUP_FITTING_STATE_FADE_IN:
+    case DRESS_UP_FITTING_STATE_FADE_IN:
         if (GFL_WipeIsFinished() == TRUE) {
             if (work->showDemo == TRUE) {
-                DupFitting_StartDemo(work);
+                DressUpFitting_StartDemo(work);
             } else {
-                work->state = DUP_FITTING_STATE_DRESS;
+                work->state = DRESS_UP_FITTING_STATE_DRESS;
             }
         }
         if (work->autoScroll == TRUE) {
-            DupFitting_UpdateAutoScroll(work);
+            DressUpFitting_UpdateAutoScroll(work);
         }
         break;
-    case DUP_FITTING_STATE_FADE_OUT:
+    case DRESS_UP_FITTING_STATE_FADE_OUT:
         if (GFL_WipeIsFinished() == TRUE && GFL_SndBGMIsFading() == FALSE) {
             return 2;
         }
         break;
-    case DUP_FITTING_STATE_DEMO:
-        DupFitting_UpdateDemo(work);
+    case DRESS_UP_FITTING_STATE_DEMO:
+        DressUpFitting_UpdateDemo(work);
         break;
-    case DUP_FITTING_STATE_DRESS:
-        DupFitting_UpdateDress(work);
+    case DRESS_UP_FITTING_STATE_DRESS:
+        DressUpFitting_UpdateDress(work);
         break;
-    case DUP_FITTING_STATE_CONFIRM_IN:
+    case DRESS_UP_FITTING_STATE_CONFIRM_IN:
         work->transition += 6;
         if (work->transition >= 192) {
-            DupFitting_PrintMessage(work, MusicalDressingRoom_Text_LookOk, NULL);
+            DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_LookOk, NULL);
             work->transition = 192;
-            work->state = DUP_FITTING_STATE_CONFIRM;
+            work->state = DRESS_UP_FITTING_STATE_CONFIRM;
             work->tilt = 0;
             work->tiltSpeed = 0;
             work->rotateAccum = 0;
         }
-        DupFitting_UpdateTransition(work);
+        DressUpFitting_UpdateTransition(work);
         break;
-    case DUP_FITTING_STATE_CONFIRM_OUT:
+    case DRESS_UP_FITTING_STATE_CONFIRM_OUT:
         work->transition -= 6;
         if (work->transition < 0) {
             work->transition = 0;
-            work->state = DUP_FITTING_STATE_DRESS;
+            work->state = DRESS_UP_FITTING_STATE_DRESS;
         }
-        DupFitting_UpdateTransition(work);
+        DressUpFitting_UpdateTransition(work);
         break;
-    case DUP_FITTING_STATE_CONFIRM:
-        if (DupFitting_UpdateConfirm(work) == DUP_FITTING_CONFIRM_ACCEPTED) {
-            work->state = DUP_FITTING_STATE_DONE_WAIT;
+    case DRESS_UP_FITTING_STATE_CONFIRM:
+        if (DressUpFitting_UpdateConfirm(work) == DRESS_UP_FITTING_CONFIRM_ACCEPTED) {
+            work->state = DRESS_UP_FITTING_STATE_DONE_WAIT;
             work->confirmTimer = 0;
             ClActor_SetVisible(work->okMark, TRUE);
         }
         break;
-    case DUP_FITTING_STATE_DONE_WAIT:
+    case DRESS_UP_FITTING_STATE_DONE_WAIT:
         work->confirmTimer++;
-        DupFitting_UpdateButtons(work);
+        DressUpFitting_UpdateButtons(work);
         if (work->confirmTimer > 60) {
             if (work->param->comm == NULL) {
                 GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 18, 1,
                             work->heapId);
                 GFL_SndBGMFadeOut(60);
-                work->state = DUP_FITTING_STATE_FADE_OUT;
-                work->msgClosed = TRUE;
+                work->state = DRESS_UP_FITTING_STATE_FADE_OUT;
+                work->messageClosed = TRUE;
             } else {
-                DupFitting_PrintMessage(work, MusicalDressingRoom_Text_WaitingOtherParticipantsDress, NULL);
+                DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_WaitingOtherParticipantsDress, NULL);
                 MusComm_SendTiming(work->param->comm, 0x45);
-                work->state = DUP_FITTING_STATE_WAIT_TIMING;
+                work->state = DRESS_UP_FITTING_STATE_WAIT_TIMING;
             }
         }
         break;
-    case DUP_FITTING_STATE_WAIT_TIMING:
+    case DRESS_UP_FITTING_STATE_WAIT_TIMING:
         if (MusComm_IsTimingReached(work->param->comm, 0x45) == TRUE) {
-            work->state = DUP_FITTING_STATE_WAIT_SOUND;
+            work->state = DRESS_UP_FITTING_STATE_WAIT_SOUND;
         }
         break;
-    case DUP_FITTING_STATE_WAIT_SOUND:
+    case DRESS_UP_FITTING_STATE_WAIT_SOUND:
         if (MusComm_IsSoundReceived(work->param->comm) == TRUE) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 18, 1, work->heapId);
             GFL_SndBGMFadeOut(60);
-            work->state = DUP_FITTING_STATE_FADE_OUT;
-            work->msgClosed = TRUE;
+            work->state = DRESS_UP_FITTING_STATE_FADE_OUT;
+            work->messageClosed = TRUE;
         }
         break;
     }
-    DupFitting_UpdateSparkles(work);
-    DupFitting_UpdateReturning(work);
+    DressUpFitting_UpdateSparkles(work);
+    DressUpFitting_UpdateReturning(work);
     MusPokeDraw_UpdateSystem(work->pokeSys);
-    MusItemDraw_UpdateSystem(work->itemSys);
+    MusItemDraw_UpdateSystem(work->itemSystem);
     ClActSys_Draw();
     GFL_G3DSysReset();
     GFL_G3DSysMtxViewFlush();
@@ -482,52 +483,52 @@ u32 DupFitting_Main(DupFittingWork *work) {
         GFL_BGSysMoveBGReq(3, BG_MOVE_RIGHT, 1);
         GFL_BGSysMoveBGReq(3, BG_MOVE_UP, 1);
     }
-    if (work->msgClosed == FALSE) {
-        if (work->msgSlide < 128) {
-            work->msgSlide += 8;
-            DupFitting_SlideMessageBGs(work);
-        } else if (work->msgPhase == FALSE) {
-            work->msgPhase = TRUE;
+    if (work->messageClosed == FALSE) {
+        if (work->messageSlide < 128) {
+            work->messageSlide += 8;
+            DressUpFitting_SlideMessageBGs(work);
+        } else if (work->messagePhase == FALSE) {
+            work->messagePhase = TRUE;
             GFL_BGSysFillScr(7, 0);
             work->bmpWin = BmpWin_CreateDynamic(7, 1, 19, 30, 4, 14, TRUE);
             if (work->showDemo == FALSE) {
-                DupFitting_PrintPokeName(work);
+                DressUpFitting_PrintPokemonName(work);
             } else {
-                DupFitting_PrintMessage(work, MusicalDressingRoom_Text_CanPullOutProps, NULL);
+                DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_CanPullOutProps, NULL);
             }
             BmpWin_DrawFrame(work->bmpWin, WINFRAME_TRANSFER_VBLANK, 0x80, 12);
         }
-    } else if (work->msgPhase == TRUE) {
-        DupFitting_Trace(work, 2);
-        work->msgPhase = FALSE;
+    } else if (work->messagePhase == TRUE) {
+        DressUpFitting_Trace(work, 2);
+        work->messagePhase = FALSE;
         GFL_BGSysSetBGPriority(7, 3);
         GFL_BGSysSetBGPriority(4, 0);
         GFL_BGSysSetBGPriority(5, 1);
         GFL_BGSysSetBGPriority(6, 2);
-        DupFitting_Trace(work, 4);
+        DressUpFitting_Trace(work, 4);
         loadBGScrToVramByNarcNoReserveNegAlign(ARCID_MUSICAL_SHOT, 13, 7, 0, 0, FALSE, work->heapId);
         GFL_BGSysQueueScrLoad(7);
         work->printing = FALSE;
         PrintQueue_Clear(work->printQueue);
         BmpWin_Free(work->bmpWin);
         work->bmpWin = NULL;
-        DupFitting_Trace(work, 6);
-    } else if (work->msgSlide != 0) {
-        DupFitting_Trace(work, work->msgSlide + 0x60);
-        work->msgSlide -= 8;
-        DupFitting_SlideMessageBGs(work);
+        DressUpFitting_Trace(work, 6);
+    } else if (work->messageSlide != 0) {
+        DressUpFitting_Trace(work, work->messageSlide + 0x60);
+        work->messageSlide -= 8;
+        DressUpFitting_SlideMessageBGs(work);
     }
-    DupFitting_Trace(work, 8);
-    if (work->printing == FALSE && work->state == DUP_FITTING_STATE_DRESS) {
-        if (work->heldNode != NULL && work->msgItemId != DupFittingItemNode_GetEntry(work->heldNode)->itemId) {
-            DupFitting_PrintItemName(work, work->heldNode);
-            work->msgItemId = DupFittingItemNode_GetEntry(work->heldNode)->itemId;
-        } else if (work->msgItemId != DUP_FITTING_MSG_ID_NONE && work->heldNode == NULL) {
-            DupFitting_PrintPokeName(work);
-            work->msgItemId = DUP_FITTING_MSG_ID_NONE;
+    DressUpFitting_Trace(work, 8);
+    if (work->printing == FALSE && work->state == DRESS_UP_FITTING_STATE_DRESS) {
+        if (work->heldNode != NULL && work->messageItemId != DressUpFittingItemNode_GetEntry(work->heldNode)->itemId) {
+            DressUpFitting_PrintItemName(work, work->heldNode);
+            work->messageItemId = DressUpFittingItemNode_GetEntry(work->heldNode)->itemId;
+        } else if (work->messageItemId != DRESS_UP_FITTING_MESSAGE_ID_NONE && work->heldNode == NULL) {
+            DressUpFitting_PrintPokemonName(work);
+            work->messageItemId = DRESS_UP_FITTING_MESSAGE_ID_NONE;
         }
     }
-    DupFitting_Trace(work, 10);
+    DressUpFitting_Trace(work, 10);
     if (work->printing == TRUE && PrintQueue_IsEmpty(work->printQueue) == TRUE) {
         work->printing = FALSE;
         BmpWin_Transfer(work->bmpWin);
@@ -536,57 +537,57 @@ u32 DupFitting_Main(DupFittingWork *work) {
         GFL_BGSysSetBGPriority(6, 3);
         GFL_BGSysSetBGPriority(7, 0);
     }
-    DupFitting_Trace(work, 12);
+    DressUpFitting_Trace(work, 12);
     if (work->printQueue != NULL) {
         PrintQueue_Main(work->printQueue);
     }
-    DupFitting_Trace(work, 14);
-    if (work->sndCooldown != 0) {
-        work->sndCooldown--;
+    DressUpFitting_Trace(work, 14);
+    if (work->soundCooldown != 0) {
+        work->soundCooldown--;
     }
-    if (work->param->comm != NULL && work->state != DUP_FITTING_STATE_START &&
-        work->state != DUP_FITTING_STATE_FADE_IN && work->state != DUP_FITTING_STATE_FADE_OUT) {
-        DupFitting_Trace(work, 0x20);
+    if (work->param->comm != NULL && work->state != DRESS_UP_FITTING_STATE_START &&
+        work->state != DRESS_UP_FITTING_STATE_FADE_IN && work->state != DRESS_UP_FITTING_STATE_FADE_OUT) {
+        DressUpFitting_Trace(work, 0x20);
         if (GFL_NetErrCheck()) {
-            DupFitting_Trace(work, 0x22);
+            DressUpFitting_Trace(work, 0x22);
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 18, 1, work->heapId);
             GFL_SndBGMFadeOut(60);
-            DupFitting_Trace(work, 0x24);
-            work->state = DUP_FITTING_STATE_FADE_OUT;
-            DupFitting_Trace(work, 0x26);
+            DressUpFitting_Trace(work, 0x24);
+            work->state = DRESS_UP_FITTING_STATE_FADE_OUT;
+            DressUpFitting_Trace(work, 0x26);
         } else {
-            DupFitting_Trace(work, 0x40);
+            DressUpFitting_Trace(work, 0x40);
         }
     }
-    DupFitting_Trace(work, 16);
+    DressUpFitting_Trace(work, 16);
     return 0;
 }
 
-static void DupFitting_VBlank(TCB *tcb, void *data) {
-    DupFittingWork *work = data;
-    DupFittingItemNode *node = DupFittingItemList_GetHead(work->carouselList);
+static void DressUpFitting_VBlank(TCB *tcb, void *data) {
+    DressUpFittingWork *work = data;
+    DressUpFittingItemNode *node = DressUpFittingItemList_GetHead(work->carouselList);
     BOOL changed = FALSE;
 
-    for (; node != NULL; node = DupFittingItemNode_GetNext(node)) {
-        DupFittingItemEntry *entry;
-        DupFittingItemEntry *nextEntry;
+    for (; node != NULL; node = DressUpFittingItemNode_GetNext(node)) {
+        DressUpFittingItemEntry *entry;
+        DressUpFittingItemEntry *nextEntry;
 
-        DupFittingItemNode_GetDraw(node);
-        entry = DupFittingItemNode_GetEntry(node);
-        nextEntry = DupFittingItemNode_GetNextEntry(node);
+        DressUpFittingItemNode_GetDraw(node);
+        entry = DressUpFittingItemNode_GetEntry(node);
+        nextEntry = DressUpFittingItemNode_GetNextEntry(node);
         if (entry->itemId != nextEntry->itemId) {
-            DupFittingItemNode_ChangeEntry(node, work->itemSys, nextEntry);
+            DressUpFittingItemNode_ChangeEntry(node, work->itemSystem, nextEntry);
             changed = TRUE;
         }
     }
     if (changed == TRUE) {
-        DupFitting_RefreshCarouselItems(work);
+        DressUpFitting_RefreshCarouselItems(work);
     }
     if (work->heldNode != NULL) {
-        DupFittingItemEntry *entry = DupFittingItemNode_GetEntry(work->heldNode);
+        DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(work->heldNode);
 
         if (work->shadowItemId != entry->itemId) {
-            MusItemData *items = MusItemDraw_GetItemData(work->itemSys);
+            MusItemData *items = MusItemDraw_GetItemData(work->itemSystem);
             NNSGfdPlttKey plttKey;
             NNSGfdTexKey texKey;
             u16 width;
@@ -602,22 +603,22 @@ static void DupFitting_VBlank(TCB *tcb, void *data) {
             BillboardActor_GetTexDimensions(size, &width, &height);
             material =
                 BillboardActorScene_AddMaterialExistTex(work->billboardActor, texKey, plttKey, 0, size, width, height);
-            MusItemDraw_ChangeItem(work->itemSys, work->shadowDraw, work->shadowItemId, material);
+            MusItemDraw_ChangeItem(work->itemSystem, work->shadowDraw, work->shadowItemId, material);
             BillboardActorScene_FreeMaterialVramIfTex(work->billboardActor, work->shadowMaterial);
             work->shadowMaterial = material;
         }
     }
     ClActSys_VBlank();
-    MusItemDraw_DrawSystem(work->itemSys);
+    MusItemDraw_DrawSystem(work->itemSystem);
 }
 
 // The data are defined in the order that gives the ROM's .rodata layout under MWCC's size sort (see
 // docs/matching.md): the angle table and BG7's setup first, the edge colors between the camera vectors
 
 // The ring angles up to which a prop is full size, shrinks, and shrinks to nothing
-static const u16 DUP_FITTING_SCALE_ANGLES[3] = { 0x4000, 0x6e00, 0x78e0 };
+static const u16 DRESS_UP_FITTING_SCALE_ANGLES[3] = { 0x4000, 0x6e00, 0x78e0 };
 
-static const BGSetup DUP_FITTING_BG7_SETUP = {
+static const BGSetup DRESS_UP_FITTING_BG7_SETUP = {
     0,
     0,
     0x800,
@@ -633,7 +634,7 @@ static const BGSetup DUP_FITTING_BG7_SETUP = {
     FALSE,
 };
 
-static const BGSysVRAMConfig DUP_FITTING_VRAM_CONFIG = {
+static const BGSysVRAMConfig DRESS_UP_FITTING_VRAM_CONFIG = {
     GX_VRAM_BG_64_E,
     GX_VRAM_BGEXTPLTT_NONE,
     GX_VRAM_SUB_BG_128_C,
@@ -648,13 +649,14 @@ static const BGSysVRAMConfig DUP_FITTING_VRAM_CONFIG = {
     GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static const VecFx32 DUP_FITTING_CAMERA_POSITION = { 0, 0, 301 * FX32_ONE };
-static const VecFx32 DUP_FITTING_CAMERA_TARGET = { 0, 0, 0 };
-static const GXRgb DUP_FITTING_EDGE_COLORS[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
-static const VecFx32 DUP_FITTING_CAMERA_UP = { 0, FX32_ONE, 0 };
-static const BGSysLCDConfig DUP_FITTING_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const VecFx32 DRESS_UP_FITTING_CAMERA_POSITION = { 0, 0, 301 * FX32_ONE };
+static const VecFx32 DRESS_UP_FITTING_CAMERA_TARGET = { 0, 0, 0 };
+static const GXRgb DRESS_UP_FITTING_EDGE_COLORS[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
+static const VecFx32 DRESS_UP_FITTING_CAMERA_UP = { 0, FX32_ONE, 0 };
+static const BGSysLCDConfig DRESS_UP_FITTING_LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                            GX_BG0_AS_3D };
 
-static const BGSetup DUP_FITTING_BG1_SETUP = {
+static const BGSetup DRESS_UP_FITTING_BG1_SETUP = {
     0,
     0,
     0x800,
@@ -669,7 +671,7 @@ static const BGSetup DUP_FITTING_BG1_SETUP = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup DUP_FITTING_BG2_SETUP = {
+static const BGSetup DRESS_UP_FITTING_BG2_SETUP = {
     0,
     0,
     0x1000,
@@ -684,7 +686,7 @@ static const BGSetup DUP_FITTING_BG2_SETUP = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup DUP_FITTING_BG3_SETUP = {
+static const BGSetup DRESS_UP_FITTING_BG3_SETUP = {
     0,
     0,
     0x800,
@@ -699,7 +701,7 @@ static const BGSetup DUP_FITTING_BG3_SETUP = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup DUP_FITTING_BG4_SETUP = {
+static const BGSetup DRESS_UP_FITTING_BG4_SETUP = {
     0,
     0,
     0x800,
@@ -714,7 +716,7 @@ static const BGSetup DUP_FITTING_BG4_SETUP = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup DUP_FITTING_BG5_SETUP = {
+static const BGSetup DRESS_UP_FITTING_BG5_SETUP = {
     0,
     0,
     0x1000,
@@ -729,7 +731,7 @@ static const BGSetup DUP_FITTING_BG5_SETUP = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup DUP_FITTING_BG6_SETUP = {
+static const BGSetup DRESS_UP_FITTING_BG6_SETUP = {
     0,
     0,
     0x1000,
@@ -745,7 +747,7 @@ static const BGSetup DUP_FITTING_BG6_SETUP = {
     FALSE,
 };
 
-static void DupFitting_InitGraphics(DupFittingWork *work) {
+static void DressUpFitting_InitGraphics(DressUpFittingWork *work) {
     ClActSysSetup clactSetup;
 
     GFL_BGSysDisableAllA();
@@ -759,33 +761,33 @@ static void DupFitting_InitGraphics(DupFittingWork *work) {
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GFL_BGSysSetVRAMBanks(&DUP_FITTING_VRAM_CONFIG);
+    GFL_BGSysSetVRAMBanks(&DRESS_UP_FITTING_VRAM_CONFIG);
     GFL_G3DSysCreate(FALSE, 2, FALSE, 1, 0, work->heapId, NULL);
     GFL_G3DSysSetSwapBufferParams(0, 1);
     work->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(12), 0, 0, FX32_CONST(16), FX32_ONE,
-                                       FX32_CONST(1000), 0, &DUP_FITTING_CAMERA_POSITION, &DUP_FITTING_CAMERA_UP,
-                                       &DUP_FITTING_CAMERA_TARGET, work->heapId);
+                                       FX32_CONST(1000), 0, &DRESS_UP_FITTING_CAMERA_POSITION,
+                                       &DRESS_UP_FITTING_CAMERA_UP, &DRESS_UP_FITTING_CAMERA_TARGET, work->heapId);
     GFL_G3DCameraFlush(work->camera);
-    G3X_SetEdgeColorTable(DUP_FITTING_EDGE_COLORS);
+    G3X_SetEdgeColorTable(DRESS_UP_FITTING_EDGE_COLORS);
     G3X_EdgeMarking(FALSE);
     GFL_G3DSysSetSwapBufferParams(0, 0);
     GFL_BGSysCreate(work->heapId);
     BmpWin_InitAllocator(work->heapId);
-    GFL_BGSysSetLCDConfig(&DUP_FITTING_LCD_CONFIG);
+    GFL_BGSysSetLCDConfig(&DRESS_UP_FITTING_LCD_CONFIG);
     GFL_BGSysSet3DBGPriority(1);
-    DupFitting_InitBG(&DUP_FITTING_BG1_SETUP, 1);
-    DupFitting_InitBG(&DUP_FITTING_BG2_SETUP, 2);
-    DupFitting_InitBG(&DUP_FITTING_BG3_SETUP, 3);
-    DupFitting_InitBG(&DUP_FITTING_BG7_SETUP, 7);
-    DupFitting_InitBG(&DUP_FITTING_BG4_SETUP, 4);
-    DupFitting_InitBG(&DUP_FITTING_BG5_SETUP, 5);
-    DupFitting_InitBG(&DUP_FITTING_BG6_SETUP, 6);
+    DressUpFitting_InitBG(&DRESS_UP_FITTING_BG1_SETUP, 1);
+    DressUpFitting_InitBG(&DRESS_UP_FITTING_BG2_SETUP, 2);
+    DressUpFitting_InitBG(&DRESS_UP_FITTING_BG3_SETUP, 3);
+    DressUpFitting_InitBG(&DRESS_UP_FITTING_BG7_SETUP, 7);
+    DressUpFitting_InitBG(&DRESS_UP_FITTING_BG4_SETUP, 4);
+    DressUpFitting_InitBG(&DRESS_UP_FITTING_BG5_SETUP, 5);
+    DressUpFitting_InitBG(&DRESS_UP_FITTING_BG6_SETUP, 6);
     GFL_BGSysSetBGEnabled(0, TRUE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 0, 0xf, 4, 16);
     clactSetup = gClActSysSetupSplitScreens;
     clactSetup.oamStartMain = 16;
     clactSetup.oamCountMain = 112;
-    ClActSys_Create(&clactSetup, &DUP_FITTING_VRAM_CONFIG, work->heapId);
+    ClActSys_Create(&clactSetup, &DRESS_UP_FITTING_VRAM_CONFIG, work->heapId);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     work->clactUnit = ClActUnit_Create(24, 0, work->heapId);
@@ -798,7 +800,7 @@ static void DupFitting_InitGraphics(DupFittingWork *work) {
     }
 }
 
-static void DupFitting_LoadResources(DupFittingWork *work) {
+static void DressUpFitting_LoadResources(DressUpFittingWork *work) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_MUSICAL_SHOT, work->heapId);
     ClActorSetup setup;
 
@@ -852,14 +854,14 @@ static void DupFitting_LoadResources(DupFittingWork *work) {
     GFL_BGSysLoadScr(7);
 }
 
-static void DupFitting_InitBG(const BGSetup *setup, u8 bg) {
+static void DressUpFitting_InitBG(const BGSetup *setup, u8 bg) {
     GFL_BGSysCreateBG(bg, setup, BGMODE_TEXT);
     GFL_BGSysSetBGEnabled(bg, TRUE);
     GFL_BGSysClearBG(bg);
     GFL_BGSysLoadScr(bg);
 }
 
-static void DupFitting_InitPoke(DupFittingWork *work) {
+static void DressUpFitting_InitPokemon(DressUpFittingWork *work) {
     VecFx32 *mark;
     VecFx32 pos;
 
@@ -876,7 +878,7 @@ static void DupFitting_InitPoke(DupFittingWork *work) {
     MusPokeDraw_SetPosition(work->poke, &pos);
 }
 
-static void DupFitting_InitItems(DupFittingWork *work) {
+static void DressUpFitting_InitItems(DressUpFittingWork *work) {
     static const BOOL hidden = FALSE;
     MusItemData *items;
     u8 i;
@@ -884,7 +886,7 @@ static void DupFitting_InitItems(DupFittingWork *work) {
     int n;
 
     work->entryCount = 0;
-    for (n = 0; n < DUP_FITTING_ENTRY_MAX; n++) {
+    for (n = 0; n < DRESS_UP_FITTING_ENTRY_MAX; n++) {
         if (MusicalSave_HasProp(work->param->save, n) == TRUE) {
             work->entries[work->entryCount].itemId = n;
             work->entries[work->entryCount].used = FALSE;
@@ -896,7 +898,7 @@ static void DupFitting_InitItems(DupFittingWork *work) {
             work->entryCount++;
         }
     }
-    for (k = 0; work->entryCount + k < DUP_FITTING_ENTRY_MAX; k++) {
+    for (k = 0; work->entryCount + k < DRESS_UP_FITTING_ENTRY_MAX; k++) {
         work->entries[work->entryCount + k].itemId = 0xff;
         work->entries[work->entryCount + k].used = FALSE;
         // BUG: Only the first of the filler entries is flagged
@@ -906,8 +908,8 @@ static void DupFitting_InitItems(DupFittingWork *work) {
         work->entries[work->entryCount].isNew = TRUE;
 #endif
     }
-    work->itemSys = MusItemDraw_InitSystem(work->billboardActor, 0x98, work->heapId);
-    items = MusItemDraw_GetItemData(work->itemSys);
+    work->itemSystem = MusItemDraw_InitSystem(work->billboardActor, 0x98, work->heapId);
+    items = MusItemDraw_GetItemData(work->itemSystem);
     for (n = 0; n < work->entryCount; n++) {
         G3DResource *res;
         NNSGfdTexKey texKey;
@@ -953,17 +955,18 @@ static void DupFitting_InitItems(DupFittingWork *work) {
             BillboardActorScene_AddMaterialExistTex(work->billboardActor, texKey, dimPlttKey, 0, size, width, height);
         MusItemDraw_FreeTexResource(res);
     }
-    DupFitting_SortEntries(work, DUP_FITTING_CATEGORY_ORIGINAL, 0);
-    work->carouselList = DupFittingItemList_Create(work->heapId, DUP_FITTING_RING_PROPS);
-    work->stageList = DupFittingItemList_Create(work->heapId, 128);
-    work->wornList = DupFittingItemList_Create(work->heapId, 9);
-    work->returnList = DupFittingItemList_Create(work->heapId, 4);
-    for (k = 0; k < DUP_FITTING_RING_PROPS; k++) {
+    DressUpFitting_SortEntries(work, DUP_FITTING_CATEGORY_ORIGINAL, 0);
+    work->carouselList = DressUpFittingItemList_Create(work->heapId, DRESS_UP_FITTING_RING_PROPS);
+    work->stageList = DressUpFittingItemList_Create(work->heapId, 128);
+    work->wornList = DressUpFittingItemList_Create(work->heapId, 9);
+    work->returnList = DressUpFittingItemList_Create(work->heapId, 4);
+    for (k = 0; k < DRESS_UP_FITTING_RING_PROPS; k++) {
         VecFx32 pos = { 0, 0, 0 };
-        DupFittingItemNode *node = DupFittingItemNode_Create(work->heapId, work->itemSys, &work->entries[k], &pos);
+        DressUpFittingItemNode *node =
+            DressUpFittingItemNode_Create(work->heapId, work->itemSystem, &work->entries[k], &pos);
 
-        DupFittingItemList_AddTail(work->carouselList, node);
-        MusItemDraw_SetUseOffset(work->itemSys, DupFittingItemNode_GetDraw(node), FALSE);
+        DressUpFittingItemList_AddTail(work->carouselList, node);
+        MusItemDraw_SetUseOffset(work->itemSystem, DressUpFittingItemNode_GetDraw(node), FALSE);
     }
     {
         VecFx32 pos = { 0, 0, 0 };
@@ -981,15 +984,15 @@ static void DupFitting_InitItems(DupFittingWork *work) {
             BillboardActorScene_AddMaterialExistTex(work->billboardActor, GFL_G3DResGetTexVRAMHandle(res),
                                                     GFL_G3DResGetPltVRAMHandle(res), 0, size, width, height);
         work->shadowDraw =
-            MusItemDraw_AddItemWithMaterial(work->itemSys, work->shadowItemId, work->shadowMaterial, &pos);
-        MusItemDraw_SetVisible(work->itemSys, work->shadowDraw, FALSE);
-        MusItemDraw_SetSize(work->itemSys, work->shadowDraw, FX32_ONE, FX32_ONE);
-        MusItemDraw_SetShadowPalette(work->itemSys, work->shadowDraw, res);
+            MusItemDraw_AddItemWithMaterial(work->itemSystem, work->shadowItemId, work->shadowMaterial, &pos);
+        MusItemDraw_SetVisible(work->itemSystem, work->shadowDraw, FALSE);
+        MusItemDraw_SetSize(work->itemSystem, work->shadowDraw, FX32_ONE, FX32_ONE);
+        MusItemDraw_SetShadowPalette(work->itemSystem, work->shadowDraw, res);
         MusItemDraw_FreeTexResource(res);
     }
     work->badgeMaterial =
         BillboardActorScene_AddMaterialArcTex(work->billboardActor, ARCID_MUSICAL_SHOT, 25, 2, 0x22, 32, 32);
-    for (i = 0; i < DUP_FITTING_RING_PROPS; i++) {
+    for (i = 0; i < DRESS_UP_FITTING_RING_PROPS; i++) {
         VecFx32 pos = { 0, 0, 0 };
         u32 actor = BillboardActorScene_AddNewActor(work->billboardActor, work->badgeMaterial, FX32_ONE, FX32_ONE, &pos,
                                                     31, 0, 0);
@@ -1002,21 +1005,21 @@ static void DupFitting_InitItems(DupFittingWork *work) {
         MusicalSaveEquip *saved = MusicalSave_GetEquips(work->param->save);
 
         for (i = 0; i < 8; i++) {
-            if (saved[i].pos != DUP_FITTING_EQUIP_NONE) {
-                DupFitting_AddStageItem(work, saved[i].itemId);
+            if (saved[i].pos != DRESS_UP_FITTING_EQUIP_NONE) {
+                DressUpFitting_AddStageItem(work, saved[i].itemId);
             }
         }
     }
-    DupFitting_RefreshCarouselItems(work);
-    work->carouselPos = work->entryCount * DUP_FITTING_RING_STEP - 0x8000;
-    DupFitting_UpdateCarousel(work, 0, 0, 72, 48);
+    DressUpFitting_RefreshCarouselItems(work);
+    work->carouselPosition = work->entryCount * DRESS_UP_FITTING_RING_STEP - 0x8000;
+    DressUpFitting_UpdateCarousel(work, 0, 0, 72, 48);
 }
 
-static void DupFitting_AddStageItem(DupFittingWork *work, u16 itemId) {
-    DupFittingItemEntry *entry = NULL;
-    DupFittingItemNode *node;
+static void DressUpFitting_AddStageItem(DressUpFittingWork *work, u16 itemId) {
+    DressUpFittingItemEntry *entry = NULL;
+    DressUpFittingItemNode *node;
     VecFx32 vec;
-    DupFittingPoint pos;
+    DressUpFittingPoint pos;
     u8 i;
 
     for (i = 0; i < work->entryCount; i++) {
@@ -1026,147 +1029,147 @@ static void DupFitting_AddStageItem(DupFittingWork *work, u16 itemId) {
         }
     }
     if (entry != NULL) {
-        DupFitting_GetRandomStagePos(work, &pos);
+        DressUpFitting_GetRandomStagePosition(work, &pos);
         vec.x = FX32_CONST(pos.x);
         vec.y = FX32_CONST(pos.y);
-        vec.z = 10 * FX32_ONE - DupFittingItemList_GetCount(work->stageList) * 0x400;
-        node = DupFittingItemNode_Create(work->heapId, work->itemSys, entry, &vec);
-        DupFittingItemList_AddTail(work->stageList, node);
-        DupFittingItemNode_SetPos(node, &pos);
-        MusItemDraw_SetSize(work->itemSys, DupFittingItemNode_GetDraw(node), FX32_ONE, FX32_ONE);
+        vec.z = 10 * FX32_ONE - DressUpFittingItemList_GetCount(work->stageList) * 0x400;
+        node = DressUpFittingItemNode_Create(work->heapId, work->itemSystem, entry, &vec);
+        DressUpFittingItemList_AddTail(work->stageList, node);
+        DressUpFittingItemNode_SetPosition(node, &pos);
+        MusItemDraw_SetSize(work->itemSystem, DressUpFittingItemNode_GetDraw(node), FX32_ONE, FX32_ONE);
         entry->used = TRUE;
     }
 }
 
-static void DupFitting_GetRandomStagePos(DupFittingWork *work, DupFittingPoint *pos) {
+static void DressUpFitting_GetRandomStagePosition(DressUpFittingWork *work, DressUpFittingPoint *pos) {
     do {
         pos->x = GFL_RandomLCAlt(240) + 8;
         pos->y = GFL_RandomLCAlt(128) + 32;
-    } while (DupFitting_IsInEllipse(pos->x - 128, pos->y - 80, 84, 17.0f / 23.0f) == TRUE);
+    } while (DressUpFitting_IsInEllipse(pos->x - 128, pos->y - 80, 84, 17.0f / 23.0f) == TRUE);
 }
 
-static void DupFitting_FreeItems(DupFittingWork *work) {
-    DupFittingItemNode *node;
-    DupFittingItemNode *next;
+static void DressUpFitting_FreeItems(DressUpFittingWork *work) {
+    DressUpFittingItemNode *node;
+    DressUpFittingItemNode *next;
     int i;
 
-    for (node = DupFittingItemList_GetHead(work->carouselList); node != NULL; node = next) {
-        next = DupFittingItemNode_GetNext(node);
-        DupFittingItemNode_Delete(node, work->itemSys);
+    for (node = DressUpFittingItemList_GetHead(work->carouselList); node != NULL; node = next) {
+        next = DressUpFittingItemNode_GetNext(node);
+        DressUpFittingItemNode_Delete(node, work->itemSystem);
     }
-    for (node = DupFittingItemList_GetHead(work->stageList); node != NULL; node = next) {
-        next = DupFittingItemNode_GetNext(node);
-        DupFittingItemNode_Delete(node, work->itemSys);
+    for (node = DressUpFittingItemList_GetHead(work->stageList); node != NULL; node = next) {
+        next = DressUpFittingItemNode_GetNext(node);
+        DressUpFittingItemNode_Delete(node, work->itemSystem);
     }
-    for (node = DupFittingItemList_GetHead(work->wornList); node != NULL; node = next) {
-        next = DupFittingItemNode_GetNext(node);
-        DupFittingItemNode_Delete(node, work->itemSys);
+    for (node = DressUpFittingItemList_GetHead(work->wornList); node != NULL; node = next) {
+        next = DressUpFittingItemNode_GetNext(node);
+        DressUpFittingItemNode_Delete(node, work->itemSystem);
     }
-    for (node = DupFittingItemList_GetHead(work->returnList); node != NULL; node = next) {
-        next = DupFittingItemNode_GetNext(node);
-        DupFittingItemNode_Delete(node, work->itemSys);
+    for (node = DressUpFittingItemList_GetHead(work->returnList); node != NULL; node = next) {
+        next = DressUpFittingItemNode_GetNext(node);
+        DressUpFittingItemNode_Delete(node, work->itemSystem);
     }
-    for (i = 0; i < DUP_FITTING_RING_PROPS; i++) {
+    for (i = 0; i < DRESS_UP_FITTING_RING_PROPS; i++) {
         BillboardActorScene_ClearActorMaterial(work->billboardActor, work->badgeActors[i]);
     }
     BillboardActorScene_FreeMaterial(work->billboardActor, work->badgeMaterial);
-    MusItemDraw_DelItem(work->itemSys, work->shadowDraw);
+    MusItemDraw_DelItem(work->itemSystem, work->shadowDraw);
     BillboardActorScene_FreeMaterial(work->billboardActor, work->shadowMaterial);
     for (i = 0; i < work->entryCount; i++) {
         BillboardActorScene_FreeMaterial(work->billboardActor, work->entries[i].material);
         BillboardActorScene_FreeMaterial(work->billboardActor, work->entries[i].dimMaterial);
     }
-    DupFittingItemList_Free(work->carouselList);
-    DupFittingItemList_Free(work->stageList);
-    DupFittingItemList_Free(work->wornList);
-    DupFittingItemList_Free(work->returnList);
-    MusItemDraw_TermSystem(work->itemSys);
+    DressUpFittingItemList_Free(work->carouselList);
+    DressUpFittingItemList_Free(work->stageList);
+    DressUpFittingItemList_Free(work->wornList);
+    DressUpFittingItemList_Free(work->returnList);
+    MusItemDraw_TermSystem(work->itemSystem);
 }
 
-static void DupFitting_UpdateDress(DupFittingWork *work) {
+static void DressUpFitting_UpdateDress(DressUpFittingWork *work) {
     if (work->autoScroll == TRUE) {
-        DupFitting_UpdateAutoScroll(work);
+        DressUpFitting_UpdateAutoScroll(work);
     } else {
-        DupFitting_UpdateInput(work);
-        DupFitting_UpdateTilt(work);
+        DressUpFitting_UpdateInput(work);
+        DressUpFitting_UpdateTilt(work);
     }
-    DupFitting_UpdateShadow(work);
+    DressUpFitting_UpdateShadow(work);
     work->badgeFrame++;
     if (work->badgeFrame >= 90) {
         work->badgeFrame = 0;
-        DupFitting_UpdateCarousel(work, work->angle, 0, 72, 48);
+        DressUpFitting_UpdateCarousel(work, work->angle, 0, 72, 48);
     }
     if (work->badgeFrame == 45) {
-        DupFitting_UpdateCarousel(work, work->angle, 0, 72, 48);
+        DressUpFitting_UpdateCarousel(work, work->angle, 0, 72, 48);
     }
 }
 
-static DupFittingItemNode *DupFitting_UpdateCarousel(DupFittingWork *work, u16 angle, s16 delta, u16 radiusX,
-                                                     u16 radiusY) {
+static DressUpFittingItemNode *DressUpFitting_UpdateCarousel(DressUpFittingWork *work, u16 angle, s16 delta,
+                                                             u16 radiusX, u16 radiusY) {
     static const BOOL hidden = FALSE;
     static const BOOL shown = TRUE;
     s32 i = 0;
-    DupFittingItemNode *node = DupFittingItemList_GetHead(work->carouselList);
+    DressUpFittingItemNode *node = DressUpFittingItemList_GetHead(work->carouselList);
     s32 total;
     u16 tilt;
     s32 offsetX;
     s32 offsetY;
     s16 scale;
 
-    work->carouselPos += delta;
-    if (work->carouselPos < 0) {
-        work->carouselPos += work->entryCount * DUP_FITTING_RING_STEP;
+    work->carouselPosition += delta;
+    if (work->carouselPosition < 0) {
+        work->carouselPosition += work->entryCount * DRESS_UP_FITTING_RING_STEP;
     }
-    total = work->entryCount * DUP_FITTING_RING_STEP;
-    if (work->carouselPos >= total) {
-        work->carouselPos -= total;
+    total = work->entryCount * DRESS_UP_FITTING_RING_STEP;
+    if (work->carouselPosition >= total) {
+        work->carouselPosition -= total;
     }
     tilt = work->tilt;
     offsetX = (FX_SinIdx(0) - FX_SinIdx(tilt)) * 8;
     offsetY = FX_CosIdx(0) - 0x8008 - FX_CosIdx(tilt) * -8;
     if (delta > 2500 || delta < -2500) {
-        if (work->sndCooldown == 0) {
-            work->sndCooldown = 30;
+        if (work->soundCooldown == 0) {
+            work->soundCooldown = 30;
             GFL_SndSEPlay(SEQ_SE_MSCL_03);
         }
     }
-    for (; node != NULL; node = DupFittingItemNode_GetNext(node), i++) {
+    for (; node != NULL; node = DressUpFittingItemNode_GetNext(node), i++) {
         MusItemDraw *draw;
         u16 a;
         s32 x;
         s32 y;
         fx16 sin;
         fx16 cos;
-        DupFittingItemEntry *entry;
-        DupFittingItemEntry *nextEntry;
+        DressUpFittingItemEntry *entry;
+        DressUpFittingItemEntry *nextEntry;
         VecFx32 vec;
-        DupFittingPoint pt;
+        DressUpFittingPoint pt;
         s32 pos;
         u16 idx;
 
-        a = (angle + (i << 16) / DUP_FITTING_RING_PROPS) % 0x10000;
+        a = (angle + (i << 16) / DRESS_UP_FITTING_RING_PROPS) % 0x10000;
         scale = 0;
-        draw = DupFittingItemNode_GetDraw(node);
+        draw = DressUpFittingItemNode_GetDraw(node);
         sin = FX_SinIdx(a);
         x = sin * radiusX + 128 * FX32_ONE;
         cos = FX_CosIdx(a);
         y = cos * radiusY + 80 * FX32_ONE;
-        entry = DupFittingItemNode_GetEntry(node);
+        entry = DressUpFittingItemNode_GetEntry(node);
         nextEntry = entry;
-        pos = work->carouselPos + (a + 0x8000) % 0x10000;
+        pos = work->carouselPosition + (a + 0x8000) % 0x10000;
         while (pos < 0) {
-            pos += work->entryCount * DUP_FITTING_RING_STEP;
+            pos += work->entryCount * DRESS_UP_FITTING_RING_STEP;
         }
-        while (pos >= work->entryCount * DUP_FITTING_RING_STEP) {
-            pos -= work->entryCount * DUP_FITTING_RING_STEP;
+        while (pos >= work->entryCount * DRESS_UP_FITTING_RING_STEP) {
+            pos -= work->entryCount * DRESS_UP_FITTING_RING_STEP;
         }
         if (work->autoScroll == FALSE || work->scrolled > (0x18000 - a) % 0x10000) {
-            idx = (u16)((pos + 0x924) / DUP_FITTING_RING_STEP);
+            idx = (u16)((pos + 0x924) / DRESS_UP_FITTING_RING_STEP);
             if (idx >= work->entryCount) {
                 idx -= work->entryCount;
             }
             nextEntry = work->sorted[idx];
-            DupFittingItemNode_SetNextEntry(node, nextEntry);
+            DressUpFittingItemNode_SetNextEntry(node, nextEntry);
             if (entry->itemId != nextEntry->itemId && node == work->heldNode) {
                 work->heldNode = NULL;
             }
@@ -1180,62 +1183,63 @@ static DupFittingItemNode *DupFitting_UpdateCarousel(DupFittingWork *work, u16 a
         vec.y = y + offsetY;
         // The cast keeps the two constants apart, as the original has them
         vec.z = (fx32)(0x8000 - a) + 0x14000;
-        MusItemDraw_SetPosition(work->itemSys, draw, &vec);
-        MusItemDraw_SetRotation(work->itemSys, draw, tilt);
-        DupFittingItemNode_SetPos(node, &pt);
-        if (a < DUP_FITTING_SCALE_ANGLES[0]) {
+        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+        MusItemDraw_SetRotation(work->itemSystem, draw, tilt);
+        DressUpFittingItemNode_SetPosition(node, &pt);
+        if (a < DRESS_UP_FITTING_SCALE_ANGLES[0]) {
             scale = FX32_ONE;
-            MusItemDraw_SetSize(work->itemSys, draw, FX32_ONE, FX32_ONE);
-            MusItemDraw_SetVisible(work->itemSys, draw, TRUE);
-            DupFittingItemNode_SetScale(node, FX32_ONE);
-        } else if (a < DUP_FITTING_SCALE_ANGLES[1]) {
-            scale = ((u16)(DUP_FITTING_SCALE_ANGLES[1] - a) << 11) / 0x2e00 + 0x800;
-            MusItemDraw_SetSize(work->itemSys, draw, scale, scale);
-            MusItemDraw_SetVisible(work->itemSys, draw, TRUE);
-            DupFittingItemNode_SetScale(node, scale);
-        } else if (a < DUP_FITTING_SCALE_ANGLES[2]) {
-            scale = ((u16)(DUP_FITTING_SCALE_ANGLES[2] - a) << 11) / 0xae0;
-            MusItemDraw_SetSize(work->itemSys, draw, scale, scale);
-            MusItemDraw_SetVisible(work->itemSys, draw, TRUE);
-            DupFittingItemNode_SetScale(node, scale);
+            MusItemDraw_SetSize(work->itemSystem, draw, FX32_ONE, FX32_ONE);
+            MusItemDraw_SetVisible(work->itemSystem, draw, TRUE);
+            DressUpFittingItemNode_SetScale(node, FX32_ONE);
+        } else if (a < DRESS_UP_FITTING_SCALE_ANGLES[1]) {
+            scale = ((u16)(DRESS_UP_FITTING_SCALE_ANGLES[1] - a) << 11) / 0x2e00 + 0x800;
+            MusItemDraw_SetSize(work->itemSystem, draw, scale, scale);
+            MusItemDraw_SetVisible(work->itemSystem, draw, TRUE);
+            DressUpFittingItemNode_SetScale(node, scale);
+        } else if (a < DRESS_UP_FITTING_SCALE_ANGLES[2]) {
+            scale = ((u16)(DRESS_UP_FITTING_SCALE_ANGLES[2] - a) << 11) / 0xae0;
+            MusItemDraw_SetSize(work->itemSystem, draw, scale, scale);
+            MusItemDraw_SetVisible(work->itemSystem, draw, TRUE);
+            DressUpFittingItemNode_SetScale(node, scale);
         } else {
-            MusItemDraw_SetVisible(work->itemSys, draw, FALSE);
-            DupFittingItemNode_SetScale(node, 0);
+            MusItemDraw_SetVisible(work->itemSystem, draw, FALSE);
+            DressUpFittingItemNode_SetScale(node, 0);
             scale = 0;
         }
         // The original compares the frame as a signed number here
         if (nextEntry->isNew == TRUE && (s32)work->badgeFrame < 45) {
-            VecFx32 badgePos;
+            VecFx32 badgePosition;
 
-            badgePos.x = vec.x / 16;
-            badgePos.y = (192 * FX32_ONE - (vec.y + 0x8000)) / 16;
-            badgePos.z = vec.z + 192 * FX32_ONE / 512;
-            BillboardActorScene_SetActorPos(work->billboardActor, work->badgeActors[i], &badgePos);
+            badgePosition.x = vec.x / 16;
+            badgePosition.y = (192 * FX32_ONE - (vec.y + 0x8000)) / 16;
+            badgePosition.z = vec.z + 192 * FX32_ONE / 512;
+            BillboardActorScene_SetActorPos(work->billboardActor, work->badgeActors[i], &badgePosition);
             BillboardActorScene_SetActorScale(work->billboardActor, work->badgeActors[i], &scale, &scale);
             BillboardActorScene_SetActorHidden(work->billboardActor, work->badgeActors[i], &shown);
         } else {
             BillboardActorScene_SetActorHidden(work->billboardActor, work->badgeActors[i], &hidden);
         }
     }
-    return DupFittingItemList_GetHead(work->carouselList);
+    return DressUpFittingItemList_GetHead(work->carouselList);
 }
 
-static void DupFitting_RefreshCarouselItems(DupFittingWork *work) {
-    DupFittingItemNode *node;
+static void DressUpFitting_RefreshCarouselItems(DressUpFittingWork *work) {
+    DressUpFittingItemNode *node;
 
-    for (node = DupFittingItemList_GetHead(work->carouselList); node != NULL; node = DupFittingItemNode_GetNext(node)) {
-        DupFittingItemEntry *entry = DupFittingItemNode_GetEntry(node);
-        MusItemDraw *draw = DupFittingItemNode_GetDraw(node);
+    for (node = DressUpFittingItemList_GetHead(work->carouselList); node != NULL;
+         node = DressUpFittingItemNode_GetNext(node)) {
+        DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(node);
+        MusItemDraw *draw = DressUpFittingItemNode_GetDraw(node);
 
         if (entry->used == TRUE) {
-            MusItemDraw_ChangeItem(work->itemSys, draw, entry->itemId, entry->dimMaterial);
+            MusItemDraw_ChangeItem(work->itemSystem, draw, entry->itemId, entry->dimMaterial);
         } else {
-            MusItemDraw_ChangeItem(work->itemSys, draw, entry->itemId, entry->material);
+            MusItemDraw_ChangeItem(work->itemSystem, draw, entry->itemId, entry->material);
         }
     }
 }
 
-static void DupFitting_UpdateInput(DupFittingWork *work) {
+static void DressUpFitting_UpdateInput(DressUpFittingWork *work) {
     // The speed under which a spin stops
     static const u16 spinStopSpeed = 128;
     BOOL ringDragged = FALSE;
@@ -1253,69 +1257,69 @@ static void DupFitting_UpdateInput(DupFittingWork *work) {
         if (work->touchY < 16) {
             work->touchY = 16;
         }
-        if (work->holdState == DUP_FITTING_HOLD_PULLED && work->heldNode != NULL) {
-            DupFitting_UpdateHeldItem(work, TRUE);
+        if (work->holdState == DRESS_UP_FITTING_HOLD_PULLED && work->heldNode != NULL) {
+            DressUpFitting_UpdateHeldItem(work, TRUE);
         } else if (work->touchStart == TRUE) {
-            picked = DupFitting_PickFromList(work, work->wornList, 3);
+            picked = DressUpFitting_PickFromList(work, work->wornList, 3);
             if (picked == TRUE) {
-                DupFittingItemList_Remove(work->wornList, work->heldNode);
-                DupFittingItemList_AddTail(work->stageList, work->heldNode);
-                DupFitting_UpdateHeldItem(work, FALSE);
+                DressUpFittingItemList_Remove(work->wornList, work->heldNode);
+                DressUpFittingItemList_AddTail(work->stageList, work->heldNode);
+                DressUpFitting_UpdateHeldItem(work, FALSE);
             } else {
-                selected = DupFitting_SelectCategory(work);
+                selected = DressUpFitting_SelectCategory(work);
             }
         }
         if (picked == FALSE && selected == FALSE) {
-            if ((work->heldNode == NULL && work->touchStart == TRUE) || work->holdState == DUP_FITTING_HOLD_RING) {
+            if ((work->heldNode == NULL && work->touchStart == TRUE) || work->holdState == DRESS_UP_FITTING_HOLD_RING) {
                 s16 dy = work->touchY - 80;
                 s16 dx = work->touchX - 128;
-                BOOL inner = DupFitting_IsInEllipse(dx, dy, 28, 7.0f / 13.0f);
-                BOOL outer = DupFitting_IsInEllipse(dx, dy, 68, 17.0f / 23.0f);
+                BOOL inner = DressUpFitting_IsInEllipse(dx, dy, 28, 7.0f / 13.0f);
+                BOOL outer = DressUpFitting_IsInEllipse(dx, dy, 68, 17.0f / 23.0f);
 
                 if (inner == FALSE && outer == TRUE) {
                     ringDragged = TRUE;
-                    DupFitting_UpdateCarouselDrag(work, dx, dy);
+                    DressUpFitting_UpdateCarouselDrag(work, dx, dy);
                 } else if ((inner == FALSE && outer == FALSE) || (inner == TRUE && outer == TRUE)) {
-                    if (DupFittingItemList_IsFull(work->stageList) == FALSE &&
-                        work->holdState == DUP_FITTING_HOLD_RING && work->heldNode != NULL &&
+                    if (DressUpFittingItemList_IsFull(work->stageList) == FALSE &&
+                        work->holdState == DRESS_UP_FITTING_HOLD_RING && work->heldNode != NULL &&
                         MATH_ABS(work->angleSpeed) < 364) {
-                        DupFitting_PullOffCopy(work);
+                        DressUpFitting_PullOffCopy(work);
                     }
                 }
                 if (ringDragged == FALSE && work->touchStart == TRUE) {
-                    DupFitting_PickFromList(work, work->stageList, 2);
+                    DressUpFitting_PickFromList(work, work->stageList, 2);
                 }
             }
         }
         if (work->touchStart != FALSE && work->heldNode == NULL && work->touchY > 160 && work->touchX > 96 &&
             work->touchX < 160) {
-            work->state = DUP_FITTING_STATE_CONFIRM_IN;
+            work->state = DRESS_UP_FITTING_STATE_CONFIRM_IN;
             work->transition = 0;
             GFL_SndSEPlay(SEQ_SE_MSCL_01);
-            DupFitting_ShowTouchEffect(work);
+            DressUpFitting_ShowTouchEffect(work);
         }
     } else {
-        s16 dy = work->prevTouchY - 80;
-        s16 dx = work->prevTouchX - 128;
-        BOOL inner = DupFitting_IsInEllipse(dx, dy, 28, 7.0f / 13.0f);
-        BOOL outer = DupFitting_IsInEllipse(dx, dy, 68, 17.0f / 23.0f);
+        s16 dy = work->previousTouchY - 80;
+        s16 dx = work->previousTouchX - 128;
+        BOOL inner = DressUpFitting_IsInEllipse(dx, dy, 28, 7.0f / 13.0f);
+        BOOL outer = DressUpFitting_IsInEllipse(dx, dy, 68, 17.0f / 23.0f);
 
-        if (work->holdState == DUP_FITTING_HOLD_PULLED && work->heldNode != NULL) {
-            if (work->hoverPos != DUP_FITTING_EQUIP_NONE) {
-                DupFitting_WearItem(work);
+        if (work->holdState == DRESS_UP_FITTING_HOLD_PULLED && work->heldNode != NULL) {
+            if (work->hoverPosition != DRESS_UP_FITTING_EQUIP_NONE) {
+                DressUpFitting_WearItem(work);
             } else if (inner == FALSE && outer == TRUE) {
-                DupFitting_StartReturn(work, FALSE);
+                DressUpFitting_StartReturn(work, FALSE);
             } else if (inner == TRUE) {
-                DupFitting_ReleaseHeld(work);
+                DressUpFitting_ReleaseHeld(work);
             } else {
-                DupFitting_RaiseHeldItem(work);
+                DressUpFitting_RaiseHeldItem(work);
             }
         }
         work->dragging = FALSE;
         work->heldNode = NULL;
-        work->holdState = DUP_FITTING_HOLD_NONE;
-        work->holdKind = DUP_FITTING_FROM_NONE;
-        work->hoverPos = DUP_FITTING_EQUIP_NONE;
+        work->holdState = DRESS_UP_FITTING_HOLD_NONE;
+        work->holdKind = DRESS_UP_FITTING_FROM_NONE;
+        work->hoverPosition = DRESS_UP_FITTING_EQUIP_NONE;
     }
     if (work->angleSpeed != 0 && ringDragged == FALSE) {
         s32 angle = work->angle + 0x10000 - work->angleSpeed;
@@ -1327,28 +1331,28 @@ static void DupFitting_UpdateInput(DupFittingWork *work) {
             angle -= 0x10000;
         }
         work->angle = angle;
-        DupFitting_UpdateCarousel(work, work->angle, work->angleSpeed, 72, 48);
+        DressUpFitting_UpdateCarousel(work, work->angle, work->angleSpeed, 72, 48);
         if (work->angleSpeed > spinStopSpeed || work->angleSpeed < -spinStopSpeed) {
             work->angleSpeed *= 0.75f;
         } else {
             work->angleSpeed = 0;
         }
     }
-    work->prevTouchX = work->touchX;
-    work->prevTouchY = work->touchY;
+    work->previousTouchX = work->touchX;
+    work->previousTouchY = work->touchY;
 }
 
-static void DupFitting_UpdateCarouselDrag(DupFittingWork *work, s16 x, s16 y) {
+static void DressUpFitting_UpdateCarouselDrag(DressUpFittingWork *work, s16 x, s16 y) {
     // The tilt change per frame while dragging; the original's table has a second, unused entry
     static const u16 tiltSteps[2] = { 0x100, 0 };
     // The smallest turn of a drag that moves the ring
     static const u16 dragMinTurn = 227;
-    s32 delta = GFL_MathArcAngle(work->prevTouchX, work->prevTouchY * 72 / 48, work->touchX, work->touchY * 72 / 48,
-                                 128, 80, 72);
+    s32 delta = GFL_MathArcAngle(work->previousTouchX, work->previousTouchY * 72 / 48, work->touchX,
+                                 work->touchY * 72 / 48, 128, 80, 72);
 
     work->dragAccum += MATH_ABS(delta);
     if (work->touchStart == TRUE || work->dragAccum >= 0x71c) {
-        DupFittingItemNode *node = DupFittingItemList_GetHead(work->carouselList);
+        DressUpFittingItemNode *node = DressUpFittingItemList_GetHead(work->carouselList);
         BOOL hit = FALSE;
 
         if (work->touchStart == TRUE) {
@@ -1357,22 +1361,22 @@ static void DupFitting_UpdateCarouselDrag(DupFittingWork *work, s16 x, s16 y) {
         work->dragAccum = 0;
         work->heldNode = NULL;
         while (node != NULL) {
-            DupFittingItemEntry *entry = DupFittingItemNode_GetEntry(node);
+            DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(node);
 
-            if (DupFittingItemNode_IsAtPoint(node, work->touchX, work->touchY) == TRUE) {
+            if (DressUpFittingItemNode_IsAtPoint(node, work->touchX, work->touchY) == TRUE) {
                 hit = TRUE;
                 if (entry->used == FALSE) {
                     work->heldNode = node;
-                    work->holdState = DUP_FITTING_HOLD_RING;
+                    work->holdState = DRESS_UP_FITTING_HOLD_RING;
                     node = NULL;
                 }
             }
             if (work->heldNode == NULL) {
-                node = DupFittingItemNode_GetNext(node);
+                node = DressUpFittingItemNode_GetNext(node);
             }
         }
         if (work->touchStart == TRUE && hit == TRUE && work->heldNode == NULL) {
-            work->holdState = DUP_FITTING_HOLD_RING;
+            work->holdState = DRESS_UP_FITTING_HOLD_RING;
             GFL_SndSEPlay(SEQ_SE_BEEP);
         }
     }
@@ -1387,7 +1391,7 @@ static void DupFitting_UpdateCarouselDrag(DupFittingWork *work, s16 x, s16 y) {
                 angle -= 0x10000;
             }
             work->angle = angle;
-            DupFitting_UpdateCarousel(work, work->angle, delta, 72, 48);
+            DressUpFitting_UpdateCarousel(work, work->angle, delta, 72, 48);
             if (delta >= 0 && work->angleSpeed > 0 && delta < work->angleSpeed) {
                 work->angleSpeed = (work->angleSpeed + delta) / 2;
             } else if (delta <= 0 && work->angleSpeed < 0 && delta > work->angleSpeed) {
@@ -1413,14 +1417,14 @@ static void DupFitting_UpdateCarouselDrag(DupFittingWork *work, s16 x, s16 y) {
     work->dragging = TRUE;
 }
 
-static BOOL DupFitting_PickFromList(DupFittingWork *work, DupFittingItemList *list, s32 kind) {
-    DupFittingItemNode *node;
+static BOOL DressUpFitting_PickFromList(DressUpFittingWork *work, DressUpFittingItemList *list, s32 kind) {
+    DressUpFittingItemNode *node;
 
-    for (node = DupFittingItemList_GetHead(list); node != NULL; node = DupFittingItemNode_GetNext(node)) {
-        if (DupFittingItemNode_IsAtPoint(node, work->touchX, work->touchY) == TRUE) {
-            DupFittingPoint *pos = DupFittingItemNode_GetPos(node);
+    for (node = DressUpFittingItemList_GetHead(list); node != NULL; node = DressUpFittingItemNode_GetNext(node)) {
+        if (DressUpFittingItemNode_IsAtPoint(node, work->touchX, work->touchY) == TRUE) {
+            DressUpFittingPoint *pos = DressUpFittingItemNode_GetPosition(node);
 
-            work->holdState = DUP_FITTING_HOLD_PULLED;
+            work->holdState = DRESS_UP_FITTING_HOLD_PULLED;
             work->heldNode = node;
             GFL_SndSEPlay(SEQ_SE_MSCL_02);
             work->holdKind = kind;
@@ -1432,52 +1436,52 @@ static BOOL DupFitting_PickFromList(DupFittingWork *work, DupFittingItemList *li
     return FALSE;
 }
 
-static void DupFitting_UpdateHeldItem(DupFittingWork *work, BOOL playSound) {
+static void DressUpFitting_UpdateHeldItem(DressUpFittingWork *work, BOOL playSound) {
     u16 distance = 12;
     VecFx32 vec = { 0, 0, FX32_CONST(70) };
     MusItemDraw *draw;
-    s32 oldHover = work->hoverPos;
-    DupFittingPoint target;
-    DupFittingPoint touch;
+    s32 oldHover = work->hoverPosition;
+    DressUpFittingPoint target;
+    DressUpFittingPoint touch;
     u16 rotation = 0;
     s16 scaleX;
     s16 scaleY;
 
-    draw = DupFittingItemNode_GetDraw(work->heldNode);
+    draw = DressUpFittingItemNode_GetDraw(work->heldNode);
     touch.x = work->touchX - 128;
     touch.y = work->touchY - 112;
-    work->hoverPos = DupFitting_FindNearestEquipPos(work, draw, &touch.x, &distance);
-    if (work->hoverPos != DUP_FITTING_EQUIP_NONE) {
-        MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(work->poke, work->hoverPos);
+    work->hoverPosition = DressUpFitting_FindNearestEquipPosition(work, draw, &touch.x, &distance);
+    if (work->hoverPosition != DRESS_UP_FITTING_EQUIP_NONE) {
+        MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(work->poke, work->hoverPosition);
 
         target.x = (s32)FX_FX32_TO_F32(equip->info.pos.x + equip->info.offset.x) + 128;
         target.y = (s32)FX_FX32_TO_F32(equip->info.pos.y + equip->info.offset.y) + 96;
         rotation = equip->info.cellRotation;
-        MusItemDraw_SetUseOffset(work->itemSys, draw, TRUE);
+        MusItemDraw_SetUseOffset(work->itemSystem, draw, TRUE);
         if (MusItemDraw_UsesLowerDrawDepth(draw) == TRUE) {
             vec.z = 26 * FX32_ONE;
         }
-        if (DupFitting_HasWornInCategory(work, work->hoverPos) == FALSE) {
-            work->holdKind = DUP_FITTING_FROM_POKEMON;
+        if (DressUpFitting_HasWornInCategory(work, work->hoverPosition) == FALSE) {
+            work->holdKind = DRESS_UP_FITTING_FROM_POKEMON;
             work->holdOrigin.x = target.x;
             work->holdOrigin.y = target.y;
         }
-        DupFittingItemNode_SetEquipPos(work->heldNode, work->hoverPos);
-        if (oldHover != work->hoverPos && playSound == TRUE) {
+        DressUpFittingItemNode_SetEquipPosition(work->heldNode, work->hoverPosition);
+        if (oldHover != work->hoverPosition && playSound == TRUE) {
             GFL_SndSEPlay(SEQ_SE_MSCL_06);
         }
     } else {
-        work->hoverPos = DUP_FITTING_EQUIP_NONE;
+        work->hoverPosition = DRESS_UP_FITTING_EQUIP_NONE;
         target.x = work->touchX;
         target.y = work->touchY;
-        MusItemDraw_SetUseOffset(work->itemSys, draw, FALSE);
+        MusItemDraw_SetUseOffset(work->itemSystem, draw, FALSE);
     }
     vec.x = FX32_CONST(target.x);
     vec.y = FX32_CONST(target.y);
-    MusItemDraw_SetPosition(work->itemSys, draw, &vec);
-    DupFittingItemNode_SetPos(work->heldNode, &target);
-    MusItemDraw_SetRotation(work->itemSys, DupFittingItemNode_GetDraw(work->heldNode), rotation);
-    MusItemDraw_GetSize(work->itemSys, draw, &scaleX, &scaleY);
+    MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+    DressUpFittingItemNode_SetPosition(work->heldNode, &target);
+    MusItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode), rotation);
+    MusItemDraw_GetSize(work->itemSystem, draw, &scaleX, &scaleY);
     if (scaleX < FX32_ONE || scaleY < FX32_ONE) {
         scaleX += 0x19a;
         scaleY += 0x19a;
@@ -1487,209 +1491,211 @@ static void DupFitting_UpdateHeldItem(DupFittingWork *work, BOOL playSound) {
         if (scaleY > FX32_ONE) {
             scaleY = FX32_ONE;
         }
-        MusItemDraw_SetSize(work->itemSys, draw, scaleX, scaleY);
+        MusItemDraw_SetSize(work->itemSystem, draw, scaleX, scaleY);
     }
 }
 
-static void DupFitting_PullOffCopy(DupFittingWork *work) {
+static void DressUpFitting_PullOffCopy(DressUpFittingWork *work) {
     VecFx32 vec = { 0, 0, FX32_CONST(70) };
-    DupFittingItemEntry *entry = DupFittingItemNode_GetEntry(work->heldNode);
-    DupFittingPoint touch;
-    DupFittingItemNode *node;
+    DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(work->heldNode);
+    DressUpFittingPoint touch;
+    DressUpFittingItemNode *node;
     MusItemDraw *srcDraw;
     MusItemDraw *newDraw;
     s16 size[2];
-    DupFittingPoint *origin;
+    DressUpFittingPoint *origin;
 
     touch.x = work->touchX;
     touch.y = work->touchY;
     vec.x = FX32_CONST(work->touchX);
     vec.y = FX32_CONST(work->touchY);
-    node = DupFittingItemNode_Create(work->heapId, work->itemSys, entry, &vec);
-    DupFittingItemList_AddTail(work->stageList, node);
-    DupFittingItemNode_SetPos(node, &touch);
-    srcDraw = DupFittingItemNode_GetDraw(work->heldNode);
-    newDraw = DupFittingItemNode_GetDraw(node);
-    MusItemDraw_GetSize(work->itemSys, srcDraw, &size[1], &size[0]);
-    MusItemDraw_SetSize(work->itemSys, newDraw, size[1], size[0]);
-    MusItemDraw_SetUseOffset(work->itemSys, newDraw, FALSE);
-    origin = DupFittingItemNode_GetPos(work->heldNode);
-    work->holdKind = DUP_FITTING_FROM_RING;
+    node = DressUpFittingItemNode_Create(work->heapId, work->itemSystem, entry, &vec);
+    DressUpFittingItemList_AddTail(work->stageList, node);
+    DressUpFittingItemNode_SetPosition(node, &touch);
+    srcDraw = DressUpFittingItemNode_GetDraw(work->heldNode);
+    newDraw = DressUpFittingItemNode_GetDraw(node);
+    MusItemDraw_GetSize(work->itemSystem, srcDraw, &size[1], &size[0]);
+    MusItemDraw_SetSize(work->itemSystem, newDraw, size[1], size[0]);
+    MusItemDraw_SetUseOffset(work->itemSystem, newDraw, FALSE);
+    origin = DressUpFittingItemNode_GetPosition(work->heldNode);
+    work->holdKind = DRESS_UP_FITTING_FROM_RING;
     work->holdOrigin.x = origin->x;
     work->holdOrigin.y = origin->y;
-    work->holdState = DUP_FITTING_HOLD_PULLED;
+    work->holdState = DRESS_UP_FITTING_HOLD_PULLED;
     work->heldNode = node;
-    work->holdKind = DUP_FITTING_FROM_RING;
+    work->holdKind = DRESS_UP_FITTING_FROM_RING;
     entry->used = TRUE;
-    DupFitting_RefreshCarouselItems(work);
+    DressUpFitting_RefreshCarouselItems(work);
     GFL_SndSEPlay(SEQ_SE_MSCL_04);
 }
 
-static void DupFitting_RaiseHeldItem(DupFittingWork *work) {
+static void DressUpFitting_RaiseHeldItem(DressUpFittingWork *work) {
     s32 z = 10 * FX32_ONE;
-    MusItemDraw *draw = DupFittingItemNode_GetDraw(work->heldNode);
-    DupFittingItemNode *node;
+    MusItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
+    DressUpFittingItemNode *node;
     VecFx32 pos;
 
-    DupFittingItemList_Remove(work->stageList, work->heldNode);
-    DupFittingItemList_AddHead(work->stageList, work->heldNode);
-    MusItemDraw_SetSize(work->itemSys, draw, FX32_ONE, FX32_ONE);
-    for (node = DupFittingItemList_GetHead(work->stageList); node != NULL; node = DupFittingItemNode_GetNext(node)) {
-        MusItemDraw *nodeDraw = DupFittingItemNode_GetDraw(node);
+    DressUpFittingItemList_Remove(work->stageList, work->heldNode);
+    DressUpFittingItemList_AddHead(work->stageList, work->heldNode);
+    MusItemDraw_SetSize(work->itemSystem, draw, FX32_ONE, FX32_ONE);
+    for (node = DressUpFittingItemList_GetHead(work->stageList); node != NULL;
+         node = DressUpFittingItemNode_GetNext(node)) {
+        MusItemDraw *nodeDraw = DressUpFittingItemNode_GetDraw(node);
 
-        MusItemDraw_GetPosition(work->itemSys, nodeDraw, &pos);
+        MusItemDraw_GetPosition(work->itemSystem, nodeDraw, &pos);
         pos.z = z;
-        MusItemDraw_SetPosition(work->itemSys, nodeDraw, &pos);
+        MusItemDraw_SetPosition(work->itemSystem, nodeDraw, &pos);
         z -= FX32_ONE / 4;
     }
 }
 
-static void DupFitting_StartReturn(DupFittingWork *work, BOOL unused) {
-    DupFittingPoint touch;
-    DupFittingItemEntry *entry;
-    DupFittingItemNode *node;
-    DupFittingItemNode *found;
+static void DressUpFitting_StartReturn(DressUpFittingWork *work, BOOL unused) {
+    DressUpFittingPoint touch;
+    DressUpFittingItemEntry *entry;
+    DressUpFittingItemNode *node;
+    DressUpFittingItemNode *found;
     MusItemDraw *draw;
 
-    DupFittingItemNode_GetDraw(work->heldNode);
-    draw = DupFittingItemNode_GetDraw(work->heldNode);
-    entry = DupFittingItemNode_GetEntry(work->heldNode);
-    DupFittingItemList_Remove(work->stageList, work->heldNode);
-    DupFittingItemList_AddHead(work->returnList, work->heldNode);
+    DressUpFittingItemNode_GetDraw(work->heldNode);
+    draw = DressUpFittingItemNode_GetDraw(work->heldNode);
+    entry = DressUpFittingItemNode_GetEntry(work->heldNode);
+    DressUpFittingItemList_Remove(work->stageList, work->heldNode);
+    DressUpFittingItemList_AddHead(work->returnList, work->heldNode);
     VecFx32 vec = { 0, 0, FX32_CONST(70) };
 
     touch.x = work->touchX;
     touch.y = work->touchY;
     vec.x = FX32_CONST(work->holdOrigin.x);
     vec.y = FX32_CONST(work->holdOrigin.y);
-    DupFittingItemNode_SetOrigin(work->heldNode, &touch);
-    MusItemDraw_SetPosition(work->itemSys, draw, &vec);
-    MusItemDraw_SetSize(work->itemSys, draw, FX32_ONE, FX32_ONE);
-    DupFittingItemNode_SetScale(work->heldNode, FX32_ONE);
+    DressUpFittingItemNode_SetOrigin(work->heldNode, &touch);
+    MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+    MusItemDraw_SetSize(work->itemSystem, draw, FX32_ONE, FX32_ONE);
+    DressUpFittingItemNode_SetScale(work->heldNode, FX32_ONE);
     found = NULL;
-    for (node = DupFittingItemList_GetHead(work->carouselList); node != NULL && found == NULL;
-         node = DupFittingItemNode_GetNext(node)) {
-        DupFittingItemEntry *nodeEntry = DupFittingItemNode_GetEntry(node);
+    for (node = DressUpFittingItemList_GetHead(work->carouselList); node != NULL && found == NULL;
+         node = DressUpFittingItemNode_GetNext(node)) {
+        DressUpFittingItemEntry *nodeEntry = DressUpFittingItemNode_GetEntry(node);
 
         if (nodeEntry->itemId == entry->itemId) {
             found = node;
         }
     }
     if (found != NULL) {
-        DupFittingItemNode_SetPos(work->heldNode, DupFittingItemNode_GetPos(found));
-        DupFittingItemNode_SetBaseScale(work->heldNode, DupFittingItemNode_GetScale(found));
+        DressUpFittingItemNode_SetPosition(work->heldNode, DressUpFittingItemNode_GetPosition(found));
+        DressUpFittingItemNode_SetBaseScale(work->heldNode, DressUpFittingItemNode_GetScale(found));
     } else {
-        DupFittingPoint shelf = { 128, 32 };
+        DressUpFittingPoint shelf = { 128, 32 };
 
-        DupFittingItemNode_SetPos(work->heldNode, &shelf);
-        DupFittingItemNode_SetBaseScale(work->heldNode, 0);
+        DressUpFittingItemNode_SetPosition(work->heldNode, &shelf);
+        DressUpFittingItemNode_SetBaseScale(work->heldNode, 0);
     }
-    DupFittingItemNode_SetFrames(work->heldNode, 10);
+    DressUpFittingItemNode_SetFrames(work->heldNode, 10);
     entry->used = FALSE;
-    DupFitting_RefreshCarouselItems(work);
+    DressUpFitting_RefreshCarouselItems(work);
     GFL_SndSEPlay(SEQ_SE_MSCL_05);
 }
 
 // Sets how deep a worn prop is drawn: its layer, and its place among the worn props
-static inline void DupFitting_SetWornDepth(VecFx32 *pos, s32 z, s32 layer) {
+static inline void DressUpFitting_SetWornDepth(VecFx32 *pos, s32 z, s32 layer) {
     pos->z = z + (layer << 10);
 }
 
-static void DupFitting_WearItem(DupFittingWork *work) {
+static void DressUpFitting_WearItem(DressUpFittingWork *work) {
     MusItemDraw *heldDraw;
-    DupFittingItemNode *node;
+    DressUpFittingItemNode *node;
     s32 z;
 
-    DupFittingItemNode_GetDraw(work->heldNode);
-    heldDraw = DupFittingItemNode_GetDraw(work->heldNode);
-    if (DupFitting_HasWornInCategory(work, work->hoverPos) == TRUE) {
-        s32 category = MusItemData_GetPosGroup(work->hoverPos);
-        DupFittingItemNode *other;
+    DressUpFittingItemNode_GetDraw(work->heldNode);
+    heldDraw = DressUpFittingItemNode_GetDraw(work->heldNode);
+    if (DressUpFitting_HasWornInCategory(work, work->hoverPosition) == TRUE) {
+        s32 category = MusItemData_GetPosGroup(work->hoverPosition);
+        DressUpFittingItemNode *other;
 
-        for (other = DupFittingItemList_GetHead(work->wornList); other != NULL;
-             other = DupFittingItemNode_GetNext(other)) {
-            if (category == MusItemData_GetPosGroup(DupFittingItemNode_GetEquipPos(other))) {
+        for (other = DressUpFittingItemList_GetHead(work->wornList); other != NULL;
+             other = DressUpFittingItemNode_GetNext(other)) {
+            if (category == MusItemData_GetPosGroup(DressUpFittingItemNode_GetEquipPosition(other))) {
                 break;
             }
         }
         if (other != NULL) {
             VecFx32 vec = { 0, 0, FX32_CONST(70) };
-            MusItemDraw *otherDraw = DupFittingItemNode_GetDraw(other);
-            DupFittingPoint pt;
+            MusItemDraw *otherDraw = DressUpFittingItemNode_GetDraw(other);
+            DressUpFittingPoint pt;
             s32 offset[2];
-            DupFittingPoint *prevPos;
-            VecFx32 nodePos;
+            DressUpFittingPoint *prevPos;
+            VecFx32 nodePosition;
 
             MusItemDraw_GetItemOffset(otherDraw, offset);
-            DupFitting_GetRandomStagePos(work, &pt);
+            DressUpFitting_GetRandomStagePosition(work, &pt);
             pt.x += offset[0];
             pt.y += offset[1];
-            DupFittingItemList_Remove(work->wornList, other);
-            DupFittingItemList_AddHead(work->stageList, other);
-            prevPos = DupFittingItemNode_GetPos(other);
+            DressUpFittingItemList_Remove(work->wornList, other);
+            DressUpFittingItemList_AddHead(work->stageList, other);
+            prevPos = DressUpFittingItemNode_GetPosition(other);
             vec.x = FX32_CONST(pt.x);
             vec.y = FX32_CONST(pt.y);
-            DupFittingItemNode_SetOrigin(other, prevPos);
-            MusItemDraw_SetPosition(work->itemSys, otherDraw, &vec);
-            MusItemDraw_SetRotation(work->itemSys, otherDraw, 0);
-            DupFittingItemNode_SetPos(other, &pt);
-            DupFittingItemNode_SetFrames(other, 10);
+            DressUpFittingItemNode_SetOrigin(other, prevPos);
+            MusItemDraw_SetPosition(work->itemSystem, otherDraw, &vec);
+            MusItemDraw_SetRotation(work->itemSystem, otherDraw, 0);
+            DressUpFittingItemNode_SetPosition(other, &pt);
+            DressUpFittingItemNode_SetFrames(other, 10);
             z = 0;
-            for (node = DupFittingItemList_GetHead(work->stageList); node != NULL;
-                 node = DupFittingItemNode_GetNext(node)) {
-                MusItemDraw *nodeDraw = DupFittingItemNode_GetDraw(node);
+            for (node = DressUpFittingItemList_GetHead(work->stageList); node != NULL;
+                 node = DressUpFittingItemNode_GetNext(node)) {
+                MusItemDraw *nodeDraw = DressUpFittingItemNode_GetDraw(node);
 
-                MusItemDraw_GetPosition(work->itemSys, nodeDraw, &nodePos);
-                nodePos.z = z;
-                MusItemDraw_SetPosition(work->itemSys, nodeDraw, &nodePos);
+                MusItemDraw_GetPosition(work->itemSystem, nodeDraw, &nodePosition);
+                nodePosition.z = z;
+                MusItemDraw_SetPosition(work->itemSystem, nodeDraw, &nodePosition);
                 z -= FX32_ONE / 4;
             }
         }
     }
-    DupFittingItemList_Remove(work->stageList, work->heldNode);
-    DupFittingItemList_AddHead(work->wornList, work->heldNode);
-    MusItemDraw_SetSize(work->itemSys, heldDraw, FX32_ONE, FX32_ONE);
-    DupFittingItemNode_SetEquipPos(work->heldNode, work->hoverPos);
-    for (node = DupFittingItemList_GetHead(work->wornList), z = 0; node != NULL;
-         node = DupFittingItemNode_GetNext(node)) {
-        MusItemDraw *nodeDraw = DupFittingItemNode_GetDraw(node);
-        VecFx32 nodePos;
+    DressUpFittingItemList_Remove(work->stageList, work->heldNode);
+    DressUpFittingItemList_AddHead(work->wornList, work->heldNode);
+    MusItemDraw_SetSize(work->itemSystem, heldDraw, FX32_ONE, FX32_ONE);
+    DressUpFittingItemNode_SetEquipPosition(work->heldNode, work->hoverPosition);
+    for (node = DressUpFittingItemList_GetHead(work->wornList), z = 0; node != NULL;
+         node = DressUpFittingItemNode_GetNext(node)) {
+        MusItemDraw *nodeDraw = DressUpFittingItemNode_GetDraw(node);
+        VecFx32 nodePosition;
 
-        MusItemDraw_GetPosition(work->itemSys, nodeDraw, &nodePos);
+        MusItemDraw_GetPosition(work->itemSystem, nodeDraw, &nodePosition);
         if (MusItemDraw_UsesLowerDrawDepth(nodeDraw) == TRUE) {
-            DupFitting_SetWornDepth(&nodePos, z, 0x66);
-        } else if (DupFittingItemNode_GetEquipPos(node) == 7 || DupFittingItemNode_GetEquipPos(node) == 8) {
-            DupFitting_SetWornDepth(&nodePos, z, 0xde);
+            DressUpFitting_SetWornDepth(&nodePosition, z, 0x66);
+        } else if (DressUpFittingItemNode_GetEquipPosition(node) == 7 ||
+                   DressUpFittingItemNode_GetEquipPosition(node) == 8) {
+            DressUpFitting_SetWornDepth(&nodePosition, z, 0xde);
         } else {
-            DupFitting_SetWornDepth(&nodePos, z, 0xca);
+            DressUpFitting_SetWornDepth(&nodePosition, z, 0xca);
         }
-        MusItemDraw_SetPosition(work->itemSys, nodeDraw, &nodePos);
+        MusItemDraw_SetPosition(work->itemSystem, nodeDraw, &nodePosition);
         z -= FX32_ONE / 4;
     }
 }
 
-static void DupFitting_ReleaseHeld(DupFittingWork *work) {
-    if (work->holdKind == DUP_FITTING_FROM_STAGE) {
+static void DressUpFitting_ReleaseHeld(DressUpFittingWork *work) {
+    if (work->holdKind == DRESS_UP_FITTING_FROM_STAGE) {
         VecFx32 vec = { 0, 0, FX32_CONST(70) };
-        MusItemDraw *draw = DupFittingItemNode_GetDraw(work->heldNode);
-        DupFittingPoint touch;
+        MusItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
+        DressUpFittingPoint touch;
 
         touch.x = work->touchX;
         touch.y = work->touchY;
         vec.x = FX32_CONST(work->holdOrigin.x);
         vec.y = FX32_CONST(work->holdOrigin.y);
-        DupFittingItemNode_SetOrigin(work->heldNode, &touch);
-        MusItemDraw_SetPosition(work->itemSys, draw, &vec);
-        DupFittingItemNode_SetPos(work->heldNode, &work->holdOrigin);
-        DupFittingItemNode_SetFrames(work->heldNode, 10);
-        DupFitting_RaiseHeldItem(work);
-    } else if (work->holdKind == DUP_FITTING_FROM_POKEMON) {
+        DressUpFittingItemNode_SetOrigin(work->heldNode, &touch);
+        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+        DressUpFittingItemNode_SetPosition(work->heldNode, &work->holdOrigin);
+        DressUpFittingItemNode_SetFrames(work->heldNode, 10);
+        DressUpFitting_RaiseHeldItem(work);
+    } else if (work->holdKind == DRESS_UP_FITTING_FROM_POKEMON) {
         VecFx32 vec;
-        MusItemDraw *draw = DupFittingItemNode_GetDraw(work->heldNode);
-        s32 pos = DupFittingItemNode_GetEquipPos(work->heldNode);
+        MusItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
+        s32 pos = DressUpFittingItemNode_GetEquipPosition(work->heldNode);
         MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(work->poke, pos);
-        DupFittingPoint touch;
-        DupFittingPoint target;
+        DressUpFittingPoint touch;
+        DressUpFittingPoint target;
         u16 rotation;
         s32 base;
 
@@ -1699,84 +1705,84 @@ static void DupFitting_ReleaseHeld(DupFittingWork *work) {
         vec.y = FX32_CONST(target.y);
         if (MusItemDraw_UsesLowerDrawDepth(draw) == TRUE) {
             base = 0x66;
-        } else if (DupFittingItemNode_GetEquipPos(work->heldNode) == 7 ||
-                   DupFittingItemNode_GetEquipPos(work->heldNode) == 8) {
+        } else if (DressUpFittingItemNode_GetEquipPosition(work->heldNode) == 7 ||
+                   DressUpFittingItemNode_GetEquipPosition(work->heldNode) == 8) {
             base = 0xde;
         } else {
             base = 0xca;
         }
         vec.z = base << 10;
         rotation = equip->info.cellRotation;
-        MusItemDraw_SetUseOffset(work->itemSys, draw, TRUE);
-        MusItemDraw_SetPosition(work->itemSys, draw, &vec);
-        MusItemDraw_SetRotation(work->itemSys, DupFittingItemNode_GetDraw(work->heldNode), rotation);
-        DupFittingItemNode_SetPos(work->heldNode, &target);
+        MusItemDraw_SetUseOffset(work->itemSystem, draw, TRUE);
+        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+        MusItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode), rotation);
+        DressUpFittingItemNode_SetPosition(work->heldNode, &target);
         touch.x = work->touchX;
         touch.y = work->touchY;
-        DupFittingItemNode_SetOrigin(work->heldNode, &touch);
-        DupFittingItemNode_SetFrames(work->heldNode, 10);
-        work->hoverPos = pos;
-        DupFitting_WearItem(work);
-        work->hoverPos = DUP_FITTING_EQUIP_NONE;
-    } else if (work->holdKind == DUP_FITTING_FROM_RING) {
+        DressUpFittingItemNode_SetOrigin(work->heldNode, &touch);
+        DressUpFittingItemNode_SetFrames(work->heldNode, 10);
+        work->hoverPosition = pos;
+        DressUpFitting_WearItem(work);
+        work->hoverPosition = DRESS_UP_FITTING_EQUIP_NONE;
+    } else if (work->holdKind == DRESS_UP_FITTING_FROM_RING) {
         MusItemDraw *draw;
-        DupFittingPoint touch;
+        DressUpFittingPoint touch;
 
-        DupFittingItemNode_GetOrigin(work->heldNode);
+        DressUpFittingItemNode_GetOrigin(work->heldNode);
         VecFx32 vec = { 0, 0, FX32_CONST(70) };
-        draw = DupFittingItemNode_GetDraw(work->heldNode);
-        DupFittingItemNode_SetPos(work->heldNode, &work->holdOrigin);
-        DupFittingItemNode_SetFrames(work->heldNode, 10);
+        draw = DressUpFittingItemNode_GetDraw(work->heldNode);
+        DressUpFittingItemNode_SetPosition(work->heldNode, &work->holdOrigin);
+        DressUpFittingItemNode_SetFrames(work->heldNode, 10);
         touch.x = work->touchX;
         touch.y = work->touchY;
         vec.x = FX32_CONST(work->holdOrigin.x);
         vec.y = FX32_CONST(work->holdOrigin.y);
-        DupFittingItemNode_SetOrigin(work->heldNode, &touch);
-        MusItemDraw_SetPosition(work->itemSys, draw, &vec);
-        DupFitting_StartReturn(work, TRUE);
+        DressUpFittingItemNode_SetOrigin(work->heldNode, &touch);
+        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+        DressUpFitting_StartReturn(work, TRUE);
     } else {
-        DupFitting_StartReturn(work, FALSE);
+        DressUpFitting_StartReturn(work, FALSE);
     }
 }
 
-static BOOL DupFitting_SelectCategory(DupFittingWork *work) {
+static BOOL DressUpFitting_SelectCategory(DressUpFittingWork *work) {
     u16 distance = 16;
     s32 touch[2];
     u16 index;
     s32 category = 0;
     s32 pos;
 
-    index = DupFitting_GetRingIndex(work, 0x19249);
+    index = DressUpFitting_GetRingIndex(work, 0x19249);
     touch[0] = work->touchX - 128;
     touch[1] = work->touchY - 112;
-    pos = DupFitting_FindNearestEquipPos(work, NULL, touch, &distance);
-    if (pos != DUP_FITTING_EQUIP_NONE) {
+    pos = DressUpFitting_FindNearestEquipPosition(work, NULL, touch, &distance);
+    if (pos != DRESS_UP_FITTING_EQUIP_NONE) {
         category = MusItemData_GetPosGroup(pos);
         if (category == DUP_FITTING_CATEGORY_ARM_2) {
             category = DUP_FITTING_CATEGORY_ARM;
         }
         if (category == work->category) {
-            DupFitting_SortEntries(work, DUP_FITTING_CATEGORY_ORIGINAL, index);
+            DressUpFitting_SortEntries(work, DUP_FITTING_CATEGORY_ORIGINAL, index);
             work->category = DUP_FITTING_CATEGORY_ORIGINAL;
         } else {
-            DupFitting_SortEntries(work, category, index);
+            DressUpFitting_SortEntries(work, category, index);
             work->category = category;
         }
-        DupFitting_PrintCategory(work, work->category);
+        DressUpFitting_PrintCategory(work, work->category);
         work->autoScroll = TRUE;
         work->scrolled = 0;
-        work->scrollTarget = work->angle % DUP_FITTING_RING_STEP + 0x10000;
+        work->scrollTarget = work->angle % DRESS_UP_FITTING_RING_STEP + 0x10000;
         if (work->scrollTarget >= 0x10000 && work->scrollTarget <= 0x10002) {
-            work->scrollTarget += DUP_FITTING_RING_STEP;
+            work->scrollTarget += DRESS_UP_FITTING_RING_STEP;
         }
-        DupFitting_UpdateCarousel(work, work->angle, 0, 72, 48);
+        DressUpFitting_UpdateCarousel(work, work->angle, 0, 72, 48);
         GFL_SndSEPlay(SEQ_SE_MSCL_07);
         return TRUE;
     }
     return category;
 }
 
-static void DupFitting_UpdateAutoScroll(DupFittingWork *work) {
+static void DressUpFitting_UpdateAutoScroll(DressUpFittingWork *work) {
     u32 diff = work->scrollTarget - work->scrolled;
     u32 step = diff / 10;
 
@@ -1794,14 +1800,14 @@ static void DupFitting_UpdateAutoScroll(DupFittingWork *work) {
             work->tilt = -0x3000;
         }
     } else {
-        DupFitting_UpdateTilt(work);
+        DressUpFitting_UpdateTilt(work);
     }
     work->scrolled += step;
     work->angle -= step;
-    DupFitting_UpdateCarousel(work, work->angle, step, 72, 48);
+    DressUpFitting_UpdateCarousel(work, work->angle, step, 72, 48);
 }
 
-static void DupFitting_UpdateTilt(DupFittingWork *work) {
+static void DressUpFitting_UpdateTilt(DressUpFittingWork *work) {
     if (MATH_ABS(work->angleSpeed) < 0x30) {
         if (work->tilt != 0 || work->tiltSpeed != 0) {
             work->tilt += work->tiltSpeed;
@@ -1822,29 +1828,31 @@ static void DupFitting_UpdateTilt(DupFittingWork *work) {
                 work->tiltSpeed = 0;
                 work->tilt = 0;
             }
-            DupFitting_UpdateCarousel(work, work->angle, 0, 72, 48);
+            DressUpFitting_UpdateCarousel(work, work->angle, 0, 72, 48);
         }
     }
 }
 
-static BOOL DupFitting_HasWornInCategory(DupFittingWork *work, s32 pos) {
+static BOOL DressUpFitting_HasWornInCategory(DressUpFittingWork *work, s32 pos) {
     s32 category = MusItemData_GetPosGroup(pos);
-    DupFittingItemNode *node;
+    DressUpFittingItemNode *node;
 
-    for (node = DupFittingItemList_GetHead(work->wornList); node != NULL; node = DupFittingItemNode_GetNext(node)) {
-        if (category == MusItemData_GetPosGroup(DupFittingItemNode_GetEquipPos(node))) {
+    for (node = DressUpFittingItemList_GetHead(work->wornList); node != NULL;
+         node = DressUpFittingItemNode_GetNext(node)) {
+        if (category == MusItemData_GetPosGroup(DressUpFittingItemNode_GetEquipPosition(node))) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-static s32 DupFitting_FindNearestEquipPos(DupFittingWork *work, MusItemDraw *draw, const s32 *pos, u16 *distance) {
+static s32 DressUpFitting_FindNearestEquipPosition(DressUpFittingWork *work, MusItemDraw *draw, const s32 *pos,
+                                                   u16 *distance) {
     u16 best = *distance * *distance;
-    DupFittingEquipPos result = DUP_FITTING_EQUIP_NONE;
-    DupFittingEquipPos i;
+    DressUpFittingEquipPosition result = DRESS_UP_FITTING_EQUIP_NONE;
+    DressUpFittingEquipPosition i;
 
-    for (i = DUP_FITTING_EQUIP_FIRST; i < DUP_FITTING_EQUIP_MAX; i++) {
+    for (i = DRESS_UP_FITTING_EQUIP_FIRST; i < DRESS_UP_FITTING_EQUIP_MAX; i++) {
         BOOL canEquip;
         MusPokeDrawEquipPos *equip;
 
@@ -1874,7 +1882,8 @@ static s32 DupFitting_FindNearestEquipPos(DupFittingWork *work, MusItemDraw *dra
 }
 
 // Where a prop that moves from origin to pos is when it has the given number of its ten frames left
-static inline void DupFitting_GetMovePos(VecFx32 *vec, DupFittingPoint *origin, DupFittingPoint *pos, u16 frames) {
+static inline void DressUpFitting_GetMovePosition(VecFx32 *vec, DressUpFittingPoint *origin, DressUpFittingPoint *pos,
+                                                  u16 frames) {
     s32 oy;
     s32 t;
     s32 ox;
@@ -1889,93 +1898,93 @@ static inline void DupFitting_GetMovePos(VecFx32 *vec, DupFittingPoint *origin, 
     vec->y = FX32_CONST(oy + d * t / 10);
 }
 
-static void DupFitting_UpdateReturning(DupFittingWork *work) {
-    DupFittingItemNode *node;
+static void DressUpFitting_UpdateReturning(DressUpFittingWork *work) {
+    DressUpFittingItemNode *node;
     u16 frames;
-    DupFittingItemNode *cur;
+    DressUpFittingItemNode *cur;
     MusItemDraw *draw;
-    DupFittingPoint *origin;
-    DupFittingPoint *pos;
+    DressUpFittingPoint *origin;
+    DressUpFittingPoint *pos;
     s16 baseScale;
     BOOL secondList;
     u16 next;
-    DupFittingPoint *from;
+    DressUpFittingPoint *from;
 
-    node = DupFittingItemList_GetHead(work->returnList);
+    node = DressUpFittingItemList_GetHead(work->returnList);
     while (node != NULL) {
         cur = node;
-        draw = DupFittingItemNode_GetDraw(node);
-        frames = DupFittingItemNode_GetFrames(node);
-        origin = DupFittingItemNode_GetOrigin(node);
-        pos = DupFittingItemNode_GetPos(node);
-        baseScale = DupFittingItemNode_GetBaseScale(node);
-        node = DupFittingItemNode_GetNext(node);
+        draw = DressUpFittingItemNode_GetDraw(node);
+        frames = DressUpFittingItemNode_GetFrames(node);
+        origin = DressUpFittingItemNode_GetOrigin(node);
+        pos = DressUpFittingItemNode_GetPosition(node);
+        baseScale = DressUpFittingItemNode_GetBaseScale(node);
+        node = DressUpFittingItemNode_GetNext(node);
         frames--;
         if (frames != 0) {
             s16 scale = baseScale + (FX32_ONE - baseScale) * frames / 10;
             VecFx32 vec;
 
-            MusItemDraw_SetSize(work->itemSys, draw, scale, scale);
-            MusItemDraw_GetPosition(work->itemSys, draw, &vec);
-            DupFitting_GetMovePos(&vec, origin, pos, (s32)frames);
+            MusItemDraw_SetSize(work->itemSystem, draw, scale, scale);
+            MusItemDraw_GetPosition(work->itemSystem, draw, &vec);
+            DressUpFitting_GetMovePosition(&vec, origin, pos, (s32)frames);
             vec.z = FX32_CONST(70);
-            MusItemDraw_SetPosition(work->itemSys, draw, &vec);
-            DupFittingItemNode_SetFrames(cur, frames);
+            MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+            DressUpFittingItemNode_SetFrames(cur, frames);
         } else {
-            DupFittingItemList_Remove(work->returnList, cur);
-            DupFittingItemNode_Delete(cur, work->itemSys);
+            DressUpFittingItemList_Remove(work->returnList, cur);
+            DressUpFittingItemNode_Delete(cur, work->itemSystem);
         }
     }
     secondList = FALSE;
-    node = DupFittingItemList_GetHead(work->stageList);
+    node = DressUpFittingItemList_GetHead(work->stageList);
     if (node == NULL) {
         secondList = TRUE;
-        node = DupFittingItemList_GetHead(work->wornList);
+        node = DressUpFittingItemList_GetHead(work->wornList);
     }
     while (node != NULL) {
-        frames = DupFittingItemNode_GetFrames(node);
+        frames = DressUpFittingItemNode_GetFrames(node);
         if (frames != 0) {
-            draw = DupFittingItemNode_GetDraw(node);
-            from = DupFittingItemNode_GetOrigin(node);
-            pos = DupFittingItemNode_GetPos(node);
+            draw = DressUpFittingItemNode_GetDraw(node);
+            from = DressUpFittingItemNode_GetOrigin(node);
+            pos = DressUpFittingItemNode_GetPosition(node);
             next = frames - 1;
             if (next != 0) {
                 VecFx32 vec;
 
-                MusItemDraw_GetPosition(work->itemSys, draw, &vec);
-                DupFitting_GetMovePos(&vec, from, pos, next);
-                MusItemDraw_SetPosition(work->itemSys, draw, &vec);
+                MusItemDraw_GetPosition(work->itemSystem, draw, &vec);
+                DressUpFitting_GetMovePosition(&vec, from, pos, next);
+                MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
             } else {
                 VecFx32 vec;
 
-                MusItemDraw_GetPosition(work->itemSys, draw, &vec);
+                MusItemDraw_GetPosition(work->itemSystem, draw, &vec);
                 vec.x = FX32_CONST(pos->x);
                 vec.y = FX32_CONST(pos->y);
-                MusItemDraw_SetPosition(work->itemSys, draw, &vec);
-                DupFittingItemNode_SetOrigin(node, pos);
+                MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
+                DressUpFittingItemNode_SetOrigin(node, pos);
             }
-            DupFittingItemNode_SetFrames(node, next);
+            DressUpFittingItemNode_SetFrames(node, next);
         }
-        node = DupFittingItemNode_GetNext(node);
+        node = DressUpFittingItemNode_GetNext(node);
         if (node == NULL && secondList == FALSE) {
             secondList = TRUE;
-            node = DupFittingItemList_GetHead(work->wornList);
+            node = DressUpFittingItemList_GetHead(work->wornList);
         }
     }
 }
 
-static void DupFitting_UpdateShadow(DupFittingWork *work) {
+static void DressUpFitting_UpdateShadow(DressUpFittingWork *work) {
     if (work->heldNode == NULL) {
-        MusItemDraw_SetVisible(work->itemSys, work->shadowDraw, FALSE);
+        MusItemDraw_SetVisible(work->itemSystem, work->shadowDraw, FALSE);
         return;
     }
-    if (work->shadowItemId == DupFittingItemNode_GetEntry(work->heldNode)->itemId) {
-        MusItemDraw_SetVisible(work->itemSys, work->shadowDraw, TRUE);
-        MusItemDraw_CopyShadowPos(work->itemSys, DupFittingItemNode_GetDraw(work->heldNode), work->shadowDraw);
+    if (work->shadowItemId == DressUpFittingItemNode_GetEntry(work->heldNode)->itemId) {
+        MusItemDraw_SetVisible(work->itemSystem, work->shadowDraw, TRUE);
+        MusItemDraw_CopyShadowPos(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode), work->shadowDraw);
     }
 }
 
-static BOOL DupFitting_IsInEllipse(s16 x, s16 y, int radius, f32 xScale) {
+static BOOL DressUpFitting_IsInEllipse(s16 x, s16 y, int radius, f32 xScale) {
     s16 scaledX = x * xScale;
 
     if (scaledX * scaledX + y * y < radius * radius) {
@@ -1984,7 +1993,7 @@ static BOOL DupFitting_IsInEllipse(s16 x, s16 y, int radius, f32 xScale) {
     return FALSE;
 }
 
-static void DupFitting_SortEntries(DupFittingWork *work, s32 category, u16 start) {
+static void DressUpFitting_SortEntries(DressUpFittingWork *work, s32 category, u16 start) {
     u16 i;
     u16 j;
     u16 first;
@@ -1998,11 +2007,11 @@ static void DupFitting_SortEntries(DupFittingWork *work, s32 category, u16 start
 
         first = (start + i) % work->entryCount;
         best = first;
-        key = DupFitting_GetSortKey(work, work->sorted[first], category);
+        key = DressUpFitting_GetSortKey(work, work->sorted[first], category);
 
         for (j = i + 1; j < work->entryCount; j++) {
             u16 index = (start + j) % work->entryCount;
-            u16 other = DupFitting_GetSortKey(work, work->sorted[index], category);
+            u16 other = DressUpFitting_GetSortKey(work, work->sorted[index], category);
 
             if (key < other) {
                 key = other;
@@ -2010,7 +2019,7 @@ static void DupFitting_SortEntries(DupFittingWork *work, s32 category, u16 start
             }
         }
         if (best != first) {
-            DupFittingItemEntry *tmp = work->sorted[first];
+            DressUpFittingItemEntry *tmp = work->sorted[first];
 
             work->sorted[first] = work->sorted[best];
             work->sorted[best] = tmp;
@@ -2018,12 +2027,12 @@ static void DupFitting_SortEntries(DupFittingWork *work, s32 category, u16 start
     }
 }
 
-static u16 DupFitting_GetSortKey(DupFittingWork *work, DupFittingItemEntry *entry, s32 pos) {
-    BOOL ofPos = MusItemDraw_IsItemOfPos(work->itemSys, entry->itemId, pos);
-    BOOL canEquip = MusItemDraw_ItemCanEquipPos(work->itemSys, entry->itemId, pos);
+static u16 DressUpFitting_GetSortKey(DressUpFittingWork *work, DressUpFittingItemEntry *entry, s32 pos) {
+    BOOL ofPosition = MusItemDraw_IsItemOfPos(work->itemSystem, entry->itemId, pos);
+    BOOL canEquip = MusItemDraw_ItemCanEquipPos(work->itemSystem, entry->itemId, pos);
     s32 key;
 
-    if (ofPos == TRUE) {
+    if (ofPosition == TRUE) {
         if (entry->isNew == TRUE) {
             key = 6000;
         } else {
@@ -2043,29 +2052,30 @@ static u16 DupFitting_GetSortKey(DupFittingWork *work, DupFittingItemEntry *entr
     return key + (999 - entry->itemId);
 }
 
-static void DupFitting_UpdateTransition(DupFittingWork *work) {
-    DupFittingItemNode *node;
+static void DressUpFitting_UpdateTransition(DressUpFittingWork *work) {
+    DressUpFittingItemNode *node;
     ClActorPos pos;
     s32 y;
     s32 t = work->transition;
 
-    DupFitting_UpdateCarousel(work, work->angle, 0, t + 72, t * (2.0f / 3.0f) + 48.0f);
-    for (node = DupFittingItemList_GetHead(work->stageList); node != NULL; node = DupFittingItemNode_GetNext(node)) {
-        DupFittingPoint *nodePos = DupFittingItemNode_GetPos(node);
-        MusItemDraw *draw = DupFittingItemNode_GetDraw(node);
-        s16 dx = nodePos->x - 128;
-        s16 dy = nodePos->y - 80;
+    DressUpFitting_UpdateCarousel(work, work->angle, 0, t + 72, t * (2.0f / 3.0f) + 48.0f);
+    for (node = DressUpFittingItemList_GetHead(work->stageList); node != NULL;
+         node = DressUpFittingItemNode_GetNext(node)) {
+        DressUpFittingPoint *nodePosition = DressUpFittingItemNode_GetPosition(node);
+        MusItemDraw *draw = DressUpFittingItemNode_GetDraw(node);
+        s16 dx = nodePosition->x - 128;
+        s16 dy = nodePosition->y - 80;
         fx32 dist = FX_Sqrt(FX32_CONST(dx * dx + dy * dy));
         u16 angle = FX_Atan2Idx(FX32_CONST(dy), FX32_CONST(dx));
         VecFx32 vec;
         fx32 radius;
 
-        MusItemDraw_GetPosition(work->itemSys, draw, &vec);
+        MusItemDraw_GetPosition(work->itemSystem, draw, &vec);
         radius = dist + FX32_CONST(work->transition);
         vec.x = FX_Mul(FX_CosIdx(angle), radius) + 128 * FX32_ONE;
         radius = dist + FX32_CONST(work->transition * (2.0f / 3.0f));
         vec.y = FX_Mul(FX_SinIdx(angle), radius) + 80 * FX32_ONE;
-        MusItemDraw_SetPosition(work->itemSys, draw, &vec);
+        MusItemDraw_SetPosition(work->itemSystem, draw, &vec);
     }
     GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, -work->transition);
     pos.x = 32;
@@ -2084,7 +2094,7 @@ static void DupFitting_UpdateTransition(DupFittingWork *work) {
     ClActor_SetSurfacePos(work->buttons[1], &pos, CLACT_SURFACE_MAIN);
 }
 
-static u32 DupFitting_UpdateConfirm(DupFittingWork *work) {
+static u32 DressUpFitting_UpdateConfirm(DressUpFittingWork *work) {
     TouchRect rects[3] = {
         { 136, 192, 0, 48 },
         { 136, 192, 216, 255 },
@@ -2095,60 +2105,62 @@ static u32 DupFitting_UpdateConfirm(DupFittingWork *work) {
     GFL_HIDGetTouchHeldPoint(&work->touchX, &work->touchY);
     hit = GFL_HIDGetTouchPressedRect(rects);
     switch (hit) {
-    case DUP_FITTING_CONFIRM_BUTTON_OK:
-        DupFitting_SaveWornItems(work);
+    case DRESS_UP_FITTING_CONFIRM_BUTTON_OK:
+        DressUpFitting_SaveWornItems(work);
         GFL_SndSEPlay(SEQ_SE_DECIDE3);
-        DupFitting_ShowTouchEffect(work);
-        return DUP_FITTING_CONFIRM_ACCEPTED;
-    case DUP_FITTING_CONFIRM_BUTTON_BACK: {
+        DressUpFitting_ShowTouchEffect(work);
+        return DRESS_UP_FITTING_CONFIRM_ACCEPTED;
+    case DRESS_UP_FITTING_CONFIRM_BUTTON_BACK: {
         WordSet *wordSet;
 
-        work->state = DUP_FITTING_STATE_CONFIRM_OUT;
+        work->state = DRESS_UP_FITTING_STATE_CONFIRM_OUT;
         work->transition = 192;
         GFL_SndSEPlay(SEQ_SE_MSCL_21);
-        DupFitting_ResetRotations(work);
+        DressUpFitting_ResetRotations(work);
         wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
         loadPokemonNicknameToStrbuf(wordSet, 0, work->param->poke->pkm);
-        DupFitting_PrintMessage(work, MusicalDressingRoom_Text_LetsDressUpProps, wordSet);
+        DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_LetsDressUpProps, wordSet);
         GFL_WordSetSystemFree(wordSet);
-        DupFitting_ShowTouchEffect(work);
+        DressUpFitting_ShowTouchEffect(work);
         break;
     }
     case TOUCH_RECT_NONE:
-        DupFitting_UpdateConfirmTouch(work);
+        DressUpFitting_UpdateConfirmTouch(work);
         break;
     }
-    DupFitting_UpdateShadow(work);
-    return DUP_FITTING_CONFIRM_PENDING;
+    DressUpFitting_UpdateShadow(work);
+    return DRESS_UP_FITTING_CONFIRM_PENDING;
 }
 
-static void DupFitting_ResetRotations(DupFittingWork *work) {
-    DupFittingItemNode *node;
+static void DressUpFitting_ResetRotations(DressUpFittingWork *work) {
+    DressUpFittingItemNode *node;
     u8 i;
 
     for (i = 0; i < 9; i++) {
         work->param->poke->equips[i].rotation = 0;
     }
-    for (node = DupFittingItemList_GetHead(work->wornList); node != NULL; node = DupFittingItemNode_GetNext(node)) {
-        u16 pos = DupFittingItemNode_GetEquipPos(node);
+    for (node = DressUpFittingItemList_GetHead(work->wornList); node != NULL;
+         node = DressUpFittingItemNode_GetNext(node)) {
+        u16 pos = DressUpFittingItemNode_GetEquipPosition(node);
         MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(work->poke, pos);
 
-        MusItemDraw_SetRotation(work->itemSys, DupFittingItemNode_GetDraw(node), equip->info.cellRotation);
+        MusItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(node), equip->info.cellRotation);
     }
 }
 
-static void DupFitting_UpdateConfirmTouch(DupFittingWork *work) {
-    work->prevTouchX = work->touchX;
-    work->prevTouchY = work->touchY;
+static void DressUpFitting_UpdateConfirmTouch(DressUpFittingWork *work) {
+    work->previousTouchX = work->touchX;
+    work->previousTouchY = work->touchY;
     work->touchStart = GFL_HIDIsTouchPressed();
     work->touching = GFL_HIDGetTouchHeldPoint(&work->touchX, &work->touchY);
     if (work->touchStart == TRUE) {
-        DupFittingItemNode *best = NULL;
+        DressUpFittingItemNode *best = NULL;
         u32 bestDistance = 256;
-        DupFittingItemNode *node;
+        DressUpFittingItemNode *node;
 
-        for (node = DupFittingItemList_GetHead(work->wornList); node != NULL; node = DupFittingItemNode_GetNext(node)) {
-            u32 distance = DupFittingItemNode_GetDistanceSq(node, work->touchX, work->touchY);
+        for (node = DressUpFittingItemList_GetHead(work->wornList); node != NULL;
+             node = DressUpFittingItemNode_GetNext(node)) {
+            u32 distance = DressUpFittingItemNode_GetDistanceSq(node, work->touchX, work->touchY);
 
             if (bestDistance > distance) {
                 best = node;
@@ -2160,7 +2172,7 @@ static void DupFitting_UpdateConfirmTouch(DupFittingWork *work) {
         }
     }
     if (work->touching == TRUE && work->heldNode != NULL) {
-        DupFitting_RotateHeld(work);
+        DressUpFitting_RotateHeld(work);
     }
     if (work->touching == FALSE) {
         work->dragging = FALSE;
@@ -2168,26 +2180,26 @@ static void DupFitting_UpdateConfirmTouch(DupFittingWork *work) {
     }
 }
 
-static void DupFitting_RotateHeld(DupFittingWork *work) {
-    u16 pos = DupFittingItemNode_GetEquipPos(work->heldNode);
+static void DressUpFitting_RotateHeld(DressUpFittingWork *work) {
+    u16 pos = DressUpFittingItemNode_GetEquipPosition(work->heldNode);
     MusPokeDrawEquipPos *equip = MusPokeDraw_GetEquipPos(work->poke, pos);
-    DupFittingPoint *nodePos;
+    DressUpFittingPoint *nodePosition;
     u16 angle;
     s32 x;
     s32 y;
     fx32 fx;
     fx32 fy;
 
-    DupFittingItemNode_GetDraw(work->heldNode);
-    nodePos = DupFittingItemNode_GetPos(work->heldNode);
-    x = nodePos->x;
-    y = nodePos->y;
+    DressUpFittingItemNode_GetDraw(work->heldNode);
+    nodePosition = DressUpFittingItemNode_GetPosition(work->heldNode);
+    x = nodePosition->x;
+    y = nodePosition->y;
     fx = FX32_CONST((s32)(work->touchX - x));
     fy = FX32_CONST((s32)(work->touchY - y));
     angle = FX_Atan2Idx(fx, fy);
     if (work->dragging == TRUE) {
         s16 oldRotation = work->param->poke->equips[pos].rotation;
-        s16 rotation = oldRotation + (s16)(work->prevAngle - angle);
+        s16 rotation = oldRotation + (s16)(work->previousAngle - angle);
 
         if (rotation < -0xaaa) {
             rotation = -0xaaa;
@@ -2200,34 +2212,34 @@ static void DupFitting_RotateHeld(DupFittingWork *work) {
             work->rotateAccum = 0;
             GFL_SndSEPlay(SEQ_SE_MSCL_08);
         }
-        MusItemDraw_SetRotation(work->itemSys, DupFittingItemNode_GetDraw(work->heldNode),
+        MusItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode),
                                 equip->info.cellRotation + rotation);
         work->param->poke->equips[pos].rotation = rotation;
     }
-    work->prevAngle = angle;
+    work->previousAngle = angle;
     work->dragging = TRUE;
 }
 
-static void DupFitting_SaveWornItems(DupFittingWork *work) {
+static void DressUpFitting_SaveWornItems(DressUpFittingWork *work) {
     MusicalSaveEquip *saved = MusicalSave_GetEquips(work->param->save);
-    DupFittingItemNode *node;
+    DressUpFittingItemNode *node;
     u8 i = 0;
 
     MusicalSave_ClearEquips(work->param->save);
-    for (node = DupFittingItemList_GetHead(work->wornList); node != NULL && i < 8;
-         node = DupFittingItemNode_GetNext(node), i++) {
-        u16 pos = DupFittingItemNode_GetEquipPos(node);
+    for (node = DressUpFittingItemList_GetHead(work->wornList); node != NULL && i < 8;
+         node = DressUpFittingItemNode_GetNext(node), i++) {
+        u16 pos = DressUpFittingItemNode_GetEquipPosition(node);
 
         MusPokeDraw_GetEquipPos(work->poke, pos);
         saved[i].pos = pos;
-        saved[i].itemId = DupFittingItemNode_GetEntry(node)->itemId;
+        saved[i].itemId = DressUpFittingItemNode_GetEntry(node)->itemId;
         saved[i].rotation = work->param->poke->equips[pos].rotation;
-        work->param->poke->equips[pos].itemId = DupFittingItemNode_GetEntry(node)->itemId;
+        work->param->poke->equips[pos].itemId = DressUpFittingItemNode_GetEntry(node)->itemId;
         work->param->poke->equips[pos].slot = i;
     }
 }
 
-static void DupFitting_UpdateButtons(DupFittingWork *work) {
+static void DressUpFitting_UpdateButtons(DressUpFittingWork *work) {
     ClActorPos pos;
     u8 palette;
 
@@ -2251,12 +2263,12 @@ static void DupFitting_UpdateButtons(DupFittingWork *work) {
     GFL_BGSysQueueScrLoad(2);
 }
 
-static void DupFitting_StartDemo(DupFittingWork *work) {
+static void DressUpFitting_StartDemo(DressUpFittingWork *work) {
     u16 i;
 
     work->demo = TRUE;
     work->demoFrame = 0;
-    work->demoStage = DUP_FITTING_DEMO_SPIN;
+    work->demoStage = DRESS_UP_FITTING_DEMO_SPIN;
     i = 5;
     do {
         if (work->sorted[i]->used != TRUE) {
@@ -2272,59 +2284,60 @@ static void DupFitting_StartDemo(DupFittingWork *work) {
     } else {
         work->demoItem = i - 1;
     }
-    work->state = DUP_FITTING_STATE_DEMO;
+    work->state = DRESS_UP_FITTING_STATE_DEMO;
 }
 
-static void DupFitting_EndDemo(DupFittingWork *work) {
+static void DressUpFitting_EndDemo(DressUpFittingWork *work) {
     work->demo = FALSE;
-    work->state = DUP_FITTING_STATE_DRESS;
+    work->state = DRESS_UP_FITTING_STATE_DRESS;
     ClActor_SetVisible(work->hand, FALSE);
-    DupFitting_PrintPokeName(work);
+    DressUpFitting_PrintPokemonName(work);
 }
 
-static void DupFitting_UpdateDemo(DupFittingWork *work) {
+static void DressUpFitting_UpdateDemo(DressUpFittingWork *work) {
     switch (work->demoStage) {
-    case DUP_FITTING_DEMO_SPIN: {
+    case DRESS_UP_FITTING_DEMO_SPIN: {
         u8 item = work->demoItem;
 
-        DupFitting_DemoRotate(work, item * DUP_FITTING_RING_STEP, item * DUP_FITTING_RING_STEP, item * 15);
+        DressUpFitting_DemoRotate(work, item * DRESS_UP_FITTING_RING_STEP, item * DRESS_UP_FITTING_RING_STEP,
+                                  item * 15);
         break;
     }
-    case DUP_FITTING_DEMO_SPIN_WAIT:
-        DupFitting_DemoWait(work, 30);
+    case DRESS_UP_FITTING_DEMO_SPIN_WAIT:
+        DressUpFitting_DemoWait(work, 30);
         break;
-    case DUP_FITTING_DEMO_SPIN_BACK: {
+    case DRESS_UP_FITTING_DEMO_SPIN_BACK: {
         u8 item = work->demoItem;
-        u16 target = item * DUP_FITTING_RING_STEP;
+        u16 target = item * DRESS_UP_FITTING_RING_STEP;
 
-        DupFitting_DemoRotate(work, -target, -(item * DUP_FITTING_RING_STEP), item * 15);
+        DressUpFitting_DemoRotate(work, -target, -(item * DRESS_UP_FITTING_RING_STEP), item * 15);
         break;
     }
-    case DUP_FITTING_DEMO_SPIN_BACK_WAIT:
-        DupFitting_DemoWait(work, 30);
+    case DRESS_UP_FITTING_DEMO_SPIN_BACK_WAIT:
+        DressUpFitting_DemoWait(work, 30);
         break;
-    case DUP_FITTING_DEMO_DRAG_OUT: {
-        DupFittingPoint from = { 162, 120 };
-        DupFittingPoint to = { 192, 160 };
+    case DRESS_UP_FITTING_DEMO_DRAG_OUT: {
+        DressUpFittingPoint from = { 162, 120 };
+        DressUpFittingPoint to = { 192, 160 };
 
-        DupFitting_DemoMoveHand(work, &from, &to, 60);
+        DressUpFitting_DemoMoveHand(work, &from, &to, 60);
         break;
     }
-    case DUP_FITTING_DEMO_DRAG_OUT_WAIT:
-        DupFitting_DemoWait(work, 30);
+    case DRESS_UP_FITTING_DEMO_DRAG_OUT_WAIT:
+        DressUpFitting_DemoWait(work, 30);
         break;
-    case DUP_FITTING_DEMO_DRAG_BACK: {
-        DupFittingPoint from = { 192, 160 };
-        DupFittingPoint to = { 162, 120 };
+    case DRESS_UP_FITTING_DEMO_DRAG_BACK: {
+        DressUpFittingPoint from = { 192, 160 };
+        DressUpFittingPoint to = { 162, 120 };
 
-        DupFitting_DemoMoveHand(work, &from, &to, 60);
+        DressUpFitting_DemoMoveHand(work, &from, &to, 60);
         break;
     }
-    case DUP_FITTING_DEMO_DRAG_BACK_WAIT:
-        DupFitting_DemoWait(work, 30);
+    case DRESS_UP_FITTING_DEMO_DRAG_BACK_WAIT:
+        DressUpFitting_DemoWait(work, 30);
         break;
-    case DUP_FITTING_DEMO_END:
-        DupFitting_EndDemo(work);
+    case DRESS_UP_FITTING_DEMO_END:
+        DressUpFitting_EndDemo(work);
         return;
     }
     {
@@ -2334,10 +2347,10 @@ static void DupFitting_UpdateDemo(DupFittingWork *work) {
         pos.y = work->touchY;
         ClActor_SetSurfacePos(work->hand, &pos, CLACT_SURFACE_MAIN);
     }
-    DupFitting_UpdateDress(work);
+    DressUpFitting_UpdateDress(work);
 }
 
-static void DupFitting_DemoRotate(DupFittingWork *work, u16 target, s32 total, u16 frames) {
+static void DressUpFitting_DemoRotate(DressUpFittingWork *work, u16 target, s32 total, u16 frames) {
     s32 step;
     u16 angle;
 
@@ -2349,7 +2362,7 @@ static void DupFitting_DemoRotate(DupFittingWork *work, u16 target, s32 total, u
     work->touchX = FX_FX32_TO_F32(72 * FX_SinIdx(angle) + 128 * FX32_ONE);
     work->touchY = FX_FX32_TO_F32(48 * FX_CosIdx(angle) + 80 * FX32_ONE);
     work->angle -= (u16)step;
-    DupFitting_UpdateCarousel(work, work->angle, step, 72, 48);
+    DressUpFitting_UpdateCarousel(work, work->angle, step, 72, 48);
     work->demoFrame++;
     if (work->demoFrame > frames) {
         work->demoFrame = 0;
@@ -2357,7 +2370,7 @@ static void DupFitting_DemoRotate(DupFittingWork *work, u16 target, s32 total, u
     }
 }
 
-static void DupFitting_DemoWait(DupFittingWork *work, u16 frames) {
+static void DressUpFitting_DemoWait(DressUpFittingWork *work, u16 frames) {
     work->touching = FALSE;
     work->touchStart = FALSE;
     work->demoFrame++;
@@ -2368,8 +2381,8 @@ static void DupFitting_DemoWait(DupFittingWork *work, u16 frames) {
     }
 }
 
-static void DupFitting_DemoMoveHand(DupFittingWork *work, const DupFittingPoint *from, const DupFittingPoint *to,
-                                    u16 frames) {
+static void DressUpFitting_DemoMoveHand(DressUpFittingWork *work, const DressUpFittingPoint *from,
+                                        const DressUpFittingPoint *to, u16 frames) {
     s32 y;
 
     work->touching = TRUE;
@@ -2389,26 +2402,26 @@ static void DupFitting_DemoMoveHand(DupFittingWork *work, const DupFittingPoint 
     }
 }
 
-static void DupFitting_InitMessages(DupFittingWork *work) {
+static void DressUpFitting_InitMessages(DressUpFittingWork *work) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->dressMsg = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_DRESSING_ROOM, work->heapId);
-    work->itemMsg = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PROP_NAMES, work->heapId);
-    work->categoryMsg = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, work->heapId);
+    work->dressMessage = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_DRESSING_ROOM, work->heapId);
+    work->itemMessage = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PROP_NAMES, work->heapId);
+    work->categoryMessage = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, work->heapId);
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x1c0, 0x20, work->heapId);
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     LoadSysMsgBox(7, 0x80, 12, 0, work->heapId);
 }
 
-static void DupFitting_FreeMessages(DupFittingWork *work) {
+static void DressUpFitting_FreeMessages(DressUpFittingWork *work) {
     PrintQueue_Free(work->printQueue);
-    GFL_MsgDataFree(work->itemMsg);
-    GFL_MsgDataFree(work->categoryMsg);
-    GFL_MsgDataFree(work->dressMsg);
+    GFL_MsgDataFree(work->itemMessage);
+    GFL_MsgDataFree(work->categoryMessage);
+    GFL_MsgDataFree(work->dressMessage);
     GFL_FontFree(work->font);
 }
 
-static void DupFitting_PrintMessage(DupFittingWork *work, u32 messageId, WordSet *wordSet) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(work->dressMsg, messageId);
+static void DressUpFitting_PrintMessage(DressUpFittingWork *work, u32 messageId, WordSet *wordSet) {
+    StrBuf *str = GFL_MsgDataLoadStrbufNew(work->dressMessage, messageId);
 
     PrintQueue_Clear(work->printQueue);
     GFL_BitmapFill(BmpWin_GetBitmap(work->bmpWin), 15);
@@ -2425,39 +2438,39 @@ static void DupFitting_PrintMessage(DupFittingWork *work, u32 messageId, WordSet
     work->printing = TRUE;
 }
 
-static void DupFitting_PrintPokeName(DupFittingWork *work) {
+static void DressUpFitting_PrintPokemonName(DressUpFittingWork *work) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
 
     loadPokemonNicknameToStrbuf(wordSet, 0, work->param->poke->pkm);
-    DupFitting_PrintMessage(work, MusicalDressingRoom_Text_LetsDressUpProps, wordSet);
+    DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_LetsDressUpProps, wordSet);
     GFL_WordSetSystemFree(wordSet);
 }
 
-static void DupFitting_PrintItemName(DupFittingWork *work, DupFittingItemNode *node) {
-    MusItemData *items = MusItemDraw_GetItemData(work->itemSys);
-    DupFittingItemEntry *entry = DupFittingItemNode_GetEntry(node);
+static void DressUpFitting_PrintItemName(DressUpFittingWork *work, DressUpFittingItemNode *node) {
+    MusItemData *items = MusItemDraw_GetItemData(work->itemSystem);
+    DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(node);
     s32 category = MusItemData_GetCategory(items, entry->itemId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    StrBuf *itemName = GFL_MsgDataLoadStrbufNew(work->itemMsg, entry->itemId + MusicalPropNames_Text_PinkBarrette);
+    StrBuf *itemName = GFL_MsgDataLoadStrbufNew(work->itemMessage, entry->itemId + MusicalPropNames_Text_PinkBarrette);
     StrBuf *categoryName;
 
     category += MusicalInfoWords_Text_Ear;
-    categoryName = GFL_MsgDataLoadStrbufNew(work->categoryMsg, category);
+    categoryName = GFL_MsgDataLoadStrbufNew(work->categoryMessage, category);
     GFL_WordSetSetStrbuf(wordSet, 0, itemName, 0, 1, 2);
     GFL_WordSetSetStrbuf(wordSet, 1, categoryName, 0, 1, 2);
-    DupFitting_PrintMessage(work, MusicalDressingRoom_Text_PropLooksNice, wordSet);
+    DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_PropLooksNice, wordSet);
     GFL_StrBufFree(categoryName);
     GFL_StrBufFree(itemName);
     GFL_WordSetSystemFree(wordSet);
 }
 
-static void DupFitting_PrintCategory(DupFittingWork *work, s32 category) {
+static void DressUpFitting_PrintCategory(DressUpFittingWork *work, s32 category) {
     u32 messageId;
     WordSet *wordSet;
     StrBuf *name;
 
     if (category == DUP_FITTING_CATEGORY_ORIGINAL) {
-        DupFitting_PrintMessage(work, MusicalDressingRoom_Text_OrderPropsRestoredOriginal, NULL);
+        DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_OrderPropsRestoredOriginal, NULL);
         return;
     }
     messageId = 0;
@@ -2484,14 +2497,14 @@ static void DupFitting_PrintCategory(DupFittingWork *work, s32 category) {
         break;
     }
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    name = GFL_MsgDataLoadStrbufNew(work->categoryMsg, messageId);
+    name = GFL_MsgDataLoadStrbufNew(work->categoryMessage, messageId);
     GFL_WordSetSetStrbuf(wordSet, 0, name, 0, 1, 2);
-    DupFitting_PrintMessage(work, MusicalDressingRoom_Text_PropsLookNiceWere, wordSet);
+    DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_PropsLookNiceWere, wordSet);
     GFL_StrBufFree(name);
     GFL_WordSetSystemFree(wordSet);
 }
 
-static void DupFitting_InitSparkles(DupFittingWork *work) {
+static void DressUpFitting_InitSparkles(DressUpFittingWork *work) {
     ClActorSetup sparkle;
     ClActorSetup setup;
     u8 i;
@@ -2525,7 +2538,7 @@ static void DupFitting_InitSparkles(DupFittingWork *work) {
     ClActor_SetAutoAnim(work->touchEffect, TRUE);
 }
 
-static void DupFitting_FreeSparkles(DupFittingWork *work) {
+static void DressUpFitting_FreeSparkles(DressUpFittingWork *work) {
     u8 i;
 
     for (i = 0; i < 8; i++) {
@@ -2535,7 +2548,7 @@ static void DupFitting_FreeSparkles(DupFittingWork *work) {
     ClActor_Delete(work->okMark);
 }
 
-static void DupFitting_UpdateSparkles(DupFittingWork *work) {
+static void DressUpFitting_UpdateSparkles(DressUpFittingWork *work) {
     ClActorPos pos;
     u8 i;
 
@@ -2564,7 +2577,7 @@ static void DupFitting_UpdateSparkles(DupFittingWork *work) {
     }
 }
 
-static void DupFitting_ShowTouchEffect(DupFittingWork *work) {
+static void DressUpFitting_ShowTouchEffect(DressUpFittingWork *work) {
     ClActorPos pos;
 
     pos.x = work->touchX;
@@ -2574,5 +2587,5 @@ static void DupFitting_ShowTouchEffect(DupFittingWork *work) {
     ClActor_SetSurfacePos(work->touchEffect, &pos, CLACT_SURFACE_MAIN);
 }
 
-static void DupFitting_Trace(DupFittingWork *work, u8 id) {
+static void DressUpFitting_Trace(DressUpFittingWork *work, u8 id) {
 }

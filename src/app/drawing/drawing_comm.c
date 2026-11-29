@@ -24,8 +24,8 @@ static void DrawingComm_RecvParentEnd(int netId, int size, const void *data, voi
 static void DrawingComm_SendPicture(DrawingWork *wk, int index, NetHandle *handle);
 static void *DrawingComm_GetPictureRecvBuffer(int netId, void *work, int size);
 
-// The commands from DRAWING_NET_CMD_BASE
-static const NetCommand sDrawingCommands[DRAWING_NET_CMD_COUNT] = {
+// The commands from DRAWING_NET_COMMAND_BASE
+static const NetCommand sDrawingCommands[DRAWING_NET_COMMAND_COUNT] = {
     { DrawingComm_RecvPicture, DrawingComm_GetPictureRecvBuffer },
     { DrawingComm_RecvTouch, NULL },
     { DrawingComm_RecvAllTouch, NULL },
@@ -37,7 +37,7 @@ static const NetCommand sDrawingCommands[DRAWING_NET_CMD_COUNT] = {
 };
 
 void DrawingComm_AddCommands(DrawingWork *wk) {
-    NetCommand_AddTable(DRAWING_NET_CMD_BASE, sDrawingCommands, DRAWING_NET_CMD_COUNT, wk);
+    NetCommand_AddTable(DRAWING_NET_COMMAND_BASE, sDrawingCommands, DRAWING_NET_COMMAND_COUNT, wk);
 }
 
 static void DrawingComm_RecvPicture(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -59,7 +59,7 @@ static void DrawingComm_RecvPicture(int netId, int size, const void *data, void 
             wk->sendChunk++;
             DrawingComm_SendPicture(wk, wk->sendChunk, handle);
         } else {
-            Drawing_RequestSend(wk, DRAWING_NET_CMD_PICTURE_END, 0);
+            Drawing_RequestSend(wk, DRAWING_NET_COMMAND_PICTURE_END, 0);
         }
     }
 }
@@ -87,9 +87,9 @@ static void DrawingComm_RecvAllTouch(int netId, int size, const void *data, void
 static void DrawingComm_RecvPictureEnd(int netId, int size, const void *data, void *work, NetHandle *handle) {
     DrawingWork *wk = work;
 
-    Drawing_SetStatus(wk, DRAWING_SEQ_NEWCOMER_END, 0);
+    Drawing_SetStatus(wk, DRAWING_SEQUENCE_NEWCOMER_END, 0);
     MIi_CpuClearFast(0, wk->picture, DRAWING_PICTURE_SIZE);
-    wk->shareNum = UnionApp_CountJoined(wk->param->app);
+    wk->shareNumber = UnionApp_CountJoined(wk->param->app);
     wk->shareBit = UnionApp_GetJoined(wk->param->app);
     wk->banFlag = DRAWING_BAN_NONE;
 }
@@ -106,11 +106,11 @@ static void DrawingComm_RecvSignal(int netId, int size, const void *data, void *
             wk->signal.type = signal->type;
             wk->signal.ok = signal->ok;
             wk->signal.netId = netId;
-            wk->signal.count = wk->shareNum;
+            wk->signal.count = wk->shareNumber;
             switch (signal->type) {
             case DRAWING_SIGNAL_LEAVE_REQUEST:
-                if (wk->shareNum != UnionApp_CountJoined(wk->param->app) ||
-                    wk->shareNum != MATH_CountPopulation(UnionApp_GetJoined(wk->param->app))) {
+                if (wk->shareNumber != UnionApp_CountJoined(wk->param->app) ||
+                    wk->shareNumber != MATH_CountPopulation(UnionApp_GetJoined(wk->param->app))) {
                     wk->signal.ok = FALSE;
                 } else {
                     wk->signal.ok = TRUE;
@@ -120,7 +120,7 @@ static void DrawingComm_RecvSignal(int netId, int size, const void *data, void *
             case DRAWING_SIGNAL_LEAVE:
                 break;
             }
-            Drawing_RequestSend(wk, DRAWING_NET_CMD_SIGNAL, 0);
+            Drawing_RequestSend(wk, DRAWING_NET_COMMAND_SIGNAL, 0);
         }
     } else {
         switch (signal->type) {
@@ -129,10 +129,10 @@ static void DrawingComm_RecvSignal(int netId, int size, const void *data, void *
 
             if (id == NetSystem_GetNetId()) {
                 if (!signal->ok) {
-                    Drawing_SetStatus(wk, DRAWING_SEQ_END_REFUSED, id);
+                    Drawing_SetStatus(wk, DRAWING_SEQUENCE_END_REFUSED, id);
                 } else {
                     wk->signalCount = signal->count;
-                    Drawing_SetStatus(wk, DRAWING_SEQ_END_OK, signal->netId);
+                    Drawing_SetStatus(wk, DRAWING_SEQUENCE_END_OK, signal->netId);
                     wk->leaving = TRUE;
                 }
             }
@@ -140,7 +140,7 @@ static void DrawingComm_RecvSignal(int netId, int size, const void *data, void *
         }
         case DRAWING_SIGNAL_LEAVE:
             if (!wk->leaving) {
-                Drawing_SetStatus(wk, DRAWING_SEQ_MEMBER_LEFT, signal->netId);
+                Drawing_SetStatus(wk, DRAWING_SEQUENCE_MEMBER_LEFT, signal->netId);
             }
             break;
         }
@@ -160,9 +160,9 @@ static void DrawingComm_RecvNewcomer(int netId, int size, const void *data, void
     const u8 *id = data;
 
     if (!wk->parentEnded) {
-        Drawing_SetStatus(wk, DRAWING_SEQ_NEWCOMER, *id);
+        Drawing_SetStatus(wk, DRAWING_SEQUENCE_NEWCOMER, *id);
         // The parent starts sending the picture
-        if (NetSystem_GetNetId() == 0 && wk->procSeq == DRAWING_PROC_SEQ_MAIN) {
+        if (NetSystem_GetNetId() == 0 && wk->procSequence == DRAWING_PROC_SEQUENCE_MAIN) {
             wk->sendChunk = 0;
             DrawingComm_SendPicture(wk, 0, handle);
         }
@@ -174,7 +174,7 @@ static void DrawingComm_RecvParentEnd(int netId, int size, const void *data, voi
 
     wk->parentEnded = TRUE;
     if (NetSystem_GetNetId() != 0) {
-        Drawing_SetStatus(wk, DRAWING_SEQ_PARENT_END_MSG, 0);
+        Drawing_SetStatus(wk, DRAWING_SEQUENCE_PARENT_END_MESSAGE, 0);
     }
 }
 
@@ -195,7 +195,7 @@ static void DrawingComm_SendPicture(DrawingWork *wk, int index, NetHandle *handl
     wk->sendChunkData.checksum = checksum;
     wk->sendChunkData.index = index;
     joined = UnionApp_GetJoined(wk->param->app);
-    NetCommand_SendHuge(NetHandle_Get(GFL_NET_NETID_SERVER), joined, DRAWING_NET_CMD_PICTURE,
+    NetCommand_SendHuge(NetHandle_Get(GFL_NET_NETID_SERVER), joined, DRAWING_NET_COMMAND_PICTURE,
                         sizeof(DrawingPictureChunk), &wk->sendChunkData);
 }
 

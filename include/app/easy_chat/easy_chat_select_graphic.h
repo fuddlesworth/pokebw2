@@ -7,12 +7,12 @@
 
 // pms_select_graphic.c: the BGs and cell actors of the phrase select of overlay 185. The names are ours
 
-typedef struct PMSSelectGraphic PMSSelectGraphic;
+typedef struct EasyChatSelectGraphic EasyChatSelectGraphic;
 
-PMSSelectGraphic *PMSSelectGraphic_Create(u32 layout, HeapID heapId);
-void PMSSelectGraphic_Delete(PMSSelectGraphic *graphic);
+EasyChatSelectGraphic *EasyChatSelectGraphic_Create(u32 layout, HeapID heapId);
+void EasyChatSelectGraphic_Delete(EasyChatSelectGraphic *graphic);
 // Called every frame
-void PMSSelectGraphic_Main(PMSSelectGraphic *graphic);
-CellActorUnit *PMSSelectGraphic_GetClActUnit(PMSSelectGraphic *graphic);
+void EasyChatSelectGraphic_Main(EasyChatSelectGraphic *graphic);
+CellActorUnit *EasyChatSelectGraphic_GetCellActorUnit(EasyChatSelectGraphic *graphic);
 
 #endif // POKEBW2_APP_EASY_CHAT_EASY_CHAT_SELECT_GRAPHIC_H

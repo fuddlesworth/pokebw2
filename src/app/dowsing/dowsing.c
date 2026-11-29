@@ -82,9 +82,9 @@ enum {
 
 // The fade commands
 enum {
-    FADE_CMD_NONE,
-    FADE_CMD_IN,
-    FADE_CMD_OUT,
+    FADE_COMMAND_NONE,
+    FADE_COMMAND_IN,
+    FADE_COMMAND_OUT,
 };
 
 // The states of the exit button
@@ -150,12 +150,12 @@ struct DowsingWork {
     // The signal of each tile around the player, MAP_WIDTH wide
     u8 *signalMap;
     // The signal before this frame's and this frame's
-    s32 prevSignal;
+    s32 previousSignal;
     s32 signal;
     // The signal the icons show
     s32 shownSignal;
     // The hit that this frame's signal comes from and the one of the frame before
-    DowsingHit prevHit;
+    DowsingHit previousHit;
     DowsingHit hit;
     // Where the player was when the signal was last found
     s32 lastX;
@@ -172,7 +172,7 @@ struct DowsingWork {
     TCBManager *tcbManager;
     void *tcbMemory;
     PaletteFade *paletteFade;
-    u32 fadeCmd;
+    u32 fadeCommand;
     u32 fadeState;
     // Whether the search starts again, and whether it is the first since the screen opened
     BOOL searchRestart;
@@ -191,7 +191,7 @@ typedef struct {
     u8 file;
     u8 cellFile;
     u8 animFile;
-} DowsingIconRes;
+} DowsingIconResource;
 
 static DowsingSearch *DowsingSearch_Create(HeapID heapId, EventWork *eventWork);
 static void DowsingSearch_Free(DowsingSearch *search);
@@ -215,7 +215,7 @@ static void Dowsing_UpdateFade(DowsingWork *work);
 // The Hidden Grotto's entrance, as if it were a hidden item of the grotto's own zone
 static const HiddenItem sHiddenGrottoItem = { 0, 0, 0, ZONE_HIDDEN_GROTTO, 15, 12 };
 
-static const DowsingIconRes sIconRes[ICON_COUNT] = {
+static const DowsingIconResource sIconResource[ICON_COUNT] = {
     { 3, 4, 8 },
     { 3, 4, 8 },
     { 11, 5, 9 },
@@ -339,10 +339,10 @@ DowsingWork *Dowsing_Create(HeapID heapId, HeapID subscreenHeapId, FieldSubscree
     work->frame = 0;
     work->active = TRUE;
     Dowsing_InitFade(work);
-    work->prevSignal = 10;
+    work->previousSignal = 10;
     work->signal = SIGNAL_NONE;
     work->shownSignal = 10;
-    work->prevHit.type = HIT_NONE;
+    work->previousHit.type = HIT_NONE;
     work->hit.type = HIT_NONE;
     work->lastX = 0;
     work->lastY = 0;
@@ -382,9 +382,9 @@ static inline BOOL Dowsing_HitMoved(DowsingWork *work) {
     u32 newZ;
     u32 newX;
     BOOL changed = FALSE;
-    if (work->prevHit.type == HIT_HIDDEN_ITEM) {
-        oldX = work->prevHit.item->x;
-        oldZ = work->prevHit.item->z;
+    if (work->previousHit.type == HIT_HIDDEN_ITEM) {
+        oldX = work->previousHit.item->x;
+        oldZ = work->previousHit.item->z;
     } else {
         return TRUE;
     }
@@ -392,7 +392,7 @@ static inline BOOL Dowsing_HitMoved(DowsingWork *work) {
         newX = work->hit.item->x;
         newZ = work->hit.item->z;
     }
-    if ((oldX != newX || oldZ != newZ) && work->prevSignal != work->signal) {
+    if ((oldX != newX || oldZ != newZ) && work->previousSignal != work->signal) {
         changed = TRUE;
     }
     return changed;
@@ -420,19 +420,19 @@ void Dowsing_Update(DowsingWork *work, BOOL active) {
 
     work->active = active;
     if (active) {
-        work->fadeCmd = FADE_CMD_IN;
+        work->fadeCommand = FADE_COMMAND_IN;
     } else {
-        work->fadeCmd = FADE_CMD_OUT;
+        work->fadeCommand = FADE_COMMAND_OUT;
     }
     InfoWin_Update();
     if (!active) {
         return;
     }
 
-    work->prevSignal = work->signal;
-    work->prevHit.type = work->hit.type;
-    if (work->prevHit.type == HIT_HIDDEN_ITEM) {
-        work->prevHit.item = work->hit.item;
+    work->previousSignal = work->signal;
+    work->previousHit.type = work->hit.type;
+    if (work->previousHit.type == HIT_HIDDEN_ITEM) {
+        work->previousHit.item = work->hit.item;
     }
 
     gsys = Field_GetGameSystem(work->field);
@@ -471,11 +471,11 @@ void Dowsing_Update(DowsingWork *work, BOOL active) {
 
     for (i = 0; i < count; i++) {
         if (i == 0) {
-            if (work->prevHit.type != HIT_NONE) {
-                if (DowsingSearch_IsHere(work->search, &work->prevHit)) {
-                    hit.type = work->prevHit.type;
+            if (work->previousHit.type != HIT_NONE) {
+                if (DowsingSearch_IsHere(work->search, &work->previousHit)) {
+                    hit.type = work->previousHit.type;
                     if (hit.type == HIT_HIDDEN_ITEM) {
-                        hit.item = work->prevHit.item;
+                        hit.item = work->previousHit.item;
                     }
                 } else {
                     work->searchRestart = TRUE;
@@ -573,7 +573,7 @@ void Dowsing_Update(DowsingWork *work, BOOL active) {
             }
         }
 
-        if (quiet && work->prevSignal != work->signal) {
+        if (quiet && work->previousSignal != work->signal) {
             GFL_SndSEPlay(SEQ_SE_FLD_122);
         }
     }
@@ -678,7 +678,7 @@ static void Dowsing_InitIcons(DowsingWork *work) {
             work->icons[i].chars = work->icons[ICON_RING].chars;
             work->icons[i].cellAnims = work->icons[ICON_RING].cellAnims;
         } else {
-            const DowsingIconRes *res = &sIconRes[i];
+            const DowsingIconResource *res = &sIconResource[i];
             work->icons[i].chars = ClActSys_LoadChars(arc, res->file, FALSE, 1, work->heapId);
             work->icons[i].cellAnims = ClActSys_LoadCellAnims(arc, res->cellFile, res->animFile, work->heapId);
         }
@@ -817,7 +817,7 @@ static void Dowsing_InitFade(DowsingWork *work) {
     PaletteFade_AllocBuffer(work->paletteFade, 3, 0x80, work->heapId);
     PaletteFade_LoadFromVRAM(work->paletteFade, 1, 0, 0x60);
     PaletteFade_LoadFromVRAM(work->paletteFade, 3, 0, 0x80);
-    work->fadeCmd = FADE_CMD_NONE;
+    work->fadeCommand = FADE_COMMAND_NONE;
     work->fadeState = 0;
 }
 
@@ -835,12 +835,12 @@ static void Dowsing_UpdateFade(DowsingWork *work) {
     u16 mask2;
 
     GFL_TCBMgrUpdate(work->tcbManager);
-    if (work->fadeCmd == FADE_CMD_NONE || PaletteFade_GetActiveMask(work->paletteFade) != 0) {
+    if (work->fadeCommand == FADE_COMMAND_NONE || PaletteFade_GetActiveMask(work->paletteFade) != 0) {
         return;
     }
 
-    switch (work->fadeCmd) {
-    case FADE_CMD_IN:
+    switch (work->fadeCommand) {
+    case FADE_COMMAND_IN:
         if (work->fadeState != 0) {
             mask = 0;
             for (i = 0; i < 3; i++) {
@@ -858,7 +858,7 @@ static void Dowsing_UpdateFade(DowsingWork *work) {
             }
         }
         break;
-    case FADE_CMD_OUT:
+    case FADE_COMMAND_OUT:
         if (work->fadeState != 1) {
             mask = 0;
             for (i = 0; i < 3; i++) {
@@ -877,5 +877,5 @@ static void Dowsing_UpdateFade(DowsingWork *work) {
         }
         break;
     }
-    work->fadeCmd = FADE_CMD_NONE;
+    work->fadeCommand = FADE_COMMAND_NONE;
 }

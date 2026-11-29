@@ -19,15 +19,15 @@ typedef struct UIScene UIScene;
 // The next step that ends the scene
 #define UI_SCENE_END 0xfffe
 
-typedef BOOL (*UISceneFunc)(UIScene *scene, void *param);
+typedef BOOL (*UISceneFunction)(UIScene *scene, void *param);
 typedef void (*UISceneHook)(UIScene *scene, void *param);
 
 typedef struct {
-    UISceneFunc begin;
+    UISceneFunction begin;
     UISceneHook enter;
-    UISceneFunc run;
+    UISceneFunction run;
     UISceneHook leave;
-    UISceneFunc end;
+    UISceneFunction end;
 } UISceneStep;
 
 struct UIScene {

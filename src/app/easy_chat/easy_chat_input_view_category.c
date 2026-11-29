@@ -29,9 +29,9 @@
 // ours, guessed
 
 // The message file of the groups' names
-#define PMSIV_CATEGORY_MSG_FILE TEXT_BANK_PMS_CATEGORIES
+#define EASY_CHAT_INPUT_VIEW_CATEGORY_MESSAGE_FILE TEXT_BANK_PMS_CATEGORIES
 // The name shown for a group with no word unlocked
-#define PMSIV_CATEGORY_MSG_EMPTY 13
+#define EASY_CHAT_INPUT_VIEW_CATEGORY_MESSAGE_EMPTY 13
 
 // The cursor's animations
 enum {
@@ -43,7 +43,7 @@ enum {
 };
 
 // How many results the list shows
-#define PMSIV_CATEGORY_RESULT_MAX 22
+#define EASY_CHAT_INPUT_VIEW_CATEGORY_RESULT_MAX 22
 
 struct PMSIVCategory {
     PMSInputView *vwk;
@@ -54,33 +54,34 @@ struct PMSIVCategory {
     int seq;
     // Zeroed in Create, never read
     u32 padding14;
-    PMSIVToolBlendWork blend;
-    PMSIVToolScrollWork scroll;
+    EasyChatInputViewToolBlendWork blend;
+    EasyChatInputViewToolScrollWork scroll;
     CellActor *cursor;
     // Whether the cursor was shown before its animation of a category chosen
     BOOL cursorVisible;
     int *keyMode;
-    BmpWin *groupWin[PMSI_CATEGORY_COUNT];
-    BmpWin *initialWin;
-    BmpWin *searchWin;
-    BmpWin *resultWin;
+    BmpWin *groupWindow[EASY_CHAT_INPUT_CATEGORY_COUNT];
+    BmpWin *initialWindow;
+    BmpWin *searchWindow;
+    BmpWin *resultWindow;
     PrintWindow resultPrint;
 };
 
-static u32 PMSIVCategory_SetupGroupWindow(PMSIVCategory *wk, u32 charPos);
-static u32 PMSIVCategory_SetupInitialWindow(PMSIVCategory *wk, u32 charPos);
-static u32 PMSIVCategory_SetupSearchWindow(PMSIVCategory *wk, u32 charPos);
-static void PMSIVCategory_SetupResultWindow(PMSIVCategory *wk);
-static void PMSIVCategory_SetupActor(PMSIVCategory *wk);
-static void PMSIVCategory_HideResultList(PMSIVCategory *wk);
-static void PMSIVCategory_ShowResultList(PMSIVCategory *wk, u32 count);
+static u32 EasyChatInputViewCategory_SetupGroupWindow(PMSIVCategory *wk, u32 charPos);
+static u32 EasyChatInputViewCategory_SetupInitialWindow(PMSIVCategory *wk, u32 charPos);
+static u32 EasyChatInputViewCategory_SetupSearchWindow(PMSIVCategory *wk, u32 charPos);
+static void EasyChatInputViewCategory_SetupResultWindow(PMSIVCategory *wk);
+static void EasyChatInputViewCategory_SetupActor(PMSIVCategory *wk);
+static void EasyChatInputViewCategory_HideResultList(PMSIVCategory *wk);
+static void EasyChatInputViewCategory_ShowResultList(PMSIVCategory *wk, u32 count);
 
-const u32 PMSIV_CATEGORY_UNK_7198[3] = { 0x1f, 0x3f, 0x3f };
+const u32 EASY_CHAT_INPUT_VIEW_CATEGORY_UNK_7198[3] = { 0x1f, 0x3f, 0x3f };
 
 // The message of each group's name
-static const u8 sPMSIVCategoryGroupMsgs[PMSI_CATEGORY_COUNT] = { 0, 1, 2, 3, 11, 5, 12, 6, 7, 8, 10, 9 };
+static const u8 sEasyChatInputViewCategoryGroupMsgs[EASY_CHAT_INPUT_CATEGORY_COUNT] = { 0,  1, 2, 3, 11, 5,
+                                                                                        12, 6, 7, 8, 10, 9 };
 
-PMSIVCategory *PMSIVCategory_Create(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
+PMSIVCategory *EasyChatInputViewCategory_Create(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
     PMSIVCategory *wk = GFL_HeapAllocate(HEAPID_PMS_INPUT, sizeof(PMSIVCategory), FALSE, "pmsiv_category.c", 222);
 
     wk->vwk = vwk;
@@ -90,45 +91,45 @@ PMSIVCategory *PMSIVCategory_Create(PMSInputView *vwk, const PMSInputWork *mwk, 
     wk->padding14 = 0;
     wk->cursor = NULL;
     wk->cursorVisible = FALSE;
-    wk->keyMode = PMSInput_GetKeyModePtr(mwk);
+    wk->keyMode = EasyChatInput_GetKeyModePtr(mwk);
     return wk;
 }
 
-void PMSIVCategory_Delete(PMSIVCategory *wk) {
+void EasyChatInputViewCategory_Delete(PMSIVCategory *wk) {
     u8 i;
 
     if (wk->cursor) {
         ClActor_Delete(wk->cursor);
     }
-    for (i = 0; i < PMSI_CATEGORY_COUNT; i++) {
-        if (wk->groupWin[i]) {
-            BmpWin_Free(wk->groupWin[i]);
+    for (i = 0; i < EASY_CHAT_INPUT_CATEGORY_COUNT; i++) {
+        if (wk->groupWindow[i]) {
+            BmpWin_Free(wk->groupWindow[i]);
         }
     }
-    if (wk->initialWin) {
-        BmpWin_Free(wk->initialWin);
+    if (wk->initialWindow) {
+        BmpWin_Free(wk->initialWindow);
     }
-    if (wk->searchWin) {
-        BmpWin_Free(wk->searchWin);
+    if (wk->searchWindow) {
+        BmpWin_Free(wk->searchWindow);
     }
-    if (wk->resultWin) {
-        BmpWin_Free(wk->resultWin);
+    if (wk->resultWindow) {
+        BmpWin_Free(wk->resultWindow);
     }
     GFL_HeapFree(wk);
 }
 
-void PMSIVCategory_SetupGraphicDatas(PMSIVCategory *wk, ArcTool *arc) {
+void EasyChatInputViewCategory_SetupGraphicDatas(PMSIVCategory *wk, ArcTool *arc) {
     u32 charPos;
 
     loadBGScrToVramByFileNoReserveNegAlign(arc, 27, 1, 0, 0, FALSE, HEAPID_PMS_INPUT);
     charPos = GFL_BGSysLoadArcNCGRStatic(arc, 15, 1, 0, 0, FALSE, HEAPID_PMS_INPUT);
-    charPos = PMSIVCategory_SetupGroupWindow(wk, charPos / 0x20);
-    charPos = PMSIVCategory_SetupInitialWindow(wk, charPos);
-    charPos = PMSIVCategory_SetupSearchWindow(wk, charPos);
-    PMSIVCategory_SetupResultWindow(wk);
+    charPos = EasyChatInputViewCategory_SetupGroupWindow(wk, charPos / 0x20);
+    charPos = EasyChatInputViewCategory_SetupInitialWindow(wk, charPos);
+    charPos = EasyChatInputViewCategory_SetupSearchWindow(wk, charPos);
+    EasyChatInputViewCategory_SetupResultWindow(wk);
     GFL_BGSysMoveBG(1, BG_MOVE_SET_X, -4);
     GFL_BGSysMoveBG(1, BG_MOVE_SET_Y, 16);
-    PMSIVCategory_SetupActor(wk);
+    EasyChatInputViewCategory_SetupActor(wk);
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1, -10);
     G2_SetWnd0InsidePlane(GX_PLANEMASK_ALL, TRUE);
     G2_SetWndOutsidePlane(GX_PLANEMASK_ALL & ~GX_PLANEMASK_BG1, TRUE);
@@ -137,18 +138,19 @@ void PMSIVCategory_SetupGraphicDatas(PMSIVCategory *wk, ArcTool *arc) {
     GFL_BGSysLoadScr(1);
 }
 
-static u32 PMSIVCategory_SetupGroupWindow(PMSIVCategory *wk, u32 charPos) {
+static u32 EasyChatInputViewCategory_SetupGroupWindow(PMSIVCategory *wk, u32 charPos) {
     int i;
     int x, y;
     MsgData *msgData;
     Font *font;
 
-    font = PMSIView_GetFont(wk->vwk);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PMSIV_CATEGORY_MSG_FILE, HEAPID_PMS_INPUT);
+    font = EasyChatInputView_GetFont(wk->vwk);
+    msgData =
+        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_CATEGORY_MESSAGE_FILE, HEAPID_PMS_INPUT);
     x = 1;
     y = 9;
 
-    for (i = 0; i < PMSI_CATEGORY_COUNT; i++) {
+    for (i = 0; i < EASY_CHAT_INPUT_CATEGORY_COUNT; i++) {
         BmpWin *win;
         StrBuf *str;
         u32 width;
@@ -157,11 +159,11 @@ static u32 PMSIVCategory_SetupGroupWindow(PMSIVCategory *wk, u32 charPos) {
             x = 1;
             y += 3;
         }
-        if (PMSIData_GetCategoryWordCount(wk->dwk, i)) {
-            str = GFL_MsgDataLoadStrbufNew(msgData, sPMSIVCategoryGroupMsgs[i]);
+        if (EasyChatInputData_GetCategoryWordCount(wk->dwk, i)) {
+            str = GFL_MsgDataLoadStrbufNew(msgData, sEasyChatInputViewCategoryGroupMsgs[i]);
             GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
         } else {
-            str = GFL_MsgDataLoadStrbufNew(msgData, PMSIV_CATEGORY_MSG_EMPTY);
+            str = GFL_MsgDataLoadStrbufNew(msgData, EASY_CHAT_INPUT_VIEW_CATEGORY_MESSAGE_EMPTY);
             GFL_TextRndUpdateColorIndexLUT(3, 4, 15);
         }
         win = BmpWin_CreateDynamic(1, x, y, 9, 2, 12, TRUE);
@@ -171,7 +173,7 @@ static u32 PMSIVCategory_SetupGroupWindow(PMSIVCategory *wk, u32 charPos) {
         BmpWin_FlushMap(win);
         BmpWin_FlushChar(win);
         GFL_StrBufFree(str);
-        wk->groupWin[i] = win;
+        wk->groupWindow[i] = win;
         charPos += 9 * 2;
         x += 10;
     }
@@ -179,60 +181,60 @@ static u32 PMSIVCategory_SetupGroupWindow(PMSIVCategory *wk, u32 charPos) {
     return charPos;
 }
 
-static u32 PMSIVCategory_SetupInitialWindow(PMSIVCategory *wk, u32 charPos) {
+static u32 EasyChatInputViewCategory_SetupInitialWindow(PMSIVCategory *wk, u32 charPos) {
     u32 count;
-    Font *font = PMSIView_GetFont(wk->vwk);
+    Font *font = EasyChatInputView_GetFont(wk->vwk);
     BmpWin *win = BmpWin_CreateDynamic(1, 1, 8, 30, 14, 12, TRUE);
     StrBuf *str = GFL_StrBufCreate(4, HEAPID_PMS_INPUT);
     u32 i;
     u32 x, y;
 
     GFL_BitmapFill(BmpWin_GetBitmap(win), 15);
-    count = PMSIInitial_GetCount();
+    count = EasyChatInputInitial_GetCount();
     for (i = 0; i < count; i++) {
-        PMSIInitial_GetString(i, str);
-        PMSIInitial_GetPos(i, &x, &y);
+        EasyChatInputInitial_GetString(i, str);
+        EasyChatInputInitial_GetPosition(i, &x, &y);
         GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
         GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(win), x + 5, y, str, font);
     }
     BmpWin_FlushChar(win);
     GFL_StrBufFree(str);
-    wk->initialWin = win;
+    wk->initialWindow = win;
     return charPos + 30 * 14;
 }
 
-static u32 PMSIVCategory_SetupSearchWindow(PMSIVCategory *wk, u32 charPos) {
+static u32 EasyChatInputViewCategory_SetupSearchWindow(PMSIVCategory *wk, u32 charPos) {
     BmpWin *win = BmpWin_CreateDynamic(1, 10, 3, 11, 2, 12, TRUE);
 
     GFL_BitmapFill(BmpWin_GetBitmap(win), 1);
     BmpWin_FlushChar(win);
-    wk->searchWin = win;
+    wk->searchWindow = win;
     return charPos + 11 * 2;
 }
 
-static void PMSIVCategory_SetupResultWindow(PMSIVCategory *wk) {
+static void EasyChatInputViewCategory_SetupResultWindow(PMSIVCategory *wk) {
     BmpWin *win = BmpWin_CreateDynamic(6, 1, 1, 30, 22, 0, TRUE);
 
     BmpWin_FlushMap(win);
     GFL_BGSysLoadScr(6);
     GFL_BGSysMoveBG(6, BG_MOVE_SET_Y, -192);
-    wk->resultWin = win;
+    wk->resultWindow = win;
 }
 
-static void PMSIVCategory_SetupActor(PMSIVCategory *wk) {
-    PMSIVObjRes res;
+static void EasyChatInputViewCategory_SetupActor(PMSIVCategory *wk) {
+    EasyChatInputViewObjResource res;
 
-    PMSIView_GetObjRes(wk->vwk, &res, 0, 0);
-    wk->cursor = PMSIView_AddActor(wk->vwk, &res, 48, 64, 3, NNS_G2D_VRAM_TYPE_2DMAIN);
+    EasyChatInputView_GetObjResource(wk->vwk, &res, 0, 0);
+    wk->cursor = EasyChatInputView_AddActor(wk->vwk, &res, 48, 64, 3, NNS_G2D_VRAM_TYPE_2DMAIN);
     ClActor_SetSequence(wk->cursor, CURSOR_ANIM_GROUP);
     ClActor_SetVisible(wk->cursor, FALSE);
 }
 
-void PMSIVCategory_VisibleCursor(PMSIVCategory *wk, BOOL visible) {
+void EasyChatInputViewCategory_VisibleCursor(PMSIVCategory *wk, BOOL visible) {
     if (visible) {
         if (*wk->keyMode == KEY_MODE_KEY) {
             ClActor_SetVisible(wk->cursor, TRUE);
-            if (PMSInput_GetCategoryMode(wk->mwk) == PMSI_CATEGORY_MODE_GROUP) {
+            if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
                 ClActor_SetSequence(wk->cursor, CURSOR_ANIM_GROUP);
             } else {
                 ClActor_SetSequence(wk->cursor, CURSOR_ANIM_INITIAL);
@@ -245,41 +247,42 @@ void PMSIVCategory_VisibleCursor(PMSIVCategory *wk, BOOL visible) {
     }
 }
 
-void PMSIVCategory_MoveCursor(PMSIVCategory *wk, u32 pos) {
-    ClActorPos actPos = PMSIV_CURSOR_HIDE_POS;
+void EasyChatInputViewCategory_MoveCursor(PMSIVCategory *wk, u32 pos) {
+    ClActorPos actPos = EASY_CHAT_INPUT_VIEW_CURSOR_HIDE_POSITION;
     u32 anim;
 
-    if (PMSInput_GetCategoryMode(wk->mwk) == PMSI_CATEGORY_MODE_GROUP && pos != PMSIV_CATEGORY_POS_BACK) {
+    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP &&
+        pos != EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BACK) {
         actPos.x = (pos % 3) * 80 + 48;
         actPos.y = (pos / 3) * 24 + 64;
         anim = CURSOR_ANIM_GROUP;
     } else {
-        PMSIVMenu *menu = PMSIView_GetMenu(wk->vwk);
+        PMSIVMenu *menu = EasyChatInputView_GetMenu(wk->vwk);
 
         anim = CURSOR_ANIM_BUTTON;
-        if (pos == PMSIV_CATEGORY_POS_BUTTON_0) {
+        if (pos == EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BUTTON_0) {
             if (*wk->keyMode == KEY_MODE_KEY) {
-                PMSIVMenu_SetCursor(menu, PMSIV_SEARCH_SLOT_SUBMIT, TRUE);
+                EasyChatInputViewMenu_SetCursor(menu, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT, TRUE);
             } else {
-                PMSIVMenu_SetCursor(menu, 0, FALSE);
+                EasyChatInputViewMenu_SetCursor(menu, 0, FALSE);
             }
-        } else if (pos == PMSIV_CATEGORY_POS_BUTTON_1) {
+        } else if (pos == EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BUTTON_1) {
             if (*wk->keyMode == KEY_MODE_KEY) {
-                PMSIVMenu_SetCursor(menu, PMSIV_SEARCH_SLOT_ERASE, TRUE);
+                EasyChatInputViewMenu_SetCursor(menu, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE, TRUE);
             } else {
-                PMSIVMenu_SetCursor(menu, 0, FALSE);
+                EasyChatInputViewMenu_SetCursor(menu, 0, FALSE);
             }
-        } else if (pos == PMSIV_CATEGORY_POS_BACK) {
+        } else if (pos == EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BACK) {
             if (*wk->keyMode == KEY_MODE_KEY) {
-                PMSIVMenu_SetCursor(menu, PMSIV_SEARCH_SLOT_BACK, TRUE);
+                EasyChatInputViewMenu_SetCursor(menu, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_BACK, TRUE);
             } else {
-                PMSIVMenu_SetCursor(menu, 0, FALSE);
+                EasyChatInputViewMenu_SetCursor(menu, 0, FALSE);
             }
         } else {
             u32 x, y;
 
-            PMSIVMenu_SetCursor(menu, 0, FALSE);
-            PMSIInitial_GetPos(pos, &x, &y);
+            EasyChatInputViewMenu_SetCursor(menu, 0, FALSE);
+            EasyChatInputInitial_GetPosition(pos, &x, &y);
             actPos.x = x + 18;
             actPos.y = y + 56;
             anim = CURSOR_ANIM_INITIAL;
@@ -289,21 +292,21 @@ void PMSIVCategory_MoveCursor(PMSIVCategory *wk, u32 pos) {
     ClActor_SetSequence(wk->cursor, anim);
 }
 
-void PMSIVCategory_StartEnableBG(PMSIVCategory *wk) {
+void EasyChatInputViewCategory_StartEnableBG(PMSIVCategory *wk) {
     wk->seq = 0;
-    PMSIVTool_SetupBrightWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, -10, 0, 16);
+    EasyChatInputViewTool_SetupBrightWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, -10, 0, 16);
 }
 
-BOOL PMSIVCategory_WaitEnableBG(PMSIVCategory *wk) {
-    if (wk->seq == 0 && PMSIVTool_WaitBright(&wk->blend)) {
+BOOL EasyChatInputViewCategory_WaitEnableBG(PMSIVCategory *wk) {
+    if (wk->seq == 0 && EasyChatInputViewTool_WaitBright(&wk->blend)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void PMSIVCategory_StartDisableBG(PMSIVCategory *wk) {
+void EasyChatInputViewCategory_StartDisableBG(PMSIVCategory *wk) {
     wk->seq = 0;
-    PMSIVTool_SetupScrollWork(&wk->scroll, 1, PMSIV_TOOL_SCROLL_Y, 0, 6);
+    EasyChatInputViewTool_SetupScrollWork(&wk->scroll, 1, EASY_CHAT_INPUT_VIEW_TOOL_SCROLL_Y, 0, 6);
 }
 
 enum {
@@ -311,58 +314,60 @@ enum {
     STEP_BRIGHT,
 };
 
-BOOL PMSIVCategory_WaitDisableBG(PMSIVCategory *wk) {
+BOOL EasyChatInputViewCategory_WaitDisableBG(PMSIVCategory *wk) {
     switch (wk->seq) {
     case STEP_SCROLL:
-        if (PMSIVTool_WaitScroll(&wk->scroll)) {
-            PMSIVTool_SetupBrightWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, 0, -10, 16);
+        if (EasyChatInputViewTool_WaitScroll(&wk->scroll)) {
+            EasyChatInputViewTool_SetupBrightWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, 0, -10, 16);
             wk->seq++;
         }
         break;
     case STEP_BRIGHT:
-        return PMSIVTool_WaitBright(&wk->blend);
+        return EasyChatInputViewTool_WaitBright(&wk->blend);
     }
     return FALSE;
 }
 
-void PMSIVCategory_SetDisableBG(PMSIVCategory *wk) {
+void EasyChatInputViewCategory_SetDisableBG(PMSIVCategory *wk) {
     GFL_BGSysMoveBG(1, BG_MOVE_SET_Y, 16);
 }
 
-void PMSIVCategory_StartBrightDown(PMSIVCategory *wk) {
-    PMSIVTool_SetupBrightWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, 0, -10, 16);
+void EasyChatInputViewCategory_StartBrightDown(PMSIVCategory *wk) {
+    EasyChatInputViewTool_SetupBrightWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, 0, -10, 16);
 }
 
-BOOL PMSIVCategory_WaitBrightDown(PMSIVCategory *wk) {
-    return PMSIVTool_WaitBright(&wk->blend);
+BOOL EasyChatInputViewCategory_WaitBrightDown(PMSIVCategory *wk) {
+    return EasyChatInputViewTool_WaitBright(&wk->blend);
 }
 
-void PMSIVCategory_StartFadeOut(PMSIVCategory *wk) {
-    PMSIVTool_SetupBlendWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, 0x3f, PMSIV_BLEND_MAX, 0, 12);
+void EasyChatInputViewCategory_StartFadeOut(PMSIVCategory *wk) {
+    EasyChatInputViewTool_SetupBlendWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, 0x3f, EASY_CHAT_INPUT_VIEW_BLEND_MAX, 0,
+                                         12);
 }
 
-BOOL PMSIVCategory_WaitFadeOut(PMSIVCategory *wk) {
-    if (PMSIVTool_WaitBlend(&wk->blend)) {
+BOOL EasyChatInputViewCategory_WaitFadeOut(PMSIVCategory *wk) {
+    if (EasyChatInputViewTool_WaitBlend(&wk->blend)) {
         GFL_BGSysSetBGEnabled(1, FALSE);
         return TRUE;
     }
     return FALSE;
 }
 
-void PMSIVCategory_StartFadeIn(PMSIVCategory *wk) {
+void EasyChatInputViewCategory_StartFadeIn(PMSIVCategory *wk) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1, 0x3f, 0, 16);
     GFL_BGSysSetBGEnabled(1, TRUE);
-    PMSIVTool_SetupBlendWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, 0x3f, 0, PMSIV_BLEND_MAX, 12);
+    EasyChatInputViewTool_SetupBlendWork(&wk->blend, GX_BLEND_PLANEMASK_BG1, 0x3f, 0, EASY_CHAT_INPUT_VIEW_BLEND_MAX,
+                                         12);
 }
 
-BOOL PMSIVCategory_WaitFadeIn(PMSIVCategory *wk) {
-    return PMSIVTool_WaitBlend(&wk->blend);
+BOOL EasyChatInputViewCategory_WaitFadeIn(PMSIVCategory *wk) {
+    return EasyChatInputViewTool_WaitBlend(&wk->blend);
 }
 
-void PMSIVCategory_ChangeModeBG(PMSIVCategory *wk) {
+void EasyChatInputViewCategory_ChangeModeBG(PMSIVCategory *wk) {
     int x;
 
-    if (PMSInput_GetCategoryMode(wk->mwk) == PMSI_CATEGORY_MODE_GROUP) {
+    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
         x = -4;
     } else {
         x = 0;
@@ -370,35 +375,35 @@ void PMSIVCategory_ChangeModeBG(PMSIVCategory *wk) {
     GFL_BGSysMoveBGReq(1, BG_MOVE_SET_X, x);
 }
 
-void PMSIVCategory_ChangeModeScreen(PMSIVCategory *wk) {
+void EasyChatInputViewCategory_ChangeModeScreen(PMSIVCategory *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PMSI, HEAPID_PMS_INPUT);
 
-    if (PMSInput_GetCategoryMode(wk->mwk) == PMSI_CATEGORY_MODE_GROUP) {
+    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
         int i;
 
         GFL_G2DIOLoadNSCRAsync(arc, 27, 1, 0, 0, 0, FALSE, HEAPID_PMS_INPUT);
-        for (i = 0; i < PMSI_CATEGORY_COUNT; i++) {
-            BmpWin_FlushMap(wk->groupWin[i]);
+        for (i = 0; i < EASY_CHAT_INPUT_CATEGORY_COUNT; i++) {
+            BmpWin_FlushMap(wk->groupWindow[i]);
         }
     } else {
         GFL_G2DIOLoadNSCRAsync(arc, 26, 1, 0, 0, 0, FALSE, HEAPID_PMS_INPUT);
-        BmpWin_FlushMap(wk->initialWin);
-        BmpWin_FlushMap(wk->searchWin);
+        BmpWin_FlushMap(wk->initialWindow);
+        BmpWin_FlushMap(wk->searchWindow);
     }
     GFL_ArcToolFree(arc);
     GFL_BGSysQueueScrLoad(1);
 }
 
-BOOL PMSIVCategory_WaitModeChange(PMSIVCategory *wk) {
+BOOL EasyChatInputViewCategory_WaitModeChange(PMSIVCategory *wk) {
     return TRUE;
 }
 
-void PMSIVCategory_PrintSearchInput(PMSIVCategory *wk) {
-    Font *font = PMSIView_GetFont(wk->vwk);
-    BmpWin *win = wk->searchWin;
+void EasyChatInputViewCategory_PrintSearchInput(PMSIVCategory *wk) {
+    Font *font = EasyChatInputView_GetFont(wk->vwk);
+    BmpWin *win = wk->searchWindow;
     StrBuf *str = GFL_StrBufCreate(14, HEAPID_PMS_INPUT);
 
-    PMSInput_GetSearchInputStr(wk->mwk, str);
+    EasyChatInput_GetSearchInputString(wk->mwk, str);
     GFL_BitmapFill(BmpWin_GetBitmap(win), 1);
     GFL_TextRndUpdateColorIndexLUT(15, 14, 1);
     GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(win), 0, 0, str, font);
@@ -408,34 +413,34 @@ void PMSIVCategory_PrintSearchInput(PMSIVCategory *wk) {
     GFL_BGSysQueueScrLoad(1);
 }
 
-void PMSIVCategory_StartResultList(PMSIVCategory *wk, BOOL show) {
-    u32 count = PMSInput_GetSearchResultCount(wk->mwk);
+void EasyChatInputViewCategory_StartResultList(PMSIVCategory *wk, BOOL show) {
+    u32 count = EasyChatInput_GetSearchResultCount(wk->mwk);
 
-    if (count > PMSIV_CATEGORY_RESULT_MAX) {
-        count = PMSIV_CATEGORY_RESULT_MAX;
+    if (count > EASY_CHAT_INPUT_VIEW_CATEGORY_RESULT_MAX) {
+        count = EASY_CHAT_INPUT_VIEW_CATEGORY_RESULT_MAX;
     }
     if (show) {
-        PMSIVCategory_ShowResultList(wk, count);
+        EasyChatInputViewCategory_ShowResultList(wk, count);
     } else {
-        PMSIVCategory_HideResultList(wk);
+        EasyChatInputViewCategory_HideResultList(wk);
     }
 }
 
-static void PMSIVCategory_HideResultList(PMSIVCategory *wk) {
+static void EasyChatInputViewCategory_HideResultList(PMSIVCategory *wk) {
     int y = -192 - GFL_BGSysGetBGOffsetY(6);
 
-    PMSIVTool_SetupScrollWork(&wk->scroll, 6, PMSIV_TOOL_SCROLL_Y, y, 8);
+    EasyChatInputViewTool_SetupScrollWork(&wk->scroll, 6, EASY_CHAT_INPUT_VIEW_TOOL_SCROLL_Y, y, 8);
 }
 
-static void PMSIVCategory_ShowResultList(PMSIVCategory *wk, u32 count) {
-    PrintQueue *queue = PMSIView_GetPrintQueue(wk->vwk);
-    Font *font = PMSIView_GetFont(wk->vwk);
+static void EasyChatInputViewCategory_ShowResultList(PMSIVCategory *wk, u32 count) {
+    PrintQueue *queue = EasyChatInputView_GetPrintQueue(wk->vwk);
+    Font *font = EasyChatInputView_GetFont(wk->vwk);
     StrBuf *str = GFL_StrBufCreate(15, HEAPID_PMS_INPUT);
     int i;
     int height, offset;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->resultWin), 15);
-    PrintWindow_Init(&wk->resultPrint, wk->resultWin);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->resultWindow), 15);
+    PrintWindow_Init(&wk->resultPrint, wk->resultWindow);
     for (i = 0; i < count; i++) {
         int x;
 
@@ -444,7 +449,7 @@ static void PMSIVCategory_ShowResultList(PMSIVCategory *wk, u32 count) {
         } else {
             x = 128;
         }
-        PMSInput_GetSearchResultStr(wk->mwk, i, str);
+        EasyChatInput_GetSearchResultString(wk->mwk, i, str);
         PrintWindow_Print(&wk->resultPrint, queue, x, (i / 2) * 16, str, font, PRINT_COLOR(1, 2, 15));
     }
     GFL_StrBufFree(str);
@@ -455,14 +460,14 @@ static void PMSIVCategory_ShowResultList(PMSIVCategory *wk, u32 count) {
     } else if (height < 48) {
         height = 48;
     }
-    PMSIVTool_SetupScrollWork(&wk->scroll, 6, PMSIV_TOOL_SCROLL_Y, height - offset, 8);
-    BmpWin_FlushMap(wk->resultWin);
+    EasyChatInputViewTool_SetupScrollWork(&wk->scroll, 6, EASY_CHAT_INPUT_VIEW_TOOL_SCROLL_Y, height - offset, 8);
+    BmpWin_FlushMap(wk->resultWindow);
     GFL_BGSysQueueScrLoad(6);
     GFL_BGSysSetBGEnabled(6, TRUE);
 }
 
-BOOL PMSIVCategory_WaitResultList(PMSIVCategory *wk, BOOL show) {
-    PrintQueue *queue = PMSIView_GetPrintQueue(wk->vwk);
+BOOL EasyChatInputViewCategory_WaitResultList(PMSIVCategory *wk, BOOL show) {
+    PrintQueue *queue = EasyChatInputView_GetPrintQueue(wk->vwk);
     BOOL printed = TRUE;
     BOOL scrolled;
 
@@ -473,7 +478,7 @@ BOOL PMSIVCategory_WaitResultList(PMSIVCategory *wk, BOOL show) {
             printed = FALSE;
         }
     }
-    scrolled = PMSIVTool_WaitScroll(&wk->scroll);
+    scrolled = EasyChatInputViewTool_WaitScroll(&wk->scroll);
     if (printed && scrolled) {
         if (!show) {
             GFL_BGSysSetBGEnabled(6, FALSE);
@@ -483,23 +488,25 @@ BOOL PMSIVCategory_WaitResultList(PMSIVCategory *wk, BOOL show) {
     return FALSE;
 }
 
-void PMSIVCategory_StartCursorDecide(PMSIVCategory *wk, u32 pos) {
+void EasyChatInputViewCategory_StartCursorDecide(PMSIVCategory *wk, u32 pos) {
     ClActorPos actPos;
     u32 anim;
 
     wk->cursorVisible = ClActor_IsVisible(wk->cursor);
     ClActor_SetVisible(wk->cursor, TRUE);
-    if (PMSInput_GetCategoryMode(wk->mwk) == PMSI_CATEGORY_MODE_GROUP && pos != PMSIV_CATEGORY_POS_BACK) {
+    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP &&
+        pos != EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BACK) {
         actPos.x = (pos % 3) * 80 + 48;
         actPos.y = (pos / 3) * 24 + 64;
         anim = CURSOR_ANIM_GROUP_DECIDE;
     } else {
         anim = CURSOR_ANIM_BUTTON;
-        if (pos != PMSIV_CATEGORY_POS_BUTTON_0 && pos != PMSIV_CATEGORY_POS_BUTTON_1 &&
-            pos != PMSIV_CATEGORY_POS_BACK) {
+        if (pos != EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BUTTON_0 &&
+            pos != EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BUTTON_1 &&
+            pos != EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BACK) {
             u32 x, y;
 
-            PMSIInitial_GetPos(pos, &x, &y);
+            EasyChatInputInitial_GetPosition(pos, &x, &y);
             actPos.x = x + 18;
             actPos.y = y + 56;
             anim = CURSOR_ANIM_INITIAL_DECIDE;
@@ -509,7 +516,7 @@ void PMSIVCategory_StartCursorDecide(PMSIVCategory *wk, u32 pos) {
     ClActor_SetSequence(wk->cursor, anim);
 }
 
-BOOL PMSIVCategory_WaitCursorDecide(PMSIVCategory *wk) {
+BOOL EasyChatInputViewCategory_WaitCursorDecide(PMSIVCategory *wk) {
     u16 anim = ClActor_GetSequence(wk->cursor);
 
     if (anim != CURSOR_ANIM_GROUP_DECIDE && anim != CURSOR_ANIM_INITIAL_DECIDE) {
@@ -517,7 +524,7 @@ BOOL PMSIVCategory_WaitCursorDecide(PMSIVCategory *wk) {
     }
     if (!ClActor_IsAnimActive(wk->cursor)) {
         ClActor_SetVisible(wk->cursor, wk->cursorVisible);
-        ClActor_SetSequence(wk->cursor, PMSInput_GetCategoryMode(wk->mwk) == PMSI_CATEGORY_MODE_GROUP
+        ClActor_SetSequence(wk->cursor, EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP
                                             ? CURSOR_ANIM_GROUP
                                             : CURSOR_ANIM_INITIAL);
         wk->cursorVisible = FALSE;

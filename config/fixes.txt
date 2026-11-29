@@ -2433,7 +2433,7 @@ overlays/ov143 0x0219c3a8 reloc_addend 0x20
 overlays/ov143 0x0219c3ac reloc_addend 0x40
 overlays/ov143 0x0219fe90 remove_symbol
 overlays/ov143 0x0219ff44 add_data MonolithTool_UnusedTextSetup
-overlays/ov143 0x0219fff0 add_data MonolithRecord_UnusedMsgIds
+overlays/ov143 0x0219fff0 add_data MonolithRecord_UnusedMessageIds
 overlays/ov143 0x021a0000 remove_symbol
 overlays/ov143 0x021a001a remove_symbol
 overlays/ov143 0x021a0034 remove_symbol
@@ -2849,7 +2849,7 @@ overlays/ov185 0x021a4c12 reloc_module overlay(139)
 overlays/ov185 0x021a4c5e reloc_module overlay(139)
 overlays/ov185 0x021a4c74 reloc_module overlay(139)
 overlays/ov185 0x021a4d26 reloc_module overlay(139)
-overlays/ov185 0x021a512c add_data PMSI_FIXED_CATEGORIES
+overlays/ov185 0x021a512c add_data EASY_CHAT_INPUT_FIXED_CATEGORIES
 overlays/ov185 0x021a517c remove_reloc
 overlays/ov185 0x021a51dc remove_reloc
 overlays/ov185 0x021a562c remove_reloc
@@ -2925,7 +2925,7 @@ overlays/ov185 0x021a7095 remove_symbol
 overlays/ov185 0x021a70d9 remove_symbol
 overlays/ov185 0x021a7115 remove_symbol
 overlays/ov185 0x021a7135 remove_symbol
-overlays/ov185 0x021a7198 add_data PMSIV_CATEGORY_UNK_7198
+overlays/ov185 0x021a7198 add_data EASY_CHAT_INPUT_VIEW_CATEGORY_UNK_7198
 overlays/ov185 0x021a71f9 remove_symbol
 overlays/ov185 0x021a7221 remove_symbol
 overlays/ov185 0x021a7249 remove_symbol
@@ -2962,7 +2962,7 @@ overlays/ov186 0x021acf74 remove_symbol
 overlays/ov186 0x021acffc remove_reloc
 overlays/ov186 0x021ad008 remove_reloc
 overlays/ov186 0x021ad014 remove_reloc
-overlays/ov186 0x021ad10c add_data sBadgeViewWinDef
+overlays/ov186 0x021ad10c add_data sBadgeViewWindowDef
 overlays/ov186 0x021ad1fa remove_symbol
 overlays/ov186 0x021ad1fc remove_symbol
 overlays/ov186 0x021ad1fe remove_symbol
@@ -4135,7 +4135,7 @@ overlays/ov271 0x021f7188 reloc_module overlay(270)
 overlays/ov271 0x021f7190 overlay_id 270
 overlays/ov271 0x021f719c reloc_module overlay(269)
 overlays/ov271 0x021f71a4 overlay_id 269
-overlays/ov271 0x021f7768 add_data BR_GRAPHIC_LCD_CONFIG_3D
+overlays/ov271 0x021f7768 add_data BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D
 overlays/ov271 0x021f798c remove_reloc
 overlays/ov271 0x021f799c remove_reloc
 overlays/ov271 0x021f79a4 remove_reloc

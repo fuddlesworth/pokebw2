@@ -11,7 +11,7 @@
 // What the Battle Recorder is opened for
 enum {
     // The Battle Recorder in the bag: the player's own videos and records
-    BR_MODE_BROWSE,
+    BATTLE_RECORDER_MODE_BROWSE,
     // The Global Link's Battle Videos, online
     BR_MODE_GLOBAL_BV,
     // The Global Link's musical photos, online
@@ -30,7 +30,7 @@ typedef struct {
 extern const GameProcFunctions BR_MAIN_PROC_FUNCTIONS;
 
 enum {
-    BR_RESULT_EXIT = 0,
+    BATTLE_RECORDER_RESULT_EXIT = 0,
     BR_RESULT_NETWORK_FAILED = 2,
 };
 

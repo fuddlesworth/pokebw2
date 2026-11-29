@@ -2,9 +2,9 @@ Monolith_Init kind:function(thumb,size=0x148) addr:0x02199900
 Monolith_Main kind:function(thumb,size=0x1ac) addr:0x02199a48
 Monolith_Exit kind:function(thumb,size=0x80) addr:0x02199bf4
 Monolith_InitVRAM kind:function(thumb,size=0x54) addr:0x02199c74
-Monolith_FreeBGSys kind:function(thumb,size=0x8) addr:0x02199cc8
-Monolith_InitBmpWin kind:function(thumb,size=0xc) addr:0x02199cd0
-Monolith_FreeBmpWin kind:function(thumb,size=0x8) addr:0x02199cdc
+Monolith_FreeBGSystem kind:function(thumb,size=0x8) addr:0x02199cc8
+Monolith_InitBmpWindow kind:function(thumb,size=0xc) addr:0x02199cd0
+Monolith_FreeBmpWindow kind:function(thumb,size=0x8) addr:0x02199cdc
 Monolith_CreatePaletteFade kind:function(thumb,size=0x48) addr:0x02199ce4
 Monolith_FreePaletteFade kind:function(thumb,size=0x2c) addr:0x02199d2c
 Monolith_CreateBGs kind:function(thumb,size=0x70) addr:0x02199d58
@@ -32,8 +32,8 @@ MonolithTool_InitPanels kind:function(thumb,size=0x20) addr:0x0219a550
 MonolithTool_GetPanelMode kind:function(thumb,size=0x8) addr:0x0219a570
 MonolithTool_UpdatePanel kind:function(thumb,size=0x13c) addr:0x0219a578
 MonolithTool_SetPanelMode kind:function(thumb,size=0x4a) addr:0x0219a6b4
-MonolithTool_GetPanelColorPos kind:function(thumb,size=0xc) addr:0x0219a700
-MonolithTool_GetPanelTargetPos kind:function(thumb,size=0xc) addr:0x0219a70c
+MonolithTool_GetPanelColorPosition kind:function(thumb,size=0xc) addr:0x0219a700
+MonolithTool_GetPanelTargetPosition kind:function(thumb,size=0xc) addr:0x0219a70c
 MonolithTool_GetPanelColorCount kind:function(thumb,size=0x4) addr:0x0219a718
 MonolithTool_GetPlayerInfo kind:function(thumb,size=0x10) addr:0x0219a71c
 MonolithTool_GetLevels kind:function(thumb,size=0x10) addr:0x0219a72c
@@ -45,8 +45,8 @@ MonolithTool_IsReturnButtonBlinking kind:function(thumb,size=0x4) addr:0x0219a7e
 MonolithTool_CreateActor kind:function(thumb,size=0x50) addr:0x0219a7e4
 MonolithTool_DeleteActor kind:function(thumb,size=0x8) addr:0x0219a834
 MonolithTool_UpdateActor kind:function(thumb,size=0x2) addr:0x0219a83c
-MonolithTool_CreateMenuRes kind:function(thumb,size=0x16) addr:0x0219a840
-MonolithTool_FreeMenuRes kind:function(thumb,size=0x8) addr:0x0219a858
+MonolithTool_CreateMenuResource kind:function(thumb,size=0x16) addr:0x0219a840
+MonolithTool_FreeMenuResource kind:function(thumb,size=0x8) addr:0x0219a858
 MonolithTool_CreateYesNoMenu kind:function(thumb,size=0x68) addr:0x0219a860
 MonolithTool_FreeYesNoMenu kind:function(thumb,size=0x8) addr:0x0219a8c8
 MonolithTool_UpdateYesNoMenu kind:function(thumb,size=0x30) addr:0x0219a8d0
@@ -127,7 +127,7 @@ MonolithPower_SetCursor kind:function(thumb,size=0x48) addr:0x0219cda0
 MonolithPower_SetRowPalette kind:function(thumb,size=0x78) addr:0x0219cde8
 MonolithPower_HighlightRow kind:function(thumb,size=0xc) addr:0x0219ce60
 MonolithPower_UnhighlightRow kind:function(thumb,size=0xc) addr:0x0219ce6c
-MonolithPower_UnhighlightPrevRow kind:function(thumb,size=0x16) addr:0x0219ce78
+MonolithPower_UnhighlightPreviousRow kind:function(thumb,size=0x16) addr:0x0219ce78
 MonolithPower_UpdateCursor kind:function(thumb,size=0xb0) addr:0x0219ce90
 MonolithPower_Scroll kind:function(thumb,size=0x4e) addr:0x0219cf40
 MonolithPower_MoveBG kind:function(thumb,size=0x22) addr:0x0219cf90
@@ -195,7 +195,7 @@ MonolithMission_SetCursor kind:function(thumb,size=0x48) addr:0x0219eb1c
 MonolithMission_SetRowPalette kind:function(thumb,size=0x78) addr:0x0219eb64
 MonolithMission_HighlightRow kind:function(thumb,size=0xc) addr:0x0219ebdc
 MonolithMission_UnhighlightRow kind:function(thumb,size=0x1e) addr:0x0219ebe8
-MonolithMission_UnhighlightPrevRow kind:function(thumb,size=0x16) addr:0x0219ec08
+MonolithMission_UnhighlightPreviousRow kind:function(thumb,size=0x16) addr:0x0219ec08
 MonolithMission_UpdateCursor kind:function(thumb,size=0x9c) addr:0x0219ec20
 MonolithMission_Scroll kind:function(thumb,size=0x4e) addr:0x0219ecbc
 MonolithMission_MoveBG kind:function(thumb,size=0x22) addr:0x0219ed0c
@@ -266,7 +266,7 @@ data_ov143_021a0000_w2_us kind:data(any) addr:0x021a0000
 data_ov143_021a001a_w2_us kind:data(any) addr:0x021a001a
 MONOLITH_TOP_PROC_FUNCTIONS kind:data(any) addr:0x021a001c
 sMonolithRecordTouchRects kind:data(any) addr:0x021a0028
-MonolithRecord_UnusedMsgIds kind:data(any) addr:0x021a0030
+MonolithRecord_UnusedMessageIds kind:data(any) addr:0x021a0030
 MONOLITH_RECORD_PROC_FUNCTIONS kind:data(any) addr:0x021a0048
 sMonolithRecordBGSetups kind:data(any) addr:0x021a0054
 MONOLITH_STATUS_PROC_FUNCTIONS kind:data(any) addr:0x021a0094

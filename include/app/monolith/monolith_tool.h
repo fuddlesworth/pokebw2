@@ -71,8 +71,8 @@ BOOL MonolithTool_IsReturnButtonBlinking(MonolithReturnButton *button);
 CellActor *MonolithTool_CreateActor(MonolithWork *wk, s16 x, s16 y, u16 sequence);
 void MonolithTool_DeleteActor(CellActor *actor);
 void MonolithTool_UpdateActor(CellActor *actor);
-AppTaskMenuRes *MonolithTool_CreateMenuRes(MonolithWork *wk, u32 bg, HeapID heapId);
-void MonolithTool_FreeMenuRes(AppTaskMenuRes *res);
+AppTaskMenuRes *MonolithTool_CreateMenuResource(MonolithWork *wk, u32 bg, HeapID heapId);
+void MonolithTool_FreeMenuResource(AppTaskMenuRes *res);
 AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *wk, AppTaskMenuRes *res, HeapID heapId);
 void MonolithTool_FreeYesNoMenu(AppTaskMenu *menu);
 // Returns whether an item was picked, and sets yes to whether it was YES

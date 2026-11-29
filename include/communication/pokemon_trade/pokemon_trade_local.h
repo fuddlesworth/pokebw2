@@ -334,7 +334,7 @@ struct PokemonTradeWork {
     u8 iconSexes[12][5];
     u8 iconColumns[12][5];
     // Where each marked icon is, and whether it is marked, matching the box the partner looks at
-    ClActorPos iconPos[12][5];
+    ClActorPos iconPosition[12][5];
     u8 iconMarked[12][5];
     // The save between the two machines
     NetSave *netSave;

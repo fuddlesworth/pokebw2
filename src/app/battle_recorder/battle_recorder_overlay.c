@@ -19,7 +19,7 @@ enum {
 // The key that a body is encrypted with, of its CRC
 #define BATTLE_REC_KEY(body) ((body)->crc + (((body)->crc ^ 0xffff) << 16))
 
-u32 BattleRecOv_SaveVideo(GameData *gameData, u32 slot, BOOL secure, u16 *seq, u16 *saveSeq, HeapID heapId) {
+u32 BattleRecordOv_SaveVideo(GameData *gameData, u32 slot, BOOL secure, u16 *seq, u16 *saveSeq, HeapID heapId) {
     switch (*seq) {
     case SAVE_STEP_PREPARE:
         if (secure == TRUE) {
@@ -36,11 +36,11 @@ u32 BattleRecOv_SaveVideo(GameData *gameData, u32 slot, BOOL secure, u16 *seq, u
     return 0;
 }
 
-void BattleRecOv_EncryptBody(SaveControl *save) {
+void BattleRecordOv_EncryptBody(SaveControl *save) {
     decryptVSPlayer(&gBattleRecVideo->body, BATTLE_REC_BODY_CRC_SIZE, BATTLE_REC_KEY(&gBattleRecVideo->body));
 }
 
-u32 BattleRecOv_SaveDataNumber(GameData *gameData, u64 dataNumber, u16 *seq, u16 *saveSeq, HeapID heapId) {
+u32 BattleRecordOv_SaveDataNumber(GameData *gameData, u64 dataNumber, u16 *seq, u16 *saveSeq, HeapID heapId) {
     switch (*seq) {
     case SAVE_STEP_PREPARE:
         gBattleRecVideo->header.dataNumber = dataNumber;
@@ -52,7 +52,7 @@ u32 BattleRecOv_SaveDataNumber(GameData *gameData, u64 dataNumber, u16 *seq, u16
     return 0;
 }
 
-u32 BattleRecOv_SaveSecureVideo(GameData *gameData, u32 slot, u16 *seq, u16 *saveSeq, HeapID heapId) {
+u32 BattleRecordOv_SaveSecureVideo(GameData *gameData, u32 slot, u16 *seq, u16 *saveSeq, HeapID heapId) {
     switch (*seq) {
     case SAVE_STEP_PREPARE:
         gBattleRecVideo->header.secure = TRUE;
@@ -67,7 +67,7 @@ u32 BattleRecOv_SaveSecureVideo(GameData *gameData, u32 slot, u16 *seq, u16 *sav
     return 0;
 }
 
-void BattleRecOv_StartDeleteVideo(GameData *gameData, HeapID heapId, u32 block) {
+void BattleRecordOv_StartDeleteVideo(GameData *gameData, HeapID heapId, u32 block) {
     SaveControl *save = GameData_GetSaveControl(gameData);
 
     SaveControl_OpenExtraBlock(save, block, heapId);
@@ -75,7 +75,7 @@ void BattleRecOv_StartDeleteVideo(GameData *gameData, HeapID heapId, u32 block) 
     GameData_StartSaveBlock(gameData, block);
 }
 
-u32 BattleRecOv_DeleteVideoMain(GameData *gameData, u32 block) {
+u32 BattleRecordOv_DeleteVideoMain(GameData *gameData, u32 block) {
     SaveControl *save = GameData_GetSaveControl(gameData);
     u32 result = GameData_UpdateSaveBlock(gameData, block);
 
@@ -85,6 +85,6 @@ u32 BattleRecOv_DeleteVideoMain(GameData *gameData, u32 block) {
     return result;
 }
 
-BattleRecVideo *BattleRecOv_GetVideo(void) {
+BattleRecVideo *BattleRecordOv_GetVideo(void) {
     return gBattleRecVideo;
 }

@@ -58,18 +58,18 @@ enum {
     POKEDEX_LIST_OBJ_COUNT = POKEDEX_LIST_OBJ_MON + 2,
 };
 
-#define POKEDEX_LIST_CHAR_RES_COUNT 36
-#define POKEDEX_LIST_PALETTE_RES_COUNT 6
-#define POKEDEX_LIST_CELL_RES_COUNT 6
+#define POKEDEX_LIST_CHAR_RESOURCE_COUNT 36
+#define POKEDEX_LIST_PALETTE_RESOURCE_COUNT 6
+#define POKEDEX_LIST_CELL_RESOURCE_COUNT 6
 
 // The windows
 enum {
-    POKEDEX_LIST_WIN_TITLE,
-    POKEDEX_LIST_WIN_SEEN,
-    POKEDEX_LIST_WIN_CAUGHT,
-    POKEDEX_LIST_WIN_UNOVA,
-    POKEDEX_LIST_WIN_NATIONAL,
-    POKEDEX_LIST_WIN_HABITAT,
+    POKEDEX_LIST_WINDOW_TITLE,
+    POKEDEX_LIST_WINDOW_SEEN,
+    POKEDEX_LIST_WINDOW_CAUGHT,
+    POKEDEX_LIST_WINDOW_UNOVA,
+    POKEDEX_LIST_WINDOW_NATIONAL,
+    POKEDEX_LIST_WINDOW_HABITAT,
     POKEDEX_LIST_WIN_COUNT,
 };
 
@@ -82,8 +82,8 @@ typedef struct {
     int seq;
     int subSeq;
     // The sequences after a button's animation, and after a fade
-    int buttonNextSeq;
-    int fadeNextSeq;
+    int buttonNextSequence;
+    int fadeNextSequence;
     PrintWindow windows[POKEDEX_LIST_WIN_COUNT];
     Font *font;
     MsgData *msgData;
@@ -94,21 +94,21 @@ typedef struct {
     StrBuf *names[POKEDEX_LIST_SPECIES_COUNT];
     CellActorUnit *actorUnit;
     CellActor *actors[POKEDEX_LIST_OBJ_COUNT];
-    u32 charRes[POKEDEX_LIST_CHAR_RES_COUNT];
-    u32 paletteRes[POKEDEX_LIST_PALETTE_RES_COUNT];
-    u32 cellRes[POKEDEX_LIST_CELL_RES_COUNT];
+    u32 charRes[POKEDEX_LIST_CHAR_RESOURCE_COUNT];
+    u32 paletteRes[POKEDEX_LIST_PALETTE_RESOURCE_COUNT];
+    u32 cellRes[POKEDEX_LIST_CELL_RESOURCE_COUNT];
     // Which of the two pictures the next species loads into
     u16 monIndex : 1;
     // The actor whose animation the sequence waits for
     u16 buttonId : 15;
     // The flashing of the chosen row
-    u8 decideSeq;
+    u8 decideSequence;
     u8 decideTimer;
     // The icons shown on each screen, a bit each
     u16 shownIcons;
     u16 shownIconsSub;
     FrameList *frameList;
-    int initSeq;
+    int initSequence;
     u32 listRows;
     // The number of each species in the regional Pokédex
     u16 *regionalNumbers;
@@ -116,7 +116,7 @@ typedef struct {
     // The touch bar's slide: the pixels left and the pixels a frame
     u16 frameMoveLeft;
     s16 frameMoveSpeed;
-    BlinkPalAnm *blinkAnm;
+    BlinkPalAnm *blinkAnim;
     BOOL blinkStopped;
 } PokedexListWork;
 
@@ -136,12 +136,12 @@ void PokedexListMain_StartFade(PokedexListWork *wk, u8 start, u8 end);
 void PokedexListMain_SetBlend(void);
 void PokedexListMain_InitWindow(void);
 void PokedexListMain_ExitWindow(void);
-void PokedexListMain_InitMsg(PokedexListWork *wk);
-void PokedexListMain_ExitMsg(PokedexListWork *wk);
+void PokedexListMain_InitMessage(PokedexListWork *wk);
+void PokedexListMain_ExitMessage(PokedexListWork *wk);
 void PokedexListMain_LoadRegionalNumbers(PokedexListWork *wk);
 void PokedexListMain_FreeRegionalNumbers(PokedexListWork *wk);
 // The touch bars of both screens and the buttons, off the screens at first, slide by speed pixels a frame
-void PokedexListMain_InitFramePos(PokedexListWork *wk);
+void PokedexListMain_InitFramePosition(PokedexListWork *wk);
 void PokedexListMain_StartFrameMove(PokedexListWork *wk, s16 speed);
 BOOL PokedexListMain_UpdateFrameMove(PokedexListWork *wk);
 // The list of the species, with the cursor on the species that the Pokédex was last on

@@ -7,6 +7,6 @@
 // The Hall of Fame PC's sequences, in hall_of_fame_pc_seq.c (a guessed name). Our names
 
 // Runs the current sequence; FALSE once the screen has ended
-BOOL HallOfFamePCSeq_Main(HallOfFamePCWork *wk);
+BOOL HallOfFamePCSequence_Main(HallOfFamePCWork *wk);
 
 #endif // POKEBW2_APP_HALL_OF_FAME_PC_HALL_OF_FAME_PC_SEQUENCE_H

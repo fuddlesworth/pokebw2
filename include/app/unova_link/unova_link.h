@@ -44,11 +44,11 @@ enum {
 // Values returned by the shared Yes/No menus.
 enum {
     KEY_SYSTEM_YES_NO_YES = 0,
-    KEY_SYSTEM_YES_NO_NO = 1,
+    KEY_SYSTEM_YES_NO_NUMBER = 1,
     KEY_SYSTEM_YES_NO_COUNT = 2,
 };
 
-// Actor slots in KeySystemClAct. Slots 11 and 21 have no producer case.
+// Actor slots in KeySystemCellActor. Slots 11 and 21 have no producer case.
 enum {
     KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER = 0,
     KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER = 1,
@@ -95,7 +95,7 @@ enum {
     KEY_SYSTEM_ANIM_LOADING = 15,
 };
 
-// Slots in KeySystemClAct.resources, loaded and freed by matching resource APIs.
+// Slots in KeySystemCellActor.resources, loaded and freed by matching resource APIs.
 enum {
     KEY_SYSTEM_RESOURCE_PALETTE = 0,
     KEY_SYSTEM_RESOURCE_CHARACTERS = 1,
@@ -134,14 +134,14 @@ enum {
 extern const GameProcFunctions UNOVA_LINK_PROC_FUNCTIONS;
 
 typedef struct KeySystemWork KeySystemWork;
-typedef struct KeySystemSeq KeySystemSeq;
+typedef struct KeySystemSequence KeySystemSequence;
 typedef struct KeySystemScene KeySystemScene;
 typedef struct KeySystemGraphic KeySystemGraphic;
-typedef struct KeySystemMsgWin KeySystemMsgWin;
+typedef struct KeySystemMessageWindow KeySystemMessageWindow;
 typedef struct KeySystemMenu KeySystemMenu;
 typedef struct KeySystemList KeySystemList;
 typedef struct KeySystemNet KeySystemNet;
-typedef struct KeySystemMsgWinGroup KeySystemMsgWinGroup;
+typedef struct KeySystemMessageWindowGroup KeySystemMessageWindowGroup;
 typedef struct KeySystemOamText KeySystemOamText;
 typedef struct KeySystemScrollList KeySystemScrollList;
 typedef struct KeySystemParticle KeySystemParticle;
@@ -150,7 +150,7 @@ typedef struct CygnusAppear CygnusAppear;
 typedef struct CygnusIcons CygnusIcons;
 
 // A step of the sequence, called each frame with its own state
-typedef void (*KeySystemSeqFunc)(KeySystemSeq *seq, int *state, void *work);
+typedef void (*KeySystemSequenceFunction)(KeySystemSequence *seq, int *state, void *work);
 
 // A scene: a screen that is set up, runs until main returns TRUE, and is torn down
 typedef struct {
@@ -188,7 +188,7 @@ typedef struct {
     u32 resources[3];
     CellActor *actors[KEY_SYSTEM_ACTOR_COUNT];
     CellActorUnit *unit;
-} KeySystemClAct;
+} KeySystemCellActor;
 
 #define KEY_SYSTEM_TAG_COUNT 5
 
@@ -269,7 +269,7 @@ typedef struct {
 typedef struct KeySystemKeySelect {
     GameData *gameData;
     KeySystemList **list;
-    KeySystemClAct *cellActor;
+    KeySystemCellActor *cellActor;
     KeyInfoSave *keyInfo;
     void (*setup)(struct KeySystemKeySelect *keySelect, KeySystemListSetup *setup);
     int (*select)(int index, struct KeySystemKeySelect *keySelect);
@@ -281,13 +281,13 @@ typedef struct KeySystemKeySelect {
 typedef struct {
     s32 x;
     s32 y;
-} KeySystemPos;
+} KeySystemPosition;
 
 // A straight move over a number of frames
 typedef struct {
-    KeySystemPos pos;
-    KeySystemPos start;
-    KeySystemPos end;
+    KeySystemPosition pos;
+    KeySystemPosition start;
+    KeySystemPosition end;
     fx32 stepX;
     fx32 stepY;
     int frame;
@@ -308,14 +308,14 @@ typedef struct {
 
 // The animation of a key being unlocked
 typedef struct KeySystemKeyAnim {
-    KeySystemMsgWin *msgWin;
-    KeySystemClAct *cellActor;
+    KeySystemMessageWindow *msgWin;
+    KeySystemCellActor *cellActor;
     CellActor *keyActor;
     CellActor *effectActor;
     CellActor *plateActor;
     CellActor *lockActor;
     KeySystemOamText *text;
-    BmpOamSys *oamSys;
+    BmpOamSys *oamSystem;
     int state;
     u32 timer;
     u16 msgId;
@@ -339,25 +339,25 @@ typedef MemoryLinkData WBSaveData;
 
 struct KeySystemWork {
     KeySystemScene *scene;
-    KeySystemSeq *seq;
+    KeySystemSequence *seq;
     KeySystemGraphic *graphic;
     UnovaLinkParam *param;
     // The message window on the upper screen
-    KeySystemMsgWin *msgWin;
+    KeySystemMessageWindow *msgWin;
     // The window on the lower screen
-    KeySystemMsgWin *infoWin;
+    KeySystemMessageWindow *infoWin;
     // The title of the upper screen
-    KeySystemMsgWin *titleWin;
+    KeySystemMessageWindow *titleWin;
     KeySystemList *list;
     KeySystemMenu *menu;
-    KeySystemMsgWinGroup *msgWinGroup;
+    KeySystemMessageWindowGroup *messageWindowGroup;
     KeySystemScrollList *scrollList;
     Font *font;
     PrintQueue *printQueue;
     MsgData *msgData;
     WordSet *wordSet;
     KeySystemBG *bg;
-    KeySystemClAct cellActor;
+    KeySystemCellActor cellActor;
     KeySystemTag tags[KEY_SYSTEM_TAG_COUNT];
     // key_system_flow.c's
     KeySystemKeySelect keySelect;
@@ -394,46 +394,46 @@ struct KeySystemWork {
     BOOL loggedIn;
     BOOL transferResult;
     StrBuf *enteredCode;
-    StrBuf *msgStrs[2];
+    StrBuf *messageStrs[2];
     void *subProcParam;
     void *wbSave;
     u8 loginBuffer[0x174];
 };
 
 // key_system_main.c
-void KeySystem_SeqFadeIn(KeySystemSeq *seq, int *state, void *work);
-void KeySystem_SeqFadeOut(KeySystemSeq *seq, int *state, void *work);
-// The same as KeySystem_SeqFadeIn, and unused
-void KeySystem_SeqFadeInUnused(KeySystemSeq *seq, int *state, void *work);
+void KeySystem_SequenceFadeIn(KeySystemSequence *seq, int *state, void *work);
+void KeySystem_SequenceFadeOut(KeySystemSequence *seq, int *state, void *work);
+// The same as KeySystem_SequenceFadeIn, and unused
+void KeySystem_SequenceFadeInUnused(KeySystemSequence *seq, int *state, void *work);
 // Fades both screens out to white
-void KeySystem_SeqFadeOutWhite(KeySystemSeq *seq, int *state, void *work);
-void KeySystem_SeqEndScene(KeySystemSeq *seq, int *state, void *work);
+void KeySystem_SequenceFadeOutWhite(KeySystemSequence *seq, int *state, void *work);
+void KeySystem_SequenceEndScene(KeySystemSequence *seq, int *state, void *work);
 // Says that wireless communications are off
-void KeySystem_SeqWirelessOff(KeySystemSeq *seq, int *state, void *work);
+void KeySystem_SequenceWirelessOff(KeySystemSequence *seq, int *state, void *work);
 void KeySystemBG_StartFade(KeySystemBG *bg, u32 fade, u16 duration);
 void KeySystemBG_LoadScreen(KeySystemBG *bg, u8 bgId, u32 screen);
-CellActor *KeySystemClAct_Create(KeySystemClAct *cellActor, u32 id, HeapID heapId);
-void KeySystemClAct_Delete(KeySystemClAct *cellActor, u32 id);
-CellActor *KeySystemClAct_GetActor(KeySystemClAct *cellActor, u32 id);
-u32 KeySystemClAct_GetResource(KeySystemClAct *cellActor, u32 id);
-CellActorUnit *KeySystemClAct_GetUnit(KeySystemClAct *cellActor);
+CellActor *KeySystemCellActor_Create(KeySystemCellActor *cellActor, u32 id, HeapID heapId);
+void KeySystemCellActor_Delete(KeySystemCellActor *cellActor, u32 id);
+CellActor *KeySystemCellActor_GetActor(KeySystemCellActor *cellActor, u32 id);
+u32 KeySystemCellActor_GetResource(KeySystemCellActor *cellActor, u32 id);
+CellActorUnit *KeySystemCellActor_GetUnit(KeySystemCellActor *cellActor);
 void KeySystemTags_Set(KeySystemTag *tags, const char *tag, u32 value);
 void KeySystemTags_Remove(KeySystemTag *tags, const char *tag);
 BOOL KeySystemTags_Has(KeySystemTag *tags, const char *tag);
 u32 KeySystemTags_Get(KeySystemTag *tags, const char *tag);
 void KeySystem_Setup(KeySystemWork *wk, HeapID heapId);
 void KeySystem_Teardown(KeySystemWork *wk, BOOL keepSounds);
-void KeySystem_CreateMsgWin(KeySystemWork *wk, HeapID heapId);
-void KeySystem_FreeMsgWin(KeySystemWork *wk);
-void KeySystem_CreateMsgWinOn(KeySystemWork *wk, u8 bg, HeapID heapId);
-void KeySystem_FreeMsgWinOn(KeySystemWork *wk, u32 bg);
-void KeySystem_FreeTitleWin(KeySystemWork *wk);
-void KeySystem_CreateTitleWin(KeySystemWork *wk, u8 width, HeapID heapId);
-void KeySystem_CreateInfoWin(KeySystemWork *wk, HeapID heapId);
-void KeySystem_FreeInfoWin(KeySystemWork *wk);
+void KeySystem_CreateMessageWindow(KeySystemWork *wk, HeapID heapId);
+void KeySystem_FreeMessageWindow(KeySystemWork *wk);
+void KeySystem_CreateMessageWindowOn(KeySystemWork *wk, u8 bg, HeapID heapId);
+void KeySystem_FreeMessageWindowOn(KeySystemWork *wk, u32 bg);
+void KeySystem_FreeTitleWindow(KeySystemWork *wk);
+void KeySystem_CreateTitleWindow(KeySystemWork *wk, u8 width, HeapID heapId);
+void KeySystem_CreateInfoWindow(KeySystemWork *wk, HeapID heapId);
+void KeySystem_FreeInfoWindow(KeySystemWork *wk);
 void KeySystem_CreateYesNoMenu(KeySystemWork *wk, HeapID heapId);
 void KeySystem_FreeMenu(KeySystemWork *wk);
-void KeySystem_SeqTop(KeySystemSeq *seq, int *state, void *work);
+void KeySystem_SequenceTop(KeySystemSequence *seq, int *state, void *work);
 
 // key_system_graphic.c
 // What KeySystemGraphic_Set3D does
@@ -445,23 +445,23 @@ void KeySystemGraphic_Free(KeySystemGraphic *graphic);
 void KeySystemGraphic_Update(KeySystemGraphic *graphic);
 void KeySystemGraphic_Begin3D(KeySystemGraphic *graphic);
 void KeySystemGraphic_End3D(KeySystemGraphic *graphic);
-CellActorUnit *KeySystemGraphic_GetClActUnit(KeySystemGraphic *graphic);
+CellActorUnit *KeySystemGraphic_GetCellActorUnit(KeySystemGraphic *graphic);
 void KeySystemGraphic_Set3D(KeySystemGraphic *graphic, u32 mode);
 
 // key_system_util.c
-// How a KeySystemMsgWin prints: all at once through the print queue, or a character at a time, with the cursor and at
-// the text speed, at the fast speed or without the cursor
+// How a KeySystemMessageWindow prints: all at once through the print queue, or a character at a time, with the cursor
+// and at the text speed, at the fast speed or without the cursor
 enum {
-    KEY_SYSTEM_MSG_PRINT,
-    KEY_SYSTEM_MSG_STREAM,
-    KEY_SYSTEM_MSG_PRINT_WAIT_ICON,
-    KEY_SYSTEM_MSG_STREAM_FAST,
-    // Streams without a cursor, and only finishes once KeySystemMsgWin_CreateCursor adds one
-    KEY_SYSTEM_MSG_STREAM_NO_CURSOR,
-    KEY_SYSTEM_MSG_IDLE,
+    KEY_SYSTEM_MESSAGE_PRINT,
+    KEY_SYSTEM_MESSAGE_STREAM,
+    KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON,
+    KEY_SYSTEM_MESSAGE_STREAM_FAST,
+    // Streams without a cursor, and only finishes once KeySystemMessageWindow_CreateCursor adds one
+    KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR,
+    KEY_SYSTEM_MESSAGE_IDLE,
 };
 
-// Where KeySystemMsgWin_SetPos puts the text in its window
+// Where KeySystemMessageWindow_SetPosition puts the text in its window
 enum {
     KEY_SYSTEM_ALIGN_TOP_LEFT,
     KEY_SYSTEM_ALIGN_CENTER,
@@ -469,14 +469,14 @@ enum {
     KEY_SYSTEM_ALIGN_RIGHT,
 };
 
-// A window of KeySystemMsgWinGroup_Create
+// A window of KeySystemMessageWindowGroup_Create
 typedef struct {
     u16 x;
     u16 y;
     u16 width;
     u16 height;
     u32 msgId;
-} KeySystemMsgWinTemplate;
+} KeySystemMessageWindowTemplate;
 
 #define KEY_SYSTEM_SCROLL_LIST_MAX 12
 
@@ -497,26 +497,27 @@ typedef struct {
     u16 scroll;
 } KeySystemScrollListSetup;
 
-KeySystemMsgWin *KeySystemMsgWin_Create(u16 bg, u16 x, u16 y, u16 width, u16 height, u16 palette, Font *font,
-                                        HeapID heapId);
-void KeySystemMsgWin_Free(KeySystemMsgWin *win);
-void KeySystemMsgWin_Update(KeySystemMsgWin *win);
+KeySystemMessageWindow *KeySystemMessageWindow_Create(u16 bg, u16 x, u16 y, u16 width, u16 height, u16 palette,
+                                                      Font *font, HeapID heapId);
+void KeySystemMessageWindow_Free(KeySystemMessageWindow *win);
+void KeySystemMessageWindow_Update(KeySystemMessageWindow *win);
 // Prints a message or a string, KEY_SYSTEM_MSG_*
-void KeySystemMsgWin_PrintMsg(KeySystemMsgWin *win, MsgData *msgData, u32 msgId, u32 mode);
-void KeySystemMsgWin_PrintStr(KeySystemMsgWin *win, const StrBuf *str, u32 mode);
-void KeySystemMsgWin_SetColor(KeySystemMsgWin *win, u16 color);
-void KeySystemMsgWin_SetPos(KeySystemMsgWin *win, s32 x, s32 y, u32 align);
-BOOL KeySystemMsgWin_IsDone(KeySystemMsgWin *win);
-void KeySystemMsgWin_StopWaitIcon(KeySystemMsgWin *win);
-void KeySystemMsgWin_DrawFrame(KeySystemMsgWin *win, u16 frameChar, u8 framePalette);
-void KeySystemMsgWin_Clear(KeySystemMsgWin *win);
-void KeySystemMsgWin_ClearFrame(KeySystemMsgWin *win);
-void KeySystemMsgWin_CreateCursor(KeySystemMsgWin *win);
-KeySystemMsgWinGroup *KeySystemMsgWinGroup_Create(const KeySystemMsgWinTemplate *templates, u16 count, u16 bg,
-                                                  u16 palette, Font *font, MsgData *msgData, HeapID heapId);
-void KeySystemMsgWinGroup_Free(KeySystemMsgWinGroup *group);
-void KeySystemMsgWinGroup_Update(KeySystemMsgWinGroup *group);
-BOOL KeySystemMsgWinGroup_IsDone(KeySystemMsgWinGroup *group);
+void KeySystemMessageWindow_PrintMessage(KeySystemMessageWindow *win, MsgData *msgData, u32 msgId, u32 mode);
+void KeySystemMessageWindow_PrintString(KeySystemMessageWindow *win, const StrBuf *str, u32 mode);
+void KeySystemMessageWindow_SetColor(KeySystemMessageWindow *win, u16 color);
+void KeySystemMessageWindow_SetPosition(KeySystemMessageWindow *win, s32 x, s32 y, u32 align);
+BOOL KeySystemMessageWindow_IsDone(KeySystemMessageWindow *win);
+void KeySystemMessageWindow_StopWaitIcon(KeySystemMessageWindow *win);
+void KeySystemMessageWindow_DrawFrame(KeySystemMessageWindow *win, u16 frameChar, u8 framePalette);
+void KeySystemMessageWindow_Clear(KeySystemMessageWindow *win);
+void KeySystemMessageWindow_ClearFrame(KeySystemMessageWindow *win);
+void KeySystemMessageWindow_CreateCursor(KeySystemMessageWindow *win);
+KeySystemMessageWindowGroup *KeySystemMessageWindowGroup_Create(const KeySystemMessageWindowTemplate *templates,
+                                                                u16 count, u16 bg, u16 palette, Font *font,
+                                                                MsgData *msgData, HeapID heapId);
+void KeySystemMessageWindowGroup_Free(KeySystemMessageWindowGroup *group);
+void KeySystemMessageWindowGroup_Update(KeySystemMessageWindowGroup *group);
+BOOL KeySystemMessageWindowGroup_IsDone(KeySystemMessageWindowGroup *group);
 KeySystemMenu *KeySystemMenu_Create(const KeySystemMenuSetup *setup, HeapID heapId);
 KeySystemMenu *KeySystemMenu_CreateAt(const KeySystemMenuSetup *setup, u8 x, u8 y, u8 width, u8 height, HeapID heapId);
 void KeySystemMenu_Free(KeySystemMenu *menu);
@@ -533,18 +534,18 @@ BOOL KeySystemList_IsDecided(KeySystemList *list);
 u32 KeySystemList_GetCursor(KeySystemList *list);
 BOOL KeySystemList_IsChanged(KeySystemList *list);
 const KeySystemListSetup *KeySystemList_GetSetup(KeySystemList *list);
-KeySystemSeq *KeySystemSeq_Create(u32 depth, void *work, KeySystemSeqFunc func, HeapID heapId);
-void KeySystemSeq_Free(KeySystemSeq *seq);
-void KeySystemSeq_Run(KeySystemSeq *seq);
-BOOL KeySystemSeq_IsEmpty(KeySystemSeq *seq);
-void KeySystemSeq_Set(KeySystemSeq *seq, KeySystemSeqFunc func);
-void KeySystemSeq_Push(KeySystemSeq *seq, KeySystemSeqFunc func);
+KeySystemSequence *KeySystemSequence_Create(u32 depth, void *work, KeySystemSequenceFunction func, HeapID heapId);
+void KeySystemSequence_Free(KeySystemSequence *seq);
+void KeySystemSequence_Run(KeySystemSequence *seq);
+BOOL KeySystemSequence_IsEmpty(KeySystemSequence *seq);
+void KeySystemSequence_Set(KeySystemSequence *seq, KeySystemSequenceFunction func);
+void KeySystemSequence_Push(KeySystemSequence *seq, KeySystemSequenceFunction func);
 // Ends the sequence
-void KeySystemSeq_Reset(KeySystemSeq *seq);
-void KeySystemSeq_Pop(KeySystemSeq *seq);
-BOOL KeySystemSeq_IsCurrent(KeySystemSeq *seq, KeySystemSeqFunc func);
-void KeySystemSeq_AddState(KeySystemSeq *seq, int add);
-void KeySystemSeq_PopTo(KeySystemSeq *seq, KeySystemSeqFunc func);
+void KeySystemSequence_Reset(KeySystemSequence *seq);
+void KeySystemSequence_Pop(KeySystemSequence *seq);
+BOOL KeySystemSequence_IsCurrent(KeySystemSequence *seq, KeySystemSequenceFunction func);
+void KeySystemSequence_AddState(KeySystemSequence *seq, int add);
+void KeySystemSequence_PopTo(KeySystemSequence *seq, KeySystemSequenceFunction func);
 KeySystemScene *KeySystemScene_Create(void *work, HeapID heapId);
 void KeySystemScene_Free(KeySystemScene *scene);
 void KeySystemScene_Update(KeySystemScene *scene);
@@ -553,27 +554,28 @@ void KeySystemScene_RequestEnd(KeySystemScene *scene);
 BOOL KeySystemScene_IsIdle(KeySystemScene *scene);
 void KeySystemScene_Abort(KeySystemScene *scene);
 KeySystemOamText *KeySystemOamText_Create(const ClActorSetup *setup, u16 width, u16 height, u32 palette,
-                                          u8 paletteOffset, u32 surface, BmpOamSys *oamSys, HeapID heapId);
+                                          u8 paletteOffset, u32 surface, BmpOamSys *oamSystem, HeapID heapId);
 void KeySystemOamText_Free(KeySystemOamText *text);
 void KeySystemOamText_Print(KeySystemOamText *text, MsgData *msgData, u32 msgId, Font *font);
 void KeySystemOamText_SetColor(KeySystemOamText *text, u16 color);
 void KeySystemOamText_Update(KeySystemOamText *text);
 BOOL KeySystemOamText_IsDone(KeySystemOamText *text);
 BmpOamActor *KeySystemOamText_GetActor(KeySystemOamText *text);
-void KeySystemTween_Init(KeySystemTween *tween, const KeySystemPos *start, const KeySystemPos *end, int frames);
+void KeySystemTween_Init(KeySystemTween *tween, const KeySystemPosition *start, const KeySystemPosition *end,
+                         int frames);
 // Returns TRUE once the move is done
 BOOL KeySystemTween_Update(KeySystemTween *tween);
-void KeySystemTween_GetPos(const KeySystemTween *tween, ClActorPos *pos);
-void KeySystemAccelMove_Init(KeySystemAccelMove *move, const KeySystemPos *start, const KeySystemPos *end, fx32 speed,
-                             int frames);
+void KeySystemTween_GetPosition(const KeySystemTween *tween, ClActorPos *pos);
+void KeySystemAccelMove_Init(KeySystemAccelMove *move, const KeySystemPosition *start, const KeySystemPosition *end,
+                             fx32 speed, int frames);
 BOOL KeySystemAccelMove_Update(KeySystemAccelMove *move);
-void KeySystemAccelMove_GetPos(const KeySystemAccelMove *move, ClActorPos *pos);
+void KeySystemAccelMove_GetPosition(const KeySystemAccelMove *move, ClActorPos *pos);
 KeySystemScrollList *KeySystemScrollList_Create(const KeySystemScrollListSetup *setup, HeapID heapId);
 void KeySystemScrollList_Free(KeySystemScrollList *list);
 // Returns the value of the chosen item, or FRAMELIST_NONE
 u32 KeySystemScrollList_Update(KeySystemScrollList *list);
 BOOL KeySystemScrollList_Start(KeySystemScrollList *list);
-void KeySystemScrollList_GetPos(KeySystemScrollList *list, u32 *cursor, u32 *top);
+void KeySystemScrollList_GetPosition(KeySystemScrollList *list, u32 *cursor, u32 *top);
 KeySystemParticle *KeySystemParticle_Create(HeapID heapId);
 void KeySystemParticle_Free(KeySystemParticle *particle);
 void KeySystemParticle_Load(KeySystemParticle *particle, u32 arcId, u32 fileId, HeapID heapId);
@@ -581,7 +583,7 @@ void KeySystemParticle_Emit(KeySystemParticle *particle, int resourceId);
 // Blends two palettes by the cosine of angle and uploads the result
 void KeySystem_BlendPalette(u32 type, u16 *dest, u16 angle, u32 palette, const u16 *from, const u16 *to);
 // Loads a message, formatted with the word set
-StrBuf *KeySystem_LoadFormattedStr(WordSet *wordSet, MsgData *msgData, u32 msgId, HeapID heapId);
+StrBuf *KeySystem_LoadFormattedString(WordSet *wordSet, MsgData *msgData, u32 msgId, HeapID heapId);
 
 // key_system_net.c
 // The connection a KeySystemNet runs
@@ -699,12 +701,12 @@ KeySystemNetRequest *KeySystemNet_GetRequest(KeySystemNet *net);
 // key_system_flow.c (a guessed name)
 void KeySystemFlow_Init(KeySystemWork *wk, HeapID heapId);
 void KeySystemFlow_Exit(KeySystemWork *wk);
-void KeySystemFlow_SeqGameClear(KeySystemSeq *seq, int *state, void *work);
-void KeySystemFlow_SeqMenu(KeySystemSeq *seq, int *state, void *work);
+void KeySystemFlow_SequenceGameClear(KeySystemSequence *seq, int *state, void *work);
+void KeySystemFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *work);
 
 // data_convert_flow.c
 void DataConvert_Init(KeySystemWork *wk, HeapID heapId);
-void DataConvert_SeqMenu(KeySystemSeq *seq, int *state, void *work);
+void DataConvert_SequenceMenu(KeySystemSequence *seq, int *state, void *work);
 
 // wb_save_block.c (a guessed name)
 void *WBSaveBlock_Get(void *save, int block);
@@ -715,6 +717,6 @@ WBSaveData *WBSaveConvert_Create(void *save, HeapID heapId);
 // cygnus_flow.c
 void CygnusFlow_Init(KeySystemWork *wk, HeapID heapId);
 void CygnusFlow_Exit(KeySystemWork *wk);
-void CygnusFlow_SeqMenu(KeySystemSeq *seq, int *state, void *work);
+void CygnusFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *work);
 
 #endif // POKEBW2_APP_UNOVA_LINK_H

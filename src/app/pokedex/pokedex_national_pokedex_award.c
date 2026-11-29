@@ -85,7 +85,7 @@ typedef struct {
     u8 y;
     u8 unk2;
     u8 unk3;
-} NationalPokedexAwardWindowPos;
+} NationalPokedexAwardWindowPosition;
 
 typedef struct {
     u16 heapId;
@@ -138,7 +138,7 @@ static const NationalPokedexAwardWindowSetup sNationalPokedexAwardWindowSetups[W
 };
 
 // Where the windows go when the text is in kanji (the Japanese version's setting)
-static const NationalPokedexAwardWindowPos sNationalPokedexAwardKanjiWindowPositions[WINDOW_COUNT] = {
+static const NationalPokedexAwardWindowPosition sNationalPokedexAwardKanjiWindowPositions[WINDOW_COUNT] = {
     { 0, 0, 0, 0 }, { 0, 24, 0, 0 }, { 7, 4, 0, 0 }, { 6, 8, 0, 0 }, { 6, 17, 0, 0 },
 };
 
@@ -467,7 +467,7 @@ static void NationalPokedexAward_InitRibbon(NationalPokedexAwardWork *wk) {
     wk->chars = ClActSys_LoadChars(arc, 3, FALSE, 0, wk->heapId);
     wk->cellAnims = ClActSys_LoadCellAnims(arc, 8, 9, wk->heapId);
     GFL_ArcToolFree(arc);
-    wk->ribbon = ClActor_Create(NationalPokedexAwardGraphic_GetClActUnit(wk->graphic), wk->chars, wk->palette,
+    wk->ribbon = ClActor_Create(NationalPokedexAwardGraphic_GetCellActorUnit(wk->graphic), wk->chars, wk->palette,
                                 wk->cellAnims, sNationalPokedexAwardRibbonSetup, 0, wk->heapId);
     ClActor_SetVisible(wk->ribbon, TRUE);
     ClActor_SetAutoAnim(wk->ribbon, TRUE);

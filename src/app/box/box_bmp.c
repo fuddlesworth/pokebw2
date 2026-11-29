@@ -35,7 +35,7 @@
 #define BOX2_COLOR_FEMALE PRINT_COLOR(3, 4, 0)
 #define BOX2_COLOR_FULL PRINT_COLOR(5, 4, 0)
 #define BOX2_COLOR_BUTTON PRINT_COLOR(15, 12, 0)
-#define BOX2_COLOR_MSG PRINT_COLOR(1, 2, 15)
+#define BOX2_COLOR_MESSAGE PRINT_COLOR(1, 2, 15)
 
 typedef struct {
     u8 bg;
@@ -44,14 +44,14 @@ typedef struct {
     u8 width;
     u8 height;
     u8 palette;
-} Box2WinData;
+} Box2WindowData;
 
 // clang-format off
 // Regional dex table sentinel; the table uses999 for species without a number.
 #define BOX2_REGIONAL_DEX_NONE 999
 
 
-static const Box2WinData sWinData[BOX2_WIN_MAX] = {
+static const Box2WindowData sWinData[BOX2_WIN_MAX] = {
     {4, 1, 0, 30, 3, 15},  {4, 1, 6, 8, 2, 15},   {4, 1, 10, 8, 2, 15},  {4, 11, 10, 6, 2, 15},
     {4, 9, 10, 2, 2, 15},  {4, 1, 4, 7, 2, 15},   {4, 2, 14, 8, 2, 15},  {4, 2, 18, 11, 2, 15},
     {4, 2, 22, 12, 2, 15}, {4, 19, 16, 11, 8, 15}, {4, 19, 14, 11, 2, 15}, {4, 1, 12, 8, 2, 15},
@@ -64,7 +64,7 @@ static const Box2WinData sWinData[BOX2_WIN_MAX] = {
 // clang-format on
 
 void Box2Bmp_CreateWindows(Box2SysWork *syswk) {
-    const Box2WinData *data;
+    const Box2WindowData *data;
     u32 i;
 
     BmpWin_InitAllocator(HEAPID_BOX2_APP);
@@ -126,7 +126,8 @@ static void ClearWindowScreen(PrintWindow *window) {
 }
 
 // Prints a message into a window
-static void PrintMsg(Box2AppWork *app, u32 index, MsgData *msgData, u32 msgId, u32 x, u32 y, Font *font, u16 color) {
+static void PrintMessage(Box2AppWork *app, u32 index, MsgData *msgData, u32 msgId, u32 x, u32 y, Font *font,
+                         u16 color) {
     StrBuf *str = GFL_MsgDataLoadStrbufNew(msgData, msgId);
 
     PrintWindow_Print(&app->windows[index], app->printQueue, x, y, str, font, color);
@@ -134,8 +135,8 @@ static void PrintMsg(Box2AppWork *app, u32 index, MsgData *msgData, u32 msgId, u
 }
 
 // Prints a message into a window, with the words of the word set
-static void PrintFormattedMsg(Box2AppWork *app, u32 index, MsgData *msgData, u32 msgId, u32 x, u32 y, Font *font,
-                              u16 color) {
+static void PrintFormattedMessage(Box2AppWork *app, u32 index, MsgData *msgData, u32 msgId, u32 x, u32 y, Font *font,
+                                  u16 color) {
     StrBuf *str = GFL_MsgDataLoadStrbufNew(msgData, msgId);
 
     GFL_WordSetFormatStrbuf(app->wordSet, app->expandBuf, str);
@@ -143,7 +144,7 @@ static void PrintFormattedMsg(Box2AppWork *app, u32 index, MsgData *msgData, u32
     GFL_StrBufFree(str);
 }
 
-static MsgData *LoadBoxMsgData(void) {
+static MsgData *LoadBoxMessageData(void) {
     return GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX_WINDOWS, HEAPID_BOX2_APP);
 }
 
@@ -151,34 +152,34 @@ void Box2Bmp_PrintTitle(Box2SysWork *syswk) {
     Box2AppWork *app = syswk->app;
     MsgData *msgData;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WIN_TITLE].window), 0);
-    msgData = LoadBoxMsgData();
+    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WINDOW_TITLE].window), 0);
+    msgData = LoadBoxMessageData();
     // The titles follow the modes, from Deposit Pokémon on
-    PrintMsg(app, BOX2_WIN_TITLE, msgData, syswk->param->mode + BoxWindows_Text_DepositPokemon, 0, 8, app->font,
-             BOX2_COLOR_NORMAL);
+    PrintMessage(app, BOX2_WINDOW_TITLE, msgData, syswk->param->mode + BoxWindows_Text_DepositPokemon, 0, 8, app->font,
+                 BOX2_COLOR_NORMAL);
     GFL_MsgDataFree(msgData);
-    PushWindowScreen(&syswk->app->windows[BOX2_WIN_TITLE]);
+    PushWindowScreen(&syswk->app->windows[BOX2_WINDOW_TITLE]);
 }
 
 void Box2Bmp_PrintInfoLabels(Box2SysWork *syswk) {
     Box2AppWork *app = syswk->app;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WIN_MOVES_LABEL].window), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WIN_NATURE_LABEL].window), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WIN_ABILITY_LABEL].window), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WIN_ITEM_LABEL].window), 0);
-    PrintMsg(app, BOX2_WIN_MOVES_LABEL, app->msgData, Box_Text_MovesLearned, 0, 0, app->font, BOX2_COLOR_NORMAL);
-    PrintMsg(app, BOX2_WIN_NATURE_LABEL, app->msgData, Box_Text_Nature, 0, 0, app->font, BOX2_COLOR_NORMAL);
-    PrintMsg(app, BOX2_WIN_ABILITY_LABEL, app->msgData, Box_Text_Ability, 0, 0, app->font, BOX2_COLOR_NORMAL);
-    PrintMsg(app, BOX2_WIN_ITEM_LABEL, app->msgData, Box_Text_Item, 0, 0, app->font, BOX2_COLOR_NORMAL);
+    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WINDOW_MOVES_LABEL].window), 0);
+    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WINDOW_NATURE_LABEL].window), 0);
+    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WINDOW_ABILITY_LABEL].window), 0);
+    GFL_BitmapFill(BmpWin_GetBitmap(app->windows[BOX2_WINDOW_ITEM_LABEL].window), 0);
+    PrintMessage(app, BOX2_WINDOW_MOVES_LABEL, app->msgData, Box_Text_MovesLearned, 0, 0, app->font, BOX2_COLOR_NORMAL);
+    PrintMessage(app, BOX2_WINDOW_NATURE_LABEL, app->msgData, Box_Text_Nature, 0, 0, app->font, BOX2_COLOR_NORMAL);
+    PrintMessage(app, BOX2_WINDOW_ABILITY_LABEL, app->msgData, Box_Text_Ability, 0, 0, app->font, BOX2_COLOR_NORMAL);
+    PrintMessage(app, BOX2_WINDOW_ITEM_LABEL, app->msgData, Box_Text_Item, 0, 0, app->font, BOX2_COLOR_NORMAL);
 }
 
 // The species
-static void PrintInfoSpecies(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
+static void PrintInfoSpecies(Box2AppWork *app, Box2PokemonInfo *info, u32 index) {
     GFL_BitmapFill(BmpWin_GetBitmap(app->windows[index].window), 0);
     if (info->egg == FALSE) {
         setBoxPokemonSpeciesNameToStrbuf(app->wordSet, 0, info->pkm);
-        PrintFormattedMsg(app, index, app->msgData, Box_Text_Empty, 0, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintFormattedMessage(app, index, app->msgData, Box_Text_Empty, 0, 0, app->font, BOX2_COLOR_NORMAL);
     } else {
         RequestFlushChar(app, index);
         return;
@@ -187,23 +188,23 @@ static void PrintInfoSpecies(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
 }
 
 // The nickname
-static void PrintInfoNickname(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
+static void PrintInfoNickname(Box2AppWork *app, Box2PokemonInfo *info, u32 index) {
     GFL_BitmapFill(BmpWin_GetBitmap(app->windows[index].window), 0);
     loadBoxPokemonNameToStrbuf(app->wordSet, 0, info->pkm);
-    PrintFormattedMsg(app, index, app->msgData, Box_Text_Empty_2, 0, 0, app->font, BOX2_COLOR_NORMAL);
+    PrintFormattedMessage(app, index, app->msgData, Box_Text_Empty_2, 0, 0, app->font, BOX2_COLOR_NORMAL);
     PushWindowScreen(&app->windows[index]);
 }
 
 // The level
-static void PrintInfoLevel(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
+static void PrintInfoLevel(Box2AppWork *app, Box2PokemonInfo *info, u32 index) {
     u32 width;
 
     GFL_BitmapFill(BmpWin_GetBitmap(app->windows[index].window), 0);
     if (info->egg == FALSE) {
-        PrintFormattedMsg(app, index, app->msgData, Box_Text_Lv, 0, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintFormattedMessage(app, index, app->msgData, Box_Text_Lv, 0, 0, app->font, BOX2_COLOR_NORMAL);
         width = GFL_FontGetBlockWidth(app->expandBuf, app->font, 0);
         WordSetNumber(app->wordSet, 0, info->level, 3, 0, TRUE);
-        PrintFormattedMsg(app, index, app->msgData, Box_Text_Empty_23, width, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintFormattedMessage(app, index, app->msgData, Box_Text_Empty_23, width, 0, app->font, BOX2_COLOR_NORMAL);
     } else {
         RequestFlushChar(app, index);
         return;
@@ -212,13 +213,13 @@ static void PrintInfoLevel(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
 }
 
 // The sex
-static void PrintInfoSex(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
+static void PrintInfoSex(Box2AppWork *app, Box2PokemonInfo *info, u32 index) {
     GFL_BitmapFill(BmpWin_GetBitmap(app->windows[index].window), 0);
     if (info->egg == FALSE && info->sexPut == TRUE) {
         if (info->sex == GENDER_MALE) {
-            PrintMsg(app, index, app->msgData, Box_Text_Empty_18, 0, 0, app->font, BOX2_COLOR_MALE);
+            PrintMessage(app, index, app->msgData, Box_Text_Empty_18, 0, 0, app->font, BOX2_COLOR_MALE);
         } else if (info->sex == GENDER_FEMALE) {
-            PrintMsg(app, index, app->msgData, Box_Text_Empty_19, 0, 0, app->font, BOX2_COLOR_FEMALE);
+            PrintMessage(app, index, app->msgData, Box_Text_Empty_19, 0, 0, app->font, BOX2_COLOR_FEMALE);
         } else {
             RequestFlushChar(app, index);
             return;
@@ -231,7 +232,7 @@ static void PrintInfoSex(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
 }
 
 // The Pokédex number, in the national or the regional Pokédex
-static void PrintInfoDexNumber(Box2SysWork *syswk, Box2PokeInfo *info, u32 index) {
+static void PrintInfoDexNumber(Box2SysWork *syswk, Box2PokemonInfo *info, u32 index) {
     u32 width;
     u16 number;
 
@@ -243,12 +244,12 @@ static void PrintInfoDexNumber(Box2SysWork *syswk, Box2PokeInfo *info, u32 index
             number = syswk->app->regionalDex[info->species];
         }
         if (number != BOX2_REGIONAL_DEX_NONE) {
-            PrintFormattedMsg(syswk->app, index, syswk->app->msgData, Box_Text_No, 0, 0, syswk->app->font,
-                              BOX2_COLOR_NORMAL);
+            PrintFormattedMessage(syswk->app, index, syswk->app->msgData, Box_Text_No, 0, 0, syswk->app->font,
+                                  BOX2_COLOR_NORMAL);
             width = GFL_FontGetBlockWidth(syswk->app->expandBuf, syswk->app->font, 0);
             WordSetNumber(syswk->app->wordSet, 0, number, 3, 2, TRUE);
-            PrintFormattedMsg(syswk->app, index, syswk->app->msgData, Box_Text_Empty_24, width, 0, syswk->app->font,
-                              BOX2_COLOR_NORMAL);
+            PrintFormattedMessage(syswk->app, index, syswk->app->msgData, Box_Text_Empty_24, width, 0, syswk->app->font,
+                                  BOX2_COLOR_NORMAL);
         } else {
             RequestFlushChar(syswk->app, index);
             return;
@@ -261,43 +262,43 @@ static void PrintInfoDexNumber(Box2SysWork *syswk, Box2PokeInfo *info, u32 index
 }
 
 // The nature
-static void PrintInfoNature(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
+static void PrintInfoNature(Box2AppWork *app, Box2PokemonInfo *info, u32 index) {
     GFL_BitmapFill(BmpWin_GetBitmap(app->windows[index].window), 0);
     if (info->egg == FALSE) {
         loadNatureToStrbuf(app->wordSet, 0, info->nature);
-        PrintFormattedMsg(app, index, app->msgData, Box_Text_Empty_21, 0, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintFormattedMessage(app, index, app->msgData, Box_Text_Empty_21, 0, 0, app->font, BOX2_COLOR_NORMAL);
     } else {
-        PrintMsg(app, index, app->msgData, Box_Text_Empty_25, 0, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintMessage(app, index, app->msgData, Box_Text_Empty_25, 0, 0, app->font, BOX2_COLOR_NORMAL);
     }
     PushWindowScreen(&app->windows[index]);
 }
 
 // The ability
-static void PrintInfoAbility(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
+static void PrintInfoAbility(Box2AppWork *app, Box2PokemonInfo *info, u32 index) {
     GFL_BitmapFill(BmpWin_GetBitmap(app->windows[index].window), 0);
     if (info->egg == FALSE) {
         loadAbilityNameToStrbuf(app->wordSet, 0, info->ability);
-        PrintFormattedMsg(app, index, app->msgData, Box_Text_Empty_20, 0, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintFormattedMessage(app, index, app->msgData, Box_Text_Empty_20, 0, 0, app->font, BOX2_COLOR_NORMAL);
     } else {
-        PrintMsg(app, index, app->msgData, Box_Text_Empty_25, 0, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintMessage(app, index, app->msgData, Box_Text_Empty_25, 0, 0, app->font, BOX2_COLOR_NORMAL);
     }
     PushWindowScreen(&app->windows[index]);
 }
 
 // The held item
-static void PrintInfoItem(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
+static void PrintInfoItem(Box2AppWork *app, Box2PokemonInfo *info, u32 index) {
     GFL_BitmapFill(BmpWin_GetBitmap(app->windows[index].window), 0);
     if (info->item != ITEM_NONE) {
         loadItemNameToStrbuf(app->wordSet, 0, info->item);
-        PrintFormattedMsg(app, index, app->msgData, Box_Text_Empty_22, 0, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintFormattedMessage(app, index, app->msgData, Box_Text_Empty_22, 0, 0, app->font, BOX2_COLOR_NORMAL);
     } else {
-        PrintMsg(app, index, app->msgData, Box_Text_None, 0, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintMessage(app, index, app->msgData, Box_Text_None, 0, 0, app->font, BOX2_COLOR_NORMAL);
     }
     PushWindowScreen(&app->windows[index]);
 }
 
 // The moves
-static void PrintInfoMoves(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
+static void PrintInfoMoves(Box2AppWork *app, Box2PokemonInfo *info, u32 index) {
     MsgData *msgData;
     u32 i;
 
@@ -305,32 +306,32 @@ static void PrintInfoMoves(Box2AppWork *app, Box2PokeInfo *info, u32 index) {
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_NAMES, HEAPID_TAIL(HEAPID_BOX2_APP));
     if (info->egg == FALSE) {
         for (i = 0; i < 4; i++) {
-            PrintMsg(app, index, msgData, info->moveId[i], 0, i * 16, app->font, BOX2_COLOR_NORMAL);
+            PrintMessage(app, index, msgData, info->moveId[i], 0, i * 16, app->font, BOX2_COLOR_NORMAL);
         }
     } else {
-        PrintMsg(app, index, app->msgData, Box_Text_Empty_25, 0, 0, app->font, BOX2_COLOR_NORMAL);
+        PrintMessage(app, index, app->msgData, Box_Text_Empty_25, 0, 0, app->font, BOX2_COLOR_NORMAL);
     }
     GFL_MsgDataFree(msgData);
     PushWindowScreen(&app->windows[index]);
 }
 
-void Box2Bmp_PrintPokeInfo(Box2SysWork *syswk, Box2PokeInfo *info) {
-    PrintInfoSpecies(syswk->app, info, BOX2_WIN_SPECIES);
-    PrintInfoNickname(syswk->app, info, BOX2_WIN_NICKNAME);
-    PrintInfoLevel(syswk->app, info, BOX2_WIN_LEVEL);
-    PrintInfoSex(syswk->app, info, BOX2_WIN_GENDER);
+void Box2Bmp_PrintPokemonInfo(Box2SysWork *syswk, Box2PokemonInfo *info) {
+    PrintInfoSpecies(syswk->app, info, BOX2_WINDOW_SPECIES);
+    PrintInfoNickname(syswk->app, info, BOX2_WINDOW_NICKNAME);
+    PrintInfoLevel(syswk->app, info, BOX2_WINDOW_LEVEL);
+    PrintInfoSex(syswk->app, info, BOX2_WINDOW_GENDER);
     PrintInfoDexNumber(syswk, info, BOX2_WIN_DEX_NUMBER);
-    PrintInfoNature(syswk->app, info, BOX2_WIN_NATURE);
-    PrintInfoAbility(syswk->app, info, BOX2_WIN_ABILITY);
-    PrintInfoItem(syswk->app, info, BOX2_WIN_ITEM);
-    PrintInfoMoves(syswk->app, info, BOX2_WIN_MOVES);
-    PushWindowScreen(&syswk->app->windows[BOX2_WIN_MOVES_LABEL]);
-    PushWindowScreen(&syswk->app->windows[BOX2_WIN_NATURE_LABEL]);
-    PushWindowScreen(&syswk->app->windows[BOX2_WIN_ABILITY_LABEL]);
-    PushWindowScreen(&syswk->app->windows[BOX2_WIN_ITEM_LABEL]);
+    PrintInfoNature(syswk->app, info, BOX2_WINDOW_NATURE);
+    PrintInfoAbility(syswk->app, info, BOX2_WINDOW_ABILITY);
+    PrintInfoItem(syswk->app, info, BOX2_WINDOW_ITEM);
+    PrintInfoMoves(syswk->app, info, BOX2_WINDOW_MOVES);
+    PushWindowScreen(&syswk->app->windows[BOX2_WINDOW_MOVES_LABEL]);
+    PushWindowScreen(&syswk->app->windows[BOX2_WINDOW_NATURE_LABEL]);
+    PushWindowScreen(&syswk->app->windows[BOX2_WINDOW_ABILITY_LABEL]);
+    PushWindowScreen(&syswk->app->windows[BOX2_WINDOW_ITEM_LABEL]);
 }
 
-void Box2Bmp_ClearPokeInfo(Box2AppWork *app) {
+void Box2Bmp_ClearPokemonInfo(Box2AppWork *app) {
     u32 i;
 
     for (i = 1; i <= 9; i++) {
@@ -338,10 +339,10 @@ void Box2Bmp_ClearPokeInfo(Box2AppWork *app) {
         GFL_BitmapFill(BmpWin_GetBitmap(app->windows[i].window), 0);
         RequestFlushChar(app, i);
     }
-    ClearWindowScreen(&app->windows[BOX2_WIN_MOVES_LABEL]);
-    ClearWindowScreen(&app->windows[BOX2_WIN_NATURE_LABEL]);
-    ClearWindowScreen(&app->windows[BOX2_WIN_ABILITY_LABEL]);
-    ClearWindowScreen(&app->windows[BOX2_WIN_ITEM_LABEL]);
+    ClearWindowScreen(&app->windows[BOX2_WINDOW_MOVES_LABEL]);
+    ClearWindowScreen(&app->windows[BOX2_WINDOW_NATURE_LABEL]);
+    ClearWindowScreen(&app->windows[BOX2_WINDOW_ABILITY_LABEL]);
+    ClearWindowScreen(&app->windows[BOX2_WINDOW_ITEM_LABEL]);
 }
 
 // Draws a button into a window: its frame from the tiles of the box's graphics, an arrow if asked, and the message
@@ -438,27 +439,28 @@ static void InitWindowFrame(BGWinFrame *frames, u32 index, BmpWin *window) {
 }
 
 void Box2Bmp_InitMenuFrames(Box2AppWork *app) {
-    InitWindowFrame(app->bgWinFrame, BOX2_FRAME_MENU_FIRST, app->windows[BOX2_WIN_MENU_FIRST].window);
-    InitWindowFrame(app->bgWinFrame, BOX2_FRAME_MENU_SECOND, app->windows[BOX2_WIN_MENU_SECOND].window);
-    InitWindowFrame(app->bgWinFrame, BOX2_FRAME_MENU_THIRD, app->windows[BOX2_WIN_MENU_THIRD].window);
-    InitWindowFrame(app->bgWinFrame, BOX2_FRAME_MENU_FOURTH, app->windows[BOX2_WIN_MENU_FOURTH].window);
-    InitWindowFrame(app->bgWinFrame, BOX2_FRAME_MENU_FIFTH, app->windows[BOX2_WIN_MENU_FIFTH].window);
-    InitWindowFrame(app->bgWinFrame, BOX2_FRAME_MENU_LAST, app->windows[BOX2_WIN_MENU_LAST].window);
+    InitWindowFrame(app->bgWindowFrame, BOX2_FRAME_MENU_FIRST, app->windows[BOX2_WINDOW_MENU_FIRST].window);
+    InitWindowFrame(app->bgWindowFrame, BOX2_FRAME_MENU_SECOND, app->windows[BOX2_WINDOW_MENU_SECOND].window);
+    InitWindowFrame(app->bgWindowFrame, BOX2_FRAME_MENU_THIRD, app->windows[BOX2_WINDOW_MENU_THIRD].window);
+    InitWindowFrame(app->bgWindowFrame, BOX2_FRAME_MENU_FOURTH, app->windows[BOX2_WINDOW_MENU_FOURTH].window);
+    InitWindowFrame(app->bgWindowFrame, BOX2_FRAME_MENU_FIFTH, app->windows[BOX2_WINDOW_MENU_FIFTH].window);
+    InitWindowFrame(app->bgWindowFrame, BOX2_FRAME_MENU_LAST, app->windows[BOX2_WINDOW_MENU_LAST].window);
 }
 
 void Box2Bmp_InitPartyButton(Box2SysWork *syswk) {
     if (syswk->param->mode == BOX2_MODE_BATTLE_BOX) {
-        DrawFrameButton(syswk, BOX2_WIN_PARTY_BUTTON, Box_Text_BattleBox);
+        DrawFrameButton(syswk, BOX2_WINDOW_PARTY_BUTTON, Box_Text_BattleBox);
     } else {
-        DrawFrameButton(syswk, BOX2_WIN_PARTY_BUTTON, Box_Text_Party);
+        DrawFrameButton(syswk, BOX2_WINDOW_PARTY_BUTTON, Box_Text_Party);
     }
-    InitWindowFrame(syswk->app->bgWinFrame, BOX2_FRAME_PARTY_BUTTON, syswk->app->windows[BOX2_WIN_PARTY_BUTTON].window);
+    InitWindowFrame(syswk->app->bgWindowFrame, BOX2_FRAME_PARTY_BUTTON,
+                    syswk->app->windows[BOX2_WINDOW_PARTY_BUTTON].window);
 }
 
 void Box2Bmp_InitBoxListButton(Box2SysWork *syswk) {
-    DrawFrameButton(syswk, BOX2_WIN_BOX_LIST_BUTTON, Box_Text_BoxList);
-    InitWindowFrame(syswk->app->bgWinFrame, BOX2_FRAME_BOX_LIST_BUTTON,
-                    syswk->app->windows[BOX2_WIN_BOX_LIST_BUTTON].window);
+    DrawFrameButton(syswk, BOX2_WINDOW_BOX_LIST_BUTTON, Box_Text_BoxList);
+    InitWindowFrame(syswk->app->bgWindowFrame, BOX2_FRAME_BOX_LIST_BUTTON,
+                    syswk->app->windows[BOX2_WINDOW_BOX_LIST_BUTTON].window);
 }
 
 // Draws a box's name, centered, into a text object
@@ -503,7 +505,7 @@ void Box2Bmp_PutTrayCount(Box2SysWork *syswk, u32 tray, u32 index) {
     WordSetNumber(syswk->app->wordSet, 0, count, 2, 0, TRUE);
     GFL_WordSetFormatStrbuf(syswk->app->wordSet, syswk->app->expandBuf, str);
     GFL_BitmapFill(syswk->app->fontOam[index].bitmap, 0);
-    if (count == BOX2_TRAY_POKE_MAX) {
+    if (count == BOX2_TRAY_POKEMON_MAX) {
         GFL_TextRendererDrawToBitmapEx(syswk->app->fontOam[index].bitmap, 0, 0, syswk->app->expandBuf,
                                        syswk->app->smallFont, BOX2_COLOR_FULL);
     } else {
@@ -515,17 +517,17 @@ void Box2Bmp_PutTrayCount(Box2SysWork *syswk, u32 tray, u32 index) {
 }
 
 static void InitMarkingButtons(Box2SysWork *syswk) {
-    DrawMenuButton(syswk, BOX2_WIN_MARK_CONFIRM, Box_Text_Confirm, FALSE);
-    DrawMenuButton(syswk, BOX2_WIN_MARK_CANCEL, Box_Text_Cancel_3, TRUE);
-    BGWinFrame_SetPalette(syswk->app->bgWinFrame, BOX2_FRAME_MARKINGS, 0, 9, 11, 3, 12);
-    BGWinFrame_SetPalette(syswk->app->bgWinFrame, BOX2_FRAME_MARKINGS, 0, 12, 11, 3, 12);
+    DrawMenuButton(syswk, BOX2_WINDOW_MARK_CONFIRM, Box_Text_Confirm, FALSE);
+    DrawMenuButton(syswk, BOX2_WINDOW_MARK_CANCEL, Box_Text_Cancel_3, TRUE);
+    BGWinFrame_SetPalette(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS, 0, 9, 11, 3, 12);
+    BGWinFrame_SetPalette(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS, 0, 12, 11, 3, 12);
 }
 
 void Box2Bmp_InitMarkingFrame(Box2SysWork *syswk) {
-    BGWinFrame_WriteBmpWin(syswk->app->bgWinFrame, BOX2_FRAME_MARKINGS,
-                           syswk->app->windows[BOX2_WIN_MARK_CONFIRM].window);
-    BGWinFrame_WriteBmpWin(syswk->app->bgWinFrame, BOX2_FRAME_MARKINGS,
-                           syswk->app->windows[BOX2_WIN_MARK_CANCEL].window);
+    BGWinFrame_WriteBmpWin(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS,
+                           syswk->app->windows[BOX2_WINDOW_MARK_CONFIRM].window);
+    BGWinFrame_WriteBmpWin(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS,
+                           syswk->app->windows[BOX2_WINDOW_MARK_CANCEL].window);
     InitMarkingButtons(syswk);
 }
 
@@ -533,7 +535,7 @@ void Box2Bmp_OpenMenu(Box2SysWork *syswk, const Box2MenuItem *items, u32 count) 
     u16 width, height;
     u32 i = 0;
 
-    BGWinFrame_GetSize(syswk->app->bgWinFrame, BOX2_FRAME_MENU_FIRST, &width, &height);
+    BGWinFrame_GetSize(syswk->app->bgWindowFrame, BOX2_FRAME_MENU_FIRST, &width, &height);
     for (; i < count; i++) {
         const Box2MenuItem *item = &items[count - 1 - i];
 
@@ -542,7 +544,7 @@ void Box2Bmp_OpenMenu(Box2SysWork *syswk, const Box2MenuItem *items, u32 count) 
         } else {
             DrawMenuButton(syswk, 19 - i, item->msgId, TRUE);
         }
-        BGWinFrame_SetPalette(syswk->app->bgWinFrame, 5 - i, 0, 0, width, height, 12);
+        BGWinFrame_SetPalette(syswk->app->bgWindowFrame, 5 - i, 0, 0, width, height, 12);
     }
     for (; count < 6; count++) {
         u32 index = 19 - count;
@@ -552,25 +554,25 @@ void Box2Bmp_OpenMenu(Box2SysWork *syswk, const Box2MenuItem *items, u32 count) 
     }
 }
 
-static void DrawMsgWindowFrame(Box2SysWork *syswk, BmpWin *window) {
+static void DrawMessageWindowFrame(Box2SysWork *syswk, BmpWin *window) {
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     BmpWin_DrawFrame(window, 2, syswk->app->cursorChars, 10);
 }
 
-void Box2Bmp_ClearMsgWindow(Box2AppWork *app, u32 index) {
+void Box2Bmp_ClearMessageWindow(Box2AppWork *app, u32 index) {
     BmpWin_ClearFrame(app->windows[index].window, 1);
 }
 
-void Box2Bmp_ClearMsgWindowNow(Box2AppWork *app, u32 index) {
+void Box2Bmp_ClearMessageWindowNow(Box2AppWork *app, u32 index) {
     BmpWin_ClearFrame(app->windows[index].window, 0);
 }
 
 // Prints a message of the box's messages into a message window
-static void PrintBoxMsg(Box2SysWork *syswk, u32 msgId, u32 index) {
-    MsgData *msgData = LoadBoxMsgData();
+static void PrintBoxMessage(Box2SysWork *syswk, u32 msgId, u32 index) {
+    MsgData *msgData = LoadBoxMessageData();
 
-    DrawMsgWindowFrame(syswk, syswk->app->windows[index].window);
-    PrintFormattedMsg(syswk->app, index, msgData, msgId, 0, 0, syswk->app->font, BOX2_COLOR_MSG);
+    DrawMessageWindowFrame(syswk, syswk->app->windows[index].window);
+    PrintFormattedMessage(syswk->app, index, msgData, msgId, 0, 0, syswk->app->font, BOX2_COLOR_MESSAGE);
     PushWindowScreen(&syswk->app->windows[index]);
     GFL_MsgDataFree(msgData);
     Box2Obj_HideButtons(syswk);
@@ -578,83 +580,83 @@ static void PrintBoxMsg(Box2SysWork *syswk, u32 msgId, u32 index) {
 
 void Box2Bmp_PrintContinue(Box2SysWork *syswk, u32 index) {
     if (syswk->param->mode == BOX2_MODE_DREAM_WORLD) {
-        PrintBoxMsg(syswk, BoxWindows_Text_SelectAnotherPokemon, index);
+        PrintBoxMessage(syswk, BoxWindows_Text_SelectAnotherPokemon, index);
     } else {
-        PrintBoxMsg(syswk, BoxWindows_Text_ContinueBoxOperations, index);
+        PrintBoxMessage(syswk, BoxWindows_Text_ContinueBoxOperations, index);
     }
 }
 
 void Box2Bmp_PrintTakeItem(Box2SysWork *syswk, u32 item, u32 index) {
     loadItemNameToStrbuf(syswk->app->wordSet, 0, item);
-    PrintBoxMsg(syswk, BoxWindows_Text_Take, index);
+    PrintBoxMessage(syswk, BoxWindows_Text_Take, index);
 }
 
 void Box2Bmp_PrintMailCantTake(Box2SysWork *syswk, u32 index) {
-    PrintBoxMsg(syswk, BoxWindows_Text_MailCantTakenAway, index);
+    PrintBoxMessage(syswk, BoxWindows_Text_MailCantTakenAway, index);
 }
 
 void Box2Bmp_PrintMailCantMove(Box2SysWork *syswk, u32 index) {
-    PrintBoxMsg(syswk, BoxWindows_Text_MailCannotMoved, index);
+    PrintBoxMessage(syswk, BoxWindows_Text_MailCannotMoved, index);
 }
 
 void Box2Bmp_PrintTookItem(Box2SysWork *syswk, u32 item, u32 index) {
     loadItemNameToStrbuf(syswk->app->wordSet, 0, item);
-    PrintBoxMsg(syswk, BoxWindows_Text_Took, index);
+    PrintBoxMessage(syswk, BoxWindows_Text_Took, index);
 }
 
 void Box2Bmp_PrintBagFull(Box2SysWork *syswk, u32 index) {
-    PrintBoxMsg(syswk, BoxWindows_Text_BagFull, index);
+    PrintBoxMessage(syswk, BoxWindows_Text_BagFull, index);
 }
 
 void Box2Bmp_PrintGiveItem(Box2SysWork *syswk, u32 item, u32 index) {
     if (item == ITEM_NONE) {
         loadItemNameToStrbuf(syswk->app->wordSet, 0, ITEM_GRISEOUS_ORB);
-        PrintBoxMsg(syswk, BoxWindows_Text_CannotHold, index);
+        PrintBoxMessage(syswk, BoxWindows_Text_CannotHold, index);
     } else if (PML_ItemIsMail(item) == TRUE) {
-        PrintBoxMsg(syswk, BoxWindows_Text_CannotHoldMailHere, index);
+        PrintBoxMessage(syswk, BoxWindows_Text_CannotHoldMailHere, index);
     } else {
         loadItemNameToStrbuf(syswk->app->wordSet, 0, item);
-        PrintBoxMsg(syswk, BoxWindows_Text_NowBeingHeld, index);
+        PrintBoxMessage(syswk, BoxWindows_Text_NowBeingHeld, index);
     }
 }
 
 void Box2Bmp_PrintTouchMark(Box2SysWork *syswk, u32 index) {
-    PrintBoxMsg(syswk, BoxWindows_Text_TouchMark, index);
+    PrintBoxMessage(syswk, BoxWindows_Text_TouchMark, index);
 }
 
-void Box2Bmp_PrintReleaseMsg(Box2SysWork *syswk, u32 type, u32 index) {
+void Box2Bmp_PrintReleaseMessage(Box2SysWork *syswk, u32 type, u32 index) {
     u32 msgId;
 
     switch (type) {
-    case BOX2_RELEASE_MSG_ASK:
+    case BOX2_RELEASE_MESSAGE_ASK:
         msgId = BoxWindows_Text_ReleasePokemon;
         break;
-    case BOX2_RELEASE_MSG_RELEASED:
+    case BOX2_RELEASE_MESSAGE_RELEASED:
         msgId = BoxWindows_Text_Released;
         loadBoxPokemonNameToStrbuf(syswk->app->wordSet, 0, Box2Main_GetBoxPkm(syswk, syswk->tray, syswk->pos));
         break;
-    case BOX2_RELEASE_MSG_BYE_BYE:
+    case BOX2_RELEASE_MESSAGE_BYE_BYE:
         msgId = BoxWindows_Text_ByeBye;
         loadBoxPokemonNameToStrbuf(syswk->app->wordSet, 0, Box2Main_GetBoxPkm(syswk, syswk->tray, syswk->pos));
         break;
-    case BOX2_RELEASE_MSG_EGG:
+    case BOX2_RELEASE_MESSAGE_EGG:
         msgId = BoxWindows_Text_CantReleaseEgg;
         break;
-    case BOX2_RELEASE_MSG_FUSED_KYUREM:
+    case BOX2_RELEASE_MESSAGE_FUSED_KYUREM:
         msgId = BoxWindows_Text_CantReleaseFusedKyurem;
         break;
-    case BOX2_RELEASE_MSG_CAME_BACK:
+    case BOX2_RELEASE_MESSAGE_CAME_BACK:
         msgId = BoxWindows_Text_CameBack;
         loadBoxPokemonNameToStrbuf(syswk->app->wordSet, 0, Box2Main_GetBoxPkm(syswk, syswk->tray, syswk->pos));
         break;
-    case BOX2_RELEASE_MSG_WORRIED:
+    case BOX2_RELEASE_MESSAGE_WORRIED:
         msgId = BoxWindows_Text_WorriedAbout;
         break;
-    case BOX2_RELEASE_MSG_LAST_POKEMON:
+    case BOX2_RELEASE_MESSAGE_LAST_POKEMON:
         msgId = BoxWindows_Text_ThatsLastPokemon;
         break;
     }
-    PrintBoxMsg(syswk, msgId, index);
+    PrintBoxMessage(syswk, msgId, index);
 }
 
 void Box2Bmp_PrintPrompt(Box2SysWork *syswk, u32 type, u32 index) {
@@ -674,72 +676,72 @@ void Box2Bmp_PrintPrompt(Box2SysWork *syswk, u32 type, u32 index) {
         msgId = BoxWindows_Text_PickWallpaper;
         break;
     }
-    PrintBoxMsg(syswk, msgId, index);
+    PrintBoxMessage(syswk, msgId, index);
 }
 
-void Box2Bmp_PrintPokeMoveMsg(Box2SysWork *syswk, u32 pos, u32 type, u32 index) {
+void Box2Bmp_PrintPokemonMoveMessage(Box2SysWork *syswk, u32 pos, u32 type, u32 index) {
     u32 msgId;
 
     switch (type) {
-    case BOX2_POKEMOVE_MSG_WHICH_TO_TAKE:
+    case BOX2_POKEMOVE_MESSAGE_WHICH_TO_TAKE:
         msgId = BoxWindows_Text_WhichOneWillTake;
         break;
-    case BOX2_POKEMOVE_MSG_SELECTED:
+    case BOX2_POKEMOVE_MESSAGE_SELECTED:
         msgId = BoxWindows_Text_Selected;
         loadBoxPokemonNameToStrbuf(syswk->app->wordSet, 0, Box2Main_GetBoxPkm(syswk, syswk->tray, syswk->pos));
         break;
-    case BOX2_POKEMOVE_MSG_PARTY_FULL:
+    case BOX2_POKEMOVE_MESSAGE_PARTY_FULL:
         msgId = BoxWindows_Text_PartysFull;
         break;
-    case BOX2_POKEMOVE_MSG_WHICH_BOX:
+    case BOX2_POKEMOVE_MESSAGE_WHICH_BOX:
         msgId = BoxWindows_Text_PlaceWhichBox;
         break;
-    case BOX2_POKEMOVE_MSG_BOX_FULL:
+    case BOX2_POKEMOVE_MESSAGE_BOX_FULL:
         msgId = BoxWindows_Text_BoxFull;
         break;
-    case BOX2_POKEMOVE_MSG_REMOVE_MAIL:
+    case BOX2_POKEMOVE_MESSAGE_REMOVE_MAIL:
         msgId = BoxWindows_Text_PleaseRemoveMail;
         break;
     }
-    PrintBoxMsg(syswk, msgId, index);
+    PrintBoxMessage(syswk, msgId, index);
 }
 
-void Box2Bmp_PrintItemMsg(Box2SysWork *syswk, u32 type, u32 index) {
+void Box2Bmp_PrintItemMessage(Box2SysWork *syswk, u32 type, u32 index) {
     u32 msgId;
 
     switch (type) {
-    case BOX2_ITEM_MSG_CAN_HOLD:
+    case BOX2_ITEM_MESSAGE_CAN_HOLD:
         msgId = BoxWindows_Text_CanHoldItem;
         break;
-    case BOX2_ITEM_MSG_SELECTED:
+    case BOX2_ITEM_MESSAGE_SELECTED:
         msgId = BoxWindows_Text_Selected_2;
         loadItemNameToStrbuf(syswk->app->wordSet, 0, syswk->app->getItem);
         break;
-    case BOX2_ITEM_MSG_PUT_AWAY:
+    case BOX2_ITEM_MESSAGE_PUT_AWAY:
         msgId = BoxWindows_Text_PutAway;
         loadItemNameToStrbuf(syswk->app->wordSet, 0, syswk->app->getItem);
         break;
-    case BOX2_ITEM_MSG_PLACED_IN_BAG:
+    case BOX2_ITEM_MESSAGE_PLACED_IN_BAG:
         msgId = BoxWindows_Text_PlacedBag;
         loadItemNameToStrbuf(syswk->app->wordSet, 0, syswk->app->getItem);
         break;
-    case BOX2_ITEM_MSG_MAIL_CANT_TAKE:
+    case BOX2_ITEM_MESSAGE_MAIL_CANT_TAKE:
         msgId = BoxWindows_Text_MailCantTakenAway;
         break;
-    case BOX2_ITEM_MSG_EGG_CANT_HOLD:
+    case BOX2_ITEM_MESSAGE_EGG_CANT_HOLD:
         msgId = BoxWindows_Text_EggCantHoldItem;
         break;
-    case BOX2_ITEM_MSG_BAG_FULL:
+    case BOX2_ITEM_MESSAGE_BAG_FULL:
         msgId = BoxWindows_Text_BagFull;
         break;
-    case BOX2_ITEM_MSG_MAIL_CANT_MOVE:
+    case BOX2_ITEM_MESSAGE_MAIL_CANT_MOVE:
         msgId = BoxWindows_Text_MailCannotMoved_2;
         break;
     }
-    PrintBoxMsg(syswk, msgId, index);
+    PrintBoxMessage(syswk, msgId, index);
 }
 
-void Box2Bmp_PrintDenyMsg(Box2SysWork *syswk, u32 type, u32 index) {
+void Box2Bmp_PrintDenyMessage(Box2SysWork *syswk, u32 type, u32 index) {
     u32 msgId;
 
     switch (type) {
@@ -756,19 +758,19 @@ void Box2Bmp_PrintDenyMsg(Box2SysWork *syswk, u32 type, u32 index) {
         msgId = BoxWindows_Text_PokemonDoesntSeemSleepy;
         break;
     }
-    PrintBoxMsg(syswk, msgId, index);
+    PrintBoxMessage(syswk, msgId, index);
 }
 
 void Box2Bmp_PrintTuckIn(Box2SysWork *syswk) {
     loadBoxPokemonNameToStrbuf(syswk->app->wordSet, 0, Box2Main_GetBoxPkm(syswk, syswk->tray, syswk->pos));
-    PrintBoxMsg(syswk, BoxWindows_Text_WillTuckedOk, BOX2_WIN_MESSAGE_TALL);
+    PrintBoxMessage(syswk, BoxWindows_Text_WillTuckedOk, BOX2_WINDOW_MESSAGE_TALL);
 }
 
 void Box2Bmp_PrintBattleBoxLocked(Box2SysWork *syswk, BOOL items) {
     if (items == FALSE) {
-        PrintBoxMsg(syswk, BoxWindows_Text_BattleBoxLockedCannot, BOX2_WIN_MESSAGE_TALL);
+        PrintBoxMessage(syswk, BoxWindows_Text_BattleBoxLockedCannot, BOX2_WINDOW_MESSAGE_TALL);
     } else {
-        PrintBoxMsg(syswk, BoxWindows_Text_BattleBoxLockedItems, BOX2_WIN_MESSAGE_TALL);
+        PrintBoxMessage(syswk, BoxWindows_Text_BattleBoxLockedItems, BOX2_WINDOW_MESSAGE_TALL);
     }
 }
 

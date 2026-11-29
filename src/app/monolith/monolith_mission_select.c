@@ -141,22 +141,22 @@ enum {
 };
 
 enum {
-    MONOLITH_MISSION_SEQ_START,
-    MONOLITH_MISSION_SEQ_SHOW_HELP,
-    MONOLITH_MISSION_SEQ_WAIT_HELP,
-    MONOLITH_MISSION_SEQ_WAIT_RELEASE,
-    MONOLITH_MISSION_SEQ_INPUT,
-    MONOLITH_MISSION_SEQ_ASK,
-    MONOLITH_MISSION_SEQ_WAIT_ASK,
-    MONOLITH_MISSION_SEQ_YES_NO,
-    MONOLITH_MISSION_SEQ_JOIN,
-    MONOLITH_MISSION_SEQ_WAIT_JOINED,
-    MONOLITH_MISSION_SEQ_WAIT_TIME,
-    MONOLITH_MISSION_SEQ_WAIT_TOUCH_RELEASE,
-    MONOLITH_MISSION_SEQ_RETURN,
-    MONOLITH_MISSION_SEQ_WAIT_DISCONNECT,
-    MONOLITH_MISSION_SEQ_BOOT_COMM,
-    MONOLITH_MISSION_SEQ_END,
+    MONOLITH_MISSION_SEQUENCE_START,
+    MONOLITH_MISSION_SEQUENCE_SHOW_HELP,
+    MONOLITH_MISSION_SEQUENCE_WAIT_HELP,
+    MONOLITH_MISSION_SEQUENCE_WAIT_RELEASE,
+    MONOLITH_MISSION_SEQUENCE_INPUT,
+    MONOLITH_MISSION_SEQUENCE_ASK,
+    MONOLITH_MISSION_SEQUENCE_WAIT_ASK,
+    MONOLITH_MISSION_SEQUENCE_YES_NUMBER,
+    MONOLITH_MISSION_SEQUENCE_JOIN,
+    MONOLITH_MISSION_SEQUENCE_WAIT_JOINED,
+    MONOLITH_MISSION_SEQUENCE_WAIT_TIME,
+    MONOLITH_MISSION_SEQUENCE_WAIT_TOUCH_RELEASE,
+    MONOLITH_MISSION_SEQUENCE_RETURN,
+    MONOLITH_MISSION_SEQUENCE_WAIT_DISCONNECT,
+    MONOLITH_MISSION_SEQUENCE_BOOT_COMM,
+    MONOLITH_MISSION_SEQUENCE_END,
 };
 
 // What the save knows of a mission: the highest level cleared, and whether it is new
@@ -216,7 +216,7 @@ typedef struct {
     u32 unk2E4;
     int cursor;
     int prevCursor;
-    int prevCursor2;
+    int previousCursor2;
     // The row picked to join, or MONOLITH_MISSION_NONE
     int selected;
     BOOL cursorChanged;
@@ -290,7 +290,7 @@ static BOOL MonolithMission_SetCursor(MonolithMissionWork *mfw, int index, u32 b
 static void MonolithMission_SetRowPalette(MonolithMissionWork *mfw, int index, int palette);
 static void MonolithMission_HighlightRow(MonolithMissionWork *mfw, int index);
 static void MonolithMission_UnhighlightRow(MonolithMissionWork *mfw, int index);
-static void MonolithMission_UnhighlightPrevRow(MonolithMissionWork *mfw);
+static void MonolithMission_UnhighlightPreviousRow(MonolithMissionWork *mfw);
 static void MonolithMission_UpdateCursor(MonolithScreenParam *screen, MonolithMissionWork *mfw);
 static BOOL MonolithMission_Scroll(MonolithMissionWork *mfw, s32 delta);
 static void MonolithMission_MoveBG(MonolithMissionWork *mfw);
@@ -420,7 +420,7 @@ static BOOL MonolithMission_Init(GameProc *proc, u32 *state, void *param, void *
         mfw->scroll = 8 << 8;
         mfw->selected = MONOLITH_MISSION_NONE;
         mfw->prevCursor = MONOLITH_MISSION_NONE;
-        mfw->prevCursor2 = MONOLITH_MISSION_NONE;
+        mfw->previousCursor2 = MONOLITH_MISSION_NONE;
         MonolithTool_InitPanels(screen);
         MonolithMission_LoadFestival(screen, mfw);
         MonolithMission_InitState(screen, mfw);
@@ -435,7 +435,7 @@ static BOOL MonolithMission_Init(GameProc *proc, u32 *state, void *param, void *
         MonolithMission_CreateIcons(screen, mfw);
         MonolithMission_CreateLevelButtons(screen->work, mfw);
         MonolithMission_DrawTitle(screen, mfw);
-        mfw->menuRes = MonolithTool_CreateMenuRes(screen->work, MONOLITH_MISSION_BG_TEXT, HEAPID_MONOLITH);
+        mfw->menuRes = MonolithTool_CreateMenuResource(screen->work, MONOLITH_MISSION_BG_TEXT, HEAPID_MONOLITH);
         screen->state->focusPower = HIGH_LINK_POWER_NONE;
         mfw->vblankTask = GFL_VBlankTCBAdd(MonolithMission_VBlank, mfw, 3);
         MonolithMission_CreateList(screen, mfw, screen->work);
@@ -491,18 +491,18 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
     MonolithMission_UpdateReturnButton(mfw);
     MonolithMission_UpdateStartButton(screen->work, mfw);
     PrintWindow_Flush(&mfw->titlePrint, screen->work->printQueue);
-    if (screen->exiting == TRUE && *state == MONOLITH_MISSION_SEQ_INPUT) {
+    if (screen->exiting == TRUE && *state == MONOLITH_MISSION_SEQUENCE_INPUT) {
         return TRUE;
     }
     switch (*state) {
-    case MONOLITH_MISSION_SEQ_START:
-        *state = MONOLITH_MISSION_SEQ_SHOW_HELP;
+    case MONOLITH_MISSION_SEQUENCE_START:
+        *state = MONOLITH_MISSION_SEQUENCE_SHOW_HELP;
         break;
-    case MONOLITH_MISSION_SEQ_SHOW_HELP:
+    case MONOLITH_MISSION_SEQUENCE_SHOW_HELP:
         MonolithMission_ShowMessage(mfw, screen->work, 45);
         (*state)++;
         break;
-    case MONOLITH_MISSION_SEQ_WAIT_HELP:
+    case MONOLITH_MISSION_SEQUENCE_WAIT_HELP:
         if (MonolithMission_UpdateMessage(screen->work, mfw) == TRUE &&
             (GFL_HIDIsTouchPressed() || (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)))) {
             MonolithMission_ClearMessage(mfw);
@@ -515,12 +515,12 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
             (*state)++;
         }
         break;
-    case MONOLITH_MISSION_SEQ_WAIT_RELEASE:
+    case MONOLITH_MISSION_SEQUENCE_WAIT_RELEASE:
         if (!GFL_HIDIsTouchHeld() && !(MonolithMission_GetHeldKeys(mfw) & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            *state = MONOLITH_MISSION_SEQ_INPUT;
+            *state = MONOLITH_MISSION_SEQUENCE_INPUT;
         }
         break;
-    case MONOLITH_MISSION_SEQ_INPUT:
+    case MONOLITH_MISSION_SEQUENCE_INPUT:
         pressed = GCTX_HIDGetPressedKeys();
         hit = GFL_HIDGetTouchPressedRect(sMonolithMissionTouchRects);
         if (hit == MONOLITH_MISSION_TOUCH_RETURN || (pressed & PAD_BUTTON_B)) {
@@ -531,11 +531,11 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
                 GCTX_HIDSetUsingTouch(FALSE);
             }
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
-            *state = MONOLITH_MISSION_SEQ_RETURN;
+            *state = MONOLITH_MISSION_SEQUENCE_RETURN;
             break;
         }
         MonolithMission_Input(screen, mfw);
-        MonolithMission_UnhighlightPrevRow(mfw);
+        MonolithMission_UnhighlightPreviousRow(mfw);
         if (MonolithMission_Scroll(mfw, mfw->velocity + mfw->keyScroll) == TRUE) {
             MonolithMission_MoveBG(mfw);
             MonolithMission_UpdateRows(mfw);
@@ -559,40 +559,40 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
         MonolithMission_Dummy(screen, mfw);
         if (mfw->selected != MONOLITH_MISSION_NONE) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            *state = MONOLITH_MISSION_SEQ_ASK;
+            *state = MONOLITH_MISSION_SEQUENCE_ASK;
         }
         break;
-    case MONOLITH_MISSION_SEQ_ASK:
+    case MONOLITH_MISSION_SEQUENCE_ASK:
         if (MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_BG) != PANEL_MODE_FLASH &&
             MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_OBJ) != PANEL_MODE_FLASH) {
             MonolithMission_ShowStartMessage(screen, mfw);
             (*state)++;
         }
         break;
-    case MONOLITH_MISSION_SEQ_WAIT_ASK:
+    case MONOLITH_MISSION_SEQUENCE_WAIT_ASK:
         if (MonolithMission_UpdateMessage(screen->work, mfw) == TRUE) {
             GFL_ASSERT(mfw->app_menu_work == NULL);
             mfw->app_menu_work = MonolithTool_CreateYesNoMenu(screen->work, mfw->menuRes, HEAPID_MONOLITH);
             (*state)++;
         }
         break;
-    case MONOLITH_MISSION_SEQ_YES_NO:
+    case MONOLITH_MISSION_SEQUENCE_YES_NUMBER:
         if (MonolithTool_UpdateYesNoMenu(screen->work, 4, mfw->app_menu_work, &yes) == TRUE) {
             MonolithTool_FreeYesNoMenu(mfw->app_menu_work);
             mfw->app_menu_work = NULL;
             MonolithMission_ClearMessage(mfw);
             if (yes == TRUE) {
-                *state = MONOLITH_MISSION_SEQ_JOIN;
+                *state = MONOLITH_MISSION_SEQUENCE_JOIN;
             } else {
                 mfw->selected = MONOLITH_MISSION_NONE;
                 MonolithTool_SetPanelPulse(screen, TRUE, PALFADE_BUFFER_SUB_BG);
                 MonolithTool_SetTextCursor(screen, &mfw->startButton, 1, MONOLITH_TEXT_CURSOR_NONE,
                                            PALFADE_BUFFER_SUB_OBJ);
-                *state = MONOLITH_MISSION_SEQ_INPUT;
+                *state = MONOLITH_MISSION_SEQUENCE_INPUT;
             }
         }
         break;
-    case MONOLITH_MISSION_SEQ_JOIN:
+    case MONOLITH_MISSION_SEQUENCE_JOIN:
         if (MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_BG) != PANEL_MODE_FLASH &&
             MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_OBJ) != PANEL_MODE_FLASH) {
             MonolithMission_ShowMessageExpanded(mfw, screen->work, 48);
@@ -600,13 +600,13 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
             (*state)++;
         }
         break;
-    case MONOLITH_MISSION_SEQ_WAIT_JOINED:
+    case MONOLITH_MISSION_SEQUENCE_WAIT_JOINED:
         if (MonolithMission_UpdateMessage(screen->work, mfw) == TRUE) {
             mfw->timer = 60;
             (*state)++;
         }
         break;
-    case MONOLITH_MISSION_SEQ_WAIT_TIME:
+    case MONOLITH_MISSION_SEQUENCE_WAIT_TIME:
         if (mfw->timer != 0) {
             mfw->timer--;
         }
@@ -617,18 +617,18 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
             MonolithTool_SetPanelPulse(screen, TRUE, PALFADE_BUFFER_SUB_BG);
             MonolithTool_SetTextCursor(screen, &mfw->startButton, 1, MONOLITH_TEXT_CURSOR_NONE, PALFADE_BUFFER_SUB_OBJ);
             if (GFL_HIDIsTouchPressed()) {
-                *state = MONOLITH_MISSION_SEQ_WAIT_TOUCH_RELEASE;
+                *state = MONOLITH_MISSION_SEQUENCE_WAIT_TOUCH_RELEASE;
             } else {
-                *state = MONOLITH_MISSION_SEQ_RETURN;
+                *state = MONOLITH_MISSION_SEQUENCE_RETURN;
             }
         }
         break;
-    case MONOLITH_MISSION_SEQ_WAIT_TOUCH_RELEASE:
+    case MONOLITH_MISSION_SEQUENCE_WAIT_TOUCH_RELEASE:
         if (!GFL_HIDIsTouchHeld()) {
-            *state = MONOLITH_MISSION_SEQ_RETURN;
+            *state = MONOLITH_MISSION_SEQUENCE_RETURN;
         }
         break;
-    case MONOLITH_MISSION_SEQ_RETURN:
+    case MONOLITH_MISSION_SEQUENCE_RETURN:
         if (MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_BG) != PANEL_MODE_FLASH &&
             MonolithTool_GetPanelMode(screen, PALFADE_BUFFER_SUB_OBJ) != PANEL_MODE_FLASH &&
             !MonolithTool_IsReturnButtonBlinking(&mfw->returnButton)) {
@@ -643,19 +643,19 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
                 FestivalText_LoadMission(mfw->festText, picked, level, &mission);
                 LinkFestival_StartMission(mfw->festival, &mission, 0);
                 if (commNo == GAME_COMM_NO_BEACON_SEARCH) {
-                    *state = MONOLITH_MISSION_SEQ_END;
+                    *state = MONOLITH_MISSION_SEQUENCE_END;
                 } else if (commNo == GAME_COMM_NO_NULL) {
-                    *state = MONOLITH_MISSION_SEQ_BOOT_COMM;
+                    *state = MONOLITH_MISSION_SEQUENCE_BOOT_COMM;
                 } else {
                     GameCommSys_ExitReq(mfw->comm);
-                    *state = MONOLITH_MISSION_SEQ_WAIT_DISCONNECT;
+                    *state = MONOLITH_MISSION_SEQUENCE_WAIT_DISCONNECT;
                 }
             } else {
-                *state = MONOLITH_MISSION_SEQ_END;
+                *state = MONOLITH_MISSION_SEQUENCE_END;
             }
         }
         break;
-    case MONOLITH_MISSION_SEQ_WAIT_DISCONNECT:
+    case MONOLITH_MISSION_SEQUENCE_WAIT_DISCONNECT:
         if (GameCommSys_BootCheck(mfw->comm) == GAME_COMM_NO_NULL) {
             if (GFL_NetErrCheck() == FALSE) {
                 GameCommSys_ClearCounter(mfw->comm);
@@ -663,11 +663,11 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
             (*state)++;
         }
         break;
-    case MONOLITH_MISSION_SEQ_BOOT_COMM:
+    case MONOLITH_MISSION_SEQUENCE_BOOT_COMM:
         GSYS_TryBootGameComm(screen->param->gsys);
         (*state)++;
         break;
-    case MONOLITH_MISSION_SEQ_END:
+    case MONOLITH_MISSION_SEQUENCE_END:
         if (mfw->joined) {
             screen->next = MONOLITH_SCREEN_EXIT;
         } else {
@@ -699,7 +699,7 @@ static BOOL MonolithMission_Exit(GameProc *proc, u32 *state, void *param, void *
     if (mfw->app_menu_work != NULL) {
         MonolithTool_FreeYesNoMenu(mfw->app_menu_work);
     }
-    MonolithTool_FreeMenuRes(mfw->menuRes);
+    MonolithTool_FreeMenuResource(mfw->menuRes);
     MonolithMission_DeleteStartButton(mfw);
     MonolithMission_DeleteRowActors(mfw);
     MonolithMission_DeleteReturnButton(mfw);
@@ -786,7 +786,7 @@ static void MonolithMission_FreeWindows(MonolithMissionWork *mfw) {
 }
 
 static void MonolithMission_DrawTitle(MonolithScreenParam *screen, MonolithMissionWork *mfw) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(screen->work->msgMonolith, 44);
+    StrBuf *str = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, 44);
     MonolithWork *wk = screen->work;
 
     PrintWindow_PrintNoColor(&mfw->titlePrint, wk->printQueue, 24, 4, str, wk->font);
@@ -796,7 +796,7 @@ static void MonolithMission_DrawTitle(MonolithScreenParam *screen, MonolithMissi
 static void MonolithMission_ShowMessage(MonolithMissionWork *mfw, MonolithWork *wk, u32 msgId) {
     GFL_ASSERT(mfw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    mfw->msgStr = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, msgId);
+    mfw->msgStr = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, msgId);
     mfw->print_stream = PrintStream_Create(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], 0, 0, mfw->msgStr, wk->font,
                                            TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
     BmpWin_FlushMap(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE]);
@@ -808,7 +808,7 @@ static void MonolithMission_ShowMessageExpanded(MonolithMissionWork *mfw, Monoli
 
     GFL_ASSERT(mfw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    str = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, msgId);
+    str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, msgId);
     mfw->msgStr = GFL_StrBufCreate(256, HEAPID_MONOLITH);
     GFL_WordSetFormatStrbuf(wk->wordSet, mfw->msgStr, str);
     GFL_StrBufFree(str);
@@ -919,7 +919,7 @@ static void MonolithMission_RedrawRow(MonolithMissionWork *mfw, MonolithWork *wk
 }
 
 static void MonolithMission_CreateRowActors(MonolithMissionWork *mfw, MonolithWork *wk) {
-    BmpOamActorSetup setup = { NULL, 32, 0, wk->actorRes[1].fontPalette, 0, 10, 3, 1, CLACT_VRAM_SUB };
+    BmpOamActorSetup setup = { NULL, 32, 0, wk->actorResource[1].fontPalette, 0, 10, 3, 1, CLACT_VRAM_SUB };
     int i;
 
     for (i = 0; i < MONOLITH_MISSION_ROW_COUNT; i++) {
@@ -1141,7 +1141,7 @@ static BOOL MonolithMission_SetCursor(MonolithMissionWork *mfw, int index, u32 b
         return FALSE;
     }
     mfw->prevCursor = mfw->cursor;
-    mfw->prevCursor2 = mfw->cursor;
+    mfw->previousCursor2 = mfw->cursor;
     mfw->cursor = index;
     mfw->cursorChanged = TRUE;
     mfw->cursorBy = by;
@@ -1182,7 +1182,7 @@ static void MonolithMission_UnhighlightRow(MonolithMissionWork *mfw, int index) 
     }
 }
 
-static void MonolithMission_UnhighlightPrevRow(MonolithMissionWork *mfw) {
+static void MonolithMission_UnhighlightPreviousRow(MonolithMissionWork *mfw) {
     if (mfw->cursorChanged == TRUE) {
         MonolithMission_UnhighlightRow(mfw, mfw->prevCursor);
     }
@@ -1194,7 +1194,7 @@ static void MonolithMission_UpdateCursor(MonolithScreenParam *screen, MonolithMi
         MonolithMission_HighlightRow(mfw, mfw->cursor);
         if (mfw->cursor == MONOLITH_MISSION_NONE) {
             MonolithTool_SetPanelPulse(screen, FALSE, PALFADE_BUFFER_SUB_BG);
-        } else if ((mfw->cursorBy == MONOLITH_MISSION_CURSOR_TAP && mfw->cursor == mfw->prevCursor2) ||
+        } else if ((mfw->cursorBy == MONOLITH_MISSION_CURSOR_TAP && mfw->cursor == mfw->previousCursor2) ||
                    (mfw->cursorBy == MONOLITH_MISSION_CURSOR_KEYS && mfw->cursor == mfw->prevCursor)) {
             mfw->selected = mfw->cursor;
             if (mfw->cursorBy == MONOLITH_MISSION_CURSOR_KEYS) {
@@ -1321,9 +1321,9 @@ static void MonolithMission_CreateIcons(MonolithScreenParam *screen, MonolithMis
         setup.sequence = icon->sequence;
         setup.priority = icon->priority;
         setup.bgPriority = icon->bgPriority;
-        mfw->icons[i] =
-            ClActor_Create(screen->work->clactUnit, screen->work->actorRes[1].chars, screen->work->actorRes[1].palette,
-                           screen->work->actorRes[1].cellAnims, &setup, CLACT_VRAM_SUB, HEAPID_MONOLITH);
+        mfw->icons[i] = ClActor_Create(screen->work->clactUnit, screen->work->actorResource[1].chars,
+                                       screen->work->actorResource[1].palette, screen->work->actorResource[1].cellAnims,
+                                       &setup, CLACT_VRAM_SUB, HEAPID_MONOLITH);
         ClActor_SetAutoAnim(mfw->icons[i], TRUE);
         if (icon->palette != 0) {
             ClActor_SetPalette(mfw->icons[i], (u8)icon->palette, TRUE);
@@ -1401,7 +1401,7 @@ static void MonolithMission_CreateLevelButtons(MonolithWork *wk, MonolithMission
     int i;
 
     setup.bitmap = NULL;
-    setup.palette = wk->actorRes[1].fontPalette;
+    setup.palette = wk->actorResource[1].fontPalette;
     setup.paletteOffset = 0;
     setup.surface = 1;
     setup.vramType = CLACT_VRAM_SUB;
@@ -1433,7 +1433,7 @@ static void MonolithMission_DrawLevelButton(MonolithWork *wk, MonolithMissionWor
 
     WordSetNumber(wk->wordSet, 0, index + 1, 1, 0, TRUE);
     str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
-    format = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, 63);
+    format = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, 63);
     GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
     GFL_TextRendererDrawToBitmapEx(mfw->levelBitmaps[index], 0, 0, str, mfw->font, MONOLITH_MISSION_TEXT_COLOR);
     BmpOam_ActorBmpTrans(mfw->levelActors[index]);
@@ -1537,7 +1537,7 @@ static void MonolithMission_ClearNew(MonolithScreenParam *screen, MonolithMissio
 
 // Moves the level of the cursor's mission, by the stylus or the keys, or keeps it within the levels that can be picked
 static void MonolithMission_MoveLevelCursor(MonolithScreenParam *screen, MonolithMissionWork *mfw, int by) {
-    s16 prevLevel = mfw->level;
+    s16 previousLevel = mfw->level;
     BOOL changed = FALSE;
     s16 hit;
     int maxLevel;
@@ -1586,7 +1586,7 @@ static void MonolithMission_MoveLevelCursor(MonolithScreenParam *screen, Monolit
         }
     }
     if (changed == TRUE) {
-        ClActor_SetPalette(mfw->icons[prevLevel], 0, TRUE);
+        ClActor_SetPalette(mfw->icons[previousLevel], 0, TRUE);
         ClActor_SetPalette(mfw->icons[mfw->level], 4, TRUE);
     }
     MonolithMission_RedrawRow(mfw, screen->work, mfw->level);

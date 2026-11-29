@@ -101,7 +101,7 @@ enum {
     TOUCH_MODE_HABITAT,
 };
 
-typedef void (*PokedexAreaListStateFunc)(PokedexAreaListWork *wk);
+typedef void (*PokedexAreaListStateFunction)(PokedexAreaListWork *wk);
 
 static BOOL PokedexAreaList_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL PokedexAreaList_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
@@ -145,7 +145,7 @@ const GameProcFunctions PokedexAreaList_ProcFunctions = {
     PokedexAreaList_ProcEnd,
 };
 
-static const PokedexAreaListStateFunc sPokedexAreaListStates[STATE_COUNT] = {
+static const PokedexAreaListStateFunction sPokedexAreaListStates[STATE_COUNT] = {
     PokedexAreaList_StateInit,   PokedexAreaList_StateFadeIn, PokedexAreaList_StateFadeOut,
     PokedexAreaList_StateList,   PokedexAreaList_StateButton, PokedexAreaList_StateJump,
     PokedexAreaList_StateDecide, PokedexAreaList_StateEnd,    NULL,
@@ -275,7 +275,7 @@ static void PokedexAreaList_ExitList(PokedexAreaListWork *wk) {
 
 // Returns FALSE once the screen has ended
 static BOOL PokedexAreaList_Main(PokedexAreaListWork *wk) {
-    PokedexAreaListStateFunc func = sPokedexAreaListStates[wk->state];
+    PokedexAreaListStateFunction func = sPokedexAreaListStates[wk->state];
 
     if (sPokedexAreaListStateRunsList[wk->state] == TRUE) {
         PokedexAreaList_SetListResult(wk, PokedexAreaListView_ListMain(&wk->view));
@@ -361,8 +361,8 @@ static void PokedexAreaList_StateFadeOut(PokedexAreaListWork *wk) {
 }
 
 static void PokedexAreaList_StateInit(PokedexAreaListWork *wk) {
-    PokedexAreaListView_FillWindow(POKEDEX_AREA_LIST_WIN_MAIN, 0, &wk->view);
-    PokedexAreaListView_FillWindow(POKEDEX_AREA_LIST_WIN_SUB, 0, &wk->view);
+    PokedexAreaListView_FillWindow(POKEDEX_AREA_LIST_WINDOW_MAIN, 0, &wk->view);
+    PokedexAreaListView_FillWindow(POKEDEX_AREA_LIST_WINDOW_SUB, 0, &wk->view);
     GFL_NetSetIconScreen(TRUE, HEAPID_POKEDEX_AREA_LIST);
     PokedexAreaList_LoadNationalObtained(wk);
     PokedexAreaList_PrintHeading(wk);
@@ -647,7 +647,7 @@ static void PokedexAreaList_SetListResult(PokedexAreaListWork *wk, s32 result) {
 static void PokedexAreaList_PrintHeading(PokedexAreaListWork *wk) {
     StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_HabitatList);
 
-    PokedexAreaListView_Print(POKEDEX_AREA_LIST_WIN_SUB, stringBuffer, &wk->view, 8, 4, 256, 16,
+    PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_SUB, stringBuffer, &wk->view, 8, 4, 256, 16,
                               PRINT_COLOR(14, 15, 0));
     GFL_StrBufFree(stringBuffer);
 }
@@ -656,21 +656,21 @@ static void PokedexAreaList_PrintHeading(PokedexAreaListWork *wk) {
 static void PokedexAreaList_PrintModes(PokedexAreaListWork *wk) {
     StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Habitat);
 
-    PokedexAreaListView_Print(POKEDEX_AREA_LIST_WIN_MAIN, stringBuffer, &wk->view, 2, 149, 40, 16,
+    PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &wk->view, 2, 149, 40, 16,
                               PRINT_COLOR(15, 2, 1));
     GFL_StrBufFree(stringBuffer);
     if (wk->nationalObtained == TRUE) {
         stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Unova);
-        PokedexAreaListView_Print(POKEDEX_AREA_LIST_WIN_MAIN, stringBuffer, &wk->view, 2, 103, 40, 16,
+        PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &wk->view, 2, 103, 40, 16,
                                   PRINT_COLOR(15, 2, 1));
         GFL_StrBufFree(stringBuffer);
         stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_National);
-        PokedexAreaListView_Print(POKEDEX_AREA_LIST_WIN_MAIN, stringBuffer, &wk->view, 2, 126, 40, 16,
+        PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &wk->view, 2, 126, 40, 16,
                                   PRINT_COLOR(15, 2, 1));
         GFL_StrBufFree(stringBuffer);
     } else {
         stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Unova);
-        PokedexAreaListView_Print(POKEDEX_AREA_LIST_WIN_MAIN, stringBuffer, &wk->view, 2, 126, 40, 16,
+        PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &wk->view, 2, 126, 40, 16,
                                   PRINT_COLOR(15, 2, 1));
         GFL_StrBufFree(stringBuffer);
         ClActor_SetVisible(PokedexAreaListView_GetActor(&wk->view, POKEDEX_AREA_LIST_OBJ_MODE_UPPER), FALSE);

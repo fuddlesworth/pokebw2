@@ -23,17 +23,17 @@ typedef struct {
 typedef struct {
     CellActorUnit *unit;
     CellActorRenderer *renderer;
-} KeySystemGraphicClAct;
+} KeySystemGraphicCellActor;
 
 typedef struct {
     G3DCamera *camera;
     BOOL active;
-} KeySystemG3dSys;
+} KeySystemG3dSystem;
 
 struct KeySystemGraphic {
     KeySystemGraphicBG bg;
-    KeySystemGraphicClAct cellActor;
-    KeySystemG3dSys g3d;
+    KeySystemGraphicCellActor cellActor;
+    KeySystemG3dSystem g3d;
     TCB *vblankTask;
     u16 heapId;
 };
@@ -51,16 +51,16 @@ static void KeySystemGraphicBG_Init(KeySystemGraphicBG *bg, HeapID heapId);
 static void KeySystemGraphicBG_Free(KeySystemGraphicBG *bg);
 static void KeySystemGraphicBG_Update(KeySystemGraphicBG *bg);
 static void KeySystemGraphicBG_VBlank(KeySystemGraphicBG *bg);
-static void KeySystemGraphicClAct_Init(KeySystemGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                       HeapID heapId);
-static void KeySystemGraphicClAct_Free(KeySystemGraphicClAct *cellActor);
-static void KeySystemGraphicClAct_Update(KeySystemGraphicClAct *cellActor);
-static void KeySystemGraphicClAct_VBlank(KeySystemGraphicClAct *cellActor);
-static CellActorUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *cellActor);
-static void KeySystemG3dSys_Init(KeySystemG3dSys *g3d, HeapID heapId);
-static void KeySystemG3dSys_Free(KeySystemG3dSys *g3d);
-static void KeySystemG3dSys_Begin(KeySystemG3dSys *g3d);
-static void KeySystemG3dSys_End(KeySystemG3dSys *g3d);
+static void KeySystemGraphicCellActor_Init(KeySystemGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                           HeapID heapId);
+static void KeySystemGraphicCellActor_Free(KeySystemGraphicCellActor *cellActor);
+static void KeySystemGraphicCellActor_Update(KeySystemGraphicCellActor *cellActor);
+static void KeySystemGraphicCellActor_VBlank(KeySystemGraphicCellActor *cellActor);
+static CellActorUnit *KeySystemGraphicCellActor_GetUnit(KeySystemGraphicCellActor *cellActor);
+static void KeySystemG3dSystem_Init(KeySystemG3dSystem *g3d, HeapID heapId);
+static void KeySystemG3dSystem_Free(KeySystemG3dSystem *g3d);
+static void KeySystemG3dSystem_Begin(KeySystemG3dSystem *g3d);
+static void KeySystemG3dSystem_End(KeySystemG3dSystem *g3d);
 
 static const VecFx32 sCameraTarget = { 0, 0, 0 };
 static const VecFx32 sCameraUpVector = { 0, FX32_ONE, 0 };
@@ -162,14 +162,14 @@ KeySystemGraphic *KeySystemGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     KeySystemGraphicBG_Init(&graphic->bg, heapId);
-    KeySystemGraphicClAct_Init(&graphic->cellActor, &sVRAMConfig, heapId);
+    KeySystemGraphicCellActor_Init(&graphic->cellActor, &sVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(KeySystemGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void KeySystemGraphic_Free(KeySystemGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    KeySystemGraphicClAct_Free(&graphic->cellActor);
+    KeySystemGraphicCellActor_Free(&graphic->cellActor);
     KeySystemGraphicBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -181,20 +181,20 @@ void KeySystemGraphic_Free(KeySystemGraphic *graphic) {
 }
 
 void KeySystemGraphic_Update(KeySystemGraphic *graphic) {
-    KeySystemGraphicClAct_Update(&graphic->cellActor);
+    KeySystemGraphicCellActor_Update(&graphic->cellActor);
     KeySystemGraphicBG_Update(&graphic->bg);
 }
 
 void KeySystemGraphic_Begin3D(KeySystemGraphic *graphic) {
-    KeySystemG3dSys_Begin(&graphic->g3d);
+    KeySystemG3dSystem_Begin(&graphic->g3d);
 }
 
 void KeySystemGraphic_End3D(KeySystemGraphic *graphic) {
-    KeySystemG3dSys_End(&graphic->g3d);
+    KeySystemG3dSystem_End(&graphic->g3d);
 }
 
-CellActorUnit *KeySystemGraphic_GetClActUnit(KeySystemGraphic *graphic) {
-    return KeySystemGraphicClAct_GetUnit(&graphic->cellActor);
+CellActorUnit *KeySystemGraphic_GetCellActorUnit(KeySystemGraphic *graphic) {
+    return KeySystemGraphicCellActor_GetUnit(&graphic->cellActor);
 }
 
 void KeySystemGraphic_Set3D(KeySystemGraphic *graphic, u32 mode) {
@@ -202,14 +202,14 @@ void KeySystemGraphic_Set3D(KeySystemGraphic *graphic, u32 mode) {
 
     switch (mode) {
     case KEY_SYSTEM_GRAPHIC_3D_OFF:
-        KeySystemG3dSys_Free(&graphic->g3d);
+        KeySystemG3dSystem_Free(&graphic->g3d);
         GFL_BGSysSetLCDConfig(&sLCDConfig);
         break;
     case KEY_SYSTEM_GRAPHIC_3D_ON:
         lcdConfig = sLCDConfig;
         lcdConfig.bg0Is3D = GX_BG0_AS_3D;
         GFL_BGSysSetLCDConfig(&lcdConfig);
-        KeySystemG3dSys_Init(&graphic->g3d, graphic->heapId);
+        KeySystemG3dSystem_Init(&graphic->g3d, graphic->heapId);
         break;
     }
 }
@@ -218,7 +218,7 @@ static void KeySystemGraphic_VBlank(TCB *tcb, void *data) {
     KeySystemGraphic *graphic = data;
 
     KeySystemGraphicBG_VBlank(&graphic->bg);
-    KeySystemGraphicClAct_VBlank(&graphic->cellActor);
+    KeySystemGraphicCellActor_VBlank(&graphic->cellActor);
 }
 
 static void KeySystemGraphicBG_Init(KeySystemGraphicBG *bg, HeapID heapId) {
@@ -253,9 +253,9 @@ static void KeySystemGraphicBG_VBlank(KeySystemGraphicBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void KeySystemGraphicClAct_Init(KeySystemGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                       HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(KeySystemGraphicClAct));
+static void KeySystemGraphicCellActor_Init(KeySystemGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                           HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(KeySystemGraphicCellActor));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
     cellActor->unit = ClActUnit_Create(32, 0, heapId);
     cellActor->renderer = ClActRenderer_Create(sSurfaceSetups, NELEMS(sSurfaceSetups), heapId);
@@ -265,27 +265,27 @@ static void KeySystemGraphicClAct_Init(KeySystemGraphicClAct *cellActor, const B
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void KeySystemGraphicClAct_Free(KeySystemGraphicClAct *cellActor) {
+static void KeySystemGraphicCellActor_Free(KeySystemGraphicCellActor *cellActor) {
     ClActRenderer_Delete(cellActor->renderer);
     ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(KeySystemGraphicClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(KeySystemGraphicCellActor));
 }
 
-static void KeySystemGraphicClAct_Update(KeySystemGraphicClAct *cellActor) {
+static void KeySystemGraphicCellActor_Update(KeySystemGraphicCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void KeySystemGraphicClAct_VBlank(KeySystemGraphicClAct *cellActor) {
+static void KeySystemGraphicCellActor_VBlank(KeySystemGraphicCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *cellActor) {
+static CellActorUnit *KeySystemGraphicCellActor_GetUnit(KeySystemGraphicCellActor *cellActor) {
     return cellActor->unit;
 }
 
-static void KeySystemG3dSys_Init(KeySystemG3dSys *g3d, HeapID heapId) {
-    MI_CpuFill8(g3d, 0, sizeof(KeySystemG3dSys));
+static void KeySystemG3dSystem_Init(KeySystemG3dSystem *g3d, HeapID heapId) {
+    MI_CpuFill8(g3d, 0, sizeof(KeySystemG3dSystem));
     GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, KeySystemGraphic_G3DInit);
     g3d->camera =
         GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(24), -FX32_CONST(24), -FX32_CONST(32), FX32_CONST(32),
@@ -294,14 +294,14 @@ static void KeySystemG3dSys_Init(KeySystemG3dSys *g3d, HeapID heapId) {
     g3d->active = TRUE;
 }
 
-static void KeySystemG3dSys_Free(KeySystemG3dSys *g3d) {
+static void KeySystemG3dSystem_Free(KeySystemG3dSystem *g3d) {
     Particle_Free();
     GFL_G3DCameraFree(g3d->camera);
     GFL_G3DSysFree();
-    MI_CpuFill8(g3d, 0, sizeof(KeySystemG3dSys));
+    MI_CpuFill8(g3d, 0, sizeof(KeySystemG3dSystem));
 }
 
-static void KeySystemG3dSys_Begin(KeySystemG3dSys *g3d) {
+static void KeySystemG3dSystem_Begin(KeySystemG3dSystem *g3d) {
     if (g3d->active) {
         GFL_G3DSysReset();
         GFL_G3DCameraFlush(g3d->camera);
@@ -310,7 +310,7 @@ static void KeySystemG3dSys_Begin(KeySystemG3dSys *g3d) {
     }
 }
 
-static void KeySystemG3dSys_End(KeySystemG3dSys *g3d) {
+static void KeySystemG3dSystem_End(KeySystemG3dSystem *g3d) {
     if (g3d->active) {
         GFL_G3DSysReqSwapBuffers();
     }

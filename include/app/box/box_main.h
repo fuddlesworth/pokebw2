@@ -21,9 +21,9 @@
 // The number of boxes once all are open
 #define BOX2_TRAY_MAX 24
 // Positions: a tray's 30 Pokémon, then the party's 6, then the boxes of the box list
-#define BOX2_TRAY_POKE_MAX 30
-#define BOX2_PARTY_POS 30
-#define BOX2_BOXLIST_POS 36
+#define BOX2_TRAY_POKEMON_MAX 30
+#define BOX2_PARTY_POSITION 30
+#define BOX2_BOXLIST_POSITION 36
 
 // The directions of a box change
 enum {
@@ -37,10 +37,10 @@ enum {
 #define BOX2_ACTOR_ITEM_ICON 12
 
 // The frames the item icon takes to move
-#define BOX2_ITEMMOVE_CNT 8
+#define BOX2_ITEMMOVE_COUNT 8
 
 // The frames a Pokémon icon takes to move
-#define BOX2_POKEMOVE_CNT 8
+#define BOX2_POKEMOVE_COUNT 8
 
 // What is picked: nothing, a Pokémon or an item held by the keys (or a range being drawn by them), a range held, or a
 // range being drawn by touch on the tray or on the party
@@ -52,7 +52,7 @@ enum {
     BOX2_PICK_TOUCH_PARTY,
 };
 
-// Why a Pokémon can't be put where it was dropped, or picked, which Box2Bmp_PrintDenyMsg tells for some
+// Why a Pokémon can't be put where it was dropped, or picked, which Box2Bmp_PrintDenyMessage tells for some
 enum {
     BOX2_MOVE_ERR_NONE,
     BOX2_MOVE_ERR_BOX_FULL,
@@ -69,8 +69,8 @@ enum {
 
 // Where a button's press animation is: on an actor or on the BG
 enum {
-    BOX2_BTN_ANM_MODE_OBJ,
-    BOX2_BTN_ANM_MODE_BG,
+    BOX2_BUTTON_ANIM_MODE_OBJ,
+    BOX2_BUTTON_ANIM_MODE_BG,
 };
 
 // The Pokémon search's criteria, which the boxes' icons are filtered by
@@ -86,9 +86,9 @@ enum {
 
 // Icon placement context; the right party shifts its x coordinate.
 enum {
-    BOX2_ICON_POS_TRAY = 0,
-    BOX2_ICON_POS_PARTY_LEFT = 1,
-    BOX2_ICON_POS_PARTY_RIGHT = 2,
+    BOX2_ICON_POSITION_TRAY = 0,
+    BOX2_ICON_POSITION_PARTY_LEFT = 1,
+    BOX2_ICON_POSITION_PARTY_RIGHT = 2,
 };
 
 // Where to resume after the summary, Bag, name entry, or search.
@@ -144,34 +144,34 @@ enum {
 
 // Window indices in sWinData; message variants differ in size.
 enum {
-    BOX2_WIN_TITLE = 0,
-    BOX2_WIN_SPECIES = 1,
-    BOX2_WIN_NICKNAME = 2,
-    BOX2_WIN_LEVEL = 3,
-    BOX2_WIN_GENDER = 4,
+    BOX2_WINDOW_TITLE = 0,
+    BOX2_WINDOW_SPECIES = 1,
+    BOX2_WINDOW_NICKNAME = 2,
+    BOX2_WINDOW_LEVEL = 3,
+    BOX2_WINDOW_GENDER = 4,
     BOX2_WIN_DEX_NUMBER = 5,
-    BOX2_WIN_NATURE = 6,
-    BOX2_WIN_ABILITY = 7,
-    BOX2_WIN_ITEM = 8,
-    BOX2_WIN_MOVES = 9,
-    BOX2_WIN_MOVES_LABEL = 10,
-    BOX2_WIN_NATURE_LABEL = 11,
-    BOX2_WIN_ABILITY_LABEL = 12,
-    BOX2_WIN_ITEM_LABEL = 13,
-    BOX2_WIN_MENU_FIRST = 14,
-    BOX2_WIN_MENU_SECOND = 15,
-    BOX2_WIN_MENU_THIRD = 16,
-    BOX2_WIN_MENU_FOURTH = 17,
-    BOX2_WIN_MENU_FIFTH = 18,
-    BOX2_WIN_MENU_LAST = 19,
-    BOX2_WIN_MARK_CONFIRM = 20,
-    BOX2_WIN_MARK_CANCEL = 21,
-    BOX2_WIN_PARTY_BUTTON = 22,
-    BOX2_WIN_BOX_LIST_BUTTON = 23,
-    BOX2_WIN_MESSAGE = 24,
-    BOX2_WIN_MESSAGE_TALL_NARROW = 25,
-    BOX2_WIN_DEPOSIT_PROMPT = 26,
-    BOX2_WIN_MESSAGE_TALL = 27,
+    BOX2_WINDOW_NATURE = 6,
+    BOX2_WINDOW_ABILITY = 7,
+    BOX2_WINDOW_ITEM = 8,
+    BOX2_WINDOW_MOVES = 9,
+    BOX2_WINDOW_MOVES_LABEL = 10,
+    BOX2_WINDOW_NATURE_LABEL = 11,
+    BOX2_WINDOW_ABILITY_LABEL = 12,
+    BOX2_WINDOW_ITEM_LABEL = 13,
+    BOX2_WINDOW_MENU_FIRST = 14,
+    BOX2_WINDOW_MENU_SECOND = 15,
+    BOX2_WINDOW_MENU_THIRD = 16,
+    BOX2_WINDOW_MENU_FOURTH = 17,
+    BOX2_WINDOW_MENU_FIFTH = 18,
+    BOX2_WINDOW_MENU_LAST = 19,
+    BOX2_WINDOW_MARK_CONFIRM = 20,
+    BOX2_WINDOW_MARK_CANCEL = 21,
+    BOX2_WINDOW_PARTY_BUTTON = 22,
+    BOX2_WINDOW_BOX_LIST_BUTTON = 23,
+    BOX2_WINDOW_MESSAGE = 24,
+    BOX2_WINDOW_MESSAGE_TALL_NARROW = 25,
+    BOX2_WINDOW_DEPOSIT_PROMPT = 26,
+    BOX2_WINDOW_MESSAGE_TALL = 27,
 };
 
 // Whether a menu row has the forward arrow drawn by DrawButton.
@@ -214,15 +214,15 @@ enum {
 
 // Whether range icons share one vector or have individual vectors.
 enum {
-    BOX2_POKE_MOVE_GROUP = 0,
-    BOX2_POKE_MOVE_INDIVIDUAL = 1,
+    BOX2_POKEMON_MOVE_GROUP = 0,
+    BOX2_POKEMON_MOVE_INDIVIDUAL = 1,
 };
 
 // Icon move action; HIDE_AFTER follows the scroll arrow and hides the proxy icon.
 enum {
-    BOX2_POKE_ICON_MOVE_NONE = 0,
-    BOX2_POKE_ICON_MOVE_VISIBLE = 1,
-    BOX2_POKE_ICON_MOVE_HIDE_AFTER = 2,
+    BOX2_POKEMON_ICON_MOVE_NONE = 0,
+    BOX2_POKEMON_ICON_MOVE_VISIBLE = 1,
+    BOX2_POKEMON_ICON_MOVE_HIDE_AFTER = 2,
 };
 
 // Index of128KB OBJ mapping resources in AppMenuCommon file tables.
@@ -233,14 +233,14 @@ enum {
 // Capacities of the box-owned arrays and frame collection.
 #define BOX2_WIN_MAX 28
 #define BOX2_FONT_OAM_MAX 10
-#define BOX2_POKE_MOVE_MAX 12
+#define BOX2_POKEMON_MOVE_MAX 12
 #define BOX2_MARK_COUNT 6
 #define BOX2_FRAME_COUNT 12
-#define BOX2_POKE_ICON_COUNT 66
+#define BOX2_POKEMON_ICON_COUNT 66
 #define BOX2_ACTOR_MAX 145
-#define BOX2_CHAR_RES_MAX 129
-#define BOX2_PAL_RES_MAX 11
-#define BOX2_CELL_RES_MAX 13
+#define BOX2_CHAR_RESOURCE_MAX 129
+#define BOX2_PALETTE_RESOURCE_MAX 11
+#define BOX2_CELL_RESOURCE_MAX 13
 
 // Text-object groups created by CreateFontOams.
 enum {
@@ -277,7 +277,7 @@ typedef struct {
 struct Box2SysWork {
     Box2Param *param;
     GameProcManager *procManager;
-    BOOL procMgrResult;
+    BOOL procManagerResult;
     void *subProcWork;
     u16 subRet;
     u8 subProcType;
@@ -293,7 +293,7 @@ struct Box2SysWork {
     u8 pickState;
     u8 trayScroll;
     // A BOX2_ICON_POS_* placement context for moving icons
-    u8 iconPosMode;
+    u8 iconPositionMode;
     // Set when the move mode or the move started on the party's frame
     u8 fromParty;
     u8 moveMode : 4;
@@ -302,7 +302,7 @@ struct Box2SysWork {
     // Set when a BOX2_MOVE_MODE_MENU move ended and goes back to the main state
     u8 moveDone : 2;
     // The cursor's position that subProcReturn 3 and 5 put back
-    u8 subProcCursorPos;
+    u8 subProcCursorPosition;
     // Set when the party's frame was at the left before the item arrangement brought it in
     u8 partyWasLeft;
     // What Box2Obj_SetButtons shows of the four buttons, kept to show them again
@@ -311,7 +311,7 @@ struct Box2SysWork {
     u8 summaryButtonState;
     u8 searchButtonState;
     u8 padding23;
-    u32 curRcvPos;
+    u32 currentReceivePosition;
     int nextSeq;
     Box2AppWork *app;
     Box2SearchParam search;
@@ -324,11 +324,11 @@ typedef struct {
 } Box2FontOam;
 
 // What runs once per frame until it returns FALSE
-typedef BOOL (*Box2VFunc)(Box2SysWork *syswk);
+typedef BOOL (*Box2VFunction)(Box2SysWork *syswk);
 
 typedef struct {
-    Box2VFunc func;
-    Box2VFunc freq;
+    Box2VFunction func;
+    Box2VFunction freq;
     void *work;
     u16 seq;
     u16 cnt;
@@ -339,7 +339,7 @@ typedef struct {
     // A BOX2_BTN_ANM_MODE_*
     u8 mode : 1;
     u8 id : 7;
-    u8 pal1 : 4;
+    u8 palette1 : 4;
     u8 pal2 : 4;
     u8 seq;
     u8 cnt;
@@ -347,14 +347,14 @@ typedef struct {
     u8 py;
     u8 sx;
     u8 sy;
-} Box2ButtonAnm;
+} Box2ButtonAnim;
 
 // A Pokémon icon that moves to a new position
 typedef struct {
-    // The icon's index into pokeIconId
-    u16 iconPos;
-    u16 mvPos;
-    u16 dfPos;
+    // The icon's index into pokemonIconId
+    u16 iconPosition;
+    u16 mvPosition;
+    u16 dfPosition;
     // 0 when the entry is unused
     u16 flag;
     u32 mx;
@@ -363,18 +363,18 @@ typedef struct {
     s16 vy;
     s16 dx;
     s16 dy;
-} Box2PokeMoveData;
+} Box2PokemonMoveData;
 
 // The Pokémon that move at once, and where the move started and ends
 typedef struct {
-    Box2PokeMoveData data[BOX2_POKE_MOVE_MAX];
+    Box2PokemonMoveData data[BOX2_POKEMON_MOVE_MAX];
     u16 cnt;
     u16 mode;
     u32 getPos;
-    u32 putPos;
+    u32 putPosition;
     // Where the Pokémon was dropped
-    u32 setPos;
-} Box2PokeMoveWork;
+    u32 setPosition;
+} Box2PokemonMoveWork;
 
 // An item of a menu: its message, and 1 for the item that closes the menu
 typedef struct {
@@ -402,9 +402,9 @@ typedef struct {
     // The next box slot whose Pokémon's moves to check
     u16 checkCnt;
     u8 checkFlag;
-    u8 scaleCnt;
+    u8 scaleCount;
     f32 scale;
-} Box2PokeFreeWork;
+} Box2PokemonFreeWork;
 
 // The scroll of the box list by touch
 typedef struct {
@@ -414,8 +414,8 @@ typedef struct {
 
 // The item icon's move
 typedef struct {
-    u16 putPos;
-    u16 setPos;
+    u16 putPosition;
+    u16 setPosition;
     u32 mvMode;
     u32 nowX;
     u32 nowY;
@@ -446,7 +446,7 @@ typedef struct {
     // 1 while infected, 2 once cured
     u8 pokerus : 2;
     u16 moveId[4];
-} Box2PokeInfo;
+} Box2PokemonInfo;
 
 // The cursor's move to a position
 typedef struct {
@@ -464,10 +464,10 @@ typedef struct {
     s32 top;
     s32 right;
     s32 bottom;
-    u16 anmMax;
+    u16 animMax;
     u16 anmCnt;
     u8 anm;
-    u8 prevAnm;
+    u8 previousAnim;
     u8 startPos;
     u8 endPos;
 } Box2RangeSelect;
@@ -479,10 +479,10 @@ struct Box2AppWork {
     u32 keyRepeatStart;
     TCB *vtask;
     Box2IrqWork vfunk;
-    int vfuncNextSeq;
+    int vfuncNextSequence;
     PaletteFade *palFade;
     CursorMove *cursorMove;
-    BGWinFrame *bgWinFrame;
+    BGWinFrame *bgWindowFrame;
     Font *font;
     Font *smallFont;
     MsgData *msgData;
@@ -496,33 +496,33 @@ struct Box2AppWork {
     BOOL nationalDex;
     u16 *regionalDex;
     AppTaskMenuItem yesNoItems[2];
-    AppTaskMenuRes *yesNoRes;
+    AppTaskMenuRes *yesNoResource;
     AppTaskMenu *yesNoMenu;
     u16 ynID;
-    Box2ButtonAnm bawk;
-    ArcTool *pokeIconArc;
-    u8 pokeIconChar[30][0x200];
+    Box2ButtonAnim bawk;
+    ArcTool *pokemonIconArc;
+    u8 pokemonIconChar[30][0x200];
     u8 pokeIconPal[30];
-    u8 pokeIconId[BOX2_POKE_ICON_COUNT];
-    BOOL pokeIconExist[30];
+    u8 pokemonIconId[BOX2_POKEMON_ICON_COUNT];
+    BOOL pokemonIconExist[30];
     u8 trayIconChar[BOX2_TRAY_MAX][0x400];
     CellActorUnit *clunit;
     CellActor *actors[BOX2_ACTOR_MAX];
-    u32 chrRes[BOX2_CHAR_RES_MAX];
+    u32 chrRes[BOX2_CHAR_RESOURCE_MAX];
     u8 unkA2E0[0x204];
-    u32 palRes[BOX2_PAL_RES_MAX];
-    u32 cellRes[BOX2_CELL_RES_MAX];
-    u16 pokegraSwap;
+    u32 palRes[BOX2_PALETTE_RESOURCE_MAX];
+    u32 cellRes[BOX2_CELL_RESOURCE_MAX];
+    u16 pokemonGraphicSwap;
     u16 paddingA546;
-    u32 oldCurPos;
+    u32 oldCurPosition;
     u16 getItem;
-    u16 getItemInitPos;
+    u16 getItemInitPosition;
     // Set when the icons were dimmed for a message, to be lit again when the menu opens
     u8 iconsDimmed;
     // Set while the held switch button has already switched the frames, until it is let go
     u8 switchButtonHeld;
     // Set when the menu's message is to be printed once the cursor's move ends
-    u8 menuMsgPending;
+    u8 menuMessagePending;
     // Why the last move check failed, a BOX2_MOVE_ERR_*
     u8 moveErr;
     // The markings being edited
@@ -531,19 +531,19 @@ struct Box2AppWork {
     u8 wallArea;
     // Set while the box jump is open
     u8 boxJumpOpen;
-    u8 wallpaperPos;
+    u8 wallpaperPosition;
     // A BOX2_WALLPAPER_* category, or BOX2_WALLPAPER_THEME_MENU
     u8 wallpaperTheme;
     u8 paddingA55D;
     // Where the hand puts a Pokémon or an item
-    u8 pokePutKey;
+    u8 pokemonPutKey;
     // The box picked in the box list or the box jump
     u8 pickedTray;
     u32 tpx;
     u32 tpy;
-    int wipeSeq;
+    int wipeSequence;
     int wait;
-    // The work of the current sequence, such as a Box2PokeFreeWork
+    // The work of the current sequence, such as a Box2PokemonFreeWork
     void *subWork;
     int subSeq;
     int msgNextSeq;
@@ -560,10 +560,10 @@ struct Box2AppWork {
 void Box2Main_InitVBlank(Box2SysWork *syswk);
 void Box2Main_ExitVBlank(Box2SysWork *syswk);
 // Sets the function that runs each frame
-void Box2Main_VFuncSet(Box2AppWork *app, Box2VFunc func);
-// Sets the function that Box2Main_VFuncReqSet makes the next to run
-void Box2Main_VFuncReq(Box2AppWork *app, Box2VFunc func);
-void Box2Main_VFuncReqSet(Box2AppWork *app);
+void Box2Main_VFunctionSet(Box2AppWork *app, Box2VFunction func);
+// Sets the function that Box2Main_VFunctionRequestSet makes the next to run
+void Box2Main_VFunctionRequest(Box2AppWork *app, Box2VFunction func);
+void Box2Main_VFunctionRequestSet(Box2AppWork *app);
 void Box2Main_InitVramBanks(void);
 const BGSysVRAMConfig *Box2Main_GetVramBanks(void);
 void Box2Main_InitBg(Box2SysWork *syswk);
@@ -572,15 +572,15 @@ void Box2Main_LoadBgGraphics(Box2SysWork *syswk);
 void Box2Main_InitPaletteFade(Box2SysWork *syswk);
 void Box2Main_ExitPaletteFade(Box2SysWork *syswk);
 void Box2Main_SetBlendAlpha(BOOL enabled);
-void Box2Main_InitMsg(Box2SysWork *syswk);
-void Box2Main_ExitMsg(Box2SysWork *syswk);
-void Box2Main_InitYesNo(Box2SysWork *syswk);
-void Box2Main_ExitYesNo(Box2SysWork *syswk);
-void Box2Main_OpenYesNo(Box2SysWork *syswk, u32 pos);
+void Box2Main_InitMessage(Box2SysWork *syswk);
+void Box2Main_ExitMessage(Box2SysWork *syswk);
+void Box2Main_InitYesNumber(Box2SysWork *syswk);
+void Box2Main_ExitYesNumber(Box2SysWork *syswk);
+void Box2Main_OpenYesNumber(Box2SysWork *syswk, u32 pos);
 // Runs the press animation of a button; FALSE once it is done
-BOOL Box2Main_ButtonAnmMain(Box2SysWork *syswk);
+BOOL Box2Main_ButtonAnimMain(Box2SysWork *syswk);
 // Starts the press animation of a frame's button
-void Box2Main_SetFrameButtonAnm(Box2SysWork *syswk, u32 frame);
+void Box2Main_SetFrameButtonAnim(Box2SysWork *syswk, u32 frame);
 void Box2Main_InitSettings(Box2SysWork *syswk);
 void Box2Main_PutMessageFrame(Box2SysWork *syswk);
 // Shows the previous or next box
@@ -590,26 +590,26 @@ void Box2Main_OpenBoxList(Box2SysWork *syswk);
 BOOL Box2Main_IsTrayScrollRight(Box2SysWork *syswk, u32 from, u32 to);
 // Shows the cursor and leaves touch mode
 void Box2Main_ShowCursor(Box2SysWork *syswk);
-u32 Box2Main_GetPokeParam(Box2SysWork *syswk, u16 pos, u16 tray, u32 param, void *buf);
-void Box2Main_SetPokeParam(Box2SysWork *syswk, u32 pos, u32 tray, u32 param, u32 value);
+u32 Box2Main_GetPokemonParam(Box2SysWork *syswk, u16 pos, u16 tray, u32 param, void *buf);
+void Box2Main_SetPokemonParam(Box2SysWork *syswk, u32 pos, u32 tray, u32 param, u32 value);
 // The Pokémon at a position of a tray, or of the party when tray is BOX2_GET_NONE
 BoxPkm *Box2Main_GetBoxPkm(Box2SysWork *syswk, u32 tray, u32 pos);
-void Box2Main_ClearPokeData(Box2SysWork *syswk, u32 tray, u32 pos);
+void Box2Main_ClearPokemonData(Box2SysWork *syswk, u32 tray, u32 pos);
 // Moves the Pokémon of the move that just ended in the save data
-void Box2Main_PokeDataMove(Box2SysWork *syswk);
+void Box2Main_PokemonDataMove(Box2SysWork *syswk);
 // The box that a tray icon of the box list shows
 u32 Box2Main_GetScrolledTray(Box2SysWork *syswk, u32 tray);
-BOOL Box2Main_BattlePokeCheck(Box2SysWork *syswk, u32 pos);
-BOOL Box2Main_PokeItemFormChange(Box2SysWork *syswk, BoxPkm *pkm);
+BOOL Box2Main_BattlePokemonCheck(Box2SysWork *syswk, u32 pos);
+BOOL Box2Main_PokemonItemFormChange(Box2SysWork *syswk, BoxPkm *pkm);
 // Recalculates the stats of the party Pokémon at pos, after a forme change
 void Box2Main_RecalcPartyStats(Box2SysWork *syswk, u32 pos);
 void Box2Main_InitDexData(Box2SysWork *syswk);
 void Box2Main_ExitDexData(Box2SysWork *syswk);
 BOOL Box2Main_IsSpeciesSendable(Box2SysWork *syswk, u32 pos);
-BOOL Box2Main_PokeItemMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPos);
-void Box2Main_PokeFreeCreate(Box2SysWork *syswk);
-void Box2Main_PokeFreeExit(Box2SysWork *syswk);
-BOOL Box2Main_PokeFreeMoveCheck(Box2SysWork *syswk);
+BOOL Box2Main_PokemonItemMoveCheck(Box2SysWork *syswk, u32 getPos, u32 putPosition);
+void Box2Main_PokemonFreeCreate(Box2SysWork *syswk);
+void Box2Main_PokemonFreeExit(Box2SysWork *syswk);
+BOOL Box2Main_PokemonFreeMoveCheck(Box2SysWork *syswk);
 void Box2Main_UpdateChatter(Box2SysWork *syswk);
 u8 Box2Main_GetTrayScroll(Box2SysWork *syswk, s8 mv);
 // Shows a wallpaper, scrolling from the direction dir, a BOX2_TRAY_SCROLL_*
@@ -617,58 +617,58 @@ void Box2Main_WallPaperSet(Box2SysWork *syswk, u32 wallpaper, u32 dir);
 void Box2Main_WallPaperChange(Box2SysWork *syswk, u32 wallpaper);
 // The wallpaper of a box
 u32 Box2Main_GetWallPaperNumber(Box2SysWork *syswk, u32 tray);
-BOOL Box2Main_PokeInfoPutCore(Box2SysWork *syswk, u32 tray, u32 pos);
-BOOL Box2Main_PokeInfoPut(Box2SysWork *syswk, u32 pos);
-void Box2Main_PokeInfoRewrite(Box2SysWork *syswk, u32 pos);
-void Box2Main_PokeInfoOff(Box2SysWork *syswk);
-void Box2Main_PokeSelectOff(Box2SysWork *syswk);
+BOOL Box2Main_PokemonInfoPutCore(Box2SysWork *syswk, u32 tray, u32 pos);
+BOOL Box2Main_PokemonInfoPut(Box2SysWork *syswk, u32 pos);
+void Box2Main_PokemonInfoRewrite(Box2SysWork *syswk, u32 pos);
+void Box2Main_PokemonInfoOff(Box2SysWork *syswk);
+void Box2Main_PokemonSelectOff(Box2SysWork *syswk);
 void Box2Main_MarkingPutMain(Box2SysWork *syswk, u32 mark);
 void Box2Main_MarkingPutSub(Box2SysWork *syswk, u32 mark);
 // The sub procs: the summary, the bag, the name entry for a box's name and the search
-int Box2Main_PokeStatusCall(Box2SysWork *syswk);
-int Box2Main_PokeStatusExit(Box2SysWork *syswk);
+int Box2Main_PokemonStatusCall(Box2SysWork *syswk);
+int Box2Main_PokemonStatusExit(Box2SysWork *syswk);
 int Box2Main_BagCall(Box2SysWork *syswk);
 int Box2Main_BagExit(Box2SysWork *syswk);
 int Box2Main_NameInputCall(Box2SysWork *syswk);
 int Box2Main_NameInputExit(Box2SysWork *syswk);
 int Box2Main_BoxSearchCall(Box2SysWork *syswk);
 int Box2Main_BoxSearchExit(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPokeMoveTouchParty(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPokeMoveTouch(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPartyPokeFreeSort(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPartyInPokeMove(Box2SysWork *syswk);
-BOOL Box2Main_VFuncTrayScrollLeft(Box2SysWork *syswk);
-BOOL Box2Main_VFuncTrayScrollRight(Box2SysWork *syswk);
-BOOL Box2Main_VFuncFrameMove(Box2SysWork *syswk);
-BOOL Box2Main_VFuncMarkingFrameMove(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPartyFrameMove(Box2SysWork *syswk);
-BOOL Box2Main_VFuncBoxListSlideOut(Box2SysWork *syswk);
-BOOL Box2Main_VFuncBoxListSlideIn(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPartyOutTouch(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPartyInTouch(Box2SysWork *syswk);
-BOOL Box2Main_VFuncCursorMove(Box2SysWork *syswk);
-BOOL Box2Main_VFuncCursorMoveFrame(Box2SysWork *syswk);
-void Box2Main_HandGetPokeSet(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPokeMoveGetKey(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPokeMovePutKey(Box2SysWork *syswk);
-BOOL Box2Main_VFuncPartyOutPutKey(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangeMenuClose(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangeGetTouch(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangeMenuOpen(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangeFrameMove(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemIconHide(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangePartyGetTouch(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemIconPutBack(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangeGetKey(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangePutKey(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangeKeyCancel(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangeBoxPartyGetTouch(Box2SysWork *syswk);
-BOOL Box2Main_VFuncItemArrangeMenuCancel(Box2SysWork *syswk);
-BOOL Box2Main_VFuncBoxListScrollNext(Box2SysWork *syswk);
-BOOL Box2Main_VFuncBoxListScrollPrevious(Box2SysWork *syswk);
-BOOL Box2Main_VFuncBoxJumpScrollNext(Box2SysWork *syswk);
-BOOL Box2Main_VFuncBoxJumpScrollPrevious(Box2SysWork *syswk);
-BOOL Box2Main_VFuncRangeMoveTouch(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPokemonMoveTouchParty(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPokemonMoveTouch(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPartyPokemonFreeSort(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPartyInPokemonMove(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionTrayScrollLeft(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionTrayScrollRight(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionFrameMove(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionMarkingFrameMove(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPartyFrameMove(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionBoxListSlideOut(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionBoxListSlideIn(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPartyOutTouch(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPartyInTouch(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionCursorMove(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionCursorMoveFrame(Box2SysWork *syswk);
+void Box2Main_HandGetPokemonSet(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPokemonMoveGetKey(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPokemonMovePutKey(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionPartyOutPutKey(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangeMenuClose(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangeGetTouch(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangeMenuOpen(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangeFrameMove(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemIconHide(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangePartyGetTouch(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemIconPutBack(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangeGetKey(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangePutKey(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangeKeyCancel(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangeBoxPartyGetTouch(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionItemArrangeMenuCancel(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionBoxListScrollNext(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionBoxListScrollPrevious(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionBoxJumpScrollNext(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionBoxJumpScrollPrevious(Box2SysWork *syswk);
+BOOL Box2Main_VFunctionRangeMoveTouch(Box2SysWork *syswk);
 void Box2Main_ClearRangeFlags(Box2SysWork *syswk);
 void Box2Main_SetRangeFlags(Box2SysWork *syswk);
 // How many Pokémon the picked range holds
@@ -676,6 +676,6 @@ u32 Box2Main_GetRangeCount(Box2AppWork *app);
 BOOL Box2Main_RangePutCheck(Box2SysWork *syswk, u32 tray, int pos);
 u32 Box2Main_GetRowWidth(Box2SysWork *syswk, u32 pos);
 void Box2Main_UpdateRangeIconsTouch(Box2SysWork *syswk);
-void Box2Main_UpdateRangeIconsPos(Box2SysWork *syswk, u32 pos);
+void Box2Main_UpdateRangeIconsPosition(Box2SysWork *syswk, u32 pos);
 
 #endif // POKEBW2_APP_BOX_BOX_MAIN_H

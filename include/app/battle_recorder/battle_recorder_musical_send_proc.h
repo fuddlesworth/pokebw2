@@ -6,20 +6,20 @@
 #include "struct_decls.h"
 
 // The Battle Recorder's musical photo sending screen (br_musical_send_proc.c, overlay 269), which br_core.c runs as
-// BR_PROCID_MUSICAL_SEND. The name is a guess: the ROM gives none
+// BATTLE_RECORDER_PROCID_MUSICAL_SEND. The name is a guess: the ROM gives none
 
 typedef struct {
     BrFade *fade;
     BrSidebar *sidebar;
     BrGraphic *graphic;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     BrNet *net;
     GameData *gameData;
     // TRUE if the player chose to send the photo, FALSE if they went back, which makes the menu fade in differently
     BOOL isSend;
-} BrMusicalSendProcParam;
+} BattleRecorderMusicalSendProcParam;
 
-extern const GameProcFunctions BR_MUSICAL_SEND_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_MUSICAL_SEND_PROC_FUNCTIONS;
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_MUSICAL_SEND_PROC_H

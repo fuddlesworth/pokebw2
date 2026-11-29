@@ -57,23 +57,23 @@ enum {
 extern const u32 sUnusedKeyMoveFrames[3];
 
 // key_system_plate_frames.c
-extern const ClActorPos sEffectPos;
+extern const ClActorPos sEffectPosition;
 extern const u32 sUnusedPlateAndShowOutFrames[3];
 
 // key_system_anim_data.c
 extern const u8 sKeyPalettes[KEY_SYSTEM_KEY_COUNT];
-extern const KeySystemPos sPlateDownEnd;
-extern const KeySystemPos sKeyInEnd;
-extern const KeySystemPos sPlateDownStart;
-extern const KeySystemPos sPlateUpStart;
-extern const KeySystemPos sShowInEnd;
-extern const KeySystemPos sPlateUpEnd;
-extern const KeySystemPos sKeyInStart;
-extern const KeySystemPos sShowOutStart;
-extern const KeySystemPos sShowOutEnd;
-extern const KeySystemPos sKeyOutStart;
-extern const KeySystemPos sKeyOutEnd;
-extern const KeySystemPos sShowInStart;
+extern const KeySystemPosition sPlateDownEnd;
+extern const KeySystemPosition sKeyInEnd;
+extern const KeySystemPosition sPlateDownStart;
+extern const KeySystemPosition sPlateUpStart;
+extern const KeySystemPosition sShowInEnd;
+extern const KeySystemPosition sPlateUpEnd;
+extern const KeySystemPosition sKeyInStart;
+extern const KeySystemPosition sShowOutStart;
+extern const KeySystemPosition sShowOutEnd;
+extern const KeySystemPosition sKeyOutStart;
+extern const KeySystemPosition sKeyOutEnd;
+extern const KeySystemPosition sShowInStart;
 extern const u16 sKeyNameMsgs[2][KEY_SYSTEM_KEY_COUNT];
 extern const u16 sReceivedKeyNameMsgs[2][KEY_SYSTEM_KEY_COUNT];
 
@@ -123,8 +123,9 @@ void KeySystemKeyState_Save(KeySystemKeyState *keys, KeyInfoSave *keyInfo);
 BOOL KeySystemKeyState_CanExchange(KeySystemKeyState *keys, KeySystemKeyState *partner, BOOL receive);
 void KeySystemKeyState_Receive(KeySystemKeyState *keys, KeySystemKeyState *partner);
 void KeySystemSaveInfo_Init(KeySystemSaveInfo *info, GameData *gameData);
-void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemClAct *cellActor, KeySystemList **list,
-                             MsgData *msgData, Font *font, KeyInfoSave *keyInfo, GameData *gameData, HeapID heapId);
+void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemCellActor *cellActor,
+                             KeySystemList **list, MsgData *msgData, Font *font, KeyInfoSave *keyInfo,
+                             GameData *gameData, HeapID heapId);
 void KeySystemKeySelect_Free(KeySystemKeySelect *keySelect);
 void KeySystemKeySelect_Update(KeySystemKeySelect *keySelect);
 BOOL KeySystemKeySelect_IsPrinted(KeySystemKeySelect *keySelect);
@@ -133,13 +134,13 @@ BOOL KeySystemKeySelect_IsDecided(KeySystemKeySelect *keySelect);
 void KeySystemKeySelect_Reset(KeySystemKeySelect *keySelect);
 int KeySystemKeySelect_GetResult(KeySystemKeySelect *keySelect);
 int KeySystemKeySelect_GetIndex(KeySystemKeySelect *keySelect);
-u16 KeySystemFlow_GetDifficultyMsg(KeyInfoSave *keyInfo);
-u16 KeySystemFlow_GetCityMsg(KeyInfoSave *keyInfo);
-u16 KeySystemFlow_GetChamberMsg(KeyInfoSave *keyInfo);
-u16 KeySystemFlow_GetSettingsMsg(KeyInfoSave *keyInfo, u16 item);
-BOOL KeySystemFlow_FormatKeyMsg(KeySystemWork *wk, int key, BOOL receive);
-void KeySystemKeyAnim_Init(KeySystemKeyAnim *anim, KeySystemClAct *cellActor, KeySystemMsgWin *msgWin, Font *font,
-                           HeapID heapId);
+u16 KeySystemFlow_GetDifficultyMessage(KeyInfoSave *keyInfo);
+u16 KeySystemFlow_GetCityMessage(KeyInfoSave *keyInfo);
+u16 KeySystemFlow_GetChamberMessage(KeyInfoSave *keyInfo);
+u16 KeySystemFlow_GetSettingsMessage(KeyInfoSave *keyInfo, u16 item);
+BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *wk, int key, BOOL receive);
+void KeySystemKeyAnim_Init(KeySystemKeyAnim *anim, KeySystemCellActor *cellActor, KeySystemMessageWindow *msgWin,
+                           Font *font, HeapID heapId);
 void KeySystemKeyAnim_Free(KeySystemKeyAnim *anim);
 void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MsgData *msgData, u16 msgId, StrBuf *str, BOOL enabled);
 BOOL KeySystemKeyAnim_Update(KeySystemKeyAnim *anim);

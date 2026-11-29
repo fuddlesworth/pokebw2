@@ -35,107 +35,107 @@ typedef struct {
     u32 iconChars;
     CellActor *icon;
     CellActor *itemIcon;
-} PokeListPartnerPkm;
+} PokemonListPartnerPkm;
 
 struct PokeListPartner {
     BOOL dirty;
     BmpWin *window;
-    PokeListPartnerPkm *pkms[6];
+    PokemonListPartnerPkm *pkms[6];
 };
 
-static void PokeListBattle_CreateUnit(PokeListWork *wk);
-static void PokeListBattle_FreeUnit(PokeListWork *wk);
-static void PokeListBattle_LoadResources(PokeListWork *wk);
-static void PokeListBattle_FreeResources(PokeListWork *wk);
-static PokeListPartner *PokeListBattle_CreatePartner(PokeListWork *wk, PokeListPartnerParam *partnerParam, u8 x, u8 y,
-                                                     u8 spacing);
-static void PokeListBattle_FreePartner(PokeListWork *wk, PokeListPartner *partner);
-static void PokeListBattle_UpdatePartner(PokeListWork *wk, PokeListPartner *partner);
-static PokeListPartnerPkm *PokeListBattle_CreatePartnerPkm(PokeListWork *wk, PartyPkm *pkm, u8 x, u8 y);
-static void PokeListBattle_FreePartnerPkm(PokeListWork *wk, PokeListPartnerPkm *partnerPkm);
-static void PokeListBattle_UpdatePartnerPkm(PokeListWork *wk, PokeListPartnerPkm *partnerPkm);
-static void PokeListBattle_PrintMessage(PokeListWork *wk);
-static void PokeListBattle_CreateTimer(PokeListWork *wk);
-static void PokeListBattle_FreeTimer(PokeListWork *wk);
-static void PokeListBattle_UpdateTimer(PokeListWork *wk);
+static void PokemonListBattle_CreateUnit(PokeListWork *wk);
+static void PokemonListBattle_FreeUnit(PokeListWork *wk);
+static void PokemonListBattle_LoadResources(PokeListWork *wk);
+static void PokemonListBattle_FreeResources(PokeListWork *wk);
+static PokeListPartner *PokemonListBattle_CreatePartner(PokeListWork *wk, PokemonListPartnerParam *partnerParam, u8 x,
+                                                        u8 y, u8 spacing);
+static void PokemonListBattle_FreePartner(PokeListWork *wk, PokeListPartner *partner);
+static void PokemonListBattle_UpdatePartner(PokeListWork *wk, PokeListPartner *partner);
+static PokemonListPartnerPkm *PokemonListBattle_CreatePartnerPkm(PokeListWork *wk, PartyPkm *pkm, u8 x, u8 y);
+static void PokemonListBattle_FreePartnerPkm(PokeListWork *wk, PokemonListPartnerPkm *partnerPkm);
+static void PokemonListBattle_UpdatePartnerPkm(PokeListWork *wk, PokemonListPartnerPkm *partnerPkm);
+static void PokemonListBattle_PrintMessage(PokeListWork *wk);
+static void PokemonListBattle_CreateTimer(PokeListWork *wk);
+static void PokemonListBattle_FreeTimer(PokeListWork *wk);
+static void PokemonListBattle_UpdateTimer(PokeListWork *wk);
 
-void PokeListBattle_Init(PokeListWork *wk) {
-    PokeListBattle_CreateUnit(wk);
-    PokeListBattle_LoadResources(wk);
+void PokemonListBattle_Init(PokeListWork *wk) {
+    PokemonListBattle_CreateUnit(wk);
+    PokemonListBattle_LoadResources(wk);
     if (wk->param->showPartners == TRUE) {
         switch (wk->param->partnerLayout) {
         case POKELIST_PARTNER_LAYOUT_ONE_TEAM:
-            wk->partners[1] = PokeListBattle_CreatePartner(wk, &wk->param->partners[1], 10, 0, 2);
+            wk->partners[1] = PokemonListBattle_CreatePartner(wk, &wk->param->partners[1], 10, 0, 2);
             break;
         case POKELIST_PARTNER_LAYOUT_THREE_TEAMS:
-            wk->partners[0] = PokeListBattle_CreatePartner(wk, &wk->param->partners[0], 0, 0, 0);
-            wk->partners[1] = PokeListBattle_CreatePartner(wk, &wk->param->partners[1], 11, 0, 0);
-            wk->partners[2] = PokeListBattle_CreatePartner(wk, &wk->param->partners[2], 22, 0, 0);
+            wk->partners[0] = PokemonListBattle_CreatePartner(wk, &wk->param->partners[0], 0, 0, 0);
+            wk->partners[1] = PokemonListBattle_CreatePartner(wk, &wk->param->partners[1], 11, 0, 0);
+            wk->partners[2] = PokemonListBattle_CreatePartner(wk, &wk->param->partners[2], 22, 0, 0);
             break;
         }
     }
-    wk->shownBattleMsg = wk->param->battleMsg;
+    wk->shownBattleMessage = wk->param->battleMsg;
     wk->shownTime = 0;
     if (wk->param->timerEnabled == TRUE) {
-        PokeListBattle_CreateTimer(wk);
+        PokemonListBattle_CreateTimer(wk);
     }
     wk->timerBlink = 0;
 }
 
-void PokeListBattle_Exit(PokeListWork *wk) {
+void PokemonListBattle_Exit(PokeListWork *wk) {
     if (wk->param->timerEnabled == TRUE) {
-        PokeListBattle_FreeTimer(wk);
+        PokemonListBattle_FreeTimer(wk);
     }
     if (wk->param->showPartners == TRUE) {
         switch (wk->param->partnerLayout) {
         case POKELIST_PARTNER_LAYOUT_ONE_TEAM:
-            PokeListBattle_FreePartner(wk, wk->partners[1]);
+            PokemonListBattle_FreePartner(wk, wk->partners[1]);
             break;
         case POKELIST_PARTNER_LAYOUT_THREE_TEAMS:
-            PokeListBattle_FreePartner(wk, wk->partners[0]);
-            PokeListBattle_FreePartner(wk, wk->partners[1]);
-            PokeListBattle_FreePartner(wk, wk->partners[2]);
+            PokemonListBattle_FreePartner(wk, wk->partners[0]);
+            PokemonListBattle_FreePartner(wk, wk->partners[1]);
+            PokemonListBattle_FreePartner(wk, wk->partners[2]);
             break;
         }
     }
-    PokeListBattle_FreeResources(wk);
-    PokeListBattle_FreeUnit(wk);
+    PokemonListBattle_FreeResources(wk);
+    PokemonListBattle_FreeUnit(wk);
 }
 
-void PokeListBattle_Update(PokeListWork *wk) {
+void PokemonListBattle_Update(PokeListWork *wk) {
     if (wk->param->showPartners == TRUE) {
         switch (wk->param->partnerLayout) {
         case POKELIST_PARTNER_LAYOUT_ONE_TEAM:
-            PokeListBattle_UpdatePartner(wk, wk->partners[1]);
+            PokemonListBattle_UpdatePartner(wk, wk->partners[1]);
             break;
         case POKELIST_PARTNER_LAYOUT_THREE_TEAMS:
-            PokeListBattle_UpdatePartner(wk, wk->partners[0]);
-            PokeListBattle_UpdatePartner(wk, wk->partners[1]);
-            PokeListBattle_UpdatePartner(wk, wk->partners[2]);
+            PokemonListBattle_UpdatePartner(wk, wk->partners[0]);
+            PokemonListBattle_UpdatePartner(wk, wk->partners[1]);
+            PokemonListBattle_UpdatePartner(wk, wk->partners[2]);
             break;
         }
     }
-    if (wk->shownBattleMsg != wk->param->battleMsg && wk->state == POKELIST_STATE_SELECT) {
-        PokeListBattle_PrintMessage(wk);
-        wk->shownBattleMsg = wk->param->battleMsg;
+    if (wk->shownBattleMessage != wk->param->battleMsg && wk->state == PARTY_LIST_STATE_SELECT) {
+        PokemonListBattle_PrintMessage(wk);
+        wk->shownBattleMessage = wk->param->battleMsg;
     }
     if (wk->param->timerEnabled == TRUE) {
-        PokeListBattle_UpdateTimer(wk);
+        PokemonListBattle_UpdateTimer(wk);
     }
     if (wk->param->forceExit == TRUE) {
-        PokeList_TimeUp(wk);
+        PokemonList_TimeUp(wk);
     }
 }
 
-static void PokeListBattle_CreateUnit(PokeListWork *wk) {
+static void PokemonListBattle_CreateUnit(PokeListWork *wk) {
     wk->partnerUnit = ClActUnit_Create(36, 8, wk->heapId);
 }
 
-static void PokeListBattle_FreeUnit(PokeListWork *wk) {
+static void PokemonListBattle_FreeUnit(PokeListWork *wk) {
     ClActUnit_Delete(wk->partnerUnit);
 }
 
-static void PokeListBattle_LoadResources(PokeListWork *wk) {
+static void PokemonListBattle_LoadResources(PokeListWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PLIST, wk->heapId);
     ArcTool *iconArc;
     ArcTool *commonArc;
@@ -157,21 +157,21 @@ static void PokeListBattle_LoadResources(PokeListWork *wk) {
 
     commonArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
     // BUG: The common archive's graphics are loaded from the closed handle of the first archive, as in
-    // PokeList_LoadResources
+    // PokemonList_LoadResources
 #ifdef BUGFIX
-    wk->clResources[CL_RES_PLTT(3)] =
+    wk->clResources[CELL_RESOURCE_PLTT(3)] =
         ClActSys_LoadPltt(commonArc, AppMenuCommon_GetItemIconPaletteFile(), 1, 0x60, wk->heapId);
-    wk->clResources[CL_RES_CHAR(4)] =
+    wk->clResources[CELL_RESOURCE_CHAR(4)] =
         ClActSys_LoadChars(commonArc, AppMenuCommon_GetItemIconCharFile(), FALSE, 1, wk->heapId);
-    wk->clResources[CL_RES_CELL(4)] = ClActSys_LoadCellAnims(commonArc, AppMenuCommon_GetItemIconCellFile(2),
-                                                             AppMenuCommon_GetItemIconAnimFile(2), wk->heapId);
+    wk->clResources[CELL_RESOURCE_CELL(4)] = ClActSys_LoadCellAnims(commonArc, AppMenuCommon_GetItemIconCellFile(2),
+                                                                    AppMenuCommon_GetItemIconAnimFile(2), wk->heapId);
 #else
-    wk->clResources[CL_RES_PLTT(3)] =
+    wk->clResources[CELL_RESOURCE_PLTT(3)] =
         ClActSys_LoadPltt(arc, AppMenuCommon_GetItemIconPaletteFile(), 1, 0x60, wk->heapId);
-    wk->clResources[CL_RES_CHAR(4)] =
+    wk->clResources[CELL_RESOURCE_CHAR(4)] =
         ClActSys_LoadChars(arc, AppMenuCommon_GetItemIconCharFile(), FALSE, 1, wk->heapId);
-    wk->clResources[CL_RES_CELL(4)] = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetItemIconCellFile(2),
-                                                             AppMenuCommon_GetItemIconAnimFile(2), wk->heapId);
+    wk->clResources[CELL_RESOURCE_CELL(4)] = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetItemIconCellFile(2),
+                                                                    AppMenuCommon_GetItemIconAnimFile(2), wk->heapId);
 #endif
     if (wk->param->timerEnabled == TRUE) {
 #ifdef BUGFIX
@@ -189,21 +189,22 @@ static void PokeListBattle_LoadResources(PokeListWork *wk) {
     GFL_ArcToolFree(commonArc);
 
     iconArc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, wk->heapId);
-    wk->clResources[CL_RES_PLTT(7)] = ClActSys_LoadPlttEx(iconArc, PokeIcon_GetPaletteFile(), 1, 0xc0, wk->heapId);
+    wk->clResources[CELL_RESOURCE_PLTT(7)] =
+        ClActSys_LoadPlttEx(iconArc, PokeIcon_GetPaletteFile(), 1, 0xc0, wk->heapId);
     GFL_ArcToolFree(iconArc);
     MIi_CpuCopy16((void *)(HW_DB_BG_PLTT + 0x40), wk->timerBaseColors, sizeof(wk->timerBaseColors));
 }
 
-static void PokeListBattle_FreeResources(PokeListWork *wk) {
+static void PokemonListBattle_FreeResources(PokeListWork *wk) {
 }
 
-static inline PokeListPartnerPkm *PokeListBattle_CreatePartnerPkmAt(PokeListWork *wk, PartyPkm *pkm, u8 col, u8 row,
-                                                                    u8 offset) {
-    return PokeListBattle_CreatePartnerPkm(wk, pkm, offset + col * 8, row * 8);
+static inline PokemonListPartnerPkm *PokemonListBattle_CreatePartnerPkmAt(PokeListWork *wk, PartyPkm *pkm, u8 col,
+                                                                          u8 row, u8 offset) {
+    return PokemonListBattle_CreatePartnerPkm(wk, pkm, offset + col * 8, row * 8);
 }
 
-static PokeListPartner *PokeListBattle_CreatePartner(PokeListWork *wk, PokeListPartnerParam *partnerParam, u8 x, u8 y,
-                                                     u8 spacing) {
+static PokeListPartner *PokemonListBattle_CreatePartner(PokeListWork *wk, PokemonListPartnerParam *partnerParam, u8 x,
+                                                        u8 y, u8 spacing) {
     PokeListPartner *partner = GFL_HeapAllocate(wk->heapId, sizeof(PokeListPartner), FALSE, "plist_battle.c", 323);
     u8 i;
     u8 count = PokeParty_GetPkmCount(partnerParam->party);
@@ -219,7 +220,7 @@ static PokeListPartner *PokeListBattle_CreatePartner(PokeListWork *wk, PokeListP
                 offset = 0;
             }
             partner->pkms[i] =
-                PokeListBattle_CreatePartnerPkmAt(wk, PokeParty_GetPkm(partnerParam->party, i), col, row, offset);
+                PokemonListBattle_CreatePartnerPkmAt(wk, PokeParty_GetPkm(partnerParam->party, i), col, row, offset);
         } else {
             partner->pkms[i] = NULL;
         }
@@ -233,24 +234,24 @@ static PokeListPartner *PokeListBattle_CreatePartner(PokeListWork *wk, PokeListP
     return partner;
 }
 
-static void PokeListBattle_FreePartner(PokeListWork *wk, PokeListPartner *partner) {
+static void PokemonListBattle_FreePartner(PokeListWork *wk, PokeListPartner *partner) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
         if (partner->pkms[i] != NULL) {
-            PokeListBattle_FreePartnerPkm(wk, partner->pkms[i]);
+            PokemonListBattle_FreePartnerPkm(wk, partner->pkms[i]);
         }
     }
     BmpWin_Free(partner->window);
     GFL_HeapFree(partner);
 }
 
-static void PokeListBattle_UpdatePartner(PokeListWork *wk, PokeListPartner *partner) {
+static void PokemonListBattle_UpdatePartner(PokeListWork *wk, PokeListPartner *partner) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
         if (partner->pkms[i] != NULL) {
-            PokeListBattle_UpdatePartnerPkm(wk, partner->pkms[i]);
+            PokemonListBattle_UpdatePartnerPkm(wk, partner->pkms[i]);
         }
     }
     if (partner->dirty == TRUE &&
@@ -260,8 +261,8 @@ static void PokeListBattle_UpdatePartner(PokeListWork *wk, PokeListPartner *part
     }
 }
 
-static inline void PokeListBattle_CreateSexWindow(PokeListWork *wk, PokeListPartnerPkm *partnerPkm, BOOL isEgg, u32 sex,
-                                                  u8 x, u8 y) {
+static inline void PokemonListBattle_CreateSexWindow(PokeListWork *wk, PokemonListPartnerPkm *partnerPkm, BOOL isEgg,
+                                                     u32 sex, u8 x, u8 y) {
     u8 subX = x % 8;
     u8 tileY = y / 8;
     u8 tileX = x / 8;
@@ -269,15 +270,15 @@ static inline void PokeListBattle_CreateSexWindow(PokeListWork *wk, PokeListPart
     partnerPkm->sexWindow = BmpWin_CreateDynamic(4, tileX + 3, tileY, 3, 2, 13, TRUE);
     if (isEgg == FALSE) {
         if (sex == GENDER_MALE) {
-            PokeList_PrintString(wk, partnerPkm->sexWindow, PartyList_Text_Empty_5, subX + 4, 0, 0x14c0);
+            PokemonList_PrintString(wk, partnerPkm->sexWindow, PartyList_Text_Empty_5, subX + 4, 0, 0x14c0);
         } else if (sex == GENDER_FEMALE) {
-            PokeList_PrintString(wk, partnerPkm->sexWindow, PartyList_Text_Empty_6, subX + 4, 0, 0xc80);
+            PokemonList_PrintString(wk, partnerPkm->sexWindow, PartyList_Text_Empty_6, subX + 4, 0, 0xc80);
         }
     }
 }
 
-static inline void PokeListBattle_CreateLevelWindow(PokeListWork *wk, PokeListPartnerPkm *partnerPkm, BOOL isEgg,
-                                                    u32 level, u8 x, u8 y) {
+static inline void PokemonListBattle_CreateLevelWindow(PokeListWork *wk, PokemonListPartnerPkm *partnerPkm, BOOL isEgg,
+                                                       u32 level, u8 x, u8 y) {
     u8 subX = x % 8;
     u8 tileY = y / 8;
     u8 tileX = x / 8;
@@ -287,14 +288,14 @@ static inline void PokeListBattle_CreateLevelWindow(PokeListWork *wk, PokeListPa
         WordSet *wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
 
         WordSetNumber(wordSet, 0, level, 3, 0, TRUE);
-        PokeList_PrintWordSetStringSmall(wk, partnerPkm->levelWindow, wordSet, PartyList_Text_L, subX, 0, 0x3c40);
+        PokemonList_PrintWordSetStringSmall(wk, partnerPkm->levelWindow, wordSet, PartyList_Text_L, subX, 0, 0x3c40);
         GFL_WordSetSystemFree(wordSet);
     }
 }
 
-static PokeListPartnerPkm *PokeListBattle_CreatePartnerPkm(PokeListWork *wk, PartyPkm *pkm, u8 x, u8 y) {
-    PokeListPartnerPkm *partnerPkm =
-        GFL_HeapAllocate(wk->heapId, sizeof(PokeListPartnerPkm), FALSE, "plist_battle.c", 409);
+static PokemonListPartnerPkm *PokemonListBattle_CreatePartnerPkm(PokeListWork *wk, PartyPkm *pkm, u8 x, u8 y) {
+    PokemonListPartnerPkm *partnerPkm =
+        GFL_HeapAllocate(wk->heapId, sizeof(PokemonListPartnerPkm), FALSE, "plist_battle.c", 409);
     BOOL isEgg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, wk->heapId);
     BoxPkm *boxPkm = PokeParty_ToBoxPkm(pkm);
@@ -310,41 +311,41 @@ static PokeListPartnerPkm *PokeListBattle_CreatePartnerPkm(PokeListWork *wk, Par
     palette = PokeIcon_GetPaletteOfPkm(boxPkm);
     iconSetup.x = x + 16;
     iconSetup.y = y + 8;
-    iconSetup.sequence = POKELIST_PARTY_ICON_ANM_DEFAULT;
+    iconSetup.sequence = PARTY_LIST_PARTY_ICON_ANIM_DEFAULT;
     iconSetup.priority = 16;
     iconSetup.bgPriority = 2;
-    partnerPkm->icon = ClActor_Create(wk->partnerUnit, partnerPkm->iconChars, wk->clResources[CL_RES_PLTT(7)],
-                                      wk->clResources[CL_RES_CELL(7)], &iconSetup, 1, wk->heapId);
+    partnerPkm->icon = ClActor_Create(wk->partnerUnit, partnerPkm->iconChars, wk->clResources[CELL_RESOURCE_PLTT(7)],
+                                      wk->clResources[CELL_RESOURCE_CELL(7)], &iconSetup, 1, wk->heapId);
     ClActor_SetPalette(partnerPkm->icon, palette, 1);
     ClActor_SetAutoAnim(partnerPkm->icon, TRUE);
     item = PokeParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
     itemSetup.x = x + 32;
     itemSetup.y = y + 16;
-    itemSetup.sequence = POKELIST_HELD_ITEM_ANM_ITEM;
+    itemSetup.sequence = PARTY_LIST_HELD_ITEM_ANIM_ITEM;
     itemSetup.priority = 8;
     itemSetup.bgPriority = 2;
     partnerPkm->itemIcon =
-        ClActor_Create(wk->partnerUnit, wk->clResources[CL_RES_CHAR(4)], wk->clResources[CL_RES_PLTT(3)],
-                       wk->clResources[CL_RES_CELL(4)], &itemSetup, 1, wk->heapId);
+        ClActor_Create(wk->partnerUnit, wk->clResources[CELL_RESOURCE_CHAR(4)], wk->clResources[CELL_RESOURCE_PLTT(3)],
+                       wk->clResources[CELL_RESOURCE_CELL(4)], &itemSetup, 1, wk->heapId);
     if (item != 0) {
         ClActor_SetVisible(partnerPkm->itemIcon, TRUE);
         if (PML_ItemIsMail(item) == TRUE) {
-            ClActor_SetSequence(partnerPkm->itemIcon, POKELIST_HELD_ITEM_ANM_MAIL);
+            ClActor_SetSequence(partnerPkm->itemIcon, PARTY_LIST_HELD_ITEM_ANIM_MAIL);
         } else {
-            ClActor_SetSequence(partnerPkm->itemIcon, POKELIST_HELD_ITEM_ANM_ITEM);
+            ClActor_SetSequence(partnerPkm->itemIcon, PARTY_LIST_HELD_ITEM_ANIM_ITEM);
         }
     } else {
         ClActor_SetVisible(partnerPkm->itemIcon, FALSE);
     }
     sex = PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
-    PokeListBattle_CreateSexWindow(wk, partnerPkm, isEgg, sex, x, y);
+    PokemonListBattle_CreateSexWindow(wk, partnerPkm, isEgg, sex, x, y);
     level = PokeParty_GetLevel(pkm);
-    PokeListBattle_CreateLevelWindow(wk, partnerPkm, isEgg, level, x, y);
+    PokemonListBattle_CreateLevelWindow(wk, partnerPkm, isEgg, level, x, y);
     partnerPkm->dirty = TRUE;
     return partnerPkm;
 }
 
-static void PokeListBattle_FreePartnerPkm(PokeListWork *wk, PokeListPartnerPkm *partnerPkm) {
+static void PokemonListBattle_FreePartnerPkm(PokeListWork *wk, PokemonListPartnerPkm *partnerPkm) {
     BmpWin_Free(partnerPkm->sexWindow);
     BmpWin_Free(partnerPkm->levelWindow);
     ClActor_Delete(partnerPkm->itemIcon);
@@ -353,7 +354,7 @@ static void PokeListBattle_FreePartnerPkm(PokeListWork *wk, PokeListPartnerPkm *
     GFL_HeapFree(partnerPkm);
 }
 
-static void PokeListBattle_UpdatePartnerPkm(PokeListWork *wk, PokeListPartnerPkm *partnerPkm) {
+static void PokemonListBattle_UpdatePartnerPkm(PokeListWork *wk, PokemonListPartnerPkm *partnerPkm) {
     if (partnerPkm->dirty == TRUE &&
         PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(partnerPkm->sexWindow)) == FALSE &&
         PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(partnerPkm->levelWindow)) == FALSE) {
@@ -364,32 +365,32 @@ static void PokeListBattle_UpdatePartnerPkm(PokeListWork *wk, PokeListPartnerPkm
 }
 
 // Shows the battle's message for the selection, with the partner's name in a multi battle
-void PokeListBattle_ShowMessage(PokeListWork *wk) {
-    PokeListBattle_PrintMessage(wk);
-    wk->shownBattleMsg = wk->param->battleMsg;
+void PokemonListBattle_ShowMessage(PokeListWork *wk) {
+    PokemonListBattle_PrintMessage(wk);
+    wk->shownBattleMessage = wk->param->battleMsg;
 }
 
-static void PokeListBattle_PrintMessage(PokeListWork *wk) {
+static void PokemonListBattle_PrintMessage(PokeListWork *wk) {
     if (wk->param->battleMsg != 0) {
-        if (PokeListMessage_IsOpen(wk, wk->message) == FALSE) {
-            PokeListMessage_Open(wk, wk->message, POKELIST_MESSAGE_WINDOW_SHORTER);
+        if (PokemonListMessage_IsOpen(wk, wk->message) == FALSE) {
+            PokemonListMessage_Open(wk, wk->message, PARTY_LIST_MESSAGE_WINDOW_SHORTER);
         }
         if (wk->param->partnerLayout == POKELIST_PARTNER_LAYOUT_ONE_TEAM) {
             StrBuf *name = GFL_StrBufCreate(16, wk->heapId);
 
             GFL_StrBufLoadString(name, wk->param->partners[1].name);
-            PokeListMessage_CreateWordSet(wk, wk->message);
-            PokeListMessage_SetString(wk, wk->message, 0, name, wk->param->partners[1].gender);
-            PokeListMessage_Print(wk, wk->message, PartyList_Text_StandingBy);
-            PokeListMessage_FreeWordSet(wk, wk->message);
+            PokemonListMessage_CreateWordSet(wk, wk->message);
+            PokemonListMessage_SetString(wk, wk->message, 0, name, wk->param->partners[1].gender);
+            PokemonListMessage_Print(wk, wk->message, PartyList_Text_StandingBy);
+            PokemonListMessage_FreeWordSet(wk, wk->message);
             GFL_StrBufFree(name);
         } else {
-            PokeListMessage_Print(wk, wk->message, wk->param->battleMsg + PartyList_Text_StandingBy);
+            PokemonListMessage_Print(wk, wk->message, wk->param->battleMsg + PartyList_Text_StandingBy);
         }
     }
 }
 
-static void PokeListBattle_CreateTimer(PokeListWork *wk) {
+static void PokemonListBattle_CreateTimer(PokeListWork *wk) {
     StrBuf *label;
 
     wk->timerWindows[0] = BmpWin_CreateDynamic(4, 7, 21, 11, 3, 14, TRUE);
@@ -400,13 +401,13 @@ static void PokeListBattle_CreateTimer(PokeListWork *wk) {
     wk->timerWindowDirty[0] = TRUE;
 }
 
-static void PokeListBattle_FreeTimer(PokeListWork *wk) {
+static void PokemonListBattle_FreeTimer(PokeListWork *wk) {
     BmpWin_Free(wk->timerWindows[0]);
     BmpWin_Free(wk->timerWindows[1]);
 }
 
 // Prints the time left once it changes, and makes the timer blink red for the last ten seconds
-static void PokeListBattle_UpdateTimer(PokeListWork *wk) {
+static void PokemonListBattle_UpdateTimer(PokeListWork *wk) {
     if (wk->shownTime != wk->param->timeLeft &&
         PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(wk->timerWindows[1])) == FALSE) {
         u16 time = wk->param->timeLeft;
@@ -437,7 +438,7 @@ static void PokeListBattle_UpdateTimer(PokeListWork *wk) {
         wk->shownTime = wk->param->timeLeft;
     }
     if (wk->param->timeLeft == 0) {
-        PokeList_TimeUp(wk);
+        PokemonList_TimeUp(wk);
     }
     if (wk->timerWindowDirty[1] == TRUE &&
         PrintQueue_IsBitmapPending(wk->printQueue, BmpWin_GetBitmap(wk->timerWindows[1])) == FALSE) {

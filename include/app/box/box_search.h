@@ -67,10 +67,10 @@ typedef struct {
     int seq;
     int nextSeq;
     // Where the main menu's cursor is
-    u32 menuPos;
+    u32 menuPosition;
     // The button whose animation plays before nextSeq, or -1 for the touch bar's
     int btnActor;
-    int btnAnmSeq;
+    int buttonAnimSequence;
     u32 caughtCounts[BOX_SEARCH_GROUP_COUNT];
 } BoxSearchWork;
 

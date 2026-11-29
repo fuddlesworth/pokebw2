@@ -307,8 +307,8 @@ static BOOL PokemonTrade2D_HitTestBoxGrid(PokemonTradeWork *wk, int x, int y) {
     for (i = 0; i < ICON_COLUMNS; i++) {
         for (j = 0; j < COLUMN_ROWS; j++) {
             if (wk->iconMarked[i][j]) {
-                int left = wk->iconPos[i][j].x - 5;
-                int top = wk->iconPos[i][j].y - 8;
+                int left = wk->iconPosition[i][j].x - 5;
+                int top = wk->iconPosition[i][j].y - 8;
 
                 if (left < 0) {
                     left -= 8;
@@ -873,7 +873,7 @@ static void PokemonTrade2D_UpdateBoxIconPositions(PokemonTradeWork *wk) {
             }
             ClActor_SetSurfacePos(wk->icons[index][j], &pos, CLACT_VRAM_SUB);
             if (wk->iconMarked[index][j]) {
-                wk->iconPos[index][j] = markPosition;
+                wk->iconPosition[index][j] = markPosition;
             }
             pos.y = y + 3;
             ClActor_SetSurfacePos(wk->iconCursors[index][j], &pos, CLACT_VRAM_SUB);

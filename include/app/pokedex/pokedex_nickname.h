@@ -15,7 +15,7 @@ typedef struct PokedexNickname PokedexNickname;
 
 // What the player answered
 enum {
-    POKEDEX_NICKNAME_NO,
+    POKEDEX_NICKNAME_NUMBER,
     POKEDEX_NICKNAME_YES,
     // Not yet
     POKEDEX_NICKNAME_UNANSWERED,

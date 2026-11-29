@@ -9,15 +9,15 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
-typedef struct PselGraphic PselGraphic;
+typedef struct PokemonSelectGraphic PokemonSelectGraphic;
 
-PselGraphic *PselGraphic_Create(u32 layout, HeapID heapId);
-void PselGraphic_Free(PselGraphic *graphic);
-void PselGraphic_Update(PselGraphic *graphic);
+PokemonSelectGraphic *PokemonSelectGraphic_Create(u32 layout, HeapID heapId);
+void PokemonSelectGraphic_Free(PokemonSelectGraphic *graphic);
+void PokemonSelectGraphic_Update(PokemonSelectGraphic *graphic);
 // Around the frame's 3D drawing
-void PselGraphic_Begin3D(PselGraphic *graphic);
-void PselGraphic_End3D(PselGraphic *graphic);
-CellActorUnit *PselGraphic_GetClActUnit(PselGraphic *graphic);
-G3DCamera *PselGraphic_GetCamera(PselGraphic *graphic);
+void PokemonSelectGraphic_Begin3D(PokemonSelectGraphic *graphic);
+void PokemonSelectGraphic_End3D(PokemonSelectGraphic *graphic);
+CellActorUnit *PokemonSelectGraphic_GetCellActorUnit(PokemonSelectGraphic *graphic);
+G3DCamera *PokemonSelectGraphic_GetCamera(PokemonSelectGraphic *graphic);
 
 #endif // POKEBW2_APP_POKEMON_SELECT_POKEMON_SELECT_GRAPHIC_H

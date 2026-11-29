@@ -52,22 +52,22 @@ enum {
     MEDAL_INFO_ACTOR_MEDAL,
     MEDAL_INFO_ACTOR_EXIT,
     MEDAL_INFO_ACTOR_BACK,
-    MEDAL_INFO_ACTOR_PREV,
+    MEDAL_INFO_ACTOR_PREVIOUS,
     MEDAL_INFO_ACTOR_NEXT,
     MEDAL_INFO_ACTOR_COUNT,
 };
 
 // The sequences of the buttons' cell actors
 enum {
-    MEDAL_INFO_SEQ_BACK = 1,
-    MEDAL_INFO_SEQ_NEXT,
-    MEDAL_INFO_SEQ_PREV,
-    MEDAL_INFO_SEQ_EXIT_PRESSED = 8,
-    MEDAL_INFO_SEQ_BACK_PRESSED,
-    MEDAL_INFO_SEQ_NEXT_PRESSED,
-    MEDAL_INFO_SEQ_PREV_PRESSED,
-    MEDAL_INFO_SEQ_NEXT_OFF = 16,
-    MEDAL_INFO_SEQ_PREV_OFF,
+    MEDAL_INFO_SEQUENCE_BACK = 1,
+    MEDAL_INFO_SEQUENCE_NEXT,
+    MEDAL_INFO_SEQUENCE_PREVIOUS,
+    MEDAL_INFO_SEQUENCE_EXIT_PRESSED = 8,
+    MEDAL_INFO_SEQUENCE_BACK_PRESSED,
+    MEDAL_INFO_SEQUENCE_NEXT_PRESSED,
+    MEDAL_INFO_SEQUENCE_PREVIOUS_PRESSED,
+    MEDAL_INFO_SEQUENCE_NEXT_OFF = 16,
+    MEDAL_INFO_SEQUENCE_PREVIOUS_OFF,
 };
 
 // The states of the viewer
@@ -92,7 +92,7 @@ enum {
 enum {
     MEDAL_INFO_TOUCH_BACK,
     MEDAL_INFO_TOUCH_FIELD,
-    MEDAL_INFO_TOUCH_PREV,
+    MEDAL_INFO_TOUCH_PREVIOUS,
 };
 
 // The colors of the text
@@ -103,7 +103,7 @@ typedef struct {
     u32 cellAnims;
     u32 palette;
     u32 chars;
-} MedalInfoClActRes;
+} MedalInfoCellActorResource;
 
 // What a medal's file of ARCID_MEDAL_DEF holds, as far as the viewer reads it
 typedef struct {
@@ -119,7 +119,7 @@ struct MedalInfoViewer {
     CellActorUnit *clActUnit;
     CellActor *actors[MEDAL_INFO_ACTOR_COUNT];
     // The graphics of the medal, and of the touch buttons
-    MedalInfoClActRes res[2];
+    MedalInfoCellActorResource res[2];
     // Whether the shown entry has a medal
     BOOL hasMedal;
     u16 state;
@@ -130,8 +130,8 @@ struct MedalInfoViewer {
     Font *fontText;
     Font *fontLabel;
     MsgData *msgMain;
-    MsgData *msgMedalNames;
-    MsgData *msgDescriptions;
+    MsgData *messageMedalNames;
+    MsgData *messageDescriptions;
     // Whether the window's text is still being printed
     BOOL printing;
     // The scroll of the background, in fixed point
@@ -153,10 +153,10 @@ typedef struct {
 static void MedalInfoViewer_HandleInput(MedalInfoViewer *viewer);
 static void MedalInfoViewer_ExitToField(MedalInfoViewer *viewer);
 static void MedalInfoViewer_Back(MedalInfoViewer *viewer);
-static void MedalInfoViewer_Prev(MedalInfoViewer *viewer);
+static void MedalInfoViewer_Previous(MedalInfoViewer *viewer);
 static void MedalInfoViewer_Next(MedalInfoViewer *viewer);
 static void MedalInfoViewer_ShowNext(MedalInfoViewer *viewer);
-static void MedalInfoViewer_ShowPrev(MedalInfoViewer *viewer);
+static void MedalInfoViewer_ShowPrevious(MedalInfoViewer *viewer);
 static void MedalInfoViewer_ChangeEntry(MedalInfoViewer *viewer);
 static void MedalInfoViewer_SetEntry(MedalInfoViewer *viewer, u32 index);
 static void MedalInfoViewer_SetState(MedalInfoViewer *viewer, u16 state);
@@ -174,8 +174,8 @@ static void MedalInfoViewer_PrintQueueInit(MedalInfoViewer *viewer);
 static void MedalInfoViewer_PrintQueueExit(MedalInfoViewer *viewer);
 static void MedalInfoViewer_PrintMedal(MedalInfoViewer *viewer);
 static void MedalInfoViewer_PrintNoMedal(MedalInfoViewer *viewer);
-static void MedalInfoViewer_ClActInit(MedalInfoViewer *viewer);
-static void MedalInfoViewer_ClActExit(MedalInfoViewer *viewer);
+static void MedalInfoViewer_CellActorInit(MedalInfoViewer *viewer);
+static void MedalInfoViewer_CellActorExit(MedalInfoViewer *viewer);
 static void MedalInfoViewer_VBlank(TCB *tcb, void *data);
 
 static const TouchRect sMedalInfoTouchRects[] = {
@@ -305,7 +305,7 @@ static void MedalInfoViewer_HandleInput(MedalInfoViewer *viewer) {
 
     if (viewer->param->mode == MEDAL_INFO_VIEWER_MODE_LIST) {
         if (keys & PAD_KEY_UP) {
-            MedalInfoViewer_Prev(viewer);
+            MedalInfoViewer_Previous(viewer);
             return;
         } else if (keys & PAD_KEY_DOWN) {
             MedalInfoViewer_Next(viewer);
@@ -346,8 +346,8 @@ static void MedalInfoViewer_HandleInput(MedalInfoViewer *viewer) {
             MedalInfoViewer_Back(viewer);
             GCTX_HIDSetUsingTouch(FALSE);
             break;
-        case MEDAL_INFO_TOUCH_PREV:
-            MedalInfoViewer_Prev(viewer);
+        case MEDAL_INFO_TOUCH_PREVIOUS:
+            MedalInfoViewer_Previous(viewer);
             break;
         case MEDAL_INFO_TOUCH_FIELD:
             MedalInfoViewer_Next(viewer);
@@ -357,7 +357,7 @@ static void MedalInfoViewer_HandleInput(MedalInfoViewer *viewer) {
 }
 
 static void MedalInfoViewer_ExitToField(MedalInfoViewer *viewer) {
-    ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_EXIT], MEDAL_INFO_SEQ_EXIT_PRESSED);
+    ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_EXIT], MEDAL_INFO_SEQUENCE_EXIT_PRESSED);
     ClActor_SetAutoAnim(viewer->actors[MEDAL_INFO_ACTOR_EXIT], TRUE);
     MedalInfoViewer_SetState(viewer, MEDAL_INFO_STATE_WAIT_BUTTON);
     GFL_SndSEPlay(SEQ_SE_CLOSE1);
@@ -365,28 +365,28 @@ static void MedalInfoViewer_ExitToField(MedalInfoViewer *viewer) {
 }
 
 static void MedalInfoViewer_Back(MedalInfoViewer *viewer) {
-    ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_BACK], MEDAL_INFO_SEQ_BACK_PRESSED);
+    ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_BACK], MEDAL_INFO_SEQUENCE_BACK_PRESSED);
     ClActor_SetAutoAnim(viewer->actors[MEDAL_INFO_ACTOR_BACK], TRUE);
     MedalInfoViewer_SetState(viewer, MEDAL_INFO_STATE_WAIT_BUTTON);
     GFL_SndSEPlay(SEQ_SE_CANCEL1);
     viewer->result = MEDAL_INFO_RESULT_BACK;
 }
 
-static void MedalInfoViewer_Prev(MedalInfoViewer *viewer) {
+static void MedalInfoViewer_Previous(MedalInfoViewer *viewer) {
     if (viewer->index > 0 && viewer->param->count > 1) {
-        ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREV], MEDAL_INFO_SEQ_PREV_PRESSED);
-        ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQ_NEXT_OFF);
-        ClActor_SetAutoAnim(viewer->actors[MEDAL_INFO_ACTOR_PREV], TRUE);
-        ClActor_SetAnimTime(viewer->actors[MEDAL_INFO_ACTOR_PREV], 0);
+        ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], MEDAL_INFO_SEQUENCE_PREVIOUS_PRESSED);
+        ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQUENCE_NEXT_OFF);
+        ClActor_SetAutoAnim(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], TRUE);
+        ClActor_SetAnimTime(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], 0);
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        MedalInfoViewer_ShowPrev(viewer);
+        MedalInfoViewer_ShowPrevious(viewer);
     }
 }
 
 static void MedalInfoViewer_Next(MedalInfoViewer *viewer) {
     if (viewer->param->count > viewer->index + 1) {
-        ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQ_NEXT_PRESSED);
-        ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREV], MEDAL_INFO_SEQ_PREV_OFF);
+        ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQUENCE_NEXT_PRESSED);
+        ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], MEDAL_INFO_SEQUENCE_PREVIOUS_OFF);
         ClActor_SetAutoAnim(viewer->actors[MEDAL_INFO_ACTOR_NEXT], TRUE);
         ClActor_SetAnimTime(viewer->actors[MEDAL_INFO_ACTOR_NEXT], 0);
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
@@ -403,7 +403,7 @@ static void MedalInfoViewer_ShowNext(MedalInfoViewer *viewer) {
     MedalInfoViewer_SetState(viewer, MEDAL_INFO_STATE_CHANGE_ENTRY);
 }
 
-static void MedalInfoViewer_ShowPrev(MedalInfoViewer *viewer) {
+static void MedalInfoViewer_ShowPrevious(MedalInfoViewer *viewer) {
     viewer->index--;
     if (viewer->index < 0) {
         viewer->index = viewer->param->count - 1;
@@ -418,19 +418,19 @@ static void MedalInfoViewer_ChangeEntry(MedalInfoViewer *viewer) {
 
     switch (viewer->subState) {
     case MEDAL_INFO_CHANGE_WAIT_BUTTONS:
-        if (ClActor_IsAnimActive(viewer->actors[MEDAL_INFO_ACTOR_PREV]) &&
+        if (ClActor_IsAnimActive(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS]) &&
             ClActor_IsAnimActive(viewer->actors[MEDAL_INFO_ACTOR_NEXT])) {
             return;
         }
         if (viewer->index <= 0) {
-            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREV], MEDAL_INFO_SEQ_PREV_OFF);
+            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], MEDAL_INFO_SEQUENCE_PREVIOUS_OFF);
         } else {
-            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREV], MEDAL_INFO_SEQ_PREV);
+            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], MEDAL_INFO_SEQUENCE_PREVIOUS);
         }
         if (viewer->param->count == viewer->index + 1) {
-            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQ_NEXT_OFF);
+            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQUENCE_NEXT_OFF);
         } else {
-            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQ_NEXT);
+            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQUENCE_NEXT);
         }
         GFL_BitmapFill(BmpWin_GetBitmap(viewer->window), 0);
         viewer->subState++;
@@ -511,16 +511,16 @@ static void MedalInfoViewer_Init(MedalInfoViewer *viewer, MedalInfoViewerParam *
     viewer->fontText = GFL_FontCreate(ARCID_FONT, 0, 0, 0, heapId);
     viewer->fontLabel = GFL_FontCreate(ARCID_FONT, 2, 0, 0, heapId);
     viewer->msgMain = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_INFO_VIEWER, heapId);
-    viewer->msgMedalNames = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_NAMES, heapId);
-    viewer->msgDescriptions = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_DESCRIPTIONS, heapId);
+    viewer->messageMedalNames = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_NAMES, heapId);
+    viewer->messageDescriptions = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_DESCRIPTIONS, heapId);
     viewer->printing = TRUE;
     viewer->scroll = 0;
 }
 
 static void MedalInfoViewer_FreeText(MedalInfoViewer *viewer) {
     GFL_MsgDataFree(viewer->msgMain);
-    GFL_MsgDataFree(viewer->msgDescriptions);
-    GFL_MsgDataFree(viewer->msgMedalNames);
+    GFL_MsgDataFree(viewer->messageDescriptions);
+    GFL_MsgDataFree(viewer->messageMedalNames);
     GFL_FontFree(viewer->fontLabel);
     GFL_FontFree(viewer->fontText);
 }
@@ -535,7 +535,7 @@ static void MedalInfoViewer_GraphicInit(MedalInfoViewer *viewer) {
     GFL_BGSysDisableAllA();
     GFL_TextRndInitColorIndexLUT();
     MedalInfoViewer_BGInit(viewer);
-    MedalInfoViewer_ClActInit(viewer);
+    MedalInfoViewer_CellActorInit(viewer);
     MedalInfoViewer_WindowInit(viewer);
     viewer->vblankTask = GFL_VBlankTCBAdd(MedalInfoViewer_VBlank, viewer, 0);
 }
@@ -600,7 +600,7 @@ static u32 MedalInfoViewer_GetBG(int index) {
 static void MedalInfoViewer_GraphicExit(MedalInfoViewer *viewer) {
     GFL_TCBRemove(viewer->vblankTask);
     MedalInfoViewer_WindowExit(viewer);
-    MedalInfoViewer_ClActExit(viewer);
+    MedalInfoViewer_CellActorExit(viewer);
     MedalInfoViewer_BGExit(viewer);
 }
 
@@ -690,7 +690,7 @@ static void MedalInfoViewer_PrintMedal(MedalInfoViewer *viewer) {
         GFL_StrBufFree(buf);
         GFL_StrBufFree(fmt);
     }
-    buf = GFL_MsgDataLoadStrbufNew(viewer->msgDescriptions, viewer->entry->medal);
+    buf = GFL_MsgDataLoadStrbufNew(viewer->messageDescriptions, viewer->entry->medal);
     PrintWindow_Print(&viewer->printWindow, viewer->printQueue, 16, 108, buf, viewer->fontText, MEDAL_INFO_COLOR_TEXT);
     GFL_StrBufFree(buf);
     GFL_WordSetSystemFree(wordSet);
@@ -731,10 +731,10 @@ static void MedalInfoViewer_PrintNoMedal(MedalInfoViewer *viewer) {
     GFL_WordSetSystemFree(wordSet);
 }
 
-static void MedalInfoViewer_ClActInit(MedalInfoViewer *viewer) {
+static void MedalInfoViewer_CellActorInit(MedalInfoViewer *viewer) {
     HeapID heapId = viewer->heapId;
     ClActSysSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
-    MedalInfoClActRes *res;
+    MedalInfoCellActorResource *res;
     ArcTool *arcs[2];
     ArcTool *medalArc;
     ClActorSetup actorSetup;
@@ -790,7 +790,7 @@ static void MedalInfoViewer_ClActInit(MedalInfoViewer *viewer) {
     viewer->actors[MEDAL_INFO_ACTOR_BACK] =
         ClActor_Create(viewer->clActUnit, viewer->res[1].chars, viewer->res[1].palette, viewer->res[1].cellAnims,
                        &actorSetup, CLACT_SURFACE_MAIN, heapId);
-    ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_BACK], MEDAL_INFO_SEQ_BACK);
+    ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_BACK], MEDAL_INFO_SEQUENCE_BACK);
 
     MI_CpuFill8(&actorSetup, 0, sizeof(ClActorSetup));
     actorSetup.bgPriority = 0;
@@ -814,15 +814,15 @@ static void MedalInfoViewer_ClActInit(MedalInfoViewer *viewer) {
         actorSetup.priority = 0;
         actorSetup.x = 168;
         actorSetup.y = 168;
-        viewer->actors[MEDAL_INFO_ACTOR_PREV] =
+        viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS] =
             ClActor_Create(viewer->clActUnit, viewer->res[1].chars, viewer->res[1].palette, viewer->res[1].cellAnims,
                            &actorSetup, CLACT_SURFACE_MAIN, heapId);
         if (viewer->index == 0) {
-            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREV], MEDAL_INFO_SEQ_PREV_OFF);
+            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], MEDAL_INFO_SEQUENCE_PREVIOUS_OFF);
         } else {
-            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREV], MEDAL_INFO_SEQ_PREV);
+            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], MEDAL_INFO_SEQUENCE_PREVIOUS);
         }
-        ClActor_SetVisible(viewer->actors[MEDAL_INFO_ACTOR_PREV], TRUE);
+        ClActor_SetVisible(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], TRUE);
 
         MI_CpuFill8(&actorSetup, 0, sizeof(ClActorSetup));
         actorSetup.bgPriority = 0;
@@ -833,15 +833,15 @@ static void MedalInfoViewer_ClActInit(MedalInfoViewer *viewer) {
             ClActor_Create(viewer->clActUnit, viewer->res[1].chars, viewer->res[1].palette, viewer->res[1].cellAnims,
                            &actorSetup, CLACT_SURFACE_MAIN, heapId);
         if (viewer->param->count == viewer->index + 1) {
-            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQ_NEXT_OFF);
+            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQUENCE_NEXT_OFF);
         } else {
-            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQ_NEXT);
+            ClActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQUENCE_NEXT);
         }
         ClActor_SetVisible(viewer->actors[MEDAL_INFO_ACTOR_NEXT], TRUE);
     }
 }
 
-static void MedalInfoViewer_ClActExit(MedalInfoViewer *viewer) {
+static void MedalInfoViewer_CellActorExit(MedalInfoViewer *viewer) {
     int i;
 
     for (i = 0; i < MEDAL_INFO_ACTOR_COUNT; i++) {

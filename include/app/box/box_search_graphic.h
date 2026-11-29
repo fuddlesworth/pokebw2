@@ -16,6 +16,6 @@ void BoxSearchGraphic_Update(BoxSearchGraphic *graphic);
 // Begin and end the frame's 3D, which the search doesn't draw
 void BoxSearchGraphic_Begin3D(BoxSearchGraphic *graphic);
 void BoxSearchGraphic_End3D(BoxSearchGraphic *graphic);
-CellActorUnit *BoxSearchGraphic_GetClActUnit(BoxSearchGraphic *graphic);
+CellActorUnit *BoxSearchGraphic_GetCellActorUnit(BoxSearchGraphic *graphic);
 
 #endif // POKEBW2_APP_BOX_BOX_SEARCH_GRAPHIC_H

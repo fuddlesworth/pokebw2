@@ -21,31 +21,31 @@ static void InitMessageFrame(Box2SysWork *syswk);
 void Box2Frame_Init(Box2SysWork *syswk) {
     Box2AppWork *app = syswk->app;
 
-    app->bgWinFrame = BGWinFrame_Create(BGWINFRAME_TRANSFER_VBLANK, BOX2_FRAME_COUNT, HEAPID_BOX2_APP);
+    app->bgWindowFrame = BGWinFrame_Create(BGWINFRAME_TRANSFER_VBLANK, BOX2_FRAME_COUNT, HEAPID_BOX2_APP);
     Box2Bmp_InitMenuFrames(app);
     InitMessageFrame(syswk);
     Box2Bmp_InitPartyButton(syswk);
     Box2Bmp_InitBoxListButton(syswk);
 
-    BGWinFrame_InitFrame(app->bgWinFrame, BOX2_FRAME_PARTY, 1, 11, 15);
+    BGWinFrame_InitFrame(app->bgWindowFrame, BOX2_FRAME_PARTY, 1, 11, 15);
     if (syswk->param->mode == BOX2_MODE_BATTLE_BOX) {
-        LoadFrameScreen(app->bgWinFrame, BOX2_FRAME_PARTY, 8);
+        LoadFrameScreen(app->bgWindowFrame, BOX2_FRAME_PARTY, 8);
     } else {
-        LoadFrameScreen(app->bgWinFrame, BOX2_FRAME_PARTY, 9);
+        LoadFrameScreen(app->bgWindowFrame, BOX2_FRAME_PARTY, 9);
     }
 
-    BGWinFrame_InitFrame(app->bgWinFrame, BOX2_FRAME_MARKINGS, 1, 11, 15);
-    LoadFrameScreen(app->bgWinFrame, BOX2_FRAME_MARKINGS, 10);
+    BGWinFrame_InitFrame(app->bgWindowFrame, BOX2_FRAME_MARKINGS, 1, 11, 15);
+    LoadFrameScreen(app->bgWindowFrame, BOX2_FRAME_MARKINGS, 10);
     Box2Bmp_InitMarkingFrame(syswk);
 
-    BGWinFrame_InitFrame(app->bgWinFrame, BOX2_FRAME_BOX_LIST, 1, 11, 21);
-    LoadFrameScreen(app->bgWinFrame, BOX2_FRAME_BOX_LIST, 11);
+    BGWinFrame_InitFrame(app->bgWindowFrame, BOX2_FRAME_BOX_LIST, 1, 11, 21);
+    LoadFrameScreen(app->bgWindowFrame, BOX2_FRAME_BOX_LIST, 11);
 
-    PutMenuOffscreen(app->bgWinFrame);
+    PutMenuOffscreen(app->bgWindowFrame);
 }
 
 void Box2Frame_Delete(Box2AppWork *app) {
-    BGWinFrame_Delete(app->bgWinFrame);
+    BGWinFrame_Delete(app->bgWindowFrame);
 }
 
 static void LoadFrameScreen(BGWinFrame *frames, u32 index, u32 datId) {
@@ -95,14 +95,14 @@ void Box2Frame_SlidePartyLeft(BGWinFrame *frames) {
 }
 
 BOOL Box2Frame_PartyMoveStep(Box2SysWork *syswk) {
-    s8 prevX, prevY, x, y;
+    s8 previousX, previousY, x, y;
     BOOL moving;
     BOOL ret;
 
-    BGWinFrame_GetPos(syswk->app->bgWinFrame, BOX2_FRAME_PARTY, &prevX, &prevY);
-    moving = BGWinFrame_MoveStep(syswk->app->bgWinFrame, BOX2_FRAME_PARTY);
-    BGWinFrame_GetPos(syswk->app->bgWinFrame, BOX2_FRAME_PARTY, &x, &y);
-    if (prevX != x || prevY != y) {
+    BGWinFrame_GetPos(syswk->app->bgWindowFrame, BOX2_FRAME_PARTY, &previousX, &previousY);
+    moving = BGWinFrame_MoveStep(syswk->app->bgWindowFrame, BOX2_FRAME_PARTY);
+    BGWinFrame_GetPos(syswk->app->bgWindowFrame, BOX2_FRAME_PARTY, &x, &y);
+    if (previousX != x || previousY != y) {
         Box2Obj_MovePartyIconsWithFrame(syswk);
     }
     ret = FALSE;
@@ -228,8 +228,8 @@ BOOL Box2Frame_IsMenuIn(BGWinFrame *frames) {
 static void InitMessageFrame(Box2SysWork *syswk) {
     u16 *screen = GFL_BGSysIsScrHeapExists(0);
 
-    BGWinFrame_InitFrame(syswk->app->bgWinFrame, BOX2_FRAME_MESSAGE, 0, 32, 3);
-    BGWinFrame_SetScreen(syswk->app->bgWinFrame, BOX2_FRAME_MESSAGE, screen + 32 * 21);
+    BGWinFrame_InitFrame(syswk->app->bgWindowFrame, BOX2_FRAME_MESSAGE, 0, 32, 3);
+    BGWinFrame_SetScreen(syswk->app->bgWindowFrame, BOX2_FRAME_MESSAGE, screen + 32 * 21);
 }
 
 void Box2Frame_PutMessage(BGWinFrame *frames) {
@@ -237,19 +237,19 @@ void Box2Frame_PutMessage(BGWinFrame *frames) {
 }
 
 void Box2Frame_ShowPartyButton(Box2AppWork *app) {
-    BGWinFrame_Put(app->bgWinFrame, BOX2_FRAME_PARTY_BUTTON, 0, 21);
+    BGWinFrame_Put(app->bgWindowFrame, BOX2_FRAME_PARTY_BUTTON, 0, 21);
 }
 
 void Box2Frame_HidePartyButton(Box2AppWork *app) {
-    BGWinFrame_Hide(app->bgWinFrame, BOX2_FRAME_PARTY_BUTTON);
+    BGWinFrame_Hide(app->bgWindowFrame, BOX2_FRAME_PARTY_BUTTON);
 }
 
 void Box2Frame_ShowBoxListButton(Box2AppWork *app) {
-    BGWinFrame_Put(app->bgWinFrame, BOX2_FRAME_BOX_LIST_BUTTON, 0, 21);
+    BGWinFrame_Put(app->bgWindowFrame, BOX2_FRAME_BOX_LIST_BUTTON, 0, 21);
 }
 
 void Box2Frame_HideBoxListButton(Box2AppWork *app) {
-    BGWinFrame_Hide(app->bgWinFrame, BOX2_FRAME_BOX_LIST_BUTTON);
+    BGWinFrame_Hide(app->bgWindowFrame, BOX2_FRAME_BOX_LIST_BUTTON);
 }
 
 void Box2Frame_SlideMarkingIn(BGWinFrame *frames) {
@@ -262,13 +262,13 @@ void Box2Frame_SlideMarkingOut(BGWinFrame *frames) {
 }
 
 BOOL Box2Frame_MarkingMoveStep(Box2SysWork *syswk) {
-    s8 prevX, prevY, x, y;
+    s8 previousX, previousY, x, y;
     BOOL moving;
 
-    BGWinFrame_GetPos(syswk->app->bgWinFrame, BOX2_FRAME_MARKINGS, &prevX, &prevY);
-    moving = BGWinFrame_MoveStep(syswk->app->bgWinFrame, BOX2_FRAME_MARKINGS);
-    BGWinFrame_GetPos(syswk->app->bgWinFrame, BOX2_FRAME_MARKINGS, &x, &y);
-    if (prevX != x || prevY != y) {
+    BGWinFrame_GetPos(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS, &previousX, &previousY);
+    moving = BGWinFrame_MoveStep(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS);
+    BGWinFrame_GetPos(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS, &x, &y);
+    if (previousX != x || previousY != y) {
         Box2Obj_MoveMarkIcons(syswk);
     }
     return moving;

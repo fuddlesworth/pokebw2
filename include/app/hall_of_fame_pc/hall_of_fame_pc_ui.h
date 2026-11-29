@@ -13,13 +13,13 @@ enum {
     HALL_OF_FAME_PC_UI_CLOSE,
     HALL_OF_FAME_PC_UI_RETURN,
     HALL_OF_FAME_PC_UI_DECIDE,
-    // A touched Pokémon: HALL_OF_FAME_PC_UI_POKE plus its place in the team
-    HALL_OF_FAME_PC_UI_POKE,
+    // A touched Pokémon: HALL_OF_FAME_PC_UI_POKEMON plus its place in the team
+    HALL_OF_FAME_PC_UI_POKEMON,
     HALL_OF_FAME_PC_UI_NONE = 0xff,
 };
 
 // The input of a page, and of the page while a Pokémon's data is shown
 u32 HallOfFamePCUi_PageMain(HallOfFamePCWork *wk);
-u32 HallOfFamePCUi_PokeMain(HallOfFamePCWork *wk);
+u32 HallOfFamePCUi_PokemonMain(HallOfFamePCWork *wk);
 
 #endif // POKEBW2_APP_HALL_OF_FAME_PC_HALL_OF_FAME_PC_UI_H

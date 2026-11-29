@@ -28,9 +28,9 @@ typedef struct {
     u8 rank;
 } MedalBoxMedalDef;
 
-static MedalBoxEntry *MedalBoxDataSys_GetEntry(MedalBoxDataSys *data, u8 column, u8 slot);
-static u64 MedalBoxDataSys_GetDateKey(MedalBoxEntry *entry, BOOL newest);
-static void MedalBoxDataSys_ClearOrder(MedalBoxDataSys *data);
+static MedalBoxEntry *MedalBoxDataSystem_GetEntry(MedalBoxDataSystem *data, u8 column, u8 slot);
+static u64 MedalBoxDataSystem_GetDateKey(MedalBoxEntry *entry, BOOL newest);
+static void MedalBoxDataSystem_ClearOrder(MedalBoxDataSystem *data);
 
 // The medals in the order of their names
 static int sMedalBoxNameOrder[MEDAL_COUNT] = {
@@ -48,7 +48,7 @@ static int sMedalBoxNameOrder[MEDAL_COUNT] = {
     193, 206, 154, 155, 44,  136, 51,  184, 97,  29,  238, 14,  142,
 };
 
-void MedalBoxDataSys_Init(MedalBoxDataSys *data, GameData *gameData, HeapID heapId) {
+void MedalBoxDataSystem_Init(MedalBoxDataSystem *data, GameData *gameData, HeapID heapId) {
     MedalBox *box = SaveControl_GetMedalBox(GameData_GetSaveControl(gameData));
     u16 i;
     u16 count;
@@ -62,7 +62,7 @@ void MedalBoxDataSys_Init(MedalBoxDataSys *data, GameData *gameData, HeapID heap
     count = 0;
     data->entries = GFL_HeapAllocate(heapId, data->count * sizeof(MedalBoxEntry), FALSE, "medalbox_data_sys.c", 45);
     MI_CpuFill8(data->entries, 0, data->count * sizeof(MedalBoxEntry));
-    MedalBoxDataSys_ClearOrder(data);
+    MedalBoxDataSystem_ClearOrder(data);
     arc = GFL_ArcSysCreateFileHandle(ARCID_MEDAL_DEF, heapId);
     for (i = 0; i < MEDAL_COUNT; i++) {
         u8 status = MedalBox_GetMedalStatus(box, i);
@@ -98,28 +98,28 @@ void MedalBoxDataSys_Init(MedalBoxDataSys *data, GameData *gameData, HeapID heap
     data->favoriteMedal = MedalBox_GetLastMedal(box);
 }
 
-void MedalBoxDataSys_Free(MedalBoxDataSys *data) {
+void MedalBoxDataSystem_Free(MedalBoxDataSystem *data) {
     GFL_HeapFree(data->entries);
 }
 
-void MedalBoxDataSys_SaveFavorite(MedalBoxDataSys *data, GameData *gameData, HeapID heapId) {
+void MedalBoxDataSystem_SaveFavorite(MedalBoxDataSystem *data, GameData *gameData, HeapID heapId) {
     MedalBox_SetLastMedal(SaveControl_GetMedalBox(GameData_GetSaveControl(gameData)), data->favoriteMedal);
 }
 
-void MedalBoxDataSys_GetColumn(MedalBoxDataSys *data, MedalBoxColumn *column, int index) {
+void MedalBoxDataSystem_GetColumn(MedalBoxDataSystem *data, MedalBoxColumn *column, int index) {
     int i;
 
     column->column = index;
     column->count = 0;
     for (i = 0; i < MEDALBOX_COLUMN_SIZE; i++) {
-        column->medals[i] = MedalBoxDataSys_GetEntry(data, (u8)index, i);
+        column->medals[i] = MedalBoxDataSystem_GetEntry(data, (u8)index, i);
         if (column->medals[i] != NULL) {
             column->count++;
         }
     }
 }
 
-static MedalBoxEntry *MedalBoxDataSys_GetEntry(MedalBoxDataSys *data, u8 column, u8 slot) {
+static MedalBoxEntry *MedalBoxDataSystem_GetEntry(MedalBoxDataSystem *data, u8 column, u8 slot) {
     int index = slot + column * MEDALBOX_COLUMN_SIZE;
 
     if (index >= MEDAL_COUNT) {
@@ -131,13 +131,13 @@ static MedalBoxEntry *MedalBoxDataSys_GetEntry(MedalBoxDataSys *data, u8 column,
     return &data->entries[data->order[index]];
 }
 
-void MedalBoxDataSys_Sort(MedalBoxDataSys *data, int sort) {
+void MedalBoxDataSystem_Sort(MedalBoxDataSystem *data, int sort) {
     int i;
     int j;
     int count;
 
     data->sort = sort;
-    MedalBoxDataSys_ClearOrder(data);
+    MedalBoxDataSystem_ClearOrder(data);
     i = 0;
     count = 0;
     switch (data->sort) {
@@ -151,7 +151,7 @@ void MedalBoxDataSys_Sort(MedalBoxDataSys *data, int sort) {
                 MedalBoxEntry *b = &entries[data->order[j]];
                 MedalBoxEntry *a = &entries[data->order[i]];
 
-                if (MedalBoxDataSys_GetDateKey(a, FALSE) > MedalBoxDataSys_GetDateKey(b, FALSE)) {
+                if (MedalBoxDataSystem_GetDateKey(a, FALSE) > MedalBoxDataSystem_GetDateKey(b, FALSE)) {
                     u16 temp = data->order[i];
 
                     data->order[i] = data->order[j];
@@ -174,7 +174,7 @@ void MedalBoxDataSys_Sort(MedalBoxDataSys *data, int sort) {
                 MedalBoxEntry *b = &entries[data->order[j]];
                 MedalBoxEntry *a = &entries[data->order[i]];
 
-                if (MedalBoxDataSys_GetDateKey(a, FALSE) > MedalBoxDataSys_GetDateKey(b, FALSE)) {
+                if (MedalBoxDataSystem_GetDateKey(a, FALSE) > MedalBoxDataSystem_GetDateKey(b, FALSE)) {
                     u16 temp = data->order[i];
 
                     data->order[i] = data->order[j];
@@ -194,7 +194,7 @@ void MedalBoxDataSys_Sort(MedalBoxDataSys *data, int sort) {
                 MedalBoxEntry *b = &entries[data->order[j]];
                 MedalBoxEntry *a = &entries[data->order[i]];
 
-                if (MedalBoxDataSys_GetDateKey(a, TRUE) < MedalBoxDataSys_GetDateKey(b, TRUE)) {
+                if (MedalBoxDataSystem_GetDateKey(a, TRUE) < MedalBoxDataSystem_GetDateKey(b, TRUE)) {
                     u16 temp = data->order[i];
 
                     data->order[i] = data->order[j];
@@ -282,7 +282,7 @@ void MedalBoxDataSys_Sort(MedalBoxDataSys *data, int sort) {
 }
 
 // A number that orders the medals by the day they were obtained, and within a day by their number
-static u64 MedalBoxDataSys_GetDateKey(MedalBoxEntry *entry, BOOL newest) {
+static u64 MedalBoxDataSystem_GetDateKey(MedalBoxEntry *entry, BOOL newest) {
     u64 key;
 
     if (newest == FALSE) {
@@ -294,7 +294,7 @@ static u64 MedalBoxDataSys_GetDateKey(MedalBoxEntry *entry, BOOL newest) {
     return key;
 }
 
-static void MedalBoxDataSys_ClearOrder(MedalBoxDataSys *data) {
+static void MedalBoxDataSystem_ClearOrder(MedalBoxDataSystem *data) {
     u16 i;
 
     for (i = 0; i < MEDAL_COUNT; i++) {
@@ -302,14 +302,14 @@ static void MedalBoxDataSys_ClearOrder(MedalBoxDataSys *data) {
     }
 }
 
-u8 MedalBoxDataSys_FindMedal(MedalBoxDataSys *data, int medal) {
+u8 MedalBoxDataSystem_FindMedal(MedalBoxDataSystem *data, int medal) {
     int column;
     int slot;
     int index = 0;
 
     for (column = 0; column < data->columnCount; column++) {
         for (slot = 0; slot < MEDALBOX_COLUMN_SIZE; slot++) {
-            MedalBoxEntry *entry = MedalBoxDataSys_GetEntry(data, column, slot);
+            MedalBoxEntry *entry = MedalBoxDataSystem_GetEntry(data, column, slot);
 
             if (entry != NULL) {
                 if (entry->id == medal) {

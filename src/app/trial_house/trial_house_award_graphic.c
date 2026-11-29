@@ -16,15 +16,15 @@
 
 typedef struct {
     u32 unk0;
-} ThAwardBG;
+} TrialHouseAwardBG;
 
 typedef struct {
     CellActorUnit *unit;
-} ThAwardClAct;
+} TrialHouseAwardCellActor;
 
-struct ThAwardGraphic {
-    ThAwardBG bg;
-    ThAwardClAct cellActor;
+struct TrialHouseAwardGraphic {
+    TrialHouseAwardBG bg;
+    TrialHouseAwardCellActor cellActor;
     u32 unk8;
     TCB *vblankTask;
 };
@@ -34,29 +34,31 @@ typedef struct {
     BGSetup setup;
     u32 mode;
     u32 enabled;
-} ThAwardBGSetup;
+} TrialHouseAwardBGSetup;
 
-static void ThAwardGraphic_VBlank(TCB *tcb, void *data);
-static void ThAwardBG_Init(ThAwardBG *bg, HeapID heapId);
-static void ThAwardBG_Free(ThAwardBG *bg);
-static void ThAwardBG_Update(ThAwardBG *bg);
-static void ThAwardBG_VBlank(ThAwardBG *bg);
-static void ThAwardClAct_Init(ThAwardClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void ThAwardClAct_Free(ThAwardClAct *cellActor);
-static void ThAwardClAct_Update(ThAwardClAct *cellActor);
-static void ThAwardClAct_VBlank(ThAwardClAct *cellActor);
-static CellActorUnit *ThAwardClAct_GetUnit(ThAwardClAct *cellActor);
+static void TrialHouseAwardGraphic_VBlank(TCB *tcb, void *data);
+static void TrialHouseAwardBG_Init(TrialHouseAwardBG *bg, HeapID heapId);
+static void TrialHouseAwardBG_Free(TrialHouseAwardBG *bg);
+static void TrialHouseAwardBG_Update(TrialHouseAwardBG *bg);
+static void TrialHouseAwardBG_VBlank(TrialHouseAwardBG *bg);
+static void TrialHouseAwardCellActor_Init(TrialHouseAwardCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                          HeapID heapId);
+static void TrialHouseAwardCellActor_Free(TrialHouseAwardCellActor *cellActor);
+static void TrialHouseAwardCellActor_Update(TrialHouseAwardCellActor *cellActor);
+static void TrialHouseAwardCellActor_VBlank(TrialHouseAwardCellActor *cellActor);
+static CellActorUnit *TrialHouseAwardCellActor_GetUnit(TrialHouseAwardCellActor *cellActor);
 
-static const BGSysLCDConfig sThAwardLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
-static const ClActSysSetup sThAwardClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSysLCDConfig sTrialHouseAwardLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                          GX_BG0_AS_3D };
+static const ClActSysSetup sTrialHouseAwardCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
-static const BGSysVRAMConfig sThAwardVRAMConfig = {
+static const BGSysVRAMConfig sTrialHouseAwardVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static const ThAwardBGSetup sThAwardBGSetups[3] = {
+static const TrialHouseAwardBGSetup sTrialHouseAwardBGSetups[3] = {
     { 1,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x1000), GX_BG_CHARBASE(0x8000), 0x8000,
         GX_BG_EXTPLTT_01, 1, GX_BG_AREAOVER_XLU, FALSE },
@@ -74,111 +76,114 @@ static const ThAwardBGSetup sThAwardBGSetups[3] = {
       TRUE },
 };
 
-ThAwardGraphic *ThAwardGraphic_Create(u32 layout, HeapID heapId) {
-    ThAwardGraphic *graphic = GFL_HeapAllocate(heapId, sizeof(ThAwardGraphic), FALSE, "th_award_graphic.c", 458);
+TrialHouseAwardGraphic *TrialHouseAwardGraphic_Create(u32 layout, HeapID heapId) {
+    TrialHouseAwardGraphic *graphic =
+        GFL_HeapAllocate(heapId, sizeof(TrialHouseAwardGraphic), FALSE, "th_award_graphic.c", 458);
 
-    MI_CpuFill8(graphic, 0, sizeof(ThAwardGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(TrialHouseAwardGraphic));
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sThAwardVRAMConfig);
+    GFL_BGSysSetVRAMBanks(&sTrialHouseAwardVRAMConfig);
     GFL_BGSysSetDisplayLayout(layout);
     GFL_BGSysEnableEngines();
     GFL_BGSysDisableAllA();
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
-    ThAwardBG_Init(&graphic->bg, heapId);
-    ThAwardClAct_Init(&graphic->cellActor, &sThAwardVRAMConfig, heapId);
-    graphic->vblankTask = GFL_VBlankTCBAdd(ThAwardGraphic_VBlank, graphic, 0);
+    TrialHouseAwardBG_Init(&graphic->bg, heapId);
+    TrialHouseAwardCellActor_Init(&graphic->cellActor, &sTrialHouseAwardVRAMConfig, heapId);
+    graphic->vblankTask = GFL_VBlankTCBAdd(TrialHouseAwardGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
-void ThAwardGraphic_Free(ThAwardGraphic *graphic) {
+void TrialHouseAwardGraphic_Free(TrialHouseAwardGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    ThAwardClAct_Free(&graphic->cellActor);
-    ThAwardBG_Free(&graphic->bg);
+    TrialHouseAwardCellActor_Free(&graphic->cellActor);
+    TrialHouseAwardBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    MI_CpuFill8(graphic, 0, sizeof(ThAwardGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(TrialHouseAwardGraphic));
     GFL_HeapFree(graphic);
 }
 
-void ThAwardGraphic_Update(ThAwardGraphic *graphic) {
-    ThAwardClAct_Update(&graphic->cellActor);
-    ThAwardBG_Update(&graphic->bg);
+void TrialHouseAwardGraphic_Update(TrialHouseAwardGraphic *graphic) {
+    TrialHouseAwardCellActor_Update(&graphic->cellActor);
+    TrialHouseAwardBG_Update(&graphic->bg);
 }
 
-CellActorUnit *ThAwardGraphic_GetClActUnit(ThAwardGraphic *graphic) {
-    return ThAwardClAct_GetUnit(&graphic->cellActor);
+CellActorUnit *TrialHouseAwardGraphic_GetCellActorUnit(TrialHouseAwardGraphic *graphic) {
+    return TrialHouseAwardCellActor_GetUnit(&graphic->cellActor);
 }
 
-static void ThAwardGraphic_VBlank(TCB *tcb, void *data) {
-    ThAwardGraphic *graphic = data;
+static void TrialHouseAwardGraphic_VBlank(TCB *tcb, void *data) {
+    TrialHouseAwardGraphic *graphic = data;
 
-    ThAwardBG_VBlank(&graphic->bg);
-    ThAwardClAct_VBlank(&graphic->cellActor);
+    TrialHouseAwardBG_VBlank(&graphic->bg);
+    TrialHouseAwardCellActor_VBlank(&graphic->cellActor);
 }
 
-static void ThAwardBG_Init(ThAwardBG *bg, HeapID heapId) {
+static void TrialHouseAwardBG_Init(TrialHouseAwardBG *bg, HeapID heapId) {
     u32 i;
 
-    MI_CpuFill8(bg, 0, sizeof(ThAwardBG));
+    MI_CpuFill8(bg, 0, sizeof(TrialHouseAwardBG));
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sThAwardLCDConfig);
-    for (i = 0; i < NELEMS(sThAwardBGSetups); i++) {
-        GFL_BGSysCreateBG(sThAwardBGSetups[i].bg, &sThAwardBGSetups[i].setup, sThAwardBGSetups[i].mode);
-        GFL_BGSysClearBG(sThAwardBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sThAwardBGSetups[i].bg, sThAwardBGSetups[i].enabled);
+    GFL_BGSysSetLCDConfig(&sTrialHouseAwardLCDConfig);
+    for (i = 0; i < NELEMS(sTrialHouseAwardBGSetups); i++) {
+        GFL_BGSysCreateBG(sTrialHouseAwardBGSetups[i].bg, &sTrialHouseAwardBGSetups[i].setup,
+                          sTrialHouseAwardBGSetups[i].mode);
+        GFL_BGSysClearBG(sTrialHouseAwardBGSetups[i].bg);
+        GFL_BGSysSetBGEnabled(sTrialHouseAwardBGSetups[i].bg, sTrialHouseAwardBGSetups[i].enabled);
     }
 }
 
-static void ThAwardBG_Free(ThAwardBG *bg) {
+static void TrialHouseAwardBG_Free(TrialHouseAwardBG *bg) {
     u32 i;
 
-    for (i = 0; i < NELEMS(sThAwardBGSetups); i++) {
-        GFL_BGSysReleaseBG(sThAwardBGSetups[i].bg);
+    for (i = 0; i < NELEMS(sTrialHouseAwardBGSetups); i++) {
+        GFL_BGSysReleaseBG(sTrialHouseAwardBGSetups[i].bg);
     }
     BmpWin_FreeAllocator();
     GFL_BGSysFree();
-    MI_CpuFill8(bg, 0, sizeof(ThAwardBG));
+    MI_CpuFill8(bg, 0, sizeof(TrialHouseAwardBG));
 }
 
-static void ThAwardBG_Update(ThAwardBG *bg) {
+static void TrialHouseAwardBG_Update(TrialHouseAwardBG *bg) {
 }
 
-static void ThAwardBG_VBlank(ThAwardBG *bg) {
+static void TrialHouseAwardBG_VBlank(TrialHouseAwardBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void ThAwardClAct_Init(ThAwardClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(ThAwardClAct));
-    ClActSys_Create(&sThAwardClActSetup, vramConfig, heapId);
+static void TrialHouseAwardCellActor_Init(TrialHouseAwardCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                          HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(TrialHouseAwardCellActor));
+    ClActSys_Create(&sTrialHouseAwardCellActorSetup, vramConfig, heapId);
     cellActor->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void ThAwardClAct_Free(ThAwardClAct *cellActor) {
+static void TrialHouseAwardCellActor_Free(TrialHouseAwardCellActor *cellActor) {
     ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(ThAwardClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(TrialHouseAwardCellActor));
 }
 
-static void ThAwardClAct_Update(ThAwardClAct *cellActor) {
+static void TrialHouseAwardCellActor_Update(TrialHouseAwardCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void ThAwardClAct_VBlank(ThAwardClAct *cellActor) {
+static void TrialHouseAwardCellActor_VBlank(TrialHouseAwardCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *ThAwardClAct_GetUnit(ThAwardClAct *cellActor) {
+static CellActorUnit *TrialHouseAwardCellActor_GetUnit(TrialHouseAwardCellActor *cellActor) {
     return cellActor->unit;
 }

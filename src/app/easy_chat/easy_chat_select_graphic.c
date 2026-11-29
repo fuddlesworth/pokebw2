@@ -15,15 +15,15 @@
 
 typedef struct {
     u32 unused;
-} PMSSelectBG;
+} EasyChatSelectBG;
 
 typedef struct {
     CellActorUnit *unit;
-} PMSSelectClAct;
+} EasyChatSelectCellActor;
 
-struct PMSSelectGraphic {
-    PMSSelectBG bg;
-    PMSSelectClAct cellActor;
+struct EasyChatSelectGraphic {
+    EasyChatSelectBG bg;
+    EasyChatSelectCellActor cellActor;
     u32 unused;
     TCB *vblankTask;
 };
@@ -33,30 +33,31 @@ typedef struct {
     BGSetup setup;
     u32 mode;
     u32 enabled;
-} PMSSelectBGSetup;
+} EasyChatSelectBGSetup;
 
-static void PMSSelectGraphic_VBlank(TCB *tcb, void *data);
-static void PMSSelectGraphic_BGInit(PMSSelectBG *bg, HeapID heapId);
-static void PMSSelectGraphic_BGExit(PMSSelectBG *bg);
-static void PMSSelectGraphic_BGMain(PMSSelectBG *bg);
-static void PMSSelectGraphic_BGVBlank(PMSSelectBG *bg);
-static void PMSSelectGraphic_ClActInit(PMSSelectClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void PMSSelectGraphic_ClActExit(PMSSelectClAct *cellActor);
-static void PMSSelectGraphic_ClActMain(PMSSelectClAct *cellActor);
-static void PMSSelectGraphic_ClActVBlank(PMSSelectClAct *cellActor);
-static CellActorUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *cellActor);
+static void EasyChatSelectGraphic_VBlank(TCB *tcb, void *data);
+static void EasyChatSelectGraphic_BGInit(EasyChatSelectBG *bg, HeapID heapId);
+static void EasyChatSelectGraphic_BGExit(EasyChatSelectBG *bg);
+static void EasyChatSelectGraphic_BGMain(EasyChatSelectBG *bg);
+static void EasyChatSelectGraphic_BGVBlank(EasyChatSelectBG *bg);
+static void EasyChatSelectGraphic_CellActorInit(EasyChatSelectCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                                HeapID heapId);
+static void EasyChatSelectGraphic_CellActorExit(EasyChatSelectCellActor *cellActor);
+static void EasyChatSelectGraphic_CellActorMain(EasyChatSelectCellActor *cellActor);
+static void EasyChatSelectGraphic_CellActorVBlank(EasyChatSelectCellActor *cellActor);
+static CellActorUnit *EasyChatSelectGraphic_CellActorGetUnit(EasyChatSelectCellActor *cellActor);
 
-static const BGSysLCDConfig sPMSSelectLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSysLCDConfig sEasyChatSelectLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-static const ClActSysSetup sPMSSelectClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const ClActSysSetup sEasyChatSelectCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
-static const BGSysVRAMConfig sPMSSelectVRAMConfig = {
+static const BGSysVRAMConfig sEasyChatSelectVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,      GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static const PMSSelectBGSetup sPMSSelectBGSetups[] = {
+static const EasyChatSelectBGSetup sEasyChatSelectBGSetups[] = {
     { 0,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x0000), GX_BG_CHARBASE(0x04000), 0x4000,
         GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
@@ -89,111 +90,114 @@ static const PMSSelectBGSetup sPMSSelectBGSetups[] = {
       TRUE },
 };
 
-PMSSelectGraphic *PMSSelectGraphic_Create(u32 layout, HeapID heapId) {
-    PMSSelectGraphic *graphic = GFL_HeapAllocate(heapId, sizeof(PMSSelectGraphic), FALSE, "pms_select_graphic.c", 337);
+EasyChatSelectGraphic *EasyChatSelectGraphic_Create(u32 layout, HeapID heapId) {
+    EasyChatSelectGraphic *graphic =
+        GFL_HeapAllocate(heapId, sizeof(EasyChatSelectGraphic), FALSE, "pms_select_graphic.c", 337);
 
-    MI_CpuFill8(graphic, 0, sizeof(PMSSelectGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(EasyChatSelectGraphic));
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sPMSSelectVRAMConfig);
+    GFL_BGSysSetVRAMBanks(&sEasyChatSelectVRAMConfig);
     GFL_BGSysSetDisplayLayout(layout);
     GFL_BGSysEnableEngines();
     GFL_BGSysDisableAllA();
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
-    PMSSelectGraphic_BGInit(&graphic->bg, heapId);
-    PMSSelectGraphic_ClActInit(&graphic->cellActor, &sPMSSelectVRAMConfig, heapId);
-    graphic->vblankTask = GFL_VBlankTCBAdd(PMSSelectGraphic_VBlank, graphic, 0);
+    EasyChatSelectGraphic_BGInit(&graphic->bg, heapId);
+    EasyChatSelectGraphic_CellActorInit(&graphic->cellActor, &sEasyChatSelectVRAMConfig, heapId);
+    graphic->vblankTask = GFL_VBlankTCBAdd(EasyChatSelectGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
-void PMSSelectGraphic_Delete(PMSSelectGraphic *graphic) {
+void EasyChatSelectGraphic_Delete(EasyChatSelectGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    PMSSelectGraphic_ClActExit(&graphic->cellActor);
-    PMSSelectGraphic_BGExit(&graphic->bg);
+    EasyChatSelectGraphic_CellActorExit(&graphic->cellActor);
+    EasyChatSelectGraphic_BGExit(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    MI_CpuFill8(graphic, 0, sizeof(PMSSelectGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(EasyChatSelectGraphic));
     GFL_HeapFree(graphic);
 }
 
-void PMSSelectGraphic_Main(PMSSelectGraphic *graphic) {
-    PMSSelectGraphic_ClActMain(&graphic->cellActor);
-    PMSSelectGraphic_BGMain(&graphic->bg);
+void EasyChatSelectGraphic_Main(EasyChatSelectGraphic *graphic) {
+    EasyChatSelectGraphic_CellActorMain(&graphic->cellActor);
+    EasyChatSelectGraphic_BGMain(&graphic->bg);
 }
 
-CellActorUnit *PMSSelectGraphic_GetClActUnit(PMSSelectGraphic *graphic) {
-    return PMSSelectGraphic_ClActGetUnit(&graphic->cellActor);
+CellActorUnit *EasyChatSelectGraphic_GetCellActorUnit(EasyChatSelectGraphic *graphic) {
+    return EasyChatSelectGraphic_CellActorGetUnit(&graphic->cellActor);
 }
 
-static void PMSSelectGraphic_VBlank(TCB *tcb, void *data) {
-    PMSSelectGraphic *graphic = data;
+static void EasyChatSelectGraphic_VBlank(TCB *tcb, void *data) {
+    EasyChatSelectGraphic *graphic = data;
 
-    PMSSelectGraphic_BGVBlank(&graphic->bg);
-    PMSSelectGraphic_ClActVBlank(&graphic->cellActor);
+    EasyChatSelectGraphic_BGVBlank(&graphic->bg);
+    EasyChatSelectGraphic_CellActorVBlank(&graphic->cellActor);
 }
 
-static void PMSSelectGraphic_BGInit(PMSSelectBG *bg, HeapID heapId) {
+static void EasyChatSelectGraphic_BGInit(EasyChatSelectBG *bg, HeapID heapId) {
     u32 i;
 
-    MI_CpuFill8(bg, 0, sizeof(PMSSelectBG));
+    MI_CpuFill8(bg, 0, sizeof(EasyChatSelectBG));
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sPMSSelectLCDConfig);
-    for (i = 0; i < NELEMS(sPMSSelectBGSetups); i++) {
-        GFL_BGSysCreateBG(sPMSSelectBGSetups[i].bg, &sPMSSelectBGSetups[i].setup, sPMSSelectBGSetups[i].mode);
-        GFL_BGSysClearBG(sPMSSelectBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sPMSSelectBGSetups[i].bg, sPMSSelectBGSetups[i].enabled);
+    GFL_BGSysSetLCDConfig(&sEasyChatSelectLCDConfig);
+    for (i = 0; i < NELEMS(sEasyChatSelectBGSetups); i++) {
+        GFL_BGSysCreateBG(sEasyChatSelectBGSetups[i].bg, &sEasyChatSelectBGSetups[i].setup,
+                          sEasyChatSelectBGSetups[i].mode);
+        GFL_BGSysClearBG(sEasyChatSelectBGSetups[i].bg);
+        GFL_BGSysSetBGEnabled(sEasyChatSelectBGSetups[i].bg, sEasyChatSelectBGSetups[i].enabled);
     }
 }
 
-static void PMSSelectGraphic_BGExit(PMSSelectBG *bg) {
+static void EasyChatSelectGraphic_BGExit(EasyChatSelectBG *bg) {
     u32 i;
 
-    for (i = 0; i < NELEMS(sPMSSelectBGSetups); i++) {
-        GFL_BGSysReleaseBG(sPMSSelectBGSetups[i].bg);
+    for (i = 0; i < NELEMS(sEasyChatSelectBGSetups); i++) {
+        GFL_BGSysReleaseBG(sEasyChatSelectBGSetups[i].bg);
     }
     BmpWin_FreeAllocator();
     GFL_BGSysFree();
-    MI_CpuFill8(bg, 0, sizeof(PMSSelectBG));
+    MI_CpuFill8(bg, 0, sizeof(EasyChatSelectBG));
 }
 
-static void PMSSelectGraphic_BGMain(PMSSelectBG *bg) {
+static void EasyChatSelectGraphic_BGMain(EasyChatSelectBG *bg) {
 }
 
-static void PMSSelectGraphic_BGVBlank(PMSSelectBG *bg) {
+static void EasyChatSelectGraphic_BGVBlank(EasyChatSelectBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void PMSSelectGraphic_ClActInit(PMSSelectClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(PMSSelectClAct));
-    ClActSys_Create(&sPMSSelectClActSetup, vramConfig, heapId);
+static void EasyChatSelectGraphic_CellActorInit(EasyChatSelectCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                                HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(EasyChatSelectCellActor));
+    ClActSys_Create(&sEasyChatSelectCellActorSetup, vramConfig, heapId);
     cellActor->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PMSSelectGraphic_ClActExit(PMSSelectClAct *cellActor) {
+static void EasyChatSelectGraphic_CellActorExit(EasyChatSelectCellActor *cellActor) {
     ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(PMSSelectClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(EasyChatSelectCellActor));
 }
 
-static void PMSSelectGraphic_ClActMain(PMSSelectClAct *cellActor) {
+static void EasyChatSelectGraphic_CellActorMain(EasyChatSelectCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void PMSSelectGraphic_ClActVBlank(PMSSelectClAct *cellActor) {
+static void EasyChatSelectGraphic_CellActorVBlank(EasyChatSelectCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *cellActor) {
+static CellActorUnit *EasyChatSelectGraphic_CellActorGetUnit(EasyChatSelectCellActor *cellActor) {
     return cellActor->unit;
 }

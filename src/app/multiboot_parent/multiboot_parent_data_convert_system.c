@@ -86,7 +86,7 @@ static int MBDataConv_UpdateEntry(MBDataConv *conv);
 static BOOL MBDataConv_OnWirelessDone(BOOL success);
 static void MBDataConv_SoftResetCallback(void *work);
 
-static BOOL sMBDataConvWirelessDone;
+static BOOL sMailboxDataConvWirelessDone;
 
 MBDataConv *MBDataConv_Create(HeapID heapId) {
     MBDataConv *conv = GFL_HeapAllocate(heapId, sizeof(MBDataConv), TRUE, "mb_parent_dataconv_sys.c", 116);
@@ -162,7 +162,7 @@ static BOOL MBDataConv_Distribute(MBDataConv *conv, u32 *seq) {
         (WH_GetSystemState() == WH_SYSSTATE_ERROR || WH_GetSystemState() == WH_SYSSTATE_FATAL)) {
         conv->distributed = FALSE;
         if (WH_Finalize() == TRUE) {
-            MBP_FreeBuffers();
+            MultibootParent_FreeBuffers();
             WH_Release();
             return TRUE;
         }
@@ -175,7 +175,7 @@ static BOOL MBDataConv_Distribute(MBDataConv *conv, u32 *seq) {
         conv->holdReboot = FALSE;
         conv->distributed = FALSE;
         GFL_OvlLoad(OVERLAY_ID(30));
-        sMBDataConvWirelessDone = FALSE;
+        sMailboxDataConvWirelessDone = FALSE;
         WH_Initialize(conv->heapId, MBDataConv_OnWirelessDone, 0);
         WmIcon_Create(240, 0, 0, conv->heapId);
         WmIcon_SetScreen(TRUE, conv->heapId);
@@ -193,8 +193,8 @@ static BOOL MBDataConv_Distribute(MBDataConv *conv, u32 *seq) {
         }
         break;
     case MB_DATACONV_DIST_SEQ_START_MBP:
-        MBP_Init(conv->heapId, MB_DATACONV_GGID, MB_TGID_AUTO);
-        MBP_Start(conv->registry, WH_GetMeasureChannel());
+        MultibootParent_Init(conv->heapId, MB_DATACONV_GGID, MB_TGID_AUTO);
+        MultibootParent_Start(conv->registry, WH_GetMeasureChannel());
         (*seq)++;
         break;
     case MB_DATACONV_DIST_SEQ_ENTRY:
@@ -215,7 +215,7 @@ static BOOL MBDataConv_Distribute(MBDataConv *conv, u32 *seq) {
         (*seq)++;
         break;
     case MB_DATACONV_DIST_SEQ_WAIT_WIRELESS_END:
-        if (sMBDataConvWirelessDone == TRUE) {
+        if (sMailboxDataConvWirelessDone == TRUE) {
             GCTX_HIDSetSoftResetCallback(NULL, NULL);
             WH_Release();
             (*seq)++;
@@ -354,45 +354,46 @@ static void MBDataConv_FreeRegistry(MBGameRegistry *registry) {
 
 // Returns MB_DATACONV_ENTRY_*
 static int MBDataConv_UpdateEntry(MBDataConv *conv) {
-    switch (MBP_GetState()) {
-    case MBP_STATE_ENTRY:
+    switch (MultibootParent_GetState()) {
+    case MULTIBOOT_PARENT_STATE_ENTRY:
         if (conv->cancel == TRUE) {
-            MBP_Cancel();
-        } else if (conv->holdReboot == FALSE && MBP_IsBootableAll()) {
-            MBP_StartRebootAll();
+            MultibootParent_Cancel();
+        } else if (conv->holdReboot == FALSE && MultibootParent_IsBootableAll()) {
+            MultibootParent_StartRebootAll();
         }
         break;
-    case MBP_STATE_COMPLETE:
+    case MULTIBOOT_PARENT_STATE_COMPLETE:
         return MB_DATACONV_ENTRY_BOOTED;
-    case MBP_STATE_ERROR:
-        MBP_Cancel();
+    case MULTIBOOT_PARENT_STATE_ERROR:
+        MultibootParent_Cancel();
         break;
-    case MBP_STATE_STOP:
+    case MULTIBOOT_PARENT_STATE_STOP:
         return MB_DATACONV_ENTRY_STOPPED;
     }
     return MB_DATACONV_ENTRY_RUNNING;
 }
 
 static BOOL MBDataConv_OnWirelessDone(BOOL success) {
-    sMBDataConvWirelessDone = TRUE;
+    sMailboxDataConvWirelessDone = TRUE;
     return TRUE;
 }
 
 static void MBDataConv_SoftResetCallback(void *work) {
     MBDataConv *conv = work;
 
-    if (MBP_IsStarted() == TRUE) {
-        MBP_Cancel();
+    if (MultibootParent_IsStarted() == TRUE) {
+        MultibootParent_Cancel();
     }
-    while (MBP_GetState() != MBP_STATE_STOP && MBP_GetState() != MBP_STATE_COMPLETE) {
+    while (MultibootParent_GetState() != MULTIBOOT_PARENT_STATE_STOP &&
+           MultibootParent_GetState() != MULTIBOOT_PARENT_STATE_COMPLETE) {
         OS_WaitIrq(TRUE, OS_IE_V_BLANK);
     }
     if (conv->wirelessStarted == TRUE) {
-        sMBDataConvWirelessDone = FALSE;
+        sMailboxDataConvWirelessDone = FALSE;
         while (WH_End(MBDataConv_OnWirelessDone)) {
             OS_WaitIrq(TRUE, OS_IE_V_BLANK);
         }
-        while (sMBDataConvWirelessDone == FALSE) {
+        while (sMailboxDataConvWirelessDone == FALSE) {
             OS_WaitIrq(TRUE, OS_IE_V_BLANK);
         }
     }

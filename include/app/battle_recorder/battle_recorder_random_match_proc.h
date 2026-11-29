@@ -5,8 +5,8 @@
 #include "gfl/task/task_proc_system.h"
 
 // The Battle Recorder's Random Matchup records screen (br_rndmatch_proc.c, overlay 268), which br_core.c runs as
-// BR_PROCID_RNDMATCH with a BrRndMatchProcParam. The name is a guess: the ROM gives none
+// BATTLE_RECORDER_PROCID_RANDOM_MATCH with a BattleRecorderRndMatchProcParam. The name is a guess: the ROM gives none
 
-extern const GameProcFunctions BR_RNDMATCH_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_RANDOM_MATCH_PROC_FUNCTIONS;
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_RANDOM_MATCH_PROC_H

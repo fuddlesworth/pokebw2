@@ -21,7 +21,7 @@ Dowsing_InitFade kind:function(thumb,size=0x98) addr:0x021eb4a4
 Dowsing_FreeFade kind:function(thumb,size=0x38) addr:0x021eb53c
 Dowsing_UpdateFade kind:function(thumb,size=0x176) addr:0x021eb574
 sHiddenGrottoItem kind:data(any) addr:0x021eb6ec
-sIconRes kind:data(any) addr:0x021eb6f6
+sIconResource kind:data(any) addr:0x021eb6f6
 sSignals kind:data(any) addr:0x021eb704
 sDowsingBGSetups kind:data(any) addr:0x021eb72c
 data_ov086_021eb760 kind:data(any) addr:0x021eb7a0

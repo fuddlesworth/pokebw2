@@ -219,7 +219,7 @@ static void PokedexSearchUI_CursorOn(void *work, int pos, int prevPos) {
     // B alone only shows the cursor
     if (!(keys & PAD_BUTTON_B) || (keys & (PAD_BUTTON_A | PAD_KEY_RIGHT | PAD_KEY_LEFT | PAD_KEY_UP | PAD_KEY_DOWN))) {
         PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
-        BlinkPalAnm_InitAnime(wk->blinkAnm);
+        BlinkPalAnm_InitAnime(wk->blinkAnim);
     }
 }
 
@@ -235,7 +235,7 @@ static void PokedexSearchUI_CursorMove(void *work, int pos, int prevPos) {
 
     PokedexSearchUI_SetCursorPalette(wk, prevPos, POKEDEX_SEARCH_UI_PALETTE_OFF);
     PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
-    BlinkPalAnm_InitAnime(wk->blinkAnm);
+    BlinkPalAnm_InitAnime(wk->blinkAnim);
 }
 
 // The shortcut button doesn't take the cursor

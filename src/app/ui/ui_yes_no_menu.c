@@ -19,7 +19,7 @@
 #include "system/sound/sound_system.h"
 #include "system/ui/ui_bmp_window_frame.h"
 
-static u8 TwoChoiceMenu_GetActorPos(u32 cursor, u32 index, u32 axis);
+static u8 TwoChoiceMenu_GetActorPosition(u32 cursor, u32 index, u32 axis);
 static void TwoChoiceMenu_LoadPalette(u32 type, u32 palette, const u16 *src);
 
 typedef struct {
@@ -110,8 +110,9 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
     setup.paletteCount = 5;
     UIObjRes_Load(&menu->objRes, &setup, menu->unit, menu->heapId);
     for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
-        menu->actors[i] = UIObjRes_CreateActor(&menu->objRes, menu->unit, TwoChoiceMenu_GetActorPos(menu->cursor, i, 0),
-                                               TwoChoiceMenu_GetActorPos(menu->cursor, i, 1), i, menu->heapId);
+        menu->actors[i] =
+            UIObjRes_CreateActor(&menu->objRes, menu->unit, TwoChoiceMenu_GetActorPosition(menu->cursor, i, 0),
+                                 TwoChoiceMenu_GetActorPosition(menu->cursor, i, 1), i, menu->heapId);
         ClActor_SetBgPriority(menu->actors[i], menu->actorPriority);
         ClActor_SetVisible(menu->actors[i], FALSE);
         ClActor_SetAutoAnim(menu->actors[i], FALSE);
@@ -148,8 +149,8 @@ void TwoChoiceMenu_Open(TwoChoiceMenu *menu, StrBuf *first, StrBuf *second) {
     for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
         ClActorPos pos;
 
-        pos.x = TwoChoiceMenu_GetActorPos(menu->cursor, i, 0);
-        pos.y = TwoChoiceMenu_GetActorPos(menu->cursor, i, 1);
+        pos.x = TwoChoiceMenu_GetActorPosition(menu->cursor, i, 0);
+        pos.y = TwoChoiceMenu_GetActorPosition(menu->cursor, i, 1);
         ClActor_SetSurfacePos(menu->actors[i], &pos, menu->isSub);
     }
     TwoChoiceMenu_LoadPalette(menu->palType, menu->framePalette, menu->palettes[0]);
@@ -254,8 +255,8 @@ void TwoChoiceMenu_Main(TwoChoiceMenu *menu) {
                 for (i = 0; i < TWO_CHOICE_MENU_ACTORS; i++) {
                     ClActorPos pos;
 
-                    pos.x = TwoChoiceMenu_GetActorPos(menu->cursor, i, 0);
-                    pos.y = TwoChoiceMenu_GetActorPos(menu->cursor, i, 1);
+                    pos.x = TwoChoiceMenu_GetActorPosition(menu->cursor, i, 0);
+                    pos.y = TwoChoiceMenu_GetActorPosition(menu->cursor, i, 1);
                     ClActor_SetSurfacePos(menu->actors[i], &pos, menu->isSub);
                 }
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
@@ -342,7 +343,7 @@ u32 TwoChoiceMenu_GetResult(TwoChoiceMenu *menu) {
 }
 
 // The position of an actor of the menu, one axis at a time (0 for x, 1 for y)
-static u8 TwoChoiceMenu_GetActorPos(u32 cursor, u32 index, u32 axis) {
+static u8 TwoChoiceMenu_GetActorPosition(u32 cursor, u32 index, u32 axis) {
     u8 cursorPos[2][2] = { { 0x00, 0x28 }, { 0x00, 0x58 } };
     u8 actorPos[4][2] = { { 0x00, 0x00 }, { 0x00, 0x2f }, { 0xff, 0x00 }, { 0xff, 0x2f } };
 

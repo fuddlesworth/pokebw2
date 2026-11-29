@@ -17,6 +17,6 @@ void PokedexRegistrationGraphic_Free(PokedexRegistrationGraphic *graphic);
 void PokedexRegistrationGraphic_Update(PokedexRegistrationGraphic *graphic);
 void PokedexRegistrationGraphic_Begin3D(PokedexRegistrationGraphic *graphic);
 void PokedexRegistrationGraphic_End3D(PokedexRegistrationGraphic *graphic);
-CellActorUnit *PokedexRegistrationGraphic_GetClActUnit(PokedexRegistrationGraphic *graphic);
+CellActorUnit *PokedexRegistrationGraphic_GetCellActorUnit(PokedexRegistrationGraphic *graphic);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_REGISTRATION_GRAPHIC_H

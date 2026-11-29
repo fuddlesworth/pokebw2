@@ -43,30 +43,30 @@ enum {
 
 // The steps of the sequence that turns the C-Gear on
 enum {
-    SEQ_ON_ASK,
-    SEQ_ON_WAIT_WIPE,
-    SEQ_ON_WAIT_ANSWER,
-    SEQ_ON_SHOW_NOTICE,
-    SEQ_ON_WAIT_KEY,
-    SEQ_ON_CHECK_BATTERY,
-    SEQ_ON_WAIT_COMM_EXIT,
+    SEQUENCE_ON_ASK,
+    SEQUENCE_ON_WAIT_WIPE,
+    SEQUENCE_ON_WAIT_ANSWER,
+    SEQUENCE_ON_SHOW_NOTICE,
+    SEQUENCE_ON_WAIT_KEY,
+    SEQUENCE_ON_CHECK_BATTERY,
+    SEQUENCE_ON_WAIT_COMM_EXIT,
 };
 
 // The steps of the sequence that turns it off
 enum {
-    SEQ_OFF_ASK,
-    SEQ_OFF_WAIT_WIPE,
-    SEQ_OFF_WAIT_ANSWER,
-    SEQ_OFF_WAIT_COMM_EXIT,
-    SEQ_OFF_END,
+    SEQUENCE_OFF_ASK,
+    SEQUENCE_OFF_WAIT_WIPE,
+    SEQUENCE_OFF_WAIT_ANSWER,
+    SEQUENCE_OFF_WAIT_COMM_EXIT,
+    SEQUENCE_OFF_END,
 };
 
 // The steps of the sequence that says wireless communication is disabled
 enum {
-    SEQ_NO_WIRELESS_SHOW,
-    SEQ_NO_WIRELESS_WAIT_WIPE,
-    SEQ_NO_WIRELESS_WAIT_TOUCH,
-    SEQ_NO_WIRELESS_END,
+    SEQUENCE_NO_WIRELESS_SHOW,
+    SEQUENCE_NO_WIRELESS_WAIT_WIPE,
+    SEQUENCE_NO_WIRELESS_WAIT_TOUCH,
+    SEQUENCE_NO_WIRELESS_END,
 };
 
 // The yes/no menu's items
@@ -91,7 +91,7 @@ struct CGearPowerOnOff {
     TCBExManager *tcbExMgr;
     // Never set, but freed with its string if it were
     PrintStream *printStream;
-    StrBuf *printStr;
+    StrBuf *printString;
     u32 unk_2c;
     KeyCursor *keyCursor;
     Font *font;
@@ -106,26 +106,26 @@ struct CGearPowerOnOff {
     u16 finished;
 };
 
-typedef BOOL (*CGearPowerOnOffSeqFunc)(CGearPowerOnOff *work);
+typedef BOOL (*CGearPowerOnOffSequenceFunction)(CGearPowerOnOff *work);
 
 static void CGearPowerOnOff_Init(CGearPowerOnOff *work, HeapID heapId);
 static void CGearPowerOnOff_Exit(CGearPowerOnOff *work);
 static void CGearPowerOnOff_InitBG(CGearPowerOnOff *work, HeapID heapId);
 static void CGearPowerOnOff_ExitBG(CGearPowerOnOff *work);
-static void CGearPowerOnOff_CreateMenuRes(CGearPowerOnOff *work, HeapID heapId);
-static void CGearPowerOnOff_FreeMenuRes(CGearPowerOnOff *work);
+static void CGearPowerOnOff_CreateMenuResource(CGearPowerOnOff *work, HeapID heapId);
+static void CGearPowerOnOff_FreeMenuResource(CGearPowerOnOff *work);
 static void CGearPowerOnOff_CreateWindows(CGearPowerOnOff *work, HeapID heapId);
 static void CGearPowerOnOff_FreeWindows(CGearPowerOnOff *work);
 static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, u32 msgId);
 static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *window, u32 msgId, u32 height);
-static void CGearPowerOnOff_CreateYesNo(CGearPowerOnOff *work, HeapID heapId);
-static void CGearPowerOnOff_FreeYesNo(CGearPowerOnOff *work);
-static void CGearPowerOnOff_UpdateYesNo(CGearPowerOnOff *work);
-static u8 CGearPowerOnOff_GetYesNoPos(CGearPowerOnOff *work);
+static void CGearPowerOnOff_CreateYesNumber(CGearPowerOnOff *work, HeapID heapId);
+static void CGearPowerOnOff_FreeYesNumber(CGearPowerOnOff *work);
+static void CGearPowerOnOff_UpdateYesNumber(CGearPowerOnOff *work);
+static u8 CGearPowerOnOff_GetYesNoPosition(CGearPowerOnOff *work);
 static BOOL CGearPowerOnOff_IsYesNoFinished(CGearPowerOnOff *work);
-static BOOL CGearPowerOnOff_SeqPowerOn(CGearPowerOnOff *work);
-static BOOL CGearPowerOnOff_SeqPowerOff(CGearPowerOnOff *work);
-static BOOL CGearPowerOnOff_SeqNoWireless(CGearPowerOnOff *work);
+static BOOL CGearPowerOnOff_SequencePowerOn(CGearPowerOnOff *work);
+static BOOL CGearPowerOnOff_SequencePowerOff(CGearPowerOnOff *work);
+static BOOL CGearPowerOnOff_SequenceNoWireless(CGearPowerOnOff *work);
 
 // The palette, by the player's gender
 static const u32 sPaletteFileIds[2] = { 0, 1 };
@@ -178,10 +178,10 @@ static const BGSetup sBG4Setup = {
     FALSE,
 };
 
-static CGearPowerOnOffSeqFunc sSeqFuncs[] = {
-    [MODE_POWER_ON] = CGearPowerOnOff_SeqPowerOn,
-    [MODE_POWER_OFF] = CGearPowerOnOff_SeqPowerOff,
-    [MODE_NO_WIRELESS] = CGearPowerOnOff_SeqNoWireless,
+static CGearPowerOnOffSequenceFunction sSequenceFuncs[] = {
+    [MODE_POWER_ON] = CGearPowerOnOff_SequencePowerOn,
+    [MODE_POWER_OFF] = CGearPowerOnOff_SequencePowerOff,
+    [MODE_NO_WIRELESS] = CGearPowerOnOff_SequenceNoWireless,
 };
 
 // The strings are loaded when the menu is created
@@ -221,7 +221,7 @@ void CGearPowerOnOff_Free(CGearPowerOnOff *work) {
 }
 
 void CGearPowerOnOff_Update(CGearPowerOnOff *work, BOOL active) {
-    if (!work->finished && sSeqFuncs[work->mode](work)) {
+    if (!work->finished && sSequenceFuncs[work->mode](work)) {
         FieldSubscreen_SaveReturnSubscreen(work->subscreen, CGEAR_POWER_ONOFF_DONE);
         work->finished = TRUE;
     }
@@ -234,7 +234,7 @@ static void CGearPowerOnOff_Init(CGearPowerOnOff *work, HeapID heapId) {
     work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
     work->printQueue = PrintQueue_CreateDefault(heapId);
     CGearPowerOnOff_InitBG(work, heapId);
-    CGearPowerOnOff_CreateMenuRes(work, heapId);
+    CGearPowerOnOff_CreateMenuResource(work, heapId);
     CGearPowerOnOff_CreateWindows(work, heapId);
     GFL_NetSetIconScreen(FALSE, heapId);
     FieldSubscreen_LoadBackdrop(work->subscreen, heapId);
@@ -243,7 +243,7 @@ static void CGearPowerOnOff_Init(CGearPowerOnOff *work, HeapID heapId) {
 static void CGearPowerOnOff_Exit(CGearPowerOnOff *work) {
     FieldSubscreen_ResumeField(work->subscreen, work->heapId);
     CGearPowerOnOff_FreeWindows(work);
-    CGearPowerOnOff_FreeMenuRes(work);
+    CGearPowerOnOff_FreeMenuResource(work);
     CGearPowerOnOff_ExitBG(work);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
@@ -294,11 +294,11 @@ static void CGearPowerOnOff_ExitBG(CGearPowerOnOff *work) {
     GFL_BGSysSetBGEnabled(4, FALSE);
 }
 
-static void CGearPowerOnOff_CreateMenuRes(CGearPowerOnOff *work, HeapID heapId) {
+static void CGearPowerOnOff_CreateMenuResource(CGearPowerOnOff *work, HeapID heapId) {
     work->menuRes = AppTaskMenuRes_Create(4, 3, work->font, work->printQueue, heapId);
 }
 
-static void CGearPowerOnOff_FreeMenuRes(CGearPowerOnOff *work) {
+static void CGearPowerOnOff_FreeMenuResource(CGearPowerOnOff *work) {
     AppTaskMenuRes_Free(work->menuRes);
 }
 
@@ -325,8 +325,8 @@ static void CGearPowerOnOff_FreeWindows(CGearPowerOnOff *work) {
     if (work->printStream != NULL) {
         PrintStream_Delete(work->printStream);
         work->printStream = NULL;
-        GFL_StrBufFree(work->printStr);
-        work->printStr = NULL;
+        GFL_StrBufFree(work->printString);
+        work->printString = NULL;
     }
     KeyCursor_Free(work->keyCursor);
     GFL_TCBExMgrFree(work->tcbExMgr);
@@ -358,7 +358,7 @@ static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *w
     GFL_StrBufFree(str);
 }
 
-static void CGearPowerOnOff_CreateYesNo(CGearPowerOnOff *work, HeapID heapId) {
+static void CGearPowerOnOff_CreateYesNumber(CGearPowerOnOff *work, HeapID heapId) {
     sYesNoInit.heapId = heapId;
     sYesNoItems[0].str = GFL_MsgDataLoadStrbufNew(work->msgData, CGearPowerWarning_Text_Yes);
     sYesNoItems[1].str = GFL_MsgDataLoadStrbufNew(work->msgData, CGearPowerWarning_Text_No);
@@ -368,20 +368,20 @@ static void CGearPowerOnOff_CreateYesNo(CGearPowerOnOff *work, HeapID heapId) {
     GFL_StrBufFree(sYesNoItems[1].str);
 }
 
-static void CGearPowerOnOff_FreeYesNo(CGearPowerOnOff *work) {
+static void CGearPowerOnOff_FreeYesNumber(CGearPowerOnOff *work) {
     if (work->yesNoMenu != NULL) {
         AppTaskMenu_Free(work->yesNoMenu);
         work->yesNoMenu = NULL;
     }
 }
 
-static void CGearPowerOnOff_UpdateYesNo(CGearPowerOnOff *work) {
+static void CGearPowerOnOff_UpdateYesNumber(CGearPowerOnOff *work) {
     if (work->yesNoMenu != NULL) {
         AppTaskMenu_Update(work->yesNoMenu);
     }
 }
 
-static u8 CGearPowerOnOff_GetYesNoPos(CGearPowerOnOff *work) {
+static u8 CGearPowerOnOff_GetYesNoPosition(CGearPowerOnOff *work) {
     return AppTaskMenu_GetCursorPos(work->yesNoMenu);
 }
 
@@ -389,81 +389,81 @@ static BOOL CGearPowerOnOff_IsYesNoFinished(CGearPowerOnOff *work) {
     return AppTaskMenu_IsFlashFinished(work->yesNoMenu);
 }
 
-static BOOL CGearPowerOnOff_SeqPowerOn(CGearPowerOnOff *work) {
+static BOOL CGearPowerOnOff_SequencePowerOn(CGearPowerOnOff *work) {
     switch (work->seq) {
-    case SEQ_ON_ASK:
+    case SEQUENCE_ON_ASK:
         CGearPowerOnOff_PrintMessage(work, work->messageWindow, CGearPowerWarning_Text_TurnCGearEstablish);
         CGearPowerOnOff_PrintMessage(work, work->explanationWindow, CGearPowerWarning_Text_WarningPleaseTurnC);
-        CGearPowerOnOff_CreateYesNo(work, work->heapId);
+        CGearPowerOnOff_CreateYesNumber(work, work->heapId);
         GameData_SetCGearPowerRequest(GSYS_GetGameData(work->gsys), 0);
         work->seq++;
         break;
-    case SEQ_ON_WAIT_WIPE:
+    case SEQUENCE_ON_WAIT_WIPE:
         if (GFL_WipeIsFinished() == TRUE) {
             work->seq++;
         }
         break;
-    case SEQ_ON_WAIT_ANSWER:
+    case SEQUENCE_ON_WAIT_ANSWER:
         if (CGearPowerOnOff_IsYesNoFinished(work)) {
-            if (CGearPowerOnOff_GetYesNoPos(work) == YESNO_YES) {
+            if (CGearPowerOnOff_GetYesNoPosition(work) == YESNO_YES) {
                 GSYS_SetCGearOn(work->gsys, 1);
                 GSYS_TryBootGameComm(work->gsys);
-                work->seq = SEQ_ON_SHOW_NOTICE;
+                work->seq = SEQUENCE_ON_SHOW_NOTICE;
             } else {
-                work->seq = SEQ_ON_CHECK_BATTERY;
+                work->seq = SEQUENCE_ON_CHECK_BATTERY;
             }
-            CGearPowerOnOff_FreeYesNo(work);
+            CGearPowerOnOff_FreeYesNumber(work);
         }
         break;
-    case SEQ_ON_SHOW_NOTICE:
+    case SEQUENCE_ON_SHOW_NOTICE:
         CGearPowerOnOff_PrintMessageResized(work, work->messageWindow,
                                             CGearPowerWarning_Text_WhenCommunicationsClosingSystem, 6);
         KeyCursor_Draw(work->keyCursor, BmpWin_GetBitmap(work->messageWindow), WINDOW_BG_COLOR);
         work->seq++;
         break;
-    case SEQ_ON_WAIT_KEY:
+    case SEQUENCE_ON_WAIT_KEY:
         if (KeyCursor_UpdateWait(work->keyCursor, work->messageWindow) || GSYS_IsLowBatteryCGearOff(work->gsys)) {
             KeyCursor_Erase(work->keyCursor, BmpWin_GetBitmap(work->messageWindow), WINDOW_BG_COLOR);
             work->seq++;
         }
         break;
-    case SEQ_ON_CHECK_BATTERY:
+    case SEQUENCE_ON_CHECK_BATTERY:
         if (GSYS_IsLowBatteryCGearOff(work->gsys)) {
             if (GameCommSys_BootCheck(work->comm)) {
                 GameCommSys_ExitReq(work->comm);
             }
-            work->seq = SEQ_ON_WAIT_COMM_EXIT;
+            work->seq = SEQUENCE_ON_WAIT_COMM_EXIT;
         } else {
             return TRUE;
         }
         break;
-    case SEQ_ON_WAIT_COMM_EXIT:
+    case SEQUENCE_ON_WAIT_COMM_EXIT:
         if (!GameCommSys_BootCheck(work->comm)) {
             return TRUE;
         }
         break;
     }
-    CGearPowerOnOff_UpdateYesNo(work);
+    CGearPowerOnOff_UpdateYesNumber(work);
     return FALSE;
 }
 
-static BOOL CGearPowerOnOff_SeqPowerOff(CGearPowerOnOff *work) {
+static BOOL CGearPowerOnOff_SequencePowerOff(CGearPowerOnOff *work) {
     switch (work->seq) {
-    case SEQ_OFF_ASK:
+    case SEQUENCE_OFF_ASK:
         CGearPowerOnOff_PrintMessage(work, work->messageWindow, CGearPowerWarning_Text_WillTurnCGear);
         CGearPowerOnOff_PrintMessage(work, work->explanationWindow, CGearPowerWarning_Text_WarningPleaseTurnC);
-        CGearPowerOnOff_CreateYesNo(work, work->heapId);
+        CGearPowerOnOff_CreateYesNumber(work, work->heapId);
         GameData_SetCGearPowerRequest(GSYS_GetGameData(work->gsys), 0);
         work->seq++;
         break;
-    case SEQ_OFF_WAIT_WIPE:
+    case SEQUENCE_OFF_WAIT_WIPE:
         if (GFL_WipeIsFinished() == TRUE) {
             work->seq++;
         }
         break;
-    case SEQ_OFF_WAIT_ANSWER:
+    case SEQUENCE_OFF_WAIT_ANSWER:
         if (CGearPowerOnOff_IsYesNoFinished(work) || GSYS_IsLowBatteryCGearOff(work->gsys) == TRUE) {
-            if (CGearPowerOnOff_GetYesNoPos(work) == YESNO_YES || GSYS_IsLowBatteryCGearOff(work->gsys) == TRUE) {
+            if (CGearPowerOnOff_GetYesNoPosition(work) == YESNO_YES || GSYS_IsLowBatteryCGearOff(work->gsys) == TRUE) {
                 if (GameCommSys_BootCheck(work->comm)) {
                     GameCommSys_ExitReq(work->comm);
                 }
@@ -471,11 +471,11 @@ static BOOL CGearPowerOnOff_SeqPowerOff(CGearPowerOnOff *work) {
             } else {
                 work->powerOff = FALSE;
             }
-            work->seq = SEQ_OFF_WAIT_COMM_EXIT;
-            CGearPowerOnOff_FreeYesNo(work);
+            work->seq = SEQUENCE_OFF_WAIT_COMM_EXIT;
+            CGearPowerOnOff_FreeYesNumber(work);
         }
         break;
-    case SEQ_OFF_WAIT_COMM_EXIT:
+    case SEQUENCE_OFF_WAIT_COMM_EXIT:
         if (work->powerOff) {
             if (GameCommSys_BootCheck(work->comm)) {
                 break;
@@ -484,16 +484,16 @@ static BOOL CGearPowerOnOff_SeqPowerOff(CGearPowerOnOff *work) {
         }
         work->seq++;
         break;
-    case SEQ_OFF_END:
+    case SEQUENCE_OFF_END:
         return TRUE;
     }
-    CGearPowerOnOff_UpdateYesNo(work);
+    CGearPowerOnOff_UpdateYesNumber(work);
     return FALSE;
 }
 
-static BOOL CGearPowerOnOff_SeqNoWireless(CGearPowerOnOff *work) {
+static BOOL CGearPowerOnOff_SequenceNoWireless(CGearPowerOnOff *work) {
     switch (work->seq) {
-    case SEQ_NO_WIRELESS_SHOW:
+    case SEQUENCE_NO_WIRELESS_SHOW:
         BmpWin_ClearScreen(work->messageWindow);
         BmpWin_ClearScreen(work->explanationWindow);
         BmpWin_SetPosY(work->explanationWindow, 6);
@@ -503,17 +503,17 @@ static BOOL CGearPowerOnOff_SeqNoWireless(CGearPowerOnOff *work) {
         GameData_SetCGearPowerRequest(GSYS_GetGameData(work->gsys), 0);
         work->seq++;
         break;
-    case SEQ_NO_WIRELESS_WAIT_WIPE:
+    case SEQUENCE_NO_WIRELESS_WAIT_WIPE:
         if (GFL_WipeIsFinished() == TRUE) {
             work->seq++;
         }
         break;
-    case SEQ_NO_WIRELESS_WAIT_TOUCH:
+    case SEQUENCE_NO_WIRELESS_WAIT_TOUCH:
         if (GFL_HIDIsTouchPressed()) {
             work->seq++;
         }
         break;
-    case SEQ_NO_WIRELESS_END:
+    case SEQUENCE_NO_WIRELESS_END:
         return TRUE;
     }
     return FALSE;

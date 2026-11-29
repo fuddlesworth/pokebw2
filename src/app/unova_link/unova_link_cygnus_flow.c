@@ -68,97 +68,97 @@ enum {
     CYGNUS_FLOW_RECEIVE,
 };
 
-// The steps of CygnusFlow_SeqMenu
+// The steps of CygnusFlow_SequenceMenu
 enum {
-    MENU_SEQ_START_SCENE,
-    MENU_SEQ_PRINT,
-    MENU_SEQ_WAIT_PRINT,
-    MENU_SEQ_WAIT_MENU,
-    MENU_SEQ_SELECT,
-    MENU_SEQ_END_MENU_SCENE,
-    MENU_SEQ_RECEIVE,
-    MENU_SEQ_END_SCENE,
-    MENU_SEQ_END,
+    MENU_SEQUENCE_START_SCENE,
+    MENU_SEQUENCE_PRINT,
+    MENU_SEQUENCE_WAIT_PRINT,
+    MENU_SEQUENCE_WAIT_MENU,
+    MENU_SEQUENCE_SELECT,
+    MENU_SEQUENCE_END_MENU_SCENE,
+    MENU_SEQUENCE_RECEIVE,
+    MENU_SEQUENCE_END_SCENE,
+    MENU_SEQUENCE_END,
 };
 
-// The steps of CygnusFlow_SeqCantReceive
+// The steps of CygnusFlow_SequenceCantReceive
 enum {
-    CANT_RECEIVE_SEQ_START_SCENE,
-    CANT_RECEIVE_SEQ_PRINT,
-    CANT_RECEIVE_SEQ_WAIT_PRINT,
-    CANT_RECEIVE_SEQ_END_SCENE,
-    CANT_RECEIVE_SEQ_END,
+    CANT_RECEIVE_SEQUENCE_START_SCENE,
+    CANT_RECEIVE_SEQUENCE_PRINT,
+    CANT_RECEIVE_SEQUENCE_WAIT_PRINT,
+    CANT_RECEIVE_SEQUENCE_END_SCENE,
+    CANT_RECEIVE_SEQUENCE_END,
 };
 
-// The steps of CygnusFlow_SeqNothing
+// The steps of CygnusFlow_SequenceNothing
 enum {
-    NOTHING_SEQ_START_SCENE,
-    NOTHING_SEQ_PRINT,
-    NOTHING_SEQ_WAIT_PRINT,
-    NOTHING_SEQ_PRINT_INITIALIZING,
-    NOTHING_SEQ_WAIT_INITIALIZING,
-    NOTHING_SEQ_COMMIT,
-    NOTHING_SEQ_SAVE,
-    NOTHING_SEQ_PRINT_INITIALIZED,
-    NOTHING_SEQ_WAIT_INITIALIZED,
-    NOTHING_SEQ_END_SCENE,
-    NOTHING_SEQ_END,
+    NOTHING_SEQUENCE_START_SCENE,
+    NOTHING_SEQUENCE_PRINT,
+    NOTHING_SEQUENCE_WAIT_PRINT,
+    NOTHING_SEQUENCE_PRINT_INITIALIZING,
+    NOTHING_SEQUENCE_WAIT_INITIALIZING,
+    NOTHING_SEQUENCE_COMMIT,
+    NOTHING_SEQUENCE_SAVE,
+    NOTHING_SEQUENCE_PRINT_INITIALIZED,
+    NOTHING_SEQUENCE_WAIT_INITIALIZED,
+    NOTHING_SEQUENCE_END_SCENE,
+    NOTHING_SEQUENCE_END,
 };
 
-// The steps of CygnusFlow_SeqReceive
+// The steps of CygnusFlow_SequenceReceive
 enum {
-    RECEIVE_SEQ_READ,
-    RECEIVE_SEQ_FADE_OUT,
-    RECEIVE_SEQ_SHOW_LEGENDS,
-    RECEIVE_SEQ_RECEIVE_ALL,
-    RECEIVE_SEQ_END,
+    RECEIVE_SEQUENCE_READ,
+    RECEIVE_SEQUENCE_FADE_OUT,
+    RECEIVE_SEQUENCE_SHOW_LEGENDS,
+    RECEIVE_SEQUENCE_RECEIVE_ALL,
+    RECEIVE_SEQUENCE_END,
 };
 
-// The steps of CygnusFlow_SeqReading
+// The steps of CygnusFlow_SequenceReading
 enum {
-    READING_SEQ_START_SCENE,
-    READING_SEQ_PRINT,
-    READING_SEQ_WAIT,
-    READING_SEQ_END_SCENE,
-    READING_SEQ_END,
+    READING_SEQUENCE_START_SCENE,
+    READING_SEQUENCE_PRINT,
+    READING_SEQUENCE_WAIT,
+    READING_SEQUENCE_END_SCENE,
+    READING_SEQUENCE_END,
 };
 
-// The steps of CygnusFlow_SeqShowLegends
+// The steps of CygnusFlow_SequenceShowLegends
 enum {
-    LEGENDS_SEQ_CREATE,
-    LEGENDS_SEQ_FADE_IN,
-    LEGENDS_SEQ_SHOW,
-    LEGENDS_SEQ_NEXT,
-    LEGENDS_SEQ_FADE_OUT,
-    LEGENDS_SEQ_END,
+    LEGENDS_SEQUENCE_CREATE,
+    LEGENDS_SEQUENCE_FADE_IN,
+    LEGENDS_SEQUENCE_SHOW,
+    LEGENDS_SEQUENCE_NEXT,
+    LEGENDS_SEQUENCE_FADE_OUT,
+    LEGENDS_SEQUENCE_END,
 };
 
-// The steps of CygnusFlow_SeqShowLegend
+// The steps of CygnusFlow_SequenceShowLegend
 enum {
-    LEGEND_SEQ_LOAD,
-    LEGEND_SEQ_APPEAR,
-    LEGEND_SEQ_PRINT,
-    LEGEND_SEQ_WAIT_SE,
-    LEGEND_SEQ_WAIT_PRINT,
-    LEGEND_SEQ_END,
+    LEGEND_SEQUENCE_LOAD,
+    LEGEND_SEQUENCE_APPEAR,
+    LEGEND_SEQUENCE_PRINT,
+    LEGEND_SEQUENCE_WAIT_SE,
+    LEGEND_SEQUENCE_WAIT_PRINT,
+    LEGEND_SEQUENCE_END,
 };
 
-// The steps of CygnusFlow_SeqReceiveAll
+// The steps of CygnusFlow_SequenceReceiveAll
 enum {
-    RECEIVE_ALL_SEQ_RECEIVE,
-    RECEIVE_ALL_SEQ_FADE_IN,
-    RECEIVE_ALL_SEQ_PRINT,
-    RECEIVE_ALL_SEQ_LOAD_ICONS,
-    RECEIVE_ALL_SEQ_START,
-    RECEIVE_ALL_SEQ_SAVE,
-    RECEIVE_ALL_SEQ_PRINT_SAVED,
-    RECEIVE_ALL_SEQ_WAIT_SE,
-    RECEIVE_ALL_SEQ_WAIT_SAVED,
-    RECEIVE_ALL_SEQ_PRINT_POKEMON,
-    RECEIVE_ALL_SEQ_WAIT_POKEMON,
-    RECEIVE_ALL_SEQ_PRINT_ITEMS,
-    RECEIVE_ALL_SEQ_WAIT_ITEMS,
-    RECEIVE_ALL_SEQ_END,
+    RECEIVE_ALL_SEQUENCE_RECEIVE,
+    RECEIVE_ALL_SEQUENCE_FADE_IN,
+    RECEIVE_ALL_SEQUENCE_PRINT,
+    RECEIVE_ALL_SEQUENCE_LOAD_ICONS,
+    RECEIVE_ALL_SEQUENCE_START,
+    RECEIVE_ALL_SEQUENCE_SAVE,
+    RECEIVE_ALL_SEQUENCE_PRINT_SAVED,
+    RECEIVE_ALL_SEQUENCE_WAIT_SE,
+    RECEIVE_ALL_SEQUENCE_WAIT_SAVED,
+    RECEIVE_ALL_SEQUENCE_PRINT_POKEMON,
+    RECEIVE_ALL_SEQUENCE_WAIT_POKEMON,
+    RECEIVE_ALL_SEQUENCE_PRINT_ITEMS,
+    RECEIVE_ALL_SEQUENCE_WAIT_ITEMS,
+    RECEIVE_ALL_SEQUENCE_END,
 };
 
 // What CygnusAppear_Run does: load the particles, flash, wait, show the sprite, fade it in, hold it, pause, whiten it,
@@ -279,22 +279,22 @@ struct CygnusIcons {
     CygnusData *data;
 };
 
-static void CygnusFlow_SeqCantReceive(KeySystemSeq *seq, int *state, void *work);
-static void CygnusFlow_SeqNothing(KeySystemSeq *seq, int *state, void *work);
-static void CygnusFlow_SeqReceive(KeySystemSeq *seq, int *state, void *work);
-static void CygnusFlow_SeqReading(KeySystemSeq *seq, int *state, void *work);
-static void CygnusFlow_SeqShowLegends(KeySystemSeq *seq, int *state, void *work);
-static void CygnusFlow_SeqShowLegend(KeySystemSeq *seq, int *state, void *work);
-static void CygnusFlow_SeqReceiveAll(KeySystemSeq *seq, int *state, void *work);
-static void CygnusFlow_SeqStartMenuScene(KeySystemSeq *seq, int *state, void *work);
-static void CygnusFlow_SeqStartMsgScene(KeySystemSeq *seq, int *state, void *work);
-static void CygnusFlow_SeqStartReceiveScene(KeySystemSeq *seq, int *state, void *work);
+static void CygnusFlow_SequenceCantReceive(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceNothing(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceReceive(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceReading(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceShowLegends(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceShowLegend(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceReceiveAll(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceStartMenuScene(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceStartMessageScene(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceStartReceiveScene(KeySystemSequence *seq, int *state, void *work);
 static void CygnusFlow_MenuSceneInit(void *work, HeapID heapId);
 static BOOL CygnusFlow_MenuSceneMain(void *work);
 static void CygnusFlow_MenuSceneExit(void *work);
-static void CygnusFlow_MsgSceneInit(void *work, HeapID heapId);
-static BOOL CygnusFlow_MsgSceneMain(void *work);
-static void CygnusFlow_MsgSceneExit(void *work);
+static void CygnusFlow_MessageSceneInit(void *work, HeapID heapId);
+static BOOL CygnusFlow_MessageSceneMain(void *work);
+static void CygnusFlow_MessageSceneExit(void *work);
 static void CygnusFlow_ReceiveSceneInit(void *work, HeapID heapId);
 static BOOL CygnusFlow_ReceiveSceneMain(void *work);
 static void CygnusFlow_ReceiveSceneExit(void *work);
@@ -351,10 +351,10 @@ static inline void CygnusFlow_SetBlendAlpha(s16 alpha1, s16 alpha2) {
 // Thundurus, Tornadus and Landorus
 static const u32 sLegends[CYGNUS_LEGEND_COUNT] = { SPECIES_THUNDURUS, SPECIES_TORNADUS, SPECIES_LANDORUS };
 
-static const KeySystemSceneFuncs sCygnusMsgSceneFuncs = {
-    CygnusFlow_MsgSceneInit,
-    CygnusFlow_MsgSceneMain,
-    CygnusFlow_MsgSceneExit,
+static const KeySystemSceneFuncs sCygnusMessageSceneFuncs = {
+    CygnusFlow_MessageSceneInit,
+    CygnusFlow_MessageSceneMain,
+    CygnusFlow_MessageSceneExit,
     NULL,
 };
 
@@ -385,37 +385,37 @@ void CygnusFlow_Exit(KeySystemWork *wk) {
     CygnusData_Free(wk->cygnusData);
 }
 
-void CygnusFlow_SeqMenu(KeySystemSeq *seq, int *state, void *work) {
+void CygnusFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     s32 result;
 
     switch (*state) {
-    case MENU_SEQ_START_SCENE:
+    case MENU_SEQUENCE_START_SCENE:
         CygnusData_Load(wk->cygnusData, HEAPID_KEY_SYSTEM);
-        KeySystem_FreeTitleWin(wk);
-        KeySystem_CreateTitleWin(wk, 21, HEAPID_KEY_SYSTEM);
-        KeySystem_CreateMsgWin(wk, HEAPID_KEY_SYSTEM);
-        KeySystemSeq_Push(seq, CygnusFlow_SeqStartMenuScene);
+        KeySystem_FreeTitleWindow(wk);
+        KeySystem_CreateTitleWindow(wk, 21, HEAPID_KEY_SYSTEM);
+        KeySystem_CreateMessageWindow(wk, HEAPID_KEY_SYSTEM);
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceStartMenuScene);
         (*state)++;
         break;
-    case MENU_SEQ_PRINT:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_ReceiveResearchDataFrom_2,
-                                 KEY_SYSTEM_MSG_STREAM);
+    case MENU_SEQUENCE_PRINT:
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ReceiveResearchDataFrom_2,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
-    case MENU_SEQ_WAIT_PRINT:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    case MENU_SEQUENCE_WAIT_PRINT:
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             KeySystem_CreateYesNoMenu(wk, HEAPID_KEY_SYSTEM);
             (*state)++;
         }
         break;
-    case MENU_SEQ_WAIT_MENU:
+    case MENU_SEQUENCE_WAIT_MENU:
         if (KeySystemMenu_UpdatePrint(wk->menu)) {
             GFL_BGSysQueueScrLoad(0);
             (*state)++;
         }
         break;
-    case MENU_SEQ_SELECT:
+    case MENU_SEQUENCE_SELECT:
         result = KeySystemMenu_Update(wk->menu);
         if (result == BMPMENULIST_NULL) {
             break;
@@ -423,234 +423,234 @@ void CygnusFlow_SeqMenu(KeySystemSeq *seq, int *state, void *work) {
         KeySystem_FreeMenu(wk);
         switch (result) {
         case KEY_SYSTEM_YES_NO_YES:
-            *state = MENU_SEQ_END_MENU_SCENE;
+            *state = MENU_SEQUENCE_END_MENU_SCENE;
             break;
-        case KEY_SYSTEM_YES_NO_NO:
+        case KEY_SYSTEM_YES_NO_NUMBER:
         default:
-            *state = MENU_SEQ_END_SCENE;
+            *state = MENU_SEQUENCE_END_SCENE;
             break;
         }
         break;
-    case MENU_SEQ_END_MENU_SCENE:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+    case MENU_SEQUENCE_END_MENU_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
-    case MENU_SEQ_RECEIVE:
+    case MENU_SEQUENCE_RECEIVE:
         switch (CygnusFlow_GetState(wk, NULL)) {
         case CYGNUS_FLOW_RECEIVE:
-            KeySystemSeq_Push(seq, CygnusFlow_SeqReceive);
+            KeySystemSequence_Push(seq, CygnusFlow_SequenceReceive);
             break;
         case CYGNUS_FLOW_CANT_RECEIVE:
-            KeySystemSeq_Push(seq, CygnusFlow_SeqCantReceive);
+            KeySystemSequence_Push(seq, CygnusFlow_SequenceCantReceive);
             break;
         case CYGNUS_FLOW_NOTHING:
-            KeySystemSeq_Push(seq, CygnusFlow_SeqNothing);
+            KeySystemSequence_Push(seq, CygnusFlow_SequenceNothing);
             break;
         }
         (*state)++;
         break;
-    case MENU_SEQ_END_SCENE:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+    case MENU_SEQUENCE_END_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
-    case MENU_SEQ_END:
-        KeySystem_FreeMsgWin(wk);
+    case MENU_SEQUENCE_END:
+        KeySystem_FreeMessageWindow(wk);
         if (wk->titleWin != NULL) {
-            KeySystemMsgWin_Free(wk->titleWin);
+            KeySystemMessageWindow_Free(wk->titleWin);
             wk->titleWin = NULL;
         }
         KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_0_TO_3, 30);
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void CygnusFlow_SeqCantReceive(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceCantReceive(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     u32 msgId;
 
     switch (*state) {
-    case CANT_RECEIVE_SEQ_START_SCENE:
-        KeySystemSeq_Push(seq, CygnusFlow_SeqStartMsgScene);
+    case CANT_RECEIVE_SEQUENCE_START_SCENE:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceStartMessageScene);
         (*state)++;
         break;
-    case CANT_RECEIVE_SEQ_PRINT:
+    case CANT_RECEIVE_SEQUENCE_PRINT:
         CygnusFlow_GetState(wk, &msgId);
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, msgId, KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, msgId, KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
-    case CANT_RECEIVE_SEQ_WAIT_PRINT:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    case CANT_RECEIVE_SEQUENCE_WAIT_PRINT:
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
-    case CANT_RECEIVE_SEQ_END_SCENE:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+    case CANT_RECEIVE_SEQUENCE_END_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
-    case CANT_RECEIVE_SEQ_END:
-        KeySystemSeq_Pop(seq);
+    case CANT_RECEIVE_SEQUENCE_END:
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
 // The data has nothing to receive, and is marked read anyway
-static void CygnusFlow_SeqNothing(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceNothing(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
-    case NOTHING_SEQ_START_SCENE:
-        KeySystemSeq_Push(seq, CygnusFlow_SeqStartMsgScene);
+    case NOTHING_SEQUENCE_START_SCENE:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceStartMessageScene);
         (*state)++;
         break;
-    case NOTHING_SEQ_PRINT:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_PokemonDreamRadarsResearch,
-                                 KEY_SYSTEM_MSG_STREAM);
+    case NOTHING_SEQUENCE_PRINT:
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_PokemonDreamRadarsResearch,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
-    case NOTHING_SEQ_WAIT_PRINT:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    case NOTHING_SEQUENCE_WAIT_PRINT:
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
-    case NOTHING_SEQ_PRINT_INITIALIZING:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_InitializingResearchData,
-                                 KEY_SYSTEM_MSG_PRINT_WAIT_ICON);
+    case NOTHING_SEQUENCE_PRINT_INITIALIZING:
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_InitializingResearchData,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
         (*state)++;
         break;
-    case NOTHING_SEQ_WAIT_INITIALIZING:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    case NOTHING_SEQUENCE_WAIT_INITIALIZING:
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
-    case NOTHING_SEQ_COMMIT:
+    case NOTHING_SEQUENCE_COMMIT:
         CygnusData_Commit(wk->cygnusData);
         (*state)++;
         break;
-    case NOTHING_SEQ_SAVE:
+    case NOTHING_SEQUENCE_SAVE:
         if (CygnusData_Save(wk->cygnusData)) {
             (*state)++;
         }
         break;
-    case NOTHING_SEQ_PRINT_INITIALIZED:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_ResearchDataInitializedStart,
-                                 KEY_SYSTEM_MSG_STREAM);
+    case NOTHING_SEQUENCE_PRINT_INITIALIZED:
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ResearchDataInitializedStart,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
-    case NOTHING_SEQ_WAIT_INITIALIZED:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    case NOTHING_SEQUENCE_WAIT_INITIALIZED:
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
-    case NOTHING_SEQ_END_SCENE:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+    case NOTHING_SEQUENCE_END_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
-    case NOTHING_SEQ_END:
-        KeySystemSeq_Pop(seq);
+    case NOTHING_SEQUENCE_END:
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void CygnusFlow_SeqReceive(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceReceive(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
-    case RECEIVE_SEQ_READ:
-        KeySystemSeq_Push(seq, CygnusFlow_SeqReading);
+    case RECEIVE_SEQUENCE_READ:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceReading);
         (*state)++;
         break;
-    case RECEIVE_SEQ_FADE_OUT:
+    case RECEIVE_SEQUENCE_FADE_OUT:
         if (CygnusData_HasLegend(wk->cygnusData)) {
-            KeySystemSeq_Push(seq, KeySystem_SeqFadeOut);
-            *state = RECEIVE_SEQ_SHOW_LEGENDS;
+            KeySystemSequence_Push(seq, KeySystem_SequenceFadeOut);
+            *state = RECEIVE_SEQUENCE_SHOW_LEGENDS;
         } else {
-            KeySystemSeq_Push(seq, KeySystem_SeqFadeOutWhite);
-            *state = RECEIVE_SEQ_RECEIVE_ALL;
+            KeySystemSequence_Push(seq, KeySystem_SequenceFadeOutWhite);
+            *state = RECEIVE_SEQUENCE_RECEIVE_ALL;
         }
         break;
-    case RECEIVE_SEQ_SHOW_LEGENDS:
-        KeySystemSeq_Push(seq, CygnusFlow_SeqShowLegends);
+    case RECEIVE_SEQUENCE_SHOW_LEGENDS:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceShowLegends);
         (*state)++;
         break;
-    case RECEIVE_SEQ_RECEIVE_ALL:
-        KeySystemSeq_Push(seq, CygnusFlow_SeqReceiveAll);
+    case RECEIVE_SEQUENCE_RECEIVE_ALL:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceReceiveAll);
         (*state)++;
         break;
-    case RECEIVE_SEQ_END:
-        KeySystemSeq_Pop(seq);
+    case RECEIVE_SEQUENCE_END:
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void CygnusFlow_SeqReading(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceReading(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
-    case READING_SEQ_START_SCENE:
-        KeySystemSeq_Push(seq, CygnusFlow_SeqStartReceiveScene);
+    case READING_SEQUENCE_START_SCENE:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceStartReceiveScene);
         (*state)++;
         break;
-    case READING_SEQ_PRINT:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_ConnectingPokemonDreamRadar,
-                                 KEY_SYSTEM_MSG_PRINT_WAIT_ICON);
+    case READING_SEQUENCE_PRINT:
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ConnectingPokemonDreamRadar,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
         (*state)++;
         break;
-    case READING_SEQ_WAIT:
+    case READING_SEQUENCE_WAIT:
         if (wk->timer++ > 180) {
             wk->timer = 0;
             (*state)++;
         }
         break;
-    case READING_SEQ_END_SCENE:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+    case READING_SEQUENCE_END_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
-    case READING_SEQ_END:
-        KeySystemSeq_Pop(seq);
+    case READING_SEQUENCE_END:
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void CygnusFlow_SeqShowLegends(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceShowLegends(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
-    case LEGENDS_SEQ_CREATE:
+    case LEGENDS_SEQUENCE_CREATE:
         CygnusFlow_CreateAppear(wk, HEAPID_KEY_SYSTEM);
         CygnusFlow_HideScreen(wk, HEAPID_KEY_SYSTEM);
         (*state)++;
         break;
-    case LEGENDS_SEQ_FADE_IN:
-        KeySystemSeq_Push(seq, KeySystem_SeqFadeIn);
+    case LEGENDS_SEQUENCE_FADE_IN:
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeIn);
         (*state)++;
         break;
-    case LEGENDS_SEQ_SHOW:
-        KeySystemSeq_Push(seq, CygnusFlow_SeqShowLegend);
+    case LEGENDS_SEQUENCE_SHOW:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceShowLegend);
         (*state)++;
         break;
-    case LEGENDS_SEQ_NEXT:
+    case LEGENDS_SEQUENCE_NEXT:
         if (CygnusData_FindLegend(wk->cygnusData, ++wk->timer) != -1) {
-            *state = LEGENDS_SEQ_SHOW;
+            *state = LEGENDS_SEQUENCE_SHOW;
         } else {
             wk->timer = 0;
             (*state)++;
         }
         break;
-    case LEGENDS_SEQ_FADE_OUT:
-        KeySystemSeq_Push(seq, KeySystem_SeqFadeOutWhite);
+    case LEGENDS_SEQUENCE_FADE_OUT:
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeOutWhite);
         (*state)++;
         break;
-    case LEGENDS_SEQ_END:
+    case LEGENDS_SEQUENCE_END:
         CygnusFlow_FreeAppear(wk);
         CygnusFlow_ShowScreen(wk);
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
 // Shows the legendary Pokémon that wk->timer counts
-static void CygnusFlow_SeqShowLegend(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceShowLegend(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     PartyPkm *pkm;
     u32 species;
@@ -658,7 +658,7 @@ static void CygnusFlow_SeqShowLegend(KeySystemSeq *seq, int *state, void *work) 
     StrBuf *str;
 
     switch (*state) {
-    case LEGEND_SEQ_LOAD:
+    case LEGEND_SEQUENCE_LOAD:
         pkm = CygnusData_CreatePokemon(wk->cygnusData, CygnusData_FindLegend(wk->cygnusData, wk->timer),
                                        HEAPID_KEY_SYSTEM);
         CygnusAppear_Load(wk->cygnusAppear, pkm);
@@ -666,72 +666,72 @@ static void CygnusFlow_SeqShowLegend(KeySystemSeq *seq, int *state, void *work) 
         CygnusAppear_Start(wk->cygnusAppear);
         (*state)++;
         // fallthrough
-    case LEGEND_SEQ_APPEAR:
+    case LEGEND_SEQUENCE_APPEAR:
         CygnusAppear_Update(wk->cygnusAppear);
         if (CygnusAppear_IsDone(wk->cygnusAppear)) {
             (*state)++;
         }
         break;
-    case LEGEND_SEQ_PRINT:
+    case LEGEND_SEQUENCE_PRINT:
         GFL_SndSEPlay(SEQ_SE_SYS_50);
-        KeySystem_CreateMsgWinOn(wk, 2, HEAPID_KEY_SYSTEM);
+        KeySystem_CreateMessageWindowOn(wk, 2, HEAPID_KEY_SYSTEM);
         GFL_BGSysQueueScrLoad(2);
         CygnusData_GetEntry(wk->cygnusData, CygnusData_FindLegend(wk->cygnusData, wk->timer), &type, &species);
         WordSet_LoadSpeciesName(wk->wordSet, 0, (u16)species);
-        str = KeySystem_LoadFormattedStr(wk->wordSet, wk->msgData, KeySystem_Text_Arrived, HEAPID_KEY_SYSTEM);
-        KeySystemMsgWin_PrintStr(wk->msgWin, str, KEY_SYSTEM_MSG_STREAM_NO_CURSOR);
+        str = KeySystem_LoadFormattedString(wk->wordSet, wk->msgData, KeySystem_Text_Arrived, HEAPID_KEY_SYSTEM);
+        KeySystemMessageWindow_PrintString(wk->msgWin, str, KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR);
         GFL_StrBufFree(str);
         (*state)++;
         break;
-    case LEGEND_SEQ_WAIT_SE:
+    case LEGEND_SEQUENCE_WAIT_SE:
         if (!GFL_SndPlayerIsActiveAny()) {
-            KeySystemMsgWin_CreateCursor(wk->msgWin);
+            KeySystemMessageWindow_CreateCursor(wk->msgWin);
             (*state)++;
         }
         // fallthrough
-    case LEGEND_SEQ_WAIT_PRINT:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    case LEGEND_SEQUENCE_WAIT_PRINT:
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
-    case LEGEND_SEQ_END:
+    case LEGEND_SEQUENCE_END:
         CygnusAppear_Unload(wk->cygnusAppear);
-        KeySystem_FreeMsgWinOn(wk, 2);
-        KeySystemSeq_Pop(seq);
+        KeySystem_FreeMessageWindowOn(wk, 2);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void CygnusFlow_SeqReceiveAll(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceReceiveAll(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     BOOL saved;
     BOOL done;
 
     switch (*state) {
-    case RECEIVE_ALL_SEQ_RECEIVE:
+    case RECEIVE_ALL_SEQUENCE_RECEIVE:
         CygnusData_Receive(wk->cygnusData, HEAPID_KEY_SYSTEM);
         KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_DREAM_RADAR_RECEIVED);
         (*state)++;
         break;
-    case RECEIVE_ALL_SEQ_FADE_IN:
-        KeySystemSeq_Push(seq, KeySystem_SeqFadeInUnused);
+    case RECEIVE_ALL_SEQUENCE_FADE_IN:
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeInUnused);
         (*state)++;
         break;
-    case RECEIVE_ALL_SEQ_PRINT:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_ReceivingResearchDataFrom,
-                                 KEY_SYSTEM_MSG_PRINT_WAIT_ICON);
+    case RECEIVE_ALL_SEQUENCE_PRINT:
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ReceivingResearchDataFrom,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
         (*state)++;
         break;
-    case RECEIVE_ALL_SEQ_LOAD_ICONS:
+    case RECEIVE_ALL_SEQUENCE_LOAD_ICONS:
         CygnusIcons_Load(wk->cygnusIcons);
         (*state)++;
         break;
-    case RECEIVE_ALL_SEQ_START:
+    case RECEIVE_ALL_SEQUENCE_START:
         CygnusData_Commit(wk->cygnusData);
         CygnusIcons_Start(wk->cygnusIcons);
         (*state)++;
         break;
-    case RECEIVE_ALL_SEQ_SAVE:
+    case RECEIVE_ALL_SEQUENCE_SAVE:
         saved = CygnusData_Save(wk->cygnusData);
         done = CygnusIcons_IsDone(wk->cygnusIcons);
         CygnusIcons_Update(wk->cygnusIcons);
@@ -739,58 +739,59 @@ static void CygnusFlow_SeqReceiveAll(KeySystemSeq *seq, int *state, void *work) 
             (*state)++;
         }
         break;
-    case RECEIVE_ALL_SEQ_PRINT_SAVED:
+    case RECEIVE_ALL_SEQUENCE_PRINT_SAVED:
         GFL_SndSEPlay(SEQ_SE_SAVE);
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_ResearchDataWrittenSaved,
-                                 KEY_SYSTEM_MSG_STREAM_NO_CURSOR);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ResearchDataWrittenSaved,
+                                            KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR);
         (*state)++;
         break;
-    case RECEIVE_ALL_SEQ_WAIT_SE:
+    case RECEIVE_ALL_SEQUENCE_WAIT_SE:
         if (!GFL_SndPlayerIsActiveAny()) {
-            KeySystemMsgWin_CreateCursor(wk->msgWin);
+            KeySystemMessageWindow_CreateCursor(wk->msgWin);
             (*state)++;
         }
         // fallthrough
-    case RECEIVE_ALL_SEQ_WAIT_SAVED:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    case RECEIVE_ALL_SEQUENCE_WAIT_SAVED:
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
-    case RECEIVE_ALL_SEQ_PRINT_POKEMON:
+    case RECEIVE_ALL_SEQUENCE_PRINT_POKEMON:
         if (CygnusData_CountPokemon(wk->cygnusData)) {
-            KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_TransferredReceivedPokemonPc,
-                                     KEY_SYSTEM_MSG_STREAM);
+            KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_TransferredReceivedPokemonPc,
+                                                KEY_SYSTEM_MESSAGE_STREAM);
             (*state)++;
         } else {
-            *state = RECEIVE_ALL_SEQ_PRINT_ITEMS;
+            *state = RECEIVE_ALL_SEQUENCE_PRINT_ITEMS;
         }
         break;
-    case RECEIVE_ALL_SEQ_WAIT_POKEMON:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    case RECEIVE_ALL_SEQUENCE_WAIT_POKEMON:
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
-    case RECEIVE_ALL_SEQ_PRINT_ITEMS:
+    case RECEIVE_ALL_SEQUENCE_PRINT_ITEMS:
         if (CygnusData_CountItems(wk->cygnusData)) {
-            KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_ReceivedItemSWere, KEY_SYSTEM_MSG_STREAM);
+            KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ReceivedItemSWere,
+                                                KEY_SYSTEM_MESSAGE_STREAM);
             (*state)++;
         } else {
-            *state = RECEIVE_ALL_SEQ_END;
+            *state = RECEIVE_ALL_SEQUENCE_END;
         }
         break;
-    case RECEIVE_ALL_SEQ_WAIT_ITEMS:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    case RECEIVE_ALL_SEQUENCE_WAIT_ITEMS:
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
-    case RECEIVE_ALL_SEQ_END:
+    case RECEIVE_ALL_SEQUENCE_END:
         CygnusIcons_Unload(wk->cygnusIcons);
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void CygnusFlow_SeqStartMenuScene(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceStartMenuScene(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
@@ -804,17 +805,17 @@ static void CygnusFlow_SeqStartMenuScene(KeySystemSeq *seq, int *state, void *wo
         }
         break;
     case UNOVA_SCENE_START_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void CygnusFlow_SeqStartMsgScene(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceStartMessageScene(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
     case UNOVA_SCENE_START_STEP_START:
-        KeySystemScene_Start(wk->scene, &sCygnusMsgSceneFuncs, HEAPID_KEY_SYSTEM);
+        KeySystemScene_Start(wk->scene, &sCygnusMessageSceneFuncs, HEAPID_KEY_SYSTEM);
         (*state)++;
         break;
     case UNOVA_SCENE_START_STEP_WAIT:
@@ -823,12 +824,12 @@ static void CygnusFlow_SeqStartMsgScene(KeySystemSeq *seq, int *state, void *wor
         }
         break;
     case UNOVA_SCENE_START_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void CygnusFlow_SeqStartReceiveScene(KeySystemSeq *seq, int *state, void *work) {
+static void CygnusFlow_SequenceStartReceiveScene(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
@@ -842,7 +843,7 @@ static void CygnusFlow_SeqStartReceiveScene(KeySystemSeq *seq, int *state, void 
         }
         break;
     case UNOVA_SCENE_START_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
@@ -851,16 +852,17 @@ static void CygnusFlow_MenuSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
     KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_DREAM_RADAR_MENU);
-    KeySystemMsgWin_PrintMsg(wk->titleWin, wk->msgData, KeySystem_Text_Nintendo3dsLink, KEY_SYSTEM_MSG_PRINT);
-    KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MSG_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_Nintendo3dsLink,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 static BOOL CygnusFlow_MenuSceneMain(void *work) {
     KeySystemWork *wk = work;
-    BOOL titleDone = KeySystemMsgWin_IsDone(wk->titleWin);
-    BOOL msgDone = KeySystemMsgWin_IsDone(wk->msgWin);
+    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
+    BOOL messageDone = KeySystemMessageWindow_IsDone(wk->msgWin);
 
-    if (titleDone && msgDone) {
+    if (titleDone && messageDone) {
         GFL_BGSysQueueScrLoad(0);
         GFL_BGSysQueueScrLoad(2);
         return TRUE;
@@ -871,36 +873,36 @@ static BOOL CygnusFlow_MenuSceneMain(void *work) {
 static void CygnusFlow_MenuSceneExit(void *work) {
 }
 
-static void CygnusFlow_MsgSceneInit(void *work, HeapID heapId) {
+static void CygnusFlow_MessageSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
-    KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MSG_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
 }
 
-static BOOL CygnusFlow_MsgSceneMain(void *work) {
+static BOOL CygnusFlow_MessageSceneMain(void *work) {
     KeySystemWork *wk = work;
 
-    if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
         GFL_BGSysQueueScrLoad(0);
         return TRUE;
     }
     return FALSE;
 }
 
-static void CygnusFlow_MsgSceneExit(void *work) {
+static void CygnusFlow_MessageSceneExit(void *work) {
 }
 
 static void CygnusFlow_ReceiveSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
-    ClActor_SetVisible(KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_LOADING, heapId), TRUE);
-    KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MSG_PRINT);
+    ClActor_SetVisible(KeySystemCellActor_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_LOADING, heapId), TRUE);
+    KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 static BOOL CygnusFlow_ReceiveSceneMain(void *work) {
     KeySystemWork *wk = work;
 
-    if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
         GFL_BGSysQueueScrLoad(0);
         return TRUE;
     }
@@ -910,7 +912,7 @@ static BOOL CygnusFlow_ReceiveSceneMain(void *work) {
 static void CygnusFlow_ReceiveSceneExit(void *work) {
     KeySystemWork *wk = work;
 
-    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_LOADING);
+    KeySystemCellActor_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_LOADING);
 }
 
 static CygnusAppear *CygnusAppear_Create(KeySystemParticle *particle, KeySystemGraphic *graphic, HeapID heapId) {
@@ -920,7 +922,7 @@ static CygnusAppear *CygnusAppear_Create(KeySystemParticle *particle, KeySystemG
     appear->heapId = heapId;
     appear->offset = 0;
     appear->padding10C = 0;
-    appear->unit = KeySystemGraphic_GetClActUnit(graphic);
+    appear->unit = KeySystemGraphic_GetCellActorUnit(graphic);
     return appear;
 }
 
@@ -1434,7 +1436,7 @@ static CygnusIcons *CygnusIcons_Create(KeySystemGraphic *graphic, CygnusData *da
     CygnusIcons *icons = GFL_HeapAllocate(heapId, sizeof(CygnusIcons), TRUE, "cygnus_flow.c", 2610);
 
     icons->heapId = heapId;
-    icons->unit = KeySystemGraphic_GetClActUnit(graphic);
+    icons->unit = KeySystemGraphic_GetCellActorUnit(graphic);
     icons->data = data;
     return icons;
 }
@@ -1616,8 +1618,8 @@ static void CygnusFlow_FreeAppear(KeySystemWork *wk) {
 
 static void CygnusFlow_HideScreen(KeySystemWork *wk, HeapID heapId) {
     GFL_BGSysClearScr(2);
-    KeySystem_FreeTitleWin(wk);
-    KeySystem_FreeMsgWin(wk);
+    KeySystem_FreeTitleWindow(wk);
+    KeySystem_FreeMessageWindow(wk);
     LoadSysMsgBox(2, 1, 15, 0, HEAPID_KEY_SYSTEM);
     KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_4_TO_3, 1);
 }
@@ -1625,10 +1627,11 @@ static void CygnusFlow_HideScreen(KeySystemWork *wk, HeapID heapId) {
 static void CygnusFlow_ShowScreen(KeySystemWork *wk) {
     GFL_BGSysLoadNCGRStatic(ARCID_KEY_SYSTEM, 3, 2, 0, 0, FALSE, HEAPID_KEY_SYSTEM);
     KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_DREAM_RADAR_MENU);
-    KeySystem_CreateMsgWin(wk, HEAPID_KEY_SYSTEM);
-    KeySystem_CreateTitleWin(wk, 21, HEAPID_KEY_SYSTEM);
-    KeySystemMsgWin_PrintMsg(wk->titleWin, wk->msgData, KeySystem_Text_Nintendo3dsLink, KEY_SYSTEM_MSG_PRINT);
-    KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MSG_PRINT);
+    KeySystem_CreateMessageWindow(wk, HEAPID_KEY_SYSTEM);
+    KeySystem_CreateTitleWindow(wk, 21, HEAPID_KEY_SYSTEM);
+    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_Nintendo3dsLink,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
     GFL_BGSysQueueScrLoad(0);
     GFL_BGSysQueueScrLoad(2);
     KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_3_TO_4, 1);

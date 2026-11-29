@@ -97,11 +97,11 @@ enum {
     NARC_SPIN_TRADE_CURSOR_2_NSBMD,
     NARC_SPIN_TRADE_CURSOR_3_NSBMD,
     NARC_SPIN_TRADE_CURSOR_4_NSBMD,
-    NARC_SPIN_TRADE_CURSOR_0_ANM,
-    NARC_SPIN_TRADE_CURSOR_1_ANM,
-    NARC_SPIN_TRADE_CURSOR_2_ANM,
-    NARC_SPIN_TRADE_CURSOR_3_ANM,
-    NARC_SPIN_TRADE_CURSOR_4_ANM,
+    NARC_SPIN_TRADE_CURSOR_0_ANIM,
+    NARC_SPIN_TRADE_CURSOR_1_ANIM,
+    NARC_SPIN_TRADE_CURSOR_2_ANIM,
+    NARC_SPIN_TRADE_CURSOR_3_ANIM,
+    NARC_SPIN_TRADE_CURSOR_4_ANIM,
     NARC_SPIN_TRADE_BG_NCGR,
     NARC_SPIN_TRADE_BG_NCLR,
     NARC_SPIN_TRADE_BG3_NSCR,
@@ -118,116 +118,116 @@ enum {
 
 enum {
     SEQ_INIT,
-    SEQ_FADE_IN_WAIT,
-    SEQ_PARENT_WAIT_CHILDREN,
-    SEQ_PARENT_SEND_JOIN_SIGNAL,
-    SEQ_PARENT_WAIT_JOIN,
-    SEQ_PARENT_SEND_PLAYER_COUNT,
-    SEQ_PARENT_SEND_POSITIONS,
-    SEQ_PARENT_SEND_START_SIGNAL,
-    SEQ_CHILD_SEND_JOIN,
-    SEQ_CHILD_WAIT_START_SIGNAL,
-    SEQ_SYNC_START,
-    SEQ_SYNC_START_WAIT,
-    SEQ_SEND_PARTY_INDEX,
-    SEQ_SEND_PARTY,
-    SEQ_WAIT_PARTIES,
-    SEQ_WAIT_EGG_CHECK,
-    SEQ_GAME_INIT,
-    SEQ_EGG_FALL,
-    SEQ_EGG_FALL_WAIT,
-    SEQ_COUNTDOWN_BEFORE,
-    SEQ_PARENT_SEND_COUNTDOWN_SIGNAL,
-    SEQ_CHILD_WAIT_COUNTDOWN_SIGNAL,
-    SEQ_SYNC_COUNTDOWN,
-    SEQ_SYNC_COUNTDOWN_WAIT,
-    SEQ_COUNTDOWN_START,
-    SEQ_COUNTDOWN_WAIT,
-    SEQ_GAME_START,
-    SEQ_GAME,
-    SEQ_GAME_END,
-    SEQ_PARENT_ALIGN_OWN,
-    SEQ_PARENT_ALIGN,
-    SEQ_SYNC_RESULT,
-    SEQ_SYNC_RESULT_WAIT,
-    SEQ_PARENT_SEND_RESULT,
-    SEQ_CHILD_WAIT_RESULT,
-    SEQ_RESULT_NAMES,
-    SEQ_RESULT_NAMES_WAIT,
-    SEQ_RESULT_MESSAGE_WAIT,
-    SEQ_BONUS,
-    SEQ_BONUS_WAIT,
-    SEQ_BAG_FULL_BEFORE,
-    SEQ_BAG_FULL_WAIT,
-    SEQ_SYNC_SAVE,
-    SEQ_SYNC_SAVE_WAIT,
-    SEQ_SAVE,
-    SEQ_BAD_EGG,
-    SEQ_BAD_EGG_WAIT,
-    SEQ_SYNC_END,
-    SEQ_SYNC_END_WAIT,
-    SEQ_END_WAIT,
-    SEQ_FADE_OUT,
-    SEQ_FADE_OUT_WAIT,
+    SEQUENCE_FADE_IN_WAIT,
+    SEQUENCE_PARENT_WAIT_CHILDREN,
+    SEQUENCE_PARENT_SEND_JOIN_SIGNAL,
+    SEQUENCE_PARENT_WAIT_JOIN,
+    SEQUENCE_PARENT_SEND_PLAYER_COUNT,
+    SEQUENCE_PARENT_SEND_POSITIONS,
+    SEQUENCE_PARENT_SEND_START_SIGNAL,
+    SEQUENCE_CHILD_SEND_JOIN,
+    SEQUENCE_CHILD_WAIT_START_SIGNAL,
+    SEQUENCE_SYNC_START,
+    SEQUENCE_SYNC_START_WAIT,
+    SEQUENCE_SEND_PARTY_INDEX,
+    SEQUENCE_SEND_PARTY,
+    SEQUENCE_WAIT_PARTIES,
+    SEQUENCE_WAIT_EGG_CHECK,
+    SEQUENCE_GAME_INIT,
+    SEQUENCE_EGG_FALL,
+    SEQUENCE_EGG_FALL_WAIT,
+    SEQUENCE_COUNTDOWN_BEFORE,
+    SEQUENCE_PARENT_SEND_COUNTDOWN_SIGNAL,
+    SEQUENCE_CHILD_WAIT_COUNTDOWN_SIGNAL,
+    SEQUENCE_SYNC_COUNTDOWN,
+    SEQUENCE_SYNC_COUNTDOWN_WAIT,
+    SEQUENCE_COUNTDOWN_START,
+    SEQUENCE_COUNTDOWN_WAIT,
+    SEQUENCE_GAME_START,
+    SEQUENCE_GAME,
+    SEQUENCE_GAME_END,
+    SEQUENCE_PARENT_ALIGN_OWN,
+    SEQUENCE_PARENT_ALIGN,
+    SEQUENCE_SYNC_RESULT,
+    SEQUENCE_SYNC_RESULT_WAIT,
+    SEQUENCE_PARENT_SEND_RESULT,
+    SEQUENCE_CHILD_WAIT_RESULT,
+    SEQUENCE_RESULT_NAMES,
+    SEQUENCE_RESULT_NAMES_WAIT,
+    SEQUENCE_RESULT_MESSAGE_WAIT,
+    SEQUENCE_BONUS,
+    SEQUENCE_BONUS_WAIT,
+    SEQUENCE_BAG_FULL_BEFORE,
+    SEQUENCE_BAG_FULL_WAIT,
+    SEQUENCE_SYNC_SAVE,
+    SEQUENCE_SYNC_SAVE_WAIT,
+    SEQUENCE_SAVE,
+    SEQUENCE_BAD_EGG,
+    SEQUENCE_BAD_EGG_WAIT,
+    SEQUENCE_SYNC_END,
+    SEQUENCE_SYNC_END_WAIT,
+    SEQUENCE_END_WAIT,
+    SEQUENCE_FADE_OUT,
+    SEQUENCE_FADE_OUT_WAIT,
     SEQ_END,
 };
 
 // What a sequence function returns: to wait a frame, to run the next one at once, or that the screen has ended
 enum {
-    SEQ_RESULT_WAIT,
-    SEQ_RESULT_CONTINUE,
-    SEQ_RESULT_END,
+    SEQUENCE_RESULT_WAIT,
+    SEQUENCE_RESULT_CONTINUE,
+    SEQUENCE_RESULT_END,
 };
 
 // Each task keeps its own sequence values; the fields remain their original integer types.
 enum {
-    SPIN_TRADE_EGG_FALL_SEQ_INIT,
-    SPIN_TRADE_EGG_FALL_SEQ_FALL,
-    SPIN_TRADE_EGG_FALL_SEQ_LAND,
-    SPIN_TRADE_EGG_FALL_SEQ_COUNT,
+    SPIN_TRADE_EGG_FALL_SEQUENCE_INIT,
+    SPIN_TRADE_EGG_FALL_SEQUENCE_FALL,
+    SPIN_TRADE_EGG_FALL_SEQUENCE_LAND,
+    SPIN_TRADE_EGG_FALL_SEQUENCE_COUNT,
 };
 
 enum {
-    SPIN_TRADE_EGG_JUMP_SEQ_INIT,
-    SPIN_TRADE_EGG_JUMP_SEQ_JUMP,
+    SPIN_TRADE_EGG_JUMP_SEQUENCE_INIT,
+    SPIN_TRADE_EGG_JUMP_SEQUENCE_JUMP,
 };
 
 enum {
-    SPIN_TRADE_EGG_SPIN_SEQ_INIT,
-    SPIN_TRADE_EGG_SPIN_SEQ_SPIN,
+    SPIN_TRADE_EGG_SPIN_SEQUENCE_INIT,
+    SPIN_TRADE_EGG_SPIN_SEQUENCE_SPIN,
 };
 
 enum {
-    SPIN_TRADE_EGG_SHAKE_SEQ_INIT,
-    SPIN_TRADE_EGG_SHAKE_SEQ_SHAKE,
+    SPIN_TRADE_EGG_SHAKE_SEQUENCE_INIT,
+    SPIN_TRADE_EGG_SHAKE_SEQUENCE_SHAKE,
 };
 
 enum {
-    SPIN_TRADE_DISC_BUMP_SEQ_IDLE,
-    SPIN_TRADE_DISC_BUMP_SEQ_START,
-    SPIN_TRADE_DISC_BUMP_SEQ_SINK,
-    SPIN_TRADE_DISC_BUMP_SEQ_RISE,
-    SPIN_TRADE_DISC_BUMP_SEQ_SHAKE,
-    SPIN_TRADE_DISC_BUMP_SEQ_WAIT_EGGS,
+    SPIN_TRADE_DISC_BUMP_SEQUENCE_IDLE,
+    SPIN_TRADE_DISC_BUMP_SEQUENCE_START,
+    SPIN_TRADE_DISC_BUMP_SEQUENCE_SINK,
+    SPIN_TRADE_DISC_BUMP_SEQUENCE_RISE,
+    SPIN_TRADE_DISC_BUMP_SEQUENCE_SHAKE,
+    SPIN_TRADE_DISC_BUMP_SEQUENCE_WAIT_EGGS,
 };
 
 enum {
-    SPIN_TRADE_COUNTDOWN_SEQ_PLAY,
-    SPIN_TRADE_COUNTDOWN_SEQ_DELETE,
+    SPIN_TRADE_COUNTDOWN_SEQUENCE_PLAY,
+    SPIN_TRADE_COUNTDOWN_SEQUENCE_DELETE,
 };
 
 enum {
-    SPIN_TRADE_BUTTON_SEQ_IDLE,
-    SPIN_TRADE_BUTTON_SEQ_START,
-    SPIN_TRADE_BUTTON_SEQ_HALF_PRESS,
-    SPIN_TRADE_BUTTON_SEQ_PRESSED,
-    SPIN_TRADE_BUTTON_SEQ_HALF_RELEASE,
+    SPIN_TRADE_BUTTON_SEQUENCE_IDLE,
+    SPIN_TRADE_BUTTON_SEQUENCE_START,
+    SPIN_TRADE_BUTTON_SEQUENCE_HALF_PRESS,
+    SPIN_TRADE_BUTTON_SEQUENCE_PRESSED,
+    SPIN_TRADE_BUTTON_SEQUENCE_HALF_RELEASE,
 };
 
 enum {
-    SPIN_TRADE_BONUS_SEQ_IDLE,
-    SPIN_TRADE_BONUS_SEQ_HOP,
-    SPIN_TRADE_BONUS_SEQ_WAIT,
+    SPIN_TRADE_BONUS_SEQUENCE_IDLE,
+    SPIN_TRADE_BONUS_SEQUENCE_HOP,
+    SPIN_TRADE_BONUS_SEQUENCE_WAIT,
 };
 
 typedef struct {
@@ -283,7 +283,7 @@ typedef struct {
 
 typedef struct {
     VecFx32 pos;
-    VecFx32 drawPos;
+    VecFx32 drawPosition;
     VecFx32 scale;
     // The shake after the button is pressed, and the push down before it
     VecFx32 shake;
@@ -307,7 +307,7 @@ typedef struct {
     u8 padding8[8];
     int position;
     int playerCount;
-} SpinTradeEggFallSeqWork;
+} SpinTradeEggFallSequenceWork;
 
 typedef struct {
     int seq;
@@ -392,11 +392,11 @@ typedef struct {
     WordSet *wordSet;
     BmpWin *msgWindow;
     BmpWin *nameWindows[SPIN_TRADE_MEMBER_MAX];
-    PrintWindow msgPrint;
+    PrintWindow messagePrint;
     PrintWindow namePrints[SPIN_TRADE_MEMBER_MAX];
     PrintQueue *queue;
     StrBuf *stringBuffer;
-} SpinTradeMsgWork;
+} SpinTradeMessageWork;
 
 typedef struct {
     u8 padding0[0x14];
@@ -431,7 +431,7 @@ struct SpinTradeMainWork {
     SpinTradePositionData positions[SPIN_TRADE_MEMBER_MAX];
     UnionAppMember *members[SPIN_TRADE_MEMBER_MAX];
     StrBuf *names[SPIN_TRADE_MEMBER_MAX];
-    u8 seqWork[0x20];
+    u8 sequenceWork[0x20];
     SpinTradeProcWork *g2p;
     SpinTradeCommWork *g2c;
     SpinTradeDisc disc;
@@ -443,7 +443,7 @@ struct SpinTradeMainWork {
     SpinTradeDiscBumpTask bumpTask;
     SpinTradeButtonTask buttonTask;
     SpinTradeBonusTask bonusTasks[SPIN_TRADE_MEMBER_MAX];
-    SpinTradeMsgWork msg;
+    SpinTradeMessageWork msg;
     SpinTradeCameraWork camera;
     ArcTool *arc;
     NNSG2dScreenData *screenData;
@@ -468,8 +468,8 @@ struct SpinTradeMainWork {
     WaitIcon *waitIcon;
 };
 
-typedef int (*SpinTradeMainSeqFunc)(SpinTradeMainWork *g2m);
-typedef int (*SpinTradeEggFallFunc)(SpinTradeEggFallTask *task);
+typedef int (*SpinTradeMainSequenceFunction)(SpinTradeMainWork *g2m);
+typedef int (*SpinTradeEggFallFunction)(SpinTradeEggFallTask *task);
 
 // A name window, in the layout of Gen 4's window templates
 typedef struct {
@@ -494,61 +494,61 @@ typedef struct {
 } SpinTradeBonusAreaList;
 
 static void SpinTradeMain_ClearReceived(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_Init(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_FadeInWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentWaitChildren(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentSendJoinSignal(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_Init(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_FadeInWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentWaitChildren(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentSendJoinSignal(SpinTradeMainWork *g2m);
 static UnionApp *SpinTradeMain_GetUnionApp(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentWaitJoin(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentSendPlayerCount(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentSendPositions(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentSendStartSignal(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ChildSendJoin(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ChildWaitStartSignal(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncStart(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncStartWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SendPartyIndex(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SendParty(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_WaitParties(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_WaitEggCheck(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_GameInit(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_EggFall(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_EggFallWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_CountdownBefore(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentSendCountdownSignal(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentWaitJoin(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentSendPlayerCount(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentSendPositions(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentSendStartSignal(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ChildSendJoin(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ChildWaitStartSignal(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncStart(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncStartWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SendPartyIndex(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SendParty(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_WaitParties(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_WaitEggCheck(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_GameInit(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_EggFall(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_EggFallWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_CountdownBefore(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentSendCountdownSignal(SpinTradeMainWork *g2m);
 static void SpinTradeMain_AddMetTrainers(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ChildWaitCountdownSignal(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncCountdown(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncCountdownWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_CountdownStart(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_CountdownWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_GameStart(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_Game(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_GameEnd(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentAlignOwn(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentAlign(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncResult(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncResultWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ParentSendResult(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ChildWaitResult(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ResultNames(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ResultNamesWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_ResultMessageWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_Bonus(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_BonusWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_BagFullBefore(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_BagFullWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncSave(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncSaveWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_Save(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_BadEgg(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_BadEggWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncEnd(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_SyncEndWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_EndWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_FadeOut(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_FadeOutWait(SpinTradeMainWork *g2m);
-static int SpinTradeMainSeq_End(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ChildWaitCountdownSignal(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncCountdown(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncCountdownWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_CountdownStart(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_CountdownWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_GameStart(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_Game(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_GameEnd(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentAlignOwn(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentAlign(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncResult(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncResultWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ParentSendResult(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ChildWaitResult(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ResultNames(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ResultNamesWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_ResultMessageWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_Bonus(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_BonusWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_BagFullBefore(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_BagFullWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncSave(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncSaveWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_Save(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_BadEgg(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_BadEggWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncEnd(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_SyncEndWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_EndWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_FadeOut(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_FadeOutWait(SpinTradeMainWork *g2m);
+static int SpinTradeMainSequence_End(SpinTradeMainWork *g2m);
 static void SpinTradeMain_VBlank(TCB *tcb, void *data);
 static void SpinTradeMain_InitGraphics(SpinTradeMainWork *g2m);
 static void SpinTradeMain_FreeGraphics(SpinTradeMainWork *g2m);
@@ -568,15 +568,15 @@ static void SpinTradeMain_ShowButtonPushed(SpinTradeMainWork *g2m);
 static void SpinTradeMain_InitFade(SpinTradeMainWork *g2m);
 static void SpinTradeMain_FreeFade(SpinTradeMainWork *g2m);
 static void SpinTradeMain_SetSubFade(SpinTradeMainWork *g2m, int evy);
-static void SpinTradeMain_InitClAct(SpinTradeMainWork *g2m);
-static void SpinTradeMain_LoadClActResources(SpinTradeMainWork *g2m);
-static void SpinTradeMain_FreeClAct(SpinTradeMainWork *g2m);
-static void SpinTradeMain_InitMsg(SpinTradeMainWork *g2m);
-static void SpinTradeMain_FreeMsg(SpinTradeMainWork *g2m);
-static void SpinTradeMain_PrintMsg(SpinTradeMainWork *g2m, u32 messageId);
-static void SpinTradeMain_PrintEggMsg(SpinTradeMainWork *g2m, u32 messageId, UnionAppMember *member);
-static void SpinTradeMain_PrintItemMsg(SpinTradeMainWork *g2m, u32 messageId, u32 item);
-static void SpinTradeMain_ClearMsg(SpinTradeMainWork *g2m);
+static void SpinTradeMain_InitCellActor(SpinTradeMainWork *g2m);
+static void SpinTradeMain_LoadCellActorResources(SpinTradeMainWork *g2m);
+static void SpinTradeMain_FreeCellActor(SpinTradeMainWork *g2m);
+static void SpinTradeMain_InitMessage(SpinTradeMainWork *g2m);
+static void SpinTradeMain_FreeMessage(SpinTradeMainWork *g2m);
+static void SpinTradeMain_PrintMessage(SpinTradeMainWork *g2m, u32 messageId);
+static void SpinTradeMain_PrintEggMessage(SpinTradeMainWork *g2m, u32 messageId, UnionAppMember *member);
+static void SpinTradeMain_PrintItemMessage(SpinTradeMainWork *g2m, u32 messageId, u32 item);
+static void SpinTradeMain_ClearMessage(SpinTradeMainWork *g2m);
 static void SpinTradeMain_CreateNameWindows(SpinTradeMainWork *g2m, int count);
 static void SpinTradeMain_FreeNameWindows(SpinTradeMainWork *g2m);
 static void SpinTradeMain_PrintNameColor(SpinTradeMainWork *g2m, StrBuf *name, int index, u32 color);
@@ -654,8 +654,8 @@ static void SpinTradeMain_AddAngle(fx32 *angle, fx32 addend);
 static void SpinTradeMain_Turn(SpinTradeMainWork *g2m, fx32 angle);
 static BOOL SpinTradeMain_CountGameFrame(SpinTradeMainWork *g2m);
 static void *SpinTradeMain_LoadFile(SpinTradeMainWork *g2m, u32 fileId, BOOL head);
-static void *SpinTradeMain_InitSeqWork(SpinTradeMainWork *g2m, u32 size);
-static void *SpinTradeMain_GetSeqWork(SpinTradeMainWork *g2m);
+static void *SpinTradeMain_InitSequenceWork(SpinTradeMainWork *g2m, u32 size);
+static void *SpinTradeMain_GetSequenceWork(SpinTradeMainWork *g2m);
 static BOOL SpinTradeMain_HasSignal(SpinTradeMainWork *g2m, u32 signal);
 static BOOL SpinTradeMain_HaveChildrenJoined(SpinTradeMainWork *g2m);
 static int SpinTradeMain_CountChildren(SpinTradeMainWork *g2m);
@@ -753,7 +753,7 @@ static const G3DSceneResourceSetup sDisc4Resources[] = {
 
 static const G3DSceneResourceSetup sCursor3Resources[] = {
     { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_3_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_3_ANM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_3_ANIM, 0, G3D_SCENE_RES_ARCSYS },
 };
 
 static const G3DSceneResourceSetup sDisc5Resources[] = {
@@ -791,7 +791,7 @@ static const G3DSceneResourceSetup sBGResources[] = {
 
 static const G3DSceneResourceSetup sCursor0Resources[] = {
     { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_0_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_0_ANM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_0_ANIM, 0, G3D_SCENE_RES_ARCSYS },
 };
 
 static const G3DSceneAnimationSetup sCursorAnimations[] = {
@@ -800,7 +800,7 @@ static const G3DSceneAnimationSetup sCursorAnimations[] = {
 
 static const G3DSceneResourceSetup sCursor1Resources[] = {
     { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_1_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_1_ANM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_1_ANIM, 0, G3D_SCENE_RES_ARCSYS },
 };
 
 static const G3DSceneActorSetup sShadowActors[] = {
@@ -809,7 +809,7 @@ static const G3DSceneActorSetup sShadowActors[] = {
 
 static const G3DSceneResourceSetup sCursor4Resources[] = {
     { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_4_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_4_ANM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_4_ANIM, 0, G3D_SCENE_RES_ARCSYS },
 };
 
 // By player count, from two
@@ -826,12 +826,12 @@ static const G3DSceneActorSetup sCursorActors[] = {
 
 static const G3DSceneResourceSetup sCursor2Resources[] = {
     { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_2_NSBMD, 0, G3D_SCENE_RES_ARCSYS },
-    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_2_ANM, 0, G3D_SCENE_RES_ARCSYS },
+    { ARCID_SPIN_TRADE, NARC_SPIN_TRADE_CURSOR_2_ANIM, 0, G3D_SCENE_RES_ARCSYS },
 };
 
 static const G3DSceneSetup sBGScene = { sBGResources, NELEMS(sBGResources), sBGActors, NELEMS(sBGActors) };
 
-static const SpinTradeEggFallFunc sEggFallFuncs[SPIN_TRADE_EGG_FALL_SEQ_COUNT] = {
+static const SpinTradeEggFallFunction sEggFallFuncs[SPIN_TRADE_EGG_FALL_SEQUENCE_COUNT] = {
     SpinTradeEggFallTask_Init,
     SpinTradeEggFallTask_Fall,
     SpinTradeEggFallTask_Land,
@@ -845,60 +845,60 @@ static const SpinTradeNameWindowData *const sNameWindows[SPIN_TRADE_MEMBER_MAX +
     NULL, NULL, sNameWindows2, sNameWindows3, sNameWindows4, sNameWindows5,
 };
 
-static const SpinTradeMainSeqFunc sSpinTradeMainSeqFuncs[] = {
-    SpinTradeMainSeq_Init,
-    SpinTradeMainSeq_FadeInWait,
-    SpinTradeMainSeq_ParentWaitChildren,
-    SpinTradeMainSeq_ParentSendJoinSignal,
-    SpinTradeMainSeq_ParentWaitJoin,
-    SpinTradeMainSeq_ParentSendPlayerCount,
-    SpinTradeMainSeq_ParentSendPositions,
-    SpinTradeMainSeq_ParentSendStartSignal,
-    SpinTradeMainSeq_ChildSendJoin,
-    SpinTradeMainSeq_ChildWaitStartSignal,
-    SpinTradeMainSeq_SyncStart,
-    SpinTradeMainSeq_SyncStartWait,
-    SpinTradeMainSeq_SendPartyIndex,
-    SpinTradeMainSeq_SendParty,
-    SpinTradeMainSeq_WaitParties,
-    SpinTradeMainSeq_WaitEggCheck,
-    SpinTradeMainSeq_GameInit,
-    SpinTradeMainSeq_EggFall,
-    SpinTradeMainSeq_EggFallWait,
-    SpinTradeMainSeq_CountdownBefore,
-    SpinTradeMainSeq_ParentSendCountdownSignal,
-    SpinTradeMainSeq_ChildWaitCountdownSignal,
-    SpinTradeMainSeq_SyncCountdown,
-    SpinTradeMainSeq_SyncCountdownWait,
-    SpinTradeMainSeq_CountdownStart,
-    SpinTradeMainSeq_CountdownWait,
-    SpinTradeMainSeq_GameStart,
-    SpinTradeMainSeq_Game,
-    SpinTradeMainSeq_GameEnd,
-    SpinTradeMainSeq_ParentAlignOwn,
-    SpinTradeMainSeq_ParentAlign,
-    SpinTradeMainSeq_SyncResult,
-    SpinTradeMainSeq_SyncResultWait,
-    SpinTradeMainSeq_ParentSendResult,
-    SpinTradeMainSeq_ChildWaitResult,
-    SpinTradeMainSeq_ResultNames,
-    SpinTradeMainSeq_ResultNamesWait,
-    SpinTradeMainSeq_ResultMessageWait,
-    SpinTradeMainSeq_Bonus,
-    SpinTradeMainSeq_BonusWait,
-    SpinTradeMainSeq_BagFullBefore,
-    SpinTradeMainSeq_BagFullWait,
-    SpinTradeMainSeq_SyncSave,
-    SpinTradeMainSeq_SyncSaveWait,
-    SpinTradeMainSeq_Save,
-    SpinTradeMainSeq_BadEgg,
-    SpinTradeMainSeq_BadEggWait,
-    SpinTradeMainSeq_SyncEnd,
-    SpinTradeMainSeq_SyncEndWait,
-    SpinTradeMainSeq_EndWait,
-    SpinTradeMainSeq_FadeOut,
-    SpinTradeMainSeq_FadeOutWait,
-    SpinTradeMainSeq_End,
+static const SpinTradeMainSequenceFunction sSpinTradeMainSequenceFuncs[] = {
+    SpinTradeMainSequence_Init,
+    SpinTradeMainSequence_FadeInWait,
+    SpinTradeMainSequence_ParentWaitChildren,
+    SpinTradeMainSequence_ParentSendJoinSignal,
+    SpinTradeMainSequence_ParentWaitJoin,
+    SpinTradeMainSequence_ParentSendPlayerCount,
+    SpinTradeMainSequence_ParentSendPositions,
+    SpinTradeMainSequence_ParentSendStartSignal,
+    SpinTradeMainSequence_ChildSendJoin,
+    SpinTradeMainSequence_ChildWaitStartSignal,
+    SpinTradeMainSequence_SyncStart,
+    SpinTradeMainSequence_SyncStartWait,
+    SpinTradeMainSequence_SendPartyIndex,
+    SpinTradeMainSequence_SendParty,
+    SpinTradeMainSequence_WaitParties,
+    SpinTradeMainSequence_WaitEggCheck,
+    SpinTradeMainSequence_GameInit,
+    SpinTradeMainSequence_EggFall,
+    SpinTradeMainSequence_EggFallWait,
+    SpinTradeMainSequence_CountdownBefore,
+    SpinTradeMainSequence_ParentSendCountdownSignal,
+    SpinTradeMainSequence_ChildWaitCountdownSignal,
+    SpinTradeMainSequence_SyncCountdown,
+    SpinTradeMainSequence_SyncCountdownWait,
+    SpinTradeMainSequence_CountdownStart,
+    SpinTradeMainSequence_CountdownWait,
+    SpinTradeMainSequence_GameStart,
+    SpinTradeMainSequence_Game,
+    SpinTradeMainSequence_GameEnd,
+    SpinTradeMainSequence_ParentAlignOwn,
+    SpinTradeMainSequence_ParentAlign,
+    SpinTradeMainSequence_SyncResult,
+    SpinTradeMainSequence_SyncResultWait,
+    SpinTradeMainSequence_ParentSendResult,
+    SpinTradeMainSequence_ChildWaitResult,
+    SpinTradeMainSequence_ResultNames,
+    SpinTradeMainSequence_ResultNamesWait,
+    SpinTradeMainSequence_ResultMessageWait,
+    SpinTradeMainSequence_Bonus,
+    SpinTradeMainSequence_BonusWait,
+    SpinTradeMainSequence_BagFullBefore,
+    SpinTradeMainSequence_BagFullWait,
+    SpinTradeMainSequence_SyncSave,
+    SpinTradeMainSequence_SyncSaveWait,
+    SpinTradeMainSequence_Save,
+    SpinTradeMainSequence_BadEgg,
+    SpinTradeMainSequence_BadEggWait,
+    SpinTradeMainSequence_SyncEnd,
+    SpinTradeMainSequence_SyncEndWait,
+    SpinTradeMainSequence_EndWait,
+    SpinTradeMainSequence_FadeOut,
+    SpinTradeMainSequence_FadeOutWait,
+    SpinTradeMainSequence_End,
 };
 
 BOOL SpinTradeMain_Init(GameProc *proc, u32 *state, void *param, void *work) {
@@ -989,9 +989,9 @@ BOOL SpinTradeMain_Main(GameProc *proc, u32 *state, void *param, void *work) {
     int result;
 
     do {
-        result = sSpinTradeMainSeqFuncs[g2m->seq](g2m);
-    } while (result == SEQ_RESULT_CONTINUE);
-    if (result == SEQ_RESULT_END) {
+        result = sSpinTradeMainSequenceFuncs[g2m->seq](g2m);
+    } while (result == SEQUENCE_RESULT_CONTINUE);
+    if (result == SEQUENCE_RESULT_END) {
         return TRUE;
     }
 
@@ -1011,69 +1011,69 @@ static void SpinTradeMain_ClearReceived(SpinTradeMainWork *g2m) {
     g2m->gameDataReceived = FALSE;
 }
 
-static int SpinTradeMainSeq_Init(SpinTradeMainWork *g2m) {
-    SpinTradeMain_PrintMsg(g2m, SpinTrade_Text_PleaseStandBy);
-    g2m->seq = SEQ_FADE_IN_WAIT;
-    return SEQ_RESULT_WAIT;
+static int SpinTradeMainSequence_Init(SpinTradeMainWork *g2m) {
+    SpinTradeMain_PrintMessage(g2m, SpinTrade_Text_PleaseStandBy);
+    g2m->seq = SEQUENCE_FADE_IN_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_FadeInWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_FadeInWait(SpinTradeMainWork *g2m) {
     if (GFL_WipeIsFinished()) {
         if (NetSystem_GetNetId() == 0) {
-            g2m->seq = SEQ_PARENT_WAIT_CHILDREN;
+            g2m->seq = SEQUENCE_PARENT_WAIT_CHILDREN;
         } else {
-            g2m->seq = SEQ_CHILD_SEND_JOIN;
+            g2m->seq = SEQUENCE_CHILD_SEND_JOIN;
         }
         g2m->waitIcon = WaitIcon_Create(g2m->tcbManager, g2m->msg.msgWindow, 15, 16, HEAPID_SPIN_TRADE);
-        return SEQ_RESULT_CONTINUE;
+        return SEQUENCE_RESULT_CONTINUE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ParentWaitChildren(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentWaitChildren(SpinTradeMainWork *g2m) {
     if (SpinTradeMain_HaveChildrenJoined(g2m)) {
-        g2m->seq = SEQ_PARENT_SEND_JOIN_SIGNAL;
-        return SEQ_RESULT_CONTINUE;
+        g2m->seq = SEQUENCE_PARENT_SEND_JOIN_SIGNAL;
+        return SEQUENCE_RESULT_CONTINUE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ParentSendJoinSignal(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentSendJoinSignal(SpinTradeMainWork *g2m) {
     u16 signal = SPIN_TRADE_MAIN_SIGNAL_JOIN;
 
-    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_MAIN_SIGNAL, &signal, sizeof(signal)) == TRUE) {
-        g2m->seq = SEQ_PARENT_WAIT_JOIN;
-        return SEQ_RESULT_CONTINUE;
+    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_MAIN_SIGNAL, &signal, sizeof(signal)) == TRUE) {
+        g2m->seq = SEQUENCE_PARENT_WAIT_JOIN;
+        return SEQUENCE_RESULT_CONTINUE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 static UnionApp *SpinTradeMain_GetUnionApp(SpinTradeMainWork *g2m) {
     return g2m->g2p->param->app;
 }
 
-static int SpinTradeMainSeq_ParentWaitJoin(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentWaitJoin(SpinTradeMainWork *g2m) {
     int count = SpinTradeMain_CountChildren(g2m) + 1;
 
     if (count != UnionApp_CountJoined(SpinTradeMain_GetUnionApp(g2m))) {
-        return SEQ_RESULT_WAIT;
+        return SEQUENCE_RESULT_WAIT;
     }
-    g2m->seq = SEQ_PARENT_SEND_PLAYER_COUNT;
-    return SEQ_RESULT_CONTINUE;
+    g2m->seq = SEQUENCE_PARENT_SEND_PLAYER_COUNT;
+    return SEQUENCE_RESULT_CONTINUE;
 }
 
-static int SpinTradeMainSeq_ParentSendPlayerCount(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentSendPlayerCount(SpinTradeMainWork *g2m) {
     g2m->playerCount = SpinTradeMain_CountChildren(g2m) + 1;
-    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_PLAYER_COUNT, &g2m->playerCount, sizeof(g2m->playerCount)) ==
-        TRUE) {
+    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_PLAYER_COUNT, &g2m->playerCount,
+                           sizeof(g2m->playerCount)) == TRUE) {
         g2m->sendCount = 0;
-        g2m->seq = SEQ_PARENT_SEND_POSITIONS;
+        g2m->seq = SEQUENCE_PARENT_SEND_POSITIONS;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 // Sends a member's position a frame, the parent's first
-static int SpinTradeMainSeq_ParentSendPositions(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentSendPositions(SpinTradeMainWork *g2m) {
     SpinTradePositionData data;
     int i;
     int count;
@@ -1081,10 +1081,10 @@ static int SpinTradeMainSeq_ParentSendPositions(SpinTradeMainWork *g2m) {
     if (g2m->sendCount == 0) {
         data.netId = 0;
         data.position = 0;
-        if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_POSITION, &data, sizeof(data)) == TRUE) {
+        if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_POSITION, &data, sizeof(data)) == TRUE) {
             g2m->sendCount++;
         }
-        return SEQ_RESULT_WAIT;
+        return SEQUENCE_RESULT_WAIT;
     }
 
     for (i = 1, count = 1; i < SPIN_TRADE_MEMBER_MAX; i++) {
@@ -1092,7 +1092,7 @@ static int SpinTradeMainSeq_ParentSendPositions(SpinTradeMainWork *g2m) {
             if (count >= g2m->sendCount) {
                 data.netId = i;
                 data.position = g2m->sendCount;
-                if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_POSITION, &data, sizeof(data)) == TRUE) {
+                if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_POSITION, &data, sizeof(data)) == TRUE) {
                     g2m->sendCount++;
                 }
                 break;
@@ -1101,103 +1101,104 @@ static int SpinTradeMainSeq_ParentSendPositions(SpinTradeMainWork *g2m) {
         }
     }
     if (g2m->sendCount >= g2m->playerCount) {
-        g2m->seq = SEQ_PARENT_SEND_START_SIGNAL;
+        g2m->seq = SEQUENCE_PARENT_SEND_START_SIGNAL;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ParentSendStartSignal(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentSendStartSignal(SpinTradeMainWork *g2m) {
     u16 signal = SPIN_TRADE_MAIN_SIGNAL_START;
 
-    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_MAIN_SIGNAL, &signal, sizeof(signal)) == TRUE) {
-        g2m->seq = SEQ_SYNC_START;
+    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_MAIN_SIGNAL, &signal, sizeof(signal)) == TRUE) {
+        g2m->seq = SEQUENCE_SYNC_START;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ChildSendJoin(SpinTradeMainWork *g2m) {
-    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_MAIN_JOIN, NULL, 0) == TRUE) {
-        g2m->seq = SEQ_CHILD_WAIT_START_SIGNAL;
+static int SpinTradeMainSequence_ChildSendJoin(SpinTradeMainWork *g2m) {
+    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_MAIN_JOIN, NULL, 0) == TRUE) {
+        g2m->seq = SEQUENCE_CHILD_WAIT_START_SIGNAL;
         g2m->waitCount = 0;
-        return SEQ_RESULT_WAIT;
+        return SEQUENCE_RESULT_WAIT;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ChildWaitStartSignal(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ChildWaitStartSignal(SpinTradeMainWork *g2m) {
     if (SpinTradeMain_HasSignal(g2m, SPIN_TRADE_MAIN_SIGNAL_START) == TRUE) {
         g2m->playerCount = SpinTradeMain_CountChildren(g2m) + 1;
-        g2m->seq = SEQ_SYNC_START;
+        g2m->seq = SEQUENCE_SYNC_START;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncStart(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncStart(SpinTradeMainWork *g2m) {
     NetHandle *handle = NetHandle_GetOwn();
 
     WaitIcon_Free(g2m->waitIcon);
     g2m->waitIcon = NULL;
     NetHandle_SendTimingPair(handle, SPIN_TRADE_SYNC_START, SPIN_TRADE_SYNC_CLASS);
-    g2m->seq = SEQ_SYNC_START_WAIT;
-    return SEQ_RESULT_WAIT;
+    g2m->seq = SEQUENCE_SYNC_START_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncStartWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncStartWait(SpinTradeMainWork *g2m) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), SPIN_TRADE_SYNC_START, SPIN_TRADE_SYNC_CLASS)) {
-        g2m->seq = SEQ_SEND_PARTY_INDEX;
+        g2m->seq = SEQUENCE_SEND_PARTY_INDEX;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SendPartyIndex(SpinTradeMainWork *g2m) {
-    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_PARTY_INDEX, &g2m->g2p->partyIndex,
+static int SpinTradeMainSequence_SendPartyIndex(SpinTradeMainWork *g2m) {
+    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_PARTY_INDEX, &g2m->g2p->partyIndex,
                            sizeof(g2m->g2p->partyIndex))) {
-        g2m->seq = SEQ_SEND_PARTY;
+        g2m->seq = SEQUENCE_SEND_PARTY;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SendParty(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SendParty(SpinTradeMainWork *g2m) {
     NetHandle *handle = NetHandle_GetOwn();
     u32 joined = UnionApp_GetJoined(SpinTradeMain_GetUnionApp(g2m));
 
-    if (GFL_NetSendCommandToBits(handle, (u8)joined, SPIN_TRADE_NET_CMD_BLOCK, SPIN_TRADE_COMM_BLOCK_SIZE, g2m->party,
-                                 TRUE, TRUE, TRUE)) {
-        g2m->seq = SEQ_WAIT_PARTIES;
+    if (GFL_NetSendCommandToBits(handle, (u8)joined, SPIN_TRADE_NET_COMMAND_BLOCK, SPIN_TRADE_COMM_BLOCK_SIZE,
+                                 g2m->party, TRUE, TRUE, TRUE)) {
+        g2m->seq = SEQUENCE_WAIT_PARTIES;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 // Once every party has arrived, tells the others whether one of them has a bad Egg
-static int SpinTradeMainSeq_WaitParties(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_WaitParties(SpinTradeMainWork *g2m) {
     if (g2m->playerCount == SpinTradeMain_CountParties(g2m)) {
         if (SpinTradeMain_AnyPartyHasBadEgg(g2m) == TRUE) {
-            SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_BAD_EGG_REPORT, NULL, 0);
-            g2m->seq = SEQ_BAD_EGG;
+            SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_BAD_EGG_REPORT, NULL, 0);
+            g2m->seq = SEQUENCE_BAD_EGG;
         } else {
-            SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_EGG_CHECK_OK, NULL, 0);
-            g2m->seq = SEQ_WAIT_EGG_CHECK;
+            SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_EGG_CHECK_OK, NULL, 0);
+            g2m->seq = SEQUENCE_WAIT_EGG_CHECK;
         }
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_WaitEggCheck(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_WaitEggCheck(SpinTradeMainWork *g2m) {
     if (SpinTradeMain_IsBadEggFound(g2m) == TRUE) {
-        g2m->seq = SEQ_BAD_EGG;
+        g2m->seq = SEQUENCE_BAD_EGG;
     } else if (g2m->playerCount == SpinTradeMain_CountEggChecks(g2m)) {
-        g2m->seq = SEQ_GAME_INIT;
+        g2m->seq = SEQUENCE_GAME_INIT;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_GameInit(SpinTradeMainWork *g2m) {
-    SpinTradeEggFallSeqWork *seqWork = SpinTradeMain_InitSeqWork(g2m, sizeof(SpinTradeEggFallSeqWork));
+static int SpinTradeMainSequence_GameInit(SpinTradeMainWork *g2m) {
+    SpinTradeEggFallSequenceWork *sequenceWork =
+        SpinTradeMain_InitSequenceWork(g2m, sizeof(SpinTradeEggFallSequenceWork));
     int i;
 
-    seqWork->position = g2m->position;
-    seqWork->playerCount = g2m->playerCount;
-    seqWork->angle = sPositionAngles[seqWork->playerCount][g2m->position];
+    sequenceWork->position = g2m->position;
+    sequenceWork->playerCount = g2m->playerCount;
+    sequenceWork->angle = sPositionAngles[sequenceWork->playerCount][g2m->position];
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         if (SpinTradeMain_IsMember(g2m, i)) {
             g2m->members[i] = UnionApp_GetMember(SpinTradeMain_GetUnionApp(g2m), i);
@@ -1205,43 +1206,43 @@ static int SpinTradeMainSeq_GameInit(SpinTradeMainWork *g2m) {
         }
     }
     SpinTradeMain_AddMetTrainers(g2m);
-    g2m->disc.baseAngle = seqWork->angle << FX32_SHIFT;
-    g2m->seq = SEQ_EGG_FALL;
+    g2m->disc.baseAngle = sequenceWork->angle << FX32_SHIFT;
+    g2m->seq = SEQUENCE_EGG_FALL;
     GFL_SndBGMPlay(SEQ_BGM_GURUGURU, 0xffff);
     g2m->g2p->param->started = TRUE;
-    SpinTradeMain_ClearMsg(g2m);
-    return SEQ_RESULT_CONTINUE;
+    SpinTradeMain_ClearMessage(g2m);
+    return SEQUENCE_RESULT_CONTINUE;
 }
 
 // Drops an Egg every 15 frames, the player's own first
-static int SpinTradeMainSeq_EggFall(SpinTradeMainWork *g2m) {
-    SpinTradeEggFallSeqWork *seqWork;
+static int SpinTradeMainSequence_EggFall(SpinTradeMainWork *g2m) {
+    SpinTradeEggFallSequenceWork *sequenceWork;
     int angle;
     int netId;
 
     g2m->wait--;
     if (g2m->wait > 0) {
-        return SEQ_RESULT_WAIT;
+        return SEQUENCE_RESULT_WAIT;
     }
 
     g2m->wait = 15;
-    seqWork = SpinTradeMain_GetSeqWork(g2m);
-    angle = sEggAngles[seqWork->playerCount][seqWork->position];
-    netId = g2m->positions[seqWork->position].netId;
-    g2m->gameData.eggAngles[seqWork->position] = angle;
-    SpinTradeMain_AddEgg(g2m, netId, seqWork->position, seqWork->count, angle, seqWork->angle,
-                         &g2m->objects.eggs[seqWork->position]);
-    seqWork->position++;
-    seqWork->position %= seqWork->playerCount;
-    seqWork->count++;
-    if (seqWork->count == seqWork->playerCount) {
+    sequenceWork = SpinTradeMain_GetSequenceWork(g2m);
+    angle = sEggAngles[sequenceWork->playerCount][sequenceWork->position];
+    netId = g2m->positions[sequenceWork->position].netId;
+    g2m->gameData.eggAngles[sequenceWork->position] = angle;
+    SpinTradeMain_AddEgg(g2m, netId, sequenceWork->position, sequenceWork->count, angle, sequenceWork->angle,
+                         &g2m->objects.eggs[sequenceWork->position]);
+    sequenceWork->position++;
+    sequenceWork->position %= sequenceWork->playerCount;
+    sequenceWork->count++;
+    if (sequenceWork->count == sequenceWork->playerCount) {
         g2m->wait = 0;
-        g2m->seq = SEQ_EGG_FALL_WAIT;
+        g2m->seq = SEQUENCE_EGG_FALL_WAIT;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_EggFallWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_EggFallWait(SpinTradeMainWork *g2m) {
     SpinTradeObjects *objects = &g2m->objects;
     int i = 0;
     int landed = 0;
@@ -1254,32 +1255,32 @@ static int SpinTradeMainSeq_EggFallWait(SpinTradeMainWork *g2m) {
         i++;
     } while (i < count);
     if (landed == count) {
-        g2m->seq = SEQ_COUNTDOWN_BEFORE;
-        return SEQ_RESULT_CONTINUE;
+        g2m->seq = SEQUENCE_COUNTDOWN_BEFORE;
+        return SEQUENCE_RESULT_CONTINUE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_CountdownBefore(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_CountdownBefore(SpinTradeMainWork *g2m) {
     g2m->wait++;
     if (g2m->wait > 30) {
         g2m->wait = 0;
         if (NetSystem_GetNetId() == 0) {
-            g2m->seq = SEQ_PARENT_SEND_COUNTDOWN_SIGNAL;
+            g2m->seq = SEQUENCE_PARENT_SEND_COUNTDOWN_SIGNAL;
         } else {
-            g2m->seq = SEQ_CHILD_WAIT_COUNTDOWN_SIGNAL;
+            g2m->seq = SEQUENCE_CHILD_WAIT_COUNTDOWN_SIGNAL;
         }
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ParentSendCountdownSignal(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentSendCountdownSignal(SpinTradeMainWork *g2m) {
     u16 signal = SPIN_TRADE_MAIN_SIGNAL_COUNTDOWN;
 
-    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_MAIN_SIGNAL, &signal, sizeof(signal)) == TRUE) {
-        g2m->seq = SEQ_SYNC_COUNTDOWN;
+    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_MAIN_SIGNAL, &signal, sizeof(signal)) == TRUE) {
+        g2m->seq = SEQUENCE_SYNC_COUNTDOWN;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 // Records the other members as trainers the player has met
@@ -1294,57 +1295,57 @@ static void SpinTradeMain_AddMetTrainers(SpinTradeMainWork *g2m) {
     }
 }
 
-static int SpinTradeMainSeq_ChildWaitCountdownSignal(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ChildWaitCountdownSignal(SpinTradeMainWork *g2m) {
     if (SpinTradeMain_HasSignal(g2m, SPIN_TRADE_MAIN_SIGNAL_COUNTDOWN) == TRUE) {
-        g2m->seq = SEQ_SYNC_COUNTDOWN;
-        return SEQ_RESULT_CONTINUE;
+        g2m->seq = SEQUENCE_SYNC_COUNTDOWN;
+        return SEQUENCE_RESULT_CONTINUE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncCountdown(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncCountdown(SpinTradeMainWork *g2m) {
     NetHandle_SendTimingPair(NetHandle_GetOwn(), SPIN_TRADE_SYNC_COUNTDOWN, SPIN_TRADE_SYNC_CLASS);
-    g2m->seq = SEQ_SYNC_COUNTDOWN_WAIT;
-    return SEQ_RESULT_WAIT;
+    g2m->seq = SEQUENCE_SYNC_COUNTDOWN_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncCountdownWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncCountdownWait(SpinTradeMainWork *g2m) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), SPIN_TRADE_SYNC_COUNTDOWN, SPIN_TRADE_SYNC_CLASS)) {
-        g2m->seq = SEQ_COUNTDOWN_START;
+        g2m->seq = SEQUENCE_COUNTDOWN_START;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_CountdownStart(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_CountdownStart(SpinTradeMainWork *g2m) {
     SpinTradeMain_StartSubFade(g2m, TRUE);
     SpinTradeMain_StartCountdown(g2m);
-    g2m->seq = SEQ_COUNTDOWN_WAIT;
-    return SEQ_RESULT_WAIT;
+    g2m->seq = SEQUENCE_COUNTDOWN_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_CountdownWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_CountdownWait(SpinTradeMainWork *g2m) {
     int i;
 
     g2m->wait++;
     if (g2m->wait < 95) {
-        return SEQ_RESULT_WAIT;
+        return SEQUENCE_RESULT_WAIT;
     }
 
     for (i = 0; i < g2m->playerCount; i++) {
         SpinTradeMain_ClearName(g2m, i);
     }
     g2m->wait = 0;
-    g2m->seq = SEQ_GAME_START;
-    return SEQ_RESULT_WAIT;
+    g2m->seq = SEQUENCE_GAME_START;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_GameStart(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_GameStart(SpinTradeMainWork *g2m) {
     NetSystem_GetNetId();
-    g2m->seq = SEQ_GAME;
-    return SEQ_RESULT_WAIT;
+    g2m->seq = SEQUENCE_GAME;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_Game(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_Game(SpinTradeMainWork *g2m) {
     SpinTradeGameData data;
     int i;
     BOOL timeUp = SpinTradeMain_CountGameFrame(g2m);
@@ -1355,8 +1356,8 @@ static int SpinTradeMainSeq_Game(SpinTradeMainWork *g2m) {
         g2m->timeUp = TRUE;
     }
     if (g2m->gameData.timeUp == TRUE) {
-        g2m->seq = SEQ_GAME_END;
-        return SEQ_RESULT_CONTINUE;
+        g2m->seq = SEQUENCE_GAME_END;
+        return SEQUENCE_RESULT_CONTINUE;
     }
 
     if (timeUp == FALSE) {
@@ -1370,7 +1371,7 @@ static int SpinTradeMainSeq_Game(SpinTradeMainWork *g2m) {
             SpinTradeMain_PushButton(g2m);
         }
         if (g2m->buttonSend != 0) {
-            if (SpinTradeComm_Send(g2m->g2p->g2c, SPIN_TRADE_NET_CMD_BUTTON, &g2m->buttonSend, 1) == TRUE) {
+            if (SpinTradeComm_Send(g2m->g2p->g2c, SPIN_TRADE_NET_COMMAND_BUTTON, &g2m->buttonSend, 1) == TRUE) {
                 g2m->buttonSend = 0;
             }
         }
@@ -1398,7 +1399,7 @@ static int SpinTradeMainSeq_Game(SpinTradeMainWork *g2m) {
         for (i = 0; i < g2m->playerCount; i++) {
             data.eggAngles[i] = g2m->objects.eggs[i].angle / FX32_ONE;
         }
-        SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_GAME_DATA, &data, sizeof(data));
+        SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_GAME_DATA, &data, sizeof(data));
     }
     if (NetSystem_GetNetId() == 0) {
         fx32 speed = g2m->disc.speed;
@@ -1410,37 +1411,37 @@ static int SpinTradeMainSeq_Game(SpinTradeMainWork *g2m) {
             SpinTradeMain_Turn(g2m, speed);
         }
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_GameEnd(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_GameEnd(SpinTradeMainWork *g2m) {
     SpinTradeMain_StartSubFade(g2m, FALSE);
     g2m->frontEgg = SpinTradeMain_FindFrontEgg(g2m);
     if (NetSystem_GetNetId() == 0) {
         if (g2m->frontEgg->netId == NetSystem_GetNetId()) {
-            g2m->seq = SEQ_PARENT_ALIGN_OWN;
+            g2m->seq = SEQUENCE_PARENT_ALIGN_OWN;
         } else {
-            g2m->seq = SEQ_PARENT_ALIGN;
+            g2m->seq = SEQUENCE_PARENT_ALIGN;
         }
     } else {
-        g2m->seq = SEQ_SYNC_RESULT;
+        g2m->seq = SEQUENCE_SYNC_RESULT;
     }
     GFL_SndSEPlay(SEQ_SE_SYS_55);
-    return SEQ_RESULT_CONTINUE;
+    return SEQUENCE_RESULT_CONTINUE;
 }
 
 // The parent never takes its own Egg: the disc turns on until another is in front
-static int SpinTradeMainSeq_ParentAlignOwn(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentAlignOwn(SpinTradeMainWork *g2m) {
     SpinTradeMain_ParentTurn(g2m, FX32_CONST(4));
     g2m->frontEgg = SpinTradeMain_FindFrontEgg(g2m);
     if (g2m->frontEgg->netId != NetSystem_GetNetId()) {
-        g2m->seq = SEQ_PARENT_ALIGN;
+        g2m->seq = SEQUENCE_PARENT_ALIGN;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 // Turns the disc until the front Egg is at the parent's position
-static int SpinTradeMainSeq_ParentAlign(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentAlign(SpinTradeMainWork *g2m) {
     int position = g2m->position;
     int count = g2m->playerCount;
     fx32 angle;
@@ -1464,29 +1465,29 @@ static int SpinTradeMainSeq_ParentAlign(SpinTradeMainWork *g2m) {
     SpinTradeMain_ParentTurn(g2m, speed);
     SpinTradeMain_AddAngle(&angle, speed);
     if (angle / FX32_ONE == target / FX32_ONE) {
-        g2m->seq = SEQ_SYNC_RESULT;
+        g2m->seq = SEQUENCE_SYNC_RESULT;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncResult(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncResult(SpinTradeMainWork *g2m) {
     NetHandle_SendTimingPair(NetHandle_GetOwn(), SPIN_TRADE_SYNC_RESULT, SPIN_TRADE_SYNC_CLASS);
-    g2m->seq = SEQ_SYNC_RESULT_WAIT;
-    return SEQ_RESULT_WAIT;
+    g2m->seq = SEQUENCE_SYNC_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncResultWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncResultWait(SpinTradeMainWork *g2m) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), SPIN_TRADE_SYNC_RESULT, SPIN_TRADE_SYNC_CLASS)) {
         if (NetSystem_GetNetId() == 0) {
-            g2m->seq = SEQ_PARENT_SEND_RESULT;
+            g2m->seq = SEQUENCE_PARENT_SEND_RESULT;
         } else {
-            g2m->seq = SEQ_CHILD_WAIT_RESULT;
+            g2m->seq = SEQUENCE_CHILD_WAIT_RESULT;
         }
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ParentSendResult(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ParentSendResult(SpinTradeMainWork *g2m) {
     SpinTradeResultData data;
     int i;
 
@@ -1501,13 +1502,13 @@ static int SpinTradeMainSeq_ParentSendResult(SpinTradeMainWork *g2m) {
         }
     }
     data.bonusBits = g2m->bonusBits;
-    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_RESULT, &data, sizeof(data)) == TRUE) {
-        g2m->seq = SEQ_RESULT_NAMES;
+    if (SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_RESULT, &data, sizeof(data)) == TRUE) {
+        g2m->seq = SEQUENCE_RESULT_NAMES;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ChildWaitResult(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ChildWaitResult(SpinTradeMainWork *g2m) {
     if (g2m->resultReceived == TRUE) {
         int i;
         SpinTradeResultData *result = &g2m->result;
@@ -1524,13 +1525,13 @@ static int SpinTradeMainSeq_ChildWaitResult(SpinTradeMainWork *g2m) {
         SpinTradeMain_UpdateDisc(g2m);
         SpinTradeMain_UpdateObjects(g2m);
         g2m->frontEgg = SpinTradeMain_FindFrontEgg(g2m);
-        g2m->seq = SEQ_RESULT_NAMES;
+        g2m->seq = SEQUENCE_RESULT_NAMES;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 // Shows the names of the Eggs' owners where the Eggs stopped
-static int SpinTradeMainSeq_ResultNames(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ResultNames(SpinTradeMainWork *g2m) {
     int i;
     int position = g2m->frontEgg->position;
 
@@ -1542,40 +1543,40 @@ static int SpinTradeMainSeq_ResultNames(SpinTradeMainWork *g2m) {
         position = (position + 1) % g2m->playerCount;
     }
     g2m->wait = 0;
-    g2m->seq = SEQ_RESULT_NAMES_WAIT;
-    return SEQ_RESULT_WAIT;
+    g2m->seq = SEQUENCE_RESULT_NAMES_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ResultNamesWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ResultNamesWait(SpinTradeMainWork *g2m) {
     int i;
 
     g2m->wait++;
     if (g2m->wait < 120) {
-        return SEQ_RESULT_WAIT;
+        return SEQUENCE_RESULT_WAIT;
     }
 
     g2m->wait = 0;
     for (i = 0; i < g2m->playerCount; i++) {
         SpinTradeMain_ClearName(g2m, i);
     }
-    SpinTradeMain_PrintEggMsg(g2m, SpinTrade_Text_ReceivedSEgg, g2m->members[g2m->frontEgg->netId]);
+    SpinTradeMain_PrintEggMessage(g2m, SpinTrade_Text_ReceivedSEgg, g2m->members[g2m->frontEgg->netId]);
     SpinTradeMain_PlayME(SEQ_ME_ITEM);
-    g2m->seq = SEQ_RESULT_MESSAGE_WAIT;
-    return SEQ_RESULT_WAIT;
+    g2m->seq = SEQUENCE_RESULT_MESSAGE_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_ResultMessageWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_ResultMessageWait(SpinTradeMainWork *g2m) {
     if (g2m->wait < 120) {
         g2m->wait++;
     } else if (!SpinTradeMain_IsMEPlaying()) {
         g2m->wait = 0;
-        g2m->seq = SEQ_BONUS;
+        g2m->seq = SEQUENCE_BONUS;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 // Gives the player a Berry if the Egg they got stopped on a bonus area
-static int SpinTradeMainSeq_Bonus(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_Bonus(SpinTradeMainWork *g2m) {
     int count;
     u32 item;
     u32 last;
@@ -1584,8 +1585,8 @@ static int SpinTradeMainSeq_Bonus(SpinTradeMainWork *g2m) {
 
     SpinTradeMain_StartBonuses(g2m);
     if (!(g2m->bonusBits & (1 << g2m->frontEgg->netId))) {
-        g2m->seq = SEQ_SYNC_SAVE;
-        return SEQ_RESULT_WAIT;
+        g2m->seq = SEQUENCE_SYNC_SAVE;
+        return SEQUENCE_RESULT_WAIT;
     }
 
     count = g2m->playerCount;
@@ -1598,71 +1599,71 @@ static int SpinTradeMainSeq_Bonus(SpinTradeMainWork *g2m) {
     } else if (item > last) {
         item = last;
     }
-    SpinTradeMain_PrintItemMsg(g2m, SpinTrade_Text_LandedBonusAreaReceived, item);
+    SpinTradeMain_PrintItemMessage(g2m, SpinTrade_Text_LandedBonusAreaReceived, item);
     added = BagSave_AddItem(GameData_GetBag(g2m->g2p->param->gameData), item, 1, HEAPID_SPIN_TRADE);
     SpinTradeMain_PlayME(SEQ_ME_ITEM);
     if (added == TRUE) {
-        g2m->seq = SEQ_BONUS_WAIT;
+        g2m->seq = SEQUENCE_BONUS_WAIT;
     } else {
-        g2m->seq = SEQ_BAG_FULL_BEFORE;
+        g2m->seq = SEQUENCE_BAG_FULL_BEFORE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_BonusWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_BonusWait(SpinTradeMainWork *g2m) {
     if (g2m->wait < 180) {
         g2m->wait++;
     }
     if (!SpinTradeMain_IsMEPlaying()) {
         g2m->wait = 0;
-        g2m->seq = SEQ_SYNC_SAVE;
+        g2m->seq = SEQUENCE_SYNC_SAVE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_BagFullBefore(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_BagFullBefore(SpinTradeMainWork *g2m) {
     if (g2m->wait < 180) {
         g2m->wait++;
     } else if (!SpinTradeMain_IsMEPlaying()) {
         g2m->wait = 0;
-        g2m->seq = SEQ_BAG_FULL_WAIT;
-        SpinTradeMain_PrintMsg(g2m, SpinTrade_Text_OhNoBagFull);
+        g2m->seq = SEQUENCE_BAG_FULL_WAIT;
+        SpinTradeMain_PrintMessage(g2m, SpinTrade_Text_OhNoBagFull);
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_BagFullWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_BagFullWait(SpinTradeMainWork *g2m) {
     if (g2m->wait < 180) {
         g2m->wait++;
     } else {
         g2m->wait = 0;
-        g2m->seq = SEQ_SYNC_SAVE;
+        g2m->seq = SEQUENCE_SYNC_SAVE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncSave(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncSave(SpinTradeMainWork *g2m) {
     NetHandle *handle = NetHandle_GetOwn();
 
     RecordAddOne(g2m->g2p->param->records, 90);
-    SpinTradeMain_PrintMsg(g2m, SpinTrade_Text_SavingDontTurnOff);
+    SpinTradeMain_PrintMessage(g2m, SpinTrade_Text_SavingDontTurnOff);
     NetHandle_SendTimingPair(handle, SPIN_TRADE_SYNC_SAVE, SPIN_TRADE_SYNC_CLASS);
-    g2m->seq = SEQ_SYNC_SAVE_WAIT;
+    g2m->seq = SEQUENCE_SYNC_SAVE_WAIT;
     GCTX_HIDBlockSoftReset(8);
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncSaveWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncSaveWait(SpinTradeMainWork *g2m) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), SPIN_TRADE_SYNC_SAVE, SPIN_TRADE_SYNC_CLASS)) {
         SpinTradeMain_TradeEgg(g2m, g2m->frontEgg->netId);
         g2m->netSave = NetSave_Create(HEAPID_SPIN_TRADE, g2m->g2p->param->gameData);
         g2m->waitIcon = WaitIcon_Create(g2m->tcbManager, g2m->msg.msgWindow, 15, 16, HEAPID_SPIN_TRADE);
-        g2m->seq = SEQ_SAVE;
+        g2m->seq = SEQUENCE_SAVE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_Save(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_Save(SpinTradeMainWork *g2m) {
     BOOL done = NetSave_Update(g2m->netSave);
 
     if (GFL_NetErrCheck()) {
@@ -1670,54 +1671,54 @@ static int SpinTradeMainSeq_Save(SpinTradeMainWork *g2m) {
         GFL_NetErrShow(1);
         Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
         Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);
-        return SEQ_RESULT_WAIT;
+        return SEQUENCE_RESULT_WAIT;
     }
     if (done) {
         WaitIcon_Free(g2m->waitIcon);
         g2m->waitIcon = NULL;
         NetSave_Free(g2m->netSave);
-        g2m->seq = SEQ_SYNC_END;
+        g2m->seq = SEQUENCE_SYNC_END;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_BadEgg(SpinTradeMainWork *g2m) {
-    SpinTradeMain_PrintMsg(g2m, SpinTrade_Text_ThereEggCantTraded);
-    g2m->seq = SEQ_BAD_EGG_WAIT;
-    return SEQ_RESULT_WAIT;
+static int SpinTradeMainSequence_BadEgg(SpinTradeMainWork *g2m) {
+    SpinTradeMain_PrintMessage(g2m, SpinTrade_Text_ThereEggCantTraded);
+    g2m->seq = SEQUENCE_BAD_EGG_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_BadEggWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_BadEggWait(SpinTradeMainWork *g2m) {
     g2m->wait++;
     if (g2m->wait >= 180) {
         g2m->wait = 0;
-        g2m->seq = SEQ_SYNC_END;
-        return SEQ_RESULT_CONTINUE;
+        g2m->seq = SEQUENCE_SYNC_END;
+        return SEQUENCE_RESULT_CONTINUE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncEnd(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncEnd(SpinTradeMainWork *g2m) {
     NetHandle *handle = NetHandle_GetOwn();
 
     if (!g2m->error) {
         NetHandle_SendTimingPair(handle, SPIN_TRADE_SYNC_END, SPIN_TRADE_SYNC_CLASS);
     }
-    SpinTradeMain_PrintMsg(g2m, SpinTrade_Text_CommunicatingPleaseStandBy_2);
-    g2m->seq = SEQ_SYNC_END_WAIT;
-    return SEQ_RESULT_WAIT;
+    SpinTradeMain_PrintMessage(g2m, SpinTrade_Text_CommunicatingPleaseStandBy_2);
+    g2m->seq = SEQUENCE_SYNC_END_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_SyncEndWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_SyncEndWait(SpinTradeMainWork *g2m) {
     NetHandle *handle = NetHandle_GetOwn();
 
     if (!g2m->error) {
         if (NetHandle_IsTimingPairRecv(handle, SPIN_TRADE_SYNC_END, SPIN_TRADE_SYNC_CLASS)) {
             g2m->waitIcon = WaitIcon_Create(g2m->tcbManager, g2m->msg.msgWindow, 15, 16, HEAPID_SPIN_TRADE);
             GFL_NetSetDisconnectError(FALSE);
-            NetCommand_RemoveTable(SPIN_TRADE_NET_CMD_BASE);
+            NetCommand_RemoveTable(SPIN_TRADE_NET_COMMAND_BASE);
             UnionApp_RequestStart(SpinTradeMain_GetUnionApp(g2m));
-            g2m->seq = SEQ_END_WAIT;
+            g2m->seq = SEQUENCE_END_WAIT;
         }
     } else {
         g2m->wait++;
@@ -1726,38 +1727,38 @@ static int SpinTradeMainSeq_SyncEndWait(SpinTradeMainWork *g2m) {
             if (g2m->g2c->unk3C == 0) {
                 GflNet_SetAutoExit(0);
             }
-            g2m->seq = SEQ_END_WAIT;
+            g2m->seq = SEQUENCE_END_WAIT;
         }
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_EndWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_EndWait(SpinTradeMainWork *g2m) {
     if (UnionApp_IsStarted(SpinTradeMain_GetUnionApp(g2m))) {
         WaitIcon_Free(g2m->waitIcon);
         g2m->waitIcon = NULL;
-        g2m->seq = SEQ_FADE_OUT;
-        return SEQ_RESULT_CONTINUE;
+        g2m->seq = SEQUENCE_FADE_OUT;
+        return SEQUENCE_RESULT_CONTINUE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_FadeOut(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_FadeOut(SpinTradeMainWork *g2m) {
     GFL_WipeSet(WIPE_MODE_SUB_FIRST, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 8, 1, HEAPID_SPIN_TRADE);
-    g2m->seq = SEQ_FADE_OUT_WAIT;
-    return SEQ_RESULT_WAIT;
+    g2m->seq = SEQUENCE_FADE_OUT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_FadeOutWait(SpinTradeMainWork *g2m) {
+static int SpinTradeMainSequence_FadeOutWait(SpinTradeMainWork *g2m) {
     if (GFL_WipeIsFinished()) {
         g2m->seq = SEQ_END;
-        return SEQ_RESULT_CONTINUE;
+        return SEQUENCE_RESULT_CONTINUE;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
-static int SpinTradeMainSeq_End(SpinTradeMainWork *g2m) {
-    return SEQ_RESULT_END;
+static int SpinTradeMainSequence_End(SpinTradeMainWork *g2m) {
+    return SEQUENCE_RESULT_END;
 }
 
 static void SpinTradeMain_VBlank(TCB *tcb, void *data) {
@@ -1773,17 +1774,17 @@ static void SpinTradeMain_InitGraphics(SpinTradeMainWork *g2m) {
     SpinTradeMain_Init3D(g2m);
     SpinTradeMain_InitBGs(g2m);
     SpinTradeMain_InitFade(g2m);
-    SpinTradeMain_InitClAct(g2m);
+    SpinTradeMain_InitCellActor(g2m);
     SpinTradeMain_LoadBGs(g2m);
-    SpinTradeMain_InitMsg(g2m);
-    SpinTradeMain_LoadClActResources(g2m);
+    SpinTradeMain_InitMessage(g2m);
+    SpinTradeMain_LoadCellActorResources(g2m);
     SpinTradeMain_ShowBGs(g2m);
 }
 
 static void SpinTradeMain_FreeGraphics(SpinTradeMainWork *g2m) {
     SpinTradeMain_HideBGs(g2m);
-    SpinTradeMain_FreeClAct(g2m);
-    SpinTradeMain_FreeMsg(g2m);
+    SpinTradeMain_FreeCellActor(g2m);
+    SpinTradeMain_FreeMessage(g2m);
     SpinTradeMain_FreeBGs(g2m);
     SpinTradeMain_FreeFade(g2m);
     SpinTradeMain_FreeCamera(g2m);
@@ -1808,7 +1809,7 @@ static void SpinTradeMain_Draw(SpinTradeMainWork *g2m) {
     ClActSys_Draw();
 
     PrintQueue_Main(g2m->msg.queue);
-    PrintWindow_Flush(&g2m->msg.msgPrint, g2m->msg.queue);
+    PrintWindow_Flush(&g2m->msg.messagePrint, g2m->msg.queue);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         PrintWindow_Flush(&g2m->msg.namePrints[i], g2m->msg.queue);
     }
@@ -2090,12 +2091,12 @@ static void SpinTradeMain_SetSubFade(SpinTradeMainWork *g2m, int evy) {
     PaletteFade_BlendPalettes(g2m->fade, 1, 0xffff, evy, GX_RGB(0, 0, 0));
 }
 
-static void SpinTradeMain_InitClAct(SpinTradeMainWork *g2m) {
+static void SpinTradeMain_InitCellActor(SpinTradeMainWork *g2m) {
     ClActSys_Create(&gClActSysSetupSplitScreens, &sSpinTradeVRAMConfig, HEAPID_SPIN_TRADE);
     g2m->clactUnit = ClActUnit_Create(30, 1, HEAPID_SPIN_TRADE);
 }
 
-static void SpinTradeMain_LoadClActResources(SpinTradeMainWork *g2m) {
+static void SpinTradeMain_LoadCellActorResources(SpinTradeMainWork *g2m) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_SPIN_TRADE_OBJ, HEAPID_SPIN_TRADE);
 
     g2m->chars = ClActSys_LoadChars(arc, 6, FALSE, 0, HEAPID_SPIN_TRADE);
@@ -2105,7 +2106,7 @@ static void SpinTradeMain_LoadClActResources(SpinTradeMainWork *g2m) {
     GFL_NetSetIconScreen(TRUE, HEAPID_SPIN_TRADE);
 }
 
-static void SpinTradeMain_FreeClAct(SpinTradeMainWork *g2m) {
+static void SpinTradeMain_FreeCellActor(SpinTradeMainWork *g2m) {
     ClActSys_FreeChars(g2m->chars);
     ClActSys_FreePltt(g2m->palette);
     ClActSys_FreeCellAnims(g2m->cellAnims);
@@ -2113,8 +2114,8 @@ static void SpinTradeMain_FreeClAct(SpinTradeMainWork *g2m) {
     ClActSys_Delete();
 }
 
-static void SpinTradeMain_InitMsg(SpinTradeMainWork *g2m) {
-    SpinTradeMsgWork *msg = &g2m->msg;
+static void SpinTradeMain_InitMessage(SpinTradeMainWork *g2m) {
+    SpinTradeMessageWork *msg = &g2m->msg;
     int i;
 
     LoadSysMsgBox(1, 1, 15, 0, HEAPID_SPIN_TRADE);
@@ -2128,13 +2129,13 @@ static void SpinTradeMain_InitMsg(SpinTradeMainWork *g2m) {
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         g2m->names[i] = GFL_StrBufCreate(8, HEAPID_SPIN_TRADE);
     }
-    PrintWindow_Init(&msg->msgPrint, msg->msgWindow);
+    PrintWindow_Init(&msg->messagePrint, msg->msgWindow);
     msg->queue = PrintQueue_CreateDefault(HEAPID_SPIN_TRADE);
     SpinTradeMain_CreateNameWindows(g2m, g2m->g2p->memberCount);
 }
 
-static void SpinTradeMain_FreeMsg(SpinTradeMainWork *g2m) {
-    SpinTradeMsgWork *msg = &g2m->msg;
+static void SpinTradeMain_FreeMessage(SpinTradeMainWork *g2m) {
+    SpinTradeMessageWork *msg = &g2m->msg;
     int i;
 
     BmpWin_ClearScreenNow(msg->msgWindow);
@@ -2150,21 +2151,21 @@ static void SpinTradeMain_FreeMsg(SpinTradeMainWork *g2m) {
     BmpWin_FreeAllocator();
 }
 
-static void SpinTradeMain_PrintMsg(SpinTradeMainWork *g2m, u32 messageId) {
-    SpinTradeMsgWork *msg = &g2m->msg;
+static void SpinTradeMain_PrintMessage(SpinTradeMainWork *g2m, u32 messageId) {
+    SpinTradeMessageWork *msg = &g2m->msg;
     BmpWin *window = msg->msgWindow;
 
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     BmpWin_DrawFrame(window, 2, 1, 14);
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     GFL_MsgDataLoadStrbuf(msg->msgData, messageId, msg->stringBuffer);
-    PrintWindow_Print(&msg->msgPrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
+    PrintWindow_Print(&msg->messagePrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
     BmpWin_Transfer(window);
 }
 
 // Prints a message with the player's name and another member's
-static void SpinTradeMain_PrintEggMsg(SpinTradeMainWork *g2m, u32 messageId, UnionAppMember *member) {
-    SpinTradeMsgWork *msg = &g2m->msg;
+static void SpinTradeMain_PrintEggMessage(SpinTradeMainWork *g2m, u32 messageId, UnionAppMember *member) {
+    SpinTradeMessageWork *msg = &g2m->msg;
     BmpWin *window = msg->msgWindow;
     UnionApp *app = SpinTradeMain_GetUnionApp(g2m);
     StrBuf *stringBuffer;
@@ -2177,12 +2178,12 @@ static void SpinTradeMain_PrintEggMsg(SpinTradeMainWork *g2m, u32 messageId, Uni
     GFL_StrBufFree(stringBuffer);
     BmpWin_DrawFrame(window, 2, 1, 14);
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
-    PrintWindow_Print(&msg->msgPrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
+    PrintWindow_Print(&msg->messagePrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
     BmpWin_Transfer(window);
 }
 
-static void SpinTradeMain_PrintItemMsg(SpinTradeMainWork *g2m, u32 messageId, u32 item) {
-    SpinTradeMsgWork *msg = &g2m->msg;
+static void SpinTradeMain_PrintItemMessage(SpinTradeMainWork *g2m, u32 messageId, u32 item) {
+    SpinTradeMessageWork *msg = &g2m->msg;
     BmpWin *window = msg->msgWindow;
     StrBuf *stringBuffer;
 
@@ -2193,11 +2194,11 @@ static void SpinTradeMain_PrintItemMsg(SpinTradeMainWork *g2m, u32 messageId, u3
     GFL_StrBufFree(stringBuffer);
     BmpWin_DrawFrame(window, 2, 1, 14);
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
-    PrintWindow_Print(&msg->msgPrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
+    PrintWindow_Print(&msg->messagePrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
     BmpWin_Transfer(window);
 }
 
-static void SpinTradeMain_ClearMsg(SpinTradeMainWork *g2m) {
+static void SpinTradeMain_ClearMessage(SpinTradeMainWork *g2m) {
     BmpWin *window = g2m->msg.msgWindow;
 
     BmpWin_ClearFrame(window, 0);
@@ -2207,7 +2208,7 @@ static void SpinTradeMain_ClearMsg(SpinTradeMainWork *g2m) {
 
 static void SpinTradeMain_CreateNameWindows(SpinTradeMainWork *g2m, int count) {
     int i;
-    SpinTradeMsgWork *msg = &g2m->msg;
+    SpinTradeMessageWork *msg = &g2m->msg;
     const SpinTradeNameWindowData *data = sNameWindows[count];
 
     msg->nameWindowCount = count;
@@ -2220,7 +2221,7 @@ static void SpinTradeMain_CreateNameWindows(SpinTradeMainWork *g2m, int count) {
 
 static void SpinTradeMain_FreeNameWindows(SpinTradeMainWork *g2m) {
     int i;
-    SpinTradeMsgWork *msg = &g2m->msg;
+    SpinTradeMessageWork *msg = &g2m->msg;
 
     for (i = 0; i < msg->nameWindowCount; i++) {
         BmpWin_ClearScreenNow(msg->nameWindows[i]);
@@ -2229,7 +2230,7 @@ static void SpinTradeMain_FreeNameWindows(SpinTradeMainWork *g2m) {
 }
 
 static void SpinTradeMain_PrintNameColor(SpinTradeMainWork *g2m, StrBuf *name, int index, u32 color) {
-    SpinTradeMsgWork *msg = &g2m->msg;
+    SpinTradeMessageWork *msg = &g2m->msg;
     BmpWin *window = msg->nameWindows[index];
 
     BmpWin_DrawFrame(window, 2, 1, 14);
@@ -2279,7 +2280,7 @@ static void SpinTradeMain_InitDisc(SpinTradeMainWork *g2m) {
     disc->rotY = 0;
     disc->rotZ = 0;
     VEC_Set(&disc->pos, 0, FX32_CONST(-36), 0);
-    disc->drawPos = disc->pos;
+    disc->drawPosition = disc->pos;
 }
 
 static void SpinTradeMain_FreeDisc(SpinTradeMainWork *g2m) {
@@ -2293,9 +2294,9 @@ static void SpinTradeMain_UpdateDisc(SpinTradeMainWork *g2m) {
     SpinTradeMain_AddAngle(&angle, disc->baseAngle);
     SpinTradeMain_AddAngle(&angle, disc->angleOffset);
     disc->rotY = (360 - angle / FX32_ONE) % 360;
-    disc->drawPos.x = disc->pos.x + disc->offset.x + disc->shake.x;
-    disc->drawPos.y = disc->pos.y + disc->offset.y + disc->shake.y;
-    disc->drawPos.z = disc->pos.z + disc->offset.z + disc->shake.z;
+    disc->drawPosition.x = disc->pos.x + disc->offset.x + disc->shake.x;
+    disc->drawPosition.y = disc->pos.y + disc->offset.y + disc->shake.y;
+    disc->drawPosition.z = disc->pos.z + disc->offset.z + disc->shake.z;
 }
 
 static void SpinTradeMain_DrawDisc(SpinTradeMainWork *g2m) {
@@ -2303,7 +2304,7 @@ static void SpinTradeMain_DrawDisc(SpinTradeMainWork *g2m) {
     G3DActor *actor = GFL_G3DMgrGetActor(g2m->g3dManager, disc->scene);
     SRTMatrix srt;
 
-    VEC_Set(&srt.translation, disc->drawPos.x, disc->drawPos.y, disc->drawPos.z);
+    VEC_Set(&srt.translation, disc->drawPosition.x, disc->drawPosition.y, disc->drawPosition.z);
     VEC_Set(&srt.scale, disc->scale.x, disc->scale.y, disc->scale.z);
     MAT3_RotationEulerZYX(disc->rotX, DEG_TO_IDX(1) * disc->rotY, disc->rotZ, &srt.rotation);
     GFL_G3DSysDrawObj(actor, &srt);
@@ -2600,8 +2601,8 @@ static void SpinTradeEggFallTask_Main(TCB *tcb, void *data) {
 
     do {
         result = sEggFallFuncs[task->seq](task);
-    } while (result == SEQ_RESULT_CONTINUE);
-    if (result == SEQ_RESULT_END) {
+    } while (result == SEQUENCE_RESULT_CONTINUE);
+    if (result == SEQUENCE_RESULT_END) {
         task->egg->landed = TRUE;
         GFL_HeapFree(task);
         GFL_TCBRemove(tcb);
@@ -2617,8 +2618,8 @@ static int SpinTradeEggFallTask_Init(SpinTradeEggFallTask *task) {
     egg->offset.y = FX32_CONST(192);
     SpinTradeMain_ShowEgg(task->g2m, egg);
     task->speed = FX32_CONST(8);
-    task->seq = SPIN_TRADE_EGG_FALL_SEQ_FALL;
-    return SEQ_RESULT_WAIT;
+    task->seq = SPIN_TRADE_EGG_FALL_SEQUENCE_FALL;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 static int SpinTradeEggFallTask_Fall(SpinTradeEggFallTask *task) {
@@ -2631,9 +2632,9 @@ static int SpinTradeEggFallTask_Fall(SpinTradeEggFallTask *task) {
     }
     if (egg->offset.y <= FX32_CONST(32)) {
         egg->offset.y = FX32_CONST(32);
-        task->seq = SPIN_TRADE_EGG_FALL_SEQ_LAND;
+        task->seq = SPIN_TRADE_EGG_FALL_SEQUENCE_LAND;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 // Slows the Egg down onto the disc, and shows its owner's name
@@ -2650,9 +2651,9 @@ static int SpinTradeEggFallTask_Land(SpinTradeEggFallTask *task) {
     if (egg->offset.y <= 0) {
         egg->offset.y = 0;
         SpinTradeMain_PrintName(task->g2m, task->g2m->names[egg->netId], egg->index, egg->netId);
-        return SEQ_RESULT_END;
+        return SEQUENCE_RESULT_END;
     }
-    return SEQ_RESULT_WAIT;
+    return SEQUENCE_RESULT_WAIT;
 }
 
 // An Egg's jump, up and down over 15 frames each
@@ -2660,12 +2661,12 @@ static void SpinTradeEggJumpTask_Update(SpinTradeMainWork *g2m, SpinTradeEggJump
     SpinTradeEgg *egg = task->egg;
 
     switch (task->seq) {
-    case SPIN_TRADE_EGG_JUMP_SEQ_INIT:
+    case SPIN_TRADE_EGG_JUMP_SEQUENCE_INIT:
         SpinTradeMain_StartEggSpin(g2m, egg);
         task->speed = FX32_CONST(4);
         task->accel = -0x444;
         task->seq++;
-    case SPIN_TRADE_EGG_JUMP_SEQ_JUMP:
+    case SPIN_TRADE_EGG_JUMP_SEQUENCE_JUMP:
         egg->jumpY += task->speed;
         task->speed += task->accel;
         task->frame++;
@@ -2748,11 +2749,11 @@ static void SpinTradeEggSpinTask_Update(SpinTradeEggSpinTask *task) {
     SpinTradeEgg *egg = task->egg;
 
     switch (task->seq) {
-    case SPIN_TRADE_EGG_SPIN_SEQ_INIT:
+    case SPIN_TRADE_EGG_SPIN_SEQUENCE_INIT:
         task->speed = FX32_CONST(24);
         egg->rotation.y = 0;
         task->seq++;
-    case SPIN_TRADE_EGG_SPIN_SEQ_SPIN:
+    case SPIN_TRADE_EGG_SPIN_SEQUENCE_SPIN:
         SpinTradeMain_AddAngle(&egg->rotation.y, task->speed);
         if (egg->rotation.y < FX32_CONST(4)) {
             task->speed = (u32)task->speed >> 1;
@@ -2795,7 +2796,7 @@ static void SpinTradeMain_StartEggSpin(SpinTradeMainWork *g2m, SpinTradeEgg *egg
     task = tasks;
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++, task++) {
         if (task->active == TRUE && task->egg == egg) {
-            task->seq = SPIN_TRADE_EGG_SPIN_SEQ_INIT;
+            task->seq = SPIN_TRADE_EGG_SPIN_SEQUENCE_INIT;
             return;
         }
     }
@@ -2817,13 +2818,13 @@ static void SpinTradeEggShakeTask_Update(SpinTradeEggShakeTask *task) {
     fx32 rotation;
 
     switch (task->seq) {
-    case SPIN_TRADE_EGG_SHAKE_SEQ_INIT:
+    case SPIN_TRADE_EGG_SHAKE_SEQUENCE_INIT:
         egg->rotation.z = 0;
         task->angle = 0;
         task->amplitude = FX32_CONST(30);
         task->speed = FX32_CONST(20);
         task->seq++;
-    case SPIN_TRADE_EGG_SHAKE_SEQ_SHAKE:
+    case SPIN_TRADE_EGG_SHAKE_SEQUENCE_SHAKE:
         rotation = task->amplitude / FX32_ONE * GFL_MathSinDeg(task->angle / FX32_ONE);
         egg->rotation.z = 0;
         SpinTradeMain_AddAngle(&egg->rotation.z, rotation);
@@ -2889,19 +2890,19 @@ static void SpinTradeDiscBumpTask_Update(SpinTradeMainWork *g2m, SpinTradeDiscBu
     SpinTradeDisc *disc = &g2m->disc;
 
     switch (task->seq) {
-    case SPIN_TRADE_DISC_BUMP_SEQ_IDLE:
+    case SPIN_TRADE_DISC_BUMP_SEQUENCE_IDLE:
         break;
-    case SPIN_TRADE_DISC_BUMP_SEQ_START:
+    case SPIN_TRADE_DISC_BUMP_SEQUENCE_START:
         task->shake = FX32_CONST(4);
         task->count = 0;
         task->seq++;
-    case SPIN_TRADE_DISC_BUMP_SEQ_SINK:
+    case SPIN_TRADE_DISC_BUMP_SEQUENCE_SINK:
         disc->offset.y -= FX32_ONE;
         if (disc->offset.y <= FX32_CONST(-8)) {
             task->seq++;
         }
         break;
-    case SPIN_TRADE_DISC_BUMP_SEQ_RISE:
+    case SPIN_TRADE_DISC_BUMP_SEQUENCE_RISE:
         disc->offset.y += FX32_CONST(2);
         if (disc->offset.y >= 0) {
             disc->offset.y = 0;
@@ -2911,7 +2912,7 @@ static void SpinTradeDiscBumpTask_Update(SpinTradeMainWork *g2m, SpinTradeDiscBu
             GFL_SndSEPlay(SEQ_SE_DANSA);
         }
         break;
-    case SPIN_TRADE_DISC_BUMP_SEQ_SHAKE:
+    case SPIN_TRADE_DISC_BUMP_SEQUENCE_SHAKE:
         disc->shake.y = task->shake;
         task->shake = -task->shake;
         task->count++;
@@ -2924,11 +2925,11 @@ static void SpinTradeDiscBumpTask_Update(SpinTradeMainWork *g2m, SpinTradeDiscBu
             }
         }
         break;
-    case SPIN_TRADE_DISC_BUMP_SEQ_WAIT_EGGS:
+    case SPIN_TRADE_DISC_BUMP_SEQUENCE_WAIT_EGGS:
         if (!SpinTradeMain_IsEggJumping(g2m)) {
             task->active = FALSE;
             task->jumping = FALSE;
-            task->seq = SPIN_TRADE_DISC_BUMP_SEQ_IDLE;
+            task->seq = SPIN_TRADE_DISC_BUMP_SEQUENCE_IDLE;
             GFL_SndSEPlay(SEQ_SE_SYS_83);
         }
         break;
@@ -2954,7 +2955,7 @@ static void SpinTradeMain_StartDiscBump(SpinTradeMainWork *g2m) {
     SpinTradeDiscBumpTask *task = &g2m->bumpTask;
 
     task->active = TRUE;
-    task->seq = SPIN_TRADE_DISC_BUMP_SEQ_START;
+    task->seq = SPIN_TRADE_DISC_BUMP_SEQUENCE_START;
 }
 
 static BOOL SpinTradeMain_AreEggsJumping(SpinTradeMainWork *g2m) {
@@ -2970,7 +2971,7 @@ static void SpinTradeCountdownTask_Main(TCB *tcb, void *data) {
     SpinTradeCountdownTask *task = data;
 
     switch (task->seq) {
-    case SPIN_TRADE_COUNTDOWN_SEQ_PLAY:
+    case SPIN_TRADE_COUNTDOWN_SEQUENCE_PLAY:
         if (task->count < 4) {
             u32 se[] = { SEQ_SE_SYS_52, SEQ_SE_SYS_52, SEQ_SE_SYS_52, SEQ_SE_SYS_53 };
 
@@ -2986,7 +2987,7 @@ static void SpinTradeCountdownTask_Main(TCB *tcb, void *data) {
             task->seq++;
         }
         break;
-    case SPIN_TRADE_COUNTDOWN_SEQ_DELETE:
+    case SPIN_TRADE_COUNTDOWN_SEQUENCE_DELETE:
         ClActor_Delete(task->actor);
         GFL_HeapFree(task);
         GFL_TCBRemove(tcb);
@@ -3016,14 +3017,14 @@ static void SpinTradeMain_StartCountdown(SpinTradeMainWork *g2m) {
 // The button's push on the touch screen
 static void SpinTradeButtonTask_Update(SpinTradeMainWork *g2m, SpinTradeButtonTask *task) {
     switch (task->seq) {
-    case SPIN_TRADE_BUTTON_SEQ_IDLE:
+    case SPIN_TRADE_BUTTON_SEQUENCE_IDLE:
         break;
-    case SPIN_TRADE_BUTTON_SEQ_START:
+    case SPIN_TRADE_BUTTON_SEQUENCE_START:
         SpinTradeMain_ShowButtonHalf(g2m);
         GFL_SndSEPlay(SEQ_SE_SYS_54);
         task->frame = 0;
         task->seq++;
-    case SPIN_TRADE_BUTTON_SEQ_HALF_PRESS:
+    case SPIN_TRADE_BUTTON_SEQUENCE_HALF_PRESS:
         task->frame++;
         if (task->frame >= 2) {
             task->frame = 0;
@@ -3031,7 +3032,7 @@ static void SpinTradeButtonTask_Update(SpinTradeMainWork *g2m, SpinTradeButtonTa
             SpinTradeMain_ShowButtonPushed(g2m);
         }
         break;
-    case SPIN_TRADE_BUTTON_SEQ_PRESSED:
+    case SPIN_TRADE_BUTTON_SEQUENCE_PRESSED:
         task->frame++;
         if (task->frame >= 4) {
             SpinTradeMain_ShowButtonHalf(g2m);
@@ -3039,12 +3040,12 @@ static void SpinTradeButtonTask_Update(SpinTradeMainWork *g2m, SpinTradeButtonTa
             task->seq++;
         }
         break;
-    case SPIN_TRADE_BUTTON_SEQ_HALF_RELEASE:
+    case SPIN_TRADE_BUTTON_SEQUENCE_HALF_RELEASE:
         task->frame++;
         if (task->frame >= 2) {
             SpinTradeMain_ShowButton(g2m);
             task->active = FALSE;
-            task->seq = SPIN_TRADE_BUTTON_SEQ_IDLE;
+            task->seq = SPIN_TRADE_BUTTON_SEQUENCE_IDLE;
         }
         break;
     }
@@ -3073,15 +3074,15 @@ static void SpinTradeMain_PushButton(SpinTradeMainWork *g2m) {
     SpinTradeButtonTask *task = &g2m->buttonTask;
 
     task->active = TRUE;
-    task->seq = SPIN_TRADE_BUTTON_SEQ_START;
+    task->seq = SPIN_TRADE_BUTTON_SEQUENCE_START;
 }
 
 // An Egg hops on its bonus area, with a rest between the hops
 static void SpinTradeBonusTask_Update(SpinTradeMainWork *g2m, SpinTradeBonusTask *task) {
     switch (task->seq) {
-    case SPIN_TRADE_BONUS_SEQ_IDLE:
+    case SPIN_TRADE_BONUS_SEQUENCE_IDLE:
         break;
-    case SPIN_TRADE_BONUS_SEQ_HOP:
+    case SPIN_TRADE_BONUS_SEQUENCE_HOP:
         task->egg->offset.y = sBonusHopHeights[task->frame] << FX32_SHIFT;
         task->frame++;
         if (task->frame >= (int)NELEMS(sBonusHopHeights)) {
@@ -3089,11 +3090,11 @@ static void SpinTradeBonusTask_Update(SpinTradeMainWork *g2m, SpinTradeBonusTask
             task->seq++;
         }
         break;
-    case SPIN_TRADE_BONUS_SEQ_WAIT:
+    case SPIN_TRADE_BONUS_SEQUENCE_WAIT:
         task->wait++;
         if (task->wait >= 15) {
             task->wait = 0;
-            task->seq = SPIN_TRADE_BONUS_SEQ_HOP;
+            task->seq = SPIN_TRADE_BONUS_SEQUENCE_HOP;
         }
         break;
     }
@@ -3121,7 +3122,7 @@ static void SpinTradeMain_FreeBonus(SpinTradeMainWork *g2m) {
 static void SpinTradeMain_StartBonus(SpinTradeMainWork *g2m, SpinTradeEgg *egg) {
     SpinTradeBonusTask *task = &g2m->bonusTasks[egg->netId];
 
-    task->seq = SPIN_TRADE_BONUS_SEQ_HOP;
+    task->seq = SPIN_TRADE_BONUS_SEQUENCE_HOP;
     task->egg = egg;
 }
 
@@ -3224,13 +3225,13 @@ void SpinTradeMain_OnGameData(SpinTradeMainWork *g2m, const SpinTradeGameData *d
     g2m->gameData = *data;
 }
 
-static void *SpinTradeMain_InitSeqWork(SpinTradeMainWork *g2m, u32 size) {
-    MI_CpuFill8(g2m->seqWork, 0, sizeof(g2m->seqWork));
-    return g2m->seqWork;
+static void *SpinTradeMain_InitSequenceWork(SpinTradeMainWork *g2m, u32 size) {
+    MI_CpuFill8(g2m->sequenceWork, 0, sizeof(g2m->sequenceWork));
+    return g2m->sequenceWork;
 }
 
-static void *SpinTradeMain_GetSeqWork(SpinTradeMainWork *g2m) {
-    return g2m->seqWork;
+static void *SpinTradeMain_GetSequenceWork(SpinTradeMainWork *g2m) {
+    return g2m->sequenceWork;
 }
 
 static BOOL SpinTradeMain_HasSignal(SpinTradeMainWork *g2m, u32 signal) {
@@ -3426,6 +3427,6 @@ static void SpinTradeMain_ParentTurn(SpinTradeMainWork *g2m, fx32 angle) {
         for (i = 0; i < g2m->playerCount; i++) {
             data.eggAngles[i] = g2m->objects.eggs[i].angle / FX32_ONE;
         }
-        SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_CMD_GAME_DATA, &data, sizeof(data));
+        SpinTradeComm_Send(g2m->g2c, SPIN_TRADE_NET_COMMAND_GAME_DATA, &data, sizeof(data));
     }
 }

@@ -110,20 +110,20 @@ enum {
 
 // The steps of the fade tasks, of the message task and of the task that pauses the save
 enum {
-    FADE_SEQ_START,
-    FADE_SEQ_WAIT,
-    FADE_SEQ_END,
+    FADE_SEQUENCE_START,
+    FADE_SEQUENCE_WAIT,
+    FADE_SEQUENCE_END,
 };
 
 enum {
-    TALK_SEQ_PRINT,
-    TALK_SEQ_WAIT,
-    TALK_SEQ_END,
+    TALK_SEQUENCE_PRINT,
+    TALK_SEQUENCE_WAIT,
+    TALK_SEQUENCE_END,
 };
 
 enum {
-    PAUSE_SEQ_START,
-    PAUSE_SEQ_WAIT,
+    PAUSE_SEQUENCE_START,
+    PAUSE_SEQUENCE_WAIT,
 };
 
 // The characters that a Game Sync ID is made of
@@ -184,7 +184,7 @@ enum {
 typedef struct {
     int x;
     int y;
-} KeyPos;
+} KeyPosition;
 
 // A rectangle in tiles
 typedef struct {
@@ -197,7 +197,7 @@ typedef struct {
 typedef struct {
     u32 x;
     u32 y;
-} TouchPos;
+} TouchPosition;
 
 typedef struct NameEntryObjs {
     u32 palette;
@@ -244,9 +244,9 @@ typedef struct NameBox {
 typedef struct KeyLayout {
     NameInputKeyboard *keyboard;
     u8 memory[13];
-    BOOL (*getRect)(const KeyPos *pos, KeyRect *rect);
-    void (*move)(KeyPos *pos, const KeyPos *delta, u8 *memory);
-    int (*getKind)(const KeyPos *pos, KeyPos *cell);
+    BOOL (*getRect)(const KeyPosition *pos, KeyRect *rect);
+    void (*move)(KeyPosition *pos, const KeyPosition *delta, u8 *memory);
+    int (*getKind)(const KeyPosition *pos, KeyPosition *cell);
     u16 width;
     u16 height;
 } KeyLayout;
@@ -261,13 +261,13 @@ typedef struct KeyPrint {
 typedef struct KeyInput {
     int button;
     BOOL moved;
-    KeyPos pos;
+    KeyPosition pos;
 } KeyInput;
 
 typedef struct Keyboard {
     KeyLayout layout;
     KeyHighlight highlight;
-    KeyPos pos;
+    KeyPosition pos;
     BmpWin *window;
     u32 state;
     u32 result;
@@ -306,13 +306,13 @@ typedef struct NameEntryMessage {
 typedef struct NameEntryTalk NameEntryTalk;
 typedef struct NameEntryWork NameEntryWork;
 typedef struct NameEntryTask NameEntryTask;
-typedef void (*NameEntryTaskFunc)(NameEntryTask *task, u32 *state, NameEntryWork *work);
+typedef void (*NameEntryTaskFunction)(NameEntryTask *task, u32 *state, NameEntryWork *work);
 
 // The message that is printed a letter at a time before the screen closes
 struct NameEntryTalk {
     PrintStream *stream;
     TCBExManager *tcbManager;
-    NameEntryTaskFunc next;
+    NameEntryTaskFunction next;
     u16 waitFrames;
     u16 frame;
 };
@@ -339,7 +339,7 @@ typedef struct NameEntryIcon {
 
 // The screen's task, a state machine that runs a function a frame until it chooses the next
 struct NameEntryTask {
-    NameEntryTaskFunc func;
+    NameEntryTaskFunction func;
     BOOL done;
     u32 state;
     NameEntryWork *work;
@@ -409,20 +409,20 @@ static void KeyLayout_Init(KeyLayout *layout, u32 type, u32 index, const NameInp
                            HeapID heapId);
 static void KeyLayout_SetKeyboard(KeyLayout *layout, u32 index, const NameInputKeyboardSet *keyboards);
 static void KeyLayout_Clear(KeyLayout *layout);
-static int KeyLayout_GetChar(KeyLayout *layout, const KeyPos *pos, u16 *c);
-static BOOL KeyLayout_FindAtTouch(const KeyLayout *layout, const TouchPos *touch, KeyPos *found);
-static void KeyLayout_Move(KeyLayout *layout, KeyPos *pos, const KeyPos *delta);
+static int KeyLayout_GetChar(KeyLayout *layout, const KeyPosition *pos, u16 *c);
+static BOOL KeyLayout_FindAtTouch(const KeyLayout *layout, const TouchPosition *touch, KeyPosition *found);
+static void KeyLayout_Move(KeyLayout *layout, KeyPosition *pos, const KeyPosition *delta);
 static void KeyLayout_PrintKeys(KeyLayout *layout, KeyPrint *print, PrintQueue *queue, Font *font, u16 heapId);
-static BOOL KeyLayout_GetRect(const KeyLayout *layout, const KeyPos *pos, KeyRect *rect);
-static BOOL KeyLayout_FindKind(const KeyLayout *layout, int kind, KeyPos *found);
-static void KeyLayout_ConvertPos(KeyPos *pos, u32 from, u32 to);
-static BOOL AlphaLayout_GetRect(const KeyPos *pos, KeyRect *rect);
-static BOOL QwertyLayout_GetRect(const KeyPos *pos, KeyRect *rect);
-static void AlphaLayout_Move(KeyPos *pos, const KeyPos *delta, u8 *memory);
-static void QwertyLayout_Move(KeyPos *pos, const KeyPos *delta, u8 *memory);
-static int AlphaLayout_GetKindDefault(const KeyPos *pos, KeyPos *cell);
-static int AlphaLayout_GetKind(const KeyPos *pos, KeyPos *cell);
-static int QwertyLayout_GetKind(const KeyPos *pos, KeyPos *cell);
+static BOOL KeyLayout_GetRect(const KeyLayout *layout, const KeyPosition *pos, KeyRect *rect);
+static BOOL KeyLayout_FindKind(const KeyLayout *layout, int kind, KeyPosition *found);
+static void KeyLayout_ConvertPosition(KeyPosition *pos, u32 from, u32 to);
+static BOOL AlphaLayout_GetRect(const KeyPosition *pos, KeyRect *rect);
+static BOOL QwertyLayout_GetRect(const KeyPosition *pos, KeyRect *rect);
+static void AlphaLayout_Move(KeyPosition *pos, const KeyPosition *delta, u8 *memory);
+static void QwertyLayout_Move(KeyPosition *pos, const KeyPosition *delta, u8 *memory);
+static int AlphaLayout_GetKindDefault(const KeyPosition *pos, KeyPosition *cell);
+static int AlphaLayout_GetKind(const KeyPosition *pos, KeyPosition *cell);
+static int QwertyLayout_GetKind(const KeyPosition *pos, KeyPosition *cell);
 static void Keyboard_Init(Keyboard *kb, u32 type, Font *font, PrintQueue *queue, NameInputKeyboardSet *keyboards,
                           NameEntryObjs *objs, HeapID heapId);
 static void Keyboard_Free(Keyboard *kb);
@@ -468,17 +468,17 @@ static u32 NameEntry_GetIconType(u32 mode, u32 species);
 static void NameEntryObjs_ShowSelectors(NameEntryObjs *objs, BOOL show);
 static int NameEntryObjs_UpdateSelectors(NameEntryObjs *objs);
 static StrBuf *NameEntry_LoadPresetName(NameEntryParam *param, u32 which, HeapID heapId);
-static BOOL NameEntry_PointInRect(const KeyRect *rect, const TouchPos *touch);
+static BOOL NameEntry_PointInRect(const KeyRect *rect, const TouchPosition *touch);
 static StrBuf *NameEntry_GetPresetName(NameEntryWork *work, u32 mode, HeapID heapId);
 static void NameEntry_CheckChanged(NameEntryWork *work);
 static BOOL NameEntry_IsNameAcceptable(NameEntryWork *work);
 static BOOL NameEntry_IsGameSyncIdValid(NameEntryWork *work);
 static void NameEntry_UpperCaseName(StrBuf *name);
-static void NameEntryTask_Init(NameEntryTask *task, NameEntryWork *work, NameEntryTaskFunc func);
+static void NameEntryTask_Init(NameEntryTask *task, NameEntryWork *work, NameEntryTaskFunction func);
 static void NameEntryTask_Clear(NameEntryTask *task);
 static void NameEntryTask_Run(NameEntryTask *task);
 static BOOL NameEntryTask_IsDone(NameEntryTask *task);
-static void NameEntryTask_SetFunc(NameEntryTask *task, NameEntryTaskFunc func);
+static void NameEntryTask_SetFunction(NameEntryTask *task, NameEntryTaskFunction func);
 static void NameEntryTask_Finish(NameEntryTask *task);
 static void NameEntryTask_WaitDraw(NameEntryTask *task, u32 *state, NameEntryWork *work);
 static void NameEntryTask_FadeIn(NameEntryTask *task, u32 *state, NameEntryWork *work);
@@ -550,9 +550,9 @@ BOOL NameEntry_ProcInit(GameProc *proc, u32 *state, void *arg, void *unused) {
     work->msgData = GFL_MsgSysLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_NAME_INPUT);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_NAME_INPUT);
     work->graphic = NameInputGraphic_Create(GX_DISP_SELECT_SUB_MAIN, HEAPID_NAME_INPUT);
-    work->bmpOam = BmpOam_Init(HEAPID_NAME_INPUT, NameInputGraphic_GetClActUnit(work->graphic));
+    work->bmpOam = BmpOam_Init(HEAPID_NAME_INPUT, NameInputGraphic_GetCellActorUnit(work->graphic));
     NameEntry_LoadBgGraphics(&work->bgs, HEAPID_NAME_INPUT);
-    unit = NameInputGraphic_GetClActUnit(work->graphic);
+    unit = NameInputGraphic_GetCellActorUnit(work->graphic);
     NameEntryObjs_Init(&work->objs, unit, HEAPID_NAME_INPUT);
     species = param->gender;
     NameEntryIcon_Init(&work->icon, NameEntry_GetIconType(param->mode, species), species, param->sexAndForm, unit,
@@ -1317,8 +1317,8 @@ static void KeyLayout_Clear(KeyLayout *layout) {
 }
 
 // Returns what is at the position, and the character if it is one
-static int KeyLayout_GetChar(KeyLayout *layout, const KeyPos *pos, u16 *c) {
-    KeyPos cell;
+static int KeyLayout_GetChar(KeyLayout *layout, const KeyPosition *pos, u16 *c) {
+    KeyPosition cell;
     int kind = layout->getKind(pos, &cell);
 
     if (kind == KEY_KIND_CHAR || kind == KEY_KIND_DAKUTEN || kind == KEY_KIND_HANDAKUTEN) {
@@ -1333,8 +1333,8 @@ static int KeyLayout_GetChar(KeyLayout *layout, const KeyPos *pos, u16 *c) {
     return kind;
 }
 
-static BOOL KeyLayout_FindAtTouch(const KeyLayout *layout, const TouchPos *touch, KeyPos *found) {
-    KeyPos pos;
+static BOOL KeyLayout_FindAtTouch(const KeyLayout *layout, const TouchPosition *touch, KeyPosition *found) {
+    KeyPosition pos;
     KeyRect rect;
 
     pos.y = 0;
@@ -1358,14 +1358,14 @@ static BOOL KeyLayout_FindAtTouch(const KeyLayout *layout, const TouchPos *touch
     return FALSE;
 }
 
-static void KeyLayout_Move(KeyLayout *layout, KeyPos *pos, const KeyPos *delta) {
+static void KeyLayout_Move(KeyLayout *layout, KeyPosition *pos, const KeyPosition *delta) {
     layout->move(pos, delta, layout->memory);
 }
 
 // Prints the characters of the keys into the window
 static void KeyLayout_PrintKeys(KeyLayout *layout, KeyPrint *print, PrintQueue *queue, Font *font, u16 heapId) {
     StrBuf *buf = GFL_StrBufCreate(2, heapId);
-    KeyPos pos;
+    KeyPosition pos;
     KeyRect rect;
     u16 c;
     u16 str[2];
@@ -1398,13 +1398,13 @@ static void KeyLayout_PrintKeys(KeyLayout *layout, KeyPrint *print, PrintQueue *
     GFL_StrBufFree(buf);
 }
 
-static BOOL KeyLayout_GetRect(const KeyLayout *layout, const KeyPos *pos, KeyRect *rect) {
+static BOOL KeyLayout_GetRect(const KeyLayout *layout, const KeyPosition *pos, KeyRect *rect) {
     return layout->getRect(pos, rect);
 }
 
 // Finds the position of a kind of key
-static BOOL KeyLayout_FindKind(const KeyLayout *layout, int kind, KeyPos *found) {
-    KeyPos pos;
+static BOOL KeyLayout_FindKind(const KeyLayout *layout, int kind, KeyPosition *found) {
+    KeyPosition pos;
 
     for (pos.y = 0; pos.y <= layout->height; pos.y++) {
         for (pos.x = 0; pos.x <= layout->width; pos.x++) {
@@ -1418,13 +1418,13 @@ static BOOL KeyLayout_FindKind(const KeyLayout *layout, int kind, KeyPos *found)
 }
 
 // Moves the position to the key of the same kind in the other layout
-static void KeyLayout_ConvertPos(KeyPos *pos, u32 from, u32 to) {
-    int (*oldKind)(const KeyPos *pos, KeyPos *cell);
-    int (*newKind)(const KeyPos *pos, KeyPos *cell);
+static void KeyLayout_ConvertPosition(KeyPosition *pos, u32 from, u32 to) {
+    int (*oldKind)(const KeyPosition *pos, KeyPosition *cell);
+    int (*newKind)(const KeyPosition *pos, KeyPosition *cell);
     int width;
     int height;
     int kind;
-    KeyPos next;
+    KeyPosition next;
 
     if (from == KEYBOARD_TYPE_QWERTY) {
         oldKind = QwertyLayout_GetKind;
@@ -1448,8 +1448,8 @@ static void KeyLayout_ConvertPos(KeyPos *pos, u32 from, u32 to) {
     }
 }
 
-static BOOL AlphaLayout_GetRect(const KeyPos *pos, KeyRect *rect) {
-    KeyPos cell;
+static BOOL AlphaLayout_GetRect(const KeyPosition *pos, KeyRect *rect) {
+    KeyPosition cell;
 
     switch (AlphaLayout_GetKindDefault(pos, &cell)) {
     case KEY_KIND_CHAR:
@@ -1490,8 +1490,8 @@ static BOOL AlphaLayout_GetRect(const KeyPos *pos, KeyRect *rect) {
     return TRUE;
 }
 
-static BOOL QwertyLayout_GetRect(const KeyPos *pos, KeyRect *rect) {
-    KeyPos cell;
+static BOOL QwertyLayout_GetRect(const KeyPosition *pos, KeyRect *rect) {
+    KeyPosition cell;
 
     switch (QwertyLayout_GetKind(pos, &cell)) {
     case KEY_KIND_CHAR:
@@ -1563,7 +1563,7 @@ static BOOL QwertyLayout_GetRect(const KeyPos *pos, KeyRect *rect) {
     return TRUE;
 }
 
-static void AlphaLayout_Move(KeyPos *pos, const KeyPos *delta, u8 *memory) {
+static void AlphaLayout_Move(KeyPosition *pos, const KeyPosition *delta, u8 *memory) {
     BOOL toBottom = FALSE;
     BOOL fromBottom = FALSE;
     int x;
@@ -1679,7 +1679,7 @@ static void AlphaLayout_Move(KeyPos *pos, const KeyPos *delta, u8 *memory) {
     }
 }
 
-static void QwertyLayout_Move(KeyPos *pos, const KeyPos *delta, u8 *memory) {
+static void QwertyLayout_Move(KeyPosition *pos, const KeyPosition *delta, u8 *memory) {
     int clamped;
     int x;
     int y;
@@ -1994,11 +1994,11 @@ static void QwertyLayout_Move(KeyPos *pos, const KeyPos *delta, u8 *memory) {
     }
 }
 
-static int AlphaLayout_GetKindDefault(const KeyPos *pos, KeyPos *cell) {
+static int AlphaLayout_GetKindDefault(const KeyPosition *pos, KeyPosition *cell) {
     return AlphaLayout_GetKind(pos, cell);
 }
 
-static int AlphaLayout_GetKind(const KeyPos *pos, KeyPos *cell) {
+static int AlphaLayout_GetKind(const KeyPosition *pos, KeyPosition *cell) {
     if (pos->y < 5) {
         if (cell != NULL) {
             cell->y = pos->y;
@@ -2012,9 +2012,9 @@ static int AlphaLayout_GetKind(const KeyPos *pos, KeyPos *cell) {
     return KEY_KIND_NONE;
 }
 
-static int QwertyLayout_GetKind(const KeyPos *pos, KeyPos *cell) {
+static int QwertyLayout_GetKind(const KeyPosition *pos, KeyPosition *cell) {
     int kind = KEY_KIND_NONE;
-    KeyPos found;
+    KeyPosition found;
 
     switch (pos->y) {
     case 0:
@@ -2339,7 +2339,7 @@ static void Keyboard_ApplyType(Keyboard *kb, u32 type) {
         }
         GFL_BGSysLoadScr(1);
         if (type == KEYBOARD_TYPE_QWERTY || kb->type == KEYBOARD_TYPE_QWERTY) {
-            KeyLayout_ConvertPos(&kb->pos, kb->type, type);
+            KeyLayout_ConvertPosition(&kb->pos, kb->type, type);
         }
         kb->type = type;
     }
@@ -2363,7 +2363,7 @@ static void Keyboard_SetQwertyPage(Keyboard *kb, u32 page, u32 group) {
 }
 
 static BOOL Keyboard_HandleKeys(Keyboard *kb, KeyInput *input) {
-    KeyPos delta;
+    KeyPosition delta;
     KeyRect rect;
     BOOL moved = FALSE;
 
@@ -2447,7 +2447,7 @@ static BOOL Keyboard_HandleButtons(Keyboard *kb, KeyInput *input) {
 }
 
 static BOOL Keyboard_HandleTouch(Keyboard *kb, KeyInput *input) {
-    TouchPos touch;
+    TouchPosition touch;
     u32 touchX;
     u32 touchY;
     int x;
@@ -2526,8 +2526,8 @@ static void Keyboard_Select(Keyboard *kb, KeyInput *input) {
 
 static BOOL Keyboard_HandleKeysSlide(Keyboard *kb, KeyInput *input) {
     KeyRect rect;
-    KeyPos delta;
-    KeyPos pos;
+    KeyPosition delta;
+    KeyPosition pos;
     int kind;
     BOOL moved = FALSE;
 
@@ -2606,7 +2606,7 @@ static BOOL Keyboard_HandleButtonsSlide(Keyboard *kb, KeyInput *input) {
 }
 
 static BOOL Keyboard_HandleTouchSlide(Keyboard *kb, KeyInput *input) {
-    TouchPos touch;
+    TouchPosition touch;
     u32 touchX;
     u32 touchY;
     int x;
@@ -2957,7 +2957,7 @@ static void NameEntryIcon_Update(NameEntryIcon *icon) {
     u32 x;
     u32 y;
     ClActorPos pos;
-    TouchPos touch;
+    TouchPosition touch;
 
     switch (icon->state) {
     case ICON_STATE_WAIT:
@@ -3075,7 +3075,7 @@ static int NameEntryObjs_UpdateSelectors(NameEntryObjs *objs) {
     u32 x;
     u32 y;
     ClActorPos pos;
-    TouchPos touch;
+    TouchPosition touch;
     int i;
 
     for (i = OBJ_SELECTOR_GREETING; i <= OBJ_SELECTOR_CGEAR; i++) {
@@ -3118,7 +3118,7 @@ static StrBuf *NameEntry_LoadPresetName(NameEntryParam *param, u32 which, HeapID
     return buf;
 }
 
-static BOOL NameEntry_PointInRect(const KeyRect *rect, const TouchPos *touch) {
+static BOOL NameEntry_PointInRect(const KeyRect *rect, const TouchPosition *touch) {
     return (touch->x - rect->left <= rect->right - rect->left) & (touch->y - rect->top <= rect->bottom - rect->top);
 }
 
@@ -3237,10 +3237,10 @@ static void NameEntry_UpperCaseName(StrBuf *name) {
     GFL_StrBufLoadString(name, chars);
 }
 
-static void NameEntryTask_Init(NameEntryTask *task, NameEntryWork *work, NameEntryTaskFunc func) {
+static void NameEntryTask_Init(NameEntryTask *task, NameEntryWork *work, NameEntryTaskFunction func) {
     MI_CpuFill8(task, 0, sizeof(NameEntryTask));
     task->work = work;
-    NameEntryTask_SetFunc(task, func);
+    NameEntryTask_SetFunction(task, func);
 }
 
 static void NameEntryTask_Clear(NameEntryTask *task) {
@@ -3257,7 +3257,7 @@ static BOOL NameEntryTask_IsDone(NameEntryTask *task) {
     return task->done;
 }
 
-static void NameEntryTask_SetFunc(NameEntryTask *task, NameEntryTaskFunc func) {
+static void NameEntryTask_SetFunction(NameEntryTask *task, NameEntryTaskFunction func) {
     task->func = func;
     task->state = 0;
 }
@@ -3273,7 +3273,7 @@ static void NameEntryTask_WaitDraw(NameEntryTask *task, u32 *state, NameEntryWor
     BOOL messageDone = NameEntryMessage_IsPrintDone(&work->message);
 
     if (keyboardDone && nameDone && messageDone) {
-        NameEntryTask_SetFunc(task, NameEntryTask_FadeIn);
+        NameEntryTask_SetFunction(task, NameEntryTask_FadeIn);
     }
 #else
     // BUG: the fade in starts when any one of the three has printed, not when all have
@@ -3281,41 +3281,41 @@ static void NameEntryTask_WaitDraw(NameEntryTask *task, u32 *state, NameEntryWor
 
     ready |= NameBox_IsPrintDone(&work->box);
     if (NameEntryMessage_IsPrintDone(&work->message) | ready) {
-        NameEntryTask_SetFunc(task, NameEntryTask_FadeIn);
+        NameEntryTask_SetFunction(task, NameEntryTask_FadeIn);
     }
 #endif
 }
 
 static void NameEntryTask_FadeIn(NameEntryTask *task, u32 *state, NameEntryWork *work) {
     switch (*state) {
-    case FADE_SEQ_START:
+    case FADE_SEQUENCE_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
-        *state = FADE_SEQ_WAIT;
+        *state = FADE_SEQUENCE_WAIT;
         break;
-    case FADE_SEQ_WAIT:
+    case FADE_SEQUENCE_WAIT:
         if (!GFL_FadeIsRunning()) {
-            *state = FADE_SEQ_END;
+            *state = FADE_SEQUENCE_END;
         }
         break;
-    case FADE_SEQ_END:
-        NameEntryTask_SetFunc(task, NameEntryTask_Input);
+    case FADE_SEQUENCE_END:
+        NameEntryTask_SetFunction(task, NameEntryTask_Input);
         break;
     }
 }
 
 static void NameEntryTask_FadeOut(NameEntryTask *task, u32 *state, NameEntryWork *work) {
     switch (*state) {
-    case FADE_SEQ_START:
+    case FADE_SEQUENCE_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 0);
-        *state = FADE_SEQ_WAIT;
+        *state = FADE_SEQUENCE_WAIT;
         break;
-    case FADE_SEQ_WAIT:
+    case FADE_SEQUENCE_WAIT:
         if (!GFL_FadeIsRunning()) {
-            *state = FADE_SEQ_END;
+            *state = FADE_SEQUENCE_END;
         }
         break;
-    case FADE_SEQ_END:
-        NameEntryTask_SetFunc(task, NameEntryTask_SaveKeyboardType);
+    case FADE_SEQUENCE_END:
+        NameEntryTask_SetFunction(task, NameEntryTask_SaveKeyboardType);
         break;
     }
 }
@@ -3324,7 +3324,7 @@ static void NameEntryTask_Talk(NameEntryTask *task, u32 *state, NameEntryWork *w
     NameEntryTalk *talk = &work->talk;
 
     switch (*state) {
-    case TALK_SEQ_PRINT:
+    case TALK_SEQUENCE_PRINT:
         GFL_TCBExMgrUpdate(talk->tcbManager);
         switch (PrintStream_GetState(talk->stream)) {
         case PRINT_STREAM_RUNNING:
@@ -3338,7 +3338,7 @@ static void NameEntryTask_Talk(NameEntryTask *task, u32 *state, NameEntryWork *w
             }
             break;
         case PRINT_STREAM_DONE:
-            *state = TALK_SEQ_WAIT;
+            *state = TALK_SEQUENCE_WAIT;
             break;
         case PRINT_STREAM_PAUSED:
             if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
@@ -3352,15 +3352,15 @@ static void NameEntryTask_Talk(NameEntryTask *task, u32 *state, NameEntryWork *w
             break;
         }
         break;
-    case TALK_SEQ_WAIT:
+    case TALK_SEQUENCE_WAIT:
         if (talk->frame >= talk->waitFrames) {
-            *state = TALK_SEQ_END;
+            *state = TALK_SEQUENCE_END;
         } else {
             talk->frame++;
         }
         break;
-    case TALK_SEQ_END:
-        NameEntryTask_SetFunc(task, talk->next);
+    case TALK_SEQUENCE_END:
+        NameEntryTask_SetFunction(task, talk->next);
         break;
     }
 }
@@ -3483,9 +3483,9 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
             NameEntry_CheckChanged(work);
             if (work->param->mode == NAME_ENTRY_POKEMON && work->param->boxMessage != NULL) {
                 NameEntryTalk_Start(&work->talk, &work->message, work->param, HEAPID_NAME_INPUT);
-                NameEntryTask_SetFunc(task, NameEntryTask_Talk);
+                NameEntryTask_SetFunction(task, NameEntryTask_Talk);
             } else {
-                NameEntryTask_SetFunc(task, NameEntryTask_FadeOut);
+                NameEntryTask_SetFunction(task, NameEntryTask_FadeOut);
             }
         } else {
             NameBox_CommitCompose(&work->box);
@@ -3552,7 +3552,7 @@ static void NameEntryTask_SaveKeyboardType(NameEntryTask *task, u32 *state, Name
         TrainerGameInfo_SetKeyboardType(work->param->gameInfo, slot, Keyboard_GetType(&work->keyboard));
     }
     if (work->param->saveTask != NULL) {
-        NameEntryTask_SetFunc(task, NameEntryTask_PauseSave);
+        NameEntryTask_SetFunction(task, NameEntryTask_PauseSave);
     } else {
         NameEntryTask_Finish(task);
     }
@@ -3560,11 +3560,11 @@ static void NameEntryTask_SaveKeyboardType(NameEntryTask *task, u32 *state, Name
 
 static void NameEntryTask_PauseSave(NameEntryTask *task, u32 *state, NameEntryWork *work) {
     switch (*state) {
-    case PAUSE_SEQ_START:
+    case PAUSE_SEQUENCE_START:
         SaveControlIntr_Pause(work->param->saveTask);
-        *state = PAUSE_SEQ_WAIT;
+        *state = PAUSE_SEQUENCE_WAIT;
         break;
-    case PAUSE_SEQ_WAIT:
+    case PAUSE_SEQUENCE_WAIT:
         if (SaveControlIntr_IsPausedOrDone(work->param->saveTask) == TRUE) {
             NameEntryTask_Finish(task);
         }

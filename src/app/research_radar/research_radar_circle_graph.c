@@ -67,7 +67,7 @@ struct CircleGraph {
     CircleGraphVertex vertices[VERTEX_COUNT];
 };
 
-static void CircleGraph_SetPos(CircleGraph *graph, const VecFx16 *pos);
+static void CircleGraph_SetPosition(CircleGraph *graph, const VecFx16 *pos);
 static void CircleGraph_DrawSlices(CircleGraph *graph);
 static void CircleGraph_DrawBorders(CircleGraph *graph);
 static void CircleGraph_SetCamera(CircleGraph *graph);
@@ -86,12 +86,12 @@ static void CircleGraph_SetState(CircleGraph *graph, u32 state);
 static void CircleGraph_ClearItems(CircleGraph *graph);
 static void CircleGraph_AddItem(CircleGraph *graph, const CircleGraphData *data);
 static void CircleGraph_SortItems(CircleGraph *graph);
-static void CircleGraph_CalcPercents(CircleGraph *graph);
-static void CircleGraph_CalcRanges(CircleGraph *graph);
+static void CircleGraph_CalculationPercents(CircleGraph *graph);
+static void CircleGraph_CalculationRanges(CircleGraph *graph);
 static void CircleGraph_BuildVertices(CircleGraph *graph);
 static void CircleGraph_SetVisibleCore(CircleGraph *graph, BOOL visible);
 static void CircleGraph_SetWaitCore(CircleGraph *graph, u32 frames);
-static void CircleGraph_SetPosCore(CircleGraph *graph, const VecFx16 *pos);
+static void CircleGraph_SetPositionCore(CircleGraph *graph, const VecFx16 *pos);
 static u8 CircleGraph_GetItemIndexCore(CircleGraph *graph, u8 id);
 static CircleGraphItem *CircleGraph_GetItem(CircleGraph *graph, int index);
 static CircleGraphItem *CircleGraph_GetItemById(CircleGraph *graph, u8 id);
@@ -100,7 +100,7 @@ static int CircleGraph_GetPercentTotal(CircleGraph *graph);
 static void CircleGraph_GetItemRange(const CircleGraphItem *item, u8 *start, u8 *end);
 static GXRgb CircleGraph_GetItemColor(const CircleGraphItem *item);
 static GXRgb CircleGraph_GetItemCenterColor(const CircleGraphItem *item);
-static void CircleGraph_GetLabelPos(CircleGraph *graph, const CircleGraphItem *item, VecFx16 *pos);
+static void CircleGraph_GetLabelPosition(CircleGraph *graph, const CircleGraphItem *item, VecFx16 *pos);
 static BOOL CircleGraph_IsVisible(CircleGraph *graph);
 static BOOL CircleGraph_IsMovingCore(CircleGraph *graph);
 static void CircleGraph_Init(CircleGraph *graph);
@@ -111,7 +111,7 @@ static void CircleGraph_Free(CircleGraph *graph);
 static void CircleGraph_CreateQueue(CircleGraph *graph);
 static void CircleGraph_DeleteQueue(CircleGraph *graph);
 static void CircleGraph_InitPoints(CircleGraph *graph);
-static void CircleGraph_ToScreenPos(const VecFx16 *pos, int *x, int *y);
+static void CircleGraph_ToScreenPosition(const VecFx16 *pos, int *x, int *y);
 
 CircleGraph *CircleGraph_Create(HeapID heapId) {
     CircleGraph *graph = CircleGraph_Alloc(heapId);
@@ -133,8 +133,8 @@ void CircleGraph_SetData(CircleGraph *graph, const CircleGraphData *data, int nu
         CircleGraph_AddItem(graph, &data[i]);
     }
     CircleGraph_SortItems(graph);
-    CircleGraph_CalcPercents(graph);
-    CircleGraph_CalcRanges(graph);
+    CircleGraph_CalculationPercents(graph);
+    CircleGraph_CalculationRanges(graph);
     CircleGraph_BuildVertices(graph);
 }
 
@@ -174,8 +174,8 @@ void CircleGraph_SetWait(CircleGraph *graph, u32 frames) {
     CircleGraph_SetWaitCore(graph, frames);
 }
 
-static void CircleGraph_SetPos(CircleGraph *graph, const VecFx16 *pos) {
-    CircleGraph_SetPosCore(graph, pos);
+static void CircleGraph_SetPosition(CircleGraph *graph, const VecFx16 *pos) {
+    CircleGraph_SetPositionCore(graph, pos);
     CircleGraph_BuildVertices(graph);
 }
 
@@ -183,7 +183,7 @@ void CircleGraph_SetDepth(CircleGraph *graph, fx16 z) {
     VecFx16 pos;
 
     VEC_Fx16Set(&pos, graph->pos.x, graph->pos.y, z);
-    CircleGraph_SetPos(graph, &pos);
+    CircleGraph_SetPosition(graph, &pos);
 }
 
 u8 CircleGraph_GetItemIndex(CircleGraph *graph, u8 id) {
@@ -206,18 +206,18 @@ BOOL CircleGraph_IsMoving(CircleGraph *graph) {
     return CircleGraph_IsMovingCore(graph);
 }
 
-void CircleGraph_GetLabelScreenPosById(CircleGraph *graph, u8 id, int *x, int *y) {
+void CircleGraph_GetLabelScreenPositionById(CircleGraph *graph, u8 id, int *x, int *y) {
     VecFx16 pos;
 
-    CircleGraph_GetLabelPos(graph, CircleGraph_GetItemById(graph, id), &pos);
-    CircleGraph_ToScreenPos(&pos, x, y);
+    CircleGraph_GetLabelPosition(graph, CircleGraph_GetItemById(graph, id), &pos);
+    CircleGraph_ToScreenPosition(&pos, x, y);
 }
 
-void CircleGraph_GetLabelScreenPos(CircleGraph *graph, u8 index, int *x, int *y) {
+void CircleGraph_GetLabelScreenPosition(CircleGraph *graph, u8 index, int *x, int *y) {
     VecFx16 pos;
 
-    CircleGraph_GetLabelPos(graph, CircleGraph_GetItem(graph, index), &pos);
-    CircleGraph_ToScreenPos(&pos, x, y);
+    CircleGraph_GetLabelPosition(graph, CircleGraph_GetItem(graph, index), &pos);
+    CircleGraph_ToScreenPosition(&pos, x, y);
 }
 
 // Draws the slices' triangles shown so far, which end at 100 percent and grow backwards from it
@@ -480,7 +480,7 @@ static void CircleGraph_SortItems(CircleGraph *graph) {
 }
 
 // Gives each item its share in whole percents, and the percents lost to rounding down to the first items
-static void CircleGraph_CalcPercents(CircleGraph *graph) {
+static void CircleGraph_CalculationPercents(CircleGraph *graph) {
     int i;
     u32 total = CircleGraph_GetTotalCount(graph);
     int itemCount = graph->itemCount;
@@ -501,7 +501,7 @@ static void CircleGraph_CalcPercents(CircleGraph *graph) {
     }
 }
 
-static void CircleGraph_CalcRanges(CircleGraph *graph) {
+static void CircleGraph_CalculationRanges(CircleGraph *graph) {
     int i;
     int itemCount = graph->itemCount;
     int percent = 0;
@@ -560,7 +560,7 @@ static void CircleGraph_SetWaitCore(CircleGraph *graph, u32 frames) {
     graph->waitFrames = frames;
 }
 
-static void CircleGraph_SetPosCore(CircleGraph *graph, const VecFx16 *pos) {
+static void CircleGraph_SetPositionCore(CircleGraph *graph, const VecFx16 *pos) {
     VEC_Fx16Set(&graph->pos, pos->x, pos->y, pos->z);
 }
 
@@ -626,7 +626,7 @@ static GXRgb CircleGraph_GetItemCenterColor(const CircleGraphItem *item) {
 }
 
 // The position of an item's label, at the middle of its slice, inside the rim
-static void CircleGraph_GetLabelPos(CircleGraph *graph, const CircleGraphItem *item, VecFx16 *pos) {
+static void CircleGraph_GetLabelPosition(CircleGraph *graph, const CircleGraphItem *item, VecFx16 *pos) {
     u8 start;
     u8 end;
     int first;
@@ -737,7 +737,7 @@ static void CircleGraph_InitPoints(CircleGraph *graph) {
     }
 }
 
-static void CircleGraph_ToScreenPos(const VecFx16 *pos, int *x, int *y) {
+static void CircleGraph_ToScreenPosition(const VecFx16 *pos, int *x, int *y) {
     VecFx32 world;
 
     world.x = FX_F32_TO_FX32(FX_FX16_TO_F32(pos->x));

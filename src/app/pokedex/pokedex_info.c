@@ -42,18 +42,18 @@
 // two, so that showing another Pokémon swaps slots instead of waiting for the old one to be freed
 
 // The Pokédex's graphics (ARCID_POKEDEX_GRA) members
-#define POKEDEX_GRA_PALETTE 9
-#define POKEDEX_GRA_PALETTE_EXTRA 2
-#define POKEDEX_GRA_CHARS 0x1a
-#define POKEDEX_GRA_CHARS_EXTRA 0xc
-#define POKEDEX_GRA_SCREEN_MID 0x29
-#define POKEDEX_GRA_SCREEN_BACK 0x20
-#define POKEDEX_GRA_SCREEN_EXTRA 0x25
+#define POKEDEX_GRAPHIC_PALETTE 9
+#define POKEDEX_GRAPHIC_PALETTE_EXTRA 2
+#define POKEDEX_GRAPHIC_CHARS 0x1a
+#define POKEDEX_GRAPHIC_CHARS_EXTRA 0xc
+#define POKEDEX_GRAPHIC_SCREEN_MID 0x29
+#define POKEDEX_GRAPHIC_SCREEN_BACK 0x20
+#define POKEDEX_GRAPHIC_SCREEN_EXTRA 0x25
 
 // The archives it reads besides ARCID_POKEDEX_DATA, which has the table of the next form of each species and form: the
 // footprints of each species, and of the forms that have a footprint of their own
-#define ARCID_POKE_FOOTPRINT 165
-#define ARCID_POKE_FOOTPRINT_FORM 229
+#define ARCID_POKEMON_FOOTPRINT 165
+#define ARCID_POKEMON_FOOTPRINT_FORM 229
 
 // In the regional Pokédex table: a species that has no regional number
 #define REGIONAL_DEX_NONE 999
@@ -79,11 +79,11 @@ enum {
 };
 
 enum {
-    POKEDEX_INFO_ARC_POKEDEX_GRA,
+    POKEDEX_INFO_ARC_POKEDEX_GRAPHIC,
     POKEDEX_INFO_ARC_FORM_NAME_TABLE,
     POKEDEX_INFO_ARC_FONT,
     POKEDEX_INFO_ARC_APP_MENU_COMMON,
-    POKEDEX_INFO_ARC_POKEGRA,
+    POKEDEX_INFO_ARC_POKEMON_GRAPHIC,
     POKEDEX_INFO_ARC_FOOTPRINT,
     POKEDEX_INFO_ARC_FOOTPRINT_FORM,
     POKEDEX_INFO_ARC_COUNT,
@@ -91,9 +91,9 @@ enum {
 
 // Where the resources of the actors are loaded: the VRAM of the main or of the sub screen
 typedef enum {
-    CLACT_DRAW_MAIN,
-    CLACT_DRAW_SUB,
-} ClActDrawType;
+    CELL_ACTOR_DRAW_MAIN,
+    CELL_ACTOR_DRAW_SUB,
+} CellActorDrawType;
 
 // The windows that print the entry
 enum {
@@ -106,20 +106,20 @@ enum {
 
 // The message files: the game's language, then the categories, heights, weights, entries and names of each language
 enum {
-    POKEDEX_INFO_MSG_LABELS,
-    POKEDEX_INFO_MSG_CATEGORIES,
-    POKEDEX_INFO_MSG_HEIGHTS,
-    POKEDEX_INFO_MSG_WEIGHTS,
-    POKEDEX_INFO_MSG_ENTRIES,
-    POKEDEX_INFO_MSG_OTHER_CATEGORIES,
-    POKEDEX_INFO_MSG_OTHER_HEIGHTS = POKEDEX_INFO_MSG_OTHER_CATEGORIES + 6,
-    POKEDEX_INFO_MSG_OTHER_WEIGHTS = POKEDEX_INFO_MSG_OTHER_HEIGHTS + 6,
-    POKEDEX_INFO_MSG_OTHER_ENTRIES = POKEDEX_INFO_MSG_OTHER_WEIGHTS + 6,
-    POKEDEX_INFO_MSG_OTHER_NAMES = POKEDEX_INFO_MSG_OTHER_ENTRIES + 6,
-    POKEDEX_INFO_MSG_COUNT = POKEDEX_INFO_MSG_OTHER_NAMES + 6,
+    POKEDEX_INFO_MESSAGE_LABELS,
+    POKEDEX_INFO_MESSAGE_CATEGORIES,
+    POKEDEX_INFO_MESSAGE_HEIGHTS,
+    POKEDEX_INFO_MESSAGE_WEIGHTS,
+    POKEDEX_INFO_MESSAGE_ENTRIES,
+    POKEDEX_INFO_MESSAGE_OTHER_CATEGORIES,
+    POKEDEX_INFO_MESSAGE_OTHER_HEIGHTS = POKEDEX_INFO_MESSAGE_OTHER_CATEGORIES + 6,
+    POKEDEX_INFO_MESSAGE_OTHER_WEIGHTS = POKEDEX_INFO_MESSAGE_OTHER_HEIGHTS + 6,
+    POKEDEX_INFO_MESSAGE_OTHER_ENTRIES = POKEDEX_INFO_MESSAGE_OTHER_WEIGHTS + 6,
+    POKEDEX_INFO_MESSAGE_OTHER_NAMES = POKEDEX_INFO_MESSAGE_OTHER_ENTRIES + 6,
+    POKEDEX_INFO_MESSAGE_COUNT = POKEDEX_INFO_MESSAGE_OTHER_NAMES + 6,
 };
 
-#define POKEDEX_INFO_STRBUF_COUNT 16
+#define POKEDEX_INFO_STRING_BUFFER_COUNT 16
 // Japanese, French, German, Italian, Spanish and Korean. The game's own language, which has its own files, comes after
 #define POKEDEX_INFO_LANGUAGE_COUNT 6
 #define POKEDEX_INFO_LANGUAGE_GAME POKEDEX_INFO_LANGUAGE_COUNT
@@ -190,9 +190,9 @@ struct PokedexInfo {
     /* 0x1b4 */ int scrollY;
     /* 0x1b8 */ MsgData *givenMsgs[3];
     /* 0x1c4 */ ArcTool *arcs[POKEDEX_INFO_ARC_COUNT];
-    /* 0x1e0 */ MsgData *msgs[POKEDEX_INFO_MSG_COUNT];
+    /* 0x1e0 */ MsgData *msgs[POKEDEX_INFO_MESSAGE_COUNT];
     /* 0x26c */ PersonalData *personal;
-    /* 0x270 */ StrBuf *labels[POKEDEX_INFO_STRBUF_COUNT];
+    /* 0x270 */ StrBuf *labels[POKEDEX_INFO_STRING_BUFFER_COUNT];
     /* 0x2b0 */ u16 *formNameTable;
 };
 
@@ -200,8 +200,8 @@ static void PokedexInfo_ClearDisplay(PokedexInfo *info);
 static void PokedexInfo_VBlankTask(TCB *tcb, void *data);
 static void PokedexInfo_InitWindows(PokedexInfo *info);
 static void PokedexInfo_FreeWindows(PokedexInfo *info);
-static void PokedexInfo_PrintStrbuf(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font,
-                                    StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
+static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font,
+                                          StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
 static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *msgData, PrintQueue *printQueue,
                                      Font *font, u32 messageId, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
 static void PokedexInfo_PrintEntry(PokedexInfo *info);
@@ -257,11 +257,11 @@ static const u8 sTypeIconTiles[TYPE_NULL + 1][2] = {
     { 0, 0 }, { 2, 1 }, { 2, 0 }, { 3, 0 }, { 1, 2 }, { 1, 1 }, { 2, 3 }, { 2, 2 }, { 3, 2 },
     { 0, 1 }, { 0, 2 }, { 0, 3 }, { 1, 0 }, { 3, 1 }, { 1, 3 }, { 4, 0 }, { 3, 3 }, { 0, 0 },
 };
-static const u32 sLabelMessages[POKEDEX_INFO_STRBUF_COUNT] = {
+static const u32 sLabelMessages[POKEDEX_INFO_STRING_BUFFER_COUNT] = {
     9, 195, 10, 11, 202, 197, 198, 199, 200, 201, 209, 204, 205, 206, 207, 208,
 };
 // clang-format off
-static const u16 sMsgBanks[POKEDEX_INFO_MSG_COUNT] = {
+static const u16 sMessageBanks[POKEDEX_INFO_MESSAGE_COUNT] = {
     TEXT_BANK_POKEDEX_DETAIL,
     TEXT_BANK_SPECIES_CATEGORIES,
     TEXT_BANK_POKEDEX_HEIGHTS,
@@ -304,7 +304,7 @@ static const u16 sMsgBanks[POKEDEX_INFO_MSG_COUNT] = {
 PokedexInfo *PokedexInfo_CreateForPartyPkm(HeapID heapId, PartyPkm *pkm, BOOL national, BOOL caught, u32 mode,
                                            u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
                                            PrintQueue *printQueue, MsgData *msgData0, MsgData *msgData1,
-                                           MsgData *msgData2) {
+                                           MsgData *messageData2) {
     u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     u16 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
     u8 sex = PokeParty_GetSex(pkm);
@@ -312,12 +312,12 @@ PokedexInfo *PokedexInfo_CreateForPartyPkm(HeapID heapId, PartyPkm *pkm, BOOL na
     u32 personality = PokeParty_GetParam(pkm, PKM_PARAM_PID, NULL);
 
     return PokedexInfo_Create(heapId, species, form, sex, rare, personality, national, caught, mode, engine, bgPriority,
-                              unit, font, printQueue, msgData0, msgData1, msgData2);
+                              unit, font, printQueue, msgData0, msgData1, messageData2);
 }
 
 PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u16 rare, u32 personality, BOOL national,
                                 BOOL caught, u32 mode, u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
-                                PrintQueue *printQueue, MsgData *msgData0, MsgData *msgData1, MsgData *msgData2) {
+                                PrintQueue *printQueue, MsgData *msgData0, MsgData *msgData1, MsgData *messageData2) {
     PokedexInfo *info = GFL_HeapAllocate(heapId, sizeof(PokedexInfo), FALSE, "zukan_info.c", 1225);
     void *file;
     int x;
@@ -346,7 +346,7 @@ PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u
     info->printQueue = PrintQueue_CreateDefault(info->heapId);
     info->givenMsgs[0] = msgData0;
     info->givenMsgs[1] = msgData1;
-    info->givenMsgs[2] = msgData2;
+    info->givenMsgs[2] = messageData2;
 
     if (info->engine == 0) {
         info->palType = PALTYPE_MAIN_BG;
@@ -393,34 +393,35 @@ PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u
         info->form = 0;
     }
 
-    arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRA];
-    GFL_G2DIOLoadArcNCLRDefault(arc, POKEDEX_GRA_PALETTE, info->palType, 0, 0x60, info->heapId);
-    info->midChars = GFL_BGSysLoadArcNCGRDynamic(arc, POKEDEX_GRA_CHARS, info->midBG, 0x1000, FALSE, info->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, POKEDEX_GRA_SCREEN_MID, info->midBG, CHAR_POS(info->midChars), 0x800,
-                                           FALSE, info->heapId);
-    info->backChars = GFL_BGSysLoadArcNCGRDynamic(arc, POKEDEX_GRA_CHARS, info->backBG, 0x1000, FALSE, info->heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, POKEDEX_GRA_SCREEN_BACK, info->backBG, CHAR_POS(info->backChars), 0x800,
-                                           FALSE, info->heapId);
+    arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRAPHIC];
+    GFL_G2DIOLoadArcNCLRDefault(arc, POKEDEX_GRAPHIC_PALETTE, info->palType, 0, 0x60, info->heapId);
+    info->midChars = GFL_BGSysLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS, info->midBG, 0x1000, FALSE, info->heapId);
+    loadBGScrToVramByFileNoReserveNegAlign(arc, POKEDEX_GRAPHIC_SCREEN_MID, info->midBG, CHAR_POS(info->midChars),
+                                           0x800, FALSE, info->heapId);
+    info->backChars =
+        GFL_BGSysLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS, info->backBG, 0x1000, FALSE, info->heapId);
+    loadBGScrToVramByFileNoReserveNegAlign(arc, POKEDEX_GRAPHIC_SCREEN_BACK, info->backBG, CHAR_POS(info->backChars),
+                                           0x800, FALSE, info->heapId);
     info->hasExtraChars = FALSE;
     info->hidden = FALSE;
 
     if (info->mode == POKEDEX_INFO_MODE_DETAIL && info->engine == 1) {
         GFL_BGSysFillScrArea(info->midBG, 0, 0, 0, 0x20, 3, 0x11);
-        arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRA];
-        GFL_G2DIOLoadArcNCLR(arc, POKEDEX_GRA_PALETTE_EXTRA, info->palType, 0, 0x80, 0x40, info->heapId);
+        arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRAPHIC];
+        GFL_G2DIOLoadArcNCLR(arc, POKEDEX_GRAPHIC_PALETTE_EXTRA, info->palType, 0, 0x80, 0x40, info->heapId);
         info->extraChars =
-            GFL_BGSysLoadArcNCGRDynamic(arc, POKEDEX_GRA_CHARS_EXTRA, info->backBG, 0x2000, FALSE, info->heapId);
+            GFL_BGSysLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS_EXTRA, info->backBG, 0x2000, FALSE, info->heapId);
         info->hasExtraChars = TRUE;
-        GFL_G2DIOLoadNSCRSync(arc, POKEDEX_GRA_SCREEN_EXTRA, info->backBG, 0x400, CHAR_POS(info->extraChars), 0x800,
+        GFL_G2DIOLoadNSCRSync(arc, POKEDEX_GRAPHIC_SCREEN_EXTRA, info->backBG, 0x400, CHAR_POS(info->extraChars), 0x800,
                               FALSE, info->heapId);
         GFL_BGSysSetScrPaletteNo(info->backBG, 0, 0x20, 0x20, 0x15, 4);
         GFL_BGSysSetScrPaletteNo(info->backBG, 0, 0x35, 0x20, 3, 5);
     }
 
-    arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRA];
-    size = GFL_ArcToolGetDataLength(arc, POKEDEX_GRA_PALETTE);
+    arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRAPHIC];
+    size = GFL_ArcToolGetDataLength(arc, POKEDEX_GRAPHIC_PALETTE);
     file = GFL_HeapAllocate(info->heapId, size, FALSE, "zukan_info.c", 1425);
-    GFL_ArcToolRead(arc, POKEDEX_GRA_PALETTE, file);
+    GFL_ArcToolRead(arc, POKEDEX_GRAPHIC_PALETTE, file);
     NNS_G2dGetUnpackedPaletteData(file, &palette);
     colors = palette->pRawData;
     for (i = 0; i < 5; i++) {
@@ -839,8 +840,8 @@ static void PokedexInfo_FreeWindows(PokedexInfo *info) {
 
 // Prints a string. x is where it starts, or where it ends for a right alignment; a centered one ignores it. With a
 // word set, the string is a format for it
-static void PokedexInfo_PrintStrbuf(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font,
-                                    StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
+static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font,
+                                          StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
     u16 left;
     u16 width;
     GFLBitmap *bitmap = BmpWin_GetBitmap(window);
@@ -877,16 +878,16 @@ static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *msg
                                      Font *font, u32 messageId, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
     StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, messageId);
 
-    PokedexInfo_PrintStrbuf(heapId, window, printQueue, font, stringBuffer, x, y, color, align, wordSet);
+    PokedexInfo_PrintStringBuffer(heapId, window, printQueue, font, stringBuffer, x, y, color, align, wordSet);
     GFL_StrBufFree(stringBuffer);
 }
 
 static void PokedexInfo_PrintEntry(PokedexInfo *info) {
-    MsgData *labels = info->msgs[POKEDEX_INFO_MSG_LABELS];
-    MsgData *categories = info->msgs[POKEDEX_INFO_MSG_CATEGORIES];
-    MsgData *heights = info->msgs[POKEDEX_INFO_MSG_HEIGHTS];
-    MsgData *weights = info->msgs[POKEDEX_INFO_MSG_WEIGHTS];
-    MsgData *entries = info->msgs[POKEDEX_INFO_MSG_ENTRIES];
+    MsgData *labels = info->msgs[POKEDEX_INFO_MESSAGE_LABELS];
+    MsgData *categories = info->msgs[POKEDEX_INFO_MESSAGE_CATEGORIES];
+    MsgData *heights = info->msgs[POKEDEX_INFO_MESSAGE_HEIGHTS];
+    MsgData *weights = info->msgs[POKEDEX_INFO_MESSAGE_WEIGHTS];
+    MsgData *entries = info->msgs[POKEDEX_INFO_MESSAGE_ENTRIES];
     u16 message = info->species;
     u16 n = 0;
     u8 i;
@@ -922,12 +923,12 @@ static void PokedexInfo_PrintEntry(PokedexInfo *info) {
     if (number != REGIONAL_DEX_NONE) {
         wordSet = GFL_WordSetSystemCreateDefault(info->heapId);
         WordSetNumber(wordSet, 0, number, 3, NUM_PAD_ZERO, TRUE);
-        PokedexInfo_PrintStrbuf(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue, info->font,
-                                info->labels[0], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, wordSet);
+        PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue,
+                                      info->font, info->labels[0], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, wordSet);
         GFL_WordSetSystemFree(wordSet);
     } else {
-        PokedexInfo_PrintStrbuf(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue, info->font,
-                                info->labels[1], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
+        PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue,
+                                      info->font, info->labels[1], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
     }
 
     name = GFL_MsgDataLoadStrbufNew(g_PMLSpeciesNamesResident, info->species);
@@ -942,10 +943,10 @@ static void PokedexInfo_PrintEntry(PokedexInfo *info) {
     PokedexInfo_PrintMessage(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], categories, info->printQueue,
                              info->font, messageId, 0, 22, COLOR_LABEL, PRINT_ALIGN_CENTER, NULL);
 
-    PokedexInfo_PrintStrbuf(info->heapId, info->windows[POKEDEX_INFO_WINDOW_SIZE], info->printQueue, info->font,
-                            info->labels[2], 0, 4, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
-    PokedexInfo_PrintStrbuf(info->heapId, info->windows[POKEDEX_INFO_WINDOW_SIZE], info->printQueue, info->font,
-                            info->labels[3], 0, 20, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
+    PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_SIZE], info->printQueue, info->font,
+                                  info->labels[2], 0, 4, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
+    PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_SIZE], info->printQueue, info->font,
+                                  info->labels[3], 0, 20, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
 
     messageId = 0;
     if (info->caught) {
@@ -973,12 +974,12 @@ static void PokedexInfo_PrintEntry(PokedexInfo *info) {
 }
 
 static void PokedexInfo_PrintEntryInLanguage(PokedexInfo *info, unsigned int language) {
-    MsgData *labels = info->msgs[POKEDEX_INFO_MSG_LABELS];
-    MsgData *categories = info->msgs[POKEDEX_INFO_MSG_OTHER_CATEGORIES + language];
-    MsgData *heights = info->msgs[POKEDEX_INFO_MSG_OTHER_HEIGHTS + language];
-    MsgData *weights = info->msgs[POKEDEX_INFO_MSG_OTHER_WEIGHTS + language];
-    MsgData *entries = info->msgs[POKEDEX_INFO_MSG_OTHER_ENTRIES + language];
-    MsgData *names = info->msgs[POKEDEX_INFO_MSG_OTHER_NAMES + language];
+    MsgData *labels = info->msgs[POKEDEX_INFO_MESSAGE_LABELS];
+    MsgData *categories = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_CATEGORIES + language];
+    MsgData *heights = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_HEIGHTS + language];
+    MsgData *weights = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_WEIGHTS + language];
+    MsgData *entries = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_ENTRIES + language];
+    MsgData *names = info->msgs[POKEDEX_INFO_MESSAGE_OTHER_NAMES + language];
     u16 message = info->species;
     u16 number;
     u16 messageId;
@@ -1012,12 +1013,12 @@ static void PokedexInfo_PrintEntryInLanguage(PokedexInfo *info, unsigned int lan
         } else {
             WordSetNumber(wordSet, 0, number, 3, NUM_PAD_ZERO, TRUE);
         }
-        PokedexInfo_PrintStrbuf(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue, info->font,
-                                info->labels[0], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, wordSet);
+        PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue,
+                                      info->font, info->labels[0], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, wordSet);
         GFL_WordSetSystemFree(wordSet);
     } else {
-        PokedexInfo_PrintStrbuf(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue, info->font,
-                                info->labels[1], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
+        PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], info->printQueue,
+                                      info->font, info->labels[1], 8, 5, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
     }
 
     PokedexInfo_PrintMessage(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], names, info->printQueue, info->font,
@@ -1030,10 +1031,10 @@ static void PokedexInfo_PrintEntryInLanguage(PokedexInfo *info, unsigned int lan
     PokedexInfo_PrintMessage(info->heapId, info->windows[POKEDEX_INFO_WINDOW_NAME], categories, info->printQueue,
                              info->font, messageId, 0, 22, COLOR_LABEL, PRINT_ALIGN_CENTER, NULL);
 
-    PokedexInfo_PrintStrbuf(info->heapId, info->windows[POKEDEX_INFO_WINDOW_SIZE], info->printQueue, info->font,
-                            info->labels[4 + language], 0, 4, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
-    PokedexInfo_PrintStrbuf(info->heapId, info->windows[POKEDEX_INFO_WINDOW_SIZE], info->printQueue, info->font,
-                            info->labels[10 + language], 0, 20, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
+    PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_SIZE], info->printQueue, info->font,
+                                  info->labels[4 + language], 0, 4, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
+    PokedexInfo_PrintStringBuffer(info->heapId, info->windows[POKEDEX_INFO_WINDOW_SIZE], info->printQueue, info->font,
+                                  info->labels[10 + language], 0, 20, COLOR_LABEL, PRINT_ALIGN_LEFT, NULL);
 
     messageId = 0;
     if (info->caught) {
@@ -1082,7 +1083,7 @@ static void PokedexInfo_FlushWindows(PokedexInfo *info) {
 }
 
 static void PokedexInfo_InitLabelWindows(PokedexInfo *info) {
-    GFLBitmap *src = GFL_G2DIOLoadBitmap(ARCID_POKEDEX_GRA, POKEDEX_GRA_CHARS, FALSE, info->heapId);
+    GFLBitmap *src = GFL_G2DIOLoadBitmap(ARCID_POKEDEX_GRA, POKEDEX_GRAPHIC_CHARS, FALSE, info->heapId);
     GFLBitmap *dest;
 
     // The caught label's window
@@ -1135,7 +1136,7 @@ static void PokedexInfo_LoadSpriteResources(PokedexInfo *info, u32 slot) {
     if (info->engine != 0) {
         sub = TRUE;
     }
-    arc = info->arcs[POKEDEX_INFO_ARC_POKEGRA];
+    arc = info->arcs[POKEDEX_INFO_ARC_POKEMON_GRAPHIC];
 
     info->chars[slot] = PokeGra_LoadClActChars(arc, info->species, info->form, info->sex, info->rare, 0, FALSE,
                                                info->personality, sub, info->heapId);
@@ -1188,7 +1189,7 @@ static void PokedexInfo_HideOtherSprites(PokedexInfo *info) {
 }
 
 static void PokedexInfo_InitTypeIcons(PokedexInfo *info) {
-    ClActDrawType draw = info->engine == 0 ? CLACT_DRAW_MAIN : CLACT_DRAW_SUB;
+    CellActorDrawType draw = info->engine == 0 ? CELL_ACTOR_DRAW_MAIN : CELL_ACTOR_DRAW_SUB;
     u32 surface = CLACT_SURFACE_MAIN;
     ArcTool *arc;
     ClActorSetup setup;
@@ -1316,13 +1317,13 @@ static void PokedexInfo_ShowTypesInGameLanguage(PokedexInfo *info, u32 type1, u3
     } else {
         ArcTool *arc;
         ClActorSetup setups[2] = { { 0 }, { 0 } };
-        u32 draw = CLACT_DRAW_MAIN;
+        u32 draw = CELL_ACTOR_DRAW_MAIN;
         u8 types[2];
         CellActorSurface surface;
         int i;
 
         if (info->engine != 0) {
-            draw = CLACT_DRAW_SUB;
+            draw = CELL_ACTOR_DRAW_SUB;
         }
         surface = info->engine == 0 ? CLACT_SURFACE_MAIN : CLACT_SURFACE_SUB;
         types[0] = type1;
@@ -1363,11 +1364,11 @@ static void PokedexInfo_ShowTypesInLanguage(PokedexInfo *info, u32 type1, u32 ty
     u32 column;
     u32 row;
     u8 type;
-    u32 draw = CLACT_DRAW_MAIN;
+    u32 draw = CELL_ACTOR_DRAW_MAIN;
     CellActorSurface surface;
 
     if (info->engine != 0) {
-        draw = CLACT_DRAW_SUB;
+        draw = CELL_ACTOR_DRAW_SUB;
     }
     surface = info->engine == 0 ? CLACT_SURFACE_MAIN : CLACT_SURFACE_SUB;
     types[0] = type1;
@@ -1378,8 +1379,8 @@ static void PokedexInfo_ShowTypesInLanguage(PokedexInfo *info, u32 type1, u32 ty
     setups[1].y = info->scrollY + 84;
     arc = info->arcs[POKEDEX_INFO_ARC_APP_MENU_COMMON];
 
-    file = GFL_G2DIOReadBGNCGRArc(info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRA], sTypeIconFiles[language], FALSE, &character,
-                                  info->heapId);
+    file = GFL_G2DIOReadBGNCGRArc(info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRAPHIC], sTypeIconFiles[language], FALSE,
+                                  &character, info->heapId);
     tiles = character->pRawData;
     for (i = 0; i < 2; i++) {
         info->typeChars[slot][i] = -1;
@@ -1476,14 +1477,14 @@ static void PokedexInfo_FreeFootprints(PokedexInfo *info) {
 }
 
 static void PokedexInfo_LoadFootprint(PokedexInfo *info, u32 species, u32 form, u32 slot) {
-    u32 draw = CLACT_DRAW_MAIN;
+    u32 draw = CELL_ACTOR_DRAW_MAIN;
     CellActorSurface surface;
     ArcTool *arc;
     u32 formFile;
     ClActorSetup setup;
 
     if (info->engine != 0) {
-        draw = CLACT_DRAW_SUB;
+        draw = CELL_ACTOR_DRAW_SUB;
     }
     surface = info->engine == 0 ? CLACT_SURFACE_MAIN : CLACT_SURFACE_SUB;
     formFile = PokedexInfo_GetFootprintFormFile(species, form);
@@ -1612,7 +1613,7 @@ static void PokedexInfo_LoadResources(PokedexInfo *info) {
         case POKEDEX_INFO_ARC_APP_MENU_COMMON:
             info->arcs[i] = GFL_ArcSysCreateFileHandle(getUINarcIdx(), info->heapId);
             break;
-        case POKEDEX_INFO_ARC_POKEGRA:
+        case POKEDEX_INFO_ARC_POKEMON_GRAPHIC:
             info->arcs[i] = MakePokeGraArcHandle(info->heapId);
             break;
         case POKEDEX_INFO_ARC_FOOTPRINT:
@@ -1627,63 +1628,63 @@ static void PokedexInfo_LoadResources(PokedexInfo *info) {
         }
     }
 
-    for (i = 0; i < POKEDEX_INFO_MSG_COUNT; i++) {
+    for (i = 0; i < POKEDEX_INFO_MESSAGE_COUNT; i++) {
         switch (i) {
-        case POKEDEX_INFO_MSG_CATEGORIES:
+        case POKEDEX_INFO_MESSAGE_CATEGORIES:
             if (info->givenMsgs[0] != NULL) {
                 info->msgs[i] = info->givenMsgs[0];
             } else {
-                info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMsgBanks[i], info->heapId);
+                info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
             }
             break;
-        case POKEDEX_INFO_MSG_HEIGHTS:
+        case POKEDEX_INFO_MESSAGE_HEIGHTS:
             if (info->givenMsgs[1] != NULL) {
                 info->msgs[i] = info->givenMsgs[1];
             } else {
-                info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMsgBanks[i], info->heapId);
+                info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
             }
             break;
-        case POKEDEX_INFO_MSG_WEIGHTS:
+        case POKEDEX_INFO_MESSAGE_WEIGHTS:
             if (info->givenMsgs[2] != NULL) {
                 info->msgs[i] = info->givenMsgs[2];
             } else {
-                info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMsgBanks[i], info->heapId);
+                info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
             }
             break;
         default:
-            info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMsgBanks[i], info->heapId);
+            info->msgs[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sMessageBanks[i], info->heapId);
             break;
         }
     }
 
     info->personal = PML_PersonalLoad(info->species, info->form, info->heapId);
-    for (i = 0; i < POKEDEX_INFO_STRBUF_COUNT; i++) {
-        info->labels[i] = GFL_MsgDataLoadStrbufNew(info->msgs[POKEDEX_INFO_MSG_LABELS], sLabelMessages[i]);
+    for (i = 0; i < POKEDEX_INFO_STRING_BUFFER_COUNT; i++) {
+        info->labels[i] = GFL_MsgDataLoadStrbufNew(info->msgs[POKEDEX_INFO_MESSAGE_LABELS], sLabelMessages[i]);
     }
 }
 
 static void PokedexInfo_FreeResources(PokedexInfo *info) {
     u8 i;
 
-    for (i = 0; i < POKEDEX_INFO_STRBUF_COUNT; i++) {
+    for (i = 0; i < POKEDEX_INFO_STRING_BUFFER_COUNT; i++) {
         GFL_StrBufFree(info->labels[i]);
     }
     if (info->personal != NULL) {
         PML_PersonalFree(info->personal);
     }
-    for (i = 0; i < POKEDEX_INFO_MSG_COUNT; i++) {
+    for (i = 0; i < POKEDEX_INFO_MESSAGE_COUNT; i++) {
         switch (i) {
-        case POKEDEX_INFO_MSG_CATEGORIES:
+        case POKEDEX_INFO_MESSAGE_CATEGORIES:
             if (info->givenMsgs[0] == NULL) {
                 GFL_MsgDataFree(info->msgs[i]);
             }
             break;
-        case POKEDEX_INFO_MSG_HEIGHTS:
+        case POKEDEX_INFO_MESSAGE_HEIGHTS:
             if (info->givenMsgs[1] == NULL) {
                 GFL_MsgDataFree(info->msgs[i]);
             }
             break;
-        case POKEDEX_INFO_MSG_WEIGHTS:
+        case POKEDEX_INFO_MESSAGE_WEIGHTS:
             if (info->givenMsgs[2] == NULL) {
                 GFL_MsgDataFree(info->msgs[i]);
             }
@@ -1699,7 +1700,7 @@ static void PokedexInfo_FreeResources(PokedexInfo *info) {
 }
 
 static u32 PokedexInfo_GetFootprintArcId(void) {
-    return ARCID_POKE_FOOTPRINT;
+    return ARCID_POKEMON_FOOTPRINT;
 }
 
 // The first files of the archive are not species'
@@ -1727,7 +1728,7 @@ static u32 PokedexInfo_GetFootprintAnimFile(int species) {
 }
 
 static u32 PokedexInfo_GetFootprintFormArcId(void) {
-    return ARCID_POKE_FOOTPRINT_FORM;
+    return ARCID_POKEMON_FOOTPRINT_FORM;
 }
 
 // The file of a form that has a footprint of its own, or FOOTPRINT_FORM_NONE

@@ -91,13 +91,13 @@ enum {
 
 // The actors' resources: the case's own and the touch bar's. The actor table's indices go on into the Gym Leaders'
 enum {
-    BADGE_RES_PALETTE,
-    BADGE_RES_CHARS,
-    BADGE_RES_CELLS,
-    BADGE_RES_BAR_PALETTE,
-    BADGE_RES_BAR_CHARS,
-    BADGE_RES_BAR_CELLS,
-    BADGE_RES_COUNT,
+    BADGE_RESOURCE_PALETTE,
+    BADGE_RESOURCE_CHARS,
+    BADGE_RESOURCE_CELLS,
+    BADGE_RESOURCE_BAR_PALETTE,
+    BADGE_RESOURCE_BAR_CHARS,
+    BADGE_RESOURCE_BAR_CELLS,
+    BADGE_RESOURCE_COUNT,
 };
 
 // What is touched: the badges, the Gym Leaders above them and the buttons
@@ -112,11 +112,11 @@ enum {
 
 // The proc's states
 enum {
-    BADGE_SEQ_FADE_IN,
-    BADGE_SEQ_MAIN,
-    BADGE_SEQ_BUTTON,
-    BADGE_SEQ_FADE_OUT_START,
-    BADGE_SEQ_FADE_OUT,
+    BADGE_SEQUENCE_FADE_IN,
+    BADGE_SEQUENCE_MAIN,
+    BADGE_SEQUENCE_BUTTON,
+    BADGE_SEQUENCE_FADE_OUT_START,
+    BADGE_SEQUENCE_FADE_OUT,
 };
 
 // What the message window shows
@@ -141,7 +141,7 @@ enum {
 #define BADGE_FLAG_MOVING 0x1
 #define BADGE_FLAG_MOVE_END 0x2
 #define BADGE_FLAG_MODEL 0x4
-#define BADGE_FLAG_PALETTE_ANIME 0x8
+#define BADGE_FLAG_PALETTE_ANIM 0x8
 // From bit 4, the buttons that are off
 #define BADGE_FLAG_BUTTON_OFF_SHIFT 4
 
@@ -151,7 +151,7 @@ typedef struct {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-} BadgeViewLeaderRes;
+} BadgeViewLeaderResource;
 
 // A value that moves from one end to the other in a number of frames, in hundredths
 typedef struct {
@@ -175,8 +175,8 @@ typedef struct {
     StrBuf *strs[7];
     CellActorUnit *unit;
     CellActor *actors[BADGE_ACTOR_COUNT];
-    u32 res[BADGE_RES_COUNT];
-    BadgeViewLeaderRes leaderRes[BADGE_COUNT];
+    u32 res[BADGE_RESOURCE_COUNT];
+    BadgeViewLeaderResource leaderResource[BADGE_COUNT];
     TCB *vblankTask;
     G3DManager *g3dMgr;
     u8 padding17C[4];
@@ -202,7 +202,7 @@ typedef struct {
     s16 scrollY;
     s16 unk1E2;
     // Which of the Gym Leader's two messages shows
-    s16 msgPage;
+    s16 messagePage;
     int timers[2];
     BadgeViewValue values[4];
     void *palRes;
@@ -252,9 +252,9 @@ typedef struct {
     u8 width;
     u8 height;
     u32 palette;
-} BadgeViewWinDef;
+} BadgeViewWindowDef;
 
-typedef BOOL (*BadgeViewSeqFunc)(BadgeViewWork *wk);
+typedef BOOL (*BadgeViewSequenceFunction)(BadgeViewWork *wk);
 
 static BOOL BadgeView_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BadgeView_Main(GameProc *proc, u32 *state, void *param, void *work);
@@ -278,16 +278,16 @@ static void BadgeView_Draw3D(BadgeViewWork *wk);
 static void BadgeView_InitBmp(BadgeViewWork *wk);
 static void BadgeView_ExitBmp(BadgeViewWork *wk);
 static void BadgeView_SetMessageVisible(BadgeViewWork *wk, int visible);
-static void BadgeView_FlushWin(BadgeViewWork *wk);
+static void BadgeView_FlushWindow(BadgeViewWork *wk);
 static void BadgeView_InitPrint(BadgeViewWork *wk);
 static void BadgeView_ExitPrint(BadgeViewWork *wk);
 static void BadgeView_UpdatePrint(BadgeViewWork *wk);
-static BOOL BadgeView_RunSeq(BadgeViewWork *wk);
-static BOOL BadgeView_SeqFadeIn(BadgeViewWork *wk);
-static BOOL BadgeView_SeqMain(BadgeViewWork *wk);
-static BOOL BadgeView_SeqButton(BadgeViewWork *wk);
-static BOOL BadgeView_SeqFadeOutStart(BadgeViewWork *wk);
-static BOOL BadgeView_SeqFadeOut(BadgeViewWork *wk);
+static BOOL BadgeView_RunSequence(BadgeViewWork *wk);
+static BOOL BadgeView_SequenceFadeIn(BadgeViewWork *wk);
+static BOOL BadgeView_SequenceMain(BadgeViewWork *wk);
+static BOOL BadgeView_SequenceButton(BadgeViewWork *wk);
+static BOOL BadgeView_SequenceFadeOutStart(BadgeViewWork *wk);
+static BOOL BadgeView_SequenceFadeOut(BadgeViewWork *wk);
 static void BadgeView_PrintLeaderLine(BadgeViewWork *wk, int message, int line, int badge, StrBuf *stringBuffer);
 static void BadgeView_DrawMessage(BadgeViewWork *wk, int kind, int badge, int page);
 static int BadgeView_Input(BadgeViewWork *wk);
@@ -319,10 +319,10 @@ static void BadgeView_Stub(BadgeViewWork *wk, int badge);
 static void BadgeView_SelectLeader(BadgeViewWork *wk, int show, int badge);
 static void BadgeView_UpdateRotation(BadgeViewWork *wk);
 static void BadgeView_SetModelVisible(BadgeViewWork *wk, int visible);
-static void BadgeView_StartPaletteAnime(BadgeViewWork *wk);
+static void BadgeView_StartPaletteAnim(BadgeViewWork *wk);
 static void BadgeView_AnimatePalette(BadgeViewWork *wk);
-static void BadgeView_SetPaletteAnime(BadgeViewWork *wk, int on);
-static BOOL BadgeView_IsPaletteAnime(BadgeViewWork *wk);
+static void BadgeView_SetPaletteAnim(BadgeViewWork *wk, int on);
+static BOOL BadgeView_IsPaletteAnim(BadgeViewWork *wk);
 static void BadgeView_LoadLeaders(BadgeViewWork *wk, u32 vramType);
 static void BadgeView_FreeLeaders(BadgeViewWork *wk);
 static void BadgeView_SetActorX(BadgeViewWork *wk, int actor, int x);
@@ -393,7 +393,7 @@ static BOOL BadgeView_Init(GameProc *proc, u32 *state, void *param, void *work) 
 static BOOL BadgeView_Main(GameProc *proc, u32 *state, void *param, void *work) {
     BadgeViewWork *wk = work;
 
-    if (!BadgeView_RunSeq(wk)) {
+    if (!BadgeView_RunSequence(wk)) {
         return TRUE;
     }
     BadgeView_Draw3D(wk);
@@ -471,7 +471,7 @@ static void BadgeView_InitWork(BadgeViewWork *wk, TrainerCardParam *param) {
     wk->kind = BADGE_MESSAGE_BADGE;
     wk->scrollY = 0;
     wk->unk1E2 = 0;
-    wk->msgPage = 0;
+    wk->messagePage = 0;
     wk->palRes = NULL;
     wk->palData = NULL;
     wk->palAngle = 0;
@@ -604,14 +604,14 @@ static void BadgeView_InitObj(BadgeViewWork *wk) {
     wk->unit = ClActUnit_Create(BADGE_ACTOR_COUNT, 1, HEAPID_TRAINER_CARD_SCREEN);
     GFL_BGSysSetBGEnabledA(0x10, TRUE);
     GFL_BGSysSetBGEnabledB(0x10, TRUE);
-    wk->res[BADGE_RES_CHARS] = ClActSys_LoadChars(wk->arc, 31, FALSE, CLACT_VRAM_SUB, HEAPID_TRAINER_CARD_SCREEN);
-    wk->res[BADGE_RES_PALETTE] = ClActSys_LoadPltt(wk->arc, 4, CLACT_VRAM_SUB, 0, HEAPID_TRAINER_CARD_SCREEN);
-    wk->res[BADGE_RES_CELLS] = ClActSys_LoadCellAnims(wk->arc, 52, 54, HEAPID_TRAINER_CARD_SCREEN);
-    wk->res[BADGE_RES_BAR_CHARS] = ClActSys_LoadChars(barArc, AppMenuCommon_GetTouchBarCharFile(), FALSE,
-                                                      CLACT_VRAM_SUB, HEAPID_TRAINER_CARD_SCREEN);
-    wk->res[BADGE_RES_BAR_PALETTE] = ClActSys_LoadPlttRange(barArc, AppMenuCommon_GetTouchBarPaletteFile(),
-                                                            CLACT_VRAM_SUB, 0x160, 0, 3, HEAPID_TRAINER_CARD_SCREEN);
-    wk->res[BADGE_RES_BAR_CELLS] = ClActSys_LoadCellAnims(
+    wk->res[BADGE_RESOURCE_CHARS] = ClActSys_LoadChars(wk->arc, 31, FALSE, CLACT_VRAM_SUB, HEAPID_TRAINER_CARD_SCREEN);
+    wk->res[BADGE_RESOURCE_PALETTE] = ClActSys_LoadPltt(wk->arc, 4, CLACT_VRAM_SUB, 0, HEAPID_TRAINER_CARD_SCREEN);
+    wk->res[BADGE_RESOURCE_CELLS] = ClActSys_LoadCellAnims(wk->arc, 52, 54, HEAPID_TRAINER_CARD_SCREEN);
+    wk->res[BADGE_RESOURCE_BAR_CHARS] = ClActSys_LoadChars(barArc, AppMenuCommon_GetTouchBarCharFile(), FALSE,
+                                                           CLACT_VRAM_SUB, HEAPID_TRAINER_CARD_SCREEN);
+    wk->res[BADGE_RESOURCE_BAR_PALETTE] = ClActSys_LoadPlttRange(
+        barArc, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_SUB, 0x160, 0, 3, HEAPID_TRAINER_CARD_SCREEN);
+    wk->res[BADGE_RESOURCE_BAR_CELLS] = ClActSys_LoadCellAnims(
         barArc, AppMenuCommon_GetTouchBarCellFile(0), AppMenuCommon_GetTouchBarAnimFile(0), HEAPID_TRAINER_CARD_SCREEN);
     GFL_ArcToolFree(barArc);
     BadgeView_LoadLeaders(wk, CLACT_VRAM_MAIN);
@@ -636,12 +636,12 @@ static void BadgeView_AddActors(BadgeViewWork *wk) {
 }
 
 static void BadgeView_ExitObj(BadgeViewWork *wk) {
-    ClActSys_FreeChars(wk->res[BADGE_RES_BAR_CHARS]);
-    ClActSys_FreePltt(wk->res[BADGE_RES_BAR_PALETTE]);
-    ClActSys_FreeCellAnims(wk->res[BADGE_RES_BAR_CELLS]);
-    ClActSys_FreeChars(wk->res[BADGE_RES_CHARS]);
-    ClActSys_FreePltt(wk->res[BADGE_RES_PALETTE]);
-    ClActSys_FreeCellAnims(wk->res[BADGE_RES_CELLS]);
+    ClActSys_FreeChars(wk->res[BADGE_RESOURCE_BAR_CHARS]);
+    ClActSys_FreePltt(wk->res[BADGE_RESOURCE_BAR_PALETTE]);
+    ClActSys_FreeCellAnims(wk->res[BADGE_RESOURCE_BAR_CELLS]);
+    ClActSys_FreeChars(wk->res[BADGE_RESOURCE_CHARS]);
+    ClActSys_FreePltt(wk->res[BADGE_RESOURCE_PALETTE]);
+    ClActSys_FreeCellAnims(wk->res[BADGE_RESOURCE_CELLS]);
     BadgeView_FreeLeaders(wk);
     ClActUnit_Delete(wk->unit);
     ClActSys_Delete();
@@ -713,7 +713,7 @@ static const G3DSceneSetup sBadgeViewScenes[BADGE_COUNT] = {
 };
 
 // The message window. BadgeView_InitBmp's use of it compiles to its values
-static const BadgeViewWinDef sBadgeViewWinDef = { 4, 1, 1, 30, 9, 15 };
+static const BadgeViewWindowDef sBadgeViewWindowDef = { 4, 1, 1, 30, 9, 15 };
 
 const GameProcFunctions BADGE_VIEW_PROC_FUNCTIONS = {
     BadgeView_Init,
@@ -749,8 +749,9 @@ static struct {
     int padding8[6];
 } sBadgeViewCounter;
 
-static BadgeViewSeqFunc sBadgeViewSeqFuncs[] = {
-    BadgeView_SeqFadeIn, BadgeView_SeqMain, BadgeView_SeqButton, BadgeView_SeqFadeOutStart, BadgeView_SeqFadeOut,
+static BadgeViewSequenceFunction sBadgeViewSequenceFuncs[] = {
+    BadgeView_SequenceFadeIn,       BadgeView_SequenceMain,    BadgeView_SequenceButton,
+    BadgeView_SequenceFadeOutStart, BadgeView_SequenceFadeOut,
 };
 
 static const TouchRect sBadgeViewRects[] = {
@@ -836,7 +837,7 @@ static void BadgeView_Draw3D(BadgeViewWork *wk) {
 }
 
 static void BadgeView_InitBmp(BadgeViewWork *wk) {
-    const BadgeViewWinDef *def = &sBadgeViewWinDef;
+    const BadgeViewWindowDef *def = &sBadgeViewWindowDef;
 
     BmpWin_InitAllocator(HEAPID_TRAINER_CARD_SCREEN);
     wk->win = BmpWin_CreateDynamic(def->bg, def->x, def->y, def->width, def->height, def->palette, 1);
@@ -853,7 +854,7 @@ static void BadgeView_SetMessageVisible(BadgeViewWork *wk, int visible) {
     GFL_BGSysSetBGEnabled(4, visible);
 }
 
-static void BadgeView_FlushWin(BadgeViewWork *wk) {
+static void BadgeView_FlushWindow(BadgeViewWork *wk) {
     BmpWin *win = wk->win;
 
     BmpWin_FlushChar(win);
@@ -877,18 +878,18 @@ static void BadgeView_UpdatePrint(BadgeViewWork *wk) {
     PrintWindow_Flush(&wk->printWin, wk->queue);
 }
 
-static BOOL BadgeView_RunSeq(BadgeViewWork *wk) {
-    return sBadgeViewSeqFuncs[wk->seq](wk);
+static BOOL BadgeView_RunSequence(BadgeViewWork *wk) {
+    return sBadgeViewSequenceFuncs[wk->seq](wk);
 }
 
-static BOOL BadgeView_SeqFadeIn(BadgeViewWork *wk) {
+static BOOL BadgeView_SequenceFadeIn(BadgeViewWork *wk) {
     if (GFL_WipeIsFinished()) {
-        wk->seq = BADGE_SEQ_MAIN;
+        wk->seq = BADGE_SEQUENCE_MAIN;
     }
     return TRUE;
 }
 
-static BOOL BadgeView_SeqMain(BadgeViewWork *wk) {
+static BOOL BadgeView_SequenceMain(BadgeViewWork *wk) {
     if (!PrintQueue_IsEmpty(wk->queue)) {
         return TRUE;
     }
@@ -897,45 +898,45 @@ static BOOL BadgeView_SeqMain(BadgeViewWork *wk) {
 }
 
 // Waits for the animation of the button touched. The cases fall through to each other's actors
-static BOOL BadgeView_SeqButton(BadgeViewWork *wk) {
+static BOOL BadgeView_SequenceButton(BadgeViewWork *wk) {
     switch (wk->result) {
     case BADGE_HIT_EXIT:
         if (!ClActor_IsAnimActive(wk->actors[BADGE_ACTOR_EXIT])) {
-            wk->seq = BADGE_SEQ_FADE_OUT_START;
+            wk->seq = BADGE_SEQUENCE_FADE_OUT_START;
         }
     case BADGE_HIT_RETURN:
         if (!ClActor_IsAnimActive(wk->actors[BADGE_ACTOR_RETURN])) {
-            wk->seq = BADGE_SEQ_FADE_OUT_START;
+            wk->seq = BADGE_SEQUENCE_FADE_OUT_START;
         }
     case BADGE_HIT_CARD:
         if (!ClActor_IsAnimActive(wk->actors[BADGE_ACTOR_CARD])) {
-            wk->seq = BADGE_SEQ_FADE_OUT_START;
+            wk->seq = BADGE_SEQUENCE_FADE_OUT_START;
         }
         break;
     }
     return TRUE;
 }
 
-static BOOL BadgeView_SeqFadeOutStart(BadgeViewWork *wk) {
+static BOOL BadgeView_SequenceFadeOutStart(BadgeViewWork *wk) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_TRAINER_CARD_SCREEN);
-    wk->seq = BADGE_SEQ_FADE_OUT;
+    wk->seq = BADGE_SEQUENCE_FADE_OUT;
     return TRUE;
 }
 
 // Tells the trainer card's caller where to go: out to the field, back to the menu, or back to the card
-static BOOL BadgeView_SeqFadeOut(BadgeViewWork *wk) {
+static BOOL BadgeView_SequenceFadeOut(BadgeViewWork *wk) {
     if (GFL_WipeIsFinished()) {
         if (wk->result == BADGE_HIT_EXIT) {
-            wk->param->next = TRCARD_NEXT_END;
+            wk->param->next = TRAINER_CARD_NEXT_END;
             wk->param->result = 1;
-            wk->seq = BADGE_SEQ_FADE_IN;
+            wk->seq = BADGE_SEQUENCE_FADE_IN;
         } else if (wk->result == BADGE_HIT_RETURN) {
-            wk->param->next = TRCARD_NEXT_END;
+            wk->param->next = TRAINER_CARD_NEXT_END;
             wk->param->result = 0;
-            wk->seq = BADGE_SEQ_FADE_IN;
+            wk->seq = BADGE_SEQUENCE_FADE_IN;
         } else if (wk->result == BADGE_HIT_CARD) {
-            wk->param->next = TRCARD_NEXT_CARD;
-            wk->seq = BADGE_SEQ_FADE_IN;
+            wk->param->next = TRAINER_CARD_NEXT_CARD;
+            wk->seq = BADGE_SEQUENCE_FADE_IN;
         }
         return FALSE;
     }
@@ -1055,7 +1056,7 @@ static void BadgeView_HandleHit(BadgeViewWork *wk, int hit, BOOL key) {
             wk->kind = BADGE_MESSAGE_BADGE;
             if (!slide) {
                 BadgeView_DrawMessage(wk, BADGE_MESSAGE_BADGE, hit, 0);
-                BadgeView_FlushWin(wk);
+                BadgeView_FlushWindow(wk);
                 BadgeView_PlayBadgeSE(wk, wk->selected);
             }
             wk->mode = BADGE_MODE_BADGE;
@@ -1080,15 +1081,15 @@ static void BadgeView_HandleHit(BadgeViewWork *wk, int hit, BOOL key) {
                 BadgeView_Stub(wk, leader);
                 BadgeView_SelectLeader(wk, TRUE, leader);
                 BadgeView_SetModelVisible(wk, TRUE);
-                if (!BadgeView_IsPaletteAnime(wk)) {
-                    BadgeView_StartPaletteAnime(wk);
-                    BadgeView_SetPaletteAnime(wk, TRUE);
+                if (!BadgeView_IsPaletteAnim(wk)) {
+                    BadgeView_StartPaletteAnim(wk);
+                    BadgeView_SetPaletteAnim(wk, TRUE);
                 }
             } else {
                 BadgeView_SelectLeader(wk, FALSE, 0);
                 BadgeView_SetModelVisible(wk, FALSE);
-                BadgeView_StartPaletteAnime(wk);
-                BadgeView_SetPaletteAnime(wk, FALSE);
+                BadgeView_StartPaletteAnim(wk);
+                BadgeView_SetPaletteAnim(wk, FALSE);
             }
             if (slide == TRUE) {
                 BadgeView_StartMove(wk, BADGE_SLIDE_LEADER_IN);
@@ -1098,17 +1099,17 @@ static void BadgeView_HandleHit(BadgeViewWork *wk, int hit, BOOL key) {
             wk->kind = BADGE_MESSAGE_LEADER;
             if (!slide) {
                 BadgeView_DrawMessage(wk, BADGE_MESSAGE_LEADER, badge, 0);
-                BadgeView_FlushWin(wk);
+                BadgeView_FlushWindow(wk);
                 GFL_SndSEPlay(SEQ_SE_SW_CARD_22);
             }
-            wk->msgPage = 0;
-            BadgeView_SetTimer(wk, 0, sBadgeViewMessageFrames[wk->msgPage]);
+            wk->messagePage = 0;
+            BadgeView_SetTimer(wk, 0, sBadgeViewMessageFrames[wk->messagePage]);
             wk->mode = BADGE_MODE_LEADER;
         }
         break;
     case BADGE_HIT_CARD:
         if (!(wk->flags & (1 << BADGE_FLAG_BUTTON_OFF_SHIFT))) {
-            wk->seq = BADGE_SEQ_BUTTON;
+            wk->seq = BADGE_SEQUENCE_BUTTON;
             wk->result = hit;
             GFL_SndSEPlay(SEQ_SE_SW_CARD_01);
             ClActor_SetSequence(wk->actors[BADGE_ACTOR_CARD], 12);
@@ -1122,7 +1123,7 @@ static void BadgeView_HandleHit(BadgeViewWork *wk, int hit, BOOL key) {
     case BADGE_HIT_EXIT:
         if (!(wk->flags & (1 << (BADGE_FLAG_BUTTON_OFF_SHIFT + BADGE_BUTTON_EXIT)))) {
             GFL_SndSEPlay(SEQ_SE_SW_CARD_05);
-            wk->seq = BADGE_SEQ_BUTTON;
+            wk->seq = BADGE_SEQUENCE_BUTTON;
             wk->result = hit;
             ClActor_SetSequence(wk->actors[BADGE_ACTOR_EXIT], 8);
         }
@@ -1130,7 +1131,7 @@ static void BadgeView_HandleHit(BadgeViewWork *wk, int hit, BOOL key) {
     case BADGE_HIT_RETURN:
         if (wk->mode == BADGE_MODE_NONE) {
             GFL_SndSEPlay(SEQ_SE_SW_CARD_04);
-            wk->seq = BADGE_SEQ_BUTTON;
+            wk->seq = BADGE_SEQUENCE_BUTTON;
             wk->result = hit;
             ClActor_SetSequence(wk->actors[BADGE_ACTOR_RETURN], 9);
             if (key) {
@@ -1197,7 +1198,7 @@ static void BadgeView_InitBadges(BadgeViewWork *wk, int page, int pageMax) {
 static void BadgeView_SetPage(BadgeViewWork *wk, int page) {
     wk->page = page;
     BadgeView_InitBadges(wk, page, wk->pageMax);
-    BadgeView_FlushWin(wk);
+    BadgeView_FlushWindow(wk);
     BadgeView_SetMessageVisible(wk, FALSE);
     BadgeView_SelectLeader(wk, FALSE, 0);
     BadgeView_SetModelVisible(wk, FALSE);
@@ -1349,7 +1350,7 @@ static void BadgeView_UpdateMove(BadgeViewWork *wk) {
         wk->moveSeq = BADGE_MOVE_IN;
         wk->flags |= BADGE_FLAG_MOVING;
         BadgeView_SetButtonActive(wk, BADGE_BUTTON_SHORTCUT, FALSE);
-        BadgeView_StartPaletteAnime(wk);
+        BadgeView_StartPaletteAnim(wk);
         GFL_SndSEPlay(SEQ_SE_SW_CARD_12);
         break;
     case BADGE_MOVE_IN:
@@ -1362,14 +1363,14 @@ static void BadgeView_UpdateMove(BadgeViewWork *wk) {
         break;
     case BADGE_MOVE_IN_END:
         BadgeView_DrawMessage(wk, wk->kind, wk->selected, 0);
-        BadgeView_FlushWin(wk);
+        BadgeView_FlushWindow(wk);
         if (wk->mode == BADGE_MODE_LEADER && !wk->hasBadge[wk->selected]) {
             noLeader = TRUE;
         } else {
             noLeader = FALSE;
         }
         if (!noLeader) {
-            BadgeView_SetPaletteAnime(wk, TRUE);
+            BadgeView_SetPaletteAnim(wk, TRUE);
         }
         wk->flags |= BADGE_FLAG_MOVE_END;
         wk->moveSeq = BADGE_MOVE_DONE;
@@ -1389,12 +1390,12 @@ static void BadgeView_UpdateMove(BadgeViewWork *wk) {
         break;
     case BADGE_MOVE_OUT_END:
         GFL_BitmapFill(BmpWin_GetBitmap(wk->win), 0);
-        BadgeView_FlushWin(wk);
+        BadgeView_FlushWindow(wk);
         BadgeView_SetMessageVisible(wk, FALSE);
         BadgeView_SelectLeader(wk, FALSE, 0);
         BadgeView_SetModelVisible(wk, FALSE);
         BadgeView_SetButtonActive(wk, BADGE_BUTTON_SHORTCUT, TRUE);
-        BadgeView_SetPaletteAnime(wk, FALSE);
+        BadgeView_SetPaletteAnim(wk, FALSE);
         wk->flags |= BADGE_FLAG_MOVE_END;
         wk->moveSeq = BADGE_MOVE_DONE;
         break;
@@ -1458,17 +1459,17 @@ static void BadgeView_UpdateLeader(BadgeViewWork *wk) {
     } else if (hasBadge == TRUE) {
         if (BadgeView_TickTimer(wk, 0) <= 0) {
             changed = TRUE;
-            wk->msgPage = 1 - wk->msgPage;
-            BadgeView_SetTimer(wk, 0, sBadgeViewMessageFrames[wk->msgPage]);
-            BadgeView_DrawMessage(wk, wk->kind, wk->selected, wk->msgPage);
-            BadgeView_FlushWin(wk);
+            wk->messagePage = 1 - wk->messagePage;
+            BadgeView_SetTimer(wk, 0, sBadgeViewMessageFrames[wk->messagePage]);
+            BadgeView_DrawMessage(wk, wk->kind, wk->selected, wk->messagePage);
+            BadgeView_FlushWindow(wk);
         }
         if (!changed && GFL_HIDGetTouchPressedRect(sBadgeViewLeaderArea) == 0) {
-            if (wk->msgPage == 0) {
-                wk->msgPage = 1;
-                BadgeView_SetTimer(wk, 0, sBadgeViewMessageFrames[wk->msgPage]);
-                BadgeView_DrawMessage(wk, wk->kind, wk->selected, wk->msgPage);
-                BadgeView_FlushWin(wk);
+            if (wk->messagePage == 0) {
+                wk->messagePage = 1;
+                BadgeView_SetTimer(wk, 0, sBadgeViewMessageFrames[wk->messagePage]);
+                BadgeView_DrawMessage(wk, wk->kind, wk->selected, wk->messagePage);
+                BadgeView_FlushWindow(wk);
                 GFL_SndSEPlay(SEQ_SE_SW_CARD_02);
             } else {
                 BadgeView_StartMove(wk, BADGE_SLIDE_LEADER_OUT);
@@ -1533,7 +1534,7 @@ static void BadgeView_SetModelVisible(BadgeViewWork *wk, int visible) {
     }
 }
 
-static void BadgeView_StartPaletteAnime(BadgeViewWork *wk) {
+static void BadgeView_StartPaletteAnim(BadgeViewWork *wk) {
     wk->palAngle = 0x8000;
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_SUB, 0x1a0, wk->palette[0], 0x20);
 }
@@ -1543,7 +1544,7 @@ static void BadgeView_AnimatePalette(BadgeViewWork *wk) {
     int i;
     s16 ratio;
 
-    if (wk->flags & BADGE_FLAG_PALETTE_ANIME) {
+    if (wk->flags & BADGE_FLAG_PALETTE_ANIM) {
         wk->palAngle += 0x400;
         if (wk->palAngle >= 0x10000) {
             wk->palAngle -= 0x10000;
@@ -1570,18 +1571,18 @@ static void BadgeView_AnimatePalette(BadgeViewWork *wk) {
     }
 }
 
-static void BadgeView_SetPaletteAnime(BadgeViewWork *wk, int on) {
+static void BadgeView_SetPaletteAnim(BadgeViewWork *wk, int on) {
     if (on == TRUE) {
-        wk->flags |= BADGE_FLAG_PALETTE_ANIME;
+        wk->flags |= BADGE_FLAG_PALETTE_ANIM;
     } else {
-        wk->flags &= ~BADGE_FLAG_PALETTE_ANIME;
+        wk->flags &= ~BADGE_FLAG_PALETTE_ANIM;
     }
 }
 
-static BOOL BadgeView_IsPaletteAnime(BadgeViewWork *wk) {
+static BOOL BadgeView_IsPaletteAnim(BadgeViewWork *wk) {
     BOOL on = FALSE;
 
-    if (wk->flags & BADGE_FLAG_PALETTE_ANIME) {
+    if (wk->flags & BADGE_FLAG_PALETTE_ANIM) {
         on = TRUE;
     }
     return on;
@@ -1595,10 +1596,11 @@ static void BadgeView_LoadLeaders(BadgeViewWork *wk, u32 vramType) {
     for (i = 0; i < BADGE_COUNT; i++) {
         int trainerClass = sBadgeViewLeaderClasses[i];
 
-        wk->leaderRes[i].palette =
+        wk->leaderResource[i].palette =
             TrGra_LoadClActPalette(arc, trainerClass, vramType, i * 0x20, HEAPID_TRAINER_CARD_SCREEN);
-        wk->leaderRes[i].chars = TrGra_LoadClActChars(arc, trainerClass, vramType, HEAPID_TRAINER_CARD_SCREEN);
-        wk->leaderRes[i].cellAnims = TrGra_LoadClActCellAnims(trainerClass, 0, vramType, HEAPID_TRAINER_CARD_SCREEN);
+        wk->leaderResource[i].chars = TrGra_LoadClActChars(arc, trainerClass, vramType, HEAPID_TRAINER_CARD_SCREEN);
+        wk->leaderResource[i].cellAnims =
+            TrGra_LoadClActCellAnims(trainerClass, 0, vramType, HEAPID_TRAINER_CARD_SCREEN);
     }
     GFL_ArcToolFree(arc);
 }
@@ -1607,9 +1609,9 @@ static void BadgeView_FreeLeaders(BadgeViewWork *wk) {
     int i;
 
     for (i = 0; i < BADGE_COUNT; i++) {
-        ClActSys_FreeChars(wk->leaderRes[i].chars);
-        ClActSys_FreePltt(wk->leaderRes[i].palette);
-        ClActSys_FreeCellAnims(wk->leaderRes[i].cellAnims);
+        ClActSys_FreeChars(wk->leaderResource[i].chars);
+        ClActSys_FreePltt(wk->leaderResource[i].palette);
+        ClActSys_FreeCellAnims(wk->leaderResource[i].cellAnims);
     }
 }
 

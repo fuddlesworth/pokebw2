@@ -184,7 +184,7 @@ static void ManualExplain_CreateWindows(ManualExplain *explain) {
     explain->queues[WINDOW_UNUSED] = explain->common->titleQueue;
     explain->queues[WINDOW_TITLE] = explain->common->titleQueue;
     explain->queues[WINDOW_TEXT] = explain->common->queue;
-    str = GFL_MsgDataLoadStrbufNew(explain->common->msgManual, explain->param->titleMessage);
+    str = GFL_MsgDataLoadStrbufNew(explain->common->messageManual, explain->param->titleMessage);
     PrintQueue_PrintColor(explain->queues[WINDOW_TITLE], BmpWin_GetBitmap(explain->windows[WINDOW_TITLE]), 0, 1, str,
                           explain->common->font, TITLE_COLOR);
     GFL_StrBufFree(str);
@@ -227,7 +227,7 @@ static void ManualExplain_PrintPage(ManualExplain *explain) {
 
     PrintQueue_Clear(explain->queues[WINDOW_TEXT]);
     GFL_BitmapFill(BmpWin_GetBitmap(explain->windows[WINDOW_TEXT]), 0);
-    str = GFL_MsgDataLoadStrbufNew(explain->common->msgManual, explain->param->pages[explain->page].msg);
+    str = GFL_MsgDataLoadStrbufNew(explain->common->messageManual, explain->param->pages[explain->page].msg);
     PrintQueue_PrintColor(explain->queues[WINDOW_TEXT], BmpWin_GetBitmap(explain->windows[WINDOW_TEXT]), 4, 6, str,
                           explain->common->font, TEXT_COLOR);
     GFL_StrBufFree(str);

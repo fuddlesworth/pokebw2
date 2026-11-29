@@ -59,8 +59,8 @@ enum {
 };
 
 enum {
-    MONOLITH_RECORD_SEQ_INPUT,
-    MONOLITH_RECORD_SEQ_RETURN,
+    MONOLITH_RECORD_SEQUENCE_INPUT,
+    MONOLITH_RECORD_SEQUENCE_RETURN,
 };
 
 typedef struct {
@@ -89,12 +89,12 @@ static const TouchRect sMonolithRecordTouchRects[] = {
 };
 
 // The messages of the title, the records' labels and their values, which nothing reads
-const u16 MonolithRecord_UnusedMsgIds[] = { 4, 12, 13, 11, 14, 15, 17, 18, 16, 19, 20, 0 };
+const u16 MonolithRecord_UnusedMessageIds[] = { 4, 12, 13, 11, 14, 15, 17, 18, 16, 19, 20, 0 };
 
 // Reconstructed, not known from the ROM: MWCC puts the table with the touch rectangles in .rodata, as the original has
 // it, only when some code refers to it, even code it never emits. Nothing calls this
-static inline const u16 *MonolithRecord_GetUnusedMsgIds(void) {
-    return MonolithRecord_UnusedMsgIds;
+static inline const u16 *MonolithRecord_GetUnusedMessageIds(void) {
+    return MonolithRecord_UnusedMessageIds;
 }
 
 const GameProcFunctions MONOLITH_RECORD_PROC_FUNCTIONS = {
@@ -163,7 +163,7 @@ static BOOL MonolithRecord_Main(GameProc *proc, u32 *state, void *param, void *w
     }
     MonolithRecord_UpdateReturnButton(rw);
     switch (*state) {
-    case MONOLITH_RECORD_SEQ_INPUT:
+    case MONOLITH_RECORD_SEQUENCE_INPUT:
         pressed = GCTX_HIDGetPressedKeys();
         if (GFL_HIDGetTouchPressedRect(sMonolithRecordTouchRects) != TOUCH_RECT_NONE || (pressed & PAD_BUTTON_B)) {
             MonolithTool_PressReturnButton(&rw->returnButton);
@@ -176,7 +176,7 @@ static BOOL MonolithRecord_Main(GameProc *proc, u32 *state, void *param, void *w
             (*state)++;
         }
         break;
-    case MONOLITH_RECORD_SEQ_RETURN:
+    case MONOLITH_RECORD_SEQUENCE_RETURN:
         if (MonolithTool_IsReturnButtonBlinking(&rw->returnButton) == FALSE) {
             screen->next = MONOLITH_SCREEN_MENU;
             screen->state->menuCursor = MONOLITH_MENU_RECORDS;
@@ -272,49 +272,49 @@ static void MonolithRecord_Draw(MonolithScreenParam *screen, MonolithWork *wk, M
     MonolithTool_GetLevels(screen);
     str = GFL_StrBufCreate(256, HEAPID_MONOLITH);
     expanded = GFL_StrBufCreate(256, HEAPID_MONOLITH);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 4, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 4, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TITLE], wk->printQueue, 0, 4, str, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 12, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 12, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_HOSTED], wk->printQueue, 0, 0, str, wk->font);
     value = FestRecords_GetHosted(records);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 17, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 17, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_HOSTED], wk->printQueue,
                              MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 13, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 13, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_JOINED], wk->printQueue, 0, 0, str, wk->font);
     value = FestRecords_GetJoined(records);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 18, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 18, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_JOINED], wk->printQueue,
                              MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 11, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 11, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_COMPLETED], wk->printQueue, 0, 0, str, wk->font);
     value = FestRecords_GetCompleted(records);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 16, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 16, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_COMPLETED], wk->printQueue,
                              MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 14, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 14, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS], wk->printQueue, 0, 0, str,
                              wk->font);
     value = FestRecords_GetMostParticipants(records);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 19, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 19, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS], wk->printQueue,
                              MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 15, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 15, str);
     PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TOP_SCORES], wk->printQueue, 0, 0, str, wk->font);
     value = FestRecords_GetTopScores(records);
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 20, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 20, str);
     WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
     width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);

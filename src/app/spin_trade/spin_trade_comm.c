@@ -32,9 +32,9 @@ static void SpinTradeComm_RecvBadEggReport(int netId, int size, const void *data
 static void SpinTradeComm_RecvEggCheckOk(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void *SpinTradeComm_GetBlockRecvBuffer(int netId, void *work, int size);
 
-// The commands from SPIN_TRADE_NET_CMD_BASE
+// The commands from SPIN_TRADE_NET_COMMAND_BASE
 // clang-format off
-static const NetCommand sSpinTradeCommands[SPIN_TRADE_NET_CMD_COUNT] = {
+static const NetCommand sSpinTradeCommands[SPIN_TRADE_NET_COMMAND_COUNT] = {
     { SpinTradeComm_RecvJoin, NULL },
     { SpinTradeComm_RecvSignal, NULL },
     { SpinTradeComm_RecvCancel, NULL },
@@ -79,7 +79,7 @@ void SpinTradeComm_Free(SpinTradeCommWork *g2c) {
 }
 
 void SpinTradeComm_AddCommands(SpinTradeCommWork *g2c) {
-    NetCommand_AddTable(SPIN_TRADE_NET_CMD_BASE, sSpinTradeCommands, SPIN_TRADE_NET_CMD_COUNT, g2c);
+    NetCommand_AddTable(SPIN_TRADE_NET_COMMAND_BASE, sSpinTradeCommands, SPIN_TRADE_NET_COMMAND_COUNT, g2c);
 }
 
 void SpinTradeComm_End(SpinTradeCommWork *g2c) {
@@ -110,7 +110,7 @@ static void SpinTradeComm_RecvStart(int netId, int size, const void *data, void 
     if (NetSystem_GetNetId() != 0) {
         g2c->startCount = 0;
         g2c->started = TRUE;
-        SpinTradeReceipt_SetSeq(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQ_START, netId);
+        SpinTradeReceipt_SetSequence(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQUENCE_START, netId);
     }
 }
 
@@ -138,7 +138,7 @@ static void SpinTradeComm_RecvSignal(int netId, int size, const void *data, void
             case SPIN_TRADE_SIGNAL_LEAVE:
                 break;
             }
-            SpinTradeComm_Send(g2c, SPIN_TRADE_NET_CMD_SIGNAL, &answer, sizeof(answer));
+            SpinTradeComm_Send(g2c, SPIN_TRADE_NET_COMMAND_SIGNAL, &answer, sizeof(answer));
         }
     } else {
         switch (signal->type) {
@@ -147,16 +147,16 @@ static void SpinTradeComm_RecvSignal(int netId, int size, const void *data, void
 
             if (id == NetSystem_GetNetId()) {
                 if (!signal->ok) {
-                    SpinTradeReceipt_SetSeq(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQ_CANCEL_REFUSED, id);
+                    SpinTradeReceipt_SetSequence(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_REFUSED, id);
                 } else {
                     g2c->signalCount = signal->count;
-                    SpinTradeReceipt_SetSeq(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQ_CANCEL_OK, id);
+                    SpinTradeReceipt_SetSequence(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_OK, id);
                 }
             }
             break;
         }
         case SPIN_TRADE_SIGNAL_LEAVE:
-            SpinTradeReceipt_SetSeq(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQ_MEMBER_LEFT, signal->netId);
+            SpinTradeReceipt_SetSequence(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQUENCE_MEMBER_LEFT, signal->netId);
             break;
         }
     }
@@ -166,7 +166,7 @@ static void SpinTradeComm_RecvCancel(int netId, int size, const void *data, void
     SpinTradeCommWork *g2c = work;
 
     if (NetSystem_GetNetId() != 0) {
-        SpinTradeReceipt_SetSeq(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_MSG, 0);
+        SpinTradeReceipt_SetSequence(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_MESSAGE, 0);
     }
 }
 
@@ -178,7 +178,7 @@ static void SpinTradeComm_RecvJoin(int netId, int size, const void *data, void *
     SpinTradeCommWork *g2c = work;
     const u8 *id = data;
 
-    SpinTradeReceipt_SetSeqOnJoin(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQ_JOINED, *id);
+    SpinTradeReceipt_SetSequenceOnJoin(g2c->g2p->g2r, SPIN_TRADE_RECEIPT_SEQUENCE_JOINED, *id);
     if (NetSystem_GetNetId() == 0) {
         g2c->memberCountAck = 0;
     }

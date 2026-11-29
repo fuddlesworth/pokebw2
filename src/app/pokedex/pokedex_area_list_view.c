@@ -47,9 +47,9 @@
 
 static void PokedexAreaListView_InitVRAM(void);
 static void PokedexAreaListView_InitBG(void);
-static void PokedexAreaListView_InitActorSys(PokedexAreaListView *view);
+static void PokedexAreaListView_InitActorSystem(PokedexAreaListView *view);
 static void PokedexAreaListView_InitWindows(PokedexAreaListView *view);
-static void PokedexAreaListView_CreateActorSys(void);
+static void PokedexAreaListView_CreateActorSystem(void);
 static void PokedexAreaListView_LoadGraphics(void);
 static void PokedexAreaListView_CreateActors(PokedexAreaListView *view);
 static void PokedexAreaListView_InitPaletteFade(PokedexAreaListView *view);
@@ -137,7 +137,7 @@ void PokedexAreaListView_Init(PokedexAreaListView *view, GameData *gameData) {
     GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
     PokedexAreaListView_InitVRAM();
     PokedexAreaListView_InitBG();
-    PokedexAreaListView_InitActorSys(view);
+    PokedexAreaListView_InitActorSystem(view);
     PokedexAreaListView_InitWindows(view);
     PokedexAreaListView_CreateActors(view);
     PokedexAreaListView_LoadGraphics();
@@ -415,8 +415,8 @@ static void PokedexAreaListView_InitBG(void) {
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2, TRUE);
 }
 
-static void PokedexAreaListView_InitActorSys(PokedexAreaListView *view) {
-    PokedexAreaListView_CreateActorSys();
+static void PokedexAreaListView_InitActorSystem(PokedexAreaListView *view) {
+    PokedexAreaListView_CreateActorSystem();
     view->actorUnit = ClActUnit_Create(112, 0, HEAPID_POKEDEX_AREA_LIST);
     ClActUnit_UseSystemRenderer(view->actorUnit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
@@ -428,24 +428,24 @@ static void PokedexAreaListView_InitWindows(PokedexAreaListView *view) {
     BmpWin_InitAllocator(HEAPID_POKEDEX_AREA_LIST);
     view->printQueue = PrintQueue_CreateDefault(HEAPID_POKEDEX_AREA_LIST);
 
-    view->windows[POKEDEX_AREA_LIST_WIN_MAIN] = BmpWin_CreateDynamic(0, 0, 0, 32, 24, 15, 0);
-    BmpWin_FlushMap(view->windows[POKEDEX_AREA_LIST_WIN_MAIN]);
-    GFL_BitmapFill(BmpWin_GetBitmap(view->windows[POKEDEX_AREA_LIST_WIN_MAIN]), 0);
-    BmpWin_FlushChar(view->windows[POKEDEX_AREA_LIST_WIN_MAIN]);
+    view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN] = BmpWin_CreateDynamic(0, 0, 0, 32, 24, 15, 0);
+    BmpWin_FlushMap(view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN]);
+    GFL_BitmapFill(BmpWin_GetBitmap(view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN]), 0);
+    BmpWin_FlushChar(view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN]);
     GFL_BGSysQueueScrLoad(0);
-    PrintWindow_Init(&view->printWindows[POKEDEX_AREA_LIST_WIN_MAIN], view->windows[POKEDEX_AREA_LIST_WIN_MAIN]);
+    PrintWindow_Init(&view->printWindows[POKEDEX_AREA_LIST_WINDOW_MAIN], view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN]);
 
-    view->windows[POKEDEX_AREA_LIST_WIN_SUB] = BmpWin_CreateDynamic(4, 0, 0, 32, 24, 0, 0);
-    BmpWin_FlushMap(view->windows[POKEDEX_AREA_LIST_WIN_SUB]);
-    GFL_BitmapFill(BmpWin_GetBitmap(view->windows[POKEDEX_AREA_LIST_WIN_SUB]), 0);
-    BmpWin_FlushChar(view->windows[POKEDEX_AREA_LIST_WIN_SUB]);
+    view->windows[POKEDEX_AREA_LIST_WINDOW_SUB] = BmpWin_CreateDynamic(4, 0, 0, 32, 24, 0, 0);
+    BmpWin_FlushMap(view->windows[POKEDEX_AREA_LIST_WINDOW_SUB]);
+    GFL_BitmapFill(BmpWin_GetBitmap(view->windows[POKEDEX_AREA_LIST_WINDOW_SUB]), 0);
+    BmpWin_FlushChar(view->windows[POKEDEX_AREA_LIST_WINDOW_SUB]);
     GFL_BGSysQueueScrLoad(4);
-    PrintWindow_Init(&view->printWindows[POKEDEX_AREA_LIST_WIN_SUB], view->windows[POKEDEX_AREA_LIST_WIN_SUB]);
+    PrintWindow_Init(&view->printWindows[POKEDEX_AREA_LIST_WINDOW_SUB], view->windows[POKEDEX_AREA_LIST_WINDOW_SUB]);
 
     view->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_AREA_LIST);
 }
 
-static void PokedexAreaListView_CreateActorSys(void) {
+static void PokedexAreaListView_CreateActorSystem(void) {
     ClActSysSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 112, 112, 112, 0, 16, 16 };
 
     ClActSys_Create(&setup, &sPokedexAreaListVRAMConfig, HEAPID_POKEDEX_AREA_LIST);
@@ -497,7 +497,7 @@ static void PokedexAreaListView_CreateActors(PokedexAreaListView *view) {
         setup.paletteOffset = 0;
         setup.paletteStart = 0;
         setup.paletteCount = 7;
-        UIObjRes_Load(&view->res[POKEDEX_AREA_LIST_RES_MAIN], &setup, view->actorUnit, HEAPID_POKEDEX_AREA_LIST);
+        UIObjRes_Load(&view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], &setup, view->actorUnit, HEAPID_POKEDEX_AREA_LIST);
     }
     {
         UIObjResSetup setup;
@@ -512,7 +512,7 @@ static void PokedexAreaListView_CreateActors(PokedexAreaListView *view) {
         setup.paletteOffset = 0;
         setup.paletteStart = 0;
         setup.paletteCount = 7;
-        UIObjRes_Load(&view->res[POKEDEX_AREA_LIST_RES_SUB], &setup, view->actorUnit, HEAPID_POKEDEX_AREA_LIST);
+        UIObjRes_Load(&view->res[POKEDEX_AREA_LIST_RESOURCE_SUB], &setup, view->actorUnit, HEAPID_POKEDEX_AREA_LIST);
     }
     {
         UIObjResSetup setup;
@@ -527,18 +527,19 @@ static void PokedexAreaListView_CreateActors(PokedexAreaListView *view) {
         setup.paletteOffset = 10;
         setup.paletteStart = 0;
         setup.paletteCount = 3;
-        UIObjRes_Load(&view->res[POKEDEX_AREA_LIST_RES_TOUCHBAR], &setup, view->actorUnit, HEAPID_POKEDEX_AREA_LIST);
+        UIObjRes_Load(&view->res[POKEDEX_AREA_LIST_RESOURCE_TOUCHBAR], &setup, view->actorUnit,
+                      HEAPID_POKEDEX_AREA_LIST);
     }
 
     for (i = POKEDEX_AREA_LIST_OBJ_MARK; i < POKEDEX_AREA_LIST_OBJ_MARK + POKEDEX_AREA_LIST_MARK_COUNT; i++) {
-        view->actors[i] = UIObjRes_CreateActor(&view->res[POKEDEX_AREA_LIST_RES_MAIN], view->actorUnit, 0, 0, 12,
+        view->actors[i] = UIObjRes_CreateActor(&view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], view->actorUnit, 0, 0, 12,
                                                HEAPID_POKEDEX_AREA_LIST);
         ClActor_SetVisible(view->actors[i], FALSE);
         ClActor_SetBgPriority(view->actors[i], 2);
         ClActor_SetObjMode(view->actors[i], GX_OAM_MODE_XLU);
     }
     for (i = POKEDEX_AREA_LIST_OBJ_MARK_SUB; i < POKEDEX_AREA_LIST_OBJ_MARK_SUB + POKEDEX_AREA_LIST_MARK_COUNT; i++) {
-        view->actors[i] = UIObjRes_CreateActor(&view->res[POKEDEX_AREA_LIST_RES_SUB], view->actorUnit, 0, 0, 12,
+        view->actors[i] = UIObjRes_CreateActor(&view->res[POKEDEX_AREA_LIST_RESOURCE_SUB], view->actorUnit, 0, 0, 12,
                                                HEAPID_POKEDEX_AREA_LIST);
         ClActor_SetVisible(view->actors[i], FALSE);
         ClActor_SetBgPriority(view->actors[i], 2);
@@ -547,57 +548,57 @@ static void PokedexAreaListView_CreateActors(PokedexAreaListView *view) {
     // The marks' windows on the upper screen show the row under them unblended
     for (i = POKEDEX_AREA_LIST_OBJ_MARK_WINDOW; i < POKEDEX_AREA_LIST_OBJ_MARK_WINDOW + POKEDEX_AREA_LIST_MARK_COUNT;
          i++) {
-        view->actors[i] = UIObjRes_CreateActor(&view->res[POKEDEX_AREA_LIST_RES_SUB], view->actorUnit, 0, 0, 12,
+        view->actors[i] = UIObjRes_CreateActor(&view->res[POKEDEX_AREA_LIST_RESOURCE_SUB], view->actorUnit, 0, 0, 12,
                                                HEAPID_POKEDEX_AREA_LIST);
         ClActor_SetVisible(view->actors[i], TRUE);
         ClActor_SetObjMode(view->actors[i], 2);
     }
 
     view->actors[POKEDEX_AREA_LIST_OBJ_DECIDE] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_MAIN], view->actorUnit, 32, 64, 15, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], view->actorUnit, 32, 64, 15, HEAPID_POKEDEX_AREA_LIST);
     ClActor_SetVisible(view->actors[POKEDEX_AREA_LIST_OBJ_DECIDE], TRUE);
     ClActor_SetAutoAnim(view->actors[POKEDEX_AREA_LIST_OBJ_DECIDE], TRUE);
 
     view->actors[POKEDEX_AREA_LIST_OBJ_MODE_UPPER] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_MAIN], view->actorUnit, 32, 110, 13, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], view->actorUnit, 32, 110, 13, HEAPID_POKEDEX_AREA_LIST);
     ClActor_SetVisible(view->actors[POKEDEX_AREA_LIST_OBJ_MODE_UPPER], TRUE);
     ClActor_SetBgPriority(view->actors[POKEDEX_AREA_LIST_OBJ_MODE_UPPER], 2);
 
     view->actors[POKEDEX_AREA_LIST_OBJ_MODE_LOWER] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_MAIN], view->actorUnit, 32, 133, 13, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], view->actorUnit, 32, 133, 13, HEAPID_POKEDEX_AREA_LIST);
     ClActor_SetVisible(view->actors[POKEDEX_AREA_LIST_OBJ_MODE_LOWER], TRUE);
     ClActor_SetBgPriority(view->actors[POKEDEX_AREA_LIST_OBJ_MODE_LOWER], 2);
 
     view->actors[POKEDEX_AREA_LIST_OBJ_MODE_HABITAT] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_MAIN], view->actorUnit, 32, 156, 14, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], view->actorUnit, 32, 156, 14, HEAPID_POKEDEX_AREA_LIST);
     ClActor_SetVisible(view->actors[POKEDEX_AREA_LIST_OBJ_MODE_HABITAT], TRUE);
     ClActor_SetBgPriority(view->actors[POKEDEX_AREA_LIST_OBJ_MODE_HABITAT], 2);
 
     view->actors[POKEDEX_AREA_LIST_OBJ_MODE] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_MAIN], view->actorUnit, 32, 180, 1, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], view->actorUnit, 32, 180, 1, HEAPID_POKEDEX_AREA_LIST);
     ClActor_SetVisible(view->actors[POKEDEX_AREA_LIST_OBJ_MODE], TRUE);
 
     view->actors[POKEDEX_AREA_LIST_OBJ_SCROLL_BAR] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_MAIN], view->actorUnit, 0, 0, 2, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], view->actorUnit, 0, 0, 2, HEAPID_POKEDEX_AREA_LIST);
 
     view->actors[POKEDEX_AREA_LIST_OBJ_SCROLL_RAIL] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_MAIN], view->actorUnit, 252, 84, 3, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], view->actorUnit, 252, 84, 3, HEAPID_POKEDEX_AREA_LIST);
     ClActor_SetBgPriority(view->actors[POKEDEX_AREA_LIST_OBJ_SCROLL_RAIL], 1);
 
     view->actors[POKEDEX_AREA_LIST_OBJ_MARK_FRAME] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_MAIN], view->actorUnit, 0, 0, 32, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN], view->actorUnit, 0, 0, 32, HEAPID_POKEDEX_AREA_LIST);
     ClActor_SetBgPriority(view->actors[POKEDEX_AREA_LIST_OBJ_MARK_FRAME], 1);
 
     view->actors[POKEDEX_AREA_LIST_OBJ_PAGE_UP] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_TOUCHBAR], view->actorUnit, 132, 168, 4, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_TOUCHBAR], view->actorUnit, 132, 168, 4, HEAPID_POKEDEX_AREA_LIST);
     view->actors[POKEDEX_AREA_LIST_OBJ_PAGE_DOWN] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_TOUCHBAR], view->actorUnit, 156, 168, 5, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_TOUCHBAR], view->actorUnit, 156, 168, 5, HEAPID_POKEDEX_AREA_LIST);
     view->actors[POKEDEX_AREA_LIST_OBJ_SHORTCUT] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_TOUCHBAR], view->actorUnit, 184, 172, 6, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_TOUCHBAR], view->actorUnit, 184, 172, 6, HEAPID_POKEDEX_AREA_LIST);
     view->actors[POKEDEX_AREA_LIST_OBJ_EXIT] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_TOUCHBAR], view->actorUnit, 208, 168, 0, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_TOUCHBAR], view->actorUnit, 208, 168, 0, HEAPID_POKEDEX_AREA_LIST);
     view->actors[POKEDEX_AREA_LIST_OBJ_RETURN] = UIObjRes_CreateActor(
-        &view->res[POKEDEX_AREA_LIST_RES_TOUCHBAR], view->actorUnit, 232, 168, 1, HEAPID_POKEDEX_AREA_LIST);
+        &view->res[POKEDEX_AREA_LIST_RESOURCE_TOUCHBAR], view->actorUnit, 232, 168, 1, HEAPID_POKEDEX_AREA_LIST);
 }
 
 static void PokedexAreaListView_InitPaletteFade(PokedexAreaListView *view) {
@@ -641,9 +642,9 @@ static void PokedexAreaListView_ExitBG(void) {
 }
 
 static void PokedexAreaListView_ExitActors(PokedexAreaListView *view) {
-    UIObjRes_Free(&view->res[POKEDEX_AREA_LIST_RES_MAIN]);
-    UIObjRes_Free(&view->res[POKEDEX_AREA_LIST_RES_SUB]);
-    UIObjRes_Free(&view->res[POKEDEX_AREA_LIST_RES_TOUCHBAR]);
+    UIObjRes_Free(&view->res[POKEDEX_AREA_LIST_RESOURCE_MAIN]);
+    UIObjRes_Free(&view->res[POKEDEX_AREA_LIST_RESOURCE_SUB]);
+    UIObjRes_Free(&view->res[POKEDEX_AREA_LIST_RESOURCE_TOUCHBAR]);
     ClActUnit_Delete(view->actorUnit);
     ClActSys_Delete();
 }
@@ -661,8 +662,8 @@ static void PokedexAreaListView_ExitWindows(PokedexAreaListView *view) {
     PrintQueue_Free(view->printQueue);
     GFL_FontFree(view->font);
     BmpWin_FreeAllocator();
-    BmpWin_Free(view->windows[POKEDEX_AREA_LIST_WIN_MAIN]);
-    BmpWin_Free(view->windows[POKEDEX_AREA_LIST_WIN_SUB]);
+    BmpWin_Free(view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN]);
+    BmpWin_Free(view->windows[POKEDEX_AREA_LIST_WINDOW_SUB]);
 }
 
 void PokedexAreaListView_StartFade(PokedexAreaListView *view, u8 start, u8 end) {
@@ -680,14 +681,14 @@ void PokedexAreaListView_StartFade(PokedexAreaListView *view, u8 start, u8 end) 
 static void PokedexAreaListView_InitBlink(PokedexAreaListView *view) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_AREA_LIST);
 
-    view->blinkAnm = BlinkPalAnm_Create(16, 5, 0xfffe, HEAPID_POKEDEX_AREA_LIST);
-    BlinkPalAnm_SetPalBufferArcTool(view->blinkAnm, arc, 53, 16, 32);
+    view->blinkAnim = BlinkPalAnm_Create(16, 5, 0xfffe, HEAPID_POKEDEX_AREA_LIST);
+    BlinkPalAnm_SetPalBufferArcTool(view->blinkAnim, arc, 53, 16, 32);
     view->blinkPaused = TRUE;
     GFL_ArcToolFree(arc);
 }
 
 static void PokedexAreaListView_ExitBlink(PokedexAreaListView *view) {
-    BlinkPalAnm_Free(view->blinkAnm);
+    BlinkPalAnm_Free(view->blinkAnim);
 }
 
 static void PokedexAreaListView_InitBlend(void) {
@@ -746,11 +747,11 @@ void PokedexAreaListView_Print(u32 window, StrBuf *stringBuffer, PokedexAreaList
     BmpWin *bmpWin;
 
     switch (window) {
-    case POKEDEX_AREA_LIST_WIN_MAIN:
-        bmpWin = view->windows[POKEDEX_AREA_LIST_WIN_MAIN];
+    case POKEDEX_AREA_LIST_WINDOW_MAIN:
+        bmpWin = view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN];
         break;
-    case POKEDEX_AREA_LIST_WIN_SUB:
-        bmpWin = view->windows[POKEDEX_AREA_LIST_WIN_SUB];
+    case POKEDEX_AREA_LIST_WINDOW_SUB:
+        bmpWin = view->windows[POKEDEX_AREA_LIST_WINDOW_SUB];
         break;
     }
     GFL_BitmapFillArea(BmpWin_GetBitmap(bmpWin), x, y, width, height, 0);
@@ -758,18 +759,18 @@ void PokedexAreaListView_Print(u32 window, StrBuf *stringBuffer, PokedexAreaList
 }
 
 static void PokedexAreaListView_Blink(PokedexAreaListView *view) {
-    BlinkPalAnm_Main(view->blinkAnm);
+    BlinkPalAnm_Main(view->blinkAnim);
 }
 
 void PokedexAreaListView_FillWindow(u32 window, u8 color, PokedexAreaListView *view) {
     BmpWin *bmpWin;
 
     switch (window) {
-    case POKEDEX_AREA_LIST_WIN_MAIN:
-        bmpWin = view->windows[POKEDEX_AREA_LIST_WIN_MAIN];
+    case POKEDEX_AREA_LIST_WINDOW_MAIN:
+        bmpWin = view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN];
         break;
-    case POKEDEX_AREA_LIST_WIN_SUB:
-        bmpWin = view->windows[POKEDEX_AREA_LIST_WIN_SUB];
+    case POKEDEX_AREA_LIST_WINDOW_SUB:
+        bmpWin = view->windows[POKEDEX_AREA_LIST_WINDOW_SUB];
         break;
     }
     GFL_BitmapFill(BmpWin_GetBitmap(bmpWin), color);

@@ -45,29 +45,29 @@ enum {
     POKEDEX_SEARCH_OBJ_COUNT = POKEDEX_SEARCH_OBJ_SHAPE_ICON_WINDOW + POKEDEX_SEARCH_SHAPE_COUNT,
 };
 
-#define POKEDEX_SEARCH_CHAR_RES_COUNT 6
-#define POKEDEX_SEARCH_PALETTE_RES_COUNT 6
-#define POKEDEX_SEARCH_CELL_RES_COUNT 4
+#define POKEDEX_SEARCH_CHAR_RESOURCE_COUNT 6
+#define POKEDEX_SEARCH_PALETTE_RESOURCE_COUNT 6
+#define POKEDEX_SEARCH_CELL_RESOURCE_COUNT 4
 
 // The windows
 enum {
-    POKEDEX_SEARCH_WIN_MODE,
-    POKEDEX_SEARCH_WIN_INFO,
-    POKEDEX_SEARCH_WIN_ORDER_LABEL,
-    POKEDEX_SEARCH_WIN_INITIAL_LABEL,
-    POKEDEX_SEARCH_WIN_TYPE_LABEL,
-    POKEDEX_SEARCH_WIN_COLOR_LABEL,
-    POKEDEX_SEARCH_WIN_SHAPE_LABEL,
-    POKEDEX_SEARCH_WIN_ORDER,
-    POKEDEX_SEARCH_WIN_INITIAL,
-    POKEDEX_SEARCH_WIN_TYPE,
-    POKEDEX_SEARCH_WIN_COLOR,
-    POKEDEX_SEARCH_WIN_START,
+    POKEDEX_SEARCH_WINDOW_MODE,
+    POKEDEX_SEARCH_WINDOW_INFO,
+    POKEDEX_SEARCH_WINDOW_ORDER_LABEL,
+    POKEDEX_SEARCH_WINDOW_INITIAL_LABEL,
+    POKEDEX_SEARCH_WINDOW_TYPE_LABEL,
+    POKEDEX_SEARCH_WINDOW_COLOR_LABEL,
+    POKEDEX_SEARCH_WINDOW_SHAPE_LABEL,
+    POKEDEX_SEARCH_WINDOW_ORDER,
+    POKEDEX_SEARCH_WINDOW_INITIAL,
+    POKEDEX_SEARCH_WINDOW_TYPE,
+    POKEDEX_SEARCH_WINDOW_COLOR,
+    POKEDEX_SEARCH_WINDOW_START,
     // On the top screen while a list is open: the criterion's name and its values
-    POKEDEX_SEARCH_WIN_TOP_LABEL,
-    POKEDEX_SEARCH_WIN_TOP_VALUE,
-    POKEDEX_SEARCH_WIN_TOP_VALUE2,
-    POKEDEX_SEARCH_WIN_MESSAGE,
+    POKEDEX_SEARCH_WINDOW_TOP_LABEL,
+    POKEDEX_SEARCH_WINDOW_TOP_VALUE,
+    POKEDEX_SEARCH_WINDOW_TOP_VALUE2,
+    POKEDEX_SEARCH_WINDOW_MESSAGE,
     POKEDEX_SEARCH_WIN_COUNT,
 };
 
@@ -99,13 +99,13 @@ typedef struct {
     int subSeq;
     // The sequences after the page's end or the list's scroll, and after a button's animation
     int nextSeq;
-    int buttonNextSeq;
-    BGWinFrame *bgWinFrame;
+    int buttonNextSequence;
+    BGWinFrame *bgWindowFrame;
     CellActorUnit *actorUnit;
     CellActor *actors[POKEDEX_SEARCH_OBJ_COUNT];
-    u32 charRes[POKEDEX_SEARCH_CHAR_RES_COUNT];
-    u32 paletteRes[POKEDEX_SEARCH_PALETTE_RES_COUNT];
-    u32 cellRes[POKEDEX_SEARCH_CELL_RES_COUNT];
+    u32 charRes[POKEDEX_SEARCH_CHAR_RESOURCE_COUNT];
+    u32 paletteRes[POKEDEX_SEARCH_PALETTE_RESOURCE_COUNT];
+    u32 cellRes[POKEDEX_SEARCH_CELL_RESOURCE_COUNT];
     PrintWindow windows[POKEDEX_SEARCH_WIN_COUNT];
     Font *font;
     MsgData *msgData;
@@ -116,10 +116,10 @@ typedef struct {
     StrBuf *itemNames[POKEDEX_SEARCH_ITEM_NAME_COUNT];
     u32 listRows;
     CursorMove *cursorMove;
-    BlinkPalAnm *blinkAnm;
+    BlinkPalAnm *blinkAnim;
     u8 bgRequest;
     u8 page;
-    u8 initSeq;
+    u8 initSequence;
     u8 timer;
     // The screen of the search's progress bar
     u16 *loadingScreen;
@@ -154,12 +154,12 @@ void PokedexSearchMain_StartFade(PokedexSearchWork *wk, u8 start, u8 end);
 void PokedexSearchMain_SetBlend(BOOL enabled);
 void PokedexSearchMain_InitWindow(void);
 void PokedexSearchMain_ExitWindow(void);
-void PokedexSearchMain_InitMsg(PokedexSearchWork *wk);
-void PokedexSearchMain_ExitMsg(PokedexSearchWork *wk);
-void PokedexSearchMain_InitBlinkAnm(PokedexSearchWork *wk);
-void PokedexSearchMain_ExitBlinkAnm(PokedexSearchWork *wk);
-void PokedexSearchMain_InitBGWinFrame(PokedexSearchWork *wk);
-void PokedexSearchMain_ExitBGWinFrame(PokedexSearchWork *wk);
+void PokedexSearchMain_InitMessage(PokedexSearchWork *wk);
+void PokedexSearchMain_ExitMessage(PokedexSearchWork *wk);
+void PokedexSearchMain_InitBlinkAnim(PokedexSearchWork *wk);
+void PokedexSearchMain_ExitBlinkAnim(PokedexSearchWork *wk);
+void PokedexSearchMain_InitBGWindowFrame(PokedexSearchWork *wk);
+void PokedexSearchMain_ExitBGWindowFrame(PokedexSearchWork *wk);
 void PokedexSearchMain_LoadMainScreen(PokedexSearchWork *wk);
 void PokedexSearchMain_LoadOrderScreen(PokedexSearchWork *wk);
 void PokedexSearchMain_LoadInitialScreen(PokedexSearchWork *wk);
@@ -175,16 +175,16 @@ void PokedexSearchMain_RequestBGOn(PokedexSearchWork *wk);
 // Hides the page's BGs and clears their screens
 void PokedexSearchMain_ClearPage(PokedexSearchWork *wk);
 // The touch bar and its buttons, below the screen at first, slide by speed pixels a frame
-void PokedexSearchMain_InitFramePos(PokedexSearchWork *wk);
+void PokedexSearchMain_InitFramePosition(PokedexSearchWork *wk);
 void PokedexSearchMain_StartFrameMove(PokedexSearchWork *wk, s16 speed);
 BOOL PokedexSearchMain_UpdateFrameMove(PokedexSearchWork *wk);
 // A type from its position in the list, its position, and the message of the type at a position or of a type
-u32 PokedexSearchMain_ListPosToType(PokedexSearchWork *wk, u32 pos);
-u32 PokedexSearchMain_TypeToListPos(PokedexSearchWork *wk, u32 type);
-u32 PokedexSearchMain_GetListPosTypeMsg(PokedexSearchWork *wk, u32 pos);
-u32 PokedexSearchMain_GetTypeMsg(PokedexSearchWork *wk, u32 type);
+u32 PokedexSearchMain_ListPositionToType(PokedexSearchWork *wk, u32 pos);
+u32 PokedexSearchMain_TypeToListPosition(PokedexSearchWork *wk, u32 type);
+u32 PokedexSearchMain_GetListPositionTypeMessage(PokedexSearchWork *wk, u32 pos);
+u32 PokedexSearchMain_GetTypeMessage(PokedexSearchWork *wk, u32 type);
 // The criteria's shape is its position in the list while the screen runs
-void PokedexSearchMain_ShapeToListPos(PokedexSearchWork *wk);
-void PokedexSearchMain_ListPosToShape(PokedexSearchWork *wk);
+void PokedexSearchMain_ShapeToListPosition(PokedexSearchWork *wk);
+void PokedexSearchMain_ListPositionToShape(PokedexSearchWork *wk);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_SEARCH_MAIN_H

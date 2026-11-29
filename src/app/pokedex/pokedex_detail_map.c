@@ -61,16 +61,16 @@
      GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD)
 
 enum {
-    MAP_SEQ_INIT,
-    MAP_SEQ_FADE_IN_SUB,
-    MAP_SEQ_FADE_IN,
-    MAP_SEQ_WAIT_FADE_IN,
-    MAP_SEQ_WAIT_STEP,
-    MAP_SEQ_MAIN,
-    MAP_SEQ_WAIT_EXIT,
-    MAP_SEQ_WAIT_FADE_OUT,
-    MAP_SEQ_FADE_OUT_SUB,
-    MAP_SEQ_EXIT,
+    MAP_SEQUENCE_INIT,
+    MAP_SEQUENCE_FADE_IN_SUB,
+    MAP_SEQUENCE_FADE_IN,
+    MAP_SEQUENCE_WAIT_FADE_IN,
+    MAP_SEQUENCE_WAIT_STEP,
+    MAP_SEQUENCE_MAIN,
+    MAP_SEQUENCE_WAIT_EXIT,
+    MAP_SEQUENCE_WAIT_FADE_OUT,
+    MAP_SEQUENCE_FADE_OUT_SUB,
+    MAP_SEQUENCE_EXIT,
 };
 
 // How the page ends
@@ -122,7 +122,7 @@ enum {
 // bar's place button replaces, the cursor, the picked place's marker and the player's
 enum {
     ACTOR_SEASON,
-    ACTOR_SEASON_PREV,
+    ACTOR_SEASON_PREVIOUS,
     ACTOR_SEASON_NEXT,
     ACTOR_UNKNOWN,
     ACTOR_BUTTON,
@@ -236,7 +236,7 @@ typedef struct {
     u8 vblankRequest;
     PokedexDetailBlend *blendMain;
     PokedexDetailBlend *blendSub;
-    PokedexDetailPalFade *palFade;
+    PokedexDetailPaletteFade *palFade;
     int exit;
     BOOL inputEnabled;
     // An arrow of the touch bar was touched, the Pokémon it moved to is shown, and the arrow's animation has played
@@ -254,13 +254,13 @@ typedef struct {
     u16 id;
 } MapPlaceFlag;
 
-static BOOL PokedexDetailMap_Init(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailMap_Init(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                   PokedexDetailCommon *common);
-static BOOL PokedexDetailMap_Exit(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailMap_Exit(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                   PokedexDetailCommon *common);
-static BOOL PokedexDetailMap_Main(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailMap_Main(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                   PokedexDetailCommon *common);
-static void PokedexDetailMap_Command(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailMap_Command(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                      PokedexDetailCommon *common, int command);
 static void PokedexDetailMap_VBlank(TCB *tcb, void *data);
 static void PokedexDetailMap_InitPlaceOrder(PokedexDetailMapParam *param, PokedexDetailMapWork *wk,
@@ -465,7 +465,7 @@ void PokedexDetailMap_InitParam(PokedexDetailMapParam *param, HeapID heapId) {
     param->place = ZONE_MAX;
 }
 
-static BOOL PokedexDetailMap_Init(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailMap_Init(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                   PokedexDetailCommon *common) {
     PokedexDetailMapParam *param = param_;
     GameData *gameData = PokedexDetailCommon_GetGameData(common);
@@ -473,9 +473,9 @@ static BOOL PokedexDetailMap_Init(PokedexDetailProcSys *sys, int *seq, void *par
     u8 i;
 
     GFL_OvlLoad(OVERLAY_TOWNMAP);
-    wk = PokedexDetailProcSys_AllocWork(sys, sizeof(PokedexDetailMapWork), param->heapId);
+    wk = PokedexDetailProcSystem_AllocWork(sys, sizeof(PokedexDetailMapWork), param->heapId);
     MI_CpuFill8(wk, 0, sizeof(PokedexDetailMapWork));
-    wk->unit = PokedexDetailGraphic_GetClActUnit(PokedexDetailCommon_GetGraphic(common));
+    wk->unit = PokedexDetailGraphic_GetCellActorUnit(PokedexDetailCommon_GetGraphic(common));
     wk->font = PokedexDetailCommon_GetFont(common);
     for (i = 0; i < 2; i++) {
         wk->icons[i] = NULL;
@@ -503,8 +503,8 @@ static BOOL PokedexDetailMap_Init(PokedexDetailProcSys *sys, int *seq, void *par
     PokedexDetailBlend_InitPlanes(wk->blendSub);
     PokedexDetailBlend_SetOut(0, wk->blendMain);
     PokedexDetailBlend_SetOut(1, wk->blendSub);
-    wk->palFade =
-        PokedexDetailPalFade_CreateEx(param->heapId, POKEDEX_DETAIL_PALFADE_SUB_BG | POKEDEX_DETAIL_PALFADE_SUB_OBJ);
+    wk->palFade = PokedexDetailPaletteFade_CreateEx(param->heapId,
+                                                    POKEDEX_DETAIL_PALFADE_SUB_BG | POKEDEX_DETAIL_PALFADE_SUB_OBJ);
     wk->exit = MAP_EXIT_NONE;
     wk->inputEnabled = TRUE;
     wk->arrowPushed = FALSE;
@@ -513,7 +513,7 @@ static BOOL PokedexDetailMap_Init(PokedexDetailProcSys *sys, int *seq, void *par
     return TRUE;
 }
 
-static BOOL PokedexDetailMap_Exit(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailMap_Exit(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                   PokedexDetailCommon *common) {
     PokedexDetailMapParam *param = param_;
     PokedexDetailMapWork *wk = work;
@@ -533,19 +533,19 @@ static BOOL PokedexDetailMap_Exit(PokedexDetailProcSys *sys, int *seq, void *par
     PokedexDetailMap_FreePlaces(param, wk, common);
     PokedexDetailMap_FreeAreas(param, wk, common);
     PokedexDetailMap_FreeActors(param, wk, common);
-    PokedexDetailPalFade_Free(wk->palFade);
+    PokedexDetailPaletteFade_Free(wk->palFade);
     PokedexDetailBlend_Free(wk->blendSub);
     PokedexDetailBlend_Free(wk->blendMain);
     PokedexDetailMap_FreePrintQueues(param, wk, common);
     GFL_TCBRemove(wk->vblankTcb);
     GFL_ArcToolFree(wk->habitatArc);
     TownMapData_Free(wk->townmap);
-    PokedexDetailProcSys_FreeWork(sys);
+    PokedexDetailProcSystem_FreeWork(sys);
     GFL_OvlUnload(OVERLAY_TOWNMAP);
     return TRUE;
 }
 
-static BOOL PokedexDetailMap_Main(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailMap_Main(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                   PokedexDetailCommon *common) {
     PokedexDetailMapParam *param = param_;
     PokedexDetailMapWork *wk = work;
@@ -553,11 +553,11 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSys *sys, int *seq, void *par
     PokedexDetailHeadbar *headbar = PokedexDetailCommon_GetHeadbar(common);
 
     switch (*seq) {
-    case MAP_SEQ_INIT: {
+    case MAP_SEQUENCE_INIT: {
         u32 i;
         u8 bg;
 
-        *seq = MAP_SEQ_FADE_IN_SUB;
+        *seq = MAP_SEQUENCE_FADE_IN_SUB;
         GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BG0_AS_2D);
         for (i = 0; i < NELEMS(sPokedexDetailMapBGSetups); i++) {
             GFL_BGSysReleaseBG(sPokedexDetailMapBGSetups[i].bg);
@@ -594,19 +594,19 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSys *sys, int *seq, void *par
         if (wk->found == TRUE) {
             PokedexDetailMap_SetPlayerMarkerVisible(param, wk, common, TRUE);
         }
-        PokedexDetailPalFade_ReadPalettes(wk->palFade);
-        PokedexDetailPalFade_SetHidden(wk->palFade);
+        PokedexDetailPaletteFade_ReadPalettes(wk->palFade);
+        PokedexDetailPaletteFade_SetHidden(wk->palFade);
         break;
     }
-    case MAP_SEQ_FADE_IN_SUB:
-        *seq = MAP_SEQ_FADE_IN;
+    case MAP_SEQUENCE_FADE_IN_SUB:
+        *seq = MAP_SEQUENCE_FADE_IN;
         PokedexDetailBlend_SetIn(1, wk->blendSub);
         PokedexDetailMap_SetIconsOpaque(param, wk, common);
         break;
-    case MAP_SEQ_FADE_IN:
-        *seq = MAP_SEQ_WAIT_FADE_IN;
+    case MAP_SEQUENCE_FADE_IN:
+        *seq = MAP_SEQUENCE_WAIT_FADE_IN;
         PokedexDetailBlend_StartIn(wk->blendMain);
-        PokedexDetailPalFade_StartIn(wk->palFade);
+        PokedexDetailPaletteFade_StartIn(wk->palFade);
         if (PokedexDetailTouchbar_GetState(touchbar) != POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
             PokedexDetailTouchbar_SetType(touchbar, POKEDEX_DETAIL_TOUCHBAR_GENERAL, POKEDEX_DETAIL_PAGE_MAP - 1,
                                           PokedexDetailCommon_GetCount(common) > 1 ? TRUE : FALSE);
@@ -623,27 +623,27 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSys *sys, int *seq, void *par
             PokedexDetailHeadbar_Appear(headbar);
         }
         break;
-    case MAP_SEQ_WAIT_FADE_IN:
-        if (!PokedexDetailBlend_IsActive(wk->blendMain) && !PokedexDetailPalFade_IsFading(wk->palFade) &&
+    case MAP_SEQUENCE_WAIT_FADE_IN:
+        if (!PokedexDetailBlend_IsActive(wk->blendMain) && !PokedexDetailPaletteFade_IsFading(wk->palFade) &&
             PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
             PokedexDetailTouchbar_Unlock(touchbar);
             PokedexDetailMap_SetActorsOpaque(param, wk, common);
             PokedexDetailMap_ShowHabitat(param, wk, common);
-            *seq = MAP_SEQ_WAIT_STEP;
+            *seq = MAP_SEQUENCE_WAIT_STEP;
         }
         break;
-    case MAP_SEQ_WAIT_STEP:
+    case MAP_SEQUENCE_WAIT_STEP:
         if (wk->step == MAP_STEP_NONE) {
             PokedexDetailTouchbar_SetActive(touchbar, TRUE);
             wk->active = TRUE;
-            *seq = MAP_SEQ_MAIN;
+            *seq = MAP_SEQUENCE_MAIN;
         }
         break;
-    case MAP_SEQ_MAIN:
+    case MAP_SEQUENCE_MAIN:
         if (wk->exit != MAP_EXIT_NONE) {
             PokedexDetailMap_StartExit(param, wk, common);
-            *seq = MAP_SEQ_WAIT_EXIT;
+            *seq = MAP_SEQUENCE_WAIT_EXIT;
         } else {
             if (wk->found == TRUE) {
                 PokedexDetailMap_UpdateGlow(wk);
@@ -651,22 +651,22 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSys *sys, int *seq, void *par
             PokedexDetailMap_HandleInput(param, wk, common);
         }
         break;
-    case MAP_SEQ_WAIT_EXIT:
+    case MAP_SEQUENCE_WAIT_EXIT:
         if (wk->step == MAP_STEP_NONE) {
             PokedexDetailMap_SetActorsBlended(param, wk, common);
-            *seq = MAP_SEQ_WAIT_FADE_OUT;
+            *seq = MAP_SEQUENCE_WAIT_FADE_OUT;
             PokedexDetailBlend_StartOut(wk->blendMain);
-            PokedexDetailPalFade_StartOut(wk->palFade);
+            PokedexDetailPaletteFade_StartOut(wk->palFade);
             PokedexDetailHeadbar_Disappear(headbar);
             if (wk->exit == MAP_EXIT_SCREEN) {
                 PokedexDetailTouchbar_Disappear(touchbar, 0);
             }
         }
         break;
-    case MAP_SEQ_WAIT_FADE_OUT: {
+    case MAP_SEQUENCE_WAIT_FADE_OUT: {
         BOOL done = FALSE;
 
-        if (!PokedexDetailBlend_IsActive(wk->blendMain) && !PokedexDetailPalFade_IsFading(wk->palFade) &&
+        if (!PokedexDetailBlend_IsActive(wk->blendMain) && !PokedexDetailPaletteFade_IsFading(wk->palFade) &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
             if (wk->exit == MAP_EXIT_SCREEN) {
                 if (PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
@@ -677,16 +677,16 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSys *sys, int *seq, void *par
             }
         }
         if (done) {
-            *seq = MAP_SEQ_FADE_OUT_SUB;
+            *seq = MAP_SEQUENCE_FADE_OUT_SUB;
         }
         break;
     }
-    case MAP_SEQ_FADE_OUT_SUB:
-        *seq = MAP_SEQ_EXIT;
+    case MAP_SEQUENCE_FADE_OUT_SUB:
+        *seq = MAP_SEQUENCE_EXIT;
         PokedexDetailMap_SetIconsBlended(param, wk, common);
         PokedexDetailBlend_SetOut(1, wk->blendSub);
         break;
-    case MAP_SEQ_EXIT: {
+    case MAP_SEQUENCE_EXIT: {
         u32 i;
 
         PokedexDetailMap_FreeMapBG(param, wk, common);
@@ -702,19 +702,19 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSys *sys, int *seq, void *par
     }
     }
 
-    if (*seq >= MAP_SEQ_FADE_IN) {
+    if (*seq >= MAP_SEQUENCE_FADE_IN) {
         PokedexDetailBackground_Update(wk->background);
         PokedexDetailMap_UpdateSlide(param, wk, common);
         PokedexDetailMap_UpdateArrow(param, wk, common);
     }
     PokedexDetailMap_UpdateState(param, wk, common);
     PokedexDetailBlend_Update(wk->blendMain, wk->blendSub);
-    PokedexDetailPalFade_Update(wk->palFade);
+    PokedexDetailPaletteFade_Update(wk->palFade);
     PokedexDetailMap_UpdatePrint(param, wk, common);
     return FALSE;
 }
 
-static void PokedexDetailMap_Command(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailMap_Command(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                      PokedexDetailCommon *common, int command) {
     PokedexDetailMapWork *wk = work;
 
@@ -724,38 +724,38 @@ static void PokedexDetailMap_Command(PokedexDetailProcSys *sys, int *seq, void *
 
         // Input waits while the bar's icons play their animations
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CLOSE_TOUCH:
-        case POKEDEX_DETAIL_CMD_RETURN_TOUCH:
-        case POKEDEX_DETAIL_CMD_CUR_D_TOUCH:
-        case POKEDEX_DETAIL_CMD_CUR_U_TOUCH:
-        case POKEDEX_DETAIL_CMD_CHECK_TOUCH:
-        case POKEDEX_DETAIL_CMD_INFO_TOUCH:
-        case POKEDEX_DETAIL_CMD_VOICE_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_TOUCH:
-        case POKEDEX_DETAIL_CMD_MAP_RETURN_TOUCH:
-        case POKEDEX_DETAIL_CMD_MAP_PLACE_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CLOSE_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_RETURN_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_D_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_U_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CHECK_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_INFO_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_VOICE_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_MAP_RETURN_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_MAP_PLACE_TOUCH:
             wk->inputEnabled = FALSE;
             break;
-        case POKEDEX_DETAIL_CMD_MAP_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_MAP_TOUCH:
             break;
         }
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CLOSE:
-        case POKEDEX_DETAIL_CMD_RETURN:
-        case POKEDEX_DETAIL_CMD_CUR_D:
-        case POKEDEX_DETAIL_CMD_CUR_U:
-        case POKEDEX_DETAIL_CMD_CHECK:
-        case POKEDEX_DETAIL_CMD_INFO:
-        case POKEDEX_DETAIL_CMD_VOICE:
-        case POKEDEX_DETAIL_CMD_FORM:
-        case POKEDEX_DETAIL_CMD_MAP_RETURN:
+        case POKEDEX_DETAIL_COMMAND_CLOSE:
+        case POKEDEX_DETAIL_COMMAND_RETURN:
+        case POKEDEX_DETAIL_COMMAND_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_CHECK:
+        case POKEDEX_DETAIL_COMMAND_INFO:
+        case POKEDEX_DETAIL_COMMAND_VOICE:
+        case POKEDEX_DETAIL_COMMAND_FORM:
+        case POKEDEX_DETAIL_COMMAND_MAP_RETURN:
             unlock = TRUE;
             wk->inputEnabled = TRUE;
             break;
         }
 
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CUR_D_TOUCH: {
+        case POKEDEX_DETAIL_COMMAND_CUR_D_TOUCH: {
             u16 species = PokedexDetailCommon_GetSpecies(common);
 
             PokedexDetailCommon_GoNext(common);
@@ -772,10 +772,10 @@ static void PokedexDetailMap_Command(PokedexDetailProcSys *sys, int *seq, void *
             }
             break;
         }
-        case POKEDEX_DETAIL_CMD_CUR_U_TOUCH: {
+        case POKEDEX_DETAIL_COMMAND_CUR_U_TOUCH: {
             u16 species = PokedexDetailCommon_GetSpecies(common);
 
-            PokedexDetailCommon_GoPrev(common);
+            PokedexDetailCommon_GoPrevious(common);
             if (species != PokedexDetailCommon_GetSpecies(common)) {
                 PokedexDetailMap_LoadPokemon(param, wk, common);
                 PokedexDetailMap_ShowHabitat(param, wk, common);
@@ -792,18 +792,18 @@ static void PokedexDetailMap_Command(PokedexDetailProcSys *sys, int *seq, void *
         }
 
         switch (command) {
-        case POKEDEX_DETAIL_CMD_NONE:
+        case POKEDEX_DETAIL_COMMAND_NONE:
             break;
-        case POKEDEX_DETAIL_CMD_CLOSE:
-        case POKEDEX_DETAIL_CMD_RETURN:
+        case POKEDEX_DETAIL_COMMAND_CLOSE:
+        case POKEDEX_DETAIL_COMMAND_RETURN:
             wk->exit = MAP_EXIT_SCREEN;
             break;
-        case POKEDEX_DETAIL_CMD_INFO:
-        case POKEDEX_DETAIL_CMD_VOICE:
-        case POKEDEX_DETAIL_CMD_FORM:
+        case POKEDEX_DETAIL_COMMAND_INFO:
+        case POKEDEX_DETAIL_COMMAND_VOICE:
+        case POKEDEX_DETAIL_COMMAND_FORM:
             wk->exit = MAP_EXIT_PAGE;
             break;
-        case POKEDEX_DETAIL_CMD_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_CUR_D:
             if (wk->arrowPushed) {
                 wk->arrowDone = TRUE;
                 if (wk->arrowLoaded) {
@@ -812,7 +812,7 @@ static void PokedexDetailMap_Command(PokedexDetailProcSys *sys, int *seq, void *
                 }
             }
             break;
-        case POKEDEX_DETAIL_CMD_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_CUR_U:
             if (wk->arrowPushed) {
                 wk->arrowDone = TRUE;
                 if (wk->arrowLoaded) {
@@ -821,15 +821,15 @@ static void PokedexDetailMap_Command(PokedexDetailProcSys *sys, int *seq, void *
                 }
             }
             break;
-        case POKEDEX_DETAIL_CMD_CHECK:
+        case POKEDEX_DETAIL_COMMAND_CHECK:
             GameData_SetKeyItemRegistration(PokedexDetailCommon_GetGameData(common), SHORTCUT_POKEDEX_MAP,
                                             PokedexDetailTouchbar_GetCheck(touchbar));
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_MAP_RETURN:
+        case POKEDEX_DETAIL_COMMAND_MAP_RETURN:
             PokedexDetailMap_SetState(param, wk, common, MAP_STATE_CLOSE_START);
             break;
-        case POKEDEX_DETAIL_CMD_MAP_PLACE: {
+        case POKEDEX_DETAIL_COMMAND_MAP_PLACE: {
             PokedexHabitatSave *habitatList =
                 SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(PokedexDetailCommon_GetGameData(common)));
 
@@ -870,7 +870,7 @@ static void PokedexDetailMap_VBlank(TCB *tcb, void *data) {
         break;
     }
     wk->vblankRequest = VBLANK_NONE;
-    PokedexDetailPalFade_VBlank(wk->palFade);
+    PokedexDetailPaletteFade_VBlank(wk->palFade);
 }
 
 static void PokedexDetailMap_InitPlaceOrder(PokedexDetailMapParam *param, PokedexDetailMapWork *wk,
@@ -941,7 +941,7 @@ static void PokedexDetailMap_CreateActors(PokedexDetailMapParam *param, PokedexD
         u8 priorities[ACTOR_COUNT] = { 2, 1, 0, 3, 0, 0, 1, 2 };
         ClActorSetup setup;
         ClActorPos pos;
-        ClActorPos buttonPos;
+        ClActorPos buttonPosition;
 
         MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
         for (i = ACTOR_CURSOR; i < ACTOR_COUNT; i++) {
@@ -965,9 +965,9 @@ static void PokedexDetailMap_CreateActors(PokedexDetailMapParam *param, PokedexD
         for (i = 0; i < ACTOR_CURSOR; i++) {
             ClActor_SetSurfacePos(wk->actors[i], &pos, CLACT_SURFACE_MAIN);
         }
-        buttonPos.x = 132;
-        buttonPos.y = 176;
-        ClActor_SetSurfacePos(wk->actors[ACTOR_BUTTON], &buttonPos, CLACT_SURFACE_MAIN);
+        buttonPosition.x = 132;
+        buttonPosition.y = 176;
+        ClActor_SetSurfacePos(wk->actors[ACTOR_BUTTON], &buttonPosition, CLACT_SURFACE_MAIN);
     }
     wk->arrow = ACTOR_NONE;
 }
@@ -1261,9 +1261,9 @@ static void PokedexDetailMap_UpdateArrow(PokedexDetailMapParam *param, PokedexDe
 
     if (wk->arrow == ACTOR_SEASON_NEXT) {
         anim = 2;
-        other = ACTOR_SEASON_PREV;
+        other = ACTOR_SEASON_PREVIOUS;
         otherAnim = 4;
-    } else if (wk->arrow == ACTOR_SEASON_PREV) {
+    } else if (wk->arrow == ACTOR_SEASON_PREVIOUS) {
         anim = 4;
         other = ACTOR_SEASON_NEXT;
         otherAnim = 2;
@@ -1672,7 +1672,7 @@ static void PokedexDetailMap_MoveCursor(PokedexDetailMapParam *param, PokedexDet
     }
 
     if (!GCTX_HIDIsUsingTouch()) {
-        u8 prevPlace = wk->place;
+        u8 previousPlace = wk->place;
         BOOL moved = FALSE;
         BOOL nearFound = FALSE;
         BOOL snap = FALSE;
@@ -1681,7 +1681,7 @@ static void PokedexDetailMap_MoveCursor(PokedexDetailMapParam *param, PokedexDet
         VecFx32 placeVec;
         VecFx32 cursorVec;
         ClActorPos cursorPos;
-        ClActorPos placePos;
+        ClActorPos placePosition;
         u8 nearPlace;
         u32 held;
 
@@ -1705,10 +1705,10 @@ static void PokedexDetailMap_MoveCursor(PokedexDetailMapParam *param, PokedexDet
         nearPlace = PokedexDetailMap_FindNearestPlace(param, wk, common, cursorPos.x, cursorPos.y);
         if (nearPlace != NO_PLACE) {
             nearFound = TRUE;
-            placePos.x = TownMapData_GetParam(wk->townmap, nearPlace, TOWNMAP_PARAM_CURSOR_X);
-            placePos.y = TownMapData_GetParam(wk->townmap, nearPlace, TOWNMAP_PARAM_CURSOR_Y);
-            placeVec.x = FX32_CONST(placePos.x);
-            placeVec.y = FX32_CONST(placePos.y);
+            placePosition.x = TownMapData_GetParam(wk->townmap, nearPlace, TOWNMAP_PARAM_CURSOR_X);
+            placePosition.y = TownMapData_GetParam(wk->townmap, nearPlace, TOWNMAP_PARAM_CURSOR_Y);
+            placeVec.x = FX32_CONST(placePosition.x);
+            placeVec.y = FX32_CONST(placePosition.y);
             placeVec.z = 0;
             cursorVec.x = FX32_CONST(cursorPos.x);
             cursorVec.y = FX32_CONST(cursorPos.y);
@@ -1726,7 +1726,7 @@ static void PokedexDetailMap_MoveCursor(PokedexDetailMapParam *param, PokedexDet
             return;
         }
         if (!moved && nearFound && snap) {
-            cursorPos = placePos;
+            cursorPos = placePosition;
         } else {
             fx32 dx;
             fx32 dy;
@@ -1751,7 +1751,7 @@ static void PokedexDetailMap_MoveCursor(PokedexDetailMapParam *param, PokedexDet
         cursorPos.y = MATH_CLAMP(cursorPos.y, 8, 168);
         ClActor_SetSurfacePos(wk->actors[ACTOR_CURSOR], &cursorPos, CLACT_SURFACE_MAIN);
         wk->place = PokedexDetailMap_FindTouchedPlace(param, wk, common, cursorPos.x, cursorPos.y);
-        if (wk->place != prevPlace) {
+        if (wk->place != previousPlace) {
             PokedexDetailMap_PrintPlace(param, wk, common);
             PokedexDetailMap_UpdateKinds(param, wk, common);
             if (wk->place != NO_PLACE) {
@@ -1759,12 +1759,12 @@ static void PokedexDetailMap_MoveCursor(PokedexDetailMapParam *param, PokedexDet
             }
         }
     } else if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-        u8 prevPlace = wk->place;
+        u8 previousPlace = wk->place;
 
         wk->place = PokedexDetailMap_FindTouchedPlace(param, wk, common, x, y);
         PokedexDetailMap_PrintPlace(param, wk, common);
         PokedexDetailMap_UpdateKinds(param, wk, common);
-        if (prevPlace == wk->place) {
+        if (previousPlace == wk->place) {
             PokedexDetailTouchbar_PushMapPlace(PokedexDetailCommon_GetTouchbar(common));
             return;
         }
@@ -2042,15 +2042,15 @@ static void PokedexDetailMap_LoadPokemon(PokedexDetailMapParam *param, PokedexDe
             BmpWin_FlushChar(wk->windows[WINDOW_SEASON]);
             ClActor_SetVisible(wk->actors[ACTOR_SEASON], FALSE);
             ClActor_SetVisible(wk->actors[ACTOR_SEASON_NEXT], FALSE);
-            ClActor_SetVisible(wk->actors[ACTOR_SEASON_PREV], FALSE);
+            ClActor_SetVisible(wk->actors[ACTOR_SEASON_PREVIOUS], FALSE);
         }
     } else if (wasBySeason == FALSE) {
         PokedexDetailMap_PrintSeason(param, wk, common);
         ClActor_SetVisible(wk->actors[ACTOR_SEASON], TRUE);
         ClActor_SetSequence(wk->actors[ACTOR_SEASON_NEXT], 2);
         ClActor_SetVisible(wk->actors[ACTOR_SEASON_NEXT], TRUE);
-        ClActor_SetSequence(wk->actors[ACTOR_SEASON_PREV], 4);
-        ClActor_SetVisible(wk->actors[ACTOR_SEASON_PREV], TRUE);
+        ClActor_SetSequence(wk->actors[ACTOR_SEASON_PREVIOUS], 4);
+        ClActor_SetVisible(wk->actors[ACTOR_SEASON_PREVIOUS], TRUE);
     }
 }
 
@@ -2110,9 +2110,9 @@ static void PokedexDetailMap_ChangeSeason(PokedexDetailMapParam *param, PokedexD
     if (next) {
         wk->arrow = ACTOR_SEASON_NEXT;
         anim = 3;
-        other = ACTOR_SEASON_PREV;
+        other = ACTOR_SEASON_PREVIOUS;
     } else {
-        wk->arrow = ACTOR_SEASON_PREV;
+        wk->arrow = ACTOR_SEASON_PREVIOUS;
         anim = 5;
         other = ACTOR_SEASON_NEXT;
     }

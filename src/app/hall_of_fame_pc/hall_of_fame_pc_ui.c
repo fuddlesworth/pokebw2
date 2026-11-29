@@ -43,7 +43,7 @@ u32 HallOfFamePCUi_PageMain(HallOfFamePCWork *wk) {
     return ret;
 }
 
-u32 HallOfFamePCUi_PokeMain(HallOfFamePCWork *wk) {
+u32 HallOfFamePCUi_PokemonMain(HallOfFamePCWork *wk) {
     u32 ret = GFL_HIDGetTouchPressedRect(sHallOfFamePCUiTouchRects);
 
     if (ret != HALL_OF_FAME_PC_UI_RETURN) {
@@ -64,7 +64,7 @@ u32 HallOfFamePCUi_PokeMain(HallOfFamePCWork *wk) {
     return ret;
 }
 
-// The Pokémon touched this frame as a HALL_OF_FAME_PC_UI_POKE, the one in front where several overlap
+// The Pokémon touched this frame as a HALL_OF_FAME_PC_UI_POKEMON, the one in front where several overlap
 static u32 HallOfFamePCUi_HitPokemon(HallOfFamePCWork *wk) {
     u32 tpX, tpY;
     u32 i;
@@ -78,13 +78,13 @@ static u32 HallOfFamePCUi_HitPokemon(HallOfFamePCWork *wk) {
         return HALL_OF_FAME_PC_UI_NONE;
     }
 
-    base = HallOfFamePCObj_GetPokeBase(wk);
+    base = HallOfFamePCObj_GetPokemonBase(wk);
     hit = -1;
     for (i = base; i < base + HALL_OF_FAME_TEAM_SIZE; i++) {
         if (wk->actors[i] == NULL) {
             continue;
         }
-        HallOfFamePCObj_GetPos(wk, i, &x, &y);
+        HallOfFamePCObj_GetPosition(wk, i, &x, &y);
         left = x - 48;
         right = x + 48;
         top = y - 48;
@@ -113,7 +113,7 @@ static u32 HallOfFamePCUi_HitPokemon(HallOfFamePCWork *wk) {
     }
 
     if (hit != -1) {
-        return HALL_OF_FAME_PC_UI_POKE + hit % HALL_OF_FAME_TEAM_SIZE;
+        return HALL_OF_FAME_PC_UI_POKEMON + hit % HALL_OF_FAME_TEAM_SIZE;
     }
     return HALL_OF_FAME_PC_UI_NONE;
 }

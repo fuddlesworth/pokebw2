@@ -45,7 +45,7 @@ enum {
     REPORT_STATE_SETUP,
     REPORT_STATE_ASK,
     REPORT_STATE_WAIT_ASK,
-    REPORT_STATE_YES_NO,
+    REPORT_STATE_YES_NUMBER,
     REPORT_STATE_START_SAVE,
     REPORT_STATE_WAIT_PRINT,
     REPORT_STATE_WAIT_PLAYER,
@@ -97,13 +97,13 @@ static BOOL Report_UpdateStream(EventSaveWork *work);
 static BOOL Report_UpdateMessage(EventSaveWork *work);
 static void Report_PrintMessageInstant(EventSaveWork *work, u32 messageId);
 static BOOL Report_UpdatePrintQueue(EventSaveWork *work);
-static void Report_CreateYesNoRes(EventSaveWork *work);
-static void Report_FreeYesNoRes(EventSaveWork *work);
+static void Report_CreateYesNoResource(EventSaveWork *work);
+static void Report_FreeYesNoResource(EventSaveWork *work);
 static void Report_OpenYesNoMenu(EventSaveWork *work);
 static int Report_UpdateYesNoMenu(EventSaveWork *work);
-static void Report_StartPlayerSaveSeq(EventSaveWork *work);
-static void Report_EndPlayerSaveSeq(EventSaveWork *work);
-static BOOL Report_IsPlayerSeqDone(EventSaveWork *work);
+static void Report_StartPlayerSaveSequence(EventSaveWork *work);
+static void Report_EndPlayerSaveSequence(EventSaveWork *work);
+static BOOL Report_IsPlayerSequenceDone(EventSaveWork *work);
 static BOOL Report_IsAvatarReady(EventSaveWork *work);
 static void Report_StartSaveIcon(EventSaveWork *work);
 static void Report_EndSaveIcon(EventSaveWork *work);
@@ -129,7 +129,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
             work->report->printQueue = PrintQueue_CreateDefault(work->heapId);
             work->report->timer = 0;
             Report_CreateWindow(work);
-            Report_CreateYesNoRes(work);
+            Report_CreateYesNoResource(work);
             *state = REPORT_STATE_ASK;
         }
         break;
@@ -140,10 +140,10 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
     case REPORT_STATE_WAIT_ASK:
         if (Report_UpdateMessage(work) == FALSE) {
             Report_OpenYesNoMenu(work);
-            *state = REPORT_STATE_YES_NO;
+            *state = REPORT_STATE_YES_NUMBER;
         }
         break;
-    case REPORT_STATE_YES_NO:
+    case REPORT_STATE_YES_NUMBER:
         switch (Report_UpdateYesNoMenu(work)) {
         case 0:
             if (SaveControl_IsNewGameOverSave(work->save) == TRUE) {
@@ -171,12 +171,12 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         break;
     case REPORT_STATE_WAIT_PRINT:
         if (Report_UpdatePrintQueue(work) == TRUE) {
-            Report_StartPlayerSaveSeq(work);
+            Report_StartPlayerSaveSequence(work);
             *state = REPORT_STATE_WAIT_PLAYER;
         }
         break;
     case REPORT_STATE_WAIT_PLAYER:
-        if (Report_IsPlayerSeqDone(work) == TRUE) {
+        if (Report_IsPlayerSequenceDone(work) == TRUE) {
             *state = REPORT_STATE_SAVE;
         }
         break;
@@ -201,7 +201,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         case SAVE_RESULT_NG:
             FieldSubscreen_Report_StopBar(Field_GetSubscreen(work->field));
             Report_EndSaveIcon(work);
-            Report_EndPlayerSaveSeq(work);
+            Report_EndPlayerSaveSequence(work);
             Report_PrintMessage(work, Global10520_Text_SaveError);
             WaitIcon_Free(work->report->waitIcon);
             *state = REPORT_STATE_SAVE_FAILED;
@@ -212,7 +212,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         if (FieldSubscreen_Report_IsBarFull(Field_GetSubscreen(work->field)) == TRUE) {
             GFL_SndSEPlay(SEQ_SE_SAVE);
             Report_EndSaveIcon(work);
-            Report_EndPlayerSaveSeq(work);
+            Report_EndPlayerSaveSequence(work);
             wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
             str = GFL_MsgDataLoadStrbufNew(work->report->msgData, Global10520_Text_SavedGame);
             copyVarForText(wordSet, 0, GetGameDataPlayerInfo(GSYS_GetGameData(work->gameSystem)));
@@ -225,7 +225,8 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         }
         break;
     case REPORT_STATE_WAIT_SAVED_MESSAGE:
-        if (Report_IsPlayerSeqDone(work) == TRUE && Report_IsAvatarReady(work) && Report_UpdateMessage(work) == FALSE) {
+        if (Report_IsPlayerSequenceDone(work) == TRUE && Report_IsAvatarReady(work) &&
+            Report_UpdateMessage(work) == FALSE) {
             *state = REPORT_STATE_WAIT_SAVE_SE;
         }
         break;
@@ -235,7 +236,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         }
         break;
     case REPORT_STATE_SAVE_FAILED:
-        if (Report_IsPlayerSeqDone(work) != TRUE || !Report_IsAvatarReady(work)) {
+        if (Report_IsPlayerSequenceDone(work) != TRUE || !Report_IsAvatarReady(work)) {
             break;
         }
         *state = REPORT_STATE_WAIT_MESSAGE;
@@ -285,7 +286,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
 }
 
 static void Report_Exit(EventSaveWork *work) {
-    Report_FreeYesNoRes(work);
+    Report_FreeYesNoResource(work);
     Report_FreeWindow(work);
     PrintQueue_Free(work->report->printQueue);
     KeyCursor_Free(work->report->cursor);
@@ -395,7 +396,7 @@ static BOOL Report_UpdatePrintQueue(EventSaveWork *work) {
     return PrintQueue_IsEmpty(work->report->printQueue);
 }
 
-static void Report_CreateYesNoRes(EventSaveWork *work) {
+static void Report_CreateYesNoResource(EventSaveWork *work) {
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, work->heapId);
 
     work->report->items[0].str = GFL_MsgDataLoadStrbufNew(msgData, Report_Text_Yes);
@@ -409,7 +410,7 @@ static void Report_CreateYesNoRes(EventSaveWork *work) {
                                                   MsgBGPrinter_GetPrintQue(work->msgBgSys), work->heapId);
 }
 
-static void Report_FreeYesNoRes(EventSaveWork *work) {
+static void Report_FreeYesNoResource(EventSaveWork *work) {
     AppTaskMenuRes_Free(work->report->menuRes);
     GFL_StrBufFree(work->report->items[1].str);
     GFL_StrBufFree(work->report->items[0].str);
@@ -445,7 +446,7 @@ static int Report_UpdateYesNoMenu(EventSaveWork *work) {
     return -1;
 }
 
-static void Report_StartPlayerSaveSeq(EventSaveWork *work) {
+static void Report_StartPlayerSaveSequence(EventSaveWork *work) {
     FieldPlayer *player = Field_GetPlayer(work->field);
     FieldActor *actor;
 
@@ -458,7 +459,7 @@ static void Report_StartPlayerSaveSeq(EventSaveWork *work) {
     }
 }
 
-static void Report_EndPlayerSaveSeq(EventSaveWork *work) {
+static void Report_EndPlayerSaveSequence(EventSaveWork *work) {
     FieldPlayer *player = Field_GetPlayer(work->field);
 
     if (FieldPlayer_CheckNotWaterForm(player) == TRUE) {
@@ -467,7 +468,7 @@ static void Report_EndPlayerSaveSeq(EventSaveWork *work) {
     }
 }
 
-static BOOL Report_IsPlayerSeqDone(EventSaveWork *work) {
+static BOOL Report_IsPlayerSequenceDone(EventSaveWork *work) {
     FieldPlayer *player = Field_GetPlayer(work->field);
 
     if (FieldPlayer_CheckNotWaterForm(player) == FALSE) {

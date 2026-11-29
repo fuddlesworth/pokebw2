@@ -51,10 +51,10 @@ enum {
 
 // The cell actor resources: a palette and the characters of each member's trainer, and the cells
 enum {
-    SPIN_TRADE_RECEIPT_RES_PLTT,
-    SPIN_TRADE_RECEIPT_RES_CHAR = SPIN_TRADE_RECEIPT_RES_PLTT + SPIN_TRADE_MEMBER_MAX,
-    SPIN_TRADE_RECEIPT_RES_CELL = SPIN_TRADE_RECEIPT_RES_CHAR + SPIN_TRADE_MEMBER_MAX,
-    SPIN_TRADE_RECEIPT_RES_COUNT,
+    SPIN_TRADE_RECEIPT_RESOURCE_PLTT,
+    SPIN_TRADE_RECEIPT_RESOURCE_CHAR = SPIN_TRADE_RECEIPT_RESOURCE_PLTT + SPIN_TRADE_MEMBER_MAX,
+    SPIN_TRADE_RECEIPT_RESOURCE_CELL = SPIN_TRADE_RECEIPT_RESOURCE_CHAR + SPIN_TRADE_MEMBER_MAX,
+    SPIN_TRADE_RECEIPT_RESOURCE_COUNT,
 };
 
 // What a member's trainer does next
@@ -66,7 +66,7 @@ enum {
 };
 
 // End marker of the trainer palette animation.
-#define SPIN_TRADE_RECEIPT_PAL_ANIM_END 0xff
+#define SPIN_TRADE_RECEIPT_PALETTE_ANIM_END 0xff
 
 #define SPIN_TRADE_RECEIPT_COLOR_NAME PRINT_COLOR(1, 4, 0)
 #define SPIN_TRADE_RECEIPT_COLOR_SELF PRINT_COLOR(2, 3, 0)
@@ -78,13 +78,13 @@ typedef struct {
     int counter;
     void *file;
     NNSG2dPaletteData *palette;
-} SpinTradeReceiptPalAnim;
+} SpinTradeReceiptPaletteAnim;
 
 typedef struct {
     u8 wait;
     // The palette's row in the file, 0xff at the end
     u8 palette;
-} SpinTradeReceiptPalAnimStep;
+} SpinTradeReceiptPaletteAnimStep;
 
 typedef struct {
     UnionAppMember *member;
@@ -108,16 +108,16 @@ typedef struct {
 typedef struct {
     u16 x;
     u16 y;
-} SpinTradeReceiptPos;
+} SpinTradeReceiptPosition;
 
 struct SpinTradeReceiptWork {
-    int procSeq;
+    int procSequence;
     u8 padding4[4];
     BOOL receiptDone;
     SpinTradeProcWork *g2p;
     SpinTradeCommWork *g2c;
     u8 padding14[4];
-    SpinTradeReceiptPalAnim palAnim;
+    SpinTradeReceiptPaletteAnim palAnim;
     u8 padding2C[4];
     TCB *vblankTcb;
     ArcTool *trainerArc;
@@ -130,7 +130,7 @@ struct SpinTradeReceiptWork {
     StrBuf *titleBuf;
     u8 padding64[4];
     CellActorUnit *actorUnit;
-    u32 resources[SPIN_TRADE_RECEIPT_RES_COUNT];
+    u32 resources[SPIN_TRADE_RECEIPT_RESOURCE_COUNT];
     u8 padding98[4];
     CellActor *actors[SPIN_TRADE_MEMBER_MAX];
     u8 paddingB0[0x20];
@@ -149,7 +149,7 @@ struct SpinTradeReceiptWork {
     void *trainerPaletteFile;
     NNSG2dPaletteData *trainerPalette;
     int seq;
-    // The sequence after SPIN_TRADE_RECEIPT_SEQ_MSG_WAIT
+    // The sequence after SPIN_TRADE_RECEIPT_SEQUENCE_MESSAGE_WAIT
     int nextSeq;
     u8 padding120[4];
     int wait;
@@ -172,12 +172,12 @@ struct SpinTradeReceiptWork {
     SpinTradeReceiptMemberId ids[SPIN_TRADE_MEMBER_MAX];
 };
 
-typedef int (*SpinTradeReceiptSeqFunc)(SpinTradeReceiptWork *wk, int procSeq);
+typedef int (*SpinTradeReceiptSequenceFunction)(SpinTradeReceiptWork *wk, int procSequence);
 
 static UnionApp *SpinTradeReceipt_GetUnionApp(SpinTradeReceiptWork *wk);
 static void SpinTradeReceipt_OnJoin(u8 netId, UnionAppMember *member, void *work);
 static void SpinTradeReceipt_OnLeave(u8 netId, UnionAppMember *member, void *work);
-static void SpinTradeReceipt_UpdatePalAnim(TCB *tcb, SpinTradeReceiptWork *data);
+static void SpinTradeReceipt_UpdatePaletteAnim(TCB *tcb, SpinTradeReceiptWork *data);
 static void SpinTradeReceipt_VBlank(TCB *tcb, void *data);
 static void SpinTradeReceipt_UpdatePrint(SpinTradeReceiptWork *wk);
 static void SpinTradeReceipt_SetVRAMBanks(void);
@@ -186,43 +186,43 @@ static void SpinTradeReceipt_InitWork(SpinTradeReceiptWork *wk, ArcTool *arc);
 static void SpinTradeReceipt_FreeWork(SpinTradeReceiptWork *wk);
 static void SpinTradeReceipt_ExitBG(void);
 static void SpinTradeReceipt_LoadBG(SpinTradeReceiptWork *wk, ArcTool *arc);
-static void SpinTradeReceipt_InitActorSys(SpinTradeReceiptWork *wk, ArcTool *arc);
-static void SpinTradeReceipt_ExitActorSys(SpinTradeReceiptWork *wk);
+static void SpinTradeReceipt_InitActorSystem(SpinTradeReceiptWork *wk, ArcTool *arc);
+static void SpinTradeReceipt_ExitActorSystem(SpinTradeReceiptWork *wk);
 static void SpinTradeReceipt_CreateActors(SpinTradeReceiptWork *wk);
 static void SpinTradeReceipt_CreateWindows(SpinTradeReceiptWork *wk);
 static void SpinTradeReceipt_DrawTitle(BmpWin *window, StrBuf *title, Font *font);
 static void SpinTradeReceipt_FreeWindows(SpinTradeReceiptWork *wk);
-static int SpinTradeReceiptSeq_Init(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_Main(SpinTradeReceiptWork *wk, int procSeq);
+static int SpinTradeReceiptSequence_Init(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_Main(SpinTradeReceiptWork *wk, int procSequence);
 static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk);
-static void SpinTradeReceipt_SeqEnd(SpinTradeReceiptWork *wk);
-static int SpinTradeReceiptSeq_Joined(SpinTradeReceiptWork *wk, int procSeq);
-static void SpinTradeReceipt_SetMsgWait(SpinTradeReceiptWork *wk, int nextSeq);
-static int SpinTradeReceiptSeq_MsgWait(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_ReopenEntry(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_CancelYesNoInit(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_CancelYesNo(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_CancelSignalWait(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_CancelOk(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_CancelRefused(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_StartYesNoInit(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_StartYesNo(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_StartSend(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_StartWait(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_EndMsg(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_EndWait(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_ParentCancelYesNoInit(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_ParentCancelYesNo(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_ParentCancelMsg(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_ParentCancelWait(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_ParentCancelSync(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_ParentCancelSyncWait(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_NoMembersMsgWait(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_NoMembersEnd(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_MemberLeft(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_MemberLeftCheck(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_MemberLeftWait(SpinTradeReceiptWork *wk, int procSeq);
-static int SpinTradeReceiptSeq_Start(SpinTradeReceiptWork *wk, int procSeq);
+static void SpinTradeReceipt_SequenceEnd(SpinTradeReceiptWork *wk);
+static int SpinTradeReceiptSequence_Joined(SpinTradeReceiptWork *wk, int procSequence);
+static void SpinTradeReceipt_SetMessageWait(SpinTradeReceiptWork *wk, int nextSeq);
+static int SpinTradeReceiptSequence_MessageWait(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_ReopenEntry(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_CancelYesNoInit(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_CancelYesNumber(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_CancelSignalWait(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_CancelOk(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_CancelRefused(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_StartYesNoInit(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_StartYesNumber(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_StartSend(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_StartWait(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_EndMessage(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_EndWait(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_ParentCancelYesNoInit(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_ParentCancelYesNumber(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_ParentCancelMessage(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_ParentCancelWait(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_ParentCancelSync(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_ParentCancelSyncWait(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_NoMembersMessageWait(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_NoMembersEnd(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_MemberLeft(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_MemberLeftCheck(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_MemberLeftWait(SpinTradeReceiptWork *wk, int procSequence);
+static int SpinTradeReceiptSequence_Start(SpinTradeReceiptWork *wk, int procSequence);
 static int SpinTradeReceipt_CountMembers(SpinTradeReceiptWork *wk);
 static BOOL SpinTradeReceipt_DrawNames(BmpWin *window, int unused, u16 color, SpinTradeReceiptWork *wk);
 static void SpinTradeReceipt_Dummy(SpinTradeReceiptWork *wk);
@@ -242,35 +242,35 @@ static u32 SpinTradeReceipt_GetPressedKeys(void);
 
 static const ConfirmDialogSetup sYesNoSetup = { 0, 23, 13, 13, 0xd8 };
 
-static const SpinTradeReceiptSeqFunc sSeqFuncs[SPIN_TRADE_RECEIPT_SEQ_COUNT] = {
-    SpinTradeReceiptSeq_Init,
-    SpinTradeReceiptSeq_Joined,
-    SpinTradeReceiptSeq_ReopenEntry,
-    SpinTradeReceiptSeq_Main,
-    SpinTradeReceiptSeq_CancelYesNoInit,
-    SpinTradeReceiptSeq_CancelYesNo,
-    SpinTradeReceiptSeq_CancelSignalWait,
-    SpinTradeReceiptSeq_CancelOk,
-    SpinTradeReceiptSeq_CancelRefused,
-    SpinTradeReceiptSeq_EndMsg,
-    SpinTradeReceiptSeq_EndWait,
-    SpinTradeReceiptSeq_ParentCancelYesNoInit,
-    SpinTradeReceiptSeq_ParentCancelYesNo,
-    SpinTradeReceiptSeq_ParentCancelMsg,
-    SpinTradeReceiptSeq_ParentCancelWait,
-    SpinTradeReceiptSeq_ParentCancelSync,
-    SpinTradeReceiptSeq_ParentCancelSyncWait,
-    SpinTradeReceiptSeq_NoMembersMsgWait,
-    SpinTradeReceiptSeq_NoMembersEnd,
-    SpinTradeReceiptSeq_MemberLeft,
-    SpinTradeReceiptSeq_MemberLeftCheck,
-    SpinTradeReceiptSeq_MemberLeftWait,
-    SpinTradeReceiptSeq_StartYesNoInit,
-    SpinTradeReceiptSeq_StartYesNo,
-    SpinTradeReceiptSeq_StartSend,
-    SpinTradeReceiptSeq_StartWait,
-    SpinTradeReceiptSeq_MsgWait,
-    SpinTradeReceiptSeq_Start,
+static const SpinTradeReceiptSequenceFunction sSequenceFuncs[SPIN_TRADE_RECEIPT_SEQUENCE_COUNT] = {
+    SpinTradeReceiptSequence_Init,
+    SpinTradeReceiptSequence_Joined,
+    SpinTradeReceiptSequence_ReopenEntry,
+    SpinTradeReceiptSequence_Main,
+    SpinTradeReceiptSequence_CancelYesNoInit,
+    SpinTradeReceiptSequence_CancelYesNumber,
+    SpinTradeReceiptSequence_CancelSignalWait,
+    SpinTradeReceiptSequence_CancelOk,
+    SpinTradeReceiptSequence_CancelRefused,
+    SpinTradeReceiptSequence_EndMessage,
+    SpinTradeReceiptSequence_EndWait,
+    SpinTradeReceiptSequence_ParentCancelYesNoInit,
+    SpinTradeReceiptSequence_ParentCancelYesNumber,
+    SpinTradeReceiptSequence_ParentCancelMessage,
+    SpinTradeReceiptSequence_ParentCancelWait,
+    SpinTradeReceiptSequence_ParentCancelSync,
+    SpinTradeReceiptSequence_ParentCancelSyncWait,
+    SpinTradeReceiptSequence_NoMembersMessageWait,
+    SpinTradeReceiptSequence_NoMembersEnd,
+    SpinTradeReceiptSequence_MemberLeft,
+    SpinTradeReceiptSequence_MemberLeftCheck,
+    SpinTradeReceiptSequence_MemberLeftWait,
+    SpinTradeReceiptSequence_StartYesNoInit,
+    SpinTradeReceiptSequence_StartYesNumber,
+    SpinTradeReceiptSequence_StartSend,
+    SpinTradeReceiptSequence_StartWait,
+    SpinTradeReceiptSequence_MessageWait,
+    SpinTradeReceiptSequence_Start,
 };
 
 enum {
@@ -308,7 +308,7 @@ BOOL SpinTradeReceipt_Init(GameProc *proc, u32 *state, void *param, void *work) 
         wk->tcbManager = GFL_TCBExMgrCreate(HEAPID_SPIN_TRADE, HEAPID_SPIN_TRADE, 32, 32);
         wk->printQueue = PrintQueue_CreateDefault(HEAPID_SPIN_TRADE);
         SpinTradeReceipt_InitWork(wk, arc);
-        SpinTradeReceipt_InitActorSys(wk, arc);
+        SpinTradeReceipt_InitActorSystem(wk, arc);
         SpinTradeReceipt_CreateActors(wk);
         SpinTradeReceipt_CreateWindows(wk);
         SpinTradeComm_AddCommands(g2p->g2c);
@@ -333,7 +333,7 @@ static void SpinTradeReceipt_OnJoin(u8 netId, UnionAppMember *member, void *work
     if (NetSystem_GetNetId() == 0) {
         u8 id = netId;
 
-        SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_CMD_JOIN, &id, sizeof(id));
+        SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_COMMAND_JOIN, &id, sizeof(id));
     }
 }
 
@@ -346,18 +346,18 @@ BOOL SpinTradeReceipt_Main(GameProc *proc, u32 *state, void *param, void *work) 
     if (NetSystem_GetNetId() == 0 && wk->g2c->leavingBits != 0) {
         wk->g2c->leavingBits &= UnionApp_GetJoined(SpinTradeReceipt_GetUnionApp(wk));
     }
-    switch (wk->procSeq) {
+    switch (wk->procSequence) {
     case SPIN_TRADE_RECEIPT_PROC_FADE_IN:
         if (GFL_WipeIsFinished()) {
-            wk->procSeq = SPIN_TRADE_RECEIPT_PROC_MAIN;
+            wk->procSequence = SPIN_TRADE_RECEIPT_PROC_MAIN;
             UnionApp_OpenEntry(SpinTradeReceipt_GetUnionApp(wk));
             UnionApp_SetCallbacks(SpinTradeReceipt_GetUnionApp(wk), SpinTradeReceipt_OnJoin, SpinTradeReceipt_OnLeave,
                                   wk);
         }
         break;
     case SPIN_TRADE_RECEIPT_PROC_MAIN:
-        if (sSeqFuncs[wk->seq] != NULL) {
-            wk->procSeq = sSeqFuncs[wk->seq](wk, wk->procSeq);
+        if (sSequenceFuncs[wk->seq] != NULL) {
+            wk->procSequence = sSequenceFuncs[wk->seq](wk, wk->procSequence);
         }
         if (!wk->g2c->started) {
             SpinTradeReceipt_DrawNames(wk->nameWindow, 0, SPIN_TRADE_RECEIPT_COLOR_NAME, wk);
@@ -366,14 +366,14 @@ BOOL SpinTradeReceipt_Main(GameProc *proc, u32 *state, void *param, void *work) 
         if (NetSystem_GetNetId() == 0) {
             int next = SpinTradeReceipt_CheckMembers(wk, 1);
 
-            if (wk->procSeq == SPIN_TRADE_RECEIPT_PROC_MAIN) {
-                wk->procSeq = next;
+            if (wk->procSequence == SPIN_TRADE_RECEIPT_PROC_MAIN) {
+                wk->procSequence = next;
             }
         }
         break;
     case SPIN_TRADE_RECEIPT_PROC_MAIN_NO_UPDATE:
-        if (sSeqFuncs[wk->seq] != NULL) {
-            wk->procSeq = sSeqFuncs[wk->seq](wk, wk->procSeq);
+        if (sSequenceFuncs[wk->seq] != NULL) {
+            wk->procSequence = sSequenceFuncs[wk->seq](wk, wk->procSequence);
         }
         break;
     case SPIN_TRADE_RECEIPT_PROC_FADE_OUT:
@@ -381,9 +381,9 @@ BOOL SpinTradeReceipt_Main(GameProc *proc, u32 *state, void *param, void *work) 
             if (wk->receiptDone) {
                 return TRUE;
             }
-            NetCommand_RemoveTable(SPIN_TRADE_NET_CMD_BASE);
+            NetCommand_RemoveTable(SPIN_TRADE_NET_COMMAND_BASE);
             UnionApp_RequestStart(SpinTradeReceipt_GetUnionApp(wk));
-            wk->procSeq = SPIN_TRADE_RECEIPT_PROC_WAIT_START;
+            wk->procSequence = SPIN_TRADE_RECEIPT_PROC_WAIT_START;
         }
         break;
     case SPIN_TRADE_RECEIPT_PROC_WAIT_START:
@@ -407,7 +407,7 @@ BOOL SpinTradeReceipt_Exit(GameProc *proc, u32 *state, void *param, void *work) 
     GFL_TCBExMgrFree(wk->tcbManager);
     PrintQueue_Clear(wk->printQueue);
     PrintQueue_Free(wk->printQueue);
-    SpinTradeReceipt_ExitActorSys(wk);
+    SpinTradeReceipt_ExitActorSystem(wk);
     SpinTradeReceipt_FreeWindows(wk);
     SpinTradeReceipt_ExitBG();
     GFL_MsgDataFree(wk->msgData);
@@ -425,27 +425,27 @@ BOOL SpinTradeReceipt_Exit(GameProc *proc, u32 *state, void *param, void *work) 
 }
 
 // clang-format off
-static const SpinTradeReceiptPalAnimStep sPalAnimSteps[] = {
+static const SpinTradeReceiptPaletteAnimStep sPaletteAnimSteps[] = {
     { 8, 2 },
     { 8, 3 },
     { 8, 4 },
     { 24, 0 },
-    { 0, SPIN_TRADE_RECEIPT_PAL_ANIM_END },
+    { 0, SPIN_TRADE_RECEIPT_PALETTE_ANIM_END },
 };
 
 // clang-format on
 
-static void SpinTradeReceipt_UpdatePalAnim(TCB *tcb, SpinTradeReceiptWork *wk) {
-    SpinTradeReceiptPalAnim *anim = &wk->palAnim;
+static void SpinTradeReceipt_UpdatePaletteAnim(TCB *tcb, SpinTradeReceiptWork *wk) {
+    SpinTradeReceiptPaletteAnim *anim = &wk->palAnim;
 
     if (anim->active) {
-        if (anim->counter > sPalAnimSteps[anim->index].wait) {
+        if (anim->counter > sPaletteAnimSteps[anim->index].wait) {
             anim->counter = 0;
             anim->index++;
-            if (sPalAnimSteps[anim->index].palette == SPIN_TRADE_RECEIPT_PAL_ANIM_END) {
+            if (sPaletteAnimSteps[anim->index].palette == SPIN_TRADE_RECEIPT_PALETTE_ANIM_END) {
                 anim->index = 0;
             }
-            GX_LoadOBJPltt((u8 *)anim->palette->pRawData + sPalAnimSteps[anim->index].palette * 0x20, 0, 0x20);
+            GX_LoadOBJPltt((u8 *)anim->palette->pRawData + sPaletteAnimSteps[anim->index].palette * 0x20, 0, 0x20);
         } else {
             wk->palAnim.counter++;
         }
@@ -453,7 +453,7 @@ static void SpinTradeReceipt_UpdatePalAnim(TCB *tcb, SpinTradeReceiptWork *wk) {
 }
 
 static void SpinTradeReceipt_VBlank(TCB *tcb, void *data) {
-    SpinTradeReceipt_UpdatePalAnim(tcb, data);
+    SpinTradeReceipt_UpdatePaletteAnim(tcb, data);
     ClActSys_VBlank();
     GFL_BGSysUpdate();
 }
@@ -594,7 +594,7 @@ static void SpinTradeReceipt_InitWork(SpinTradeReceiptWork *wk, ArcTool *arc) {
     }
     wk->msgBuf = GFL_StrBufCreate(180, HEAPID_SPIN_TRADE);
     wk->titleBuf = GFL_StrBufCreate(40, HEAPID_SPIN_TRADE);
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_INIT;
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
     GFL_MsgDataLoadStrbuf(wk->msgData, SpinTradeReceipt_Text_SeekingSpinTrade, wk->titleBuf);
     SpinTradeReceipt_LoadTrainerPalette(wk, arc);
     wk->palAnim.active = FALSE;
@@ -652,7 +652,7 @@ static const u32 sActorFiles[4][2] = {
     { 19, 22 },
 };
 
-static void SpinTradeReceipt_InitActorSys(SpinTradeReceiptWork *wk, ArcTool *unused) {
+static void SpinTradeReceipt_InitActorSystem(SpinTradeReceiptWork *wk, ArcTool *unused) {
     int gender = getTrainerGender(GetGameDataPlayerInfo(wk->g2p->param->gameData));
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_SPIN_TRADE);
     int i;
@@ -660,18 +660,18 @@ static void SpinTradeReceipt_InitActorSys(SpinTradeReceiptWork *wk, ArcTool *unu
     ClActSys_Create(&gClActSysSetupSplitScreens, &sVRAMConfig, HEAPID_SPIN_TRADE);
     wk->actorUnit = ClActUnit_Create(30, 1, HEAPID_SPIN_TRADE);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
-        wk->resources[SPIN_TRADE_RECEIPT_RES_CHAR + i] =
+        wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i] =
             ClActSys_LoadChars(arc, sActorFiles[0][gender], FALSE, 0, HEAPID_SPIN_TRADE);
-        wk->resources[SPIN_TRADE_RECEIPT_RES_PLTT + i] =
+        wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i] =
             ClActSys_LoadPlttRange(arc, sActorFiles[1][gender], 0, i * 0x20, 0, 1, HEAPID_SPIN_TRADE);
     }
-    wk->resources[SPIN_TRADE_RECEIPT_RES_CELL] =
+    wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CELL] =
         ClActSys_LoadCellAnims(arc, sActorFiles[2][gender], sActorFiles[3][gender], HEAPID_SPIN_TRADE);
     GFL_ArcToolFree(arc);
     wk->trainerArc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_UNIONCHAR, HEAPID_SPIN_TRADE);
 }
 
-static void SpinTradeReceipt_ExitActorSys(SpinTradeReceiptWork *wk) {
+static void SpinTradeReceipt_ExitActorSystem(SpinTradeReceiptWork *wk) {
     int i;
 
     GFL_ArcToolFree(wk->trainerArc);
@@ -679,21 +679,21 @@ static void SpinTradeReceipt_ExitActorSys(SpinTradeReceiptWork *wk) {
         // BUG: the palettes are freed as characters and the characters as palettes. Each kind's handles count
         // from 0, so the five of one kind are the five of the other
 #ifdef BUGFIX
-        ClActSys_FreeChars(wk->resources[SPIN_TRADE_RECEIPT_RES_CHAR + i]);
-        ClActSys_FreePltt(wk->resources[SPIN_TRADE_RECEIPT_RES_PLTT + i]);
+        ClActSys_FreeChars(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i]);
+        ClActSys_FreePltt(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i]);
 #else
-        ClActSys_FreeChars(wk->resources[SPIN_TRADE_RECEIPT_RES_PLTT + i]);
-        ClActSys_FreePltt(wk->resources[SPIN_TRADE_RECEIPT_RES_CHAR + i]);
+        ClActSys_FreeChars(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i]);
+        ClActSys_FreePltt(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i]);
 #endif
     }
-    ClActSys_FreeCellAnims(wk->resources[SPIN_TRADE_RECEIPT_RES_CELL]);
+    ClActSys_FreeCellAnims(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CELL]);
     ClActUnit_Delete(wk->actorUnit);
     ClActSys_Delete();
 }
 
 // Where the trainers stand: the middle, then each member's place
 // clang-format off
-static const SpinTradeReceiptPos sActorPositions[1 + SPIN_TRADE_MEMBER_MAX] = {
+static const SpinTradeReceiptPosition sActorPositions[1 + SPIN_TRADE_MEMBER_MAX] = {
     { 204, 84 },
     { 204, 53 },
     { 233, 72 },
@@ -714,9 +714,9 @@ static void SpinTradeReceipt_CreateActors(SpinTradeReceiptWork *wk) {
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         setup.x = sActorPositions[i + 1].x;
         setup.y = sActorPositions[i + 1].y;
-        wk->actors[i] = ClActor_Create(wk->actorUnit, wk->resources[SPIN_TRADE_RECEIPT_RES_CHAR + i],
-                                       wk->resources[SPIN_TRADE_RECEIPT_RES_PLTT + i],
-                                       wk->resources[SPIN_TRADE_RECEIPT_RES_CELL], &setup, 0, HEAPID_SPIN_TRADE);
+        wk->actors[i] = ClActor_Create(wk->actorUnit, wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + i],
+                                       wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_PLTT + i],
+                                       wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CELL], &setup, 0, HEAPID_SPIN_TRADE);
         ClActor_SetAutoAnim(wk->actors[i], TRUE);
         ClActor_SetSequence(wk->actors[i], 0);
         ClActor_SetVisible(wk->actors[i], FALSE);
@@ -760,7 +760,7 @@ static void SpinTradeReceipt_FreeWindows(SpinTradeReceiptWork *wk) {
     BmpWin_FreeAllocator();
 }
 
-static int SpinTradeReceiptSeq_Init(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_Init(SpinTradeReceiptWork *wk, int procSequence) {
     if (NetSystem_GetNetId() == 0) {
         GflNet_SetAutoExit(FALSE);
         if (UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk)) >= 2) {
@@ -770,11 +770,11 @@ static int SpinTradeReceiptSeq_Init(SpinTradeReceiptWork *wk, int procSeq) {
         GflNet_SetAutoExit(TRUE);
         SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_PleaseWaitBButton, 0);
     }
-    SpinTradeReceipt_SetMsgWait(wk, SPIN_TRADE_RECEIPT_SEQ_MAIN);
-    return procSeq;
+    SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_MAIN);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_Main(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_Main(SpinTradeReceiptWork *wk, int procSequence) {
     SpinTradeReceipt_CheckKeys(wk);
     if (NetSystem_GetNetId() == 0) {
         if (SpinTradeReceipt_CountMembers(wk) != 1) {
@@ -783,7 +783,7 @@ static int SpinTradeReceiptSeq_Main(SpinTradeReceiptWork *wk, int procSeq) {
     } else {
         SpinTradeReceipt_Dummy(wk);
     }
-    return procSeq;
+    return procSequence;
 }
 
 static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk) {
@@ -796,7 +796,7 @@ static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk) {
                 if (UnionApp_CloseEntry(SpinTradeReceipt_GetUnionApp(wk))) {
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
                     SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_GroupOk, 0);
-                    SpinTradeReceipt_SetMsgWait(wk, SPIN_TRADE_RECEIPT_SEQ_START_YESNO_INIT);
+                    SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_START_YESNO_INIT);
                 }
             } else {
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
@@ -806,7 +806,7 @@ static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk) {
         if (NetSystem_GetNetId() != 0) {
             if (wk->g2c->unk28 == 0) {
                 SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_CancelSpinTrade, 0);
-                SpinTradeReceipt_SetMsgWait(wk, SPIN_TRADE_RECEIPT_SEQ_CANCEL_YESNO_INIT);
+                SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_YESNO_INIT);
             } else {
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
             }
@@ -815,7 +815,7 @@ static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk) {
             if (g2c->joinCount == UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk)) && g2c->leavingBits == 0) {
                 if (UnionApp_CloseEntry(SpinTradeReceipt_GetUnionApp(wk))) {
                     SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_CancelSpinTrade, 0);
-                    SpinTradeReceipt_SetMsgWait(wk, SPIN_TRADE_RECEIPT_SEQ_CANCEL_YESNO_INIT);
+                    SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_YESNO_INIT);
                     GFL_SndSEPlay(SEQ_SE_CANCEL1);
                 }
             } else {
@@ -831,45 +831,45 @@ static void SpinTradeReceipt_CheckKeys(SpinTradeReceiptWork *wk) {
 }
 
 // Runs at the end of each sequence
-static void SpinTradeReceipt_SeqEnd(SpinTradeReceiptWork *wk) {
+static void SpinTradeReceipt_SequenceEnd(SpinTradeReceiptWork *wk) {
 }
 
-static int SpinTradeReceiptSeq_Joined(SpinTradeReceiptWork *wk, int procSeq) {
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_REOPEN_ENTRY;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+static int SpinTradeReceiptSequence_Joined(SpinTradeReceiptWork *wk, int procSequence) {
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_REOPEN_ENTRY;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static void SpinTradeReceipt_SetMsgWait(SpinTradeReceiptWork *wk, int nextSeq) {
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_MSG_WAIT;
+static void SpinTradeReceipt_SetMessageWait(SpinTradeReceiptWork *wk, int nextSeq) {
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_MESSAGE_WAIT;
     wk->nextSeq = nextSeq;
 }
 
-static int SpinTradeReceiptSeq_MsgWait(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_MessageWait(SpinTradeReceiptWork *wk, int procSequence) {
     if (SpinTradeReceipt_IsMessageDone(wk)) {
         wk->seq = wk->nextSeq;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_ReopenEntry(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_ReopenEntry(SpinTradeReceiptWork *wk, int procSequence) {
     if (NetSystem_GetNetId() == 0) {
         UnionApp_OpenEntry(SpinTradeReceipt_GetUnionApp(wk));
     }
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_MAIN;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_MAIN;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_CancelYesNoInit(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_CancelYesNoInit(SpinTradeReceiptWork *wk, int procSequence) {
     wk->yesNo = ShopUI_CreateConfirmDialog(&sYesNoSetup, 31, 11, 0, HEAPID_SPIN_TRADE);
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_CANCEL_YESNO;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_YESNO;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_CancelYesNo(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_CancelYesNumber(SpinTradeReceiptWork *wk, int procSequence) {
     u32 result;
 
     if (NetSystem_GetNetId() != 0) {
@@ -877,21 +877,21 @@ static int SpinTradeReceiptSeq_CancelYesNo(SpinTradeReceiptWork *wk, int procSeq
             if (SpinTradeReceipt_GetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
             }
-            SpinTradeReceipt_SeqEnd(wk);
-            return procSeq;
+            SpinTradeReceipt_SequenceEnd(wk);
+            return procSequence;
         }
     } else {
         if (wk->g2c->leavingBits != 0) {
             if (SpinTradeReceipt_GetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
             }
-            SpinTradeReceipt_SeqEnd(wk);
-            return procSeq;
+            SpinTradeReceipt_SequenceEnd(wk);
+            return procSequence;
         }
     }
     if (SpinTradeReceipt_CountMembers2(wk) != UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk))) {
-        SpinTradeReceipt_SeqEnd(wk);
-        return procSeq;
+        SpinTradeReceipt_SequenceEnd(wk);
+        return procSequence;
     }
     result = ConfirmDialog_Update(wk->yesNo);
     if (result != BMPMENU_NULL) {
@@ -899,10 +899,10 @@ static int SpinTradeReceiptSeq_CancelYesNo(SpinTradeReceiptWork *wk, int procSeq
             if (NetSystem_GetNetId() == 0) {
                 UnionApp_OpenEntry(SpinTradeReceipt_GetUnionApp(wk));
             }
-            wk->seq = SPIN_TRADE_RECEIPT_SEQ_INIT;
+            wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
         } else {
             if (NetSystem_GetNetId() == 0) {
-                SpinTradeReceipt_SetMsgWait(wk, SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_YESNO_INIT);
+                SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_YESNO_INIT);
                 SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_IfLeaderDropsOut, 0);
             } else {
                 SpinTradeCommSignal signal;
@@ -910,34 +910,34 @@ static int SpinTradeReceiptSeq_CancelYesNo(SpinTradeReceiptWork *wk, int procSeq
                 MI_CpuFill8(&signal, 0, sizeof(signal));
                 signal.type = SPIN_TRADE_SIGNAL_LEAVE_REQUEST;
                 signal.netId = NetSystem_GetNetId();
-                if (SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_CMD_SIGNAL, &signal, sizeof(signal))) {
+                if (SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_COMMAND_SIGNAL, &signal, sizeof(signal))) {
                     wk->cancelSent = TRUE;
                     wk->signalTimer = 0;
-                    wk->seq = SPIN_TRADE_RECEIPT_SEQ_CANCEL_SIGNAL_WAIT;
+                    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_SIGNAL_WAIT;
                 } else {
-                    wk->seq = SPIN_TRADE_RECEIPT_SEQ_INIT;
+                    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
                 }
             }
         }
         wk->yesNo = NULL;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_CancelSignalWait(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_CancelSignalWait(SpinTradeReceiptWork *wk, int procSequence) {
     wk->signalTimer = 0;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_CancelOk(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_CancelOk(SpinTradeReceiptWork *wk, int procSequence) {
     if (wk->g2c->signalCount != UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk)) ||
         wk->g2c->signalCount != SpinTradeReceipt_CountMembers2(wk)) {
         wk->signalTimer = 0;
-        wk->seq = SPIN_TRADE_RECEIPT_SEQ_CANCEL_REFUSED;
-        SpinTradeReceipt_SeqEnd(wk);
-        return procSeq;
+        wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_REFUSED;
+        SpinTradeReceipt_SequenceEnd(wk);
+        return procSequence;
     }
     wk->signalTimer++;
     if (wk->signalTimer > 30) {
@@ -946,29 +946,29 @@ static int SpinTradeReceiptSeq_CancelOk(SpinTradeReceiptWork *wk, int procSeq) {
         MI_CpuFill8(&signal, 0, sizeof(signal));
         signal.type = SPIN_TRADE_SIGNAL_LEAVE;
         signal.netId = NetSystem_GetNetId();
-        SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_CMD_SIGNAL, &signal, sizeof(signal));
+        SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_COMMAND_SIGNAL, &signal, sizeof(signal));
         wk->signalTimer = 0;
-        wk->seq = SPIN_TRADE_RECEIPT_SEQ_END_MSG;
+        wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_END_MESSAGE;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_CancelRefused(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_CancelRefused(SpinTradeReceiptWork *wk, int procSequence) {
     wk->cancelSent = FALSE;
-    SpinTradeReceipt_SetMsgWait(wk, SPIN_TRADE_RECEIPT_SEQ_INIT);
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_INIT);
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_StartYesNoInit(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_StartYesNoInit(SpinTradeReceiptWork *wk, int procSequence) {
     wk->yesNo = ShopUI_CreateConfirmDialog(&sYesNoSetup, 31, 11, 0, HEAPID_SPIN_TRADE);
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_START_YESNO;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_START_YESNO;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_StartYesNo(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_StartYesNumber(SpinTradeReceiptWork *wk, int procSequence) {
     SpinTradeCommWork *g2c = wk->g2c;
     u32 result;
 
@@ -976,69 +976,69 @@ static int SpinTradeReceiptSeq_StartYesNo(SpinTradeReceiptWork *wk, int procSeq)
         if (SpinTradeReceipt_GetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
         }
-        SpinTradeReceipt_SeqEnd(wk);
-        return procSeq;
+        SpinTradeReceipt_SequenceEnd(wk);
+        return procSequence;
     }
     result = ConfirmDialog_Update(wk->yesNo);
     if (result != BMPMENU_NULL) {
         if (result == BMPMENU_CANCEL) {
             UnionApp_OpenEntry(SpinTradeReceipt_GetUnionApp(wk));
-            wk->seq = SPIN_TRADE_RECEIPT_SEQ_INIT;
+            wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
         } else if (NetSystem_GetNetId() == 0) {
-            wk->seq = SPIN_TRADE_RECEIPT_SEQ_START_SEND;
+            wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_START_SEND;
             wk->startCount = SpinTradeReceipt_CountMembers2(wk);
         }
         wk->yesNo = NULL;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_StartSend(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_StartSend(SpinTradeReceiptWork *wk, int procSequence) {
     if (wk->startRequestBlocked == 0) {
-        if (SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_CMD_START, NULL, 0) == TRUE) {
-            wk->seq = SPIN_TRADE_RECEIPT_SEQ_START;
+        if (SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_COMMAND_START, NULL, 0) == TRUE) {
+            wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_START;
             GFL_NetSetDisconnectError(TRUE);
         }
     }
-    return procSeq;
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_StartWait(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_StartWait(SpinTradeReceiptWork *wk, int procSequence) {
     if (NetSystem_GetNetId() == 0) {
         UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk));
     }
     if (wk->g2c->startCount == UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk))) {
-        wk->seq = SPIN_TRADE_RECEIPT_SEQ_START;
+        wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_START;
     }
-    return procSeq;
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_EndMsg(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_EndMessage(SpinTradeReceiptWork *wk, int procSequence) {
     SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_SpinTradeWillCanceled, 0);
-    SpinTradeReceipt_SetMsgWait(wk, SPIN_TRADE_RECEIPT_SEQ_END_WAIT);
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_END_WAIT);
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_EndWait(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_EndWait(SpinTradeReceiptWork *wk, int procSequence) {
     wk->wait++;
     if (wk->wait > 60) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 16, 1, HEAPID_SPIN_TRADE);
-        procSeq = SPIN_TRADE_RECEIPT_PROC_FADE_OUT;
+        procSequence = SPIN_TRADE_RECEIPT_PROC_FADE_OUT;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_ParentCancelYesNoInit(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_ParentCancelYesNoInit(SpinTradeReceiptWork *wk, int procSequence) {
     wk->yesNo = ShopUI_CreateConfirmDialog(&sYesNoSetup, 31, 11, 0, HEAPID_SPIN_TRADE);
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_YESNO;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_YESNO;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_ParentCancelYesNo(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_ParentCancelYesNumber(SpinTradeReceiptWork *wk, int procSequence) {
     SpinTradeCommWork *g2c = wk->g2c;
     u32 result;
 
@@ -1046,105 +1046,105 @@ static int SpinTradeReceiptSeq_ParentCancelYesNo(SpinTradeReceiptWork *wk, int p
         if (SpinTradeReceipt_GetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         }
-        SpinTradeReceipt_SeqEnd(wk);
-        return procSeq;
+        SpinTradeReceipt_SequenceEnd(wk);
+        return procSequence;
     }
     result = ConfirmDialog_Update(wk->yesNo);
     if (result != BMPMENU_NULL) {
         if (result == BMPMENU_CANCEL) {
-            wk->seq = SPIN_TRADE_RECEIPT_SEQ_INIT;
+            wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
             UnionApp_OpenEntry(SpinTradeReceipt_GetUnionApp(wk));
         } else {
-            wk->seq = SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_MSG;
-            SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_CMD_CANCEL, NULL, 0);
+            wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_MESSAGE;
+            SpinTradeComm_Send(wk->g2c, SPIN_TRADE_NET_COMMAND_CANCEL, NULL, 0);
             copyVarForText(wk->wordSet, 0, &UnionApp_GetMember(SpinTradeReceipt_GetUnionApp(wk), 0)->info);
         }
         wk->yesNo = NULL;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_ParentCancelMsg(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_ParentCancelMessage(SpinTradeReceiptWork *wk, int procSequence) {
     if (NetSystem_GetNetId() == 0) {
         SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_SpinTradeWillCanceled, 0);
     } else {
         copyVarForText(wk->wordSet, 0, &UnionApp_GetMember(SpinTradeReceipt_GetUnionApp(wk), 0)->info);
         SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_LeaderDroppedOutGroup, 0);
     }
-    SpinTradeReceipt_SetMsgWait(wk, SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_WAIT);
+    SpinTradeReceipt_SetMessageWait(wk, SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_WAIT);
     wk->wait = 0;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_ParentCancelWait(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_ParentCancelWait(SpinTradeReceiptWork *wk, int procSequence) {
     wk->wait++;
     if (wk->wait > 45) {
-        wk->seq = SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_SYNC;
+        wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_SYNC;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_ParentCancelSync(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_ParentCancelSync(SpinTradeReceiptWork *wk, int procSequence) {
     NetHandle_GetOwn();
     wk->syncBits = wk->syncKey ^ SpinTradeReceipt_GetJoined(wk);
     NetHandle_SendTimingPairToMachines(NetHandle_GetOwn(), 0xcf, 40, (u16)wk->syncBits);
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_SYNC_WAIT;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_SYNC_WAIT;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_ParentCancelSyncWait(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_ParentCancelSyncWait(SpinTradeReceiptWork *wk, int procSequence) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xcf, 40) ||
         wk->syncBits != (SpinTradeReceipt_GetJoined(wk) ^ wk->syncKey)) {
         GflNet_SetAutoExit(FALSE);
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 16, 1, HEAPID_SPIN_TRADE);
-        procSeq = SPIN_TRADE_RECEIPT_PROC_FADE_OUT;
+        procSequence = SPIN_TRADE_RECEIPT_PROC_FADE_OUT;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_NoMembersMsgWait(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_NoMembersMessageWait(SpinTradeReceiptWork *wk, int procSequence) {
     if (SpinTradeReceipt_IsMessageDone(wk)) {
         SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_ThereNoMembersSpin, 0);
-        wk->seq = SPIN_TRADE_RECEIPT_SEQ_NO_MEMBERS_END;
+        wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_NO_MEMBERS_END;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_NoMembersEnd(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_NoMembersEnd(SpinTradeReceiptWork *wk, int procSequence) {
     if (SpinTradeReceipt_IsMessageDone(wk)) {
-        wk->seq = SPIN_TRADE_RECEIPT_SEQ_END_WAIT;
+        wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_END_WAIT;
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_MemberLeft(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_MemberLeft(SpinTradeReceiptWork *wk, int procSequence) {
     SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_HasLeft, 1);
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_MEMBER_LEFT_CHECK;
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_MEMBER_LEFT_CHECK;
     NetSystem_GetNetId();
     wk->leftCount = UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk));
     wk->leftTimer = 300;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_MemberLeftCheck(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_MemberLeftCheck(SpinTradeReceiptWork *wk, int procSequence) {
     if (wk->leftCount != 0 && wk->leftCount != UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk))) {
         wk->leftCount = 0;
     }
-    wk->seq = SPIN_TRADE_RECEIPT_SEQ_MEMBER_LEFT_WAIT;
+    wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_MEMBER_LEFT_WAIT;
     wk->wait = 0;
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_MemberLeftWait(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_MemberLeftWait(SpinTradeReceiptWork *wk, int procSequence) {
     if (wk->leftCount != 0 && wk->leftCount != UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk))) {
         wk->leftCount = 0;
     }
@@ -1154,39 +1154,39 @@ static int SpinTradeReceiptSeq_MemberLeftWait(SpinTradeReceiptWork *wk, int proc
     }
     wk->wait++;
     if (wk->wait > 60 && wk->leftCount == 0) {
-        wk->seq = SPIN_TRADE_RECEIPT_SEQ_INIT;
+        wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
         NetSystem_GetNetId();
     }
-    SpinTradeReceipt_SeqEnd(wk);
-    return procSeq;
+    SpinTradeReceipt_SequenceEnd(wk);
+    return procSequence;
 }
 
-static int SpinTradeReceiptSeq_Start(SpinTradeReceiptWork *wk, int procSeq) {
+static int SpinTradeReceiptSequence_Start(SpinTradeReceiptWork *wk, int procSequence) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 16, 1, HEAPID_SPIN_TRADE);
     wk->receiptDone = TRUE;
-    SpinTradeReceipt_SeqEnd(wk);
+    SpinTradeReceipt_SequenceEnd(wk);
     return SPIN_TRADE_RECEIPT_PROC_FADE_OUT;
 }
 
-void SpinTradeReceipt_SetSeq(SpinTradeReceiptWork *wk, int seq, u8 netId) {
+void SpinTradeReceipt_SetSequence(SpinTradeReceiptWork *wk, int seq, u8 netId) {
     switch (seq) {
-    case SPIN_TRADE_RECEIPT_SEQ_REOPEN_ENTRY:
+    case SPIN_TRADE_RECEIPT_SEQUENCE_REOPEN_ENTRY:
         SpinTradeReceipt_ClearMessage(wk);
         break;
-    case SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_MSG:
+    case SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_MESSAGE:
         if (wk->yesNo != NULL) {
             ConfirmDialog_Free(wk->yesNo);
             wk->yesNo = NULL;
         }
         break;
-    case SPIN_TRADE_RECEIPT_SEQ_START_WAIT:
+    case SPIN_TRADE_RECEIPT_SEQUENCE_START_WAIT:
         SpinTradeReceipt_PrintMessage(wk, SpinTradeReceipt_Text_Empty_2, 0);
         if (wk->yesNo != NULL) {
             ConfirmDialog_Free(wk->yesNo);
             wk->yesNo = NULL;
         }
         break;
-    case SPIN_TRADE_RECEIPT_SEQ_MEMBER_LEFT:
+    case SPIN_TRADE_RECEIPT_SEQUENCE_MEMBER_LEFT:
         if (wk->cancelSent == TRUE) {
             return;
         }
@@ -1202,7 +1202,7 @@ void SpinTradeReceipt_SetSeq(SpinTradeReceiptWork *wk, int seq, u8 netId) {
             wk->g2c->leavingBits &= 0xffff ^ netId;
         }
         break;
-    case SPIN_TRADE_RECEIPT_SEQ_START:
+    case SPIN_TRADE_RECEIPT_SEQUENCE_START:
         if (!SpinTradeReceipt_IsMessageDone(wk)) {
             PrintStream_Pause(wk->stream);
         }
@@ -1211,8 +1211,8 @@ void SpinTradeReceipt_SetSeq(SpinTradeReceiptWork *wk, int seq, u8 netId) {
             wk->yesNo = NULL;
         }
         break;
-    case SPIN_TRADE_RECEIPT_SEQ_CANCEL_OK:
-    case SPIN_TRADE_RECEIPT_SEQ_CANCEL_REFUSED:
+    case SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_OK:
+    case SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_REFUSED:
         break;
     default:
         return;
@@ -1220,10 +1220,10 @@ void SpinTradeReceipt_SetSeq(SpinTradeReceiptWork *wk, int seq, u8 netId) {
     wk->seq = seq;
 }
 
-void SpinTradeReceipt_SetSeqOnJoin(SpinTradeReceiptWork *wk, int seq, u8 netId) {
-    if (wk->seq == SPIN_TRADE_RECEIPT_SEQ_MAIN) {
+void SpinTradeReceipt_SetSequenceOnJoin(SpinTradeReceiptWork *wk, int seq, u8 netId) {
+    if (wk->seq == SPIN_TRADE_RECEIPT_SEQUENCE_MAIN) {
         switch (seq) {
-        case SPIN_TRADE_RECEIPT_SEQ_JOINED: {
+        case SPIN_TRADE_RECEIPT_SEQUENCE_JOINED: {
             UnionAppMember *member = UnionApp_GetMember(SpinTradeReceipt_GetUnionApp(wk), netId);
 
             if (member != NULL) {
@@ -1234,7 +1234,7 @@ void SpinTradeReceipt_SetSeqOnJoin(SpinTradeReceiptWork *wk, int seq, u8 netId) 
             wk->g2c->leavingBits = 0;
             break;
         }
-        case SPIN_TRADE_RECEIPT_SEQ_MEMBER_LEFT:
+        case SPIN_TRADE_RECEIPT_SEQUENCE_MEMBER_LEFT:
             copyVarForText(wk->wordSet, 0, &UnionApp_GetMember(SpinTradeReceipt_GetUnionApp(wk), netId)->info);
             if (netId == NetSystem_GetNetId()) {
                 return;
@@ -1245,7 +1245,7 @@ void SpinTradeReceipt_SetSeqOnJoin(SpinTradeReceiptWork *wk, int seq, u8 netId) 
             wk->seq = seq;
             break;
         }
-    } else if (seq == SPIN_TRADE_RECEIPT_SEQ_JOINED) {
+    } else if (seq == SPIN_TRADE_RECEIPT_SEQUENCE_JOINED) {
         wk->g2c->leavingBits = 0;
         wk->g2c->joinCount = UnionApp_CountJoined(SpinTradeReceipt_GetUnionApp(wk));
     }
@@ -1455,7 +1455,7 @@ static void SpinTradeReceipt_SetActorLook(SpinTradeReceiptWork *wk, NNSG2dPalett
 
     GX_LoadOBJPltt((u8 *)palette->pRawData + sLookPalettes[look] * 0x20, id * 0x20, 0x20);
     file = GFL_G2DIOReadOBJNCGR(ARCID_WIFI_UNIONCHAR, look + 1, FALSE, &character, HEAPID_SPIN_TRADE);
-    ClActSys_ReplaceCharData(wk->resources[SPIN_TRADE_RECEIPT_RES_CHAR + id], character);
+    ClActSys_ReplaceCharData(wk->resources[SPIN_TRADE_RECEIPT_RESOURCE_CHAR + id], character);
     GFL_HeapFree(file);
 }
 
@@ -1483,7 +1483,7 @@ static int SpinTradeReceipt_CheckMembers(SpinTradeReceiptWork *wk, int unused) {
             UnionApp_GetJoined(SpinTradeReceipt_GetUnionApp(wk)) > 1) {
             return SPIN_TRADE_RECEIPT_PROC_MAIN;
         }
-        wk->seq = SPIN_TRADE_RECEIPT_SEQ_NO_MEMBERS_MSG_WAIT;
+        wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_NO_MEMBERS_MESSAGE_WAIT;
         if (wk->yesNo != NULL) {
             ConfirmDialog_Free(wk->yesNo);
             wk->yesNo = NULL;

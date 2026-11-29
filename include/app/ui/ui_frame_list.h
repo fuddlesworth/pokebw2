@@ -98,7 +98,7 @@ struct FrameList {
     FrameListSetup setup;
     FrameListItem *items;
     TouchRect *touchRects;
-    BlinkPalAnm *blinkAnm;
+    BlinkPalAnm *blinkAnim;
     PrintQueue *printQueue;
     PrintWindow *printWindows;
     BGWinFrame *frames;
@@ -114,7 +114,7 @@ struct FrameList {
     u16 state;
     u16 nextState;
     s32 touchY;
-    s32 prevTouchY;
+    s32 previousTouchY;
     s16 cursor;
     u16 rows;
     u16 prevCursor;
@@ -141,7 +141,7 @@ struct FrameList {
         u8 dragging : 1;
     } flags;
     u8 dragItem;
-    u8 dragItemPrev;
+    u8 dragItemPrevious;
     u8 speedIndex;
     u32 flickStartY;
     u32 flickEndY;
@@ -167,7 +167,7 @@ void FrameList_LoadCursorPalette(FrameList *list, ArcTool *arc, u32 fileId, u32 
 BOOL FrameList_Draw(FrameList *list);
 u32 FrameList_Main(FrameList *list);
 // Unused: where the scroll bar is, and the cursor off its row
-u32 FrameList_GetBarPos(FrameList *list);
+u32 FrameList_GetBarPosition(FrameList *list);
 void FrameList_RedrawCursor(FrameList *list);
 // Where the scroll bar goes, from its y
 int FrameList_ClampBarPos(FrameList *list, int y);

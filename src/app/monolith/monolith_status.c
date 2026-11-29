@@ -43,7 +43,7 @@ enum {
 #define MONOLITH_STATUS_WINDOW_COUNT 4
 
 enum {
-    MONOLITH_STATUS_SEQ_MAIN,
+    MONOLITH_STATUS_SEQUENCE_MAIN,
 };
 
 typedef struct {
@@ -148,7 +148,7 @@ static BOOL MonolithStatus_Main(GameProc *proc, u32 *state, void *param, void *w
         PrintWindow_Flush(&sw->prints[i], screen->work->printQueue);
     }
     switch (*state) {
-    case MONOLITH_STATUS_SEQ_MAIN:
+    case MONOLITH_STATUS_SEQUENCE_MAIN:
         if (screen->endTop == TRUE) {
             return TRUE;
         }
@@ -236,27 +236,27 @@ static void MonolithStatus_Draw(MonolithScreenParam *screen, MonolithWork *wk, M
     str = GFL_StrBufCreate(256, HEAPID_MONOLITH);
     expanded = GFL_StrBufCreate(256, HEAPID_MONOLITH);
 
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 0, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 0, str);
     PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_TITLE], wk->printQueue, 0, 4, str, wk->font);
 
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 7, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 7, str);
     WordSetNumber(wk->wordSet, 0, levels->level2 + levels->level1, 5, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
     PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_TOTAL_LEVEL], wk->printQueue, 0, 0, expanded, wk->font);
 
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 9, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 9, str);
     WordSetNumber(wk->wordSet, 0, levels->level2, 4, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
     PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_BLACK_WHITE_LEVELS], wk->printQueue, 0, 0, expanded,
                              wk->font);
 
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 8, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 8, str);
     WordSetNumber(wk->wordSet, 0, levels->level1, 4, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, expanded, str);
     PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_BLACK_WHITE_LEVELS], wk->printQueue, 120, 0, expanded,
                              wk->font);
 
-    GFL_MsgDataLoadStrbuf(wk->msgMonolith, 10, str);
+    GFL_MsgDataLoadStrbuf(wk->messageMonolith, 10, str);
     if (visited == TRUE) {
         WordSetNumber(
             wk->wordSet, 0,

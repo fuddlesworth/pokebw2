@@ -60,9 +60,9 @@
 
 typedef struct {
     int (*func)(DrawingWork *wk, int seq);
-    // Whether the sequence still runs in DRAWING_PROC_SEQ_END
+    // Whether the sequence still runs in DRAWING_PROC_SEQUENCE_END
     BOOL runsAtEnd;
-} DrawingSeq;
+} DrawingSequence;
 
 typedef struct {
     u16 x;
@@ -91,39 +91,39 @@ static void Drawing_LoadActorResources(DrawingWork *wk, ArcTool *arc);
 static void Drawing_CreateActors(DrawingWork *wk);
 static void Drawing_CreateWindows(DrawingWork *wk, GameProc *proc);
 static void Drawing_FreeWindows(DrawingWork *wk);
-static void Drawing_SetCursorPos(CellActor *actor, int x, int y);
+static void Drawing_SetCursorPosition(CellActor *actor, int x, int y);
 static void Drawing_MakeEmptyTouch(DrawingTouchInfo *info, int color, int brush);
 static void Drawing_UpdateTouch(DrawingWork *wk);
 static void Drawing_SetColorButtons(CellActor **buttons, int color);
 static void Drawing_SetEndButton(CellActor *actor, BOOL pressed);
-static int Drawing_SeqMain(DrawingWork *wk, int seq);
+static int Drawing_SequenceMain(DrawingWork *wk, int seq);
 static void Drawing_DrawOthers(DrawingWork *wk);
-static int Drawing_SeqNewcomer(DrawingWork *wk, int seq);
-static int Drawing_SeqNewcomerWait(DrawingWork *wk, int seq);
-static int Drawing_SeqNewcomerEnd(DrawingWork *wk, int seq);
-static int Drawing_SeqEndSelectMsgWait(DrawingWork *wk, int seq);
-static int Drawing_SeqEndSelect(DrawingWork *wk, int seq);
-static int Drawing_SeqEndRequest(DrawingWork *wk, int seq);
-static int Drawing_SeqEndAnswerWait(DrawingWork *wk, int seq);
-static int Drawing_SeqEndOk(DrawingWork *wk, int seq);
-static int Drawing_SeqEndLeave(DrawingWork *wk, int seq);
-static int Drawing_SeqEndRefused(DrawingWork *wk, int seq);
-static int Drawing_SeqEndMsg(DrawingWork *wk, int seq);
-static int Drawing_SeqEndMsgWait(DrawingWork *wk, int seq);
-static int Drawing_SeqEndWait(DrawingWork *wk, int seq);
-static int Drawing_SeqParentEndSelectMsgWait(DrawingWork *wk, int seq);
-static int Drawing_SeqParentEndSelect(DrawingWork *wk, int seq);
+static int Drawing_SequenceNewcomer(DrawingWork *wk, int seq);
+static int Drawing_SequenceNewcomerWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceNewcomerEnd(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndSelectMessageWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndSelect(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndRequest(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndAnswerWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndOk(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndLeave(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndRefused(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndMessage(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndMessageWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceEndWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceParentEndSelectMessageWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceParentEndSelect(DrawingWork *wk, int seq);
 static void Drawing_SetPlayerName(DrawingWork *wk, int index, int netId);
-static int Drawing_SeqParentEndSend(DrawingWork *wk, int seq);
-static int Drawing_SeqParentEndMsg(DrawingWork *wk, int seq);
-static int Drawing_SeqParentEndMsgWait(DrawingWork *wk, int seq);
-static int Drawing_SeqParentEndSyncWait(DrawingWork *wk, int seq);
-static int Drawing_Seq21(DrawingWork *wk, int seq);
-static int Drawing_SeqNoMembersMsg(DrawingWork *wk, int seq);
-static int Drawing_SeqNoMembersMsgWait(DrawingWork *wk, int seq);
-static int Drawing_SeqMemberLeft(DrawingWork *wk, int seq);
-static int Drawing_SeqMemberLeftMsgWait(DrawingWork *wk, int seq);
-static int Drawing_SeqMemberLeftWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceParentEndSend(DrawingWork *wk, int seq);
+static int Drawing_SequenceParentEndMessage(DrawingWork *wk, int seq);
+static int Drawing_SequenceParentEndMessageWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceParentEndSyncWait(DrawingWork *wk, int seq);
+static int Drawing_Sequence21(DrawingWork *wk, int seq);
+static int Drawing_SequenceNoMembersMessage(DrawingWork *wk, int seq);
+static int Drawing_SequenceNoMembersMessageWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceMemberLeft(DrawingWork *wk, int seq);
+static int Drawing_SequenceMemberLeftMessageWait(DrawingWork *wk, int seq);
+static int Drawing_SequenceMemberLeftWait(DrawingWork *wk, int seq);
 static void Drawing_DrawBrush(BmpWin *window, const u8 *brush, int srcX, int srcY, int width, int height, int x, int y,
                               int brushWidth, int brushHeight);
 static void Drawing_DrawLine(BmpWin *window, const u8 *brush, int x, int y, int *oldX, int *oldY, int penDown,
@@ -142,8 +142,8 @@ static BOOL Drawing_IsMessageDone(DrawingWork *wk);
 static void Drawing_ClearMessage(DrawingWork *wk);
 static void Drawing_SetEntry(DrawingWork *wk, u8 limit);
 static int Drawing_UpdateParent(DrawingWork *wk);
-static void Drawing_SetNextSeq(DrawingWork *wk, int seq);
-static void Drawing_UpdateSeq(DrawingWork *wk, int procSeq);
+static void Drawing_SetNextSequence(DrawingWork *wk, int seq);
+static void Drawing_UpdateSequence(DrawingWork *wk, int procSequence);
 static void Drawing_CloseMenu(DrawingWork *wk);
 static BOOL Drawing_IsMenuAreaTouched(DrawingWork *wk);
 static void Drawing_MakeTouchInfo(DrawingTouchInfo *info, DrawingTouchData *touchData, int color, int brush);
@@ -156,7 +156,7 @@ static void Drawing_FreeMenu(DrawingWork *wk);
 static void Drawing_RecordMetTrainers(DrawingWork *wk);
 static void Drawing_FlushPrint(DrawingWork *wk);
 static void Drawing_SendRequest(DrawingWork *wk);
-static int Drawing_QueuePrev(DrawingQueue *queue);
+static int Drawing_QueuePrevious(DrawingQueue *queue);
 static void Drawing_QueueAdvanceChild(DrawingQueue *queue);
 static void Drawing_QueueAdvanceParent(DrawingQueue *queue);
 static void Drawing_ClearTouchSizes(DrawingTouchInfo *touch);
@@ -165,34 +165,34 @@ static void Drawing_QueuePop(DrawingTouchInfo *touch, DrawingQueue *queue);
 static void Drawing_QueuePopAll(DrawingTouchInfo *touch, DrawingQueue *queue);
 
 // The sequences, by DRAWING_SEQ_*
-static DrawingSeq sSeqTable[DRAWING_SEQ_COUNT] = {
+static DrawingSequence sSequenceTable[DRAWING_SEQUENCE_COUNT] = {
     { NULL, TRUE },
-    { Drawing_SeqNewcomer, FALSE },
-    { Drawing_SeqNewcomerWait, FALSE },
-    { Drawing_SeqNewcomerEnd, FALSE },
-    { Drawing_SeqMain, FALSE },
-    { Drawing_SeqEndSelectMsgWait, TRUE },
-    { Drawing_SeqEndSelect, TRUE },
-    { Drawing_SeqEndAnswerWait, TRUE },
-    { Drawing_SeqEndRequest, TRUE },
-    { Drawing_SeqEndOk, TRUE },
-    { Drawing_SeqEndLeave, TRUE },
-    { Drawing_SeqEndRefused, TRUE },
-    { Drawing_SeqEndMsg, TRUE },
-    { Drawing_SeqEndMsgWait, TRUE },
-    { Drawing_SeqEndWait, TRUE },
-    { Drawing_SeqParentEndSelectMsgWait, TRUE },
-    { Drawing_SeqParentEndSelect, TRUE },
-    { Drawing_SeqParentEndSend, TRUE },
-    { Drawing_SeqParentEndMsg, TRUE },
-    { Drawing_SeqParentEndMsgWait, TRUE },
-    { Drawing_SeqParentEndSyncWait, TRUE },
-    { Drawing_Seq21, TRUE },
-    { Drawing_SeqNoMembersMsg, TRUE },
-    { Drawing_SeqNoMembersMsgWait, TRUE },
-    { Drawing_SeqMemberLeft, TRUE },
-    { Drawing_SeqMemberLeftMsgWait, TRUE },
-    { Drawing_SeqMemberLeftWait, TRUE },
+    { Drawing_SequenceNewcomer, FALSE },
+    { Drawing_SequenceNewcomerWait, FALSE },
+    { Drawing_SequenceNewcomerEnd, FALSE },
+    { Drawing_SequenceMain, FALSE },
+    { Drawing_SequenceEndSelectMessageWait, TRUE },
+    { Drawing_SequenceEndSelect, TRUE },
+    { Drawing_SequenceEndAnswerWait, TRUE },
+    { Drawing_SequenceEndRequest, TRUE },
+    { Drawing_SequenceEndOk, TRUE },
+    { Drawing_SequenceEndLeave, TRUE },
+    { Drawing_SequenceEndRefused, TRUE },
+    { Drawing_SequenceEndMessage, TRUE },
+    { Drawing_SequenceEndMessageWait, TRUE },
+    { Drawing_SequenceEndWait, TRUE },
+    { Drawing_SequenceParentEndSelectMessageWait, TRUE },
+    { Drawing_SequenceParentEndSelect, TRUE },
+    { Drawing_SequenceParentEndSend, TRUE },
+    { Drawing_SequenceParentEndMessage, TRUE },
+    { Drawing_SequenceParentEndMessageWait, TRUE },
+    { Drawing_SequenceParentEndSyncWait, TRUE },
+    { Drawing_Sequence21, TRUE },
+    { Drawing_SequenceNoMembersMessage, TRUE },
+    { Drawing_SequenceNoMembersMessageWait, TRUE },
+    { Drawing_SequenceMemberLeft, TRUE },
+    { Drawing_SequenceMemberLeftMessageWait, TRUE },
+    { Drawing_SequenceMemberLeftWait, TRUE },
 };
 
 const GameProcFunctions DRAWING_PROC_FUNCTIONS = { Drawing_Init, Drawing_Main, Drawing_Exit };
@@ -205,7 +205,7 @@ enum {
 // What Drawing_UpdateMenu returns: the menu's answers, or that it still runs
 enum {
     DRAWING_MENU_YES,
-    DRAWING_MENU_NO,
+    DRAWING_MENU_NUMBER,
     DRAWING_MENU_RUNNING,
 };
 
@@ -256,45 +256,45 @@ static BOOL Drawing_Main(GameProc *proc, u32 *state, void *param, void *work) {
     if (NetSystem_GetNetId() == 0 && wk->leavingBits != 0) {
         wk->leavingBits &= Drawing_GetJoined(wk);
     }
-    wk->procSeq = *state;
-    Drawing_UpdateSeq(wk, *state);
+    wk->procSequence = *state;
+    Drawing_UpdateSequence(wk, *state);
     switch (*state) {
-    case DRAWING_PROC_SEQ_FADE_IN:
+    case DRAWING_PROC_SEQUENCE_FADE_IN:
         if (GFL_WipeIsFinished()) {
             UnionApp_SetCallbacks(wk->param->app, Drawing_OnJoin, Drawing_OnLeave, wk);
             if (NetSystem_GetNetId() == 0) {
                 DrawingComm_LimitEntry(wk, 1);
             }
-            *state = DRAWING_PROC_SEQ_MAIN;
+            *state = DRAWING_PROC_SEQUENCE_MAIN;
         }
         break;
-    case DRAWING_PROC_SEQ_MAIN:
-        if (sSeqTable[wk->seq].func != NULL) {
-            *state = sSeqTable[wk->seq].func(wk, *state);
+    case DRAWING_PROC_SEQUENCE_MAIN:
+        if (sSequenceTable[wk->seq].func != NULL) {
+            *state = sSequenceTable[wk->seq].func(wk, *state);
         }
         Drawing_PrintNames(wk->nameWindows, DRAWING_COLOR_TEXT, wk);
         if (NetSystem_GetNetId() == 0) {
             int next = Drawing_UpdateParent(wk);
 
-            if (*state == DRAWING_PROC_SEQ_MAIN) {
+            if (*state == DRAWING_PROC_SEQUENCE_MAIN) {
                 *state = next;
             }
         }
         Drawing_UpdatePalette(&wk->paletteAngle);
         break;
-    case DRAWING_PROC_SEQ_END:
-        if (sSeqTable[wk->seq].func != NULL && sSeqTable[wk->seq].runsAtEnd) {
-            *state = sSeqTable[wk->seq].func(wk, *state);
+    case DRAWING_PROC_SEQUENCE_END:
+        if (sSequenceTable[wk->seq].func != NULL && sSequenceTable[wk->seq].runsAtEnd) {
+            *state = sSequenceTable[wk->seq].func(wk, *state);
         }
         break;
-    case DRAWING_PROC_SEQ_FADE_OUT:
+    case DRAWING_PROC_SEQUENCE_FADE_OUT:
         if (GFL_WipeIsFinished()) {
-            NetCommand_RemoveTable(DRAWING_NET_CMD_BASE);
+            NetCommand_RemoveTable(DRAWING_NET_COMMAND_BASE);
             UnionApp_RequestStart(wk->param->app);
-            *state = DRAWING_PROC_SEQ_START_WAIT;
+            *state = DRAWING_PROC_SEQUENCE_START_WAIT;
         }
         break;
-    case DRAWING_PROC_SEQ_START_WAIT:
+    case DRAWING_PROC_SEQUENCE_START_WAIT:
         if (UnionApp_IsStarted(wk->param->app)) {
             return TRUE;
         }
@@ -323,15 +323,15 @@ static BOOL Drawing_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     switch (*state) {
     case DRAWING_EXIT_FREE:
         GFL_TCBRemove(wk->vblankTcb);
-        ClActSys_FreeChars(wk->resources[DRAWING_RES_SUB].chars);
-        ClActSys_FreePltt(wk->resources[DRAWING_RES_SUB].palette);
-        ClActSys_FreeCellAnims(wk->resources[DRAWING_RES_SUB].cellAnims);
-        ClActSys_FreeChars(wk->resources[DRAWING_RES_COMMON].chars);
-        ClActSys_FreePltt(wk->resources[DRAWING_RES_COMMON].palette);
-        ClActSys_FreeCellAnims(wk->resources[DRAWING_RES_COMMON].cellAnims);
-        ClActSys_FreeChars(wk->resources[DRAWING_RES_MAIN].chars);
-        ClActSys_FreePltt(wk->resources[DRAWING_RES_MAIN].palette);
-        ClActSys_FreeCellAnims(wk->resources[DRAWING_RES_MAIN].cellAnims);
+        ClActSys_FreeChars(wk->resources[DRAWING_RESOURCE_SUB].chars);
+        ClActSys_FreePltt(wk->resources[DRAWING_RESOURCE_SUB].palette);
+        ClActSys_FreeCellAnims(wk->resources[DRAWING_RESOURCE_SUB].cellAnims);
+        ClActSys_FreeChars(wk->resources[DRAWING_RESOURCE_COMMON].chars);
+        ClActSys_FreePltt(wk->resources[DRAWING_RESOURCE_COMMON].palette);
+        ClActSys_FreeCellAnims(wk->resources[DRAWING_RESOURCE_COMMON].cellAnims);
+        ClActSys_FreeChars(wk->resources[DRAWING_RESOURCE_MAIN].chars);
+        ClActSys_FreePltt(wk->resources[DRAWING_RESOURCE_MAIN].palette);
+        ClActSys_FreeCellAnims(wk->resources[DRAWING_RESOURCE_MAIN].cellAnims);
         ClActUnit_Delete(wk->actorUnit);
         ClActSys_Delete();
         if (wk->menu != NULL) {
@@ -374,7 +374,7 @@ static void Drawing_OnJoin(u8 netId, UnionAppMember *member, void *work) {
     DrawingWork *wk = work;
 
     if (NetSystem_GetNetId() == 0) {
-        Drawing_RequestSend(wk, DRAWING_NET_CMD_NEWCOMER, netId);
+        Drawing_RequestSend(wk, DRAWING_NET_COMMAND_NEWCOMER, netId);
     }
     Drawing_RecordMetTrainers(wk);
 }
@@ -518,16 +518,16 @@ static void Drawing_InitWork(DrawingWork *wk) {
     wk->brush = 1;
     wk->banFlag = DRAWING_BAN_NONE;
     wk->menuOpen = FALSE;
-    wk->shareNum = 2;
+    wk->shareNumber = 2;
     wk->shareBit = Drawing_GetJoined(wk);
     wk->unk9E74 = 0;
     wk->waitAlone = FALSE;
-    wk->seq = DRAWING_SEQ_NONE;
+    wk->seq = DRAWING_SEQUENCE_NONE;
     wk->joining = FALSE;
     wk->joiningBits = 0;
     wk->menu = NULL;
     NetSystem_GetNetId();
-    Drawing_SetNextSeq(wk, DRAWING_SEQ_MAIN);
+    Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MAIN);
     GFL_MsgDataLoadStrbuf(wk->msgData, DrawingBoard_Text_Empty, wk->endBuf);
     wk->buffer = GFL_HeapAllocate(HEAPID_DRAWING, 0x3c00, FALSE, "oekaki.c", 0x31d);
     wk->memberCount = 0;
@@ -573,18 +573,18 @@ static void Drawing_LoadActorResources(DrawingWork *wk, ArcTool *arc) {
 
     ClActSys_Create(&gClActSysSetupSplitScreens, &sDrawingVRAMConfig, HEAPID_DRAWING);
     wk->actorUnit = ClActUnit_Create(53, 1, HEAPID_DRAWING);
-    wk->resources[DRAWING_RES_MAIN].chars = ClActSys_LoadChars(arc, 3, FALSE, 0, HEAPID_DRAWING);
-    wk->resources[DRAWING_RES_MAIN].palette = ClActSys_LoadPltt(arc, 0, 0, 0, HEAPID_DRAWING);
-    wk->resources[DRAWING_RES_MAIN].cellAnims = ClActSys_LoadCellAnims(arc, 5, 8, HEAPID_DRAWING);
-    wk->resources[DRAWING_RES_COMMON].chars =
+    wk->resources[DRAWING_RESOURCE_MAIN].chars = ClActSys_LoadChars(arc, 3, FALSE, 0, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_MAIN].palette = ClActSys_LoadPltt(arc, 0, 0, 0, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_MAIN].cellAnims = ClActSys_LoadCellAnims(arc, 5, 8, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_COMMON].chars =
         ClActSys_LoadChars(commonArc, AppMenuCommon_GetTouchBarCharFile(), FALSE, 0, HEAPID_DRAWING);
-    wk->resources[DRAWING_RES_COMMON].palette =
+    wk->resources[DRAWING_RESOURCE_COMMON].palette =
         ClActSys_LoadPlttRange(commonArc, AppMenuCommon_GetTouchBarPaletteFile(), 0, 11 * 0x20, 0, 3, HEAPID_DRAWING);
-    wk->resources[DRAWING_RES_COMMON].cellAnims = ClActSys_LoadCellAnims(
+    wk->resources[DRAWING_RESOURCE_COMMON].cellAnims = ClActSys_LoadCellAnims(
         commonArc, AppMenuCommon_GetTouchBarCellFile(0), AppMenuCommon_GetTouchBarAnimFile(0), HEAPID_DRAWING);
-    wk->resources[DRAWING_RES_SUB].chars = ClActSys_LoadChars(arc, 3, FALSE, 1, HEAPID_DRAWING);
-    wk->resources[DRAWING_RES_SUB].palette = ClActSys_LoadPltt(arc, 0, 1, 0, HEAPID_DRAWING);
-    wk->resources[DRAWING_RES_SUB].cellAnims = ClActSys_LoadCellAnims(arc, 5, 8, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_SUB].chars = ClActSys_LoadChars(arc, 3, FALSE, 1, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_SUB].palette = ClActSys_LoadPltt(arc, 0, 1, 0, HEAPID_DRAWING);
+    wk->resources[DRAWING_RESOURCE_SUB].cellAnims = ClActSys_LoadCellAnims(arc, 5, 8, HEAPID_DRAWING);
     GFL_ArcToolFree(commonArc);
 }
 
@@ -606,9 +606,9 @@ static void Drawing_CreateActors(DrawingWork *wk) {
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
         setup.x = i * 40 + 24;
         setup.y = 64;
-        wk->cursors[i] = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RES_MAIN].chars,
-                                        wk->resources[DRAWING_RES_MAIN].palette,
-                                        wk->resources[DRAWING_RES_MAIN].cellAnims, &setup, 0, HEAPID_DRAWING);
+        wk->cursors[i] = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_MAIN].chars,
+                                        wk->resources[DRAWING_RESOURCE_MAIN].palette,
+                                        wk->resources[DRAWING_RESOURCE_MAIN].cellAnims, &setup, 0, HEAPID_DRAWING);
         ClActor_SetAutoAnim(wk->cursors[i], TRUE);
         ClActor_SetSequence(wk->cursors[i], i);
         ClActor_SetVisible(wk->cursors[i], FALSE);
@@ -616,9 +616,9 @@ static void Drawing_CreateActors(DrawingWork *wk) {
     for (i = 0; i < DRAWING_BUTTON_COUNT; i++) {
         setup.x = sButtonData[i].x;
         setup.y = sButtonData[i].y;
-        wk->buttons[i] = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RES_MAIN].chars,
-                                        wk->resources[DRAWING_RES_MAIN].palette,
-                                        wk->resources[DRAWING_RES_MAIN].cellAnims, &setup, 0, HEAPID_DRAWING);
+        wk->buttons[i] = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_MAIN].chars,
+                                        wk->resources[DRAWING_RESOURCE_MAIN].palette,
+                                        wk->resources[DRAWING_RESOURCE_MAIN].cellAnims, &setup, 0, HEAPID_DRAWING);
         ClActor_SetAutoAnim(wk->buttons[i], TRUE);
         ClActor_SetSequence(wk->buttons[i], sButtonData[i].sequence);
         if (i >= DRAWING_BUTTON_END) {
@@ -629,9 +629,9 @@ static void Drawing_CreateActors(DrawingWork *wk) {
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
         setup.x = 24;
         setup.y = i * 32 + 32 + DRAWING_SUB_SURFACE_Y;
-        wk->nameActors[i] =
-            ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RES_SUB].chars, wk->resources[DRAWING_RES_SUB].palette,
-                           wk->resources[DRAWING_RES_SUB].cellAnims, &setup, 1, HEAPID_DRAWING);
+        wk->nameActors[i] = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_SUB].chars,
+                                           wk->resources[DRAWING_RESOURCE_SUB].palette,
+                                           wk->resources[DRAWING_RESOURCE_SUB].cellAnims, &setup, 1, HEAPID_DRAWING);
         ClActor_SetAutoAnim(wk->nameActors[i], TRUE);
         ClActor_SetSequence(wk->nameActors[i], i);
         ClActor_SetPriority(wk->nameActors[i], 1);
@@ -639,9 +639,9 @@ static void Drawing_CreateActors(DrawingWork *wk) {
     }
     setup.x = 212;
     setup.y = 160;
-    wk->endButton = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RES_COMMON].chars,
-                                   wk->resources[DRAWING_RES_COMMON].palette,
-                                   wk->resources[DRAWING_RES_COMMON].cellAnims, &setup, 0, HEAPID_DRAWING);
+    wk->endButton = ClActor_Create(wk->actorUnit, wk->resources[DRAWING_RESOURCE_COMMON].chars,
+                                   wk->resources[DRAWING_RESOURCE_COMMON].palette,
+                                   wk->resources[DRAWING_RESOURCE_COMMON].cellAnims, &setup, 0, HEAPID_DRAWING);
     ClActor_SetAutoAnim(wk->endButton, TRUE);
     ClActor_SetSequence(wk->endButton, 1);
     ClActor_SetVisible(wk->endButton, TRUE);
@@ -655,7 +655,7 @@ static void Drawing_CreateWindows(DrawingWork *wk, GameProc *proc) {
     BmpWin_InitAllocator(HEAPID_DRAWING);
     wk->msgWindow = BmpWin_CreateDynamic(0, 2, 1, 27, 4, 13, TRUE);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWindow), 15);
-    PrintWindow_Init(&wk->msgPrint, wk->msgWindow);
+    PrintWindow_Init(&wk->messagePrint, wk->msgWindow);
     wk->drawWindow = BmpWin_CreateDynamic(1, 1, 2, 30, 15, 0, TRUE);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->drawWindow), 2);
     wk->tcbManager = GFL_TCBExMgrCreate(HEAPID_DRAWING, HEAPID_DRAWING, 32, 32);
@@ -688,7 +688,7 @@ static void Drawing_FreeWindows(DrawingWork *wk) {
 }
 
 // Puts a pen's tip at a point
-static void Drawing_SetCursorPos(CellActor *actor, int x, int y) {
+static void Drawing_SetCursorPosition(CellActor *actor, int x, int y) {
     ClActorPos pos;
 
     pos.x = x;
@@ -750,7 +750,7 @@ static void Drawing_UpdateTouch(DrawingWork *wk) {
             }
             break;
         case DRAWING_BUTTON_END:
-            if (wk->seq == DRAWING_SEQ_MAIN) {
+            if (wk->seq == DRAWING_SEQUENCE_MAIN) {
                 if (NetSystem_GetNetId() == 0) {
                     // Not while a member that joined has yet to get the picture
                     if (wk->shareBit != Drawing_GetJoined(wk)) {
@@ -759,7 +759,7 @@ static void Drawing_UpdateTouch(DrawingWork *wk) {
                         wk->banFlag = DRAWING_BAN_ON;
                         Drawing_PrintMessage(wk, DrawingBoard_Text_WouldLikeStopDrawing, TRUE);
                         endPressed = TRUE;
-                        Drawing_SetNextSeq(wk, DRAWING_SEQ_END_SELECT_MSG_WAIT);
+                        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_SELECT_MESSAGE_WAIT);
                         Drawing_SetEndButton(wk->endButton, TRUE);
                         GFL_SndSEPlay(SEQ_SE_CANCEL1);
                     }
@@ -770,7 +770,7 @@ static void Drawing_UpdateTouch(DrawingWork *wk) {
                     } else {
                         Drawing_PrintMessage(wk, DrawingBoard_Text_WouldLikeStopDrawing, TRUE);
                         endPressed = TRUE;
-                        Drawing_SetNextSeq(wk, DRAWING_SEQ_END_SELECT_MSG_WAIT);
+                        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_SELECT_MESSAGE_WAIT);
                         Drawing_SetEndButton(wk->endButton, TRUE);
                         GFL_SndSEPlay(SEQ_SE_CANCEL1);
                     }
@@ -803,7 +803,7 @@ static void Drawing_UpdateTouch(DrawingWork *wk) {
     ClActor_SetVisible(wk->cursors[NetSystem_GetNetId()], FALSE);
     if (drawArea != TOUCH_RECT_NONE) {
         GFL_HIDGetTouchHeldPoint(&cursorX, &cursorY);
-        Drawing_SetCursorPos(wk->cursors[NetSystem_GetNetId()], cursorX, cursorY);
+        Drawing_SetCursorPosition(wk->cursors[NetSystem_GetNetId()], cursorX, cursorY);
         ClActor_SetVisible(wk->cursors[NetSystem_GetNetId()], TRUE);
     }
 
@@ -856,7 +856,7 @@ static void Drawing_SetEndButton(CellActor *actor, BOOL pressed) {
     }
 }
 
-static int Drawing_SeqMain(DrawingWork *wk, int seq) {
+static int Drawing_SequenceMain(DrawingWork *wk, int seq) {
     Drawing_UpdateTouch(wk);
     if (NetSystem_GetNetId() == 0) {
         // A parent with no children has nobody to send to
@@ -877,13 +877,13 @@ static void Drawing_DrawOthers(DrawingWork *wk) {
     Drawing_DrawTouches(wk->drawWindow, wk->allTouch, wk->oldTouch, FALSE);
 }
 
-static int Drawing_SeqNewcomer(DrawingWork *wk, int seq) {
+static int Drawing_SequenceNewcomer(DrawingWork *wk, int seq) {
     if (wk->newcomerId == NetSystem_GetNetId()) {
         Drawing_PrintMessage(wk, DrawingBoard_Text_JoinedDrawingSession, FALSE);
     } else {
         Drawing_PrintMessage(wk, DrawingBoard_Text_HasJoined, FALSE);
     }
-    Drawing_SetNextSeq(wk, DRAWING_SEQ_NEWCOMER_WAIT);
+    Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_NEWCOMER_WAIT);
     Drawing_CloseMenu(wk);
     GFL_SndSEPlay(SEQ_SE_DECIDE1);
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3,
@@ -892,8 +892,8 @@ static int Drawing_SeqNewcomer(DrawingWork *wk, int seq) {
     return seq;
 }
 
-// Waits for DRAWING_NET_CMD_PICTURE_END
-static int Drawing_SeqNewcomerWait(DrawingWork *wk, int seq) {
+// Waits for DRAWING_NET_COMMAND_PICTURE_END
+static int Drawing_SequenceNewcomerWait(DrawingWork *wk, int seq) {
     int i;
 
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
@@ -902,27 +902,27 @@ static int Drawing_SeqNewcomerWait(DrawingWork *wk, int seq) {
     return seq;
 }
 
-static int Drawing_SeqNewcomerEnd(DrawingWork *wk, int seq) {
+static int Drawing_SequenceNewcomerEnd(DrawingWork *wk, int seq) {
     reg_G2_BLDCNT = 0;
     Drawing_SetEntry(wk, 1);
-    Drawing_SetNextSeq(wk, DRAWING_SEQ_MAIN);
+    Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MAIN);
     Drawing_DrawOthers(wk);
     wk->joining = FALSE;
     return seq;
 }
 
-static int Drawing_SeqEndSelectMsgWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndSelectMessageWait(DrawingWork *wk, int seq) {
     if (Drawing_IsMessageDone(wk)) {
         if (wk->menu == NULL) {
             wk->menu = Drawing_CreateMenu(wk);
         }
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_END_SELECT);
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_SELECT);
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqEndSelect(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndSelect(DrawingWork *wk, int seq) {
     wk->myTouch.size = 0;
     // The parent has its own menu open
     if (wk->allTouch[0].banFlag == DRAWING_BAN_ON && NetSystem_GetNetId() != 0) {
@@ -941,16 +941,16 @@ static int Drawing_SeqEndSelect(DrawingWork *wk, int seq) {
     switch (Drawing_UpdateMenu(wk)) {
     case DRAWING_MENU_YES:
         if (NetSystem_GetNetId() == 0) {
-            Drawing_SetNextSeq(wk, DRAWING_SEQ_PARENT_END_SELECT_MSG_WAIT);
+            Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_PARENT_END_SELECT_MESSAGE_WAIT);
             Drawing_PrintMessage(wk, DrawingBoard_Text_IfLeaderDropsOut, TRUE);
         } else {
-            Drawing_SetNextSeq(wk, DRAWING_SEQ_END_REQUEST);
+            Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_REQUEST);
             BmpWin_ClearFrame(wk->msgWindow, 2);
         }
         BmpWin_TransferNow(wk->drawWindow);
         break;
-    case DRAWING_MENU_NO:
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_MAIN);
+    case DRAWING_MENU_NUMBER:
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MAIN);
         Drawing_SetEndButton(wk->endButton, FALSE);
         BmpWin_ClearFrame(wk->msgWindow, 2);
         BmpWin_TransferNow(wk->drawWindow);
@@ -965,110 +965,110 @@ static int Drawing_SeqEndSelect(DrawingWork *wk, int seq) {
 }
 
 // Asks the parent to leave
-static int Drawing_SeqEndRequest(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndRequest(DrawingWork *wk, int seq) {
     DrawingSignal signal;
 
     MI_CpuFill8(&signal, 0, sizeof(signal));
     signal.type = DRAWING_SIGNAL_LEAVE_REQUEST;
     signal.netId = NetSystem_GetNetId();
-    if (GFL_NetSendCommand(NetHandle_GetOwn(), DRAWING_NET_CMD_SIGNAL, sizeof(signal), &signal)) {
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_END_ANSWER_WAIT);
+    if (GFL_NetSendCommand(NetHandle_GetOwn(), DRAWING_NET_COMMAND_SIGNAL, sizeof(signal), &signal)) {
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_ANSWER_WAIT);
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqEndAnswerWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndAnswerWait(DrawingWork *wk, int seq) {
     wk->myTouch.size = 0;
     wk->signalWait = 0;
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqEndOk(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndOk(DrawingWork *wk, int seq) {
     wk->myTouch.size = 0;
     wk->signalWait++;
     if (wk->signalWait > 30) {
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_END_LEAVE);
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_LEAVE);
         wk->signalWait = 0;
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqEndLeave(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndLeave(DrawingWork *wk, int seq) {
     DrawingSignal signal;
 
     MI_CpuFill8(&signal, 0, sizeof(signal));
     signal.type = DRAWING_SIGNAL_LEAVE;
     signal.netId = NetSystem_GetNetId();
-    if (GFL_NetSendCommand(NetHandle_GetOwn(), DRAWING_NET_CMD_SIGNAL, sizeof(signal), &signal)) {
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_END_MSG);
+    if (GFL_NetSendCommand(NetHandle_GetOwn(), DRAWING_NET_COMMAND_SIGNAL, sizeof(signal), &signal)) {
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_MESSAGE);
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqEndRefused(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndRefused(DrawingWork *wk, int seq) {
     wk->myTouch.size = 0;
     wk->leaving = FALSE;
-    Drawing_SetNextSeq(wk, DRAWING_SEQ_MAIN);
+    Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MAIN);
     Drawing_SetEndButton(wk->endButton, FALSE);
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqEndMsg(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndMessage(DrawingWork *wk, int seq) {
     Drawing_PrintMessage(wk, DrawingBoard_Text_DrawingSessionEnded, TRUE);
-    Drawing_SetNextSeq(wk, DRAWING_SEQ_END_MSG_WAIT);
+    Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_MESSAGE_WAIT);
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqEndMsgWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndMessageWait(DrawingWork *wk, int seq) {
     if (Drawing_IsMessageDone(wk)) {
         wk->wait = 0;
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_END_WAIT);
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_WAIT);
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqEndWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceEndWait(DrawingWork *wk, int seq) {
     wk->wait++;
     if (wk->wait > 60) {
         GFL_WipeSet(WIPE_MODE_BOTH, 8, 8, WIPE_COLOR_BLACK, 16, 1, HEAPID_DRAWING);
-        seq = DRAWING_PROC_SEQ_FADE_OUT;
+        seq = DRAWING_PROC_SEQUENCE_FADE_OUT;
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqParentEndSelectMsgWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceParentEndSelectMessageWait(DrawingWork *wk, int seq) {
     if (Drawing_IsMessageDone(wk)) {
         if (wk->menu == NULL) {
             wk->menu = Drawing_CreateMenu(wk);
         }
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_PARENT_END_SELECT);
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_PARENT_END_SELECT);
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqParentEndSelect(DrawingWork *wk, int seq) {
+static int Drawing_SequenceParentEndSelect(DrawingWork *wk, int seq) {
     int result = Drawing_UpdateMenu(wk);
 
-    if (wk->shareNum != Drawing_GetMemberCount(wk) || wk->leavingBits != 0) {
+    if (wk->shareNumber != Drawing_GetMemberCount(wk) || wk->leavingBits != 0) {
         Drawing_DrawOthers(wk);
         return seq;
     }
     switch (result) {
     case DRAWING_MENU_YES:
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_PARENT_END_SEND);
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_PARENT_END_SEND);
         UnionApp_CloseEntry(wk->param->app);
         break;
-    case DRAWING_MENU_NO:
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_MAIN);
+    case DRAWING_MENU_NUMBER:
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MAIN);
         Drawing_SetEndButton(wk->endButton, FALSE);
         BmpWin_ClearFrame(wk->msgWindow, 2);
         if (NetSystem_GetNetId() == 0) {
@@ -1090,27 +1090,27 @@ static void Drawing_SetPlayerName(DrawingWork *wk, int index, int netId) {
     }
 }
 
-static int Drawing_SeqParentEndSend(DrawingWork *wk, int seq) {
-    if (GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), DRAWING_NET_CMD_PARENT_END, 0, NULL)) {
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_PARENT_END_MSG);
+static int Drawing_SequenceParentEndSend(DrawingWork *wk, int seq) {
+    if (GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), DRAWING_NET_COMMAND_PARENT_END, 0, NULL)) {
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_PARENT_END_MESSAGE);
         Drawing_SetPlayerName(wk, 0, 0);
-        seq = DRAWING_PROC_SEQ_END;
+        seq = DRAWING_PROC_SEQUENCE_END;
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqParentEndMsg(DrawingWork *wk, int seq) {
+static int Drawing_SequenceParentEndMessage(DrawingWork *wk, int seq) {
     Drawing_SetPlayerName(wk, 0, 0);
     Drawing_PrintMessage(wk, DrawingBoard_Text_LeaderHasLeftGroup, TRUE);
-    Drawing_SetNextSeq(wk, DRAWING_SEQ_PARENT_END_MSG_WAIT);
+    Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_PARENT_END_MESSAGE_WAIT);
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqParentEndMsgWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceParentEndMessageWait(DrawingWork *wk, int seq) {
     if (Drawing_IsMessageDone(wk)) {
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_PARENT_END_SYNC_WAIT);
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_PARENT_END_SYNC_WAIT);
         NetHandle_SendTimingPairToMachines(NetHandle_GetOwn(), 200, 0x29, (u16)wk->shareBit);
     }
     Drawing_DrawOthers(wk);
@@ -1118,7 +1118,7 @@ static int Drawing_SeqParentEndMsgWait(DrawingWork *wk, int seq) {
 }
 
 // Waits until every member is at the same point, or gone
-static int Drawing_SeqParentEndSyncWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceParentEndSyncWait(DrawingWork *wk, int seq) {
     NetHandle *handle = NetHandle_GetOwn();
     int i;
     u32 bits = 0;
@@ -1130,35 +1130,35 @@ static int Drawing_SeqParentEndSyncWait(DrawingWork *wk, int seq) {
     }
     if (NetHandle_IsTimingPairRecv(handle, 200, 0x29) || Drawing_CountJoined(wk) == 1 || bits != wk->shareBit) {
         GFL_WipeSet(WIPE_MODE_BOTH, 8, 8, WIPE_COLOR_BLACK, 16, 1, HEAPID_DRAWING);
-        seq = DRAWING_PROC_SEQ_FADE_OUT;
+        seq = DRAWING_PROC_SEQUENCE_FADE_OUT;
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_Seq21(DrawingWork *wk, int seq) {
+static int Drawing_Sequence21(DrawingWork *wk, int seq) {
     return seq;
 }
 
-static int Drawing_SeqNoMembersMsg(DrawingWork *wk, int seq) {
+static int Drawing_SequenceNoMembersMessage(DrawingWork *wk, int seq) {
     Drawing_PrintMessage(wk, DrawingBoard_Text_ThereNoMembersGroup, TRUE);
-    Drawing_SetNextSeq(wk, DRAWING_SEQ_NO_MEMBERS_MSG_WAIT);
+    Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_NO_MEMBERS_MESSAGE_WAIT);
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqNoMembersMsgWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceNoMembersMessageWait(DrawingWork *wk, int seq) {
     if (Drawing_IsMessageDone(wk)) {
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_END_WAIT);
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_END_WAIT);
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqMemberLeft(DrawingWork *wk, int seq) {
+static int Drawing_SequenceMemberLeft(DrawingWork *wk, int seq) {
     Drawing_PrintMessage(wk, DrawingBoard_Text_HasLeft, TRUE);
     Drawing_CloseMenu(wk);
-    Drawing_SetNextSeq(wk, DRAWING_SEQ_MEMBER_LEFT_MSG_WAIT);
+    Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MEMBER_LEFT_MESSAGE_WAIT);
     GFL_SndSEPlay(SEQ_SE_DECIDE1);
     if (NetSystem_GetNetId() == 0) {
         Drawing_SetEntry(wk, 0);
@@ -1168,20 +1168,20 @@ static int Drawing_SeqMemberLeft(DrawingWork *wk, int seq) {
     return seq;
 }
 
-static int Drawing_SeqMemberLeftMsgWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceMemberLeftMessageWait(DrawingWork *wk, int seq) {
     if ((wk->leftCount != 0 && wk->leftCount != Drawing_CountJoined(wk)) ||
         !(Drawing_GetJoined(wk) & wk->leavingBits)) {
         wk->leftCount = 0;
     }
     if (Drawing_IsMessageDone(wk)) {
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_MEMBER_LEFT_WAIT);
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MEMBER_LEFT_WAIT);
         wk->wait = 0;
     }
     Drawing_DrawOthers(wk);
     return seq;
 }
 
-static int Drawing_SeqMemberLeftWait(DrawingWork *wk, int seq) {
+static int Drawing_SequenceMemberLeftWait(DrawingWork *wk, int seq) {
     if ((wk->leftCount != 0 && wk->leftCount != Drawing_CountJoined(wk)) ||
         !(Drawing_GetJoined(wk) & wk->leavingBits)) {
         wk->leftCount = 0;
@@ -1189,12 +1189,12 @@ static int Drawing_SeqMemberLeftWait(DrawingWork *wk, int seq) {
     wk->wait++;
     if (wk->wait > 60 && wk->leftCount == 0) {
         Drawing_ClearMessage(wk);
-        Drawing_SetNextSeq(wk, DRAWING_SEQ_MAIN);
+        Drawing_SetNextSequence(wk, DRAWING_SEQUENCE_MAIN);
         if (NetSystem_GetNetId() == 0) {
             wk->banFlag = DRAWING_BAN_NONE;
             Drawing_SetEntry(wk, 1);
         }
-        wk->shareNum = UnionApp_CountJoined(wk->param->app);
+        wk->shareNumber = UnionApp_CountJoined(wk->param->app);
         wk->shareBit = UnionApp_GetJoined(wk->param->app);
     }
     Drawing_DrawOthers(wk);
@@ -1203,11 +1203,11 @@ static int Drawing_SeqMemberLeftWait(DrawingWork *wk, int seq) {
 
 void Drawing_SetStatus(DrawingWork *wk, int seq, int netId) {
     switch (seq) {
-    case DRAWING_SEQ_NEWCOMER:
+    case DRAWING_SEQUENCE_NEWCOMER:
         if (wk->leaving == TRUE) {
             return;
         }
-        if (wk->seq == DRAWING_SEQ_END_SELECT || wk->seq == DRAWING_SEQ_PARENT_END_SELECT) {
+        if (wk->seq == DRAWING_SEQUENCE_END_SELECT || wk->seq == DRAWING_SEQUENCE_PARENT_END_SELECT) {
             Drawing_CloseMenu(wk);
         }
         Drawing_SetEndButton(wk->endButton, FALSE);
@@ -1215,10 +1215,10 @@ void Drawing_SetStatus(DrawingWork *wk, int seq, int netId) {
         wk->newcomerId = netId;
         wk->leavingBits = 0;
         break;
-    case DRAWING_SEQ_NEWCOMER_END:
+    case DRAWING_SEQUENCE_NEWCOMER_END:
         Drawing_ClearMessage(wk);
         break;
-    case DRAWING_SEQ_MEMBER_LEFT:
+    case DRAWING_SEQUENCE_MEMBER_LEFT:
         if (wk->leaving == TRUE) {
             return;
         }
@@ -1229,22 +1229,22 @@ void Drawing_SetStatus(DrawingWork *wk, int seq, int netId) {
         if (NetSystem_GetNetId() == 0) {
             wk->leavingBits &= 0xffff ^ netId;
         }
-        if (wk->seq == DRAWING_SEQ_END_SELECT || wk->seq == DRAWING_SEQ_PARENT_END_SELECT) {
+        if (wk->seq == DRAWING_SEQUENCE_END_SELECT || wk->seq == DRAWING_SEQUENCE_PARENT_END_SELECT) {
             Drawing_CloseMenu(wk);
             BmpWin_TransferNow(wk->drawWindow);
         }
         Drawing_SetEndButton(wk->endButton, FALSE);
         break;
-    case DRAWING_SEQ_END_OK:
-        Drawing_RequestSend(wk, DRAWING_NET_CMD_LEAVING, NetSystem_GetNetId());
+    case DRAWING_SEQUENCE_END_OK:
+        Drawing_RequestSend(wk, DRAWING_NET_COMMAND_LEAVING, NetSystem_GetNetId());
         break;
-    case DRAWING_SEQ_END_REFUSED:
-    case DRAWING_SEQ_PARENT_END_MSG:
+    case DRAWING_SEQUENCE_END_REFUSED:
+    case DRAWING_SEQUENCE_PARENT_END_MESSAGE:
         break;
     default:
         return;
     }
-    Drawing_SetNextSeq(wk, seq);
+    Drawing_SetNextSequence(wk, seq);
 }
 
 // The brushes, as rows of 4 bits per pixel. C is the color in each pixel that is set
@@ -1475,7 +1475,7 @@ static void Drawing_UpdateCursors(DrawingWork *wk) {
         if (i != NetSystem_GetNetId()) {
             if (touch[i].size != 0 && UnionApp_GetMember(wk->param->app, i) != NULL) {
                 ClActor_SetVisible(wk->cursors[i], TRUE);
-                Drawing_SetCursorPos(wk->cursors[i], touch[i].x[touch[i].size - 1], touch[i].y[touch[i].size - 1]);
+                Drawing_SetCursorPosition(wk->cursors[i], touch[i].x[touch[i].size - 1], touch[i].y[touch[i].size - 1]);
             } else {
                 ClActor_SetVisible(wk->cursors[i], FALSE);
             }
@@ -1549,7 +1549,8 @@ static void Drawing_SendTouch(DrawingWork *wk) {
         if (GFL_NetIsSendQueueEmpty(handle)) {
             Drawing_QueuePopAll(wk->sendTouch, &wk->queue);
             wk->sendTouch[0].banFlag = wk->banFlag;
-            if (GFL_NetSendCommand(handle, DRAWING_NET_CMD_ALL_TOUCH, sizeof(wk->sendTouch), wk->sendTouch) == TRUE) {
+            if (GFL_NetSendCommand(handle, DRAWING_NET_COMMAND_ALL_TOUCH, sizeof(wk->sendTouch), wk->sendTouch) ==
+                TRUE) {
                 Drawing_QueueNext(&wk->queue);
             }
         }
@@ -1557,7 +1558,7 @@ static void Drawing_SendTouch(DrawingWork *wk) {
         handle = NetHandle_GetOwn();
         Drawing_QueuePop(&wk->myTouch, &wk->queue);
         if (GFL_NetIsSendQueueEmpty(handle)) {
-            if (GFL_NetSendCommand(NetHandle_GetOwn(), DRAWING_NET_CMD_TOUCH, sizeof(wk->myTouch), &wk->myTouch) ==
+            if (GFL_NetSendCommand(NetHandle_GetOwn(), DRAWING_NET_COMMAND_TOUCH, sizeof(wk->myTouch), &wk->myTouch) ==
                 TRUE) {
                 Drawing_QueueNext(&wk->queue);
             }
@@ -1600,7 +1601,7 @@ static void Drawing_PrintMessage(DrawingWork *wk, int messageId, BOOL stream) {
         wk->stream = NULL;
     }
     if (!stream) {
-        PrintWindow_Print(&wk->msgPrint, wk->printQueue, 0, 0, wk->msgBuf, wk->font, DRAWING_COLOR_TEXT);
+        PrintWindow_Print(&wk->messagePrint, wk->printQueue, 0, 0, wk->msgBuf, wk->font, DRAWING_COLOR_TEXT);
     } else {
         wk->stream = PrintStream_Create(wk->msgWindow, 0, 0, wk->msgBuf, wk->font, TextSpeed_GetCurrentWait(),
                                         wk->tcbManager, 1, HEAPID_DRAWING, 0xf0f);
@@ -1647,16 +1648,16 @@ static int Drawing_UpdateParent(DrawingWork *wk) {
     switch (count) {
     case 1:
         // Everyone else has left
-        if (wk->seq <= DRAWING_SEQ_PARENT_END_SELECT) {
+        if (wk->seq <= DRAWING_SEQUENCE_PARENT_END_SELECT) {
             if (Drawing_GetJoined(wk) != 1) {
                 wk->waitAlone = TRUE;
             }
-            wk->nextSeq = DRAWING_SEQ_NO_MEMBERS_MSG;
+            wk->nextSeq = DRAWING_SEQUENCE_NO_MEMBERS_MESSAGE;
             if (wk->menuOpen) {
                 Drawing_CloseMenu(wk);
                 ClActor_SetSequence(wk->buttons[DRAWING_BUTTON_END], 21);
             }
-            return DRAWING_PROC_SEQ_END;
+            return DRAWING_PROC_SEQUENCE_END;
         }
         break;
     case 2:
@@ -1677,7 +1678,7 @@ static int Drawing_UpdateParent(DrawingWork *wk) {
         break;
     }
     if (count < wk->memberCount) {
-        wk->shareNum = Drawing_CountJoined(wk);
+        wk->shareNumber = Drawing_CountJoined(wk);
         wk->shareBit = Drawing_GetJoined(wk);
         // The member that was joining is the one that left
         if (wk->joining && !(wk->shareBit & wk->joiningBits)) {
@@ -1688,24 +1689,24 @@ static int Drawing_UpdateParent(DrawingWork *wk) {
         }
     }
     wk->memberCount = Drawing_GetMemberCount(wk);
-    if (wk->shareNum < Drawing_CountJoined(wk)) {
+    if (wk->shareNumber < Drawing_CountJoined(wk)) {
         wk->banFlag = DRAWING_BAN_ON;
         wk->joining = TRUE;
         wk->joiningBits = Drawing_GetJoined(wk) ^ wk->shareBit;
     }
-    return DRAWING_PROC_SEQ_MAIN;
+    return DRAWING_PROC_SEQUENCE_MAIN;
 }
 
-static void Drawing_SetNextSeq(DrawingWork *wk, int seq) {
+static void Drawing_SetNextSequence(DrawingWork *wk, int seq) {
     wk->nextSeq = seq;
 }
 
 // Changes to the next sequence, which while the proc ends has to be one that runs then
-static void Drawing_UpdateSeq(DrawingWork *wk, int procSeq) {
+static void Drawing_UpdateSequence(DrawingWork *wk, int procSequence) {
     if (wk->seq != wk->nextSeq) {
-        if (procSeq != DRAWING_PROC_SEQ_END) {
+        if (procSequence != DRAWING_PROC_SEQUENCE_END) {
             wk->seq = wk->nextSeq;
-        } else if (sSeqTable[wk->nextSeq].runsAtEnd) {
+        } else if (sSequenceTable[wk->nextSeq].runsAtEnd) {
             wk->seq = wk->nextSeq;
         }
     }
@@ -1818,7 +1819,7 @@ static int Drawing_UpdateMenu(DrawingWork *wk) {
         if (AppTaskMenu_GetCursorPos(wk->menu) == 0) {
             result = DRAWING_MENU_YES;
         } else {
-            result = DRAWING_MENU_NO;
+            result = DRAWING_MENU_NUMBER;
         }
         Drawing_FreeMenu(wk);
     }
@@ -1855,30 +1856,30 @@ static void Drawing_FlushPrint(DrawingWork *wk) {
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
         PrintWindow_Flush(&wk->namePrint[i], wk->nameQueue);
     }
-    PrintWindow_Flush(&wk->msgPrint, wk->printQueue);
+    PrintWindow_Flush(&wk->messagePrint, wk->printQueue);
 }
 
 // Sends the command that waits, until it goes out
 static void Drawing_SendRequest(DrawingWork *wk) {
     switch (wk->sendCommand) {
-    case DRAWING_NET_CMD_NEWCOMER:
-        if (GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), DRAWING_NET_CMD_NEWCOMER, 1, &wk->sendArg)) {
+    case DRAWING_NET_COMMAND_NEWCOMER:
+        if (GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), DRAWING_NET_COMMAND_NEWCOMER, 1, &wk->sendArg)) {
             wk->sendCommand = 0;
         }
         break;
-    case DRAWING_NET_CMD_PICTURE_END:
-        if (GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), DRAWING_NET_CMD_PICTURE_END, 0, NULL)) {
+    case DRAWING_NET_COMMAND_PICTURE_END:
+        if (GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), DRAWING_NET_COMMAND_PICTURE_END, 0, NULL)) {
             wk->sendCommand = 0;
         }
         break;
-    case DRAWING_NET_CMD_SIGNAL:
-        if (GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), DRAWING_NET_CMD_SIGNAL, sizeof(DrawingSignal),
+    case DRAWING_NET_COMMAND_SIGNAL:
+        if (GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), DRAWING_NET_COMMAND_SIGNAL, sizeof(DrawingSignal),
                                &wk->signal)) {
             wk->sendCommand = 0;
         }
         break;
-    case DRAWING_NET_CMD_LEAVING:
-        if (GFL_NetSendCommand(NetHandle_GetOwn(), DRAWING_NET_CMD_LEAVING, 0, NULL)) {
+    case DRAWING_NET_COMMAND_LEAVING:
+        if (GFL_NetSendCommand(NetHandle_GetOwn(), DRAWING_NET_COMMAND_LEAVING, 0, NULL)) {
             wk->sendCommand = 0;
         }
         break;
@@ -1893,7 +1894,7 @@ void Drawing_RequestSend(DrawingWork *wk, int command, int arg) {
 }
 
 // The frame before the one that is being filled
-static int Drawing_QueuePrev(DrawingQueue *queue) {
+static int Drawing_QueuePrevious(DrawingQueue *queue) {
     int index = queue->end - 1;
 
     if (index < 0) {
@@ -1904,7 +1905,7 @@ static int Drawing_QueuePrev(DrawingQueue *queue) {
 
 // A child's: goes on to the next frame, unless this one and the one before are both empty
 static void Drawing_QueueAdvanceChild(DrawingQueue *queue) {
-    if (queue->fifo[queue->end][0].size != 0 || queue->fifo[Drawing_QueuePrev(queue)][0].size != 0) {
+    if (queue->fifo[queue->end][0].size != 0 || queue->fifo[Drawing_QueuePrevious(queue)][0].size != 0) {
         queue->end++;
         if (queue->end >= DRAWING_QUEUE_SIZE) {
             queue->end = 0;
@@ -1916,7 +1917,7 @@ static void Drawing_QueueAdvanceChild(DrawingQueue *queue) {
 static void Drawing_QueueAdvanceParent(DrawingQueue *queue) {
     int i;
     int empty = 0;
-    int emptyPrev = 0;
+    int emptyPrevious = 0;
 
     for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
         if (queue->fifo[queue->end][i].size == 0) {
@@ -1924,15 +1925,15 @@ static void Drawing_QueueAdvanceParent(DrawingQueue *queue) {
         }
     }
     if (empty == DRAWING_MEMBER_MAX) {
-        int prev = Drawing_QueuePrev(queue);
+        int prev = Drawing_QueuePrevious(queue);
 
         for (i = 0; i < DRAWING_MEMBER_MAX; i++) {
             if (queue->fifo[prev][i].size == 0) {
-                emptyPrev++;
+                emptyPrevious++;
             }
         }
     }
-    if (emptyPrev != DRAWING_MEMBER_MAX) {
+    if (emptyPrevious != DRAWING_MEMBER_MAX) {
         queue->end++;
         if (queue->end >= DRAWING_QUEUE_SIZE) {
             queue->end = 0;

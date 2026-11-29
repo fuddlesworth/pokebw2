@@ -12,11 +12,11 @@
 
 // The screens of the Research Radar's proc
 enum {
-    RESEARCH_SEQ_INIT,
-    RESEARCH_SEQ_TOP,
-    RESEARCH_SEQ_LIST,
-    RESEARCH_SEQ_GRAPH,
-    RESEARCH_SEQ_END,
+    RESEARCH_SEQUENCE_INIT,
+    RESEARCH_SEQUENCE_TOP,
+    RESEARCH_SEQUENCE_LIST,
+    RESEARCH_SEQUENCE_GRAPH,
+    RESEARCH_SEQUENCE_END,
 };
 
 // The BGs that the proc shows behind every screen: the main engine's frame, and the sub engine's background and its
@@ -59,7 +59,7 @@ typedef struct {
     u32 mode;
     // The color the animation blends toward
     u16 color;
-} ResearchPaletteAnimeSetup;
+} ResearchPaletteAnimSetup;
 
 ResearchCommon *ResearchCommon_Create(HeapID heapId, GameSystem *gsys);
 void ResearchCommon_Delete(ResearchCommon *common);
@@ -68,14 +68,14 @@ GameSystem *ResearchCommon_GetGameSystem(ResearchCommon *common);
 GameData *ResearchCommon_GetGameData(ResearchCommon *common);
 const TouchRect *ResearchCommon_GetTouchRects(ResearchCommon *common);
 // Records the screen being shown, and keeps the one before it
-void ResearchCommon_SetSeq(ResearchCommon *common, u32 seq);
+void ResearchCommon_SetSequence(ResearchCommon *common, u32 seq);
 // Whether the last screen was left by touch, so that the next one starts without its cursor
 void ResearchCommon_SetTouchMode(ResearchCommon *common, BOOL touch);
-u32 ResearchCommon_GetPrevSeq(ResearchCommon *common);
+u32 ResearchCommon_GetPreviousSequence(ResearchCommon *common);
 BOOL ResearchCommon_GetTouchMode(ResearchCommon *common);
-void ResearchCommon_UpdatePaletteAnime(ResearchCommon *common);
-void ResearchCommon_StartPaletteAnime(ResearchCommon *common, u32 index);
-void ResearchCommon_StopPaletteAnime(ResearchCommon *common);
+void ResearchCommon_UpdatePaletteAnim(ResearchCommon *common);
+void ResearchCommon_StartPaletteAnim(ResearchCommon *common, u32 index);
+void ResearchCommon_StopPaletteAnim(ResearchCommon *common);
 void ResearchCommon_RestorePalette(ResearchCommon *common);
 // Whether the screens must leave the Research Radar at once, which the proc sets from a flag of the game system
 BOOL ResearchCommon_IsForceExit(ResearchCommon *common);

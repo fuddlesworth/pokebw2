@@ -8,8 +8,9 @@
 // Overlay 208's dup_fitting_item.c, named after its string: the lists and nodes of the props in the dressing room.
 // Its function names are guessed from what the dressing room does with them
 
-DupFittingItemList *DupFittingItemList_Create(HeapID heapId, u16 max) {
-    DupFittingItemList *list = GFL_HeapAllocate(heapId, sizeof(DupFittingItemList), FALSE, "dup_fitting_item.c", 76);
+DressUpFittingItemList *DressUpFittingItemList_Create(HeapID heapId, u16 max) {
+    DressUpFittingItemList *list =
+        GFL_HeapAllocate(heapId, sizeof(DressUpFittingItemList), FALSE, "dup_fitting_item.c", 76);
 
     list->heapId = heapId;
     list->count = 0;
@@ -19,11 +20,11 @@ DupFittingItemList *DupFittingItemList_Create(HeapID heapId, u16 max) {
     return list;
 }
 
-void DupFittingItemList_Free(DupFittingItemList *list) {
+void DressUpFittingItemList_Free(DressUpFittingItemList *list) {
     GFL_HeapFree(list);
 }
 
-void DupFittingItemList_AddTail(DupFittingItemList *list, DupFittingItemNode *node) {
+void DressUpFittingItemList_AddTail(DressUpFittingItemList *list, DressUpFittingItemNode *node) {
     if (list->count < list->max) {
         if (list->head == NULL) {
             list->head = node;
@@ -36,7 +37,7 @@ void DupFittingItemList_AddTail(DupFittingItemList *list, DupFittingItemNode *no
     }
 }
 
-void DupFittingItemList_AddHead(DupFittingItemList *list, DupFittingItemNode *node) {
+void DressUpFittingItemList_AddHead(DressUpFittingItemList *list, DressUpFittingItemNode *node) {
     if (list->count < list->max) {
         if (list->head == NULL) {
             list->head = node;
@@ -50,9 +51,9 @@ void DupFittingItemList_AddHead(DupFittingItemList *list, DupFittingItemNode *no
     }
 }
 
-void DupFittingItemList_Remove(DupFittingItemList *list, DupFittingItemNode *node) {
-    DupFittingItemNode *prev = NULL;
-    DupFittingItemNode *cur = list->head;
+void DressUpFittingItemList_Remove(DressUpFittingItemList *list, DressUpFittingItemNode *node) {
+    DressUpFittingItemNode *prev = NULL;
+    DressUpFittingItemNode *cur = list->head;
 
     while (cur != node && cur != NULL) {
         prev = cur;
@@ -72,24 +73,25 @@ void DupFittingItemList_Remove(DupFittingItemList *list, DupFittingItemNode *nod
     }
 }
 
-DupFittingItemNode *DupFittingItemList_GetHead(DupFittingItemList *list) {
+DressUpFittingItemNode *DressUpFittingItemList_GetHead(DressUpFittingItemList *list) {
     return list->head;
 }
 
-u16 DupFittingItemList_GetCount(DupFittingItemList *list) {
+u16 DressUpFittingItemList_GetCount(DressUpFittingItemList *list) {
     return list->count;
 }
 
-BOOL DupFittingItemList_IsFull(DupFittingItemList *list) {
+BOOL DressUpFittingItemList_IsFull(DressUpFittingItemList *list) {
     if (list->count == list->max) {
         return TRUE;
     }
     return FALSE;
 }
 
-DupFittingItemNode *DupFittingItemNode_Create(HeapID heapId, MusItemDrawSys *sys, DupFittingItemEntry *entry,
-                                              const VecFx32 *pos) {
-    DupFittingItemNode *node = GFL_HeapAllocate(heapId, sizeof(DupFittingItemNode), FALSE, "dup_fitting_item.c", 204);
+DressUpFittingItemNode *DressUpFittingItemNode_Create(HeapID heapId, MusItemDrawSys *sys,
+                                                      DressUpFittingItemEntry *entry, const VecFx32 *pos) {
+    DressUpFittingItemNode *node =
+        GFL_HeapAllocate(heapId, sizeof(DressUpFittingItemNode), FALSE, "dup_fitting_item.c", 204);
 
     node->next = NULL;
     node->entry = entry;
@@ -99,85 +101,86 @@ DupFittingItemNode *DupFittingItemNode_Create(HeapID heapId, MusItemDrawSys *sys
     return node;
 }
 
-void DupFittingItemNode_Delete(DupFittingItemNode *node, MusItemDrawSys *sys) {
+void DressUpFittingItemNode_Delete(DressUpFittingItemNode *node, MusItemDrawSys *sys) {
     MusItemDraw_DelItem(sys, node->draw);
     GFL_HeapFree(node);
 }
 
-void DupFittingItemNode_ChangeEntry(DupFittingItemNode *node, MusItemDrawSys *sys, DupFittingItemEntry *entry) {
+void DressUpFittingItemNode_ChangeEntry(DressUpFittingItemNode *node, MusItemDrawSys *sys,
+                                        DressUpFittingItemEntry *entry) {
     node->entry = entry;
     MusItemDraw_ChangeItem(sys, node->draw, entry->itemId, entry->material);
 }
 
-DupFittingItemNode *DupFittingItemNode_GetNext(DupFittingItemNode *node) {
+DressUpFittingItemNode *DressUpFittingItemNode_GetNext(DressUpFittingItemNode *node) {
     return node->next;
 }
 
-DupFittingItemEntry *DupFittingItemNode_GetEntry(DupFittingItemNode *node) {
+DressUpFittingItemEntry *DressUpFittingItemNode_GetEntry(DressUpFittingItemNode *node) {
     return node->entry;
 }
 
-void DupFittingItemNode_SetNextEntry(DupFittingItemNode *node, DupFittingItemEntry *entry) {
+void DressUpFittingItemNode_SetNextEntry(DressUpFittingItemNode *node, DressUpFittingItemEntry *entry) {
     node->nextEntry = entry;
 }
 
-DupFittingItemEntry *DupFittingItemNode_GetNextEntry(DupFittingItemNode *node) {
+DressUpFittingItemEntry *DressUpFittingItemNode_GetNextEntry(DressUpFittingItemNode *node) {
     return node->nextEntry;
 }
 
-MusItemDraw *DupFittingItemNode_GetDraw(DupFittingItemNode *node) {
+MusItemDraw *DressUpFittingItemNode_GetDraw(DressUpFittingItemNode *node) {
     return node->draw;
 }
 
-void DupFittingItemNode_SetPos(DupFittingItemNode *node, const DupFittingPoint *pos) {
+void DressUpFittingItemNode_SetPosition(DressUpFittingItemNode *node, const DressUpFittingPoint *pos) {
     node->pos = *pos;
 }
 
-DupFittingPoint *DupFittingItemNode_GetPos(DupFittingItemNode *node) {
+DressUpFittingPoint *DressUpFittingItemNode_GetPosition(DressUpFittingItemNode *node) {
     return &node->pos;
 }
 
-void DupFittingItemNode_SetOrigin(DupFittingItemNode *node, const DupFittingPoint *origin) {
+void DressUpFittingItemNode_SetOrigin(DressUpFittingItemNode *node, const DressUpFittingPoint *origin) {
     node->origin = *origin;
 }
 
-DupFittingPoint *DupFittingItemNode_GetOrigin(DupFittingItemNode *node) {
+DressUpFittingPoint *DressUpFittingItemNode_GetOrigin(DressUpFittingItemNode *node) {
     return &node->origin;
 }
 
-void DupFittingItemNode_SetBaseScale(DupFittingItemNode *node, s32 baseScale) {
+void DressUpFittingItemNode_SetBaseScale(DressUpFittingItemNode *node, s32 baseScale) {
     node->baseScale = baseScale;
 }
 
-s32 DupFittingItemNode_GetBaseScale(DupFittingItemNode *node) {
+s32 DressUpFittingItemNode_GetBaseScale(DressUpFittingItemNode *node) {
     return node->baseScale;
 }
 
-void DupFittingItemNode_SetScale(DupFittingItemNode *node, s32 scale) {
+void DressUpFittingItemNode_SetScale(DressUpFittingItemNode *node, s32 scale) {
     node->scale = scale;
 }
 
-s32 DupFittingItemNode_GetScale(DupFittingItemNode *node) {
+s32 DressUpFittingItemNode_GetScale(DressUpFittingItemNode *node) {
     return node->scale;
 }
 
-void DupFittingItemNode_SetFrames(DupFittingItemNode *node, u16 frames) {
+void DressUpFittingItemNode_SetFrames(DressUpFittingItemNode *node, u16 frames) {
     node->frames = frames;
 }
 
-u16 DupFittingItemNode_GetFrames(DupFittingItemNode *node) {
+u16 DressUpFittingItemNode_GetFrames(DressUpFittingItemNode *node) {
     return node->frames;
 }
 
-void DupFittingItemNode_SetEquipPos(DupFittingItemNode *node, s32 equipPos) {
+void DressUpFittingItemNode_SetEquipPosition(DressUpFittingItemNode *node, s32 equipPos) {
     node->equipPos = equipPos;
 }
 
-s32 DupFittingItemNode_GetEquipPos(DupFittingItemNode *node) {
+s32 DressUpFittingItemNode_GetEquipPosition(DressUpFittingItemNode *node) {
     return node->equipPos;
 }
 
-BOOL DupFittingItemNode_IsAtPoint(DupFittingItemNode *node, s32 x, s32 y) {
+BOOL DressUpFittingItemNode_IsAtPoint(DressUpFittingItemNode *node, s32 x, s32 y) {
     s32 offset[2];
     u16 rotation;
     s16 dx;
@@ -209,7 +212,7 @@ BOOL DupFittingItemNode_IsAtPoint(DupFittingItemNode *node, s32 x, s32 y) {
     return FALSE;
 }
 
-u32 DupFittingItemNode_GetDistanceSq(DupFittingItemNode *node, s32 x, s32 y) {
+u32 DressUpFittingItemNode_GetDistanceSq(DressUpFittingItemNode *node, s32 x, s32 y) {
     s32 offset[2];
     u16 rotation;
     s16 dx;

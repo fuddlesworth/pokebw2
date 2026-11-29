@@ -7,9 +7,9 @@
 
 // The messages, windows and menus of the DS Download Play parent (mb_util_msg.c). The names are ours
 
-// msgBg and menuBg are BGs; with useTalkWin, the messages of window MB_UTIL_MSG_WINDOW_TALK get the field's talk
+// messageBg and menuBg are BGs; with useTalkWindow, the messages of window MB_UTIL_MSG_WINDOW_TALK get the field's talk
 // window frame, and with useKeys they wait for the keys as well as the touch screen
-MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 msgBg, u8 menuBg, u32 fileId, BOOL useTalkWin, BOOL useKeys);
+MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 messageBg, u8 menuBg, u32 fileId, BOOL useTalkWindow, BOOL useKeys);
 void MBUtilMsg_Delete(MBUtilMsg *msg);
 void MBUtilMsg_Update(MBUtilMsg *msg);
 // Shows the message window in a shape, MB_UTIL_MSG_WINDOW_* of mb_util_msg.c, and clears it

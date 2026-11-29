@@ -136,15 +136,15 @@ static void PokedexListBmp_LoadWindowBG(PokedexListWork *wk, u32 window) {
 }
 
 static void PokedexListBmp_PutTitle(PokedexListWork *wk) {
-    PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WIN_TITLE);
+    PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WINDOW_TITLE);
     if (PokeDex_GetMode(wk->param->pokedex) == DEX_NATIONAL) {
-        PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_TITLE, PokedexList_Text_NationalPokedex, 0, 4, COLOR_ITEM,
+        PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_TITLE, PokedexList_Text_NationalPokedex, 0, 4, COLOR_ITEM,
                              PRINT_ALIGN_LEFT);
     } else {
-        PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_TITLE, PokedexList_Text_UnovaPokedex, 0, 4, COLOR_ITEM,
+        PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_TITLE, PokedexList_Text_UnovaPokedex, 0, 4, COLOR_ITEM,
                              PRINT_ALIGN_LEFT);
     }
-    PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WIN_TITLE]);
+    PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WINDOW_TITLE]);
 }
 
 // The names of the Pokédexes on their buttons: without the National Pokédex, Unova's is on the second
@@ -158,21 +158,22 @@ static void PokedexListBmp_PutModes(PokedexListWork *wk) {
     national = PokeDex_IsNationalObtained(wk->param->pokedex);
     habitat = PokeDex_IsHabitatListEnabled(wk->param->pokedex);
     if (national == TRUE && habitat == TRUE) {
-        PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_UNOVA, PokedexList_Text_Unova, 2, 7, COLOR_BUTTON, PRINT_ALIGN_LEFT);
-        PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_NATIONAL, PokedexList_Text_National, 2, 6, COLOR_BUTTON,
+        PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_UNOVA, PokedexList_Text_Unova, 2, 7, COLOR_BUTTON,
                              PRINT_ALIGN_LEFT);
-        PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_HABITAT, PokedexList_Text_Habitat, 2, 5, COLOR_BUTTON,
+        PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_NATIONAL, PokedexList_Text_National, 2, 6, COLOR_BUTTON,
                              PRINT_ALIGN_LEFT);
-        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WIN_UNOVA]);
-        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WIN_NATIONAL]);
-        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WIN_HABITAT]);
+        PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_HABITAT, PokedexList_Text_Habitat, 2, 5, COLOR_BUTTON,
+                             PRINT_ALIGN_LEFT);
+        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WINDOW_UNOVA]);
+        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WINDOW_NATIONAL]);
+        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WINDOW_HABITAT]);
     } else if (national == FALSE && habitat == TRUE) {
-        PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_NATIONAL, PokedexList_Text_Unova, 2, 6, COLOR_BUTTON,
+        PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_NATIONAL, PokedexList_Text_Unova, 2, 6, COLOR_BUTTON,
                              PRINT_ALIGN_LEFT);
-        PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_HABITAT, PokedexList_Text_Habitat, 2, 5, COLOR_BUTTON,
+        PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_HABITAT, PokedexList_Text_Habitat, 2, 5, COLOR_BUTTON,
                              PRINT_ALIGN_LEFT);
-        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WIN_NATIONAL]);
-        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WIN_HABITAT]);
+        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WINDOW_NATIONAL]);
+        PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WINDOW_HABITAT]);
     }
 }
 
@@ -187,28 +188,29 @@ void PokedexListBmp_PutCounts(PokedexListWork *wk) {
         seen = PokeDex_GetSeenNoUnova(wk->param->pokedex, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
         caught = PokeDex_GetCaughtNoUnova(wk->param->pokedex, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
     }
-    PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WIN_SEEN);
-    PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WIN_CAUGHT);
-    PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_SEEN, PokedexList_Text_Seen, 72, 4, COLOR_COUNT, PRINT_ALIGN_RIGHT);
+    PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WINDOW_SEEN);
+    PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WINDOW_CAUGHT);
+    PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_SEEN, PokedexList_Text_Seen, 72, 4, COLOR_COUNT, PRINT_ALIGN_RIGHT);
     WordSetNumber(wk->wordSet, 0, seen, 3, 0, TRUE);
-    PokedexListBmp_PrintFormat(wk, POKEDEX_LIST_WIN_SEEN, PokedexList_Text_Empty, 104, 4, COLOR_COUNT,
+    PokedexListBmp_PrintFormat(wk, POKEDEX_LIST_WINDOW_SEEN, PokedexList_Text_Empty, 104, 4, COLOR_COUNT,
                                PRINT_ALIGN_RIGHT);
-    PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_CAUGHT, PokedexList_Text_Obtained, 88, 4, COLOR_COUNT, PRINT_ALIGN_RIGHT);
+    PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_CAUGHT, PokedexList_Text_Obtained, 88, 4, COLOR_COUNT,
+                         PRINT_ALIGN_RIGHT);
     WordSetNumber(wk->wordSet, 0, caught, 3, 0, TRUE);
-    PokedexListBmp_PrintFormat(wk, POKEDEX_LIST_WIN_CAUGHT, PokedexList_Text_Empty, 120, 4, COLOR_COUNT,
+    PokedexListBmp_PrintFormat(wk, POKEDEX_LIST_WINDOW_CAUGHT, PokedexList_Text_Empty, 120, 4, COLOR_COUNT,
                                PRINT_ALIGN_RIGHT);
-    PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WIN_SEEN]);
-    PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WIN_CAUGHT]);
+    PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WINDOW_SEEN]);
+    PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WINDOW_CAUGHT]);
 }
 
 void PokedexListBmp_PutSearchCount(PokedexListWork *wk) {
-    PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WIN_CAUGHT);
-    PokedexListBmp_Print(wk, POKEDEX_LIST_WIN_CAUGHT, PokedexList_Text_SearchResults, 88, 4, COLOR_COUNT,
+    PokedexListBmp_LoadWindowBG(wk, POKEDEX_LIST_WINDOW_CAUGHT);
+    PokedexListBmp_Print(wk, POKEDEX_LIST_WINDOW_CAUGHT, PokedexList_Text_SearchResults, 88, 4, COLOR_COUNT,
                          PRINT_ALIGN_RIGHT);
     WordSetNumber(wk->wordSet, 0, wk->param->count, 3, 0, TRUE);
-    PokedexListBmp_PrintFormat(wk, POKEDEX_LIST_WIN_CAUGHT, PokedexList_Text_Empty, 120, 4, COLOR_COUNT,
+    PokedexListBmp_PrintFormat(wk, POKEDEX_LIST_WINDOW_CAUGHT, PokedexList_Text_Empty, 120, 4, COLOR_COUNT,
                                PRINT_ALIGN_RIGHT);
-    PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WIN_CAUGHT]);
+    PokedexListBmp_PutWindow(&wk->windows[POKEDEX_LIST_WINDOW_CAUGHT]);
 }
 
 void PokedexListBmp_PrintItem(PokedexListWork *wk, PrintWindow *window, StrBuf *name, u32 number) {

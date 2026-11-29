@@ -50,10 +50,10 @@ enum {
 
 // The steps of the menu's main proc
 enum {
-    MONOLITH_TOP_SEQ_INPUT,
-    MONOLITH_TOP_SEQ_PICKED,
-    MONOLITH_TOP_SEQ_WAIT,
-    MONOLITH_TOP_SEQ_MESSAGE,
+    MONOLITH_TOP_SEQUENCE_INPUT,
+    MONOLITH_TOP_SEQUENCE_PICKED,
+    MONOLITH_TOP_SEQUENCE_WAIT,
+    MONOLITH_TOP_SEQUENCE_MESSAGE,
 };
 
 typedef struct {
@@ -66,7 +66,7 @@ typedef struct {
     u8 touching;
     u32 mode;
     MonolithReturnButton returnButton;
-    // A message window, which nothing in the ROM prints into: MONOLITH_TOP_SEQ_MESSAGE is never reached
+    // A message window, which nothing in the ROM prints into: MONOLITH_TOP_SEQUENCE_MESSAGE is never reached
     BmpWin *msgWindow;
     PrintStream *print_stream;
     StrBuf *msgStr;
@@ -172,12 +172,12 @@ static BOOL MonolithTop_Main(GameProc *proc, u32 *state, void *param, void *work
         return TRUE;
     }
     switch (*state) {
-    case MONOLITH_TOP_SEQ_INPUT:
+    case MONOLITH_TOP_SEQUENCE_INPUT:
         if (MonolithTop_Input(screen, mtw) == TRUE) {
             (*state)++;
         }
         break;
-    case MONOLITH_TOP_SEQ_PICKED:
+    case MONOLITH_TOP_SEQUENCE_PICKED:
         if (mtw->picked != MONOLITH_TOP_RETURN) {
             MonolithTool_SetTextPicked(screen, mtw->texts, MONOLITH_TOP_ITEM_COUNT, mtw->cursor, MONOLITH_TOP_PANEL);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
@@ -187,7 +187,7 @@ static BOOL MonolithTop_Main(GameProc *proc, u32 *state, void *param, void *work
         }
         (*state)++;
         break;
-    case MONOLITH_TOP_SEQ_WAIT:
+    case MONOLITH_TOP_SEQUENCE_WAIT:
         if (mtw->picked != MONOLITH_TOP_RETURN) {
             if (MonolithTool_GetPanelMode(screen, MONOLITH_TOP_PANEL) != PANEL_MODE_FLASH) {
                 screen->next = sMonolithTopScreens[mtw->picked];
@@ -198,12 +198,12 @@ static BOOL MonolithTop_Main(GameProc *proc, u32 *state, void *param, void *work
             return TRUE;
         }
         break;
-    case MONOLITH_TOP_SEQ_MESSAGE:
+    case MONOLITH_TOP_SEQUENCE_MESSAGE:
         if (MonolithTop_UpdateMessage(screen->work, mtw) == TRUE &&
             (GFL_HIDIsTouchPressed() || (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)))) {
             MonolithTop_ClearMessage(mtw);
             GFL_SndSEPlay(SEQ_SE_MESSAGE);
-            *state = MONOLITH_TOP_SEQ_INPUT;
+            *state = MONOLITH_TOP_SEQUENCE_INPUT;
         }
         break;
     }

@@ -16,7 +16,7 @@ enum {
     MAIL_PARAM_MODE_WRITE,
 };
 
-// The parameter of the mail screen (mailsys.c's MailSys_ProcInit and the others): the mail to show or to write
+// The parameter of the mail screen (mailsys.c's MailSystem_ProcInit and the others): the mail to show or to write
 typedef struct MailParam {
     u16 mode;
     // The mail was written and is handed over to its owner

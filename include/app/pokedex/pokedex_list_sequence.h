@@ -8,6 +8,6 @@
 // guess after the search screen's pokedex_search_seq.c. The names are ours
 
 // Runs a frame; FALSE once the screen has ended
-BOOL PokedexListSeq_Main(PokedexListWork *wk);
+BOOL PokedexListSequence_Main(PokedexListWork *wk);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_LIST_SEQUENCE_H

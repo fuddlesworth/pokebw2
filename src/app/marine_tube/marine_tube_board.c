@@ -42,7 +42,7 @@ enum {
 typedef struct {
     u16 heapId;
     MarineTubeBoardGraphic *graphic;
-    MarineTubeBoardMsgWin msgWin;
+    MarineTubeBoardMessageWindow msgWin;
     MarineTubeBoardPrinter printer;
     Font *font;
     MsgData *msgData;
@@ -88,7 +88,7 @@ static BOOL MarineTubeBoard_Init(GameProc *proc, u32 *state, void *param, void *
     GFL_ArcToolFree(arc);
     GFL_BGSysLoadScr(BG_SUB_BACKGROUND);
     MarineTubeBoard_LoadGraphics(boardParam->board, wk->heapId);
-    MarineTubeBoardMsgWin_Init(&wk->msgWin, wk->font, wk->msgData, wk->printQueue, wk->wordSet, wk->heapId);
+    MarineTubeBoardMessageWindow_Init(&wk->msgWin, wk->font, wk->msgData, wk->printQueue, wk->wordSet, wk->heapId);
     MarineTubeBoardPrinter_Init(&wk->printer, wk->heapId);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 16, 0);
     GFL_NetSetIconScreen(FALSE, wk->heapId);
@@ -100,7 +100,7 @@ static BOOL MarineTubeBoard_Exit(GameProc *proc, u32 *state, void *param, void *
     HeapID heapId;
 
     MarineTubeBoardPrinter_Free(&wk->printer);
-    MarineTubeBoardMsgWin_Free(&wk->msgWin);
+    MarineTubeBoardMessageWindow_Free(&wk->msgWin);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_MsgDataFree(wk->msgData);
     PrintQueue_Clear(wk->printQueue);

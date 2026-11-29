@@ -32,24 +32,24 @@
 // finished moving, and the parts share the graphics and the message window set up here. The names are ours, guessed
 
 // How many commands can run at once
-#define PMSIV_COMMAND_MAX 4
+#define EASY_CHAT_INPUT_VIEW_COMMAND_MAX 4
 
 // The message file of the phrase input's texts
-#define PMSIV_MSG_FILE TEXT_BANK_PMS_INPUT
+#define EASY_CHAT_INPUT_VIEW_MESSAGE_FILE TEXT_BANK_PMS_INPUT
 
 struct PMSInputView {
     TCB *mainTask;
     TCB *vintrTask;
-    TCB *cmdTask[PMSIV_COMMAND_MAX];
+    TCB *commandTask[EASY_CHAT_INPUT_VIEW_COMMAND_MAX];
     const PMSInputWork *mwk;
     const PMSInputData *dwk;
     CellActorUnit *actUnit;
     // The OBJ graphics, for each screen
-    PMSIVObjRes objRes[2];
-    PMSIVObjRes objRes2[2];
+    EasyChatInputViewObjResource objRes[2];
+    EasyChatInputViewObjResource objResource2[2];
     PMSIVEdit *edit;
     PMSIVCategory *category;
-    PMSIVWordWin *wordWin;
+    PMSIVWordWin *wordWindow;
     // Never read or written
     void *padding60;
     PMSIVMenu *menu;
@@ -72,65 +72,65 @@ typedef struct {
     const PMSInputWork *mwk;
     const PMSInputData *dwk;
     u32 cmd;
-    int storePos;
+    int storePosition;
     int seq;
-} PMSIVCommandWork;
+} EasyChatInputViewCommandWork;
 
-static void PMSIView_MainTask(TCB *tcb, void *data);
-static void PMSIView_VintrTask(TCB *tcb, void *data);
-static void PMSIView_DeleteCommand(PMSIVCommandWork *cwk);
-static void PMSIView_CmdInit(TCB *tcb, void *data);
-static void PMSIView_SetupObjGraphic(PMSIVCommandWork *cwk, ArcTool *arc);
-static void PMSIView_CmdQuit(TCB *tcb, void *data);
-static void PMSIView_SetupBG(PMSIVCommandWork *cwk);
-static void PMSIView_CmdFadeIn(TCB *tcb, void *data);
-static void PMSIView_CmdUpdateEditArea(TCB *tcb, void *data);
-static void PMSIView_CmdChangeKTEditArea(TCB *tcb, void *data);
-static void PMSIView_CmdChangeKTCategory(TCB *tcb, void *data);
-static void PMSIView_CmdChangeKTWordWin(TCB *tcb, void *data);
-static void PMSIView_CmdEditAreaToButton(TCB *tcb, void *data);
-static void PMSIView_CmdButtonToEditArea(TCB *tcb, void *data);
-static void PMSIView_CmdButtonToEditAreaSelect(TCB *tcb, void *data);
-static void PMSIView_CmdEditAreaToCategory(TCB *tcb, void *data);
-static void PMSIView_CmdCategoryToEditArea(TCB *tcb, void *data);
-static void PMSIView_CmdCategoryToWordWin(TCB *tcb, void *data);
-static void PMSIView_CmdWordWinToCategory(TCB *tcb, void *data);
-static void PMSIView_CmdWordWinToEditArea(TCB *tcb, void *data);
-static void PMSIView_CmdWordWinToButton(TCB *tcb, void *data);
-static void PMSIView_CmdMoveEditAreaCursor(TCB *tcb, void *data);
-static void PMSIView_CmdMoveButtonCursor(TCB *tcb, void *data);
-static void PMSIView_CmdMoveCategoryCursor(TCB *tcb, void *data);
-static void PMSIView_CmdMoveWordWinCursor(TCB *tcb, void *data);
-static void PMSIView_CmdScrollWordWin(TCB *tcb, void *data);
-static void PMSIView_CmdPushButton(TCB *tcb, void *data);
-static void PMSIView_CmdNop22(TCB *tcb, void *data);
-static void PMSIView_CmdUpdateEditAreaCursor(TCB *tcb, void *data);
-static void PMSIView_CmdNop26(TCB *tcb, void *data);
-static void PMSIView_CmdNop27(TCB *tcb, void *data);
-static void PMSIView_CmdNop28(TCB *tcb, void *data);
-static void PMSIView_CmdNop29(TCB *tcb, void *data);
-static void PMSIView_CmdChangeCategoryMode(TCB *tcb, void *data);
-static void PMSIView_CmdRedrawWordWin(TCB *tcb, void *data);
-static void PMSIView_CmdFlashSearchErase(TCB *tcb, void *data);
-static void PMSIView_CmdMoveCategory(TCB *tcb, void *data);
-static void PMSIView_CmdMoveWordWin(TCB *tcb, void *data);
-static void PMSIView_CmdChangeCategoryModeDisable(TCB *tcb, void *data);
-static void PMSIView_CmdChangeCategoryModeEnable(TCB *tcb, void *data);
-static void PMSIView_PrintMessage(PMSIVCommandWork *cwk, u32 msg);
-static void PMSIView_FlushMessage(PMSInputView *vwk);
+static void EasyChatInputView_MainTask(TCB *tcb, void *data);
+static void EasyChatInputView_VintrTask(TCB *tcb, void *data);
+static void EasyChatInputView_DeleteCommand(EasyChatInputViewCommandWork *cwk);
+static void EasyChatInputView_CommandInit(TCB *tcb, void *data);
+static void EasyChatInputView_SetupObjGraphic(EasyChatInputViewCommandWork *cwk, ArcTool *arc);
+static void EasyChatInputView_CommandQuit(TCB *tcb, void *data);
+static void EasyChatInputView_SetupBG(EasyChatInputViewCommandWork *cwk);
+static void EasyChatInputView_CommandFadeIn(TCB *tcb, void *data);
+static void EasyChatInputView_CommandUpdateEditArea(TCB *tcb, void *data);
+static void EasyChatInputView_CommandChangeKTEditArea(TCB *tcb, void *data);
+static void EasyChatInputView_CommandChangeKTCategory(TCB *tcb, void *data);
+static void EasyChatInputView_CommandChangeKTWordWindow(TCB *tcb, void *data);
+static void EasyChatInputView_CommandEditAreaToButton(TCB *tcb, void *data);
+static void EasyChatInputView_CommandButtonToEditArea(TCB *tcb, void *data);
+static void EasyChatInputView_CommandButtonToEditAreaSelect(TCB *tcb, void *data);
+static void EasyChatInputView_CommandEditAreaToCategory(TCB *tcb, void *data);
+static void EasyChatInputView_CommandCategoryToEditArea(TCB *tcb, void *data);
+static void EasyChatInputView_CommandCategoryToWordWindow(TCB *tcb, void *data);
+static void EasyChatInputView_CommandWordWindowToCategory(TCB *tcb, void *data);
+static void EasyChatInputView_CommandWordWindowToEditArea(TCB *tcb, void *data);
+static void EasyChatInputView_CommandWordWindowToButton(TCB *tcb, void *data);
+static void EasyChatInputView_CommandMoveEditAreaCursor(TCB *tcb, void *data);
+static void EasyChatInputView_CommandMoveButtonCursor(TCB *tcb, void *data);
+static void EasyChatInputView_CommandMoveCategoryCursor(TCB *tcb, void *data);
+static void EasyChatInputView_CommandMoveWordWindowCursor(TCB *tcb, void *data);
+static void EasyChatInputView_CommandScrollWordWindow(TCB *tcb, void *data);
+static void EasyChatInputView_CommandPushButton(TCB *tcb, void *data);
+static void EasyChatInputView_CommandNop22(TCB *tcb, void *data);
+static void EasyChatInputView_CommandUpdateEditAreaCursor(TCB *tcb, void *data);
+static void EasyChatInputView_CommandNop26(TCB *tcb, void *data);
+static void EasyChatInputView_CommandNop27(TCB *tcb, void *data);
+static void EasyChatInputView_CommandNop28(TCB *tcb, void *data);
+static void EasyChatInputView_CommandNop29(TCB *tcb, void *data);
+static void EasyChatInputView_CommandChangeCategoryMode(TCB *tcb, void *data);
+static void EasyChatInputView_CommandRedrawWordWindow(TCB *tcb, void *data);
+static void EasyChatInputView_CommandFlashSearchErase(TCB *tcb, void *data);
+static void EasyChatInputView_CommandMoveCategory(TCB *tcb, void *data);
+static void EasyChatInputView_CommandMoveWordWindow(TCB *tcb, void *data);
+static void EasyChatInputView_CommandChangeCategoryModeDisable(TCB *tcb, void *data);
+static void EasyChatInputView_CommandChangeCategoryModeEnable(TCB *tcb, void *data);
+static void EasyChatInputView_PrintMessage(EasyChatInputViewCommandWork *cwk, u32 msg);
+static void EasyChatInputView_FlushMessage(PMSInputView *vwk);
 
-static const BGSysVRAMConfig sPMSIViewVRAMConfig = {
+static const BGSysVRAMConfig sEasyChatInputViewVRAMConfig = {
     GX_VRAM_BG_128_B, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,      GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_0_A,  GX_VRAM_TEXPLTT_01_FG,   GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_64K,
 };
 
 enum {
-    PMSIV_FOCUS_EDIT = 0,
-    PMSIV_FOCUS_BUTTON = 1,
+    EASY_CHAT_INPUT_VIEW_FOCUS_EDIT = 0,
+    EASY_CHAT_INPUT_VIEW_FOCUS_BUTTON = 1,
 };
 
-PMSInputView *PMSIView_Create(const PMSInputWork *mwk, const PMSInputData *dwk) {
+PMSInputView *EasyChatInputView_Create(const PMSInputWork *mwk, const PMSInputData *dwk) {
     PMSInputView *vwk;
     int i;
 
@@ -140,20 +140,20 @@ PMSInputView *PMSIView_Create(const PMSInputWork *mwk, const PMSInputData *dwk) 
         vwk->printQueue = NULL;
         vwk->mwk = mwk;
         vwk->dwk = dwk;
-        vwk->keyMode = PMSInput_GetKeyModePtr(mwk);
-        ClActSys_Create(&gClActSysSetupSplitScreens, &sPMSIViewVRAMConfig, HEAPID_PMS_INPUT);
+        vwk->keyMode = EasyChatInput_GetKeyModePtr(mwk);
+        ClActSys_Create(&gClActSysSetupSplitScreens, &sEasyChatInputViewVRAMConfig, HEAPID_PMS_INPUT);
         vwk->actUnit = ClActUnit_Create(128, 0, HEAPID_PMS_INPUT);
         GFL_BGSysCreate(HEAPID_PMS_INPUT);
         BmpWin_InitAllocator(HEAPID_PMS_INPUT);
         GX_SetMasterBrightness(-16);
         GXS_SetMasterBrightness(-16);
-        vwk->mainTask = GFL_TCBMgrAddTask(PMSInput_GetTCBManager(mwk), PMSIView_MainTask, vwk, 2);
-        vwk->vintrTask = PMSIView_AddVTask(PMSIView_VintrTask, vwk, 1);
-        for (i = 0; i < PMSIV_COMMAND_MAX; i++) {
-            vwk->cmdTask[i] = NULL;
+        vwk->mainTask = GFL_TCBMgrAddTask(EasyChatInput_GetTCBManager(mwk), EasyChatInputView_MainTask, vwk, 2);
+        vwk->vintrTask = EasyChatInputView_AddVTask(EasyChatInputView_VintrTask, vwk, 1);
+        for (i = 0; i < EASY_CHAT_INPUT_VIEW_COMMAND_MAX; i++) {
+            vwk->commandTask[i] = NULL;
         }
         vwk->msgPrinting = FALSE;
-        vwk->status = PMSIV_FOCUS_EDIT;
+        vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_EDIT;
         vwk->lowerScreenChanged = FALSE;
         vwk->lowerScreenCategories = FALSE;
         vwk->arc = GFL_ArcSysCreateFileHandle(ARCID_PMSI, HEAPID_PMS_INPUT);
@@ -161,27 +161,27 @@ PMSInputView *PMSIView_Create(const PMSInputWork *mwk, const PMSInputData *dwk) 
     return vwk;
 }
 
-void PMSIView_Delete(PMSInputView *vwk) {
+void EasyChatInputView_Delete(PMSInputView *vwk) {
     int i;
 
     if (vwk) {
         GFL_ArcToolFree(vwk->arc);
-        for (i = 0; i < PMSIV_COMMAND_MAX; i++) {
-            if (vwk->cmdTask[i]) {
-                GFL_TCBRemove(vwk->cmdTask[i]);
+        for (i = 0; i < EASY_CHAT_INPUT_VIEW_COMMAND_MAX; i++) {
+            if (vwk->commandTask[i]) {
+                GFL_TCBRemove(vwk->commandTask[i]);
             }
         }
         GFL_TCBRemove(vwk->mainTask);
         GFL_TCBRemove(vwk->vintrTask);
-        PMSIVMenu_Delete(vwk->menu);
+        EasyChatInputViewMenu_Delete(vwk->menu);
         ClActUnit_Delete(vwk->actUnit);
         for (i = 0; i < 2; i++) {
             ClActSys_FreePltt(vwk->objRes[i].palette);
             ClActSys_FreeChars(vwk->objRes[i].chars);
             ClActSys_FreeCellAnims(vwk->objRes[i].cellAnims);
-            ClActSys_FreePltt(vwk->objRes2[i].palette);
-            ClActSys_FreeChars(vwk->objRes2[i].chars);
-            ClActSys_FreeCellAnims(vwk->objRes2[i].cellAnims);
+            ClActSys_FreePltt(vwk->objResource2[i].palette);
+            ClActSys_FreeChars(vwk->objResource2[i].chars);
+            ClActSys_FreeCellAnims(vwk->objResource2[i].cellAnims);
         }
         ClActSys_Delete();
         BmpWin_FreeAllocator();
@@ -190,24 +190,24 @@ void PMSIView_Delete(PMSInputView *vwk) {
     }
 }
 
-TCB *PMSIView_AddVTask(TCBFunc func, void *wk, u32 priority) {
+TCB *EasyChatInputView_AddVTask(TCBFunc func, void *wk, u32 priority) {
     return GFL_VBlankTCBAdd(func, wk, priority);
 }
 
-static void PMSIView_MainTask(TCB *tcb, void *data) {
+static void EasyChatInputView_MainTask(TCB *tcb, void *data) {
     PMSInputView *vwk = data;
 
     ClActSys_Draw();
     if (vwk->menu != NULL) {
-        PMSIVMenu_Main(vwk->menu);
+        EasyChatInputViewMenu_Main(vwk->menu);
     }
     if (vwk->printQueue != NULL) {
         PrintQueue_Main(vwk->printQueue);
-        PMSIView_FlushMessage(vwk);
+        EasyChatInputView_FlushMessage(vwk);
     }
 }
 
-static void PMSIView_VintrTask(TCB *tcb, void *data) {
+static void EasyChatInputView_VintrTask(TCB *tcb, void *data) {
     PMSInputView *vwk = data;
 
     if (vwk->lowerScreenChanged) {
@@ -217,48 +217,48 @@ static void PMSIView_VintrTask(TCB *tcb, void *data) {
     ClActSys_VBlank();
 }
 
-void PMSIView_SetCommand(PMSInputView *vwk, int cmd) {
-    TCBFunc funcs[PMSIV_CMD_COUNT] = {
-        PMSIView_CmdInit,
-        PMSIView_CmdQuit,
-        PMSIView_CmdFadeIn,
-        PMSIView_CmdUpdateEditArea,
-        PMSIView_CmdChangeKTEditArea,
-        PMSIView_CmdChangeKTCategory,
-        PMSIView_CmdChangeKTWordWin,
-        PMSIView_CmdEditAreaToButton,
-        PMSIView_CmdButtonToEditArea,
-        PMSIView_CmdButtonToEditAreaSelect,
-        PMSIView_CmdEditAreaToCategory,
-        PMSIView_CmdCategoryToEditArea,
-        PMSIView_CmdCategoryToWordWin,
-        PMSIView_CmdWordWinToCategory,
-        PMSIView_CmdWordWinToEditArea,
-        PMSIView_CmdWordWinToButton,
-        PMSIView_CmdMoveEditAreaCursor,
-        PMSIView_CmdMoveButtonCursor,
-        PMSIView_CmdMoveCategoryCursor,
-        PMSIView_CmdMoveWordWinCursor,
-        PMSIView_CmdScrollWordWin,
-        PMSIView_CmdPushButton,
-        PMSIView_CmdNop22,
-        PMSIView_CmdUpdateEditAreaCursor,
-        PMSIView_CmdChangeCategoryModeDisable,
-        PMSIView_CmdChangeCategoryModeEnable,
-        PMSIView_CmdNop26,
-        PMSIView_CmdNop27,
-        PMSIView_CmdNop28,
-        PMSIView_CmdNop29,
-        PMSIView_CmdChangeCategoryMode,
-        PMSIView_CmdRedrawWordWin,
-        PMSIView_CmdFlashSearchErase,
-        PMSIView_CmdMoveCategory,
-        PMSIView_CmdMoveWordWin,
+void EasyChatInputView_SetCommand(PMSInputView *vwk, int cmd) {
+    TCBFunc funcs[EASY_CHAT_INPUT_VIEW_COMMAND_COUNT] = {
+        EasyChatInputView_CommandInit,
+        EasyChatInputView_CommandQuit,
+        EasyChatInputView_CommandFadeIn,
+        EasyChatInputView_CommandUpdateEditArea,
+        EasyChatInputView_CommandChangeKTEditArea,
+        EasyChatInputView_CommandChangeKTCategory,
+        EasyChatInputView_CommandChangeKTWordWindow,
+        EasyChatInputView_CommandEditAreaToButton,
+        EasyChatInputView_CommandButtonToEditArea,
+        EasyChatInputView_CommandButtonToEditAreaSelect,
+        EasyChatInputView_CommandEditAreaToCategory,
+        EasyChatInputView_CommandCategoryToEditArea,
+        EasyChatInputView_CommandCategoryToWordWindow,
+        EasyChatInputView_CommandWordWindowToCategory,
+        EasyChatInputView_CommandWordWindowToEditArea,
+        EasyChatInputView_CommandWordWindowToButton,
+        EasyChatInputView_CommandMoveEditAreaCursor,
+        EasyChatInputView_CommandMoveButtonCursor,
+        EasyChatInputView_CommandMoveCategoryCursor,
+        EasyChatInputView_CommandMoveWordWindowCursor,
+        EasyChatInputView_CommandScrollWordWindow,
+        EasyChatInputView_CommandPushButton,
+        EasyChatInputView_CommandNop22,
+        EasyChatInputView_CommandUpdateEditAreaCursor,
+        EasyChatInputView_CommandChangeCategoryModeDisable,
+        EasyChatInputView_CommandChangeCategoryModeEnable,
+        EasyChatInputView_CommandNop26,
+        EasyChatInputView_CommandNop27,
+        EasyChatInputView_CommandNop28,
+        EasyChatInputView_CommandNop29,
+        EasyChatInputView_CommandChangeCategoryMode,
+        EasyChatInputView_CommandRedrawWordWindow,
+        EasyChatInputView_CommandFlashSearchErase,
+        EasyChatInputView_CommandMoveCategory,
+        EasyChatInputView_CommandMoveWordWindow,
     };
 
-    if (cmd < PMSIV_CMD_COUNT) {
-        PMSIVCommandWork *cwk =
-            GFL_HeapAllocate(HEAPID_PMS_INPUT, sizeof(PMSIVCommandWork), FALSE, "pms_input_view.c", 493);
+    if (cmd < EASY_CHAT_INPUT_VIEW_COMMAND_COUNT) {
+        EasyChatInputViewCommandWork *cwk =
+            GFL_HeapAllocate(HEAPID_PMS_INPUT, sizeof(EasyChatInputViewCommandWork), FALSE, "pms_input_view.c", 493);
         if (cwk) {
             int i;
 
@@ -267,10 +267,10 @@ void PMSIView_SetCommand(PMSInputView *vwk, int cmd) {
             cwk->vwk = vwk;
             cwk->mwk = vwk->mwk;
             cwk->dwk = vwk->dwk;
-            for (i = 0; i < PMSIV_COMMAND_MAX; i++) {
-                if (vwk->cmdTask[i] == NULL) {
-                    cwk->storePos = i;
-                    vwk->cmdTask[i] = GFL_TCBMgrAddTask(PMSInput_GetTCBManager(vwk->mwk), funcs[cmd], cwk, 1);
+            for (i = 0; i < EASY_CHAT_INPUT_VIEW_COMMAND_MAX; i++) {
+                if (vwk->commandTask[i] == NULL) {
+                    cwk->storePosition = i;
+                    vwk->commandTask[i] = GFL_TCBMgrAddTask(EasyChatInput_GetTCBManager(vwk->mwk), funcs[cmd], cwk, 1);
                     break;
                 }
             }
@@ -278,23 +278,23 @@ void PMSIView_SetCommand(PMSInputView *vwk, int cmd) {
     }
 }
 
-BOOL PMSIView_WaitCommandAll(PMSInputView *vwk) {
+BOOL EasyChatInputView_WaitCommandAll(PMSInputView *vwk) {
     int i;
 
-    for (i = 0; i < PMSIV_COMMAND_MAX; i++) {
-        if (vwk->cmdTask[i] != NULL) {
+    for (i = 0; i < EASY_CHAT_INPUT_VIEW_COMMAND_MAX; i++) {
+        if (vwk->commandTask[i] != NULL) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-BOOL PMSIView_WaitCommand(PMSInputView *vwk, int cmd) {
+BOOL EasyChatInputView_WaitCommand(PMSInputView *vwk, int cmd) {
     int i;
 
-    for (i = 0; i < PMSIV_COMMAND_MAX; i++) {
-        if (vwk->cmdTask[i] != NULL) {
-            PMSIVCommandWork *cwk = GFL_TCBGetData(vwk->cmdTask[i]);
+    for (i = 0; i < EASY_CHAT_INPUT_VIEW_COMMAND_MAX; i++) {
+        if (vwk->commandTask[i] != NULL) {
+            EasyChatInputViewCommandWork *cwk = GFL_TCBGetData(vwk->commandTask[i]);
             if (cwk->cmd == cmd) {
                 return FALSE;
             }
@@ -303,14 +303,14 @@ BOOL PMSIView_WaitCommand(PMSInputView *vwk, int cmd) {
     return TRUE;
 }
 
-static void PMSIView_DeleteCommand(PMSIVCommandWork *cwk) {
-    GFL_TCBRemove(cwk->vwk->cmdTask[cwk->storePos]);
-    cwk->vwk->cmdTask[cwk->storePos] = NULL;
+static void EasyChatInputView_DeleteCommand(EasyChatInputViewCommandWork *cwk) {
+    GFL_TCBRemove(cwk->vwk->commandTask[cwk->storePosition]);
+    cwk->vwk->commandTask[cwk->storePosition] = NULL;
     GFL_HeapFree(cwk);
 }
 
-static void PMSIView_CmdInit(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandInit(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     ArcTool *arc;
 
     G2_BlendNone();
@@ -324,15 +324,15 @@ static void PMSIView_CmdInit(TCB *tcb, void *data) {
     GXS_SetVisiblePlane(0);
 
     arc = GFL_ArcSysCreateFileHandle(ARCID_PMSI, HEAPID_PMS_INPUT);
-    PMSIView_SetupBG(cwk);
-    PMSIView_SetupObjGraphic(cwk, arc);
+    EasyChatInputView_SetupBG(cwk);
+    EasyChatInputView_SetupObjGraphic(cwk, arc);
 
-    cwk->vwk->edit = PMSIVEdit_Create(cwk->vwk, cwk->mwk, cwk->dwk);
-    PMSIVEdit_SetupGraphicDatas(cwk->vwk->edit, arc);
-    cwk->vwk->category = PMSIVCategory_Create(cwk->vwk, cwk->mwk, cwk->dwk);
-    PMSIVCategory_SetupGraphicDatas(cwk->vwk->category, arc);
-    cwk->vwk->wordWin = PMSIVWordWin_Create(cwk->vwk, cwk->mwk, cwk->dwk);
-    PMSIVWordWin_SetupGraphicDatas(cwk->vwk->wordWin);
+    cwk->vwk->edit = EasyChatInputViewEdit_Create(cwk->vwk, cwk->mwk, cwk->dwk);
+    EasyChatInputViewEdit_SetupGraphicDatas(cwk->vwk->edit, arc);
+    cwk->vwk->category = EasyChatInputViewCategory_Create(cwk->vwk, cwk->mwk, cwk->dwk);
+    EasyChatInputViewCategory_SetupGraphicDatas(cwk->vwk->category, arc);
+    cwk->vwk->wordWindow = EasyChatInputViewWordWindow_Create(cwk->vwk, cwk->mwk, cwk->dwk);
+    EasyChatInputViewWordWindow_SetupGraphicDatas(cwk->vwk->wordWindow);
 
     loadBGScrToVramByFileNoReserveNegAlign(arc, 30, 5, 0, 0, FALSE, HEAPID_PMS_INPUT);
     GFL_BGSysLoadArcNCGRStatic(arc, 18, 5, 0, 0, FALSE, HEAPID_PMS_INPUT);
@@ -352,15 +352,15 @@ static void PMSIView_CmdInit(TCB *tcb, void *data) {
     cwk->vwk->msgWin = BmpWin_CreateDynamic(7, 3, 5, 26, 7, 5, TRUE);
     GFL_BitmapFill(BmpWin_GetBitmap(cwk->vwk->msgWin), 7);
     cwk->vwk->msgPrinting = FALSE;
-    if (PMSInput_HasStartSentence(cwk->mwk) || PMSInput_GetInputMode(cwk->mwk) != PMSI_MODE_SENTENCE) {
-        PMSIView_PrintMessage(cwk, 1);
+    if (EasyChatInput_HasStartSentence(cwk->mwk) || EasyChatInput_GetInputMode(cwk->mwk) != PMSI_MODE_SENTENCE) {
+        EasyChatInputView_PrintMessage(cwk, 1);
     } else {
-        PMSIView_PrintMessage(cwk, 0);
+        EasyChatInputView_PrintMessage(cwk, 0);
     }
-    PMSIView_SetLowerScreen(cwk->vwk, FALSE);
+    EasyChatInputView_SetLowerScreen(cwk->vwk, FALSE);
 
-    cwk->vwk->menu = PMSIVMenu_Create(cwk->vwk, cwk->mwk, cwk->dwk);
-    PMSIVMenu_SetupEditButtons(cwk->vwk->menu);
+    cwk->vwk->menu = EasyChatInputViewMenu_Create(cwk->vwk, cwk->mwk, cwk->dwk);
+    EasyChatInputViewMenu_SetupEditButtons(cwk->vwk->menu);
 
     GFL_BGSysSetBGEnabled(0, TRUE);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
@@ -369,10 +369,10 @@ static void PMSIView_CmdInit(TCB *tcb, void *data) {
     GFL_BGSysLoadArcNCGRStatic(arc, 16, 3, 0, 0, FALSE, HEAPID_PMS_INPUT);
     GFL_BGSysLoadArcNCGRStatic(arc, 17, 3, 0x60, 0, FALSE, HEAPID_PMS_INPUT);
     GFL_ArcToolFree(arc);
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_SetupObjGraphic(PMSIVCommandWork *cwk, ArcTool *arc) {
+static void EasyChatInputView_SetupObjGraphic(EasyChatInputViewCommandWork *cwk, ArcTool *arc) {
     PMSInputView *vwk = cwk->vwk;
     int i;
 
@@ -380,32 +380,32 @@ static void PMSIView_SetupObjGraphic(PMSIVCommandWork *cwk, ArcTool *arc) {
         vwk->objRes[i].palette = ClActSys_LoadPltt(arc, 7, i, 0, HEAPID_PMS_INPUT);
         vwk->objRes[i].chars = ClActSys_LoadChars(arc, 19, FALSE, i, HEAPID_PMS_INPUT);
         vwk->objRes[i].cellAnims = ClActSys_LoadCellAnims(arc, 36, 42, HEAPID_PMS_INPUT);
-        vwk->objRes2[i].palette = ClActSys_LoadPltt(arc, 1, i, 0xe0, HEAPID_PMS_INPUT);
-        vwk->objRes2[i].chars = ClActSys_LoadChars(arc, 46, FALSE, i, HEAPID_PMS_INPUT);
-        vwk->objRes2[i].cellAnims = ClActSys_LoadCellAnims(arc, 34, 40, HEAPID_PMS_INPUT);
+        vwk->objResource2[i].palette = ClActSys_LoadPltt(arc, 1, i, 0xe0, HEAPID_PMS_INPUT);
+        vwk->objResource2[i].chars = ClActSys_LoadChars(arc, 46, FALSE, i, HEAPID_PMS_INPUT);
+        vwk->objResource2[i].cellAnims = ClActSys_LoadCellAnims(arc, 34, 40, HEAPID_PMS_INPUT);
     }
 }
 
 enum {
-    PMSIV_QUIT_STEP_START_FADE = 0,
-    PMSIV_QUIT_STEP_WAIT_FADE = 1,
+    EASY_CHAT_INPUT_VIEW_QUIT_STEP_START_FADE = 0,
+    EASY_CHAT_INPUT_VIEW_QUIT_STEP_WAIT_FADE = 1,
 };
 
-static void PMSIView_CmdQuit(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandQuit(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
-    case PMSIV_QUIT_STEP_START_FADE:
+    case EASY_CHAT_INPUT_VIEW_QUIT_STEP_START_FADE:
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 5, 1, HEAPID_PMS_INPUT);
         cwk->seq++;
         break;
-    case PMSIV_QUIT_STEP_WAIT_FADE:
+    case EASY_CHAT_INPUT_VIEW_QUIT_STEP_WAIT_FADE:
         if (GFL_WipeIsFinished()) {
             BmpWin_Free(cwk->vwk->msgWin);
-            PMSIVEdit_Delete(cwk->vwk->edit);
-            PMSIVCategory_Delete(cwk->vwk->category);
-            PMSIVWordWin_Delete(cwk->vwk->wordWin);
+            EasyChatInputViewEdit_Delete(cwk->vwk->edit);
+            EasyChatInputViewCategory_Delete(cwk->vwk->category);
+            EasyChatInputViewWordWindow_Delete(cwk->vwk->wordWindow);
             GFL_FontFree(vwk->font);
             PrintQueue_Clear(vwk->printQueue);
             PrintQueue_Free(vwk->printQueue);
@@ -418,15 +418,16 @@ static void PMSIView_CmdQuit(TCB *tcb, void *data) {
             GFL_BGSysReleaseBG(5);
             GFL_BGSysReleaseBG(6);
             GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-            PMSIView_DeleteCommand(cwk);
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
-static const BGSysLCDConfig sPMSIViewLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static const BGSysLCDConfig sEasyChatInputViewLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                            GX_BG0_AS_2D };
 
-static const BGSetup sPMSIViewBG0Setup = {
+static const BGSetup sEasyChatInputViewBG0Setup = {
     0,
     0,
     0x800,
@@ -441,7 +442,7 @@ static const BGSetup sPMSIViewBG0Setup = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup sPMSIViewBG1Setup = {
+static const BGSetup sEasyChatInputViewBG1Setup = {
     0,
     0,
     0x1000,
@@ -456,7 +457,7 @@ static const BGSetup sPMSIViewBG1Setup = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup sPMSIViewBG2Setup = {
+static const BGSetup sEasyChatInputViewBG2Setup = {
     0,
     0,
     0x800,
@@ -471,7 +472,7 @@ static const BGSetup sPMSIViewBG2Setup = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup sPMSIViewBG3Setup = {
+static const BGSetup sEasyChatInputViewBG3Setup = {
     0,
     0,
     0x800,
@@ -486,7 +487,7 @@ static const BGSetup sPMSIViewBG3Setup = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup sPMSIViewBG4Setup = {
+static const BGSetup sEasyChatInputViewBG4Setup = {
     0,
     0,
     0x800,
@@ -501,7 +502,7 @@ static const BGSetup sPMSIViewBG4Setup = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup sPMSIViewBG5Setup = {
+static const BGSetup sEasyChatInputViewBG5Setup = {
     0,
     0,
     0x800,
@@ -516,7 +517,7 @@ static const BGSetup sPMSIViewBG5Setup = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup sPMSIViewBG6Setup = {
+static const BGSetup sEasyChatInputViewBG6Setup = {
     0,
     0,
     0x1000,
@@ -531,7 +532,7 @@ static const BGSetup sPMSIViewBG6Setup = {
     GX_BG_AREAOVER_XLU,
     FALSE,
 };
-static const BGSetup sPMSIViewBG7Setup = {
+static const BGSetup sEasyChatInputViewBG7Setup = {
     0,
     0,
     0x800,
@@ -547,21 +548,21 @@ static const BGSetup sPMSIViewBG7Setup = {
     FALSE,
 };
 
-static void PMSIView_SetupBG(PMSIVCommandWork *cwk) {
+static void EasyChatInputView_SetupBG(EasyChatInputViewCommandWork *cwk) {
     PMSInputView *vwk = cwk->vwk;
     int i;
 
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GFL_BGSysSetVRAMBanks(&sPMSIViewVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sPMSIViewLCDConfig);
-    GFL_BGSysCreateBG(0, &sPMSIViewBG0Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(1, &sPMSIViewBG1Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(2, &sPMSIViewBG2Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(3, &sPMSIViewBG3Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(4, &sPMSIViewBG4Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(5, &sPMSIViewBG5Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(6, &sPMSIViewBG6Setup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(7, &sPMSIViewBG7Setup, BGMODE_TEXT);
+    GFL_BGSysSetVRAMBanks(&sEasyChatInputViewVRAMConfig);
+    GFL_BGSysSetLCDConfig(&sEasyChatInputViewLCDConfig);
+    GFL_BGSysCreateBG(0, &sEasyChatInputViewBG0Setup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(1, &sEasyChatInputViewBG1Setup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(2, &sEasyChatInputViewBG2Setup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(3, &sEasyChatInputViewBG3Setup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(4, &sEasyChatInputViewBG4Setup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(5, &sEasyChatInputViewBG5Setup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(6, &sEasyChatInputViewBG6Setup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(7, &sEasyChatInputViewBG7Setup, BGMODE_TEXT);
     for (i = 0; i <= 7; i++) {
         GFL_BGSysClearScr(i);
         GFL_BGSysSetBGEnabled(i, TRUE);
@@ -571,767 +572,771 @@ static void PMSIView_SetupBG(PMSIVCommandWork *cwk) {
 }
 
 enum {
-    PMSIV_FADEIN_STEP_START_FADE = 0,
-    PMSIV_FADEIN_STEP_WAIT_FADE = 1,
+    EASY_CHAT_INPUT_VIEW_FADEIN_STEP_START_FADE = 0,
+    EASY_CHAT_INPUT_VIEW_FADEIN_STEP_WAIT_FADE = 1,
 };
 
-static void PMSIView_CmdFadeIn(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandFadeIn(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
 
     switch (cwk->seq) {
-    case PMSIV_FADEIN_STEP_START_FADE:
+    case EASY_CHAT_INPUT_VIEW_FADEIN_STEP_START_FADE:
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 5, 1, HEAPID_PMS_INPUT);
         cwk->seq++;
         break;
-    case PMSIV_FADEIN_STEP_WAIT_FADE:
+    case EASY_CHAT_INPUT_VIEW_FADEIN_STEP_WAIT_FADE:
         if (GFL_WipeIsFinished()) {
             cwk->seq++;
         }
         break;
     default:
-        PMSIView_DeleteCommand(cwk);
+        EasyChatInputView_DeleteCommand(cwk);
         break;
     }
 }
 
-static void PMSIView_CmdUpdateEditArea(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandUpdateEditArea(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    vwk->status = PMSIV_FOCUS_EDIT;
-    PMSIVEdit_UpdateEditArea(vwk->edit);
-    PMSIVEdit_MoveCursor(vwk->edit, PMSInput_GetEditAreaCursorPos(cwk->mwk));
-    PMSIVMenu_UpdateSentenceType(vwk->menu);
-    PMSIVMenu_UpdateEditButtons(vwk->menu);
-    PMSIView_DeleteCommand(cwk);
+    vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_EDIT;
+    EasyChatInputViewEdit_UpdateEditArea(vwk->edit);
+    EasyChatInputViewEdit_MoveCursor(vwk->edit, EasyChatInput_GetEditAreaCursorPosition(cwk->mwk));
+    EasyChatInputViewMenu_UpdateSentenceType(vwk->menu);
+    EasyChatInputViewMenu_UpdateEditButtons(vwk->menu);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdChangeKTEditArea(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandChangeKTEditArea(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
 
-    PMSIView_ChangeKTEditArea(cwk->vwk, cwk->mwk, cwk->dwk);
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputView_ChangeKTEditArea(cwk->vwk, cwk->mwk, cwk->dwk);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdChangeKTCategory(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandChangeKTCategory(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
 
-    PMSIView_ChangeKTCategory(cwk->vwk, cwk->mwk, cwk->dwk);
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputView_ChangeKTCategory(cwk->vwk, cwk->mwk, cwk->dwk);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdChangeKTWordWin(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandChangeKTWordWindow(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
 
-    PMSIView_ChangeKTWordWin(cwk->vwk, cwk->mwk, cwk->dwk);
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputView_ChangeKTWordWindow(cwk->vwk, cwk->mwk, cwk->dwk);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdEditAreaToButton(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandEditAreaToButton(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    vwk->status = PMSIV_FOCUS_BUTTON;
-    PMSIVEdit_VisibleCursor(vwk->edit, FALSE);
-    PMSIVEdit_StopArrow(vwk->edit);
-    PMSIVMenu_SetCursor(vwk->menu, PMSInput_GetButtonCursorPos(vwk->mwk), TRUE);
-    PMSIView_DeleteCommand(cwk);
+    vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_BUTTON;
+    EasyChatInputViewEdit_VisibleCursor(vwk->edit, FALSE);
+    EasyChatInputViewEdit_StopArrow(vwk->edit);
+    EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), TRUE);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdButtonToEditArea(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandButtonToEditArea(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    vwk->status = PMSIV_FOCUS_BUTTON;
-    PMSIVEdit_VisibleCursor(vwk->edit, FALSE);
-    PMSIVEdit_StopArrow(vwk->edit);
-    PMSIVMenu_SetCursor(vwk->menu, PMSInput_GetButtonCursorPos(vwk->mwk), FALSE);
-    PMSIView_DeleteCommand(cwk);
+    vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_BUTTON;
+    EasyChatInputViewEdit_VisibleCursor(vwk->edit, FALSE);
+    EasyChatInputViewEdit_StopArrow(vwk->edit);
+    EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), FALSE);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdButtonToEditAreaSelect(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandButtonToEditAreaSelect(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    vwk->status = PMSIV_FOCUS_EDIT;
-    PMSIVMenu_SetCursor(vwk->menu, PMSInput_GetButtonCursorPos(vwk->mwk), FALSE);
-    PMSIVEdit_ActiveArrow(vwk->edit);
-    PMSIVEdit_VisibleCursor(vwk->edit, TRUE);
-    PMSIVEdit_MoveCursor(vwk->edit, PMSInput_GetEditAreaCursorPos(cwk->mwk));
-    PMSIView_DeleteCommand(cwk);
+    vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_EDIT;
+    EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), FALSE);
+    EasyChatInputViewEdit_ActiveArrow(vwk->edit);
+    EasyChatInputViewEdit_VisibleCursor(vwk->edit, TRUE);
+    EasyChatInputViewEdit_MoveCursor(vwk->edit, EasyChatInput_GetEditAreaCursorPosition(cwk->mwk));
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
 enum {
-    PMSIV_EDIT_TO_CATEGORY_STEP_SHOW_EDIT_CURSOR = 0,
-    PMSIV_EDIT_TO_CATEGORY_STEP_START_TRANSITION = 1,
-    PMSIV_EDIT_TO_CATEGORY_STEP_WAIT_TRANSITION = 2,
+    EASY_CHAT_INPUT_VIEW_EDIT_TO_CATEGORY_STEP_SHOW_EDIT_CURSOR = 0,
+    EASY_CHAT_INPUT_VIEW_EDIT_TO_CATEGORY_STEP_START_TRANSITION = 1,
+    EASY_CHAT_INPUT_VIEW_EDIT_TO_CATEGORY_STEP_WAIT_TRANSITION = 2,
 };
 
-static void PMSIView_CmdEditAreaToCategory(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandEditAreaToCategory(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
-    case PMSIV_EDIT_TO_CATEGORY_STEP_SHOW_EDIT_CURSOR:
-        PMSIVEdit_VisibleCursor(vwk->edit, TRUE);
-        PMSIVEdit_MoveCursor(vwk->edit, PMSInput_GetEditAreaCursorPos(cwk->mwk));
+    case EASY_CHAT_INPUT_VIEW_EDIT_TO_CATEGORY_STEP_SHOW_EDIT_CURSOR:
+        EasyChatInputViewEdit_VisibleCursor(vwk->edit, TRUE);
+        EasyChatInputViewEdit_MoveCursor(vwk->edit, EasyChatInput_GetEditAreaCursorPosition(cwk->mwk));
         cwk->seq++;
         break;
-    case PMSIV_EDIT_TO_CATEGORY_STEP_START_TRANSITION:
-        PMSInput_ResetSearch(cwk->mwk);
-        PMSIVMenu_SetupCategoryButtons(vwk->menu);
-        PMSIVEdit_StopCursor(vwk->edit);
-        PMSIVEdit_StopArrow(vwk->edit);
-        PMSIVCategory_StartEnableBG(vwk->category);
-        PMSIVEdit_ScrollSet(vwk->edit, FALSE);
-        if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_INITIAL) {
-            PMSIVCategory_PrintSearchInput(vwk->category);
+    case EASY_CHAT_INPUT_VIEW_EDIT_TO_CATEGORY_STEP_START_TRANSITION:
+        EasyChatInput_ResetSearch(cwk->mwk);
+        EasyChatInputViewMenu_SetupCategoryButtons(vwk->menu);
+        EasyChatInputViewEdit_StopCursor(vwk->edit);
+        EasyChatInputViewEdit_StopArrow(vwk->edit);
+        EasyChatInputViewCategory_StartEnableBG(vwk->category);
+        EasyChatInputViewEdit_ScrollSet(vwk->edit, FALSE);
+        if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+            EasyChatInputViewCategory_PrintSearchInput(vwk->category);
         }
-        if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_GROUP) {
-            PMSIView_PrintMessage(cwk, 2);
+        if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
+            EasyChatInputView_PrintMessage(cwk, 2);
         } else {
-            PMSIView_PrintMessage(cwk, 4);
+            EasyChatInputView_PrintMessage(cwk, 4);
         }
         cwk->seq++;
         break;
-    case PMSIV_EDIT_TO_CATEGORY_STEP_WAIT_TRANSITION:
-        flag1 = PMSIVCategory_WaitEnableBG(vwk->category);
-        flag2 = PMSIVEdit_ScrollWait(vwk->edit);
+    case EASY_CHAT_INPUT_VIEW_EDIT_TO_CATEGORY_STEP_WAIT_TRANSITION:
+        flag1 = EasyChatInputViewCategory_WaitEnableBG(vwk->category);
+        flag2 = EasyChatInputViewEdit_ScrollWait(vwk->edit);
         if (flag1 && flag2) {
-            PMSIVCategory_MoveCursor(vwk->category, PMSInput_GetCategoryCursorPos(vwk->mwk));
-            PMSIVCategory_VisibleCursor(vwk->category, TRUE);
-            PMSIView_DeleteCommand(cwk);
+            EasyChatInputViewCategory_MoveCursor(vwk->category, EasyChatInput_GetCategoryCursorPosition(vwk->mwk));
+            EasyChatInputViewCategory_VisibleCursor(vwk->category, TRUE);
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
 enum {
-    PMSIV_MODE_DISABLE_STEP_START = 0,
-    PMSIV_MODE_DISABLE_STEP_CHANGE_SCREEN = 1,
-    PMSIV_MODE_DISABLE_STEP_WAIT_SCREEN = 2,
+    EASY_CHAT_INPUT_VIEW_MODE_DISABLE_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_MODE_DISABLE_STEP_CHANGE_SCREEN = 1,
+    EASY_CHAT_INPUT_VIEW_MODE_DISABLE_STEP_WAIT_SCREEN = 2,
 };
 
-static void PMSIView_CmdChangeCategoryModeDisable(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandChangeCategoryModeDisable(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
-    case PMSIV_MODE_DISABLE_STEP_START:
+    case EASY_CHAT_INPUT_VIEW_MODE_DISABLE_STEP_START:
         cwk->seq++;
         // fallthrough
-    case PMSIV_MODE_DISABLE_STEP_CHANGE_SCREEN:
-        PMSIVMenu_SetupCategoryButtons(vwk->menu);
-        PMSIVCategory_ChangeModeScreen(vwk->category);
-        PMSIVCategory_ChangeModeBG(vwk->category);
-        if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_INITIAL) {
-            PMSIVCategory_PrintSearchInput(vwk->category);
+    case EASY_CHAT_INPUT_VIEW_MODE_DISABLE_STEP_CHANGE_SCREEN:
+        EasyChatInputViewMenu_SetupCategoryButtons(vwk->menu);
+        EasyChatInputViewCategory_ChangeModeScreen(vwk->category);
+        EasyChatInputViewCategory_ChangeModeBG(vwk->category);
+        if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+            EasyChatInputViewCategory_PrintSearchInput(vwk->category);
         }
         cwk->seq++;
         break;
-    case PMSIV_MODE_DISABLE_STEP_WAIT_SCREEN:
-        if (PMSIVCategory_WaitModeChange(vwk->category)) {
-            PMSIView_DeleteCommand(cwk);
+    case EASY_CHAT_INPUT_VIEW_MODE_DISABLE_STEP_WAIT_SCREEN:
+        if (EasyChatInputViewCategory_WaitModeChange(vwk->category)) {
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
 enum {
-    PMSIV_MODE_ENABLE_STEP_START_FLASH = 0,
-    PMSIV_MODE_ENABLE_STEP_WAIT_FLASH = 1,
-    PMSIV_MODE_ENABLE_STEP_WAIT_SCREEN = 2,
-    PMSIV_MODE_ENABLE_STEP_SHOW_CURSOR = 3,
+    EASY_CHAT_INPUT_VIEW_MODE_ENABLE_STEP_START_FLASH = 0,
+    EASY_CHAT_INPUT_VIEW_MODE_ENABLE_STEP_WAIT_FLASH = 1,
+    EASY_CHAT_INPUT_VIEW_MODE_ENABLE_STEP_WAIT_SCREEN = 2,
+    EASY_CHAT_INPUT_VIEW_MODE_ENABLE_STEP_SHOW_CURSOR = 3,
 };
 
-static void PMSIView_CmdChangeCategoryModeEnable(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandChangeCategoryModeEnable(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
-    case PMSIV_MODE_ENABLE_STEP_START_FLASH:
-        PMSIVMenu_StartButton(vwk->menu, PMSIV_MENU_ACTION_CATEGORY_MODE);
-        PMSIVCategory_StartResultList(vwk->category, FALSE);
+    case EASY_CHAT_INPUT_VIEW_MODE_ENABLE_STEP_START_FLASH:
+        EasyChatInputViewMenu_StartButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_CATEGORY_MODE);
+        EasyChatInputViewCategory_StartResultList(vwk->category, FALSE);
         cwk->seq++;
         break;
-    case PMSIV_MODE_ENABLE_STEP_WAIT_FLASH:
-        flag1 = PMSIVCategory_WaitResultList(vwk->category, FALSE);
-        flag2 = PMSIVMenu_WaitButton(vwk->menu, PMSIV_MENU_ACTION_CATEGORY_MODE);
+    case EASY_CHAT_INPUT_VIEW_MODE_ENABLE_STEP_WAIT_FLASH:
+        flag1 = EasyChatInputViewCategory_WaitResultList(vwk->category, FALSE);
+        flag2 = EasyChatInputViewMenu_WaitButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_CATEGORY_MODE);
         if (flag1 && flag2) {
-            PMSIVMenu_EndButton(vwk->menu, PMSIV_MENU_ACTION_CATEGORY_MODE);
-            PMSInput_ResetSearch(cwk->mwk);
-            PMSIVMenu_SetupCategoryButtons(vwk->menu);
-            PMSIVCategory_VisibleCursor(vwk->category, FALSE);
-            PMSIVCategory_ChangeModeScreen(vwk->category);
-            PMSIVCategory_ChangeModeBG(vwk->category);
-            if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_INITIAL) {
-                PMSIVCategory_PrintSearchInput(vwk->category);
+            EasyChatInputViewMenu_EndButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_CATEGORY_MODE);
+            EasyChatInput_ResetSearch(cwk->mwk);
+            EasyChatInputViewMenu_SetupCategoryButtons(vwk->menu);
+            EasyChatInputViewCategory_VisibleCursor(vwk->category, FALSE);
+            EasyChatInputViewCategory_ChangeModeScreen(vwk->category);
+            EasyChatInputViewCategory_ChangeModeBG(vwk->category);
+            if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+                EasyChatInputViewCategory_PrintSearchInput(vwk->category);
             }
-            if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_GROUP) {
-                PMSIView_PrintMessage(cwk, 2);
+            if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
+                EasyChatInputView_PrintMessage(cwk, 2);
             } else {
-                PMSIView_PrintMessage(cwk, 4);
+                EasyChatInputView_PrintMessage(cwk, 4);
             }
             cwk->seq++;
         }
         break;
-    case PMSIV_MODE_ENABLE_STEP_WAIT_SCREEN:
-        if (PMSIVCategory_WaitModeChange(vwk->category)) {
+    case EASY_CHAT_INPUT_VIEW_MODE_ENABLE_STEP_WAIT_SCREEN:
+        if (EasyChatInputViewCategory_WaitModeChange(vwk->category)) {
             cwk->seq++;
         }
         break;
-    case PMSIV_MODE_ENABLE_STEP_SHOW_CURSOR:
-        PMSIVCategory_MoveCursor(vwk->category, PMSInput_GetCategoryCursorPos(vwk->mwk));
-        PMSIVCategory_VisibleCursor(vwk->category, TRUE);
-        PMSIView_DeleteCommand(cwk);
+    case EASY_CHAT_INPUT_VIEW_MODE_ENABLE_STEP_SHOW_CURSOR:
+        EasyChatInputViewCategory_MoveCursor(vwk->category, EasyChatInput_GetCategoryCursorPosition(vwk->mwk));
+        EasyChatInputViewCategory_VisibleCursor(vwk->category, TRUE);
+        EasyChatInputView_DeleteCommand(cwk);
         break;
     }
 }
 
 enum {
-    PMSIV_CATEGORY_TO_EDIT_STEP_START_BACK = 0,
-    PMSIV_CATEGORY_TO_EDIT_STEP_WAIT_BACK = 1,
-    PMSIV_CATEGORY_TO_EDIT_STEP_START_TRANSITION = 2,
-    PMSIV_CATEGORY_TO_EDIT_STEP_WAIT_TRANSITION = 3,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_EDIT_STEP_START_BACK = 0,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_EDIT_STEP_WAIT_BACK = 1,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_EDIT_STEP_START_TRANSITION = 2,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_EDIT_STEP_WAIT_TRANSITION = 3,
 };
 
-static void PMSIView_CmdCategoryToEditArea(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandCategoryToEditArea(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
-    case PMSIV_CATEGORY_TO_EDIT_STEP_START_BACK:
-        if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_INITIAL) {
-            PMSIVMenu_StartButton(vwk->menu, PMSIV_MENU_ACTION_SEARCH_BACK);
-            PMSIVCategory_StartResultList(vwk->category, FALSE);
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_EDIT_STEP_START_BACK:
+        if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+            EasyChatInputViewMenu_StartButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_BACK);
+            EasyChatInputViewCategory_StartResultList(vwk->category, FALSE);
         } else {
-            PMSIVMenu_StartReturn(vwk->menu);
+            EasyChatInputViewMenu_StartReturn(vwk->menu);
         }
         cwk->seq++;
         break;
-    case PMSIV_CATEGORY_TO_EDIT_STEP_WAIT_BACK:
-        if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_INITIAL) {
-            flag1 = PMSIVCategory_WaitResultList(vwk->category, FALSE);
-            flag2 = PMSIVMenu_WaitButton(vwk->menu, PMSIV_MENU_ACTION_SEARCH_BACK);
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_EDIT_STEP_WAIT_BACK:
+        if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+            flag1 = EasyChatInputViewCategory_WaitResultList(vwk->category, FALSE);
+            flag2 = EasyChatInputViewMenu_WaitButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_BACK);
         } else {
-            flag1 = PMSIVMenu_WaitReturn(vwk->menu);
+            flag1 = EasyChatInputViewMenu_WaitReturn(vwk->menu);
             flag2 = TRUE;
         }
         if (flag1 && flag2) {
             cwk->seq++;
         }
         break;
-    case PMSIV_CATEGORY_TO_EDIT_STEP_START_TRANSITION:
-        PMSIVMenu_SetupEditButtons(vwk->menu);
-        PMSIVCategory_VisibleCursor(vwk->category, FALSE);
-        PMSIVCategory_StartDisableBG(vwk->category);
-        PMSIVEdit_ScrollSet(vwk->edit, TRUE);
-        if (PMSInput_HasStartSentence(cwk->mwk) || PMSInput_GetInputMode(cwk->mwk) != PMSI_MODE_SENTENCE) {
-            PMSIView_PrintMessage(cwk, 1);
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_EDIT_STEP_START_TRANSITION:
+        EasyChatInputViewMenu_SetupEditButtons(vwk->menu);
+        EasyChatInputViewCategory_VisibleCursor(vwk->category, FALSE);
+        EasyChatInputViewCategory_StartDisableBG(vwk->category);
+        EasyChatInputViewEdit_ScrollSet(vwk->edit, TRUE);
+        if (EasyChatInput_HasStartSentence(cwk->mwk) || EasyChatInput_GetInputMode(cwk->mwk) != PMSI_MODE_SENTENCE) {
+            EasyChatInputView_PrintMessage(cwk, 1);
         } else {
-            PMSIView_PrintMessage(cwk, 0);
+            EasyChatInputView_PrintMessage(cwk, 0);
         }
         cwk->seq++;
         break;
-    case PMSIV_CATEGORY_TO_EDIT_STEP_WAIT_TRANSITION:
-        flag1 = PMSIVCategory_WaitDisableBG(vwk->category);
-        flag2 = PMSIVEdit_ScrollWait(vwk->edit);
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_EDIT_STEP_WAIT_TRANSITION:
+        flag1 = EasyChatInputViewCategory_WaitDisableBG(vwk->category);
+        flag2 = EasyChatInputViewEdit_ScrollWait(vwk->edit);
         if (flag1 && flag2) {
-            PMSIVEdit_ActiveArrow(vwk->edit);
-            PMSIVEdit_ActiveCursor(vwk->edit);
-            vwk->status = PMSIV_FOCUS_EDIT;
-            PMSIView_DeleteCommand(cwk);
+            EasyChatInputViewEdit_ActiveArrow(vwk->edit);
+            EasyChatInputViewEdit_ActiveCursor(vwk->edit);
+            vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_EDIT;
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
 enum {
-    PMSIV_CATEGORY_TO_WORDWIN_STEP_START = 0,
-    PMSIV_CATEGORY_TO_WORDWIN_STEP_WAIT_CURSOR = 1,
-    PMSIV_CATEGORY_TO_WORDWIN_STEP_WAIT_SUBMIT = 2,
-    PMSIV_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEOUT = 3,
-    PMSIV_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEIN = 4,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_CURSOR = 1,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_SUBMIT = 2,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEOUT = 3,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEIN = 4,
 };
 
-static void PMSIView_CmdCategoryToWordWin(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandCategoryToWordWindow(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
-    case PMSIV_CATEGORY_TO_WORDWIN_STEP_START:
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_START:
         cwk->seq++;
         break;
-    case PMSIV_CATEGORY_TO_WORDWIN_STEP_WAIT_CURSOR:
-        if (PMSIVCategory_WaitCursorDecide(vwk->category)) {
-            PMSIVCategory_VisibleCursor(vwk->category, FALSE);
-            PMSIVMenu_StartButton(vwk->menu, PMSIV_MENU_ACTION_SEARCH_SUBMIT);
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_CURSOR:
+        if (EasyChatInputViewCategory_WaitCursorDecide(vwk->category)) {
+            EasyChatInputViewCategory_VisibleCursor(vwk->category, FALSE);
+            EasyChatInputViewMenu_StartButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_SUBMIT);
             cwk->seq++;
         }
         break;
-    case PMSIV_CATEGORY_TO_WORDWIN_STEP_WAIT_SUBMIT:
-        if (PMSIVMenu_WaitButton(vwk->menu, PMSIV_MENU_ACTION_SEARCH_SUBMIT)) {
-            PMSIVCategory_StartFadeOut(vwk->category);
-            PMSIVCategory_StartResultList(vwk->category, FALSE);
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_SUBMIT:
+        if (EasyChatInputViewMenu_WaitButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_SUBMIT)) {
+            EasyChatInputViewCategory_StartFadeOut(vwk->category);
+            EasyChatInputViewCategory_StartResultList(vwk->category, FALSE);
             cwk->seq++;
         }
         break;
-    case PMSIV_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEOUT:
-        flag1 = PMSIVCategory_WaitResultList(vwk->category, FALSE);
-        flag2 = PMSIVCategory_WaitFadeOut(vwk->category);
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEOUT:
+        flag1 = EasyChatInputViewCategory_WaitResultList(vwk->category, FALSE);
+        flag2 = EasyChatInputViewCategory_WaitFadeOut(vwk->category);
         if (flag1 && flag2) {
-            PMSIVMenu_SetupWordWinButtons(vwk->menu);
-            PMSIVWordWin_SetupWords(vwk->wordWin);
-            PMSIVWordWin_StartFadeIn(vwk->wordWin);
-            if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_GROUP) {
-                PMSIView_PrintMessage(cwk, 3);
+            EasyChatInputViewMenu_SetupWordWindowButtons(vwk->menu);
+            EasyChatInputViewWordWindow_SetupWords(vwk->wordWindow);
+            EasyChatInputViewWordWindow_StartFadeIn(vwk->wordWindow);
+            if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
+                EasyChatInputView_PrintMessage(cwk, 3);
             } else {
-                PMSIView_PrintMessage(cwk, 5);
+                EasyChatInputView_PrintMessage(cwk, 5);
             }
             cwk->seq++;
         }
         break;
-    case PMSIV_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEIN:
-        if (PMSIVWordWin_WaitFadeIn(vwk->wordWin)) {
-            PMSIVWordWin_MoveCursor(vwk->wordWin, PMSInput_GetWordWinCursorPos(vwk->mwk));
-            PMSIVWordWin_SetScrollBar(vwk->wordWin, PMSInput_GetWordWinTopLine(vwk->mwk),
-                                      PMSInput_GetWordWinScrollMax(vwk->mwk));
-            PMSIVWordWin_VisibleCursor(vwk->wordWin, TRUE);
-            PMSIView_DeleteCommand(cwk);
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEIN:
+        if (EasyChatInputViewWordWindow_WaitFadeIn(vwk->wordWindow)) {
+            EasyChatInputViewWordWindow_MoveCursor(vwk->wordWindow,
+                                                   EasyChatInput_GetWordWindowCursorPosition(vwk->mwk));
+            EasyChatInputViewWordWindow_SetScrollBar(vwk->wordWindow, EasyChatInput_GetWordWindowTopLine(vwk->mwk),
+                                                     EasyChatInput_GetWordWinScrollMax(vwk->mwk));
+            EasyChatInputViewWordWindow_VisibleCursor(vwk->wordWindow, TRUE);
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
 enum {
-    PMSIV_WORDWIN_TO_CATEGORY_STEP_START_RETURN = 0,
-    PMSIV_WORDWIN_TO_CATEGORY_STEP_WAIT_RETURN = 1,
-    PMSIV_WORDWIN_TO_CATEGORY_STEP_SETUP_BUTTONS = 2,
-    PMSIV_WORDWIN_TO_CATEGORY_STEP_START_FADEOUT = 3,
-    PMSIV_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEOUT = 4,
-    PMSIV_WORDWIN_TO_CATEGORY_STEP_START_FADEIN = 5,
-    PMSIV_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEIN = 6,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_RETURN = 0,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_RETURN = 1,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_SETUP_BUTTONS = 2,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_FADEOUT = 3,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEOUT = 4,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_FADEIN = 5,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEIN = 6,
 };
 
-static void PMSIView_CmdWordWinToCategory(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandWordWindowToCategory(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
-    u32 searchCount = PMSInput_GetSearchResultCount(cwk->mwk);
+    u32 searchCount = EasyChatInput_GetSearchResultCount(cwk->mwk);
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
-    case PMSIV_WORDWIN_TO_CATEGORY_STEP_START_RETURN:
-        PMSIVMenu_StartReturn(vwk->menu);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_RETURN:
+        EasyChatInputViewMenu_StartReturn(vwk->menu);
         cwk->seq++;
         break;
-    case PMSIV_WORDWIN_TO_CATEGORY_STEP_WAIT_RETURN:
-        if (PMSIVMenu_WaitReturn(vwk->menu)) {
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_RETURN:
+        if (EasyChatInputViewMenu_WaitReturn(vwk->menu)) {
             cwk->seq++;
         }
         break;
-    case PMSIV_WORDWIN_TO_CATEGORY_STEP_SETUP_BUTTONS:
-        PMSIVMenu_SetupCategoryButtons(vwk->menu);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_SETUP_BUTTONS:
+        EasyChatInputViewMenu_SetupCategoryButtons(vwk->menu);
         cwk->seq++;
         break;
-    case PMSIV_WORDWIN_TO_CATEGORY_STEP_START_FADEOUT:
-        PMSIVWordWin_VisibleCursor(vwk->wordWin, FALSE);
-        PMSIVWordWin_StartFadeOut(vwk->wordWin);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_FADEOUT:
+        EasyChatInputViewWordWindow_VisibleCursor(vwk->wordWindow, FALSE);
+        EasyChatInputViewWordWindow_StartFadeOut(vwk->wordWindow);
         cwk->seq++;
         break;
-    case PMSIV_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEOUT:
-        if (PMSIVWordWin_WaitFadeOut(vwk->wordWin)) {
-            PMSIVCategory_ChangeModeBG(vwk->category);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEOUT:
+        if (EasyChatInputViewWordWindow_WaitFadeOut(vwk->wordWindow)) {
+            EasyChatInputViewCategory_ChangeModeBG(vwk->category);
             cwk->seq++;
         }
         break;
-    case PMSIV_WORDWIN_TO_CATEGORY_STEP_START_FADEIN: {
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_FADEIN: {
         BOOL flag = FALSE;
 
-        PMSIView_SetLowerScreen(cwk->vwk, FALSE);
-        PMSIVCategory_StartFadeIn(vwk->category);
-        if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_GROUP) {
-            PMSIVCategory_StartResultList(vwk->category, flag);
+        EasyChatInputView_SetLowerScreen(cwk->vwk, FALSE);
+        EasyChatInputViewCategory_StartFadeIn(vwk->category);
+        if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
+            EasyChatInputViewCategory_StartResultList(vwk->category, flag);
         } else {
             if (searchCount) {
                 flag = TRUE;
             }
-            PMSIVCategory_StartResultList(vwk->category, flag);
+            EasyChatInputViewCategory_StartResultList(vwk->category, flag);
         }
-        if (PMSInput_GetCategoryMode(cwk->mwk) == PMSI_CATEGORY_MODE_GROUP) {
-            PMSIView_PrintMessage(cwk, 2);
+        if (EasyChatInput_GetCategoryMode(cwk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
+            EasyChatInputView_PrintMessage(cwk, 2);
         } else {
-            PMSIView_PrintMessage(cwk, 4);
+            EasyChatInputView_PrintMessage(cwk, 4);
         }
         cwk->seq++;
         break;
     }
-    case PMSIV_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEIN:
-        flag1 = PMSIVCategory_WaitFadeIn(vwk->category);
-        flag2 = PMSIVCategory_WaitResultList(vwk->category, searchCount ? TRUE : FALSE);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEIN:
+        flag1 = EasyChatInputViewCategory_WaitFadeIn(vwk->category);
+        flag2 = EasyChatInputViewCategory_WaitResultList(vwk->category, searchCount ? TRUE : FALSE);
         if (flag1 && flag2) {
-            PMSIVCategory_MoveCursor(vwk->category, PMSInput_GetCategoryCursorPos(vwk->mwk));
-            PMSIVCategory_VisibleCursor(vwk->category, TRUE);
-            PMSIView_DeleteCommand(cwk);
+            EasyChatInputViewCategory_MoveCursor(vwk->category, EasyChatInput_GetCategoryCursorPosition(vwk->mwk));
+            EasyChatInputViewCategory_VisibleCursor(vwk->category, TRUE);
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
 enum {
-    PMSIV_WORDWIN_TO_EDIT_STEP_START = 0,
-    PMSIV_WORDWIN_TO_EDIT_STEP_WAIT_CURSOR = 1,
-    PMSIV_WORDWIN_TO_EDIT_STEP_WAIT_TRANSITION = 2,
-    PMSIV_WORDWIN_TO_EDIT_STEP_WAIT_FADEIN = 3,
-    PMSIV_WORDWIN_TO_EDIT_STEP_WAIT_BRIGHT = 4,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_CURSOR = 1,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_TRANSITION = 2,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_FADEIN = 3,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_BRIGHT = 4,
 };
 
-static void PMSIView_CmdWordWinToEditArea(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandWordWindowToEditArea(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
-    case PMSIV_WORDWIN_TO_EDIT_STEP_START:
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_START:
         cwk->seq++;
         break;
-    case PMSIV_WORDWIN_TO_EDIT_STEP_WAIT_CURSOR:
-        if (PMSIVWordWin_WaitCursorDecide(vwk->wordWin)) {
-            PMSIVMenu_SetupEditButtons(vwk->menu);
-            PMSIVWordWin_VisibleCursor(vwk->wordWin, FALSE);
-            PMSIVWordWin_StartFadeOut(vwk->wordWin);
-            PMSIVEdit_ScrollSet(vwk->edit, TRUE);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_CURSOR:
+        if (EasyChatInputViewWordWindow_WaitCursorDecide(vwk->wordWindow)) {
+            EasyChatInputViewMenu_SetupEditButtons(vwk->menu);
+            EasyChatInputViewWordWindow_VisibleCursor(vwk->wordWindow, FALSE);
+            EasyChatInputViewWordWindow_StartFadeOut(vwk->wordWindow);
+            EasyChatInputViewEdit_ScrollSet(vwk->edit, TRUE);
             cwk->seq++;
         }
         break;
-    case PMSIV_WORDWIN_TO_EDIT_STEP_WAIT_TRANSITION:
-        flag1 = PMSIVWordWin_WaitFadeOut(vwk->wordWin);
-        flag2 = PMSIVEdit_ScrollWait(vwk->edit);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_TRANSITION:
+        flag1 = EasyChatInputViewWordWindow_WaitFadeOut(vwk->wordWindow);
+        flag2 = EasyChatInputViewEdit_ScrollWait(vwk->edit);
         if (flag1 && flag2) {
-            PMSIVCategory_SetDisableBG(vwk->category);
-            PMSIView_SetLowerScreen(cwk->vwk, FALSE);
-            PMSIVCategory_StartFadeIn(vwk->category);
-            if (PMSInput_HasStartSentence(cwk->mwk) || PMSInput_GetInputMode(cwk->mwk) != PMSI_MODE_SENTENCE) {
-                PMSIView_PrintMessage(cwk, 1);
+            EasyChatInputViewCategory_SetDisableBG(vwk->category);
+            EasyChatInputView_SetLowerScreen(cwk->vwk, FALSE);
+            EasyChatInputViewCategory_StartFadeIn(vwk->category);
+            if (EasyChatInput_HasStartSentence(cwk->mwk) ||
+                EasyChatInput_GetInputMode(cwk->mwk) != PMSI_MODE_SENTENCE) {
+                EasyChatInputView_PrintMessage(cwk, 1);
             } else {
-                PMSIView_PrintMessage(cwk, 0);
+                EasyChatInputView_PrintMessage(cwk, 0);
             }
             cwk->seq++;
         }
         break;
-    case PMSIV_WORDWIN_TO_EDIT_STEP_WAIT_FADEIN:
-        if (PMSIVCategory_WaitFadeIn(vwk->category)) {
-            PMSIVCategory_StartBrightDown(vwk->category);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_FADEIN:
+        if (EasyChatInputViewCategory_WaitFadeIn(vwk->category)) {
+            EasyChatInputViewCategory_StartBrightDown(vwk->category);
             cwk->seq++;
         }
         break;
-    case PMSIV_WORDWIN_TO_EDIT_STEP_WAIT_BRIGHT:
-        if (PMSIVCategory_WaitBrightDown(vwk->category)) {
-            PMSIVEdit_UpdateEditArea(vwk->edit);
-            PMSIVEdit_VisibleCursor(vwk->edit, TRUE);
-            PMSIVEdit_ActiveArrow(vwk->edit);
-            PMSIVEdit_ActiveCursor(vwk->edit);
-            vwk->status = PMSIV_FOCUS_EDIT;
-            PMSIView_DeleteCommand(cwk);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_BRIGHT:
+        if (EasyChatInputViewCategory_WaitBrightDown(vwk->category)) {
+            EasyChatInputViewEdit_UpdateEditArea(vwk->edit);
+            EasyChatInputViewEdit_VisibleCursor(vwk->edit, TRUE);
+            EasyChatInputViewEdit_ActiveArrow(vwk->edit);
+            EasyChatInputViewEdit_ActiveCursor(vwk->edit);
+            vwk->status = EASY_CHAT_INPUT_VIEW_FOCUS_EDIT;
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
 enum {
-    PMSIV_WORDWIN_TO_BUTTON_STEP_START_FADEOUT = 0,
-    PMSIV_WORDWIN_TO_BUTTON_STEP_WAIT_FADEOUT = 1,
-    PMSIV_WORDWIN_TO_BUTTON_STEP_WAIT_FADEIN = 2,
-    PMSIV_WORDWIN_TO_BUTTON_STEP_WAIT_BRIGHT = 3,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_START_FADEOUT = 0,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_FADEOUT = 1,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_FADEIN = 2,
+    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_BRIGHT = 3,
 };
 
-static void PMSIView_CmdWordWinToButton(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandWordWindowToButton(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
-    case PMSIV_WORDWIN_TO_BUTTON_STEP_START_FADEOUT:
-        PMSIVWordWin_VisibleCursor(vwk->wordWin, FALSE);
-        PMSIVWordWin_StartFadeOut(vwk->wordWin);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_START_FADEOUT:
+        EasyChatInputViewWordWindow_VisibleCursor(vwk->wordWindow, FALSE);
+        EasyChatInputViewWordWindow_StartFadeOut(vwk->wordWindow);
         cwk->seq++;
         break;
-    case PMSIV_WORDWIN_TO_BUTTON_STEP_WAIT_FADEOUT:
-        if (PMSIVWordWin_WaitFadeOut(vwk->wordWin)) {
-            PMSIVCategory_SetDisableBG(vwk->category);
-            PMSIView_SetLowerScreen(cwk->vwk, FALSE);
-            PMSIVCategory_StartFadeIn(vwk->category);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_FADEOUT:
+        if (EasyChatInputViewWordWindow_WaitFadeOut(vwk->wordWindow)) {
+            EasyChatInputViewCategory_SetDisableBG(vwk->category);
+            EasyChatInputView_SetLowerScreen(cwk->vwk, FALSE);
+            EasyChatInputViewCategory_StartFadeIn(vwk->category);
             cwk->seq++;
         }
         break;
-    case PMSIV_WORDWIN_TO_BUTTON_STEP_WAIT_FADEIN:
-        if (PMSIVCategory_WaitFadeIn(vwk->category)) {
-            PMSIVCategory_StartBrightDown(vwk->category);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_FADEIN:
+        if (EasyChatInputViewCategory_WaitFadeIn(vwk->category)) {
+            EasyChatInputViewCategory_StartBrightDown(vwk->category);
             cwk->seq++;
         }
         break;
-    case PMSIV_WORDWIN_TO_BUTTON_STEP_WAIT_BRIGHT:
-        if (PMSIVCategory_WaitBrightDown(vwk->category)) {
-            PMSIVEdit_UpdateEditArea(vwk->edit);
-            PMSIVEdit_VisibleCursor(vwk->edit, FALSE);
-            PMSIView_DeleteCommand(cwk);
+    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_BRIGHT:
+        if (EasyChatInputViewCategory_WaitBrightDown(vwk->category)) {
+            EasyChatInputViewEdit_UpdateEditArea(vwk->edit);
+            EasyChatInputViewEdit_VisibleCursor(vwk->edit, FALSE);
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
-static void PMSIView_CmdMoveEditAreaCursor(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandMoveEditAreaCursor(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    PMSIVEdit_MoveCursor(vwk->edit, PMSInput_GetEditAreaCursorPos(vwk->mwk));
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputViewEdit_MoveCursor(vwk->edit, EasyChatInput_GetEditAreaCursorPosition(vwk->mwk));
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdMoveButtonCursor(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandMoveButtonCursor(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    PMSIVMenu_SetCursor(vwk->menu, PMSInput_GetButtonCursorPos(vwk->mwk), TRUE);
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), TRUE);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdMoveCategoryCursor(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandMoveCategoryCursor(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    PMSIVCategory_MoveCursor(vwk->category, PMSInput_GetCategoryCursorPos(vwk->mwk));
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputViewCategory_MoveCursor(vwk->category, EasyChatInput_GetCategoryCursorPosition(vwk->mwk));
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdMoveWordWinCursor(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandMoveWordWindowCursor(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    PMSIVWordWin_MoveCursor(vwk->wordWin, PMSInput_GetWordWinCursorPos(vwk->mwk));
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputViewWordWindow_MoveCursor(vwk->wordWindow, EasyChatInput_GetWordWindowCursorPosition(vwk->mwk));
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
 enum {
-    PMSIV_SCROLL_WORDWIN_STEP_START = 0,
-    PMSIV_SCROLL_WORDWIN_STEP_WAIT = 1,
+    EASY_CHAT_INPUT_VIEW_SCROLL_WORDWIN_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_SCROLL_WORDWIN_STEP_WAIT = 1,
 };
 
-static void PMSIView_CmdScrollWordWin(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandScrollWordWindow(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
-    case PMSIV_SCROLL_WORDWIN_STEP_START:
-        PMSIVWordWin_StartScroll(vwk->wordWin, PMSInput_GetWordWinScrollVector(vwk->mwk));
+    case EASY_CHAT_INPUT_VIEW_SCROLL_WORDWIN_STEP_START:
+        EasyChatInputViewWordWindow_StartScroll(vwk->wordWindow, EasyChatInput_GetWordWindowScrollVector(vwk->mwk));
         cwk->seq++;
         break;
-    case PMSIV_SCROLL_WORDWIN_STEP_WAIT:
-        if (PMSIVWordWin_WaitScroll(vwk->wordWin)) {
-            PMSIView_DeleteCommand(cwk);
+    case EASY_CHAT_INPUT_VIEW_SCROLL_WORDWIN_STEP_WAIT:
+        if (EasyChatInputViewWordWindow_WaitScroll(vwk->wordWindow)) {
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
-static void PMSIView_CmdPushButton(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandPushButton(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    PMSIVMenu_FlashButton(vwk->menu, PMSInput_GetButtonCursorPos(cwk->mwk), TRUE);
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputViewMenu_FlashButton(vwk->menu, EasyChatInput_GetButtonCursorPosition(cwk->mwk), TRUE);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdNop22(TCB *tcb, void *data) {
-    PMSIView_DeleteCommand(data);
+static void EasyChatInputView_CommandNop22(TCB *tcb, void *data) {
+    EasyChatInputView_DeleteCommand(data);
 }
 
-static void PMSIView_CmdUpdateEditAreaCursor(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandUpdateEditAreaCursor(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    if (vwk->status != PMSIV_FOCUS_BUTTON) {
-        PMSIVEdit_ActiveCursor(vwk->edit);
+    if (vwk->status != EASY_CHAT_INPUT_VIEW_FOCUS_BUTTON) {
+        EasyChatInputViewEdit_ActiveCursor(vwk->edit);
     }
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
-static void PMSIView_CmdNop26(TCB *tcb, void *data) {
-    PMSIView_DeleteCommand(data);
+static void EasyChatInputView_CommandNop26(TCB *tcb, void *data) {
+    EasyChatInputView_DeleteCommand(data);
 }
 
-static void PMSIView_CmdNop27(TCB *tcb, void *data) {
-    PMSIView_DeleteCommand(data);
+static void EasyChatInputView_CommandNop27(TCB *tcb, void *data) {
+    EasyChatInputView_DeleteCommand(data);
 }
 
-static void PMSIView_CmdNop28(TCB *tcb, void *data) {
-    PMSIView_DeleteCommand(data);
+static void EasyChatInputView_CommandNop28(TCB *tcb, void *data) {
+    EasyChatInputView_DeleteCommand(data);
 }
 
-static void PMSIView_CmdNop29(TCB *tcb, void *data) {
-    PMSIView_DeleteCommand(data);
+static void EasyChatInputView_CommandNop29(TCB *tcb, void *data) {
+    EasyChatInputView_DeleteCommand(data);
 }
 
 enum {
-    PMSIV_CHANGE_MODE_STEP_START_RESULTS = 0,
-    PMSIV_CHANGE_MODE_STEP_WAIT_RESULTS = 1,
-    PMSIV_CHANGE_MODE_STEP_END = 2,
+    EASY_CHAT_INPUT_VIEW_CHANGE_MODE_STEP_START_RESULTS = 0,
+    EASY_CHAT_INPUT_VIEW_CHANGE_MODE_STEP_WAIT_RESULTS = 1,
+    EASY_CHAT_INPUT_VIEW_CHANGE_MODE_STEP_END = 2,
 };
 
-static void PMSIView_CmdChangeCategoryMode(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandChangeCategoryMode(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
-    u32 searchCount = PMSInput_GetSearchResultCount(cwk->mwk);
+    u32 searchCount = EasyChatInput_GetSearchResultCount(cwk->mwk);
 
     switch (cwk->seq) {
-    case PMSIV_CHANGE_MODE_STEP_START_RESULTS:
-        PMSIVMenu_UpdateSearchButtons(vwk->menu);
-        PMSIVCategory_PrintSearchInput(vwk->category);
-        PMSIVCategory_StartResultList(vwk->category, searchCount ? TRUE : FALSE);
+    case EASY_CHAT_INPUT_VIEW_CHANGE_MODE_STEP_START_RESULTS:
+        EasyChatInputViewMenu_UpdateSearchButtons(vwk->menu);
+        EasyChatInputViewCategory_PrintSearchInput(vwk->category);
+        EasyChatInputViewCategory_StartResultList(vwk->category, searchCount ? TRUE : FALSE);
         cwk->seq++;
         break;
-    case PMSIV_CHANGE_MODE_STEP_WAIT_RESULTS:
-        if (PMSIVCategory_WaitResultList(vwk->category, searchCount ? TRUE : FALSE)) {
+    case EASY_CHAT_INPUT_VIEW_CHANGE_MODE_STEP_WAIT_RESULTS:
+        if (EasyChatInputViewCategory_WaitResultList(vwk->category, searchCount ? TRUE : FALSE)) {
             cwk->seq++;
         }
         break;
-    case PMSIV_CHANGE_MODE_STEP_END:
-        PMSIView_DeleteCommand(cwk);
+    case EASY_CHAT_INPUT_VIEW_CHANGE_MODE_STEP_END:
+        EasyChatInputView_DeleteCommand(cwk);
         break;
     }
 }
 
-static void PMSIView_CmdRedrawWordWin(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandRedrawWordWindow(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
-    PMSIVWordWin_RedrawWords(vwk->wordWin, PMSInput_GetWordWinTopLine(vwk->mwk));
-    PMSIView_DeleteCommand(cwk);
+    EasyChatInputViewWordWindow_RedrawWords(vwk->wordWindow, EasyChatInput_GetWordWindowTopLine(vwk->mwk));
+    EasyChatInputView_DeleteCommand(cwk);
 }
 
 enum {
-    PMSIV_FLASH_ERASE_STEP_START = 0,
-    PMSIV_FLASH_ERASE_STEP_WAIT = 1,
+    EASY_CHAT_INPUT_VIEW_FLASH_ERASE_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_FLASH_ERASE_STEP_WAIT = 1,
 };
 
-static void PMSIView_CmdFlashSearchErase(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandFlashSearchErase(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
-    case PMSIV_FLASH_ERASE_STEP_START:
-        PMSIVMenu_StartButton(vwk->menu, PMSIV_MENU_ACTION_SEARCH_ERASE);
+    case EASY_CHAT_INPUT_VIEW_FLASH_ERASE_STEP_START:
+        EasyChatInputViewMenu_StartButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_ERASE);
         cwk->seq++;
         break;
-    case PMSIV_FLASH_ERASE_STEP_WAIT:
-        if (PMSIVMenu_WaitButton(vwk->menu, PMSIV_MENU_ACTION_SEARCH_ERASE)) {
+    case EASY_CHAT_INPUT_VIEW_FLASH_ERASE_STEP_WAIT:
+        if (EasyChatInputViewMenu_WaitButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_ERASE)) {
             if (*vwk->keyMode == KEY_MODE_KEY &&
-                PMSInput_GetCategoryCursorPos(vwk->mwk) == PMSIV_CATEGORY_POS_BUTTON_1 &&
-                PMSInput_GetCategoryPosSaved(vwk->mwk) == PMSIV_CATEGORY_POS_BUTTON_1) {
-                PMSIVMenu_SetCursor(vwk->menu, PMSIV_SEARCH_SLOT_ERASE, TRUE);
+                EasyChatInput_GetCategoryCursorPosition(vwk->mwk) == EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BUTTON_1 &&
+                EasyChatInput_GetCategoryPositionSaved(vwk->mwk) == EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BUTTON_1) {
+                EasyChatInputViewMenu_SetCursor(vwk->menu, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE, TRUE);
             } else {
-                PMSIVMenu_SetCursor(vwk->menu, 0, FALSE);
+                EasyChatInputViewMenu_SetCursor(vwk->menu, 0, FALSE);
             }
-            PMSIView_DeleteCommand(cwk);
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
 enum {
-    PMSIV_CATEGORY_DECIDE_STEP_START = 0,
-    PMSIV_CATEGORY_DECIDE_STEP_WAIT = 1,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_DECIDE_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_DECIDE_STEP_WAIT = 1,
 };
 
-static void PMSIView_CmdMoveCategory(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandMoveCategory(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
-    case PMSIV_CATEGORY_DECIDE_STEP_START:
-        PMSIVCategory_StartCursorDecide(vwk->category, PMSInput_GetCategoryCursorPos(vwk->mwk));
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_DECIDE_STEP_START:
+        EasyChatInputViewCategory_StartCursorDecide(vwk->category, EasyChatInput_GetCategoryCursorPosition(vwk->mwk));
         cwk->seq++;
         break;
-    case PMSIV_CATEGORY_DECIDE_STEP_WAIT:
-        if (PMSIVCategory_WaitCursorDecide(vwk->category)) {
-            PMSIView_DeleteCommand(cwk);
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_DECIDE_STEP_WAIT:
+        if (EasyChatInputViewCategory_WaitCursorDecide(vwk->category)) {
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
 enum {
-    PMSIV_WORD_DECIDE_STEP_START = 0,
-    PMSIV_WORD_DECIDE_STEP_WAIT = 1,
+    EASY_CHAT_INPUT_VIEW_WORD_DECIDE_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_WORD_DECIDE_STEP_WAIT = 1,
 };
 
-static void PMSIView_CmdMoveWordWin(TCB *tcb, void *data) {
-    PMSIVCommandWork *cwk = data;
+static void EasyChatInputView_CommandMoveWordWindow(TCB *tcb, void *data) {
+    EasyChatInputViewCommandWork *cwk = data;
     PMSInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
-    case PMSIV_WORD_DECIDE_STEP_START:
-        PMSIVWordWin_StartCursorDecide(vwk->wordWin, PMSInput_GetWordWinCursorPos(vwk->mwk));
+    case EASY_CHAT_INPUT_VIEW_WORD_DECIDE_STEP_START:
+        EasyChatInputViewWordWindow_StartCursorDecide(vwk->wordWindow,
+                                                      EasyChatInput_GetWordWindowCursorPosition(vwk->mwk));
         cwk->seq++;
         break;
-    case PMSIV_WORD_DECIDE_STEP_WAIT:
-        if (PMSIVWordWin_WaitCursorDecide(vwk->wordWin)) {
-            PMSIView_DeleteCommand(cwk);
+    case EASY_CHAT_INPUT_VIEW_WORD_DECIDE_STEP_WAIT:
+        if (EasyChatInputViewWordWindow_WaitCursorDecide(vwk->wordWindow)) {
+            EasyChatInputView_DeleteCommand(cwk);
         }
         break;
     }
 }
 
-u32 PMSIView_GetSentenceEditPosMax(PMSInputView *vwk) {
-    return PMSIVEdit_GetWordCount(vwk->edit);
+u32 EasyChatInputView_GetSentenceEditPositionMax(PMSInputView *vwk) {
+    return EasyChatInputViewEdit_GetWordCount(vwk->edit);
 }
 
-u16 PMSIView_GetSentenceWord(PMSInputView *vwk, u32 index) {
-    return PMSIVEdit_GetWordIndex(vwk->edit, index);
+u16 EasyChatInputView_GetSentenceWord(PMSInputView *vwk, u32 index) {
+    return EasyChatInputViewEdit_GetWordIndex(vwk->edit, index);
 }
 
-void PMSIView_GetSentenceWordArea(PMSInputView *vwk, TouchRect *rect, u8 index) {
-    PMSIVEdit_GetWordArea(vwk->edit, rect, index);
+void EasyChatInputView_GetSentenceWordArea(PMSInputView *vwk, TouchRect *rect, u8 index) {
+    EasyChatInputViewEdit_GetWordArea(vwk->edit, rect, index);
 }
 
-int PMSIView_GetButtonFlashResult(PMSInputView *vwk) {
-    if (PMSIVMenu_IsFlashFinished(vwk->menu, PMSInput_GetButtonCursorPos(vwk->mwk))) {
-        return PMSIV_BUTTON_FLASH_DONE;
+int EasyChatInputView_GetButtonFlashResult(PMSInputView *vwk) {
+    if (EasyChatInputViewMenu_IsFlashFinished(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk))) {
+        return EASY_CHAT_INPUT_VIEW_BUTTON_FLASH_DONE;
     }
-    return PMSIV_BUTTON_FLASH_PENDING;
+    return EASY_CHAT_INPUT_VIEW_BUTTON_FLASH_PENDING;
 }
 
-void PMSIView_SetSentenceArrow(PMSInputView *vwk, u32 which) {
-    PMSIVMenu_SetSentenceArrow(vwk->menu, which);
+void EasyChatInputView_SetSentenceArrow(PMSInputView *vwk, u32 which) {
+    EasyChatInputViewMenu_SetSentenceArrow(vwk->menu, which);
 }
 
-PMSIVMenu *PMSIView_GetMenu(PMSInputView *vwk) {
+PMSIVMenu *EasyChatInputView_GetMenu(PMSInputView *vwk) {
     return vwk->menu;
 }
 
-CellActorUnit *PMSIView_GetActUnit(PMSInputView *vwk) {
+CellActorUnit *EasyChatInputView_GetActorUnit(PMSInputView *vwk) {
     return vwk->actUnit;
 }
 
-Font *PMSIView_GetFont(PMSInputView *vwk) {
+Font *EasyChatInputView_GetFont(PMSInputView *vwk) {
     return vwk->font;
 }
 
-PrintQueue *PMSIView_GetPrintQueue(PMSInputView *vwk) {
+PrintQueue *EasyChatInputView_GetPrintQueue(PMSInputView *vwk) {
     return vwk->printQueue;
 }
 
-void PMSIView_GetObjRes2(PMSInputView *vwk, PMSIVObjRes *res, u32 lcd) {
-    *res = vwk->objRes2[lcd];
+void EasyChatInputView_GetObjResource2(PMSInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd) {
+    *res = vwk->objResource2[lcd];
 }
 
-void PMSIView_GetObjRes(PMSInputView *vwk, PMSIVObjRes *res, u32 lcd, u32 bgPriority) {
+void EasyChatInputView_GetObjResource(PMSInputView *vwk, EasyChatInputViewObjResource *res, u32 lcd, u32 bgPriority) {
     *res = vwk->objRes[lcd];
 }
 
-CellActor *PMSIView_AddActor(PMSInputView *vwk, const PMSIVObjRes *res, u32 x, u32 y, u32 priority, int drawArea) {
+CellActor *EasyChatInputView_AddActor(PMSInputView *vwk, const EasyChatInputViewObjResource *res, u32 x, u32 y,
+                                      u32 priority, int drawArea) {
     ClActorSetup setup;
     CellActor *actor;
     u32 irq;
@@ -1357,33 +1362,33 @@ CellActor *PMSIView_AddActor(PMSInputView *vwk, const PMSIVObjRes *res, u32 x, u
     return actor;
 }
 
-int PMSIView_GetWordWinScrollDir(PMSInputView *vwk, u32 unused, u32 pos) {
-    ClActorPos barPos;
+int EasyChatInputView_GetWordWindowScrollDirection(PMSInputView *vwk, u32 unused, u32 pos) {
+    ClActorPos barPosition;
 
-    if (!PMSIVWordWin_GetScrollBarPos(vwk->wordWin, &barPos)) {
-        return PMSIV_SCROLL_Y_UNAVAILABLE;
+    if (!EasyChatInputViewWordWindow_GetScrollBarPosition(vwk->wordWindow, &barPosition)) {
+        return EASY_CHAT_INPUT_VIEW_SCROLL_Y_UNAVAILABLE;
     }
-    if (pos < barPos.y) {
-        return PMSIV_SCROLL_Y_ABOVE;
+    if (pos < barPosition.y) {
+        return EASY_CHAT_INPUT_VIEW_SCROLL_Y_ABOVE;
     }
-    if (pos > barPos.y) {
-        return PMSIV_SCROLL_Y_BELOW;
+    if (pos > barPosition.y) {
+        return EASY_CHAT_INPUT_VIEW_SCROLL_Y_BELOW;
     }
-    if (pos == barPos.y) {
-        return PMSIV_SCROLL_Y_EQUAL;
+    if (pos == barPosition.y) {
+        return EASY_CHAT_INPUT_VIEW_SCROLL_Y_EQUAL;
     }
-    return PMSIV_SCROLL_Y_UNAVAILABLE;
+    return EASY_CHAT_INPUT_VIEW_SCROLL_Y_UNAVAILABLE;
 }
 
-void PMSIView_SetWordWinScrollBarY(PMSInputView *vwk, u32 y) {
-    PMSIVWordWin_SetScrollBarY(vwk->wordWin, y);
+void EasyChatInputView_SetWordWindowScrollBarY(PMSInputView *vwk, u32 y) {
+    EasyChatInputViewWordWindow_SetScrollBarY(vwk->wordWindow, y);
 }
 
-u32 PMSIView_GetWordWinScrollBarPos(PMSInputView *vwk, u32 count) {
-    return PMSIVWordWin_GetScrollBarLine(vwk->wordWin, count);
+u32 EasyChatInputView_GetWordWindowScrollBarPosition(PMSInputView *vwk, u32 count) {
+    return EasyChatInputViewWordWindow_GetScrollBarLine(vwk->wordWindow, count);
 }
 
-void PMSIView_SetLowerScreen(PMSInputView *vwk, BOOL categories) {
+void EasyChatInputView_SetLowerScreen(PMSInputView *vwk, BOOL categories) {
     u32 fileId, palOffset;
 
     if (categories) {
@@ -1398,13 +1403,13 @@ void PMSIView_SetLowerScreen(PMSInputView *vwk, BOOL categories) {
     vwk->lowerScreenCategories = categories;
 }
 
-static void PMSIView_PrintMessage(PMSIVCommandWork *cwk, u32 msg) {
+static void EasyChatInputView_PrintMessage(EasyChatInputViewCommandWork *cwk, u32 msg) {
     u32 msgIds[] = { 22, 23, 27, 24, 25, 26 };
     MsgData *msgData;
     StrBuf *str;
 
     GFL_BitmapFill(BmpWin_GetBitmap(cwk->vwk->msgWin), 7);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PMSIV_MSG_FILE, HEAPID_PMS_INPUT);
+    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MESSAGE_FILE, HEAPID_PMS_INPUT);
     str = GFL_MsgDataLoadStrbufNew(msgData, msgIds[msg]);
     PrintQueue_PrintColor(cwk->vwk->printQueue, BmpWin_GetBitmap(cwk->vwk->msgWin), 2, 4, str, cwk->vwk->font,
                           PRINT_COLOR(14, 15, 7));
@@ -1413,7 +1418,7 @@ static void PMSIView_PrintMessage(PMSIVCommandWork *cwk, u32 msg) {
     GFL_MsgDataFree(msgData);
 }
 
-static void PMSIView_FlushMessage(PMSInputView *vwk) {
+static void EasyChatInputView_FlushMessage(PMSInputView *vwk) {
     if (vwk->msgPrinting) {
         if (!PrintQueue_IsBitmapPending(vwk->printQueue, BmpWin_GetBitmap(vwk->msgWin))) {
             BmpWin_Transfer(vwk->msgWin);
@@ -1422,30 +1427,30 @@ static void PMSIView_FlushMessage(PMSInputView *vwk) {
     }
 }
 
-void PMSIView_ChangeKTEditArea(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
+void EasyChatInputView_ChangeKTEditArea(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
     if (*vwk->keyMode == KEY_MODE_TOUCH) {
-        PMSIVEdit_VisibleCursor(vwk->edit, FALSE);
-        PMSIVMenu_SetCursor(vwk->menu, PMSInput_GetButtonCursorPos(vwk->mwk), FALSE);
-    } else if (vwk->status == PMSIV_FOCUS_BUTTON) {
-        PMSIVEdit_VisibleCursor(vwk->edit, FALSE);
-        PMSIVMenu_SetCursor(vwk->menu, PMSInput_GetButtonCursorPos(vwk->mwk), TRUE);
+        EasyChatInputViewEdit_VisibleCursor(vwk->edit, FALSE);
+        EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), FALSE);
+    } else if (vwk->status == EASY_CHAT_INPUT_VIEW_FOCUS_BUTTON) {
+        EasyChatInputViewEdit_VisibleCursor(vwk->edit, FALSE);
+        EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), TRUE);
     } else {
-        PMSIVEdit_VisibleCursor(vwk->edit, TRUE);
-        PMSIVMenu_SetCursor(vwk->menu, PMSInput_GetButtonCursorPos(vwk->mwk), FALSE);
+        EasyChatInputViewEdit_VisibleCursor(vwk->edit, TRUE);
+        EasyChatInputViewMenu_SetCursor(vwk->menu, EasyChatInput_GetButtonCursorPosition(vwk->mwk), FALSE);
     }
 }
 
-void PMSIView_ChangeKTCategory(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
-    PMSIVCategory_VisibleCursor(vwk->category, TRUE);
+void EasyChatInputView_ChangeKTCategory(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
+    EasyChatInputViewCategory_VisibleCursor(vwk->category, TRUE);
     if (*vwk->keyMode == KEY_MODE_TOUCH) {
-        if (PMSInput_GetCategoryMode(mwk) == PMSI_CATEGORY_MODE_INITIAL) {
-            PMSIVMenu_SetCursor(vwk->menu, 0, FALSE);
+        if (EasyChatInput_GetCategoryMode(mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+            EasyChatInputViewMenu_SetCursor(vwk->menu, 0, FALSE);
         }
     } else {
-        PMSIVCategory_MoveCursor(vwk->category, PMSInput_GetCategoryCursorPos(vwk->mwk));
+        EasyChatInputViewCategory_MoveCursor(vwk->category, EasyChatInput_GetCategoryCursorPosition(vwk->mwk));
     }
 }
 
-void PMSIView_ChangeKTWordWin(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
-    PMSIVWordWin_VisibleCursor(vwk->wordWin, TRUE);
+void EasyChatInputView_ChangeKTWordWindow(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
+    EasyChatInputViewWordWindow_VisibleCursor(vwk->wordWindow, TRUE);
 }

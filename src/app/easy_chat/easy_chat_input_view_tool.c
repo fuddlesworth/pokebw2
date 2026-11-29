@@ -10,15 +10,16 @@
 // each frame, run by V-blank tasks. The ROM doesn't name this file; pmsiv_tool.c is a guess after its neighbors. The
 // names are ours, guessed
 
-static void PMSIVTool_ScrollTask(TCB *tcb, void *data);
-static void PMSIVTool_BlendTask(TCB *tcb, void *data);
-static void PMSIVTool_BrightTask(TCB *tcb, void *data);
+static void EasyChatInputViewTool_ScrollTask(TCB *tcb, void *data);
+static void EasyChatInputViewTool_BlendTask(TCB *tcb, void *data);
+static void EasyChatInputViewTool_BrightTask(TCB *tcb, void *data);
 
-const ClActorPos PMSIV_CURSOR_HIDE_POS = { 400, 300 };
+const ClActorPos EASY_CHAT_INPUT_VIEW_CURSOR_HIDE_POSITION = { 400, 300 };
 
-void PMSIVTool_SetupScrollWork(PMSIVToolScrollWork *wk, u32 bg, int direction, int vector, int wait) {
+void EasyChatInputViewTool_SetupScrollWork(EasyChatInputViewToolScrollWork *wk, u32 bg, int direction, int vector,
+                                           int wait) {
     wk->bg = bg;
-    if (direction == PMSIV_TOOL_SCROLL_X) {
+    if (direction == EASY_CHAT_INPUT_VIEW_TOOL_SCROLL_X) {
         wk->pos = GFL_BGSysGetBGOffsetX2(bg);
         wk->op = BG_MOVE_SET_X;
     } else {
@@ -38,10 +39,10 @@ enum {
     STEP_DONE,
 };
 
-BOOL PMSIVTool_WaitScroll(PMSIVToolScrollWork *wk) {
+BOOL EasyChatInputViewTool_WaitScroll(EasyChatInputViewToolScrollWork *wk) {
     switch (wk->seq) {
     case STEP_ADD_TASK:
-        wk->tcb = PMSIView_AddVTask(PMSIVTool_ScrollTask, wk, 0);
+        wk->tcb = EasyChatInputView_AddVTask(EasyChatInputViewTool_ScrollTask, wk, 0);
         wk->seq++;
         break;
     case STEP_WAIT_TIMER:
@@ -57,8 +58,8 @@ BOOL PMSIVTool_WaitScroll(PMSIVToolScrollWork *wk) {
     return FALSE;
 }
 
-static void PMSIVTool_ScrollTask(TCB *tcb, void *data) {
-    PMSIVToolScrollWork *wk = data;
+static void EasyChatInputViewTool_ScrollTask(TCB *tcb, void *data) {
+    EasyChatInputViewToolScrollWork *wk = data;
 
     if (wk->timer) {
         wk->pos += wk->step;
@@ -69,7 +70,8 @@ static void PMSIVTool_ScrollTask(TCB *tcb, void *data) {
     }
 }
 
-void PMSIVTool_SetupBlendWork(PMSIVToolBlendWork *wk, int plane1, int plane2, int start, int end, int wait) {
+void EasyChatInputViewTool_SetupBlendWork(EasyChatInputViewToolBlendWork *wk, int plane1, int plane2, int start,
+                                          int end, int wait) {
     wk->plane1 = plane1;
     wk->plane2 = plane2;
     wk->wait = wait;
@@ -77,10 +79,10 @@ void PMSIVTool_SetupBlendWork(PMSIVToolBlendWork *wk, int plane1, int plane2, in
     wk->evStep = (end - start) / wait;
     wk->evEnd = end;
     wk->seq = 0;
-    wk->tcb = PMSIView_AddVTask(PMSIVTool_BlendTask, wk, 0);
+    wk->tcb = EasyChatInputView_AddVTask(EasyChatInputViewTool_BlendTask, wk, 0);
 }
 
-BOOL PMSIVTool_WaitBlend(PMSIVToolBlendWork *wk) {
+BOOL EasyChatInputViewTool_WaitBlend(EasyChatInputViewToolBlendWork *wk) {
     if (wk->seq == 0) {
         if (wk->wait == 0) {
             GFL_TCBRemove(wk->tcb);
@@ -93,8 +95,8 @@ BOOL PMSIVTool_WaitBlend(PMSIVToolBlendWork *wk) {
     return FALSE;
 }
 
-static void PMSIVTool_BlendTask(TCB *tcb, void *data) {
-    PMSIVToolBlendWork *wk = data;
+static void EasyChatInputViewTool_BlendTask(TCB *tcb, void *data) {
+    EasyChatInputViewToolBlendWork *wk = data;
     int ev;
 
     if (wk->wait) {
@@ -110,7 +112,8 @@ static void PMSIVTool_BlendTask(TCB *tcb, void *data) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, wk->plane1, wk->plane2, ev, 16 - ev);
 }
 
-void PMSIVTool_SetupBrightWork(PMSIVToolBlendWork *wk, int plane, int start, int end, int wait) {
+void EasyChatInputViewTool_SetupBrightWork(EasyChatInputViewToolBlendWork *wk, int plane, int start, int end,
+                                           int wait) {
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, plane, start);
     wk->plane1 = plane;
     wk->wait = wait;
@@ -118,10 +121,10 @@ void PMSIVTool_SetupBrightWork(PMSIVToolBlendWork *wk, int plane, int start, int
     wk->evEnd = end << FX32_SHIFT;
     wk->evStep = (wk->evEnd - wk->ev) / wait;
     wk->seq = 0;
-    wk->tcb = PMSIView_AddVTask(PMSIVTool_BrightTask, wk, 0);
+    wk->tcb = EasyChatInputView_AddVTask(EasyChatInputViewTool_BrightTask, wk, 0);
 }
 
-BOOL PMSIVTool_WaitBright(PMSIVToolBlendWork *wk) {
+BOOL EasyChatInputViewTool_WaitBright(EasyChatInputViewToolBlendWork *wk) {
     if (wk->seq == 0) {
         if (wk->wait == 0) {
             GFL_TCBRemove(wk->tcb);
@@ -134,8 +137,8 @@ BOOL PMSIVTool_WaitBright(PMSIVToolBlendWork *wk) {
     return FALSE;
 }
 
-static void PMSIVTool_BrightTask(TCB *tcb, void *data) {
-    PMSIVToolBlendWork *wk = data;
+static void EasyChatInputViewTool_BrightTask(TCB *tcb, void *data) {
+    EasyChatInputViewToolBlendWork *wk = data;
     int brightness;
 
     if (wk->wait) {

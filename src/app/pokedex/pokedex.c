@@ -95,7 +95,7 @@ typedef struct {
     void *subParam;
 } PokedexWork;
 
-typedef u32 (*PokedexStateFunc)(PokedexWork *work);
+typedef u32 (*PokedexStateFunction)(PokedexWork *work);
 
 static BOOL Pokedex_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL Pokedex_Main(GameProc *proc, u32 *state, void *param, void *work);
@@ -119,7 +119,7 @@ static u32 Pokedex_StateAfterAwards(PokedexWork *work);
 
 const GameProcFunctions POKEDEX_PROC_FUNCTIONS = { Pokedex_Init, Pokedex_Main, Pokedex_Exit };
 
-static const PokedexStateFunc sPokedexStates[STATE_EXIT] = {
+static const PokedexStateFunction sPokedexStates[STATE_EXIT] = {
     Pokedex_StateWaitProc,    Pokedex_StateOpen,    Pokedex_StateAfterOpen,    Pokedex_StateList,
     Pokedex_StateAfterList,   Pokedex_StateDetail,  Pokedex_StateAfterDetail,  Pokedex_StateSearch,
     Pokedex_StateAfterSearch, Pokedex_StateHabitat, Pokedex_StateAfterHabitat, Pokedex_StateAwards,

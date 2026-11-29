@@ -20,7 +20,7 @@
 // blending and palette fades of the pages, and the backgrounds that the pages load
 
 static void PokedexDetailBlend_Apply(u32 screen, PokedexDetailBlend *blend);
-static void PokedexDetailPalFade_Start(PokedexDetailPalFade *fade, s8 wait, u8 start, u8 end);
+static void PokedexDetailPaletteFade_Start(PokedexDetailPaletteFade *fade, s8 wait, u8 start, u8 end);
 
 // The pages' backgrounds, in the Pokédex's graphics archive, for the main and sub screens
 typedef struct {
@@ -111,7 +111,7 @@ void PokedexDetailCommon_GoNext(PokedexDetailCommon *common) {
     } while (*common->index != start && !PokeDex_IsSeen(pokedex, common->list[*common->index]));
 }
 
-void PokedexDetailCommon_GoPrev(PokedexDetailCommon *common) {
+void PokedexDetailCommon_GoPrevious(PokedexDetailCommon *common) {
     u16 start = *common->index;
     PokeDexSave *pokedex = GameData_GetPokedex(common->gameData);
 
@@ -209,9 +209,9 @@ static void PokedexDetailBlend_Apply(u32 screen, PokedexDetailBlend *blend) {
     }
 }
 
-PokedexDetailPalFade *PokedexDetailPalFade_CreateEx(HeapID heapId, u16 buffers) {
-    PokedexDetailPalFade *fade =
-        GFL_HeapAllocate(heapId, sizeof(PokedexDetailPalFade), TRUE, "zukan_detail_common.c", 485);
+PokedexDetailPaletteFade *PokedexDetailPaletteFade_CreateEx(HeapID heapId, u16 buffers) {
+    PokedexDetailPaletteFade *fade =
+        GFL_HeapAllocate(heapId, sizeof(PokedexDetailPaletteFade), TRUE, "zukan_detail_common.c", 485);
     fade->tcbBuffer = GFL_HeapAllocate(heapId, GFL_TCBMgrCalcAllocSize(2), TRUE, "zukan_detail_common.c", 488);
     fade->tcbMgr = GFL_TCBMgrCreate(2, fade->tcbBuffer);
     fade->palette = PaletteFade_Create(heapId);
@@ -233,12 +233,13 @@ PokedexDetailPalFade *PokedexDetailPalFade_CreateEx(HeapID heapId, u16 buffers) 
     return fade;
 }
 
-PokedexDetailPalFade *PokedexDetailPalFade_Create(HeapID heapId) {
-    return PokedexDetailPalFade_CreateEx(heapId, POKEDEX_DETAIL_PALFADE_MAIN_BG | POKEDEX_DETAIL_PALFADE_SUB_BG |
-                                                     POKEDEX_DETAIL_PALFADE_MAIN_OBJ | POKEDEX_DETAIL_PALFADE_SUB_OBJ);
+PokedexDetailPaletteFade *PokedexDetailPaletteFade_Create(HeapID heapId) {
+    return PokedexDetailPaletteFade_CreateEx(heapId, POKEDEX_DETAIL_PALFADE_MAIN_BG | POKEDEX_DETAIL_PALFADE_SUB_BG |
+                                                         POKEDEX_DETAIL_PALFADE_MAIN_OBJ |
+                                                         POKEDEX_DETAIL_PALFADE_SUB_OBJ);
 }
 
-void PokedexDetailPalFade_Free(PokedexDetailPalFade *fade) {
+void PokedexDetailPaletteFade_Free(PokedexDetailPaletteFade *fade) {
     if (fade->buffers & POKEDEX_DETAIL_PALFADE_SUB_OBJ) {
         PaletteFade_FreeBuffer(fade->palette, 3);
     }
@@ -257,7 +258,7 @@ void PokedexDetailPalFade_Free(PokedexDetailPalFade *fade) {
     GFL_HeapFree(fade);
 }
 
-void PokedexDetailPalFade_Update(PokedexDetailPalFade *fade) {
+void PokedexDetailPaletteFade_Update(PokedexDetailPaletteFade *fade) {
     GFL_TCBMgrUpdate(fade->tcbMgr);
     switch (fade->state) {
     case POKEDEX_DETAIL_PALFADE_SHOWN:
@@ -276,44 +277,44 @@ void PokedexDetailPalFade_Update(PokedexDetailPalFade *fade) {
     }
 }
 
-void PokedexDetailPalFade_VBlank(PokedexDetailPalFade *fade) {
+void PokedexDetailPaletteFade_VBlank(PokedexDetailPaletteFade *fade) {
     PaletteFade_Transfer(fade->palette);
 }
 
-BOOL PokedexDetailPalFade_IsFading(PokedexDetailPalFade *fade) {
+BOOL PokedexDetailPaletteFade_IsFading(PokedexDetailPaletteFade *fade) {
     if (fade->state == POKEDEX_DETAIL_PALFADE_FADING_IN || fade->state == POKEDEX_DETAIL_PALFADE_FADING_OUT) {
         return TRUE;
     }
     return FALSE;
 }
 
-void PokedexDetailPalFade_StartIn(PokedexDetailPalFade *fade) {
-    if (!PokedexDetailPalFade_IsFading(fade)) {
-        PokedexDetailPalFade_Start(fade, -1, 16, 0);
+void PokedexDetailPaletteFade_StartIn(PokedexDetailPaletteFade *fade) {
+    if (!PokedexDetailPaletteFade_IsFading(fade)) {
+        PokedexDetailPaletteFade_Start(fade, -1, 16, 0);
         fade->state = POKEDEX_DETAIL_PALFADE_FADING_IN;
     }
 }
 
-void PokedexDetailPalFade_StartOut(PokedexDetailPalFade *fade) {
-    if (!PokedexDetailPalFade_IsFading(fade)) {
-        PokedexDetailPalFade_Start(fade, -1, 0, 16);
+void PokedexDetailPaletteFade_StartOut(PokedexDetailPaletteFade *fade) {
+    if (!PokedexDetailPaletteFade_IsFading(fade)) {
+        PokedexDetailPaletteFade_Start(fade, -1, 0, 16);
         fade->state = POKEDEX_DETAIL_PALFADE_FADING_OUT;
     }
 }
 
-void PokedexDetailPalFade_SetHidden(PokedexDetailPalFade *fade) {
-    if (!PokedexDetailPalFade_IsFading(fade)) {
-        PokedexDetailPalFade_Start(fade, 0, 16, 16);
+void PokedexDetailPaletteFade_SetHidden(PokedexDetailPaletteFade *fade) {
+    if (!PokedexDetailPaletteFade_IsFading(fade)) {
+        PokedexDetailPaletteFade_Start(fade, 0, 16, 16);
         fade->state = POKEDEX_DETAIL_PALFADE_HIDDEN;
     }
 }
 
-void PokedexDetailPalFade_LoadPalette(PokedexDetailPalFade *fade, ArcTool *arc, u32 fileId, HeapID heapId, u32 buffer,
-                                      u32 size, u16 offset, u16 srcOffset) {
+void PokedexDetailPaletteFade_LoadPalette(PokedexDetailPaletteFade *fade, ArcTool *arc, u32 fileId, HeapID heapId,
+                                          u32 buffer, u32 size, u16 offset, u16 srcOffset) {
     PaletteFade_LoadArcNCLREx(fade->palette, arc, fileId, heapId, buffer, size, offset, srcOffset);
 }
 
-void PokedexDetailPalFade_ReadPalettes(PokedexDetailPalFade *fade) {
+void PokedexDetailPaletteFade_ReadPalettes(PokedexDetailPaletteFade *fade) {
     if (fade->buffers & POKEDEX_DETAIL_PALFADE_MAIN_BG) {
         PaletteFade_LoadFromVRAM(fade->palette, 0, 0, 0x1a0);
     }
@@ -328,7 +329,7 @@ void PokedexDetailPalFade_ReadPalettes(PokedexDetailPalFade *fade) {
     }
 }
 
-static void PokedexDetailPalFade_Start(PokedexDetailPalFade *fade, s8 wait, u8 start, u8 end) {
+static void PokedexDetailPaletteFade_Start(PokedexDetailPaletteFade *fade, s8 wait, u8 start, u8 end) {
     if (fade->buffers & POKEDEX_DETAIL_PALFADE_MAIN_BG) {
         PaletteFade_StartFade(fade->palette, POKEDEX_DETAIL_PALFADE_MAIN_BG, 0x1fff, wait, start, end, 0, fade->tcbMgr);
     }

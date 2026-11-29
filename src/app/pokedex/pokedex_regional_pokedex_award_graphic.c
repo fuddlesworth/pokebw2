@@ -23,16 +23,16 @@ typedef struct {
 
 typedef struct {
     CellActorUnit *unit;
-} RegionalPokedexAwardClAct;
+} RegionalPokedexAwardCellActor;
 
 typedef struct {
     G3DCamera *camera;
-} RegionalPokedexAwardG3dSys;
+} RegionalPokedexAwardG3dSystem;
 
 struct RegionalPokedexAwardGraphic {
     RegionalPokedexAwardBG bg;
-    RegionalPokedexAwardClAct cellActor;
-    RegionalPokedexAwardG3dSys g3d;
+    RegionalPokedexAwardCellActor cellActor;
+    RegionalPokedexAwardG3dSystem g3d;
     TCB *vblankTask;
 };
 
@@ -48,22 +48,21 @@ static void RegionalPokedexAwardBG_Init(RegionalPokedexAwardBG *bg, HeapID heapI
 static void RegionalPokedexAwardBG_Free(RegionalPokedexAwardBG *bg);
 static void RegionalPokedexAwardBG_Update(RegionalPokedexAwardBG *bg);
 static void RegionalPokedexAwardBG_VBlank(RegionalPokedexAwardBG *bg);
-static void RegionalPokedexAwardClAct_Init(RegionalPokedexAwardClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                           HeapID heapId);
-static void RegionalPokedexAwardClAct_Free(RegionalPokedexAwardClAct *cellActor);
-static void RegionalPokedexAwardClAct_Update(RegionalPokedexAwardClAct *cellActor);
-static void RegionalPokedexAwardClAct_VBlank(RegionalPokedexAwardClAct *cellActor);
-static CellActorUnit *RegionalPokedexAwardClAct_GetUnit(RegionalPokedexAwardClAct *cellActor);
-static void RegionalPokedexAwardG3dSys_Init(RegionalPokedexAwardG3dSys *g3d, HeapID heapId);
-static void RegionalPokedexAwardG3dSys_Free(RegionalPokedexAwardG3dSys *g3d);
+static void RegionalPokedexAwardCellActor_Init(RegionalPokedexAwardCellActor *cellActor,
+                                               const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void RegionalPokedexAwardCellActor_Free(RegionalPokedexAwardCellActor *cellActor);
+static void RegionalPokedexAwardCellActor_Update(RegionalPokedexAwardCellActor *cellActor);
+static void RegionalPokedexAwardCellActor_VBlank(RegionalPokedexAwardCellActor *cellActor);
+static CellActorUnit *RegionalPokedexAwardCellActor_GetUnit(RegionalPokedexAwardCellActor *cellActor);
+static void RegionalPokedexAwardG3dSystem_Init(RegionalPokedexAwardG3dSystem *g3d, HeapID heapId);
+static void RegionalPokedexAwardG3dSystem_Free(RegionalPokedexAwardG3dSystem *g3d);
 
 static const VecFx32 sRegionalPokedexAwardCameraUpVector = { 0, FX32_CONST(2.6), 0 };
 static const VecFx32 sRegionalPokedexAwardCameraPosition = { FX32_CONST(6.7), FX32_CONST(6.7), FX32_CONST(17.3) };
 static const VecFx32 sRegionalPokedexAwardCameraTarget = { 0, FX32_ONE, 0 };
 
-static const ClActSysSetup sRegionalPokedexAwardClActSetup = {
-    0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16
-};
+static const ClActSysSetup sRegionalPokedexAwardCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                   0, 32, 32, 32,  32, 16,  16 };
 static const BGSysLCDConfig sRegionalPokedexAwardLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
                                                                GX_BG0_AS_3D };
 
@@ -130,16 +129,16 @@ RegionalPokedexAwardGraphic *RegionalPokedexAwardGraphic_Create(u32 layout, Heap
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     RegionalPokedexAwardBG_Init(&graphic->bg, heapId);
-    RegionalPokedexAwardClAct_Init(&graphic->cellActor, &sRegionalPokedexAwardVRAMConfig, heapId);
-    RegionalPokedexAwardG3dSys_Init(&graphic->g3d, heapId);
+    RegionalPokedexAwardCellActor_Init(&graphic->cellActor, &sRegionalPokedexAwardVRAMConfig, heapId);
+    RegionalPokedexAwardG3dSystem_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(RegionalPokedexAwardGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void RegionalPokedexAwardGraphic_Free(RegionalPokedexAwardGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    RegionalPokedexAwardG3dSys_Free(&graphic->g3d);
-    RegionalPokedexAwardClAct_Free(&graphic->cellActor);
+    RegionalPokedexAwardG3dSystem_Free(&graphic->g3d);
+    RegionalPokedexAwardCellActor_Free(&graphic->cellActor);
     RegionalPokedexAwardBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -151,19 +150,19 @@ void RegionalPokedexAwardGraphic_Free(RegionalPokedexAwardGraphic *graphic) {
 }
 
 void RegionalPokedexAwardGraphic_Update(RegionalPokedexAwardGraphic *graphic) {
-    RegionalPokedexAwardClAct_Update(&graphic->cellActor);
+    RegionalPokedexAwardCellActor_Update(&graphic->cellActor);
     RegionalPokedexAwardBG_Update(&graphic->bg);
 }
 
-CellActorUnit *RegionalPokedexAwardGraphic_GetClActUnit(RegionalPokedexAwardGraphic *graphic) {
-    return RegionalPokedexAwardClAct_GetUnit(&graphic->cellActor);
+CellActorUnit *RegionalPokedexAwardGraphic_GetCellActorUnit(RegionalPokedexAwardGraphic *graphic) {
+    return RegionalPokedexAwardCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void RegionalPokedexAwardGraphic_VBlank(TCB *tcb, void *data) {
     RegionalPokedexAwardGraphic *graphic = data;
 
     RegionalPokedexAwardBG_VBlank(&graphic->bg);
-    RegionalPokedexAwardClAct_VBlank(&graphic->cellActor);
+    RegionalPokedexAwardCellActor_VBlank(&graphic->cellActor);
 }
 
 static void RegionalPokedexAwardBG_Init(RegionalPokedexAwardBG *bg, HeapID heapId) {
@@ -199,35 +198,35 @@ static void RegionalPokedexAwardBG_VBlank(RegionalPokedexAwardBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void RegionalPokedexAwardClAct_Init(RegionalPokedexAwardClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                           HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(RegionalPokedexAwardClAct));
-    ClActSys_Create(&sRegionalPokedexAwardClActSetup, vramConfig, heapId);
+static void RegionalPokedexAwardCellActor_Init(RegionalPokedexAwardCellActor *cellActor,
+                                               const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(RegionalPokedexAwardCellActor));
+    ClActSys_Create(&sRegionalPokedexAwardCellActorSetup, vramConfig, heapId);
     cellActor->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void RegionalPokedexAwardClAct_Free(RegionalPokedexAwardClAct *cellActor) {
+static void RegionalPokedexAwardCellActor_Free(RegionalPokedexAwardCellActor *cellActor) {
     ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(RegionalPokedexAwardClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(RegionalPokedexAwardCellActor));
 }
 
-static void RegionalPokedexAwardClAct_Update(RegionalPokedexAwardClAct *cellActor) {
+static void RegionalPokedexAwardCellActor_Update(RegionalPokedexAwardCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void RegionalPokedexAwardClAct_VBlank(RegionalPokedexAwardClAct *cellActor) {
+static void RegionalPokedexAwardCellActor_VBlank(RegionalPokedexAwardCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *RegionalPokedexAwardClAct_GetUnit(RegionalPokedexAwardClAct *cellActor) {
+static CellActorUnit *RegionalPokedexAwardCellActor_GetUnit(RegionalPokedexAwardCellActor *cellActor) {
     return cellActor->unit;
 }
 
-static void RegionalPokedexAwardG3dSys_Init(RegionalPokedexAwardG3dSys *g3d, HeapID heapId) {
+static void RegionalPokedexAwardG3dSystem_Init(RegionalPokedexAwardG3dSystem *g3d, HeapID heapId) {
     GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, RegionalPokedexAwardGraphic_G3DInit);
     // A 40 degree field of view
     g3d->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)),
@@ -236,7 +235,7 @@ static void RegionalPokedexAwardG3dSys_Init(RegionalPokedexAwardG3dSys *g3d, Hea
                                       &sRegionalPokedexAwardCameraTarget, heapId);
 }
 
-static void RegionalPokedexAwardG3dSys_Free(RegionalPokedexAwardG3dSys *g3d) {
+static void RegionalPokedexAwardG3dSystem_Free(RegionalPokedexAwardG3dSystem *g3d) {
     GFL_G3DCameraFree(g3d->camera);
     GFL_G3DSysFree();
 }

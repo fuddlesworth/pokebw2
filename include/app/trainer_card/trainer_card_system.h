@@ -76,12 +76,12 @@ typedef struct {
     u16 battleTestHighScore;
     // The Battle Test rank
     u16 battleTestRank;
-    // Which of the back's rows show (TrCardBmp_InitRows): the C-Gear's two when it is on, and the others once the
+    // Which of the back's rows show (TrainerCardBmp_InitRows): the C-Gear's two when it is on, and the others once the
     // player has something to show there
     u32 cgearOn : 1;
     u32 showPassPowers : 1;
     u32 showMusicals : 1;
-    u32 showPalPark : 1;
+    u32 showPalettePark : 1;
     u32 showBattleTest : 1;
     u32 padding68_5 : 27;
     // The phrase the player greets with, which is also the C-Gear's
@@ -131,16 +131,16 @@ typedef struct {
 // What the trainer card's screens ask for next: the end, the greeting's phrase select, overlay 186's badges, back to
 // the card, or the medals
 enum {
-    TRCARD_NEXT_END,
-    TRCARD_NEXT_GREETING,
-    TRCARD_NEXT_BADGES,
-    TRCARD_NEXT_CARD,
-    TRCARD_NEXT_MEDALS,
+    TRAINER_CARD_NEXT_END,
+    TRAINER_CARD_NEXT_GREETING,
+    TRAINER_CARD_NEXT_BADGES,
+    TRAINER_CARD_NEXT_CARD,
+    TRAINER_CARD_NEXT_MEDALS,
 };
 
 // What the trainer card starts on: the card as it was last left, its front, its back, or the badges
 enum {
-    TRCARD_START_DEFAULT,
+    TRAINER_CARD_START_DEFAULT,
     TRCARD_START_FRONT,
     TRCARD_START_BACK,
     TRCARD_START_BADGES,

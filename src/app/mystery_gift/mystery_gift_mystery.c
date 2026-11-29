@@ -163,27 +163,27 @@ enum {
 };
 
 enum {
-    ALBUM_SEQ_STATE_FADE_OUT = 0,
-    ALBUM_SEQ_STATE_CREATE_VIEW = 1,
-    ALBUM_SEQ_STATE_FADE_IN = 2,
-    ALBUM_SEQ_STATE_RUN_VIEW = 3,
-    ALBUM_SEQ_STATE_FADE_OUT_VIEW = 4,
-    ALBUM_SEQ_STATE_RESTORE_MENU = 5,
-    ALBUM_SEQ_STATE_FADE_IN_MENU = 6,
-    ALBUM_SEQ_STATE_RETURN_TOP = 7,
-    ALBUM_SEQ_STATE_WAIT_FADE = 8,
+    ALBUM_SEQUENCE_STATE_FADE_OUT = 0,
+    ALBUM_SEQUENCE_STATE_CREATE_VIEW = 1,
+    ALBUM_SEQUENCE_STATE_FADE_IN = 2,
+    ALBUM_SEQUENCE_STATE_RUN_VIEW = 3,
+    ALBUM_SEQUENCE_STATE_FADE_OUT_VIEW = 4,
+    ALBUM_SEQUENCE_STATE_RESTORE_MENU = 5,
+    ALBUM_SEQUENCE_STATE_FADE_IN_MENU = 6,
+    ALBUM_SEQUENCE_STATE_RETURN_TOP = 7,
+    ALBUM_SEQUENCE_STATE_WAIT_FADE = 8,
 };
 
 enum {
-    FULL_ALBUM_SEQ_STATE_FADE_OUT = 0,
-    FULL_ALBUM_SEQ_STATE_CREATE_VIEW = 1,
-    FULL_ALBUM_SEQ_STATE_FADE_IN = 2,
-    FULL_ALBUM_SEQ_STATE_RUN_VIEW = 3,
-    FULL_ALBUM_SEQ_STATE_FADE_OUT_VIEW = 4,
-    FULL_ALBUM_SEQ_STATE_RESTORE_MENU = 5,
-    FULL_ALBUM_SEQ_STATE_FADE_IN_MENU = 6,
-    FULL_ALBUM_SEQ_STATE_RESUME_RECEIVE = 7,
-    FULL_ALBUM_SEQ_STATE_WAIT_FADE = 8,
+    FULL_ALBUM_SEQUENCE_STATE_FADE_OUT = 0,
+    FULL_ALBUM_SEQUENCE_STATE_CREATE_VIEW = 1,
+    FULL_ALBUM_SEQUENCE_STATE_FADE_IN = 2,
+    FULL_ALBUM_SEQUENCE_STATE_RUN_VIEW = 3,
+    FULL_ALBUM_SEQUENCE_STATE_FADE_OUT_VIEW = 4,
+    FULL_ALBUM_SEQUENCE_STATE_RESTORE_MENU = 5,
+    FULL_ALBUM_SEQUENCE_STATE_FADE_IN_MENU = 6,
+    FULL_ALBUM_SEQUENCE_STATE_RESUME_RECEIVE = 7,
+    FULL_ALBUM_SEQUENCE_STATE_WAIT_FADE = 8,
 };
 
 enum {
@@ -358,21 +358,21 @@ typedef struct {
     BmpOamSys *bmpOam;
     MysteryOamText *text;
     const MysteryActors *actors;
-} MysteryOamMsg;
+} MysteryOamMessage;
 
 typedef struct {
     MysteryAlbum *album;
-    MysteryCardRes *cardRes;
+    MysteryCardRes *cardResource;
     MysteryCardView *cardView;
     MysteryEffect effect;
     MysteryBgScroll scroll;
     MysteryYesNo *yesNo;
-    MysteryOamMsg oamMsg;
+    MysteryOamMessage oamMessage;
     MysteryList *list;
     u32 listCursors[4];
     MysteryMsgWin *msgWin;
     MysteryTextWin *unk288;
-    MysteryTextWin *cardWin;
+    MysteryTextWin *cardWindow;
     MysterySeq *seq;
     MysteryActors actors;
     MysteryBg bg;
@@ -405,32 +405,32 @@ static void MysteryActors_Exit(MysteryActors *actors);
 static CellActor *MysteryActors_GetActor(const MysteryActors *actors, u32 index);
 static void MysteryActors_LoadPalette(MysteryActors *actors, HeapID heapId);
 static void MysteryActors_Update(MysteryActors *actors);
-static void MysteryActors_ResetPalAnim(MysteryActors *actors);
+static void MysteryActors_ResetPaletteAnim(MysteryActors *actors);
 static void MysteryParticle_Init(MysteryParticle *particle, HeapID heapId);
 static void MysteryParticle_Exit(MysteryParticle *particle);
 static void MysteryParticle_Load(MysteryParticle *particle, u32 arcId, u32 fileId, HeapID heapId);
 static void MysteryParticle_Emit(MysteryParticle *particle, int emitter);
 static BOOL MysteryParticle_IsActive(MysteryParticle *particle);
-static void MysterySeq_Start(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_FadeIn(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_FadeOut(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_About(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_Received(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_Album(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_AlbumFull(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_WifiLogin(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_Exit(MysterySeq *seq, u32 *state, void *work);
-static void MysterySeq_WirelessOff(MysterySeq *seq, u32 *state, void *work);
-static void Mystery_CreateYesNo(MysteryWork *wk, u32 unused, HeapID heapId);
-static void Mystery_DeleteYesNo(MysteryWork *wk);
+static void MysterySequence_Start(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_FadeIn(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_FadeOut(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_About(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_Album(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_AlbumFull(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_Exit(MysterySeq *seq, u32 *state, void *work);
+static void MysterySequence_WirelessOff(MysterySeq *seq, u32 *state, void *work);
+static void Mystery_CreateYesNumber(MysteryWork *wk, u32 unused, HeapID heapId);
+static void Mystery_DeleteYesNumber(MysteryWork *wk);
 static void Mystery_CreateList(MysteryWork *wk, u32 type, HeapID heapId);
 static void Mystery_DeleteList(MysteryWork *wk);
 static u32 Mystery_UpdateList(MysteryWork *wk);
 static void Mystery_OnListMove(void *work);
-static void Mystery_CreateCardWin(MysteryWork *wk, HeapID heapId);
-static void Mystery_DeleteCardWin(MysteryWork *wk);
+static void Mystery_CreateCardWindow(MysteryWork *wk, HeapID heapId);
+static void Mystery_DeleteCardWindow(MysteryWork *wk);
 static void MysteryEffect_Init(MysteryEffect *effect, CellActorUnit *unit, const MysteryGiftRecvData *recv,
                                GameData *gameData, MysteryActors *actors, MysteryBg *bg, MysteryBgScroll *scroll,
                                HeapID heapId);
@@ -448,15 +448,15 @@ static void MysteryBgScroll_SetSpeed(MysteryBgScroll *scroll, u32 mode);
 static void MysteryBgScroll_SetEnabled(MysteryBgScroll *scroll, BOOL enabled);
 static void MysteryBgScroll_Slow(MysteryBgScroll *scroll);
 static void MysteryBgScroll_Fast(MysteryBgScroll *scroll);
-static void MysteryOamMsg_Init(MysteryOamMsg *msg, const MysteryActors *actors, CellActorUnit *unit, PrintQueue *queue,
-                               MsgData *msgData, u32 msgId, Font *font, HeapID heapId);
-static void MysteryOamMsg_Exit(MysteryOamMsg *msg);
-static BOOL MysteryOamMsg_Update(MysteryOamMsg *msg);
+static void MysteryOamMessage_Init(MysteryOamMessage *msg, const MysteryActors *actors, CellActorUnit *unit,
+                                   PrintQueue *queue, MsgData *msgData, u32 msgId, Font *font, HeapID heapId);
+static void MysteryOamMessage_Exit(MysteryOamMessage *msg);
+static BOOL MysteryOamMessage_Update(MysteryOamMessage *msg);
 static u32 Mystery_GetSpriteBottom(BoxPkm *pkm, HeapID heapId);
 static BOOL Mystery_IsRecvDataValid(const MysteryGiftRecvData *recv, u32 errors);
 
 // The BG palettes of the main and of the sub screen. No code loads from it: its reads have constant indices
-static const u8 sBgPalTypes[2] = { PALTYPE_MAIN_BG, PALTYPE_SUB_BG };
+static const u8 sBgPaletteTypes[2] = { PALTYPE_MAIN_BG, PALTYPE_SUB_BG };
 
 // The palette of the stars and the effect for each kind of gift
 static const u16 sKindPalettes[7] = { 0, 1, 2, 6, 6, 3, 0 };
@@ -479,15 +479,15 @@ static BOOL MysteryProc_Init(GameProc *proc, u32 *state, void *param, void *work
     wk->giftSave = mysteryGiftBlock(GameData_GetSaveControl(wk->gameData), 1, HEAPID_MYSTERY);
     wk->graphic = MysteryGraphic_Create(1, HEAPID_MYSTERY);
     MysteryBg_Init(&wk->bg, HEAPID_MYSTERY);
-    MysteryActors_Init(&wk->actors, MysteryGraphic_GetClactUnit(wk->graphic), HEAPID_MYSTERY);
+    MysteryActors_Init(&wk->actors, MysteryGraphic_GetCellActorUnit(wk->graphic), HEAPID_MYSTERY);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_MYSTERY);
     wk->queue = PrintQueue_CreateDefault(HEAPID_MYSTERY);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MYSTERY_GIFT, HEAPID_MYSTERY);
     wk->scriptMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_MYSTERY);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MYSTERY);
-    wk->seq = MysterySeq_Create(wk, MysterySeq_Start, HEAPID_MYSTERY);
-    wk->msgWin = MysteryMsgWin_Create(1, 15, wk->queue, wk->font, HEAPID_MYSTERY);
-    MysteryMsgWin_DrawFrame(wk->msgWin, 10, 14);
+    wk->seq = MysterySequence_Create(wk, MysterySequence_Start, HEAPID_MYSTERY);
+    wk->msgWin = MysteryMessageWindow_Create(1, 15, wk->queue, wk->font, HEAPID_MYSTERY);
+    MysteryMessageWindow_DrawFrame(wk->msgWin, 10, 14);
     wk->net = MysteryNet_Create(GameData_GetSaveControl(wk->gameData), HEAPID_MYSTERY);
     MysteryBgScroll_Init(&wk->scroll, &wk->actors, HEAPID_MYSTERY);
     MysteryBgScroll_SetSpeed(&wk->scroll, MYSTERY_SCROLL_SLOW);
@@ -502,9 +502,9 @@ static BOOL MysteryProc_Exit(GameProc *proc, u32 *state, void *param, void *work
     MysteryBgScroll_Exit(&wk->scroll);
     MysteryNet_Delete(wk->net);
     if (wk->msgWin != NULL) {
-        MysteryMsgWin_Delete(wk->msgWin);
+        MysteryMessageWindow_Delete(wk->msgWin);
     }
-    MysterySeq_Delete(wk->seq);
+    MysterySequence_Delete(wk->seq);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_MsgDataFree(wk->scriptMsgData);
     GFL_MsgDataFree(wk->msgData);
@@ -527,7 +527,7 @@ static BOOL MysteryProc_Main(GameProc *proc, u32 *state, void *param, void *work
     MysteryWork *wk = work;
 
     MysteryNet_Main(wk->net);
-    MysterySeq_Main(wk->seq);
+    MysterySequence_Main(wk->seq);
     if (wk->graphic != NULL) {
         MysteryGraphic_Update(wk->graphic);
         MysteryGraphic_BeginFrame3D(wk->graphic);
@@ -536,18 +536,18 @@ static BOOL MysteryProc_Main(GameProc *proc, u32 *state, void *param, void *work
     MysteryBgScroll_Main(&wk->scroll);
     PrintQueue_Main(wk->queue);
     if (wk->msgWin != NULL) {
-        MysteryMsgWin_Update(wk->msgWin);
+        MysteryMessageWindow_Update(wk->msgWin);
     }
-    if (wk->cardWin != NULL) {
-        MysteryTextWin_Update(wk->cardWin);
+    if (wk->cardWindow != NULL) {
+        MysteryTextWindow_Update(wk->cardWindow);
     }
     if (wk->unk288 != NULL) {
-        MysteryTextWin_Update(wk->unk288);
+        MysteryTextWindow_Update(wk->unk288);
     }
     if (wk->list != NULL) {
         MysteryList_UpdatePrint(wk->list);
     }
-    if (MysterySeq_IsEnd(wk->seq)) {
+    if (MysterySequence_IsEnd(wk->seq)) {
         return TRUE;
     }
     return FALSE;
@@ -570,17 +570,17 @@ static void MysteryBg_Load(MysteryBg *bg, u32 mode) {
     switch (mode) {
     case MYSTERY_BG_MENU:
         arc = GFL_ArcSysCreateFileHandle(ARCID_MYSTERY, heapId);
-        GFL_G2DIOLoadArcNCLRDefault(arc, 6, sBgPalTypes[0], 0, 0, heapId);
-        GFL_G2DIOLoadArcNCLRDefault(arc, 6, sBgPalTypes[1], 0, 0x80, heapId);
-        GFL_G2DIOLoadArcNCLRDefault(arc, 7, sBgPalTypes[1], 0x20, 0x20, heapId);
+        GFL_G2DIOLoadArcNCLRDefault(arc, 6, sBgPaletteTypes[0], 0, 0, heapId);
+        GFL_G2DIOLoadArcNCLRDefault(arc, 6, sBgPaletteTypes[1], 0, 0x80, heapId);
+        GFL_G2DIOLoadArcNCLRDefault(arc, 7, sBgPaletteTypes[1], 0x20, 0x20, heapId);
         GFL_BGSysLoadArcNCGRStatic(arc, 15, 3, 0, 0, FALSE, heapId);
         GFL_BGSysLoadArcNCGRStatic(arc, 15, 7, 0, 0, FALSE, heapId);
         loadBGScrToVramByFileNoReserveNegAlign(arc, 31, 3, 0, 0, FALSE, heapId);
         loadBGScrToVramByFileNoReserveNegAlign(arc, 31, 7, 0, 0, FALSE, heapId);
         GFL_ArcToolFree(arc);
         arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, heapId);
-        GFL_G2DIOLoadArcNCLRDefault(arc, 5, sBgPalTypes[0], 15 * 0x20, 0x20, heapId);
-        GFL_G2DIOLoadArcNCLRDefault(arc, 5, sBgPalTypes[1], 15 * 0x20, 0x20, heapId);
+        GFL_G2DIOLoadArcNCLRDefault(arc, 5, sBgPaletteTypes[0], 15 * 0x20, 0x20, heapId);
+        GFL_G2DIOLoadArcNCLRDefault(arc, 5, sBgPaletteTypes[1], 15 * 0x20, 0x20, heapId);
         GFL_ArcToolFree(arc);
         LoadSysMsgBox(1, 10, 14, 0, heapId);
         LoadSysMsgBox(0, 1, 13, 0, heapId);
@@ -589,7 +589,7 @@ static void MysteryBg_Load(MysteryBg *bg, u32 mode) {
         break;
     case MYSTERY_BG_CARD_TEXT:
         arc = GFL_ArcSysCreateFileHandle(ARCID_MYSTERY, heapId);
-        GFL_G2DIOLoadArcNCLRDefault(arc, 6, sBgPalTypes[1], 0, 0xc0, heapId);
+        GFL_G2DIOLoadArcNCLRDefault(arc, 6, sBgPaletteTypes[1], 0, 0xc0, heapId);
         GFL_BGSysLoadArcNCGRStatic(arc, 15, 6, 0, 0, FALSE, heapId);
         loadBGScrToVramByFileNoReserveNegAlign(arc, 21, 6, 0, 0, FALSE, heapId);
         GFL_ArcToolFree(arc);
@@ -679,11 +679,12 @@ static void MysteryActors_Update(MysteryActors *actors) {
         actors->palFrame += 0x400;
     }
     for (i = 0; i < 5; i++) {
-        MysteryPal_BlendOne(14, &actors->colors[i], actors->palFrame, 0, i, actors->toColors[i], actors->fromColors[i]);
+        MysteryPalette_BlendOne(14, &actors->colors[i], actors->palFrame, 0, i, actors->toColors[i],
+                                actors->fromColors[i]);
     }
 }
 
-static void MysteryActors_ResetPalAnim(MysteryActors *actors) {
+static void MysteryActors_ResetPaletteAnim(MysteryActors *actors) {
     actors->palFrame = 0;
 }
 
@@ -711,15 +712,15 @@ static BOOL MysteryParticle_IsActive(MysteryParticle *particle) {
     return particle->active;
 }
 
-static void MysterySeq_Start(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_Start(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
 
-    MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0, MYSTERY_PRINT_QUEUE);
+    MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0, MYSTERY_PRINT_QUEUE);
     Mystery_CreateList(wk, LIST_TOP, HEAPID_MYSTERY);
-    MysterySeq_SetNext(seq, MysterySeq_FadeIn);
+    MysterySequence_SetNext(seq, MysterySequence_FadeIn);
 }
 
-static void MysterySeq_FadeIn(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_FadeIn(MysterySeq *seq, u32 *state, void *work) {
     switch (*state) {
     case FADE_IN_STATE_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
@@ -731,12 +732,12 @@ static void MysterySeq_FadeIn(MysterySeq *seq, u32 *state, void *work) {
         }
         break;
     case FADE_IN_STATE_FINISH:
-        MysterySeq_SetNext(seq, MysterySeq_Top);
+        MysterySequence_SetNext(seq, MysterySequence_Top);
         break;
     }
 }
 
-static void MysterySeq_FadeOut(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_FadeOut(MysterySeq *seq, u32 *state, void *work) {
     switch (*state) {
     case FADE_OUT_STATE_START:
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 0, 16, 0);
@@ -749,12 +750,12 @@ static void MysterySeq_FadeOut(MysterySeq *seq, u32 *state, void *work) {
         }
         break;
     case FADE_OUT_STATE_FINISH:
-        MysterySeq_SetNext(seq, MysterySeq_Exit);
+        MysterySequence_SetNext(seq, MysterySequence_Exit);
         break;
     }
 }
 
-static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
     u32 ret;
 
@@ -765,7 +766,7 @@ static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
             *state = TOP_STATE_SHOW_RECEIVE_PROMPT;
             break;
         }
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0, MYSTERY_PRINT_QUEUE);
         if (wk->list == NULL) {
             Mystery_CreateList(wk, LIST_TOP, HEAPID_MYSTERY);
         }
@@ -793,36 +794,36 @@ static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
             }
             if (full) {
                 if (noneDelivered) {
-                    MysteryMsgWin_Print(wk->msgWin, wk->msgData,
-                                        MysteryGiftSave_GetKind(wk->giftSave) == MG_DATA_OUTSIDE ? 0x43 : 0x3a,
-                                        MYSTERY_PRINT_STREAM);
-                    MysterySeq_SetReturn(seq, TOP_STATE_SHOW_MENU);
+                    MysteryMessageWindow_Print(wk->msgWin, wk->msgData,
+                                               MysteryGiftSave_GetKind(wk->giftSave) == MG_DATA_OUTSIDE ? 0x43 : 0x3a,
+                                               MYSTERY_PRINT_STREAM);
+                    MysterySequence_SetReturn(seq, TOP_STATE_SHOW_MENU);
                     *state = TOP_STATE_WAIT_MESSAGE;
                 } else {
                     *state = TOP_STATE_SHOW_FULL_PROMPT;
                 }
             } else if (!isWirelessEnabled()) {
-                MysterySeq_SetNext(seq, MysterySeq_WirelessOff);
+                MysterySequence_SetNext(seq, MysterySequence_WirelessOff);
             } else {
                 *state = TOP_STATE_SHOW_RECEIVE_PROMPT;
             }
         } else if (ret == TOP_CHOICE_ALBUM) {
             Mystery_DeleteList(wk);
-            MysterySeq_SetNext(seq, MysterySeq_Album);
+            MysterySequence_SetNext(seq, MysterySequence_Album);
         } else if (ret == TOP_CHOICE_INFO) {
             Mystery_DeleteList(wk);
-            MysterySeq_SetNext(seq, MysterySeq_About);
+            MysterySequence_SetNext(seq, MysterySequence_About);
         } else if (ret == TOP_CHOICE_QUIT) {
-            MysterySeq_SetNext(seq, MysterySeq_FadeOut);
+            MysterySequence_SetNext(seq, MysterySequence_FadeOut);
         }
         break;
     case TOP_STATE_SHOW_RECEIVE_PROMPT:
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 4, MYSTERY_PRINT_STREAM);
-        MysterySeq_SetReturn(seq, TOP_STATE_OPEN_RECEIVE_CONFIRM);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 4, MYSTERY_PRINT_STREAM);
+        MysterySequence_SetReturn(seq, TOP_STATE_OPEN_RECEIVE_CONFIRM);
         *state = TOP_STATE_WAIT_MESSAGE;
         break;
     case TOP_STATE_OPEN_RECEIVE_CONFIRM:
-        Mystery_CreateYesNo(wk, 0, HEAPID_MYSTERY);
+        Mystery_CreateYesNumber(wk, 0, HEAPID_MYSTERY);
         *state = TOP_STATE_WAIT_RECEIVE_CONFIRM;
         break;
     case TOP_STATE_WAIT_RECEIVE_CONFIRM:
@@ -830,10 +831,10 @@ static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
-        Mystery_DeleteYesNo(wk);
+        Mystery_DeleteYesNumber(wk);
         if (ret == MYSTERY_CONFIRM_YES) {
             *state = TOP_STATE_START_WIRELESS;
-        } else if (ret == MYSTERY_CONFIRM_NO) {
+        } else if (ret == MYSTERY_CONFIRM_NUMBER) {
             *state = TOP_STATE_SHOW_MENU;
         }
         break;
@@ -849,7 +850,7 @@ static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
     case TOP_STATE_SHOW_METHOD_MENU:
         Mystery_DeleteList(wk);
         Mystery_CreateList(wk, LIST_RECEIVE, HEAPID_MYSTERY);
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 7, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 7, MYSTERY_PRINT_QUEUE);
         *state = TOP_STATE_WAIT_METHOD_MENU;
         break;
     case TOP_STATE_WAIT_METHOD_MENU:
@@ -884,21 +885,21 @@ static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
     case TOP_STATE_SHOW_METHOD_PROMPT:
         switch (wk->receiveMode) {
         case RECEIVE_WIRELESS:
-            MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x11, MYSTERY_PRINT_STREAM);
-            MysterySeq_SetReturn(seq, TOP_STATE_OPEN_METHOD_CONFIRM);
+            MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x11, MYSTERY_PRINT_STREAM);
+            MysterySequence_SetReturn(seq, TOP_STATE_OPEN_METHOD_CONFIRM);
             *state = TOP_STATE_WAIT_MESSAGE;
             break;
         case RECEIVE_WIFI:
             break;
         case RECEIVE_INFRARED:
-            MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x17, MYSTERY_PRINT_STREAM);
-            MysterySeq_SetReturn(seq, TOP_STATE_OPEN_METHOD_CONFIRM);
+            MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x17, MYSTERY_PRINT_STREAM);
+            MysterySequence_SetReturn(seq, TOP_STATE_OPEN_METHOD_CONFIRM);
             *state = TOP_STATE_WAIT_MESSAGE;
             break;
         }
         break;
     case TOP_STATE_OPEN_METHOD_CONFIRM:
-        Mystery_CreateYesNo(wk, 0, HEAPID_MYSTERY);
+        Mystery_CreateYesNumber(wk, 0, HEAPID_MYSTERY);
         *state = TOP_STATE_WAIT_METHOD_CONFIRM;
         break;
     case TOP_STATE_WAIT_METHOD_CONFIRM:
@@ -906,10 +907,10 @@ static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
-        Mystery_DeleteYesNo(wk);
+        Mystery_DeleteYesNumber(wk);
         if (ret == MYSTERY_CONFIRM_YES) {
             *state = TOP_STATE_STOP_WIRELESS;
-        } else if (ret == MYSTERY_CONFIRM_NO) {
+        } else if (ret == MYSTERY_CONFIRM_NUMBER) {
             *state = TOP_STATE_SHOW_METHOD_MENU;
         }
         break;
@@ -922,9 +923,9 @@ static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
     case TOP_STATE_WAIT_WIRELESS_STOP:
         if (MysteryNet_GetState(wk->net) == MYSTERY_NET_STATE_IDLE) {
             if (wk->receiveMode == RECEIVE_WIFI) {
-                MysterySeq_SetNext(seq, MysterySeq_WifiLogin);
+                MysterySequence_SetNext(seq, MysterySequence_WifiLogin);
             } else {
-                MysterySeq_SetNext(seq, MysterySeq_Receive);
+                MysterySequence_SetNext(seq, MysterySequence_Receive);
             }
         }
         break;
@@ -942,12 +943,12 @@ static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
         }
         break;
     case TOP_STATE_SHOW_FULL_PROMPT:
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x3e, MYSTERY_PRINT_STREAM);
-        MysterySeq_SetReturn(seq, TOP_STATE_OPEN_FULL_CONFIRM);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x3e, MYSTERY_PRINT_STREAM);
+        MysterySequence_SetReturn(seq, TOP_STATE_OPEN_FULL_CONFIRM);
         *state = TOP_STATE_WAIT_MESSAGE;
         break;
     case TOP_STATE_OPEN_FULL_CONFIRM:
-        Mystery_CreateYesNo(wk, 0, HEAPID_MYSTERY);
+        Mystery_CreateYesNumber(wk, 0, HEAPID_MYSTERY);
         *state = TOP_STATE_WAIT_FULL_CONFIRM;
         break;
     case TOP_STATE_WAIT_FULL_CONFIRM:
@@ -955,28 +956,28 @@ static void MysterySeq_Top(MysterySeq *seq, u32 *state, void *work) {
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
-        Mystery_DeleteYesNo(wk);
+        Mystery_DeleteYesNumber(wk);
         if (ret == MYSTERY_CONFIRM_YES) {
-            MysterySeq_SetNext(seq, MysterySeq_AlbumFull);
-        } else if (ret == MYSTERY_CONFIRM_NO) {
+            MysterySequence_SetNext(seq, MysterySequence_AlbumFull);
+        } else if (ret == MYSTERY_CONFIRM_NUMBER) {
             *state = TOP_STATE_SHOW_MENU;
         }
         break;
     case TOP_STATE_WAIT_MESSAGE:
-        if (MysteryMsgWin_IsDone(wk->msgWin)) {
-            MysterySeq_Return(seq);
+        if (MysteryMessageWindow_IsDone(wk->msgWin)) {
+            MysterySequence_Return(seq);
         }
         break;
     }
 }
 
-static void MysterySeq_About(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_About(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
     u32 ret;
 
     switch (*state) {
     case ABOUT_STATE_SHOW_MENU:
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x2f, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x2f, MYSTERY_PRINT_QUEUE);
         Mystery_CreateList(wk, LIST_ABOUT, HEAPID_MYSTERY);
         *state = ABOUT_STATE_WAIT_MENU;
         break;
@@ -987,30 +988,30 @@ static void MysterySeq_About(MysterySeq *seq, u32 *state, void *work) {
         }
         Mystery_DeleteList(wk);
         if (ret == ABOUT_CHOICE_GIFT) {
-            MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x35, MYSTERY_PRINT_STREAM);
-            MysterySeq_SetReturn(seq, ABOUT_STATE_SHOW_MENU);
+            MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x35, MYSTERY_PRINT_STREAM);
+            MysterySequence_SetReturn(seq, ABOUT_STATE_SHOW_MENU);
             *state = ABOUT_STATE_WAIT_MESSAGE;
         } else if (ret == ABOUT_CHOICE_ALBUM) {
-            MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x36, MYSTERY_PRINT_STREAM);
-            MysterySeq_SetReturn(seq, ABOUT_STATE_SHOW_MENU);
+            MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x36, MYSTERY_PRINT_STREAM);
+            MysterySequence_SetReturn(seq, ABOUT_STATE_SHOW_MENU);
             *state = ABOUT_STATE_WAIT_MESSAGE;
         } else if (ret == ABOUT_CHOICE_FULL_ALBUM) {
-            MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x37, MYSTERY_PRINT_STREAM);
-            MysterySeq_SetReturn(seq, ABOUT_STATE_SHOW_MENU);
+            MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x37, MYSTERY_PRINT_STREAM);
+            MysterySequence_SetReturn(seq, ABOUT_STATE_SHOW_MENU);
             *state = ABOUT_STATE_WAIT_MESSAGE;
         } else if (ret == ABOUT_CHOICE_BACK) {
-            MysterySeq_SetNext(seq, MysterySeq_Top);
+            MysterySequence_SetNext(seq, MysterySequence_Top);
         }
         break;
     case ABOUT_STATE_WAIT_MESSAGE:
-        if (MysteryMsgWin_IsDone(wk->msgWin)) {
-            MysterySeq_Return(seq);
+        if (MysteryMessageWindow_IsDone(wk->msgWin)) {
+            MysterySequence_Return(seq);
         }
         break;
     }
 }
 
-static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
     u32 ret;
     BOOL cancel;
@@ -1029,7 +1030,7 @@ static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work) {
             MysteryNet_ChangeState(wk->net, MYSTERY_NET_STATE_IRC_START);
             break;
         }
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x1a, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x1a, MYSTERY_PRINT_QUEUE);
         wk->wait = 0;
         *state = RECEIVE_STATE_WAIT_DATA;
         break;
@@ -1051,7 +1052,7 @@ static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work) {
         case MYSTERY_NET_ERROR_FATAL:
         case MYSTERY_NET_ERROR_DISCONNECT:
             MysteryNet_ClearError(wk->net);
-            MysterySeq_SetNext(seq, MysterySeq_Top);
+            MysterySequence_SetNext(seq, MysterySequence_Top);
             break;
         }
         if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) || wk->wait++ > 7200) {
@@ -1083,26 +1084,26 @@ static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work) {
         }
         break;
     case RECEIVE_STATE_SHOW_STOPPING:
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x39, MYSTERY_PRINT_WAIT_ICON);
-        MysterySeq_SetReturn(seq, RECEIVE_STATE_WAIT_STOPPING);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x39, MYSTERY_PRINT_WAIT_ICON);
+        MysterySequence_SetReturn(seq, RECEIVE_STATE_WAIT_STOPPING);
         *state = RECEIVE_STATE_WAIT_MESSAGE;
         break;
     case RECEIVE_STATE_WAIT_STOPPING:
         wk->wait++;
         if (MysteryNet_GetState(wk->net) == MYSTERY_NET_STATE_IDLE && wk->wait > 30) {
             wk->wait = 0;
-            MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x3c, MYSTERY_PRINT_STREAM);
-            MysterySeq_SetReturn(seq, RECEIVE_STATE_RETURN_TOP);
+            MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x3c, MYSTERY_PRINT_STREAM);
+            MysterySequence_SetReturn(seq, RECEIVE_STATE_RETURN_TOP);
             *state = RECEIVE_STATE_WAIT_MESSAGE;
         }
         break;
     case RECEIVE_STATE_RETURN_TOP:
-        MysterySeq_SetNext(seq, MysterySeq_Top);
+        MysterySequence_SetNext(seq, MysterySequence_Top);
         break;
     case RECEIVE_STATE_SHOW_CARD:
         Mystery_CreateList(wk, LIST_RECEIVED, HEAPID_MYSTERY);
-        Mystery_CreateCardWin(wk, HEAPID_MYSTERY);
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x1b, MYSTERY_PRINT_QUEUE);
+        Mystery_CreateCardWindow(wk, HEAPID_MYSTERY);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x1b, MYSTERY_PRINT_QUEUE);
         *state = RECEIVE_STATE_WAIT_CARD;
         break;
     case RECEIVE_STATE_WAIT_CARD:
@@ -1110,8 +1111,8 @@ static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work) {
         ret = Mystery_UpdateList(wk);
         if (ret != MYSTERY_MENU_NONE) {
             if (ret == RECEIVED_CHOICE_CARD) {
-                MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x1f, MYSTERY_PRINT_STREAM);
-                MysterySeq_SetReturn(seq, RECEIVE_STATE_OPEN_ACCEPT_CONFIRM);
+                MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x1f, MYSTERY_PRINT_STREAM);
+                MysterySequence_SetReturn(seq, RECEIVE_STATE_OPEN_ACCEPT_CONFIRM);
                 *state = RECEIVE_STATE_WAIT_MESSAGE;
             } else if (ret == MYSTERY_MENU_CANCEL) {
                 cancel = TRUE;
@@ -1120,13 +1121,13 @@ static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work) {
             cancel = TRUE;
         }
         if (cancel) {
-            MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x1c, MYSTERY_PRINT_STREAM);
-            MysterySeq_SetReturn(seq, RECEIVE_STATE_OPEN_CANCEL_CONFIRM);
+            MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x1c, MYSTERY_PRINT_STREAM);
+            MysterySequence_SetReturn(seq, RECEIVE_STATE_OPEN_CANCEL_CONFIRM);
             *state = RECEIVE_STATE_WAIT_MESSAGE;
         }
         break;
     case RECEIVE_STATE_OPEN_ACCEPT_CONFIRM:
-        Mystery_CreateYesNo(wk, 0, HEAPID_MYSTERY);
+        Mystery_CreateYesNumber(wk, 0, HEAPID_MYSTERY);
         *state = RECEIVE_STATE_WAIT_ACCEPT_CONFIRM;
         break;
     case RECEIVE_STATE_WAIT_ACCEPT_CONFIRM:
@@ -1134,7 +1135,7 @@ static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work) {
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
-        Mystery_DeleteYesNo(wk);
+        Mystery_DeleteYesNumber(wk);
         if (ret == MYSTERY_CONFIRM_YES) {
             Mystery_DeleteList(wk);
             if (wk->recv.gift.once && MysteryGiftSave_IsIdReceived(wk->giftSave, wk->recv.gift.id)) {
@@ -1145,13 +1146,13 @@ static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work) {
             wk->recv.gift.date = ((date.year + 2000) << 16) | ((date.month & 0xff) << 8) | (date.day & 0xff);
             MysteryGiftSave_AddCard(wk->giftSave, &wk->recv.gift);
             MysteryGiftSave_SetIdReceived(wk->giftSave, wk->recv.gift.id);
-            MysterySeq_SetNext(seq, MysterySeq_Received);
-        } else if (ret == MYSTERY_CONFIRM_NO) {
+            MysterySequence_SetNext(seq, MysterySequence_Received);
+        } else if (ret == MYSTERY_CONFIRM_NUMBER) {
             *state = RECEIVE_STATE_SHOW_CARD;
         }
         break;
     case RECEIVE_STATE_OPEN_CANCEL_CONFIRM:
-        Mystery_CreateYesNo(wk, 0, HEAPID_MYSTERY);
+        Mystery_CreateYesNumber(wk, 0, HEAPID_MYSTERY);
         *state = RECEIVE_STATE_WAIT_CANCEL_CONFIRM;
         break;
     case RECEIVE_STATE_WAIT_CANCEL_CONFIRM:
@@ -1159,39 +1160,39 @@ static void MysterySeq_Receive(MysterySeq *seq, u32 *state, void *work) {
         if (ret == MYSTERY_MENU_NONE) {
             break;
         }
-        Mystery_DeleteYesNo(wk);
+        Mystery_DeleteYesNumber(wk);
         if (ret == MYSTERY_CONFIRM_YES) {
             Mystery_DeleteList(wk);
-            Mystery_DeleteCardWin(wk);
-            MysterySeq_SetNext(seq, MysterySeq_Top);
-        } else if (ret == MYSTERY_CONFIRM_NO) {
+            Mystery_DeleteCardWindow(wk);
+            MysterySequence_SetNext(seq, MysterySequence_Top);
+        } else if (ret == MYSTERY_CONFIRM_NUMBER) {
             *state = RECEIVE_STATE_SHOW_CARD;
         }
         break;
     case RECEIVE_STATE_SHOW_ALREADY_RECEIVED:
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x3b, MYSTERY_PRINT_STREAM);
-        MysterySeq_SetReturn(seq, RECEIVE_STATE_CLEANUP);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x3b, MYSTERY_PRINT_STREAM);
+        MysterySequence_SetReturn(seq, RECEIVE_STATE_CLEANUP);
         *state = RECEIVE_STATE_WAIT_MESSAGE;
         break;
     case RECEIVE_STATE_SHOW_INVALID:
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x41, MYSTERY_PRINT_STREAM);
-        MysterySeq_SetReturn(seq, RECEIVE_STATE_CLEANUP);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x41, MYSTERY_PRINT_STREAM);
+        MysterySequence_SetReturn(seq, RECEIVE_STATE_CLEANUP);
         *state = RECEIVE_STATE_WAIT_MESSAGE;
         break;
     case RECEIVE_STATE_CLEANUP:
         Mystery_DeleteList(wk);
-        Mystery_DeleteCardWin(wk);
-        MysterySeq_SetNext(seq, MysterySeq_Top);
+        Mystery_DeleteCardWindow(wk);
+        MysterySequence_SetNext(seq, MysterySequence_Top);
         break;
     case RECEIVE_STATE_WAIT_MESSAGE:
-        if (MysteryMsgWin_IsDone(wk->msgWin)) {
-            MysterySeq_Return(seq);
+        if (MysteryMessageWindow_IsDone(wk->msgWin)) {
+            MysterySequence_Return(seq);
         }
         break;
     }
 }
 
-static void MysterySeq_Received(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
 
     switch (*state) {
@@ -1199,10 +1200,10 @@ static void MysterySeq_Received(MysterySeq *seq, u32 *state, void *work) {
         MysteryGraphic_Start3D(wk->graphic);
         GFL_BGSysSetBGEnabled(1, TRUE);
         GFL_BGSysSetBGEnabled(3, TRUE);
-        MysteryEffect_Init(&wk->effect, MysteryGraphic_GetClactUnit(wk->graphic), &wk->recv, wk->gameData, &wk->actors,
-                           &wk->bg, &wk->scroll, HEAPID_MYSTERY);
+        MysteryEffect_Init(&wk->effect, MysteryGraphic_GetCellActorUnit(wk->graphic), &wk->recv, wk->gameData,
+                           &wk->actors, &wk->bg, &wk->scroll, HEAPID_MYSTERY);
         MysteryEffect_Start(&wk->effect, MYSTERY_EFFECT_FALL);
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x22, MYSTERY_PRINT_WAIT_ICON);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x22, MYSTERY_PRINT_WAIT_ICON);
         *state = RECEIVED_STATE_ENABLE_EFFECT_BG;
         break;
     case RECEIVED_STATE_ENABLE_EFFECT_BG:
@@ -1210,7 +1211,7 @@ static void MysterySeq_Received(MysterySeq *seq, u32 *state, void *work) {
         *state = RECEIVED_STATE_WAIT_MESSAGE;
         break;
     case RECEIVED_STATE_WAIT_MESSAGE:
-        if (MysteryMsgWin_IsDone(wk->msgWin)) {
+        if (MysteryMessageWindow_IsDone(wk->msgWin)) {
             *state = RECEIVED_STATE_RUN_EFFECT;
         }
         break;
@@ -1240,17 +1241,17 @@ static void MysterySeq_Received(MysterySeq *seq, u32 *state, void *work) {
         }
         break;
     case RECEIVED_STATE_SHOW_SAVED:
-        MysteryMsgWin_Print(wk->msgWin, wk->msgData, 0x23, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(wk->msgWin, wk->msgData, 0x23, MYSTERY_PRINT_STREAM);
         *state = RECEIVED_STATE_WAIT_SAVED;
         break;
     case RECEIVED_STATE_WAIT_SAVED:
-        if (MysteryMsgWin_IsDone(wk->msgWin)) {
+        if (MysteryMessageWindow_IsDone(wk->msgWin)) {
             *state = RECEIVED_STATE_CLEANUP_EFFECT;
         }
         break;
     case RECEIVED_STATE_CLEANUP_EFFECT:
         MysteryEffect_Exit(&wk->effect);
-        MysteryMsgWin_Delete(wk->msgWin);
+        MysteryMessageWindow_Delete(wk->msgWin);
         wk->msgWin = NULL;
         Mystery_DeleteList(wk);
         G2_BlendNone();
@@ -1264,7 +1265,7 @@ static void MysterySeq_Received(MysterySeq *seq, u32 *state, void *work) {
         *state = RECEIVED_STATE_CREATE_ALBUM;
         break;
     case RECEIVED_STATE_CREATE_ALBUM: {
-        MysteryCardResSetup setup;
+        MysteryCardResourceSetup setup;
 
         GFL_BGSysSetBGEnabled(1, FALSE);
         MI_CpuFill8(&setup, 0, sizeof(setup));
@@ -1273,15 +1274,15 @@ static void MysterySeq_Received(MysterySeq *seq, u32 *state, void *work) {
         setup.bgPalette = 8;
         setup.textPalette = 15;
         setup.iconPalette = 10;
-        setup.pokePalette = 13;
-        setup.unit = MysteryGraphic_GetClactUnit(wk->graphic);
+        setup.pokemonPalette = 13;
+        setup.unit = MysteryGraphic_GetCellActorUnit(wk->graphic);
         setup.giftSave = wk->giftSave;
         setup.msgData = wk->msgData;
         setup.font = wk->font;
         setup.queue = wk->queue;
         setup.wordSet = wk->wordSet;
-        wk->cardRes = MysteryCardRes_Create(&setup, HEAPID_MYSTERY);
-        wk->album = MysteryAlbum_CreateReceived(&wk->recv.gift, wk->cardRes, wk->gameData, HEAPID_MYSTERY);
+        wk->cardResource = MysteryCardResource_Create(&setup, HEAPID_MYSTERY);
+        wk->album = MysteryAlbum_CreateReceived(&wk->recv.gift, wk->cardResource, wk->gameData, HEAPID_MYSTERY);
         MysteryAlbum_SetVisible(wk->album, FALSE);
         *state = RECEIVED_STATE_OPEN_ALBUM;
         break;
@@ -1309,43 +1310,43 @@ static void MysterySeq_Received(MysterySeq *seq, u32 *state, void *work) {
         }
         break;
     case RECEIVED_STATE_CREATE_KEY_HINT:
-        MysteryOamMsg_Init(&wk->oamMsg, &wk->actors, MysteryGraphic_GetClactUnit(wk->graphic), wk->queue, wk->msgData,
-                           0x4c, wk->font, HEAPID_MYSTERY);
-        MysteryOamMsg_Update(&wk->oamMsg);
+        MysteryOamMessage_Init(&wk->oamMessage, &wk->actors, MysteryGraphic_GetCellActorUnit(wk->graphic), wk->queue,
+                               wk->msgData, 0x4c, wk->font, HEAPID_MYSTERY);
+        MysteryOamMessage_Update(&wk->oamMessage);
         *state = RECEIVED_STATE_WAIT_KEY_HINT;
         break;
     case RECEIVED_STATE_WAIT_KEY_HINT:
-        MysteryOamMsg_Update(&wk->oamMsg);
+        MysteryOamMessage_Update(&wk->oamMessage);
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            MysteryOamMsg_Exit(&wk->oamMsg);
+            MysteryOamMessage_Exit(&wk->oamMessage);
             *state = RECEIVED_STATE_FINISH;
         }
         break;
     case RECEIVED_STATE_FINISH:
-        MysterySeq_SetNext(seq, MysterySeq_FadeOut);
+        MysterySequence_SetNext(seq, MysterySequence_FadeOut);
         break;
     }
 }
 
-static void MysterySeq_Album(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_Album(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
     MysteryCardViewSetup setup;
 
     switch (*state) {
-    case ALBUM_SEQ_STATE_FADE_OUT:
+    case ALBUM_SEQUENCE_STATE_FADE_OUT:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, -1);
-        MysterySeq_SetReturn(seq, ALBUM_SEQ_STATE_CREATE_VIEW);
-        *state = ALBUM_SEQ_STATE_WAIT_FADE;
+        MysterySequence_SetReturn(seq, ALBUM_SEQUENCE_STATE_CREATE_VIEW);
+        *state = ALBUM_SEQUENCE_STATE_WAIT_FADE;
         break;
-    case ALBUM_SEQ_STATE_CREATE_VIEW:
+    case ALBUM_SEQUENCE_STATE_CREATE_VIEW:
         MysteryBgScroll_SetEnabled(&wk->scroll, FALSE);
         Mystery_DeleteList(wk);
-        MysteryMsgWin_Delete(wk->msgWin);
+        MysteryMessageWindow_Delete(wk->msgWin);
         wk->msgWin = NULL;
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.mode = MYSTERY_CARD_VIEW_MODE_ALBUM;
-        setup.unit = MysteryGraphic_GetClactUnit(wk->graphic);
+        setup.unit = MysteryGraphic_GetCellActorUnit(wk->graphic);
         setup.giftSave = wk->giftSave;
         setup.font = wk->font;
         setup.queue = wk->queue;
@@ -1353,47 +1354,47 @@ static void MysterySeq_Album(MysterySeq *seq, u32 *state, void *work) {
         setup.msgData = wk->msgData;
         setup.gameData = wk->gameData;
         wk->cardView = MysteryCardView_Create(&setup, HEAPID_MYSTERY);
-        *state = ALBUM_SEQ_STATE_FADE_IN;
+        *state = ALBUM_SEQUENCE_STATE_FADE_IN;
         break;
-    case ALBUM_SEQ_STATE_FADE_IN:
+    case ALBUM_SEQUENCE_STATE_FADE_IN:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, -1);
-        MysterySeq_SetReturn(seq, ALBUM_SEQ_STATE_RUN_VIEW);
-        *state = ALBUM_SEQ_STATE_WAIT_FADE;
+        MysterySequence_SetReturn(seq, ALBUM_SEQUENCE_STATE_RUN_VIEW);
+        *state = ALBUM_SEQUENCE_STATE_WAIT_FADE;
         break;
-    case ALBUM_SEQ_STATE_RUN_VIEW:
+    case ALBUM_SEQUENCE_STATE_RUN_VIEW:
         MysteryCardView_Main(wk->cardView);
         if (MysteryCardView_IsEnd(wk->cardView)) {
-            *state = ALBUM_SEQ_STATE_FADE_OUT_VIEW;
+            *state = ALBUM_SEQUENCE_STATE_FADE_OUT_VIEW;
         }
         break;
-    case ALBUM_SEQ_STATE_FADE_OUT_VIEW:
+    case ALBUM_SEQUENCE_STATE_FADE_OUT_VIEW:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 0);
-        MysterySeq_SetReturn(seq, ALBUM_SEQ_STATE_RESTORE_MENU);
-        *state = ALBUM_SEQ_STATE_WAIT_FADE;
+        MysterySequence_SetReturn(seq, ALBUM_SEQUENCE_STATE_RESTORE_MENU);
+        *state = ALBUM_SEQUENCE_STATE_WAIT_FADE;
         break;
-    case ALBUM_SEQ_STATE_RESTORE_MENU:
+    case ALBUM_SEQUENCE_STATE_RESTORE_MENU:
         MysteryBgScroll_SetEnabled(&wk->scroll, TRUE);
         MysteryCardView_Delete(wk->cardView);
         wk->cardView = NULL;
         MysteryBg_Load(&wk->bg, MYSTERY_BG_MENU);
         MysteryActors_LoadPalette(&wk->actors, HEAPID_MYSTERY);
-        wk->msgWin = MysteryMsgWin_Create(1, 15, wk->queue, wk->font, HEAPID_MYSTERY);
-        MysteryMsgWin_DrawFrame(wk->msgWin, 10, 14);
+        wk->msgWin = MysteryMessageWindow_Create(1, 15, wk->queue, wk->font, HEAPID_MYSTERY);
+        MysteryMessageWindow_DrawFrame(wk->msgWin, 10, 14);
         Mystery_CreateList(wk, LIST_TOP, HEAPID_MYSTERY);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 0x18, 15, 3);
-        *state = ALBUM_SEQ_STATE_FADE_IN_MENU;
+        *state = ALBUM_SEQUENCE_STATE_FADE_IN_MENU;
         break;
-    case ALBUM_SEQ_STATE_FADE_IN_MENU:
+    case ALBUM_SEQUENCE_STATE_FADE_IN_MENU:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
-        MysterySeq_SetReturn(seq, ALBUM_SEQ_STATE_RETURN_TOP);
-        *state = ALBUM_SEQ_STATE_WAIT_FADE;
+        MysterySequence_SetReturn(seq, ALBUM_SEQUENCE_STATE_RETURN_TOP);
+        *state = ALBUM_SEQUENCE_STATE_WAIT_FADE;
         break;
-    case ALBUM_SEQ_STATE_RETURN_TOP:
-        MysterySeq_SetNext(seq, MysterySeq_Top);
+    case ALBUM_SEQUENCE_STATE_RETURN_TOP:
+        MysterySequence_SetNext(seq, MysterySequence_Top);
         break;
-    case ALBUM_SEQ_STATE_WAIT_FADE:
+    case ALBUM_SEQUENCE_STATE_WAIT_FADE:
         if (!GFL_FadeIsRunning()) {
-            MysterySeq_Return(seq);
+            MysterySequence_Return(seq);
         }
         break;
     }
@@ -1402,24 +1403,24 @@ static void MysterySeq_Album(MysterySeq *seq, u32 *state, void *work) {
     }
 }
 
-static void MysterySeq_AlbumFull(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_AlbumFull(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
     MysteryCardViewSetup setup;
 
     switch (*state) {
-    case FULL_ALBUM_SEQ_STATE_FADE_OUT:
+    case FULL_ALBUM_SEQUENCE_STATE_FADE_OUT:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, -1);
-        MysterySeq_SetReturn(seq, FULL_ALBUM_SEQ_STATE_CREATE_VIEW);
-        *state = FULL_ALBUM_SEQ_STATE_WAIT_FADE;
+        MysterySequence_SetReturn(seq, FULL_ALBUM_SEQUENCE_STATE_CREATE_VIEW);
+        *state = FULL_ALBUM_SEQUENCE_STATE_WAIT_FADE;
         break;
-    case FULL_ALBUM_SEQ_STATE_CREATE_VIEW:
+    case FULL_ALBUM_SEQUENCE_STATE_CREATE_VIEW:
         MysteryBgScroll_SetEnabled(&wk->scroll, FALSE);
         Mystery_DeleteList(wk);
-        MysteryMsgWin_Delete(wk->msgWin);
+        MysteryMessageWindow_Delete(wk->msgWin);
         wk->msgWin = NULL;
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.mode = MYSTERY_CARD_VIEW_MODE_MAKE_ROOM;
-        setup.unit = MysteryGraphic_GetClactUnit(wk->graphic);
+        setup.unit = MysteryGraphic_GetCellActorUnit(wk->graphic);
         setup.giftSave = wk->giftSave;
         setup.font = wk->font;
         setup.queue = wk->queue;
@@ -1427,47 +1428,47 @@ static void MysterySeq_AlbumFull(MysterySeq *seq, u32 *state, void *work) {
         setup.msgData = wk->msgData;
         setup.gameData = wk->gameData;
         wk->cardView = MysteryCardView_Create(&setup, HEAPID_MYSTERY);
-        *state = FULL_ALBUM_SEQ_STATE_FADE_IN;
+        *state = FULL_ALBUM_SEQUENCE_STATE_FADE_IN;
         break;
-    case FULL_ALBUM_SEQ_STATE_FADE_IN:
+    case FULL_ALBUM_SEQUENCE_STATE_FADE_IN:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, -1);
-        MysterySeq_SetReturn(seq, FULL_ALBUM_SEQ_STATE_RUN_VIEW);
-        *state = FULL_ALBUM_SEQ_STATE_WAIT_FADE;
+        MysterySequence_SetReturn(seq, FULL_ALBUM_SEQUENCE_STATE_RUN_VIEW);
+        *state = FULL_ALBUM_SEQUENCE_STATE_WAIT_FADE;
         break;
-    case FULL_ALBUM_SEQ_STATE_RUN_VIEW:
+    case FULL_ALBUM_SEQUENCE_STATE_RUN_VIEW:
         MysteryCardView_Main(wk->cardView);
         if (MysteryCardView_IsEnd(wk->cardView)) {
-            *state = FULL_ALBUM_SEQ_STATE_FADE_OUT_VIEW;
+            *state = FULL_ALBUM_SEQUENCE_STATE_FADE_OUT_VIEW;
         }
         break;
-    case FULL_ALBUM_SEQ_STATE_FADE_OUT_VIEW:
+    case FULL_ALBUM_SEQUENCE_STATE_FADE_OUT_VIEW:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 0);
-        MysterySeq_SetReturn(seq, FULL_ALBUM_SEQ_STATE_RESTORE_MENU);
-        *state = FULL_ALBUM_SEQ_STATE_WAIT_FADE;
+        MysterySequence_SetReturn(seq, FULL_ALBUM_SEQUENCE_STATE_RESTORE_MENU);
+        *state = FULL_ALBUM_SEQUENCE_STATE_WAIT_FADE;
         break;
-    case FULL_ALBUM_SEQ_STATE_RESTORE_MENU:
+    case FULL_ALBUM_SEQUENCE_STATE_RESTORE_MENU:
         MysteryBgScroll_SetEnabled(&wk->scroll, TRUE);
         MysteryCardView_Delete(wk->cardView);
         wk->cardView = NULL;
         MysteryBg_Load(&wk->bg, MYSTERY_BG_MENU);
         MysteryActors_LoadPalette(&wk->actors, HEAPID_MYSTERY);
-        wk->msgWin = MysteryMsgWin_Create(1, 15, wk->queue, wk->font, HEAPID_MYSTERY);
-        MysteryMsgWin_DrawFrame(wk->msgWin, 10, 14);
+        wk->msgWin = MysteryMessageWindow_Create(1, 15, wk->queue, wk->font, HEAPID_MYSTERY);
+        MysteryMessageWindow_DrawFrame(wk->msgWin, 10, 14);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 0x18, 15, 3);
-        *state = FULL_ALBUM_SEQ_STATE_FADE_IN_MENU;
+        *state = FULL_ALBUM_SEQUENCE_STATE_FADE_IN_MENU;
         break;
-    case FULL_ALBUM_SEQ_STATE_FADE_IN_MENU:
+    case FULL_ALBUM_SEQUENCE_STATE_FADE_IN_MENU:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
-        MysterySeq_SetReturn(seq, FULL_ALBUM_SEQ_STATE_RESUME_RECEIVE);
-        *state = FULL_ALBUM_SEQ_STATE_WAIT_FADE;
+        MysterySequence_SetReturn(seq, FULL_ALBUM_SEQUENCE_STATE_RESUME_RECEIVE);
+        *state = FULL_ALBUM_SEQUENCE_STATE_WAIT_FADE;
         break;
-    case FULL_ALBUM_SEQ_STATE_RESUME_RECEIVE:
+    case FULL_ALBUM_SEQUENCE_STATE_RESUME_RECEIVE:
         wk->resumeReceive = MysteryGiftSave_HasFreeSlot(wk->giftSave);
-        MysterySeq_SetNext(seq, MysterySeq_Top);
+        MysterySequence_SetNext(seq, MysterySequence_Top);
         break;
-    case FULL_ALBUM_SEQ_STATE_WAIT_FADE:
+    case FULL_ALBUM_SEQUENCE_STATE_WAIT_FADE:
         if (!GFL_FadeIsRunning()) {
-            MysterySeq_Return(seq);
+            MysterySequence_Return(seq);
         }
         break;
     }
@@ -1476,14 +1477,14 @@ static void MysterySeq_AlbumFull(MysterySeq *seq, u32 *state, void *work) {
     }
 }
 
-static void MysterySeq_WifiLogin(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
 
     switch (MysteryNet_GetError(wk->net)) {
     case MYSTERY_NET_ERROR_FATAL:
     case MYSTERY_NET_ERROR_DISCONNECT:
         MysteryNet_ClearError(wk->net);
-        MysterySeq_SetNext(seq, MysterySeq_Top);
+        MysterySequence_SetNext(seq, MysterySequence_Top);
         break;
     }
     switch (*state) {
@@ -1499,7 +1500,7 @@ static void MysterySeq_WifiLogin(MysterySeq *seq, u32 *state, void *work) {
         break;
     case WIFI_LOGIN_STATE_FREE_GRAPHICS:
         if (wk->msgWin != NULL) {
-            MysteryMsgWin_Delete(wk->msgWin);
+            MysteryMessageWindow_Delete(wk->msgWin);
             wk->msgWin = NULL;
         }
         MysteryActors_Exit(&wk->actors);
@@ -1528,9 +1529,9 @@ static void MysterySeq_WifiLogin(MysterySeq *seq, u32 *state, void *work) {
     case WIFI_LOGIN_STATE_CREATE_GRAPHICS:
         wk->graphic = MysteryGraphic_Create(1, HEAPID_MYSTERY);
         MysteryBg_Init(&wk->bg, HEAPID_MYSTERY);
-        MysteryActors_Init(&wk->actors, MysteryGraphic_GetClactUnit(wk->graphic), HEAPID_MYSTERY);
-        wk->msgWin = MysteryMsgWin_Create(1, 15, wk->queue, wk->font, HEAPID_MYSTERY);
-        MysteryMsgWin_DrawFrame(wk->msgWin, 10, 14);
+        MysteryActors_Init(&wk->actors, MysteryGraphic_GetCellActorUnit(wk->graphic), HEAPID_MYSTERY);
+        wk->msgWin = MysteryMessageWindow_Create(1, 15, wk->queue, wk->font, HEAPID_MYSTERY);
+        MysteryMessageWindow_DrawFrame(wk->msgWin, 10, 14);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 0x18, 15, 3);
         GFL_NetSetIconScreen(TRUE, HEAPID_MYSTERY);
         GFL_SndBGMPlay(SEQ_BGM_WIFI_PRESENT, 0xffff);
@@ -1551,45 +1552,45 @@ static void MysterySeq_WifiLogin(MysterySeq *seq, u32 *state, void *work) {
         break;
     case WIFI_LOGIN_STATE_CHECK_RESULT:
         if (wk->loginParam->result == WIFILOGIN_RESULT_OK) {
-            MysterySeq_SetNext(seq, MysterySeq_Receive);
+            MysterySequence_SetNext(seq, MysterySequence_Receive);
         } else {
-            MysterySeq_SetNext(seq, MysterySeq_Top);
+            MysterySequence_SetNext(seq, MysterySequence_Top);
         }
         GFL_HeapFree(wk->loginParam);
         break;
     }
 }
 
-static void MysterySeq_Exit(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_Exit(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
 
-    Mystery_DeleteYesNo(wk);
+    Mystery_DeleteYesNumber(wk);
     Mystery_DeleteList(wk);
-    Mystery_DeleteCardWin(wk);
+    Mystery_DeleteCardWindow(wk);
     if (wk->album != NULL) {
         MysteryAlbum_Delete(wk->album);
-        MysteryCardRes_Delete(wk->cardRes);
+        MysteryCardResource_Delete(wk->cardResource);
     }
-    MysterySeq_End(seq);
+    MysterySequence_End(seq);
 }
 
-static void MysterySeq_WirelessOff(MysterySeq *seq, u32 *state, void *work) {
+static void MysterySequence_WirelessOff(MysterySeq *seq, u32 *state, void *work) {
     MysteryWork *wk = work;
 
     switch (*state) {
     case WIRELESS_OFF_STATE_SHOW_MESSAGE:
-        MysteryMsgWin_Print(wk->msgWin, wk->scriptMsgData, 0x16, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(wk->msgWin, wk->scriptMsgData, 0x16, MYSTERY_PRINT_STREAM);
         *state = WIRELESS_OFF_STATE_WAIT_MESSAGE;
         break;
     case WIRELESS_OFF_STATE_WAIT_MESSAGE:
-        if (MysteryMsgWin_IsDone(wk->msgWin)) {
-            MysterySeq_SetNext(seq, MysterySeq_Top);
+        if (MysteryMessageWindow_IsDone(wk->msgWin)) {
+            MysterySequence_SetNext(seq, MysterySequence_Top);
         }
         break;
     }
 }
 
-static void Mystery_CreateYesNo(MysteryWork *wk, u32 unused, HeapID heapId) {
+static void Mystery_CreateYesNumber(MysteryWork *wk, u32 unused, HeapID heapId) {
     MysteryYesNoSetup setup;
 
     if (wk->yesNo == NULL) {
@@ -1598,7 +1599,7 @@ static void Mystery_CreateYesNo(MysteryWork *wk, u32 unused, HeapID heapId) {
         setup.font = wk->font;
         setup.queue = wk->queue;
         setup.msgIds[MYSTERY_CONFIRM_YES] = 5;
-        setup.msgIds[MYSTERY_CONFIRM_NO] = 6;
+        setup.msgIds[MYSTERY_CONFIRM_NUMBER] = 6;
         setup.count = MYSTERY_CONFIRM_MAX;
         setup.bg = 0;
         setup.palette = 15;
@@ -1608,7 +1609,7 @@ static void Mystery_CreateYesNo(MysteryWork *wk, u32 unused, HeapID heapId) {
     }
 }
 
-static void Mystery_DeleteYesNo(MysteryWork *wk) {
+static void Mystery_DeleteYesNumber(MysteryWork *wk) {
     if (wk->yesNo != NULL) {
         MysteryYesNo_Delete(wk->yesNo);
         wk->yesNo = NULL;
@@ -1691,7 +1692,7 @@ static void Mystery_CreateList(MysteryWork *wk, u32 type, HeapID heapId) {
             }
         }
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 0x18, 15, 3);
-        MysteryActors_ResetPalAnim(&wk->actors);
+        MysteryActors_ResetPaletteAnim(&wk->actors);
     }
 }
 
@@ -1715,12 +1716,12 @@ static u32 Mystery_UpdateList(MysteryWork *wk) {
 static void Mystery_OnListMove(void *work) {
     MysteryWork *wk = work;
 
-    MysteryActors_ResetPalAnim(&wk->actors);
+    MysteryActors_ResetPaletteAnim(&wk->actors);
 }
 
-static void Mystery_CreateCardWin(MysteryWork *wk, HeapID heapId) {
-    if (wk->cardWin == NULL) {
-        MysteryTextWinEntry entries[2] = {
+static void Mystery_CreateCardWindow(MysteryWork *wk, HeapID heapId) {
+    if (wk->cardWindow == NULL) {
+        MysteryTextWindowEntry entries[2] = {
             { 1, 2, 30, 2, 0, NULL, TRUE, 0, 0, PRINT_COLOR(15, 2, 0) },
             { 2, 6, 28, 15, 0, NULL, FALSE, 0, 4, PRINT_COLOR(15, 2, 0) },
         };
@@ -1729,7 +1730,7 @@ static void Mystery_CreateCardWin(MysteryWork *wk, HeapID heapId) {
         GFL_StrBufLoadFixedString(entries[0].str, wk->recv.gift.title, 37);
         entries[1].str = GFL_StrBufCreate(253, heapId);
         GFL_StrBufLoadFixedString(entries[1].str, wk->recv.text, 253);
-        wk->cardWin = MysteryTextWin_Create(0, entries, 2, 4, 15, wk->queue, wk->msgData, wk->font, heapId);
+        wk->cardWindow = MysteryTextWindow_Create(0, entries, 2, 4, 15, wk->queue, wk->msgData, wk->font, heapId);
         GFL_StrBufFree(entries[0].str);
         GFL_StrBufFree(entries[1].str);
         MysteryBg_Load(&wk->bg, MYSTERY_BG_CARD_TEXT);
@@ -1739,12 +1740,12 @@ static void Mystery_CreateCardWin(MysteryWork *wk, HeapID heapId) {
     }
 }
 
-static void Mystery_DeleteCardWin(MysteryWork *wk) {
-    if (wk->cardWin != NULL) {
+static void Mystery_DeleteCardWindow(MysteryWork *wk) {
+    if (wk->cardWindow != NULL) {
         G2S_BlendNone();
-        MysteryTextWin_Clear(wk->cardWin);
-        MysteryTextWin_Delete(wk->cardWin);
-        wk->cardWin = NULL;
+        MysteryTextWindow_Clear(wk->cardWindow);
+        MysteryTextWindow_Delete(wk->cardWindow);
+        wk->cardWindow = NULL;
         GFL_BGSysLoadScr(4);
         GFL_BGSysSetBGEnabled(6, FALSE);
     }
@@ -1908,8 +1909,8 @@ static void MysteryEffect_Fall(MysteryEffect *effect) {
         alpha = effect->frame * 16 / 120;
         Mystery_SetBlendAlpha(alpha, 16 - alpha);
         effect->blend = effect->frame * 0x7fff / 120;
-        MysteryPal_Blend(15, effect->bgFadeColors, effect->blend, 0, effect->kindColors, effect->baseColors);
-        MysteryPal_Blend(31, effect->subFadeColors, effect->blend, 0, effect->kindColors, effect->baseColors);
+        MysteryPalette_Blend(15, effect->bgFadeColors, effect->blend, 0, effect->kindColors, effect->baseColors);
+        MysteryPalette_Blend(31, effect->subFadeColors, effect->blend, 0, effect->kindColors, effect->baseColors);
         if (effect->frame++ > 120) {
             G2_BlendNone();
             MysteryBgScroll_SetSpeed(effect->scroll, MYSTERY_SCROLL_FAST);
@@ -1970,8 +1971,8 @@ static void MysteryEffect_FallSpecial(MysteryEffect *effect) {
         alpha = effect->frame * 16 / 120;
         Mystery_SetBlendAlpha(alpha, 16 - alpha);
         effect->blend = effect->frame * 0x7fff / 120;
-        MysteryPal_Blend(15, effect->bgFadeColors, effect->blend, 0, effect->kindColors, effect->baseColors);
-        MysteryPal_Blend(31, effect->subFadeColors, effect->blend, 0, effect->kindColors, effect->baseColors);
+        MysteryPalette_Blend(15, effect->bgFadeColors, effect->blend, 0, effect->kindColors, effect->baseColors);
+        MysteryPalette_Blend(31, effect->subFadeColors, effect->blend, 0, effect->kindColors, effect->baseColors);
         if (effect->frame++ > 120) {
             G2_BlendNone();
             effect->frame = 0;
@@ -2029,7 +2030,7 @@ static void MysteryEffect_FallSpecial(MysteryEffect *effect) {
         break;
     case SPECIAL_FALL_STATE_FADE_PALETTE:
         effect->blend = effect->frame * 0x7fff / 120;
-        MysteryPal_Blend(14, effect->objFadeColors, effect->blend, 14, effect->objColors, effect->whiteColors);
+        MysteryPalette_Blend(14, effect->objFadeColors, effect->blend, 14, effect->objColors, effect->whiteColors);
         if (effect->frame++ > 120) {
             MysteryBgScroll_SetSpeed(effect->scroll, MYSTERY_SCROLL_SLOW);
             effect->frame = 0;
@@ -2057,8 +2058,8 @@ static void MysteryEffect_FadeBack(MysteryEffect *effect) {
         break;
     case FADE_BACK_STATE_FADE:
         effect->blend = effect->frame * 0x7fff / 60;
-        MysteryPal_Blend(15, effect->bgFadeColors, effect->blend, 0, effect->baseColors, effect->kindColors);
-        MysteryPal_Blend(31, effect->subFadeColors, effect->blend, 0, effect->baseColors, effect->kindColors);
+        MysteryPalette_Blend(15, effect->bgFadeColors, effect->blend, 0, effect->baseColors, effect->kindColors);
+        MysteryPalette_Blend(31, effect->subFadeColors, effect->blend, 0, effect->baseColors, effect->kindColors);
         if (effect->frame++ > 60) {
             effect->frame = 0;
             effect->state = FADE_BACK_STATE_END;
@@ -2175,11 +2176,11 @@ static void MysteryBgScroll_Fast(MysteryBgScroll *scroll) {
     GFL_BGSysMoveBGReq(7, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
 }
 
-static void MysteryOamMsg_Init(MysteryOamMsg *msg, const MysteryActors *actors, CellActorUnit *unit, PrintQueue *queue,
-                               MsgData *msgData, u32 msgId, Font *font, HeapID heapId) {
+static void MysteryOamMessage_Init(MysteryOamMessage *msg, const MysteryActors *actors, CellActorUnit *unit,
+                                   PrintQueue *queue, MsgData *msgData, u32 msgId, Font *font, HeapID heapId) {
     ClActorSetup setup;
 
-    MI_CpuFill8(msg, 0, sizeof(MysteryOamMsg));
+    MI_CpuFill8(msg, 0, sizeof(MysteryOamMessage));
     msg->actors = actors;
     msg->bmpOam = BmpOam_Init(heapId, unit);
     MI_CpuFill8(&setup, 0, sizeof(setup));
@@ -2194,15 +2195,15 @@ static void MysteryOamMsg_Init(MysteryOamMsg *msg, const MysteryActors *actors, 
     ClActor_SetVisible(MysteryActors_GetActor(actors, ACTOR_HINT), TRUE);
 }
 
-static void MysteryOamMsg_Exit(MysteryOamMsg *msg) {
+static void MysteryOamMessage_Exit(MysteryOamMessage *msg) {
     MysteryOamText_Clear(msg->text);
     ClActor_SetVisible(MysteryActors_GetActor(msg->actors, ACTOR_HINT), FALSE);
     MysteryOamText_Delete(msg->text);
     BmpOam_Exit(msg->bmpOam);
-    MI_CpuFill8(msg, 0, sizeof(MysteryOamMsg));
+    MI_CpuFill8(msg, 0, sizeof(MysteryOamMessage));
 }
 
-static BOOL MysteryOamMsg_Update(MysteryOamMsg *msg) {
+static BOOL MysteryOamMessage_Update(MysteryOamMessage *msg) {
     return MysteryOamText_Update(msg->text);
 }
 

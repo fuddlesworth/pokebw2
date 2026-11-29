@@ -20,42 +20,42 @@
 #include "system/ui/ui_bmp_oam.h"
 #include "system/ui/ui_print_system.h"
 
-// The parameters of a menu button, which BrBtnWork_GetParam reads from its data
+// The parameters of a menu button, which BattleRecorderButtonWork_GetParam reads from its data
 enum {
-    BR_BTN_PARAM_TYPE,
-    BR_BTN_PARAM_DATA1,
-    BR_BTN_PARAM_DATA2,
-    BR_BTN_PARAM_VALID,
-    BR_BTN_PARAM_MENUID,
-    BR_BTN_PARAM_UNVALID_TYPE,
-    BR_BTN_PARAM_UNVALID_DATA,
-    BR_BTN_PARAM_VALID_TYPE,
-    BR_BTN_PARAM_X,
-    BR_BTN_PARAM_Y,
+    BATTLE_RECORDER_BUTTON_PARAM_TYPE,
+    BATTLE_RECORDER_BUTTON_PARAM_DATA1,
+    BATTLE_RECORDER_BUTTON_PARAM_DATA2,
+    BATTLE_RECORDER_BUTTON_PARAM_VALID,
+    BATTLE_RECORDER_BUTTON_PARAM_MENUID,
+    BATTLE_RECORDER_BUTTON_PARAM_UNVALID_TYPE,
+    BATTLE_RECORDER_BUTTON_PARAM_UNVALID_DATA,
+    BATTLE_RECORDER_BUTTON_PARAM_VALID_TYPE,
+    BATTLE_RECORDER_BUTTON_PARAM_X,
+    BATTLE_RECORDER_BUTTON_PARAM_Y,
 };
 
-// How BrBtnWork_StartMove moves a button
+// How BattleRecorderButtonWork_StartMove moves a button
 enum {
     // Up or down to the target
-    BR_BTN_MOVE_TARGET,
+    BATTLE_RECORDER_BUTTON_MOVE_TARGET,
     // Down to its place in the menu
-    BR_BTN_MOVE_RETURN,
+    BATTLE_RECORDER_BUTTON_MOVE_RETURN,
     // Off the top of the sub screen, then from the top of the main screen to the target
-    BR_BTN_MOVE_TO_MAIN,
+    BATTLE_RECORDER_BUTTON_MOVE_TO_MAIN,
     // Off the top of the main screen, then from the top of the sub screen to the target
-    BR_BTN_MOVE_TO_SUB,
+    BATTLE_RECORDER_BUTTON_MOVE_TO_SUB,
     // To the target, more slowly
-    BR_BTN_MOVE_TARGET_SLOW,
+    BATTLE_RECORDER_BUTTON_MOVE_TARGET_SLOW,
 };
 
 // A button of the menus
-typedef struct BrBtnWork {
+typedef struct BattleRecorderButtonWork {
     BOOL is_use;
     u32 display;
     BrBtn *btn;
-    const BrBtnData *data;
-    BOOL (*moveFunc)(struct BrBtnWork *p_wk);
-    BrPoint target;
+    const BattleRecorderButtonData *data;
+    BOOL (*moveFunction)(struct BattleRecorderButtonWork *p_wk);
+    BattleRecorderPoint target;
     u32 seq;
     s16 start;
     s16 end;
@@ -63,13 +63,13 @@ typedef struct BrBtnWork {
     s16 max;
     u32 objID;
     // Kept at the button's position while it moves, for the ball effect
-    BrPoint *follow;
+    BattleRecorderPoint *follow;
     BrRes *res;
     HeapID heapId;
     CellActorUnit *unit;
     BmpOamSys *bmpoam;
     StrBuf *str;
-} BrBtnWork;
+} BattleRecorderButtonWork;
 
 struct BrBtnSys {
     HeapID heapId;
@@ -80,89 +80,99 @@ struct BrBtnSys {
     // FALSE while the menu waits for a button
     BOOL isBusy;
     u32 input;
-    u32 btnType;
+    u32 buttonType;
     BOOL isValid;
     u32 data1;
     u32 data2;
     u32 trgIdx;
-    BrPoint trgPos;
-    u8 btn_max;
-    u8 btn_num;
-    u8 btn_stack_max;
-    u8 btn_stack_num;
-    BrBtnWork *btn_stack;
-    BrBtnWork *btn;
-    BrBtnDataSys *btnData;
+    BattleRecorderPoint trgPosition;
+    u8 button_max;
+    u8 button_number;
+    u8 button_stack_max;
+    u8 button_stack_number;
+    BattleRecorderButtonWork *button_stack;
+    BattleRecorderButtonWork *btn;
+    BrBtnDataSys *buttonData;
     BmpOamSys *bmpoam;
     PrintQueue *que;
     BrMsgWin *text;
     // Copied to the outer result on menu exit; current producers only set 0.
     u32 exitResult;
-    BrBallEffect *ballEff;
-    BrBtnRecovery *recovery;
+    BrBallEffect *ballEffect;
+    BattleRecorderButtonRecovery *recovery;
 };
 
 // The buttons of the menus behind the current one, the top first
-static const BrPoint sc_stack_pos[] = {
+static const BattleRecorderPoint sc_stack_position[] = {
     { 42, 169 },
     { 42, 153 },
     { 42, 137 },
     { 42, 121 },
 };
 
-static void BrBtnSys_PushStack(BrBtnSys *p_wk, const BrBtnWork *cp_btn, u32 display);
-static BOOL BrBtnSys_PopStack(BrBtnSys *p_wk, BrBtnWork *p_btn);
-static void BrBtnSys_LoadMenu(BrBtnSys *p_wk, u32 menuID, const BrPoint *cp_pos);
-static void BrBtnRecovery_Push(BrBtnRecovery *p_wk, u16 menuID, u16 btnID);
-static void BrBtnRecovery_Pop(BrBtnRecovery *p_wk);
-static void BrBtnSys_SetStackPalette(BrBtnSys *p_wk, u32 mode);
-static void BrBtnSys_Seq_Start(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Main(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Hide(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Change(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Show(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Return(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Stack(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Unstack(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_End(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Info(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Open(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnSys_Seq_Close(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnWork_Init(BrBtnWork *p_wk, const BrBtnData *cp_data, CellActorUnit *unit, BmpOamSys *bmpoam,
-                           BrRes *res, const StrBuf *str, u32 objID, HeapID heapId);
-static void BrBtnWork_Exit(BrBtnWork *p_wk);
-static BOOL BrBtnWork_GetTrg(const BrBtnWork *cp_wk, u32 x, u32 y);
-static void BrBtnWork_StartMove(BrBtnWork *p_wk, u32 type, const BrPoint *cp_pos);
-static BOOL BrBtnWork_MainMove(BrBtnWork *p_wk);
-static void BrBtnWork_ChangeDisplay(BrBtnWork *p_wk, u32 display);
-static void BrBtnWork_Copy(const BrBtnSys *cp_sys, BrBtnWork *p_dst, const BrBtnWork *cp_src, u32 display);
-static void BrBtnWork_SetStackPos(BrBtnWork *p_wk, u16 idx);
-static void BrBtnWork_GetPos(const BrBtnWork *cp_wk, BrPoint *p_pos);
-static void BrBtnWork_SetPosY(BrBtnWork *p_wk, s16 y);
-static u32 BrBtnWork_GetParam(const BrBtnWork *cp_wk, u32 paramID);
-static void BrBtnWork_SetSoftPriority(BrBtnWork *p_wk, u16 priority);
-static void BrBtnWork_SetBgPriority(BrBtnWork *p_wk, u32 priority);
-static void BrBtnWork_SetPalette(BrBtnWork *p_wk, u32 plt);
-static void BrBtnWork_SetFollow(BrBtnWork *p_wk, BrPoint *p_pos);
-static BOOL BrBtnWork_Move_Target(BrBtnWork *p_wk);
-static BOOL BrBtnWork_Move_Return(BrBtnWork *p_wk);
-static BOOL BrBtnWork_Move_ToMain(BrBtnWork *p_wk);
-static BOOL BrBtnWork_Move_ToSub(BrBtnWork *p_wk);
-static BOOL BrBtnWork_Move_TargetSlow(BrBtnWork *p_wk);
-static void BrBtn_SetPos(BrBtn *p_wk, s16 x, s16 y);
-static void BrBtn_GetPos(const BrBtn *cp_wk, s16 *p_x, s16 *p_y);
-static void BrBtn_SetSoftPriority(BrBtn *p_wk, u8 priority);
-static u8 BrBtn_GetSoftPriority(const BrBtn *cp_wk);
-static void BrBtn_SetBgPriority(BrBtn *p_wk, u8 priority);
-static u8 BrBtn_GetBgPriority(const BrBtn *cp_wk);
-static void BrBtn_SetPalette(BrBtn *p_wk, u32 plt);
+static void BattleRecorderButtonSystem_PushStack(BrBtnSys *p_wk, const BattleRecorderButtonWork *cp_button,
+                                                 u32 display);
+static BOOL BattleRecorderButtonSystem_PopStack(BrBtnSys *p_wk, BattleRecorderButtonWork *p_button);
+static void BattleRecorderButtonSystem_LoadMenu(BrBtnSys *p_wk, u32 menuID, const BattleRecorderPoint *cp_position);
+static void BattleRecorderButtonRecovery_Push(BattleRecorderButtonRecovery *p_wk, u16 menuID, u16 buttonID);
+static void BattleRecorderButtonRecovery_Pop(BattleRecorderButtonRecovery *p_wk);
+static void BattleRecorderButtonSystem_SetStackPalette(BrBtnSys *p_wk, u32 mode);
+static void BattleRecorderButtonSystem_Sequence_Start(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Main(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Hide(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Change(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Show(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Return(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Stack(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Unstack(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_End(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Info(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Open(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonSystem_Sequence_Close(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderButtonWork_Init(BattleRecorderButtonWork *p_wk, const BattleRecorderButtonData *cp_data,
+                                          CellActorUnit *unit, BmpOamSys *bmpoam, BrRes *res, const StrBuf *str,
+                                          u32 objID, HeapID heapId);
+static void BattleRecorderButtonWork_Exit(BattleRecorderButtonWork *p_wk);
+static BOOL BattleRecorderButtonWork_GetTrg(const BattleRecorderButtonWork *cp_work, u32 x, u32 y);
+static void BattleRecorderButtonWork_StartMove(BattleRecorderButtonWork *p_wk, u32 type,
+                                               const BattleRecorderPoint *cp_position);
+static BOOL BattleRecorderButtonWork_MainMove(BattleRecorderButtonWork *p_wk);
+static void BattleRecorderButtonWork_ChangeDisplay(BattleRecorderButtonWork *p_wk, u32 display);
+static void BattleRecorderButtonWork_Copy(const BrBtnSys *cp_system, BattleRecorderButtonWork *p_dst,
+                                          const BattleRecorderButtonWork *cp_src, u32 display);
+static void BattleRecorderButtonWork_SetStackPosition(BattleRecorderButtonWork *p_wk, u16 idx);
+static void BattleRecorderButtonWork_GetPosition(const BattleRecorderButtonWork *cp_work,
+                                                 BattleRecorderPoint *p_position);
+static void BattleRecorderButtonWork_SetPositionY(BattleRecorderButtonWork *p_wk, s16 y);
+static u32 BattleRecorderButtonWork_GetParam(const BattleRecorderButtonWork *cp_work, u32 paramID);
+static void BattleRecorderButtonWork_SetSoftPriority(BattleRecorderButtonWork *p_wk, u16 priority);
+static void BattleRecorderButtonWork_SetBgPriority(BattleRecorderButtonWork *p_wk, u32 priority);
+static void BattleRecorderButtonWork_SetPalette(BattleRecorderButtonWork *p_wk, u32 plt);
+static void BattleRecorderButtonWork_SetFollow(BattleRecorderButtonWork *p_wk, BattleRecorderPoint *p_position);
+static BOOL BattleRecorderButtonWork_Move_Target(BattleRecorderButtonWork *p_wk);
+static BOOL BattleRecorderButtonWork_Move_Return(BattleRecorderButtonWork *p_wk);
+static BOOL BattleRecorderButtonWork_Move_ToMain(BattleRecorderButtonWork *p_wk);
+static BOOL BattleRecorderButtonWork_Move_ToSub(BattleRecorderButtonWork *p_wk);
+static BOOL BattleRecorderButtonWork_Move_TargetSlow(BattleRecorderButtonWork *p_wk);
+static void BattleRecorderButton_SetPosition(BrBtn *p_wk, s16 x, s16 y);
+static void BattleRecorderButton_GetPosition(const BrBtn *cp_work, s16 *p_x, s16 *p_y);
+static void BattleRecorderButton_SetSoftPriority(BrBtn *p_wk, u8 priority);
+static u8 BattleRecorderButton_GetSoftPriority(const BrBtn *cp_work);
+static void BattleRecorderButton_SetBgPriority(BrBtn *p_wk, u8 priority);
+static u8 BattleRecorderButton_GetBgPriority(const BrBtn *cp_work);
+static void BattleRecorderButton_SetPalette(BrBtn *p_wk, u32 plt);
 
-BrBtnSys *BrBtnSys_Init(int menuID, CellActorUnit *unit, BrRes *res, BrRecordInfo *recordInfo, BrBtnRecovery *recovery,
-                        BrBallEffect *ballEff, HeapID heapId) {
+BrBtnSys *BattleRecorderButtonSystem_Init(int menuID, CellActorUnit *unit, BrRes *res, BrRecordInfo *recordInfo,
+                                          BattleRecorderButtonRecovery *recovery, BrBallEffect *ballEffect,
+                                          HeapID heapId) {
     BrBtnSys *p_wk;
     int i;
 
-    GFL_ASSERT(menuID < BR_MENUID_MAX);
+    // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_MENUID_MAX
+    // (BR_MENUID_MAX)
+    if (!(menuID < BATTLE_RECORDER_MENUID_MAX)) {
+        GFL_DebugAssertFail("", 0, "menuID < BR_MENUID_MAX");
+    }
     p_wk = GFL_HeapAllocate(heapId, sizeof(BrBtnSys), FALSE, "br_btn.c", 318);
     MI_CpuFill8(p_wk, 0, sizeof(BrBtnSys));
     p_wk->res = res;
@@ -171,246 +181,260 @@ BrBtnSys *BrBtnSys_Init(int menuID, CellActorUnit *unit, BrRes *res, BrRecordInf
     p_wk->recovery = recovery;
     p_wk->bmpoam = BmpOam_Init(heapId, unit);
     p_wk->que = PrintQueue_CreateDefault(heapId);
-    p_wk->ballEff = ballEff;
+    p_wk->ballEffect = ballEffect;
     p_wk->isBusy = TRUE;
     {
-        BrBtnDataSetup setup;
+        BattleRecorderButtonDataSetup setup;
 
-        MI_CpuFill8(&setup, 0, sizeof(BrBtnDataSetup));
+        MI_CpuFill8(&setup, 0, sizeof(BattleRecorderButtonDataSetup));
         setup.recordInfo = recordInfo;
-        p_wk->btnData = BrBtnData_Init(&setup, heapId);
+        p_wk->buttonData = BattleRecorderButtonData_Init(&setup, heapId);
     }
 
-    if (menuID >= BR_MENUID_MUSICAL_TOP) {
-        p_wk->objID = BR_RES_OBJ_MUSICAL_BTN_M;
+    if (menuID >= BATTLE_RECORDER_MENUID_MUSICAL_TOP) {
+        p_wk->objID = BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_BUTTON_M;
     } else {
-        p_wk->objID = BR_RES_OBJ_BROWSE_BTN_M;
+        p_wk->objID = BATTLE_RECORDER_RESOURCE_OBJ_BROWSE_BUTTON_M;
     }
-    BrRes_LoadOBJ(p_wk->res, p_wk->objID, heapId);
-    BrRes_LoadOBJ(p_wk->res, p_wk->objID + 1, heapId);
+    BattleRecorderResource_LoadOBJ(p_wk->res, p_wk->objID, heapId);
+    BattleRecorderResource_LoadOBJ(p_wk->res, p_wk->objID + 1, heapId);
 
-    p_wk->btn_max = BrBtnData_GetMaxNum(p_wk->btnData);
+    p_wk->button_max = BattleRecorderButtonData_GetMaxNumber(p_wk->buttonData);
     {
-        u32 size = sizeof(BrBtnWork) * p_wk->btn_max;
+        u32 size = sizeof(BattleRecorderButtonWork) * p_wk->button_max;
 
         p_wk->btn = GFL_HeapAllocate(heapId, size, FALSE, "br_btn.c", 358);
         MI_CpuFill8(p_wk->btn, 0, size);
     }
-    p_wk->btn_stack_max = BR_BTN_SYS_STACK_MAX;
-    p_wk->btn_stack = GFL_HeapAllocate(heapId, sizeof(BrBtnWork) * BR_BTN_SYS_STACK_MAX, FALSE, "br_btn.c", 368);
-    MI_CpuFill8(p_wk->btn_stack, 0, sizeof(BrBtnWork) * BR_BTN_SYS_STACK_MAX);
-    p_wk->seq = BrSeq_Init(p_wk, BrBtnSys_Seq_Start, heapId);
+    p_wk->button_stack_max = BATTLE_RECORDER_BUTTON_SYSTEM_STACK_MAX;
+    p_wk->button_stack = GFL_HeapAllocate(
+        heapId, sizeof(BattleRecorderButtonWork) * BATTLE_RECORDER_BUTTON_SYSTEM_STACK_MAX, FALSE, "br_btn.c", 368);
+    MI_CpuFill8(p_wk->button_stack, 0, sizeof(BattleRecorderButtonWork) * BATTLE_RECORDER_BUTTON_SYSTEM_STACK_MAX);
+    p_wk->seq = BattleRecorderSequence_Init(p_wk, BattleRecorderButtonSystem_Sequence_Start, heapId);
 
-    if (p_wk->recovery->stack_num != 0) {
-        MsgData *msg = BrRes_GetMsgData(res);
+    if (p_wk->recovery->stack_number != 0) {
+        MsgData *msg = BattleRecorderResource_GetMessageData(res);
 
-        for (i = 0; i < p_wk->recovery->stack_num; i++) {
-            const BrBtnData *cp_data =
-                BrBtnData_GetData(p_wk->btnData, p_wk->recovery->stack[i].menuID, p_wk->recovery->stack[i].btnID);
-            StrBuf *str = BrBtnData_CreateStr(p_wk->btnData, cp_data, msg, HEAPID_TAIL(heapId));
-            BrBtnWork btn;
+        for (i = 0; i < p_wk->recovery->stack_number; i++) {
+            const BattleRecorderButtonData *cp_data = BattleRecorderButtonData_GetData(
+                p_wk->buttonData, p_wk->recovery->stack[i].menuID, p_wk->recovery->stack[i].buttonID);
+            StrBuf *str = BattleRecorderButtonData_CreateString(p_wk->buttonData, cp_data, msg, HEAPID_TAIL(heapId));
+            BattleRecorderButtonWork btn;
 
-            MI_CpuFill8(&btn, 0, sizeof(BrBtnWork));
-            BrBtnWork_Init(&btn, cp_data, unit, p_wk->bmpoam, res, str, p_wk->objID, heapId);
-            BrBtnSys_PushStack(p_wk, &btn, CLACT_SURFACE_MAIN);
+            MI_CpuFill8(&btn, 0, sizeof(BattleRecorderButtonWork));
+            BattleRecorderButtonWork_Init(&btn, cp_data, unit, p_wk->bmpoam, res, str, p_wk->objID, heapId);
+            BattleRecorderButtonSystem_PushStack(p_wk, &btn, CLACT_SURFACE_MAIN);
             GFL_StrBufFree(str);
         }
-        for (i = 0; i < p_wk->btn_stack_num; i++) {
-            BrBtnWork_SetStackPos(&p_wk->btn_stack[p_wk->btn_stack_num - i - 1], i);
+        for (i = 0; i < p_wk->button_stack_number; i++) {
+            BattleRecorderButtonWork_SetStackPosition(&p_wk->button_stack[p_wk->button_stack_number - i - 1], i);
         }
-        BrSeq_SetNext(p_wk->seq, BrBtnSys_Seq_Unstack);
-        p_wk->btnType = BR_BTN_TYPE_RETURN;
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderButtonSystem_Sequence_Unstack);
+        p_wk->buttonType = BATTLE_RECORDER_BUTTON_TYPE_RETURN;
     } else {
-        MsgData *msg = BrRes_GetMsgData(res);
+        MsgData *msg = BattleRecorderResource_GetMessageData(res);
 
-        p_wk->btn_num = BrBtnData_GetNum(p_wk->btnData, menuID);
-        for (i = 0; i < p_wk->btn_num; i++) {
-            const BrBtnData *cp_data = BrBtnData_GetData(p_wk->btnData, menuID, i);
-            StrBuf *str = BrBtnData_CreateStr(p_wk->btnData, cp_data, msg, HEAPID_TAIL(heapId));
+        p_wk->button_number = BattleRecorderButtonData_GetNumber(p_wk->buttonData, menuID);
+        for (i = 0; i < p_wk->button_number; i++) {
+            const BattleRecorderButtonData *cp_data = BattleRecorderButtonData_GetData(p_wk->buttonData, menuID, i);
+            StrBuf *str = BattleRecorderButtonData_CreateString(p_wk->buttonData, cp_data, msg, HEAPID_TAIL(heapId));
 
-            BrBtnWork_Init(&p_wk->btn[i], cp_data, unit, p_wk->bmpoam, res, str, p_wk->objID, heapId);
+            BattleRecorderButtonWork_Init(&p_wk->btn[i], cp_data, unit, p_wk->bmpoam, res, str, p_wk->objID, heapId);
             GFL_StrBufFree(str);
         }
-        for (i = 0; i < p_wk->btn_num; i++) {
-            BrBtnWork_SetPosY(&p_wk->btn[i], 224);
+        for (i = 0; i < p_wk->button_number; i++) {
+            BattleRecorderButtonWork_SetPositionY(&p_wk->btn[i], 224);
         }
-        BrSeq_SetNext(p_wk->seq, BrBtnSys_Seq_Open);
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderButtonSystem_Sequence_Open);
     }
     return p_wk;
 }
 
-void BrBtnSys_Exit(BrBtnSys *p_wk) {
+void BattleRecorderButtonSystem_Exit(BrBtnSys *p_wk) {
     int i;
 
-    BrSeq_Exit(p_wk->seq);
+    BattleRecorderSequence_Exit(p_wk->seq);
     if (p_wk->text != NULL) {
-        BrText_Exit(p_wk->text, p_wk->res);
+        BattleRecorderText_Exit(p_wk->text, p_wk->res);
         p_wk->text = NULL;
     }
-    for (i = 0; i < p_wk->btn_stack_num; i++) {
-        BrBtnWork_Exit(&p_wk->btn_stack[i]);
+    for (i = 0; i < p_wk->button_stack_number; i++) {
+        BattleRecorderButtonWork_Exit(&p_wk->button_stack[i]);
     }
-    GFL_HeapFree(p_wk->btn_stack);
-    for (i = 0; i < p_wk->btn_num; i++) {
-        BrBtnWork_Exit(&p_wk->btn[i]);
+    GFL_HeapFree(p_wk->button_stack);
+    for (i = 0; i < p_wk->button_number; i++) {
+        BattleRecorderButtonWork_Exit(&p_wk->btn[i]);
     }
     GFL_HeapFree(p_wk->btn);
-    BrRes_UnloadOBJ(p_wk->res, p_wk->objID);
-    BrRes_UnloadOBJ(p_wk->res, p_wk->objID + 1);
-    BrBtnData_Exit(p_wk->btnData);
+    BattleRecorderResource_UnloadOBJ(p_wk->res, p_wk->objID);
+    BattleRecorderResource_UnloadOBJ(p_wk->res, p_wk->objID + 1);
+    BattleRecorderButtonData_Exit(p_wk->buttonData);
     BmpOam_Exit(p_wk->bmpoam);
     PrintQueue_Free(p_wk->que);
     GFL_HeapFree(p_wk);
 }
 
-void BrBtnSys_Main(BrBtnSys *p_wk) {
-    BrSeq_Main(p_wk->seq);
+void BattleRecorderButtonSystem_Main(BrBtnSys *p_wk) {
+    BattleRecorderSequence_Main(p_wk->seq);
     PrintQueue_Main(p_wk->que);
     if (p_wk->text != NULL) {
-        BrText_Main(p_wk->text);
+        BattleRecorderText_Main(p_wk->text);
     }
 }
 
-u32 BrBtnSys_GetInput(const BrBtnSys *cp_wk, u32 *p_data1, u32 *p_data2) {
+u32 BattleRecorderButtonSystem_GetInput(const BrBtnSys *cp_work, u32 *p_data1, u32 *p_data2) {
     if (p_data1 != NULL) {
-        *p_data1 = cp_wk->data1;
+        *p_data1 = cp_work->data1;
     }
     if (p_data2 != NULL) {
-        *p_data2 = cp_wk->data2;
+        *p_data2 = cp_work->data2;
     }
-    return cp_wk->input;
+    return cp_work->input;
 }
 
-BOOL BrBtnSys_IsBusy(const BrBtnSys *cp_wk) {
-    return cp_wk->isBusy;
+BOOL BattleRecorderButtonSystem_IsBusy(const BrBtnSys *cp_work) {
+    return cp_work->isBusy;
 }
 
-u32 BrBtnSys_GetExitResult(const BrBtnSys *cp_wk) {
-    return cp_wk->exitResult;
+u32 BattleRecorderButtonSystem_GetExitResult(const BrBtnSys *cp_work) {
+    return cp_work->exitResult;
 }
 
-static void BrBtnSys_PushStack(BrBtnSys *p_wk, const BrBtnWork *cp_btn, u32 display) {
+static void BattleRecorderButtonSystem_PushStack(BrBtnSys *p_wk, const BattleRecorderButtonWork *cp_button,
+                                                 u32 display) {
     int i;
 
-    GFL_ASSERT(p_wk->btn_stack_num < p_wk->btn_stack_max);
-    BrBtnWork_Copy(p_wk, &p_wk->btn_stack[p_wk->btn_stack_num], cp_btn, display);
-    p_wk->btn_stack_num++;
-    for (i = 0; i < p_wk->btn_stack_num; i++) {
-        BrBtnWork_SetSoftPriority(&p_wk->btn_stack[i], (p_wk->btn_stack_num - i) * 2 + 1);
-        BrBtnWork_SetBgPriority(&p_wk->btn_stack[i], 1);
+    // GFL_ASSERT written out: the game prints the names this code had before, for button_stack_max (btn_stack_max),
+    // button_stack_number (btn_stack_num)
+    if (!(p_wk->button_stack_number < p_wk->button_stack_max)) {
+        GFL_DebugAssertFail("", 0, "p_wk->btn_stack_num < p_wk->btn_stack_max");
+    }
+    BattleRecorderButtonWork_Copy(p_wk, &p_wk->button_stack[p_wk->button_stack_number], cp_button, display);
+    p_wk->button_stack_number++;
+    for (i = 0; i < p_wk->button_stack_number; i++) {
+        BattleRecorderButtonWork_SetSoftPriority(&p_wk->button_stack[i], (p_wk->button_stack_number - i) * 2 + 1);
+        BattleRecorderButtonWork_SetBgPriority(&p_wk->button_stack[i], 1);
     }
 }
 
-static BOOL BrBtnSys_PopStack(BrBtnSys *p_wk, BrBtnWork *p_btn) {
-    if (p_wk->btn_stack_num != 0) {
-        p_wk->btn_stack_num--;
-        *p_btn = p_wk->btn_stack[p_wk->btn_stack_num];
-        MI_CpuFill8(&p_wk->btn_stack[p_wk->btn_stack_num], 0, sizeof(BrBtnWork));
+static BOOL BattleRecorderButtonSystem_PopStack(BrBtnSys *p_wk, BattleRecorderButtonWork *p_button) {
+    if (p_wk->button_stack_number != 0) {
+        p_wk->button_stack_number--;
+        *p_button = p_wk->button_stack[p_wk->button_stack_number];
+        MI_CpuFill8(&p_wk->button_stack[p_wk->button_stack_number], 0, sizeof(BattleRecorderButtonWork));
         return TRUE;
     }
     return FALSE;
 }
 
-static void BrBtnSys_LoadMenu(BrBtnSys *p_wk, u32 menuID, const BrPoint *cp_pos) {
+static void BattleRecorderButtonSystem_LoadMenu(BrBtnSys *p_wk, u32 menuID, const BattleRecorderPoint *cp_position) {
     int i;
     MsgData *msg;
 
-    for (i = 0; i < p_wk->btn_max; i++) {
-        BrBtnWork_Exit(&p_wk->btn[i]);
+    for (i = 0; i < p_wk->button_max; i++) {
+        BattleRecorderButtonWork_Exit(&p_wk->btn[i]);
     }
 
-    msg = BrRes_GetMsgData(p_wk->res);
-    p_wk->btn_num = BrBtnData_GetNum(p_wk->btnData, menuID);
-    for (i = 0; i < p_wk->btn_num; i++) {
-        const BrBtnData *cp_data = BrBtnData_GetData(p_wk->btnData, menuID, i);
-        StrBuf *str = BrBtnData_CreateStr(p_wk->btnData, cp_data, msg, HEAPID_TAIL(p_wk->heapId));
+    msg = BattleRecorderResource_GetMessageData(p_wk->res);
+    p_wk->button_number = BattleRecorderButtonData_GetNumber(p_wk->buttonData, menuID);
+    for (i = 0; i < p_wk->button_number; i++) {
+        const BattleRecorderButtonData *cp_data = BattleRecorderButtonData_GetData(p_wk->buttonData, menuID, i);
+        StrBuf *str = BattleRecorderButtonData_CreateString(p_wk->buttonData, cp_data, msg, HEAPID_TAIL(p_wk->heapId));
 
-        BrBtnWork_Init(&p_wk->btn[i], cp_data, p_wk->unit, p_wk->bmpoam, p_wk->res, str, p_wk->objID, p_wk->heapId);
+        BattleRecorderButtonWork_Init(&p_wk->btn[i], cp_data, p_wk->unit, p_wk->bmpoam, p_wk->res, str, p_wk->objID,
+                                      p_wk->heapId);
         GFL_StrBufFree(str);
-        BrBtnWork_SetSoftPriority(&p_wk->btn[i], 3);
-        if (cp_pos != NULL) {
-            BrBtn_SetPos(p_wk->btn[i].btn, cp_pos->x, cp_pos->y);
+        BattleRecorderButtonWork_SetSoftPriority(&p_wk->btn[i], 3);
+        if (cp_position != NULL) {
+            BattleRecorderButton_SetPosition(p_wk->btn[i].btn, cp_position->x, cp_position->y);
         }
     }
 }
 
-static void BrBtnRecovery_Push(BrBtnRecovery *p_wk, u16 menuID, u16 btnID) {
-    GFL_ASSERT(p_wk->stack_num < BR_BTN_SYS_STACK_MAX);
-    p_wk->stack[p_wk->stack_num].menuID = menuID;
-    p_wk->stack[p_wk->stack_num].btnID = btnID;
-    p_wk->stack_num++;
+static void BattleRecorderButtonRecovery_Push(BattleRecorderButtonRecovery *p_wk, u16 menuID, u16 buttonID) {
+    // GFL_ASSERT written out: the game prints the names this code had before, for
+    // BATTLE_RECORDER_BUTTON_SYSTEM_STACK_MAX (BR_BTN_SYS_STACK_MAX), stack_number (stack_num)
+    if (!(p_wk->stack_number < BATTLE_RECORDER_BUTTON_SYSTEM_STACK_MAX)) {
+        GFL_DebugAssertFail("", 0, "p_wk->stack_num < BR_BTN_SYS_STACK_MAX");
+    }
+    p_wk->stack[p_wk->stack_number].menuID = menuID;
+    p_wk->stack[p_wk->stack_number].buttonID = buttonID;
+    p_wk->stack_number++;
 }
 
-static void BrBtnRecovery_Pop(BrBtnRecovery *p_wk) {
-    if (p_wk->stack_num != 0) {
-        p_wk->stack_num--;
+static void BattleRecorderButtonRecovery_Pop(BattleRecorderButtonRecovery *p_wk) {
+    if (p_wk->stack_number != 0) {
+        p_wk->stack_number--;
     }
 }
 
 // Lights the buttons of the stack that can be pressed to return: the top one, or after a return the top two
 enum {
-    BR_BTN_STACK_ACTIVE_TOP = 0,
-    BR_BTN_STACK_ACTIVE_TOP_TWO = 1,
+    BATTLE_RECORDER_BUTTON_STACK_ACTIVE_TOP = 0,
+    BATTLE_RECORDER_BUTTON_STACK_ACTIVE_TOP_TWO = 1,
 };
 
-static void BrBtnSys_SetStackPalette(BrBtnSys *p_wk, u32 mode) {
+static void BattleRecorderButtonSystem_SetStackPalette(BrBtnSys *p_wk, u32 mode) {
     int i;
     BOOL isActive;
 
-    for (i = 0; i < p_wk->btn_stack_num; i++) {
+    for (i = 0; i < p_wk->button_stack_number; i++) {
         switch (mode) {
-        case BR_BTN_STACK_ACTIVE_TOP:
-            isActive = i == p_wk->btn_stack_num - 1;
+        case BATTLE_RECORDER_BUTTON_STACK_ACTIVE_TOP:
+            isActive = i == p_wk->button_stack_number - 1;
             break;
-        case BR_BTN_STACK_ACTIVE_TOP_TWO:
-            isActive = i >= p_wk->btn_stack_num - 2;
+        case BATTLE_RECORDER_BUTTON_STACK_ACTIVE_TOP_TWO:
+            isActive = i >= p_wk->button_stack_number - 2;
             break;
         }
         if (isActive) {
-            BrBtnWork_SetPalette(&p_wk->btn_stack[i], 0);
+            BattleRecorderButtonWork_SetPalette(&p_wk->button_stack[i], 0);
         } else {
-            BrBtnWork_SetPalette(&p_wk->btn_stack[i], 1);
+            BattleRecorderButtonWork_SetPalette(&p_wk->button_stack[i], 1);
         }
     }
 }
 
-static void BrBtnSys_Seq_Start(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Main);
+static void BattleRecorderButtonSystem_Sequence_Start(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Main);
 }
 
-static void BrBtnSys_Seq_Main(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Main(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
     BOOL isTrg = FALSE;
     u32 x, y;
     int i;
 
-    p_wk->input = BR_BTN_INPUT_NONE;
+    p_wk->input = BATTLE_RECORDER_BUTTON_INPUT_NONE;
     p_wk->isBusy = FALSE;
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-        for (i = 0; i < p_wk->btn_max; i++) {
-            if (BrBtnWork_GetTrg(&p_wk->btn[i], x, y)) {
-                if (BrBtnWork_GetParam(&p_wk->btn[i], BR_BTN_PARAM_VALID)) {
+        for (i = 0; i < p_wk->button_max; i++) {
+            if (BattleRecorderButtonWork_GetTrg(&p_wk->btn[i], x, y)) {
+                if (BattleRecorderButtonWork_GetParam(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_PARAM_VALID)) {
                     if (p_wk->text != NULL) {
-                        BrText_Exit(p_wk->text, p_wk->res);
+                        BattleRecorderText_Exit(p_wk->text, p_wk->res);
                         p_wk->text = NULL;
                     }
                     GFL_SndSEPlay(0x703);
                     p_wk->trgIdx = i;
                     isTrg = TRUE;
-                    p_wk->trgPos.x = x;
-                    p_wk->trgPos.y = y;
-                    BrBallEff_Start(p_wk->ballEff, BR_BALL_EFFECT_TOUCH, &p_wk->trgPos);
-                    BrBtnWork_SetFollow(&p_wk->btn[p_wk->trgIdx], &p_wk->trgPos);
-                    p_wk->exitResult = BR_RESULT_EXIT;
+                    p_wk->trgPosition.x = x;
+                    p_wk->trgPosition.y = y;
+                    BattleRecorderBallEffect_Start(p_wk->ballEffect, BATTLE_RECORDER_BALL_EFFECT_TOUCH,
+                                                   &p_wk->trgPosition);
+                    BattleRecorderButtonWork_SetFollow(&p_wk->btn[p_wk->trgIdx], &p_wk->trgPosition);
+                    p_wk->exitResult = BATTLE_RECORDER_RESULT_EXIT;
                 } else {
-                    u32 type = BrBtnWork_GetParam(&p_wk->btn[i], BR_BTN_PARAM_UNVALID_TYPE);
-                    u32 data = BrBtnWork_GetParam(&p_wk->btn[i], BR_BTN_PARAM_UNVALID_DATA);
+                    u32 type =
+                        BattleRecorderButtonWork_GetParam(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_PARAM_UNVALID_TYPE);
+                    u32 data =
+                        BattleRecorderButtonWork_GetParam(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_PARAM_UNVALID_DATA);
 
                     GFL_SndSEPlay(0x704);
-                    if (type == BR_BTN_INVALID_TYPE_INFO) {
+                    if (type == BATTLE_RECORDER_BUTTON_INVALID_TYPE_INFO) {
                         p_wk->trgIdx = i;
-                        BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Info);
+                        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Info);
                     }
                 }
                 break;
@@ -420,173 +444,178 @@ static void BrBtnSys_Seq_Main(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
 
     if (isTrg) {
         p_wk->isBusy = TRUE;
-        p_wk->btnType = BrBtnWork_GetParam(&p_wk->btn[p_wk->trgIdx], BR_BTN_PARAM_TYPE);
-        p_wk->isValid = BrBtnWork_GetParam(&p_wk->btn[p_wk->trgIdx], BR_BTN_PARAM_VALID);
-        p_wk->data1 = BrBtnWork_GetParam(&p_wk->btn[p_wk->trgIdx], BR_BTN_PARAM_DATA1);
-        p_wk->data2 = BrBtnWork_GetParam(&p_wk->btn[p_wk->trgIdx], BR_BTN_PARAM_DATA2);
-        for (i = 0; i < p_wk->btn_num; i++) {
+        p_wk->buttonType =
+            BattleRecorderButtonWork_GetParam(&p_wk->btn[p_wk->trgIdx], BATTLE_RECORDER_BUTTON_PARAM_TYPE);
+        p_wk->isValid = BattleRecorderButtonWork_GetParam(&p_wk->btn[p_wk->trgIdx], BATTLE_RECORDER_BUTTON_PARAM_VALID);
+        p_wk->data1 = BattleRecorderButtonWork_GetParam(&p_wk->btn[p_wk->trgIdx], BATTLE_RECORDER_BUTTON_PARAM_DATA1);
+        p_wk->data2 = BattleRecorderButtonWork_GetParam(&p_wk->btn[p_wk->trgIdx], BATTLE_RECORDER_BUTTON_PARAM_DATA2);
+        for (i = 0; i < p_wk->button_number; i++) {
             if (i == p_wk->trgIdx) {
-                BrBtnWork_SetSoftPriority(&p_wk->btn[i], 1);
+                BattleRecorderButtonWork_SetSoftPriority(&p_wk->btn[i], 1);
             } else {
-                BrBtnWork_SetSoftPriority(&p_wk->btn[i], 3);
+                BattleRecorderButtonWork_SetSoftPriority(&p_wk->btn[i], 3);
             }
         }
 
-        switch (p_wk->btnType) {
-        case BR_BTN_TYPE_RETURN:
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Return);
+        switch (p_wk->buttonType) {
+        case BATTLE_RECORDER_BUTTON_TYPE_RETURN:
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Return);
             break;
-        case BR_BTN_TYPE_SELECT:
-        case BR_BTN_TYPE_MENU:
-        case BR_BTN_TYPE_CHANGE_DISPLAY:
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Hide);
+        case BATTLE_RECORDER_BUTTON_TYPE_SELECT:
+        case BATTLE_RECORDER_BUTTON_TYPE_MENU:
+        case BATTLE_RECORDER_BUTTON_TYPE_CHANGE_DISPLAY:
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Hide);
             break;
-        case BR_BTN_TYPE_EXIT:
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Close);
+        case BATTLE_RECORDER_BUTTON_TYPE_EXIT:
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Close);
             break;
         default:
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_End);
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_End);
             break;
         }
     }
 }
 
 enum {
-    BR_BTN_HIDE_STEP_MOVE_OTHERS = 0,
-    BR_BTN_HIDE_STEP_WAIT_MOVE = 1,
-    BR_BTN_HIDE_STEP_CHANGE = 2,
+    BATTLE_RECORDER_BUTTON_HIDE_STEP_MOVE_OTHERS = 0,
+    BATTLE_RECORDER_BUTTON_HIDE_STEP_WAIT_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_HIDE_STEP_CHANGE = 2,
 };
 
-static void BrBtnSys_Seq_Hide(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Hide(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BTN_HIDE_STEP_MOVE_OTHERS: {
-        BrPoint pos;
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BUTTON_HIDE_STEP_MOVE_OTHERS: {
+        BattleRecorderPoint pos;
 
-        for (i = 0; i < p_wk->btn_num; i++) {
+        for (i = 0; i < p_wk->button_number; i++) {
             if (p_wk->trgIdx != i) {
-                BrBtnWork_GetPos(&p_wk->btn[p_wk->trgIdx], &pos);
-                BrBtnWork_StartMove(&p_wk->btn[i], BR_BTN_MOVE_TARGET, &pos);
+                BattleRecorderButtonWork_GetPosition(&p_wk->btn[p_wk->trgIdx], &pos);
+                BattleRecorderButtonWork_StartMove(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_MOVE_TARGET, &pos);
             }
         }
-        *p_seq = BR_BTN_HIDE_STEP_WAIT_MOVE;
+        *p_sequence = BATTLE_RECORDER_BUTTON_HIDE_STEP_WAIT_MOVE;
         break;
     }
-    case BR_BTN_HIDE_STEP_WAIT_MOVE: {
+    case BATTLE_RECORDER_BUTTON_HIDE_STEP_WAIT_MOVE: {
         BOOL isEnd = TRUE;
 
-        for (i = 0; i < p_wk->btn_num; i++) {
-            isEnd &= BrBtnWork_MainMove(&p_wk->btn[i]);
+        for (i = 0; i < p_wk->button_number; i++) {
+            isEnd &= BattleRecorderButtonWork_MainMove(&p_wk->btn[i]);
         }
         if (isEnd) {
-            *p_seq = BR_BTN_HIDE_STEP_CHANGE;
+            *p_sequence = BATTLE_RECORDER_BUTTON_HIDE_STEP_CHANGE;
         }
         break;
     }
-    case BR_BTN_HIDE_STEP_CHANGE:
+    case BATTLE_RECORDER_BUTTON_HIDE_STEP_CHANGE:
         // Both branches start the same sequence
-        if (p_wk->btnType == BR_BTN_TYPE_CHANGE_DISPLAY) {
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Change);
+        if (p_wk->buttonType == BATTLE_RECORDER_BUTTON_TYPE_CHANGE_DISPLAY) {
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Change);
             return;
         } else {
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Change);
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Change);
         }
         break;
     }
 }
 
-static void BrBtnSys_Seq_Change(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Change(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
     int i;
 
-    if (p_wk->btnType <= BR_BTN_TYPE_MENU) {
-        BrPoint pos;
+    if (p_wk->buttonType <= BATTLE_RECORDER_BUTTON_TYPE_MENU) {
+        BattleRecorderPoint pos;
         u32 nextMenuID = p_wk->data1;
 
-        BrBtnWork_GetPos(&p_wk->btn[p_wk->trgIdx], &pos);
-        BrBtnSys_PushStack(p_wk, &p_wk->btn[p_wk->trgIdx], CLACT_SURFACE_SUB);
-        BrBtnRecovery_Push(p_wk->recovery, BrBtnWork_GetParam(&p_wk->btn[p_wk->trgIdx], BR_BTN_PARAM_MENUID),
-                           p_wk->trgIdx);
-        MI_CpuFill8(&p_wk->btn[p_wk->trgIdx], 0, sizeof(BrBtnWork));
+        BattleRecorderButtonWork_GetPosition(&p_wk->btn[p_wk->trgIdx], &pos);
+        BattleRecorderButtonSystem_PushStack(p_wk, &p_wk->btn[p_wk->trgIdx], CLACT_SURFACE_SUB);
+        BattleRecorderButtonRecovery_Push(
+            p_wk->recovery,
+            BattleRecorderButtonWork_GetParam(&p_wk->btn[p_wk->trgIdx], BATTLE_RECORDER_BUTTON_PARAM_MENUID),
+            p_wk->trgIdx);
+        MI_CpuFill8(&p_wk->btn[p_wk->trgIdx], 0, sizeof(BattleRecorderButtonWork));
         pos.y = -32;
-        BrBtnSys_LoadMenu(p_wk, nextMenuID, &pos);
-        BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Stack);
-    } else if (p_wk->btnType == BR_BTN_TYPE_RETURN) {
-        BrBtnWork btn;
+        BattleRecorderButtonSystem_LoadMenu(p_wk, nextMenuID, &pos);
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Stack);
+    } else if (p_wk->buttonType == BATTLE_RECORDER_BUTTON_TYPE_RETURN) {
+        BattleRecorderButtonWork btn;
 
-        BrBtnRecovery_Pop(p_wk->recovery);
-        if (BrBtnSys_PopStack(p_wk, &btn)) {
-            u32 menuID = BrBtnWork_GetParam(&btn, BR_BTN_PARAM_MENUID);
-            BrPoint pos;
+        BattleRecorderButtonRecovery_Pop(p_wk->recovery);
+        if (BattleRecorderButtonSystem_PopStack(p_wk, &btn)) {
+            u32 menuID = BattleRecorderButtonWork_GetParam(&btn, BATTLE_RECORDER_BUTTON_PARAM_MENUID);
+            BattleRecorderPoint pos;
             u32 y;
 
             GFL_ASSERT(btn.is_use);
-            pos.x = BrBtnData_GetParam(btn.data, BR_BTN_DATA_PARAM_X);
-            pos.y = BrBtnData_GetParam(btn.data, BR_BTN_DATA_PARAM_Y);
-            BrBtnSys_LoadMenu(p_wk, menuID, &pos);
+            pos.x = BattleRecorderButtonData_GetParam(btn.data, BATTLE_RECORDER_BUTTON_DATA_PARAM_X);
+            pos.y = BattleRecorderButtonData_GetParam(btn.data, BATTLE_RECORDER_BUTTON_DATA_PARAM_Y);
+            BattleRecorderButtonSystem_LoadMenu(p_wk, menuID, &pos);
 
-            y = BrBtnData_GetParam(btn.data, BR_BTN_DATA_PARAM_Y);
-            for (i = 0; i < p_wk->btn_num; i++) {
-                if (y == BrBtnData_GetParam(p_wk->btn[i].data, BR_BTN_DATA_PARAM_Y)) {
-                    BrBtnWork_SetSoftPriority(&p_wk->btn[i], 1);
+            y = BattleRecorderButtonData_GetParam(btn.data, BATTLE_RECORDER_BUTTON_DATA_PARAM_Y);
+            for (i = 0; i < p_wk->button_number; i++) {
+                if (y == BattleRecorderButtonData_GetParam(p_wk->btn[i].data, BATTLE_RECORDER_BUTTON_DATA_PARAM_Y)) {
+                    BattleRecorderButtonWork_SetSoftPriority(&p_wk->btn[i], 1);
                 }
             }
-            BrBtnWork_Exit(&btn);
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Show);
+            BattleRecorderButtonWork_Exit(&btn);
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Show);
         }
     } else {
-        BrBtnSys_PushStack(p_wk, &p_wk->btn[p_wk->trgIdx], CLACT_SURFACE_SUB);
-        BrBtnRecovery_Push(p_wk->recovery, BrBtnWork_GetParam(&p_wk->btn[p_wk->trgIdx], BR_BTN_PARAM_MENUID),
-                           p_wk->trgIdx);
-        MI_CpuFill8(&p_wk->btn[p_wk->trgIdx], 0, sizeof(BrBtnWork));
-        for (i = 0; i < p_wk->btn_num; i++) {
-            BrBtnWork_Exit(&p_wk->btn[i]);
+        BattleRecorderButtonSystem_PushStack(p_wk, &p_wk->btn[p_wk->trgIdx], CLACT_SURFACE_SUB);
+        BattleRecorderButtonRecovery_Push(
+            p_wk->recovery,
+            BattleRecorderButtonWork_GetParam(&p_wk->btn[p_wk->trgIdx], BATTLE_RECORDER_BUTTON_PARAM_MENUID),
+            p_wk->trgIdx);
+        MI_CpuFill8(&p_wk->btn[p_wk->trgIdx], 0, sizeof(BattleRecorderButtonWork));
+        for (i = 0; i < p_wk->button_number; i++) {
+            BattleRecorderButtonWork_Exit(&p_wk->btn[i]);
         }
-        BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Stack);
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Stack);
     }
 }
 
 enum {
-    BR_BTN_SHOW_STEP_MOVE_TO_MENU = 0,
-    BR_BTN_SHOW_STEP_WAIT_MOVE = 1,
-    BR_BTN_SHOW_STEP_NEXT = 2,
+    BATTLE_RECORDER_BUTTON_SHOW_STEP_MOVE_TO_MENU = 0,
+    BATTLE_RECORDER_BUTTON_SHOW_STEP_WAIT_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_SHOW_STEP_NEXT = 2,
 };
 
-static void BrBtnSys_Seq_Show(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Show(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BTN_SHOW_STEP_MOVE_TO_MENU:
-        for (i = 0; i < p_wk->btn_num; i++) {
-            BrBtnWork_StartMove(&p_wk->btn[i], BR_BTN_MOVE_RETURN, NULL);
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BUTTON_SHOW_STEP_MOVE_TO_MENU:
+        for (i = 0; i < p_wk->button_number; i++) {
+            BattleRecorderButtonWork_StartMove(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_MOVE_RETURN, NULL);
         }
-        *p_seq = BR_BTN_SHOW_STEP_WAIT_MOVE;
+        *p_sequence = BATTLE_RECORDER_BUTTON_SHOW_STEP_WAIT_MOVE;
         break;
-    case BR_BTN_SHOW_STEP_WAIT_MOVE: {
+    case BATTLE_RECORDER_BUTTON_SHOW_STEP_WAIT_MOVE: {
         BOOL isEnd = TRUE;
 
-        for (i = 0; i < p_wk->btn_num; i++) {
-            isEnd &= BrBtnWork_MainMove(&p_wk->btn[i]);
+        for (i = 0; i < p_wk->button_number; i++) {
+            isEnd &= BattleRecorderButtonWork_MainMove(&p_wk->btn[i]);
         }
         if (isEnd) {
-            *p_seq = BR_BTN_SHOW_STEP_NEXT;
+            *p_sequence = BATTLE_RECORDER_BUTTON_SHOW_STEP_NEXT;
         }
         break;
     }
-    case BR_BTN_SHOW_STEP_NEXT:
-        switch (p_wk->btnType) {
-        case BR_BTN_TYPE_SELECT:
-        case BR_BTN_TYPE_MENU:
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_End);
+    case BATTLE_RECORDER_BUTTON_SHOW_STEP_NEXT:
+        switch (p_wk->buttonType) {
+        case BATTLE_RECORDER_BUTTON_TYPE_SELECT:
+        case BATTLE_RECORDER_BUTTON_TYPE_MENU:
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_End);
             break;
-        case BR_BTN_TYPE_CHANGE_DISPLAY:
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Stack);
+        case BATTLE_RECORDER_BUTTON_TYPE_CHANGE_DISPLAY:
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Stack);
             break;
         default:
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_End);
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_End);
             break;
         }
         break;
@@ -594,290 +623,295 @@ static void BrBtnSys_Seq_Show(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
 }
 
 enum {
-    BR_BTN_RETURN_STEP_MOVE_OFFSCREEN = 0,
-    BR_BTN_RETURN_STEP_WAIT_MOVE = 1,
-    BR_BTN_RETURN_STEP_UNSTACK = 2,
+    BATTLE_RECORDER_BUTTON_RETURN_STEP_MOVE_OFFSCREEN = 0,
+    BATTLE_RECORDER_BUTTON_RETURN_STEP_WAIT_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_RETURN_STEP_UNSTACK = 2,
 };
 
-static void BrBtnSys_Seq_Return(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Return(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BTN_RETURN_STEP_MOVE_OFFSCREEN:
-        for (i = 0; i < p_wk->btn_num; i++) {
-            BrPoint pos;
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BUTTON_RETURN_STEP_MOVE_OFFSCREEN:
+        for (i = 0; i < p_wk->button_number; i++) {
+            BattleRecorderPoint pos;
 
-            BrBtnWork_GetPos(&p_wk->btn[i], &pos);
+            BattleRecorderButtonWork_GetPosition(&p_wk->btn[i], &pos);
             pos.y = 224;
-            BrBtnWork_StartMove(&p_wk->btn[i], BR_BTN_MOVE_TARGET_SLOW, &pos);
+            BattleRecorderButtonWork_StartMove(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_MOVE_TARGET_SLOW, &pos);
         }
-        *p_seq = BR_BTN_RETURN_STEP_WAIT_MOVE;
+        *p_sequence = BATTLE_RECORDER_BUTTON_RETURN_STEP_WAIT_MOVE;
         break;
-    case BR_BTN_RETURN_STEP_WAIT_MOVE: {
+    case BATTLE_RECORDER_BUTTON_RETURN_STEP_WAIT_MOVE: {
         BOOL isEnd = TRUE;
 
-        for (i = 0; i < p_wk->btn_num; i++) {
-            isEnd &= BrBtnWork_MainMove(&p_wk->btn[i]);
+        for (i = 0; i < p_wk->button_number; i++) {
+            isEnd &= BattleRecorderButtonWork_MainMove(&p_wk->btn[i]);
         }
         if (isEnd) {
-            *p_seq = BR_BTN_RETURN_STEP_UNSTACK;
+            *p_sequence = BATTLE_RECORDER_BUTTON_RETURN_STEP_UNSTACK;
         }
         break;
     }
-    case BR_BTN_RETURN_STEP_UNSTACK:
-        BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Unstack);
+    case BATTLE_RECORDER_BUTTON_RETURN_STEP_UNSTACK:
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Unstack);
         break;
     }
 }
 
 enum {
-    BR_BTN_STACK_STEP_MOVE_STACK = 0,
-    BR_BTN_STACK_STEP_WAIT_MOVE = 1,
-    BR_BTN_STACK_STEP_PRINT_PROMPT = 2,
-    BR_BTN_STACK_STEP_NEXT = 3,
+    BATTLE_RECORDER_BUTTON_STACK_STEP_MOVE_STACK = 0,
+    BATTLE_RECORDER_BUTTON_STACK_STEP_WAIT_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_STACK_STEP_PRINT_PROMPT = 2,
+    BATTLE_RECORDER_BUTTON_STACK_STEP_NEXT = 3,
 };
 
-static void BrBtnSys_Seq_Stack(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Stack(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BTN_STACK_STEP_MOVE_STACK:
-        for (i = 0; i < p_wk->btn_stack_num; i++) {
-            if (i == p_wk->btn_stack_num - 1) {
-                BrBtnWork_StartMove(&p_wk->btn_stack[i], BR_BTN_MOVE_TO_MAIN, &sc_stack_pos[0]);
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BUTTON_STACK_STEP_MOVE_STACK:
+        for (i = 0; i < p_wk->button_stack_number; i++) {
+            if (i == p_wk->button_stack_number - 1) {
+                BattleRecorderButtonWork_StartMove(&p_wk->button_stack[i], BATTLE_RECORDER_BUTTON_MOVE_TO_MAIN,
+                                                   &sc_stack_position[0]);
             } else {
-                BrBtnWork_StartMove(&p_wk->btn_stack[i], BR_BTN_MOVE_TARGET_SLOW,
-                                    &sc_stack_pos[p_wk->btn_stack_num - i - 1]);
+                BattleRecorderButtonWork_StartMove(&p_wk->button_stack[i], BATTLE_RECORDER_BUTTON_MOVE_TARGET_SLOW,
+                                                   &sc_stack_position[p_wk->button_stack_number - i - 1]);
             }
         }
-        *p_seq = BR_BTN_STACK_STEP_WAIT_MOVE;
+        *p_sequence = BATTLE_RECORDER_BUTTON_STACK_STEP_WAIT_MOVE;
         break;
-    case BR_BTN_STACK_STEP_WAIT_MOVE: {
+    case BATTLE_RECORDER_BUTTON_STACK_STEP_WAIT_MOVE: {
         BOOL isEnd = TRUE;
 
-        for (i = 0; i < p_wk->btn_stack_num; i++) {
-            isEnd &= BrBtnWork_MainMove(&p_wk->btn_stack[i]);
+        for (i = 0; i < p_wk->button_stack_number; i++) {
+            isEnd &= BattleRecorderButtonWork_MainMove(&p_wk->button_stack[i]);
         }
         if (isEnd) {
-            BrBtnSys_SetStackPalette(p_wk, BR_BTN_STACK_ACTIVE_TOP);
-            *p_seq = BR_BTN_STACK_STEP_PRINT_PROMPT;
+            BattleRecorderButtonSystem_SetStackPalette(p_wk, BATTLE_RECORDER_BUTTON_STACK_ACTIVE_TOP);
+            *p_sequence = BATTLE_RECORDER_BUTTON_STACK_STEP_PRINT_PROMPT;
         }
         break;
     }
-    case BR_BTN_STACK_STEP_PRINT_PROMPT: {
-        BrBtnWork *p_top = &p_wk->btn_stack[p_wk->btn_stack_num - 1];
-        u32 type = BrBtnWork_GetParam(p_top, BR_BTN_PARAM_TYPE);
-        u16 msgID = BrBtnWork_GetParam(p_top, BR_BTN_PARAM_DATA2);
+    case BATTLE_RECORDER_BUTTON_STACK_STEP_PRINT_PROMPT: {
+        BattleRecorderButtonWork *p_top = &p_wk->button_stack[p_wk->button_stack_number - 1];
+        u32 type = BattleRecorderButtonWork_GetParam(p_top, BATTLE_RECORDER_BUTTON_PARAM_TYPE);
+        u16 messageID = BattleRecorderButtonWork_GetParam(p_top, BATTLE_RECORDER_BUTTON_PARAM_DATA2);
 
-        if (type == BR_BTN_TYPE_MENU) {
+        if (type == BATTLE_RECORDER_BUTTON_TYPE_MENU) {
             if (p_wk->text == NULL) {
-                p_wk->text = BrText_Init(p_wk->res, p_wk->que, p_wk->heapId);
+                p_wk->text = BattleRecorderText_Init(p_wk->res, p_wk->que, p_wk->heapId);
             }
-            BrText_Print(p_wk->text, p_wk->res, msgID);
+            BattleRecorderText_Print(p_wk->text, p_wk->res, messageID);
         }
-        *p_seq = BR_BTN_STACK_STEP_NEXT;
+        *p_sequence = BATTLE_RECORDER_BUTTON_STACK_STEP_NEXT;
         break;
     }
-    case BR_BTN_STACK_STEP_NEXT:
-        switch (p_wk->btnType) {
-        case BR_BTN_TYPE_SELECT:
-        case BR_BTN_TYPE_MENU:
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Show);
+    case BATTLE_RECORDER_BUTTON_STACK_STEP_NEXT:
+        switch (p_wk->buttonType) {
+        case BATTLE_RECORDER_BUTTON_TYPE_SELECT:
+        case BATTLE_RECORDER_BUTTON_TYPE_MENU:
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Show);
             break;
         default:
-            BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_End);
+            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_End);
         }
         break;
     }
 }
 
 enum {
-    BR_BTN_UNSTACK_STEP_MOVE_STACK = 0,
-    BR_BTN_UNSTACK_STEP_WAIT_MOVE = 1,
-    BR_BTN_UNSTACK_STEP_CHANGE = 2,
+    BATTLE_RECORDER_BUTTON_UNSTACK_STEP_MOVE_STACK = 0,
+    BATTLE_RECORDER_BUTTON_UNSTACK_STEP_WAIT_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_UNSTACK_STEP_CHANGE = 2,
 };
 
-static void BrBtnSys_Seq_Unstack(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Unstack(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BTN_UNSTACK_STEP_MOVE_STACK:
-        for (i = 0; i < p_wk->btn_stack_num; i++) {
-            if (i == p_wk->btn_stack_num - 1) {
-                BrPoint pos;
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BUTTON_UNSTACK_STEP_MOVE_STACK:
+        for (i = 0; i < p_wk->button_stack_number; i++) {
+            if (i == p_wk->button_stack_number - 1) {
+                BattleRecorderPoint pos;
 
-                pos.x = BrBtnData_GetParam(p_wk->btn_stack[i].data, BR_BTN_DATA_PARAM_X);
-                pos.y = BrBtnData_GetParam(p_wk->btn_stack[i].data, BR_BTN_DATA_PARAM_Y);
-                BrBtnWork_StartMove(&p_wk->btn_stack[i], BR_BTN_MOVE_TO_SUB, &pos);
-                BrBtnWork_SetSoftPriority(&p_wk->btn_stack[i], 1);
+                pos.x =
+                    BattleRecorderButtonData_GetParam(p_wk->button_stack[i].data, BATTLE_RECORDER_BUTTON_DATA_PARAM_X);
+                pos.y =
+                    BattleRecorderButtonData_GetParam(p_wk->button_stack[i].data, BATTLE_RECORDER_BUTTON_DATA_PARAM_Y);
+                BattleRecorderButtonWork_StartMove(&p_wk->button_stack[i], BATTLE_RECORDER_BUTTON_MOVE_TO_SUB, &pos);
+                BattleRecorderButtonWork_SetSoftPriority(&p_wk->button_stack[i], 1);
             } else {
-                BrBtnWork_StartMove(&p_wk->btn_stack[i], BR_BTN_MOVE_TARGET_SLOW,
-                                    &sc_stack_pos[p_wk->btn_stack_num - i - 2]);
+                BattleRecorderButtonWork_StartMove(&p_wk->button_stack[i], BATTLE_RECORDER_BUTTON_MOVE_TARGET_SLOW,
+                                                   &sc_stack_position[p_wk->button_stack_number - i - 2]);
             }
         }
-        for (i = 0; i < p_wk->btn_num; i++) {
-            BrBtnWork_SetSoftPriority(&p_wk->btn[i], 3);
+        for (i = 0; i < p_wk->button_number; i++) {
+            BattleRecorderButtonWork_SetSoftPriority(&p_wk->btn[i], 3);
         }
-        *p_seq = BR_BTN_UNSTACK_STEP_WAIT_MOVE;
+        *p_sequence = BATTLE_RECORDER_BUTTON_UNSTACK_STEP_WAIT_MOVE;
         break;
-    case BR_BTN_UNSTACK_STEP_WAIT_MOVE: {
+    case BATTLE_RECORDER_BUTTON_UNSTACK_STEP_WAIT_MOVE: {
         BOOL isEnd = TRUE;
 
-        for (i = 0; i < p_wk->btn_stack_num; i++) {
-            isEnd &= BrBtnWork_MainMove(&p_wk->btn_stack[i]);
+        for (i = 0; i < p_wk->button_stack_number; i++) {
+            isEnd &= BattleRecorderButtonWork_MainMove(&p_wk->button_stack[i]);
         }
         if (isEnd) {
-            BrBtnSys_SetStackPalette(p_wk, BR_BTN_STACK_ACTIVE_TOP_TWO);
-            *p_seq = BR_BTN_UNSTACK_STEP_CHANGE;
+            BattleRecorderButtonSystem_SetStackPalette(p_wk, BATTLE_RECORDER_BUTTON_STACK_ACTIVE_TOP_TWO);
+            *p_sequence = BATTLE_RECORDER_BUTTON_UNSTACK_STEP_CHANGE;
         }
         break;
     }
-    case BR_BTN_UNSTACK_STEP_CHANGE:
-        BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Change);
+    case BATTLE_RECORDER_BUTTON_UNSTACK_STEP_CHANGE:
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Change);
         break;
     }
 }
 
 enum {
-    BR_BTN_END_STEP_REPORT_INPUT = 0,
+    BATTLE_RECORDER_BUTTON_END_STEP_REPORT_INPUT = 0,
 };
 
-static void BrBtnSys_Seq_End(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_End(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
 
-    switch (*p_seq) {
-    case BR_BTN_END_STEP_REPORT_INPUT:
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BUTTON_END_STEP_REPORT_INPUT:
         if (p_wk->isValid) {
-            switch (p_wk->btnType) {
-            case BR_BTN_TYPE_SELECT:
-            case BR_BTN_TYPE_MENU:
-            case BR_BTN_TYPE_RETURN:
+            switch (p_wk->buttonType) {
+            case BATTLE_RECORDER_BUTTON_TYPE_SELECT:
+            case BATTLE_RECORDER_BUTTON_TYPE_MENU:
+            case BATTLE_RECORDER_BUTTON_TYPE_RETURN:
                 break;
-            case BR_BTN_TYPE_EXIT:
-                p_wk->input = BR_BTN_INPUT_EXIT;
+            case BATTLE_RECORDER_BUTTON_TYPE_EXIT:
+                p_wk->input = BATTLE_RECORDER_BUTTON_INPUT_EXIT;
                 break;
-            case BR_BTN_TYPE_CHANGE_DISPLAY:
-                p_wk->input = BR_BTN_INPUT_SELECT;
+            case BATTLE_RECORDER_BUTTON_TYPE_CHANGE_DISPLAY:
+                p_wk->input = BATTLE_RECORDER_BUTTON_INPUT_SELECT;
                 break;
             }
         }
-        BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Main);
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Main);
         break;
     }
 }
 
 enum {
-    BR_BTN_INFO_STEP_PRINT = 0,
-    BR_BTN_INFO_STEP_WAIT_FRAME = 1,
-    BR_BTN_INFO_STEP_RETURN_TO_INPUT = 2,
+    BATTLE_RECORDER_BUTTON_INFO_STEP_PRINT = 0,
+    BATTLE_RECORDER_BUTTON_INFO_STEP_WAIT_FRAME = 1,
+    BATTLE_RECORDER_BUTTON_INFO_STEP_RETURN_TO_INPUT = 2,
 };
 
-static void BrBtnSys_Seq_Info(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Info(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
 
-    switch (*p_seq) {
-    case BR_BTN_INFO_STEP_PRINT: {
-        u32 msgID = BrBtnWork_GetParam(&p_wk->btn[p_wk->trgIdx], BR_BTN_PARAM_UNVALID_DATA);
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BUTTON_INFO_STEP_PRINT: {
+        u32 messageID =
+            BattleRecorderButtonWork_GetParam(&p_wk->btn[p_wk->trgIdx], BATTLE_RECORDER_BUTTON_PARAM_UNVALID_DATA);
 
         if (p_wk->text == NULL) {
-            p_wk->text = BrText_Init(p_wk->res, p_wk->que, p_wk->heapId);
+            p_wk->text = BattleRecorderText_Init(p_wk->res, p_wk->que, p_wk->heapId);
         }
-        BrText_Print(p_wk->text, p_wk->res, msgID);
-        *p_seq = BR_BTN_INFO_STEP_WAIT_FRAME;
+        BattleRecorderText_Print(p_wk->text, p_wk->res, messageID);
+        *p_sequence = BATTLE_RECORDER_BUTTON_INFO_STEP_WAIT_FRAME;
         break;
     }
-    case BR_BTN_INFO_STEP_WAIT_FRAME:
-        *p_seq = BR_BTN_INFO_STEP_RETURN_TO_INPUT;
+    case BATTLE_RECORDER_BUTTON_INFO_STEP_WAIT_FRAME:
+        *p_sequence = BATTLE_RECORDER_BUTTON_INFO_STEP_RETURN_TO_INPUT;
         break;
-    case BR_BTN_INFO_STEP_RETURN_TO_INPUT:
-        BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Main);
+    case BATTLE_RECORDER_BUTTON_INFO_STEP_RETURN_TO_INPUT:
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Main);
         break;
     }
 }
 
 enum {
-    BR_BTN_OPEN_STEP_MOVE_IN = 0,
-    BR_BTN_OPEN_STEP_WAIT_MOVE = 1,
-    BR_BTN_OPEN_STEP_START = 2,
+    BATTLE_RECORDER_BUTTON_OPEN_STEP_MOVE_IN = 0,
+    BATTLE_RECORDER_BUTTON_OPEN_STEP_WAIT_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_OPEN_STEP_START = 2,
 };
 
-static void BrBtnSys_Seq_Open(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Open(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BTN_OPEN_STEP_MOVE_IN:
-        for (i = 0; i < p_wk->btn_num; i++) {
-            BrPoint pos;
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BUTTON_OPEN_STEP_MOVE_IN:
+        for (i = 0; i < p_wk->button_number; i++) {
+            BattleRecorderPoint pos;
 
-            pos.x = BrBtnWork_GetParam(&p_wk->btn[i], BR_BTN_PARAM_X);
-            pos.y = BrBtnWork_GetParam(&p_wk->btn[i], BR_BTN_PARAM_Y);
-            BrBtnWork_StartMove(&p_wk->btn[i], BR_BTN_MOVE_TARGET_SLOW, &pos);
+            pos.x = BattleRecorderButtonWork_GetParam(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_PARAM_X);
+            pos.y = BattleRecorderButtonWork_GetParam(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_PARAM_Y);
+            BattleRecorderButtonWork_StartMove(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_MOVE_TARGET_SLOW, &pos);
         }
-        *p_seq = BR_BTN_OPEN_STEP_WAIT_MOVE;
+        *p_sequence = BATTLE_RECORDER_BUTTON_OPEN_STEP_WAIT_MOVE;
         break;
-    case BR_BTN_OPEN_STEP_WAIT_MOVE: {
+    case BATTLE_RECORDER_BUTTON_OPEN_STEP_WAIT_MOVE: {
         BOOL isEnd = TRUE;
 
-        for (i = 0; i < p_wk->btn_num; i++) {
-            isEnd &= BrBtnWork_MainMove(&p_wk->btn[i]);
+        for (i = 0; i < p_wk->button_number; i++) {
+            isEnd &= BattleRecorderButtonWork_MainMove(&p_wk->btn[i]);
         }
         if (isEnd) {
-            *p_seq = BR_BTN_OPEN_STEP_START;
+            *p_sequence = BATTLE_RECORDER_BUTTON_OPEN_STEP_START;
         }
         break;
     }
-    case BR_BTN_OPEN_STEP_START:
-        BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_Start);
+    case BATTLE_RECORDER_BUTTON_OPEN_STEP_START:
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_Start);
         break;
     }
 }
 
 enum {
-    BR_BTN_CLOSE_STEP_MOVE_OUT = 0,
-    BR_BTN_CLOSE_STEP_WAIT_MOVE = 1,
-    BR_BTN_CLOSE_STEP_END = 2,
+    BATTLE_RECORDER_BUTTON_CLOSE_STEP_MOVE_OUT = 0,
+    BATTLE_RECORDER_BUTTON_CLOSE_STEP_WAIT_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_CLOSE_STEP_END = 2,
 };
 
-static void BrBtnSys_Seq_Close(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBtnSys *p_wk = p_wk_adrs;
+static void BattleRecorderButtonSystem_Sequence_Close(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBtnSys *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BTN_CLOSE_STEP_MOVE_OUT:
-        for (i = 0; i < p_wk->btn_num; i++) {
-            BrPoint pos;
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BUTTON_CLOSE_STEP_MOVE_OUT:
+        for (i = 0; i < p_wk->button_number; i++) {
+            BattleRecorderPoint pos;
 
-            BrBtnWork_GetPos(&p_wk->btn[i], &pos);
+            BattleRecorderButtonWork_GetPosition(&p_wk->btn[i], &pos);
             pos.y = 224;
-            BrBtnWork_StartMove(&p_wk->btn[i], BR_BTN_MOVE_TARGET_SLOW, &pos);
+            BattleRecorderButtonWork_StartMove(&p_wk->btn[i], BATTLE_RECORDER_BUTTON_MOVE_TARGET_SLOW, &pos);
         }
-        *p_seq = BR_BTN_CLOSE_STEP_WAIT_MOVE;
+        *p_sequence = BATTLE_RECORDER_BUTTON_CLOSE_STEP_WAIT_MOVE;
         break;
-    case BR_BTN_CLOSE_STEP_WAIT_MOVE: {
+    case BATTLE_RECORDER_BUTTON_CLOSE_STEP_WAIT_MOVE: {
         BOOL isEnd = TRUE;
 
-        for (i = 0; i < p_wk->btn_num; i++) {
-            isEnd &= BrBtnWork_MainMove(&p_wk->btn[i]);
+        for (i = 0; i < p_wk->button_number; i++) {
+            isEnd &= BattleRecorderButtonWork_MainMove(&p_wk->btn[i]);
         }
         if (isEnd) {
-            *p_seq = BR_BTN_CLOSE_STEP_END;
+            *p_sequence = BATTLE_RECORDER_BUTTON_CLOSE_STEP_END;
         }
         break;
     }
-    case BR_BTN_CLOSE_STEP_END:
-        BrSeq_SetNext(p_seqwk, BrBtnSys_Seq_End);
+    case BATTLE_RECORDER_BUTTON_CLOSE_STEP_END:
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderButtonSystem_Sequence_End);
         break;
     }
 }
 
-static void BrBtnWork_Init(BrBtnWork *p_wk, const BrBtnData *cp_data, CellActorUnit *unit, BmpOamSys *bmpoam,
-                           BrRes *res, const StrBuf *str, u32 objID, HeapID heapId) {
+static void BattleRecorderButtonWork_Init(BattleRecorderButtonWork *p_wk, const BattleRecorderButtonData *cp_data,
+                                          CellActorUnit *unit, BmpOamSys *bmpoam, BrRes *res, const StrBuf *str,
+                                          u32 objID, HeapID heapId) {
     GFL_ASSERT(p_wk->is_use == FALSE);
-    MI_CpuFill8(p_wk, 0, sizeof(BrBtnWork));
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderButtonWork));
     p_wk->is_use = TRUE;
     p_wk->display = CLACT_SURFACE_SUB;
     p_wk->data = cp_data;
@@ -889,69 +923,70 @@ static void BrBtnWork_Init(BrBtnWork *p_wk, const BrBtnData *cp_data, CellActorU
     p_wk->str = GFL_StrBufClone(str, heapId);
     {
         ClActorSetup setup;
-        BrResObjData obj;
+        BattleRecorderResourceObjData obj;
 
         MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
-        setup.x = BrBtnData_GetParam(p_wk->data, BR_BTN_DATA_PARAM_X);
-        setup.y = BrBtnData_GetParam(p_wk->data, BR_BTN_DATA_PARAM_Y);
-        setup.sequence = BrBtnData_GetParam(p_wk->data, BR_BTN_DATA_PARAM_ANMSEQ);
+        setup.x = BattleRecorderButtonData_GetParam(p_wk->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_X);
+        setup.y = BattleRecorderButtonData_GetParam(p_wk->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_Y);
+        setup.sequence = BattleRecorderButtonData_GetParam(p_wk->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_ANMSEQ);
         setup.priority = 1;
-        BrRes_GetObjData(res, p_wk->objID + 1, &obj);
-        p_wk->btn = BrBtn_Init(&setup, p_wk->str, 160, p_wk->display, unit, bmpoam, BrRes_GetFont(res), &obj,
-                               HEAPID_TAIL(heapId));
+        BattleRecorderResource_GetObjData(res, p_wk->objID + 1, &obj);
+        p_wk->btn = BattleRecorderButton_Init(&setup, p_wk->str, 160, p_wk->display, unit, bmpoam,
+                                              BattleRecorderResource_GetFont(res), &obj, HEAPID_TAIL(heapId));
     }
 }
 
-static void BrBtnWork_Exit(BrBtnWork *p_wk) {
+static void BattleRecorderButtonWork_Exit(BattleRecorderButtonWork *p_wk) {
     if (p_wk->is_use) {
         GFL_StrBufFree(p_wk->str);
-        BrBtn_Exit(p_wk->btn);
-        MI_CpuFill8(p_wk, 0, sizeof(BrBtnWork));
+        BattleRecorderButton_Exit(p_wk->btn);
+        MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderButtonWork));
     }
 }
 
-static BOOL BrBtnWork_GetTrg(const BrBtnWork *cp_wk, u32 x, u32 y) {
-    if (cp_wk->is_use) {
-        return BrBtn_GetHit(cp_wk->btn, x, y);
+static BOOL BattleRecorderButtonWork_GetTrg(const BattleRecorderButtonWork *cp_work, u32 x, u32 y) {
+    if (cp_work->is_use) {
+        return BattleRecorderButton_GetHit(cp_work->btn, x, y);
     }
     return FALSE;
 }
 
-static void BrBtnWork_StartMove(BrBtnWork *p_wk, u32 type, const BrPoint *cp_pos) {
+static void BattleRecorderButtonWork_StartMove(BattleRecorderButtonWork *p_wk, u32 type,
+                                               const BattleRecorderPoint *cp_position) {
     p_wk->seq = 0;
-    if (cp_pos != NULL) {
-        p_wk->target = *cp_pos;
+    if (cp_position != NULL) {
+        p_wk->target = *cp_position;
     }
     switch (type) {
-    case BR_BTN_MOVE_TARGET:
-        p_wk->moveFunc = BrBtnWork_Move_Target;
+    case BATTLE_RECORDER_BUTTON_MOVE_TARGET:
+        p_wk->moveFunction = BattleRecorderButtonWork_Move_Target;
         break;
-    case BR_BTN_MOVE_RETURN:
-        p_wk->moveFunc = BrBtnWork_Move_Return;
+    case BATTLE_RECORDER_BUTTON_MOVE_RETURN:
+        p_wk->moveFunction = BattleRecorderButtonWork_Move_Return;
         break;
-    case BR_BTN_MOVE_TO_MAIN:
-        p_wk->moveFunc = BrBtnWork_Move_ToMain;
+    case BATTLE_RECORDER_BUTTON_MOVE_TO_MAIN:
+        p_wk->moveFunction = BattleRecorderButtonWork_Move_ToMain;
         break;
-    case BR_BTN_MOVE_TO_SUB:
-        p_wk->moveFunc = BrBtnWork_Move_ToSub;
+    case BATTLE_RECORDER_BUTTON_MOVE_TO_SUB:
+        p_wk->moveFunction = BattleRecorderButtonWork_Move_ToSub;
         break;
-    case BR_BTN_MOVE_TARGET_SLOW:
-        p_wk->moveFunc = BrBtnWork_Move_TargetSlow;
+    case BATTLE_RECORDER_BUTTON_MOVE_TARGET_SLOW:
+        p_wk->moveFunction = BattleRecorderButtonWork_Move_TargetSlow;
         break;
     }
 }
 
-static BOOL BrBtnWork_MainMove(BrBtnWork *p_wk) {
-    if (p_wk->moveFunc != NULL) {
-        BOOL ret = p_wk->moveFunc(p_wk);
+static BOOL BattleRecorderButtonWork_MainMove(BattleRecorderButtonWork *p_wk) {
+    if (p_wk->moveFunction != NULL) {
+        BOOL ret = p_wk->moveFunction(p_wk);
 
         if (ret) {
-            p_wk->moveFunc = NULL;
+            p_wk->moveFunction = NULL;
         }
         if (p_wk->follow != NULL) {
             s16 x, y;
 
-            BrBtn_GetPos(p_wk->btn, &x, &y);
+            BattleRecorderButton_GetPosition(p_wk->btn, &x, &y);
             p_wk->follow->x = x + 80;
             p_wk->follow->y = y;
         }
@@ -960,20 +995,20 @@ static BOOL BrBtnWork_MainMove(BrBtnWork *p_wk) {
     return TRUE;
 }
 
-static void BrBtnWork_ChangeDisplay(BrBtnWork *p_wk, u32 display) {
+static void BattleRecorderButtonWork_ChangeDisplay(BattleRecorderButtonWork *p_wk, u32 display) {
     if (p_wk->display != display) {
         s16 x, y;
         u8 softPriority, bgPriority;
         s32 ofs;
         ClActorSetup setup;
-        BrResObjData obj;
+        BattleRecorderResourceObjData obj;
         Font *font;
 
         p_wk->display = display;
-        BrBtn_GetPos(p_wk->btn, &x, &y);
-        softPriority = BrBtn_GetSoftPriority(p_wk->btn);
-        bgPriority = BrBtn_GetBgPriority(p_wk->btn);
-        BrBtn_Exit(p_wk->btn);
+        BattleRecorderButton_GetPosition(p_wk->btn, &x, &y);
+        softPriority = BattleRecorderButton_GetSoftPriority(p_wk->btn);
+        bgPriority = BattleRecorderButton_GetBgPriority(p_wk->btn);
+        BattleRecorderButton_Exit(p_wk->btn);
         p_wk->follow = NULL;
 
         if (display == CLACT_SURFACE_MAIN) {
@@ -984,80 +1019,83 @@ static void BrBtnWork_ChangeDisplay(BrBtnWork *p_wk, u32 display) {
         MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
         setup.x = x;
         setup.y = y + ofs;
-        setup.sequence = BrBtnData_GetParam(p_wk->data, BR_BTN_DATA_PARAM_ANMSEQ);
+        setup.sequence = BattleRecorderButtonData_GetParam(p_wk->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_ANMSEQ);
         setup.priority = softPriority;
         setup.bgPriority = bgPriority;
-        BrRes_GetObjData(p_wk->res, p_wk->objID + display, &obj);
-        font = BrRes_GetFont(p_wk->res);
+        BattleRecorderResource_GetObjData(p_wk->res, p_wk->objID + display, &obj);
+        font = BattleRecorderResource_GetFont(p_wk->res);
         // The message data and the label's message ID are read and left unused: the label is kept
-        BrRes_GetMsgData(p_wk->res);
-        BrBtnData_GetParam(p_wk->data, BR_BTN_DATA_PARAM_MSGID);
-        p_wk->btn = BrBtn_Init(&setup, p_wk->str, 160, display, p_wk->unit, p_wk->bmpoam, font, &obj, p_wk->heapId);
+        BattleRecorderResource_GetMessageData(p_wk->res);
+        BattleRecorderButtonData_GetParam(p_wk->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_MSGID);
+        p_wk->btn = BattleRecorderButton_Init(&setup, p_wk->str, 160, display, p_wk->unit, p_wk->bmpoam, font, &obj,
+                                              p_wk->heapId);
     }
 }
 
-static void BrBtnWork_Copy(const BrBtnSys *cp_sys, BrBtnWork *p_dst, const BrBtnWork *cp_src, u32 display) {
+static void BattleRecorderButtonWork_Copy(const BrBtnSys *cp_system, BattleRecorderButtonWork *p_dst,
+                                          const BattleRecorderButtonWork *cp_src, u32 display) {
     GFL_ASSERT(p_dst->is_use == FALSE);
     GFL_ASSERT(cp_src->is_use == TRUE);
     *p_dst = *cp_src;
     if (cp_src->display != display) {
-        BrBtnWork_ChangeDisplay(p_dst, display);
+        BattleRecorderButtonWork_ChangeDisplay(p_dst, display);
     }
 }
 
-static void BrBtnWork_SetStackPos(BrBtnWork *p_wk, u16 idx) {
-    s16 x = BrBtnData_GetParam(p_wk->data, BR_BTN_DATA_PARAM_X);
+static void BattleRecorderButtonWork_SetStackPosition(BattleRecorderButtonWork *p_wk, u16 idx) {
+    s16 x = BattleRecorderButtonData_GetParam(p_wk->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_X);
 
-    BrBtn_SetPos(p_wk->btn, x, 169 - idx * 16);
+    BattleRecorderButton_SetPosition(p_wk->btn, x, 169 - idx * 16);
 }
 
-static void BrBtnWork_GetPos(const BrBtnWork *cp_wk, BrPoint *p_pos) {
+static void BattleRecorderButtonWork_GetPosition(const BattleRecorderButtonWork *cp_work,
+                                                 BattleRecorderPoint *p_position) {
     s16 x, y;
 
-    BrBtn_GetPos(cp_wk->btn, &x, &y);
-    p_pos->x = x;
-    p_pos->y = y;
+    BattleRecorderButton_GetPosition(cp_work->btn, &x, &y);
+    p_position->x = x;
+    p_position->y = y;
 }
 
-static void BrBtnWork_SetPosY(BrBtnWork *p_wk, s16 y) {
-    s16 x = BrBtnData_GetParam(p_wk->data, BR_BTN_DATA_PARAM_X);
+static void BattleRecorderButtonWork_SetPositionY(BattleRecorderButtonWork *p_wk, s16 y) {
+    s16 x = BattleRecorderButtonData_GetParam(p_wk->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_X);
 
-    BrBtn_SetPos(p_wk->btn, x, y);
+    BattleRecorderButton_SetPosition(p_wk->btn, x, y);
 }
 
-static u32 BrBtnWork_GetParam(const BrBtnWork *cp_wk, u32 paramID) {
+static u32 BattleRecorderButtonWork_GetParam(const BattleRecorderButtonWork *cp_work, u32 paramID) {
     u32 ret;
 
     switch (paramID) {
-    case BR_BTN_PARAM_TYPE:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_TYPE);
+    case BATTLE_RECORDER_BUTTON_PARAM_TYPE:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_TYPE);
         break;
-    case BR_BTN_PARAM_DATA1:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_DATA1);
+    case BATTLE_RECORDER_BUTTON_PARAM_DATA1:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_DATA1);
         break;
-    case BR_BTN_PARAM_DATA2:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_DATA2);
+    case BATTLE_RECORDER_BUTTON_PARAM_DATA2:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_DATA2);
         break;
-    case BR_BTN_PARAM_UNVALID_TYPE:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_UNVALID_TYPE);
+    case BATTLE_RECORDER_BUTTON_PARAM_UNVALID_TYPE:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_UNVALID_TYPE);
         break;
-    case BR_BTN_PARAM_UNVALID_DATA:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_UNVALID_DATA);
+    case BATTLE_RECORDER_BUTTON_PARAM_UNVALID_DATA:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_UNVALID_DATA);
         break;
-    case BR_BTN_PARAM_VALID:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_VALID);
+    case BATTLE_RECORDER_BUTTON_PARAM_VALID:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID);
         break;
-    case BR_BTN_PARAM_MENUID:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_MENUID);
+    case BATTLE_RECORDER_BUTTON_PARAM_MENUID:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_MENUID);
         break;
-    case BR_BTN_PARAM_VALID_TYPE:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_VALID_TYPE);
+    case BATTLE_RECORDER_BUTTON_PARAM_VALID_TYPE:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID_TYPE);
         break;
-    case BR_BTN_PARAM_X:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_X);
+    case BATTLE_RECORDER_BUTTON_PARAM_X:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_X);
         break;
-    case BR_BTN_PARAM_Y:
-        ret = BrBtnData_GetParam(cp_wk->data, BR_BTN_DATA_PARAM_Y);
+    case BATTLE_RECORDER_BUTTON_PARAM_Y:
+        ret = BattleRecorderButtonData_GetParam(cp_work->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_Y);
         break;
     default:
         GFL_ASSERT(0);
@@ -1066,281 +1104,283 @@ static u32 BrBtnWork_GetParam(const BrBtnWork *cp_wk, u32 paramID) {
     return ret;
 }
 
-static void BrBtnWork_SetSoftPriority(BrBtnWork *p_wk, u16 priority) {
-    BrBtn_SetSoftPriority(p_wk->btn, priority);
+static void BattleRecorderButtonWork_SetSoftPriority(BattleRecorderButtonWork *p_wk, u16 priority) {
+    BattleRecorderButton_SetSoftPriority(p_wk->btn, priority);
 }
 
-static void BrBtnWork_SetBgPriority(BrBtnWork *p_wk, u32 priority) {
-    BrBtn_SetBgPriority(p_wk->btn, priority);
+static void BattleRecorderButtonWork_SetBgPriority(BattleRecorderButtonWork *p_wk, u32 priority) {
+    BattleRecorderButton_SetBgPriority(p_wk->btn, priority);
 }
 
-static void BrBtnWork_SetPalette(BrBtnWork *p_wk, u32 plt) {
-    BrBtn_SetPalette(p_wk->btn, plt);
+static void BattleRecorderButtonWork_SetPalette(BattleRecorderButtonWork *p_wk, u32 plt) {
+    BattleRecorderButton_SetPalette(p_wk->btn, plt);
 }
 
-static void BrBtnWork_SetFollow(BrBtnWork *p_wk, BrPoint *p_pos) {
-    p_wk->follow = p_pos;
+static void BattleRecorderButtonWork_SetFollow(BattleRecorderButtonWork *p_wk, BattleRecorderPoint *p_position) {
+    p_wk->follow = p_position;
 }
 
 enum {
-    BR_BTN_TARGET_STEP_SETUP = 0,
-    BR_BTN_TARGET_STEP_MOVE = 1,
-    BR_BTN_TARGET_STEP_END = 2,
+    BATTLE_RECORDER_BUTTON_TARGET_STEP_SETUP = 0,
+    BATTLE_RECORDER_BUTTON_TARGET_STEP_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_TARGET_STEP_END = 2,
 };
 
-static BOOL BrBtnWork_Move_Target(BrBtnWork *p_wk) {
+static BOOL BattleRecorderButtonWork_Move_Target(BattleRecorderButtonWork *p_wk) {
     switch (p_wk->seq) {
-    case BR_BTN_TARGET_STEP_SETUP: {
-        BrPoint pos;
+    case BATTLE_RECORDER_BUTTON_TARGET_STEP_SETUP: {
+        BattleRecorderPoint pos;
 
-        BrBtnWork_GetPos(p_wk, &pos);
+        BattleRecorderButtonWork_GetPosition(p_wk, &pos);
         p_wk->start = pos.y;
         p_wk->end = p_wk->target.y;
         p_wk->count = 0;
         p_wk->max = 10;
-        p_wk->seq = BR_BTN_TARGET_STEP_MOVE;
+        p_wk->seq = BATTLE_RECORDER_BUTTON_TARGET_STEP_MOVE;
         break;
     }
-    case BR_BTN_TARGET_STEP_MOVE: {
+    case BATTLE_RECORDER_BUTTON_TARGET_STEP_MOVE: {
         s16 y = p_wk->start + (p_wk->end - p_wk->start) * p_wk->count / p_wk->max;
         s16 x;
 
-        BrBtn_GetPos(p_wk->btn, &x, NULL);
-        BrBtn_SetPos(p_wk->btn, x, y);
+        BattleRecorderButton_GetPosition(p_wk->btn, &x, NULL);
+        BattleRecorderButton_SetPosition(p_wk->btn, x, y);
         if (p_wk->count++ >= p_wk->max) {
-            p_wk->seq = BR_BTN_TARGET_STEP_END;
+            p_wk->seq = BATTLE_RECORDER_BUTTON_TARGET_STEP_END;
         }
         break;
     }
-    case BR_BTN_TARGET_STEP_END:
+    case BATTLE_RECORDER_BUTTON_TARGET_STEP_END:
         return TRUE;
     }
     return FALSE;
 }
 
 enum {
-    BR_BTN_MOVE_RETURN_STEP_SETUP = 0,
-    BR_BTN_MOVE_RETURN_STEP_MOVE = 1,
-    BR_BTN_MOVE_RETURN_STEP_END = 2,
+    BATTLE_RECORDER_BUTTON_MOVE_RETURN_STEP_SETUP = 0,
+    BATTLE_RECORDER_BUTTON_MOVE_RETURN_STEP_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_MOVE_RETURN_STEP_END = 2,
 };
 
-static BOOL BrBtnWork_Move_Return(BrBtnWork *p_wk) {
+static BOOL BattleRecorderButtonWork_Move_Return(BattleRecorderButtonWork *p_wk) {
     switch (p_wk->seq) {
-    case BR_BTN_MOVE_RETURN_STEP_SETUP: {
-        BrPoint pos;
+    case BATTLE_RECORDER_BUTTON_MOVE_RETURN_STEP_SETUP: {
+        BattleRecorderPoint pos;
         s16 end;
 
-        BrBtnWork_GetPos(p_wk, &pos);
-        end = BrBtnData_GetParam(p_wk->data, BR_BTN_DATA_PARAM_Y);
+        BattleRecorderButtonWork_GetPosition(p_wk, &pos);
+        end = BattleRecorderButtonData_GetParam(p_wk->data, BATTLE_RECORDER_BUTTON_DATA_PARAM_Y);
         p_wk->start = pos.y;
         p_wk->end = end;
         p_wk->count = 0;
         p_wk->max = 16;
-        p_wk->seq = BR_BTN_MOVE_RETURN_STEP_MOVE;
+        p_wk->seq = BATTLE_RECORDER_BUTTON_MOVE_RETURN_STEP_MOVE;
         break;
     }
-    case BR_BTN_MOVE_RETURN_STEP_MOVE: {
+    case BATTLE_RECORDER_BUTTON_MOVE_RETURN_STEP_MOVE: {
         s16 y = p_wk->start + (p_wk->end - p_wk->start) * p_wk->count / p_wk->max;
         s16 x;
 
-        BrBtn_GetPos(p_wk->btn, &x, NULL);
-        BrBtn_SetPos(p_wk->btn, x, y);
+        BattleRecorderButton_GetPosition(p_wk->btn, &x, NULL);
+        BattleRecorderButton_SetPosition(p_wk->btn, x, y);
         if (p_wk->count++ >= p_wk->max) {
-            p_wk->seq = BR_BTN_MOVE_RETURN_STEP_END;
+            p_wk->seq = BATTLE_RECORDER_BUTTON_MOVE_RETURN_STEP_END;
         }
         break;
     }
-    case BR_BTN_MOVE_RETURN_STEP_END:
+    case BATTLE_RECORDER_BUTTON_MOVE_RETURN_STEP_END:
         return TRUE;
     }
     return FALSE;
 }
 
 enum {
-    BR_BTN_TO_MAIN_STEP_SETUP_OFFSCREEN = 0,
-    BR_BTN_TO_MAIN_STEP_MOVE_OFFSCREEN = 1,
-    BR_BTN_TO_MAIN_STEP_CHANGE_SCREEN = 2,
-    BR_BTN_TO_MAIN_STEP_SETUP_TARGET = 3,
-    BR_BTN_TO_MAIN_STEP_MOVE_TARGET = 4,
-    BR_BTN_TO_MAIN_STEP_END = 5,
+    BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_SETUP_OFFSCREEN = 0,
+    BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_MOVE_OFFSCREEN = 1,
+    BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_CHANGE_SCREEN = 2,
+    BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_SETUP_TARGET = 3,
+    BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_MOVE_TARGET = 4,
+    BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_END = 5,
 };
 
-static BOOL BrBtnWork_Move_ToMain(BrBtnWork *p_wk) {
+static BOOL BattleRecorderButtonWork_Move_ToMain(BattleRecorderButtonWork *p_wk) {
     switch (p_wk->seq) {
-    case BR_BTN_TO_MAIN_STEP_SETUP_OFFSCREEN: {
-        BrPoint pos;
+    case BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_SETUP_OFFSCREEN: {
+        BattleRecorderPoint pos;
 
-        BrBtnWork_GetPos(p_wk, &pos);
+        BattleRecorderButtonWork_GetPosition(p_wk, &pos);
         p_wk->start = pos.y;
         p_wk->end = -32;
         p_wk->count = 0;
         p_wk->max = 14;
-        p_wk->seq = BR_BTN_TO_MAIN_STEP_MOVE_OFFSCREEN;
+        p_wk->seq = BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_MOVE_OFFSCREEN;
         break;
     }
-    case BR_BTN_TO_MAIN_STEP_MOVE_OFFSCREEN: {
+    case BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_MOVE_OFFSCREEN: {
         s16 y = p_wk->start + (p_wk->end - p_wk->start) * p_wk->count / p_wk->max;
         s16 x;
 
-        BrBtn_GetPos(p_wk->btn, &x, NULL);
-        BrBtn_SetPos(p_wk->btn, x, y);
+        BattleRecorderButton_GetPosition(p_wk->btn, &x, NULL);
+        BattleRecorderButton_SetPosition(p_wk->btn, x, y);
         if (p_wk->count++ >= p_wk->max) {
-            p_wk->seq = BR_BTN_TO_MAIN_STEP_CHANGE_SCREEN;
+            p_wk->seq = BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_CHANGE_SCREEN;
         }
         break;
     }
-    case BR_BTN_TO_MAIN_STEP_CHANGE_SCREEN:
-        BrBtnWork_ChangeDisplay(p_wk, CLACT_SURFACE_MAIN);
-        p_wk->seq = BR_BTN_TO_MAIN_STEP_SETUP_TARGET;
+    case BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_CHANGE_SCREEN:
+        BattleRecorderButtonWork_ChangeDisplay(p_wk, CLACT_SURFACE_MAIN);
+        p_wk->seq = BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_SETUP_TARGET;
         break;
-    case BR_BTN_TO_MAIN_STEP_SETUP_TARGET: {
-        BrPoint pos;
+    case BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_SETUP_TARGET: {
+        BattleRecorderPoint pos;
 
-        BrBtnWork_GetPos(p_wk, &pos);
+        BattleRecorderButtonWork_GetPosition(p_wk, &pos);
         p_wk->start = pos.y;
         p_wk->end = p_wk->target.y;
         p_wk->count = 0;
         p_wk->max = 14;
-        p_wk->seq = BR_BTN_TO_MAIN_STEP_MOVE_TARGET;
+        p_wk->seq = BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_MOVE_TARGET;
         break;
     }
-    case BR_BTN_TO_MAIN_STEP_MOVE_TARGET: {
+    case BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_MOVE_TARGET: {
         s16 y = p_wk->start + (p_wk->end - p_wk->start) * p_wk->count / p_wk->max;
         s16 x;
 
-        BrBtn_GetPos(p_wk->btn, &x, NULL);
-        BrBtn_SetPos(p_wk->btn, x, y);
+        BattleRecorderButton_GetPosition(p_wk->btn, &x, NULL);
+        BattleRecorderButton_SetPosition(p_wk->btn, x, y);
         if (p_wk->count++ >= p_wk->max) {
-            p_wk->seq = BR_BTN_TO_MAIN_STEP_END;
+            p_wk->seq = BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_END;
         }
         break;
     }
-    case BR_BTN_TO_MAIN_STEP_END:
+    case BATTLE_RECORDER_BUTTON_TO_MAIN_STEP_END:
         return TRUE;
     }
     return FALSE;
 }
 
 enum {
-    BR_BTN_TO_SUB_STEP_SETUP_OFFSCREEN = 0,
-    BR_BTN_TO_SUB_STEP_MOVE_OFFSCREEN = 1,
-    BR_BTN_TO_SUB_STEP_CHANGE_SCREEN = 2,
-    BR_BTN_TO_SUB_STEP_SETUP_TARGET = 3,
-    BR_BTN_TO_SUB_STEP_MOVE_TARGET = 4,
-    BR_BTN_TO_SUB_STEP_END = 5,
+    BATTLE_RECORDER_BUTTON_TO_SUB_STEP_SETUP_OFFSCREEN = 0,
+    BATTLE_RECORDER_BUTTON_TO_SUB_STEP_MOVE_OFFSCREEN = 1,
+    BATTLE_RECORDER_BUTTON_TO_SUB_STEP_CHANGE_SCREEN = 2,
+    BATTLE_RECORDER_BUTTON_TO_SUB_STEP_SETUP_TARGET = 3,
+    BATTLE_RECORDER_BUTTON_TO_SUB_STEP_MOVE_TARGET = 4,
+    BATTLE_RECORDER_BUTTON_TO_SUB_STEP_END = 5,
 };
 
-static BOOL BrBtnWork_Move_ToSub(BrBtnWork *p_wk) {
+static BOOL BattleRecorderButtonWork_Move_ToSub(BattleRecorderButtonWork *p_wk) {
     switch (p_wk->seq) {
-    case BR_BTN_TO_SUB_STEP_SETUP_OFFSCREEN: {
-        BrPoint pos;
+    case BATTLE_RECORDER_BUTTON_TO_SUB_STEP_SETUP_OFFSCREEN: {
+        BattleRecorderPoint pos;
 
-        BrBtnWork_GetPos(p_wk, &pos);
+        BattleRecorderButtonWork_GetPosition(p_wk, &pos);
         p_wk->start = pos.y;
         p_wk->end = 224;
         p_wk->count = 0;
         p_wk->max = 14;
-        p_wk->seq = BR_BTN_TO_SUB_STEP_MOVE_OFFSCREEN;
+        p_wk->seq = BATTLE_RECORDER_BUTTON_TO_SUB_STEP_MOVE_OFFSCREEN;
         break;
     }
-    case BR_BTN_TO_SUB_STEP_MOVE_OFFSCREEN: {
+    case BATTLE_RECORDER_BUTTON_TO_SUB_STEP_MOVE_OFFSCREEN: {
         s16 y = p_wk->start + (p_wk->end - p_wk->start) * p_wk->count / p_wk->max;
         s16 x;
 
-        BrBtn_GetPos(p_wk->btn, &x, NULL);
-        BrBtn_SetPos(p_wk->btn, x, y);
+        BattleRecorderButton_GetPosition(p_wk->btn, &x, NULL);
+        BattleRecorderButton_SetPosition(p_wk->btn, x, y);
         if (p_wk->count++ >= p_wk->max) {
-            p_wk->seq = BR_BTN_TO_SUB_STEP_CHANGE_SCREEN;
+            p_wk->seq = BATTLE_RECORDER_BUTTON_TO_SUB_STEP_CHANGE_SCREEN;
         }
         break;
     }
-    case BR_BTN_TO_SUB_STEP_CHANGE_SCREEN:
-        BrBtnWork_ChangeDisplay(p_wk, CLACT_SURFACE_SUB);
-        p_wk->seq = BR_BTN_TO_SUB_STEP_SETUP_TARGET;
+    case BATTLE_RECORDER_BUTTON_TO_SUB_STEP_CHANGE_SCREEN:
+        BattleRecorderButtonWork_ChangeDisplay(p_wk, CLACT_SURFACE_SUB);
+        p_wk->seq = BATTLE_RECORDER_BUTTON_TO_SUB_STEP_SETUP_TARGET;
         break;
-    case BR_BTN_TO_SUB_STEP_SETUP_TARGET: {
-        BrPoint pos;
+    case BATTLE_RECORDER_BUTTON_TO_SUB_STEP_SETUP_TARGET: {
+        BattleRecorderPoint pos;
 
-        BrBtnWork_GetPos(p_wk, &pos);
+        BattleRecorderButtonWork_GetPosition(p_wk, &pos);
         p_wk->start = pos.y;
         p_wk->end = p_wk->target.y;
         p_wk->count = 0;
         p_wk->max = 14;
-        p_wk->seq = BR_BTN_TO_SUB_STEP_MOVE_TARGET;
+        p_wk->seq = BATTLE_RECORDER_BUTTON_TO_SUB_STEP_MOVE_TARGET;
         break;
     }
-    case BR_BTN_TO_SUB_STEP_MOVE_TARGET: {
+    case BATTLE_RECORDER_BUTTON_TO_SUB_STEP_MOVE_TARGET: {
         s16 y = p_wk->start + (p_wk->end - p_wk->start) * p_wk->count / p_wk->max;
         s16 x;
 
-        BrBtn_GetPos(p_wk->btn, &x, NULL);
-        BrBtn_SetPos(p_wk->btn, x, y);
+        BattleRecorderButton_GetPosition(p_wk->btn, &x, NULL);
+        BattleRecorderButton_SetPosition(p_wk->btn, x, y);
         if (p_wk->count++ >= p_wk->max) {
-            p_wk->seq = BR_BTN_TO_SUB_STEP_END;
+            p_wk->seq = BATTLE_RECORDER_BUTTON_TO_SUB_STEP_END;
         }
         break;
     }
-    case BR_BTN_TO_SUB_STEP_END:
+    case BATTLE_RECORDER_BUTTON_TO_SUB_STEP_END:
         return TRUE;
     }
     return FALSE;
 }
 
 enum {
-    BR_BTN_TARGET_SLOW_STEP_SETUP = 0,
-    BR_BTN_TARGET_SLOW_STEP_MOVE = 1,
-    BR_BTN_TARGET_SLOW_STEP_END = 2,
+    BATTLE_RECORDER_BUTTON_TARGET_SLOW_STEP_SETUP = 0,
+    BATTLE_RECORDER_BUTTON_TARGET_SLOW_STEP_MOVE = 1,
+    BATTLE_RECORDER_BUTTON_TARGET_SLOW_STEP_END = 2,
 };
 
-static BOOL BrBtnWork_Move_TargetSlow(BrBtnWork *p_wk) {
+static BOOL BattleRecorderButtonWork_Move_TargetSlow(BattleRecorderButtonWork *p_wk) {
     switch (p_wk->seq) {
-    case BR_BTN_TARGET_SLOW_STEP_SETUP: {
-        BrPoint pos;
+    case BATTLE_RECORDER_BUTTON_TARGET_SLOW_STEP_SETUP: {
+        BattleRecorderPoint pos;
 
-        BrBtnWork_GetPos(p_wk, &pos);
+        BattleRecorderButtonWork_GetPosition(p_wk, &pos);
         p_wk->start = pos.y;
         p_wk->end = p_wk->target.y;
         p_wk->count = 0;
         p_wk->max = 26;
-        p_wk->seq = BR_BTN_TARGET_SLOW_STEP_MOVE;
+        p_wk->seq = BATTLE_RECORDER_BUTTON_TARGET_SLOW_STEP_MOVE;
         break;
     }
-    case BR_BTN_TARGET_SLOW_STEP_MOVE: {
+    case BATTLE_RECORDER_BUTTON_TARGET_SLOW_STEP_MOVE: {
         s16 y = p_wk->start + (p_wk->end - p_wk->start) * p_wk->count / p_wk->max;
         s16 x;
 
-        BrBtn_GetPos(p_wk->btn, &x, NULL);
-        BrBtn_SetPos(p_wk->btn, x, y);
+        BattleRecorderButton_GetPosition(p_wk->btn, &x, NULL);
+        BattleRecorderButton_SetPosition(p_wk->btn, x, y);
         if (p_wk->count++ >= p_wk->max) {
-            p_wk->seq = BR_BTN_TARGET_SLOW_STEP_END;
+            p_wk->seq = BATTLE_RECORDER_BUTTON_TARGET_SLOW_STEP_END;
         }
         break;
     }
-    case BR_BTN_TARGET_SLOW_STEP_END:
+    case BATTLE_RECORDER_BUTTON_TARGET_SLOW_STEP_END:
         return TRUE;
     }
     return FALSE;
 }
 
-BrBtn *BrBtn_InitEx(const ClActorSetup *setup, u16 msgID, u16 width, u32 display, CellActorUnit *unit,
-                    BmpOamSys *bmpoam, Font *font, MsgData *msg, const BrResObjData *obj, HeapID heapId) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(msg, msgID);
-    BrBtn *p_wk = BrBtn_Init(setup, str, width, display, unit, bmpoam, font, obj, heapId);
+BrBtn *BattleRecorderButton_InitEx(const ClActorSetup *setup, u16 messageID, u16 width, u32 display,
+                                   CellActorUnit *unit, BmpOamSys *bmpoam, Font *font, MsgData *msg,
+                                   const BattleRecorderResourceObjData *obj, HeapID heapId) {
+    StrBuf *str = GFL_MsgDataLoadStrbufNew(msg, messageID);
+    BrBtn *p_wk = BattleRecorderButton_Init(setup, str, width, display, unit, bmpoam, font, obj, heapId);
 
     GFL_StrBufFree(str);
     return p_wk;
 }
 
-BrBtn *BrBtn_Init(const ClActorSetup *setup, const StrBuf *str, u16 width, u32 display, CellActorUnit *unit,
-                  BmpOamSys *bmpoam, Font *font, const BrResObjData *obj, HeapID heapId) {
+BrBtn *BattleRecorderButton_Init(const ClActorSetup *setup, const StrBuf *str, u16 width, u32 display,
+                                 CellActorUnit *unit, BmpOamSys *bmpoam, Font *font,
+                                 const BattleRecorderResourceObjData *obj, HeapID heapId) {
     BrBtn *p_wk = GFL_HeapAllocate(heapId, sizeof(BrBtn), FALSE, "br_btn.c", 2618);
     BmpOamActorSetup actorSetup;
 
     MI_CpuFill8(p_wk, 0, sizeof(BrBtn));
     p_wk->width = width;
     p_wk->display = display;
-    p_wk->clwk = ClActor_Create(unit, obj->chr, obj->plt, obj->cell, setup, display, heapId);
-    ClActor_SetObjMode(p_wk->clwk, TRUE);
+    p_wk->cellActorWork = ClActor_Create(unit, obj->chr, obj->plt, obj->cell, setup, display, heapId);
+    ClActor_SetObjMode(p_wk->cellActorWork, TRUE);
     p_wk->bmp = GFL_BitmapCreate(p_wk->width / 8, 2, 0x20, heapId);
     GFL_TextRendererDrawToBitmapEx(p_wk->bmp, 1, 0, str, font, 0x3da0);
 
@@ -1360,15 +1400,15 @@ BrBtn *BrBtn_Init(const ClActorSetup *setup, const StrBuf *str, u16 width, u32 d
     return p_wk;
 }
 
-void BrBtn_Exit(BrBtn *p_wk) {
+void BattleRecorderButton_Exit(BrBtn *p_wk) {
     BmpOam_ActorDel(p_wk->oam);
     GFL_BitmapFree(p_wk->bmp);
-    ClActor_Delete(p_wk->clwk);
+    ClActor_Delete(p_wk->cellActorWork);
     GFL_HeapFree(p_wk);
 }
 
-BOOL BrBtn_GetTrg(const BrBtn *cp_wk, u32 x, u32 y) {
-    BOOL ret = BrBtn_GetHit(cp_wk, x, y);
+BOOL BattleRecorderButton_GetTrg(const BrBtn *cp_work, u32 x, u32 y) {
+    BOOL ret = BattleRecorderButton_GetHit(cp_work, x, y);
 
     if (ret) {
         GFL_SndSEPlay(0x703);
@@ -1377,31 +1417,31 @@ BOOL BrBtn_GetTrg(const BrBtn *cp_wk, u32 x, u32 y) {
 }
 
 // Whether the point is on the button, each range tested as one unsigned comparison
-BOOL BrBtn_GetHit(const BrBtn *cp_wk, u32 x, u32 y) {
+BOOL BattleRecorderButton_GetHit(const BrBtn *cp_work, u32 x, u32 y) {
     ClActorPos pos;
     s32 left, right, top, bottom;
 
-    ClActor_GetSurfacePos(cp_wk->clwk, &pos, cp_wk->display);
+    ClActor_GetSurfacePos(cp_work->cellActorWork, &pos, cp_work->display);
     left = pos.x;
-    right = pos.x + cp_wk->width;
+    right = pos.x + cp_work->width;
     top = pos.y - 16;
     bottom = pos.y + 16;
     return ((u32)(x - left) <= (u32)(right - left)) & ((u32)(y - top) <= (u32)(bottom - top));
 }
 
-static void BrBtn_SetPos(BrBtn *p_wk, s16 x, s16 y) {
+static void BattleRecorderButton_SetPosition(BrBtn *p_wk, s16 x, s16 y) {
     ClActorPos pos;
 
     pos.x = x;
     pos.y = y;
-    ClActor_SetSurfacePos(p_wk->clwk, &pos, p_wk->display);
+    ClActor_SetSurfacePos(p_wk->cellActorWork, &pos, p_wk->display);
     BmpOam_ActorSetPos(p_wk->oam, pos.x + 32, pos.y - 8);
 }
 
-static void BrBtn_GetPos(const BrBtn *cp_wk, s16 *p_x, s16 *p_y) {
+static void BattleRecorderButton_GetPosition(const BrBtn *cp_work, s16 *p_x, s16 *p_y) {
     ClActorPos pos;
 
-    ClActor_GetSurfacePos(cp_wk->clwk, &pos, cp_wk->display);
+    ClActor_GetSurfacePos(cp_work->cellActorWork, &pos, cp_work->display);
     if (p_x != NULL) {
         *p_x = pos.x;
     }
@@ -1410,25 +1450,25 @@ static void BrBtn_GetPos(const BrBtn *cp_wk, s16 *p_x, s16 *p_y) {
     }
 }
 
-static void BrBtn_SetSoftPriority(BrBtn *p_wk, u8 priority) {
-    ClActor_SetPriority(p_wk->clwk, priority);
+static void BattleRecorderButton_SetSoftPriority(BrBtn *p_wk, u8 priority) {
+    ClActor_SetPriority(p_wk->cellActorWork, priority);
     BmpOam_ActorSetPriority(p_wk->oam, priority - 1);
 }
 
-static u8 BrBtn_GetSoftPriority(const BrBtn *cp_wk) {
-    return ClActor_GetPriority(cp_wk->clwk);
+static u8 BattleRecorderButton_GetSoftPriority(const BrBtn *cp_work) {
+    return ClActor_GetPriority(cp_work->cellActorWork);
 }
 
-static void BrBtn_SetBgPriority(BrBtn *p_wk, u8 priority) {
-    ClActor_SetBgPriority(p_wk->clwk, priority);
+static void BattleRecorderButton_SetBgPriority(BrBtn *p_wk, u8 priority) {
+    ClActor_SetBgPriority(p_wk->cellActorWork, priority);
     BmpOam_ActorSetBgPriority(p_wk->oam, priority);
 }
 
-static u8 BrBtn_GetBgPriority(const BrBtn *cp_wk) {
-    return ClActor_GetBgPriority(cp_wk->clwk);
+static u8 BattleRecorderButton_GetBgPriority(const BrBtn *cp_work) {
+    return ClActor_GetBgPriority(cp_work->cellActorWork);
 }
 
-static void BrBtn_SetPalette(BrBtn *p_wk, u32 plt) {
-    ClActor_SetPalette(p_wk->clwk, (u8)plt, 0);
+static void BattleRecorderButton_SetPalette(BrBtn *p_wk, u32 plt) {
+    ClActor_SetPalette(p_wk->cellActorWork, (u8)plt, 0);
     BmpOam_ActorSetPaletteOffset(p_wk->oam, (u8)(plt + 1));
 }

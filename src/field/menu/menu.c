@@ -455,7 +455,7 @@ void FieldMenu_Update(FieldMenu *menu) {
 // Scrolls the actors with the BGs, hiding the icons that leave the screen
 static void FieldMenu_ScrollActors(FieldMenu *menu) {
     ClActorPos scroll;
-    ClActorPos iconPos;
+    ClActorPos iconPosition;
     ClActorPos cursorPos;
     u8 i;
 
@@ -464,8 +464,8 @@ static void FieldMenu_ScrollActors(FieldMenu *menu) {
     ClActRenderer_SetSurfacePos(menu->renderer, 0, &scroll);
     for (i = 0; i < FIELD_MENU_SLOT_COUNT; i++) {
         if (menu->items[i].icon != NULL && menu->items[i].itemId != FIELD_MENU_ITEM_NONE) {
-            ClActor_GetSurfacePos(menu->items[i].icon, &iconPos, 0);
-            if (iconPos.y < 0xd0) {
+            ClActor_GetSurfacePos(menu->items[i].icon, &iconPosition, 0);
+            if (iconPosition.y < 0xd0) {
                 ClActor_SetVisible(menu->items[i].icon, TRUE);
             } else {
                 ClActor_SetVisible(menu->items[i].icon, FALSE);

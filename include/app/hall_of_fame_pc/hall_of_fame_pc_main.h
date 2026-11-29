@@ -22,9 +22,9 @@
 
 // The actors: two sets of a team's Pokémon, of which one is shown while the next page's is loaded, and the buttons
 enum {
-    HALL_OF_FAME_PC_OBJ_POKE_A,
-    HALL_OF_FAME_PC_OBJ_POKE_B = HALL_OF_FAME_PC_OBJ_POKE_A + HALL_OF_FAME_TEAM_SIZE,
-    HALL_OF_FAME_PC_OBJ_ARROW_LEFT = HALL_OF_FAME_PC_OBJ_POKE_B + HALL_OF_FAME_TEAM_SIZE,
+    HALL_OF_FAME_PC_OBJ_POKEMON_A,
+    HALL_OF_FAME_PC_OBJ_POKEMON_B = HALL_OF_FAME_PC_OBJ_POKEMON_A + HALL_OF_FAME_TEAM_SIZE,
+    HALL_OF_FAME_PC_OBJ_ARROW_LEFT = HALL_OF_FAME_PC_OBJ_POKEMON_B + HALL_OF_FAME_TEAM_SIZE,
     HALL_OF_FAME_PC_OBJ_ARROW_RIGHT,
     HALL_OF_FAME_PC_OBJ_CLOSE,
     HALL_OF_FAME_PC_OBJ_RETURN,
@@ -32,13 +32,13 @@ enum {
 };
 
 // The actors' resources: one per Pokémon of both sets, and the buttons'
-#define HALL_OF_FAME_PC_OBJ_RES_BUTTON (HALL_OF_FAME_TEAM_SIZE * 2)
-#define HALL_OF_FAME_PC_OBJ_RES_MAX (HALL_OF_FAME_PC_OBJ_RES_BUTTON + 1)
+#define HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON (HALL_OF_FAME_TEAM_SIZE * 2)
+#define HALL_OF_FAME_PC_OBJ_RESOURCE_MAX (HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON + 1)
 
 // The windows: the page's title on the touch screen and the chosen Pokémon's data on the top screen
 enum {
-    HALL_OF_FAME_PC_BMP_WIN_TITLE,
-    HALL_OF_FAME_PC_BMP_WIN_INFO,
+    HALL_OF_FAME_PC_BMP_WINDOW_TITLE,
+    HALL_OF_FAME_PC_BMP_WINDOW_INFO,
     HALL_OF_FAME_PC_BMP_WIN_MAX,
 };
 
@@ -74,16 +74,16 @@ typedef struct {
     PrintQueue *printQueue;
     CellActorUnit *unit;
     CellActor *actors[HALL_OF_FAME_PC_OBJ_MAX];
-    u32 chars[HALL_OF_FAME_PC_OBJ_RES_MAX];
-    u32 palettes[HALL_OF_FAME_PC_OBJ_RES_MAX];
-    u32 cellAnims[HALL_OF_FAME_PC_OBJ_RES_MAX];
+    u32 chars[HALL_OF_FAME_PC_OBJ_RESOURCE_MAX];
+    u32 palettes[HALL_OF_FAME_PC_OBJ_RESOURCE_MAX];
+    u32 cellAnims[HALL_OF_FAME_PC_OBJ_RESOURCE_MAX];
     // The page number, a bitmap shown as OBJs
     BmpOamSys *bmpOam;
     BmpOamActor *pageActor;
     GFLBitmap *pageBitmap;
     // The Pokémon at the front of the ring, and the one chosen to come there
     s8 pokemonPosition;
-    s8 pokeNext;
+    s8 pokemonNext;
     s8 page;
     u8 pageMax;
     // Which set of actors the next page loads
@@ -91,9 +91,9 @@ typedef struct {
     // The turn of the ring: degrees per frame and the frames left
     s8 speed;
     u8 stepCount;
-    // The button whose animation HALL_OF_FAME_PC_SEQ_BUTTON_ANIME waits for, and the sequence after it
-    u32 animeObj;
-    u32 animeNext;
+    // The button whose animation HALL_OF_FAME_PC_SEQUENCE_BUTTON_ANIM waits for, and the sequence after it
+    u32 animObj;
+    u32 animNext;
     u32 seq;
     u32 subSeq;
     // The sequence after the wipe
@@ -110,11 +110,11 @@ void HallOfFamePCMain_LoadBgGraphic(void);
 void HallOfFamePCMain_InitPaletteFade(HallOfFamePCWork *wk);
 void HallOfFamePCMain_ExitPaletteFade(HallOfFamePCWork *wk);
 // Darkens each Pokémon's palette by its fadeNow, and whether that is still being sent
-void HallOfFamePCMain_BlendPokePalettes(HallOfFamePCWork *wk);
+void HallOfFamePCMain_BlendPokemonPalettes(HallOfFamePCWork *wk);
 BOOL HallOfFamePCMain_IsPaletteFading(HallOfFamePCWork *wk);
 void HallOfFamePCMain_SetBlend(void);
-void HallOfFamePCMain_InitMsg(HallOfFamePCWork *wk);
-void HallOfFamePCMain_ExitMsg(HallOfFamePCWork *wk);
+void HallOfFamePCMain_InitMessage(HallOfFamePCWork *wk);
+void HallOfFamePCMain_ExitMessage(HallOfFamePCWork *wk);
 // Loads the teams of the screen's mode from the save
 void HallOfFamePCMain_LoadTeams(HallOfFamePCWork *wk);
 void HallOfFamePCMain_FreeTeams(HallOfFamePCWork *wk);

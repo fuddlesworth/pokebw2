@@ -16,44 +16,44 @@
 // Positions in the movie conversion helpers, independent of BATTLE_REC_CLIENT_* tags; both current callers pass one
 // client
 enum {
-    POKEWOOD_RECORD_SLOT_PLAYER = 0,
-    POKEWOOD_RECORD_SLOT_TRAINER = 1,
+    POKESTAR_RECORD_SLOT_PLAYER = 0,
+    POKESTAR_RECORD_SLOT_TRAINER = 1,
 };
 
-static void BattleRecTool_StorePkm(PartyPkm *pkm, BattleRecPkm *rec);
-static void BattleRecTool_StoreParty(PokeParty *party, BattleRecParty *rec);
-static void BattleRecTool_LoadParty(BattleRecParty *rec, PokeParty *party, HeapID heapId);
-static void BattleRecTool_StoreParties(const BtlSetup *setup, BattleRecBody *body);
-static void BattleRecTool_LoadParties(BtlSetup *setup, BattleRecBody *body, HeapID heapId);
-static void BattleRecTool_StoreClients(const BtlSetup *setup, BattleRecClient *clients, u32 count);
-static void BattleRecTool_StorePokewoodClients(const BtlSetup *setup, BattleRecClient *clients, u32 count,
-                                               u16 *trainerClass);
-static void BattleRecTool_LoadClients(BtlSetup *setup, BattleRecClient *clients, u32 count);
-static void BattleRecTool_LoadPokewoodClients(BtlSetup *setup, const BattleRecClient *clients, u32 count,
-                                              u16 trainerClass);
-static void BattleRecTool_StoreTrainer(const BtlSetupTrainer *trainer, BattleRecTrainer *rec);
-static void BattleRecTool_LoadTrainer(BtlSetupTrainer *trainer, const BattleRecTrainer *rec);
-static BOOL BattleRecTool_StoreRecData(const BtlSetup *setup, BattleRecBody *body);
-static BOOL BattleRecTool_LoadRecData(BtlSetup *setup, const BattleRecBody *body);
-static BOOL BattleRecTool_StoreSetupParams(const BtlSetup *setup, BattleRecSetup *rec);
-static BOOL BattleRecTool_LoadSetupParams(BtlSetup *setup, const BattleRecSetup *rec);
-static void BattleRecTool_StorePokewoodParty(const BtlSetup *setup, PokewoodBlock *block);
-static void BattleRecTool_LoadPokewoodParty(BtlSetup *setup, PokewoodBlock *block, HeapID heapId);
-static BOOL BattleRecTool_StorePokewoodRecData(const BtlSetup *setup, PokewoodBlock *block);
-static BOOL BattleRecTool_LoadPokewoodRecData(BtlSetup *setup, const PokewoodBlock *block);
-static void BattleRecTool_StorePokewoodPartyCore(PokeParty *party, BattleRecParty *rec);
-static void BattleRecTool_LoadPokewoodPartyCore(BattleRecParty *rec, PokeParty *party, HeapID heapId);
-static void BattleRecTool_StorePokewoodInfo(const BtlSetup *setup, PokewoodBattleInfo *info);
-static void BattleRecTool_LoadPokewoodInfo(BtlSetup *setup, const PokewoodBattleInfo *info);
-static void BattleRecTool_StorePokewoodExtra(const BtlSetup *setup, PokewoodBlock *block);
-static void BattleRecTool_LoadPokewoodExtra(BtlSetup *setup, const PokewoodBlock *block);
+static void BattleRecordTool_StorePkm(PartyPkm *pkm, BattleRecPkm *rec);
+static void BattleRecordTool_StoreParty(PokeParty *party, BattleRecParty *rec);
+static void BattleRecordTool_LoadParty(BattleRecParty *rec, PokeParty *party, HeapID heapId);
+static void BattleRecordTool_StoreParties(const BtlSetup *setup, BattleRecBody *body);
+static void BattleRecordTool_LoadParties(BtlSetup *setup, BattleRecBody *body, HeapID heapId);
+static void BattleRecordTool_StoreClients(const BtlSetup *setup, BattleRecClient *clients, u32 count);
+static void BattleRecordTool_StorePokestarClients(const BtlSetup *setup, BattleRecClient *clients, u32 count,
+                                                  u16 *trainerClass);
+static void BattleRecordTool_LoadClients(BtlSetup *setup, BattleRecClient *clients, u32 count);
+static void BattleRecordTool_LoadPokestarClients(BtlSetup *setup, const BattleRecClient *clients, u32 count,
+                                                 u16 trainerClass);
+static void BattleRecordTool_StoreTrainer(const BtlSetupTrainer *trainer, BattleRecTrainer *rec);
+static void BattleRecordTool_LoadTrainer(BtlSetupTrainer *trainer, const BattleRecTrainer *rec);
+static BOOL BattleRecordTool_StoreRecordData(const BtlSetup *setup, BattleRecBody *body);
+static BOOL BattleRecordTool_LoadRecordData(BtlSetup *setup, const BattleRecBody *body);
+static BOOL BattleRecordTool_StoreSetupParams(const BtlSetup *setup, BattleRecSetup *rec);
+static BOOL BattleRecordTool_LoadSetupParams(BtlSetup *setup, const BattleRecSetup *rec);
+static void BattleRecordTool_StorePokestarParty(const BtlSetup *setup, PokewoodBlock *block);
+static void BattleRecordTool_LoadPokestarParty(BtlSetup *setup, PokewoodBlock *block, HeapID heapId);
+static BOOL BattleRecordTool_StorePokestarRecordData(const BtlSetup *setup, PokewoodBlock *block);
+static BOOL BattleRecordTool_LoadPokestarRecordData(BtlSetup *setup, const PokewoodBlock *block);
+static void BattleRecordTool_StorePokestarPartyCore(PokeParty *party, BattleRecParty *rec);
+static void BattleRecordTool_LoadPokestarPartyCore(BattleRecParty *rec, PokeParty *party, HeapID heapId);
+static void BattleRecordTool_StorePokestarInfo(const BtlSetup *setup, PokewoodBattleInfo *info);
+static void BattleRecordTool_LoadPokestarInfo(BtlSetup *setup, const PokewoodBattleInfo *info);
+static void BattleRecordTool_StorePokestarExtra(const BtlSetup *setup, PokewoodBlock *block);
+static void BattleRecordTool_LoadPokestarExtra(BtlSetup *setup, const PokewoodBlock *block);
 
 // The smaller of two numbers, a on a tie
-static inline int BattleRecTool_Min(int a, int b) {
+static inline int BattleRecordTool_Min(int a, int b) {
     return a <= b ? a : b;
 }
 
-static void BattleRecTool_StorePkm(PartyPkm *pkm, BattleRecPkm *rec) {
+static void BattleRecordTool_StorePkm(PartyPkm *pkm, BattleRecPkm *rec) {
     PkmBlockA *blockA;
     PkmBlockB *blockB;
     PkmBlockC *blockC;
@@ -218,20 +218,20 @@ void BattleRecTool_StoreSetup(BtlSetup *setup) {
     case BTL_STUDIO_MODE_NONE:
     default:
         body = &gBattleRecVideo->body;
-        BattleRecTool_StoreParties(setup, body);
-        BattleRecTool_StoreClients(setup, body->clients, 4);
-        BattleRecTool_StoreRecData(setup, body);
-        BattleRecTool_StoreSetupParams(setup, &body->setup);
+        BattleRecordTool_StoreParties(setup, body);
+        BattleRecordTool_StoreClients(setup, body->clients, 4);
+        BattleRecordTool_StoreRecordData(setup, body);
+        BattleRecordTool_StoreSetupParams(setup, &body->setup);
         break;
     case BTL_STUDIO_MODE_FILM:
     case BTL_STUDIO_MODE_PLAYBACK:
         block = getPokewoodBlock();
-        BattleRecTool_StorePokewoodParty(setup, block);
-        BattleRecTool_StorePokewoodClients(setup, &block->client, 1, &block->trainerClass);
-        BattleRecTool_StorePokewoodRecData(setup, block);
-        BattleRecTool_StoreSetupParams(setup, &block->setup);
-        BattleRecTool_StorePokewoodInfo(setup, &block->info);
-        BattleRecTool_StorePokewoodExtra(setup, block);
+        BattleRecordTool_StorePokestarParty(setup, block);
+        BattleRecordTool_StorePokestarClients(setup, &block->client, 1, &block->trainerClass);
+        BattleRecordTool_StorePokestarRecordData(setup, block);
+        BattleRecordTool_StoreSetupParams(setup, &block->setup);
+        BattleRecordTool_StorePokestarInfo(setup, &block->info);
+        BattleRecordTool_StorePokestarExtra(setup, block);
         break;
     }
 }
@@ -244,25 +244,25 @@ void BattleRecTool_LoadSetup(BtlSetup *setup, u32 source, HeapID heapId) {
     case BATTLE_REC_TOOL_SOURCE_VIDEO:
     default:
         body = &gBattleRecVideo->body;
-        BattleRecTool_LoadParties(setup, body, heapId);
-        BattleRecTool_LoadClients(setup, body->clients, 4);
-        BattleRecTool_LoadRecData(setup, body);
-        BattleRecTool_LoadSetupParams(setup, &body->setup);
+        BattleRecordTool_LoadParties(setup, body, heapId);
+        BattleRecordTool_LoadClients(setup, body->clients, 4);
+        BattleRecordTool_LoadRecordData(setup, body);
+        BattleRecordTool_LoadSetupParams(setup, &body->setup);
         break;
     case BATTLE_REC_TOOL_SOURCE_POKEWOOD:
         block = getPokewoodBlock();
-        BattleRecTool_LoadPokewoodParty(setup, block, heapId);
-        BattleRecTool_LoadPokewoodClients(setup, &block->client, 1, block->trainerClass);
-        BattleRecTool_LoadPokewoodRecData(setup, block);
-        BattleRecTool_LoadSetupParams(setup, &block->setup);
-        BattleRecTool_LoadPokewoodInfo(setup, &block->info);
-        BattleRecTool_LoadPokewoodExtra(setup, block);
+        BattleRecordTool_LoadPokestarParty(setup, block, heapId);
+        BattleRecordTool_LoadPokestarClients(setup, &block->client, 1, block->trainerClass);
+        BattleRecordTool_LoadPokestarRecordData(setup, block);
+        BattleRecordTool_LoadSetupParams(setup, &block->setup);
+        BattleRecordTool_LoadPokestarInfo(setup, &block->info);
+        BattleRecordTool_LoadPokestarExtra(setup, block);
         setup->studioMode = BTL_STUDIO_MODE_PLAYBACK;
         break;
     }
 }
 
-static void BattleRecTool_StoreParty(PokeParty *party, BattleRecParty *rec) {
+static void BattleRecordTool_StoreParty(PokeParty *party, BattleRecParty *rec) {
     int i;
 
     MI_CpuFill8(rec, 0, sizeof(BattleRecParty));
@@ -270,12 +270,12 @@ static void BattleRecTool_StoreParty(PokeParty *party, BattleRecParty *rec) {
         rec->capacity = PokeParty_GetCapacity(party);
         rec->count = PokeParty_GetPkmCount(party);
         for (i = 0; i < rec->count; i++) {
-            BattleRecTool_StorePkm(PokeParty_GetPkm(party, i), &rec->pkm[i]);
+            BattleRecordTool_StorePkm(PokeParty_GetPkm(party, i), &rec->pkm[i]);
         }
     }
 }
 
-static void BattleRecTool_LoadParty(BattleRecParty *rec, PokeParty *party, HeapID heapId) {
+static void BattleRecordTool_LoadParty(BattleRecParty *rec, PokeParty *party, HeapID heapId) {
     int i;
     PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), TRUE, "battle_rec_tool.c", 266);
 
@@ -288,33 +288,33 @@ static void BattleRecTool_LoadParty(BattleRecParty *rec, PokeParty *party, HeapI
     GFL_HeapFree(pkm);
 }
 
-static void BattleRecTool_StoreParties(const BtlSetup *setup, BattleRecBody *body) {
+static void BattleRecordTool_StoreParties(const BtlSetup *setup, BattleRecBody *body) {
     u32 i;
 
     MI_CpuFill8(body->parties, 0, sizeof(body->parties));
     for (i = 0; i < 4; i++) {
         if (setup->party[i] != NULL) {
-            BattleRecTool_StoreParty(setup->party[i], &body->parties[i]);
+            BattleRecordTool_StoreParty(setup->party[i], &body->parties[i]);
         }
     }
 }
 
-static void BattleRecTool_LoadParties(BtlSetup *setup, BattleRecBody *body, HeapID heapId) {
+static void BattleRecordTool_LoadParties(BtlSetup *setup, BattleRecBody *body, HeapID heapId) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
         if (setup->party[i] != NULL) {
-            BattleRecTool_LoadParty(&body->parties[i], setup->party[i], heapId);
+            BattleRecordTool_LoadParty(&body->parties[i], setup->party[i], heapId);
         }
     }
 }
 
-static void BattleRecTool_StoreClients(const BtlSetup *setup, BattleRecClient *clients, u32 count) {
+static void BattleRecordTool_StoreClients(const BtlSetup *setup, BattleRecClient *clients, u32 count) {
     u32 i;
 
     for (i = 0; i < count; i++) {
         if (setup->trainers[i] != NULL) {
-            BattleRecTool_StoreTrainer(setup->trainers[i], &clients[i].info.trainer);
+            BattleRecordTool_StoreTrainer(setup->trainers[i], &clients[i].info.trainer);
             clients[i].type = BATTLE_REC_CLIENT_TRAINER;
         } else if (setup->playerInfo[i] != NULL) {
             PlayerInfo_Copy(setup->playerInfo[i], &clients[i].info.player);
@@ -326,13 +326,13 @@ static void BattleRecTool_StoreClients(const BtlSetup *setup, BattleRecClient *c
     }
 }
 
-static void BattleRecTool_StorePokewoodClients(const BtlSetup *setup, BattleRecClient *clients, u32 count,
-                                               u16 *trainerClass) {
+static void BattleRecordTool_StorePokestarClients(const BtlSetup *setup, BattleRecClient *clients, u32 count,
+                                                  u16 *trainerClass) {
     u32 i;
 
     for (i = 0; i < count; i++) {
         switch (i) {
-        case POKEWOOD_RECORD_SLOT_PLAYER:
+        case POKESTAR_RECORD_SLOT_PLAYER:
             PlayerInfo_Copy(setup->playerInfo[i], &clients[i].info.player);
             if (setup->trainers[i] != NULL) {
                 *trainerClass = setup->trainers[i]->trainerClass;
@@ -344,8 +344,8 @@ static void BattleRecTool_StorePokewoodClients(const BtlSetup *setup, BattleRecC
             // The movie record holds player bytes with the trainer tag.
             clients[i].type = BATTLE_REC_CLIENT_TRAINER;
             break;
-        case POKEWOOD_RECORD_SLOT_TRAINER:
-            BattleRecTool_StoreTrainer(setup->trainers[i], &clients[i].info.trainer);
+        case POKESTAR_RECORD_SLOT_TRAINER:
+            BattleRecordTool_StoreTrainer(setup->trainers[i], &clients[i].info.trainer);
             clients[i].type = BATTLE_REC_CLIENT_TRAINER;
             break;
         }
@@ -353,7 +353,7 @@ static void BattleRecTool_StorePokewoodClients(const BtlSetup *setup, BattleRecC
     }
 }
 
-static void BattleRecTool_LoadClients(BtlSetup *setup, BattleRecClient *clients, u32 count) {
+static void BattleRecordTool_LoadClients(BtlSetup *setup, BattleRecClient *clients, u32 count) {
     u32 i;
     BattleRecClient *client;
 
@@ -364,33 +364,33 @@ static void BattleRecTool_LoadClients(BtlSetup *setup, BattleRecClient *clients,
             PlayerInfo_Copy(&client->info.player, setup->playerInfo[i]);
             break;
         case BATTLE_REC_CLIENT_TRAINER:
-            BattleRecTool_LoadTrainer(setup->trainers[i], &client->info.trainer);
+            BattleRecordTool_LoadTrainer(setup->trainers[i], &client->info.trainer);
             break;
         }
         setup->chatterEffects[i] = client->chatterEffect;
     }
 }
 
-static void BattleRecTool_LoadPokewoodClients(BtlSetup *setup, const BattleRecClient *clients, u32 count,
-                                              u16 trainerClass) {
+static void BattleRecordTool_LoadPokestarClients(BtlSetup *setup, const BattleRecClient *clients, u32 count,
+                                                 u16 trainerClass) {
     u32 i;
 
     for (i = 0; i < count; i++) {
         switch (i) {
-        case POKEWOOD_RECORD_SLOT_PLAYER:
+        case POKESTAR_RECORD_SLOT_PLAYER:
             PlayerInfo_Copy(&clients[i].info.player, setup->playerInfo[i]);
             setup->trainers[i]->trainerId = 1;
             setup->trainers[i]->trainerClass = trainerClass;
             break;
-        case POKEWOOD_RECORD_SLOT_TRAINER:
-            BattleRecTool_LoadTrainer(setup->trainers[i], &clients[i].info.trainer);
+        case POKESTAR_RECORD_SLOT_TRAINER:
+            BattleRecordTool_LoadTrainer(setup->trainers[i], &clients[i].info.trainer);
             break;
         }
         setup->chatterEffects[i] = clients[i].chatterEffect;
     }
 }
 
-static void BattleRecTool_StoreTrainer(const BtlSetupTrainer *trainer, BattleRecTrainer *rec) {
+static void BattleRecordTool_StoreTrainer(const BtlSetupTrainer *trainer, BattleRecTrainer *rec) {
     u32 i;
 
     rec->trainerId = trainer->trainerId;
@@ -404,7 +404,7 @@ static void BattleRecTool_StoreTrainer(const BtlSetupTrainer *trainer, BattleRec
     GFL_StrBufStoreString(trainer->name, rec->name, 16);
 }
 
-static void BattleRecTool_LoadTrainer(BtlSetupTrainer *trainer, const BattleRecTrainer *rec) {
+static void BattleRecordTool_LoadTrainer(BtlSetupTrainer *trainer, const BattleRecTrainer *rec) {
     u32 i;
     const u16 *str;
 
@@ -423,7 +423,7 @@ static void BattleRecTool_LoadTrainer(BtlSetupTrainer *trainer, const BattleRecT
     }
 }
 
-static BOOL BattleRecTool_StoreRecData(const BtlSetup *setup, BattleRecBody *body) {
+static BOOL BattleRecordTool_StoreRecordData(const BtlSetup *setup, BattleRecBody *body) {
     void *data = setup->recBuffer;
     u32 size;
 
@@ -438,13 +438,13 @@ static BOOL BattleRecTool_StoreRecData(const BtlSetup *setup, BattleRecBody *bod
     return FALSE;
 }
 
-static BOOL BattleRecTool_LoadRecData(BtlSetup *setup, const BattleRecBody *body) {
+static BOOL BattleRecordTool_LoadRecordData(BtlSetup *setup, const BattleRecBody *body) {
     setup->recSize = body->dataSize;
     MI_CpuCopy8(body->data, setup->recBuffer, setup->recSize);
     return TRUE;
 }
 
-static BOOL BattleRecTool_StoreSetupParams(const BtlSetup *setup, BattleRecSetup *rec) {
+static BOOL BattleRecordTool_StoreSetupParams(const BtlSetup *setup, BattleRecSetup *rec) {
     rec->env = setup->fieldSituation.env;
     rec->rand = setup->rand;
     rec->bgm = setup->fieldSituation.bgm;
@@ -459,7 +459,7 @@ static BOOL BattleRecTool_StoreSetupParams(const BtlSetup *setup, BattleRecSetup
     return TRUE;
 }
 
-static BOOL BattleRecTool_LoadSetupParams(BtlSetup *setup, const BattleRecSetup *rec) {
+static BOOL BattleRecordTool_LoadSetupParams(BtlSetup *setup, const BattleRecSetup *rec) {
     setup->fieldSituation.env = rec->env;
     setup->rand = rec->rand;
     setup->fieldSituation.bgm = rec->bgm;
@@ -473,20 +473,20 @@ static BOOL BattleRecTool_LoadSetupParams(BtlSetup *setup, const BattleRecSetup 
     return TRUE;
 }
 
-static void BattleRecTool_StorePokewoodParty(const BtlSetup *setup, PokewoodBlock *block) {
+static void BattleRecordTool_StorePokestarParty(const BtlSetup *setup, PokewoodBlock *block) {
     MI_CpuFill8(&block->party, 0, sizeof(BattleRecParty));
     if (setup->party[0] != NULL) {
-        BattleRecTool_StorePokewoodPartyCore(setup->party[0], &block->party);
+        BattleRecordTool_StorePokestarPartyCore(setup->party[0], &block->party);
     }
 }
 
-static void BattleRecTool_LoadPokewoodParty(BtlSetup *setup, PokewoodBlock *block, HeapID heapId) {
+static void BattleRecordTool_LoadPokestarParty(BtlSetup *setup, PokewoodBlock *block, HeapID heapId) {
     if (setup->party[0] != NULL) {
-        BattleRecTool_LoadPokewoodPartyCore(&block->party, setup->party[0], heapId);
+        BattleRecordTool_LoadPokestarPartyCore(&block->party, setup->party[0], heapId);
     }
 }
 
-static BOOL BattleRecTool_StorePokewoodRecData(const BtlSetup *setup, PokewoodBlock *block) {
+static BOOL BattleRecordTool_StorePokestarRecordData(const BtlSetup *setup, PokewoodBlock *block) {
     void *data = setup->recBuffer;
     u32 size;
 
@@ -501,26 +501,26 @@ static BOOL BattleRecTool_StorePokewoodRecData(const BtlSetup *setup, PokewoodBl
     return FALSE;
 }
 
-static BOOL BattleRecTool_LoadPokewoodRecData(BtlSetup *setup, const PokewoodBlock *block) {
+static BOOL BattleRecordTool_LoadPokestarRecordData(BtlSetup *setup, const PokewoodBlock *block) {
     setup->recSize = block->dataSize;
     MI_CpuCopy8(block->data, setup->recBuffer, setup->recSize);
     return TRUE;
 }
 
-static void BattleRecTool_StorePokewoodPartyCore(PokeParty *party, BattleRecParty *rec) {
+static void BattleRecordTool_StorePokestarPartyCore(PokeParty *party, BattleRecParty *rec) {
     int i;
 
     MI_CpuFill8(rec, 0, sizeof(BattleRecParty));
     if (PokeParty_GetPkmCount(party) != 0) {
-        rec->capacity = BattleRecTool_Min(PARTY_SIZE, PokeParty_GetCapacity(party));
-        rec->count = BattleRecTool_Min(PokeParty_GetPkmCount(party), rec->capacity);
+        rec->capacity = BattleRecordTool_Min(PARTY_SIZE, PokeParty_GetCapacity(party));
+        rec->count = BattleRecordTool_Min(PokeParty_GetPkmCount(party), rec->capacity);
         for (i = 0; i < rec->count; i++) {
-            BattleRecTool_StorePkm(PokeParty_GetPkm(party, i), &rec->pkm[i]);
+            BattleRecordTool_StorePkm(PokeParty_GetPkm(party, i), &rec->pkm[i]);
         }
     }
 }
 
-static void BattleRecTool_LoadPokewoodPartyCore(BattleRecParty *rec, PokeParty *party, HeapID heapId) {
+static void BattleRecordTool_LoadPokestarPartyCore(BattleRecParty *rec, PokeParty *party, HeapID heapId) {
     int i;
     PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), TRUE, "battle_rec_tool.c", 742);
 
@@ -533,25 +533,25 @@ static void BattleRecTool_LoadPokewoodPartyCore(BattleRecParty *rec, PokeParty *
     GFL_HeapFree(pkm);
 }
 
-static void BattleRecTool_StorePokewoodInfo(const BtlSetup *setup, PokewoodBattleInfo *info) {
+static void BattleRecordTool_StorePokestarInfo(const BtlSetup *setup, PokewoodBattleInfo *info) {
     info->movie = setup->studioMovie;
     info->ending = setup->studioEnding;
     MI_CpuCopy8(setup->studioChoices, info->studioChoices, sizeof(info->studioChoices));
 }
 
-static void BattleRecTool_LoadPokewoodInfo(BtlSetup *setup, const PokewoodBattleInfo *info) {
+static void BattleRecordTool_LoadPokestarInfo(BtlSetup *setup, const PokewoodBattleInfo *info) {
     setup->studioMovie = info->movie;
     setup->studioEnding = info->ending;
     MI_CpuCopy8(info->studioChoices, setup->studioChoices, sizeof(setup->studioChoices));
 }
 
-static void BattleRecTool_StorePokewoodExtra(const BtlSetup *setup, PokewoodBlock *block) {
+static void BattleRecordTool_StorePokestarExtra(const BtlSetup *setup, PokewoodBlock *block) {
     block->audienceCount = setup->audienceCount;
     block->studioCast = setup->studioCast;
     block->score = setup->studioScore;
 }
 
-static void BattleRecTool_LoadPokewoodExtra(BtlSetup *setup, const PokewoodBlock *block) {
+static void BattleRecordTool_LoadPokestarExtra(BtlSetup *setup, const PokewoodBlock *block) {
     setup->audienceCount = block->audienceCount;
     setup->studioCast = block->studioCast;
 }

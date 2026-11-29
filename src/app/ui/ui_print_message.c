@@ -10,11 +10,11 @@
 #include "system/ui/ui_word_set.h"
 #include "text/system/fraction.h"
 
-static u16 GetStrWidthForAlign(const StrBuf *stringBuffer, Font *font, u32 align);
+static u16 GetStringWidthForAlign(const StrBuf *stringBuffer, Font *font, u32 align);
 
 void PrintStrAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const StrBuf *stringBuffer, Font *font,
                      u16 color, u32 align) {
-    x -= GetStrWidthForAlign(stringBuffer, font, align);
+    x -= GetStringWidthForAlign(stringBuffer, font, align);
     PrintWindow_Print(window, queue, x, y, stringBuffer, font, color);
 }
 
@@ -29,7 +29,7 @@ void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u1
     StrBuf *numberFormat;
 
     PrintStrAligned(window, queue, x, y, label, font, color, PRINT_ALIGN_CENTER);
-    x -= GetStrWidthForAlign(label, font, PRINT_ALIGN_CENTER);
+    x -= GetStringWidthForAlign(label, font, PRINT_ALIGN_CENTER);
     GFL_StrBufFree(label);
 
     numberFormat = GFL_MsgDataLoadStrbufNew(msgData, Fraction_Text_Numerator);
@@ -50,7 +50,7 @@ void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u1
 }
 
 // The offset to subtract from x: the whole width to align right, half of it to center
-static u16 GetStrWidthForAlign(const StrBuf *stringBuffer, Font *font, u32 align) {
+static u16 GetStringWidthForAlign(const StrBuf *stringBuffer, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
         return GFL_FontGetBlockWidth(stringBuffer, font, 0);
     }

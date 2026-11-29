@@ -32,7 +32,7 @@
 #include "text/system/key_system.h"
 #include "wifi/login/login.h"
 
-// Phases of DataConvert_SeqMenu.
+// Phases of DataConvert_SequenceMenu.
 enum {
     MEMORY_MENU_STEP_START_SCENE = 0,
     MEMORY_MENU_STEP_INPUT = 1,
@@ -41,7 +41,7 @@ enum {
     MEMORY_MENU_STEP_END = 4,
 };
 
-// Phases of DataConvert_SeqWireless.
+// Phases of DataConvert_SequenceWireless.
 enum {
     MEMORY_WIRELESS_STEP_CHECK_WIRELESS = 0,
     MEMORY_WIRELESS_STEP_PRINT_PROMPT = 1,
@@ -69,7 +69,7 @@ enum {
     MEMORY_WIRELESS_STEP_END = 23,
 };
 
-// Phases of DataConvert_SeqWifi.
+// Phases of DataConvert_SequenceWifi.
 enum {
     MEMORY_WIFI_STEP_FADE_OUT = 0,
     MEMORY_WIFI_STEP_NEXT_FRAME = 1,
@@ -116,7 +116,7 @@ enum {
     MEMORY_WIFI_STEP_WAIT_SERVICE_MESSAGE = 42,
 };
 
-// Phases of DataConvert_SeqSave.
+// Phases of DataConvert_SequenceSave.
 enum {
     MEMORY_SAVE_STEP_PRINT_WAIT = 0,
     MEMORY_SAVE_STEP_WAIT_PRINT = 1,
@@ -128,7 +128,7 @@ enum {
     MEMORY_SAVE_STEP_END = 7,
 };
 
-// Phases of DataConvert_SeqSaveOther.
+// Phases of DataConvert_SequenceSaveOther.
 enum {
     MEMORY_SAVE_LINK_STEP_START = 0,
     MEMORY_SAVE_LINK_STEP_WAIT_WRITE = 1,
@@ -136,7 +136,7 @@ enum {
     MEMORY_SAVE_LINK_STEP_END = 3,
 };
 
-// Phases of DataConvert_SeqSaveGame.
+// Phases of DataConvert_SequenceSaveGame.
 enum {
     MEMORY_SAVE_GAME_STEP_START = 0,
     MEMORY_SAVE_GAME_STEP_WAIT_WRITE = 1,
@@ -144,14 +144,14 @@ enum {
     MEMORY_SAVE_GAME_STEP_END = 3,
 };
 
-// Phases of DataConvert_SeqSaveBoth.
+// Phases of DataConvert_SequenceSaveBoth.
 enum {
     MEMORY_SAVE_BOTH_STEP_SAVE_GAME = 0,
     MEMORY_SAVE_BOTH_STEP_SAVE_LINK = 1,
     MEMORY_SAVE_BOTH_STEP_END = 2,
 };
 
-// Phases of DataConvert_SeqMemoryList.
+// Phases of DataConvert_SequenceMemoryList.
 enum {
     MEMORY_LIST_STEP_START_SCENE = 0,
     MEMORY_LIST_STEP_INPUT = 1,
@@ -160,7 +160,7 @@ enum {
     MEMORY_LIST_STEP_END = 4,
 };
 
-// Phases of DataConvert_SeqMemoryInfo.
+// Phases of DataConvert_SequenceMemoryInfo.
 enum {
     MEMORY_INFO_STEP_START_SCENE = 0,
     MEMORY_INFO_STEP_PRINT = 1,
@@ -169,7 +169,7 @@ enum {
     MEMORY_INFO_STEP_END = 4,
 };
 
-// Phases of DataConvert_SeqWifiLogin.
+// Phases of DataConvert_SequenceWifiLogin.
 enum {
     MEMORY_LOGIN_STEP_START = 0,
     MEMORY_LOGIN_STEP_NEXT_FRAME = 1,
@@ -177,7 +177,7 @@ enum {
     MEMORY_LOGIN_STEP_END = 3,
 };
 
-// Phases of DataConvert_SeqWifiLogout.
+// Phases of DataConvert_SequenceWifiLogout.
 enum {
     MEMORY_LOGOUT_STEP_START = 0,
     MEMORY_LOGOUT_STEP_NEXT_FRAME = 1,
@@ -185,7 +185,7 @@ enum {
     MEMORY_LOGOUT_STEP_END = 3,
 };
 
-// Phases of DataConvert_SeqEnterId.
+// Phases of DataConvert_SequenceEnterId.
 enum {
     MEMORY_ENTER_ID_STEP_START = 0,
     MEMORY_ENTER_ID_STEP_NEXT_FRAME = 1,
@@ -214,22 +214,22 @@ enum {
 #define WB_SAVE_HEADER_SIZE 0x80
 #define WB_SAVE_SIZE (WB_SAVE_HEADER_SIZE + 0x80000)
 
-static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqSave(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqSaveOther(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqSaveGame(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqSaveBoth(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqMemoryList(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqMemoryInfo(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqStartMenuScene(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqStartLinkScene(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqStartWifiScene(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqStartMemoryListScene(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqStartMsgScene(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqWifiLogin(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqWifiLogout(KeySystemSeq *seq, int *state, void *work);
-static void DataConvert_SeqEnterId(KeySystemSeq *seq, int *state, void *work);
+static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceWifi(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceSave(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceSaveOther(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceSaveGame(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceSaveBoth(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceMemoryList(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceMemoryInfo(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceStartMenuScene(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceStartLinkScene(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceStartWifiScene(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceStartMemoryListScene(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceStartMessageScene(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceWifiLogin(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceWifiLogout(KeySystemSequence *seq, int *state, void *work);
+static void DataConvert_SequenceEnterId(KeySystemSequence *seq, int *state, void *work);
 static void DataConvert_MenuSceneInit(void *work, HeapID heapId);
 static BOOL DataConvert_MenuSceneMain(void *work);
 static void DataConvert_MenuSceneExit(void *work);
@@ -242,9 +242,9 @@ static void DataConvert_WifiSceneExit(void *work);
 static void DataConvert_MemoryListSceneInit(void *work, HeapID heapId);
 static BOOL DataConvert_MemoryListSceneMain(void *work);
 static void DataConvert_MemoryListSceneExit(void *work);
-static void DataConvert_MsgSceneInit(void *work, HeapID heapId);
-static BOOL DataConvert_MsgSceneMain(void *work);
-static void DataConvert_MsgSceneExit(void *work);
+static void DataConvert_MessageSceneInit(void *work, HeapID heapId);
+static BOOL DataConvert_MessageSceneMain(void *work);
+static void DataConvert_MessageSceneExit(void *work);
 static void DataConvert_OnNetError(void *work);
 static BOOL DataConvert_NeedsGameSave(KeySystemWork *wk);
 static BOOL DataConvert_IsMemoryOpen(KeySystemWork *wk, u32 memory);
@@ -272,10 +272,10 @@ static const KeySystemSceneFuncs sDataConvertLinkSceneFuncs = {
     NULL,
 };
 
-static const KeySystemSceneFuncs sDataConvertMsgSceneFuncs = {
-    DataConvert_MsgSceneInit,
-    DataConvert_MsgSceneMain,
-    DataConvert_MsgSceneExit,
+static const KeySystemSceneFuncs sDataConvertMessageSceneFuncs = {
+    DataConvert_MessageSceneInit,
+    DataConvert_MessageSceneMain,
+    DataConvert_MessageSceneExit,
     NULL,
 };
 
@@ -295,24 +295,24 @@ static const u16 sIdChars[32] = {
 void DataConvert_Init(KeySystemWork *wk, HeapID heapId) {
 }
 
-void DataConvert_SeqMenu(KeySystemSeq *seq, int *state, void *work) {
+void DataConvert_SequenceMenu(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     u32 item;
 
     switch (*state) {
     case MEMORY_MENU_STEP_START_SCENE:
-        KeySystemSeq_Push(seq, DataConvert_SeqStartMenuScene);
+        KeySystemSequence_Push(seq, DataConvert_SequenceStartMenuScene);
         (*state)++;
         break;
     case MEMORY_MENU_STEP_INPUT:
         KeySystemList_Update(wk->list);
-        if (KeySystemList_IsChanged(wk->list) && KeySystemMsgWin_IsDone(wk->infoWin)) {
+        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWin)) {
             item = KeySystemList_GetCursor(wk->list);
             // Without the memory list, the third item is BACK
             if (!DataConvert_HasMemories(wk) && item == LINK_MENU_MEMORIES) {
                 item = LINK_MENU_BACK;
             }
-            KeySystemMsgWin_PrintMsg(wk->infoWin, wk->msgData, item + 80, KEY_SYSTEM_MSG_PRINT);
+            KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, item + 80, KEY_SYSTEM_MESSAGE_PRINT);
         }
         if (KeySystemList_IsDecided(wk->list)) {
             wk->choice = KeySystemList_GetCursor(wk->list);
@@ -327,22 +327,22 @@ void DataConvert_SeqMenu(KeySystemSeq *seq, int *state, void *work) {
         }
         break;
     case MEMORY_MENU_STEP_END_SCENE:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
     case MEMORY_MENU_STEP_DISPATCH:
         if (DataConvert_HasMemories(wk)) {
             switch (wk->choice) {
             case LINK_MENU_WIRELESS:
-                KeySystemSeq_Push(seq, DataConvert_SeqWireless);
+                KeySystemSequence_Push(seq, DataConvert_SequenceWireless);
                 *state = MEMORY_MENU_STEP_START_SCENE;
                 break;
             case LINK_MENU_WIFI:
-                KeySystemSeq_Push(seq, DataConvert_SeqWifi);
+                KeySystemSequence_Push(seq, DataConvert_SequenceWifi);
                 *state = MEMORY_MENU_STEP_START_SCENE;
                 break;
             case LINK_MENU_MEMORIES:
-                KeySystemSeq_Push(seq, DataConvert_SeqMemoryList);
+                KeySystemSequence_Push(seq, DataConvert_SequenceMemoryList);
                 *state = MEMORY_MENU_STEP_START_SCENE;
                 break;
             case LINK_MENU_BACK:
@@ -352,11 +352,11 @@ void DataConvert_SeqMenu(KeySystemSeq *seq, int *state, void *work) {
         } else {
             switch (wk->choice) {
             case LINK_MENU_WIRELESS:
-                KeySystemSeq_Push(seq, DataConvert_SeqWireless);
+                KeySystemSequence_Push(seq, DataConvert_SequenceWireless);
                 *state = MEMORY_MENU_STEP_START_SCENE;
                 break;
             case LINK_MENU_WIFI:
-                KeySystemSeq_Push(seq, DataConvert_SeqWifi);
+                KeySystemSequence_Push(seq, DataConvert_SequenceWifi);
                 *state = MEMORY_MENU_STEP_START_SCENE;
                 break;
             case LINK_MENU_MEMORIES:
@@ -367,12 +367,12 @@ void DataConvert_SeqMenu(KeySystemSeq *seq, int *state, void *work) {
         break;
     case MEMORY_MENU_STEP_END:
         KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_0_TO_2, 30);
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     s32 result;
     BOOL hasSave;
@@ -383,19 +383,19 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
         if (isWirelessEnabled()) {
             *state = MEMORY_WIRELESS_STEP_PRINT_PROMPT;
         } else {
-            KeySystemSeq_Push(seq, KeySystem_SeqWirelessOff);
+            KeySystemSequence_Push(seq, KeySystem_SequenceWirelessOff);
             *state = MEMORY_WIRELESS_STEP_END;
         }
         break;
     case MEMORY_WIRELESS_STEP_PRINT_PROMPT:
-        KeySystem_CreateMsgWin(wk, HEAPID_KEY_SYSTEM);
+        KeySystem_CreateMessageWindow(wk, HEAPID_KEY_SYSTEM);
         GFL_BGSysQueueScrLoad(0);
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_LaunchDsWirelessCommunications,
-                                 KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_LaunchDsWirelessCommunications,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
     case MEMORY_WIRELESS_STEP_WAIT_PROMPT:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             KeySystem_CreateYesNoMenu(wk, HEAPID_KEY_SYSTEM);
             (*state)++;
         }
@@ -412,12 +412,12 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
             break;
         }
         KeySystem_FreeMenu(wk);
-        KeySystem_FreeMsgWin(wk);
+        KeySystem_FreeMessageWindow(wk);
         switch (result) {
         case KEY_SYSTEM_YES_NO_YES:
             (*state)++;
             break;
-        case KEY_SYSTEM_YES_NO_NO:
+        case KEY_SYSTEM_YES_NO_NUMBER:
         default:
             *state = MEMORY_WIRELESS_STEP_END;
             break;
@@ -427,19 +427,19 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
         KeySystemNet_SetMode(wk->net, KEY_SYSTEM_NET_MODE_OV181);
         wk->wbData = NULL;
         hasSave = SaveControl_IsDataAlreadyPresent(GameData_GetSaveControl(wk->param->gameData));
-        if (wk->msgStrs[0] != NULL) {
-            GFL_StrBufFree(wk->msgStrs[0]);
-            wk->msgStrs[0] = NULL;
+        if (wk->messageStrs[0] != NULL) {
+            GFL_StrBufFree(wk->messageStrs[0]);
+            wk->messageStrs[0] = NULL;
         }
-        if (wk->msgStrs[1] != NULL) {
-            GFL_StrBufFree(wk->msgStrs[1]);
-            wk->msgStrs[1] = NULL;
+        if (wk->messageStrs[1] != NULL) {
+            GFL_StrBufFree(wk->messageStrs[1]);
+            wk->messageStrs[1] = NULL;
         }
-        wk->msgStrs[0] = GFL_StrBufCreate(128, HEAPID_KEY_SYSTEM);
+        wk->messageStrs[0] = GFL_StrBufCreate(128, HEAPID_KEY_SYSTEM);
 #ifdef BLACK2
-        wk->msgStrs[1] = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_PokemonBlackVersion2);
+        wk->messageStrs[1] = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_PokemonBlackVersion2);
 #else
-        wk->msgStrs[1] = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_PokemonWhiteVersion2);
+        wk->messageStrs[1] = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_PokemonWhiteVersion2);
 #endif
         if (hasSave) {
             WordSetNumber(wk->wordSet, 0, getTrainerID(GetGameDataPlayerInfo(wk->param->gameData)), 5, 2, TRUE);
@@ -447,16 +447,16 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
         } else {
             str = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_MemoryLink_3);
         }
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->msgStrs[0], str);
+        GFL_WordSetFormatStrbuf(wk->wordSet, wk->messageStrs[0], str);
         GFL_StrBufFree(str);
-        KeySystemSeq_Push(seq, DataConvert_SeqStartLinkScene);
+        KeySystemSequence_Push(seq, DataConvert_SequenceStartLinkScene);
         (*state)++;
         break;
     case MEMORY_WIRELESS_STEP_DISTRIBUTE: {
         KeySystemNetOv181Start start = { NULL, NULL, KEY_NET_DISTRIBUTION_RESULT_UNSET };
 
-        start.text = wk->msgStrs[0];
-        start.title = wk->msgStrs[1];
+        start.text = wk->messageStrs[0];
+        start.title = wk->messageStrs[1];
         KeySystemNet_Request(wk->net, KEY_SYSTEM_NET_REQUEST_OV181_START, &start);
         (*state)++;
         break;
@@ -474,8 +474,8 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
         *state = MEMORY_WIRELESS_STEP_END_SCENE;
         break;
     case MEMORY_WIRELESS_STEP_CONNECT:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_ActivatingMemoryLinkPlease,
-                                 KEY_SYSTEM_MSG_PRINT_WAIT_ICON);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ActivatingMemoryLinkPlease,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
         {
             KeySystemNetOv181End end = { FALSE, 0, NULL };
 
@@ -497,20 +497,20 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
             *state = MEMORY_WIRELESS_STEP_CHECK_LINKED_PLAYER;
             break;
         case MB_DATACONV_RESULT_TIMEOUT:
-            KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_UnableConnectOtherDs,
-                                     KEY_SYSTEM_MSG_STREAM);
+            KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_UnableConnectOtherDs,
+                                                KEY_SYSTEM_MESSAGE_STREAM);
             *state = MEMORY_WIRELESS_STEP_WAIT_ERROR;
             break;
         case MB_DATACONV_RESULT_CHILD_ERROR_2:
-            KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_ErrorReadingSaveFile,
-                                     KEY_SYSTEM_MSG_STREAM);
+            KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ErrorReadingSaveFile,
+                                                KEY_SYSTEM_MESSAGE_STREAM);
             *state = MEMORY_WIRELESS_STEP_WAIT_ERROR;
             break;
         case MB_DATACONV_RESULT_CHILD_ERROR_1:
         case MB_DATACONV_RESULT_CHILD_ERROR_3:
         default:
-            KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_GameInsertedNotCompatible,
-                                     KEY_SYSTEM_MSG_STREAM);
+            KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_GameInsertedNotCompatible,
+                                                KEY_SYSTEM_MESSAGE_STREAM);
             *state = MEMORY_WIRELESS_STEP_WAIT_ERROR;
             break;
         }
@@ -524,16 +524,17 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
         }
         break;
     case MEMORY_WIRELESS_STEP_PRINT_REPLACE_PROMPT:
-        KeySystemMsgWin_Free(wk->msgWin);
-        wk->msgWin = KeySystemMsgWin_Create(0, 2, 4, 28, 12, 14, wk->font, HEAPID_KEY_SYSTEM);
-        KeySystemMsgWin_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
-        KeySystemMsgWin_DrawFrame(wk->msgWin, 1, 15);
+        KeySystemMessageWindow_Free(wk->msgWin);
+        wk->msgWin = KeySystemMessageWindow_Create(0, 2, 4, 28, 12, 14, wk->font, HEAPID_KEY_SYSTEM);
+        KeySystemMessageWindow_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
+        KeySystemMessageWindow_DrawFrame(wk->msgWin, 1, 15);
         GFL_BGSysQueueScrLoad(0);
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_SavedGameFileTrying, KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_SavedGameFileTrying,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         *state = MEMORY_WIRELESS_STEP_CREATE_REPLACE_MENU;
         break;
     case MEMORY_WIRELESS_STEP_CREATE_REPLACE_MENU:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             KeySystemMenuSetup setup;
 
             MI_CpuFill8(&setup, 0, sizeof(KeySystemMenuSetup));
@@ -545,10 +546,10 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
             setup.framePalette = 15;
             setup.frameChar = 1;
             setup.msgIds[KEY_SYSTEM_YES_NO_YES] = KeySystem_Text_Yes;
-            setup.msgIds[KEY_SYSTEM_YES_NO_NO] = KeySystem_Text_No;
+            setup.msgIds[KEY_SYSTEM_YES_NO_NUMBER] = KeySystem_Text_No;
             setup.count = KEY_SYSTEM_YES_NO_COUNT;
             setup.cancelable = TRUE;
-            setup.cancelValue = KEY_SYSTEM_YES_NO_NO;
+            setup.cancelValue = KEY_SYSTEM_YES_NO_NUMBER;
             setup.cursor = 0;
             wk->menu = KeySystemMenu_CreateAt(&setup, 21, 19, 10, 4, HEAPID_KEY_SYSTEM);
             GFL_BGSysQueueScrLoad(0);
@@ -566,7 +567,7 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
         case KEY_SYSTEM_YES_NO_YES:
             (*state)++;
             break;
-        case KEY_SYSTEM_YES_NO_NO:
+        case KEY_SYSTEM_YES_NO_NUMBER:
         default:
             *state = MEMORY_WIRELESS_STEP_PRINT_CANCELED;
             break;
@@ -578,46 +579,46 @@ static void DataConvert_SeqWireless(KeySystemSeq *seq, int *state, void *work) {
         (*state)++;
         break;
     case MEMORY_WIRELESS_STEP_SAVE:
-        KeySystemSeq_Push(seq, DataConvert_SeqSave);
+        KeySystemSequence_Push(seq, DataConvert_SequenceSave);
         (*state)++;
         break;
     case MEMORY_WIRELESS_STEP_PRINT_RESULT:
         if (wk->transferResult) {
-            KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkSuccessfulSomething,
-                                     KEY_SYSTEM_MSG_STREAM_FAST);
+            KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkSuccessfulSomething,
+                                                KEY_SYSTEM_MESSAGE_STREAM_FAST);
         } else {
-            KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkSuccessful,
-                                     KEY_SYSTEM_MSG_STREAM_FAST);
+            KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkSuccessful,
+                                                KEY_SYSTEM_MESSAGE_STREAM_FAST);
         }
         *state = MEMORY_WIRELESS_STEP_WAIT_RESULT;
         break;
     case MEMORY_WIRELESS_STEP_PRINT_CANCELED:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkCanceledMemory,
-                                 KEY_SYSTEM_MSG_STREAM_FAST);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkCanceledMemory,
+                                            KEY_SYSTEM_MESSAGE_STREAM_FAST);
         *state = MEMORY_WIRELESS_STEP_WAIT_RESULT;
         break;
     case MEMORY_WIRELESS_STEP_WAIT_RESULT:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             *state = MEMORY_WIRELESS_STEP_END_SCENE;
         }
         break;
     case MEMORY_WIRELESS_STEP_WAIT_ERROR:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             *state = MEMORY_WIRELESS_STEP_END_SCENE;
         }
         break;
     case MEMORY_WIRELESS_STEP_END_SCENE:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         KeySystemNet_SetMode(wk->net, KEY_SYSTEM_NET_MODE_NONE);
         (*state)++;
         break;
     case MEMORY_WIRELESS_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceWifi(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     s32 result;
     u64 value;
@@ -625,14 +626,14 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
 
     switch (*state) {
     case MEMORY_WIFI_STEP_FADE_OUT:
-        KeySystemSeq_Push(seq, KeySystem_SeqFadeOut);
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeOut);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_NEXT_FRAME:
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_LOGIN:
-        KeySystemSeq_Push(seq, DataConvert_SeqWifiLogin);
+        KeySystemSequence_Push(seq, DataConvert_SequenceWifiLogin);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_START_SCENE_AFTER_LOGIN:
@@ -640,14 +641,14 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
             wk->transferResult = FALSE;
             KeySystemNet_SetBuffer(wk->net, wk->loginBuffer);
             KeySystemNet_SetMode(wk->net, KEY_SYSTEM_NET_MODE_WIFI);
-            KeySystemSeq_Push(seq, DataConvert_SeqStartWifiScene);
+            KeySystemSequence_Push(seq, DataConvert_SequenceStartWifiScene);
         } else {
-            KeySystemSeq_Push(seq, DataConvert_SeqStartMenuScene);
+            KeySystemSequence_Push(seq, DataConvert_SequenceStartMenuScene);
         }
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_FADE_IN:
-        KeySystemSeq_Push(seq, KeySystem_SeqFadeIn);
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeIn);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_CHECK_LOGIN:
@@ -659,8 +660,8 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
         break;
     // Nothing goes to states 6 to 9
     case MEMORY_WIFI_STEP_PRINT_STATUS_WAIT:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_CommunicatingPleaseStandBy_2,
-                                 KEY_SYSTEM_MSG_PRINT_WAIT_ICON);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_CommunicatingPleaseStandBy_2,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_WAIT_BEFORE_STATUS:
@@ -694,33 +695,34 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
         }
         break;
     case MEMORY_WIFI_STEP_PRINT_ID_PROMPT:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_PleaseEnterGameSync, KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_PleaseEnterGameSync,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_WAIT_ID_PROMPT:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             KeySystemNet_SetNoErrorCheck(wk->net, TRUE);
             (*state)++;
         }
         break;
     case MEMORY_WIFI_STEP_FADE_OUT_FOR_ID:
-        KeySystemSeq_Push(seq, KeySystem_SeqFadeOut);
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeOut);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_END_SCENE_FOR_ID:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_ENTER_ID:
-        KeySystemSeq_Push(seq, DataConvert_SeqEnterId);
+        KeySystemSequence_Push(seq, DataConvert_SequenceEnterId);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_START_WIFI_SCENE:
-        KeySystemSeq_Push(seq, DataConvert_SeqStartWifiScene);
+        KeySystemSequence_Push(seq, DataConvert_SequenceStartWifiScene);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_FADE_IN_AFTER_ID:
-        KeySystemSeq_Push(seq, KeySystem_SeqFadeIn);
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeIn);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_CHECK_ID:
@@ -733,8 +735,8 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
         *state = MEMORY_WIFI_STEP_DOWNLOAD_SAVE;
         break;
     case MEMORY_WIFI_STEP_DOWNLOAD_SAVE:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_LinkingSavedGameFile,
-                                 KEY_SYSTEM_MSG_PRINT_WAIT_ICON);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_LinkingSavedGameFile,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
         {
             KeySystemNetWifiPost post = { 0, KEY_NET_WIFI_RESULT_UNSET, NULL, 0 };
             u64 id = 0;
@@ -811,16 +813,17 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
         }
         break;
     case MEMORY_WIFI_STEP_PRINT_REPLACE_PROMPT:
-        KeySystemMsgWin_Free(wk->msgWin);
-        wk->msgWin = KeySystemMsgWin_Create(0, 2, 4, 28, 12, 14, wk->font, HEAPID_KEY_SYSTEM);
-        KeySystemMsgWin_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
-        KeySystemMsgWin_DrawFrame(wk->msgWin, 1, 15);
+        KeySystemMessageWindow_Free(wk->msgWin);
+        wk->msgWin = KeySystemMessageWindow_Create(0, 2, 4, 28, 12, 14, wk->font, HEAPID_KEY_SYSTEM);
+        KeySystemMessageWindow_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
+        KeySystemMessageWindow_DrawFrame(wk->msgWin, 1, 15);
         GFL_BGSysQueueScrLoad(0);
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_SavedGameFileTrying, KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_SavedGameFileTrying,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         *state = MEMORY_WIFI_STEP_CREATE_REPLACE_MENU;
         break;
     case MEMORY_WIFI_STEP_CREATE_REPLACE_MENU:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             KeySystemMenuSetup setup;
 
             MI_CpuFill8(&setup, 0, sizeof(KeySystemMenuSetup));
@@ -832,10 +835,10 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
             setup.framePalette = 15;
             setup.frameChar = 1;
             setup.msgIds[KEY_SYSTEM_YES_NO_YES] = KeySystem_Text_Yes;
-            setup.msgIds[KEY_SYSTEM_YES_NO_NO] = KeySystem_Text_No;
+            setup.msgIds[KEY_SYSTEM_YES_NO_NUMBER] = KeySystem_Text_No;
             setup.count = KEY_SYSTEM_YES_NO_COUNT;
             setup.cancelable = TRUE;
-            setup.cancelValue = KEY_SYSTEM_YES_NO_NO;
+            setup.cancelValue = KEY_SYSTEM_YES_NO_NUMBER;
             setup.cursor = 0;
             wk->menu = KeySystemMenu_CreateAt(&setup, 21, 19, 10, 4, HEAPID_KEY_SYSTEM);
             GFL_BGSysQueueScrLoad(0);
@@ -853,7 +856,7 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
         case KEY_SYSTEM_YES_NO_YES:
             (*state)++;
             break;
-        case KEY_SYSTEM_YES_NO_NO:
+        case KEY_SYSTEM_YES_NO_NUMBER:
         default:
             *state = MEMORY_WIFI_STEP_PRINT_CANCELED;
             break;
@@ -865,43 +868,46 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_SAVE:
-        KeySystemSeq_Push(seq, DataConvert_SeqSave);
+        KeySystemSequence_Push(seq, DataConvert_SequenceSave);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_PRINT_RESULT:
         if (wk->transferResult) {
-            KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkSuccessfulSomething,
-                                     KEY_SYSTEM_MSG_STREAM_FAST);
+            KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkSuccessfulSomething,
+                                                KEY_SYSTEM_MESSAGE_STREAM_FAST);
         } else {
-            KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkSuccessful,
-                                     KEY_SYSTEM_MSG_STREAM_FAST);
+            KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkSuccessful,
+                                                KEY_SYSTEM_MESSAGE_STREAM_FAST);
         }
         *state = MEMORY_WIFI_STEP_WAIT_FINAL_MESSAGE;
         break;
     case MEMORY_WIFI_STEP_PRINT_INVALID_ID:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_GameSyncIdInvalid, KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_GameSyncIdInvalid,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         *state = MEMORY_WIFI_STEP_WAIT_RETRY_MESSAGE;
         break;
     case MEMORY_WIFI_STEP_WAIT_RETRY_MESSAGE:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             *state = MEMORY_WIFI_STEP_PRINT_ID_PROMPT;
         }
         break;
     case MEMORY_WIFI_STEP_PRINT_CANCELED:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkCanceledMemory,
-                                 KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_MemoryLinkCanceledMemory,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         *state = MEMORY_WIFI_STEP_WAIT_FINAL_MESSAGE;
         break;
     case MEMORY_WIFI_STEP_PRINT_WRONG_GAME:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_GameSyncIdNot, KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_GameSyncIdNot,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         *state = MEMORY_WIFI_STEP_WAIT_RETRY_MESSAGE;
         break;
     case MEMORY_WIFI_STEP_PRINT_NEEDS_GAME_SYNC:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_PleaseUseGameSync, KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_PleaseUseGameSync,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         *state = MEMORY_WIFI_STEP_WAIT_FINAL_MESSAGE;
         break;
     case MEMORY_WIFI_STEP_WAIT_FINAL_MESSAGE:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             *state = MEMORY_WIFI_STEP_FADE_OUT_FOR_LOGOUT;
         }
         break;
@@ -911,34 +917,34 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
             GFL_HeapFree(wk->wbSave);
             wk->wbSave = NULL;
         }
-        KeySystemSeq_Push(seq, KeySystem_SeqFadeOut);
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeOut);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_END_SCENE_FOR_LOGOUT:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_LOGOUT:
-        KeySystemSeq_Push(seq, DataConvert_SeqWifiLogout);
+        KeySystemSequence_Push(seq, DataConvert_SequenceWifiLogout);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_START_MENU_SCENE:
-        KeySystemSeq_Push(seq, DataConvert_SeqStartMenuScene);
+        KeySystemSequence_Push(seq, DataConvert_SequenceStartMenuScene);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_FADE_IN_MENU:
-        KeySystemSeq_Push(seq, KeySystem_SeqFadeIn);
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeIn);
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_WAIT_BEFORE_END:
         (*state)++;
         break;
     case MEMORY_WIFI_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     case MEMORY_WIFI_STEP_PRINT_SERVICE_ENDED:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_ServiceNoLongerAvailable,
-                                 KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_ServiceNoLongerAvailable,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         // BUG: The message starts again every frame, and the next state is never reached. It never shows, since nothing
         // goes to states 6 to 9, which lead here
 #ifdef BUGFIX
@@ -948,32 +954,32 @@ static void DataConvert_SeqWifi(KeySystemSeq *seq, int *state, void *work) {
 #endif
         break;
     case MEMORY_WIFI_STEP_WAIT_SERVICE_MESSAGE:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             *state = MEMORY_WIFI_STEP_END;
         }
         break;
     }
 }
 
-static void DataConvert_SeqSave(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceSave(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
     case MEMORY_SAVE_STEP_PRINT_WAIT:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_SavingDontTurnOff,
-                                 KEY_SYSTEM_MSG_PRINT_WAIT_ICON);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_SavingDontTurnOff,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
         (*state)++;
         break;
     case MEMORY_SAVE_STEP_WAIT_PRINT:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
     case MEMORY_SAVE_STEP_START_WRITE:
         if (DataConvert_NeedsGameSave(wk)) {
-            KeySystemSeq_Push(seq, DataConvert_SeqSaveBoth);
+            KeySystemSequence_Push(seq, DataConvert_SequenceSaveBoth);
         } else {
-            KeySystemSeq_Push(seq, DataConvert_SeqSaveOther);
+            KeySystemSequence_Push(seq, DataConvert_SequenceSaveOther);
         }
         (*state)++;
         break;
@@ -985,23 +991,23 @@ static void DataConvert_SeqSave(KeySystemSeq *seq, int *state, void *work) {
         *state = MEMORY_SAVE_STEP_PRINT_DONE;
         break;
     case MEMORY_SAVE_STEP_PRINT_DONE:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_WritingSavedGameFile,
-                                 KEY_SYSTEM_MSG_STREAM_FAST);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_WritingSavedGameFile,
+                                            KEY_SYSTEM_MESSAGE_STREAM_FAST);
         *state = MEMORY_SAVE_STEP_WAIT_DONE;
         break;
     case MEMORY_SAVE_STEP_WAIT_DONE:
-        if (KeySystemMsgWin_IsDone(wk->msgWin) && !GFL_SndPlayerIsActiveAny()) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin) && !GFL_SndPlayerIsActiveAny()) {
             *state = MEMORY_SAVE_STEP_END;
         }
         break;
     case MEMORY_SAVE_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
 // Writes ov331's save, which holds the Memory Link
-static void DataConvert_SeqSaveOther(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceSaveOther(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
@@ -1023,12 +1029,12 @@ static void DataConvert_SeqSaveOther(KeySystemSeq *seq, int *state, void *work) 
         }
         break;
     case MEMORY_SAVE_LINK_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqSaveGame(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceSaveGame(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
@@ -1045,35 +1051,35 @@ static void DataConvert_SeqSaveGame(KeySystemSeq *seq, int *state, void *work) {
         (*state)++;
         break;
     case MEMORY_SAVE_GAME_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqSaveBoth(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceSaveBoth(KeySystemSequence *seq, int *state, void *work) {
     switch (*state) {
     case MEMORY_SAVE_BOTH_STEP_SAVE_GAME:
-        KeySystemSeq_Push(seq, DataConvert_SeqSaveGame);
+        KeySystemSequence_Push(seq, DataConvert_SequenceSaveGame);
         (*state)++;
         break;
     case MEMORY_SAVE_BOTH_STEP_SAVE_LINK:
-        KeySystemSeq_Push(seq, DataConvert_SeqSaveOther);
+        KeySystemSequence_Push(seq, DataConvert_SequenceSaveOther);
         (*state)++;
         break;
     case MEMORY_SAVE_BOTH_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqMemoryList(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceMemoryList(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     u32 cursor;
     u32 top;
 
     switch (*state) {
     case MEMORY_LIST_STEP_START_SCENE:
-        KeySystemSeq_Push(seq, DataConvert_SeqStartMemoryListScene);
+        KeySystemSequence_Push(seq, DataConvert_SequenceStartMemoryListScene);
         (*state)++;
         break;
     case MEMORY_LIST_STEP_INPUT:
@@ -1082,59 +1088,59 @@ static void DataConvert_SeqMemoryList(KeySystemSeq *seq, int *state, void *work)
             break;
         }
         if (wk->choice != MEMORY_LIST_BACK) {
-            KeySystemScrollList_GetPos(wk->scrollList, &cursor, &top);
+            KeySystemScrollList_GetPosition(wk->scrollList, &cursor, &top);
             KeySystemTags_Set(wk->tags, "DI1", cursor);
             KeySystemTags_Set(wk->tags, "DI2", top);
         }
         (*state)++;
         break;
     case MEMORY_LIST_STEP_END_SCENE:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
     case MEMORY_LIST_STEP_DISPATCH:
         if (wk->choice == MEMORY_LIST_BACK) {
             (*state)++;
         } else {
-            KeySystemSeq_Push(seq, DataConvert_SeqMemoryInfo);
+            KeySystemSequence_Push(seq, DataConvert_SequenceMemoryInfo);
             *state = MEMORY_LIST_STEP_START_SCENE;
         }
         break;
     case MEMORY_LIST_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqMemoryInfo(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceMemoryInfo(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
     case MEMORY_INFO_STEP_START_SCENE:
-        KeySystemSeq_Push(seq, DataConvert_SeqStartMsgScene);
+        KeySystemSequence_Push(seq, DataConvert_SequenceStartMessageScene);
         (*state)++;
         break;
     case MEMORY_INFO_STEP_PRINT:
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, wk->choice + KeySystem_Text_ListenCressChiliCilans,
-                                 KEY_SYSTEM_MSG_STREAM);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, wk->choice + KeySystem_Text_ListenCressChiliCilans,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
     case MEMORY_INFO_STEP_WAIT_PRINT:
-        if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
             (*state)++;
         }
         break;
     case MEMORY_INFO_STEP_END_SCENE:
-        KeySystemSeq_Push(seq, KeySystem_SeqEndScene);
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
         (*state)++;
         break;
     case MEMORY_INFO_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqStartMenuScene(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceStartMenuScene(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
@@ -1148,12 +1154,12 @@ static void DataConvert_SeqStartMenuScene(KeySystemSeq *seq, int *state, void *w
         }
         break;
     case UNOVA_SCENE_START_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqStartLinkScene(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceStartLinkScene(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
@@ -1167,12 +1173,12 @@ static void DataConvert_SeqStartLinkScene(KeySystemSeq *seq, int *state, void *w
         }
         break;
     case UNOVA_SCENE_START_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqStartWifiScene(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceStartWifiScene(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
@@ -1186,12 +1192,12 @@ static void DataConvert_SeqStartWifiScene(KeySystemSeq *seq, int *state, void *w
         }
         break;
     case UNOVA_SCENE_START_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqStartMemoryListScene(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceStartMemoryListScene(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
@@ -1205,17 +1211,17 @@ static void DataConvert_SeqStartMemoryListScene(KeySystemSeq *seq, int *state, v
         }
         break;
     case UNOVA_SCENE_START_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqStartMsgScene(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceStartMessageScene(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
 
     switch (*state) {
     case UNOVA_SCENE_START_STEP_START:
-        KeySystemScene_Start(wk->scene, &sDataConvertMsgSceneFuncs, HEAPID_KEY_SYSTEM);
+        KeySystemScene_Start(wk->scene, &sDataConvertMessageSceneFuncs, HEAPID_KEY_SYSTEM);
         (*state)++;
         break;
     case UNOVA_SCENE_START_STEP_WAIT:
@@ -1224,13 +1230,13 @@ static void DataConvert_SeqStartMsgScene(KeySystemSeq *seq, int *state, void *wo
         }
         break;
     case UNOVA_SCENE_START_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
 // Unova Link frees its graphics while the login runs, and sets them up again after
-static void DataConvert_SeqWifiLogin(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceWifiLogin(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     WifiLoginParam *param;
 
@@ -1271,12 +1277,12 @@ static void DataConvert_SeqWifiLogin(KeySystemSeq *seq, int *state, void *work) 
         (*state)++;
         break;
     case MEMORY_LOGIN_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
-static void DataConvert_SeqWifiLogout(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceWifiLogout(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     WifiLogoutParam *param;
 
@@ -1305,13 +1311,13 @@ static void DataConvert_SeqWifiLogout(KeySystemSeq *seq, int *state, void *work)
         (*state)++;
         break;
     case MEMORY_LOGOUT_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
 
 // The player enters the Game Sync ID in the name entry
-static void DataConvert_SeqEnterId(KeySystemSeq *seq, int *state, void *work) {
+static void DataConvert_SequenceEnterId(KeySystemSequence *seq, int *state, void *work) {
     KeySystemWork *wk = work;
     NameEntryParam *param;
 
@@ -1353,7 +1359,7 @@ static void DataConvert_SeqEnterId(KeySystemSeq *seq, int *state, void *work) {
         (*state)++;
         break;
     case MEMORY_ENTER_ID_STEP_END:
-        KeySystemSeq_Pop(seq);
+        KeySystemSequence_Pop(seq);
         break;
     }
 }
@@ -1363,7 +1369,8 @@ static void DataConvert_MenuSceneInit(void *work, HeapID heapId) {
     KeySystemListSetup setup;
     int i;
 
-    KeySystemMsgWin_PrintMsg(wk->titleWin, wk->msgData, KeySystem_Text_MemoryLink_2, KEY_SYSTEM_MSG_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_MemoryLink_2,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
     MI_CpuFill8(&setup, 0, sizeof(KeySystemListSetup));
     setup.bg = 1;
     setup.unk04 = 14;
@@ -1394,8 +1401,8 @@ static void DataConvert_MenuSceneInit(void *work, HeapID heapId) {
         setup.items[2].msgId = KeySystem_Text_Back_3;
     }
     wk->list = KeySystemList_Create(&setup, heapId);
-    KeySystem_CreateInfoWin(wk, heapId);
-    KeySystemMsgWin_PrintMsg(wk->infoWin, wk->msgData, setup.cursor + 80, KEY_SYSTEM_MSG_PRINT);
+    KeySystem_CreateInfoWindow(wk, heapId);
+    KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, setup.cursor + 80, KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 static BOOL DataConvert_MenuSceneMain(void *work) {
@@ -1404,8 +1411,8 @@ static BOOL DataConvert_MenuSceneMain(void *work) {
     BOOL listDone;
 
     // The title isn't waited for
-    KeySystemMsgWin_IsDone(wk->titleWin);
-    infoDone = KeySystemMsgWin_IsDone(wk->infoWin);
+    KeySystemMessageWindow_IsDone(wk->titleWin);
+    infoDone = KeySystemMessageWindow_IsDone(wk->infoWin);
     listDone = KeySystemList_IsPrinted(wk->list);
     if (infoDone && listDone) {
         GFL_BGSysQueueScrLoad(0);
@@ -1421,8 +1428,8 @@ static void DataConvert_MenuSceneExit(void *work) {
 
     KeySystemList_Free(wk->list);
     wk->list = NULL;
-    KeySystemMsgWin_Clear(wk->titleWin);
-    KeySystem_FreeInfoWin(wk);
+    KeySystemMessageWindow_Clear(wk->titleWin);
+    KeySystem_FreeInfoWindow(wk);
     GFL_BGSysQueueScrLoad(0);
     GFL_BGSysQueueScrLoad(1);
 }
@@ -1432,12 +1439,12 @@ static void DataConvert_LinkSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
     ArcTool *arc;
 
-    wk->msgWin = KeySystemMsgWin_Create(0, 2, 4, 28, 16, 14, wk->font, HEAPID_KEY_SYSTEM);
-    KeySystemMsgWin_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
-    KeySystemMsgWin_DrawFrame(wk->msgWin, 1, 15);
+    wk->msgWin = KeySystemMessageWindow_Create(0, 2, 4, 28, 16, 14, wk->font, HEAPID_KEY_SYSTEM);
+    KeySystemMessageWindow_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
+    KeySystemMessageWindow_DrawFrame(wk->msgWin, 1, 15);
     if (!SaveControl_IsDataAlreadyPresent(GameData_GetSaveControl(wk->param->gameData))) {
-        KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_PleaseInsertPokemonBlack_2,
-                                 KEY_SYSTEM_MSG_PRINT);
+        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_PleaseInsertPokemonBlack_2,
+                                            KEY_SYSTEM_MESSAGE_PRINT);
     } else {
         PlayerInfo *player = GetGameDataPlayerInfo(wk->param->gameData);
         StrBuf *src = GFL_MsgDataLoadStrbufNew(wk->msgData, KeySystem_Text_PleaseInsertPokemonBlack);
@@ -1445,7 +1452,7 @@ static void DataConvert_LinkSceneInit(void *work, HeapID heapId) {
 
         WordSetNumber(wk->wordSet, 0, getTrainerID(player), 5, 2, TRUE);
         GFL_WordSetFormatStrbuf(wk->wordSet, dest, src);
-        KeySystemMsgWin_PrintStr(wk->msgWin, dest, KEY_SYSTEM_MSG_PRINT);
+        KeySystemMessageWindow_PrintString(wk->msgWin, dest, KEY_SYSTEM_MESSAGE_PRINT);
         GFL_StrBufFree(dest);
         GFL_StrBufFree(src);
     }
@@ -1462,7 +1469,7 @@ static void DataConvert_LinkSceneInit(void *work, HeapID heapId) {
 static BOOL DataConvert_LinkSceneMain(void *work) {
     KeySystemWork *wk = work;
 
-    if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
         GFL_BGSysQueueScrLoad(0);
         GFL_BGSysQueueScrLoad(4);
         GFL_BGSysQueueScrLoad(6);
@@ -1478,7 +1485,7 @@ static void DataConvert_LinkSceneExit(void *work) {
     GFL_BGSysLoadArcNCGRStatic(arc, 3, 6, 0, 0, FALSE, HEAPID_KEY_SYSTEM);
     GFL_ArcToolFree(arc);
     LoadSysMsgBox(4, 1, 15, 0, HEAPID_KEY_SYSTEM);
-    KeySystem_FreeMsgWin(wk);
+    KeySystem_FreeMessageWindow(wk);
     GFL_BGSysClearScr(4);
     GFL_BGSysClearScr(6);
     GFL_BGSysQueueScrLoad(4);
@@ -1488,19 +1495,20 @@ static void DataConvert_LinkSceneExit(void *work) {
 static void DataConvert_WifiSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
-    wk->msgWin = KeySystemMsgWin_Create(0, 2, 4, 28, 16, 14, wk->font, HEAPID_KEY_SYSTEM);
-    KeySystemMsgWin_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
-    KeySystemMsgWin_DrawFrame(wk->msgWin, 1, 15);
-    KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MSG_PRINT);
-    KeySystemMsgWin_PrintMsg(wk->titleWin, wk->msgData, KeySystem_Text_MemoryLink_2, KEY_SYSTEM_MSG_PRINT);
+    wk->msgWin = KeySystemMessageWindow_Create(0, 2, 4, 28, 16, 14, wk->font, HEAPID_KEY_SYSTEM);
+    KeySystemMessageWindow_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
+    KeySystemMessageWindow_DrawFrame(wk->msgWin, 1, 15);
+    KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_MemoryLink_2,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 static BOOL DataConvert_WifiSceneMain(void *work) {
     KeySystemWork *wk = work;
-    BOOL msgDone = KeySystemMsgWin_IsDone(wk->msgWin);
-    BOOL titleDone = KeySystemMsgWin_IsDone(wk->titleWin);
+    BOOL messageDone = KeySystemMessageWindow_IsDone(wk->msgWin);
+    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
 
-    if (msgDone && titleDone) {
+    if (messageDone && titleDone) {
         GFL_BGSysQueueScrLoad(0);
         return TRUE;
     }
@@ -1515,19 +1523,20 @@ static void DataConvert_MemoryListSceneInit(void *work, HeapID heapId) {
     KeySystemScrollListSetup setup;
     int i;
 
-    KeySystemMsgWin_PrintMsg(wk->titleWin, wk->msgData, KeySystem_Text_MemoryList_2, KEY_SYSTEM_MSG_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_MemoryList_2,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
     MI_CpuFill8(&setup, 0, sizeof(KeySystemScrollListSetup));
     setup.msgData = wk->msgData;
     setup.font = wk->font;
-    setup.arrowUp = KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_UP, heapId);
-    setup.arrowDown = KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_DOWN, heapId);
+    setup.arrowUp = KeySystemCellActor_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_UP, heapId);
+    setup.arrowDown = KeySystemCellActor_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_DOWN, heapId);
     for (i = 0; i < MEMORY_COUNT; i++) {
         if (DataConvert_IsMemoryOpen(wk, i)) {
             setup.msgIds[setup.count] = i + KeySystem_Text_TripleTeam;
             setup.values[setup.count] = i;
             if (DataConvert_IsMemorySeen(wk, i)) {
                 setup.icons[setup.count] =
-                    KeySystemClAct_Create(&wk->cellActor, i + KEY_SYSTEM_ACTOR_MEMORY_TRIPLE_TEAM, heapId);
+                    KeySystemCellActor_Create(&wk->cellActor, i + KEY_SYSTEM_ACTOR_MEMORY_TRIPLE_TEAM, heapId);
             }
             setup.count++;
         }
@@ -1553,7 +1562,7 @@ static void DataConvert_MemoryListSceneInit(void *work, HeapID heapId) {
 static BOOL DataConvert_MemoryListSceneMain(void *work) {
     KeySystemWork *wk = work;
     BOOL started = KeySystemScrollList_Start(wk->scrollList);
-    BOOL titleDone = KeySystemMsgWin_IsDone(wk->titleWin);
+    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
 
     // The list is shown two frames after it is drawn
     if (started && titleDone && wk->timer++ > 1) {
@@ -1572,40 +1581,40 @@ static void DataConvert_MemoryListSceneExit(void *work) {
     KeySystemScrollList_Free(wk->scrollList);
     wk->scrollList = NULL;
     for (i = KEY_SYSTEM_ACTOR_MEMORY_TRIPLE_TEAM; i < KEY_SYSTEM_ACTOR_MEMORY_TRIPLE_TEAM + MEMORY_COUNT; i++) {
-        KeySystemClAct_Delete(&wk->cellActor, i);
+        KeySystemCellActor_Delete(&wk->cellActor, i);
     }
-    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_UP);
-    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_DOWN);
+    KeySystemCellActor_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_UP);
+    KeySystemCellActor_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_DOWN);
     GFL_BGSysClearScr(1);
     GFL_BGSysQueueScrLoad(1);
 }
 
-static void DataConvert_MsgSceneInit(void *work, HeapID heapId) {
+static void DataConvert_MessageSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
-    KeySystem_CreateMsgWin(wk, heapId);
-    KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MSG_PRINT);
+    KeySystem_CreateMessageWindow(wk, heapId);
+    KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
 }
 
-static BOOL DataConvert_MsgSceneMain(void *work) {
+static BOOL DataConvert_MessageSceneMain(void *work) {
     KeySystemWork *wk = work;
 
-    if (KeySystemMsgWin_IsDone(wk->msgWin)) {
+    if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
         GFL_BGSysQueueScrLoad(0);
         return TRUE;
     }
     return FALSE;
 }
 
-static void DataConvert_MsgSceneExit(void *work) {
-    KeySystem_FreeMsgWin(work);
+static void DataConvert_MessageSceneExit(void *work) {
+    KeySystem_FreeMessageWindow(work);
     GFL_BGSysQueueScrLoad(0);
 }
 
 static void DataConvert_OnNetError(void *work) {
     KeySystemWork *wk = work;
 
-    KeySystemMsgWin_ClearFrame(wk->msgWin);
+    KeySystemMessageWindow_ClearFrame(wk->msgWin);
     GFL_BGSysLoadScr(0);
 }
 

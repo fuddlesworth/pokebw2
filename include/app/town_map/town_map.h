@@ -96,6 +96,6 @@ u8 TownMapGraphic_GetBG(TownMapGraphic *graphic, u32 index);
 CellActorUnit *TownMapGraphic_GetUnit(TownMapGraphic *graphic, u32 index);
 CellActor *TownMapGraphic_GetActor(TownMapGraphic *graphic, u32 index);
 // The resources of the map's actors, for more actors of them
-void TownMapGraphic_GetRes(TownMapGraphic *graphic, u32 *chars, u32 *cellAnims, u32 *pltt);
+void TownMapGraphic_GetResource(TownMapGraphic *graphic, u32 *chars, u32 *cellAnims, u32 *pltt);
 
 #endif // POKEBW2_APP_TOWN_MAP_TOWN_MAP_H

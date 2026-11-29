@@ -19,20 +19,20 @@
 // ribbon.c, the ribbon table, are guessed names. So are the names of the fields and functions
 
 // The palettes, characters and cell animations in PStatusWork's clResources
-#define PSTA_RES_PLTT(i) (i)
-#define PSTA_RES_CHAR(i) (12 + (i))
-#define PSTA_RES_CELL(i) (25 + (i))
-#define PSTA_RES_COUNT 38
+#define PSTA_RESOURCE_PLTT(i) (i)
+#define PSTA_RESOURCE_CHAR(i) (12 + (i))
+#define PSTA_RESOURCE_CELL(i) (25 + (i))
+#define PSTA_RESOURCE_COUNT 38
 
 #define PSTA_TYPE_COUNT 17
 
 // PStatusWork.shownPage before the first page is drawn
 #define PSTA_PAGE_NONE 4
 
-// Which way PStatus_FindPokemon looks
+// Which way PokemonStatus_FindPokemon looks
 enum {
-    PSTA_DIR_UP,
-    PSTA_DIR_DOWN,
+    PSTA_DIRECTION_UP,
+    PSTA_DIRECTION_DOWN,
 };
 
 // The buttons of the bottom screen
@@ -51,11 +51,11 @@ enum {
 
 // What the proc's main function does
 enum {
-    PSTA_SEQ_FADE_IN,
-    PSTA_SEQ_WAIT_FADE_IN,
-    PSTA_SEQ_EXIT,
-    PSTA_SEQ_WAIT_FADE_OUT,
-    PSTA_SEQ_MAIN,
+    PSTA_SEQUENCE_FADE_IN,
+    PSTA_SEQUENCE_WAIT_FADE_IN,
+    PSTA_SEQUENCE_EXIT,
+    PSTA_SEQUENCE_WAIT_FADE_OUT,
+    PSTA_SEQUENCE_MAIN,
 };
 
 // The mosaic that hides a change of page or Pokémon
@@ -70,7 +70,7 @@ enum {
 typedef struct {
     NNSG2dScreenData *screen;
     void *file;
-} PStaScreen;
+} PokemonStatusScreen;
 
 // A text window of a page, in tiles
 typedef struct {
@@ -78,10 +78,10 @@ typedef struct {
     u8 y;
     u8 width;
     u8 height;
-} PStaWindowSetup;
+} PokemonStatusWindowSetup;
 
-// What PStaOam_CreateActor makes the sprites of a bitmap from: the bitmap is cut into 64x32 actors, which take the
-// palette at its offset and the surface's OBJ mapping
+// What PokemonStatusOam_CreateActor makes the sprites of a bitmap from: the bitmap is cut into 64x32 actors, which take
+// the palette at its offset and the surface's OBJ mapping
 typedef struct {
     GFLBitmap *bitmap;
     s16 x;
@@ -93,7 +93,7 @@ typedef struct {
     u16 surface;
     // CLACT_VRAM_MAIN or CLACT_VRAM_SUB
     u32 vramType;
-} PStaOamSetup;
+} PokemonStatusOamSetup;
 
 struct PStatusWork {
     HeapID heapId;
@@ -111,8 +111,8 @@ struct PStatusWork {
     s32 touchHit;
     u32 touchX;
     u32 touchY;
-    u32 prevTouchX;
-    u32 prevTouchY;
+    u32 previousTouchX;
+    u32 previousTouchY;
     BOOL isEgg;
     u32 happiness;
     BOOL hasRibbon;
@@ -135,7 +135,7 @@ struct PStatusWork {
     PStaInfoWork *info;
     PStaSkillWork *skill;
     PStaRibbonWork *ribbon;
-    u32 clResources[PSTA_RES_COUNT];
+    u32 clResources[PSTA_RESOURCE_COUNT];
     u32 typeIconChars[PSTA_TYPE_COUNT];
     CellActorUnit *actorUnit;
     CellActor *buttons[PSTA_BUTTON_COUNT];
@@ -157,90 +157,91 @@ struct PStatusWork {
 };
 
 // p_sta_sys.c
-BOOL PStatus_Init(PStatusWork *wk);
-BOOL PStatus_Exit(PStatusWork *wk);
-int PStatus_Main(PStatusWork *wk);
-void PStatus_EnableInput(PStatusWork *wk, BOOL enable);
-BoxPkm *PStatus_GetBoxPkm(PStatusWork *wk);
-PartyPkm *PStatus_GetPartyPkm(PStatusWork *wk);
-void PStatus_SetDecrypted(PStatusWork *wk, BOOL decrypt);
-void PStatus_Print(PStatusWork *wk, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color);
-void PStatus_PrintToWindow(PStatusWork *wk, BmpWin *window, u32 msgId, u16 x, u16 y, u16 color);
-void PStatus_PrintCentered(PStatusWork *wk, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color);
-void PStatus_PrintFormatted(PStatusWork *wk, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y, u16 color);
-void PStatus_PrintFormattedToWindow(PStatusWork *wk, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x, u16 y,
-                                    u16 color);
-void PStatus_PrintFormattedRight(PStatusWork *wk, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y,
-                                 u16 color);
-void PStatus_PrintFormattedRightToWindow(PStatusWork *wk, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x, u16 y,
-                                         u16 color);
+BOOL PokemonStatus_Init(PStatusWork *wk);
+BOOL PokemonStatus_Exit(PStatusWork *wk);
+int PokemonStatus_Main(PStatusWork *wk);
+void PokemonStatus_EnableInput(PStatusWork *wk, BOOL enable);
+BoxPkm *PokemonStatus_GetBoxPkm(PStatusWork *wk);
+PartyPkm *PokemonStatus_GetPartyPkm(PStatusWork *wk);
+void PokemonStatus_SetDecrypted(PStatusWork *wk, BOOL decrypt);
+void PokemonStatus_Print(PStatusWork *wk, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color);
+void PokemonStatus_PrintToWindow(PStatusWork *wk, BmpWin *window, u32 msgId, u16 x, u16 y, u16 color);
+void PokemonStatus_PrintCentered(PStatusWork *wk, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color);
+void PokemonStatus_PrintFormatted(PStatusWork *wk, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y,
+                                  u16 color);
+void PokemonStatus_PrintFormattedToWindow(PStatusWork *wk, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x, u16 y,
+                                          u16 color);
+void PokemonStatus_PrintFormattedRight(PStatusWork *wk, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y,
+                                       u16 color);
+void PokemonStatus_PrintFormattedRightToWindow(PStatusWork *wk, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x,
+                                               u16 y, u16 color);
 
 // p_sta_sub.c
-PStaSubWork *PStaSub_Create(PStatusWork *wk);
-void PStaSub_Free(PStatusWork *wk, PStaSubWork *sub);
-void PStaSub_Main(PStatusWork *wk, PStaSubWork *sub);
-void PStaSub_LoadResources(PStatusWork *wk, PStaSubWork *sub, ArcTool *arc);
-void PStaSub_FreeResources(PStatusWork *wk, PStaSubWork *sub);
-void PStaSub_CreateActors(PStatusWork *wk, PStaSubWork *sub);
-void PStaSub_FreeActors(PStatusWork *wk, PStaSubWork *sub);
-void PStaSub_Load(PStatusWork *wk, PStaSubWork *sub);
-void PStaSub_Draw(PStatusWork *wk, PStaSubWork *sub);
-void PStaSub_Unload(PStatusWork *wk, PStaSubWork *sub);
-void PStaSub_Clear(PStatusWork *wk, PStaSubWork *sub);
+PStaSubWork *PokemonStatusSub_Create(PStatusWork *wk);
+void PokemonStatusSub_Free(PStatusWork *wk, PStaSubWork *sub);
+void PokemonStatusSub_Main(PStatusWork *wk, PStaSubWork *sub);
+void PokemonStatusSub_LoadResources(PStatusWork *wk, PStaSubWork *sub, ArcTool *arc);
+void PokemonStatusSub_FreeResources(PStatusWork *wk, PStaSubWork *sub);
+void PokemonStatusSub_CreateActors(PStatusWork *wk, PStaSubWork *sub);
+void PokemonStatusSub_FreeActors(PStatusWork *wk, PStaSubWork *sub);
+void PokemonStatusSub_Load(PStatusWork *wk, PStaSubWork *sub);
+void PokemonStatusSub_Draw(PStatusWork *wk, PStaSubWork *sub);
+void PokemonStatusSub_Unload(PStatusWork *wk, PStaSubWork *sub);
+void PokemonStatusSub_Clear(PStatusWork *wk, PStaSubWork *sub);
 
 // p_sta_info.c
-PStaInfoWork *PStaInfo_Create(PStatusWork *wk);
-void PStaInfo_Free(PStatusWork *wk, PStaInfoWork *info);
-void PStaInfo_Main(PStatusWork *wk, PStaInfoWork *info);
-void PStaInfo_LoadResources(PStatusWork *wk, PStaInfoWork *info, ArcTool *arc);
-void PStaInfo_FreeResources(PStatusWork *wk, PStaInfoWork *info);
-void PStaInfo_Load(PStatusWork *wk, PStaInfoWork *info);
-void PStaInfo_Draw(PStatusWork *wk, PStaInfoWork *info);
-void PStaInfo_Unload(PStatusWork *wk, PStaInfoWork *info);
-void PStaInfo_Clear(PStatusWork *wk, PStaInfoWork *info);
+PStaInfoWork *PokemonStatusInfo_Create(PStatusWork *wk);
+void PokemonStatusInfo_Free(PStatusWork *wk, PStaInfoWork *info);
+void PokemonStatusInfo_Main(PStatusWork *wk, PStaInfoWork *info);
+void PokemonStatusInfo_LoadResources(PStatusWork *wk, PStaInfoWork *info, ArcTool *arc);
+void PokemonStatusInfo_FreeResources(PStatusWork *wk, PStaInfoWork *info);
+void PokemonStatusInfo_Load(PStatusWork *wk, PStaInfoWork *info);
+void PokemonStatusInfo_Draw(PStatusWork *wk, PStaInfoWork *info);
+void PokemonStatusInfo_Unload(PStatusWork *wk, PStaInfoWork *info);
+void PokemonStatusInfo_Clear(PStatusWork *wk, PStaInfoWork *info);
 
 // p_sta_ribbon.c
-PStaRibbonWork *PStaRibbon_Create(PStatusWork *wk);
-void PStaRibbon_Free(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_Main(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_LoadResources(PStatusWork *wk, PStaRibbonWork *ribbon, ArcTool *arc);
-void PStaRibbon_FreeResources(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_CreateActors(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_FreeActors(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_Load(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_Draw(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_Unload(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_Clear(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_LoadPokemon(PStatusWork *wk, PStaRibbonWork *ribbon);
-void PStaRibbon_UnloadPokemon(PStatusWork *wk, PStaRibbonWork *ribbon);
+PStaRibbonWork *PokemonStatusRibbon_Create(PStatusWork *wk);
+void PokemonStatusRibbon_Free(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_Main(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_LoadResources(PStatusWork *wk, PStaRibbonWork *ribbon, ArcTool *arc);
+void PokemonStatusRibbon_FreeResources(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_CreateActors(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_FreeActors(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_Load(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_Draw(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_Unload(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_Clear(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_LoadPokemon(PStatusWork *wk, PStaRibbonWork *ribbon);
+void PokemonStatusRibbon_UnloadPokemon(PStatusWork *wk, PStaRibbonWork *ribbon);
 
 // p_sta_skill.c
-PStaSkillWork *PStaSkill_Create(PStatusWork *wk);
-void PStaSkill_Free(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_Main(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_LoadResources(PStatusWork *wk, PStaSkillWork *skill, ArcTool *arc);
-void PStaSkill_FreeResources(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_CreateActors(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_FreeActors(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_Load(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_Draw(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_Unload(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_Clear(PStatusWork *wk, PStaSkillWork *skill);
+PStaSkillWork *PokemonStatusSkill_Create(PStatusWork *wk);
+void PokemonStatusSkill_Free(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_Main(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_LoadResources(PStatusWork *wk, PStaSkillWork *skill, ArcTool *arc);
+void PokemonStatusSkill_FreeResources(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_CreateActors(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_FreeActors(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_Load(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_Draw(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_Unload(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_Clear(PStatusWork *wk, PStaSkillWork *skill);
 // The same for the page that picks a move to forget
-void PStaSkill_LoadForget(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_DrawForget(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_UnloadForget(PStatusWork *wk, PStaSkillWork *skill);
-void PStaSkill_ClearForget(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_LoadForget(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_DrawForget(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_UnloadForget(PStatusWork *wk, PStaSkillWork *skill);
+void PokemonStatusSkill_ClearForget(PStatusWork *wk, PStaSkillWork *skill);
 
 // p_sta_oam.c
-PStaOam *PStaOam_Create(HeapID heapId, CellActorUnit *unit);
-void PStaOam_Free(PStaOam *oam);
-PStaOamActor *PStaOam_CreateActor(PStaOam *oam, const PStaOamSetup *setup);
-void PStaOam_FreeActor(PStaOamActor *actor);
-void PStaOam_SetVisible(PStaOamActor *actor, BOOL visible);
-void PStaOam_Upload(PStaOamActor *actor);
-void PStaOam_SetPosition(PStaOamActor *actor, s16 x, s16 y);
-void PStaOam_SwapBitmaps(PStaOamActor *a, PStaOamActor *b);
+PStaOam *PokemonStatusOam_Create(HeapID heapId, CellActorUnit *unit);
+void PokemonStatusOam_Free(PStaOam *oam);
+PStaOamActor *PokemonStatusOam_CreateActor(PStaOam *oam, const PokemonStatusOamSetup *setup);
+void PokemonStatusOam_FreeActor(PStaOamActor *actor);
+void PokemonStatusOam_SetVisible(PStaOamActor *actor, BOOL visible);
+void PokemonStatusOam_Upload(PStaOamActor *actor);
+void PokemonStatusOam_SetPosition(PStaOamActor *actor, s16 x, s16 y);
+void PokemonStatusOam_SwapBitmaps(PStaOamActor *a, PStaOamActor *b);
 
 // ribbon.c: the table of the 80 ribbons
 enum {

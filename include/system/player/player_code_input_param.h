@@ -5,7 +5,7 @@
 #include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
-// The parameters of the code input screen (codein_param.c), where the player types a number such as a Friend Code.
+// The parameters of the code input screen (codeInput_param.c), where the player types a number such as a Friend Code.
 // Our names
 
 // The groups the digits are shown in, the last one repeated after them

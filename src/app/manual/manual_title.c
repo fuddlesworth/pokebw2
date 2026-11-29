@@ -46,7 +46,8 @@ ManualTitle *ManualTitle_Create(ManualTitleParam *param, ManualCommon *common) {
                 BOOL read = ManualData_IsRead(title->common->data, flag, title->common->gameData);
 
                 title->listParam.items[title->listParam.count].id = id;
-                title->listParam.items[title->listParam.count].msg = ManualData_GetTitleMsg(title->common->data, id);
+                title->listParam.items[title->listParam.count].msg =
+                    ManualData_GetTitleMessage(title->common->data, id);
                 title->listParam.items[title->listParam.count].mark =
                     read ? MANUAL_LIST_MARK_NONE : MANUAL_LIST_MARK_NEW;
                 title->listParam.count++;
@@ -70,7 +71,7 @@ ManualTitle *ManualTitle_Create(ManualTitleParam *param, ManualCommon *common) {
                 BOOL read = ManualData_IsRead(title->common->data, flag, title->common->gameData);
 
                 title->listParam.items[title->listParam.count].id = i;
-                title->listParam.items[title->listParam.count].msg = ManualData_GetTitleMsg(title->common->data, i);
+                title->listParam.items[title->listParam.count].msg = ManualData_GetTitleMessage(title->common->data, i);
                 title->listParam.items[title->listParam.count].mark =
                     read ? MANUAL_LIST_MARK_NONE : MANUAL_LIST_MARK_NEW;
                 title->listParam.count++;

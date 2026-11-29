@@ -50,27 +50,27 @@ enum {
 #define HEAPID_MAILBOX_VIEW 0x66
 
 // The message file of the mailbox's texts, which the battle server flow's second file holds
-#define MAILBOX_MSG_FILE TEXT_BANK_MAILBOX
+#define MAILBOX_MESSAGE_FILE TEXT_BANK_MAILBOX
 
 #define MAILBOX_PAGE_SIZE 10
 #define MAILBOX_NO_MAIL 0xff
 
 // The windows of the screen's view
 #define MAILBOX_WINDOW_COUNT 32
-#define MAILBOX_WIN_FIRST_MAIL 2
-#define MAILBOX_WIN_SELECTED_MAIL 22
-#define MAILBOX_WIN_MESSAGE 25
-#define MAILBOX_WIN_TITLE 26
-#define MAILBOX_WIN_SENTENCE_1 27
-#define MAILBOX_WIN_STAMP 30
-#define MAILBOX_WIN_AUTHOR 31
+#define MAILBOX_WINDOW_FIRST_MAIL 2
+#define MAILBOX_WINDOW_SELECTED_MAIL 22
+#define MAILBOX_WINDOW_MESSAGE 25
+#define MAILBOX_WINDOW_TITLE 26
+#define MAILBOX_WINDOW_SENTENCE_1 27
+#define MAILBOX_WINDOW_STAMP 30
+#define MAILBOX_WINDOW_AUTHOR 31
 
 // The frames of BGWinFrame, one per mail of the page and a last for the mail picked
 #define MAILBOX_FRAME_SELECTED 10
 
 // The cell actors of the view
 #define MAILBOX_ACTOR_COUNT 8
-#define MAILBOX_ACTOR_PREV_PAGE 0
+#define MAILBOX_ACTOR_PREVIOUS_PAGE 0
 #define MAILBOX_ACTOR_NEXT_PAGE 1
 #define MAILBOX_ACTOR_CURSOR 2
 #define MAILBOX_ACTOR_RETURN_BUTTON 3
@@ -82,7 +82,7 @@ enum {
     MAILBOX_STATE_EXIT,
     MAILBOX_STATE_WAIT_WIPE,
     MAILBOX_STATE_WAIT_MESSAGE,
-    MAILBOX_STATE_WAIT_YES_NO,
+    MAILBOX_STATE_WAIT_YES_NUMBER,
     MAILBOX_STATE_WAIT_PALETTE_FX,
     MAILBOX_STATE_START_CHILD,
     MAILBOX_STATE_WAIT_CHILD,
@@ -112,7 +112,7 @@ enum {
 enum {
     MAILBOX_CHILD_PARTY_GIVE,
     MAILBOX_CHILD_PARTY_ASK,
-    MAILBOX_CHILD_MAIL_SYS,
+    MAILBOX_CHILD_MAIL_SYSTEM,
     MAILBOX_CHILD_PARTY_PICK,
     MAILBOX_CHILD_COUNT,
 };
@@ -150,7 +150,7 @@ typedef struct {
     GameProcManager *procManager;
 } MailBoxWork;
 
-typedef u32 (*MailBoxStateFunc)(MailBoxWork *work);
+typedef u32 (*MailBoxStateFunction)(MailBoxWork *work);
 
 // A window, and whether a string is being printed into it
 typedef struct {
@@ -209,8 +209,8 @@ struct MailBoxView {
     AppTaskMenuItem yesNoItems[2];
     PMSDraw *pmsDraw;
     PMSData stampSentence;
-    CellActorUnit *pmsClActUnit;
-    PrintQueue *pmsPrintQueue;
+    CellActorUnit *easyChatCellActorUnit;
+    PrintQueue *easyChatPrintQueue;
 };
 
 // mb_main.c
@@ -237,8 +237,8 @@ void MailBox_UpdateMailList(MailBoxWork *work);
 void MailBox_ShowSelectedFrame(MailBoxWork *work);
 BOOL MailBox_UpdatePaletteFx(MailBoxWork *work);
 void MailBox_LoadMailGraphics(MailBoxWork *work);
-void MailBox_CreatePMSDraw(MailBoxWork *work);
-void MailBox_FreePMSDraw(MailBoxWork *work);
+void MailBox_CreateEasyChatDraw(MailBoxWork *work);
+void MailBox_FreeEasyChatDraw(MailBoxWork *work);
 
 // mb_bmp.c
 void MailBox_CreateWindows(MailBoxWork *work);
@@ -257,10 +257,10 @@ void MailBox_PrintMail(MailBoxWork *work);
 // mb_obj.c
 void MailBox_CreateOBJs(MailBoxWork *work);
 void MailBox_FreeOBJs(MailBoxWork *work);
-void MailBox_UpdateClActUnit(MailBoxView *view);
+void MailBox_UpdateCellActorUnit(MailBoxView *view);
 void MailBox_SetActorAnim(MailBoxView *view, u32 index, u32 sequence);
 void MailBox_SetActorVisible(MailBoxView *view, u32 index, BOOL visible);
-void MailBox_SetActorPos(MailBoxView *view, u32 index, int x, int y);
+void MailBox_SetActorPosition(MailBoxView *view, u32 index, int x, int y);
 void MailBox_SetActorBlend(MailBoxView *view, u32 index, BOOL blend);
 void MailBox_ShowReadCursor(MailBoxView *view);
 

@@ -7,49 +7,50 @@
 // exit functions in turn, plus a command and a draw function that the detail screen calls every frame
 
 enum {
-    PROCSYS_INIT,
-    PROCSYS_MAIN,
-    PROCSYS_EXIT,
+    PROC_SYSTEM_INIT,
+    PROC_SYSTEM_MAIN,
+    PROC_SYSTEM_EXIT,
 };
 
-PokedexDetailProcSys *PokedexDetailProcSys_Create(const PokedexDetailProcFuncs *funcs, void *param, HeapID heapId) {
-    PokedexDetailProcSys *sys =
-        GFL_HeapAllocate(heapId, sizeof(PokedexDetailProcSys), FALSE, "zukan_detail_procsys.c", 79);
+PokedexDetailProcSystem *PokedexDetailProcSystem_Create(const PokedexDetailProcFuncs *funcs, void *param,
+                                                        HeapID heapId) {
+    PokedexDetailProcSystem *sys =
+        GFL_HeapAllocate(heapId, sizeof(PokedexDetailProcSystem), FALSE, "zukan_detail_procsys.c", 79);
     sys->funcs = funcs;
-    sys->seq = PROCSYS_INIT;
+    sys->seq = PROC_SYSTEM_INIT;
     sys->subSeq = 0;
     sys->param = param;
     sys->work = NULL;
     return sys;
 }
 
-void PokedexDetailProcSys_Free(PokedexDetailProcSys *sys) {
+void PokedexDetailProcSystem_Free(PokedexDetailProcSystem *sys) {
     GFL_HeapFree(sys);
 }
 
-BOOL PokedexDetailProcSys_Main(PokedexDetailProcSys *sys, PokedexDetailCommon *common) {
+BOOL PokedexDetailProcSystem_Main(PokedexDetailProcSystem *sys, PokedexDetailCommon *common) {
     BOOL done = TRUE;
 
     switch (sys->seq) {
-    case PROCSYS_INIT:
+    case PROC_SYSTEM_INIT:
         if (sys->funcs->init != NULL) {
             done = sys->funcs->init(sys, &sys->subSeq, sys->param, sys->work, common);
         }
         if (done == TRUE) {
-            sys->seq = PROCSYS_MAIN;
+            sys->seq = PROC_SYSTEM_MAIN;
             sys->subSeq = 0;
         }
         break;
-    case PROCSYS_MAIN:
+    case PROC_SYSTEM_MAIN:
         if (sys->funcs->main != NULL) {
             done = sys->funcs->main(sys, &sys->subSeq, sys->param, sys->work, common);
         }
         if (done == TRUE) {
-            sys->seq = PROCSYS_EXIT;
+            sys->seq = PROC_SYSTEM_EXIT;
             sys->subSeq = 0;
         }
         break;
-    case PROCSYS_EXIT:
+    case PROC_SYSTEM_EXIT:
         if (sys->funcs->exit != NULL) {
             done = sys->funcs->exit(sys, &sys->subSeq, sys->param, sys->work, common);
         }
@@ -61,24 +62,24 @@ BOOL PokedexDetailProcSys_Main(PokedexDetailProcSys *sys, PokedexDetailCommon *c
     return FALSE;
 }
 
-void PokedexDetailProcSys_Command(PokedexDetailProcSys *sys, PokedexDetailCommon *common, int command) {
+void PokedexDetailProcSystem_Command(PokedexDetailProcSystem *sys, PokedexDetailCommon *common, int command) {
     if (sys->funcs->command != NULL) {
         sys->funcs->command(sys, &sys->subSeq, sys->param, sys->work, common, command);
     }
 }
 
-void PokedexDetailProcSys_Draw(PokedexDetailProcSys *sys, PokedexDetailCommon *common) {
+void PokedexDetailProcSystem_Draw(PokedexDetailProcSystem *sys, PokedexDetailCommon *common) {
     if (sys->funcs->draw != NULL) {
         sys->funcs->draw(sys, &sys->subSeq, sys->param, sys->work, common);
     }
 }
 
-void *PokedexDetailProcSys_AllocWork(PokedexDetailProcSys *sys, u32 size, HeapID heapId) {
+void *PokedexDetailProcSystem_AllocWork(PokedexDetailProcSystem *sys, u32 size, HeapID heapId) {
     sys->work = GFL_HeapAllocate(heapId, size, FALSE, "zukan_detail_procsys.c", 200);
     return sys->work;
 }
 
-void PokedexDetailProcSys_FreeWork(PokedexDetailProcSys *sys) {
+void PokedexDetailProcSystem_FreeWork(PokedexDetailProcSystem *sys) {
     GFL_HeapFree(sys->work);
     sys->work = NULL;
 }

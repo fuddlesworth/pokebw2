@@ -50,9 +50,9 @@
 // The screen that asks whether to save the last battle as the Battle Video, named after the ROM's "btl_rec_sel.c".
 // With a video saved already it shows that one's battle mode and parties before asking whether to overwrite it.
 //
-// The file ends before BtlRecSelGraphic_G3DInit: the three palette fade functions after BtlRecSel_InitPaletteFade,
-// which the survey gave to btl_rec_sel_graphic.c, use this file's work, and that file's siblings of the same
-// template all start at the 3D system's callback
+// The file ends before BattleRecordSelectGraphic_G3DInit: the three palette fade functions after
+// BattleRecordSelect_InitPaletteFade, which the survey gave to btl_rec_sel_graphic.c, use this file's work, and that
+// file's siblings of the same template all start at the 3D system's callback
 
 #define TEXT_WINDOW_COUNT 4
 #define SIDE_COUNT 2
@@ -78,34 +78,34 @@ enum {
 #define COLOR_TEXT PRINT_COLOR(1, 2, 0)
 #define COLOR_TIME_LOW PRINT_COLOR(3, 4, 0)
 
-// The steps of BtlRecSelProc_Main
+// The steps of BattleRecordSelectProc_Main
 enum {
-    SEQ_FADE,
-    SEQ_FADE_WAIT,
-    SEQ_QUESTION,
-    SEQ_QUESTION_WAIT,
+    SEQUENCE_FADE,
+    SEQUENCE_FADE_WAIT,
+    SEQUENCE_QUESTION,
+    SEQUENCE_QUESTION_WAIT,
     SEQ_MESSAGE,
-    SEQ_SAVE_YESNO,
-    SEQ_NO_SAVE_YESNO,
-    SEQ_OVERWRITE_YESNO,
-    SEQ_SHOW_PREVIOUS,
-    SEQ_HIDE_PREVIOUS,
-    SEQ_SAVE_MESSAGE,
-    SEQ_SAVE_MESSAGE_WAIT,
-    SEQ_SAVE,
-    SEQ_SAVED_WAIT,
-    SEQ_SAVE_FAILED_WAIT,
-    SEQ_END_MESSAGE,
-    SEQ_END_MESSAGE_WAIT,
-    SEQ_END_SYNC,
+    SEQUENCE_SAVE_YESNO,
+    SEQUENCE_NO_SAVE_YESNO,
+    SEQUENCE_OVERWRITE_YESNO,
+    SEQUENCE_SHOW_PREVIOUS,
+    SEQUENCE_HIDE_PREVIOUS,
+    SEQUENCE_SAVE_MESSAGE,
+    SEQUENCE_SAVE_MESSAGE_WAIT,
+    SEQUENCE_SAVE,
+    SEQUENCE_SAVED_WAIT,
+    SEQUENCE_SAVE_FAILED_WAIT,
+    SEQUENCE_END_MESSAGE,
+    SEQUENCE_END_MESSAGE_WAIT,
+    SEQUENCE_END_SYNC,
     SEQ_END,
 };
 
-// What BtlRecSel_UpdatePaletteFade is asked to do, and where it is
+// What BattleRecordSelect_UpdatePaletteFade is asked to do, and where it is
 enum {
-    FADE_REQ_NONE,
-    FADE_REQ_IN,
-    FADE_REQ_OUT,
+    FADE_REQUEST_NONE,
+    FADE_REQUEST_IN,
+    FADE_REQUEST_OUT,
 };
 
 enum {
@@ -135,26 +135,26 @@ typedef struct {
     u8 y;
     u8 anim;
     u8 priority;
-} BtlRecSelIcon;
+} BattleRecordSelectIcon;
 
 typedef struct {
     u16 heapId;
-    BtlRecSelGraphic *graphic;
+    BattleRecordSelectGraphic *graphic;
     Font *font;
     // The queues of the message window, the saved video's windows and the two windows of the time limit
     PrintQueue *messageQueue;
     PrintQueue *titleQueue;
     PrintQueue *timeLabelQueue;
     PrintQueue *timeQueue;
-    // The fade SEQ_FADE starts and the step after it. With paletteFade the palettes fade instead of the brightness,
-    // which leaves the sub screen as it is
-    u32 fadeNextSeq;
+    // The fade SEQUENCE_FADE starts and the step after it. With paletteFade the palettes fade instead of the
+    // brightness, which leaves the sub screen as it is
+    u32 fadeNextSequence;
     u32 fadeMode;
     s32 fadeStart;
     s32 fadeEnd;
     s32 fadeWait;
     BOOL paletteFade;
-    // The question SEQ_QUESTION asks and the step that reads its answer
+    // The question SEQUENCE_QUESTION asks and the step that reads its answer
     u32 yesNoSeq;
     u32 questionMessage;
     // Whether stopping the time limit clears BG2
@@ -162,8 +162,8 @@ typedef struct {
     // The message SEQ_MESSAGE prints and the step after it
     u32 messageNextSeq;
     u32 message;
-    // Where SEQ_HIDE_PREVIOUS goes on to
-    u32 hideNextSeq;
+    // Where SEQUENCE_HIDE_PREVIOUS goes on to
+    u32 hideNextSequence;
     TCB *vblankTask;
     BOOL hasVsRecorder;
     // Set when there is nothing to show: no Vs. Recorder and no other player to wait for
@@ -191,7 +191,7 @@ typedef struct {
     // The color and the seconds the time limit was last printed with
     u32 timeColor;
     u16 timeSeconds;
-    BtlRecSelIcon icons[SIDE_COUNT][PARTY_SIZE];
+    BattleRecordSelectIcon icons[SIDE_COUNT][PARTY_SIZE];
     // The saved video's battle mode as a message, and whether each side is one Trainer's party
     u32 modeMessage;
     BOOL oneTrainerPerSide;
@@ -199,11 +199,11 @@ typedef struct {
     u32 mode;
     u32 unk2B4;
     u16 saveSeq;
-    u16 saveSubSeq;
+    u16 saveSubSequence;
     u32 saveResult;
     u32 bgChars;
     // An icon that is loaded and freed again at the start
-    UIObjRes dummyRes;
+    UIObjRes dummyResource;
     CellActor *dummyActor;
     TCBManager *tcbManager;
     void *tcbManagerWork;
@@ -211,14 +211,14 @@ typedef struct {
     u32 fadeRequest;
     u32 fadeState;
     WaitIcon *waitIcon;
-} BtlRecSelWork;
+} BattleRecordSelectWork;
 
 typedef struct {
     u32 bg;
     BGSetup setup;
     u32 mode;
     u32 enabled;
-} BtlRecSelBGSetup;
+} BattleRecordSelectBGSetup;
 
 typedef struct {
     u8 bg;
@@ -227,76 +227,80 @@ typedef struct {
     u8 width;
     u8 height;
     u8 fromEnd;
-} BtlRecSelWindowSetup;
+} BattleRecordSelectWindowSetup;
 
 // A battle mode's name, and whether two Trainers share each side
 typedef struct {
     u8 message;
     u8 multi;
-} BtlRecSelMode;
+} BattleRecordSelectMode;
 
-static BOOL BtlRecSelProc_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL BtlRecSelProc_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL BtlRecSelProc_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void BtlRecSel_SetFade(u32 *state, BtlRecSelParam *param, BtlRecSelWork *work, u32 nextSeq, u32 mode, s32 start,
-                              s32 end, s32 wait, BOOL paletteFade);
-static void BtlRecSel_AskQuestion(u32 *state, BtlRecSelParam *param, BtlRecSelWork *work, u32 yesNoSeq, u32 message,
-                                  BOOL clearBGOnStop);
-static void BtlRecSel_SetQuestion(BtlRecSelParam *param, BtlRecSelWork *work, u32 yesNoSeq, u32 message,
-                                  BOOL clearBGOnStop);
-static void BtlRecSel_ShowMessage(u32 *state, BtlRecSelParam *param, BtlRecSelWork *work, u32 nextSeq, u32 message);
-static void BtlRecSel_SetMessage(BtlRecSelParam *param, BtlRecSelWork *work, u32 nextSeq, u32 message);
-static void BtlRecSel_VBlank(TCB *tcb, void *data);
-static void BtlRecSel_InitMessage(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_FreeMessage(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_UpdateMessage(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_ShowMessageWindow(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_HideMessageFrame(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_ClearMessageWindow(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_EraseMessageWindow(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_StartStream(BtlRecSelParam *param, BtlRecSelWork *work, u32 message, BOOL waitKey);
-static BOOL BtlRecSel_WaitStream(BtlRecSelParam *param, BtlRecSelWork *work);
-static BOOL BtlRecSel_UpdateStream(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_PrintMessage(BtlRecSelParam *param, BtlRecSelWork *work, u32 message);
-static BOOL BtlRecSel_IsMessagePrinted(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_InitYesNo(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_FreeYesNo(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_CreateYesNo(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_InitTextWindows(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_FreeTextWindows(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_UpdateTimer(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_FlushTextWindows(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_PrintPrevious(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_ClearPrevious(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_StartTimer(BtlRecSelParam *param, BtlRecSelWork *work, u16 seconds);
-static void BtlRecSel_StopTimer(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_PrintTimer(BtlRecSelParam *param, BtlRecSelWork *work, u16 seconds);
-static void BtlRecSel_CreateIcons(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_FreeIcons(BtlRecSelParam *param, BtlRecSelWork *work);
-static CellActor *BtlRecSel_CreateIcon(CellActorUnit *unit, HeapID heapId, u32 vramType, u8 paletteOffset, u32 species,
-                                       u32 form, u32 sex, BOOL egg, UIObjRes *res, u8 x, u8 y, u8 anim, u8 bgPriority,
-                                       u8 priority);
-static void BtlRecSel_FreeIcon(UIObjRes *res, CellActor *actor);
-static void BtlRecSel_SetMode(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_LoadBG(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_FreeBG(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_ShowTimerBG(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_ShowPartiesBG(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_ShowMultiPartiesBG(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_ClearBG(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_InitSubBG(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_FreeSubBG(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_CreateDummyIcon(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_FreeDummyIcon(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_InitPaletteFade(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_FreePaletteFade(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_UpdatePaletteFade(BtlRecSelParam *param, BtlRecSelWork *work);
-static void BtlRecSel_TransferPaletteFade(BtlRecSelWork *work);
+static BOOL BattleRecordSelectProc_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL BattleRecordSelectProc_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param, void *work);
+static void BattleRecordSelect_SetFade(u32 *state, BtlRecSelParam *param, BattleRecordSelectWork *work, u32 nextSeq,
+                                       u32 mode, s32 start, s32 end, s32 wait, BOOL paletteFade);
+static void BattleRecordSelect_AskQuestion(u32 *state, BtlRecSelParam *param, BattleRecordSelectWork *work,
+                                           u32 yesNoSeq, u32 message, BOOL clearBGOnStop);
+static void BattleRecordSelect_SetQuestion(BtlRecSelParam *param, BattleRecordSelectWork *work, u32 yesNoSeq,
+                                           u32 message, BOOL clearBGOnStop);
+static void BattleRecordSelect_ShowMessage(u32 *state, BtlRecSelParam *param, BattleRecordSelectWork *work, u32 nextSeq,
+                                           u32 message);
+static void BattleRecordSelect_SetMessage(BtlRecSelParam *param, BattleRecordSelectWork *work, u32 nextSeq,
+                                          u32 message);
+static void BattleRecordSelect_VBlank(TCB *tcb, void *data);
+static void BattleRecordSelect_InitMessage(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_FreeMessage(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_UpdateMessage(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_ShowMessageWindow(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_HideMessageFrame(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_ClearMessageWindow(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_EraseMessageWindow(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_StartStream(BtlRecSelParam *param, BattleRecordSelectWork *work, u32 message,
+                                           BOOL waitKey);
+static BOOL BattleRecordSelect_WaitStream(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static BOOL BattleRecordSelect_UpdateStream(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_PrintMessage(BtlRecSelParam *param, BattleRecordSelectWork *work, u32 message);
+static BOOL BattleRecordSelect_IsMessagePrinted(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_InitYesNumber(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_FreeYesNumber(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_CreateYesNumber(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_InitTextWindows(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_FreeTextWindows(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_UpdateTimer(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_FlushTextWindows(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_PrintPrevious(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_ClearPrevious(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_StartTimer(BtlRecSelParam *param, BattleRecordSelectWork *work, u16 seconds);
+static void BattleRecordSelect_StopTimer(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_PrintTimer(BtlRecSelParam *param, BattleRecordSelectWork *work, u16 seconds);
+static void BattleRecordSelect_CreateIcons(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_FreeIcons(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static CellActor *BattleRecordSelect_CreateIcon(CellActorUnit *unit, HeapID heapId, u32 vramType, u8 paletteOffset,
+                                                u32 species, u32 form, u32 sex, BOOL egg, UIObjRes *res, u8 x, u8 y,
+                                                u8 anim, u8 bgPriority, u8 priority);
+static void BattleRecordSelect_FreeIcon(UIObjRes *res, CellActor *actor);
+static void BattleRecordSelect_SetMode(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_LoadBG(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_FreeBG(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_ShowTimerBG(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_ShowPartiesBG(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_ShowMultiPartiesBG(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_ClearBG(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_InitSubBG(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_FreeSubBG(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_CreateDummyIcon(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_FreeDummyIcon(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_InitPaletteFade(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_FreePaletteFade(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_UpdatePaletteFade(BtlRecSelParam *param, BattleRecordSelectWork *work);
+static void BattleRecordSelect_TransferPaletteFade(BattleRecordSelectWork *work);
 
-const GameProcFunctions BtlRecSelProcFunctions = { BtlRecSelProc_Init, BtlRecSelProc_Main, BtlRecSelProc_Exit };
+const GameProcFunctions BtlRecSelProcFunctions = { BattleRecordSelectProc_Init, BattleRecordSelectProc_Main,
+                                                   BattleRecordSelectProc_Exit };
 
 // BG0 of the sub screen
-static const BtlRecSelBGSetup sBtlRecSelSubBGSetups[1] = {
+static const BattleRecordSelectBGSetup sBattleRecordSelectSubBGSetups[1] = {
     { 4,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x8000), GX_BG_CHARBASE(0x0000), 0x8000,
         GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
@@ -305,7 +309,7 @@ static const BtlRecSelBGSetup sBtlRecSelSubBGSetups[1] = {
 };
 
 // By battle mode, as the video's header has it
-static const BtlRecSelMode sModes[] = {
+static const BattleRecordSelectMode sModes[] = {
     { BattleRecorderSelect_Text_ColosseumSingleNoRestrictions, FALSE },
     { BattleRecorderSelect_Text_ColosseumSingleFlat, FALSE },
     { BattleRecorderSelect_Text_ColosseumSingleNoRestrictions_2, FALSE },
@@ -349,20 +353,20 @@ static const BtlRecSelMode sModes[] = {
     { BattleRecorderSelect_Text_CompetitionRotationLauncher, FALSE },
 };
 
-static BOOL BtlRecSelProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecordSelectProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
     BtlRecSelParam *prm = param;
-    BtlRecSelWork *wk;
+    BattleRecordSelectWork *wk;
     u8 i;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_BTL_REC_SEL, 0x50000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(BtlRecSelWork), HEAPID_BTL_REC_SEL);
-    MI_CpuFill8(wk, 0, sizeof(BtlRecSelWork));
-    wk->heapId = HEAPID_BTL_REC_SEL;
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_BATTLE_RECORD_SELECT, 0x50000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecordSelectWork), HEAPID_BATTLE_RECORD_SELECT);
+    MI_CpuFill8(wk, 0, sizeof(BattleRecordSelectWork));
+    wk->heapId = HEAPID_BATTLE_RECORD_SELECT;
     for (i = 0; i <= BGSYS_BG_COUNT - 1; i++) {
         GFL_BGSysSetBGEnabled(i, FALSE);
     }
-    wk->graphic = BtlRecSelGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->heapId);
+    wk->graphic = BattleRecordSelectGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->heapId);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
     wk->messageQueue = PrintQueue_CreateDefault(wk->heapId);
     wk->titleQueue = PrintQueue_CreateDefault(wk->heapId);
@@ -370,15 +374,15 @@ static BOOL BtlRecSelProc_Init(GameProc *proc, u32 *state, void *param, void *wo
     wk->timeQueue = PrintQueue_CreateDefault(wk->heapId);
     wk->hasVsRecorder = BagSave_CheckAmount(GameData_GetBag(prm->gameData), ITEM_VS_RECORDER, 1, wk->heapId);
     wk->skip = FALSE;
-    wk->vblankTask = GFL_VBlankTCBAdd(BtlRecSel_VBlank, wk, 1);
+    wk->vblankTask = GFL_VBlankTCBAdd(BattleRecordSelect_VBlank, wk, 1);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_RECORDER_SELECT, wk->heapId);
-    BtlRecSel_LoadBG(prm, wk);
-    BtlRecSel_ClearBG(prm, wk);
-    BtlRecSel_InitSubBG(prm, wk);
-    BtlRecSel_InitMessage(prm, wk);
-    BtlRecSel_ShowMessageWindow(prm, wk);
-    BtlRecSel_InitYesNo(prm, wk);
-    BtlRecSel_InitTextWindows(prm, wk);
+    BattleRecordSelect_LoadBG(prm, wk);
+    BattleRecordSelect_ClearBG(prm, wk);
+    BattleRecordSelect_InitSubBG(prm, wk);
+    BattleRecordSelect_InitMessage(prm, wk);
+    BattleRecordSelect_ShowMessageWindow(prm, wk);
+    BattleRecordSelect_InitYesNumber(prm, wk);
+    BattleRecordSelect_InitTextWindows(prm, wk);
     GFL_BGSysSetBGPriority(2, 2);
     GFL_BGSysSetBGPriority(3, 1);
     GFL_BGSysSetBGPriority(1, 0);
@@ -391,43 +395,44 @@ static BOOL BtlRecSelProc_Init(GameProc *proc, u32 *state, void *param, void *wo
     if (wk->hasVsRecorder) {
         if (prm->recorded) {
             if (prm->compatible) {
-                BtlRecSel_SetFade(state, prm, wk, SEQ_QUESTION, 3, 16, 0, 2, FALSE);
-                BtlRecSel_SetQuestion(prm, wk, SEQ_SAVE_YESNO, BattleRecorderSelect_Text_WouldLikeSaveLast, TRUE);
-                BtlRecSel_StartTimer(prm, wk, TIME_LIMIT);
+                BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_QUESTION, 3, 16, 0, 2, FALSE);
+                BattleRecordSelect_SetQuestion(prm, wk, SEQUENCE_SAVE_YESNO,
+                                               BattleRecorderSelect_Text_WouldLikeSaveLast, TRUE);
+                BattleRecordSelect_StartTimer(prm, wk, TIME_LIMIT);
                 if (prm->comm) {
-                    BtlRecSel_ShowTimerBG(prm, wk);
+                    BattleRecordSelect_ShowTimerBG(prm, wk);
                 }
                 wk->timerStopped = TRUE;
             } else {
-                BtlRecSel_SetFade(state, prm, wk, SEQ_END_MESSAGE, 3, 16, 0, 2, FALSE);
+                BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_END_MESSAGE, 3, 16, 0, 2, FALSE);
             }
         } else {
-            BtlRecSel_SetFade(state, prm, wk, SEQ_END_MESSAGE, 3, 16, 0, 2, FALSE);
+            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_END_MESSAGE, 3, 16, 0, 2, FALSE);
         }
     } else {
         if (prm->comm) {
-            BtlRecSel_SetFade(state, prm, wk, SEQ_END_MESSAGE, 3, 16, 0, 2, FALSE);
+            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_END_MESSAGE, 3, 16, 0, 2, FALSE);
         } else {
             wk->skip = TRUE;
         }
     }
-    BtlRecSel_CreateDummyIcon(prm, wk);
-    BtlRecSel_InitPaletteFade(prm, wk);
-    BtlRecSel_FreeDummyIcon(prm, wk);
+    BattleRecordSelect_CreateDummyIcon(prm, wk);
+    BattleRecordSelect_InitPaletteFade(prm, wk);
+    BattleRecordSelect_FreeDummyIcon(prm, wk);
     GFL_NetSetIconScreen(TRUE, wk->heapId);
     return TRUE;
 }
 
-static BOOL BtlRecSelProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecordSelectProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     BtlRecSelParam *prm = param;
-    BtlRecSelWork *wk = work;
+    BattleRecordSelectWork *wk = work;
 
-    BtlRecSel_FreePaletteFade(prm, wk);
-    BtlRecSel_FreeTextWindows(prm, wk);
-    BtlRecSel_FreeYesNo(prm, wk);
-    BtlRecSel_FreeMessage(prm, wk);
-    BtlRecSel_FreeSubBG(prm, wk);
-    BtlRecSel_FreeBG(prm, wk);
+    BattleRecordSelect_FreePaletteFade(prm, wk);
+    BattleRecordSelect_FreeTextWindows(prm, wk);
+    BattleRecordSelect_FreeYesNumber(prm, wk);
+    BattleRecordSelect_FreeMessage(prm, wk);
+    BattleRecordSelect_FreeSubBG(prm, wk);
+    BattleRecordSelect_FreeBG(prm, wk);
     GFL_MsgDataFree(wk->msgData);
     GFL_TCBRemove(wk->vblankTask);
     PrintQueue_Clear(wk->timeQueue);
@@ -439,16 +444,16 @@ static BOOL BtlRecSelProc_Exit(GameProc *proc, u32 *state, void *param, void *wo
     PrintQueue_Clear(wk->messageQueue);
     PrintQueue_Free(wk->messageQueue);
     GFL_FontFree(wk->font);
-    BtlRecSelGraphic_Free(wk->graphic);
+    BattleRecordSelectGraphic_Free(wk->graphic);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_BTL_REC_SEL);
+    GFL_HeapDelete(HEAPID_BATTLE_RECORD_SELECT);
     GFL_OvlUnload(OVERLAY_APP_UI);
     return TRUE;
 }
 
-static BOOL BtlRecSelProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     BtlRecSelParam *prm = param;
-    BtlRecSelWork *wk = work;
+    BattleRecordSelectWork *wk = work;
     SaveControl *save = GameData_GetSaveControl(prm->gameData);
     u32 saved;
     u32 result;
@@ -457,23 +462,23 @@ static BOOL BtlRecSelProc_Main(GameProc *proc, u32 *state, void *param, void *wo
 
     GCTX_HIDGetPressedKeys();
     switch (*state) {
-    case SEQ_FADE:
+    case SEQUENCE_FADE:
         if (wk->skip) {
             *state = SEQ_END;
             break;
         }
         if (wk->paletteFade == TRUE) {
             if (wk->fadeStart == 0) {
-                wk->fadeRequest = FADE_REQ_OUT;
+                wk->fadeRequest = FADE_REQUEST_OUT;
             } else {
-                wk->fadeRequest = FADE_REQ_IN;
+                wk->fadeRequest = FADE_REQUEST_IN;
             }
         } else {
             GFL_FadeSet(wk->fadeMode, wk->fadeStart, wk->fadeEnd, wk->fadeWait);
         }
-        *state = SEQ_FADE_WAIT;
+        *state = SEQUENCE_FADE_WAIT;
         break;
-    case SEQ_FADE_WAIT:
+    case SEQUENCE_FADE_WAIT:
         done = FALSE;
         if (wk->paletteFade == TRUE) {
             if (wk->fadeState == FADE_STATE_OUT || wk->fadeState == FADE_STATE_IN) {
@@ -484,24 +489,24 @@ static BOOL BtlRecSelProc_Main(GameProc *proc, u32 *state, void *param, void *wo
         }
         if (done) {
             wk->timerStopped = FALSE;
-            *state = wk->fadeNextSeq;
+            *state = wk->fadeNextSequence;
         }
         break;
-    case SEQ_QUESTION:
-        BtlRecSel_StartStream(prm, wk, wk->questionMessage, FALSE);
-        *state = SEQ_QUESTION_WAIT;
+    case SEQUENCE_QUESTION:
+        BattleRecordSelect_StartStream(prm, wk, wk->questionMessage, FALSE);
+        *state = SEQUENCE_QUESTION_WAIT;
         break;
-    case SEQ_QUESTION_WAIT:
-        if (BtlRecSel_WaitStream(prm, wk)) {
-            BtlRecSel_CreateYesNo(prm, wk);
+    case SEQUENCE_QUESTION_WAIT:
+        if (BattleRecordSelect_WaitStream(prm, wk)) {
+            BattleRecordSelect_CreateYesNumber(prm, wk);
             *state = wk->yesNoSeq;
         }
         break;
     case SEQ_MESSAGE:
-        BtlRecSel_StartStream(prm, wk, wk->message, FALSE);
+        BattleRecordSelect_StartStream(prm, wk, wk->message, FALSE);
         *state = wk->messageNextSeq;
         break;
-    case SEQ_SAVE_YESNO: {
+    case SEQUENCE_SAVE_YESNO: {
         u32 choice = ConfirmDialog_Update(wk->yesNo);
 
         if (choice != BMPMENU_NULL) {
@@ -510,69 +515,69 @@ static BOOL BtlRecSelProc_Main(GameProc *proc, u32 *state, void *param, void *wo
                 // With a video saved already, show it and ask whether to overwrite it
                 if (BattleRec_IsSlotValid(save, wk->heapId, &saved, 0)) {
                     wk->timerStopped = TRUE;
-                    BtlRecSel_SetFade(state, prm, wk, SEQ_SHOW_PREVIOUS, 1, 0, 16, -2, TRUE);
+                    BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_SHOW_PREVIOUS, 1, 0, 16, -2, TRUE);
                 } else {
-                    BtlRecSel_StopTimer(prm, wk);
-                    *state = SEQ_SAVE_MESSAGE;
+                    BattleRecordSelect_StopTimer(prm, wk);
+                    *state = SEQUENCE_SAVE_MESSAGE;
                 }
             } else {
-                BtlRecSel_AskQuestion(state, prm, wk, SEQ_NO_SAVE_YESNO, BattleRecorderSelect_Text_LastBattleWillNot,
-                                      TRUE);
+                BattleRecordSelect_AskQuestion(state, prm, wk, SEQUENCE_NO_SAVE_YESNO,
+                                               BattleRecorderSelect_Text_LastBattleWillNot, TRUE);
             }
         } else if (wk->timeUp) {
             ConfirmDialog_Free(wk->yesNo);
-            *state = SEQ_END_MESSAGE;
+            *state = SEQUENCE_END_MESSAGE;
         }
         break;
     }
-    case SEQ_NO_SAVE_YESNO: {
+    case SEQUENCE_NO_SAVE_YESNO: {
         u32 choice = ConfirmDialog_Update(wk->yesNo);
 
         if (choice != BMPMENU_NULL) {
             GCTX_HIDSetUsingTouch(FALSE);
             if (choice == CONFIRM_DIALOG_RESULT_YES) {
-                BtlRecSel_StopTimer(prm, wk);
-                *state = SEQ_END_MESSAGE;
+                BattleRecordSelect_StopTimer(prm, wk);
+                *state = SEQUENCE_END_MESSAGE;
             } else {
-                BtlRecSel_AskQuestion(state, prm, wk, SEQ_SAVE_YESNO, BattleRecorderSelect_Text_WouldLikeSaveLast,
-                                      TRUE);
+                BattleRecordSelect_AskQuestion(state, prm, wk, SEQUENCE_SAVE_YESNO,
+                                               BattleRecorderSelect_Text_WouldLikeSaveLast, TRUE);
             }
         } else if (wk->timeUp) {
             ConfirmDialog_Free(wk->yesNo);
-            *state = SEQ_END_MESSAGE;
+            *state = SEQUENCE_END_MESSAGE;
         }
         break;
     }
-    case SEQ_OVERWRITE_YESNO: {
+    case SEQUENCE_OVERWRITE_YESNO: {
         u32 choice = ConfirmDialog_Update(wk->yesNo);
 
         if (choice != BMPMENU_NULL) {
             GCTX_HIDSetUsingTouch(FALSE);
             if (choice == CONFIRM_DIALOG_RESULT_YES) {
-                wk->hideNextSeq = SEQ_SAVE_MESSAGE;
+                wk->hideNextSequence = SEQUENCE_SAVE_MESSAGE;
             } else {
-                wk->hideNextSeq = SEQ_END_MESSAGE;
+                wk->hideNextSequence = SEQUENCE_END_MESSAGE;
             }
-            BtlRecSel_StopTimer(prm, wk);
-            BtlRecSel_SetFade(state, prm, wk, SEQ_HIDE_PREVIOUS, 1, 0, 16, -2, TRUE);
+            BattleRecordSelect_StopTimer(prm, wk);
+            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_HIDE_PREVIOUS, 1, 0, 16, -2, TRUE);
         } else if (wk->timeUp) {
             ConfirmDialog_Free(wk->yesNo);
-            wk->hideNextSeq = SEQ_END_MESSAGE;
-            BtlRecSel_SetFade(state, prm, wk, SEQ_HIDE_PREVIOUS, 1, 0, 16, -2, TRUE);
+            wk->hideNextSequence = SEQUENCE_END_MESSAGE;
+            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_HIDE_PREVIOUS, 1, 0, 16, -2, TRUE);
         }
         break;
     }
-    case SEQ_SHOW_PREVIOUS: {
+    case SEQUENCE_SHOW_PREVIOUS: {
         s32 i = 0;
 
         wk->video = BattleRec_LoadVideo(save, wk->heapId, &result, 0);
-        BtlRecSel_ClearBG(prm, wk);
-        BtlRecSel_ClearMessageWindow(prm, wk);
+        BattleRecordSelect_ClearBG(prm, wk);
+        BattleRecordSelect_ClearMessageWindow(prm, wk);
         if (result == BATTLE_REC_LOAD_RESULT_VALID) {
             BattleRecHeader *header = BattleRec_GetVideoHeader(wk->video);
 
             wk->mode = BattleRec_GetHeaderValue(header, BATTLE_REC_HEADER_MODE, 0);
-            BtlRecSel_SetMode(prm, wk);
+            BattleRecordSelect_SetMode(prm, wk);
             for (i = 0; i < SIDE_COUNT * PARTY_SIZE; i++) {
                 u32 species;
                 u32 form = 0;
@@ -616,85 +621,86 @@ static BOOL BtlRecSelProc_Main(GameProc *proc, u32 *state, void *param, void *wo
                     wk->icons[side][index].sex = sex;
                 }
             }
-            BtlRecSel_PrintPrevious(prm, wk);
-            BtlRecSel_CreateIcons(prm, wk);
+            BattleRecordSelect_PrintPrevious(prm, wk);
+            BattleRecordSelect_CreateIcons(prm, wk);
             if (wk->oneTrainerPerSide) {
-                BtlRecSel_ShowPartiesBG(prm, wk);
+                BattleRecordSelect_ShowPartiesBG(prm, wk);
             } else {
-                BtlRecSel_ShowMultiPartiesBG(prm, wk);
+                BattleRecordSelect_ShowMultiPartiesBG(prm, wk);
             }
-            BtlRecSel_SetFade(state, prm, wk, SEQ_QUESTION, 1, 16, 0, -2, TRUE);
-            BtlRecSel_SetQuestion(prm, wk, SEQ_OVERWRITE_YESNO, BattleRecorderSelect_Text_OkOverwriteExistingBattle,
-                                  FALSE);
+            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_QUESTION, 1, 16, 0, -2, TRUE);
+            BattleRecordSelect_SetQuestion(prm, wk, SEQUENCE_OVERWRITE_YESNO,
+                                           BattleRecorderSelect_Text_OkOverwriteExistingBattle, FALSE);
         } else {
-            BtlRecSel_SetFade(state, prm, wk, SEQ_SAVE_MESSAGE, 1, 16, 0, -2, TRUE);
+            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_SAVE_MESSAGE, 1, 16, 0, -2, TRUE);
         }
         BattleRec_FreeVideo(wk->video);
         break;
     }
-    case SEQ_HIDE_PREVIOUS:
-        BtlRecSel_ClearPrevious(prm, wk);
-        BtlRecSel_FreeIcons(prm, wk);
-        BtlRecSel_ClearBG(prm, wk);
-        BtlRecSel_SetFade(state, prm, wk, wk->hideNextSeq, 1, 16, 0, -2, TRUE);
-        BtlRecSel_ClearMessageWindow(prm, wk);
-        if (wk->hideNextSeq == SEQ_END_MESSAGE && wk->hasVsRecorder && prm->compatible && !prm->comm) {
-            BtlRecSel_EraseMessageWindow(prm, wk);
-            BtlRecSel_HideMessageFrame(prm, wk);
+    case SEQUENCE_HIDE_PREVIOUS:
+        BattleRecordSelect_ClearPrevious(prm, wk);
+        BattleRecordSelect_FreeIcons(prm, wk);
+        BattleRecordSelect_ClearBG(prm, wk);
+        BattleRecordSelect_SetFade(state, prm, wk, wk->hideNextSequence, 1, 16, 0, -2, TRUE);
+        BattleRecordSelect_ClearMessageWindow(prm, wk);
+        if (wk->hideNextSequence == SEQUENCE_END_MESSAGE && wk->hasVsRecorder && prm->compatible && !prm->comm) {
+            BattleRecordSelect_EraseMessageWindow(prm, wk);
+            BattleRecordSelect_HideMessageFrame(prm, wk);
         }
-        BtlRecSel_StopTimer(prm, wk);
+        BattleRecordSelect_StopTimer(prm, wk);
         break;
-    case SEQ_SAVE_MESSAGE:
-        BtlRecSel_PrintMessage(prm, wk, BattleRecorderSelect_Text_SavingBattleVideoDont);
-        *state = SEQ_SAVE_MESSAGE_WAIT;
+    case SEQUENCE_SAVE_MESSAGE:
+        BattleRecordSelect_PrintMessage(prm, wk, BattleRecorderSelect_Text_SavingBattleVideoDont);
+        *state = SEQUENCE_SAVE_MESSAGE_WAIT;
         break;
-    case SEQ_SAVE_MESSAGE_WAIT:
-        if (BtlRecSel_IsMessagePrinted(prm, wk)) {
+    case SEQUENCE_SAVE_MESSAGE_WAIT:
+        if (BattleRecordSelect_IsMessagePrinted(prm, wk)) {
             wk->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBMgr(), wk->messageWindow, 15, 16, wk->heapId);
             wk->unk2B4 = 0;
             wk->saveSeq = 0;
-            wk->saveSubSeq = 0;
+            wk->saveSubSequence = 0;
             wk->saveResult = 0;
-            *state = SEQ_SAVE;
+            *state = SEQUENCE_SAVE;
         }
         break;
-    case SEQ_SAVE:
+    case SEQUENCE_SAVE:
         if (wk->saveResult != SAVE_RESULT_SUCCESS && wk->saveResult != SAVE_RESULT_FAILED) {
             wk->saveResult = BattleRec_FinishAndSaveSlot(prm->gameData, wk->heapId, prm->mode, prm->counter, 0,
-                                                         &wk->saveSeq, &wk->saveSubSeq);
+                                                         &wk->saveSeq, &wk->saveSubSequence);
         }
         if (wk->saveResult == SAVE_RESULT_SUCCESS || wk->saveResult == SAVE_RESULT_FAILED) {
             BattleRec_DecryptBody();
             WaitIcon_Free(wk->waitIcon);
             if (wk->saveResult == SAVE_RESULT_SUCCESS) {
                 GFL_SndSEPlay(SEQ_SE_SAVE);
-                BtlRecSel_ShowMessage(state, prm, wk, SEQ_SAVED_WAIT, BattleRecorderSelect_Text_BattleVideoHasBeen);
+                BattleRecordSelect_ShowMessage(state, prm, wk, SEQUENCE_SAVED_WAIT,
+                                               BattleRecorderSelect_Text_BattleVideoHasBeen);
                 wk->waitTimer = RESULT_WAIT;
             } else if (wk->saveResult == SAVE_RESULT_FAILED) {
-                BtlRecSel_ShowMessage(state, prm, wk, SEQ_SAVE_FAILED_WAIT,
-                                      BattleRecorderSelect_Text_ThereErrorBattleVideo);
+                BattleRecordSelect_ShowMessage(state, prm, wk, SEQUENCE_SAVE_FAILED_WAIT,
+                                               BattleRecorderSelect_Text_ThereErrorBattleVideo);
                 wk->waitTimer = RESULT_WAIT;
             }
         }
         break;
-    case SEQ_SAVED_WAIT:
-        if (BtlRecSel_WaitStream(prm, wk)) {
-            *state = SEQ_END_MESSAGE;
+    case SEQUENCE_SAVED_WAIT:
+        if (BattleRecordSelect_WaitStream(prm, wk)) {
+            *state = SEQUENCE_END_MESSAGE;
         }
         break;
-    case SEQ_SAVE_FAILED_WAIT:
-        if (BtlRecSel_WaitStream(prm, wk)) {
-            *state = SEQ_END_MESSAGE;
+    case SEQUENCE_SAVE_FAILED_WAIT:
+        if (BattleRecordSelect_WaitStream(prm, wk)) {
+            *state = SEQUENCE_END_MESSAGE;
         }
         break;
-    case SEQ_END_MESSAGE:
+    case SEQUENCE_END_MESSAGE:
         if (wk->hasVsRecorder) {
             if (prm->recorded) {
                 if (prm->compatible) {
                     if (prm->comm) {
                         message = BattleRecorderSelect_Text_AwaitingFriendsDecisionPlease;
                     } else {
-                        BtlRecSel_SetFade(state, prm, wk, SEQ_END, 3, 0, 16, 2, FALSE);
+                        BattleRecordSelect_SetFade(state, prm, wk, SEQ_END, 3, 0, 16, 2, FALSE);
                         break;
                     }
                 } else {
@@ -716,19 +722,19 @@ static BOOL BtlRecSelProc_Main(GameProc *proc, u32 *state, void *param, void *wo
             }
         }
         if (prm->comm) {
-            BtlRecSel_PrintMessage(prm, wk, message);
+            BattleRecordSelect_PrintMessage(prm, wk, message);
         } else {
-            BtlRecSel_StartStream(prm, wk, message, TRUE);
+            BattleRecordSelect_StartStream(prm, wk, message, TRUE);
         }
-        *state = SEQ_END_MESSAGE_WAIT;
+        *state = SEQUENCE_END_MESSAGE_WAIT;
         break;
-    case SEQ_END_MESSAGE_WAIT:
+    case SEQUENCE_END_MESSAGE_WAIT:
         done = FALSE;
         if (prm->comm) {
-            if (BtlRecSel_IsMessagePrinted(prm, wk)) {
+            if (BattleRecordSelect_IsMessagePrinted(prm, wk)) {
                 done = TRUE;
             }
-        } else if (BtlRecSel_WaitStream(prm, wk)) {
+        } else if (BattleRecordSelect_WaitStream(prm, wk)) {
             done = TRUE;
         }
         if (done) {
@@ -736,10 +742,10 @@ static BOOL BtlRecSelProc_Main(GameProc *proc, u32 *state, void *param, void *wo
                 NetHandle_SendTimingPair(NetHandle_GetOwn(), 150, 43);
                 wk->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBMgr(), wk->messageWindow, 15, 16, wk->heapId);
             }
-            *state = SEQ_END_SYNC;
+            *state = SEQUENCE_END_SYNC;
         }
         break;
-    case SEQ_END_SYNC:
+    case SEQUENCE_END_SYNC:
         // Until the other player is done too
         done = TRUE;
         if (prm->comm) {
@@ -751,31 +757,31 @@ static BOOL BtlRecSelProc_Main(GameProc *proc, u32 *state, void *param, void *wo
             }
         }
         if (done) {
-            BtlRecSel_SetFade(state, prm, wk, SEQ_END, 3, 0, 16, 2, FALSE);
+            BattleRecordSelect_SetFade(state, prm, wk, SEQ_END, 3, 0, 16, 2, FALSE);
         }
         break;
     case SEQ_END:
         return TRUE;
     }
-    BtlRecSel_UpdateMessage(prm, wk);
-    BtlRecSel_UpdateTimer(prm, wk);
-    BtlRecSel_FlushTextWindows(prm, wk);
-    BtlRecSel_UpdatePaletteFade(prm, wk);
+    BattleRecordSelect_UpdateMessage(prm, wk);
+    BattleRecordSelect_UpdateTimer(prm, wk);
+    BattleRecordSelect_FlushTextWindows(prm, wk);
+    BattleRecordSelect_UpdatePaletteFade(prm, wk);
     PrintQueue_Main(wk->messageQueue);
     PrintQueue_Main(wk->titleQueue);
     PrintQueue_Main(wk->timeLabelQueue);
     PrintQueue_Main(wk->timeQueue);
-    BtlRecSelGraphic_Update(wk->graphic);
-    BtlRecSelGraphic_Begin3D(wk->graphic);
-    BtlRecSelGraphic_End3D(wk->graphic);
+    BattleRecordSelectGraphic_Update(wk->graphic);
+    BattleRecordSelectGraphic_Begin3D(wk->graphic);
+    BattleRecordSelectGraphic_End3D(wk->graphic);
     return FALSE;
 }
 
-// Sets the fade SEQ_FADE starts, and the step after it
-static void BtlRecSel_SetFade(u32 *state, BtlRecSelParam *param, BtlRecSelWork *work, u32 nextSeq, u32 mode, s32 start,
-                              s32 end, s32 wait, BOOL paletteFade) {
-    *state = SEQ_FADE;
-    work->fadeNextSeq = nextSeq;
+// Sets the fade SEQUENCE_FADE starts, and the step after it
+static void BattleRecordSelect_SetFade(u32 *state, BtlRecSelParam *param, BattleRecordSelectWork *work, u32 nextSeq,
+                                       u32 mode, s32 start, s32 end, s32 wait, BOOL paletteFade) {
+    *state = SEQUENCE_FADE;
+    work->fadeNextSequence = nextSeq;
     work->fadeMode = mode;
     work->fadeStart = start;
     work->fadeEnd = end;
@@ -783,34 +789,36 @@ static void BtlRecSel_SetFade(u32 *state, BtlRecSelParam *param, BtlRecSelWork *
     work->paletteFade = paletteFade;
 }
 
-static void BtlRecSel_AskQuestion(u32 *state, BtlRecSelParam *param, BtlRecSelWork *work, u32 yesNoSeq, u32 message,
-                                  BOOL clearBGOnStop) {
-    *state = SEQ_QUESTION;
-    BtlRecSel_SetQuestion(param, work, yesNoSeq, message, clearBGOnStop);
+static void BattleRecordSelect_AskQuestion(u32 *state, BtlRecSelParam *param, BattleRecordSelectWork *work,
+                                           u32 yesNoSeq, u32 message, BOOL clearBGOnStop) {
+    *state = SEQUENCE_QUESTION;
+    BattleRecordSelect_SetQuestion(param, work, yesNoSeq, message, clearBGOnStop);
 }
 
-static void BtlRecSel_SetQuestion(BtlRecSelParam *param, BtlRecSelWork *work, u32 yesNoSeq, u32 message,
-                                  BOOL clearBGOnStop) {
+static void BattleRecordSelect_SetQuestion(BtlRecSelParam *param, BattleRecordSelectWork *work, u32 yesNoSeq,
+                                           u32 message, BOOL clearBGOnStop) {
     work->yesNoSeq = yesNoSeq;
     work->questionMessage = message;
     work->clearBGOnStop = clearBGOnStop;
 }
 
-static void BtlRecSel_ShowMessage(u32 *state, BtlRecSelParam *param, BtlRecSelWork *work, u32 nextSeq, u32 message) {
+static void BattleRecordSelect_ShowMessage(u32 *state, BtlRecSelParam *param, BattleRecordSelectWork *work, u32 nextSeq,
+                                           u32 message) {
     *state = SEQ_MESSAGE;
-    BtlRecSel_SetMessage(param, work, nextSeq, message);
+    BattleRecordSelect_SetMessage(param, work, nextSeq, message);
 }
 
-static void BtlRecSel_SetMessage(BtlRecSelParam *param, BtlRecSelWork *work, u32 nextSeq, u32 message) {
+static void BattleRecordSelect_SetMessage(BtlRecSelParam *param, BattleRecordSelectWork *work, u32 nextSeq,
+                                          u32 message) {
     work->messageNextSeq = nextSeq;
     work->message = message;
 }
 
-static void BtlRecSel_VBlank(TCB *tcb, void *data) {
-    BtlRecSel_TransferPaletteFade(data);
+static void BattleRecordSelect_VBlank(TCB *tcb, void *data) {
+    BattleRecordSelect_TransferPaletteFade(data);
 }
 
-static void BtlRecSel_InitMessage(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_InitMessage(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     u16 *palette = GFL_HeapAllocate(work->heapId, 3 * sizeof(u16), TRUE, "btl_rec_sel.c", 1513);
 
     // The text colors of the windows' palette
@@ -836,7 +844,7 @@ static void BtlRecSel_InitMessage(BtlRecSelParam *param, BtlRecSelWork *work) {
     work->messageStr = NULL;
 }
 
-static void BtlRecSel_FreeMessage(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_FreeMessage(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
     }
@@ -849,34 +857,35 @@ static void BtlRecSel_FreeMessage(BtlRecSelParam *param, BtlRecSelWork *work) {
     BmpWin_Free(work->blankWindow);
 }
 
-static void BtlRecSel_UpdateMessage(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_UpdateMessage(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     GFL_TCBExMgrUpdate(work->tcbExManager);
     if (GCTX_HIDGetUpdateRate() == 30) {
         GFL_TCBExMgrUpdate(work->tcbExManager);
     }
 }
 
-static void BtlRecSel_ShowMessageWindow(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_ShowMessageWindow(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     BmpWin_DrawFrame(work->messageWindow, TRUE, CHAR_POS(work->frameChars), PALETTE_FRAME);
     BmpWin_Transfer(work->messageWindow);
 }
 
-static void BtlRecSel_HideMessageFrame(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_HideMessageFrame(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     BmpWin_ClearFrame(work->messageWindow, TRUE);
 }
 
-static void BtlRecSel_ClearMessageWindow(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_ClearMessageWindow(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), 15);
     BmpWin_Transfer(work->messageWindow);
 }
 
-static void BtlRecSel_EraseMessageWindow(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_EraseMessageWindow(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), 0);
     BmpWin_Transfer(work->messageWindow);
 }
 
 // Prints a message a character at a time. With waitKey it stays until a button or the touch screen is pressed
-static void BtlRecSel_StartStream(BtlRecSelParam *param, BtlRecSelWork *work, u32 message, BOOL waitKey) {
+static void BattleRecordSelect_StartStream(BtlRecSelParam *param, BattleRecordSelectWork *work, u32 message,
+                                           BOOL waitKey) {
     GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), 15);
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
@@ -891,16 +900,16 @@ static void BtlRecSel_StartStream(BtlRecSelParam *param, BtlRecSelWork *work, u3
 }
 
 // Twice a frame at 30 frames a second
-static BOOL BtlRecSel_WaitStream(BtlRecSelParam *param, BtlRecSelWork *work) {
-    BOOL done = BtlRecSel_UpdateStream(param, work);
+static BOOL BattleRecordSelect_WaitStream(BtlRecSelParam *param, BattleRecordSelectWork *work) {
+    BOOL done = BattleRecordSelect_UpdateStream(param, work);
 
     if (!done && GCTX_HIDGetUpdateRate() == 30) {
-        done = BtlRecSel_UpdateStream(param, work);
+        done = BattleRecordSelect_UpdateStream(param, work);
     }
     return done;
 }
 
-static BOOL BtlRecSel_UpdateStream(BtlRecSelParam *param, BtlRecSelWork *work) {
+static BOOL BattleRecordSelect_UpdateStream(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     BOOL done = FALSE;
 
     switch (PrintStream_GetState(work->stream)) {
@@ -949,7 +958,7 @@ static BOOL BtlRecSel_UpdateStream(BtlRecSelParam *param, BtlRecSelWork *work) {
 }
 
 // Prints a message at once, through the queue
-static void BtlRecSel_PrintMessage(BtlRecSelParam *param, BtlRecSelWork *work, u32 message) {
+static void BattleRecordSelect_PrintMessage(BtlRecSelParam *param, BattleRecordSelectWork *work, u32 message) {
     GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), 15);
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
@@ -961,10 +970,10 @@ static void BtlRecSel_PrintMessage(BtlRecSelParam *param, BtlRecSelWork *work, u
     work->messageStr = GFL_MsgDataLoadStrbufNew(work->msgData, message);
     work->messagePrinted = FALSE;
     PrintQueue_Print(work->messageQueue, BmpWin_GetBitmap(work->messageWindow), 0, 0, work->messageStr, work->font);
-    BtlRecSel_IsMessagePrinted(param, work);
+    BattleRecordSelect_IsMessagePrinted(param, work);
 }
 
-static BOOL BtlRecSel_IsMessagePrinted(BtlRecSelParam *param, BtlRecSelWork *work) {
+static BOOL BattleRecordSelect_IsMessagePrinted(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     if (!work->messagePrinted &&
         !PrintQueue_IsBitmapPending(work->messageQueue, BmpWin_GetBitmap(work->messageWindow))) {
         BmpWin_Transfer(work->messageWindow);
@@ -973,7 +982,7 @@ static BOOL BtlRecSel_IsMessagePrinted(BtlRecSelParam *param, BtlRecSelWork *wor
     return work->messagePrinted;
 }
 
-static void BtlRecSel_InitYesNo(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_InitYesNumber(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     // Where the menu's window will be, at the end of BG1's characters
     u32 chars = GFL_BGSysAllocChar(1, 0x500, TRUE);
     u16 *palette;
@@ -993,17 +1002,17 @@ static void BtlRecSel_InitYesNo(BtlRecSelParam *param, BtlRecSelWork *work) {
     work->yesNoSetup.frameChar = chars;
 }
 
-static void BtlRecSel_FreeYesNo(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_FreeYesNumber(BtlRecSelParam *param, BattleRecordSelectWork *work) {
 }
 
-static void BtlRecSel_CreateYesNo(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_CreateYesNumber(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     work->yesNo =
         ShopUI_CreateConfirmDialog(&work->yesNoSetup, CHAR_POS(work->frameChars), PALETTE_FRAME, 0, work->heapId);
 }
 
-static void BtlRecSel_InitTextWindows(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_InitTextWindows(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     // The title and the battle mode, and the time limit's label and number
-    BtlRecSelWindowSetup setups[TEXT_WINDOW_COUNT] = {
+    BattleRecordSelectWindowSetup setups[TEXT_WINDOW_COUNT] = {
         { 1, 2, 1, 13, 2, FALSE },
         { 1, 3, 3, 26, 4, FALSE },
         { 3, 2, 15, 11, 2, TRUE },
@@ -1021,7 +1030,7 @@ static void BtlRecSel_InitTextWindows(BtlRecSelParam *param, BtlRecSelWork *work
     work->timeSeconds = 0;
 }
 
-static void BtlRecSel_FreeTextWindows(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_FreeTextWindows(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     u8 i;
 
     for (i = 0; i < TEXT_WINDOW_COUNT; i++) {
@@ -1031,7 +1040,7 @@ static void BtlRecSel_FreeTextWindows(BtlRecSelParam *param, BtlRecSelWork *work
 
 // Counts the time limit down while the other player is choosing too. timeUp is set when it reaches 0; the number
 // stays for half a second more
-static void BtlRecSel_UpdateTimer(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_UpdateTimer(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     u32 fps;
 
     if (GCTX_HIDGetUpdateRate() == 30) {
@@ -1041,7 +1050,7 @@ static void BtlRecSel_UpdateTimer(BtlRecSelParam *param, BtlRecSelWork *work) {
     }
     if (param->comm && !work->timerStopped) {
         if (work->timer >= fps || work->timerEnd != 0) {
-            BtlRecSel_PrintTimer(param, work, work->timer / fps);
+            BattleRecordSelect_PrintTimer(param, work, work->timer / fps);
             if (work->timer >= fps) {
                 work->timer--;
                 if (work->timer == fps - 1) {
@@ -1050,14 +1059,14 @@ static void BtlRecSel_UpdateTimer(BtlRecSelParam *param, BtlRecSelWork *work) {
             } else {
                 work->timerEnd--;
                 if (work->timerEnd == 0) {
-                    BtlRecSel_StopTimer(param, work);
+                    BattleRecordSelect_StopTimer(param, work);
                 }
             }
         }
     }
 }
 
-static void BtlRecSel_FlushTextWindows(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_FlushTextWindows(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     u8 i;
 
     for (i = TEXT_WINDOW_TITLE; i <= TEXT_WINDOW_MODE; i++) {
@@ -1081,7 +1090,7 @@ static void BtlRecSel_FlushTextWindows(BtlRecSelParam *param, BtlRecSelWork *wor
 }
 
 // Prints "PREVIOUS RECORD" and the saved video's battle mode
-static void BtlRecSel_PrintPrevious(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_PrintPrevious(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData, BattleRecorderSelect_Text_PreviousRecord);
 
     PrintQueue_PrintColor(work->titleQueue, BmpWin_GetBitmap(work->textWindows[TEXT_WINDOW_TITLE]), 4, 1, str,
@@ -1093,10 +1102,10 @@ static void BtlRecSel_PrintPrevious(BtlRecSelParam *param, BtlRecSelWork *work) 
                           work->font, COLOR_TEXT);
     GFL_StrBufFree(str);
     work->textPrinted[TEXT_WINDOW_MODE] = FALSE;
-    BtlRecSel_FlushTextWindows(param, work);
+    BattleRecordSelect_FlushTextWindows(param, work);
 }
 
-static void BtlRecSel_ClearPrevious(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_ClearPrevious(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     u8 i;
 
     for (i = TEXT_WINDOW_TITLE; i <= TEXT_WINDOW_MODE; i++) {
@@ -1107,7 +1116,7 @@ static void BtlRecSel_ClearPrevious(BtlRecSelParam *param, BtlRecSelWork *work) 
     }
 }
 
-static void BtlRecSel_StartTimer(BtlRecSelParam *param, BtlRecSelWork *work, u16 seconds) {
+static void BattleRecordSelect_StartTimer(BtlRecSelParam *param, BattleRecordSelectWork *work, u16 seconds) {
     u32 fps;
 
     if (GCTX_HIDGetUpdateRate() == 30) {
@@ -1121,10 +1130,10 @@ static void BtlRecSel_StartTimer(BtlRecSelParam *param, BtlRecSelWork *work, u16
     work->timeUp = FALSE;
     work->timeColor = 0;
     work->timeSeconds = 0;
-    BtlRecSel_PrintTimer(param, work, seconds);
+    BattleRecordSelect_PrintTimer(param, work, seconds);
 }
 
-static void BtlRecSel_StopTimer(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_StopTimer(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     work->timer = 0;
     work->timerEnd = 0;
     PrintQueue_Clear(work->timeLabelQueue);
@@ -1136,14 +1145,14 @@ static void BtlRecSel_StopTimer(BtlRecSelParam *param, BtlRecSelWork *work) {
     BmpWin_Transfer(work->textWindows[TEXT_WINDOW_TIME]);
     work->textPrinted[TEXT_WINDOW_TIME] = TRUE;
     if (work->clearBGOnStop) {
-        BtlRecSel_ClearBG(param, work);
+        BattleRecordSelect_ClearBG(param, work);
     }
     work->timeColor = 0;
     work->timeSeconds = 0;
 }
 
 // Prints the time limit, in another color for the last 10 seconds
-static void BtlRecSel_PrintTimer(BtlRecSelParam *param, BtlRecSelWork *work, u16 seconds) {
+static void BattleRecordSelect_PrintTimer(BtlRecSelParam *param, BattleRecordSelectWork *work, u16 seconds) {
     u16 color;
     u32 colorType;
 
@@ -1190,12 +1199,12 @@ static void BtlRecSel_PrintTimer(BtlRecSelParam *param, BtlRecSelWork *work, u16
     }
     work->timeColor = colorType;
     work->timeSeconds = seconds;
-    BtlRecSel_FlushTextWindows(param, work);
+    BattleRecordSelect_FlushTextWindows(param, work);
 }
 
 // Creates the icons of the saved video's Pokémon: a row for each side, or two rows of three with two Trainers a side
-static void BtlRecSel_CreateIcons(BtlRecSelParam *param, BtlRecSelWork *work) {
-    CellActorUnit *unit = BtlRecSelGraphic_GetClActUnit(work->graphic);
+static void BattleRecordSelect_CreateIcons(BtlRecSelParam *param, BattleRecordSelectWork *work) {
+    CellActorUnit *unit = BattleRecordSelectGraphic_GetCellActorUnit(work->graphic);
     u8 side;
     u8 i;
 
@@ -1245,33 +1254,33 @@ static void BtlRecSel_CreateIcons(BtlRecSelParam *param, BtlRecSelWork *work) {
     for (side = 0; side < SIDE_COUNT; side++) {
         for (i = 0; i < PARTY_SIZE; i++) {
             if (work->icons[side][i].species != 0) {
-                work->icons[side][i].actor =
-                    BtlRecSel_CreateIcon(unit, work->heapId, CLACT_VRAM_MAIN, 0, work->icons[side][i].species,
-                                         work->icons[side][i].form, work->icons[side][i].sex, work->icons[side][i].egg,
-                                         &work->icons[side][i].res, work->icons[side][i].x, work->icons[side][i].y,
-                                         work->icons[side][i].anim, 1, work->icons[side][i].priority);
+                work->icons[side][i].actor = BattleRecordSelect_CreateIcon(
+                    unit, work->heapId, CLACT_VRAM_MAIN, 0, work->icons[side][i].species, work->icons[side][i].form,
+                    work->icons[side][i].sex, work->icons[side][i].egg, &work->icons[side][i].res,
+                    work->icons[side][i].x, work->icons[side][i].y, work->icons[side][i].anim, 1,
+                    work->icons[side][i].priority);
             }
         }
     }
 }
 
-static void BtlRecSel_FreeIcons(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_FreeIcons(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     u8 side;
     u8 i;
 
     for (side = 0; side < SIDE_COUNT; side++) {
         for (i = 0; i < PARTY_SIZE; i++) {
             if (work->icons[side][i].species != 0) {
-                BtlRecSel_FreeIcon(&work->icons[side][i].res, work->icons[side][i].actor);
+                BattleRecordSelect_FreeIcon(&work->icons[side][i].res, work->icons[side][i].actor);
             }
         }
     }
 }
 
 // Loads a Pokémon's icon and creates its actor
-static CellActor *BtlRecSel_CreateIcon(CellActorUnit *unit, HeapID heapId, u32 vramType, u8 paletteOffset, u32 species,
-                                       u32 form, u32 sex, BOOL egg, UIObjRes *res, u8 x, u8 y, u8 anim, u8 bgPriority,
-                                       u8 priority) {
+static CellActor *BattleRecordSelect_CreateIcon(CellActorUnit *unit, HeapID heapId, u32 vramType, u8 paletteOffset,
+                                                u32 species, u32 form, u32 sex, BOOL egg, UIObjRes *res, u8 x, u8 y,
+                                                u8 anim, u8 bgPriority, u8 priority) {
     UIObjResSetup setup;
     CellActor *actor;
 
@@ -1294,13 +1303,13 @@ static CellActor *BtlRecSel_CreateIcon(CellActorUnit *unit, HeapID heapId, u32 v
     return actor;
 }
 
-static void BtlRecSel_FreeIcon(UIObjRes *res, CellActor *actor) {
+static void BattleRecordSelect_FreeIcon(UIObjRes *res, CellActor *actor) {
     ClActor_Delete(actor);
     UIObjRes_Free(res);
 }
 
 // Sets the saved video's battle mode message and party layout from its mode
-static void BtlRecSel_SetMode(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_SetMode(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     u8 mode = work->mode;
 
     if (mode >= NELEMS(sModes)) {
@@ -1314,7 +1323,7 @@ static void BtlRecSel_SetMode(BtlRecSelParam *param, BtlRecSelWork *work) {
     }
 }
 
-static void BtlRecSel_LoadBG(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_LoadBG(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_BTL_REC_SEL, work->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0, 0x140, work->heapId);
@@ -1322,35 +1331,35 @@ static void BtlRecSel_LoadBG(BtlRecSelParam *param, BtlRecSelWork *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void BtlRecSel_FreeBG(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_FreeBG(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     GFL_BGSysFreeCharMemory(2, CHAR_POS(work->bgChars), CHAR_SIZE(work->bgChars));
 }
 
 // BG2's screens: the time limit's frame, and the frames of the saved video's parties
-static void BtlRecSel_ShowTimerBG(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_ShowTimerBG(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     loadBGScrToVramByNarcNoReserveNegAlign(ARCID_BTL_REC_SEL, 2, 2, CHAR_POS(work->bgChars), 0, FALSE, work->heapId);
     GFL_BGSysQueueScrLoad(2);
     GFL_BGSysMoveBGReq(3, BG_MOVE_SET_Y, 0);
 }
 
-static void BtlRecSel_ShowPartiesBG(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_ShowPartiesBG(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     loadBGScrToVramByNarcNoReserveNegAlign(ARCID_BTL_REC_SEL, 3, 2, CHAR_POS(work->bgChars), 0, FALSE, work->heapId);
     GFL_BGSysQueueScrLoad(2);
     GFL_BGSysMoveBG(3, BG_MOVE_SET_Y, -8);
 }
 
-static void BtlRecSel_ShowMultiPartiesBG(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_ShowMultiPartiesBG(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     loadBGScrToVramByNarcNoReserveNegAlign(ARCID_BTL_REC_SEL, 4, 2, CHAR_POS(work->bgChars), 0, FALSE, work->heapId);
     GFL_BGSysQueueScrLoad(2);
     GFL_BGSysMoveBG(3, BG_MOVE_SET_Y, -8);
 }
 
-static void BtlRecSel_ClearBG(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_ClearBG(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     GFL_BGSysFillScrAsync(2, 0);
 }
 
 // The sub screen's background, in the player's color
-static void BtlRecSel_InitSubBG(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_InitSubBG(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     u8 gender = getTrainerGender(GetGameDataPlayerInfo(param->gameData));
     int i;
     HeapID heapId;
@@ -1363,10 +1372,11 @@ static void BtlRecSel_InitSubBG(BtlRecSelParam *param, BtlRecSelWork *work) {
     GFL_BGSysDisableAllB();
     GXS_SetGraphicsMode(GX_BGMODE_0);
     GFL_BGSysDisableBGsB();
-    for (i = 0; i < NELEMS(sBtlRecSelSubBGSetups); i++) {
-        GFL_BGSysCreateBG(sBtlRecSelSubBGSetups[i].bg, &sBtlRecSelSubBGSetups[i].setup, sBtlRecSelSubBGSetups[i].mode);
-        GFL_BGSysClearBG(sBtlRecSelSubBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sBtlRecSelSubBGSetups[i].bg, sBtlRecSelSubBGSetups[i].enabled);
+    for (i = 0; i < NELEMS(sBattleRecordSelectSubBGSetups); i++) {
+        GFL_BGSysCreateBG(sBattleRecordSelectSubBGSetups[i].bg, &sBattleRecordSelectSubBGSetups[i].setup,
+                          sBattleRecordSelectSubBGSetups[i].mode);
+        GFL_BGSysClearBG(sBattleRecordSelectSubBGSetups[i].bg);
+        GFL_BGSysSetBGEnabled(sBattleRecordSelectSubBGSetups[i].bg, sBattleRecordSelectSubBGSetups[i].enabled);
     }
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     heapId = work->heapId;
@@ -1382,30 +1392,30 @@ static void BtlRecSel_InitSubBG(BtlRecSelParam *param, BtlRecSelWork *work) {
     GFL_BGSysLoadScr(4);
 }
 
-static void BtlRecSel_FreeSubBG(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_FreeSubBG(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     int i;
 
-    for (i = 0; i < NELEMS(sBtlRecSelSubBGSetups); i++) {
-        GFL_BGSysReleaseBG(sBtlRecSelSubBGSetups[i].bg);
+    for (i = 0; i < NELEMS(sBattleRecordSelectSubBGSetups); i++) {
+        GFL_BGSysReleaseBG(sBattleRecordSelectSubBGSetups[i].bg);
     }
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
 }
 
-// Loads an icon, which BtlRecSel_FreeDummyIcon frees once the palettes are copied for the fade
-static void BtlRecSel_CreateDummyIcon(BtlRecSelParam *param, BtlRecSelWork *work) {
-    CellActorUnit *unit = BtlRecSelGraphic_GetClActUnit(work->graphic);
+// Loads an icon, which BattleRecordSelect_FreeDummyIcon frees once the palettes are copied for the fade
+static void BattleRecordSelect_CreateDummyIcon(BtlRecSelParam *param, BattleRecordSelectWork *work) {
+    CellActorUnit *unit = BattleRecordSelectGraphic_GetCellActorUnit(work->graphic);
 
-    work->dummyActor =
-        BtlRecSel_CreateIcon(unit, work->heapId, CLACT_VRAM_MAIN, 0, 1, 0, 0, FALSE, &work->dummyRes, 0, 0, 0, 1, 1);
+    work->dummyActor = BattleRecordSelect_CreateIcon(unit, work->heapId, CLACT_VRAM_MAIN, 0, 1, 0, 0, FALSE,
+                                                     &work->dummyResource, 0, 0, 0, 1, 1);
 }
 
-static void BtlRecSel_FreeDummyIcon(BtlRecSelParam *param, BtlRecSelWork *work) {
-    BtlRecSel_FreeIcon(&work->dummyRes, work->dummyActor);
+static void BattleRecordSelect_FreeDummyIcon(BtlRecSelParam *param, BattleRecordSelectWork *work) {
+    BattleRecordSelect_FreeIcon(&work->dummyResource, work->dummyActor);
 }
 
 // The fade of the main screen's BG and OBJ palettes, other than the last two of each
-static void BtlRecSel_InitPaletteFade(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_InitPaletteFade(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     work->tcbManagerWork = GFL_HeapAllocate(work->heapId, GFL_TCBMgrCalcAllocSize(2), TRUE, "btl_rec_sel.c", 2403);
     work->tcbManager = GFL_TCBMgrCreate(2, work->tcbManagerWork);
     work->fade = PaletteFade_Create(work->heapId);
@@ -1415,10 +1425,10 @@ static void BtlRecSel_InitPaletteFade(BtlRecSelParam *param, BtlRecSelWork *work
     PaletteFade_LoadFromVRAM(work->fade, 0, 0, 14 * 0x20);
     PaletteFade_LoadFromVRAM(work->fade, 2, 0, 14 * 0x20);
     work->fadeState = FADE_STATE_IN;
-    work->fadeRequest = FADE_REQ_NONE;
+    work->fadeRequest = FADE_REQUEST_NONE;
 }
 
-static void BtlRecSel_FreePaletteFade(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_FreePaletteFade(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     PaletteFade_FreeBuffer(work->fade, 0);
     PaletteFade_FreeBuffer(work->fade, 2);
     PaletteFade_Free(work->fade);
@@ -1426,7 +1436,7 @@ static void BtlRecSel_FreePaletteFade(BtlRecSelParam *param, BtlRecSelWork *work
     GFL_HeapFree(work->tcbManagerWork);
 }
 
-static void BtlRecSel_UpdatePaletteFade(BtlRecSelParam *param, BtlRecSelWork *work) {
+static void BattleRecordSelect_UpdatePaletteFade(BtlRecSelParam *param, BattleRecordSelectWork *work) {
     u16 mask;
     u8 i;
 
@@ -1441,7 +1451,7 @@ static void BtlRecSel_UpdatePaletteFade(BtlRecSelParam *param, BtlRecSelWork *wo
             break;
         }
         switch (work->fadeRequest) {
-        case FADE_REQ_IN:
+        case FADE_REQUEST_IN:
             if (work->fadeState != FADE_STATE_FADING_IN) {
                 mask = 0;
                 for (i = 0; i < 14; i++) {
@@ -1454,10 +1464,10 @@ static void BtlRecSel_UpdatePaletteFade(BtlRecSelParam *param, BtlRecSelWork *wo
                 }
                 PaletteFade_StartFade(work->fade, 1 << 2, mask, -2, 16, 0, GX_RGB(0, 0, 0), work->tcbManager);
                 work->fadeState = FADE_STATE_FADING_IN;
-                work->fadeRequest = FADE_REQ_NONE;
+                work->fadeRequest = FADE_REQUEST_NONE;
             }
             break;
-        case FADE_REQ_OUT:
+        case FADE_REQUEST_OUT:
             if (work->fadeState != FADE_STATE_FADING_OUT) {
                 mask = 0;
                 for (i = 0; i < 14; i++) {
@@ -1470,13 +1480,13 @@ static void BtlRecSel_UpdatePaletteFade(BtlRecSelParam *param, BtlRecSelWork *wo
                 }
                 PaletteFade_StartFade(work->fade, 1 << 2, mask, -2, 0, 16, GX_RGB(0, 0, 0), work->tcbManager);
                 work->fadeState = FADE_STATE_FADING_OUT;
-                work->fadeRequest = FADE_REQ_NONE;
+                work->fadeRequest = FADE_REQUEST_NONE;
             }
             break;
         }
     }
 }
 
-static void BtlRecSel_TransferPaletteFade(BtlRecSelWork *work) {
+static void BattleRecordSelect_TransferPaletteFade(BattleRecordSelectWork *work) {
     PaletteFade_Transfer(work->fade);
 }

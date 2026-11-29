@@ -18,13 +18,13 @@
 #define DEBUG_PARTY_COUNT 5
 #define DEBUG_BOX_COUNT 30
 
-static BOOL PStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *work);
-static BOOL PStatus_ProcExit(GameProc *proc, u32 *state, void *data, void *work);
-static BOOL PStatus_ProcMain(GameProc *proc, u32 *state, void *data, void *work);
+static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *work);
+static BOOL PokemonStatus_ProcExit(GameProc *proc, u32 *state, void *data, void *work);
+static BOOL PokemonStatus_ProcMain(GameProc *proc, u32 *state, void *data, void *work);
 
-GameProcFunctions PSTATUS_PROC_FUNCTIONS = { PStatus_ProcInit, PStatus_ProcMain, PStatus_ProcExit };
+GameProcFunctions PSTATUS_PROC_FUNCTIONS = { PokemonStatus_ProcInit, PokemonStatus_ProcMain, PokemonStatus_ProcExit };
 
-static BOOL PStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *work) {
+static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *work) {
     PStatusParam *param = data;
     PStatusWork *wk;
     PokeParty *party;
@@ -104,7 +104,7 @@ static BOOL PStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *work)
         *state = 1;
         break;
     case 1:
-        if (PStatus_Init(work) == TRUE) {
+        if (PokemonStatus_Init(work) == TRUE) {
             return TRUE;
         }
         break;
@@ -112,10 +112,10 @@ static BOOL PStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *work)
     return FALSE;
 }
 
-static BOOL PStatus_ProcExit(GameProc *proc, u32 *state, void *data, void *work) {
+static BOOL PokemonStatus_ProcExit(GameProc *proc, u32 *state, void *data, void *work) {
     PStatusWork *wk = work;
 
-    if (PStatus_Exit(wk) == FALSE) {
+    if (PokemonStatus_Exit(wk) == FALSE) {
         return FALSE;
     }
     if (data == NULL) {
@@ -128,8 +128,8 @@ static BOOL PStatus_ProcExit(GameProc *proc, u32 *state, void *data, void *work)
     return TRUE;
 }
 
-static BOOL PStatus_ProcMain(GameProc *proc, u32 *state, void *data, void *work) {
-    int result = PStatus_Main(work);
+static BOOL PokemonStatus_ProcMain(GameProc *proc, u32 *state, void *data, void *work) {
+    int result = PokemonStatus_Main(work);
 
     if (result == PSTATUS_RESULT_BACK) {
         return TRUE;

@@ -19,39 +19,39 @@
 #include "system/sound/sound_system.h"
 #include "tournament/battle_subway/battle_subway_script.h"
 
-// The procs that br_main.c switches between, which index sBrMainProcTable
+// The procs that br_main.c switches between, which index sBattleRecorderMainProcTable
 enum {
-    BR_MAIN_PROCID_CORE,
-    BR_MAIN_PROCID_BATTLE,
+    BATTLE_RECORDER_MAIN_PROCID_CORE,
+    BATTLE_RECORDER_MAIN_PROCID_BATTLE,
 };
 
 // The steps of the Battle Recorder's proc
 enum {
-    BR_MAIN_STATE_START,
-    BR_MAIN_STATE_RUN,
-    BR_MAIN_STATE_END,
+    BATTLE_RECORDER_MAIN_STATE_START,
+    BATTLE_RECORDER_MAIN_STATE_RUN,
+    BATTLE_RECORDER_MAIN_STATE_END,
 };
 
 // The steps of running a proc: pick the next one, start it, wait for it and free its parameter
 enum {
-    BR_MAIN_SEQ_SWITCH,
-    BR_MAIN_SEQ_START,
-    BR_MAIN_SEQ_WAIT,
-    BR_MAIN_SEQ_FREE,
-    BR_MAIN_SEQ_END,
+    BATTLE_RECORDER_MAIN_SEQUENCE_SWITCH,
+    BATTLE_RECORDER_MAIN_SEQUENCE_START,
+    BATTLE_RECORDER_MAIN_SEQUENCE_WAIT,
+    BATTLE_RECORDER_MAIN_SEQUENCE_FREE,
+    BATTLE_RECORDER_MAIN_SEQUENCE_END,
 };
 
 // Makes a proc's parameter. preID is the proc that ran before it
-typedef void *(*BrMainCreateParamFunc)(HeapID heapId, void *work, u32 preID);
+typedef void *(*BattleRecorderMainCreateParamFunction)(HeapID heapId, void *work, u32 preID);
 // Reads the results from a proc's parameter once it has ended and frees it
-typedef void (*BrMainFreeParamFunc)(void *param, void *work);
+typedef void (*BattleRecorderMainFreeParamFunction)(void *param, void *work);
 
 typedef struct {
     s32 overlayId;
     const GameProcFunctions *procFuncs;
-    BrMainCreateParamFunc createParam;
-    BrMainFreeParamFunc freeParam;
-} BrMainProcData;
+    BattleRecorderMainCreateParamFunction createParam;
+    BattleRecorderMainFreeParamFunction freeParam;
+} BattleRecorderMainProcData;
 
 // Runs one proc at a time, the next one being the one that the last freeParam asked for
 typedef struct {
@@ -61,108 +61,111 @@ typedef struct {
     u32 unk0c;
     u16 heapId;
     void *work;
-    const BrMainProcData *tbl;
+    const BattleRecorderMainProcData *tbl;
     u32 preProcID;
     u32 nextProcID;
     u32 procID;
-} BrMainProcSys;
+} BattleRecorderMainProcSystem;
 
 typedef struct {
-    BrMainProcSys procSys;
-    BrData data;
+    BattleRecorderMainProcSystem procSystem;
+    BattleRecorderData data;
     BattleRecorderParam *param;
-} BrMainWork;
+} BattleRecorderMainWork;
 
-static BOOL BrMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL BrMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL BrMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BrMainProcSys_Init(BrMainProcSys *p_wk, const BrMainProcData *tbl, void *work, HeapID heapId);
-static BOOL BrMainProcSys_Main(BrMainProcSys *p_wk);
-static void BrMainProcSys_Exit(BrMainProcSys *p_wk);
-static void BrMainProcSys_SetNext(BrMainProcSys *p_wk, u32 procID);
-static void *BrMain_CoreCreateParam(HeapID heapId, void *work, u32 preID);
-static void BrMain_CoreFreeParam(void *param, void *work);
-static void *BrMain_BattleCreateParam(HeapID heapId, void *work, u32 preID);
-static void BrMain_BattleFreeParam(void *param, void *work);
-static void BrMain_CheckBgm(u16 *bgm, u16 *winBgm);
+static BOOL BattleRecorderMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL BattleRecorderMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL BattleRecorderMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
+static void BattleRecorderMainProcSystem_Init(BattleRecorderMainProcSystem *p_wk, const BattleRecorderMainProcData *tbl,
+                                              void *work, HeapID heapId);
+static BOOL BattleRecorderMainProcSystem_Main(BattleRecorderMainProcSystem *p_wk);
+static void BattleRecorderMainProcSystem_Exit(BattleRecorderMainProcSystem *p_wk);
+static void BattleRecorderMainProcSystem_SetNext(BattleRecorderMainProcSystem *p_wk, u32 procID);
+static void *BattleRecorderMain_CoreCreateParam(HeapID heapId, void *work, u32 preID);
+static void BattleRecorderMain_CoreFreeParam(void *param, void *work);
+static void *BattleRecorderMain_BattleCreateParam(HeapID heapId, void *work, u32 preID);
+static void BattleRecorderMain_BattleFreeParam(void *param, void *work);
+static void BattleRecorderMain_CheckBgm(u16 *bgm, u16 *winBgm);
 
 const GameProcFunctions BR_MAIN_PROC_FUNCTIONS = {
-    BrMain_ProcInit,
-    BrMain_ProcMain,
-    BrMain_ProcExit,
+    BattleRecorderMain_ProcInit,
+    BattleRecorderMain_ProcMain,
+    BattleRecorderMain_ProcExit,
 };
 
-static const BrMainProcData sBrMainProcTable[] = {
-    [BR_MAIN_PROCID_CORE] = { OVERLAY_ID(271), &BR_CORE_PROC_FUNCTIONS, BrMain_CoreCreateParam, BrMain_CoreFreeParam },
-    [BR_MAIN_PROCID_BATTLE] = { OVERLAY_ID(167), &BATTLE_PROC_FUNCTIONS, BrMain_BattleCreateParam,
-                                BrMain_BattleFreeParam },
+static const BattleRecorderMainProcData sBattleRecorderMainProcTable[] = {
+    [BATTLE_RECORDER_MAIN_PROCID_CORE] = { OVERLAY_ID(271), &BATTLE_RECORDER_CORE_PROC_FUNCTIONS,
+                                           BattleRecorderMain_CoreCreateParam, BattleRecorderMain_CoreFreeParam },
+    [BATTLE_RECORDER_MAIN_PROCID_BATTLE] = { OVERLAY_ID(167), &BATTLE_PROC_FUNCTIONS,
+                                             BattleRecorderMain_BattleCreateParam, BattleRecorderMain_BattleFreeParam },
 };
 
-static BOOL BrMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    BrMainWork *wk;
+static BOOL BattleRecorderMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+    BattleRecorderMainWork *wk;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_BATTLE_RECORDER_SYS, 0x12000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(BrMainWork), HEAPID_BATTLE_RECORDER_SYS);
-    MI_CpuFill8(wk, 0, sizeof(BrMainWork));
+    wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderMainWork), HEAPID_BATTLE_RECORDER_SYS);
+    MI_CpuFill8(wk, 0, sizeof(BattleRecorderMainWork));
     wk->param = param;
     BattleRec_Init(HEAPID_BATTLE_RECORDER_SYS);
-    BrMainProcSys_Init(&wk->procSys, sBrMainProcTable, wk, HEAPID_BATTLE_RECORDER_SYS);
-    BrMainProcSys_SetNext(&wk->procSys, BR_MAIN_PROCID_CORE);
+    BattleRecorderMainProcSystem_Init(&wk->procSystem, sBattleRecorderMainProcTable, wk, HEAPID_BATTLE_RECORDER_SYS);
+    BattleRecorderMainProcSystem_SetNext(&wk->procSystem, BATTLE_RECORDER_MAIN_PROCID_CORE);
     return TRUE;
 }
 
-static BOOL BrMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    BrMainWork *wk = work;
+static BOOL BattleRecorderMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+    BattleRecorderMainWork *wk = work;
     int i;
 
     if (wk->data.recordInfo.isInit) {
-        for (i = 0; i < BR_RECORD_NUM; i++) {
+        for (i = 0; i < BATTLE_RECORDER_RECORD_NUMBER; i++) {
             if (wk->data.recordInfo.name[i] != NULL) {
                 GFL_StrBufFree(wk->data.recordInfo.name[i]);
             }
         }
     }
-    BrMainProcSys_Exit(&wk->procSys);
+    BattleRecorderMainProcSystem_Exit(&wk->procSystem);
     freeVSPlayerBlkClearPtr();
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_BATTLE_RECORDER_SYS);
     return TRUE;
 }
 
-static BOOL BrMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BrMainWork *wk = work;
+static BOOL BattleRecorderMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+    BattleRecorderMainWork *wk = work;
 
     switch (*state) {
-    case BR_MAIN_STATE_START:
-        *state = BR_MAIN_STATE_RUN;
+    case BATTLE_RECORDER_MAIN_STATE_START:
+        *state = BATTLE_RECORDER_MAIN_STATE_RUN;
         break;
-    case BR_MAIN_STATE_RUN:
-        if (BrMainProcSys_Main(&wk->procSys)) {
-            *state = BR_MAIN_STATE_END;
+    case BATTLE_RECORDER_MAIN_STATE_RUN:
+        if (BattleRecorderMainProcSystem_Main(&wk->procSystem)) {
+            *state = BATTLE_RECORDER_MAIN_STATE_END;
         }
         break;
-    case BR_MAIN_STATE_END:
+    case BATTLE_RECORDER_MAIN_STATE_END:
         return TRUE;
     }
     return FALSE;
 }
 
-static void BrMainProcSys_Init(BrMainProcSys *p_wk, const BrMainProcData *tbl, void *work, HeapID heapId) {
-    MI_CpuFill8(p_wk, 0, sizeof(BrMainProcSys));
+static void BattleRecorderMainProcSystem_Init(BattleRecorderMainProcSystem *p_wk, const BattleRecorderMainProcData *tbl,
+                                              void *work, HeapID heapId) {
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderMainProcSystem));
     p_wk->procMgr = CreateGameProcManager(heapId);
     p_wk->work = work;
     p_wk->tbl = tbl;
     p_wk->heapId = heapId;
 }
 
-static BOOL BrMainProcSys_Main(BrMainProcSys *p_wk) {
+static BOOL BattleRecorderMainProcSystem_Main(BattleRecorderMainProcSystem *p_wk) {
     switch (p_wk->seq) {
-    case BR_MAIN_SEQ_SWITCH:
+    case BATTLE_RECORDER_MAIN_SEQUENCE_SWITCH:
         p_wk->preProcID = p_wk->procID;
         p_wk->procID = p_wk->nextProcID;
-        p_wk->seq = BR_MAIN_SEQ_START;
+        p_wk->seq = BATTLE_RECORDER_MAIN_SEQUENCE_START;
         break;
-    case BR_MAIN_SEQ_START:
+    case BATTLE_RECORDER_MAIN_SEQUENCE_START:
         if (p_wk->tbl[p_wk->procID].createParam != NULL) {
             p_wk->p_proc_param = p_wk->tbl[p_wk->procID].createParam(p_wk->heapId, p_wk->work, p_wk->preProcID);
         } else {
@@ -170,70 +173,70 @@ static BOOL BrMainProcSys_Main(BrMainProcSys *p_wk) {
         }
         QueueGameProc(p_wk->procMgr, p_wk->tbl[p_wk->procID].overlayId, p_wk->tbl[p_wk->procID].procFuncs,
                       p_wk->p_proc_param);
-        p_wk->seq = BR_MAIN_SEQ_WAIT;
+        p_wk->seq = BATTLE_RECORDER_MAIN_SEQUENCE_WAIT;
         break;
-    case BR_MAIN_SEQ_WAIT:
+    case BATTLE_RECORDER_MAIN_SEQUENCE_WAIT:
         if (!GFL_ProcMgrUpdate(p_wk->procMgr)) {
-            p_wk->seq = BR_MAIN_SEQ_FREE;
+            p_wk->seq = BATTLE_RECORDER_MAIN_SEQUENCE_FREE;
         }
         break;
-    case BR_MAIN_SEQ_FREE:
+    case BATTLE_RECORDER_MAIN_SEQUENCE_FREE:
         if (p_wk->tbl[p_wk->procID].freeParam != NULL) {
             p_wk->tbl[p_wk->procID].freeParam(p_wk->p_proc_param, p_wk->work);
             p_wk->p_proc_param = NULL;
         }
         if (p_wk->procID != p_wk->nextProcID) {
-            p_wk->seq = BR_MAIN_SEQ_SWITCH;
+            p_wk->seq = BATTLE_RECORDER_MAIN_SEQUENCE_SWITCH;
         } else {
-            p_wk->seq = BR_MAIN_SEQ_END;
+            p_wk->seq = BATTLE_RECORDER_MAIN_SEQUENCE_END;
         }
         break;
-    case BR_MAIN_SEQ_END:
+    case BATTLE_RECORDER_MAIN_SEQUENCE_END:
         return TRUE;
     }
     return FALSE;
 }
 
-static void BrMainProcSys_Exit(BrMainProcSys *p_wk) {
+static void BattleRecorderMainProcSystem_Exit(BattleRecorderMainProcSystem *p_wk) {
     GFL_ASSERT(p_wk->p_proc_param == NULL);
     FreeGameProcManager(p_wk->procMgr);
-    MI_CpuFill8(p_wk, 0, sizeof(BrMainProcSys));
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderMainProcSystem));
 }
 
-static void BrMainProcSys_SetNext(BrMainProcSys *p_wk, u32 procID) {
+static void BattleRecorderMainProcSystem_SetNext(BattleRecorderMainProcSystem *p_wk, u32 procID) {
     p_wk->nextProcID = procID;
 }
 
-static void *BrMain_CoreCreateParam(HeapID heapId, void *work, u32 preID) {
-    BrMainWork *wk = work;
-    BrCoreParam *param = GFL_HeapAllocate(heapId, sizeof(BrCoreParam), FALSE, "br_main.c", 487);
+static void *BattleRecorderMain_CoreCreateParam(HeapID heapId, void *work, u32 preID) {
+    BattleRecorderMainWork *wk = work;
+    BattleRecorderCoreParam *param = GFL_HeapAllocate(heapId, sizeof(BattleRecorderCoreParam), FALSE, "br_main.c", 487);
 
-    MI_CpuFill8(param, 0, sizeof(BrCoreParam));
+    MI_CpuFill8(param, 0, sizeof(BattleRecorderCoreParam));
     param->mainParam = wk->param;
     param->data = &wk->data;
-    if (preID == BR_MAIN_PROCID_BATTLE) {
-        param->mode = BR_CORE_MODE_RETURN;
+    if (preID == BATTLE_RECORDER_MAIN_PROCID_BATTLE) {
+        param->mode = BATTLE_RECORDER_CORE_MODE_RETURN;
     } else {
-        param->mode = BR_CORE_MODE_INIT;
+        param->mode = BATTLE_RECORDER_CORE_MODE_INIT;
     }
     return param;
 }
 
-static void BrMain_CoreFreeParam(void *param, void *work) {
-    BrCoreParam *coreParam = param;
+static void BattleRecorderMain_CoreFreeParam(void *param, void *work) {
+    BattleRecorderCoreParam *coreParam = param;
 
     switch (coreParam->result) {
-    case BR_CORE_RESULT_EXIT:
+    case BATTLE_RECORDER_CORE_RESULT_EXIT:
         break;
-    case BR_CORE_RESULT_PLAY_VIDEO:
-        BrMainProcSys_SetNext(work, BR_MAIN_PROCID_BATTLE);
+    case BATTLE_RECORDER_CORE_RESULT_PLAY_VIDEO:
+        BattleRecorderMainProcSystem_SetNext(work, BATTLE_RECORDER_MAIN_PROCID_BATTLE);
         break;
     }
     GFL_HeapFree(coreParam);
 }
 
-static void *BrMain_BattleCreateParam(HeapID heapId, void *work, u32 preID) {
-    BrMainWork *wk = work;
+static void *BattleRecorderMain_BattleCreateParam(HeapID heapId, void *work, u32 preID) {
+    BattleRecorderMainWork *wk = work;
     BtlSetup *setup = BtlSetup_Create(heapId);
 
     BtlSetup_InitForRecord(setup, wk->param->gameData, heapId);
@@ -242,32 +245,32 @@ static void *BrMain_BattleCreateParam(HeapID heapId, void *work, u32 preID) {
     BattleRec_UnloadToolOverlay();
     GFL_SndBGMSetPaused(TRUE);
     GFL_SndBGMPush();
-    BrMain_CheckBgm(&setup->fieldSituation.bgm, &setup->fieldSituation.winBgm);
+    BattleRecorderMain_CheckBgm(&setup->fieldSituation.bgm, &setup->fieldSituation.winBgm);
     GFL_SndBGMPlay(setup->fieldSituation.bgm, 0xffff);
     return setup;
 }
 
-static void BrMain_BattleFreeParam(void *param, void *work) {
+static void BattleRecorderMain_BattleFreeParam(void *param, void *work) {
     BtlSetup *setup = param;
-    BrMainWork *wk = work;
+    BattleRecorderMainWork *wk = work;
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(wk->param->gameData);
 
     GFL_SndBGMPop();
     GFL_SndBGMSetPaused(FALSE);
     GFL_SndBGMFadeIn(30);
-    if (wk->param->mode == BR_MODE_BROWSE) {
+    if (wk->param->mode == BATTLE_RECORDER_MODE_BROWSE) {
         FieldSnd_SetPlayerVolumeFade(fieldSound, 64, 0);
     }
     wk->data.recReadComplete = setup->recReadComplete;
     GFL_HeapFree(setup->playerInfo[0]);
     BtlSetup_FreeForRecord(setup);
     BtlSetup_Free(setup);
-    BrMainProcSys_SetNext(work, BR_MAIN_PROCID_CORE);
+    BattleRecorderMainProcSystem_SetNext(work, BATTLE_RECORDER_MAIN_PROCID_CORE);
 }
 
 // A battle video plays with the music of a link battle: any other battle music becomes the Wi-Fi trainer battle's,
 // and any other victory music the second one
-static void BrMain_CheckBgm(u16 *bgm, u16 *winBgm) {
+static void BattleRecorderMain_CheckBgm(u16 *bgm, u16 *winBgm) {
     u16 win = *winBgm;
 
     switch (*bgm) {

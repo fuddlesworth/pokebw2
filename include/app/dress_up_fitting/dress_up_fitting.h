@@ -10,11 +10,11 @@
 #include "musical/musical_dress_up_system.h"
 
 // The dressing room's work, whose layout only dup_fitting.c needs
-typedef struct DupFittingWork DupFittingWork;
+typedef struct DressUpFittingWork DressUpFittingWork;
 
-DupFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId);
-void DupFitting_Free(DupFittingWork *work);
+DressUpFittingWork *DupFitting_Create(MusicalDressUpParam *param, HeapID heapId);
+void DupFitting_Free(DressUpFittingWork *work);
 // Runs a frame, and returns 2 once the player is done, else 0
-u32 DupFitting_Main(DupFittingWork *work);
+u32 DupFitting_Main(DressUpFittingWork *work);
 
 #endif // POKEBW2_APP_DRESS_UP_FITTING_DRESS_UP_FITTING_H

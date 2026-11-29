@@ -1,4 +1,4 @@
-// The ROM names this file codein_param.c.
+// The ROM names this file codeInput_param.c.
 #include "system/player/player_code_input_param.h"
 #include "types.h"
 #include "gfl/heap/heap.h"

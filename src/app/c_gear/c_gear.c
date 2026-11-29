@@ -58,10 +58,10 @@
 // The five panels, and the background as a sixth
 #define PANEL_COUNT 5
 #define SKIN_COUNT 5
-#define MARKER_POS_COUNT 42
+#define MARKER_POSITION_COUNT 42
 #define BEACON_COUNT 10
-// What CGearSw_FindMarkerPos returns if no place is near
-#define MARKER_POS_NONE 0xff
+// What CGearSw_FindMarkerPosition returns if no place is near
+#define MARKER_POSITION_NONE 0xff
 // The wireless lamp's cycle step that shows a new beacon
 #define WIRELESS_CYCLE_BEACON 2
 
@@ -79,13 +79,13 @@ enum {
     LAMP_PATTERN_LIGHT,
 };
 
-// The steps of the effects that play on the touch screen, which effectSeq counts
+// The steps of the effects that play on the touch screen, which effectSequence counts
 enum {
     EFFECT_STEP_START,
     EFFECT_STEP_WAIT,
 };
 
-// The steps of the panels' appearing, which panelSeq counts
+// The steps of the panels' appearing, which panelSequence counts
 enum {
     FLASH_STEP_HIDE,
     FLASH_STEP_START,
@@ -115,8 +115,8 @@ enum {
 enum {
     ACTION_NONE,
     ACTION_IRC,
-    ACTION_TVT = 5,
-    ACTION_GSYNC,
+    ACTION_XTRANSCEIVER = 5,
+    ACTION_GAME_SYNC,
     ACTION_LOG,
     ACTION_RADAR = 11,
     ACTION_HELP,
@@ -205,10 +205,10 @@ typedef struct {
     TCBManager *tcbMgr;
 } CGearSwFlash;
 
-typedef void (*CGearSwStateFunc)(CGearSw *work);
+typedef void (*CGearSwStateFunction)(CGearSw *work);
 
 struct CGearSw {
-    CGearSwStateFunc state;
+    CGearSwStateFunction state;
     u32 unk004;
     u16 heapId;
     FieldSubscreen *subscreen;
@@ -233,7 +233,7 @@ struct CGearSw {
     TCBManager *tcbMgr;
     TCB *vblankTcb;
     TCBEx *noticeTask;
-    void *tcbMgrBuffer;
+    void *tcbManagerBuffer;
     PaletteFade *fade;
     // The panels still appearing
     u32 panelTasks;
@@ -264,13 +264,13 @@ struct CGearSw {
     u8 touchX;
     u8 touchY;
     u8 active;
-    u8 panelSeq;
-    u8 effectSeq;
+    u8 panelSequence;
+    u8 effectSequence;
     u8 wakeWait;
     u8 editing;
     u8 dragging;
     u8 skin;
-    u8 markerPos[MARKER_COUNT];
+    u8 markerPosition[MARKER_COUNT];
     u8 panels[PANEL_COUNT + 1];
     u8 gender;
     // Whether the game shows other players' beacons
@@ -337,11 +337,11 @@ typedef struct {
     u8 x;
     u8 y;
     u8 panel;
-} CGearSwMarkerPos;
+} CGearSwMarkerPosition;
 
-static void CGearSw_SetState(CGearSw *work, CGearSwStateFunc state);
+static void CGearSw_SetState(CGearSw *work, CGearSwStateFunction state);
 static BOOL CGearSw_IsIdle(CGearSw *work);
-static void CGearSw_SetStateDebug(CGearSw *work, CGearSwStateFunc state, int line);
+static void CGearSw_SetStateDebug(CGearSw *work, CGearSwStateFunction state, int line);
 static void CGearSw_AddTouchEffect(CGearSw *work, int x, int y);
 static CGearSwTouchEffect *CGearSw_GetFreeTouchEffect(CGearSw *work);
 static BOOL CGearSw_UpdateTouchEffect(CGearSw *work);
@@ -374,7 +374,7 @@ static void CGearSw_SetDark(CGearSw *work, BOOL dark);
 static void CGearSw_ShowAlert(CGearSw *work, BOOL alert);
 static void CGearSw_StopFade(CGearSw *work);
 static void CGearSw_LoadBG(CGearSw *work, int gender, int skin, BOOL palettes);
-static void CGearSw_LoadObjRes(CGearSw *work, int gender);
+static void CGearSw_LoadObjResource(CGearSw *work, int gender);
 static void CGearSw_LoadSkinChars(CGearSw *work);
 static void CGearSw_InitBG(CGearSw *work);
 static void CGearSw_SetSkinBlend(CGearSw *work);
@@ -385,10 +385,10 @@ static void CGearSw_UpdateTouch(CGearSw *work);
 static void CGearSw_SetEditing(CGearSw *work, BOOL editing);
 static CellActor *CGearSw_AddActor(CGearSw *work, s16 x, s16 y, u8 anim, u8 bgPriority, u8 priority, u8 res);
 static void CGearSw_SetMarkerMode(CGearSw *work, int marker, int mode);
-static void CGearSw_GetMarkerPos(CGearSw *work, int marker, ClActorPos *pos);
-static void CGearSw_SetMarkerPos(CGearSw *work, int marker, s16 x, s16 y);
+static void CGearSw_GetMarkerPosition(CGearSw *work, int marker, ClActorPos *pos);
+static void CGearSw_SetMarkerPosition(CGearSw *work, int marker, s16 x, s16 y);
 static void CGearSw_SetMarkerVisible(CGearSw *work, int marker, BOOL visible);
-static void CGearSw_SetActorPos(CellActor *actor, s16 x, s16 y);
+static void CGearSw_SetActorPosition(CellActor *actor, s16 x, s16 y);
 static void CGearSw_SetActorAnim(CellActor *actor, u32 anim);
 static void CGearSw_AddActors(CGearSw *work);
 static void CGearSw_SetActorsVisible(CGearSw *work, BOOL visible);
@@ -415,7 +415,7 @@ static void CGearSw_PlaceMarker(CGearSw *work, int marker, int pos);
 static void CGearSw_PlaceMarkers(CGearSw *work);
 static fx32 CGearSw_GetDistance(int x1, int y1, int x2, int y2);
 static BOOL CGearSw_IsMarkerNear(CGearSw *work, int marker, int x, int y);
-static u32 CGearSw_FindMarkerPos(CGearSw *work, int marker, u8 x, u8 y);
+static u32 CGearSw_FindMarkerPosition(CGearSw *work, int marker, u8 x, u8 y);
 static void CGearSw_SetDragging(CGearSw *work, int marker, BOOL dragging);
 static void CGearSw_InitGraphics(CGearSw *work, BOOL startup);
 static void CGearSw_FreeObjects(CGearSw *work);
@@ -514,12 +514,12 @@ static const TouchRect sColorButtonRects[] = {
 };
 
 // What touching each marker starts
-static const u8 sMarkerActions[MARKER_COUNT] = { ACTION_IRC, ACTION_TVT, ACTION_GSYNC };
+static const u8 sMarkerActions[MARKER_COUNT] = { ACTION_IRC, ACTION_XTRANSCEIVER, ACTION_GAME_SYNC };
 
-static void CGearSw_SetState(CGearSw *work, CGearSwStateFunc state) {
+static void CGearSw_SetState(CGearSw *work, CGearSwStateFunction state) {
     work->state = state;
     work->wakeWait = 0;
-    work->panelSeq = 0;
+    work->panelSequence = 0;
 }
 
 static BOOL CGearSw_IsIdle(CGearSw *work) {
@@ -530,7 +530,7 @@ static BOOL CGearSw_IsIdle(CGearSw *work) {
 }
 
 // The line is the caller's, which a debug build would print
-static void CGearSw_SetStateDebug(CGearSw *work, CGearSwStateFunc state, int line) {
+static void CGearSw_SetStateDebug(CGearSw *work, CGearSwStateFunction state, int line) {
     CGearSw_SetState(work, state);
 }
 
@@ -541,7 +541,7 @@ static void CGearSw_AddTouchEffect(CGearSw *work, int x, int y) {
     effect->y = y;
     if (effect->actor != NULL) {
         CGearSw_SetActorAnim(effect->actor, work->marker + 28);
-        CGearSw_SetActorPos(effect->actor, x, y);
+        CGearSw_SetActorPosition(effect->actor, x, y);
     } else {
         effect->actor = CGearSw_AddActor(work, x, y, work->marker + 28, 2, 3, 0);
         ClActor_SetVisible(effect->actor, TRUE);
@@ -575,17 +575,17 @@ static CGearSwTouchEffect *CGearSw_GetFreeTouchEffect(CGearSw *work) {
 }
 
 static BOOL CGearSw_UpdateTouchEffect(CGearSw *work) {
-    switch (work->effectSeq) {
+    switch (work->effectSequence) {
     case EFFECT_STEP_START:
-        CGearSw_SetActorPos(work->actors[ACTOR_TOUCH], work->touchX, work->touchY);
+        CGearSw_SetActorPosition(work->actors[ACTOR_TOUCH], work->touchX, work->touchY);
         CGearSw_SetActorAnim(work->actors[ACTOR_TOUCH], work->marker + 28);
         ClActor_SetVisible(work->actors[ACTOR_TOUCH], TRUE);
-        work->effectSeq++;
+        work->effectSequence++;
         break;
     case EFFECT_STEP_WAIT:
         if (!ClActor_IsAnimActive(work->actors[ACTOR_TOUCH])) {
             ClActor_SetVisible(work->actors[ACTOR_TOUCH], FALSE);
-            work->effectSeq = EFFECT_STEP_START;
+            work->effectSequence = EFFECT_STEP_START;
             return TRUE;
         }
         break;
@@ -1056,7 +1056,7 @@ static void CGearSw_LoadBG(CGearSw *work, int gender, int skin, BOOL palettes) {
     loadBGScrToVramByFileNoReserveNegAlign(work->arc, 12, 7, 0, 0x800, FALSE, HEAPID_TAIL(HEAPID_FIELD_MENU));
 }
 
-static void CGearSw_LoadObjRes(CGearSw *work, int gender) {
+static void CGearSw_LoadObjResource(CGearSw *work, int gender) {
     NNSG2dPaletteData *palette;
     void *file;
 
@@ -1203,7 +1203,7 @@ static int CGearSw_GetTouchedButton(CGearSw *work) {
     for (i = 0; i < MARKER_COUNT; i++) {
         TouchRect *rect = &rects[i];
 
-        CGearSw_GetMarkerPos(work, i, &pos);
+        CGearSw_GetMarkerPosition(work, i, &pos);
         rect->top = TOUCH_RECT_CIRCLE;
         rect->bottom = pos.x;
         rect->left = pos.y;
@@ -1236,18 +1236,18 @@ static void CGearSw_DragMarker(CGearSw *work) {
     u32 y;
 
     if (!GFL_HIDGetTouchHeldPoint(&x, &y)) {
-        u32 pos = CGearSw_FindMarkerPos(work, work->marker, work->touchX, work->touchY);
+        u32 pos = CGearSw_FindMarkerPosition(work, work->marker, work->touchX, work->touchY);
 
-        if (pos != MARKER_POS_NONE) {
-            work->markerPos[work->marker] = pos;
+        if (pos != MARKER_POSITION_NONE) {
+            work->markerPosition[work->marker] = pos;
             CGearSettings_SetColor(work->settings, work->marker, pos);
         }
-        CGearSw_PlaceMarker(work, work->marker, work->markerPos[work->marker]);
+        CGearSw_PlaceMarker(work, work->marker, work->markerPosition[work->marker]);
         CGearSw_SetDragging(work, work->marker, FALSE);
     } else {
         work->touchX = x;
         work->touchY = y;
-        CGearSw_SetMarkerPos(work, work->marker, x, y);
+        CGearSw_SetMarkerPosition(work, work->marker, x, y);
     }
 }
 
@@ -1277,7 +1277,7 @@ static void CGearSw_UpdateTouch(CGearSw *work) {
     case TOUCH_MARKER:
     case TOUCH_MARKER + 1:
     case TOUCH_MARKER + 2:
-        CGearSw_GetMarkerPos(work, touched, &pos);
+        CGearSw_GetMarkerPosition(work, touched, &pos);
         work->touchX = pos.x;
         work->touchY = pos.y;
         work->marker = touched;
@@ -1363,7 +1363,7 @@ static const CGearSwActorData sActorData[ACTOR_COUNT - ACTOR_CLOCK] = {
 
 // clang-format on
 
-static const CGearSwMarkerPos sMarkerPositions[MARKER_POS_COUNT] = {
+static const CGearSwMarkerPosition sMarkerPositions[MARKER_POSITION_COUNT] = {
     { 16, 96, 4 },   { 40, 96, 3 },   { 60, 96, 2 },   { 196, 96, 2 },  { 216, 96, 3 },  { 240, 96, 4 },
     { 128, 64, 0 },  { 128, 128, 0 }, { 128, 144, 1 }, { 128, 164, 2 }, { 128, 184, 3 }, { 52, 52, 3 },
     { 68, 60, 2 },   { 88, 72, 1 },   { 168, 120, 1 }, { 188, 132, 2 }, { 204, 140, 3 }, { 52, 140, 3 },
@@ -1426,15 +1426,15 @@ static void CGearSw_SetMarkerMode(CGearSw *work, int marker, int mode) {
     }
 }
 
-static void CGearSw_GetMarkerPos(CGearSw *work, int marker, ClActorPos *pos) {
+static void CGearSw_GetMarkerPosition(CGearSw *work, int marker, ClActorPos *pos) {
     ClActor_GetSurfacePos(work->actors[ACTOR_MARKER + marker * 2], pos, 0);
 }
 
-static void CGearSw_SetMarkerPos(CGearSw *work, int marker, s16 x, s16 y) {
+static void CGearSw_SetMarkerPosition(CGearSw *work, int marker, s16 x, s16 y) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        CGearSw_SetActorPos(work->actors[ACTOR_MARKER + marker * 2 + i], x, y);
+        CGearSw_SetActorPosition(work->actors[ACTOR_MARKER + marker * 2 + i], x, y);
     }
 }
 
@@ -1446,7 +1446,7 @@ static void CGearSw_SetMarkerVisible(CGearSw *work, int marker, BOOL visible) {
     }
 }
 
-static void CGearSw_SetActorPos(CellActor *actor, s16 x, s16 y) {
+static void CGearSw_SetActorPosition(CellActor *actor, s16 x, s16 y) {
     ClActorPos pos;
 
     pos.x = x;
@@ -1528,10 +1528,10 @@ static void CGearSw_ShowPanels(CGearSw *work) {
 static BOOL CGearSw_FlashPanels(CGearSw *work) {
     int i;
 
-    switch (work->panelSeq) {
+    switch (work->panelSequence) {
     case FLASH_STEP_HIDE:
         CGearSw_HidePanels(work);
-        work->panelSeq++;
+        work->panelSequence++;
         break;
     case FLASH_STEP_START:
         if (CGearSw_IsScreenShown(work)) {
@@ -1539,7 +1539,7 @@ static BOOL CGearSw_FlashPanels(CGearSw *work) {
             for (i = 0; i < PANEL_COUNT; i++) {
                 CGearSw_AddPanelTask(work, FALSE, i, work->panels[i], i * 3, &work->panelTasks);
             }
-            work->panelSeq++;
+            work->panelSequence++;
         }
         break;
     case FLASH_STEP_WAIT:
@@ -1555,13 +1555,13 @@ static BOOL CGearSw_FlashPanels(CGearSw *work) {
 static BOOL CGearSw_OpenPanels(CGearSw *work) {
     int i;
 
-    switch (work->panelSeq) {
+    switch (work->panelSequence) {
     case OPEN_STEP_START:
         work->panelTasks = 0;
         for (i = PANEL_COUNT - 1; i >= 0; i--) {
             CGearSw_AddPanelTask(work, TRUE, i, work->panels[i], (PANEL_COUNT - 1 - i) * 3, &work->panelTasks);
         }
-        work->panelSeq++;
+        work->panelSequence++;
         break;
     case OPEN_STEP_WAIT:
         if (work->panelTasks == 0) {
@@ -1855,15 +1855,15 @@ static void CGearSw_BlendPanels(CGearSw *work) {
 }
 
 static u8 CGearSw_GetMarkerPanel(CGearSw *work, int marker) {
-    return sMarkerPositions[work->markerPos[marker]].panel;
+    return sMarkerPositions[work->markerPosition[marker]].panel;
 }
 
 static void CGearSw_PlaceMarker(CGearSw *work, int marker, int pos) {
-    const CGearSwMarkerPos *data;
+    const CGearSwMarkerPosition *data;
 
-    work->markerPos[marker] = pos;
+    work->markerPosition[marker] = pos;
     data = &sMarkerPositions[pos];
-    CGearSw_SetMarkerPos(work, marker, data->x, data->y);
+    CGearSw_SetMarkerPosition(work, marker, data->x, data->y);
     CGearSw_LoadMarkerColors(work, marker, work->panels[data->panel]);
 }
 
@@ -1871,8 +1871,8 @@ static void CGearSw_PlaceMarkers(CGearSw *work) {
     int i;
 
     for (i = 0; i < MARKER_COUNT; i++) {
-        work->markerPos[i] = CGearSettings_GetColor(work->settings, i);
-        CGearSw_PlaceMarker(work, i, work->markerPos[i]);
+        work->markerPosition[i] = CGearSettings_GetColor(work->settings, i);
+        CGearSw_PlaceMarker(work, i, work->markerPosition[i]);
     }
 }
 
@@ -1898,7 +1898,7 @@ static BOOL CGearSw_IsMarkerNear(CGearSw *work, int marker, int x, int y) {
         if (i == marker) {
             continue;
         }
-        CGearSw_GetMarkerPos(work, i, &pos);
+        CGearSw_GetMarkerPosition(work, i, &pos);
         if (CGearSw_GetDistance(pos.x, pos.y, x, y) <= FX32_CONST(40)) {
             return TRUE;
         }
@@ -1906,14 +1906,14 @@ static BOOL CGearSw_IsMarkerNear(CGearSw *work, int marker, int x, int y) {
     return FALSE;
 }
 
-// The free place nearest to a point, or MARKER_POS_NONE if none is near
-static u32 CGearSw_FindMarkerPos(CGearSw *work, int marker, u8 x, u8 y) {
+// The free place nearest to a point, or MARKER_POSITION_NONE if none is near
+static u32 CGearSw_FindMarkerPosition(CGearSw *work, int marker, u8 x, u8 y) {
     fx32 nearestDistance = 0x7fffffff;
     int nearest;
     u32 i;
 
-    for (i = 0; i < MARKER_POS_COUNT; i++) {
-        const CGearSwMarkerPos *pos = &sMarkerPositions[i];
+    for (i = 0; i < MARKER_POSITION_COUNT; i++) {
+        const CGearSwMarkerPosition *pos = &sMarkerPositions[i];
 
         if (!CGearSw_IsMarkerNear(work, marker, pos->x, pos->y)) {
             fx32 distance = CGearSw_GetDistance(pos->x, pos->y, x, y);
@@ -1925,7 +1925,7 @@ static u32 CGearSw_FindMarkerPos(CGearSw *work, int marker, u8 x, u8 y) {
         }
     }
     if (nearestDistance > FX32_CONST(32)) {
-        return MARKER_POS_NONE;
+        return MARKER_POSITION_NONE;
     }
     return (u8)nearest;
 }
@@ -1962,7 +1962,7 @@ static void CGearSw_InitGraphics(CGearSw *work, BOOL startup) {
     ClActUnit_SetRenderer(work->unit, work->renderer);
     ClActUnit_SetVisibleAnimOnly(work->unit, TRUE);
     CGearSw_LoadBG(work, work->gender, work->skin, TRUE);
-    CGearSw_LoadObjRes(work, work->gender);
+    CGearSw_LoadObjResource(work, work->gender);
     CGearSw_AddActors(work);
     if (startup) {
         CGearSw_SetActorsVisible(work, FALSE);
@@ -2186,8 +2186,8 @@ static void CGearSw_Init(CGearSw *work, CGearSettings *settings, FieldSubscreen 
     work->action = ACTION_NONE;
     work->arc = GFL_ArcSysCreateFileHandle(ARCID_C_GEAR, work->heapId);
     work->tcbExMgr = GFL_TCBExMgrCreate(work->heapId, work->heapId, 16, 0x80);
-    work->tcbMgrBuffer = GFL_HeapAllocate(work->heapId, GFL_TCBMgrCalcAllocSize(4), TRUE, "c_gear_sw.c", 4088);
-    work->tcbMgr = GFL_TCBMgrCreate(4, work->tcbMgrBuffer);
+    work->tcbManagerBuffer = GFL_HeapAllocate(work->heapId, GFL_TCBMgrCalcAllocSize(4), TRUE, "c_gear_sw.c", 4088);
+    work->tcbMgr = GFL_TCBMgrCreate(4, work->tcbManagerBuffer);
     if (startup) {
         CGearSw_SetStateDebug(work, CGearSw_StateFlash, 4092);
     } else {
@@ -2244,13 +2244,13 @@ static void CGearSw_Exit(CGearSw *work) {
     GFL_NetSetIconScreen(FALSE, work->heapId);
     GFL_TCBRemove(work->vblankTcb);
     GFL_TCBMgrDelete(work->tcbMgr);
-    GFL_HeapFree(work->tcbMgrBuffer);
+    GFL_HeapFree(work->tcbManagerBuffer);
     GFL_TCBExMgrFreeTasks(work->tcbExMgr);
     GFL_TCBExMgrFree(work->tcbExMgr);
     PaletteFade_FreeBuffer(work->fade, PALFADE_BUFFER_SUB_OBJ);
     PaletteFade_FreeBuffer(work->fade, PALFADE_BUFFER_SUB_BG);
     PaletteFade_Free(work->fade);
-    if (work->action != ACTION_TVT) {
+    if (work->action != ACTION_XTRANSCEIVER) {
         FieldSnd_StopRingtone(GameData_GetFieldSoundSystem(work->gameData));
     }
     GFL_ArcToolFree(work->arc);
@@ -2353,7 +2353,7 @@ GameEvent *CGearSw_CheckEvent(CGearSw *work, BOOL enabled, FieldSubscreen *subsc
     }
     switch (work->touchAction) {
     case ACTION_IRC:
-    case ACTION_GSYNC:
+    case ACTION_GAME_SYNC:
         if (!CGearSw_IsCalled(work)) {
             GFL_SndSEPlay(SEQ_SE_DECIDE3);
             event = CGearSw_CreateEvent(work, work->touchAction);
@@ -2364,7 +2364,7 @@ GameEvent *CGearSw_CheckEvent(CGearSw *work, BOOL enabled, FieldSubscreen *subsc
             CGearSw_SetStateDebug(work, CGearSw_StateRefused, 4425);
         }
         break;
-    case ACTION_TVT:
+    case ACTION_XTRANSCEIVER:
         GFL_SndSEPlay(SEQ_SE_DECIDE3);
         event = CGearSw_CreateEvent(work, work->touchAction);
         break;
@@ -2395,7 +2395,7 @@ BOOL CGearSw_IsStartingTvt(CGearSw *work) {
     if (work == NULL) {
         return FALSE;
     }
-    if (work->action == ACTION_TVT) {
+    if (work->action == ACTION_XTRANSCEIVER) {
         return TRUE;
     }
     return FALSE;
@@ -2409,18 +2409,18 @@ void CGearSw_StopRinging(CGearSw *work) {
 }
 
 static BOOL CGearSw_UpdateButtonAnim(CGearSw *work) {
-    switch (work->effectSeq) {
+    switch (work->effectSequence) {
     case EFFECT_STEP_START:
         CGearSw_SetActorAnim(work->actors[work->buttonActor], work->buttonAnim);
         ClActor_SetAutoAnim(work->actors[work->buttonActor], TRUE);
         ClActor_SetAutoAnim(work->actors[work->buttonActor + 1], TRUE);
-        work->effectSeq++;
+        work->effectSequence++;
         break;
     case EFFECT_STEP_WAIT:
         ClActor_SetAutoAnim(work->actors[work->buttonActor], TRUE);
         ClActor_SetAutoAnim(work->actors[work->buttonActor + 1], TRUE);
         if (!ClActor_IsAnimActive(work->actors[work->buttonActor])) {
-            work->effectSeq = EFFECT_STEP_START;
+            work->effectSequence = EFFECT_STEP_START;
             return TRUE;
         }
         break;
@@ -2431,16 +2431,16 @@ static BOOL CGearSw_UpdateButtonAnim(CGearSw *work) {
 }
 
 static BOOL CGearSw_UpdateButtonFlash(CGearSw *work) {
-    switch (work->effectSeq) {
+    switch (work->effectSequence) {
     case EFFECT_STEP_START:
         if (work->buttonActor == ACTOR_EDIT) {
             CGearSwFlash_Start(&work->flash, 1 << 5);
         }
-        work->effectSeq++;
+        work->effectSequence++;
         break;
     case EFFECT_STEP_WAIT:
         if (CGearSwFlash_Update(&work->flash)) {
-            work->effectSeq = EFFECT_STEP_START;
+            work->effectSequence = EFFECT_STEP_START;
             return TRUE;
         }
         break;
@@ -2562,12 +2562,12 @@ static GameEvent *CGearSw_CreateEvent(CGearSw *work, u32 action) {
     CGearSwEvent *data = GameEvent_GetData(event);
 
     data->work = work;
-    work->effectSeq = 0;
+    work->effectSequence = 0;
     data->action = action;
     switch (action) {
     case ACTION_IRC:
-    case ACTION_TVT:
-    case ACTION_GSYNC:
+    case ACTION_XTRANSCEIVER:
+    case ACTION_GAME_SYNC:
         work->effect = EFFECT_TOUCH;
         CGearSw_ClearUnk2b9(data->work);
         break;
@@ -2620,13 +2620,13 @@ static GameEventReturnCode CGearSw_EventMain(GameEvent *event, u32 *state, void 
         return 0;
     }
     switch (eventData->action) {
-    case ACTION_GSYNC:
+    case ACTION_GAME_SYNC:
         next = GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_ID(0), EventGameSync_CreateFromArgs, field);
         break;
     case ACTION_IRC:
         next = CallIRC(work->gsys, field, NULL, TRUE);
         break;
-    case ACTION_TVT:
+    case ACTION_XTRANSCEIVER:
         next = GameEvent_CreateOverlayDelegate(work->gsys, OVERLAY_ID(17), EventCommTvt_Create, NULL);
         break;
     case ACTION_RADAR:

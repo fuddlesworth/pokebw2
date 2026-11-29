@@ -123,26 +123,26 @@ enum {
 
 enum {
     SEQ_INIT,
-    SEQ_FADE_IN,
-    SEQ_WELCOME,
-    SEQ_MENU_MESSAGE,
-    SEQ_MENU,
-    SEQ_REGISTER_MESSAGE,
-    SEQ_REGISTER_CONFIRM,
-    SEQ_COUNTRY_LIST,
-    SEQ_COUNTRY_MESSAGE,
-    SEQ_COUNTRY_SELECT,
-    SEQ_REGION_LIST,
-    SEQ_REGION_MESSAGE,
-    SEQ_REGION_SELECT,
-    SEQ_PLACE_SHOW,
-    SEQ_PLACE_MESSAGE,
-    SEQ_PLACE_CONFIRM,
-    SEQ_EARTH_INIT,
-    SEQ_EARTH,
-    SEQ_EARTH_ZOOM,
-    SEQ_EARTH_QUIT,
-    SEQ_FADE_OUT,
+    SEQUENCE_FADE_IN,
+    SEQUENCE_WELCOME,
+    SEQUENCE_MENU_MESSAGE,
+    SEQUENCE_MENU,
+    SEQUENCE_REGISTER_MESSAGE,
+    SEQUENCE_REGISTER_CONFIRM,
+    SEQUENCE_COUNTRY_LIST,
+    SEQUENCE_COUNTRY_MESSAGE,
+    SEQUENCE_COUNTRY_SELECT,
+    SEQUENCE_REGION_LIST,
+    SEQUENCE_REGION_MESSAGE,
+    SEQUENCE_REGION_SELECT,
+    SEQUENCE_PLACE_SHOW,
+    SEQUENCE_PLACE_MESSAGE,
+    SEQUENCE_PLACE_CONFIRM,
+    SEQUENCE_EARTH_INIT,
+    SEQUENCE_EARTH,
+    SEQUENCE_EARTH_ZOOM,
+    SEQUENCE_EARTH_QUIT,
+    SEQUENCE_FADE_OUT,
     SEQ_END,
 };
 
@@ -208,7 +208,7 @@ typedef struct {
     int x;
     int y;
     int width;
-} GeonetButtonPos;
+} GeonetButtonPosition;
 
 typedef struct {
     int x;
@@ -228,7 +228,7 @@ typedef struct {
     BmpMenuList *list;
     ListMenuOption *options;
     BmpMenu *yesNo;
-    AppTaskMenuRes *buttonRes;
+    AppTaskMenuRes *buttonResource;
     AppTaskMenuWin *buttons[BUTTON_COUNT];
     StrBuf *buttonText[BUTTON_COUNT];
     Font *font;
@@ -258,15 +258,15 @@ typedef struct {
     // The keys that the touch screen stands for
     int touchKeys;
     int touchState;
-    int touchPrevX;
-    int touchPrevY;
+    int touchPreviousX;
+    int touchPreviousY;
     int touchMoveX;
     int touchMoveY;
     int tapTimer;
     int myCountry;
     int myRegion;
-    int selCountry;
-    int selRegion;
+    int selectCountry;
+    int selectRegion;
     int foreignRegionMet;
     // Whether the window shows the place at the middle of the screen
     int infoMode;
@@ -278,7 +278,7 @@ typedef struct {
     u32 touchY;
     G3DCamera *camera;
     G3DLight *light;
-    G3DResource *earthRes;
+    G3DResource *earthResource;
     G3DResource *markRes[MARK_COUNT];
     G3DModel *earthModel;
     G3DModel *markModels[MARK_COUNT];
@@ -300,7 +300,8 @@ static void Geonet_AddPlace(GeonetWork *work, int index, s16 x, s16 y, u16 count
 static void Geonet_MarkOwnPlace(GeonetWork *work);
 static u32 Geonet_GetSubdividedIndex(u32 country);
 static void Geonet_ReadTouch(GeonetWork *work);
-static void Geonet_GetTouchMove(GeonetWork *work, int prevX, int prevY, int *keysX, int *moveX, int *keysY, int *moveY);
+static void Geonet_GetTouchMove(GeonetWork *work, int previousX, int previousY, int *keysX, int *moveX, int *keysY,
+                                int *moveY);
 static BmpWin *Geonet_CreateWindow(const GeonetWindowSetup *setup, int show);
 static void Geonet_LoadBG(GeonetWork *work, ArcTool *arc);
 static void Geonet_InitButtons(GeonetWork *work);
@@ -352,7 +353,7 @@ static const LightSetup sGeonetLights[] = {
 
 static const LightSetupList sGeonetLightList = { sGeonetLights, NELEMS(sGeonetLights) };
 
-static const VecFx32 sGeonetCameraPos = { 0, 0, CAMERA_DISTANCE_FAR };
+static const VecFx32 sGeonetCameraPosition = { 0, 0, CAMERA_DISTANCE_FAR };
 static const VecFx32 sGeonetCameraTarget = { 0, 0, 0 };
 
 // The View and Quit buttons
@@ -394,7 +395,7 @@ static const GeonetMenuItem sGeonetMenuItems[] = {
 
 // clang-format on
 
-static const GeonetButtonPos sGeonetButtonPos[BUTTON_COUNT] = {
+static const GeonetButtonPosition sGeonetButtonPosition[BUTTON_COUNT] = {
     { 0, 21, 9 },
     { 23, 21, 9 },
 };
@@ -537,30 +538,30 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         GFL_BGSysSetBGEnabled(2, TRUE);
         GFL_BGSysSetBGEnabled(7, TRUE);
         GFL_BGSysSetBGEnabled(3, TRUE);
-        *state = SEQ_FADE_IN;
+        *state = SEQUENCE_FADE_IN;
         break;
     }
-    case SEQ_FADE_IN:
+    case SEQUENCE_FADE_IN:
         if (GFL_WipeIsFinished() == TRUE) {
-            *state = SEQ_WELCOME;
+            *state = SEQUENCE_WELCOME;
         }
         break;
-    case SEQ_WELCOME:
+    case SEQUENCE_WELCOME:
         if (Geonet_PrintMessage(work, Geonet_Text_WelcomeGeonetHighTech, TRUE) == TRUE) {
             if (work->myCountry == COUNTRY_NONE) {
-                *state = SEQ_MENU_MESSAGE;
+                *state = SEQUENCE_MENU_MESSAGE;
             } else {
-                *state = SEQ_EARTH_INIT;
+                *state = SEQUENCE_EARTH_INIT;
             }
         }
         break;
-    case SEQ_MENU_MESSAGE:
+    case SEQUENCE_MENU_MESSAGE:
         if (Geonet_PrintMessage(work, Geonet_Text_WhatWouldLike, TRUE) == TRUE) {
             Geonet_CreateMenu(work, &sGeonetMenuWindow, &sGeonetMenuHeader, sGeonetMenuItems);
-            *state = SEQ_MENU;
+            *state = SEQUENCE_MENU;
         }
         break;
-    case SEQ_MENU:
+    case SEQUENCE_MENU:
         if (PrintQueue_IsEmpty(work->queue)) {
             u32 choice = BmpMenuList_Update(work->list);
 
@@ -569,55 +570,55 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                 switch (choice) {
                 default:
                 case MENU_SEE_LIST:
-                    *state = SEQ_EARTH_INIT;
+                    *state = SEQUENCE_EARTH_INIT;
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
                     break;
                 case MENU_REGISTER:
-                    *state = SEQ_REGISTER_MESSAGE;
+                    *state = SEQUENCE_REGISTER_MESSAGE;
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
                     break;
                 case MENU_CANCEL:
                 case BMPMENULIST_CANCEL:
-                    *state = SEQ_FADE_OUT;
+                    *state = SEQUENCE_FADE_OUT;
                     GFL_SndSEPlay(SEQ_SE_CANCEL1);
                     break;
                 }
             }
         }
         break;
-    case SEQ_REGISTER_MESSAGE:
+    case SEQUENCE_REGISTER_MESSAGE:
         if (Geonet_PrintMessage(work, Geonet_Text_CanRegisterLocationInformation, TRUE) == TRUE) {
             work->yesNo =
                 ShopUI_CreateConfirmDialog(&sGeonetYesNoSetup, FRAME_MENU_CHAR, FRAME_MENU_PALETTE, 0, work->heapId);
-            *state = SEQ_REGISTER_CONFIRM;
+            *state = SEQUENCE_REGISTER_CONFIRM;
         }
         break;
-    case SEQ_REGISTER_CONFIRM:
+    case SEQUENCE_REGISTER_CONFIRM:
         switch (ConfirmDialog_Update(work->yesNo)) {
         case CONFIRM_DIALOG_RESULT_YES:
             if (work->isJapan == TRUE) {
-                work->selCountry = Country_GetJapan();
-                *state = SEQ_REGION_LIST;
+                work->selectCountry = Country_GetJapan();
+                *state = SEQUENCE_REGION_LIST;
             } else {
-                *state = SEQ_COUNTRY_LIST;
+                *state = SEQUENCE_COUNTRY_LIST;
             }
             break;
         case BMPMENU_CANCEL:
-            *state = SEQ_MENU_MESSAGE;
+            *state = SEQUENCE_MENU_MESSAGE;
             break;
         }
         break;
-    case SEQ_COUNTRY_LIST:
-        work->selCountry = COUNTRY_NONE;
+    case SEQUENCE_COUNTRY_LIST:
+        work->selectCountry = COUNTRY_NONE;
         Geonet_CreateCountryList(work, &sGeonetListWindow, &sGeonetListHeader, TEXT_BANK_COUNTRY_NAMES);
-        *state = SEQ_COUNTRY_MESSAGE;
+        *state = SEQUENCE_COUNTRY_MESSAGE;
         break;
-    case SEQ_COUNTRY_MESSAGE:
+    case SEQUENCE_COUNTRY_MESSAGE:
         if (Geonet_PrintMessage(work, Geonet_Text_PleaseSelectLocationWhere, TRUE) == TRUE) {
-            *state = SEQ_COUNTRY_SELECT;
+            *state = SEQUENCE_COUNTRY_SELECT;
         }
         break;
-    case SEQ_COUNTRY_SELECT:
+    case SEQUENCE_COUNTRY_SELECT:
         if (PrintQueue_IsEmpty(work->queue)) {
             u32 choice = BmpMenuList_Update(work->list);
 
@@ -625,40 +626,40 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                 Geonet_FreeList(work);
                 switch (choice) {
                 default:
-                    work->selCountry = choice;
+                    work->selectCountry = choice;
                     if (Geonet_IsSubdivided(choice) == TRUE) {
-                        *state = SEQ_REGION_LIST;
+                        *state = SEQUENCE_REGION_LIST;
                     } else {
-                        work->selRegion = 0;
-                        *state = SEQ_PLACE_SHOW;
+                        work->selectRegion = 0;
+                        *state = SEQUENCE_PLACE_SHOW;
                     }
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
                     break;
                 case BMPMENULIST_CANCEL:
-                    *state = SEQ_MENU_MESSAGE;
+                    *state = SEQUENCE_MENU_MESSAGE;
                     GFL_SndSEPlay(SEQ_SE_CANCEL1);
                     break;
                 }
             }
         }
         break;
-    case SEQ_REGION_LIST: {
+    case SEQUENCE_REGION_LIST: {
         const u8 *order;
         u32 count;
 
-        work->selRegion = 0;
-        Country_GetRegionOrder(work->selCountry, &order, &count);
+        work->selectRegion = 0;
+        Country_GetRegionOrder(work->selectCountry, &order, &count);
         Geonet_CreateRegionList(work, &sGeonetListWindow, &sGeonetListHeader,
-                                fetchFileNumOfDividedCountry(work->selCountry), order, count);
-        *state = SEQ_REGION_MESSAGE;
+                                fetchFileNumOfDividedCountry(work->selectCountry), order, count);
+        *state = SEQUENCE_REGION_MESSAGE;
         break;
     }
-    case SEQ_REGION_MESSAGE:
+    case SEQUENCE_REGION_MESSAGE:
         if (Geonet_PrintMessage(work, Geonet_Text_PleaseSelectAreaWhere, TRUE) == TRUE) {
-            *state = SEQ_REGION_SELECT;
+            *state = SEQUENCE_REGION_SELECT;
         }
         break;
-    case SEQ_REGION_SELECT:
+    case SEQUENCE_REGION_SELECT:
         if (PrintQueue_IsEmpty(work->queue)) {
             u32 choice = BmpMenuList_Update(work->list);
 
@@ -666,50 +667,50 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                 Geonet_FreeList(work);
                 switch (choice) {
                 default:
-                    work->selRegion = choice;
-                    *state = SEQ_PLACE_SHOW;
+                    work->selectRegion = choice;
+                    *state = SEQUENCE_PLACE_SHOW;
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
                     break;
                 case BMPMENULIST_CANCEL:
                     GFL_SndSEPlay(SEQ_SE_CANCEL1);
                     if (work->isJapan == TRUE) {
-                        *state = SEQ_MENU_MESSAGE;
+                        *state = SEQUENCE_MENU_MESSAGE;
                     } else {
-                        *state = SEQ_COUNTRY_LIST;
+                        *state = SEQUENCE_COUNTRY_LIST;
                     }
                     break;
                 }
             }
         }
         break;
-    case SEQ_PLACE_SHOW:
-        Geonet_ShowSelectedPlace(work, work->selCountry, work->selRegion);
-        *state = SEQ_PLACE_MESSAGE;
+    case SEQUENCE_PLACE_SHOW:
+        Geonet_ShowSelectedPlace(work, work->selectCountry, work->selectRegion);
+        *state = SEQUENCE_PLACE_MESSAGE;
         break;
-    case SEQ_PLACE_MESSAGE:
+    case SEQUENCE_PLACE_MESSAGE:
         if (Geonet_PrintMessage(work, Geonet_Text_MayNotChangeLocation, TRUE) == TRUE) {
             work->yesNo =
                 ShopUI_CreateConfirmDialog(&sGeonetYesNoSetup, FRAME_MENU_CHAR, FRAME_MENU_PALETTE, 0, work->heapId);
-            *state = SEQ_PLACE_CONFIRM;
+            *state = SEQUENCE_PLACE_CONFIRM;
         }
         break;
-    case SEQ_PLACE_CONFIRM:
+    case SEQUENCE_PLACE_CONFIRM:
         switch (ConfirmDialog_Update(work->yesNo)) {
         case CONFIRM_DIALOG_RESULT_YES:
             Geonet_ClosePlaceWindow(work);
-            UnityTower_SetOwnRegion(work->survey, work->playerInfo, work->selCountry, work->selRegion);
-            GameBeaconSys_SetCountryRegion(work->selCountry, work->selRegion);
-            work->myCountry = work->selCountry;
-            work->myRegion = work->selRegion;
-            *state = SEQ_EARTH_INIT;
+            UnityTower_SetOwnRegion(work->survey, work->playerInfo, work->selectCountry, work->selectRegion);
+            GameBeaconSys_SetCountryRegion(work->selectCountry, work->selectRegion);
+            work->myCountry = work->selectCountry;
+            work->myRegion = work->selectRegion;
+            *state = SEQUENCE_EARTH_INIT;
             break;
         case BMPMENU_CANCEL:
             Geonet_ClosePlaceWindow(work);
-            *state = SEQ_MENU_MESSAGE;
+            *state = SEQUENCE_MENU_MESSAGE;
             break;
         }
         break;
-    case SEQ_EARTH_INIT:
+    case SEQUENCE_EARTH_INIT:
         if (work->isJapan == TRUE && work->foreignRegionMet == 0) {
             work->worldMode = FALSE;
         } else {
@@ -727,9 +728,9 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         Geonet_UpdateInfo(work);
         work->infoMode = FALSE;
         work->drawState = DRAW_EARTH;
-        *state = SEQ_EARTH;
+        *state = SEQUENCE_EARTH;
         break;
-    case SEQ_EARTH: {
+    case SEQUENCE_EARTH: {
         u16 zoom = work->zoom;
         u32 index;
 
@@ -748,7 +749,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
             GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_INFO].window), 15);
             BmpWin_FlushChar(work->windows[WINDOW_INFO].window);
-            *state = SEQ_EARTH_QUIT;
+            *state = SEQUENCE_EARTH_QUIT;
             break;
         }
         if (((work->keysPressed & PAD_BUTTON_X) || (work->touchKeys & PAD_BUTTON_X)) && work->infoMode == FALSE) {
@@ -771,7 +772,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
             Geonet_UpdateInfo(work);
         }
         if (zoom != work->zoom) {
-            *state = SEQ_EARTH_ZOOM;
+            *state = SEQUENCE_EARTH_ZOOM;
             if (work->zoom == FALSE) {
                 GFL_SndSEPlay(SEQ_SE_SYS_10);
             } else {
@@ -780,24 +781,24 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         }
         break;
     }
-    case SEQ_EARTH_QUIT:
+    case SEQUENCE_EARTH_QUIT:
         if (AppTaskMenuWin_IsFlashFinished(work->buttons[BUTTON_QUIT])) {
             if (work->myCountry == COUNTRY_NONE) {
                 work->drawState = DRAW_CLEAR;
-                *state = SEQ_MENU_MESSAGE;
+                *state = SEQUENCE_MENU_MESSAGE;
             } else {
                 Geonet_ClosePlaceWindow(work);
-                *state = SEQ_FADE_OUT;
+                *state = SEQUENCE_FADE_OUT;
             }
             Geonet_FreeButton(work, BUTTON_QUIT);
         }
         break;
-    case SEQ_EARTH_ZOOM:
+    case SEQUENCE_EARTH_ZOOM:
         if (Geonet_MoveCamera(work) == TRUE) {
-            *state = SEQ_EARTH;
+            *state = SEQUENCE_EARTH;
         }
         break;
-    case SEQ_FADE_OUT:
+    case SEQUENCE_FADE_OUT:
         work->unusedC314 = 0;
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, work->heapId);
         *state = SEQ_END;
@@ -978,8 +979,8 @@ static void Geonet_ReadTouch(GeonetWork *work) {
         work->touchMoveY = 0;
         work->tapTimer = 0;
         work->touchKeys = 0;
-        work->touchPrevX = work->touchX;
-        work->touchPrevY = work->touchY;
+        work->touchPreviousX = work->touchX;
+        work->touchPreviousY = work->touchY;
         work->tapTimer = 4;
     }
 
@@ -994,12 +995,12 @@ static void Geonet_ReadTouch(GeonetWork *work) {
             // fallthrough
         case TOUCH_STATE_DRAG:
             if (keys == 0) {
-                Geonet_GetTouchMove(work, work->touchPrevX, work->touchPrevY, &keysX, &moveX, &keysY, &moveY);
+                Geonet_GetTouchMove(work, work->touchPreviousX, work->touchPreviousY, &keysX, &moveX, &keysY, &moveY);
                 work->touchKeys = keysX | keysY;
                 work->touchMoveX = moveX;
                 work->touchMoveY = moveY;
-                work->touchPrevX = work->touchX;
-                work->touchPrevY = work->touchY;
+                work->touchPreviousX = work->touchX;
+                work->touchPreviousY = work->touchY;
             }
             break;
         }
@@ -1014,15 +1015,15 @@ static void Geonet_ReadTouch(GeonetWork *work) {
     }
 }
 
-static void Geonet_GetTouchMove(GeonetWork *work, int prevX, int prevY, int *keysX, int *moveX, int *keysY,
+static void Geonet_GetTouchMove(GeonetWork *work, int previousX, int previousY, int *keysX, int *moveX, int *keysY,
                                 int *moveY) {
     int dirX = 0;
-    int dirY = 0;
+    int directionY = 0;
     int x = 0;
     int y = 0;
 
     if (work->touchX != GEONET_TOUCH_NONE) {
-        x = work->touchX - prevX;
+        x = work->touchX - previousX;
         if (x < 0) {
             x ^= -1;
             dirX = PAD_KEY_RIGHT;
@@ -1034,15 +1035,15 @@ static void Geonet_GetTouchMove(GeonetWork *work, int prevX, int prevY, int *key
     *moveX = x & 0x3f;
 
     if (work->touchY != GEONET_TOUCH_NONE) {
-        y = work->touchY - prevY;
+        y = work->touchY - previousY;
         if (y < 0) {
             y ^= -1;
-            dirY = PAD_KEY_DOWN;
+            directionY = PAD_KEY_DOWN;
         } else if (y > 0) {
-            dirY = PAD_KEY_UP;
+            directionY = PAD_KEY_UP;
         }
     }
-    *keysY = dirY;
+    *keysY = directionY;
     *moveY = y & 0x3f;
 }
 
@@ -1096,7 +1097,7 @@ static void Geonet_LoadBG(GeonetWork *work, ArcTool *arc) {
 static void Geonet_InitButtons(GeonetWork *work) {
     work->buttonText[BUTTON_VIEW] = GFL_MsgDataLoadStrbufNew(work->msgData, Geonet_Text_View);
     work->buttonText[BUTTON_QUIT] = GFL_MsgDataLoadStrbufNew(work->msgData, Geonet_Text_Quit);
-    work->buttonRes = AppTaskMenuRes_Create(2, 9, work->font, work->queue, work->heapId);
+    work->buttonResource = AppTaskMenuRes_Create(2, 9, work->font, work->queue, work->heapId);
     work->buttonItems[BUTTON_VIEW].str = work->buttonText[BUTTON_VIEW];
     work->buttonItems[BUTTON_VIEW].color = PRINT_COLOR(14, 15, 3);
     work->buttonItems[BUTTON_VIEW].type = 0;
@@ -1108,8 +1109,8 @@ static void Geonet_InitButtons(GeonetWork *work) {
 static void Geonet_CreateButton(GeonetWork *work, int button) {
     if (work->buttons[button] == NULL) {
         work->buttons[button] =
-            AppTaskMenuWin_Create(work->buttonRes, &work->buttonItems[button], sGeonetButtonPos[button].x,
-                                  sGeonetButtonPos[button].y, sGeonetButtonPos[button].width, work->heapId);
+            AppTaskMenuWin_Create(work->buttonResource, &work->buttonItems[button], sGeonetButtonPosition[button].x,
+                                  sGeonetButtonPosition[button].y, sGeonetButtonPosition[button].width, work->heapId);
     }
 }
 
@@ -1124,7 +1125,7 @@ static void Geonet_FreeButton(GeonetWork *work, int button) {
 static void Geonet_FreeBG(GeonetWork *work) {
     Geonet_FreeButton(work, BUTTON_VIEW);
     Geonet_FreeButton(work, BUTTON_QUIT);
-    AppTaskMenuRes_Free(work->buttonRes);
+    AppTaskMenuRes_Free(work->buttonResource);
     GFL_StrBufFree(work->buttonText[BUTTON_VIEW]);
     GFL_StrBufFree(work->buttonText[BUTTON_QUIT]);
     work->buttons[BUTTON_VIEW] = NULL;
@@ -1416,9 +1417,9 @@ static void Geonet_UpdateInfo(GeonetWork *work) {
 static void Geonet_Load3D(GeonetWork *work, ArcTool *arc) {
     u32 i;
 
-    work->earthRes = GFL_G3DSysReadArcSysResource(ARCID_GEONET, NARC_GEONET_EARTH_NSBMD);
-    GFL_G3DResUploadTexData(work->earthRes);
-    work->earthModel = GFL_G3DMdlCreate(work->earthRes, 0, work->earthRes);
+    work->earthResource = GFL_G3DSysReadArcSysResource(ARCID_GEONET, NARC_GEONET_EARTH_NSBMD);
+    GFL_G3DResUploadTexData(work->earthResource);
+    work->earthModel = GFL_G3DMdlCreate(work->earthResource, 0, work->earthResource);
     work->earthActor = GFL_G3DActorCreate(work->earthModel, NULL, 0);
     for (i = 0; i < NELEMS(sGeonetMarkFiles); i++) {
         u16 mark = sGeonetMarkFiles[i].mark;
@@ -1439,8 +1440,8 @@ static void Geonet_Free3D(GeonetWork *work) {
     GFL_G3DLightFree(work->light);
     GFL_G3DActorFree(work->earthActor);
     GFL_G3DMdlFree(work->earthModel);
-    GFL_G3DResFreeTexData(work->earthRes);
-    GFL_G3DResFree(work->earthRes);
+    GFL_G3DResFreeTexData(work->earthResource);
+    GFL_G3DResFree(work->earthResource);
     for (i = 0; i < NELEMS(sGeonetMarkFiles); i++) {
         u16 mark = sGeonetMarkFiles[i].mark;
 
@@ -1473,7 +1474,7 @@ static void Geonet_CreateCamera(GeonetWork *work) {
 
     work->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)),
                                        FX_CosIdx(DEG_TO_IDX(20)), FX32_ONE * 4 / 3, 0, FX32_ONE, FX32_ONE * 1024, 0,
-                                       &sGeonetCameraPos, &up, &sGeonetCameraTarget, heapId);
+                                       &sGeonetCameraPosition, &up, &sGeonetCameraTarget, heapId);
     GFL_G3DCameraFlush(work->camera);
 }
 
@@ -1483,7 +1484,7 @@ static void Geonet_ResetCamera(GeonetWork *work) {
     fx32 near = 0;
     fx32 far = FX32_ONE * 100;
 
-    GFL_G3DCameraSetLookatPos(work->camera, &sGeonetCameraPos);
+    GFL_G3DCameraSetLookatPos(work->camera, &sGeonetCameraPosition);
     GFL_G3DCameraSetLookatTarget(work->camera, &sGeonetCameraTarget);
     GFL_G3DCameraPerspectiveSetFOVSin(work->camera, FX_SinIdx(0x5c1));
     GFL_G3DCameraPerspectiveSetFOVCos(work->camera, FX_CosIdx(0x5c1));

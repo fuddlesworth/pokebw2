@@ -238,7 +238,7 @@ BOOL PokedexNickname_Update(PokedexNickname *nickname) {
         if (nickname->answer == POKEDEX_NICKNAME_UNANSWERED) {
             break;
         }
-        if (nickname->answer == POKEDEX_NICKNAME_NO) {
+        if (nickname->answer == POKEDEX_NICKNAME_NUMBER) {
             if (nickname->boxMessage == NULL) {
                 nickname->step = STEP_DONE;
                 break;
@@ -372,7 +372,7 @@ static void PokedexNickname_UpdateInput(PokedexNickname *nickname) {
         }
         if (pressed) {
             GFL_SndSEPlay(SEQ_SE_MESSAGE);
-            nickname->answer = POKEDEX_NICKNAME_NO;
+            nickname->answer = POKEDEX_NICKNAME_NUMBER;
             nickname->inputStep = INPUT_ANSWERED;
         }
         break;
@@ -401,7 +401,7 @@ static void PokedexNickname_UpdateInput(PokedexNickname *nickname) {
             if (button == 0) {
                 nickname->answer = POKEDEX_NICKNAME_YES;
             } else {
-                nickname->answer = POKEDEX_NICKNAME_NO;
+                nickname->answer = POKEDEX_NICKNAME_NUMBER;
             }
             GCTX_HIDSetUsingTouch(nickname->keyCursorFlag == FALSE);
         }

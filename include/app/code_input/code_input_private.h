@@ -18,70 +18,70 @@
 // names none of the three files; this header is named after pokeplatinum's codein_pv.h, a guess. Our names
 
 // The most digits a code has
-#define CODEIN_CODE_MAX 12
+#define CODE_INPUT_CODE_MAX 12
 // A Friend Code's digits come in three groups of four
-#define CODEIN_FRIEND_CODE_BLOCK 4
-#define CODEIN_BAR_COUNT 2
-#define CODEIN_BUTTON_COUNT 2
+#define CODE_INPUT_FRIEND_CODE_BLOCK 4
+#define CODE_INPUT_BAR_COUNT 2
+#define CODE_INPUT_BUTTON_COUNT 2
 // The lower screen's keys: the ten digits, then Back and OK
-#define CODEIN_KEY_COUNT 12
-#define CODEIN_KEY_BACK 10
-#define CODEIN_KEY_OK 11
+#define CODE_INPUT_KEY_COUNT 12
+#define CODE_INPUT_KEY_BACK 10
+#define CODE_INPUT_KEY_OK 11
 
 // The touch rectangles: the digits of the code, then the keys
-#define CODEIN_RECT_KEYS CODEIN_CODE_MAX
-#define CODEIN_RECT_BACK (CODEIN_RECT_KEYS + CODEIN_KEY_BACK)
-#define CODEIN_RECT_OK (CODEIN_RECT_KEYS + CODEIN_KEY_OK)
-#define CODEIN_RECT_COUNT (CODEIN_RECT_KEYS + CODEIN_KEY_COUNT)
+#define CODE_INPUT_RECT_KEYS CODE_INPUT_CODE_MAX
+#define CODE_INPUT_RECT_BACK (CODE_INPUT_RECT_KEYS + CODE_INPUT_KEY_BACK)
+#define CODE_INPUT_RECT_OK (CODE_INPUT_RECT_KEYS + CODE_INPUT_KEY_OK)
+#define CODE_INPUT_RECT_COUNT (CODE_INPUT_RECT_KEYS + CODE_INPUT_KEY_COUNT)
 
 // The cursors: the one under the code's digit, the one on the keys, and the flash of a key that was pressed
 enum {
-    CODEIN_CURSOR_CODE,
-    CODEIN_CURSOR_KEY,
-    CODEIN_CURSOR_PRESS,
-    CODEIN_CURSOR_COUNT,
+    CODE_INPUT_CURSOR_CODE,
+    CODE_INPUT_CURSOR_KEY,
+    CODE_INPUT_CURSOR_PRESS,
+    CODE_INPUT_CURSOR_COUNT,
 };
 
 // The sets of OBJ resources
 enum {
-    CODEIN_RES_CODE,
-    CODEIN_RES_BUTTON,
-    CODEIN_RES_CURSOR,
-    CODEIN_RES_COUNT,
+    CODE_INPUT_RESOURCE_CODE,
+    CODE_INPUT_RESOURCE_BUTTON,
+    CODE_INPUT_RESOURCE_CURSOR,
+    CODE_INPUT_RESOURCE_COUNT,
 };
 
 // The states of the screen
 enum {
-    CODEIN_STATE_INIT,
-    CODEIN_STATE_INPUT,
-    CODEIN_STATE_MOVE,
-    CODEIN_STATE_END,
-    CODEIN_STATE_ERROR,
+    CODE_INPUT_STATE_INIT,
+    CODE_INPUT_STATE_INPUT,
+    CODE_INPUT_STATE_MOVE,
+    CODE_INPUT_STATE_END,
+    CODE_INPUT_STATE_ERROR,
 };
 
 // What the input state does next
 enum {
-    CODEIN_NEXT_NONE,
+    CODE_INPUT_NEXT_NONE,
     // Moves the focus to the group work
-    CODEIN_NEXT_FOCUS,
+    CODE_INPUT_NEXT_FOCUS,
     // Moves the cursor to the digit work
-    CODEIN_NEXT_CURSOR,
-    CODEIN_NEXT_WAIT = 0xff,
+    CODE_INPUT_NEXT_CURSOR,
+    CODE_INPUT_NEXT_WAIT = 0xff,
 };
 
 // The animations of the cursors: the code's, the keys' on a digit and on Back or OK, and the flash of a pressed key
 enum {
-    CODEIN_CURSOR_SEQ_CODE,
-    CODEIN_CURSOR_SEQ_KEY,
-    CODEIN_CURSOR_SEQ_WIDE_KEY,
-    CODEIN_CURSOR_SEQ_PRESS,
+    CODE_INPUT_CURSOR_SEQUENCE_CODE,
+    CODE_INPUT_CURSOR_SEQUENCE_KEY,
+    CODE_INPUT_CURSOR_SEQUENCE_WIDE_KEY,
+    CODE_INPUT_CURSOR_SEQUENCE_PRESS,
 };
 
 // What a button's press animation is doing
 enum {
-    CODEIN_BUTTON_IDLE,
-    CODEIN_BUTTON_PRESSED,
-    CODEIN_BUTTON_RELEASED,
+    CODE_INPUT_BUTTON_IDLE,
+    CODE_INPUT_BUTTON_PRESSED,
+    CODE_INPUT_BUTTON_RELEASED,
 };
 
 // An actor's movement: the step of each frame, the frames left and the index of its next scale
@@ -90,7 +90,7 @@ typedef struct {
     s16 y;
     u8 wait;
     u8 scale;
-} CodeInMove;
+} CodeInputMove;
 
 typedef struct {
     // A digit: 0 while empty, or its value plus 1. A bar: the index of the digit before it. The code's cursor: the
@@ -103,23 +103,23 @@ typedef struct {
     CellActor *actor;
     TouchRect *rect;
     // The key's cursor keeps its column and row in x and y
-    CodeInMove move;
-} CodeInObj;
+    CodeInputMove move;
+} CodeInputObj;
 
 // The digits of a group, from start up to end
 typedef struct {
     u16 start;
     u16 end;
-} CodeInRange;
+} CodeInputRange;
 
 typedef struct {
-    CodeInObj code[CODEIN_CODE_MAX];
-    CodeInObj bar[CODEIN_BAR_COUNT];
-    CodeInObj cur[CODEIN_CURSOR_COUNT];
-    CodeInObj btn[CODEIN_BUTTON_COUNT];
+    CodeInputObj code[CODE_INPUT_CODE_MAX];
+    CodeInputObj bar[CODE_INPUT_BAR_COUNT];
+    CodeInputObj cur[CODE_INPUT_CURSOR_COUNT];
+    CodeInputObj btn[CODE_INPUT_BUTTON_COUNT];
     // Where the code starts for each focus, none and the three groups
     s16 focusX[CODEIN_BLOCK_COUNT + 1];
-    CodeInRange range[CODEIN_BLOCK_COUNT];
+    CodeInputRange range[CODEIN_BLOCK_COUNT];
     u32 unk228; // never accessed
     int state;
     int unk230; // reset with the state, never read
@@ -136,18 +136,18 @@ typedef struct {
     int smallEnd;
     ArcTool *arc;
     CellActorUnit *unit;
-    u32 plttRes[CODEIN_RES_COUNT];
-    u32 charRes[CODEIN_RES_COUNT];
-    u32 unk278[CODEIN_RES_COUNT]; // never accessed
-    u32 cellAnimRes[CODEIN_RES_COUNT];
+    u32 plttRes[CODE_INPUT_RESOURCE_COUNT];
+    u32 charRes[CODE_INPUT_RESOURCE_COUNT];
+    u32 unk278[CODE_INPUT_RESOURCE_COUNT]; // never accessed
+    u32 cellAnimResource[CODE_INPUT_RESOURCE_COUNT];
     PaletteFade *fade;
     ButtonMan *buttons;
-    TouchRect rects[CODEIN_RECT_COUNT + 1];
+    TouchRect rects[CODE_INPUT_RECT_COUNT + 1];
     // Whether the touch screen was used last, which hides the keys' cursor
     BOOL touchMode;
     BmpOamSys *bmpOam;
-    BmpOamActor *btnText[CODEIN_BUTTON_COUNT];
-    u32 btnTextPltt;
+    BmpOamActor *btnText[CODE_INPUT_BUTTON_COUNT];
+    u32 buttonTextPltt;
     BmpWin *window;
     Font *font;
     TCB *vblankTask;
@@ -156,37 +156,37 @@ typedef struct {
     int nextWork;
     BOOL nextLast;
     CodeInParam param;
-} CodeInWork;
+} CodeInputWork;
 
 // codein_pv.c
-void CodeIn_InitParam(CodeInWork *wk);
-BOOL CodeIn_Main(CodeInWork *wk);
-void CodeIn_InitButtons(CodeInWork *wk);
+void CodeInput_InitParam(CodeInputWork *wk);
+BOOL CodeInput_Main(CodeInputWork *wk);
+void CodeInput_InitButtons(CodeInputWork *wk);
 
 // codein_disp.c
-void CodeInDisp_InitActors(CodeInWork *wk, const BGSysVRAMConfig *vramConfig);
-void CodeInDisp_LoadResources(CodeInWork *wk);
-void CodeInDisp_Free(CodeInWork *wk);
-void CodeInDisp_AddCodeActors(CodeInWork *wk);
-void CodeInDisp_AddCursorActors(CodeInWork *wk);
-void CodeInDisp_AddButtonActors(CodeInWork *wk);
-void CodeInDisp_SetCursorVisible(CodeInWork *wk, int cursor, BOOL visible);
-void CodeInDisp_SetCodeCursor(CodeInWork *wk, int digit);
-void CodeInDisp_SetKeyCursor(CodeInWork *wk, int key);
-void CodeInDisp_SetCursorOnKey(CodeInWork *wk, int key, int cursor);
-void CodeInDisp_UpdateCursors(CodeInWork *wk);
-void CodeInDisp_UpdateButtons(CodeInWork *wk);
+void CodeInputDisplay_InitActors(CodeInputWork *wk, const BGSysVRAMConfig *vramConfig);
+void CodeInputDisplay_LoadResources(CodeInputWork *wk);
+void CodeInputDisplay_Free(CodeInputWork *wk);
+void CodeInputDisplay_AddCodeActors(CodeInputWork *wk);
+void CodeInputDisplay_AddCursorActors(CodeInputWork *wk);
+void CodeInputDisplay_AddButtonActors(CodeInputWork *wk);
+void CodeInputDisplay_SetCursorVisible(CodeInputWork *wk, int cursor, BOOL visible);
+void CodeInputDisplay_SetCodeCursor(CodeInputWork *wk, int digit);
+void CodeInputDisplay_SetKeyCursor(CodeInputWork *wk, int key);
+void CodeInputDisplay_SetCursorOnKey(CodeInputWork *wk, int key, int cursor);
+void CodeInputDisplay_UpdateCursors(CodeInputWork *wk);
+void CodeInputDisplay_UpdateButtons(CodeInputWork *wk);
 // The animation of a digit's actor
-int CodeInDisp_GetCodeSequence(int state, int size);
-void CodeInDisp_SetCodeSizes(CodeInWork *wk);
+int CodeInputDisplay_GetCodeSequence(int state, int size);
+void CodeInputDisplay_SetCodeSizes(CodeInputWork *wk);
 // Puts the digits and bars where the focus has them, at once or by starting their movement
-void CodeInDisp_SetCodePositions(CodeInWork *wk, BOOL move);
-void CodeInDisp_UpdateCodeRects(CodeInWork *wk);
-void CodeInDisp_InitBmpOam(CodeInWork *wk);
-void CodeInDisp_AddButtonTexts(CodeInWork *wk);
-void CodeInDisp_CreateMessageWindow(BmpWin **window, u32 messageId, int bg, int x, int y, int width, int height,
-                                    Font *font, int number);
-void CodeInDisp_DrawMessage(BmpWin *window, u32 messageId, Font *font, int number);
-void CodeInDisp_DrawErrorMessage(BmpWin *window, u32 mode, Font *font, int number);
+void CodeInputDisplay_SetCodePositions(CodeInputWork *wk, BOOL move);
+void CodeInputDisplay_UpdateCodeRects(CodeInputWork *wk);
+void CodeInputDisplay_InitBmpOam(CodeInputWork *wk);
+void CodeInputDisplay_AddButtonTexts(CodeInputWork *wk);
+void CodeInputDisplay_CreateMessageWindow(BmpWin **window, u32 messageId, int bg, int x, int y, int width, int height,
+                                          Font *font, int number);
+void CodeInputDisplay_DrawMessage(BmpWin *window, u32 messageId, Font *font, int number);
+void CodeInputDisplay_DrawErrorMessage(BmpWin *window, u32 mode, Font *font, int number);
 
 #endif // POKEBW2_APP_CODE_INPUT_CODE_INPUT_PRIVATE_H

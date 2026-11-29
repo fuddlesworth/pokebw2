@@ -28,7 +28,7 @@
 // doesn't name this file; box2_obj.c is a guess after box2_main.c. Names are ours
 
 // No resource loaded
-#define BOX2_RES_NONE 0xffffffff
+#define BOX2_RESOURCE_NONE 0xffffffff
 
 // An actor to create: where, its resources and its surface
 typedef struct {
@@ -51,9 +51,9 @@ typedef struct {
 
 // Character-resource slots.
 enum {
-    BOX2_CHAR_POKE_ICON_FIRST = 0,
-    BOX2_CHAR_POKE_GRA_FIRST = 96,
-    BOX2_CHAR_POKE_GRA_SECOND = 97,
+    BOX2_CHAR_POKEMON_ICON_FIRST = 0,
+    BOX2_CHAR_POKEMON_GRAPHIC_FIRST = 96,
+    BOX2_CHAR_POKEMON_GRAPHIC_SECOND = 97,
     BOX2_CHAR_ITEM_ICON = 98,
     BOX2_CHAR_TYPE_ICON_FIRST = 99,
     BOX2_CHAR_TRAY_ICON_FIRST = 116,
@@ -68,24 +68,24 @@ enum {
 
 // Palette-resource slots.
 enum {
-    BOX2_PAL_POKE_ICON = 0,
-    BOX2_PAL_POKE_GRA_FIRST = 1,
-    BOX2_PAL_POKE_GRA_SECOND = 2,
-    BOX2_PAL_ITEM_ICON = 3,
-    BOX2_PAL_TYPE_ICON = 4,
-    BOX2_PAL_TRAY_ICON = 5,
-    BOX2_PAL_BOX_UI = 6,
-    BOX2_PAL_TOUCH_BAR = 7,
-    BOX2_PAL_MARK_MAIN = 8,
-    BOX2_PAL_MARK_SUB = 9,
-    BOX2_PAL_POKERUS = 10,
+    BOX2_PALETTE_POKEMON_ICON = 0,
+    BOX2_PALETTE_POKEMON_GRAPHIC_FIRST = 1,
+    BOX2_PALETTE_POKEMON_GRAPHIC_SECOND = 2,
+    BOX2_PALETTE_ITEM_ICON = 3,
+    BOX2_PALETTE_TYPE_ICON = 4,
+    BOX2_PALETTE_TRAY_ICON = 5,
+    BOX2_PALETTE_BOX_UI = 6,
+    BOX2_PALETTE_TOUCH_BAR = 7,
+    BOX2_PALETTE_MARK_MAIN = 8,
+    BOX2_PALETTE_MARK_SUB = 9,
+    BOX2_PALETTE_POKERUS = 10,
 };
 
 // Cell-animation resource slots.
 enum {
-    BOX2_CELL_POKE_ICON = 0,
-    BOX2_CELL_POKE_GRA_FIRST = 1,
-    BOX2_CELL_POKE_GRA_SECOND = 2,
+    BOX2_CELL_POKEMON_ICON = 0,
+    BOX2_CELL_POKEMON_GRAPHIC_FIRST = 1,
+    BOX2_CELL_POKEMON_GRAPHIC_SECOND = 2,
     BOX2_CELL_ITEM_ICON = 3,
     BOX2_CELL_TYPE_ICON = 4,
     BOX2_CELL_TRAY_ICON = 5,
@@ -98,7 +98,7 @@ enum {
     BOX2_CELL_SEARCH_BUTTON = 12,
 };
 
-static void CreateClActSys(Box2AppWork *app);
+static void CreateCellActorSystem(Box2AppWork *app);
 static void LoadResources(Box2AppWork *app);
 static void FreeResources(Box2AppWork *app);
 static void CreateActors(Box2SysWork *syswk);
@@ -111,16 +111,16 @@ static void SetBlend(Box2AppWork *app, u32 id, BOOL blend);
 static void SetPalette(Box2AppWork *app, u32 id, u32 palette);
 static void LoadBoxResources(Box2AppWork *app);
 static void LoadUiResources(Box2AppWork *app);
-static void LoadPokeIconResources(Box2AppWork *app);
-static void CreatePokeIconActors(Box2AppWork *app);
-static void *ReadPokeIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterData **chr);
+static void LoadPokemonIconResources(Box2AppWork *app);
+static void CreatePokemonIconActors(Box2AppWork *app);
+static void *ReadPokemonIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterData **chr);
 static BOOL MatchesSearch(Box2SearchParam *search, BoxPkm *pkm);
-static u32 GetPokeIconPalette(Box2SysWork *syswk, BoxPkm *pkm);
+static u32 GetPokemonIconPalette(Box2SysWork *syswk, BoxPkm *pkm);
 static void TransferIconChar(Box2AppWork *app, void *chr, u32 id, u32 palette);
-static void SetPokeIcon(Box2SysWork *syswk, BoxPkm *pkm, u32 id);
+static void SetPokemonIcon(Box2SysWork *syswk, BoxPkm *pkm, u32 id);
 static void SetIconsBlend(Box2SysWork *syswk, BOOL blend, u32 start, u32 end, BOOL check);
 static void SetIconBlendChecked(Box2SysWork *syswk, u32 pos);
-static void ClearPokeGraResources(Box2AppWork *app);
+static void ClearPokemonGraphicResources(Box2AppWork *app);
 static void LoadInfoResources(Box2AppWork *app);
 static void CreateTypeIconActors(Box2AppWork *app);
 static void ShowTypeIcons(Box2AppWork *app, u32 type1, u32 type2);
@@ -140,9 +140,9 @@ static void SortPair(s32 *a, s32 *b);
 static void SetRangeRect(Box2SysWork *syswk, s32 left, s32 top, s32 right, s32 bottom);
 static s32 Min4(s32 a, s32 b, s32 c, s32 d);
 static s32 Max4(s32 a, s32 b, s32 c, s32 d);
-static void GetTrayPokeRect(int pos, Box2Rect *rect);
-static void GetPartyPokeRect(int pos, Box2Rect *rect);
-static void GetPartyPokeRectCompact(int pos, Box2Rect *rect);
+static void GetTrayPokemonRect(int pos, Box2Rect *rect);
+static void GetPartyPokemonRect(int pos, Box2Rect *rect);
+static void GetPartyPokemonRectCompact(int pos, Box2Rect *rect);
 static void GetTrayRangeCorners(int start, int end, s32 *x1, s32 *y1, s32 *x2, s32 *y2);
 static void GetPartyRangeCorners(int start, int end, s32 *x1, s32 *y1, s32 *x2, s32 *y2);
 static BOOL IsInPickedRange(Box2SysWork *syswk, u32 pos);
@@ -162,33 +162,34 @@ static const u8 sButtonAnims[3][3] = {
 };
 
 // Where the party's icons are on the party's frame
-static const u8 sPartyFramePokePos[PARTY_SIZE][2] = {
+static const u8 sPartyFramePokemonPosition[PARTY_SIZE][2] = {
     { 24, 16 }, { 64, 24 }, { 24, 48 }, { 64, 56 }, { 24, 80 }, { 64, 88 },
 };
 
 // The type icons on the upper screen
 static const Box2ActorData sTypeIconData = {
-    { 160, 48, 0, 0, 1 }, BOX2_CHAR_TYPE_ICON_FIRST, BOX2_PAL_TYPE_ICON, BOX2_CELL_TYPE_ICON, 0, CLACT_SURFACE_SUB,
+    { 160, 48, 0, 0, 1 }, BOX2_CHAR_TYPE_ICON_FIRST, BOX2_PALETTE_TYPE_ICON, BOX2_CELL_TYPE_ICON, 0, CLACT_SURFACE_SUB,
 };
 
 // The first of the tray's Pokémon icons
-static const Box2ActorData sPokeIconData = {
-    { 24, 48, 0, 10, 3 }, BOX2_CHAR_POKE_ICON_FIRST, BOX2_PAL_POKE_ICON, BOX2_CELL_POKE_ICON, 0, CLACT_SURFACE_MAIN,
+static const Box2ActorData sPokemonIconData = {
+    { 24, 48, 0, 10, 3 }, BOX2_CHAR_POKEMON_ICON_FIRST, BOX2_PALETTE_POKEMON_ICON, BOX2_CELL_POKEMON_ICON, 0,
+    CLACT_SURFACE_MAIN,
 };
 
 // Where the party's icons are on the lower screen
-static const ClActorPos sPartyPokePos[PARTY_SIZE] = {
+static const ClActorPos sPartyPokemonPosition[PARTY_SIZE] = {
     { 40, 208 }, { 80, 216 }, { 40, 240 }, { 80, 248 }, { 40, 272 }, { 80, 280 },
 };
 
 // The dots that run around the picked range
 static const Box2ActorData sRangeDotData = {
-    { 220, 120, 25, 19, 0 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN,
+    { 220, 120, 25, 19, 0 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN,
 };
 
 // The tray icons of the box list
 static const Box2ActorData sTrayIconData = {
-    { 300, 0, 0, 80, 1 }, BOX2_CHAR_TRAY_ICON_FIRST, BOX2_PAL_TRAY_ICON, BOX2_CELL_TRAY_ICON, 0, CLACT_SURFACE_MAIN,
+    { 300, 0, 0, 80, 1 }, BOX2_CHAR_TRAY_ICON_FIRST, BOX2_PALETTE_TRAY_ICON, BOX2_CELL_TRAY_ICON, 0, CLACT_SURFACE_MAIN,
 };
 
 static const ClActSysSetup sClActSysSetup = {
@@ -204,44 +205,44 @@ static const u8 sTrayIconColors[24] = {
 // The actors that are created from one setup each, by their ID
 // clang-format off
 static const Box2ActorData sActorData[32] = {
-    { { 12, 28, 1, 0, 3 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
-    { { 156, 28, 3, 0, 3 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
-    { { 0, -21, 0, 6, 1 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
-    { { 128, -40, 5, 40, 0 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
-    { { 128, 128, 6, 0, 0 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
-    { { 128, 160, 9, 0, 0 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
-    { { 232, 168, 1, 64, 0 }, BOX2_CHAR_TOUCH_BAR, BOX2_PAL_TOUCH_BAR, BOX2_CELL_TOUCH_BAR, 0, CLACT_SURFACE_MAIN },
-    { { 200, 168, 0, 64, 0 }, BOX2_CHAR_TOUCH_BAR, BOX2_PAL_TOUCH_BAR, BOX2_CELL_TOUCH_BAR, 0, CLACT_SURFACE_MAIN },
-    { { 112, 168, 0, 64, 0 }, BOX2_CHAR_SUMMARY_BUTTON, BOX2_PAL_TOUCH_BAR, BOX2_CELL_SUMMARY_BUTTON, 3, CLACT_SURFACE_MAIN },
-    { { 32, 7, 19, 100, 0 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
-    { { 84, 7, 20, 100, 0 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
-    { { 136, 7, 22, 100, 0 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
-    { { 0, 0, 0, 0, 0 }, BOX2_CHAR_ITEM_ICON, BOX2_PAL_ITEM_ICON, BOX2_CELL_ITEM_ICON, 0, CLACT_SURFACE_MAIN },
-    { { 200, 56, 0, 10, 1 }, BOX2_CHAR_POKE_GRA_FIRST, BOX2_PAL_POKE_GRA_FIRST, BOX2_CELL_POKE_GRA_FIRST, 0, CLACT_SURFACE_SUB },
-    { { 200, 56, 0, 10, 1 }, BOX2_CHAR_POKE_GRA_SECOND, BOX2_PAL_POKE_GRA_SECOND, BOX2_CELL_POKE_GRA_SECOND, 0, CLACT_SURFACE_SUB },
-    { { 192, 200, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PAL_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
-    { { 224, 200, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PAL_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
-    { { 192, 224, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PAL_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
-    { { 224, 224, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PAL_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
-    { { 192, 248, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PAL_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
-    { { 224, 248, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PAL_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
-    { { 200, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PAL_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
-    { { 208, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PAL_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
-    { { 216, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PAL_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
-    { { 224, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PAL_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
-    { { 232, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PAL_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
-    { { 240, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PAL_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
-    { { 160, 103, 12, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PAL_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
-    { { 168, 103, 13, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PAL_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
-    { { 116, 104, 0, 10, 1 }, BOX2_CHAR_POKERUS, BOX2_PAL_POKERUS, BOX2_CELL_POKERUS, 0, CLACT_SURFACE_SUB },
-    { { 168, 168, 0, 64, 0 }, BOX2_CHAR_SEARCH_BUTTON, BOX2_PAL_TOUCH_BAR, BOX2_CELL_SEARCH_BUTTON, 0, CLACT_SURFACE_MAIN },
-    { { 0, 0, 24, 50, 0 }, BOX2_CHAR_BOX_UI, BOX2_PAL_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 12, 28, 1, 0, 3 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 156, 28, 3, 0, 3 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 0, -21, 0, 6, 1 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 128, -40, 5, 40, 0 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 128, 128, 6, 0, 0 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 128, 160, 9, 0, 0 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 232, 168, 1, 64, 0 }, BOX2_CHAR_TOUCH_BAR, BOX2_PALETTE_TOUCH_BAR, BOX2_CELL_TOUCH_BAR, 0, CLACT_SURFACE_MAIN },
+    { { 200, 168, 0, 64, 0 }, BOX2_CHAR_TOUCH_BAR, BOX2_PALETTE_TOUCH_BAR, BOX2_CELL_TOUCH_BAR, 0, CLACT_SURFACE_MAIN },
+    { { 112, 168, 0, 64, 0 }, BOX2_CHAR_SUMMARY_BUTTON, BOX2_PALETTE_TOUCH_BAR, BOX2_CELL_SUMMARY_BUTTON, 3, CLACT_SURFACE_MAIN },
+    { { 32, 7, 19, 100, 0 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 84, 7, 20, 100, 0 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 136, 7, 22, 100, 0 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
+    { { 0, 0, 0, 0, 0 }, BOX2_CHAR_ITEM_ICON, BOX2_PALETTE_ITEM_ICON, BOX2_CELL_ITEM_ICON, 0, CLACT_SURFACE_MAIN },
+    { { 200, 56, 0, 10, 1 }, BOX2_CHAR_POKEMON_GRAPHIC_FIRST, BOX2_PALETTE_POKEMON_GRAPHIC_FIRST, BOX2_CELL_POKEMON_GRAPHIC_FIRST, 0, CLACT_SURFACE_SUB },
+    { { 200, 56, 0, 10, 1 }, BOX2_CHAR_POKEMON_GRAPHIC_SECOND, BOX2_PALETTE_POKEMON_GRAPHIC_SECOND, BOX2_CELL_POKEMON_GRAPHIC_SECOND, 0, CLACT_SURFACE_SUB },
+    { { 192, 200, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PALETTE_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
+    { { 224, 200, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PALETTE_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
+    { { 192, 224, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PALETTE_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
+    { { 224, 224, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PALETTE_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
+    { { 192, 248, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PALETTE_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
+    { { 224, 248, 0, 10, 1 }, BOX2_CHAR_MARK_MAIN, BOX2_PALETTE_MARK_MAIN, BOX2_CELL_MARK_MAIN, 0, CLACT_SURFACE_MAIN },
+    { { 200, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PALETTE_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
+    { { 208, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PALETTE_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
+    { { 216, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PALETTE_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
+    { { 224, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PALETTE_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
+    { { 232, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PALETTE_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
+    { { 240, 103, 0, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PALETTE_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
+    { { 160, 103, 12, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PALETTE_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
+    { { 168, 103, 13, 10, 1 }, BOX2_CHAR_MARK_SUB, BOX2_PALETTE_MARK_SUB, BOX2_CELL_MARK_SUB, 0, CLACT_SURFACE_SUB },
+    { { 116, 104, 0, 10, 1 }, BOX2_CHAR_POKERUS, BOX2_PALETTE_POKERUS, BOX2_CELL_POKERUS, 0, CLACT_SURFACE_SUB },
+    { { 168, 168, 0, 64, 0 }, BOX2_CHAR_SEARCH_BUTTON, BOX2_PALETTE_TOUCH_BAR, BOX2_CELL_SEARCH_BUTTON, 0, CLACT_SURFACE_MAIN },
+    { { 0, 0, 24, 50, 0 }, BOX2_CHAR_BOX_UI, BOX2_PALETTE_BOX_UI, BOX2_CELL_BOX_UI, 0, CLACT_SURFACE_MAIN },
 };
 
 // clang-format on
 
 void Box2Obj_Init(Box2SysWork *syswk) {
-    CreateClActSys(syswk->app);
+    CreateCellActorSystem(syswk->app);
     LoadResources(syswk->app);
     CreateActors(syswk);
     Box2Obj_SetButtons(syswk, syswk->backButtonState, syswk->closeButtonState, syswk->summaryButtonState,
@@ -259,7 +260,7 @@ void Box2Obj_Exit(Box2AppWork *app) {
     ClActSys_Delete();
 }
 
-static void CreateClActSys(Box2AppWork *app) {
+static void CreateCellActorSystem(Box2AppWork *app) {
     ClActSysSetup setup = sClActSysSetup;
     ClActSys_Create(&setup, Box2Main_GetVramBanks(), HEAPID_BOX2_APP);
 }
@@ -267,9 +268,9 @@ static void CreateClActSys(Box2AppWork *app) {
 static void LoadResources(Box2AppWork *app) {
     LoadBoxResources(app);
     LoadUiResources(app);
-    LoadPokeIconResources(app);
+    LoadPokemonIconResources(app);
     LoadItemIconPalette(app);
-    ClearPokeGraResources(app);
+    ClearPokemonGraphicResources(app);
     LoadInfoResources(app);
 }
 
@@ -277,17 +278,17 @@ static void FreeResources(Box2AppWork *app) {
     u32 i;
 
     for (i = 0; i < NELEMS(app->chrRes); i++) {
-        if (app->chrRes[i] != BOX2_RES_NONE) {
+        if (app->chrRes[i] != BOX2_RESOURCE_NONE) {
             ClActSys_FreeChars(app->chrRes[i]);
         }
     }
     for (i = 0; i < NELEMS(app->palRes); i++) {
-        if (app->palRes[i] != BOX2_RES_NONE) {
+        if (app->palRes[i] != BOX2_RESOURCE_NONE) {
             ClActSys_FreePltt(app->palRes[i]);
         }
     }
     for (i = 0; i < NELEMS(app->cellRes); i++) {
-        if (app->cellRes[i] != BOX2_RES_NONE) {
+        if (app->cellRes[i] != BOX2_RESOURCE_NONE) {
             ClActSys_FreeCellAnims(app->cellRes[i]);
         }
     }
@@ -296,7 +297,7 @@ static void FreeResources(Box2AppWork *app) {
 static void CreateActors(Box2SysWork *syswk) {
     syswk->app->clunit = ClActUnit_Create(233, 0, HEAPID_BOX2_APP);
     CreateTrayIconActors(syswk->app);
-    CreatePokeIconActors(syswk->app);
+    CreatePokemonIconActors(syswk->app);
     CreateFixedActors(syswk);
     CreateTypeIconActors(syswk->app);
 }
@@ -375,7 +376,7 @@ static void SetBlend(Box2AppWork *app, u32 id, BOOL blend) {
     }
 }
 
-void Box2Obj_SetPos(Box2AppWork *app, u32 id, s16 x, s16 y, u16 surface) {
+void Box2Obj_SetPosition(Box2AppWork *app, u32 id, s16 x, s16 y, u16 surface) {
     ClActorPos pos;
 
     pos.x = x;
@@ -383,7 +384,7 @@ void Box2Obj_SetPos(Box2AppWork *app, u32 id, s16 x, s16 y, u16 surface) {
     ClActor_SetSurfacePos(app->actors[id], &pos, surface);
 }
 
-void Box2Obj_GetPos(Box2AppWork *app, u32 id, s16 *x, s16 *y, u16 surface) {
+void Box2Obj_GetPosition(Box2AppWork *app, u32 id, s16 *x, s16 *y, u16 surface) {
     ClActorPos pos;
 
     ClActor_GetSurfacePos(app->actors[id], &pos, surface);
@@ -405,13 +406,13 @@ static void LoadBoxResources(Box2AppWork *app) {
         app->chrRes[BOX2_CHAR_TRAY_ICON_FIRST + i] =
             ClActSys_LoadChars(arc, 71, TRUE, CLACT_VRAM_MAIN, HEAPID_BOX2_APP);
     }
-    app->palRes[BOX2_PAL_TRAY_ICON] = ClActSys_LoadPltt(arc, 72, CLACT_VRAM_MAIN, 0, HEAPID_BOX2_APP);
+    app->palRes[BOX2_PALETTE_TRAY_ICON] = ClActSys_LoadPltt(arc, 72, CLACT_VRAM_MAIN, 0, HEAPID_BOX2_APP);
     app->cellRes[BOX2_CELL_TRAY_ICON] = ClActSys_LoadCellAnims(arc, 73, 74, HEAPID_BOX2_APP);
     for (j = 0; j < 96; j++) {
         app->chrRes[j] = ClActSys_LoadChars(arc, 75, TRUE, CLACT_VRAM_MAIN, HEAPID_BOX2_APP);
     }
     app->chrRes[BOX2_CHAR_BOX_UI] = ClActSys_LoadChars(arc, 67, TRUE, CLACT_VRAM_MAIN, HEAPID_BOX2_APP);
-    app->palRes[BOX2_PAL_BOX_UI] = ClActSys_LoadPltt(arc, 70, CLACT_VRAM_MAIN, 0xe0, HEAPID_BOX2_APP);
+    app->palRes[BOX2_PALETTE_BOX_UI] = ClActSys_LoadPltt(arc, 70, CLACT_VRAM_MAIN, 0xe0, HEAPID_BOX2_APP);
     app->cellRes[BOX2_CELL_BOX_UI] = ClActSys_LoadCellAnims(arc, 68, 69, HEAPID_BOX2_APP);
     app->chrRes[BOX2_CHAR_SUMMARY_BUTTON] = ClActSys_LoadChars(arc, 64, TRUE, CLACT_VRAM_MAIN, HEAPID_BOX2_APP);
     app->cellRes[BOX2_CELL_SUMMARY_BUTTON] = ClActSys_LoadCellAnims(arc, 65, 66, HEAPID_BOX2_APP);
@@ -425,7 +426,7 @@ static void LoadUiResources(Box2AppWork *app) {
 
     app->chrRes[BOX2_CHAR_TOUCH_BAR] =
         ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CLACT_VRAM_MAIN, HEAPID_BOX2_APP);
-    app->palRes[BOX2_PAL_TOUCH_BAR] =
+    app->palRes[BOX2_PALETTE_TOUCH_BAR] =
         ClActSys_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(), CLACT_VRAM_MAIN, 0x120, HEAPID_BOX2_APP);
     app->cellRes[BOX2_CELL_TOUCH_BAR] =
         ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(BOX2_OBJ_MAPPING_128K),
@@ -433,22 +434,22 @@ static void LoadUiResources(Box2AppWork *app) {
     GFL_ArcToolFree(arc);
 }
 
-static void LoadPokeIconResources(Box2AppWork *app) {
+static void LoadPokemonIconResources(Box2AppWork *app) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_BOX2_APP);
 
-    app->palRes[BOX2_PAL_POKE_ICON] =
+    app->palRes[BOX2_PALETTE_POKEMON_ICON] =
         ClActSys_LoadPlttEx(arc, PokeIcon_GetAltPaletteFile(), CLACT_VRAM_MAIN, 0x60, HEAPID_BOX2_APP);
-    app->cellRes[BOX2_CELL_POKE_ICON] =
+    app->cellRes[BOX2_CELL_POKEMON_ICON] =
         ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(), HEAPID_BOX2_APP);
     GFL_ArcToolFree(arc);
 }
 
-static void CreatePokeIconActors(Box2AppWork *app) {
+static void CreatePokemonIconActors(Box2AppWork *app) {
     Box2ActorData data;
-    Box2ActorData base = sPokeIconData;
+    Box2ActorData base = sPokemonIconData;
     u32 i;
 
-    for (i = 0; i < NELEMS(app->pokeIconId); i++) {
+    for (i = 0; i < NELEMS(app->pokemonIconId); i++) {
         data = base;
 
         data.setup.x += (s16)(i % 6 * 24);
@@ -456,34 +457,34 @@ static void CreatePokeIconActors(Box2AppWork *app) {
         data.setup.priority = 146 - i * 2;
         data.chr = i;
         app->actors[BOX2_ACTOR_POKEICON + i] = CreateActor(app, &data);
-        app->pokeIconId[i] = BOX2_ACTOR_POKEICON + i;
+        app->pokemonIconId[i] = BOX2_ACTOR_POKEICON + i;
         Box2Obj_SetVisible(app, BOX2_ACTOR_POKEICON + i, FALSE);
     }
 }
 
-static void *ReadPokeIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterData **chr) {
-    return GFL_G2DIOReadOBJNCGRArc(app->pokeIconArc, PokeIcon_GetFileOfPkm(pkm), FALSE, chr, HEAPID_BOX2_APP);
+static void *ReadPokemonIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterData **chr) {
+    return GFL_G2DIOReadOBJNCGRArc(app->pokemonIconArc, PokeIcon_GetFileOfPkm(pkm), FALSE, chr, HEAPID_BOX2_APP);
 }
 
-void Box2Obj_LoadTrayPokeIcons(Box2SysWork *syswk, u32 tray) {
+void Box2Obj_LoadTrayPokemonIcons(Box2SysWork *syswk, u32 tray) {
     BoxPkm *pkm;
     void *buf;
     NNSG2dCharacterData *chr;
     u32 i;
 
-    for (i = 0; i < BOX2_TRAY_POKE_MAX; i++) {
+    for (i = 0; i < BOX2_TRAY_POKEMON_MAX; i++) {
         if (BoxSaveAccessor_GetPkmParam(syswk->param->boxes, tray, i, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
-            syswk->app->pokeIconExist[i] = FALSE;
+            syswk->app->pokemonIconExist[i] = FALSE;
         } else if (syswk->param->mode != BOX2_MODE_MOVE_ITEMS && syswk->tray == syswk->getTray &&
                    IsInPickedRange(syswk, i) == TRUE) {
-            syswk->app->pokeIconExist[i] = FALSE;
+            syswk->app->pokemonIconExist[i] = FALSE;
         } else {
             pkm = Box2Main_GetBoxPkm(syswk, tray, i);
-            buf = ReadPokeIconChar(syswk->app, pkm, &chr);
-            MIi_CpuCopy32(chr->pRawData, syswk->app->pokeIconChar[i], 0x200);
+            buf = ReadPokemonIconChar(syswk->app, pkm, &chr);
+            MIi_CpuCopy32(chr->pRawData, syswk->app->pokemonIconChar[i], 0x200);
             GFL_HeapFree(buf);
-            syswk->app->pokeIconPal[i] = GetPokeIconPalette(syswk, pkm);
-            syswk->app->pokeIconExist[i] = TRUE;
+            syswk->app->pokeIconPal[i] = GetPokemonIconPalette(syswk, pkm);
+            syswk->app->pokemonIconExist[i] = TRUE;
         }
     }
 }
@@ -537,7 +538,7 @@ static BOOL MatchesSearch(Box2SearchParam *search, BoxPkm *pkm) {
     return TRUE;
 }
 
-static u32 GetPokeIconPalette(Box2SysWork *syswk, BoxPkm *pkm) {
+static u32 GetPokemonIconPalette(Box2SysWork *syswk, BoxPkm *pkm) {
     if (MatchesSearch(&syswk->search, pkm)) {
         return PokeIcon_GetPaletteOfPkm(pkm);
     }
@@ -549,52 +550,52 @@ static void TransferIconChar(Box2AppWork *app, void *chr, u32 id, u32 palette) {
     ClActor_SetPalette(app->actors[id], (u8)palette, 1);
 }
 
-static void SetPokeIcon(Box2SysWork *syswk, BoxPkm *pkm, u32 id) {
+static void SetPokemonIcon(Box2SysWork *syswk, BoxPkm *pkm, u32 id) {
     NNSG2dCharacterData *chr;
-    void *buf = ReadPokeIconChar(syswk->app, pkm, &chr);
+    void *buf = ReadPokemonIconChar(syswk->app, pkm, &chr);
 
-    TransferIconChar(syswk->app, chr->pRawData, id, GetPokeIconPalette(syswk, pkm));
+    TransferIconChar(syswk->app, chr->pRawData, id, GetPokemonIconPalette(syswk, pkm));
     GFL_HeapFree(buf);
 }
 
-void Box2Obj_SetTrayPokeIcon(Box2SysWork *syswk, u32 tray, u32 pos, u32 id) {
+void Box2Obj_SetTrayPokemonIcon(Box2SysWork *syswk, u32 tray, u32 pos, u32 id) {
     Box2AppWork *app = syswk->app;
 
     Box2Obj_SetVisible(app, id, FALSE);
-    if (Box2Main_GetPokeParam(syswk, pos, tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
-        SetPokeIcon(syswk, Box2Main_GetBoxPkm(syswk, tray, pos), id);
+    if (Box2Main_GetPokemonParam(syswk, pos, tray, PKM_PARAM_SPECIES_VALID, NULL) != 0) {
+        SetPokemonIcon(syswk, Box2Main_GetBoxPkm(syswk, tray, pos), id);
         Box2Obj_SetVisible(app, id, TRUE);
     }
 }
 
-void Box2Obj_SetTrayPokeIcons(Box2SysWork *syswk) {
+void Box2Obj_SetTrayPokemonIcons(Box2SysWork *syswk) {
     u32 i;
 
-    for (i = 0; i < BOX2_TRAY_POKE_MAX; i++) {
-        Box2Obj_SetTrayPokeIcon(syswk, syswk->tray, i, BOX2_ACTOR_POKEICON + i);
+    for (i = 0; i < BOX2_TRAY_POKEMON_MAX; i++) {
+        Box2Obj_SetTrayPokemonIcon(syswk, syswk->tray, i, BOX2_ACTOR_POKEICON + i);
     }
 }
 
-void Box2Obj_SetPartyPokeIcons(Box2SysWork *syswk) {
+void Box2Obj_SetPartyPokemonIcons(Box2SysWork *syswk) {
     u32 count = PokeParty_GetPkmCount(syswk->param->party);
     u32 i;
 
     for (i = 0; i < count; i++) {
-        SetPokeIcon(syswk, PokeParty_ToBoxPkm(PokeParty_GetPkm(syswk->param->party, i)),
-                    syswk->app->pokeIconId[BOX2_PARTY_POS + i]);
-        Box2Obj_SetVisible(syswk->app, syswk->app->pokeIconId[BOX2_PARTY_POS + i], FALSE);
+        SetPokemonIcon(syswk, PokeParty_ToBoxPkm(PokeParty_GetPkm(syswk->param->party, i)),
+                       syswk->app->pokemonIconId[BOX2_PARTY_POSITION + i]);
+        Box2Obj_SetVisible(syswk->app, syswk->app->pokemonIconId[BOX2_PARTY_POSITION + i], FALSE);
     }
 }
 
-void Box2Obj_GetIconPos(u32 pos, s16 *x, s16 *y, u32 mode) {
-    if (pos < BOX2_TRAY_POKE_MAX) {
+void Box2Obj_GetIconPosition(u32 pos, s16 *x, s16 *y, u32 mode) {
+    if (pos < BOX2_TRAY_POKEMON_MAX) {
         *x = (pos % 6 + 1) * 24;
         *y = pos / 6 * 24 + 48;
     } else {
-        pos -= BOX2_TRAY_POKE_MAX;
-        *x = sPartyPokePos[pos].x;
-        *y = sPartyPokePos[pos].y - 144;
-        if (mode == BOX2_ICON_POS_PARTY_RIGHT) {
+        pos -= BOX2_TRAY_POKEMON_MAX;
+        *x = sPartyPokemonPosition[pos].x;
+        *y = sPartyPokemonPosition[pos].y - 144;
+        if (mode == BOX2_ICON_POSITION_PARTY_RIGHT) {
             *x += 152;
         }
     }
@@ -605,11 +606,11 @@ void Box2Obj_PutPartyIconsLeftBelow(Box2SysWork *syswk, BOOL hideGet) {
     u32 i;
 
     for (i = 0; i < PARTY_SIZE; i++) {
-        u32 id = syswk->app->pokeIconId[BOX2_PARTY_POS + i];
+        u32 id = syswk->app->pokemonIconId[BOX2_PARTY_POSITION + i];
 
-        Box2Obj_SetPos(syswk->app, id, sPartyPokePos[i].x, sPartyPokePos[i].y, CLACT_SURFACE_MAIN);
-        Box2Obj_SetIconPriority(syswk->app, BOX2_PARTY_POS + i, TRUE);
-        if (i < count && (hideGet == FALSE || syswk->pos != BOX2_PARTY_POS + i)) {
+        Box2Obj_SetPosition(syswk->app, id, sPartyPokemonPosition[i].x, sPartyPokemonPosition[i].y, CLACT_SURFACE_MAIN);
+        Box2Obj_SetIconPriority(syswk->app, BOX2_PARTY_POSITION + i, TRUE);
+        if (i < count && (hideGet == FALSE || syswk->pos != BOX2_PARTY_POSITION + i)) {
             Box2Obj_SetVisible(syswk->app, id, TRUE);
         } else {
             Box2Obj_SetVisible(syswk->app, id, FALSE);
@@ -622,13 +623,13 @@ void Box2Obj_HidePartyRangeIcons(Box2SysWork *syswk) {
     u32 pos;
     u32 x;
 
-    if (syswk->pos >= BOX2_PARTY_POS) {
-        pos = syswk->pos - BOX2_PARTY_POS;
+    if (syswk->pos >= BOX2_PARTY_POSITION) {
+        pos = syswk->pos - BOX2_PARTY_POSITION;
         x = pos & 1;
         for (i = 0; i < PARTY_SIZE; i++) {
             if ((i & 1) >= x && (i & 1) < x + syswk->app->rangeWidth && (i >> 1) >= (pos >> 1) &&
                 (i >> 1) < (pos >> 1) + syswk->app->rangeHeight) {
-                Box2Obj_SetVisible(syswk->app, syswk->app->pokeIconId[BOX2_PARTY_POS + i], FALSE);
+                Box2Obj_SetVisible(syswk->app, syswk->app->pokemonIconId[BOX2_PARTY_POSITION + i], FALSE);
             }
         }
     }
@@ -639,10 +640,11 @@ void Box2Obj_PutPartyIconsRightBelow(Box2SysWork *syswk) {
     u32 i;
 
     for (i = 0; i < PARTY_SIZE; i++) {
-        u32 id = syswk->app->pokeIconId[BOX2_PARTY_POS + i];
+        u32 id = syswk->app->pokemonIconId[BOX2_PARTY_POSITION + i];
 
-        Box2Obj_SetPos(syswk->app, id, sPartyPokePos[i].x + 152, sPartyPokePos[i].y, CLACT_SURFACE_MAIN);
-        Box2Obj_SetIconPriority(syswk->app, BOX2_PARTY_POS + i, TRUE);
+        Box2Obj_SetPosition(syswk->app, id, sPartyPokemonPosition[i].x + 152, sPartyPokemonPosition[i].y,
+                            CLACT_SURFACE_MAIN);
+        Box2Obj_SetIconPriority(syswk->app, BOX2_PARTY_POSITION + i, TRUE);
         if (i < count) {
             Box2Obj_SetVisible(syswk->app, id, TRUE);
         } else {
@@ -656,10 +658,11 @@ void Box2Obj_PutPartyIconsLeft(Box2SysWork *syswk) {
     u32 i;
 
     for (i = 0; i < PARTY_SIZE; i++) {
-        u32 id = syswk->app->pokeIconId[BOX2_PARTY_POS + i];
+        u32 id = syswk->app->pokemonIconId[BOX2_PARTY_POSITION + i];
 
-        Box2Obj_SetPos(syswk->app, id, sPartyPokePos[i].x, sPartyPokePos[i].y - 144, CLACT_SURFACE_MAIN);
-        Box2Obj_SetIconPriority(syswk->app, BOX2_PARTY_POS + i, TRUE);
+        Box2Obj_SetPosition(syswk->app, id, sPartyPokemonPosition[i].x, sPartyPokemonPosition[i].y - 144,
+                            CLACT_SURFACE_MAIN);
+        Box2Obj_SetIconPriority(syswk->app, BOX2_PARTY_POSITION + i, TRUE);
         if (i < count) {
             Box2Obj_SetVisible(syswk->app, id, TRUE);
         } else {
@@ -673,10 +676,11 @@ void Box2Obj_PutPartyIconsRight(Box2SysWork *syswk) {
     u32 i;
 
     for (i = 0; i < PARTY_SIZE; i++) {
-        u32 id = syswk->app->pokeIconId[BOX2_PARTY_POS + i];
+        u32 id = syswk->app->pokemonIconId[BOX2_PARTY_POSITION + i];
 
-        Box2Obj_SetPos(syswk->app, id, sPartyPokePos[i].x + 152, sPartyPokePos[i].y - 144, CLACT_SURFACE_MAIN);
-        Box2Obj_SetIconPriority(syswk->app, BOX2_PARTY_POS + i, TRUE);
+        Box2Obj_SetPosition(syswk->app, id, sPartyPokemonPosition[i].x + 152, sPartyPokemonPosition[i].y - 144,
+                            CLACT_SURFACE_MAIN);
+        Box2Obj_SetIconPriority(syswk->app, BOX2_PARTY_POSITION + i, TRUE);
         if (i < count) {
             Box2Obj_SetVisible(syswk->app, id, TRUE);
         } else {
@@ -685,30 +689,30 @@ void Box2Obj_PutPartyIconsRight(Box2SysWork *syswk) {
     }
 }
 
-void Box2Obj_SetIconPriority(Box2AppWork *app, u32 iconPos, BOOL put) {
-    u32 id = app->pokeIconId[iconPos];
+void Box2Obj_SetIconPriority(Box2AppWork *app, u32 iconPosition, BOOL put) {
+    u32 id = app->pokemonIconId[iconPosition];
 
     if (put == FALSE) {
         SetBgPriority(app, id, 0);
         SetSoftPriority(app, id, 20);
     } else {
-        if (iconPos < BOX2_TRAY_POKE_MAX || iconPos == BOX2_BOXLIST_POS) {
+        if (iconPosition < BOX2_TRAY_POKEMON_MAX || iconPosition == BOX2_BOXLIST_POSITION) {
             SetBgPriority(app, id, 3);
         } else {
             SetBgPriority(app, id, 1);
         }
-        SetSoftPriority(app, id, 146 - iconPos * 2);
+        SetSoftPriority(app, id, 146 - iconPosition * 2);
     }
 }
 
-void Box2Obj_SetIconPriorityAt(Box2AppWork *app, u32 iconPos, u32 pos, BOOL put) {
-    u32 id = app->pokeIconId[iconPos];
+void Box2Obj_SetIconPriorityAt(Box2AppWork *app, u32 iconPosition, u32 pos, BOOL put) {
+    u32 id = app->pokemonIconId[iconPosition];
 
     if (put == FALSE) {
         SetBgPriority(app, id, 0);
         SetSoftPriority(app, id, 20);
     } else {
-        if (pos < BOX2_TRAY_POKE_MAX) {
+        if (pos < BOX2_TRAY_POKEMON_MAX) {
             SetBgPriority(app, id, 3);
         } else {
             SetBgPriority(app, id, 1);
@@ -732,20 +736,20 @@ void Box2Obj_ScrollTrayIcons(Box2SysWork *syswk, s32 mv) {
         end = -8;
         start = 176;
     }
-    for (i = 0; i < BOX2_TRAY_POKE_MAX; i++) {
-        id = syswk->app->pokeIconId[i];
-        Box2Obj_GetPos(syswk->app, id, &x, &y, CLACT_SURFACE_MAIN);
+    for (i = 0; i < BOX2_TRAY_POKEMON_MAX; i++) {
+        id = syswk->app->pokemonIconId[i];
+        Box2Obj_GetPosition(syswk->app, id, &x, &y, CLACT_SURFACE_MAIN);
         x = x + mv;
         if (x == end) {
             x = start;
-            TransferIconChar(syswk->app, syswk->app->pokeIconChar[i], id, syswk->app->pokeIconPal[i]);
-            Box2Obj_SetVisible(syswk->app, id, syswk->app->pokeIconExist[i]);
+            TransferIconChar(syswk->app, syswk->app->pokemonIconChar[i], id, syswk->app->pokeIconPal[i]);
+            Box2Obj_SetVisible(syswk->app, id, syswk->app->pokemonIconExist[i]);
             if (syswk->app->boxJumpOpen == 0 &&
                 (syswk->param->mode == BOX2_MODE_MOVE_ITEMS || syswk->param->mode == BOX2_MODE_DREAM_WORLD)) {
                 SetIconBlendChecked(syswk, i);
             }
         }
-        Box2Obj_SetPos(syswk->app, id, x, y, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, id, x, y, CLACT_SURFACE_MAIN);
     }
 }
 
@@ -756,21 +760,22 @@ void Box2Obj_MovePartyIconsWithFrame(Box2SysWork *syswk) {
     s16 py;
     u16 i;
 
-    BGWinFrame_GetPos(syswk->app->bgWinFrame, BOX2_FRAME_PARTY, &x, &y);
+    BGWinFrame_GetPos(syswk->app->bgWindowFrame, BOX2_FRAME_PARTY, &x, &y);
     py = y * 8;
     px = x * 8;
     for (i = 0; i < PARTY_SIZE; i++) {
-        Box2Obj_SetPos(syswk->app, syswk->app->pokeIconId[BOX2_PARTY_POS + i], px + sPartyFramePokePos[i][0],
-                       py + sPartyFramePokePos[i][1], CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, syswk->app->pokemonIconId[BOX2_PARTY_POSITION + i],
+                            px + sPartyFramePokemonPosition[i][0], py + sPartyFramePokemonPosition[i][1],
+                            CLACT_SURFACE_MAIN);
     }
 }
 
-void Box2PokeFree_Start(Box2PokeFreeWork *wk) {
+void Box2PokemonFree_Start(Box2PokemonFreeWork *wk) {
     ClActorScale scale;
     ClActorPos center;
 
     wk->scale = 4096.0f;
-    wk->scaleCnt = 0;
+    wk->scaleCount = 0;
     ClActor_SetAffineMode(wk->cap, NNS_G2D_RND_AFFINE_OVERWRITE_NORMAL);
     scale.x = wk->scale;
     scale.y = wk->scale;
@@ -780,12 +785,12 @@ void Box2PokeFree_Start(Box2PokeFreeWork *wk) {
     ClActor_SetAffineCenter(wk->cap, &center);
 }
 
-BOOL Box2PokeFree_Shrink(Box2PokeFreeWork *wk) {
+BOOL Box2PokemonFree_Shrink(Box2PokemonFreeWork *wk) {
     ClActorScale scale;
 
-    wk->scaleCnt++;
+    wk->scaleCount++;
     wk->scale -= 102.0f;
-    if (wk->scaleCnt == 40) {
+    if (wk->scaleCount == 40) {
         return FALSE;
     }
     scale.x = wk->scale;
@@ -794,13 +799,13 @@ BOOL Box2PokeFree_Shrink(Box2PokeFreeWork *wk) {
     return TRUE;
 }
 
-BOOL Box2PokeFree_Grow(Box2PokeFreeWork *wk) {
+BOOL Box2PokemonFree_Grow(Box2PokemonFreeWork *wk) {
     ClActorScale scale;
 
-    wk->scaleCnt -= 2;
+    wk->scaleCount -= 2;
     wk->scale += 102.0f;
     wk->scale += 102.0f;
-    if (wk->scaleCnt == 0) {
+    if (wk->scaleCount == 0) {
         return FALSE;
     }
     scale.x = wk->scale;
@@ -809,12 +814,12 @@ BOOL Box2PokeFree_Grow(Box2PokeFreeWork *wk) {
     return TRUE;
 }
 
-void Box2PokeFree_End(Box2PokeFreeWork *wk) {
+void Box2PokemonFree_End(Box2PokemonFreeWork *wk) {
     ClActor_SetVisible(wk->cap, FALSE);
-    Box2PokeFree_ResetActor(wk);
+    Box2PokemonFree_ResetActor(wk);
 }
 
-void Box2PokeFree_ResetActor(Box2PokeFreeWork *wk) {
+void Box2PokemonFree_ResetActor(Box2PokemonFreeWork *wk) {
     ClActorScale scale;
     ClActorPos center;
 
@@ -834,24 +839,24 @@ static void SetIconsBlend(Box2SysWork *syswk, BOOL blend, u32 start, u32 end, BO
         if (syswk->param->mode == BOX2_MODE_DREAM_WORLD) {
             for (i = start; i < end; i++) {
                 if (Box2Main_IsSpeciesSendable(syswk, i) == TRUE &&
-                    Box2Main_GetPokeParam(syswk, i, syswk->tray, PKM_PARAM_IS_EGG, NULL) == 0) {
-                    SetBlend(syswk->app, syswk->app->pokeIconId[i], FALSE);
+                    Box2Main_GetPokemonParam(syswk, i, syswk->tray, PKM_PARAM_IS_EGG, NULL) == 0) {
+                    SetBlend(syswk->app, syswk->app->pokemonIconId[i], FALSE);
                 } else {
-                    SetBlend(syswk->app, syswk->app->pokeIconId[i], TRUE);
+                    SetBlend(syswk->app, syswk->app->pokemonIconId[i], TRUE);
                 }
             }
         } else {
             for (i = start; i < end; i++) {
-                if (Box2Main_GetPokeParam(syswk, i, syswk->tray, PKM_PARAM_ITEM, NULL) == 0) {
-                    SetBlend(syswk->app, syswk->app->pokeIconId[i], TRUE);
+                if (Box2Main_GetPokemonParam(syswk, i, syswk->tray, PKM_PARAM_ITEM, NULL) == 0) {
+                    SetBlend(syswk->app, syswk->app->pokemonIconId[i], TRUE);
                 } else {
-                    SetBlend(syswk->app, syswk->app->pokeIconId[i], FALSE);
+                    SetBlend(syswk->app, syswk->app->pokemonIconId[i], FALSE);
                 }
             }
         }
     } else {
         for (i = start; i < end; i++) {
-            SetBlend(syswk->app, syswk->app->pokeIconId[i], blend);
+            SetBlend(syswk->app, syswk->app->pokemonIconId[i], blend);
         }
     }
 }
@@ -865,15 +870,15 @@ void Box2Obj_SetIconsBlend(Box2SysWork *syswk, u32 flags, BOOL blend) {
         check = FALSE;
     }
     if (flags & BOX2_ICON_GROUP_TRAY) {
-        SetIconsBlend(syswk, blend, 0, BOX2_TRAY_POKE_MAX, check);
+        SetIconsBlend(syswk, blend, 0, BOX2_TRAY_POKEMON_MAX, check);
     }
     if (flags & BOX2_ICON_GROUP_PARTY_AND_HELD) {
-        SetIconsBlend(syswk, blend, BOX2_TRAY_POKE_MAX, NELEMS(syswk->app->pokeIconId), check);
+        SetIconsBlend(syswk, blend, BOX2_TRAY_POKEMON_MAX, NELEMS(syswk->app->pokemonIconId), check);
     }
 }
 
-void Box2Obj_SetIconBlend(Box2AppWork *app, u32 iconPos, BOOL blend) {
-    SetBlend(app, app->pokeIconId[iconPos], blend);
+void Box2Obj_SetIconBlend(Box2AppWork *app, u32 iconPosition, BOOL blend) {
+    SetBlend(app, app->pokemonIconId[iconPosition], blend);
 }
 
 static void SetIconBlendChecked(Box2SysWork *syswk, u32 pos) {
@@ -897,11 +902,11 @@ void Box2Obj_PickUpRangeIcons(Box2SysWork *syswk, u32 pos, int width, int height
     y = pos / rowWidth;
     for (j = 0; j < height; j++) {
         for (i = 0; i < width; i++) {
-            Box2Obj_GetPos(app, app->pokeIconId[x + (y + j) * rowWidth + i], &px, &py, CLACT_SURFACE_MAIN);
-            tmp = app->pokeIconId[BOX2_BOXLIST_POS + j * width + i];
-            app->pokeIconId[BOX2_BOXLIST_POS + j * width + i] = app->pokeIconId[x + (y + j) * rowWidth + i];
-            app->pokeIconId[x + (y + j) * rowWidth + i] = tmp;
-            Box2Obj_SetPos(app, app->pokeIconId[x + (y + j) * rowWidth + i], px, py, CLACT_SURFACE_MAIN);
+            Box2Obj_GetPosition(app, app->pokemonIconId[x + (y + j) * rowWidth + i], &px, &py, CLACT_SURFACE_MAIN);
+            tmp = app->pokemonIconId[BOX2_BOXLIST_POSITION + j * width + i];
+            app->pokemonIconId[BOX2_BOXLIST_POSITION + j * width + i] = app->pokemonIconId[x + (y + j) * rowWidth + i];
+            app->pokemonIconId[x + (y + j) * rowWidth + i] = tmp;
+            Box2Obj_SetPosition(app, app->pokemonIconId[x + (y + j) * rowWidth + i], px, py, CLACT_SURFACE_MAIN);
             Box2Obj_SetIconPriority(app, x + (y + j) * rowWidth + i, TRUE);
         }
     }
@@ -918,17 +923,18 @@ void Box2Obj_PutDownRangeIcons(Box2AppWork *app, u32 pos, int width, int height)
     int j;
     u8 tmp;
 
-    Box2Obj_GetPos(app, app->pokeIconId[BOX2_BOXLIST_POS], &px, &py, CLACT_SURFACE_MAIN);
+    Box2Obj_GetPosition(app, app->pokemonIconId[BOX2_BOXLIST_POSITION], &px, &py, CLACT_SURFACE_MAIN);
     x = pos % 6;
     y = pos / 6;
     for (j = 0; j < height; j++) {
         for (i = 0; i < width; i++) {
-            Box2Obj_GetPos(app, app->pokeIconId[BOX2_BOXLIST_POS + j * 6 + i], &px, &py, CLACT_SURFACE_MAIN);
-            tmp = app->pokeIconId[x + (y + j) * 6 + i];
-            app->pokeIconId[x + (y + j) * 6 + i] = app->pokeIconId[BOX2_BOXLIST_POS + j * 6 + i];
-            app->pokeIconId[BOX2_BOXLIST_POS + j * 6 + i] = tmp;
+            Box2Obj_GetPosition(app, app->pokemonIconId[BOX2_BOXLIST_POSITION + j * 6 + i], &px, &py,
+                                CLACT_SURFACE_MAIN);
+            tmp = app->pokemonIconId[x + (y + j) * 6 + i];
+            app->pokemonIconId[x + (y + j) * 6 + i] = app->pokemonIconId[BOX2_BOXLIST_POSITION + j * 6 + i];
+            app->pokemonIconId[BOX2_BOXLIST_POSITION + j * 6 + i] = tmp;
 
-            Box2Obj_SetPos(app, app->pokeIconId[BOX2_BOXLIST_POS + j * 6 + i], px, py, CLACT_SURFACE_MAIN);
+            Box2Obj_SetPosition(app, app->pokemonIconId[BOX2_BOXLIST_POSITION + j * 6 + i], px, py, CLACT_SURFACE_MAIN);
         }
     }
 }
@@ -940,17 +946,17 @@ void Box2Obj_MoveHeldIcons(Box2SysWork *syswk) {
     int i;
 
     if (syswk->pickState != BOX2_PICK_NONE) {
-        Box2Obj_GetPos(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_CURSOR, &x, &y, CLACT_SURFACE_MAIN);
         if (syswk->param->mode == BOX2_MODE_MOVE_ITEMS) {
             y += 8;
-            Box2Obj_SetPos(syswk->app, BOX2_ACTOR_ITEM_ICON, x, y, CLACT_SURFACE_MAIN);
+            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_ITEM_ICON, x, y, CLACT_SURFACE_MAIN);
         } else {
             y += 4;
             for (j = 0; j < syswk->app->rangeHeight; j++) {
                 for (i = 0; i < syswk->app->rangeWidth; i++) {
-                    Box2Obj_SetPos(syswk->app,
-                                   syswk->app->pokeIconId[BOX2_BOXLIST_POS + j * syswk->app->rangeWidth + i],
-                                   x + i * 24, y + j * 24, CLACT_SURFACE_MAIN);
+                    Box2Obj_SetPosition(
+                        syswk->app, syswk->app->pokemonIconId[BOX2_BOXLIST_POSITION + j * syswk->app->rangeWidth + i],
+                        x + i * 24, y + j * 24, CLACT_SURFACE_MAIN);
                 }
             }
             Box2Obj_PutRangeCount(syswk->app, x, y + 9);
@@ -959,36 +965,36 @@ void Box2Obj_MoveHeldIcons(Box2SysWork *syswk) {
             Box2Obj_MoveItemOutline(syswk->app);
         } else {
             if (syswk->app->actors[BOX2_ACTOR_ITEM_OUTLINE] == NULL) {
-                Box2Obj_PutPokeOutline(syswk);
+                Box2Obj_PutPokemonOutline(syswk);
             }
             if (syswk->moveMode != BOX2_MOVE_MODE_RANGE) {
-                Box2Obj_MoveOutlineToIcon(syswk->app, BOX2_BOXLIST_POS);
+                Box2Obj_MoveOutlineToIcon(syswk->app, BOX2_BOXLIST_POSITION);
             } else {
-                Box2Obj_ShowPokeOutline(syswk, FALSE);
+                Box2Obj_ShowPokemonOutline(syswk, FALSE);
             }
         }
     }
 }
 
-void Box2Obj_UpdatePokeIconPalette(Box2SysWork *syswk, u32 tray, u32 pos) {
-    u32 palette = GetPokeIconPalette(syswk, Box2Main_GetBoxPkm(syswk, tray, pos));
+void Box2Obj_UpdatePokemonIconPalette(Box2SysWork *syswk, u32 tray, u32 pos) {
+    u32 palette = GetPokemonIconPalette(syswk, Box2Main_GetBoxPkm(syswk, tray, pos));
 
-    if (pos < BOX2_TRAY_POKE_MAX) {
+    if (pos < BOX2_TRAY_POKEMON_MAX) {
         syswk->app->pokeIconPal[pos] = palette;
     }
-    SetPalette(syswk->app, syswk->app->pokeIconId[pos], palette);
+    SetPalette(syswk->app, syswk->app->pokemonIconId[pos], palette);
 }
 
-static void ClearPokeGraResources(Box2AppWork *app) {
-    app->chrRes[BOX2_CHAR_POKE_GRA_FIRST] = BOX2_RES_NONE;
-    app->palRes[BOX2_PAL_POKE_GRA_FIRST] = BOX2_RES_NONE;
-    app->cellRes[BOX2_CELL_POKE_GRA_FIRST] = BOX2_RES_NONE;
-    app->chrRes[BOX2_CHAR_POKE_GRA_SECOND] = BOX2_RES_NONE;
-    app->palRes[BOX2_PAL_POKE_GRA_SECOND] = BOX2_RES_NONE;
-    app->cellRes[BOX2_CELL_POKE_GRA_SECOND] = BOX2_RES_NONE;
+static void ClearPokemonGraphicResources(Box2AppWork *app) {
+    app->chrRes[BOX2_CHAR_POKEMON_GRAPHIC_FIRST] = BOX2_RESOURCE_NONE;
+    app->palRes[BOX2_PALETTE_POKEMON_GRAPHIC_FIRST] = BOX2_RESOURCE_NONE;
+    app->cellRes[BOX2_CELL_POKEMON_GRAPHIC_FIRST] = BOX2_RESOURCE_NONE;
+    app->chrRes[BOX2_CHAR_POKEMON_GRAPHIC_SECOND] = BOX2_RESOURCE_NONE;
+    app->palRes[BOX2_PALETTE_POKEMON_GRAPHIC_SECOND] = BOX2_RESOURCE_NONE;
+    app->cellRes[BOX2_CELL_POKEMON_GRAPHIC_SECOND] = BOX2_RESOURCE_NONE;
 }
 
-void Box2Obj_ShowPokeGra(Box2SysWork *syswk, Box2PokeInfo *info, u32 id) {
+void Box2Obj_ShowPokemonGraphic(Box2SysWork *syswk, Box2PokemonInfo *info, u32 id) {
     u32 *chr;
     u32 *pal;
     u32 *cell;
@@ -997,16 +1003,16 @@ void Box2Obj_ShowPokeGra(Box2SysWork *syswk, Box2PokeInfo *info, u32 id) {
     ArcTool *arc;
     BOOL encrypted;
 
-    if (syswk->app->pokegraSwap == 0) {
-        chr = &syswk->app->chrRes[BOX2_CHAR_POKE_GRA_FIRST];
-        pal = &syswk->app->palRes[BOX2_PAL_POKE_GRA_FIRST];
-        cell = &syswk->app->cellRes[BOX2_CELL_POKE_GRA_FIRST];
+    if (syswk->app->pokemonGraphicSwap == 0) {
+        chr = &syswk->app->chrRes[BOX2_CHAR_POKEMON_GRAPHIC_FIRST];
+        pal = &syswk->app->palRes[BOX2_PALETTE_POKEMON_GRAPHIC_FIRST];
+        cell = &syswk->app->cellRes[BOX2_CELL_POKEMON_GRAPHIC_FIRST];
         palOffset = 0x60;
         other = id + 1;
     } else {
-        chr = &syswk->app->chrRes[BOX2_CHAR_POKE_GRA_SECOND];
-        pal = &syswk->app->palRes[BOX2_PAL_POKE_GRA_SECOND];
-        cell = &syswk->app->cellRes[BOX2_CELL_POKE_GRA_SECOND];
+        chr = &syswk->app->chrRes[BOX2_CHAR_POKEMON_GRAPHIC_SECOND];
+        pal = &syswk->app->palRes[BOX2_PALETTE_POKEMON_GRAPHIC_SECOND];
+        cell = &syswk->app->cellRes[BOX2_CELL_POKEMON_GRAPHIC_SECOND];
         palOffset = 0x80;
         other = id;
         id++;
@@ -1030,7 +1036,7 @@ void Box2Obj_ShowPokeGra(Box2SysWork *syswk, Box2PokeInfo *info, u32 id) {
     if (syswk->app->actors[other] != NULL) {
         Box2Obj_SetVisible(syswk->app, other, FALSE);
     }
-    syswk->app->pokegraSwap ^= 1;
+    syswk->app->pokemonGraphicSwap ^= 1;
 }
 
 static void LoadInfoResources(Box2AppWork *app) {
@@ -1044,28 +1050,28 @@ static void LoadInfoResources(Box2AppWork *app) {
     app->cellRes[BOX2_CELL_TYPE_ICON] =
         ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTypeIconCellFile(BOX2_OBJ_MAPPING_128K),
                                AppMenuCommon_GetTypeIconAnimFile(BOX2_OBJ_MAPPING_128K), HEAPID_BOX2_APP);
-    app->palRes[BOX2_PAL_TYPE_ICON] =
+    app->palRes[BOX2_PALETTE_TYPE_ICON] =
         ClActSys_LoadPltt(arc, AppMenuCommon_GetTypeIconPaletteFile(), CLACT_VRAM_SUB, 0, HEAPID_BOX2_APP);
     app->chrRes[BOX2_CHAR_MARK_SUB] = ClActSys_LoadChars(
         arc, AppMenuCommon_GetMarkingIconCharFile(BOX2_OBJ_MAPPING_128K), FALSE, CLACT_VRAM_SUB, HEAPID_BOX2_APP);
     app->cellRes[BOX2_CELL_MARK_SUB] =
         ClActSys_LoadCellAnims(arc, AppMenuCommon_GetMarkingIconCellFile(BOX2_OBJ_MAPPING_128K),
                                AppMenuCommon_GetMarkingIconAnimFile(BOX2_OBJ_MAPPING_128K), HEAPID_BOX2_APP);
-    app->palRes[BOX2_PAL_MARK_SUB] =
+    app->palRes[BOX2_PALETTE_MARK_SUB] =
         ClActSys_LoadPltt(arc, AppMenuCommon_GetMarkingIconPaletteFile(), CLACT_VRAM_SUB, 0xa0, HEAPID_BOX2_APP);
     app->chrRes[BOX2_CHAR_POKERUS] = ClActSys_LoadChars(
         arc, AppMenuCommon_GetPokerusIconCharFile(BOX2_OBJ_MAPPING_128K), FALSE, CLACT_VRAM_SUB, HEAPID_BOX2_APP);
     app->cellRes[BOX2_CELL_POKERUS] =
         ClActSys_LoadCellAnims(arc, AppMenuCommon_GetPokerusIconCellFile(BOX2_OBJ_MAPPING_128K),
                                AppMenuCommon_GetPokerusIconAnimFile(BOX2_OBJ_MAPPING_128K), HEAPID_BOX2_APP);
-    app->palRes[BOX2_PAL_POKERUS] =
+    app->palRes[BOX2_PALETTE_POKERUS] =
         ClActSys_LoadPltt(arc, AppMenuCommon_GetPokerusIconPaletteFile(), CLACT_VRAM_SUB, 0xc0, HEAPID_BOX2_APP);
     app->chrRes[BOX2_CHAR_MARK_MAIN] = ClActSys_LoadChars(
         arc, AppMenuCommon_GetMarkingIconCharFile(BOX2_OBJ_MAPPING_128K), FALSE, CLACT_VRAM_MAIN, HEAPID_BOX2_APP);
     app->cellRes[BOX2_CELL_MARK_MAIN] =
         ClActSys_LoadCellAnims(arc, AppMenuCommon_GetMarkingIconCellFile(BOX2_OBJ_MAPPING_128K),
                                AppMenuCommon_GetMarkingIconAnimFile(BOX2_OBJ_MAPPING_128K), HEAPID_BOX2_APP);
-    app->palRes[BOX2_PAL_MARK_MAIN] =
+    app->palRes[BOX2_PALETTE_MARK_MAIN] =
         ClActSys_LoadPltt(arc, AppMenuCommon_GetMarkingIconPaletteFile(), CLACT_VRAM_MAIN, 0x1c0, HEAPID_BOX2_APP);
     app->chrRes[BOX2_CHAR_SEARCH_BUTTON] = ClActSys_LoadChars(arc, 175, FALSE, CLACT_VRAM_MAIN, HEAPID_BOX2_APP);
     app->cellRes[BOX2_CELL_SEARCH_BUTTON] = ClActSys_LoadCellAnims(arc, 174, 173, HEAPID_BOX2_APP);
@@ -1088,15 +1094,15 @@ static void ShowTypeIcons(Box2AppWork *app, u32 type1, u32 type2) {
     u32 id = BOX2_ACTOR_TYPE_ICON + type1;
 
     Box2Obj_SetVisible(app, id, TRUE);
-    Box2Obj_SetPos(app, id, 88, 56, CLACT_SURFACE_SUB);
+    Box2Obj_SetPosition(app, id, 88, 56, CLACT_SURFACE_SUB);
     if (type2 != 0 && type1 != type2) {
         id = BOX2_ACTOR_TYPE_ICON + type2;
         Box2Obj_SetVisible(app, id, TRUE);
-        Box2Obj_SetPos(app, id, 122, 56, CLACT_SURFACE_SUB);
+        Box2Obj_SetPosition(app, id, 122, 56, CLACT_SURFACE_SUB);
     }
 }
 
-void Box2Obj_PutTypeIcons(Box2AppWork *app, Box2PokeInfo *info) {
+void Box2Obj_PutTypeIcons(Box2AppWork *app, Box2PokemonInfo *info) {
     u32 i;
 
     for (i = BOX2_ACTOR_TYPE_ICON; i < BOX2_ACTOR_TYPE_ICON + 17; i++) {
@@ -1110,7 +1116,7 @@ void Box2Obj_PutTypeIcons(Box2AppWork *app, Box2PokeInfo *info) {
 static void LoadItemIconPalette(Box2AppWork *app) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_ITEMGRA, HEAPID_BOX2_APP);
 
-    app->palRes[BOX2_PAL_ITEM_ICON] =
+    app->palRes[BOX2_PALETTE_ITEM_ICON] =
         ClActSys_LoadPltt(arc, GetItemGraphicsDatID(0, ITEM_FILE_ICON_PLTT), CLACT_VRAM_MAIN, 0x1a0, HEAPID_BOX2_APP);
     GFL_ArcToolFree(arc);
 }
@@ -1146,24 +1152,24 @@ void Box2Obj_SetItemIconAffine(Box2AppWork *app, BOOL affine) {
     }
 }
 
-void Box2Obj_SetItemIconPos(Box2AppWork *app, s16 x, s16 y) {
-    Box2Obj_SetPos(app, BOX2_ACTOR_ITEM_ICON, x, y, CLACT_SURFACE_MAIN);
+void Box2Obj_SetItemIconPosition(Box2AppWork *app, s16 x, s16 y) {
+    Box2Obj_SetPosition(app, BOX2_ACTOR_ITEM_ICON, x, y, CLACT_SURFACE_MAIN);
 }
 
 void Box2Obj_PutItemIconAtIcon(Box2AppWork *app, u32 pos, u32 mode) {
     s16 x;
     s16 y;
 
-    Box2Obj_GetIconPos(pos, &x, &y, mode);
-    Box2Obj_SetItemIconPos(app, x + 8, y + 8);
+    Box2Obj_GetIconPosition(pos, &x, &y, mode);
+    Box2Obj_SetItemIconPosition(app, x + 8, y + 8);
 }
 
 void Box2Obj_PutItemIconAtCursor(Box2AppWork *app, u32 pos, u32 mode) {
     s16 x;
     s16 y;
 
-    Box2Obj_GetIconPos(pos, &x, &y, mode);
-    Box2Obj_SetItemIconPos(app, x, y + 4);
+    Box2Obj_GetIconPosition(pos, &x, &y, mode);
+    Box2Obj_SetItemIconPosition(app, x, y + 4);
 }
 
 void Box2Obj_InitItemOutline(Box2AppWork *app) {
@@ -1173,13 +1179,13 @@ void Box2Obj_InitItemOutline(Box2AppWork *app) {
     u32 i;
 
     if (app->getItem != 0) {
-        Box2Obj_GetPos(app, BOX2_ACTOR_ITEM_ICON, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(app, BOX2_ACTOR_ITEM_ICON, &x, &y, CLACT_SURFACE_MAIN);
         if (app->actors[BOX2_ACTOR_ITEM_OUTLINE] == NULL) {
             data = sActorData[BOX2_ACTOR_ITEM_ICON];
             data.setup.priority = ClActor_GetPriority(app->actors[BOX2_ACTOR_ITEM_ICON]) + 1;
             data.setup.bgPriority = ClActor_GetBgPriority(app->actors[BOX2_ACTOR_ITEM_ICON]);
             data.chr = BOX2_CHAR_ITEM_ICON;
-            data.pal = BOX2_PAL_BOX_UI;
+            data.pal = BOX2_PALETTE_BOX_UI;
             data.palette = 1;
             for (i = 0; i < 8; i++) {
                 data.setup.x = x + sItemOutlineX[i];
@@ -1193,8 +1199,8 @@ void Box2Obj_InitItemOutline(Box2AppWork *app) {
             u32 bgPriority = ClActor_GetBgPriority(app->actors[BOX2_ACTOR_ITEM_ICON]);
 
             for (i = 0; i < 8; i++) {
-                Box2Obj_SetPos(app, BOX2_ACTOR_ITEM_OUTLINE + i, x + sItemOutlineX[i], y + sItemOutlineY[i],
-                               CLACT_SURFACE_MAIN);
+                Box2Obj_SetPosition(app, BOX2_ACTOR_ITEM_OUTLINE + i, x + sItemOutlineX[i], y + sItemOutlineY[i],
+                                    CLACT_SURFACE_MAIN);
                 SetSoftPriority(app, BOX2_ACTOR_ITEM_OUTLINE + i, priority + 1);
                 SetBgPriority(app, BOX2_ACTOR_ITEM_OUTLINE + i, bgPriority);
                 Box2Obj_SetVisible(app, BOX2_ACTOR_ITEM_OUTLINE + i, FALSE);
@@ -1217,10 +1223,10 @@ void Box2Obj_MoveItemOutline(Box2AppWork *app) {
     u32 i;
 
     if (app->actors[BOX2_ACTOR_ITEM_OUTLINE] != NULL) {
-        Box2Obj_GetPos(app, BOX2_ACTOR_ITEM_ICON, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(app, BOX2_ACTOR_ITEM_ICON, &x, &y, CLACT_SURFACE_MAIN);
         for (i = 0; i < 8; i++) {
-            Box2Obj_SetPos(app, BOX2_ACTOR_ITEM_OUTLINE + i, x + sItemOutlineX[i], y + sItemOutlineY[i],
-                           CLACT_SURFACE_MAIN);
+            Box2Obj_SetPosition(app, BOX2_ACTOR_ITEM_OUTLINE + i, x + sItemOutlineX[i], y + sItemOutlineY[i],
+                                CLACT_SURFACE_MAIN);
         }
     }
 }
@@ -1302,11 +1308,11 @@ void Box2Obj_ShowCursor(Box2SysWork *syswk, BOOL show) {
     }
 }
 
-void Box2Obj_PutPokeOutline(Box2SysWork *syswk) {
-    Box2Obj_PutPokeOutlineAt(syswk, syswk->pos);
+void Box2Obj_PutPokemonOutline(Box2SysWork *syswk) {
+    Box2Obj_PutPokemonOutlineAt(syswk, syswk->pos);
 }
 
-void Box2Obj_PutPokeOutlineAt(Box2SysWork *syswk, u32 pos) {
+void Box2Obj_PutPokemonOutlineAt(Box2SysWork *syswk, u32 pos) {
     Box2ActorData data;
     NNSG2dImageProxy proxy;
     s16 x;
@@ -1317,14 +1323,14 @@ void Box2Obj_PutPokeOutlineAt(Box2SysWork *syswk, u32 pos) {
 
     if (pos != BOX2_GET_NONE) {
         app = syswk->app;
-        id = app->pokeIconId[pos];
-        Box2Obj_GetPos(app, id, &x, &y, CLACT_SURFACE_MAIN);
+        id = app->pokemonIconId[pos];
+        Box2Obj_GetPosition(app, id, &x, &y, CLACT_SURFACE_MAIN);
         if (app->actors[BOX2_ACTOR_ITEM_OUTLINE] == NULL) {
-            data = sPokeIconData;
+            data = sPokemonIconData;
             data.setup.priority = ClActor_GetPriority(app->actors[id]) + 1;
             data.setup.bgPriority = ClActor_GetBgPriority(app->actors[id]);
             data.chr = id - BOX2_ACTOR_POKEICON;
-            data.pal = BOX2_PAL_BOX_UI;
+            data.pal = BOX2_PALETTE_BOX_UI;
             data.palette = 1;
             for (i = 0; i < 8; i++) {
                 data.setup.x = x + sItemOutlineX[i];
@@ -1341,8 +1347,8 @@ void Box2Obj_PutPokeOutlineAt(Box2SysWork *syswk, u32 pos) {
             bgPriority = ClActor_GetBgPriority(app->actors[id]);
             for (i = 0; i < 8; i++) {
                 ClActor_SetImageProxy(app->actors[BOX2_ACTOR_ITEM_OUTLINE + i], &proxy);
-                Box2Obj_SetPos(app, BOX2_ACTOR_ITEM_OUTLINE + i, x + sItemOutlineX[i], y + sItemOutlineY[i],
-                               CLACT_SURFACE_MAIN);
+                Box2Obj_SetPosition(app, BOX2_ACTOR_ITEM_OUTLINE + i, x + sItemOutlineX[i], y + sItemOutlineY[i],
+                                    CLACT_SURFACE_MAIN);
                 SetSoftPriority(app, BOX2_ACTOR_ITEM_OUTLINE + i, priority + 1);
                 SetBgPriority(app, BOX2_ACTOR_ITEM_OUTLINE + i, bgPriority);
                 Box2Obj_SetVisible(app, BOX2_ACTOR_ITEM_OUTLINE + i, TRUE);
@@ -1351,7 +1357,7 @@ void Box2Obj_PutPokeOutlineAt(Box2SysWork *syswk, u32 pos) {
     }
 }
 
-void Box2Obj_ShowPokeOutline(Box2SysWork *syswk, BOOL visible) {
+void Box2Obj_ShowPokemonOutline(Box2SysWork *syswk, BOOL visible) {
     u32 i;
     u32 id;
 
@@ -1359,7 +1365,7 @@ void Box2Obj_ShowPokeOutline(Box2SysWork *syswk, BOOL visible) {
         if (syswk->app->actors[BOX2_ACTOR_ITEM_OUTLINE + i] != NULL) {
             Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_ITEM_OUTLINE + i, visible);
             if (visible == TRUE && syswk->pos != BOX2_GET_NONE) {
-                id = syswk->app->pokeIconId[syswk->pos];
+                id = syswk->app->pokemonIconId[syswk->pos];
                 SetSoftPriority(syswk->app, BOX2_ACTOR_ITEM_OUTLINE + i,
                                 ClActor_GetPriority(syswk->app->actors[id]) + 1);
                 SetBgPriority(syswk->app, BOX2_ACTOR_ITEM_OUTLINE + i, ClActor_GetBgPriority(syswk->app->actors[id]));
@@ -1369,7 +1375,7 @@ void Box2Obj_ShowPokeOutline(Box2SysWork *syswk, BOOL visible) {
 }
 
 void Box2Obj_UpdateOutlinePriority(Box2SysWork *syswk, u32 pos) {
-    u32 id = syswk->app->pokeIconId[pos];
+    u32 id = syswk->app->pokemonIconId[pos];
     u32 priority = ClActor_GetPriority(syswk->app->actors[id]);
     u32 bgPriority = ClActor_GetBgPriority(syswk->app->actors[id]);
     u32 i;
@@ -1388,10 +1394,10 @@ void Box2Obj_MoveOutlineToIcon(Box2AppWork *app, u32 pos) {
     u32 i;
 
     if (pos != BOX2_GET_NONE) {
-        Box2Obj_GetPos(app, app->pokeIconId[pos], &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(app, app->pokemonIconId[pos], &x, &y, CLACT_SURFACE_MAIN);
         for (i = 0; i < 8; i++) {
-            Box2Obj_SetPos(app, BOX2_ACTOR_ITEM_OUTLINE + i, x + sItemOutlineX[i], y + sItemOutlineY[i],
-                           CLACT_SURFACE_MAIN);
+            Box2Obj_SetPosition(app, BOX2_ACTOR_ITEM_OUTLINE + i, x + sItemOutlineX[i], y + sItemOutlineY[i],
+                                CLACT_SURFACE_MAIN);
         }
     }
 }
@@ -1421,11 +1427,11 @@ void Box2Obj_MoveMarkIcons(Box2SysWork *syswk) {
     s16 py;
     u32 i;
 
-    BGWinFrame_GetPos(syswk->app->bgWinFrame, BOX2_FRAME_MARKINGS, &x, &y);
+    BGWinFrame_GetPos(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS, &x, &y);
     py = y * 8 + 8;
     px = x * 8 + 23;
     for (i = 0; i < BOX2_MARK_COUNT; i++) {
-        Box2Obj_SetPos(syswk->app, 15 + i, px + (i % 2) * 32, py + (i / 2) * 24, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, 15 + i, px + (i % 2) * 32, py + (i / 2) * 24, CLACT_SURFACE_MAIN);
     }
 }
 
@@ -1439,18 +1445,18 @@ void Box2Obj_ScrollBoxListX(Box2SysWork *syswk, s32 mv) {
     s16 y;
     u32 i;
 
-    Box2Obj_GetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
-    Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x - mv, y, CLACT_SURFACE_MAIN);
+    Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
+    Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x - mv, y, CLACT_SURFACE_MAIN);
     for (i = 0; i < BOX2_BOX_LIST_DRAW_ROWS; i++) {
-        Box2Obj_GetPos(syswk->app, BOX2_ACTOR_TRAY_ICON + i, &x, &y, CLACT_SURFACE_MAIN);
-        Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_ICON + i, x - mv, y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_TRAY_ICON + i, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_ICON + i, x - mv, y, CLACT_SURFACE_MAIN);
         BmpOam_ActorGetPos(syswk->app->fontOam[BOX2_FONT_OAM_BOX_COUNT_FIRST + i].oam, &x, &y);
         BmpOam_ActorSetPos(syswk->app->fontOam[BOX2_FONT_OAM_BOX_COUNT_FIRST + i].oam, x - mv, y);
     }
 }
 
 void Box2Obj_HideTrayHighlight(Box2AppWork *app) {
-    Box2Obj_SetPos(app, BOX2_ACTOR_TRAY_HIGHLIGHT, 300, 34, CLACT_SURFACE_MAIN);
+    Box2Obj_SetPosition(app, BOX2_ACTOR_TRAY_HIGHLIGHT, 300, 34, CLACT_SURFACE_MAIN);
 }
 
 static void PlaceTrayIcons(Box2SysWork *syswk) {
@@ -1463,19 +1469,19 @@ static void PlaceTrayIcons(Box2SysWork *syswk) {
         tray = Box2Main_GetTrayScroll(syswk, i - 1);
         data = base;
         data.setup.y += (s16)(i * 34);
-        Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_ICON + i, data.setup.x, data.setup.y, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_ICON + i, data.setup.x, data.setup.y, CLACT_SURFACE_MAIN);
         SetTrayIconChar(syswk, tray, BOX2_ACTOR_TRAY_ICON + i);
         BmpOam_ActorSetPos(syswk->app->fontOam[BOX2_FONT_OAM_BOX_COUNT_FIRST + i].oam, 316, i * 34 + 2);
         Box2Bmp_PutTrayCount(syswk, tray, i + 1);
     }
 }
 
-void Box2Obj_GetTrayIconPos(Box2AppWork *app, u32 row, s16 *x, s16 *y) {
+void Box2Obj_GetTrayIconPosition(Box2AppWork *app, u32 row, s16 *x, s16 *y) {
     u32 i;
 
     row = (row + 1) * 34;
     for (i = 0; i < BOX2_BOX_LIST_DRAW_ROWS; i++) {
-        Box2Obj_GetPos(app, BOX2_ACTOR_TRAY_ICON + i, x, y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(app, BOX2_ACTOR_TRAY_ICON + i, x, y, CLACT_SURFACE_MAIN);
         if (row == *y) {
             return;
         }
@@ -1528,7 +1534,7 @@ static void RefreshTrayIconRow(Box2SysWork *syswk, u32 tray, u32 row) {
 
     row *= 34;
     for (i = 0; i < BOX2_BOX_LIST_DRAW_ROWS; i++) {
-        Box2Obj_GetPos(syswk->app, BOX2_ACTOR_TRAY_ICON + i, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_TRAY_ICON + i, &x, &y, CLACT_SURFACE_MAIN);
         if (row == y) {
             SetTrayIconChar(syswk, tray, BOX2_ACTOR_TRAY_ICON + i);
             Box2Bmp_PutTrayCount(syswk, tray, i + 1);
@@ -1606,9 +1612,9 @@ void Box2Obj_ScrollBoxListY(Box2SysWork *syswk, s16 mv) {
         speed *= -1;
     }
     for (i = 0; i < BOX2_BOX_LIST_DRAW_ROWS; i++) {
-        Box2Obj_GetPos(syswk->app, BOX2_ACTOR_TRAY_ICON + i, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_TRAY_ICON + i, &x, &y, CLACT_SURFACE_MAIN);
         ny = y + speed;
-        Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_ICON + i, x, ny, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_ICON + i, x, ny, CLACT_SURFACE_MAIN);
         BmpOam_ActorGetPos(syswk->app->fontOam[BOX2_FONT_OAM_BOX_COUNT_FIRST + i].oam, &fx, &fy);
         nfy = fy + speed;
         BmpOam_ActorSetPos(syswk->app->fontOam[BOX2_FONT_OAM_BOX_COUNT_FIRST + i].oam, fx, nfy);
@@ -1616,21 +1622,21 @@ void Box2Obj_ScrollBoxListY(Box2SysWork *syswk, s16 mv) {
             u32 tray = Box2Main_GetTrayScroll(syswk, 4);
 
             SetTrayIconChar(syswk, tray, BOX2_ACTOR_TRAY_ICON + i);
-            Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_ICON + i, x, ny + 204, CLACT_SURFACE_MAIN);
+            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_ICON + i, x, ny + 204, CLACT_SURFACE_MAIN);
             Box2Bmp_PutTrayCount(syswk, tray, i + 1);
             BmpOam_ActorSetPos(syswk->app->fontOam[BOX2_FONT_OAM_BOX_COUNT_FIRST + i].oam, fx, nfy + 204);
         } else if (ny >= 186) {
             u32 tray = Box2Main_GetTrayScroll(syswk, -1);
 
             SetTrayIconChar(syswk, tray, BOX2_ACTOR_TRAY_ICON + i);
-            Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_ICON + i, x, ny - 204, CLACT_SURFACE_MAIN);
+            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_ICON + i, x, ny - 204, CLACT_SURFACE_MAIN);
             Box2Bmp_PutTrayCount(syswk, tray, i + 1);
             BmpOam_ActorSetPos(syswk->app->fontOam[BOX2_FONT_OAM_BOX_COUNT_FIRST + i].oam, fx, nfy - 204);
         }
     }
     if (Box2Obj_IsVisible(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT) == TRUE) {
-        Box2Obj_GetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
-        Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x, y + speed, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x, y + speed, CLACT_SURFACE_MAIN);
     }
 }
 
@@ -1639,12 +1645,12 @@ void Box2Obj_StartHighlightScroll(Box2SysWork *syswk, s32 mv) {
     s16 y;
 
     if (mv < 0 && Box2Main_GetTrayScroll(syswk, -1) == syswk->tray) {
-        Box2Obj_GetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
-        Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x, -34, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x, -34, CLACT_SURFACE_MAIN);
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, TRUE);
     } else if (mv > 0 && Box2Main_GetTrayScroll(syswk, 4) == syswk->tray) {
-        Box2Obj_GetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
-        Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x, 204, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x, 204, CLACT_SURFACE_MAIN);
         Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, TRUE);
     }
 }
@@ -1656,8 +1662,8 @@ void Box2Obj_PlaceTrayHighlight(Box2SysWork *syswk) {
 
     for (i = 0; i < BOX2_BOX_LIST_DRAW_ROWS; i++) {
         if (Box2Main_GetTrayScroll(syswk, i - 1) == syswk->tray) {
-            Box2Obj_GetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
-            Box2Obj_SetPos(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x, i * 34, CLACT_SURFACE_MAIN);
+            Box2Obj_GetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, &x, &y, CLACT_SURFACE_MAIN);
+            Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, x, i * 34, CLACT_SURFACE_MAIN);
             Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_TRAY_HIGHLIGHT, TRUE);
             return;
         }
@@ -1668,7 +1674,7 @@ void Box2Obj_PlaceTrayHighlight(Box2SysWork *syswk) {
 static void PutBoxNameFrame(Box2SysWork *syswk, u32 index) {
     s16 y = sBoxNameY[index];
 
-    Box2Obj_SetPos(syswk->app, BOX2_ACTOR_BOX_NAME_FRAME, 206, y, CLACT_SURFACE_MAIN);
+    Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_BOX_NAME_FRAME, 206, y, CLACT_SURFACE_MAIN);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_BOX_NAME_FRAME, TRUE);
     BmpOam_ActorSetPos(syswk->app->fontOam[BOX2_FONT_OAM_BOX_NAME].oam, 158, y - 8);
     BmpOam_ActorSetDrawEnable(syswk->app->fontOam[BOX2_FONT_OAM_BOX_NAME].oam, TRUE);
@@ -1745,7 +1751,7 @@ static void CreateFontOams(Box2AppWork *app) {
     setup.bitmap = app->fontOam[BOX2_FONT_OAM_BOX_NAME].bitmap;
     setup.x = 0;
     setup.y = 0;
-    setup.palette = app->palRes[BOX2_PAL_BOX_UI];
+    setup.palette = app->palRes[BOX2_PALETTE_BOX_UI];
     setup.paletteOffset = 0;
     setup.priority = 30;
     setup.bgPriority = 0;
@@ -1824,10 +1830,10 @@ void Box2Obj_ScrollFontOams(Box2AppWork *app, s32 mv) {
 
 static void InitRangeSelect(Box2SysWork *syswk) {
     MI_CpuFill8(&syswk->app->rangeSelect, 0, sizeof(Box2RangeSelect));
-    syswk->app->rangeSelect.anmMax = 384;
+    syswk->app->rangeSelect.animMax = 384;
 }
 
-void Box2Obj_SetRangeAnm(Box2SysWork *syswk, u32 anm) {
+void Box2Obj_SetRangeAnim(Box2SysWork *syswk, u32 anm) {
     syswk->app->rangeSelect.anm = anm;
 }
 
@@ -1848,14 +1854,14 @@ void Box2Obj_UpdateRangeDots(Box2SysWork *syswk) {
     int i;
     Box2RangeSelect *rs = &syswk->app->rangeSelect;
 
-    if (rs->anm != rs->prevAnm) {
+    if (rs->anm != rs->previousAnim) {
         for (i = 0; i < 16; i++) {
             Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_RANGE_DOT + i, rs->anm);
         }
     }
-    rs->prevAnm = rs->anm;
+    rs->previousAnim = rs->anm;
     rs->anmCnt++;
-    if (rs->anmCnt >= rs->anmMax) {
+    if (rs->anmCnt >= rs->animMax) {
         rs->anmCnt = 0;
     }
     width = rs->right - rs->left;
@@ -1867,14 +1873,14 @@ void Box2Obj_UpdateRangeDots(Box2SysWork *syswk) {
     half = width + height;
     length = half * 2;
     if (syswk->pickState == BOX2_PICK_RANGE_HELD) {
-        Box2Obj_GetPos(syswk->app, syswk->app->pokeIconId[BOX2_BOXLIST_POS], &x, &y, CLACT_SURFACE_MAIN);
+        Box2Obj_GetPosition(syswk->app, syswk->app->pokemonIconId[BOX2_BOXLIST_POSITION], &x, &y, CLACT_SURFACE_MAIN);
         left = x - 14;
         top = y - 6;
         right = left + width;
         bottom = top + height;
     }
     for (i = 0; i < 16; i++) {
-        pos = (rs->anmCnt + i * 24) * length / rs->anmMax % length;
+        pos = (rs->anmCnt + i * 24) * length / rs->animMax % length;
         if (pos < half) {
             if (pos < width) {
                 px = left + pos;
@@ -1893,7 +1899,7 @@ void Box2Obj_UpdateRangeDots(Box2SysWork *syswk) {
                 py = bottom - (pos - width);
             }
         }
-        Box2Obj_SetPos(syswk->app, BOX2_ACTOR_RANGE_DOT + i, px, py, CLACT_SURFACE_MAIN);
+        Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_RANGE_DOT + i, px, py, CLACT_SURFACE_MAIN);
     }
 }
 
@@ -1944,18 +1950,18 @@ static s32 Max4(s32 a, s32 b, s32 c, s32 d) {
     return d;
 }
 
-static void GetTrayPokeRect(int pos, Box2Rect *rect) {
+static void GetTrayPokemonRect(int pos, Box2Rect *rect) {
     rect->left = pos % 6 * 24 + 10;
     rect->top = pos / 6 * 24 + 42;
     rect->right = rect->left + 26;
     rect->bottom = rect->top + 22;
 }
 
-static void GetPartyPokeRect(int pos, Box2Rect *rect) {
+static void GetPartyPokemonRect(int pos, Box2Rect *rect) {
     int col;
     int row;
 
-    pos -= BOX2_PARTY_POS;
+    pos -= BOX2_PARTY_POSITION;
     col = pos % 2;
     row = pos / 2;
     rect->left = col * 40 + 178;
@@ -1968,11 +1974,11 @@ static void GetPartyPokeRect(int pos, Box2Rect *rect) {
     rect->bottom = rect->top + 22;
 }
 
-static void GetPartyPokeRectCompact(int pos, Box2Rect *rect) {
+static void GetPartyPokemonRectCompact(int pos, Box2Rect *rect) {
     s32 x;
     s32 y;
 
-    pos -= BOX2_PARTY_POS;
+    pos -= BOX2_PARTY_POSITION;
     x = pos % 2 * 24 + 178;
     y = pos / 2 * 24 + 58;
     rect->left = x;
@@ -1988,15 +1994,15 @@ void Box2Obj_SetRangeRect(Box2SysWork *syswk, int start, int end, u32 mode) {
     s32 top;
     s32 right;
 
-    if (start < BOX2_TRAY_POKE_MAX) {
-        GetTrayPokeRect(start, &rect1);
-        GetTrayPokeRect(end, &rect2);
+    if (start < BOX2_TRAY_POKEMON_MAX) {
+        GetTrayPokemonRect(start, &rect1);
+        GetTrayPokemonRect(end, &rect2);
     } else if (mode == 1) {
-        GetPartyPokeRectCompact(start, &rect1);
-        GetPartyPokeRectCompact(end, &rect2);
+        GetPartyPokemonRectCompact(start, &rect1);
+        GetPartyPokemonRectCompact(end, &rect2);
     } else {
-        GetPartyPokeRect(start, &rect1);
-        GetPartyPokeRect(end, &rect2);
+        GetPartyPokemonRect(start, &rect1);
+        GetPartyPokemonRect(end, &rect2);
     }
     left = Min4(rect1.left, rect1.right, rect2.left, rect2.right);
     top = Min4(rect1.top, rect1.bottom, rect2.top, rect2.bottom);
@@ -2028,8 +2034,8 @@ void Box2Obj_GetRangeSize(int start, int end, u32 *width, u32 *height) {
     s32 x2;
     s32 y2;
 
-    if (start >= BOX2_TRAY_POKE_MAX) {
-        GetPartyRangeCorners(start - BOX2_TRAY_POKE_MAX, end - BOX2_TRAY_POKE_MAX, &x1, &y1, &x2, &y2);
+    if (start >= BOX2_TRAY_POKEMON_MAX) {
+        GetPartyRangeCorners(start - BOX2_TRAY_POKEMON_MAX, end - BOX2_TRAY_POKEMON_MAX, &x1, &y1, &x2, &y2);
     } else {
         GetTrayRangeCorners(start, end, &x1, &y1, &x2, &y2);
     }
@@ -2053,8 +2059,8 @@ u32 Box2Obj_GetPartyRangeStart(int start, int end) {
     s32 x2;
     s32 y2;
 
-    GetPartyRangeCorners(start - BOX2_TRAY_POKE_MAX, end - BOX2_TRAY_POKE_MAX, &x1, &y1, &x2, &y2);
-    return x1 + y1 * 2 + BOX2_TRAY_POKE_MAX;
+    GetPartyRangeCorners(start - BOX2_TRAY_POKEMON_MAX, end - BOX2_TRAY_POKEMON_MAX, &x1, &y1, &x2, &y2);
+    return x1 + y1 * 2 + BOX2_TRAY_POKEMON_MAX;
 }
 
 void Box2Obj_ResetRangeIconPriority(Box2AppWork *app, u32 pos, u32 width, u32 height, BOOL put) {
@@ -2064,7 +2070,7 @@ void Box2Obj_ResetRangeIconPriority(Box2AppWork *app, u32 pos, u32 width, u32 he
 
     for (j = 0; j < height; j++) {
         for (i = 0; i < width; i++) {
-            id = app->pokeIconId[BOX2_BOXLIST_POS + j * width + i];
+            id = app->pokemonIconId[BOX2_BOXLIST_POSITION + j * width + i];
             if (put == FALSE) {
                 SetBgPriority(app, id, 0);
                 SetSoftPriority(app, id, 20);
@@ -2076,7 +2082,7 @@ void Box2Obj_ResetRangeIconPriority(Box2AppWork *app, u32 pos, u32 width, u32 he
 static BOOL IsInPickedRange(Box2SysWork *syswk, u32 pos) {
     u32 j;
 
-    if (syswk->pos >= BOX2_TRAY_POKE_MAX) {
+    if (syswk->pos >= BOX2_TRAY_POKEMON_MAX) {
         return FALSE;
     }
     for (j = 0; j < syswk->app->rangeHeight; j++) {
@@ -2093,7 +2099,7 @@ void Box2Obj_ShowRangeCount(Box2AppWork *app, BOOL visible) {
 }
 
 void Box2Obj_PutRangeCount(Box2AppWork *app, s16 x, s16 y) {
-    Box2Obj_SetPos(app, BOX2_ACTOR_RANGE_COUNT, x, y, CLACT_SURFACE_MAIN);
+    Box2Obj_SetPosition(app, BOX2_ACTOR_RANGE_COUNT, x, y, CLACT_SURFACE_MAIN);
     BmpOam_ActorSetPos(app->fontOam[BOX2_FONT_OAM_RANGE_COUNT].oam, x - 16, y - 16);
 }
 
@@ -2110,10 +2116,11 @@ void Box2Obj_ShowRangeIcons(Box2SysWork *syswk, BOOL visible) {
             for (i = 0; i < syswk->app->rangeWidth; i++) {
                 if (syswk->app->rangeFlags[j * rowWidth + i] != 0) {
                     Box2Obj_SetVisible(
-                        syswk->app, syswk->app->pokeIconId[BOX2_BOXLIST_POS + j * syswk->app->rangeWidth + i], visible);
+                        syswk->app, syswk->app->pokemonIconId[BOX2_BOXLIST_POSITION + j * syswk->app->rangeWidth + i],
+                        visible);
                 }
             }
         }
-        Box2Obj_SetRangeAnm(syswk, visible);
+        Box2Obj_SetRangeAnim(syswk, visible);
     }
 }

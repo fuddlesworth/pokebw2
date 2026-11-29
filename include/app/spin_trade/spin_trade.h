@@ -20,45 +20,45 @@
 #define SPIN_TRADE_MEMBER_MAX UNION_APP_MEMBER_MAX
 
 // The net commands: receipt-screen commands precede the main-screen commands
-#define SPIN_TRADE_NET_CMD_BASE 0x2800
+#define SPIN_TRADE_NET_COMMAND_BASE 0x2800
 enum {
     // A member joined
-    SPIN_TRADE_NET_CMD_JOIN = SPIN_TRADE_NET_CMD_BASE,
+    SPIN_TRADE_NET_COMMAND_JOIN = SPIN_TRADE_NET_COMMAND_BASE,
     // A SpinTradeCommSignal, to the parent or from it
-    SPIN_TRADE_NET_CMD_SIGNAL,
+    SPIN_TRADE_NET_COMMAND_SIGNAL,
     // The parent cancelled
-    SPIN_TRADE_NET_CMD_CANCEL,
+    SPIN_TRADE_NET_COMMAND_CANCEL,
     // No sender in the recovered code; the handler only reads the local net ID
-    SPIN_TRADE_NET_CMD_3,
+    SPIN_TRADE_NET_COMMAND_3,
     // The parent closed the group, and the trade starts
-    SPIN_TRADE_NET_CMD_START,
+    SPIN_TRADE_NET_COMMAND_START,
     // The main screen's phase flags (SPIN_TRADE_MAIN_SIGNAL_*)
-    SPIN_TRADE_NET_CMD_MAIN_SIGNAL,
+    SPIN_TRADE_NET_COMMAND_MAIN_SIGNAL,
     // A child joined the main screen
-    SPIN_TRADE_NET_CMD_MAIN_JOIN,
+    SPIN_TRADE_NET_COMMAND_MAIN_JOIN,
     // A member pressed the button
-    SPIN_TRADE_NET_CMD_BUTTON,
+    SPIN_TRADE_NET_COMMAND_BUTTON,
     // The parent's disc and Egg angles, and jump height
-    SPIN_TRADE_NET_CMD_GAME_DATA,
+    SPIN_TRADE_NET_COMMAND_GAME_DATA,
     // A member's assigned position
-    SPIN_TRADE_NET_CMD_POSITION,
+    SPIN_TRADE_NET_COMMAND_POSITION,
     // The parent announces the player count
-    SPIN_TRADE_NET_CMD_PLAYER_COUNT,
+    SPIN_TRADE_NET_COMMAND_PLAYER_COUNT,
     // A member's selected party slot
-    SPIN_TRADE_NET_CMD_PARTY_INDEX,
+    SPIN_TRADE_NET_COMMAND_PARTY_INDEX,
     // The parent's final result
-    SPIN_TRADE_NET_CMD_RESULT,
+    SPIN_TRADE_NET_COMMAND_RESULT,
     // A member found a bad Egg in one of the parties
-    SPIN_TRADE_NET_CMD_BAD_EGG_REPORT,
+    SPIN_TRADE_NET_COMMAND_BAD_EGG_REPORT,
     // A member checked all parties and found no bad Egg
-    SPIN_TRADE_NET_CMD_EGG_CHECK_OK,
+    SPIN_TRADE_NET_COMMAND_EGG_CHECK_OK,
     // A member's block of SPIN_TRADE_COMM_BLOCK_SIZE bytes, sent in chunks
-    SPIN_TRADE_NET_CMD_BLOCK,
-    SPIN_TRADE_NET_CMD_END,
+    SPIN_TRADE_NET_COMMAND_BLOCK,
+    SPIN_TRADE_NET_COMMAND_END,
 };
-#define SPIN_TRADE_NET_CMD_COUNT (SPIN_TRADE_NET_CMD_END - SPIN_TRADE_NET_CMD_BASE)
+#define SPIN_TRADE_NET_COMMAND_COUNT (SPIN_TRADE_NET_COMMAND_END - SPIN_TRADE_NET_COMMAND_BASE)
 
-// The size of what each member sends with SPIN_TRADE_NET_CMD_BLOCK
+// The size of what each member sends with SPIN_TRADE_NET_COMMAND_BLOCK
 #define SPIN_TRADE_COMM_BLOCK_SIZE 0x594
 
 // The proc's param, which is union_main.c's UnionProcParam
@@ -78,7 +78,7 @@ typedef struct SpinTradeMainWork SpinTradeMainWork;
 
 // What spin_trade.c's SpinTradeProcWork.state says the Spin Trade's screen was left for
 enum {
-    SPIN_TRADE_PROC_STATE_POKE_LIST = 1,
+    SPIN_TRADE_PROC_STATE_POKEMON_LIST = 1,
     SPIN_TRADE_PROC_STATE_MAIN = 3,
 };
 
@@ -98,7 +98,7 @@ struct SpinTradeProcWork {
     SpinTradeReceiptWork *g2r;
 };
 
-// What SPIN_TRADE_NET_CMD_SIGNAL carries
+// What SPIN_TRADE_NET_COMMAND_SIGNAL carries
 typedef struct {
     u8 netId;
     // The parent's answer to a request to leave: how many members there are
@@ -125,7 +125,7 @@ typedef struct {
 struct SpinTradeCommWork {
     SpinTradeProcWork *g2p;
     SpinTradeCommSendBuffer send;
-    // How many members there were when SPIN_TRADE_NET_CMD_START came
+    // How many members there were when SPIN_TRADE_NET_COMMAND_START came
     int startCount;
     BOOL started;
     u32 unk28;
@@ -157,35 +157,35 @@ struct SpinTradeCommWork {
 
 // The receipt screen's sequences, which the net commands set
 enum {
-    SPIN_TRADE_RECEIPT_SEQ_INIT,
-    SPIN_TRADE_RECEIPT_SEQ_JOINED,
-    SPIN_TRADE_RECEIPT_SEQ_REOPEN_ENTRY,
-    SPIN_TRADE_RECEIPT_SEQ_MAIN,
-    SPIN_TRADE_RECEIPT_SEQ_CANCEL_YESNO_INIT,
-    SPIN_TRADE_RECEIPT_SEQ_CANCEL_YESNO,
-    SPIN_TRADE_RECEIPT_SEQ_CANCEL_SIGNAL_WAIT,
-    SPIN_TRADE_RECEIPT_SEQ_CANCEL_OK,
-    SPIN_TRADE_RECEIPT_SEQ_CANCEL_REFUSED,
-    SPIN_TRADE_RECEIPT_SEQ_END_MSG,
-    SPIN_TRADE_RECEIPT_SEQ_END_WAIT,
-    SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_YESNO_INIT,
-    SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_YESNO,
-    SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_MSG,
-    SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_WAIT,
-    SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_SYNC,
-    SPIN_TRADE_RECEIPT_SEQ_PARENT_CANCEL_SYNC_WAIT,
-    SPIN_TRADE_RECEIPT_SEQ_NO_MEMBERS_MSG_WAIT,
-    SPIN_TRADE_RECEIPT_SEQ_NO_MEMBERS_END,
-    SPIN_TRADE_RECEIPT_SEQ_MEMBER_LEFT,
-    SPIN_TRADE_RECEIPT_SEQ_MEMBER_LEFT_CHECK,
-    SPIN_TRADE_RECEIPT_SEQ_MEMBER_LEFT_WAIT,
-    SPIN_TRADE_RECEIPT_SEQ_START_YESNO_INIT,
-    SPIN_TRADE_RECEIPT_SEQ_START_YESNO,
-    SPIN_TRADE_RECEIPT_SEQ_START_SEND,
-    SPIN_TRADE_RECEIPT_SEQ_START_WAIT,
-    SPIN_TRADE_RECEIPT_SEQ_MSG_WAIT,
-    SPIN_TRADE_RECEIPT_SEQ_START,
-    SPIN_TRADE_RECEIPT_SEQ_COUNT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_INIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_JOINED,
+    SPIN_TRADE_RECEIPT_SEQUENCE_REOPEN_ENTRY,
+    SPIN_TRADE_RECEIPT_SEQUENCE_MAIN,
+    SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_YESNO_INIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_YESNO,
+    SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_SIGNAL_WAIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_OK,
+    SPIN_TRADE_RECEIPT_SEQUENCE_CANCEL_REFUSED,
+    SPIN_TRADE_RECEIPT_SEQUENCE_END_MESSAGE,
+    SPIN_TRADE_RECEIPT_SEQUENCE_END_WAIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_YESNO_INIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_YESNO,
+    SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_MESSAGE,
+    SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_WAIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_SYNC,
+    SPIN_TRADE_RECEIPT_SEQUENCE_PARENT_CANCEL_SYNC_WAIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_NO_MEMBERS_MESSAGE_WAIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_NO_MEMBERS_END,
+    SPIN_TRADE_RECEIPT_SEQUENCE_MEMBER_LEFT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_MEMBER_LEFT_CHECK,
+    SPIN_TRADE_RECEIPT_SEQUENCE_MEMBER_LEFT_WAIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_START_YESNO_INIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_START_YESNO,
+    SPIN_TRADE_RECEIPT_SEQUENCE_START_SEND,
+    SPIN_TRADE_RECEIPT_SEQUENCE_START_WAIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_MESSAGE_WAIT,
+    SPIN_TRADE_RECEIPT_SEQUENCE_START,
+    SPIN_TRADE_RECEIPT_SEQUENCE_COUNT,
 };
 
 extern const GameProcFunctions SPIN_TRADE_PROC_FUNCTIONS;
@@ -206,8 +206,8 @@ BOOL SpinTradeReceipt_Init(GameProc *proc, u32 *state, void *param, void *work);
 BOOL SpinTradeReceipt_Main(GameProc *proc, u32 *state, void *param, void *work);
 BOOL SpinTradeReceipt_Exit(GameProc *proc, u32 *state, void *param, void *work);
 // Called by the net commands: sets the screen's sequence
-void SpinTradeReceipt_SetSeq(SpinTradeReceiptWork *g2r, int seq, u8 netId);
-void SpinTradeReceipt_SetSeqOnJoin(SpinTradeReceiptWork *g2r, int seq, u8 netId);
+void SpinTradeReceipt_SetSequence(SpinTradeReceiptWork *g2r, int seq, u8 netId);
+void SpinTradeReceipt_SetSequenceOnJoin(SpinTradeReceiptWork *g2r, int seq, u8 netId);
 
 // SPIN_TRADE_NET_CMD_8: what the parent sends each frame of the game
 typedef struct {

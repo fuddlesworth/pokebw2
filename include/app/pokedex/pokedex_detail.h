@@ -50,10 +50,10 @@ typedef struct {
 
 extern const GameProcFunctions POKEDEX_DETAIL_PROC_FUNCTIONS;
 
-typedef struct PokedexDetailProcSys PokedexDetailProcSys;
+typedef struct PokedexDetailProcSystem PokedexDetailProcSystem;
 typedef struct PokedexDetailCommon PokedexDetailCommon;
 typedef struct PokedexDetailBlend PokedexDetailBlend;
-typedef struct PokedexDetailPalFade PokedexDetailPalFade;
+typedef struct PokedexDetailPaletteFade PokedexDetailPaletteFade;
 typedef struct PokedexDetailBackground PokedexDetailBackground;
 typedef struct PokedexDetailGraphic PokedexDetailGraphic;
 typedef struct PokedexDetailTouchbar PokedexDetailTouchbar;
@@ -61,23 +61,23 @@ typedef struct PokedexDetailHeadbar PokedexDetailHeadbar;
 
 // pokedex_detail_procsys.c: runs one of the pages
 
-typedef BOOL (*PokedexDetailProcFunc)(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
-                                      PokedexDetailCommon *common);
-typedef void (*PokedexDetailProcCommandFunc)(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
-                                             PokedexDetailCommon *common, int command);
-typedef void (*PokedexDetailProcDrawFunc)(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+typedef BOOL (*PokedexDetailProcFunction)(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                           PokedexDetailCommon *common);
+typedef void (*PokedexDetailProcCommandFunction)(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
+                                                 PokedexDetailCommon *common, int command);
+typedef void (*PokedexDetailProcDrawFunction)(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
+                                              PokedexDetailCommon *common);
 
 typedef struct {
-    PokedexDetailProcFunc init;
-    PokedexDetailProcFunc main;
-    PokedexDetailProcFunc exit;
+    PokedexDetailProcFunction init;
+    PokedexDetailProcFunction main;
+    PokedexDetailProcFunction exit;
     // Called every frame with the touch bar's command
-    PokedexDetailProcCommandFunc command;
-    PokedexDetailProcDrawFunc draw;
+    PokedexDetailProcCommandFunction command;
+    PokedexDetailProcDrawFunction draw;
 } PokedexDetailProcFuncs;
 
-struct PokedexDetailProcSys {
+struct PokedexDetailProcSystem {
     const PokedexDetailProcFuncs *funcs;
     int seq;
     int subSeq;
@@ -85,14 +85,15 @@ struct PokedexDetailProcSys {
     void *work;
 };
 
-PokedexDetailProcSys *PokedexDetailProcSys_Create(const PokedexDetailProcFuncs *funcs, void *param, HeapID heapId);
-void PokedexDetailProcSys_Free(PokedexDetailProcSys *sys);
+PokedexDetailProcSystem *PokedexDetailProcSystem_Create(const PokedexDetailProcFuncs *funcs, void *param,
+                                                        HeapID heapId);
+void PokedexDetailProcSystem_Free(PokedexDetailProcSystem *sys);
 // Returns TRUE once the page has exited
-BOOL PokedexDetailProcSys_Main(PokedexDetailProcSys *sys, PokedexDetailCommon *common);
-void PokedexDetailProcSys_Command(PokedexDetailProcSys *sys, PokedexDetailCommon *common, int command);
-void PokedexDetailProcSys_Draw(PokedexDetailProcSys *sys, PokedexDetailCommon *common);
-void *PokedexDetailProcSys_AllocWork(PokedexDetailProcSys *sys, u32 size, HeapID heapId);
-void PokedexDetailProcSys_FreeWork(PokedexDetailProcSys *sys);
+BOOL PokedexDetailProcSystem_Main(PokedexDetailProcSystem *sys, PokedexDetailCommon *common);
+void PokedexDetailProcSystem_Command(PokedexDetailProcSystem *sys, PokedexDetailCommon *common, int command);
+void PokedexDetailProcSystem_Draw(PokedexDetailProcSystem *sys, PokedexDetailCommon *common);
+void *PokedexDetailProcSystem_AllocWork(PokedexDetailProcSystem *sys, u32 size, HeapID heapId);
+void PokedexDetailProcSystem_FreeWork(PokedexDetailProcSystem *sys);
 
 // pokedex_detail_common.c: what the pages share
 
@@ -122,7 +123,7 @@ PokedexDetailHeadbar *PokedexDetailCommon_GetHeadbar(PokedexDetailCommon *common
 u16 PokedexDetailCommon_GetCount(PokedexDetailCommon *common);
 u16 PokedexDetailCommon_GetSpecies(PokedexDetailCommon *common);
 void PokedexDetailCommon_GoNext(PokedexDetailCommon *common);
-void PokedexDetailCommon_GoPrev(PokedexDetailCommon *common);
+void PokedexDetailCommon_GoPrevious(PokedexDetailCommon *common);
 
 // A screen's blending, which fades layers in or out by 2 of 16 every frame
 struct PokedexDetailBlend {
@@ -159,7 +160,7 @@ enum {
     POKEDEX_DETAIL_PALFADE_FADING_OUT,
 };
 
-struct PokedexDetailPalFade {
+struct PokedexDetailPaletteFade {
     TCBManager *tcbMgr;
     void *tcbBuffer;
     PaletteFade *palette;
@@ -168,18 +169,18 @@ struct PokedexDetailPalFade {
     int state;
 };
 
-PokedexDetailPalFade *PokedexDetailPalFade_CreateEx(HeapID heapId, u16 buffers);
-PokedexDetailPalFade *PokedexDetailPalFade_Create(HeapID heapId);
-void PokedexDetailPalFade_Free(PokedexDetailPalFade *fade);
-void PokedexDetailPalFade_Update(PokedexDetailPalFade *fade);
-void PokedexDetailPalFade_VBlank(PokedexDetailPalFade *fade);
-BOOL PokedexDetailPalFade_IsFading(PokedexDetailPalFade *fade);
-void PokedexDetailPalFade_StartIn(PokedexDetailPalFade *fade);
-void PokedexDetailPalFade_StartOut(PokedexDetailPalFade *fade);
-void PokedexDetailPalFade_SetHidden(PokedexDetailPalFade *fade);
-void PokedexDetailPalFade_LoadPalette(PokedexDetailPalFade *fade, ArcTool *arc, u32 fileId, HeapID heapId, u32 buffer,
-                                      u32 size, u16 offset, u16 srcOffset);
-void PokedexDetailPalFade_ReadPalettes(PokedexDetailPalFade *fade);
+PokedexDetailPaletteFade *PokedexDetailPaletteFade_CreateEx(HeapID heapId, u16 buffers);
+PokedexDetailPaletteFade *PokedexDetailPaletteFade_Create(HeapID heapId);
+void PokedexDetailPaletteFade_Free(PokedexDetailPaletteFade *fade);
+void PokedexDetailPaletteFade_Update(PokedexDetailPaletteFade *fade);
+void PokedexDetailPaletteFade_VBlank(PokedexDetailPaletteFade *fade);
+BOOL PokedexDetailPaletteFade_IsFading(PokedexDetailPaletteFade *fade);
+void PokedexDetailPaletteFade_StartIn(PokedexDetailPaletteFade *fade);
+void PokedexDetailPaletteFade_StartOut(PokedexDetailPaletteFade *fade);
+void PokedexDetailPaletteFade_SetHidden(PokedexDetailPaletteFade *fade);
+void PokedexDetailPaletteFade_LoadPalette(PokedexDetailPaletteFade *fade, ArcTool *arc, u32 fileId, HeapID heapId,
+                                          u32 buffer, u32 size, u16 offset, u16 srcOffset);
+void PokedexDetailPaletteFade_ReadPalettes(PokedexDetailPaletteFade *fade);
 
 // A page's scrolling background
 struct PokedexDetailBackground {
@@ -223,38 +224,38 @@ void PokedexDetailGraphic_Update(PokedexDetailGraphic *graphic);
 // Draw the 3D system's frame, if it has been created
 void PokedexDetailGraphic_Begin3D(PokedexDetailGraphic *graphic);
 void PokedexDetailGraphic_End3D(PokedexDetailGraphic *graphic);
-CellActorUnit *PokedexDetailGraphic_GetClActUnit(PokedexDetailGraphic *graphic);
+CellActorUnit *PokedexDetailGraphic_GetCellActorUnit(PokedexDetailGraphic *graphic);
 void PokedexDetailGraphic_Create3D(PokedexDetailGraphic *graphic, HeapID heapId);
 void PokedexDetailGraphic_Free3D(PokedexDetailGraphic *graphic);
 
 // pokedex_detail_tbar.c: the Pokédex's copy of the touch bar, a bar of icons at the bottom of a screen that are touched
 // or pressed with a key
 
-typedef struct PokedexDetailTbar PokedexDetailTbar;
+typedef struct PokedexDetailTouchBar PokedexDetailTouchBar;
 
 // The icons that the bar draws itself. The others are the app's own
 enum {
-    POKEDEX_DETAIL_TBAR_ICON_CLOSE,
-    POKEDEX_DETAIL_TBAR_ICON_RETURN,
-    POKEDEX_DETAIL_TBAR_ICON_CUR_D,
-    POKEDEX_DETAIL_TBAR_ICON_CUR_U,
-    POKEDEX_DETAIL_TBAR_ICON_CUR_L,
-    POKEDEX_DETAIL_TBAR_ICON_CUR_R,
-    POKEDEX_DETAIL_TBAR_ICON_CHECK,
-    POKEDEX_DETAIL_TBAR_ICON_CUSTOM,
+    POKEDEX_DETAIL_TOUCH_BAR_ICON_CLOSE,
+    POKEDEX_DETAIL_TOUCH_BAR_ICON_RETURN,
+    POKEDEX_DETAIL_TOUCH_BAR_ICON_CUR_D,
+    POKEDEX_DETAIL_TOUCH_BAR_ICON_CUR_U,
+    POKEDEX_DETAIL_TOUCH_BAR_ICON_CUR_L,
+    POKEDEX_DETAIL_TOUCH_BAR_ICON_CUR_R,
+    POKEDEX_DETAIL_TOUCH_BAR_ICON_CHECK,
+    POKEDEX_DETAIL_TOUCH_BAR_ICON_CUSTOM,
 };
 
 // What touching an icon does: plays its pushed animation, or flips it on or off
 enum {
-    POKEDEX_DETAIL_TBAR_TYPE_PUSH,
-    POKEDEX_DETAIL_TBAR_TYPE_FLIP,
+    POKEDEX_DETAIL_TOUCH_BAR_TYPE_PUSH,
+    POKEDEX_DETAIL_TOUCH_BAR_TYPE_FLIP,
 };
 
 typedef struct {
     int icon;
     ClActorPos pos;
     u16 width;
-    // For a POKEDEX_DETAIL_TBAR_ICON_CUSTOM icon, its resources and animations, its key and its sound
+    // For a POKEDEX_DETAIL_TOUCH_BAR_ICON_CUSTOM icon, its resources and animations, its key and its sound
     u16 chars;
     u16 palette;
     u16 cellAnims;
@@ -263,10 +264,10 @@ typedef struct {
     u16 pushedAnim;
     u32 key;
     u32 se;
-} PokedexDetailTbarIcon;
+} PokedexDetailTouchBarIcon;
 
 typedef struct {
-    const PokedexDetailTbarIcon *icons;
+    const PokedexDetailTouchBarIcon *icons;
     u32 iconCount;
     CellActorUnit *unit;
     // The bar's BG, the palettes for the bar and its icons, and the OBJ VRAM mapping mode
@@ -276,70 +277,70 @@ typedef struct {
     u32 mapping;
     // Whether the app has loaded the bar's BG itself
     BOOL noBG;
-} PokedexDetailTbarParam;
+} PokedexDetailTouchBarParam;
 
-PokedexDetailTbar *PokedexDetailTbar_Create(PokedexDetailTbarParam *param, HeapID heapId);
-void PokedexDetailTbar_Free(PokedexDetailTbar *tbar);
-void PokedexDetailTbar_Main(PokedexDetailTbar *tbar);
+PokedexDetailTouchBar *PokedexDetailTouchBar_Create(PokedexDetailTouchBarParam *param, HeapID heapId);
+void PokedexDetailTouchBar_Free(PokedexDetailTouchBar *tbar);
+void PokedexDetailTouchBar_Main(PokedexDetailTouchBar *tbar);
 // The icon that was touched, once its animation has played, and as it is touched, or -1
-int PokedexDetailTbar_GetTrigger(PokedexDetailTbar *tbar);
-int PokedexDetailTbar_GetTouch(PokedexDetailTbar *tbar);
-void PokedexDetailTbar_SetVisibleAll(PokedexDetailTbar *tbar, BOOL visible);
-void PokedexDetailTbar_SetActiveAll(PokedexDetailTbar *tbar, BOOL active);
-BOOL PokedexDetailTbar_GetActiveAll(PokedexDetailTbar *tbar);
-void PokedexDetailTbar_Unlock(PokedexDetailTbar *tbar);
-void PokedexDetailTbar_SetActive(PokedexDetailTbar *tbar, int icon, BOOL active);
-void PokedexDetailTbar_SetVisible(PokedexDetailTbar *tbar, int icon, BOOL visible);
-BOOL PokedexDetailTbar_GetVisible(PokedexDetailTbar *tbar, int icon);
-void PokedexDetailTbar_SetKey(PokedexDetailTbar *tbar, int icon, u32 key);
-void PokedexDetailTbar_SetFlip(PokedexDetailTbar *tbar, int icon, BOOL flip);
-BOOL PokedexDetailTbar_GetFlip(PokedexDetailTbar *tbar, int icon);
-CellActor *PokedexDetailTbar_GetActor(PokedexDetailTbar *tbar, int icon);
-void PokedexDetailTbar_SetPos(PokedexDetailTbar *tbar, int icon, const ClActorPos *pos);
+int PokedexDetailTouchBar_GetTrigger(PokedexDetailTouchBar *tbar);
+int PokedexDetailTouchBar_GetTouch(PokedexDetailTouchBar *tbar);
+void PokedexDetailTouchBar_SetVisibleAll(PokedexDetailTouchBar *tbar, BOOL visible);
+void PokedexDetailTouchBar_SetActiveAll(PokedexDetailTouchBar *tbar, BOOL active);
+BOOL PokedexDetailTouchBar_GetActiveAll(PokedexDetailTouchBar *tbar);
+void PokedexDetailTouchBar_Unlock(PokedexDetailTouchBar *tbar);
+void PokedexDetailTouchBar_SetActive(PokedexDetailTouchBar *tbar, int icon, BOOL active);
+void PokedexDetailTouchBar_SetVisible(PokedexDetailTouchBar *tbar, int icon, BOOL visible);
+BOOL PokedexDetailTouchBar_GetVisible(PokedexDetailTouchBar *tbar, int icon);
+void PokedexDetailTouchBar_SetKey(PokedexDetailTouchBar *tbar, int icon, u32 key);
+void PokedexDetailTouchBar_SetFlip(PokedexDetailTouchBar *tbar, int icon, BOOL flip);
+BOOL PokedexDetailTouchBar_GetFlip(PokedexDetailTouchBar *tbar, int icon);
+CellActor *PokedexDetailTouchBar_GetActor(PokedexDetailTouchBar *tbar, int icon);
+void PokedexDetailTouchBar_SetPosition(PokedexDetailTouchBar *tbar, int icon, const ClActorPos *pos);
 // Acts as if the icon were touched
-void PokedexDetailTbar_Push(PokedexDetailTbar *tbar, int icon);
-BOOL PokedexDetailTbar_IsTriggered(PokedexDetailTbar *tbar, int icon);
+void PokedexDetailTouchBar_Push(PokedexDetailTouchBar *tbar, int icon);
+BOOL PokedexDetailTouchBar_IsTriggered(PokedexDetailTouchBar *tbar, int icon);
 
 // pokedex_detail_touchbar.c: the bar at the bottom of the touch screen
 
 // The commands of the bar's icons: the first once the icon's animation has played, the _TOUCH ones as it is touched
 enum {
-    POKEDEX_DETAIL_CMD_NONE,
-    POKEDEX_DETAIL_CMD_CLOSE,
-    POKEDEX_DETAIL_CMD_RETURN,
-    POKEDEX_DETAIL_CMD_CUR_D,
-    POKEDEX_DETAIL_CMD_CUR_U,
-    POKEDEX_DETAIL_CMD_CHECK,
-    POKEDEX_DETAIL_CMD_INFO,
-    POKEDEX_DETAIL_CMD_MAP,
-    POKEDEX_DETAIL_CMD_VOICE,
-    POKEDEX_DETAIL_CMD_FORM,
-    POKEDEX_DETAIL_CMD_CLOSE_TOUCH,
-    POKEDEX_DETAIL_CMD_RETURN_TOUCH,
-    POKEDEX_DETAIL_CMD_CUR_D_TOUCH,
-    POKEDEX_DETAIL_CMD_CUR_U_TOUCH,
-    POKEDEX_DETAIL_CMD_CHECK_TOUCH,
-    POKEDEX_DETAIL_CMD_INFO_TOUCH,
-    POKEDEX_DETAIL_CMD_MAP_TOUCH,
-    POKEDEX_DETAIL_CMD_VOICE_TOUCH,
-    POKEDEX_DETAIL_CMD_FORM_TOUCH,
+    POKEDEX_DETAIL_COMMAND_NONE,
+    POKEDEX_DETAIL_COMMAND_CLOSE,
+    POKEDEX_DETAIL_COMMAND_RETURN,
+    POKEDEX_DETAIL_COMMAND_CUR_D,
+    POKEDEX_DETAIL_COMMAND_CUR_U,
+    POKEDEX_DETAIL_COMMAND_CHECK,
+    POKEDEX_DETAIL_COMMAND_INFO,
+    POKEDEX_DETAIL_COMMAND_MAP,
+    POKEDEX_DETAIL_COMMAND_VOICE,
+    POKEDEX_DETAIL_COMMAND_FORM,
+    POKEDEX_DETAIL_COMMAND_CLOSE_TOUCH,
+    POKEDEX_DETAIL_COMMAND_RETURN_TOUCH,
+    POKEDEX_DETAIL_COMMAND_CUR_D_TOUCH,
+    POKEDEX_DETAIL_COMMAND_CUR_U_TOUCH,
+    POKEDEX_DETAIL_COMMAND_CHECK_TOUCH,
+    POKEDEX_DETAIL_COMMAND_INFO_TOUCH,
+    POKEDEX_DETAIL_COMMAND_MAP_TOUCH,
+    POKEDEX_DETAIL_COMMAND_VOICE_TOUCH,
+    POKEDEX_DETAIL_COMMAND_FORM_TOUCH,
     // The map's and the forms' bars
-    POKEDEX_DETAIL_CMD_MAP_RETURN,
-    POKEDEX_DETAIL_CMD_MAP_RETURN_TOUCH,
-    POKEDEX_DETAIL_CMD_FORM_RETURN,
-    POKEDEX_DETAIL_CMD_FORM_CUR_R,
-    POKEDEX_DETAIL_CMD_FORM_CUR_L,
-    POKEDEX_DETAIL_CMD_FORM_CUR_D,
-    POKEDEX_DETAIL_CMD_FORM_CUR_U,
-    POKEDEX_DETAIL_CMD_FORM_BUTTON,
-    POKEDEX_DETAIL_CMD_MAP_PLACE,
-    POKEDEX_DETAIL_CMD_FORM_RETURN_TOUCH,
-    POKEDEX_DETAIL_CMD_FORM_CUR_R_TOUCH,
-    POKEDEX_DETAIL_CMD_FORM_CUR_L_TOUCH,
-    POKEDEX_DETAIL_CMD_FORM_CUR_D_TOUCH,
-    POKEDEX_DETAIL_CMD_FORM_CUR_U_TOUCH,
-    POKEDEX_DETAIL_CMD_FORM_BUTTON_TOUCH,
-    POKEDEX_DETAIL_CMD_MAP_PLACE_TOUCH,
+    POKEDEX_DETAIL_COMMAND_MAP_RETURN,
+    POKEDEX_DETAIL_COMMAND_MAP_RETURN_TOUCH,
+    POKEDEX_DETAIL_COMMAND_FORM_RETURN,
+    POKEDEX_DETAIL_COMMAND_FORM_CUR_R,
+    POKEDEX_DETAIL_COMMAND_FORM_CUR_L,
+    POKEDEX_DETAIL_COMMAND_FORM_CUR_D,
+    POKEDEX_DETAIL_COMMAND_FORM_CUR_U,
+    POKEDEX_DETAIL_COMMAND_FORM_BUTTON,
+    POKEDEX_DETAIL_COMMAND_MAP_PLACE,
+    POKEDEX_DETAIL_COMMAND_FORM_RETURN_TOUCH,
+    POKEDEX_DETAIL_COMMAND_FORM_CUR_R_TOUCH,
+    POKEDEX_DETAIL_COMMAND_FORM_CUR_L_TOUCH,
+    POKEDEX_DETAIL_COMMAND_FORM_CUR_D_TOUCH,
+    POKEDEX_DETAIL_COMMAND_FORM_CUR_U_TOUCH,
+    POKEDEX_DETAIL_COMMAND_FORM_BUTTON_TOUCH,
+    POKEDEX_DETAIL_COMMAND_MAP_PLACE_TOUCH,
 };
 
 // The bar's icons: the pages' tabs, or the map's or the forms' buttons
@@ -445,23 +446,23 @@ extern const PokedexDetailProcFuncs POKEDEX_DETAIL_FORM_PROC_FUNCS;
 
 // The resources of the forms page's actors and buttons
 enum {
-    POKEDEX_DETAIL_FORM_RES_MAIN_CHARS,
-    POKEDEX_DETAIL_FORM_RES_MAIN_PALETTE,
-    POKEDEX_DETAIL_FORM_RES_MAIN_CELL_ANIMS,
-    POKEDEX_DETAIL_FORM_RES_COLOR_CHARS,
-    POKEDEX_DETAIL_FORM_RES_COLOR_PALETTE,
-    POKEDEX_DETAIL_FORM_RES_COLOR_CELL_ANIMS,
-    POKEDEX_DETAIL_FORM_RES_ARROW_CHARS,
-    POKEDEX_DETAIL_FORM_RES_ARROW_PALETTE,
-    POKEDEX_DETAIL_FORM_RES_ARROW_CELL_ANIMS,
-    POKEDEX_DETAIL_FORM_RES_COUNT,
+    POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CHARS,
+    POKEDEX_DETAIL_FORM_RESOURCE_MAIN_PALETTE,
+    POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CELL_ANIMS,
+    POKEDEX_DETAIL_FORM_RESOURCE_COLOR_CHARS,
+    POKEDEX_DETAIL_FORM_RESOURCE_COLOR_PALETTE,
+    POKEDEX_DETAIL_FORM_RESOURCE_COLOR_CELL_ANIMS,
+    POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CHARS,
+    POKEDEX_DETAIL_FORM_RESOURCE_ARROW_PALETTE,
+    POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CELL_ANIMS,
+    POKEDEX_DETAIL_FORM_RESOURCE_COUNT,
 };
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} PokedexDetailFormPos;
+} PokedexDetailFormPosition;
 
 typedef struct {
     u8 x;
@@ -475,9 +476,9 @@ typedef struct {
     u8 cellAnims;
 } PokedexDetailFormActorData;
 
-extern const u16 POKEDEX_DETAIL_FORM_STRBUF_MESSAGES[];
+extern const u16 POKEDEX_DETAIL_FORM_STRING_BUFFER_MESSAGES[];
 extern const PokedexDetailFormActorData POKEDEX_DETAIL_FORM_ACTORS[];
-extern const PokedexDetailFormPos POKEDEX_DETAIL_FORM_DEFAULT_POSITIONS[];
+extern const PokedexDetailFormPosition POKEDEX_DETAIL_FORM_DEFAULT_POSITIONS[];
 
 void PokedexDetailForm_InitParam(PokedexDetailFormParam *param, HeapID heapId);
 

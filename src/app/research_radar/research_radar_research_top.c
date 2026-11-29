@@ -35,12 +35,12 @@
 
 // The sequences of the screen, which run one after another from a queue
 enum {
-    SEQ_SETUP,
-    SEQ_TOUCH,
-    SEQ_CURSOR,
+    SEQUENCE_SETUP,
+    SEQUENCE_TOUCH,
+    SEQUENCE_CURSOR,
     SEQ_WAIT,
-    SEQ_FADE_OUT,
-    SEQ_TEARDOWN,
+    SEQUENCE_FADE_OUT,
+    SEQUENCE_TEARDOWN,
     SEQ_END,
 };
 
@@ -60,12 +60,12 @@ enum {
 
 // The objects' resources, of the main engine and then of the sub engine
 enum {
-    OBJ_RES_MAIN_CHARS,
-    OBJ_RES_MAIN_PALETTE,
-    OBJ_RES_MAIN_CELL_ANIMS,
-    OBJ_RES_SUB_CHARS,
-    OBJ_RES_SUB_PALETTE,
-    OBJ_RES_SUB_CELL_ANIMS,
+    OBJ_RESOURCE_MAIN_CHARS,
+    OBJ_RESOURCE_MAIN_PALETTE,
+    OBJ_RESOURCE_MAIN_CELL_ANIMS,
+    OBJ_RESOURCE_SUB_CHARS,
+    OBJ_RESOURCE_SUB_PALETTE,
+    OBJ_RESOURCE_SUB_CELL_ANIMS,
     OBJ_RES_COUNT,
 };
 
@@ -77,12 +77,12 @@ enum {
 
 // The palette animations: the cursor's button, a cursor move, a button pressed, and the list's disabled button
 enum {
-    ANIME_CURSOR,
+    ANIM_CURSOR,
     ANIME_MOVE,
-    ANIME_DECIDE,
-    ANIME_DISABLED_1,
-    ANIME_DISABLED_2,
-    ANIME_COUNT,
+    ANIM_DECIDE,
+    ANIM_DISABLED_1,
+    ANIM_DISABLED_2,
+    ANIM_COUNT,
 };
 
 // The frames a pressed button flashes before the screen fades out
@@ -99,12 +99,12 @@ struct ResearchTop {
     MsgData *msgData[MSG_DATA_COUNT];
     Queue *queue;
     u32 seq;
-    u32 seqState;
+    u32 sequenceState;
     u32 seqFrames;
     u32 waitFrames;
     int cursor;
     TouchRect buttonRects[BUTTON_RECT_COUNT];
-    PaletteAnime *animes[ANIME_COUNT];
+    PaletteAnime *animes[ANIM_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
     u32 objRes[OBJ_RES_COUNT];
     CellActorUnit *units[UNIT_COUNT];
@@ -118,24 +118,24 @@ struct ResearchTop {
 
 typedef struct {
     BGFontWindow window;
-    u32 msgDataIndex;
-    u32 strId;
+    u32 messageDataIndex;
+    u32 stringId;
     BOOL centered;
 } BGFontEntry;
 
-static void ResearchTop_SeqSetup(ResearchTop *wk);
-static void ResearchTop_SeqTouch(ResearchTop *wk);
-static void ResearchTop_SeqCursor(ResearchTop *wk);
-static void ResearchTop_SeqWait(ResearchTop *wk);
-static void ResearchTop_SeqFadeOut(ResearchTop *wk);
-static void ResearchTop_SeqTeardown(ResearchTop *wk);
-static void ResearchTop_PushSeq(ResearchTop *wk, u32 seq);
-static void ResearchTop_EndSeq(ResearchTop *wk);
-static void ResearchTop_UpdateSeq(ResearchTop *wk);
-static void ResearchTop_SetSeq(ResearchTop *wk, u32 seq);
-static u32 ResearchTop_GetSeqState(ResearchTop *wk);
-static void ResearchTop_NextSeqState(ResearchTop *wk);
-static u32 ResearchTop_GetStartSeq(ResearchTop *wk);
+static void ResearchTop_SequenceSetup(ResearchTop *wk);
+static void ResearchTop_SequenceTouch(ResearchTop *wk);
+static void ResearchTop_SequenceCursor(ResearchTop *wk);
+static void ResearchTop_SequenceWait(ResearchTop *wk);
+static void ResearchTop_SequenceFadeOut(ResearchTop *wk);
+static void ResearchTop_SequenceTeardown(ResearchTop *wk);
+static void ResearchTop_PushSequence(ResearchTop *wk, u32 seq);
+static void ResearchTop_EndSequence(ResearchTop *wk);
+static void ResearchTop_UpdateSequence(ResearchTop *wk);
+static void ResearchTop_SetSequence(ResearchTop *wk, u32 seq);
+static u32 ResearchTop_GetSequenceState(ResearchTop *wk);
+static void ResearchTop_NextSequenceState(ResearchTop *wk);
+static u32 ResearchTop_GetStartSequence(ResearchTop *wk);
 static void ResearchTop_SetTouchMode(ResearchTop *wk, BOOL touch);
 static void ResearchTop_SetNext(ResearchTop *wk, u32 next);
 static void ResearchTop_CheckNewResult(ResearchTop *wk);
@@ -145,22 +145,22 @@ static void ResearchTop_MoveCursorTo(ResearchTop *wk, int pos);
 static void ResearchTop_HighlightButton(int button);
 static void ResearchTop_UnhighlightButton(int button);
 static void ResearchTop_DisableListButton(ResearchTop *wk);
-static void ResearchTop_StartReturnAnime(ResearchTop *wk);
+static void ResearchTop_StartReturnAnim(ResearchTop *wk);
 static void ResearchTop_ShowNewIcon(ResearchTop *wk);
 static void ResearchTop_FadeIn(void);
 static void ResearchTop_FadeOut(void);
 static void ResearchTop_CountFrame(ResearchTop *wk);
-static u32 ResearchTop_GetSeqFrames(ResearchTop *wk);
+static u32 ResearchTop_GetSequenceFrames(ResearchTop *wk);
 static void ResearchTop_SetWait(ResearchTop *wk, u32 frames);
 static u32 ResearchTop_GetWait(ResearchTop *wk);
 static void ResearchTop_MoveCursor(ResearchTop *wk, int dir);
 static void ResearchTop_SetCursor(ResearchTop *wk, int pos);
 static BOOL ResearchTop_IsButtonEnabled(ResearchTop *wk, int button);
-static u32 ResearchTop_GetObjRes(ResearchTop *wk, u32 index);
+static u32 ResearchTop_GetObjResource(ResearchTop *wk, u32 index);
 static CellActorUnit *ResearchTop_GetUnit(ResearchTop *wk, u32 index);
 static CellActor *ResearchTop_GetActor(ResearchTop *wk, u32 index);
-static void ResearchTop_StartPaletteAnime(ResearchTop *wk, u32 index);
-static void ResearchTop_StopPaletteAnime(ResearchTop *wk, u32 index);
+static void ResearchTop_StartPaletteAnim(ResearchTop *wk, u32 index);
+static void ResearchTop_StopPaletteAnim(ResearchTop *wk, u32 index);
 static void ResearchTop_UpdatePaletteAnimes(ResearchTop *wk);
 static u8 ResearchTop_CountSurveys(ResearchTop *wk);
 static ResearchCommon *ResearchTop_GetCommon(ResearchTop *wk);
@@ -174,9 +174,9 @@ static void ResearchTop_InitCursor(ResearchTop *wk);
 static void ResearchTop_ClearFont(ResearchTop *wk);
 static void ResearchTop_CreateFont(ResearchTop *wk);
 static void ResearchTop_DeleteFont(ResearchTop *wk);
-static void ResearchTop_ClearMsgData(ResearchTop *wk);
-static void ResearchTop_LoadMsgData(ResearchTop *wk);
-static void ResearchTop_FreeMsgData(ResearchTop *wk);
+static void ResearchTop_ClearMessageData(ResearchTop *wk);
+static void ResearchTop_LoadMessageData(ResearchTop *wk);
+static void ResearchTop_FreeMessageData(ResearchTop *wk);
 static void ResearchTop_InitButtonRects(ResearchTop *wk);
 static void ResearchTop_ClearQueue(ResearchTop *wk);
 static void ResearchTop_CreateQueue(ResearchTop *wk);
@@ -194,11 +194,11 @@ static void ResearchTop_ExitMainText(ResearchTop *wk);
 static void ResearchTop_ClearBGFonts(ResearchTop *wk);
 static void ResearchTop_CreateBGFonts(ResearchTop *wk);
 static void ResearchTop_DeleteBGFonts(ResearchTop *wk);
-static void ResearchTop_ClearObjRes(ResearchTop *wk);
-static void ResearchTop_LoadSubObjRes(ResearchTop *wk);
-static void ResearchTop_FreeSubObjRes(ResearchTop *wk);
-static void ResearchTop_LoadMainObjRes(ResearchTop *wk);
-static void ResearchTop_FreeMainObjRes(ResearchTop *wk);
+static void ResearchTop_ClearObjResource(ResearchTop *wk);
+static void ResearchTop_LoadSubObjResource(ResearchTop *wk);
+static void ResearchTop_FreeSubObjResource(ResearchTop *wk);
+static void ResearchTop_LoadMainObjResource(ResearchTop *wk);
+static void ResearchTop_FreeMainObjResource(ResearchTop *wk);
 static void ResearchTop_ClearUnits(ResearchTop *wk);
 static void ResearchTop_CreateUnits(ResearchTop *wk);
 static void ResearchTop_DeleteUnits(ResearchTop *wk);
@@ -219,7 +219,7 @@ static const u8 sTopUnitPriorities[UNIT_COUNT] = { 0, 0 };
 
 static const u16 sTopUnitCounts[UNIT_COUNT] = { 10, 10 };
 
-static const u32 sTopMsgFiles[MSG_DATA_COUNT] = { 0x168, 0x163 };
+static const u32 sTopMessageFiles[MSG_DATA_COUNT] = { 0x168, 0x163 };
 
 static const ResearchRect sTopButtonRects[BUTTON_RECT_COUNT] = {
     { 24, 232, 40, 80 },
@@ -236,8 +236,9 @@ static const ResearchRect sTopButtonRects[BUTTON_RECT_COUNT] = {
 static const BGSysLCDConfig sTopLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
 // The icon of a new result
-static const ResearchActorSetup sTopActors[ACTOR_COUNT] = { { 32, 104, 5, 0, 0, 1, OBJ_RES_MAIN_CHARS,
-                                                              OBJ_RES_MAIN_PALETTE, OBJ_RES_MAIN_CELL_ANIMS, 0 } };
+static const ResearchActorSetup sTopActors[ACTOR_COUNT] = {
+    { 32, 104, 5, 0, 0, 1, OBJ_RESOURCE_MAIN_CHARS, OBJ_RESOURCE_MAIN_PALETTE, OBJ_RESOURCE_MAIN_CELL_ANIMS, 0 }
+};
 
 static const BGSetup sTopBGSubText = { 0,
                                        0,
@@ -302,7 +303,7 @@ static const BGFontEntry sTopBGFonts[BG_FONT_COUNT] = {
     { { BG_MAIN_TEXT, 3, 12, 26, 5, 0, 16, 14, 1, 2, 0 }, 0, 3, FALSE },
 };
 
-static const ResearchPaletteAnimeSetup sTopPaletteAnimes[ANIME_COUNT] = {
+static const ResearchPaletteAnimSetup sTopPaletteAnimes[ANIM_COUNT] = {
     { (u16 *)(HW_BG_PLTT + 0x146), (const u16 *)(HW_BG_PLTT + 0x146), 3, 0, 0xffff },
     { (u16 *)(HW_BG_PLTT + 0x14c), (const u16 *)(HW_BG_PLTT + 0x14c), 1, 4, 0xffff },
     { (u16 *)(HW_BG_PLTT + 0x14c), (const u16 *)(HW_BG_PLTT + 0x14c), 1, 3, 0xffff },
@@ -327,23 +328,23 @@ void ResearchTop_Delete(ResearchTop *wk) {
 
 void ResearchTop_Main(ResearchTop *wk) {
     switch (wk->seq) {
-    case SEQ_SETUP:
-        ResearchTop_SeqSetup(wk);
+    case SEQUENCE_SETUP:
+        ResearchTop_SequenceSetup(wk);
         break;
-    case SEQ_TOUCH:
-        ResearchTop_SeqTouch(wk);
+    case SEQUENCE_TOUCH:
+        ResearchTop_SequenceTouch(wk);
         break;
-    case SEQ_CURSOR:
-        ResearchTop_SeqCursor(wk);
+    case SEQUENCE_CURSOR:
+        ResearchTop_SequenceCursor(wk);
         break;
     case SEQ_WAIT:
-        ResearchTop_SeqWait(wk);
+        ResearchTop_SequenceWait(wk);
         break;
-    case SEQ_FADE_OUT:
-        ResearchTop_SeqFadeOut(wk);
+    case SEQUENCE_FADE_OUT:
+        ResearchTop_SequenceFadeOut(wk);
         break;
-    case SEQ_TEARDOWN:
-        ResearchTop_SeqTeardown(wk);
+    case SEQUENCE_TEARDOWN:
+        ResearchTop_SequenceTeardown(wk);
         break;
     case SEQ_END:
         return;
@@ -352,11 +353,11 @@ void ResearchTop_Main(ResearchTop *wk) {
     if (!ResearchTop_IsEnd(wk)) {
         ResearchTop_CheckNewResult(wk);
         ResearchTop_UpdatePaletteAnimes(wk);
-        ResearchCommon_UpdatePaletteAnime(wk->common);
+        ResearchCommon_UpdatePaletteAnim(wk->common);
         ClActSys_Draw();
     }
     ResearchTop_CountFrame(wk);
-    ResearchTop_UpdateSeq(wk);
+    ResearchTop_UpdateSequence(wk);
 }
 
 BOOL ResearchTop_IsEnd(ResearchTop *wk) {
@@ -370,12 +371,12 @@ u32 ResearchTop_GetNext(ResearchTop *wk) {
     return wk->next;
 }
 
-static void ResearchTop_SeqSetup(ResearchTop *wk) {
-    u32 startSeq;
+static void ResearchTop_SequenceSetup(ResearchTop *wk) {
+    u32 startSequence;
 
     ResearchTop_CreateQueue(wk);
     ResearchTop_CreateFont(wk);
-    ResearchTop_LoadMsgData(wk);
+    ResearchTop_LoadMessageData(wk);
     ResearchTop_InitButtonRects(wk);
     ResearchTop_InitCursor(wk);
     ResearchTop_InitBG(wk);
@@ -384,8 +385,8 @@ static void ResearchTop_SeqSetup(ResearchTop *wk) {
     ResearchTop_LoadMainBG(wk);
     ResearchTop_InitMainText(wk);
     ResearchTop_CreateBGFonts(wk);
-    ResearchTop_LoadSubObjRes(wk);
-    ResearchTop_LoadMainObjRes(wk);
+    ResearchTop_LoadSubObjResource(wk);
+    ResearchTop_LoadMainObjResource(wk);
     ResearchTop_CreateUnits(wk);
     ResearchTop_CreateActors(wk);
     ResearchTop_CreatePaletteAnimes(wk);
@@ -397,18 +398,18 @@ static void ResearchTop_SeqSetup(ResearchTop *wk) {
         ResearchTop_DisableListButton(wk);
     }
 
-    startSeq = ResearchTop_GetStartSeq(wk);
-    ResearchTop_PushSeq(wk, ResearchTop_GetStartSeq(wk));
-    if (startSeq == SEQ_CURSOR) {
+    startSequence = ResearchTop_GetStartSequence(wk);
+    ResearchTop_PushSequence(wk, ResearchTop_GetStartSequence(wk));
+    if (startSequence == SEQUENCE_CURSOR) {
         ResearchTop_HighlightButton(wk->cursor);
-        ResearchTop_StartPaletteAnime(wk, ANIME_CURSOR);
+        ResearchTop_StartPaletteAnim(wk, ANIM_CURSOR);
     }
 
     ResearchTop_FadeIn();
-    ResearchTop_EndSeq(wk);
+    ResearchTop_EndSequence(wk);
 }
 
-static void ResearchTop_SeqTouch(ResearchTop *wk) {
+static void ResearchTop_SequenceTouch(ResearchTop *wk) {
     u32 keys = GCTX_HIDGetPressedKeys();
     s32 button = GFL_HIDGetTouchPressedRect(wk->buttonRects);
     s32 commonButton = GFL_HIDGetTouchPressedRect(ResearchCommon_GetTouchRects(wk->common));
@@ -416,43 +417,43 @@ static void ResearchTop_SeqTouch(ResearchTop *wk) {
     if (ResearchTop_IsForceExit(wk) || commonButton == RESEARCH_COMMON_BUTTON_RETURN) {
         ResearchTop_SetTouchMode(wk, TRUE);
         ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_EXIT);
-        ResearchTop_StartReturnAnime(wk);
+        ResearchTop_StartReturnAnim(wk);
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
-        ResearchTop_EndSeq(wk);
-        ResearchTop_PushSeq(wk, SEQ_WAIT);
-        ResearchTop_PushSeq(wk, SEQ_FADE_OUT);
-        ResearchTop_PushSeq(wk, SEQ_TEARDOWN);
+        ResearchTop_EndSequence(wk);
+        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
+        ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
     } else if (keys & PAD_BUTTON_B) {
         ResearchTop_SetTouchMode(wk, FALSE);
         ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_EXIT);
-        ResearchTop_StartReturnAnime(wk);
+        ResearchTop_StartReturnAnim(wk);
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
-        ResearchTop_EndSeq(wk);
-        ResearchTop_PushSeq(wk, SEQ_WAIT);
-        ResearchTop_PushSeq(wk, SEQ_FADE_OUT);
-        ResearchTop_PushSeq(wk, SEQ_TEARDOWN);
+        ResearchTop_EndSequence(wk);
+        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
+        ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
     } else if ((keys & PAD_KEY_UP) || (keys & PAD_KEY_DOWN) || (keys & PAD_KEY_LEFT) || (keys & PAD_KEY_RIGHT) ||
                (keys & PAD_BUTTON_A)) {
         ResearchTop_HighlightButton(wk->cursor);
-        ResearchTop_StartPaletteAnime(wk, ANIME_CURSOR);
-        ResearchTop_EndSeq(wk);
-        ResearchTop_PushSeq(wk, SEQ_CURSOR);
+        ResearchTop_StartPaletteAnim(wk, ANIM_CURSOR);
+        ResearchTop_EndSequence(wk);
+        ResearchTop_PushSequence(wk, SEQUENCE_CURSOR);
     } else if (button == BUTTON_LIST) {
         if (ResearchTop_IsButtonEnabled(wk, BUTTON_LIST)) {
             ResearchTop_SetTouchMode(wk, TRUE);
             ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_LIST);
             ResearchTop_MoveCursorTo(wk, BUTTON_LIST);
             ResearchTop_HighlightButton(wk->cursor);
-            ResearchTop_StopPaletteAnime(wk, ANIME_CURSOR);
-            ResearchTop_StartPaletteAnime(wk, ANIME_DECIDE);
+            ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
+            ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
-            ResearchTop_EndSeq(wk);
-            ResearchTop_PushSeq(wk, SEQ_WAIT);
-            ResearchTop_PushSeq(wk, SEQ_FADE_OUT);
-            ResearchTop_PushSeq(wk, SEQ_TEARDOWN);
+            ResearchTop_EndSequence(wk);
+            ResearchTop_PushSequence(wk, SEQ_WAIT);
+            ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
+            ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         } else {
             GFL_SndSEPlay(SEQ_SE_BEEP);
         }
@@ -462,21 +463,21 @@ static void ResearchTop_SeqTouch(ResearchTop *wk) {
             ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_GRAPH);
             ResearchTop_MoveCursorTo(wk, BUTTON_GRAPH);
             ResearchTop_HighlightButton(wk->cursor);
-            ResearchTop_StopPaletteAnime(wk, ANIME_CURSOR);
-            ResearchTop_StartPaletteAnime(wk, ANIME_DECIDE);
+            ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
+            ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
-            ResearchTop_EndSeq(wk);
-            ResearchTop_PushSeq(wk, SEQ_WAIT);
-            ResearchTop_PushSeq(wk, SEQ_FADE_OUT);
-            ResearchTop_PushSeq(wk, SEQ_TEARDOWN);
+            ResearchTop_EndSequence(wk);
+            ResearchTop_PushSequence(wk, SEQ_WAIT);
+            ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
+            ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         } else {
             GFL_SndSEPlay(SEQ_SE_BEEP);
         }
     }
 }
 
-static void ResearchTop_SeqCursor(ResearchTop *wk) {
+static void ResearchTop_SequenceCursor(ResearchTop *wk) {
     u32 keys = GCTX_HIDGetPressedKeys();
     s32 button = GFL_HIDGetTouchPressedRect(wk->buttonRects);
     s32 commonButton = GFL_HIDGetTouchPressedRect(ResearchCommon_GetTouchRects(wk->common));
@@ -484,13 +485,13 @@ static void ResearchTop_SeqCursor(ResearchTop *wk) {
     if (ResearchTop_IsForceExit(wk) || commonButton == RESEARCH_COMMON_BUTTON_RETURN) {
         ResearchTop_SetTouchMode(wk, TRUE);
         ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_EXIT);
-        ResearchTop_StartReturnAnime(wk);
+        ResearchTop_StartReturnAnim(wk);
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
-        ResearchTop_EndSeq(wk);
-        ResearchTop_PushSeq(wk, SEQ_WAIT);
-        ResearchTop_PushSeq(wk, SEQ_FADE_OUT);
-        ResearchTop_PushSeq(wk, SEQ_TEARDOWN);
+        ResearchTop_EndSequence(wk);
+        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
+        ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         return;
     }
 
@@ -503,14 +504,14 @@ static void ResearchTop_SeqCursor(ResearchTop *wk) {
 
     if (keys & PAD_BUTTON_A) {
         ResearchTop_SetTouchMode(wk, FALSE);
-        ResearchTop_StopPaletteAnime(wk, ANIME_CURSOR);
-        ResearchTop_StartPaletteAnime(wk, ANIME_DECIDE);
+        ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
+        ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
-        ResearchTop_EndSeq(wk);
-        ResearchTop_PushSeq(wk, SEQ_WAIT);
-        ResearchTop_PushSeq(wk, SEQ_FADE_OUT);
-        ResearchTop_PushSeq(wk, SEQ_TEARDOWN);
+        ResearchTop_EndSequence(wk);
+        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
+        ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         switch (wk->cursor) {
         case BUTTON_LIST:
             ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_LIST);
@@ -526,15 +527,15 @@ static void ResearchTop_SeqCursor(ResearchTop *wk) {
         if (ResearchTop_IsButtonEnabled(wk, BUTTON_LIST)) {
             ResearchTop_SetTouchMode(wk, TRUE);
             ResearchTop_MoveCursorTo(wk, BUTTON_LIST);
-            ResearchTop_StopPaletteAnime(wk, ANIME_CURSOR);
-            ResearchTop_StartPaletteAnime(wk, ANIME_DECIDE);
+            ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
+            ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_LIST);
             ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
-            ResearchTop_EndSeq(wk);
-            ResearchTop_PushSeq(wk, SEQ_WAIT);
-            ResearchTop_PushSeq(wk, SEQ_FADE_OUT);
-            ResearchTop_PushSeq(wk, SEQ_TEARDOWN);
+            ResearchTop_EndSequence(wk);
+            ResearchTop_PushSequence(wk, SEQ_WAIT);
+            ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
+            ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         } else {
             GFL_SndSEPlay(SEQ_SE_BEEP);
         }
@@ -542,33 +543,33 @@ static void ResearchTop_SeqCursor(ResearchTop *wk) {
         if (ResearchTop_IsButtonEnabled(wk, BUTTON_GRAPH)) {
             ResearchTop_SetTouchMode(wk, TRUE);
             ResearchTop_MoveCursorTo(wk, BUTTON_GRAPH);
-            ResearchTop_StopPaletteAnime(wk, ANIME_CURSOR);
-            ResearchTop_StartPaletteAnime(wk, ANIME_DECIDE);
+            ResearchTop_StopPaletteAnim(wk, ANIM_CURSOR);
+            ResearchTop_StartPaletteAnim(wk, ANIM_DECIDE);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_GRAPH);
             ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
-            ResearchTop_EndSeq(wk);
-            ResearchTop_PushSeq(wk, SEQ_WAIT);
-            ResearchTop_PushSeq(wk, SEQ_FADE_OUT);
-            ResearchTop_PushSeq(wk, SEQ_TEARDOWN);
+            ResearchTop_EndSequence(wk);
+            ResearchTop_PushSequence(wk, SEQ_WAIT);
+            ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
+            ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
         } else {
             GFL_SndSEPlay(SEQ_SE_BEEP);
         }
     } else if (keys & PAD_BUTTON_B) {
-        ResearchTop_StartReturnAnime(wk);
+        ResearchTop_StartReturnAnim(wk);
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
         ResearchTop_SetNext(wk, RESEARCH_TOP_NEXT_EXIT);
         ResearchTop_SetWait(wk, DECIDE_WAIT_FRAMES);
-        ResearchTop_EndSeq(wk);
-        ResearchTop_PushSeq(wk, SEQ_WAIT);
-        ResearchTop_PushSeq(wk, SEQ_FADE_OUT);
-        ResearchTop_PushSeq(wk, SEQ_TEARDOWN);
+        ResearchTop_EndSequence(wk);
+        ResearchTop_PushSequence(wk, SEQ_WAIT);
+        ResearchTop_PushSequence(wk, SEQUENCE_FADE_OUT);
+        ResearchTop_PushSequence(wk, SEQUENCE_TEARDOWN);
     }
 }
 
-static void ResearchTop_SeqWait(ResearchTop *wk) {
-    if (ResearchTop_GetWait(wk) < ResearchTop_GetSeqFrames(wk)) {
-        ResearchTop_EndSeq(wk);
+static void ResearchTop_SequenceWait(ResearchTop *wk) {
+    if (ResearchTop_GetWait(wk) < ResearchTop_GetSequenceFrames(wk)) {
+        ResearchTop_EndSequence(wk);
     }
 }
 
@@ -577,82 +578,82 @@ enum {
     FADE_OUT_STEP_WAIT,
 };
 
-static void ResearchTop_SeqFadeOut(ResearchTop *wk) {
-    switch (ResearchTop_GetSeqState(wk)) {
+static void ResearchTop_SequenceFadeOut(ResearchTop *wk) {
+    switch (ResearchTop_GetSequenceState(wk)) {
     case FADE_OUT_STEP_START:
         ResearchTop_FadeOut();
-        ResearchTop_NextSeqState(wk);
+        ResearchTop_NextSequenceState(wk);
         break;
     case FADE_OUT_STEP_WAIT:
         if (!GFL_FadeIsRunning()) {
-            ResearchTop_EndSeq(wk);
+            ResearchTop_EndSequence(wk);
         }
         break;
     }
 }
 
-static void ResearchTop_SeqTeardown(ResearchTop *wk) {
+static void ResearchTop_SequenceTeardown(ResearchTop *wk) {
     ResearchTop_ResetVBlank(wk);
-    ResearchCommon_StopPaletteAnime(wk->common);
+    ResearchCommon_StopPaletteAnim(wk->common);
     ResearchCommon_RestorePalette(wk->common);
     ResearchTop_RestorePalettes(wk);
     ResearchTop_DeletePaletteAnimes(wk);
     ResearchTop_DeleteActors(wk);
     ResearchTop_DeleteUnits(wk);
-    ResearchTop_FreeSubObjRes(wk);
-    ResearchTop_FreeMainObjRes(wk);
+    ResearchTop_FreeSubObjResource(wk);
+    ResearchTop_FreeMainObjResource(wk);
     ResearchTop_DeleteBGFonts(wk);
     ResearchTop_ExitMainText(wk);
     ResearchTop_UnloadMainBG(wk);
     ResearchTop_ExitSubText(wk);
     ResearchTop_UnloadSubBG(wk);
     ResearchTop_ExitBG(wk);
-    ResearchTop_FreeMsgData(wk);
+    ResearchTop_FreeMessageData(wk);
     ResearchTop_DeleteFont(wk);
     wk->isEnd = TRUE;
-    ResearchTop_PushSeq(wk, SEQ_END);
-    ResearchTop_EndSeq(wk);
+    ResearchTop_PushSequence(wk, SEQ_END);
+    ResearchTop_EndSequence(wk);
 }
 
-static void ResearchTop_PushSeq(ResearchTop *wk, u32 seq) {
+static void ResearchTop_PushSequence(ResearchTop *wk, u32 seq) {
     Queue_Push(wk->queue, seq);
 }
 
-static void ResearchTop_EndSeq(ResearchTop *wk) {
+static void ResearchTop_EndSequence(ResearchTop *wk) {
     wk->seqDone = TRUE;
 }
 
-static void ResearchTop_UpdateSeq(ResearchTop *wk) {
+static void ResearchTop_UpdateSequence(ResearchTop *wk) {
     if (wk->seqDone && !Queue_IsEmpty(wk->queue)) {
-        ResearchTop_SetSeq(wk, Queue_Pop(wk->queue));
+        ResearchTop_SetSequence(wk, Queue_Pop(wk->queue));
     }
 }
 
-static void ResearchTop_SetSeq(ResearchTop *wk, u32 seq) {
+static void ResearchTop_SetSequence(ResearchTop *wk, u32 seq) {
     wk->seq = seq;
-    wk->seqState = 0;
+    wk->sequenceState = 0;
     wk->seqFrames = 0;
     wk->seqDone = FALSE;
 }
 
-static u32 ResearchTop_GetSeqState(ResearchTop *wk) {
-    return wk->seqState;
+static u32 ResearchTop_GetSequenceState(ResearchTop *wk) {
+    return wk->sequenceState;
 }
 
-static void ResearchTop_NextSeqState(ResearchTop *wk) {
-    wk->seqState++;
+static void ResearchTop_NextSequenceState(ResearchTop *wk) {
+    wk->sequenceState++;
 }
 
 // The sequence the screen starts with: the cursor's, when the screen was entered from another screen without touch
-static u32 ResearchTop_GetStartSeq(ResearchTop *wk) {
+static u32 ResearchTop_GetStartSequence(ResearchTop *wk) {
     ResearchCommon *common = wk->common;
-    u32 prevSeq = ResearchCommon_GetPrevSeq(common);
+    u32 prevSeq = ResearchCommon_GetPreviousSequence(common);
     BOOL touch = ResearchCommon_GetTouchMode(common);
 
-    if (prevSeq != RESEARCH_SEQ_INIT && !touch) {
-        return SEQ_CURSOR;
+    if (prevSeq != RESEARCH_SEQUENCE_INIT && !touch) {
+        return SEQUENCE_CURSOR;
     }
-    return SEQ_TOUCH;
+    return SEQUENCE_TOUCH;
 }
 
 static void ResearchTop_SetTouchMode(ResearchTop *wk, BOOL touch) {
@@ -675,7 +676,7 @@ static void ResearchTop_CursorUp(ResearchTop *wk) {
     ResearchTop_MoveCursor(wk, -1);
     ResearchTop_HighlightButton(wk->cursor);
     GFL_SndSEPlay(SEQ_SE_SELECT1);
-    ResearchTop_StartPaletteAnime(wk, ANIME_MOVE);
+    ResearchTop_StartPaletteAnim(wk, ANIME_MOVE);
 }
 
 static void ResearchTop_CursorDown(ResearchTop *wk) {
@@ -683,7 +684,7 @@ static void ResearchTop_CursorDown(ResearchTop *wk) {
     ResearchTop_MoveCursor(wk, 1);
     ResearchTop_HighlightButton(wk->cursor);
     GFL_SndSEPlay(SEQ_SE_SELECT1);
-    ResearchTop_StartPaletteAnime(wk, ANIME_MOVE);
+    ResearchTop_StartPaletteAnim(wk, ANIME_MOVE);
 }
 
 static void ResearchTop_MoveCursorTo(ResearchTop *wk, int pos) {
@@ -691,7 +692,7 @@ static void ResearchTop_MoveCursorTo(ResearchTop *wk, int pos) {
     ResearchTop_SetCursor(wk, pos);
     ResearchTop_HighlightButton(wk->cursor);
     GFL_SndSEPlay(SEQ_SE_SELECT1);
-    ResearchTop_StartPaletteAnime(wk, ANIME_MOVE);
+    ResearchTop_StartPaletteAnim(wk, ANIME_MOVE);
 }
 
 static void ResearchTop_HighlightButton(int button) {
@@ -750,12 +751,12 @@ static void ResearchTop_UnhighlightButton(int button) {
 
 static void ResearchTop_DisableListButton(ResearchTop *wk) {
     BGFont_SetPalette(wk->bgFonts[2], 15);
-    ResearchTop_StartPaletteAnime(wk, ANIME_DISABLED_1);
-    ResearchTop_StartPaletteAnime(wk, ANIME_DISABLED_2);
+    ResearchTop_StartPaletteAnim(wk, ANIM_DISABLED_1);
+    ResearchTop_StartPaletteAnim(wk, ANIM_DISABLED_2);
 }
 
-static void ResearchTop_StartReturnAnime(ResearchTop *wk) {
-    ResearchCommon_StartPaletteAnime(wk->common, 0);
+static void ResearchTop_StartReturnAnim(ResearchTop *wk) {
+    ResearchCommon_StartPaletteAnim(wk->common, 0);
 }
 
 static void ResearchTop_ShowNewIcon(ResearchTop *wk) {
@@ -779,7 +780,7 @@ static void ResearchTop_CountFrame(ResearchTop *wk) {
     wk->seqFrames++;
 }
 
-static u32 ResearchTop_GetSeqFrames(ResearchTop *wk) {
+static u32 ResearchTop_GetSequenceFrames(ResearchTop *wk) {
     return wk->seqFrames;
 }
 
@@ -814,7 +815,7 @@ static BOOL ResearchTop_IsButtonEnabled(ResearchTop *wk, int button) {
     return TRUE;
 }
 
-static u32 ResearchTop_GetObjRes(ResearchTop *wk, u32 index) {
+static u32 ResearchTop_GetObjResource(ResearchTop *wk, u32 index) {
     return wk->objRes[index];
 }
 
@@ -826,19 +827,19 @@ static CellActor *ResearchTop_GetActor(ResearchTop *wk, u32 index) {
     return wk->actors[index];
 }
 
-static void ResearchTop_StartPaletteAnime(ResearchTop *wk, u32 index) {
-    PaletteAnime_Start(wk->animes[index], sTopPaletteAnimes[index].mode, sTopPaletteAnimes[index].color);
+static void ResearchTop_StartPaletteAnim(ResearchTop *wk, u32 index) {
+    PaletteAnim_Start(wk->animes[index], sTopPaletteAnimes[index].mode, sTopPaletteAnimes[index].color);
 }
 
-static void ResearchTop_StopPaletteAnime(ResearchTop *wk, u32 index) {
-    PaletteAnime_Stop(wk->animes[index]);
+static void ResearchTop_StopPaletteAnim(ResearchTop *wk, u32 index) {
+    PaletteAnim_Stop(wk->animes[index]);
 }
 
 static void ResearchTop_UpdatePaletteAnimes(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < ANIME_COUNT; i++) {
-        PaletteAnime_Update(wk->animes[i]);
+    for (i = 0; i < ANIM_COUNT; i++) {
+        PaletteAnim_Update(wk->animes[i]);
     }
 }
 
@@ -904,15 +905,15 @@ static void ResearchTop_InitWork(ResearchTop *wk) {
     wk->seqDone = FALSE;
     wk->newIconShown = FALSE;
     wk->isEnd = FALSE;
-    wk->seq = SEQ_SETUP;
+    wk->seq = SEQUENCE_SETUP;
     wk->seqFrames = 0;
     wk->waitFrames = 0;
     wk->cursor = BUTTON_LIST;
     wk->next = RESEARCH_TOP_NEXT_EXIT;
-    wk->seqState = 0;
-    ResearchTop_ClearObjRes(wk);
+    wk->sequenceState = 0;
+    ResearchTop_ClearObjResource(wk);
     ResearchTop_ClearQueue(wk);
-    ResearchTop_ClearMsgData(wk);
+    ResearchTop_ClearMessageData(wk);
     ResearchTop_ClearFont(wk);
     ResearchTop_ClearBGFonts(wk);
     ResearchTop_ClearUnits(wk);
@@ -923,17 +924,17 @@ static void ResearchTop_InitWork(ResearchTop *wk) {
 // Puts the cursor on the button of the screen it came back from, when that wasn't by touch
 static void ResearchTop_InitCursor(ResearchTop *wk) {
     ResearchCommon *common = wk->common;
-    u32 prevSeq = ResearchCommon_GetPrevSeq(common);
+    u32 prevSeq = ResearchCommon_GetPreviousSequence(common);
     BOOL touch = ResearchCommon_GetTouchMode(common);
     int pos;
 
-    if (prevSeq != RESEARCH_SEQ_INIT && !touch) {
+    if (prevSeq != RESEARCH_SEQUENCE_INIT && !touch) {
         switch (prevSeq) {
         default:
-        case RESEARCH_SEQ_LIST:
+        case RESEARCH_SEQUENCE_LIST:
             pos = BUTTON_LIST;
             break;
-        case RESEARCH_SEQ_GRAPH:
+        case RESEARCH_SEQUENCE_GRAPH:
             pos = BUTTON_GRAPH;
             break;
         }
@@ -960,7 +961,7 @@ static void ResearchTop_DeleteFont(ResearchTop *wk) {
     GFL_FontFree(wk->font);
 }
 
-static void ResearchTop_ClearMsgData(ResearchTop *wk) {
+static void ResearchTop_ClearMessageData(ResearchTop *wk) {
     int i;
 
     for (i = 0; i < MSG_DATA_COUNT; i++) {
@@ -968,15 +969,15 @@ static void ResearchTop_ClearMsgData(ResearchTop *wk) {
     }
 }
 
-static void ResearchTop_LoadMsgData(ResearchTop *wk) {
+static void ResearchTop_LoadMessageData(ResearchTop *wk) {
     int i;
 
     for (i = 0; i < MSG_DATA_COUNT; i++) {
-        wk->msgData[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sTopMsgFiles[i], wk->heapId);
+        wk->msgData[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sTopMessageFiles[i], wk->heapId);
     }
 }
 
-static void ResearchTop_FreeMsgData(ResearchTop *wk) {
+static void ResearchTop_FreeMessageData(ResearchTop *wk) {
     int i;
 
     for (i = 0; i < MSG_DATA_COUNT; i++) {
@@ -1107,8 +1108,8 @@ static void ResearchTop_CreateBGFonts(ResearchTop *wk) {
         setup.window.shadowColor = sTopBGFonts[i].window.shadowColor;
         setup.window.backColor = sTopBGFonts[i].window.backColor;
         setup.centered = sTopBGFonts[i].centered;
-        wk->bgFonts[i] = BGFont_Create(&setup, wk->font, wk->msgData[sTopBGFonts[i].msgDataIndex], wk->heapId);
-        BGFont_PrintMsg(wk->bgFonts[i], sTopBGFonts[i].strId);
+        wk->bgFonts[i] = BGFont_Create(&setup, wk->font, wk->msgData[sTopBGFonts[i].messageDataIndex], wk->heapId);
+        BGFont_PrintMessage(wk->bgFonts[i], sTopBGFonts[i].stringId);
     }
 }
 
@@ -1121,7 +1122,7 @@ static void ResearchTop_DeleteBGFonts(ResearchTop *wk) {
     }
 }
 
-static void ResearchTop_ClearObjRes(ResearchTop *wk) {
+static void ResearchTop_ClearObjResource(ResearchTop *wk) {
     int i;
 
     for (i = 0; i < OBJ_RES_COUNT; i++) {
@@ -1129,42 +1130,42 @@ static void ResearchTop_ClearObjRes(ResearchTop *wk) {
     }
 }
 
-static void ResearchTop_LoadSubObjRes(ResearchTop *wk) {
+static void ResearchTop_LoadSubObjResource(ResearchTop *wk) {
     HeapID heapId = wk->heapId;
     ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
     u32 chars = ClActSys_LoadChars(handle, 15, FALSE, CLACT_VRAM_SUB, heapId);
     u32 palette = ClActSys_LoadPltt(handle, 16, CLACT_VRAM_SUB, 0, heapId);
     u32 cellAnims = ClActSys_LoadCellAnims(handle, 14, 17, heapId);
 
-    wk->objRes[OBJ_RES_SUB_CHARS] = chars;
-    wk->objRes[OBJ_RES_SUB_PALETTE] = palette;
-    wk->objRes[OBJ_RES_SUB_CELL_ANIMS] = cellAnims;
+    wk->objRes[OBJ_RESOURCE_SUB_CHARS] = chars;
+    wk->objRes[OBJ_RESOURCE_SUB_PALETTE] = palette;
+    wk->objRes[OBJ_RESOURCE_SUB_CELL_ANIMS] = cellAnims;
     GFL_ArcToolFree(handle);
 }
 
-static void ResearchTop_FreeSubObjRes(ResearchTop *wk) {
-    ClActSys_FreeChars(wk->objRes[OBJ_RES_SUB_CHARS]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RES_SUB_PALETTE]);
-    ClActSys_FreeCellAnims(wk->objRes[OBJ_RES_SUB_CELL_ANIMS]);
+static void ResearchTop_FreeSubObjResource(ResearchTop *wk) {
+    ClActSys_FreeChars(wk->objRes[OBJ_RESOURCE_SUB_CHARS]);
+    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_SUB_PALETTE]);
+    ClActSys_FreeCellAnims(wk->objRes[OBJ_RESOURCE_SUB_CELL_ANIMS]);
 }
 
-static void ResearchTop_LoadMainObjRes(ResearchTop *wk) {
+static void ResearchTop_LoadMainObjResource(ResearchTop *wk) {
     HeapID heapId = wk->heapId;
     ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_RESEARCH_RADAR, heapId);
     u32 chars = ClActSys_LoadChars(handle, 15, FALSE, CLACT_VRAM_MAIN, heapId);
     u32 palette = ClActSys_LoadPlttRange(handle, 16, CLACT_VRAM_MAIN, 0xc0, 0, 4, heapId);
     u32 cellAnims = ClActSys_LoadCellAnims(handle, 14, 17, heapId);
 
-    wk->objRes[OBJ_RES_MAIN_CHARS] = chars;
-    wk->objRes[OBJ_RES_MAIN_PALETTE] = palette;
-    wk->objRes[OBJ_RES_MAIN_CELL_ANIMS] = cellAnims;
+    wk->objRes[OBJ_RESOURCE_MAIN_CHARS] = chars;
+    wk->objRes[OBJ_RESOURCE_MAIN_PALETTE] = palette;
+    wk->objRes[OBJ_RESOURCE_MAIN_CELL_ANIMS] = cellAnims;
     GFL_ArcToolFree(handle);
 }
 
-static void ResearchTop_FreeMainObjRes(ResearchTop *wk) {
-    ClActSys_FreeChars(wk->objRes[OBJ_RES_MAIN_CHARS]);
-    ClActSys_FreePltt(wk->objRes[OBJ_RES_MAIN_PALETTE]);
-    ClActSys_FreeCellAnims(wk->objRes[OBJ_RES_MAIN_CELL_ANIMS]);
+static void ResearchTop_FreeMainObjResource(ResearchTop *wk) {
+    ClActSys_FreeChars(wk->objRes[OBJ_RESOURCE_MAIN_CHARS]);
+    ClActSys_FreePltt(wk->objRes[OBJ_RESOURCE_MAIN_PALETTE]);
+    ClActSys_FreeCellAnims(wk->objRes[OBJ_RESOURCE_MAIN_CELL_ANIMS]);
 }
 
 static void ResearchTop_ClearUnits(ResearchTop *wk) {
@@ -1212,9 +1213,9 @@ static void ResearchTop_CreateActors(ResearchTop *wk) {
         setup.priority = entry->priority;
         setup.bgPriority = entry->bgPriority;
         unit = ResearchTop_GetUnit(wk, entry->unit);
-        chars = ResearchTop_GetObjRes(wk, entry->chars);
-        palette = ResearchTop_GetObjRes(wk, entry->palette);
-        cellAnims = ResearchTop_GetObjRes(wk, entry->cellAnims);
+        chars = ResearchTop_GetObjResource(wk, entry->chars);
+        palette = ResearchTop_GetObjResource(wk, entry->palette);
+        cellAnims = ResearchTop_GetObjResource(wk, entry->cellAnims);
         wk->actors[i] = ClActor_Create(unit, chars, palette, cellAnims, &setup, entry->surface, wk->heapId);
         ClActor_SetVisible(wk->actors[i], FALSE);
     }
@@ -1227,7 +1228,7 @@ static void ResearchTop_DeleteActors(ResearchTop *wk) {
 static void ResearchTop_ClearPaletteAnimes(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < ANIME_COUNT; i++) {
+    for (i = 0; i < ANIM_COUNT; i++) {
         wk->animes[i] = NULL;
     }
 }
@@ -1235,33 +1236,33 @@ static void ResearchTop_ClearPaletteAnimes(ResearchTop *wk) {
 static void ResearchTop_CreatePaletteAnimes(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < ANIME_COUNT; i++) {
-        wk->animes[i] = PaletteAnime_Create(wk->heapId);
+    for (i = 0; i < ANIM_COUNT; i++) {
+        wk->animes[i] = PaletteAnim_Create(wk->heapId);
     }
 }
 
 static void ResearchTop_DeletePaletteAnimes(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < ANIME_COUNT; i++) {
-        PaletteAnime_Delete(wk->animes[i]);
+    for (i = 0; i < ANIM_COUNT; i++) {
+        PaletteAnim_Delete(wk->animes[i]);
     }
 }
 
 static void ResearchTop_SetupPaletteAnimes(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < ANIME_COUNT; i++) {
-        PaletteAnime_Setup(wk->animes[i], sTopPaletteAnimes[i].dst, sTopPaletteAnimes[i].src,
-                           sTopPaletteAnimes[i].count);
+    for (i = 0; i < ANIM_COUNT; i++) {
+        PaletteAnim_Setup(wk->animes[i], sTopPaletteAnimes[i].dst, sTopPaletteAnimes[i].src,
+                          sTopPaletteAnimes[i].count);
     }
 }
 
 static void ResearchTop_RestorePalettes(ResearchTop *wk) {
     int i;
 
-    for (i = 0; i < ANIME_COUNT; i++) {
-        PaletteAnime_Restore(wk->animes[i]);
+    for (i = 0; i < ANIM_COUNT; i++) {
+        PaletteAnim_Restore(wk->animes[i]);
     }
 }
 

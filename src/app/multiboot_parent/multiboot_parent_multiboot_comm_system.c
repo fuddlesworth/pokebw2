@@ -96,14 +96,14 @@ static void *MBComm_GetDataBuffer(int netId, void *work, int size);
 static void *MBComm_GetBeaconData(void *work);
 static int MBComm_GetBeaconDataSize(void *work);
 
-static const NetCommand sMBCommCommands[] = {
+static const NetCommand sMultibootCommCommands[] = {
     { MBComm_RecvPacket, NULL },
     { MBComm_RecvParentInfo, MBComm_GetParentInfoBuffer },
     { MBComm_RecvPokemon, MBComm_GetPokemonBuffer },
     { MBComm_RecvData, MBComm_GetDataBuffer },
 };
 
-static u16 sMBCommBeaconData;
+static u16 sMultibootCommBeaconData;
 
 MBCommSys *MBComm_Create(HeapID heapId) {
     MBCommSys *comm = GFL_HeapAllocate(heapId, sizeof(MBCommSys), TRUE, "mb_comm_sys.c", 169);
@@ -173,8 +173,8 @@ void MBComm_Update(MBCommSys *comm) {
 
 void MBComm_StartNet(MBCommSys *comm) {
     GFLNetInitData init = {
-        sMBCommCommands,
-        NELEMS(sMBCommCommands),
+        sMultibootCommCommands,
+        NELEMS(sMultibootCommCommands),
         NULL,
         NULL,
         NULL,
@@ -551,9 +551,9 @@ static void *MBComm_GetDataBuffer(int netId, void *work, int size) {
 }
 
 static void *MBComm_GetBeaconData(void *work) {
-    return &sMBCommBeaconData;
+    return &sMultibootCommBeaconData;
 }
 
 static int MBComm_GetBeaconDataSize(void *work) {
-    return sizeof(sMBCommBeaconData);
+    return sizeof(sMultibootCommBeaconData);
 }

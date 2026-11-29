@@ -12,14 +12,14 @@
 // Each answer's result is 0 for a success; the others are the server's errors of the request
 
 enum {
-    GDS_RAP_RESPONSE_SUCCESS = 0,
+    GDS_WRAPPER_RESPONSE_SUCCESS = 0,
 };
 
-BOOL GdsRapResponse_MusicalShotUpload(GdsRapWork *gdsrap, POKE_NET_RESPONSE *res) {
+BOOL GdsWrapperResponse_MusicalShotUpload(GdsWrapperWork *gdsrap, POKE_NET_RESPONSE *res) {
     BOOL ret = FALSE;
 
     switch (res->Result) {
-    case GDS_RAP_RESPONSE_SUCCESS:
+    case GDS_WRAPPER_RESPONSE_SUCCESS:
         ret = TRUE;
         break;
     case 1:
@@ -33,11 +33,11 @@ BOOL GdsRapResponse_MusicalShotUpload(GdsRapWork *gdsrap, POKE_NET_RESPONSE *res
     return ret;
 }
 
-BOOL GdsRapResponse_MusicalShotDownload(GdsRapWork *gdsrap, POKE_NET_RESPONSE *res) {
+BOOL GdsWrapperResponse_MusicalShotDownload(GdsWrapperWork *gdsrap, POKE_NET_RESPONSE *res) {
     BOOL ret = FALSE;
 
     switch (res->Result) {
-    case GDS_RAP_RESPONSE_SUCCESS:
+    case GDS_WRAPPER_RESPONSE_SUCCESS:
         ret = TRUE;
         break;
     case 1:
@@ -48,7 +48,7 @@ BOOL GdsRapResponse_MusicalShotDownload(GdsRapWork *gdsrap, POKE_NET_RESPONSE *r
     return ret;
 }
 
-int GdsRapResponse_GetMusicalShots(GdsRapWork *gdsrap, POKE_NET_GDS_MUSICALSHOT_SEND **list, int max) {
+int GdsWrapperResponse_GetMusicalShots(GdsWrapperWork *gdsrap, POKE_NET_GDS_MUSICALSHOT_SEND **list, int max) {
     POKE_NET_RESPONSE *res = POKE_NET_GDS_GetResponse();
     POKE_NET_GDS_RESPONSE_MUSICALSHOT_GET *param = (POKE_NET_GDS_RESPONSE_MUSICALSHOT_GET *)res->Param;
     int count = param->Count;
@@ -68,11 +68,11 @@ int GdsRapResponse_GetMusicalShots(GdsRapWork *gdsrap, POKE_NET_GDS_MUSICALSHOT_
     return count;
 }
 
-BOOL GdsRapResponse_BattleVideoUpload(GdsRapWork *gdsrap, POKE_NET_RESPONSE *res) {
+BOOL GdsWrapperResponse_BattleVideoUpload(GdsWrapperWork *gdsrap, POKE_NET_RESPONSE *res) {
     BOOL ret = FALSE;
 
     switch (res->Result) {
-    case GDS_RAP_RESPONSE_SUCCESS:
+    case GDS_WRAPPER_RESPONSE_SUCCESS:
         ret = TRUE;
         break;
     case 1:
@@ -87,18 +87,18 @@ BOOL GdsRapResponse_BattleVideoUpload(GdsRapWork *gdsrap, POKE_NET_RESPONSE *res
     return ret;
 }
 
-u64 GdsRapResponse_GetBattleVideoNumber(GdsRapWork *gdsrap) {
+u64 GdsWrapperResponse_GetBattleVideoNumber(GdsWrapperWork *gdsrap) {
     POKE_NET_RESPONSE *res = POKE_NET_GDS_GetResponse();
     POKE_NET_GDS_RESPONSE_REGIST *param = (POKE_NET_GDS_RESPONSE_REGIST *)res->Param;
 
     return param->Code;
 }
 
-BOOL GdsRapResponse_BattleVideoSearch(GdsRapWork *gdsrap, POKE_NET_RESPONSE *res) {
+BOOL GdsWrapperResponse_BattleVideoSearch(GdsWrapperWork *gdsrap, POKE_NET_RESPONSE *res) {
     BOOL ret = FALSE;
 
     switch (res->Result) {
-    case GDS_RAP_RESPONSE_SUCCESS:
+    case GDS_WRAPPER_RESPONSE_SUCCESS:
         ret = TRUE;
         break;
     case 1:
@@ -110,7 +110,7 @@ BOOL GdsRapResponse_BattleVideoSearch(GdsRapWork *gdsrap, POKE_NET_RESPONSE *res
     return ret;
 }
 
-int GdsRapResponse_GetBattleVideoList(GdsRapWork *gdsrap, POKE_NET_GDS_BATTLEDATA_OUTLINE *list, int max) {
+int GdsWrapperResponse_GetBattleVideoList(GdsWrapperWork *gdsrap, POKE_NET_GDS_BATTLEDATA_OUTLINE *list, int max) {
     POKE_NET_RESPONSE *res = POKE_NET_GDS_GetResponse();
     POKE_NET_GDS_RESPONSE_BATTLEDATA_SEARCH *param = (POKE_NET_GDS_RESPONSE_BATTLEDATA_SEARCH *)res->Param;
     int count = param->Count;
@@ -135,11 +135,11 @@ int GdsRapResponse_GetBattleVideoList(GdsRapWork *gdsrap, POKE_NET_GDS_BATTLEDAT
     return count;
 }
 
-BOOL GdsRapResponse_BattleVideoDownload(GdsRapWork *gdsrap, POKE_NET_RESPONSE *res) {
+BOOL GdsWrapperResponse_BattleVideoDownload(GdsWrapperWork *gdsrap, POKE_NET_RESPONSE *res) {
     BOOL ret = FALSE;
 
     switch (res->Result) {
-    case GDS_RAP_RESPONSE_SUCCESS:
+    case GDS_WRAPPER_RESPONSE_SUCCESS:
         ret = TRUE;
         break;
     case 1:
@@ -151,7 +151,7 @@ BOOL GdsRapResponse_BattleVideoDownload(GdsRapWork *gdsrap, POKE_NET_RESPONSE *r
     return ret;
 }
 
-u32 GdsRapResponse_GetBattleVideo(GdsRapWork *gdsrap, BattleRecVideo **video) {
+u32 GdsWrapperResponse_GetBattleVideo(GdsWrapperWork *gdsrap, BattleRecVideo **video) {
     POKE_NET_RESPONSE *res = POKE_NET_GDS_GetResponse();
     POKE_NET_GDS_RESPONSE_BATTLEDATA_GET *param = (POKE_NET_GDS_RESPONSE_BATTLEDATA_GET *)res->Param;
 
@@ -164,11 +164,11 @@ u32 GdsRapResponse_GetBattleVideo(GdsRapWork *gdsrap, BattleRecVideo **video) {
     return param->Code;
 }
 
-BOOL GdsRapResponse_BattleVideoFavorite(GdsRapWork *gdsrap, POKE_NET_RESPONSE *res) {
+BOOL GdsWrapperResponse_BattleVideoFavorite(GdsWrapperWork *gdsrap, POKE_NET_RESPONSE *res) {
     BOOL ret = FALSE;
 
     switch (res->Result) {
-    case GDS_RAP_RESPONSE_SUCCESS:
+    case GDS_WRAPPER_RESPONSE_SUCCESS:
         ret = TRUE;
         break;
     case 1:

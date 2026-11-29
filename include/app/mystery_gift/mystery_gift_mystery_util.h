@@ -10,12 +10,12 @@
 #include "system/ui/ui_print_system.h"
 
 // A step of a sequence, called each frame with the sequence's state and work
-typedef void (*MysterySeqFunc)(MysterySeq *seq, u32 *state, void *work);
+typedef void (*MysterySequenceFunction)(MysterySeq *seq, u32 *state, void *work);
 
 // Results of the two-option confirmation menus. Other menus use their own entries.
 enum {
     MYSTERY_CONFIRM_YES = 0,
-    MYSTERY_CONFIRM_NO = 1,
+    MYSTERY_CONFIRM_NUMBER = 1,
     MYSTERY_CONFIRM_MAX = 2,
 };
 
@@ -51,9 +51,9 @@ typedef struct {
     s16 textX;
     s16 textY;
     u16 color;
-} MysteryTextWinEntry;
+} MysteryTextWindowEntry;
 
-// A change of a MysteryTextWin's window, which MysteryTextWinCopy_Print makes when update is set
+// A change of a MysteryTextWin's window, which MysteryTextWindowCopy_Print makes when update is set
 typedef struct {
     BOOL update;
     u32 msgId;
@@ -62,7 +62,7 @@ typedef struct {
     s16 textX;
     s16 textY;
     u16 color;
-} MysteryTextWinUpdate;
+} MysteryTextWindowUpdate;
 
 // The list menu of MysteryList: items are messages, or strings when msgData is NULL
 typedef struct {
@@ -96,15 +96,15 @@ enum {
     MYSTERY_PRINT_NONE,
 };
 
-MysteryMsgWin *MysteryMsgWin_Create(u16 bg, u8 palette, PrintQueue *queue, Font *font, HeapID heapId);
+MysteryMsgWin *MysteryMessageWindow_Create(u16 bg, u8 palette, PrintQueue *queue, Font *font, HeapID heapId);
 // A message window of one line, which waits for a key after its stream
-MysteryMsgWin *MysteryMsgWin_CreateSmall(u16 bg, u8 palette, PrintQueue *queue, Font *font, HeapID heapId);
-void MysteryMsgWin_Delete(MysteryMsgWin *win);
-void MysteryMsgWin_Update(MysteryMsgWin *win);
+MysteryMsgWin *MysteryMessageWindow_CreateSmall(u16 bg, u8 palette, PrintQueue *queue, Font *font, HeapID heapId);
+void MysteryMessageWindow_Delete(MysteryMsgWin *win);
+void MysteryMessageWindow_Update(MysteryMsgWin *win);
 // mode is a MYSTERY_PRINT_*
-void MysteryMsgWin_Print(MysteryMsgWin *win, MsgData *msgData, u32 msgId, u32 mode);
-BOOL MysteryMsgWin_IsDone(MysteryMsgWin *win);
-void MysteryMsgWin_DrawFrame(MysteryMsgWin *win, u16 frameChar, u8 framePalette);
+void MysteryMessageWindow_Print(MysteryMsgWin *win, MsgData *msgData, u32 msgId, u32 mode);
+BOOL MysteryMessageWindow_IsDone(MysteryMsgWin *win);
+void MysteryMessageWindow_DrawFrame(MysteryMsgWin *win, u16 frameChar, u8 framePalette);
 
 MysteryYesNo *MysteryYesNo_Create(const MysteryYesNoSetup *setup, HeapID heapId);
 void MysteryYesNo_Delete(MysteryYesNo *menu);
@@ -114,22 +114,22 @@ u32 MysteryYesNo_Update(MysteryYesNo *menu);
 MysteryTextLine *MysteryTextLine_Create(BOOL deferFlush, u16 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                         PrintQueue *queue, HeapID heapId);
 void MysteryTextLine_Delete(MysteryTextLine *line);
-void MysteryTextLine_PrintStr(MysteryTextLine *line, const StrBuf *str, Font *font);
+void MysteryTextLine_PrintString(MysteryTextLine *line, const StrBuf *str, Font *font);
 void MysteryTextLine_SetColor(MysteryTextLine *line, u16 color);
-void MysteryTextLine_SetPos(MysteryTextLine *line, s32 x, s32 y, u32 align);
+void MysteryTextLine_SetPosition(MysteryTextLine *line, s32 x, s32 y, u32 align);
 BOOL MysteryTextLine_Update(MysteryTextLine *line);
 
-MysteryTextWin *MysteryTextWin_Create(BOOL deferFlush, const MysteryTextWinEntry *entries, u32 count, u16 bg,
-                                      u8 palette, PrintQueue *queue, MsgData *msgData, Font *font, HeapID heapId);
-void MysteryTextWin_Delete(MysteryTextWin *win);
-void MysteryTextWin_Clear(MysteryTextWin *win);
-BOOL MysteryTextWin_Update(MysteryTextWin *win);
-void MysteryTextWin_ClearLine(MysteryTextWin *win, u32 index);
-void MysteryTextWin_Flush(MysteryTextWin *win);
-MysteryTextWinCopy *MysteryTextWinCopy_Create(MysteryTextWin *textWin, HeapID heapId);
-void MysteryTextWinCopy_Delete(MysteryTextWinCopy *copy);
-void MysteryTextWinCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWinUpdate *updates, PrintQueue *queue);
-void MysteryTextWinCopy_Apply(MysteryTextWinCopy *copy);
+MysteryTextWin *MysteryTextWindow_Create(BOOL deferFlush, const MysteryTextWindowEntry *entries, u32 count, u16 bg,
+                                         u8 palette, PrintQueue *queue, MsgData *msgData, Font *font, HeapID heapId);
+void MysteryTextWindow_Delete(MysteryTextWin *win);
+void MysteryTextWindow_Clear(MysteryTextWin *win);
+BOOL MysteryTextWindow_Update(MysteryTextWin *win);
+void MysteryTextWindow_ClearLine(MysteryTextWin *win, u32 index);
+void MysteryTextWindow_Flush(MysteryTextWin *win);
+MysteryTextWinCopy *MysteryTextWindowCopy_Create(MysteryTextWin *textWin, HeapID heapId);
+void MysteryTextWindowCopy_Delete(MysteryTextWinCopy *copy);
+void MysteryTextWindowCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWindowUpdate *updates, PrintQueue *queue);
+void MysteryTextWindowCopy_Apply(MysteryTextWinCopy *copy);
 
 MysteryList *MysteryList_Create(const MysteryListSetup *setup, HeapID heapId);
 void MysteryList_Delete(MysteryList *list);
@@ -137,15 +137,15 @@ u32 MysteryList_Update(MysteryList *list);
 void MysteryList_UpdatePrint(MysteryList *list);
 void MysteryList_SetItemGrayed(MysteryList *list, u32 item, BOOL grayed);
 
-MysterySeq *MysterySeq_Create(void *work, MysterySeqFunc func, HeapID heapId);
-void MysterySeq_Delete(MysterySeq *seq);
-void MysterySeq_Main(MysterySeq *seq);
-BOOL MysterySeq_IsEnd(MysterySeq *seq);
-void MysterySeq_SetNext(MysterySeq *seq, MysterySeqFunc func);
-void MysterySeq_End(MysterySeq *seq);
-// Sets the state that MysterySeq_Return goes back to, after a step such as a message
-void MysterySeq_SetReturn(MysterySeq *seq, u32 state);
-void MysterySeq_Return(MysterySeq *seq);
+MysterySeq *MysterySequence_Create(void *work, MysterySequenceFunction func, HeapID heapId);
+void MysterySequence_Delete(MysterySeq *seq);
+void MysterySequence_Main(MysterySeq *seq);
+BOOL MysterySequence_IsEnd(MysterySeq *seq);
+void MysterySequence_SetNext(MysterySeq *seq, MysterySequenceFunction func);
+void MysterySequence_End(MysterySeq *seq);
+// Sets the state that MysterySequence_Return goes back to, after a step such as a message
+void MysterySequence_SetReturn(MysterySeq *seq, u32 state);
+void MysterySequence_Return(MysterySeq *seq);
 
 MysteryOamText *MysteryOamText_Create(const ClActorSetup *setup, u16 width, u16 height, u32 palette, u8 paletteOffset,
                                       u32 surface, BmpOamSys *bmpOam, PrintQueue *queue, HeapID heapId);
@@ -156,7 +156,7 @@ void MysteryOamText_SetColor(MysteryOamText *oamText, u16 color);
 void MysteryOamText_SetAlign(MysteryOamText *oamText, s32 x, s32 y, u32 align);
 BOOL MysteryOamText_Update(MysteryOamText *oamText);
 
-void MysteryPal_Blend(u32 type, u16 *dest, u16 angle, u32 palette, const u16 *from, const u16 *to);
-void MysteryPal_BlendOne(u32 type, u16 *dest, u16 angle, u8 palette, u8 index, u16 from, u16 to);
+void MysteryPalette_Blend(u32 type, u16 *dest, u16 angle, u32 palette, const u16 *from, const u16 *to);
+void MysteryPalette_BlendOne(u32 type, u16 *dest, u16 angle, u8 palette, u8 index, u16 from, u16 to);
 
 #endif // POKEBW2_APP_MYSTERY_GIFT_MYSTERY_GIFT_MYSTERY_UTIL_H

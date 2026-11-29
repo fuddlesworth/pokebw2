@@ -54,7 +54,7 @@ enum {
 };
 
 enum {
-    MONOLITH_MISSION_INFO_SEQ_MAIN,
+    MONOLITH_MISSION_INFO_SEQUENCE_MAIN,
 };
 
 typedef struct {
@@ -84,7 +84,7 @@ typedef struct {
     s16 msgId;
     s16 y;
     // The message when the time limit is whole minutes
-    s16 wholeMinutesMsgId;
+    s16 wholeMinutesMessageId;
     s16 unused;
 } MonolithMissionInfoText;
 
@@ -203,7 +203,7 @@ static BOOL MonolithMissionInfo_Main(GameProc *proc, u32 *state, void *param, vo
         }
     }
     switch (*state) {
-    case MONOLITH_MISSION_INFO_SEQ_MAIN:
+    case MONOLITH_MISSION_INFO_SEQUENCE_MAIN:
         return FALSE;
     }
     return FALSE;
@@ -290,7 +290,7 @@ static void MonolithMissionInfo_DrawAll(MonolithScreenParam *screen, MonolithWor
 
     for (i = 0; i < MONOLITH_MISSION_INFO_WINDOW_COUNT; i++) {
         if (i != MONOLITH_MISSION_INFO_WINDOW_TITLE && sMonolithMissionInfoTexts[i].y != -1) {
-            StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, sMonolithMissionInfoTexts[i].msgId);
+            StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, sMonolithMissionInfoTexts[i].msgId);
 
             PrintWindow_PrintNoColor(&miw->prints[i], wk->printQueue, 0, sMonolithMissionInfoTexts[i].y, str, wk->font);
             GFL_StrBufFree(str);
@@ -316,7 +316,7 @@ static void MonolithMissionInfo_FreeMissions(MonolithMissionInfoWork *miw) {
 }
 
 static void MonolithMissionInfo_DrawTitle(MonolithWork *wk, MonolithMissionInfoWork *miw) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, 55);
+    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, 55);
 
     PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_TITLE], wk->printQueue, 0, 4, str, wk->font);
     GFL_StrBufFree(str);
@@ -357,9 +357,10 @@ static void MonolithMissionInfo_DrawValue(MonolithWork *wk, MonolithMissionInfoW
         WordSetNumber(wk->wordSet, 1, seconds, 2, 0, TRUE);
         str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
         if (seconds != 0) {
-            format = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, sMonolithMissionInfoTexts[window].msgId);
+            format = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, sMonolithMissionInfoTexts[window].msgId);
         } else {
-            format = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, sMonolithMissionInfoTexts[window].wholeMinutesMsgId);
+            format =
+                GFL_MsgDataLoadStrbufNew(wk->messageMonolith, sMonolithMissionInfoTexts[window].wholeMinutesMessageId);
         }
         GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
     } else if (window == MONOLITH_MISSION_INFO_WINDOW_TARGET) {
@@ -367,7 +368,7 @@ static void MonolithMissionInfo_DrawValue(MonolithWork *wk, MonolithMissionInfoW
 
         WordSetNumber(wk->wordSet, 0, miw->missions[miw->mission].params.levels[miw->level].count, 4, 0, TRUE);
         str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
-        format = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, sMonolithMissionInfoTargetMsgs[kind]);
+        format = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, sMonolithMissionInfoTargetMsgs[kind]);
         GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
     }
     width = GFL_FontGetBlockWidth(str, wk->font, 0);
@@ -399,13 +400,13 @@ static void MonolithMissionInfo_DrawRecords(MonolithScreenParam *screen, Monolit
     MonolithMissionInfo_ClearWindow(miw, MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT_LABEL);
     MonolithMissionInfo_ClearWindow(miw, MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT);
     if (!unplayed) {
-        str = GFL_MsgDataLoadStrbufNew(screen->work->msgMonolith, 71);
+        str = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, 71);
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_LABEL], screen->work->printQueue, 0, 0,
                                  str, screen->work->font);
         GFL_StrBufFree(str);
         WordSetNumber(screen->work->wordSet, 0, record.count, 4, 0, TRUE);
         msgId = sMonolithMissionInfoTargetMsgs[miw->missions[miw->mission].params.targetKind];
-        format = GFL_MsgDataLoadStrbufNew(screen->work->msgMonolith, msgId);
+        format = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, msgId);
         str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
         GFL_WordSetFormatStrbuf(screen->work->wordSet, str, format);
         GFL_StrBufFree(format);
@@ -413,12 +414,12 @@ static void MonolithMissionInfo_DrawRecords(MonolithScreenParam *screen, Monolit
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT_LABEL], screen->work->printQueue,
                                  120 - width, 0, str, screen->work->font);
         GFL_StrBufFree(str);
-        str = GFL_MsgDataLoadStrbufNew(screen->work->msgMonolith, 69);
+        str = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, 69);
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT_LABEL], screen->work->printQueue,
                                  0, 0, str, screen->work->font);
         GFL_StrBufFree(str);
         WordSetNumber(screen->work->wordSet, 0, record.best, 4, 0, TRUE);
-        format = GFL_MsgDataLoadStrbufNew(screen->work->msgMonolith, msgId);
+        format = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, msgId);
         str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
         GFL_WordSetFormatStrbuf(screen->work->wordSet, str, format);
         GFL_StrBufFree(format);
@@ -426,7 +427,7 @@ static void MonolithMissionInfo_DrawRecords(MonolithScreenParam *screen, Monolit
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT], screen->work->printQueue,
                                  120 - width, 0, str, screen->work->font);
         GFL_StrBufFree(str);
-        str = GFL_MsgDataLoadStrbufNew(screen->work->msgMonolith, 70);
+        str = GFL_MsgDataLoadStrbufNew(screen->work->messageMonolith, 70);
         PrintWindow_PrintNoColor(&miw->prints[MONOLITH_MISSION_INFO_WINDOW_BEST_COUNT], screen->work->printQueue, 0, 0,
                                  str, screen->work->font);
         GFL_StrBufFree(str);

@@ -14,6 +14,6 @@ NameInputGraphic *NameInputGraphic_Create(u32 layout, HeapID heapId);
 void NameInputGraphic_Delete(NameInputGraphic *graphic);
 // Called every frame
 void NameInputGraphic_Main(NameInputGraphic *graphic);
-CellActorUnit *NameInputGraphic_GetClActUnit(NameInputGraphic *graphic);
+CellActorUnit *NameInputGraphic_GetCellActorUnit(NameInputGraphic *graphic);
 
 #endif // POKEBW2_APP_NAME_INPUT_NAME_INPUT_GRAPHIC_H

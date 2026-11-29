@@ -20,9 +20,9 @@ typedef struct {
     u8 cellRes;
     u8 bgPriority;
     u32 sequence;
-} TrCardObjActorDef;
+} TrainerCardObjActorDef;
 
-void TrCardObj_Init(TrainerCardObjWork *obj, const BGSysVRAMConfig *vram) {
+void TrainerCardObj_Init(TrainerCardObjWork *obj, const BGSysVRAMConfig *vram) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_TRAINER_CARD_GRA, obj->heapId);
 
     ClActSys_Create(&gClActSysSetupSplitScreens, vram, obj->heapId);
@@ -43,8 +43,8 @@ void TrCardObj_Init(TrainerCardObjWork *obj, const BGSysVRAMConfig *vram) {
     GFL_BGSysSetBGEnabledB(0x10, TRUE);
 }
 
-void TrCardObj_AddActors(TrainerCardObjWork *obj) {
-    TrCardObjActorDef defs[TRCARD_ACTOR_COUNT] = {
+void TrainerCardObj_AddActors(TrainerCardObjWork *obj) {
+    TrainerCardObjActorDef defs[TRAINER_CARD_ACTOR_COUNT] = {
         { 228, 168, 1, 1, 1, 0, 1 },  { 204, 168, 1, 1, 1, 0, 0 }, { 4, 168, 0, 0, 0, 0, 16 },
         { 0, 0, 0, 0, 0, 0, 5 },      { 36, 168, 0, 0, 0, 0, 18 }, { 68, 168, 0, 0, 0, 0, 6 },
         { 100, 168, 0, 0, 0, 0, 22 }, { 180, 172, 1, 1, 1, 0, 6 }, { 16, 48, 0, 0, 0, 1, 24 },
@@ -54,7 +54,7 @@ void TrCardObj_AddActors(TrainerCardObjWork *obj) {
     int i;
     ClActorSetup setup;
 
-    for (i = 0; i < TRCARD_ACTOR_COUNT; i++) {
+    for (i = 0; i < TRAINER_CARD_ACTOR_COUNT; i++) {
         setup.x = defs[i].x;
         setup.y = defs[i].y;
         setup.sequence = defs[i].sequence;
@@ -73,14 +73,14 @@ void TrCardObj_AddActors(TrainerCardObjWork *obj) {
         ClActor_SetVisible(obj->actors[i], TRUE);
         ClActor_SetAutoAnimSpeed(obj->actors[i], FX32_ONE);
         ClActor_SetAutoAnim(obj->actors[i], TRUE);
-        if (i == TRCARD_ACTOR_3) {
+        if (i == TRAINER_CARD_ACTOR_3) {
             ClActor_SetVisible(obj->actors[i], FALSE);
         }
     }
-    ClActor_SetVisible(obj->actors[TRCARD_ACTOR_BRUSH], FALSE);
+    ClActor_SetVisible(obj->actors[TRAINER_CARD_ACTOR_BRUSH], FALSE);
 }
 
-void TrCardObj_Exit(TrainerCardObjWork *obj) {
+void TrainerCardObj_Exit(TrainerCardObjWork *obj) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
@@ -94,14 +94,14 @@ void TrCardObj_Exit(TrainerCardObjWork *obj) {
 }
 
 // Restarts an actor on an animation
-void TrCardObj_SetAnime(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible) {
+void TrainerCardObj_SetAnim(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible) {
     ClActor_SetSequence(obj->actors[actor], sequence);
     ClActor_RestartAnim(obj->actors[actor]);
     ClActor_SetVisible(obj->actors[actor], visible);
 }
 
 // Changes an actor's animation and palette, unless it is already on the animation
-void TrCardObj_SetAnimePalette(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible, u8 palette) {
+void TrainerCardObj_SetAnimPalette(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible, u8 palette) {
     u16 old = ClActor_GetSequence(obj->actors[actor]);
 
     ClActor_SetVisible(obj->actors[actor], visible);
@@ -112,6 +112,6 @@ void TrCardObj_SetAnimePalette(TrainerCardObjWork *obj, int actor, u8 sequence, 
     }
 }
 
-void TrCardObj_SetVisible(TrainerCardObjWork *obj, u8 actor, BOOL visible) {
+void TrainerCardObj_SetVisible(TrainerCardObjWork *obj, u8 actor, BOOL visible) {
     ClActor_SetVisible(obj->actors[actor], visible);
 }

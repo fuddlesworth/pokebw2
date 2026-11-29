@@ -17,15 +17,15 @@
 // Yes/No menu item positions.
 enum {
     MAIL_ANSWER_YES = 0,
-    MAIL_ANSWER_NO = 1,
+    MAIL_ANSWER_NUMBER = 1,
 };
 
 // Mail editor windows. The three sentence windows start at FIRST_SENTENCE.
 enum {
-    MAIL_SYS_WIN_FIRST_SENTENCE = 1,
-    MAIL_SYS_WIN_STAMP = 4,
-    MAIL_SYS_WIN_AUTHOR = 5,
-    MAIL_SYS_WIN_MESSAGE = 6,
+    MAIL_SYSTEM_WINDOW_FIRST_SENTENCE = 1,
+    MAIL_SYSTEM_WINDOW_STAMP = 4,
+    MAIL_SYSTEM_WINDOW_AUTHOR = 5,
+    MAIL_SYSTEM_WINDOW_MESSAGE = 6,
 };
 
 // Shared design-file offsets in ARCID_MAILBOX.
@@ -41,7 +41,7 @@ enum {
 
 #define MAIL_WORD_COUNT 3
 
-typedef struct MailSysWork MailSysWork;
+typedef struct MailSystemWork MailSystemWork;
 
 // What a mail screen shows, and what it returns: the mail as a copy that the player edits
 typedef struct MailEdit {
@@ -71,18 +71,18 @@ typedef struct MailEdit {
 #define MAIL_EDIT_CANCEL 0xffff
 
 // A touch or key mode change, called with the mail screen's work
-typedef BOOL (*MailSysModeFunc)(MailSysWork *work);
+typedef BOOL (*MailSystemModeFunction)(MailSystemWork *work);
 
 typedef struct {
     BmpWin *win;
     // Whether its text is drawn
     u8 drawn;
-} MailSysBmpWin;
+} MailSystemBmpWindow;
 
-// The work of the mail screen's proc (mailsys.c's MailSys_EditInit), whose screens mailview.c sets up
-struct MailSysWork {
+// The work of the mail screen's proc (mailsys.c's MailSystem_EditInit), whose screens mailview.c sets up
+struct MailSystemWork {
     u32 heapId;
-    // The step of MailSys_Update
+    // The step of MailSystem_Update
     u32 seq;
     // The step of the phase or of the loading
     u16 subSeq;
@@ -107,10 +107,10 @@ struct MailSysWork {
     u32 unk28[3];
     StrBuf *msgBuf;
     PaletteFade *palFade;
-    MailSysModeFunc onKeyMode;
-    MailSysModeFunc onTouchMode;
+    MailSystemModeFunction onKeyMode;
+    MailSystemModeFunction onTouchMode;
     BmpWin *windows[7];
-    MailSysBmpWin entries[6];
+    MailSystemBmpWindow entries[6];
     u8 padding90[8];
     PrintQueue *printQueue;
     PrintStream *printStream;
@@ -128,9 +128,9 @@ struct MailSysWork {
     AppTaskMenuWin *cancelButton;
     AppTaskMenuItem buttonItems[2];
     PMSDraw *pmsDraw;
-    PMSData pmsWord;
-    CellActorUnit *pmsClUnit;
-    PrintQueue *pmsQueue;
+    PMSData easyChatWord;
+    CellActorUnit *easyChatCellUnit;
+    PrintQueue *easyChatQueue;
 };
 
 // The phases: the mail only shown, and the mail written
@@ -144,19 +144,19 @@ extern const GameProcFunctions MAILSYS_PROC_FUNCTIONS;
 
 // The proc for the field app call's table (MWCC counts this read, ahead of the table's definition, as a reference,
 // which puts the table among the other .rodata objects of mailsys.c as it is in the ROM)
-static inline const GameProcFunctions *MailSys_GetProcFunctions(void) {
+static inline const GameProcFunctions *MailSystem_GetProcFunctions(void) {
     return &MAILSYS_PROC_FUNCTIONS;
 }
 
 // The VRAM banks of the mail screen
-extern const BGSysVRAMConfig MailSys_VRAMConfig;
+extern const BGSysVRAMConfig MailSystem_VRAMConfig;
 
-BOOL MailSys_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
-BOOL MailSys_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-BOOL MailSys_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-BOOL MailSys_OnTouchMode(MailSysWork *work);
-BOOL MailSys_OnKeyMode(MailSysWork *work);
+BOOL MailSystem_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
+BOOL MailSystem_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
+BOOL MailSystem_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
+BOOL MailSystem_OnTouchMode(MailSystemWork *work);
+BOOL MailSystem_OnKeyMode(MailSystemWork *work);
 // The task that pulses the cursor's palette
-void MailSys_UpdateBlink(TCB *tcb, void *data);
+void MailSystem_UpdateBlink(TCB *tcb, void *data);
 
 #endif // POKEBW2_APP_MAIL_MAIL_SYSTEM_H

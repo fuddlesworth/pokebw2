@@ -9,10 +9,10 @@
 // The screen that asks whether to save the battle that just ended as the Battle Video, overlay 306, named after the
 // ROM's "btl_rec_sel.c". Battles against another player, the Battle Subway and Wi-Fi matches show it
 
-#define OVERLAY_BTL_REC_SEL OVERLAY_ID(306)
+#define OVERLAY_BATTLE_RECORD_SELECT OVERLAY_ID(306)
 
 // The screen's heap. Our name
-#define HEAPID_BTL_REC_SEL 0x75
+#define HEAPID_BATTLE_RECORD_SELECT 0x75
 
 // What the screen is called with
 typedef struct {

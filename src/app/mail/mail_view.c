@@ -45,22 +45,22 @@ enum {
     MAIL_LOAD_OBJECTS,
 };
 
-static void MailView_InitFade(MailSysWork *work);
-static void MailView_CreatePMSDraw(MailSysWork *work);
-static void MailView_DeletePMSDraw(MailSysWork *work);
-static void MailView_SetVRAMBanks(MailSysWork *work);
-static void MailView_InitBGs(MailSysWork *work);
-static void MailView_ReleaseBGs(MailSysWork *work);
-static void MailView_LoadGraphics(MailSysWork *work);
-static void MailView_ExitFade(MailSysWork *work);
-static void MailView_CreateWindows(MailSysWork *work);
-static void MailView_CreateButtons(MailSysWork *work);
-static void MailView_DeleteWindows(MailSysWork *work);
-static void MailView_PrintMail(MailSysWork *work);
-static void MailView_CreateClAct(MailSysWork *work);
-static void MailView_DeleteClAct(MailSysWork *work);
+static void MailView_InitFade(MailSystemWork *work);
+static void MailView_CreateEasyChatDraw(MailSystemWork *work);
+static void MailView_DeleteEasyChatDraw(MailSystemWork *work);
+static void MailView_SetVRAMBanks(MailSystemWork *work);
+static void MailView_InitBGs(MailSystemWork *work);
+static void MailView_ReleaseBGs(MailSystemWork *work);
+static void MailView_LoadGraphics(MailSystemWork *work);
+static void MailView_ExitFade(MailSystemWork *work);
+static void MailView_CreateWindows(MailSystemWork *work);
+static void MailView_CreateButtons(MailSystemWork *work);
+static void MailView_DeleteWindows(MailSystemWork *work);
+static void MailView_PrintMail(MailSystemWork *work);
+static void MailView_CreateCellActor(MailSystemWork *work);
+static void MailView_DeleteCellActor(MailSystemWork *work);
 
-BOOL MailView_Load(MailSysWork *work) {
+BOOL MailView_Load(MailSystemWork *work) {
     switch (work->subSeq) {
     case MAIL_LOAD_MESSAGES:
         work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MAIL_VIEW, work->heapId);
@@ -74,10 +74,10 @@ BOOL MailView_Load(MailSysWork *work) {
         MailView_CreateWindows(work);
         break;
     case MAIL_LOAD_OBJECTS:
-        MailView_CreateClAct(work);
+        MailView_CreateCellActor(work);
         work->menuRes = AppTaskMenuRes_Create(0, 8, work->font, work->printQueue, work->heapId);
         work->subSeq = 0;
-        MailView_CreatePMSDraw(work);
+        MailView_CreateEasyChatDraw(work);
         MailView_PrintMail(work);
         MailView_CreateButtons(work);
         MailView_InitFade(work);
@@ -87,7 +87,7 @@ BOOL MailView_Load(MailSysWork *work) {
     return FALSE;
 }
 
-static void MailView_InitFade(MailSysWork *work) {
+static void MailView_InitFade(MailSystemWork *work) {
     PaletteFade_BlendBuffer(work->palFade, 0, 0, 0x70, 16, 0);
     PaletteFade_SetTransferAll(work->palFade, TRUE);
     PaletteFade_Transfer(work->palFade);
@@ -95,12 +95,12 @@ static void MailView_InitFade(MailSysWork *work) {
     work->blinkFalling = 0;
     work->tcbBuffer = GFL_HeapAllocate(work->heapId, GFL_TCBMgrCalcAllocSize(3), FALSE, "mailview.c", 0x4fd);
     work->tcbMgr = GFL_TCBMgrCreate(3, work->tcbBuffer);
-    work->blinkTask = GFL_TCBMgrAddTask(work->tcbMgr, MailSys_UpdateBlink, work, 0);
+    work->blinkTask = GFL_TCBMgrAddTask(work->tcbMgr, MailSystem_UpdateBlink, work, 0);
 }
 
-BOOL MailView_Unload(MailSysWork *work) {
-    MailView_DeletePMSDraw(work);
-    MailView_DeleteClAct(work);
+BOOL MailView_Unload(MailSystemWork *work) {
+    MailView_DeleteEasyChatDraw(work);
+    MailView_DeleteCellActor(work);
     if (work->unk28) {
         GFL_MsgDataFree(work->msgData);
     }
@@ -112,25 +112,25 @@ BOOL MailView_Unload(MailSysWork *work) {
     return TRUE;
 }
 
-static void MailView_CreatePMSDraw(MailSysWork *work) {
-    work->pmsQueue = PrintQueue_CreateDefault(work->heapId);
-    work->pmsClUnit = ClActUnit_Create(8, 1, work->heapId);
-    work->pmsDraw = PMSDraw_Create(work->pmsClUnit, 0, work->pmsQueue, work->font, 0, 4, work->heapId);
+static void MailView_CreateEasyChatDraw(MailSystemWork *work) {
+    work->easyChatQueue = PrintQueue_CreateDefault(work->heapId);
+    work->easyChatCellUnit = ClActUnit_Create(8, 1, work->heapId);
+    work->pmsDraw = PMSDraw_Create(work->easyChatCellUnit, 0, work->easyChatQueue, work->font, 0, 4, work->heapId);
     PMSDraw_SetBackColor(work->pmsDraw, 0);
 }
 
-static void MailView_DeletePMSDraw(MailSysWork *work) {
+static void MailView_DeleteEasyChatDraw(MailSystemWork *work) {
     PMSDraw_Delete(work->pmsDraw);
-    PrintQueue_Free(work->pmsQueue);
-    work->pmsQueue = NULL;
-    ClActUnit_Delete(work->pmsClUnit);
+    PrintQueue_Free(work->easyChatQueue);
+    work->easyChatQueue = NULL;
+    ClActUnit_Delete(work->easyChatCellUnit);
 }
 
-static void MailView_SetVRAMBanks(MailSysWork *work) {
-    GFL_BGSysSetVRAMBanks(&MailSys_VRAMConfig);
+static void MailView_SetVRAMBanks(MailSystemWork *work) {
+    GFL_BGSysSetVRAMBanks(&MailSystem_VRAMConfig);
 }
 
-static void MailView_InitBGs(MailSysWork *work) {
+static void MailView_InitBGs(MailSystemWork *work) {
     MailView_SetVRAMBanks(work);
     BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
     GFL_BGSysSetLCDConfig(&lcdConfig);
@@ -165,7 +165,7 @@ static void MailView_InitBGs(MailSysWork *work) {
     GFL_BGSysClearCharCore(4, 0x20, 0, work->heapId);
 }
 
-static void MailView_ReleaseBGs(MailSysWork *work) {
+static void MailView_ReleaseBGs(MailSystemWork *work) {
     GFL_BGSysReleaseBG(4);
     GFL_BGSysReleaseBG(3);
     GFL_BGSysReleaseBG(2);
@@ -174,7 +174,7 @@ static void MailView_ReleaseBGs(MailSysWork *work) {
     GFL_BGSysSetDisplayLayout(1);
 }
 
-static void MailView_LoadGraphics(MailSysWork *work) {
+static void MailView_LoadGraphics(MailSystemWork *work) {
     u32 design = work->edit->design;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_MAILBOX, work->heapId);
 
@@ -207,13 +207,13 @@ static void MailView_LoadGraphics(MailSysWork *work) {
         arc = GFL_ArcSysCreateFileHandle(ARCID_MAILBOX, work->heapId);
         loadBGScrToVramByFileNoReserveNegAlign(arc, MAIL_FILE_WRITE_SCREEN, 2, 0, screenSize, TRUE, work->heapId);
         GFL_ArcToolFree(arc);
-        work->onKeyMode = MailSys_OnKeyMode;
-        work->onTouchMode = MailSys_OnTouchMode;
+        work->onKeyMode = MailSystem_OnKeyMode;
+        work->onTouchMode = MailSystem_OnTouchMode;
         GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG2, TRUE);
     }
 }
 
-static void MailView_ExitFade(MailSysWork *work) {
+static void MailView_ExitFade(MailSystemWork *work) {
     PaletteFade_FreeBuffer(work->palFade, 0);
     PaletteFade_Free(work->palFade);
     work->palFade = NULL;
@@ -223,17 +223,17 @@ static void MailView_ExitFade(MailSysWork *work) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 0, 31, 0);
 }
 
-static void MailView_CreateWindows(MailSysWork *work) {
+static void MailView_CreateWindows(MailSystemWork *work) {
     int i;
 
     BmpWin_InitAllocator(work->heapId);
     work->windows[0] = BmpWin_CreateDynamic(1, 0, 0, 1, 1, 5, 0);
-    work->windows[MAIL_SYS_WIN_FIRST_SENTENCE] = BmpWin_CreateDynamic(1, 3, 3, 26, 4, 1, 0);
+    work->windows[MAIL_SYSTEM_WINDOW_FIRST_SENTENCE] = BmpWin_CreateDynamic(1, 3, 3, 26, 4, 1, 0);
     work->windows[2] = BmpWin_CreateDynamic(1, 3, 8, 26, 4, 1, 0);
     work->windows[3] = BmpWin_CreateDynamic(1, 3, 13, 26, 4, 1, 0);
-    work->windows[MAIL_SYS_WIN_STAMP] = BmpWin_CreateDynamic(1, 8, 19, 11, 2, 1, 0);
-    work->windows[MAIL_SYS_WIN_AUTHOR] = BmpWin_CreateDynamic(1, 21, 19, 8, 2, 1, 0);
-    work->windows[MAIL_SYS_WIN_MESSAGE] = BmpWin_CreateDynamic(0, 2, 1, 28, 4, 5, 1);
+    work->windows[MAIL_SYSTEM_WINDOW_STAMP] = BmpWin_CreateDynamic(1, 8, 19, 11, 2, 1, 0);
+    work->windows[MAIL_SYSTEM_WINDOW_AUTHOR] = BmpWin_CreateDynamic(1, 21, 19, 8, 2, 1, 0);
+    work->windows[MAIL_SYSTEM_WINDOW_MESSAGE] = BmpWin_CreateDynamic(0, 2, 1, 28, 4, 5, 1);
     for (i = 0; i < 6; i++) {
         work->entries[i].win = work->windows[i];
         work->entries[i].drawn = FALSE;
@@ -247,7 +247,7 @@ static void MailView_CreateWindows(MailSysWork *work) {
     }
 }
 
-static void MailView_CreateButtons(MailSysWork *work) {
+static void MailView_CreateButtons(MailSystemWork *work) {
     if (work->phase == MAIL_PHASE_WRITE) {
         work->buttonItems[0].str = GFL_MsgDataLoadStrbufNew(work->msgData, MailView_Text_Confirm);
         work->buttonItems[0].color = PRINT_COLOR(14, 15, 3);
@@ -260,7 +260,7 @@ static void MailView_CreateButtons(MailSysWork *work) {
     }
 }
 
-static void MailView_DeleteWindows(MailSysWork *work) {
+static void MailView_DeleteWindows(MailSystemWork *work) {
     int i;
 
     if (work->phase == MAIL_PHASE_WRITE) {
@@ -278,32 +278,33 @@ static void MailView_DeleteWindows(MailSysWork *work) {
     BmpWin_FreeAllocator();
 }
 
-static void MailView_PrintMail(MailSysWork *work) {
+static void MailView_PrintMail(MailSystemWork *work) {
     int i;
 
     for (i = 0; i < MAIL_WORD_COUNT; i++) {
         if (PMSData_IsNotEmpty(&work->edit->words[i])) {
-            PMSDraw_Print(work->pmsDraw, work->windows[i + MAIL_SYS_WIN_FIRST_SENTENCE], &work->edit->words[i], i);
+            PMSDraw_Print(work->pmsDraw, work->windows[i + MAIL_SYSTEM_WINDOW_FIRST_SENTENCE], &work->edit->words[i],
+                          i);
         }
     }
     if (work->edit->word != PMS_WORD_NULL) {
-        work->pmsWord.type = PMS_SENTENCE_TYPE_WORD_FORMAT;
-        work->pmsWord.id = 0;
-        work->pmsWord.words[0] = work->edit->word;
-        PMSDraw_Print(work->pmsDraw, work->windows[MAIL_SYS_WIN_STAMP], &work->pmsWord, 3);
+        work->easyChatWord.type = PMS_SENTENCE_TYPE_WORD_FORMAT;
+        work->easyChatWord.id = 0;
+        work->easyChatWord.words[0] = work->edit->word;
+        PMSDraw_Print(work->pmsDraw, work->windows[MAIL_SYSTEM_WINDOW_STAMP], &work->easyChatWord, 3);
     }
     if (work->phase == MAIL_PHASE_VIEW) {
         PrintQueue *queue = work->printQueue;
 
-        PrintQueue_PrintColor(queue, BmpWin_GetBitmap(work->entries[MAIL_SYS_WIN_AUTHOR].win), 0, 2, work->edit->name,
-                              work->font, PRINT_COLOR(1, 2, 0));
-        work->entries[MAIL_SYS_WIN_AUTHOR].drawn = TRUE;
-        BmpWin_TransferNow(work->windows[MAIL_SYS_WIN_AUTHOR]);
+        PrintQueue_PrintColor(queue, BmpWin_GetBitmap(work->entries[MAIL_SYSTEM_WINDOW_AUTHOR].win), 0, 2,
+                              work->edit->name, work->font, PRINT_COLOR(1, 2, 0));
+        work->entries[MAIL_SYSTEM_WINDOW_AUTHOR].drawn = TRUE;
+        BmpWin_TransferNow(work->windows[MAIL_SYSTEM_WINDOW_AUTHOR]);
     }
 }
 
-static void MailView_CreateClAct(MailSysWork *work) {
-    ClActSys_Create(&gClActSysSetupSplitScreens, &MailSys_VRAMConfig, work->heapId);
+static void MailView_CreateCellActor(MailSystemWork *work) {
+    ClActSys_Create(&gClActSysSetupSplitScreens, &MailSystem_VRAMConfig, work->heapId);
     work->clUnit = ClActUnit_Create(4, 0, work->heapId);
     ClActUnit_UseSystemRenderer(work->clUnit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
@@ -311,9 +312,9 @@ static void MailView_CreateClAct(MailSysWork *work) {
     GFL_NetSetIconScreen(FALSE, work->heapId);
 }
 
-// The counterpart of MailView_CreateClAct, which the ROM places after it (0x021a8d58). Whether it belongs to this file
-// or starts mb_seq.c is a guess: it frees what MailView_CreateClAct made
-static void MailView_DeleteClAct(MailSysWork *work) {
+// The counterpart of MailView_CreateCellActor, which the ROM places after it (0x021a8d58). Whether it belongs to this
+// file or starts mb_seq.c is a guess: it frees what MailView_CreateCellActor made
+static void MailView_DeleteCellActor(MailSystemWork *work) {
     ClActUnit_Delete(work->clUnit);
     ClActSys_Delete();
 }

@@ -25,7 +25,7 @@
 // whose code input screen has the same three files. Our names
 
 // The digits' animations: the ten large digits after an empty place, then the same small. The bar follows
-#define SEQ_SMALL 11
+#define SEQUENCE_SMALL 11
 #define SEQ_BAR 22
 
 #define CODE_X 76
@@ -40,71 +40,71 @@
 #define FRAME_CHAR 1
 #define FRAME_PALETTE 11
 
-static void CodeInDisp_SetButtonTextPos(BmpOamActor *actor, int x, int y);
-static void CodeInDisp_FreeBmpOam(CodeInWork *wk);
-static void CodeInDisp_LoadButtonTextPltt(CodeInWork *wk);
-static void CodeInDisp_AddButtonText(CodeInWork *wk, int button, int x, int y, int unused);
+static void CodeInputDisplay_SetButtonTextPosition(BmpOamActor *actor, int x, int y);
+static void CodeInputDisplay_FreeBmpOam(CodeInputWork *wk);
+static void CodeInputDisplay_LoadButtonTextPltt(CodeInputWork *wk);
+static void CodeInputDisplay_AddButtonText(CodeInputWork *wk, int button, int x, int y, int unused);
 
-void CodeInDisp_InitActors(CodeInWork *wk, const BGSysVRAMConfig *vramConfig) {
+void CodeInputDisplay_InitActors(CodeInputWork *wk, const BGSysVRAMConfig *vramConfig) {
     ClActSysSetup setup = gClActSysSetupSplitScreens;
 
     setup.oamStartMain = 16;
     setup.oamCountMain = 112;
-    ClActSys_Create(&setup, vramConfig, HEAPID_CODEIN);
+    ClActSys_Create(&setup, vramConfig, HEAPID_CODE_INPUT);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
-    wk->unit = ClActUnit_Create(64, 0, HEAPID_CODEIN);
+    wk->unit = ClActUnit_Create(64, 0, HEAPID_CODE_INPUT);
     ClActUnit_UseSystemRenderer(wk->unit);
 }
 
-void CodeInDisp_LoadResources(CodeInWork *wk) {
+void CodeInputDisplay_LoadResources(CodeInputWork *wk) {
     PaletteFade *fade = wk->fade;
     ArcTool *arc = wk->arc;
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 6, 1, 0, 0, FALSE, HEAPID_CODEIN);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 10, 1, 0, 0, FALSE, HEAPID_CODEIN);
-    PaletteFade_LoadNCLR(fade, ARCID_CODEIN, 1, HEAPID_CODEIN, 0, 0x40, 0);
-    GFL_BGSysLoadArcNCGRStatic(arc, 7, 5, 0, 0, FALSE, HEAPID_CODEIN);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, 11, 5, 0, 0, FALSE, HEAPID_CODEIN);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 2, 4, 0, 0, HEAPID_CODEIN);
-    wk->plttRes[CODEIN_RES_CODE] = ClActSys_LoadPltt(arc, 0, CLACT_VRAM_MAIN, 0, HEAPID_CODEIN);
-    wk->charRes[CODEIN_RES_CODE] = ClActSys_LoadChars(arc, 5, FALSE, CLACT_VRAM_MAIN, HEAPID_CODEIN);
-    wk->cellAnimRes[CODEIN_RES_CODE] = ClActSys_LoadCellAnims(arc, 12, 15, HEAPID_CODEIN);
-    wk->plttRes[CODEIN_RES_CURSOR] = ClActSys_LoadPltt(arc, 4, CLACT_VRAM_MAIN, 0x20, HEAPID_CODEIN);
-    wk->charRes[CODEIN_RES_CURSOR] = ClActSys_LoadChars(arc, 9, FALSE, CLACT_VRAM_MAIN, HEAPID_CODEIN);
-    wk->cellAnimRes[CODEIN_RES_CURSOR] = ClActSys_LoadCellAnims(arc, 14, 17, HEAPID_CODEIN);
-    wk->plttRes[CODEIN_RES_BUTTON] = ClActSys_LoadPltt(arc, 3, CLACT_VRAM_MAIN, 0x40, HEAPID_CODEIN);
-    wk->charRes[CODEIN_RES_BUTTON] = ClActSys_LoadChars(arc, 8, FALSE, CLACT_VRAM_MAIN, HEAPID_CODEIN);
-    wk->cellAnimRes[CODEIN_RES_BUTTON] = ClActSys_LoadCellAnims(arc, 13, 16, HEAPID_CODEIN);
-    LoadSysMsgBox(MESSAGE_BG, FRAME_CHAR, FRAME_PALETTE, 0, HEAPID_CODEIN);
-    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, MESSAGE_PALETTE * 0x20, 0x20, HEAPID_CODEIN);
+    GFL_BGSysLoadArcNCGRStatic(arc, 6, 1, 0, 0, FALSE, HEAPID_CODE_INPUT);
+    loadBGScrToVramByFileNoReserveNegAlign(arc, 10, 1, 0, 0, FALSE, HEAPID_CODE_INPUT);
+    PaletteFade_LoadNCLR(fade, ARCID_CODEIN, 1, HEAPID_CODE_INPUT, 0, 0x40, 0);
+    GFL_BGSysLoadArcNCGRStatic(arc, 7, 5, 0, 0, FALSE, HEAPID_CODE_INPUT);
+    loadBGScrToVramByFileNoReserveNegAlign(arc, 11, 5, 0, 0, FALSE, HEAPID_CODE_INPUT);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 2, 4, 0, 0, HEAPID_CODE_INPUT);
+    wk->plttRes[CODE_INPUT_RESOURCE_CODE] = ClActSys_LoadPltt(arc, 0, CLACT_VRAM_MAIN, 0, HEAPID_CODE_INPUT);
+    wk->charRes[CODE_INPUT_RESOURCE_CODE] = ClActSys_LoadChars(arc, 5, FALSE, CLACT_VRAM_MAIN, HEAPID_CODE_INPUT);
+    wk->cellAnimResource[CODE_INPUT_RESOURCE_CODE] = ClActSys_LoadCellAnims(arc, 12, 15, HEAPID_CODE_INPUT);
+    wk->plttRes[CODE_INPUT_RESOURCE_CURSOR] = ClActSys_LoadPltt(arc, 4, CLACT_VRAM_MAIN, 0x20, HEAPID_CODE_INPUT);
+    wk->charRes[CODE_INPUT_RESOURCE_CURSOR] = ClActSys_LoadChars(arc, 9, FALSE, CLACT_VRAM_MAIN, HEAPID_CODE_INPUT);
+    wk->cellAnimResource[CODE_INPUT_RESOURCE_CURSOR] = ClActSys_LoadCellAnims(arc, 14, 17, HEAPID_CODE_INPUT);
+    wk->plttRes[CODE_INPUT_RESOURCE_BUTTON] = ClActSys_LoadPltt(arc, 3, CLACT_VRAM_MAIN, 0x40, HEAPID_CODE_INPUT);
+    wk->charRes[CODE_INPUT_RESOURCE_BUTTON] = ClActSys_LoadChars(arc, 8, FALSE, CLACT_VRAM_MAIN, HEAPID_CODE_INPUT);
+    wk->cellAnimResource[CODE_INPUT_RESOURCE_BUTTON] = ClActSys_LoadCellAnims(arc, 13, 16, HEAPID_CODE_INPUT);
+    LoadSysMsgBox(MESSAGE_BG, FRAME_CHAR, FRAME_PALETTE, 0, HEAPID_CODE_INPUT);
+    GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, MESSAGE_PALETTE * 0x20, 0x20, HEAPID_CODE_INPUT);
 }
 
-void CodeInDisp_Free(CodeInWork *wk) {
+void CodeInputDisplay_Free(CodeInputWork *wk) {
     int i;
 
     for (i = 0; i < wk->codeMax; i++) {
         ClActor_Delete(wk->code[i].actor);
     }
-    for (i = 0; i < CODEIN_BAR_COUNT; i++) {
+    for (i = 0; i < CODE_INPUT_BAR_COUNT; i++) {
         ClActor_Delete(wk->bar[i].actor);
         ClActor_Delete(wk->btn[i].actor);
     }
-    for (i = 0; i < CODEIN_CURSOR_COUNT; i++) {
+    for (i = 0; i < CODE_INPUT_CURSOR_COUNT; i++) {
         ClActor_Delete(wk->cur[i].actor);
     }
-    CodeInDisp_FreeBmpOam(wk);
+    CodeInputDisplay_FreeBmpOam(wk);
     BmpWin_Free(wk->window);
-    for (i = 0; i < CODEIN_RES_COUNT; i++) {
+    for (i = 0; i < CODE_INPUT_RESOURCE_COUNT; i++) {
         ClActSys_FreePltt(wk->plttRes[i]);
         ClActSys_FreeChars(wk->charRes[i]);
-        ClActSys_FreeCellAnims(wk->cellAnimRes[i]);
+        ClActSys_FreeCellAnims(wk->cellAnimResource[i]);
     }
     ClActUnit_Delete(wk->unit);
     ClActSys_Delete();
 }
 
 // Adds the digits' actors, with a bar after each of the first two groups
-void CodeInDisp_AddCodeActors(CodeInWork *wk) {
+void CodeInputDisplay_AddCodeActors(CodeInputWork *wk) {
     int i;
     int bar;
     int digit = 0;
@@ -117,20 +117,22 @@ void CodeInDisp_AddCodeActors(CodeInWork *wk) {
     setup.priority = CODE_PRIORITY;
     setup.bgPriority = 0;
     bar = 0;
-    for (i = 0; i < wk->codeMax + CODEIN_BAR_COUNT; i++) {
+    for (i = 0; i < wk->codeMax + CODE_INPUT_BAR_COUNT; i++) {
         if (i == wk->bar[bar].state + bar + 1) {
             setup.x = CODE_X + i * 8;
             setup.y = CODE_Y;
             setup.sequence = SEQ_BAR;
-            wk->bar[bar].actor = ClActor_Create(unit, wk->charRes[CODEIN_RES_CODE], wk->plttRes[CODEIN_RES_CODE],
-                                                wk->cellAnimRes[CODEIN_RES_CODE], &setup, 0, HEAPID_CODEIN);
+            wk->bar[bar].actor =
+                ClActor_Create(unit, wk->charRes[CODE_INPUT_RESOURCE_CODE], wk->plttRes[CODE_INPUT_RESOURCE_CODE],
+                               wk->cellAnimResource[CODE_INPUT_RESOURCE_CODE], &setup, 0, HEAPID_CODE_INPUT);
             bar++;
         } else {
             setup.x = CODE_X + i * 8;
             setup.y = CODE_Y;
-            setup.sequence = CodeInDisp_GetCodeSequence(wk->code[digit].state, wk->code[digit].size);
-            wk->code[digit].actor = ClActor_Create(unit, wk->charRes[CODEIN_RES_CODE], wk->plttRes[CODEIN_RES_CODE],
-                                                   wk->cellAnimRes[CODEIN_RES_CODE], &setup, 0, HEAPID_CODEIN);
+            setup.sequence = CodeInputDisplay_GetCodeSequence(wk->code[digit].state, wk->code[digit].size);
+            wk->code[digit].actor =
+                ClActor_Create(unit, wk->charRes[CODE_INPUT_RESOURCE_CODE], wk->plttRes[CODE_INPUT_RESOURCE_CODE],
+                               wk->cellAnimResource[CODE_INPUT_RESOURCE_CODE], &setup, 0, HEAPID_CODE_INPUT);
             digit++;
         }
     }
@@ -141,7 +143,7 @@ void CodeInDisp_AddCodeActors(CodeInWork *wk) {
     }
 }
 
-void CodeInDisp_AddCursorActors(CodeInWork *wk) {
+void CodeInputDisplay_AddCursorActors(CodeInputWork *wk) {
     CellActorUnit *unit = wk->unit;
     ClActorSetup setup;
 
@@ -150,37 +152,37 @@ void CodeInDisp_AddCursorActors(CodeInWork *wk) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    wk->cur[CODEIN_CURSOR_CODE].actor =
-        ClActor_Create(unit, wk->charRes[CODEIN_RES_CURSOR], wk->plttRes[CODEIN_RES_CURSOR],
-                       wk->cellAnimRes[CODEIN_RES_CURSOR], &setup, 0, HEAPID_CODEIN);
-    wk->cur[CODEIN_CURSOR_KEY].actor =
-        ClActor_Create(unit, wk->charRes[CODEIN_RES_CURSOR], wk->plttRes[CODEIN_RES_CURSOR],
-                       wk->cellAnimRes[CODEIN_RES_CURSOR], &setup, 0, HEAPID_CODEIN);
-    wk->cur[CODEIN_CURSOR_PRESS].actor =
-        ClActor_Create(unit, wk->charRes[CODEIN_RES_CURSOR], wk->plttRes[CODEIN_RES_CURSOR],
-                       wk->cellAnimRes[CODEIN_RES_CURSOR], &setup, 0, HEAPID_CODEIN);
-    CodeInDisp_SetCodeCursor(wk, 0);
-    ClActor_SetSequence(wk->cur[CODEIN_CURSOR_CODE].actor, CODEIN_CURSOR_SEQ_CODE);
-    ClActor_SetAutoAnim(wk->cur[CODEIN_CURSOR_CODE].actor, TRUE);
-    wk->cur[CODEIN_CURSOR_KEY].move.x = 0;
-    wk->cur[CODEIN_CURSOR_KEY].move.y = 0;
-    wk->cur[CODEIN_CURSOR_KEY].state = CODEIN_CURSOR_SEQ_KEY;
-    CodeInDisp_SetKeyCursor(wk, 0);
-    ClActor_SetSequence(wk->cur[CODEIN_CURSOR_KEY].actor, wk->cur[CODEIN_CURSOR_KEY].state);
-    ClActor_SetAutoAnim(wk->cur[CODEIN_CURSOR_KEY].actor, TRUE);
-    ClActor_SetObjMode(wk->cur[CODEIN_CURSOR_KEY].actor, GX_OAM_MODE_XLU);
-    wk->cur[CODEIN_CURSOR_PRESS].move.x = 0;
-    wk->cur[CODEIN_CURSOR_PRESS].move.y = 0;
-    wk->cur[CODEIN_CURSOR_PRESS].state = CODEIN_CURSOR_SEQ_KEY;
-    CodeInDisp_SetKeyCursor(wk, 0);
-    ClActor_SetSequence(wk->cur[CODEIN_CURSOR_PRESS].actor, wk->cur[CODEIN_CURSOR_PRESS].state);
-    ClActor_SetObjMode(wk->cur[CODEIN_CURSOR_PRESS].actor, GX_OAM_MODE_XLU);
-    ClActor_SetAutoAnim(wk->cur[CODEIN_CURSOR_PRESS].actor, TRUE);
-    CodeInDisp_SetCursorVisible(wk, CODEIN_CURSOR_KEY, FALSE);
-    CodeInDisp_SetCursorVisible(wk, CODEIN_CURSOR_PRESS, FALSE);
+    wk->cur[CODE_INPUT_CURSOR_CODE].actor =
+        ClActor_Create(unit, wk->charRes[CODE_INPUT_RESOURCE_CURSOR], wk->plttRes[CODE_INPUT_RESOURCE_CURSOR],
+                       wk->cellAnimResource[CODE_INPUT_RESOURCE_CURSOR], &setup, 0, HEAPID_CODE_INPUT);
+    wk->cur[CODE_INPUT_CURSOR_KEY].actor =
+        ClActor_Create(unit, wk->charRes[CODE_INPUT_RESOURCE_CURSOR], wk->plttRes[CODE_INPUT_RESOURCE_CURSOR],
+                       wk->cellAnimResource[CODE_INPUT_RESOURCE_CURSOR], &setup, 0, HEAPID_CODE_INPUT);
+    wk->cur[CODE_INPUT_CURSOR_PRESS].actor =
+        ClActor_Create(unit, wk->charRes[CODE_INPUT_RESOURCE_CURSOR], wk->plttRes[CODE_INPUT_RESOURCE_CURSOR],
+                       wk->cellAnimResource[CODE_INPUT_RESOURCE_CURSOR], &setup, 0, HEAPID_CODE_INPUT);
+    CodeInputDisplay_SetCodeCursor(wk, 0);
+    ClActor_SetSequence(wk->cur[CODE_INPUT_CURSOR_CODE].actor, CODE_INPUT_CURSOR_SEQUENCE_CODE);
+    ClActor_SetAutoAnim(wk->cur[CODE_INPUT_CURSOR_CODE].actor, TRUE);
+    wk->cur[CODE_INPUT_CURSOR_KEY].move.x = 0;
+    wk->cur[CODE_INPUT_CURSOR_KEY].move.y = 0;
+    wk->cur[CODE_INPUT_CURSOR_KEY].state = CODE_INPUT_CURSOR_SEQUENCE_KEY;
+    CodeInputDisplay_SetKeyCursor(wk, 0);
+    ClActor_SetSequence(wk->cur[CODE_INPUT_CURSOR_KEY].actor, wk->cur[CODE_INPUT_CURSOR_KEY].state);
+    ClActor_SetAutoAnim(wk->cur[CODE_INPUT_CURSOR_KEY].actor, TRUE);
+    ClActor_SetObjMode(wk->cur[CODE_INPUT_CURSOR_KEY].actor, GX_OAM_MODE_XLU);
+    wk->cur[CODE_INPUT_CURSOR_PRESS].move.x = 0;
+    wk->cur[CODE_INPUT_CURSOR_PRESS].move.y = 0;
+    wk->cur[CODE_INPUT_CURSOR_PRESS].state = CODE_INPUT_CURSOR_SEQUENCE_KEY;
+    CodeInputDisplay_SetKeyCursor(wk, 0);
+    ClActor_SetSequence(wk->cur[CODE_INPUT_CURSOR_PRESS].actor, wk->cur[CODE_INPUT_CURSOR_PRESS].state);
+    ClActor_SetObjMode(wk->cur[CODE_INPUT_CURSOR_PRESS].actor, GX_OAM_MODE_XLU);
+    ClActor_SetAutoAnim(wk->cur[CODE_INPUT_CURSOR_PRESS].actor, TRUE);
+    CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_KEY, FALSE);
+    CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_PRESS, FALSE);
 }
 
-void CodeInDisp_AddButtonActors(CodeInWork *wk) {
+void CodeInputDisplay_AddButtonActors(CodeInputWork *wk) {
     CellActorUnit *unit = wk->unit;
     ClActorSetup setup;
     ClActorPos pos;
@@ -190,140 +192,142 @@ void CodeInDisp_AddButtonActors(CodeInWork *wk) {
     setup.sequence = 0;
     setup.priority = CODE_PRIORITY;
     setup.bgPriority = 0;
-    wk->btn[0].actor = ClActor_Create(unit, wk->charRes[CODEIN_RES_BUTTON], wk->plttRes[CODEIN_RES_BUTTON],
-                                      wk->cellAnimRes[CODEIN_RES_BUTTON], &setup, 0, HEAPID_CODEIN);
-    wk->btn[1].actor = ClActor_Create(unit, wk->charRes[CODEIN_RES_BUTTON], wk->plttRes[CODEIN_RES_BUTTON],
-                                      wk->cellAnimRes[CODEIN_RES_BUTTON], &setup, 0, HEAPID_CODEIN);
-    pos.x = (wk->rects[CODEIN_RECT_BACK].left + wk->rects[CODEIN_RECT_BACK].right) / 2;
-    pos.y = (wk->rects[CODEIN_RECT_BACK].top + wk->rects[CODEIN_RECT_BACK].bottom) / 2;
+    wk->btn[0].actor =
+        ClActor_Create(unit, wk->charRes[CODE_INPUT_RESOURCE_BUTTON], wk->plttRes[CODE_INPUT_RESOURCE_BUTTON],
+                       wk->cellAnimResource[CODE_INPUT_RESOURCE_BUTTON], &setup, 0, HEAPID_CODE_INPUT);
+    wk->btn[1].actor =
+        ClActor_Create(unit, wk->charRes[CODE_INPUT_RESOURCE_BUTTON], wk->plttRes[CODE_INPUT_RESOURCE_BUTTON],
+                       wk->cellAnimResource[CODE_INPUT_RESOURCE_BUTTON], &setup, 0, HEAPID_CODE_INPUT);
+    pos.x = (wk->rects[CODE_INPUT_RECT_BACK].left + wk->rects[CODE_INPUT_RECT_BACK].right) / 2;
+    pos.y = (wk->rects[CODE_INPUT_RECT_BACK].top + wk->rects[CODE_INPUT_RECT_BACK].bottom) / 2;
     ClActor_SetSurfacePos(wk->btn[0].actor, &pos, 0);
     ClActor_SetSequence(wk->btn[0].actor, 0);
-    pos.x = (wk->rects[CODEIN_RECT_OK].left + wk->rects[CODEIN_RECT_OK].right) / 2;
-    pos.y = (wk->rects[CODEIN_RECT_OK].top + wk->rects[CODEIN_RECT_OK].bottom) / 2;
+    pos.x = (wk->rects[CODE_INPUT_RECT_OK].left + wk->rects[CODE_INPUT_RECT_OK].right) / 2;
+    pos.y = (wk->rects[CODE_INPUT_RECT_OK].top + wk->rects[CODE_INPUT_RECT_OK].bottom) / 2;
     ClActor_SetSurfacePos(wk->btn[1].actor, &pos, 0);
     ClActor_SetSequence(wk->btn[1].actor, 0);
 }
 
-void CodeInDisp_SetCursorVisible(CodeInWork *wk, int cursor, BOOL visible) {
+void CodeInputDisplay_SetCursorVisible(CodeInputWork *wk, int cursor, BOOL visible) {
     ClActor_SetVisible(wk->cur[cursor].actor, visible);
 }
 
 // Puts the code's cursor under a digit
-void CodeInDisp_SetCodeCursor(CodeInWork *wk, int digit) {
+void CodeInputDisplay_SetCodeCursor(CodeInputWork *wk, int digit) {
     ClActorPos pos;
     CellActor *actor = wk->code[digit].actor;
 
-    wk->cur[CODEIN_CURSOR_CODE].state = digit;
+    wk->cur[CODE_INPUT_CURSOR_CODE].state = digit;
     ClActor_GetSurfacePos(actor, &pos, 0);
     pos.y += 16;
-    ClActor_SetSurfacePos(wk->cur[CODEIN_CURSOR_CODE].actor, &pos, 0);
+    ClActor_SetSurfacePos(wk->cur[CODE_INPUT_CURSOR_CODE].actor, &pos, 0);
 }
 
 // Puts the keys' cursor on a key and restarts its animation
-void CodeInDisp_SetKeyCursor(CodeInWork *wk, int key) {
+void CodeInputDisplay_SetKeyCursor(CodeInputWork *wk, int key) {
     ClActorPos pos;
 
-    pos.x = (wk->rects[CODEIN_RECT_KEYS + key].left + wk->rects[CODEIN_RECT_KEYS + key].right) / 2;
-    pos.y = (wk->rects[CODEIN_RECT_KEYS + key].top + wk->rects[CODEIN_RECT_KEYS + key].bottom) / 2;
-    ClActor_SetSurfacePos(wk->cur[CODEIN_CURSOR_KEY].actor, &pos, 0);
-    ClActor_SetAnimTime(wk->cur[CODEIN_CURSOR_KEY].actor, 0);
+    pos.x = (wk->rects[CODE_INPUT_RECT_KEYS + key].left + wk->rects[CODE_INPUT_RECT_KEYS + key].right) / 2;
+    pos.y = (wk->rects[CODE_INPUT_RECT_KEYS + key].top + wk->rects[CODE_INPUT_RECT_KEYS + key].bottom) / 2;
+    ClActor_SetSurfacePos(wk->cur[CODE_INPUT_CURSOR_KEY].actor, &pos, 0);
+    ClActor_SetAnimTime(wk->cur[CODE_INPUT_CURSOR_KEY].actor, 0);
 }
 
-void CodeInDisp_SetCursorOnKey(CodeInWork *wk, int key, int cursor) {
+void CodeInputDisplay_SetCursorOnKey(CodeInputWork *wk, int key, int cursor) {
     ClActorPos pos;
 
-    pos.x = (wk->rects[CODEIN_RECT_KEYS + key].left + wk->rects[CODEIN_RECT_KEYS + key].right) / 2;
-    pos.y = (wk->rects[CODEIN_RECT_KEYS + key].top + wk->rects[CODEIN_RECT_KEYS + key].bottom) / 2;
+    pos.x = (wk->rects[CODE_INPUT_RECT_KEYS + key].left + wk->rects[CODE_INPUT_RECT_KEYS + key].right) / 2;
+    pos.y = (wk->rects[CODE_INPUT_RECT_KEYS + key].top + wk->rects[CODE_INPUT_RECT_KEYS + key].bottom) / 2;
     ClActor_SetSurfacePos(wk->cur[cursor].actor, &pos, 0);
     ClActor_SetAnimTime(wk->cur[cursor].actor, 0);
 }
 
 // Gives the keys' cursors their animations, and hides the keys' cursor while a press flashes or the touch screen is
 // in use
-void CodeInDisp_UpdateCursors(CodeInWork *wk) {
+void CodeInputDisplay_UpdateCursors(CodeInputWork *wk) {
     int i;
 
-    for (i = CODEIN_CURSOR_KEY; i < CODEIN_CURSOR_COUNT; i++) {
+    for (i = CODE_INPUT_CURSOR_KEY; i < CODE_INPUT_CURSOR_COUNT; i++) {
         int sequence = ClActor_GetSequence(wk->cur[i].actor);
 
-        if (sequence == CODEIN_CURSOR_SEQ_PRESS) {
+        if (sequence == CODE_INPUT_CURSOR_SEQUENCE_PRESS) {
             if (!ClActor_IsAnimActive(wk->cur[i].actor)) {
                 ClActor_SetSequence(wk->cur[i].actor, wk->cur[i].state);
                 if (wk->touchMode == TRUE) {
-                    CodeInDisp_SetCursorVisible(wk, CODEIN_CURSOR_KEY, FALSE);
+                    CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_KEY, FALSE);
                 } else {
-                    CodeInDisp_SetCursorVisible(wk, CODEIN_CURSOR_KEY, TRUE);
+                    CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_KEY, TRUE);
                 }
-                CodeInDisp_SetCursorVisible(wk, CODEIN_CURSOR_PRESS, FALSE);
+                CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_PRESS, FALSE);
             }
         } else {
             if (sequence != wk->cur[i].state) {
                 ClActor_SetSequence(wk->cur[i].actor, wk->cur[i].state);
             }
-            if (ClActor_GetSequence(wk->cur[i].actor) != CODEIN_CURSOR_SEQ_PRESS) {
+            if (ClActor_GetSequence(wk->cur[i].actor) != CODE_INPUT_CURSOR_SEQUENCE_PRESS) {
                 if (wk->touchMode == TRUE) {
-                    CodeInDisp_SetCursorVisible(wk, CODEIN_CURSOR_KEY, FALSE);
+                    CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_KEY, FALSE);
                 } else {
-                    CodeInDisp_SetCursorVisible(wk, CODEIN_CURSOR_KEY, TRUE);
+                    CodeInputDisplay_SetCursorVisible(wk, CODE_INPUT_CURSOR_KEY, TRUE);
                 }
             }
         }
     }
 }
 
-static void CodeInDisp_SetButtonTextPos(BmpOamActor *actor, int x, int y) {
+static void CodeInputDisplay_SetButtonTextPosition(BmpOamActor *actor, int x, int y) {
     if (actor != NULL) {
         BmpOam_ActorSetPos(actor, x, y);
     }
 }
 
 // Runs the press animation of Back and OK
-void CodeInDisp_UpdateButtons(CodeInWork *wk) {
+void CodeInputDisplay_UpdateButtons(CodeInputWork *wk) {
     int i;
 
-    for (i = 0; i < CODEIN_BUTTON_COUNT; i++) {
-        s16 x = wk->rects[CODEIN_RECT_BACK + i].left + 20;
-        s16 y = (wk->rects[CODEIN_RECT_BACK + i].top + wk->rects[CODEIN_RECT_BACK + i].bottom) / 2;
+    for (i = 0; i < CODE_INPUT_BUTTON_COUNT; i++) {
+        s16 x = wk->rects[CODE_INPUT_RECT_BACK + i].left + 20;
+        s16 y = (wk->rects[CODE_INPUT_RECT_BACK + i].top + wk->rects[CODE_INPUT_RECT_BACK + i].bottom) / 2;
 
         y -= 7;
 
         switch (wk->btn[i].state) {
-        case CODEIN_BUTTON_IDLE:
+        case CODE_INPUT_BUTTON_IDLE:
             wk->btn[i].move.wait = 0;
             break;
-        case CODEIN_BUTTON_PRESSED:
+        case CODE_INPUT_BUTTON_PRESSED:
             wk->btn[i].move.wait++;
             if (wk->btn[i].move.wait == 1) {
                 ClActor_SetSequence(wk->btn[i].actor, 1);
-                CodeInDisp_SetButtonTextPos(wk->btnText[i], x, y);
+                CodeInputDisplay_SetButtonTextPosition(wk->btnText[i], x, y);
             } else if (wk->btn[i].move.wait == 2) {
                 ClActor_SetSequence(wk->btn[i].actor, 2);
-                CodeInDisp_SetButtonTextPos(wk->btnText[i], x, y);
+                CodeInputDisplay_SetButtonTextPosition(wk->btnText[i], x, y);
             } else if (wk->btn[i].move.wait == BUTTON_FRAMES) {
                 ClActor_SetSequence(wk->btn[i].actor, 0);
-                CodeInDisp_SetButtonTextPos(wk->btnText[i], x, y);
+                CodeInputDisplay_SetButtonTextPosition(wk->btnText[i], x, y);
                 wk->btn[i].state++;
             }
             break;
         default:
             ClActor_SetSequence(wk->btn[i].actor, 0);
-            CodeInDisp_SetButtonTextPos(wk->btnText[i], x, y);
-            wk->btn[i].state = CODEIN_BUTTON_IDLE;
+            CodeInputDisplay_SetButtonTextPosition(wk->btnText[i], x, y);
+            wk->btn[i].state = CODE_INPUT_BUTTON_IDLE;
             break;
         }
     }
 }
 
-int CodeInDisp_GetCodeSequence(int state, int size) {
+int CodeInputDisplay_GetCodeSequence(int state, int size) {
     int base = 0;
 
     if (size == 0) {
-        base = SEQ_SMALL;
+        base = SEQUENCE_SMALL;
     }
     return base + state;
 }
 
-void CodeInDisp_SetCodeSizes(CodeInWork *wk) {
+void CodeInputDisplay_SetCodeSizes(CodeInputWork *wk) {
     int i;
 
     for (i = 0; i < wk->codeMax; i++) {
@@ -335,12 +339,12 @@ void CodeInDisp_SetCodeSizes(CodeInWork *wk) {
     }
 }
 
-void CodeInDisp_SetCodePositions(CodeInWork *wk, BOOL move) {
+void CodeInputDisplay_SetCodePositions(CodeInputWork *wk, BOOL move) {
     int i;
     s16 x = wk->focusX[wk->focus];
     int bar = 0;
     ClActorPos pos;
-    ClActorPos barPos;
+    ClActorPos barPosition;
 
     for (i = 0; i < wk->codeMax; i++) {
         if (i >= wk->largeStart && i < wk->largeEnd) {
@@ -366,8 +370,8 @@ void CodeInDisp_SetCodePositions(CodeInWork *wk, BOOL move) {
             wk->code[i].move.wait = 4;
             wk->code[i].move.scale = 0;
         }
-        if (i == wk->bar[bar].state && bar != CODEIN_BAR_COUNT) {
-            ClActor_GetSurfacePos(wk->bar[bar].actor, &barPos, 0);
+        if (i == wk->bar[bar].state && bar != CODE_INPUT_BAR_COUNT) {
+            ClActor_GetSurfacePos(wk->bar[bar].actor, &barPosition, 0);
             if (wk->largeStart == wk->largeEnd) {
                 x += 8;
             } else if (i > wk->largeStart && i < wk->largeEnd) {
@@ -376,10 +380,10 @@ void CodeInDisp_SetCodePositions(CodeInWork *wk, BOOL move) {
                 x += 8;
             }
             if (!move) {
-                barPos.x = x;
-                ClActor_SetSurfacePos(wk->bar[bar].actor, &barPos, 0);
+                barPosition.x = x;
+                ClActor_SetSurfacePos(wk->bar[bar].actor, &barPosition, 0);
             } else {
-                wk->bar[bar].move.x = (x - barPos.x) / 4;
+                wk->bar[bar].move.x = (x - barPosition.x) / 4;
                 wk->bar[bar].move.y = 0;
                 wk->bar[bar].move.wait = 4;
             }
@@ -389,7 +393,7 @@ void CodeInDisp_SetCodePositions(CodeInWork *wk, BOOL move) {
 }
 
 // Puts the digits' touch rectangles around their actors
-void CodeInDisp_UpdateCodeRects(CodeInWork *wk) {
+void CodeInputDisplay_UpdateCodeRects(CodeInputWork *wk) {
     int i;
     int halfWidth;
     int halfHeight;
@@ -411,48 +415,48 @@ void CodeInDisp_UpdateCodeRects(CodeInWork *wk) {
     }
 }
 
-void CodeInDisp_InitBmpOam(CodeInWork *wk) {
-    wk->bmpOam = BmpOam_Init(HEAPID_CODEIN, wk->unit);
+void CodeInputDisplay_InitBmpOam(CodeInputWork *wk) {
+    wk->bmpOam = BmpOam_Init(HEAPID_CODE_INPUT, wk->unit);
 }
 
-static void CodeInDisp_FreeBmpOam(CodeInWork *wk) {
-    ClActSys_FreePltt(wk->btnTextPltt);
+static void CodeInputDisplay_FreeBmpOam(CodeInputWork *wk) {
+    ClActSys_FreePltt(wk->buttonTextPltt);
     BmpOam_ActorDel(wk->btnText[0]);
     BmpOam_ActorDel(wk->btnText[1]);
     BmpOam_Exit(wk->bmpOam);
 }
 
-static void CodeInDisp_LoadButtonTextPltt(CodeInWork *wk) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, HEAPID_CODEIN);
+static void CodeInputDisplay_LoadButtonTextPltt(CodeInputWork *wk) {
+    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, HEAPID_CODE_INPUT);
 
-    wk->btnTextPltt = ClActSys_LoadPlttEx(arc, 5, CLACT_VRAM_MAIN, 0x80, HEAPID_CODEIN);
+    wk->buttonTextPltt = ClActSys_LoadPlttEx(arc, 5, CLACT_VRAM_MAIN, 0x80, HEAPID_CODE_INPUT);
     GFL_ArcToolFree(arc);
 }
 
-void CodeInDisp_AddButtonTexts(CodeInWork *wk) {
-    CodeInDisp_LoadButtonTextPltt(wk);
-    CodeInDisp_AddButtonText(wk, 0, 78, 165, 0);
-    CodeInDisp_AddButtonText(wk, 1, 172, 165, 0);
+void CodeInputDisplay_AddButtonTexts(CodeInputWork *wk) {
+    CodeInputDisplay_LoadButtonTextPltt(wk);
+    CodeInputDisplay_AddButtonText(wk, 0, 78, 165, 0);
+    CodeInputDisplay_AddButtonText(wk, 1, 172, 165, 0);
 }
 
 // Draws the name of Back or OK and shows it on its button, in the button's palette: the palette that
-// CodeInDisp_LoadButtonTextPltt loaded is not used, and neither is the position given
-static void CodeInDisp_AddButtonText(CodeInWork *wk, int button, int x, int y, int unused) {
+// CodeInputDisplay_LoadButtonTextPltt loaded is not used, and neither is the position given
+static void CodeInputDisplay_AddButtonText(CodeInputWork *wk, int button, int x, int y, int unused) {
     BmpOamActorSetup setup;
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODEIN);
+    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODE_INPUT);
     StrBuf *str = GFL_MsgDataLoadStrbufNew(msgData, CodeInput_Text_Back + button);
-    GFLBitmap *bitmap = GFL_BitmapCreate(10, 2, 0x20, HEAPID_CODEIN);
+    GFLBitmap *bitmap = GFL_BitmapCreate(10, 2, 0x20, HEAPID_CODE_INPUT);
     int width = GFL_FontGetBlockWidth(str, wk->font, 0);
     s16 textX;
     s16 textY;
 
     GFL_TextRendererDrawToBitmapEx(bitmap, (80 - width) / 2, 0, str, wk->font, BUTTON_TEXT_COLOR);
-    textX = wk->rects[CODEIN_RECT_BACK + button].left + 20;
-    textY = (wk->rects[CODEIN_RECT_BACK + button].top + wk->rects[CODEIN_RECT_BACK + button].bottom) / 2;
+    textX = wk->rects[CODE_INPUT_RECT_BACK + button].left + 20;
+    textY = (wk->rects[CODE_INPUT_RECT_BACK + button].top + wk->rects[CODE_INPUT_RECT_BACK + button].bottom) / 2;
     setup.bitmap = bitmap;
     setup.x = textX;
     setup.y = textY - 7;
-    setup.palette = wk->plttRes[CODEIN_RES_BUTTON];
+    setup.palette = wk->plttRes[CODE_INPUT_RESOURCE_BUTTON];
     setup.paletteOffset = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
@@ -465,20 +469,20 @@ static void CodeInDisp_AddButtonText(CodeInWork *wk, int button, int x, int y, i
     GFL_MsgDataFree(msgData);
 }
 
-void CodeInDisp_CreateMessageWindow(BmpWin **window, u32 messageId, int bg, int x, int y, int width, int height,
-                                    Font *font, int number) {
+void CodeInputDisplay_CreateMessageWindow(BmpWin **window, u32 messageId, int bg, int x, int y, int width, int height,
+                                          Font *font, int number) {
     *window = BmpWin_CreateDynamic(bg, x, y, width, height, MESSAGE_PALETTE, TRUE);
     BmpWin_DrawFrame(*window, 2, FRAME_CHAR, FRAME_PALETTE);
     BmpWin_FlushMap(*window);
-    CodeInDisp_DrawMessage(*window, messageId, font, number);
+    CodeInputDisplay_DrawMessage(*window, messageId, font, number);
 }
 
 // Draws a message of the screen's text bank, with a number for its "{0}"
-void CodeInDisp_DrawMessage(BmpWin *window, u32 messageId, Font *font, int number) {
-    WordSet *wordSet = GFL_WordSetSystemCreateDefault(HEAPID_CODEIN);
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODEIN);
+void CodeInputDisplay_DrawMessage(BmpWin *window, u32 messageId, Font *font, int number) {
+    WordSet *wordSet = GFL_WordSetSystemCreateDefault(HEAPID_CODE_INPUT);
+    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODE_INPUT);
     StrBuf *format = GFL_MsgDataLoadStrbufNew(msgData, messageId);
-    StrBuf *str = GFL_StrBufCreate(88, HEAPID_CODEIN);
+    StrBuf *str = GFL_StrBufCreate(88, HEAPID_CODE_INPUT);
 
     WordSetNumber(wordSet, 0, number, 2, NUM_PAD_ZERO, TRUE);
     GFL_WordSetFormatStrbuf(wordSet, str, format);
@@ -493,10 +497,10 @@ void CodeInDisp_DrawMessage(BmpWin *window, u32 messageId, Font *font, int numbe
 }
 
 // Says that there is no such train or rank
-void CodeInDisp_DrawErrorMessage(BmpWin *window, u32 mode, Font *font, int number) {
+void CodeInputDisplay_DrawErrorMessage(BmpWin *window, u32 mode, Font *font, int number) {
     if (mode == CODEIN_MODE_TRAIN) {
-        CodeInDisp_DrawMessage(window, CodeInput_Text_ThereNoSuchTrain, font, number);
+        CodeInputDisplay_DrawMessage(window, CodeInput_Text_ThereNoSuchTrain, font, number);
     } else if (mode == CODEIN_MODE_RANK) {
-        CodeInDisp_DrawMessage(window, CodeInput_Text_ThereNoSuchRank, font, number);
+        CodeInputDisplay_DrawMessage(window, CodeInput_Text_ThereNoSuchRank, font, number);
     }
 }

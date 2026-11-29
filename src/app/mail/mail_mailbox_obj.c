@@ -28,8 +28,8 @@ typedef struct {
     u32 padding30;
 } MailBoxActorTemplate;
 
-static void MailBox_InitClAct(MailBoxView *view);
-static void MailBox_FreeClAct(MailBoxView *view);
+static void MailBox_InitCellActor(MailBoxView *view);
+static void MailBox_FreeCellActor(MailBoxView *view);
 static CellActor *MailBox_CreateActor(MailBoxView *view, const MailBoxActorTemplate *template);
 static void MailBox_FreeActor(MailBoxView *view, u32 index);
 static void MailBox_FreeActors(MailBoxView *view);
@@ -62,7 +62,7 @@ void MailBox_CreateOBJs(MailBoxWork *work) {
         work->view->cellAnims[i] = 0;
     }
     MailBox_OpenIconArc(work->view);
-    MailBox_InitClAct(work->view);
+    MailBox_InitCellActor(work->view);
     MailBox_LoadButtonResources(work->view);
     MailBox_LoadActorResources(work->view);
     for (i = 0; i < MAILBOX_ACTOR_COUNT; i++) {
@@ -70,10 +70,10 @@ void MailBox_CreateOBJs(MailBoxWork *work) {
         ClActor_SetAutoAnim(work->view->actors[i], TRUE);
     }
     if (work->view->mailCount <= MAILBOX_PAGE_SIZE) {
-        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREV_PAGE, FALSE);
+        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREVIOUS_PAGE, FALSE);
         MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_NEXT_PAGE, FALSE);
     } else if (work->page == 0) {
-        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREV_PAGE, FALSE);
+        MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_PREVIOUS_PAGE, FALSE);
     } else {
         MailBox_SetActorVisible(work->view, MAILBOX_ACTOR_NEXT_PAGE, FALSE);
     }
@@ -84,17 +84,17 @@ void MailBox_CreateOBJs(MailBoxWork *work) {
 
 void MailBox_FreeOBJs(MailBoxWork *work) {
     MailBox_FreeActors(work->view);
-    MailBox_FreeClAct(work->view);
+    MailBox_FreeCellActor(work->view);
     MailBox_CloseIconArc(work->view);
 }
 
-void MailBox_UpdateClActUnit(MailBoxView *view) {
+void MailBox_UpdateCellActorUnit(MailBoxView *view) {
     if (view->clActUnit != NULL) {
         ClActSys_Draw();
     }
 }
 
-static void MailBox_InitClAct(MailBoxView *view) {
+static void MailBox_InitCellActor(MailBoxView *view) {
     ClActSys_Create(&sClActSetup, &MailBox_VRAMConfig, HEAPID_MAILBOX_VIEW);
     view->clActUnit = ClActUnit_Create(MAILBOX_ACTOR_COUNT, 0, HEAPID_MAILBOX_VIEW);
     ClActUnit_UseSystemRenderer(view->clActUnit);
@@ -102,7 +102,7 @@ static void MailBox_InitClAct(MailBoxView *view) {
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void MailBox_FreeClAct(MailBoxView *view) {
+static void MailBox_FreeCellActor(MailBoxView *view) {
     // BUG: the palette and the cell animations are freed with each other's function. Both are resource 0, so it
     // works
 #ifdef BUGFIX
@@ -151,7 +151,7 @@ void MailBox_SetActorVisible(MailBoxView *view, u32 index, BOOL visible) {
     ClActor_SetVisible(view->actors[index], visible);
 }
 
-void MailBox_SetActorPos(MailBoxView *view, u32 index, int x, int y) {
+void MailBox_SetActorPosition(MailBoxView *view, u32 index, int x, int y) {
     ClActorPos pos;
 
     pos.x = x;
@@ -209,6 +209,6 @@ static void MailBox_LoadButtonResources(MailBoxView *view) {
 }
 
 void MailBox_ShowReadCursor(MailBoxView *view) {
-    MailBox_SetActorPos(view, MAILBOX_ACTOR_CURSOR, 224, 176);
+    MailBox_SetActorPosition(view, MAILBOX_ACTOR_CURSOR, 224, 176);
     MailBox_SetActorAnim(view, MAILBOX_ACTOR_CURSOR, 4);
 }

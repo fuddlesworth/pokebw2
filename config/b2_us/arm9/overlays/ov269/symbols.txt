@@ -1,12 +1,12 @@
-BrMusicalSend_ProcInit kind:function(thumb,size=0xa8) addr:0x021ef1e0
-BrMusicalSend_ProcExit kind:function(thumb,size=0x6c) addr:0x021ef288
-BrMusicalSend_ProcMain kind:function(thumb,size=0x60) addr:0x021ef2f4
-BrMusicalSend_SeqFadeIn kind:function(thumb,size=0x48) addr:0x021ef354
-BrMusicalSend_SeqReturn kind:function(thumb,size=0x4c) addr:0x021ef39c
-BrMusicalSend_SeqTouch kind:function(thumb,size=0x7c) addr:0x021ef3e8
-BrMusicalSend_SeqSend kind:function(thumb,size=0x1b8) addr:0x021ef464
-BrMusicalSend_CreatePhoto kind:function(thumb,size=0x3a) addr:0x021ef61c
-BrMusicalSend_DeletePhoto kind:function(thumb,size=0x3c) addr:0x021ef658
-BrMusicalSend_CreateButtons kind:function(thumb,size=0xb2) addr:0x021ef694
-BrMusicalSend_DeleteButtons kind:function(thumb,size=0x34) addr:0x021ef748
-BR_MUSICAL_SEND_PROC_FUNCTIONS kind:data(any) addr:0x021ef77c ambiguous
+BattleRecorderMusicalSend_ProcInit kind:function(thumb,size=0xa8) addr:0x021ef1e0
+BattleRecorderMusicalSend_ProcExit kind:function(thumb,size=0x6c) addr:0x021ef288
+BattleRecorderMusicalSend_ProcMain kind:function(thumb,size=0x60) addr:0x021ef2f4
+BattleRecorderMusicalSend_SequenceFadeIn kind:function(thumb,size=0x48) addr:0x021ef354
+BattleRecorderMusicalSend_SequenceReturn kind:function(thumb,size=0x4c) addr:0x021ef39c
+BattleRecorderMusicalSend_SequenceTouch kind:function(thumb,size=0x7c) addr:0x021ef3e8
+BattleRecorderMusicalSend_SequenceSend kind:function(thumb,size=0x1b8) addr:0x021ef464
+BattleRecorderMusicalSend_CreatePhoto kind:function(thumb,size=0x3a) addr:0x021ef61c
+BattleRecorderMusicalSend_DeletePhoto kind:function(thumb,size=0x3c) addr:0x021ef658
+BattleRecorderMusicalSend_CreateButtons kind:function(thumb,size=0xb2) addr:0x021ef694
+BattleRecorderMusicalSend_DeleteButtons kind:function(thumb,size=0x34) addr:0x021ef748
+BATTLE_RECORDER_MUSICAL_SEND_PROC_FUNCTIONS kind:data(any) addr:0x021ef77c ambiguous

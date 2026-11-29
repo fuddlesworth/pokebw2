@@ -23,11 +23,11 @@ typedef struct {
 
 typedef struct {
     CellActorUnit *unit;
-} NameInputGraphicClAct;
+} NameInputGraphicCellActor;
 
 struct NameInputGraphic {
     NameInputGraphicBG bg;
-    NameInputGraphicClAct cellActor;
+    NameInputGraphicCellActor cellActor;
     u32 unk8;
     TCB *vblankTask;
 };
@@ -44,12 +44,12 @@ static void NameInputGraphic_BGInit(NameInputGraphicBG *bg, HeapID heapId);
 static void NameInputGraphic_BGExit(NameInputGraphicBG *bg);
 static void NameInputGraphic_BGMain(NameInputGraphicBG *bg);
 static void NameInputGraphic_BGVBlank(NameInputGraphicBG *bg);
-static void NameInputGraphic_ClActInit(NameInputGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                       HeapID heapId);
-static void NameInputGraphic_ClActExit(NameInputGraphicClAct *cellActor);
-static void NameInputGraphic_ClActMain(NameInputGraphicClAct *cellActor);
-static void NameInputGraphic_ClActVBlank(NameInputGraphicClAct *cellActor);
-static CellActorUnit *NameInputGraphic_ClActGetUnit(NameInputGraphicClAct *cellActor);
+static void NameInputGraphic_CellActorInit(NameInputGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                           HeapID heapId);
+static void NameInputGraphic_CellActorExit(NameInputGraphicCellActor *cellActor);
+static void NameInputGraphic_CellActorMain(NameInputGraphicCellActor *cellActor);
+static void NameInputGraphic_CellActorVBlank(NameInputGraphicCellActor *cellActor);
+static CellActorUnit *NameInputGraphic_CellActorGetUnit(NameInputGraphicCellActor *cellActor);
 
 static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -118,14 +118,14 @@ NameInputGraphic *NameInputGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     NameInputGraphic_BGInit(&graphic->bg, heapId);
-    NameInputGraphic_ClActInit(&graphic->cellActor, &sVRAMConfig, heapId);
+    NameInputGraphic_CellActorInit(&graphic->cellActor, &sVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(NameInputGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void NameInputGraphic_Delete(NameInputGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    NameInputGraphic_ClActExit(&graphic->cellActor);
+    NameInputGraphic_CellActorExit(&graphic->cellActor);
     NameInputGraphic_BGExit(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -137,19 +137,19 @@ void NameInputGraphic_Delete(NameInputGraphic *graphic) {
 }
 
 void NameInputGraphic_Main(NameInputGraphic *graphic) {
-    NameInputGraphic_ClActMain(&graphic->cellActor);
+    NameInputGraphic_CellActorMain(&graphic->cellActor);
     NameInputGraphic_BGMain(&graphic->bg);
 }
 
-CellActorUnit *NameInputGraphic_GetClActUnit(NameInputGraphic *graphic) {
-    return NameInputGraphic_ClActGetUnit(&graphic->cellActor);
+CellActorUnit *NameInputGraphic_GetCellActorUnit(NameInputGraphic *graphic) {
+    return NameInputGraphic_CellActorGetUnit(&graphic->cellActor);
 }
 
 static void NameInputGraphic_VBlank(TCB *tcb, void *data) {
     NameInputGraphic *graphic = data;
 
     NameInputGraphic_BGVBlank(&graphic->bg);
-    NameInputGraphic_ClActVBlank(&graphic->cellActor);
+    NameInputGraphic_CellActorVBlank(&graphic->cellActor);
 }
 
 static void NameInputGraphic_BGInit(NameInputGraphicBG *bg, HeapID heapId) {
@@ -184,9 +184,9 @@ static void NameInputGraphic_BGVBlank(NameInputGraphicBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void NameInputGraphic_ClActInit(NameInputGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                       HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(NameInputGraphicClAct));
+static void NameInputGraphic_CellActorInit(NameInputGraphicCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                           HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(NameInputGraphicCellActor));
     ClActSys_Create(&sClActSysSetup, vramConfig, heapId);
     cellActor->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(cellActor->unit);
@@ -194,20 +194,20 @@ static void NameInputGraphic_ClActInit(NameInputGraphicClAct *cellActor, const B
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void NameInputGraphic_ClActExit(NameInputGraphicClAct *cellActor) {
+static void NameInputGraphic_CellActorExit(NameInputGraphicCellActor *cellActor) {
     ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(NameInputGraphicClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(NameInputGraphicCellActor));
 }
 
-static void NameInputGraphic_ClActMain(NameInputGraphicClAct *cellActor) {
+static void NameInputGraphic_CellActorMain(NameInputGraphicCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void NameInputGraphic_ClActVBlank(NameInputGraphicClAct *cellActor) {
+static void NameInputGraphic_CellActorVBlank(NameInputGraphicCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *NameInputGraphic_ClActGetUnit(NameInputGraphicClAct *cellActor) {
+static CellActorUnit *NameInputGraphic_CellActorGetUnit(NameInputGraphicCellActor *cellActor) {
     return cellActor->unit;
 }

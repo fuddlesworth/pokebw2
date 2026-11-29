@@ -26,7 +26,7 @@ static BOOL HallOfFamePCProc_Init(GameProc *proc, u32 *state, void *param, void 
 }
 
 static BOOL HallOfFamePCProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    if (HallOfFamePCSeq_Main(work) == FALSE) {
+    if (HallOfFamePCSequence_Main(work) == FALSE) {
         return TRUE;
     }
     return FALSE;

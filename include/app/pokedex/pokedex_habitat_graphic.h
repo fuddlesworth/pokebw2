@@ -54,9 +54,9 @@ enum {
 
 // The windows: the main screen's, the sub screen's and the message's
 enum {
-    POKEDEX_HABITAT_WIN_MAIN,
-    POKEDEX_HABITAT_WIN_SUB,
-    POKEDEX_HABITAT_WIN_MESSAGE,
+    POKEDEX_HABITAT_WINDOW_MAIN,
+    POKEDEX_HABITAT_WINDOW_SUB,
+    POKEDEX_HABITAT_WINDOW_MESSAGE,
     POKEDEX_HABITAT_WIN_COUNT,
 };
 
@@ -115,9 +115,9 @@ typedef struct {
     PokedexHabitatIconRequest iconRequests[POKEDEX_HABITAT_ICON_COUNT];
     UIObjRes objRes;
     CellActor *actors[POKEDEX_HABITAT_OBJ_COUNT];
-    UIObjRes mapRes;
-    UIObjRes barRes;
-    UIObjRes areaRes;
+    UIObjRes mapResource;
+    UIObjRes barResource;
+    UIObjRes areaResource;
     // Whether all the text is in VRAM
     BOOL printed;
     Font *font;

@@ -7,11 +7,11 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
-typedef struct ThAwardGraphic ThAwardGraphic;
+typedef struct TrialHouseAwardGraphic TrialHouseAwardGraphic;
 
-ThAwardGraphic *ThAwardGraphic_Create(u32 layout, HeapID heapId);
-void ThAwardGraphic_Free(ThAwardGraphic *graphic);
-void ThAwardGraphic_Update(ThAwardGraphic *graphic);
-CellActorUnit *ThAwardGraphic_GetClActUnit(ThAwardGraphic *graphic);
+TrialHouseAwardGraphic *TrialHouseAwardGraphic_Create(u32 layout, HeapID heapId);
+void TrialHouseAwardGraphic_Free(TrialHouseAwardGraphic *graphic);
+void TrialHouseAwardGraphic_Update(TrialHouseAwardGraphic *graphic);
+CellActorUnit *TrialHouseAwardGraphic_GetCellActorUnit(TrialHouseAwardGraphic *graphic);
 
 #endif // POKEBW2_APP_TRIAL_HOUSE_TRIAL_HOUSE_AWARD_GRAPHIC_H

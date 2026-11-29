@@ -12,6 +12,6 @@ typedef struct ManualGraphic ManualGraphic;
 ManualGraphic *ManualGraphic_Create(u32 layout, HeapID heapId);
 void ManualGraphic_Free(ManualGraphic *graphic);
 void ManualGraphic_Update(ManualGraphic *graphic);
-CellActorUnit *ManualGraphic_GetClActUnit(ManualGraphic *graphic);
+CellActorUnit *ManualGraphic_GetCellActorUnit(ManualGraphic *graphic);
 
 #endif // POKEBW2_APP_MANUAL_MANUAL_GRAPHIC_H

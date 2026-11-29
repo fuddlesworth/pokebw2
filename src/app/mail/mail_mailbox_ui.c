@@ -88,7 +88,7 @@ static void MailBox_CursorTouched(void *work, int pos, int prevPos) {
 void MailBox_UpdateCursor(MailBoxWork *work, u32 pos) {
     const CursorMoveData *data = CursorMove_GetData(work->view->cursor, pos);
 
-    MailBox_SetActorPos(work->view, MAILBOX_ACTOR_CURSOR, data->x, data->y);
+    MailBox_SetActorPosition(work->view, MAILBOX_ACTOR_CURSOR, data->x, data->y);
     if (pos == 10) {
         MailBox_SetActorAnim(work->view, MAILBOX_ACTOR_CURSOR, 4);
     } else {

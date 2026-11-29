@@ -14,7 +14,7 @@ void HallOfFamePCBmp_PrintUpdate(HallOfFamePCWork *wk);
 void HallOfFamePCBmp_PutTitle(HallOfFamePCWork *wk);
 void HallOfFamePCBmp_PutPage(HallOfFamePCWork *wk);
 // The data of the Pokémon at the front of the ring
-void HallOfFamePCBmp_PutPokeInfo(HallOfFamePCWork *wk);
-void HallOfFamePCBmp_ClearPokeInfo(HallOfFamePCWork *wk);
+void HallOfFamePCBmp_PutPokemonInfo(HallOfFamePCWork *wk);
+void HallOfFamePCBmp_ClearPokemonInfo(HallOfFamePCWork *wk);
 
 #endif // POKEBW2_APP_HALL_OF_FAME_PC_HALL_OF_FAME_PC_BMP_H

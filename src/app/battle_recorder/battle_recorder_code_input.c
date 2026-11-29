@@ -17,54 +17,57 @@
 #include "gfl/task/task_tcb.h"
 #include "gfl/text/text_string_buffer.h"
 
-static void BrCodeIn_VBlank(TCB *tcb, void *data);
+static void BattleRecorderCodeInput_VBlank(TCB *tcb, void *data);
 
-BrCodeInWork *BrCodeIn_Init(const BrCodeInParam *param, HeapID heapId) {
-    BrCodeInWork *wk = GFL_HeapAllocate(heapId, sizeof(BrCodeInWork), FALSE, "br_codein.c", 56);
+BattleRecorderCodeInputWork *BattleRecorderCodeInput_Init(const BattleRecorderCodeInputParam *param, HeapID heapId) {
+    BattleRecorderCodeInputWork *wk =
+        GFL_HeapAllocate(heapId, sizeof(BattleRecorderCodeInputWork), FALSE, "br_codein.c", 56);
 
-    MI_CpuFill8(wk, 0, sizeof(BrCodeInWork));
+    MI_CpuFill8(wk, 0, sizeof(BattleRecorderCodeInputWork));
     wk->param = *param;
     wk->heapId = heapId;
     wk->unit = param->unit;
-    wk->font = BrRes_GetFont(param->res);
+    wk->font = BattleRecorderResource_GetFont(param->res);
     wk->arc = GFL_ArcSysCreateFileHandle(ARCID_CODEIN, wk->heapId);
-    BrCodeIn_InitParam(wk);
-    BrCodeIn_InitButtons(wk);
-    wk->vblankTask = GFL_VBlankTCBAdd(BrCodeIn_VBlank, wk, 16);
+    BattleRecorderCodeInput_InitParam(wk);
+    BattleRecorderCodeInput_InitButtons(wk);
+    wk->vblankTask = GFL_VBlankTCBAdd(BattleRecorderCodeInput_VBlank, wk, 16);
     return wk;
 }
 
-void BrCodeIn_Main(BrCodeInWork *wk) {
-    BrCodeIn_MainPv(wk);
+void BattleRecorderCodeInput_Main(BattleRecorderCodeInputWork *wk) {
+    BattleRecorderCodeInput_MainPrivate(wk);
 }
 
-int BrCodeIn_GetResult(const BrCodeInWork *wk) {
+int BattleRecorderCodeInput_GetResult(const BattleRecorderCodeInputWork *wk) {
     return wk->result;
 }
 
-u64 BrCodeIn_GetNumber(const BrCodeInWork *wk) {
+u64 BattleRecorderCodeInput_GetNumber(const BattleRecorderCodeInputWork *wk) {
     return wk->number;
 }
 
-void BrCodeIn_Exit(BrCodeInWork *wk) {
+void BattleRecorderCodeInput_Exit(BattleRecorderCodeInputWork *wk) {
     GFL_TCBRemove(wk->vblankTask);
-    BrCodeInDisp_Free(wk);
+    BattleRecorderCodeInputDisplay_Free(wk);
     GFL_ArcToolFree(wk->arc);
     GFL_BMN_Delete(wk->buttons);
     GFL_HeapFree(wk);
 }
 
-BrCodeInParam *BrCodeInParam_Create(u32 heapId, u32 length, CellActorUnit *unit, BrRes *res, BrBallEffect *ballEff,
-                                    const int *blocks) {
+BattleRecorderCodeInputParam *BattleRecorderCodeInputParam_Create(u32 heapId, u32 length, CellActorUnit *unit,
+                                                                  BrRes *res, BrBallEffect *ballEffect,
+                                                                  const int *blocks) {
     int i = 0;
-    BrCodeInParam *param = GFL_HeapAllocate(heapId, sizeof(BrCodeInParam), FALSE, "br_codein.c", 192);
+    BattleRecorderCodeInputParam *param =
+        GFL_HeapAllocate(heapId, sizeof(BattleRecorderCodeInputParam), FALSE, "br_codein.c", 192);
 
     param->unit = unit;
     param->res = res;
     param->length = length;
     param->stringBuffer = GFL_StrBufCreate(length + 1, heapId);
-    param->ballEff = ballEff;
-    for (; i < BR_CODEIN_BLOCK_COUNT; i++) {
+    param->ballEffect = ballEffect;
+    for (; i < BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT; i++) {
         param->blocks[i] = blocks[i];
     }
     param->blocks[i] = blocks[i - 1];
@@ -72,15 +75,18 @@ BrCodeInParam *BrCodeInParam_Create(u32 heapId, u32 length, CellActorUnit *unit,
 }
 
 // The parameter and its string keep the original's names, which the assertions' texts hold
-void BrCodeInParam_Free(BrCodeInParam *codein_param) {
+void BattleRecorderCodeInputParam_Free(BattleRecorderCodeInputParam *codeInput_param) {
     // GFL_ASSERT written out: the game prints the names this code had before, for stringBuffer (strbuf)
-    if (!(codein_param->stringBuffer != NULL)) {
+    if (!(codeInput_param->stringBuffer != NULL)) {
         GFL_DebugAssertFail("", 0, "codein_param->strbuf != NULL");
     }
-    GFL_ASSERT(codein_param != NULL);
-    GFL_StrBufFree(codein_param->stringBuffer);
-    GFL_HeapFree(codein_param);
+    // GFL_ASSERT written out: the game prints the names this code had before, for codeInput_param (codein_param)
+    if (!(codeInput_param != NULL)) {
+        GFL_DebugAssertFail("", 0, "codein_param != NULL");
+    }
+    GFL_StrBufFree(codeInput_param->stringBuffer);
+    GFL_HeapFree(codeInput_param);
 }
 
-static void BrCodeIn_VBlank(TCB *tcb, void *data) {
+static void BattleRecorderCodeInput_VBlank(TCB *tcb, void *data) {
 }

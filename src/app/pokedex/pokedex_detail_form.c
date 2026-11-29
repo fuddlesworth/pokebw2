@@ -45,16 +45,16 @@
 #define ARCID_POKEICON 7
 
 enum {
-    FORM_SEQ_INIT,
-    FORM_SEQ_FADE_IN,
-    FORM_SEQ_WAIT_BLEND,
-    FORM_SEQ_START_PALFADE,
-    FORM_SEQ_WAIT_FADE_IN,
-    FORM_SEQ_MAIN,
-    FORM_SEQ_FADE_OUT_POKEMON,
-    FORM_SEQ_WAIT_FADE_OUT,
-    FORM_SEQ_FADE_OUT,
-    FORM_SEQ_EXIT,
+    FORM_SEQUENCE_INIT,
+    FORM_SEQUENCE_FADE_IN,
+    FORM_SEQUENCE_WAIT_BLEND,
+    FORM_SEQUENCE_START_PALFADE,
+    FORM_SEQUENCE_WAIT_FADE_IN,
+    FORM_SEQUENCE_MAIN,
+    FORM_SEQUENCE_FADE_OUT_POKEMON,
+    FORM_SEQUENCE_WAIT_FADE_OUT,
+    FORM_SEQUENCE_FADE_OUT,
+    FORM_SEQUENCE_EXIT,
 };
 
 // How the page ends
@@ -91,15 +91,15 @@ enum {
 // Where a sprite stands: alone in the middle, off the screen to the left or right while it slides in, or on the left
 // or right side of the comparison
 enum {
-    POS_CENTER,
-    POS_LEFT_OUT,
-    POS_RIGHT_OUT,
-    POS_LEFT,
-    POS_RIGHT,
+    POSITION_CENTER,
+    POSITION_LEFT_OUT,
+    POSITION_RIGHT_OUT,
+    POSITION_LEFT,
+    POSITION_RIGHT,
     POS_COUNT,
 };
 
-// The places of PokedexDetailForm_GetPlacePos
+// The places of PokedexDetailForm_GetPlacePosition
 enum {
     PLACE_SINGLE,
     PLACE_LEFT,
@@ -144,13 +144,13 @@ enum {
 };
 
 enum {
-    STRBUF_FORM_COUNT,
-    STRBUF_RARE_COUNT,
-    STRBUF_SPECIES,
-    STRBUF_MALE,
-    STRBUF_FEMALE,
-    STRBUF_RARE,
-    STRBUF_COUNT,
+    STRING_BUFFER_FORM_COUNT,
+    STRING_BUFFER_RARE_COUNT,
+    STRING_BUFFER_SPECIES,
+    STRING_BUFFER_MALE,
+    STRING_BUFFER_FEMALE,
+    STRING_BUFFER_RARE,
+    STRING_BUFFER_COUNT,
 };
 
 // The slider's bar and knob, and the color marks of the two entries shown
@@ -216,7 +216,7 @@ typedef struct {
     u32 egg;
     BOOL back;
     u32 personality;
-    PokedexDetailFormPos pos[POS_COUNT];
+    PokedexDetailFormPosition pos[POS_COUNT];
 } SpritePositions;
 
 // The data of a sprite's animation callback, which stops it after ANIM_LOOPS loops
@@ -230,7 +230,7 @@ typedef struct {
 typedef struct {
     MULTI_CELL_SPRITE *mcss;
     SpriteAnim *anim;
-    PokedexDetailFormPos pos[POS_COUNT];
+    PokedexDetailFormPosition pos[POS_COUNT];
 } Sprite;
 
 typedef struct {
@@ -294,12 +294,12 @@ struct PokedexDetailFormWork {
     PrintQueue *printQueues[WINDOW_COUNT];
     MsgData *msgData;
     u16 *formNameTable;
-    MsgData *formMsgData;
-    StrBuf *strbufs[STRBUF_COUNT];
+    MsgData *formMessageData;
+    StrBuf *strbufs[STRING_BUFFER_COUNT];
     u32 bgChars;
     PokedexDetailBackground *backgroundMain;
     PokedexDetailBackground *backgroundSub;
-    u32 resources[POKEDEX_DETAIL_FORM_RES_COUNT];
+    u32 resources[POKEDEX_DETAIL_FORM_RESOURCE_COUNT];
     CellActor *actors[ACTOR_COUNT];
     Button buttons[BUTTON_COUNT];
     // The BUTTON_* playing its animation, or BUTTON_NONE
@@ -310,7 +310,7 @@ struct PokedexDetailFormWork {
     TCB *vblankTcb;
     PokedexDetailBlend *blendMain;
     PokedexDetailBlend *blendSub;
-    PokedexDetailPalFade *palFade;
+    PokedexDetailPaletteFade *palFade;
     int exit;
     BOOL inputEnabled;
     int mode;
@@ -321,7 +321,7 @@ struct PokedexDetailFormWork {
     int slide;
     BOOL slideFromRight;
     // Whether the entry in front and the second one have reached their places as the comparison opens or closes
-    BOOL curInPlace;
+    BOOL currentInPlace;
     BOOL nextInPlace;
     // Whether the slider is checked after the second entry has changed, outside the comparison's own input
     BOOL sliderActive;
@@ -331,15 +331,15 @@ struct PokedexDetailFormWork {
     BOOL selectButtonDone;
 };
 
-static BOOL PokedexDetailForm_Init(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailForm_Init(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                    PokedexDetailCommon *common);
-static BOOL PokedexDetailForm_Exit(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailForm_Exit(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                    PokedexDetailCommon *common);
-static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailForm_Main(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                    PokedexDetailCommon *common);
-static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailForm_Command(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                       PokedexDetailCommon *common, int command);
-static void PokedexDetailForm_Draw(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailForm_Draw(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                    PokedexDetailCommon *common);
 static void PokedexDetailForm_VBlank(TCB *tcb, void *data);
 static void PokedexDetailForm_GetEntryText(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
@@ -368,15 +368,15 @@ static void PokedexDetailForm_PrintNext(PokedexDetailFormParam *param, PokedexDe
                                         PokedexDetailCommon *common);
 static void PokedexDetailForm_ScrollNextBG(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
                                            PokedexDetailCommon *common);
-static void PokedexDetailForm_CreateMCSS(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
-                                         PokedexDetailCommon *common);
-static void PokedexDetailForm_FreeMCSS(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
-                                       PokedexDetailCommon *common);
-static MULTI_CELL_SPRITE *PokedexDetailForm_AddMCSS(MultiCellSpriteSystem *system, u32 species, u32 form, u32 sex,
-                                                    u32 rare, u32 egg, u32 back, u32 personality);
-static void PokedexDetailForm_RemoveMCSS(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss);
+static void PokedexDetailForm_CreateMultiCellSprite(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
+                                                    PokedexDetailCommon *common);
+static void PokedexDetailForm_FreeMultiCellSprite(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
+                                                  PokedexDetailCommon *common);
+static MULTI_CELL_SPRITE *PokedexDetailForm_AddMultiCellSprite(MultiCellSpriteSystem *system, u32 species, u32 form,
+                                                               u32 sex, u32 rare, u32 egg, u32 back, u32 personality);
+static void PokedexDetailForm_RemoveMultiCellSprite(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss);
 static void PokedexDetailForm_SetShadow(MULTI_CELL_SPRITE *mcss);
-static void PokedexDetailForm_GetBesidePos(MULTI_CELL_SPRITE *mcss, VecFx32 *pos);
+static void PokedexDetailForm_GetBesidePosition(MULTI_CELL_SPRITE *mcss, VecFx32 *pos);
 static void PokedexDetailForm_CreateSprite(Sprite *sprite, HeapID heapId, MultiCellSpriteSystem *system, u32 species,
                                            u32 form, u32 sex, u32 rare, u32 egg, u32 back, u32 personality);
 static void PokedexDetailForm_FreeSprite(Sprite *sprite, MultiCellSpriteSystem *system);
@@ -441,8 +441,8 @@ static BOOL PokedexDetailForm_SnapSlider(PokedexDetailFormParam *param, PokedexD
                                          PokedexDetailCommon *common);
 static void PokedexDetailForm_GetSliderSpan(u16 count, u16 index, u8 *start, u8 *center, u8 *end);
 static u16 PokedexDetailForm_GetSliderIndex(u16 count, u8 x);
-static u16 PokedexDetailForm_GetSliderPos(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
-                                          PokedexDetailCommon *common, u16 cur, u16 next);
+static u16 PokedexDetailForm_GetSliderPosition(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
+                                               PokedexDetailCommon *common, u16 cur, u16 next);
 static u16 PokedexDetailForm_GetSliderEntry(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
                                             PokedexDetailCommon *common, u16 cur, u16 pos);
 static void PokedexDetailForm_UpdateSelect(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
@@ -463,11 +463,11 @@ static void PokedexDetailForm_SetActorsOpaque(PokedexDetailFormParam *param, Pok
                                               PokedexDetailCommon *common);
 static void PokedexDetailForm_SetActorsBlended(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
                                                PokedexDetailCommon *common);
-static void PokedexDetailForm_InitSpritePositions(PokedexDetailFormPos *pos, u32 species, u32 form, u32 sex, u32 rare,
-                                                  u32 egg, u32 back, u32 personality);
-static void PokedexDetailForm_GetSpritePos(Sprite *sprite, int pos, VecFx32 *out);
-static void PokedexDetailForm_GetPlacePos(Sprite *sprite, int place, VecFx32 *out);
-static void PokedexDetailForm_GetSpritePosF32(Sprite *sprite, int pos, PokedexDetailFormPos *out);
+static void PokedexDetailForm_InitSpritePositions(PokedexDetailFormPosition *pos, u32 species, u32 form, u32 sex,
+                                                  u32 rare, u32 egg, u32 back, u32 personality);
+static void PokedexDetailForm_GetSpritePosition(Sprite *sprite, int pos, VecFx32 *out);
+static void PokedexDetailForm_GetPlacePosition(Sprite *sprite, int place, VecFx32 *out);
+static void PokedexDetailForm_GetSpritePositionF32(Sprite *sprite, int pos, PokedexDetailFormPosition *out);
 
 // Sprite positions, of which the code only uses the last: the offset from a sprite of the one beside it in the
 // comparison
@@ -670,14 +670,14 @@ void PokedexDetailForm_InitParam(PokedexDetailFormParam *param, HeapID heapId) {
     param->heapId = heapId;
 }
 
-static BOOL PokedexDetailForm_Init(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailForm_Init(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                    PokedexDetailCommon *common) {
     PokedexDetailFormParam *param = param_;
-    PokedexDetailFormWork *wk = PokedexDetailProcSys_AllocWork(sys, sizeof(PokedexDetailFormWork), param->heapId);
+    PokedexDetailFormWork *wk = PokedexDetailProcSystem_AllocWork(sys, sizeof(PokedexDetailFormWork), param->heapId);
     u8 i;
 
     MI_CpuFill8(wk, 0, sizeof(PokedexDetailFormWork));
-    wk->unit = PokedexDetailGraphic_GetClActUnit(PokedexDetailCommon_GetGraphic(common));
+    wk->unit = PokedexDetailGraphic_GetCellActorUnit(PokedexDetailCommon_GetGraphic(common));
     wk->font = PokedexDetailCommon_GetFont(common);
     for (i = 0; i < SPRITE_COUNT; i++) {
         wk->sprites[i].mcss = NULL;
@@ -696,7 +696,7 @@ static BOOL PokedexDetailForm_Init(PokedexDetailProcSys *sys, int *seq, void *pa
     PokedexDetailBlend_InitPlanes(wk->blendSub);
     PokedexDetailBlend_SetOut(0, wk->blendMain);
     PokedexDetailBlend_SetOut(1, wk->blendSub);
-    wk->palFade = PokedexDetailPalFade_Create(param->heapId);
+    wk->palFade = PokedexDetailPaletteFade_Create(param->heapId);
     wk->exit = FORM_EXIT_NONE;
     wk->inputEnabled = TRUE;
     wk->mode = FORM_MODE_SINGLE;
@@ -707,7 +707,7 @@ static BOOL PokedexDetailForm_Init(PokedexDetailProcSys *sys, int *seq, void *pa
     return TRUE;
 }
 
-static BOOL PokedexDetailForm_Exit(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailForm_Exit(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                    PokedexDetailCommon *common) {
     PokedexDetailFormParam *param = param_;
     PokedexDetailFormWork *wk = work;
@@ -727,16 +727,16 @@ static BOOL PokedexDetailForm_Exit(PokedexDetailProcSys *sys, int *seq, void *pa
     PokedexDetailForm_FreeIconResources(param, wk, common);
     PokedexDetailForm_FreeText(param, wk, common);
     PokedexDetailTouchbar_SetBGPriority(touchbar, 0);
-    PokedexDetailPalFade_Free(wk->palFade);
+    PokedexDetailPaletteFade_Free(wk->palFade);
     PokedexDetailBlend_Free(wk->blendSub);
     PokedexDetailBlend_Free(wk->blendMain);
     PokedexDetailForm_FreePrintQueues(param, wk, common);
     GFL_TCBRemove(wk->vblankTcb);
-    PokedexDetailProcSys_FreeWork(sys);
+    PokedexDetailProcSystem_FreeWork(sys);
     return TRUE;
 }
 
-static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailForm_Main(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                    PokedexDetailCommon *common) {
     PokedexDetailFormParam *param = param_;
     PokedexDetailFormWork *wk = work;
@@ -745,10 +745,10 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
     PokedexDetailHeadbar *headbar = PokedexDetailCommon_GetHeadbar(common);
 
     switch (*seq) {
-    case FORM_SEQ_INIT: {
+    case FORM_SEQUENCE_INIT: {
         u8 bg;
 
-        *seq = FORM_SEQ_FADE_IN;
+        *seq = FORM_SEQUENCE_FADE_IN;
         for (bg = 0; bg <= 7; bg++) {
             if (bg != 1 && bg != 5) {
                 GFL_BGSysMoveBG(bg, BG_MOVE_SET_X, 0);
@@ -765,7 +765,7 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
         PokedexDetailTouchbar_SetBGPriority(touchbar, 2);
         GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
         PokedexDetailGraphic_Create3D(graphic, param->heapId);
-        PokedexDetailForm_CreateMCSS(param, wk, common);
+        PokedexDetailForm_CreateMultiCellSprite(param, wk, common);
         PokedexDetailForm_CreateText(param, wk, common);
         PokedexDetailForm_CreateActors(param, wk, common);
         PokedexDetailForm_LoadEntries(param, wk, common);
@@ -781,20 +781,20 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
         wk->bgChars = PokedexDetail_LoadBG(FALSE, param->heapId, 7, 1, 1, 0, ARCID_POKEDEX_GRA, 2, 12, 36, 0);
         wk->backgroundMain = PokedexDetailBackground_Create(param->heapId, POKEDEX_DETAIL_PAGE_FORM - 1, 3, 1, 2);
         wk->backgroundSub = PokedexDetailBackground_Create(param->heapId, POKEDEX_DETAIL_PAGE_FORM - 1, 4, 2, 3);
-        PokedexDetailPalFade_ReadPalettes(wk->palFade);
-        PokedexDetailPalFade_SetHidden(wk->palFade);
+        PokedexDetailPaletteFade_ReadPalettes(wk->palFade);
+        PokedexDetailPaletteFade_SetHidden(wk->palFade);
         break;
     }
-    case FORM_SEQ_FADE_IN:
-        *seq = FORM_SEQ_WAIT_BLEND;
+    case FORM_SEQUENCE_FADE_IN:
+        *seq = FORM_SEQUENCE_WAIT_BLEND;
         PokedexDetailBlend_SetIn(0, wk->blendMain);
         PokedexDetailBlend_SetIn(1, wk->blendSub);
         PokedexDetailForm_SetActorsOpaque(param, wk, common);
         break;
-    case FORM_SEQ_WAIT_BLEND:
-        *seq = FORM_SEQ_START_PALFADE;
+    case FORM_SEQUENCE_WAIT_BLEND:
+        *seq = FORM_SEQUENCE_START_PALFADE;
         break;
-    case FORM_SEQ_START_PALFADE: {
+    case FORM_SEQUENCE_START_PALFADE: {
         BOOL ready = TRUE;
 
         if (MCSS_IsFading(wk->sprites[SPRITE_CUR_FRONT].mcss)) {
@@ -804,8 +804,8 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
             ready = FALSE;
         }
         if (ready) {
-            *seq = FORM_SEQ_WAIT_FADE_IN;
-            PokedexDetailPalFade_StartIn(wk->palFade);
+            *seq = FORM_SEQUENCE_WAIT_FADE_IN;
+            PokedexDetailPaletteFade_StartIn(wk->palFade);
             if (PokedexDetailTouchbar_GetState(touchbar) != POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
                 PokedexDetailTouchbar_SetType(touchbar, POKEDEX_DETAIL_TOUCHBAR_GENERAL, POKEDEX_DETAIL_PAGE_FORM - 1,
                                               PokedexDetailCommon_GetCount(common) > 1 ? TRUE : FALSE);
@@ -830,7 +830,7 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
         }
         break;
     }
-    case FORM_SEQ_WAIT_FADE_IN: {
+    case FORM_SEQUENCE_WAIT_FADE_IN: {
         BOOL ready = TRUE;
 
         if (MCSS_IsFading(wk->sprites[SPRITE_CUR_FRONT].mcss)) {
@@ -839,20 +839,20 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
         if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL && MCSS_IsFading(wk->sprites[SPRITE_NEXT_FRONT].mcss)) {
             ready = FALSE;
         }
-        if (!PokedexDetailPalFade_IsFading(wk->palFade) &&
+        if (!PokedexDetailPaletteFade_IsFading(wk->palFade) &&
             PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN && ready) {
             PokedexDetailTouchbar_Unlock(touchbar);
             PokedexDetailTouchbar_SetActive(touchbar, TRUE);
-            *seq = FORM_SEQ_MAIN;
+            *seq = FORM_SEQUENCE_MAIN;
         }
         break;
     }
-    case FORM_SEQ_MAIN:
+    case FORM_SEQUENCE_MAIN:
         if (wk->exit != FORM_EXIT_NONE) {
             u8 i;
 
-            *seq = FORM_SEQ_FADE_OUT_POKEMON;
+            *seq = FORM_SEQUENCE_FADE_OUT_POKEMON;
             for (i = 0; i < SPRITE_COUNT; i++) {
                 if (wk->sprites[i].mcss != NULL) {
                     MCSS_StartFade(wk->sprites[i].mcss, 0, 0, 0, 0);
@@ -862,7 +862,7 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
             PokedexDetailForm_CheckInput(param, wk, common);
         }
         break;
-    case FORM_SEQ_FADE_OUT_POKEMON: {
+    case FORM_SEQUENCE_FADE_OUT_POKEMON: {
         BOOL ready = TRUE;
         u8 i;
 
@@ -873,8 +873,8 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
             }
         }
         if (ready) {
-            *seq = FORM_SEQ_WAIT_FADE_OUT;
-            PokedexDetailPalFade_StartOut(wk->palFade);
+            *seq = FORM_SEQUENCE_WAIT_FADE_OUT;
+            PokedexDetailPaletteFade_StartOut(wk->palFade);
             PokedexDetailHeadbar_Disappear(headbar);
             if (wk->exit == FORM_EXIT_SCREEN) {
                 PokedexDetailTouchbar_Disappear(touchbar, 0);
@@ -887,7 +887,7 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
         }
         break;
     }
-    case FORM_SEQ_WAIT_FADE_OUT: {
+    case FORM_SEQUENCE_WAIT_FADE_OUT: {
         BOOL done = FALSE;
         BOOL ready = TRUE;
         u8 i;
@@ -898,7 +898,7 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
                 break;
             }
         }
-        if (!PokedexDetailPalFade_IsFading(wk->palFade) &&
+        if (!PokedexDetailPaletteFade_IsFading(wk->palFade) &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN && ready) {
             if (wk->exit == FORM_EXIT_SCREEN) {
                 if (PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
@@ -909,23 +909,23 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
             }
         }
         if (done) {
-            *seq = FORM_SEQ_FADE_OUT;
+            *seq = FORM_SEQUENCE_FADE_OUT;
         }
         break;
     }
-    case FORM_SEQ_FADE_OUT:
-        *seq = FORM_SEQ_EXIT;
+    case FORM_SEQUENCE_FADE_OUT:
+        *seq = FORM_SEQUENCE_EXIT;
         PokedexDetailForm_SetActorsBlended(param, wk, common);
         PokedexDetailBlend_SetOut(0, wk->blendMain);
         PokedexDetailBlend_SetOut(1, wk->blendSub);
         break;
-    case FORM_SEQ_EXIT: {
+    case FORM_SEQUENCE_EXIT: {
         u8 i;
 
         for (i = 0; i < SPRITE_COUNT; i++) {
             PokedexDetailForm_FreeSprite(&wk->sprites[i], wk->mcssSys);
         }
-        PokedexDetailForm_FreeMCSS(param, wk, common);
+        PokedexDetailForm_FreeMultiCellSprite(param, wk, common);
         PokedexDetailGraphic_Free3D(graphic);
         GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
         return TRUE;
@@ -941,7 +941,7 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
             PokedexDetailForm_UpdateSprite(&wk->sprites[i]);
         }
     }
-    if (*seq >= FORM_SEQ_START_PALFADE) {
+    if (*seq >= FORM_SEQUENCE_START_PALFADE) {
         PokedexDetailForm_UpdateButtons(param, wk, common);
         PokedexDetailForm_UpdateSelect(param, wk, common);
         PokedexDetailForm_CheckSlider(param, wk, common);
@@ -951,7 +951,7 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSys *sys, int *seq, void *pa
         PokedexDetailBackground_Update(wk->backgroundSub);
     }
     PokedexDetailBlend_Update(wk->blendMain, wk->blendSub);
-    PokedexDetailPalFade_Update(wk->palFade);
+    PokedexDetailPaletteFade_Update(wk->palFade);
     PokedexDetailForm_UpdateText(param, wk, common);
     return FALSE;
 }
@@ -962,7 +962,7 @@ static inline void PokedexDetailForm_AddNext(PokedexDetailFormWork *wk, u16 add)
     wk->next %= wk->count;
 }
 
-static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailForm_Command(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                       PokedexDetailCommon *common, int command) {
     PokedexDetailFormWork *wk = work;
 
@@ -975,44 +975,44 @@ static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void 
 
         // Input waits while the bar's icons play their animations
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CLOSE_TOUCH:
-        case POKEDEX_DETAIL_CMD_RETURN_TOUCH:
-        case POKEDEX_DETAIL_CMD_CUR_D_TOUCH:
-        case POKEDEX_DETAIL_CMD_CUR_U_TOUCH:
-        case POKEDEX_DETAIL_CMD_CHECK_TOUCH:
-        case POKEDEX_DETAIL_CMD_INFO_TOUCH:
-        case POKEDEX_DETAIL_CMD_MAP_TOUCH:
-        case POKEDEX_DETAIL_CMD_VOICE_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_R_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_L_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_D_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_U_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_BUTTON_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CLOSE_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_RETURN_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_D_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_U_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CHECK_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_INFO_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_MAP_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_VOICE_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_R_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_L_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_D_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_U_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_BUTTON_TOUCH:
             wk->inputEnabled = FALSE;
             break;
         }
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CLOSE:
-        case POKEDEX_DETAIL_CMD_RETURN:
-        case POKEDEX_DETAIL_CMD_CUR_D:
-        case POKEDEX_DETAIL_CMD_CUR_U:
-        case POKEDEX_DETAIL_CMD_CHECK:
-        case POKEDEX_DETAIL_CMD_INFO:
-        case POKEDEX_DETAIL_CMD_MAP:
-        case POKEDEX_DETAIL_CMD_VOICE:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_R:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_L:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_D:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_U:
-        case POKEDEX_DETAIL_CMD_FORM_BUTTON:
+        case POKEDEX_DETAIL_COMMAND_CLOSE:
+        case POKEDEX_DETAIL_COMMAND_RETURN:
+        case POKEDEX_DETAIL_COMMAND_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_CHECK:
+        case POKEDEX_DETAIL_COMMAND_INFO:
+        case POKEDEX_DETAIL_COMMAND_MAP:
+        case POKEDEX_DETAIL_COMMAND_VOICE:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_R:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_L:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_FORM_BUTTON:
             unlock = TRUE;
             wk->inputEnabled = TRUE;
             break;
         }
 
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CUR_D_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_D_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_D_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_D_TOUCH:
             if (wk->mode == FORM_MODE_SINGLE) {
                 u16 species = PokedexDetailCommon_GetSpecies(common);
 
@@ -1052,12 +1052,12 @@ static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void 
                 }
             }
             break;
-        case POKEDEX_DETAIL_CMD_CUR_U_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_U_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_U_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_U_TOUCH:
             if (wk->mode == FORM_MODE_SINGLE) {
                 u16 species = PokedexDetailCommon_GetSpecies(common);
 
-                PokedexDetailCommon_GoPrev(common);
+                PokedexDetailCommon_GoPrevious(common);
                 if (species != PokedexDetailCommon_GetSpecies(common)) {
                     PokedexDetailForm_ChangePokemon(param, wk, common);
                 }
@@ -1071,7 +1071,7 @@ static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void 
                 u16 species = PokedexDetailCommon_GetSpecies(common);
                 u16 newSpecies;
 
-                PokedexDetailCommon_GoPrev(common);
+                PokedexDetailCommon_GoPrevious(common);
                 newSpecies = PokedexDetailCommon_GetSpecies(common);
                 while (species != newSpecies) {
                     PokedexDetailForm_GatherEntries(param, common, entries, &count, &nameCount, &rareCount, &cur,
@@ -1079,7 +1079,7 @@ static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void 
                     if (count >= 2) {
                         break;
                     }
-                    PokedexDetailCommon_GoPrev(common);
+                    PokedexDetailCommon_GoPrevious(common);
                     newSpecies = PokedexDetailCommon_GetSpecies(common);
                 }
                 if (species != newSpecies) {
@@ -1092,7 +1092,7 @@ static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void 
                 }
             }
             break;
-        case POKEDEX_DETAIL_CMD_FORM_CUR_R_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_R_TOUCH:
             if (wk->count >= 3) {
                 PokedexDetailForm_AddNext(wk, 1);
                 if (wk->cur == wk->next) {
@@ -1103,7 +1103,7 @@ static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void 
                 wk->sliderActive = TRUE;
             }
             break;
-        case POKEDEX_DETAIL_CMD_FORM_CUR_L_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_L_TOUCH:
             if (wk->count >= 3) {
                 PokedexDetailForm_AddNext(wk, wk->count - 1);
                 if (wk->cur == wk->next) {
@@ -1114,7 +1114,7 @@ static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void 
                 wk->sliderActive = TRUE;
             }
             break;
-        case POKEDEX_DETAIL_CMD_FORM_BUTTON_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_BUTTON_TOUCH:
             if (wk->count >= 2) {
                 PokedexDetailForm_SetMode(param, wk, common, FORM_MODE_SELECT);
                 wk->selectPending = TRUE;
@@ -1129,42 +1129,42 @@ static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void 
         }
 
         switch (command) {
-        case POKEDEX_DETAIL_CMD_NONE:
+        case POKEDEX_DETAIL_COMMAND_NONE:
             break;
-        case POKEDEX_DETAIL_CMD_CLOSE:
-        case POKEDEX_DETAIL_CMD_RETURN:
+        case POKEDEX_DETAIL_COMMAND_CLOSE:
+        case POKEDEX_DETAIL_COMMAND_RETURN:
             wk->exit = FORM_EXIT_SCREEN;
             break;
-        case POKEDEX_DETAIL_CMD_INFO:
-        case POKEDEX_DETAIL_CMD_MAP:
-        case POKEDEX_DETAIL_CMD_VOICE:
+        case POKEDEX_DETAIL_COMMAND_INFO:
+        case POKEDEX_DETAIL_COMMAND_MAP:
+        case POKEDEX_DETAIL_COMMAND_VOICE:
             wk->exit = FORM_EXIT_PAGE;
             break;
-        case POKEDEX_DETAIL_CMD_CUR_D:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_D:
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_CUR_U:
-        case POKEDEX_DETAIL_CMD_FORM_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_U:
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_CHECK:
+        case POKEDEX_DETAIL_COMMAND_CHECK:
             GameData_SetKeyItemRegistration(PokedexDetailCommon_GetGameData(common), SHORTCUT_POKEDEX_FORM,
                                             PokedexDetailTouchbar_GetCheck(touchbar));
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_FORM_CUR_R:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_R:
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_FORM_CUR_L:
+        case POKEDEX_DETAIL_COMMAND_FORM_CUR_L:
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_FORM_RETURN:
+        case POKEDEX_DETAIL_COMMAND_FORM_RETURN:
             if (wk->mode == FORM_MODE_COMPARE) {
                 PokedexDetailForm_SetMode(param, wk, common, FORM_MODE_CLOSE);
             }
             break;
-        case POKEDEX_DETAIL_CMD_FORM_BUTTON:
+        case POKEDEX_DETAIL_COMMAND_FORM_BUTTON:
             if (wk->selectPending) {
                 wk->selectButtonDone = TRUE;
                 if (wk->selectMoved) {
@@ -1182,7 +1182,7 @@ static void PokedexDetailForm_Command(PokedexDetailProcSys *sys, int *seq, void 
     }
 }
 
-static void PokedexDetailForm_Draw(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailForm_Draw(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                    PokedexDetailCommon *common) {
     PokedexDetailFormWork *wk = work;
 
@@ -1194,14 +1194,14 @@ static void PokedexDetailForm_Draw(PokedexDetailProcSys *sys, int *seq, void *pa
 static void PokedexDetailForm_VBlank(TCB *tcb, void *data) {
     PokedexDetailFormWork *wk = data;
 
-    PokedexDetailPalFade_VBlank(wk->palFade);
+    PokedexDetailPaletteFade_VBlank(wk->palFade);
 }
 
 static void PokedexDetailForm_GetEntryText(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
                                            PokedexDetailCommon *common, StrBuf **name, StrBuf **color, BOOL *freeName,
                                            BOOL *freeColor, u16 index) {
-    StrBuf *nameStr = NULL;
-    StrBuf *colorStr = NULL;
+    StrBuf *nameString = NULL;
+    StrBuf *colorString = NULL;
     BOOL nameNew = FALSE;
     BOOL colorNew = FALSE;
     u16 species = PokedexDetailCommon_GetSpecies(common);
@@ -1209,11 +1209,11 @@ static void PokedexDetailForm_GetEntryText(PokedexDetailFormParam *param, Pokede
     switch (wk->entries[index].name) {
     case ENTRY_NAME_SPECIES: {
         WordSet *wordSet = GFL_WordSetSystemCreateDefault(param->heapId);
-        StrBuf *template = wk->strbufs[STRBUF_SPECIES];
+        StrBuf *template = wk->strbufs[STRING_BUFFER_SPECIES];
 
-        nameStr = GFL_StrBufCreate(64, param->heapId);
+        nameString = GFL_StrBufCreate(64, param->heapId);
         WordSet_LoadSpeciesName(wordSet, 0, species);
-        GFL_WordSetFormatStrbuf(wordSet, nameStr, template);
+        GFL_WordSetFormatStrbuf(wordSet, nameString, template);
         GFL_WordSetSystemFree(wordSet);
         nameNew = TRUE;
         break;
@@ -1221,10 +1221,10 @@ static void PokedexDetailForm_GetEntryText(PokedexDetailFormParam *param, Pokede
     case ENTRY_NAME_SEX:
         switch (wk->entries[index].value) {
         case GENDER_MALE:
-            nameStr = wk->strbufs[STRBUF_MALE];
+            nameString = wk->strbufs[STRING_BUFFER_MALE];
             break;
         case GENDER_FEMALE:
-            nameStr = wk->strbufs[STRBUF_FEMALE];
+            nameString = wk->strbufs[STRING_BUFFER_FEMALE];
             break;
         }
         break;
@@ -1238,7 +1238,7 @@ static void PokedexDetailForm_GetEntryText(PokedexDetailFormParam *param, Pokede
                 break;
             }
         }
-        nameStr = GFL_MsgDataLoadStrbufNew(wk->formMsgData, species);
+        nameString = GFL_MsgDataLoadStrbufNew(wk->formMessageData, species);
         nameNew = TRUE;
         break;
     }
@@ -1249,13 +1249,13 @@ static void PokedexDetailForm_GetEntryText(PokedexDetailFormParam *param, Pokede
     case ENTRY_COLOR_NORMAL:
         break;
     case ENTRY_COLOR_RARE:
-        colorStr = wk->strbufs[STRBUF_RARE];
+        colorString = wk->strbufs[STRING_BUFFER_RARE];
         colorNew = FALSE;
         break;
     }
 
-    *name = nameStr;
-    *color = colorStr;
+    *name = nameString;
+    *color = colorString;
     *freeName = nameNew;
     *freeColor = colorNew;
 }
@@ -1267,8 +1267,8 @@ static void PokedexDetailForm_CreateText(PokedexDetailFormParam *param, PokedexD
         { 2, 0, 1, 16, 4, 0, 1 },  { 2, 16, 1, 16, 4, 0, 1 },
     };
     u32 size;
-    StrBuf *strbuf2;
-    StrBuf *strbuf1;
+    StrBuf *stringBuffer2;
+    StrBuf *stringBuffer1;
     GFLBitmap *bitmap;
     u8 i;
 
@@ -1281,21 +1281,22 @@ static void PokedexDetailForm_CreateText(PokedexDetailFormParam *param, PokedexD
         BmpWin_FlushChar(wk->windows[i]);
     }
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, param->heapId);
-    wk->formMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL_FORM, param->heapId);
+    wk->formMessageData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL_FORM, param->heapId);
     wk->formNameTable = GFL_ArcSysReadHeapNewLZGetLen(ARCID_POKEDEX_DATA, 0, FALSE, param->heapId, &size);
 
     bitmap = BmpWin_GetBitmap(wk->windows[WINDOW_LABELS]);
-    strbuf1 = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexDetail_Text_FormsSeen);
-    PrintQueue_PrintColor(wk->printQueues[WINDOW_LABELS], bitmap, 0, 1, strbuf1, wk->font, PRINT_COLOR(15, 2, 0));
-    GFL_StrBufFree(strbuf1);
-    strbuf2 = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexDetail_Text_ShinySeen);
-    PrintQueue_PrintColor(wk->printQueues[WINDOW_LABELS], bitmap, 0, 17, strbuf2, wk->font, PRINT_COLOR(15, 2, 0));
-    GFL_StrBufFree(strbuf2);
+    stringBuffer1 = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexDetail_Text_FormsSeen);
+    PrintQueue_PrintColor(wk->printQueues[WINDOW_LABELS], bitmap, 0, 1, stringBuffer1, wk->font, PRINT_COLOR(15, 2, 0));
+    GFL_StrBufFree(stringBuffer1);
+    stringBuffer2 = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexDetail_Text_ShinySeen);
+    PrintQueue_PrintColor(wk->printQueues[WINDOW_LABELS], bitmap, 0, 17, stringBuffer2, wk->font,
+                          PRINT_COLOR(15, 2, 0));
+    GFL_StrBufFree(stringBuffer2);
     wk->flushPending[WINDOW_LABELS] = TRUE;
     PokedexDetailForm_FlushWindow(param, wk, common, WINDOW_LABELS);
 
-    for (i = 0; i < STRBUF_COUNT; i++) {
-        wk->strbufs[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, POKEDEX_DETAIL_FORM_STRBUF_MESSAGES[i]);
+    for (i = 0; i < STRING_BUFFER_COUNT; i++) {
+        wk->strbufs[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, POKEDEX_DETAIL_FORM_STRING_BUFFER_MESSAGES[i]);
     }
 }
 
@@ -1308,11 +1309,11 @@ static void PokedexDetailForm_FreeText(PokedexDetailFormParam *param, PokedexDet
         PrintQueue_Clear(wk->printQueues[i]);
         BmpWin_Free(wk->windows[i]);
     }
-    for (i = 0; i < STRBUF_COUNT; i++) {
+    for (i = 0; i < STRING_BUFFER_COUNT; i++) {
         GFL_StrBufFree(wk->strbufs[i]);
     }
     GFL_MsgDataFree(wk->msgData);
-    GFL_MsgDataFree(wk->formMsgData);
+    GFL_MsgDataFree(wk->formMessageData);
     GFL_HeapFree(wk->formNameTable);
 }
 
@@ -1384,7 +1385,7 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
 
         {
             WordSet *wordSet = GFL_WordSetSystemCreateDefault(param->heapId);
-            StrBuf *template = wk->strbufs[STRBUF_FORM_COUNT];
+            StrBuf *template = wk->strbufs[STRING_BUFFER_FORM_COUNT];
             StrBuf *stringBuffer = GFL_StrBufCreate(8, param->heapId);
 
             WordSetNumber(wordSet, 0, wk->nameCount, 2, 1, TRUE);
@@ -1396,7 +1397,7 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
         }
         {
             WordSet *wordSet = GFL_WordSetSystemCreateDefault(param->heapId);
-            StrBuf *template = wk->strbufs[STRBUF_RARE_COUNT];
+            StrBuf *template = wk->strbufs[STRING_BUFFER_RARE_COUNT];
             StrBuf *stringBuffer = GFL_StrBufCreate(8, param->heapId);
 
             WordSetNumber(wordSet, 0, wk->rareCount, 2, 1, TRUE);
@@ -1498,8 +1499,8 @@ static void PokedexDetailForm_ScrollNextBG(PokedexDetailFormParam *param, Pokede
     }
 }
 
-static void PokedexDetailForm_CreateMCSS(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
-                                         PokedexDetailCommon *common) {
+static void PokedexDetailForm_CreateMultiCellSprite(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
+                                                    PokedexDetailCommon *common) {
     wk->mcssSys = MCSSSys_Create(SPRITE_COUNT, param->heapId);
     MCSSSys_SetTexBase(wk->mcssSys, 0);
     MCSSSys_EnableOrtho(wk->mcssSys);
@@ -1510,16 +1511,16 @@ static void PokedexDetailForm_CreateMCSS(PokedexDetailFormParam *param, PokedexD
     MCSSSys_SetTCBManager(wk->mcssSys, wk->tcbMgr);
 }
 
-static void PokedexDetailForm_FreeMCSS(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
-                                       PokedexDetailCommon *common) {
+static void PokedexDetailForm_FreeMultiCellSprite(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
+                                                  PokedexDetailCommon *common) {
     MCSSSys_CloseArc(wk->mcssSys);
     MCSSSys_Free(wk->mcssSys);
     GFL_TCBMgrDelete(wk->tcbMgr);
     GFL_HeapFree(wk->tcbBuffer);
 }
 
-static MULTI_CELL_SPRITE *PokedexDetailForm_AddMCSS(MultiCellSpriteSystem *system, u32 species, u32 form, u32 sex,
-                                                    u32 rare, u32 egg, u32 back, u32 personality) {
+static MULTI_CELL_SPRITE *PokedexDetailForm_AddMultiCellSprite(MultiCellSpriteSystem *system, u32 species, u32 form,
+                                                               u32 sex, u32 rare, u32 egg, u32 back, u32 personality) {
     VecFx32 scale = { FX32_ONE * 16, FX32_ONE * 16, FX32_ONE };
     MCSSLoadInfo info;
     MULTI_CELL_SPRITE *mcss;
@@ -1536,7 +1537,7 @@ static MULTI_CELL_SPRITE *PokedexDetailForm_AddMCSS(MultiCellSpriteSystem *syste
     return mcss;
 }
 
-static void PokedexDetailForm_RemoveMCSS(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss) {
+static void PokedexDetailForm_RemoveMultiCellSprite(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss) {
     MCSS_Hide(mcss);
     MCSSSys_Remove(system, mcss);
 }
@@ -1551,7 +1552,7 @@ static void PokedexDetailForm_SetShadow(MULTI_CELL_SPRITE *mcss) {
     MCSS_SetPositionOffset(mcss, &offset);
 }
 
-static void PokedexDetailForm_GetBesidePos(MULTI_CELL_SPRITE *mcss, VecFx32 *pos) {
+static void PokedexDetailForm_GetBesidePosition(MULTI_CELL_SPRITE *mcss, VecFx32 *pos) {
     VecFx32 cur;
 
     MCSS_GetPosition(mcss, &cur);
@@ -1562,7 +1563,7 @@ static void PokedexDetailForm_GetBesidePos(MULTI_CELL_SPRITE *mcss, VecFx32 *pos
 
 static void PokedexDetailForm_CreateSprite(Sprite *sprite, HeapID heapId, MultiCellSpriteSystem *system, u32 species,
                                            u32 form, u32 sex, u32 rare, u32 egg, u32 back, u32 personality) {
-    sprite->mcss = PokedexDetailForm_AddMCSS(system, species, form, sex, rare, egg, back, personality);
+    sprite->mcss = PokedexDetailForm_AddMultiCellSprite(system, species, form, sex, rare, egg, back, personality);
     sprite->anim = GFL_HeapAllocate(heapId, sizeof(SpriteAnim), TRUE, "zukan_detail_form.c", 2737);
     NNS_G2dSetAnimCtrlCallBackFunctor(&MCSS_GetMultiCellAnimation(sprite->mcss)->animCtrl,
                                       NNS_G2D_ANMCALLBACKTYPE_LAST_FRM, (u32)sprite->anim,
@@ -1572,7 +1573,7 @@ static void PokedexDetailForm_CreateSprite(Sprite *sprite, HeapID heapId, MultiC
 
 static void PokedexDetailForm_FreeSprite(Sprite *sprite, MultiCellSpriteSystem *system) {
     if (sprite->mcss != NULL) {
-        PokedexDetailForm_RemoveMCSS(system, sprite->mcss);
+        PokedexDetailForm_RemoveMultiCellSprite(system, sprite->mcss);
     }
     sprite->mcss = NULL;
     if (sprite->anim != NULL) {
@@ -1830,7 +1831,7 @@ static void PokedexDetailForm_CreateSprites(PokedexDetailFormParam *param, Poked
     if (frontSprite != SPRITE_NONE) {
         PokedexDetailForm_CreateSprite(&wk->sprites[frontSprite], param->heapId, wk->mcssSys, species, form, sex, rare,
                                        0, 0, personality);
-        PokedexDetailForm_GetPlacePos(&wk->sprites[frontSprite], place, &pos);
+        PokedexDetailForm_GetPlacePosition(&wk->sprites[frontSprite], place, &pos);
         MCSS_SetPosition(wk->sprites[frontSprite].mcss, &pos);
         if (!wk->front) {
             MCSS_Hide(wk->sprites[frontSprite].mcss);
@@ -1839,7 +1840,7 @@ static void PokedexDetailForm_CreateSprites(PokedexDetailFormParam *param, Poked
     if (backSprite != SPRITE_NONE) {
         PokedexDetailForm_CreateSprite(&wk->sprites[backSprite], param->heapId, wk->mcssSys, species, form, sex, rare,
                                        0, 1, personality);
-        PokedexDetailForm_GetPlacePos(&wk->sprites[backSprite], place, &pos);
+        PokedexDetailForm_GetPlacePosition(&wk->sprites[backSprite], place, &pos);
         MCSS_SetPosition(wk->sprites[backSprite].mcss, &pos);
         if (wk->front) {
             MCSS_Hide(wk->sprites[backSprite].mcss);
@@ -1941,13 +1942,13 @@ static void PokedexDetailForm_LoadTurnedSprites(PokedexDetailFormParam *param, P
     if (frontSprite != SPRITE_NONE) {
         PokedexDetailForm_InitSpriteAnim(wk->sprites[SPRITE_CUR_FRONT].anim, SPRITE_CUR_FRONT, wk);
     } else if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
-        PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_FRONT], place, &pos);
+        PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_FRONT], place, &pos);
         MCSS_SetPosition(wk->sprites[SPRITE_CUR_FRONT].mcss, &pos);
     }
     if (backSprite != SPRITE_NONE) {
         PokedexDetailForm_InitSpriteAnim(wk->sprites[SPRITE_CUR_BACK].anim, SPRITE_CUR_BACK, wk);
     } else if (wk->sprites[SPRITE_CUR_BACK].mcss != NULL) {
-        PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_BACK], place, &pos);
+        PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_BACK], place, &pos);
         MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &pos);
     }
     if (PokedexDetailForm_IsComparing(wk)) {
@@ -1963,13 +1964,13 @@ static void PokedexDetailForm_LoadTurnedSprites(PokedexDetailFormParam *param, P
         if (frontSprite != SPRITE_NONE) {
             PokedexDetailForm_InitSpriteAnim(wk->sprites[SPRITE_NEXT_FRONT].anim, SPRITE_NEXT_FRONT, wk);
         } else if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL) {
-            PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_RIGHT, &pos);
+            PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_RIGHT, &pos);
             MCSS_SetPosition(wk->sprites[SPRITE_NEXT_FRONT].mcss, &pos);
         }
         if (backSprite != SPRITE_NONE) {
             PokedexDetailForm_InitSpriteAnim(wk->sprites[SPRITE_NEXT_BACK].anim, SPRITE_NEXT_BACK, wk);
         } else if (wk->sprites[SPRITE_NEXT_BACK].mcss != NULL) {
-            PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_BACK], PLACE_RIGHT, &pos);
+            PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_BACK], PLACE_RIGHT, &pos);
             MCSS_SetPosition(wk->sprites[SPRITE_NEXT_BACK].mcss, &pos);
         }
     }
@@ -2004,13 +2005,13 @@ static void PokedexDetailForm_LoadAllSprites(PokedexDetailFormParam *param, Poke
     if (frontSprite != SPRITE_NONE) {
         PokedexDetailForm_InitSpriteAnim(wk->sprites[SPRITE_CUR_FRONT].anim, SPRITE_CUR_FRONT, wk);
     } else {
-        PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_FRONT], place, &pos);
+        PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_FRONT], place, &pos);
         MCSS_SetPosition(wk->sprites[SPRITE_CUR_FRONT].mcss, &pos);
     }
     if (backSprite != SPRITE_NONE) {
         PokedexDetailForm_InitSpriteAnim(wk->sprites[SPRITE_CUR_BACK].anim, SPRITE_CUR_BACK, wk);
     } else {
-        PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_BACK], place, &pos);
+        PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_BACK], place, &pos);
         MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &pos);
     }
     frontSprite = SPRITE_NEXT_FRONT;
@@ -2025,13 +2026,13 @@ static void PokedexDetailForm_LoadAllSprites(PokedexDetailFormParam *param, Poke
     if (frontSprite != SPRITE_NONE) {
         PokedexDetailForm_InitSpriteAnim(wk->sprites[SPRITE_NEXT_FRONT].anim, SPRITE_NEXT_FRONT, wk);
     } else {
-        PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_RIGHT, &pos);
+        PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_RIGHT, &pos);
         MCSS_SetPosition(wk->sprites[SPRITE_NEXT_FRONT].mcss, &pos);
     }
     if (backSprite != SPRITE_NONE) {
         PokedexDetailForm_InitSpriteAnim(wk->sprites[SPRITE_NEXT_BACK].anim, SPRITE_NEXT_BACK, wk);
     } else {
-        PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_BACK], PLACE_RIGHT, &pos);
+        PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_BACK], PLACE_RIGHT, &pos);
         MCSS_SetPosition(wk->sprites[SPRITE_NEXT_BACK].mcss, &pos);
     }
     MCSSSys_SetTCBManager(wk->mcssSys, wk->tcbMgr);
@@ -2184,7 +2185,7 @@ static void PokedexDetailForm_SetMode(PokedexDetailFormParam *param, PokedexDeta
             }
             break;
         case FORM_MODE_OPEN:
-            wk->curInPlace = FALSE;
+            wk->currentInPlace = FALSE;
             wk->nextInPlace = FALSE;
             if (wk->count >= 2) {
                 wk->slideFromRight = TRUE;
@@ -2210,19 +2211,19 @@ static void PokedexDetailForm_SetMode(PokedexDetailFormParam *param, PokedexDeta
             changed = TRUE;
             if (wk->count >= 2) {
                 if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_FRONT], PLACE_LEFT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_FRONT], PLACE_LEFT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_FRONT].mcss, &pos);
                 }
                 if (wk->sprites[SPRITE_CUR_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_BACK], PLACE_LEFT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_BACK], PLACE_LEFT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &pos);
                 }
                 if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_RIGHT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_RIGHT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_FRONT].mcss, &pos);
                 }
                 if (wk->sprites[SPRITE_NEXT_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_BACK], PLACE_RIGHT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_BACK], PLACE_RIGHT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_BACK].mcss, &pos);
                 }
             }
@@ -2245,7 +2246,7 @@ static void PokedexDetailForm_SetMode(PokedexDetailFormParam *param, PokedexDeta
             }
             break;
         case FORM_MODE_CLOSE:
-            wk->curInPlace = FALSE;
+            wk->currentInPlace = FALSE;
             wk->nextInPlace = FALSE;
             break;
         }
@@ -2271,20 +2272,21 @@ static void PokedexDetailForm_SetMode(PokedexDetailFormParam *param, PokedexDeta
             changed = TRUE;
             if (wk->count >= 2) {
                 if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_FRONT], PLACE_SINGLE, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_FRONT], PLACE_SINGLE, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_FRONT].mcss, &pos);
                 }
                 if (wk->sprites[SPRITE_CUR_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_BACK], PLACE_SINGLE, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_BACK], PLACE_SINGLE, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &pos);
                 }
-                PokedexDetailForm_GetBesidePos(wk->sprites[wk->front ? SPRITE_CUR_FRONT : SPRITE_CUR_BACK].mcss, &pos);
+                PokedexDetailForm_GetBesidePosition(wk->sprites[wk->front ? SPRITE_CUR_FRONT : SPRITE_CUR_BACK].mcss,
+                                                    &pos);
                 if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_RIGHT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_RIGHT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_FRONT].mcss, &pos);
                 }
                 if (wk->sprites[SPRITE_NEXT_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_BACK], PLACE_RIGHT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_BACK], PLACE_RIGHT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_BACK].mcss, &pos);
                 }
             }
@@ -2319,21 +2321,21 @@ static void PokedexDetailForm_CreateActors(PokedexDetailFormParam *param, Pokede
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, param->heapId);
     u8 i;
 
-    wk->resources[POKEDEX_DETAIL_FORM_RES_MAIN_PALETTE] =
+    wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_MAIN_PALETTE] =
         ClActSys_LoadPlttRange(arc, 3, CLACT_VRAM_MAIN, 0, 0, 3, param->heapId);
-    wk->resources[POKEDEX_DETAIL_FORM_RES_MAIN_CHARS] =
+    wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CHARS] =
         ClActSys_LoadChars(arc, 13, FALSE, CLACT_VRAM_MAIN, param->heapId);
-    wk->resources[POKEDEX_DETAIL_FORM_RES_MAIN_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 28, 45, param->heapId);
-    wk->resources[POKEDEX_DETAIL_FORM_RES_COLOR_PALETTE] =
+    wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 28, 45, param->heapId);
+    wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_COLOR_PALETTE] =
         ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_MAIN, 0x60, 0, 1, param->heapId);
-    wk->resources[POKEDEX_DETAIL_FORM_RES_COLOR_CHARS] =
+    wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_COLOR_CHARS] =
         ClActSys_LoadChars(arc, 10, FALSE, CLACT_VRAM_MAIN, param->heapId);
-    wk->resources[POKEDEX_DETAIL_FORM_RES_COLOR_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 27, 44, param->heapId);
-    wk->resources[POKEDEX_DETAIL_FORM_RES_ARROW_PALETTE] =
+    wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_COLOR_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 27, 44, param->heapId);
+    wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_ARROW_PALETTE] =
         ClActSys_LoadPlttRange(arc, 6, CLACT_VRAM_MAIN, 0x80, 0, 2, param->heapId);
-    wk->resources[POKEDEX_DETAIL_FORM_RES_ARROW_CHARS] =
+    wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CHARS] =
         ClActSys_LoadChars(arc, 16, FALSE, CLACT_VRAM_MAIN, param->heapId);
-    wk->resources[POKEDEX_DETAIL_FORM_RES_ARROW_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 30, 47, param->heapId);
+    wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 30, 47, param->heapId);
     GFL_ArcToolFree(arc);
 
     for (i = 0; i < ACTOR_COUNT; i++) {
@@ -2356,9 +2358,9 @@ static void PokedexDetailForm_CreateActors(PokedexDetailFormParam *param, Pokede
 
     wk->buttons[BUTTON_TURN].x = 64;
     wk->buttons[BUTTON_TURN].y = 152;
-    wk->buttons[BUTTON_TURN].chars = POKEDEX_DETAIL_FORM_RES_MAIN_CHARS;
-    wk->buttons[BUTTON_TURN].palette = POKEDEX_DETAIL_FORM_RES_MAIN_PALETTE;
-    wk->buttons[BUTTON_TURN].cellAnims = POKEDEX_DETAIL_FORM_RES_MAIN_CELL_ANIMS;
+    wk->buttons[BUTTON_TURN].chars = POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CHARS;
+    wk->buttons[BUTTON_TURN].palette = POKEDEX_DETAIL_FORM_RESOURCE_MAIN_PALETTE;
+    wk->buttons[BUTTON_TURN].cellAnims = POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CELL_ANIMS;
     wk->buttons[BUTTON_TURN].rectX = 64;
     wk->buttons[BUTTON_TURN].rectY = 152;
     wk->buttons[BUTTON_TURN].rectWidth = 64;
@@ -2372,9 +2374,9 @@ static void PokedexDetailForm_CreateActors(PokedexDetailFormParam *param, Pokede
 
     wk->buttons[BUTTON_PLAY].x = 128;
     wk->buttons[BUTTON_PLAY].y = 152;
-    wk->buttons[BUTTON_PLAY].chars = POKEDEX_DETAIL_FORM_RES_MAIN_CHARS;
-    wk->buttons[BUTTON_PLAY].palette = POKEDEX_DETAIL_FORM_RES_MAIN_PALETTE;
-    wk->buttons[BUTTON_PLAY].cellAnims = POKEDEX_DETAIL_FORM_RES_MAIN_CELL_ANIMS;
+    wk->buttons[BUTTON_PLAY].chars = POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CHARS;
+    wk->buttons[BUTTON_PLAY].palette = POKEDEX_DETAIL_FORM_RESOURCE_MAIN_PALETTE;
+    wk->buttons[BUTTON_PLAY].cellAnims = POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CELL_ANIMS;
     wk->buttons[BUTTON_PLAY].rectX = 128;
     wk->buttons[BUTTON_PLAY].rectY = 152;
     wk->buttons[BUTTON_PLAY].rectWidth = 64;
@@ -2388,9 +2390,9 @@ static void PokedexDetailForm_CreateActors(PokedexDetailFormParam *param, Pokede
 
     wk->buttons[BUTTON_ARROW_L].x = 128;
     wk->buttons[BUTTON_ARROW_L].y = 96;
-    wk->buttons[BUTTON_ARROW_L].chars = POKEDEX_DETAIL_FORM_RES_ARROW_CHARS;
-    wk->buttons[BUTTON_ARROW_L].palette = POKEDEX_DETAIL_FORM_RES_ARROW_PALETTE;
-    wk->buttons[BUTTON_ARROW_L].cellAnims = POKEDEX_DETAIL_FORM_RES_ARROW_CELL_ANIMS;
+    wk->buttons[BUTTON_ARROW_L].chars = POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CHARS;
+    wk->buttons[BUTTON_ARROW_L].palette = POKEDEX_DETAIL_FORM_RESOURCE_ARROW_PALETTE;
+    wk->buttons[BUTTON_ARROW_L].cellAnims = POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CELL_ANIMS;
     wk->buttons[BUTTON_ARROW_L].rectX = 0;
     wk->buttons[BUTTON_ARROW_L].rectY = 0;
     wk->buttons[BUTTON_ARROW_L].rectWidth = 24;
@@ -2404,9 +2406,9 @@ static void PokedexDetailForm_CreateActors(PokedexDetailFormParam *param, Pokede
 
     wk->buttons[BUTTON_ARROW_R].x = 228;
     wk->buttons[BUTTON_ARROW_R].y = 96;
-    wk->buttons[BUTTON_ARROW_R].chars = POKEDEX_DETAIL_FORM_RES_ARROW_CHARS;
-    wk->buttons[BUTTON_ARROW_R].palette = POKEDEX_DETAIL_FORM_RES_ARROW_PALETTE;
-    wk->buttons[BUTTON_ARROW_R].cellAnims = POKEDEX_DETAIL_FORM_RES_ARROW_CELL_ANIMS;
+    wk->buttons[BUTTON_ARROW_R].chars = POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CHARS;
+    wk->buttons[BUTTON_ARROW_R].palette = POKEDEX_DETAIL_FORM_RESOURCE_ARROW_PALETTE;
+    wk->buttons[BUTTON_ARROW_R].cellAnims = POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CELL_ANIMS;
     wk->buttons[BUTTON_ARROW_R].rectX = 232;
     wk->buttons[BUTTON_ARROW_R].rectY = 0;
     wk->buttons[BUTTON_ARROW_R].rectWidth = 24;
@@ -2446,15 +2448,15 @@ static void PokedexDetailForm_FreeActors(PokedexDetailFormParam *param, PokedexD
     for (i = 0; i < ACTOR_COUNT; i++) {
         ClActor_Delete(wk->actors[i]);
     }
-    ClActSys_FreePltt(wk->resources[POKEDEX_DETAIL_FORM_RES_MAIN_PALETTE]);
-    ClActSys_FreeChars(wk->resources[POKEDEX_DETAIL_FORM_RES_MAIN_CHARS]);
-    ClActSys_FreeCellAnims(wk->resources[POKEDEX_DETAIL_FORM_RES_MAIN_CELL_ANIMS]);
-    ClActSys_FreePltt(wk->resources[POKEDEX_DETAIL_FORM_RES_COLOR_PALETTE]);
-    ClActSys_FreeChars(wk->resources[POKEDEX_DETAIL_FORM_RES_COLOR_CHARS]);
-    ClActSys_FreeCellAnims(wk->resources[POKEDEX_DETAIL_FORM_RES_COLOR_CELL_ANIMS]);
-    ClActSys_FreePltt(wk->resources[POKEDEX_DETAIL_FORM_RES_ARROW_PALETTE]);
-    ClActSys_FreeChars(wk->resources[POKEDEX_DETAIL_FORM_RES_ARROW_CHARS]);
-    ClActSys_FreeCellAnims(wk->resources[POKEDEX_DETAIL_FORM_RES_ARROW_CELL_ANIMS]);
+    ClActSys_FreePltt(wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_MAIN_PALETTE]);
+    ClActSys_FreeChars(wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CHARS]);
+    ClActSys_FreeCellAnims(wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_MAIN_CELL_ANIMS]);
+    ClActSys_FreePltt(wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_COLOR_PALETTE]);
+    ClActSys_FreeChars(wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_COLOR_CHARS]);
+    ClActSys_FreeCellAnims(wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_COLOR_CELL_ANIMS]);
+    ClActSys_FreePltt(wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_ARROW_PALETTE]);
+    ClActSys_FreeChars(wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CHARS]);
+    ClActSys_FreeCellAnims(wk->resources[POKEDEX_DETAIL_FORM_RESOURCE_ARROW_CELL_ANIMS]);
 }
 
 // The button pushed with its key or touched, which starts its animation
@@ -2651,7 +2653,7 @@ static void PokedexDetailForm_UpdateSlider(PokedexDetailFormParam *param, Pokede
         ClActorPos pos;
 
         PokedexDetailForm_GetSliderSpan(
-            wk->count - 1, PokedexDetailForm_GetSliderPos(param, wk, common, wk->cur, wk->next), NULL, &x, NULL);
+            wk->count - 1, PokedexDetailForm_GetSliderPosition(param, wk, common, wk->cur, wk->next), NULL, &x, NULL);
         pos.x = x;
         pos.y = SLIDER_KNOB_Y;
         ClActor_SetSurfacePos(wk->actors[ACTOR_SLIDER_KNOB], &pos, CLACT_SURFACE_MAIN);
@@ -2729,7 +2731,7 @@ static BOOL PokedexDetailForm_SnapSlider(PokedexDetailFormParam *param, PokedexD
         ClActorPos pos;
 
         PokedexDetailForm_GetSliderSpan(
-            wk->count - 1, PokedexDetailForm_GetSliderPos(param, wk, common, wk->cur, wk->next), NULL, &x, NULL);
+            wk->count - 1, PokedexDetailForm_GetSliderPosition(param, wk, common, wk->cur, wk->next), NULL, &x, NULL);
         pos.x = x;
         pos.y = SLIDER_KNOB_Y;
         ClActor_SetSurfacePos(wk->actors[ACTOR_SLIDER_KNOB], &pos, CLACT_SURFACE_MAIN);
@@ -2786,8 +2788,8 @@ static u16 PokedexDetailForm_GetSliderIndex(u16 count, u8 x) {
 }
 
 // The second entry's place on the slider, which skips the entry in front
-static u16 PokedexDetailForm_GetSliderPos(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
-                                          PokedexDetailCommon *common, u16 cur, u16 next) {
+static u16 PokedexDetailForm_GetSliderPosition(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
+                                               PokedexDetailCommon *common, u16 cur, u16 next) {
     u16 pos = 0;
     u16 i;
 
@@ -2835,21 +2837,21 @@ static void PokedexDetailForm_UpdateSelect(PokedexDetailFormParam *param, Pokede
                 VecFx32 pos;
 
                 if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_LEFT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_FRONT], PLACE_LEFT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_FRONT].mcss, &pos);
                 }
                 if (wk->sprites[SPRITE_NEXT_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_NEXT_BACK], PLACE_LEFT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_NEXT_BACK], PLACE_LEFT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_BACK].mcss, &pos);
                 }
-                PokedexDetailForm_GetBesidePos(wk->sprites[wk->front ? SPRITE_NEXT_FRONT : SPRITE_NEXT_BACK].mcss,
-                                               &pos);
+                PokedexDetailForm_GetBesidePosition(wk->sprites[wk->front ? SPRITE_NEXT_FRONT : SPRITE_NEXT_BACK].mcss,
+                                                    &pos);
                 if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_FRONT], PLACE_RIGHT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_FRONT], PLACE_RIGHT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_FRONT].mcss, &pos);
                 }
                 if (wk->sprites[SPRITE_CUR_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_BACK], PLACE_RIGHT, &pos);
+                    PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_BACK], PLACE_RIGHT, &pos);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &pos);
                 }
                 PokedexDetailForm_SwapCurNext(param, wk, common);
@@ -2871,16 +2873,16 @@ static void PokedexDetailForm_UpdateSelect(PokedexDetailFormParam *param, Pokede
             }
         } else {
             f32 sin = (f32)FX_SinIdx(wk->selectTime) / FX32_ONE;
-            PokedexDetailFormPos from;
-            PokedexDetailFormPos to;
+            PokedexDetailFormPosition from;
+            PokedexDetailFormPosition to;
             VecFx32 pos;
 
             if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
                 f32 x;
                 f32 y;
 
-                PokedexDetailForm_GetSpritePosF32(&wk->sprites[SPRITE_CUR_FRONT], POS_LEFT, &from);
-                PokedexDetailForm_GetSpritePosF32(&wk->sprites[SPRITE_CUR_FRONT], POS_RIGHT, &to);
+                PokedexDetailForm_GetSpritePositionF32(&wk->sprites[SPRITE_CUR_FRONT], POSITION_LEFT, &from);
+                PokedexDetailForm_GetSpritePositionF32(&wk->sprites[SPRITE_CUR_FRONT], POSITION_RIGHT, &to);
                 x = from.x + (f32)wk->selectTime * (to.x - from.x) / SELECT_TIME;
                 y = from.y + 16.0f * sin;
                 pos.x = FX32_CONST(x);
@@ -2892,8 +2894,8 @@ static void PokedexDetailForm_UpdateSelect(PokedexDetailFormParam *param, Pokede
                 f32 x;
                 f32 y;
 
-                PokedexDetailForm_GetSpritePosF32(&wk->sprites[SPRITE_CUR_BACK], POS_LEFT, &from);
-                PokedexDetailForm_GetSpritePosF32(&wk->sprites[SPRITE_CUR_BACK], POS_RIGHT, &to);
+                PokedexDetailForm_GetSpritePositionF32(&wk->sprites[SPRITE_CUR_BACK], POSITION_LEFT, &from);
+                PokedexDetailForm_GetSpritePositionF32(&wk->sprites[SPRITE_CUR_BACK], POSITION_RIGHT, &to);
                 x = from.x + (f32)wk->selectTime * (to.x - from.x) / SELECT_TIME;
                 y = from.y + 16.0f * sin;
                 pos.x = FX32_CONST(x);
@@ -2902,16 +2904,16 @@ static void PokedexDetailForm_UpdateSelect(PokedexDetailFormParam *param, Pokede
                 MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &pos);
             }
             {
-                PokedexDetailFormPos nextTo;
-                PokedexDetailFormPos nextFrom;
+                PokedexDetailFormPosition nextTo;
+                PokedexDetailFormPosition nextFrom;
                 VecFx32 nextPos;
 
                 if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL) {
                     f32 x;
                     f32 y;
 
-                    PokedexDetailForm_GetSpritePosF32(&wk->sprites[SPRITE_NEXT_FRONT], POS_LEFT, &nextTo);
-                    PokedexDetailForm_GetSpritePosF32(&wk->sprites[SPRITE_NEXT_FRONT], POS_RIGHT, &nextFrom);
+                    PokedexDetailForm_GetSpritePositionF32(&wk->sprites[SPRITE_NEXT_FRONT], POSITION_LEFT, &nextTo);
+                    PokedexDetailForm_GetSpritePositionF32(&wk->sprites[SPRITE_NEXT_FRONT], POSITION_RIGHT, &nextFrom);
                     x = nextFrom.x + (f32)wk->selectTime * (nextTo.x - nextFrom.x) / SELECT_TIME;
                     y = nextFrom.y + -16.0f * sin;
                     nextPos.x = FX32_CONST(x);
@@ -2923,8 +2925,8 @@ static void PokedexDetailForm_UpdateSelect(PokedexDetailFormParam *param, Pokede
                     f32 x;
                     f32 y;
 
-                    PokedexDetailForm_GetSpritePosF32(&wk->sprites[SPRITE_NEXT_BACK], POS_LEFT, &nextTo);
-                    PokedexDetailForm_GetSpritePosF32(&wk->sprites[SPRITE_NEXT_BACK], POS_RIGHT, &nextFrom);
+                    PokedexDetailForm_GetSpritePositionF32(&wk->sprites[SPRITE_NEXT_BACK], POSITION_LEFT, &nextTo);
+                    PokedexDetailForm_GetSpritePositionF32(&wk->sprites[SPRITE_NEXT_BACK], POSITION_RIGHT, &nextFrom);
                     x = nextFrom.x + (f32)wk->selectTime * (nextTo.x - nextFrom.x) / SELECT_TIME;
                     y = nextFrom.y + -16.0f * sin;
                     nextPos.x = FX32_CONST(x);
@@ -2981,11 +2983,11 @@ static void PokedexDetailForm_PlaceNext(PokedexDetailFormParam *param, PokedexDe
         pos.y = FX32_CONST(-13.9);
         pos.z = 0;
         if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL) {
-            PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_NEXT_FRONT], POS_LEFT_OUT, &pos);
+            PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_NEXT_FRONT], POSITION_LEFT_OUT, &pos);
             MCSS_SetPosition(wk->sprites[SPRITE_NEXT_FRONT].mcss, &pos);
         }
         if (wk->sprites[SPRITE_NEXT_BACK].mcss != NULL) {
-            PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_NEXT_BACK], POS_LEFT_OUT, &pos);
+            PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_NEXT_BACK], POSITION_LEFT_OUT, &pos);
             MCSS_SetPosition(wk->sprites[SPRITE_NEXT_BACK].mcss, &pos);
         }
     } else {
@@ -2993,11 +2995,11 @@ static void PokedexDetailForm_PlaceNext(PokedexDetailFormParam *param, PokedexDe
         pos.y = FX32_CONST(-13.9);
         pos.z = 0;
         if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL) {
-            PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_NEXT_FRONT], POS_RIGHT_OUT, &pos);
+            PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_NEXT_FRONT], POSITION_RIGHT_OUT, &pos);
             MCSS_SetPosition(wk->sprites[SPRITE_NEXT_FRONT].mcss, &pos);
         }
         if (wk->sprites[SPRITE_NEXT_BACK].mcss != NULL) {
-            PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_NEXT_BACK], POS_RIGHT_OUT, &pos);
+            PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_NEXT_BACK], POSITION_RIGHT_OUT, &pos);
             MCSS_SetPosition(wk->sprites[SPRITE_NEXT_BACK].mcss, &pos);
         }
     }
@@ -3008,13 +3010,13 @@ static void PokedexDetailForm_UpdateSlide(PokedexDetailFormParam *param, Pokedex
                                           PokedexDetailCommon *common) {
     if (wk->slide == FORM_SLIDE_MOVING) {
         VecFx32 pos;
-        PokedexDetailFormPos target;
+        PokedexDetailFormPosition target;
         BOOL done = FALSE;
         int sprite = wk->front ? SPRITE_NEXT_FRONT : SPRITE_NEXT_BACK;
         f32 targetX;
         f32 x;
 
-        PokedexDetailForm_GetSpritePosF32(&wk->sprites[sprite], POS_CENTER, &target);
+        PokedexDetailForm_GetSpritePositionF32(&wk->sprites[sprite], POSITION_CENTER, &target);
         targetX = target.x;
         MCSS_GetPosition(wk->sprites[sprite].mcss, &pos);
         x = (f32)pos.x / FX32_ONE;
@@ -3079,13 +3081,13 @@ static void PokedexDetailForm_UpdateSlide(PokedexDetailFormParam *param, Pokedex
         if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
             VecFx32 pos;
 
-            PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_FRONT], PLACE_SINGLE, &pos);
+            PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_FRONT], PLACE_SINGLE, &pos);
             MCSS_SetPosition(wk->sprites[SPRITE_CUR_FRONT].mcss, &pos);
         }
         if (wk->sprites[SPRITE_CUR_BACK].mcss != NULL) {
             VecFx32 pos;
 
-            PokedexDetailForm_GetPlacePos(&wk->sprites[SPRITE_CUR_BACK], PLACE_SINGLE, &pos);
+            PokedexDetailForm_GetPlacePosition(&wk->sprites[SPRITE_CUR_BACK], PLACE_SINGLE, &pos);
             MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &pos);
         }
         wk->slideFromRight = TRUE;
@@ -3107,19 +3109,19 @@ static void PokedexDetailForm_UpdateOpenClose(PokedexDetailFormParam *param, Pok
     } else if (wk->mode == FORM_MODE_OPEN) {
         VecFx32 pos;
 
-        if (!wk->curInPlace) {
+        if (!wk->currentInPlace) {
             int sprite = wk->front ? SPRITE_CUR_FRONT : SPRITE_CUR_BACK;
-            PokedexDetailFormPos target;
+            PokedexDetailFormPosition target;
             f32 targetX;
             f32 x;
 
-            PokedexDetailForm_GetSpritePosF32(&wk->sprites[sprite], POS_LEFT, &target);
+            PokedexDetailForm_GetSpritePositionF32(&wk->sprites[sprite], POSITION_LEFT, &target);
             targetX = target.x;
             MCSS_GetPosition(wk->sprites[sprite].mcss, &pos);
             x = (f32)pos.x / FX32_ONE - 0.5f;
             if (x <= targetX) {
                 x = targetX;
-                wk->curInPlace = TRUE;
+                wk->currentInPlace = TRUE;
             }
             pos.x = FX32_CONST(x);
             if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
@@ -3128,26 +3130,26 @@ static void PokedexDetailForm_UpdateOpenClose(PokedexDetailFormParam *param, Pok
             if (wk->sprites[SPRITE_CUR_BACK].mcss != NULL) {
                 MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &pos);
             }
-            if (wk->curInPlace) {
+            if (wk->currentInPlace) {
                 VecFx32 place;
 
                 if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_CUR_FRONT], POS_LEFT, &place);
+                    PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_CUR_FRONT], POSITION_LEFT, &place);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_FRONT].mcss, &place);
                 }
                 if (wk->sprites[SPRITE_CUR_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_CUR_BACK], POS_LEFT, &place);
+                    PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_CUR_BACK], POSITION_LEFT, &place);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &place);
                 }
             }
         }
         if (!wk->nextInPlace) {
             int sprite = wk->front ? SPRITE_NEXT_FRONT : SPRITE_NEXT_BACK;
-            PokedexDetailFormPos target;
+            PokedexDetailFormPosition target;
             f32 targetX;
             f32 x;
 
-            PokedexDetailForm_GetSpritePosF32(&wk->sprites[sprite], POS_RIGHT, &target);
+            PokedexDetailForm_GetSpritePositionF32(&wk->sprites[sprite], POSITION_RIGHT, &target);
             targetX = target.x;
             MCSS_GetPosition(wk->sprites[sprite].mcss, &pos);
             x = (f32)pos.x / FX32_ONE - 1.5f;
@@ -3166,16 +3168,16 @@ static void PokedexDetailForm_UpdateOpenClose(PokedexDetailFormParam *param, Pok
                 VecFx32 place;
 
                 if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_NEXT_FRONT], POS_RIGHT, &place);
+                    PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_NEXT_FRONT], POSITION_RIGHT, &place);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_FRONT].mcss, &place);
                 }
                 if (wk->sprites[SPRITE_NEXT_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_NEXT_BACK], POS_RIGHT, &place);
+                    PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_NEXT_BACK], POSITION_RIGHT, &place);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_BACK].mcss, &place);
                 }
             }
         }
-        if (wk->curInPlace && wk->nextInPlace) {
+        if (wk->currentInPlace && wk->nextInPlace) {
             PokedexDetailForm_SetMode(param, wk, common, FORM_MODE_OPENED);
         }
     } else if (wk->mode == FORM_MODE_OPENED) {
@@ -3183,20 +3185,20 @@ static void PokedexDetailForm_UpdateOpenClose(PokedexDetailFormParam *param, Pok
     } else if (wk->mode == FORM_MODE_CLOSE) {
         VecFx32 pos;
 
-        if (!wk->curInPlace) {
+        if (!wk->currentInPlace) {
             int sprite = wk->front ? SPRITE_CUR_FRONT : SPRITE_CUR_BACK;
-            PokedexDetailFormPos target;
+            PokedexDetailFormPosition target;
             f32 targetX;
             f32 x;
 
-            PokedexDetailForm_GetSpritePosF32(&wk->sprites[sprite], POS_CENTER, &target);
+            PokedexDetailForm_GetSpritePositionF32(&wk->sprites[sprite], POSITION_CENTER, &target);
             targetX = target.x;
             MCSS_GetPosition(wk->sprites[sprite].mcss, &pos);
             x = (f32)pos.x / FX32_ONE;
             x += 0.5f;
             if (x >= targetX) {
                 x = targetX;
-                wk->curInPlace = TRUE;
+                wk->currentInPlace = TRUE;
             }
             pos.x = FX32_CONST(x);
             if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
@@ -3205,26 +3207,26 @@ static void PokedexDetailForm_UpdateOpenClose(PokedexDetailFormParam *param, Pok
             if (wk->sprites[SPRITE_CUR_BACK].mcss != NULL) {
                 MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &pos);
             }
-            if (wk->curInPlace) {
+            if (wk->currentInPlace) {
                 VecFx32 place;
 
                 if (wk->sprites[SPRITE_CUR_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_CUR_FRONT], POS_CENTER, &place);
+                    PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_CUR_FRONT], POSITION_CENTER, &place);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_FRONT].mcss, &place);
                 }
                 if (wk->sprites[SPRITE_CUR_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_CUR_BACK], POS_CENTER, &place);
+                    PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_CUR_BACK], POSITION_CENTER, &place);
                     MCSS_SetPosition(wk->sprites[SPRITE_CUR_BACK].mcss, &place);
                 }
             }
         }
         if (!wk->nextInPlace) {
             int sprite = wk->front ? SPRITE_NEXT_FRONT : SPRITE_NEXT_BACK;
-            PokedexDetailFormPos target;
+            PokedexDetailFormPosition target;
             f32 targetX;
             f32 x;
 
-            PokedexDetailForm_GetSpritePosF32(&wk->sprites[sprite], POS_RIGHT_OUT, &target);
+            PokedexDetailForm_GetSpritePositionF32(&wk->sprites[sprite], POSITION_RIGHT_OUT, &target);
             targetX = target.x;
             MCSS_GetPosition(wk->sprites[sprite].mcss, &pos);
             x = (f32)pos.x / FX32_ONE;
@@ -3244,16 +3246,16 @@ static void PokedexDetailForm_UpdateOpenClose(PokedexDetailFormParam *param, Pok
                 VecFx32 place;
 
                 if (wk->sprites[SPRITE_NEXT_FRONT].mcss != NULL) {
-                    PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_NEXT_FRONT], POS_RIGHT_OUT, &place);
+                    PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_NEXT_FRONT], POSITION_RIGHT_OUT, &place);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_FRONT].mcss, &place);
                 }
                 if (wk->sprites[SPRITE_NEXT_BACK].mcss != NULL) {
-                    PokedexDetailForm_GetSpritePos(&wk->sprites[SPRITE_NEXT_BACK], POS_RIGHT_OUT, &place);
+                    PokedexDetailForm_GetSpritePosition(&wk->sprites[SPRITE_NEXT_BACK], POSITION_RIGHT_OUT, &place);
                     MCSS_SetPosition(wk->sprites[SPRITE_NEXT_BACK].mcss, &place);
                 }
             }
         }
-        if (wk->curInPlace && wk->nextInPlace) {
+        if (wk->currentInPlace && wk->nextInPlace) {
             PokedexDetailForm_SetMode(param, wk, common, FORM_MODE_CLOSED);
         }
     } else if (wk->mode == FORM_MODE_CLOSED) {
@@ -3322,8 +3324,8 @@ static void PokedexDetailForm_SwapCurNext(PokedexDetailFormParam *param, Pokedex
         }
     }
     for (i = 0; i < POS_COUNT; i++) {
-        PokedexDetailFormPos front = wk->sprites[SPRITE_CUR_FRONT].pos[i];
-        PokedexDetailFormPos back;
+        PokedexDetailFormPosition front = wk->sprites[SPRITE_CUR_FRONT].pos[i];
+        PokedexDetailFormPosition back;
 
         wk->sprites[SPRITE_CUR_FRONT].pos[i] = wk->sprites[SPRITE_NEXT_FRONT].pos[i];
         wk->sprites[SPRITE_NEXT_FRONT].pos[i] = front;
@@ -3375,8 +3377,8 @@ static void PokedexDetailForm_SetActorsBlended(PokedexDetailFormParam *param, Po
     PokedexDetailBlend_InitPlanes(wk->blendSub);
 }
 
-static void PokedexDetailForm_InitSpritePositions(PokedexDetailFormPos *pos, u32 species, u32 form, u32 sex, u32 rare,
-                                                  u32 egg, u32 back, u32 personality) {
+static void PokedexDetailForm_InitSpritePositions(PokedexDetailFormPosition *pos, u32 species, u32 form, u32 sex,
+                                                  u32 rare, u32 egg, u32 back, u32 personality) {
     u8 i;
     u16 j;
 
@@ -3396,28 +3398,28 @@ static void PokedexDetailForm_InitSpritePositions(PokedexDetailFormPos *pos, u32
     }
 }
 
-static void PokedexDetailForm_GetSpritePos(Sprite *sprite, int pos, VecFx32 *out) {
+static void PokedexDetailForm_GetSpritePosition(Sprite *sprite, int pos, VecFx32 *out) {
     out->x = FX32_CONST(sprite->pos[pos].x);
     out->y = FX32_CONST(sprite->pos[pos].y);
     out->z = FX32_CONST(sprite->pos[pos].z);
 }
 
-static void PokedexDetailForm_GetPlacePos(Sprite *sprite, int place, VecFx32 *out) {
-    int pos = POS_CENTER;
+static void PokedexDetailForm_GetPlacePosition(Sprite *sprite, int place, VecFx32 *out) {
+    int pos = POSITION_CENTER;
 
     switch (place) {
     case PLACE_SINGLE:
         break;
     case PLACE_LEFT:
-        pos = POS_LEFT;
+        pos = POSITION_LEFT;
         break;
     case PLACE_RIGHT:
-        pos = POS_RIGHT;
+        pos = POSITION_RIGHT;
         break;
     }
-    PokedexDetailForm_GetSpritePos(sprite, pos, out);
+    PokedexDetailForm_GetSpritePosition(sprite, pos, out);
 }
 
-static void PokedexDetailForm_GetSpritePosF32(Sprite *sprite, int pos, PokedexDetailFormPos *out) {
+static void PokedexDetailForm_GetSpritePositionF32(Sprite *sprite, int pos, PokedexDetailFormPosition *out) {
     *out = sprite->pos[pos];
 }

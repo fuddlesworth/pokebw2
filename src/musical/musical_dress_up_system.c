@@ -13,7 +13,7 @@ typedef struct {
     // The copy of the parameter that overlay 208 gets
     MusicalDressUpParam *dressUp;
     // Overlay 208's work
-    DupFittingWork *work;
+    DressUpFittingWork *work;
     u32 result;
     MusicalDressUpParam *param;
 } MusicalDressUpWork;

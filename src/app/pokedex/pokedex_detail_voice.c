@@ -35,14 +35,14 @@
 // screen
 
 enum {
-    VOICE_SEQ_INIT,
-    VOICE_SEQ_FADE_IN,
-    VOICE_SEQ_START_PALFADE,
-    VOICE_SEQ_WAIT_FADE_IN,
-    VOICE_SEQ_MAIN,
-    VOICE_SEQ_WAIT_FADE_OUT,
-    VOICE_SEQ_FADE_OUT,
-    VOICE_SEQ_EXIT,
+    VOICE_SEQUENCE_INIT,
+    VOICE_SEQUENCE_FADE_IN,
+    VOICE_SEQUENCE_START_PALFADE,
+    VOICE_SEQUENCE_WAIT_FADE_IN,
+    VOICE_SEQUENCE_MAIN,
+    VOICE_SEQUENCE_WAIT_FADE_OUT,
+    VOICE_SEQUENCE_FADE_OUT,
+    VOICE_SEQUENCE_EXIT,
 };
 
 // How the page ends
@@ -70,12 +70,12 @@ enum {
 
 // The resources of the actors, for each screen
 enum {
-    RES_MAIN_CHARS,
-    RES_MAIN_PALETTE,
-    RES_MAIN_CELL_ANIMS,
-    RES_SUB_CHARS,
-    RES_SUB_PALETTE,
-    RES_SUB_CELL_ANIMS,
+    RESOURCE_MAIN_CHARS,
+    RESOURCE_MAIN_PALETTE,
+    RESOURCE_MAIN_CELL_ANIMS,
+    RESOURCE_SUB_CHARS,
+    RESOURCE_SUB_PALETTE,
+    RESOURCE_SUB_CELL_ANIMS,
     RES_COUNT,
 };
 
@@ -160,7 +160,7 @@ typedef struct {
     TCB *vblankTcb;
     PokedexDetailBlend *blendMain;
     PokedexDetailBlend *blendSub;
-    PokedexDetailPalFade *palFade;
+    PokedexDetailPaletteFade *palFade;
     int exit;
     BOOL inputEnabled;
 } PokedexDetailVoiceWork;
@@ -173,13 +173,13 @@ typedef struct {
     f32 unk8[6][3];
 } PokedexDetailVoiceUnkData;
 
-static BOOL PokedexDetailVoice_Init(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailVoice_Init(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                     PokedexDetailCommon *common);
-static BOOL PokedexDetailVoice_Main(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailVoice_Main(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                     PokedexDetailCommon *common);
-static BOOL PokedexDetailVoice_Exit(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static BOOL PokedexDetailVoice_Exit(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                     PokedexDetailCommon *common);
-static void PokedexDetailVoice_Command(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailVoice_Command(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                        PokedexDetailCommon *common, int command);
 static void PokedexDetailVoice_VBlank(TCB *tcb, void *data);
 static void PokedexDetailVoice_FadeOutBGM(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
@@ -254,13 +254,13 @@ const PokedexDetailProcFuncs POKEDEX_DETAIL_VOICE_PROC_FUNCS = {
 };
 
 static const ActorData sPokedexDetailVoiceActors[ACTOR_COUNT] = {
-    { 200, 120, 28, 0, 1, RES_MAIN_CHARS, RES_MAIN_PALETTE, RES_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 208, 120, 28, 0, 1, RES_MAIN_CHARS, RES_MAIN_PALETTE, RES_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 224, 120, 28, 0, 1, RES_MAIN_CHARS, RES_MAIN_PALETTE, RES_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 232, 120, 28, 0, 1, RES_MAIN_CHARS, RES_MAIN_PALETTE, RES_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 216, 120, 29, 0, 1, RES_MAIN_CHARS, RES_MAIN_PALETTE, RES_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 240, 120, 30, 0, 1, RES_MAIN_CHARS, RES_MAIN_PALETTE, RES_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
-    { 128, 96, 0, 0, 3, RES_SUB_CHARS, RES_SUB_PALETTE, RES_SUB_CELL_ANIMS, CLACT_SURFACE_SUB },
+    { 200, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
+    { 208, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
+    { 224, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
+    { 232, 120, 28, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
+    { 216, 120, 29, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
+    { 240, 120, 30, 0, 1, RESOURCE_MAIN_CHARS, RESOURCE_MAIN_PALETTE, RESOURCE_MAIN_CELL_ANIMS, CLACT_SURFACE_MAIN },
+    { 128, 96, 0, 0, 3, RESOURCE_SUB_CHARS, RESOURCE_SUB_PALETTE, RESOURCE_SUB_CELL_ANIMS, CLACT_SURFACE_SUB },
 };
 
 const PokedexDetailVoiceUnkData POKEDEX_DETAIL_VOICE_UNK_DATA = {
@@ -281,14 +281,14 @@ void PokedexDetailVoice_InitParam(PokedexDetailVoiceParam *param, HeapID heapId)
     param->heapId = heapId;
 }
 
-static BOOL PokedexDetailVoice_Init(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailVoice_Init(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                     PokedexDetailCommon *common) {
     PokedexDetailVoiceParam *param = param_;
-    PokedexDetailVoiceWork *wk = PokedexDetailProcSys_AllocWork(sys, sizeof(PokedexDetailVoiceWork), param->heapId);
+    PokedexDetailVoiceWork *wk = PokedexDetailProcSystem_AllocWork(sys, sizeof(PokedexDetailVoiceWork), param->heapId);
     u8 i;
 
     MI_CpuFill8(wk, 0, sizeof(PokedexDetailVoiceWork));
-    wk->unit = PokedexDetailGraphic_GetClActUnit(PokedexDetailCommon_GetGraphic(common));
+    wk->unit = PokedexDetailGraphic_GetCellActorUnit(PokedexDetailCommon_GetGraphic(common));
     wk->font = PokedexDetailCommon_GetFont(common);
     wk->printQueue = PokedexDetailCommon_GetPrintQueue(common);
     wk->waveScreenPending = FALSE;
@@ -304,7 +304,7 @@ static BOOL PokedexDetailVoice_Init(PokedexDetailProcSys *sys, int *seq, void *p
     PokedexDetailBlend_InitPlanes(wk->blendSub);
     PokedexDetailBlend_SetOut(0, wk->blendMain);
     PokedexDetailBlend_SetOut(1, wk->blendSub);
-    wk->palFade = PokedexDetailPalFade_Create(param->heapId);
+    wk->palFade = PokedexDetailPaletteFade_Create(param->heapId);
     wk->exit = VOICE_EXIT_NONE;
     wk->inputEnabled = TRUE;
     for (i = 0; i < 2; i++) {
@@ -314,7 +314,7 @@ static BOOL PokedexDetailVoice_Init(PokedexDetailProcSys *sys, int *seq, void *p
     return TRUE;
 }
 
-static BOOL PokedexDetailVoice_Exit(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailVoice_Exit(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                     PokedexDetailCommon *common) {
     PokedexDetailVoiceParam *param = param_;
     PokedexDetailVoiceWork *wk = work;
@@ -335,18 +335,18 @@ static BOOL PokedexDetailVoice_Exit(PokedexDetailProcSys *sys, int *seq, void *p
     PokedexDetailVoice_ClearTime(param, wk, common);
     PokedexDetailVoice_FreeTime(param, wk, common);
     PokedexDetailVoice_FreeActors(param, wk, common);
-    PokedexDetailPalFade_Free(wk->palFade);
+    PokedexDetailPaletteFade_Free(wk->palFade);
     PokedexDetailBlend_Free(wk->blendSub);
     PokedexDetailBlend_Free(wk->blendMain);
     if (wk->bgm != BGM_RESTORED) {
         PokedexDetailVoice_RestoreBGM(param, wk, common);
     }
     GFL_TCBRemove(wk->vblankTcb);
-    PokedexDetailProcSys_FreeWork(sys);
+    PokedexDetailProcSystem_FreeWork(sys);
     return TRUE;
 }
 
-static BOOL PokedexDetailVoice_Main(PokedexDetailProcSys *sys, int *seq, void *param_, void *work,
+static BOOL PokedexDetailVoice_Main(PokedexDetailProcSystem *sys, int *seq, void *param_, void *work,
                                     PokedexDetailCommon *common) {
     PokedexDetailVoiceParam *param = param_;
     PokedexDetailVoiceWork *wk = work;
@@ -354,10 +354,10 @@ static BOOL PokedexDetailVoice_Main(PokedexDetailProcSys *sys, int *seq, void *p
     PokedexDetailHeadbar *headbar = PokedexDetailCommon_GetHeadbar(common);
 
     switch (*seq) {
-    case VOICE_SEQ_INIT: {
+    case VOICE_SEQUENCE_INIT: {
         u8 bg;
 
-        *seq = VOICE_SEQ_FADE_IN;
+        *seq = VOICE_SEQUENCE_FADE_IN;
         for (bg = 0; bg <= 7; bg++) {
             if (bg != 1 && bg != 5) {
                 GFL_BGSysMoveBG(bg, BG_MOVE_SET_X, 0);
@@ -382,19 +382,19 @@ static BOOL PokedexDetailVoice_Main(PokedexDetailProcSys *sys, int *seq, void *p
         wk->backgroundSub = PokedexDetailBackground_Create(param->heapId, POKEDEX_DETAIL_PAGE_VOICE - 1, 4, 1, 2);
         PokedexDetailVoice_SetTimeDigits(param, wk, common, 0, 0);
         PokedexDetailVoice_CreateWave(param, wk, common);
-        PokedexDetailPalFade_ReadPalettes(wk->palFade);
-        PokedexDetailPalFade_SetHidden(wk->palFade);
+        PokedexDetailPaletteFade_ReadPalettes(wk->palFade);
+        PokedexDetailPaletteFade_SetHidden(wk->palFade);
         break;
     }
-    case VOICE_SEQ_FADE_IN:
-        *seq = VOICE_SEQ_START_PALFADE;
+    case VOICE_SEQUENCE_FADE_IN:
+        *seq = VOICE_SEQUENCE_START_PALFADE;
         PokedexDetailBlend_SetIn(0, wk->blendMain);
         PokedexDetailBlend_SetIn(1, wk->blendSub);
         PokedexDetailVoice_SetActorsOpaque(param, wk, common);
         break;
-    case VOICE_SEQ_START_PALFADE:
-        *seq = VOICE_SEQ_WAIT_FADE_IN;
-        PokedexDetailPalFade_StartIn(wk->palFade);
+    case VOICE_SEQUENCE_START_PALFADE:
+        *seq = VOICE_SEQUENCE_WAIT_FADE_IN;
+        PokedexDetailPaletteFade_StartIn(wk->palFade);
         if (PokedexDetailTouchbar_GetState(touchbar) != POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
             PokedexDetailTouchbar_SetType(touchbar, POKEDEX_DETAIL_TOUCHBAR_GENERAL, POKEDEX_DETAIL_PAGE_VOICE - 1,
                                           PokedexDetailCommon_GetCount(common) > 1 ? TRUE : FALSE);
@@ -410,19 +410,19 @@ static BOOL PokedexDetailVoice_Main(PokedexDetailProcSys *sys, int *seq, void *p
             PokedexDetailHeadbar_Appear(headbar);
         }
         break;
-    case VOICE_SEQ_WAIT_FADE_IN:
-        if (!PokedexDetailPalFade_IsFading(wk->palFade) &&
+    case VOICE_SEQUENCE_WAIT_FADE_IN:
+        if (!PokedexDetailPaletteFade_IsFading(wk->palFade) &&
             PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
             PokedexDetailTouchbar_Unlock(touchbar);
             PokedexDetailTouchbar_SetActive(touchbar, TRUE);
-            *seq = VOICE_SEQ_MAIN;
+            *seq = VOICE_SEQUENCE_MAIN;
         }
         break;
-    case VOICE_SEQ_MAIN:
+    case VOICE_SEQUENCE_MAIN:
         if (wk->exit != VOICE_EXIT_NONE) {
-            *seq = VOICE_SEQ_WAIT_FADE_OUT;
-            PokedexDetailPalFade_StartOut(wk->palFade);
+            *seq = VOICE_SEQUENCE_WAIT_FADE_OUT;
+            PokedexDetailPaletteFade_StartOut(wk->palFade);
             PokedexDetailHeadbar_Disappear(headbar);
             if (wk->exit == VOICE_EXIT_SCREEN) {
                 PokedexDetailTouchbar_Disappear(touchbar, 0);
@@ -432,10 +432,10 @@ static BOOL PokedexDetailVoice_Main(PokedexDetailProcSys *sys, int *seq, void *p
             PokedexDetailVoice_CheckInput(param, wk, common);
         }
         break;
-    case VOICE_SEQ_WAIT_FADE_OUT: {
+    case VOICE_SEQUENCE_WAIT_FADE_OUT: {
         BOOL done = FALSE;
 
-        if (!PokedexDetailPalFade_IsFading(wk->palFade) &&
+        if (!PokedexDetailPaletteFade_IsFading(wk->palFade) &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
             if (wk->exit == VOICE_EXIT_SCREEN) {
                 if (PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
@@ -446,37 +446,37 @@ static BOOL PokedexDetailVoice_Main(PokedexDetailProcSys *sys, int *seq, void *p
             }
         }
         if (done) {
-            *seq = VOICE_SEQ_FADE_OUT;
+            *seq = VOICE_SEQUENCE_FADE_OUT;
         }
         break;
     }
-    case VOICE_SEQ_FADE_OUT:
-        *seq = VOICE_SEQ_EXIT;
+    case VOICE_SEQUENCE_FADE_OUT:
+        *seq = VOICE_SEQUENCE_EXIT;
         PokedexDetailVoice_SetActorsBlended(param, wk, common);
         PokedexDetailBlend_SetOut(0, wk->blendMain);
         PokedexDetailBlend_SetOut(1, wk->blendSub);
         break;
-    case VOICE_SEQ_EXIT:
+    case VOICE_SEQUENCE_EXIT:
         return TRUE;
     }
 
-    if (*seq >= VOICE_SEQ_WAIT_FADE_IN) {
+    if (*seq >= VOICE_SEQUENCE_WAIT_FADE_IN) {
         PokedexDetailVoice_UpdateTime(param, wk, common);
         PokedexDetailVoice_UpdateWave(param, wk, common);
         PokedexDetailVoice_UpdateStretch(param, wk, common);
     }
-    if (*seq >= VOICE_SEQ_START_PALFADE) {
+    if (*seq >= VOICE_SEQUENCE_START_PALFADE) {
         PokedexDetailVoice_FlushName(param, wk, common);
         PokedexDetailBackground_Update(wk->backgroundMain);
         PokedexDetailBackground_Update(wk->backgroundSub);
     }
     PokedexDetailBlend_Update(wk->blendMain, wk->blendSub);
-    PokedexDetailPalFade_Update(wk->palFade);
+    PokedexDetailPaletteFade_Update(wk->palFade);
     PokedexDetailVoice_UpdateBGM(param, wk, common);
     return FALSE;
 }
 
-static void PokedexDetailVoice_Command(PokedexDetailProcSys *sys, int *seq, void *param, void *work,
+static void PokedexDetailVoice_Command(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
                                        PokedexDetailCommon *common, int command) {
     PokedexDetailVoiceWork *wk = work;
 
@@ -486,33 +486,33 @@ static void PokedexDetailVoice_Command(PokedexDetailProcSys *sys, int *seq, void
 
         // Input waits while the bar's icons play their animations
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CLOSE_TOUCH:
-        case POKEDEX_DETAIL_CMD_RETURN_TOUCH:
-        case POKEDEX_DETAIL_CMD_CUR_D_TOUCH:
-        case POKEDEX_DETAIL_CMD_CUR_U_TOUCH:
-        case POKEDEX_DETAIL_CMD_CHECK_TOUCH:
-        case POKEDEX_DETAIL_CMD_INFO_TOUCH:
-        case POKEDEX_DETAIL_CMD_MAP_TOUCH:
-        case POKEDEX_DETAIL_CMD_FORM_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CLOSE_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_RETURN_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_D_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CUR_U_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_CHECK_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_INFO_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_MAP_TOUCH:
+        case POKEDEX_DETAIL_COMMAND_FORM_TOUCH:
             wk->inputEnabled = FALSE;
             break;
         }
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CLOSE:
-        case POKEDEX_DETAIL_CMD_RETURN:
-        case POKEDEX_DETAIL_CMD_CUR_D:
-        case POKEDEX_DETAIL_CMD_CUR_U:
-        case POKEDEX_DETAIL_CMD_CHECK:
-        case POKEDEX_DETAIL_CMD_INFO:
-        case POKEDEX_DETAIL_CMD_MAP:
-        case POKEDEX_DETAIL_CMD_FORM:
+        case POKEDEX_DETAIL_COMMAND_CLOSE:
+        case POKEDEX_DETAIL_COMMAND_RETURN:
+        case POKEDEX_DETAIL_COMMAND_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_CHECK:
+        case POKEDEX_DETAIL_COMMAND_INFO:
+        case POKEDEX_DETAIL_COMMAND_MAP:
+        case POKEDEX_DETAIL_COMMAND_FORM:
             unlock = TRUE;
             wk->inputEnabled = TRUE;
             break;
         }
 
         switch (command) {
-        case POKEDEX_DETAIL_CMD_CUR_D_TOUCH: {
+        case POKEDEX_DETAIL_COMMAND_CUR_D_TOUCH: {
             u16 species = PokedexDetailCommon_GetSpecies(common);
 
             PokedexDetailCommon_GoNext(common);
@@ -521,10 +521,10 @@ static void PokedexDetailVoice_Command(PokedexDetailProcSys *sys, int *seq, void
             }
             break;
         }
-        case POKEDEX_DETAIL_CMD_CUR_U_TOUCH: {
+        case POKEDEX_DETAIL_COMMAND_CUR_U_TOUCH: {
             u16 species = PokedexDetailCommon_GetSpecies(common);
 
-            PokedexDetailCommon_GoPrev(common);
+            PokedexDetailCommon_GoPrevious(common);
             if (species != PokedexDetailCommon_GetSpecies(common)) {
                 PokedexDetailVoice_ChangePokemon(param, wk, common);
             }
@@ -533,24 +533,24 @@ static void PokedexDetailVoice_Command(PokedexDetailProcSys *sys, int *seq, void
         }
 
         switch (command) {
-        case POKEDEX_DETAIL_CMD_NONE:
+        case POKEDEX_DETAIL_COMMAND_NONE:
             break;
-        case POKEDEX_DETAIL_CMD_CLOSE:
-        case POKEDEX_DETAIL_CMD_RETURN:
+        case POKEDEX_DETAIL_COMMAND_CLOSE:
+        case POKEDEX_DETAIL_COMMAND_RETURN:
             wk->exit = VOICE_EXIT_SCREEN;
             break;
-        case POKEDEX_DETAIL_CMD_INFO:
-        case POKEDEX_DETAIL_CMD_MAP:
-        case POKEDEX_DETAIL_CMD_FORM:
+        case POKEDEX_DETAIL_COMMAND_INFO:
+        case POKEDEX_DETAIL_COMMAND_MAP:
+        case POKEDEX_DETAIL_COMMAND_FORM:
             wk->exit = VOICE_EXIT_PAGE;
             break;
-        case POKEDEX_DETAIL_CMD_CUR_D:
+        case POKEDEX_DETAIL_COMMAND_CUR_D:
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_CUR_U:
+        case POKEDEX_DETAIL_COMMAND_CUR_U:
             PokedexDetailTouchbar_Unlock(touchbar);
             break;
-        case POKEDEX_DETAIL_CMD_CHECK:
+        case POKEDEX_DETAIL_COMMAND_CHECK:
             GameData_SetKeyItemRegistration(PokedexDetailCommon_GetGameData(common), SHORTCUT_POKEDEX_VOICE,
                                             PokedexDetailTouchbar_GetCheck(touchbar));
             PokedexDetailTouchbar_Unlock(touchbar);
@@ -574,7 +574,7 @@ static void PokedexDetailVoice_VBlank(TCB *tcb, void *data) {
         GFL_BGSysLoadScr(WAVE_BG);
         wk->waveScreenPending = FALSE;
     }
-    PokedexDetailPalFade_VBlank(wk->palFade);
+    PokedexDetailPaletteFade_VBlank(wk->palFade);
 }
 
 static void PokedexDetailVoice_FadeOutBGM(PokedexDetailVoiceParam *param, PokedexDetailVoiceWork *wk,
@@ -609,12 +609,12 @@ static void PokedexDetailVoice_CreateActors(PokedexDetailVoiceParam *param, Poke
     ClActorSetup setup;
     u8 i;
 
-    wk->resources[RES_MAIN_PALETTE] = ClActSys_LoadPlttRange(arc, 3, CLACT_VRAM_MAIN, 0, 0, 4, param->heapId);
-    wk->resources[RES_MAIN_CHARS] = ClActSys_LoadChars(arc, 13, FALSE, CLACT_VRAM_MAIN, param->heapId);
-    wk->resources[RES_MAIN_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 28, 45, param->heapId);
-    wk->resources[RES_SUB_PALETTE] = ClActSys_LoadPlttRange(arc, 8, CLACT_VRAM_SUB, 2 * 32, 0, 1, param->heapId);
-    wk->resources[RES_SUB_CHARS] = ClActSys_LoadChars(arc, 25, FALSE, CLACT_VRAM_SUB, param->heapId);
-    wk->resources[RES_SUB_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 31, 48, param->heapId);
+    wk->resources[RESOURCE_MAIN_PALETTE] = ClActSys_LoadPlttRange(arc, 3, CLACT_VRAM_MAIN, 0, 0, 4, param->heapId);
+    wk->resources[RESOURCE_MAIN_CHARS] = ClActSys_LoadChars(arc, 13, FALSE, CLACT_VRAM_MAIN, param->heapId);
+    wk->resources[RESOURCE_MAIN_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 28, 45, param->heapId);
+    wk->resources[RESOURCE_SUB_PALETTE] = ClActSys_LoadPlttRange(arc, 8, CLACT_VRAM_SUB, 2 * 32, 0, 1, param->heapId);
+    wk->resources[RESOURCE_SUB_CHARS] = ClActSys_LoadChars(arc, 25, FALSE, CLACT_VRAM_SUB, param->heapId);
+    wk->resources[RESOURCE_SUB_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 31, 48, param->heapId);
     GFL_ArcToolFree(arc);
 
     for (i = 0; i < ACTOR_COUNT; i++) {
@@ -641,12 +641,12 @@ static void PokedexDetailVoice_FreeActors(PokedexDetailVoiceParam *param, Pokede
     for (i = 0; i < ACTOR_COUNT; i++) {
         ClActor_Delete(wk->actors[i]);
     }
-    ClActSys_FreePltt(wk->resources[RES_MAIN_PALETTE]);
-    ClActSys_FreeChars(wk->resources[RES_MAIN_CHARS]);
-    ClActSys_FreeCellAnims(wk->resources[RES_MAIN_CELL_ANIMS]);
-    ClActSys_FreePltt(wk->resources[RES_SUB_PALETTE]);
-    ClActSys_FreeChars(wk->resources[RES_SUB_CHARS]);
-    ClActSys_FreeCellAnims(wk->resources[RES_SUB_CELL_ANIMS]);
+    ClActSys_FreePltt(wk->resources[RESOURCE_MAIN_PALETTE]);
+    ClActSys_FreeChars(wk->resources[RESOURCE_MAIN_CHARS]);
+    ClActSys_FreeCellAnims(wk->resources[RESOURCE_MAIN_CELL_ANIMS]);
+    ClActSys_FreePltt(wk->resources[RESOURCE_SUB_PALETTE]);
+    ClActSys_FreeChars(wk->resources[RESOURCE_SUB_CHARS]);
+    ClActSys_FreeCellAnims(wk->resources[RESOURCE_SUB_CELL_ANIMS]);
 }
 
 // Shows the time on the digits' frames, up to 99.99
@@ -694,9 +694,9 @@ static void PokedexDetailVoice_CreatePokemon(PokedexDetailVoiceParam *param, Pok
         PokeGra_LoadClActPalette(arc, species, form, sex, rare, 0, 0, CLACT_VRAM_SUB, index * 32, param->heapId);
     wk->pokemonCellAnims[index] =
         PokeGra_LoadClActCellAnims(species, form, sex, rare, 0, 0, 2, CLACT_VRAM_SUB, param->heapId);
-    PokedexDetailPalFade_LoadPalette(wk->palFade, arc,
-                                     GetPokemonPaletteDataNo(GetPokemonGraphicsARCID(), species, form, sex, rare, 0, 0),
-                                     param->heapId, 3, 32, index * 16, 0);
+    PokedexDetailPaletteFade_LoadPalette(
+        wk->palFade, arc, GetPokemonPaletteDataNo(GetPokemonGraphicsARCID(), species, form, sex, rare, 0, 0),
+        param->heapId, 3, 32, index * 16, 0);
     GFL_ArcToolFree(arc);
 
     MI_CpuFill8(&setup, 0, sizeof(ClActorSetupEx));

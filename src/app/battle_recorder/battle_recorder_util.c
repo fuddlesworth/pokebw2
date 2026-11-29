@@ -32,20 +32,20 @@ struct BrMsgWin {
     StrBuf *str;
     u16 clear_color;
     u16 frame;
-    u32 pos_type;
-    BrPoint pos;
+    u32 position_type;
+    BattleRecorderPoint pos;
 };
 
-#define BR_LIST_HITTBL_MAX 10
+#define BATTLE_RECORDER_LIST_HITTBL_MAX 10
 
-typedef BOOL (*BrListMoveFunc)(BrList *p_wk, s32 dir);
-typedef BOOL (*BrListIsMoveFunc)(BrList *p_wk);
-typedef void (*BrListDecideFunc)(BrList *p_wk);
+typedef BOOL (*BattleRecorderListMoveFunction)(BrList *p_wk, s32 dir);
+typedef BOOL (*BattleRecorderListIsMoveFunction)(BrList *p_wk);
+typedef void (*BattleRecorderListDecideFunction)(BrList *p_wk);
 
 struct BrList {
-    BrListParam param;
+    BattleRecorderListParam param;
     // The scroll arrows, then the sidebar's arrows
-    CellActor *clwk[4];
+    CellActor *cellActorWork[4];
     BmpWin *bmpwin;
     // Set to 0 and never read
     u16 unused3C;
@@ -56,28 +56,28 @@ struct BrList {
     u32 select;
     s8 slide;
     u8 is_slide;
-    BrListMoveFunc move_func;
-    BrListIsMoveFunc ismove_func;
-    BrListDecideFunc decide_func;
-    TouchRect hittbl[BR_LIST_HITTBL_MAX];
+    BattleRecorderListMoveFunction move_function;
+    BattleRecorderListIsMoveFunction ismove_function;
+    BattleRecorderListDecideFunction decide_function;
+    TouchRect hittbl[BATTLE_RECORDER_LIST_HITTBL_MAX];
     BOOL is_hold;
     u16 hold_y;
     GFLBitmap *bmp[];
 };
 
-#define BR_PROFILE_MSGWIN_MAX 7
+#define BATTLE_RECORDER_PROFILE_MSGWIN_MAX 7
 
 struct BrProfile {
-    BrMsgWin *msgwin[BR_PROFILE_MSGWIN_MAX];
+    BrMsgWin *msgwin[BATTLE_RECORDER_PROFILE_MSGWIN_MAX];
     BrRes *res;
     PMSDraw *pms;
-    CellActor *pokeIcon;
+    CellActor *pokemonIcon;
     CellActor *trainer;
-    u32 pokeIconPlt;
-    u32 pokeIconChr;
-    u32 pokeIconCel;
+    u32 pokemonIconPlt;
+    u32 pokemonIconCharacter;
+    u32 pokemonIconCel;
     u32 trainerPlt;
-    u32 trainerChr;
+    u32 trainerCharacter;
     u32 trainerCel;
 };
 
@@ -87,114 +87,118 @@ typedef struct {
     u8 y;
     u8 w;
     u8 h;
-    u32 msgID;
-} BrProfileMsgWinData;
+    u32 messageID;
+} BattleRecorderProfileMessageWindowData;
 
 struct BrSeq {
-    BrSeqFunc seq_function;
+    BattleRecorderSequenceFunction sequence_function;
     u32 seq;
-    void *p_wk_adrs;
+    void *p_work_adrs;
     u32 unusedC;
 };
 
 // The motions of a ball: around a circle as its radius changes, around a circle, along a line, or after another
 // point
 typedef struct {
-    BrPoint center;
-    BrPoint now;
+    BattleRecorderPoint center;
+    BattleRecorderPoint now;
     u16 r_start;
     s16 r_end;
     u16 rot_start;
     u16 rot_end;
     int sync_max;
-} BrBallCircle;
+} BattleRecorderBallCircle;
 
 typedef struct {
-    BrPoint center;
-    BrPoint now;
+    BattleRecorderPoint center;
+    BattleRecorderPoint now;
     u16 r;
     u16 rot;
     s32 sync_max;
-} BrBallRot;
+} BattleRecorderBallRot;
 
 typedef struct {
-    BrPoint start;
-    BrPoint end;
-    BrPoint now;
+    BattleRecorderPoint start;
+    BattleRecorderPoint end;
+    BattleRecorderPoint now;
     s32 sync_start;
     s32 sync_max;
-} BrBallLine;
+} BattleRecorderBallLine;
 
 typedef struct {
-    const BrPoint *target;
+    const BattleRecorderPoint *target;
     fx32 x;
     fx32 y;
     fx32 z;
     fx32 speed;
-} BrBallFollow;
+} BattleRecorderBallFollow;
 
 typedef union {
-    BrBallCircle circle;
-    BrBallRot rot;
-    BrBallLine line;
-    BrBallFollow follow;
-} BrBallMove;
+    BattleRecorderBallCircle circle;
+    BattleRecorderBallRot rot;
+    BattleRecorderBallLine line;
+    BattleRecorderBallFollow follow;
+} BattleRecorderBallMove;
 
-#define BR_BALL_NUM 12
+#define BATTLE_RECORDER_BALL_NUMBER 12
 
 struct BrBallEffect {
-    BrPoint pos;
-    const BrPoint *p_follow;
+    BattleRecorderPoint pos;
+    const BattleRecorderPoint *p_follow;
     u32 display;
     BrSeq *seq;
     BrRes *res;
-    BrBallMove move[BR_BALL_NUM];
-    BrPoint ball[BR_BALL_NUM];
-    CellActor *clwk[BR_BALL_NUM];
+    BattleRecorderBallMove move[BATTLE_RECORDER_BALL_NUMBER];
+    BattleRecorderPoint ball[BATTLE_RECORDER_BALL_NUMBER];
+    CellActor *cellActorWork[BATTLE_RECORDER_BALL_NUMBER];
     s32 cnt;
     BOOL is_end;
     // Never read or written
     u32 unused230;
-    BOOL is_move_end[BR_BALL_NUM];
+    BOOL is_move_end[BATTLE_RECORDER_BALL_NUMBER];
 };
 
-static void BrMsgWin_GetPrintPos(u32 type, const BrPoint *cp_pos, GFLBitmap *bmp, const StrBuf *str, Font *font,
-                                 BrPoint *p_pos);
-static void BrList_WriteCore(BrList *p_wk, u16 list);
-static s32 BrList_GetSlide(BrList *p_wk);
-static void BrList_BlitBmp(GFLBitmap *src, GFLBitmap *dst, u16 src_x, u16 src_y, u16 dst_x, u16 dst_y, u16 w, u16 h);
-static BOOL BrList_Move_Touch(BrList *p_wk, s32 dir);
-static BOOL BrList_Move_Cursor(BrList *p_wk, s32 dir);
-static BOOL BrList_IsMove_Touch(BrList *p_wk);
-static BOOL BrList_IsMove_Cursor(BrList *p_wk);
-static void BrList_Decide_Touch(BrList *p_wk);
-static void BrList_Decide_Cursor(BrList *p_wk);
-static void BrBallEff_Seq_Wait(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBallEff_Seq_Spread(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBallEff_Seq_Line(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBallEff_Seq_LineRot(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBallEff_Seq_Rot(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBallEff_Seq_RotSmall(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBallEff_Seq_Stop(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBallEff_Seq_Touch(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBallEff_Seq_Ring(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBallCircle_Init(BrBallCircle *p_wk, const BrPoint *cp_center, u16 r_start, u16 r_end, u16 rot_start,
-                              u16 rot_end, s32 sync_max);
-static BOOL BrBallCircle_Main(BrBallCircle *p_wk, BrPoint *p_now, int sync);
-static void BrBallRot_Init(BrBallRot *p_wk, const BrPoint *cp_center, u16 r, u16 rot, s32 sync_max);
-static BOOL BrBallRot_Main(BrBallRot *p_wk, BrPoint *p_now, s32 sync);
-static void BrBallLine_Init(BrBallLine *p_wk, const BrPoint *cp_start, const BrPoint *cp_end, s32 sync_start,
-                            s32 sync_max);
-static BOOL BrBallLine_Main(BrBallLine *p_wk, BrPoint *p_now, s32 sync);
-static void BrBallFollow_Init(BrBallFollow *p_wk, const BrPoint *cp_target, const BrPoint *cp_start, fx32 speed);
-static BOOL BrBallFollow_Main(BrBallFollow *p_wk, BrPoint *p_now);
+static void BattleRecorderMessageWindow_GetPrintPosition(u32 type, const BattleRecorderPoint *cp_position,
+                                                         GFLBitmap *bmp, const StrBuf *str, Font *font,
+                                                         BattleRecorderPoint *p_position);
+static void BattleRecorderList_WriteCore(BrList *p_wk, u16 list);
+static s32 BattleRecorderList_GetSlide(BrList *p_wk);
+static void BattleRecorderList_BlitBmp(GFLBitmap *src, GFLBitmap *dst, u16 src_x, u16 src_y, u16 dst_x, u16 dst_y,
+                                       u16 w, u16 h);
+static BOOL BattleRecorderList_Move_Touch(BrList *p_wk, s32 dir);
+static BOOL BattleRecorderList_Move_Cursor(BrList *p_wk, s32 dir);
+static BOOL BattleRecorderList_IsMove_Touch(BrList *p_wk);
+static BOOL BattleRecorderList_IsMove_Cursor(BrList *p_wk);
+static void BattleRecorderList_Decide_Touch(BrList *p_wk);
+static void BattleRecorderList_Decide_Cursor(BrList *p_wk);
+static void BattleRecorderBallEffect_Sequence_Wait(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Spread(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Line(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_LineRot(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Rot(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_RotSmall(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Stop(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Touch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallEffect_Sequence_Ring(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderBallCircle_Init(BattleRecorderBallCircle *p_wk, const BattleRecorderPoint *cp_center,
+                                          u16 r_start, u16 r_end, u16 rot_start, u16 rot_end, s32 sync_max);
+static BOOL BattleRecorderBallCircle_Main(BattleRecorderBallCircle *p_wk, BattleRecorderPoint *p_now, int sync);
+static void BattleRecorderBallRot_Init(BattleRecorderBallRot *p_wk, const BattleRecorderPoint *cp_center, u16 r,
+                                       u16 rot, s32 sync_max);
+static BOOL BattleRecorderBallRot_Main(BattleRecorderBallRot *p_wk, BattleRecorderPoint *p_now, s32 sync);
+static void BattleRecorderBallLine_Init(BattleRecorderBallLine *p_wk, const BattleRecorderPoint *cp_start,
+                                        const BattleRecorderPoint *cp_end, s32 sync_start, s32 sync_max);
+static BOOL BattleRecorderBallLine_Main(BattleRecorderBallLine *p_wk, BattleRecorderPoint *p_now, s32 sync);
+static void BattleRecorderBallFollow_Init(BattleRecorderBallFollow *p_wk, const BattleRecorderPoint *cp_target,
+                                          const BattleRecorderPoint *cp_start, fx32 speed);
+static BOOL BattleRecorderBallFollow_Main(BattleRecorderBallFollow *p_wk, BattleRecorderPoint *p_now);
 
 // Where the balls of the effects start and end. Four objects, declared in an order that MWCC's size sort lays out
 // as the ROM has them: top, center, above, below
-static const BrPoint sc_ball_pos_center = { 128, 96 };
-static const BrPoint sc_ball_pos_above = { 128, -16 };
-static const BrPoint sc_ball_pos_top = { 128, 16 };
-static const BrPoint sc_ball_pos_below = { 128, 216 };
+static const BattleRecorderPoint sc_ball_position_center = { 128, 96 };
+static const BattleRecorderPoint sc_ball_position_above = { 128, -16 };
+static const BattleRecorderPoint sc_ball_position_top = { 128, 16 };
+static const BattleRecorderPoint sc_ball_position_below = { 128, 216 };
 
 // The scroll areas at the sides of a list
 static const TouchRect sc_slide_rect[] = {
@@ -207,32 +211,32 @@ static const TouchRect sc_slide_rect[] = {
 static const u8 sc_union_plt[16] = { 2, 3, 6, 5, 4, 5, 2, 0, 1, 3, 6, 5, 4, 7, 7, 0 };
 
 // Where the cursor's balls circle, for each row of a cursor list
-static const BrPoint sc_cursor_pos[] = {
+static const BattleRecorderPoint sc_cursor_position[] = {
     { 24, 76 }, { 24, 100 }, { 24, 124 }, { 24, 148 }, { 24, 172 },
 };
 
-static const BrProfileMsgWinData sc_profile_msgwin[BR_PROFILE_MSGWIN_MAX] = {
+static const BattleRecorderProfileMessageWindowData sc_profile_msgwin[BATTLE_RECORDER_PROFILE_MSGWIN_MAX] = {
     { 7, 4, 18, 2, 14 },  { 17, 8, 11, 4, 16 }, { 4, 11, 12, 2, 17 }, { 3, 13, 25, 2, 23 },
     { 3, 15, 25, 2, 24 }, { 4, 17, 11, 2, 18 }, { 3, 19, 26, 4, 0 },
 };
 
 // Shows the scroll arrows of the directions the list can still scroll in
-static inline void BrList_UpdateArrow(BrList *p_wk) {
+static inline void BattleRecorderList_UpdateArrow(BrList *p_wk) {
     if (p_wk->is_slide) {
         if (p_wk->list == 0) {
-            ClActor_SetVisible(p_wk->clwk[0], FALSE);
+            ClActor_SetVisible(p_wk->cellActorWork[0], FALSE);
         } else {
-            ClActor_SetVisible(p_wk->clwk[0], TRUE);
+            ClActor_SetVisible(p_wk->cellActorWork[0], TRUE);
         }
         if (p_wk->list + p_wk->line_max == p_wk->param.list_max) {
-            ClActor_SetVisible(p_wk->clwk[1], FALSE);
+            ClActor_SetVisible(p_wk->cellActorWork[1], FALSE);
         } else {
-            ClActor_SetVisible(p_wk->clwk[1], TRUE);
+            ClActor_SetVisible(p_wk->cellActorWork[1], TRUE);
         }
     }
 }
 
-BrMsgWin *BrMsgWin_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8 plt, PrintQueue *que, HeapID heapId) {
+BrMsgWin *BattleRecorderMessageWindow_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8 plt, PrintQueue *que, HeapID heapId) {
     BrMsgWin *p_wk = GFL_HeapAllocate(heapId, sizeof(BrMsgWin), FALSE, "br_util.c", 95);
 
     MI_CpuFill8(p_wk, 0, sizeof(BrMsgWin));
@@ -247,56 +251,59 @@ BrMsgWin *BrMsgWin_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8 plt, PrintQueue *q
     return p_wk;
 }
 
-void BrMsgWin_Exit(BrMsgWin *p_wk) {
+void BattleRecorderMessageWindow_Exit(BrMsgWin *p_wk) {
     BmpWin_ClearScreen(p_wk->bmpwin);
     BmpWin_Free(p_wk->bmpwin);
     GFL_StrBufFree(p_wk->str);
     GFL_HeapFree(p_wk);
 }
 
-void BrMsgWin_Print(BrMsgWin *p_wk, MsgData *msg, u32 strID, Font *font, u16 color) {
-    BrPoint pos;
+void BattleRecorderMessageWindow_Print(BrMsgWin *p_wk, MsgData *msg, u32 stringID, Font *font, u16 color) {
+    BattleRecorderPoint pos;
 
     GFL_BitmapFill(BmpWin_GetBitmap(p_wk->bmpwin), p_wk->clear_color);
-    GFL_MsgDataLoadStrbuf(msg, strID, p_wk->str);
-    BrMsgWin_GetPrintPos(p_wk->pos_type, &p_wk->pos, BmpWin_GetBitmap(p_wk->bmpwin), p_wk->str, font, &pos);
+    GFL_MsgDataLoadStrbuf(msg, stringID, p_wk->str);
+    BattleRecorderMessageWindow_GetPrintPosition(p_wk->position_type, &p_wk->pos, BmpWin_GetBitmap(p_wk->bmpwin),
+                                                 p_wk->str, font, &pos);
     PrintWindow_Print(&p_wk->print, p_wk->que, pos.x, pos.y, p_wk->str, font, color);
 }
 
-void BrMsgWin_PrintBuf(BrMsgWin *p_wk, const StrBuf *str, Font *font, u16 color) {
-    BrPoint pos;
+void BattleRecorderMessageWindow_PrintBuf(BrMsgWin *p_wk, const StrBuf *str, Font *font, u16 color) {
+    BattleRecorderPoint pos;
 
     GFL_BitmapFill(BmpWin_GetBitmap(p_wk->bmpwin), p_wk->clear_color);
     GFL_StrBufCopy(p_wk->str, str);
-    BrMsgWin_GetPrintPos(p_wk->pos_type, &p_wk->pos, BmpWin_GetBitmap(p_wk->bmpwin), p_wk->str, font, &pos);
+    BattleRecorderMessageWindow_GetPrintPosition(p_wk->position_type, &p_wk->pos, BmpWin_GetBitmap(p_wk->bmpwin),
+                                                 p_wk->str, font, &pos);
     PrintWindow_Print(&p_wk->print, p_wk->que, pos.x, pos.y, p_wk->str, font, color);
 }
 
-BOOL BrMsgWin_Main(BrMsgWin *p_wk) {
+BOOL BattleRecorderMessageWindow_Main(BrMsgWin *p_wk) {
     PrintWindow_Flush(&p_wk->print, p_wk->que);
     return p_wk->print.flushPending == FALSE;
 }
 
-void BrMsgWin_SetPos(BrMsgWin *p_wk, s32 x, s32 y, u32 type) {
-    p_wk->pos_type = type;
+void BattleRecorderMessageWindow_SetPosition(BrMsgWin *p_wk, s32 x, s32 y, u32 type) {
+    p_wk->position_type = type;
     p_wk->pos.x = x;
     p_wk->pos.y = y;
 }
 
-static void BrMsgWin_GetPrintPos(u32 type, const BrPoint *cp_pos, GFLBitmap *bmp, const StrBuf *str, Font *font,
-                                 BrPoint *p_pos) {
+static void BattleRecorderMessageWindow_GetPrintPosition(u32 type, const BattleRecorderPoint *cp_position,
+                                                         GFLBitmap *bmp, const StrBuf *str, Font *font,
+                                                         BattleRecorderPoint *p_position) {
     switch (type) {
-    case BR_MSGWIN_POS_ABSOLUTE:
-        *p_pos = *cp_pos;
+    case BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE:
+        *p_position = *cp_position;
         break;
-    case BR_MSGWIN_POS_WH_CENTER: {
+    case BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER: {
         u32 x = GFL_BitmapGetWidth(bmp) / 2;
         u32 y = GFL_BitmapGetHeight(bmp) / 2;
 
         x -= GFL_FontGetBlockWidth(str, font, 0) / 2;
         y -= GFL_FontGetBlockHeight(str, font) / 2;
-        p_pos->x = x + cp_pos->x;
-        p_pos->y = y + cp_pos->y;
+        p_position->x = x + cp_position->x;
+        p_position->y = y + cp_position->y;
         break;
     }
     }
@@ -307,7 +314,7 @@ static inline int MATH_IMin(int a, int b) {
     return (a <= b) ? a : b;
 }
 
-BrList *BrList_Init(const BrListParam *cp_param, HeapID heapId) {
+BrList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID heapId) {
     BrList *p_wk;
     u32 size = sizeof(BrList) + sizeof(GFLBitmap *) * cp_param->list_max;
     int i;
@@ -317,35 +324,44 @@ BrList *BrList_Init(const BrListParam *cp_param, HeapID heapId) {
     p_wk->param = *cp_param;
     p_wk->unused3C = 0;
     p_wk->list_max = cp_param->list_max;
-    p_wk->line_max = cp_param->h / cp_param->str_line;
+    p_wk->line_max = cp_param->h / cp_param->string_line;
     p_wk->line_max = MATH_IMin(p_wk->line_max, cp_param->list_max);
     if (cp_param->pos != NULL) {
         p_wk->list = cp_param->pos->list;
         p_wk->cursor = cp_param->pos->cursor;
     }
 
-    if (p_wk->param.type == BR_LIST_TYPE_TOUCH) {
+    if (p_wk->param.type == BATTLE_RECORDER_LIST_TYPE_TOUCH) {
         for (i = 0; i < p_wk->line_max; i++) {
-            GFL_ASSERT(i < BR_LIST_HITTBL_MAX);
+            // GFL_ASSERT written out: the game prints the names this code had before, for
+            // BATTLE_RECORDER_LIST_HITTBL_MAX (BR_LIST_HITTBL_MAX)
+            if (!(i < BATTLE_RECORDER_LIST_HITTBL_MAX)) {
+                GFL_DebugAssertFail("", 0, "i < BR_LIST_HITTBL_MAX");
+            }
             p_wk->hittbl[i].left = p_wk->param.x * 8;
-            p_wk->hittbl[i].top = (p_wk->param.y + i * p_wk->param.str_line) * 8;
+            p_wk->hittbl[i].top = (p_wk->param.y + i * p_wk->param.string_line) * 8;
             p_wk->hittbl[i].right = (p_wk->param.x + p_wk->param.w) * 8;
-            p_wk->hittbl[i].bottom = (p_wk->param.y + (i + 1) * p_wk->param.str_line) * 8;
+            p_wk->hittbl[i].bottom = (p_wk->param.y + (i + 1) * p_wk->param.string_line) * 8;
         }
-        GFL_ASSERT(i < BR_LIST_HITTBL_MAX);
+        // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_LIST_HITTBL_MAX
+        // (BR_LIST_HITTBL_MAX)
+        if (!(i < BATTLE_RECORDER_LIST_HITTBL_MAX)) {
+            GFL_DebugAssertFail("", 0, "i < BR_LIST_HITTBL_MAX");
+        }
         p_wk->hittbl[i].left = TOUCH_RECT_END;
         p_wk->hittbl[i].top = TOUCH_RECT_END;
         p_wk->hittbl[i].right = TOUCH_RECT_END;
         p_wk->hittbl[i].bottom = TOUCH_RECT_END;
-        p_wk->move_func = BrList_Move_Touch;
-        p_wk->ismove_func = BrList_IsMove_Touch;
-        p_wk->decide_func = BrList_Decide_Touch;
-    } else if (p_wk->param.type == BR_LIST_TYPE_CURSOR) {
-        p_wk->move_func = BrList_Move_Cursor;
-        p_wk->ismove_func = BrList_IsMove_Cursor;
-        p_wk->decide_func = BrList_Decide_Cursor;
+        p_wk->move_function = BattleRecorderList_Move_Touch;
+        p_wk->ismove_function = BattleRecorderList_IsMove_Touch;
+        p_wk->decide_function = BattleRecorderList_Decide_Touch;
+    } else if (p_wk->param.type == BATTLE_RECORDER_LIST_TYPE_CURSOR) {
+        p_wk->move_function = BattleRecorderList_Move_Cursor;
+        p_wk->ismove_function = BattleRecorderList_IsMove_Cursor;
+        p_wk->decide_function = BattleRecorderList_Decide_Cursor;
         if (p_wk->param.ballCursor != NULL) {
-            BrBallEff_Start(p_wk->param.ballCursor, BR_BALL_EFFECT_ROT_SMALL, &sc_cursor_pos[p_wk->cursor]);
+            BattleRecorderBallEffect_Start(p_wk->param.ballCursor, BATTLE_RECORDER_BALL_EFFECT_ROT_SMALL,
+                                           &sc_cursor_position[p_wk->cursor]);
         }
     }
 
@@ -356,95 +372,96 @@ BrList *BrList_Init(const BrListParam *cp_param, HeapID heapId) {
 
     {
         ClActorSetup setup;
-        BrResObjData obj;
+        BattleRecorderResourceObjData obj;
         u32 display;
         BOOL ret;
 
         MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
         if (cp_param->frame < BGSYS_BG_SUB) {
-            BrRes_LoadOBJ(p_wk->param.res, BR_RES_OBJ_SCROLL_ARROW_M, heapId);
-            ret = BrRes_GetObjData(p_wk->param.res, BR_RES_OBJ_SCROLL_ARROW_M, &obj);
+            BattleRecorderResource_LoadOBJ(p_wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_M, heapId);
+            ret = BattleRecorderResource_GetObjData(p_wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_M, &obj);
             GFL_ASSERT(ret);
             display = CLACT_SURFACE_MAIN;
         } else {
-            BrRes_LoadOBJ(p_wk->param.res, BR_RES_OBJ_SCROLL_ARROW_S, heapId);
-            ret = BrRes_GetObjData(p_wk->param.res, BR_RES_OBJ_SCROLL_ARROW_S, &obj);
+            BattleRecorderResource_LoadOBJ(p_wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_S, heapId);
+            ret = BattleRecorderResource_GetObjData(p_wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_S, &obj);
             GFL_ASSERT(ret);
             display = CLACT_SURFACE_SUB;
         }
         setup.x = 128;
         setup.priority = 0;
         for (i = 0; i < 2; i++) {
-            if (cp_param->type == BR_LIST_TYPE_TOUCH) {
+            if (cp_param->type == BATTLE_RECORDER_LIST_TYPE_TOUCH) {
                 setup.y = i == 0 ? 16 : 128;
             } else {
                 setup.y = i == 0 ? 64 : 184;
             }
             setup.sequence = i;
-            p_wk->clwk[i] = ClActor_Create(cp_param->unit, obj.chr, obj.plt, obj.cell, &setup, display, heapId);
-            ClActor_SetAutoAnim(p_wk->clwk[i], TRUE);
-            ClActor_SetObjMode(p_wk->clwk[i], TRUE);
+            p_wk->cellActorWork[i] =
+                ClActor_Create(cp_param->unit, obj.chr, obj.plt, obj.cell, &setup, display, heapId);
+            ClActor_SetAutoAnim(p_wk->cellActorWork[i], TRUE);
+            ClActor_SetObjMode(p_wk->cellActorWork[i], TRUE);
         }
-        ClActor_SetVisible(p_wk->clwk[0], FALSE);
+        ClActor_SetVisible(p_wk->cellActorWork[0], FALSE);
     }
     {
         ClActorSetup setup;
-        BrResObjData obj;
+        BattleRecorderResourceObjData obj;
         BOOL ret;
 
         MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
         setup.y = 72;
         setup.sequence = 5;
         setup.priority = 0;
-        ret = BrRes_GetObjData(p_wk->param.res, BR_RES_OBJ_CONTROLS_S, &obj);
+        ret = BattleRecorderResource_GetObjData(p_wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
         GFL_ASSERT(ret);
         for (i = 2; i < 4; i++) {
             setup.x = i == 2 ? 24 : 232;
-            p_wk->clwk[i] =
+            p_wk->cellActorWork[i] =
                 ClActor_Create(p_wk->param.unit, obj.chr, obj.plt, obj.cell, &setup, CLACT_SURFACE_SUB, heapId);
-            ClActor_SetObjMode(p_wk->clwk[i], TRUE);
+            ClActor_SetObjMode(p_wk->cellActorWork[i], TRUE);
         }
     }
     {
-        Font *font = BrRes_GetFont(p_wk->param.res);
+        Font *font = BattleRecorderResource_GetFont(p_wk->param.res);
 
         for (i = 0; i < p_wk->param.list_max; i++) {
             const StrBuf *str = p_wk->param.cp_list[i].str;
 
             if (str != NULL) {
-                p_wk->bmp[i] = GFL_BitmapCreate(p_wk->param.w, p_wk->param.str_line, 0x20, heapId);
+                p_wk->bmp[i] = GFL_BitmapCreate(p_wk->param.w, p_wk->param.string_line, 0x20, heapId);
                 GFL_BitmapFill(p_wk->bmp[i], 0);
                 GFL_TextRendererDrawToBitmapEx(p_wk->bmp[i], 0, 0, str, font, 0x3da0);
             }
         }
     }
-    BrList_WriteCore(p_wk, p_wk->list);
+    BattleRecorderList_WriteCore(p_wk, p_wk->list);
 
     if (cp_param->list_max < p_wk->line_max) {
         p_wk->is_slide = FALSE;
-        ClActor_SetVisible(p_wk->clwk[0], FALSE);
-        ClActor_SetVisible(p_wk->clwk[1], FALSE);
+        ClActor_SetVisible(p_wk->cellActorWork[0], FALSE);
+        ClActor_SetVisible(p_wk->cellActorWork[1], FALSE);
     } else {
         p_wk->is_slide = TRUE;
-        BrList_UpdateArrow(p_wk);
+        BattleRecorderList_UpdateArrow(p_wk);
     }
 
-    if (BrList_IsMove(p_wk)) {
+    if (BattleRecorderList_IsMove(p_wk)) {
         for (i = 2; i < 4; i++) {
-            ClActor_SetAutoAnim(p_wk->clwk[i], TRUE);
+            ClActor_SetAutoAnim(p_wk->cellActorWork[i], TRUE);
         }
     }
     return p_wk;
 }
 
-void BrList_Exit(BrList *p_wk) {
+void BattleRecorderList_Exit(BrList *p_wk) {
     int i;
 
     if (p_wk->param.ballCursor != NULL) {
-        BrBallEff_Start(p_wk->param.ballCursor, BR_BALL_EFFECT_NONE, NULL);
+        BattleRecorderBallEffect_Start(p_wk->param.ballCursor, BATTLE_RECORDER_BALL_EFFECT_NONE, NULL);
     }
     for (i = 0; i < 4; i++) {
-        ClActor_Delete(p_wk->clwk[i]);
+        ClActor_Delete(p_wk->cellActorWork[i]);
     }
     for (i = 0; i < p_wk->param.list_max; i++) {
         if (p_wk->bmp[i] != NULL && p_wk->param.cp_list[i].str != NULL) {
@@ -454,9 +471,9 @@ void BrList_Exit(BrList *p_wk) {
     BmpWin_ClearScreen(p_wk->bmpwin);
     BmpWin_Free(p_wk->bmpwin);
     if (p_wk->param.frame < BGSYS_BG_SUB) {
-        BrRes_UnloadOBJ(p_wk->param.res, BR_RES_OBJ_SCROLL_ARROW_M);
+        BattleRecorderResource_UnloadOBJ(p_wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_M);
     } else {
-        BrRes_UnloadOBJ(p_wk->param.res, BR_RES_OBJ_SCROLL_ARROW_S);
+        BattleRecorderResource_UnloadOBJ(p_wk->param.res, BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_S);
     }
     if (p_wk->param.pos != NULL) {
         p_wk->param.pos->list = p_wk->list;
@@ -465,76 +482,79 @@ void BrList_Exit(BrList *p_wk) {
     GFL_HeapFree(p_wk);
 }
 
-void BrList_Main(BrList *p_wk) {
-    if (BrList_IsMove(p_wk)) {
-        p_wk->slide = BrList_GetSlide(p_wk);
+void BattleRecorderList_Main(BrList *p_wk) {
+    if (BattleRecorderList_IsMove(p_wk)) {
+        p_wk->slide = BattleRecorderList_GetSlide(p_wk);
         if (p_wk->slide != 0) {
-            if (p_wk->move_func(p_wk, p_wk->slide)) {
+            if (p_wk->move_function(p_wk, p_wk->slide)) {
                 if (!GFL_SndIsPlaying(0x6fe)) {
                     GFL_SndSEPlay(0x6fe);
                 }
-                BrList_WriteCore(p_wk, p_wk->list);
+                BattleRecorderList_WriteCore(p_wk, p_wk->list);
             }
-            BrList_UpdateArrow(p_wk);
+            BattleRecorderList_UpdateArrow(p_wk);
         }
     }
-    p_wk->decide_func(p_wk);
+    p_wk->decide_function(p_wk);
 }
 
-BOOL BrList_IsMove(BrList *p_wk) {
-    return p_wk->ismove_func(p_wk);
+BOOL BattleRecorderList_IsMove(BrList *p_wk) {
+    return p_wk->ismove_function(p_wk);
 }
 
-u32 BrList_GetSelect(const BrList *cp_wk) {
-    return cp_wk->select;
+u32 BattleRecorderList_GetSelect(const BrList *cp_work) {
+    return cp_work->select;
 }
 
-void BrList_SetBmp(BrList *p_wk, u32 idx, GFLBitmap *bmp) {
+void BattleRecorderList_SetBmp(BrList *p_wk, u32 idx, GFLBitmap *bmp) {
     GFL_ASSERT(idx < p_wk->param.list_max);
     GFL_ASSERT(p_wk->param.cp_list[idx].str == NULL);
     p_wk->bmp[idx] = bmp;
 }
 
-GFLBitmap *BrList_GetBmp(const BrList *cp_wk, u32 idx) {
-    GFL_ASSERT(idx < cp_wk->param.list_max);
-    return cp_wk->bmp[idx];
+GFLBitmap *BattleRecorderList_GetBmp(const BrList *cp_work, u32 idx) {
+    // GFL_ASSERT written out: the game prints the names this code had before, for cp_work (cp_wk)
+    if (!(idx < cp_work->param.list_max)) {
+        GFL_DebugAssertFail("", 0, "idx < cp_wk->param.list_max");
+    }
+    return cp_work->bmp[idx];
 }
 
-u32 BrList_GetParam(const BrList *cp_wk, u32 paramID) {
+u32 BattleRecorderList_GetParam(const BrList *cp_work, u32 paramID) {
     switch (paramID) {
-    case BR_LIST_PARAM_CURSOR:
-        return cp_wk->cursor;
-    case BR_LIST_PARAM_LIST:
-        return cp_wk->list;
-    case BR_LIST_PARAM_SLIDE:
-        return cp_wk->slide;
-    case BR_LIST_PARAM_LISTMAX:
-        return cp_wk->param.list_max;
+    case BATTLE_RECORDER_LIST_PARAM_CURSOR:
+        return cp_work->cursor;
+    case BATTLE_RECORDER_LIST_PARAM_LIST:
+        return cp_work->list;
+    case BATTLE_RECORDER_LIST_PARAM_SLIDE:
+        return cp_work->slide;
+    case BATTLE_RECORDER_LIST_PARAM_LISTMAX:
+        return cp_work->param.list_max;
     default:
         GFL_ASSERT(0);
         return 0;
     }
 }
 
-void BrList_Write(BrList *p_wk) {
-    BrList_WriteCore(p_wk, p_wk->list);
+void BattleRecorderList_Write(BrList *p_wk) {
+    BattleRecorderList_WriteCore(p_wk, p_wk->list);
 }
 
-static void BrList_WriteCore(BrList *p_wk, u16 list) {
+static void BattleRecorderList_WriteCore(BrList *p_wk, u16 list) {
     int i;
 
     GFL_BitmapFill(BmpWin_GetBitmap(p_wk->bmpwin), 0);
     for (i = list; i < list + p_wk->line_max; i++) {
         if (i < p_wk->param.list_max && p_wk->bmp[i] != NULL) {
-            BrList_BlitBmp(p_wk->bmp[i], BmpWin_GetBitmap(p_wk->bmpwin), 0, 0, 0, (i - list) * p_wk->param.str_line,
-                           p_wk->param.w, p_wk->param.str_line);
+            BattleRecorderList_BlitBmp(p_wk->bmp[i], BmpWin_GetBitmap(p_wk->bmpwin), 0, 0, 0,
+                                       (i - list) * p_wk->param.string_line, p_wk->param.w, p_wk->param.string_line);
         }
     }
     BmpWin_FlushChar(p_wk->bmpwin);
 }
 
 // The direction the list is dragged in, a step each time the touch moves 8 pixels
-static s32 BrList_GetSlide(BrList *p_wk) {
+static s32 BattleRecorderList_GetSlide(BrList *p_wk) {
     s32 ret = 0;
 
     if (GFL_HIDGetTouchHeldRect(sc_slide_rect) != TOUCH_RECT_NONE) {
@@ -563,14 +583,15 @@ static s32 BrList_GetSlide(BrList *p_wk) {
 }
 
 // Copies whole rows of characters from one bitmap to another of the same width
-static void BrList_BlitBmp(GFLBitmap *src, GFLBitmap *dst, u16 src_x, u16 src_y, u16 dst_x, u16 dst_y, u16 w, u16 h) {
+static void BattleRecorderList_BlitBmp(GFLBitmap *src, GFLBitmap *dst, u16 src_x, u16 src_y, u16 dst_x, u16 dst_y,
+                                       u16 w, u16 h) {
     u8 *p_src = GFL_BitmapGetPixelData(src);
     u8 *p_dst = GFL_BitmapGetPixelData(dst);
 
     MIi_CpuCopy32(p_src + (w * src_y + src_x) * 0x20, p_dst + (w * dst_y + dst_x) * 0x20, w * h * 0x20);
 }
 
-static BOOL BrList_Move_Touch(BrList *p_wk, s32 dir) {
+static BOOL BattleRecorderList_Move_Touch(BrList *p_wk, s32 dir) {
     if (p_wk->list != 0 && dir == -1) {
         p_wk->list += dir;
         return TRUE;
@@ -583,7 +604,7 @@ static BOOL BrList_Move_Touch(BrList *p_wk, s32 dir) {
 }
 
 // The cursor moves to the middle row, then the list scrolls under it
-static BOOL BrList_Move_Cursor(BrList *p_wk, s32 dir) {
+static BOOL BattleRecorderList_Move_Cursor(BrList *p_wk, s32 dir) {
     BOOL ret = FALSE;
     int line = p_wk->line_max;
     int center = (line - 1) / 2 + (line - 1) % 2;
@@ -607,81 +628,82 @@ static BOOL BrList_Move_Cursor(BrList *p_wk, s32 dir) {
     }
 
     if (ret && p_wk->param.ballCursor != NULL) {
-        BrBallEff_Start(p_wk->param.ballCursor, BR_BALL_EFFECT_ROT_SMALL, &sc_cursor_pos[p_wk->cursor]);
+        BattleRecorderBallEffect_Start(p_wk->param.ballCursor, BATTLE_RECORDER_BALL_EFFECT_ROT_SMALL,
+                                       &sc_cursor_position[p_wk->cursor]);
     }
     return ret;
 }
 
-static BOOL BrList_IsMove_Touch(BrList *p_wk) {
+static BOOL BattleRecorderList_IsMove_Touch(BrList *p_wk) {
     return p_wk->param.list_max >= p_wk->line_max;
 }
 
-static BOOL BrList_IsMove_Cursor(BrList *p_wk) {
+static BOOL BattleRecorderList_IsMove_Cursor(BrList *p_wk) {
     return p_wk->param.list_max > 1;
 }
 
-static void BrList_Decide_Touch(BrList *p_wk) {
+static void BattleRecorderList_Decide_Touch(BrList *p_wk) {
     s32 trg;
 
-    p_wk->select = BR_LIST_SELECT_NONE;
+    p_wk->select = BATTLE_RECORDER_LIST_SELECT_NONE;
     trg = GFL_HIDGetTouchPressedRect(p_wk->hittbl);
     if (trg != TOUCH_RECT_NONE) {
         if (p_wk->param.ballDecide != NULL) {
             u32 x, y;
-            BrPoint pos;
+            BattleRecorderPoint pos;
 
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BrBallEff_Start(p_wk->param.ballDecide, BR_BALL_EFFECT_SPREAD, &pos);
+            BattleRecorderBallEffect_Start(p_wk->param.ballDecide, BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
         }
         GFL_SndSEPlay(0x703);
         p_wk->select = p_wk->param.cp_list[trg + p_wk->list].param;
     }
 }
 
-static void BrList_Decide_Cursor(BrList *p_wk) {
+static void BattleRecorderList_Decide_Cursor(BrList *p_wk) {
     p_wk->select = p_wk->param.cp_list[p_wk->cursor + p_wk->list].param;
 }
 
-BrMsgWin *BrText_Init(BrRes *res, PrintQueue *que, HeapID heapId) {
+BrMsgWin *BattleRecorderText_Init(BrRes *res, PrintQueue *que, HeapID heapId) {
     BrMsgWin *p_wk;
 
-    BrRes_LoadBG(res, BR_RES_BG_TEXT, heapId);
-    p_wk = BrMsgWin_Init(0, 1, 19, 30, 4, 2, que, heapId);
+    BattleRecorderResource_LoadBG(res, BATTLE_RECORDER_RESOURCE_BG_TEXT, heapId);
+    p_wk = BattleRecorderMessageWindow_Init(0, 1, 19, 30, 4, 2, que, heapId);
     p_wk->clear_color = 12;
     return p_wk;
 }
 
-void BrText_Exit(BrMsgWin *p_wk, BrRes *res) {
-    BrMsgWin_Exit(p_wk);
-    BrRes_UnloadBG(res, BR_RES_BG_TEXT);
+void BattleRecorderText_Exit(BrMsgWin *p_wk, BrRes *res) {
+    BattleRecorderMessageWindow_Exit(p_wk);
+    BattleRecorderResource_UnloadBG(res, BATTLE_RECORDER_RESOURCE_BG_TEXT);
 }
 
-void BrText_Print(BrMsgWin *p_wk, BrRes *res, u32 msgID) {
-    Font *font = BrRes_GetFont(res);
+void BattleRecorderText_Print(BrMsgWin *p_wk, BrRes *res, u32 messageID) {
+    Font *font = BattleRecorderResource_GetFont(res);
 
-    BrMsgWin_Print(p_wk, BrRes_GetMsgData(res), msgID, font, 0x3dac);
+    BattleRecorderMessageWindow_Print(p_wk, BattleRecorderResource_GetMessageData(res), messageID, font, 0x3dac);
 }
 
-void BrText_PrintBuf(BrMsgWin *p_wk, BrRes *res, const StrBuf *str) {
-    BrMsgWin_PrintBuf(p_wk, str, BrRes_GetFont(res), 0x3dac);
+void BattleRecorderText_PrintBuf(BrMsgWin *p_wk, BrRes *res, const StrBuf *str) {
+    BattleRecorderMessageWindow_PrintBuf(p_wk, str, BattleRecorderResource_GetFont(res), 0x3dac);
 }
 
-BOOL BrText_Main(BrMsgWin *p_wk) {
-    return BrMsgWin_Main(p_wk);
+BOOL BattleRecorderText_Main(BrMsgWin *p_wk) {
+    return BattleRecorderMessageWindow_Main(p_wk);
 }
 
 enum {
-    BR_PROFILE_WIN_NAME = 0,
-    BR_PROFILE_WIN_BIRTH_MONTH = 1,
-    BR_PROFILE_WIN_COUNTRY = 3,
-    BR_PROFILE_WIN_REGION = 4,
-    BR_PROFILE_WIN_INTRODUCTION = 6,
+    BATTLE_RECORDER_PROFILE_WINDOW_NAME = 0,
+    BATTLE_RECORDER_PROFILE_WINDOW_BIRTH_MONTH = 1,
+    BATTLE_RECORDER_PROFILE_WINDOW_COUNTRY = 3,
+    BATTLE_RECORDER_PROFILE_WINDOW_REGION = 4,
+    BATTLE_RECORDER_PROFILE_WINDOW_INTRODUCTION = 6,
 };
 
-BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *unit, PrintQueue *que, u32 type,
-                          HeapID heapId) {
+BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *unit, PrintQueue *que,
+                                      u32 type, HeapID heapId) {
     BrProfile *p_wk;
     Font *font;
     int i;
@@ -691,77 +713,79 @@ BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *uni
     p_wk = GFL_HeapAllocate(heapId, sizeof(BrProfile), FALSE, "br_util.c", 1345);
     MI_CpuFill8(p_wk, 0, sizeof(BrProfile));
     p_wk->res = res;
-    font = BrRes_GetFont(res);
+    font = BattleRecorderResource_GetFont(res);
     p_wk->pms = PMSDraw_Create(unit, CLACT_VRAM_MAIN, que, font, 7, 1, heapId);
     PMSDraw_SetObjMode(p_wk->pms, 0, TRUE);
-    BrRes_LoadBG(p_wk->res, BR_RES_BG_PROFILE, heapId);
-    msg = BrRes_GetMsgData(res);
-    wordset = BrRes_GetWordSet(res);
+    BattleRecorderResource_LoadBG(p_wk->res, BATTLE_RECORDER_RESOURCE_BG_PROFILE, heapId);
+    msg = BattleRecorderResource_GetMessageData(res);
+    wordset = BattleRecorderResource_GetWordSet(res);
 
-    for (i = 0; i < BR_PROFILE_MSGWIN_MAX; i++) {
-        const BrProfileMsgWinData *cp_data = &sc_profile_msgwin[i];
+    for (i = 0; i < BATTLE_RECORDER_PROFILE_MSGWIN_MAX; i++) {
+        const BattleRecorderProfileMessageWindowData *cp_data = &sc_profile_msgwin[i];
         BOOL isPrint;
         StrBuf *str;
         StrBuf *src;
 
-        p_wk->msgwin[i] = BrMsgWin_Init(1, cp_data->x, cp_data->y, cp_data->w, cp_data->h, 14, que, heapId);
-        BrMsgWin_SetPos(p_wk->msgwin[i], 0, 1, BR_MSGWIN_POS_ABSOLUTE);
+        p_wk->msgwin[i] =
+            BattleRecorderMessageWindow_Init(1, cp_data->x, cp_data->y, cp_data->w, cp_data->h, 14, que, heapId);
+        BattleRecorderMessageWindow_SetPosition(p_wk->msgwin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
         isPrint = TRUE;
 
         switch (i) {
-        case BR_PROFILE_WIN_NAME: {
+        case BATTLE_RECORDER_PROFILE_WINDOW_NAME: {
             StrBuf *name;
 
             str = GFL_StrBufCreate(128, heapId);
             name = GdsProfile_CreateNameStrBuf(cp_profile, heapId);
-            src = GFL_MsgDataLoadStrbufNew(msg, cp_data->msgID);
+            src = GFL_MsgDataLoadStrbufNew(msg, cp_data->messageID);
             GFL_WordSetSetStrbuf(wordset, 0, name, GdsProfile_GetSex(cp_profile), TRUE, 2);
             GFL_WordSetFormatStrbuf(wordset, str, src);
             GFL_StrBufFree(name);
             GFL_StrBufFree(src);
             break;
         }
-        case BR_PROFILE_WIN_BIRTH_MONTH: {
+        case BATTLE_RECORDER_PROFILE_WINDOW_BIRTH_MONTH: {
             u32 month = GdsProfile_GetBirthMonth(cp_profile);
 
             str = GFL_StrBufCreate(128, heapId);
-            src = GFL_MsgDataLoadStrbufNew(msg, cp_data->msgID);
+            src = GFL_MsgDataLoadStrbufNew(msg, cp_data->messageID);
             loadMonthToStrbuf(wordset, 0, month);
             GFL_WordSetFormatStrbuf(wordset, str, src);
             GFL_StrBufFree(src);
             break;
         }
-        case BR_PROFILE_WIN_COUNTRY: {
+        case BATTLE_RECORDER_PROFILE_WINDOW_COUNTRY: {
             u32 country = GdsProfile_GetCountry(cp_profile);
 
             str = GFL_StrBufCreate(128, heapId);
-            src = GFL_MsgDataLoadStrbufNew(msg, cp_data->msgID);
+            src = GFL_MsgDataLoadStrbufNew(msg, cp_data->messageID);
             loadCountryToStrbuf(wordset, 0, country);
             GFL_WordSetFormatStrbuf(wordset, str, src);
             GFL_StrBufFree(src);
-            BrMsgWin_SetPos(p_wk->msgwin[i], 8, 1, BR_MSGWIN_POS_ABSOLUTE);
+            BattleRecorderMessageWindow_SetPosition(p_wk->msgwin[i], 8, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
             break;
         }
-        case BR_PROFILE_WIN_REGION: {
+        case BATTLE_RECORDER_PROFILE_WINDOW_REGION: {
             u32 country = GdsProfile_GetCountry(cp_profile);
             u32 area = GdsProfile_GetRegion(cp_profile);
 
             str = GFL_StrBufCreate(128, heapId);
-            src = GFL_MsgDataLoadStrbufNew(msg, cp_data->msgID);
+            src = GFL_MsgDataLoadStrbufNew(msg, cp_data->messageID);
             loadCountryAreaToStrbuf(wordset, 0, country, area);
             GFL_WordSetFormatStrbuf(wordset, str, src);
             GFL_StrBufFree(src);
-            BrMsgWin_SetPos(p_wk->msgwin[i], 8, 1, BR_MSGWIN_POS_ABSOLUTE);
+            BattleRecorderMessageWindow_SetPosition(p_wk->msgwin[i], 8, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
             break;
         }
-        case BR_PROFILE_WIN_INTRODUCTION: {
+        case BATTLE_RECORDER_PROFILE_WINDOW_INTRODUCTION: {
             PMSData pms;
 
             src = GdsProfile_GetIntroduction(cp_profile, &pms, heapId);
             if (src != NULL) {
                 str = GFL_StrBufClone(src, heapId);
                 GFL_StrBufFree(src);
-                BrMsgWin_SetPos(p_wk->msgwin[i], 8, 1, BR_MSGWIN_POS_ABSOLUTE);
+                BattleRecorderMessageWindow_SetPosition(p_wk->msgwin[i], 8, 1,
+                                                        BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
             } else {
                 PMSDrawPos pos = { 8, 0 };
 
@@ -773,12 +797,12 @@ BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *uni
             break;
         }
         default:
-            str = GFL_MsgDataLoadStrbufNew(msg, cp_data->msgID);
+            str = GFL_MsgDataLoadStrbufNew(msg, cp_data->messageID);
             break;
         }
 
         if (isPrint) {
-            BrMsgWin_PrintBuf(p_wk->msgwin[i], str, font, 0x3da0);
+            BattleRecorderMessageWindow_PrintBuf(p_wk->msgwin[i], str, font, 0x3da0);
             GFL_StrBufFree(str);
         }
     }
@@ -793,27 +817,27 @@ BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *uni
             ArcTool *handle = GFL_ArcSysCreateFileHandle(7, HEAPID_TAIL(heapId));
             ClActorSetup setup;
 
-            p_wk->pokeIconPlt =
+            p_wk->pokemonIconPlt =
                 ClActSys_LoadPlttEx(handle, PokeIcon_GetPaletteFile(), CLACT_VRAM_MAIN, 0x80, HEAPID_TAIL(heapId));
-            p_wk->pokeIconCel = ClActSys_LoadCellAnims(handle, PokeIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(),
-                                                       HEAPID_TAIL(heapId));
-            p_wk->pokeIconChr = ClActSys_LoadChars(handle, PokeParty_GetIconIndex(species, form, gender, egg), FALSE,
-                                                   CLACT_VRAM_MAIN, HEAPID_TAIL(heapId));
+            p_wk->pokemonIconCel = ClActSys_LoadCellAnims(handle, PokeIcon_GetCellFile_Main(),
+                                                          getOBJTileMapping_MainEng(), HEAPID_TAIL(heapId));
+            p_wk->pokemonIconCharacter = ClActSys_LoadChars(handle, PokeParty_GetIconIndex(species, form, gender, egg),
+                                                            FALSE, CLACT_VRAM_MAIN, HEAPID_TAIL(heapId));
             GFL_ArcToolFree(handle);
 
             MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
             setup.x = 75;
             setup.y = 64;
             setup.sequence = 1;
-            p_wk->pokeIcon = ClActor_Create(unit, p_wk->pokeIconChr, p_wk->pokeIconPlt, p_wk->pokeIconCel, &setup,
-                                            CLACT_SURFACE_MAIN, heapId);
-            ClActor_SetPalette(p_wk->pokeIcon, PokeIcon_GetPalette(species, form, gender, egg), 0);
-            ClActor_SetObjMode(p_wk->pokeIcon, TRUE);
+            p_wk->pokemonIcon = ClActor_Create(unit, p_wk->pokemonIconCharacter, p_wk->pokemonIconPlt,
+                                               p_wk->pokemonIconCel, &setup, CLACT_SURFACE_MAIN, heapId);
+            ClActor_SetPalette(p_wk->pokemonIcon, PokeIcon_GetPalette(species, form, gender, egg), 0);
+            ClActor_SetObjMode(p_wk->pokemonIcon, TRUE);
         }
     }
 
     switch (type) {
-    case BR_PROFILE_TYPE_TRAINER: {
+    case BATTLE_RECORDER_PROFILE_TYPE_TRAINER: {
         u32 cel, chr, plt, anm;
         ArcTool *handle;
 
@@ -831,17 +855,17 @@ BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *uni
         handle = GFL_ArcSysCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_TAIL(heapId));
         p_wk->trainerPlt = ClActSys_LoadPlttRange(handle, plt, CLACT_VRAM_MAIN, 0x1a0, 0, 1, heapId);
         p_wk->trainerCel = ClActSys_LoadCellAnims(handle, cel, anm, heapId);
-        p_wk->trainerChr = ClActSys_LoadChars(handle, chr, FALSE, CLACT_VRAM_MAIN, heapId);
+        p_wk->trainerCharacter = ClActSys_LoadChars(handle, chr, FALSE, CLACT_VRAM_MAIN, heapId);
         GFL_ArcToolFree(handle);
         break;
     }
-    case BR_PROFILE_TYPE_UNION: {
+    case BATTLE_RECORDER_PROFILE_TYPE_UNION: {
         u32 view = GdsProfile_GetUnionView(cp_profile);
         ArcTool *handle = GFL_ArcSysCreateFileHandle(ARCID_WIFI_UNIONCHAR, HEAPID_TAIL(heapId));
 
         p_wk->trainerPlt = ClActSys_LoadPlttRange(handle, 0, CLACT_VRAM_MAIN, 0x1a0, sc_union_plt[view], 1, heapId);
         p_wk->trainerCel = ClActSys_LoadCellAnims(handle, 65, 66, heapId);
-        p_wk->trainerChr = ClActSys_LoadChars(handle, view + 49, FALSE, CLACT_VRAM_MAIN, heapId);
+        p_wk->trainerCharacter = ClActSys_LoadChars(handle, view + 49, FALSE, CLACT_VRAM_MAIN, heapId);
         GFL_ArcToolFree(handle);
         break;
     }
@@ -853,7 +877,7 @@ BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *uni
         MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
         setup.x = 48;
         setup.y = 64;
-        p_wk->trainer = ClActor_Create(unit, p_wk->trainerChr, p_wk->trainerPlt, p_wk->trainerCel, &setup,
+        p_wk->trainer = ClActor_Create(unit, p_wk->trainerCharacter, p_wk->trainerPlt, p_wk->trainerCel, &setup,
                                        CLACT_SURFACE_MAIN, heapId);
         ClActor_SetPalette(p_wk->trainer, 0, 1);
         ClActor_SetObjMode(p_wk->trainer, TRUE);
@@ -861,351 +885,354 @@ BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *uni
     return p_wk;
 }
 
-void BrProfile_Exit(BrProfile *p_wk) {
+void BattleRecorderProfile_Exit(BrProfile *p_wk) {
     int i;
 
     if (p_wk->trainer != NULL) {
         ClActor_Delete(p_wk->trainer);
         ClActSys_FreePltt(p_wk->trainerPlt);
-        ClActSys_FreeChars(p_wk->trainerChr);
+        ClActSys_FreeChars(p_wk->trainerCharacter);
         ClActSys_FreeCellAnims(p_wk->trainerCel);
     }
-    if (p_wk->pokeIcon != NULL) {
-        ClActor_Delete(p_wk->pokeIcon);
-        ClActSys_FreePltt(p_wk->pokeIconPlt);
-        ClActSys_FreeChars(p_wk->pokeIconChr);
-        ClActSys_FreeCellAnims(p_wk->pokeIconCel);
+    if (p_wk->pokemonIcon != NULL) {
+        ClActor_Delete(p_wk->pokemonIcon);
+        ClActSys_FreePltt(p_wk->pokemonIconPlt);
+        ClActSys_FreeChars(p_wk->pokemonIconCharacter);
+        ClActSys_FreeCellAnims(p_wk->pokemonIconCel);
     }
-    for (i = 0; i < BR_PROFILE_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_PROFILE_MSGWIN_MAX; i++) {
         if (p_wk->msgwin[i] != NULL) {
-            BrMsgWin_Exit(p_wk->msgwin[i]);
+            BattleRecorderMessageWindow_Exit(p_wk->msgwin[i]);
             p_wk->msgwin[i] = NULL;
         }
     }
     PMSDraw_Delete(p_wk->pms);
-    BrRes_UnloadBG(p_wk->res, BR_RES_BG_PROFILE);
+    BattleRecorderResource_UnloadBG(p_wk->res, BATTLE_RECORDER_RESOURCE_BG_PROFILE);
     GFL_HeapFree(p_wk);
     GFL_BGSysLoadScr(1);
 }
 
-BOOL BrProfile_Main(BrProfile *p_wk) {
+BOOL BattleRecorderProfile_Main(BrProfile *p_wk) {
     BOOL isEnd = TRUE;
     int i;
 
-    for (i = 0; i < BR_PROFILE_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_PROFILE_MSGWIN_MAX; i++) {
         if (p_wk->msgwin[i] != NULL) {
-            isEnd &= BrMsgWin_Main(p_wk->msgwin[i]);
+            isEnd &= BattleRecorderMessageWindow_Main(p_wk->msgwin[i]);
         }
     }
     PMSDraw_Main(p_wk->pms);
     return isEnd;
 }
 
-BrSeq *BrSeq_Init(void *p_wk_adrs, BrSeqFunc seq_function, HeapID heapId) {
+BrSeq *BattleRecorderSequence_Init(void *p_work_adrs, BattleRecorderSequenceFunction sequence_function, HeapID heapId) {
     BrSeq *p_wk = GFL_HeapAllocate(heapId, sizeof(BrSeq), FALSE, "br_util.c", 1698);
 
     MI_CpuFill8(p_wk, 0, sizeof(BrSeq));
-    p_wk->p_wk_adrs = p_wk_adrs;
-    BrSeq_SetNext(p_wk, seq_function);
+    p_wk->p_work_adrs = p_work_adrs;
+    BattleRecorderSequence_SetNext(p_wk, sequence_function);
     return p_wk;
 }
 
-void BrSeq_Exit(BrSeq *p_wk) {
+void BattleRecorderSequence_Exit(BrSeq *p_wk) {
     GFL_HeapFree(p_wk);
 }
 
-void BrSeq_Main(BrSeq *p_wk) {
-    if (p_wk->seq_function != NULL) {
-        p_wk->seq_function(p_wk, &p_wk->seq, p_wk->p_wk_adrs);
+void BattleRecorderSequence_Main(BrSeq *p_wk) {
+    if (p_wk->sequence_function != NULL) {
+        p_wk->sequence_function(p_wk, &p_wk->seq, p_wk->p_work_adrs);
     }
 }
 
-BOOL BrSeq_IsEnd(const BrSeq *cp_wk) {
-    return cp_wk->seq_function == NULL;
+BOOL BattleRecorderSequence_IsEnd(const BrSeq *cp_work) {
+    return cp_work->sequence_function == NULL;
 }
 
-void BrSeq_SetNext(BrSeq *p_wk, BrSeqFunc seq_function) {
-    p_wk->seq_function = seq_function;
+void BattleRecorderSequence_SetNext(BrSeq *p_wk, BattleRecorderSequenceFunction sequence_function) {
+    p_wk->sequence_function = sequence_function;
     p_wk->seq = 0;
 }
 
-void BrSeq_End(BrSeq *p_wk) {
-    BrSeq_SetNext(p_wk, NULL);
+void BattleRecorderSequence_End(BrSeq *p_wk) {
+    BattleRecorderSequence_SetNext(p_wk, NULL);
 }
 
-BOOL BrSeq_IsComp(const BrSeq *cp_wk, BrSeqFunc seq_function) {
-    return cp_wk->seq_function == seq_function;
+BOOL BattleRecorderSequence_IsComp(const BrSeq *cp_work, BattleRecorderSequenceFunction sequence_function) {
+    return cp_work->sequence_function == sequence_function;
 }
 
-BrBallEffect *BrBallEff_Init(CellActorUnit *unit, BrRes *res, u32 display, HeapID heapId) {
+BrBallEffect *BattleRecorderBallEffect_Init(CellActorUnit *unit, BrRes *res, u32 display, HeapID heapId) {
     BrBallEffect *p_wk = GFL_HeapAllocate(heapId, sizeof(BrBallEffect), FALSE, "br_util.c", 1994);
     int i;
 
     MI_CpuFill8(p_wk, 0, sizeof(BrBallEffect));
     p_wk->res = res;
     p_wk->display = display;
-    p_wk->seq = BrSeq_Init(p_wk, BrBallEff_Seq_Wait, heapId);
-    BrRes_LoadOBJ(p_wk->res, display + BR_RES_OBJ_BALL_M, heapId);
+    p_wk->seq = BattleRecorderSequence_Init(p_wk, BattleRecorderBallEffect_Sequence_Wait, heapId);
+    BattleRecorderResource_LoadOBJ(p_wk->res, display + BATTLE_RECORDER_RESOURCE_OBJ_BALL_M, heapId);
     {
         ClActorSetup setup;
-        BrResObjData obj;
+        BattleRecorderResourceObjData obj;
         BOOL ret;
 
         MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
-        ret = BrRes_GetObjData(p_wk->res, display + BR_RES_OBJ_BALL_M, &obj);
+        ret = BattleRecorderResource_GetObjData(p_wk->res, display + BATTLE_RECORDER_RESOURCE_OBJ_BALL_M, &obj);
         GFL_ASSERT(ret);
-        for (i = 0; i < BR_BALL_NUM; i++) {
-            p_wk->clwk[i] = ClActor_Create(unit, obj.chr, obj.plt, obj.cell, &setup, display, heapId);
-            ClActor_SetVisible(p_wk->clwk[i], FALSE);
-            ClActor_SetObjMode(p_wk->clwk[i], TRUE);
+        for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+            p_wk->cellActorWork[i] = ClActor_Create(unit, obj.chr, obj.plt, obj.cell, &setup, display, heapId);
+            ClActor_SetVisible(p_wk->cellActorWork[i], FALSE);
+            ClActor_SetObjMode(p_wk->cellActorWork[i], TRUE);
         }
     }
     return p_wk;
 }
 
-void BrBallEff_Exit(BrBallEffect *p_wk) {
+void BattleRecorderBallEffect_Exit(BrBallEffect *p_wk) {
     int i;
 
-    for (i = 0; i < BR_BALL_NUM; i++) {
-        ClActor_Delete(p_wk->clwk[i]);
+    for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+        ClActor_Delete(p_wk->cellActorWork[i]);
     }
-    BrRes_UnloadOBJ(p_wk->res, p_wk->display + BR_RES_OBJ_BALL_M);
-    BrSeq_Exit(p_wk->seq);
+    BattleRecorderResource_UnloadOBJ(p_wk->res, p_wk->display + BATTLE_RECORDER_RESOURCE_OBJ_BALL_M);
+    BattleRecorderSequence_Exit(p_wk->seq);
     GFL_HeapFree(p_wk);
 }
 
-void BrBallEff_Main(BrBallEffect *p_wk) {
-    BrSeq_Main(p_wk->seq);
+void BattleRecorderBallEffect_Main(BrBallEffect *p_wk) {
+    BattleRecorderSequence_Main(p_wk->seq);
 }
 
-void BrBallEff_Start(BrBallEffect *p_wk, u32 type, const BrPoint *pos) {
+void BattleRecorderBallEffect_Start(BrBallEffect *p_wk, u32 type, const BattleRecorderPoint *pos) {
     if (pos != NULL) {
         p_wk->pos = *pos;
         p_wk->p_follow = pos;
     }
     p_wk->is_end = FALSE;
-    if (type == BR_BALL_EFFECT_NONE && BrSeq_IsComp(p_wk->seq, BrBallEff_Seq_Rot)) {
+    if (type == BATTLE_RECORDER_BALL_EFFECT_NONE &&
+        BattleRecorderSequence_IsComp(p_wk->seq, BattleRecorderBallEffect_Sequence_Rot)) {
         GFL_SndSEPlay(0x701);
     }
     switch (type) {
-    case BR_BALL_EFFECT_NONE:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_Wait);
+    case BATTLE_RECORDER_BALL_EFFECT_NONE:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_Wait);
         break;
-    case BR_BALL_EFFECT_SPREAD:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_Spread);
+    case BATTLE_RECORDER_BALL_EFFECT_SPREAD:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_Spread);
         break;
-    case BR_BALL_EFFECT_LINE:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_Line);
+    case BATTLE_RECORDER_BALL_EFFECT_LINE:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_Line);
         break;
-    case BR_BALL_EFFECT_LINE_ROT:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_LineRot);
+    case BATTLE_RECORDER_BALL_EFFECT_LINE_ROT:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_LineRot);
         break;
-    case BR_BALL_EFFECT_ROT:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_Rot);
+    case BATTLE_RECORDER_BALL_EFFECT_ROT:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_Rot);
         break;
-    case BR_BALL_EFFECT_ROT_SMALL:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_RotSmall);
+    case BATTLE_RECORDER_BALL_EFFECT_ROT_SMALL:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_RotSmall);
         break;
-    case BR_BALL_EFFECT_STOP:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_Stop);
+    case BATTLE_RECORDER_BALL_EFFECT_STOP:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_Stop);
         break;
-    case BR_BALL_EFFECT_TOUCH:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_Touch);
+    case BATTLE_RECORDER_BALL_EFFECT_TOUCH:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_Touch);
         break;
-    case BR_BALL_EFFECT_RING:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_Ring);
+    case BATTLE_RECORDER_BALL_EFFECT_RING:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_Ring);
         break;
     }
 }
 
-BOOL BrBallEff_IsEnd(const BrBallEffect *cp_wk) {
-    return cp_wk->is_end;
+BOOL BattleRecorderBallEffect_IsEnd(const BrBallEffect *cp_work) {
+    return cp_work->is_end;
 }
 
-void BrBallEff_SetAnmSeq(BrBallEffect *p_wk, u32 seq) {
+void BattleRecorderBallEffect_SetAnimSequence(BrBallEffect *p_wk, u32 seq) {
     int i;
 
-    for (i = 0; i < BR_BALL_NUM; i++) {
-        ClActor_SetSequence(p_wk->clwk[i], seq);
+    for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+        ClActor_SetSequence(p_wk->cellActorWork[i], seq);
     }
 }
 
 enum {
-    BR_BALL_WAIT_STEP_HIDE = 0,
-    BR_BALL_WAIT_STEP_IDLE = 1,
+    BATTLE_RECORDER_BALL_WAIT_STEP_HIDE = 0,
+    BATTLE_RECORDER_BALL_WAIT_STEP_IDLE = 1,
 };
 
-static void BrBallEff_Seq_Wait(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBallEffect *p_wk = p_wk_adrs;
+static void BattleRecorderBallEffect_Sequence_Wait(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBallEffect *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BALL_WAIT_STEP_HIDE:
-        for (i = 0; i < BR_BALL_NUM; i++) {
-            ClActor_SetVisible(p_wk->clwk[i], FALSE);
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BALL_WAIT_STEP_HIDE:
+        for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+            ClActor_SetVisible(p_wk->cellActorWork[i], FALSE);
         }
         p_wk->is_end = TRUE;
-        *p_seq = BR_BALL_WAIT_STEP_IDLE;
+        *p_sequence = BATTLE_RECORDER_BALL_WAIT_STEP_IDLE;
         break;
-    case BR_BALL_WAIT_STEP_IDLE:
+    case BATTLE_RECORDER_BALL_WAIT_STEP_IDLE:
         break;
     }
 }
 
 enum {
-    BR_BALL_SPREAD_STEP_SETUP = 0,
-    BR_BALL_SPREAD_STEP_SPREAD = 1,
-    BR_BALL_SPREAD_STEP_HIDE = 2,
+    BATTLE_RECORDER_BALL_SPREAD_STEP_SETUP = 0,
+    BATTLE_RECORDER_BALL_SPREAD_STEP_SPREAD = 1,
+    BATTLE_RECORDER_BALL_SPREAD_STEP_HIDE = 2,
 };
 
-static void BrBallEff_Seq_Spread(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBallEffect *p_wk = p_wk_adrs;
+static void BattleRecorderBallEffect_Sequence_Spread(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBallEffect *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BALL_SPREAD_STEP_SETUP:
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BALL_SPREAD_STEP_SETUP:
         p_wk->cnt = 0;
         for (i = 0; i < 6; i++) {
-            BrBallCircle_Init(&p_wk->move[i].circle, &p_wk->pos, 8, 20, 0xffff * i / 6, 0xffff * i / 6 + 0x3333, 15);
-            ClActor_SetVisible(p_wk->clwk[i], TRUE);
+            BattleRecorderBallCircle_Init(&p_wk->move[i].circle, &p_wk->pos, 8, 20, 0xffff * i / 6,
+                                          0xffff * i / 6 + 0x3333, 15);
+            ClActor_SetVisible(p_wk->cellActorWork[i], TRUE);
         }
-        *p_seq = BR_BALL_SPREAD_STEP_SPREAD;
+        *p_sequence = BATTLE_RECORDER_BALL_SPREAD_STEP_SPREAD;
         // fallthrough
-    case BR_BALL_SPREAD_STEP_SPREAD:
+    case BATTLE_RECORDER_BALL_SPREAD_STEP_SPREAD:
         for (i = 0; i < 6; i++) {
-            BrPoint now;
+            BattleRecorderPoint now;
             ClActorPos pos;
 
-            BrBallCircle_Main(&p_wk->move[i].circle, &now, p_wk->cnt);
+            BattleRecorderBallCircle_Main(&p_wk->move[i].circle, &now, p_wk->cnt);
             pos.x = now.x;
             pos.y = now.y;
-            ClActor_SetSurfacePos(p_wk->clwk[i], &pos, p_wk->display);
+            ClActor_SetSurfacePos(p_wk->cellActorWork[i], &pos, p_wk->display);
         }
         if (p_wk->cnt++ > 15) {
-            *p_seq = BR_BALL_SPREAD_STEP_HIDE;
+            *p_sequence = BATTLE_RECORDER_BALL_SPREAD_STEP_HIDE;
         }
         break;
-    case BR_BALL_SPREAD_STEP_HIDE:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_Wait);
+    case BATTLE_RECORDER_BALL_SPREAD_STEP_HIDE:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_Wait);
         break;
     }
 }
 
 enum {
-    BR_BALL_LINE_STEP_SETUP = 0,
-    BR_BALL_LINE_STEP_FOLLOW_LINE = 1,
-    BR_BALL_LINE_STEP_HIDE = 2,
+    BATTLE_RECORDER_BALL_LINE_STEP_SETUP = 0,
+    BATTLE_RECORDER_BALL_LINE_STEP_FOLLOW_LINE = 1,
+    BATTLE_RECORDER_BALL_LINE_STEP_HIDE = 2,
 };
 
-static void BrBallEff_Seq_Line(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBallEffect *p_wk = p_wk_adrs;
+static void BattleRecorderBallEffect_Sequence_Line(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBallEffect *p_wk = p_work_adrs;
     int i;
     ClActorPos pos;
     BOOL isEnd;
 
-    switch (*p_seq) {
-    case BR_BALL_LINE_STEP_SETUP:
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BALL_LINE_STEP_SETUP:
         p_wk->cnt = 0;
-        for (i = 0; i < BR_BALL_NUM; i++) {
-            p_wk->ball[i] = sc_ball_pos_top;
-            ClActor_SetVisible(p_wk->clwk[i], TRUE);
+        for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+            p_wk->ball[i] = sc_ball_position_top;
+            ClActor_SetVisible(p_wk->cellActorWork[i], TRUE);
         }
-        BrBallLine_Init(&p_wk->move[0].line, &p_wk->ball[0], &sc_ball_pos_below, 0, 50);
-        for (i = 1; i < BR_BALL_NUM; i++) {
-            BrBallFollow_Init(&p_wk->move[i].follow, &p_wk->ball[i - 1], &p_wk->ball[i], FX32_CONST(4) - 0x666 * i / 2);
+        BattleRecorderBallLine_Init(&p_wk->move[0].line, &p_wk->ball[0], &sc_ball_position_below, 0, 50);
+        for (i = 1; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+            BattleRecorderBallFollow_Init(&p_wk->move[i].follow, &p_wk->ball[i - 1], &p_wk->ball[i],
+                                          FX32_CONST(4) - 0x666 * i / 2);
         }
-        *p_seq = BR_BALL_LINE_STEP_FOLLOW_LINE;
+        *p_sequence = BATTLE_RECORDER_BALL_LINE_STEP_FOLLOW_LINE;
         // fallthrough
-    case BR_BALL_LINE_STEP_FOLLOW_LINE:
+    case BATTLE_RECORDER_BALL_LINE_STEP_FOLLOW_LINE:
         isEnd = TRUE;
-        p_wk->is_end = BrBallLine_Main(&p_wk->move[0].line, &p_wk->ball[0], p_wk->cnt);
+        p_wk->is_end = BattleRecorderBallLine_Main(&p_wk->move[0].line, &p_wk->ball[0], p_wk->cnt);
         isEnd &= p_wk->is_end;
-        for (i = 1; i < BR_BALL_NUM; i++) {
-            isEnd &= BrBallFollow_Main(&p_wk->move[i].follow, &p_wk->ball[i]);
+        for (i = 1; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+            isEnd &= BattleRecorderBallFollow_Main(&p_wk->move[i].follow, &p_wk->ball[i]);
         }
-        for (i = 0; i < BR_BALL_NUM; i++) {
+        for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
             pos.x = p_wk->ball[i].x;
             pos.y = p_wk->ball[i].y;
-            ClActor_SetSurfacePos(p_wk->clwk[i], &pos, p_wk->display);
+            ClActor_SetSurfacePos(p_wk->cellActorWork[i], &pos, p_wk->display);
         }
         p_wk->cnt++;
         if (isEnd) {
-            *p_seq = BR_BALL_LINE_STEP_HIDE;
+            *p_sequence = BATTLE_RECORDER_BALL_LINE_STEP_HIDE;
         }
         break;
-    case BR_BALL_LINE_STEP_HIDE:
-        BrSeq_SetNext(p_wk->seq, BrBallEff_Seq_Wait);
+    case BATTLE_RECORDER_BALL_LINE_STEP_HIDE:
+        BattleRecorderSequence_SetNext(p_wk->seq, BattleRecorderBallEffect_Sequence_Wait);
         break;
     }
 }
 
 enum {
-    BR_BALL_LINE_ROT_STEP_SETUP_LINE = 0,
-    BR_BALL_LINE_ROT_STEP_MOVE_LINE = 1,
-    BR_BALL_LINE_ROT_STEP_SETUP_ROTATION = 2,
-    BR_BALL_LINE_ROT_STEP_ROTATE_AND_FOLLOW = 3,
+    BATTLE_RECORDER_BALL_LINE_ROT_STEP_SETUP_LINE = 0,
+    BATTLE_RECORDER_BALL_LINE_ROT_STEP_MOVE_LINE = 1,
+    BATTLE_RECORDER_BALL_LINE_ROT_STEP_SETUP_ROTATION = 2,
+    BATTLE_RECORDER_BALL_LINE_ROT_STEP_ROTATE_AND_FOLLOW = 3,
 };
 
-static void BrBallEff_Seq_LineRot(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBallEffect *p_wk = p_wk_adrs;
+static void BattleRecorderBallEffect_Sequence_LineRot(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBallEffect *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BALL_LINE_ROT_STEP_SETUP_LINE:
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BALL_LINE_ROT_STEP_SETUP_LINE:
         p_wk->cnt = 0;
         for (i = 0; i < 6; i++) {
-            p_wk->ball[i] = sc_ball_pos_above;
-            ClActor_SetVisible(p_wk->clwk[i], TRUE);
+            p_wk->ball[i] = sc_ball_position_above;
+            ClActor_SetVisible(p_wk->cellActorWork[i], TRUE);
         }
-        BrBallLine_Init(&p_wk->move[0].line, &p_wk->ball[0], &sc_ball_pos_center, 0, 36);
+        BattleRecorderBallLine_Init(&p_wk->move[0].line, &p_wk->ball[0], &sc_ball_position_center, 0, 36);
         for (i = 1; i < 6; i++) {
-            BrBallFollow_Init(&p_wk->move[i].follow, &p_wk->ball[i - 1], &p_wk->ball[i],
-                              FX32_CONST(3.5) - 0xb33 * i / 2);
+            BattleRecorderBallFollow_Init(&p_wk->move[i].follow, &p_wk->ball[i - 1], &p_wk->ball[i],
+                                          FX32_CONST(3.5) - 0xb33 * i / 2);
         }
-        *p_seq = BR_BALL_LINE_ROT_STEP_MOVE_LINE;
+        *p_sequence = BATTLE_RECORDER_BALL_LINE_ROT_STEP_MOVE_LINE;
         // fallthrough
-    case BR_BALL_LINE_ROT_STEP_MOVE_LINE:
-        p_wk->is_move_end[0] = BrBallLine_Main(&p_wk->move[0].line, &p_wk->ball[0], p_wk->cnt);
+    case BATTLE_RECORDER_BALL_LINE_ROT_STEP_MOVE_LINE:
+        p_wk->is_move_end[0] = BattleRecorderBallLine_Main(&p_wk->move[0].line, &p_wk->ball[0], p_wk->cnt);
         for (i = 1; i < 6; i++) {
-            p_wk->is_move_end[i] = BrBallFollow_Main(&p_wk->move[i].follow, &p_wk->ball[i]);
+            p_wk->is_move_end[i] = BattleRecorderBallFollow_Main(&p_wk->move[i].follow, &p_wk->ball[i]);
         }
         for (i = 0; i < 6; i++) {
             ClActorPos pos;
 
             pos.x = p_wk->ball[i].x;
             pos.y = p_wk->ball[i].y;
-            ClActor_SetSurfacePos(p_wk->clwk[i], &pos, p_wk->display);
+            ClActor_SetSurfacePos(p_wk->cellActorWork[i], &pos, p_wk->display);
         }
         p_wk->cnt++;
         if (p_wk->is_move_end[0]) {
-            ClActor_SetVisible(p_wk->clwk[0], FALSE);
-            *p_seq = BR_BALL_LINE_ROT_STEP_SETUP_ROTATION;
+            ClActor_SetVisible(p_wk->cellActorWork[0], FALSE);
+            *p_sequence = BATTLE_RECORDER_BALL_LINE_ROT_STEP_SETUP_ROTATION;
         }
         break;
-    case BR_BALL_LINE_ROT_STEP_SETUP_ROTATION:
+    case BATTLE_RECORDER_BALL_LINE_ROT_STEP_SETUP_ROTATION:
         p_wk->cnt = 0;
-        for (i = 6; i < BR_BALL_NUM; i++) {
-            BrBallRot_Init(&p_wk->move[i].rot, &sc_ball_pos_center, 15, 0xffff * (i - 6) / 6, 90);
-            ClActor_SetVisible(p_wk->clwk[i], TRUE);
+        for (i = 6; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+            BattleRecorderBallRot_Init(&p_wk->move[i].rot, &sc_ball_position_center, 15, 0xffff * (i - 6) / 6, 90);
+            ClActor_SetVisible(p_wk->cellActorWork[i], TRUE);
         }
-        *p_seq = BR_BALL_LINE_ROT_STEP_ROTATE_AND_FOLLOW;
+        *p_sequence = BATTLE_RECORDER_BALL_LINE_ROT_STEP_ROTATE_AND_FOLLOW;
         // fallthrough
-    case BR_BALL_LINE_ROT_STEP_ROTATE_AND_FOLLOW:
-        for (i = 6; i < BR_BALL_NUM; i++) {
-            BrBallRot_Main(&p_wk->move[i].rot, &p_wk->ball[i], p_wk->cnt);
+    case BATTLE_RECORDER_BALL_LINE_ROT_STEP_ROTATE_AND_FOLLOW:
+        for (i = 6; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+            BattleRecorderBallRot_Main(&p_wk->move[i].rot, &p_wk->ball[i], p_wk->cnt);
         }
         for (i = 1; i < 6; i++) {
-            p_wk->is_move_end[i] = BrBallFollow_Main(&p_wk->move[i].follow, &p_wk->ball[i]);
+            p_wk->is_move_end[i] = BattleRecorderBallFollow_Main(&p_wk->move[i].follow, &p_wk->ball[i]);
             if (p_wk->is_move_end[i]) {
-                ClActor_SetVisible(p_wk->clwk[i], FALSE);
+                ClActor_SetVisible(p_wk->cellActorWork[i], FALSE);
             }
         }
-        for (i = 0; i < BR_BALL_NUM; i++) {
+        for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
             ClActorPos pos;
 
             pos.x = p_wk->ball[i].x;
             pos.y = p_wk->ball[i].y;
-            ClActor_SetSurfacePos(p_wk->clwk[i], &pos, p_wk->display);
+            ClActor_SetSurfacePos(p_wk->cellActorWork[i], &pos, p_wk->display);
         }
         p_wk->is_end = TRUE;
         p_wk->cnt++;
@@ -1214,33 +1241,33 @@ static void BrBallEff_Seq_LineRot(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
 }
 
 enum {
-    BR_BALL_ROT_STEP_SETUP = 0,
-    BR_BALL_ROT_STEP_ROTATE = 1,
+    BATTLE_RECORDER_BALL_ROT_STEP_SETUP = 0,
+    BATTLE_RECORDER_BALL_ROT_STEP_ROTATE = 1,
 };
 
-static void BrBallEff_Seq_Rot(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBallEffect *p_wk = p_wk_adrs;
+static void BattleRecorderBallEffect_Sequence_Rot(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBallEffect *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BALL_ROT_STEP_SETUP:
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BALL_ROT_STEP_SETUP:
         p_wk->cnt = 0;
         for (i = 0; i < 6; i++) {
-            BrBallRot_Init(&p_wk->move[i].rot, &p_wk->pos, 15, 0xffff * i / 6, 90);
-            ClActor_SetVisible(p_wk->clwk[i], TRUE);
+            BattleRecorderBallRot_Init(&p_wk->move[i].rot, &p_wk->pos, 15, 0xffff * i / 6, 90);
+            ClActor_SetVisible(p_wk->cellActorWork[i], TRUE);
         }
         GFL_SndSEPlay(0x705);
-        *p_seq = BR_BALL_ROT_STEP_ROTATE;
+        *p_sequence = BATTLE_RECORDER_BALL_ROT_STEP_ROTATE;
         // fallthrough
-    case BR_BALL_ROT_STEP_ROTATE:
+    case BATTLE_RECORDER_BALL_ROT_STEP_ROTATE:
         for (i = 0; i < 6; i++) {
-            BrPoint now;
+            BattleRecorderPoint now;
             ClActorPos pos;
 
-            BrBallRot_Main(&p_wk->move[i].rot, &now, p_wk->cnt);
+            BattleRecorderBallRot_Main(&p_wk->move[i].rot, &now, p_wk->cnt);
             pos.x = now.x;
             pos.y = now.y;
-            ClActor_SetSurfacePos(p_wk->clwk[i], &pos, p_wk->display);
+            ClActor_SetSurfacePos(p_wk->cellActorWork[i], &pos, p_wk->display);
         }
         p_wk->cnt++;
         break;
@@ -1248,173 +1275,176 @@ static void BrBallEff_Seq_Rot(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
 }
 
 enum {
-    BR_BALL_ROT_SMALL_STEP_SETUP = 0,
-    BR_BALL_ROT_SMALL_STEP_ROTATE = 1,
+    BATTLE_RECORDER_BALL_ROT_SMALL_STEP_SETUP = 0,
+    BATTLE_RECORDER_BALL_ROT_SMALL_STEP_ROTATE = 1,
 };
 
-static void BrBallEff_Seq_RotSmall(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBallEffect *p_wk = p_wk_adrs;
+static void BattleRecorderBallEffect_Sequence_RotSmall(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBallEffect *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BALL_ROT_SMALL_STEP_SETUP:
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BALL_ROT_SMALL_STEP_SETUP:
         p_wk->cnt = 0;
         for (i = 0; i < 6; i++) {
-            BrBallRot_Init(&p_wk->move[i].rot, &p_wk->pos, 10, 0xffff * i / 6, 90);
-            ClActor_SetVisible(p_wk->clwk[i], TRUE);
+            BattleRecorderBallRot_Init(&p_wk->move[i].rot, &p_wk->pos, 10, 0xffff * i / 6, 90);
+            ClActor_SetVisible(p_wk->cellActorWork[i], TRUE);
         }
-        *p_seq = BR_BALL_ROT_SMALL_STEP_ROTATE;
+        *p_sequence = BATTLE_RECORDER_BALL_ROT_SMALL_STEP_ROTATE;
         // fallthrough
-    case BR_BALL_ROT_SMALL_STEP_ROTATE:
+    case BATTLE_RECORDER_BALL_ROT_SMALL_STEP_ROTATE:
         for (i = 0; i < 6; i++) {
-            BrPoint now;
+            BattleRecorderPoint now;
             ClActorPos pos;
 
-            BrBallRot_Main(&p_wk->move[i].rot, &now, p_wk->cnt);
+            BattleRecorderBallRot_Main(&p_wk->move[i].rot, &now, p_wk->cnt);
             pos.x = now.x;
             pos.y = now.y;
-            ClActor_SetSurfacePos(p_wk->clwk[i], &pos, p_wk->display);
+            ClActor_SetSurfacePos(p_wk->cellActorWork[i], &pos, p_wk->display);
         }
         p_wk->cnt++;
         break;
     }
 }
 
-static void BrBallEff_Seq_Stop(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
+static void BattleRecorderBallEffect_Sequence_Stop(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
 }
 
 enum {
-    BR_BALL_TOUCH_STEP_SETUP_SPREAD = 0,
-    BR_BALL_TOUCH_STEP_SPREAD = 1,
-    BR_BALL_TOUCH_STEP_WAIT_FRAME = 2,
-    BR_BALL_TOUCH_STEP_SETUP_FOLLOW = 3,
-    BR_BALL_TOUCH_STEP_FOLLOW = 4,
-    BR_BALL_TOUCH_STEP_HIDE = 5,
+    BATTLE_RECORDER_BALL_TOUCH_STEP_SETUP_SPREAD = 0,
+    BATTLE_RECORDER_BALL_TOUCH_STEP_SPREAD = 1,
+    BATTLE_RECORDER_BALL_TOUCH_STEP_WAIT_FRAME = 2,
+    BATTLE_RECORDER_BALL_TOUCH_STEP_SETUP_FOLLOW = 3,
+    BATTLE_RECORDER_BALL_TOUCH_STEP_FOLLOW = 4,
+    BATTLE_RECORDER_BALL_TOUCH_STEP_HIDE = 5,
 };
 
-static void BrBallEff_Seq_Touch(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBallEffect *p_wk = p_wk_adrs;
+static void BattleRecorderBallEffect_Sequence_Touch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBallEffect *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BALL_TOUCH_STEP_SETUP_SPREAD:
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BALL_TOUCH_STEP_SETUP_SPREAD:
         p_wk->cnt = 0;
         for (i = 0; i < 6; i++) {
-            BrBallCircle_Init(&p_wk->move[i].circle, &p_wk->pos, 8, 20, 0xffff * i / 6, 0xffff * i / 6 + 0x3333, 16);
-            ClActor_SetVisible(p_wk->clwk[i], TRUE);
+            BattleRecorderBallCircle_Init(&p_wk->move[i].circle, &p_wk->pos, 8, 20, 0xffff * i / 6,
+                                          0xffff * i / 6 + 0x3333, 16);
+            ClActor_SetVisible(p_wk->cellActorWork[i], TRUE);
         }
-        *p_seq = BR_BALL_TOUCH_STEP_SPREAD;
+        *p_sequence = BATTLE_RECORDER_BALL_TOUCH_STEP_SPREAD;
         // fallthrough
-    case BR_BALL_TOUCH_STEP_SPREAD:
+    case BATTLE_RECORDER_BALL_TOUCH_STEP_SPREAD:
         for (i = 0; i < 6; i++) {
             ClActorPos pos;
 
-            BrBallCircle_Main(&p_wk->move[i].circle, &p_wk->ball[i], p_wk->cnt);
+            BattleRecorderBallCircle_Main(&p_wk->move[i].circle, &p_wk->ball[i], p_wk->cnt);
             pos.x = p_wk->ball[i].x;
             pos.y = p_wk->ball[i].y;
-            ClActor_SetSurfacePos(p_wk->clwk[i], &pos, p_wk->display);
+            ClActor_SetSurfacePos(p_wk->cellActorWork[i], &pos, p_wk->display);
         }
         if (p_wk->cnt++ > 16) {
-            *p_seq = BR_BALL_TOUCH_STEP_WAIT_FRAME;
+            *p_sequence = BATTLE_RECORDER_BALL_TOUCH_STEP_WAIT_FRAME;
         }
         break;
-    case BR_BALL_TOUCH_STEP_WAIT_FRAME:
-        *p_seq = BR_BALL_TOUCH_STEP_SETUP_FOLLOW;
+    case BATTLE_RECORDER_BALL_TOUCH_STEP_WAIT_FRAME:
+        *p_sequence = BATTLE_RECORDER_BALL_TOUCH_STEP_SETUP_FOLLOW;
         break;
-    case BR_BALL_TOUCH_STEP_SETUP_FOLLOW:
+    case BATTLE_RECORDER_BALL_TOUCH_STEP_SETUP_FOLLOW:
         for (i = 0; i < 6; i++) {
-            BrBallFollow_Init(&p_wk->move[i].follow, p_wk->p_follow, &p_wk->ball[i], FX32_CONST(4) - 0x99a * i / 2);
+            BattleRecorderBallFollow_Init(&p_wk->move[i].follow, p_wk->p_follow, &p_wk->ball[i],
+                                          FX32_CONST(4) - 0x99a * i / 2);
         }
-        *p_seq = BR_BALL_TOUCH_STEP_FOLLOW;
+        *p_sequence = BATTLE_RECORDER_BALL_TOUCH_STEP_FOLLOW;
         // fallthrough
-    case BR_BALL_TOUCH_STEP_FOLLOW: {
+    case BATTLE_RECORDER_BALL_TOUCH_STEP_FOLLOW: {
         BOOL isEnd = TRUE;
 
         for (i = 0; i < 6; i++) {
             ClActorPos pos;
 
-            isEnd &= BrBallFollow_Main(&p_wk->move[i].follow, &p_wk->ball[i]);
+            isEnd &= BattleRecorderBallFollow_Main(&p_wk->move[i].follow, &p_wk->ball[i]);
             pos.x = p_wk->ball[i].x;
             pos.y = p_wk->ball[i].y;
-            ClActor_SetSurfacePos(p_wk->clwk[i], &pos, p_wk->display);
+            ClActor_SetSurfacePos(p_wk->cellActorWork[i], &pos, p_wk->display);
         }
         if (isEnd) {
-            *p_seq = BR_BALL_TOUCH_STEP_HIDE;
+            *p_sequence = BATTLE_RECORDER_BALL_TOUCH_STEP_HIDE;
         }
         break;
     }
-    case BR_BALL_TOUCH_STEP_HIDE:
-        BrSeq_SetNext(p_seqwk, BrBallEff_Seq_Wait);
+    case BATTLE_RECORDER_BALL_TOUCH_STEP_HIDE:
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBallEffect_Sequence_Wait);
         break;
     }
 }
 
 enum {
-    BR_BALL_RING_STEP_SETUP = 0,
-    BR_BALL_RING_STEP_CONTRACT = 1,
-    BR_BALL_RING_STEP_HIDE = 2,
+    BATTLE_RECORDER_BALL_RING_STEP_SETUP = 0,
+    BATTLE_RECORDER_BALL_RING_STEP_CONTRACT = 1,
+    BATTLE_RECORDER_BALL_RING_STEP_HIDE = 2,
 };
 
-static void BrBallEff_Seq_Ring(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
-    BrBallEffect *p_wk = p_wk_adrs;
+static void BattleRecorderBallEffect_Sequence_Ring(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
+    BrBallEffect *p_wk = p_work_adrs;
     int i;
 
-    switch (*p_seq) {
-    case BR_BALL_RING_STEP_SETUP:
-        BrBallEff_SetAnmSeq(p_wk, 0);
-        for (i = 6; i < BR_BALL_NUM; i++) {
-            // BUG: BrBallRot_Main turns by 0xffff * cnt / sync_max, so the ring starts from each ball's first angle
-            // instead of where it had turned to, and the balls jump
+    switch (*p_sequence) {
+    case BATTLE_RECORDER_BALL_RING_STEP_SETUP:
+        BattleRecorderBallEffect_SetAnimSequence(p_wk, 0);
+        for (i = 6; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+            // BUG: BattleRecorderBallRot_Main turns by 0xffff * cnt / sync_max, so the ring starts from each ball's
+            // first angle instead of where it had turned to, and the balls jump
 #ifdef BUGFIX
             u16 rot = p_wk->move[i].rot.rot + 0xffff * p_wk->cnt / p_wk->move[i].rot.sync_max;
 #else
             u16 rot = p_wk->move[i].rot.rot + p_wk->cnt / p_wk->move[i].rot.sync_max;
 #endif
 
-            BrBallCircle_Init(&p_wk->move[i].circle, &sc_ball_pos_center, 15, 1, rot, rot + 0xf000, 30);
-            ClActor_SetObjMode(p_wk->clwk[i], FALSE);
+            BattleRecorderBallCircle_Init(&p_wk->move[i].circle, &sc_ball_position_center, 15, 1, rot, rot + 0xf000,
+                                          30);
+            ClActor_SetObjMode(p_wk->cellActorWork[i], FALSE);
         }
         p_wk->cnt = 0;
-        *p_seq = BR_BALL_RING_STEP_CONTRACT;
+        *p_sequence = BATTLE_RECORDER_BALL_RING_STEP_CONTRACT;
         // fallthrough
-    case BR_BALL_RING_STEP_CONTRACT:
-        for (i = 6; i < BR_BALL_NUM; i++) {
-            BrPoint now;
+    case BATTLE_RECORDER_BALL_RING_STEP_CONTRACT:
+        for (i = 6; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
+            BattleRecorderPoint now;
             ClActorPos pos;
 
-            BrBallCircle_Main(&p_wk->move[i].circle, &now, p_wk->cnt);
+            BattleRecorderBallCircle_Main(&p_wk->move[i].circle, &now, p_wk->cnt);
             pos.x = now.x;
             pos.y = now.y;
-            ClActor_SetSurfacePos(p_wk->clwk[i], &pos, p_wk->display);
+            ClActor_SetSurfacePos(p_wk->cellActorWork[i], &pos, p_wk->display);
         }
         if (p_wk->cnt++ > 60) {
-            *p_seq = BR_BALL_RING_STEP_HIDE;
+            *p_sequence = BATTLE_RECORDER_BALL_RING_STEP_HIDE;
         }
         break;
-    case BR_BALL_RING_STEP_HIDE:
-        BrSeq_SetNext(p_seqwk, BrBallEff_Seq_Wait);
+    case BATTLE_RECORDER_BALL_RING_STEP_HIDE:
+        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBallEffect_Sequence_Wait);
         break;
     }
 }
 
-static void BrBallCircle_Init(BrBallCircle *p_wk, const BrPoint *cp_center, u16 r_start, u16 r_end, u16 rot_start,
-                              u16 rot_end, s32 sync_max) {
-    MI_CpuFill8(p_wk, 0, sizeof(BrBallCircle));
+static void BattleRecorderBallCircle_Init(BattleRecorderBallCircle *p_wk, const BattleRecorderPoint *cp_center,
+                                          u16 r_start, u16 r_end, u16 rot_start, u16 rot_end, s32 sync_max) {
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderBallCircle));
     p_wk->r_start = r_start;
     p_wk->r_end = r_end;
     p_wk->rot_start = rot_start;
     p_wk->rot_end = rot_end;
     p_wk->sync_max = sync_max;
     p_wk->center = *cp_center;
-    BrBallCircle_Main(p_wk, &p_wk->now, 0);
+    BattleRecorderBallCircle_Main(p_wk, &p_wk->now, 0);
 }
 
-static BOOL BrBallCircle_Main(BrBallCircle *p_wk, BrPoint *p_now, int sync) {
-    u16 rot_dist = p_wk->rot_end - p_wk->rot_start;
-    s16 r_dist = p_wk->r_end - (s16)p_wk->r_start;
-    s8 dir = r_dist / MATH_ABS(r_dist);
-    u16 rot = p_wk->rot_start + rot_dist * sync / p_wk->sync_max;
-    s32 r = p_wk->r_start + dir * (MATH_ABS(r_dist) * sync / p_wk->sync_max);
+static BOOL BattleRecorderBallCircle_Main(BattleRecorderBallCircle *p_wk, BattleRecorderPoint *p_now, int sync) {
+    u16 rot_distance = p_wk->rot_end - p_wk->rot_start;
+    s16 r_distance = p_wk->r_end - (s16)p_wk->r_start;
+    s8 dir = r_distance / MATH_ABS(r_distance);
+    u16 rot = p_wk->rot_start + rot_distance * sync / p_wk->sync_max;
+    s32 r = p_wk->r_start + dir * (MATH_ABS(r_distance) * sync / p_wk->sync_max);
 
     if (r < 0) {
         r = 0;
@@ -1429,16 +1459,17 @@ static BOOL BrBallCircle_Main(BrBallCircle *p_wk, BrPoint *p_now, int sync) {
     return sync == p_wk->sync_max;
 }
 
-static void BrBallRot_Init(BrBallRot *p_wk, const BrPoint *cp_center, u16 r, u16 rot, s32 sync_max) {
-    MI_CpuFill8(p_wk, 0, sizeof(BrBallRot));
+static void BattleRecorderBallRot_Init(BattleRecorderBallRot *p_wk, const BattleRecorderPoint *cp_center, u16 r,
+                                       u16 rot, s32 sync_max) {
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderBallRot));
     p_wk->center = *cp_center;
     p_wk->sync_max = sync_max;
     p_wk->r = r;
     p_wk->rot = rot;
-    BrBallRot_Main(p_wk, NULL, 0);
+    BattleRecorderBallRot_Main(p_wk, NULL, 0);
 }
 
-static BOOL BrBallRot_Main(BrBallRot *p_wk, BrPoint *p_now, s32 sync) {
+static BOOL BattleRecorderBallRot_Main(BattleRecorderBallRot *p_wk, BattleRecorderPoint *p_now, s32 sync) {
     u16 rot = p_wk->rot + 0xffff * sync / p_wk->sync_max;
 
     p_wk->now.x = (FX_CosIdx(rot) * p_wk->r) >> FX32_SHIFT;
@@ -1451,17 +1482,17 @@ static BOOL BrBallRot_Main(BrBallRot *p_wk, BrPoint *p_now, s32 sync) {
     return sync == p_wk->sync_max;
 }
 
-static void BrBallLine_Init(BrBallLine *p_wk, const BrPoint *cp_start, const BrPoint *cp_end, s32 sync_start,
-                            s32 sync_max) {
-    MI_CpuFill8(p_wk, 0, sizeof(BrBallLine));
+static void BattleRecorderBallLine_Init(BattleRecorderBallLine *p_wk, const BattleRecorderPoint *cp_start,
+                                        const BattleRecorderPoint *cp_end, s32 sync_start, s32 sync_max) {
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderBallLine));
     p_wk->start = *cp_start;
     p_wk->end = *cp_end;
     p_wk->sync_max = sync_max;
     p_wk->sync_start = sync_start;
-    BrBallLine_Main(p_wk, NULL, 0);
+    BattleRecorderBallLine_Main(p_wk, NULL, 0);
 }
 
-static BOOL BrBallLine_Main(BrBallLine *p_wk, BrPoint *p_now, s32 sync) {
+static BOOL BattleRecorderBallLine_Main(BattleRecorderBallLine *p_wk, BattleRecorderPoint *p_now, s32 sync) {
     BOOL ret = FALSE;
     s32 now = sync - p_wk->sync_start;
 
@@ -1480,8 +1511,9 @@ static BOOL BrBallLine_Main(BrBallLine *p_wk, BrPoint *p_now, s32 sync) {
     return ret;
 }
 
-static void BrBallFollow_Init(BrBallFollow *p_wk, const BrPoint *cp_target, const BrPoint *cp_start, fx32 speed) {
-    MI_CpuFill8(p_wk, 0, sizeof(BrBallFollow));
+static void BattleRecorderBallFollow_Init(BattleRecorderBallFollow *p_wk, const BattleRecorderPoint *cp_target,
+                                          const BattleRecorderPoint *cp_start, fx32 speed) {
+    MI_CpuFill8(p_wk, 0, sizeof(BattleRecorderBallFollow));
     p_wk->target = cp_target;
     p_wk->x = FX32_CONST(cp_start->x);
     p_wk->y = FX32_CONST(cp_start->y);
@@ -1490,7 +1522,7 @@ static void BrBallFollow_Init(BrBallFollow *p_wk, const BrPoint *cp_target, cons
 }
 
 // Moves toward the target at the speed, and onto it once it is closer than a step. TRUE once it is on it
-static BOOL BrBallFollow_Main(BrBallFollow *p_wk, BrPoint *p_now) {
+static BOOL BattleRecorderBallFollow_Main(BattleRecorderBallFollow *p_wk, BattleRecorderPoint *p_now) {
     VecFx32 dist;
     fx32 len;
 

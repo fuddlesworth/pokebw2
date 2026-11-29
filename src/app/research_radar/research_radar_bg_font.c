@@ -35,14 +35,14 @@ void BGFont_Delete(BGFont *bgFont) {
     GFL_HeapFree(bgFont);
 }
 
-void BGFont_PrintMsg(BGFont *bgFont, u32 strId) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(bgFont->msgData, strId);
+void BGFont_PrintMessage(BGFont *bgFont, u32 stringId) {
+    StrBuf *str = GFL_MsgDataLoadStrbufNew(bgFont->msgData, stringId);
 
-    BGFont_PrintStr(bgFont, str);
+    BGFont_PrintString(bgFont, str);
     GFL_HeapFree(str);
 }
 
-void BGFont_PrintStr(BGFont *bgFont, const StrBuf *str) {
+void BGFont_PrintString(BGFont *bgFont, const StrBuf *str) {
     u16 color = ((bgFont->setup.window.letterColor & 0x1f) << 10) | ((bgFont->setup.window.shadowColor & 0x1f) << 5) |
                 (bgFont->setup.window.backColor & 0x1f);
     GFLBitmap *bitmap = BmpWin_GetBitmap(bgFont->window);

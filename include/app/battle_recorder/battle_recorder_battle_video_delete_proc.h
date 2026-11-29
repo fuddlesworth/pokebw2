@@ -6,11 +6,12 @@
 #include "gfl/task/task_proc_system.h"
 
 // The Battle Recorder's battle video deletion screen (br_bvdelete_proc.c, overlay 268), which br_core.c runs as
-// BR_PROCID_BV_DELETE with a BrBvDeleteProcParam. The name is a guess: the ROM gives none
+// BATTLE_RECORDER_PROCID_BATTLE_VIDEO_DELETE with a BattleRecorderBattleVideoDeleteProcParam. The name is a guess: the
+// ROM gives none
 
 // The number of saved slots, which the screen's mode is one of. The name is the ROM's, from an assert of the screen
-#define BR_BVDELETE_MODE_MAX BR_RECORD_NUM
+#define BATTLE_RECORDER_BATTLE_VIDEO_DELETE_MODE_MAX BATTLE_RECORDER_RECORD_NUMBER
 
-extern const GameProcFunctions BR_BVDELETE_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_DELETE_PROC_FUNCTIONS;
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_BATTLE_VIDEO_DELETE_PROC_H

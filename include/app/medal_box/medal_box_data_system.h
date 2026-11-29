@@ -57,16 +57,16 @@ typedef struct {
     u8 padding408;
     u8 count;
     u8 columnCount;
-} MedalBoxDataSys;
+} MedalBoxDataSystem;
 
-void MedalBoxDataSys_Init(MedalBoxDataSys *data, GameData *gameData, HeapID heapId);
-void MedalBoxDataSys_Free(MedalBoxDataSys *data);
+void MedalBoxDataSystem_Init(MedalBoxDataSystem *data, GameData *gameData, HeapID heapId);
+void MedalBoxDataSystem_Free(MedalBoxDataSystem *data);
 // Writes the favorite medal to the save
-void MedalBoxDataSys_SaveFavorite(MedalBoxDataSys *data, GameData *gameData, HeapID heapId);
+void MedalBoxDataSystem_SaveFavorite(MedalBoxDataSystem *data, GameData *gameData, HeapID heapId);
 // Fills in a column of the order
-void MedalBoxDataSys_GetColumn(MedalBoxDataSys *data, MedalBoxColumn *column, int index);
-void MedalBoxDataSys_Sort(MedalBoxDataSys *data, int sort);
+void MedalBoxDataSystem_GetColumn(MedalBoxDataSystem *data, MedalBoxColumn *column, int index);
+void MedalBoxDataSystem_Sort(MedalBoxDataSystem *data, int sort);
 // Where a medal is in the order, or 0xff
-u8 MedalBoxDataSys_FindMedal(MedalBoxDataSys *data, int medal);
+u8 MedalBoxDataSystem_FindMedal(MedalBoxDataSystem *data, int medal);
 
 #endif // POKEBW2_APP_MEDAL_BOX_MEDAL_BOX_DATA_SYSTEM_H

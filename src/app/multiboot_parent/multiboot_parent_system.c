@@ -106,7 +106,7 @@ enum {
 
 // The steps of the distribution, MBParent_UpdateDistribution's (the wireless, the measure of the channels, DS Download
 // Play's entry and the wireless's end), and then of the save that the Pokémon received are stored with, which
-// MBParent_UpdateTransfer runs in step with the child, in the work's distributionSeq
+// MBParent_UpdateTransfer runs in step with the child, in the work's distributionSequence
 enum {
     MB_PARENT_DIST_SEQ_START_WIRELESS,
     MB_PARENT_DIST_SEQ_MEASURE_CHANNEL,
@@ -181,8 +181,8 @@ typedef struct {
     BOOL eventsPaused;
     BOOL wirelessStarted;
     u32 state;
-    u8 distributionSeq;
-    u8 resultSeq;
+    u8 distributionSequence;
+    u8 resultSequence;
     u8 cancelSeq;
     u8 waitFrames;
     u8 startMenu;
@@ -263,7 +263,7 @@ static BOOL sWirelessDone;
 static BOOL sTitleOnSub;
 
 static void MBParent_Init(MBParentWork *wk) {
-    wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_RESULT;
+    wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_RESULT;
     wk->state = MB_PARENT_STATE_WIPE_IN;
     wk->startMenu = wk->param->startMenu;
     MBParent_InitGraphics(wk);
@@ -530,7 +530,7 @@ static BOOL MBParent_Main(MBParentWork *wk) {
     case MB_PARENT_STATE_STORE_POKEMON:
         MBParent_ReceivePokemon(wk);
         wk->state = MB_PARENT_STATE_SAVE;
-        wk->distributionSeq = MB_PARENT_SAVE_SEQ_SEND_SYNC_1;
+        wk->distributionSequence = MB_PARENT_SAVE_SEQ_SEND_SYNC_1;
         break;
     case MB_PARENT_STATE_SAVE:
         MBParent_UpdateTransfer(wk);
@@ -844,7 +844,7 @@ static void MBParent_SetupGameInfo(MBParentWork *wk) {
     u16 introLength;
     int i;
 
-    wk->distributionSeq = MB_PARENT_DIST_SEQ_START_WIRELESS;
+    wk->distributionSequence = MB_PARENT_DIST_SEQ_START_WIRELESS;
     wk->cancelSeq = MB_PARENT_CANCEL_SEQ_NONE;
     wk->gameName = GFL_HeapAllocate(wk->heapId, 0x60, TRUE, "mb_parent_sys.c", 1368);
     wk->gameIntro = GFL_HeapAllocate(wk->heapId, 0xc0, TRUE, "mb_parent_sys.c", 1369);
@@ -928,13 +928,13 @@ static BOOL MBParent_UpdateDistribution(MBParentWork *wk) {
         wk->distributionDone = FALSE;
         wk->wirelessError = TRUE;
         if (WH_Finalize() == TRUE) {
-            MBP_FreeBuffers();
+            MultibootParent_FreeBuffers();
             WH_Release();
             return TRUE;
         }
         return FALSE;
     }
-    switch (wk->distributionSeq) {
+    switch (wk->distributionSequence) {
     case MB_PARENT_DIST_SEQ_START_WIRELESS:
         sWirelessDone = FALSE;
         wk->wirelessStarted = TRUE;
@@ -945,12 +945,12 @@ static BOOL MBParent_UpdateDistribution(MBParentWork *wk) {
         } else {
             WmIcon_SetScreen(TRUE, wk->heapId);
         }
-        wk->distributionSeq = MB_PARENT_DIST_SEQ_MEASURE_CHANNEL;
+        wk->distributionSequence = MB_PARENT_DIST_SEQ_MEASURE_CHANNEL;
         GCTX_HIDSetSoftResetCallback(MBParent_SoftResetCallback, wk);
         break;
     case MB_PARENT_DIST_SEQ_MEASURE_CHANNEL:
         if (WH_GetSystemState() == WH_SYSSTATE_IDLE && WH_StartMeasureChannel() == TRUE) {
-            wk->distributionSeq = MB_PARENT_DIST_SEQ_START_MBP;
+            wk->distributionSequence = MB_PARENT_DIST_SEQ_START_MBP;
         }
         break;
     case MB_PARENT_DIST_SEQ_START_MBP:
@@ -972,7 +972,7 @@ static BOOL MBParent_UpdateDistribution(MBParentWork *wk) {
                 MBUtilMsg_Print(wk->msg, 0x14, TextSpeed_GetCurrentWait());
             }
             MBUtilMsg_FreeWordSet(wk->msg);
-            wk->distributionSeq = MB_PARENT_DIST_SEQ_ENTRY;
+            wk->distributionSequence = MB_PARENT_DIST_SEQ_ENTRY;
         }
         break;
     case MB_PARENT_DIST_SEQ_ENTRY:
@@ -988,20 +988,20 @@ static BOOL MBParent_UpdateDistribution(MBParentWork *wk) {
         }
         MBUtilMsg_SetShowWaitIcon(wk->msg, 1);
         ClActor_SetSequence(wk->cancelButton, 15);
-        wk->distributionSeq = MB_PARENT_DIST_SEQ_DONE;
+        wk->distributionSequence = MB_PARENT_DIST_SEQ_DONE;
         break;
     case MB_PARENT_DIST_SEQ_DONE:
         wk->distributionDone = TRUE;
-        wk->distributionSeq = MB_PARENT_DIST_SEQ_END_WIRELESS;
+        wk->distributionSequence = MB_PARENT_DIST_SEQ_END_WIRELESS;
         break;
     case MB_PARENT_DIST_SEQ_STOPPED:
-        wk->distributionSeq = MB_PARENT_DIST_SEQ_END_WIRELESS;
+        wk->distributionSequence = MB_PARENT_DIST_SEQ_END_WIRELESS;
         break;
     case MB_PARENT_DIST_SEQ_END_WIRELESS:
         sWirelessDone = FALSE;
         WH_End(MBParent_OnWirelessDone);
         wk->wirelessStarted = FALSE;
-        wk->distributionSeq = MB_PARENT_DIST_SEQ_WAIT_WIRELESS_END;
+        wk->distributionSequence = MB_PARENT_DIST_SEQ_WAIT_WIRELESS_END;
         break;
     case MB_PARENT_DIST_SEQ_WAIT_WIRELESS_END:
         if (sWirelessDone == TRUE) {
@@ -1036,15 +1036,15 @@ static void MBParent_StartMBP(MBParentWork *wk) {
     wk->registry.iconPalettePathp = iconPalettePaths[GAME_VERSION == VERSION_BLACK2];
     wk->registry.gameNamep = wk->gameName;
     wk->registry.gameIntroductionp = wk->gameIntro;
-    MBP_Init(HEAPID_MB_PARENT, MB_PARENT_GGID, MB_TGID_AUTO);
-    MBP_Start(&wk->registry, channel);
+    MultibootParent_Init(HEAPID_MB_PARENT, MB_PARENT_GGID, MB_TGID_AUTO);
+    MultibootParent_Start(&wk->registry, channel);
 }
 
 static void MBParent_UpdateEntry(MBParentWork *wk) {
     // The state is read once for nothing, as in the original
-    MBP_GetState();
-    switch (MBP_GetState()) {
-    case MBP_STATE_ENTRY:
+    MultibootParent_GetState();
+    switch (MultibootParent_GetState()) {
+    case MULTIBOOT_PARENT_STATE_ENTRY:
         if (wk->cancelSeq == MB_PARENT_CANCEL_SEQ_NONE) {
             int hit = GFL_HIDGetTouchPressedRect(sCancelButtonRect);
 
@@ -1053,19 +1053,19 @@ static void MBParent_UpdateEntry(MBParentWork *wk) {
                 ClActor_SetSequence(wk->cancelButton, 9);
                 ClActor_SetAutoAnim(wk->cancelButton, TRUE);
                 GFL_SndSEPlay(SEQ_SE_CANCEL1);
-            } else if (MBP_IsBootableAll()) {
-                MBP_StartRebootAll();
+            } else if (MultibootParent_IsBootableAll()) {
+                MultibootParent_StartRebootAll();
             }
         }
         break;
-    case MBP_STATE_COMPLETE:
-        wk->distributionSeq = MB_PARENT_DIST_SEQ_COMPLETE;
+    case MULTIBOOT_PARENT_STATE_COMPLETE:
+        wk->distributionSequence = MB_PARENT_DIST_SEQ_COMPLETE;
         break;
-    case MBP_STATE_ERROR:
-        MBP_Cancel();
+    case MULTIBOOT_PARENT_STATE_ERROR:
+        MultibootParent_Cancel();
         break;
-    case MBP_STATE_STOP:
-        wk->distributionSeq = MB_PARENT_DIST_SEQ_STOPPED;
+    case MULTIBOOT_PARENT_STATE_STOP:
+        wk->distributionSequence = MB_PARENT_DIST_SEQ_STOPPED;
         break;
     }
     switch (wk->cancelSeq) {
@@ -1100,9 +1100,10 @@ static void MBParent_UpdateEntry(MBParentWork *wk) {
             answer = MBUtilMsg_UpdateConfirm(wk->msg);
         }
         if (answer == MB_UTIL_MSG_YES) {
-            GFL_ASSERT_MSG(MBP_GetState() == MBP_STATE_ENTRY, "state is not[MBP_STATE_ENTRY][%d]!!!\n", MBP_GetState());
+            GFL_ASSERT_MSG(MultibootParent_GetState() == MULTIBOOT_PARENT_STATE_ENTRY,
+                           "state is not[MBP_STATE_ENTRY][%d]!!!\n", MultibootParent_GetState());
             MBParent_SetPalParkResult(wk, PAL_PARK_RESULT_CANCELED);
-            MBP_Cancel();
+            MultibootParent_Cancel();
             wk->cancelSeq = MB_PARENT_CANCEL_SEQ_CANCELLED;
         } else if (answer == MB_UTIL_MSG_NO) {
             PlayerInfo *playerInfo = GetGameDataPlayerInfo(wk->param->gameData);
@@ -1185,10 +1186,11 @@ static void MBParent_SetPalParkResult(MBParentWork *wk, u8 result) {
 static void MBParent_SoftResetCallback(void *work) {
     MBParentWork *wk = work;
 
-    if (MBP_IsStarted() == TRUE) {
-        MBP_Cancel();
+    if (MultibootParent_IsStarted() == TRUE) {
+        MultibootParent_Cancel();
     }
-    while (MBP_GetState() != MBP_STATE_STOP && MBP_GetState() != MBP_STATE_COMPLETE) {
+    while (MultibootParent_GetState() != MULTIBOOT_PARENT_STATE_STOP &&
+           MultibootParent_GetState() != MULTIBOOT_PARENT_STATE_COMPLETE) {
         OS_WaitIrq(TRUE, OS_IE_V_BLANK);
     }
     if (wk->wirelessStarted == TRUE) {
@@ -1258,60 +1260,60 @@ static void MBParent_Dummy(MBParentWork *wk) {
 }
 
 static void MBParent_UpdateTransfer(MBParentWork *wk) {
-    switch (wk->distributionSeq) {
+    switch (wk->distributionSequence) {
     case MB_PARENT_SAVE_SEQ_SEND_SYNC_1:
         if (MBUtilMsg_IsQueueDone(wk->msg) == TRUE && MBUtilMsg_IsPrintDone(wk->msg) == TRUE &&
             MBComm_IsSaveReady(wk->comm) == TRUE &&
             MBComm_SendCommand(wk->comm, MB_COMM_CMD_SAVE_SYNC_1, GFL_RandomLC(20) + 10) == TRUE) {
-            wk->distributionSeq = MB_PARENT_SAVE_SEQ_WAIT_SYNC_1;
+            wk->distributionSequence = MB_PARENT_SAVE_SEQ_WAIT_SYNC_1;
         }
         break;
     case MB_PARENT_SAVE_SEQ_WAIT_SYNC_1:
         if (MBComm_IsSaveSync1(wk->comm) == TRUE) {
-            wk->distributionSeq = MB_PARENT_SAVE_SEQ_START;
+            wk->distributionSequence = MB_PARENT_SAVE_SEQ_START;
         }
         break;
     case MB_PARENT_SAVE_SEQ_START:
         GameData_StartSave(wk->param->gameData);
-        wk->distributionSeq = MB_PARENT_SAVE_SEQ_WAIT_LAST;
+        wk->distributionSequence = MB_PARENT_SAVE_SEQ_WAIT_LAST;
         break;
     case MB_PARENT_SAVE_SEQ_WAIT_LAST:
         if (GameData_UpdateSave(wk->param->gameData) == SAVE_RESULT_LAST) {
-            wk->distributionSeq = MB_PARENT_SAVE_SEQ_WAIT_CHILD_START;
+            wk->distributionSequence = MB_PARENT_SAVE_SEQ_WAIT_CHILD_START;
         }
         break;
     case MB_PARENT_SAVE_SEQ_WAIT_CHILD_START:
         if (MBComm_IsSaveStarted(wk->comm) == TRUE) {
             wk->waitFrames = GFL_RandomLC(20) + 10;
-            wk->distributionSeq = MB_PARENT_SAVE_SEQ_WAIT_FRAMES;
+            wk->distributionSequence = MB_PARENT_SAVE_SEQ_WAIT_FRAMES;
         }
         break;
     case MB_PARENT_SAVE_SEQ_WAIT_FRAMES:
         wk->waitFrames--;
         if (wk->waitFrames == 0) {
-            wk->distributionSeq = MB_PARENT_SAVE_SEQ_FINISH;
+            wk->distributionSequence = MB_PARENT_SAVE_SEQ_FINISH;
         }
         break;
     case MB_PARENT_SAVE_SEQ_FINISH:
         if (GameData_UpdateSave(wk->param->gameData) == SAVE_RESULT_OK) {
-            wk->distributionSeq = MB_PARENT_SAVE_SEQ_SEND_SYNC_2;
+            wk->distributionSequence = MB_PARENT_SAVE_SEQ_SEND_SYNC_2;
         }
         break;
     case MB_PARENT_SAVE_SEQ_SEND_SYNC_2:
         if (MBComm_SendCommand(wk->comm, MB_COMM_CMD_SAVE_SYNC_2, 0) == TRUE) {
-            wk->distributionSeq = MB_PARENT_SAVE_SEQ_SEND_SYNC_3;
+            wk->distributionSequence = MB_PARENT_SAVE_SEQ_SEND_SYNC_3;
         }
         // fallthrough
     case MB_PARENT_SAVE_SEQ_SEND_SYNC_3:
         if (MBComm_IsSaveMidReached(wk->comm) == TRUE &&
             MBComm_SendCommand(wk->comm, MB_COMM_CMD_SAVE_SYNC_3, 0) == TRUE) {
-            wk->distributionSeq = MB_PARENT_SAVE_SEQ_SEND_SYNC_4;
+            wk->distributionSequence = MB_PARENT_SAVE_SEQ_SEND_SYNC_4;
             wk->waitFrames = 0;
         }
         break;
     case MB_PARENT_SAVE_SEQ_SEND_SYNC_4:
         if (MBComm_IsSaved(wk->comm) == TRUE && MBComm_SendCommand(wk->comm, MB_COMM_CMD_SAVE_SYNC_4, 0) == TRUE) {
-            wk->distributionSeq = MB_PARENT_SAVE_SEQ_WAIT_SYNC_4;
+            wk->distributionSequence = MB_PARENT_SAVE_SEQ_WAIT_SYNC_4;
         }
         break;
     case MB_PARENT_SAVE_SEQ_WAIT_SYNC_4:
@@ -1323,7 +1325,7 @@ static void MBParent_UpdateTransfer(MBParentWork *wk) {
 }
 
 static void MBParent_UpdateResult(MBParentWork *wk) {
-    switch (wk->resultSeq) {
+    switch (wk->resultSequence) {
     case MB_PARENT_RESULT_SEQ_WAIT_RESULT:
         if (MBComm_GetState(wk->comm) == MB_COMM_STATE_ERROR_1 || MBComm_GetState(wk->comm) == MB_COMM_STATE_ERROR_3) {
             MBUtilMsg_Print(wk->msg, 0x29, TextSpeed_GetCurrentWait());
@@ -1353,16 +1355,16 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
 #endif
                 MBUtilMsg_ShowWindow(wk->msg, 1);
                 MBUtilMsg_FreeWordSet(wk->msg);
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_ASK_RECEIVE;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_ASK_RECEIVE;
             } else {
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_ITEM_INFO;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_ITEM_INFO;
             }
         }
         break;
     case MB_PARENT_RESULT_SEQ_ASK_RECEIVE:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
             MBUtilMsg_CreateConfirm(wk->msg, 1);
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_RECEIVE_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_RECEIVE_ANSWER;
         }
         break;
     case MB_PARENT_RESULT_SEQ_RECEIVE_ANSWER:
@@ -1374,13 +1376,13 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
             MBUtilMsg_ForgetConfirm(wk->msg);
             if (space < count) {
                 wk->boxFull = TRUE;
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
             } else {
                 wk->boxFull = FALSE;
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_PRINT_MORE;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_PRINT_MORE;
             }
         } else if (wk->answer == MB_UTIL_MSG_NO) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
         }
         break;
     case MB_PARENT_RESULT_SEQ_PRINT_MORE:
@@ -1394,14 +1396,14 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
             MBUtilMsg_Print(wk->msg, 0x24, TextSpeed_GetCurrentWait());
             MBUtilMsg_ShowWindow(wk->msg, 1);
             MBUtilMsg_FreeWordSet(wk->msg);
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_MORE_MSG;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_MORE_MSG;
         } else {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_PRINT_FLAG1;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_PRINT_FLAG1;
         }
         break;
     case MB_PARENT_RESULT_SEQ_WAIT_MORE_MSG:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_PRINT_FLAG1;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_PRINT_FLAG1;
         }
         break;
     case MB_PARENT_RESULT_SEQ_PRINT_FLAG1:
@@ -1409,15 +1411,15 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
             MBUtilMsg_ClearWindow(wk->msg);
             MBUtilMsg_SetWindow(wk->msg, 5);
             MBUtilMsg_Print(wk->msg, 0x1a, TextSpeed_GetCurrentWait());
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_ASK_FLAG1;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_ASK_FLAG1;
         } else {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
         }
         break;
     case MB_PARENT_RESULT_SEQ_ASK_FLAG1:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
             MBUtilMsg_CreateConfirm(wk->msg, 1);
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_FLAG1_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_FLAG1_ANSWER;
         }
         break;
     case MB_PARENT_RESULT_SEQ_FLAG1_ANSWER: {
@@ -1426,39 +1428,39 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
         if (answer == MB_UTIL_MSG_YES) {
             if (MBComm_GetResultFlag2(wk->comm) == TRUE) {
                 MBUtilMsg_Print(wk->msg, 0x1b, TextSpeed_GetCurrentWait());
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_ASK_FLAG2;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_ASK_FLAG2;
             } else {
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
             }
         } else if (answer == MB_UTIL_MSG_NO) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_PRINT_CONFIRM;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_PRINT_CONFIRM;
         }
         break;
     }
     case MB_PARENT_RESULT_SEQ_ASK_FLAG2:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
             MBUtilMsg_CreateConfirm(wk->msg, 1);
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_FLAG2_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_FLAG2_ANSWER;
         }
         break;
     case MB_PARENT_RESULT_SEQ_FLAG2_ANSWER: {
         int answer = MBUtilMsg_UpdateConfirm(wk->msg);
 
         if (answer == MB_UTIL_MSG_YES) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
         } else if (answer == MB_UTIL_MSG_NO) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_PRINT_CONFIRM;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_PRINT_CONFIRM;
         }
         break;
     }
     case MB_PARENT_RESULT_SEQ_PRINT_CONFIRM:
         MBUtilMsg_Print(wk->msg, 0x1c, TextSpeed_GetCurrentWait());
-        wk->resultSeq = MB_PARENT_RESULT_SEQ_ASK_CONFIRM;
+        wk->resultSequence = MB_PARENT_RESULT_SEQ_ASK_CONFIRM;
         break;
     case MB_PARENT_RESULT_SEQ_ASK_CONFIRM:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
             MBUtilMsg_CreateConfirm(wk->msg, 1);
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_CONFIRM_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_CONFIRM_ANSWER;
         }
         break;
     case MB_PARENT_RESULT_SEQ_CONFIRM_ANSWER: {
@@ -1466,9 +1468,9 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
 
         if (answer == MB_UTIL_MSG_YES) {
             wk->answer = MB_UTIL_MSG_NO;
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_SEND_ANSWER;
         } else if (answer == MB_UTIL_MSG_NO) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_PRINT_FLAG1;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_PRINT_FLAG1;
         }
         break;
     }
@@ -1486,15 +1488,15 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
         }
         if (MBComm_SendCommand(wk->comm, MB_COMM_CMD_ANSWER, reply) == TRUE) {
             if (reply == MB_COMM_ANSWER_ACCEPT) {
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_RECEIVE_POKEMON;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_RECEIVE_POKEMON;
                 MBUtilMsg_ClearWindow(wk->msg);
                 MBUtilMsg_SetWindow(wk->msg, 1);
                 MBUtilMsg_PrintAtOnce(wk->msg, 0x19);
                 MBUtilMsg_SetShowWaitIcon(wk->msg, 1);
             } else if (reply == MB_COMM_ANSWER_BOX_FULL) {
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_PRINT_BOX_FULL;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_PRINT_BOX_FULL;
             } else {
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_ITEM_INFO;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_ITEM_INFO;
             }
         }
         break;
@@ -1502,7 +1504,7 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
     case MB_PARENT_RESULT_SEQ_RECEIVE_POKEMON:
         if (MBComm_IsPokemonReceived(wk->comm) == TRUE) {
             MBParent_StorePokemon(wk);
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_ACK_POKEMON;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_ACK_POKEMON;
         }
         if (MBComm_HasMore(wk->comm) == TRUE) {
             u16 count = MBComm_GetResultCount(wk->comm);
@@ -1514,30 +1516,30 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
             MBUtilMsg_Print(wk->msg, 0x1e, TextSpeed_GetCurrentWait());
             MBUtilMsg_ShowWindow(wk->msg, 1);
             MBUtilMsg_FreeWordSet(wk->msg);
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_RECEIVED_MSG;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_RECEIVED_MSG;
             wk->receivedMore = TRUE;
         }
         break;
     case MB_PARENT_RESULT_SEQ_ACK_POKEMON:
         if (MBComm_SendCommand(wk->comm, MB_COMM_CMD_ACK, 0) == TRUE) {
             MBComm_ClearPokemon(wk->comm);
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_RECEIVE_POKEMON;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_RECEIVE_POKEMON;
         }
         break;
     case MB_PARENT_RESULT_SEQ_WAIT_RECEIVED_MSG:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_ITEM_INFO;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_ITEM_INFO;
         }
         break;
     case MB_PARENT_RESULT_SEQ_PRINT_BOX_FULL:
         MBUtilMsg_ClearWindow(wk->msg);
         MBUtilMsg_SetWindow(wk->msg, 5);
         MBUtilMsg_Print(wk->msg, 0x18, TextSpeed_GetCurrentWait());
-        wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_BOX_FULL_MSG;
+        wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_BOX_FULL_MSG;
         break;
     case MB_PARENT_RESULT_SEQ_WAIT_BOX_FULL_MSG:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_ITEM_INFO;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_ITEM_INFO;
         }
         break;
     case MB_PARENT_RESULT_SEQ_WAIT_ITEM_INFO:
@@ -1546,15 +1548,15 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
                 MBUtilMsg_ClearWindow(wk->msg);
                 MBUtilMsg_SetWindow(wk->msg, 5);
                 MBUtilMsg_Print(wk->msg, 0x1f, TextSpeed_GetCurrentWait());
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_ASK_ITEM;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_ASK_ITEM;
             } else {
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_FINISH;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_FINISH;
             }
         }
         break;
     case MB_PARENT_RESULT_SEQ_ASK_ITEM:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_ITEM_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_ITEM_ANSWER;
             MBUtilMsg_CreateConfirm(wk->msg, 1);
         }
         break;
@@ -1569,21 +1571,21 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
 
             if (answer == MB_UTIL_MSG_YES && isOneShotDRObtained(trainerCard, 0, playerInfo) == TRUE) {
                 wk->answer = MB_UTIL_MSG_NO;
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_ITEM_OWNED_MSG;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_ITEM_OWNED_MSG;
                 MBUtilMsg_ClearWindow(wk->msg);
                 MBUtilMsg_SetWindow(wk->msg, 1);
                 MBUtilMsg_Print(wk->msg, 0x25, TextSpeed_GetCurrentWait());
                 MBUtilMsg_ShowWindow(wk->msg, 1);
             } else {
                 wk->answer = answer;
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_SEND_ITEM_ANSWER;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_SEND_ITEM_ANSWER;
             }
         }
         break;
     }
     case MB_PARENT_RESULT_SEQ_WAIT_ITEM_OWNED_MSG:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_SEND_ITEM_ANSWER;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_SEND_ITEM_ANSWER;
         }
         break;
     case MB_PARENT_RESULT_SEQ_SEND_ITEM_ANSWER: {
@@ -1605,16 +1607,16 @@ static void MBParent_UpdateResult(MBParentWork *wk) {
                 setOneShotDRObtained(trainerCard, 0, playerInfo);
                 BagSave_AddItem(bag, ITEM_LOCK_CAPSULE, 1, wk->heapId);
                 wk->receivedItem = TRUE;
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_WAIT_ITEM_MSG;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_WAIT_ITEM_MSG;
             } else {
-                wk->resultSeq = MB_PARENT_RESULT_SEQ_FINISH;
+                wk->resultSequence = MB_PARENT_RESULT_SEQ_FINISH;
             }
         }
         break;
     }
     case MB_PARENT_RESULT_SEQ_WAIT_ITEM_MSG:
         if (MBUtilMsg_IsPrintDone(wk->msg) == TRUE) {
-            wk->resultSeq = MB_PARENT_RESULT_SEQ_FINISH;
+            wk->resultSequence = MB_PARENT_RESULT_SEQ_FINISH;
         }
         break;
     case MB_PARENT_RESULT_SEQ_FINISH:
@@ -1647,7 +1649,7 @@ static BOOL MBParent_CardPulledOut(void) {
 }
 
 static BOOL MBParentProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    MBParentParam *mbParam = param;
+    MBParentParam *mailboxParam = param;
     MBParentWork *wk;
 
     if (GFL_NetIsEnded() == FALSE) {
@@ -1655,20 +1657,20 @@ static BOOL MBParentProc_Init(GameProc *proc, u32 *state, void *param, void *wor
     }
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_MB_PARENT, 0x130000);
     wk = GFL_ProcInitSubsystem(proc, sizeof(MBParentWork), HEAPID_MB_PARENT);
-    if (mbParam == NULL) {
-        mbParam = GFL_HeapAllocate(HEAPID_MB_PARENT, sizeof(MBParentParam), FALSE, "mb_parent_sys.c", 2843);
+    if (mailboxParam == NULL) {
+        mailboxParam = GFL_HeapAllocate(HEAPID_MB_PARENT, sizeof(MBParentParam), FALSE, "mb_parent_sys.c", 2843);
         if (GCTX_HIDGetHeldKeys() & PAD_BUTTON_R) {
-            mbParam->startMenu = TRUE;
+            mailboxParam->startMenu = TRUE;
         } else {
-            mbParam->startMenu = FALSE;
-            mbParam->gameData = GameData_Create(HEAPID_MB_PARENT);
+            mailboxParam->startMenu = FALSE;
+            mailboxParam->gameData = GameData_Create(HEAPID_MB_PARENT);
         }
     }
-    if (mbParam->startMenu == TRUE) {
-        mbParam->gameData = GameData_Create(HEAPID_MB_PARENT);
+    if (mailboxParam->startMenu == TRUE) {
+        mailboxParam->gameData = GameData_Create(HEAPID_MB_PARENT);
     }
     wk->heapId = HEAPID_MB_PARENT;
-    wk->param = mbParam;
+    wk->param = mailboxParam;
     wk->netError = FALSE;
     wk->wirelessError = FALSE;
     wk->eventsPaused = FALSE;

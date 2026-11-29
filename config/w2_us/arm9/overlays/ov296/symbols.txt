@@ -17,7 +17,7 @@ PokedexInfo_Show kind:function(thumb,size=0x4e) addr:0x0219e154
 PokedexInfo_VBlankTask kind:function(thumb,size=0x2a) addr:0x0219e1a4
 PokedexInfo_InitWindows kind:function(thumb,size=0xa4) addr:0x0219e1d0
 PokedexInfo_FreeWindows kind:function(thumb,size=0x2c) addr:0x0219e274
-PokedexInfo_PrintStrbuf kind:function(thumb,size=0xa6) addr:0x0219e2a0
+PokedexInfo_PrintStringBuffer kind:function(thumb,size=0xa6) addr:0x0219e2a0
 PokedexInfo_PrintMessage kind:function(thumb,size=0x42) addr:0x0219e348
 PokedexInfo_PrintEntry kind:function(thumb,size=0x264) addr:0x0219e38c
 PokedexInfo_PrintEntryInLanguage kind:function(thumb,size=0x2a4) addr:0x0219e5f0
@@ -67,6 +67,6 @@ sArcIds kind:data(any) addr:0x0219faec
 sTypeIconTiles kind:data(any) addr:0x0219fb08
 data_ov296_0219faec kind:data(any) addr:0x0219fb2c
 sLabelMessages kind:data(any) addr:0x0219fb3c
-sMsgBanks kind:data(any) addr:0x0219fb7c
+sMessageBanks kind:data(any) addr:0x0219fb7c
 data_ov296_0219fba0 kind:data(any) addr:0x0219fbe0
 data_ov296_0219fba4 kind:data(any) addr:0x0219fbe4 ambiguous

@@ -27,61 +27,61 @@
 #define HEAPID_TRAINER_CARD_SCREEN 0x27
 
 // The signature: 192x64 pixels, one bit each in the save and one byte each while it is edited
-#define TRCARD_SIGN_WIDTH 192
-#define TRCARD_SIGN_HEIGHT 64
-#define TRCARD_SIGN_PIXELS (TRCARD_SIGN_WIDTH * TRCARD_SIGN_HEIGHT)
-#define TRCARD_SIGN_BYTES (TRCARD_SIGN_PIXELS / 8)
+#define TRAINER_CARD_SIGN_WIDTH 192
+#define TRAINER_CARD_SIGN_HEIGHT 64
+#define TRAINER_CARD_SIGN_PIXELS (TRAINER_CARD_SIGN_WIDTH * TRAINER_CARD_SIGN_HEIGHT)
+#define TRAINER_CARD_SIGN_BYTES (TRAINER_CARD_SIGN_PIXELS / 8)
 
-#define TRCARD_WIN_COUNT 8
-#define TRCARD_ACTOR_COUNT 14
+#define TRAINER_CARD_WIN_COUNT 8
+#define TRAINER_CARD_ACTOR_COUNT 14
 // The rows of the back's list, of which five show at a time
-#define TRCARD_ROW_MAX 24
-#define TRCARD_ROW_HEIGHT 16
+#define TRAINER_CARD_ROW_MAX 24
+#define TRAINER_CARD_ROW_HEIGHT 16
 
 // The actors
 enum {
-    TRCARD_ACTOR_RETURN,
-    TRCARD_ACTOR_EXIT,
-    TRCARD_ACTOR_BADGES,
-    TRCARD_ACTOR_3,
-    TRCARD_ACTOR_ZOOM,
-    TRCARD_ACTOR_BRUSH,
-    TRCARD_ACTOR_FLIP,
-    TRCARD_ACTOR_SHORTCUT,
+    TRAINER_CARD_ACTOR_RETURN,
+    TRAINER_CARD_ACTOR_EXIT,
+    TRAINER_CARD_ACTOR_BADGES,
+    TRAINER_CARD_ACTOR_3,
+    TRAINER_CARD_ACTOR_ZOOM,
+    TRAINER_CARD_ACTOR_BRUSH,
+    TRAINER_CARD_ACTOR_FLIP,
+    TRAINER_CARD_ACTOR_SHORTCUT,
     // Five that depend on the side shown, from sTrainerCardSideActors
-    TRCARD_ACTOR_SIDE,
-    TRCARD_ACTOR_SCROLL_UP = 11,
-    TRCARD_ACTOR_SCROLL_DOWN,
-    TRCARD_ACTOR_RANK,
+    TRAINER_CARD_ACTOR_SIDE,
+    TRAINER_CARD_ACTOR_SCROLL_UP = 11,
+    TRAINER_CARD_ACTOR_SCROLL_DOWN,
+    TRAINER_CARD_ACTOR_RANK,
 };
 
 // The windows
 enum {
-    TRCARD_WIN_NAME,
-    TRCARD_WIN_UNION,
-    TRCARD_WIN_PERSONALITY,
-    TRCARD_WIN_POKEDEX,
-    TRCARD_WIN_MONEY,
-    TRCARD_WIN_GREETING,
-    TRCARD_WIN_LIST,
-    TRCARD_WIN_MESSAGE,
+    TRAINER_CARD_WINDOW_NAME,
+    TRAINER_CARD_WINDOW_UNION,
+    TRAINER_CARD_WINDOW_PERSONALITY,
+    TRAINER_CARD_WINDOW_POKEDEX,
+    TRAINER_CARD_WINDOW_MONEY,
+    TRAINER_CARD_WINDOW_GREETING,
+    TRAINER_CARD_WINDOW_LIST,
+    TRAINER_CARD_WINDOW_MESSAGE,
 };
 
 // The card side, or no side actors while the card is moving
 enum {
-    TRCARD_SIDE_FRONT = 0,
-    TRCARD_SIDE_BACK = 1,
-    TRCARD_SIDE_TRANSITION = 2,
+    TRAINER_CARD_SIDE_FRONT = 0,
+    TRAINER_CARD_SIDE_BACK = 1,
+    TRAINER_CARD_SIDE_TRANSITION = 2,
 };
 
 enum {
-    TRCARD_BRUSH_PEN = 0,
-    TRCARD_BRUSH_ERASER = 1,
+    TRAINER_CARD_BRUSH_PEN = 0,
+    TRAINER_CARD_BRUSH_ERASER = 1,
 };
 
 enum {
-    TRCARD_LIST_COLOR_NORMAL = 0,
-    TRCARD_LIST_COLOR_DRAGGED = 1,
+    TRAINER_CARD_LIST_COLOR_NORMAL = 0,
+    TRAINER_CARD_LIST_COLOR_DRAGGED = 1,
 };
 
 // Where the pen is on the signature
@@ -97,25 +97,25 @@ typedef struct {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-} TrainerCardObjRes;
+} TrainerCardObjResource;
 
 typedef struct {
     u16 heapId;
     CellActorUnit *unit;
     u8 unk08[0x90];
-    CellActor *actors[TRCARD_ACTOR_COUNT];
+    CellActor *actors[TRAINER_CARD_ACTOR_COUNT];
     // The card's own, and the touch bar's common ones
-    TrainerCardObjRes res[2];
+    TrainerCardObjResource res[2];
 } TrainerCardObjWork;
 
 typedef struct {
     u16 heapId;
-    BmpWin *win[TRCARD_WIN_COUNT];
+    BmpWin *win[TRAINER_CARD_WIN_COUNT];
     TrainerCardParam *param;
     // The card shown, and the player's own
     TrainerCardData *data;
     TrainerCardData *ownData;
-    u8 signPixels[TRCARD_SIGN_PIXELS];
+    u8 signPixels[TRAINER_CARD_SIGN_PIXELS];
     void *charRes;
     NNSG2dCharacterData *charData;
     // 0 the front, 1 the back
@@ -139,18 +139,18 @@ typedef struct {
     u8 padding315C[0x84];
     u32 counter;
     u8 padding31E4[0x10];
-    void *scrRes;
+    void *scriptResource;
     NNSG2dScreenData *scrData;
     u8 padding31FC[8];
     void *palRes;
     NNSG2dPaletteData *palData;
     int palFrame;
     TCB *vblankTask;
-    TCBExManager *tcbl;
+    TCBExManager *tcbList;
     Font *font;
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *numBuf;
+    StrBuf *numberBuf;
     StrBuf *colonBuf;
     StrBuf *nameBuf;
     StrBuf *tmpBuf;
@@ -176,7 +176,7 @@ typedef struct {
     PrintQueue *printQueue;
     u8 padding32F4[4];
     u8 frameType;
-    u8 msgSpeed;
+    u8 messageSpeed;
     u8 frame;
     u32 touchX;
     u32 touchY;
@@ -194,7 +194,7 @@ typedef struct {
     u8 scrolled;
     u8 unk331C;
     u8 seWait;
-    u8 rows[TRCARD_ROW_MAX];
+    u8 rows[TRAINER_CARD_ROW_MAX];
     u8 rowCount;
     u8 scrollTouch;
     u8 penTouch;
@@ -212,23 +212,23 @@ BOOL TrainerCard_Main(GameProc *proc, u32 *state, void *param, void *work);
 BOOL TrainerCard_Exit(GameProc *proc, u32 *state, void *param, void *work);
 
 // trcard_bmp.c
-void TrCardBmp_Init(TrainerCardWork *wk);
-void TrCardBmp_Exit(TrainerCardWork *wk);
-void TrCardBmp_DrawFront(TrainerCardWork *wk, BmpWin **win, const TrainerCardData *data);
-void TrCardBmp_DrawUnionView(TrainerCardWork *wk, u32 view, BOOL flush);
-void TrCardBmp_DrawPersonality(TrainerCardWork *wk, u32 personality, BOOL flush);
-void TrCardBmp_Flush(TrainerCardWork *wk, BmpWin **win);
-void TrCardBmp_DrawBack(TrainerCardWork *wk, BmpWin **win, TrainerCardData *data);
-void TrCardBmp_InitRows(TrainerCardWork *wk, TrainerCardData *shown, TrainerCardData *own);
-void TrCardBmp_DrawList(TrainerCardWork *wk, int scroll, BOOL flush, int color);
-void TrCardBmp_Stub(TrainerCardWork *wk, BmpWin *win, u32 a2, StrBuf *stringBuffer);
+void TrainerCardBmp_Init(TrainerCardWork *wk);
+void TrainerCardBmp_Exit(TrainerCardWork *wk);
+void TrainerCardBmp_DrawFront(TrainerCardWork *wk, BmpWin **win, const TrainerCardData *data);
+void TrainerCardBmp_DrawUnionView(TrainerCardWork *wk, u32 view, BOOL flush);
+void TrainerCardBmp_DrawPersonality(TrainerCardWork *wk, u32 personality, BOOL flush);
+void TrainerCardBmp_Flush(TrainerCardWork *wk, BmpWin **win);
+void TrainerCardBmp_DrawBack(TrainerCardWork *wk, BmpWin **win, TrainerCardData *data);
+void TrainerCardBmp_InitRows(TrainerCardWork *wk, TrainerCardData *shown, TrainerCardData *own);
+void TrainerCardBmp_DrawList(TrainerCardWork *wk, int scroll, BOOL flush, int color);
+void TrainerCardBmp_Stub(TrainerCardWork *wk, BmpWin *win, u32 a2, StrBuf *stringBuffer);
 
 // trcard_obj.c
-void TrCardObj_Init(TrainerCardObjWork *obj, const BGSysVRAMConfig *vram);
-void TrCardObj_AddActors(TrainerCardObjWork *obj);
-void TrCardObj_Exit(TrainerCardObjWork *obj);
-void TrCardObj_SetAnime(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible);
-void TrCardObj_SetAnimePalette(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible, u8 palette);
-void TrCardObj_SetVisible(TrainerCardObjWork *obj, u8 actor, BOOL visible);
+void TrainerCardObj_Init(TrainerCardObjWork *obj, const BGSysVRAMConfig *vram);
+void TrainerCardObj_AddActors(TrainerCardObjWork *obj);
+void TrainerCardObj_Exit(TrainerCardObjWork *obj);
+void TrainerCardObj_SetAnim(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible);
+void TrainerCardObj_SetAnimPalette(TrainerCardObjWork *obj, int actor, u8 sequence, u8 visible, u8 palette);
+void TrainerCardObj_SetVisible(TrainerCardObjWork *obj, u8 actor, BOOL visible);
 
 #endif // POKEBW2_APP_TRAINER_CARD_H

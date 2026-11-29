@@ -53,7 +53,7 @@ The caller applies your fixes without re-deriving them, so a confident wrong cla
 - A `.bss` range claimed for a file from a symbol 0x10000 bytes later, overlapping another file's (fieldmap.c).
 - A file marked complete while one of its functions no longer matches (after a natural-C fix).
 - Rows that narrate history ("down from 81 lines", "this pass", "the previous theory") or count permuter iterations.
-- A stale lesson contradicted by a later match (BrProcSys_Pop's bullet said it couldn't match; it matches as a
+- A stale lesson contradicted by a later match (BattleRecorderProcSystem_Pop's bullet said it couldn't match; it matches as a
   pointer sum).
 - `docs/source-files.md` not regenerated after a file's split or status change.
 - A config line edited by hand where a script exists.

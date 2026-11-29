@@ -55,16 +55,16 @@ enum {
 
 // The resources of the actors
 enum {
-    POKEDEX_AREA_LIST_RES_MAIN,
-    POKEDEX_AREA_LIST_RES_SUB,
-    POKEDEX_AREA_LIST_RES_TOUCHBAR,
-    POKEDEX_AREA_LIST_RES_COUNT,
+    POKEDEX_AREA_LIST_RESOURCE_MAIN,
+    POKEDEX_AREA_LIST_RESOURCE_SUB,
+    POKEDEX_AREA_LIST_RESOURCE_TOUCHBAR,
+    POKEDEX_AREA_LIST_RESOURCE_COUNT,
 };
 
 // The windows, each the whole of a screen
 enum {
-    POKEDEX_AREA_LIST_WIN_MAIN,
-    POKEDEX_AREA_LIST_WIN_SUB,
+    POKEDEX_AREA_LIST_WINDOW_MAIN,
+    POKEDEX_AREA_LIST_WINDOW_SUB,
     POKEDEX_AREA_LIST_WIN_COUNT,
 };
 
@@ -84,10 +84,10 @@ typedef struct {
 typedef struct {
     u32 padding0;
     PaletteFade *paletteFade;
-    BlinkPalAnm *blinkAnm;
+    BlinkPalAnm *blinkAnim;
     BOOL blinkPaused;
     CellActorUnit *actorUnit;
-    UIObjRes res[POKEDEX_AREA_LIST_RES_COUNT];
+    UIObjRes res[POKEDEX_AREA_LIST_RESOURCE_COUNT];
     CellActor *actors[POKEDEX_AREA_LIST_OBJ_COUNT];
     // Whether the windows' text has been sent to VRAM
     BOOL printed;

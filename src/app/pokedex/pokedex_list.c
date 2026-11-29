@@ -30,7 +30,7 @@ static BOOL PokedexList_ProcInit(GameProc *proc, u32 *state, void *param, void *
 }
 
 static BOOL PokedexList_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    if (PokedexListSeq_Main(work) == FALSE) {
+    if (PokedexListSequence_Main(work) == FALSE) {
         return TRUE;
     }
     return FALSE;

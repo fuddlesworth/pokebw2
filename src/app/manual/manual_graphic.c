@@ -22,11 +22,11 @@ typedef struct {
 
 typedef struct {
     CellActorUnit *unit;
-} ManualClAct;
+} ManualCellActor;
 
 struct ManualGraphic {
     ManualBG bg;
-    ManualClAct cellActor;
+    ManualCellActor cellActor;
     u32 unk8;
     TCB *vblankTask;
 };
@@ -43,14 +43,14 @@ static void ManualBG_Init(ManualBG *bg, HeapID heapId);
 static void ManualBG_Free(ManualBG *bg);
 static void ManualBG_Update(ManualBG *bg);
 static void ManualBG_VBlank(ManualBG *bg);
-static void ManualClAct_Init(ManualClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void ManualClAct_Free(ManualClAct *cellActor);
-static void ManualClAct_Update(ManualClAct *cellActor);
-static void ManualClAct_VBlank(ManualClAct *cellActor);
-static CellActorUnit *ManualClAct_GetUnit(ManualClAct *cellActor);
+static void ManualCellActor_Init(ManualCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void ManualCellActor_Free(ManualCellActor *cellActor);
+static void ManualCellActor_Update(ManualCellActor *cellActor);
+static void ManualCellActor_VBlank(ManualCellActor *cellActor);
+static CellActorUnit *ManualCellActor_GetUnit(ManualCellActor *cellActor);
 
 static const BGSysLCDConfig sManualLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
-static const ClActSysSetup sManualClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const ClActSysSetup sManualCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
 static const BGSysVRAMConfig sManualVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -97,14 +97,14 @@ ManualGraphic *ManualGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     ManualBG_Init(&graphic->bg, heapId);
-    ManualClAct_Init(&graphic->cellActor, &sManualVRAMConfig, heapId);
+    ManualCellActor_Init(&graphic->cellActor, &sManualVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(ManualGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void ManualGraphic_Free(ManualGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    ManualClAct_Free(&graphic->cellActor);
+    ManualCellActor_Free(&graphic->cellActor);
     ManualBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -116,19 +116,19 @@ void ManualGraphic_Free(ManualGraphic *graphic) {
 }
 
 void ManualGraphic_Update(ManualGraphic *graphic) {
-    ManualClAct_Update(&graphic->cellActor);
+    ManualCellActor_Update(&graphic->cellActor);
     ManualBG_Update(&graphic->bg);
 }
 
-CellActorUnit *ManualGraphic_GetClActUnit(ManualGraphic *graphic) {
-    return ManualClAct_GetUnit(&graphic->cellActor);
+CellActorUnit *ManualGraphic_GetCellActorUnit(ManualGraphic *graphic) {
+    return ManualCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void ManualGraphic_VBlank(TCB *tcb, void *data) {
     ManualGraphic *graphic = data;
 
     ManualBG_VBlank(&graphic->bg);
-    ManualClAct_VBlank(&graphic->cellActor);
+    ManualCellActor_VBlank(&graphic->cellActor);
 }
 
 static void ManualBG_Init(ManualBG *bg, HeapID heapId) {
@@ -163,29 +163,29 @@ static void ManualBG_VBlank(ManualBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void ManualClAct_Init(ManualClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(ManualClAct));
-    ClActSys_Create(&sManualClActSetup, vramConfig, heapId);
+static void ManualCellActor_Init(ManualCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(ManualCellActor));
+    ClActSys_Create(&sManualCellActorSetup, vramConfig, heapId);
     cellActor->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void ManualClAct_Free(ManualClAct *cellActor) {
+static void ManualCellActor_Free(ManualCellActor *cellActor) {
     ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(ManualClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(ManualCellActor));
 }
 
-static void ManualClAct_Update(ManualClAct *cellActor) {
+static void ManualCellActor_Update(ManualCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void ManualClAct_VBlank(ManualClAct *cellActor) {
+static void ManualCellActor_VBlank(ManualCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *ManualClAct_GetUnit(ManualClAct *cellActor) {
+static CellActorUnit *ManualCellActor_GetUnit(ManualCellActor *cellActor) {
     return cellActor->unit;
 }

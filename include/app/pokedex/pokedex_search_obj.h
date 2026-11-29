@@ -9,37 +9,37 @@
 
 // The touch bar resource's animation sequences
 enum {
-    POKEDEX_SEARCH_TOUCHBAR_ANM_EXIT = 0,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_RETURN = 1,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_PAGE_UP = 4,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_PAGE_DOWN = 5,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_SHORTCUT_OFF = 6,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_SHORTCUT_ON = 7,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_EXIT_PRESS = 8,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_RETURN_PRESS = 9,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_PAGE_UP_PRESS = 12,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_PAGE_DOWN_PRESS = 13,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_EXIT_SEARCHING = 14,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_RETURN_SEARCHING = 15,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_PAGE_UP_DISABLED = 18,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_PAGE_DOWN_DISABLED = 19,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_SHORTCUT_OFF_SEARCHING = 21,
-    POKEDEX_SEARCH_TOUCHBAR_ANM_SHORTCUT_ON_SEARCHING = 22,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_EXIT = 0,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_RETURN = 1,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_PAGE_UP = 4,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_PAGE_DOWN = 5,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_OFF = 6,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_ON = 7,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_EXIT_PRESS = 8,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_RETURN_PRESS = 9,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_PAGE_UP_PRESS = 12,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_PAGE_DOWN_PRESS = 13,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_EXIT_SEARCHING = 14,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_RETURN_SEARCHING = 15,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_PAGE_UP_DISABLED = 18,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_PAGE_DOWN_DISABLED = 19,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_OFF_SEARCHING = 21,
+    POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_ON_SEARCHING = 22,
 };
 
 void PokedexSearchObj_Init(PokedexSearchWork *wk);
 void PokedexSearchObj_Exit(PokedexSearchWork *wk);
 void PokedexSearchObj_Update(PokedexSearchWork *wk);
-void PokedexSearchObj_SetAnmSeq(PokedexSearchWork *wk, u32 id, u32 anm);
+void PokedexSearchObj_SetAnimSequence(PokedexSearchWork *wk, u32 id, u32 anm);
 // Sets an actor's animation and plays it
-void PokedexSearchObj_SetAnm(PokedexSearchWork *wk, u32 id, u32 anm);
-u32 PokedexSearchObj_GetAnm(PokedexSearchWork *wk, u32 id);
-BOOL PokedexSearchObj_IsAnmPlaying(PokedexSearchWork *wk, u32 id);
+void PokedexSearchObj_SetAnim(PokedexSearchWork *wk, u32 id, u32 anm);
+u32 PokedexSearchObj_GetAnim(PokedexSearchWork *wk, u32 id);
+BOOL PokedexSearchObj_IsAnimPlaying(PokedexSearchWork *wk, u32 id);
 void PokedexSearchObj_SetVisible(PokedexSearchWork *wk, u32 id, BOOL visible);
 BOOL PokedexSearchObj_IsVisible(PokedexSearchWork *wk, u32 id);
 void PokedexSearchObj_SetBlend(PokedexSearchWork *wk, u32 id, BOOL blend);
-void PokedexSearchObj_SetPos(PokedexSearchWork *wk, u32 id, s16 x, s16 y, u16 surface);
-void PokedexSearchObj_GetPos(PokedexSearchWork *wk, u32 id, s16 *x, s16 *y, u16 surface);
+void PokedexSearchObj_SetPosition(PokedexSearchWork *wk, u32 id, s16 x, s16 y, u16 surface);
+void PokedexSearchObj_GetPosition(PokedexSearchWork *wk, u32 id, s16 *x, s16 *y, u16 surface);
 void PokedexSearchObj_SetBGPriority(PokedexSearchWork *wk, u32 id, u32 priority);
 // Hides the actors of the lists
 void PokedexSearchObj_HideList(PokedexSearchWork *wk);

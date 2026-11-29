@@ -2,8 +2,8 @@ MarineTubeBoard_Init kind:function(thumb,size=0x118) addr:0x0219ce80
 MarineTubeBoard_Exit kind:function(thumb,size=0x56) addr:0x0219cf98
 MarineTubeBoard_Main kind:function(thumb,size=0xce) addr:0x0219cff0
 MarineTubeBoard_LoadGraphics kind:function(thumb,size=0xac) addr:0x0219d0c0
-MarineTubeBoardMsgWin_Init kind:function(thumb,size=0x86) addr:0x0219d16c
-MarineTubeBoardMsgWin_Free kind:function(thumb,size=0x1c) addr:0x0219d1f4
+MarineTubeBoardMessageWindow_Init kind:function(thumb,size=0x86) addr:0x0219d16c
+MarineTubeBoardMessageWindow_Free kind:function(thumb,size=0x1c) addr:0x0219d1f4
 MarineTubeBoardPrinter_Init kind:function(thumb,size=0x2c) addr:0x0219d210
 MarineTubeBoardPrinter_Free kind:function(thumb,size=0x26) addr:0x0219d23c
 MarineTubeBoardPrinter_Print kind:function(thumb,size=0x80) addr:0x0219d264
@@ -16,13 +16,13 @@ MarineTubeBoardBG_Init kind:function(thumb,size=0x60) addr:0x0219d440
 MarineTubeBoardBG_Free kind:function(thumb,size=0x38) addr:0x0219d4a0
 MarineTubeBoardBG_Update kind:function(thumb,size=0x2) addr:0x0219d4d8
 MarineTubeBoardBG_VBlank kind:function(thumb,size=0x8) addr:0x0219d4dc
-MarineTubeBoardClAct_Init kind:function(thumb,size=0x40) addr:0x0219d4e4
-MarineTubeBoardClAct_Free kind:function(thumb,size=0x1a) addr:0x0219d524
-MarineTubeBoardClAct_Update kind:function(thumb,size=0x8) addr:0x0219d540
-MarineTubeBoardClAct_VBlank kind:function(thumb,size=0x8) addr:0x0219d548
+MarineTubeBoardCellActor_Init kind:function(thumb,size=0x40) addr:0x0219d4e4
+MarineTubeBoardCellActor_Free kind:function(thumb,size=0x1a) addr:0x0219d524
+MarineTubeBoardCellActor_Update kind:function(thumb,size=0x8) addr:0x0219d540
+MarineTubeBoardCellActor_VBlank kind:function(thumb,size=0x8) addr:0x0219d548
 MARINE_TUBE_BOARD_PROC_FUNCTIONS kind:data(any) addr:0x0219d550 ambiguous
 sMarineTubeBoardLCDConfig kind:data(any) addr:0x0219d55c
-sMarineTubeBoardClActSetup kind:data(any) addr:0x0219d56c
+sMarineTubeBoardCellActorSetup kind:data(any) addr:0x0219d56c
 sMarineTubeBoardVRAMConfig kind:data(any) addr:0x0219d588
 sMarineTubeBoardBGSetups kind:data(any) addr:0x0219d5b8
 data_ov318_0219d640 kind:data(any) addr:0x0219d640

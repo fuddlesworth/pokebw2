@@ -8,7 +8,7 @@ it raises Unplaced, naming both candidates, and the caller asks for the address 
 
 version_map.py's symbol pairs are not anchors: it pairs symbols through the relocations that read them, and a
 relocation into the middle of an object pairs a bogus symbol of one version with a real one of the other (overlay 142's
-removed 0x021a1614 with White 2's sPocketTabPos, 0x38 past its place).
+removed 0x021a1614 with White 2's sPocketTabPosition, 0x38 past its place).
 
 add_source_file.py places new files' ranges with it, and config_fixes.py every fix and moved boundary.
 """

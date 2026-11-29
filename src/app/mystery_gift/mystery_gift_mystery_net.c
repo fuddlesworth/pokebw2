@@ -56,7 +56,7 @@ enum {
 
 enum {
     DOWNLOAD_STATE_INIT = 0,
-    DOWNLOAD_STATE_SET_ATTR = 1,
+    DOWNLOAD_STATE_SET_ATTRIBUTE = 1,
     DOWNLOAD_STATE_FILTER_FILES = 2,
     DOWNLOAD_STATE_GET_FILE_LIST = 3,
     DOWNLOAD_STATE_SELECT_FILE = 4,
@@ -79,12 +79,12 @@ enum {
 #define MYSTERY_NET_FILE_MAX 10
 #define MYSTERY_NET_BUFFER_SIZE 0x1000
 
-typedef struct MysteryNetSeq MysteryNetSeq;
+typedef struct MysteryNetSequence MysteryNetSequence;
 
-typedef void (*MysteryNetSeqFunc)(MysteryNetSeq *seq, int *state, void *work);
+typedef void (*MysteryNetSequenceFunction)(MysteryNetSequence *seq, int *state, void *work);
 
-struct MysteryNetSeq {
-    MysteryNetSeqFunc func;
+struct MysteryNetSequence {
+    MysteryNetSequenceFunction func;
     BOOL end;
     int state;
     void *work;
@@ -112,7 +112,7 @@ typedef struct {
 } MysteryNetDownload;
 
 struct MysteryNet {
-    MysteryNetSeq seq;
+    MysteryNetSequence seq;
     WihDwcWork *wifiWork;
     u8 info[0x20];
     u8 unk34[0x20];
@@ -145,26 +145,26 @@ typedef struct {
 static u32 MysteryNet_CheckErrorWifi(MysteryNet *net);
 static u32 MysteryNet_CheckErrorWireless(MysteryNet *net);
 static u32 MysteryNet_CheckErrorIrc(MysteryNet *net);
-static void MysteryNet_Idle(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_WirelessStart(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_WirelessEnd(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_WirelessReady(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_BeaconStart(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_BeaconEnd(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_BeaconWait(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_IrcStart(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_IrcEnd(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_IrcWait(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_WifiDownload(MysteryNetSeq *seq, int *state, void *work);
-static void MysteryNet_WifiEnd(MysteryNetSeq *seq, int *state, void *work);
+static void MysteryNet_Idle(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_WirelessStart(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_WirelessEnd(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_WirelessReady(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_BeaconStart(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_BeaconEnd(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_BeaconWait(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_IrcStart(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_IrcEnd(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_IrcWait(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_WifiDownload(MysteryNetSequence *seq, int *state, void *work);
+static void MysteryNet_WifiEnd(MysteryNetSequence *seq, int *state, void *work);
 static void MysteryNetDownload_Wait(MysteryNetDownload *download, int *state, u32 nextState);
 static void MysteryNetDownload_Cleanup(MysteryNetDownload *download, u32 error, int *state, u32 nextState,
                                        int failState);
-static void MysteryNetSeq_Init(MysteryNetSeq *seq, void *work, MysteryNetSeqFunc func);
-static void MysteryNetSeq_Exit(MysteryNetSeq *seq);
-static void MysteryNetSeq_Main(MysteryNetSeq *seq);
-static void MysteryNetSeq_SetNext(MysteryNetSeq *seq, MysteryNetSeqFunc func);
-static BOOL MysteryNetSeq_IsCurrent(MysteryNetSeq *seq, MysteryNetSeqFunc func);
+static void MysteryNetSequence_Init(MysteryNetSequence *seq, void *work, MysteryNetSequenceFunction func);
+static void MysteryNetSequence_Exit(MysteryNetSequence *seq);
+static void MysteryNetSequence_Main(MysteryNetSequence *seq);
+static void MysteryNetSequence_SetNext(MysteryNetSequence *seq, MysteryNetSequenceFunction func);
+static BOOL MysteryNetSequence_IsCurrent(MysteryNetSequence *seq, MysteryNetSequenceFunction func);
 static void *MysteryNet_GetInfo(void *work);
 static int MysteryNet_GetInfoSize(void *work);
 static BOOL MysteryNet_IsSameInfo(u32 a, u32 b);
@@ -227,97 +227,97 @@ MysteryNet *MysteryNet_Create(SaveControl *save, HeapID heapId) {
     MI_CpuFill8(net, 0, sizeof(MysteryNet));
     net->heapId = heapId;
     net->save = save;
-    MysteryNetSeq_Init(&net->seq, net, MysteryNet_Idle);
+    MysteryNetSequence_Init(&net->seq, net, MysteryNet_Idle);
     return net;
 }
 
 void MysteryNet_Delete(MysteryNet *net) {
-    MysteryNetSeq_Exit(&net->seq);
+    MysteryNetSequence_Exit(&net->seq);
     GFL_HeapFree(net);
 }
 
 void MysteryNet_Main(MysteryNet *net) {
-    MysteryNetSeq_Main(&net->seq);
+    MysteryNetSequence_Main(&net->seq);
 }
 
 void MysteryNet_ChangeState(MysteryNet *net, u32 state) {
     switch (state) {
     case MYSTERY_NET_STATE_WIRELESS_START:
-        if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_Idle)) {
-            MysteryNetSeq_SetNext(&net->seq, MysteryNet_WirelessStart);
+        if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_Idle)) {
+            MysteryNetSequence_SetNext(&net->seq, MysteryNet_WirelessStart);
         }
         break;
     case MYSTERY_NET_STATE_WIRELESS_END:
-        if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_WirelessReady)) {
-            MysteryNetSeq_SetNext(&net->seq, MysteryNet_WirelessEnd);
+        if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_WirelessReady)) {
+            MysteryNetSequence_SetNext(&net->seq, MysteryNet_WirelessEnd);
         }
         break;
     case MYSTERY_NET_STATE_WIFI:
-        if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_Idle)) {
-            MysteryNetSeq_SetNext(&net->seq, MysteryNet_WifiDownload);
+        if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_Idle)) {
+            MysteryNetSequence_SetNext(&net->seq, MysteryNet_WifiDownload);
         }
         break;
     case MYSTERY_NET_STATE_WIFI_CANCEL:
-        if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_WifiDownload)) {
+        if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_WifiDownload)) {
             net->download.cancel = TRUE;
         }
         break;
     case MYSTERY_NET_STATE_WIFI_END:
-        MysteryNetSeq_SetNext(&net->seq, MysteryNet_WifiEnd);
+        MysteryNetSequence_SetNext(&net->seq, MysteryNet_WifiEnd);
         break;
     case MYSTERY_NET_STATE_BEACON_START:
-        MysteryNetSeq_SetNext(&net->seq, MysteryNet_BeaconStart);
+        MysteryNetSequence_SetNext(&net->seq, MysteryNet_BeaconStart);
         break;
     case MYSTERY_NET_STATE_BEACON_END:
-        MysteryNetSeq_SetNext(&net->seq, MysteryNet_BeaconEnd);
+        MysteryNetSequence_SetNext(&net->seq, MysteryNet_BeaconEnd);
         break;
     case MYSTERY_NET_STATE_IRC_START:
-        MysteryNetSeq_SetNext(&net->seq, MysteryNet_IrcStart);
+        MysteryNetSequence_SetNext(&net->seq, MysteryNet_IrcStart);
         break;
     case MYSTERY_NET_STATE_IRC_END:
-        MysteryNetSeq_SetNext(&net->seq, MysteryNet_IrcEnd);
+        MysteryNetSequence_SetNext(&net->seq, MysteryNet_IrcEnd);
         break;
     case MYSTERY_NET_STATE_IDLE:
-        MysteryNetSeq_SetNext(&net->seq, MysteryNet_Idle);
+        MysteryNetSequence_SetNext(&net->seq, MysteryNet_Idle);
         break;
     }
 }
 
 u32 MysteryNet_GetState(MysteryNet *net) {
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_Idle)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_Idle)) {
         return MYSTERY_NET_STATE_IDLE;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_WirelessStart)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_WirelessStart)) {
         return MYSTERY_NET_STATE_WIRELESS_START;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_WirelessReady)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_WirelessReady)) {
         return MYSTERY_NET_STATE_WIRELESS_READY;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_WirelessEnd)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_WirelessEnd)) {
         return MYSTERY_NET_STATE_WIRELESS_END;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_WifiDownload)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_WifiDownload)) {
         return MYSTERY_NET_STATE_WIFI;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_WifiEnd)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_WifiEnd)) {
         return MYSTERY_NET_STATE_WIFI_END;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_BeaconStart)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_BeaconStart)) {
         return MYSTERY_NET_STATE_BEACON_START;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_BeaconWait)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_BeaconWait)) {
         return MYSTERY_NET_STATE_BEACON_WAIT;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_BeaconEnd)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_BeaconEnd)) {
         return MYSTERY_NET_STATE_BEACON_END;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_IrcStart)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_IrcStart)) {
         return MYSTERY_NET_STATE_IRC_START;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_IrcWait)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_IrcWait)) {
         return MYSTERY_NET_STATE_IRC_WAIT;
     }
-    if (MysteryNetSeq_IsCurrent(&net->seq, MysteryNet_IrcEnd)) {
+    if (MysteryNetSequence_IsCurrent(&net->seq, MysteryNet_IrcEnd)) {
         return MYSTERY_NET_STATE_IRC_END;
     }
     return MYSTERY_NET_STATE_IDLE;
@@ -419,10 +419,10 @@ static u32 MysteryNet_CheckErrorIrc(MysteryNet *net) {
     return error;
 }
 
-static void MysteryNet_Idle(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_Idle(MysteryNetSequence *seq, int *state, void *work) {
 }
 
-static void MysteryNet_WirelessStart(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_WirelessStart(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
 
     switch (*state) {
@@ -441,12 +441,12 @@ static void MysteryNet_WirelessStart(MysteryNetSeq *seq, int *state, void *work)
         break;
     case WIRELESS_START_STATE_READY:
         GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-        MysteryNetSeq_SetNext(seq, MysteryNet_WirelessReady);
+        MysteryNetSequence_SetNext(seq, MysteryNet_WirelessReady);
         break;
     }
 }
 
-static void MysteryNet_WirelessEnd(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_WirelessEnd(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
 
     switch (*state) {
@@ -469,19 +469,19 @@ static void MysteryNet_WirelessEnd(MysteryNetSeq *seq, int *state, void *work) {
         }
         break;
     case WIRELESS_END_STATE_IDLE:
-        MysteryNetSeq_SetNext(seq, MysteryNet_Idle);
+        MysteryNetSequence_SetNext(seq, MysteryNet_Idle);
         break;
     }
 }
 
-static void MysteryNet_WirelessReady(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_WirelessReady(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
 
     WihDwc_TickTimers();
     net->beaconFlags = WihDwc_GetStatus(NULL);
 }
 
-static void MysteryNet_BeaconStart(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_BeaconStart(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
     DeliveryInit init;
 
@@ -510,12 +510,12 @@ static void MysteryNet_BeaconStart(MysteryNetSeq *seq, int *state, void *work) {
         }
         break;
     case BEACON_START_STATE_READY:
-        MysteryNetSeq_SetNext(seq, MysteryNet_BeaconWait);
+        MysteryNetSequence_SetNext(seq, MysteryNet_BeaconWait);
         break;
     }
 }
 
-static void MysteryNet_BeaconEnd(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_BeaconEnd(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
 
     switch (*state) {
@@ -529,22 +529,22 @@ static void MysteryNet_BeaconEnd(MysteryNetSeq *seq, int *state, void *work) {
         }
         break;
     case BEACON_END_STATE_IDLE:
-        MysteryNetSeq_SetNext(seq, MysteryNet_Idle);
+        MysteryNetSequence_SetNext(seq, MysteryNet_Idle);
         break;
     }
 }
 
-static void MysteryNet_BeaconWait(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_BeaconWait(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
 
     DeliveryBeacon_Main(net->beacon);
     if (DeliveryBeacon_IsReceiveDone(net->beacon)) {
         net->result = MYSTERY_NET_RECV_OK;
-        MysteryNetSeq_SetNext(seq, MysteryNet_BeaconEnd);
+        MysteryNetSequence_SetNext(seq, MysteryNet_BeaconEnd);
     }
 }
 
-static void MysteryNet_IrcStart(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_IrcStart(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
     DeliveryIrcInit init;
 
@@ -571,12 +571,12 @@ static void MysteryNet_IrcStart(MysteryNetSeq *seq, int *state, void *work) {
         }
         break;
     case IRC_START_STATE_READY:
-        MysteryNetSeq_SetNext(seq, MysteryNet_IrcWait);
+        MysteryNetSequence_SetNext(seq, MysteryNet_IrcWait);
         break;
     }
 }
 
-static void MysteryNet_IrcEnd(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_IrcEnd(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
 
     switch (*state) {
@@ -590,12 +590,12 @@ static void MysteryNet_IrcEnd(MysteryNetSeq *seq, int *state, void *work) {
         }
         break;
     case IRC_END_STATE_IDLE:
-        MysteryNetSeq_SetNext(seq, MysteryNet_Idle);
+        MysteryNetSequence_SetNext(seq, MysteryNet_Idle);
         break;
     }
 }
 
-static void MysteryNet_IrcWait(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_IrcWait(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
     u8 ret;
 
@@ -611,11 +611,11 @@ static void MysteryNet_IrcWait(MysteryNetSeq *seq, int *state, void *work) {
             net->result = MYSTERY_NET_RECV_ERROR;
             break;
         }
-        MysteryNetSeq_SetNext(seq, MysteryNet_IrcEnd);
+        MysteryNetSequence_SetNext(seq, MysteryNet_IrcEnd);
     }
 }
 
-static void MysteryNet_WifiDownload(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_WifiDownload(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
     MysteryNetDownload *download = &net->download;
     int i;
@@ -635,9 +635,9 @@ static void MysteryNet_WifiDownload(MysteryNetSeq *seq, int *state, void *work) 
             return;
         }
         download->initialized = TRUE;
-        MysteryNetDownload_Wait(download, state, DOWNLOAD_STATE_SET_ATTR);
+        MysteryNetDownload_Wait(download, state, DOWNLOAD_STATE_SET_ATTRIBUTE);
         break;
-    case DOWNLOAD_STATE_SET_ATTR:
+    case DOWNLOAD_STATE_SET_ATTRIBUTE:
         if (download->cancelled) {
             net->result = MYSTERY_NET_RECV_ERROR;
             MysteryNetDownload_Cleanup(download, 3, state, DOWNLOAD_STATE_CANCEL, DOWNLOAD_STATE_CANCEL);
@@ -760,7 +760,7 @@ static void MysteryNet_WifiDownload(MysteryNetSeq *seq, int *state, void *work) 
     case DOWNLOAD_STATE_END:
         download->initialized = FALSE;
         DWCRap_SetEventFunc(NULL, NULL);
-        MysteryNetSeq_SetNext(seq, MysteryNet_WifiEnd);
+        MysteryNetSequence_SetNext(seq, MysteryNet_WifiEnd);
         break;
     case DOWNLOAD_WAIT:
         NdReportResults();
@@ -801,7 +801,7 @@ static void MysteryNet_WifiDownload(MysteryNetSeq *seq, int *state, void *work) 
     }
 }
 
-static void MysteryNet_WifiEnd(MysteryNetSeq *seq, int *state, void *work) {
+static void MysteryNet_WifiEnd(MysteryNetSequence *seq, int *state, void *work) {
     MysteryNet *net = work;
 
     switch (*state) {
@@ -819,7 +819,7 @@ static void MysteryNet_WifiEnd(MysteryNetSeq *seq, int *state, void *work) {
         }
         break;
     case WIFI_END_STATE_IDLE:
-        MysteryNetSeq_SetNext(seq, MysteryNet_Idle);
+        MysteryNetSequence_SetNext(seq, MysteryNet_Idle);
         break;
     }
 }
@@ -845,28 +845,28 @@ static void MysteryNetDownload_Cleanup(MysteryNetDownload *download, u32 error, 
     }
 }
 
-static void MysteryNetSeq_Init(MysteryNetSeq *seq, void *work, MysteryNetSeqFunc func) {
-    MI_CpuFill8(seq, 0, sizeof(MysteryNetSeq));
+static void MysteryNetSequence_Init(MysteryNetSequence *seq, void *work, MysteryNetSequenceFunction func) {
+    MI_CpuFill8(seq, 0, sizeof(MysteryNetSequence));
     seq->work = work;
-    MysteryNetSeq_SetNext(seq, func);
+    MysteryNetSequence_SetNext(seq, func);
 }
 
-static void MysteryNetSeq_Exit(MysteryNetSeq *seq) {
-    MI_CpuFill8(seq, 0, sizeof(MysteryNetSeq));
+static void MysteryNetSequence_Exit(MysteryNetSequence *seq) {
+    MI_CpuFill8(seq, 0, sizeof(MysteryNetSequence));
 }
 
-static void MysteryNetSeq_Main(MysteryNetSeq *seq) {
+static void MysteryNetSequence_Main(MysteryNetSequence *seq) {
     if (!seq->end) {
         seq->func(seq, &seq->state, seq->work);
     }
 }
 
-static void MysteryNetSeq_SetNext(MysteryNetSeq *seq, MysteryNetSeqFunc func) {
+static void MysteryNetSequence_SetNext(MysteryNetSequence *seq, MysteryNetSequenceFunction func) {
     seq->func = func;
     seq->state = 0;
 }
 
-static BOOL MysteryNetSeq_IsCurrent(MysteryNetSeq *seq, MysteryNetSeqFunc func) {
+static BOOL MysteryNetSequence_IsCurrent(MysteryNetSequence *seq, MysteryNetSequenceFunction func) {
     if (seq->func == func) {
         return TRUE;
     }

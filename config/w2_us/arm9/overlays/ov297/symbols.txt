@@ -9,17 +9,17 @@ PokedexRegistrationGraphic_Free kind:function(thumb,size=0x54) addr:0x021f4718
 PokedexRegistrationGraphic_Update kind:function(thumb,size=0x12) addr:0x021f476c
 PokedexRegistrationGraphic_Begin3D kind:function(thumb,size=0x2) addr:0x021f4780
 PokedexRegistrationGraphic_End3D kind:function(thumb,size=0x2) addr:0x021f4784
-PokedexRegistrationGraphic_GetClActUnit kind:function(thumb,size=0xc) addr:0x021f4788
+PokedexRegistrationGraphic_GetCellActorUnit kind:function(thumb,size=0xc) addr:0x021f4788
 PokedexRegistrationGraphic_VBlank kind:function(thumb,size=0x12) addr:0x021f4794
 PokedexRegistrationBG_Init kind:function(thumb,size=0x60) addr:0x021f47a8
 PokedexRegistrationBG_Free kind:function(thumb,size=0x38) addr:0x021f4808
 PokedexRegistrationBG_Update kind:function(thumb,size=0x2) addr:0x021f4840
 PokedexRegistrationBG_VBlank kind:function(thumb,size=0x8) addr:0x021f4844
-PokedexRegistrationClAct_Init kind:function(thumb,size=0x40) addr:0x021f484c
-PokedexRegistrationClAct_Free kind:function(thumb,size=0x1a) addr:0x021f488c
-PokedexRegistrationClAct_Update kind:function(thumb,size=0x8) addr:0x021f48a8
-PokedexRegistrationClAct_VBlank kind:function(thumb,size=0x8) addr:0x021f48b0
-PokedexRegistrationClAct_GetUnit kind:function(thumb,size=0x4) addr:0x021f48b8
+PokedexRegistrationCellActor_Init kind:function(thumb,size=0x40) addr:0x021f484c
+PokedexRegistrationCellActor_Free kind:function(thumb,size=0x1a) addr:0x021f488c
+PokedexRegistrationCellActor_Update kind:function(thumb,size=0x8) addr:0x021f48a8
+PokedexRegistrationCellActor_VBlank kind:function(thumb,size=0x8) addr:0x021f48b0
+PokedexRegistrationCellActor_GetUnit kind:function(thumb,size=0x4) addr:0x021f48b8
 PokedexNickname_Create kind:function(thumb,size=0x1a0) addr:0x021f48bc
 PokedexNickname_Free kind:function(thumb,size=0x46) addr:0x021f4a5c
 PokedexNickname_Update kind:function(thumb,size=0x1ec) addr:0x021f4aa4
@@ -31,7 +31,7 @@ PokedexNickname_FreeInput kind:function(thumb,size=0x30) addr:0x021f4d38
 PokedexNickname_UpdateInput kind:function(thumb,size=0x110) addr:0x021f4d68
 POKEDEX_REGISTRATION_PROC_FUNCTIONS kind:data(any) addr:0x021f4e78 ambiguous
 sPokedexRegistrationLCDConfig kind:data(any) addr:0x021f4e84
-sPokedexRegistrationClActSetup kind:data(any) addr:0x021f4e94
+sPokedexRegistrationCellActorSetup kind:data(any) addr:0x021f4e94
 sPokedexRegistrationVRAMConfig kind:data(any) addr:0x021f4eb0
 sPokedexRegistrationBGSetups kind:data(any) addr:0x021f4ee0
 POKEDEX_NICKNAME_UNUSED_BUTTON_FLAGS kind:data(any) addr:0x021f4f90

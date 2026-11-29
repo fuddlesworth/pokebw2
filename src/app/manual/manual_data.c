@@ -18,7 +18,7 @@
 
 // The words of a title: after these, the message and the picture of each page
 enum {
-    TITLE_MSG = 3,
+    TITLE_MESSAGE = 3,
     TITLE_CONDITION,
     TITLE_READ_FLAG,
     TITLE_PAGE_COUNT,
@@ -27,7 +27,7 @@ enum {
 
 // The words of a category: after these, its titles
 enum {
-    CATEGORY_MSG = 1,
+    CATEGORY_MESSAGE = 1,
     CATEGORY_TITLE_COUNT,
     CATEGORY_TITLES,
 };
@@ -72,8 +72,8 @@ void ManualData_Free(ManualData *data) {
     GFL_HeapFree(data);
 }
 
-u16 ManualData_GetTitleMsg(ManualData *data, u16 title) {
-    return ManualData_GetTitle(data, title)[TITLE_MSG];
+u16 ManualData_GetTitleMessage(ManualData *data, u16 title) {
+    return ManualData_GetTitle(data, title)[TITLE_MESSAGE];
 }
 
 u16 ManualData_GetTitleCondition(ManualData *data, u16 title) {
@@ -88,7 +88,7 @@ u16 ManualData_GetTitlePageCount(ManualData *data, u16 title) {
     return ManualData_GetTitle(data, title)[TITLE_PAGE_COUNT];
 }
 
-u16 ManualData_GetPageMsg(ManualData *data, u16 title, u16 page) {
+u16 ManualData_GetPageMessage(ManualData *data, u16 title, u16 page) {
     return ManualData_GetTitle(data, title)[TITLE_PAGES + page * 2];
 }
 
@@ -100,8 +100,8 @@ u16 ManualData_GetTitleCount(ManualData *data) {
     return data->titleOffsets->count;
 }
 
-u16 ManualData_GetCategoryMsg(ManualData *data, u16 category) {
-    return ManualData_GetCategory(data, category)[CATEGORY_MSG];
+u16 ManualData_GetCategoryMessage(ManualData *data, u16 category) {
+    return ManualData_GetCategory(data, category)[CATEGORY_MESSAGE];
 }
 
 u16 ManualData_GetCategoryTitleCount(ManualData *data, u16 category) {

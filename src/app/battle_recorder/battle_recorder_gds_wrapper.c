@@ -33,37 +33,37 @@
 #define HTTP_STATUS_REQUEST_TIMEOUT 408
 
 // The server, and the frames to wait before a request with data is sent
-#define GDS_RAP_SERVER_URL "pkgdsprod.nintendo.co.jp"
-#define GDS_RAP_SERVER_PORT 12401
-#define GDS_RAP_SEND_WAIT 60
+#define GDS_WRAPPER_SERVER_URL "pkgdsprod.nintendo.co.jp"
+#define GDS_WRAPPER_SERVER_PORT 12401
+#define GDS_WRAPPER_SEND_WAIT 60
 // The check that nhttp_rap.c sends for a battle video
-#define GDS_RAP_CHECK_TYPE 3
+#define GDS_WRAPPER_CHECK_TYPE 3
 
 // The steps of a battle video's upload
 enum {
-    GDS_RAP_UPLOAD_SEQ_CHECK_START,
-    GDS_RAP_UPLOAD_SEQ_CHECK_WAIT,
-    GDS_RAP_UPLOAD_SEQ_ENCRYPT,
-    GDS_RAP_UPLOAD_SEQ_SEND,
+    GDS_WRAPPER_UPLOAD_SEQUENCE_CHECK_START,
+    GDS_WRAPPER_UPLOAD_SEQUENCE_CHECK_WAIT,
+    GDS_WRAPPER_UPLOAD_SEQUENCE_ENCRYPT,
+    GDS_WRAPPER_UPLOAD_SEQUENCE_SEND,
 };
 
 // The battle mode of each search and the mask of its bits that the server compares
 typedef struct {
     u16 mode;
     u16 mask;
-} GdsRapBattleMode;
+} GdsWrapperBattleMode;
 
-static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError);
-static BOOL GdsRap_MainRecv(GdsRapWork *gdsrap);
-static BOOL GdsRap_SubProcNone(GdsRapWork *gdsrap, GdsRapSubProc *sub);
-static BOOL GdsRap_SubProcSaveDataNumber(GdsRapWork *gdsrap, GdsRapSubProc *sub);
-static BOOL GdsRap_SubProcError(GdsRapWork *gdsrap, GdsRapSubProc *sub);
-static BOOL GdsRap_GetVideoPokemonPos(GdsRapWork *gdsrap, int index, s32 *client, s32 *pos);
-static void GdsRap_CopyNickname(const u16 *src, u16 *dest, int length);
-static BOOL GdsRap_RecvResponse(GdsRapWork *gdsrap);
+static BOOL GdsWrapper_MainSend(GdsWrapperWork *gdsrap, BOOL *checkError);
+static BOOL GdsWrapper_MainRecv(GdsWrapperWork *gdsrap);
+static BOOL GdsWrapper_SubProcNone(GdsWrapperWork *gdsrap, GdsWrapperSubProc *sub);
+static BOOL GdsWrapper_SubProcSaveDataNumber(GdsWrapperWork *gdsrap, GdsWrapperSubProc *sub);
+static BOOL GdsWrapper_SubProcError(GdsWrapperWork *gdsrap, GdsWrapperSubProc *sub);
+static BOOL GdsWrapper_GetVideoPokemonPosition(GdsWrapperWork *gdsrap, int index, s32 *client, s32 *pos);
+static void GdsWrapper_CopyNickname(const u16 *src, u16 *dest, int length);
+static BOOL GdsWrapper_RecvResponse(GdsWrapperWork *gdsrap);
 
 // clang-format off
-static const GdsRapBattleMode BattleModeBitTbl[] = {
+static const GdsWrapperBattleMode BattleModeBitTable[] = {
     {0x18, 0xbf},
     {0x98, 0xbf},
     {0x19, 0xbf},
@@ -88,18 +88,18 @@ static const GdsRapBattleMode BattleModeBitTbl[] = {
 
 // clang-format on
 
-BOOL GdsRap_Init(GdsRapWork *gdsrap, const GdsRapInit *init) {
+BOOL GdsWrapper_Init(GdsWrapperWork *gdsrap, const GdsWrapperInit *init) {
     BOOL ret;
 
     GFL_OvlLoad(OVERLAY_ID(189));
-    MI_CpuFill8(gdsrap, 0, sizeof(GdsRapWork));
+    MI_CpuFill8(gdsrap, 0, sizeof(GdsWrapperWork));
     gdsrap->heapId = init->heapId;
     gdsrap->gameData = init->gameData;
     gdsrap->loginBuffer = init->loginBuffer;
     gdsrap->callbacks = init->callbacks;
     gdsrap->lastStatus = -1;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_LAST;
-    gdsrap->recv_wait_req = POKE_NET_GDS_REQCODE_LAST;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_LAST;
+    gdsrap->recv_wait_request = POKE_NET_GDS_REQCODE_LAST;
 
     gdsrap->response = GFL_HeapAllocate(init->heapId, POKE_NET_GDS_GetResponseMaxSize(POKE_NET_GDS_REQCODE_ADMIN),
                                         FALSE, "gds_rap.c", 132);
@@ -112,14 +112,14 @@ BOOL GdsRap_Init(GdsRapWork *gdsrap, const GdsRapInit *init) {
     gdsrap->auth.PID = init->profileId;
     gdsrap->auth.ROMCode = GAME_VERSION;
     gdsrap->auth.LangCode = GAME_LANGUAGE;
-    ret = POKE_NET_GDS_Initialize(&gdsrap->auth, GDS_RAP_SERVER_URL, GDS_RAP_SERVER_PORT);
+    ret = POKE_NET_GDS_Initialize(&gdsrap->auth, GDS_WRAPPER_SERVER_URL, GDS_WRAPPER_SERVER_PORT);
     GFL_ASSERT(ret == TRUE);
     gdsrap->isActive = TRUE;
     gdsrap->initialized = TRUE;
     return TRUE;
 }
 
-void GdsRap_Exit(GdsRapWork *gdsrap) {
+void GdsWrapper_Exit(GdsWrapperWork *gdsrap) {
     if (gdsrap->p_nhttp != NULL) {
         NHttpRap_FreePostData(gdsrap->p_nhttp);
         NHttpRap_Destroy(gdsrap->p_nhttp);
@@ -133,28 +133,28 @@ void GdsRap_Exit(GdsRapWork *gdsrap) {
     GFL_OvlUnload(OVERLAY_ID(189));
 }
 
-BOOL GdsRap_SendMusicalShotUpload(GdsRapWork *gdsrap, GdsProfile *profile, MusicalShot *shot) {
-    if (GdsRap_IsIdle(gdsrap) == FALSE) {
+BOOL GdsWrapper_SendMusicalShotUpload(GdsWrapperWork *gdsrap, GdsProfile *profile, MusicalShot *shot) {
+    if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
     gdsrap->send.musicalShot.Profile = *profile;
     gdsrap->send.musicalShot.Data = *shot;
-    gdsrap->sendWait = GDS_RAP_SEND_WAIT;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_MUSICALSHOT_REGIST;
+    gdsrap->sendWait = GDS_WRAPPER_SEND_WAIT;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_MUSICALSHOT_REGIST;
     return TRUE;
 }
 
-BOOL GdsRap_SendMusicalShotDownload(GdsRapWork *gdsrap, u16 species) {
-    if (GdsRap_IsIdle(gdsrap) == FALSE) {
+BOOL GdsWrapper_SendMusicalShotDownload(GdsWrapperWork *gdsrap, u16 species) {
+    if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
     gdsrap->species = species;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_MUSICALSHOT_GET;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_MUSICALSHOT_GET;
     return TRUE;
 }
 
-BOOL GdsRap_SendBattleVideoUpload(GdsRapWork *gdsrap, GdsProfile *profile) {
-    BattleRecVideo *video = BattleRecOv_GetVideo();
+BOOL GdsWrapper_SendBattleVideoUpload(GdsWrapperWork *gdsrap, GdsProfile *profile) {
+    BattleRecVideo *video = BattleRecordOv_GetVideo();
     BattleRecPkm *pkm;
     int i;
     s32 client;
@@ -162,98 +162,103 @@ BOOL GdsRap_SendBattleVideoUpload(GdsRapWork *gdsrap, GdsProfile *profile) {
     s32 clientCount;
     s32 pkmCount;
 
-    if (GdsRap_IsIdle(gdsrap) == FALSE) {
+    if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
 
     // Keep the nicknames, in case the check of the Pokémon takes them out of the video
     BattleRec_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
     for (i = 0; i < BATTLE_REC_HEADER_PKM_MAX; i++) {
-        if (!GdsRap_GetVideoPokemonPos(gdsrap, i, &client, &pos)) {
+        if (!GdsWrapper_GetVideoPokemonPosition(gdsrap, i, &client, &pos)) {
             break;
         }
         pkm = &video->body.parties[client].pkm[pos];
-        GdsRap_CopyNickname(pkm->nickname, gdsrap->nicknames[i], 11);
+        GdsWrapper_CopyNickname(pkm->nickname, gdsrap->nicknames[i], 11);
     }
     gdsrap->nicknamesReplaced = FALSE;
     gdsrap->checkCount = 0;
 
     gdsrap->send.video = video;
     MI_CpuCopy8(profile, getVSPlayerAllocation(), sizeof(GdsProfile));
-    gdsrap->sendWait = GDS_RAP_SEND_WAIT;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_BATTLEDATA_REGIST;
+    gdsrap->sendWait = GDS_WRAPPER_SEND_WAIT;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_BATTLEDATA_REGIST;
     return TRUE;
 }
 
-BOOL GdsRap_SendBattleVideoSearch(GdsRapWork *gdsrap, u16 species, u32 search_mode_no, u8 country, u8 area) {
-    if (GdsRap_IsIdle(gdsrap) == FALSE) {
+BOOL GdsWrapper_SendBattleVideoSearch(GdsWrapperWork *gdsrap, u16 species, u32 search_mode_number, u8 country,
+                                      u8 area) {
+    if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
-    GFL_ASSERT(search_mode_no < NELEMS(BattleModeBitTbl));
+    // GFL_ASSERT written out: the game prints the names this code had before, for BattleModeBitTable
+    // (BattleModeBitTbl), search_mode_number (search_mode_no)
+    if (!(search_mode_number < NELEMS(BattleModeBitTable))) {
+        GFL_DebugAssertFail("", 0, "search_mode_no < NELEMS(BattleModeBitTbl)");
+    }
 
     MI_CpuFill8(&gdsrap->send.condition, 0, sizeof(POKE_NET_GDS_BATTLEDATA_SEARCHCONDITION));
     gdsrap->send.condition.MonsNo = species;
-    gdsrap->send.condition.BattleMode = BattleModeBitTbl[search_mode_no].mode;
-    gdsrap->send.condition.BattleModeMask = BattleModeBitTbl[search_mode_no].mask;
+    gdsrap->send.condition.BattleMode = BattleModeBitTable[search_mode_number].mode;
+    gdsrap->send.condition.BattleModeMask = BattleModeBitTable[search_mode_number].mask;
     gdsrap->send.condition.Country = country;
     gdsrap->send.condition.Area = area;
     gdsrap->send.condition.ServerVersion = BATTLE_REC_VERSION;
     gdsrap->searchType = POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_CONDITION;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH;
     return TRUE;
 }
 
-BOOL GdsRap_SendBattleVideoList1(GdsRapWork *gdsrap) {
-    if (GdsRap_IsIdle(gdsrap) == FALSE) {
+BOOL GdsWrapper_SendBattleVideoList1(GdsWrapperWork *gdsrap) {
+    if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
     gdsrap->searchType = POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_LIST1;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH;
     return TRUE;
 }
 
-BOOL GdsRap_SendBattleVideoList2(GdsRapWork *gdsrap) {
-    if (GdsRap_IsIdle(gdsrap) == FALSE) {
+BOOL GdsWrapper_SendBattleVideoList2(GdsWrapperWork *gdsrap) {
+    if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
     gdsrap->searchType = POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_LIST2;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH;
     return TRUE;
 }
 
-BOOL GdsRap_SendBattleVideoList3(GdsRapWork *gdsrap) {
-    if (GdsRap_IsIdle(gdsrap) == FALSE) {
+BOOL GdsWrapper_SendBattleVideoList3(GdsWrapperWork *gdsrap) {
+    if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
     gdsrap->searchType = POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_LIST3;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH;
     return TRUE;
 }
 
-BOOL GdsRap_SendBattleVideoDownload(GdsRapWork *gdsrap, u64 dataNumber) {
-    if (GdsRap_IsIdle(gdsrap) == FALSE) {
+BOOL GdsWrapper_SendBattleVideoDownload(GdsWrapperWork *gdsrap, u64 dataNumber) {
+    if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
     gdsrap->dataNumber = dataNumber;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_BATTLEDATA_GET;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_BATTLEDATA_GET;
     return TRUE;
 }
 
-BOOL GdsRap_SendBattleVideoFavorite(GdsRapWork *gdsrap, u64 dataNumber) {
-    if (GdsRap_IsIdle(gdsrap) == FALSE) {
+BOOL GdsWrapper_SendBattleVideoFavorite(GdsWrapperWork *gdsrap, u64 dataNumber) {
+    if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
     gdsrap->dataNumber = dataNumber;
-    gdsrap->sendReq = POKE_NET_GDS_REQCODE_BATTLEDATA_FAVORITE;
+    gdsrap->sendRequest = POKE_NET_GDS_REQCODE_BATTLEDATA_FAVORITE;
     return TRUE;
 }
 
-BOOL GdsRap_Main(GdsRapWork *gdsrap) {
+BOOL GdsWrapper_Main(GdsWrapperWork *gdsrap) {
     BOOL checkError;
 
     if (gdsrap->isActive == TRUE) {
         // Send the request once the library is free
-        if (gdsrap->sendReq != POKE_NET_GDS_REQCODE_LAST) {
+        if (gdsrap->sendRequest != POKE_NET_GDS_REQCODE_LAST) {
             if (gdsrap->sendWait != 0) {
                 gdsrap->sendWait--;
             } else {
@@ -262,11 +267,11 @@ BOOL GdsRap_Main(GdsRapWork *gdsrap) {
                 case POKE_NET_GDS_STATUS_ABORTED:
                 case POKE_NET_GDS_STATUS_FINISHED:
                 case POKE_NET_GDS_STATUS_ERROR:
-                    if (GdsRap_MainSend(gdsrap, &checkError) == TRUE) {
-                        gdsrap->sendReq = POKE_NET_GDS_REQCODE_LAST;
-                        gdsrap->uploadSeq = GDS_RAP_UPLOAD_SEQ_CHECK_START;
+                    if (GdsWrapper_MainSend(gdsrap, &checkError) == TRUE) {
+                        gdsrap->sendRequest = POKE_NET_GDS_REQCODE_LAST;
+                        gdsrap->uploadSequence = GDS_WRAPPER_UPLOAD_SEQUENCE_CHECK_START;
                         if (checkError == TRUE) {
-                            gdsrap->result.type = GDS_RAP_RESULT_TYPE_SERVER_ERROR;
+                            gdsrap->result.type = GDS_WRAPPER_RESULT_TYPE_SERVER_ERROR;
                             gdsrap->result.code = POKE_NET_GDS_REQCODE_BATTLEDATA_REGIST;
                             gdsrap->result.detail = gdsrap->httpError;
                             gdsrap->result.isValid = TRUE;
@@ -280,7 +285,7 @@ BOOL GdsRap_Main(GdsRapWork *gdsrap) {
             }
         }
 
-        GdsRap_MainRecv(gdsrap);
+        GdsWrapper_MainRecv(gdsrap);
 
         // What follows the answer, then the request's callback
         if (gdsrap->sub.func != NULL) {
@@ -290,8 +295,8 @@ BOOL GdsRap_Main(GdsRapWork *gdsrap) {
                     gdsrap->sub.callback(gdsrap->callbacks.work, &gdsrap->result);
                     gdsrap->sub.callback = NULL;
                 }
-                MI_CpuFill8(&gdsrap->sub, 0, sizeof(GdsRapSubProc));
-                gdsrap->recv_wait_req = POKE_NET_GDS_REQCODE_LAST;
+                MI_CpuFill8(&gdsrap->sub, 0, sizeof(GdsWrapperSubProc));
+                gdsrap->recv_wait_request = POKE_NET_GDS_REQCODE_LAST;
             }
         }
     }
@@ -300,12 +305,12 @@ BOOL GdsRap_Main(GdsRapWork *gdsrap) {
 
 // Sends the request, returning TRUE once it is sent. A battle video's Pokémon are checked first, which takes several
 // calls; if the check could not be made, this gives TRUE in checkError as well
-static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError) {
+static BOOL GdsWrapper_MainSend(GdsWrapperWork *gdsrap, BOOL *checkError) {
     BOOL result = FALSE;
     BOOL searchResult = FALSE;
 
     *checkError = FALSE;
-    switch (gdsrap->sendReq) {
+    switch (gdsrap->sendRequest) {
     case POKE_NET_GDS_REQCODE_MUSICALSHOT_REGIST:
         result = POKE_NET_GDS_MusicalShotRegist(&gdsrap->send.musicalShot, gdsrap->response);
         break;
@@ -313,9 +318,9 @@ static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError) {
         result = POKE_NET_GDS_MusicalShotGet(gdsrap->species, gdsrap->response);
         break;
     case POKE_NET_GDS_REQCODE_BATTLEDATA_REGIST:
-        switch (gdsrap->uploadSeq) {
-        case GDS_RAP_UPLOAD_SEQ_CHECK_START: {
-            BattleRecVideo *video = BattleRecOv_GetVideo();
+        switch (gdsrap->uploadSequence) {
+        case GDS_WRAPPER_UPLOAD_SEQUENCE_CHECK_START: {
+            BattleRecVideo *video = BattleRecordOv_GetVideo();
             s32 clientCount;
             s32 pkmCount;
             int i;
@@ -325,7 +330,7 @@ static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError) {
             gdsrap->p_nhttp = NHttpRap_Create(
                 gdsrap->heapId, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(gdsrap->gameData)), gdsrap->loginBuffer);
             NHttpRap_BeginPost(gdsrap->p_nhttp, gdsrap->heapId, sizeof(BattleRecPkm) * BATTLE_REC_HEADER_PKM_MAX,
-                               GDS_RAP_CHECK_TYPE);
+                               GDS_WRAPPER_CHECK_TYPE);
             BattleRec_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
             gdsrap->pkmCount = 0;
             for (i = 0; i < clientCount; i++) {
@@ -337,26 +342,26 @@ static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError) {
             GFL_ASSERT(ret);
             ret = NHttpRap_StartRequest(gdsrap->p_nhttp) == 0;
             GFL_ASSERT(ret);
-            gdsrap->uploadSeq++;
+            gdsrap->uploadSequence++;
             break;
         }
-        case GDS_RAP_UPLOAD_SEQ_CHECK_WAIT: {
+        case GDS_WRAPPER_UPLOAD_SEQUENCE_CHECK_WAIT: {
             int status = NHttpRap_GetStatus(gdsrap->p_nhttp);
             int error = NHttpRap_Poll(gdsrap->p_nhttp);
 
             if (status != HTTP_STATUS_OK && error != NHTTP_STATUS_RUNNING) {
                 switch (NHttpRap_GetStatus(gdsrap->p_nhttp)) {
                 case HTTP_STATUS_BAD_REQUEST:
-                    gdsrap->httpError = GDS_RAP_HTTP_ERROR_BAD_REQUEST;
+                    gdsrap->httpError = GDS_WRAPPER_HTTP_ERROR_BAD_REQUEST;
                     break;
                 case HTTP_STATUS_UNAUTHORIZED:
-                    gdsrap->httpError = GDS_RAP_HTTP_ERROR_UNAUTHORIZED;
+                    gdsrap->httpError = GDS_WRAPPER_HTTP_ERROR_UNAUTHORIZED;
                     break;
                 case HTTP_STATUS_REQUEST_TIMEOUT:
-                    gdsrap->httpError = GDS_RAP_HTTP_ERROR_TIMEOUT;
+                    gdsrap->httpError = GDS_WRAPPER_HTTP_ERROR_TIMEOUT;
                     break;
                 default:
-                    gdsrap->httpError = GDS_RAP_HTTP_ERROR_OTHER;
+                    gdsrap->httpError = GDS_WRAPPER_HTTP_ERROR_OTHER;
                     break;
                 }
                 NHttpRap_FreePostData(gdsrap->p_nhttp);
@@ -374,14 +379,14 @@ static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError) {
                     // The Pokémon passed: the upload carries the check's signature
                     gdsrap->checkFailed = FALSE;
                     MI_CpuCopy8(NHttpRap_GetCheckSignature(answer, gdsrap->pkmCount), gdsrap->signature,
-                                GDS_RAP_SIGNATURE_SIZE);
+                                GDS_WRAPPER_SIGNATURE_SIZE);
                     for (i = 0; i < gdsrap->pkmCount; i++) {
                         gdsrap->checkResult = NHttpRap_GetCheckResult(answer, i);
                     }
-                    gdsrap->uploadSeq++;
+                    gdsrap->uploadSequence++;
                 } else {
                     // Give the Pokémon that failed their species' names and check once more
-                    BattleRecVideo *video = BattleRecOv_GetVideo();
+                    BattleRecVideo *video = BattleRecordOv_GetVideo();
                     s32 client;
                     s32 pos;
                     s32 clientCount;
@@ -396,7 +401,7 @@ static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError) {
                         if (gdsrap->checkResult != 0 && gdsrap->checkCount == 0) {
                             BattleRecPkm *pkm;
 
-                            if (!GdsRap_GetVideoPokemonPos(gdsrap, i, &client, &pos)) {
+                            if (!GdsWrapper_GetVideoPokemonPosition(gdsrap, i, &client, &pos)) {
                                 break;
                             }
                             pkm = &video->body.parties[client].pkm[pos];
@@ -406,10 +411,10 @@ static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError) {
                     }
                     if (gdsrap->checkCount == 0) {
                         BattleRec_UpdateBodyCRC(BattleRec_GetBody());
-                        gdsrap->uploadSeq = GDS_RAP_UPLOAD_SEQ_CHECK_START;
+                        gdsrap->uploadSequence = GDS_WRAPPER_UPLOAD_SEQUENCE_CHECK_START;
                         gdsrap->checkCount++;
                     } else {
-                        gdsrap->uploadSeq++;
+                        gdsrap->uploadSequence++;
                     }
                 }
                 NHttpRap_FreePostData(gdsrap->p_nhttp);
@@ -427,12 +432,12 @@ static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError) {
             }
             break;
         }
-        case GDS_RAP_UPLOAD_SEQ_ENCRYPT:
-            BattleRecOv_EncryptBody(GameData_GetSaveControl(gdsrap->gameData));
-            gdsrap->uploadSeq++;
+        case GDS_WRAPPER_UPLOAD_SEQUENCE_ENCRYPT:
+            BattleRecordOv_EncryptBody(GameData_GetSaveControl(gdsrap->gameData));
+            gdsrap->uploadSequence++;
             break;
-        case GDS_RAP_UPLOAD_SEQ_SEND:
-            result = POKE_NET_GDS_BattleDataRegist(gdsrap->send.video, gdsrap->signature, GDS_RAP_SIGNATURE_SIZE,
+        case GDS_WRAPPER_UPLOAD_SEQUENCE_SEND:
+            result = POKE_NET_GDS_BattleDataRegist(gdsrap->send.video, gdsrap->signature, GDS_WRAPPER_SIGNATURE_SIZE,
                                                    gdsrap->response);
             break;
         }
@@ -467,14 +472,14 @@ static BOOL GdsRap_MainSend(GdsRapWork *gdsrap, BOOL *checkError) {
     }
 
     if (result == TRUE) {
-        gdsrap->recv_wait_req = gdsrap->sendReq;
+        gdsrap->recv_wait_request = gdsrap->sendRequest;
     }
     return result;
 }
 
 // Watches the library's status while an answer is waited for: the answer, an abort or an error ends the request
-static BOOL GdsRap_MainRecv(GdsRapWork *gdsrap) {
-    if (gdsrap->recv_wait_req == POKE_NET_GDS_REQCODE_LAST) {
+static BOOL GdsWrapper_MainRecv(GdsWrapperWork *gdsrap) {
+    if (gdsrap->recv_wait_request == POKE_NET_GDS_REQCODE_LAST) {
         return TRUE;
     }
 
@@ -490,22 +495,22 @@ static BOOL GdsRap_MainRecv(GdsRapWork *gdsrap) {
         case POKE_NET_GDS_STATUS_RECEIVING:
             break;
         case POKE_NET_GDS_STATUS_ABORTED:
-            gdsrap->result.type = GDS_RAP_RESULT_TYPE_ABORTED;
+            gdsrap->result.type = GDS_WRAPPER_RESULT_TYPE_ABORTED;
             gdsrap->result.code = 0;
             gdsrap->result.detail = POKE_NET_GDS_STATUS_ABORTED;
             gdsrap->result.isValid = TRUE;
-            gdsrap->sub.func = GdsRap_SubProcError;
+            gdsrap->sub.func = GdsWrapper_SubProcError;
             break;
         case POKE_NET_GDS_STATUS_FINISHED:
-            gdsrap->sub.func = GdsRap_SubProcNone;
-            GdsRap_RecvResponse(gdsrap);
+            gdsrap->sub.func = GdsWrapper_SubProcNone;
+            GdsWrapper_RecvResponse(gdsrap);
             break;
         case POKE_NET_GDS_STATUS_ERROR:
-            gdsrap->result.type = GDS_RAP_RESULT_TYPE_LIB_ERROR;
+            gdsrap->result.type = GDS_WRAPPER_RESULT_TYPE_LIB_ERROR;
             gdsrap->result.code = 0;
             gdsrap->result.detail = POKE_NET_GDS_GetLastErrorCode();
             gdsrap->result.isValid = TRUE;
-            gdsrap->sub.func = GdsRap_SubProcError;
+            gdsrap->sub.func = GdsWrapper_SubProcError;
             break;
         }
         gdsrap->lastStatus = gdsrap->status;
@@ -513,18 +518,18 @@ static BOOL GdsRap_MainRecv(GdsRapWork *gdsrap) {
     return TRUE;
 }
 
-static BOOL GdsRap_SubProcNone(GdsRapWork *gdsrap, GdsRapSubProc *sub) {
+static BOOL GdsWrapper_SubProcNone(GdsWrapperWork *gdsrap, GdsWrapperSubProc *sub) {
     return TRUE;
 }
 
 // After a battle video's upload: gives the video its nicknames back, and saves it with the number the server gave it
-static BOOL GdsRap_SubProcSaveDataNumber(GdsRapWork *gdsrap, GdsRapSubProc *sub) {
+static BOOL GdsWrapper_SubProcSaveDataNumber(GdsWrapperWork *gdsrap, GdsWrapperSubProc *sub) {
     POKE_NET_RESPONSE *res;
     POKE_NET_GDS_RESPONSE_REGIST *param;
     u32 result;
 
     if (sub->seq == 0 && gdsrap->nicknamesReplaced) {
-        BattleRecVideo *video = BattleRecOv_GetVideo();
+        BattleRecVideo *video = BattleRecordOv_GetVideo();
         BattleRecPkm *pkm;
         int i;
         s32 client;
@@ -535,11 +540,11 @@ static BOOL GdsRap_SubProcSaveDataNumber(GdsRapWork *gdsrap, GdsRapSubProc *sub)
         BattleRec_DecryptBody();
         BattleRec_GetModeCounts(video->header.mode, &clientCount, &pkmCount);
         for (i = 0; i < BATTLE_REC_HEADER_PKM_MAX; i++) {
-            if (!GdsRap_GetVideoPokemonPos(gdsrap, i, &client, &pos)) {
+            if (!GdsWrapper_GetVideoPokemonPosition(gdsrap, i, &client, &pos)) {
                 break;
             }
             pkm = &video->body.parties[client].pkm[pos];
-            GdsRap_CopyNickname(gdsrap->nicknames[i], pkm->nickname, 11);
+            GdsWrapper_CopyNickname(gdsrap->nicknames[i], pkm->nickname, 11);
         }
         BattleRec_UpdateBodyCRC(BattleRec_GetBody());
         BattleRec_EncryptBody();
@@ -547,18 +552,18 @@ static BOOL GdsRap_SubProcSaveDataNumber(GdsRapWork *gdsrap, GdsRapSubProc *sub)
 
     res = POKE_NET_GDS_GetResponse();
     param = (POKE_NET_GDS_RESPONSE_REGIST *)res->Param;
-    result = BattleRecOv_SaveDataNumber(gdsrap->gameData, param->Code, &sub->seq, &sub->saveSeq, gdsrap->heapId);
+    result = BattleRecordOv_SaveDataNumber(gdsrap->gameData, param->Code, &sub->seq, &sub->saveSeq, gdsrap->heapId);
     if (result == SAVE_RESULT_OK || result == SAVE_RESULT_NG) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL GdsRap_SubProcError(GdsRapWork *gdsrap, GdsRapSubProc *sub) {
+static BOOL GdsWrapper_SubProcError(GdsWrapperWork *gdsrap, GdsWrapperSubProc *sub) {
     return TRUE;
 }
 
-void GdsRap_OnNetEvent(GdsRapWork *gdsrap, int code, int errorType, int error) {
+void GdsWrapper_OnNetEvent(GdsWrapperWork *gdsrap, int code, int errorType, int error) {
     if (errorType == DWC_ETYPE_SHUTDOWN_FM || errorType == DWC_ETYPE_DISCONNECT) {
         if (gdsrap->p_nhttp != NULL) {
             NHttpRap_FreePostData(gdsrap->p_nhttp);
@@ -571,9 +576,9 @@ void GdsRap_OnNetEvent(GdsRapWork *gdsrap, int code, int errorType, int error) {
 
 // Gives the client and the place in its party of the loaded video's Pokémon of an index, counting through the
 // parties; FALSE if there are fewer
-static BOOL GdsRap_GetVideoPokemonPos(GdsRapWork *gdsrap, int index, s32 *client, s32 *pos) {
+static BOOL GdsWrapper_GetVideoPokemonPosition(GdsWrapperWork *gdsrap, int index, s32 *client, s32 *pos) {
     int count = 0;
-    BattleRecVideo *video = BattleRecOv_GetVideo();
+    BattleRecVideo *video = BattleRecordOv_GetVideo();
     s32 clientCount;
     s32 pkmCount;
 
@@ -589,54 +594,57 @@ static BOOL GdsRap_GetVideoPokemonPos(GdsRapWork *gdsrap, int index, s32 *client
     return FALSE;
 }
 
-static void GdsRap_CopyNickname(const u16 *src, u16 *dest, int length) {
+static void GdsWrapper_CopyNickname(const u16 *src, u16 *dest, int length) {
     MI_CpuCopy8(src, dest, length * sizeof(u16));
 }
 
 // Takes the library's answer: whether the server's result is a success, the callback of the request, and what is
 // left to do before it is called
-static BOOL GdsRap_RecvResponse(GdsRapWork *gdsrap) {
+static BOOL GdsWrapper_RecvResponse(GdsWrapperWork *gdsrap) {
     BOOL ret = TRUE;
     POKE_NET_RESPONSE *res = POKE_NET_GDS_GetResponse();
 
     POKE_NET_GDS_GetResponseSize();
-    GFL_ASSERT(gdsrap->recv_wait_req == res->ReqCode);
+    // GFL_ASSERT written out: the game prints the names this code had before, for recv_wait_request (recv_wait_req)
+    if (!(gdsrap->recv_wait_request == res->ReqCode)) {
+        GFL_DebugAssertFail("", 0, "gdsrap->recv_wait_req == res->ReqCode");
+    }
 
     gdsrap->sub.callback = NULL;
     switch (res->ReqCode) {
     case POKE_NET_GDS_REQCODE_DEBUG_MESSAGE:
         break;
     case POKE_NET_GDS_REQCODE_MUSICALSHOT_REGIST:
-        ret = GdsRapResponse_MusicalShotUpload(gdsrap, res);
+        ret = GdsWrapperResponse_MusicalShotUpload(gdsrap, res);
         gdsrap->sub.callback = gdsrap->callbacks.onUploadMusicalShotEnd;
         break;
     case POKE_NET_GDS_REQCODE_MUSICALSHOT_GET:
-        ret = GdsRapResponse_MusicalShotDownload(gdsrap, res);
+        ret = GdsWrapperResponse_MusicalShotDownload(gdsrap, res);
         gdsrap->sub.callback = gdsrap->callbacks.onDownloadMusicalShotEnd;
         break;
     case POKE_NET_GDS_REQCODE_BATTLEDATA_REGIST:
-        ret = GdsRapResponse_BattleVideoUpload(gdsrap, res);
+        ret = GdsWrapperResponse_BattleVideoUpload(gdsrap, res);
         gdsrap->sub.callback = gdsrap->callbacks.onUploadVideoEnd;
         if (ret == TRUE) {
-            gdsrap->sub.func = GdsRap_SubProcSaveDataNumber;
+            gdsrap->sub.func = GdsWrapper_SubProcSaveDataNumber;
         }
         break;
     case POKE_NET_GDS_REQCODE_BATTLEDATA_SEARCH:
-        ret = GdsRapResponse_BattleVideoSearch(gdsrap, res);
+        ret = GdsWrapperResponse_BattleVideoSearch(gdsrap, res);
         gdsrap->sub.callback = gdsrap->callbacks.onDownloadVideoListEnd;
         break;
     case POKE_NET_GDS_REQCODE_BATTLEDATA_GET:
-        ret = GdsRapResponse_BattleVideoDownload(gdsrap, res);
+        ret = GdsWrapperResponse_BattleVideoDownload(gdsrap, res);
         gdsrap->sub.callback = gdsrap->callbacks.onDownloadVideoEnd;
         break;
     case POKE_NET_GDS_REQCODE_BATTLEDATA_FAVORITE:
-        ret = GdsRapResponse_BattleVideoFavorite(gdsrap, res);
+        ret = GdsWrapperResponse_BattleVideoFavorite(gdsrap, res);
         gdsrap->sub.callback = gdsrap->callbacks.onFavoriteVideoEnd;
         break;
     }
 
     if (ret == FALSE) {
-        gdsrap->result.type = GDS_RAP_RESULT_TYPE_SERVER_ERROR;
+        gdsrap->result.type = GDS_WRAPPER_RESULT_TYPE_SERVER_ERROR;
         gdsrap->result.code = res->ReqCode;
         gdsrap->result.detail = res->Result;
         gdsrap->result.isValid = TRUE;
@@ -646,17 +654,17 @@ static BOOL GdsRap_RecvResponse(GdsRapWork *gdsrap) {
     return ret;
 }
 
-BOOL GdsRap_GetResult(GdsRapWork *gdsrap, GdsRapResult **result) {
+BOOL GdsWrapper_GetResult(GdsWrapperWork *gdsrap, GdsWrapperResult **result) {
     *result = &gdsrap->result;
     return (*result)->isValid;
 }
 
-void GdsRap_ClearResult(GdsRapWork *gdsrap) {
-    MI_CpuFill8(&gdsrap->result, 0, sizeof(GdsRapResult));
+void GdsWrapper_ClearResult(GdsWrapperWork *gdsrap) {
+    MI_CpuFill8(&gdsrap->result, 0, sizeof(GdsWrapperResult));
 }
 
-BOOL GdsRap_IsIdle(GdsRapWork *gdsrap) {
-    if (gdsrap->sendReq == POKE_NET_GDS_REQCODE_LAST && gdsrap->recv_wait_req == POKE_NET_GDS_REQCODE_LAST) {
+BOOL GdsWrapper_IsIdle(GdsWrapperWork *gdsrap) {
+    if (gdsrap->sendRequest == POKE_NET_GDS_REQCODE_LAST && gdsrap->recv_wait_request == POKE_NET_GDS_REQCODE_LAST) {
         return TRUE;
     }
     return FALSE;

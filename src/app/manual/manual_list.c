@@ -78,7 +78,7 @@ static void ManualList_FreeMenu(ManualList *list);
 static BOOL ManualList_UpdateCursor(ManualList *list);
 static BOOL ManualList_UpdateScrollBar(ManualList *list);
 static void ManualList_MakeTouchRects(TouchRect *rects);
-static u16 ManualList_GetCursorWin(ManualList *list);
+static u16 ManualList_GetCursorWindow(ManualList *list);
 static u16 ManualList_GetLastVisible(ManualList *list);
 static u16 ManualList_GetVisibleCount(ManualList *list);
 static u16 ManualList_GetMaxScroll(ManualList *list);
@@ -183,7 +183,7 @@ BOOL ManualList_Main(ManualList *list) {
                 list->state = STATE_DECIDE;
             }
         } else {
-            if (AppTaskMenuWin_IsFlashFinished(list->wins[ManualList_GetCursorWin(list)])) {
+            if (AppTaskMenuWin_IsFlashFinished(list->wins[ManualList_GetCursorWindow(list)])) {
                 list->param->result = MANUAL_LIST_RESULT_DECIDE;
                 list->state = STATE_END;
                 list->endTimer = 1;
@@ -212,8 +212,8 @@ static void ManualList_LoadGraphics(ManualList *list) {
     {
         ClActorSetup setup = { SCROLL_BAR_X, SCROLL_BAR_TOP, 0, 0, 3 };
 
-        list->scrollBar = ClActor_Create(ManualGraphic_GetClActUnit(list->common->graphic), list->chars, list->palette,
-                                         list->cellAnims, &setup, 1, list->common->heapId);
+        list->scrollBar = ClActor_Create(ManualGraphic_GetCellActorUnit(list->common->graphic), list->chars,
+                                         list->palette, list->cellAnims, &setup, 1, list->common->heapId);
         ClActor_SetVisible(list->scrollBar, FALSE);
         ClActor_SetAutoAnim(list->scrollBar, TRUE);
     }
@@ -222,7 +222,7 @@ static void ManualList_LoadGraphics(ManualList *list) {
 
         for (i = 0; i < WIN_COUNT; i++) {
             setup.y = i * 24 - 8;
-            list->marks[i] = ClActor_Create(ManualGraphic_GetClActUnit(list->common->graphic), list->chars,
+            list->marks[i] = ClActor_Create(ManualGraphic_GetCellActorUnit(list->common->graphic), list->chars,
                                             list->palette, list->cellAnims, &setup, 1, list->common->heapId);
             ClActor_SetVisible(list->marks[i], FALSE);
             ClActor_SetAutoAnim(list->marks[i], TRUE);
@@ -239,7 +239,7 @@ static void ManualList_CreateMenu(ManualList *list) {
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_SUB, (5 * 16 + 13) * 2, &list->color, 2);
     ManualList_Print(list);
     if (!GCTX_HIDIsUsingTouch()) {
-        AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], TRUE);
+        AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], TRUE);
         list->cursorFollows = FALSE;
     }
 }
@@ -288,12 +288,12 @@ static BOOL ManualList_UpdateCursor(ManualList *list) {
     if (!GCTX_HIDIsUsingTouch()) {
         if (touched >= 0 && touched < visible) {
             GCTX_HIDSetUsingTouch(TRUE);
-            AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], FALSE);
+            AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], FALSE);
         }
     } else if (GCTX_HIDGetPressedKeys() != 0) {
         if (!(GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
             GCTX_HIDSetUsingTouch(FALSE);
-            AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], TRUE);
+            AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], TRUE);
             list->cursorFollows = FALSE;
             GFL_SndSEPlay(SEQ_SE_SELECT1);
             return FALSE;
@@ -301,13 +301,13 @@ static BOOL ManualList_UpdateCursor(ManualList *list) {
     }
     if (!GCTX_HIDIsUsingTouch()) {
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
-            AppTaskMenuWin_SetFlashing(list->wins[ManualList_GetCursorWin(list)], TRUE);
+            AppTaskMenuWin_SetFlashing(list->wins[ManualList_GetCursorWindow(list)], TRUE);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             return TRUE;
         }
         if (list->param->count > 1) {
             if (GCTX_HIDGetTypedKeys() & PAD_KEY_UP) {
-                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], FALSE);
+                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], FALSE);
                 if (list->param->cursor > list->param->scroll) {
                     list->param->cursor--;
                 } else if (list->param->count <= VISIBLE_COUNT) {
@@ -329,11 +329,11 @@ static BOOL ManualList_UpdateCursor(ManualList *list) {
                     pos.y = y;
                     ClActor_SetSurfacePos(list->scrollBar, &pos, 1);
                 }
-                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], TRUE);
+                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], TRUE);
                 list->cursorFollows = FALSE;
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
             } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
-                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], FALSE);
+                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], FALSE);
                 if (list->param->cursor < last) {
                     list->param->cursor++;
                 } else if (list->param->count <= VISIBLE_COUNT) {
@@ -355,12 +355,12 @@ static BOOL ManualList_UpdateCursor(ManualList *list) {
                     pos.y = y;
                     ClActor_SetSurfacePos(list->scrollBar, &pos, 1);
                 }
-                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], TRUE);
+                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], TRUE);
                 list->cursorFollows = FALSE;
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
             } else if (GCTX_HIDGetTypedKeys() & (PAD_BUTTON_L | PAD_KEY_LEFT)) {
                 if (list->param->cursor != 0) {
-                    AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], FALSE);
+                    AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], FALSE);
                     if (list->param->count <= VISIBLE_COUNT) {
                         list->param->cursor = 0;
                     } else {
@@ -384,13 +384,13 @@ static BOOL ManualList_UpdateCursor(ManualList *list) {
                         pos.y = y;
                         ClActor_SetSurfacePos(list->scrollBar, &pos, 1);
                     }
-                    AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], TRUE);
+                    AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], TRUE);
                     list->cursorFollows = FALSE;
                     GFL_SndSEPlay(SEQ_SE_SELECT1);
                 }
             } else if (GCTX_HIDGetTypedKeys() & (PAD_BUTTON_R | PAD_KEY_RIGHT)) {
                 if (list->param->cursor < list->param->count - 1) {
-                    AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], FALSE);
+                    AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], FALSE);
                     if (list->param->count <= VISIBLE_COUNT) {
                         list->param->cursor = list->param->count - 1;
                     } else {
@@ -411,7 +411,7 @@ static BOOL ManualList_UpdateCursor(ManualList *list) {
                         pos.y = y;
                         ClActor_SetSurfacePos(list->scrollBar, &pos, 1);
                     }
-                    AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], TRUE);
+                    AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], TRUE);
                     list->cursorFollows = FALSE;
                     GFL_SndSEPlay(SEQ_SE_SELECT1);
                 }
@@ -420,9 +420,9 @@ static BOOL ManualList_UpdateCursor(ManualList *list) {
     } else {
         if (touched >= 0 && touched < visible) {
             list->param->cursor = list->param->scroll + touched;
-            AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], TRUE);
+            AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], TRUE);
             list->cursorFollows = FALSE;
-            AppTaskMenuWin_SetFlashing(list->wins[ManualList_GetCursorWin(list)], TRUE);
+            AppTaskMenuWin_SetFlashing(list->wins[ManualList_GetCursorWindow(list)], TRUE);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             return TRUE;
         }
@@ -444,7 +444,7 @@ static BOOL ManualList_UpdateScrollBar(ManualList *list) {
             u16 scroll;
 
             GCTX_HIDSetUsingTouch(TRUE);
-            AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], FALSE);
+            AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], FALSE);
             pos.x = SCROLL_BAR_X;
             pos.y = y < 8 ? 0 : y - 8;
             if (pos.y < SCROLL_BAR_TOP) {
@@ -480,7 +480,7 @@ static BOOL ManualList_UpdateScrollBar(ManualList *list) {
                 u16 scroll;
 
                 GCTX_HIDSetUsingTouch(TRUE);
-                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWin(list)], FALSE);
+                AppTaskMenuWin_SetActive(list->wins[ManualList_GetCursorWindow(list)], FALSE);
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
                 list->dragging = TRUE;
                 pos.x = SCROLL_BAR_X;
@@ -529,7 +529,7 @@ static void ManualList_MakeTouchRects(TouchRect *rects) {
 }
 
 // The window of the cursor's button
-static u16 ManualList_GetCursorWin(ManualList *list) {
+static u16 ManualList_GetCursorWindow(ManualList *list) {
     return list->param->cursor - list->param->scroll + 1;
 }
 
@@ -557,7 +557,7 @@ static u16 ManualList_GetMaxScroll(ManualList *list) {
 static void ManualList_Print(ManualList *list) {
     u8 i = 0;
     u8 j;
-    u8 lastWin;
+    u8 lastWindow;
     u16 item = list->param->scroll - 1;
     u16 last;
     AppTaskMenuItem menuItem;
@@ -575,19 +575,19 @@ static void ManualList_Print(ManualList *list) {
     if (last >= list->param->count) {
         last--;
     }
-    lastWin = i + last - item;
-    for (j = lastWin + 1; j <= WIN_COUNT - 1; j++) {
+    lastWindow = i + last - item;
+    for (j = lastWindow + 1; j <= WIN_COUNT - 1; j++) {
         if (list->wins[j] != NULL) {
             AppTaskMenuWin_ClearScreen(list->wins[j]);
             list->shown[j] = FALSE;
         }
         ClActor_SetVisible(list->marks[j], FALSE);
     }
-    for (; i <= lastWin; i++) {
+    for (; i <= lastWindow; i++) {
         if (list->wins[i] != NULL) {
             AppTaskMenuWin_FreeKeepScreen(list->wins[i]);
         }
-        menuItem.str = GFL_MsgDataLoadStrbufNew(list->common->msgManual, list->param->items[item].msg);
+        menuItem.str = GFL_MsgDataLoadStrbufNew(list->common->messageManual, list->param->items[item].msg);
         if (i == 0 || i == WIN_COUNT - 1) {
             menuItem.color = EDGE_BUTTON_COLOR;
         } else {

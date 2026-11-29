@@ -37,9 +37,9 @@ enum {
 
 // The resources of TouchBarGfx::res
 enum {
-    TOUCHBAR_RES_PALETTE,
-    TOUCHBAR_RES_CHARS,
-    TOUCHBAR_RES_CELL_ANIMS,
+    TOUCHBAR_RESOURCE_PALETTE,
+    TOUCHBAR_RESOURCE_CHARS,
+    TOUCHBAR_RESOURCE_CELL_ANIMS,
 };
 
 // An icon of the bar's own, by icon number
@@ -267,19 +267,19 @@ static void TouchBarGfx_Load(TouchBarGfx *gfx, u8 bg, u32 vramType, u32 bgScreen
         LoadBarScreen(arc, AppMenuCommon_GetBarScreenFile(), gfx->bg, CHAR_POS(gfx->bgChars), 0, 21, 32, 24, 0, 21, 32,
                       3, bgPalette, FALSE, heapId);
     }
-    gfx->res[TOUCHBAR_RES_PALETTE] =
+    gfx->res[TOUCHBAR_RESOURCE_PALETTE] =
         ClActSys_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), vramType, objPalette * 32, 0, 3, heapId);
-    gfx->res[TOUCHBAR_RES_CHARS] =
+    gfx->res[TOUCHBAR_RESOURCE_CHARS] =
         ClActSys_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, vramType, heapId);
-    gfx->res[TOUCHBAR_RES_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(mapping),
-                                                               AppMenuCommon_GetTouchBarAnimFile(mapping), heapId);
+    gfx->res[TOUCHBAR_RESOURCE_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(mapping),
+                                                                    AppMenuCommon_GetTouchBarAnimFile(mapping), heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void TouchBarGfx_Unload(TouchBarGfx *gfx) {
-    ClActSys_FreeCellAnims(gfx->res[TOUCHBAR_RES_CELL_ANIMS]);
-    ClActSys_FreeChars(gfx->res[TOUCHBAR_RES_CHARS]);
-    ClActSys_FreePltt(gfx->res[TOUCHBAR_RES_PALETTE]);
+    ClActSys_FreeCellAnims(gfx->res[TOUCHBAR_RESOURCE_CELL_ANIMS]);
+    ClActSys_FreeChars(gfx->res[TOUCHBAR_RESOURCE_CHARS]);
+    ClActSys_FreePltt(gfx->res[TOUCHBAR_RESOURCE_PALETTE]);
     GFL_BGSysFreeCharMemory(gfx->bg, CHAR_POS(gfx->bgChars), CHAR_SIZE(gfx->bgChars));
     MI_CpuFill8(gfx, 0, sizeof(TouchBarGfx));
 }
@@ -330,9 +330,9 @@ static void TouchBarIcon_Init(TouchBarIcon *icon, CellActorUnit *unit, TouchBarG
         cellAnims = item->cellRes;
         icon->kind = TOUCHBAR_KIND_PRESS;
     } else {
-        chars = TouchBarGfx_GetResource(gfx, TOUCHBAR_RES_CHARS);
-        palette = TouchBarGfx_GetResource(gfx, TOUCHBAR_RES_PALETTE);
-        cellAnims = TouchBarGfx_GetResource(gfx, TOUCHBAR_RES_CELL_ANIMS);
+        chars = TouchBarGfx_GetResource(gfx, TOUCHBAR_RESOURCE_CHARS);
+        palette = TouchBarGfx_GetResource(gfx, TOUCHBAR_RESOURCE_PALETTE);
+        cellAnims = TouchBarGfx_GetResource(gfx, TOUCHBAR_RESOURCE_CELL_ANIMS);
         icon->item.anims[0] = sIconInfo[item->icon].anims[0];
         icon->item.anims[1] = sIconInfo[item->icon].anims[1];
         icon->item.anims[2] = sIconInfo[item->icon].anims[2];

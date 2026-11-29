@@ -290,7 +290,7 @@ void MailBox_FreeFrames(MailBoxWork *work) {
 }
 
 void MailBox_LoadMessages(MailBoxView *view) {
-    view->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MAILBOX_MSG_FILE, HEAPID_MAILBOX_VIEW);
+    view->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MAILBOX_MESSAGE_FILE, HEAPID_MAILBOX_VIEW);
     view->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MAILBOX_VIEW);
     view->stringBuffer = GFL_StrBufCreate(0x400, HEAPID_MAILBOX_VIEW);
 }
@@ -349,7 +349,7 @@ void MailBox_FreeMenuResources(MailBoxWork *work) {
         GFL_StrBufFree(work->view->menuItems[i].str);
     }
     GFL_StrBufFree(work->view->yesNoItems[MAIL_ANSWER_YES].str);
-    GFL_StrBufFree(work->view->yesNoItems[MAIL_ANSWER_NO].str);
+    GFL_StrBufFree(work->view->yesNoItems[MAIL_ANSWER_NUMBER].str);
     AppTaskMenuRes_Free(work->view->menuRes);
 }
 
@@ -401,7 +401,7 @@ void MailBox_FreeMails(MailBoxWork *work) {
 void MailBox_UpdateMailList(MailBoxWork *work) {
     u16 first = MAILBOX_PAGE_SIZE * work->page;
     u8 *mails = &work->view->pageMails[first];
-    u16 window = first + MAILBOX_WIN_FIRST_MAIL;
+    u16 window = first + MAILBOX_WINDOW_FIRST_MAIL;
     u16 frame = 0;
     u16 i;
 
@@ -418,7 +418,7 @@ void MailBox_UpdateMailList(MailBoxWork *work) {
 }
 
 void MailBox_ShowSelectedFrame(MailBoxWork *work) {
-    MailBox_DrawMailFrame(work, MAILBOX_FRAME_SELECTED, MAILBOX_WIN_SELECTED_MAIL, work->mailIndex);
+    MailBox_DrawMailFrame(work, MAILBOX_FRAME_SELECTED, MAILBOX_WINDOW_SELECTED_MAIL, work->mailIndex);
     BGWinFrame_Put(work->view->frames, MAILBOX_FRAME_SELECTED, 4, 7);
 }
 
@@ -468,16 +468,16 @@ void MailBox_LoadMailGraphics(MailBoxWork *work) {
     GFL_ArcToolFree(arc);
 }
 
-void MailBox_CreatePMSDraw(MailBoxWork *work) {
-    work->view->pmsPrintQueue = PrintQueue_CreateDefault(HEAPID_MAILBOX_VIEW);
-    work->view->pmsClActUnit = ClActUnit_Create(8, 2, HEAPID_MAILBOX_VIEW);
-    work->view->pmsDraw = PMSDraw_Create(work->view->pmsClActUnit, CLACT_VRAM_SUB, work->view->pmsPrintQueue,
-                                         work->font, 4, 4, HEAPID_MAILBOX_VIEW);
+void MailBox_CreateEasyChatDraw(MailBoxWork *work) {
+    work->view->easyChatPrintQueue = PrintQueue_CreateDefault(HEAPID_MAILBOX_VIEW);
+    work->view->easyChatCellActorUnit = ClActUnit_Create(8, 2, HEAPID_MAILBOX_VIEW);
+    work->view->pmsDraw = PMSDraw_Create(work->view->easyChatCellActorUnit, CLACT_VRAM_SUB,
+                                         work->view->easyChatPrintQueue, work->font, 4, 4, HEAPID_MAILBOX_VIEW);
     PMSDraw_SetBackColor(work->view->pmsDraw, 0);
 }
 
-void MailBox_FreePMSDraw(MailBoxWork *work) {
+void MailBox_FreeEasyChatDraw(MailBoxWork *work) {
     PMSDraw_Delete(work->view->pmsDraw);
-    PrintQueue_Free(work->view->pmsPrintQueue);
-    ClActUnit_Delete(work->view->pmsClActUnit);
+    PrintQueue_Free(work->view->easyChatPrintQueue);
+    ClActUnit_Delete(work->view->easyChatCellActorUnit);
 }

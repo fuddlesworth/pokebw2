@@ -29,14 +29,14 @@
 // The form changes that items make on the party list, with their particles, and the checks for them. Named after
 // the ROM's string "plist_demo.c"
 
-static void PokeListDemo_CreateParticles(PokeListWork *wk, int slot, int type, int plate);
-static void PokeListDemo_Setup(PokeListWork *wk);
-static void PokeListDemo_FreeParticles(PokeListWork *wk);
-static BOOL PokeListDemo_UpdateForm(PokeListWork *wk);
-static BOOL PokeListDemo_UpdateFusion(PokeListWork *wk);
-static void PokeListDemo_Fuse(PokeListWork *wk, int form, int kyuremPos, int partnerPos);
-static void PokeListDemo_Separate(PokeListWork *wk, PartyPkm *kyurem);
-static void PokeListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to);
+static void PokemonListDemo_CreateParticles(PokeListWork *wk, int slot, int type, int plate);
+static void PokemonListDemo_Setup(PokeListWork *wk);
+static void PokemonListDemo_FreeParticles(PokeListWork *wk);
+static BOOL PokemonListDemo_UpdateForm(PokeListWork *wk);
+static BOOL PokemonListDemo_UpdateFusion(PokeListWork *wk);
+static void PokemonListDemo_Fuse(PokeListWork *wk, int form, int kyuremPosition, int partnerPosition);
+static void PokemonListDemo_Separate(PokeListWork *wk, PartyPkm *kyurem);
+static void PokemonListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to);
 
 // The moves that change with Kyurem's form: Normal, White (fused with Reshiram) and Black (fused with Zekrom)
 static const u16 sKyuremMoves[2][3] = {
@@ -49,61 +49,61 @@ static const u8 sParticleResources[8][2] = {
     { 0x1b, 3 }, { 0x20, 2 }, { 0x1e, 4 }, { 0x1f, 3 }, { 0x22, 3 }, { 0x1c, 6 }, { 0x1d, 6 }, { 0x21, 3 },
 };
 
-void PokeListDemo_Start(PokeListWork *wk) {
+void PokemonListDemo_Start(PokeListWork *wk) {
     wk->demoTimer = 0;
     GFL_BGSysSetBGEnabled(0, FALSE);
-    PokeList_ReleaseBG0(wk);
-    PokeList_Init3D(wk);
-    PokeListDemo_Setup(wk);
-    wk->state = POKELIST_STATE_DEMO_UPDATE;
-    wk->demoStep = POKELIST_DEMO_STEP_START;
+    PokemonList_ReleaseBG0(wk);
+    PokemonList_Init3D(wk);
+    PokemonListDemo_Setup(wk);
+    wk->state = PARTY_LIST_STATE_DEMO_UPDATE;
+    wk->demoStep = PARTY_LIST_DEMO_STEP_START;
 }
 
-void PokeListDemo_End(PokeListWork *wk) {
-    void (*doneFunc)(PokeListWork *wk) = PokeList_MessageDoneExit;
+void PokemonListDemo_End(PokeListWork *wk) {
+    void (*doneFunction)(PokeListWork *wk) = PokemonList_MessageDoneExit;
 
-    PokeListDemo_FreeParticles(wk);
-    PokeList_Exit3D(wk);
-    PokeList_CreateBG0(wk);
-    PokeListMessage_LoadFrame(wk, wk->message);
+    PokemonListDemo_FreeParticles(wk);
+    PokemonList_Exit3D(wk);
+    PokemonList_CreateBG0(wk);
+    PokemonListMessage_LoadFrame(wk, wk->message);
     switch (wk->demo) {
-    case POKELIST_DEMO_GIRATINA_ORIGIN:
-    case POKELIST_DEMO_GIRATINA_ALTERED:
-        if (wk->param->mode == POKELIST_MODE_FIELD) {
-            doneFunc = PokeList_MessageDoneSelect;
+    case PARTY_LIST_DEMO_GIRATINA_ORIGIN:
+    case PARTY_LIST_DEMO_GIRATINA_ALTERED:
+        if (wk->param->mode == PARTY_LIST_MODE_FIELD) {
+            doneFunction = PokemonList_MessageDoneSelect;
         }
-    case POKELIST_DEMO_SHAYMIN_SKY:
-    case POKELIST_DEMO_KYUREM_FUSE:
-    case POKELIST_DEMO_KYUREM_SEPARATE:
-    case POKELIST_DEMO_TOGGLE_THERIAN:
-        PokeListMessage_CreateWordSet(wk, wk->message);
-        PokeListMessage_SetPkmName(wk, wk->message, 0, wk->pkm);
-        PokeList_ShowMessage(wk, PartyList_Text_ChangedForme, TRUE, doneFunc);
-        PokeListMessage_FreeWordSet(wk, wk->message);
+    case PARTY_LIST_DEMO_SHAYMIN_SKY:
+    case PARTY_LIST_DEMO_KYUREM_FUSE:
+    case PARTY_LIST_DEMO_KYUREM_SEPARATE:
+    case PARTY_LIST_DEMO_TOGGLE_THERIAN:
+        PokemonListMessage_CreateWordSet(wk, wk->message);
+        PokemonListMessage_SetPkmName(wk, wk->message, 0, wk->pkm);
+        PokemonList_ShowMessage(wk, PartyList_Text_ChangedForme, TRUE, doneFunction);
+        PokemonListMessage_FreeWordSet(wk, wk->message);
         break;
     default:
-        wk->state = POKELIST_STATE_EXIT_WAIT_BUTTON;
+        wk->state = PARTY_LIST_STATE_EXIT_WAIT_BUTTON;
         break;
     }
 }
 
-void PokeListDemo_Update(PokeListWork *wk) {
+void PokemonListDemo_Update(PokeListWork *wk) {
     BOOL done = FALSE;
 
     switch (wk->demo) {
-    case POKELIST_DEMO_GIRATINA_ORIGIN:
-    case POKELIST_DEMO_GIRATINA_ALTERED:
-    case POKELIST_DEMO_SHAYMIN_SKY:
-    case POKELIST_DEMO_TOGGLE_THERIAN:
-        done = PokeListDemo_UpdateForm(wk);
+    case PARTY_LIST_DEMO_GIRATINA_ORIGIN:
+    case PARTY_LIST_DEMO_GIRATINA_ALTERED:
+    case PARTY_LIST_DEMO_SHAYMIN_SKY:
+    case PARTY_LIST_DEMO_TOGGLE_THERIAN:
+        done = PokemonListDemo_UpdateForm(wk);
         break;
-    case POKELIST_DEMO_KYUREM_FUSE:
-    case POKELIST_DEMO_KYUREM_SEPARATE:
-        done = PokeListDemo_UpdateFusion(wk);
+    case PARTY_LIST_DEMO_KYUREM_FUSE:
+    case PARTY_LIST_DEMO_KYUREM_SEPARATE:
+        done = PokemonListDemo_UpdateFusion(wk);
         break;
     }
     if (done) {
-        wk->state = POKELIST_STATE_DEMO_END;
+        wk->state = PARTY_LIST_STATE_DEMO_END;
     }
     Particle_UpdateAll();
     GFL_G3DSysReset();
@@ -113,7 +113,7 @@ void PokeListDemo_Update(PokeListWork *wk) {
 }
 
 // Starts particle effect type in particle slot 0 or 1, over the plate's Pokémon
-static void PokeListDemo_CreateParticles(PokeListWork *wk, int slot, int type, int plate) {
+static void PokemonListDemo_CreateParticles(PokeListWork *wk, int slot, int type, int plate) {
     const u8 *res = sParticleResources[type];
     void *resource = Particle_ReadResource(0x4b, res[0], wk->heapId);
     ClActorPos pos;
@@ -124,7 +124,7 @@ static void PokeListDemo_CreateParticles(PokeListWork *wk, int slot, int type, i
     wk->particleHeaps[slot] = allocConfigDSSoftwareFeature(wk->heapId, 0x5000, "plist_demo.c", 196);
     wk->particles[slot] = Particle_CreateSystem(wk->particleHeaps[slot], 0x5000, FALSE, wk->heapId);
     Particle_SetResource(wk->particles[slot], resource, FALSE, GFL_VBlankGetTCBMgr());
-    PokeListPlate_GetCursorPos(wk, wk->plates[plate], &pos);
+    PokemonListPlate_GetCursorPosition(wk, wk->plates[plate], &pos);
     pos.x -= 40;
     pos.y += 4;
     vec.x = FX32_CONST(pos.x) / 38;
@@ -136,7 +136,7 @@ static void PokeListDemo_CreateParticles(PokeListWork *wk, int slot, int type, i
     }
 }
 
-static void PokeListDemo_Setup(PokeListWork *wk) {
+static void PokemonListDemo_Setup(PokeListWork *wk) {
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -144,22 +144,22 @@ static void PokeListDemo_Setup(PokeListWork *wk) {
         wk->particles[i] = NULL;
     }
     switch (wk->demo) {
-    case POKELIST_DEMO_GIRATINA_ORIGIN:
-    case POKELIST_DEMO_GIRATINA_ALTERED:
-        PokeListDemo_CreateParticles(wk, 0, 0, wk->cursorPos);
+    case PARTY_LIST_DEMO_GIRATINA_ORIGIN:
+    case PARTY_LIST_DEMO_GIRATINA_ALTERED:
+        PokemonListDemo_CreateParticles(wk, 0, 0, wk->cursorPos);
         wk->demoLength = 65;
         wk->demoSe = SEQ_SE_SYS_04;
         break;
-    case POKELIST_DEMO_SHAYMIN_SKY:
-        PokeListDemo_CreateParticles(wk, 0, 1, wk->cursorPos);
+    case PARTY_LIST_DEMO_SHAYMIN_SKY:
+        PokemonListDemo_CreateParticles(wk, 0, 1, wk->cursorPos);
         wk->demoLength = 38;
         wk->demoSe = SEQ_SE_SYS_05;
         break;
-    case POKELIST_DEMO_KYUREM_FUSE: {
+    case PARTY_LIST_DEMO_KYUREM_FUSE: {
         u8 form = wk->demoForm;
 
-        PokeListDemo_CreateParticles(wk, 0, 2, wk->selectPos);
-        PokeListDemo_CreateParticles(wk, 1, form + 3, wk->cursorPos);
+        PokemonListDemo_CreateParticles(wk, 0, 2, wk->selectPosition);
+        PokemonListDemo_CreateParticles(wk, 1, form + 3, wk->cursorPos);
         wk->demoLength = 110;
         if (form != 0) {
             wk->demoSe = SEQ_SE_SW_KYUREM_01;
@@ -168,26 +168,26 @@ static void PokeListDemo_Setup(PokeListWork *wk) {
         }
         break;
     }
-    case POKELIST_DEMO_KYUREM_SEPARATE: {
+    case PARTY_LIST_DEMO_KYUREM_SEPARATE: {
         int zekrom = FALSE;
 
         if (PokeParty_GetParam(ReshZekSave_GetPkm(wk->param->reshZek), PKM_PARAM_SPECIES, NULL) == SPECIES_ZEKROM) {
             zekrom = TRUE;
         }
-        PokeListDemo_CreateParticles(wk, 0, zekrom + 5, wk->cursorPos);
+        PokemonListDemo_CreateParticles(wk, 0, zekrom + 5, wk->cursorPos);
         wk->demoLength = 130;
         wk->demoSe = SEQ_SE_SW_KYUREM_03;
         break;
     }
-    case POKELIST_DEMO_TOGGLE_THERIAN:
-        PokeListDemo_CreateParticles(wk, 0, 7, wk->cursorPos);
+    case PARTY_LIST_DEMO_TOGGLE_THERIAN:
+        PokemonListDemo_CreateParticles(wk, 0, 7, wk->cursorPos);
         wk->demoLength = 25;
         wk->demoSe = SEQ_SE_SW_TOROS_FORM;
         break;
     }
 }
 
-static void PokeListDemo_FreeParticles(PokeListWork *wk) {
+static void PokemonListDemo_FreeParticles(PokeListWork *wk) {
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -201,27 +201,27 @@ static void PokeListDemo_FreeParticles(PokeListWork *wk) {
 }
 
 // A form change on one plate: the effect, the new form, then the cry
-static BOOL PokeListDemo_UpdateForm(PokeListWork *wk) {
+static BOOL PokemonListDemo_UpdateForm(PokeListWork *wk) {
     switch (wk->demoStep) {
-    case POKELIST_FORM_STEP_START:
+    case PARTY_LIST_FORM_STEP_START:
         GFL_BGSysSetBGEnabled(0, TRUE);
         GFL_SndSEPlay(wk->demoSe);
         wk->demoStep++;
-    case POKELIST_FORM_STEP_WAIT_DELAY:
+    case PARTY_LIST_FORM_STEP_WAIT_DELAY:
         wk->demoTimer++;
         if (wk->demoTimer > wk->demoLength) {
-            PokeListPlate_SetPkm(wk, wk->plates[wk->cursorPos], wk->pkm, 0);
+            PokemonListPlate_SetPkm(wk, wk->plates[wk->cursorPos], wk->pkm, 0);
             wk->demoStep++;
         }
         break;
-    case POKELIST_FORM_STEP_WAIT_EFFECT:
+    case PARTY_LIST_FORM_STEP_WAIT_EFFECT:
         if (Particle_GetEmitterCount(wk->particles[0]) <= 0 && GFL_SndPlayerIsActiveAny() == FALSE) {
             wk->voice = PokeVoice_Play(PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL),
                                        PokeParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, NULL);
             wk->demoStep++;
         }
         break;
-    case POKELIST_FORM_STEP_WAIT_CRY:
+    case PARTY_LIST_FORM_STEP_WAIT_CRY:
         if (PokeVoice_IsPlaying(wk->voice) == FALSE) {
             return TRUE;
         }
@@ -233,25 +233,25 @@ static BOOL PokeListDemo_UpdateForm(PokeListWork *wk) {
 }
 
 // Kyurem fusing or separating: the effect, a white wipe while the party changes, then the cry
-static BOOL PokeListDemo_UpdateFusion(PokeListWork *wk) {
+static BOOL PokemonListDemo_UpdateFusion(PokeListWork *wk) {
     int i;
 
     switch (wk->demoStep) {
-    case POKELIST_FUSION_STEP_START:
+    case PARTY_LIST_FUSION_STEP_START:
         GFL_BGSysSetBGEnabled(0, TRUE);
         GFL_SEPlayKeepVol(wk->demoSe, 1);
         wk->demoStep++;
-    case POKELIST_FUSION_STEP_WAIT_DELAY:
+    case PARTY_LIST_FUSION_STEP_WAIT_DELAY:
         wk->demoTimer++;
         if (wk->demoTimer > wk->demoLength) {
-            if (wk->demoForm != POKELIST_FUSION_PARTNER_SEPARATE) {
+            if (wk->demoForm != PARTY_LIST_FUSION_PARTNER_SEPARATE) {
                 GFL_SndSEPlay(SEQ_SE_SW_KYUREM_04);
             }
             GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0x7fff, 12, 1, wk->heapId);
             wk->demoStep++;
         }
         break;
-    case POKELIST_FUSION_STEP_APPLY: {
+    case PARTY_LIST_FUSION_STEP_APPLY: {
         int count;
 
         if (GFL_WipeIsFinished() == FALSE || GFL_SndPlayerIsActiveAny() == TRUE) {
@@ -267,27 +267,27 @@ static BOOL PokeListDemo_UpdateFusion(PokeListWork *wk) {
 #endif
             }
         }
-        if (wk->demoForm == POKELIST_FUSION_PARTNER_SEPARATE) {
-            PokeListDemo_Separate(wk, wk->pkm);
+        if (wk->demoForm == PARTY_LIST_FUSION_PARTNER_SEPARATE) {
+            PokemonListDemo_Separate(wk, wk->pkm);
         } else {
-            PokeListDemo_Fuse(wk, wk->demoForm, wk->selectPos, wk->cursorPos);
+            PokemonListDemo_Fuse(wk, wk->demoForm, wk->selectPosition, wk->cursorPos);
         }
-        if (wk->cursorPos < wk->selectPos) {
-            wk->selectPos--;
-            wk->cursorPos = wk->selectPos;
-            wk->pkm = PokeParty_GetPkm(wk->param->party, wk->selectPos);
+        if (wk->cursorPos < wk->selectPosition) {
+            wk->selectPosition--;
+            wk->cursorPos = wk->selectPosition;
+            wk->pkm = PokeParty_GetPkm(wk->param->party, wk->selectPosition);
         }
         count = PokeParty_GetPkmCount(wk->param->party);
         wk->enteredCount = 0;
-        for (i = 0; i < POKELIST_PLATE_COUNT; i++) {
-            PokeListPlate_ClearSlid(wk, wk->plates[i], 0);
-            PokeListPlate_Free(wk, wk->plates[i]);
+        for (i = 0; i < PARTY_LIST_PLATE_COUNT; i++) {
+            PokemonListPlate_ClearSlid(wk, wk->plates[i], 0);
+            PokemonListPlate_Free(wk, wk->plates[i]);
             if (i < count) {
-                wk->plates[i] = PokeListPlate_Create(wk, i, PokeParty_GetPkm(wk->param->party, i));
+                wk->plates[i] = PokemonListPlate_Create(wk, i, PokeParty_GetPkm(wk->param->party, i));
             } else {
-                wk->plates[i] = PokeListPlate_CreateEmpty(wk, i);
+                wk->plates[i] = PokemonListPlate_CreateEmpty(wk, i);
             }
-            if (PokeListPlate_GetEntry(wk->plates[i]) <= 5) {
+            if (PokemonListPlate_GetEntry(wk->plates[i]) <= 5) {
                 wk->enteredCount++;
             }
         }
@@ -296,37 +296,37 @@ static BOOL PokeListDemo_UpdateFusion(PokeListWork *wk) {
         wk->demoStep++;
         break;
     }
-    case POKELIST_FUSION_STEP_WAIT_TEXT: {
+    case PARTY_LIST_FUSION_STEP_WAIT_TEXT: {
         int printing;
         PartyPkm *pkm;
 
         // BUG: Only the last plate is checked
 #ifdef BUGFIX
         printing = FALSE;
-        for (i = 0; i < POKELIST_PLATE_COUNT; i++) {
-            printing |= PokeListPlate_IsPrinting(wk->plates[i]);
+        for (i = 0; i < PARTY_LIST_PLATE_COUNT; i++) {
+            printing |= PokemonListPlate_IsPrinting(wk->plates[i]);
         }
 #else
-        for (i = 0; i < POKELIST_PLATE_COUNT; i++) {
-            printing = PokeListPlate_IsPrinting(wk->plates[i]);
+        for (i = 0; i < PARTY_LIST_PLATE_COUNT; i++) {
+            printing = PokemonListPlate_IsPrinting(wk->plates[i]);
         }
 #endif
         if (printing > 0) {
             break;
         }
-        pkm = PokeParty_GetPkm(wk->param->party, wk->selectPos);
+        pkm = PokeParty_GetPkm(wk->param->party, wk->selectPosition);
         wk->voice = PokeVoice_Play(PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
                                    PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL), 64, 0, 0, 0, 0, NULL);
         wk->demoStep++;
         break;
     }
-    case POKELIST_FUSION_STEP_WAIT_CRY:
+    case PARTY_LIST_FUSION_STEP_WAIT_CRY:
         if (PokeVoice_IsPlaying(wk->voice) == FALSE) {
             GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0x7fff, 12, 1, wk->heapId);
             wk->demoStep++;
         }
         break;
-    case POKELIST_FUSION_STEP_WAIT_FADE:
+    case PARTY_LIST_FUSION_STEP_WAIT_FADE:
     default:
         if (GFL_WipeIsFinished() == TRUE) {
             return TRUE;
@@ -338,7 +338,7 @@ static BOOL PokeListDemo_UpdateFusion(PokeListWork *wk) {
 
 // The Griseous Orb given to a Giratina in its Altered Forme. Like the other checks but the Reveal Glass's, this one
 // checks wk->pkm, not pkm
-BOOL PokeListDemo_CanBecomeOrigin(PokeListWork *wk, PartyPkm *pkm) {
+BOOL PokemonListDemo_CanBecomeOrigin(PokeListWork *wk, PartyPkm *pkm) {
     BOOL result = FALSE;
 
     if (PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_GIRATINA) {
@@ -353,13 +353,13 @@ BOOL PokeListDemo_CanBecomeOrigin(PokeListWork *wk, PartyPkm *pkm) {
     return result;
 }
 
-void PokeListDemo_SetOrigin(PokeListWork *wk, PartyPkm *pkm) {
+void PokemonListDemo_SetOrigin(PokeListWork *wk, PartyPkm *pkm) {
     PokeParty_ChangeForme(pkm, 1);
     addPkmToDex(wk->param->pokedex, pkm);
 }
 
 // The Griseous Orb taken from a Giratina in its Origin Forme
-BOOL PokeListDemo_CanBecomeAltered(PokeListWork *wk, PartyPkm *pkm) {
+BOOL PokemonListDemo_CanBecomeAltered(PokeListWork *wk, PartyPkm *pkm) {
     BOOL result = FALSE;
 
     if (PokeParty_GetParam(wk->pkm, PKM_PARAM_ITEM, NULL) == ITEM_GRISEOUS_ORB) {
@@ -374,13 +374,13 @@ BOOL PokeListDemo_CanBecomeAltered(PokeListWork *wk, PartyPkm *pkm) {
     return result;
 }
 
-void PokeListDemo_SetAltered(PokeListWork *wk, PartyPkm *pkm) {
+void PokemonListDemo_SetAltered(PokeListWork *wk, PartyPkm *pkm) {
     PokeParty_ChangeForme(pkm, 0);
     addPkmToDex(wk->param->pokedex, pkm);
 }
 
 // The Gracidea, used on a Shaymin in its Land Forme that has met the player in a fateful encounter, in the day
-BOOL PokeListDemo_CanBecomeSky(PokeListWork *wk, PartyPkm *pkm) {
+BOOL PokemonListDemo_CanBecomeSky(PokeListWork *wk, PartyPkm *pkm) {
     BOOL result = FALSE;
     u8 start;
     u8 end;
@@ -414,57 +414,57 @@ BOOL PokeListDemo_CanBecomeSky(PokeListWork *wk, PartyPkm *pkm) {
     return TRUE;
 }
 
-void PokeListDemo_SetSky(PokeListWork *wk, PartyPkm *pkm) {
+void PokemonListDemo_SetSky(PokeListWork *wk, PartyPkm *pkm) {
     PokeParty_ChangeForme(pkm, 1);
     addPkmToDex(wk->param->pokedex, pkm);
 }
 
-u32 PokeListDemo_CheckFuse(PokeListWork *wk, PartyPkm *pkm) {
-    u32 result = POKELIST_FUSION_CHECK_CAN_FUSE;
+u32 PokemonListDemo_CheckFuse(PokeListWork *wk, PartyPkm *pkm) {
+    u32 result = PARTY_LIST_FUSION_CHECK_CAN_FUSE;
 
     if (PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_KYUREM) {
-        return POKELIST_FUSION_CHECK_NOT_KYUREM;
+        return PARTY_LIST_FUSION_CHECK_NOT_KYUREM;
     }
     if (PokeParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) != 0) {
-        return POKELIST_FUSION_CHECK_WRONG_FORM;
+        return PARTY_LIST_FUSION_CHECK_WRONG_FORM;
     }
     if (PokeParty_GetParam(wk->pkm, PKM_PARAM_HP, NULL) == 0) {
-        result = POKELIST_FUSION_CHECK_FAINTED;
+        result = PARTY_LIST_FUSION_CHECK_FAINTED;
     }
     return result;
 }
 
-u32 PokeListDemo_CheckSeparate(PokeListWork *wk, PartyPkm *pkm) {
-    u32 result = POKELIST_FUSION_CHECK_PARTY_FULL;
+u32 PokemonListDemo_CheckSeparate(PokeListWork *wk, PartyPkm *pkm) {
+    u32 result = PARTY_LIST_FUSION_CHECK_PARTY_FULL;
 
     if (PokeParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL) != SPECIES_KYUREM) {
-        return POKELIST_FUSION_CHECK_NOT_KYUREM;
+        return PARTY_LIST_FUSION_CHECK_NOT_KYUREM;
     }
     if (PokeParty_GetParam(wk->pkm, PKM_PARAM_FORM, NULL) == 0) {
-        return POKELIST_FUSION_CHECK_WRONG_FORM;
+        return PARTY_LIST_FUSION_CHECK_WRONG_FORM;
     }
     if (PokeParty_GetPkmCount(wk->param->party) != 6) {
-        result = POKELIST_FUSION_CHECK_CAN_SEPARATE;
+        result = PARTY_LIST_FUSION_CHECK_CAN_SEPARATE;
     }
     return result;
 }
 
 // Kyurem takes form 1 (White) or 2 (Black) from the partner, which leaves the party for the save
-static void PokeListDemo_Fuse(PokeListWork *wk, int form, int kyuremPos, int partnerPos) {
-    PartyPkm *kyurem = PokeParty_GetPkm(wk->param->party, kyuremPos);
+static void PokemonListDemo_Fuse(PokeListWork *wk, int form, int kyuremPosition, int partnerPosition) {
+    PartyPkm *kyurem = PokeParty_GetPkm(wk->param->party, kyuremPosition);
 
-    ReshZekSave_SetPkm(wk->param->reshZek, PokeParty_GetPkm(wk->param->party, partnerPos));
-    PokeListDemo_ChangeKyuremMoves(kyurem, 0, form + 1);
+    ReshZekSave_SetPkm(wk->param->reshZek, PokeParty_GetPkm(wk->param->party, partnerPosition));
+    PokemonListDemo_ChangeKyuremMoves(kyurem, 0, form + 1);
     // PokeParty_ChangeForme takes a u16
     PokeParty_ChangeForme(kyurem, form + 1);
     addPkmToDex(wk->param->pokedex, kyurem);
-    PokeParty_RemovePkm(wk->param->party, partnerPos);
+    PokeParty_RemovePkm(wk->param->party, partnerPosition);
     BagSave_SwitchOwnedDNASplicers(wk->param->bag, 0);
     ShortcutSave_SwitchDNASplicers(wk->param->shortcut, 7);
 }
 
-static void PokeListDemo_Separate(PokeListWork *wk, PartyPkm *kyurem) {
-    PokeListDemo_ChangeKyuremMoves(kyurem, PokeParty_GetParam(kyurem, PKM_PARAM_FORM, NULL), 0);
+static void PokemonListDemo_Separate(PokeListWork *wk, PartyPkm *kyurem) {
+    PokemonListDemo_ChangeKyuremMoves(kyurem, PokeParty_GetParam(kyurem, PKM_PARAM_FORM, NULL), 0);
     PokeParty_ChangeForme(kyurem, 0);
     PokeParty_AddPkm(wk->param->party, ReshZekSave_GetPkm(wk->param->reshZek));
     BagSave_SwitchOwnedDNASplicers(wk->param->bag, 1);
@@ -472,7 +472,7 @@ static void PokeListDemo_Separate(PokeListWork *wk, PartyPkm *kyurem) {
 }
 
 // Replaces the moves of Kyurem's old form with those of its new one, keeping the PP within the new maximum
-static void PokeListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to) {
+static void PokemonListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to) {
     int i;
     int j;
 
@@ -500,7 +500,7 @@ static void PokeListDemo_ChangeKyuremMoves(PartyPkm *pkm, u8 from, u8 to) {
 }
 
 // The Reveal Glass, used on Tornadus, Thundurus or Landorus
-BOOL PokeListDemo_CanBecomeTherian(PokeListWork *wk, PartyPkm *pkm) {
+BOOL PokemonListDemo_CanBecomeTherian(PokeListWork *wk, PartyPkm *pkm) {
     BOOL result = FALSE;
     u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
 
@@ -510,7 +510,7 @@ BOOL PokeListDemo_CanBecomeTherian(PokeListWork *wk, PartyPkm *pkm) {
     return TRUE;
 }
 
-void PokeListDemo_ToggleTherian(PokeListWork *wk, PartyPkm *pkm) {
+void PokemonListDemo_ToggleTherian(PokeListWork *wk, PartyPkm *pkm) {
     u16 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
 
     PokeParty_ChangeForme(pkm, form ^ 1);

@@ -56,7 +56,7 @@ static void PokedexHabitatGraphic_SetVRAMBanks(void);
 static void PokedexHabitatGraphic_InitBG(void);
 static void PokedexHabitatGraphic_InitObj(PokedexHabitatGraphic *graphic);
 static void PokedexHabitatGraphic_InitWindows(PokedexHabitatGraphic *graphic);
-static void PokedexHabitatGraphic_InitClActSys(void);
+static void PokedexHabitatGraphic_InitCellActorSystem(void);
 static void PokedexHabitatGraphic_LoadBG(void);
 static void PokedexHabitatGraphic_CreateActors(PokedexHabitatGraphic *graphic);
 static CellActor *PokedexHabitatGraphic_CreateIcon(PokedexHabitatGraphic *graphic, u32 species, u32 form, u32 sex,
@@ -73,7 +73,7 @@ static void PokedexHabitatGraphic_InitBlink(PokedexHabitatGraphic *graphic);
 static void PokedexHabitatGraphic_UpdatePrints(PokedexHabitatGraphic *graphic);
 static void PokedexHabitatGraphic_UpdateBlink(PokedexHabitatGraphic *graphic);
 static void PokedexHabitatGraphic_LoadIcon(PokedexHabitatGraphic *graphic, u8 cell);
-static void PokedexHabitatGraphic_GetCellPos(u8 cell, ClActorPos *pos);
+static void PokedexHabitatGraphic_GetCellPosition(u8 cell, ClActorPos *pos);
 static void PokedexHabitatGraphic_UpdateGlow(PokedexHabitatGraphic *graphic);
 static void PokedexHabitatGraphic_StartGlow(PokedexHabitatGraphic *graphic);
 static BmpWin *PokedexHabitatGraphic_GetWindow(PokedexHabitatGraphic *graphic, u8 window);
@@ -192,13 +192,13 @@ void PokedexHabitatGraphic_Main(PokedexHabitatGraphic *graphic) {
 }
 
 static void PokedexHabitatGraphic_UpdateMessage(PokedexHabitatGraphic *graphic) {
-    if (graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE] != NULL) {
+    if (graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE] != NULL) {
         GFL_TCBExMgrUpdate(graphic->tcbManager);
-        KeyCursor_Update(graphic->keyCursor, graphic->stream, graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE]);
+        KeyCursor_Update(graphic->keyCursor, graphic->stream, graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE]);
         if (AppPrintsysCommon_Update(&graphic->printCommon, graphic->stream) == TRUE &&
             graphic->messageWaiting == TRUE) {
-            KeyCursor_Draw(graphic->keyCursor, BmpWin_GetBitmap(graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE]), 15);
-            BmpWin_FlushChar(graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE]);
+            KeyCursor_Draw(graphic->keyCursor, BmpWin_GetBitmap(graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE]), 15);
+            BmpWin_FlushChar(graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE]);
         }
     }
 }
@@ -390,7 +390,7 @@ static void PokedexHabitatGraphic_InitBG(void) {
 }
 
 static void PokedexHabitatGraphic_InitObj(PokedexHabitatGraphic *graphic) {
-    PokedexHabitatGraphic_InitClActSys();
+    PokedexHabitatGraphic_InitCellActorSystem();
     graphic->unit = ClActUnit_Create(94, 0, HEAPID_POKEDEX_HABITAT);
     ClActUnit_UseSystemRenderer(graphic->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
@@ -401,28 +401,28 @@ static void PokedexHabitatGraphic_InitWindows(PokedexHabitatGraphic *graphic) {
     BmpWin_InitAllocator(HEAPID_POKEDEX_HABITAT);
     graphic->printQueue = PrintQueue_CreateDefault(HEAPID_POKEDEX_HABITAT);
 
-    graphic->windows[POKEDEX_HABITAT_WIN_MAIN] = BmpWin_CreateDynamic(0, 0, 0, 32, 24, 15, FALSE);
-    BmpWin_FlushMap(graphic->windows[POKEDEX_HABITAT_WIN_MAIN]);
-    GFL_BitmapFill(BmpWin_GetBitmap(graphic->windows[POKEDEX_HABITAT_WIN_MAIN]), 0);
-    BmpWin_FlushChar(graphic->windows[POKEDEX_HABITAT_WIN_MAIN]);
+    graphic->windows[POKEDEX_HABITAT_WINDOW_MAIN] = BmpWin_CreateDynamic(0, 0, 0, 32, 24, 15, FALSE);
+    BmpWin_FlushMap(graphic->windows[POKEDEX_HABITAT_WINDOW_MAIN]);
+    GFL_BitmapFill(BmpWin_GetBitmap(graphic->windows[POKEDEX_HABITAT_WINDOW_MAIN]), 0);
+    BmpWin_FlushChar(graphic->windows[POKEDEX_HABITAT_WINDOW_MAIN]);
     GFL_BGSysQueueScrLoad(0);
-    PrintWindow_Init(&graphic->prints[POKEDEX_HABITAT_WIN_MAIN], graphic->windows[POKEDEX_HABITAT_WIN_MAIN]);
+    PrintWindow_Init(&graphic->prints[POKEDEX_HABITAT_WINDOW_MAIN], graphic->windows[POKEDEX_HABITAT_WINDOW_MAIN]);
 
-    graphic->windows[POKEDEX_HABITAT_WIN_SUB] = BmpWin_CreateDynamic(4, 0, 0, 32, 24, 4, FALSE);
-    BmpWin_FlushMap(graphic->windows[POKEDEX_HABITAT_WIN_SUB]);
-    GFL_BitmapFill(BmpWin_GetBitmap(graphic->windows[POKEDEX_HABITAT_WIN_SUB]), 0);
-    BmpWin_FlushChar(graphic->windows[POKEDEX_HABITAT_WIN_SUB]);
+    graphic->windows[POKEDEX_HABITAT_WINDOW_SUB] = BmpWin_CreateDynamic(4, 0, 0, 32, 24, 4, FALSE);
+    BmpWin_FlushMap(graphic->windows[POKEDEX_HABITAT_WINDOW_SUB]);
+    GFL_BitmapFill(BmpWin_GetBitmap(graphic->windows[POKEDEX_HABITAT_WINDOW_SUB]), 0);
+    BmpWin_FlushChar(graphic->windows[POKEDEX_HABITAT_WINDOW_SUB]);
     GFL_BGSysQueueScrLoad(4);
-    PrintWindow_Init(&graphic->prints[POKEDEX_HABITAT_WIN_SUB], graphic->windows[POKEDEX_HABITAT_WIN_SUB]);
+    PrintWindow_Init(&graphic->prints[POKEDEX_HABITAT_WINDOW_SUB], graphic->windows[POKEDEX_HABITAT_WINDOW_SUB]);
 
-    graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE] = NULL;
+    graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE] = NULL;
     graphic->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_HABITAT);
     AppPrintsysCommon_Init(&graphic->printCommon, APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_TOUCH);
     graphic->tcbManager = GFL_TCBExMgrCreate(HEAPID_POKEDEX_HABITAT, HEAPID_POKEDEX_HABITAT, 1, 0);
     graphic->keyCursor = KeyCursor_Create(15, TRUE, TRUE, HEAPID_POKEDEX_HABITAT);
 }
 
-static void PokedexHabitatGraphic_InitClActSys(void) {
+static void PokedexHabitatGraphic_InitCellActorSystem(void) {
     ClActSysSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 94, 94, 94, 0, 16, 16 };
 
     ClActSys_Create(&setup, &sPokedexHabitatVRAMConfig, HEAPID_POKEDEX_HABITAT);
@@ -483,7 +483,7 @@ static void PokedexHabitatGraphic_CreateActors(PokedexHabitatGraphic *graphic) {
     barSetup.paletteOffset = 8;
     barSetup.paletteCount = 3;
     barSetup.paletteStart = 0;
-    UIObjRes_Load(&graphic->barRes, &barSetup, graphic->unit, HEAPID_POKEDEX_HABITAT);
+    UIObjRes_Load(&graphic->barResource, &barSetup, graphic->unit, HEAPID_POKEDEX_HABITAT);
 
     areaSetup.vramType = CLACT_SURFACE_SUB;
     areaSetup.flags = 0;
@@ -495,7 +495,7 @@ static void PokedexHabitatGraphic_CreateActors(PokedexHabitatGraphic *graphic) {
     areaSetup.paletteOffset = 0;
     areaSetup.paletteStart = 0;
     areaSetup.paletteCount = 1;
-    UIObjRes_Load(&graphic->areaRes, &areaSetup, graphic->unit, HEAPID_POKEDEX_HABITAT);
+    UIObjRes_Load(&graphic->areaResource, &areaSetup, graphic->unit, HEAPID_POKEDEX_HABITAT);
 
     mapSetup.vramType = CLACT_SURFACE_SUB;
     mapSetup.flags = 0;
@@ -507,7 +507,7 @@ static void PokedexHabitatGraphic_CreateActors(PokedexHabitatGraphic *graphic) {
     mapSetup.paletteOffset = 1;
     mapSetup.paletteCount = 5;
     mapSetup.paletteStart = 0;
-    UIObjRes_Load(&graphic->mapRes, &mapSetup, graphic->unit, HEAPID_POKEDEX_HABITAT);
+    UIObjRes_Load(&graphic->mapResource, &mapSetup, graphic->unit, HEAPID_POKEDEX_HABITAT);
 
     graphic->actors[POKEDEX_HABITAT_OBJ_SEASON_LEFT] =
         UIObjRes_CreateActor(&graphic->objRes, graphic->unit, 20, 60, 24, HEAPID_POKEDEX_HABITAT);
@@ -547,7 +547,7 @@ static void PokedexHabitatGraphic_CreateActors(PokedexHabitatGraphic *graphic) {
     for (i = 0; i < POKEDEX_HABITAT_ICON_COUNT; i++) {
         ClActorPos pos;
 
-        PokedexHabitatGraphic_GetCellPos(i, &pos);
+        PokedexHabitatGraphic_GetCellPosition(i, &pos);
         graphic->actors[POKEDEX_HABITAT_OBJ_MARK + i] =
             UIObjRes_CreateActor(&graphic->objRes, graphic->unit, pos.x + 10, pos.y - 2, 9, HEAPID_POKEDEX_HABITAT);
         ClActor_SetBgPriority(graphic->actors[POKEDEX_HABITAT_OBJ_MARK + i], 1);
@@ -559,30 +559,30 @@ static void PokedexHabitatGraphic_CreateActors(PokedexHabitatGraphic *graphic) {
     ClActor_SetBgPriority(graphic->actors[POKEDEX_HABITAT_OBJ_INFO], 1);
 
     graphic->actors[POKEDEX_HABITAT_OBJ_PLAYER] =
-        UIObjRes_CreateActor(&graphic->mapRes, graphic->unit, 0, 0, 6, HEAPID_POKEDEX_HABITAT);
+        UIObjRes_CreateActor(&graphic->mapResource, graphic->unit, 0, 0, 6, HEAPID_POKEDEX_HABITAT);
     ClActor_SetVisible(graphic->actors[POKEDEX_HABITAT_OBJ_PLAYER], FALSE);
     ClActor_SetAutoAnim(graphic->actors[POKEDEX_HABITAT_OBJ_PLAYER], TRUE);
 
     graphic->actors[POKEDEX_HABITAT_OBJ_AREA] =
-        UIObjRes_CreateActor(&graphic->areaRes, graphic->unit, 0, 0, 0, HEAPID_POKEDEX_HABITAT);
+        UIObjRes_CreateActor(&graphic->areaResource, graphic->unit, 0, 0, 0, HEAPID_POKEDEX_HABITAT);
     ClActor_SetObjMode(graphic->actors[POKEDEX_HABITAT_OBJ_AREA], 1);
 
     graphic->actors[POKEDEX_HABITAT_OBJ_AREA_UP] =
-        UIObjRes_CreateActor(&graphic->barRes, graphic->unit, 0, 168, 3, HEAPID_POKEDEX_HABITAT);
+        UIObjRes_CreateActor(&graphic->barResource, graphic->unit, 0, 168, 3, HEAPID_POKEDEX_HABITAT);
     graphic->actors[POKEDEX_HABITAT_OBJ_AREA_DOWN] =
-        UIObjRes_CreateActor(&graphic->barRes, graphic->unit, 24, 168, 2, HEAPID_POKEDEX_HABITAT);
+        UIObjRes_CreateActor(&graphic->barResource, graphic->unit, 24, 168, 2, HEAPID_POKEDEX_HABITAT);
     graphic->actors[POKEDEX_HABITAT_OBJ_SHORTCUT] =
-        UIObjRes_CreateActor(&graphic->barRes, graphic->unit, 184, 172, 6, HEAPID_POKEDEX_HABITAT);
+        UIObjRes_CreateActor(&graphic->barResource, graphic->unit, 184, 172, 6, HEAPID_POKEDEX_HABITAT);
     graphic->actors[POKEDEX_HABITAT_OBJ_EXIT] =
-        UIObjRes_CreateActor(&graphic->barRes, graphic->unit, 208, 168, 0, HEAPID_POKEDEX_HABITAT);
+        UIObjRes_CreateActor(&graphic->barResource, graphic->unit, 208, 168, 0, HEAPID_POKEDEX_HABITAT);
     graphic->actors[POKEDEX_HABITAT_OBJ_RETURN] =
-        UIObjRes_CreateActor(&graphic->barRes, graphic->unit, 232, 168, 1, HEAPID_POKEDEX_HABITAT);
+        UIObjRes_CreateActor(&graphic->barResource, graphic->unit, 232, 168, 1, HEAPID_POKEDEX_HABITAT);
 
     for (i = 0; i < POKEDEX_HABITAT_ICON_COUNT; i++) {
         ClActorPos pos;
         CellActor *icon = PokedexHabitatGraphic_CreateIcon(graphic, 0, 0, 0, i);
 
-        PokedexHabitatGraphic_GetCellPos(i, &pos);
+        PokedexHabitatGraphic_GetCellPosition(i, &pos);
         ClActor_SetSurfacePos(icon, &pos, CLACT_SURFACE_MAIN);
     }
 }
@@ -650,7 +650,7 @@ static void PokedexHabitatGraphic_FreeObj(PokedexHabitatGraphic *graphic) {
         }
     }
     UIObjRes_Free(&graphic->objRes);
-    UIObjRes_Free(&graphic->mapRes);
+    UIObjRes_Free(&graphic->mapResource);
     ClActUnit_Delete(graphic->unit);
     ClActSys_Delete();
 }
@@ -675,8 +675,8 @@ static void PokedexHabitatGraphic_FreeWindows(PokedexHabitatGraphic *graphic) {
     KeyCursor_Free(graphic->keyCursor);
     GFL_TCBExMgrFree(graphic->tcbManager);
     BmpWin_FreeAllocator();
-    BmpWin_Free(graphic->windows[POKEDEX_HABITAT_WIN_MAIN]);
-    BmpWin_Free(graphic->windows[POKEDEX_HABITAT_WIN_SUB]);
+    BmpWin_Free(graphic->windows[POKEDEX_HABITAT_WINDOW_MAIN]);
+    BmpWin_Free(graphic->windows[POKEDEX_HABITAT_WINDOW_SUB]);
 }
 
 void PokedexHabitatGraphic_StartFade(PokedexHabitatGraphic *graphic, u8 start, u8 end) {
@@ -833,7 +833,7 @@ void PokedexHabitatGraphic_SetCellPalette(PokedexHabitatGraphic *graphic, u8 cel
     GFL_BGSysQueueScrLoad(2);
 }
 
-static void PokedexHabitatGraphic_GetCellPos(u8 cell, ClActorPos *pos) {
+static void PokedexHabitatGraphic_GetCellPosition(u8 cell, ClActorPos *pos) {
     pos->x = cell % POKEDEX_HABITAT_COLUMNS * 40 + 48;
     pos->y = cell / POKEDEX_HABITAT_COLUMNS * 32 + 56;
 }
@@ -887,23 +887,24 @@ void PokedexHabitatGraphic_SetMark(PokedexHabitatGraphic *graphic, u16 cell, u32
 }
 
 void PokedexHabitatGraphic_CreateMessageWindow(PokedexHabitatGraphic *graphic, u8 y, u8 height) {
-    graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE] = BmpWin_CreateDynamic(1, 2, y, 28, height, 15, TRUE);
-    BmpWin_FlushMap(graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE]);
-    GFL_BitmapFill(BmpWin_GetBitmap(graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE]), 0);
-    BmpWin_FlushChar(graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE]);
+    graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE] = BmpWin_CreateDynamic(1, 2, y, 28, height, 15, TRUE);
+    BmpWin_FlushMap(graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE]);
+    GFL_BitmapFill(BmpWin_GetBitmap(graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE]), 0);
+    BmpWin_FlushChar(graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE]);
     GFL_BGSysQueueScrLoad(1);
-    PrintWindow_Init(&graphic->prints[POKEDEX_HABITAT_WIN_MESSAGE], graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE]);
+    PrintWindow_Init(&graphic->prints[POKEDEX_HABITAT_WINDOW_MESSAGE],
+                     graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE]);
 }
 
 void PokedexHabitatGraphic_StartMessage(StrBuf *stringBuffer, PokedexHabitatGraphic *graphic) {
-    BmpWin *win = PokedexHabitatGraphic_GetWindow(graphic, POKEDEX_HABITAT_WIN_MESSAGE);
+    BmpWin *win = PokedexHabitatGraphic_GetWindow(graphic, POKEDEX_HABITAT_WINDOW_MESSAGE);
 
     GFL_BitmapFill(BmpWin_GetBitmap(win), 15);
     BmpWin_FlushMap(win);
     LoadSysMsgBox(1, 1, 12, 0, HEAPID_POKEDEX_HABITAT);
     BmpWin_DrawFrame(win, TRUE, 1, 12);
     graphic->stream =
-        PrintStream_Create(graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE], 0, 0, stringBuffer, graphic->font,
+        PrintStream_Create(graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE], 0, 0, stringBuffer, graphic->font,
                            TextSpeed_GetCurrentWait(), graphic->tcbManager, 0, HEAPID_POKEDEX_HABITAT, 15);
     graphic->messageWaiting = FALSE;
     GFL_BGSysQueueScrLoad(1);
@@ -911,15 +912,15 @@ void PokedexHabitatGraphic_StartMessage(StrBuf *stringBuffer, PokedexHabitatGrap
 }
 
 void PokedexHabitatGraphic_CloseMessage(PokedexHabitatGraphic *graphic) {
-    BmpWin *win = PokedexHabitatGraphic_GetWindow(graphic, POKEDEX_HABITAT_WIN_MESSAGE);
+    BmpWin *win = PokedexHabitatGraphic_GetWindow(graphic, POKEDEX_HABITAT_WINDOW_MESSAGE);
 
     PrintStream_Delete(graphic->stream);
     BmpWin_ClearFrame(win, TRUE);
     BmpWin_ClearScreen(win);
     GFL_BGSysQueueScrLoad(0);
     graphic->stream = NULL;
-    BmpWin_Free(graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE]);
-    graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE] = NULL;
+    BmpWin_Free(graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE]);
+    graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE] = NULL;
 }
 
 u32 PokedexHabitatGraphic_GetMessageState(PokedexHabitatGraphic *graphic) {
@@ -932,12 +933,12 @@ void PokedexHabitatGraphic_WaitMessage(PokedexHabitatGraphic *graphic) {
 
 static BmpWin *PokedexHabitatGraphic_GetWindow(PokedexHabitatGraphic *graphic, u8 window) {
     switch (window) {
-    case POKEDEX_HABITAT_WIN_MAIN:
-        return graphic->windows[POKEDEX_HABITAT_WIN_MAIN];
-    case POKEDEX_HABITAT_WIN_SUB:
-        return graphic->windows[POKEDEX_HABITAT_WIN_SUB];
-    case POKEDEX_HABITAT_WIN_MESSAGE:
-        return graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE];
+    case POKEDEX_HABITAT_WINDOW_MAIN:
+        return graphic->windows[POKEDEX_HABITAT_WINDOW_MAIN];
+    case POKEDEX_HABITAT_WINDOW_SUB:
+        return graphic->windows[POKEDEX_HABITAT_WINDOW_SUB];
+    case POKEDEX_HABITAT_WINDOW_MESSAGE:
+        return graphic->windows[POKEDEX_HABITAT_WINDOW_MESSAGE];
     }
     return NULL;
 }
@@ -1039,7 +1040,7 @@ static void PokedexHabitatGraphic_CreatePlaces(PokedexHabitatGraphic *graphic) {
                 y += 24;
                 graphic->places[i].state = PLACE_SHOWN;
                 graphic->places[i].actor =
-                    UIObjRes_CreateActor(&graphic->mapRes, graphic->unit, x, y, anim, HEAPID_POKEDEX_HABITAT);
+                    UIObjRes_CreateActor(&graphic->mapResource, graphic->unit, x, y, anim, HEAPID_POKEDEX_HABITAT);
                 ClActor_SetVisible(graphic->places[i].actor, TRUE);
                 ClActor_SetAutoAnim(graphic->places[i].actor, TRUE);
                 ClActor_SetObjMode(graphic->places[i].actor, 0);

@@ -17,59 +17,61 @@
 // codein_disp.c, which they are copies of (app/codein_pv.h). Our names
 
 // The most digits a code has
-#define BR_CODEIN_CODE_MAX 12
-#define BR_CODEIN_BAR_COUNT 2
-#define BR_CODEIN_BUTTON_COUNT 2
+#define BATTLE_RECORDER_CODE_INPUT_CODE_MAX 12
+#define BATTLE_RECORDER_CODE_INPUT_BAR_COUNT 2
+#define BATTLE_RECORDER_CODE_INPUT_BUTTON_COUNT 2
 // Indices of the Back and OK actors and their text; not animation IDs or touched-state flags.
 enum {
-    BR_CODEIN_BUTTON_BACK = 0,
-    BR_CODEIN_BUTTON_OK = 1,
+    BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK = 0,
+    BATTLE_RECORDER_CODE_INPUT_BUTTON_OK = 1,
 };
 
 // The lower screen's keys: the ten digits, then Back and OK
-#define BR_CODEIN_KEY_COUNT 12
-#define BR_CODEIN_KEY_BACK 10
-#define BR_CODEIN_KEY_OK 11
+#define BATTLE_RECORDER_CODE_INPUT_KEY_COUNT 12
+#define BATTLE_RECORDER_CODE_INPUT_KEY_BACK 10
+#define BATTLE_RECORDER_CODE_INPUT_KEY_OK 11
 
 // The touch rectangles: the digits of the code, then the keys
-#define BR_CODEIN_RECT_KEYS BR_CODEIN_CODE_MAX
-#define BR_CODEIN_RECT_BACK (BR_CODEIN_RECT_KEYS + BR_CODEIN_KEY_BACK)
-#define BR_CODEIN_RECT_OK (BR_CODEIN_RECT_KEYS + BR_CODEIN_KEY_OK)
-#define BR_CODEIN_RECT_COUNT (BR_CODEIN_RECT_KEYS + BR_CODEIN_KEY_COUNT)
+#define BATTLE_RECORDER_CODE_INPUT_RECT_KEYS BATTLE_RECORDER_CODE_INPUT_CODE_MAX
+#define BATTLE_RECORDER_CODE_INPUT_RECT_BACK                                                                           \
+    (BATTLE_RECORDER_CODE_INPUT_RECT_KEYS + BATTLE_RECORDER_CODE_INPUT_KEY_BACK)
+#define BATTLE_RECORDER_CODE_INPUT_RECT_OK (BATTLE_RECORDER_CODE_INPUT_RECT_KEYS + BATTLE_RECORDER_CODE_INPUT_KEY_OK)
+#define BATTLE_RECORDER_CODE_INPUT_RECT_COUNT                                                                          \
+    (BATTLE_RECORDER_CODE_INPUT_RECT_KEYS + BATTLE_RECORDER_CODE_INPUT_KEY_COUNT)
 
 // The cursors: the one under the code's digit, the one on the keys, and the flash of a key that was pressed. Nothing
 // shows the last two here
 enum {
-    BR_CODEIN_CURSOR_CODE,
-    BR_CODEIN_CURSOR_KEY,
-    BR_CODEIN_CURSOR_PRESS,
-    BR_CODEIN_CURSOR_COUNT,
+    BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE,
+    BATTLE_RECORDER_CODE_INPUT_CURSOR_KEY,
+    BATTLE_RECORDER_CODE_INPUT_CURSOR_PRESS,
+    BATTLE_RECORDER_CODE_INPUT_CURSOR_COUNT,
 };
 
 // The sets of OBJ resources
 enum {
-    BR_CODEIN_RES_CODE,
-    BR_CODEIN_RES_BUTTON,
-    BR_CODEIN_RES_CURSOR,
-    BR_CODEIN_RES_COUNT,
+    BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE,
+    BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON,
+    BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR,
+    BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT,
 };
 
 // The states of the code input
 enum {
-    BR_CODEIN_STATE_INIT,
-    BR_CODEIN_STATE_INPUT,
-    BR_CODEIN_STATE_MOVE,
-    BR_CODEIN_STATE_END,
+    BATTLE_RECORDER_CODE_INPUT_STATE_INIT,
+    BATTLE_RECORDER_CODE_INPUT_STATE_INPUT,
+    BATTLE_RECORDER_CODE_INPUT_STATE_MOVE,
+    BATTLE_RECORDER_CODE_INPUT_STATE_END,
 };
 
 // What the input state does next
 enum {
-    BR_CODEIN_NEXT_NONE,
+    BATTLE_RECORDER_CODE_INPUT_NEXT_NONE,
     // Moves the focus to the group work
-    BR_CODEIN_NEXT_FOCUS,
+    BATTLE_RECORDER_CODE_INPUT_NEXT_FOCUS,
     // Moves the cursor to the digit work
-    BR_CODEIN_NEXT_CURSOR,
-    BR_CODEIN_NEXT_WAIT = 0xff,
+    BATTLE_RECORDER_CODE_INPUT_NEXT_CURSOR,
+    BATTLE_RECORDER_CODE_INPUT_NEXT_WAIT = 0xff,
 };
 
 // An actor's movement: the step of each frame, the frames left and the index of its next scale
@@ -78,7 +80,7 @@ typedef struct {
     s16 y;
     u8 wait;
     u8 scale;
-} BrCodeInMove;
+} BattleRecorderCodeInputMove;
 
 typedef struct {
     // A digit: 0 while empty, or its value plus 1. A bar: the index of the digit before it. The code's cursor: the
@@ -91,23 +93,23 @@ typedef struct {
     CellActor *actor;
     TouchRect *rect;
     // The key's cursor keeps its column and row in x and y
-    BrCodeInMove move;
-} BrCodeInObj;
+    BattleRecorderCodeInputMove move;
+} BattleRecorderCodeInputObj;
 
 // The digits of a group, from start up to end
 typedef struct {
     u16 start;
     u16 end;
-} BrCodeInRange;
+} BattleRecorderCodeInputRange;
 
-struct BrCodeInWork {
-    BrCodeInObj code[BR_CODEIN_CODE_MAX];
-    BrCodeInObj bar[BR_CODEIN_BAR_COUNT];
-    BrCodeInObj cur[BR_CODEIN_CURSOR_COUNT];
-    BrCodeInObj btn[BR_CODEIN_BUTTON_COUNT];
+struct BattleRecorderCodeInputWork {
+    BattleRecorderCodeInputObj code[BATTLE_RECORDER_CODE_INPUT_CODE_MAX];
+    BattleRecorderCodeInputObj bar[BATTLE_RECORDER_CODE_INPUT_BAR_COUNT];
+    BattleRecorderCodeInputObj cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_COUNT];
+    BattleRecorderCodeInputObj btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_COUNT];
     // Where the code starts for each focus, none and the three groups
-    s16 focusX[BR_CODEIN_BLOCK_COUNT + 1];
-    BrCodeInRange range[BR_CODEIN_BLOCK_COUNT];
+    s16 focusX[BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT + 1];
+    BattleRecorderCodeInputRange range[BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT];
     u32 padding228;
     int state;
     int reserved230;
@@ -124,17 +126,17 @@ struct BrCodeInWork {
     int smallEnd;
     ArcTool *arc;
     CellActorUnit *unit;
-    u32 plttRes[BR_CODEIN_RES_COUNT];
-    u32 charRes[BR_CODEIN_RES_COUNT];
-    u32 padding278[BR_CODEIN_RES_COUNT];
-    u32 cellAnimRes[BR_CODEIN_RES_COUNT];
+    u32 plttRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
+    u32 charRes[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
+    u32 padding278[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
+    u32 cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_COUNT];
     u32 padding290;
     ButtonMan *buttons;
-    TouchRect rects[BR_CODEIN_RECT_COUNT + 1];
+    TouchRect rects[BATTLE_RECORDER_CODE_INPUT_RECT_COUNT + 1];
     // Set at the start and never cleared: there is no input by keys
     BOOL touchMode;
     BmpOamSys *bmpOam;
-    BmpOamActor *btnText[BR_CODEIN_BUTTON_COUNT];
+    BmpOamActor *btnText[BATTLE_RECORDER_CODE_INPUT_BUTTON_COUNT];
     u32 padding30C;
     Font *font;
     TCB *vblankTask;
@@ -142,37 +144,37 @@ struct BrCodeInWork {
     int next;
     int nextWork;
     BOOL nextLast;
-    BrCodeInParam param;
+    BattleRecorderCodeInputParam param;
     HeapID heapId;
     // BR_CODEIN_RESULT_*
     int result;
     // The number of each group, and the whole number
-    u32 blockNumber[BR_CODEIN_BLOCK_COUNT];
+    u32 blockNumber[BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT];
     u64 number;
 };
 
 // br_codein_pv.c
-void BrCodeIn_InitParam(BrCodeInWork *wk);
-BOOL BrCodeIn_MainPv(BrCodeInWork *wk);
-void BrCodeIn_InitButtons(BrCodeInWork *wk);
+void BattleRecorderCodeInput_InitParam(BattleRecorderCodeInputWork *wk);
+BOOL BattleRecorderCodeInput_MainPrivate(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInput_InitButtons(BattleRecorderCodeInputWork *wk);
 
 // br_codein_disp.c
-void BrCodeInDisp_GetResources(BrCodeInWork *wk);
-void BrCodeInDisp_Free(BrCodeInWork *wk);
-void BrCodeInDisp_AddCodeActors(BrCodeInWork *wk);
-void BrCodeInDisp_AddCursorActors(BrCodeInWork *wk);
-void BrCodeInDisp_AddButtonActors(BrCodeInWork *wk);
-void BrCodeInDisp_SetCursorVisible(BrCodeInWork *wk, int cursor, BOOL visible);
-void BrCodeInDisp_SetCodeCursor(BrCodeInWork *wk, int digit);
-void BrCodeInDisp_SetKeyCursor(BrCodeInWork *wk, int key);
-void BrCodeInDisp_UpdateCursors(BrCodeInWork *wk);
+void BattleRecorderCodeInputDisplay_GetResources(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_Free(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_AddCodeActors(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_AddCursorActors(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_AddButtonActors(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_SetCursorVisible(BattleRecorderCodeInputWork *wk, int cursor, BOOL visible);
+void BattleRecorderCodeInputDisplay_SetCodeCursor(BattleRecorderCodeInputWork *wk, int digit);
+void BattleRecorderCodeInputDisplay_SetKeyCursor(BattleRecorderCodeInputWork *wk, int key);
+void BattleRecorderCodeInputDisplay_UpdateCursors(BattleRecorderCodeInputWork *wk);
 // The animation of a digit's actor
-int BrCodeInDisp_GetCodeSequence(int state, int size);
-void BrCodeInDisp_SetCodeSizes(BrCodeInWork *wk);
+int BattleRecorderCodeInputDisplay_GetCodeSequence(int state, int size);
+void BattleRecorderCodeInputDisplay_SetCodeSizes(BattleRecorderCodeInputWork *wk);
 // Puts the digits and bars where the focus has them, at once or by starting their movement
-void BrCodeInDisp_SetCodePositions(BrCodeInWork *wk, BOOL move);
-void BrCodeInDisp_UpdateCodeRects(BrCodeInWork *wk);
-void BrCodeInDisp_InitBmpOam(BrCodeInWork *wk);
-void BrCodeInDisp_AddButtonTexts(BrCodeInWork *wk);
+void BattleRecorderCodeInputDisplay_SetCodePositions(BattleRecorderCodeInputWork *wk, BOOL move);
+void BattleRecorderCodeInputDisplay_UpdateCodeRects(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_InitBmpOam(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_AddButtonTexts(BattleRecorderCodeInputWork *wk);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_CODE_INPUT_PRIVATE_H

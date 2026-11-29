@@ -9,28 +9,28 @@
 
 // The animations of the page buttons: ready, pressed and unavailable
 enum {
-    POKEDEX_LIST_PAGE_UP_ANM_READY = 4,
-    POKEDEX_LIST_PAGE_DOWN_ANM_READY,
-    POKEDEX_LIST_PAGE_UP_ANM_PRESSED = 12,
-    POKEDEX_LIST_PAGE_DOWN_ANM_PRESSED,
-    POKEDEX_LIST_PAGE_UP_ANM_UNAVAILABLE = 18,
-    POKEDEX_LIST_PAGE_DOWN_ANM_UNAVAILABLE,
+    POKEDEX_LIST_PAGE_UP_ANIM_READY = 4,
+    POKEDEX_LIST_PAGE_DOWN_ANIM_READY,
+    POKEDEX_LIST_PAGE_UP_ANIM_PRESSED = 12,
+    POKEDEX_LIST_PAGE_DOWN_ANIM_PRESSED,
+    POKEDEX_LIST_PAGE_UP_ANIM_UNAVAILABLE = 18,
+    POKEDEX_LIST_PAGE_DOWN_ANIM_UNAVAILABLE,
 };
 
 void PokedexListObj_Init(PokedexListWork *wk);
 void PokedexListObj_Exit(PokedexListWork *wk);
 void PokedexListObj_Update(PokedexListWork *wk);
-void PokedexListObj_SetAnmSeq(PokedexListWork *wk, u32 id, u32 anm);
-void PokedexListObj_EndAnm(PokedexListWork *wk, u32 id);
+void PokedexListObj_SetAnimSequence(PokedexListWork *wk, u32 id, u32 anm);
+void PokedexListObj_EndAnim(PokedexListWork *wk, u32 id);
 // Sets an actor's animation and plays it
-void PokedexListObj_SetAnm(PokedexListWork *wk, u32 id, u32 anm);
-u32 PokedexListObj_GetAnm(PokedexListWork *wk, u32 id);
-BOOL PokedexListObj_IsAnmPlaying(PokedexListWork *wk, u32 id);
+void PokedexListObj_SetAnim(PokedexListWork *wk, u32 id, u32 anm);
+u32 PokedexListObj_GetAnim(PokedexListWork *wk, u32 id);
+BOOL PokedexListObj_IsAnimPlaying(PokedexListWork *wk, u32 id);
 void PokedexListObj_SetVisible(PokedexListWork *wk, u32 id, BOOL visible);
 BOOL PokedexListObj_IsVisible(PokedexListWork *wk, u32 id);
 void PokedexListObj_SetBlend(PokedexListWork *wk, u32 id, BOOL blend);
-void PokedexListObj_SetPos(PokedexListWork *wk, u32 id, s16 x, s16 y, u16 surface);
-void PokedexListObj_GetPos(PokedexListWork *wk, u32 id, s16 *x, s16 *y, u16 surface);
+void PokedexListObj_SetPosition(PokedexListWork *wk, u32 id, s16 x, s16 y, u16 surface);
+void PokedexListObj_GetPosition(PokedexListWork *wk, u32 id, s16 *x, s16 *y, u16 surface);
 // Stops the blinking of the cursor's palette
 void PokedexListObj_StopBlink(PokedexListWork *wk, BOOL stopped);
 // The picture of a species, or the picture of an unknown one for 0

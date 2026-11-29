@@ -41,13 +41,13 @@ static BOOL ResearchRadar_Init(GameProc *proc, u32 *state, void *param, void *wo
 static BOOL ResearchRadar_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL ResearchRadar_Main(GameProc *proc, u32 *state, void *param, void *work);
 static void ResearchRadar_UpdateComm(ResearchRadarWork *wk);
-static void ResearchRadar_ChangeSeq(ResearchRadarWork *wk, u32 *state, u32 next);
-static void ResearchRadar_EndSeq(ResearchRadarWork *wk, u32 *state);
-static void ResearchRadar_StartSeq(ResearchRadarWork *wk, u32 *state, u32 next);
-static u32 ResearchRadar_SeqInit(ResearchRadarWork *wk);
-static u32 ResearchRadar_SeqTop(ResearchRadarWork *wk);
-static u32 ResearchRadar_SeqList(ResearchRadarWork *wk);
-static u32 ResearchRadar_SeqGraph(ResearchRadarWork *wk);
+static void ResearchRadar_ChangeSequence(ResearchRadarWork *wk, u32 *state, u32 next);
+static void ResearchRadar_EndSequence(ResearchRadarWork *wk, u32 *state);
+static void ResearchRadar_StartSequence(ResearchRadarWork *wk, u32 *state, u32 next);
+static u32 ResearchRadar_SequenceInit(ResearchRadarWork *wk);
+static u32 ResearchRadar_SequenceTop(ResearchRadarWork *wk);
+static u32 ResearchRadar_SequenceList(ResearchRadarWork *wk);
+static u32 ResearchRadar_SequenceGraph(ResearchRadarWork *wk);
 static u32 ResearchRadar_GetFrames(ResearchRadarWork *wk);
 static void ResearchRadar_CountFrame(ResearchRadarWork *wk);
 static void ResearchRadar_InitWork(ResearchRadarWork *wk, GameSystem *gsys);
@@ -161,26 +161,26 @@ static BOOL ResearchRadar_Main(GameProc *proc, u32 *state, void *param, void *wo
     }
 
     switch (*state) {
-    case RESEARCH_SEQ_INIT:
-        next = ResearchRadar_SeqInit(wk);
+    case RESEARCH_SEQUENCE_INIT:
+        next = ResearchRadar_SequenceInit(wk);
         break;
-    case RESEARCH_SEQ_TOP:
-        next = ResearchRadar_SeqTop(wk);
+    case RESEARCH_SEQUENCE_TOP:
+        next = ResearchRadar_SequenceTop(wk);
         break;
-    case RESEARCH_SEQ_LIST:
-        next = ResearchRadar_SeqList(wk);
+    case RESEARCH_SEQUENCE_LIST:
+        next = ResearchRadar_SequenceList(wk);
         break;
-    case RESEARCH_SEQ_GRAPH:
-        next = ResearchRadar_SeqGraph(wk);
+    case RESEARCH_SEQUENCE_GRAPH:
+        next = ResearchRadar_SequenceGraph(wk);
         break;
-    case RESEARCH_SEQ_END:
+    case RESEARCH_SEQUENCE_END:
         return TRUE;
     }
 
     ResearchRadar_AnimateSubBG(wk);
     ResearchRadar_CountFrame(wk);
     if (*state != next) {
-        ResearchRadar_ChangeSeq(wk, state, next);
+        ResearchRadar_ChangeSequence(wk, state, next);
     }
     return FALSE;
 }
@@ -192,116 +192,116 @@ static void ResearchRadar_UpdateComm(ResearchRadarWork *wk) {
     }
 }
 
-static void ResearchRadar_ChangeSeq(ResearchRadarWork *wk, u32 *state, u32 next) {
-    ResearchRadar_EndSeq(wk, state);
-    ResearchRadar_StartSeq(wk, state, next);
+static void ResearchRadar_ChangeSequence(ResearchRadarWork *wk, u32 *state, u32 next) {
+    ResearchRadar_EndSequence(wk, state);
+    ResearchRadar_StartSequence(wk, state, next);
 
     switch (*state) {
-    case RESEARCH_SEQ_TOP:
-        ResearchCommon_SetSeq(wk->common, RESEARCH_SEQ_TOP);
+    case RESEARCH_SEQUENCE_TOP:
+        ResearchCommon_SetSequence(wk->common, RESEARCH_SEQUENCE_TOP);
         break;
-    case RESEARCH_SEQ_LIST:
-        ResearchCommon_SetSeq(wk->common, RESEARCH_SEQ_LIST);
+    case RESEARCH_SEQUENCE_LIST:
+        ResearchCommon_SetSequence(wk->common, RESEARCH_SEQUENCE_LIST);
         break;
-    case RESEARCH_SEQ_GRAPH:
-        ResearchCommon_SetSeq(wk->common, RESEARCH_SEQ_GRAPH);
+    case RESEARCH_SEQUENCE_GRAPH:
+        ResearchCommon_SetSequence(wk->common, RESEARCH_SEQUENCE_GRAPH);
         break;
     }
 }
 
-static void ResearchRadar_EndSeq(ResearchRadarWork *wk, u32 *state) {
+static void ResearchRadar_EndSequence(ResearchRadarWork *wk, u32 *state) {
     switch (*state) {
-    case RESEARCH_SEQ_INIT:
+    case RESEARCH_SEQUENCE_INIT:
         break;
-    case RESEARCH_SEQ_TOP:
+    case RESEARCH_SEQUENCE_TOP:
         ResearchTop_Delete(wk->top);
         break;
-    case RESEARCH_SEQ_LIST:
+    case RESEARCH_SEQUENCE_LIST:
         ResearchList_Delete(wk->list);
         break;
-    case RESEARCH_SEQ_GRAPH:
+    case RESEARCH_SEQUENCE_GRAPH:
         ResearchGraph_Delete(wk->graph);
         break;
-    case RESEARCH_SEQ_END:
+    case RESEARCH_SEQUENCE_END:
         break;
     }
 
     switch (*state) {
-    case RESEARCH_SEQ_INIT:
+    case RESEARCH_SEQUENCE_INIT:
         break;
-    case RESEARCH_SEQ_TOP:
+    case RESEARCH_SEQUENCE_TOP:
         wk->top = NULL;
         break;
-    case RESEARCH_SEQ_LIST:
+    case RESEARCH_SEQUENCE_LIST:
         wk->list = NULL;
         break;
-    case RESEARCH_SEQ_GRAPH:
+    case RESEARCH_SEQUENCE_GRAPH:
         wk->graph = NULL;
         break;
-    case RESEARCH_SEQ_END:
+    case RESEARCH_SEQUENCE_END:
         break;
     }
 }
 
-static void ResearchRadar_StartSeq(ResearchRadarWork *wk, u32 *state, u32 next) {
+static void ResearchRadar_StartSequence(ResearchRadarWork *wk, u32 *state, u32 next) {
     switch (next) {
-    case RESEARCH_SEQ_INIT:
+    case RESEARCH_SEQUENCE_INIT:
         break;
-    case RESEARCH_SEQ_TOP:
+    case RESEARCH_SEQUENCE_TOP:
         wk->top = ResearchTop_Create(wk->common);
         break;
-    case RESEARCH_SEQ_LIST:
+    case RESEARCH_SEQUENCE_LIST:
         wk->list = ResearchList_Create(wk->common, wk->recovery);
         break;
-    case RESEARCH_SEQ_GRAPH:
+    case RESEARCH_SEQUENCE_GRAPH:
         wk->graph = ResearchGraph_Create(wk->common);
         break;
-    case RESEARCH_SEQ_END:
+    case RESEARCH_SEQUENCE_END:
         break;
     }
     *state = next;
 }
 
-static u32 ResearchRadar_SeqInit(ResearchRadarWork *wk) {
-    return RESEARCH_SEQ_TOP;
+static u32 ResearchRadar_SequenceInit(ResearchRadarWork *wk) {
+    return RESEARCH_SEQUENCE_TOP;
 }
 
-static u32 ResearchRadar_SeqTop(ResearchRadarWork *wk) {
+static u32 ResearchRadar_SequenceTop(ResearchRadarWork *wk) {
     ResearchTop_Main(wk->top);
     if (ResearchTop_IsEnd(wk->top)) {
         switch (ResearchTop_GetNext(wk->top)) {
         case RESEARCH_TOP_NEXT_LIST:
-            return RESEARCH_SEQ_LIST;
+            return RESEARCH_SEQUENCE_LIST;
         case RESEARCH_TOP_NEXT_GRAPH:
-            return RESEARCH_SEQ_GRAPH;
+            return RESEARCH_SEQUENCE_GRAPH;
         case RESEARCH_TOP_NEXT_EXIT:
-            return RESEARCH_SEQ_END;
+            return RESEARCH_SEQUENCE_END;
         }
-        return RESEARCH_SEQ_END;
+        return RESEARCH_SEQUENCE_END;
     }
-    return RESEARCH_SEQ_TOP;
+    return RESEARCH_SEQUENCE_TOP;
 }
 
-static u32 ResearchRadar_SeqList(ResearchRadarWork *wk) {
+static u32 ResearchRadar_SequenceList(ResearchRadarWork *wk) {
     ResearchList_Main(wk->list);
     if (ResearchList_IsEnd(wk->list)) {
         if (ResearchList_GetNext(wk->list) == RESEARCH_LIST_NEXT_TOP) {
-            return RESEARCH_SEQ_TOP;
+            return RESEARCH_SEQUENCE_TOP;
         }
-        return RESEARCH_SEQ_END;
+        return RESEARCH_SEQUENCE_END;
     }
-    return RESEARCH_SEQ_LIST;
+    return RESEARCH_SEQUENCE_LIST;
 }
 
-static u32 ResearchRadar_SeqGraph(ResearchRadarWork *wk) {
+static u32 ResearchRadar_SequenceGraph(ResearchRadarWork *wk) {
     ResearchGraph_Main(wk->graph);
     if (ResearchGraph_IsEnd(wk->graph)) {
         if (ResearchGraph_GetNext(wk->graph) == RESEARCH_GRAPH_NEXT_TOP) {
-            return RESEARCH_SEQ_TOP;
+            return RESEARCH_SEQUENCE_TOP;
         }
-        return RESEARCH_SEQ_END;
+        return RESEARCH_SEQUENCE_END;
     }
-    return RESEARCH_SEQ_GRAPH;
+    return RESEARCH_SEQUENCE_GRAPH;
 }
 
 static u32 ResearchRadar_GetFrames(ResearchRadarWork *wk) {

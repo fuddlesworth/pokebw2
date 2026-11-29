@@ -431,7 +431,7 @@ static void RegionalPokedexAward_InitRibbon(RegionalPokedexAwardWork *wk) {
     wk->chars = ClActSys_LoadChars(arc, 3, FALSE, 0, wk->heapId);
     wk->cellAnims = ClActSys_LoadCellAnims(arc, 8, 9, wk->heapId);
     GFL_ArcToolFree(arc);
-    wk->ribbon = ClActor_Create(RegionalPokedexAwardGraphic_GetClActUnit(wk->graphic), wk->chars, wk->palette,
+    wk->ribbon = ClActor_Create(RegionalPokedexAwardGraphic_GetCellActorUnit(wk->graphic), wk->chars, wk->palette,
                                 wk->cellAnims, sRegionalPokedexAwardRibbonSetup, 0, wk->heapId);
     ClActor_SetVisible(wk->ribbon, TRUE);
     ClActor_SetAutoAnim(wk->ribbon, TRUE);

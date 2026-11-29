@@ -90,7 +90,7 @@ static void StartDrag(FrameList *list, u32 item);
 static BOOL UpdateDrag(FrameList *list);
 static BOOL ScrollToTouched(FrameList *list, int item);
 static BOOL StartFlick(FrameList *list);
-static u8 GetBgNo(u8 bg);
+static u8 GetBgNumber(u8 bg);
 static void DrawItemFrame(FrameList *list, int item, int row);
 static void LoadRowScreen(FrameList *list, int row, s8 y);
 static void ClearRow(FrameList *list, u8 bg, s8 y);
@@ -120,9 +120,9 @@ FrameList *FrameList_Create(const FrameListSetup *setup, HeapID heapId) {
     list->setup = *setup;
     list->heapId = heapId;
     list->touchY = -1;
-    list->prevTouchY = -1;
+    list->previousTouchY = -1;
     list->printQueue = PrintQueue_Create(0x800, heapId);
-    list->blinkAnm = BlinkPalAnm_Create(list->setup.layout.palette << 4, 16, list->setup.layout.bg, list->heapId);
+    list->blinkAnim = BlinkPalAnm_Create(list->setup.layout.palette << 4, 16, list->setup.layout.bg, list->heapId);
     list->items = GFL_HeapAllocate(list->heapId, list->setup.count * sizeof(FrameListItem), TRUE, "frame_list.c", 265);
     if (list->setup.screenCount != 0) {
         list->screens =
@@ -197,7 +197,7 @@ void FrameList_Free(FrameList *list) {
         GFL_HeapFree(list->screens);
     }
     GFL_HeapFree(list->items);
-    BlinkPalAnm_Free(list->blinkAnm);
+    BlinkPalAnm_Free(list->blinkAnim);
     PrintQueue_Free(list->printQueue);
     GFL_HeapFree(list);
 }
@@ -229,7 +229,7 @@ void FrameList_LoadScreenPalette(FrameList *list, ArcTool *arc, u32 fileId, BOOL
 }
 
 void FrameList_LoadCursorPalette(FrameList *list, ArcTool *arc, u32 fileId, u32 palette, u32 count) {
-    BlinkPalAnm_SetPalBufferArcTool(list->blinkAnm, arc, fileId, palette << 4, count << 4);
+    BlinkPalAnm_SetPalBufferArcTool(list->blinkAnim, arc, fileId, palette << 4, count << 4);
 }
 
 BOOL FrameList_Draw(FrameList *list) {
@@ -288,8 +288,8 @@ u32 FrameList_Main(FrameList *list) {
         }
         break;
     }
-    list->prevTouchY = list->touchY;
-    BlinkPalAnm_Main(list->blinkAnm);
+    list->previousTouchY = list->touchY;
+    BlinkPalAnm_Main(list->blinkAnim);
     FlushWindows(list);
     return result;
 }
@@ -922,7 +922,7 @@ static void GetBarRange(FrameList *list, u8 *top, u8 *bottom) {
     }
 }
 
-u32 FrameList_GetBarPos(FrameList *list) {
+u32 FrameList_GetBarPosition(FrameList *list) {
     u8 top;
     u8 bottom;
 
@@ -1035,7 +1035,7 @@ static BOOL UpdateDrag(FrameList *list) {
             return FALSE;
         }
         if (list->dragItem != touched) {
-            list->dragItemPrev = touched;
+            list->dragItemPrevious = touched;
             list->dragDelta = list->dragItem - touched;
             list->flags.touchFrames = 0;
             list->dragState = LIST_DRAG_MOVED;
@@ -1059,7 +1059,7 @@ static BOOL UpdateDrag(FrameList *list) {
                 list->flags.scrolledByDrag = 1;
             }
         } else {
-            list->dragItemPrev = touched;
+            list->dragItemPrevious = touched;
             list->flickStartY = list->touchY;
             list->flags.touchFrames++;
         }
@@ -1159,7 +1159,7 @@ static BOOL StartFlick(FrameList *list) {
     return FALSE;
 }
 
-static u8 GetBgNo(u8 bg) {
+static u8 GetBgNumber(u8 bg) {
     if (bg == 0) {
         return 0;
     }
@@ -1201,7 +1201,7 @@ static void DrawItemFrame(FrameList *list, int item, int row) {
     u8 i;
     u8 j;
 
-    tiles = Particle_GetBGCharPtr(GetBgNo(BGWinFrame_GetBG(list->frames, row)));
+    tiles = Particle_GetBGCharPtr(GetBgNumber(BGWinFrame_GetBG(list->frames, row)));
     BGWinFrame_SetScreen(list->frames, row, screen);
     BGWinFrame_WriteBmpWin(list->frames, row, window);
     screenWidth = list->setup.layout.width;
@@ -1335,7 +1335,7 @@ static void SetCursorRow(FrameList *list, u16 newCursor, u16 oldCursor) {
         FrameList_SetRowPalette(list, oldCursor, palette);
     }
     if (newCursor < list->rows && !GCTX_HIDIsUsingTouch()) {
-        BlinkPalAnm_InitAnime(list->blinkAnm);
+        BlinkPalAnm_InitAnime(list->blinkAnim);
         FrameList_SetRowPalette(list, newCursor, list->setup.layout.palette);
     }
 }
@@ -1425,5 +1425,5 @@ u32 FrameList_GetScrollFrames(FrameList *list) {
 }
 
 BlinkPalAnm *FrameList_GetBlinkAnm(FrameList *list) {
-    return list->blinkAnm;
+    return list->blinkAnim;
 }

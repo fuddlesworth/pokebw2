@@ -26,15 +26,15 @@
 
 #define FRIEND_CODE_LENGTH 12
 
-static BOOL CodeIn_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL CodeIn_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL CodeIn_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-static void CodeIn_InitBG(void);
-static void CodeIn_VBlank(TCB *tcb, void *data);
+static BOOL CodeInput_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL CodeInput_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL CodeInput_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
+static void CodeInput_InitBG(void);
+static void CodeInput_VBlank(TCB *tcb, void *data);
 
-const GameProcFunctions CODEIN_PROC_FUNCTIONS = { CodeIn_ProcInit, CodeIn_ProcMain, CodeIn_ProcExit };
+const GameProcFunctions CODEIN_PROC_FUNCTIONS = { CodeInput_ProcInit, CodeInput_ProcMain, CodeInput_ProcExit };
 
-static BGSysVRAMConfig sCodeInVRAMConfig = {
+static BGSysVRAMConfig sCodeInputVRAMConfig = {
     GX_VRAM_BG_128_A,
     GX_VRAM_BGEXTPLTT_NONE,
     GX_VRAM_H,
@@ -49,20 +49,20 @@ static BGSysVRAMConfig sCodeInVRAMConfig = {
     GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static BOOL CodeIn_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    CodeInWork *wk;
+static BOOL CodeInput_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+    CodeInputWork *wk;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_CODEIN, 0x40000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(CodeInWork), HEAPID_CODEIN);
-    MI_CpuFill8(wk, 0, sizeof(CodeInWork));
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_CODE_INPUT, 0x40000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(CodeInputWork), HEAPID_CODE_INPUT);
+    MI_CpuFill8(wk, 0, sizeof(CodeInputWork));
     if (param == NULL) {
         int blocks[CODEIN_BLOCK_COUNT];
         CodeInParam *friendCode;
 
-        blocks[0] = CODEIN_FRIEND_CODE_BLOCK;
-        blocks[1] = CODEIN_FRIEND_CODE_BLOCK;
-        blocks[2] = CODEIN_FRIEND_CODE_BLOCK;
-        friendCode = CodeInParam_Create(HEAPID_CODEIN, CODEIN_MODE_FRIEND_CODE, 0, FRIEND_CODE_LENGTH, blocks);
+        blocks[0] = CODE_INPUT_FRIEND_CODE_BLOCK;
+        blocks[1] = CODE_INPUT_FRIEND_CODE_BLOCK;
+        blocks[2] = CODE_INPUT_FRIEND_CODE_BLOCK;
+        friendCode = CodeInParam_Create(HEAPID_CODE_INPUT, CODEIN_MODE_FRIEND_CODE, 0, FRIEND_CODE_LENGTH, blocks);
         wk->param = *friendCode;
         GFL_HeapFree(friendCode);
     } else {
@@ -72,26 +72,26 @@ static BOOL CodeIn_ProcInit(GameProc *proc, u32 *state, void *param, void *work)
     GFL_BGSysDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
-    wk->arc = GFL_ArcSysCreateFileHandle(ARCID_CODEIN, HEAPID_CODEIN);
-    GFL_BGSysCreate(HEAPID_CODEIN);
-    BmpWin_InitAllocator(HEAPID_CODEIN);
-    wk->fade = PaletteFade_Create(HEAPID_CODEIN);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CODEIN);
+    wk->arc = GFL_ArcSysCreateFileHandle(ARCID_CODEIN, HEAPID_CODE_INPUT);
+    GFL_BGSysCreate(HEAPID_CODE_INPUT);
+    BmpWin_InitAllocator(HEAPID_CODE_INPUT);
+    wk->fade = PaletteFade_Create(HEAPID_CODE_INPUT);
+    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CODE_INPUT);
     PaletteFade_SetTransferAll(wk->fade, TRUE);
-    PaletteFade_AllocBuffer(wk->fade, 0, 0x200, HEAPID_CODEIN);
-    CodeIn_InitBG();
-    CodeInDisp_InitActors(wk, &sCodeInVRAMConfig);
-    CodeIn_InitParam(wk);
-    CodeIn_InitButtons(wk);
+    PaletteFade_AllocBuffer(wk->fade, 0, 0x200, HEAPID_CODE_INPUT);
+    CodeInput_InitBG();
+    CodeInputDisplay_InitActors(wk, &sCodeInputVRAMConfig);
+    CodeInput_InitParam(wk);
+    CodeInput_InitButtons(wk);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2, 15, 7);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 0, GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, 7, 8);
-    wk->vblankTask = GFL_VBlankTCBAdd(CodeIn_VBlank, wk, 16);
-    GFL_NetSetIconScreen(TRUE, HEAPID_CODEIN);
+    wk->vblankTask = GFL_VBlankTCBAdd(CodeInput_VBlank, wk, 16);
+    GFL_NetSetIconScreen(TRUE, HEAPID_CODE_INPUT);
     return TRUE;
 }
 
-static BOOL CodeIn_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BOOL done = CodeIn_Main(work);
+static BOOL CodeInput_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+    BOOL done = CodeInput_Main(work);
 
     ClActSys_Draw();
     if (done) {
@@ -100,12 +100,12 @@ static BOOL CodeIn_ProcMain(GameProc *proc, u32 *state, void *param, void *work)
     return FALSE;
 }
 
-static BOOL CodeIn_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    CodeInWork *wk = work;
+static BOOL CodeInput_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+    CodeInputWork *wk = work;
 
     GFL_TCBRemove(wk->vblankTask);
     GFL_FontFree(wk->font);
-    CodeInDisp_Free(wk);
+    CodeInputDisplay_Free(wk);
     BmpWin_FreeAllocator();
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
@@ -132,13 +132,13 @@ static BOOL CodeIn_ProcExit(GameProc *proc, u32 *state, void *param, void *work)
         GFL_StrBufFree(wk->param.str);
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_CODEIN);
+    GFL_HeapDelete(HEAPID_CODE_INPUT);
     return TRUE;
 }
 
-static void CodeIn_InitBG(void) {
+static void CodeInput_InitBG(void) {
     GFL_BGSysDisableAllA();
-    GFL_BGSysSetVRAMBanks(&sCodeInVRAMConfig);
+    GFL_BGSysSetVRAMBanks(&sCodeInputVRAMConfig);
     MIi_CpuClear32(0, (void *)HW_BG_VRAM, HW_BG_VRAM_SIZE);
     MIi_CpuClear32(0, (void *)HW_DB_BG_VRAM, HW_DB_BG_VRAM_SIZE);
     MIi_CpuClear32(0, (void *)HW_OBJ_VRAM, HW_OBJ_VRAM_SIZE);
@@ -192,8 +192,8 @@ static void CodeIn_InitBG(void) {
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void CodeIn_VBlank(TCB *tcb, void *data) {
-    CodeInWork *wk = data;
+static void CodeInput_VBlank(TCB *tcb, void *data) {
+    CodeInputWork *wk = data;
 
     PaletteFade_Transfer(wk->fade);
     ClActSys_VBlank();

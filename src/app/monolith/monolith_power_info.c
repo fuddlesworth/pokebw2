@@ -39,7 +39,7 @@ enum {
 #define MONOLITH_POWER_INFO_WINDOW_COUNT 3
 
 enum {
-    MONOLITH_POWER_INFO_SEQ_MAIN,
+    MONOLITH_POWER_INFO_SEQUENCE_MAIN,
 };
 
 typedef struct {
@@ -166,7 +166,7 @@ static BOOL MonolithPowerInfo_Main(GameProc *proc, u32 *state, void *param, void
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
     }
-    if (*state == MONOLITH_POWER_INFO_SEQ_MAIN) {
+    if (*state == MONOLITH_POWER_INFO_SEQUENCE_MAIN) {
         if (screen->state->equipChanged == TRUE && printed[MONOLITH_POWER_INFO_WINDOW_EQUIPPED] == TRUE) {
             MonolithPowerInfo_DrawEquipped(screen, screen->work, piw);
             screen->state->equipChanged = FALSE;
@@ -244,7 +244,7 @@ static void MonolithPowerInfo_FreeWindows(MonolithPowerInfoWork *piw) {
 }
 
 static void MonolithPowerInfo_DrawTitle(MonolithWork *wk, MonolithPowerInfoWork *piw) {
-    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, 39);
+    StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, 39);
 
     PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_TITLE], wk->printQueue, 0, 4, str, wk->font);
     GFL_StrBufFree(str);
@@ -263,7 +263,7 @@ static void MonolithPowerInfo_DrawEquipped(MonolithScreenParam *screen, Monolith
         if (passPower != HIGH_LINK_POWER_NONE) {
             PassPowerData *powers = wk->passPowerData;
 
-            str = GFL_MsgDataLoadStrbufNew(wk->msgPowerNames, powers[passPower].name);
+            str = GFL_MsgDataLoadStrbufNew(wk->messagePowerNames, powers[passPower].name);
             PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_EQUIPPED], wk->printQueue, 0, i * 16, str,
                                      wk->font);
             GFL_StrBufFree(str);
@@ -271,7 +271,7 @@ static void MonolithPowerInfo_DrawEquipped(MonolithScreenParam *screen, Monolith
         }
     }
     if (drawn == FALSE) {
-        str = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, 40);
+        str = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, 40);
         PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_EQUIPPED], wk->printQueue, 0, 0, str,
                                  wk->font);
         GFL_StrBufFree(str);
@@ -301,8 +301,8 @@ static void MonolithPowerInfo_DrawDescription(MonolithScreenParam *screen, Monol
         }
         if (show == TRUE) {
             WordSetNumber(wk->wordSet, 0, wk->passPowerData[passPower].price, 4, 0, TRUE);
-            info = GFL_MsgDataLoadStrbufNew(wk->msgPowerInfo, wk->passPowerData[passPower].info);
-            format = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, 41);
+            info = GFL_MsgDataLoadStrbufNew(wk->messagePowerInfo, wk->passPowerData[passPower].info);
+            format = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, 41);
             str = GFL_StrBufCreate(64, HEAPID_MONOLITH);
             GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
             PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION], wk->printQueue, 0, 4, info,
@@ -324,7 +324,7 @@ static void MonolithPowerInfo_DrawDescription(MonolithScreenParam *screen, Monol
             WordSetNumber(wk->wordSet, 0, level, 3, 0, TRUE);
             WordSetNumber(wk->wordSet, 1, levels->level1, 3, 0, TRUE);
             WordSetNumber(wk->wordSet, 2, levels->level2, 3, 0, TRUE);
-            format = GFL_MsgDataLoadStrbufNew(wk->msgMonolith, msgId);
+            format = GFL_MsgDataLoadStrbufNew(wk->messageMonolith, msgId);
             str = GFL_StrBufCreate(128, HEAPID_MONOLITH);
             GFL_WordSetFormatStrbuf(wk->wordSet, str, format);
             PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION], wk->printQueue, 0, 4, str,

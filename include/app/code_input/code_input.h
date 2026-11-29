@@ -10,7 +10,7 @@
 // ours
 #define OVERLAY_CODEIN OVERLAY_ID(205)
 
-#define HEAPID_CODEIN 0x32
+#define HEAPID_CODE_INPUT 0x32
 
 extern const GameProcFunctions CODEIN_PROC_FUNCTIONS;
 

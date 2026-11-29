@@ -65,45 +65,45 @@ enum {
 };
 
 enum {
-    BOX_SEARCH_SEQ_MAIN_MENU_START = 0,
-    BOX_SEARCH_SEQ_MAIN_MENU = 1,
-    BOX_SEARCH_SEQ_UNUSED1 = 2,
-    BOX_SEARCH_SEQ_SPECIES_LETTER_OPEN = 3,
-    BOX_SEARCH_SEQ_SPECIES_LETTER_LIST = 4,
-    BOX_SEARCH_SEQ_SPECIES_LETTER_CLOSE = 5,
-    BOX_SEARCH_SEQ_SPECIES_OPEN = 9,
-    BOX_SEARCH_SEQ_SPECIES_LIST = 10,
-    BOX_SEARCH_SEQ_SPECIES_CLOSE = 11,
-    BOX_SEARCH_SEQ_NATURE_OPEN = 12,
-    BOX_SEARCH_SEQ_NATURE_LIST = 13,
-    BOX_SEARCH_SEQ_NATURE_CLOSE = 14,
-    BOX_SEARCH_SEQ_ABILITY_LETTER_OPEN = 15,
-    BOX_SEARCH_SEQ_ABILITY_LETTER_LIST = 16,
-    BOX_SEARCH_SEQ_ABILITY_LETTER_CLOSE = 17,
-    BOX_SEARCH_SEQ_ABILITY_OPEN = 21,
-    BOX_SEARCH_SEQ_ABILITY_LIST = 22,
-    BOX_SEARCH_SEQ_ABILITY_CLOSE = 23,
-    BOX_SEARCH_SEQ_SEX_OPEN = 24,
-    BOX_SEARCH_SEQ_SEX_LIST = 25,
-    BOX_SEARCH_SEQ_SEX_CLOSE = 26,
-    BOX_SEARCH_SEQ_ITEM_OPEN = 27,
-    BOX_SEARCH_SEQ_ITEM_LIST = 28,
-    BOX_SEARCH_SEQ_ITEM_CLOSE = 29,
-    BOX_SEARCH_SEQ_MARKING_OPEN = 30,
-    BOX_SEARCH_SEQ_MARKING_LIST = 31,
-    BOX_SEARCH_SEQ_MARKING_CLOSE = 32,
-    BOX_SEARCH_SEQ_SEARCH_ON = 33,
-    BOX_SEARCH_SEQ_SEARCH_OFF = 34,
-    BOX_SEARCH_SEQ_CLEAR_CRITERIA = 35,
-    BOX_SEARCH_SEQ_UNUSED2 = 36,
-    BOX_SEARCH_SEQ_LIST_WAIT = 37,
-    BOX_SEARCH_SEQ_LIST_ARROW_WAIT = 38,
-    BOX_SEARCH_SEQ_END = 39,
-    BOX_SEARCH_SEQ_BUTTON_ANM_WAIT = 40,
-    BOX_SEARCH_SEQ_START_CHOSEN_LIST = 41,
+    BOX_SEARCH_SEQUENCE_MAIN_MENU_START = 0,
+    BOX_SEARCH_SEQUENCE_MAIN_MENU = 1,
+    BOX_SEARCH_SEQUENCE_UNUSED1 = 2,
+    BOX_SEARCH_SEQUENCE_SPECIES_LETTER_OPEN = 3,
+    BOX_SEARCH_SEQUENCE_SPECIES_LETTER_LIST = 4,
+    BOX_SEARCH_SEQUENCE_SPECIES_LETTER_CLOSE = 5,
+    BOX_SEARCH_SEQUENCE_SPECIES_OPEN = 9,
+    BOX_SEARCH_SEQUENCE_SPECIES_LIST = 10,
+    BOX_SEARCH_SEQUENCE_SPECIES_CLOSE = 11,
+    BOX_SEARCH_SEQUENCE_NATURE_OPEN = 12,
+    BOX_SEARCH_SEQUENCE_NATURE_LIST = 13,
+    BOX_SEARCH_SEQUENCE_NATURE_CLOSE = 14,
+    BOX_SEARCH_SEQUENCE_ABILITY_LETTER_OPEN = 15,
+    BOX_SEARCH_SEQUENCE_ABILITY_LETTER_LIST = 16,
+    BOX_SEARCH_SEQUENCE_ABILITY_LETTER_CLOSE = 17,
+    BOX_SEARCH_SEQUENCE_ABILITY_OPEN = 21,
+    BOX_SEARCH_SEQUENCE_ABILITY_LIST = 22,
+    BOX_SEARCH_SEQUENCE_ABILITY_CLOSE = 23,
+    BOX_SEARCH_SEQUENCE_SEX_OPEN = 24,
+    BOX_SEARCH_SEQUENCE_SEX_LIST = 25,
+    BOX_SEARCH_SEQUENCE_SEX_CLOSE = 26,
+    BOX_SEARCH_SEQUENCE_ITEM_OPEN = 27,
+    BOX_SEARCH_SEQUENCE_ITEM_LIST = 28,
+    BOX_SEARCH_SEQUENCE_ITEM_CLOSE = 29,
+    BOX_SEARCH_SEQUENCE_MARKING_OPEN = 30,
+    BOX_SEARCH_SEQUENCE_MARKING_LIST = 31,
+    BOX_SEARCH_SEQUENCE_MARKING_CLOSE = 32,
+    BOX_SEARCH_SEQUENCE_SEARCH_ON = 33,
+    BOX_SEARCH_SEQUENCE_SEARCH_OFF = 34,
+    BOX_SEARCH_SEQUENCE_CLEAR_CRITERIA = 35,
+    BOX_SEARCH_SEQUENCE_UNUSED2 = 36,
+    BOX_SEARCH_SEQUENCE_LIST_WAIT = 37,
+    BOX_SEARCH_SEQUENCE_LIST_ARROW_WAIT = 38,
+    BOX_SEARCH_SEQUENCE_END = 39,
+    BOX_SEARCH_SEQUENCE_BUTTON_ANIM_WAIT = 40,
+    BOX_SEARCH_SEQUENCE_START_CHOSEN_LIST = 41,
 };
 
-#define BOX_SEARCH_WIN_INFO 14
+#define BOX_SEARCH_WINDOW_INFO 14
 
 typedef struct {
     u32 bg;
@@ -125,7 +125,7 @@ typedef struct {
     u8 unk6;
 } BoxSearchActorData;
 
-typedef int (*BoxSearchSeqFunc)(BoxSearchWork *wk, int seq);
+typedef int (*BoxSearchSequenceFunction)(BoxSearchWork *wk, int seq);
 
 // Positions in sMainMenuCursorData; Return is the touch-bar action.
 enum {
@@ -143,35 +143,35 @@ enum {
 
 // Indices in sWindowData; the info window already has a define.
 enum {
-    BOX_SEARCH_WIN_TITLE = 0,
-    BOX_SEARCH_WIN_SPECIES_BUTTON = 1,
-    BOX_SEARCH_WIN_NATURE_BUTTON = 2,
-    BOX_SEARCH_WIN_ABILITY_BUTTON = 3,
-    BOX_SEARCH_WIN_GENDER_BUTTON = 4,
-    BOX_SEARCH_WIN_ITEM_BUTTON = 5,
-    BOX_SEARCH_WIN_MARKING_BUTTON = 6,
-    BOX_SEARCH_WIN_SPECIES = 7,
-    BOX_SEARCH_WIN_NATURE = 8,
-    BOX_SEARCH_WIN_ABILITY = 9,
-    BOX_SEARCH_WIN_GENDER = 10,
-    BOX_SEARCH_WIN_ITEM = 11,
-    BOX_SEARCH_WIN_MARKINGS = 12,
-    BOX_SEARCH_WIN_FILTER_LABEL = 13,
-    BOX_SEARCH_WIN_LIST_TITLE = 15,
-    BOX_SEARCH_WIN_CHOICE = 16,
+    BOX_SEARCH_WINDOW_TITLE = 0,
+    BOX_SEARCH_WINDOW_SPECIES_BUTTON = 1,
+    BOX_SEARCH_WINDOW_NATURE_BUTTON = 2,
+    BOX_SEARCH_WINDOW_ABILITY_BUTTON = 3,
+    BOX_SEARCH_WINDOW_GENDER_BUTTON = 4,
+    BOX_SEARCH_WINDOW_ITEM_BUTTON = 5,
+    BOX_SEARCH_WINDOW_MARKING_BUTTON = 6,
+    BOX_SEARCH_WINDOW_SPECIES = 7,
+    BOX_SEARCH_WINDOW_NATURE = 8,
+    BOX_SEARCH_WINDOW_ABILITY = 9,
+    BOX_SEARCH_WINDOW_GENDER = 10,
+    BOX_SEARCH_WINDOW_ITEM = 11,
+    BOX_SEARCH_WINDOW_MARKINGS = 12,
+    BOX_SEARCH_WINDOW_FILTER_LABEL = 13,
+    BOX_SEARCH_WINDOW_LIST_TITLE = 15,
+    BOX_SEARCH_WINDOW_CHOICE = 16,
 };
 
 // Indices into strings; the title depends on the PC mode.
 enum {
-    BOX_SEARCH_STR_SPECIES = 0,
-    BOX_SEARCH_STR_NATURE = 1,
-    BOX_SEARCH_STR_ABILITY = 2,
-    BOX_SEARCH_STR_GENDER = 3,
-    BOX_SEARCH_STR_ITEM = 4,
-    BOX_SEARCH_STR_MARKINGS = 5,
-    BOX_SEARCH_STR_ANY = 6,
-    BOX_SEARCH_STR_FILTER_LABEL = 7,
-    BOX_SEARCH_STR_TITLE = 8,
+    BOX_SEARCH_STRING_SPECIES = 0,
+    BOX_SEARCH_STRING_NATURE = 1,
+    BOX_SEARCH_STRING_ABILITY = 2,
+    BOX_SEARCH_STRING_GENDER = 3,
+    BOX_SEARCH_STRING_ITEM = 4,
+    BOX_SEARCH_STRING_MARKINGS = 5,
+    BOX_SEARCH_STRING_ANY = 6,
+    BOX_SEARCH_STRING_FILTER_LABEL = 7,
+    BOX_SEARCH_STRING_TITLE = 8,
 };
 
 // Actor groups in sSearchActorData; -1 selects the return touch bar.
@@ -255,46 +255,46 @@ static void BoxSearch_PrintChoice(BoxSearchWork *wk, MsgData *msgData, u32 msgId
 static void BoxSearch_ShowMainMenu(BoxSearchWork *wk);
 static void BoxSearch_HideMainMenu(BoxSearchWork *wk);
 static void BoxSearch_SetMainMenuActorsVisible(BoxSearchWork *wk, BOOL visible);
-static int BoxSearch_SeqMainMenuStart(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceMainMenuStart(BoxSearchWork *wk, int seq);
 static int BoxSearch_ChooseMainMenuButton(BoxSearchWork *wk, int seq, u32 pos);
-static int BoxSearch_SeqMainMenu(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqUnused1(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSpeciesLetterOpen(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSpeciesLetterList(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSpeciesLetterClose(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSpeciesOpen(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSpeciesList(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSpeciesClose(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqNatureOpen(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqNatureList(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqNatureClose(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqAbilityLetterOpen(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqAbilityLetterList(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqAbilityLetterClose(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqAbilityOpen(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqAbilityList(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqAbilityClose(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSexOpen(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSexList(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSexClose(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqItemOpen(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqItemList(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqItemClose(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqMarkingOpen(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqMarkingList(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqMarkingClose(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSearchOn(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqSearchOff(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqClearCriteria(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqUnused2(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqListWait(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqListArrowWait(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqUnused3(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqButtonAnmWait(BoxSearchWork *wk, int seq);
-static int BoxSearch_SeqStartChosenList(BoxSearchWork *wk, int seq);
-static void BoxSearch_SetNextSeq(BoxSearchWork *wk, int seq);
-static int BoxSearch_StartTouchBarAnm(BoxSearchWork *wk, int actor, u32 anim, int next);
-static int BoxSearch_StartButtonAnm(BoxSearchWork *wk, int actor, u32 anim, int next);
+static int BoxSearch_SequenceMainMenu(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceUnused1(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSpeciesLetterOpen(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSpeciesLetterList(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSpeciesLetterClose(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSpeciesOpen(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSpeciesList(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSpeciesClose(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceNatureOpen(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceNatureList(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceNatureClose(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceAbilityLetterOpen(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceAbilityLetterList(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceAbilityLetterClose(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceAbilityOpen(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceAbilityList(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceAbilityClose(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSexOpen(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSexList(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSexClose(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceItemOpen(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceItemList(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceItemClose(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceMarkingOpen(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceMarkingList(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceMarkingClose(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSearchOn(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceSearchOff(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceClearCriteria(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceUnused2(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceListWait(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceListArrowWait(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceUnused3(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceButtonAnimWait(BoxSearchWork *wk, int seq);
+static int BoxSearch_SequenceStartChosenList(BoxSearchWork *wk, int seq);
+static void BoxSearch_SetNextSequence(BoxSearchWork *wk, int seq);
+static int BoxSearch_StartTouchBarAnim(BoxSearchWork *wk, int actor, u32 anim, int next);
+static int BoxSearch_StartButtonAnim(BoxSearchWork *wk, int actor, u32 anim, int next);
 static void BoxSearch_MainMenuCursorOn(void *work, int pos, int prevPos);
 static void BoxSearch_MainMenuCursorOff(void *work, int pos, int prevPos);
 static void BoxSearch_MainMenuCursorMove(void *work, int pos, int prevPos);
@@ -304,7 +304,7 @@ static void BoxSearch_ShowSwitch(BoxSearchWork *wk);
 static void BoxSearch_LoadStrings(BoxSearchWork *wk);
 static void BoxSearch_FreeStrings(BoxSearchWork *wk);
 static void BoxSearch_PrintString(BoxSearchWork *wk, u32 win, u32 string, int x, int y);
-static void BoxSearch_PrintMsg(BoxSearchWork *wk, u32 win, u32 msgId, int x, int y);
+static void BoxSearch_PrintMessage(BoxSearchWork *wk, u32 win, u32 msgId, int x, int y);
 static void AbilityLetterList_PrintRow(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void SpeciesLetterList_PrintRow(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void ListMoveNone(void *work, u32 index, BOOL moved);
@@ -321,9 +321,9 @@ static void AbilityList_Scroll(void *work, s16 delta);
 static void SexList_PrintRow(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void ItemList_PrintRow(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void MarkingList_PrintRow(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
-static void PrintCenteredMsg(BoxSearchWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData, u32 msgId,
-                             u16 color, int y);
-static void PrintListMsg(BoxSearchWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData, u32 msgId);
+static void PrintCenteredMessage(BoxSearchWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData, u32 msgId,
+                                 u16 color, int y);
+static void PrintListMessage(BoxSearchWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData, u32 msgId);
 static void PrintListRow(BoxSearchWork *wk, u32 index, PrintWindow *window, MsgData *msgData);
 static void PrintListRowGray(BoxSearchWork *wk, u32 index, PrintWindow *window, MsgData *msgData);
 static int GetSpeciesGroupSize(int letter, int group);
@@ -360,7 +360,7 @@ static int GetTouchedRow(BoxSearchWork *wk);
 // sWindowData, and the callbacks of each list are given in CreateList
 
 // Where the scroll bar starts
-static const ClActorPos sScrollBarPos = { 244, 12 };
+static const ClActorPos sScrollBarPosition = { 244, 12 };
 
 // The messages of the held item's criterion
 static const u16 sItemCriterionMsgs[] = { Box_Text_Empty_44, Box_Text_NotHoldingItem, Box_Text_HoldingItem };
@@ -371,7 +371,7 @@ static const u16 sBg3Screens[] = { 79, 81, 80 };
 // The messages of the sex's criterion
 static const u16 sSexCriterionMsgs[] = { Box_Text_Empty_44, Box_Text_Empty_45, Box_Text_Empty_46, Box_Text_Unknown };
 
-static const BoxSearchWindowData sWinMarks = { 0, 16, 15, 14, 3, 14, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowMarks = { 0, 16, 15, 14, 3, 14, PRINT_COLOR(15, 2, 0) };
 
 static const FrameListCallbacks sMarkingListCallbacks = {
     MarkingList_PrintRow,
@@ -379,17 +379,17 @@ static const FrameListCallbacks sMarkingListCallbacks = {
     ListScroll,
 };
 
-static const BoxSearchWindowData sWinAbility = { 0, 16, 6, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowAbility = { 0, 16, 6, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
 
-static const BoxSearchWindowData sWinItemButton = { 0, 3, 12, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowItemButton = { 0, 3, 12, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
 
-static const BoxSearchWindowData sWinItem = { 0, 16, 12, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowItem = { 0, 16, 12, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
 
-static const BoxSearchWindowData sWinAbilityButton = { 0, 3, 6, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowAbilityButton = { 0, 3, 6, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
 
-static const BoxSearchWindowData sWinChoice = { 0, 1, 11, 12, 2, 14, PRINT_COLOR(1, 2, 0) };
+static const BoxSearchWindowData sWindowChoice = { 0, 1, 11, 12, 2, 14, PRINT_COLOR(1, 2, 0) };
 
-static const BoxSearchWindowData sWinSex = { 0, 16, 9, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowSex = { 0, 16, 9, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
 
 static const FrameListCallbacks sAbilityLetterListCallbacks = {
     AbilityLetterList_PrintRow,
@@ -399,11 +399,11 @@ static const FrameListCallbacks sAbilityLetterListCallbacks = {
 
 static const BoxSearchWindowData sWinTitle = { 4, 1, 1, 20, 2, 14, PRINT_COLOR(1, 2, 0) };
 
-static const BoxSearchWindowData sWinGenderButton = { 0, 3, 9, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowGenderButton = { 0, 3, 9, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
 
-static const BoxSearchWindowData sWinFilter = { 4, 1, 10, 30, 2, 14, PRINT_COLOR(1, 2, 0) };
+static const BoxSearchWindowData sWindowFilter = { 4, 1, 10, 30, 2, 14, PRINT_COLOR(1, 2, 0) };
 
-static const BoxSearchWindowData sWinSpecies = { 0, 16, 0, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowSpecies = { 0, 16, 0, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
 
 static const FrameListCallbacks sItemListCallbacks = {
     ItemList_PrintRow,
@@ -417,7 +417,7 @@ static const FrameListCallbacks sSexListCallbacks = {
     ListScroll,
 };
 
-static const BoxSearchWindowData sWinListTitle = { 0, 1, 8, 12, 2, 14, PRINT_COLOR(1, 2, 0) };
+static const BoxSearchWindowData sWindowListTitle = { 0, 1, 8, 12, 2, 14, PRINT_COLOR(1, 2, 0) };
 
 static const FrameListCallbacks sSpeciesListCallbacks = {
     SpeciesList_PrintRow,
@@ -432,12 +432,13 @@ static const FrameListCallbacks sSpeciesLetterListCallbacks = {
 };
 
 // The string of each list's title
-static const u8 sListTitleStrings[] = { BOX_SEARCH_STR_SPECIES, BOX_SEARCH_STR_NATURE,  BOX_SEARCH_STR_ABILITY,
-                                        BOX_SEARCH_STR_GENDER,  BOX_SEARCH_STR_ITEM,    BOX_SEARCH_STR_MARKINGS,
-                                        BOX_SEARCH_STR_SPECIES, BOX_SEARCH_STR_SPECIES, BOX_SEARCH_STR_SPECIES,
-                                        BOX_SEARCH_STR_SPECIES, BOX_SEARCH_STR_ABILITY, BOX_SEARCH_STR_ABILITY };
+static const u8 sListTitleStrings[] = {
+    BOX_SEARCH_STRING_SPECIES, BOX_SEARCH_STRING_NATURE,   BOX_SEARCH_STRING_ABILITY, BOX_SEARCH_STRING_GENDER,
+    BOX_SEARCH_STRING_ITEM,    BOX_SEARCH_STRING_MARKINGS, BOX_SEARCH_STRING_SPECIES, BOX_SEARCH_STRING_SPECIES,
+    BOX_SEARCH_STRING_SPECIES, BOX_SEARCH_STRING_SPECIES,  BOX_SEARCH_STRING_ABILITY, BOX_SEARCH_STRING_ABILITY
+};
 
-static const BoxSearchWindowData sWinNameButton = { 0, 3, 0, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowNameButton = { 0, 3, 0, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
 
 static const FrameListCallbacks sNatureListCallbacks = {
     NatureList_PrintRow,
@@ -445,11 +446,11 @@ static const FrameListCallbacks sNatureListCallbacks = {
     NatureList_Scroll,
 };
 
-static const BoxSearchWindowData sWinMarkButton = { 0, 3, 15, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowMarkButton = { 0, 3, 15, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
 
 static const BoxSearchWindowData sWinInfo = { 4, 1, 13, 30, 10, 14, PRINT_COLOR(1, 2, 0) };
 
-static const BoxSearchWindowData sWinNature = { 0, 16, 3, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowNature = { 0, 16, 3, 14, 3, 1, PRINT_COLOR(15, 2, 0) };
 
 static const FrameListCallbacks sAbilityListCallbacks = {
     AbilityList_PrintRow,
@@ -457,7 +458,7 @@ static const FrameListCallbacks sAbilityListCallbacks = {
     AbilityList_Scroll,
 };
 
-static const BoxSearchWindowData sWinNatureButton = { 0, 3, 3, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
+static const BoxSearchWindowData sWindowNatureButton = { 0, 3, 3, 9, 3, 14, PRINT_COLOR(15, 2, 0) };
 
 // The animations of the buttons that turn the search on and off
 static const u32 sSwitchAnims[][2] = {
@@ -510,7 +511,7 @@ static const FrameListTouch sLongListTouch[] = {
 
 // clang-format on
 
-static const UIObjResSetup sObjResSetup = { 0, 0, ARCID_BOX2, 93, 92, 90, 91, 3, 0, 6 };
+static const UIObjResSetup sObjResourceSetup = { 0, 0, ARCID_BOX2, 93, 92, 90, 91, 3, 0, 6 };
 
 // The rows of the lists
 static const TouchRect sListRowRects[] = {
@@ -600,16 +601,16 @@ static const u8 sAbilityOrder[] = {
 };
 
 // clang-format off
-static const BoxSearchSeqFunc sSeqFuncs[] = {
-    BoxSearch_SeqMainMenuStart, BoxSearch_SeqMainMenu, BoxSearch_SeqUnused1, BoxSearch_SeqSpeciesLetterOpen, BoxSearch_SeqSpeciesLetterList,
-    BoxSearch_SeqSpeciesLetterClose, NULL,                NULL,                NULL,                BoxSearch_SeqSpeciesOpen,
-    BoxSearch_SeqSpeciesList, BoxSearch_SeqSpeciesClose, BoxSearch_SeqNatureOpen, BoxSearch_SeqNatureList, BoxSearch_SeqNatureClose,
-    BoxSearch_SeqAbilityLetterOpen, BoxSearch_SeqAbilityLetterList, BoxSearch_SeqAbilityLetterClose, NULL,                NULL,
-    NULL,                BoxSearch_SeqAbilityOpen, BoxSearch_SeqAbilityList, BoxSearch_SeqAbilityClose, BoxSearch_SeqSexOpen,
-    BoxSearch_SeqSexList, BoxSearch_SeqSexClose, BoxSearch_SeqItemOpen, BoxSearch_SeqItemList, BoxSearch_SeqItemClose,
-    BoxSearch_SeqMarkingOpen, BoxSearch_SeqMarkingList, BoxSearch_SeqMarkingClose, BoxSearch_SeqSearchOn, BoxSearch_SeqSearchOff,
-    BoxSearch_SeqClearCriteria, BoxSearch_SeqUnused2, BoxSearch_SeqListWait, BoxSearch_SeqListArrowWait, BoxSearch_SeqUnused3,
-    BoxSearch_SeqButtonAnmWait, BoxSearch_SeqStartChosenList,
+static const BoxSearchSequenceFunction sSequenceFuncs[] = {
+    BoxSearch_SequenceMainMenuStart, BoxSearch_SequenceMainMenu, BoxSearch_SequenceUnused1, BoxSearch_SequenceSpeciesLetterOpen, BoxSearch_SequenceSpeciesLetterList,
+    BoxSearch_SequenceSpeciesLetterClose, NULL,                NULL,                NULL,                BoxSearch_SequenceSpeciesOpen,
+    BoxSearch_SequenceSpeciesList, BoxSearch_SequenceSpeciesClose, BoxSearch_SequenceNatureOpen, BoxSearch_SequenceNatureList, BoxSearch_SequenceNatureClose,
+    BoxSearch_SequenceAbilityLetterOpen, BoxSearch_SequenceAbilityLetterList, BoxSearch_SequenceAbilityLetterClose, NULL,                NULL,
+    NULL,                BoxSearch_SequenceAbilityOpen, BoxSearch_SequenceAbilityList, BoxSearch_SequenceAbilityClose, BoxSearch_SequenceSexOpen,
+    BoxSearch_SequenceSexList, BoxSearch_SequenceSexClose, BoxSearch_SequenceItemOpen, BoxSearch_SequenceItemList, BoxSearch_SequenceItemClose,
+    BoxSearch_SequenceMarkingOpen, BoxSearch_SequenceMarkingList, BoxSearch_SequenceMarkingClose, BoxSearch_SequenceSearchOn, BoxSearch_SequenceSearchOff,
+    BoxSearch_SequenceClearCriteria, BoxSearch_SequenceUnused2, BoxSearch_SequenceListWait, BoxSearch_SequenceListArrowWait, BoxSearch_SequenceUnused3,
+    BoxSearch_SequenceButtonAnimWait, BoxSearch_SequenceStartChosenList,
 };
 
 // clang-format on
@@ -633,14 +634,15 @@ static const BoxSearchActorData sSearchActorData[BOX_SEARCH_ACTOR_COUNT] = {
 // clang-format on
 
 // The sequence that each button of the main menu starts
-static u32 sMainMenuSeqs[] = { BOX_SEARCH_SEQ_SPECIES_LETTER_OPEN, BOX_SEARCH_SEQ_NATURE_OPEN,
-                               BOX_SEARCH_SEQ_ABILITY_LETTER_OPEN, BOX_SEARCH_SEQ_SEX_OPEN,
-                               BOX_SEARCH_SEQ_ITEM_OPEN,           BOX_SEARCH_SEQ_MARKING_OPEN };
+static u32 sMainMenuSeqs[] = { BOX_SEARCH_SEQUENCE_SPECIES_LETTER_OPEN, BOX_SEARCH_SEQUENCE_NATURE_OPEN,
+                               BOX_SEARCH_SEQUENCE_ABILITY_LETTER_OPEN, BOX_SEARCH_SEQUENCE_SEX_OPEN,
+                               BOX_SEARCH_SEQUENCE_ITEM_OPEN,           BOX_SEARCH_SEQUENCE_MARKING_OPEN };
 
 static const BoxSearchWindowData *sWindowData[BOX_SEARCH_WINDOW_COUNT] = {
-    &sWinTitle,      &sWinNameButton, &sWinNatureButton, &sWinAbilityButton, &sWinGenderButton, &sWinItemButton,
-    &sWinMarkButton, &sWinSpecies,    &sWinNature,       &sWinAbility,       &sWinSex,          &sWinItem,
-    &sWinMarks,      &sWinFilter,     &sWinInfo,         &sWinListTitle,     &sWinChoice,
+    &sWinTitle,         &sWindowNameButton, &sWindowNatureButton, &sWindowAbilityButton, &sWindowGenderButton,
+    &sWindowItemButton, &sWindowMarkButton, &sWindowSpecies,      &sWindowNature,        &sWindowAbility,
+    &sWindowSex,        &sWindowItem,       &sWindowMarks,        &sWindowFilter,        &sWinInfo,
+    &sWindowListTitle,  &sWindowChoice,
 };
 
 static BOOL BoxSearchProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
@@ -665,12 +667,12 @@ static BOOL BoxSearchProc_Init(GameProc *proc, u32 *state, void *param, void *wo
     wk->wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
     BoxSearch_LoadBgGraphics(wk->heapId);
     BoxSearch_LoadStrings(wk);
-    wk->touchBar = BoxSearch_CreateTouchBar(wk, BoxSearchGraphic_GetClActUnit(wk->graphic), wk->heapId);
-    BoxSearch_LoadObjs(wk, BoxSearchGraphic_GetClActUnit(wk->graphic), wk->heapId);
+    wk->touchBar = BoxSearch_CreateTouchBar(wk, BoxSearchGraphic_GetCellActorUnit(wk->graphic), wk->heapId);
+    BoxSearch_LoadObjs(wk, BoxSearchGraphic_GetCellActorUnit(wk->graphic), wk->heapId);
     BoxSearch_CreateWindows(wk);
     CountCaughtSpecies(wk);
     BoxSearch_PrintMainMenu(wk);
-    BoxSearch_SeqMainMenuStart(wk, BOX_SEARCH_SEQ_MAIN_MENU_START);
+    BoxSearch_SequenceMainMenuStart(wk, BOX_SEARCH_SEQUENCE_MAIN_MENU_START);
     GFL_NetSetIconScreen(TRUE, wk->heapId);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
     return TRUE;
@@ -708,13 +710,13 @@ static BOOL BoxSearchProc_Main(GameProc *proc, u32 *state, void *param, void *wo
     case BOX_SEARCH_PROC_WAIT_FADE_IN:
         if (GFL_WipeIsFinished() == TRUE) {
             *state = BOX_SEARCH_PROC_MAIN;
-            wk->seq = BOX_SEARCH_SEQ_MAIN_MENU;
+            wk->seq = BOX_SEARCH_SEQUENCE_MAIN_MENU;
         }
         break;
     case BOX_SEARCH_PROC_MAIN:
         if (PrintQueue_IsEmpty(wk->printQueue)) {
-            wk->seq = sSeqFuncs[wk->seq](wk, wk->seq);
-            if (wk->seq == BOX_SEARCH_SEQ_END) {
+            wk->seq = sSequenceFuncs[wk->seq](wk, wk->seq);
+            if (wk->seq == BOX_SEARCH_SEQUENCE_END) {
                 *state = BOX_SEARCH_PROC_START_FADE_OUT;
             }
             BoxSearch_UpdateTouchBar(wk->touchBar);
@@ -803,7 +805,7 @@ static void BoxSearch_FreeWindows(BoxSearchWork *wk) {
 
 // Loads the OBJs' resources and creates the actors
 static void BoxSearch_LoadObjs(BoxSearchWork *wk, CellActorUnit *unit, HeapID heapId) {
-    UIObjResSetup setup = sObjResSetup;
+    UIObjResSetup setup = sObjResourceSetup;
     int i;
 
     UIObjRes_Load(&wk->objRes[0], &setup, unit, heapId);
@@ -849,34 +851,34 @@ static void BoxSearch_FreeObjs(BoxSearchWork *wk) {
 
 // Prints the title of a list, or the explanation of the item under the cursor
 static void BoxSearch_PrintInfo(BoxSearchWork *wk, int mode) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WIN_INFO]), 0);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WINDOW_INFO]), 0);
     switch (mode) {
-    case BOX_SEARCH_SEQ_MAIN_MENU_START:
-        BoxSearch_PrintMsg(wk, BOX_SEARCH_WIN_INFO, Box_Text_ChooseConditionsSelectTurn, 1, 0);
+    case BOX_SEARCH_SEQUENCE_MAIN_MENU_START:
+        BoxSearch_PrintMessage(wk, BOX_SEARCH_WINDOW_INFO, Box_Text_ChooseConditionsSelectTurn, 1, 0);
         break;
-    case BOX_SEARCH_SEQ_SPECIES_LETTER_OPEN:
-        BoxSearch_PrintMsg(wk, BOX_SEARCH_WIN_INFO, Box_Text_ChooseFirstLetterPokemons, 1, 0);
+    case BOX_SEARCH_SEQUENCE_SPECIES_LETTER_OPEN:
+        BoxSearch_PrintMessage(wk, BOX_SEARCH_WINDOW_INFO, Box_Text_ChooseFirstLetterPokemons, 1, 0);
         break;
-    case BOX_SEARCH_SEQ_SPECIES_OPEN:
+    case BOX_SEARCH_SEQUENCE_SPECIES_OPEN:
         PrintSpeciesInfo(wk, FrameList_GetValue(wk->list, 0));
         break;
-    case BOX_SEARCH_SEQ_ABILITY_LETTER_OPEN:
-        BoxSearch_PrintMsg(wk, BOX_SEARCH_WIN_INFO, Box_Text_PleaseChooseFirstLetter, 1, 0);
+    case BOX_SEARCH_SEQUENCE_ABILITY_LETTER_OPEN:
+        BoxSearch_PrintMessage(wk, BOX_SEARCH_WINDOW_INFO, Box_Text_PleaseChooseFirstLetter, 1, 0);
         break;
-    case BOX_SEARCH_SEQ_ABILITY_OPEN:
+    case BOX_SEARCH_SEQUENCE_ABILITY_OPEN:
         PrintAbilityInfo(wk, FrameList_GetValue(wk->list, 0));
         break;
-    case BOX_SEARCH_SEQ_SEX_OPEN:
-        BoxSearch_PrintMsg(wk, BOX_SEARCH_WIN_INFO, Box_Text_PleaseChooseGender, 1, 0);
+    case BOX_SEARCH_SEQUENCE_SEX_OPEN:
+        BoxSearch_PrintMessage(wk, BOX_SEARCH_WINDOW_INFO, Box_Text_PleaseChooseGender, 1, 0);
         break;
-    case BOX_SEARCH_SEQ_ITEM_OPEN:
-        BoxSearch_PrintMsg(wk, BOX_SEARCH_WIN_INFO, Box_Text_PleaseIndicateWhetherPokemon, 1, 0);
+    case BOX_SEARCH_SEQUENCE_ITEM_OPEN:
+        BoxSearch_PrintMessage(wk, BOX_SEARCH_WINDOW_INFO, Box_Text_PleaseIndicateWhetherPokemon, 1, 0);
         break;
-    case BOX_SEARCH_SEQ_MARKING_OPEN:
-        BoxSearch_PrintMsg(wk, BOX_SEARCH_WIN_INFO, Box_Text_PleaseChooseMark, 1, 0);
+    case BOX_SEARCH_SEQUENCE_MARKING_OPEN:
+        BoxSearch_PrintMessage(wk, BOX_SEARCH_WINDOW_INFO, Box_Text_PleaseChooseMark, 1, 0);
         break;
     }
-    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WIN_INFO]);
+    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WINDOW_INFO]);
 }
 
 static void BoxSearch_PushWindowScreen(BmpWin *window) {
@@ -888,33 +890,33 @@ static void BoxSearch_PushWindowScreen(BmpWin *window) {
 static void BoxSearch_PrintMainMenu(BoxSearchWork *wk) {
     u32 i;
 
-    BoxSearch_PrintString(wk, BOX_SEARCH_WIN_TITLE, BOX_SEARCH_STR_TITLE, 0, 0);
-    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WIN_TITLE]);
-    BoxSearch_PrintString(wk, BOX_SEARCH_WIN_FILTER_LABEL, BOX_SEARCH_STR_FILTER_LABEL, 1, 0);
-    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WIN_FILTER_LABEL]);
+    BoxSearch_PrintString(wk, BOX_SEARCH_WINDOW_TITLE, BOX_SEARCH_STRING_TITLE, 0, 0);
+    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WINDOW_TITLE]);
+    BoxSearch_PrintString(wk, BOX_SEARCH_WINDOW_FILTER_LABEL, BOX_SEARCH_STRING_FILTER_LABEL, 1, 0);
+    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WINDOW_FILTER_LABEL]);
     for (i = 0; i < 6; i++) {
         BoxSearch_PrintString(wk, i + 1, i, 0, 4);
     }
 }
 
 static void BoxSearch_PrintListTitle(BoxSearchWork *wk, u32 index) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WIN_LIST_TITLE]), 0);
-    BoxSearch_PrintString(wk, BOX_SEARCH_WIN_LIST_TITLE, sListTitleStrings[index], 0, 0);
-    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WIN_LIST_TITLE]);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WINDOW_LIST_TITLE]), 0);
+    BoxSearch_PrintString(wk, BOX_SEARCH_WINDOW_LIST_TITLE, sListTitleStrings[index], 0, 0);
+    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WINDOW_LIST_TITLE]);
 }
 
 static void BoxSearch_PrintChoice(BoxSearchWork *wk, MsgData *msgData, u32 msgId) {
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WIN_CHOICE]), 0);
-    PrintCenteredMsg(wk, &wk->printWindows[BOX_SEARCH_WIN_CHOICE], wk->printQueue, msgData, msgId,
-                     PRINT_COLOR(15, 2, 0), 0);
-    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WIN_CHOICE]);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WINDOW_CHOICE]), 0);
+    PrintCenteredMessage(wk, &wk->printWindows[BOX_SEARCH_WINDOW_CHOICE], wk->printQueue, msgData, msgId,
+                         PRINT_COLOR(15, 2, 0), 0);
+    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WINDOW_CHOICE]);
 }
 
 // Shows the main menu
 static void BoxSearch_ShowMainMenu(BoxSearchWork *wk) {
     u32 i;
 
-    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQ_MAIN_MENU_START);
+    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQUENCE_MAIN_MENU_START);
     LoadBg3Screen(wk, BOX_SEARCH_SCREEN_MAIN_MENU);
     for (i = 0; i < 6; i++) {
         BoxSearch_PushWindowScreen(wk->windows[i + 1]);
@@ -934,7 +936,7 @@ static void BoxSearch_HideMainMenu(BoxSearchWork *wk) {
     for (i = BOX_SEARCH_ACTOR_CLEAR_BUTTON; i <= BOX_SEARCH_ACTOR_OFF_INDICATOR; i++) {
         ClActor_SetVisible(wk->actors[i], FALSE);
     }
-    for (i = BOX_SEARCH_WIN_SPECIES_BUTTON; i <= BOX_SEARCH_WIN_MARKING_BUTTON; i++) {
+    for (i = BOX_SEARCH_WINDOW_SPECIES_BUTTON; i <= BOX_SEARCH_WINDOW_MARKING_BUTTON; i++) {
         BmpWin *window = wk->windows[i];
 
         BmpWin_ClearScreen(window);
@@ -953,19 +955,19 @@ static void BoxSearch_SetMainMenuActorsVisible(BoxSearchWork *wk, BOOL visible) 
 }
 
 // Starts the main menu
-static int BoxSearch_SeqMainMenuStart(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceMainMenuStart(BoxSearchWork *wk, int seq) {
     if (GCTX_HIDIsUsingTouch() == FALSE) {
         wk->cursorMove =
-            CursorMove_Create(sMainMenuCursorData, &sMainMenuCursorCallbacks, wk, TRUE, wk->menuPos, wk->heapId);
-        BoxSearch_MainMenuCursorOn(wk, wk->menuPos, wk->menuPos);
+            CursorMove_Create(sMainMenuCursorData, &sMainMenuCursorCallbacks, wk, TRUE, wk->menuPosition, wk->heapId);
+        BoxSearch_MainMenuCursorOn(wk, wk->menuPosition, wk->menuPosition);
     } else {
         wk->cursorMove =
-            CursorMove_Create(sMainMenuCursorData, &sMainMenuCursorCallbacks, wk, FALSE, wk->menuPos, wk->heapId);
+            CursorMove_Create(sMainMenuCursorData, &sMainMenuCursorCallbacks, wk, FALSE, wk->menuPosition, wk->heapId);
     }
     CursorMove_SetHideOnTouch(wk->cursorMove);
     ClearListScreens(wk);
     BoxSearch_ShowMainMenu(wk);
-    return BOX_SEARCH_SEQ_MAIN_MENU;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU;
 }
 
 // A button of the main menu was chosen
@@ -974,12 +976,12 @@ static int BoxSearch_ChooseMainMenuButton(BoxSearchWork *wk, int seq, u32 pos) {
     case BOX_SEARCH_MENU_SEARCH_ON:
         CursorMove_Delete(wk->cursorMove);
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_ON_BUTTON, 14, BOX_SEARCH_SEQ_SEARCH_ON);
+        seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_ON_BUTTON, 14, BOX_SEARCH_SEQUENCE_SEARCH_ON);
         break;
     case BOX_SEARCH_MENU_SEARCH_OFF:
         CursorMove_Delete(wk->cursorMove);
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_OFF_BUTTON, 17, BOX_SEARCH_SEQ_SEARCH_OFF);
+        seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_OFF_BUTTON, 17, BOX_SEARCH_SEQUENCE_SEARCH_OFF);
         break;
     case BOX_SEARCH_MENU_SPECIES:
     case BOX_SEARCH_MENU_NATURE:
@@ -990,35 +992,35 @@ static int BoxSearch_ChooseMainMenuButton(BoxSearchWork *wk, int seq, u32 pos) {
         wk->group = 0;
         CursorMove_Delete(wk->cursorMove);
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        seq = BoxSearch_StartTouchBarAnm(wk, pos, 8, BOX_SEARCH_SEQ_START_CHOSEN_LIST);
+        seq = BoxSearch_StartTouchBarAnim(wk, pos, 8, BOX_SEARCH_SEQUENCE_START_CHOSEN_LIST);
         break;
     case BOX_SEARCH_MENU_CLEAR:
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_CLEAR_BUTTON, 11, BOX_SEARCH_SEQ_CLEAR_CRITERIA);
+        seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_CLEAR_BUTTON, 11, BOX_SEARCH_SEQUENCE_CLEAR_CRITERIA);
         break;
     case BOX_SEARCH_MENU_RETURN:
         CursorMove_Delete(wk->cursorMove);
-        seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_END);
+        seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_END);
         break;
     }
-    wk->menuPos = pos;
+    wk->menuPosition = pos;
     return seq;
 }
 
 // The main menu
-static int BoxSearch_SeqMainMenu(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceMainMenu(BoxSearchWork *wk, int seq) {
     u32 ret;
 
     if (IsReturnPressed(wk) == TRUE) {
         CursorMove_Delete(wk->cursorMove);
-        return BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_END);
+        return BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_END);
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
         GCTX_HIDSetUsingTouch(FALSE);
         CursorMove_SetPos(wk->cursorMove, BOX_SEARCH_MENU_CLEAR);
         CursorMove_SetCursorVisible(wk->cursorMove, TRUE);
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        return BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_CLEAR_BUTTON, 11, BOX_SEARCH_SEQ_CLEAR_CRITERIA);
+        return BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_CLEAR_BUTTON, 11, BOX_SEARCH_SEQUENCE_CLEAR_CRITERIA);
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) {
         GCTX_HIDSetUsingTouch(FALSE);
@@ -1026,7 +1028,7 @@ static int BoxSearch_SeqMainMenu(BoxSearchWork *wk, int seq) {
         CursorMove_SetCursorVisible(wk->cursorMove, TRUE);
         CursorMove_Delete(wk->cursorMove);
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        return BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_ON_BUTTON, 14, BOX_SEARCH_SEQ_SEARCH_ON);
+        return BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_ON_BUTTON, 14, BOX_SEARCH_SEQUENCE_SEARCH_ON);
     }
     ret = CursorMove_Update(wk->cursorMove);
     switch (ret) {
@@ -1048,16 +1050,16 @@ static int BoxSearch_SeqMainMenu(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqUnused1(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceUnused1(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
 // Opens the list of first letters of species
-static int BoxSearch_SeqSpeciesLetterOpen(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSpeciesLetterOpen(BoxSearchWork *wk, int seq) {
     BoxSearch_HideMainMenu(wk);
     CreateList(wk, LIST_SPECIES_LETTER, wk->group);
     ShowListArrows(wk, FALSE);
-    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQ_SPECIES_LETTER_OPEN);
+    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQUENCE_SPECIES_LETTER_OPEN);
     LoadBg3Screen(wk, BOX_SEARCH_SCREEN_LONG_LIST);
     BoxSearch_PrintListTitle(wk, 8);
     if (wk->param->syswk->search.species == 0) {
@@ -1066,12 +1068,12 @@ static int BoxSearch_SeqSpeciesLetterOpen(BoxSearchWork *wk, int seq) {
         BoxSearch_PrintChoice(wk, wk->speciesNames, wk->param->syswk->search.species);
     }
     ShowScrollBar(wk);
-    BoxSearch_SetNextSeq(wk, BOX_SEARCH_SEQ_SPECIES_LETTER_LIST);
-    return BOX_SEARCH_SEQ_LIST_WAIT;
+    BoxSearch_SetNextSequence(wk, BOX_SEARCH_SEQUENCE_SPECIES_LETTER_LIST);
+    return BOX_SEARCH_SEQUENCE_LIST_WAIT;
 }
 
 // The list of first letters of species
-static int BoxSearch_SeqSpeciesLetterList(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSpeciesLetterList(BoxSearchWork *wk, int seq) {
     int pos;
 
     switch (FrameList_Main(wk->list)) {
@@ -1088,12 +1090,12 @@ static int BoxSearch_SeqSpeciesLetterList(BoxSearchWork *wk, int seq) {
             SetCriterion(wk, CRITERION_SPECIES, 0);
             PutListMarkerAtRow(wk, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, 0);
             BoxSearch_PrintChoice(wk, wk->msgData, Box_Text_Empty_44);
-            return BOX_SEARCH_SEQ_SPECIES_LETTER_CLOSE;
+            return BOX_SEARCH_SEQUENCE_SPECIES_LETTER_CLOSE;
         }
         ClActor_SetVisible(wk->actors[BOX_SEARCH_ACTOR_LIST_MARKER_FIRST], FALSE);
         if (GetCaughtGroupCount(wk, wk->group - 1, 0) != 0) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            return BOX_SEARCH_SEQ_SPECIES_LETTER_CLOSE;
+            return BOX_SEARCH_SEQUENCE_SPECIES_LETTER_CLOSE;
         }
         GFL_SndSEPlay(SEQ_SE_BEEP);
         break;
@@ -1113,11 +1115,11 @@ static int BoxSearch_SeqSpeciesLetterList(BoxSearchWork *wk, int seq) {
         }
         break;
     case FRAMELIST_PAGE_UP:
-        return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
-                                        BOX_SEARCH_SEQ_SPECIES_LETTER_LIST);
+        return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
+                                         BOX_SEARCH_SEQUENCE_SPECIES_LETTER_LIST);
     case FRAMELIST_PAGE_DOWN:
-        return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
-                                        BOX_SEARCH_SEQ_SPECIES_LETTER_LIST);
+        return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
+                                         BOX_SEARCH_SEQUENCE_SPECIES_LETTER_LIST);
     case FRAMELIST_NONE:
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
             SetCriterion(wk, CRITERION_SPECIES, 0);
@@ -1128,7 +1130,7 @@ static int BoxSearch_SeqSpeciesLetterList(BoxSearchWork *wk, int seq) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         } else if (IsReturnPressed(wk) == TRUE) {
             wk->group = 0;
-            seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_SPECIES_LETTER_CLOSE);
+            seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_SPECIES_LETTER_CLOSE);
         } else {
             pos = GetTouchedRow(wk);
             if (pos >= 0 && pos <= 6) {
@@ -1139,13 +1141,13 @@ static int BoxSearch_SeqSpeciesLetterList(BoxSearchWork *wk, int seq) {
                     PutListMarkerAtRow(wk, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, pos);
                     BoxSearch_PrintChoice(wk, wk->msgData, Box_Text_Empty_44);
                     FrameList_SetCursor(wk->list, pos);
-                    return BOX_SEARCH_SEQ_SPECIES_LETTER_CLOSE;
+                    return BOX_SEARCH_SEQUENCE_SPECIES_LETTER_CLOSE;
                 }
                 ClActor_SetVisible(wk->actors[BOX_SEARCH_ACTOR_LIST_MARKER_FIRST], FALSE);
                 if (GetCaughtGroupCount(wk, wk->group - 1, 0) != 0) {
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
                     FrameList_SetCursor(wk->list, pos);
-                    return BOX_SEARCH_SEQ_SPECIES_LETTER_CLOSE;
+                    return BOX_SEARCH_SEQUENCE_SPECIES_LETTER_CLOSE;
                 }
                 FrameList_SetCursor(wk->list, pos);
                 GFL_SndSEPlay(SEQ_SE_BEEP);
@@ -1157,23 +1159,23 @@ static int BoxSearch_SeqSpeciesLetterList(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqSpeciesLetterClose(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSpeciesLetterClose(BoxSearchWork *wk, int seq) {
     FrameList_Free(wk->list);
     if (wk->group != 0) {
         wk->subGroup = 0;
-        return BOX_SEARCH_SEQ_SPECIES_OPEN;
+        return BOX_SEARCH_SEQUENCE_SPECIES_OPEN;
     }
-    return BOX_SEARCH_SEQ_MAIN_MENU_START;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU_START;
 }
 
 // Opens the list of species of a first letter
-static int BoxSearch_SeqSpeciesOpen(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSpeciesOpen(BoxSearchWork *wk, int seq) {
     u16 count;
     u16 i;
 
     HideListMarkers(wk);
     CreateList(wk, LIST_SPECIES, 0);
-    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQ_SPECIES_OPEN);
+    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQUENCE_SPECIES_OPEN);
     count = GetCaughtGroupCount(wk, wk->group - 1, wk->subGroup);
     if (count <= 7) {
         LoadBg3Screen(wk, BOX_SEARCH_SCREEN_SHORT_LIST);
@@ -1189,12 +1191,12 @@ static int BoxSearch_SeqSpeciesOpen(BoxSearchWork *wk, int seq) {
             break;
         }
     }
-    BoxSearch_SetNextSeq(wk, BOX_SEARCH_SEQ_SPECIES_LIST);
-    return BOX_SEARCH_SEQ_LIST_WAIT;
+    BoxSearch_SetNextSequence(wk, BOX_SEARCH_SEQUENCE_SPECIES_LIST);
+    return BOX_SEARCH_SEQUENCE_LIST_WAIT;
 }
 
 // The list of species of a first letter
-static int BoxSearch_SeqSpeciesList(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSpeciesList(BoxSearchWork *wk, int seq) {
     u32 ret;
     int i, count, scroll;
 
@@ -1213,7 +1215,7 @@ static int BoxSearch_SeqSpeciesList(BoxSearchWork *wk, int seq) {
             BoxSearch_PrintChoice(wk, wk->speciesNames, wk->param->syswk->search.species);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             wk->chosen = TRUE;
-            seq = BOX_SEARCH_SEQ_SPECIES_CLOSE;
+            seq = BOX_SEARCH_SEQUENCE_SPECIES_CLOSE;
         }
         break;
     case FRAMELIST_CURSOR_MOVE:
@@ -1242,14 +1244,14 @@ static int BoxSearch_SeqSpeciesList(BoxSearchWork *wk, int seq) {
         break;
     case FRAMELIST_PAGE_UP:
         if (GetCaughtGroupCount(wk, wk->group - 1, wk->subGroup) > 7) {
-            return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
-                                            BOX_SEARCH_SEQ_SPECIES_LIST);
+            return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
+                                             BOX_SEARCH_SEQUENCE_SPECIES_LIST);
         }
         break;
     case FRAMELIST_PAGE_DOWN:
         if (GetCaughtGroupCount(wk, wk->group - 1, wk->subGroup) > 7) {
-            return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
-                                            BOX_SEARCH_SEQ_SPECIES_LIST);
+            return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
+                                             BOX_SEARCH_SEQUENCE_SPECIES_LIST);
         }
         break;
     case FRAMELIST_NONE:
@@ -1260,7 +1262,7 @@ static int BoxSearch_SeqSpeciesList(BoxSearchWork *wk, int seq) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         } else if (IsReturnPressed(wk) == TRUE) {
             wk->chosen = FALSE;
-            seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_SPECIES_CLOSE);
+            seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_SPECIES_CLOSE);
         } else {
             i = GetTouchedRow(wk);
             if (i >= 0 && i <= 6 && i < wk->listRows) {
@@ -1270,7 +1272,7 @@ static int BoxSearch_SeqSpeciesList(BoxSearchWork *wk, int seq) {
                 FrameList_SetCursor(wk->list, i);
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
                 wk->chosen = TRUE;
-                seq = BOX_SEARCH_SEQ_SPECIES_CLOSE;
+                seq = BOX_SEARCH_SEQUENCE_SPECIES_CLOSE;
             }
         }
         break;
@@ -1281,20 +1283,20 @@ static int BoxSearch_SeqSpeciesList(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqSpeciesClose(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSpeciesClose(BoxSearchWork *wk, int seq) {
     FrameList_Free(wk->list);
     if (wk->chosen == FALSE) {
-        return BOX_SEARCH_SEQ_SPECIES_LETTER_OPEN;
+        return BOX_SEARCH_SEQUENCE_SPECIES_LETTER_OPEN;
     }
-    return BOX_SEARCH_SEQ_MAIN_MENU_START;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU_START;
 }
 
 // Opens the list of natures
-static int BoxSearch_SeqNatureOpen(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceNatureOpen(BoxSearchWork *wk, int seq) {
     BoxSearch_HideMainMenu(wk);
     CreateList(wk, LIST_NATURE, 0);
     ShowListArrows(wk, FALSE);
-    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQ_NATURE_OPEN);
+    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQUENCE_NATURE_OPEN);
     LoadBg3Screen(wk, BOX_SEARCH_SCREEN_LONG_LIST);
     BoxSearch_PrintListTitle(wk, 1);
     if (wk->param->syswk->search.nature == 0) {
@@ -1303,12 +1305,12 @@ static int BoxSearch_SeqNatureOpen(BoxSearchWork *wk, int seq) {
         BoxSearch_PrintChoice(wk, wk->natureNames, wk->param->syswk->search.nature - 1);
     }
     ShowScrollBar(wk);
-    BoxSearch_SetNextSeq(wk, BOX_SEARCH_SEQ_NATURE_LIST);
-    return BOX_SEARCH_SEQ_LIST_WAIT;
+    BoxSearch_SetNextSequence(wk, BOX_SEARCH_SEQUENCE_NATURE_LIST);
+    return BOX_SEARCH_SEQUENCE_LIST_WAIT;
 }
 
 // The list of natures
-static int BoxSearch_SeqNatureList(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceNatureList(BoxSearchWork *wk, int seq) {
     u32 ret;
     int pos;
 
@@ -1329,7 +1331,7 @@ static int BoxSearch_SeqNatureList(BoxSearchWork *wk, int seq) {
             BoxSearch_PrintChoice(wk, wk->natureNames, wk->param->syswk->search.nature - 1);
         }
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        seq = BOX_SEARCH_SEQ_NATURE_CLOSE;
+        seq = BOX_SEARCH_SEQUENCE_NATURE_CLOSE;
         break;
     case FRAMELIST_CURSOR_MOVE:
     case FRAMELIST_SCROLL:
@@ -1343,11 +1345,11 @@ static int BoxSearch_SeqNatureList(BoxSearchWork *wk, int seq) {
         PutCursorAtValue(wk, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, 8, wk->param->syswk->search.nature);
         break;
     case FRAMELIST_PAGE_UP:
-        return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
-                                        BOX_SEARCH_SEQ_NATURE_LIST);
+        return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
+                                         BOX_SEARCH_SEQUENCE_NATURE_LIST);
     case FRAMELIST_PAGE_DOWN:
-        return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
-                                        BOX_SEARCH_SEQ_NATURE_LIST);
+        return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
+                                         BOX_SEARCH_SEQUENCE_NATURE_LIST);
     case FRAMELIST_NONE:
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
             SetCriterion(wk, CRITERION_NATURE, 0);
@@ -1359,7 +1361,7 @@ static int BoxSearch_SeqNatureList(BoxSearchWork *wk, int seq) {
             BoxSearch_PrintChoice(wk, wk->msgData, Box_Text_Empty_44);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         } else if (IsReturnPressed(wk) == TRUE) {
-            seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_NATURE_CLOSE);
+            seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_NATURE_CLOSE);
         } else {
             pos = GetTouchedRow(wk);
             if (pos >= 0 && pos <= 6) {
@@ -1372,7 +1374,7 @@ static int BoxSearch_SeqNatureList(BoxSearchWork *wk, int seq) {
                 }
                 FrameList_SetCursor(wk->list, pos);
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                seq = BOX_SEARCH_SEQ_NATURE_CLOSE;
+                seq = BOX_SEARCH_SEQUENCE_NATURE_CLOSE;
             }
         }
         break;
@@ -1381,17 +1383,17 @@ static int BoxSearch_SeqNatureList(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqNatureClose(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceNatureClose(BoxSearchWork *wk, int seq) {
     FrameList_Free(wk->list);
-    return BOX_SEARCH_SEQ_MAIN_MENU_START;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU_START;
 }
 
 // Opens the list of first letters of abilities
-static int BoxSearch_SeqAbilityLetterOpen(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceAbilityLetterOpen(BoxSearchWork *wk, int seq) {
     BoxSearch_HideMainMenu(wk);
     CreateList(wk, LIST_ABILITY_LETTER, wk->group);
     ShowListArrows(wk, FALSE);
-    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQ_ABILITY_LETTER_OPEN);
+    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQUENCE_ABILITY_LETTER_OPEN);
     LoadBg3Screen(wk, BOX_SEARCH_SCREEN_LONG_LIST);
     BoxSearch_PrintListTitle(wk, 10);
     if (wk->param->syswk->search.ability == 0) {
@@ -1400,12 +1402,12 @@ static int BoxSearch_SeqAbilityLetterOpen(BoxSearchWork *wk, int seq) {
         BoxSearch_PrintChoice(wk, wk->abilityNames, wk->param->syswk->search.ability);
     }
     ShowScrollBar(wk);
-    BoxSearch_SetNextSeq(wk, BOX_SEARCH_SEQ_ABILITY_LETTER_LIST);
-    return BOX_SEARCH_SEQ_LIST_WAIT;
+    BoxSearch_SetNextSequence(wk, BOX_SEARCH_SEQUENCE_ABILITY_LETTER_LIST);
+    return BOX_SEARCH_SEQUENCE_LIST_WAIT;
 }
 
 // The list of first letters of abilities
-static int BoxSearch_SeqAbilityLetterList(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceAbilityLetterList(BoxSearchWork *wk, int seq) {
     int pos;
 
     switch (FrameList_Main(wk->list)) {
@@ -1422,12 +1424,12 @@ static int BoxSearch_SeqAbilityLetterList(BoxSearchWork *wk, int seq) {
             SetCriterion(wk, CRITERION_ABILITY, 0);
             PutListMarkerAtRow(wk, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, 0);
             BoxSearch_PrintChoice(wk, wk->msgData, Box_Text_Empty_44);
-            return BOX_SEARCH_SEQ_ABILITY_LETTER_CLOSE;
+            return BOX_SEARCH_SEQUENCE_ABILITY_LETTER_CLOSE;
         }
         ClActor_SetVisible(wk->actors[BOX_SEARCH_ACTOR_LIST_MARKER_FIRST], FALSE);
         if (GetAbilityGroupSize(wk->group - 1, 0) != 0) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            return BOX_SEARCH_SEQ_ABILITY_LETTER_CLOSE;
+            return BOX_SEARCH_SEQUENCE_ABILITY_LETTER_CLOSE;
         }
         GFL_SndSEPlay(SEQ_SE_BEEP);
         break;
@@ -1447,11 +1449,11 @@ static int BoxSearch_SeqAbilityLetterList(BoxSearchWork *wk, int seq) {
         }
         break;
     case FRAMELIST_PAGE_UP:
-        return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
-                                        BOX_SEARCH_SEQ_ABILITY_LETTER_LIST);
+        return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
+                                         BOX_SEARCH_SEQUENCE_ABILITY_LETTER_LIST);
     case FRAMELIST_PAGE_DOWN:
-        return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
-                                        BOX_SEARCH_SEQ_ABILITY_LETTER_LIST);
+        return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
+                                         BOX_SEARCH_SEQUENCE_ABILITY_LETTER_LIST);
     case FRAMELIST_NONE:
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
             SetCriterion(wk, CRITERION_ABILITY, 0);
@@ -1462,7 +1464,7 @@ static int BoxSearch_SeqAbilityLetterList(BoxSearchWork *wk, int seq) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         } else if (IsReturnPressed(wk) == TRUE) {
             wk->group = 0;
-            seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_ABILITY_LETTER_CLOSE);
+            seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_ABILITY_LETTER_CLOSE);
         } else {
             pos = GetTouchedRow(wk);
             if (pos >= 0 && pos <= 6) {
@@ -1472,13 +1474,13 @@ static int BoxSearch_SeqAbilityLetterList(BoxSearchWork *wk, int seq) {
                     PutListMarkerAtRow(wk, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, pos);
                     BoxSearch_PrintChoice(wk, wk->msgData, Box_Text_Empty_44);
                     FrameList_SetCursor(wk->list, pos);
-                    return BOX_SEARCH_SEQ_ABILITY_LETTER_CLOSE;
+                    return BOX_SEARCH_SEQUENCE_ABILITY_LETTER_CLOSE;
                 }
                 ClActor_SetVisible(wk->actors[BOX_SEARCH_ACTOR_LIST_MARKER_FIRST], FALSE);
                 if (GetAbilityGroupSize(wk->group - 1, 0) != 0) {
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
                     FrameList_SetCursor(wk->list, pos);
-                    return BOX_SEARCH_SEQ_ABILITY_LETTER_CLOSE;
+                    return BOX_SEARCH_SEQUENCE_ABILITY_LETTER_CLOSE;
                 }
                 FrameList_SetCursor(wk->list, pos);
                 GFL_SndSEPlay(SEQ_SE_BEEP);
@@ -1490,23 +1492,23 @@ static int BoxSearch_SeqAbilityLetterList(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqAbilityLetterClose(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceAbilityLetterClose(BoxSearchWork *wk, int seq) {
     FrameList_Free(wk->list);
     if (wk->group != 0) {
         wk->subGroup = 0;
-        return BOX_SEARCH_SEQ_ABILITY_OPEN;
+        return BOX_SEARCH_SEQUENCE_ABILITY_OPEN;
     }
-    return BOX_SEARCH_SEQ_MAIN_MENU_START;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU_START;
 }
 
 // Opens the list of abilities of a first letter
-static int BoxSearch_SeqAbilityOpen(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceAbilityOpen(BoxSearchWork *wk, int seq) {
     u16 count;
     u16 i;
 
     HideListMarkers(wk);
     CreateList(wk, LIST_ABILITY, 0);
-    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQ_ABILITY_OPEN);
+    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQUENCE_ABILITY_OPEN);
     count = GetAbilityGroupSize(wk->group - 1, wk->subGroup);
     if (count <= 7) {
         LoadBg3Screen(wk, BOX_SEARCH_SCREEN_SHORT_LIST);
@@ -1522,12 +1524,12 @@ static int BoxSearch_SeqAbilityOpen(BoxSearchWork *wk, int seq) {
             break;
         }
     }
-    BoxSearch_SetNextSeq(wk, BOX_SEARCH_SEQ_ABILITY_LIST);
-    return BOX_SEARCH_SEQ_LIST_WAIT;
+    BoxSearch_SetNextSequence(wk, BOX_SEARCH_SEQUENCE_ABILITY_LIST);
+    return BOX_SEARCH_SEQUENCE_LIST_WAIT;
 }
 
 // The list of abilities of a first letter
-static int BoxSearch_SeqAbilityList(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceAbilityList(BoxSearchWork *wk, int seq) {
     u32 ret;
     int i, count, scroll;
 
@@ -1546,7 +1548,7 @@ static int BoxSearch_SeqAbilityList(BoxSearchWork *wk, int seq) {
             BoxSearch_PrintChoice(wk, wk->abilityNames, wk->param->syswk->search.ability);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             wk->chosen = TRUE;
-            seq = BOX_SEARCH_SEQ_ABILITY_CLOSE;
+            seq = BOX_SEARCH_SEQUENCE_ABILITY_CLOSE;
         }
         break;
     case FRAMELIST_CURSOR_MOVE:
@@ -1575,14 +1577,14 @@ static int BoxSearch_SeqAbilityList(BoxSearchWork *wk, int seq) {
         break;
     case FRAMELIST_PAGE_UP:
         if (GetAbilityGroupSize(wk->group - 1, wk->subGroup) > 7) {
-            return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
-                                            BOX_SEARCH_SEQ_ABILITY_LIST);
+            return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_UP, BOX_SEARCH_ARROW_UP_PRESSED,
+                                             BOX_SEARCH_SEQUENCE_ABILITY_LIST);
         }
         break;
     case FRAMELIST_PAGE_DOWN:
         if (GetAbilityGroupSize(wk->group - 1, wk->subGroup) > 7) {
-            return BoxSearch_StartButtonAnm(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
-                                            BOX_SEARCH_SEQ_ABILITY_LIST);
+            return BoxSearch_StartButtonAnim(wk, BOX_SEARCH_ACTOR_ARROW_DOWN, BOX_SEARCH_ARROW_DOWN_PRESSED,
+                                             BOX_SEARCH_SEQUENCE_ABILITY_LIST);
         }
         break;
     case FRAMELIST_NONE:
@@ -1593,7 +1595,7 @@ static int BoxSearch_SeqAbilityList(BoxSearchWork *wk, int seq) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         } else if (IsReturnPressed(wk) == TRUE) {
             wk->chosen = FALSE;
-            seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_ABILITY_CLOSE);
+            seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_ABILITY_CLOSE);
         } else {
             i = GetTouchedRow(wk);
             if (i >= 0 && i <= 6 && i < wk->listRows) {
@@ -1603,7 +1605,7 @@ static int BoxSearch_SeqAbilityList(BoxSearchWork *wk, int seq) {
                 FrameList_SetCursor(wk->list, i);
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
                 wk->chosen = TRUE;
-                seq = BOX_SEARCH_SEQ_ABILITY_CLOSE;
+                seq = BOX_SEARCH_SEQUENCE_ABILITY_CLOSE;
             }
         }
         break;
@@ -1614,29 +1616,29 @@ static int BoxSearch_SeqAbilityList(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqAbilityClose(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceAbilityClose(BoxSearchWork *wk, int seq) {
     FrameList_Free(wk->list);
     if (wk->chosen == FALSE) {
-        return BOX_SEARCH_SEQ_ABILITY_LETTER_OPEN;
+        return BOX_SEARCH_SEQUENCE_ABILITY_LETTER_OPEN;
     }
-    return BOX_SEARCH_SEQ_MAIN_MENU_START;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU_START;
 }
 
 // Opens the list of sexes
-static int BoxSearch_SeqSexOpen(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSexOpen(BoxSearchWork *wk, int seq) {
     BoxSearch_HideMainMenu(wk);
     CreateList(wk, LIST_SEX, 0);
-    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQ_SEX_OPEN);
+    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQUENCE_SEX_OPEN);
     LoadBg3Screen(wk, BOX_SEARCH_SCREEN_SHORT_LIST);
     BoxSearch_PrintListTitle(wk, 3);
     BoxSearch_PrintChoice(wk, wk->msgData, sSexCriterionMsgs[wk->param->syswk->search.sex]);
     PutListMarkerAtRow(wk, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, wk->param->syswk->search.sex);
-    BoxSearch_SetNextSeq(wk, BOX_SEARCH_SEQ_SEX_LIST);
-    return BOX_SEARCH_SEQ_LIST_WAIT;
+    BoxSearch_SetNextSequence(wk, BOX_SEARCH_SEQUENCE_SEX_LIST);
+    return BOX_SEARCH_SEQUENCE_LIST_WAIT;
 }
 
 // The list of sexes
-static int BoxSearch_SeqSexList(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSexList(BoxSearchWork *wk, int seq) {
     u32 ret;
     int pos;
 
@@ -1651,7 +1653,7 @@ static int BoxSearch_SeqSexList(BoxSearchWork *wk, int seq) {
             PutListMarkerAtRow(wk, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, ret);
             BoxSearch_PrintChoice(wk, wk->msgData, sSexCriterionMsgs[wk->param->syswk->search.sex]);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            seq = BOX_SEARCH_SEQ_SEX_CLOSE;
+            seq = BOX_SEARCH_SEQUENCE_SEX_CLOSE;
         }
         break;
     case FRAMELIST_JUMP_TOP:
@@ -1665,7 +1667,7 @@ static int BoxSearch_SeqSexList(BoxSearchWork *wk, int seq) {
             BoxSearch_PrintChoice(wk, wk->msgData, sSexCriterionMsgs[wk->param->syswk->search.sex]);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         } else if (IsReturnPressed(wk) == TRUE) {
-            seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_SEX_CLOSE);
+            seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_SEX_CLOSE);
         } else {
             pos = GetTouchedRow(wk);
             if (pos >= 0 && pos <= 3) {
@@ -1674,7 +1676,7 @@ static int BoxSearch_SeqSexList(BoxSearchWork *wk, int seq) {
                 BoxSearch_PrintChoice(wk, wk->msgData, sSexCriterionMsgs[wk->param->syswk->search.sex]);
                 FrameList_SetCursor(wk->list, pos);
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                seq = BOX_SEARCH_SEQ_SEX_CLOSE;
+                seq = BOX_SEARCH_SEQUENCE_SEX_CLOSE;
             }
         }
         break;
@@ -1682,26 +1684,26 @@ static int BoxSearch_SeqSexList(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqSexClose(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSexClose(BoxSearchWork *wk, int seq) {
     FrameList_Free(wk->list);
-    return BOX_SEARCH_SEQ_MAIN_MENU_START;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU_START;
 }
 
 // Opens the list of held item choices
-static int BoxSearch_SeqItemOpen(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceItemOpen(BoxSearchWork *wk, int seq) {
     BoxSearch_HideMainMenu(wk);
     CreateList(wk, LIST_ITEM, 0);
-    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQ_ITEM_OPEN);
+    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQUENCE_ITEM_OPEN);
     LoadBg3Screen(wk, BOX_SEARCH_SCREEN_SHORT_LIST);
     BoxSearch_PrintListTitle(wk, 4);
     BoxSearch_PrintChoice(wk, wk->msgData, sItemCriterionMsgs[wk->param->syswk->search.item]);
     PutListMarkerAtRow(wk, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, wk->param->syswk->search.item);
-    BoxSearch_SetNextSeq(wk, BOX_SEARCH_SEQ_ITEM_LIST);
-    return BOX_SEARCH_SEQ_LIST_WAIT;
+    BoxSearch_SetNextSequence(wk, BOX_SEARCH_SEQUENCE_ITEM_LIST);
+    return BOX_SEARCH_SEQUENCE_LIST_WAIT;
 }
 
 // The list of held item choices
-static int BoxSearch_SeqItemList(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceItemList(BoxSearchWork *wk, int seq) {
     u32 ret;
     int pos;
 
@@ -1715,7 +1717,7 @@ static int BoxSearch_SeqItemList(BoxSearchWork *wk, int seq) {
             PutListMarkerAtRow(wk, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, ret);
             BoxSearch_PrintChoice(wk, wk->msgData, sItemCriterionMsgs[wk->param->syswk->search.item]);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            seq = BOX_SEARCH_SEQ_ITEM_CLOSE;
+            seq = BOX_SEARCH_SEQUENCE_ITEM_CLOSE;
         }
         break;
     case FRAMELIST_JUMP_TOP:
@@ -1729,7 +1731,7 @@ static int BoxSearch_SeqItemList(BoxSearchWork *wk, int seq) {
             BoxSearch_PrintChoice(wk, wk->msgData, sItemCriterionMsgs[wk->param->syswk->search.item]);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         } else if (IsReturnPressed(wk) == TRUE) {
-            seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_ITEM_CLOSE);
+            seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_ITEM_CLOSE);
         } else {
             pos = GetTouchedRow(wk);
             if (pos >= 0 && pos <= 2) {
@@ -1738,7 +1740,7 @@ static int BoxSearch_SeqItemList(BoxSearchWork *wk, int seq) {
                 BoxSearch_PrintChoice(wk, wk->msgData, sItemCriterionMsgs[wk->param->syswk->search.item]);
                 FrameList_SetCursor(wk->list, pos);
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                seq = BOX_SEARCH_SEQ_ITEM_CLOSE;
+                seq = BOX_SEARCH_SEQUENCE_ITEM_CLOSE;
             }
         }
         break;
@@ -1746,18 +1748,18 @@ static int BoxSearch_SeqItemList(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqItemClose(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceItemClose(BoxSearchWork *wk, int seq) {
     FrameList_Free(wk->list);
-    return BOX_SEARCH_SEQ_MAIN_MENU_START;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU_START;
 }
 
 // Opens the list of markings
-static int BoxSearch_SeqMarkingOpen(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceMarkingOpen(BoxSearchWork *wk, int seq) {
     int i;
 
     BoxSearch_HideMainMenu(wk);
     CreateList(wk, LIST_MARKING, 0);
-    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQ_MARKING_OPEN);
+    BoxSearch_PrintInfo(wk, BOX_SEARCH_SEQUENCE_MARKING_OPEN);
     LoadBg3Screen(wk, BOX_SEARCH_SCREEN_SHORT_LIST);
     BoxSearch_PrintListTitle(wk, 5);
     for (i = 0; i < BOX2_MARK_COUNT; i++) {
@@ -1769,12 +1771,12 @@ static int BoxSearch_SeqMarkingOpen(BoxSearchWork *wk, int seq) {
     PutMarkActors(wk, BOX_SEARCH_MARK_LAYOUT_LIST);
     SetActorsVisible(wk, BOX_SEARCH_ACTOR_CRITERION_MARK_FIRST, TRUE);
     SetActorsVisible(wk, BOX_SEARCH_ACTOR_LIST_MARK_FIRST, TRUE);
-    BoxSearch_SetNextSeq(wk, BOX_SEARCH_SEQ_MARKING_LIST);
-    return BOX_SEARCH_SEQ_LIST_WAIT;
+    BoxSearch_SetNextSequence(wk, BOX_SEARCH_SEQUENCE_MARKING_LIST);
+    return BOX_SEARCH_SEQUENCE_LIST_WAIT;
 }
 
 // The list of markings, which turns each on and off
-static int BoxSearch_SeqMarkingList(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceMarkingList(BoxSearchWork *wk, int seq) {
     u32 ret;
     u32 i;
     int pos;
@@ -1812,7 +1814,7 @@ static int BoxSearch_SeqMarkingList(BoxSearchWork *wk, int seq) {
             ShowMarks(wk, BOX_SEARCH_ACTOR_LIST_MARK_FIRST);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         } else if (IsReturnPressed(wk) == TRUE) {
-            seq = BoxSearch_StartTouchBarAnm(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQ_SEX_CLOSE);
+            seq = BoxSearch_StartTouchBarAnim(wk, BOX_SEARCH_ACTOR_RETURN, 0, BOX_SEARCH_SEQUENCE_SEX_CLOSE);
         } else {
             pos = GetTouchedRow(wk);
             if (pos >= 0 && pos <= 5) {
@@ -1830,48 +1832,48 @@ static int BoxSearch_SeqMarkingList(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqMarkingClose(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceMarkingClose(BoxSearchWork *wk, int seq) {
     FrameList_Free(wk->list);
-    return BOX_SEARCH_SEQ_MAIN_MENU_START;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU_START;
 }
 
 // Turns the search on
-static int BoxSearch_SeqSearchOn(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSearchOn(BoxSearchWork *wk, int seq) {
     BoxSearch_SetSwitchAnims(wk, BOX_SEARCH_MENU_SEARCH_ON);
     SetCriterion(wk, CRITERION_ACTIVE, TRUE);
     if (CursorMove_IsCursorVisible(wk->cursorMove) == TRUE) {
         ClActor_SetSequence(wk->actors[BOX_SEARCH_ACTOR_ON_BUTTON], 13);
     }
-    return BOX_SEARCH_SEQ_END;
+    return BOX_SEARCH_SEQUENCE_END;
 }
 
 // Turns the search off
-static int BoxSearch_SeqSearchOff(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceSearchOff(BoxSearchWork *wk, int seq) {
     BoxSearch_SetSwitchAnims(wk, BOX_SEARCH_MENU_SEARCH_OFF);
     SetCriterion(wk, CRITERION_ACTIVE, FALSE);
     if (CursorMove_IsCursorVisible(wk->cursorMove) == TRUE) {
         ClActor_SetSequence(wk->actors[BOX_SEARCH_ACTOR_OFF_BUTTON], 16);
     }
-    return BOX_SEARCH_SEQ_END;
+    return BOX_SEARCH_SEQUENCE_END;
 }
 
 // Clears the criteria
-static int BoxSearch_SeqClearCriteria(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceClearCriteria(BoxSearchWork *wk, int seq) {
     ClearAllCriteria(wk);
     PrintCriteria(wk, TRUE);
     ShowMarks(wk, BOX_SEARCH_ACTOR_CRITERION_MARK_FIRST);
     if (CursorMove_IsCursorVisible(wk->cursorMove) == TRUE) {
         ClActor_SetSequence(wk->actors[BOX_SEARCH_ACTOR_CLEAR_BUTTON], 10);
     }
-    return BOX_SEARCH_SEQ_MAIN_MENU;
+    return BOX_SEARCH_SEQUENCE_MAIN_MENU;
 }
 
-static int BoxSearch_SeqUnused2(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceUnused2(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
 // Waits for a list to be drawn
-static int BoxSearch_SeqListWait(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceListWait(BoxSearchWork *wk, int seq) {
     if (FrameList_Draw(wk->list) == FALSE) {
         if (GCTX_HIDIsUsingTouch() == FALSE) {
             FrameList_ShowCursor(wk->list);
@@ -1882,31 +1884,31 @@ static int BoxSearch_SeqListWait(BoxSearchWork *wk, int seq) {
 }
 
 // Waits for a list's arrow to be animated
-static int BoxSearch_SeqListArrowWait(BoxSearchWork *wk, int seq) {
-    switch (wk->btnAnmSeq) {
+static int BoxSearch_SequenceListArrowWait(BoxSearchWork *wk, int seq) {
+    switch (wk->buttonAnimSequence) {
     case BOX_SEARCH_ARROW_WAIT_LIST:
         if (FrameList_Main(wk->list) == FRAMELIST_NONE) {
-            wk->btnAnmSeq++;
+            wk->buttonAnimSequence++;
         }
         MoveScrollBar(wk);
         break;
     case BOX_SEARCH_ARROW_WAIT_ANIMATION:
         if (ClActor_IsAnimActive(wk->actors[wk->btnActor]) == FALSE) {
-            wk->btnAnmSeq = BOX_SEARCH_ARROW_WAIT_LIST;
+            wk->buttonAnimSequence = BOX_SEARCH_ARROW_WAIT_LIST;
             ShowListArrows(wk, FALSE);
             return wk->nextSeq;
         }
         break;
     }
-    return BOX_SEARCH_SEQ_LIST_ARROW_WAIT;
+    return BOX_SEARCH_SEQUENCE_LIST_ARROW_WAIT;
 }
 
-static int BoxSearch_SeqUnused3(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceUnused3(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
 // Waits for a button to be animated
-static int BoxSearch_SeqButtonAnmWait(BoxSearchWork *wk, int seq) {
+static int BoxSearch_SequenceButtonAnimWait(BoxSearchWork *wk, int seq) {
     if (wk->btnActor == BOX_SEARCH_ACTOR_RETURN) {
         if (TouchBar_GetDecided(wk->touchBar) == TOUCHBAR_ICON_RETURN) {
             return wk->nextSeq;
@@ -1917,30 +1919,30 @@ static int BoxSearch_SeqButtonAnmWait(BoxSearchWork *wk, int seq) {
     return seq;
 }
 
-static int BoxSearch_SeqStartChosenList(BoxSearchWork *wk, int seq) {
-    return sMainMenuSeqs[wk->menuPos];
+static int BoxSearch_SequenceStartChosenList(BoxSearchWork *wk, int seq) {
+    return sMainMenuSeqs[wk->menuPosition];
 }
 
-static void BoxSearch_SetNextSeq(BoxSearchWork *wk, int seq) {
+static void BoxSearch_SetNextSequence(BoxSearchWork *wk, int seq) {
     wk->nextSeq = seq;
 }
 
 // Animates a button, then goes on to next
-static int BoxSearch_StartTouchBarAnm(BoxSearchWork *wk, int actor, u32 anim, int next) {
+static int BoxSearch_StartTouchBarAnim(BoxSearchWork *wk, int actor, u32 anim, int next) {
     if (actor != -1) {
         SetActorAnim(wk, actor, anim);
     }
     wk->btnActor = actor;
-    BoxSearch_SetNextSeq(wk, next);
-    return BOX_SEARCH_SEQ_BUTTON_ANM_WAIT;
+    BoxSearch_SetNextSequence(wk, next);
+    return BOX_SEARCH_SEQUENCE_BUTTON_ANIM_WAIT;
 }
 
-static int BoxSearch_StartButtonAnm(BoxSearchWork *wk, int actor, u32 anim, int next) {
+static int BoxSearch_StartButtonAnim(BoxSearchWork *wk, int actor, u32 anim, int next) {
     SetActorAnim(wk, actor, anim);
     wk->btnActor = actor;
-    wk->btnAnmSeq = BOX_SEARCH_ARROW_WAIT_LIST;
-    BoxSearch_SetNextSeq(wk, next);
-    return BOX_SEARCH_SEQ_LIST_ARROW_WAIT;
+    wk->buttonAnimSequence = BOX_SEARCH_ARROW_WAIT_LIST;
+    BoxSearch_SetNextSequence(wk, next);
+    return BOX_SEARCH_SEQUENCE_LIST_ARROW_WAIT;
 }
 
 // The main menu's cursor shows on a button
@@ -2002,9 +2004,9 @@ static void BoxSearch_LoadStrings(BoxSearchWork *wk) {
         wk->strings[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, sStringMsgs[i]);
     }
     if (wk->param->param->mode == BOX2_MODE_MOVE_POKEMON) {
-        wk->strings[BOX_SEARCH_STR_TITLE] = GFL_MsgDataLoadStrbufNew(wk->msgData, Box_Text_OrganizeBoxEs);
+        wk->strings[BOX_SEARCH_STRING_TITLE] = GFL_MsgDataLoadStrbufNew(wk->msgData, Box_Text_OrganizeBoxEs);
     } else {
-        wk->strings[BOX_SEARCH_STR_TITLE] = GFL_MsgDataLoadStrbufNew(wk->msgData, Box_Text_BattleBox_2);
+        wk->strings[BOX_SEARCH_STRING_TITLE] = GFL_MsgDataLoadStrbufNew(wk->msgData, Box_Text_BattleBox_2);
     }
     wk->stringBuffer = GFL_StrBufCreate(128, wk->heapId);
 }
@@ -2023,7 +2025,7 @@ static void BoxSearch_PrintString(BoxSearchWork *wk, u32 win, u32 string, int x,
                       sWindowData[win]->color);
 }
 
-static void BoxSearch_PrintMsg(BoxSearchWork *wk, u32 win, u32 msgId, int x, int y) {
+static void BoxSearch_PrintMessage(BoxSearchWork *wk, u32 win, u32 msgId, int x, int y) {
     StrBuf *str = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
 
     PrintWindow_Print(&wk->printWindows[win], wk->printQueue, x, y, str, wk->font, sWindowData[win]->color);
@@ -2100,7 +2102,7 @@ static void NatureList_PrintRow(void *work, u32 index, PrintWindow *window, s16 
     StrBuf *str;
 
     if (nature == 0) {
-        str = wk->strings[BOX_SEARCH_STR_ANY];
+        str = wk->strings[BOX_SEARCH_STRING_ANY];
     } else {
         str = GFL_MsgDataLoadStrbufNew(wk->natureNames, nature - 1);
     }
@@ -2119,15 +2121,15 @@ static void NatureList_Move(void *work, u32 index, BOOL moved) {
     BoxSearchWork *wk = work;
     StrBuf *str;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WIN_INFO]), 0);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WINDOW_INFO]), 0);
     if (index != 0) {
         str = GFL_MsgDataLoadStrbufNew(wk->msgData, index + 118);
-        PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WIN_INFO], wk->printQueue, 1, 0, str, wk->font,
-                          sWindowData[BOX_SEARCH_WIN_INFO]->color);
+        PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WINDOW_INFO], wk->printQueue, 1, 0, str, wk->font,
+                          sWindowData[BOX_SEARCH_WINDOW_INFO]->color);
         GFL_StrBufFree(str);
-        BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WIN_INFO]);
+        BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WINDOW_INFO]);
     } else {
-        BmpWin_Transfer(wk->windows[BOX_SEARCH_WIN_INFO]);
+        BmpWin_Transfer(wk->windows[BOX_SEARCH_WINDOW_INFO]);
     }
 }
 
@@ -2178,13 +2180,14 @@ static void MarkingList_PrintRow(void *work, u32 index, PrintWindow *window, s16
     BoxSearchWork *wk = work;
     PrintQueue *queue = FrameList_GetPrintQueue(wk->list);
 
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(window->window), 0, 4, wk->strings[BOX_SEARCH_STR_ANY], wk->font, 0);
+    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(window->window), 0, 4, wk->strings[BOX_SEARCH_STRING_ANY], wk->font,
+                          0);
     window->flushPending = TRUE;
 }
 
 // Prints a message centered in a list's row
-static void PrintCenteredMsg(BoxSearchWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData, u32 msgId,
-                             u16 color, int y) {
+static void PrintCenteredMessage(BoxSearchWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData, u32 msgId,
+                                 u16 color, int y) {
     StrBuf *str = GFL_MsgDataLoadStrbufNew(msgData, msgId);
     int width = GFL_FontGetBlockWidth(str, wk->font, 0);
     int windowWidth = BmpWin_GetSizeX(window->window) * 8;
@@ -2193,21 +2196,21 @@ static void PrintCenteredMsg(BoxSearchWork *wk, PrintWindow *window, PrintQueue 
     GFL_StrBufFree(str);
 }
 
-static void PrintListMsg(BoxSearchWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData, u32 msgId) {
-    PrintCenteredMsg(wk, window, queue, msgData, msgId, PRINT_COLOR(15, 14, 0), 4);
+static void PrintListMessage(BoxSearchWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData, u32 msgId) {
+    PrintCenteredMessage(wk, window, queue, msgData, msgId, PRINT_COLOR(15, 14, 0), 4);
 }
 
 static void PrintListRow(BoxSearchWork *wk, u32 index, PrintWindow *window, MsgData *msgData) {
     PrintQueue *queue = FrameList_GetPrintQueue(wk->list);
 
-    PrintListMsg(wk, window, queue, msgData, FrameList_GetValue(wk->list, index));
+    PrintListMessage(wk, window, queue, msgData, FrameList_GetValue(wk->list, index));
 }
 
 // Prints an item grayed out
 static void PrintListRowGray(BoxSearchWork *wk, u32 index, PrintWindow *window, MsgData *msgData) {
     PrintQueue *queue = FrameList_GetPrintQueue(wk->list);
 
-    PrintCenteredMsg(wk, window, queue, msgData, FrameList_GetValue(wk->list, index), PRINT_COLOR(13, 12, 0), 4);
+    PrintCenteredMessage(wk, window, queue, msgData, FrameList_GetValue(wk->list, index), PRINT_COLOR(13, 12, 0), 4);
 }
 
 // How many species a group has
@@ -2257,18 +2260,18 @@ static void PrintAbilityInfo(BoxSearchWork *wk, u32 ability) {
     StrBuf *fmt;
     StrBuf *str;
 
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WIN_INFO]), 0);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WINDOW_INFO]), 0);
     fmt = GFL_MsgDataLoadStrbufNew(wk->msgData, Box_Text_PleaseChooseAbilityAbility);
     loadAbilityNameToStrbuf(wk->wordSet, 0, ability);
     GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, fmt);
-    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WIN_INFO], wk->printQueue, 1, 0, wk->stringBuffer, wk->font,
-                      sWindowData[BOX_SEARCH_WIN_INFO]->color);
+    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WINDOW_INFO], wk->printQueue, 1, 0, wk->stringBuffer, wk->font,
+                      sWindowData[BOX_SEARCH_WINDOW_INFO]->color);
     GFL_StrBufFree(fmt);
     str = GFL_MsgDataLoadStrbufNew(wk->abilityInfo, ability);
-    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WIN_INFO], wk->printQueue, 1, 48, str, wk->font,
-                      sWindowData[BOX_SEARCH_WIN_INFO]->color);
+    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WINDOW_INFO], wk->printQueue, 1, 48, str, wk->font,
+                      sWindowData[BOX_SEARCH_WINDOW_INFO]->color);
     GFL_StrBufFree(str);
-    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WIN_INFO]);
+    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WINDOW_INFO]);
 }
 
 // Prints a species' name and types
@@ -2279,7 +2282,7 @@ static void PrintSpeciesInfo(BoxSearchWork *wk, u32 species) {
     StrBuf *fmt;
 
     PML_PersonalFree(personal);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WIN_INFO]), 0);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WINDOW_INFO]), 0);
     if (type1 != type2) {
         fmt = GFL_MsgDataLoadStrbufNew(wk->msgData, Box_Text_PleaseChoosePokemonName);
         loadTypeTextToStrbuf(wk->wordSet, 2, type2);
@@ -2289,10 +2292,10 @@ static void PrintSpeciesInfo(BoxSearchWork *wk, u32 species) {
     WordSet_LoadSpeciesName(wk->wordSet, 0, (u16)species);
     loadTypeTextToStrbuf(wk->wordSet, 1, type1);
     GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, fmt);
-    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WIN_INFO], wk->printQueue, 1, 0, wk->stringBuffer, wk->font,
-                      sWindowData[BOX_SEARCH_WIN_INFO]->color);
+    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WINDOW_INFO], wk->printQueue, 1, 0, wk->stringBuffer, wk->font,
+                      sWindowData[BOX_SEARCH_WINDOW_INFO]->color);
     GFL_StrBufFree(fmt);
-    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WIN_INFO]);
+    BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WINDOW_INFO]);
 }
 
 // Creates a list, with the cursor on pos
@@ -2522,40 +2525,43 @@ static void PrintCriteria(BoxSearchWork *wk, BOOL show) {
     int i;
 
     if (show == FALSE) {
-        for (i = BOX_SEARCH_WIN_SPECIES; i <= BOX_SEARCH_WIN_ITEM; i++) {
+        for (i = BOX_SEARCH_WINDOW_SPECIES; i <= BOX_SEARCH_WINDOW_ITEM; i++) {
             BmpWin_ClearScreen(wk->windows[i]);
         }
     } else {
-        for (i = BOX_SEARCH_WIN_SPECIES; i <= BOX_SEARCH_WIN_ITEM; i++) {
+        for (i = BOX_SEARCH_WINDOW_SPECIES; i <= BOX_SEARCH_WINDOW_ITEM; i++) {
             GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[i]), 0);
         }
         if (search->species == 0) {
-            PrintListMsg(wk, &wk->printWindows[BOX_SEARCH_WIN_SPECIES], wk->printQueue, wk->msgData, Box_Text_Empty_44);
+            PrintListMessage(wk, &wk->printWindows[BOX_SEARCH_WINDOW_SPECIES], wk->printQueue, wk->msgData,
+                             Box_Text_Empty_44);
         } else {
-            PrintListMsg(wk, &wk->printWindows[BOX_SEARCH_WIN_SPECIES], wk->printQueue, wk->speciesNames,
-                         search->species);
+            PrintListMessage(wk, &wk->printWindows[BOX_SEARCH_WINDOW_SPECIES], wk->printQueue, wk->speciesNames,
+                             search->species);
         }
         if (search->nature == 0) {
-            PrintListMsg(wk, &wk->printWindows[BOX_SEARCH_WIN_NATURE], wk->printQueue, wk->msgData, Box_Text_Empty_44);
+            PrintListMessage(wk, &wk->printWindows[BOX_SEARCH_WINDOW_NATURE], wk->printQueue, wk->msgData,
+                             Box_Text_Empty_44);
         } else {
-            PrintListMsg(wk, &wk->printWindows[BOX_SEARCH_WIN_NATURE], wk->printQueue, wk->natureNames,
-                         search->nature - 1);
+            PrintListMessage(wk, &wk->printWindows[BOX_SEARCH_WINDOW_NATURE], wk->printQueue, wk->natureNames,
+                             search->nature - 1);
         }
         if (search->ability == 0) {
-            PrintListMsg(wk, &wk->printWindows[BOX_SEARCH_WIN_ABILITY], wk->printQueue, wk->msgData, Box_Text_Empty_44);
+            PrintListMessage(wk, &wk->printWindows[BOX_SEARCH_WINDOW_ABILITY], wk->printQueue, wk->msgData,
+                             Box_Text_Empty_44);
         } else {
-            PrintListMsg(wk, &wk->printWindows[BOX_SEARCH_WIN_ABILITY], wk->printQueue, wk->abilityNames,
-                         search->ability);
+            PrintListMessage(wk, &wk->printWindows[BOX_SEARCH_WINDOW_ABILITY], wk->printQueue, wk->abilityNames,
+                             search->ability);
         }
-        PrintListMsg(wk, &wk->printWindows[BOX_SEARCH_WIN_GENDER], wk->printQueue, wk->msgData,
-                     sSexCriterionMsgs[search->sex]);
-        PrintListMsg(wk, &wk->printWindows[BOX_SEARCH_WIN_ITEM], wk->printQueue, wk->msgData,
-                     sItemCriterionMsgs[search->item]);
-        for (i = BOX_SEARCH_WIN_SPECIES; i <= BOX_SEARCH_WIN_ITEM; i++) {
+        PrintListMessage(wk, &wk->printWindows[BOX_SEARCH_WINDOW_GENDER], wk->printQueue, wk->msgData,
+                         sSexCriterionMsgs[search->sex]);
+        PrintListMessage(wk, &wk->printWindows[BOX_SEARCH_WINDOW_ITEM], wk->printQueue, wk->msgData,
+                         sItemCriterionMsgs[search->item]);
+        for (i = BOX_SEARCH_WINDOW_SPECIES; i <= BOX_SEARCH_WINDOW_ITEM; i++) {
             BmpWin_FlushMap(wk->windows[i]);
         }
     }
-    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(wk->windows[BOX_SEARCH_WIN_SPECIES]));
+    GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(wk->windows[BOX_SEARCH_WINDOW_SPECIES]));
 }
 
 static void SetCriterion(BoxSearchWork *wk, u32 criterion, u32 value) {
@@ -2640,7 +2646,7 @@ static void SetActorsVisible(BoxSearchWork *wk, u32 actor, BOOL visible) {
 
 // Shows the scroll bar
 static void ShowScrollBar(BoxSearchWork *wk) {
-    ClActorPos pos = sScrollBarPos;
+    ClActorPos pos = sScrollBarPosition;
 
     ClActor_SetSurfacePos(wk->actors[BOX_SEARCH_ACTOR_SCROLL_BAR], &pos, CLACT_SURFACE_MAIN);
     ClActor_SetVisible(wk->actors[BOX_SEARCH_ACTOR_SCROLL_BAR], TRUE);

@@ -28,93 +28,93 @@
 // The screens, which index br_core.c's table. The previous screen's ID tells a screen's before function where it
 // came from
 enum {
-    BR_PROCID_START,
-    BR_PROCID_MENU,
-    BR_PROCID_RECORD,
-    BR_PROCID_BTLSUBWAY,
-    BR_PROCID_RNDMATCH,
-    BR_PROCID_BV_RANK,
-    BR_PROCID_BV_SEARCH,
-    BR_PROCID_CODEIN,
-    BR_PROCID_BV_SEND,
-    BR_PROCID_BV_DELETE,
-    BR_PROCID_BV_SAVE,
-    BR_PROCID_MUSICAL_LOOK,
-    BR_PROCID_MUSICAL_SEND,
-    BR_PROCID_MAX,
+    BATTLE_RECORDER_PROCID_START,
+    BATTLE_RECORDER_PROCID_MENU,
+    BATTLE_RECORDER_PROCID_RECORD,
+    BATTLE_RECORDER_PROCID_BTLSUBWAY,
+    BATTLE_RECORDER_PROCID_RANDOM_MATCH,
+    BATTLE_RECORDER_PROCID_BATTLE_VIDEO_RANK,
+    BATTLE_RECORDER_PROCID_BATTLE_VIDEO_SEARCH,
+    BATTLE_RECORDER_PROCID_CODE_INPUT,
+    BATTLE_RECORDER_PROCID_BATTLE_VIDEO_SEND,
+    BATTLE_RECORDER_PROCID_BATTLE_VIDEO_DELETE,
+    BATTLE_RECORDER_PROCID_BATTLE_VIDEO_SAVE,
+    BATTLE_RECORDER_PROCID_MUSICAL_LOOK,
+    BATTLE_RECORDER_PROCID_MUSICAL_SEND,
+    BATTLE_RECORDER_PROCID_MAX,
 };
 
 // The slots of saved battle videos: the player's own, then the downloaded ones
-#define BR_RECORD_NUM 4
+#define BATTLE_RECORDER_RECORD_NUMBER 4
 
 // What the record screen plays, in its mode: a saved video's slot, or one of these
 enum {
-    BR_RECORD_MODE_MINE,
-    BR_RECORD_MODE_OTHER1,
-    BR_RECORD_MODE_OTHER2,
-    BR_RECORD_MODE_OTHER3,
+    BATTLE_RECORDER_RECORD_MODE_MINE,
+    BATTLE_RECORDER_RECORD_MODE_OTHER1,
+    BATTLE_RECORDER_RECORD_MODE_OTHER2,
+    BATTLE_RECORDER_RECORD_MODE_OTHER3,
     // A video found in the rankings
-    BR_RECORD_MODE_BROWSE,
+    BATTLE_RECORDER_RECORD_MODE_BROWSE,
     // A video found by its number
-    BR_RECORD_MODE_CODEIN,
+    BATTLE_RECORDER_RECORD_MODE_CODE_INPUT,
 };
 
 // The saved battle videos, as the menus list them
 struct BrRecordInfo {
-    BOOL isValid[BR_RECORD_NUM];
-    StrBuf *name[BR_RECORD_NUM];
-    u32 sex[BR_RECORD_NUM];
-    u64 videoNumber[BR_RECORD_NUM];
+    BOOL isValid[BATTLE_RECORDER_RECORD_NUMBER];
+    StrBuf *name[BATTLE_RECORDER_RECORD_NUMBER];
+    u32 sex[BATTLE_RECORDER_RECORD_NUMBER];
+    u64 videoNumber[BATTLE_RECORDER_RECORD_NUMBER];
     // Whether a musical photo is saved
     BOOL hasMusicalShot;
     BOOL isInit;
 };
 
 // The battle videos that a list from the Global Link can hold
-#define BR_OUTLINE_RECV_MAX 30
+#define BATTLE_RECORDER_OUTLINE_RECV_MAX 30
 
 // A battle video of a downloaded list: the profile of its player and its header
 typedef struct {
     GdsProfile profile;
     BattleRecHeader header;
-} BrOutline;
+} BattleRecorderOutline;
 
 // The list of battle videos downloaded last, which the ranking screen fills and the record screen plays from
 typedef struct {
-    BrOutline data[BR_OUTLINE_RECV_MAX];
+    BattleRecorderOutline data[BATTLE_RECORDER_OUTLINE_RECV_MAX];
     // Set once the player has watched the video to its end
-    u8 isSecure[BR_OUTLINE_RECV_MAX];
+    u8 isSecure[BATTLE_RECORDER_OUTLINE_RECV_MAX];
     int data_num;
     // The video chosen from the list
     u32 select;
-} BrOutlineData;
+} BattleRecorderOutlineData;
 
 // The data that outlives the core proc, while a battle video plays. br_main.c holds it
 typedef struct {
-    BrOutlineData outline;
+    BattleRecorderOutlineData outline;
     // The server video number's low 32 bits, stored after an s32 cast; currently unread.
     u64 downloadedVideoNumberLowWord;
-    BrProcSysRecovery procRecovery;
+    BattleRecorderProcSystemRecovery procRecovery;
     u32 recordMode;
     BrRecordInfo recordInfo;
-    BrBtnRecovery btnRecovery;
+    BattleRecorderButtonRecovery buttonRecovery;
     // Set from the battle setup's recReadComplete when the video has played
     u32 recReadComplete;
-    BrListPos bvRankListPos;
-    u32 bvRankMode;
-} BrData;
+    BattleRecorderListPosition battleVideoRankListPosition;
+    u32 battleVideoRankMode;
+} BattleRecorderData;
 
 // What the core proc was started for
 enum {
-    BR_CORE_MODE_INIT,
+    BATTLE_RECORDER_CORE_MODE_INIT,
     // After a battle video has played
-    BR_CORE_MODE_RETURN,
+    BATTLE_RECORDER_CORE_MODE_RETURN,
 };
 
 // What the core proc ended for
 enum {
-    BR_CORE_RESULT_EXIT,
-    BR_CORE_RESULT_PLAY_VIDEO,
+    BATTLE_RECORDER_CORE_RESULT_EXIT,
+    BATTLE_RECORDER_CORE_RESULT_PLAY_VIDEO,
 };
 
 // The core proc's parameter
@@ -122,9 +122,9 @@ typedef struct {
     // BR_CORE_RESULT_*
     u32 result;
     u32 mode;
-    BrData *data;
+    BattleRecorderData *data;
     BattleRecorderParam *mainParam;
-} BrCoreParam;
+} BattleRecorderCoreParam;
 
 // The screens' parameters, which their before functions fill
 
@@ -133,9 +133,9 @@ typedef struct {
     CellActorUnit *unit;
     BrFade *fade;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     BrSidebar *sidebar;
-} BrStartProcParam;
+} BattleRecorderStartProcParam;
 
 typedef struct {
     int menuID;
@@ -146,11 +146,11 @@ typedef struct {
     BrFade *fade;
     CellActorUnit *unit;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     BrRecordInfo *recordInfo;
-    BrBtnRecovery *btnRecovery;
+    BattleRecorderButtonRecovery *buttonRecovery;
     u32 *result;
-} BrMenuProcParam;
+} BattleRecorderMenuProcParam;
 
 typedef struct {
     // 1 to play the video
@@ -159,35 +159,35 @@ typedef struct {
     int mode;
     BrFade *fade;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     CellActorUnit *unit;
     u64 videoNumber;
     BrNet *net;
     GameData *gameData;
     u64 *downloadedVideoNumberLowWord;
-    BrOutlineData *outline;
+    BattleRecorderOutlineData *outline;
     BOOL isRecovery;
     BrRecordInfo *recordInfo;
     u32 *recReadComplete;
-} BrRecordProcParam;
+} BattleRecorderRecordProcParam;
 
 typedef struct {
     BrFade *fade;
     CellActorUnit *unit;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     BSubwayScoreData *score;
     GameData *gameData;
-} BrBtlSubwayProcParam;
+} BattleRecorderBattleSubwayProcParam;
 
 typedef struct {
     CellActorUnit *unit;
     BrFade *fade;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     GameData *gameData;
     RndMatchData *record;
-} BrRndMatchProcParam;
+} BattleRecorderRndMatchProcParam;
 
 typedef struct {
     u32 mode;
@@ -195,41 +195,41 @@ typedef struct {
     BrFade *fade;
     CellActorUnit *unit;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     BrNet *net;
-    BrOutlineData *p_outline;
-    // What BR_BVRANK_MODE_SEARCH searches for
-    BrNetVideoSearchData search;
+    BattleRecorderOutlineData *p_outline;
+    // What BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH searches for
+    BattleRecorderNetVideoSearchData search;
     // Where the list was scrolled to, kept while a video of it is shown
-    BrListPos *listPos;
-} BrBvRankProcParam;
+    BattleRecorderListPosition *listPos;
+} BattleRecorderBattleVideoRankProcParam;
 
 typedef struct {
     BrFade *fade;
     CellActorUnit *unit;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     GameData *gameData;
     // What the player chose to search for
-    BrNetVideoSearchData search;
-} BrBvSearchProcParam;
+    BattleRecorderNetVideoSearchData search;
+} BattleRecorderBattleVideoSearchProcParam;
 
 typedef struct {
     BrFade *fade;
     CellActorUnit *unit;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     u64 videoNumber;
-} BrCodeInProcParam;
+} BattleRecorderCodeInputProcParam;
 
 typedef struct {
     BrFade *fade;
     CellActorUnit *unit;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     BrNet *net;
     GameData *gameData;
-} BrBvSendProcParam;
+} BattleRecorderBattleVideoSendProcParam;
 
 typedef struct {
     // The slot of the video to delete
@@ -237,19 +237,19 @@ typedef struct {
     BrFade *fade;
     CellActorUnit *unit;
     BrRes *res;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     GameData *gameData;
     BrRecordInfo *recordInfo;
     // TRUE if a video was deleted
     BOOL isDelete;
-} BrBvDeleteProcParam;
+} BattleRecorderBattleVideoDeleteProcParam;
 
 typedef struct {
     BrFade *fade;
     CellActorUnit *unit;
     BrRes *res;
     BrNet *net;
-    BrProcSys *procSys;
+    BrProcSys *procSystem;
     GameData *gameData;
     BrRecordInfo *recordInfo;
     u64 videoNumber;
@@ -257,26 +257,26 @@ typedef struct {
     // TRUE if the video was saved, to the slot
     BOOL isSave;
     u32 saveSlot;
-} BrBvSaveProcParam;
+} BattleRecorderBattleVideoSaveProcParam;
 
 // The screens' procs
-extern const GameProcFunctions BR_START_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_MENU_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_RECORD_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_BTLSUBWAY_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_RNDMATCH_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_BVRANK_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_BVSEARCH_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_CODEIN_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_BVSEND_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_BVDELETE_PROC_FUNCTIONS;
-extern const GameProcFunctions BR_BVSAVE_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_START_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_MENU_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_RECORD_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_BTLSUBWAY_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_RANDOM_MATCH_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_RANK_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_CODE_INPUT_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_SEND_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_DELETE_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_SAVE_PROC_FUNCTIONS;
 
-extern const GameProcFunctions BR_CORE_PROC_FUNCTIONS;
+extern const GameProcFunctions BATTLE_RECORDER_CORE_PROC_FUNCTIONS;
 
 enum {
-    BR_RECORD_RESULT_NONE = 0,
-    BR_RECORD_RESULT_PLAY_VIDEO = 1,
+    BATTLE_RECORDER_RECORD_RESULT_NONE = 0,
+    BATTLE_RECORDER_RECORD_RESULT_PLAY_VIDEO = 1,
 };
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_CORE_H

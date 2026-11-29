@@ -13,41 +13,42 @@
 // number. Our names
 
 // The groups the digits are shown in, the last one repeated after them
-#define BR_CODEIN_BLOCK_COUNT 3
+#define BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT 3
 
 // What the player did
 enum {
-    BR_CODEIN_RESULT_NONE,
+    BATTLE_RECORDER_CODE_INPUT_RESULT_NONE,
     // Went back with no digit left to erase
-    BR_CODEIN_RESULT_CANCEL,
-    BR_CODEIN_RESULT_DECIDE,
+    BATTLE_RECORDER_CODE_INPUT_RESULT_CANCEL,
+    BATTLE_RECORDER_CODE_INPUT_RESULT_DECIDE,
 };
 
 typedef struct {
     // How many digits the code has
     u32 length;
-    int blocks[BR_CODEIN_BLOCK_COUNT + 1];
+    int blocks[BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT + 1];
     u32 padding14;
-    // The code typed, length characters. The original's name, from BrCodeInParam_Free's assertions
+    // The code typed, length characters. The original's name, from BattleRecorderCodeInputParam_Free's assertions
     StrBuf *stringBuffer;
     CellActorUnit *unit;
     BrRes *res;
     // Shown where the player touches a key
-    BrBallEffect *ballEff;
-} BrCodeInParam;
+    BrBallEffect *ballEffect;
+} BattleRecorderCodeInputParam;
 
-typedef struct BrCodeInWork BrCodeInWork;
+typedef struct BattleRecorderCodeInputWork BattleRecorderCodeInputWork;
 
-BrCodeInWork *BrCodeIn_Init(const BrCodeInParam *param, HeapID heapId);
-void BrCodeIn_Main(BrCodeInWork *wk);
+BattleRecorderCodeInputWork *BattleRecorderCodeInput_Init(const BattleRecorderCodeInputParam *param, HeapID heapId);
+void BattleRecorderCodeInput_Main(BattleRecorderCodeInputWork *wk);
 // BR_CODEIN_RESULT_*
-int BrCodeIn_GetResult(const BrCodeInWork *wk);
-// The number typed, once the result is BR_CODEIN_RESULT_DECIDE
-u64 BrCodeIn_GetNumber(const BrCodeInWork *wk);
-void BrCodeIn_Exit(BrCodeInWork *wk);
+int BattleRecorderCodeInput_GetResult(const BattleRecorderCodeInputWork *wk);
+// The number typed, once the result is BATTLE_RECORDER_CODE_INPUT_RESULT_DECIDE
+u64 BattleRecorderCodeInput_GetNumber(const BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInput_Exit(BattleRecorderCodeInputWork *wk);
 // blocks holds the number of digits of each group
-BrCodeInParam *BrCodeInParam_Create(u32 heapId, u32 length, CellActorUnit *unit, BrRes *res, BrBallEffect *ballEff,
-                                    const int *blocks);
-void BrCodeInParam_Free(BrCodeInParam *codein_param);
+BattleRecorderCodeInputParam *BattleRecorderCodeInputParam_Create(u32 heapId, u32 length, CellActorUnit *unit,
+                                                                  BrRes *res, BrBallEffect *ballEffect,
+                                                                  const int *blocks);
+void BattleRecorderCodeInputParam_Free(BattleRecorderCodeInputParam *codeInput_param);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_CODE_INPUT_H

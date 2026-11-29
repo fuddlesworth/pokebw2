@@ -35,16 +35,16 @@
 
 // The steps of the proc, which runs the screens one after another
 enum {
-    TRCARD_SEQ_START,
-    TRCARD_SEQ_CARD,
-    TRCARD_SEQ_CARD_WAIT,
-    TRCARD_SEQ_GREETING,
-    TRCARD_SEQ_GREETING_WAIT,
-    TRCARD_SEQ_OTHER,
-    TRCARD_SEQ_OTHER_WAIT,
-    TRCARD_SEQ_MEDAL,
-    TRCARD_SEQ_MEDAL_WAIT,
-    TRCARD_SEQ_END,
+    TRAINER_CARD_SEQUENCE_START,
+    TRAINER_CARD_SEQUENCE_CARD,
+    TRAINER_CARD_SEQUENCE_CARD_WAIT,
+    TRAINER_CARD_SEQUENCE_GREETING,
+    TRAINER_CARD_SEQUENCE_GREETING_WAIT,
+    TRAINER_CARD_SEQUENCE_OTHER,
+    TRAINER_CARD_SEQUENCE_OTHER_WAIT,
+    TRAINER_CARD_SEQUENCE_MEDAL,
+    TRAINER_CARD_SEQUENCE_MEDAL_WAIT,
+    TRAINER_CARD_SEQUENCE_END,
 };
 
 // The start of overlay 187's MedalInfoParam (app/medal_info.h), as far as its mode 1 reads it
@@ -71,35 +71,35 @@ typedef struct {
     TrainerCardParam *param;
     // The card's unionView when the screen opened
     u32 startUnionView;
-} TrainerCardSysWork;
+} TrainerCardSystemWork;
 
-static BOOL TrainerCardSys_InitView(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL TrainerCardSys_Main(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL TrainerCardSys_ExitView(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL TrainerCardSys_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL TrainerCardSys_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL TrainerCardSystem_InitView(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL TrainerCardSystem_Main(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL TrainerCardSystem_ExitView(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL TrainerCardSystem_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL TrainerCardSystem_Exit(GameProc *proc, u32 *state, void *param, void *work);
 
 // The order of the declarations gives the order of the tables, which MWCC sorts by size
 const GameProcFunctions TRCARD_SYS_PROC_FUNCTIONS = {
-    TrainerCardSys_Init,
-    TrainerCardSys_Main,
-    TrainerCardSys_Exit,
+    TrainerCardSystem_Init,
+    TrainerCardSystem_Main,
+    TrainerCardSystem_Exit,
 };
 
 const GameProcFunctions TRCARD_SYS_VIEW_PROC_FUNCTIONS = {
-    TrainerCardSys_InitView,
-    TrainerCardSys_Main,
-    TrainerCardSys_ExitView,
+    TrainerCardSystem_InitView,
+    TrainerCardSystem_Main,
+    TrainerCardSystem_ExitView,
 };
 
-static const GameProcFunctions TRCARD_SCREEN_PROC_FUNCTIONS = {
+static const GameProcFunctions TRAINER_CARD_SCREEN_PROC_FUNCTIONS = {
     TrainerCard_Init,
     TrainerCard_Main,
     TrainerCard_Exit,
 };
 
 // The records that each sum on the card adds up, ending at 0
-static const u16 TRCARD_RECORD_SUMS[9][7] = {
+static const u16 TRAINER_CARD_RECORD_SUMS[9][7] = {
     { 0xc, 0xd, 0x10, 0x11, 0x24, 0x25, 0x5a },
     { 0xd, 0x11, 0x25 },
     { 0xe, 0x12, 0x26 },
@@ -111,19 +111,19 @@ static const u16 TRCARD_RECORD_SUMS[9][7] = {
     { 0x72, 0x74 },
 };
 
-static u32 TrainerCardSys_SeqStart(TrainerCardSysWork *wk, TrainerCardParam *param);
-static u32 TrainerCardSys_SeqCard(TrainerCardSysWork *wk);
-static u32 TrainerCardSys_SeqCardWait(TrainerCardSysWork *wk);
-static u32 TrainerCardSys_SeqGreeting(TrainerCardSysWork *wk);
-static u32 TrainerCardSys_SeqGreetingWait(TrainerCardSysWork *wk);
-static u32 TrainerCardSys_SeqOther(TrainerCardSysWork *wk);
-static u32 TrainerCardSys_SeqOtherWait(TrainerCardSysWork *wk);
-static u32 TrainerCardSys_SeqMedal(TrainerCardSysWork *wk);
-static u32 TrainerCardSys_SeqMedalWait(TrainerCardSysWork *wk);
+static u32 TrainerCardSystem_SequenceStart(TrainerCardSystemWork *wk, TrainerCardParam *param);
+static u32 TrainerCardSystem_SequenceCard(TrainerCardSystemWork *wk);
+static u32 TrainerCardSystem_SequenceCardWait(TrainerCardSystemWork *wk);
+static u32 TrainerCardSystem_SequenceGreeting(TrainerCardSystemWork *wk);
+static u32 TrainerCardSystem_SequenceGreetingWait(TrainerCardSystemWork *wk);
+static u32 TrainerCardSystem_SequenceOther(TrainerCardSystemWork *wk);
+static u32 TrainerCardSystem_SequenceOtherWait(TrainerCardSystemWork *wk);
+static u32 TrainerCardSystem_SequenceMedal(TrainerCardSystemWork *wk);
+static u32 TrainerCardSystem_SequenceMedalWait(TrainerCardSystemWork *wk);
 static u32 TrainerCardData_SumRecords(GameRecords *records, u32 row, u32 max);
 
 // Runs the screen's proc manager, and frees it when the screen has ended
-static BOOL TrainerCardSys_UpdateProcMgr(GameProcManager **procMgr) {
+static BOOL TrainerCardSystem_UpdateProcManager(GameProcManager **procMgr) {
     if (*procMgr != NULL && GFL_ProcMgrUpdate(*procMgr) == FALSE) {
         FreeGameProcManager(*procMgr);
         *procMgr = NULL;
@@ -132,13 +132,13 @@ static BOOL TrainerCardSys_UpdateProcMgr(GameProcManager **procMgr) {
     return FALSE;
 }
 
-static BOOL TrainerCardSys_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL TrainerCardSystem_Init(GameProc *proc, u32 *state, void *param, void *work) {
     TrainerCardParam *cardParam = param;
-    TrainerCardSysWork *wk;
+    TrainerCardSystemWork *wk;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_TRAINER_CARD, 0x29000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(TrainerCardSysWork), HEAPID_TRAINER_CARD);
-    MI_CpuFill8(wk, 0, sizeof(TrainerCardSysWork));
+    wk = GFL_ProcInitSubsystem(proc, sizeof(TrainerCardSystemWork), HEAPID_TRAINER_CARD);
+    MI_CpuFill8(wk, 0, sizeof(TrainerCardSystemWork));
     wk->heapId = HEAPID_TRAINER_CARD;
     wk->param = GFL_HeapAllocate(wk->heapId, sizeof(TrainerCardParam), TRUE, "trcard_sys.c", 178);
     *wk->param = *cardParam;
@@ -150,56 +150,56 @@ static BOOL TrainerCardSys_Init(GameProc *proc, u32 *state, void *param, void *w
     return TRUE;
 }
 
-static BOOL TrainerCardSys_InitView(GameProc *proc, u32 *state, void *param, void *work) {
-    TrainerCardSysWork *wk;
+static BOOL TrainerCardSystem_InitView(GameProc *proc, u32 *state, void *param, void *work) {
+    TrainerCardSystemWork *wk;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_TRAINER_CARD, 0x29000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(TrainerCardSysWork), HEAPID_TRAINER_CARD);
-    MI_CpuFill8(wk, 0, sizeof(TrainerCardSysWork));
+    wk = GFL_ProcInitSubsystem(proc, sizeof(TrainerCardSystemWork), HEAPID_TRAINER_CARD);
+    MI_CpuFill8(wk, 0, sizeof(TrainerCardSystemWork));
     wk->heapId = HEAPID_TRAINER_CARD;
     wk->param = param;
     return TRUE;
 }
 
-static BOOL TrainerCardSys_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL TrainerCardSystem_Main(GameProc *proc, u32 *state, void *param, void *work) {
     switch (*state) {
-    case TRCARD_SEQ_START:
-        *state = TrainerCardSys_SeqStart(work, param);
+    case TRAINER_CARD_SEQUENCE_START:
+        *state = TrainerCardSystem_SequenceStart(work, param);
         break;
-    case TRCARD_SEQ_CARD:
-        *state = TrainerCardSys_SeqCard(work);
+    case TRAINER_CARD_SEQUENCE_CARD:
+        *state = TrainerCardSystem_SequenceCard(work);
         break;
-    case TRCARD_SEQ_CARD_WAIT:
-        *state = TrainerCardSys_SeqCardWait(work);
+    case TRAINER_CARD_SEQUENCE_CARD_WAIT:
+        *state = TrainerCardSystem_SequenceCardWait(work);
         break;
-    case TRCARD_SEQ_GREETING:
-        *state = TrainerCardSys_SeqGreeting(work);
+    case TRAINER_CARD_SEQUENCE_GREETING:
+        *state = TrainerCardSystem_SequenceGreeting(work);
         break;
-    case TRCARD_SEQ_GREETING_WAIT:
-        *state = TrainerCardSys_SeqGreetingWait(work);
+    case TRAINER_CARD_SEQUENCE_GREETING_WAIT:
+        *state = TrainerCardSystem_SequenceGreetingWait(work);
         break;
-    case TRCARD_SEQ_OTHER:
-        *state = TrainerCardSys_SeqOther(work);
+    case TRAINER_CARD_SEQUENCE_OTHER:
+        *state = TrainerCardSystem_SequenceOther(work);
         break;
-    case TRCARD_SEQ_OTHER_WAIT:
-        *state = TrainerCardSys_SeqOtherWait(work);
+    case TRAINER_CARD_SEQUENCE_OTHER_WAIT:
+        *state = TrainerCardSystem_SequenceOtherWait(work);
         break;
-    case TRCARD_SEQ_MEDAL:
-        *state = TrainerCardSys_SeqMedal(work);
+    case TRAINER_CARD_SEQUENCE_MEDAL:
+        *state = TrainerCardSystem_SequenceMedal(work);
         break;
-    case TRCARD_SEQ_MEDAL_WAIT:
-        *state = TrainerCardSys_SeqMedalWait(work);
+    case TRAINER_CARD_SEQUENCE_MEDAL_WAIT:
+        *state = TrainerCardSystem_SequenceMedalWait(work);
         break;
-    case TRCARD_SEQ_END:
+    case TRAINER_CARD_SEQUENCE_END:
     default:
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL TrainerCardSys_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL TrainerCardSystem_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     TrainerCardParam *cardParam = param;
-    TrainerCardSysWork *wk = work;
+    TrainerCardSystemWork *wk = work;
 
     if (cardParam->canEdit) {
         u32 value = PlayerInfo_GetUnionView(GetGameDataPlayerInfo(cardParam->gameData));
@@ -216,8 +216,8 @@ static BOOL TrainerCardSys_Exit(GameProc *proc, u32 *state, void *param, void *w
     return TRUE;
 }
 
-static BOOL TrainerCardSys_ExitView(GameProc *proc, u32 *state, void *param, void *work) {
-    TrainerCardSysWork *wk = work;
+static BOOL TrainerCardSystem_ExitView(GameProc *proc, u32 *state, void *param, void *work) {
+    TrainerCardSystemWork *wk = work;
 
     GFL_HeapFree(wk->param);
     GFL_ProcReleaseSubsystem(proc);
@@ -225,58 +225,58 @@ static BOOL TrainerCardSys_ExitView(GameProc *proc, u32 *state, void *param, voi
     return TRUE;
 }
 
-static u32 TrainerCardSys_SeqStart(TrainerCardSysWork *wk, TrainerCardParam *param) {
+static u32 TrainerCardSystem_SequenceStart(TrainerCardSystemWork *wk, TrainerCardParam *param) {
     switch (param->appParam) {
-    case TRCARD_START_DEFAULT:
+    case TRAINER_CARD_START_DEFAULT:
         break;
     case TRCARD_START_FRONT:
-        return TRCARD_SEQ_CARD;
+        return TRAINER_CARD_SEQUENCE_CARD;
     case TRCARD_START_BACK:
-        return TRCARD_SEQ_CARD;
+        return TRAINER_CARD_SEQUENCE_CARD;
     case TRCARD_START_BADGES:
-        return TRCARD_SEQ_OTHER;
+        return TRAINER_CARD_SEQUENCE_OTHER;
     }
-    return TRCARD_SEQ_CARD;
+    return TRAINER_CARD_SEQUENCE_CARD;
 }
 
-static u32 TrainerCardSys_SeqCard(TrainerCardSysWork *wk) {
+static u32 TrainerCardSystem_SequenceCard(TrainerCardSystemWork *wk) {
     if (wk->procMgr == NULL) {
         wk->procMgr = CreateGameProcManager(wk->heapId);
     }
-    QueueGameProc(wk->procMgr, OVERLAY_NONE, &TRCARD_SCREEN_PROC_FUNCTIONS, wk->param);
-    return TRCARD_SEQ_CARD_WAIT;
+    QueueGameProc(wk->procMgr, OVERLAY_NONE, &TRAINER_CARD_SCREEN_PROC_FUNCTIONS, wk->param);
+    return TRAINER_CARD_SEQUENCE_CARD_WAIT;
 }
 
-static u32 TrainerCardSys_SeqCardWait(TrainerCardSysWork *wk) {
-    if (!TrainerCardSys_UpdateProcMgr(&wk->procMgr)) {
-        return TRCARD_SEQ_CARD_WAIT;
+static u32 TrainerCardSystem_SequenceCardWait(TrainerCardSystemWork *wk) {
+    if (!TrainerCardSystem_UpdateProcManager(&wk->procMgr)) {
+        return TRAINER_CARD_SEQUENCE_CARD_WAIT;
     }
-    if (wk->param->next == TRCARD_NEXT_GREETING) {
-        return TRCARD_SEQ_GREETING;
+    if (wk->param->next == TRAINER_CARD_NEXT_GREETING) {
+        return TRAINER_CARD_SEQUENCE_GREETING;
     }
-    if (wk->param->next == TRCARD_NEXT_BADGES) {
-        return TRCARD_SEQ_OTHER;
+    if (wk->param->next == TRAINER_CARD_NEXT_BADGES) {
+        return TRAINER_CARD_SEQUENCE_OTHER;
     }
-    if (wk->param->next == TRCARD_NEXT_MEDALS) {
-        return TRCARD_SEQ_MEDAL;
+    if (wk->param->next == TRAINER_CARD_NEXT_MEDALS) {
+        return TRAINER_CARD_SEQUENCE_MEDAL;
     }
-    return TRCARD_SEQ_END;
+    return TRAINER_CARD_SEQUENCE_END;
 }
 
-static u32 TrainerCardSys_SeqGreeting(TrainerCardSysWork *wk) {
+static u32 TrainerCardSystem_SequenceGreeting(TrainerCardSystemWork *wk) {
     if (wk->procMgr == NULL) {
         wk->procMgr = CreateGameProcManager(wk->heapId);
     }
     wk->greeting.save = GameData_GetSaveControl(wk->param->gameData);
     QueueGameProc(wk->procMgr, OVERLAY_ID(185), &PMS_SELECT_PROC_FUNCTIONS, &wk->greeting);
-    return TRCARD_SEQ_GREETING_WAIT;
+    return TRAINER_CARD_SEQUENCE_GREETING_WAIT;
 }
 
-static u32 TrainerCardSys_SeqGreetingWait(TrainerCardSysWork *wk) {
+static u32 TrainerCardSystem_SequenceGreetingWait(TrainerCardSystemWork *wk) {
     CGearSave *cgear;
 
-    if (!TrainerCardSys_UpdateProcMgr(&wk->procMgr)) {
-        return TRCARD_SEQ_GREETING_WAIT;
+    if (!TrainerCardSystem_UpdateProcManager(&wk->procMgr)) {
+        return TRAINER_CARD_SEQUENCE_GREETING_WAIT;
     }
     if (wk->greeting.result != NULL) {
         cgear = getCGearDataBlkAddress(GameData_GetSaveControl(wk->param->gameData));
@@ -284,26 +284,26 @@ static u32 TrainerCardSys_SeqGreetingWait(TrainerCardSysWork *wk) {
         CGearPhrases_Set(cgear, 0, wk->greeting.result);
         GameBeaconSys_SetCGearRecord(wk->greeting.result);
     }
-    return TRCARD_SEQ_CARD;
+    return TRAINER_CARD_SEQUENCE_CARD;
 }
 
-static u32 TrainerCardSys_SeqOther(TrainerCardSysWork *wk) {
+static u32 TrainerCardSystem_SequenceOther(TrainerCardSystemWork *wk) {
     if (wk->procMgr == NULL) {
         wk->procMgr = CreateGameProcManager(wk->heapId);
     }
     wk->greeting.save = GameData_GetSaveControl(wk->param->gameData);
     QueueGameProc(wk->procMgr, OVERLAY_ID(185), &BADGE_VIEW_PROC_FUNCTIONS, wk->param);
-    return TRCARD_SEQ_OTHER_WAIT;
+    return TRAINER_CARD_SEQUENCE_OTHER_WAIT;
 }
 
-static u32 TrainerCardSys_SeqOtherWait(TrainerCardSysWork *wk) {
-    if (!TrainerCardSys_UpdateProcMgr(&wk->procMgr)) {
-        return TRCARD_SEQ_OTHER_WAIT;
+static u32 TrainerCardSystem_SequenceOtherWait(TrainerCardSystemWork *wk) {
+    if (!TrainerCardSystem_UpdateProcManager(&wk->procMgr)) {
+        return TRAINER_CARD_SEQUENCE_OTHER_WAIT;
     }
-    if (wk->param->next == TRCARD_NEXT_CARD) {
-        return TRCARD_SEQ_CARD;
+    if (wk->param->next == TRAINER_CARD_NEXT_CARD) {
+        return TRAINER_CARD_SEQUENCE_CARD;
     }
-    return TRCARD_SEQ_END;
+    return TRAINER_CARD_SEQUENCE_END;
 }
 
 void TrainerCardData_FillExtras(TrainerCardData *data, GameData *gameData, HeapID heapId) {
@@ -362,7 +362,7 @@ void TrainerCardData_FillExtras(TrainerCardData *data, GameData *gameData, HeapI
     }
 }
 
-static u32 TrainerCardSys_SeqMedal(TrainerCardSysWork *wk) {
+static u32 TrainerCardSystem_SequenceMedal(TrainerCardSystemWork *wk) {
     // Read but unused
     MedalBox *box = SaveControl_GetMedalBox(GameData_GetSaveControl(wk->param->gameData));
 
@@ -380,19 +380,19 @@ static u32 TrainerCardSys_SeqMedal(TrainerCardSysWork *wk) {
     wk->medal.month = wk->param->data->medalMonth;
     wk->medal.day = wk->param->data->medalDay;
     QueueGameProc(wk->procMgr, OVERLAY_ID(187), &MedalInfo_ProcFunctions, &wk->medal);
-    return TRCARD_SEQ_MEDAL_WAIT;
+    return TRAINER_CARD_SEQUENCE_MEDAL_WAIT;
 }
 
-static u32 TrainerCardSys_SeqMedalWait(TrainerCardSysWork *wk) {
-    if (!TrainerCardSys_UpdateProcMgr(&wk->procMgr)) {
-        return TRCARD_SEQ_MEDAL_WAIT;
+static u32 TrainerCardSystem_SequenceMedalWait(TrainerCardSystemWork *wk) {
+    if (!TrainerCardSystem_UpdateProcManager(&wk->procMgr)) {
+        return TRAINER_CARD_SEQUENCE_MEDAL_WAIT;
     }
     GFL_StrBufFree(wk->medal.name);
     if (wk->medal.result == 1) {
         wk->param->result = 1;
-        return TRCARD_SEQ_END;
+        return TRAINER_CARD_SEQUENCE_END;
     }
-    return TRCARD_SEQ_CARD;
+    return TRAINER_CARD_SEQUENCE_CARD;
 }
 
 // Adds up a row of the records, up to max
@@ -401,10 +401,10 @@ static u32 TrainerCardData_SumRecords(GameRecords *records, u32 row, u32 max) {
     int i;
 
     for (i = 0; i < 7; i++) {
-        if (TRCARD_RECORD_SUMS[row][i] == 0) {
+        if (TRAINER_CARD_RECORD_SUMS[row][i] == 0) {
             break;
         }
-        sum += RecordGet(records, TRCARD_RECORD_SUMS[row][i]);
+        sum += RecordGet(records, TRAINER_CARD_RECORD_SUMS[row][i]);
         if (sum > max) {
             sum = max;
         }
@@ -513,7 +513,7 @@ void TrainerCardData_Fill(TrainerCardData *data, GameData *gameData, BOOL isSnap
         data->showMusicals = TRUE;
     }
     if (RecordGet(records, 0x78) != 0) {
-        data->showPalPark = TRUE;
+        data->showPalettePark = TRUE;
     }
     if (RecordGet(records, 0x79) != 0) {
         data->showBattleTest = TRUE;
@@ -535,7 +535,7 @@ TrainerCardParam *TrainerCardParam_Create(GameData *gameData, HeapID heapId, BOO
     MI_CpuFill8(param, 0, sizeof(TrainerCardParam));
     param->shownData = NULL;
     param->gameData = gameData;
-    param->next = TRCARD_NEXT_END;
+    param->next = TRAINER_CARD_NEXT_END;
     param->canEdit = canEdit;
     return param;
 }
@@ -546,7 +546,7 @@ TrainerCardParam *TrainerCardParam_CreateView(GameData *gameData, TrainerCardDat
     param->data = data;
     param->shownData = data;
     param->gameData = gameData;
-    param->next = TRCARD_NEXT_END;
+    param->next = TRAINER_CARD_NEXT_END;
     data->canEdit = FALSE;
     param->shownData->isOtherCard = TRUE;
     return param;
@@ -557,7 +557,7 @@ u32 TrainerCard_CountStars(GameData *gameData) {
     u32 stars = 0;
     SaveControl *save = GameData_GetSaveControl(gameData);
     // Read but unused
-    BSubwayScoreData *bsubway = GameData_GetBSubwayScoreData(gameData);
+    BSubwayScoreData *battleSubway = GameData_GetBSubwayScoreData(gameData);
     MusicalSave *musical = getMusicalInfoBlkAddress(gameData);
     PassPowerLevel *levels = GameData_GetMyPassPowerLevels(gameData);
     PokewoodSave *pokewood = PokewoodSave_Get(gameData);

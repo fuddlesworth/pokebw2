@@ -18,7 +18,7 @@
 #include "wifi/device/device_dwc_wrapper.h"
 #include "wifi/device/device_nhttp_wrapper.h"
 
-// Phases of KeySystemNet_SeqConnect.
+// Phases of KeySystemNet_SequenceConnect.
 enum {
     KEY_NET_CONNECT_STEP_INIT = 0,
     KEY_NET_CONNECT_STEP_WAIT_NET_INIT = 1,
@@ -29,7 +29,7 @@ enum {
     KEY_NET_CONNECT_STEP_WAIT_SHUTDOWN = 6,
 };
 
-// Phases of KeySystemNet_SeqDisconnect.
+// Phases of KeySystemNet_SequenceDisconnect.
 enum {
     KEY_NET_DISCONNECT_STEP_START = 0,
     KEY_NET_DISCONNECT_STEP_WAIT_SYNC = 1,
@@ -38,7 +38,7 @@ enum {
     KEY_NET_DISCONNECT_STEP_IDLE = 4,
 };
 
-// Phases of KeySystemNet_SeqSend.
+// Phases of KeySystemNet_SequenceSend.
 enum {
     KEY_NET_SEND_STEP_START_SYNC = 0,
     KEY_NET_SEND_STEP_WAIT_START_SYNC = 1,
@@ -49,14 +49,14 @@ enum {
     KEY_NET_SEND_STEP_CONNECTED = 6,
 };
 
-// Phases of KeySystemNet_SeqCancel.
+// Phases of KeySystemNet_SequenceCancel.
 enum {
     KEY_NET_CANCEL_STEP_EXIT_IF_INITIALIZED = 0,
     KEY_NET_CANCEL_STEP_WAIT_SHUTDOWN = 1,
     KEY_NET_CANCEL_STEP_IDLE = 2,
 };
 
-// Phases of KeySystemNet_SeqSync.
+// Phases of KeySystemNet_SequenceSync.
 enum {
     KEY_NET_SYNC_STEP_SEND = 0,
     KEY_NET_SYNC_STEP_WAIT_SYNC = 1,
@@ -64,7 +64,7 @@ enum {
     KEY_NET_SYNC_STEP_CONNECTED = 3,
 };
 
-// Phases of KeySystemNet_SeqOv181Start.
+// Phases of KeySystemNet_SequenceOv181Start.
 enum {
     KEY_NET_DISTRIBUTE_STEP_SET_GAME_INFO = 0,
     KEY_NET_DISTRIBUTE_STEP_DISTRIBUTE = 1,
@@ -73,14 +73,14 @@ enum {
     KEY_NET_DISTRIBUTE_STEP_IDLE = 4,
 };
 
-// Phases of KeySystemNet_SeqOv181End.
+// Phases of KeySystemNet_SequenceOv181End.
 enum {
     KEY_NET_RECEIVE_STEP_CONNECT = 0,
     KEY_NET_RECEIVE_STEP_WAIT_CONNECTION = 1,
     KEY_NET_RECEIVE_STEP_TAKE_DATA = 2,
 };
 
-// Phases of KeySystemNet_SeqWifiPost.
+// Phases of KeySystemNet_SequenceWifiPost.
 enum {
     KEY_NET_WIFI_SAVE_STEP_SEND = 0,
     KEY_NET_WIFI_SAVE_STEP_START = 1,
@@ -88,7 +88,7 @@ enum {
     KEY_NET_WIFI_SAVE_STEP_CLEANUP = 3,
 };
 
-// Phases of KeySystemNet_SeqWifiGet.
+// Phases of KeySystemNet_SequenceWifiGet.
 enum {
     KEY_NET_WIFI_STATUS_STEP_SEND = 0,
     KEY_NET_WIFI_STATUS_STEP_START = 1,
@@ -118,7 +118,7 @@ struct KeySystemNet {
     u8 received[NET_BUFFER_SIZE];
     KeySystemNetRequest request;
     BOOL hasReceived;
-    KeySystemSeq *seq;
+    KeySystemSequence *seq;
     u32 count;
     u32 timer;
     NHttpRap *http;
@@ -132,17 +132,17 @@ struct KeySystemNet {
     void *errorCallbackWork;
 };
 
-static void KeySystemNet_SeqIdle(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqConnect(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqDisconnect(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqConnected(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqSend(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqCancel(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqSync(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqOv181Start(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqOv181End(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqWifiPost(KeySystemSeq *seq, int *state, void *work);
-static void KeySystemNet_SeqWifiGet(KeySystemSeq *seq, int *state, void *work);
+static void KeySystemNet_SequenceIdle(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceConnect(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceDisconnect(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceConnected(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceSend(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceCancel(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceSync(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceOv181Start(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceOv181End(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceWifiPost(KeySystemSequence *seq, int *state, void *work);
+static void KeySystemNet_SequenceWifiGet(KeySystemSequence *seq, int *state, void *work);
 static void *KeySystemNet_GetBeacon(void *work);
 static int KeySystemNet_GetBeaconSize(void *work);
 static BOOL KeySystemNet_CheckBeacon(u32 gameId, u32 value);
@@ -228,18 +228,18 @@ KeySystemNet *KeySystemNet_Create(GameData **gameData, HeapID heapId) {
 
     net->gameData = *gameData;
     net->heapId = heapId;
-    net->seq = KeySystemSeq_Create(1, net, KeySystemNet_SeqIdle, heapId);
+    net->seq = KeySystemSequence_Create(1, net, KeySystemNet_SequenceIdle, heapId);
     return net;
 }
 
 void KeySystemNet_Free(KeySystemNet *net) {
     KeySystemNet_Stop(net);
-    KeySystemSeq_Free(net->seq);
+    KeySystemSequence_Free(net->seq);
     GFL_HeapFree(net);
 }
 
 void KeySystemNet_Update(KeySystemNet *net) {
-    KeySystemSeq_Run(net->seq);
+    KeySystemSequence_Run(net->seq);
     if (net->mode == KEY_SYSTEM_NET_MODE_OV181 && net->ov181Work != NULL) {
         MBDataConv_Update(net->ov181Work);
     }
@@ -265,7 +265,7 @@ void KeySystemNet_SetMode(KeySystemNet *net, u32 mode) {
 }
 
 void KeySystemNet_Request(KeySystemNet *net, u32 request, const void *params) {
-    KeySystemSeqFunc func;
+    KeySystemSequenceFunction func;
 
     KeySystemNet_CanRequest(net, request);
     if (params != NULL) {
@@ -274,70 +274,70 @@ void KeySystemNet_Request(KeySystemNet *net, u32 request, const void *params) {
     }
     switch (request) {
     case KEY_SYSTEM_NET_REQUEST_CONNECT:
-        func = KeySystemNet_SeqConnect;
+        func = KeySystemNet_SequenceConnect;
         break;
     case KEY_SYSTEM_NET_REQUEST_DISCONNECT:
-        func = KeySystemNet_SeqDisconnect;
+        func = KeySystemNet_SequenceDisconnect;
         break;
     case KEY_SYSTEM_NET_REQUEST_CANCEL:
         net->cancel = TRUE;
         return;
     case KEY_SYSTEM_NET_REQUEST_SEND:
-        func = KeySystemNet_SeqSend;
+        func = KeySystemNet_SequenceSend;
         break;
     case KEY_SYSTEM_NET_REQUEST_SYNC:
-        func = KeySystemNet_SeqSync;
+        func = KeySystemNet_SequenceSync;
         break;
     case KEY_SYSTEM_NET_REQUEST_OV181_START:
-        func = KeySystemNet_SeqOv181Start;
+        func = KeySystemNet_SequenceOv181Start;
         break;
     case KEY_SYSTEM_NET_REQUEST_OV181_END:
-        func = KeySystemNet_SeqOv181End;
+        func = KeySystemNet_SequenceOv181End;
         break;
     case KEY_SYSTEM_NET_REQUEST_WIFI_POST:
-        func = KeySystemNet_SeqWifiPost;
+        func = KeySystemNet_SequenceWifiPost;
         break;
     case KEY_SYSTEM_NET_REQUEST_WIFI_GET:
-        func = KeySystemNet_SeqWifiGet;
+        func = KeySystemNet_SequenceWifiGet;
         break;
     default:
         return;
     }
-    KeySystemSeq_Set(net->seq, func);
+    KeySystemSequence_Set(net->seq, func);
 }
 
 u32 KeySystemNet_GetState(KeySystemNet *net) {
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqIdle)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceIdle)) {
         return KEY_SYSTEM_NET_STATE_IDLE;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqConnect)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceConnect)) {
         return KEY_SYSTEM_NET_STATE_CONNECTING;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqDisconnect)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceDisconnect)) {
         return KEY_SYSTEM_NET_STATE_DISCONNECTING;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqConnected)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceConnected)) {
         return KEY_SYSTEM_NET_STATE_CONNECTED;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqSend)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceSend)) {
         return KEY_SYSTEM_NET_STATE_SENDING;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqSync)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceSync)) {
         return KEY_SYSTEM_NET_STATE_SYNCING;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqCancel)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceCancel)) {
         return KEY_SYSTEM_NET_STATE_CANCELING;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqOv181Start)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceOv181Start)) {
         return KEY_SYSTEM_NET_STATE_OV181;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqOv181End)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceOv181End)) {
         return KEY_SYSTEM_NET_STATE_OV181_END;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqWifiPost)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceWifiPost)) {
         return KEY_SYSTEM_NET_STATE_WIFI_POST;
     }
-    if (KeySystemSeq_IsCurrent(net->seq, KeySystemNet_SeqWifiGet)) {
+    if (KeySystemSequence_IsCurrent(net->seq, KeySystemNet_SequenceWifiGet)) {
         return KEY_SYSTEM_NET_STATE_WIFI_GET;
     }
     return KEY_SYSTEM_NET_STATE_IDLE;
@@ -411,14 +411,14 @@ void KeySystemNet_Reset(KeySystemNet *net) {
         GFL_NetIwFree();
         GFL_NetErrShutdown();
         GFL_NetErrClear();
-        KeySystemSeq_Set(net->seq, KeySystemNet_SeqIdle);
+        KeySystemSequence_Set(net->seq, KeySystemNet_SequenceIdle);
         break;
     case KEY_SYSTEM_NET_MODE_WIFI:
         GFL_NetErrShutdown();
         GFL_NetErrClear();
         NetState_ClearWifiError();
         DWC_ClearError();
-        KeySystemSeq_Set(net->seq, KeySystemNet_SeqIdle);
+        KeySystemSequence_Set(net->seq, KeySystemNet_SequenceIdle);
         break;
     }
     net->error = FALSE;
@@ -439,10 +439,10 @@ void KeySystemNet_SetErrorCallback(KeySystemNet *net, void (*callback)(void *wor
     net->errorCallbackWork = work;
 }
 
-static void KeySystemNet_SeqIdle(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceIdle(KeySystemSequence *seq, int *state, void *work) {
 }
 
-static void KeySystemNet_SeqConnect(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceConnect(KeySystemSequence *seq, int *state, void *work) {
     KeySystemNet *net = work;
 
     KeySystemNet_GetRequest(net);
@@ -456,7 +456,7 @@ static void KeySystemNet_SeqConnect(KeySystemSeq *seq, int *state, void *work) {
         break;
     case KEY_NET_CONNECT_STEP_WAIT_NET_INIT:
         if (net->cancel) {
-            KeySystemSeq_Set(seq, KeySystemNet_SeqCancel);
+            KeySystemSequence_Set(seq, KeySystemNet_SequenceCancel);
             return;
         }
         if (GFL_NetIsInitialized()) {
@@ -467,7 +467,7 @@ static void KeySystemNet_SeqConnect(KeySystemSeq *seq, int *state, void *work) {
         break;
     case KEY_NET_CONNECT_STEP_WAIT_CONNECTION:
         if (net->cancel) {
-            KeySystemSeq_Set(seq, KeySystemNet_SeqCancel);
+            KeySystemSequence_Set(seq, KeySystemNet_SequenceCancel);
             return;
         }
         if (net->timer++ >= NET_TIMEOUT) {
@@ -497,17 +497,17 @@ static void KeySystemNet_SeqConnect(KeySystemSeq *seq, int *state, void *work) {
         }
         break;
     case KEY_NET_CONNECT_STEP_CONNECTED:
-        KeySystemSeq_Set(seq, KeySystemNet_SeqConnected);
+        KeySystemSequence_Set(seq, KeySystemNet_SequenceConnected);
         break;
     case KEY_NET_CONNECT_STEP_WAIT_SHUTDOWN:
         if (GFL_NetIsEnded()) {
-            KeySystemSeq_Set(seq, KeySystemNet_SeqIdle);
+            KeySystemSequence_Set(seq, KeySystemNet_SequenceIdle);
         }
         break;
     }
 }
 
-static void KeySystemNet_SeqDisconnect(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceDisconnect(KeySystemSequence *seq, int *state, void *work) {
     switch (*state) {
     case KEY_NET_DISCONNECT_STEP_START:
         if (GFL_NetGetNegotiatedCount() > 0) {
@@ -536,15 +536,15 @@ static void KeySystemNet_SeqDisconnect(KeySystemSeq *seq, int *state, void *work
         }
         break;
     case KEY_NET_DISCONNECT_STEP_IDLE:
-        KeySystemSeq_Set(seq, KeySystemNet_SeqIdle);
+        KeySystemSequence_Set(seq, KeySystemNet_SequenceIdle);
         break;
     }
 }
 
-static void KeySystemNet_SeqConnected(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceConnected(KeySystemSequence *seq, int *state, void *work) {
 }
 
-static void KeySystemNet_SeqSend(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceSend(KeySystemSequence *seq, int *state, void *work) {
     KeySystemNet *net = work;
     KeySystemNetRequest *request = KeySystemNet_GetRequest(net);
 
@@ -579,12 +579,12 @@ static void KeySystemNet_SeqSend(KeySystemSeq *seq, int *state, void *work) {
         }
         break;
     case KEY_NET_SEND_STEP_CONNECTED:
-        KeySystemSeq_Set(seq, KeySystemNet_SeqConnected);
+        KeySystemSequence_Set(seq, KeySystemNet_SequenceConnected);
         break;
     }
 }
 
-static void KeySystemNet_SeqCancel(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceCancel(KeySystemSequence *seq, int *state, void *work) {
     switch (*state) {
     case KEY_NET_CANCEL_STEP_EXIT_IF_INITIALIZED:
         if (GFL_NetIsInitialized()) {
@@ -600,12 +600,12 @@ static void KeySystemNet_SeqCancel(KeySystemSeq *seq, int *state, void *work) {
         }
         break;
     case KEY_NET_CANCEL_STEP_IDLE:
-        KeySystemSeq_Set(seq, KeySystemNet_SeqIdle);
+        KeySystemSequence_Set(seq, KeySystemNet_SequenceIdle);
         break;
     }
 }
 
-static void KeySystemNet_SeqSync(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceSync(KeySystemSequence *seq, int *state, void *work) {
     KeySystemNet *net = work;
 
     switch (*state) {
@@ -623,12 +623,12 @@ static void KeySystemNet_SeqSync(KeySystemSeq *seq, int *state, void *work) {
         (*state)++;
         break;
     case KEY_NET_SYNC_STEP_CONNECTED:
-        KeySystemSeq_Set(seq, KeySystemNet_SeqConnected);
+        KeySystemSequence_Set(seq, KeySystemNet_SequenceConnected);
         break;
     }
 }
 
-static void KeySystemNet_SeqOv181Start(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceOv181Start(KeySystemSequence *seq, int *state, void *work) {
     KeySystemNet *net = work;
     KeySystemNetRequest *request = KeySystemNet_GetRequest(net);
 
@@ -658,12 +658,12 @@ static void KeySystemNet_SeqOv181Start(KeySystemSeq *seq, int *state, void *work
         }
         break;
     case KEY_NET_DISTRIBUTE_STEP_IDLE:
-        KeySystemSeq_Set(seq, KeySystemNet_SeqIdle);
+        KeySystemSequence_Set(seq, KeySystemNet_SequenceIdle);
         break;
     }
 }
 
-static void KeySystemNet_SeqOv181End(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceOv181End(KeySystemSequence *seq, int *state, void *work) {
     KeySystemNet *net = work;
     KeySystemNetRequest *request = KeySystemNet_GetRequest(net);
 
@@ -682,12 +682,12 @@ static void KeySystemNet_SeqOv181End(KeySystemSeq *seq, int *state, void *work) 
         request->ov181End.done = TRUE;
         request->ov181End.result = MBDataConv_GetResult(net->ov181Work);
         request->ov181End.data = MBDataConv_GetReceivedData(net->ov181Work);
-        KeySystemSeq_Set(seq, KeySystemNet_SeqIdle);
+        KeySystemSequence_Set(seq, KeySystemNet_SequenceIdle);
         break;
     }
 }
 
-static void KeySystemNet_SeqWifiPost(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceWifiPost(KeySystemSequence *seq, int *state, void *work) {
     KeySystemNet *net = work;
     KeySystemNetRequest *request = KeySystemNet_GetRequest(net);
     int status;
@@ -782,12 +782,12 @@ static void KeySystemNet_SeqWifiPost(KeySystemSeq *seq, int *state, void *work) 
             NHttpRap_Destroy(net->http);
             net->http = NULL;
         }
-        KeySystemSeq_Set(seq, KeySystemNet_SeqIdle);
+        KeySystemSequence_Set(seq, KeySystemNet_SequenceIdle);
         break;
     }
 }
 
-static void KeySystemNet_SeqWifiGet(KeySystemSeq *seq, int *state, void *work) {
+static void KeySystemNet_SequenceWifiGet(KeySystemSequence *seq, int *state, void *work) {
     KeySystemNet *net = work;
     KeySystemNetRequest *request = KeySystemNet_GetRequest(net);
     int *response;
@@ -855,7 +855,7 @@ static void KeySystemNet_SeqWifiGet(KeySystemSeq *seq, int *state, void *work) {
             NHttpRap_Destroy(net->http);
             net->http = NULL;
         }
-        KeySystemSeq_Set(seq, KeySystemNet_SeqIdle);
+        KeySystemSequence_Set(seq, KeySystemNet_SequenceIdle);
         break;
     }
 }
@@ -879,7 +879,7 @@ static void KeySystemNet_OnConnect(void *work) {
     KeySystemNet *net = work;
 
     if (net->timer < NET_TIMEOUT) {
-        KeySystemSeq_AddState(net->seq, 1);
+        KeySystemSequence_AddState(net->seq, 1);
     }
 }
 

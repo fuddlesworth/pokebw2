@@ -1,5 +1,5 @@
-NoGear_SetFuncCore kind:function(thumb,size=0x4) addr:0x021ea860
-NoGear_SetFunc kind:function(thumb,size=0x8) addr:0x021ea864
+NoGear_SetFunctionCore kind:function(thumb,size=0x4) addr:0x021ea860
+NoGear_SetFunction kind:function(thumb,size=0x8) addr:0x021ea864
 NoGear_LoadGraphics kind:function(thumb,size=0x88) addr:0x021ea86c
 NoGear_SetupBGs kind:function(thumb,size=0x104) addr:0x021ea8f4
 NoGear_Init kind:function(thumb,size=0x24) addr:0x021ea9f8

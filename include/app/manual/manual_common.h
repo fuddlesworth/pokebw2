@@ -24,8 +24,8 @@ typedef struct {
     PrintQueue *titleQueue;
     PrintQueue *queue;
     PrintQueue *touchBarQueue;
-    MsgData *msgSystem;
-    MsgData *msgManual;
+    MsgData *messageSystem;
+    MsgData *messageManual;
     ArcTool *arc;
     ArcTool *imageArc;
     ManualData *data;

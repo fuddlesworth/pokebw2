@@ -8,14 +8,14 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
-typedef struct BtlRecSelGraphic BtlRecSelGraphic;
+typedef struct BattleRecordSelectGraphic BattleRecordSelectGraphic;
 
-BtlRecSelGraphic *BtlRecSelGraphic_Create(u32 layout, HeapID heapId);
-void BtlRecSelGraphic_Free(BtlRecSelGraphic *graphic);
-void BtlRecSelGraphic_Update(BtlRecSelGraphic *graphic);
+BattleRecordSelectGraphic *BattleRecordSelectGraphic_Create(u32 layout, HeapID heapId);
+void BattleRecordSelectGraphic_Free(BattleRecordSelectGraphic *graphic);
+void BattleRecordSelectGraphic_Update(BattleRecordSelectGraphic *graphic);
 // Around the frame's 3D drawing
-void BtlRecSelGraphic_Begin3D(BtlRecSelGraphic *graphic);
-void BtlRecSelGraphic_End3D(BtlRecSelGraphic *graphic);
-CellActorUnit *BtlRecSelGraphic_GetClActUnit(BtlRecSelGraphic *graphic);
+void BattleRecordSelectGraphic_Begin3D(BattleRecordSelectGraphic *graphic);
+void BattleRecordSelectGraphic_End3D(BattleRecordSelectGraphic *graphic);
+CellActorUnit *BattleRecordSelectGraphic_GetCellActorUnit(BattleRecordSelectGraphic *graphic);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_RECORD_SELECT_GRAPHIC_H

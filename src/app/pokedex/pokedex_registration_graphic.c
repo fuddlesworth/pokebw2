@@ -21,11 +21,11 @@ typedef struct {
 
 typedef struct {
     CellActorUnit *unit;
-} PokedexRegistrationClAct;
+} PokedexRegistrationCellActor;
 
 struct PokedexRegistrationGraphic {
     PokedexRegistrationBG bg;
-    PokedexRegistrationClAct cellActor;
+    PokedexRegistrationCellActor cellActor;
     // The 3D system of the template that this is copied from, which this does not use
     u32 unused8;
     TCB *vblankTask;
@@ -43,16 +43,17 @@ static void PokedexRegistrationBG_Init(PokedexRegistrationBG *bg, HeapID heapId)
 static void PokedexRegistrationBG_Free(PokedexRegistrationBG *bg);
 static void PokedexRegistrationBG_Update(PokedexRegistrationBG *bg);
 static void PokedexRegistrationBG_VBlank(PokedexRegistrationBG *bg);
-static void PokedexRegistrationClAct_Init(PokedexRegistrationClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                          HeapID heapId);
-static void PokedexRegistrationClAct_Free(PokedexRegistrationClAct *cellActor);
-static void PokedexRegistrationClAct_Update(PokedexRegistrationClAct *cellActor);
-static void PokedexRegistrationClAct_VBlank(PokedexRegistrationClAct *cellActor);
-static CellActorUnit *PokedexRegistrationClAct_GetUnit(PokedexRegistrationClAct *cellActor);
+static void PokedexRegistrationCellActor_Init(PokedexRegistrationCellActor *cellActor,
+                                              const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void PokedexRegistrationCellActor_Free(PokedexRegistrationCellActor *cellActor);
+static void PokedexRegistrationCellActor_Update(PokedexRegistrationCellActor *cellActor);
+static void PokedexRegistrationCellActor_VBlank(PokedexRegistrationCellActor *cellActor);
+static CellActorUnit *PokedexRegistrationCellActor_GetUnit(PokedexRegistrationCellActor *cellActor);
 
 static const BGSysLCDConfig sPokedexRegistrationLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
                                                               GX_BG0_AS_2D };
-static const ClActSysSetup sPokedexRegistrationClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const ClActSysSetup sPokedexRegistrationCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                  0, 32, 32, 32,  32, 16,  16 };
 
 static const BGSysVRAMConfig sPokedexRegistrationVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -100,14 +101,14 @@ PokedexRegistrationGraphic *PokedexRegistrationGraphic_Create(u32 layout, HeapID
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PokedexRegistrationBG_Init(&graphic->bg, heapId);
-    PokedexRegistrationClAct_Init(&graphic->cellActor, &sPokedexRegistrationVRAMConfig, heapId);
+    PokedexRegistrationCellActor_Init(&graphic->cellActor, &sPokedexRegistrationVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(PokedexRegistrationGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void PokedexRegistrationGraphic_Free(PokedexRegistrationGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    PokedexRegistrationClAct_Free(&graphic->cellActor);
+    PokedexRegistrationCellActor_Free(&graphic->cellActor);
     PokedexRegistrationBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -119,7 +120,7 @@ void PokedexRegistrationGraphic_Free(PokedexRegistrationGraphic *graphic) {
 }
 
 void PokedexRegistrationGraphic_Update(PokedexRegistrationGraphic *graphic) {
-    PokedexRegistrationClAct_Update(&graphic->cellActor);
+    PokedexRegistrationCellActor_Update(&graphic->cellActor);
     PokedexRegistrationBG_Update(&graphic->bg);
 }
 
@@ -129,15 +130,15 @@ void PokedexRegistrationGraphic_Begin3D(PokedexRegistrationGraphic *graphic) {
 void PokedexRegistrationGraphic_End3D(PokedexRegistrationGraphic *graphic) {
 }
 
-CellActorUnit *PokedexRegistrationGraphic_GetClActUnit(PokedexRegistrationGraphic *graphic) {
-    return PokedexRegistrationClAct_GetUnit(&graphic->cellActor);
+CellActorUnit *PokedexRegistrationGraphic_GetCellActorUnit(PokedexRegistrationGraphic *graphic) {
+    return PokedexRegistrationCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void PokedexRegistrationGraphic_VBlank(TCB *tcb, void *data) {
     PokedexRegistrationGraphic *graphic = data;
 
     PokedexRegistrationBG_VBlank(&graphic->bg);
-    PokedexRegistrationClAct_VBlank(&graphic->cellActor);
+    PokedexRegistrationCellActor_VBlank(&graphic->cellActor);
 }
 
 static void PokedexRegistrationBG_Init(PokedexRegistrationBG *bg, HeapID heapId) {
@@ -173,30 +174,30 @@ static void PokedexRegistrationBG_VBlank(PokedexRegistrationBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void PokedexRegistrationClAct_Init(PokedexRegistrationClAct *cellActor, const BGSysVRAMConfig *vramConfig,
-                                          HeapID heapId) {
-    MI_CpuFill8(cellActor, 0, sizeof(PokedexRegistrationClAct));
-    ClActSys_Create(&sPokedexRegistrationClActSetup, vramConfig, heapId);
+static void PokedexRegistrationCellActor_Init(PokedexRegistrationCellActor *cellActor,
+                                              const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(PokedexRegistrationCellActor));
+    ClActSys_Create(&sPokedexRegistrationCellActorSetup, vramConfig, heapId);
     cellActor->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PokedexRegistrationClAct_Free(PokedexRegistrationClAct *cellActor) {
+static void PokedexRegistrationCellActor_Free(PokedexRegistrationCellActor *cellActor) {
     ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(cellActor, 0, sizeof(PokedexRegistrationClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(PokedexRegistrationCellActor));
 }
 
-static void PokedexRegistrationClAct_Update(PokedexRegistrationClAct *cellActor) {
+static void PokedexRegistrationCellActor_Update(PokedexRegistrationCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void PokedexRegistrationClAct_VBlank(PokedexRegistrationClAct *cellActor) {
+static void PokedexRegistrationCellActor_VBlank(PokedexRegistrationCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *PokedexRegistrationClAct_GetUnit(PokedexRegistrationClAct *cellActor) {
+static CellActorUnit *PokedexRegistrationCellActor_GetUnit(PokedexRegistrationCellActor *cellActor) {
     return cellActor->unit;
 }
