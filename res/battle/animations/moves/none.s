@@ -7,8 +7,8 @@
 
 None:
     ParticleLoad 165
-    EmitterAdd 165, 0, EFFVM_EMIT_ATTACKER, 8, 0, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
-    EmitterAdd 165, 1, EFFVM_EMIT_ATTACKER, 8, 0, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
-    Wait EFFVM_WAIT_ALL
+    EmitterAdd 165, 0, EFFECT_VM_EMIT_ATTACKER, 8, 0, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 165, 1, EFFECT_VM_EMIT_ATTACKER, 8, 0, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    Wait EFFECT_VM_WAIT_ALL
     End
     .balign 4

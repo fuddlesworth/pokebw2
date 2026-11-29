@@ -1,4 +1,4 @@
-// Effect BTLV_EFFECT_FIRST + 84 (0x285): member 84 of a/0/6/6
+// Effect BATTLE_VIEW_EFFECT_FIRST + 84 (0x285): member 84 of a/0/6/6
 
 #include "asm/btlv_effvm.inc"
 
@@ -6,7 +6,7 @@
     ScriptVariant Effect084
 
 Effect084:
-    McssSetMode EFFVM_ATTACKER, 3
-    McssEffect 0, EFFVM_ATTACKER, 0
+    MultiCellSpriteSetMode EFFECT_VM_ATTACKER, 3
+    MultiCellSpriteEffect 0, EFFECT_VM_ATTACKER, 0
     End
     .balign 4

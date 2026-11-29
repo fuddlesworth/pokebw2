@@ -166,7 +166,7 @@ tools that show the differences.
   of the computation helps, try writing the `volatile` stores before the arithmetic they don't depend on.
 - Registers are colored in the order the source defines the values, before the scheduler reorders the code, so
   `compiler_probe.py --opt=-O1` shows the coloring in source order (`#pragma scheduling off` changes nothing). Read
-  the original's registers as a definition order: `move_effect/move_effect_battle_view_effect_vm.c`'s `BtlvEffvm_InitEmitter` keeps from.x, to.x, from.y
+  the original's registers as a definition order: `move_effect/move_effect_battle_view_effect_vm.c`'s `BattleViewEffectVM_InitEmitter` keeps from.x, to.x, from.y
   and to.y of motion type 4's swap in r2, r1, r3 and r7, spills from.z and holds to.z in ip, the order of saving and
   swapping each axis in turn (`x = from.x; from.x = to.x;`, then y and z), with the three sums after. Every save
   first, then every move, is 29 to 35 bytes off. The sums match only as `to.x = x + from.x` (`adds rD, rFrom, rTo`):
@@ -430,7 +430,7 @@ Same instructions, registers swapped.
   in a register copy before storing it (`mov r1, r0; mov r7, #0x0; str r0, [sp, #0x4]; cmp r1, #0xff`), which only a
   `u32` or `int` `pos` gives; a `u8 pos` is stored first and reloaded for the compare. The wider local alone narrowed
   it again at each call to the three `BtlvEffect_*` gauge functions that took `u8 pos`. Their bodies only pass it on
-  to `BtlvGauge_*`'s `int` parameters, so nothing in their code fixes the width, and with them taking `u32 viewPos`,
+  to `BtlvGauge_*`'s `int` parameters, so nothing in their code fixes the width, and with them taking `u32 viewPosition`,
   like their neighbours, the function matches. When widening a local adds narrowings at calls, check whether those
   parameters' narrow types have any evidence before ruling the width out.
 - Loops over an array of structs that test two fields through a pointer to the element, then write the fields as
@@ -1678,7 +1678,7 @@ Same instructions, scheduled in another order.
   is shared like `&g`: those two functions keep `&sPrintSys.renderer` in `r4` until it initializes a local.
 - A local array's element is never loaded again after a call, even once the array's address has been passed to
   another function, so an element loaded both before and after a call (`ldr r1, [r6, r7]` around
-  `bl BtlvEffect_GetGauge`) was read through a pointer. `move_effect/move_effect_battle_view_effect_vm.c`'s `BtlvEffvm_CmdGauge` matches with
+  `bl BtlvEffect_GetGauge`) was read through a pointer. `move_effect/move_effect_battle_view_effect_vm.c`'s `BattleViewEffectVM_CommandGauge` matches with
   `pos = &positions[i];` set in its loop and read twice; MWCC then gathers `&positions` into `r6` at entry, ahead of
   the parameter spill, as with the static table above. A function-scope `int *pos = positions;` gives the reload too,
   but is set after the spill and takes over the array's other uses, such as a call argument the original builds
@@ -2003,7 +2003,7 @@ Same instructions, scheduled in another order.
 - An `ands` with 0xffff kept before a `strh`, its mask built at run time (`movs r5, #0xff; lsls; orrs`) and shared
   by two stores, is one packed-byte expression in two inline calls: MWCC holds the expression's constants in
   registers across both before it folds them, where a lone store folds the mask away. `move_effect/move_effect_battle_view_effect_vm.c`'s
-  `BtlvEffvm_WindowTask` writes its window bounds with `G2_SetWnd0Position` and `G2_SetWnd1Position`, which match
+  `BattleViewEffectVM_WindowTask` writes its window bounds with `G2_SetWnd0Position` and `G2_SetWnd1Position`, which match
   only in NitroSDK's own form, `((y1 << 8) & 0xff00) | (y2 & 0xff)`; with `(u8)y2` the mask folds, and no direct
   store to `reg_G2_WIN0V` keeps it. When an SDK inline won't give the original's code, compare it with the SDK's text.
 - MWCC folds `x | 2 | 1` into one OR. Two ORs in the original come from an inline that ORs its `u32` parameter with
@@ -2177,8 +2177,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - `res -= 34;` lets MWCC fold a later `res + 36` into `res + 2`; a variable of its own, `u32 slot = res - 34;`, keeps the
   difference in its register and adds 36 to it, as the PC box's `Box2Seq_RangeMain` does.
 - Two constants applied to a field in one expression are folded into one (`x = x - 0x100 + 1` becomes `subs #0xff`);
-  as two statements, `work->winV -= 0x100; work->winV++;`, both operations stay, as `move_effect/move_effect_battle_view_effect_vm.c`'s
-  `BtlvEffvm_WindowTask` needs (an unsigned `1u` mixed in also keeps them apart, but less naturally).
+  as two statements, `work->windowV -= 0x100; work->windowV++;`, both operations stay, as `move_effect/move_effect_battle_view_effect_vm.c`'s
+  `BattleViewEffectVM_WindowTask` needs (an unsigned `1u` mixed in also keeps them apart, but less naturally).
 - An offset local stepped by statements keeps each step the same way, with its starting constant in a register of its
   own. GameSpy's competition report (`sciReport.c`) reaches a player's key with `u32 offset =
   sizeof(SCIReportHeader); offset += index * 0x14; offset += 0x10;`, so `sciReportSetPlayerTeamIndex` adds the 0x10 last
@@ -2814,7 +2814,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   holds `slot / 4` and gets the branches, as in the original.
 - A `cond ? 0 : 1` whose 0 the original takes from an existing register and whose 1 from a register it keeps 1 in
   throughout (`bne; adds r4, r5`, where `int` arms give `beq; adds r5, r4`) also has enum constants for both arms:
-  `move_effect/move_effect_battle_view_effect_vm.c`'s `BtlvEffvm_GetDefenderPositions` stores
+  `move_effect/move_effect_battle_view_effect_vm.c`'s `BattleViewEffectVM_GetDefenderPositions` stores
   `(wk->attacker & 1) ? BTLV_MCSS_POS_SINGLE_PLAYER : BTLV_MCSS_POS_SINGLE_ENEMY` into its `int` array. One enum arm,
   a cast of the whole ternary, or the condition inverted stays 5 bytes off. A 0/1 argument laid out 0 first after a
   `bne` is the same: `wcm_dsi.c`'s `func_0276a0ac` passes `x == WCM_OPTION_POWER_ACTIVE ? NWM_POWERMODE_ACTIVE :
@@ -2863,7 +2863,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   same store written in several `else` branches. The merged branches keep one predecessor each, so a constant's
   register from before the branch is reused in every arm; a constant rebuilt after a `?:` or `if`/`else` merge, where
   the original reuses the earlier register, means the original duplicated the tail in each branch:
-  `move_effect/move_effect_battle_view_effect_vm.c`'s `BtlvEffvm_MoveEmitterArc` needs the `FX_Mul`/`pos.z = 0` tail repeated in both `else` arms.
+  `move_effect/move_effect_battle_view_effect_vm.c`'s `BattleViewEffectVM_MoveEmitterArc` needs the `FX_Mul`/`pos.z = 0` tail repeated in both `else` arms.
   A test that branches past an unconditional jump, `bne next; b hide`, where `||` would give one `beq hide`, is the
   first copy of a body written twice in an `if`/`else if` chain and replaced by a jump to the second:
   `func_ov194_021c4ec0` hides a marking icon with `if (anim == -1) { hide } else if (isEgg && i == 6) { hide }`.
@@ -3006,7 +3006,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   result-read and ID-read tests; the ID test is `!readCsid || !readCcid` with success in the `else`. Its `csid` array
   also precedes `ccid` in the declarations to recover their stack slots.
 - A negated test and its expansion by De Morgan's laws compile to different branch targets: `move_effect/move_effect_battle_view_effect_vm.c`'s
-  `BtlvEffvm_InitEmitter` branches to the body when `angle` is below 0x2000 (`blo`) and on to the 0xe000 test when it
+  `BattleViewEffectVM_InitEmitter` branches to the body when `angle` is below 0x2000 (`blo`) and on to the 0xe000 test when it
   is at most 0x6000 (`bls`) only as `angle < 0x2000 || (angle > 0x6000 && angle < 0xa000) || angle > 0xe000`;
   `!((angle >= 0x2000 && angle <= 0x6000) || (angle >= 0xa000 && angle <= 0xe000))` is 2 bytes off.
 - A test of a value against a few nearby constants returned as `return x == a || x == b || x == c;` compiles to a bit

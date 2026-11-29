@@ -8,21 +8,21 @@
 MindReader:
     CameraMovePreset 1, 11, 16, 0, 8
     PaletteFade 4, 0, 13, 0, 0
-    Wait EFFVM_WAIT_ALL
+    Wait EFFECT_VM_WAIT_ALL
     SetYield FALSE
-    PlaySE SEQ_SE_W113_02, 1, EFFVM_DEFENDER, 0, 0, 120, 0, 0, 0
-    PlaySE SEQ_SE_W295_02, 2, EFFVM_DEFENDER, 40, 0, 120, 0, 0, 0
+    PlaySE SEQ_SE_W113_02, 1, EFFECT_VM_DEFENDER, 0, 0, 120, 0, 0, 0
+    PlaySE SEQ_SE_W295_02, 2, EFFECT_VM_DEFENDER, 40, 0, 120, 0, 0, 0
     SetYield TRUE
     ParticleLoad 341
-    EmitterAdd 341, 1, EFFVM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
-    EmitterAdd 341, 0, EFFVM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 341, 1, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 341, 0, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
     WaitFrames 2
-    EmitterAdd 341, 2, EFFVM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 341, 2, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
     WaitFrames 2
-    Wait EFFVM_WAIT_PARTICLES
+    Wait EFFECT_VM_WAIT_PARTICLES
     WaitFrames 20
     PaletteFade 4, 13, 0, 0, 0
     CameraMovePreset 1, 8, 16, 0, 8
-    Wait EFFVM_WAIT_ALL
+    Wait EFFECT_VM_WAIT_ALL
     End
     .balign 4

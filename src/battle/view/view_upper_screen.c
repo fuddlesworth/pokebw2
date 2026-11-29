@@ -63,13 +63,13 @@ typedef struct BtlvScuWinFade {
 
 // The HP gauge of a battle position (BtlvScuGauge_Init, 021d3950, 021d3974, 021d398c)
 typedef struct BtlvScuGauge {
-    BattleMon *mon; // 0x00
-    BtlvScu *scu;   // 0x04
-    u8 pos;         // 0x08
-    u8 viewPos;     // 0x09 BattlePosToViewPos of pos
-    u8 shown;       // 0x0A set once BtlvEffect_AddGauge shows it, cleared with BtlvEffect_DelGauge
-    u8 active;      // 0x0B the position exists in this battle style
-} BtlvScuGauge;     // size 0x0C
+    BattleMon *mon;  // 0x00
+    BtlvScu *scu;    // 0x04
+    u8 pos;          // 0x08
+    u8 viewPosition; // 0x09 BattlePosToViewPos of pos
+    u8 shown;        // 0x0A set once BtlvEffect_AddGauge shows it, cleared with BtlvEffect_DelGauge
+    u8 active;       // 0x0B the position exists in this battle style
+} BtlvScuGauge;      // size 0x0C
 
 // An ability pop-up, one for each side, on BG2 or BG3 (BtlvScu_InitAbilityWins, and 021d3bb4 through 021d3f4c)
 typedef struct BtlvScuAbilityWin {
@@ -143,8 +143,8 @@ struct BtlvScu {
 // One mon: BtlvScu_EncountWildSingle (wild single), 021d15f8 (trainer single), 021d215c, 021d26c4
 typedef struct BtlvScuSingleWork {
     BattleMon *mon;  // 0x00
-    u8 pos;          // 0x04 ViewPosToBattlePos of viewPos
-    u8 viewPos;      // 0x05
+    u8 pos;          // 0x04 ViewPosToBattlePos of viewPosition
+    u8 viewPosition; // 0x05
     u8 monId;        // 0x06
     u8 clientId;     // 0x07 of the trainer, or of the player
     u8 opponentId;   // 0x08 GetOpponentClientID(mainModule, playerClientId, 0), the trainer of the message
@@ -155,7 +155,7 @@ typedef struct BtlvScuWildDoubleWork {
     BattleMon *mons[2];  // 0x00
     u8 monIds[2];        // 0x08
     u8 pos[2];           // 0x0A
-    u8 viewPos[2];       // 0x0C
+    u8 viewPosition[2];  // 0x0C
     u8 padding0E;        // 0x0E never accessed
     u8 clientId;         // 0x0F
 } BtlvScuWildDoubleWork; // size 0x10
@@ -164,7 +164,7 @@ typedef struct BtlvScuWildDoubleWork {
 typedef struct BtlvScuDoubleWork {
     BattleMon *mons[2]; // 0x00
     u8 pos[2];          // 0x08
-    u8 viewPos[2];      // 0x0A
+    u8 viewPosition[2]; // 0x0A
     u8 monIds[2];       // 0x0C
     u8 count;           // 0x0E of the mons not fainted
     u8 clientId;        // 0x0F
@@ -174,16 +174,16 @@ typedef struct BtlvScuDoubleWork {
 typedef struct BtlvScuTripleWork {
     BattleMon *mons[3]; // 0x00
     u8 pos[3];          // 0x0C
-    u8 viewPos[3];      // 0x0F
+    u8 viewPosition[3]; // 0x0F
     u8 monIds[3];       // 0x12
     u8 count;           // 0x15
     u8 clientId;        // 0x16
 } BtlvScuTripleWork;    // size 0x18
 
 // The sprites of the opposing trainers: BtlvScu_StepTwoTrainersAppear uses both, BtlvScu_StepOneTrainerAppear only
-// viewPos[1]
+// viewPosition[1]
 typedef struct BtlvScuTrainerWork {
-    u8 viewPos[2];
+    u8 viewPosition[2];
 } BtlvScuTrainerWork;
 
 // The works of the TCBEx tasks, as GFL_TCBExMgrAddTask sizes them
@@ -206,24 +206,24 @@ typedef struct BtlvScuGaugeShowTask {
 
 // BtlvScu_StartChangeMon and BtlvScu_ChangeMonTask
 typedef struct BtlvScuMonTask {
-    BtlvScu *scu;  // 0x00
-    u8 pos;        // 0x04
-    u32 viewPos;   // 0x08
-    s32 seq;       // 0x0C
-    u32 immediate; // 0x10 BtlvEffect_ChangeSprite at once rather than BtlvEffect_StartChangeSprite if set
-    u8 *count;     // 0x14 &scu->taskCount
-} BtlvScuMonTask;  // size 0x18
+    BtlvScu *scu;     // 0x00
+    u8 pos;           // 0x04
+    u32 viewPosition; // 0x08
+    s32 seq;          // 0x0C
+    u32 immediate;    // 0x10 BtlvEffect_ChangeSprite at once rather than BtlvEffect_StartChangeSprite if set
+    u8 *count;        // 0x14 &scu->taskCount
+} BtlvScuMonTask;     // size 0x18
 
 // BtlvScu_StartTransform, BtlvScu_StartChangeForm and their task BtlvScu_ChangeSpriteTask
 typedef struct BtlvScuPkmTask {
-    BtlvScu *scu;  // 0x00
-    u32 viewPos;   // 0x04 the view position whose sprite changes
-    PartyPkm *pkm; // 0x08
-    s32 seq;       // 0x0C
-    u8 padding10;  // 0x10 never accessed
-    u8 immediate;  // 0x11 BtlvEffect_ChangeSprite at once rather than BtlvEffect_StartChangeSprite if set
-    u8 *count;     // 0x14 &scu->taskCount
-} BtlvScuPkmTask;  // size 0x18
+    BtlvScu *scu;     // 0x00
+    u32 viewPosition; // 0x04 the view position whose sprite changes
+    PartyPkm *pkm;    // 0x08
+    s32 seq;          // 0x0C
+    u8 padding10;     // 0x10 never accessed
+    u8 immediate;     // 0x11 BtlvEffect_ChangeSprite at once rather than BtlvEffect_StartChangeSprite if set
+    u8 *count;        // 0x14 &scu->taskCount
+} BtlvScuPkmTask;     // size 0x18
 
 // BtlvScu_StartMsgWinHide and BtlvScu_MsgWinHideTask: msgFade hides the message window, which is then cleared
 typedef struct BtlvScuMsgHideTask {
@@ -245,7 +245,7 @@ typedef enum BtlvScuSide {
 static u16 BtlvScu_LoadArcCharsDynamic(BtlvScu *scu, u32 arcId, u32 fileId, u32 bg);
 static BOOL BtlvScu_CheckFadeDone(BtlvScu *scu);
 static void BtlvScu_EncountFadeIn(s32 wait);
-static BOOL BtlvScu_EncountRecPlay(BtlvScu *scu, s32 *seq, const u8 *viewPos, u16 count);
+static BOOL BtlvScu_EncountRecPlay(BtlvScu *scu, s32 *seq, const u8 *viewPosition, u16 count);
 static BOOL BtlvScu_EncountRecPlaySingle(BtlvScu *scu, s32 *seq);
 static BOOL BtlvScu_EncountRecPlayDouble(BtlvScu *scu, s32 *seq);
 static BOOL BtlvScu_EncountRecPlayTriple(BtlvScu *scu, s32 *seq);
@@ -605,7 +605,7 @@ enum {
 };
 
 // A recorded battle shows the mons and their gauges at once
-static BOOL BtlvScu_EncountRecPlay(BtlvScu *scu, s32 *seq, const u8 *viewPos, u16 count) {
+static BOOL BtlvScu_EncountRecPlay(BtlvScu *scu, s32 *seq, const u8 *viewPosition, u16 count) {
     u8 view;
     u8 pos;
     u32 i;
@@ -613,7 +613,7 @@ static BOOL BtlvScu_EncountRecPlay(BtlvScu *scu, s32 *seq, const u8 *viewPos, u1
     switch (*seq) {
     case BTLV_SCU_REC_PLAY_SEQ_SHOW_MONS:
         for (i = 0; i < count; i++) {
-            view = viewPos[i];
+            view = viewPosition[i];
             pos = ViewPosToBattlePos(scu->mainModule, view);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(PokeCon_GetPosMonInner(scu->pokeCon, pos)), view);
             BtlvScuGauge_Show(&scu->gauges[pos]);
@@ -673,8 +673,8 @@ static BOOL BtlvScu_EncountWildSingle(s32 *seq, void *arg) {
     }
     switch (*seq) {
     case BTLV_SCU_WILD_SINGLE_SEQ_HIDE_MSG_WIN:
-        work->viewPos = 1;
-        work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPos);
+        work->viewPosition = 1;
+        work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
         work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
         work->monId = GetMonID(work->mon);
         BtlvScuWinFade_StartHide(&scu->msgFade);
@@ -682,12 +682,12 @@ static BOOL BtlvScu_EncountWildSingle(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_WILD_SINGLE_SEQ_SHOW_ENEMY:
         if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPos);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             (*seq)++;
         }
         break;
     case BTLV_SCU_WILD_SINGLE_SEQ_ENEMY_APPEAR:
-        BtlvEffect_StartPos(work->viewPos, 0x231);
+        BtlvEffect_StartPos(work->viewPosition, 0x231);
         BtlvScu_EncountFadeIn(2);
         (*seq)++;
         break;
@@ -713,11 +713,11 @@ static BOOL BtlvScu_EncountWildSingle(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_WILD_SINGLE_SEQ_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy()) {
-            work->viewPos = 0;
-            work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPos);
+            work->viewPosition = 0;
+            work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
             work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
             work->monId = GetMonID(work->mon);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPos);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_Start(0x234);
             BtlString_FormatStdMsg(scu->strbuf, 11, 1, work->monId);
             BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
@@ -797,7 +797,7 @@ static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
 
         BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId), 9, 0, 0, 0);
         BtlvEffect_SetPokeAnimeSpeed(9, 0);
-        work->viewPos = 1;
+        work->viewPosition = 1;
         work->clientId = clientId;
         work->pos = pos;
         work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
@@ -808,7 +808,7 @@ static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
     }
     case BTLV_SCU_TRAINER_SINGLE_SEQ_TRAINER_APPEAR:
         if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            BtlvEffect_StartPos(work->viewPos, 0x237);
+            BtlvEffect_StartPos(work->viewPosition, 0x237);
             BtlvScu_EncountFadeIn(2);
             (*seq)++;
         }
@@ -826,7 +826,7 @@ static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_TRAINER_SINGLE_SEQ_WAIT_TRAINER_MSG:
         if (BtlvScu_WaitMsg(scu)) {
-            BtlvEffect_StartPos(work->viewPos, 0x238);
+            BtlvEffect_StartPos(work->viewPosition, 0x238);
             BtlvScuWinFade_StartHide(&scu->msgFade);
             (*seq)++;
         }
@@ -840,8 +840,8 @@ static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_TRAINER_SINGLE_SEQ_SHOW_ENEMY:
         if (BtlvScu_WaitMsg(scu)) {
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPos);
-            BtlvEffect_StartPos(work->viewPos, 0x239);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
+            BtlvEffect_StartPos(work->viewPosition, 0x239);
             BtlvEffect_DelBallGauge(1);
             BtlvScuWinFade_StartHide(&scu->msgFade);
             (*seq)++;
@@ -863,11 +863,11 @@ static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_TRAINER_SINGLE_SEQ_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
-            work->viewPos = 0;
-            work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPos);
+            work->viewPosition = 0;
+            work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
             work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
             work->monId = GetMonID(work->mon);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPos);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_Start(0x234);
             BtlString_FormatStdMsg(scu->strbuf, 11, 1, work->monId);
             BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
@@ -933,7 +933,7 @@ enum {
 static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg) {
     BtlvScu *scu = arg;
     BtlvScuWildDoubleWork *work = (BtlvScuWildDoubleWork *)scu->work;
-    u8 viewPos;
+    u8 viewPosition;
     u32 i;
 
     if (scu->recPlay) {
@@ -941,11 +941,11 @@ static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg) {
     }
     switch (*seq) {
     case BTLV_SCU_WILD_DOUBLE_SEQ_SETUP_ENEMIES:
-        viewPos = GetClientBattlePos(scu->mainModule, scu->clientId, 0);
-        work->pos[0] = GetOpposingPos(scu->mainModule, viewPos, 0);
+        viewPosition = GetClientBattlePos(scu->mainModule, scu->clientId, 0);
+        work->pos[0] = GetOpposingPos(scu->mainModule, viewPosition, 0);
         work->mons[0] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[0]);
         work->monIds[0] = GetMonID(work->mons[0]);
-        work->pos[1] = GetOpposingPos(scu->mainModule, viewPos, 1);
+        work->pos[1] = GetOpposingPos(scu->mainModule, viewPosition, 1);
         work->mons[1] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[1]);
         work->monIds[1] = GetMonID(work->mons[1]);
         BtlvScuWinFade_StartHide(&scu->msgFade);
@@ -953,16 +953,16 @@ static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_WILD_DOUBLE_SEQ_SHOW_ENEMY_FIRST:
         if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            viewPos = BattlePosToViewPos(scu->mainModule, work->pos[0]);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), viewPos);
+            viewPosition = BattlePosToViewPos(scu->mainModule, work->pos[0]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), viewPosition);
             (*seq)++;
         }
         break;
     case BTLV_SCU_WILD_DOUBLE_SEQ_SHOW_ENEMY_SECOND:
         if (!BtlvEffect_IsBusy()) {
-            viewPos = BattlePosToViewPos(scu->mainModule, work->pos[1]);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), viewPos);
-            BtlvEffect_StartPos(viewPos, 0x231);
+            viewPosition = BattlePosToViewPos(scu->mainModule, work->pos[1]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), viewPosition);
+            BtlvEffect_StartPos(viewPosition, 0x231);
             BtlvScu_EncountFadeIn(2);
             (*seq)++;
         }
@@ -990,18 +990,18 @@ static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_WILD_DOUBLE_SEQ_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy()) {
-            work->viewPos[0] = 2;
-            work->viewPos[1] = 4;
+            work->viewPosition[0] = 2;
+            work->viewPosition[1] = 4;
             work->clientId = GetPlayerClientID(scu->mainModule);
             for (i = 0; i < 2; i++) {
-                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPos[i]);
+                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
                 work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
                 if (work->mons[i] != NULL) {
                     work->monIds[i] = GetMonID(work->mons[i]);
                 }
             }
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPos[0]);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPos[1]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             BtlvEffect_Start(0x234);
             BtlString_FormatStdMsg(scu->strbuf, 12, 2, work->monIds[0], work->monIds[1]);
             BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
@@ -1155,15 +1155,15 @@ enum {
 // The two wild mons of a multi battle's wild double
 static BOOL BtlvScu_StepWildDoubleAppear(BtlvScu *scu, s32 *seq) {
     BtlvScuWildDoubleWork *work = (BtlvScuWildDoubleWork *)scu->work;
-    u8 viewPos;
+    u8 viewPosition;
 
     switch (*seq) {
     case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_SETUP_ENEMIES:
-        viewPos = GetClientBattlePos(scu->mainModule, scu->clientId, 0);
-        work->pos[0] = GetOpposingPos(scu->mainModule, viewPos, 0);
+        viewPosition = GetClientBattlePos(scu->mainModule, scu->clientId, 0);
+        work->pos[0] = GetOpposingPos(scu->mainModule, viewPosition, 0);
         work->mons[0] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[0]);
         work->monIds[0] = GetMonID(work->mons[0]);
-        work->pos[1] = GetOpposingPos(scu->mainModule, viewPos, 1);
+        work->pos[1] = GetOpposingPos(scu->mainModule, viewPosition, 1);
         work->mons[1] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[1]);
         work->monIds[1] = GetMonID(work->mons[1]);
         BtlvScuWinFade_StartHide(&scu->msgFade);
@@ -1171,16 +1171,16 @@ static BOOL BtlvScu_StepWildDoubleAppear(BtlvScu *scu, s32 *seq) {
         break;
     case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_SHOW_ENEMY_FIRST:
         if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            viewPos = BattlePosToViewPos(scu->mainModule, work->pos[0]);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), viewPos);
+            viewPosition = BattlePosToViewPos(scu->mainModule, work->pos[0]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), viewPosition);
             (*seq)++;
         }
         break;
     case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_SHOW_ENEMY_SECOND:
         if (!BtlvEffect_IsBusy()) {
-            viewPos = BattlePosToViewPos(scu->mainModule, work->pos[1]);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), viewPos);
-            BtlvEffect_StartPos(viewPos, 0x231);
+            viewPosition = BattlePosToViewPos(scu->mainModule, work->pos[1]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), viewPosition);
+            BtlvEffect_StartPos(viewPosition, 0x231);
             BtlvScu_EncountFadeIn(2);
             (*seq)++;
         }
@@ -1239,15 +1239,15 @@ static BOOL BtlvScu_StepOneTrainerAppear(BtlvScu *scu, s32 *seq, u8 clientId) {
 
     switch (*seq) {
     case BTLV_SCU_TRAINER_APPEAR_SEQ_SETUP_TRAINER:
-        work->viewPos[1] = 9;
-        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId), work->viewPos[1], 0, 0, 0);
-        BtlvEffect_SetPokeAnimeSpeed(work->viewPos[1], 0);
+        work->viewPosition[1] = 9;
+        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId), work->viewPosition[1], 0, 0, 0);
+        BtlvEffect_SetPokeAnimeSpeed(work->viewPosition[1], 0);
         BtlvScuWinFade_StartHide(&scu->msgFade);
         (*seq)++;
         break;
     case BTLV_SCU_TRAINER_APPEAR_SEQ_TRAINER_APPEAR:
         if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            BtlvEffect_StartPos(work->viewPos[1], 0x237);
+            BtlvEffect_StartPos(work->viewPosition[1], 0x237);
             BtlvScu_EncountFadeIn(2);
             (*seq)++;
         }
@@ -1270,7 +1270,7 @@ static BOOL BtlvScu_StepOneTrainerAppear(BtlvScu *scu, s32 *seq, u8 clientId) {
         break;
     case BTLV_SCU_TRAINER_APPEAR_SEQ_WAIT_TRAINER_MSG:
         if (BtlvScu_WaitMsg(scu)) {
-            BtlvEffect_StartPos(work->viewPos[1], 0x238);
+            BtlvEffect_StartPos(work->viewPosition[1], 0x238);
             BtlvScuWinFade_StartHide(&scu->msgFade);
             (*seq)++;
         }
@@ -1300,18 +1300,18 @@ static BOOL BtlvScu_StepTwoTrainersAppear(BtlvScu *scu, s32 *seq, u8 clientId1, 
 
     switch (*seq) {
     case BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_SETUP_TRAINERS:
-        work->viewPos[0] = 11;
-        work->viewPos[1] = 13;
-        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId1), work->viewPos[0], 0, 0, 0);
-        BtlvEffect_SetPokeAnimeSpeed(work->viewPos[0], 0);
-        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId2), work->viewPos[1], 0, 0, 0);
-        BtlvEffect_SetPokeAnimeSpeed(work->viewPos[1], 0);
+        work->viewPosition[0] = 11;
+        work->viewPosition[1] = 13;
+        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId1), work->viewPosition[0], 0, 0, 0);
+        BtlvEffect_SetPokeAnimeSpeed(work->viewPosition[0], 0);
+        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId2), work->viewPosition[1], 0, 0, 0);
+        BtlvEffect_SetPokeAnimeSpeed(work->viewPosition[1], 0);
         BtlvScuWinFade_StartHide(&scu->msgFade);
         (*seq)++;
         break;
     case BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_TRAINERS_APPEAR:
         if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            BtlvEffect_StartPos(work->viewPos[0], 0x237);
+            BtlvEffect_StartPos(work->viewPosition[0], 0x237);
             BtlvScu_EncountFadeIn(2);
             (*seq)++;
         }
@@ -1334,7 +1334,7 @@ static BOOL BtlvScu_StepTwoTrainersAppear(BtlvScu *scu, s32 *seq, u8 clientId1, 
         break;
     case BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_WAIT_TRAINERS_MSG:
         if (BtlvScu_WaitMsg(scu)) {
-            BtlvEffect_StartPos(work->viewPos[0], 0x238);
+            BtlvEffect_StartPos(work->viewPosition[0], 0x238);
             BtlvScuWinFade_StartHide(&scu->msgFade);
             (*seq)++;
         }
@@ -1363,9 +1363,9 @@ static BOOL BtlvScu_StepEnemySendOutSingle(BtlvScu *scu, s32 *seq) {
 
     switch (*seq) {
     case BTLV_SCU_ENEMY_SINGLE_SEQ_SEND_OUT_MSG:
-        work->viewPos = 1;
+        work->viewPosition = 1;
         work->opponentId = GetOpponentClientID(scu->mainModule, GetPlayerClientID(scu->mainModule), 0);
-        work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPos);
+        work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
         work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
         work->monId = GetMonID(work->mon);
         BtlString_FormatStdMsg(scu->strbuf, BtlvScu_GetSendOutMsg(scu, 1), 2, work->opponentId, work->monId);
@@ -1379,8 +1379,8 @@ static BOOL BtlvScu_StepEnemySendOutSingle(BtlvScu *scu, s32 *seq) {
         }
         break;
     case BTLV_SCU_ENEMY_SINGLE_SEQ_SHOW_ENEMY:
-        BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPos);
-        BtlvEffect_StartPos(work->viewPos, 0x239);
+        BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
+        BtlvEffect_StartPos(work->viewPosition, 0x239);
         BtlvEffect_DelBallGauge(1);
         (*seq)++;
         break;
@@ -1422,12 +1422,12 @@ static BOOL BtlvScu_StepEnemySendOutDoubleOneTrainer(BtlvScu *scu, s32 *seq, u8 
 
     switch (*seq) {
     case BTLV_SCU_ENEMY_DOUBLE_SEQ_SEND_OUT_MSG:
-        work->viewPos[0] = 3;
-        work->viewPos[1] = 5;
+        work->viewPosition[0] = 3;
+        work->viewPosition[1] = 5;
         work->clientId = clientId;
         work->count = 0;
         for (i = 0; i < 2; i++) {
-            work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPos[i]);
+            work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
             work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
             work->monIds[i] = GetMonID(work->mons[i]);
             if (!IsFainted(work->mons[i])) {
@@ -1446,11 +1446,11 @@ static BOOL BtlvScu_StepEnemySendOutDoubleOneTrainer(BtlvScu *scu, s32 *seq, u8 
         }
         break;
     case BTLV_SCU_ENEMY_DOUBLE_SEQ_SHOW_ENEMIES:
-        BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPos[0]);
+        BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
         if (work->count == 2) {
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPos[1]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
         }
-        BtlvEffect_StartPos(work->viewPos[0], 0x239);
+        BtlvEffect_StartPos(work->viewPosition[0], 0x239);
         BtlvEffect_DelBallGauge(1);
         (*seq)++;
         break;
@@ -1484,12 +1484,12 @@ static BOOL BtlvScu_StepEnemySendOutDoubleTwoTrainers(BtlvScu *scu, s32 *seq, u8
 
     switch (*seq) {
     case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_SEND_OUT_MSG_FIRST:
-        work->viewPos[0] = 3;
-        work->pos[0] = ViewPosToBattlePos(scu->mainModule, work->viewPos[0]);
+        work->viewPosition[0] = 3;
+        work->pos[0] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[0]);
         work->mons[0] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[0]);
         work->monIds[0] = GetMonID(work->mons[0]);
-        work->viewPos[1] = 5;
-        work->pos[1] = ViewPosToBattlePos(scu->mainModule, work->viewPos[1]);
+        work->viewPosition[1] = 5;
+        work->pos[1] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[1]);
         work->mons[1] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[1]);
         work->monIds[1] = GetMonID(work->mons[1]);
         BtlString_FormatStdMsg(scu->strbuf, BtlvScu_GetSendOutMsg(scu, 1), 2, clientId1, work->monIds[0]);
@@ -1511,9 +1511,9 @@ static BOOL BtlvScu_StepEnemySendOutDoubleTwoTrainers(BtlvScu *scu, s32 *seq, u8
         break;
     case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_SHOW_ENEMIES:
         if (BtlvScu_WaitMsg(scu)) {
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPos[0]);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPos[1]);
-            BtlvEffect_StartPos(work->viewPos[0], 0x239);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
+            BtlvEffect_StartPos(work->viewPosition[0], 0x239);
             BtlvEffect_DelBallGauge(1);
             BtlvScuWinFade_StartHide(&scu->msgFade);
             (*seq)++;
@@ -1549,13 +1549,13 @@ static BOOL BtlvScu_StepEnemySendOutTriple(BtlvScu *scu, s32 *seq) {
 
     switch (*seq) {
     case BTLV_SCU_ENEMY_TRIPLE_SEQ_SEND_OUT_MSG:
-        work->viewPos[0] = 3;
-        work->viewPos[1] = 5;
-        work->viewPos[2] = 7;
+        work->viewPosition[0] = 3;
+        work->viewPosition[1] = 5;
+        work->viewPosition[2] = 7;
         work->count = 0;
         work->clientId = GetOpponentClientID(scu->mainModule, GetPlayerClientID(scu->mainModule), 0);
         for (i = 0; i < 3; i++) {
-            work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPos[i]);
+            work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
             work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
             work->monIds[i] = GetMonID(work->mons[i]);
             if (!IsFainted(work->mons[i])) {
@@ -1574,14 +1574,14 @@ static BOOL BtlvScu_StepEnemySendOutTriple(BtlvScu *scu, s32 *seq) {
         }
         break;
     case BTLV_SCU_ENEMY_TRIPLE_SEQ_SHOW_ENEMIES:
-        BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPos[0]);
+        BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
         if (work->count > 1) {
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPos[1]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
         }
         if (work->count > 2) {
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[2]), work->viewPos[2]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[2]), work->viewPosition[2]);
         }
-        BtlvEffect_StartPos(work->viewPos[0], 0x239);
+        BtlvEffect_StartPos(work->viewPosition[0], 0x239);
         BtlvEffect_DelBallGauge(1);
         (*seq)++;
         break;
@@ -1633,12 +1633,12 @@ static BOOL BtlvScu_StepPlayerSendOutSingle(BtlvScu *scu, s32 *seq) {
         break;
     case BTLV_SCU_PLAYER_SINGLE_SEQ_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
-            work->viewPos = 0;
+            work->viewPosition = 0;
             work->clientId = GetPlayerClientID(scu->mainModule);
-            work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPos);
+            work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
             work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
             work->monId = GetMonID(work->mon);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPos);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_Start(0x234);
             BtlString_FormatStdMsg(scu->strbuf, 11, 1, work->monId);
             BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
@@ -1707,14 +1707,14 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleAlone(BtlvScu *scu, s32 *seq, u8 clie
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
             u16 message;
 
-            work->viewPos[0] = 2;
-            work->viewPos[1] = 4;
+            work->viewPosition[0] = 2;
+            work->viewPosition[1] = 4;
             work->count = 0;
             work->clientId = GetPlayerClientID(scu->mainModule);
             for (i = 0; i < 2; i++) {
                 BattleMon **slot;
 
-                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPos[i]);
+                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
                 slot = &work->mons[i];
                 *slot = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
                 if (*slot != NULL) {
@@ -1724,9 +1724,9 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleAlone(BtlvScu *scu, s32 *seq, u8 clie
                     }
                 }
             }
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPos[0]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             if (work->count > 1) {
-                BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPos[1]);
+                BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             }
             BtlvEffect_Start(0x234);
             message = work->count == 2 ? 12 : 11;
@@ -1797,12 +1797,12 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleWithPartner(BtlvScu *scu, s32 *seq, u
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
             u16 message;
 
-            work->viewPos[0] = 2;
-            work->viewPos[1] = 4;
+            work->viewPosition[0] = 2;
+            work->viewPosition[1] = 4;
             work->clientId = GetPlayerClientID(scu->mainModule);
             partnerIdx = GetPlayerMultiTrainerIndex(scu->mainModule) ^ 1;
             for (i = 0; i < 2; i++) {
-                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPos[i]);
+                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
                 work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
                 work->monIds[i] = GetMonID(work->mons[i]);
             }
@@ -1822,8 +1822,8 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleWithPartner(BtlvScu *scu, s32 *seq, u
     case BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_PLAYER_SEND_OUT:
         if (BtlvScuWinFade_Update(&scu->msgFade)) {
             playerIdx = GetPlayerMultiTrainerIndex(scu->mainModule);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPos[0]);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPos[1]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             BtlvEffect_Start(0x234);
             BtlString_FormatStdMsg(scu->strbuf, 11, 1, work->monIds[playerIdx]);
             BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
@@ -1880,25 +1880,25 @@ static BOOL BtlvScu_StepPlayerSendOutTriple(BtlvScu *scu, s32 *seq) {
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
             u16 message;
 
-            work->viewPos[0] = 2;
-            work->viewPos[1] = 4;
-            work->viewPos[2] = 6;
+            work->viewPosition[0] = 2;
+            work->viewPosition[1] = 4;
+            work->viewPosition[2] = 6;
             work->count = 0;
             work->clientId = GetPlayerClientID(scu->mainModule);
             for (i = 0; i < 3; i++) {
-                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPos[i]);
+                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
                 work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
                 work->monIds[i] = GetMonID(work->mons[i]);
                 if (!IsFainted(work->mons[i])) {
                     work->count++;
                 }
             }
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPos[0]);
+            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             if (work->count > 1) {
-                BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPos[1]);
+                BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             }
             if (work->count > 2) {
-                BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[2]), work->viewPos[2]);
+                BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[2]), work->viewPosition[2]);
             }
             BtlvEffect_Start(0x234);
             if (work->count == 3) {
@@ -2117,7 +2117,7 @@ BOOL BtlvScu_WaitMsg(BtlvScu *scu) {
 // second script parameter); no caller sets it
 void BtlvScu_StartMoveEffect(BtlvScu *scu, u8 attackerPos, u8 targetPos, u16 move, s32 moveTarget, u32 variant,
                              u8 effectParam2) {
-    BtlvMoveEffectParam *param = (BtlvMoveEffectParam *)scu->work;
+    BattleViewMoveEffectParam *param = (BattleViewMoveEffectParam *)scu->work;
 
     param->move = move;
     param->attackerPos = attackerPos;
@@ -2146,7 +2146,7 @@ static BOOL BtlvScu_MoveEffectProc(s32 *seq, void *arg) {
     case BTLV_SCU_MOVE_EFFECT_SEQ_START_MOVE:
         if (BtlvScuWinFade_Update(&scu->msgFade)) {
             BtlvScu_ClearMsgWin(scu);
-            BtlvEffect_StartMove((BtlvMoveEffectParam *)scu->work);
+            BtlvEffect_StartMove((BattleViewMoveEffectParam *)scu->work);
             (*seq)++;
         }
         break;
@@ -2169,13 +2169,13 @@ BOOL BtlvScu_WaitMoveEffect(BtlvScu *scu) {
 
 void BtlvScu_StartDamage(BtlvScu *scu, u8 pos, u16 move, BOOL immediate) {
     u32 hp = GetBattleMonStat(PokeCon_GetPosMonInner(scu->pokeCon, pos), BATTLEMON_HP);
-    u8 viewPos = BattlePosToViewPos(scu->mainModule, pos);
+    u8 viewPosition = BattlePosToViewPos(scu->mainModule, pos);
 
     if (!immediate) {
-        BtlvEffect_CalcGaugeHP(viewPos, hp);
-        BtlvEffect_StartDamage(viewPos, move);
+        BtlvEffect_CalcGaugeHP(viewPosition, hp);
+        BtlvEffect_StartDamage(viewPosition, move);
     } else {
-        BtlvEffect_CalcGaugeHPAtOnce(viewPos, hp);
+        BtlvEffect_CalcGaugeHPAtOnce(viewPosition, hp);
     }
 }
 
@@ -2198,13 +2198,13 @@ BOOL BtlvScu_WaitDamageEffect(BtlvScu *scu) {
 }
 
 void BtlvScu_StartFaint(BtlvScu *scu, u8 pos, BOOL immediate) {
-    u8 viewPos = BattlePosToViewPos(scu->mainModule, pos);
+    u8 viewPosition = BattlePosToViewPos(scu->mainModule, pos);
 
-    BtlvEffect_DelGauge(viewPos);
+    BtlvEffect_DelGauge(viewPosition);
     if (!immediate) {
-        BtlvEffect_StartEffect23B(viewPos);
+        BtlvEffect_StartEffect23B(viewPosition);
     } else {
-        BtlvEffect_DelPokemon(viewPos);
+        BtlvEffect_DelPokemon(viewPosition);
     }
 }
 
@@ -2217,9 +2217,9 @@ BOOL BtlvScu_WaitFaint(BtlvScu *scu) {
 
 // Shows a mon and its gauge
 void BtlvScu_ShowMon(BtlvScu *scu, u8 pos) {
-    u8 viewPos = BattlePosToViewPos(scu->mainModule, pos);
+    u8 viewPosition = BattlePosToViewPos(scu->mainModule, pos);
 
-    BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(PokeCon_GetPosMonInner(scu->pokeCon, pos)), viewPos);
+    BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(PokeCon_GetPosMonInner(scu->pokeCon, pos)), viewPosition);
     BtlvScuGauge_Show(&scu->gauges[pos]);
 }
 
@@ -2291,7 +2291,7 @@ static void BtlvScu_MemberOutTask(TCBEx *task, void *data) {
 void BtlvScu_StartMemberIn(BtlvScu *scu, u8 pos, u8 clientId, u8 slot, BOOL noEffect) {
     BtlvScuGaugeShowTask *work;
     BattleMon *mon;
-    u8 viewPos;
+    u8 viewPosition;
 
     work =
         GFL_TCBExGetData(GFL_TCBExMgrAddTask(scu->tcbManager, BtlvScu_MemberInTask, sizeof(BtlvScuGaugeShowTask), 1));
@@ -2300,10 +2300,10 @@ void BtlvScu_StartMemberIn(BtlvScu *scu, u8 pos, u8 clientId, u8 slot, BOOL noEf
     work->seq = 0;
     (*work->count)++;
     mon = GetClientMonData(scu->pokeCon, clientId, slot);
-    viewPos = BattlePosToViewPos(scu->mainModule, pos);
-    BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(mon), viewPos);
+    viewPosition = BattlePosToViewPos(scu->mainModule, pos);
+    BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(mon), viewPosition);
     if (!noEffect) {
-        BtlvEffect_StartPos(viewPos, 0x26D);
+        BtlvEffect_StartPos(viewPosition, 0x26D);
     }
 }
 
@@ -2339,12 +2339,12 @@ static void BtlvScu_MemberInTask(TCBEx *task, void *data) {
 
 void BtlvScu_StartGaugeHP(BtlvScu *scu, u8 pos, BOOL immediate) {
     u32 hp = GetBattleMonStat(PokeCon_GetPosMonInner(scu->pokeCon, pos), BATTLEMON_HP);
-    u8 viewPos = BattlePosToViewPos(scu->mainModule, pos);
+    u8 viewPosition = BattlePosToViewPos(scu->mainModule, pos);
 
     if (immediate) {
-        BtlvEffect_CalcGaugeHPAtOnce(viewPos, hp);
+        BtlvEffect_CalcGaugeHPAtOnce(viewPosition, hp);
     } else {
-        BtlvEffect_CalcGaugeHP(viewPos, hp);
+        BtlvEffect_CalcGaugeHP(viewPosition, hp);
     }
 }
 
@@ -2379,11 +2379,11 @@ BOOL BtlvScu_ShowGauge(BtlvScu *scu, u8 pos) {
     return TRUE;
 }
 
-void BtlvScu_StartPosCueEffect(BtlvScu *scu, u8 viewPos) {
-    BtlvEffect_StartPos(viewPos, 0x25F);
+void BtlvScu_StartPosCueEffect(BtlvScu *scu, u8 viewPosition) {
+    BtlvEffect_StartPos(viewPosition, 0x25F);
 }
 
-BOOL BtlvScu_IsPosCueEffectDone(BtlvScu *scu, u8 viewPos) {
+BOOL BtlvScu_IsPosCueEffectDone(BtlvScu *scu, u8 viewPosition) {
     if (!BtlvEffect_IsBusy()) {
         return TRUE;
     }
@@ -2399,7 +2399,7 @@ void BtlvScu_StartChangeMon(BtlvScu *scu, u8 pos, u32 immediate) {
         work->scu = scu;
         work->pos = pos;
         work->immediate = immediate;
-        work->viewPos = BattlePosToViewPos(scu->mainModule, pos);
+        work->viewPosition = BattlePosToViewPos(scu->mainModule, pos);
         work->count = &scu->taskCount;
         work->seq = 0;
         (*work->count)++;
@@ -2427,17 +2427,17 @@ static void BtlvScu_ChangeMonTask(TCBEx *task, void *data) {
     case BTLV_SCU_CHANGE_MON_SEQ_CHANGE_SPRITE:
         pkm = GetSrcData(PokeCon_GetPosMonInner(work->scu->pokeCon, work->pos));
         if (!work->immediate) {
-            BtlvEffect_StartChangeSprite(pkm, work->viewPos);
+            BtlvEffect_StartChangeSprite(pkm, work->viewPosition);
         } else {
-            BtlvEffect_ChangeSprite(pkm, work->viewPos);
+            BtlvEffect_ChangeSprite(pkm, work->viewPosition);
         }
-        BtlvEffect_DelGauge(work->viewPos);
+        BtlvEffect_DelGauge(work->viewPosition);
         work->seq++;
         break;
     case BTLV_SCU_CHANGE_MON_SEQ_ADD_GAUGE:
         if (!BtlvEffect_IsBusy()) {
             BtlvEffect_AddGauge(work->scu->mainModule, PokeCon_GetPosMonInner(work->scu->pokeCon, work->pos),
-                                work->viewPos);
+                                work->viewPosition);
             (*work->count)--;
             GFL_TCBExRequestEnd(task);
         }
@@ -2445,26 +2445,26 @@ static void BtlvScu_ChangeMonTask(TCBEx *task, void *data) {
     }
 }
 
-void BtlvScu_StartTransform(BtlvScu *scu, u32 viewPos, u32 targetViewPos, BOOL immediate) {
+void BtlvScu_StartTransform(BtlvScu *scu, u32 viewPosition, u32 targetViewPos, BOOL immediate) {
     BtlvScuPkmTask *work;
 
     work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(scu->tcbManager, BtlvScu_ChangeSpriteTask, sizeof(BtlvScuPkmTask), 1));
     work->pkm = GetSrcData(PokeCon_GetPosMonInner(scu->pokeCon, ViewPosToBattlePos(scu->mainModule, targetViewPos)));
     work->scu = scu;
-    work->viewPos = viewPos;
+    work->viewPosition = viewPosition;
     work->count = &scu->taskCount;
     work->immediate = immediate;
     work->seq = 0;
     (*work->count)++;
 }
 
-void BtlvScu_StartChangeForm(BtlvScu *scu, u32 viewPos, BOOL immediate) {
+void BtlvScu_StartChangeForm(BtlvScu *scu, u32 viewPosition, BOOL immediate) {
     BtlvScuPkmTask *work;
 
     work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(scu->tcbManager, BtlvScu_ChangeSpriteTask, sizeof(BtlvScuPkmTask), 1));
-    work->pkm = GetSrcData(PokeCon_GetPosMonInner(scu->pokeCon, ViewPosToBattlePos(scu->mainModule, viewPos)));
+    work->pkm = GetSrcData(PokeCon_GetPosMonInner(scu->pokeCon, ViewPosToBattlePos(scu->mainModule, viewPosition)));
     work->scu = scu;
-    work->viewPos = viewPos;
+    work->viewPosition = viewPosition;
     work->count = &scu->taskCount;
     work->immediate = immediate;
     work->seq = 0;
@@ -2490,9 +2490,9 @@ static void BtlvScu_ChangeSpriteTask(TCBEx *task, void *data) {
     switch (work->seq) {
     case BTLV_SCU_CHANGE_SPRITE_SEQ_CHANGE:
         if (!work->immediate) {
-            BtlvEffect_StartChangeSprite(work->pkm, work->viewPos);
+            BtlvEffect_StartChangeSprite(work->pkm, work->viewPosition);
         } else {
-            BtlvEffect_ChangeSprite(work->pkm, work->viewPos);
+            BtlvEffect_ChangeSprite(work->pkm, work->viewPosition);
         }
         work->seq++;
         break;
@@ -2655,7 +2655,7 @@ static void BtlvScu_QuitGauges(BtlvScu *scu) {
 
 static void BtlvScuGauge_Init(BtlvScuGauge *gauge, BtlvScu *scu, u8 pos) {
     gauge->pos = pos;
-    gauge->viewPos = BattlePosToViewPos(scu->mainModule, pos);
+    gauge->viewPosition = BattlePosToViewPos(scu->mainModule, pos);
     gauge->scu = scu;
     gauge->shown = FALSE;
     gauge->active = TRUE;
@@ -2665,7 +2665,7 @@ static void BtlvScuGauge_Init(BtlvScuGauge *gauge, BtlvScu *scu, u8 pos) {
 static void BtlvScuGauge_Quit(BtlvScuGauge *gauge) {
     if (gauge->active) {
         if (gauge->shown) {
-            BtlvEffect_DelGauge(gauge->viewPos);
+            BtlvEffect_DelGauge(gauge->viewPosition);
             gauge->shown = FALSE;
         }
         gauge->mon = NULL;
@@ -2675,7 +2675,7 @@ static void BtlvScuGauge_Quit(BtlvScuGauge *gauge) {
 
 static void BtlvScuGauge_Hide(BtlvScuGauge *gauge) {
     if (gauge->shown) {
-        BtlvEffect_DelGauge(gauge->viewPos);
+        BtlvEffect_DelGauge(gauge->viewPosition);
         gauge->shown = FALSE;
     }
 }
@@ -2684,7 +2684,7 @@ static void BtlvScuGauge_Show(BtlvScuGauge *gauge) {
     if (gauge->active) {
         gauge->mon = PokeCon_GetPosMonInner(gauge->scu->pokeCon, gauge->pos);
         if (!IsFainted(gauge->mon)) {
-            BtlvEffect_AddGauge(gauge->scu->mainModule, gauge->mon, gauge->viewPos);
+            BtlvEffect_AddGauge(gauge->scu->mainModule, gauge->mon, gauge->viewPosition);
             gauge->shown = TRUE;
         }
     }

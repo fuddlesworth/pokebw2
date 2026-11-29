@@ -5774,7 +5774,8 @@ enum {
 };
 
 static BOOL BattleClient_ScStatDownEffect(BtlClient *client, s32 *seq, const u32 *args) {
-    u8 viewPos = BattlePosToViewPos(client->mainModule, MonIDToBattlePos(client->mainModule, client->pokeCon, args[0]));
+    u8 viewPosition =
+        BattlePosToViewPos(client->mainModule, MonIDToBattlePos(client->mainModule, client->pokeCon, args[0]));
 
     switch (*seq) {
     case STAT_DOWN_SEQ_START:
@@ -5784,11 +5785,11 @@ static BOOL BattleClient_ScStatDownEffect(BtlClient *client, s32 *seq, const u32
         if (!IsBattleSceneOff(client->mainModule)) {
             return TRUE;
         }
-        BtlvCore_StartRankDownEffect(client->viewCore, viewPos);
+        BtlvCore_StartRankDownEffect(client->viewCore, viewPosition);
         (*seq)++;
         break;
     case STAT_DOWN_SEQ_WAIT:
-        if (BtlvCore_WaitRankEffect(client->viewCore, viewPos)) {
+        if (BtlvCore_WaitRankEffect(client->viewCore, viewPosition)) {
             return TRUE;
         }
         break;
@@ -5803,7 +5804,8 @@ enum {
 };
 
 static BOOL BattleClient_ScStatUpEffect(BtlClient *client, s32 *seq, const u32 *args) {
-    u8 viewPos = BattlePosToViewPos(client->mainModule, MonIDToBattlePos(client->mainModule, client->pokeCon, args[0]));
+    u8 viewPosition =
+        BattlePosToViewPos(client->mainModule, MonIDToBattlePos(client->mainModule, client->pokeCon, args[0]));
 
     switch (*seq) {
     case STAT_UP_SEQ_START:
@@ -5813,11 +5815,11 @@ static BOOL BattleClient_ScStatUpEffect(BtlClient *client, s32 *seq, const u32 *
         if (!IsBattleSceneOff(client->mainModule)) {
             return TRUE;
         }
-        BtlvCore_StartRankUpEffect(client->viewCore, viewPos);
+        BtlvCore_StartRankUpEffect(client->viewCore, viewPosition);
         (*seq)++;
         break;
     case STAT_UP_SEQ_WAIT:
-        if (BtlvCore_WaitRankEffect(client->viewCore, viewPos)) {
+        if (BtlvCore_WaitRankEffect(client->viewCore, viewPosition)) {
             return TRUE;
         }
         break;
@@ -6091,12 +6093,12 @@ enum {
 static BOOL BattleClient_ScSubstituteDelete(BtlClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case SUBSTITUTE_DELETE_SEQ_START: {
-        u8 viewPos = BattlePosToViewPos(client->mainModule, args[0]);
+        u8 viewPosition = BattlePosToViewPos(client->mainModule, args[0]);
 
         if (BattleClient_IsChapterSkipping(client)) {
             BtlvEffect_SetMuteSE(TRUE);
         }
-        BtlvEffect_StartEffect26F(viewPos);
+        BtlvEffect_StartEffect26F(viewPosition);
         (*seq)++;
         break;
     }

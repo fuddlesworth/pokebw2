@@ -125,7 +125,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="list the renames and change nothing")
     args = parser.parse_args()
 
-    # The battle effect VM's commands take their names from btlv_effvm.c's MOVE_SCRCMD
+    # The battle effect VM's commands take their names from btlv_effvm.c's MOVE_SCRIPT_COMMAND
     btlv_effvm_script.sync(args.dry_run)
     # The musical stage's, from script_command.c's STA_SCRIPT_COMMANDS
     sta_script.sync(args.dry_run)

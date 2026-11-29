@@ -11,7 +11,7 @@
         },
         "types": {
             "type": "array",
-            "description": "types.json: each background type, a battle's bgType, which a zone's battle_bg gives (BtlvEffectBgData in btlv_effect.c)",
+            "description": "types.json: each background type, a battle's bgType, which a zone's battle_bg gives (BattleViewEffectBgData in btlv_effect.c)",
             "items": {
                 "$ref": "#/$defs/type"
             }

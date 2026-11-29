@@ -10,90 +10,90 @@
     .set TRUE, 1
 
     // The first effect number of a/0/6/6 (btlv_effvm.c); those below it are moves
-    .set BTLV_EFFECT_FIRST, 0x231
+    .set BATTLE_VIEW_EFFECT_FIRST, 0x231
 
-    // The targets besides the positions 0 to 13; ALL and the sides only for several (BtlvEffvm_GetTargetPositions)
-    .set EFFVM_ATTACKER, 14
-    .set EFFVM_ATTACKER_PARTNER, 15
-    .set EFFVM_DEFENDER, 16
-    .set EFFVM_DEFENDER_PARTNER, 17
-    .set EFFVM_ALL, 18
-    .set EFFVM_PLAYER_SIDE, 19
-    .set EFFVM_ENEMY_SIDE, 20
+    // The targets besides the positions 0 to 13; ALL and the sides only for several (BattleViewEffectVM_GetTargetPositions)
+    .set EFFECT_VM_ATTACKER, 14
+    .set EFFECT_VM_ATTACKER_PARTNER, 15
+    .set EFFECT_VM_DEFENDER, 16
+    .set EFFECT_VM_DEFENDER_PARTNER, 17
+    .set EFFECT_VM_ALL, 18
+    .set EFFECT_VM_PLAYER_SIDE, 19
+    .set EFFECT_VM_ENEMY_SIDE, 20
 
-    // The emitters' positions besides 0 to 7 (BtlvEffvm_InitEmitter); MIRRORED mirrors the spin axis
-    .set EFFVM_EMIT_ATTACKER, 9
-    .set EFFVM_EMIT_ATTACKER_MIRRORED, 10
-    .set EFFVM_EMIT_DEFENDER, 11
-    .set EFFVM_EMIT_DEFENDER_MIRRORED, 12
+    // The emitters' positions besides 0 to 7 (BattleViewEffectVM_InitEmitter); MIRRORED mirrors the spin axis
+    .set EFFECT_VM_EMIT_ATTACKER, 9
+    .set EFFECT_VM_EMIT_ATTACKER_MIRRORED, 10
+    .set EFFECT_VM_EMIT_DEFENDER, 11
+    .set EFFECT_VM_EMIT_DEFENDER_MIRRORED, 12
 
     // The sides of PlaySE's pan, which takes a position too
-    .set EFFVM_PAN_LEFT, 0
-    .set EFFVM_PAN_RIGHT, 1
-    .set EFFVM_PAN_CENTER, 2
+    .set EFFECT_VM_PAN_LEFT, 0
+    .set EFFECT_VM_PAN_RIGHT, 1
+    .set EFFECT_VM_PAN_CENTER, 2
 
-    // What Wait waits for (BtlvEffvm_WaitNative)
-    .set EFFVM_WAIT_ALL, 0
-    .set EFFVM_WAIT_CAMERA, 1
-    .set EFFVM_WAIT_PARTICLES, 2
-    .set EFFVM_WAIT_MCSS, 3
-    .set EFFVM_WAIT_TRAINER_ANIM, 4
-    .set EFFVM_WAIT_BG, 5
-    .set EFFVM_WAIT_STAGE_FADE, 6
-    .set EFFVM_WAIT_FIELD_FADE, 7
-    .set EFFVM_WAIT_STAGE_FIELD_FADE, 8
-    .set EFFVM_WAIT_PALETTE_FADE, 9
-    .set EFFVM_WAIT_SE, 10
-    .set EFFVM_WAIT_SE_PLAYER_1, 11
-    .set EFFVM_WAIT_SE_PLAYER_2, 12
-    .set EFFVM_WAIT_SE_PLAYER_4, 13
-    .set EFFVM_WAIT_SE_PLAYER_3, 14
-    .set EFFVM_WAIT_SE_PLAYER_0, 15
-    .set EFFVM_WAIT_CRY, 16
-    .set EFFVM_WAIT_WINDOW, 17
-    .set EFFVM_WAIT_PAL_ANIM, 18
-    .set EFFVM_WAIT_BG_WAVE, 19
+    // What Wait waits for (BattleViewEffectVM_WaitNative)
+    .set EFFECT_VM_WAIT_ALL, 0
+    .set EFFECT_VM_WAIT_CAMERA, 1
+    .set EFFECT_VM_WAIT_PARTICLES, 2
+    .set EFFECT_VM_WAIT_MULTI_CELL_SPRITE, 3
+    .set EFFECT_VM_WAIT_TRAINER_ANIM, 4
+    .set EFFECT_VM_WAIT_BG, 5
+    .set EFFECT_VM_WAIT_STAGE_FADE, 6
+    .set EFFECT_VM_WAIT_FIELD_FADE, 7
+    .set EFFECT_VM_WAIT_STAGE_FIELD_FADE, 8
+    .set EFFECT_VM_WAIT_PALETTE_FADE, 9
+    .set EFFECT_VM_WAIT_SE, 10
+    .set EFFECT_VM_WAIT_SE_PLAYER_1, 11
+    .set EFFECT_VM_WAIT_SE_PLAYER_2, 12
+    .set EFFECT_VM_WAIT_SE_PLAYER_4, 13
+    .set EFFECT_VM_WAIT_SE_PLAYER_3, 14
+    .set EFFECT_VM_WAIT_SE_PLAYER_0, 15
+    .set EFFECT_VM_WAIT_CRY, 16
+    .set EFFECT_VM_WAIT_WINDOW, 17
+    .set EFFECT_VM_WAIT_PALETTE_ANIM, 18
+    .set EFFECT_VM_WAIT_BG_WAVE, 19
 
-    // The comparisons of IfVarConst and IfVarVar (BtlvEffvm_JumpIf)
-    .set EFFVM_CMP_EQ, 0
-    .set EFFVM_CMP_NE, 1
-    .set EFFVM_CMP_LT, 2
-    .set EFFVM_CMP_GT, 3
-    .set EFFVM_CMP_LE, 4
-    .set EFFVM_CMP_GE, 5
+    // The comparisons of IfVarConst and IfVarVar (BattleViewEffectVM_JumpIf)
+    .set EFFECT_VM_CMP_EQ, 0
+    .set EFFECT_VM_CMP_NE, 1
+    .set EFFECT_VM_CMP_LT, 2
+    .set EFFECT_VM_CMP_GT, 3
+    .set EFFECT_VM_CMP_LE, 4
+    .set EFFECT_VM_CMP_GE, 5
 
-    // The variables (BtlvEffvm_GetVariable); those of each position take it added, from 0 to 7
-    .set EFFVM_VAR_WEIGHT, 0
-    .set EFFVM_VAR_ATTACKER_WEIGHT, 8
-    .set EFFVM_VAR_TARGET, 9
-    .set EFFVM_VAR_VARIANT, 10
-    .set EFFVM_VAR_PARAM_2, 11
-    .set EFFVM_VAR_SHAKES, 12
-    .set EFFVM_VAR_CAUGHT, 13
-    .set EFFVM_VAR_CRITICAL, 14
-    .set EFFVM_VAR_ITEM, 15
-    .set EFFVM_VAR_VALUE, 16
-    .set EFFVM_VAR_ATTACKER, 17
-    .set EFFVM_VAR_ATTACKER_VANISH, 18
-    .set EFFVM_VAR_ATTACKER_SIDE, 19
-    .set EFFVM_VAR_RARE, 20
-    .set EFFVM_VAR_ATTACKER_RARE, 28
-    .set EFFVM_VAR_NO_BOUNCE, 29
-    .set EFFVM_VAR_ATTACKER_NO_BOUNCE, 37
-    .set EFFVM_VAR_IS_MULTI, 38
-    .set EFFVM_VAR_BATTLE_STYLE, 39
-    .set EFFVM_VAR_TRAINER_TYPE, 40
-    .set EFFVM_VAR_STOP_CELL_FLAGS, 44
-    .set EFFVM_VAR_ATTACKER_STOP_CELL_FLAGS, 52
-    .set EFFVM_VAR_MCSS_SCALED, 53
-    .set EFFVM_VAR_CAMERA_SAVED, 54
-    .set EFFVM_VAR_MESSAGE_IDLE_RESTORE, 55
-    .set EFFVM_VAR_CAMERA_LOCKED, 56
-    .set EFFVM_VAR_DEFENDER, 57
-    .set EFFVM_VAR_N_POKEMON, 58
-    .set EFFVM_VAR_ATTACKER_N_POKEMON, 66
-    .set EFFVM_VAR_FAMOUS, 67
-    .set EFFVM_VAR_ATTACKER_FAMOUS, 75
+    // The variables (BattleViewEffectVM_GetVariable); those of each position take it added, from 0 to 7
+    .set EFFECT_VM_VAR_WEIGHT, 0
+    .set EFFECT_VM_VAR_ATTACKER_WEIGHT, 8
+    .set EFFECT_VM_VAR_TARGET, 9
+    .set EFFECT_VM_VAR_VARIANT, 10
+    .set EFFECT_VM_VAR_PARAM_2, 11
+    .set EFFECT_VM_VAR_SHAKES, 12
+    .set EFFECT_VM_VAR_CAUGHT, 13
+    .set EFFECT_VM_VAR_CRITICAL, 14
+    .set EFFECT_VM_VAR_ITEM, 15
+    .set EFFECT_VM_VAR_VALUE, 16
+    .set EFFECT_VM_VAR_ATTACKER, 17
+    .set EFFECT_VM_VAR_ATTACKER_VANISH, 18
+    .set EFFECT_VM_VAR_ATTACKER_SIDE, 19
+    .set EFFECT_VM_VAR_RARE, 20
+    .set EFFECT_VM_VAR_ATTACKER_RARE, 28
+    .set EFFECT_VM_VAR_NO_BOUNCE, 29
+    .set EFFECT_VM_VAR_ATTACKER_NO_BOUNCE, 37
+    .set EFFECT_VM_VAR_IS_MULTI, 38
+    .set EFFECT_VM_VAR_BATTLE_STYLE, 39
+    .set EFFECT_VM_VAR_TRAINER_TYPE, 40
+    .set EFFECT_VM_VAR_STOP_CELL_FLAGS, 44
+    .set EFFECT_VM_VAR_ATTACKER_STOP_CELL_FLAGS, 52
+    .set EFFECT_VM_VAR_MULTI_CELL_SPRITE_SCALED, 53
+    .set EFFECT_VM_VAR_CAMERA_SAVED, 54
+    .set EFFECT_VM_VAR_MESSAGE_IDLE_RESTORE, 55
+    .set EFFECT_VM_VAR_CAMERA_LOCKED, 56
+    .set EFFECT_VM_VAR_DEFENDER, 57
+    .set EFFECT_VM_VAR_N_POKEMON, 58
+    .set EFFECT_VM_VAR_ATTACKER_N_POKEMON, 66
+    .set EFFECT_VM_VAR_FAMOUS, 67
+    .set EFFECT_VM_VAR_ATTACKER_FAMOUS, 75
 
     .macro EffvmCommand id
     .2byte \id
@@ -158,7 +158,7 @@ ScriptStart:
     .endm
 
     // 0 for attacker_only sets how the Pokemon face the camera
-    .macro McssCameraMode type, attacker_only
+    .macro MultiCellSpriteCameraMode type, attacker_only
     EffvmCommand 4
     .4byte \type
     .4byte \attacker_only
@@ -342,7 +342,7 @@ ScriptStart:
     .endm
 
     // Moves the Pokemon
-    .macro McssMoveXY targets, type, x, y, frames, wait, times
+    .macro MultiCellSpriteMoveXY targets, type, x, y, frames, wait, times
     EffvmCommand 18
     .4byte \targets
     .4byte \type
@@ -354,7 +354,7 @@ ScriptStart:
     .endm
 
     // Moves the Pokemon around a circle
-    .macro McssCircle targets, mode, start, radius1, radius2, frames, wait, count, turn_wait
+    .macro MultiCellSpriteCircle targets, mode, start, radius1, radius2, frames, wait, count, turn_wait
     EffvmCommand 19
     .4byte \targets
     .4byte \mode
@@ -367,7 +367,7 @@ ScriptStart:
     .4byte \turn_wait
     .endm
 
-    .macro McssShake targets, axis, start_angle, end_angle, amplitude, frames
+    .macro MultiCellSpriteShake targets, axis, start_angle, end_angle, amplitude, frames
     EffvmCommand 20
     .4byte \targets
     .4byte \axis
@@ -377,7 +377,7 @@ ScriptStart:
     .4byte \frames
     .endm
 
-    .macro McssScale targets, type, x, y, frames, wait, times
+    .macro MultiCellSpriteScale targets, type, x, y, frames, wait, times
     EffvmCommand 21
     .4byte \targets
     .4byte \type
@@ -388,7 +388,7 @@ ScriptStart:
     .4byte \times
     .endm
 
-    .macro McssRotate targets, type, angle, frames, wait, times
+    .macro MultiCellSpriteRotate targets, type, angle, frames, wait, times
     EffvmCommand 22
     .4byte \targets
     .4byte \type
@@ -398,7 +398,7 @@ ScriptStart:
     .4byte \times
     .endm
 
-    .macro McssAlpha targets, type, alpha, frames, wait, times
+    .macro MultiCellSpriteAlpha targets, type, alpha, frames, wait, times
     EffvmCommand 23
     .4byte \targets
     .4byte \type
@@ -408,7 +408,7 @@ ScriptStart:
     .4byte \times
     .endm
 
-    .macro McssMosaic targets, type, level, frames, wait, times
+    .macro MultiCellSpriteMosaic targets, type, level, frames, wait, times
     EffvmCommand 24
     .4byte \targets
     .4byte \type
@@ -418,7 +418,7 @@ ScriptStart:
     .4byte \times
     .endm
 
-    .macro McssBlink targets, type, wait, times
+    .macro MultiCellSpriteBlink targets, type, wait, times
     EffvmCommand 25
     .4byte \targets
     .4byte \type
@@ -427,13 +427,13 @@ ScriptStart:
     .endm
 
     // Hides or shows the Pokemon
-    .macro McssSetVanish targets, vanish
+    .macro MultiCellSpriteSetVanish targets, vanish
     EffvmCommand 26
     .4byte \targets
     .4byte \vanish
     .endm
 
-    .macro McssPalFade targets, start_evy, end_evy, wait, color
+    .macro MultiCellSpritePaletteFade targets, start_evy, end_evy, wait, color
     EffvmCommand 27
     .4byte \targets
     .4byte \start_evy
@@ -442,19 +442,19 @@ ScriptStart:
     .4byte \color
     .endm
 
-    .macro McssSetMode targets, mode
+    .macro MultiCellSpriteSetMode targets, mode
     EffvmCommand 28
     .4byte \targets
     .4byte \mode
     .endm
 
-    .macro McssSetValue targets, value
+    .macro MultiCellSpriteSetValue targets, value
     EffvmCommand 29
     .4byte \targets
     .4byte \value
     .endm
 
-    .macro McssScaleTo targets, type, x, y, frames, wait, times
+    .macro MultiCellSpriteScaleTo targets, type, x, y, frames, wait, times
     EffvmCommand 30
     .4byte \targets
     .4byte \type
@@ -493,13 +493,13 @@ ScriptStart:
     .4byte \times
     .endm
 
-    .macro McssPlayAnim pos, anim
+    .macro MultiCellSpritePlayAnim pos, anim
     EffvmCommand 34
     .4byte \pos
     .4byte \anim
     .endm
 
-    .macro DeleteMcss trainer
+    .macro DeleteMultiCellSprite trainer
     EffvmCommand 35
     .4byte \trainer
     .endm
@@ -531,7 +531,7 @@ ScriptStart:
     .endm
 
     // Animates BG 3's palette from a file of ARCID_BTLV_EFFVM_PAL_ANIM
-    .macro BgPalAnim file, loops
+    .macro BgPaletteAnim file, loops
     EffvmCommand 39
     .4byte \file
     .4byte \loops
@@ -583,7 +583,7 @@ ScriptStart:
     .endm
 
     // Adds a cell actor
-    .macro ClactAdd index, file, target, offset_x, offset_y, scale_x, scale_y
+    .macro CellActorAdd index, file, target, offset_x, offset_y, scale_x, scale_y
     EffvmCommand 45
     .4byte \index
     .4byte \file
@@ -594,7 +594,7 @@ ScriptStart:
     .4byte \scale_y
     .endm
 
-    .macro ClactMove index, type, x, y, frames, wait, count
+    .macro CellActorMove index, type, x, y, frames, wait, count
     EffvmCommand 46
     .4byte \index
     .4byte \type
@@ -605,7 +605,7 @@ ScriptStart:
     .4byte \count
     .endm
 
-    .macro ClactScale index, type, x, y, frames, wait, count
+    .macro CellActorScale index, type, x, y, frames, wait, count
     EffvmCommand 47
     .4byte \index
     .4byte \type
@@ -616,13 +616,13 @@ ScriptStart:
     .4byte \count
     .endm
 
-    .macro ClactSetAnim index, sequence
+    .macro CellActorSetAnim index, sequence
     EffvmCommand 48
     .4byte \index
     .4byte \sequence
     .endm
 
-    .macro ClactPalFade index, start, end, delay, color
+    .macro CellActorPaletteFade index, start, end, delay, color
     EffvmCommand 49
     .4byte \index
     .4byte \start
@@ -631,7 +631,7 @@ ScriptStart:
     .4byte \color
     .endm
 
-    .macro ClactDelete index
+    .macro CellActorDelete index
     EffvmCommand 50
     .4byte \index
     .endm
@@ -721,14 +721,14 @@ ScriptStart:
     .4byte \jump - (. + 4)
     .endm
 
-    .macro IfPokeExists pos, exists, jump
+    .macro IfPokemonExists pos, exists, jump
     EffvmCommand 61
     .4byte \pos
     .4byte \exists
     .4byte \jump - (. + 4)
     .endm
 
-    // Sets the script's value, variable EFFVM_VAR_VALUE
+    // Sets the script's value, variable EFFECT_VM_VAR_VALUE
     .macro SetValue value
     EffvmCommand 62
     .4byte \value
@@ -740,14 +740,14 @@ ScriptStart:
     .4byte \var
     .endm
 
-    // Sets the variables that come from BtlvEffvmParam, and 53 to 56
+    // Sets the variables that come from BattleViewEffectVMParam, and 53 to 56
     .macro SetVar var, value
     EffvmCommand 64
     .4byte \var
     .4byte \value
     .endm
 
-    .macro McssEffect type, targets, arg
+    .macro MultiCellSpriteEffect type, targets, arg
     EffvmCommand 65
     .4byte \type
     .4byte \targets
@@ -755,7 +755,7 @@ ScriptStart:
     .endm
 
     // Gives the attacker the defender's sprite, as Transform does
-    .macro McssSwap
+    .macro MultiCellSpriteSwap
     EffvmCommand 66
     .endm
 
@@ -787,7 +787,7 @@ ScriptStart:
     .4byte \scale_y
     .endm
 
-    // Runs another effect's script and comes back; EFFVM_ATTACKER and EFFVM_DEFENDER keep the attacker and the defender
+    // Runs another effect's script and comes back; EFFECT_VM_ATTACKER and EFFECT_VM_DEFENDER keep the attacker and the defender
     .macro Call effect, attacker, defender
     EffvmCommand 70
     .4byte \effect
@@ -821,7 +821,7 @@ ScriptStart:
     .4byte \side
     .endm
 
-    .macro McssReset check
+    .macro MultiCellSpriteReset check
     EffvmCommand 76
     .4byte \check
     .endm

@@ -49,8 +49,8 @@ enum {
 // Set once the player knows whose PC the boxes are
 #define FLAG_BATTLE_RETURN_BOX_MESSAGE 0x96b
 
-// An entry of file 0 of archive 151 by the field environment's bgType; BtlvEffectBgData in btlv_effect.c names the
-// record whole, and only the terrain of Burmy's form is read here
+// An entry of file 0 of archive 151 by the field environment's bgType; BattleViewEffectBgData in btlv_effect.c names
+// the record whole, and only the terrain of Burmy's form is read here
 typedef struct {
     u8 light;
     u8 seasonal;

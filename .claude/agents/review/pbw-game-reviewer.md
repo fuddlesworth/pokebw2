@@ -55,7 +55,7 @@ The caller applies your fixes without re-deriving them, so a confident wrong cla
 - A dummy local for the register allocator: `f32 zero = 0.0f` (building_enter_effect.c), `int side` set to 0 then 1
   instead of a ternary (btlv_effvm.c), a local kept with "fetched and never used" (gimmick_plasma_frigate_deck.c).
 - A macro expanded by hand (`FX32_CONST`), one expression split into two statements to stop a fold
-  (`winV -= 0x100; winV++;`).
+  (`windowV -= 0x100; windowV++;`).
 - `extern` of the file's own data instead of defining it (fieldmap.c's sixteen), other files' prototypes in a `.c`
   (clact.c, wordset.c).
 - A comment that narrates the matching ("c is declared first to match"), a row that narrates history.

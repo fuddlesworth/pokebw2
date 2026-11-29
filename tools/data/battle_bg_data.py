@@ -6,7 +6,7 @@ does.
     battle_bg_data.py dump extract/b2_us/files res/battle/backgrounds
     battle_bg_data.py pack res/battle/backgrounds ARCHIVE
 
-- types.json (file 0, BtlvEffectBgData in btlv_effect.c) is each background type, a battle's fieldEnv.bgType (a zone's
+- types.json (file 0, BattleViewEffectBgData in btlv_effect.c) is each background type, a battle's fieldEnv.bgType (a zone's
   battle_bg): whether the zone's light lights the battle, whether the season picks the variant, and by the battle's
   terrain, the field (the backdrop) and the stage (the ground the Pokémon stand on) it shows. The stage is also the
   terrain that Burmy changes its form for (EventBattleReturn_GetBurmyTerrain).

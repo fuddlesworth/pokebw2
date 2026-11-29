@@ -970,7 +970,7 @@ it, the same in both versions, and `pwt_trainers.schema.json` describes the fiel
 
 The battle backgrounds' tables (`a/1/5/1`, `ARCID_BATTLE_BG_DATA`) are `res/battle/backgrounds/`, a list for each of
 the archive's files, which `tools/data/battle_bg_data.py` packs. `types.json` is the background types, a zone's
-`battle_bg` (`BtlvEffectBgData`, `move_effect/move_effect_battle_view_effect.c`): whether the zone's light lights the battle, whether the season picks
+`battle_bg` (`BattleViewEffectBgData`, `move_effect/move_effect_battle_view_effect.c`): whether the zone's light lights the battle, whether the season picks
 the variant, and for each of the battle's 20 terrains the field, the backdrop, and the stage, the ground the Pokémon
 stand on, by their places in the other two lists; the stage is also the terrain that Burmy changes its form for.
 `fields.json` (`battle/view/view_field.c`) is each field's model and three animations, and `stages.json` (`battle/view/view_stage.c`) each

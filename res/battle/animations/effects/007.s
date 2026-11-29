@@ -1,4 +1,4 @@
-// Effect BTLV_EFFECT_FIRST + 7 (0x238): member 7 of a/0/6/6
+// Effect BATTLE_VIEW_EFFECT_FIRST + 7 (0x238): member 7 of a/0/6/6
 
 #include "asm/btlv_effvm.inc"
 
@@ -6,5 +6,5 @@
     ScriptVariant Effect007
 
 Effect007:
-    Wait EFFVM_WAIT_TRAINER_ANIM
+    Wait EFFECT_VM_WAIT_TRAINER_ANIM
     End

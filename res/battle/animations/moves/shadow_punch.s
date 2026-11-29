@@ -7,28 +7,28 @@
 
 ShadowPunch:
     CameraMovePreset 1, 15, 24, 0, 0
-    Wait EFFVM_WAIT_ALL
-    McssPalFade EFFVM_ATTACKER, 0, 13, 0, 0
-    Wait EFFVM_WAIT_ALL
+    Wait EFFECT_VM_WAIT_ALL
+    MultiCellSpritePaletteFade EFFECT_VM_ATTACKER, 0, 13, 0, 0
+    Wait EFFECT_VM_WAIT_ALL
     SetYield FALSE
-    PlaySE SEQ_SE_W002_01, 2, EFFVM_ATTACKER, 0, 0, 120, 0, 0, 0
-    PlaySE SEQ_SE_W325_BUNN, 1, EFFVM_ATTACKER, 0, -300, 127, 0, 0, 0
+    PlaySE SEQ_SE_W002_01, 2, EFFECT_VM_ATTACKER, 0, 0, 120, 0, 0, 0
+    PlaySE SEQ_SE_W325_BUNN, 1, EFFECT_VM_ATTACKER, 0, -300, 127, 0, 0, 0
     SetYield TRUE
     ParticleLoad 499
-    McssMoveXY EFFVM_ATTACKER, 2, 0x2000, 0, 3, 0, 1
+    MultiCellSpriteMoveXY EFFECT_VM_ATTACKER, 2, 0x2000, 0, 3, 0, 1
     CameraMovePreset 1, 16, 24, 0, 0
-    Wait EFFVM_WAIT_ALL
-    EmitterAddOrtho 499, 3, EFFVM_EMIT_DEFENDER, 8, 0, 0x2000, 0, 0x800, 0x1000, 0x800, 0x1000
-    EmitterAddOrtho 499, 0, EFFVM_EMIT_DEFENDER, 8, 0, 0x2000, 0, 0x800, 0x1000, 0x800, 0x1000
-    EmitterAddOrtho 499, 1, EFFVM_EMIT_DEFENDER, 8, 0, 0x2000, 0, 0x800, 0x1000, 0x800, 0x1000
+    Wait EFFECT_VM_WAIT_ALL
+    EmitterAddOrtho 499, 3, EFFECT_VM_EMIT_DEFENDER, 8, 0, 0x2000, 0, 0x800, 0x1000, 0x800, 0x1000
+    EmitterAddOrtho 499, 0, EFFECT_VM_EMIT_DEFENDER, 8, 0, 0x2000, 0, 0x800, 0x1000, 0x800, 0x1000
+    EmitterAddOrtho 499, 1, EFFECT_VM_EMIT_DEFENDER, 8, 0, 0x2000, 0, 0x800, 0x1000, 0x800, 0x1000
     SetYield FALSE
-    PlaySE SEQ_SE_W001_01, 2, EFFVM_DEFENDER, 8, 0, 120, 0, 0, 0
+    PlaySE SEQ_SE_W001_01, 2, EFFECT_VM_DEFENDER, 8, 0, 120, 0, 0, 0
     SetYield TRUE
-    McssSetVanish EFFVM_DEFENDER, TRUE
-    McssScale EFFVM_DEFENDER, 2, -0x333, 0x333, 4, 1, 1
-    Wait EFFVM_WAIT_ALL
-    McssPalFade EFFVM_ATTACKER, 13, 0, 0, 0
+    MultiCellSpriteSetVanish EFFECT_VM_DEFENDER, TRUE
+    MultiCellSpriteScale EFFECT_VM_DEFENDER, 2, -0x333, 0x333, 4, 1, 1
+    Wait EFFECT_VM_WAIT_ALL
+    MultiCellSpritePaletteFade EFFECT_VM_ATTACKER, 13, 0, 0, 0
     CameraMovePreset 1, 17, 24, 0, 0
-    McssSetVanish EFFVM_DEFENDER, FALSE
-    Wait EFFVM_WAIT_ALL
+    MultiCellSpriteSetVanish EFFECT_VM_DEFENDER, FALSE
+    Wait EFFECT_VM_WAIT_ALL
     End

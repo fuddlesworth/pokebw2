@@ -1,4 +1,4 @@
-// Effect BTLV_EFFECT_FIRST + 64 (0x271): member 64 of a/0/6/6
+// Effect BATTLE_VIEW_EFFECT_FIRST + 64 (0x271): member 64 of a/0/6/6
 
 #include "asm/btlv_effvm.inc"
 
@@ -7,10 +7,10 @@
 
 Effect064:
     CameraMovePreset 1, 8, 16, 0, 0
-    McssCameraMode 0, 0
-    McssMoveXY 9, 1, -0x2000, 0, 16, 0, 0
-    McssAlpha 9, 1, 8, 16, 0, 0
-    Wait EFFVM_WAIT_ALL
-    DeleteMcss 9
+    MultiCellSpriteCameraMode 0, 0
+    MultiCellSpriteMoveXY 9, 1, -0x2000, 0, 16, 0, 0
+    MultiCellSpriteAlpha 9, 1, 8, 16, 0, 0
+    Wait EFFECT_VM_WAIT_ALL
+    DeleteMultiCellSprite 9
     End
     .balign 4

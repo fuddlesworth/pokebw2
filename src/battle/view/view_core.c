@@ -122,7 +122,7 @@ typedef struct BtlvSwapWork {
 typedef struct BtlvRotateWork {
     u8 clientId;
     u8 dir;
-    u8 viewPos[3];
+    u8 viewPosition[3];
     u8 pos[3];
 } BtlvRotateWork;
 
@@ -1717,9 +1717,9 @@ void BtlvCore_StartRotation(BtlvCore *core, u8 clientId, u8 dir) {
         work->pos[0] = GetClientBattlePos(core->mainModule, clientId, 0);
         work->pos[1] = GetClientBattlePos(core->mainModule, clientId, 1);
         work->pos[2] = GetClientBattlePos(core->mainModule, clientId, 2);
-        work->viewPos[0] = BattlePosToViewPos(core->mainModule, work->pos[0]);
-        work->viewPos[1] = BattlePosToViewPos(core->mainModule, work->pos[1]);
-        work->viewPos[2] = BattlePosToViewPos(core->mainModule, work->pos[2]);
+        work->viewPosition[0] = BattlePosToViewPos(core->mainModule, work->pos[0]);
+        work->viewPosition[1] = BattlePosToViewPos(core->mainModule, work->pos[1]);
+        work->viewPosition[2] = BattlePosToViewPos(core->mainModule, work->pos[2]);
         BtlvCore_SetSubProc(core, BtlvCore_ProcRotation);
     }
 }
@@ -1743,7 +1743,7 @@ BOOL BtlvCore_ProcRotation(s32 *seq, void *arg) {
     work = BtlvCore_GetWork(core, sizeof(BtlvRotateWork));
     switch (*seq) {
     case BTLV_CORE_ROTATION_SEQ_START:
-        BtlvEffect_StartRotation(work->dir, work->viewPos[0] & 1, !BattleClient_IsChapterSkipping(core->client));
+        BtlvEffect_StartRotation(work->dir, work->viewPosition[0] & 1, !BattleClient_IsChapterSkipping(core->client));
         (*seq)++;
         break;
     case BTLV_CORE_ROTATION_SEQ_HIDE_GAUGE:

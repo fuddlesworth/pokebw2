@@ -6,15 +6,15 @@ macros they are assembled with.
     btlv_effvm_script.py disasm ARCHIVE OUTPUT_DIR moves|effects  # write one .s file per script
     btlv_effvm_script.py sync [--dry-run]                         # rename the commands after their handlers
 
-src/ov168/btlv_effvm.c runs them (BtlvEffvm_Start). Effect numbers below BTLV_EFFECT_FIRST are moves, whose script is
-the member of a/0/6/5 with the move's number; the rest are the members of a/0/6/6 from BTLV_EFFECT_FIRST up. A script
+src/ov168/btlv_effvm.c runs them (BattleViewEffectVM_Start). Effect numbers below BATTLE_VIEW_EFFECT_FIRST are moves, whose script is
+the member of a/0/6/5 with the move's number; the rest are the members of a/0/6/6 from BATTLE_VIEW_EFFECT_FIRST up. A script
 file starts with the number of its variants, the turns of a two-turn move or the cases of a move that looks different
-(BtlvEffvmParam's variant), and the offset of each variant's code from the file's start, 14 times over: the game
-reads only the first. A command is a 16-bit ID, the index of its handler in btlv_effvm.c's MOVE_SCRCMD, followed by
+(BattleViewEffectVMParam's variant), and the offset of each variant's code from the file's start, 14 times over: the game
+reads only the first. A command is a 16-bit ID, the index of its handler in btlv_effvm.c's MOVE_SCRIPT_COMMAND, followed by
 32-bit arguments, which COMMANDS gives from what each handler reads. Jumps are relative to the end of the command.
 
-The commands are named after their handlers, as the field scripts' are: BtlvEffvm_CmdCameraMove is CameraMove, and
-the macros follow MOVE_SCRCMD, so that a handler renamed with rename_symbol.py renames its command with `sync`, which
+The commands are named after their handlers, as the field scripts' are: BattleViewEffectVM_CommandCameraMove is CameraMove, and
+the macros follow MOVE_SCRIPT_COMMAND, so that a handler renamed with rename_symbol.py renames its command with `sync`, which
 writes the macros again and renames the command in res/battle/animations.
 
 The .s files go through the C preprocessor, so that they can use the constants in include/constants, and assemble
@@ -34,21 +34,22 @@ from tools.data.gen_constants import load  # noqa: E402
 from tools.data.gen_constants import ordered_names  # noqa: E402
 from tools.data.narc import read_narc  # noqa: E402
 
-SOURCE = ROOT / "src" / "ov168" / "btlv_effvm.c"
+SOURCE = ROOT / "src" / "move_effect" / "move_effect_battle_view_effect_vm.c"
 INC = ROOT / "include" / "asm" / "btlv_effvm.inc"
 SCRIPTS = ROOT / "res" / "battle" / "animations"
-# Each variant's offset is written this many times; BtlvEffvm_Start reads the first
+# Each variant's offset is written this many times; BattleViewEffectVM_Start reads the first
 VARIANT_COPIES = 14
-# A handler is BtlvEffvm_Cmd<Name>, or BtlvEffect_<Name> for the one swan names, and the command is its <Name>
-HANDLER_PREFIX = re.compile(r"^(?:BtlvEffvm_Cmd|BtlvEffvm_|BtlvEffect_)")
+# A handler is BattleViewEffectVM_Command<Name>, or BattleViewEffect_<Name> for the one swan names, and the command is
+# its <Name>
+HANDLER_PREFIX = re.compile(r"^(?:BattleViewEffectVM_Command|BattleViewEffectVM_|BattleViewEffect_)")
 
 # The arguments of each command, in ID order, with their kinds, and what the command does. The kinds:
 #   value    a 32-bit value
 #   fx       an fx32, 0x1000 for 1, written in hex
 #   color    a color, RGB555, written in hex
 #   jump     a jump target, relative to the end of the command
-#   effect   an effect number: a move (MOVE_*) or BTLV_EFFECT_FIRST + the member of a/0/6/6
-#   var      a script variable, BtlvEffvm_GetVariable's ID (EFFVM_VAR_*)
+#   effect   an effect number: a move (MOVE_*) or BATTLE_VIEW_EFFECT_FIRST + the member of a/0/6/6
+#   var      a script variable, BattleViewEffectVM_GetVariable's ID (EFFVM_VAR_*)
 #   operand  a value compared with a variable, written as TRUE or FALSE where the variable is a flag
 # and the kinds in CONSTANTS. The particle resources are the members of ARCID_BTLV_EFFVM_PARTICLES
 # (res/particles/btlv_effvm_particles), and the emitters their emitters, by number.
@@ -153,9 +154,9 @@ COMMANDS = [
      "Jumps if the variable compares with the value so (EFFVM_CMP_*)"),
     ([("var", "var"), ("cmp", "cmp"), ("var2", "var"), ("jump", "jump")], ""),
     ([("pos", "value"), ("exists", "bool"), ("jump", "jump")], ""),
-    ([("value", "value")], "Sets the script's value, variable EFFVM_VAR_VALUE"),
+    ([("value", "value")], "Sets the script's value, variable EFFECT_VM_VAR_VALUE"),
     ([("var", "var")], "Loads the variable into the script's value"),
-    ([("var", "var"), ("value", "operand")], "Sets the variables that come from BtlvEffvmParam, and 53 to 56"),
+    ([("var", "var"), ("value", "operand")], "Sets the variables that come from BattleViewEffectVMParam, and 53 to 56"),
     ([("type", "value"), ("targets", "targets"), ("arg", "value")], ""),
     ([], "Gives the attacker the defender's sprite, as Transform does"),
     ([("targets", "targets"), ("speed", "value"), ("volume", "value"), ("chorus_volume", "value"),
@@ -164,7 +165,7 @@ COMMANDS = [
     ([("index", "value"), ("target", "target"), ("offset_x", "fx"), ("offset_y", "fx"), ("scale_x", "fx"),
       ("scale_y", "fx")], ""),
     ([("effect", "effect"), ("attacker", "target"), ("defender", "target")], "Runs another effect's script and comes "
-     "back; EFFVM_ATTACKER and EFFVM_DEFENDER keep the attacker and the defender"),
+     "back; EFFECT_VM_ATTACKER and EFFECT_VM_DEFENDER keep the attacker and the defender"),
     ([], "Returns from Call"),
     ([("jump", "jump")], ""),
     ([], "Waits for btlv_effect.c to resume the script"),
@@ -181,75 +182,75 @@ CONSTANTS = {
     "effect": ("constants/moves.h", "MOVE_"),
     "se": ("constants/sound.h", "SEQ_"),
 }
-# The VM's own codes, which the macros define: the positions BtlvEffvm_GetTargetPositions (targets) and
-# BtlvEffvm_GetTargetPosition (target) take besides the positions 0 to 13 themselves, the emitters' positions of
-# BtlvEffvm_InitEmitter (emit, 0 to 7 the positions, 8 the command's own point), the sides of BtlvEffvm_PlaySEAt's pan
-# (or a target), the waits of BtlvEffvm_WaitNative, the comparisons of BtlvEffvm_JumpIf, and the variables of
-# BtlvEffvm_GetVariable, where a variable of each position comes first and the attacker's after the eight
-TARGETS = {14: "EFFVM_ATTACKER", 15: "EFFVM_ATTACKER_PARTNER", 16: "EFFVM_DEFENDER", 17: "EFFVM_DEFENDER_PARTNER"}
+# The VM's own codes, which the macros define: the positions BattleViewEffectVM_GetTargetPositions (targets) and
+# BattleViewEffectVM_GetTargetPosition (target) take besides the positions 0 to 13 themselves, the emitters' positions of
+# BattleViewEffectVM_InitEmitter (emit, 0 to 7 the positions, 8 the command's own point), the sides of BattleViewEffectVM_PlaySEAt's pan
+# (or a target), the waits of BattleViewEffectVM_WaitNative, the comparisons of BattleViewEffectVM_JumpIf, and the variables of
+# BattleViewEffectVM_GetVariable, where a variable of each position comes first and the attacker's after the eight
+TARGETS = {14: "EFFECT_VM_ATTACKER", 15: "EFFECT_VM_ATTACKER_PARTNER", 16: "EFFECT_VM_DEFENDER", 17: "EFFECT_VM_DEFENDER_PARTNER"}
 CODES = {
     "target": TARGETS,
-    "targets": {**TARGETS, 18: "EFFVM_ALL", 19: "EFFVM_PLAYER_SIDE", 20: "EFFVM_ENEMY_SIDE"},
-    "emit": {9: "EFFVM_EMIT_ATTACKER", 10: "EFFVM_EMIT_ATTACKER_MIRRORED", 11: "EFFVM_EMIT_DEFENDER",
-             12: "EFFVM_EMIT_DEFENDER_MIRRORED"},
-    "pan": {0: "EFFVM_PAN_LEFT", 1: "EFFVM_PAN_RIGHT", 2: "EFFVM_PAN_CENTER", **TARGETS},
-    "wait": {0: "EFFVM_WAIT_ALL", 1: "EFFVM_WAIT_CAMERA", 2: "EFFVM_WAIT_PARTICLES", 3: "EFFVM_WAIT_MCSS",
-             4: "EFFVM_WAIT_TRAINER_ANIM", 5: "EFFVM_WAIT_BG", 6: "EFFVM_WAIT_STAGE_FADE", 7: "EFFVM_WAIT_FIELD_FADE",
-             8: "EFFVM_WAIT_STAGE_FIELD_FADE", 9: "EFFVM_WAIT_PALETTE_FADE", 10: "EFFVM_WAIT_SE",
-             15: "EFFVM_WAIT_SE_PLAYER_0", 11: "EFFVM_WAIT_SE_PLAYER_1", 12: "EFFVM_WAIT_SE_PLAYER_2",
-             14: "EFFVM_WAIT_SE_PLAYER_3", 13: "EFFVM_WAIT_SE_PLAYER_4", 16: "EFFVM_WAIT_CRY", 17: "EFFVM_WAIT_WINDOW",
-             18: "EFFVM_WAIT_PAL_ANIM", 19: "EFFVM_WAIT_BG_WAVE"},
-    "cmp": {0: "EFFVM_CMP_EQ", 1: "EFFVM_CMP_NE", 2: "EFFVM_CMP_LT", 3: "EFFVM_CMP_GT", 4: "EFFVM_CMP_LE",
-            5: "EFFVM_CMP_GE"},
+    "targets": {**TARGETS, 18: "EFFECT_VM_ALL", 19: "EFFECT_VM_PLAYER_SIDE", 20: "EFFECT_VM_ENEMY_SIDE"},
+    "emit": {9: "EFFECT_VM_EMIT_ATTACKER", 10: "EFFECT_VM_EMIT_ATTACKER_MIRRORED", 11: "EFFECT_VM_EMIT_DEFENDER",
+             12: "EFFECT_VM_EMIT_DEFENDER_MIRRORED"},
+    "pan": {0: "EFFECT_VM_PAN_LEFT", 1: "EFFECT_VM_PAN_RIGHT", 2: "EFFECT_VM_PAN_CENTER", **TARGETS},
+    "wait": {0: "EFFECT_VM_WAIT_ALL", 1: "EFFECT_VM_WAIT_CAMERA", 2: "EFFECT_VM_WAIT_PARTICLES", 3: "EFFECT_VM_WAIT_MULTI_CELL_SPRITE",
+             4: "EFFECT_VM_WAIT_TRAINER_ANIM", 5: "EFFECT_VM_WAIT_BG", 6: "EFFECT_VM_WAIT_STAGE_FADE", 7: "EFFECT_VM_WAIT_FIELD_FADE",
+             8: "EFFECT_VM_WAIT_STAGE_FIELD_FADE", 9: "EFFECT_VM_WAIT_PALETTE_FADE", 10: "EFFECT_VM_WAIT_SE",
+             15: "EFFECT_VM_WAIT_SE_PLAYER_0", 11: "EFFECT_VM_WAIT_SE_PLAYER_1", 12: "EFFECT_VM_WAIT_SE_PLAYER_2",
+             14: "EFFECT_VM_WAIT_SE_PLAYER_3", 13: "EFFECT_VM_WAIT_SE_PLAYER_4", 16: "EFFECT_VM_WAIT_CRY", 17: "EFFECT_VM_WAIT_WINDOW",
+             18: "EFFECT_VM_WAIT_PALETTE_ANIM", 19: "EFFECT_VM_WAIT_BG_WAVE"},
+    "cmp": {0: "EFFECT_VM_CMP_EQ", 1: "EFFECT_VM_CMP_NE", 2: "EFFECT_VM_CMP_LT", 3: "EFFECT_VM_CMP_GT", 4: "EFFECT_VM_CMP_LE",
+            5: "EFFECT_VM_CMP_GE"},
     "bool": {0: "FALSE", 1: "TRUE"},
 }
 # The variables: the name, the first ID, the number of IDs (8 for one per position) and whether it is a flag
 VARIABLES = [
-    ("EFFVM_VAR_WEIGHT", 0, 8, False),  # BtlvMcss_GetWeight
-    ("EFFVM_VAR_ATTACKER_WEIGHT", 8, 1, False),
-    ("EFFVM_VAR_TARGET", 9, 1, False),  # BtlvEffvmParam's fields, which SetVar sets
-    ("EFFVM_VAR_VARIANT", 10, 1, False),
-    ("EFFVM_VAR_PARAM_2", 11, 1, False),
-    ("EFFVM_VAR_SHAKES", 12, 1, False),
-    ("EFFVM_VAR_CAUGHT", 13, 1, False),
-    ("EFFVM_VAR_CRITICAL", 14, 1, False),
-    ("EFFVM_VAR_ITEM", 15, 1, False),
-    ("EFFVM_VAR_VALUE", 16, 1, False),  # the script's value, which SetValue and LoadVar set
-    ("EFFVM_VAR_ATTACKER", 17, 1, False),
-    ("EFFVM_VAR_ATTACKER_VANISH", 18, 1, True),
-    ("EFFVM_VAR_ATTACKER_SIDE", 19, 1, False),
-    ("EFFVM_VAR_RARE", 20, 8, True),  # BTLV_MCSS_FLAG_RARE
-    ("EFFVM_VAR_ATTACKER_RARE", 28, 1, True),
-    ("EFFVM_VAR_NO_BOUNCE", 29, 8, True),  # BtlvMcss_IsNoBounce
-    ("EFFVM_VAR_ATTACKER_NO_BOUNCE", 37, 1, True),
-    ("EFFVM_VAR_IS_MULTI", 38, 1, True),
-    ("EFFVM_VAR_BATTLE_STYLE", 39, 1, False),
-    ("EFFVM_VAR_TRAINER_TYPE", 40, 4, False),  # BtlvEffect_GetTrainerType of each trainer
-    ("EFFVM_VAR_STOP_CELL_FLAGS", 44, 8, False),  # BtlvMcss_GetStopCellFlags, a bitset
-    ("EFFVM_VAR_ATTACKER_STOP_CELL_FLAGS", 52, 1, False),
-    ("EFFVM_VAR_MCSS_SCALED", 53, 1, True),
-    ("EFFVM_VAR_CAMERA_SAVED", 54, 1, True),
-    ("EFFVM_VAR_MESSAGE_IDLE_RESTORE", 55, 1, True),
-    ("EFFVM_VAR_CAMERA_LOCKED", 56, 1, True),
-    ("EFFVM_VAR_DEFENDER", 57, 1, False),
-    ("EFFVM_VAR_N_POKEMON", 58, 8, True),  # BTLV_MCSS_FLAG_N_POKEMON
-    ("EFFVM_VAR_ATTACKER_N_POKEMON", 66, 1, True),
-    ("EFFVM_VAR_FAMOUS", 67, 8, True),  # BTLV_MCSS_FLAG_FAMOUS
-    ("EFFVM_VAR_ATTACKER_FAMOUS", 75, 1, True),
+    ("EFFECT_VM_VAR_WEIGHT", 0, 8, False),  # BtlvMcss_GetWeight
+    ("EFFECT_VM_VAR_ATTACKER_WEIGHT", 8, 1, False),
+    ("EFFECT_VM_VAR_TARGET", 9, 1, False),  # BattleViewEffectVMParam's fields, which SetVar sets
+    ("EFFECT_VM_VAR_VARIANT", 10, 1, False),
+    ("EFFECT_VM_VAR_PARAM_2", 11, 1, False),
+    ("EFFECT_VM_VAR_SHAKES", 12, 1, False),
+    ("EFFECT_VM_VAR_CAUGHT", 13, 1, False),
+    ("EFFECT_VM_VAR_CRITICAL", 14, 1, False),
+    ("EFFECT_VM_VAR_ITEM", 15, 1, False),
+    ("EFFECT_VM_VAR_VALUE", 16, 1, False),  # the script's value, which SetValue and LoadVar set
+    ("EFFECT_VM_VAR_ATTACKER", 17, 1, False),
+    ("EFFECT_VM_VAR_ATTACKER_VANISH", 18, 1, True),
+    ("EFFECT_VM_VAR_ATTACKER_SIDE", 19, 1, False),
+    ("EFFECT_VM_VAR_RARE", 20, 8, True),  # BTLV_MCSS_FLAG_RARE
+    ("EFFECT_VM_VAR_ATTACKER_RARE", 28, 1, True),
+    ("EFFECT_VM_VAR_NO_BOUNCE", 29, 8, True),  # BtlvMcss_IsNoBounce
+    ("EFFECT_VM_VAR_ATTACKER_NO_BOUNCE", 37, 1, True),
+    ("EFFECT_VM_VAR_IS_MULTI", 38, 1, True),
+    ("EFFECT_VM_VAR_BATTLE_STYLE", 39, 1, False),
+    ("EFFECT_VM_VAR_TRAINER_TYPE", 40, 4, False),  # BattleViewEffect_GetTrainerType of each trainer
+    ("EFFECT_VM_VAR_STOP_CELL_FLAGS", 44, 8, False),  # BtlvMcss_GetStopCellFlags, a bitset
+    ("EFFECT_VM_VAR_ATTACKER_STOP_CELL_FLAGS", 52, 1, False),
+    ("EFFECT_VM_VAR_MULTI_CELL_SPRITE_SCALED", 53, 1, True),
+    ("EFFECT_VM_VAR_CAMERA_SAVED", 54, 1, True),
+    ("EFFECT_VM_VAR_MESSAGE_IDLE_RESTORE", 55, 1, True),
+    ("EFFECT_VM_VAR_CAMERA_LOCKED", 56, 1, True),
+    ("EFFECT_VM_VAR_DEFENDER", 57, 1, False),
+    ("EFFECT_VM_VAR_N_POKEMON", 58, 8, True),  # BTLV_MCSS_FLAG_N_POKEMON
+    ("EFFECT_VM_VAR_ATTACKER_N_POKEMON", 66, 1, True),
+    ("EFFECT_VM_VAR_FAMOUS", 67, 8, True),  # BTLV_MCSS_FLAG_FAMOUS
+    ("EFFECT_VM_VAR_ATTACKER_FAMOUS", 75, 1, True),
 ]
 
 
 def effect_first() -> int:
-    """BTLV_EFFECT_FIRST, the first effect number of a/0/6/6, from btlv_effvm.c."""
-    return int(re.search(r"^#define BTLV_EFFECT_FIRST (\w+)", SOURCE.read_text(), re.MULTILINE)[1], 0)
+    """BATTLE_VIEW_EFFECT_FIRST, the first effect number of a/0/6/6, from btlv_effvm.c."""
+    return int(re.search(r"^#define BATTLE_VIEW_EFFECT_FIRST (\w+)", SOURCE.read_text(), re.MULTILINE)[1], 0)
 
 
 def command_names() -> list[str]:
-    """The commands' names, from their handlers in btlv_effvm.c's MOVE_SCRCMD."""
-    table = re.search(r"MOVE_SCRCMD\[\] = \{(.*?)\};", SOURCE.read_text(), re.DOTALL)[1]
+    """The commands' names, from their handlers in btlv_effvm.c's MOVE_SCRIPT_COMMAND."""
+    table = re.search(r"MOVE_SCRIPT_COMMAND\[\] = \{(.*?)\};", SOURCE.read_text(), re.DOTALL)[1]
     handlers = [h.strip() for h in table.split(",") if h.strip()]
     if len(handlers) != len(COMMANDS):
-        sys.exit(f"MOVE_SCRCMD has {len(handlers)} commands, and COMMANDS {len(COMMANDS)}")
+        sys.exit(f"MOVE_SCRIPT_COMMAND has {len(handlers)} commands, and COMMANDS {len(COMMANDS)}")
     return [HANDLER_PREFIX.sub("", h) for h in handlers]
 
 
@@ -278,16 +279,16 @@ def write_inc(path: Path):
         "    .set TRUE, 1",
         "",
         "    // The first effect number of a/0/6/6 (btlv_effvm.c); those below it are moves",
-        f"    .set BTLV_EFFECT_FIRST, {effect_first():#x}",
+        f"    .set BATTLE_VIEW_EFFECT_FIRST, {effect_first():#x}",
         "",
     ]
     comments = {
         "target": "// The targets besides the positions 0 to 13; ALL and the sides only for several "
-                  "(BtlvEffvm_GetTargetPositions)",
-        "emit": "// The emitters' positions besides 0 to 7 (BtlvEffvm_InitEmitter); MIRRORED mirrors the spin axis",
+                  "(BattleViewEffectVM_GetTargetPositions)",
+        "emit": "// The emitters' positions besides 0 to 7 (BattleViewEffectVM_InitEmitter); MIRRORED mirrors the spin axis",
         "pan": "// The sides of PlaySE's pan, which takes a position too",
-        "wait": "// What Wait waits for (BtlvEffvm_WaitNative)",
-        "cmp": "// The comparisons of IfVarConst and IfVarVar (BtlvEffvm_JumpIf)",
+        "wait": "// What Wait waits for (BattleViewEffectVM_WaitNative)",
+        "cmp": "// The comparisons of IfVarConst and IfVarVar (BattleViewEffectVM_JumpIf)",
     }
     done = set()
     for kind, comment in comments.items():
@@ -297,7 +298,7 @@ def write_inc(path: Path):
                 lines.append(f"    .set {name}, {value}")
                 done.add(name)
         lines.append("")
-    lines.append("    // The variables (BtlvEffvm_GetVariable); those of each position take it added, from 0 to 7")
+    lines.append("    // The variables (BattleViewEffectVM_GetVariable); those of each position take it added, from 0 to 7")
     lines += [f"    .set {name}, {first}" for name, first, _, _ in VARIABLES]
     lines += [
         "",
@@ -442,7 +443,7 @@ class Script:
             return "0" if signed == 0 else f"-{-signed:#x}" if signed < 0 else f"{signed:#x}"
         if kind == "effect":
             if value >= self.first:
-                return f"BTLV_EFFECT_FIRST + {value - self.first}"
+                return f"BATTLE_VIEW_EFFECT_FIRST + {value - self.first}"
         if kind == "var":
             for name, first, count, _ in VARIABLES:
                 if first <= value < first + count:
@@ -529,14 +530,14 @@ def disassemble(archive: Path, output: Path, kind: str):
             header = f"// {what}: member {i} of a/0/6/5"
         else:
             prefix = f"Effect{name}"
-            header = f"// Effect BTLV_EFFECT_FIRST + {i} ({first + i:#x}): member {i} of a/0/6/6"
+            header = f"// Effect BATTLE_VIEW_EFFECT_FIRST + {i} ({first + i:#x}): member {i} of a/0/6/6"
         script = Script(data, prefix, constants, names, first)
         text = f'{header}\n\n#include "asm/btlv_effvm.inc"\n\n{script.disassemble()}'
         (output / f"{name}.s").write_text(text)
 
 
 def sync(dry_run: bool = False):
-    """Writes the macros again from MOVE_SCRCMD, and renames the commands whose handlers were renamed in the
+    """Writes the macros again from MOVE_SCRIPT_COMMAND, and renames the commands whose handlers were renamed in the
     scripts of res/battle/animations; with dry_run, only lists the renames. sync_handler_names.py runs it too."""
     old = {}
     if INC.exists():
