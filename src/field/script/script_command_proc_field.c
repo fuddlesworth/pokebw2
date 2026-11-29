@@ -83,7 +83,7 @@ BOOL ScriptCommand_ProcField_CallPC(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(gsys);
     u16 *result = ScriptReadVar(vm, env);
     u16 mode = ScriptReadAny(vm, env);
-    Box2Param *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(Box2Param), FALSE, "scrcmd_proc_fld.c", 130);
+    Box2Param *param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(Box2Param), FALSE, "scrcmd_proc_fld.c", 130);
     PCCallWork *callWork;
 
     param->gameData = gameData;
@@ -98,10 +98,10 @@ BOOL ScriptCommand_ProcField_CallPC(VM *vm, FieldScriptEnv *env) {
     if (mode == BOX_MODE_BATTLE_BOX) {
         BattleBoxSave *battleBox = getBattleBox(save);
 
-        param->party = convertBoxedPokemonSetToParty(battleBox, HEAPID_GAMEEVENT);
+        param->party = convertBoxedPokemonSetToParty(battleBox, HEAPID_GAME_EVENT);
         param->battleBoxLocked = BattleBoxSave_CheckFlags(battleBox, 3);
     }
-    callWork = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PCCallWork), FALSE, "scrcmd_proc_fld.c", 150);
+    callWork = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(PCCallWork), FALSE, "scrcmd_proc_fld.c", 150);
     callWork->gameData = gameData;
     callWork->result = result;
     callWork->param = param;
@@ -210,7 +210,7 @@ BOOL ScriptCommand_ProcField_CallXTransceiver(VM *vm, FieldScriptEnv *env) {
     u16 scriptId = ScriptReadAny(vm, env);
     u16 swapPalette = VM_Read16(vm);
     LocalXtransceiverParam *param =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalXtransceiverParam), TRUE, "scrcmd_proc_fld.c", 401);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(LocalXtransceiverParam), TRUE, "scrcmd_proc_fld.c", 401);
 
     param->mode = LOCAL_XTRANSCEIVER_MODE_SCRIPT;
     param->swapPalette = swapPalette;
@@ -232,7 +232,7 @@ BOOL ScriptCommand_ProcField_CallXTransceiverSecret(VM *vm, FieldScriptEnv *env)
 
     getHollow_RivalBlk(GameData_GetSaveControl(GSYS_GetGameData(gsys)));
     swapPalette = ScriptReadAny(vm, env);
-    param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(LocalXtransceiverParam), TRUE, "scrcmd_proc_fld.c", 437);
+    param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(LocalXtransceiverParam), TRUE, "scrcmd_proc_fld.c", 437);
     param->mode = LOCAL_XTRANSCEIVER_MODE_CALL_SECRET;
     param->swapPalette = swapPalette;
     param->gameData = FieldScriptEnv_GetGameData(env);
@@ -264,14 +264,14 @@ BOOL ScriptCommand_ProcField_CallPlaceSelect(VM *vm, FieldScriptEnv *env) {
     PlayerState *playerState = GameData_GetPlayerState(gameData);
     u16 *picked = ScriptReadVar(vm, env);
     u16 *zoneId = ScriptReadVar(vm, env);
-    TownMapParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(TownMapParam), TRUE, "scrcmd_proc_fld.c", 512);
+    TownMapParam *param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(TownMapParam), TRUE, "scrcmd_proc_fld.c", 512);
     PlaceSelectWork *selectWork;
 
     param->mode = TOWNMAP_MODE_FLY;
     param->gsys = gsys;
     param->zoneId = PlayerState_GetZoneID(playerState);
     param->escapeZoneId = GameData_GetEscapeRopeZone(gameData)->zoneId;
-    selectWork = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PlaceSelectWork), TRUE, "scrcmd_proc_fld.c", 519);
+    selectWork = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(PlaceSelectWork), TRUE, "scrcmd_proc_fld.c", 519);
     selectWork->picked = picked;
     selectWork->zoneId = zoneId;
     selectWork->param = param;

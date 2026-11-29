@@ -22,7 +22,7 @@ enum {
 static BOOL PleasureBoat_GetTimeEvent(PleasureBoat *boat);
 
 PleasureBoat *PleasureBoat_Create(BOOL altTrainers) {
-    PleasureBoat *boat = GFL_HeapAllocate(HEAPID_TRIAL_HOUSE, sizeof(PleasureBoat), TRUE, "pleasure_boat.c", 49);
+    PleasureBoat *boat = GFL_HeapAllocate(HEAPID_GAME_SYSTEM_SMALL, sizeof(PleasureBoat), TRUE, "pleasure_boat.c", 49);
 
     boat->periodEnded = FALSE;
     boat->clock = 0;

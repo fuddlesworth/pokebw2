@@ -52,8 +52,6 @@
 // keys or the touch screen, an explanation of the row under the cursor, and the buttons that confirm the changes or
 // quit. The ROM has no name for this file; "config_panel.c" is a guess
 
-#define HEAPID_CONFIG_PANEL 0x1c
-
 #define BG_COUNT 6
 #define BG_BAR 0
 #define BG_TEXT 1

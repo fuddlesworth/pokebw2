@@ -38,12 +38,12 @@ static GameEventReturnCode EventProcessCall_Callback(GameEvent *event, u32 *stat
 static GameEventReturnCode EventCallOverlayDelegateEvent_Callback(GameEvent *event, u32 *state, void *data);
 
 GameEvent *GameEvent_Create(GameSystem *gsys, GameEvent *parent, GameEventCallback callback, u32 size) {
-    GameEvent *event = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(GameEvent), TRUE, "game_event.c", 55);
+    GameEvent *event = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(GameEvent), TRUE, "game_event.c", 55);
 
     event->parent = parent;
     event->callback = callback;
     event->state = 0;
-    event->data = GFL_HeapAllocate(HEAPID_GAMEEVENT, size, TRUE, "game_event.c", 59);
+    event->data = GFL_HeapAllocate(HEAPID_GAME_EVENT, size, TRUE, "game_event.c", 59);
     event->gsys = gsys;
     return event;
 }
@@ -65,7 +65,7 @@ void GameEvent_Transplant(GameEvent *event, GameEventCallback callback, u32 size
     if (event->data != NULL) {
         GFL_HeapFree(event->data);
     }
-    event->data = GFL_HeapAllocate(HEAPID_GAMEEVENT, size, TRUE, "game_event.c", 96);
+    event->data = GFL_HeapAllocate(HEAPID_GAME_EVENT, size, TRUE, "game_event.c", 96);
 }
 
 void GameEvent_Replace(GameEvent *event, GameEvent *next) {

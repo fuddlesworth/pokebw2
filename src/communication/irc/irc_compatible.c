@@ -24,8 +24,7 @@
 // own process of a manager that it owns, and picks the next one by what the last gave back. The names are descriptive
 // guesses
 
-#define HEAP_ID 0x3a
-#define HEAP_ID_TAIL HEAPID_TAIL(HEAP_ID)
+#define HEAP_ID_TAIL HEAPID_TAIL(HEAPID_IRC_COMPATIBLE)
 #define SUB_PROC_COUNT 5
 
 // The screens, as indexes of the table of sub processes
@@ -162,18 +161,19 @@ static BOOL IrcCompatible_Init(GameProc *proc, u32 *state, void *param, void *da
     IrcCompatibleWork *work;
     GameData *gameData;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x8000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibleWork), HEAP_ID);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_IRC_COMPATIBLE, 0x8000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibleWork), HEAPID_IRC_COMPATIBLE);
     gameData = NULL;
     MI_CpuFill8(work, 0, sizeof(IrcCompatibleWork));
     work->param = param;
-    work->profile = GFL_HeapAllocate(HEAP_ID, sizeof(CompatibleIrcProfile), FALSE, "irc_compatible.c", 281);
+    work->profile =
+        GFL_HeapAllocate(HEAPID_IRC_COMPATIBLE, sizeof(CompatibleIrcProfile), FALSE, "irc_compatible.c", 281);
     MI_CpuFill8(work->profile, 0, sizeof(CompatibleIrcProfile));
-    IrcCompatible_InitSubProc(&work->subProc, HEAP_ID);
+    IrcCompatible_InitSubProc(&work->subProc, HEAPID_IRC_COMPATIBLE);
     if (work->param->gsys != NULL) {
         gameData = GSYS_GetGameData(work->param->gsys);
     }
-    work->sys = CompatibleIrcSystem_Create(-1, gameData, HEAP_ID, FALSE);
+    work->sys = CompatibleIrcSystem_Create(-1, gameData, HEAPID_IRC_COMPATIBLE, FALSE);
     work->firstVisit = TRUE;
     IrcCompatible_SetStep(work, IrcCompatible_StepStart);
     GFL_SoundBGMSetPaused(TRUE);
@@ -190,7 +190,7 @@ static BOOL IrcCompatible_Exit(GameProc *proc, u32 *state, void *param, void *da
     IrcCompatible_FreeSubProc(&work->subProc);
     GFL_HeapFree(work->profile);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAP_ID);
+    GFL_HeapDelete(HEAPID_IRC_COMPATIBLE);
     return TRUE;
 }
 
@@ -244,7 +244,7 @@ static void IrcCompatible_StepEnd(IrcCompatibleWork *work, u16 *state) {
 static void IrcCompatible_StepMenu(IrcCompatibleWork *work, u16 *state) {
     switch (*state) {
     case MENU_RUN_SCREEN:
-        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_MENU, HEAP_ID, work)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_MENU, HEAPID_IRC_COMPATIBLE, work)) {
             *state = MENU_NEXT;
         }
         break;
@@ -272,7 +272,7 @@ static void IrcCompatible_StepFlowA(IrcCompatibleWork *work, u16 *state) {
         *state = FLOW_A_RHYTHM_CHECK;
         break;
     case FLOW_A_RHYTHM_CHECK:
-        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_RHYTHM_CHECK, HEAP_ID, work)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_RHYTHM_CHECK, HEAPID_IRC_COMPATIBLE, work)) {
             *state = FLOW_A_AFTER_RHYTHM_CHECK;
         }
         break;
@@ -288,7 +288,7 @@ static void IrcCompatible_StepFlowA(IrcCompatibleWork *work, u16 *state) {
         }
         break;
     case FLOW_A_SYNC_CHECK:
-        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_SYNC_CHECK, HEAP_ID, work)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_SYNC_CHECK, HEAPID_IRC_COMPATIBLE, work)) {
             *state = FLOW_A_AFTER_SYNC_CHECK;
         }
         break;
@@ -304,7 +304,7 @@ static void IrcCompatible_StepFlowA(IrcCompatibleWork *work, u16 *state) {
         }
         break;
     case FLOW_A_RESULT:
-        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_RESULT, HEAP_ID, work)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_RESULT, HEAPID_IRC_COMPATIBLE, work)) {
             *state = FLOW_A_BACK_TO_MENU;
         }
         break;
@@ -320,7 +320,7 @@ static void IrcCompatible_StepFlowB(IrcCompatibleWork *work, u16 *state) {
         *state = FLOW_B_RANKING;
         break;
     case FLOW_B_RANKING:
-        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_RANKING, HEAP_ID, work)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_RANKING, HEAPID_IRC_COMPATIBLE, work)) {
             *state = FLOW_B_BACK_TO_MENU;
         }
         break;
@@ -472,7 +472,7 @@ static void *IrcCompatible_CreateParam3(HeapID heapId, IrcCompatibleWork *work) 
         }
         param->result = IrcCompatible_CalculationCompatibility(work->rhythmScore, work->syncScore, work->rhythmTapDiff,
                                                                work->syncRetries, &mine, work->profile, isNewTrainer,
-                                                               date, HEAP_ID);
+                                                               date, HEAPID_IRC_COMPATIBLE);
     }
     return param;
 }

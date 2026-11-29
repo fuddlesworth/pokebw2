@@ -50,8 +50,6 @@
 #include "wifi/game_sync/game_sync_download.h"
 #include "wifi/game_sync/game_sync_message.h"
 
-#define HEAPID_GAME_SYNC 0x62
-
 // The kinds of file Game Sync downloads
 enum {
     GAME_SYNC_DOWNLOAD_CGEAR,

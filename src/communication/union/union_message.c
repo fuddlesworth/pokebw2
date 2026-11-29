@@ -24,8 +24,6 @@
 // message data, the word set, the stream window), the menus of the battle rules and the regulation's rules printed.
 // Names are not swan's
 
-#define UNION_HEAPID 0x41
-
 typedef struct {
     const ListMenuRow *rows;
     u8 count;
@@ -528,7 +526,7 @@ static void UnionMessage_SetupWordSet(UnionSystem *unisys) {
         gender = getTrainerGender(playerInfo);
     }
 
-    stringBuffer = GFL_StringBufCreate(0x20, UNION_HEAPID);
+    stringBuffer = GFL_StringBufCreate(0x20, HEAPID_UNION);
     GFL_StringBufLoadString(stringBuffer, name);
     GFL_WordSetSetStringBuffer(unisys->wordset, 0, stringBuffer, gender, TRUE, language);
     GFL_StringBufFree(stringBuffer);
@@ -592,7 +590,7 @@ static void UnionMessage_SetLanguageFlag(GameData *gameData, u32 language) {
 
 static void UnionMessage_CreateWordSet(UnionSystem *unisys) {
     if (unisys->wordset == NULL) {
-        unisys->wordset = GFL_WordSetSystemCreate(5, 0x40, UNION_HEAPID);
+        unisys->wordset = GFL_WordSetSystemCreate(5, 0x40, HEAPID_UNION);
         UnionMessage_SetupWordSet(unisys);
     }
 }
@@ -626,8 +624,8 @@ void UnionMessage_CreateMessageSystem(UnionSystem *unisys, Field *field) {
         GFL_ASSERT(unisys->msgdata == NULL);
         fldmsg_bg = Field_GetMessageBGSystem(field);
         unisys->msgdata = MessageBGPrinter_CreateMessageData(fldmsg_bg, TEXT_BANK_UNION_ROOM_MESSAGES);
-        unisys->msgbuf = GFL_StringBufCreate(0x100, UNION_HEAPID);
-        unisys->fmtbuf = GFL_StringBufCreate(0x100, UNION_HEAPID);
+        unisys->msgbuf = GFL_StringBufCreate(0x100, HEAPID_UNION);
+        unisys->fmtbuf = GFL_StringBufCreate(0x100, HEAPID_UNION);
         UnionMessage_CreateWordSet(unisys);
         unisys->field_msgwin_stream =
             MessageBGPrinter_CreatePlainWindow(fldmsg_bg, unisys->msgdata, 0, 1, 0x13, 0x1e, 4);
@@ -713,7 +711,7 @@ static void UnionMessage_CreateMenu(UnionSystem *unisys, Field *field, const Lis
     FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
 
     if (unisys->fldmenu_function == NULL) {
-        ListMenuOption *options = MessageBGPrinter_CreateMenuItemsFromTable(rows, count, unisys->msgdata, UNION_HEAPID);
+        ListMenuOption *options = MessageBGPrinter_CreateMenuItemsFromTable(rows, count, unisys->msgdata, HEAPID_UNION);
 
         unisys->fldmenu_function = ListMenuUI_Create(messageBGSystem, request, options, NULL, NULL, 0, 0, TRUE);
     }
@@ -771,7 +769,7 @@ void UnionMessage_CreateRuleMenu(UnionSystem *unisys, Field *field, int kind, u8
     }
 
     if (kind == UNION_RULE_MENU_TWO) {
-        rows = GFL_HeapAllocate(UNION_HEAPID, sizeof(ListMenuRow) * 6, TRUE, "union_msg.c", 0x647);
+        rows = GFL_HeapAllocate(HEAPID_UNION, sizeof(ListMenuRow) * 6, TRUE, "union_msg.c", 0x647);
         MI_CpuCopy8(sMenuTwo, rows, sizeof(ListMenuRow) * 6);
         rows[0].messageId = UnionRoomMessages_Text_BattleFormatSingleBattle + ruleSelect[0];
         rows[1].messageId = UnionRoomMessages_Text_BattleRulesNoRestrictions + ruleSelect[1];
@@ -779,7 +777,7 @@ void UnionMessage_CreateRuleMenu(UnionSystem *unisys, Field *field, int kind, u8
         UnionMessage_CreateMenu(unisys, field, rows, count, &request);
         GFL_HeapFree(rows);
     } else if (kind == UNION_RULE_MENU_FOUR) {
-        rows = GFL_HeapAllocate(UNION_HEAPID, sizeof(ListMenuRow) * 5, TRUE, "union_msg.c", 0x657);
+        rows = GFL_HeapAllocate(HEAPID_UNION, sizeof(ListMenuRow) * 5, TRUE, "union_msg.c", 0x657);
         MI_CpuCopy8(sMenuFour, rows, sizeof(ListMenuRow) * 5);
         rows[0].messageId = UnionRoomMessages_Text_BattleRulesNoRestrictions + ruleSelect[1];
         rows[1].messageId = UnionRoomMessages_Text_WonderLauncher_2 + ruleSelect[2];
@@ -918,11 +916,11 @@ void UnionMessage_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMas
     }
     unisys->fldmsgwin = MessageBGPrinter_CreatePlainWindow(messageBGSystem, unisys->msgdata, 0, 1, 1, 0x1a, 0x10);
     unisys->alloc.rpm =
-        PokemonRegulation_CreatePrintMessage(unisys->alloc.regulation, unisys->wordset, UNION_HEAPID, launcher);
+        PokemonRegulation_CreatePrintMessage(unisys->alloc.regulation, unisys->wordset, HEAPID_UNION, launcher);
     UnionMessage_SetupWordSet(unisys);
 
     if (mode == 0) {
-        StringBuf *title = makeStringBufferLoadBattleTypeText(unisys->alloc.regulation, UNION_HEAPID);
+        StringBuf *title = makeStringBufferLoadBattleTypeText(unisys->alloc.regulation, HEAPID_UNION);
 
         MessageBGPrinter_PlainWindowPrintString(unisys->fldmsgwin, 0, 0, title);
         GFL_StringBufFree(title);

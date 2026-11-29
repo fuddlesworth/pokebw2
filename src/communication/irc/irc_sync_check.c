@@ -48,7 +48,6 @@
 // traces of the thumbs that the two players compare, the link that sends them and the steps of the screen. The ROM has
 // no string for the file, so the name is a guess. Names are ours
 
-#define HEAP_ID 0x37
 #define BG_COUNT 7
 #define CELL_ACTOR_COUNT 32
 #define SPARKLE_COUNT 32
@@ -435,20 +434,20 @@ static BOOL IrcSyncCheck_Init(GameProc *proc, u32 *state, void *param, void *dat
     Font *font;
     PrintQueue *queue;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x25000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(IrcSyncCheckWork), HEAP_ID);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_IRC_SYNC_CHECK, 0x25000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcSyncCheckWork), HEAPID_IRC_SYNC_CHECK);
     MI_CpuFill8(work, 0, sizeof(IrcSyncCheckWork));
     work->param = syncParam;
     work->param->retries = 0;
     IrcSyncNet_Init(&work->net, work->param->sys);
-    IrcSyncCheckGraphic_Create(&work->graphic, HEAP_ID);
-    IrcSyncCheckText_Init(&work->text, FALSE, HEAP_ID);
+    IrcSyncCheckGraphic_Create(&work->graphic, HEAPID_IRC_SYNC_CHECK);
+    IrcSyncCheckText_Init(&work->text, FALSE, HEAPID_IRC_SYNC_CHECK);
     if (work->param->gsys != NULL) {
         GSYS_GetGameCommSystem(work->param->gsys);
     }
-    IrcSyncCheckWindow_Init(&work->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
+    IrcSyncCheckWindow_Init(&work->messageWindow, 5, 1, 18, 30, 5, 8, HEAPID_IRC_SYNC_CHECK);
     BmpWindow_DrawFrame(work->messageWindow.window, 0, (u16)work->graphic.bg.frameChars, 6);
-    IrcSyncCheckWindow_InitWithColor(&work->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
+    IrcSyncCheckWindow_InitWithColor(&work->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAPID_IRC_SYNC_CHECK);
     IrcSyncCheckWindow_PrintMessageCentered(&work->titleWindow, &work->text, IrSyncCheck_Text_SyncCheck);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
@@ -460,7 +459,7 @@ static BOOL IrcSyncCheck_Init(GameProc *proc, u32 *state, void *param, void *dat
     unit = IrcSyncCheckGraphic_GetUnit(&work->graphic);
     font = IrcSyncCheckText_GetFont(&work->text);
     queue = IrcSyncCheckText_GetQueue(&work->text);
-    work->button = IrcAppBar_Create(2, unit, 1, 13, 13, 2, font, queue, HEAP_ID);
+    work->button = IrcAppBar_Create(2, unit, 1, 13, 13, 2, font, queue, HEAPID_IRC_SYNC_CHECK);
     CompatibleIrcSystem_SetCount(work->param->sys, 2);
     IrcSyncCheck_SetStep(work, IrcSyncCheck_StepWaitFirst);
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
@@ -488,7 +487,7 @@ static BOOL IrcSyncCheck_Exit(GameProc *proc, u32 *state, void *param, void *dat
     IrcSyncCheckText_Free(&work->text);
     IrcSyncNet_Free(&work->net);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAP_ID);
+    GFL_HeapDelete(HEAPID_IRC_SYNC_CHECK);
     return TRUE;
 }
 
@@ -963,7 +962,8 @@ static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSy
 // Prints a message with the other player's name in it, if there is a link
 static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *work, u32 messageId) {
     if (work->param->gsys != NULL) {
-        IrcSyncCheckWindow_PrintMessagePlayer(win, &work->text, messageId, work->param->profile, 0, 0, HEAP_ID);
+        IrcSyncCheckWindow_PrintMessagePlayer(win, &work->text, messageId, work->param->profile, 0, 0,
+                                              HEAPID_IRC_SYNC_CHECK);
     } else {
         IrcSyncCheckWindow_PrintMessage(win, &work->text, messageId, 0, 0);
     }
@@ -1007,7 +1007,7 @@ static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *work, u16 *state) {
                 if (work->param->gsys != NULL) {
                     IrcSyncCheckWindow_PrintMessagePlayer(&work->messageWindow, &work->text,
                                                           IrSyncCheck_Text_PlaceLeftThumbOutline, work->param->profile,
-                                                          0, 0, HEAP_ID);
+                                                          0, 0, HEAPID_IRC_SYNC_CHECK);
                 } else {
                     IrcSyncCheckWindow_PrintMessage(&work->messageWindow, &work->text,
                                                     IrSyncCheck_Text_PlaceLeftThumbOutline, 0, 0);
@@ -1018,13 +1018,13 @@ static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *work, u16 *state) {
                 IrcSyncCheckThumbs_SetAnimation(thumbs, i, 0);
             }
             GFL_SoundStop();
-            IrcSyncCheck_ShowOutlines(OUTLINE_FIRST, HEAP_ID);
+            IrcSyncCheck_ShowOutlines(OUTLINE_FIRST, HEAPID_IRC_SYNC_CHECK);
             work->hintTimer = 0;
             *state = WAIT_FIRST_STEP_WAIT_PRESS;
             break;
         case WAIT_FIRST_STEP_WAIT_PRESS:
             if (IrcSyncRect_IsPressed(&sIrcSyncCheckRectFirst, first)) {
-                IrcSyncCheck_ShowOutlines(0, HEAP_ID);
+                IrcSyncCheck_ShowOutlines(0, HEAPID_IRC_SYNC_CHECK);
                 work->hintTimer = 0;
                 work->hintToggle = FALSE;
                 thumbs = IrcSyncCheckGraphic_GetThumbs(&work->graphic);
@@ -1034,13 +1034,13 @@ static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *work, u16 *state) {
                 if (IrcSyncTrace_IsDone(&work->traceA)) {
                     IrcSyncCheckWindow_PrintMessage(&work->messageWindow, &work->text,
                                                     IrSyncCheck_Text_KeepLeftThumbSteady, 0, 0);
-                    IrcSyncCheck_ShowOutlines(OUTLINE_FIRST | OUTLINE_SECOND, HEAP_ID);
+                    IrcSyncCheck_ShowOutlines(OUTLINE_FIRST | OUTLINE_SECOND, HEAPID_IRC_SYNC_CHECK);
                     IrcSyncCheck_SetStepAt(work, IrcSyncCheck_StepTraceA, TRACE_A_STEP_WAIT_SECOND);
                 } else {
                     if (work->param->gsys != NULL) {
                         IrcSyncCheckWindow_PrintMessagePlayer(&work->messageWindow, &work->text,
                                                               IrSyncCheck_Text_CheckingHowSynchronized,
-                                                              work->param->profile, 0, 0, HEAP_ID);
+                                                              work->param->profile, 0, 0, HEAPID_IRC_SYNC_CHECK);
                     } else {
                         IrcSyncCheckWindow_PrintMessage(&work->messageWindow, &work->text,
                                                         IrSyncCheck_Text_CheckingHowSynchronized, 0, 0);
@@ -1085,7 +1085,7 @@ static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *work, u16 *state) {
                 if (IrcSyncTrace_Update(trace, &sIrcSyncCheckRectFirst)) {
                     IrcSyncCheckWindow_PrintMessage(&work->messageWindow, &work->text,
                                                     IrSyncCheck_Text_KeepLeftThumbSteady, 0, 0);
-                    IrcSyncCheck_ShowOutlines(OUTLINE_FIRST | OUTLINE_SECOND, HEAP_ID);
+                    IrcSyncCheck_ShowOutlines(OUTLINE_FIRST | OUTLINE_SECOND, HEAPID_IRC_SYNC_CHECK);
                     *state = TRACE_A_STEP_WAIT_SECOND;
                 }
                 thumbs = IrcSyncCheckGraphic_GetThumbs(&work->graphic);
@@ -1095,7 +1095,7 @@ static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *work, u16 *state) {
                 if (IrcSyncTrace_IsDone(trace)) {
                     IrcSyncCheckWindow_PrintMessage(&work->messageWindow, &work->text,
                                                     IrSyncCheck_Text_KeepLeftThumbSteady, 0, 0);
-                    IrcSyncCheck_ShowOutlines(OUTLINE_FIRST | OUTLINE_SECOND, HEAP_ID);
+                    IrcSyncCheck_ShowOutlines(OUTLINE_FIRST | OUTLINE_SECOND, HEAPID_IRC_SYNC_CHECK);
                     *state = TRACE_A_STEP_WAIT_SECOND;
                 } else {
                     IrcSyncTrace_Clear(trace);
@@ -1105,11 +1105,11 @@ static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *work, u16 *state) {
             break;
         case TRACE_A_STEP_WAIT_SECOND:
             if (IrcSyncRect_IsHeld(&sIrcSyncCheckRectSecond, second)) {
-                IrcSyncCheck_ShowOutlines(0, HEAP_ID);
+                IrcSyncCheck_ShowOutlines(0, HEAPID_IRC_SYNC_CHECK);
                 if (work->param->gsys != NULL) {
                     IrcSyncCheckWindow_PrintMessagePlayer(&work->messageWindow, &work->text,
                                                           IrSyncCheck_Text_CheckingHowSynchronized,
-                                                          work->param->profile, 0, 0, HEAP_ID);
+                                                          work->param->profile, 0, 0, HEAPID_IRC_SYNC_CHECK);
                 } else {
                     IrcSyncCheckWindow_PrintMessage(&work->messageWindow, &work->text,
                                                     IrSyncCheck_Text_CheckingHowSynchronized, 0, 0);

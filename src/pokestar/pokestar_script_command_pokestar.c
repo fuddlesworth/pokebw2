@@ -91,7 +91,7 @@ static PokestarMovie *Pokestar_LoadMovie(HeapID heapId, u32 movie) {
 
 static u16 Pokestar_GetMovieField(u32 movie, u32 field) {
     u16 value = 0;
-    PokestarMovie *data = Pokestar_LoadMovie(HEAPID_GAMEEVENT, movie);
+    PokestarMovie *data = Pokestar_LoadMovie(HEAPID_GAME_EVENT, movie);
 
     switch (field) {
     case POKESTAR_MOVIE_FIELD_DIRECTOR:
@@ -124,7 +124,7 @@ static BOOL ScriptCommand_Pokestar_Create(VM *vm, FieldScriptEnv *env) {
     PokestarSave *save = PokestarSave_Get(gameData);
     PokestarSystem **sys = GameData_GetPokestarSystemPtr(gameData);
 
-    *sys = PokestarSystem_Create(HEAPID_GAMEEVENT);
+    *sys = PokestarSystem_Create(HEAPID_GAME_EVENT);
     GFL_OvlLoad(OVERLAY_EVENT_POKESTAR);
     EventPokestar_UnlockMovies(save, gameData, 0, 0, 0);
     GFL_OvlUnload(OVERLAY_EVENT_POKESTAR);

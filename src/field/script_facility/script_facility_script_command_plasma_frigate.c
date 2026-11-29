@@ -140,11 +140,11 @@ static GameEvent *PlasmaFrigate_CreatePasswordEvent(GameSystem *gsys, u16 *resul
     work->gameData = GSYS_GetGameData(gsys);
     work->field = GSYS_GetField(gsys);
     work->result = result;
-    work->heapId = HEAPID_GAMEEVENT;
+    work->heapId = HEAPID_GAME_EVENT;
     work->gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(work->gameData));
     work->playerInfo = GetGameDataPlayerInfo(work->gameData);
     work->nameEntry =
-        setupNameEntry(HEAPID_GAMEEVENT, NAME_ENTRY_PLASMA_PASSWORD, 0, 0, PASSWORD_MAX_LENGTH, NULL, work->gameInfo);
+        setupNameEntry(HEAPID_GAME_EVENT, NAME_ENTRY_PLASMA_PASSWORD, 0, 0, PASSWORD_MAX_LENGTH, NULL, work->gameInfo);
     return event;
 }
 

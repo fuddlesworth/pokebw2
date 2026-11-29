@@ -45,7 +45,6 @@
 // the list and the steps of the screen. Names are ours, except the reserved fields and the latest row's names,
 // which are aletheia's (github.com/Project-Holon/aletheia, src/game/ov106/irc_ranking.c)
 
-#define HEAP_ID 0x43
 #define BG_COUNT 8
 #define ROW_MAX TRAINER_LOG_MAX
 #define ROW_HEIGHT 24
@@ -398,29 +397,31 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *data)
     CellActorSetup setup;
     int i;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x60000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(IrcRankingWork), HEAP_ID);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_IRC_RANKING, 0x60000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcRankingWork), HEAPID_IRC_RANKING);
     MI_CpuFill8(work, 0, sizeof(IrcRankingWork));
     if (rankingParam->gsys != NULL) {
         work->gameData = GSYS_GetGameData(rankingParam->gsys);
     } else {
         work->gameData = GameData_Create(HEAPID_USER);
     }
-    work->queue = PrintQueue_CreateDefault(HEAP_ID);
-    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAP_ID);
-    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, HEAP_ID);
-    work->ranking = IrcRankingData_Create(work->gameData, HEAP_ID);
-    IrcRankingGraphic_Create(&work->graphic, work->gameData, HEAP_ID);
-    work->bmpOam = BmpOam_Init(HEAP_ID, IrcRankingGraphic_GetUnit(&work->graphic));
+    work->queue = PrintQueue_CreateDefault(HEAPID_IRC_RANKING);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_IRC_RANKING);
+    work->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, HEAPID_IRC_RANKING);
+    work->ranking = IrcRankingData_Create(work->gameData, HEAPID_IRC_RANKING);
+    IrcRankingGraphic_Create(&work->graphic, work->gameData, HEAPID_IRC_RANKING);
+    work->bmpOam = BmpOam_Init(HEAPID_IRC_RANKING, IrcRankingGraphic_GetUnit(&work->graphic));
     IrcRankingStepMan_Init(&work->stepMan, work, IrcRanking_StepFadeIn);
-    IrcRankingTouch_Init(&work->touch, HEAP_ID);
+    IrcRankingTouch_Init(&work->touch, HEAPID_IRC_RANKING);
     IrcRankingFling_Init(&work->fling);
     IrcRankingList_Init(&work->list, 1, 2, 5, 6, IrcRankingGraphic_GetBG(&work->graphic),
-                        IrcRankingGraphic_GetUnit(&work->graphic), work->messageData, work->ranking, HEAP_ID);
-    work->button =
-        IrcAppBar_Create(2, IrcRankingGraphic_GetUnit(&work->graphic), 4, 13, 0, 2, work->font, work->queue, HEAP_ID);
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, HEAP_ID);
-    work->palette = CellActorSystem_LoadPlttEx(arc, 5, CELL_ACTOR_VRAM_MAIN, 0x1c0, HEAP_ID);
+                        IrcRankingGraphic_GetUnit(&work->graphic), work->messageData, work->ranking,
+                        HEAPID_IRC_RANKING);
+    work->button = IrcAppBar_Create(2, IrcRankingGraphic_GetUnit(&work->graphic), 4, 13, 0, 2, work->font, work->queue,
+                                    HEAPID_IRC_RANKING);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, HEAPID_IRC_RANKING);
+    work->palette = CellActorSystem_LoadPlttEx(arc, 5, CELL_ACTOR_VRAM_MAIN, 0x1c0, HEAPID_IRC_RANKING);
     GFL_ArcToolFree(arc);
     MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 8;
@@ -431,7 +432,7 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *data)
         setup.x = sIrcRankingLabelDefs[i].x;
         setup.y = sIrcRankingLabelDefs[i].y;
         work->labels[i] = IrcRankingLabel_Create(&setup, sIrcRankingLabelDefs[i].width, sIrcRankingLabelDefs[i].height,
-                                                 work->palette, 0, 0, work->bmpOam, work->queue, HEAP_ID);
+                                                 work->palette, 0, 0, work->bmpOam, work->queue, HEAPID_IRC_RANKING);
         IrcRankingLabel_SetColor(work->labels[i], LABEL_COLOR);
         IrcRankingLabel_SetPosition(work->labels[i], 0, 0, LABEL_ALIGN_CENTER);
         IrcRankingLabel_PrintMessage(work->labels[i], work->messageData, i + 1, work->font);
@@ -463,7 +464,7 @@ static BOOL IrcRanking_Exit(GameProc *proc, u32 *state, void *param, void *data)
         GameData_Free(work->gameData);
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAP_ID);
+    GFL_HeapDelete(HEAPID_IRC_RANKING);
     return TRUE;
 }
 
@@ -1424,8 +1425,8 @@ static void IrcRanking_PrintCentered(BmpWindow *window, StringBuf *format, Playe
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y, format, font);
         return;
     }
-    wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(HEAP_ID));
-    stringBuffer = GFL_StringBufCreate(128, HEAPID_TAIL(HEAP_ID));
+    wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(HEAPID_IRC_RANKING));
+    stringBuffer = GFL_StringBufCreate(128, HEAPID_TAIL(HEAPID_IRC_RANKING));
     copyVarForText(wordSet, 0, player);
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, format);
     x = BmpWindow_GetSizeX(window) * 4;

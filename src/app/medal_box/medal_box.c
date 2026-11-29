@@ -52,8 +52,6 @@
 // other view, five columns without names. The ROM has no name for this file; "medalbox.c" is a guess from its data
 // file's, "medalbox_data_sys.c"
 
-#define HEAPID_MEDALBOX 0x97
-
 // Indexes into sMedalBoxBGs
 enum {
     BG_MAIN_BACK,
@@ -426,11 +424,11 @@ static BOOL MedalBoxApp_ProcInit(GameProc *proc, u32 *state, void *param, void *
     if (MedalBox_GetObtainedCount(SaveControl_GetMedalBox(GameData_GetSaveControl(boxParam->gameData)), TRUE) == 0) {
         return TRUE;
     }
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_MEDALBOX, 0x60000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(MedalBoxApp), HEAPID_MEDALBOX);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_MEDAL_BOX, 0x60000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(MedalBoxApp), HEAPID_MEDAL_BOX);
     MI_CpuFill8(work, 0, sizeof(MedalBoxApp));
     work->param = boxParam;
-    work->heapId = HEAPID_MEDALBOX;
+    work->heapId = HEAPID_MEDAL_BOX;
     MedalBoxApp_InitData(work);
     MedalBoxApp_InitGraphics(work);
     MedalBoxApp_InitPrint(work);
@@ -525,7 +523,7 @@ static BOOL MedalBoxApp_ProcExit(GameProc *proc, u32 *state, void *param, void *
     MedalBoxApp_FreePrint(work);
     MedalBoxApp_FreeData(work);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_MEDALBOX);
+    GFL_HeapDelete(HEAPID_MEDAL_BOX);
     GFL_OvlUnload(OVERLAY_ID(139));
     return TRUE;
 }

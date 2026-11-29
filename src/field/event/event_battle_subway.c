@@ -222,14 +222,14 @@ GameEvent *EventBSubwayPokemonSelect_Create(BSubwayScriptWork *bsw, GameSystem *
         break;
     }
     PokemonListParam_Setup(partyParam, gameData, PARTY_LIST_MODE_BATTLE_TEAM_CANCEL, party);
-    partyParam->regulation = PokemonRegulation_LoadNew(regulationId, HEAPID_GAMEEVENT);
+    partyParam->regulation = PokemonRegulation_LoadNew(regulationId, HEAPID_GAME_EVENT);
     partyParam->unk48 = mode;
     InitSummaryParam(data, party, gameData);
     return event;
 }
 
 GameEvent *EventBSubwayBattle_Create(BSubwayScriptWork *bsw, GameSystem *gsys, Field *field) {
-    BattleRecord_Init(HEAPID_GAMEEVENT);
+    BattleRecord_Init(HEAPID_GAME_EVENT);
     bsw->battleSetup = BattleSubwayScript_CreateBattleSetup(bsw, gsys);
     if (bsw->playMode == BATTLE_SUBWAY_MODE_COMM_MULTI || bsw->playMode == BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI) {
         return EventBSubwayCommBattle_CreateFromScriptWork(bsw, gsys, field);
@@ -296,9 +296,9 @@ GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScriptWork *bsw, GameSystem 
     data->actorId = actorId;
     message = &bsw->trainers[index].message;
     if (message->type == EASY_CHAT_WORD_NULL) {
-        data->stringBuffer = GFL_StringBufCreate(0x300, HEAPID_GAMEEVENT);
+        data->stringBuffer = GFL_StringBufCreate(0x300, HEAPID_GAME_EVENT);
         messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES,
-                                                HEAPID_GAMEEVENT);
+                                                HEAPID_GAME_EVENT);
         messageId = bsw->trainers[index].message.id;
         if (messageId >= BATTLE_SUBWAY_TRAINER_MESSAGE_COUNT) {
             messageId = 0;
@@ -306,7 +306,7 @@ GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScriptWork *bsw, GameSystem 
         GFL_MessageDataLoadStringBuffer(messageData, messageId, data->stringBuffer);
         GFL_MessageDataFree(messageData);
     } else {
-        data->stringBuffer = EasyChatData_ToString(message, HEAPID_GAMEEVENT);
+        data->stringBuffer = EasyChatData_ToString(message, HEAPID_GAME_EVENT);
     }
     CopyActorWPosition(FindFieldActor(GameData_GetMMSystem(gameData), data->actorId), &data->pos);
     camera = Field_GetCameraSystem(field);
@@ -601,8 +601,8 @@ GameEvent *EventBSubwayLeaderMessage_Create(GameSystem *gsys, u16 index, u16 act
     data->pos.y += offset.y;
     data->pos.z += offset.z;
     leaders = BSubwayWifiData_AllocLeaders(
-        SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_3A), HEAPID_GAMEEVENT);
-    data->stringBuffer = EasyChatData_ToString(&leaders[index].message, HEAPID_GAMEEVENT);
+        SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_3A), HEAPID_GAME_EVENT);
+    data->stringBuffer = EasyChatData_ToString(&leaders[index].message, HEAPID_GAME_EVENT);
     GFL_HeapFree(leaders);
     ActorMessageWindow_GetBalloonTailParams(windowPosition, &windowX, &windowY);
     data->messageWindow =

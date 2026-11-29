@@ -19,8 +19,6 @@
 #include "wifi/device/device_dwc_wrapper_common.h"
 #include "wifi/net/net_sync.h"
 
-#define HEAPID_WIFIBATTLEMATCH_SUBPROC 0x58
-
 typedef struct {
     u32 state;
     PokemonParty *party;
@@ -110,11 +108,11 @@ static BOOL WifiBattleMatchList_Init(GameProc *proc, u32 *state, void *param, vo
     WifiBattleMatchListParam *list = param;
     WifiBattleMatchListWork *work;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFIBATTLEMATCH_SUBPROC, 0x30000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchListWork), HEAPID_WIFIBATTLEMATCH_SUBPROC);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFI_BATTLE_MATCH_SUB_PROC, 0x30000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchListWork), HEAPID_WIFI_BATTLE_MATCH_SUB_PROC);
     MI_CpuFill8(work, 0, sizeof(WifiBattleMatchListWork));
     work->param = *list;
-    work->heapId = HEAPID_WIFIBATTLEMATCH_SUBPROC;
+    work->heapId = HEAPID_WIFI_BATTLE_MATCH_SUB_PROC;
     work->procManager = CreateGameProcManager(work->heapId);
     work->party = list->party;
     WifiBattleMatchList_SetupPokemonList(list, work, &work->pokemonList);
@@ -140,7 +138,7 @@ static BOOL WifiBattleMatchList_Exit(GameProc *proc, u32 *state, void *param, vo
     GFL_OvlUnload(OVERLAY_ID(164));
     FreeGameProcManager(work->procManager);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_WIFIBATTLEMATCH_SUBPROC);
+    GFL_HeapDelete(HEAPID_WIFI_BATTLE_MATCH_SUB_PROC);
     return TRUE;
 }
 
@@ -320,10 +318,10 @@ static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, Wif
 static BOOL WifiBattleMatchExchange_Init(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchExchangeParam *exchange = param;
     WifiBattleMatchExchangeWork *work;
-    HeapID heapId = HEAPID_WIFIBATTLEMATCH_SUBPROC;
+    HeapID heapId = HEAPID_WIFI_BATTLE_MATCH_SUB_PROC;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFIBATTLEMATCH_SUBPROC, 0x10000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchExchangeWork), HEAPID_WIFIBATTLEMATCH_SUBPROC);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFI_BATTLE_MATCH_SUB_PROC, 0x10000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchExchangeWork), HEAPID_WIFI_BATTLE_MATCH_SUB_PROC);
     MI_CpuFill8(work, 0, sizeof(WifiBattleMatchExchangeWork));
     exchange->result = WIFIBATTLEMATCH_EXCHANGE_RESULT_DONE;
     switch (exchange->mode) {
@@ -349,7 +347,7 @@ static BOOL WifiBattleMatchExchange_Exit(GameProc *proc, u32 *state, void *param
         break;
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_WIFIBATTLEMATCH_SUBPROC);
+    GFL_HeapDelete(HEAPID_WIFI_BATTLE_MATCH_SUB_PROC);
     return TRUE;
 }
 
@@ -407,7 +405,7 @@ static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *work, 
         GFL_OvlLoad(OVERLAY_ID(139));
         GFL_OvlLoad(OVERLAY_ID(189));
         GFL_OvlLoad(OVERLAY_ID(260));
-        work->link = WifiBattleMatchNet_Create(param->netData, *param->gameData, 0, HEAPID_WIFIBATTLEMATCH_SUBPROC);
+        work->link = WifiBattleMatchNet_Create(param->netData, *param->gameData, 0, HEAPID_WIFI_BATTLE_MATCH_SUB_PROC);
         (*state)++;
         break;
     case WIFI_TIMING2_SEND:

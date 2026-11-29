@@ -50,8 +50,6 @@
 // the summary screen, which ends this screen's graphics and builds them again on return. The ROM has no name for this
 // file; "waza_oshie_main.c" is a guess from "waza_oshie.c", the file of overlay 12 that allocates its parameter
 
-#define HEAPID_MOVE_TUTOR 0x4f
-
 #define RESOURCE_COUNT 9
 #define TYPE_ICON_COUNT 8
 #define LIST_ROWS 4

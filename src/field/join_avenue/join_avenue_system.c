@@ -2204,7 +2204,7 @@ void JoinAvenueSystem_ChooseVisitGroup(JoinAvenueSystem *sys, JoinAvenuePersonDa
     selected = 0xffff;
     roll = JoinAvenueData_RollPair(occupant, data, 25, 100);
     total = 0;
-    table = JoinAvenueBinary_Load(12, 8, HEAPID_GAMEEVENT);
+    table = JoinAvenueBinary_Load(12, 8, HEAPID_GAME_EVENT);
     for (i = 0; i < JoinAvenueBinary_GetRowCount(table); i++) {
         total += JoinAvenueBinary_Get(table, i, 0);
         if (roll < total) {
@@ -2326,10 +2326,10 @@ u32 JoinAvenueSystem_GetVisitPoints(JoinAvenueSystem *sys, JoinAvenuePersonData 
         trainerType -= 8;
     }
 
-    table = JoinAvenueBinary_Load(10, 7, HEAPID_GAMEEVENT);
+    table = JoinAvenueBinary_Load(10, 7, HEAPID_GAME_EVENT);
     typePoints = JoinAvenueBinary_Get(table, trainerType, date.week);
     JoinAvenueBinary_Free(table);
-    table = JoinAvenueBinary_Load(11, 7, HEAPID_GAMEEVENT);
+    table = JoinAvenueBinary_Load(11, 7, HEAPID_GAME_EVENT);
     shopPoints = JoinAvenueBinary_Get(table, base + shopKind * 4, date.week);
     JoinAvenueBinary_Free(table);
     return typePoints + shopPoints;
@@ -2341,7 +2341,7 @@ u32 JoinAvenueSystem_GetVisitScore(JoinAvenueSystem *sys, JoinAvenuePersonData *
     s16 visit = JoinAvenueSystem_GetVisitPoints(sys, data);
     u32 day = JoinAvenueWork_Get(work, JOIN_AVENUE_WORK_VISITS);
     u32 group = JoinAvenueWork_Get(work, JOIN_AVENUE_WORK_GROUP);
-    JoinAvenueBinary *table = JoinAvenueBinary_Load(12, 8, HEAPID_GAMEEVENT);
+    JoinAvenueBinary *table = JoinAvenueBinary_Load(12, 8, HEAPID_GAME_EVENT);
     s16 bonus = JoinAvenueBinary_Get(table, group, day + 1);
     s32 points;
 

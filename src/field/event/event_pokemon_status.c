@@ -48,7 +48,7 @@ GameEvent *EventPokemonSelect_Create(GameSystem *gsys, void *args) {
     PokemonSelectArgs *selectArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
     PokemonListParam *listParam =
-        PokemonListParam_Create(gameData, selectArgs->mode, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
+        PokemonListParam_Create(gameData, selectArgs->mode, GameData_GetParty(gameData), HEAPID_GAME_EVENT);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(EventPokemonSelectWork));
     EventPokemonSelectWork *work = GameEvent_GetData(event);
 
@@ -65,7 +65,7 @@ GameEvent *EventMoveTutorPokemonSelect_Create(GameSystem *gsys, void *args) {
     MoveTutorPokemonSelectArgs *selectArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
     PokemonListParam *listParam =
-        PokemonListParam_Create(gameData, 0x18, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
+        PokemonListParam_Create(gameData, 0x18, GameData_GetParty(gameData), HEAPID_GAME_EVENT);
     GameEvent *event;
     EventPokemonSelectWork *work;
 
@@ -87,9 +87,9 @@ GameEvent *EventMusicalPokemonSelect_Create(GameSystem *gsys, void *args) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PokemonParty *party = GameData_GetParty(gameData);
     PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
-    PokemonListParam *listParam = PokemonListParam_Create(gameData, 0x19, party, HEAPID_GAMEEVENT);
+    PokemonListParam *listParam = PokemonListParam_Create(gameData, 0x19, party, HEAPID_GAME_EVENT);
     PokemonStatusParam *summaryParam =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), TRUE, "event_poke_status.c", 138);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(PokemonStatusParam), TRUE, "event_poke_status.c", 138);
     GameEvent *event;
     EventPokemonSelectWork *work;
 
@@ -162,7 +162,7 @@ GameEvent *EventPokemonMoveReplace_Create(GameSystem *gsys, void *args) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PokemonParty *party = GameData_GetParty(gameData);
     PokemonStatusParam *summaryParam =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), TRUE, "event_poke_status.c", 269);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(PokemonStatusParam), TRUE, "event_poke_status.c", 269);
     GameEvent *event;
     PokemonMoveReplaceWork *work;
 

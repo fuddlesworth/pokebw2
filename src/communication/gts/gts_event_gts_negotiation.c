@@ -147,7 +147,7 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         break;
     case STEP_EVOLVE: {
         EvolutionDemoParam *evolution =
-            GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(EvolutionDemoParam), FALSE, "event_gtsnego.c", 204);
+            GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(EvolutionDemoParam), FALSE, "event_gtsnego.c", 204);
 
         evolution->gameData = work->trade.gameData;
         evolution->party = work->party;
@@ -211,14 +211,14 @@ EventGtsNegotiation *EventGtsNegotiation_Init(GameEvent *event, GameSystem *gsys
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     work->unk3B0 = unk3B0;
-    work->party = PokemonParty_Create(HEAPID_GAMEEVENT);
+    work->party = PokemonParty_Create(HEAPID_GAME_EVENT);
     work->trade.party = work->party;
     MI_CpuFill8(&work->negotiation, 0, sizeof(GtsNegotiationParam));
     work->negotiation.gameData = GSYS_GetGameData(gsys);
     work->negotiation.playerInfo =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 291);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 291);
     work->negotiation.playerInfo2 =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 292);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 292);
     playerInfo = GetGameDataPlayerInfo(GSYS_GetGameData(gsys));
     MI_CpuCopy8(playerInfo, work->negotiation.playerInfo, PlayerInfo_GetSize());
 

@@ -1954,12 +1954,12 @@ void GameData_UpdatePartyForTimeOfDay(GameData *gameData) {
 
 // DS Protect tamper responses, which leak memory
 void *EventMapChange_DSProtTamper1(void *arg0, void *arg1) {
-    GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAMEEVENT), 0x1000, FALSE, "event_mapchange.c", 3931);
+    GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAME_EVENT), 0x1000, FALSE, "event_mapchange.c", 3931);
     return arg0;
 }
 
 void *EventMapChange_DSProtTamper2(void *arg0, void *arg1) {
-    GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAMEEVENT), 0x1000, FALSE, "event_mapchange.c", 3937);
+    GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAME_EVENT), 0x1000, FALSE, "event_mapchange.c", 3937);
     return arg1;
 }
 

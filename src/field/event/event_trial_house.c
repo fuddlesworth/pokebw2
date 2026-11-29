@@ -89,7 +89,7 @@ GameEvent *CallTrialHouseTeamSelect(GameSystem *gsys, TrialHouseWork *work, u32 
         data->party = GameData_GetParty(gameData);
     } else {
         data->party = data->battleBoxParty =
-            convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(gameData)), HEAPID_TRIAL_HOUSE);
+            convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(gameData)), HEAPID_GAME_SYSTEM_SMALL);
     }
     return event;
 }

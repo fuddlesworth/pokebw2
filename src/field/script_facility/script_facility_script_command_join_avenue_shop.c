@@ -462,7 +462,7 @@ BOOL ScriptCommand_JoinAvenueShop_Open(VM *vm, FieldScriptEnv *env) {
     FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
     JoinAvenueSystem *sys = JoinAvenueSystem_Get(field);
     JoinAvenueShopCommand *shop =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(JoinAvenueShopCommand), TRUE, "scrcmd_resort_shop.c", 375);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(JoinAvenueShopCommand), TRUE, "scrcmd_resort_shop.c", 375);
 
     *ptr = shop;
     shop->work.font = MessageBGPrinter_GetFont(messageBGSystem);

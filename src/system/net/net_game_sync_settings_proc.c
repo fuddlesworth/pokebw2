@@ -45,11 +45,11 @@ const GameProcFunctions GAME_SYNC_SETTINGS_PROC_FUNCTIONS = {
 static BOOL GameSyncSettings_Init(GameProc *proc, u32 *state, void *param, void *data) {
     GameSyncSettingsWork *work;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_GAMESYNC, 0x78000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(GameSyncSettingsWork), HEAPID_GAMESYNC);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_GAME_SYNC_SETTINGS, 0x78000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(GameSyncSettingsWork), HEAPID_GAME_SYNC_SETTINGS);
     MI_CpuFill8(work, 0, sizeof(GameSyncSettingsWork));
-    work->heapId = HEAPID_GAMESYNC;
-    work->gameData = GameData_Create(HEAPID_GAMESYNC);
+    work->heapId = HEAPID_GAME_SYNC_SETTINGS;
+    work->gameData = GameData_Create(HEAPID_GAME_SYNC_SETTINGS);
     if (DreamWorldSave_GetIDShown(getDreamWorldStuffAddress(GameData_GetSaveControl(work->gameData)))) {
         work->state = GAME_SYNC_SETTINGS_ACCOUNT;
         work->account.mode = PDW_ACCOUNT_MODE_SHOW_ID;
@@ -116,7 +116,7 @@ static BOOL freeMemResetSystem(GameProc *proc, u32 *state, void *param, void *da
 
     GameData_Free(work->gameData);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_GAMESYNC);
+    GFL_HeapDelete(HEAPID_GAME_SYNC_SETTINGS);
     OS_ResetSystem(0);
     return TRUE;
 }

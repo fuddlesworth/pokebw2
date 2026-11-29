@@ -50,7 +50,7 @@ void battleBoxToLv50Party(BOOL useBattleBox, EventIRCWork *work) {
             }
         }
     } else {
-        party = convertBoxedPokemonSetToParty(battleBox, HEAPID_GAMEEVENT);
+        party = convertBoxedPokemonSetToParty(battleBox, HEAPID_GAME_EVENT);
         PokemonParty_Copy(party, work->party);
         GFL_HeapFree(party);
     }
@@ -287,29 +287,29 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         }
         break;
     case IRC_STEP_SETUP_BATTLE:
-        work->battleSetup = BattleSetup_Create(HEAPID_GAMEEVENT);
+        work->battleSetup = BattleSetup_Create(HEAPID_GAME_EVENT);
         work->records = GameData_GetRecords(work->gameData);
         work->players.counter = 0;
         switch (work->mode) {
         case IRCBATTLEMATCH_MODE_SINGLE:
             work->players.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
             work->players.rule = 2;
-            BattleSetup_SetNet1v1Single(work->battleSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+            BattleSetup_SetNet1v1Single(work->battleSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
             break;
         case IRCBATTLEMATCH_MODE_DOUBLE:
             work->players.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
             work->players.rule = 6;
-            BattleSetup_SetNet1v1Double(work->battleSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+            BattleSetup_SetNet1v1Double(work->battleSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
             break;
         case IRCBATTLEMATCH_MODE_TRIPLE:
             work->players.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
             work->players.rule = 10;
-            BattleSetup_SetNetTriple(work->battleSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+            BattleSetup_SetNetTriple(work->battleSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
             break;
         case IRCBATTLEMATCH_MODE_ROTATION:
             work->players.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
             work->players.rule = 14;
-            BattleSetup_SetNetRotation(work->battleSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+            BattleSetup_SetNetRotation(work->battleSetup, work->gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
             break;
         case IRCBATTLEMATCH_MODE_MULTI: {
             u32 positions[4] = { 0, 2, 1, 3 };
@@ -318,7 +318,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
             work->players.rule = 18;
             BattleSetup_SetNetMultiVsNet(work->battleSetup, work->gameData, NetHandle_GetOwn(), 1,
                                          positions[work->ircMatch.order[GFL_NetGetHandleNetId(NetHandle_GetOwn())]],
-                                         HEAPID_GAMEEVENT);
+                                         HEAPID_GAME_EVENT);
             work->battleSetup->fieldSituation.multiMode = BATTLE_MULTI_MODE_NET_VS_NET;
             work->battleSetup->battleStyle = 1;
             TrimPartiesTo3Members(work);
@@ -392,7 +392,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         }
         break;
     case IRC_STEP_EVOLUTION:
-        evolution = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(EvolutionDemoParam), FALSE, "event_ircbattle.c", 537);
+        evolution = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(EvolutionDemoParam), FALSE, "event_ircbattle.c", 537);
         evolution->gameData = work->gameData;
         evolution->party = work->trade.party;
         evolution->species = work->trade.evolveSpecies;
@@ -495,9 +495,9 @@ GameEvent *CallIRC(GameSystem *gsys, Field *field, GameEvent *event, BOOL create
     work->gameData = GSYS_GetGameData(gsys);
     work->gsys = gsys;
     for (i = 0; i < 4; i++) {
-        work->parties[i] = PokemonParty_Create(HEAPID_GAMEEVENT);
+        work->parties[i] = PokemonParty_Create(HEAPID_GAME_EVENT);
     }
-    work->party = PokemonParty_Create(HEAPID_GAMEEVENT);
+    work->party = PokemonParty_Create(HEAPID_GAME_EVENT);
     return event;
 }
 

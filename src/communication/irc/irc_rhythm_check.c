@@ -50,7 +50,6 @@
 // the flash of the background, the taps that the two players compare, the link that sends them and the steps of the
 // screen. The ROM has no string for the file, so the name is a guess. Names are ours
 
-#define HEAP_ID 0x38
 #define BG_COUNT 7
 #define CELL_ACTOR_COUNT 35
 #define PARTICLE_COUNT 30
@@ -412,39 +411,39 @@ static BOOL IrcRhythmCheck_Init(GameProc *proc, u32 *state, void *param, void *d
     Font *font;
     PrintQueue *queue;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x20000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(IrcRhythmCheckWork), HEAP_ID);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_IRC_RHYTHM_CHECK, 0x20000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcRhythmCheckWork), HEAPID_IRC_RHYTHM_CHECK);
     MI_CpuFill8(work, 0, sizeof(IrcRhythmCheckWork));
     work->param = rhythmParam;
-    IrcRhythmGraphic_Create(&work->graphic, HEAP_ID);
-    IrcRhythmText_Init(&work->text, 0, HEAP_ID);
+    IrcRhythmGraphic_Create(&work->graphic, HEAPID_IRC_RHYTHM_CHECK);
+    IrcRhythmText_Init(&work->text, 0, HEAPID_IRC_RHYTHM_CHECK);
     if (work->param->gsys != NULL) {
         GSYS_GetGameCommSystem(work->param->gsys);
     }
-    IrcRhythmWindow_Init(&work->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
+    IrcRhythmWindow_Init(&work->messageWindow, 5, 1, 18, 30, 5, 8, HEAPID_IRC_RHYTHM_CHECK);
     BmpWindow_DrawFrame(work->messageWindow.window, 0, (u16)work->graphic.bg.frameChars, 6);
-    IrcRhythmFlash_Init(&work->flash, HEAP_ID);
+    IrcRhythmFlash_Init(&work->flash, HEAPID_IRC_RHYTHM_CHECK);
     if (work->param->gsys != NULL) {
         IrcRhythmWindow_PrintMessagePlayer(&work->messageWindow, &work->text, IrRhythmCheck_Text_TapTouchScreen10,
-                                           work->param->profile, 0, 0, HEAP_ID);
+                                           work->param->profile, 0, 0, HEAPID_IRC_RHYTHM_CHECK);
     } else {
         IrcRhythmWindow_PrintMessage(&work->messageWindow, &work->text, IrRhythmCheck_Text_TapTouchScreen10, 0, 0);
     }
-    IrcRhythmCountdown_Init(&work->countdown, &work->graphic, HEAP_ID);
-    IrcRhythmWindow_InitWithColor(&work->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
+    IrcRhythmCountdown_Init(&work->countdown, &work->graphic, HEAPID_IRC_RHYTHM_CHECK);
+    IrcRhythmWindow_InitWithColor(&work->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAPID_IRC_RHYTHM_CHECK);
     IrcRhythmWindow_PrintMessageCentered(&work->titleWindow, &work->text, IrRhythmCheck_Text_RhythmCheck);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_X, 0x80);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_Y, 0x28);
-    IrcRhythmWindow_InitWithColor(&work->hintWindow, 2, 8, 10, 16, 2, 13, 0, FALSE, HEAP_ID);
+    IrcRhythmWindow_InitWithColor(&work->hintWindow, 2, 8, 10, 16, 2, 13, 0, FALSE, HEAPID_IRC_RHYTHM_CHECK);
     IrcRhythmNet_Init(&work->net, work->param->sys);
     IrcRhythmData_Clear(&work->data);
     IrcRhythmParticles_Init(&work->particles, &work->graphic, PARTICLES_TAPS_ONLY, 0, 0);
     unit = IrcRhythmGraphic_GetUnit(&work->graphic);
     font = IrcRhythmText_GetFont(&work->text);
     queue = IrcRhythmText_GetQueue(&work->text);
-    work->button = IrcAppBar_Create(2, unit, 0, 14, 13, 2, font, queue, HEAP_ID);
+    work->button = IrcAppBar_Create(2, unit, 0, 14, 13, 2, font, queue, HEAPID_IRC_RHYTHM_CHECK);
     CompatibleIrcSystem_SetCount(work->param->sys, 1);
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 0x22, -8);
     work->vblankTask = GFL_VBlankTCBAdd(IrcRhythmCheck_VBlank, work, 0);
@@ -468,7 +467,7 @@ static BOOL IrcRhythmCheck_Exit(GameProc *proc, u32 *state, void *param, void *d
     IrcRhythmGraphic_Free(&work->graphic);
     IrcRhythmText_Free(&work->text);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAP_ID);
+    GFL_HeapDelete(HEAPID_IRC_RHYTHM_CHECK);
     return TRUE;
 }
 

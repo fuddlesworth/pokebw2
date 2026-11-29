@@ -14,8 +14,6 @@
 // online and logs out, with a proc manager of its own. The file's name is a guess, from what it does: the ROM has no
 // string for it
 
-#define HEAPID_BATTLE_VIDEO 0x5b
-
 enum {
     BATTLE_VIDEO_START,
     BATTLE_VIDEO_LOGIN,

@@ -109,11 +109,11 @@ BOOL ScriptCommand_EntreeForest_EntreeForestStartBattle(VM *vm, FieldScriptEnv *
     GameSystem *gsys;
 
     if ((actor = FieldScriptEnv_FindActor(env, actorId)) != NULL &&
-        (pkm = CreateEntreeForestPkmFromActor(env, actor, HEAPID_GAMEEVENT, &pokemon)) != NULL) {
+        (pkm = CreateEntreeForestPkmFromActor(env, actor, HEAPID_GAME_EVENT, &pokemon)) != NULL) {
         work = FieldScriptEnv_GetScriptWork(env);
         gsys = FieldScriptEnv_GetGameSystem(env);
         ScriptWork_CallEvent(work, EventEntreeForestBattleCall_Create(gsys, GSYS_GetField(gsys), pkm, pokemon, result,
-                                                                      HEAPID_GAMEEVENT));
+                                                                      HEAPID_GAME_EVENT));
     }
     return TRUE;
 }
@@ -247,7 +247,7 @@ static PartyPkm *CreateEntreeForestPkmFromActor(FieldScriptEnv *env, FieldActor 
 
     GetEntreeForestActorParamBits(&pokemon->raw, actor);
     // The heap passed is not used
-    return EntreeForest_CreateSymbolMon(HEAPID_GAMEEVENT, gameData, pokemon);
+    return EntreeForest_CreateSymbolMon(HEAPID_GAME_EVENT, gameData, pokemon);
 }
 
 static GameEvent *EventEntreeForestBattleCall_Create(GameSystem *gsys, Field *field, PartyPkm *pkm,

@@ -206,7 +206,7 @@ GameEvent *EventFunfestMissionDisconnect_Create(GameSystem *gsys, void *args) {
 }
 
 static void FunfestMissionEvent_Init(FunfestMissionEventWork *work, GameSystem *gsys, Field *field) {
-    work->heapId = HEAPID_GAMEEVENT;
+    work->heapId = HEAPID_GAME_EVENT;
     work->tailHeapId = HEAPID_TAIL(work->heapId);
     work->field = field;
     work->gsys = gsys;

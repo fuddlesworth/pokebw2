@@ -156,7 +156,7 @@ void DWCRapCommon_Create(HeapID heapId, u32 size) {
     }
     // clang-format on
 
-    pDwcWrapperWork = GFL_HeapAllocate(0, sizeof(DWCRapCommonWork), TRUE, "dwc_rapcommon.c", 332);
+    pDwcWrapperWork = GFL_HeapAllocate(HEAPID_SYSTEM, sizeof(DWCRapCommonWork), TRUE, "dwc_rapcommon.c", 332);
     pDwcWrapperWork->heapPtr = GFL_HeapAllocate(heapId, size - 0x80, FALSE, "dwc_rapcommon.c", 333);
     pDwcWrapperWork->heap =
         NNS_FndCreateExpHeapEx((void *)(((u32)pDwcWrapperWork->heapPtr + 0x1f) & ~0x1f), size - 0xc0, 0);

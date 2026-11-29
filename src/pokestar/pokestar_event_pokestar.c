@@ -532,8 +532,8 @@ static void EventPokestar_StoreRecordedSetup(GameData *gameData, BattleSetup *se
 }
 
 static void EventPokestar_InitTitleParam(PokestarTitleParam *title, BattleSetup *setup) {
-    StringBuf *name = GFL_StringBufCreate(16, HEAPID_GAMEEVENT);
-    PartyPkm *pkm = GFL_HeapAllocate(HEAPID_GAMEEVENT, PokemonParty_GetPkmRawSize(), FALSE, "event_pokewood.c", 694);
+    StringBuf *name = GFL_StringBufCreate(16, HEAPID_GAME_EVENT);
+    PartyPkm *pkm = GFL_HeapAllocate(HEAPID_GAME_EVENT, PokemonParty_GetPkmRawSize(), FALSE, "event_pokewood.c", 694);
     u32 species;
     MessageData *messageData;
 
@@ -541,7 +541,7 @@ static void EventPokestar_InitTitleParam(PokestarTitleParam *title, BattleSetup 
     Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_PKM_0, pkm);
     species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     messageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, HEAPID_TAIL(HEAPID_GAMEEVENT));
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, HEAPID_TAIL(HEAPID_GAME_EVENT));
     GFL_MessageDataLoadStringBuffer(messageData, species, name);
     GFL_MessageDataFree(messageData);
     title->title = name;
@@ -852,7 +852,7 @@ GameEvent *EventPokestar_CreateFilmEvent(GameSystem *gsys, void *args) {
     param->gsys = gsys;
     param->slot = values[0];
     param->movie = values[1];
-    param->heapId = HEAPID_GAMEEVENT;
+    param->heapId = HEAPID_GAME_EVENT;
     param->kind = POKESTAR_KIND_FILM;
     return event;
 }
@@ -864,7 +864,7 @@ GameEvent *EventPokestar_CreateWatchSlotEvent(GameSystem *gsys, void *args) {
     PokestarMovieParam *param = GameEvent_GetData(event);
 
     param->gsys = gsys;
-    param->heapId = HEAPID_GAMEEVENT;
+    param->heapId = HEAPID_GAME_EVENT;
     param->slot = slot;
     param->kind = POKESTAR_KIND_WATCH;
     return event;
@@ -876,7 +876,7 @@ GameEvent *EventPokestar_CreateWatchBlockEvent(GameSystem *gsys, void *args) {
     PokestarMovieParam *param = GameEvent_GetData(event);
 
     param->gsys = gsys;
-    param->heapId = HEAPID_GAMEEVENT;
+    param->heapId = HEAPID_GAME_EVENT;
     param->slot = POKESTAR_BLOCK_SLOT;
     param->kind = POKESTAR_KIND_WATCH;
     return event;

@@ -58,7 +58,7 @@ BSubwayScriptWork *BattleSubwayScript_CreateWork(GameSystem *gsys, u16 resume, u
     gameData = GSYS_GetGameData(gsys);
     playerInfo = GetGameDataPlayerInfo(gameData);
     save = GameData_GetSaveControl(gameData);
-    bsw = GFL_HeapAllocate(4, 0x7f0, 1, "bsubway_scr.c", 0x5f);
+    bsw = GFL_HeapAllocate(HEAPID_GAME_EVENT, 0x7f0, 1, "bsubway_scr.c", 0x5f);
     bsw->heapId = 4;
     bsw->magic = 0x12345678;
     bsw->gameData = gameData;
@@ -470,7 +470,7 @@ void BattleSubwayScript_LoadPartyCopy(BSubwayScriptWork *bsw) {
         GFL_HeapFree(bsw->allocatedBuffer);
     }
     bsw->allocatedBuffer =
-        convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(bsw->gameData)), HEAPID_GAMEEVENT);
+        convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(bsw->gameData)), HEAPID_GAME_EVENT);
 }
 
 PokemonParty *BattleSubwayScript_GetParty(BSubwayScriptWork *bsw) {

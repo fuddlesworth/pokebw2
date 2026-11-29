@@ -144,13 +144,13 @@ GameEvent *EventBattleInstTrainerMessage_Create(GameSystem *gsys, BSubwayTrainer
     if (trainers->message.type == 0xffff) {
         MessageData *messageData;
 
-        work->stringBuffer = GFL_StringBufCreate(0x5c, HEAPID_GAMEEVENT);
+        work->stringBuffer = GFL_StringBufCreate(0x5c, HEAPID_GAME_EVENT);
         messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES,
-                                                HEAPID_GAMEEVENT);
+                                                HEAPID_GAME_EVENT);
         GFL_MessageDataLoadStringBuffer(messageData, trainers->message.id, work->stringBuffer);
         GFL_MessageDataFree(messageData);
     } else {
-        work->stringBuffer = EasyChatData_ToString(&trainers[index].message, HEAPID_GAMEEVENT);
+        work->stringBuffer = EasyChatData_ToString(&trainers[index].message, HEAPID_GAME_EVENT);
     }
     CopyActorWPosition(FindFieldActor(GameData_GetMMSystem(gameData), actorId), &work->pos);
     work->messageWindow = ActorMessageWindow_CheckAndCreate(messageBGSystem, 1, &work->pos, work->stringBuffer, 0, 0);

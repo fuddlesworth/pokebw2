@@ -7,8 +7,6 @@
 #include "gfl/heap/heap.h"
 #include "wifi/device/device_nhttp_wrapper_evil_check.h"
 
-#define HEAPID_NONE 0xffff
-
 static void *NHttpRapEvilCheck_Alloc(u32 size);
 static void NHttpRapEvilCheck_Free(void *ptr);
 

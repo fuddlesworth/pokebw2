@@ -44,8 +44,6 @@
 // player can use for Pass Orbs and the way to the Entralink. The ROM has no name for this file; "gpower_app.c" is a
 // guess from its graphic file's, "gpower_app_graphic.c"
 
-#define HEAPID_PASS_POWER_APP 0xa0
-
 #define BUTTON_COUNT 4
 #define POWER_BUTTON_COUNT 3
 #define ACTIVE_POWER_MAX 10

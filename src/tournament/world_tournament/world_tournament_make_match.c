@@ -742,7 +742,7 @@ static BOOL WorldTournamentMakeMatch_IsDownloadValid(GameData *gameData, u32 slo
     valid = FALSE;
     save = GameData_GetSaveControl(gameData);
 
-    if (SaveControl_OpenExtraBlock(save, block, HEAPID_GAMEEVENT) == TRUE) {
+    if (SaveControl_OpenExtraBlock(save, block, HEAPID_GAME_EVENT) == TRUE) {
         valid = WorldTournamentDownloadNetData_IsCRCValid(getAddressOfExtraSaveBlk(save, block, 0));
     }
     freeIntermediateSaveExtraBlksAfterLoad(save, block);
@@ -784,7 +784,7 @@ void WorldTournamentMakeMatch_LoadDownload(WorldTournamentSystem *sys, GameData 
     }
     block = slot + 0x10;
     save = GameData_GetSaveControl(gameData);
-    if (SaveControl_OpenExtraBlock(save, block, HEAPID_GAMEEVENT) == TRUE) {
+    if (SaveControl_OpenExtraBlock(save, block, HEAPID_GAME_EVENT) == TRUE) {
         data = getAddressOfExtraSaveBlk(save, block, 0);
         valid = WorldTournamentDownloadNetData_IsCRCValid(data);
     }

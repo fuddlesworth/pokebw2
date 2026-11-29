@@ -81,10 +81,10 @@ static void BattleSelect_RecvParty(int netId, int size, const void *data, void *
 }
 
 static BOOL BattleSelect_Init(GameProc *proc, u32 *state, void *param, void *data) {
-    BattleSelectWork *work = GFL_ProcInitSubsystem(proc, sizeof(BattleSelectWork), HEAPID_GAMEEVENT);
+    BattleSelectWork *work = GFL_ProcInitSubsystem(proc, sizeof(BattleSelectWork), HEAPID_GAME_EVENT);
     MI_CpuFill8(work, 0, sizeof(BattleSelectWork));
     work->param = *(BattleSelectParam *)param;
-    work->heapId = HEAPID_GAMEEVENT;
+    work->heapId = HEAPID_GAME_EVENT;
     work->procManager = CreateGameProcManager(work->heapId);
     NetCommand_AddTable(BATTLE_SELECT_NET_COMMAND_BASE, sBattleSelectNetCommands, NELEMS(sBattleSelectNetCommands),
                         work);

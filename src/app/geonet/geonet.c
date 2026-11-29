@@ -49,7 +49,6 @@
 // the people they have traded and battled with. The ROM has no name for this file; "geonet.c" is a guess. It is the
 // Generation 4 globe's code (pokeplatinum's wifi_earth) moved to this game's libraries
 
-#define HEAPID_GEONET 0x7c
 // The places of the globe, in ARCID_GEONET_PLACE: member 18 has those of the countries, and each country with regions
 // has a member of its own
 #define NARC_GEONET_PLACE_COUNTRIES 18

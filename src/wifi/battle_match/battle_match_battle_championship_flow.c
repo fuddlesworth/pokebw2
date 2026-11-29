@@ -156,8 +156,6 @@ enum {
     CHAMP_LAYOUT_RIGHT = 1,
 };
 
-#define HEAPID_BATTLE_CHAMPIONSHIP_FLOW 0x4e
-
 // What the menu's list holds
 enum {
     LIST_TOP,

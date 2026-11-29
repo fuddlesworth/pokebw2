@@ -99,9 +99,9 @@ GameEvent *prepareForPokemonNameEntryData(GameSystem *gsys, u16 *result, int slo
     species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     sexAndForm =
         PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL) | (PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL) << 8);
-    work->name = GFL_StringBufCreate(32, HEAPID_GAMEEVENT);
+    work->name = GFL_StringBufCreate(32, HEAPID_GAME_EVENT);
     PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME, work->name);
-    work->nameEntry = setupNameEntry(HEAPID_GAMEEVENT, NAME_ENTRY_POKEMON, species, sexAndForm, 10, NULL, gameInfo);
+    work->nameEntry = setupNameEntry(HEAPID_GAME_EVENT, NAME_ENTRY_POKEMON, species, sexAndForm, 10, NULL, gameInfo);
     work->pkm = pkm;
     return event;
 }
@@ -155,7 +155,7 @@ GameEvent *JoinAvenueNameEntry_Create(u16 target, GameSystem *gsys, u16 *result,
     occupants = getAddressOfBeginningOfOccupants(save);
     info = JoinAvenue_GetInfo(save);
     person = JoinAvenueOccupants_GetPlayerPerson(occupants);
-    name = GFL_StringBufCreate(64, HEAPID_TAIL(HEAPID_GAMEEVENT));
+    name = GFL_StringBufCreate(64, HEAPID_TAIL(HEAPID_GAME_EVENT));
 
     switch (target) {
     case JOIN_AVENUE_ENTRY_NAME:
@@ -191,10 +191,10 @@ GameEvent *JoinAvenueNameEntry_Create(u16 target, GameSystem *gsys, u16 *result,
     work->result = result;
     if (useCurrent) {
         work->nameEntry =
-            setupNameEntry(HEAPID_GAMEEVENT, mode, getTrainerGender(playerInfo), 0, maxLength, name, gameInfo);
+            setupNameEntry(HEAPID_GAME_EVENT, mode, getTrainerGender(playerInfo), 0, maxLength, name, gameInfo);
     } else {
         work->nameEntry =
-            setupNameEntry(HEAPID_GAMEEVENT, mode, getTrainerGender(playerInfo), 0, maxLength, NULL, gameInfo);
+            setupNameEntry(HEAPID_GAME_EVENT, mode, getTrainerGender(playerInfo), 0, maxLength, NULL, gameInfo);
     }
     work->target = target;
     GFL_StringBufFree(name);
@@ -240,7 +240,7 @@ static GameEventReturnCode JoinAvenueNameEntry_Callback(GameEvent *event, u32 *s
             getAddressOfBeginningOfOccupants(save);
             info = JoinAvenue_GetInfo(save);
             messageData =
-                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_GAMEEVENT);
+                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_GAME_EVENT);
             GFL_MessageDataLoadRawString(messageData, 0x79, name, 0x15);
             GFL_MessageDataFree(messageData);
             JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_NAME, (u32)name);
@@ -264,7 +264,7 @@ GameEvent *RivalNameEntry_Create(GameSystem *gsys, u16 *result) {
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
     work->result = result;
-    work->nameEntry = setupNameEntry(HEAPID_GAMEEVENT, NAME_ENTRY_RIVAL, 0, 0, 7, NULL, gameInfo);
+    work->nameEntry = setupNameEntry(HEAPID_GAME_EVENT, NAME_ENTRY_RIVAL, 0, 0, 7, NULL, gameInfo);
     return event;
 }
 
@@ -304,7 +304,7 @@ GameEvent *EventPokemonNameWordSetInput_Create(GameSystem *gsys, u16 species, u1
     work->form = form;
     work->species = species;
     work->wordSet = wordSet;
-    work->nameEntry = setupNameEntry(HEAPID_GAMEEVENT, NAME_ENTRY_POKEMON_RENAME, species, 0, 10, NULL, gameInfo);
+    work->nameEntry = setupNameEntry(HEAPID_GAME_EVENT, NAME_ENTRY_POKEMON_RENAME, species, 0, 10, NULL, gameInfo);
     return event;
 }
 
@@ -318,7 +318,7 @@ static GameEventReturnCode EventPokemonNameWordSetInput_Callback(GameEvent *even
         (*state)++;
         break;
     case NAME_ENTRY_STATE_RESULT:
-        speciesName = GFL_StringBufCreate(32, HEAPID_GAMEEVENT);
+        speciesName = GFL_StringBufCreate(32, HEAPID_GAME_EVENT);
         GFL_MessageDataLoadStringBuffer(g_PMLSpeciesNamesResident, work->species, speciesName);
         if (work->nameEntry->canceled != TRUE) {
             if (GFL_StringBufCmpIgnoreAccents(work->nameEntry->name, speciesName) == TRUE) {

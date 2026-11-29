@@ -23,7 +23,7 @@ static BOOL ScriptCommand_Palpark_CallMultibootParent(VM *vm, FieldScriptEnv *en
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     Field *field = GSYS_GetField(gsys);
-    MBParentParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MBParentParam), FALSE, "scrcmd_palpark.c", 68);
+    MBParentParam *param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MBParentParam), FALSE, "scrcmd_palpark.c", 68);
 
     param->startMenu = FALSE;
     param->gameData = gameData;

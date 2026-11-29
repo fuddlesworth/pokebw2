@@ -89,7 +89,7 @@ GameEvent *CallYButtonShortcutMenu(GameSystem *gsys, Field *field, u16 code) {
     work->field = field;
     work->code = code;
     work->done = 0;
-    work->input = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(FieldAppCallInput), FALSE, "event_shortcut_menu.c", 0xcb);
+    work->input = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(FieldAppCallInput), FALSE, "event_shortcut_menu.c", 0xcb);
     MI_CpuFill8(work->input, 0, sizeof(FieldAppCallInput));
     work->input->gameSystem = work->gameSystem;
     work->input->field = work->field;

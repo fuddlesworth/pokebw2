@@ -2640,7 +2640,7 @@ static GameEventReturnCode CGearSw_EventMain(GameEvent *event, u32 *state, void 
         next = EventFieldMenuReturn_Create(work->gsys, field, 4);
         break;
     case ACTION_HELP: {
-        CGearHelpParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(CGearHelpParam), TRUE, "c_gear_sw.c", 4957);
+        CGearHelpParam *param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(CGearHelpParam), TRUE, "c_gear_sw.c", 4957);
 
         param->playerInfo = GetGameDataPlayerInfo(work->gameData);
         param->gsys = work->gsys;

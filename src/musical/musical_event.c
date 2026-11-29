@@ -167,7 +167,7 @@ GameEvent *MusicalEvent_Create(GameSystem *gsys, GameData *gameData, u8 slot, BO
     work->comm = comm->comm;
     work->error = FALSE;
     work->program = NULL;
-    name = GFL_StringBufCreate(11, HEAPID_GAMEEVENT);
+    name = GFL_StringBufCreate(11, HEAPID_GAME_EVENT);
     work->pkm = PokemonParty_GetPkm(GameData_GetParty(work->gameData), slot);
     PokemonParty_GetParam(work->pkm, PKM_PARAM_NICKNAME, name);
     GameBeacon_BroadcastMusical(name);
@@ -176,7 +176,7 @@ GameEvent *MusicalEvent_Create(GameSystem *gsys, GameData *gameData, u8 slot, BO
     work->stage = NULL;
     work->shot = NULL;
     work->musicalSave = getMusicalInfoBlkAddress(gameData);
-    work->ov210 = MusicalSystem_InitProgramData(HEAPID_GAMEEVENT);
+    work->ov210 = MusicalSystem_InitProgramData(HEAPID_GAME_EVENT);
     if (work->online == FALSE || MusicalComm_IsParent(work->commWork->comm) == TRUE) {
         MusicalSystem_LoadProgramData(work->ov210, work->save, work->gameData,
                                       MusicalSave_GetProgram(work->musicalSave), HEAPID_MUSICAL_EVENT);
@@ -185,7 +185,7 @@ GameEvent *MusicalEvent_Create(GameSystem *gsys, GameData *gameData, u8 slot, BO
         work->state = MUSICAL_STATE_WAIT_PLAYERS;
         work->subState = 0;
         MusicalComm_SetUp(work->comm, GetGameDataPlayerInfo(work->gameData), PokemonParty_GetBoxPkm(work->pkm),
-                          work->gameComm, work->ov210, HEAPID_GAMEEVENT);
+                          work->gameComm, work->ov210, HEAPID_GAME_EVENT);
     } else {
         shots = MusicalSave_GetTotalPoints(work->musicalSave);
         for (i = 0; i < 4; i++) {
@@ -200,7 +200,7 @@ GameEvent *MusicalEvent_Create(GameSystem *gsys, GameData *gameData, u8 slot, BO
             }
         }
         work->playerPosition = work->order[0];
-        work->program = MusicalProgram_Create(HEAPID_GAMEEVENT, work->ov210, shots);
+        work->program = MusicalProgram_Create(HEAPID_GAME_EVENT, work->ov210, shots);
         work->state = MUSICAL_STATE_WARP_TO_DRESSING_ROOM;
         work->subState = 0;
     }
@@ -220,8 +220,8 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
             RivalDataSave *rivals;
 
             if (MusicalComm_IsParent(work->commWork->comm) == TRUE) {
-                work->program =
-                    MusicalProgram_Create(HEAPID_GAMEEVENT, work->ov210, MusicalSave_GetTotalPoints(work->musicalSave));
+                work->program = MusicalProgram_Create(HEAPID_GAME_EVENT, work->ov210,
+                                                      MusicalSave_GetTotalPoints(work->musicalSave));
                 program = MusicalProgram_PackPoints(work->program);
                 cpus = MusicalProgram_PackNpcs(work->program);
             }
@@ -365,7 +365,7 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
         work->state = MUSICAL_STATE_END;
         break;
     case MUSICAL_STATE_END:
-        GFL_HeapDumpOnFailure(HEAPID_GAMEEVENT);
+        GFL_HeapDumpOnFailure(HEAPID_GAME_EVENT);
         GFL_HeapDelete(HEAPID_MUSICAL_EVENT);
         return GAMEEVENT_DONE;
     case MUSICAL_STATE_ERROR_RETURN_TO_FIELD:
@@ -394,7 +394,7 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
 }
 
 static void MusicalEvent_InitPokemon(MusicalEventWork *work) {
-    work->pokemon = MusicalSystem_InitPokemonFromPkm(work->pkm, HEAPID_GAMEEVENT);
+    work->pokemon = MusicalSystem_InitPokemonFromPkm(work->pkm, HEAPID_GAME_EVENT);
     if (work->online) {
         MusicalComm_IsParent(work->commWork->comm);
         MusicalComm_BeginProgramTiming(work->commWork->comm);
@@ -425,7 +425,7 @@ static void MusicalEvent_Release(MusicalEventWork *work) {
 }
 
 static void MusicalEvent_CreateDressUpParam(MusicalEventWork *work) {
-    work->dressUp = MusicalDressUpParam_Create(HEAPID_GAMEEVENT, work->pokemon, work->save);
+    work->dressUp = MusicalDressUpParam_Create(HEAPID_GAME_EVENT, work->pokemon, work->save);
     work->dressUp->comm = work->comm;
 }
 
@@ -440,13 +440,13 @@ static void MusicalEvent_CreateStageParam(MusicalEventWork *work) {
     u8 cpu;
     MusicalPokemon *pokemon;
 
-    work->stage = MusicalStageParam_Create(HEAPID_GAMEEVENT, work->comm);
+    work->stage = MusicalStageParam_Create(HEAPID_GAME_EVENT, work->comm);
     if (work->online == FALSE) {
         for (i = 0; i < 4; i++) {
             if (i == 0) {
                 MusicalStageParam_SetPlayerPokemon(work->stage, work->order[i], work->pokemon);
             } else {
-                MusicalProgram_PutNpcOnStage(work->program, work->stage, work->order[i], i - 1, HEAPID_GAMEEVENT);
+                MusicalProgram_PutNpcOnStage(work->program, work->stage, work->order[i], i - 1, HEAPID_GAME_EVENT);
             }
         }
     } else {
@@ -456,14 +456,14 @@ static void MusicalEvent_CreateStageParam(MusicalEventWork *work) {
             if (pokemon != NULL) {
                 MusicalStageParam_SetCommPokemon(work->stage, work->order[i], pokemon);
             } else {
-                MusicalProgram_PutNpcOnStage(work->program, work->stage, work->order[i], cpu, HEAPID_GAMEEVENT);
+                MusicalProgram_PutNpcOnStage(work->program, work->stage, work->order[i], cpu, HEAPID_GAME_EVENT);
                 cpu++;
             }
         }
     }
     work->stage->ov210 = work->ov210;
     work->stage->program = work->program;
-    MusicalProgram_CalculationPoints(HEAPID_GAMEEVENT, work->program, work->stage);
+    MusicalProgram_CalculationPoints(HEAPID_GAME_EVENT, work->program, work->stage);
 }
 
 // Adds the points of the props the audience liked
@@ -486,7 +486,7 @@ static void MusicalEvent_AddLikedPropPoints(MusicalEventWork *work) {
             }
         }
     }
-    items = MusicalItemData_Init(HEAPID_GAMEEVENT);
+    items = MusicalItemData_Init(HEAPID_GAME_EVENT);
     for (i = 0; i < 4; i++) {
         pokemon = work->stage->pokes[i];
         for (j = 0; j < 9; j++) {
@@ -518,8 +518,8 @@ static void MusicalEvent_TakeShot(MusicalEventWork *work) {
     u8 rank;
     u8 slot;
 
-    work->shot = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusicalShotParam), FALSE, "musical_event.c", 798);
-    work->shot->shot = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusicalShot), TRUE, "musical_event.c", 799);
+    work->shot = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MusicalShotParam), FALSE, "musical_event.c", 798);
+    work->shot->shot = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MusicalShot), TRUE, "musical_event.c", 799);
     work->shot->loadComm = FALSE;
     work->shot->loadData = FALSE;
     work->shot->comm = work->comm;
@@ -529,7 +529,7 @@ static void MusicalEvent_TakeShot(MusicalEventWork *work) {
     shot->year = date.year;
     shot->month = date.month;
     shot->day = date.day;
-    str = MusicalEvent_GetProgramTitle(work, HEAPID_GAMEEVENT);
+    str = MusicalEvent_GetProgramTitle(work, HEAPID_GAME_EVENT);
     GFL_StringBufStoreString(str, shot->title, 0x25);
     GFL_StringBufFree(str);
     shot->unk0_29 = 0;
@@ -565,7 +565,7 @@ static void MusicalEvent_TakeShot(MusicalEventWork *work) {
             messageId = MusicalProgram_GetNpcNameMessage(
                 work->program, MusicalEvent_GetNpcIndex(work, MusicalEvent_GetEntryIndex(work, pos)));
             messageData =
-                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_NPC_NAMES, HEAPID_GAMEEVENT);
+                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_NPC_NAMES, HEAPID_GAME_EVENT);
             str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
             GFL_StringBufStoreString(str, shot->pokes[pos].name, 8);
             GFL_StringBufFree(str);
@@ -626,7 +626,7 @@ static void MusicalEvent_RecordShow(MusicalEventWork *work) {
     {
         u8 counts[4] = { 0 };
 
-        items = MusicalItemData_Init(HEAPID_GAMEEVENT);
+        items = MusicalItemData_Init(HEAPID_GAME_EVENT);
         pokemon = work->stage->pokes[work->playerPosition];
         for (i = 0; i < 9; i++) {
             if (pokemon->equips[i].itemId != MUSICAL_ITEM_NONE) {
@@ -639,7 +639,7 @@ static void MusicalEvent_RecordShow(MusicalEventWork *work) {
     }
     MusicalItemData_Free(items);
     zoneId = GameData_GetPlayerState(work->gameData)->zoneId;
-    FriendshipManagerCalculation(work->pkm, 6, zoneId, HEAPID_GAMEEVENT);
+    FriendshipManagerCalculation(work->pkm, 6, zoneId, HEAPID_GAME_EVENT);
     records = GameData_GetRecords(work->gameData);
     if (work->online == FALSE) {
         RecordAddOne(records, 0x72);
@@ -673,7 +673,7 @@ static void MusicalEvent_DrawAudienceGifts(MusicalEventWork *work) {
     u32 chance;
     MusicalAudienceGift *entry;
 
-    props = GFL_HeapAllocate(HEAPID_GAMEEVENT, 40, TRUE, "musical_event.c", 1041);
+    props = GFL_HeapAllocate(HEAPID_GAME_EVENT, 40, TRUE, "musical_event.c", 1041);
     total = 0;
     for (i = 0; i < 10; i++) {
         entry = MusicalSave_GetAudienceGift(work->musicalSave, i);
@@ -1004,7 +1004,7 @@ void MusicalEvent_WordSetOwnerName(MusicalEventWork *work, u8 pos, WordSet *word
     if (!done) {
         messageId = MusicalProgram_GetNpcNameMessage(work->program, MusicalEvent_GetNpcIndex(work, index));
         messageData =
-            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_NPC_NAMES, HEAPID_GAMEEVENT);
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_NPC_NAMES, HEAPID_GAME_EVENT);
         name = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, name, 0, 1, 2);
         GFL_StringBufFree(name);
@@ -1033,7 +1033,8 @@ void MusicalEvent_WordSetPokemonName(MusicalEventWork *work, u8 pos, WordSet *wo
     }
     if (!done) {
         messageId = MusicalProgram_GetNpcNameMessage(work->program, MusicalEvent_GetNpcIndex(work, index));
-        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_EVENT, HEAPID_GAMEEVENT);
+        messageData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_EVENT, HEAPID_GAME_EVENT);
         name = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, name, 0, 1, 2);
         GFL_StringBufFree(name);
@@ -1046,7 +1047,7 @@ static void MusicalEvent_SetReceivedProgram(MusicalEventWork *work) {
     u32 cpus = MusicalComm_GetProgramNpcs(work->comm);
 
     if (work->program == NULL) {
-        work->program = MusicalProgram_Create(HEAPID_GAMEEVENT, work->ov210, 0);
+        work->program = MusicalProgram_Create(HEAPID_GAME_EVENT, work->ov210, 0);
     }
     MusicalProgram_UnpackPoints(work->program, program);
     MusicalProgram_UnpackNpcs(work->program, cpus);

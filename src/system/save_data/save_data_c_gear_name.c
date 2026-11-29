@@ -27,7 +27,7 @@ void CGearName_Init(u16 *name) {
 
     MI_CpuFill8(name, 0, getNameSize());
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13,
-                                            HEAPID_TAIL(HEAPID_SAVEDATA));
+                                            HEAPID_TAIL(HEAPID_SAVE_DATA));
     str = GFL_MessageDataLoadStringBufferNew(messageData, CasteliaCity13_Text_Awesome);
     GFL_StringBufStoreString(str, name, CGEAR_NAME_LENGTH);
     GFL_StringBufFree(str);

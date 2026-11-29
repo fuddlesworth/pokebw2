@@ -44,7 +44,6 @@
 // the background and the steps of the screen, which also make the link with the other player. The ROM has no string for
 // the file, so the name is a guess. Names are ours
 
-#define HEAP_ID 0x3b
 #define BG_COUNT 8
 #define CELL_ACTOR_COUNT 32
 #define HEART_COUNT 30
@@ -373,39 +372,41 @@ static BOOL IrcCompatibilityMenu_Init(GameProc *proc, u32 *state, void *param, v
     Font *font;
     PrintQueue *queue;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x40000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibilityMenuWork), HEAP_ID);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_IRC_COMPATIBILITY_MENU, 0x40000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibilityMenuWork), HEAPID_IRC_COMPATIBILITY_MENU);
     MI_CpuFill8(work, 0, sizeof(IrcCompatibilityMenuWork));
     work->param = menuParam;
-    IrcCompatibilityMenuText_Init(&work->text, HEAP_ID);
-    IrcCompatibilityMenuGraphic_Create(&work->graphic, HEAP_ID);
-    IrcCompatibilityMenuBG_Init(&work->bg, HEAP_ID);
+    IrcCompatibilityMenuText_Init(&work->text, HEAPID_IRC_COMPATIBILITY_MENU);
+    IrcCompatibilityMenuGraphic_Create(&work->graphic, HEAPID_IRC_COMPATIBILITY_MENU);
+    IrcCompatibilityMenuBG_Init(&work->bg, HEAPID_IRC_COMPATIBILITY_MENU);
     if (work->param->gsys != NULL) {
         GSYS_GetGameCommSystem(work->param->gsys);
     }
-    IrcCompatibilityMenuButtons_Init(&work->buttons, 2, sIrcCompatibilityMenuButtonDefs, 2, &work->text, HEAP_ID);
-    IrcCompatibilityMenuWindow_Init(&work->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
+    IrcCompatibilityMenuButtons_Init(&work->buttons, 2, sIrcCompatibilityMenuButtonDefs, 2, &work->text,
+                                     HEAPID_IRC_COMPATIBILITY_MENU);
+    IrcCompatibilityMenuWindow_Init(&work->messageWindow, 5, 1, 18, 30, 5, 8, HEAPID_IRC_COMPATIBILITY_MENU);
     BmpWindow_DrawFrame(work->messageWindow.window, 0, (u16)work->bg.frameChars, 6);
     IrcCompatibilityMenuWindow_PrintMessage(&work->messageWindow, &work->text, IrCompatMenu_Text_TapMenuTouchScreen, 0,
                                             0);
-    IrcCompatibilityMenuWindow_InitWithColor(&work->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
+    IrcCompatibilityMenuWindow_InitWithColor(&work->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE,
+                                             HEAPID_IRC_COMPATIBILITY_MENU);
     IrcCompatibilityMenuWindow_PrintMessageCentered(&work->titleWindow, &work->text, IrCompatMenu_Text_FeelingCheck);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_X, 0x80);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_Y, 0x28);
-    IrcCompatibilityMenuScroll_Init(&work->scroll, HEAP_ID);
+    IrcCompatibilityMenuScroll_Init(&work->scroll, HEAPID_IRC_COMPATIBILITY_MENU);
     if (work->param->gsys != NULL) {
         save = GameData_GetSaveControl(GSYS_GetGameData(work->param->gsys));
     } else {
         save = SaveControl_GetInstance();
     }
     log = TrainerLogSave_Get(save);
-    IrcCompatibilityMenuHearts_Init(&work->hearts, &work->graphic, log, HEAP_ID);
+    IrcCompatibilityMenuHearts_Init(&work->hearts, &work->graphic, log, HEAPID_IRC_COMPATIBILITY_MENU);
     unit = IrcCompatibilityMenuGraphic_GetUnit(&work->graphic);
     font = IrcCompatibilityMenuText_GetFont(&work->text);
     queue = IrcCompatibilityMenuText_GetQueue(&work->text);
-    work->button = IrcAppBar_Create(2, unit, 0, 14, 0, 2, font, queue, HEAP_ID);
+    work->button = IrcAppBar_Create(2, unit, 0, 14, 0, 2, font, queue, HEAPID_IRC_COMPATIBILITY_MENU);
     switch (work->param->visit) {
     case IRC_COMPATIBILITY_VISIT_FIRST:
         IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepMenu);
@@ -435,7 +436,7 @@ static BOOL IrcCompatibilityMenu_Exit(GameProc *proc, u32 *state, void *param, v
     IrcCompatibilityMenuGraphic_Free(&work->graphic);
     IrcCompatibilityMenuText_Free(&work->text);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAP_ID);
+    GFL_HeapDelete(HEAPID_IRC_COMPATIBILITY_MENU);
     return TRUE;
 }
 

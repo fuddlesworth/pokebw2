@@ -82,7 +82,7 @@ static BOOL SpinTradeProc_Init(GameProc *proc, u32 *state, void *param, void *da
     SpinTradeParam *g2param = param;
     SpinTradeCallWork *work;
 
-    work = GFL_ProcInitSubsystem(proc, sizeof(SpinTradeCallWork), HEAPID_GAMEEVENT);
+    work = GFL_ProcInitSubsystem(proc, sizeof(SpinTradeCallWork), HEAPID_GAME_EVENT);
     MI_CpuFill8(work, 0, sizeof(SpinTradeCallWork));
     work->gameData = g2param->gameData;
     work->param = g2param;
@@ -136,7 +136,7 @@ static BOOL SpinTradeProcWork_IsReceiptDone(SpinTradeProcWork *g2p) {
 }
 
 static BOOL SpinTradeSequence_StartReceipt(SpinTradeCallWork *work) {
-    work->g2p = SpinTradeProcWork_Create(work->param, HEAPID_GAMEEVENT);
+    work->g2p = SpinTradeProcWork_Create(work->param, HEAPID_GAME_EVENT);
     work->seq = SPIN_TRADE_SEQUENCE_WAIT_RECEIPT;
     QueueGameProc(work->procManager, OVERLAY_NONE, &sReceiptProcFunctions, work->g2p);
     return FALSE;
@@ -146,7 +146,7 @@ static PokemonListParam *SpinTrade_CreatePokemonListParam(SpinTradeCallWork *wor
     PokemonListParam *pokemonList;
     int i;
 
-    pokemonList = PokemonListParam_Create(work->gameData, mode, GameData_GetParty(work->gameData), HEAPID_GAMEEVENT);
+    pokemonList = PokemonListParam_Create(work->gameData, mode, GameData_GetParty(work->gameData), HEAPID_GAME_EVENT);
     pokemonList->index = index;
     for (i = 0; i < PokemonParty_GetPkmCount(pokemonList->party); i++) {
         PokemonParty_GetPkm(pokemonList->party, i);
@@ -178,7 +178,7 @@ static BOOL SpinTradeSequence_WaitPokemonList(SpinTradeCallWork *work) {
 
         GetGameDataPlayerInfo(work->gameData);
         pokedex = GameData_GetPokedex(work->gameData);
-        work->pokemonStatus = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), FALSE, "guru2.c", 0x147);
+        work->pokemonStatus = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(PokemonStatusParam), FALSE, "guru2.c", 0x147);
         MI_CpuFill8(work->pokemonStatus, 0, sizeof(PokemonStatusParam));
         party = GameData_GetParty(work->gameData);
         work->pokemonStatus->party = party;

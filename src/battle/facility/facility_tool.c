@@ -448,7 +448,7 @@ static void genSubwayBattleInstitutePokemon(const BSubwayPokemon *src, PartyPkm 
     PokemonParty_SetParam(pkm, PKM_PARAM_ABILITY, src->ability);
     PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, src->happiness);
     PokemonParty_SetNature(pkm, src->nature);
-    stringBuffer = GFL_StringBufCreate(NELEMS(nickname), HEAPID_GAMEEVENT);
+    stringBuffer = GFL_StringBufCreate(NELEMS(nickname), HEAPID_GAME_EVENT);
     terminator = GFL_StringBufGetTerminator();
     name = src->nickname;
     for (i = 0; i < 11; i++) {

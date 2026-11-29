@@ -106,8 +106,9 @@ const GameProcFunctions DELETE_SAVE_PROC_FUNCTIONS = { DeleteSave_Init, DeleteSa
 static WaitIcon *sWaitIcon;
 
 static BOOL DeleteSave_Init(GameProc *proc, u32 *state, void *param, void *data) {
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_SAVEDATA_DELETE, 0x30000);
-    MI_CpuFill8(GFL_ProcInitSubsystem(proc, sizeof(DeleteSaveWork), HEAPID_SAVEDATA_DELETE), 0, sizeof(DeleteSaveWork));
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_SAVE_DATA_DELETE, 0x30000);
+    MI_CpuFill8(GFL_ProcInitSubsystem(proc, sizeof(DeleteSaveWork), HEAPID_SAVE_DATA_DELETE), 0,
+                sizeof(DeleteSaveWork));
     return TRUE;
 }
 
@@ -146,7 +147,7 @@ static BOOL DeleteSave_Main(GameProc *proc, u32 *state, void *param, void *data)
 // Goes back to the title screen
 static BOOL DeleteSave_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_SAVEDATA_DELETE);
+    GFL_HeapDelete(HEAPID_SAVE_DATA_DELETE);
     GCTX_ProcManagerReplaceProc(OVERLAY_ID(162), &TITLE_PROC_FUNCTIONS, NULL);
     return TRUE;
 }
@@ -218,18 +219,18 @@ static void DeleteSave_Delete(DeleteSaveWork *work, u32 *state) {
     u32 i;
 
     if (DeleteSave_UpdatePrint(work) == FALSE) {
-        sWaitIcon = WaitIcon_Create(NULL, work->window, 15, 16, HEAPID_SAVEDATA_DELETE);
+        sWaitIcon = WaitIcon_Create(NULL, work->window, 15, 16, HEAPID_SAVE_DATA_DELETE);
         GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->window));
         GFL_VBlankSetCallback(DeleteSave_VBlank, NULL);
         save = SaveControl_GetInstance();
         GFL_OvlLoad(OVERLAY_ID(331));
-        SaveOutside_Erase(HEAPID_SAVEDATA_DELETE);
+        SaveOutside_Erase(HEAPID_SAVE_DATA_DELETE);
         GFL_OvlUnload(OVERLAY_ID(331));
-        DreamRadar_EraseSaveData(HEAPID_SAVEDATA_DELETE);
+        DreamRadar_EraseSaveData(HEAPID_SAVE_DATA_DELETE);
         SaveControl_Erase(save);
         for (i = 0; i < SAVE_BLOCK_COUNT; i++) {
-            if (SaveControl_OpenExtraBlock(save, i, HEAPID_SAVEDATA_DELETE) == TRUE) {
-                SaveControl_ClearExtraBlock(save, i, HEAPID_SAVEDATA_DELETE);
+            if (SaveControl_OpenExtraBlock(save, i, HEAPID_SAVE_DATA_DELETE) == TRUE) {
+                SaveControl_ClearExtraBlock(save, i, HEAPID_SAVE_DATA_DELETE);
             }
             freeIntermediateSaveExtraBlksAfterLoad(save, i);
         }
@@ -261,7 +262,7 @@ static void DeleteSave_InitVRAM(void) {
 
 // The message window on BG 0 over a blue backdrop
 static void DeleteSave_InitBG(void) {
-    GFL_BGSystemCreate(HEAPID_SAVEDATA_DELETE);
+    GFL_BGSystemCreate(HEAPID_SAVE_DATA_DELETE);
     {
         BGSystemLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -300,11 +301,11 @@ static void DeleteSave_InitMessage(DeleteSaveWork *work) {
     work->langId = GFL_MessageDataGetDefaultLangID();
     GFL_MessageDataSetDefaultLangID(0);
     work->messageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DELETE_SAVE, HEAPID_SAVEDATA_DELETE);
-    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_SAVEDATA_DELETE);
-    work->stringBuffer = GFL_StringBufCreate(1024, HEAPID_SAVEDATA_DELETE);
-    work->tcbManager = GFL_TCBExManagerCreate(HEAPID_SAVEDATA_DELETE, HEAPID_SAVEDATA_DELETE, 1, 4);
-    work->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_SAVEDATA_DELETE);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DELETE_SAVE, HEAPID_SAVE_DATA_DELETE);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_SAVE_DATA_DELETE);
+    work->stringBuffer = GFL_StringBufCreate(1024, HEAPID_SAVE_DATA_DELETE);
+    work->tcbManager = GFL_TCBExManagerCreate(HEAPID_SAVE_DATA_DELETE, HEAPID_SAVE_DATA_DELETE, 1, 4);
+    work->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_SAVE_DATA_DELETE);
 }
 
 static void DeleteSave_FreeMessage(DeleteSaveWork *work) {
@@ -317,10 +318,10 @@ static void DeleteSave_FreeMessage(DeleteSaveWork *work) {
 }
 
 static void DeleteSave_InitWindow(DeleteSaveWork *work) {
-    BmpWindow_InitAllocator(HEAPID_SAVEDATA_DELETE);
+    BmpWindow_InitAllocator(HEAPID_SAVE_DATA_DELETE);
     work->window = BmpWindow_CreateDynamic(0, 1, 19, 30, 4, 15, 1);
-    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_SAVEDATA_DELETE);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_SAVEDATA_DELETE);
+    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_SAVE_DATA_DELETE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_SAVE_DATA_DELETE);
 }
 
 static void DeleteSave_FreeWindow(DeleteSaveWork *work) {
@@ -346,7 +347,7 @@ static void DeleteSave_Print(DeleteSaveWork *work, u32 messageId) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);
     BmpWindow_DrawFrame(work->window, WINDOW_FRAME_TRANSFER_NONE, 1, 14);
     work->printStream = PrintStream_Create(work->window, 0, 0, work->stringBuffer, work->font, TextSpeed_GetWait(0),
-                                           work->tcbManager, 10, HEAPID_SAVEDATA_DELETE, 15);
+                                           work->tcbManager, 10, HEAPID_SAVE_DATA_DELETE, 15);
     work->continued = FALSE;
     BmpWindow_Transfer(work->window);
 }
@@ -383,13 +384,14 @@ static void DeleteSave_OpenYesNumber(DeleteSaveWork *work) {
     setup.y = 13;
     setup.palette = 15;
     setup.frameChar = 0;
-    work->dialog = ShopUI_CreateConfirmDialog(&setup, 1, 14, 1, HEAPID_SAVEDATA_DELETE);
+    work->dialog = ShopUI_CreateConfirmDialog(&setup, 1, 14, 1, HEAPID_SAVE_DATA_DELETE);
 }
 
 static void DeleteSave_WipeIn(void) {
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, HEAPID_SAVEDATA_DELETE);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, HEAPID_SAVE_DATA_DELETE);
 }
 
 static void DeleteSave_WipeOut(void) {
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, HEAPID_SAVEDATA_DELETE);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1,
+                HEAPID_SAVE_DATA_DELETE);
 }

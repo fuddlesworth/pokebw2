@@ -16,8 +16,6 @@
 #include "system/save_data/save_data_save_control.h"
 #include "tournament/battle_subway/battle_subway_script.h"
 
-#define HEAPID_BATTLE_PROC 0x76
-
 enum {
     PROC_STEP_COMM_DEMO = 0,
     PROC_STEP_COMM_DEMO_WAIT,
@@ -49,7 +47,7 @@ const GameProcFunctions EVENT_MAKE_BATTLE_PROC_FUNCTIONS = { BattleProc_Init, Ba
 BOOL BattleProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
     BattleProcWork *procWork;
 
-    GFL_HeapCreateChild(1, HEAPID_BATTLE_PROC, 0x4000);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_BATTLE_PROC, 0x4000);
     procWork = GFL_ProcInitSubsystem(proc, sizeof(BattleProcWork), HEAPID_BATTLE_PROC);
     procWork->manager = CreateGameProcManager(HEAPID_BATTLE_PROC);
     return TRUE;

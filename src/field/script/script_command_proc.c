@@ -63,7 +63,7 @@ void CreateScriptCommandOverlayProcess(VM *vm, FieldScriptEnv *env, s32 overlayI
     gsys = FieldScriptEnv_GetGameSystem(env);
     scriptWork = FieldScriptEnv_GetScriptWork(env);
     heapPtr = ScriptWork_GetUserHeapPtr(scriptWork);
-    work = GFL_HeapAllocate(4, sizeof(ScriptOverlayWork), TRUE, "scrcmd_proc.c", 0x8b);
+    work = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(ScriptOverlayWork), TRUE, "scrcmd_proc.c", 0x8b);
     work->resource = resource;
     work->data = data;
     work->cleanup = cleanup;
@@ -135,8 +135,8 @@ BOOL ScriptCommand_Proc_CallBag(VM *vm, FieldScriptEnv *env) {
     } else {
         mode = 0;
     }
-    bag = BagParam_Create(FieldScriptEnv_GetGameData(env), NULL, mode, HEAPID_GAMEEVENT);
-    result = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(BagScriptResult), TRUE, "scrcmd_proc.c", 280);
+    bag = BagParam_Create(FieldScriptEnv_GetGameData(env), NULL, mode, HEAPID_GAME_EVENT);
+    result = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(BagScriptResult), TRUE, "scrcmd_proc.c", 280);
     result->hasSelection = hasSelection;
     result->item = item;
     CreateScriptCommandOverlayProcess(vm, env, OVERLAY_BAG, &BAG_PROC_FUNCTIONS, bag, CallBag_ReadResult, result);
@@ -167,8 +167,8 @@ BOOL ScriptCommand_Proc_CallMailbox(VM *vm, FieldScriptEnv *env) {
     gsys = FieldScriptEnv_GetGameSystem(env);
     gameData = GSYS_GetGameData(gsys);
     field = GSYS_GetField(gsys);
-    mailbox = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MailboxProcessData), FALSE, "scrcmd_proc.c", 335);
-    work = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(ScriptProcCallbackWork), FALSE, "scrcmd_proc.c", 336);
+    mailbox = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MailboxProcessData), FALSE, "scrcmd_proc.c", 335);
+    work = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(ScriptProcCallbackWork), FALSE, "scrcmd_proc.c", 336);
     mailbox->gameData = gameData;
     work->resource = mailbox;
     work->data = ScriptReadVar(vm, env);
@@ -221,15 +221,15 @@ BOOL ScriptCommand_Proc_MoveReminderCallMoveSelect(VM *vm, FieldScriptEnv *env) 
     slot = ScriptReadAny(vm, env);
     pkm = PokemonParty_GetPkm(GameData_GetParty(gameData), slot);
     playerInfo = GetGameDataPlayerInfo(gameData);
-    moves = PokemonParty_GetRememberableMoves(pkm, HEAPID_GAMEEVENT);
-    data = MoveReminderProcessData_Create(HEAPID_GAMEEVENT);
+    moves = PokemonParty_GetRememberableMoves(pkm, HEAPID_GAME_EVENT);
+    data = MoveReminderProcessData_Create(HEAPID_GAME_EVENT);
     data->pkm = pkm;
     data->playerInfo = playerInfo;
     data->trainerData = NULL;
     data->gsys = gsys;
     data->moves = moves;
     data->mode = mode;
-    work = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(ScriptProcCallbackWork), FALSE, "scrcmd_proc.c", 411);
+    work = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(ScriptProcCallbackWork), FALSE, "scrcmd_proc.c", 411);
     work->resource = data;
     work->data = result;
     ScriptWork_CallEvent(scriptWork, EventFieldSubprocessTransition_CreateWithCallback(
@@ -251,7 +251,7 @@ BOOL ScriptCommand_Proc_CallMonolith(VM *vm, FieldScriptEnv *env) {
     gameData = GSYS_GetGameData(gsys);
     FieldScriptEnv_GetScriptWork(env);
     Intrude_GetCommWork(commSystem);
-    param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MonolithParam), TRUE, "scrcmd_proc.c", 444);
+    param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MonolithParam), TRUE, "scrcmd_proc.c", 444);
     saveBytes = param->powerFlags;
     highLink = getHighLinkBlockAddress(GameData_GetSaveControl(gameData));
     MI_CpuFill8(saveBytes, 0, sizeof(param->powerFlags));
@@ -302,27 +302,27 @@ BOOL ScriptCommand_Proc_CallPokedexDiploma(VM *vm, FieldScriptEnv *env) {
     }
     switch (mode) {
     case POKEDEX_DIPLOMA_REGIONAL:
-        award = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokedexAwardParam), TRUE, "scrcmd_proc.c", 546);
+        award = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(PokedexAwardParam), TRUE, "scrcmd_proc.c", 546);
         award->gameData = gameData;
         award->skipIntro = value;
         CreateScriptCommandOverlayProcess(vm, env, OVERLAY_REGIONAL_POKEDEX_AWARD,
                                           &REGIONAL_POKEDEX_AWARD_PROC_FUNCTIONS, award, NULL, NULL);
         break;
     case POKEDEX_DIPLOMA_NATIONAL:
-        award = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokedexAwardParam), TRUE, "scrcmd_proc.c", 554);
+        award = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(PokedexAwardParam), TRUE, "scrcmd_proc.c", 554);
         award->gameData = gameData;
         award->skipIntro = value;
         CreateScriptCommandOverlayProcess(vm, env, OVERLAY_NATIONAL_POKEDEX_AWARD,
                                           &NATIONAL_POKEDEX_AWARD_PROC_FUNCTIONS, award, NULL, NULL);
         break;
     case POKEDEX_DIPLOMA_SUBWAY_MAP:
-        subwayMap = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(SubwayMapParam), TRUE, "scrcmd_proc.c", 563);
+        subwayMap = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(SubwayMapParam), TRUE, "scrcmd_proc.c", 563);
         subwayMap->playerInfo = playerInfo;
         CreateScriptCommandOverlayProcess(vm, env, OVERLAY_SUBWAY_MAP, &SUBWAY_MAP_PROC_FUNCTIONS, subwayMap, NULL,
                                           NULL);
         break;
     case POKEDEX_DIPLOMA_MARINE_TUBE_BOARD:
-        board = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MarineTubeBoardParam), TRUE, "scrcmd_proc.c", 570);
+        board = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MarineTubeBoardParam), TRUE, "scrcmd_proc.c", 570);
         board->gsys = gsys;
         board->board = value;
         CreateScriptCommandOverlayProcess(vm, env, OVERLAY_MARINE_TUBE_BOARD, &MARINE_TUBE_BOARD_PROC_FUNCTIONS, board,
@@ -337,7 +337,7 @@ BOOL ScriptCommand_Proc_callPokemon3Select(VM *vm, FieldScriptEnv *env) {
     PokemonSelectParam *param;
 
     result = ScriptReadVar(vm, env);
-    param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonSelectParam), TRUE, "scrcmd_proc.c", 597);
+    param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(PokemonSelectParam), TRUE, "scrcmd_proc.c", 597);
     param->result = result;
     CreateScriptCommandOverlayProcess(vm, env, OVERLAY_POKEMON_SELECT, &PokemonSelectProcFunctions, param, NULL, NULL);
     return TRUE;

@@ -573,7 +573,7 @@ static BOOL UnionOneself_StepGreeting(UnionSystem *unisys, UnionSelf *situ, Fiel
         }
         unisys->greetingRequested = 0;
         GFL_SoundSEPlay(SEQ_SE_SELECT4);
-        param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(EasyChatSelectParam), TRUE, "union_oneself.c", 1050);
+        param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(EasyChatSelectParam), TRUE, "union_oneself.c", 1050);
         param->save = GameData_GetSaveControl(unisys->param->gameData);
         unisys->commandArg = param;
         UnionCommand_Set(unisys, 29, param);
@@ -1843,7 +1843,7 @@ static BOOL UnionOneself_StepTradeRun(UnionSystem *unisys, UnionSelf *situ, Fiel
 
         param->gameData = GSYS_GetGameData(unisys->param->gsys);
         param->party = PokemonParty_Create(HEAPID_UNION);
-        evolution = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(EvolutionDemoParam), FALSE, "union_oneself.c", 2773);
+        evolution = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(EvolutionDemoParam), FALSE, "union_oneself.c", 2773);
         evolution->gameData = param->gameData;
         evolution->party = param->party;
         evolution->species = 0;

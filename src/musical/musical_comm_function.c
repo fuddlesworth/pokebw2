@@ -310,7 +310,7 @@ static GFLNetInitData sMusicalCommInitData = {
 
 void MusicalComm_Boot(HeapID heapId, GameSystem *gsys, GameCommSystem *comm, u16 value) {
     MusicalCommFunctionWork *work =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusicalCommFunctionWork), TRUE, "mus_comm_func.c", 332);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MusicalCommFunctionWork), TRUE, "mus_comm_func.c", 332);
 
     work->netMode = value;
     work->gsys = gsys;
@@ -832,7 +832,7 @@ static void MusicalComm_RecvMessage(int netId, int size, const void *data, void 
         break;
     case MUSICAL_MESSAGE_PROGRAM_SIZE:
         if (work->role == MUSICAL_COMM_ROLE_CHILD) {
-            work->ov210->programData = GFL_HeapAllocate(HEAPID_GAMEEVENT, msg->value, FALSE, "mus_comm_func.c", 1220);
+            work->ov210->programData = GFL_HeapAllocate(HEAPID_GAME_EVENT, msg->value, FALSE, "mus_comm_func.c", 1220);
             work->ov210->size[0] = msg->value;
         }
         work->programSizeReceived = TRUE;

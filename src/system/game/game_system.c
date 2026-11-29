@@ -81,9 +81,9 @@ static void *GameSystem_DSProtTamper1(void *arg0, void *arg1) {
 }
 
 static void *GameSystem_DSProtNop1(void *arg0, void *arg1) {
-    GFL_HeapCreateChild(HEAPID_DEVICE_ALLOC, HEAPID_TRIAL_HOUSE, 0x1400);
+    GFL_HeapCreateChild(HEAPID_DEVICE_ALLOC, HEAPID_GAME_SYSTEM_SMALL, 0x1400);
     GameSystem_GetWorkSize();
-    GFL_HeapDelete(HEAPID_TRIAL_HOUSE);
+    GFL_HeapDelete(HEAPID_GAME_SYSTEM_SMALL);
     return arg1;
 }
 
@@ -109,7 +109,7 @@ static BOOL GameSystem_Init(GameProc *proc, u32 *state, void *param, void *work)
     seed = 0xc35ffb;
     GFL_OvlLoad(OVERLAY_DSPROT);
     DSProt_Init();
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_GAMESYSTEM, 0xc000);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_GAME_SYSTEM, 0xc000);
     {
         u32 index = OS_GetVBlankCount() & 1;
 
@@ -117,7 +117,7 @@ static BOOL GameSystem_Init(GameProc *proc, u32 *state, void *param, void *work)
         DSProt_Callbacks[index] = GameSystem_DSProtNop1;
         DSProt_Callbacks[index ^ 1] = GameSystem_DSProtTamper1;
     }
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_GAMEEVENT, 0x10000);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_GAME_EVENT, 0x10000);
     {
         u32 shift;
         u32 checksum;
@@ -140,7 +140,7 @@ static BOOL GameSystem_Init(GameProc *proc, u32 *state, void *param, void *work)
         DSProt_Callbacks[index] = GameSystem_DSProtNop2;
         DSProt_Callbacks[index ^ 1] = GameSystem_DSProtTamper2;
     }
-    GFL_HeapCreateChild(HEAPID_DEVICE_ALLOC, HEAPID_TRIAL_HOUSE, 0x1400);
+    GFL_HeapCreateChild(HEAPID_DEVICE_ALLOC, HEAPID_GAME_SYSTEM_SMALL, 0x1400);
     {
         u32 shift;
         u32 checksum;
@@ -158,10 +158,10 @@ static BOOL GameSystem_Init(GameProc *proc, u32 *state, void *param, void *work)
     }
     GFL_OvlUnload(OVERLAY_DSPROT);
 
-    gsys = GFL_ProcInitSubsystem(proc, size, HEAPID_GAMESYSTEM);
+    gsys = GFL_ProcInitSubsystem(proc, size, HEAPID_GAME_SYSTEM);
     MI_CpuFill8(gsys, 0, size);
     g_GameSystem = gsys;
-    SetupGameSystem(gsys, HEAPID_GAMESYSTEM, param);
+    SetupGameSystem(gsys, HEAPID_GAME_SYSTEM, param);
     GSYS_SetNowEvent(gsys, CallCreateGameEntryPointEvent(gsys, param));
 
     if (seed % 0x12af != 0) {
@@ -183,9 +183,9 @@ static BOOL GameSystem_MainLoop(GameProc *proc, u32 *state, void *param, void *w
 static BOOL GameSystem_End(GameProc *proc, u32 *state, void *param, void *work) {
     GSYS_Terminate(work);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_GAMESYSTEM);
-    GFL_HeapDelete(HEAPID_GAMEEVENT);
-    GFL_HeapDelete(HEAPID_TRIAL_HOUSE);
+    GFL_HeapDelete(HEAPID_GAME_SYSTEM);
+    GFL_HeapDelete(HEAPID_GAME_EVENT);
+    GFL_HeapDelete(HEAPID_GAME_SYSTEM_SMALL);
     OS_ResetSystem(0);
     return TRUE;
 }

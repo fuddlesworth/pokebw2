@@ -22,7 +22,7 @@ BOOL ScriptCommand_Medalinfo_ShowMedalInfo(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    MedalInfoParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MedalInfoParam), TRUE, "scrcmd_medalinfo.c", 88);
+    MedalInfoParam *param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MedalInfoParam), TRUE, "scrcmd_medalinfo.c", 88);
     JoinAvenueFieldPerson *person = JoinAvenueCommand_GetMedalPerson(field, env);
     u16 date = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_MEDAL_DATE, NULL);
     u16 name[8];
@@ -34,7 +34,7 @@ BOOL ScriptCommand_Medalinfo_ShowMedalInfo(VM *vm, FieldScriptEnv *env) {
     medal = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_LAST_MEDAL, NULL);
     medalCount = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_MEDAL_COUNT, NULL);
     rank = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_MEDAL_RANK, NULL);
-    param->nameBuf = GFL_StringBufCreate(8, HEAPID_GAMEEVENT);
+    param->nameBuf = GFL_StringBufCreate(8, HEAPID_GAME_EVENT);
     GFL_StringBufLoadString(param->nameBuf, name);
     param->name = param->nameBuf;
     param->medal = medal;

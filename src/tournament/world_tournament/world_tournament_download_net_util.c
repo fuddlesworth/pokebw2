@@ -572,27 +572,27 @@ static BOOL WorldTournamentDownloadNetNet_Init(GameProc *proc, u32 *state, void 
 
     GFL_OvlLoad(OVERLAY_ID(196));
     GFL_OvlLoad(OVERLAY_ID(189));
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET, 0x50000);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI, 0x50000);
     work = GFL_ProcInitSubsystem(proc, sizeof(WorldTournamentDownloadNetNetWork),
-                                 HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+                                 HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
     MI_CpuFill8(work, 0, sizeof(WorldTournamentDownloadNetNetWork));
     work->param = param;
-    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    work->queue = PrintQueue_CreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
+    work->queue = PrintQueue_CreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
     work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_DOWNLOAD,
-                                                  HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    work->graphic = WorldTournamentDownloadNetGraphic_Create(1, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    WorldTournamentDownloadNetNetBG_Create(&work->bg, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+                                                  HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
+    work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
+    work->graphic = WorldTournamentDownloadNetGraphic_Create(1, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
+    WorldTournamentDownloadNetNetBG_Create(&work->bg, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
     MI_CpuFill8(&downloadParam, 0, sizeof(NetCommonDownloadParam));
     downloadParam.mode = 0;
     downloadParam.gameData = work->param->gameData;
     downloadParam.dataSize = WORLD_TOURNAMENT_DOWNLOAD_NET_BUFFER_SIZE;
-    downloadParam.heapId = HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET;
+    downloadParam.heapId = HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI;
     work->download = NetCommonDownload_Create(&downloadParam);
-    GFL_NetSetIconScreen(TRUE, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    GFL_NetSetIconScreen(TRUE, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
     work->message = WorldTournamentDownloadNetMessage_Create(1, 1, 0x13, 0x1e, 4, 0xc, work->font,
-                                                             HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+                                                             HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
     WorldTournamentDownloadNetMessage_SetColor(work->message, PRINT_COLOR(1, 2, 15));
     WorldTournamentDownloadNetMessage_DrawFrame(
         work->message,
@@ -601,7 +601,7 @@ static BOOL WorldTournamentDownloadNetNet_Init(GameProc *proc, u32 *state, void 
                                                    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_CONNECTING,
                                                    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT_WAIT);
     work->stack = WorldTournamentDownloadNetStack_Create(5, work, WorldTournamentDownloadNetNet_FirstStep,
-                                                         HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+                                                         HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
     return TRUE;
 }
 
@@ -618,7 +618,7 @@ static BOOL WorldTournamentDownloadNetNet_Exit(GameProc *proc, u32 *state, void 
     PrintQueue_Free(work->queue);
     GFL_FontFree(work->font);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    GFL_HeapDelete(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_WIFI);
     GFL_OvlUnload(OVERLAY_ID(189));
     GFL_OvlUnload(OVERLAY_ID(196));
     return TRUE;

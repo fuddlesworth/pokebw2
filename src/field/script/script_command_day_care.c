@@ -229,9 +229,9 @@ GameEvent *EventDayCarePokemonSelect_Create(GameSystem *gsys, Field *field, u16 
     GameData *gameData = GSYS_GetGameData(gsys);
     PokemonParty *party = GameData_GetParty(gameData);
     PokemonDexSave *pokedex = GameData_GetPokedex(gameData);
-    PokemonListParam *partyParam = PokemonListParam_Create(gameData, 0x12, party, HEAPID_GAMEEVENT);
+    PokemonListParam *partyParam = PokemonListParam_Create(gameData, 0x12, party, HEAPID_GAME_EVENT);
     PokemonStatusParam *summaryParam =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), FALSE, "scrcmd_sodateya.c", 0x22e);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(PokemonStatusParam), FALSE, "scrcmd_sodateya.c", 0x22e);
     GameEvent *event;
     DayCarePokemonSelectWork *work;
 

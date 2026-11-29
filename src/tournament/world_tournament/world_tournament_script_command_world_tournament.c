@@ -71,7 +71,7 @@ static BOOL ScriptCommand_WorldTournament_Create(VM *vm, FieldScriptEnv *env) {
     BOOL flag = EventWork_FlagGet(GameData_GetEventWork(gameData), 2441);
     WorldTournamentSystem **sys = GameData_GetWorldTournamentSystemPtr(gameData);
 
-    *sys = WorldTournamentSystem_Create(HEAPID_GAMEEVENT, flag);
+    *sys = WorldTournamentSystem_Create(HEAPID_GAME_EVENT, flag);
     WorldTournamentMakeMatch_LoadBattleBoxParty(*sys, gameData);
     return FALSE;
 }

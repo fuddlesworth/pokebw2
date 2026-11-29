@@ -202,8 +202,8 @@ GameEventReturnCode EventFieldTrade_Callback(GameEvent *event, u32 *state, void 
 
     switch (*state) {
     case FIELD_TRADE_STEP_CREATE_OFFER:
-        work->input = FieldTradeInput_Create(HEAPID_GAMEEVENT, work->offerIndex);
-        EventFieldTrade_CreatePkm(gameData, HEAPID_GAMEEVENT, work->input->tradeData, work->input->offerData,
+        work->input = FieldTradeInput_Create(HEAPID_GAME_EVENT, work->offerIndex);
+        EventFieldTrade_CreatePkm(gameData, HEAPID_GAME_EVENT, work->input->tradeData, work->input->offerData,
                                   work->offerIndex);
         EventFieldTrade_DebugLogPkm(work->input->tradeData);
         FieldTradeInput_DumpTradeData(work->input->offerData);
@@ -229,10 +229,10 @@ GameEventReturnCode EventFieldTrade_Callback(GameEvent *event, u32 *state, void 
         *state = FIELD_TRADE_STEP_FINISH;
         break;
     case FIELD_TRADE_STEP_CHECK_EVOLUTION:
-        species = CheckEvolveSpecies(party, pkm, 1, 0, GameData_GetSeason(gameData), &method, HEAPID_GAMEEVENT);
+        species = CheckEvolveSpecies(party, pkm, 1, 0, GameData_GetSeason(gameData), &method, HEAPID_GAME_EVENT);
         if (species != 0) {
             evolutionParam =
-                GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(EvolutionDemoParam), FALSE, "fld_trade.c", 0x1ff);
+                GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(EvolutionDemoParam), FALSE, "fld_trade.c", 0x1ff);
             evolutionParam->gameData = gameData;
             evolutionParam->party = party;
             evolutionParam->species = species;

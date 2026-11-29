@@ -65,7 +65,7 @@ GameEventReturnCode EventWifiBattleMatch_Callback(GameEvent *event, u32 *state, 
         break;
     case STEP_CALL_PROC: {
         WifiBattleMatchParam *param =
-            GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(WifiBattleMatchParam), TRUE, "event_wifibattlematch.c", 135);
+            GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(WifiBattleMatchParam), TRUE, "event_wifibattlematch.c", 135);
 
         work->param = param;
         param->startFrom = work->startFrom;

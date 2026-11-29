@@ -32,7 +32,7 @@ void TrainerGameInfo_Init(TrainerGameInfoSave *info) {
     info->paletteParkHighScore = 0;
 
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13,
-                                            HEAPID_TAIL(HEAPID_SAVEDATA));
+                                            HEAPID_TAIL(HEAPID_SAVE_DATA));
     str = GFL_MessageDataLoadStringBufferNew(messageData, CasteliaCity13_Text_Hello);
     GFL_StringBufStoreString(str, info->greeting, TRAINER_GAME_INFO_MESSAGE_LENGTH);
     GFL_StringBufFree(str);

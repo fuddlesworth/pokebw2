@@ -106,8 +106,8 @@ BOOL ScriptCommand_Musical_MusicalCall(VM *vm, FieldScriptEnv *env) {
         return TRUE;
     }
     save = getMusicalInfoBlkAddress(gameData);
-    holder = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusicalShotHolder), TRUE, "scrcmd_musical.c", 171);
-    holder->param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusicalShotParam), TRUE, "scrcmd_musical.c", 172);
+    holder = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MusicalShotHolder), TRUE, "scrcmd_musical.c", 171);
+    holder->param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MusicalShotParam), TRUE, "scrcmd_musical.c", 172);
     holder->param->askSave = FALSE;
     holder->param->shot = MusicalSave_GetShot(save);
     holder->param->loadComm = TRUE;
@@ -132,11 +132,11 @@ BOOL ScriptCommand_Musical_MusicalCallDressUp(VM *vm, FieldScriptEnv *env) {
     slot = ScriptReadAny(vm, env);
     save = getMusicalInfoBlkAddress(gameData);
     pokemon =
-        MusicalSystem_InitPokemonFromPkm(PokemonParty_GetPkm(GameData_GetParty(gameData), slot), HEAPID_GAMEEVENT);
+        MusicalSystem_InitPokemonFromPkm(PokemonParty_GetPkm(GameData_GetParty(gameData), slot), HEAPID_GAME_EVENT);
     event = GameEvent_Create(gsys, NULL, MusicalDressUpEvent_Callback, sizeof(MusicalDressUpEvent));
     data = GameEvent_GetData(event);
     MI_CpuFill8(data, 0, sizeof(MusicalDressUpEvent));
-    data->param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusicalDressUpParam), TRUE, "scrcmd_musical.c", 218);
+    data->param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MusicalDressUpParam), TRUE, "scrcmd_musical.c", 218);
     data->param->pokemon = pokemon;
     data->param->save = save;
     data->param->comm = NULL;
@@ -575,13 +575,13 @@ BOOL ScriptCommand_Musical_MusicalComm(VM *vm, FieldScriptEnv *env) {
         return TRUE;
     case MUSICAL_COMM_LEADER_MENU:
         commWork->result = result;
-        commWork->menu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 4, HEAPID_GAMEEVENT,
+        commWork->menu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 4, HEAPID_GAME_EVENT,
                                               COMM_ENTRY_MENU_LEADER, COMM_ENTRY_MENU_MUSICAL, NULL);
         VM_SetNativeCallback(vm, ScriptNative_MusicalLeaderMenuWait);
         return TRUE;
     case MUSICAL_COMM_SELECT_LEADER_MENU:
         commWork->result = result;
-        commWork->menu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 4, HEAPID_GAMEEVENT,
+        commWork->menu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 4, HEAPID_GAME_EVENT,
                                               COMM_ENTRY_MENU_SELECT_LEADER, COMM_ENTRY_MENU_MUSICAL, NULL);
         VM_SetNativeCallback(vm, ScriptNative_MusicalSelectLeaderMenuWait);
         return TRUE;
@@ -622,7 +622,7 @@ BOOL ScriptCommand_Musical_MusicalComm(VM *vm, FieldScriptEnv *env) {
         }
         break;
     case MUSICAL_COMM_START_IRC_MATCH:
-        holder = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAMEEVENT), sizeof(MusicalIrcMatchHolder), TRUE,
+        holder = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAME_EVENT), sizeof(MusicalIrcMatchHolder), TRUE,
                                   "scrcmd_musical.c", 1004);
         holder->env = env;
         holder->work = commWork;
@@ -689,7 +689,7 @@ BOOL ScriptCommand_Musical_MusicalGetOwnedPropCount(VM *vm, FieldScriptEnv *env)
 
 void MusicalCommWork_Create(ScriptWork *work, GameData *gameData) {
     MusicalCommWork *commWork =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusicalCommWork), TRUE, "scrcmd_musical.c", 1138);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MusicalCommWork), TRUE, "scrcmd_musical.c", 1138);
 
     commWork->event = NULL;
     commWork->comm = NULL;
@@ -706,7 +706,7 @@ void MusicalCommWork_Free(MusicalCommWork *work, GameData *gameData) {
 }
 
 void MusicalCommWork_BootComm(MusicalCommWork *work, GameSystem *gsys, GameCommSystem *comm, u16 value) {
-    MusicalComm_Boot(HEAPID_GAMEEVENT, gsys, comm, value);
+    MusicalComm_Boot(HEAPID_GAME_EVENT, gsys, comm, value);
 }
 
 void MusicalCommWork_QuitComm(MusicalCommWork *work) {

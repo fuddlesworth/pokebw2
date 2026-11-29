@@ -20,7 +20,7 @@ GameEvent *EventGameManual_Create(GameSystem *gsys, u16 *result) {
     work->gsys = gsys;
     work->field = field;
     work->result = result;
-    subwork = GFL_HeapAllocate(4, sizeof(GameManualSubwork), FALSE, "event_game_manual.c", 0x4a);
+    subwork = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(GameManualSubwork), FALSE, "event_game_manual.c", 0x4a);
     work->subwork = subwork;
     subwork->gameData = gameData;
     return event;

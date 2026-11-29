@@ -24,8 +24,6 @@
 #include "system/save_data/save_data_save_control.h"
 #include "system/zone/zone_data.h"
 
-#define HEAPID_ENTREE_FOREST_CAPTURE_RETURN 0x8b
-
 // Set once the player knows whose PC the boxes are
 #define FLAG_ENTREE_FOREST_CAPTURE_RETURN_BOX_MESSAGE 0x96b
 
@@ -79,7 +77,7 @@ void EventEntreeForestCaptureReturn_FreeParam(EventEntreeForestCaptureReturnPara
 static BOOL EventEntreeForestCaptureReturn_Init(GameProc *proc, u32 *state, void *param, void *data) {
     EventEntreeForestCaptureReturnWork *work;
 
-    GFL_HeapCreateChild(1, HEAPID_ENTREE_FOREST_CAPTURE_RETURN, 0x1000);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_ENTREE_FOREST_CAPTURE_RETURN, 0x1000);
     work = GFL_ProcInitSubsystem(proc, sizeof(EventEntreeForestCaptureReturnWork), HEAPID_ENTREE_FOREST_CAPTURE_RETURN);
     work->name = GFL_StringBufCreate(32, HEAPID_ENTREE_FOREST_CAPTURE_RETURN);
     work->nameEntry = NULL;

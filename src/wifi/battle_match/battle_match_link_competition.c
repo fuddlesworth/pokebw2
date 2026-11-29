@@ -366,8 +366,6 @@ enum {
     COMPETITION_MENU_SELECTION_QUIT = 2,
 };
 
-#define HEAPID_WIFIBATTLEMATCH 0x56
-
 // The menus
 enum {
     COMPETITION_MENU_YES_NUMBER,
@@ -1465,7 +1463,7 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         save = GameData_GetSaveControl(param->param->gameData);
         battleBox = getBattleBox(save);
         previous = TournamentBlock_GetTeam(getTournamentBlockAddress(save), 0);
-        party = convertBoxedPokemonSetToParty(battleBox, HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH));
+        party = convertBoxedPokemonSetToParty(battleBox, HEAPID_TAIL(HEAPID_WIFI_BATTLE_MATCH));
         BattleBoxSave_SetFlags(battleBox, 1);
         TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, WBM_REGISTRATION_COMPLETE);
         TournamentTeam_SetFromParty(previous, party);

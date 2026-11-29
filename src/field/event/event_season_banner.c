@@ -167,7 +167,7 @@ GameEvent *EventSeasonBanner_CreateStandalone(GameSystem *gsys, u8 startSeason, 
 
     work->gsys = gsys;
     work->field = NULL;
-    work->heapId = HEAPID_GAMEEVENT;
+    work->heapId = HEAPID_GAME_EVENT;
     work->type = SEASON_BANNER_TYPE_STANDALONE;
     work->cancelled = FALSE;
     work->endSeason = endSeason;

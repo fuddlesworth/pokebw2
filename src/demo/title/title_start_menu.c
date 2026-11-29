@@ -407,8 +407,8 @@ static BOOL StartMenu_Init(GameProc *proc, u32 *state, void *param, void *data) 
     StartMenuWork *work;
     void *ov331;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_STARTMENU, 0x80000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(StartMenuWork), HEAPID_STARTMENU);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_START_MENU, 0x80000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(StartMenuWork), HEAPID_START_MENU);
     MI_CpuFill8(work, 0, sizeof(StartMenuWork));
     work->save = SaveControl_GetInstance();
     work->playerInfo = SaveControl_GetPlayerInfo(work->save);
@@ -419,7 +419,7 @@ static BOOL StartMenu_Init(GameProc *proc, u32 *state, void *param, void *data) 
         work->keyInfo = getKeyInfoSaveBlk(work->save);
     } else {
         GFL_OvlLoad(OVERLAY_ID(331));
-        ov331 = SaveOutside_Load(HEAPID_STARTMENU);
+        ov331 = SaveOutside_Load(HEAPID_START_MENU);
         work->keyInfo = KeySystemData_GetKeyInfo(SaveOutside_GetKeyData(ov331));
         SaveOutside_Free(ov331);
         GFL_OvlUnload(OVERLAY_ID(331));
@@ -447,7 +447,7 @@ static BOOL StartMenu_Exit(GameProc *proc, u32 *state, void *param, void *data) 
     MBParentParam *multibootParentParam;
 
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_STARTMENU);
+    GFL_HeapDelete(HEAPID_START_MENU);
     switch (selection) {
     case ITEM_CONTINUE:
         GameBeaconSystem_CheckGenuineCard();
@@ -945,7 +945,7 @@ static void StartMenu_InitVRAM(void) {
 // The main engine's BG 0 has the messages and notices, BGs 1 and 2 the items' names and screens, and BG 3 the
 // background. The sub engine's BG 0 has the warning about the C-Gear, BG 1 the saved game and BG 2 its background
 static void StartMenu_InitBG(void) {
-    GFL_BGSystemCreate(HEAPID_STARTMENU);
+    GFL_BGSystemCreate(HEAPID_START_MENU);
     {
         BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
         GFL_BGSystemSetLCDConfig(&config);
@@ -1094,18 +1094,18 @@ static void StartMenu_FreeBG(void) {
 }
 
 static void StartMenu_LoadBGGraphics(void) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_STARTMENU, HEAPID_TAIL(HEAPID_STARTMENU));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_STARTMENU, HEAPID_TAIL(HEAPID_START_MENU));
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 4, 0, 0, 0xc0, HEAPID_STARTMENU);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 2, 0, 0, TRUE, HEAPID_STARTMENU);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, 3, 0, 0, TRUE, HEAPID_STARTMENU);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 4, 4, 0, 0xc0, HEAPID_STARTMENU);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 1, 5, 0, 0, TRUE, HEAPID_STARTMENU);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0, 6, 0, 0, TRUE, HEAPID_STARTMENU);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 4, 0, 0, 0xc0, HEAPID_START_MENU);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 2, 0, 0, TRUE, HEAPID_START_MENU);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, 3, 0, 0, TRUE, HEAPID_START_MENU);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 4, 4, 0, 0xc0, HEAPID_START_MENU);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, 5, 0, 0, TRUE, HEAPID_START_MENU);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 0, 6, 0, 0, TRUE, HEAPID_START_MENU);
     GFL_ArcToolFree(arc);
-    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_STARTMENU);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_STARTMENU);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 15 * 0x20, 0x20, HEAPID_STARTMENU);
+    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_START_MENU);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_START_MENU);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 15 * 0x20, 0x20, HEAPID_START_MENU);
 #ifdef WHITE2
     // White 2 draws BGs 3 and 6, one on each screen, in palette 4
     GFL_BGSystemSetScriptPaletteNumber(3, 0, 0, 32, 24, 4);
@@ -1116,9 +1116,9 @@ static void StartMenu_LoadBGGraphics(void) {
 }
 
 static void StartMenu_InitSelectionPaletteAnim(StartMenuWork *work) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_STARTMENU, HEAPID_TAIL(HEAPID_STARTMENU));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_STARTMENU, HEAPID_TAIL(HEAPID_START_MENU));
 
-    work->selectionPaletteAnim = BlinkPaletteAnim_Create(0x20, 0x10, 2, HEAPID_STARTMENU);
+    work->selectionPaletteAnim = BlinkPaletteAnim_Create(0x20, 0x10, 2, HEAPID_START_MENU);
     BlinkPaletteAnim_SetPaletteBufferArcTool(work->selectionPaletteAnim, arc, 4, 0x20, 0x30);
     GFL_ArcToolFree(arc);
 }
@@ -1128,13 +1128,13 @@ static void StartMenu_FreeSelectionPaletteAnim(StartMenuWork *work) {
 }
 
 static void StartMenu_InitMessage(StartMenuWork *work) {
-    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_START_MENU, HEAPID_STARTMENU);
-    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_STARTMENU);
-    work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_STARTMENU);
-    work->printQueue = PrintQueue_CreateDefault(HEAPID_STARTMENU);
-    work->stringBuffer = GFL_StringBufCreate(1024, HEAPID_STARTMENU);
-    work->tcbManager = GFL_TCBExManagerCreate(HEAPID_STARTMENU, HEAPID_STARTMENU, 1, 4);
-    work->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_STARTMENU);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_START_MENU, HEAPID_START_MENU);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_START_MENU);
+    work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_START_MENU);
+    work->printQueue = PrintQueue_CreateDefault(HEAPID_START_MENU);
+    work->stringBuffer = GFL_StringBufCreate(1024, HEAPID_START_MENU);
+    work->tcbManager = GFL_TCBExManagerCreate(HEAPID_START_MENU, HEAPID_START_MENU, 1, 4);
+    work->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_START_MENU);
 }
 
 static void StartMenu_FreeMessage(StartMenuWork *work) {
@@ -1161,7 +1161,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
     u32 msg;
     u32 difficulty;
 
-    BmpWindow_InitAllocator(HEAPID_STARTMENU);
+    BmpWindow_InitAllocator(HEAPID_START_MENU);
     for (i = 0; i < WINDOW_COUNT; i++) {
         work->windows[i].window =
             BmpWindow_CreateDynamic(sWindowLayouts[i].bg, sWindowLayouts[i].x, sWindowLayouts[i].y,
@@ -1191,7 +1191,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
     // Where the player saved, or where the player goes next after flag 0x965 is set
     fmt = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Empty_7);
     joinAvenue = FALSE;
-    InitZoneDataSystem(HEAPID_TAIL(HEAPID_STARTMENU));
+    InitZoneDataSystem(HEAPID_TAIL(HEAPID_START_MENU));
     if (EventWork_FlagGet(work->eventWork, 0x965) == TRUE) {
         spawn = PlayerSave_GetNextSpawnZone(SaveControl_GetPlayerSave(work->save));
         if (IsZoneJoinAvenue(spawn->zoneId) || IsZoneJoinAvenueSubZone(spawn->zoneId)) {
@@ -1211,7 +1211,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
     // The Join Avenue is shown by the name the player gave it
     if (joinAvenue) {
         joinAvenueInfo = JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(work->save));
-        name = GFL_StringBufCreate(64, HEAPID_STARTMENU);
+        name = GFL_StringBufCreate(64, HEAPID_START_MENU);
         GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(joinAvenueInfo, JOIN_AVE_INFO_NAME, 0));
         GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 2, 1, 2);
         GFL_StringBufFree(name);
@@ -1233,7 +1233,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
     // The Pokédex after flag 0x962 is set
     if (EventWork_FlagGet(work->eventWork, 0x962) == TRUE) {
         fmt = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Pokedex);
-        WordSetNumber(work->wordSet, 0, countSeenDexPokes(getPokedexSaveAddress(work->save), HEAPID_STARTMENU), 3,
+        WordSetNumber(work->wordSet, 0, countSeenDexPokes(getPokedexSaveAddress(work->save), HEAPID_START_MENU), 3,
                       NUMBER_PAD_NONE, 1);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, fmt);
         PrintWindow_Print(&work->windows[WINDOW_POKEDEX], work->printQueue, 0, 0, work->stringBuffer, work->font,
@@ -1344,49 +1344,49 @@ static void StartMenu_InitObj(StartMenuWork *work) {
     ArcTool *arc;
     u32 i;
 
-    CellActorSystem_Create(&setup, &sVRAMConfig, HEAPID_STARTMENU);
+    CellActorSystem_Create(&setup, &sVRAMConfig, HEAPID_START_MENU);
     // Archive 30 has the player's icon for each gender
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_TAIL(HEAPID_STARTMENU));
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_TAIL(HEAPID_START_MENU));
     if (getTrainerGender(work->playerInfo) == GENDER_MALE) {
-        work->chars[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadChars(arc, 5, 0, 1, HEAPID_STARTMENU);
-        work->palettes[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadPltt(arc, 4, 1, 0, HEAPID_STARTMENU);
-        work->cellAnims[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadCellAnims(arc, 0, 1, HEAPID_STARTMENU);
+        work->chars[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadChars(arc, 5, 0, 1, HEAPID_START_MENU);
+        work->palettes[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadPltt(arc, 4, 1, 0, HEAPID_START_MENU);
+        work->cellAnims[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadCellAnims(arc, 0, 1, HEAPID_START_MENU);
     } else {
-        work->chars[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadChars(arc, 7, 0, 1, HEAPID_STARTMENU);
-        work->palettes[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadPltt(arc, 6, 1, 0, HEAPID_STARTMENU);
-        work->cellAnims[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadCellAnims(arc, 2, 3, HEAPID_STARTMENU);
+        work->chars[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadChars(arc, 7, 0, 1, HEAPID_START_MENU);
+        work->palettes[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadPltt(arc, 6, 1, 0, HEAPID_START_MENU);
+        work->cellAnims[OBJ_RESOURCE_PLAYER] = CellActorSystem_LoadCellAnims(arc, 2, 3, HEAPID_START_MENU);
     }
     GFL_ArcToolFree(arc);
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_STARTMENU, HEAPID_TAIL(HEAPID_STARTMENU));
-    work->chars[OBJ_RESOURCE_NEW] = CellActorSystem_LoadChars(arc, 10, 1, 0, HEAPID_STARTMENU);
-    work->palettes[OBJ_RESOURCE_NEW] = CellActorSystem_LoadPltt(arc, 11, 0, 0x20, HEAPID_STARTMENU);
-    work->cellAnims[OBJ_RESOURCE_NEW] = CellActorSystem_LoadCellAnims(arc, 12, 13, HEAPID_STARTMENU);
-    work->chars[OBJ_RESOURCE_WFC_SETTINGS] = CellActorSystem_LoadChars(arc, 18, 1, 0, HEAPID_STARTMENU);
-    work->palettes[OBJ_RESOURCE_WFC_SETTINGS] = CellActorSystem_LoadPltt(arc, 19, 0, 0x40, HEAPID_STARTMENU);
-    work->cellAnims[OBJ_RESOURCE_WFC_SETTINGS] = CellActorSystem_LoadCellAnims(arc, 20, 21, HEAPID_STARTMENU);
-    work->chars[OBJ_RESOURCE_KEYS] = CellActorSystem_LoadChars(arc, 14, 1, 1, HEAPID_STARTMENU);
-    work->palettes[OBJ_RESOURCE_KEYS] = CellActorSystem_LoadPltt(arc, 15, 1, 0x20, HEAPID_STARTMENU);
-    work->cellAnims[OBJ_RESOURCE_KEYS] = CellActorSystem_LoadCellAnims(arc, 16, 17, HEAPID_STARTMENU);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_STARTMENU, HEAPID_TAIL(HEAPID_START_MENU));
+    work->chars[OBJ_RESOURCE_NEW] = CellActorSystem_LoadChars(arc, 10, 1, 0, HEAPID_START_MENU);
+    work->palettes[OBJ_RESOURCE_NEW] = CellActorSystem_LoadPltt(arc, 11, 0, 0x20, HEAPID_START_MENU);
+    work->cellAnims[OBJ_RESOURCE_NEW] = CellActorSystem_LoadCellAnims(arc, 12, 13, HEAPID_START_MENU);
+    work->chars[OBJ_RESOURCE_WFC_SETTINGS] = CellActorSystem_LoadChars(arc, 18, 1, 0, HEAPID_START_MENU);
+    work->palettes[OBJ_RESOURCE_WFC_SETTINGS] = CellActorSystem_LoadPltt(arc, 19, 0, 0x40, HEAPID_START_MENU);
+    work->cellAnims[OBJ_RESOURCE_WFC_SETTINGS] = CellActorSystem_LoadCellAnims(arc, 20, 21, HEAPID_START_MENU);
+    work->chars[OBJ_RESOURCE_KEYS] = CellActorSystem_LoadChars(arc, 14, 1, 1, HEAPID_START_MENU);
+    work->palettes[OBJ_RESOURCE_KEYS] = CellActorSystem_LoadPltt(arc, 15, 1, 0x20, HEAPID_START_MENU);
+    work->cellAnims[OBJ_RESOURCE_KEYS] = CellActorSystem_LoadCellAnims(arc, 16, 17, HEAPID_START_MENU);
     GFL_ArcToolFree(arc);
-    work->cellActorUnit = CellActorUnit_Create(ACTOR_COUNT, 0, HEAPID_STARTMENU);
+    work->cellActorUnit = CellActorUnit_Create(ACTOR_COUNT, 0, HEAPID_START_MENU);
     work->actors[ACTOR_PLAYER] =
         CellActor_Create(work->cellActorUnit, work->chars[OBJ_RESOURCE_PLAYER], work->palettes[OBJ_RESOURCE_PLAYER],
-                         work->cellAnims[OBJ_RESOURCE_PLAYER], &sPlayerActorSetup, 1, HEAPID_STARTMENU);
+                         work->cellAnims[OBJ_RESOURCE_PLAYER], &sPlayerActorSetup, 1, HEAPID_START_MENU);
     CellActor_SetVisible(work->actors[ACTOR_PLAYER], FALSE);
     for (i = 0; i <= 3; i++) {
         work->actors[i] =
             CellActor_Create(work->cellActorUnit, work->chars[OBJ_RESOURCE_NEW], work->palettes[OBJ_RESOURCE_NEW],
-                             work->cellAnims[OBJ_RESOURCE_NEW], &sNewActorSetup, 0, HEAPID_STARTMENU);
+                             work->cellAnims[OBJ_RESOURCE_NEW], &sNewActorSetup, 0, HEAPID_START_MENU);
         CellActor_SetAutoAnim(work->actors[i], TRUE);
         CellActor_SetVisible(work->actors[i], FALSE);
     }
     work->actors[ACTOR_WFC_SETTINGS] = CellActor_Create(
         work->cellActorUnit, work->chars[OBJ_RESOURCE_WFC_SETTINGS], work->palettes[OBJ_RESOURCE_WFC_SETTINGS],
-        work->cellAnims[OBJ_RESOURCE_WFC_SETTINGS], &sWFCSettingsActorSetup, 0, HEAPID_STARTMENU);
+        work->cellAnims[OBJ_RESOURCE_WFC_SETTINGS], &sWFCSettingsActorSetup, 0, HEAPID_START_MENU);
     for (i = ACTOR_KEYS; i <= ACTOR_KEYS + 2; i++) {
-        work->actors[i] =
-            CellActor_Create(work->cellActorUnit, work->chars[OBJ_RESOURCE_KEYS], work->palettes[OBJ_RESOURCE_KEYS],
-                             work->cellAnims[OBJ_RESOURCE_KEYS], &sKeyActorSetups[i - ACTOR_KEYS], 1, HEAPID_STARTMENU);
+        work->actors[i] = CellActor_Create(work->cellActorUnit, work->chars[OBJ_RESOURCE_KEYS],
+                                           work->palettes[OBJ_RESOURCE_KEYS], work->cellAnims[OBJ_RESOURCE_KEYS],
+                                           &sKeyActorSetups[i - ACTOR_KEYS], 1, HEAPID_START_MENU);
         CellActor_SetVisible(work->actors[i], FALSE);
     }
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
@@ -1415,7 +1415,7 @@ static void StartMenu_FreeObj(StartMenuWork *work) {
 static void StartMenu_InitTextScreens(StartMenuWork *work) {
     u32 i;
 
-    work->textScreens = BGWindowFrame_Create(BGWINFRAME_TRANSFER_NONE, ITEM_COUNT, HEAPID_STARTMENU);
+    work->textScreens = BGWindowFrame_Create(BGWINFRAME_TRANSFER_NONE, ITEM_COUNT, HEAPID_START_MENU);
     for (i = 0; i < ITEM_COUNT; i++) {
         BGWindowFrame_InitFrame(work->textScreens, i, 1, ITEM_WIDTH, sItemLayouts[i].rows);
     }
@@ -1471,7 +1471,7 @@ static void StartMenu_InitItems(StartMenuWork *work) {
 }
 
 static void StartMenu_LoadItemScreens(StartMenuWork *work) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_STARTMENU, HEAPID_TAIL(HEAPID_STARTMENU));
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_STARTMENU, HEAPID_TAIL(HEAPID_START_MENU));
     u32 i;
     u32 size;
     void *file;
@@ -1479,8 +1479,8 @@ static void StartMenu_LoadItemScreens(StartMenuWork *work) {
 
     for (i = 0; i < ITEM_COUNT; i++) {
         size = ITEM_WIDTH * sizeof(u16) * sItemLayouts[i].rows;
-        work->itemScreens[i] = GFL_HeapAllocate(HEAPID_STARTMENU, size, FALSE, "startmenu.c", 2240);
-        file = GFL_G2DIOReadNSCRArc(arc, sItemLayouts[i].screenFile, TRUE, &screen, HEAPID_STARTMENU);
+        work->itemScreens[i] = GFL_HeapAllocate(HEAPID_START_MENU, size, FALSE, "startmenu.c", 2240);
+        file = GFL_G2DIOReadNSCRArc(arc, sItemLayouts[i].screenFile, TRUE, &screen, HEAPID_START_MENU);
         MIi_CpuCopy16(screen->rawData, work->itemScreens[i], size);
         GFL_HeapFree(file);
     }
@@ -1598,9 +1598,9 @@ static void StartMenu_ShowSavedGame(StartMenuWork *work) {
     }
     if (anyKey) {
         BmpWindow_FlushMap(work->windows[WINDOW_KEY_SYSTEM].window);
-        loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_STARTMENU, 9, 5, 0, 0, TRUE, HEAPID_STARTMENU);
+        loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_STARTMENU, 9, 5, 0, 0, TRUE, HEAPID_START_MENU);
     } else {
-        loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_STARTMENU, 8, 5, 0, 0, TRUE, HEAPID_STARTMENU);
+        loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_STARTMENU, 8, 5, 0, 0, TRUE, HEAPID_START_MENU);
     }
     GFL_BGSystemQueueScriptLoad(4);
     GFL_BGSystemQueueScriptLoad(5);
@@ -1806,7 +1806,7 @@ static void StartMenu_CloseCGearWarning(StartMenuWork *work) {
 
 static void StartMenu_OpenDSiNotice(StartMenuWork *work) {
     MessageData *messageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_TAIL(HEAPID_STARTMENU));
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_TAIL(HEAPID_START_MENU));
     StringBuf *str;
 
     work->notice.window = BmpWindow_CreateDynamic(0, 2, 2, 30, 20, 5, 1);
@@ -1831,7 +1831,7 @@ static void StartMenu_Print(StartMenuWork *work, u32 messageId) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_MESSAGE].window), 15);
     BmpWindow_DrawFrame(work->windows[WINDOW_MESSAGE].window, WINDOW_FRAME_TRANSFER_NONE, 1, 14);
     work->printStream = PrintStream_Create(work->windows[WINDOW_MESSAGE].window, 0, 0, work->stringBuffer, work->font,
-                                           TextSpeed_GetCurrentWait(), work->tcbManager, 10, HEAPID_STARTMENU, 15);
+                                           TextSpeed_GetCurrentWait(), work->tcbManager, 10, HEAPID_START_MENU, 15);
     work->continued = FALSE;
     window = work->windows[WINDOW_MESSAGE].window;
     BmpWindow_Transfer(window);
@@ -1878,17 +1878,17 @@ static void StartMenu_OpenYesNumber(StartMenuWork *work) {
     setup.y = 13;
     setup.palette = 15;
     setup.frameChar = 0;
-    work->dialog = ShopUI_CreateConfirmDialog(&setup, 1, 14, 0, HEAPID_STARTMENU);
+    work->dialog = ShopUI_CreateConfirmDialog(&setup, 1, 14, 0, HEAPID_START_MENU);
 }
 
 static u32 StartMenu_WipeIn(StartMenuWork *work, u32 next) {
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, HEAPID_STARTMENU);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, HEAPID_START_MENU);
     work->wipeNextState = next;
     return STATE_WAIT_WIPE;
 }
 
 static u32 StartMenu_WipeOut(StartMenuWork *work, u32 next) {
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, HEAPID_STARTMENU);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, HEAPID_START_MENU);
     work->wipeNextState = next;
     return STATE_WAIT_WIPE;
 }

@@ -404,10 +404,10 @@ static void GameClearSave_RegisterTeam(GameClearSave *save) {
     RTC_GetDate(&date);
     party = GameData_GetParty(save->gameData);
     saveControl = GameData_GetSaveControl(save->gameData);
-    SaveControl_OpenExtraBlock(saveControl, HALL_OF_FAME_BLOCK, HEAPID_GAMEEVENT);
+    SaveControl_OpenExtraBlock(saveControl, HALL_OF_FAME_BLOCK, HEAPID_GAME_EVENT);
     hallOfFame = getAddressOfExtraSaveBlk(saveControl, HALL_OF_FAME_BLOCK, 0);
     if (!SaveControl_IsNewGameOverSave(saveControl)) {
-        HallOfFameSave_AddTeam(hallOfFame, party, &date, HEAPID_GAMEEVENT);
+        HallOfFameSave_AddTeam(hallOfFame, party, &date, HEAPID_GAME_EVENT);
         GameData_StartSaveBlock(save->gameData, HALL_OF_FAME_BLOCK);
         save->registered = TRUE;
     }

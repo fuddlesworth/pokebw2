@@ -607,7 +607,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         break;
     }
     case BATTLE_SUBWAY_TOOL_GET_WIFI_LEADER_COUNT: {
-        BSubwayWifiLeader *list = BSubwayWifiData_AllocLeaders(data3A, HEAPID_GAMEEVENT);
+        BSubwayWifiLeader *list = BSubwayWifiData_AllocLeaders(data3A, HEAPID_GAME_EVENT);
 
         *retWork = BSubwayWifiLeader_CountList(list);
         GFL_HeapFree(list);
@@ -864,9 +864,9 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
 
         *retWork = 0;
         useBattleBox = BSubwayPlayData_GetData(playData, BATTLE_SUBWAY_PLAY_USE_BATTLE_BOX, NULL);
-        regulation = PokemonRegulation_LoadNew(BSubway_GetModeRegulation(mode), HEAPID_GAMEEVENT);
+        regulation = PokemonRegulation_LoadNew(BSubway_GetModeRegulation(mode), HEAPID_GAME_EVENT);
         if (useBattleBox == TRUE) {
-            party = convertBoxedPokemonSetToParty(getBattleBox(save), HEAPID_GAMEEVENT);
+            party = convertBoxedPokemonSetToParty(getBattleBox(save), HEAPID_GAME_EVENT);
             checked = party;
         } else {
             checked = GameData_GetParty(gameData);
@@ -1045,14 +1045,14 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         break;
     case BATTLE_SUBWAY_TOOL_OPEN_PARENT_ENTRY_MENU:
         bsw->resultVar = retWork;
-        bsw->entryMenu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 2, HEAPID_GAMEEVENT,
+        bsw->entryMenu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 2, HEAPID_GAME_EVENT,
                                               COMM_ENTRY_MENU_LEADER, COMM_ENTRY_MENU_BATTLE_SUBWAY, NULL);
         VM_SetNativeCallback(vm, ScriptNative_BSubwayParentEntryMenuWait);
         result = TRUE;
         break;
     case BATTLE_SUBWAY_TOOL_OPEN_CHILD_ENTRY_MENU:
         bsw->resultVar = retWork;
-        bsw->entryMenu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 2, HEAPID_GAMEEVENT,
+        bsw->entryMenu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 2, HEAPID_GAME_EVENT,
                                               COMM_ENTRY_MENU_SELECT_LEADER, COMM_ENTRY_MENU_BATTLE_SUBWAY, NULL);
         result = TRUE;
         VM_SetNativeCallback(vm, ScriptNative_BSubwayChildEntryMenuWait);
@@ -1344,7 +1344,7 @@ static void BSubway_PlacePassengers(BSubwayScriptWork *bsw, GameData *gameData, 
     if (mode == BATTLE_SUBWAY_MODE_WIFI) {
         const BSubwayActorPosition *pos = sActorPositions;
         BSubwayWifiLeader *list = BSubwayWifiData_AllocLeaders(
-            SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_3A), HEAPID_GAMEEVENT);
+            SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_3A), HEAPID_GAME_EVENT);
         int count = BSubwayWifiLeader_CountList(list);
         BSubwayWifiLeader *record;
         FieldActor *actor;

@@ -124,7 +124,7 @@ const GameProcFunctions EVENT_BATTLE_RETURN_PROC_FUNCTIONS = {
 static BOOL EventBattleReturn_Init(GameProc *proc, u32 *state, void *param, void *data) {
     EventBattleReturnWork *work;
 
-    GFL_HeapCreateChild(1, HEAPID_BATTLE_RETURN, 0x1000);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_BATTLE_RETURN, 0x1000);
     work = GFL_ProcInitSubsystem(proc, sizeof(EventBattleReturnWork), HEAPID_BATTLE_RETURN);
     work->name = GFL_StringBufCreate(32, HEAPID_BATTLE_RETURN);
     work->nameEntry = NULL;

@@ -123,7 +123,7 @@ void *GameBeaconSearch_Init(u32 *seq, void *param) {
     GameData *gameData = GSYS_GetGameData(gsys);
     GameCommSystem *commSystem = GSYS_GetGameCommSystem(gsys);
     BeaconSearchWork *work =
-        GFL_HeapAllocate(HEAPID_TRIAL_HOUSE, sizeof(BeaconSearchWork), TRUE, "game_beacon_search.c", 157);
+        GFL_HeapAllocate(HEAPID_GAME_SYSTEM_SMALL, sizeof(BeaconSearchWork), TRUE, "game_beacon_search.c", 157);
 
     work->gameData = gameData;
     work->commSystem = commSystem;
@@ -158,7 +158,7 @@ static void GameBeaconSearch_OnNetInit(void *work) {
     BeaconSearchWork *search = work;
 
     search->state = 1;
-    search->wirelessScanDwc = WirelessScanDwc_Create(4, HEAPID_TAIL(HEAPID_TRIAL_HOUSE));
+    search->wirelessScanDwc = WirelessScanDwc_Create(4, HEAPID_TAIL(HEAPID_GAME_SYSTEM_SMALL));
 }
 
 BOOL GameBeaconSearch_Exit(u32 *seq, void *param, void *work) {

@@ -36,7 +36,7 @@ GameEvent *EventWorldTournamentWifi_Create(GameSystem *gsys, void *args) {
     work->gsys = gsys;
     work->field = field;
     work->param =
-        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(WorldTournamentDownloadNetParam), TRUE, "event_wbt_wifi.c", 105);
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(WorldTournamentDownloadNetParam), TRUE, "event_wbt_wifi.c", 105);
     param = work->param;
     param->gsys = gsys;
     param->gameData = GSYS_GetGameData(gsys);

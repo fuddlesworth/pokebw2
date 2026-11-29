@@ -106,7 +106,7 @@ GameEvent *EventColosseumBattle_Create(GameSystem *gsys, Field *field, u32 categ
     case UNION_ACTIVITY_SINGLE_FLAT:
         SetRuleIfNone(&rule, 3);
         gameData = GSYS_GetGameData(gsys);
-        BattleSetup_SetNet1v1Single(setup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNet1v1Single(setup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
         break;
     case UNION_ACTIVITY_DOUBLE_NO_LAUNCHER:
         SetRuleIfNone(&rule, 4);
@@ -117,7 +117,7 @@ GameEvent *EventColosseumBattle_Create(GameSystem *gsys, Field *field, u32 categ
     case UNION_ACTIVITY_DOUBLE_FLAT:
         SetRuleIfNone(&rule, 7);
         gameData = GSYS_GetGameData(gsys);
-        BattleSetup_SetNet1v1Double(setup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNet1v1Double(setup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
         break;
     case UNION_ACTIVITY_TRIPLE_NO_LAUNCHER:
         SetRuleIfNone(&rule, 8);
@@ -128,7 +128,7 @@ GameEvent *EventColosseumBattle_Create(GameSystem *gsys, Field *field, u32 categ
     case UNION_ACTIVITY_TRIPLE_FLAT:
         SetRuleIfNone(&rule, 11);
         gameData = GSYS_GetGameData(gsys);
-        BattleSetup_SetNetTriple(setup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNetTriple(setup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
         break;
     case UNION_ACTIVITY_ROTATION_NO_LAUNCHER:
         SetRuleIfNone(&rule, 12);
@@ -139,7 +139,7 @@ GameEvent *EventColosseumBattle_Create(GameSystem *gsys, Field *field, u32 categ
     case UNION_ACTIVITY_ROTATION_FLAT:
         SetRuleIfNone(&rule, 15);
         gameData = GSYS_GetGameData(gsys);
-        BattleSetup_SetNetRotation(setup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNetRotation(setup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
         break;
     case UNION_ACTIVITY_MULTI_NO_LAUNCHER:
         SetRuleIfNone(&rule, 16);
@@ -150,14 +150,14 @@ GameEvent *EventColosseumBattle_Create(GameSystem *gsys, Field *field, u32 categ
     case UNION_ACTIVITY_MULTI_FLAT:
         SetRuleIfNone(&rule, 19);
         gameData = GSYS_GetGameData(gsys);
-        BattleSetup_SetNetMultiVsNet(setup, gameData, NetHandle_GetOwn(), 1, param->clientId, HEAPID_GAMEEVENT);
+        BattleSetup_SetNetMultiVsNet(setup, gameData, NetHandle_GetOwn(), 1, param->clientId, HEAPID_GAME_EVENT);
         break;
     default:
         GFL_ASSERT_MESSAGE(FALSE, "play_category = %d\n", category);
         return NULL;
     }
     BattleSetup_SetParty(setup, param->party, 0);
-    BattleSetup_ApplyRegulation(setup, param->regulation, HEAPID_GAMEEVENT);
+    BattleSetup_ApplyRegulation(setup, param->regulation, HEAPID_GAME_EVENT);
     // The battle's music, as above
     setup->fieldSituation.bgm = param->bgm;
     work->players->rule = rule;

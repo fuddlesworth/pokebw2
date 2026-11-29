@@ -86,10 +86,10 @@ static BOOL Demo3D_Init(GameProc *proc, u32 *state, void *param, void *work) {
     u8 fadeFrames;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_DEMO3D, 0x130000);
-    demo = GFL_ProcInitSubsystem(proc, sizeof(Demo3DWork), HEAPID_DEMO3D);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_DEMO_3D, 0x130000);
+    demo = GFL_ProcInitSubsystem(proc, sizeof(Demo3DWork), HEAPID_DEMO_3D);
     MI_CpuFill8(demo, 0, sizeof(Demo3DWork));
-    demo->heapId = HEAPID_DEMO3D;
+    demo->heapId = HEAPID_DEMO_3D;
     demo->param = demoParam;
     demo->graphic = Demo3DGraphic_Create(1, demoParam->demoId, demo->heapId);
     demo->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, demo->heapId);
@@ -127,7 +127,7 @@ static BOOL Demo3D_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     Demo3DEngine_Free(demo->engine);
     Demo3DGraphic_Free(demo->graphic);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_DEMO3D);
+    GFL_HeapDelete(HEAPID_DEMO_3D);
     GFL_OvlUnload(OVERLAY_APP_UI);
     return TRUE;
 }

@@ -44,7 +44,7 @@ void FieldFadeTCB_Start(GameSystem *gsys, Field *field, u32 type, u32 white, u32
     FieldFadeWork *work;
     TCBManager *mgr = Field_GetTCBManager(field);
 
-    work = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(FieldFadeWork), TRUE, "field_fade.c", 56);
+    work = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(FieldFadeWork), TRUE, "field_fade.c", 56);
     GFL_TCBManagerAddTask(mgr, FieldFadeTCB_Callback, work, 0);
     Field_SetFadeFlag(field, TRUE);
     work->stage = FIELD_FADE_STAGE_START;

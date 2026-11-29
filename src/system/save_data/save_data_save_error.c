@@ -108,21 +108,21 @@ static void displayLightBlueErrorWindow(void) {
 
     MIi_CpuClear32(0, G2_GetBG1CharPtr(), 0x4000);
 
-    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_CHAR, FALSE, HEAPID_SAVEDATA);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_CHAR, FALSE, HEAPID_SAVE_DATA);
     if (NNS_G2dGetUnpackedBGCharacterData(file, &chars)) {
         DC_FlushRange(chars->pRawData, chars->szByte);
         MI_CpuCopy16(chars->pRawData, G2_GetBG1CharPtr(), chars->szByte);
     }
     GFL_HeapFree(file);
 
-    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_SCRN, FALSE, HEAPID_SAVEDATA);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_SCRN, FALSE, HEAPID_SAVE_DATA);
     if (NNS_G2dGetUnpackedScreenData(file, &screen)) {
         DC_FlushRange(screen->rawData, screen->szByte);
         MI_CpuCopy16(screen->rawData, G2_GetBG1ScrPtr(), screen->szByte);
     }
     GFL_HeapFree(file);
 
-    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_PLTT, FALSE, HEAPID_SAVEDATA);
+    file = GFL_ArcSystemReadHeapNewLZ(ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_PLTT, FALSE, HEAPID_SAVE_DATA);
     NNS_G2dGetUnpackedPaletteCompressInfo(file, &compressInfo);
     if (NNS_G2dGetUnpackedPaletteData(file, &palette)) {
         DC_FlushRange(palette->pRawData, 0x20);
@@ -153,9 +153,9 @@ static void loadDisplayPositionFont(u32 message) {
     MIi_CpuClear16(TEXT_BACKGROUND * 0x1111, (u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE,
                    TEXT_WIDTH * TEXT_HEIGHT * TILE_SIZE);
     bitmap = GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE, TEXT_WIDTH, TEXT_HEIGHT,
-                                TILE_SIZE, HEAPID_SAVEDATA);
-    font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_SAVEDATA);
-    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_SAVE_ERROR, HEAPID_SAVEDATA);
+                                TILE_SIZE, HEAPID_SAVE_DATA);
+    font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_SAVE_DATA);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_SAVE_ERROR, HEAPID_SAVE_DATA);
     str = GFL_MessageDataLoadStringBufferNew(messageData, message);
     GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
     GFL_StringBufFree(str);

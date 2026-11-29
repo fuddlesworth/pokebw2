@@ -40,7 +40,6 @@
 #include "wifi/login/login.h"
 
 // The heap of the proc that runs the battle
-#define HEAPID_WIFIBATTLEMATCH_BATTLE 0x58
 
 // The battle wrapper's steps; the unassigned no-op state 13 stays unexplained.
 enum {
@@ -83,11 +82,11 @@ static BOOL WifiBattleMatchSystem_BattleProcInit(GameProc *proc, u32 *state, voi
     WifiBattleMatchBattleParam *battle = param;
     WifiBattleMatchBattleWork *work;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFIBATTLEMATCH_BATTLE, 0x150);
-    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchBattleWork), HEAPID_WIFIBATTLEMATCH_BATTLE);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFI_BATTLE_MATCH_BATTLE, 0x150);
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchBattleWork), HEAPID_WIFI_BATTLE_MATCH_BATTLE);
     MI_CpuFill8(work, 0, sizeof(WifiBattleMatchBattleWork));
     battle->result = WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED;
-    work->manager = CreateGameProcManager(HEAPID_WIFIBATTLEMATCH_BATTLE);
+    work->manager = CreateGameProcManager(HEAPID_WIFI_BATTLE_MATCH_BATTLE);
     GFL_SoundBGMFadeOut(0x10);
     return TRUE;
 }
@@ -105,7 +104,7 @@ static BOOL WifiBattleMatchSystem_BattleProcExit(GameProc *proc, u32 *state, voi
     }
     FreeGameProcManager(work->manager);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_WIFIBATTLEMATCH_BATTLE);
+    GFL_HeapDelete(HEAPID_WIFI_BATTLE_MATCH_BATTLE);
     return TRUE;
 }
 

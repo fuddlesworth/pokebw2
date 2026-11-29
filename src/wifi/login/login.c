@@ -656,10 +656,10 @@ static BOOL WifiLoginProc_Init(GameProc *proc, u32 *state, void *param, void *da
     GFL_ASSERT_MESSAGE(loginParam->serviceId != WIFILOGIN_SERVICE_NONE,
                        "\x83\x51\x81\x5b\x83\x80\x83\x54\x81\x5b\x83\x72\x83\x58ID\x82\xf0\x93\xfc"
                        "\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\n");
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFILOGIN, 0x18000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(WifiLoginWork), HEAPID_WIFILOGIN);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFI_LOGIN, 0x18000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiLoginWork), HEAPID_WIFI_LOGIN);
     MI_CpuFill8(work, 0, sizeof(WifiLoginWork));
-    work->heapId = HEAPID_WIFILOGIN;
+    work->heapId = HEAPID_WIFI_LOGIN;
     work->gameData = loginParam->gameData;
     work->disp = WifiLoginDisplay_Create(work->heapId, loginParam->displayStyle, loginParam->messageStyle);
     work->msg = WifiLoginMessage_Create(work->heapId, TEXT_BANK_WIFI_ERROR, loginParam->messageStyle);
@@ -708,6 +708,6 @@ static BOOL WifiLoginProc_Exit(GameProc *proc, u32 *state, void *param, void *da
     WifiLoginMessage_Free(work->msg);
     WifiLoginDisplay_Free(work->disp);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_WIFILOGIN);
+    GFL_HeapDelete(HEAPID_WIFI_LOGIN);
     return TRUE;
 }

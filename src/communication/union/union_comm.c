@@ -115,7 +115,7 @@ static const NetCommand sUnionNetCommands[22] = {
 UnionSystem *UnionComm_Create(UnionBootParam *param) {
     UnionSystem *unisys;
 
-    GFL_HeapCreateChild(HEAPID_GAMEEVENT, HEAPID_UNION, 0x8a00);
+    GFL_HeapCreateChild(HEAPID_GAME_EVENT, HEAPID_UNION, 0x8a00);
     unisys = GFL_HeapAllocate(HEAPID_UNION, sizeof(UnionSystem), TRUE, "union_comm.c", 137);
     unisys->param = param;
     UnionComm_InitSelf(unisys);

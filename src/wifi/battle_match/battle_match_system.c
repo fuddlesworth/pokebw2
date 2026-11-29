@@ -39,7 +39,6 @@
 #include "wifi/device/device_dwc_wrapper_common.h"
 #include "wifi/login/login.h"
 
-#define HEAPID_WIFIBATTLEMATCH 0x56
 // What the chain runs, by the number that WifiBattleMatchSystem_ChainSetNext gets
 enum {
     STEP_CHAMPIONSHIP,
@@ -235,8 +234,8 @@ static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, 
         GFL_ASSERT(0);
         break;
     }
-    GFL_HeapCreateChild(parentHeapId, HEAPID_WIFIBATTLEMATCH, 0x8000);
-    sys = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchSystem), HEAPID_WIFIBATTLEMATCH);
+    GFL_HeapCreateChild(parentHeapId, HEAPID_WIFI_BATTLE_MATCH, 0x8000);
+    sys = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchSystem), HEAPID_WIFI_BATTLE_MATCH);
     MI_CpuFill8(sys, 0, sizeof(WifiBattleMatchSystem));
     MI_CpuCopy8(matchParam, &sys->param, sizeof(WifiBattleMatchParam));
     sys->result = WBM_LINK_RESULT_INITIAL;
@@ -244,14 +243,14 @@ static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, 
         sys->param.gameData = GameData_Create(HEAPID_USER);
         sys->ownsGameData = TRUE;
     }
-    sys->party = PokemonParty_Create(HEAPID_WIFIBATTLEMATCH);
-    sys->otherParty = PokemonParty_Create(HEAPID_WIFIBATTLEMATCH);
-    sys->pickParty = PokemonParty_Create(HEAPID_WIFIBATTLEMATCH);
-    sys->otherPickParty = PokemonParty_Create(HEAPID_WIFIBATTLEMATCH);
-    BattleRecord_Init(HEAPID_WIFIBATTLEMATCH);
-    WifiBattleMatchSystem_AllocPlayers(sys, HEAPID_WIFIBATTLEMATCH);
+    sys->party = PokemonParty_Create(HEAPID_WIFI_BATTLE_MATCH);
+    sys->otherParty = PokemonParty_Create(HEAPID_WIFI_BATTLE_MATCH);
+    sys->pickParty = PokemonParty_Create(HEAPID_WIFI_BATTLE_MATCH);
+    sys->otherPickParty = PokemonParty_Create(HEAPID_WIFI_BATTLE_MATCH);
+    BattleRecord_Init(HEAPID_WIFI_BATTLE_MATCH);
+    WifiBattleMatchSystem_AllocPlayers(sys, HEAPID_WIFI_BATTLE_MATCH);
     sys->chain =
-        WifiBattleMatchSystem_ChainCreate(sWifiBattleMatchSystemSteps, STEP_COUNT, sys, HEAPID_WIFIBATTLEMATCH);
+        WifiBattleMatchSystem_ChainCreate(sWifiBattleMatchSystemSteps, STEP_COUNT, sys, HEAPID_WIFI_BATTLE_MATCH);
     switch (sys->param.startFrom) {
     case START_TITLE:
         sys->mode = MATCH_MODE_WIFI_COMPETITION;
@@ -273,7 +272,7 @@ static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, 
         break;
     case WIFIBATTLEMATCH_TEAM_BATTLE_BOX:
         party = convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(sys->param.gameData)),
-                                              HEAPID_TAIL(HEAPID_WIFIBATTLEMATCH));
+                                              HEAPID_TAIL(HEAPID_WIFI_BATTLE_MATCH));
         MI_CpuCopy8(party, player->partyData, PokemonParty_GetSaveDataSize());
         GFL_HeapFree(party);
         break;
@@ -301,7 +300,7 @@ static BOOL WifiBattleMatchSystem_Exit(GameProc *proc, u32 *state, void *param, 
         GFL_HeapFree(param);
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_WIFIBATTLEMATCH);
+    GFL_HeapDelete(HEAPID_WIFI_BATTLE_MATCH);
     GFL_SoundBGMStopImmediate();
     return TRUE;
 }
@@ -755,7 +754,7 @@ static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void
                                               value, setup, &sys->battleResult, 0);
         }
     } else if (sys->mode == MATCH_MODE_RATING) {
-        regulation = PokemonRegulation_LoadNew(sys->param.battleType + 0xf, HEAPID_WIFIBATTLEMATCH);
+        regulation = PokemonRegulation_LoadNew(sys->param.battleType + 0xf, HEAPID_WIFI_BATTLE_MATCH);
         if (result == WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED) {
             WifiBattleMatchSystem_BuildReport(&sys->report, sys->party, sys->otherParty, sys->otherPlayer, regulation,
                                               0, setup, &sys->battleResult, 2);

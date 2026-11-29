@@ -181,24 +181,24 @@ void EventWifiClub_SetupBattle(EventWifiClub *work, u32 mode) {
     switch (mode) {
     case WIFICLUB_BATTLE_SINGLE:
     case WIFICLUB_BATTLE_SINGLE_FLAT:
-        BattleSetup_SetNet1v1Single(work->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNet1v1Single(work->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
         break;
     case WIFICLUB_BATTLE_DOUBLE:
     case WIFICLUB_BATTLE_DOUBLE_FLAT:
-        BattleSetup_SetNet1v1Double(work->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNet1v1Double(work->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
         break;
     case WIFICLUB_BATTLE_TRIPLE:
     case WIFICLUB_BATTLE_TRIPLE_FLAT:
-        BattleSetup_SetNetTriple(work->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNetTriple(work->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
         break;
     case WIFICLUB_BATTLE_ROTATION:
     case WIFICLUB_BATTLE_ROTATION_FLAT:
-        BattleSetup_SetNetRotation(work->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNetRotation(work->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAME_EVENT);
         break;
     }
 
     BattleSetup_AllocRecordBuffer(work->battleSetup, 1);
-    BattleSetup_ApplyRegulation(work->battleSetup, work->club->regulation, HEAPID_GAMEEVENT);
+    BattleSetup_ApplyRegulation(work->battleSetup, work->club->regulation, HEAPID_GAME_EVENT);
     PokemonRegulation_ApplyLevelToParty(work->club->regulation, work->club->parties[0]);
     PokemonRegulation_ApplyLevelToParty(work->club->regulation, work->club->parties[1]);
     work->battleSetup->records = GameData_GetRecords(GSYS_GetGameData(work->gsys));
@@ -292,7 +292,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         work->login.serviceId = WIFILOGIN_SERVICE_WIFI_CLUB;
         work->login.keepBgm = 1;
         GFL_SoundBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
-        work->procManager = CreateGameProcManager(HEAPID_GAMEEVENT);
+        work->procManager = CreateGameProcManager(HEAPID_GAME_EVENT);
         QueueGameProc(work->procManager, OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, &work->login);
         work->club->mode = WIFICLUB_MODE_LEAVE;
         *state = STEP_LOGIN_WAIT;
@@ -324,7 +324,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         work->logout.wipeFlags = 0;
         work->logout.callback = 0;
         work->logout.callbackData = 0;
-        work->procManager = CreateGameProcManager(HEAPID_GAMEEVENT);
+        work->procManager = CreateGameProcManager(HEAPID_GAME_EVENT);
         QueueGameProc(work->procManager, OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, &work->logout);
         (*state)++;
         break;
@@ -360,7 +360,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_BATTLE_SELECT:
         EventWifiClub_SetupBattleSelect(work, GSYS_GetGameData(gsys), seq);
-        work->battleSetup = BattleSetup_Create(HEAPID_GAMEEVENT);
+        work->battleSetup = BattleSetup_Create(HEAPID_GAME_EVENT);
         EventWifiClub_SetupBattle(work, work->club->mode);
         GSYS_QueueProcAsEvent(work->event, OVERLAY_BATTLE_SELECT, &BATTLE_SELECT_PROC_FUNCTIONS, &work->select);
         (*state)++;
@@ -466,7 +466,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_EVOLVE: {
         EvolutionDemoParam *evolution =
-            GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(EvolutionDemoParam), FALSE, "event_wificlub.c", 582);
+            GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(EvolutionDemoParam), FALSE, "event_wificlub.c", 582);
 
         evolution->gameData = GSYS_GetGameData(work->gsys);
         evolution->party = work->trade.party;
@@ -547,8 +547,8 @@ void EventWifiClub_Init(GameEvent *event, GameSystem *gsys, Field *field, BOOL u
     work->field = field;
     work->event = event;
     work->useTransitions = useTransitions;
-    work->club = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAMEEVENT), sizeof(WifiClubData), TRUE, "event_wificlub.c", 683);
-    work->club->buffer = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAMEEVENT), 0x20, TRUE, "event_wificlub.c", 684);
+    work->club = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAME_EVENT), sizeof(WifiClubData), TRUE, "event_wificlub.c", 683);
+    work->club->buffer = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAME_EVENT), 0x20, TRUE, "event_wificlub.c", 684);
     work->club->gameData = GSYS_GetGameData(work->gsys);
     work->club->save = GameData_GetSaveControl(work->club->gameData);
     work->club->voiceChatEnabled = 1;
@@ -556,7 +556,7 @@ void EventWifiClub_Init(GameEvent *event, GameSystem *gsys, Field *field, BOOL u
     work->gameData = work->club->gameData;
     work->wifiList = GameData_GetWifiList(work->gameData);
     work->club->mode = WIFICLUB_MODE_LEAVE;
-    work->party = PokemonParty_Create(HEAPID_TAIL(HEAPID_GAMEEVENT));
+    work->party = PokemonParty_Create(HEAPID_TAIL(HEAPID_GAME_EVENT));
     work->trade.party = work->party;
     work->self = work;
     work->bgm = GFL_SoundBGMGetID();

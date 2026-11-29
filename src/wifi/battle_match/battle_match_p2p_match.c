@@ -6927,7 +6927,7 @@ static BOOL WifiP2PMatch_ProcInit(GameProc *proc, u32 *state, void *param, void 
     WifiClubData *parent = param;
     WIFIP2PMATCH_WORK *work;
 
-    GFL_HeapCreateChild(1, WIFIP2PMATCH_HEAP | 0x8000, 0xa4000);
+    GFL_HeapCreateChild(HEAPID_USER, WIFIP2PMATCH_HEAP | 0x8000, 0xa4000);
     work = GFL_ProcInitSubsystem(proc, sizeof(WIFIP2PMATCH_WORK), WIFIP2PMATCH_HEAP);
     MI_CpuFill8(work, 0, sizeof(WIFIP2PMATCH_WORK));
     GFL_NetSetWork(work);

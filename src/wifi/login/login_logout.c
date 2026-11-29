@@ -71,11 +71,11 @@ static BOOL WifiLogoutProc_Init(GameProc *proc, u32 *state, void *param, void *d
     WifiLogoutParam *logoutParam = param;
     WifiLogoutWork *work;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFILOGOUT, 0x18000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(WifiLogoutWork), HEAPID_WIFILOGOUT);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFI_LOGOUT, 0x18000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiLogoutWork), HEAPID_WIFI_LOGOUT);
     MI_CpuFill8(work, 0, sizeof(WifiLogoutWork));
     work->param = logoutParam;
-    work->heapId = HEAPID_WIFILOGOUT;
+    work->heapId = HEAPID_WIFI_LOGOUT;
     if (logoutParam->wipeFlags == 0) {
         logoutParam->wipeFlags = 6;
     }
@@ -107,7 +107,7 @@ static BOOL WifiLogoutProc_Exit(GameProc *proc, u32 *state, void *param, void *d
     WifiLoginDisplay_Free(work->disp);
     GFL_NetErrorClear();
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_WIFILOGOUT);
+    GFL_HeapDelete(HEAPID_WIFI_LOGOUT);
     return TRUE;
 }
 

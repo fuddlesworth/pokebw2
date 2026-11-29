@@ -1267,7 +1267,7 @@ void Field_LoadSceneArea(Field *field, u32 zoneId) {
 
         ResetSceneArea(field->sceneArea);
         ResetSceneAreaLoader(field->sceneAreaLoader);
-        LoadCameraDataToSceneAreaLoader(field->sceneAreaLoader, 1, cameraId, HEAPID_FIELD_SCENEAREA);
+        LoadCameraDataToSceneAreaLoader(field->sceneAreaLoader, 1, cameraId, HEAPID_FIELD_SCENE_AREA);
         cameraData = GetFieldSceneAreaLoaderCameraData(field->sceneAreaLoader);
         count = GetFieldSceneAreaLoaderCameraCount(field->sceneAreaLoader);
         BuildSceneArea(field->sceneArea, cameraData, count,

@@ -108,7 +108,7 @@ GameEventReturnCode EventPassPower_Callback(GameEvent *event, u32 *state, void *
         GameEvent_ChainNext(event, EventBGMPlayPushEx_Create(gsys, SEQ_BGM_GAME_SYNC, 6, 0));
         (*state)++;
     case STEP_START_APP:
-        EventPassPower_SetupParam(&work->param, work->paramArgument, gsys, gameData, HEAPID_TAIL(HEAPID_GAMEEVENT));
+        EventPassPower_SetupParam(&work->param, work->paramArgument, gsys, gameData, HEAPID_TAIL(HEAPID_GAME_EVENT));
         GSYS_QueueProc(gsys, OVERLAY_PASS_POWER_APP, &PASS_POWER_APP_PROC_FUNCTIONS, &work->param);
         (*state)++;
         break;

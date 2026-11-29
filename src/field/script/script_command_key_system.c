@@ -60,7 +60,8 @@ BOOL ScriptCommand_Keysystem_CallUnovaLinkKeyUnlock(VM *vm, FieldScriptEnv *env)
     Field *field = GSYS_GetField(gsys);
     GameData *gameData = GSYS_GetGameData(gsys);
     u16 key = ScriptReadAny(vm, env);
-    UnovaLinkParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(UnovaLinkParam), TRUE, "scrcmd_keysystem.c", 140);
+    UnovaLinkParam *param =
+        GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(UnovaLinkParam), TRUE, "scrcmd_keysystem.c", 140);
 
     param->gameData = gameData;
     param->mode = UNOVA_LINK_MODE_GAME_CLEAR;

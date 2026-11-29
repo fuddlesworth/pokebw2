@@ -62,7 +62,7 @@ void PokestarSystem_SetupPokemonList(PokestarSystem *sys, GameData *gameData, Po
 
     PokemonListParam_Setup(param, gameData, PARTY_LIST_MODE_BATTLE_TEAM_CANCEL, GameData_GetParty(gameData));
     PokemonRegulation_Load(POKESTAR_REGULATION, &sys->regulation);
-    movie = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, sys->movie, HEAPID_GAMEEVENT);
+    movie = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, sys->movie, HEAPID_GAME_EVENT);
     sys->regulation.minCount = movie->castCount;
     sys->regulation.maxCount = movie->castCount;
     GFL_HeapFree(movie);

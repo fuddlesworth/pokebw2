@@ -31,9 +31,9 @@ struct TrialHouseWork *CreateTrialHouseWork(GameSystem *gsys) {
     struct TrialHouseWork *work;
 
     GameData_GetSaveControl(gameData);
-    work = GFL_HeapAllocate(HEAPID_TRIAL_HOUSE, sizeof(struct TrialHouseWork), TRUE, "trial_house.c", 0x5d);
-    work->heapId = HEAPID_TRIAL_HOUSE;
-    work->saveBuffer = GFL_HeapAllocate(HEAPID_TRIAL_HOUSE, saveSize, TRUE, "trial_house.c", 0x5f);
+    work = GFL_HeapAllocate(HEAPID_GAME_SYSTEM_SMALL, sizeof(struct TrialHouseWork), TRUE, "trial_house.c", 0x5d);
+    work->heapId = HEAPID_GAME_SYSTEM_SMALL;
+    work->saveBuffer = GFL_HeapAllocate(HEAPID_GAME_SYSTEM_SMALL, saveSize, TRUE, "trial_house.c", 0x5f);
     TrialHouse_LoadDeliveryState(gsys, work);
     work->party = PokemonParty_Create(work->heapId);
     return work;
@@ -46,8 +46,9 @@ void TrialHouse_LoadDeliveryState(GameSystem *gsys, TrialHouseWork *work) {
     BattleExaminationSave *extraSave;
 
     save = GameData_GetSaveControl(GSYS_GetGameData(gsys));
-    buffer = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAMEEVENT), BATTLE_EXAMINATION_LOAD_SIZE, TRUE, "trial_house.c", 0x79);
-    SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, HEAPID_TAIL(HEAPID_GAMEEVENT), buffer,
+    buffer =
+        GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAME_EVENT), BATTLE_EXAMINATION_LOAD_SIZE, TRUE, "trial_house.c", 0x79);
+    SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, HEAPID_TAIL(HEAPID_GAME_EVENT), buffer,
                                BATTLE_EXAMINATION_LOAD_SIZE);
     extraSave = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, 0);
     state = TRIAL_HOUSE_DELIVERY_NONE;
@@ -149,8 +150,8 @@ void TrialHouse_LoadDeliveredTrainer(GameSystem *gsys, TrialHouseWork *work, u32
 
     save = GameData_GetSaveControl(GSYS_GetGameData(gsys));
     buffer =
-        GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAMEEVENT), BATTLE_EXAMINATION_LOAD_SIZE, TRUE, "trial_house.c", 0x14c);
-    if (SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, HEAPID_TAIL(HEAPID_GAMEEVENT), buffer,
+        GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAME_EVENT), BATTLE_EXAMINATION_LOAD_SIZE, TRUE, "trial_house.c", 0x14c);
+    if (SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, HEAPID_TAIL(HEAPID_GAME_EVENT), buffer,
                                    BATTLE_EXAMINATION_LOAD_SIZE) == 1) {
         extra = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, 0);
         work->trainer = *BattleExamination_GetTrainer(extra, trainerIndex);
@@ -271,7 +272,7 @@ GameEventReturnCode TrialHouse_DeliveryTaskMain(GameEvent *event, u32 *state, vo
         c = TrialHouse_IsDeliveryIdReceived(save, a);
         if (b != 0 && (c == 0 || a == 0)) {
             TrialHouse_MarkDeliveryIdReceived(save, a);
-            BattleExamination_Load(gameData, data->work->saveBuffer, HEAPID_TAIL(HEAPID_GAMEEVENT));
+            BattleExamination_Load(gameData, data->work->saveBuffer, HEAPID_TAIL(HEAPID_GAME_EVENT));
             *data->result = TRIAL_HOUSE_RECEIVE_RECEIVED;
         } else if (c != 0) {
             *data->result = TRIAL_HOUSE_RECEIVE_ALREADY_RECEIVED;
@@ -369,10 +370,10 @@ void TrialHouseCalculationPointScore(GameSystem *gsys, TrialHouseWork *work, u16
     }
     if (work->initState != TRIAL_HOUSE_DELIVERY_NONE) {
         extraSaveControl = GameData_GetSaveControl(GSYS_GetGameData(gsys));
-        buffer =
-            GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAMEEVENT), BATTLE_EXAMINATION_LOAD_SIZE, TRUE, "trial_house.c", 0x277);
+        buffer = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAME_EVENT), BATTLE_EXAMINATION_LOAD_SIZE, TRUE, "trial_house.c",
+                                  0x277);
         if (SaveControl_LoadExtraBlock(extraSaveControl, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION,
-                                       HEAPID_TAIL(HEAPID_GAMEEVENT), buffer, BATTLE_EXAMINATION_LOAD_SIZE) == 1) {
+                                       HEAPID_TAIL(HEAPID_GAME_EVENT), buffer, BATTLE_EXAMINATION_LOAD_SIZE) == 1) {
             MI_CpuCopy8((u8 *)getAddressOfExtraSaveBlk(extraSaveControl, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, 0) +
                             offsetof(BattleExaminationSave, name),
                         thSave->examinationName, sizeof(thSave->examinationName));
@@ -459,9 +460,9 @@ GameEventReturnCode TrialHouse_SaveTaskMain(GameEvent *event, u32 *state, void *
     save = GameData_GetSaveControl(gameData);
     switch (*state) {
     case TRIAL_HOUSE_SAVE_STEP_START:
-        data->buffer = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAMEEVENT), BATTLE_EXAMINATION_LOAD_SIZE, FALSE,
+        data->buffer = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_GAME_EVENT), BATTLE_EXAMINATION_LOAD_SIZE, FALSE,
                                         "trial_house.c", 0x34c);
-        SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, HEAPID_TAIL(HEAPID_GAMEEVENT),
+        SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, HEAPID_TAIL(HEAPID_GAME_EVENT),
                                    data->buffer, BATTLE_EXAMINATION_LOAD_SIZE);
         extraSave = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION, 0);
         if (data->mode == 1) {

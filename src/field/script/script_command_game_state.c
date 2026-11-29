@@ -508,7 +508,7 @@ BOOL ScriptCommand_GameState_HOFCheckIntegrity(VM *vm, FieldScriptEnv *env) {
 
     if (EventWork_FlagGet(eventWork, 0x960)) {
         save = GameData_GetSaveControl(gameData);
-        switch (SaveControl_OpenExtraBlock(save, 8, HEAPID_GAMEEVENT)) {
+        switch (SaveControl_OpenExtraBlock(save, 8, HEAPID_GAME_EVENT)) {
         case SAVE_LOAD_RESULT_NONE:
             *result = HOF_INTEGRITY_NO_TEAMS;
             break;

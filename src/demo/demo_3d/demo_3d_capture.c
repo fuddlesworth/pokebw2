@@ -35,7 +35,7 @@ Demo3DCapture *Demo3DCapture_Start(TCBExManager *manager, int eva, int evb) {
         GX_CAPTURE_DEST_VRAM_D_0x00000,
         0,
         0,
-        HEAPID_DEMO3D,
+        HEAPID_DEMO_3D,
     };
 
     param.eva = eva;

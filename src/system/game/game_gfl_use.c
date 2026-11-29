@@ -122,11 +122,11 @@ void GFLAppInit(void) {
         GFL_MemInit(HEAP_SETUP_NTR, 2, 193, 0);
     }
     GFL_HeapDTCMInit(0x2000);
-    GFL_HeapCreateChild(1, 7, 0x27000);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_SAVE_DATA, 0x27000);
     if (!OS_IsRunOnTwl()) {
         GFL_HeapCreateRoot(sExtraHeapMemory, EXTRA_HEAP_SIZE, 9);
     } else {
-        GFL_HeapCreateChild(1, 9, EXTRA_HEAP_SIZE);
+        GFL_HeapCreateChild(HEAPID_USER, HEAPID_DEVICE_ALLOC, EXTRA_HEAP_SIZE);
     }
 
     initTableArea(0);
@@ -140,12 +140,12 @@ void GFLAppInit(void) {
     GFL_OvlManagerInit(0, 20, 4, 4);
     GCTX_ProcManagerInit(0);
 
-    sWork = GFL_HeapAllocate(0, sizeof(GFLUseWork), FALSE, "gfl_use.c", 301);
+    sWork = GFL_HeapAllocate(HEAPID_SYSTEM, sizeof(GFLUseWork), FALSE, "gfl_use.c", 301);
     sWork->hblankTCBWork =
-        GFL_HeapAllocate(0, GFL_TCBManagerCalculationAllocSize(HBLANK_TCB_COUNT), FALSE, "gfl_use.c", 303);
+        GFL_HeapAllocate(HEAPID_SYSTEM, GFL_TCBManagerCalculationAllocSize(HBLANK_TCB_COUNT), FALSE, "gfl_use.c", 303);
     sWork->hblankTCBManager = GFL_TCBManagerCreate(HBLANK_TCB_COUNT, sWork->hblankTCBWork);
     sWork->vblankTCBWork =
-        GFL_HeapAllocate(0, GFL_TCBManagerCalculationAllocSize(VBLANK_TCB_COUNT), FALSE, "gfl_use.c", 306);
+        GFL_HeapAllocate(HEAPID_SYSTEM, GFL_TCBManagerCalculationAllocSize(VBLANK_TCB_COUNT), FALSE, "gfl_use.c", 306);
     sWork->vblankTCBManager = GFL_TCBManagerCreate(VBLANK_TCB_COUNT, sWork->vblankTCBWork);
 
     GFL_FadeCreate(0);

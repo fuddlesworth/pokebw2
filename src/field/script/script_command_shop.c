@@ -584,7 +584,7 @@ BOOL ScriptCommand_Shop_CallFriendlyShopBuy(VM *vm, FieldScriptEnv *env) {
     field = GSYS_GetField(gsys);
     heapPtr = ScriptWork_GetUserHeapPtr(FieldScriptEnv_GetScriptWork(env));
     messageBGSystem = Field_GetMessageBGSystem(field);
-    shop = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(ShopScriptWork), TRUE, "scrcmd_shop.c", 293);
+    shop = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(ShopScriptWork), TRUE, "scrcmd_shop.c", 293);
     *heapPtr = shop;
     shop->work.font = MessageBGPrinter_GetFont(messageBGSystem);
     shop->work.trainerCard = getTrainerCardDataBlkAddress(gameData);

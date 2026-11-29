@@ -55,7 +55,6 @@
 #define ROOM_BEACON_FRAMES 600
 
 // The heap of the screen
-#define HEAPID_COMM_XTRANSCEIVER_FIELD 0x1f
 
 enum {
     COMM_XTRANSCEIVER_FIELD_TOUCH_ENTRALINK = 0,

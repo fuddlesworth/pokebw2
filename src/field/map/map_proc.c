@@ -41,7 +41,7 @@ BOOL FieldMapProc_Init(GameProc *proc, u32 *seq, void *param, void *work) {
         GFL_HeapCreateRoot(g_FieldHeapMemory, FIELD_CELL_ACTOR_HEAP_SIZE, HEAPID_FIELD_CELL_ACTOR);
         GFL_HeapCreateChild(HEAPID_FIELD_CELL_ACTOR, HEAPID_FIELD_WEATHER, 0x6400);
         GFL_HeapCreateChild(HEAPID_FIELD_CELL_ACTOR, HEAPID_FIELD_PLACE_NAME, 0x7400);
-        GFL_HeapCreateChild(HEAPID_FIELD_CELL_ACTOR, HEAPID_FIELD_SCENEAREA, 0x500);
+        GFL_HeapCreateChild(HEAPID_FIELD_CELL_ACTOR, HEAPID_FIELD_SCENE_AREA, 0x500);
         procWork = GFL_ProcInitSubsystem(proc, sizeof(Field *), HEAPID_FIELD_MAP);
         *procWork = Field_Create(gsys, HEAPID_FIELD_MAP);
         GSYS_SetField(gsys, *procWork);
@@ -79,7 +79,7 @@ BOOL FieldMapProc_End(GameProc *proc, u32 *seq, void *param, void *work) {
     Field_Free(*(Field **)work);
     GSYS_SetField(gsys, NULL);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_FIELD_SCENEAREA);
+    GFL_HeapDelete(HEAPID_FIELD_SCENE_AREA);
     GFL_HeapDelete(HEAPID_FIELD_WEATHER);
     GFL_HeapDelete(HEAPID_FIELD_PLACE_NAME);
     GFL_HeapDelete(HEAPID_FIELD_CELL_ACTOR);

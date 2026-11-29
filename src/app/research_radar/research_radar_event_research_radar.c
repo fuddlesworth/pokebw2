@@ -68,7 +68,7 @@ GameEvent *EventResearchRadar_Create(GameSystem *gsys, Field *field) {
 
     work->gsys = gsys;
     work->field = field;
-    work->param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(*work->param), FALSE, sFile, 117);
+    work->param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(*work->param), FALSE, sFile, 117);
     *work->param = gsys;
     return event;
 }

@@ -51,7 +51,7 @@ void UnionMain_Boot(GameSystem *gsys) {
     if (!(GameCommSystem_BootCheck(game_comm) == GAME_COMM_NO_NULL)) {
         GFL_DebugAssertFail("", 0, "GameCommSys_BootCheck(game_comm) == GAME_COMM_NO_NULL");
     }
-    param = GFL_HeapAllocate(5, sizeof(UnionBootParam), TRUE, "union_main.c", 55);
+    param = GFL_HeapAllocate(HEAPID_GAME_SYSTEM_SMALL, sizeof(UnionBootParam), TRUE, "union_main.c", 55);
     param->playerInfo = GetGameDataPlayerInfo(gameData);
     param->comm = game_comm;
     param->gameData = gameData;
