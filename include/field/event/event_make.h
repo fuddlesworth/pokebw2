@@ -13,18 +13,18 @@ struct EventMakeArgs {
     BattleSetup *setup;
     BattlePlayers *players;
     // Set, the battle proc marks a network error shown when it ends
-    u32 markNetErrShown;
+    u32 markNetErrorShown;
 };
 
 typedef struct {
     GameSystem *gsys;
     BattleSetup *setup;
     BattlePlayers *players;
-    u32 markNetErrShown;
+    u32 markNetErrorShown;
     BattleParam param;
 } EventMakeWork;
 
-GameEvent *EventMake_Create(GameSystem *gsys, BattleSetup *setup, BattlePlayers *players, u32 markNetErrShown);
+GameEvent *EventMake_Create(GameSystem *gsys, BattleSetup *setup, BattlePlayers *players, u32 markNetErrorShown);
 GameEventReturnCode EventMake_Callback(GameEvent *event, u32 *state, void *data);
 // A GameEventProvider, for GameEvent_CreateOverlayDelegate
 GameEvent *eventMakeFunction(GameSystem *gsys, void *data);

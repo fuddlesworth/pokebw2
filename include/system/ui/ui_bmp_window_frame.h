@@ -15,9 +15,9 @@
 
 // When BmpWindow_DrawFrame and BmpWindow_ClearFrame copy the BG's screen to VRAM
 enum {
-    WINFRAME_TRANSFER_NOW,
-    WINFRAME_TRANSFER_VBLANK,
-    WINFRAME_TRANSFER_NONE,
+    WINDOW_FRAME_TRANSFER_NOW,
+    WINDOW_FRAME_TRANSFER_VBLANK,
+    WINDOW_FRAME_TRANSFER_NONE,
 };
 
 // The window frame archive's palette file for a frame type

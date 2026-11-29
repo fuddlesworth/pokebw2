@@ -1,20 +1,20 @@
-CGHelp_Setup kind:function(thumb,size=0x40) addr:0x021b2fc0
-CGHelp_Cleanup kind:function(thumb,size=0x1e) addr:0x021b3000
-CGHelp_Update kind:function(thumb,size=0x13e) addr:0x021b3020
-CGHelp_VBlank kind:function(thumb,size=0x8) addr:0x021b3160
-CGHelp_InitBGs kind:function(thumb,size=0x10c) addr:0x021b3168
-CGHelp_FreeBGs kind:function(thumb,size=0x2e) addr:0x021b3274
-CGHelp_CreateBG kind:function(thumb,size=0x24) addr:0x021b32a4
-CGHelp_LoadGraphics kind:function(thumb,size=0x140) addr:0x021b32c8
-CGHelp_FreeGraphics kind:function(thumb,size=0x36) addr:0x021b3408
-CGHelp_InitText kind:function(thumb,size=0x1a0) addr:0x021b3440
-CGHelp_FreeText kind:function(thumb,size=0x48) addr:0x021b35e0
-CGHelp_HandleInput kind:function(thumb,size=0x9c) addr:0x021b3628
-CGHelp_DrawPage kind:function(thumb,size=0x86) addr:0x021b36c4
-CGHelp_ShowAnimation kind:function(thumb,size=0x54) addr:0x021b374c
-CGHelp_Init kind:function(thumb,size=0x70) addr:0x021b37a0
-CGHelp_Exit kind:function(thumb,size=0x30) addr:0x021b3810
-CGHelp_Main kind:function(thumb,size=0x2c) addr:0x021b3840
+CGearHelp_Setup kind:function(thumb,size=0x40) addr:0x021b2fc0
+CGearHelp_Cleanup kind:function(thumb,size=0x1e) addr:0x021b3000
+CGearHelp_Update kind:function(thumb,size=0x13e) addr:0x021b3020
+CGearHelp_VBlank kind:function(thumb,size=0x8) addr:0x021b3160
+CGearHelp_InitBGs kind:function(thumb,size=0x10c) addr:0x021b3168
+CGearHelp_FreeBGs kind:function(thumb,size=0x2e) addr:0x021b3274
+CGearHelp_CreateBG kind:function(thumb,size=0x24) addr:0x021b32a4
+CGearHelp_LoadGraphics kind:function(thumb,size=0x140) addr:0x021b32c8
+CGearHelp_FreeGraphics kind:function(thumb,size=0x36) addr:0x021b3408
+CGearHelp_InitText kind:function(thumb,size=0x1a0) addr:0x021b3440
+CGearHelp_FreeText kind:function(thumb,size=0x48) addr:0x021b35e0
+CGearHelp_HandleInput kind:function(thumb,size=0x9c) addr:0x021b3628
+CGearHelp_DrawPage kind:function(thumb,size=0x86) addr:0x021b36c4
+CGearHelp_ShowAnimation kind:function(thumb,size=0x54) addr:0x021b374c
+CGearHelp_Init kind:function(thumb,size=0x70) addr:0x021b37a0
+CGearHelp_Exit kind:function(thumb,size=0x30) addr:0x021b3810
+CGearHelp_Main kind:function(thumb,size=0x2c) addr:0x021b3840
 sPageAnimations kind:data(any) addr:0x021b386c
 sLCDConfig kind:data(any) addr:0x021b387c
 sBGSetupFrame kind:data(any) addr:0x021b388c
@@ -25,5 +25,5 @@ sVRAMConfig kind:data(any) addr:0x021b390c
 data_ov200_021b38cd kind:data(any) addr:0x021b390d ambiguous
 sPageAnimationIndex kind:data(any) addr:0x021b393c
 data_ov200_021b3938 kind:data(any) addr:0x021b3978
-CG_HELP_PROC_FUNCTIONS kind:data(any) addr:0x021b39a0 ambiguous
+C_GEAR_HELP_PROC_FUNCTIONS kind:data(any) addr:0x021b39a0 ambiguous
 data_ov200_021b396c kind:data(any) addr:0x021b39ac

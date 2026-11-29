@@ -63,8 +63,8 @@ enum {
 
 typedef struct {
     Field *field;
-    PdcWork *pdcWork;
-    EventPdcReturnParam *returnWork;
+    EntreeForestCaptureWork *entreeForestCaptureWork;
+    EventEntreeForestCaptureReturnParam *returnWork;
     PartyPkm *pkm;
     BattleFieldStatus status;
     EntreeForestPokemon pokemon;
@@ -317,13 +317,14 @@ static GameEventReturnCode EventEntreeForestBattleCall_Callback(GameEvent *event
         playerInfo = GetGameDataPlayerInfo(gameData);
         bag = GameData_GetBag(gameData);
         trainerData = getTrainerDataBlkAddress(save);
-        data->pdcWork = PdcWork_Create(gameData, data->pkm, &data->status, playerInfo, bag, trainerData,
-                                       getPokedexSaveAddress(save), data->heapId);
-        GSYS_QueueProcAsEvent(event, -1, &PDC_PROC_FUNCTIONS, data->pdcWork);
+        data->entreeForestCaptureWork =
+            EntreeForestCaptureWork_Create(gameData, data->pkm, &data->status, playerInfo, bag, trainerData,
+                                           getPokedexSaveAddress(save), data->heapId);
+        GSYS_QueueProcAsEvent(event, -1, &ENTREE_FOREST_CAPTURE_PROC_FUNCTIONS, data->entreeForestCaptureWork);
         (*state)++;
         break;
     case ENTREE_FOREST_BATTLE_STEP_FINISH_CAPTURE:
-        caught = PdcWork_IsCaught(data->pdcWork);
+        caught = EntreeForestCaptureWork_IsCaught(data->entreeForestCaptureWork);
         pkm5 = data->pkm;
         heapId5 = data->heapId;
         check5.species = PokemonParty_GetParam(pkm5, PKM_PARAM_SPECIES, NULL);
@@ -340,13 +341,13 @@ static GameEventReturnCode EventEntreeForestBattleCall_Callback(GameEvent *event
         }
         GFL_OvlUnload(OVERLAY_ID(172));
         GFL_OvlLoad(OVERLAY_ID(330));
-        data->returnWork = EventPdcReturn_CreateParam(gameData, caught, data->pkm, data->heapId);
-        GSYS_QueueProcAsEvent(event, -1, &EVENT_PDC_RETURN_PROC_FUNCTIONS, data->returnWork);
+        data->returnWork = EventEntreeForestCaptureReturn_CreateParam(gameData, caught, data->pkm, data->heapId);
+        GSYS_QueueProcAsEvent(event, -1, &EVENT_ENTREE_FOREST_CAPTURE_RETURN_PROC_FUNCTIONS, data->returnWork);
         BagSave_SubItem(GameData_GetBag(gameData), ITEM_DREAM_BALL, 1, data->heapId);
         (*state)++;
         break;
     case ENTREE_FOREST_BATTLE_STEP_RESTORE_BGM:
-        EventPdcReturn_FreeParam(data->returnWork);
+        EventEntreeForestCaptureReturn_FreeParam(data->returnWork);
         GFL_OvlUnload(OVERLAY_ID(330));
         GameEvent_ChainNext(event, EventBGMFadePop_Create(gsys));
         (*state)++;
@@ -361,7 +362,7 @@ static GameEventReturnCode EventEntreeForestBattleCall_Callback(GameEvent *event
         break;
     default:
         GFL_HeapFree(data->pkm);
-        GFL_HeapFree(data->pdcWork);
+        GFL_HeapFree(data->entreeForestCaptureWork);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;

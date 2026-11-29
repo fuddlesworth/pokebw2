@@ -64,7 +64,7 @@ BOOL NetSave_Update(NetSave *save) {
     if (save->state != NULL) {
         save->state(save);
     }
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         if (save->gameData != NULL) {
             GameData_CancelSave(save->gameData);
         }

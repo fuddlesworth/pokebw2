@@ -33,7 +33,7 @@ typedef struct {
     NetQueueList list2;
     // A command partly sent
     NetQueueEntry *current;
-    NetRingBuff *ring;
+    NetRingBuffer *ring;
     NetQueueEntry *entries;
     int count;
     u32 padding20;
@@ -58,7 +58,7 @@ BOOL NetQueue_IsEmpty(NetQueue *queue);
 BOOL NetQueue_Push(NetQueue *queue, int command, u8 *data, int size, u32 unused, BOOL copy, int netId);
 // Fills the buffer, returning FALSE if a command did not fit and continues next time
 BOOL NetQueue_FillBuffer(NetQueue *queue, NetSendBuffer *buffer);
-void NetQueue_Init(NetQueue *queue, int count, NetRingBuff *ring, HeapID heapId);
+void NetQueue_Init(NetQueue *queue, int count, NetRingBuffer *ring, HeapID heapId);
 void NetQueue_Clear(NetQueue *queue);
 void NetQueue_Free(NetQueue *queue);
 BOOL NetQueue_HasCommand(NetQueue *queue, u16 command);

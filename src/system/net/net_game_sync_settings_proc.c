@@ -88,7 +88,7 @@ static BOOL GameSyncSettings_Main(GameProc *proc, u32 *state, void *param, void 
         if (work->account.mode == PDW_ACCOUNT_MODE_SHOW_ID) {
             work->state = GAME_SYNC_SETTINGS_END;
         } else {
-            GFL_NetErrShow(0);
+            GFL_NetErrorShow(0);
             work->state++;
         }
         break;

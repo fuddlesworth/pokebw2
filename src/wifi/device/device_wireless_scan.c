@@ -1140,7 +1140,7 @@ void WH_Reset(void) {
         }
     }
     if (!WH_StateInReset()) {
-        GFL_NetErrAbort();
+        GFL_NetErrorAbort();
     }
 }
 

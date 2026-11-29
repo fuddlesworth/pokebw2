@@ -1705,19 +1705,19 @@ static BOOL MBParentProc_Exit(GameProc *proc, u32 *state, void *param, void *dat
     GFL_HeapDelete(HEAPID_MULTIBOOT_PARENT);
     if (netError == TRUE) {
         if (startMenu) {
-            if (eventsPaused == TRUE || GFL_NetErrCheck() == TRUE) {
-                GFL_NetErrShutdown();
-                GFL_NetErrShow(TRUE);
+            if (eventsPaused == TRUE || GFL_NetErrorCheck() == TRUE) {
+                GFL_NetErrorShutdown();
+                GFL_NetErrorShow(TRUE);
             } else {
-                GFL_NetErrShow(FALSE);
+                GFL_NetErrorShow(FALSE);
             }
         } else if (eventsPaused == TRUE) {
-            GFL_NetErrShutdown();
-            GFL_NetErrShow(TRUE);
+            GFL_NetErrorShutdown();
+            GFL_NetErrorShow(TRUE);
         }
     }
     if (wirelessError == TRUE) {
-        GFL_NetErrShowScreen();
+        GFL_NetErrorShowScreen();
     }
     if (startMenu == TRUE) {
         GFL_HIDDoSoftReset(0);
@@ -1731,8 +1731,8 @@ static BOOL MBParentProc_Main(GameProc *proc, u32 *state, void *param, void *dat
     if (MBParent_Main(work) == TRUE) {
         return TRUE;
     }
-    if (GFL_NetErrCheck() && work->netError == FALSE) {
-        GFL_NetErrMarkShown();
+    if (GFL_NetErrorCheck() && work->netError == FALSE) {
+        GFL_NetErrorMarkShown();
         work->netError = TRUE;
     }
     return FALSE;

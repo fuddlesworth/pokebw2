@@ -771,7 +771,7 @@ static TouchBar *BoxSearch_CreateTouchBar(BoxSearchWork *work, CellActorUnit *un
     setup.bg = 1;
     setup.bgPalette = 13;
     setup.objPalette = 0;
-    setup.vramType = BOX2_OBJ_MAPPING_128K;
+    setup.vramType = BOX_OBJ_MAPPING_128K;
     return TouchBar_Create(&setup, heapId);
 }
 
@@ -815,17 +815,17 @@ static void BoxSearch_LoadObjs(BoxSearchWork *work, CellActorUnit *unit, HeapID 
     setup.flags = 0;
     setup.arcId = getUINarcIdx();
     setup.paletteFile = AppMenuCommon_GetMarkingIconPaletteFile();
-    setup.charFile = AppMenuCommon_GetMarkingIconCharFile(BOX2_OBJ_MAPPING_128K);
-    setup.cellFile = AppMenuCommon_GetMarkingIconCellFile(BOX2_OBJ_MAPPING_128K);
-    setup.animFile = AppMenuCommon_GetMarkingIconAnimFile(BOX2_OBJ_MAPPING_128K);
+    setup.charFile = AppMenuCommon_GetMarkingIconCharFile(BOX_OBJ_MAPPING_128K);
+    setup.cellFile = AppMenuCommon_GetMarkingIconCellFile(BOX_OBJ_MAPPING_128K);
+    setup.animFile = AppMenuCommon_GetMarkingIconAnimFile(BOX_OBJ_MAPPING_128K);
     setup.paletteOffset = 9;
     setup.paletteStart = 0;
     setup.paletteCount = 1;
     UIObjResource_Load(&work->objResource[1], &setup, unit, heapId);
     setup.paletteFile = AppMenuCommon_GetTouchBarPaletteFile();
     setup.charFile = AppMenuCommon_GetTouchBarCharFile();
-    setup.cellFile = AppMenuCommon_GetTouchBarCellFile(BOX2_OBJ_MAPPING_128K);
-    setup.animFile = AppMenuCommon_GetTouchBarAnimFile(BOX2_OBJ_MAPPING_128K);
+    setup.cellFile = AppMenuCommon_GetTouchBarCellFile(BOX_OBJ_MAPPING_128K);
+    setup.animFile = AppMenuCommon_GetTouchBarAnimFile(BOX_OBJ_MAPPING_128K);
     setup.paletteOffset = 10;
     setup.paletteStart = 0;
     setup.paletteCount = 3;
@@ -1650,10 +1650,10 @@ static int BoxSearch_SequenceSexList(BoxSearchWork *work, int seq) {
 
     ret = FrameList_Main(work->list);
     switch (ret) {
-    case BOX2_SEARCH_GENDER_ANY:
-    case BOX2_SEARCH_GENDER_MALE:
-    case BOX2_SEARCH_GENDER_FEMALE:
-    case BOX2_SEARCH_GENDER_UNKNOWN:
+    case BOX_SEARCH_GENDER_ANY:
+    case BOX_SEARCH_GENDER_MALE:
+    case BOX_SEARCH_GENDER_FEMALE:
+    case BOX_SEARCH_GENDER_UNKNOWN:
         if (GCTX_HIDIsUsingTouch() == FALSE) {
             SetCriterion(work, CRITERION_SEX, ret);
             PutListMarkerAtRow(work, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, ret);
@@ -1668,7 +1668,7 @@ static int BoxSearch_SequenceSexList(BoxSearchWork *work, int seq) {
         break;
     case FRAMELIST_NONE:
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
-            SetCriterion(work, CRITERION_SEX, BOX2_SEARCH_GENDER_ANY);
+            SetCriterion(work, CRITERION_SEX, BOX_SEARCH_GENDER_ANY);
             PutListMarkerAtRow(work, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, 0);
             BoxSearch_PrintChoice(work, work->messageData, sSexCriterionMsgs[work->param->syswk->search.sex]);
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
@@ -1715,9 +1715,9 @@ static int BoxSearch_SequenceItemList(BoxSearchWork *work, int seq) {
 
     ret = FrameList_Main(work->list);
     switch (ret) {
-    case BOX2_SEARCH_ITEM_ANY:
-    case BOX2_SEARCH_ITEM_WITHOUT:
-    case BOX2_SEARCH_ITEM_WITH:
+    case BOX_SEARCH_ITEM_ANY:
+    case BOX_SEARCH_ITEM_WITHOUT:
+    case BOX_SEARCH_ITEM_WITH:
         if (GCTX_HIDIsUsingTouch() == FALSE) {
             SetCriterion(work, CRITERION_ITEM, ret);
             PutListMarkerAtRow(work, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, ret);
@@ -1732,7 +1732,7 @@ static int BoxSearch_SequenceItemList(BoxSearchWork *work, int seq) {
         break;
     case FRAMELIST_NONE:
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
-            SetCriterion(work, CRITERION_ITEM, BOX2_SEARCH_ITEM_ANY);
+            SetCriterion(work, CRITERION_ITEM, BOX_SEARCH_ITEM_ANY);
             PutListMarkerAtRow(work, BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, 0);
             BoxSearch_PrintChoice(work, work->messageData, sItemCriterionMsgs[work->param->syswk->search.item]);
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
@@ -1768,7 +1768,7 @@ static int BoxSearch_SequenceMarkingOpen(BoxSearchWork *work, int seq) {
     BoxSearch_PrintInfo(work, BOX_SEARCH_SEQUENCE_MARKING_OPEN);
     LoadBg3Screen(work, BOX_SEARCH_SCREEN_SHORT_LIST);
     BoxSearch_PrintListTitle(work, 5);
-    for (i = 0; i < BOX2_MARK_COUNT; i++) {
+    for (i = 0; i < BOX_MARK_COUNT; i++) {
         PutListMarkerAtRow(work, i + BOX_SEARCH_ACTOR_LIST_MARKER_FIRST, i);
         CellActor_SetVisible(work->actors[i + BOX_SEARCH_ACTOR_LIST_MARKER_FIRST], GetMark(work, i));
     }
@@ -1812,7 +1812,7 @@ static int BoxSearch_SequenceMarkingList(BoxSearchWork *work, int seq) {
         break;
     case FRAMELIST_NONE:
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
-            for (i = 0; i < BOX2_MARK_COUNT; i++) {
+            for (i = 0; i < BOX_MARK_COUNT; i++) {
                 SetMark(work, i, FALSE);
                 CellActor_SetVisible(work->actors[i + BOX_SEARCH_ACTOR_LIST_MARKER_FIRST], FALSE);
             }
@@ -2011,7 +2011,7 @@ static void BoxSearch_LoadStrings(BoxSearchWork *work) {
     for (i = 0; i < BOX_SEARCH_STRING_COUNT - 1; i++) {
         work->strings[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, sStringMsgs[i]);
     }
-    if (work->param->param->mode == BOX2_MODE_MOVE_POKEMON) {
+    if (work->param->param->mode == BOX_MODE_MOVE_POKEMON) {
         work->strings[BOX_SEARCH_STRING_TITLE] =
             GFL_MessageDataLoadStringBufferNew(work->messageData, Box_Text_OrganizeBoxEs);
     } else {
@@ -2624,7 +2624,7 @@ static void SetActorAnim(BoxSearchWork *work, u32 actor, u32 anim) {
 static void ShowMarks(BoxSearchWork *work, u32 actor) {
     int i;
 
-    for (i = 0; i < BOX2_MARK_COUNT; i++) {
+    for (i = 0; i < BOX_MARK_COUNT; i++) {
         u32 on = GetMark(work, i);
 
         CellActor_SetSequence(work->actors[actor + i], on + i * 2);
@@ -2651,7 +2651,7 @@ static void PutMarkActors(BoxSearchWork *work, u32 layout) {
 static void SetActorsVisible(BoxSearchWork *work, u32 actor, BOOL visible) {
     int i;
 
-    for (i = 0; i < BOX2_MARK_COUNT; i++) {
+    for (i = 0; i < BOX_MARK_COUNT; i++) {
         CellActor_SetVisible(work->actors[actor + i], visible);
     }
 }
@@ -2706,10 +2706,10 @@ static void ShowListArrows(BoxSearchWork *work, BOOL keep) {
 
 static void ClearAllCriteria(BoxSearchWork *work) {
     SetCriterion(work, CRITERION_SPECIES, 0);
-    SetCriterion(work, CRITERION_ITEM, BOX2_SEARCH_ITEM_ANY);
+    SetCriterion(work, CRITERION_ITEM, BOX_SEARCH_ITEM_ANY);
     SetCriterion(work, CRITERION_NATURE, 0);
     SetCriterion(work, CRITERION_ABILITY, 0);
-    SetCriterion(work, CRITERION_SEX, BOX2_SEARCH_GENDER_ANY);
+    SetCriterion(work, CRITERION_SEX, BOX_SEARCH_GENDER_ANY);
     SetCriterion(work, CRITERION_MARKS, 0);
 }
 

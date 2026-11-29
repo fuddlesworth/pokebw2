@@ -624,13 +624,13 @@ u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *p_work, u32 deferErrorScre
     WifiBattleMatchNetResult result = WBM_RESULT_OK;
 
     if (GFL_NetIsInitialized()) {
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             GflNet_SetAutoExit(0);
             GFL_NetSetDisconnectError(0);
             GFL_SoundStop();
             if (GameData_CheckEventsPaused(p_work->gameData)) {
                 GameData_CancelSave(p_work->gameData);
-                GFL_NetErrShowWifi(0x29);
+                GFL_NetErrorShowWifi(0x29);
             }
         }
         switch (DWCRapCommon_CheckError(deferErrorScreen, reportPeerDisconnect)) {
@@ -680,25 +680,25 @@ u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *p_work, u32 deferErrorScre
             GFL_SoundStop();
             if (GameData_CheckEventsPaused(p_work->gameData)) {
                 GameData_CancelSave(p_work->gameData);
-                GFL_NetErrShowWifi(0x29);
+                GFL_NetErrorShowWifi(0x29);
             }
         }
         switch (result) {
         case WBM_RESULT_DISCONNECTED:
             NetState_ClearError();
             NetState_ClearWifiError();
-            GFL_NetErrShowScreen();
-            GFL_NetErrClear();
+            GFL_NetErrorShowScreen();
+            GFL_NetErrorClear();
             break;
         case WBM_RESULT_FAILED:
-            if (!GFL_NetErrCheck()) {
+            if (!GFL_NetErrorCheck()) {
                 NetState_RecordError(0, 0, 0, 0x3f7);
-                GFL_NetErrRecord();
+                GFL_NetErrorRecord();
             }
-            GFL_NetErrMarkShown();
+            GFL_NetErrorMarkShown();
             break;
         case WBM_RESULT_NET_ERROR:
-            GFL_NetErrAbort();
+            GFL_NetErrorAbort();
             break;
         }
         if (result != WBM_RESULT_OK) {
@@ -761,7 +761,7 @@ void WifiBattleMatchNet_StartMatch(WifiBattleMatchNet *p_work, u32 mode, u32 mod
         modValue += modeOffset;
     }
     if (!GFL_NetIsInitialized()) {
-        GFL_NetErrAbort();
+        GFL_NetErrorAbort();
     }
     DWC_CloseAllConnectionsHard();
     WifiBattleMatchNet_SetMatchKey(p_work, WBM_MATCH_KEY_MOD, modValue);
@@ -878,7 +878,7 @@ u32 WifiBattleMatchNet_MatchMain(WifiBattleMatchNet *p_work) {
             if ((u32)(info->type - 0x3f0) <= 1) {
                 NetState_ClearWifiError();
                 NetState_ClearError();
-                GFL_NetErrClear();
+                GFL_NetErrorClear();
                 NetState_WifiDisconnect(TRUE);
             }
             return WBM_NET_FAILED;
@@ -978,10 +978,10 @@ static void WifiBattleMatchNet_GetLoginDate(u8 *dest) {
     RTCTime time;
 
     if (!GFL_NetIsInitialized()) {
-        GFL_NetErrAbort();
+        GFL_NetErrorAbort();
     }
     if (!DWC_GetDateTime(&date, &time)) {
-        GFL_NetErrAbort();
+        GFL_NetErrorAbort();
     }
     MI_CpuFill8(dest, 0, 6);
     dest[0] = date.year;
@@ -1124,12 +1124,12 @@ u32 WifiBattleMatchNet_ReportMain(WifiBattleMatchNet *p_work, u32 *out) {
     if ((u32)(netError->type - 0x3f0) <= 1) {
         p_work->partialReport = TRUE;
     }
-    if (GFL_NetErrCheck() == 1) {
+    if (GFL_NetErrorCheck() == 1) {
         if (netError->errorType == DWC_ETYPE_DISCONNECT || netError->errorType == DWC_ETYPE_SHUTDOWN_FM) {
             WifiBattleMatchNet_EndRequests(p_work);
             return WBM_NET_FAILED;
         }
-    } else if (p_work->partialReport == 0 && GFL_NetErrCheck() == WBM_NET_ERROR_END_CONNECTION) {
+    } else if (p_work->partialReport == 0 && GFL_NetErrorCheck() == WBM_NET_ERROR_END_CONNECTION) {
         WifiBattleMatchNet_EndRequests(p_work);
         return WBM_NET_FAILED;
     }
@@ -2564,7 +2564,7 @@ u32 WifiBattleMatchNet_DownloadMain(WifiBattleMatchNet *p_work) {
             }
         } else if (sDownload.code != 0) {
             if (sDownload.code == DWC_ND_ERROR_FATAL) {
-                GFL_NetErrAbort();
+                GFL_NetErrorAbort();
             } else {
                 WifiBattleMatchNet_StartDownloadEnd(p_work, WBM_DOWNLOAD_SEQUENCE_ERROR);
             }
@@ -2600,7 +2600,7 @@ u32 WifiBattleMatchNet_DownloadMain(WifiBattleMatchNet *p_work) {
         }
         if (sDownload.code != 0) {
             if (sDownload.code == DWC_ND_ERROR_FATAL) {
-                GFL_NetErrAbort();
+                GFL_NetErrorAbort();
             } else {
                 WifiBattleMatchNet_StartDownloadEnd(p_work, WBM_DOWNLOAD_SEQUENCE_ERROR);
             }
@@ -2736,7 +2736,7 @@ static void WifiBattleMatchNet_OnDownload(DWCNdCallbackReason reason, DWCNdError
         break;
     case DWC_ND_ERROR_CANCELED:
     case DWC_ND_ERROR_FATAL:
-        GFL_NetErrAbort();
+        GFL_NetErrorAbort();
         break;
     }
     sDownload.done = 1;
@@ -2787,18 +2787,18 @@ u32 WifiBattleMatchNet_AccountRequestMain(WifiBattleMatchNet *p_work) {
             switch (status) {
             case WBM_HTTP_STATUS_SERVICE_UNAVAILABLE:
                 p_work->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
-                GFL_NetErrRecordWifi(WifiError_Text_ServerExperiencingHighTraffic);
+                GFL_NetErrorRecordWifi(WifiError_Text_ServerExperiencingHighTraffic);
                 return WBM_NET_RUNNING;
             case WBM_HTTP_STATUS_BAD_GATEWAY:
                 p_work->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
-                GFL_NetErrRecordWifi(WifiError_Text_ServerUndergoingMaintenanceCan);
+                GFL_NetErrorRecordWifi(WifiError_Text_ServerUndergoingMaintenanceCan);
                 return WBM_NET_RUNNING;
             }
             p_work->httpValues = answer->values;
             if (answer->result == WBM_HTTP_RESULT_OK) {
                 p_work->state = WBM_ACCOUNT_SEQUENCE_SUCCESS;
             } else {
-                GFL_NetErrRecordWifi(WifiBattleMatchNet_GetHttpResultMessage(answer->result));
+                GFL_NetErrorRecordWifi(WifiBattleMatchNet_GetHttpResultMessage(answer->result));
                 p_work->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
             }
         } else if (result != NHTTP_STATUS_RUNNING) {
@@ -2881,17 +2881,17 @@ u32 WifiBattleMatchNet_PostRequestMain(WifiBattleMatchNet *p_work) {
             switch (status) {
             case WBM_HTTP_STATUS_SERVICE_UNAVAILABLE:
                 p_work->state = WBM_POST_SEQUENCE_SERVER_ERROR;
-                GFL_NetErrRecordWifi(WifiError_Text_ServerExperiencingHighTraffic);
+                GFL_NetErrorRecordWifi(WifiError_Text_ServerExperiencingHighTraffic);
                 return WBM_NET_RUNNING;
             case WBM_HTTP_STATUS_BAD_GATEWAY:
                 p_work->state = WBM_POST_SEQUENCE_SERVER_ERROR;
-                GFL_NetErrRecordWifi(WifiError_Text_ServerUndergoingMaintenanceCan);
+                GFL_NetErrorRecordWifi(WifiError_Text_ServerUndergoingMaintenanceCan);
                 return WBM_NET_RUNNING;
             }
             if (answer->result == WBM_HTTP_RESULT_OK) {
                 p_work->state = WBM_POST_SEQUENCE_SUCCESS;
             } else {
-                GFL_NetErrRecordWifi(WifiBattleMatchNet_GetHttpResultMessage(answer->result));
+                GFL_NetErrorRecordWifi(WifiBattleMatchNet_GetHttpResultMessage(answer->result));
                 p_work->state = WBM_POST_SEQUENCE_SERVER_ERROR;
             }
         } else if (result != NHTTP_STATUS_RUNNING) {
@@ -3020,7 +3020,7 @@ u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMa
         if (result == 0) {
             switch (status) {
             case WBM_HTTP_STATUS_BAD_REQUEST:
-                GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_2);
+                GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_2);
                 if (p_work->p_nhttp != NULL) {
                     NHttpRap_FreePostData(p_work->p_nhttp);
                     NHttpRap_Destroy(p_work->p_nhttp);
@@ -3030,7 +3030,7 @@ u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMa
                 }
                 return WBM_NET_SERVER_ERROR;
             case WBM_HTTP_STATUS_UNAUTHORIZED:
-                GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_3);
+                GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_3);
                 if (p_work->p_nhttp != NULL) {
                     NHttpRap_FreePostData(p_work->p_nhttp);
                     NHttpRap_Destroy(p_work->p_nhttp);
@@ -3040,7 +3040,7 @@ u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMa
                 }
                 return WBM_NET_SERVER_ERROR;
             case WBM_HTTP_STATUS_REQUEST_TIMEOUT:
-                GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_5);
+                GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_5);
                 if (p_work->p_nhttp != NULL) {
                     NHttpRap_FreePostData(p_work->p_nhttp);
                     NHttpRap_Destroy(p_work->p_nhttp);
@@ -3050,7 +3050,7 @@ u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMa
                 }
                 return WBM_NET_SERVER_ERROR;
             default:
-                GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_4);
+                GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_4);
                 if (p_work->p_nhttp != NULL) {
                     NHttpRap_FreePostData(p_work->p_nhttp);
                     NHttpRap_Destroy(p_work->p_nhttp);

@@ -161,8 +161,8 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
     // A failed connection ends the screens
     if (GFL_NetIsInitialized()) {
         if (GFL_NetGetInitData()->bNetType == GFL_NET_TYPE_IRC) {
-            if (GFL_NetErrCheck()) {
-                GFL_NetErrMarkShown();
+            if (GFL_NetErrorCheck()) {
+                GFL_NetErrorMarkShown();
                 list->result = WIFIBATTLEMATCH_LIST_RESULT_IRC_ERROR;
                 work->pokemonList.forceExit = 1;
                 work->status.forceExit = TRUE;
@@ -476,8 +476,8 @@ static void WifiBattleMatchExchange_InitIrc(WifiBattleMatchExchangeWork *work, W
 
 static BOOL WifiBattleMatchExchange_MainIrc(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                             u32 *state) {
-    if (GFL_NetErrCheck()) {
-        GFL_NetErrMarkShown();
+    if (GFL_NetErrorCheck()) {
+        GFL_NetErrorMarkShown();
         param->result = WIFIBATTLEMATCH_EXCHANGE_RESULT_IRC_ERROR;
         return TRUE;
     }

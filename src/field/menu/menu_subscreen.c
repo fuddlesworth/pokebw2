@@ -126,9 +126,9 @@ static void FieldSubscreen_Report_UpdateAltFrame(FieldSubscreen *subscreen, BOOL
 static void FieldSubscreen_CGearPowerOnOff_Init(FieldSubscreen *subscreen, u32 previousScreenId);
 static void FieldSubscreen_CGearPowerOnOff_Update(FieldSubscreen *subscreen, BOOL active);
 static void FieldSubscreen_CGearPowerOnOff_Terminate(FieldSubscreen *subscreen);
-static void FieldSubscreen_InfDungeonRetire_Init(FieldSubscreen *subscreen, u32 previousScreenId);
-static void FieldSubscreen_InfDungeonRetire_Update(FieldSubscreen *subscreen, BOOL active);
-static void FieldSubscreen_InfDungeonRetire_Terminate(FieldSubscreen *subscreen);
+static void FieldSubscreen_InfinityDungeonRetire_Init(FieldSubscreen *subscreen, u32 previousScreenId);
+static void FieldSubscreen_InfinityDungeonRetire_Update(FieldSubscreen *subscreen, BOOL active);
+static void FieldSubscreen_InfinityDungeonRetire_Terminate(FieldSubscreen *subscreen);
 
 static const BGSetup sFieldMenuBGSetup = {
     0,
@@ -173,8 +173,8 @@ static const FieldSubscreenDef sFieldSubscreenDefs[FIELD_SUBSCREEN_ID_MAX] = {
       FieldSubscreen_FunfestMission_Terminate, NULL },
     { FIELD_SUBSCREEN_ID_PWT, FieldSubscreen_WorldTournament_Init, FieldSubscreen_WorldTournament_Update, NULL, NULL,
       FieldSubscreen_WorldTournament_Terminate, FieldSubscreen_WorldTournament_Draw },
-    { FIELD_SUBSCREEN_ID_INF_DUNGEON_RETIRE, FieldSubscreen_InfDungeonRetire_Init,
-      FieldSubscreen_InfDungeonRetire_Update, NULL, NULL, FieldSubscreen_InfDungeonRetire_Terminate, NULL },
+    { FIELD_SUBSCREEN_ID_INFINITY_DUNGEON_RETIRE, FieldSubscreen_InfinityDungeonRetire_Init,
+      FieldSubscreen_InfinityDungeonRetire_Update, NULL, NULL, FieldSubscreen_InfinityDungeonRetire_Terminate, NULL },
 };
 
 FieldSubscreen *FieldSubscreen_Create(u32 heapId, Field *field, u32 mode) {
@@ -692,14 +692,14 @@ static void FieldSubscreen_CGearPowerOnOff_Terminate(FieldSubscreen *subscreen) 
     GFL_OvlUnload(OVERLAY_C_GEAR_POWER_ONOFF);
 }
 
-static void FieldSubscreen_InfDungeonRetire_Init(FieldSubscreen *subscreen, u32 previousScreenId) {
-    subscreen->work = InfDungeonRetire_Create(subscreen, Field_GetGameSystem(subscreen->field), HEAPID_FIELD_MENU);
+static void FieldSubscreen_InfinityDungeonRetire_Init(FieldSubscreen *subscreen, u32 previousScreenId) {
+    subscreen->work = InfinityDungeonRetire_Create(subscreen, Field_GetGameSystem(subscreen->field), HEAPID_FIELD_MENU);
 }
 
-static void FieldSubscreen_InfDungeonRetire_Update(FieldSubscreen *subscreen, BOOL active) {
-    InfDungeonRetire_Update(subscreen->work);
+static void FieldSubscreen_InfinityDungeonRetire_Update(FieldSubscreen *subscreen, BOOL active) {
+    InfinityDungeonRetire_Update(subscreen->work);
 }
 
-static void FieldSubscreen_InfDungeonRetire_Terminate(FieldSubscreen *subscreen) {
-    InfDungeonRetire_Free(subscreen->work);
+static void FieldSubscreen_InfinityDungeonRetire_Terminate(FieldSubscreen *subscreen) {
+    InfinityDungeonRetire_Free(subscreen->work);
 }

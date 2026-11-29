@@ -1611,7 +1611,7 @@ frames as a viewer shows them, keeps each channel's top five bits and shows the 
 unchanged frame packs as the game's own and an edited one changes only its member. `archive.json`'s `"movie"` gives the
 frames' size (256 by 256, of which the game shows the top 192 rows), how many the archive had and their compression; the
 members after them are numbered files from there (`626.bin`). The game plays as many frames as `demo/scripted_demo/scripted_demo_control.c`'s
-`CDEMO_MOVIES` says, so a movie with more or fewer needs its count changed there too. `dump ARCID_X res/demo --movie
+`SCRIPTED_DEMO_MOVIES` says, so a movie with more or fewer needs its count changed there too. `dump ARCID_X res/demo --movie
 256x256` writes such an archive.
 
 Two archives at the file system's root hold the 2D graphics of debug screens that the retail game leaves out, since no

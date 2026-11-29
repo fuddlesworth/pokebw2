@@ -361,13 +361,13 @@ void MysteryNet_ClearError(MysteryNet *net) {
         net->wifiWork = NULL;
     }
     MysteryNet_ChangeState(net, MYSTERY_NET_STATE_IDLE);
-    GFL_NetErrClear();
+    GFL_NetErrorClear();
 }
 
 static u32 MysteryNet_CheckErrorWifi(MysteryNet *net) {
     u32 error = MYSTERY_NET_ERROR_NONE;
 
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         switch (NetState_GetErrorInfo()->errorType) {
         case DWC_ETYPE_LIGHT:
         case DWC_ETYPE_SHOW_ERROR:
@@ -380,14 +380,14 @@ static u32 MysteryNet_CheckErrorWifi(MysteryNet *net) {
             }
             NetState_ClearWifiError();
             DWC_ClearError();
-            GFL_NetErrShutdown();
-            GFL_NetErrShowScreen();
-            GFL_NetErrClear();
+            GFL_NetErrorShutdown();
+            GFL_NetErrorShowScreen();
+            GFL_NetErrorClear();
             error = MYSTERY_NET_ERROR_FATAL;
             break;
         case DWC_ETYPE_FATAL:
             NetState_ClearWifiError();
-            GFL_NetErrAbort();
+            GFL_NetErrorAbort();
             error = MYSTERY_NET_ERROR_ABORT;
             break;
         }
@@ -398,10 +398,10 @@ static u32 MysteryNet_CheckErrorWifi(MysteryNet *net) {
 static u32 MysteryNet_CheckErrorWireless(MysteryNet *net) {
     u32 error = MYSTERY_NET_ERROR_NONE;
 
-    if (GFL_NetErrCheck()) {
-        GFL_NetErrShutdown();
-        GFL_NetErrShowScreen();
-        GFL_NetErrClear();
+    if (GFL_NetErrorCheck()) {
+        GFL_NetErrorShutdown();
+        GFL_NetErrorShowScreen();
+        GFL_NetErrorClear();
         error = MYSTERY_NET_ERROR_FATAL;
     }
     return error;
@@ -410,10 +410,10 @@ static u32 MysteryNet_CheckErrorWireless(MysteryNet *net) {
 static u32 MysteryNet_CheckErrorIrc(MysteryNet *net) {
     u32 error = MYSTERY_NET_ERROR_NONE;
 
-    if (GFL_NetErrCheck()) {
-        GFL_NetErrShutdown();
-        GFL_NetErrShowScreen();
-        GFL_NetErrClear();
+    if (GFL_NetErrorCheck()) {
+        GFL_NetErrorShutdown();
+        GFL_NetErrorShowScreen();
+        GFL_NetErrorClear();
         error = MYSTERY_NET_ERROR_FATAL;
     }
     return error;

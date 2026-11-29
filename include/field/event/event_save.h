@@ -24,7 +24,7 @@ GameEvent *EventSave_Create(GameSystem *gsys, Field *field, u16 heapId, FieldMes
                             u32 *result);
 GameEventReturnCode EventSave_Callback(GameEvent *event, u32 *state, void *data);
 // Callbacks of the save in FIELD_PROC_LINK_LIST
-void FieldProcLink_CallInfDungeonRetire(FieldAppCallWork *work, s32 appParam);
+void FieldProcLink_CallInfinityDungeonRetire(FieldAppCallWork *work, s32 appParam);
 void FieldProcLink_FreeParam(void *param);
 // What EventSave_Update returns: done and back on the field (saved or not), backed out to the menu, or still running
 enum {

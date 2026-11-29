@@ -13,10 +13,10 @@
 BillboardActorSystem *Field_GetEffectBillboardActor(Field *field);
 BillboardActorSystem *Field_GetWildEffectBillboardActor(Field *field);
 // The saving icon, and showing, hiding and freeing it
-FieldSaveAnim *FieldSaveanime_Create(HeapID heapId, Field *field);
-void FieldSaveanime_Start(FieldSaveAnim *effect);
-void FieldSaveanime_Stop(FieldSaveAnim *effect);
-void FieldSaveanime_Delete(FieldSaveAnim *effect);
+FieldSaveAnim *FieldSaveAnim_Create(HeapID heapId, Field *field);
+void FieldSaveAnim_Start(FieldSaveAnim *effect);
+void FieldSaveAnim_Stop(FieldSaveAnim *effect);
+void FieldSaveAnim_Delete(FieldSaveAnim *effect);
 
 // fldeff_emotion_bubble.c: an emotion bubble over an actor's head, by kind: "!", "?", a music note and "...", which has
 // no sound

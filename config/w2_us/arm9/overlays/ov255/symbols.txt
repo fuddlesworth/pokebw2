@@ -189,13 +189,13 @@ Box2Sequence_ArrangeMoveStart kind:function(thumb,size=0x15c) addr:0x021c3740
 Box2Sequence_ArrangeMoveMain kind:function(thumb,size=0x66c) addr:0x021c389c
 Box2Sequence_ArrangeMovePartyStart kind:function(thumb,size=0xf8) addr:0x021c3f08
 Box2Sequence_ArrangeMoveEnd kind:function(thumb,size=0x228) addr:0x021c4000
-Box2Sequence_ArrangeMoveErrClose kind:function(thumb,size=0x70) addr:0x021c4228
+Box2Sequence_ArrangeMoveErrorClose kind:function(thumb,size=0x70) addr:0x021c4228
 Box2Sequence_ArrangeMovePartyOut kind:function(thumb,size=0xd0) addr:0x021c4298
 Box2Sequence_RangeStart kind:function(thumb,size=0x134) addr:0x021c4368
 Box2Sequence_RangeMain kind:function(thumb,size=0x948) addr:0x021c449c
 Box2Sequence_RangePartyOut kind:function(thumb,size=0xfc) addr:0x021c4de4
 Box2Sequence_RangeMoveEnd kind:function(thumb,size=0x230) addr:0x021c4ee0
-Box2Sequence_RangeMoveErrClose kind:function(thumb,size=0x70) addr:0x021c5110
+Box2Sequence_RangeMoveErrorClose kind:function(thumb,size=0x70) addr:0x021c5110
 Box2Sequence_RangePartyAway kind:function(thumb,size=0xec) addr:0x021c5180
 Box2Sequence_RangePartyIn kind:function(thumb,size=0x1c8) addr:0x021c526c
 Box2Sequence_RangePartyMain kind:function(thumb,size=0x9a8) addr:0x021c5434
@@ -784,7 +784,7 @@ BoxSearchCellActor_Delete kind:function(thumb,size=0x1a) addr:0x021d6f7c
 BoxSearchCellActor_Update kind:function(thumb,size=0x8) addr:0x021d6f98
 BoxSearchCellActor_VBlank kind:function(thumb,size=0x8) addr:0x021d6fa0
 BoxSearchCellActor_GetUnit kind:function(thumb,size=0x4) addr:0x021d6fa8
-BOX2_PROC_FUNCTIONS kind:data(any) addr:0x021d6fac ambiguous
+BOX_PROC_FUNCTIONS kind:data(any) addr:0x021d6fac ambiguous
 sTrayPokemonArea kind:data(any) addr:0x021d6fb8
 sPartyPokemonDropAreasRight kind:data(any) addr:0x021d6fbc
 sPartyPokemonDropAreasLeft kind:data(any) addr:0x021d6fd4

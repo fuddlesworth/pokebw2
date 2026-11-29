@@ -1266,7 +1266,7 @@ static void EvolutionDemo_ShowWindow(EvolutionDemoParam *param, EvolutionDemoWor
     BmpWindow *window;
 
     if (show) {
-        BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_NOW, CHAR_POSITION(work->frameChars), 2);
+        BmpWindow_DrawFrame(work->window, WINDOW_FRAME_TRANSFER_NOW, CHAR_POSITION(work->frameChars), 2);
         GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);
         window = work->window;
         BmpWindow_FlushChar(window);

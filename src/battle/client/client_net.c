@@ -191,7 +191,7 @@ void BattleNet_Exit(void) {
 
 BOOL BattleNet_CheckError(void) {
     if (sWork != NULL) {
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             return TRUE;
         }
         return FALSE;

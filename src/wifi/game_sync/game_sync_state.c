@@ -1832,7 +1832,7 @@ static BOOL GameSync_ProcMain(GameProc *proc, u32 *state, void *param, void *dat
     GameSyncStateFunction func = work->state;
     BOOL done = TRUE;
 
-    if (GFL_WipeIsFinished() && !work->busy && GFL_NetErrCheck()) {
+    if (GFL_WipeIsFinished() && !work->busy && GFL_NetErrorCheck()) {
         if (work->download != NULL) {
             GameSyncDownload_Cleanup(work->download);
         }
@@ -1843,7 +1843,7 @@ static BOOL GameSync_ProcMain(GameProc *proc, u32 *state, void *param, void *dat
         }
         GameSync_RestoreDreamWorld(work);
         if (work->receiving) {
-            GFL_NetErrShowWifi(41);
+            GFL_NetErrorShowWifi(41);
         }
         Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
         Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);

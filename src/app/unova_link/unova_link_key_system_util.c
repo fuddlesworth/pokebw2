@@ -387,7 +387,7 @@ void KeySystemMessageWindow_StopWaitIcon(KeySystemMessageWindow *win) {
 }
 
 void KeySystemMessageWindow_DrawFrame(KeySystemMessageWindow *win, u16 frameChar, u8 framePalette) {
-    BmpWindow_DrawFrame(win->window, WINFRAME_TRANSFER_NONE, frameChar, framePalette);
+    BmpWindow_DrawFrame(win->window, WINDOW_FRAME_TRANSFER_NONE, frameChar, framePalette);
     win->hasFrame = TRUE;
 }
 
@@ -397,7 +397,7 @@ void KeySystemMessageWindow_Clear(KeySystemMessageWindow *win) {
 
 void KeySystemMessageWindow_ClearFrame(KeySystemMessageWindow *win) {
     if (win->hasFrame) {
-        BmpWindow_ClearFrame(win->window, WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearFrame(win->window, WINDOW_FRAME_TRANSFER_NONE);
         win->hasFrame = FALSE;
     } else {
         BmpWindow_ClearScreen(win->window);
@@ -526,7 +526,7 @@ KeySystemMenu *KeySystemMenu_CreateAt(const KeySystemMenuSetup *setup, u8 x, u8 
     menu->printQueue = setup->printQueue;
     menu->cancelValue = setup->cancelValue;
     menu->window = BmpWindow_CreateDynamic(setup->bg, x, y, width, height, setup->palette, TRUE);
-    BmpWindow_DrawFrame(menu->window, WINFRAME_TRANSFER_NONE, setup->frameChar, setup->framePalette);
+    BmpWindow_DrawFrame(menu->window, WINDOW_FRAME_TRANSFER_NONE, setup->frameChar, setup->framePalette);
     BmpWindow_FlushChar(menu->window);
     BmpWindow_FlushMap(menu->window);
     menu->printWindow.window = menu->window;
@@ -556,7 +556,7 @@ KeySystemMenu *KeySystemMenu_CreateAt(const KeySystemMenuSetup *setup, u8 x, u8 
 void KeySystemMenu_Free(KeySystemMenu *menu) {
     BmpMenuList_Free(menu->list, NULL, NULL);
     ListMenuCore_FreeOptionList(menu->options);
-    BmpWindow_ClearFrame(menu->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(menu->window, WINDOW_FRAME_TRANSFER_NOW);
     BmpWindow_ClearScreen(menu->window);
     BmpWindow_Free(menu->window);
     GFL_HeapFree(menu);

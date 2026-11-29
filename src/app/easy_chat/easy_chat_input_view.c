@@ -855,11 +855,11 @@ static void EasyChatInputView_CommandCategoryToEditArea(TCB *tcb, void *data) {
 }
 
 enum {
-    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_START = 0,
-    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_CURSOR = 1,
-    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_SUBMIT = 2,
-    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEOUT = 3,
-    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEIN = 4,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_WAIT_CURSOR = 1,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_WAIT_SUBMIT = 2,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_WAIT_FADEOUT = 3,
+    EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_WAIT_FADEIN = 4,
 };
 
 static void EasyChatInputView_CommandCategoryToWordWindow(TCB *tcb, void *data) {
@@ -868,24 +868,24 @@ static void EasyChatInputView_CommandCategoryToWordWindow(TCB *tcb, void *data) 
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
-    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_START:
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_START:
         cwk->seq++;
         break;
-    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_CURSOR:
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_WAIT_CURSOR:
         if (EasyChatInputViewCategory_WaitCursorDecide(vwk->category)) {
             EasyChatInputViewCategory_VisibleCursor(vwk->category, FALSE);
             EasyChatInputViewMenu_StartButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_SUBMIT);
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_SUBMIT:
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_WAIT_SUBMIT:
         if (EasyChatInputViewMenu_WaitButton(vwk->menu, EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_SUBMIT)) {
             EasyChatInputViewCategory_StartFadeOut(vwk->category);
             EasyChatInputViewCategory_StartResultList(vwk->category, FALSE);
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEOUT:
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_WAIT_FADEOUT:
         flag1 = EasyChatInputViewCategory_WaitResultList(vwk->category, FALSE);
         flag2 = EasyChatInputViewCategory_WaitFadeOut(vwk->category);
         if (flag1 && flag2) {
@@ -900,7 +900,7 @@ static void EasyChatInputView_CommandCategoryToWordWindow(TCB *tcb, void *data) 
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORDWIN_STEP_WAIT_FADEIN:
+    case EASY_CHAT_INPUT_VIEW_CATEGORY_TO_WORD_WINDOW_STEP_WAIT_FADEIN:
         if (EasyChatInputViewWordWindow_WaitFadeIn(vwk->wordWindow)) {
             EasyChatInputViewWordWindow_MoveCursor(vwk->wordWindow,
                                                    EasyChatInput_GetWordWindowCursorPosition(vwk->mwk));
@@ -914,13 +914,13 @@ static void EasyChatInputView_CommandCategoryToWordWindow(TCB *tcb, void *data) 
 }
 
 enum {
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_RETURN = 0,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_RETURN = 1,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_SETUP_BUTTONS = 2,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_FADEOUT = 3,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEOUT = 4,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_FADEIN = 5,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEIN = 6,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_START_RETURN = 0,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_WAIT_RETURN = 1,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_SETUP_BUTTONS = 2,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_START_FADEOUT = 3,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_WAIT_FADEOUT = 4,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_START_FADEIN = 5,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_WAIT_FADEIN = 6,
 };
 
 static void EasyChatInputView_CommandWordWindowToCategory(TCB *tcb, void *data) {
@@ -930,31 +930,31 @@ static void EasyChatInputView_CommandWordWindowToCategory(TCB *tcb, void *data) 
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_RETURN:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_START_RETURN:
         EasyChatInputViewMenu_StartReturn(vwk->menu);
         cwk->seq++;
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_RETURN:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_WAIT_RETURN:
         if (EasyChatInputViewMenu_WaitReturn(vwk->menu)) {
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_SETUP_BUTTONS:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_SETUP_BUTTONS:
         EasyChatInputViewMenu_SetupCategoryButtons(vwk->menu);
         cwk->seq++;
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_FADEOUT:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_START_FADEOUT:
         EasyChatInputViewWordWindow_VisibleCursor(vwk->wordWindow, FALSE);
         EasyChatInputViewWordWindow_StartFadeOut(vwk->wordWindow);
         cwk->seq++;
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEOUT:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_WAIT_FADEOUT:
         if (EasyChatInputViewWordWindow_WaitFadeOut(vwk->wordWindow)) {
             EasyChatInputViewCategory_ChangeModeBG(vwk->category);
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_START_FADEIN: {
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_START_FADEIN: {
         BOOL flag = FALSE;
 
         EasyChatInputView_SetLowerScreen(cwk->vwk, FALSE);
@@ -975,7 +975,7 @@ static void EasyChatInputView_CommandWordWindowToCategory(TCB *tcb, void *data) 
         cwk->seq++;
         break;
     }
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_CATEGORY_STEP_WAIT_FADEIN:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_CATEGORY_STEP_WAIT_FADEIN:
         flag1 = EasyChatInputViewCategory_WaitFadeIn(vwk->category);
         flag2 = EasyChatInputViewCategory_WaitResultList(vwk->category, searchCount ? TRUE : FALSE);
         if (flag1 && flag2) {
@@ -988,11 +988,11 @@ static void EasyChatInputView_CommandWordWindowToCategory(TCB *tcb, void *data) 
 }
 
 enum {
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_START = 0,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_CURSOR = 1,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_TRANSITION = 2,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_FADEIN = 3,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_BRIGHT = 4,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_WAIT_CURSOR = 1,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_WAIT_TRANSITION = 2,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_WAIT_FADEIN = 3,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_WAIT_BRIGHT = 4,
 };
 
 static void EasyChatInputView_CommandWordWindowToEditArea(TCB *tcb, void *data) {
@@ -1001,10 +1001,10 @@ static void EasyChatInputView_CommandWordWindowToEditArea(TCB *tcb, void *data) 
     BOOL flag1, flag2;
 
     switch (cwk->seq) {
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_START:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_START:
         cwk->seq++;
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_CURSOR:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_WAIT_CURSOR:
         if (EasyChatInputViewWordWindow_WaitCursorDecide(vwk->wordWindow)) {
             EasyChatInputViewMenu_SetupEditButtons(vwk->menu);
             EasyChatInputViewWordWindow_VisibleCursor(vwk->wordWindow, FALSE);
@@ -1013,7 +1013,7 @@ static void EasyChatInputView_CommandWordWindowToEditArea(TCB *tcb, void *data) 
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_TRANSITION:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_WAIT_TRANSITION:
         flag1 = EasyChatInputViewWordWindow_WaitFadeOut(vwk->wordWindow);
         flag2 = EasyChatInputViewEdit_ScrollWait(vwk->edit);
         if (flag1 && flag2) {
@@ -1029,13 +1029,13 @@ static void EasyChatInputView_CommandWordWindowToEditArea(TCB *tcb, void *data) 
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_FADEIN:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_WAIT_FADEIN:
         if (EasyChatInputViewCategory_WaitFadeIn(vwk->category)) {
             EasyChatInputViewCategory_StartBrightDown(vwk->category);
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_EDIT_STEP_WAIT_BRIGHT:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_EDIT_STEP_WAIT_BRIGHT:
         if (EasyChatInputViewCategory_WaitBrightDown(vwk->category)) {
             EasyChatInputViewEdit_UpdateEditArea(vwk->edit);
             EasyChatInputViewEdit_VisibleCursor(vwk->edit, TRUE);
@@ -1049,10 +1049,10 @@ static void EasyChatInputView_CommandWordWindowToEditArea(TCB *tcb, void *data) 
 }
 
 enum {
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_START_FADEOUT = 0,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_FADEOUT = 1,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_FADEIN = 2,
-    EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_BRIGHT = 3,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_BUTTON_STEP_START_FADEOUT = 0,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_BUTTON_STEP_WAIT_FADEOUT = 1,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_BUTTON_STEP_WAIT_FADEIN = 2,
+    EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_BUTTON_STEP_WAIT_BRIGHT = 3,
 };
 
 static void EasyChatInputView_CommandWordWindowToButton(TCB *tcb, void *data) {
@@ -1060,12 +1060,12 @@ static void EasyChatInputView_CommandWordWindowToButton(TCB *tcb, void *data) {
     EasyChatInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_START_FADEOUT:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_BUTTON_STEP_START_FADEOUT:
         EasyChatInputViewWordWindow_VisibleCursor(vwk->wordWindow, FALSE);
         EasyChatInputViewWordWindow_StartFadeOut(vwk->wordWindow);
         cwk->seq++;
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_FADEOUT:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_BUTTON_STEP_WAIT_FADEOUT:
         if (EasyChatInputViewWordWindow_WaitFadeOut(vwk->wordWindow)) {
             EasyChatInputViewCategory_SetDisableBG(vwk->category);
             EasyChatInputView_SetLowerScreen(cwk->vwk, FALSE);
@@ -1073,13 +1073,13 @@ static void EasyChatInputView_CommandWordWindowToButton(TCB *tcb, void *data) {
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_FADEIN:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_BUTTON_STEP_WAIT_FADEIN:
         if (EasyChatInputViewCategory_WaitFadeIn(vwk->category)) {
             EasyChatInputViewCategory_StartBrightDown(vwk->category);
             cwk->seq++;
         }
         break;
-    case EASY_CHAT_INPUT_VIEW_WORDWIN_TO_BUTTON_STEP_WAIT_BRIGHT:
+    case EASY_CHAT_INPUT_VIEW_WORD_WINDOW_TO_BUTTON_STEP_WAIT_BRIGHT:
         if (EasyChatInputViewCategory_WaitBrightDown(vwk->category)) {
             EasyChatInputViewEdit_UpdateEditArea(vwk->edit);
             EasyChatInputViewEdit_VisibleCursor(vwk->edit, FALSE);
@@ -1122,8 +1122,8 @@ static void EasyChatInputView_CommandMoveWordWindowCursor(TCB *tcb, void *data) 
 }
 
 enum {
-    EASY_CHAT_INPUT_VIEW_SCROLL_WORDWIN_STEP_START = 0,
-    EASY_CHAT_INPUT_VIEW_SCROLL_WORDWIN_STEP_WAIT = 1,
+    EASY_CHAT_INPUT_VIEW_SCROLL_WORD_WINDOW_STEP_START = 0,
+    EASY_CHAT_INPUT_VIEW_SCROLL_WORD_WINDOW_STEP_WAIT = 1,
 };
 
 static void EasyChatInputView_CommandScrollWordWindow(TCB *tcb, void *data) {
@@ -1131,11 +1131,11 @@ static void EasyChatInputView_CommandScrollWordWindow(TCB *tcb, void *data) {
     EasyChatInputView *vwk = cwk->vwk;
 
     switch (cwk->seq) {
-    case EASY_CHAT_INPUT_VIEW_SCROLL_WORDWIN_STEP_START:
+    case EASY_CHAT_INPUT_VIEW_SCROLL_WORD_WINDOW_STEP_START:
         EasyChatInputViewWordWindow_StartScroll(vwk->wordWindow, EasyChatInput_GetWordWindowScrollVector(vwk->mwk));
         cwk->seq++;
         break;
-    case EASY_CHAT_INPUT_VIEW_SCROLL_WORDWIN_STEP_WAIT:
+    case EASY_CHAT_INPUT_VIEW_SCROLL_WORD_WINDOW_STEP_WAIT:
         if (EasyChatInputViewWordWindow_WaitScroll(vwk->wordWindow)) {
             EasyChatInputView_DeleteCommand(cwk);
         }

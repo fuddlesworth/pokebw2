@@ -18,7 +18,7 @@ BOOL Intrude_CanBootGameComm(GameSystem *gsys) {
 void *Intrude_GetCommWork(GameCommSystem *commSystem) {
     void *work = GameCommSystem_GetWork(commSystem);
 
-    if (GFL_NetErrCheck() || GameCommSystem_BootCheck(commSystem) != GAME_COMM_NO_INTRUDE ||
+    if (GFL_NetErrorCheck() || GameCommSystem_BootCheck(commSystem) != GAME_COMM_NO_INTRUDE ||
         GameCommSystem_IsTransitioning(commSystem) == TRUE || work == NULL) {
         return NULL;
     }

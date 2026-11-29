@@ -2405,7 +2405,7 @@ static void ItemMenu_StartMoveItem(ItemMenuWork *work) {
 static void ItemMenu_CreatePaletteAnim(ItemMenuWork *work) {
     ArcTool *arc;
 
-    work->paletteAnim = BlinkPaletteAnim_Create(16, 16, BLINK_PALANM_OBJ_MAIN, work->heapId);
+    work->paletteAnim = BlinkPaletteAnim_Create(16, 16, BLINK_PALETTE_ANIM_OBJ_MAIN, work->heapId);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMMENU, work->heapId);
     BlinkPaletteAnim_SetPaletteBufferArcTool(work->paletteAnim, arc, 21, 16, 32);
     GFL_ArcToolFree(arc);

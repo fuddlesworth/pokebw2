@@ -75,7 +75,7 @@ static BOOL BattleVideo_Main(GameProc *proc, u32 *state, void *param, void *data
     int status = GFL_ProcManagerUpdate(work->manager);
 
     if (status == 2 || status == 0) {
-        GFL_NetErrShow(0);
+        GFL_NetErrorShow(0);
     }
     switch (*state) {
     case BATTLE_VIDEO_START:

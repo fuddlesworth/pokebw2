@@ -140,7 +140,7 @@ static void GameInit(void) {
     setImportantJABlockAddresses(SaveControl_GetInstance());
 
     GFL_NetHeapInit();
-    GFL_NetErrInit(8);
+    GFL_NetErrorInit(8);
     GFL_DebugSetAssertFailCallback(AssertFailErrorDisplay);
     PML_SpeciesNamesResidentInit(0);
     PML_PersonalInit(0);
@@ -155,7 +155,7 @@ static void GameInit(void) {
 static void GameUpdate(void) {
     BrightnessController_Update();
     GFL_WipeMain();
-    GFL_NetErrUpdate();
+    GFL_NetErrorUpdate();
     GFL_SoundUpdate();
     PokemonVoice_Update();
     GameBeaconSystem_Update();

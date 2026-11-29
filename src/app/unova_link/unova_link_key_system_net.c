@@ -364,25 +364,25 @@ u32 KeySystemNet_CheckError(KeySystemNet *net) {
     case KEY_SYSTEM_NET_MODE_WIRELESS:
     case KEY_SYSTEM_NET_MODE_OV181:
         if (net->error) {
-            GFL_NetErrRecordWifi(14);
+            GFL_NetErrorRecordWifi(14);
             KeySystemNet_OnError(net);
-            GFL_NetErrShowScreen();
+            GFL_NetErrorShowScreen();
             return KEY_SYSTEM_NET_ERROR;
         }
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             KeySystemNet_OnError(net);
-            GFL_NetErrShowScreen();
+            GFL_NetErrorShowScreen();
             return KEY_SYSTEM_NET_ERROR;
         }
         break;
     case KEY_SYSTEM_NET_MODE_WIFI:
         if (net->error) {
-            GFL_NetErrRecordWifi(net->errorCode);
+            GFL_NetErrorRecordWifi(net->errorCode);
             KeySystemNet_OnError(net);
-            GFL_NetErrShowScreen();
+            GFL_NetErrorShowScreen();
             return KEY_SYSTEM_NET_ERROR;
         }
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             switch (NetState_GetErrorInfo()->errorType) {
             case DWC_ETYPE_LIGHT:
             case DWC_ETYPE_SHOW_ERROR:
@@ -391,10 +391,10 @@ u32 KeySystemNet_CheckError(KeySystemNet *net) {
             case DWC_ETYPE_SHUTDOWN_ND:
             case DWC_ETYPE_DISCONNECT:
                 KeySystemNet_OnError(net);
-                GFL_NetErrShowScreen();
+                GFL_NetErrorShowScreen();
                 return KEY_SYSTEM_NET_ERROR;
             case DWC_ETYPE_FATAL:
-                GFL_NetErrAbort();
+                GFL_NetErrorAbort();
                 return KEY_SYSTEM_NET_ERROR;
             }
         }
@@ -409,13 +409,13 @@ void KeySystemNet_Reset(KeySystemNet *net) {
     case KEY_SYSTEM_NET_MODE_WIRELESS:
     case KEY_SYSTEM_NET_MODE_OV181:
         GFL_NetIwFree();
-        GFL_NetErrShutdown();
-        GFL_NetErrClear();
+        GFL_NetErrorShutdown();
+        GFL_NetErrorClear();
         KeySystemSequence_Set(net->seq, KeySystemNet_SequenceIdle);
         break;
     case KEY_SYSTEM_NET_MODE_WIFI:
-        GFL_NetErrShutdown();
-        GFL_NetErrClear();
+        GFL_NetErrorShutdown();
+        GFL_NetErrorClear();
         NetState_ClearWifiError();
         DWC_ClearError();
         KeySystemSequence_Set(net->seq, KeySystemNet_SequenceIdle);
@@ -759,7 +759,7 @@ static void KeySystemNet_SequenceWifiPost(KeySystemSequence *seq, int *state, vo
                     break;
                 default:
                     net->error = TRUE;
-                    net->errorCode = GFL_NetErrGetServerMessage(*(int *)response);
+                    net->errorCode = GFL_NetErrorGetServerMessage(*(int *)response);
                     request->wifi.result = KEY_NET_WIFI_RESULT_SERVER_ERROR;
                     *state = KEY_NET_WIFI_SAVE_STEP_CLEANUP;
                     break;
@@ -840,7 +840,7 @@ static void KeySystemNet_SequenceWifiGet(KeySystemSequence *seq, int *state, voi
                 request->wifiGet.result = KEY_NET_WIFI_RESULT_OK;
             } else {
                 net->error = TRUE;
-                net->errorCode = GFL_NetErrGetServerMessage(*response);
+                net->errorCode = GFL_NetErrorGetServerMessage(*response);
                 request->wifiGet.result = KEY_NET_WIFI_RESULT_SERVER_ERROR;
                 *state = KEY_NET_WIFI_STATUS_STEP_CLEANUP;
             }

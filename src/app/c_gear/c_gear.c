@@ -2640,12 +2640,12 @@ static GameEventReturnCode CGearSw_EventMain(GameEvent *event, u32 *state, void 
         next = EventFieldMenuReturn_Create(work->gsys, field, 4);
         break;
     case ACTION_HELP: {
-        CGHelpParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(CGHelpParam), TRUE, "c_gear_sw.c", 4957);
+        CGearHelpParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(CGearHelpParam), TRUE, "c_gear_sw.c", 4957);
 
         param->playerInfo = GetGameDataPlayerInfo(work->gameData);
         param->gsys = work->gsys;
         next = EventFieldSubprocessTransition_CreateWithCallback(work->gsys, field, OVERLAY_ID(200),
-                                                                 &CG_HELP_PROC_FUNCTIONS, param, NULL, param);
+                                                                 &C_GEAR_HELP_PROC_FUNCTIONS, param, NULL, param);
         break;
     }
     case ACTION_POWER_OFF:

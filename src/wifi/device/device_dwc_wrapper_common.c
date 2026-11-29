@@ -207,14 +207,14 @@ int DWCRapCommon_CheckError(u32 hasSession, u32 keepError) {
 
     if (GFL_NetIsInitialized()) {
         error = NetState_GetErrorInfo();
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             switch (error->errorType) {
             case DWC_ETYPE_LIGHT:
             case DWC_ETYPE_SHOW_ERROR:
                 if (hasSession == 0) {
                     DWCRapCommon_ShutdownLibrary();
-                    GFL_NetErrShowScreen();
-                    GFL_NetErrClear();
+                    GFL_NetErrorShowScreen();
+                    GFL_NetErrorClear();
                     return DWCRAP_RESULT_DISCONNECTED;
                 }
                 DWC_ClearError();
@@ -222,14 +222,14 @@ int DWCRapCommon_CheckError(u32 hasSession, u32 keepError) {
             case DWC_ETYPE_SHUTDOWN_FM:
             case DWC_ETYPE_SHUTDOWN_GHTTP:
             case DWC_ETYPE_SHUTDOWN_ND:
-                GFL_NetErrMarkShown();
-                GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
+                GFL_NetErrorMarkShown();
+                GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
                 return DWCRAP_RESULT_FAILED;
             case DWC_ETYPE_DISCONNECT:
-                GFL_NetErrMarkShown();
+                GFL_NetErrorMarkShown();
                 return DWCRAP_RESULT_FAILED;
             case DWC_ETYPE_FATAL:
-                GFL_NetErrShowWifi(WifiError_Text_NintendoWiFiConnection_3);
+                GFL_NetErrorShowWifi(WifiError_Text_NintendoWiFiConnection_3);
                 return DWCRAP_RESULT_NET_ERROR;
             }
         }
@@ -237,15 +237,15 @@ int DWCRapCommon_CheckError(u32 hasSession, u32 keepError) {
         type = error->type;
         if (type == 0x3f0 || type == 0x3f1) {
             if (keepError != 0) {
-                GFL_NetErrRecord();
+                GFL_NetErrorRecord();
                 DWCRapCommon_ShutdownLibrary();
                 NetState_WifiDisconnect(TRUE);
-                GFL_NetErrShowScreen();
-                GFL_NetErrClear();
+                GFL_NetErrorShowScreen();
+                GFL_NetErrorClear();
                 return DWCRAP_RESULT_TIMEOUT;
             }
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             NetState_WifiDisconnect(TRUE);
             return DWCRAP_RESULT_OK;
@@ -253,17 +253,17 @@ int DWCRapCommon_CheckError(u32 hasSession, u32 keepError) {
         if (type == 0x3f2 || type == 0x3f3 || type == 0x3f4 || type == 0x3f6) {
             if (hasSession == 0) {
                 DWCRapCommon_ShutdownLibrary();
-                GFL_NetErrShowScreen();
-                GFL_NetErrClear();
+                GFL_NetErrorShowScreen();
+                GFL_NetErrorClear();
                 return DWCRAP_RESULT_DISCONNECTED;
             }
-            GFL_NetErrMarkShown();
-            GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
+            GFL_NetErrorMarkShown();
+            GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
             return DWCRAP_RESULT_FAILED;
         }
         if (type == 0x3ee || type == 0x3f7 || type == 0x3f5) {
-            GFL_NetErrMarkShown();
-            GFL_NetErrRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
+            GFL_NetErrorMarkShown();
+            GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
             return DWCRAP_RESULT_FAILED;
         }
     }

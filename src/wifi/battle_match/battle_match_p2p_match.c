@@ -1033,7 +1033,7 @@ static void WifiP2PMatch_SetFriendNameWord(WIFIP2PMATCH_WORK *work, int friendIn
 // Frees a window and its frame. Returns NULL, for the window's pointer
 static BmpWindow *WifiP2PMatch_FreeWindow(BmpWindow *window) {
     if (window != NULL) {
-        BmpWindow_ClearFrame(window, WINFRAME_TRANSFER_NOW);
+        BmpWindow_ClearFrame(window, WINDOW_FRAME_TRANSFER_NOW);
         BmpWindow_Free(window);
     }
     return NULL;
@@ -1099,7 +1099,7 @@ static void WifiP2PMatch_PrintMessageCore(WIFIP2PMATCH_WORK *work, u32 messageId
     }
     GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, work->expStringBuf);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0xff);
-    BmpWindow_DrawFrame(work->messageWindow, WINFRAME_TRANSFER_VBLANK, work->talkFrameChars, 14);
+    BmpWindow_DrawFrame(work->messageWindow, WINDOW_FRAME_TRANSFER_VBLANK, work->talkFrameChars, 14);
     if (!stream) {
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->messageWindow), 0, 0, work->talkString, work->font);
     } else {
@@ -1135,7 +1135,7 @@ static void WifiP2PMatch_PrintSystemMessage(WIFIP2PMATCH_WORK *work, u32 message
     GFL_BitmapFill(BmpWindow_GetBitmap(work->systemMessageWindow), 0xff);
     BmpWindow_ClearScreen(work->systemMessageWindow);
     BmpWindow_FlushMap(work->systemMessageWindow);
-    BmpWindow_DrawFrame(work->systemMessageWindow, WINFRAME_TRANSFER_VBLANK, work->talkFrameChars, 14);
+    BmpWindow_DrawFrame(work->systemMessageWindow, WINDOW_FRAME_TRANSFER_VBLANK, work->talkFrameChars, 14);
     GFL_MessageDataLoadStringBuffer(work->systemMessageData, messageId, work->expStringBuf);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, work->expStringBuf);
     GFL_TextRndResetColorIndexLUT();
@@ -1184,7 +1184,7 @@ static void WifiP2PMatch_OpenListMenu(WIFIP2PMATCH_WORK *work, BmpMenuListHeader
     }
     work->listWindow = BmpWindow_CreateDynamic(2, 31 - width, y, width, count * 2, 15, 1);
     BmpWindow_FlushMap(work->listWindow);
-    BmpWindow_DrawFrame(work->listWindow, WINFRAME_TRANSFER_NONE, work->listFrameChars, 14);
+    BmpWindow_DrawFrame(work->listWindow, WINDOW_FRAME_TRANSFER_NONE, work->listFrameChars, 14);
     PrintWindow_Init(&work->listPrintWindow, work->listWindow);
     header->options = work->menuOptions;
     header->queue = work->listPrintQueue;
@@ -1232,7 +1232,7 @@ static void WifiP2PMatch_OpenFriendMenu(WIFIP2PMATCH_WORK *work) {
         }
     }
     work->listWindow = BmpWindow_CreateDynamic(2, 16, (3 - count) * 2 + 11, 15, count * 2, 15, 1);
-    BmpWindow_DrawFrame(work->listWindow, WINFRAME_TRANSFER_NONE, work->talkFrameChars, 14);
+    BmpWindow_DrawFrame(work->listWindow, WINDOW_FRAME_TRANSFER_NONE, work->talkFrameChars, 14);
     PrintWindow_Init(&work->listPrintWindow, work->listWindow);
     header.options = work->menuOptions;
     header.queue = work->listPrintQueue;
@@ -1652,7 +1652,7 @@ static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *work, PokemonParty *
     if (work->subWindow == NULL) {
         work->subWindow = BmpWindow_CreateDynamic(2, 1, 5, 30, 6, 15, 1);
     }
-    BmpWindow_DrawFrame(work->subWindow, WINFRAME_TRANSFER_NONE, work->talkFrameChars, 14);
+    BmpWindow_DrawFrame(work->subWindow, WINDOW_FRAME_TRANSFER_NONE, work->talkFrameChars, 14);
     levelString = GFL_StringBufCreate(64, WIFIP2PMATCH_HEAP);
     string = GFL_StringBufCreate(64, WIFIP2PMATCH_HEAP);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->subWindow), 0xff);
@@ -1707,7 +1707,7 @@ static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *work, PokemonParty *
 static void WifiP2PMatch_FreePartyWindow(WIFIP2PMATCH_WORK *work) {
     if (work->subWindow != NULL) {
         BmpWindow_ClearScreen(work->subWindow);
-        BmpWindow_ClearFrame(work->subWindow, WINFRAME_TRANSFER_VBLANK);
+        BmpWindow_ClearFrame(work->subWindow, WINDOW_FRAME_TRANSFER_VBLANK);
         BmpWindow_Free(work->subWindow);
         work->subWindow = NULL;
     }
@@ -1834,7 +1834,7 @@ static void WifiP2PMatch_DrawRulesWindow(WIFIP2PMATCH_WORK *work, u32 failBits, 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->systemMessageWindow), 0xff);
     BmpWindow_ClearScreen(work->systemMessageWindow);
     BmpWindow_FlushMap(work->systemMessageWindow);
-    BmpWindow_DrawFrame(work->systemMessageWindow, WINFRAME_TRANSFER_VBLANK, work->talkFrameChars, 14);
+    BmpWindow_DrawFrame(work->systemMessageWindow, WINDOW_FRAME_TRANSFER_VBLANK, work->talkFrameChars, 14);
     GFL_TextRndResetColorIndexLUT();
     work->regulationPrintMessage =
         PokemonRegulation_CreatePrintMessage(work->regulation, work->wordSet, WIFIP2PMATCH_HEAP, shooter);
@@ -7172,7 +7172,7 @@ static BOOL WifiP2PMatch_ProcMain(GameProc *proc, u32 *state, void *param, void 
             return TRUE;
         }
     }
-    if (!GFL_NetErrCheck()) {
+    if (!GFL_NetErrorCheck()) {
         func = sWifiP2PMatchSequenceFuncs[work->seq];
         if (func != NULL) {
             *state = func(work, *state);

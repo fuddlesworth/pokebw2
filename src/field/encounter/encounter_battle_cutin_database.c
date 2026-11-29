@@ -2,7 +2,7 @@
 #include "field/encounter/encounter_battle_cutin_database.h"
 
 // clang-format off
-const BattleCutinParam BATTLE_CUTIN_DB[] = {
+const BattleCutinParam BATTLE_CUTIN_DATABASE[] = {
     { 0xd, 0xe, 0x7fff, 0x5294 },
     { 0xe, 0x1, 0x7fff, 0x5294 },
     { 0xf, 0x2, 0x7fff, 0x5294 },
@@ -34,6 +34,6 @@ const BattleCutinParam BATTLE_CUTIN_DB[] = {
 
 // clang-format on
 
-const BattleCutinParam *BattleCutinDB_GetParam(u32 index) {
-    return &BATTLE_CUTIN_DB[index];
+const BattleCutinParam *BattleCutinDatabase_GetParam(u32 index) {
+    return &BATTLE_CUTIN_DATABASE[index];
 }

@@ -374,7 +374,7 @@ BOOL MusicalComm_Exit(u32 *seq, void *param, void *work_) {
         if (MusicalComm_IsTimingReached(work, MUSICAL_COMM_TIMING_START) == TRUE) {
             *seq = MUSICAL_COMM_EXIT_LEAVE;
         }
-        if (GFL_NetGetNegotiatedCount() <= 1 || GFL_NetErrCheck()) {
+        if (GFL_NetGetNegotiatedCount() <= 1 || GFL_NetErrorCheck()) {
             *seq = MUSICAL_COMM_EXIT_ERROR;
         }
         break;
@@ -391,12 +391,12 @@ BOOL MusicalComm_Exit(u32 *seq, void *param, void *work_) {
             GFL_NetExit(NULL);
             return TRUE;
         }
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             *seq = MUSICAL_COMM_EXIT_ERROR;
         }
         break;
     case MUSICAL_COMM_EXIT_ERROR:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             GSYS_SetNetErrorPending(work->gsys, 1);
         }
         GFL_NetExit(NULL);
@@ -542,7 +542,7 @@ static void MusicalComm_Main(MusicalCommFunctionWork *work) {
     u8 count;
     u8 i;
 
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         work->error = TRUE;
         if (!GFL_NetIsEnded()) {
             GFL_NetExit(NULL);

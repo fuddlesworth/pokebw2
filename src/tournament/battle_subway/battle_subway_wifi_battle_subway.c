@@ -495,7 +495,7 @@ static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *
     WifiBSubwayWork *work = data;
 
     if (WifiBSubway_CanCheckError(work, *state)) {
-        if (WifiBSubwayError_Check(&work->error) || GFL_NetErrCheck()) {
+        if (WifiBSubwayError_Check(&work->error) || GFL_NetErrorCheck()) {
             *state = STATE_ERROR;
         }
     }
@@ -593,7 +593,7 @@ static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *
         }
         break;
     case STATE_LOGOUT:
-        if (!GFL_NetErrShow(FALSE)) {
+        if (!GFL_NetErrorShow(FALSE)) {
             WifiBSubway_CallLogout(work);
         }
         (*state)++;
@@ -1014,13 +1014,13 @@ static BOOL WifiBSubwayError_WaitDpw(WifiBSubwayError *error, s32 *result) {
             error->dpwResult = dpwResult;
             break;
         case DPW_BT_RESULT_ERROR:
-            GFL_NetErrShow(TRUE);
+            GFL_NetErrorShow(TRUE);
             break;
         default:
             if (dpwResult >= 0) {
                 *result = dpwResult;
             } else {
-                GFL_NetErrShow(TRUE);
+                GFL_NetErrorShow(TRUE);
             }
             break;
         }
@@ -1116,7 +1116,7 @@ static BOOL WifiBSubwayError_ShowHttpError(const WifiBSubwayError *error) {
             message = 0x43;
             break;
         }
-        GFL_NetErrRecordWifi(message);
+        GFL_NetErrorRecordWifi(message);
         return TRUE;
     }
     return FALSE;
@@ -1615,7 +1615,7 @@ static BOOL WifiBSubway_PrintError(WifiBSubwayWork *work) {
     if (DWCRapCommon_CheckError(TRUE, FALSE)) {
         return FALSE;
     }
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         NetState_GetErrorInfo();
         return FALSE;
     }

@@ -172,7 +172,7 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *dat
         if (work->pokemonList.timerEnabled == TRUE && work->pokemonList.timeLeft == 0) {
             work->status.forceExit = TRUE;
         }
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             work->status.forceExit = TRUE;
         }
         if (!GFL_ProcManagerUpdate(work->procManager)) {

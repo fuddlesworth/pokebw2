@@ -88,7 +88,7 @@ typedef struct {
     u16 lines[4][0x4a];
     u8 classIndex;
     u8 messageSets[6];
-    u8 padding3DB;
+    u8 padding3Database;
     // WorldTournamentEntrant's aiBits
     u16 aiBits;
     // Tail padding to the struct's 0x3e0 size; no code reads or writes it

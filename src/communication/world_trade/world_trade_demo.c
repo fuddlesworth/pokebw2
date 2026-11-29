@@ -36,16 +36,16 @@ int WorldTrade_Demo_Init(WorldTradeWork *work, int seq) {
 
     WorldTrade_ExitGraphics(work);
     work->subProcParam =
-        GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(PokemonTradeGtsParam), FALSE, "worldtrade_demo.c", 94);
+        GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(PokemonTradeGtsParam), FALSE, "worldtrade_demo.c", 94);
     MI_CpuFill8(work->subProcParam, 0, sizeof(PokemonTradeGtsParam));
     param = work->subProcParam;
-    work->sentPokemon = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
+    work->sentPokemon = WorldTrade_AllocPartyPkm(HEAPID_WORLD_TRADE);
     param->gameData = GSYS_GetGameData(work->param->gsys);
     param->myStatus = work->param->mystatus;
 
     switch (work->subProcessMode) {
     case WT_MODE_UPLOAD:
-        param->recvPkm = param->sendPkm = WorldTradeData_GetPkmPtr(work->param->worldtrade_data);
+        param->recvPkm = param->sendPkm = WorldTradeData_GetPkmPtr(work->param->worldTrade_data);
         param->partnerStatus = work->partnerStatus = WorldTrade_MakePartnerStatus(&work->uploadPokemonData);
         procs = &POKEMON_TRADE_GTS_DEPOSIT_PROC_FUNCTIONS;
         break;
@@ -53,7 +53,7 @@ int WorldTrade_Demo_Init(WorldTradeWork *work, int seq) {
         if (work->uploadPokemonData.isTrade) {
             param->recvPkm = (PartyPkm *)work->uploadPokemonData.postData;
         } else {
-            param->recvPkm = WorldTradeData_GetPkmPtr(work->param->worldtrade_data);
+            param->recvPkm = WorldTradeData_GetPkmPtr(work->param->worldTrade_data);
         }
         param->sendPkm = param->recvPkm;
         param->partnerStatus = work->partnerStatus = WorldTrade_MakePartnerStatus(&work->uploadPokemonData);
@@ -61,8 +61,8 @@ int WorldTrade_Demo_Init(WorldTradeWork *work, int seq) {
         break;
     case WT_MODE_DOWNLOAD_EX:
         param->recvPkm = work->uploadPokemonData.isTrade ? (PartyPkm *)work->uploadPokemonData.postData
-                                                         : WorldTradeData_GetPkmPtr(work->param->worldtrade_data);
-        WorldTradeData_GetPkm(work->param->worldtrade_data, work->sentPokemon);
+                                                         : WorldTradeData_GetPkmPtr(work->param->worldTrade_data);
+        WorldTradeData_GetPkm(work->param->worldTrade_data, work->sentPokemon);
         param->sendPkm = work->sentPokemon;
         param->partnerStatus = work->partnerStatus = WorldTrade_MakePartnerStatus(&work->uploadPokemonData);
         procs = &POKEMON_TRADE_GTS_TRADE_PROC_FUNCTIONS;
@@ -102,20 +102,20 @@ int WorldTrade_Demo_Main(WorldTradeWork *work, int seq) {
 
             pkm = Demo_GetTradePokemon(work, work->subProcessMode);
             PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
-            species =
-                CheckEvolveSpecies(NULL, pkm, 1, (u32)work->sentPokemon,
-                                   GameData_GetSeason(GSYS_GetGameData(work->param->gsys)), &method, HEAPID_WORLDTRADE);
+            species = CheckEvolveSpecies(NULL, pkm, 1, (u32)work->sentPokemon,
+                                         GameData_GetSeason(GSYS_GetGameData(work->param->gsys)), &method,
+                                         HEAPID_WORLD_TRADE);
             if (species != 0) {
                 if (work->subProcParam != NULL) {
                     GFL_HeapFree(work->subProcParam);
                     work->subProcParam = NULL;
                 }
                 work->subProcParam =
-                    GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(EvolutionDemoParam), FALSE, "worldtrade_demo.c", 235);
+                    GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(EvolutionDemoParam), FALSE, "worldtrade_demo.c", 235);
                 MI_CpuFill8(work->subProcParam, 0, sizeof(EvolutionDemoParam));
                 evolution = work->subProcParam;
                 evolution->gameData = GSYS_GetGameData(work->param->gsys);
-                evolution->party = PokemonParty_Create(HEAPID_WORLDTRADE);
+                evolution->party = PokemonParty_Create(HEAPID_WORLD_TRADE);
                 PokemonParty_AddPkm(evolution->party, pkm);
                 evolution->species = species;
                 evolution->partyIndex = 0;
@@ -127,7 +127,7 @@ int WorldTrade_Demo_Main(WorldTradeWork *work, int seq) {
                               work->subProcParam);
                 work->subprocessSequence = DEMO_WAIT_EVOLUTION;
             } else {
-                WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+                WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
                 ret = WT_SEQUENCE_FADEOUT;
             }
         } else if (work->subProcessMode == WT_MODE_DOWNLOAD || work->subProcessMode == WT_MODE_DOWNLOAD_EX) {
@@ -137,8 +137,8 @@ int WorldTrade_Demo_Main(WorldTradeWork *work, int seq) {
             u32 method;
 
             pkm = Demo_GetTradePokemon(work, work->subProcessMode);
-            sent = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
-            WorldTradeData_GetPkm(work->param->worldtrade_data, sent);
+            sent = WorldTrade_AllocPartyPkm(HEAPID_WORLD_TRADE);
+            WorldTradeData_GetPkm(work->param->worldTrade_data, sent);
             if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL) !=
                     PokemonParty_GetParam(sent, PKM_PARAM_SPECIES, NULL) ||
                 PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL) != PokemonParty_GetParam(sent, PKM_PARAM_PID, NULL)) {
@@ -148,19 +148,19 @@ int WorldTrade_Demo_Main(WorldTradeWork *work, int seq) {
                     work->checkEvolution = FALSE;
                     species = CheckEvolveSpecies(NULL, pkm, 1, (u32)sent,
                                                  GameData_GetSeason(GSYS_GetGameData(work->param->gsys)), &method,
-                                                 HEAPID_WORLDTRADE);
+                                                 HEAPID_WORLD_TRADE);
                 }
                 if (species != 0) {
                     if (work->subProcParam != NULL) {
                         GFL_HeapFree(work->subProcParam);
                         work->subProcParam = NULL;
                     }
-                    work->subProcParam = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(EvolutionDemoParam), FALSE,
+                    work->subProcParam = GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(EvolutionDemoParam), FALSE,
                                                           "worldtrade_demo.c", 304);
                     MI_CpuFill8(work->subProcParam, 0, sizeof(EvolutionDemoParam));
                     evolution = work->subProcParam;
                     evolution->gameData = GSYS_GetGameData(work->param->gsys);
-                    evolution->party = PokemonParty_Create(HEAPID_WORLDTRADE);
+                    evolution->party = PokemonParty_Create(HEAPID_WORLD_TRADE);
                     PokemonParty_AddPkm(evolution->party, pkm);
                     evolution->species = species;
                     evolution->partyIndex = 0;
@@ -172,16 +172,16 @@ int WorldTrade_Demo_Main(WorldTradeWork *work, int seq) {
                                   work->subProcParam);
                     work->subprocessSequence = DEMO_WAIT_EVOLUTION;
                 } else {
-                    WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+                    WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
                     ret = WT_SEQUENCE_FADEOUT;
                 }
             } else {
-                WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+                WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
                 ret = WT_SEQUENCE_FADEOUT;
             }
             GFL_HeapFree(sent);
         } else {
-            WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+            WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
             ret = WT_SEQUENCE_FADEOUT;
         }
         break;
@@ -203,7 +203,7 @@ int WorldTrade_Demo_Main(WorldTradeWork *work, int seq) {
         Demo_StoreTradedPokemon(work);
         GX_SetVisibleWnd(GX_WNDMASK_NONE);
         GFL_OvlLoad(OVERLAY_APP_UI);
-        WorldTrade_SubProcessChange(work, WORLDTRADE_UPLOAD, WT_MODE_POKEMON_EVO_SAVE);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_UPLOAD, WT_MODE_POKEMON_EVO_SAVE);
         ret = WT_SEQUENCE_FADEOUT;
         break;
     }
@@ -228,7 +228,7 @@ int WorldTrade_Demo_End(WorldTradeWork *work, int seq) {
 }
 
 PlayerInfo *WorldTrade_MakePartnerStatus(Dpw_Tr_Data *dtd) {
-    PlayerInfo *info = PlayerInfo_Create(HEAPID_WORLDTRADE);
+    PlayerInfo *info = PlayerInfo_Create(HEAPID_WORLD_TRADE);
 
     PlayerInfo_Init(info);
     copyTrainerName(info, dtd->name);

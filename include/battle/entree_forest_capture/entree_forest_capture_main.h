@@ -9,12 +9,12 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-typedef struct PdcMain PdcMain;
+typedef struct EntreeForestCaptureMain EntreeForestCaptureMain;
 
 // Overlay 172
-PdcMain *PdcMain_Create(PdcWork *pdc, HeapID heapId);
+EntreeForestCaptureMain *EntreeForestCaptureMain_Create(EntreeForestCaptureWork *entreeForestCapture, HeapID heapId);
 // Runs a frame: 0 while it goes on, then nonzero (1 once the Pokémon is caught, 2 when the player leaves)
-u32 PdcMain_Update(PdcMain *work);
-void PdcMain_Free(PdcMain *work);
+u32 EntreeForestCaptureMain_Update(EntreeForestCaptureMain *work);
+void EntreeForestCaptureMain_Free(EntreeForestCaptureMain *work);
 
 #endif // POKEBW2_BATTLE_ENTREE_FOREST_CAPTURE_ENTREE_FOREST_CAPTURE_MAIN_H

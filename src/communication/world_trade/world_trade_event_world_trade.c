@@ -55,7 +55,7 @@ GameEvent *EventWorldTrade_Create(GameSystem *gsys, Field *field, u32 unused) {
     work->gsys = gsys;
     work->field = field;
     work->param.savedata = GameData_GetSaveControl(gameData);
-    work->param.worldtrade_data = SaveControl_GetWorldTradeData(work->param.savedata);
+    work->param.worldTrade_data = SaveControl_GetWorldTradeData(work->param.savedata);
     work->param.systemdata = getSaveAdventureDataBlk(work->param.savedata);
     work->param.myparty = SaveControl_GetPokemonPartySave(work->param.savedata);
     work->param.mybox = GameData_GetBoxSaveAccessor(gameData);
@@ -98,7 +98,7 @@ GameEventReturnCode EventWorldTrade_Callback(GameEvent *event, u32 *state, void 
         *state = STEP_START_PROC;
         break;
     case STEP_START_PROC:
-        GSYS_QueueProc(work->gsys, OVERLAY_WORLDTRADE, &WORLDTRADE_PROC_FUNCTIONS, &work->param);
+        GSYS_QueueProc(work->gsys, OVERLAY_WORLD_TRADE, &WORLD_TRADE_PROC_FUNCTIONS, &work->param);
         *state = STEP_WAIT_PROC;
         break;
     case STEP_WAIT_PROC:

@@ -54,7 +54,7 @@ enum {
     RETIRE_CHOICE_NUMBER = 1,
 };
 
-struct InfDungeonRetire {
+struct InfinityDungeonRetire {
     HeapID heapId; // never set, so 0
     GameSystem *gsys;
     GameCommSystem *comm;
@@ -79,21 +79,21 @@ typedef struct {
 
 #define RETIRE_SUBSCREEN_MENU 0xc
 
-static GameEventReturnCode InfDungeonRetire_EventMain(GameEvent *event, u32 *state, void *data);
-static void InfDungeonRetire_Init(InfDungeonRetire *work, HeapID heapId);
-static void InfDungeonRetire_InitBGs(InfDungeonRetire *work, HeapID heapId);
-static void InfDungeonRetire_InitWindow(InfDungeonRetire *work, HeapID heapId);
-static void InfDungeonRetire_InitMenuResource(InfDungeonRetire *work, HeapID heapId);
-static void InfDungeonRetire_PrintMessage(InfDungeonRetire *work, BmpWindow *window, u32 messageId);
-static void InfDungeonRetire_CreateMenu(InfDungeonRetire *work, u32 heapId);
-static void InfDungeonRetire_UpdateMenu(InfDungeonRetire *work);
-static u32 InfDungeonRetire_GetCursorPosition(InfDungeonRetire *work);
-static BOOL InfDungeonRetire_IsFlashFinished(InfDungeonRetire *work);
-static void InfDungeonRetire_Exit(InfDungeonRetire *work);
-static void InfDungeonRetire_FreeWindow(InfDungeonRetire *work);
-static void InfDungeonRetire_FreeMenu(InfDungeonRetire *work);
-static void InfDungeonRetire_FreeMenuResource(InfDungeonRetire *work);
-static void InfDungeonRetire_FreeBGs(InfDungeonRetire *work);
+static GameEventReturnCode InfinityDungeonRetire_EventMain(GameEvent *event, u32 *state, void *data);
+static void InfinityDungeonRetire_Init(InfinityDungeonRetire *work, HeapID heapId);
+static void InfinityDungeonRetire_InitBGs(InfinityDungeonRetire *work, HeapID heapId);
+static void InfinityDungeonRetire_InitWindow(InfinityDungeonRetire *work, HeapID heapId);
+static void InfinityDungeonRetire_InitMenuResource(InfinityDungeonRetire *work, HeapID heapId);
+static void InfinityDungeonRetire_PrintMessage(InfinityDungeonRetire *work, BmpWindow *window, u32 messageId);
+static void InfinityDungeonRetire_CreateMenu(InfinityDungeonRetire *work, u32 heapId);
+static void InfinityDungeonRetire_UpdateMenu(InfinityDungeonRetire *work);
+static u32 InfinityDungeonRetire_GetCursorPosition(InfinityDungeonRetire *work);
+static BOOL InfinityDungeonRetire_IsFlashFinished(InfinityDungeonRetire *work);
+static void InfinityDungeonRetire_Exit(InfinityDungeonRetire *work);
+static void InfinityDungeonRetire_FreeWindow(InfinityDungeonRetire *work);
+static void InfinityDungeonRetire_FreeMenu(InfinityDungeonRetire *work);
+static void InfinityDungeonRetire_FreeMenuResource(InfinityDungeonRetire *work);
+static void InfinityDungeonRetire_FreeBGs(InfinityDungeonRetire *work);
 
 static AppTaskMenuItem sMenuItems[2] = {
     { NULL, 0x39e3, 0 },
@@ -102,8 +102,8 @@ static AppTaskMenuItem sMenuItems[2] = {
 
 static AppTaskMenuInit sMenuInit = { 0, 2, sMenuItems, APP_TASKMENU_POSITION_TOP_LEFT, 23, 9, 0, 0 };
 
-GameEvent *InfDungeonRetire_CreateEvent(GameSystem *gsys, Field *field, u32 screenId, u32 *result) {
-    GameEvent *event = GameEvent_Create(gsys, NULL, InfDungeonRetire_EventMain, sizeof(RetireEvent));
+GameEvent *InfinityDungeonRetire_CreateEvent(GameSystem *gsys, Field *field, u32 screenId, u32 *result) {
+    GameEvent *event = GameEvent_Create(gsys, NULL, InfinityDungeonRetire_EventMain, sizeof(RetireEvent));
     RetireEvent *retire = GameEvent_GetData(event);
 
     MI_CpuFill8(retire, 0, sizeof(RetireEvent));
@@ -113,7 +113,7 @@ GameEvent *InfDungeonRetire_CreateEvent(GameSystem *gsys, Field *field, u32 scre
     return event;
 }
 
-static GameEventReturnCode InfDungeonRetire_EventMain(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode InfinityDungeonRetire_EventMain(GameEvent *event, u32 *state, void *data) {
     RetireEvent *retire = data;
     u32 returnScreen;
     u32 result;
@@ -153,22 +153,23 @@ static GameEventReturnCode InfDungeonRetire_EventMain(GameEvent *event, u32 *sta
     return GAMEEVENT_CONTINUE;
 }
 
-InfDungeonRetire *InfDungeonRetire_Create(FieldSubscreen *subscreen, GameSystem *gsys, HeapID heapId) {
-    InfDungeonRetire *work = GFL_HeapAllocate(heapId, sizeof(InfDungeonRetire), TRUE, "inf_dungeon_retire.c", 202);
+InfinityDungeonRetire *InfinityDungeonRetire_Create(FieldSubscreen *subscreen, GameSystem *gsys, HeapID heapId) {
+    InfinityDungeonRetire *work =
+        GFL_HeapAllocate(heapId, sizeof(InfinityDungeonRetire), TRUE, "inf_dungeon_retire.c", 202);
 
     work->gsys = gsys;
     work->comm = GSYS_GetGameCommSystem(gsys);
     work->subscreen = subscreen;
-    InfDungeonRetire_Init(work, heapId);
-    InfDungeonRetire_Update(work);
+    InfinityDungeonRetire_Init(work, heapId);
+    InfinityDungeonRetire_Update(work);
     return work;
 }
 
-void InfDungeonRetire_Update(InfDungeonRetire *work) {
+void InfinityDungeonRetire_Update(InfinityDungeonRetire *work) {
     switch (work->state) {
     case RETIRE_MENU_SETUP:
-        InfDungeonRetire_PrintMessage(work, work->window, 0);
-        InfDungeonRetire_CreateMenu(work, work->heapId);
+        InfinityDungeonRetire_PrintMessage(work, work->window, 0);
+        InfinityDungeonRetire_CreateMenu(work, work->heapId);
         work->state++;
         break;
     case RETIRE_MENU_WAIT_WIPE:
@@ -177,43 +178,43 @@ void InfDungeonRetire_Update(InfDungeonRetire *work) {
         }
         break;
     case RETIRE_MENU_WAIT_SELECTION:
-        if (InfDungeonRetire_IsFlashFinished(work)) {
+        if (InfinityDungeonRetire_IsFlashFinished(work)) {
             work->state++;
         }
         break;
     case RETIRE_MENU_RETURN:
-        if (InfDungeonRetire_GetCursorPosition(work) == RETIRE_CHOICE_YES) {
+        if (InfinityDungeonRetire_GetCursorPosition(work) == RETIRE_CHOICE_YES) {
             FieldSubscreen_ResumeField(work->subscreen, work->heapId);
             FieldSubscreen_SaveReturnSubscreen(work->subscreen, RETIRE_SUBSCREEN_RETURN);
         } else {
             FieldSubscreen_SaveReturnSubscreen(work->subscreen, RETIRE_SUBSCREEN_CANCEL);
         }
-        InfDungeonRetire_FreeMenu(work);
+        InfinityDungeonRetire_FreeMenu(work);
         break;
     }
-    InfDungeonRetire_UpdateMenu(work);
+    InfinityDungeonRetire_UpdateMenu(work);
     PrintQueue_Main(work->printQueue);
 }
 
-void InfDungeonRetire_Free(InfDungeonRetire *work) {
-    InfDungeonRetire_Exit(work);
+void InfinityDungeonRetire_Free(InfinityDungeonRetire *work) {
+    InfinityDungeonRetire_Exit(work);
     GFL_HeapFree(work);
 }
 
-static void InfDungeonRetire_Init(InfDungeonRetire *work, HeapID heapId) {
+static void InfinityDungeonRetire_Init(InfinityDungeonRetire *work, HeapID heapId) {
     work->font = GFL_FontCreate(0x17, 0, 0, FALSE, heapId);
     GFL_TextRndResetColorIndexLUT();
     work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_INFINITY_DUNGEON_RETIRE, heapId);
     work->printQueue = PrintQueue_CreateDefault(heapId);
-    InfDungeonRetire_InitBGs(work, heapId);
-    InfDungeonRetire_InitMenuResource(work, heapId);
-    InfDungeonRetire_InitWindow(work, heapId);
+    InfinityDungeonRetire_InitBGs(work, heapId);
+    InfinityDungeonRetire_InitMenuResource(work, heapId);
+    InfinityDungeonRetire_InitWindow(work, heapId);
     GFL_NetSetIconScreen(FALSE, heapId);
     FieldSubscreen_LoadBackdrop(work->subscreen, heapId);
 }
 
-static void InfDungeonRetire_InitBGs(InfDungeonRetire *work, HeapID heapId) {
+static void InfinityDungeonRetire_InitBGs(InfinityDungeonRetire *work, HeapID heapId) {
     int bg;
     ArcTool *arc;
     u32 gender;
@@ -288,7 +289,7 @@ static void InfDungeonRetire_InitBGs(InfDungeonRetire *work, HeapID heapId) {
     GFL_ArcToolFree(arc);
 }
 
-static void InfDungeonRetire_InitWindow(InfDungeonRetire *work, HeapID heapId) {
+static void InfinityDungeonRetire_InitWindow(InfinityDungeonRetire *work, HeapID heapId) {
     GFL_BGSystemLoadNCLRDefault(0x17, 5, 4, 0x20, 0x20, heapId);
     work->cursorImage = LoadCursorImageEndOfHeap(5, 2, 0, heapId);
     work->window = BmpWindow_CreateDynamic(5, 1, 1, 30, 7, 1, 1);
@@ -297,11 +298,11 @@ static void InfDungeonRetire_InitWindow(InfDungeonRetire *work, HeapID heapId) {
     BmpWindow_FlushMap(work->window);
 }
 
-static void InfDungeonRetire_InitMenuResource(InfDungeonRetire *work, HeapID heapId) {
+static void InfinityDungeonRetire_InitMenuResource(InfinityDungeonRetire *work, HeapID heapId) {
     work->menuResource = AppTaskMenuResource_Create(4, 3, work->font, work->printQueue, heapId);
 }
 
-static void InfDungeonRetire_PrintMessage(InfDungeonRetire *work, BmpWindow *window, u32 messageId) {
+static void InfinityDungeonRetire_PrintMessage(InfinityDungeonRetire *work, BmpWindow *window, u32 messageId) {
     StringBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, str, work->font);
@@ -310,7 +311,7 @@ static void InfDungeonRetire_PrintMessage(InfDungeonRetire *work, BmpWindow *win
     GFL_StringBufFree(str);
 }
 
-static void InfDungeonRetire_CreateMenu(InfDungeonRetire *work, u32 heapId) {
+static void InfinityDungeonRetire_CreateMenu(InfinityDungeonRetire *work, u32 heapId) {
     sMenuInit.heapId = heapId;
     sMenuItems[RETIRE_CHOICE_YES].str = GFL_MessageDataLoadStringBufferNew(work->messageData, 1);
     sMenuItems[RETIRE_CHOICE_NUMBER].str = GFL_MessageDataLoadStringBufferNew(work->messageData, 2);
@@ -320,50 +321,50 @@ static void InfDungeonRetire_CreateMenu(InfDungeonRetire *work, u32 heapId) {
     GFL_StringBufFree(sMenuItems[RETIRE_CHOICE_NUMBER].str);
 }
 
-static void InfDungeonRetire_UpdateMenu(InfDungeonRetire *work) {
+static void InfinityDungeonRetire_UpdateMenu(InfinityDungeonRetire *work) {
     if (work->menu != NULL) {
         AppTaskMenu_Update(work->menu);
     }
 }
 
-static u32 InfDungeonRetire_GetCursorPosition(InfDungeonRetire *work) {
+static u32 InfinityDungeonRetire_GetCursorPosition(InfinityDungeonRetire *work) {
     if (work->menu != NULL) {
         return AppTaskMenu_GetCursorPosition(work->menu);
     }
     return 0;
 }
 
-static BOOL InfDungeonRetire_IsFlashFinished(InfDungeonRetire *work) {
+static BOOL InfinityDungeonRetire_IsFlashFinished(InfinityDungeonRetire *work) {
     return AppTaskMenu_IsFlashFinished(work->menu);
 }
 
-static void InfDungeonRetire_Exit(InfDungeonRetire *work) {
-    InfDungeonRetire_FreeWindow(work);
-    InfDungeonRetire_FreeMenuResource(work);
-    InfDungeonRetire_FreeBGs(work);
+static void InfinityDungeonRetire_Exit(InfinityDungeonRetire *work) {
+    InfinityDungeonRetire_FreeWindow(work);
+    InfinityDungeonRetire_FreeMenuResource(work);
+    InfinityDungeonRetire_FreeBGs(work);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
     GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
 }
 
-static void InfDungeonRetire_FreeWindow(InfDungeonRetire *work) {
+static void InfinityDungeonRetire_FreeWindow(InfinityDungeonRetire *work) {
     BmpWindow_Free(work->window);
     FreeCursorImageEndOfHeap(5, work->cursorImage);
 }
 
-static void InfDungeonRetire_FreeMenu(InfDungeonRetire *work) {
+static void InfinityDungeonRetire_FreeMenu(InfinityDungeonRetire *work) {
     if (work->menu != NULL) {
         AppTaskMenu_Free(work->menu);
         work->menu = NULL;
     }
 }
 
-static void InfDungeonRetire_FreeMenuResource(InfDungeonRetire *work) {
+static void InfinityDungeonRetire_FreeMenuResource(InfinityDungeonRetire *work) {
     AppTaskMenuResource_Free(work->menuResource);
 }
 
-static void InfDungeonRetire_FreeBGs(InfDungeonRetire *work) {
+static void InfinityDungeonRetire_FreeBGs(InfinityDungeonRetire *work) {
     GFL_BGSystemFreeCharMemory(6, (u16)work->charOffset, (u16)(work->charOffset >> 16));
     GFL_BGSystemReleaseBG(6);
     GFL_BGSystemReleaseBG(5);

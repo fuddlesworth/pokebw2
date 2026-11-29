@@ -3023,9 +3023,9 @@ static BOOL PokemonTrade_ProcMain(GameProc *proc, u32 *state, void *param, void 
     MultiCellSpriteSystem_Draw(work->multiCellSpriteSystem);
     PokemonTrade3D_Update3DScene(work);
     GFL_G3DSystemRequestSwapBuffers();
-    if (PokemonTrade_IsNetwork(work) && work->netSave == NULL && GFL_NetErrCheck()) {
+    if (PokemonTrade_IsNetwork(work) && work->netSave == NULL && GFL_NetErrorCheck()) {
         if (work->tradeUnsaved) {
-            GFL_NetErrShowWifi(0x29);
+            GFL_NetErrorShowWifi(0x29);
         }
         if (work->http != NULL) {
             NHttpRap_EndRequest(work->http);
@@ -3037,7 +3037,7 @@ static BOOL PokemonTrade_ProcMain(GameProc *proc, u32 *state, void *param, void 
         if (GFL_NetIsWifi()) {
             DWCRapCommon_CheckError(1, 1);
         } else if (work->type != TRADE_TYPE_UNION) {
-            GFL_NetErrMarkShown();
+            GFL_NetErrorMarkShown();
         }
         work->param->next = 2;
         PokemonTrade_RestoreBGM(work);

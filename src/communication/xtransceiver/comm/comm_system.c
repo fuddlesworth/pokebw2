@@ -1169,8 +1169,8 @@ static BOOL CommXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, v
 static BOOL CommXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
     CommXtransceiverWork *sys = work;
 
-    if (GFL_NetErrCheck() && sys->errorShown == FALSE) {
-        GFL_NetErrMarkShown();
+    if (GFL_NetErrorCheck() && sys->errorShown == FALSE) {
+        GFL_NetErrorMarkShown();
         sys->errorShown = TRUE;
     }
     if (CommXtransceiver_Main(sys) == TRUE) {

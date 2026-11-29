@@ -191,20 +191,20 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
         work->box.trainerData = getTrainerDataBlkAddress(GameData_GetSaveControl(work->box.gameData));
         work->box.sendableSpecies = work->sendableSpecies;
         work->box.isNationalDex = FALSE;
-        work->box.mode = BOX2_MODE_DREAM_WORLD;
-        GSYS_QueueProcAsEvent(event, OVERLAY_BOX2, &BOX2_PROC_FUNCTIONS, &work->box);
+        work->box.mode = BOX_MODE_DREAM_WORLD;
+        GSYS_QueueProcAsEvent(event, OVERLAY_BOX, &BOX_PROC_FUNCTIONS, &work->box);
         (*state)++;
         break;
     case GAME_SYNC_EVENT_HANDLE_POKEMON_SELECTION:
-        if (GFL_NetErrCheck()) {
-            GFL_NetErrMarkShown();
-            GFL_NetErrShow(0);
+        if (GFL_NetErrorCheck()) {
+            GFL_NetErrorMarkShown();
+            GFL_NetErrorShow(0);
             work->login.mode = WIFILOGIN_MODE_RETRY;
             *state = GAME_SYNC_EVENT_OPEN_LOGIN;
         } else {
             work->boxTray = work->box.tray;
             work->boxPosition = work->box.position;
-            if (work->box.tray == BOX2_GET_NONE && work->box.position == BOX2_GET_NONE) {
+            if (work->box.tray == BOX_GET_NONE && work->box.position == BOX_GET_NONE) {
                 *state = GAME_SYNC_EVENT_OPEN_LOGOUT;
             } else {
                 if (work->gameSyncResult == GAME_SYNC_RESULT_NO_POKEMON) {

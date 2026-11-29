@@ -651,7 +651,7 @@ static void EggDemo_UpdateMessage(EggDemoParam *param, EggDemoWork *work) {
 static void EggDemo_ShowWindow(EggDemoParam *param, EggDemoWork *work) {
     BmpWindow *window;
 
-    BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_NOW, CHAR_POSITION(work->frameChars), 2);
+    BmpWindow_DrawFrame(work->window, WINDOW_FRAME_TRANSFER_NOW, CHAR_POSITION(work->frameChars), 2);
     window = work->window;
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);

@@ -1744,8 +1744,8 @@ static BOOL IrcBattleMatch_Main(GameProc *proc, u32 *state, void *param, void *w
     work->scrollY--;
     CellActorSystem_Draw();
     PrintQueue_Main(work->printQueue);
-    if (GFL_NetErrCheck()) {
-        GFL_NetErrMarkShown();
+    if (GFL_NetErrorCheck()) {
+        GFL_NetErrorMarkShown();
         work->param->result = IRCBATTLEMATCH_RESULT_QUIT;
         done = TRUE;
         work->param->netError = TRUE;

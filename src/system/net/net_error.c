@@ -60,28 +60,28 @@ enum {
 // The keys that close the screen
 #define CLOSE_KEYS (PAD_BUTTON_A | PAD_BUTTON_B)
 
-// The messages a Wi-Fi error can have without a table: the largest is NET_ERR_MESSAGE_TABLE_MAX - 1
-#define NET_ERR_MESSAGE_TABLE_MAX 16
+// The messages a Wi-Fi error can have without a table: the largest is NET_ERROR_MESSAGE_TABLE_MAX - 1
+#define NET_ERROR_MESSAGE_TABLE_MAX 16
 
 // The state of the error: none, found, and ready to be shown
 enum {
-    NET_ERR_STATE_NONE,
-    NET_ERR_STATE_FOUND,
-    NET_ERR_STATE_SHOW,
+    NET_ERROR_STATE_NONE,
+    NET_ERROR_STATE_FOUND,
+    NET_ERROR_STATE_SHOW,
 };
 
-// What GFL_NetErrCheck tells the game to do about the error
+// What GFL_NetErrorCheck tells the game to do about the error
 enum {
-    NET_ERR_CHECK_NONE,
-    NET_ERR_CHECK_RETRY,
-    NET_ERR_CHECK_END,
+    NET_ERROR_CHECK_NONE,
+    NET_ERROR_CHECK_RETRY,
+    NET_ERROR_CHECK_END,
 };
 
 // A network type that only the error screen has: an assertion failed
-#define NET_ERR_TYPE_ASSERT 0x60
+#define NET_ERROR_TYPE_ASSERT 0x60
 
 // The first of the types of GFLNetErrorInfo that have a message of their own
-#define NET_ERR_INFO_TYPE_FIRST 0x3ee
+#define NET_ERROR_INFO_TYPE_FIRST 0x3ee
 
 // The buttons and keys that PAD_Read reports, X and Y among them
 #define PAD_ALL_MASK 0x2fff
@@ -164,11 +164,11 @@ typedef struct {
     u32 subEnabledBGs;
     int subVisibleWindow;
     u16 subBackdrop;
-    // Whether the screens stay dark after the error screen, for GFL_NetErrShowScreen
+    // Whether the screens stay dark after the error screen, for GFL_NetErrorShowScreen
     BOOL keepDark;
     GFLNetErrorInfo info;
     u8 stateError;
-    // A GFL_NET_TYPE_*, or NET_ERR_TYPE_ASSERT
+    // A GFL_NET_TYPE_*, or NET_ERROR_TYPE_ASSERT
     u8 netType;
     // Whether message is shown as it is, without the tables
     u8 messageGiven;
@@ -176,7 +176,7 @@ typedef struct {
     int check;
     // The message of a Wi-Fi error, in TEXT_BANK_WIFI_ERROR
     u32 message;
-} GFLNetErrWork;
+} GFLNetErrorWork;
 
 // The files of an error window's graphics
 typedef struct {
@@ -186,16 +186,16 @@ typedef struct {
     u16 plttId;
 } ErrorWindowGraphics;
 
-static void GFL_NetErrWaitVBlank(void);
-static void GFL_NetErrAbortCore(void);
-static BOOL GFL_NetErrShowCore(u32 fatal);
-static void GFL_NetErrDisplayInit(u32 fatal, BOOL disconnecting);
-static void GFL_NetErrRestore(BOOL keepDark);
-static BOOL GFL_NetErrIsReady(void);
+static void GFL_NetErrorWaitVBlank(void);
+static void GFL_NetErrorAbortCore(void);
+static BOOL GFL_NetErrorShowCore(u32 fatal);
+static void GFL_NetErrorDisplayInit(u32 fatal, BOOL disconnecting);
+static void GFL_NetErrorRestore(BOOL keepDark);
+static BOOL GFL_NetErrorIsReady(void);
 static void loadErrorBackground(int window);
-static u32 GFL_NetErrGetWifiMessage(GFLNetErrorInfo *info, u32 message);
-static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting);
-static void GFL_NetErrGameUpdate(void);
+static u32 GFL_NetErrorGetWifiMessage(GFLNetErrorInfo *info, u32 message);
+static void GFL_NetErrorDisplayMessage(u32 fatal, BOOL disconnecting);
+static void GFL_NetErrorGameUpdate(void);
 
 static const ErrorWindowGraphics FATAL_ERROR_G2D_RESIDS[ERROR_WINDOW_COUNT] = {
     { ARCID_ERROR_WINDOW_GRA, ERROR_WINDOW_GRAPHIC_CHAR, ERROR_WINDOW_GRAPHIC_SCRN, ERROR_WINDOW_GRAPHIC_PLTT },
@@ -203,7 +203,7 @@ static const ErrorWindowGraphics FATAL_ERROR_G2D_RESIDS[ERROR_WINDOW_COUNT] = {
 };
 
 // The message of each Wi-Fi error on a DS, and on a DSi, whose messages name the system's own settings
-static const u16 sWifiErrorMessages[NET_ERR_MESSAGE_TABLE_MAX] = {
+static const u16 sWifiErrorMessages[NET_ERROR_MESSAGE_TABLE_MAX] = {
     WifiError_Text_UnableConnectNintendoWi,    WifiError_Text_EitherNintendoWiFi,
     WifiError_Text_NintendoWiFiConnection,     WifiError_Text_NintendoWiFiConnection_2,
     WifiError_Text_AccessPointBusyUnable,      WifiError_Text_NoAccessPointRange,
@@ -214,7 +214,7 @@ static const u16 sWifiErrorMessages[NET_ERR_MESSAGE_TABLE_MAX] = {
     WifiError_Text_CommunicationError,         WifiError_Text_NintendoWiFiConnection_3,
 };
 
-static const u16 sWifiErrorMessagesDSi[NET_ERR_MESSAGE_TABLE_MAX] = {
+static const u16 sWifiErrorMessagesDSi[NET_ERROR_MESSAGE_TABLE_MAX] = {
     WifiError_Text_UnableConnectNintendoWi_6,  WifiError_Text_EitherNintendoWiFi,
     WifiError_Text_NintendoWiFiConnection_6,   WifiError_Text_NintendoWiFiConnection_2,
     WifiError_Text_AccessPointBusyUnable,      WifiError_Text_NoAccessPointRange,
@@ -225,70 +225,70 @@ static const u16 sWifiErrorMessagesDSi[NET_ERR_MESSAGE_TABLE_MAX] = {
     WifiError_Text_CommunicationError,         WifiError_Text_NintendoWiFiConnection_7,
 };
 
-static GFLNetErrWork g_GflNetErr;
+static GFLNetErrorWork g_GflNetError;
 
 void GFL_NetHeapInit(void) {
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_NET, NET_HEAP_SIZE);
-    MI_CpuFill8(&g_GflNetErr, 0, sizeof(GFLNetErrWork));
+    MI_CpuFill8(&g_GflNetError, 0, sizeof(GFLNetErrorWork));
 }
 
-void GFL_NetErrInit(u32 heapId) {
-    GFLNetErrWork *work = &g_GflNetErr;
+void GFL_NetErrorInit(u32 heapId) {
+    GFLNetErrorWork *work = &g_GflNetError;
 
-    MI_CpuFill8(work, 0, sizeof(GFLNetErrWork));
+    MI_CpuFill8(work, 0, sizeof(GFLNetErrorWork));
     work->charBuf = GFL_HeapAllocate(heapId, SAVED_CHAR_SIZE, FALSE, "net_err.c", 188);
     work->screenBuf = GFL_HeapAllocate(heapId, SAVED_SCREEN_SIZE, FALSE, "net_err.c", 189);
     work->plttBuf = GFL_HeapAllocate(heapId, SAVED_PLTT_SIZE, FALSE, "net_err.c", 190);
 }
 
 // Finds the network's error, each frame
-void GFL_NetErrUpdate(void) {
+void GFL_NetErrorUpdate(void) {
     u8 netType;
 
-    if (g_GflNetErr.state == NET_ERR_STATE_NONE && GFL_NetIsInitialized() == TRUE) {
+    if (g_GflNetError.state == NET_ERROR_STATE_NONE && GFL_NetIsInitialized() == TRUE) {
         if (GFL_NetHasError() || NetSystem_HasError() || NetState_GetError()) {
             GFL_NetClearCallbacks();
-            GFL_NetErrRecord();
+            GFL_NetErrorRecord();
             netType = GFL_NetGetInitData()->bNetType;
             if (netType == GFL_NET_TYPE_WIFI || netType == GFL_NET_TYPE_WIFI_LOBBY ||
                 netType == GFL_NET_TYPE_WIFI_GTS) {
                 GFLNetErrorInfo *info = NetState_GetErrorInfo();
 
-                if (info->type == NET_ERR_INFO_TYPE_FIRST + 2 || info->type == NET_ERR_INFO_TYPE_FIRST + 3) {
-                    g_GflNetErr.message = WifiError_Text_ConnectionOtherPersonHas;
-                } else if (info->type == NET_ERR_INFO_TYPE_FIRST + 4 || info->type == NET_ERR_INFO_TYPE_FIRST + 5 ||
-                           info->type == NET_ERR_INFO_TYPE_FIRST + 6 || info->type == NET_ERR_INFO_TYPE_FIRST + 7 ||
-                           info->type == NET_ERR_INFO_TYPE_FIRST + 8) {
-                    g_GflNetErr.message = WifiError_Text_CommunicationError;
+                if (info->type == NET_ERROR_INFO_TYPE_FIRST + 2 || info->type == NET_ERROR_INFO_TYPE_FIRST + 3) {
+                    g_GflNetError.message = WifiError_Text_ConnectionOtherPersonHas;
+                } else if (info->type == NET_ERROR_INFO_TYPE_FIRST + 4 || info->type == NET_ERROR_INFO_TYPE_FIRST + 5 ||
+                           info->type == NET_ERROR_INFO_TYPE_FIRST + 6 || info->type == NET_ERROR_INFO_TYPE_FIRST + 7 ||
+                           info->type == NET_ERROR_INFO_TYPE_FIRST + 8) {
+                    g_GflNetError.message = WifiError_Text_CommunicationError;
                 } else {
-                    g_GflNetErr.message = DWCRap_GetErrorKind(info->code, info->errorType);
+                    g_GflNetError.message = DWCRap_GetErrorKind(info->code, info->errorType);
                 }
             }
         }
     }
 }
 
-BOOL GFL_NetErrShow(u32 fatal) {
-    return GFL_NetErrShowCore(fatal);
+BOOL GFL_NetErrorShow(u32 fatal) {
+    return GFL_NetErrorShowCore(fatal);
 }
 
-void GFL_NetErrShowWifi(u32 message) {
-    g_GflNetErr.message = message;
-    g_GflNetErr.messageGiven = TRUE;
-    g_GflNetErr.netType = GFL_NET_TYPE_WIFI;
-    GFL_NetErrShow(TRUE);
+void GFL_NetErrorShowWifi(u32 message) {
+    g_GflNetError.message = message;
+    g_GflNetError.messageGiven = TRUE;
+    g_GflNetError.netType = GFL_NET_TYPE_WIFI;
+    GFL_NetErrorShow(TRUE);
 }
 
-void GFL_NetErrShowFatal(void) {
-    GFL_NetErrShow(TRUE);
+void GFL_NetErrorShowFatal(void) {
+    GFL_NetErrorShow(TRUE);
 }
 
 // Wire results select errors 13201 through 13209. Apart from service discontinuation, the retained messages do not
 // distinguish the protocol meanings of these values, so their cases stay numbers; ov260's
 // WifiBattleMatchNet_GetHttpResultMessage, the same switch over its own copies, says the same
-u32 GFL_NetErrGetServerMessage(int result) {
+u32 GFL_NetErrorGetServerMessage(int result) {
     switch (result) {
-    case NET_ERR_SERVER_RESULT_OK:
+    case NET_ERROR_SERVER_RESULT_OK:
         GFL_ASSERT(0);
         return 0;
     case 1:
@@ -301,7 +301,7 @@ u32 GFL_NetErrGetServerMessage(int result) {
         return WifiError_Text_CommunicationErrorOccurredPlease_2;
     case 5:
         return WifiError_Text_ErrorOccurredServerPlease_3;
-    case NET_ERR_SERVER_RESULT_SERVICE_DISCONTINUED:
+    case NET_ERROR_SERVER_RESULT_SERVICE_DISCONTINUED:
         return WifiError_Text_ServiceHasBeenDiscontinued;
     case 7:
         return WifiError_Text_CommunicationErrorOccurredPlease_3;
@@ -313,23 +313,23 @@ u32 GFL_NetErrGetServerMessage(int result) {
     }
 }
 
-void GFL_NetErrSetKeepDark(BOOL keepDark) {
-    g_GflNetErr.keepDark = keepDark;
+void GFL_NetErrorSetKeepDark(BOOL keepDark) {
+    g_GflNetError.keepDark = keepDark;
 }
 
-void GFL_NetErrClearKeepDark(void) {
-    GFL_NetErrSetKeepDark(FALSE);
+void GFL_NetErrorClearKeepDark(void) {
+    GFL_NetErrorSetKeepDark(FALSE);
 }
 
 // Sets the brightness the screens had before the error screen
-void GFL_NetErrApplyBrightness(void) {
-    GFLNetErrWork *work = &g_GflNetErr;
+void GFL_NetErrorApplyBrightness(void) {
+    GFLNetErrorWork *work = &g_GflNetError;
 
     GX_SetMasterBrightness(work->brightness);
     GXS_SetMasterBrightness(work->subBrightness);
 }
 
-static void GFL_NetErrWaitVBlank(void) {
+static void GFL_NetErrorWaitVBlank(void) {
     if (GFL_NetIsInitialized() == TRUE) {
         GFL_NetMainWhileWaiting();
         OS_WaitIrq(TRUE, OS_IE_V_BLANK);
@@ -338,18 +338,18 @@ static void GFL_NetErrWaitVBlank(void) {
 
 // Shows the error screen while the network goes on, on the screen that has the wireless icon, with a window that
 // leaves the icon's OBJ visible
-void GFL_NetErrShowScreen(void) {
+void GFL_NetErrorShowScreen(void) {
     GXDispCnt subDisplayCount = GXS_GetDispCnt();
     GXWndPlane outside = G2_GetWndOutsidePlane();
     GXWndPlane subOutside = G2S_GetWndOutsidePlane();
     GXWndPlane objInside = G2_GetWndOBJInsidePlane();
     GXWndPlane subObjInside = G2S_GetWndOBJInsidePlane();
 
-    if (!GFL_NetErrIsReady()) {
+    if (!GFL_NetErrorIsReady()) {
         return;
     }
     GFL_SoundStop();
-    GFL_NetErrDisplayInit(FALSE, FALSE);
+    GFL_NetErrorDisplayInit(FALSE, FALSE);
     GX_VBlankIntr(TRUE);
     WmIcon_Show();
     if (WmIcon_GetEngine() == 1) {
@@ -365,14 +365,14 @@ void GFL_NetErrShowScreen(void) {
     }
     // Wait for the keys to be released, then pressed, with the lid open
     while (PAD_DetectFold() == TRUE || (ReadKeys() & CLOSE_KEYS)) {
-        GFL_NetErrGameUpdate();
-        GFL_NetErrWaitVBlank();
+        GFL_NetErrorGameUpdate();
+        GFL_NetErrorWaitVBlank();
     }
     while (PAD_DetectFold() == TRUE || !(ReadKeys() & CLOSE_KEYS)) {
-        GFL_NetErrGameUpdate();
-        GFL_NetErrWaitVBlank();
+        GFL_NetErrorGameUpdate();
+        GFL_NetErrorWaitVBlank();
     }
-    GFL_NetErrRestore(g_GflNetErr.keepDark == TRUE ? TRUE : FALSE);
+    GFL_NetErrorRestore(g_GflNetError.keepDark == TRUE ? TRUE : FALSE);
     WmIcon_Hide();
     if (WmIcon_GetEngine() == 2) {
         GXS_SetGraphicsMode(subDisplayCount.bgMode);
@@ -386,15 +386,15 @@ void GFL_NetErrShowScreen(void) {
     }
 }
 
-void GFL_NetErrAbort(void) {
-    if (GFL_NetErrIsReady()) {
-        GFL_NetErrAbortCore();
+void GFL_NetErrorAbort(void) {
+    if (GFL_NetErrorIsReady()) {
+        GFL_NetErrorAbortCore();
     }
 }
 
 // Shows the fatal error and stops the game there
-static void GFL_NetErrAbortCore(void) {
-    GFL_NetErrDisplayInit(TRUE, FALSE);
+static void GFL_NetErrorAbortCore(void) {
+    GFL_NetErrorDisplayInit(TRUE, FALSE);
     GCTX_HIDUnblockSoftReset(2);
     while (TRUE) {
         Machine_ProcessExitRequest();
@@ -402,11 +402,11 @@ static void GFL_NetErrAbortCore(void) {
 }
 
 // Records the network's error, and what the game is to do about it
-void GFL_NetErrRecord(void) {
-    GFLNetErrWork *work = &g_GflNetErr;
+void GFL_NetErrorRecord(void) {
+    GFLNetErrorWork *work = &g_GflNetError;
 
-    if (GFL_NetErrIsReady() && work->state == NET_ERR_STATE_NONE) {
-        work->state = NET_ERR_STATE_FOUND;
+    if (GFL_NetErrorIsReady() && work->state == NET_ERROR_STATE_NONE) {
+        work->state = NET_ERROR_STATE_FOUND;
         if (!GFL_NetIsEnded()) {
             work->netType = GFL_NetGetInitData()->bNetType;
             work->info = *NetState_GetErrorInfo();
@@ -414,58 +414,58 @@ void GFL_NetErrRecord(void) {
             if (work->netType == GFL_NET_TYPE_WIFI || work->netType == GFL_NET_TYPE_WIFI_LOBBY ||
                 work->netType == GFL_NET_TYPE_WIFI_GTS) {
                 if (work->info.errorType == DWC_ETYPE_LIGHT || work->info.errorType == DWC_ETYPE_SHOW_ERROR) {
-                    work->check = NET_ERR_CHECK_END;
+                    work->check = NET_ERROR_CHECK_END;
                 } else {
-                    work->check = NET_ERR_CHECK_RETRY;
+                    work->check = NET_ERROR_CHECK_RETRY;
                 }
             } else {
-                work->check = NET_ERR_CHECK_END;
+                work->check = NET_ERROR_CHECK_END;
             }
         }
     }
 }
 
-BOOL GFL_NetErrCheck(void) {
-    GFLNetErrWork *work = &g_GflNetErr;
+BOOL GFL_NetErrorCheck(void) {
+    GFLNetErrorWork *work = &g_GflNetError;
 
-    if (work->state != NET_ERR_STATE_NONE) {
+    if (work->state != NET_ERROR_STATE_NONE) {
         return work->check;
     }
-    return NET_ERR_CHECK_NONE;
+    return NET_ERROR_CHECK_NONE;
 }
 
-void GFL_NetErrMarkShown(void) {
-    if (g_GflNetErr.state == NET_ERR_STATE_FOUND) {
-        g_GflNetErr.state = NET_ERR_STATE_SHOW;
+void GFL_NetErrorMarkShown(void) {
+    if (g_GflNetError.state == NET_ERROR_STATE_FOUND) {
+        g_GflNetError.state = NET_ERROR_STATE_SHOW;
     }
 }
 
-void GFL_NetErrRecordWifi(u32 message) {
-    if (g_GflNetErr.state != NET_ERR_STATE_SHOW) {
-        g_GflNetErr.message = message;
-        g_GflNetErr.messageGiven = TRUE;
-        g_GflNetErr.netType = GFL_NET_TYPE_WIFI;
-        g_GflNetErr.state = NET_ERR_STATE_SHOW;
+void GFL_NetErrorRecordWifi(u32 message) {
+    if (g_GflNetError.state != NET_ERROR_STATE_SHOW) {
+        g_GflNetError.message = message;
+        g_GflNetError.messageGiven = TRUE;
+        g_GflNetError.netType = GFL_NET_TYPE_WIFI;
+        g_GflNetError.state = NET_ERROR_STATE_SHOW;
     }
 }
 
 void AssertFailErrorDisplay(void) {
-    GFLNetErrWork *work = &g_GflNetErr;
+    GFLNetErrorWork *work = &g_GflNetError;
 
     GFL_HeapFree(work->charBuf);
     GFL_HeapFree(work->screenBuf);
     GFL_HeapFree(work->plttBuf);
     GFL_HeapDelete(HEAPID_NET);
-    g_GflNetErr.netType = NET_ERR_TYPE_ASSERT;
-    GFL_NetErrShow(TRUE);
+    g_GflNetError.netType = NET_ERROR_TYPE_ASSERT;
+    GFL_NetErrorShow(TRUE);
 }
 
-void GFL_NetErrClear(void) {
-    g_GflNetErr.state = NET_ERR_STATE_NONE;
-    g_GflNetErr.check = NET_ERR_CHECK_NONE;
+void GFL_NetErrorClear(void) {
+    g_GflNetError.state = NET_ERROR_STATE_NONE;
+    g_GflNetError.check = NET_ERROR_CHECK_NONE;
 }
 
-BOOL GFL_NetErrShutdown(void) {
+BOOL GFL_NetErrorShutdown(void) {
     if (GFL_NetIsInitialized()) {
         GFLNetInitData *init = GFL_NetGetInitData();
 
@@ -480,7 +480,7 @@ BOOL GFL_NetErrShutdown(void) {
                 }
             }
             GFL_NetUpdateDevice();
-            GFL_NetErrGameUpdate();
+            GFL_NetErrorGameUpdate();
             OS_WaitIrq(TRUE, OS_IE_V_BLANK);
         } while (!GFL_NetIsEnded());
     }
@@ -489,44 +489,44 @@ BOOL GFL_NetErrShutdown(void) {
 
 // Shows the error that was marked, shuts the connection down, and waits for A or B. A Wi-Fi error shows a message
 // while the connection shuts down
-static BOOL GFL_NetErrShowCore(u32 fatal) {
-    GFLNetErrWork *work = &g_GflNetErr;
+static BOOL GFL_NetErrorShowCore(u32 fatal) {
+    GFLNetErrorWork *work = &g_GflNetError;
     BOOL wifi;
 
-    if (!GFL_NetErrIsReady()) {
+    if (!GFL_NetErrorIsReady()) {
         return FALSE;
     }
     if (fatal == TRUE) {
-        GFL_NetErrAbortCore();
+        GFL_NetErrorAbortCore();
     }
-    if (work->state == NET_ERR_STATE_SHOW) {
+    if (work->state == NET_ERROR_STATE_SHOW) {
         wifi = FALSE;
         if (work->netType == GFL_NET_TYPE_WIFI || work->netType == GFL_NET_TYPE_WIFI_LOBBY ||
             work->netType == GFL_NET_TYPE_WIFI_GTS) {
             wifi = TRUE;
         }
         if (wifi == TRUE) {
-            GFL_NetErrDisplayInit(fatal, TRUE);
+            GFL_NetErrorDisplayInit(fatal, TRUE);
         }
-        if (!GFL_NetErrShutdown()) {
-            GFL_NetErrAbortCore();
+        if (!GFL_NetErrorShutdown()) {
+            GFL_NetErrorAbortCore();
         }
         if (wifi == TRUE) {
             work->hBlankIrq = GX_HBlankIntr(FALSE);
             work->vBlankIrq = GX_VBlankIntr(FALSE);
-            GFL_NetErrDisplayMessage(fatal, FALSE);
+            GFL_NetErrorDisplayMessage(fatal, FALSE);
         } else {
-            GFL_NetErrDisplayInit(fatal, FALSE);
+            GFL_NetErrorDisplayInit(fatal, FALSE);
         }
         // Wait for the keys to be released, then pressed, with the lid open
         while (PAD_DetectFold() == TRUE || (ReadKeys() & CLOSE_KEYS)) {
-            GFL_NetErrGameUpdate();
+            GFL_NetErrorGameUpdate();
         }
         while (PAD_DetectFold() == TRUE || !(ReadKeys() & CLOSE_KEYS)) {
-            GFL_NetErrGameUpdate();
+            GFL_NetErrorGameUpdate();
         }
-        GFL_NetErrRestore(FALSE);
-        GFL_NetErrClear();
+        GFL_NetErrorRestore(FALSE);
+        GFL_NetErrorClear();
         work->padding30 = 0;
         return TRUE;
     }
@@ -534,10 +534,10 @@ static BOOL GFL_NetErrShowCore(u32 fatal) {
 }
 
 // Saves what the screens show and shows the error window, with its message unless an assertion failed
-static void GFL_NetErrDisplayInit(u32 fatal, BOOL disconnecting) {
-    GFLNetErrWork *work = &g_GflNetErr;
+static void GFL_NetErrorDisplayInit(u32 fatal, BOOL disconnecting) {
+    GFLNetErrorWork *work = &g_GflNetError;
 
-    if (!GFL_NetErrIsReady()) {
+    if (!GFL_NetErrorIsReady()) {
         return;
     }
     work->brightness = GX_GetMasterBrightness();
@@ -562,14 +562,14 @@ static void GFL_NetErrDisplayInit(u32 fatal, BOOL disconnecting) {
                      work->bg1Control.bgExtPltt);
     G2_BG1Mosaic(FALSE);
     G2_SetBG1Offset(0, 0);
-    if (work->netType != NET_ERR_TYPE_ASSERT) {
+    if (work->netType != NET_ERROR_TYPE_ASSERT) {
         MI_CpuCopy16(G2_GetBG1CharPtr(), work->charBuf, SAVED_CHAR_SIZE);
         MI_CpuCopy16(G2_GetBG1ScrPtr(), work->screenBuf, SAVED_SCREEN_SIZE);
         MI_CpuCopy16((void *)HW_BG_PLTT, work->plttBuf, SAVED_PLTT_SIZE);
     }
     work->blend = reg_G2_BLDCNT;
-    // BUG: the sub screen's blend control is saved over the main screen's, so GFL_NetErrRestore sets the main screen's
-    // to the sub screen's and the sub screen's to subBlend, which nothing sets
+    // BUG: the sub screen's blend control is saved over the main screen's, so GFL_NetErrorRestore sets the main
+    // screen's to the sub screen's and the sub screen's to subBlend, which nothing sets
 #ifdef BUGFIX
     work->subBlend = reg_G2S_DB_BLDCNT;
 #else
@@ -581,23 +581,23 @@ static void GFL_NetErrDisplayInit(u32 fatal, BOOL disconnecting) {
     GFL_BGSystemSetEnabledBGsB(0);
     work->subBackdrop = *(u16 *)HW_DB_BG_PLTT;
     *(u16 *)HW_DB_BG_PLTT = GX_RGB(10, 23, 31);
-    if (g_GflNetErr.netType == NET_ERR_TYPE_ASSERT) {
+    if (g_GflNetError.netType == NET_ERROR_TYPE_ASSERT) {
         loadErrorBackground(ERROR_WINDOW_ASSERT);
     } else {
         loadErrorBackground(ERROR_WINDOW_NET);
-        GFL_NetErrDisplayMessage(fatal, disconnecting);
+        GFL_NetErrorDisplayMessage(fatal, disconnecting);
     }
     GX_SetMasterBrightness(0);
     GXS_SetMasterBrightness(0);
 }
 
 // Puts back what the screens showed
-static void GFL_NetErrRestore(BOOL keepDark) {
-    GFLNetErrWork *work = &g_GflNetErr;
+static void GFL_NetErrorRestore(BOOL keepDark) {
+    GFLNetErrorWork *work = &g_GflNetError;
     int x;
     int y;
 
-    if (!GFL_NetErrIsReady()) {
+    if (!GFL_NetErrorIsReady()) {
         return;
     }
     GX_SetMasterBrightness(-16);
@@ -631,9 +631,9 @@ static void GFL_NetErrRestore(BOOL keepDark) {
     }
 }
 
-// Whether GFL_NetErrInit has run
-static BOOL GFL_NetErrIsReady(void) {
-    if (g_GflNetErr.charBuf != NULL) {
+// Whether GFL_NetErrorInit has run
+static BOOL GFL_NetErrorIsReady(void) {
+    if (g_GflNetError.charBuf != NULL) {
         return TRUE;
     }
     return FALSE;
@@ -674,37 +674,37 @@ static void loadErrorBackground(int window) {
 }
 
 // The message of a Wi-Fi error. The second argument is unused
-static u32 GFL_NetErrGetWifiMessage(GFLNetErrorInfo *info, u32 message) {
+static u32 GFL_NetErrorGetWifiMessage(GFLNetErrorInfo *info, u32 message) {
     switch (info->type) {
-    case NET_ERR_INFO_TYPE_FIRST:
-    case NET_ERR_INFO_TYPE_FIRST + 9:
+    case NET_ERROR_INFO_TYPE_FIRST:
+    case NET_ERROR_INFO_TYPE_FIRST + 9:
         return WifiError_Text_CommunicationErrorHaveBeen_2;
-    case NET_ERR_INFO_TYPE_FIRST + 3:
+    case NET_ERROR_INFO_TYPE_FIRST + 3:
         return WifiError_Text_ConnectionOtherPersonHas;
-    case NET_ERR_INFO_TYPE_FIRST + 4:
-    case NET_ERR_INFO_TYPE_FIRST + 5:
-    case NET_ERR_INFO_TYPE_FIRST + 6:
-    case NET_ERR_INFO_TYPE_FIRST + 7:
-    case NET_ERR_INFO_TYPE_FIRST + 8:
+    case NET_ERROR_INFO_TYPE_FIRST + 4:
+    case NET_ERROR_INFO_TYPE_FIRST + 5:
+    case NET_ERROR_INFO_TYPE_FIRST + 6:
+    case NET_ERROR_INFO_TYPE_FIRST + 7:
+    case NET_ERROR_INFO_TYPE_FIRST + 8:
         return WifiError_Text_CommunicationError;
-    case NET_ERR_INFO_TYPE_FIRST + 2:
+    case NET_ERROR_INFO_TYPE_FIRST + 2:
         return WifiError_Text_ConnectionOtherPersonHas;
     }
     if (isRunningOnDSi()) {
-        if (g_GflNetErr.message >= NET_ERR_MESSAGE_TABLE_MAX) {
+        if (g_GflNetError.message >= NET_ERROR_MESSAGE_TABLE_MAX) {
             return WifiError_Text_CommunicationErrorHelpVisit;
         }
-        return sWifiErrorMessagesDSi[g_GflNetErr.message];
+        return sWifiErrorMessagesDSi[g_GflNetError.message];
     }
-    if (g_GflNetErr.message >= NET_ERR_MESSAGE_TABLE_MAX) {
+    if (g_GflNetError.message >= NET_ERROR_MESSAGE_TABLE_MAX) {
         return WifiError_Text_CommunicationErrorHelpVisit;
     }
-    return sWifiErrorMessages[g_GflNetErr.message];
+    return sWifiErrorMessages[g_GflNetError.message];
 }
 
 // Lays the text area's tiles out on the screen, and prints the error's message in them
-static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
-    GFLNetErrWork *work = &g_GflNetErr;
+static void GFL_NetErrorDisplayMessage(u32 fatal, BOOL disconnecting) {
+    GFLNetErrorWork *work = &g_GflNetError;
     int x;
     int y;
     u16 *screen;
@@ -742,7 +742,7 @@ static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
             message = work->message;
             work->messageGiven = FALSE;
         } else {
-            message = GFL_NetErrGetWifiMessage(&work->info, work->message);
+            message = GFL_NetErrorGetWifiMessage(&work->info, work->message);
         }
     } else {
         WordSetNumber(wordSet, 0, work->stateError, 5, 2, TRUE);
@@ -766,7 +766,7 @@ static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
 }
 
 // Keeps the game's systems running while the error screen waits
-static void GFL_NetErrGameUpdate(void) {
+static void GFL_NetErrorGameUpdate(void) {
     Machine_ProcessExitRequest();
     GCTX_HIDUpdate();
     GFL_SoundUpdate();

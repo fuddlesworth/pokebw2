@@ -9,7 +9,7 @@ static int NetQueue_CountEntries(NetQueue *queue);
 static BOOL NetQueueList_PopHead(NetQueueList *list);
 static void NetSendBuffer_PutByte(NetSendBuffer *buffer, u8 byte);
 static BOOL NetQueueEntry_WriteHeader(NetQueueEntry *entry, NetSendBuffer *buffer);
-static BOOL NetQueueEntry_Write(NetQueueEntry *entry, NetSendBuffer *buffer, NetRingBuff *ring, BOOL checkSpace);
+static BOOL NetQueueEntry_Write(NetQueueEntry *entry, NetSendBuffer *buffer, NetRingBuffer *ring, BOOL checkSpace);
 static NetQueueEntry *NetQueue_GetNext(NetQueue *queue);
 static void NetQueue_RemoveNext(NetQueue *queue);
 
@@ -77,7 +77,7 @@ static BOOL NetQueueEntry_WriteHeader(NetQueueEntry *entry, NetSendBuffer *buffe
     return FALSE;
 }
 
-static BOOL NetQueueEntry_Write(NetQueueEntry *entry, NetSendBuffer *buffer, NetRingBuff *ring, BOOL checkSpace) {
+static BOOL NetQueueEntry_Write(NetQueueEntry *entry, NetSendBuffer *buffer, NetRingBuffer *ring, BOOL checkSpace) {
     if (!entry->headerSent) {
         if (checkSpace && buffer->size < entry->size + NET_QUEUE_HEADER_SIZE) {
             return FALSE;
@@ -86,7 +86,7 @@ static BOOL NetQueueEntry_Write(NetQueueEntry *entry, NetSendBuffer *buffer, Net
     }
     if (buffer->size < entry->size) {
         if (entry->data == NULL) {
-            NetRingBuff_Read(ring, buffer->ptr, buffer->size, buffer->size);
+            NetRingBuffer_Read(ring, buffer->ptr, buffer->size, buffer->size);
         } else {
             MI_CpuCopy8(entry->data, buffer->ptr, buffer->size);
             entry->data += buffer->size;
@@ -97,7 +97,7 @@ static BOOL NetQueueEntry_Write(NetQueueEntry *entry, NetSendBuffer *buffer, Net
         return TRUE;
     }
     if (entry->data == NULL) {
-        NetRingBuff_Read(ring, buffer->ptr, entry->size, entry->size);
+        NetRingBuffer_Read(ring, buffer->ptr, entry->size, entry->size);
     } else {
         MI_CpuCopy8(entry->data, buffer->ptr, entry->size);
     }
@@ -117,12 +117,12 @@ BOOL NetQueue_Push(NetQueue *queue, int command, u8 *data, int size, u32 unused,
     GFL_ASSERT((u16)size < (0xffff/2));
     // clang-format on
     if (copy) {
-        if (size + NET_QUEUE_HEADER_SIZE >= NetRingBuff_GetFreeSize(queue->ring)) {
+        if (size + NET_QUEUE_HEADER_SIZE >= NetRingBuffer_GetFreeSize(queue->ring)) {
             GFL_ASSERT(0);
             return FALSE;
         }
-        NetRingBuff_Write(queue->ring, data, size);
-        NetRingBuff_Commit(queue->ring);
+        NetRingBuffer_Write(queue->ring, data, size);
+        NetRingBuffer_Commit(queue->ring);
         entry->data = NULL;
     } else {
         entry->data = data;
@@ -193,7 +193,7 @@ BOOL NetQueue_FillBuffer(NetQueue *queue, NetSendBuffer *buffer) {
     return TRUE;
 }
 
-void NetQueue_Init(NetQueue *queue, int count, NetRingBuff *ring, HeapID heapId) {
+void NetQueue_Init(NetQueue *queue, int count, NetRingBuffer *ring, HeapID heapId) {
     MI_CpuFill8(queue, 0, sizeof(NetQueue));
     queue->entries = GFL_HeapAllocate(heapId, count * sizeof(NetQueueEntry), TRUE, "net_queue.c", 371);
     queue->count = count;

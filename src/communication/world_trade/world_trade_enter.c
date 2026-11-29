@@ -138,7 +138,7 @@ int WorldTrade_Enter_End(WorldTradeWork *work, int seq) {
     Enter_FreeWork(work);
     WorldTrade_InitGraphics(work);
     WorldTrade_SubProcessUpdate(work);
-    if (work->subProcess == WORLDTRADE_ENTER) {
+    if (work->subProcess == WORLD_TRADE_ENTER) {
         return WT_SEQUENCE_OUT;
     }
     return WT_SEQUENCE_INIT;
@@ -155,7 +155,7 @@ static int Enter_Start(WorldTradeWork *work) {
     work->subprocessSequence = ENTER_END;
     work->boxSearchFlag = 1;
     work->openingFlag = 0;
-    WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
     return WT_SEQUENCE_MAIN;
 }
 
@@ -262,7 +262,7 @@ static int Enter_ProfileResult(WorldTradeWork *work) {
             case 0:
                 switch (work->dcProfileResult.mailAddrAuthResult) {
                 case 0:
-                    WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+                    WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
                     return ENTER_RESULT_OK;
                 case 3:
                     work->connectErrorNumber = -5003;
@@ -333,7 +333,7 @@ static int Enter_ProfileResult(WorldTradeWork *work) {
 static int Enter_WifiConnectionLogin(WorldTradeWork *work) {
     WifiLoginParam *param;
 
-    work->subProcParam = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(WifiLoginParam), FALSE, "worldtrade_enter.c", 611);
+    work->subProcParam = GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(WifiLoginParam), FALSE, "worldtrade_enter.c", 611);
     MI_CpuFill8(work->subProcParam, 0, sizeof(WifiLoginParam));
     param = work->subProcParam;
     param->gameData = GSYS_GetGameData(work->param->gsys);
@@ -350,7 +350,7 @@ static int Enter_WifiConnectionLogin(WorldTradeWork *work) {
         param->mode = WIFILOGIN_MODE_NORMAL;
     }
     QueueGameProc(work->procManager, OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, work->subProcParam);
-    GFL_NetErrShow(0);
+    GFL_NetErrorShow(0);
     work->subprocessSequence = ENTER_WIFI_LOGIN_WAIT;
     return WT_SEQUENCE_MAIN;
 }
@@ -364,7 +364,7 @@ static int Enter_WifiConnectionLoginWait(WorldTradeWork *work) {
             work->subprocessSequence = ENTER_START;
             break;
         case WIFILOGIN_RESULT_FAILED:
-            WorldTrade_SubProcessChange(work, WORLDTRADE_ENTER, 0);
+            WorldTrade_SubProcessChange(work, WORLD_TRADE_ENTER, 0);
             work->subprocessSequence = ENTER_END;
             break;
         }
@@ -376,7 +376,8 @@ static int Enter_WifiConnectionLoginWait(WorldTradeWork *work) {
 static int Enter_WifiConnectionLogout(WorldTradeWork *work) {
     WifiLogoutParam *param;
 
-    work->subProcParam = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(WifiLogoutParam), FALSE, "worldtrade_enter.c", 689);
+    work->subProcParam =
+        GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(WifiLogoutParam), FALSE, "worldtrade_enter.c", 689);
     MI_CpuFill8(work->subProcParam, 0, sizeof(WifiLogoutParam));
     param = work->subProcParam;
     param->gameData = GSYS_GetGameData(work->param->gsys);
@@ -387,14 +388,14 @@ static int Enter_WifiConnectionLogout(WorldTradeWork *work) {
     param->callbackData = (u32)work;
     QueueGameProc(work->procManager, OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, work->subProcParam);
     work->subprocessSequence = ENTER_WIFI_LOGOUT_WAIT;
-    GFL_NetErrShow(0);
+    GFL_NetErrorShow(0);
     return WT_SEQUENCE_MAIN;
 }
 
 static int Enter_WifiConnectionLogoutWait(WorldTradeWork *work) {
     if (!work->procResult) {
         GFL_HeapFree(work->subProcParam);
-        WorldTrade_SubProcessChange(work, WORLDTRADE_ENTER, 0);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_ENTER, 0);
         work->subprocessSequence = ENTER_END;
     }
     return WT_SEQUENCE_MAIN;
@@ -639,5 +640,5 @@ void WorldTrade_ExplainPrint(BmpWindow *win, MessageData *messageManager, int no
 }
 
 void WorldTrade_WifiIconAdd(WorldTradeWork *work) {
-    GFL_NetSetIconScreen(FALSE, HEAPID_WORLDTRADE);
+    GFL_NetSetIconScreen(FALSE, HEAPID_WORLD_TRADE);
 }

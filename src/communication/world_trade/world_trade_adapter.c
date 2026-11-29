@@ -45,7 +45,7 @@ struct WorldTradeNumberFont {
 };
 
 void WorldTrade_SetBoxPkmNickname(WordSet *wordSet, u32 index, BoxPkm *pkm) {
-    PartyPkm *partyPkm = boxPkmRegenToPartyPkm(pkm, HEAPID_WORLDTRADE);
+    PartyPkm *partyPkm = boxPkmRegenToPartyPkm(pkm, HEAPID_WORLD_TRADE);
 
     loadPokemonNicknameToStringBuffer(wordSet, index, partyPkm);
     GFL_HeapFree(partyPkm);
@@ -81,7 +81,7 @@ StringBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MessageData *messageData, 
 }
 
 void WorldTrade_BoxPkmToPartyPkm(BoxPkm *pkm, PartyPkm *dest) {
-    PartyPkm *partyPkm = boxPkmRegenToPartyPkm(pkm, HEAPID_WORLDTRADE);
+    PartyPkm *partyPkm = boxPkmRegenToPartyPkm(pkm, HEAPID_WORLD_TRADE);
 
     WorldTrade_CopyPartyPkm(partyPkm, dest);
     GFL_HeapFree(partyPkm);
@@ -99,11 +99,11 @@ void WorldTrade_PrintInit(WorldTradePrint *print, TrainerDataSave *config) {
     int i;
 
     MI_CpuFill8(print, 0, sizeof(WorldTradePrint));
-    print->tcbManager = GFL_TCBExManagerCreate(HEAPID_WORLDTRADE, HEAPID_WORLDTRADE, 32, 32);
+    print->tcbManager = GFL_TCBExManagerCreate(HEAPID_WORLD_TRADE, HEAPID_WORLD_TRADE, 32, 32);
     print->config = config;
-    print->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_WORLDTRADE);
-    print->printQueue = PrintQueue_CreateDefault(HEAPID_WORLDTRADE);
-    print->keyCursor = KeyCursor_Create(15, 1, 1, HEAPID_WORLDTRADE);
+    print->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_WORLD_TRADE);
+    print->printQueue = PrintQueue_CreateDefault(HEAPID_WORLD_TRADE);
+    print->keyCursor = KeyCursor_Create(15, 1, 1, HEAPID_WORLD_TRADE);
     for (i = 0; i < PRINT_ENTRY_COUNT; i++) {
         WorldTradePrintEntry *entry = &print->entries[i];
 
@@ -179,7 +179,7 @@ void WorldTrade_StreamPrint(BmpWindow *win, u8 font, StringBuf *str, int x, int 
         print->stream = NULL;
     }
     print->stream = PrintStream_Create(win, x, y, str, print->font, TextSpeed_GetCurrentWait(), print->tcbManager, 0,
-                                       HEAPID_WORLDTRADE, 15);
+                                       HEAPID_WORLD_TRADE, 15);
     print->streamWindow = win;
 }
 

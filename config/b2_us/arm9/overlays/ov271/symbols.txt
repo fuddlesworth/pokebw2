@@ -338,9 +338,9 @@ sc_cursor_position kind:data(any) addr:0x021f7964
 sc_profile_msgwin kind:data(any) addr:0x021f798c
 sc_profile_pms_pos kind:data(any) addr:0x021f79c4
 sc_sidebar_data kind:data(any) addr:0x021f79cc
-sc_pokesearch_letter_index kind:data(any) addr:0x021f7aec
-sc_pokesearch_list_param kind:data(any) addr:0x021f7b00
-sc_pokesearch_touch_rects kind:data(any) addr:0x021f7b28
+sc_pokemonSearch_letter_index kind:data(any) addr:0x021f7aec
+sc_pokemonSearch_list_param kind:data(any) addr:0x021f7b00
+sc_pokemonSearch_touch_rects kind:data(any) addr:0x021f7b28
 data_ov271_021f7b60 kind:data(any) addr:0x021f7b60
 data_ov271_021f7b64 kind:data(any) addr:0x021f7b64
 data_ov271_021f7b68 kind:data(any) addr:0x021f7b68

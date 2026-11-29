@@ -289,22 +289,22 @@ BOOL BattleRecorderNet_GetResultMessage(BattleRecorderNet *net, u32 *messageID) 
                     switch (result->detail) {
                     case GDS_WRAPPER_HTTP_ERROR_BAD_REQUEST:
                         GFL_SoundStop();
-                        GFL_NetErrRecordWifi(0x41);
+                        GFL_NetErrorRecordWifi(0x41);
                         ret = BATTLE_RECORDER_NET_RESULT_FATAL_ERROR;
                         break;
                     case GDS_WRAPPER_HTTP_ERROR_UNAUTHORIZED:
                         GFL_SoundStop();
-                        GFL_NetErrRecordWifi(0x42);
+                        GFL_NetErrorRecordWifi(0x42);
                         ret = BATTLE_RECORDER_NET_RESULT_FATAL_ERROR;
                         break;
                     case GDS_WRAPPER_HTTP_ERROR_TIMEOUT:
                         GFL_SoundStop();
-                        GFL_NetErrRecordWifi(0x44);
+                        GFL_NetErrorRecordWifi(0x44);
                         ret = BATTLE_RECORDER_NET_RESULT_FATAL_ERROR;
                         break;
                     case GDS_WRAPPER_HTTP_ERROR_OTHER:
                         GFL_SoundStop();
-                        GFL_NetErrRecordWifi(0x43);
+                        GFL_NetErrorRecordWifi(0x43);
                         ret = BATTLE_RECORDER_NET_RESULT_FATAL_ERROR;
                         break;
                     default:
@@ -366,7 +366,7 @@ u32 BattleRecorderNet_CheckError(BattleRecorderNet *net) {
         return BATTLE_RECORDER_NET_ERROR_FAILED;
     case DWCRAP_RESULT_NET_ERROR:
         GFL_SoundStop();
-        GFL_NetErrShowFatal();
+        GFL_NetErrorShowFatal();
         break;
     }
     return BATTLE_RECORDER_NET_ERROR_NONE;

@@ -11,10 +11,10 @@
 
 // The capture banks, 0 to 3 for VRAM banks A to D
 enum {
-    SCREENTEX_BANK_A,
-    SCREENTEX_BANK_B,
-    SCREENTEX_BANK_C,
-    SCREENTEX_BANK_D,
+    SCREEN_TEXTURE_BANK_A,
+    SCREEN_TEXTURE_BANK_B,
+    SCREEN_TEXTURE_BANK_C,
+    SCREEN_TEXTURE_BANK_D,
 };
 
 // A texture resource of one 256x192 direct color texture, at the capture bank in the texture VRAM

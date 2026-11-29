@@ -11,7 +11,7 @@
 #include "gfl/task/task_gf_overlay.h"
 #include "gfl/task/task_proc_system.h"
 
-struct PdcWork {
+struct EntreeForestCaptureWork {
     GameData *gameData;
     PartyPkm *pkm;
     BattleFieldStatus *status;
@@ -24,18 +24,20 @@ struct PdcWork {
 
 // The process's work
 typedef struct {
-    PdcMain *main;
-    PdcWork *pdc;
+    EntreeForestCaptureMain *main;
+    EntreeForestCaptureWork *entreeForestCapture;
     HeapID heapId;
-} PdcProcWork;
+} EntreeForestCaptureProcWork;
 
-static BOOL Pdc_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL Pdc_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL Pdc_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL EntreeForestCapture_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL EntreeForestCapture_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL EntreeForestCapture_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 
-PdcWork *PdcWork_Create(GameData *gameData, PartyPkm *pkm, BattleFieldStatus *status, PlayerInfo *playerInfo,
-                        BagSave *bag, TrainerDataSave *trainerData, PokemonDexSave *pokedex, HeapID heapId) {
-    PdcWork *data = GFL_HeapAllocate(heapId, sizeof(PdcWork), FALSE, "pdc.c", 80);
+EntreeForestCaptureWork *EntreeForestCaptureWork_Create(GameData *gameData, PartyPkm *pkm, BattleFieldStatus *status,
+                                                        PlayerInfo *playerInfo, BagSave *bag,
+                                                        TrainerDataSave *trainerData, PokemonDexSave *pokedex,
+                                                        HeapID heapId) {
+    EntreeForestCaptureWork *data = GFL_HeapAllocate(heapId, sizeof(EntreeForestCaptureWork), FALSE, "pdc.c", 80);
 
     data->gameData = gameData;
     data->pkm = pkm;
@@ -48,74 +50,74 @@ PdcWork *PdcWork_Create(GameData *gameData, PartyPkm *pkm, BattleFieldStatus *st
     return data;
 }
 
-GameData *PdcWork_GetGameData(const PdcWork *data) {
+GameData *EntreeForestCaptureWork_GetGameData(const EntreeForestCaptureWork *data) {
     return data->gameData;
 }
 
-PartyPkm *PdcWork_GetPkm(const PdcWork *data) {
+PartyPkm *EntreeForestCaptureWork_GetPkm(const EntreeForestCaptureWork *data) {
     return data->pkm;
 }
 
-BattleFieldStatus *PdcWork_GetFieldStatus(const PdcWork *data) {
+BattleFieldStatus *EntreeForestCaptureWork_GetFieldStatus(const EntreeForestCaptureWork *data) {
     return data->status;
 }
 
-PlayerInfo *PdcWork_GetPlayerInfo(const PdcWork *data) {
+PlayerInfo *EntreeForestCaptureWork_GetPlayerInfo(const EntreeForestCaptureWork *data) {
     return data->playerInfo;
 }
 
-BagSave *PdcWork_GetBag(const PdcWork *data) {
+BagSave *EntreeForestCaptureWork_GetBag(const EntreeForestCaptureWork *data) {
     return data->bag;
 }
 
-TrainerDataSave *PdcWork_GetTrainerData(const PdcWork *data) {
+TrainerDataSave *EntreeForestCaptureWork_GetTrainerData(const EntreeForestCaptureWork *data) {
     return data->trainerData;
 }
 
-PokemonDexSave *PdcWork_GetPokedex(const PdcWork *data) {
+PokemonDexSave *EntreeForestCaptureWork_GetPokedex(const EntreeForestCaptureWork *data) {
     return data->pokedex;
 }
 
-BOOL PdcWork_IsCaught(const PdcWork *data) {
+BOOL EntreeForestCaptureWork_IsCaught(const EntreeForestCaptureWork *data) {
     return data->caught;
 }
 
-const GameProcFunctions PDC_PROC_FUNCTIONS = {
-    Pdc_ProcInit,
-    Pdc_ProcMain,
-    Pdc_ProcExit,
+const GameProcFunctions ENTREE_FOREST_CAPTURE_PROC_FUNCTIONS = {
+    EntreeForestCapture_ProcInit,
+    EntreeForestCapture_ProcMain,
+    EntreeForestCapture_ProcExit,
 };
 
-static BOOL Pdc_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
-    PdcWork *pdc = param;
-    PdcProcWork *work;
+static BOOL EntreeForestCapture_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
+    EntreeForestCaptureWork *entreeForestCapture = param;
+    EntreeForestCaptureProcWork *work;
 
     GFL_OvlLoad(OVERLAY_ID(168));
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_PDC, 0xc0000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(PdcProcWork), HEAPID_PDC);
-    MIi_CpuClearFast(0, work, sizeof(PdcProcWork));
-    work->heapId = HEAPID_PDC;
-    work->main = PdcMain_Create(pdc, work->heapId);
-    work->pdc = pdc;
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_ENTREE_FOREST_CAPTURE, 0xc0000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(EntreeForestCaptureProcWork), HEAPID_ENTREE_FOREST_CAPTURE);
+    MIi_CpuClearFast(0, work, sizeof(EntreeForestCaptureProcWork));
+    work->heapId = HEAPID_ENTREE_FOREST_CAPTURE;
+    work->main = EntreeForestCaptureMain_Create(entreeForestCapture, work->heapId);
+    work->entreeForestCapture = entreeForestCapture;
     return TRUE;
 }
 
-static BOOL Pdc_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
-    PdcProcWork *work = data;
+static BOOL EntreeForestCapture_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    EntreeForestCaptureProcWork *work = data;
 
-    work->pdc->caught = PdcMain_Update(work->main);
-    if (work->pdc->caught) {
+    work->entreeForestCapture->caught = EntreeForestCaptureMain_Update(work->main);
+    if (work->entreeForestCapture->caught) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL Pdc_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
-    PdcProcWork *work = data;
+static BOOL EntreeForestCapture_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
+    EntreeForestCaptureProcWork *work = data;
 
-    PdcMain_Free(work->main);
+    EntreeForestCaptureMain_Free(work->main);
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_PDC);
+    GFL_HeapDelete(HEAPID_ENTREE_FOREST_CAPTURE);
     GFL_OvlUnload(OVERLAY_ID(168));
     return TRUE;
 }

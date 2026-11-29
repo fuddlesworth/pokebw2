@@ -20,7 +20,7 @@ enum FieldSubscreenID {
     FIELD_SUBSCREEN_ID_FUNFEST,
     FIELD_SUBSCREEN_ID_PWT,
     // inf_dungeon_retire.c's menu for leaving the dungeon, which swan calls FLD_SUBSCREEN_ID_12
-    FIELD_SUBSCREEN_ID_INF_DUNGEON_RETIRE,
+    FIELD_SUBSCREEN_ID_INFINITY_DUNGEON_RETIRE,
     FIELD_SUBSCREEN_ID_MAX,
 };
 

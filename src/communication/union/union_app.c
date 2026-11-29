@@ -65,7 +65,7 @@ BOOL UnionApp_RequestEntry(UnionApp *app, u8 netId) {
 }
 
 void UnionApp_Update(UnionApp *app, UnionSystem *sys) {
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         return;
     }
     if (app->started == TRUE) {

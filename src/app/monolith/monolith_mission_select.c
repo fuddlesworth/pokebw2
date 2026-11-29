@@ -657,7 +657,7 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
         break;
     case MONOLITH_MISSION_SEQUENCE_WAIT_DISCONNECT:
         if (GameCommSystem_BootCheck(mfw->comm) == GAME_COMM_NO_NULL) {
-            if (GFL_NetErrCheck() == FALSE) {
+            if (GFL_NetErrorCheck() == FALSE) {
                 GameCommSystem_ClearCounter(mfw->comm);
             }
             (*state)++;

@@ -51,7 +51,7 @@ static void GameSyncDownload_OnNdEvent(DWCNdCallbackReason reason, DWCNdError er
         _pDLWork->cancelled = TRUE;
         break;
     case DWC_ND_ERROR_FATAL:
-        GFL_NetErrShowFatal();
+        GFL_NetErrorShowFatal();
         break;
     }
     _pDLWork->done = TRUE;

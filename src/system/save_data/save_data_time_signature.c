@@ -17,7 +17,7 @@ void TimeSigSave_Init(TimeSigSave *timeSig) {
 }
 
 TimeSigSave *getTimeSigBlkAddress(SaveControl *save) {
-    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_TIMESIG);
+    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_TIME_SIGNATURE);
 }
 
 u32 *TimeSigSave_GetSignature(TimeSigSave *timeSig) {

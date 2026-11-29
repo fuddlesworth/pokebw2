@@ -10,8 +10,8 @@
 // over. The file's name is a guess, from what it does: the ROM has no string for it
 
 // The demos of overlay 264
-#define CDEMO_GF_LOGO 0
-#define CDEMO_OPENING 2
+#define SCRIPTED_DEMO_GF_LOGO 0
+#define SCRIPTED_DEMO_OPENING 2
 
 static BOOL StartMenuEventInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL StartMenuEventTick(GameProc *proc, u32 *state, void *param, void *work);
@@ -40,16 +40,16 @@ static BOOL StartMenuEventTick(GameProc *proc, u32 *state, void *param, void *wo
         break;
     case 1:
         sBootScreensParam.skipLogos = TRUE;
-        sCDemoParam.demo = CDEMO_GF_LOGO;
+        sCDemoParam.demo = SCRIPTED_DEMO_GF_LOGO;
         sCDemoParam.canSkip = TRUE;
         sCDemoParam.skipped = FALSE;
-        GCTX_ProcManagerQueueProc(OVERLAY_ID(264), &CDEMO_PROC_FUNCTIONS, &sCDemoParam);
+        GCTX_ProcManagerQueueProc(OVERLAY_ID(264), &SCRIPTED_DEMO_PROC_FUNCTIONS, &sCDemoParam);
         *state = 2;
         break;
     case 2:
-        sCDemoParam.demo = CDEMO_OPENING;
+        sCDemoParam.demo = SCRIPTED_DEMO_OPENING;
         sCDemoParam.skipped = FALSE;
-        GCTX_ProcManagerQueueProc(OVERLAY_ID(264), &CDEMO_PROC_FUNCTIONS, &sCDemoParam);
+        GCTX_ProcManagerQueueProc(OVERLAY_ID(264), &SCRIPTED_DEMO_PROC_FUNCTIONS, &sCDemoParam);
         *state = 3;
         break;
     case 3:

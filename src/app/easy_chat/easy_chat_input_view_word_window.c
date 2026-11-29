@@ -20,10 +20,10 @@
 // as the list scrolls, with a cursor, a scroll bar and the number words as actors. The names are ours, guessed
 
 // How many number words there are, shown as actors
-#define WORDWIN_NUMBER_COUNT 10
+#define WORD_WINDOW_NUMBER_COUNT 10
 // How many words the window draws at a time, and its rows' height
-#define WORDWIN_DRAW_WORDS 16
-#define WORDWIN_LINE_HEIGHT 24
+#define WORD_WINDOW_DRAW_WORDS 16
+#define WORD_WINDOW_LINE_HEIGHT 24
 
 // The group of the number words
 #define GROUP_NUMBERS 11
@@ -49,7 +49,7 @@ struct EasyChatInputViewWordWindow {
     CellActor *cursor;
     BOOL cursorVisible;
     CellActor *scrollBar;
-    CellActor *numberActor[WORDWIN_NUMBER_COUNT];
+    CellActor *numberActor[WORD_WINDOW_NUMBER_COUNT];
     StringBuf *str;
     EasyChatInputViewToolBlendWork blend;
     EasyChatInputViewToolScrollWork scroll;
@@ -122,7 +122,7 @@ static void EasyChatInputViewWordWindow_SetupActors(EasyChatInputViewWordWindow 
     work->scrollBar = EasyChatInputView_AddActor(work->vwk, &res, 244, SCROLL_BAR_TOP, 5, NNS_G2D_VRAM_TYPE_2DMAIN);
     CellActor_SetSequence(work->scrollBar, 18);
     CellActor_SetVisible(work->scrollBar, FALSE);
-    for (i = 0; i < WORDWIN_NUMBER_COUNT; i++) {
+    for (i = 0; i < WORD_WINDOW_NUMBER_COUNT; i++) {
         EasyChatInputView_GetObjResource2(work->vwk, &numberResource, 0);
         work->numberActor[i] =
             EasyChatInputView_AddActor(work->vwk, &numberResource, 0, 0, 0, NNS_G2D_VRAM_TYPE_2DMAIN);
@@ -138,14 +138,14 @@ void EasyChatInputViewWordWindow_SetupWords(EasyChatInputViewWordWindow *work) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win), 0);
     EasyChatInputViewWordWindow_ResetScroll(work);
     count = EasyChatInput_GetCategoryWordMax(work->mwk);
-    if (count > WORDWIN_DRAW_WORDS) {
-        count = WORDWIN_DRAW_WORDS;
+    if (count > WORD_WINDOW_DRAW_WORDS) {
+        count = WORD_WINDOW_DRAW_WORDS;
     }
     y = work->y;
     for (i = 0; i < count; i++) {
         EasyChatInputViewWordWindow_PrintWord(work, i, y);
         if (i & 1) {
-            y += WORDWIN_LINE_HEIGHT;
+            y += WORD_WINDOW_LINE_HEIGHT;
         }
     }
     BmpWindow_FlushChar(work->win);
@@ -158,14 +158,14 @@ void EasyChatInputViewWordWindow_RedrawWords(EasyChatInputViewWordWindow *work, 
     EasyChatInputViewWordWindow_ResetScroll(work);
     work->top = top * 2;
     count = EasyChatInput_GetCategoryWordMax(work->mwk);
-    if (count > WORDWIN_DRAW_WORDS) {
-        count = WORDWIN_DRAW_WORDS;
+    if (count > WORD_WINDOW_DRAW_WORDS) {
+        count = WORD_WINDOW_DRAW_WORDS;
     }
     y = work->y;
     for (i = 0; i < count; i++) {
         EasyChatInputViewWordWindow_PrintWord(work, work->top + i, y);
         if (i & 1) {
-            y += WORDWIN_LINE_HEIGHT;
+            y += WORD_WINDOW_LINE_HEIGHT;
         }
     }
     BmpWindow_FlushChar(work->win);
@@ -207,7 +207,7 @@ BOOL EasyChatInputViewWordWindow_WaitFadeOut(EasyChatInputViewWordWindow *work) 
 
     if (work->seq == 0) {
         if (EasyChatInputViewTool_WaitBlend(&work->blend)) {
-            for (i = 0; i < WORDWIN_NUMBER_COUNT; i++) {
+            for (i = 0; i < WORD_WINDOW_NUMBER_COUNT; i++) {
                 CellActor_SetVisible(work->numberActor[i], FALSE);
             }
             GFL_BGSystemSetBGEnabled(2, FALSE);
@@ -240,7 +240,7 @@ void EasyChatInputViewWordWindow_MoveCursor(EasyChatInputViewWordWindow *work, u
 
     if (pos != -1) {
         actorPosition.x = (pos & 1) * 112 + 62;
-        actorPosition.y = (pos / 2 + 1) * WORDWIN_LINE_HEIGHT;
+        actorPosition.y = (pos / 2 + 1) * WORD_WINDOW_LINE_HEIGHT;
         CellActor_SetSurfacePosition(work->cursor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
         CellActor_SetSequence(work->cursor, CURSOR_ANIM);
     }
@@ -258,7 +258,7 @@ void EasyChatInputViewWordWindow_StartScroll(EasyChatInputViewWordWindow *work, 
     count = vector * 2;
     start = work->top;
     newTop = start + count;
-    dy = vector * WORDWIN_LINE_HEIGHT;
+    dy = vector * WORD_WINDOW_LINE_HEIGHT;
     newY = work->y + dy;
     if (vector < 0) {
         start = newTop;
@@ -267,7 +267,7 @@ void EasyChatInputViewWordWindow_StartScroll(EasyChatInputViewWordWindow *work, 
         vector = -vector;
     } else {
         y = work->y + 192;
-        start += WORDWIN_DRAW_WORDS;
+        start += WORD_WINDOW_DRAW_WORDS;
         if (count + start > EasyChatInput_GetCategoryWordMax(work->mwk)) {
             count--;
         }
@@ -275,7 +275,7 @@ void EasyChatInputViewWordWindow_StartScroll(EasyChatInputViewWordWindow *work, 
     for (i = 0; i < count; i++) {
         EasyChatInputViewWordWindow_PrintWord(work, start + i, y);
         if (i & 1) {
-            y += WORDWIN_LINE_HEIGHT;
+            y += WORD_WINDOW_LINE_HEIGHT;
         }
     }
     work->y = newY;
@@ -378,10 +378,10 @@ static void EasyChatInputViewWordWindow_ClearScrollArea(EasyChatInputViewWordWin
 
     if (vector > 0) {
         start = (work->y + 192) & 0xff;
-        end = (start + vector * WORDWIN_LINE_HEIGHT) & 0xff;
+        end = (start + vector * WORD_WINDOW_LINE_HEIGHT) & 0xff;
     } else {
         end = work->y;
-        start = (end + vector * WORDWIN_LINE_HEIGHT) & 0xff;
+        start = (end + vector * WORD_WINDOW_LINE_HEIGHT) & 0xff;
     }
     if (start < end) {
         GFL_BitmapFillArea(BmpWindow_GetBitmap(work->win), 0, start, 208, end - start, 0);
@@ -438,7 +438,7 @@ void EasyChatInputViewWordWindow_StartCursorDecide(EasyChatInputViewWordWindow *
     CellActor_SetVisible(work->cursor, TRUE);
     if (pos != -1) {
         actorPosition.x = (pos & 1) * 112 + 62;
-        actorPosition.y = (pos / 2 + 1) * WORDWIN_LINE_HEIGHT;
+        actorPosition.y = (pos / 2 + 1) * WORD_WINDOW_LINE_HEIGHT;
         CellActor_SetSurfacePosition(work->cursor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
         CellActor_SetSequence(work->cursor, CURSOR_ANIM_DECIDE);
     }

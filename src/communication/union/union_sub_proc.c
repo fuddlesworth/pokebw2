@@ -260,7 +260,7 @@ static BOOL UnionCommand_Trade(GameSystem *gsys, UnionSystem *unisys, Field *fie
         if (GSYS_GetProcManagerState(gsys) != PROCMGR_DONE) {
             break;
         }
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             *step = STEP_OPEN_FIELD;
         } else {
             trade->next = TRADE_NEXT_EVOLVE;
@@ -312,7 +312,7 @@ static BOOL UnionCommand_App(GameSystem *gsys, UnionSystem *unisys, Field *field
     GameEvent *chain;
     u32 joined;
 
-    if (GFL_NetErrCheck() && *step > UNION_APP_COMMAND_STEP_CREATE_UNION_APP &&
+    if (GFL_NetErrorCheck() && *step > UNION_APP_COMMAND_STEP_CREATE_UNION_APP &&
         *step <= UNION_APP_COMMAND_STEP_START_PROC) {
         *step = UNION_APP_COMMAND_STEP_FREE_UNION_APP;
     }
@@ -605,7 +605,7 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
         *step = UNION_COLOSSEUM_COMMAND_STEP_BUILD_PARTY;
         break;
     case UNION_COLOSSEUM_COMMAND_STEP_BUILD_PARTY:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             *step = UNION_COLOSSEUM_COMMAND_STEP_NET_ERROR;
             break;
         }
@@ -628,7 +628,7 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
         (*step)++;
         break;
     case UNION_COLOSSEUM_COMMAND_STEP_WAIT_PARTY_SYNC:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             *step = UNION_COLOSSEUM_COMMAND_STEP_NET_ERROR;
             break;
         }
@@ -637,7 +637,7 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
         }
         break;
     case UNION_COLOSSEUM_COMMAND_STEP_SEND_PARTY:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             *step = UNION_COLOSSEUM_COMMAND_STEP_NET_ERROR;
             break;
         }
@@ -646,7 +646,7 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
         }
         break;
     case UNION_COLOSSEUM_COMMAND_STEP_WAIT_PARTIES:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             *step = UNION_COLOSSEUM_COMMAND_STEP_NET_ERROR;
             break;
         }
@@ -668,7 +668,7 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
         (*step)++;
         break;
     case UNION_COLOSSEUM_COMMAND_STEP_UPDATE_FRIEND_RECORDS:
-        if (!GFL_NetErrCheck()) {
+        if (!GFL_NetErrorCheck()) {
             wifiList = GameData_GetWifiList(GSYS_GetGameData(gsys));
             count = GFL_NetGetNegotiatedCount();
             isRedTeam = colosseum->positions[selfId] & 1;

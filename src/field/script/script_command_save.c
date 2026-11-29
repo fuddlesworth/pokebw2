@@ -44,8 +44,8 @@ static GameEventReturnCode EventSaveData_Callback(GameEvent *event, u32 *state, 
 
     switch (*state) {
     case SAVE_STATE_START:
-        save->saveIcon = FieldSaveanime_Create(heapId, field);
-        FieldSaveanime_Start(save->saveIcon);
+        save->saveIcon = FieldSaveAnim_Create(heapId, field);
+        FieldSaveAnim_Start(save->saveIcon);
         if (FieldSubscreen_GetScreenID(subscreen) == FIELD_SUBSCREEN_ID_SAVE_REPORT) {
             FieldSubscreen_Report_InitSave(subscreen);
             FieldSubscreen_Report_StartBar(subscreen);
@@ -88,8 +88,8 @@ static GameEventReturnCode EventSaveData_Callback(GameEvent *event, u32 *state, 
         }
         break;
     case SAVE_STATE_END:
-        FieldSaveanime_Stop(save->saveIcon);
-        FieldSaveanime_Delete(save->saveIcon);
+        FieldSaveAnim_Stop(save->saveIcon);
+        FieldSaveAnim_Delete(save->saveIcon);
         *state = SAVE_STATE_DONE;
         break;
     case SAVE_STATE_DONE:

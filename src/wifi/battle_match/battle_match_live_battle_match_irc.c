@@ -159,14 +159,14 @@ void LiveBattleMatchIrc_Main(LiveBattleMatchIrc *irc) {
 }
 
 BOOL LiveBattleMatchIrc_CheckError(LiveBattleMatchIrc *irc) {
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         if (irc->p_delivery != NULL) {
             DeliveryIrc_End(irc->p_delivery);
             irc->p_delivery = NULL;
         }
-        GFL_NetErrShutdown();
-        GFL_NetErrShowScreen();
-        GFL_NetErrClear();
+        GFL_NetErrorShutdown();
+        GFL_NetErrorShowScreen();
+        GFL_NetErrorClear();
         return TRUE;
     }
     return FALSE;

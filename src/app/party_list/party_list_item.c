@@ -449,7 +449,7 @@ void PokemonList_UpdateLevelUp(PokemonListWork *work) {
         u8 row;
 
         work->statsWindow = BmpWindow_CreateDynamic(0, 1, 1, 14, 12, 14, TRUE);
-        BmpWindow_DrawFrame(work->statsWindow, WINFRAME_TRANSFER_VBLANK, 1, 12);
+        BmpWindow_DrawFrame(work->statsWindow, WINDOW_FRAME_TRANSFER_VBLANK, 1, 12);
         GFL_BitmapFill(BmpWindow_GetBitmap(work->statsWindow), 15);
         BmpWindow_Transfer(work->statsWindow);
         for (i = 0; i < 6; i++) {
@@ -538,7 +538,7 @@ void PokemonList_UpdateLevelUp(PokemonListWork *work) {
             work->subState = PARTY_LIST_LEVELUP_LEARN_MOVES;
             GFL_SoundSEPlay(SEQ_SE_MESSAGE);
             BmpWindow_ClearScreen(work->statsWindow);
-            BmpWindow_ClearFrame(work->statsWindow, WINFRAME_TRANSFER_VBLANK);
+            BmpWindow_ClearFrame(work->statsWindow, WINDOW_FRAME_TRANSFER_VBLANK);
             BmpWindow_Free(work->statsWindow);
             work->statsWindow = NULL;
         }

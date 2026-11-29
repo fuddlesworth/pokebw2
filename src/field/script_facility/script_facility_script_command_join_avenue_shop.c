@@ -1542,7 +1542,7 @@ static void JoinAvenueShop_PrintBagCount(JoinAvenueShopWork *work, u16 item) {
     StringBuf *stringBuffer = GFL_StringBufCreate(20, work->heapId);
     GFLBitmap *bitmap;
 
-    BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_BAG_COUNT], WINFRAME_TRANSFER_NONE, 228, 9);
+    BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_BAG_COUNT], WINDOW_FRAME_TRANSFER_NONE, 228, 9);
     WordSetNumber(work->wordSet, 0, BagSave_GetItemCountByID(work->bag, item, work->heapId), 3, NUMBER_PAD_NONE, 1);
     GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
     bitmap = BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_BAG_COUNT]);
@@ -1656,7 +1656,7 @@ static void JoinAvenueShop_PrintMessage(JoinAvenueShopWork *work, u32 messageId)
     BmpWindow *window;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]), 15);
-    BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINFRAME_TRANSFER_NOW, 228, 9);
+    BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINDOW_FRAME_TRANSFER_NOW, 228, 9);
     stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->message, stringBuffer);
     GFL_StringBufFree(stringBuffer);
@@ -1676,7 +1676,7 @@ static void JoinAvenueShop_PrintMessageNoWait(JoinAvenueShopWork *work, u32 mess
     StringBuf *stringBuffer;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]), 15);
-    BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINFRAME_TRANSFER_NOW, 228, 9);
+    BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINDOW_FRAME_TRANSFER_NOW, 228, 9);
     stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->message, stringBuffer);
     GFL_StringBufFree(stringBuffer);
@@ -1688,7 +1688,7 @@ static void JoinAvenueShop_PrintMessageNoWait(JoinAvenueShopWork *work, u32 mess
 
 static void JoinAvenueShop_DrawMessageFrame(BmpWindow *window) {
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
-    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_NOW, 228, 9);
+    BmpWindow_DrawFrame(window, WINDOW_FRAME_TRANSFER_NOW, 228, 9);
 }
 
 // JoinAvenueShop_PrintMessage in the frame that is there already

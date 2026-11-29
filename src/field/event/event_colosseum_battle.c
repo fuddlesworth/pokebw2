@@ -55,7 +55,7 @@ static GameEventReturnCode EventColosseumBattle_Callback(GameEvent *event, u32 *
     case COLOSSEUM_BATTLE_STEP_BATTLE:
         args.setup = &work->setup;
         args.players = work->players;
-        args.markNetErrShown = FALSE;
+        args.markNetErrorShown = FALSE;
         GameEvent_ChainNext(event, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_ID(10), eventMakeFunction, &args));
         (*state)++;
         break;

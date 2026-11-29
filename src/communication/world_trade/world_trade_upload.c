@@ -273,7 +273,7 @@ int WorldTrade_Upload_Init(WorldTradeWork *work, int seq) {
     Upload_BgGraphicSet(work);
     Upload_BmpWindowInit(work);
     WorldTrade_SetPartnerExchangePosition(work);
-    GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
+    GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLD_TRADE);
     WorldTrade_WifiIconAdd(work);
     work->subprocessSequence = UPLOAD_SEQUENCE_START;
     work->subLcdBgKeep = 0;
@@ -364,8 +364,8 @@ static void Upload_BgInit(void) {
         GFL_BGSystemClearScript(2);
         GFL_BGSystemSetBGEnabled(2, TRUE);
     }
-    GFL_BGSystemClearCharCore(0, 32, 0, HEAPID_WORLDTRADE);
-    GFL_BGSystemClearCharCore(1, 32, 0, HEAPID_WORLDTRADE);
+    GFL_BGSystemClearCharCore(0, 32, 0, HEAPID_WORLD_TRADE);
+    GFL_BGSystemClearCharCore(1, 32, 0, HEAPID_WORLD_TRADE);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
@@ -376,16 +376,16 @@ static void Upload_BgExit(void) {
 }
 
 static void Upload_BgGraphicSet(WorldTradeWork *work) {
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLDTRADE);
-    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_WORLDTRADE);
-    LoadSystemMessageBox(0, 31, 11, 0, HEAPID_WORLDTRADE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLD_TRADE);
+    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_WORLD_TRADE);
+    LoadSystemMessageBox(0, 31, 11, 0, HEAPID_WORLD_TRADE);
     // The trade room only shows once the player walked in
     if (work->demoEnd == 0) {
         GFL_BGSystemSetBGEnabled(4, FALSE);
         GFL_BGSystemSetBGEnabled(5, FALSE);
         GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
     }
-    if (work->oldSubProcess == WORLDTRADE_DEMO) {
+    if (work->oldSubProcess == WORLD_TRADE_DEMO) {
         WorldTrade_SubLcdBgGraphicSet(work);
         WorldTrade_SubLcdWindowGraphicSet(work);
     }
@@ -408,7 +408,7 @@ static void Upload_BmpWindowDelete(WorldTradeWork *work) {
 }
 
 static void Upload_InitWork(WorldTradeWork *work) {
-    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
+    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLD_TRADE);
 }
 
 static void Upload_FreeWork(WorldTradeWork *work) {
@@ -445,8 +445,8 @@ static int Upload_SubSequenceStart(WorldTradeWork *work) {
     case WT_MODE_POKEMON_EVO_SAVE:
         Enter_MessagePrintNoStream(work, work->messageManager, 0x9a, 1, 0xf0f);
         work->subprocessSequence = UPLOAD_SEQUENCE_NOW_SAVE_MESSAGE;
-        work->subNextProcess = WORLDTRADE_TITLE;
-        GFL_NetSetIconScreen(TRUE, HEAPID_WORLDTRADE);
+        work->subNextProcess = WORLD_TRADE_TITLE;
+        GFL_NetSetIconScreen(TRUE, HEAPID_WORLD_TRADE);
         break;
     default:
         GFL_ASSERT(0);
@@ -467,8 +467,8 @@ static int Upload_SubSequenceEvilCheckStart(WorldTradeWork *work) {
     work->uploadPokemonData.localCode = Country_GetValidRegion(
         work->uploadPokemonData.countryCode, work->uploadPokemonData.localCode, work->uploadPokemonData.langCode);
     work->evilCheck =
-        NHttpRap_Create(HEAPID_WORLDTRADE, PlayerInfo_GetProfileId(work->param->mystatus), work->wifiLoginBuffer);
-    NHttpRap_BeginPost(work->evilCheck, HEAPID_WORLDTRADE, PokemonParty_GetPkmRawSize(), 1);
+        NHttpRap_Create(HEAPID_WORLD_TRADE, PlayerInfo_GetProfileId(work->param->mystatus), work->wifiLoginBuffer);
+    NHttpRap_BeginPost(work->evilCheck, HEAPID_WORLD_TRADE, PokemonParty_GetPkmRawSize(), 1);
     NHttpRap_AddPostData(work->evilCheck, pkm, PokemonParty_GetPkmRawSize());
     ret = NHttpRap_SendValidate(work->evilCheck);
     GFL_ASSERT(ret);
@@ -487,32 +487,32 @@ static int Upload_SubSequenceEvilCheckResult(WorldTradeWork *work) {
 
         switch (status) {
         case HTTP_STATUS_BAD_REQUEST:
-            GFL_NetErrRecordWifi(0x41);
-            GFL_NetErrShow(0);
+            GFL_NetErrorRecordWifi(0x41);
+            GFL_NetErrorShow(0);
             NHttpRap_EndRequest(work->evilCheck);
             NHttpRap_FreePostData(work->evilCheck);
             NHttpRap_Destroy(work->evilCheck);
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_END;
             return WT_SEQUENCE_MAIN;
         case HTTP_STATUS_UNAUTHORIZED:
-            GFL_NetErrRecordWifi(0x42);
-            GFL_NetErrShow(0);
+            GFL_NetErrorRecordWifi(0x42);
+            GFL_NetErrorShow(0);
             NHttpRap_EndRequest(work->evilCheck);
             NHttpRap_FreePostData(work->evilCheck);
             NHttpRap_Destroy(work->evilCheck);
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_END;
             return WT_SEQUENCE_MAIN;
         case HTTP_STATUS_REQUEST_TIMEOUT:
-            GFL_NetErrRecordWifi(0x44);
-            GFL_NetErrShow(0);
+            GFL_NetErrorRecordWifi(0x44);
+            GFL_NetErrorShow(0);
             NHttpRap_EndRequest(work->evilCheck);
             NHttpRap_FreePostData(work->evilCheck);
             NHttpRap_Destroy(work->evilCheck);
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_END;
             return WT_SEQUENCE_MAIN;
         default:
-            GFL_NetErrRecordWifi(0x43);
-            GFL_NetErrShow(0);
+            GFL_NetErrorRecordWifi(0x43);
+            GFL_NetErrorShow(0);
             NHttpRap_EndRequest(work->evilCheck);
             NHttpRap_FreePostData(work->evilCheck);
             NHttpRap_Destroy(work->evilCheck);
@@ -531,7 +531,7 @@ static int Upload_SubSequenceEvilCheckResult(WorldTradeWork *work) {
                     // Check once more with the trainer's name replaced
                     work->evilCheckRetry++;
                     work->subprocessSequence = UPLOAD_SEQUENCE_EVIL_CHECK_START;
-                    Upload_ReplaceBadName((PartyPkm *)work->uploadPokemonData.postData, HEAPID_WORLDTRADE);
+                    Upload_ReplaceBadName((PartyPkm *)work->uploadPokemonData.postData, HEAPID_WORLD_TRADE);
                 } else {
                     work->connectErrorNumber = -7;
                     work->subprocessSequence = UPLOAD_SEQUENCE_RETURN_TITLE_MESSAGE;
@@ -539,7 +539,7 @@ static int Upload_SubSequenceEvilCheckResult(WorldTradeWork *work) {
             } else if (work->evilCheckRetry == 0) {
                 work->evilCheckRetry++;
                 work->subprocessSequence = UPLOAD_SEQUENCE_EVIL_CHECK_START;
-                Upload_ReplaceBadName((PartyPkm *)work->uploadPokemonData.postData, HEAPID_WORLDTRADE);
+                Upload_ReplaceBadName((PartyPkm *)work->uploadPokemonData.postData, HEAPID_WORLD_TRADE);
             } else {
                 work->connectErrorNumber = -7;
                 work->subprocessSequence = UPLOAD_SEQUENCE_RETURN_TITLE_MESSAGE;
@@ -551,22 +551,22 @@ static int Upload_SubSequenceEvilCheckResult(WorldTradeWork *work) {
         work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
         NHttpRap_FreePostData(work->evilCheck);
         NHttpRap_Destroy(work->evilCheck);
-        GFL_NetErrShutdown();
+        GFL_NetErrorShutdown();
         NetState_ClearWifiError();
-        GFL_NetErrClear();
+        GFL_NetErrorClear();
         NetState_ClearError();
     }
     return WT_SEQUENCE_MAIN;
 }
 
 static int Upload_SubSequenceNameCheckStart(WorldTradeWork *work) {
-    StringBuf *name = GFL_StringBufCreate(8, HEAPID_WORLDTRADE);
+    StringBuf *name = GFL_StringBufCreate(8, HEAPID_WORLD_TRADE);
     const u16 *str;
     u32 i;
 
     GFL_StringBufLoadFixedString(name, work->uploadPokemonData.name, 8);
     MI_CpuFill8(&work->nameCheck, 0, sizeof(WorldTradeNameCheck));
-    work->nameCheck.heapId = HEAPID_WORLDTRADE;
+    work->nameCheck.heapId = HEAPID_WORLD_TRADE;
     str = GFL_StringBufGetStringPtr(name);
     for (i = 0; i < GFL_StringBufGetCharCount(name) + 1; i++) {
         u16 c = str[i];
@@ -599,7 +599,7 @@ static int Upload_SubSequenceNameCheckWait(WorldTradeWork *work) {
             // A bad name is replaced with the version's default
             u16 *dest = work->uploadPokemonData.name;
             MessageData *messageData =
-                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_WORLDTRADE);
+                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_WORLD_TRADE);
             StringBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
             const u16 *src;
             int i;
@@ -616,9 +616,9 @@ static int Upload_SubSequenceNameCheckWait(WorldTradeWork *work) {
     } else if (work->timeoutCount++ == UPLOAD_TIMEOUT) {
         work->connectErrorNumber = -5;
         work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-        GFL_NetErrShutdown();
+        GFL_NetErrorShutdown();
         NetState_ClearWifiError();
-        GFL_NetErrClear();
+        GFL_NetErrorClear();
         NetState_ClearError();
     }
     return WT_SEQUENCE_MAIN;
@@ -646,9 +646,9 @@ static int Upload_SubSequenceUploadResult(WorldTradeWork *work) {
         case DPW_TR_RESULT_CROWDED:
             work->connectErrorNumber = result;
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             break;
         case DPW_TR_RESULT_ALREADY_DEPOSITED:
@@ -671,9 +671,9 @@ static int Upload_SubSequenceUploadResult(WorldTradeWork *work) {
         case -15:
             work->connectErrorNumber = result;
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             break;
         case DPW_TR_RESULT_ERROR:
@@ -746,24 +746,24 @@ static int Upload_SubSequenceDownloadResult(WorldTradeWork *work) {
                 // Traded in the meantime: take back the Pokémon it was traded for
                 work->subprocessSequence = UPLOAD_SEQUENCE_SERVER_TRADE_CHECK;
             } else {
-                Upload_DownloadPokemonDataAdd(work, WorldTradeData_GetPkmPtr(work->param->worldtrade_data),
-                                              WorldTradeData_GetReturnBox(work->param->worldtrade_data),
+                Upload_DownloadPokemonDataAdd(work, WorldTradeData_GetPkmPtr(work->param->worldTrade_data),
+                                              WorldTradeData_GetReturnBox(work->param->worldTrade_data),
                                               work->uploadPokemonData.isTrade);
                 work->subprocessSequence = UPLOAD_SEQUENCE_SAVE;
             }
             break;
         case DPW_TR_RESULT_ALREADY_TRADED:
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             break;
         case DPW_TR_RESULT_NOT_FOUND:
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             break;
         case DPW_TR_RESULT_CANCELED:
@@ -775,9 +775,9 @@ static int Upload_SubSequenceDownloadResult(WorldTradeWork *work) {
         case -15:
             work->connectErrorNumber = result;
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             break;
         case DPW_TR_RESULT_ERROR:
@@ -873,9 +873,9 @@ static int Upload_SubSequenceExchangeResult(WorldTradeWork *work) {
         case -15:
             work->connectErrorNumber = result;
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             break;
         case DPW_TR_RESULT_ERROR:
@@ -966,16 +966,16 @@ static int Upload_SubSequenceServerTradeCheckResult(WorldTradeWork *work) {
         case DPW_TR_RESULT_ALREADY_TRADED:
             // The deposited Pokémon is gone from the server: take back the save's copy
             work->depositFlag = 0;
-            if (WorldTradeData_GetFlag(work->param->worldtrade_data)) {
-                PartyPkm *pkm = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
+            if (WorldTradeData_GetFlag(work->param->worldTrade_data)) {
+                PartyPkm *pkm = WorldTrade_AllocPartyPkm(HEAPID_WORLD_TRADE);
 
-                WorldTradeData_GetPkm(work->param->worldtrade_data, pkm);
+                WorldTradeData_GetPkm(work->param->worldTrade_data, pkm);
                 loadPokemonNicknameToStringBuffer(work->wordSet, 0, pkm);
                 work->errorMesNumber = 2;
                 work->subprocessSequence = UPLOAD_SEQUENCE_TIMEOUT_SAVE;
-                Upload_DownloadPokemonDataAdd(work, pkm, WorldTradeData_GetReturnBox(work->param->worldtrade_data),
+                Upload_DownloadPokemonDataAdd(work, pkm, WorldTradeData_GetReturnBox(work->param->worldTrade_data),
                                               FALSE);
-                WorldTradeData_SetFlag(work->param->worldtrade_data, 0);
+                WorldTradeData_SetFlag(work->param->worldTrade_data, 0);
                 GFL_HeapFree(pkm);
             } else {
                 Upload_ReturnProcess(work);
@@ -983,14 +983,14 @@ static int Upload_SubSequenceServerTradeCheckResult(WorldTradeWork *work) {
             break;
         case DPW_TR_RESULT_NOT_FOUND:
             work->depositFlag = 0;
-            if (WorldTradeData_GetFlag(work->param->worldtrade_data)) {
-                PartyPkm *pkm = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
+            if (WorldTradeData_GetFlag(work->param->worldTrade_data)) {
+                PartyPkm *pkm = WorldTrade_AllocPartyPkm(HEAPID_WORLD_TRADE);
 
-                WorldTradeData_GetPkm(work->param->worldtrade_data, pkm);
+                WorldTradeData_GetPkm(work->param->worldTrade_data, pkm);
                 loadPokemonNicknameToStringBuffer(work->wordSet, 0, pkm);
                 work->errorMesNumber = 3;
                 work->subprocessSequence = UPLOAD_SEQUENCE_TIMEOUT_SAVE;
-                WorldTradeData_SetFlag(work->param->worldtrade_data, 0);
+                WorldTradeData_SetFlag(work->param->worldTrade_data, 0);
                 GFL_HeapFree(pkm);
             }
             break;
@@ -1000,9 +1000,9 @@ static int Upload_SubSequenceServerTradeCheckResult(WorldTradeWork *work) {
         case -15:
             work->connectErrorNumber = result;
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             break;
         case DPW_TR_RESULT_ERROR:
@@ -1016,7 +1016,7 @@ static int Upload_SubSequenceServerTradeCheckResult(WorldTradeWork *work) {
 }
 
 static int Upload_SubSequenceServerTradeCheckEnd(WorldTradeWork *work) {
-    WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
     work->subprocessSequence = UPLOAD_SEQUENCE_END;
     return WT_SEQUENCE_MAIN;
 }
@@ -1052,9 +1052,9 @@ static int Upload_SubSequenceServerDownloadResult(WorldTradeWork *work) {
         case -15:
             work->connectErrorNumber = result;
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             return WT_SEQUENCE_MAIN;
         case DPW_TR_RESULT_ERROR:
@@ -1082,12 +1082,12 @@ static int Upload_SubSequenceServerDownloadResult(WorldTradeWork *work) {
 // Goes back to the screen that started the server check
 static void Upload_ReturnProcess(WorldTradeWork *work) {
     switch (work->subReturnProcess) {
-    case WORLDTRADE_TITLE:
-        WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+    case WORLD_TRADE_TITLE:
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
         work->subprocessSequence = UPLOAD_SEQUENCE_END;
         break;
-    case WORLDTRADE_MY_POKEMON:
-        WorldTrade_SubProcessChange(work, WORLDTRADE_MY_POKEMON, 3);
+    case WORLD_TRADE_MY_POKEMON:
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_MY_POKEMON, 3);
         work->subprocessSequence = UPLOAD_SEQUENCE_END;
         break;
     }
@@ -1127,7 +1127,7 @@ static void Upload_MakeTradeExchangeInfo(WorldTradeWork *work, PartyPkm *receive
     gameData = GSYS_GetGameData(work->param->gsys);
     avenuePartner = WorldTrade_MakePartnerStatus(trainerData);
     joinAvenue = SaveControl_GetJoinAvenue(work->param->savedata);
-    entry = JoinAvenueEntry_Create(HEAPID_TAIL(HEAPID_WORLDTRADE));
+    entry = JoinAvenueEntry_Create(HEAPID_TAIL(HEAPID_WORLD_TRADE));
     JoinAvenueEntry_Init(entry, avenuePartner, PokemonParty_GetParam(received, PKM_PARAM_SPECIES, NULL), 6);
     JoinAvenue_Add(joinAvenue, gameData, entry, 2);
     JoinAvenueEntry_Free(entry);
@@ -1173,18 +1173,18 @@ static int Upload_SubSequenceCancelWait(WorldTradeWork *work) {
 static int Upload_SubSequenceServerServiceEnd(WorldTradeWork *work) {
     DpwTr_End();
     WorldTrade_TimeIconDel(work);
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLD_TRADE);
     work->subprocessSequence = UPLOAD_SEQUENCE_START;
     return WT_SEQUENCE_FADEOUT;
 }
 
 static int Upload_SubSequenceDownloadExStart(WorldTradeWork *work) {
     Upload_DownloadPokemonDataAdd(work, (PartyPkm *)work->uploadPokemonData.postData,
-                                  WorldTradeData_GetReturnBox(work->param->worldtrade_data),
+                                  WorldTradeData_GetReturnBox(work->param->worldTrade_data),
                                   work->uploadPokemonData.isTrade);
     Upload_WifiHistoryDataSet(work->param->wifihistory, &work->uploadPokemonData);
     Upload_MakeTradeExchangeInfo(work, (PartyPkm *)work->uploadPokemonData.postData, &work->uploadPokemonData, NULL);
-    WorldTradeData_SetFlag(work->param->worldtrade_data, 0);
+    WorldTradeData_SetFlag(work->param->worldTrade_data, 0);
     work->subprocessSequence = UPLOAD_SEQUENCE_SAVE;
     Upload_SetSaveNextSequence(work, UPLOAD_SEQUENCE_DOWNLOAD_EX_FINISH, UPLOAD_SEQUENCE_DOWNLOAD_SUCCESS_MESSAGE);
     return WT_SEQUENCE_MAIN;
@@ -1209,9 +1209,9 @@ static int Upload_SubSequenceDownloadExFinishResult(WorldTradeWork *work) {
         case DPW_TR_RESULT_ALREADY_TRADED:
             work->connectErrorNumber = result;
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             break;
         case DPW_TR_RESULT_NOT_FOUND:
@@ -1239,27 +1239,27 @@ static int Upload_SubSequenceMain(WorldTradeWork *work) {
 
 static int Upload_SubSequenceUploadSuccessMessage(WorldTradeWork *work) {
     work->depositFlag = 1;
-    WorldTrade_SubProcessChange(work, WORLDTRADE_DEMO, WT_MODE_UPLOAD);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_DEMO, WT_MODE_UPLOAD);
     work->subprocessSequence = UPLOAD_SEQUENCE_END;
     return WT_SEQUENCE_MAIN;
 }
 
 static int Upload_SubSequenceDownloadSuccessMessage(WorldTradeWork *work) {
     work->depositFlag = 0;
-    WorldTrade_SubProcessChange(work, WORLDTRADE_DEMO, WT_MODE_DOWNLOAD);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_DEMO, WT_MODE_DOWNLOAD);
     work->subprocessSequence = UPLOAD_SEQUENCE_END;
     return WT_SEQUENCE_MAIN;
 }
 
 static int Upload_SubSequenceExchangeSuccessMessage(WorldTradeWork *work) {
-    WorldTrade_SubProcessChange(work, WORLDTRADE_DEMO, WT_MODE_EXCHANGE);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_DEMO, WT_MODE_EXCHANGE);
     work->subprocessSequence = UPLOAD_SEQUENCE_END;
     return WT_SEQUENCE_MAIN;
 }
 
 static int Upload_SubSequenceDownloadExSuccessMessage(WorldTradeWork *work) {
     work->depositFlag = 0;
-    WorldTrade_SubProcessChange(work, WORLDTRADE_DEMO, WT_MODE_DOWNLOAD_EX);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_DEMO, WT_MODE_DOWNLOAD_EX);
     work->subprocessSequence = UPLOAD_SEQUENCE_SAVE;
     return WT_SEQUENCE_MAIN;
 }
@@ -1289,9 +1289,9 @@ static int Upload_SubSequenceServerPokemonDeleteWait(WorldTradeWork *work) {
         case DPW_TR_RESULT_ALREADY_DEPOSITED:
             work->connectErrorNumber = result;
             work->subprocessSequence = UPLOAD_SEQUENCE_ERROR_MESSAGE;
-            GFL_NetErrShutdown();
+            GFL_NetErrorShutdown();
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             break;
         case DPW_TR_RESULT_SERVER_MAINTENANCE:
@@ -1313,7 +1313,7 @@ static int Upload_SubSequenceServerPokemonDeleteWait(WorldTradeWork *work) {
 static int Upload_SubSequenceExchangeFailedMessage(WorldTradeWork *work) {
     Enter_MessagePrintNoStream(work, work->messageManager, 0x99, 1, 0xf0f);
     WorldTrade_SetNextSequence(work, UPLOAD_SEQUENCE_MES_WAIT_BUTTON, UPLOAD_SEQUENCE_END);
-    WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
     WorldTrade_TimeIconDel(work);
     WorldTrade_SubLcdMatchObjHide(work);
     return WT_SEQUENCE_MAIN;
@@ -1382,7 +1382,7 @@ static int Upload_SubSequenceErrorMessage(WorldTradeWork *work) {
     } else {
         WorldTrade_SetNextSequence(work, UPLOAD_SEQUENCE_MES_WAIT, UPLOAD_SEQUENCE_CANCEL);
     }
-    WorldTrade_SubProcessChange(work, WORLDTRADE_ENTER, WT_MODE_RELOGIN);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_ENTER, WT_MODE_RELOGIN);
     WorldTrade_TimeIconDel(work);
     return WT_SEQUENCE_MAIN;
 }
@@ -1393,14 +1393,14 @@ static int Upload_SubSequenceErrorEnd(WorldTradeWork *work) {
     } else {
         work->subprocessSequence = UPLOAD_SEQUENCE_CANCEL;
     }
-    WorldTrade_SubProcessChange(work, WORLDTRADE_ENTER, WT_MODE_RELOGIN);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_ENTER, WT_MODE_RELOGIN);
     return WT_SEQUENCE_MAIN;
 }
 
 static int Upload_SubSequenceReturnTitleMessage(WorldTradeWork *work) {
     Upload_PrintError(work);
     WorldTrade_SetNextSequence(work, UPLOAD_SEQUENCE_MES_WAIT, UPLOAD_SEQUENCE_END);
-    WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
     WorldTrade_TimeIconDel(work);
     if (work->searchResult > 0) {
         WorldTrade_SubLcdMatchObjHide(work);
@@ -1451,7 +1451,7 @@ static int Upload_SubSequenceTimeoutSave(WorldTradeWork *work) {
 
 static int Upload_SubSequenceTimeoutSaveWait(WorldTradeWork *work) {
     if (GameData_UpdateSave(GSYS_GetGameData(work->param->gsys)) == SAVE_RESULT_OK) {
-        WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
         WorldTrade_TimeIconDel(work);
         Enter_MessagePrintNoStream(work, work->messageManager, work->errorMesNumber, 1, 0xf0f);
         WorldTrade_SetNextSequence(work, UPLOAD_SEQUENCE_MES_WAIT_BUTTON, UPLOAD_SEQUENCE_SERVER_TRADE_CHECK_END);
@@ -1463,12 +1463,12 @@ static int Upload_SubSequenceEnd(WorldTradeWork *work) {
     WorldTrade_TimeIconDel(work);
     if (work->subOutFlag == 1) {
         if (GXS_GetMasterBrightness() == -16) {
-            GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
+            GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLD_TRADE);
         } else {
-            GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
+            GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLD_TRADE);
         }
     } else {
-        GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
+        GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLD_TRADE);
     }
     work->subprocessSequence = UPLOAD_SEQUENCE_START;
     return WT_SEQUENCE_FADEOUT;
@@ -1493,12 +1493,12 @@ static int Upload_SubSequenceMessageWaitButton(WorldTradeWork *work) {
 // Takes the Pokémon to deposit or trade out of its box or the party, keeping a copy in the save when keep is set
 static void Upload_UploadPokemonDataDelete(WorldTradeWork *work, BOOL keep) {
     if (work->boxTrayNumber != BOX_TRAY_PARTY) {
-        PartyPkm *pkm = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
+        PartyPkm *pkm = WorldTrade_AllocPartyPkm(HEAPID_WORLD_TRADE);
 
         WorldTrade_BoxPkmToPartyPkm(
             BoxSaveAccessor_GetPkm(work->param->mybox, work->boxTrayNumber, work->boxCursorPosition), pkm);
         if (keep) {
-            WorldTradeData_SetPkm(work->param->worldtrade_data, pkm, work->boxTrayNumber);
+            WorldTradeData_SetPkm(work->param->worldTrade_data, pkm, work->boxTrayNumber);
         }
         BoxSaveAccessor_ClearPkm(work->param->mybox, work->boxTrayNumber, work->boxCursorPosition);
         GFL_HeapFree(pkm);
@@ -1507,14 +1507,14 @@ static void Upload_UploadPokemonDataDelete(WorldTradeWork *work, BOOL keep) {
         GameData *gameData;
 
         if (keep) {
-            WorldTradeData_SetPkm(work->param->worldtrade_data, pkm, work->boxTrayNumber);
+            WorldTradeData_SetPkm(work->param->worldTrade_data, pkm, work->boxTrayNumber);
         }
         PokemonParty_RemovePkm(work->param->myparty, work->boxCursorPosition);
         gameData = GSYS_GetGameData(work->param->gsys);
         checkChatotInParty(getChatterDataAddress(gameData), GameData_GetParty(gameData));
     }
     if (keep) {
-        WorldTradeData_SetFlag(work->param->worldtrade_data, 1);
+        WorldTradeData_SetFlag(work->param->worldTrade_data, 1);
     }
 }
 
@@ -1532,7 +1532,7 @@ static void Upload_DownloadPokemonDataAdd(WorldTradeWork *work, PartyPkm *pkm, i
                               PML_UtilDerivePkmSex(PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
                                                    PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL),
                                                    PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL)));
-        Upload_TradeDateUpDate(work->param->worldtrade_data, UPLOAD_DATE_DEPOSIT_TRADE);
+        Upload_TradeDateUpDate(work->param->worldTrade_data, UPLOAD_DATE_DEPOSIT_TRADE);
     }
     if (boxNumber == BOX_TRAY_PARTY) {
         int count;
@@ -1549,7 +1549,7 @@ static void Upload_DownloadPokemonDataAdd(WorldTradeWork *work, PartyPkm *pkm, i
         work->evoPokemonInfo.boxNumber = boxNumber;
         work->evoPokemonInfo.pos = pos;
     }
-    WorldTradeData_SetFlag(work->param->worldtrade_data, 0);
+    WorldTradeData_SetFlag(work->param->worldTrade_data, 0);
 }
 
 static void Upload_ExchangePokemonDataAdd(WorldTradeWork *work, PartyPkm *pkm, Dpw_Tr_Data *upload,
@@ -1579,7 +1579,7 @@ static void Upload_ExchangePokemonDataAdd(WorldTradeWork *work, PartyPkm *pkm, D
         work->evoPokemonInfo.boxNumber = boxNumber;
         work->evoPokemonInfo.pos = pos;
     }
-    Upload_TradeDateUpDate(work->param->worldtrade_data, UPLOAD_DATE_EXCHANGE);
+    Upload_TradeDateUpDate(work->param->worldTrade_data, UPLOAD_DATE_EXCHANGE);
 }
 
 // Records the date of a deposit or a trade
@@ -1626,7 +1626,7 @@ static void Upload_SetSaveNextSequence(WorldTradeWork *work, u16 nextSequence1st
 
 // Whether the save took the Pokémon back while the server still had it
 static BOOL Upload_DuplicateCheck(WorldTradeWork *work) {
-    if (WorldTradeData_GetFlag(work->param->worldtrade_data) == 0 && work->depositFlag != 0) {
+    if (WorldTradeData_GetFlag(work->param->worldTrade_data) == 0 && work->depositFlag != 0) {
         return TRUE;
     }
     return FALSE;

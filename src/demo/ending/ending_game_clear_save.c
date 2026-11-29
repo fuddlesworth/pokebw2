@@ -303,7 +303,7 @@ static void GameClearSave_Free(GameClearSave *save) {
     GFL_TCBExManagerFreeTasks(save->tcbManager);
     GFL_TCBExManagerFree(save->tcbManager);
     save->tcbManager = NULL;
-    BmpWindow_ClearFrame(save->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(save->window, WINDOW_FRAME_TRANSFER_NOW);
     BmpWindow_Free(save->window);
     GFL_StringBufFree(save->stringBuf);
     GFL_WordSetSystemFree(save->wordSet);
@@ -364,7 +364,7 @@ static void GameClearSave_PrintMessage(GameClearSave *save, u32 messageId, s16 x
     save->stream = PrintStream_Create(save->window, x, y, save->stringBuf, save->font, TextSpeed_GetCurrentWait(),
                                       save->tcbManager, 0, save->heapId, 0xf0f);
     GFL_StringBufFree(message);
-    BmpWindow_DrawFrame(save->window, WINFRAME_TRANSFER_NONE, 1, 12);
+    BmpWindow_DrawFrame(save->window, WINDOW_FRAME_TRANSFER_NONE, 1, 12);
 }
 
 // Sets the record of the play time of the first clear to hours, minutes and seconds in decimal

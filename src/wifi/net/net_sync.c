@@ -35,7 +35,7 @@ void NetSync_Update(NetSyncWork *work) {
     case STATE_READY:
         break;
     }
-    if (GFL_NetErrCheck() && work->error == 0) {
+    if (GFL_NetErrorCheck() && work->error == 0) {
         work->error = 1;
     }
 }

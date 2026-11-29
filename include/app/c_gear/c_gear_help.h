@@ -12,8 +12,8 @@
 typedef struct {
     PlayerInfo *playerInfo;
     GameSystem *gsys;
-} CGHelpParam;
+} CGearHelpParam;
 
-extern GameProcFunctions CG_HELP_PROC_FUNCTIONS;
+extern GameProcFunctions C_GEAR_HELP_PROC_FUNCTIONS;
 
 #endif // POKEBW2_APP_C_GEAR_C_GEAR_HELP_H

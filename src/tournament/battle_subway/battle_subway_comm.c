@@ -213,7 +213,7 @@ void BSubwayComm_SetSendData(BSubwayScriptWork *bsw, u16 mode, u16 value) {
 BOOL BSubwayComm_Send(BSubwayScriptWork *bsw) {
     u16 command;
 
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         return TRUE;
     }
     command = bsw->sendCommand;
@@ -233,7 +233,7 @@ void BSubwayComm_SetRecvMode(BSubwayScriptWork *bsw, u8 mode) {
 BOOL BSubwayComm_CheckRecv(BSubwayScriptWork *bsw, u16 *var) {
     u8 count;
 
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         return TRUE;
     }
     count = 1;

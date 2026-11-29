@@ -56,7 +56,7 @@ static void WorldTrade_FreeCellActor(WorldTradeWork *work);
 static void WorldTrade_ServerWaitTimeFunction(WorldTradeWork *work);
 static void WorldTrade_SetPassive(BOOL main);
 
-const GameProcFunctions WORLDTRADE_PROC_FUNCTIONS = {
+const GameProcFunctions WORLD_TRADE_PROC_FUNCTIONS = {
     WorldTradeProc_Init,
     WorldTradeProc_Main,
     WorldTradeProc_End,
@@ -83,29 +83,29 @@ static BOOL WorldTradeProc_Init(GameProc *proc, u32 *state, void *param, void *d
 
     GFL_OvlLoad(OVERLAY_ID(189));
     GFL_OvlLoad(OVERLAY_ID(139));
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WORLDTRADE, 0x30100);
-    work = GFL_ProcInitSubsystem(proc, sizeof(WorldTradeWork), HEAPID_WORLDTRADE);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_WORLD_TRADE, 0x30100);
+    work = GFL_ProcInitSubsystem(proc, sizeof(WorldTradeWork), HEAPID_WORLD_TRADE);
     MI_CpuFill8(work, 0, sizeof(WorldTradeWork));
     sWorldTradeWork = work;
 
-    work->demoPokemon = WorldTrade_AllocPartyPkm(HEAPID_WORLDTRADE);
-    work->procManager = CreateGameProcManager(HEAPID_WORLDTRADE);
+    work->demoPokemon = WorldTrade_AllocPartyPkm(HEAPID_WORLD_TRADE);
+    work->procManager = CreateGameProcManager(HEAPID_WORLD_TRADE);
     work->tcbBuffer =
-        GFL_HeapAllocate(HEAPID_WORLDTRADE, GFL_TCBManagerCalculationAllocSize(8), FALSE, "worldtrade.c", 161);
+        GFL_HeapAllocate(HEAPID_WORLD_TRADE, GFL_TCBManagerCalculationAllocSize(8), FALSE, "worldtrade.c", 161);
     work->tcbManager = GFL_TCBManagerCreate(8, work->tcbBuffer);
     WorldTrade_PrintInit(&work->print, wtParam->config);
 
-    work->wordSet = GFL_WordSetSystemCreate(11, 64, HEAPID_WORLDTRADE);
+    work->wordSet = GFL_WordSetSystemCreate(11, 64, HEAPID_WORLD_TRADE);
     work->messageManager =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLDTRADE, HEAPID_WORLDTRADE);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLDTRADE, HEAPID_WORLD_TRADE);
     work->lobbyMessageManager =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_CLUB, HEAPID_WORLDTRADE);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_CLUB, HEAPID_WORLD_TRADE);
     work->systemMessageManager =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_WORLDTRADE);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_WORLD_TRADE);
     work->monsNameManager =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, HEAPID_WORLDTRADE);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, HEAPID_WORLD_TRADE);
     work->countryNameManager =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, HEAPID_WORLDTRADE);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, HEAPID_WORLD_TRADE);
 
     WorldTrade_InitWork(work, wtParam);
     GFL_BGSystemInitVRAM(0);
@@ -188,7 +188,7 @@ static BOOL WorldTradeProc_End(GameProc *proc, u32 *state, void *param, void *da
     WorldTrade_PrintExit(&work->print);
 
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_WORLDTRADE);
+    GFL_HeapDelete(HEAPID_WORLD_TRADE);
     GFL_OvlUnload(OVERLAY_ID(139));
     GFL_OvlUnload(OVERLAY_ID(189));
     return TRUE;
@@ -214,7 +214,10 @@ static void WorldTrade_VramBankSet(const BGSystemVRAMConfig *config) {
 
 static void WorldTrade_InitWork(WorldTradeWork *work, WorldTradeParam *param) {
     GFL_ASSERT(param->savedata != NULL);
-    GFL_ASSERT(param->worldtrade_data != NULL);
+    // GFL_ASSERT written out: the game prints the names this code had before, for worldTrade_data (worldtrade_data)
+    if (!(param->worldTrade_data != NULL)) {
+        GFL_DebugAssertFail("", 0, "param->worldtrade_data != NULL");
+    }
     GFL_ASSERT(param->systemdata != NULL);
     GFL_ASSERT(param->myparty != NULL);
     GFL_ASSERT(param->mybox != NULL);
@@ -225,8 +228,8 @@ static void WorldTrade_InitWork(WorldTradeWork *work, WorldTradeParam *param) {
     GFL_ASSERT(param->record != NULL);
 
     work->param = param;
-    work->subProcess = WORLDTRADE_ENTER;
-    WorldTrade_SubProcessChange(work, WORLDTRADE_ENTER, WT_MODE_LOGIN);
+    work->subProcess = WORLD_TRADE_ENTER;
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_ENTER, WT_MODE_LOGIN);
     work->titleCursorPosition = 0;
     work->search.characterNo = 0;
     work->search.gender = 3;
@@ -273,30 +276,30 @@ static void WorldTrade_InitCellActor(WorldTradeWork *work, const BGSystemVRAMCon
     u16 *colors;
     int i;
 
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
-    CellActorSystem_Create(&sCellActorSystemSetup, vramConfig, HEAPID_WORLDTRADE);
-    work->cellActorUnit = CellActorUnit_Create(96, 0, HEAPID_WORLDTRADE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLD_TRADE);
+    CellActorSystem_Create(&sCellActorSystemSetup, vramConfig, HEAPID_WORLD_TRADE);
+    work->cellActorUnit = CellActorUnit_Create(96, 0, HEAPID_WORLD_TRADE);
 
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR] =
-        CellActorSystem_LoadChars(arc, 0x11, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadChars(arc, 0x11, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT] =
-        CellActorSystem_LoadPltt(arc, 8, CELL_ACTOR_VRAM_MAIN, 0, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadPltt(arc, 8, CELL_ACTOR_VRAM_MAIN, 0, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL] =
-        CellActorSystem_LoadCellAnims(arc, 0x12, 0x13, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadCellAnims(arc, 0x12, 0x13, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR] =
-        CellActorSystem_LoadChars(arc, 0x27, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadChars(arc, 0x27, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL] =
-        CellActorSystem_LoadCellAnims(arc, 0x28, 0x29, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadCellAnims(arc, 0x28, 0x29, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR] =
-        CellActorSystem_LoadChars(arc, 0x24, TRUE, CELL_ACTOR_VRAM_SUB, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadChars(arc, 0x24, TRUE, CELL_ACTOR_VRAM_SUB, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT] =
-        CellActorSystem_LoadPltt(arc, 7, CELL_ACTOR_VRAM_SUB, 0, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadPltt(arc, 7, CELL_ACTOR_VRAM_SUB, 0, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL] =
-        CellActorSystem_LoadCellAnims(arc, 0x25, 0x26, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadCellAnims(arc, 0x25, 0x26, HEAPID_WORLD_TRADE);
     GFL_ArcToolFree(arc);
 
     // The Pokémon icons' palettes, and a copy at half brightness for icons that can't be chosen
-    plttBuf = GFL_G2DIOReadNCLR(7, 0, &pltt, HEAPID_WORLDTRADE);
+    plttBuf = GFL_G2DIOReadNCLR(7, 0, &pltt, HEAPID_WORLD_TRADE);
     DC_FlushRange(pltt->pRawData, 0x60);
     GX_LoadOBJPltt(pltt->pRawData, 0xa0, 0x60);
     colors = pltt->pRawData;
@@ -319,13 +322,13 @@ static void WorldTrade_InitCellActor(WorldTradeWork *work, const BGSystemVRAMCon
         cellFile = 0xc;
         plttFile = 4;
     }
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_WORLDTRADE);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR] =
-        CellActorSystem_LoadChars(arc, charFile, FALSE, CELL_ACTOR_VRAM_SUB, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadChars(arc, charFile, FALSE, CELL_ACTOR_VRAM_SUB, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_PLTT] =
-        CellActorSystem_LoadPlttRange(arc, plttFile, CELL_ACTOR_VRAM_SUB, 0, 0, 1, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadPlttRange(arc, plttFile, CELL_ACTOR_VRAM_SUB, 0, 0, 1, HEAPID_WORLD_TRADE);
     work->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CELL] =
-        CellActorSystem_LoadCellAnims(arc, cellFile, animFile, HEAPID_WORLDTRADE);
+        CellActorSystem_LoadCellAnims(arc, cellFile, animFile, HEAPID_WORLD_TRADE);
     GFL_ArcToolFree(arc);
 }
 
@@ -346,7 +349,7 @@ void WorldTrade_TouchWindowYesNoMakeEx(WorldTradeWork *wk, int y, int cgx, int p
     GFL_ASSERT(wk->task_work == NULL);
 
     wk->task_resource =
-        AppTaskMenuResource_Create((u8)frame, (u8)palette, wk->print.font, wk->print.printQueue, HEAPID_WORLDTRADE);
+        AppTaskMenuResource_Create((u8)frame, (u8)palette, wk->print.font, wk->print.printQueue, HEAPID_WORLD_TRADE);
     {
         AppTaskMenuItem items[2] = {
             { NULL, 0x39e3, 0 },
@@ -357,7 +360,7 @@ void WorldTrade_TouchWindowYesNoMakeEx(WorldTradeWork *wk, int y, int cgx, int p
         MI_CpuFill8(&init, 0, sizeof(AppTaskMenuInit));
         items[0].str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, Worldtrade_Text_Yes);
         items[1].str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, Worldtrade_Text_No);
-        init.heapId = HEAPID_WORLDTRADE;
+        init.heapId = HEAPID_WORLD_TRADE;
         init.itemCount = 2;
         init.items = items;
         init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
@@ -418,7 +421,7 @@ void WorldTrade_SelectBoxInit(WorldTradeWork *wk, u8 frame, int count, int y) {
     }
     GFL_ASSERT(wk->task_work == NULL);
 
-    wk->task_resource = AppTaskMenuResource_Create(frame, 10, wk->print.font, wk->print.printQueue, HEAPID_WORLDTRADE);
+    wk->task_resource = AppTaskMenuResource_Create(frame, 10, wk->print.font, wk->print.printQueue, HEAPID_WORLD_TRADE);
     {
         AppTaskMenuItem itemWork[3] = {
             { NULL, 0x39e3, 0 },
@@ -435,7 +438,7 @@ void WorldTrade_SelectBoxInit(WorldTradeWork *wk, u8 frame, int count, int y) {
         for (i = 0; i < count; i++) {
             itemWork[i].str = wk->menuList[i].text;
         }
-        init.heapId = HEAPID_WORLDTRADE;
+        init.heapId = HEAPID_WORLD_TRADE;
         init.itemCount = count;
         init.items = itemWork;
         init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
@@ -546,7 +549,7 @@ void WorldTrade_BoxPokemonNumberGetStart(WorldTradeWork *work) {
 }
 
 void WorldTrade_TimeIconAdd(WorldTradeWork *work) {
-    work->timeWaitWork = WaitIcon_Create(GFL_VBlankGetTCBManager(), work->messageWindow, 15, 16, HEAPID_WORLDTRADE);
+    work->timeWaitWork = WaitIcon_Create(GFL_VBlankGetTCBManager(), work->messageWindow, 15, 16, HEAPID_WORLD_TRADE);
 }
 
 void WorldTrade_TimeIconDel(WorldTradeWork *work) {
@@ -602,8 +605,8 @@ void WorldTrade_InitGraphics(WorldTradeWork *work) {
     GFL_BGSystemSetEnabledBGsA(0);
     GFL_BGSystemSetEnabledBGsB(0);
     WorldTrade_SetupCellActors(work);
-    GFL_BGSystemCreate(HEAPID_WORLDTRADE);
-    BmpWindow_InitAllocator(HEAPID_WORLDTRADE);
+    GFL_BGSystemCreate(HEAPID_WORLD_TRADE);
+    BmpWindow_InitAllocator(HEAPID_WORLD_TRADE);
     {
         BGSystemLCDConfig config = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
         GFL_BGSystemSetLCDConfig(&config);
@@ -632,5 +635,5 @@ void WorldTrade_ExitGraphics(WorldTradeWork *work) {
 
 void WorldTrade_ShowFatalError(WorldTradeWork *work) {
     GameData_CancelSave(GSYS_GetGameData(work->param->gsys));
-    GFL_NetErrShowWifi(0x29);
+    GFL_NetErrorShowWifi(0x29);
 }

@@ -18,7 +18,7 @@ enum {
     HEAPID_NET = 0x8,
     HEAPID_DEVICE_ALLOC = 0x9,
     HEAPID_STARTMENU = 0xb,
-    HEAPID_DLP = 0xc,
+    HEAPID_DOWNLOAD_PLAY = 0xc,
     // Not from swan: the bag's heap, overlay 142
     HEAPID_BAG = 0xe,
     // Not from swan: the heap of the Nintendo Wi-Fi Connection settings, overlay 182
@@ -46,12 +46,12 @@ enum {
     // Not from swan: the summary screen's heap
     HEAPID_POKEMON_STATUS = 0x42,
     // Not from swan: the Global Trade Station's heap
-    HEAPID_WORLDTRADE = 0x48,
-    HEAPID_MICTEST = 0x49,
+    HEAPID_WORLD_TRADE = 0x48,
+    HEAPID_MICROPHONE_TEST = 0x49,
     // Not from swan: the musical photo's heap, overlay 209
     HEAPID_MUSICAL_SHOT = 0x4a,
-    HEAPID_BOX2 = 0x4b,
-    HEAPID_BOX2_APP = 0x4c,
+    HEAPID_BOX = 0x4b,
+    HEAPID_BOX_APP = 0x4c,
     HEAPID_FIELD_PARTICLE = 0x50,
     // Not from swan: the phrase select's heap
     HEAPID_EASY_CHAT_SELECT = 0x51,
@@ -87,20 +87,20 @@ enum {
     HEAPID_UNITY_TOWER_FLOOR_SELECT = 0x7a,
     // Not from swan: the Pokédex opening's
     HEAPID_POKEDEX_OPEN = 0x7e,
-    HEAPID_CDEMO = 0x7f,
+    HEAPID_SCRIPTED_DEMO = 0x7f,
     // Not from swan: the heap of the Battle Subway's records screen (overlay 141)
     HEAPID_BATTLE_SUBWAY_RECORDS = 0x80,
     HEAPID_SAVEDATA_DELETE = 0x81,
     // Not from swan: the heap of the diplomas, overlays 313 to 315
     HEAPID_AWARD = 0x83,
-    HEAPID_PDC = 0x85,
+    HEAPID_ENTREE_FOREST_CAPTURE = 0x85,
     // Not from swan: the heap of the "THE END" picture (overlay 267) and of the subway map (overlay 317), which never
     // run together
     HEAPID_THE_END = 0x88,
     HEAPID_SUBWAY_MAP = 0x88,
     HEAPID_FIELD_CELL_ACTOR = 0x89,
     // Not from swan: the C-Gear's help screens' heap, overlay 200
-    HEAPID_CG_HELP = 0x8a,
+    HEAPID_C_GEAR_HELP = 0x8a,
     // Not from swan: the credits' heap, overlay 266
     HEAPID_STAFF_ROLL = 0x8e,
     HEAPID_EGG_DEMO = 0x8f,

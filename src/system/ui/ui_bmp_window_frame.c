@@ -69,9 +69,9 @@ void BmpWindow_DrawFrame(BmpWindow *window, u8 transfer, u16 frameChar, u8 frame
 
     BmpWindow_DrawFrameCore(bg, BmpWindow_GetPositionX(window), BmpWindow_GetPositionY(window),
                             BmpWindow_GetWidth1(window), BmpWindow_GetHeight2(window), framePalette, frameChar);
-    if (transfer == WINFRAME_TRANSFER_NOW) {
+    if (transfer == WINDOW_FRAME_TRANSFER_NOW) {
         GFL_BGSystemLoadScript(bg);
-    } else if (transfer == WINFRAME_TRANSFER_VBLANK) {
+    } else if (transfer == WINDOW_FRAME_TRANSFER_VBLANK) {
         GFL_BGSystemQueueScriptLoad(bg);
     }
 }
@@ -85,9 +85,9 @@ void BmpWindow_ClearFrame(BmpWindow *window, u8 transfer) {
 
     GFL_BGSystemFillScriptArea(bg, 0, BmpWindow_GetPositionX(window) - 1, BmpWindow_GetPositionY(window) - 1,
                                BmpWindow_GetWidth1(window) + 2, BmpWindow_GetHeight2(window) + 2, 0);
-    if (transfer == WINFRAME_TRANSFER_NOW) {
+    if (transfer == WINDOW_FRAME_TRANSFER_NOW) {
         GFL_BGSystemLoadScript(bg);
-    } else if (transfer == WINFRAME_TRANSFER_VBLANK) {
+    } else if (transfer == WINDOW_FRAME_TRANSFER_VBLANK) {
         GFL_BGSystemQueueScriptLoad(bg);
     }
 }

@@ -1389,7 +1389,7 @@ static void GtsNegotiation_StateOpenMainMenu(GtsNegotiationWork *work) {
         if (work->errorFrames++ < 3) {
             return;
         }
-        GFL_NetErrApplyBrightness();
+        GFL_NetErrorApplyBrightness();
         work->errorShown = FALSE;
     }
     if (!GCTX_HIDIsUsingTouch()) {
@@ -1581,7 +1581,7 @@ static BOOL GtsNegotiationProc_Init(GameProc *proc, u32 *state, void *param, voi
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, work->heapId);
     GFL_SoundBGMPlay(SEQ_BGM_GTS, 0xffff);
     GFL_NetSetIconScreen(TRUE, work->heapId);
-    GFL_NetErrSetKeepDark(TRUE);
+    GFL_NetErrorSetKeepDark(TRUE);
     GtsNegotiation_ChangeState(work, GtsNegotiation_StateOpenMainMenu, 2520);
     return TRUE;
 }
@@ -1592,7 +1592,7 @@ static BOOL GtsNegotiationProc_Main(GameProc *proc, u32 *state, void *param, voi
     BOOL done = TRUE;
 
     if (func != NULL) {
-        if (!GFL_NetErrCheck()) {
+        if (!GFL_NetErrorCheck()) {
             func(work);
         }
         done = FALSE;
@@ -1610,7 +1610,7 @@ static BOOL GtsNegotiationProc_Main(GameProc *proc, u32 *state, void *param, voi
     GtsNegotiationDisplay_Main(work->disp);
     GtsNegotiationMessage_Update(work->msg);
     if (GFL_NetIsInitialized()) {
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             switch (DWCRapCommon_CheckError(TRUE, TRUE)) {
             case DWCRAP_RESULT_DISCONNECTED:
             case DWCRAP_RESULT_TIMEOUT:
@@ -1623,11 +1623,11 @@ static BOOL GtsNegotiationProc_Main(GameProc *proc, u32 *state, void *param, voi
                 Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);
                 break;
             case DWCRAP_RESULT_NET_ERROR:
-                GFL_NetErrShowFatal();
+                GFL_NetErrorShowFatal();
                 break;
             }
         }
-    } else if (GFL_NetErrCheck()) {
+    } else if (GFL_NetErrorCheck()) {
         done = TRUE;
     }
     return done;
@@ -1636,7 +1636,7 @@ static BOOL GtsNegotiationProc_Main(GameProc *proc, u32 *state, void *param, voi
 static BOOL GtsNegotiationProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     GtsNegotiationWork *work = data;
 
-    GFL_NetErrClearKeepDark();
+    GFL_NetErrorClearKeepDark();
     if (!GFL_WipeIsFinished()) {
         return FALSE;
     }

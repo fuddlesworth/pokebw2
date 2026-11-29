@@ -222,7 +222,7 @@ void MusicalShotInfo_Main(MusicalShotInfo *info) {
             } else {
                 info->state = MUSICAL_SHOT_INFO_STATE_END;
             }
-        } else if (GFL_NetErrCheck()) {
+        } else if (GFL_NetErrorCheck()) {
             AppTaskMenu_Free(info->menu);
             info->state = MUSICAL_SHOT_INFO_STATE_END;
         }
@@ -230,7 +230,7 @@ void MusicalShotInfo_Main(MusicalShotInfo *info) {
     case MUSICAL_SHOT_INFO_STATE_SYNC:
         if (MusicalComm_IsTimingReached(info->comm, MUSICAL_SHOT_INFO_SYNC_ID) == TRUE) {
             info->state = MUSICAL_SHOT_INFO_STATE_END;
-        } else if (GFL_NetErrCheck()) {
+        } else if (GFL_NetErrorCheck()) {
             info->state = MUSICAL_SHOT_INFO_STATE_END;
         }
         break;

@@ -10,24 +10,30 @@
 #include "struct_decls.h"
 #include "system/game/game_config.h"
 
-typedef struct PdcMessage PdcMessage;
+typedef struct EntreeForestCaptureMessage EntreeForestCaptureMessage;
 
 // Overlay 172
-PdcMessage *PdcMessage_Create(Font *font, const Config *config, TCBExManager *tcbManager, HeapID heapId);
-void PdcMessage_Free(PdcMessage *msg);
+EntreeForestCaptureMessage *EntreeForestCaptureMessage_Create(Font *font, const Config *config,
+                                                              TCBExManager *tcbManager, HeapID heapId);
+void EntreeForestCaptureMessage_Free(EntreeForestCaptureMessage *msg);
 // The messages: "The Pokémon your Pokémon saw in the dream appeared!", "What will the player do?", "Come here,
 // Pokémon!", "Yes! Pokémon has joined your party!" and "The player left...". Each starts the window's fade in
-void PdcMessage_StartSawDream(PdcMessage *msg, PdcWork *pdc);
-void PdcMessage_StartWhatWill(PdcMessage *msg, PdcWork *pdc);
-void PdcMessage_StartComeHere(PdcMessage *msg, PdcWork *pdc);
-void PdcMessage_StartJoinedParty(PdcMessage *msg, PdcWork *pdc);
-void PdcMessage_StartLeft(PdcMessage *msg, PdcWork *pdc);
+void EntreeForestCaptureMessage_StartSawDream(EntreeForestCaptureMessage *msg,
+                                              EntreeForestCaptureWork *entreeForestCapture);
+void EntreeForestCaptureMessage_StartWhatWill(EntreeForestCaptureMessage *msg,
+                                              EntreeForestCaptureWork *entreeForestCapture);
+void EntreeForestCaptureMessage_StartComeHere(EntreeForestCaptureMessage *msg,
+                                              EntreeForestCaptureWork *entreeForestCapture);
+void EntreeForestCaptureMessage_StartJoinedParty(EntreeForestCaptureMessage *msg,
+                                                 EntreeForestCaptureWork *entreeForestCapture);
+void EntreeForestCaptureMessage_StartLeft(EntreeForestCaptureMessage *msg,
+                                          EntreeForestCaptureWork *entreeForestCapture);
 // Runs a frame of the message, which returns whether it is done
-BOOL PdcMessage_Step(PdcMessage *msg);
+BOOL EntreeForestCaptureMessage_Step(EntreeForestCaptureMessage *msg);
 // Starts fading the window out, and whether that is done
-void PdcMessage_StartHide(PdcMessage *msg);
-BOOL PdcMessage_IsHideDone(PdcMessage *msg);
+void EntreeForestCaptureMessage_StartHide(EntreeForestCaptureMessage *msg);
+BOOL EntreeForestCaptureMessage_IsHideDone(EntreeForestCaptureMessage *msg);
 // Whether the message has finished printing, once
-BOOL PdcMessage_ConsumeFinished(PdcMessage *msg);
+BOOL EntreeForestCaptureMessage_ConsumeFinished(EntreeForestCaptureMessage *msg);
 
 #endif // POKEBW2_BATTLE_ENTREE_FOREST_CAPTURE_ENTREE_FOREST_CAPTURE_MESSAGE_H

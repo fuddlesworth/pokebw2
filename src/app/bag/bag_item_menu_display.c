@@ -1038,7 +1038,7 @@ void ItemMenuDisplay_SetPocketTab(ItemMenuWork *work, u32 pocket) {
 }
 
 void ItemMenuDisplay_ClearMessageWindow(ItemMenuWork *work) {
-    BmpWindow_ClearFrame(work->messageWindow.window, WINFRAME_TRANSFER_VBLANK);
+    BmpWindow_ClearFrame(work->messageWindow.window, WINDOW_FRAME_TRANSFER_VBLANK);
 }
 
 // Opens the item menu with the messages of its entries
@@ -1203,7 +1203,7 @@ void ItemMenuDisplay_ShowMessage(ItemMenuWork *work, BOOL stream) {
     } else {
         ItemMenuDisplay_Print(work, window, work->expandBuf, 0, 0, PRINT_COLOR(1, 2, 15));
     }
-    BmpWindow_DrawFrame(window->window, WINFRAME_TRANSFER_VBLANK, work->cursorImageChars, 13);
+    BmpWindow_DrawFrame(window->window, WINDOW_FRAME_TRANSFER_VBLANK, work->cursorImageChars, 13);
     ItemMenuDisplay_TransferScreen(window);
 }
 

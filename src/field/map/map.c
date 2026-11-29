@@ -1285,7 +1285,7 @@ u32 Field_GetCommKind(GameCommSystem *comm) {
 
     switch (state) {
     case GAME_COMM_NO_NULL:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             state = GameCommSystem_GetLastCommNumber(comm);
         }
         return state;

@@ -616,7 +616,7 @@ static void DebugGameStart_CreateWindows(DebugGameStartWork *work) {
     BmpWindow_FlushMap(work->questionWindow);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->questionWindow), 15);
     stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, work->question);
-    BmpWindow_DrawFrame(work->questionWindow, WINFRAME_TRANSFER_NOW, 1, 1);
+    BmpWindow_DrawFrame(work->questionWindow, WINDOW_FRAME_TRANSFER_NOW, 1, 1);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->questionWindow), 2, 2, stringBuffer, work->font);
     GFL_StringBufFree(stringBuffer);
     BmpWindow_FlushChar(work->questionWindow);
@@ -648,9 +648,9 @@ static void DebugGameStart_DrawCursor(DebugGameStartWork *work) {
 
     for (i = 0; i < 2; i++) {
         if (i == work->cursor) {
-            BmpWindow_DrawFrame(work->answerWindows[i], WINFRAME_TRANSFER_NOW, 1, 3);
+            BmpWindow_DrawFrame(work->answerWindows[i], WINDOW_FRAME_TRANSFER_NOW, 1, 3);
         } else {
-            BmpWindow_DrawFrame(work->answerWindows[i], WINFRAME_TRANSFER_NOW, 31, 4);
+            BmpWindow_DrawFrame(work->answerWindows[i], WINDOW_FRAME_TRANSFER_NOW, 31, 4);
         }
     }
 }

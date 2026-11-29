@@ -44,17 +44,17 @@ enum {
 
 // What a key or a touch on the word window does
 enum {
-    WORDWIN_RESULT_NONE,
-    WORDWIN_RESULT_CURSOR,
-    WORDWIN_RESULT_SCROLL,
-    WORDWIN_RESULT_SCROLL_CURSOR,
-    WORDWIN_RESULT_IGNORE,
-    WORDWIN_RESULT_DECIDE,
+    WORD_WINDOW_RESULT_NONE,
+    WORD_WINDOW_RESULT_CURSOR,
+    WORD_WINDOW_RESULT_SCROLL,
+    WORD_WINDOW_RESULT_SCROLL_CURSOR,
+    WORD_WINDOW_RESULT_IGNORE,
+    WORD_WINDOW_RESULT_DECIDE,
 };
 
 // How many words the word window shows, two to a row
-#define WORDWIN_VISIBLE_WORDS 14
-#define WORDWIN_ROWS 6
+#define WORD_WINDOW_VISIBLE_WORDS 14
+#define WORD_WINDOW_ROWS 6
 
 typedef BOOL (*EasyChatInputMainProc)(EasyChatInputWork *work, u32 *seq);
 typedef void (*EasyChatInputSubProc)(EasyChatInputWork *work, u32 *seq);
@@ -420,7 +420,7 @@ static void EasyChatInput_StartWordWindow(EasyChatInputWork *work) {
     GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     EasyChatInput_SetupWordWindow(&work->wordWindow, work);
     work->nextProc = EasyChatInput_MainProcWordWindow;
-    EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CATEGORY_TO_WORDWIN);
+    EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_CATEGORY_TO_WORD_WINDOW);
 }
 
 static BOOL EasyChatInput_MainProcEditArea(EasyChatInputWork *work, u32 *seq) {
@@ -1669,8 +1669,8 @@ static void EasyChatInput_SetupWordWindow(EasyChatInputWordWindow *ww, EasyChatI
     ww->scrollVector = 0;
     ww->onBack = 0;
     ww->selected = EASY_CHAT_WORD_NULL;
-    if (ww->wordMax > WORDWIN_VISIBLE_WORDS) {
-        ww->scrollMax = (ww->wordMax - WORDWIN_VISIBLE_WORDS) / 2 + (ww->wordMax & 1);
+    if (ww->wordMax > WORD_WINDOW_VISIBLE_WORDS) {
+        ww->scrollMax = (ww->wordMax - WORD_WINDOW_VISIBLE_WORDS) / 2 + (ww->wordMax & 1);
     } else {
         ww->scrollMax = 0;
     }
@@ -1697,35 +1697,35 @@ static u16 EasyChatInput_WordWindowGetScrollMax(const EasyChatInputWordWindow *w
 }
 
 enum {
-    EASY_CHAT_INPUT_WORDWIN_STEP_INPUT = 0,
-    EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL = 1,
-    EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL_CURSOR = 2,
-    EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_REDRAW = 3,
-    EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC = 4,
+    EASY_CHAT_INPUT_WORD_WINDOW_STEP_INPUT = 0,
+    EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_SCROLL = 1,
+    EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_SCROLL_CURSOR = 2,
+    EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_REDRAW = 3,
+    EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_NEXT_PROC = 4,
 };
 
 static BOOL EasyChatInput_MainProcWordWindow(EasyChatInputWork *work, u32 *seq) {
     switch (*seq) {
-    case EASY_CHAT_INPUT_WORDWIN_STEP_INPUT:
+    case EASY_CHAT_INPUT_WORD_WINDOW_STEP_INPUT:
         EasyChatInput_WordWindowInput(work, seq);
         break;
-    case EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL:
-        if (EasyChatInputView_WaitCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORDWIN)) {
-            *seq = EASY_CHAT_INPUT_WORDWIN_STEP_INPUT;
+    case EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_SCROLL:
+        if (EasyChatInputView_WaitCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORD_WINDOW)) {
+            *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_INPUT;
         }
         break;
-    case EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL_CURSOR:
-        if (EasyChatInputView_WaitCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORDWIN)) {
-            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
-            *seq = EASY_CHAT_INPUT_WORDWIN_STEP_INPUT;
+    case EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_SCROLL_CURSOR:
+        if (EasyChatInputView_WaitCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORD_WINDOW)) {
+            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORD_WINDOW_CURSOR);
+            *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_INPUT;
         }
         break;
-    case EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_REDRAW:
-        if (EasyChatInputView_WaitCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_REDRAW_WORDWIN)) {
-            *seq = EASY_CHAT_INPUT_WORDWIN_STEP_INPUT;
+    case EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_REDRAW:
+        if (EasyChatInputView_WaitCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_REDRAW_WORD_WINDOW)) {
+            *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_INPUT;
         }
         break;
-    case EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC:
+    case EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_NEXT_PROC:
         if (EasyChatInputView_WaitCommandAll(work->vwk)) {
             EasyChatInput_ChangeMainProc(work, work->nextProc);
             *seq = 0;
@@ -1737,44 +1737,44 @@ static BOOL EasyChatInput_MainProcWordWindow(EasyChatInputWork *work, u32 *seq) 
 
 static void EasyChatInput_WordWindowKey(EasyChatInputWork *work, u32 *seq) {
     switch (EasyChatInput_WordWindowCheckKey(&work->wordWindow, work->keyRepeat)) {
-    case WORDWIN_RESULT_CURSOR:
+    case WORD_WINDOW_RESULT_CURSOR:
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORD_WINDOW_CURSOR);
         return;
-    case WORDWIN_RESULT_SCROLL:
+    case WORD_WINDOW_RESULT_SCROLL:
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORDWIN);
-        *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL;
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORD_WINDOW);
+        *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_SCROLL;
         return;
-    case WORDWIN_RESULT_SCROLL_CURSOR:
+    case WORD_WINDOW_RESULT_SCROLL_CURSOR:
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORDWIN);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
-        *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL_CURSOR;
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORD_WINDOW);
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORD_WINDOW_CURSOR);
+        *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_SCROLL_CURSOR;
         return;
     }
     if (work->keyTrg & PAD_BUTTON_B) {
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_CATEGORY);
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORD_WINDOW_TO_CATEGORY);
         work->nextProc = EasyChatInput_MainProcCategory;
-        *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC;
+        *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_NEXT_PROC;
         return;
     }
     if (work->keyTrg & PAD_BUTTON_A) {
         if (work->wordWindow.onBack) {
             GFL_SoundSEPlay(SEQ_SE_CANCEL1);
-            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_CATEGORY);
+            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORD_WINDOW_TO_CATEGORY);
             work->nextProc = EasyChatInput_MainProcCategory;
-            *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC;
+            *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_NEXT_PROC;
             return;
         }
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         work->wordWindow.selected = EASY_CHAT_WORD_NULL;
         EasyChatInput_SetSelectWord(work);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_EDITAREA);
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORD_WINDOW);
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORD_WINDOW_TO_EDITAREA);
         work->nextProc = EasyChatInput_MainProcEditArea;
-        *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC;
+        *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_NEXT_PROC;
     }
 }
 
@@ -1799,7 +1799,7 @@ static int EasyChatInput_WordWindowTouchWord(EasyChatInputWork *work) {
         case EASY_CHAT_INPUT_VIEW_SCROLL_Y_EQUAL:
             work->scrollBarHeld = TRUE;
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
-            return WORDWIN_RESULT_NONE;
+            return WORD_WINDOW_RESULT_NONE;
         case EASY_CHAT_INPUT_VIEW_SCROLL_Y_ABOVE:
             work->scrollBarHeld = TRUE;
             EasyChatInputView_SetWordWindowScrollBarY(work->vwk, y);
@@ -1815,7 +1815,7 @@ static int EasyChatInput_WordWindowTouchWord(EasyChatInputWork *work) {
     GFL_HIDGetTouchPressedPoint(&x, &y);
     pos = work->wordWindow.top * 2;
     done = FALSE;
-    for (row = 0; row < WORDWIN_ROWS; row++) {
+    for (row = 0; row < WORD_WINDOW_ROWS; row++) {
         rects[0].top = row * 24 + 13;
         rects[0].bottom = rects[0].top + 22;
         for (col = 0; col < 2; col++) {
@@ -1825,7 +1825,7 @@ static int EasyChatInput_WordWindowTouchWord(EasyChatInputWork *work) {
                 work->wordWindow.selected = pos;
                 work->wordWindow.x = col;
                 work->wordWindow.y = row;
-                return WORDWIN_RESULT_DECIDE;
+                return WORD_WINDOW_RESULT_DECIDE;
             }
             pos++;
             if (pos >= work->wordWindow.wordMax - 2) {
@@ -1837,7 +1837,7 @@ static int EasyChatInput_WordWindowTouchWord(EasyChatInputWork *work) {
             break;
         }
     }
-    return WORDWIN_RESULT_NONE;
+    return WORD_WINDOW_RESULT_NONE;
 }
 
 static BOOL EasyChatInput_WordWindowTouchScrollBar(EasyChatInputWork *work) {
@@ -1854,48 +1854,48 @@ static BOOL EasyChatInput_WordWindowTouchScrollBar(EasyChatInputWork *work) {
 static void EasyChatInput_WordWindowTouch(EasyChatInputWork *work, u32 *seq) {
     if (EasyChatInput_TouchReturnButton(work) == 0) {
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_CATEGORY);
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORD_WINDOW_TO_CATEGORY);
         work->nextProc = EasyChatInput_MainProcCategory;
-        *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC;
+        *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_NEXT_PROC;
         return;
     }
     if (EasyChatInput_WordWindowTouchScrollBar(work) == TRUE) {
         switch (EasyChatInput_WordWindowScrollBarMove(work->vwk, &work->wordWindow)) {
-        case WORDWIN_RESULT_SCROLL:
-            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_REDRAW_WORDWIN);
-            *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_REDRAW;
+        case WORD_WINDOW_RESULT_SCROLL:
+            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_REDRAW_WORD_WINDOW);
+            *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_REDRAW;
             return;
-        case WORDWIN_RESULT_SCROLL_CURSOR:
-            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_REDRAW_WORDWIN);
-            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
-            *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_REDRAW;
+        case WORD_WINDOW_RESULT_SCROLL_CURSOR:
+            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_REDRAW_WORD_WINDOW);
+            EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORD_WINDOW_CURSOR);
+            *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_REDRAW;
             return;
         }
         return;
     }
     switch (EasyChatInput_WordWindowTouchWord(work)) {
-    case WORDWIN_RESULT_DECIDE:
+    case WORD_WINDOW_RESULT_DECIDE:
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         EasyChatInput_SetSelectWord(work);
         work->nextProc = EasyChatInput_MainProcEditArea;
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORDWIN_TO_EDITAREA);
-        *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_NEXT_PROC;
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORD_WINDOW);
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_WORD_WINDOW_TO_EDITAREA);
+        *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_NEXT_PROC;
         break;
-    case WORDWIN_RESULT_CURSOR:
+    case WORD_WINDOW_RESULT_CURSOR:
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORD_WINDOW_CURSOR);
         break;
-    case WORDWIN_RESULT_SCROLL:
+    case WORD_WINDOW_RESULT_SCROLL:
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_REDRAW_WORDWIN);
-        *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_REDRAW;
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_REDRAW_WORD_WINDOW);
+        *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_REDRAW;
         break;
-    case WORDWIN_RESULT_SCROLL_CURSOR:
+    case WORD_WINDOW_RESULT_SCROLL_CURSOR:
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORDWIN);
-        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORDWIN_CURSOR);
-        *seq = EASY_CHAT_INPUT_WORDWIN_STEP_WAIT_SCROLL_CURSOR;
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_SCROLL_WORD_WINDOW);
+        EasyChatInputView_SetCommand(work->vwk, EASY_CHAT_INPUT_VIEW_COMMAND_MOVE_WORD_WINDOW_CURSOR);
+        *seq = EASY_CHAT_INPUT_WORD_WINDOW_STEP_WAIT_SCROLL_CURSOR;
         break;
     }
 }
@@ -1918,74 +1918,74 @@ static int EasyChatInput_WordWindowCheckKey(EasyChatInputWordWindow *ww, u16 key
 
     if (key & PAD_KEY_DOWN) {
         if (ww->onBack) {
-            return WORDWIN_RESULT_IGNORE;
+            return WORD_WINDOW_RESULT_IGNORE;
         }
-        if (ww->y < WORDWIN_ROWS - 1) {
+        if (ww->y < WORD_WINDOW_ROWS - 1) {
             ww->y++;
             pos = EasyChatInput_WordWindowGetPosition(ww);
             if (pos < ww->wordMax - 2) {
-                return WORDWIN_RESULT_CURSOR;
+                return WORD_WINDOW_RESULT_CURSOR;
             }
             if (pos == ww->wordMax - 2) {
                 if (pos & 1) {
                     ww->x = 0;
-                    return WORDWIN_RESULT_CURSOR;
+                    return WORD_WINDOW_RESULT_CURSOR;
                 }
                 ww->y--;
-                return WORDWIN_RESULT_IGNORE;
+                return WORD_WINDOW_RESULT_IGNORE;
             }
             ww->y--;
-            return WORDWIN_RESULT_IGNORE;
+            return WORD_WINDOW_RESULT_IGNORE;
         }
         if (ww->top < ww->scrollMax) {
             ww->scrollVector = 1;
             ww->top++;
             pos = EasyChatInput_WordWindowGetPosition(ww);
             if (pos < ww->wordMax - 2) {
-                return WORDWIN_RESULT_SCROLL;
+                return WORD_WINDOW_RESULT_SCROLL;
             }
             ww->x = 0;
-            return WORDWIN_RESULT_SCROLL_CURSOR;
+            return WORD_WINDOW_RESULT_SCROLL_CURSOR;
         }
-        return WORDWIN_RESULT_IGNORE;
+        return WORD_WINDOW_RESULT_IGNORE;
     }
     if (key & PAD_KEY_UP) {
         if (ww->onBack) {
             ww->onBack = 0;
-            return WORDWIN_RESULT_CURSOR;
+            return WORD_WINDOW_RESULT_CURSOR;
         }
         if (ww->y != 0) {
             ww->y--;
-            return WORDWIN_RESULT_CURSOR;
+            return WORD_WINDOW_RESULT_CURSOR;
         }
         if (ww->top != 0) {
             ww->scrollVector = -1;
             ww->top--;
-            return WORDWIN_RESULT_SCROLL;
+            return WORD_WINDOW_RESULT_SCROLL;
         }
-        return WORDWIN_RESULT_IGNORE;
+        return WORD_WINDOW_RESULT_IGNORE;
     }
     if (key & PAD_KEY_LEFT) {
         if (ww->x == 1) {
             ww->x ^= 1;
             pos = EasyChatInput_WordWindowGetPosition(ww);
             if (pos < ww->wordMax - 2) {
-                return WORDWIN_RESULT_CURSOR;
+                return WORD_WINDOW_RESULT_CURSOR;
             }
             ww->x ^= 1;
         }
-        return WORDWIN_RESULT_IGNORE;
+        return WORD_WINDOW_RESULT_IGNORE;
     }
     if (key & PAD_KEY_RIGHT) {
         if (ww->x == 0) {
             ww->x ^= 1;
             pos = EasyChatInput_WordWindowGetPosition(ww);
             if (pos < ww->wordMax - 2) {
-                return WORDWIN_RESULT_CURSOR;
+                return WORD_WINDOW_RESULT_CURSOR;
             }
             ww->x ^= 1;
         }
-        return WORDWIN_RESULT_IGNORE;
+        return WORD_WINDOW_RESULT_IGNORE;
     }
     if (key & PAD_BUTTON_L) {
         return EasyChatInput_WordWindowPageUp(ww);
@@ -1993,41 +1993,41 @@ static int EasyChatInput_WordWindowCheckKey(EasyChatInputWordWindow *ww, u16 key
     if (key & PAD_BUTTON_R) {
         return EasyChatInput_WordWindowPageDown(ww);
     }
-    return WORDWIN_RESULT_NONE;
+    return WORD_WINDOW_RESULT_NONE;
 }
 
 static int EasyChatInput_WordWindowPageUp(EasyChatInputWordWindow *ww) {
     if (ww->top != 0) {
-        if (ww->top >= WORDWIN_ROWS) {
-            ww->top -= WORDWIN_ROWS;
-            ww->scrollVector = -WORDWIN_ROWS;
+        if (ww->top >= WORD_WINDOW_ROWS) {
+            ww->top -= WORD_WINDOW_ROWS;
+            ww->scrollVector = -WORD_WINDOW_ROWS;
         } else {
             ww->scrollVector = -ww->top;
             ww->top = 0;
         }
-        return WORDWIN_RESULT_SCROLL;
+        return WORD_WINDOW_RESULT_SCROLL;
     }
-    return WORDWIN_RESULT_IGNORE;
+    return WORD_WINDOW_RESULT_IGNORE;
 }
 
 static int EasyChatInput_WordWindowPageDown(EasyChatInputWordWindow *ww) {
     if (ww->top < ww->scrollMax) {
-        int next = ww->top + WORDWIN_ROWS;
+        int next = ww->top + WORD_WINDOW_ROWS;
 
         if (next <= ww->scrollMax) {
-            ww->scrollVector = WORDWIN_ROWS;
+            ww->scrollVector = WORD_WINDOW_ROWS;
             ww->top = next;
         } else {
             ww->scrollVector = ww->scrollMax - ww->top;
             ww->top = ww->scrollMax;
         }
         if (EasyChatInput_WordWindowGetPosition(ww) < ww->wordMax - 2) {
-            return WORDWIN_RESULT_SCROLL;
+            return WORD_WINDOW_RESULT_SCROLL;
         }
         ww->x = 0;
-        return WORDWIN_RESULT_SCROLL_CURSOR;
+        return WORD_WINDOW_RESULT_SCROLL_CURSOR;
     }
-    return WORDWIN_RESULT_IGNORE;
+    return WORD_WINDOW_RESULT_IGNORE;
 }
 
 static int EasyChatInput_WordWindowScrollBarUp(EasyChatInputView *vwk, EasyChatInputWordWindow *ww) {
@@ -2035,12 +2035,12 @@ static int EasyChatInput_WordWindowScrollBarUp(EasyChatInputView *vwk, EasyChatI
         ww->top = EasyChatInputView_GetWordWindowScrollBarPosition(vwk, ww->scrollMax);
         ww->scrollVector = 0;
         if (EasyChatInput_WordWindowGetPosition(ww) < ww->wordMax - 2) {
-            return WORDWIN_RESULT_SCROLL;
+            return WORD_WINDOW_RESULT_SCROLL;
         }
         ww->x = 0;
-        return WORDWIN_RESULT_SCROLL_CURSOR;
+        return WORD_WINDOW_RESULT_SCROLL_CURSOR;
     }
-    return WORDWIN_RESULT_IGNORE;
+    return WORD_WINDOW_RESULT_IGNORE;
 }
 
 static int EasyChatInput_WordWindowScrollBarDown(EasyChatInputView *vwk, EasyChatInputWordWindow *ww) {
@@ -2048,12 +2048,12 @@ static int EasyChatInput_WordWindowScrollBarDown(EasyChatInputView *vwk, EasyCha
         ww->top = EasyChatInputView_GetWordWindowScrollBarPosition(vwk, ww->scrollMax);
         ww->scrollVector = 0;
         if (EasyChatInput_WordWindowGetPosition(ww) < ww->wordMax - 2) {
-            return WORDWIN_RESULT_SCROLL;
+            return WORD_WINDOW_RESULT_SCROLL;
         }
         ww->x = 0;
-        return WORDWIN_RESULT_SCROLL_CURSOR;
+        return WORD_WINDOW_RESULT_SCROLL_CURSOR;
     }
-    return WORDWIN_RESULT_IGNORE;
+    return WORD_WINDOW_RESULT_IGNORE;
 }
 
 static int EasyChatInput_WordWindowScrollBarMove(EasyChatInputView *vwk, EasyChatInputWordWindow *ww) {
@@ -2065,10 +2065,10 @@ static int EasyChatInput_WordWindowScrollBarMove(EasyChatInputView *vwk, EasyCha
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
     }
     if (EasyChatInput_WordWindowGetPosition(ww) < ww->wordMax - 2) {
-        return WORDWIN_RESULT_SCROLL;
+        return WORD_WINDOW_RESULT_SCROLL;
     }
     ww->x = 0;
-    return WORDWIN_RESULT_SCROLL_CURSOR;
+    return WORD_WINDOW_RESULT_SCROLL_CURSOR;
 }
 
 static BOOL EasyChatInput_SetSelectWord(EasyChatInputWork *work) {

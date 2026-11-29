@@ -2633,11 +2633,11 @@ static void XtransceiverCommGame_FreeBalloons(CommXtransceiverWork *sys, Xtransc
 static BOOL XtransceiverCommGame_CheckError(CommXtransceiverWork *sys, XtransceiverCommGame *game) {
     CommXtransceiver_GetComm(sys);
     if (CommXtransceiver_IsErrorShown(sys) == TRUE) {
-        GFL_NetErrRecordWifi(14);
+        GFL_NetErrorRecordWifi(14);
         return TRUE;
     }
     if (CommXtransceiver_GetMemberCount(sys) <= 1) {
-        GFL_NetErrRecordWifi(14);
+        GFL_NetErrorRecordWifi(14);
         return TRUE;
     }
     return FALSE;

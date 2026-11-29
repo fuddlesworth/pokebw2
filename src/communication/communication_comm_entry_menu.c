@@ -818,7 +818,7 @@ static BOOL CommEntryMenu_UpdateLeader(CommEntryMenu *menu) {
         CommEntryMenu_FreeWindows(menu);
         return TRUE;
     }
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         menu->result = COMM_ENTRY_MENU_ERROR;
         return TRUE;
     }
@@ -959,7 +959,7 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
         CommEntryMenu_FreeWindows(menu);
         return TRUE;
     }
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         CommEntryMenu_CloseYesNumber(menu);
         CommEntryMenu_FreeLeaderList(menu);
         menu->result = COMM_ENTRY_MENU_ERROR;
@@ -1056,7 +1056,7 @@ static BOOL CommEntryMenu_UpdateJoin(CommEntryMenu *menu) {
         CommEntryMenu_FreeWindows(menu);
         return TRUE;
     }
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         CommEntryMenu_CloseYesNumber(menu);
         menu->result = COMM_ENTRY_MENU_ERROR;
         return TRUE;
@@ -1173,7 +1173,7 @@ static BOOL CommEntryMenu_UpdateAskToJoin(CommEntryMenu *menu) {
         CommEntryMenu_FreeWindows(menu);
         return TRUE;
     }
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         CommEntryMenu_CloseYesNumber(menu);
         menu->result = COMM_ENTRY_MENU_ERROR;
         return TRUE;

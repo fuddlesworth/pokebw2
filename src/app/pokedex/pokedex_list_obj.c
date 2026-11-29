@@ -254,7 +254,7 @@ static void PokedexListObj_LoadResources(PokedexListWork *work) {
 static void PokedexListObj_InitBlinkAnim(PokedexListWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST);
 
-    work->blinkAnim = BlinkPaletteAnim_Create(1 * 0x10, 0x10, BLINK_PALANM_OBJ_MAIN, HEAPID_POKEDEX_LIST);
+    work->blinkAnim = BlinkPaletteAnim_Create(1 * 0x10, 0x10, BLINK_PALETTE_ANIM_OBJ_MAIN, HEAPID_POKEDEX_LIST);
     BlinkPaletteAnim_SetPaletteBufferArcTool(work->blinkAnim, arc, 53, 1 * 0x10, 2 * 0x10);
     GFL_ArcToolFree(arc);
 }

@@ -17,28 +17,28 @@
 // The archive starts with the palette, a second palette that the PC boxes load, and the animations and cells for each
 // OBJ mapping; then come two files for each icon, the second for the female where there is one
 enum {
-    POKEICON_FILE_PALETTE,
-    POKEICON_FILE_PALETTE_ALT,
-    POKEICON_FILE_ANIM_32K,
-    POKEICON_FILE_CELL_32K,
-    POKEICON_FILE_ANIM_64K,
-    POKEICON_FILE_CELL_64K,
-    POKEICON_FILE_ANIM_128K,
-    POKEICON_FILE_CELL_128K,
-    POKEICON_FILE_ICONS,
+    POKEMON_ICON_FILE_PALETTE,
+    POKEMON_ICON_FILE_PALETTE_ALT,
+    POKEMON_ICON_FILE_ANIM_32K,
+    POKEMON_ICON_FILE_CELL_32K,
+    POKEMON_ICON_FILE_ANIM_64K,
+    POKEMON_ICON_FILE_CELL_64K,
+    POKEMON_ICON_FILE_ANIM_128K,
+    POKEMON_ICON_FILE_CELL_128K,
+    POKEMON_ICON_FILE_ICONS,
 };
 
 // The icons after the species': the egg, Manaphy's egg, and the forms, in the order of the form sprites
-#define POKEICON_EGG 683
-#define POKEICON_FORMS 685
+#define POKEMON_ICON_EGG 683
+#define POKEMON_ICON_FORMS 685
 // The same icons in the palette table, which leaves two more entries before them
-#define POKEICON_PALETTE_EGG 685
-#define POKEICON_PALETTE_FORMS 686
+#define POKEMON_ICON_PALETTE_EGG 685
+#define POKEMON_ICON_PALETTE_FORMS 686
 
 // The species that keep six bits of form and no sex in a packed species
-#define POKEICON_PACK_SPECIES_MASK 0x3ff
-#define POKEICON_PACK_FORM_SHIFT 10
-#define POKEICON_PACK_SEX_SHIFT 14
+#define POKEMON_ICON_PACK_SPECIES_MASK 0x3ff
+#define POKEMON_ICON_PACK_FORM_SHIFT 10
+#define POKEMON_ICON_PACK_SEX_SHIFT 14
 
 // The palettes of each icon: the male's, or the only one, in the low nibble and the female's in the high one
 // clang-format off
@@ -114,10 +114,10 @@ u32 PokemonIcon_GetFileOfPkm(BoxPkm *pkm) {
 }
 
 u32 PokemonParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg) {
-    u32 file = POKEICON_FILE_ICONS + species * 2;
+    u32 file = POKEMON_ICON_FILE_ICONS + species * 2;
 
     if (egg) {
-        file = POKEICON_FILE_ICONS + ((species == SPECIES_MANAPHY) + POKEICON_EGG) * 2;
+        file = POKEMON_ICON_FILE_ICONS + ((species == SPECIES_MANAPHY) + POKEMON_ICON_EGG) * 2;
     } else if (form != 0) {
         u32 formOffset = PML_PersonalGetParamSingle(species, 0, PERSONAL_FORM_SPRITE_OFFSET);
         u32 paletteForms = PML_PersonalGetParamSingle(species, 0, PERSONAL_PALETTE_FORMS);
@@ -126,7 +126,7 @@ u32 PokemonParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg) {
             form = 0;
         }
         if (!paletteForms && form != 0) {
-            file = (formOffset + form - 1) * 2 + (POKEICON_FILE_ICONS + POKEICON_FORMS * 2);
+            file = (formOffset + form - 1) * 2 + (POKEMON_ICON_FILE_ICONS + POKEMON_ICON_FORMS * 2);
         }
     }
 
@@ -146,7 +146,7 @@ u32 PokemonParty_GetIconIndex(u32 species, u32 form, u32 sex, BOOL egg) {
 
 u8 PokemonIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg) {
     if (egg) {
-        species = (species == SPECIES_MANAPHY) + POKEICON_PALETTE_EGG;
+        species = (species == SPECIES_MANAPHY) + POKEMON_ICON_PALETTE_EGG;
     } else if (form != 0) {
         u32 formOffset = PML_PersonalGetParamSingle(species, 0, PERSONAL_FORM_SPRITE_OFFSET);
         u32 paletteForms = PML_PersonalGetParamSingle(species, 0, PERSONAL_PALETTE_FORMS);
@@ -155,7 +155,7 @@ u8 PokemonIcon_GetPalette(u32 species, u32 form, u32 sex, BOOL egg) {
             form = 0;
         }
         if (!paletteForms && form != 0) {
-            species = formOffset + form + POKEICON_PALETTE_FORMS;
+            species = formOffset + form + POKEMON_ICON_PALETTE_FORMS;
         }
     }
 
@@ -182,80 +182,80 @@ u8 PokemonIcon_GetPaletteOfPkm(BoxPkm *pkm) {
 }
 
 u32 PokemonIcon_GetPaletteFile(void) {
-    return POKEICON_FILE_PALETTE;
+    return POKEMON_ICON_FILE_PALETTE;
 }
 
 u32 PokemonIcon_GetAltPaletteFile(void) {
-    return POKEICON_FILE_PALETTE_ALT;
+    return POKEMON_ICON_FILE_PALETTE_ALT;
 }
 
 u32 PokemonIcon_GetCellFile_Main(void) {
     switch (GX_GetOBJVRamModeChar()) {
     case GX_OBJVRAMMODE_CHAR_1D_32K:
-        return POKEICON_FILE_CELL_32K;
+        return POKEMON_ICON_FILE_CELL_32K;
     case GX_OBJVRAMMODE_CHAR_1D_64K:
-        return POKEICON_FILE_CELL_64K;
+        return POKEMON_ICON_FILE_CELL_64K;
     case GX_OBJVRAMMODE_CHAR_1D_128K:
-        return POKEICON_FILE_CELL_128K;
+        return POKEMON_ICON_FILE_CELL_128K;
     default:
-        return POKEICON_FILE_CELL_128K;
+        return POKEMON_ICON_FILE_CELL_128K;
     }
 }
 
 u32 PokemonIcon_GetCellFile_Sub(void) {
     switch (GXS_GetOBJVRamModeChar()) {
     case GX_OBJVRAMMODE_CHAR_1D_32K:
-        return POKEICON_FILE_CELL_32K;
+        return POKEMON_ICON_FILE_CELL_32K;
     case GX_OBJVRAMMODE_CHAR_1D_64K:
-        return POKEICON_FILE_CELL_64K;
+        return POKEMON_ICON_FILE_CELL_64K;
     case GX_OBJVRAMMODE_CHAR_1D_128K:
-        return POKEICON_FILE_CELL_128K;
+        return POKEMON_ICON_FILE_CELL_128K;
     default:
-        return POKEICON_FILE_CELL_128K;
+        return POKEMON_ICON_FILE_CELL_128K;
     }
 }
 
 u32 getOBJTileMapping_MainEng(void) {
     switch (GX_GetOBJVRamModeChar()) {
     case GX_OBJVRAMMODE_CHAR_1D_32K:
-        return POKEICON_FILE_ANIM_32K;
+        return POKEMON_ICON_FILE_ANIM_32K;
     case GX_OBJVRAMMODE_CHAR_1D_64K:
-        return POKEICON_FILE_ANIM_64K;
+        return POKEMON_ICON_FILE_ANIM_64K;
     case GX_OBJVRAMMODE_CHAR_1D_128K:
-        return POKEICON_FILE_ANIM_128K;
+        return POKEMON_ICON_FILE_ANIM_128K;
     default:
-        return POKEICON_FILE_ANIM_128K;
+        return POKEMON_ICON_FILE_ANIM_128K;
     }
 }
 
 u32 getOBJTileMapping_SubEng(void) {
     switch (GXS_GetOBJVRamModeChar()) {
     case GX_OBJVRAMMODE_CHAR_1D_32K:
-        return POKEICON_FILE_ANIM_32K;
+        return POKEMON_ICON_FILE_ANIM_32K;
     case GX_OBJVRAMMODE_CHAR_1D_64K:
-        return POKEICON_FILE_ANIM_64K;
+        return POKEMON_ICON_FILE_ANIM_64K;
     case GX_OBJVRAMMODE_CHAR_1D_128K:
-        return POKEICON_FILE_ANIM_128K;
+        return POKEMON_ICON_FILE_ANIM_128K;
     default:
-        return POKEICON_FILE_ANIM_128K;
+        return POKEMON_ICON_FILE_ANIM_128K;
     }
 }
 
 u16 PokemonIcon_PackSpecies(u32 species, u32 form, u32 sex) {
     if (species == SPECIES_UNOWN || species == SPECIES_ARCEUS) {
-        return species | ((form & 0x3f) << POKEICON_PACK_FORM_SHIFT);
+        return species | ((form & 0x3f) << POKEMON_ICON_PACK_FORM_SHIFT);
     }
-    return species | ((form & 0xf) << POKEICON_PACK_FORM_SHIFT) | ((sex & 3) << POKEICON_PACK_SEX_SHIFT);
+    return species | ((form & 0xf) << POKEMON_ICON_PACK_FORM_SHIFT) | ((sex & 3) << POKEMON_ICON_PACK_SEX_SHIFT);
 }
 
 void PokemonIcon_UnpackSpecies(int packed, u32 *species, u32 *form, u32 *sex) {
-    *species = packed & POKEICON_PACK_SPECIES_MASK;
+    *species = packed & POKEMON_ICON_PACK_SPECIES_MASK;
     if (*species == SPECIES_UNOWN || *species == SPECIES_ARCEUS) {
-        *form = (packed >> POKEICON_PACK_FORM_SHIFT) & 0x3f;
+        *form = (packed >> POKEMON_ICON_PACK_FORM_SHIFT) & 0x3f;
         *sex = 0;
     } else {
-        *form = (packed >> POKEICON_PACK_FORM_SHIFT) & 0xf;
-        *sex = (packed >> POKEICON_PACK_SEX_SHIFT) & 3;
+        *form = (packed >> POKEMON_ICON_PACK_FORM_SHIFT) & 0xf;
+        *sex = (packed >> POKEMON_ICON_PACK_SEX_SHIFT) & 3;
     }
     if (*species >= SPECIES_EGG) {
         *species = 0;

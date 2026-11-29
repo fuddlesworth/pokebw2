@@ -181,8 +181,8 @@ BOOL UnionComm_ExitWait(u32 *seq, void *param, void *work) {
 
     if (unisys->commState == UNION_COMM_STATE_ENDED) {
         UnionComm_Free(param, unisys);
-        if (GFL_NetErrCheck()) {
-            GFL_NetErrClear();
+        if (GFL_NetErrorCheck()) {
+            GFL_NetErrorClear();
         }
         return TRUE;
     }
@@ -291,7 +291,7 @@ void UnionComm_Main(u32 *seq, void *param, void *work) {
         UnionComm_UpdateColosseum(unisys);
         UnionComm_UpdateEntries(unisys);
         UnionComm_UpdateGroup(unisys);
-        if (GFL_NetErrCheck() && GFL_NetIsParent() == TRUE) {
+        if (GFL_NetErrorCheck() && GFL_NetIsParent() == TRUE) {
             UnionColosseum *colosseum = unisys->colosseum_system;
 
             if (colosseum != NULL && colosseum->started == 1 && unisys->situ.step == UNION_STEP_COLOSSEUM_IDLE &&
@@ -313,7 +313,7 @@ static void UnionComm_UpdateGroup(UnionSystem *unisys) {
     if (!self->mycomm.active) {
         return;
     }
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         return;
     }
     switch (self->mycomm.step) {

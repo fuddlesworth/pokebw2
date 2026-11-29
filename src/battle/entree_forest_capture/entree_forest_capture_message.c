@@ -28,24 +28,24 @@
 #include "text/system/entree_forest_capture.h"
 
 // The BG of the message window
-#define PDC_MESSAGE_BG 1
+#define ENTREE_FOREST_CAPTURE_MESSAGE_BG 1
 // The window's fade, in 1/4096ths of a blend coefficient per frame
 enum {
-    PDC_MESSAGE_FADE_SHOWN,
-    PDC_MESSAGE_FADE_OUT,
-    PDC_MESSAGE_FADE_HIDDEN,
-    PDC_MESSAGE_FADE_IN,
-    PDC_MESSAGE_FADE_IN_START,
+    ENTREE_FOREST_CAPTURE_MESSAGE_FADE_SHOWN,
+    ENTREE_FOREST_CAPTURE_MESSAGE_FADE_OUT,
+    ENTREE_FOREST_CAPTURE_MESSAGE_FADE_HIDDEN,
+    ENTREE_FOREST_CAPTURE_MESSAGE_FADE_IN,
+    ENTREE_FOREST_CAPTURE_MESSAGE_FADE_IN_START,
 };
-// The steps of PdcMessage_Step
+// The steps of EntreeForestCaptureMessage_Step
 enum {
-    PDC_MESSAGE_STEP_FADE_IN_START,
-    PDC_MESSAGE_STEP_FADE_IN,
-    PDC_MESSAGE_STEP_PRINT,
-    PDC_MESSAGE_STEP_WAIT_KEY,
-    PDC_MESSAGE_STEP_WAIT,
-    PDC_MESSAGE_STEP_NEXT_PAGE,
-    PDC_MESSAGE_STEP_DONE,
+    ENTREE_FOREST_CAPTURE_MESSAGE_STEP_FADE_IN_START,
+    ENTREE_FOREST_CAPTURE_MESSAGE_STEP_FADE_IN,
+    ENTREE_FOREST_CAPTURE_MESSAGE_STEP_PRINT,
+    ENTREE_FOREST_CAPTURE_MESSAGE_STEP_WAIT_KEY,
+    ENTREE_FOREST_CAPTURE_MESSAGE_STEP_WAIT,
+    ENTREE_FOREST_CAPTURE_MESSAGE_STEP_NEXT_PAGE,
+    ENTREE_FOREST_CAPTURE_MESSAGE_STEP_DONE,
 };
 
 typedef struct {
@@ -56,11 +56,11 @@ typedef struct {
     s32 evBDelta;
     u8 state;
     u8 frames;
-} PdcMessageFade;
+} EntreeForestCaptureMessageFade;
 
-struct PdcMessage {
+struct EntreeForestCaptureMessage {
     PrintStream *stream;
-    PdcMessageFade fade;
+    EntreeForestCaptureMessageFade fade;
     BmpWindow *win;
     MessageData *messageData;
     Font *font;
@@ -70,18 +70,18 @@ struct PdcMessage {
     s32 printWait;
     u8 instant; // printed at once, not a character at a time
     u8 step;
-    u8 finished; // set once when the stream is done, for PdcMessage_ConsumeFinished
+    u8 finished; // set once when the stream is done, for EntreeForestCaptureMessage_ConsumeFinished
     u32 streamState;
     u16 timer;
     u16 timerReset;
     HeapID heapId;
 };
 
-static void PdcMessage_Print(PdcMessage *msg, int waitFrames);
-static void PdcMessageFade_Init(PdcMessageFade *fade, BmpWindow *win);
-static void PdcMessageFade_StartOut(PdcMessageFade *fade);
-static void PdcMessageFade_StartIn(PdcMessageFade *fade, u8 instant);
-static BOOL PdcMessageFade_Update(PdcMessageFade *fade);
+static void EntreeForestCaptureMessage_Print(EntreeForestCaptureMessage *msg, int waitFrames);
+static void EntreeForestCaptureMessageFade_Init(EntreeForestCaptureMessageFade *fade, BmpWindow *win);
+static void EntreeForestCaptureMessageFade_StartOut(EntreeForestCaptureMessageFade *fade);
+static void EntreeForestCaptureMessageFade_StartIn(EntreeForestCaptureMessageFade *fade, u8 instant);
+static BOOL EntreeForestCaptureMessageFade_Update(EntreeForestCaptureMessageFade *fade);
 
 static const BGSetup sMessageBGSetup = {
     0,
@@ -99,11 +99,13 @@ static const BGSetup sMessageBGSetup = {
     0,
 };
 
-PdcMessage *PdcMessage_Create(Font *font, const Config *config, TCBExManager *tcbManager, HeapID heapId) {
-    PdcMessage *msg = GFL_HeapAllocate(heapId, sizeof(PdcMessage), TRUE, "pdc_msg.c", 130);
+EntreeForestCaptureMessage *EntreeForestCaptureMessage_Create(Font *font, const Config *config,
+                                                              TCBExManager *tcbManager, HeapID heapId) {
+    EntreeForestCaptureMessage *msg =
+        GFL_HeapAllocate(heapId, sizeof(EntreeForestCaptureMessage), TRUE, "pdc_msg.c", 130);
     u32 frameChar;
 
-    GFL_BGSystemCreateBG(PDC_MESSAGE_BG, &sMessageBGSetup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(ENTREE_FOREST_CAPTURE_MESSAGE_BG, &sMessageBGSetup, BGMODE_TEXT);
     msg->heapId = heapId;
     msg->tcbManager = tcbManager;
     msg->messageData =
@@ -112,89 +114,94 @@ PdcMessage *PdcMessage_Create(Font *font, const Config *config, TCBExManager *tc
     msg->printWait = TextSpeed_GetWait(Config_GetTextSpeed(config));
     msg->stringBuffer = GFL_StringBufCreate(256, heapId);
     msg->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    GFL_BGSystemFillScriptArea(PDC_MESSAGE_BG, 0, 0, 0, 32, 32, 17);
-    GFL_BGSystemFillChar(PDC_MESSAGE_BG, 0, 1, 0);
-    frameChar = GFL_BGSystemLoadNCGRDynamic(ARCID_BTLV, 0x164, PDC_MESSAGE_BG, 0, FALSE, msg->heapId);
+    GFL_BGSystemFillScriptArea(ENTREE_FOREST_CAPTURE_MESSAGE_BG, 0, 0, 0, 32, 32, 17);
+    GFL_BGSystemFillChar(ENTREE_FOREST_CAPTURE_MESSAGE_BG, 0, 1, 0);
+    frameChar = GFL_BGSystemLoadNCGRDynamic(ARCID_BTLV, 0x164, ENTREE_FOREST_CAPTURE_MESSAGE_BG, 0, FALSE, msg->heapId);
     PaletteFade_LoadNCLREx(BattleViewEffect_GetPaletteFade(), 11, 0x165, msg->heapId, 0, 0x20, 0, 0);
-    msg->win = BmpWindow_CreateDynamic(PDC_MESSAGE_BG, 1, 19, 30, 4, 0, 0);
+    msg->win = BmpWindow_CreateDynamic(ENTREE_FOREST_CAPTURE_MESSAGE_BG, 1, 19, 30, 4, 0, 0);
     BmpWindow_FlushMap(msg->win);
     BmpWindow_MakeFrameScreen(msg->win, frameChar, 0);
-    GFL_BGSystemLoadScript(PDC_MESSAGE_BG);
-    GFL_BGSystemSetBGEnabled(PDC_MESSAGE_BG, FALSE);
-    PdcMessageFade_Init(&msg->fade, msg->win);
+    GFL_BGSystemLoadScript(ENTREE_FOREST_CAPTURE_MESSAGE_BG);
+    GFL_BGSystemSetBGEnabled(ENTREE_FOREST_CAPTURE_MESSAGE_BG, FALSE);
+    EntreeForestCaptureMessageFade_Init(&msg->fade, msg->win);
     return msg;
 }
 
-void PdcMessage_Free(PdcMessage *msg) {
+void EntreeForestCaptureMessage_Free(EntreeForestCaptureMessage *msg) {
     GFL_StringBufFree(msg->stringBuffer);
     GFL_WordSetSystemFree(msg->wordSet);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
-    GFL_BGSystemReleaseBG(PDC_MESSAGE_BG);
+    GFL_BGSystemReleaseBG(ENTREE_FOREST_CAPTURE_MESSAGE_BG);
     GFL_MessageDataFree(msg->messageData);
     BmpWindow_Free(msg->win);
     GFL_HeapFree(msg);
 }
 
-void PdcMessage_StartSawDream(PdcMessage *msg, PdcWork *pdc) {
+void EntreeForestCaptureMessage_StartSawDream(EntreeForestCaptureMessage *msg,
+                                              EntreeForestCaptureWork *entreeForestCapture) {
     StringBuf *src =
         GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_PokemonSawDreamAppeared);
 
-    loadPokemonNicknameToStringBuffer(msg->wordSet, 0, PdcWork_GetPkm(pdc));
+    loadPokemonNicknameToStringBuffer(msg->wordSet, 0, EntreeForestCaptureWork_GetPkm(entreeForestCapture));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
-    PdcMessage_Print(msg, 80);
+    EntreeForestCaptureMessage_Print(msg, 80);
     GFL_StringBufFree(src);
 }
 
-void PdcMessage_StartWhatWill(PdcMessage *msg, PdcWork *pdc) {
+void EntreeForestCaptureMessage_StartWhatWill(EntreeForestCaptureMessage *msg,
+                                              EntreeForestCaptureWork *entreeForestCapture) {
     StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_WhatWill);
 
-    copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
+    copyVarForText(msg->wordSet, 0, EntreeForestCaptureWork_GetPlayerInfo(entreeForestCapture));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
-    PdcMessage_Print(msg, 0);
+    EntreeForestCaptureMessage_Print(msg, 0);
     GFL_StringBufFree(src);
 }
 
-void PdcMessage_StartComeHere(PdcMessage *msg, PdcWork *pdc) {
+void EntreeForestCaptureMessage_StartComeHere(EntreeForestCaptureMessage *msg,
+                                              EntreeForestCaptureWork *entreeForestCapture) {
     StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_ComeHere);
 
-    loadPokemonNicknameToStringBuffer(msg->wordSet, 0, PdcWork_GetPkm(pdc));
+    loadPokemonNicknameToStringBuffer(msg->wordSet, 0, EntreeForestCaptureWork_GetPkm(entreeForestCapture));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
-    PdcMessage_Print(msg, 80);
+    EntreeForestCaptureMessage_Print(msg, 80);
     GFL_StringBufFree(src);
 }
 
-void PdcMessage_StartJoinedParty(PdcMessage *msg, PdcWork *pdc) {
+void EntreeForestCaptureMessage_StartJoinedParty(EntreeForestCaptureMessage *msg,
+                                                 EntreeForestCaptureWork *entreeForestCapture) {
     StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_YesHasJoinedParty);
 
-    loadPokemonNicknameToStringBuffer(msg->wordSet, 0, PdcWork_GetPkm(pdc));
+    loadPokemonNicknameToStringBuffer(msg->wordSet, 0, EntreeForestCaptureWork_GetPkm(entreeForestCapture));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
-    PdcMessage_Print(msg, 80);
+    EntreeForestCaptureMessage_Print(msg, 80);
     GFL_StringBufFree(src);
 }
 
-void PdcMessage_StartLeft(PdcMessage *msg, PdcWork *pdc) {
+void EntreeForestCaptureMessage_StartLeft(EntreeForestCaptureMessage *msg,
+                                          EntreeForestCaptureWork *entreeForestCapture) {
     StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_Left);
 
-    copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
+    copyVarForText(msg->wordSet, 0, EntreeForestCaptureWork_GetPlayerInfo(entreeForestCapture));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
-    PdcMessage_Print(msg, 80);
+    EntreeForestCaptureMessage_Print(msg, 80);
     GFL_StringBufFree(src);
 }
 
-BOOL PdcMessage_Step(PdcMessage *msg) {
+BOOL EntreeForestCaptureMessage_Step(EntreeForestCaptureMessage *msg) {
     switch (msg->step) {
-    case PDC_MESSAGE_STEP_FADE_IN_START:
-        PdcMessageFade_StartIn(&msg->fade, msg->instant);
+    case ENTREE_FOREST_CAPTURE_MESSAGE_STEP_FADE_IN_START:
+        EntreeForestCaptureMessageFade_StartIn(&msg->fade, msg->instant);
         msg->step++;
         // fallthrough
-    case PDC_MESSAGE_STEP_FADE_IN:
-        if (!PdcMessageFade_Update(&msg->fade)) {
+    case ENTREE_FOREST_CAPTURE_MESSAGE_STEP_FADE_IN:
+        if (!EntreeForestCaptureMessageFade_Update(&msg->fade)) {
             break;
         }
         if (msg->instant) {
-            msg->step = PDC_MESSAGE_STEP_DONE;
+            msg->step = ENTREE_FOREST_CAPTURE_MESSAGE_STEP_DONE;
             break;
         }
         if (msg->stream != NULL) {
@@ -202,11 +209,11 @@ BOOL PdcMessage_Step(PdcMessage *msg) {
         }
         msg->step++;
         // fallthrough
-    case PDC_MESSAGE_STEP_PRINT:
+    case ENTREE_FOREST_CAPTURE_MESSAGE_STEP_PRINT:
         if (msg->stream != NULL) {
             msg->streamState = PrintStream_GetState(msg->stream);
             if (msg->streamState != PRINT_STREAM_RUNNING) {
-                msg->step = PDC_MESSAGE_STEP_WAIT_KEY;
+                msg->step = ENTREE_FOREST_CAPTURE_MESSAGE_STEP_WAIT_KEY;
                 if (msg->streamState == PRINT_STREAM_DONE) {
                     msg->finished = TRUE;
                 }
@@ -214,50 +221,50 @@ BOOL PdcMessage_Step(PdcMessage *msg) {
             break;
         }
         return TRUE;
-    case PDC_MESSAGE_STEP_WAIT_KEY:
+    case ENTREE_FOREST_CAPTURE_MESSAGE_STEP_WAIT_KEY:
         if ((GCTX_HIDGetPressedKeys() & 3) || GFL_HIDIsTouchPressed()) {
             msg->timer = 0;
         }
         if (msg->timer != 0) {
             msg->timer--;
         } else {
-            msg->step = PDC_MESSAGE_STEP_NEXT_PAGE;
+            msg->step = ENTREE_FOREST_CAPTURE_MESSAGE_STEP_NEXT_PAGE;
         }
         break;
-    case PDC_MESSAGE_STEP_WAIT:
+    case ENTREE_FOREST_CAPTURE_MESSAGE_STEP_WAIT:
         if (msg->timer != 0) {
             msg->timer--;
         } else {
-            msg->step = PDC_MESSAGE_STEP_NEXT_PAGE;
+            msg->step = ENTREE_FOREST_CAPTURE_MESSAGE_STEP_NEXT_PAGE;
         }
         break;
-    case PDC_MESSAGE_STEP_NEXT_PAGE:
+    case ENTREE_FOREST_CAPTURE_MESSAGE_STEP_NEXT_PAGE:
         if (msg->streamState == PRINT_STREAM_DONE) {
             GFL_TextRndResetColorIndexLUT();
             PrintStream_Delete(msg->stream);
             msg->stream = NULL;
-            msg->step = PDC_MESSAGE_STEP_DONE;
+            msg->step = ENTREE_FOREST_CAPTURE_MESSAGE_STEP_DONE;
             return TRUE;
         }
         PrintStream_Continue(msg->stream);
-        msg->step = PDC_MESSAGE_STEP_PRINT;
+        msg->step = ENTREE_FOREST_CAPTURE_MESSAGE_STEP_PRINT;
         msg->timer = msg->timerReset;
         break;
-    case PDC_MESSAGE_STEP_DONE:
+    case ENTREE_FOREST_CAPTURE_MESSAGE_STEP_DONE:
         return TRUE;
     }
     return FALSE;
 }
 
-void PdcMessage_StartHide(PdcMessage *msg) {
-    PdcMessageFade_StartOut(&msg->fade);
+void EntreeForestCaptureMessage_StartHide(EntreeForestCaptureMessage *msg) {
+    EntreeForestCaptureMessageFade_StartOut(&msg->fade);
 }
 
-BOOL PdcMessage_IsHideDone(PdcMessage *msg) {
-    return PdcMessageFade_Update(&msg->fade);
+BOOL EntreeForestCaptureMessage_IsHideDone(EntreeForestCaptureMessage *msg) {
+    return EntreeForestCaptureMessageFade_Update(&msg->fade);
 }
 
-BOOL PdcMessage_ConsumeFinished(PdcMessage *msg) {
+BOOL EntreeForestCaptureMessage_ConsumeFinished(EntreeForestCaptureMessage *msg) {
     if (msg->finished) {
         msg->finished = FALSE;
         return TRUE;
@@ -265,10 +272,10 @@ BOOL PdcMessage_ConsumeFinished(PdcMessage *msg) {
     return FALSE;
 }
 
-static void PdcMessage_Print(PdcMessage *msg, int waitFrames) {
+static void EntreeForestCaptureMessage_Print(EntreeForestCaptureMessage *msg, int waitFrames) {
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->win), 12);
     GFL_TextRndUpdateColorIndexLUT(1, 9, 12);
-    GFL_BGSystemSetBGEnabled(PDC_MESSAGE_BG, TRUE);
+    GFL_BGSystemSetBGEnabled(ENTREE_FOREST_CAPTURE_MESSAGE_BG, TRUE);
     if (waitFrames != 0) {
         msg->stream = PrintStream_Create(msg->win, 0, 0, msg->stringBuffer, msg->font, msg->printWait, msg->tcbManager,
                                          0, msg->heapId, 12);
@@ -277,19 +284,19 @@ static void PdcMessage_Print(PdcMessage *msg, int waitFrames) {
     } else {
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(msg->win), 0, 0, msg->stringBuffer, msg->font);
         BmpWindow_FlushMap(msg->win);
-        GFL_BGSystemLoadScript(PDC_MESSAGE_BG);
+        GFL_BGSystemLoadScript(ENTREE_FOREST_CAPTURE_MESSAGE_BG);
         BmpWindow_FlushChar(msg->win);
         msg->instant = TRUE;
     }
-    msg->step = PDC_MESSAGE_STEP_FADE_IN_START;
+    msg->step = ENTREE_FOREST_CAPTURE_MESSAGE_STEP_FADE_IN_START;
     msg->timer = waitFrames;
     msg->timerReset = waitFrames;
     msg->finished = FALSE;
 }
 
-static void PdcMessageFade_Init(PdcMessageFade *fade, BmpWindow *win) {
+static void EntreeForestCaptureMessageFade_Init(EntreeForestCaptureMessageFade *fade, BmpWindow *win) {
     fade->win = win;
-    fade->state = PDC_MESSAGE_FADE_SHOWN;
+    fade->state = ENTREE_FOREST_CAPTURE_MESSAGE_FADE_SHOWN;
     fade->evA = 31 << 12;
     fade->evB = 7 << 12;
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1,
@@ -299,20 +306,22 @@ static void PdcMessageFade_Init(PdcMessageFade *fade, BmpWindow *win) {
 }
 
 // Fades the window out
-static void PdcMessageFade_StartOut(PdcMessageFade *fade) {
-    if (fade->state == PDC_MESSAGE_FADE_SHOWN || fade->state == PDC_MESSAGE_FADE_IN) {
+static void EntreeForestCaptureMessageFade_StartOut(EntreeForestCaptureMessageFade *fade) {
+    if (fade->state == ENTREE_FOREST_CAPTURE_MESSAGE_FADE_SHOWN ||
+        fade->state == ENTREE_FOREST_CAPTURE_MESSAGE_FADE_IN) {
         fade->evA = 31 << 12;
         fade->evB = 7 << 12;
         fade->evADelta = -0x52aa;
         fade->evBDelta = 6 << 10;
         fade->frames = 6;
-        fade->state = PDC_MESSAGE_FADE_OUT;
+        fade->state = ENTREE_FOREST_CAPTURE_MESSAGE_FADE_OUT;
     }
 }
 
 // Fades the window in, after clearing it when the message is printed a character at a time
-static void PdcMessageFade_StartIn(PdcMessageFade *fade, u8 instant) {
-    if (fade->state == PDC_MESSAGE_FADE_OUT || fade->state == PDC_MESSAGE_FADE_HIDDEN) {
+static void EntreeForestCaptureMessageFade_StartIn(EntreeForestCaptureMessageFade *fade, u8 instant) {
+    if (fade->state == ENTREE_FOREST_CAPTURE_MESSAGE_FADE_OUT ||
+        fade->state == ENTREE_FOREST_CAPTURE_MESSAGE_FADE_HIDDEN) {
         if (!instant) {
             GFL_BitmapFill(BmpWindow_GetBitmap(fade->win), 12);
             BmpWindow_FlushChar(fade->win);
@@ -322,21 +331,21 @@ static void PdcMessageFade_StartIn(PdcMessageFade *fade, u8 instant) {
         fade->evADelta = 0x52aa;
         fade->evBDelta = -0x1800;
         fade->frames = 6;
-        fade->state = PDC_MESSAGE_FADE_IN_START;
+        fade->state = ENTREE_FOREST_CAPTURE_MESSAGE_FADE_IN_START;
     }
 }
 
 // Steps the fade a frame, which returns whether it is at rest
-static BOOL PdcMessageFade_Update(PdcMessageFade *fade) {
+static BOOL EntreeForestCaptureMessageFade_Update(EntreeForestCaptureMessageFade *fade) {
     switch (fade->state) {
-    case PDC_MESSAGE_FADE_HIDDEN:
+    case ENTREE_FOREST_CAPTURE_MESSAGE_FADE_HIDDEN:
         return TRUE;
-    case PDC_MESSAGE_FADE_SHOWN:
+    case ENTREE_FOREST_CAPTURE_MESSAGE_FADE_SHOWN:
         return TRUE;
-    case PDC_MESSAGE_FADE_IN_START:
-        fade->state = PDC_MESSAGE_FADE_IN;
+    case ENTREE_FOREST_CAPTURE_MESSAGE_FADE_IN_START:
+        fade->state = ENTREE_FOREST_CAPTURE_MESSAGE_FADE_IN;
         return FALSE;
-    case PDC_MESSAGE_FADE_IN:
+    case ENTREE_FOREST_CAPTURE_MESSAGE_FADE_IN:
         if (fade->frames != 0) {
             fade->evA += fade->evADelta;
             fade->evB += fade->evBDelta;
@@ -344,10 +353,10 @@ static BOOL PdcMessageFade_Update(PdcMessageFade *fade) {
         } else {
             fade->evA = 31 << 12;
             fade->evB = 7 << 12;
-            fade->state = PDC_MESSAGE_FADE_SHOWN;
+            fade->state = ENTREE_FOREST_CAPTURE_MESSAGE_FADE_SHOWN;
         }
         break;
-    case PDC_MESSAGE_FADE_OUT:
+    case ENTREE_FOREST_CAPTURE_MESSAGE_FADE_OUT:
         if (fade->frames != 0) {
             fade->evA += fade->evADelta;
             fade->evB += fade->evBDelta;
@@ -355,7 +364,7 @@ static BOOL PdcMessageFade_Update(PdcMessageFade *fade) {
         } else {
             fade->evA = 0;
             fade->evB = 1 << 16;
-            fade->state = PDC_MESSAGE_FADE_HIDDEN;
+            fade->state = ENTREE_FOREST_CAPTURE_MESSAGE_FADE_HIDDEN;
         }
         break;
     }

@@ -426,7 +426,7 @@ void XtransceiverCommComm_Update(CommXtransceiverWork *sys, XtransceiverCommComm
             NetCommand_RemoveTable(XTRANSCEIVER_COMM_COMM_COMMAND_BASE);
             comm->netState = XTRANSCEIVER_COMM_NET_DONE;
         }
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             NetCommand_RemoveTable(XTRANSCEIVER_COMM_COMM_COMMAND_BASE);
             comm->netState = XTRANSCEIVER_COMM_NET_DONE;
         }

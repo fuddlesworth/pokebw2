@@ -305,7 +305,7 @@ static BOOL Drawing_Main(GameProc *proc, u32 *state, void *param, void *data) {
     CellActorSystem_Draw();
     GFL_TCBExManagerUpdate(work->tcbManager);
     Drawing_FlushPrint(work);
-    if (GFL_WipeIsFinished() && GFL_NetErrCheck()) {
+    if (GFL_WipeIsFinished() && GFL_NetErrorCheck()) {
         return TRUE;
     }
     return FALSE;

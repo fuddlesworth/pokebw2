@@ -103,14 +103,14 @@ GameEventReturnCode EventCommError_Run(GameEvent *event, u32 *state, void *data)
         DisableAllActorsMovement(Field_GetActorSystem(field));
         if (GameCommSystem_GetLastCommNumber(GSYS_GetGameCommSystem(gsys)) == GAME_COMM_NO_INTRUDE) {
             if (GameData_IsForceSeasonSync(GSYS_GetGameData(gsys)) == TRUE) {
-                GFL_NetErrMarkShown();
+                GFL_NetErrorMarkShown();
                 next = EventFieldSubprocessTransition_Create(gsys, field, OVERLAY_ID(36), &COMM_ERROR_PROC_FUNCTIONS,
                                                              gsys);
             } else {
                 next = GameEvent_Create(gsys, NULL, EventCommError_RunCommExit, 0);
             }
         } else {
-            GFL_NetErrMarkShown();
+            GFL_NetErrorMarkShown();
             next = EventFieldSubprocessTransition_Create(gsys, field, OVERLAY_ID(36), &COMM_ERROR_PROC_FUNCTIONS, gsys);
         }
         GameEvent_ChainNext(event, next);
@@ -148,7 +148,7 @@ GameEventReturnCode EventCommError_RunCommExit(GameEvent *event, u32 *state, voi
         break;
     case COMM_EXIT_STATE_WAIT_NET_END:
         if (GFL_NetIsEnded() == TRUE) {
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             GSYS_SetNetErrorPending(gsys, 0);
             (*state)++;
         }

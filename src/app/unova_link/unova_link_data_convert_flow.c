@@ -687,7 +687,7 @@ static void DataConvert_SequenceWifi(KeySystemSequence *seq, int *state, void *d
             switch (request->wifiGet.result) {
             case KEY_NET_WIFI_RESULT_HTTP_ERROR:
             case KEY_NET_WIFI_RESULT_SERVER_ERROR:
-                GFL_NetErrShowScreen();
+                GFL_NetErrorShowScreen();
                 *state = MEMORY_WIFI_STEP_END;
                 break;
             default:
@@ -776,7 +776,7 @@ static void DataConvert_SequenceWifi(KeySystemSequence *seq, int *state, void *d
                 break;
             case KEY_NET_WIFI_RESULT_HTTP_ERROR:
             case KEY_NET_WIFI_RESULT_SERVER_ERROR:
-                GFL_NetErrShowScreen();
+                GFL_NetErrorShowScreen();
                 *state = MEMORY_WIFI_STEP_END;
                 break;
             case KEY_NET_WIFI_RESULT_OK:

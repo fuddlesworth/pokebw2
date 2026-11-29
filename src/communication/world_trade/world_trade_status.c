@@ -16,7 +16,7 @@ int WorldTrade_Status_Init(WorldTradeWork *work, int seq) {
 
     WorldTrade_ExitGraphics(work);
     work->subProcParam =
-        GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(PokemonStatusParam), FALSE, "worldtrade_status.c", 76);
+        GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(PokemonStatusParam), FALSE, "worldtrade_status.c", 76);
     MI_CpuFill8(work->subProcParam, 0, sizeof(PokemonStatusParam));
     status = work->subProcParam;
     status->trainerData = work->param->config;
@@ -50,7 +50,7 @@ int WorldTrade_Status_Main(WorldTradeWork *work, int seq) {
     int ret = WT_SEQUENCE_MAIN;
 
     if (!work->procResult) {
-        WorldTrade_SubProcessChange(work, WORLDTRADE_MYBOX, work->subProcessMode);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_MYBOX, work->subProcessMode);
         ret = WT_SEQUENCE_FADEOUT;
     }
     return ret;

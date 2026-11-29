@@ -37,7 +37,7 @@ typedef struct {
     u16 g;
     s16 dg;
     u16 b;
-    s16 db;
+    s16 database;
 } FieldLightColorInterpolator;
 
 // A direction that turns about an axis by an angle
@@ -296,7 +296,7 @@ static void FieldLightColorInterpolator_Set(FieldLightColorInterpolator *interpo
     interpolator->g = (from & GX_RGB_G_MASK) >> GX_RGB_G_SHIFT;
     interpolator->dg = (s16)((to & GX_RGB_G_MASK) >> GX_RGB_G_SHIFT) - interpolator->g;
     interpolator->b = (from & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT;
-    interpolator->db = (s16)((to & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT) - interpolator->b;
+    interpolator->database = (s16)((to & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT) - interpolator->b;
 }
 
 static GXRgb FieldLightColorInterpolator_Calculation(const FieldLightColorInterpolator *interpolator, s32 frame,
@@ -308,7 +308,7 @@ static GXRgb FieldLightColorInterpolator_Calculation(const FieldLightColorInterp
     r += interpolator->r;
     g = interpolator->dg * frame / frames;
     g += interpolator->g;
-    b = interpolator->db * frame / frames;
+    b = interpolator->database * frame / frames;
     b += interpolator->b;
     return GX_RGB(r, g, b);
 }

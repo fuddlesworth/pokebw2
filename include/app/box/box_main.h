@@ -19,247 +19,247 @@
 // The PC box's work and the functions of box2_main.c, which the sequences in box2_seq.c call. Names are ours
 
 // The number of boxes once all are open
-#define BOX2_TRAY_MAX 24
+#define BOX_TRAY_MAX 24
 // Positions: a tray's 30 Pokémon, then the party's 6, then the boxes of the box list
-#define BOX2_TRAY_POKEMON_MAX 30
-#define BOX2_PARTY_POSITION 30
-#define BOX2_BOXLIST_POSITION 36
+#define BOX_TRAY_POKEMON_MAX 30
+#define BOX_PARTY_POSITION 30
+#define BOX_BOXLIST_POSITION 36
 
 // The directions of a box change
 enum {
-    BOX2_TRAY_SCROLL_L,
-    BOX2_TRAY_SCROLL_R,
-    BOX2_TRAY_SCROLL_NONE,
+    BOX_TRAY_SCROLL_L,
+    BOX_TRAY_SCROLL_R,
+    BOX_TRAY_SCROLL_NONE,
 };
 
 // The actors of the cursor and the item icon
-#define BOX2_ACTOR_CURSOR 4
-#define BOX2_ACTOR_ITEM_ICON 12
+#define BOX_ACTOR_CURSOR 4
+#define BOX_ACTOR_ITEM_ICON 12
 
 // The frames the item icon takes to move
-#define BOX2_ITEMMOVE_COUNT 8
+#define BOX_ITEMMOVE_COUNT 8
 
 // The frames a Pokémon icon takes to move
-#define BOX2_POKEMOVE_COUNT 8
+#define BOX_POKEMOVE_COUNT 8
 
 // What is picked: nothing, a Pokémon or an item held by the keys (or a range being drawn by them), a range held, or a
 // range being drawn by touch on the tray or on the party
 enum {
-    BOX2_PICK_NONE,
-    BOX2_PICK_KEY,
-    BOX2_PICK_RANGE_HELD,
-    BOX2_PICK_TOUCH_TRAY,
-    BOX2_PICK_TOUCH_PARTY,
+    BOX_PICK_NONE,
+    BOX_PICK_KEY,
+    BOX_PICK_RANGE_HELD,
+    BOX_PICK_TOUCH_TRAY,
+    BOX_PICK_TOUCH_PARTY,
 };
 
 // Why a Pokémon can't be put where it was dropped, or picked, which Box2Bmp_PrintDenyMessage tells for some
 enum {
-    BOX2_MOVE_ERR_NONE,
-    BOX2_MOVE_ERR_BOX_FULL,
-    BOX2_MOVE_ERR_MAIL,
-    BOX2_MOVE_ERR_LAST_BATTLER,
+    BOX_MOVE_ERROR_NONE,
+    BOX_MOVE_ERROR_BOX_FULL,
+    BOX_MOVE_ERROR_MAIL,
+    BOX_MOVE_ERROR_LAST_BATTLER,
     // "Eggs cannot be selected!": the Battle Box takes no Eggs, nor does the Dream World
-    BOX2_MOVE_ERR_EGG,
-    BOX2_MOVE_ERR_BATTLE_BOX_LOCKED,
+    BOX_MOVE_ERROR_EGG,
+    BOX_MOVE_ERROR_BATTLE_BOX_LOCKED,
     // "This Pokémon doesn't seem sleepy now.": a species that can't be sent to the Dream World
-    BOX2_MOVE_ERR_NOT_SLEEPY,
+    BOX_MOVE_ERROR_NOT_SLEEPY,
     // The Pokémon moved as a group don't fit where they were dropped
-    BOX2_MOVE_ERR_GROUP,
+    BOX_MOVE_ERROR_GROUP,
 };
 
 // Where a button's press animation is: on an actor or on the BG
 enum {
-    BOX2_BUTTON_ANIM_MODE_OBJ,
-    BOX2_BUTTON_ANIM_MODE_BG,
+    BOX_BUTTON_ANIM_MODE_OBJ,
+    BOX_BUTTON_ANIM_MODE_BG,
 };
 
 // The Pokémon search's criteria, which the boxes' icons are filtered by
-#define BOX2_INITIAL_TRAY_COUNT 8
-#define BOX2_FIRST_EXPANSION_TRAY_COUNT 16
+#define BOX_INITIAL_TRAY_COUNT 8
+#define BOX_FIRST_EXPANSION_TRAY_COUNT 16
 
 // How Pokemon or items are picked: menu, single quick move, or range.
 enum {
-    BOX2_MOVE_MODE_MENU = 0,
-    BOX2_MOVE_MODE_SINGLE = 1,
-    BOX2_MOVE_MODE_RANGE = 2,
+    BOX_MOVE_MODE_MENU = 0,
+    BOX_MOVE_MODE_SINGLE = 1,
+    BOX_MOVE_MODE_RANGE = 2,
 };
 
 // Icon placement context; the right party shifts its x coordinate.
 enum {
-    BOX2_ICON_POSITION_TRAY = 0,
-    BOX2_ICON_POSITION_PARTY_LEFT = 1,
-    BOX2_ICON_POSITION_PARTY_RIGHT = 2,
+    BOX_ICON_POSITION_TRAY = 0,
+    BOX_ICON_POSITION_PARTY_LEFT = 1,
+    BOX_ICON_POSITION_PARTY_RIGHT = 2,
 };
 
 // Where to resume after the summary, Bag, name entry, or search.
 enum {
-    BOX2_SUBRETURN_MENU_TRAY = 0,
-    BOX2_SUBRETURN_MENU_PARTY = 1,
-    BOX2_SUBRETURN_MOVE_TRAY = 2,
-    BOX2_SUBRETURN_MOVE_TRAY_HELD = 3,
-    BOX2_SUBRETURN_MOVE_PARTY = 4,
-    BOX2_SUBRETURN_MOVE_PARTY_HELD = 5,
+    BOX_SUBRETURN_MENU_TRAY = 0,
+    BOX_SUBRETURN_MENU_PARTY = 1,
+    BOX_SUBRETURN_MOVE_TRAY = 2,
+    BOX_SUBRETURN_MOVE_TRAY_HELD = 3,
+    BOX_SUBRETURN_MOVE_PARTY = 4,
+    BOX_SUBRETURN_MOVE_PARTY_HELD = 5,
 };
 
 // Indices into sSubProcs.
 enum {
-    BOX2_SUBPROC_SUMMARY = 0,
-    BOX2_SUBPROC_BAG = 1,
-    BOX2_SUBPROC_BOX_NAME = 2,
-    BOX2_SUBPROC_SEARCH = 3,
+    BOX_SUBPROC_SUMMARY = 0,
+    BOX_SUBPROC_BAG = 1,
+    BOX_SUBPROC_BOX_NAME = 2,
+    BOX_SUBPROC_SEARCH = 3,
 };
 
 // Indices into sYesNoFuncs; each question has its own Yes and No callbacks.
 enum {
-    BOX2_YESNO_TAKE_ITEM = 0,
-    BOX2_YESNO_RELEASE = 1,
-    BOX2_YESNO_PUT_ITEM_IN_BAG = 2,
-    BOX2_YESNO_QUIT = 3,
-    BOX2_YESNO_CONTINUE = 4,
-    BOX2_YESNO_TUCK_IN = 5,
+    BOX_YESNO_TAKE_ITEM = 0,
+    BOX_YESNO_RELEASE = 1,
+    BOX_YESNO_PUT_ITEM_IN_BAG = 2,
+    BOX_YESNO_QUIT = 3,
+    BOX_YESNO_CONTINUE = 4,
+    BOX_YESNO_TUCK_IN = 5,
 };
 
 // Visibility and enabled state of Back, Close, Summary, and Search.
 enum {
-    BOX2_BUTTON_ENABLED = 0,
-    BOX2_BUTTON_HIDDEN = 1,
-    BOX2_BUTTON_DISABLED = 2,
+    BOX_BUTTON_ENABLED = 0,
+    BOX_BUTTON_HIDDEN = 1,
+    BOX_BUTTON_DISABLED = 2,
 };
 
 // BGWindowFrame entries created by Box2Frame_Create.
 enum {
-    BOX2_FRAME_MENU_FIRST = 0,
-    BOX2_FRAME_MENU_SECOND = 1,
-    BOX2_FRAME_MENU_THIRD = 2,
-    BOX2_FRAME_MENU_FOURTH = 3,
-    BOX2_FRAME_MENU_FIFTH = 4,
-    BOX2_FRAME_MENU_LAST = 5,
-    BOX2_FRAME_MESSAGE = 6,
-    BOX2_FRAME_MARKINGS = 7,
-    BOX2_FRAME_PARTY = 8,
-    BOX2_FRAME_BOX_LIST = 9,
-    BOX2_FRAME_PARTY_BUTTON = 10,
-    BOX2_FRAME_BOX_LIST_BUTTON = 11,
+    BOX_FRAME_MENU_FIRST = 0,
+    BOX_FRAME_MENU_SECOND = 1,
+    BOX_FRAME_MENU_THIRD = 2,
+    BOX_FRAME_MENU_FOURTH = 3,
+    BOX_FRAME_MENU_FIFTH = 4,
+    BOX_FRAME_MENU_LAST = 5,
+    BOX_FRAME_MESSAGE = 6,
+    BOX_FRAME_MARKINGS = 7,
+    BOX_FRAME_PARTY = 8,
+    BOX_FRAME_BOX_LIST = 9,
+    BOX_FRAME_PARTY_BUTTON = 10,
+    BOX_FRAME_BOX_LIST_BUTTON = 11,
 };
 
 // Window indices in sWindowData; message variants differ in size.
 enum {
-    BOX2_WINDOW_TITLE = 0,
-    BOX2_WINDOW_SPECIES = 1,
-    BOX2_WINDOW_NICKNAME = 2,
-    BOX2_WINDOW_LEVEL = 3,
-    BOX2_WINDOW_GENDER = 4,
-    BOX2_WIN_DEX_NUMBER = 5,
-    BOX2_WINDOW_NATURE = 6,
-    BOX2_WINDOW_ABILITY = 7,
-    BOX2_WINDOW_ITEM = 8,
-    BOX2_WINDOW_MOVES = 9,
-    BOX2_WINDOW_MOVES_LABEL = 10,
-    BOX2_WINDOW_NATURE_LABEL = 11,
-    BOX2_WINDOW_ABILITY_LABEL = 12,
-    BOX2_WINDOW_ITEM_LABEL = 13,
-    BOX2_WINDOW_MENU_FIRST = 14,
-    BOX2_WINDOW_MENU_SECOND = 15,
-    BOX2_WINDOW_MENU_THIRD = 16,
-    BOX2_WINDOW_MENU_FOURTH = 17,
-    BOX2_WINDOW_MENU_FIFTH = 18,
-    BOX2_WINDOW_MENU_LAST = 19,
-    BOX2_WINDOW_MARK_CONFIRM = 20,
-    BOX2_WINDOW_MARK_CANCEL = 21,
-    BOX2_WINDOW_PARTY_BUTTON = 22,
-    BOX2_WINDOW_BOX_LIST_BUTTON = 23,
-    BOX2_WINDOW_MESSAGE = 24,
-    BOX2_WINDOW_MESSAGE_TALL_NARROW = 25,
-    BOX2_WINDOW_DEPOSIT_PROMPT = 26,
-    BOX2_WINDOW_MESSAGE_TALL = 27,
+    BOX_WINDOW_TITLE = 0,
+    BOX_WINDOW_SPECIES = 1,
+    BOX_WINDOW_NICKNAME = 2,
+    BOX_WINDOW_LEVEL = 3,
+    BOX_WINDOW_GENDER = 4,
+    BOX_WIN_DEX_NUMBER = 5,
+    BOX_WINDOW_NATURE = 6,
+    BOX_WINDOW_ABILITY = 7,
+    BOX_WINDOW_ITEM = 8,
+    BOX_WINDOW_MOVES = 9,
+    BOX_WINDOW_MOVES_LABEL = 10,
+    BOX_WINDOW_NATURE_LABEL = 11,
+    BOX_WINDOW_ABILITY_LABEL = 12,
+    BOX_WINDOW_ITEM_LABEL = 13,
+    BOX_WINDOW_MENU_FIRST = 14,
+    BOX_WINDOW_MENU_SECOND = 15,
+    BOX_WINDOW_MENU_THIRD = 16,
+    BOX_WINDOW_MENU_FOURTH = 17,
+    BOX_WINDOW_MENU_FIFTH = 18,
+    BOX_WINDOW_MENU_LAST = 19,
+    BOX_WINDOW_MARK_CONFIRM = 20,
+    BOX_WINDOW_MARK_CANCEL = 21,
+    BOX_WINDOW_PARTY_BUTTON = 22,
+    BOX_WINDOW_BOX_LIST_BUTTON = 23,
+    BOX_WINDOW_MESSAGE = 24,
+    BOX_WINDOW_MESSAGE_TALL_NARROW = 25,
+    BOX_WINDOW_DEPOSIT_PROMPT = 26,
+    BOX_WINDOW_MESSAGE_TALL = 27,
 };
 
 // Whether a menu row has the forward arrow drawn by DrawButton.
 enum {
-    BOX2_MENU_ITEM_PLAIN = 0,
-    BOX2_MENU_ITEM_ARROW = 1,
+    BOX_MENU_ITEM_PLAIN = 0,
+    BOX_MENU_ITEM_ARROW = 1,
 };
 
 // Wallpaper category; sScenery*, sMisc*, and sSpecial* menus establish the values.
 enum {
-    BOX2_WALLPAPER_THEME_MENU = 0,
-    BOX2_WALLPAPER_SCENERY_1 = 1,
-    BOX2_WALLPAPER_SCENERY_2 = 2,
-    BOX2_WALLPAPER_SCENERY_3 = 3,
-    BOX2_WALLPAPER_MISC = 4,
-    BOX2_WALLPAPER_SPECIAL_1 = 5,
-    BOX2_WALLPAPER_SPECIAL_2 = 6,
+    BOX_WALLPAPER_THEME_MENU = 0,
+    BOX_WALLPAPER_SCENERY_1 = 1,
+    BOX_WALLPAPER_SCENERY_2 = 2,
+    BOX_WALLPAPER_SCENERY_3 = 3,
+    BOX_WALLPAPER_MISC = 4,
+    BOX_WALLPAPER_SPECIAL_1 = 5,
+    BOX_WALLPAPER_SPECIAL_2 = 6,
 };
 
 // BoxSaveAccessor_CheckFlags set IDs for extra-wallpaper pages.
 enum {
-    BOX2_WALLPAPER_UNLOCK_SPECIAL_1 = 1,
-    BOX2_WALLPAPER_UNLOCK_SPECIAL_2 = 2,
+    BOX_WALLPAPER_UNLOCK_SPECIAL_1 = 1,
+    BOX_WALLPAPER_UNLOCK_SPECIAL_2 = 2,
 };
 
 // Held-item filter, indexed by sItemCriterionMsgs.
 enum {
-    BOX2_SEARCH_ITEM_ANY = 0,
-    BOX2_SEARCH_ITEM_WITHOUT = 1,
-    BOX2_SEARCH_ITEM_WITH = 2,
+    BOX_SEARCH_ITEM_ANY = 0,
+    BOX_SEARCH_ITEM_WITHOUT = 1,
+    BOX_SEARCH_ITEM_WITH = 2,
 };
 
 // Gender filter: zero means any; other values are GENDER_* plus one.
 enum {
-    BOX2_SEARCH_GENDER_ANY = 0,
-    BOX2_SEARCH_GENDER_MALE = 1,
-    BOX2_SEARCH_GENDER_FEMALE = 2,
-    BOX2_SEARCH_GENDER_UNKNOWN = 3,
+    BOX_SEARCH_GENDER_ANY = 0,
+    BOX_SEARCH_GENDER_MALE = 1,
+    BOX_SEARCH_GENDER_FEMALE = 2,
+    BOX_SEARCH_GENDER_UNKNOWN = 3,
 };
 
 // Whether range icons share one vector or have individual vectors.
 enum {
-    BOX2_POKEMON_MOVE_GROUP = 0,
-    BOX2_POKEMON_MOVE_INDIVIDUAL = 1,
+    BOX_POKEMON_MOVE_GROUP = 0,
+    BOX_POKEMON_MOVE_INDIVIDUAL = 1,
 };
 
 // Icon move action; HIDE_AFTER follows the scroll arrow and hides the proxy icon.
 enum {
-    BOX2_POKEMON_ICON_MOVE_NONE = 0,
-    BOX2_POKEMON_ICON_MOVE_VISIBLE = 1,
-    BOX2_POKEMON_ICON_MOVE_HIDE_AFTER = 2,
+    BOX_POKEMON_ICON_MOVE_NONE = 0,
+    BOX_POKEMON_ICON_MOVE_VISIBLE = 1,
+    BOX_POKEMON_ICON_MOVE_HIDE_AFTER = 2,
 };
 
 // Index of128KB OBJ mapping resources in AppMenuCommon file tables.
 enum {
-    BOX2_OBJ_MAPPING_128K = 2,
+    BOX_OBJ_MAPPING_128K = 2,
 };
 
 // Capacities of the box-owned arrays and frame collection.
-#define BOX2_WIN_MAX 28
-#define BOX2_FONT_OAM_MAX 10
-#define BOX2_POKEMON_MOVE_MAX 12
-#define BOX2_MARK_COUNT 6
-#define BOX2_FRAME_COUNT 12
-#define BOX2_POKEMON_ICON_COUNT 66
-#define BOX2_ACTOR_MAX 145
-#define BOX2_CHAR_RESOURCE_MAX 129
-#define BOX2_PALETTE_RESOURCE_MAX 11
-#define BOX2_CELL_RESOURCE_MAX 13
+#define BOX_WIN_MAX 28
+#define BOX_FONT_OAM_MAX 10
+#define BOX_POKEMON_MOVE_MAX 12
+#define BOX_MARK_COUNT 6
+#define BOX_FRAME_COUNT 12
+#define BOX_POKEMON_ICON_COUNT 66
+#define BOX_ACTOR_MAX 145
+#define BOX_CHAR_RESOURCE_MAX 129
+#define BOX_PALETTE_RESOURCE_MAX 11
+#define BOX_CELL_RESOURCE_MAX 13
 
 // Text-object groups created by CreateFontOams.
 enum {
-    BOX2_FONT_OAM_BOX_NAME = 0,
-    BOX2_FONT_OAM_BOX_COUNT_FIRST = 1,
-    BOX2_FONT_OAM_BOX_COUNT_LAST = 6,
-    BOX2_FONT_OAM_TRAY_NAME_FIRST = 7,
-    BOX2_FONT_OAM_TRAY_NAME_SECOND = 8,
-    BOX2_FONT_OAM_RANGE_COUNT = 9,
+    BOX_FONT_OAM_BOX_NAME = 0,
+    BOX_FONT_OAM_BOX_COUNT_FIRST = 1,
+    BOX_FONT_OAM_BOX_COUNT_LAST = 6,
+    BOX_FONT_OAM_TRAY_NAME_FIRST = 7,
+    BOX_FONT_OAM_TRAY_NAME_SECOND = 8,
+    BOX_FONT_OAM_RANGE_COUNT = 9,
 };
 
-#define BOX2_BOX_LIST_DRAW_ROWS 6
-#define BOX2_BOX_LIST_VISIBLE_ROWS 4
+#define BOX_BOX_LIST_DRAW_ROWS 6
+#define BOX_BOX_LIST_VISIBLE_ROWS 4
 
 // Displayed Pokerus status, from duration and infection-history checks.
 enum {
-    BOX2_POKERUS_NONE = 0,
-    BOX2_POKERUS_ACTIVE = 1,
-    BOX2_POKERUS_CURED = 2,
+    BOX_POKERUS_NONE = 0,
+    BOX_POKERUS_ACTIVE = 1,
+    BOX_POKERUS_CURED = 2,
 };
 
 typedef struct {
@@ -287,7 +287,7 @@ struct Box2SystemWork {
     u8 tray;
     u8 trayMax;
     u8 pos;
-    // The tray of the held Pokémon, or BOX2_GET_NONE
+    // The tray of the held Pokémon, or BOX_GET_NONE
     u8 getTray;
     // A BOX2_PICK_*
     u8 pickState;
@@ -297,9 +297,9 @@ struct Box2SystemWork {
     // Set when the move mode or the move started on the party's frame
     u8 fromParty;
     u8 moveMode : 4;
-    // Set when BOX2_MOVE_MODE_SINGLE was picked with the menu open, so its Pokemon is picked up
+    // Set when BOX_MOVE_MODE_SINGLE was picked with the menu open, so its Pokemon is picked up
     u8 fromMenu : 2;
-    // Set when a BOX2_MOVE_MODE_MENU move ended and goes back to the main state
+    // Set when a BOX_MOVE_MODE_MENU move ended and goes back to the main state
     u8 moveDone : 2;
     // The cursor's position that subProcReturn 3 and 5 put back
     u8 subProcCursorPosition;
@@ -367,7 +367,7 @@ typedef struct {
 
 // The Pokémon that move at once, and where the move started and ends
 typedef struct {
-    Box2PokemonMoveData data[BOX2_POKEMON_MOVE_MAX];
+    Box2PokemonMoveData data[BOX_POKEMON_MOVE_MAX];
     u16 cnt;
     u16 mode;
     u32 getPosition;
@@ -474,7 +474,7 @@ typedef struct {
 
 struct Box2AppWork {
     BmpOamSystem *bmpOam;
-    Box2FontOam fontOam[BOX2_FONT_OAM_MAX];
+    Box2FontOam fontOam[BOX_FONT_OAM_MAX];
     u32 keyRepeatWait;
     u32 keyRepeatStart;
     TCB *vtask;
@@ -490,7 +490,7 @@ struct Box2AppWork {
     StringBuf *expandBuf;
     PrintQueue *printQueue;
     u32 padding98;
-    PrintWindow windows[BOX2_WIN_MAX];
+    PrintWindow windows[BOX_WIN_MAX];
     u8 flushChar[4];
     u32 cursorChars;
     BOOL nationalDex;
@@ -503,15 +503,15 @@ struct Box2AppWork {
     ArcTool *pokemonIconArc;
     u8 pokemonIconChar[30][0x200];
     u8 pokemonIconPalette[30];
-    u8 pokemonIconId[BOX2_POKEMON_ICON_COUNT];
+    u8 pokemonIconId[BOX_POKEMON_ICON_COUNT];
     BOOL pokemonIconExist[30];
-    u8 trayIconChar[BOX2_TRAY_MAX][0x400];
+    u8 trayIconChar[BOX_TRAY_MAX][0x400];
     CellActorUnit *clunit;
-    CellActor *actors[BOX2_ACTOR_MAX];
-    u32 characterResource[BOX2_CHAR_RESOURCE_MAX];
+    CellActor *actors[BOX_ACTOR_MAX];
+    u32 characterResource[BOX_CHAR_RESOURCE_MAX];
     u8 unkA2E0[0x204];
-    u32 paletteResource[BOX2_PALETTE_RESOURCE_MAX];
-    u32 cellResource[BOX2_CELL_RESOURCE_MAX];
+    u32 paletteResource[BOX_PALETTE_RESOURCE_MAX];
+    u32 cellResource[BOX_CELL_RESOURCE_MAX];
     u16 pokemonGraphicSwap;
     u16 paddingA546;
     u32 oldCurPosition;
@@ -524,7 +524,7 @@ struct Box2AppWork {
     // Set when the menu's message is to be printed once the cursor's move ends
     u8 menuMessagePending;
     // Why the last move check failed, a BOX2_MOVE_ERR_*
-    u8 moveErr;
+    u8 moveError;
     // The markings being edited
     u32 markings;
     s8 wallPx;
@@ -532,7 +532,7 @@ struct Box2AppWork {
     // Set while the box jump is open
     u8 boxJumpOpen;
     u8 wallpaperPosition;
-    // A BOX2_WALLPAPER_* category, or BOX2_WALLPAPER_THEME_MENU
+    // A BOX2_WALLPAPER_* category, or BOX_WALLPAPER_THEME_MENU
     u8 wallpaperTheme;
     u8 paddingA55D;
     // Where the hand puts a Pokémon or an item
@@ -592,7 +592,7 @@ BOOL Box2Main_IsTrayScrollRight(Box2SystemWork *syswk, u32 from, u32 to);
 void Box2Main_ShowCursor(Box2SystemWork *syswk);
 u32 Box2Main_GetPokemonParam(Box2SystemWork *syswk, u16 pos, u16 tray, u32 param, void *buf);
 void Box2Main_SetPokemonParam(Box2SystemWork *syswk, u32 pos, u32 tray, u32 param, u32 value);
-// The Pokémon at a position of a tray, or of the party when tray is BOX2_GET_NONE
+// The Pokémon at a position of a tray, or of the party when tray is BOX_GET_NONE
 BoxPkm *Box2Main_GetBoxPkm(Box2SystemWork *syswk, u32 tray, u32 pos);
 void Box2Main_ClearPokemonData(Box2SystemWork *syswk, u32 tray, u32 pos);
 // Moves the Pokémon of the move that just ended in the save data

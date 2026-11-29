@@ -250,39 +250,39 @@ enum {
 
 // Creates the network's heap, and the buffers the error screen saves the display in
 void GFL_NetHeapInit(void);
-void GFL_NetErrInit(u32 heapId);
+void GFL_NetErrorInit(u32 heapId);
 // Finds the network's error, each frame
-void GFL_NetErrUpdate(void);
+void GFL_NetErrorUpdate(void);
 // What the game is to do about the network's error, if there is one: 1 to go on, 2 to end the connection
-BOOL GFL_NetErrCheck(void);
-void GFL_NetErrMarkShown(void);
-BOOL GFL_NetErrShow(u32 fatal);
+BOOL GFL_NetErrorCheck(void);
+void GFL_NetErrorMarkShown(void);
+BOOL GFL_NetErrorShow(u32 fatal);
 // Shows the fatal error screen for a Wi-Fi error with the message given
-void GFL_NetErrShowWifi(u32 message);
-// GFL_NetErrShow(1)
-void GFL_NetErrShowFatal(void);
+void GFL_NetErrorShowWifi(u32 message);
+// GFL_NetErrorShow(1)
+void GFL_NetErrorShowFatal(void);
 // Records a Wi-Fi error with the message given, to show it
-void GFL_NetErrRecordWifi(u32 message);
+void GFL_NetErrorRecordWifi(u32 message);
 // The server's results that the network error's messages tell apart: 0 is the success that no error screen is shown
 // for, and 6 the service that has been discontinued. The others' messages do not say what they mean, so they stay
 // numbers; ov260's WifiBattleMatchNet_GetHttpResultMessage, the same switch over its own copies, says the same
 enum {
-    NET_ERR_SERVER_RESULT_OK = 0,
-    NET_ERR_SERVER_RESULT_SERVICE_DISCONTINUED = 6,
+    NET_ERROR_SERVER_RESULT_OK = 0,
+    NET_ERROR_SERVER_RESULT_SERVICE_DISCONTINUED = 6,
 };
 
 // The message for a server's result
-u32 GFL_NetErrGetServerMessage(int result);
-// Whether GFL_NetErrShowScreen leaves the screens dark, for the caller to set the brightness with
-// GFL_NetErrApplyBrightness
-void GFL_NetErrSetKeepDark(BOOL keepDark);
-void GFL_NetErrClearKeepDark(void);
-void GFL_NetErrApplyBrightness(void);
+u32 GFL_NetErrorGetServerMessage(int result);
+// Whether GFL_NetErrorShowScreen leaves the screens dark, for the caller to set the brightness with
+// GFL_NetErrorApplyBrightness
+void GFL_NetErrorSetKeepDark(BOOL keepDark);
+void GFL_NetErrorClearKeepDark(void);
+void GFL_NetErrorApplyBrightness(void);
 // Shows the error screen until A or B is pressed, with the wireless icon
-void GFL_NetErrShowScreen(void);
+void GFL_NetErrorShowScreen(void);
 // Whether the error was handled, after shutting the connection down
-BOOL GFL_NetErrShutdown(void);
-void GFL_NetErrClear(void);
+BOOL GFL_NetErrorShutdown(void);
+void GFL_NetErrorClear(void);
 // WirelessScanDwc_GetStatus found a friend invitation.
 #define WIHDWC_STATUS_FRIEND_INVITE 0x8
 // The state of the wireless connections, as bits: 0x2 a local wireless one, 0x3c the signal, 0x3c0 Wi-Fi
@@ -290,8 +290,8 @@ u32 WirelessScanDwc_GetStatus(WifiList *wifiList);
 WirelessScanDwcWork *WirelessScanDwc_Create(int num, HeapID heapId);
 void WirelessScanDwc_Destroy(WirelessScanDwcWork *work);
 void WirelessScanDwc_TickTimers(void);
-void GFL_NetErrAbort(void);
-void GFL_NetErrRecord(void);
+void GFL_NetErrorAbort(void);
+void GFL_NetErrorRecord(void);
 // Shows the error screen for an assertion that failed
 void AssertFailErrorDisplay(void);
 // The wireless signal level of the DS Download Play, and the record of the best level a scan saw, which it sets and

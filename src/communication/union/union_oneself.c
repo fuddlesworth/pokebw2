@@ -402,7 +402,7 @@ void UnionOneself_SetUpdateDisabled(UnionSystem *unisys, Field *field, u8 disabl
 }
 
 static BOOL UnionOneself_CheckNetError(UnionSystem *unisys) {
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         UnionOneself_SetNextStep(unisys, UNION_STEP_RESET);
         return TRUE;
     }
@@ -513,7 +513,7 @@ static BOOL UnionOneself_StepNetErrorRun(UnionSystem *unisys, UnionSelf *situ, F
         }
         break;
     case UNION_ONESELF_NET_ERROR_SEQUENCE_RESET_LINK1:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             GSYS_SetNetErrorPending(unisys->param->gsys, 1);
             return FALSE;
         }
@@ -2101,7 +2101,7 @@ static BOOL UnionOneself_StepJoinRun(UnionSystem *unisys, UnionSelf *situ, Field
         if (!UnionCommand_IsActive(unisys)) {
             GFL_HeapFree(unisys->commandArg);
             unisys->commandArg = NULL;
-            if (GFL_NetErrCheck()) {
+            if (GFL_NetErrorCheck()) {
                 UnionOneself_SetNextStep(unisys, UNION_STEP_RESET);
                 return TRUE;
             }
@@ -3166,7 +3166,7 @@ static BOOL UnionOneself_StepColosseumEndRun(UnionSystem *unisys, UnionSelf *sit
     UnionColosseum *clsys = unisys->colosseum_system;
     int i;
 
-    if (*seq < 7 && GFL_NetErrCheck() && UnionMessage_IsPrintDone(unisys) == TRUE) {
+    if (*seq < 7 && GFL_NetErrorCheck() && UnionMessage_IsPrintDone(unisys) == TRUE) {
         UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
         *seq = UNION_ONESELF_COLOSSEUM_END_SEQUENCE_REQUEST_LINK1;
     }
@@ -3231,7 +3231,7 @@ static BOOL UnionOneself_StepColosseumEndRun(UnionSystem *unisys, UnionSelf *sit
         if (clsys->relinkRequested == 1 && UnionComm_IsLinkRequested(unisys) == TRUE) {
             return FALSE;
         }
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             UnionMessage_FreeAll(unisys);
             GSYS_SetNetErrorPending(unisys->param->gsys, 1);
             return FALSE;

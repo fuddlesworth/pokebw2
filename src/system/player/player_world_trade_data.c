@@ -8,7 +8,7 @@
 // the file, so the name is a guess (swan's SaveControl_GetWorldTradeData). Block 0x2e.
 
 WorldTradeData *SaveControl_GetWorldTradeData(SaveControl *save) {
-    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_WORLDTRADE);
+    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_WORLD_TRADE);
 }
 
 u32 WorldTradeData_GetBlockSize(void) {

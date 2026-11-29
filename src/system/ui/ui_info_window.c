@@ -23,20 +23,20 @@
 
 // The parts to draw, which the VBlank task clears by subtracting them once drawn. 0x2 is set with the rest but
 // draws nothing
-#define INFOWIN_DRAW_CLOCK 0x1
-#define INFOWIN_DRAW_WIRELESS 0x4
-#define INFOWIN_DRAW_WIFI 0x8
-#define INFOWIN_DRAW_SIGNAL 0x10
-#define INFOWIN_DRAW_BATTERY 0x20
-#define INFOWIN_DRAW_ALL 0x3f
+#define INFO_WINDOW_DRAW_CLOCK 0x1
+#define INFO_WINDOW_DRAW_WIRELESS 0x4
+#define INFO_WINDOW_DRAW_WIFI 0x8
+#define INFO_WINDOW_DRAW_SIGNAL 0x10
+#define INFO_WINDOW_DRAW_BATTERY 0x20
+#define INFO_WINDOW_DRAW_ALL 0x3f
 // The state the icons show
-#define INFOWIN_WIRELESS_ON 0x200
-#define INFOWIN_SIGNAL_ON 0x400
-#define INFOWIN_SIGNAL_BLINK 0x800
-#define INFOWIN_BEACON_FOUND 0x1000
+#define INFO_WINDOW_WIRELESS_ON 0x200
+#define INFO_WINDOW_SIGNAL_ON 0x400
+#define INFO_WINDOW_SIGNAL_BLINK 0x800
+#define INFO_WINDOW_BEACON_FOUND 0x1000
 
 // The tiles the bar takes at the end of the BG's characters
-#define INFOWIN_CHAR_SIZE 0x1000
+#define INFO_WINDOW_CHAR_SIZE 0x1000
 
 typedef struct {
     u32 charBase;
@@ -109,7 +109,7 @@ void InfoWindow_Init(u8 bg, u8 palette, GameData *gameData, HeapID heapId) {
     }
     sInfoWindow->blinkFrame = 0;
     InfoWindow_Update();
-    sInfoWindow->flags = INFOWIN_DRAW_ALL;
+    sInfoWindow->flags = INFO_WINDOW_DRAW_ALL;
 }
 
 void InfoWindow_Update(void) {
@@ -129,7 +129,7 @@ void InfoWindow_Update(void) {
         batteryLevel = GCTX_HIDGetBatteryLevel();
         if (sInfoWindow->batteryLevel != batteryLevel) {
             sInfoWindow->batteryLevel = batteryLevel;
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_BATTERY;
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_BATTERY;
         }
         sInfoWindow->batteryTimer = 0;
     }
@@ -145,79 +145,79 @@ void InfoWindow_Update(void) {
         status = WirelessScanDwc_GetStatus(sInfoWindow->wifiList);
         beacon = 0;
         if (sInfoWindow->showBeacons == TRUE && GameBeaconSystem_GetNextNew(&beacon) != 30) {
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_SIGNAL;
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_BEACON_FOUND;
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_SIGNAL;
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_BEACON_FOUND;
         } else {
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_SIGNAL;
-            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFOWIN_BEACON_FOUND);
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_SIGNAL;
+            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFO_WINDOW_BEACON_FOUND);
         }
-        if (!(status & 0x2) && InfoWin_IsFlagSet(INFOWIN_WIRELESS_ON) == TRUE) {
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_WIRELESS;
-            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFOWIN_WIRELESS_ON);
+        if (!(status & 0x2) && InfoWin_IsFlagSet(INFO_WINDOW_WIRELESS_ON) == TRUE) {
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_WIRELESS;
+            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFO_WINDOW_WIRELESS_ON);
         }
         if (status & 0x3c) {
             if (status & 0xc) {
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_SIGNAL;
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_SIGNAL_ON;
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_SIGNAL_BLINK;
-            } else if (InfoWin_IsFlagSet(INFOWIN_SIGNAL_ON) == FALSE) {
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_SIGNAL;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_SIGNAL_ON;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_SIGNAL_BLINK;
+            } else if (InfoWin_IsFlagSet(INFO_WINDOW_SIGNAL_ON) == FALSE) {
                 sInfoWindow->blinkFrame = 0;
-                sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFOWIN_SIGNAL_BLINK);
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_SIGNAL;
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_SIGNAL_ON;
+                sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFO_WINDOW_SIGNAL_BLINK);
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_SIGNAL;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_SIGNAL_ON;
             }
-        } else if (InfoWin_IsFlagSet(INFOWIN_SIGNAL_ON) == TRUE) {
+        } else if (InfoWin_IsFlagSet(INFO_WINDOW_SIGNAL_ON) == TRUE) {
             sInfoWindow->blinkFrame = 0;
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_SIGNAL;
-            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFOWIN_SIGNAL_ON);
-            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFOWIN_SIGNAL_BLINK);
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_SIGNAL;
+            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFO_WINDOW_SIGNAL_ON);
+            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFO_WINDOW_SIGNAL_BLINK);
         }
         if (status & 0x3c0) {
             if (sInfoWindow->wifiIcon == 0) {
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_WIFI;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_WIFI;
                 sInfoWindow->wifiIcon = 1;
             }
         } else if (sInfoWindow->wifiIcon != 0) {
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_WIFI;
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_WIFI;
             sInfoWindow->wifiIcon = 0;
         }
     } else if (netInit != NULL) {
         if (netInit->bNetType == GFL_NET_TYPE_IRC) {
-            if (InfoWin_IsFlagSet(INFOWIN_WIRELESS_ON) == FALSE) {
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_WIRELESS;
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_WIRELESS_ON;
+            if (InfoWin_IsFlagSet(INFO_WINDOW_WIRELESS_ON) == FALSE) {
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_WIRELESS;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_WIRELESS_ON;
             }
-        } else if (InfoWin_IsFlagSet(INFOWIN_WIRELESS_ON) == TRUE) {
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_WIRELESS;
-            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFOWIN_WIRELESS_ON);
+        } else if (InfoWin_IsFlagSet(INFO_WINDOW_WIRELESS_ON) == TRUE) {
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_WIRELESS;
+            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFO_WINDOW_WIRELESS_ON);
         }
         if (netInit->bNetType == GFL_NET_TYPE_WIRELESS || netInit->bNetType == GFL_NET_TYPE_IRC_WIRELESS ||
             netInit->bNetType == GFL_NET_TYPE_WIRELESS_LISTEN) {
-            if (InfoWin_IsFlagSet(INFOWIN_SIGNAL_ON) == FALSE) {
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_SIGNAL;
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_SIGNAL_ON;
-                sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFOWIN_SIGNAL_BLINK);
+            if (InfoWin_IsFlagSet(INFO_WINDOW_SIGNAL_ON) == FALSE) {
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_SIGNAL;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_SIGNAL_ON;
+                sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFO_WINDOW_SIGNAL_BLINK);
                 sInfoWindow->blinkFrame = 0;
             }
             if (netInit->gameCommandBase == 0x35) {
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_SIGNAL;
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_SIGNAL_ON;
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_SIGNAL_BLINK;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_SIGNAL;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_SIGNAL_ON;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_SIGNAL_BLINK;
             }
-        } else if (InfoWin_IsFlagSet(INFOWIN_SIGNAL_ON) == TRUE) {
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_SIGNAL;
-            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFOWIN_SIGNAL_ON);
-            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFOWIN_SIGNAL_BLINK);
+        } else if (InfoWin_IsFlagSet(INFO_WINDOW_SIGNAL_ON) == TRUE) {
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_SIGNAL;
+            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFO_WINDOW_SIGNAL_ON);
+            sInfoWindow->flags = sInfoWindow->flags & (0xffff ^ INFO_WINDOW_SIGNAL_BLINK);
             sInfoWindow->blinkFrame = 0;
         }
         if (netInit->bNetType == GFL_NET_TYPE_WIFI || netInit->bNetType == GFL_NET_TYPE_WIFI_LOBBY ||
             netInit->bNetType == GFL_NET_TYPE_WIFI_GTS) {
             if (sInfoWindow->wifiIcon == 0) {
-                sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_WIFI;
+                sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_WIFI;
                 sInfoWindow->wifiIcon = 1;
             }
         } else if (sInfoWindow->wifiIcon != 0) {
-            sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_WIFI;
+            sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_WIFI;
             sInfoWindow->wifiIcon = 0;
         }
     }
@@ -226,7 +226,7 @@ void InfoWindow_Update(void) {
 void InfoWindow_Exit(void) {
     if (sInfoWindow != NULL) {
         GFL_TCBRemove(sInfoWindow->vblankTask);
-        GFL_BGSystemFreeCharMemory(sInfoWindow->bg, sInfoWindow->charBase, INFOWIN_CHAR_SIZE);
+        GFL_BGSystemFreeCharMemory(sInfoWindow->bg, sInfoWindow->charBase, INFO_WINDOW_CHAR_SIZE);
         GFL_HeapFree(sInfoWindow);
         sInfoWindow = NULL;
     }
@@ -241,7 +241,7 @@ static void InfoWindow_VBlankTask(TCB *tcb, void *data) {
     if (sInfoWindow == NULL) {
         return;
     }
-    if (sInfoWindow->flags & INFOWIN_DRAW_CLOCK) {
+    if (sInfoWindow->flags & INFO_WINDOW_DRAW_CLOCK) {
         u16 clock[10];
         if (sInfoWindow->hour < 10) {
             clock[0] = sInfoWindow->charBase + ((sInfoWindow->palette << 12) + 0xf);
@@ -260,27 +260,27 @@ static void InfoWindow_VBlankTask(TCB *tcb, void *data) {
         clock[9] = clock[4] + 0x10;
         GFL_BGSystemLoadScriptArea(sInfoWindow->bg, 1, 0, 5, 2, clock, 0, 0, 5, 2);
         redraw = TRUE;
-        sInfoWindow->flags -= INFOWIN_DRAW_CLOCK;
+        sInfoWindow->flags -= INFO_WINDOW_DRAW_CLOCK;
     }
-    if (sInfoWindow->flags & INFOWIN_DRAW_WIRELESS) {
-        lit = InfoWin_IsFlagSet(INFOWIN_WIRELESS_ON);
+    if (sInfoWindow->flags & INFO_WINDOW_DRAW_WIRELESS) {
+        lit = InfoWin_IsFlagSet(INFO_WINDOW_WIRELESS_ON);
         InfoWindow_LoadScreen(sWirelessTiles[lit], sInfoWindow->palette, 9, 0, 3, 2);
         InfoWindow_LoadPalette(6, sWirelessColors[lit], 2);
         redraw = TRUE;
-        sInfoWindow->flags -= INFOWIN_DRAW_WIRELESS;
+        sInfoWindow->flags -= INFO_WINDOW_DRAW_WIRELESS;
     }
-    if (sInfoWindow->flags & INFOWIN_DRAW_WIFI) {
+    if (sInfoWindow->flags & INFO_WINDOW_DRAW_WIFI) {
         InfoWindow_LoadScreen(sWifiTiles[sInfoWindow->wifiIcon], sInfoWindow->palette, 13, 0, 6, 2);
         InfoWindow_LoadPalette(8, sWifiColors[sInfoWindow->wifiIcon], 2);
         redraw = TRUE;
-        sInfoWindow->flags -= INFOWIN_DRAW_WIFI;
+        sInfoWindow->flags -= INFO_WINDOW_DRAW_WIFI;
     }
-    if (sInfoWindow->flags & INFOWIN_DRAW_SIGNAL) {
+    if (sInfoWindow->flags & INFO_WINDOW_DRAW_SIGNAL) {
         u16 blinkColors[2];
         InfoWindow_LoadScreen(0x20, sInfoWindow->palette, 19, 0, 7, 2);
         on = FALSE;
 
-        if (sInfoWindow->flags & INFOWIN_SIGNAL_BLINK) {
+        if (sInfoWindow->flags & INFO_WINDOW_SIGNAL_BLINK) {
             if (GCTX_HIDGetUpdateRate() == 30) {
                 sInfoWindow->blinkFrame += 2;
             } else {
@@ -302,15 +302,15 @@ static void InfoWindow_VBlankTask(TCB *tcb, void *data) {
                 InfoWindow_LoadPalette(10, sSignalColors[0], 2);
             }
         } else {
-            if (sInfoWindow->flags & (INFOWIN_SIGNAL_ON | INFOWIN_BEACON_FOUND)) {
+            if (sInfoWindow->flags & (INFO_WINDOW_SIGNAL_ON | INFO_WINDOW_BEACON_FOUND)) {
                 on = TRUE;
             }
             InfoWindow_LoadPalette(10, InfoWindow_GetSignalColors(on), 2);
         }
         redraw = TRUE;
-        sInfoWindow->flags -= INFOWIN_DRAW_SIGNAL;
+        sInfoWindow->flags -= INFO_WINDOW_DRAW_SIGNAL;
     }
-    if (sInfoWindow->flags & INFOWIN_DRAW_BATTERY) {
+    if (sInfoWindow->flags & INFO_WINDOW_DRAW_BATTERY) {
         u16 batteryTiles[6] = { 0x40, 0x41, 0x42, 0x43, 0x44, 0x45 };
         u8 dsiBatteryLevels[6] = { 0, 0, 1, 1, 2, 3 };
         u16 battery[4];
@@ -329,7 +329,7 @@ static void InfoWindow_VBlankTask(TCB *tcb, void *data) {
         GFL_BGSystemLoadScriptArea(sInfoWindow->bg, 28, 0, 2, 2, battery, 0, 0, 2, 2);
         InfoWindow_LoadPalette(13, sBatteryColor, 1);
         redraw = TRUE;
-        sInfoWindow->flags -= INFOWIN_DRAW_BATTERY;
+        sInfoWindow->flags -= INFO_WINDOW_DRAW_BATTERY;
     }
     if (redraw == TRUE) {
         GFL_BGSystemLoadScript(sInfoWindow->bg);
@@ -364,7 +364,7 @@ static void InfoWindow_LoadGraphics(u8 bg, u8 palette, HeapID heapId) {
         paletteType = PALTYPE_SUB_BG;
     }
     arc = GFL_ArcSystemCreateFileHandle(ARCID_INFOWIN, heapId);
-    sInfoWindow->charBase = GFL_BGSystemAllocChar(bg, INFOWIN_CHAR_SIZE, TRUE);
+    sInfoWindow->charBase = GFL_BGSystemAllocChar(bg, INFO_WINDOW_CHAR_SIZE, TRUE);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, paletteType, palette * 32, 32, heapId);
     GFL_BGSystemLoadArcNCGRStatic(arc, 1, bg, sInfoWindow->charBase, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
@@ -386,14 +386,14 @@ static void InfoWindow_UpdateClock(void) {
         } else {
             sInfoWindow->pm = FALSE;
         }
-        sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_CLOCK;
+        sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_CLOCK;
     }
     if (time.minute != sInfoWindow->minute) {
         sInfoWindow->minute = time.minute;
-        sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_CLOCK;
+        sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_CLOCK;
     }
     if (colon != sInfoWindow->colon) {
         sInfoWindow->colon = colon;
-        sInfoWindow->flags = sInfoWindow->flags | INFOWIN_DRAW_CLOCK;
+        sInfoWindow->flags = sInfoWindow->flags | INFO_WINDOW_DRAW_CLOCK;
     }
 }

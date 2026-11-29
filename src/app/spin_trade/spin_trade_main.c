@@ -1000,7 +1000,7 @@ BOOL SpinTradeMain_Main(GameProc *proc, u32 *state, void *param, void *work) {
     SpinTradeMain_Draw(g2m);
     SpinTradeMain_ClearReceived(g2m);
     GFL_TCBManagerUpdate(g2m->tcbManager);
-    if (GFL_WipeIsFinished() && GFL_NetErrCheck()) {
+    if (GFL_WipeIsFinished() && GFL_NetErrorCheck()) {
         return TRUE;
     }
     return FALSE;
@@ -1666,9 +1666,9 @@ static int SpinTradeMainSequence_SyncSaveWait(SpinTradeMainWork *g2m) {
 static int SpinTradeMainSequence_Save(SpinTradeMainWork *g2m) {
     BOOL done = NetSave_Update(g2m->netSave);
 
-    if (GFL_NetErrCheck()) {
-        GFL_NetErrShutdown();
-        GFL_NetErrShow(1);
+    if (GFL_NetErrorCheck()) {
+        GFL_NetErrorShutdown();
+        GFL_NetErrorShow(1);
         Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
         Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);
         return SEQUENCE_RESULT_WAIT;

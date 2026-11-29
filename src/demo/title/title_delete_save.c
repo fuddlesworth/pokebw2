@@ -344,7 +344,7 @@ static void DeleteSave_RemoveVBlankTask(DeleteSaveWork *work) {
 static void DeleteSave_Print(DeleteSaveWork *work, u32 messageId) {
     GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->stringBuffer);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);
-    BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_NONE, 1, 14);
+    BmpWindow_DrawFrame(work->window, WINDOW_FRAME_TRANSFER_NONE, 1, 14);
     work->printStream = PrintStream_Create(work->window, 0, 0, work->stringBuffer, work->font, TextSpeed_GetWait(0),
                                            work->tcbManager, 10, HEAPID_SAVEDATA_DELETE, 15);
     work->continued = FALSE;

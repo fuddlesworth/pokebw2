@@ -151,12 +151,12 @@ GameEventReturnCode EncounterEffectModel_EventCallback(GameEvent *event, u32 *st
         }
         work->modelResource = GFL_G3DSystemReadArcSystemResource(ARCID_ENCOUNT_EFFECT_MODEL, work->modelId);
         work->animResource = GFL_G3DSystemReadArcSystemResource(ARCID_ENCOUNT_EFFECT_MODEL, work->animId);
-        work->screenTex = GFL_G3DScreenTexCreate(Field_GetHeapID(work->field), SCREENTEX_BANK_D);
+        work->screenTex = GFL_G3DScreenTexCreate(Field_GetHeapID(work->field), SCREEN_TEXTURE_BANK_D);
         work->model = GFL_G3DMdlCreate(work->modelResource, 0, work->screenTex);
         work->anim = GFL_G3DAnimCreate(work->model, work->animResource, 0);
         work->actor = GFL_G3DActorCreate(work->model, &work->anim, 1);
         GFL_G3DActorBindAnim(work->actor, 0);
-        GFL_G3DScreenTexCapture(SCREENTEX_BANK_D, SCREENTEX_BANK_D);
+        GFL_G3DScreenTexCapture(SCREEN_TEXTURE_BANK_D, SCREEN_TEXTURE_BANK_D);
         work->renderMode = Field_GetRenderMode(work->field);
         Field_SetRenderMode(work->field, 2);
         work->fadeStarted = FALSE;

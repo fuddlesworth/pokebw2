@@ -284,7 +284,7 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
         return TRUE;
     case BATTLE_WAIT_ERROR:
         if (work->timer++ > 1800) {
-            GFL_NetErrMarkShown();
+            GFL_NetErrorMarkShown();
             battle->result = WIFIBATTLEMATCH_BATTLE_RESULT_ERROR;
             return TRUE;
         }
@@ -292,8 +292,8 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
     }
     if (GFL_NetIsInitialized() && running != PROCMGR_RUNNING) {
         if (GFL_NetGetInitData()->bNetType == GFL_NET_TYPE_IRC) {
-            if (GFL_NetErrCheck()) {
-                GFL_NetErrMarkShown();
+            if (GFL_NetErrorCheck()) {
+                GFL_NetErrorMarkShown();
                 battle->result = WIFIBATTLEMATCH_BATTLE_RESULT_IRC_ERROR;
                 return TRUE;
             }

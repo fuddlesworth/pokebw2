@@ -1,8 +1,8 @@
-EventPdcReturn_CreateParam kind:function(thumb,size=0x28) addr:0x0219ce80
-EventPdcReturn_FreeParam kind:function(thumb,size=0x8) addr:0x0219cea8
-EventPdcReturn_Init kind:function(thumb,size=0x3e) addr:0x0219ceb0
-EventPdcReturn_Exit kind:function(thumb,size=0x2c) addr:0x0219cef0
-EventPdcReturn_Main kind:function(thumb,size=0x298) addr:0x0219cf1c
-EVENT_PDC_RETURN_PROC_FUNCTIONS kind:data(any) addr:0x0219d1b4
+EventEntreeForestCaptureReturn_CreateParam kind:function(thumb,size=0x28) addr:0x0219ce80
+EventEntreeForestCaptureReturn_FreeParam kind:function(thumb,size=0x8) addr:0x0219cea8
+EventEntreeForestCaptureReturn_Init kind:function(thumb,size=0x3e) addr:0x0219ceb0
+EventEntreeForestCaptureReturn_Exit kind:function(thumb,size=0x2c) addr:0x0219cef0
+EventEntreeForestCaptureReturn_Main kind:function(thumb,size=0x298) addr:0x0219cf1c
+EVENT_ENTREE_FOREST_CAPTURE_RETURN_PROC_FUNCTIONS kind:data(any) addr:0x0219d1b4
 data_ov330_0219d1e0 kind:data(any) addr:0x0219d1e0
 data_ov330_0219d1fd kind:data(any) addr:0x0219d1fd ambiguous

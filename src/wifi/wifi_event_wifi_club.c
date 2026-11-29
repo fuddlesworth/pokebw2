@@ -299,7 +299,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_LOGIN_WAIT:
         if (GFL_ProcManagerUpdate(work->procManager)) {
-            GFL_NetErrShow(0);
+            GFL_NetErrorShow(0);
             return GAMEEVENT_CONTINUE;
         }
         FreeGameProcManager(work->procManager);
@@ -330,7 +330,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_LOGOUT_WAIT:
         if (GFL_ProcManagerUpdate(work->procManager)) {
-            GFL_NetErrShow(0);
+            GFL_NetErrorShow(0);
             return GAMEEVENT_CONTINUE;
         }
         FreeGameProcManager(work->procManager);
@@ -383,9 +383,9 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         }
         break;
     case STEP_BATTLE_SYNC:
-        if (!GFL_NetIsInitialized() || GFL_NetErrCheck()) {
-            GFL_NetErrShutdown();
-            GFL_NetErrShowScreen();
+        if (!GFL_NetIsInitialized() || GFL_NetErrorCheck()) {
+            GFL_NetErrorShutdown();
+            GFL_NetErrorShowScreen();
             EventWifiClub_ResetForLogin(work);
             *state = STEP_LOGIN;
         } else if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 100, 10)) {
@@ -413,7 +413,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         work->battle.gameData = GSYS_GetGameData(work->gsys);
         work->battle.setup = work->battleSetup;
         work->battle.players = &work->players;
-        work->battle.markNetErrShown = TRUE;
+        work->battle.markNetErrorShown = TRUE;
         work->records = GameData_GetRecords(GSYS_GetGameData(work->gsys));
         GFL_OvlUnload(OVERLAY_BATTLE_MAIN);
         GSYS_QueueProcAsEvent(work->event, OVERLAY_BATTLE, &EVENT_MAKE_BATTLE_PROC_FUNCTIONS, &work->battle);

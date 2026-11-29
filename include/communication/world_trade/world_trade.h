@@ -7,12 +7,12 @@
 #include "struct_decls.h"
 
 // The Global Trade Station
-#define OVERLAY_WORLDTRADE OVERLAY_ID(214)
+#define OVERLAY_WORLD_TRADE OVERLAY_ID(214)
 
-// worldtrade_data, systemdata, myparty, mybox, wifilist, wifihistory, mystatus, config, record and savedata keep the
+// worldTrade_data, systemdata, myparty, mybox, wifilist, wifihistory, mystatus, config, record and savedata keep the
 // names that worldtrade.c's asserts print. config is the options save block, which TrainerDataSave names here
 typedef struct {
-    WorldTradeData *worldtrade_data;
+    WorldTradeData *worldTrade_data;
     AdventureSave *systemdata;
     PokemonParty *myparty;
     BoxSaveAccessor *mybox;
@@ -31,6 +31,6 @@ typedef struct {
     GameSystem *gsys;
 } WorldTradeParam;
 
-extern const GameProcFunctions WORLDTRADE_PROC_FUNCTIONS;
+extern const GameProcFunctions WORLD_TRADE_PROC_FUNCTIONS;
 
 #endif // POKEBW2_COMMUNICATION_WORLD_TRADE_WORLD_TRADE_H

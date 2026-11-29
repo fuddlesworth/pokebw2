@@ -1110,14 +1110,14 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
                        : FieldPlayer_GetObjCodeByForme(FieldPlayer_GetSex(Field_GetPlayer(field)), 0);
         break;
     case BATTLE_SUBWAY_TOOL_MARK_NET_ERROR_SHOWN:
-        GFL_NetErrMarkShown();
+        GFL_NetErrorMarkShown();
         break;
     case BATTLE_SUBWAY_TOOL_SET_NET_ERROR_PENDING:
         GSYS_SetNetErrorPending(gsys, 1);
         break;
     case BATTLE_SUBWAY_TOOL_HAS_NET_ERROR:
         *retWork = FALSE;
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             *retWork = TRUE;
         }
         break;
@@ -1152,7 +1152,7 @@ static BOOL ScriptNative_BSubwayTimingWait(VM *vm, void *env) {
     BSubwayScriptWork *bsw = GameData_GetBSubwayScriptWork(gameData);
     u16 *var = ScriptWork_GetWorkAddr(data, gameData, bsw->resultVarId);
 
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         *var = 0;
         return TRUE;
     }

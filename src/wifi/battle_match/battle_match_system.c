@@ -320,7 +320,7 @@ static BOOL WifiBattleMatchSystem_Main(GameProc *proc, u32 *state, void *param, 
         }
         result = WifiBattleMatchSystem_ChainGetResult(sys->chain);
         if (result == PROCMGR_PROC_ENDED || result == PROCMGR_DONE) {
-            GFL_NetErrShow(0);
+            GFL_NetErrorShow(0);
         }
         break;
     case MATCH_END:

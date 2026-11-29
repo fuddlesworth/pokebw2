@@ -12,22 +12,24 @@
 #include "system/game/game_field_event.h"
 
 // What the scene is given, 0x20 bytes. Only pdc.c reads the fields
-typedef struct PdcWork PdcWork;
+typedef struct EntreeForestCaptureWork EntreeForestCaptureWork;
 
 // Overlay 172
-PdcWork *PdcWork_Create(GameData *gameData, PartyPkm *pkm, BattleFieldStatus *status, PlayerInfo *playerInfo,
-                        BagSave *bag, TrainerDataSave *trainerData, PokemonDexSave *pokedex, HeapID heapId);
-GameData *PdcWork_GetGameData(const PdcWork *work);
-PartyPkm *PdcWork_GetPkm(const PdcWork *work);
-BattleFieldStatus *PdcWork_GetFieldStatus(const PdcWork *work);
-PlayerInfo *PdcWork_GetPlayerInfo(const PdcWork *work);
-BagSave *PdcWork_GetBag(const PdcWork *work);
-TrainerDataSave *PdcWork_GetTrainerData(const PdcWork *work);
-PokemonDexSave *PdcWork_GetPokedex(const PdcWork *work);
+EntreeForestCaptureWork *EntreeForestCaptureWork_Create(GameData *gameData, PartyPkm *pkm, BattleFieldStatus *status,
+                                                        PlayerInfo *playerInfo, BagSave *bag,
+                                                        TrainerDataSave *trainerData, PokemonDexSave *pokedex,
+                                                        HeapID heapId);
+GameData *EntreeForestCaptureWork_GetGameData(const EntreeForestCaptureWork *work);
+PartyPkm *EntreeForestCaptureWork_GetPkm(const EntreeForestCaptureWork *work);
+BattleFieldStatus *EntreeForestCaptureWork_GetFieldStatus(const EntreeForestCaptureWork *work);
+PlayerInfo *EntreeForestCaptureWork_GetPlayerInfo(const EntreeForestCaptureWork *work);
+BagSave *EntreeForestCaptureWork_GetBag(const EntreeForestCaptureWork *work);
+TrainerDataSave *EntreeForestCaptureWork_GetTrainerData(const EntreeForestCaptureWork *work);
+PokemonDexSave *EntreeForestCaptureWork_GetPokedex(const EntreeForestCaptureWork *work);
 // Whether the Pokémon was caught
-BOOL PdcWork_IsCaught(const PdcWork *work);
+BOOL EntreeForestCaptureWork_IsCaught(const EntreeForestCaptureWork *work);
 
 // The process's functions: init, main and exit
-extern const GameProcFunctions PDC_PROC_FUNCTIONS;
+extern const GameProcFunctions ENTREE_FOREST_CAPTURE_PROC_FUNCTIONS;
 
 #endif // POKEBW2_BATTLE_ENTREE_FOREST_CAPTURE_ENTREE_FOREST_CAPTURE_CAPTURE_H

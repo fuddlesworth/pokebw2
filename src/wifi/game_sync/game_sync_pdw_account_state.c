@@ -335,7 +335,7 @@ static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *data)
     BOOL done = TRUE;
 
     if (func != NULL) {
-        if (!GFL_NetErrCheck()) {
+        if (!GFL_NetErrorCheck()) {
             func(work);
         }
         done = FALSE;
@@ -346,7 +346,7 @@ static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *data)
     PdwAccDisplay_Main(work->disp);
     PdwAccMessage_Main(work->msg);
     if (GFL_WipeIsFinished()) {
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             NHttpRap_EndRequest(work->http);
             if (work->saving) {
                 GameData_CancelSave(work->gameData);
@@ -358,7 +358,7 @@ static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *data)
             pdwParam->disconnected = TRUE;
             done = TRUE;
         }
-    } else if (GFL_NetErrCheck()) {
+    } else if (GFL_NetErrorCheck()) {
         done = TRUE;
     }
     return done;

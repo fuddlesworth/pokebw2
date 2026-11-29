@@ -399,7 +399,7 @@ static BOOL BSubwayCommBattleProc_Main(GameProc *proc, u32 *state, void *param, 
         *state = 1;
         break;
     case BATTLE_SUBWAY_COMM_BATTLE_PROC_STEP_WAIT_TIMING:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             *state = 4;
         } else if (GFL_NetIsTimingRecv(NetHandle_GetOwn(), BATTLE_SUBWAY_COMM_TIMING_BATTLE)) {
             *state = 2;

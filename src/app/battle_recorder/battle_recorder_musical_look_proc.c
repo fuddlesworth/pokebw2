@@ -268,9 +268,9 @@ static void BattleRecorderMusicalLook_SequenceSearch(BattleRecorderSequence *p_s
     BattleRecorderPokemonSearch_Main(work->search);
     select = BattleRecorderPokemonSearch_GetSelect(work->search, &species);
     switch (select) {
-    case BATTLE_RECORDER_POKESEARCH_SELECT_NONE:
+    case BATTLE_RECORDER_POKEMON_SEARCH_SELECT_NONE:
         break;
-    case BATTLE_RECORDER_POKESEARCH_SELECT_DECIDE:
+    case BATTLE_RECORDER_POKEMON_SEARCH_SELECT_DECIDE:
         work->species = species;
         BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceStartDownload);
         break;

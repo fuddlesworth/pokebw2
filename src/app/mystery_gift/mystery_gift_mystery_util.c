@@ -359,7 +359,7 @@ void MysteryMessageWindow_Delete(MysteryMessageWindow *win) {
         KeyCursor_Free(win->keyCursor);
     }
     GFL_TCBExManagerFree(win->tcbManager);
-    BmpWindow_ClearFrame(win->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(win->window, WINDOW_FRAME_TRANSFER_NOW);
     BmpWindow_Free(win->window);
     GFL_StringBufFree(win->str);
     GFL_HeapFree(win);
@@ -434,7 +434,7 @@ BOOL MysteryMessageWindow_IsDone(MysteryMessageWindow *win) {
 }
 
 void MysteryMessageWindow_DrawFrame(MysteryMessageWindow *win, u16 frameChar, u8 framePalette) {
-    BmpWindow_DrawFrame(win->window, WINFRAME_TRANSFER_NOW, frameChar, framePalette);
+    BmpWindow_DrawFrame(win->window, WINDOW_FRAME_TRANSFER_NOW, frameChar, framePalette);
 }
 
 static void MysteryMessageWindow_EndWait(MysteryMessageWindow *win) {
@@ -459,7 +459,7 @@ MysteryYesNumber *MysteryYesNo_Create(const MysteryYesNoSetup *setup, HeapID hea
     height = setup->count * 2;
     menu->window =
         BmpWindow_CreateDynamic(setup->bg, sYesNoWindow[1], 17 - height, sYesNoWindow[0], height, setup->palette, TRUE);
-    BmpWindow_DrawFrame(menu->window, WINFRAME_TRANSFER_NONE, setup->frameChar, setup->framePalette);
+    BmpWindow_DrawFrame(menu->window, WINDOW_FRAME_TRANSFER_NONE, setup->frameChar, setup->framePalette);
     window = menu->window;
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
@@ -486,7 +486,7 @@ MysteryYesNumber *MysteryYesNo_Create(const MysteryYesNoSetup *setup, HeapID hea
 void MysteryYesNo_Delete(MysteryYesNumber *menu) {
     BmpMenuList_Free(menu->menu, NULL, NULL);
     ListMenuCore_FreeOptionList(menu->options);
-    BmpWindow_ClearFrame(menu->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(menu->window, WINDOW_FRAME_TRANSFER_NOW);
     BmpWindow_ClearScreen(menu->window);
     BmpWindow_Free(menu->window);
     GFL_HeapFree(menu);

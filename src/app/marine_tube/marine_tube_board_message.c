@@ -33,7 +33,7 @@ void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *
     win->printQueue = printQueue;
     win->stringBuf = GFL_StringBufCreate(512, heapId);
     win->window = BmpWindow_CreateDynamic(BG_MESSAGE, 1, 1, 30, 6, BACKGROUND_COLOR, TRUE);
-    BmpWindow_DrawFrame(win->window, WINFRAME_TRANSFER_NONE, FRAME_CHAR, FRAME_PALETTE);
+    BmpWindow_DrawFrame(win->window, WINDOW_FRAME_TRANSFER_NONE, FRAME_CHAR, FRAME_PALETTE);
     win->window2 = win->window;
     win->paddingC = 0;
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);

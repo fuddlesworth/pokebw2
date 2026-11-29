@@ -750,7 +750,7 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
         // Until the other player is done too
         done = TRUE;
         if (prm->comm) {
-            if (!GFL_NetErrCheck()) {
+            if (!GFL_NetErrorCheck()) {
                 done = NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 150, 43);
             }
             if (done) {

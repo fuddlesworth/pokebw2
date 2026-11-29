@@ -284,11 +284,11 @@ static const MicrophoneTestBGSetup sMicrophoneTestBGSetups[BG_COUNT] = {
 static BOOL MicrophoneTest_Init(GameProc *proc, u32 *state, void *param, void *data) {
     MicrophoneTestWork *work;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_MICTEST, 0x70000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(MicrophoneTestWork), HEAPID_MICTEST);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_MICROPHONE_TEST, 0x70000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(MicrophoneTestWork), HEAPID_MICROPHONE_TEST);
     MI_CpuFill8(work, 0, sizeof(MicrophoneTestWork));
-    work->heapId = HEAPID_MICTEST;
-    MicrophoneTest_InitDisplay(HEAPID_MICTEST);
+    work->heapId = HEAPID_MICROPHONE_TEST;
+    MicrophoneTest_InitDisplay(HEAPID_MICROPHONE_TEST);
     MicrophoneTest_SetVRAM();
     work->tcbMemory = GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(5), FALSE, "mictest.c", 541);
     work->tcbManager = GFL_TCBManagerCreate(5, work->tcbMemory);

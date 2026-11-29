@@ -82,7 +82,7 @@ void WorldTrade_SubLcdActorAdd(WorldTradeWork *work) {
         work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_PLTT],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1,
-        HEAPID_WORLDTRADE);
+        HEAPID_WORLD_TRADE);
     CellActor_SetAutoAnim(work->subActor[0], TRUE);
     CellActor_SetBgPriority(work->subActor[0], 2);
     CellActor_SetSequence(work->subActor[0], 3);
@@ -93,7 +93,7 @@ void WorldTrade_SubLcdActorAdd(WorldTradeWork *work) {
             work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1,
-            HEAPID_WORLDTRADE);
+            HEAPID_WORLD_TRADE);
         CellActor_SetAutoAnim(work->subActor[1 + i], TRUE);
         CellActor_SetSequence(work->subActor[1 + i], i * 4 + 14);
         CellActor_SetVisible(work->subActor[1 + i], FALSE);
@@ -105,7 +105,8 @@ void WorldTrade_SubLcdActorAdd(WorldTradeWork *work) {
     work->partnerCursorActor = CellActor_Create(
         work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
-        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1,
+        HEAPID_WORLD_TRADE);
     CellActor_SetAutoAnim(work->partnerCursorActor, TRUE);
     CellActor_SetSequence(work->partnerCursorActor, 43);
     CellActor_SetVisible(work->partnerCursorActor, FALSE);
@@ -115,7 +116,8 @@ void WorldTrade_SubLcdActorAdd(WorldTradeWork *work) {
     work->promptDsActor = CellActor_Create(
         work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
-        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1,
+        HEAPID_WORLD_TRADE);
     CellActor_SetAutoAnim(work->promptDsActor, TRUE);
     CellActor_SetSequence(work->promptDsActor, 42);
     WorldTrade_ActorPosition(work->promptDsActor, 55, work->drawOffset + 168);
@@ -132,7 +134,8 @@ void WorldTrade_HeroDemo(WorldTradeWork *work) {
     SubLcdHeroDemo *demo;
 
     WorldTrade_SubLcdActorAdd(work);
-    work->heroDemoWork = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(SubLcdHeroDemo), FALSE, "worldtrade_sublcd.c", 212);
+    work->heroDemoWork =
+        GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(SubLcdHeroDemo), FALSE, "worldtrade_sublcd.c", 212);
     work->demoTask = GFL_TCBManagerAddTask(work->tcbManager, SubLcd_HeroDemoTask, work->heroDemoWork, 5);
     demo = GFL_TCBGetData(work->demoTask);
     demo->seq = HERO_ENTER_WALK_TO_STOP;
@@ -189,7 +192,8 @@ static void SubLcd_HeroDemoTask(TCB *tcb, void *data) {
 void WorldTrade_ReturnHeroDemo(WorldTradeWork *work) {
     SubLcdHeroDemo *demo;
 
-    work->heroDemoWork = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(SubLcdHeroDemo), FALSE, "worldtrade_sublcd.c", 336);
+    work->heroDemoWork =
+        GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(SubLcdHeroDemo), FALSE, "worldtrade_sublcd.c", 336);
     work->demoTask = GFL_TCBManagerAddTask(work->tcbManager, SubLcd_ReturnHeroDemoTask, work->heroDemoWork, 5);
     demo = GFL_TCBGetData(work->demoTask);
     demo->seq = HERO_RETURN_WALK_TO_STOP;
@@ -296,10 +300,10 @@ static void SubLcd_FieldObjLoad(WorldTradeWork *work) {
     int i;
 
     work->fieldObjPaletteBuf =
-        GFL_G2DIOReadNCLR(ARCID_WIFI_UNIONCHAR, 0, &work->fieldObjPaletteData, HEAPID_WORLDTRADE);
+        GFL_G2DIOReadNCLR(ARCID_WIFI_UNIONCHAR, 0, &work->fieldObjPaletteData, HEAPID_WORLD_TRADE);
     for (i = 0; i < 16; i++) {
         work->fieldObjCharacterBuf[i] = GFL_G2DIOReadOBJNCGR(ARCID_WIFI_UNIONCHAR, 0x31 + i, FALSE,
-                                                             &work->fieldObjCharacterData[i], HEAPID_WORLDTRADE);
+                                                             &work->fieldObjCharacterData[i], HEAPID_WORLD_TRADE);
     }
     for (i = 0; i < 16; i++) {
         DC_FlushRange(work->fieldObjCharacterData[i]->pRawData, 0x200);

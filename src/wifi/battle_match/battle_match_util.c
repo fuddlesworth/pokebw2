@@ -94,7 +94,7 @@ WifiBattleMatchMessageBox *WifiBattleMatchMessageBox_Create(u32 bg, u32 palette,
     BmpWindow_FlushMap(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     p_work->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 32);
-    BmpWindow_DrawFrame(p_work->window, WINFRAME_TRANSFER_NOW, frameChar, framePalette);
+    BmpWindow_DrawFrame(p_work->window, WINDOW_FRAME_TRANSFER_NOW, frameChar, framePalette);
     return p_work;
 }
 
@@ -111,7 +111,7 @@ void WifiBattleMatchMessageBox_Free(WifiBattleMatchMessageBox *p_work) {
         KeyCursor_Free(p_work->p_keyCursor);
     }
     GFL_TCBExManagerFree(p_work->tcbManager);
-    BmpWindow_ClearFrame(p_work->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(p_work->window, WINDOW_FRAME_TRANSFER_NOW);
     BmpWindow_Free(p_work->window);
     GFL_StringBufFree(p_work->stringBuf);
     PrintQueue_Free(p_work->queue);
@@ -266,7 +266,7 @@ WifiBattleMatchMenu *WifiBattleMatchMenu_Create(const WifiBattleMatchMenuParam *
     menu->queue = param->printQueue;
     menu->cancelValue = param->cancelValue;
     menu->window = BmpWindow_CreateDynamic(param->bg, x, y, width, height, param->palette, TRUE);
-    BmpWindow_DrawFrame(menu->window, WINFRAME_TRANSFER_NONE, param->frameChar, param->framePalette);
+    BmpWindow_DrawFrame(menu->window, WINDOW_FRAME_TRANSFER_NONE, param->frameChar, param->framePalette);
     window = menu->window;
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
@@ -297,7 +297,7 @@ WifiBattleMatchMenu *WifiBattleMatchMenu_Create(const WifiBattleMatchMenuParam *
 void WifiBattleMatchMenu_Free(WifiBattleMatchMenu *menu) {
     BmpMenuList_Free(menu->list, NULL, NULL);
     ListMenuCore_FreeOptionList(menu->options);
-    BmpWindow_ClearFrame(menu->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(menu->window, WINDOW_FRAME_TRANSFER_NOW);
     BmpWindow_ClearScreen(menu->window);
     BmpWindow_Free(menu->window);
     GFL_HeapFree(menu);

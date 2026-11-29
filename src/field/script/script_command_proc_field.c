@@ -53,12 +53,12 @@ static void ScriptCommandProcField_FinishOv170Event(void *data) {
     PCCallWork *work = data;
     u16 closed;
 
-    if (work->param->mode == BOX2_MODE_BATTLE_BOX) {
+    if (work->param->mode == BOX_MODE_BATTLE_BOX) {
         BattleBoxSave *battleBox = getBattleBox(GameData_GetSaveControl(work->gameData));
 
         copySelectedPkmToBattleBlk(battleBox, work->param->party);
     }
-    if (work->param->mode == BOX2_MODE_BATTLE_BOX) {
+    if (work->param->mode == BOX_MODE_BATTLE_BOX) {
         GFL_HeapFree(work->param->party);
     }
     switch (work->param->closed) {
@@ -95,7 +95,7 @@ BOOL ScriptCommand_ProcField_CallPC(VM *vm, FieldScriptEnv *env) {
     param->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     param->mode = mode;
     param->battleBoxLocked = FALSE;
-    if (mode == BOX2_MODE_BATTLE_BOX) {
+    if (mode == BOX_MODE_BATTLE_BOX) {
         BattleBoxSave *battleBox = getBattleBox(save);
 
         param->party = convertBoxedPokemonSetToParty(battleBox, HEAPID_GAMEEVENT);
@@ -106,7 +106,7 @@ BOOL ScriptCommand_ProcField_CallPC(VM *vm, FieldScriptEnv *env) {
     callWork->result = result;
     callWork->param = param;
     ScriptWork_CallEvent(
-        work, EventFieldSubprocessCall_CreateWithCallback(gsys, field, OVERLAY_BOX2, &BOX2_PROC_FUNCTIONS, param,
+        work, EventFieldSubprocessCall_CreateWithCallback(gsys, field, OVERLAY_BOX, &BOX_PROC_FUNCTIONS, param,
                                                           ScriptCommandProcField_FinishOv170Event, callWork));
     return TRUE;
 }

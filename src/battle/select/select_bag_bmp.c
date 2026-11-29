@@ -347,7 +347,7 @@ static void BattleBagBmp_DrawChosenItemPage(BattleBagWork *work) {
 }
 
 void BattleBagBmp_OpenMessage(BattleBagWork *work) {
-    BmpWindow_DrawFrame(work->messageWindow, WINFRAME_TRANSFER_NONE, 1, 11);
+    BmpWindow_DrawFrame(work->messageWindow, WINDOW_FRAME_TRANSFER_NONE, 1, 11);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
     BattleBagBmp_StartMessageStream(work);
 }

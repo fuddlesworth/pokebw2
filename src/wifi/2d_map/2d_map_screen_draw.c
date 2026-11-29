@@ -28,7 +28,7 @@ enum {
 struct WIFI_2D_MAP_SCRDRAW {
     CellActorRenderer *renderer;
     void *unused;
-    void *scrnBuff;
+    void *scrnBuffer;
     NNSG2dScreenData *scrn;
     u32 surface;
     u32 bg;
@@ -48,8 +48,8 @@ static void Wifi2DMap_ScreenDrawSystemScrnWrite(void *unused, u32 bg, const NNSG
 static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                                     const void *buff, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight);
 static u32 Wifi2DMap_ScreenDrawSystemScrnTypeGet(u32 width, u32 height);
-static const void *Wifi2DMap_ScreenDrawSystemBlockBuffGet(const void *buff, u8 blockX, u8 blockY, u32 type, u8 width,
-                                                          u8 height, WIFI_2D_MAP_SCRDRAWSIZE *size);
+static const void *Wifi2DMap_ScreenDrawSystemBlockBufferGet(const void *buff, u8 blockX, u8 blockY, u32 type, u8 width,
+                                                            u8 height, WIFI_2D_MAP_SCRDRAWSIZE *size);
 
 WIFI_2D_MAP_SCRDRAW *Wifi2DMap_ScreenDrawSystemInit(CellActorRenderer *renderer, void *unused,
                                                     const WIFI_2D_MAP_SCRDRAWINIT *init, u32 heapId) {
@@ -61,12 +61,12 @@ WIFI_2D_MAP_SCRDRAW *Wifi2DMap_ScreenDrawSystemInit(CellActorRenderer *renderer,
     sys->surface = init->surface;
     sys->bg = init->bg;
     Wifi2DMap_ScreenDrawSystemBGInit(unused, init->bg, init);
-    sys->scrnBuff = GFL_G2DIOReadNSCR(init->arcId, init->fileId, init->compressed, &sys->scrn, heapId);
+    sys->scrnBuffer = GFL_G2DIOReadNSCR(init->arcId, init->fileId, init->compressed, &sys->scrn, heapId);
     return sys;
 }
 
 void Wifi2DMap_ScreenDrawSystemExit(WIFI_2D_MAP_SCRDRAW *sys) {
-    GFL_HeapFree(sys->scrnBuff);
+    GFL_HeapFree(sys->scrnBuffer);
     GFL_HeapFree(sys);
 }
 
@@ -186,7 +186,7 @@ static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u
     s8 writeX;
     s32 offsetX;
     s32 offsetY;
-    const void *blockBuff;
+    const void *blockBuffer;
     WIFI_2D_MAP_SCRDRAWSIZE size;
 
     type = Wifi2DMap_ScreenDrawSystemScrnTypeGet(srcWidth, srcHeight);
@@ -221,9 +221,10 @@ static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u
             }
             blockX = readX / WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
 
-            blockBuff = Wifi2DMap_ScreenDrawSystemBlockBuffGet(buff, blockX, blockY, type, srcWidth, srcHeight, &size);
-            GFL_BGSystemLoadScriptArea(bg, writeX, y, writeWidth, writeHeight, blockBuff, offsetX, offsetY, size.width,
-                                       size.height);
+            blockBuffer =
+                Wifi2DMap_ScreenDrawSystemBlockBufferGet(buff, blockX, blockY, type, srcWidth, srcHeight, &size);
+            GFL_BGSystemLoadScriptArea(bg, writeX, y, writeWidth, writeHeight, blockBuffer, offsetX, offsetY,
+                                       size.width, size.height);
 
             readX += writeWidth;
             writeX += writeWidth;
@@ -252,8 +253,8 @@ static u32 Wifi2DMap_ScreenDrawSystemScrnTypeGet(u32 width, u32 height) {
 }
 
 // The screen of a block of the source, and the block's size in size
-static const void *Wifi2DMap_ScreenDrawSystemBlockBuffGet(const void *buff, u8 blockX, u8 blockY, u32 type, u8 width,
-                                                          u8 height, WIFI_2D_MAP_SCRDRAWSIZE *size) {
+static const void *Wifi2DMap_ScreenDrawSystemBlockBufferGet(const void *buff, u8 blockX, u8 blockY, u32 type, u8 width,
+                                                            u8 height, WIFI_2D_MAP_SCRDRAWSIZE *size) {
     u16 offset;
 
     switch (type) {

@@ -668,7 +668,7 @@ static BOOL MailSystem_PhaseWrite(MailSystemWork *work) {
 }
 
 static void MailSystem_ShowMessage(MailSystemWork *work, u32 messageId) {
-    BmpWindow_DrawFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE, 0xd, 4);
+    BmpWindow_DrawFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINDOW_FRAME_TRANSFER_NONE, 0xd, 4);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]), 0xff);
     GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->messageBuf);
     work->printStream = PrintStream_Create(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], 0, 0, work->messageBuf,
@@ -708,7 +708,7 @@ static BOOL MailSystem_PhaseNotice(MailSystemWork *work) {
         }
         break;
     case STEP_RESET_NOTICE:
-        BmpWindow_ClearFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINDOW_FRAME_TRANSFER_NONE);
         BmpWindow_ClearScreenNow(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]);
         MailSystem_ResetBlink(work);
         work->subSequence = STEP_FLASH_CONFIRM;
@@ -794,7 +794,7 @@ static BOOL MailSystem_PhaseCancel(MailSystemWork *work) {
         if (result < 0) {
             return FALSE;
         }
-        BmpWindow_ClearFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINDOW_FRAME_TRANSFER_NONE);
         BmpWindow_ClearScreenNow(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]);
         work->subSequence = STEP_FLASH_CANCEL;
         if (result == MAIL_ANSWER_YES) {

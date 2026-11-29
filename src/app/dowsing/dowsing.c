@@ -69,7 +69,7 @@ typedef enum {
 
 // The sub screen's BGs and the touch bar's
 #define BG_SIGNAL 7
-#define BG_INFOWIN 4
+#define BG_INFO_WINDOW 4
 
 // The icons
 enum {
@@ -239,7 +239,7 @@ static const DowsingSignal sSignals[10] = {
 // clang-format on
 
 static const DowsingBGSetup sDowsingBGSetups[] = {
-    { BG_INFOWIN,
+    { BG_INFO_WINDOW,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x7000), GX_BG_CHARBASE(0x04000), 0x2000,
         GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
       BGMODE_TEXT,
@@ -726,12 +726,12 @@ static void Dowsing_InitButton(DowsingWork *work) {
     u16 heapId = work->subscreenHeapId;
     ArcTool *arc;
 
-    InfoWindow_Init(BG_INFOWIN, 3, GSYS_GetGameData(Field_GetGameSystem(work->field)), work->heapId);
+    InfoWindow_Init(BG_INFO_WINDOW, 3, GSYS_GetGameData(Field_GetGameSystem(work->field)), work->heapId);
     CellActorSetup setup = { 0, 0, 0, 0, 0 };
     arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), PALTYPE_SUB_BG, 0x40, 0x20, heapId);
     work->barChars =
-        GFL_BGSystemLoadArcNCGRDynamic(arc, AppMenuCommon_GetBarBgCharFile(), BG_INFOWIN, 0, FALSE, heapId);
+        GFL_BGSystemLoadArcNCGRDynamic(arc, AppMenuCommon_GetBarBgCharFile(), BG_INFO_WINDOW, 0, FALSE, heapId);
     screenBuffer = GFL_G2DIOReadNSCRArc(arc, AppMenuCommon_GetBarScreenFile(), FALSE, &screen, heapId);
     chars = work->barChars;
     tiles = (u16 *)screen->rawData;
@@ -739,8 +739,8 @@ static void Dowsing_InitButton(DowsingWork *work) {
         tiles[i] &= 0xfff;
         tiles[i] = (chars + tiles[i]) | (2 << 12);
     }
-    GFL_BGSystemLoadScriptArea(BG_INFOWIN, 0, 0x15, 0x20, 3, screen->rawData, 0, 0x15, 0x20, 0x18);
-    GFL_BGSystemQueueScriptLoad(BG_INFOWIN);
+    GFL_BGSystemLoadScriptArea(BG_INFO_WINDOW, 0, 0x15, 0x20, 3, screen->rawData, 0, 0x15, 0x20, 0x18);
+    GFL_BGSystemQueueScriptLoad(BG_INFO_WINDOW);
     GFL_HeapFree(screenBuffer);
 
     work->buttonPalette =
@@ -764,7 +764,7 @@ static void Dowsing_ExitButton(DowsingWork *work) {
     CellActorSystem_FreeCellAnims(work->buttonCellAnims);
     CellActorSystem_FreeChars(work->buttonChars);
     CellActorSystem_FreePltt(work->buttonPalette);
-    GFL_BGSystemFreeCharMemory(BG_INFOWIN, CHAR_POSITION(work->barChars), CHAR_SIZE(work->barChars));
+    GFL_BGSystemFreeCharMemory(BG_INFO_WINDOW, CHAR_POSITION(work->barChars), CHAR_SIZE(work->barChars));
     InfoWindow_Exit();
 }
 

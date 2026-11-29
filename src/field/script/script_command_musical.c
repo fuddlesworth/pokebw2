@@ -655,7 +655,7 @@ BOOL ScriptCommand_Musical_MusicalComm(VM *vm, FieldScriptEnv *env) {
         break;
     case MUSICAL_COMM_CHECK_NET_ERROR:
     case MUSICAL_COMM_CHECK_NET_ERROR_2:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             GSYS_SetNetErrorPending(gsys, 1);
             *result = 1;
         } else if (commWork != NULL && commWork->ircMatch.netError == 1) {

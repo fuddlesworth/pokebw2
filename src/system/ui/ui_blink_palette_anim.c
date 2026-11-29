@@ -11,8 +11,8 @@
 
 // A palette animation for cursors, fading or blinking part of a palette between two sets of colors. Our names
 
-#define BLINK_PALANM_MODE_FADE 0
-#define BLINK_PALANM_MODE_BLINK 1
+#define BLINK_PALETTE_ANIM_MODE_FADE 0
+#define BLINK_PALETTE_ANIM_MODE_BLINK 1
 
 // How far the fade goes around its cycle each frame, so that a cycle takes 64 frames
 #define FADE_SPEED 0x400
@@ -44,11 +44,11 @@ BlinkPaletteAnim *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, He
     anm->offset = offset;
     anm->count = count;
     anm->animCount = 0;
-    anm->mode = BLINK_PALANM_MODE_FADE;
+    anm->mode = BLINK_PALETTE_ANIM_MODE_FADE;
     anm->heapId = heapId;
-    if (palette == BLINK_PALANM_OBJ_MAIN) {
+    if (palette == BLINK_PALETTE_ANIM_OBJ_MAIN) {
         anm->transferDest = NNS_GFD_DST_2D_OBJ_PLTT_MAIN;
-    } else if (palette == BLINK_PALANM_OBJ_SUB) {
+    } else if (palette == BLINK_PALETTE_ANIM_OBJ_SUB) {
         anm->transferDest = NNS_GFD_DST_2D_OBJ_PLTT_SUB;
     } else if (palette <= BG_FRAME_MAIN_LAST) {
         anm->transferDest = NNS_GFD_DST_2D_BG_PLTT_MAIN;
@@ -102,7 +102,7 @@ void BlinkPaletteAnim_Main(BlinkPaletteAnim *anm) {
     u32 i;
 
     switch (anm->mode) {
-    case BLINK_PALANM_MODE_FADE:
+    case BLINK_PALETTE_ANIM_MODE_FADE:
         if (anm->animCount + FADE_SPEED >= 0x10000) {
             anm->animCount = anm->animCount + FADE_SPEED - 0x10000;
         } else {
@@ -120,7 +120,7 @@ void BlinkPaletteAnim_Main(BlinkPaletteAnim *anm) {
             anm->colors[i] = GX_RGB(r, g, b);
         }
         break;
-    case BLINK_PALANM_MODE_BLINK:
+    case BLINK_PALETTE_ANIM_MODE_BLINK:
         MI_CpuCopy8(blinkStart[anm->animCount / BLINK_STEP_FRAMES] ? anm->startColors : anm->endColors, anm->colors,
                     anm->count * sizeof(u16));
         if (anm->animCount < BLINK_FRAMES) {
@@ -134,21 +134,21 @@ void BlinkPaletteAnim_Main(BlinkPaletteAnim *anm) {
 
 void BlinkPaletteAnim_InitAnim(BlinkPaletteAnim *anm) {
     anm->animCount = 0;
-    anm->mode = BLINK_PALANM_MODE_FADE;
+    anm->mode = BLINK_PALETTE_ANIM_MODE_FADE;
 }
 
 void BlinkPaletteAnim_SetAnimCount(BlinkPaletteAnim *anm, u16 count) {
     anm->animCount = count;
-    anm->mode = BLINK_PALANM_MODE_FADE;
+    anm->mode = BLINK_PALETTE_ANIM_MODE_FADE;
 }
 
 void BlinkPaletteAnim_StartBlink(BlinkPaletteAnim *anm) {
     anm->animCount = 0;
-    anm->mode = BLINK_PALANM_MODE_BLINK;
+    anm->mode = BLINK_PALETTE_ANIM_MODE_BLINK;
 }
 
 BOOL BlinkPaletteAnim_IsBlinkEnd(BlinkPaletteAnim *anm) {
-    if (anm->mode >= BLINK_PALANM_MODE_BLINK && anm->animCount == BLINK_FRAMES) {
+    if (anm->mode >= BLINK_PALETTE_ANIM_MODE_BLINK && anm->animCount == BLINK_FRAMES) {
         return TRUE;
     }
     return FALSE;

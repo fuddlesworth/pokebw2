@@ -14,9 +14,9 @@
 // A texture of the screen, captured to one of VRAM banks A to D. Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
-#define SCREENTEX_WIDTH 256
-#define SCREENTEX_HEIGHT 192
-#define SCREENTEX_SIZE (SCREENTEX_WIDTH * SCREENTEX_HEIGHT * sizeof(u16))
+#define SCREEN_TEXTURE_WIDTH 256
+#define SCREEN_TEXTURE_HEIGHT 192
+#define SCREEN_TEXTURE_SIZE (SCREEN_TEXTURE_WIDTH * SCREEN_TEXTURE_HEIGHT * sizeof(u16))
 // The size of a VRAM bank of A to D in the texture image slots
 #define TEX_BANK_SIZE 0x20000
 
@@ -64,7 +64,7 @@ G3DResource *GFL_G3DScreenTexCreate(HeapID heapId, u32 bank) {
     // The texture image slots are the texture banks in order, so the bank's image starts after the banks before it
     texBanks = GX_GetBankForTex();
     switch (bank) {
-    case SCREENTEX_BANK_D:
+    case SCREEN_TEXTURE_BANK_D:
         // BUG: `|=` for `&`, which is always true, so every bank before the capture bank is counted, texture bank or
         // not. This is right only while the banks before it all hold textures
 #ifdef BUGFIX
@@ -74,7 +74,7 @@ G3DResource *GFL_G3DScreenTexCreate(HeapID heapId, u32 bank) {
 #endif
             offset += TEX_BANK_SIZE;
         }
-    case SCREENTEX_BANK_C:
+    case SCREEN_TEXTURE_BANK_C:
 #ifdef BUGFIX
         if (texBanks & GX_VRAM_B) {
 #else
@@ -82,7 +82,7 @@ G3DResource *GFL_G3DScreenTexCreate(HeapID heapId, u32 bank) {
 #endif
             offset += TEX_BANK_SIZE;
         }
-    case SCREENTEX_BANK_B:
+    case SCREEN_TEXTURE_BANK_B:
 #ifdef BUGFIX
         if (texBanks & GX_VRAM_A) {
 #else
@@ -90,7 +90,7 @@ G3DResource *GFL_G3DScreenTexCreate(HeapID heapId, u32 bank) {
 #endif
             offset += TEX_BANK_SIZE;
         }
-    case SCREENTEX_BANK_A:
+    case SCREEN_TEXTURE_BANK_A:
         break;
     }
     NNS_G3dTexSetTexKey(tex, NNS_GfdMakeTexKey(offset, size, FALSE), 0);
@@ -110,7 +110,7 @@ void GFL_G3DScreenTexCapture(u32 bank, u32 destBank) {
     if (bank != destBank) {
         texBanks = GX_ResetBankForTex();
         MIi_CpuCopyFast(SCREEN_CAPTURE_BANK_INFO[bank].lcdcAddr, SCREEN_CAPTURE_BANK_INFO[destBank].lcdcAddr,
-                        SCREENTEX_SIZE);
+                        SCREEN_TEXTURE_SIZE);
         GX_DisableBankForLCDC();
         GX_SetBankForTex(texBanks);
     }

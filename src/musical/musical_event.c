@@ -374,7 +374,7 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
         }
         break;
     case MUSICAL_STATE_ERROR:
-        GFL_NetErrMarkShown();
+        GFL_NetErrorMarkShown();
         work->state = MUSICAL_STATE_ERROR_WARP_TO_HALL;
         break;
     case MUSICAL_STATE_ERROR_WARP_TO_HALL:
@@ -1053,7 +1053,7 @@ static void MusicalEvent_SetReceivedProgram(MusicalEventWork *work) {
 }
 
 void MusicalEvent_CheckNetError(MusicalEventWork *work) {
-    if (work->online == TRUE && GFL_NetErrCheck() && work->error == FALSE) {
+    if (work->online == TRUE && GFL_NetErrorCheck() && work->error == FALSE) {
         work->error = TRUE;
     }
 }

@@ -452,7 +452,7 @@ GameEvent *EventFieldEffect_CreateBattleCutin(GameSystem *gsys, Field3DCutin *ci
     u8 header[4];
 
     GFL_OvlLoad(OVERLAY_ID(147));
-    cutin = BattleCutinDB_GetParam(selection);
+    cutin = BattleCutinDatabase_GetParam(selection);
     event = EventFieldEffect_Create(gsys, ci, cutin->cutin);
     if (event == NULL) {
         GFL_OvlUnload(OVERLAY_ID(147));

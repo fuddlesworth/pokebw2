@@ -56,9 +56,9 @@ u32 BattleRecorderResource_GetColor(const BattleRecorderResource *p_work);
 void BattleRecorderResource_LoadColorPlttToFade(BattleRecorderResource *p_work, BattleRecorderFade *fade,
                                                 HeapID heapId);
 
-#define BATTLE_RECORDER_POKESEARCH_BG_LETTER 0x14
+#define BATTLE_RECORDER_POKEMON_SEARCH_BG_LETTER 0x14
 
-#define BATTLE_RECORDER_POKESEARCH_BG_LIST 0x15
+#define BATTLE_RECORDER_POKEMON_SEARCH_BG_LIST 0x15
 
 #define BATTLE_RECORDER_RESOURCE_BG_MUSICAL_SEND 0x17
 

@@ -190,7 +190,7 @@ static const s32 sFieldMenuAppIds[9] = {
     FIELD_APP_SAVE,
     FIELD_APP_CONFIG,
     -1,
-    FIELD_APP_INF_DUNGEON_RETIRE,
+    FIELD_APP_INFINITY_DUNGEON_RETIRE,
 };
 
 static u32 FieldMenu_GetAppId(u32 index) {

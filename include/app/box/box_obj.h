@@ -8,14 +8,14 @@
 // The PC box's actors, in box2_obj.c. Names are ours
 
 // The actors, by ID: those of sActorData first, then these groups
-#define BOX2_ACTOR_TYPE_ICON 32
-#define BOX2_ACTOR_TRAY_ICON 49
-#define BOX2_ACTOR_POKEICON 55
-#define BOX2_ACTOR_ITEM_OUTLINE 121
-#define BOX2_ACTOR_RANGE_DOT 129
+#define BOX_ACTOR_TYPE_ICON 32
+#define BOX_ACTOR_TRAY_ICON 49
+#define BOX_ACTOR_POKEMON_ICON 55
+#define BOX_ACTOR_ITEM_OUTLINE 121
+#define BOX_ACTOR_RANGE_DOT 129
 // How many type icons and copies of the item icon that outline it there are
-#define BOX2_TYPE_ICON_MAX 17
-#define BOX2_ITEM_OUTLINE_MAX 8
+#define BOX_TYPE_ICON_MAX 17
+#define BOX_ITEM_OUTLINE_MAX 8
 
 // Sets an actor's animation
 void Box2Obj_Init(Box2SystemWork *syswk);
@@ -109,40 +109,40 @@ void Box2Obj_ShowRangeIcons(Box2SystemWork *syswk, BOOL visible);
 
 // Ranges to dim, optionally checking held items or Dream World eligibility.
 enum {
-    BOX2_ICON_GROUP_TRAY = 1,
-    BOX2_ICON_GROUP_PARTY_AND_HELD = 2,
-    BOX2_ICON_CHECK_ELIGIBILITY = 128,
+    BOX_ICON_GROUP_TRAY = 1,
+    BOX_ICON_GROUP_PARTY_AND_HELD = 2,
+    BOX_ICON_CHECK_ELIGIBILITY = 128,
 };
 
 // Individual actors in sActorData, including the created but otherwise unused actor5.
 enum {
-    BOX2_ACTOR_SCROLL_LEFT = 0,
-    BOX2_ACTOR_SCROLL_RIGHT = 1,
-    BOX2_ACTOR_TRAY_HIGHLIGHT = 2,
-    BOX2_ACTOR_BOX_NAME_FRAME = 3,
-    BOX2_ACTOR_UNUSED = 5,
-    BOX2_ACTOR_BACK_BUTTON = 6,
-    BOX2_ACTOR_CLOSE_BUTTON = 7,
-    BOX2_ACTOR_SUMMARY_BUTTON = 8,
-    BOX2_ACTOR_MENU_MODE = 9,
-    BOX2_ACTOR_SINGLE_MODE = 10,
-    BOX2_ACTOR_RANGE_MODE = 11,
-    BOX2_ACTOR_POKEMON_GRAPHIC_FIRST = 13,
-    BOX2_ACTOR_POKEMON_GRAPHIC_SECOND = 14,
-    BOX2_ACTOR_MARK_MAIN = 15,
-    BOX2_ACTOR_MARK_SUB = 21,
-    BOX2_ACTOR_SHINY = 27,
-    BOX2_ACTOR_POKERUS_CURED = 28,
-    BOX2_ACTOR_POKERUS_ACTIVE = 29,
-    BOX2_ACTOR_SEARCH_BUTTON = 30,
-    BOX2_ACTOR_RANGE_COUNT = 31,
+    BOX_ACTOR_SCROLL_LEFT = 0,
+    BOX_ACTOR_SCROLL_RIGHT = 1,
+    BOX_ACTOR_TRAY_HIGHLIGHT = 2,
+    BOX_ACTOR_BOX_NAME_FRAME = 3,
+    BOX_ACTOR_UNUSED = 5,
+    BOX_ACTOR_BACK_BUTTON = 6,
+    BOX_ACTOR_CLOSE_BUTTON = 7,
+    BOX_ACTOR_SUMMARY_BUTTON = 8,
+    BOX_ACTOR_MENU_MODE = 9,
+    BOX_ACTOR_SINGLE_MODE = 10,
+    BOX_ACTOR_RANGE_MODE = 11,
+    BOX_ACTOR_POKEMON_GRAPHIC_FIRST = 13,
+    BOX_ACTOR_POKEMON_GRAPHIC_SECOND = 14,
+    BOX_ACTOR_MARK_MAIN = 15,
+    BOX_ACTOR_MARK_SUB = 21,
+    BOX_ACTOR_SHINY = 27,
+    BOX_ACTOR_POKERUS_CURED = 28,
+    BOX_ACTOR_POKERUS_ACTIVE = 29,
+    BOX_ACTOR_SEARCH_BUTTON = 30,
+    BOX_ACTOR_RANGE_COUNT = 31,
 };
 
 // Base cursor animations; SetCursorAnim adds the selected move-mode offset.
 enum {
-    BOX2_CURSOR_ANIM_READY = 6,
-    BOX2_CURSOR_ANIM_INTERACT = 7,
-    BOX2_CURSOR_ANIM_HOLDING = 8,
+    BOX_CURSOR_ANIM_READY = 6,
+    BOX_CURSOR_ANIM_INTERACT = 7,
+    BOX_CURSOR_ANIM_HOLDING = 8,
 };
 
 #endif // POKEBW2_APP_BOX_BOX_OBJ_H

@@ -195,7 +195,7 @@ static BOOL WorldTournamentDownloadNetSequence_Update(WorldTournamentDownloadNet
         BOOL running = GFL_ProcManagerUpdate(p_work->p_manager);
 
         if (running == PROCMGR_DONE || running == PROCMGR_PROC_ENDED) {
-            GFL_NetErrShow(0);
+            GFL_NetErrorShow(0);
         }
         if (running == PROCMGR_DONE) {
             p_work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_FINISH;

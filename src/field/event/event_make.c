@@ -59,8 +59,8 @@ BOOL BattleProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     BattleParam *battle = param;
     BattleProcWork *procWork = work;
 
-    if (battle->markNetErrShown == TRUE && GFL_NetErrCheck()) {
-        GFL_NetErrMarkShown();
+    if (battle->markNetErrorShown == TRUE && GFL_NetErrorCheck()) {
+        GFL_NetErrorMarkShown();
     }
     FreeGameProcManager(procWork->manager);
     GFL_ProcReleaseSubsystem(proc);
@@ -81,7 +81,7 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     u32 source;
     BOOL saved;
 
-    if (running != TRUE && GFL_NetErrCheck() && (s32)*state >= 0 && (s32)*state < PROC_STEP_RESULT_DEMO) {
+    if (running != TRUE && GFL_NetErrorCheck() && (s32)*state >= 0 && (s32)*state < PROC_STEP_RESULT_DEMO) {
         if (procWork->commandsSet == TRUE) {
             NetCommand_RemoveTable(0x100);
         }
@@ -286,17 +286,17 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
 GameEvent *eventMakeFunction(GameSystem *gsys, void *data) {
     const EventMakeArgs *args = data;
 
-    return EventMake_Create(gsys, args->setup, args->players, args->markNetErrShown);
+    return EventMake_Create(gsys, args->setup, args->players, args->markNetErrorShown);
 }
 
-GameEvent *EventMake_Create(GameSystem *gsys, BattleSetup *setup, BattlePlayers *players, u32 markNetErrShown) {
+GameEvent *EventMake_Create(GameSystem *gsys, BattleSetup *setup, BattlePlayers *players, u32 markNetErrorShown) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMake_Callback, sizeof(EventMakeWork));
     EventMakeWork *work = GameEvent_GetData(event);
 
     work->gsys = gsys;
     work->setup = setup;
     work->players = players;
-    work->markNetErrShown = markNetErrShown;
+    work->markNetErrorShown = markNetErrorShown;
     return event;
 }
 
@@ -313,7 +313,7 @@ GameEventReturnCode EventMake_Callback(GameEvent *event, u32 *state, void *data)
         param->players = work->players;
         param->rule = work->players->rule;
         param->counter = work->players->counter;
-        param->markNetErrShown = work->markNetErrShown;
+        param->markNetErrorShown = work->markNetErrorShown;
         GSYS_QueueProc(gsys, -1, &EVENT_MAKE_BATTLE_PROC_FUNCTIONS, param);
         (*state)++;
         break;

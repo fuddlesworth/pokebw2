@@ -457,10 +457,10 @@ static void PokemonList_UpdateGlow(PokemonListWork *work) {
                 u8 baseB = (base & 0x7c00) >> 10;
                 s8 dr = (baseR - glowR) * ratio >> FX32_SHIFT;
                 s8 dg = (baseG - glowG) * ratio >> FX32_SHIFT;
-                s8 db = (baseB - glowB) * ratio >> FX32_SHIFT;
+                s8 database = (baseB - glowB) * ratio >> FX32_SHIFT;
                 u8 r = MATH_CLAMP(glowR + dr, 0, 31);
                 u8 g = MATH_CLAMP(glowG + dg, 0, 31);
-                u8 b = MATH_CLAMP(glowB + db, 0, 31);
+                u8 b = MATH_CLAMP(glowB + database, 0, 31);
 
                 work->colors[i][2 + j] = GX_RGB(r, g, b);
             }

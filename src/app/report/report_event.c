@@ -150,7 +150,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
                 Report_PrintMessage(work, Global10520_Text_ThereAlreadySavedGame);
                 *state = REPORT_STATE_WAIT_MESSAGE;
             } else {
-                BmpWindow_ClearFrame(work->report->window.window, WINFRAME_TRANSFER_VBLANK);
+                BmpWindow_ClearFrame(work->report->window.window, WINDOW_FRAME_TRANSFER_VBLANK);
                 *state = REPORT_STATE_START_SAVE;
             }
             break;
@@ -491,11 +491,11 @@ static BOOL Report_IsAvatarReady(EventSaveWork *work) {
 }
 
 static void Report_StartSaveIcon(EventSaveWork *work) {
-    work->report->effect = FieldSaveanime_Create(work->heapId, work->field);
-    FieldSaveanime_Start(work->report->effect);
+    work->report->effect = FieldSaveAnim_Create(work->heapId, work->field);
+    FieldSaveAnim_Start(work->report->effect);
 }
 
 static void Report_EndSaveIcon(EventSaveWork *work) {
-    FieldSaveanime_Stop(work->report->effect);
-    FieldSaveanime_Delete(work->report->effect);
+    FieldSaveAnim_Stop(work->report->effect);
+    FieldSaveAnim_Delete(work->report->effect);
 }

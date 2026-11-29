@@ -222,7 +222,7 @@ void GtsNegotiationMessage_Print(GtsNegotiationMessage *msg, u32 messageNumber) 
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, msg->messageStringBuffer, msg->font);
-    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->mainFrameChars, 12);
+    BmpWindow_DrawFrame(window, WINDOW_FRAME_TRANSFER_VBLANK, msg->mainFrameChars, 12);
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
     GFL_BGSystemQueueScriptLoad(1);
@@ -239,7 +239,7 @@ void GtsNegotiationMessage_PrintShort(GtsNegotiationMessage *msg, u32 messageNum
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
-    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->mainFrameChars, 12);
+    BmpWindow_DrawFrame(window, WINDOW_FRAME_TRANSFER_VBLANK, msg->mainFrameChars, 12);
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
     GFL_BGSystemQueueScriptLoad(1);
@@ -266,7 +266,7 @@ BOOL GtsNegotiationMessage_IsDone(GtsNegotiationMessage *msg) {
 
 void GtsNegotiationMessage_ClearWindow(GtsNegotiationMessage *msg) {
     if (msg->messageWindow != NULL) {
-        BmpWindow_ClearFrame(msg->messageWindow, WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearFrame(msg->messageWindow, WINDOW_FRAME_TRANSFER_NONE);
         BmpWindow_ClearScreen(msg->messageWindow);
         GFL_BGSystemQueueScriptLoad(1);
         BmpWindow_Free(msg->messageWindow);
@@ -369,7 +369,7 @@ void GtsNegotiationMessage_ClearLabels(GtsNegotiationMessage *msg) {
     for (i = 0; i < GTS_NEGOTIATION_LABEL_COUNT; i++) {
         if (msg->labels[i] != NULL) {
             GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(msg->labels[i]));
-            BmpWindow_ClearFrame(msg->labels[i], WINFRAME_TRANSFER_NONE);
+            BmpWindow_ClearFrame(msg->labels[i], WINDOW_FRAME_TRANSFER_NONE);
             BmpWindow_ClearScreen(msg->labels[i]);
         }
     }
@@ -783,7 +783,7 @@ void GtsNegotiationMessage_Reset(GtsNegotiationMessage *msg) {
     int i;
 
     if (msg->titleWindow != NULL) {
-        BmpWindow_ClearFrame(msg->titleWindow, WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearFrame(msg->titleWindow, WINDOW_FRAME_TRANSFER_NONE);
         BmpWindow_ClearScreen(msg->titleWindow);
         GFL_BGSystemQueueScriptLoad(1);
         BmpWindow_Free(msg->titleWindow);

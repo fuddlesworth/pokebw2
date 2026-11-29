@@ -13,9 +13,9 @@
 
 // How the capture ended
 enum {
-    PDC_RESULT_CAUGHT = 1,
+    ENTREE_FOREST_CAPTURE_RESULT_CAUGHT = 1,
     // The Pokémon was seen but not caught
-    PDC_RESULT_SEEN,
+    ENTREE_FOREST_CAPTURE_RESULT_SEEN,
 };
 
 typedef struct {
@@ -23,11 +23,12 @@ typedef struct {
     // PDC_RESULT_*
     u32 result;
     PartyPkm *pkm;
-} EventPdcReturnParam;
+} EventEntreeForestCaptureReturnParam;
 
-EventPdcReturnParam *EventPdcReturn_CreateParam(GameData *gameData, u32 result, PartyPkm *pkm, HeapID heapId);
-void EventPdcReturn_FreeParam(EventPdcReturnParam *param);
+EventEntreeForestCaptureReturnParam *EventEntreeForestCaptureReturn_CreateParam(GameData *gameData, u32 result,
+                                                                                PartyPkm *pkm, HeapID heapId);
+void EventEntreeForestCaptureReturn_FreeParam(EventEntreeForestCaptureReturnParam *param);
 
-extern const GameProcFunctions EVENT_PDC_RETURN_PROC_FUNCTIONS;
+extern const GameProcFunctions EVENT_ENTREE_FOREST_CAPTURE_RETURN_PROC_FUNCTIONS;
 
 #endif // POKEBW2_BATTLE_ENTREE_FOREST_CAPTURE_ENTREE_FOREST_CAPTURE_EVENT_RETURN_H

@@ -165,11 +165,11 @@ void BattleRecorderResource_LoadBG(BattleRecorderResource *p_work, u32 bgID, Hea
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 2, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 106, 2, 0, 0, FALSE, heapId);
         break;
-    case BATTLE_RECORDER_POKESEARCH_BG_LETTER:
+    case BATTLE_RECORDER_POKEMON_SEARCH_BG_LETTER:
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 5, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 31, 5, 0, 0, FALSE, heapId);
         break;
-    case BATTLE_RECORDER_POKESEARCH_BG_LIST:
+    case BATTLE_RECORDER_POKEMON_SEARCH_BG_LIST:
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 5, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 29, 5, 0, 0, FALSE, heapId);
         break;
@@ -238,8 +238,8 @@ void BattleRecorderResource_UnloadBG(BattleRecorderResource *p_work, u32 bgID) {
     case BATTLE_RECORDER_RESOURCE_BG_RECORD_CONTROLS:
     case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_MENU:
     case BATTLE_RECORDER_RESOURCE_BG_RANDOM_MATCH_MENU:
-    case BATTLE_RECORDER_POKESEARCH_BG_LETTER:
-    case BATTLE_RECORDER_POKESEARCH_BG_LIST:
+    case BATTLE_RECORDER_POKEMON_SEARCH_BG_LETTER:
+    case BATTLE_RECORDER_POKEMON_SEARCH_BG_LIST:
     case BATTLE_RECORDER_RESOURCE_BG_MUSICAL_LOOK:
     case BATTLE_RECORDER_RESOURCE_BG_MUSICAL_SEND:
     case BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_SEARCH_MENU:

@@ -132,7 +132,7 @@ void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MessageData *messageData,
     }
     msg->stream = PrintStream_Create(window, 0, 0, msg->stringBuffer, msg->font, TextSpeed_GetCurrentWait(),
                                      msg->tcbManager, 2, msg->heapId, 15);
-    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->frameChars, 12);
+    BmpWindow_DrawFrame(window, WINDOW_FRAME_TRANSFER_VBLANK, msg->frameChars, 12);
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
     GFL_BGSystemQueueScriptLoad(WifiLoginMessage_GetMessageBGOf(msg));
@@ -172,7 +172,7 @@ void WifiLoginMessage_ClearWindow(WifiLoginMessage *msg) {
         msg->waitIcon = NULL;
     }
     if (msg->messageWindow != NULL) {
-        BmpWindow_ClearFrame(msg->messageWindow, WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearFrame(msg->messageWindow, WINDOW_FRAME_TRANSFER_NONE);
         BmpWindow_ClearScreen(msg->messageWindow);
         GFL_BGSystemQueueScriptLoad(WifiLoginMessage_GetMessageBG(msg->style));
     }
@@ -323,7 +323,7 @@ void WifiLoginMessage_PrintNotice(WifiLoginMessage *msg, u32 messageNumber) {
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
-    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->frameCharsOther, 12);
+    BmpWindow_DrawFrame(window, WINDOW_FRAME_TRANSFER_VBLANK, msg->frameCharsOther, 12);
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
     GFL_BGSystemQueueScriptLoad(WifiLoginMessage_GetNoticeBG(msg->style));
@@ -333,7 +333,7 @@ void WifiLoginMessage_PrintNotice(WifiLoginMessage *msg, u32 messageNumber) {
 // Clears the window of the notices
 void WifiLoginMessage_ClearNotice(WifiLoginMessage *msg) {
     if (msg->noticeWindow != NULL) {
-        BmpWindow_ClearFrame(msg->noticeWindow, WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearFrame(msg->noticeWindow, WINDOW_FRAME_TRANSFER_NONE);
         BmpWindow_ClearScreen(msg->noticeWindow);
         GFL_BGSystemQueueScriptLoad(WifiLoginMessage_GetNoticeBG(msg->style));
     }

@@ -198,9 +198,9 @@ int WorldTrade_Box_Init(WorldTradeWork *work, int seq) {
     WorldTrade_SetPartnerExchangePosition(work);
 
     if (GXS_GetMasterBrightness() == 0) {
-        GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
+        GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLD_TRADE);
     } else {
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLD_TRADE);
     }
 
     Box_NowBoxPageInfoGet(work, work->boxTrayNumber);
@@ -315,8 +315,8 @@ static void Box_BgInit(void) {
         GFL_BGSystemClearScript(3);
         GFL_BGSystemSetBGEnabled(3, TRUE);
     }
-    GFL_BGSystemClearCharCore(0, 32, 0, HEAPID_WORLDTRADE);
-    GFL_BGSystemClearCharCore(3, 32, 0, HEAPID_WORLDTRADE);
+    GFL_BGSystemClearCharCore(0, 32, 0, HEAPID_WORLD_TRADE);
+    GFL_BGSystemClearCharCore(3, 32, 0, HEAPID_WORLD_TRADE);
 }
 
 static void Box_BgExit(void) {
@@ -327,15 +327,15 @@ static void Box_BgExit(void) {
 }
 
 static void Box_BgGraphicSet(WorldTradeWork *work) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLD_TRADE);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 1, 0, 0, 0x60, HEAPID_WORLDTRADE);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLDTRADE);
-    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_WORLDTRADE);
-    LoadSystemMessageBox(0, 31, 11, 0, HEAPID_WORLDTRADE);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 10, 1, 0, 0xa00, TRUE, HEAPID_WORLDTRADE);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 21, 1, 0, 0x600, TRUE, HEAPID_WORLDTRADE);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 2, 0, 0x600, TRUE, HEAPID_WORLDTRADE);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 1, 0, 0, 0x60, HEAPID_WORLD_TRADE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLD_TRADE);
+    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_WORLD_TRADE);
+    LoadSystemMessageBox(0, 31, 11, 0, HEAPID_WORLD_TRADE);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 10, 1, 0, 0xa00, TRUE, HEAPID_WORLD_TRADE);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 21, 1, 0, 0x600, TRUE, HEAPID_WORLD_TRADE);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 2, 0, 0x600, TRUE, HEAPID_WORLD_TRADE);
     GFL_ArcToolFree(arc);
 
     WorldTrade_SubLcdBgGraphicSet(work);
@@ -359,7 +359,7 @@ static void Box_SetCellActor(WorldTradeWork *work) {
         work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
-        HEAPID_WORLDTRADE);
+        HEAPID_WORLD_TRADE);
     CellActor_SetAutoAnim(work->cursorActor, TRUE);
     CellActor_SetSequence(work->cursorActor, 4);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
@@ -382,7 +382,7 @@ static void Box_SetCellActor(WorldTradeWork *work) {
             work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
-            HEAPID_WORLDTRADE);
+            HEAPID_WORLD_TRADE);
         CellActor_SetSequence(work->pokemonIconActor[i], i + 6);
         CellActor_SetBgPriority(work->pokemonIconActor[i], 1);
     }
@@ -394,7 +394,7 @@ static void Box_SetCellActor(WorldTradeWork *work) {
             work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
-            HEAPID_WORLDTRADE);
+            HEAPID_WORLD_TRADE);
         CellActor_SetSequence(work->itemIconActor[i], 40);
         CellActor_SetBgPriority(work->itemIconActor[i], 1);
     }
@@ -406,7 +406,7 @@ static void Box_SetCellActor(WorldTradeWork *work) {
             work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
-            HEAPID_WORLDTRADE);
+            HEAPID_WORLD_TRADE);
         CellActor_SetSequence(work->cballActor[i], 42);
         CellActor_SetBgPriority(work->cballActor[i], 1);
     }
@@ -417,7 +417,7 @@ static void Box_SetCellActor(WorldTradeWork *work) {
             work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
             work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
-            HEAPID_WORLDTRADE);
+            HEAPID_WORLD_TRADE);
         CellActor_SetSequence(work->boxArrowActor[i], i + 38);
         CellActor_SetBgPriority(work->boxArrowActor[i], 1);
     }
@@ -430,7 +430,7 @@ static void Box_SetCellActor(WorldTradeWork *work) {
         work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
-        HEAPID_WORLDTRADE);
+        HEAPID_WORLD_TRADE);
     CellActor_SetSequence(work->fingerActor, 12);
     CellActor_SetAutoAnim(work->fingerActor, TRUE);
     CellActor_StopAnim(work->fingerActor);
@@ -512,13 +512,13 @@ static void Box_BmpWindowDelete(WorldTradeWork *work) {
 
 static void Box_InitWork(WorldTradeWork *work) {
     Box_BoxCountCheck(work);
-    work->boxTrayNameString = GFL_StringBufCreate(18, HEAPID_WORLDTRADE);
-    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
+    work->boxTrayNameString = GFL_StringBufCreate(18, HEAPID_WORLD_TRADE);
+    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLD_TRADE);
     work->endString = GFL_MessageDataLoadStringBufferNew(work->messageManager, 0x73);
     if (work->boxCursorPosition == BOX_CURSOR_END_POSITION) {
         work->boxCursorPosition = 0;
     }
-    work->boxWork = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(Dpw_Tr_PokemonDataSimple) * BOX_POKEMON_NUMBER, FALSE,
+    work->boxWork = GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(Dpw_Tr_PokemonDataSimple) * BOX_POKEMON_NUMBER, FALSE,
                                      "worldtrade_box.c", 836);
 }
 
@@ -641,10 +641,10 @@ static int Box_TouchFunction(WorldTradeWork *work) {
 
 static void Box_CancelFunction(WorldTradeWork *work, int mode) {
     if (mode == WT_MODE_DEPOSIT_SELECT) {
-        WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
         work->subprocessSequence = BOX_SEQUENCE_END;
     } else if (mode == WT_MODE_EXCHANGE_SELECT) {
-        WorldTrade_SubProcessChange(work, WORLDTRADE_PARTNER, WT_MODE_PARTNER_FROM_PARTNER);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_PARTNER, WT_MODE_PARTNER_FROM_PARTNER);
         work->subprocessSequence = BOX_SEQUENCE_END;
     }
 }
@@ -822,12 +822,13 @@ static int Box_RoundWork(int num, int max, int move) {
 }
 
 static int Box_SubSequenceSelectList(WorldTradeWork *work) {
-    work->menuList = ListMenuCore_CreateOptionList(3, HEAPID_WORLDTRADE);
+    work->menuList = ListMenuCore_CreateOptionList(3, HEAPID_WORLD_TRADE);
     ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x68, BOX_DEPOSIT_SUMMARY,
-                                     HEAPID_WORLDTRADE);
+                                     HEAPID_WORLD_TRADE);
     ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x69, BOX_DEPOSIT_PROCEED,
-                                     HEAPID_WORLDTRADE);
-    ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x6a, BOX_DEPOSIT_CANCEL, HEAPID_WORLDTRADE);
+                                     HEAPID_WORLD_TRADE);
+    ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x6a, BOX_DEPOSIT_CANCEL,
+                                     HEAPID_WORLD_TRADE);
     WorldTrade_SelectBoxInit(work, 0, 3, 20);
     work->subprocessSequence = BOX_SEQUENCE_SELECT_WAIT;
     return WT_SEQUENCE_MAIN;
@@ -843,7 +844,7 @@ static int Box_SubSequenceSelectWait(WorldTradeWork *work) {
         ListMenuCore_FreeOptionList(work->menuList);
         BmpWindow_ClearFrame(work->messageWindow, 0);
         work->subprocessSequence = BOX_SEQUENCE_END;
-        WorldTrade_SubProcessChange(work, WORLDTRADE_STATUS, WT_MODE_DEPOSIT_SELECT);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_STATUS, WT_MODE_DEPOSIT_SELECT);
         break;
     case BOX_DEPOSIT_PROCEED:
         WorldTrade_SelectBoxEnd(work);
@@ -866,7 +867,7 @@ static int Box_SubSequenceSelectWait(WorldTradeWork *work) {
             work->depositPkm = WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber,
                                                         work->boxCursorPosition);
             work->subprocessSequence = BOX_SEQUENCE_END;
-            WorldTrade_SubProcessChange(work, WORLDTRADE_DEPOSIT, 0);
+            WorldTrade_SubProcessChange(work, WORLD_TRADE_DEPOSIT, 0);
         }
         break;
     case BOX_DEPOSIT_CANCEL:
@@ -881,13 +882,13 @@ static int Box_SubSequenceSelectWait(WorldTradeWork *work) {
 }
 
 static int Box_SubSequenceExchangeSelectList(WorldTradeWork *work) {
-    work->menuList = ListMenuCore_CreateOptionList(3, HEAPID_WORLDTRADE);
+    work->menuList = ListMenuCore_CreateOptionList(3, HEAPID_WORLD_TRADE);
     ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x5d, BOX_EXCHANGE_SUMMARY,
-                                     HEAPID_WORLDTRADE);
+                                     HEAPID_WORLD_TRADE);
     ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x5e, BOX_EXCHANGE_PROCEED,
-                                     HEAPID_WORLDTRADE);
+                                     HEAPID_WORLD_TRADE);
     ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x5f, BOX_EXCHANGE_CANCEL,
-                                     HEAPID_WORLDTRADE);
+                                     HEAPID_WORLD_TRADE);
     WorldTrade_SelectBoxInit(work, 0, 3, 20);
     work->subprocessSequence = BOX_SEQUENCE_EXCHANGE_SELECT_WAIT;
     return WT_SEQUENCE_MAIN;
@@ -902,7 +903,7 @@ static int Box_SubSequenceExchangeSelectWait(WorldTradeWork *work) {
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
         work->subprocessSequence = BOX_SEQUENCE_END;
-        WorldTrade_SubProcessChange(work, WORLDTRADE_STATUS, WT_MODE_EXCHANGE_SELECT);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_STATUS, WT_MODE_EXCHANGE_SELECT);
         break;
     case BOX_EXCHANGE_PROCEED:
         WorldTrade_SelectBoxEnd(work);
@@ -942,12 +943,12 @@ static int Box_SubSequenceExchangeSelectWait(WorldTradeWork *work) {
 }
 
 static int Box_SubSequenceEnd(WorldTradeWork *work) {
-    if (work->subNextProcess == WORLDTRADE_ENTER || work->subNextProcess == WORLDTRADE_STATUS ||
-        work->subNextProcess == WORLDTRADE_PARTNER) {
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
+    if (work->subNextProcess == WORLD_TRADE_ENTER || work->subNextProcess == WORLD_TRADE_STATUS ||
+        work->subNextProcess == WORLD_TRADE_PARTNER) {
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLD_TRADE);
         work->subOutFlag = 1;
     } else {
-        GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
+        GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLD_TRADE);
     }
     work->subprocessSequence = BOX_SEQUENCE_START;
     return WT_SEQUENCE_FADEOUT;
@@ -966,7 +967,7 @@ static int Box_SubSequenceYesNoSelect(WorldTradeWork *work) {
     if (ret == WT_YESNO_YES) {
         WorldTrade_TouchWindowYesNoDel(work);
         work->subprocessSequence = BOX_SEQUENCE_END;
-        WorldTrade_SubProcessChange(work, WORLDTRADE_ENTER, 0);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_ENTER, 0);
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(work);
         work->subprocessSequence = BOX_SEQUENCE_START;
@@ -1011,7 +1012,7 @@ static int Box_ExchangeCheck(WorldTradeWork *work) {
                                                 work->boxCursorPosition);
     work->subprocessSequence = BOX_SEQUENCE_END;
     work->subOutFlag = 1;
-    WorldTrade_SubProcessChange(work, WORLDTRADE_UPLOAD, WT_MODE_EXCHANGE);
+    WorldTrade_SubProcessChange(work, WORLD_TRADE_UPLOAD, WT_MODE_EXCHANGE);
     Box_MakeExchangePokemonData(&work->uploadPokemonData, work);
     work->searchResult = 0;
     return TRUE;
@@ -1037,7 +1038,7 @@ static int Box_SubSequenceCBallDepositYesNoSelect(WorldTradeWork *work) {
         work->depositPkm = WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber,
                                                     work->boxCursorPosition);
         work->subprocessSequence = BOX_SEQUENCE_END;
-        WorldTrade_SubProcessChange(work, WORLDTRADE_DEPOSIT, 0);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_DEPOSIT, 0);
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(work);
         BmpWindow_ClearFrame(work->talkWindow, 0);
@@ -1106,7 +1107,7 @@ static void Box_TransPokemonIconCharacterPalette(int species, int form, int sex,
                                                  ArcTool *handle, WorldTradePokemonBuf *pbuf) {
     NNSG2dCharacterData *charData;
     void *file = Box_CharDataGetbyHandle(handle, PokemonParty_GetIconIndex(species, form, sex, egg), &charData,
-                                         HEAPID_WORLDTRADE);
+                                         HEAPID_WORLD_TRADE);
 
     MIi_CpuCopyFast(charData->pRawData, pbuf->chars, 0x200);
     pbuf->charOffset = (no * 16 + 28) * 32;
@@ -1185,7 +1186,7 @@ static void Box_NowBoxPageInfoGet(WorldTradeWork *work, int now) {
     pbuf = GFL_HeapAllocate(HEAPID_TAIL(HEAPID_USER), sizeof(WorldTradePokemonBuf) * BOX_POKEMON_NUMBER, FALSE,
                             "worldtrade_box.c", 2185);
     work->boxIcon = pbuf;
-    handle = GFL_ArcSystemCreateFileHandle(7, HEAPID_WORLDTRADE);
+    handle = GFL_ArcSystemCreateFileHandle(7, HEAPID_WORLD_TRADE);
 
     if (now >= 0 && now < work->boxCount) {
         for (i = 0; i < BOX_POKEMON_NUMBER; i++) {

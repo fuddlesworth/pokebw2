@@ -141,7 +141,7 @@ BOOL GameBeaconSearch_InitWait(u32 *seq, void *param, void *work) {
 
     switch (*seq) {
     case 0:
-        GFL_HeapDumpOnFailure(HEAPID_DLP);
+        GFL_HeapDumpOnFailure(HEAPID_DOWNLOAD_PLAY);
         GFL_NetInit(&sGameBeaconSearchNetInit, GameBeaconSearch_OnNetInit, search);
         (*seq)++;
         break;
@@ -176,8 +176,8 @@ BOOL GameBeaconSearch_ExitWait(u32 *seq, void *param, void *work) {
 
     if (search->state == 0) {
         GFL_HeapFree(search);
-        if (GFL_NetErrCheck()) {
-            GFL_NetErrClear();
+        if (GFL_NetErrorCheck()) {
+            GFL_NetErrorClear();
         }
         return TRUE;
     }
@@ -201,7 +201,7 @@ void GameBeaconSearch_Main(u32 *seq, void *param, void *work) {
     if (GameData_CheckEventsPaused(gameData) == TRUE) {
         return;
     }
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         GameCommSystem_ExitRequest(commSystem);
         return;
     }

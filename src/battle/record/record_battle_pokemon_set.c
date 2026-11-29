@@ -14,14 +14,14 @@ void BattleMonSet_Add(BattleMonSet *set, BattleMon *mon) {
     u32 i;
     u8 count = set->count;
 
-    if (count < BATTLE_MONSET_MAX) {
+    if (count < BATTLE_POKEMON_SET_MAX) {
         for (i = 0; i < count; i++) {
             if (set->mons[i] == mon) {
                 return;
             }
         }
         set->mons[set->count] = mon;
-        set->damageKind[set->count] = BATTLE_MONSET_NO_DAMAGE;
+        set->damageKind[set->count] = BATTLE_POKEMON_SET_NO_DAMAGE;
         set->damage[set->count] = 0;
         set->substituteDamage[set->count] = 0;
         set->count++;
@@ -39,10 +39,10 @@ void BattleMonSet_AddDamage(BattleMonSet *set, BattleMon *mon, u16 damage, BOOL 
         if (set->mons[i] == mon) {
             if (substitute) {
                 set->substituteDamage[i] += damage;
-                set->damageKind[i] = BATTLE_MONSET_SUBSTITUTE_DAMAGE;
+                set->damageKind[i] = BATTLE_POKEMON_SET_SUBSTITUTE_DAMAGE;
             } else {
                 set->damage[i] += damage;
-                set->damageKind[i] = BATTLE_MONSET_HP_DAMAGE;
+                set->damageKind[i] = BATTLE_POKEMON_SET_HP_DAMAGE;
             }
         }
     }
@@ -90,7 +90,7 @@ BOOL BattleMonSet_GetTotalDamage(const BattleMonSet *set, BattleMon *mon, u32 *d
     u32 i;
 
     for (i = 0; i < set->count; i++) {
-        if (set->mons[i] == mon && set->damageKind[i] != BATTLE_MONSET_NO_DAMAGE) {
+        if (set->mons[i] == mon && set->damageKind[i] != BATTLE_POKEMON_SET_NO_DAMAGE) {
             *damage = set->damage[i] + set->substituteDamage[i];
             return TRUE;
         }
@@ -102,7 +102,7 @@ BOOL BattleMonSet_GetHpDamage(const BattleMonSet *set, BattleMon *mon, u32 *dama
     u32 i;
 
     for (i = 0; i < set->count; i++) {
-        if (set->mons[i] == mon && set->damageKind[i] == BATTLE_MONSET_HP_DAMAGE) {
+        if (set->mons[i] == mon && set->damageKind[i] == BATTLE_POKEMON_SET_HP_DAMAGE) {
             *damage = set->damage[i];
             return TRUE;
         }

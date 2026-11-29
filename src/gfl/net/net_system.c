@@ -47,10 +47,10 @@ typedef struct {
     u8 *recvData;
     u8 *serverRingData;
     u8 *recvTemp;
-    NetRingBuff sendRing;
-    NetRingBuff serverRing;
-    NetRingBuff mpRing;
-    NetRingBuff recvRings[GFL_NET_MACHINE_MAX];
+    NetRingBuffer sendRing;
+    NetRingBuffer serverRing;
+    NetRingBuffer mpRing;
+    NetRingBuffer recvRings[GFL_NET_MACHINE_MAX];
     NetQueue sendQueue;
     NetQueue mpQueue;
     NetRecvState recvStates[GFL_NET_MACHINE_MAX];
@@ -142,7 +142,7 @@ static BOOL NetSystem_OnSendDone(BOOL ok);
 static BOOL NetSystem_OnMPSendDone(BOOL ok);
 static BOOL NetSystem_WritePacket(u8 *packet, NetQueue *queue, int size, u8 seq);
 static void NetSystem_DispatchCommand(int command, int size, void *data, NetRecvState *state);
-static void NetSystem_ReadCommands(NetRingBuff *ring, int netId, u8 *temp, NetRecvState *state, int size);
+static void NetSystem_ReadCommands(NetRingBuffer *ring, int netId, u8 *temp, NetRecvState *state, int size);
 static void NetSystem_ReadServerRing(void);
 static void NetSystem_ReadRecvRings(void);
 
@@ -208,23 +208,23 @@ static void NetSystem_ResetBuffers(void) {
 
     MI_CpuFill8(sNetSystem->recvData, 0, sNetSystem->recvSize * machineMax);
     for (i = 0; i < machineMax; i++) {
-        NetRingBuff_Init(&sNetSystem->recvRings[i], sNetSystem->recvData + i * sNetSystem->recvSize,
-                         sNetSystem->recvSize);
+        NetRingBuffer_Init(&sNetSystem->recvRings[i], sNetSystem->recvData + i * sNetSystem->recvSize,
+                           sNetSystem->recvSize);
         sNetSystem->recvSequence[i] = 0;
     }
     MI_CpuFill8(sNetSystem->mpRingData, 0, (u32)sendSize * 2);
-    NetRingBuff_Init(&sNetSystem->mpRing, sNetSystem->mpRingData, sendSize * 2);
+    NetRingBuffer_Init(&sNetSystem->mpRing, sNetSystem->mpRingData, sendSize * 2);
     for (i = 0; i < sendSize; i++) {
         sNetSystem->mpSendData[i] = 0;
     }
     MI_CpuFill8(sNetSystem->sendRingData, 0, (u32)dataSize * 15);
-    NetRingBuff_Init(&sNetSystem->sendRing, sNetSystem->sendRingData, dataSize * 15);
+    NetRingBuffer_Init(&sNetSystem->sendRing, sNetSystem->sendRingData, dataSize * 15);
     sNetSystem->sendData[0] = 0xff;
     for (i = 1; i < dataSize; i++) {
         sNetSystem->sendData[i] = 0;
     }
     MI_CpuFill8(sNetSystem->serverRingData, 0, sNetSystem->recvSize * 3);
-    NetRingBuff_Init(&sNetSystem->serverRing, sNetSystem->serverRingData, sNetSystem->recvSize * 3);
+    NetRingBuffer_Init(&sNetSystem->serverRing, sNetSystem->serverRingData, sNetSystem->recvSize * 3);
     for (i = 0; i < GFL_NET_MACHINE_MAX; i++) {
         NetRecvState_Reset(&sNetSystem->recvStates[i]);
         sNetSystem->sends[i] = 0;
@@ -244,8 +244,8 @@ static void NetSystem_ResetBuffers(void) {
 static void NetSystem_ResetMachine(int netID) {
     GFL_ASSERT(netID < GFL_NET_MACHINE_MAX);
     sNetSystem->sends[netID] = 0;
-    NetRingBuff_Init(&sNetSystem->recvRings[netID], sNetSystem->recvData + netID * sNetSystem->recvSize,
-                     sNetSystem->recvSize);
+    NetRingBuffer_Init(&sNetSystem->recvRings[netID], sNetSystem->recvData + netID * sNetSystem->recvSize,
+                       sNetSystem->recvSize);
     sNetSystem->recvSequence[netID] = 0;
     NetRecvState_Reset(&sNetSystem->recvStates[netID]);
 }
@@ -577,7 +577,7 @@ static BOOL NetSystem_RecvInfraredPacket(u16 netId, u8 *data, u16 size) {
     if (data[PACKET_FLAGS] & PACKET_FLAG_LONG) {
         len += 0xff;
     }
-    NetRingBuff_Write(&sNetSystem->recvRings[netId], data + PACKET_HEADER_SIZE, len);
+    NetRingBuffer_Write(&sNetSystem->recvRings[netId], data + PACKET_HEADER_SIZE, len);
     sNetSystem->recvRings[netId].received = TRUE;
     return TRUE;
 }
@@ -760,7 +760,7 @@ static BOOL NetSystem_RecvPacket(u16 netId, u8 *data, u16 size) {
     if (data[PACKET_FLAGS] & PACKET_FLAG_LONG) {
         len += 0xff;
     }
-    NetRingBuff_Write(&sNetSystem->recvRings[netId], data + PACKET_HEADER_SIZE, len);
+    NetRingBuffer_Write(&sNetSystem->recvRings[netId], data + PACKET_HEADER_SIZE, len);
     sNetSystem->recvRings[netId].received = TRUE;
     return TRUE;
 }
@@ -794,7 +794,7 @@ static BOOL NetSystem_RecvServerPacket(u16 netId, u8 *data, u16 size) {
     if (data[PACKET_FLAGS] & PACKET_FLAG_LONG) {
         len += 0xff;
     }
-    NetRingBuff_Write(&sNetSystem->serverRing, data + PACKET_HEADER_SIZE, len);
+    NetRingBuffer_Write(&sNetSystem->serverRing, data + PACKET_HEADER_SIZE, len);
     sNetSystem->serverRing.received = TRUE;
     return TRUE;
 }
@@ -894,11 +894,11 @@ BOOL NetSystem_QueueCommand(int command, u8 *data, int size, u32 unused, int des
 }
 
 int NetSystem_GetSendRingUsed(void) {
-    return NetRingBuff_GetUsedSize(&sNetSystem->sendRing);
+    return NetRingBuffer_GetUsedSize(&sNetSystem->sendRing);
 }
 
 int NetSystem_GetMPRingUsed(void) {
-    return NetRingBuff_GetUsedSize(&sNetSystem->mpRing);
+    return NetRingBuffer_GetUsedSize(&sNetSystem->mpRing);
 }
 
 // Hands a command that has arrived to its handler, and for the server to the server's handler too
@@ -918,7 +918,7 @@ static void NetSystem_DispatchCommand(int command, int size, void *data, NetRecv
 }
 
 // Reads the commands that have arrived in a ring buffer
-static void NetSystem_ReadCommands(NetRingBuff *ring, int netId, u8 *temp, NetRecvState *state, int size) {
+static void NetSystem_ReadCommands(NetRingBuffer *ring, int netId, u8 *temp, NetRecvState *state, int size) {
     u8 *dest;
     int start;
     int read;
@@ -927,13 +927,13 @@ static void NetSystem_ReadCommands(NetRingBuff *ring, int netId, u8 *temp, NetRe
     int savedStart;
 
     GFL_NetGetInitData();
-    if (NetRingBuff_GetUsedSize(ring) == 0) {
+    if (NetRingBuffer_GetUsedSize(ring) == 0) {
         return;
     }
     do {
         command = state->command;
         if (command == 0) {
-            command = NetRingBuff_ReadU16(ring);
+            command = NetRingBuffer_ReadU16(ring);
             if (command == 0) {
                 GFL_ASSERT(0);
                 continue;
@@ -942,16 +942,16 @@ static void NetSystem_ReadCommands(NetRingBuff *ring, int netId, u8 *temp, NetRe
         savedStart = ring->startPosition;
         state->command = command;
         if (state->size == NET_RECV_SIZE_UNKNOWN) {
-            if (NetRingBuff_GetUsedSize(ring) < 3) {
+            if (NetRingBuffer_GetUsedSize(ring) < 3) {
                 ring->startPosition = savedStart;
                 return;
             }
-            u16 commandSize = NetRingBuff_ReadU16(ring);
+            u16 commandSize = NetRingBuffer_ReadU16(ring);
 
             state->remaining = commandSize;
             state->size = commandSize;
             state->netId = netId;
-            state->sender = NetRingBuff_ReadByte(ring);
+            state->sender = NetRingBuffer_ReadByte(ring);
         }
         start = ring->startPosition;
         if (NetCommand_HasBufferFunction(command) && NetCommand_IsForThisMachine(state->sender)) {
@@ -967,9 +967,9 @@ static void NetSystem_ReadCommands(NetRingBuff *ring, int netId, u8 *temp, NetRe
             dest = NULL;
         }
         if (!NetCommand_HasBufferFunction(command)) {
-            read = NetRingBuff_Read(ring, temp, state->remaining, state->remaining);
+            read = NetRingBuffer_Read(ring, temp, state->remaining, state->remaining);
         } else {
-            read = NetRingBuff_Read(ring, temp, state->remaining, size - PACKET_HEADER_SIZE);
+            read = NetRingBuffer_Read(ring, temp, state->remaining, size - PACKET_HEADER_SIZE);
         }
         copied = read;
         state->remaining -= (u16)read;
@@ -993,18 +993,18 @@ static void NetSystem_ReadCommands(NetRingBuff *ring, int netId, u8 *temp, NetRe
             ring->startPosition = start;
         }
         return;
-    } while (NetRingBuff_GetUsedSize(ring) != 0);
+    } while (NetRingBuffer_GetUsedSize(ring) != 0);
 }
 
 static void NetSystem_ReadServerRing(void) {
     int i;
 
     if (sNetSystem != NULL) {
-        NetRingBuff_Commit(&sNetSystem->serverRing);
+        NetRingBuffer_Commit(&sNetSystem->serverRing);
         for (i = 0; i < 4; i++) {
             NetSystem *net;
 
-            if (NetRingBuff_GetUsedSize(&sNetSystem->serverRing) <= 0) {
+            if (NetRingBuffer_GetUsedSize(&sNetSystem->serverRing) <= 0) {
                 break;
             }
             net = sNetSystem;
@@ -1024,9 +1024,9 @@ static void NetSystem_ReadRecvRings(void) {
         machineMax = GFL_NetGetMaxConnectNumber();
 
         for (i = 0; i < machineMax; i++) {
-            NetRingBuff_Commit(&sNetSystem->recvRings[i]);
+            NetRingBuffer_Commit(&sNetSystem->recvRings[i]);
             for (j = 0; j < 4; j++) {
-                if (NetRingBuff_GetUsedSize(&sNetSystem->recvRings[i]) > 0) {
+                if (NetRingBuffer_GetUsedSize(&sNetSystem->recvRings[i]) > 0) {
                     NetSystem *net = sNetSystem;
 
                     NetSystem_ReadCommands(&net->recvRings[i], i, net->recvTemp, &net->recvStates[i], dataSize);

@@ -1438,7 +1438,7 @@ static void ShopUI_PrintBagCount(ShopUIWork *work, u16 item) {
     StringBuf *stringBuffer = GFL_StringBufCreate(20, work->heapId);
     GFLBitmap *bitmap;
 
-    BmpWindow_DrawFrame(work->windows[3], WINFRAME_TRANSFER_NONE, 228, 9);
+    BmpWindow_DrawFrame(work->windows[3], WINDOW_FRAME_TRANSFER_NONE, 228, 9);
     WordSetNumber(work->wordSet, 0, BagSave_GetItemCountByID(work->bag, item, work->heapId), 3, NUMBER_PAD_NONE, 1);
     GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
     bitmap = BmpWindow_GetBitmap(work->windows[3]);
@@ -1476,7 +1476,7 @@ static void ShopUI_UpdateItemAmountDisplay(ShopUIWork *work, u16 amount, u32 pri
     GFLBitmap *bitmap = BmpWindow_GetBitmap(work->windows[4]);
 
     GFL_BitmapFill(bitmap, 15);
-    BmpWindow_DrawFrame(work->windows[4], WINFRAME_TRANSFER_NONE, 228, 9);
+    BmpWindow_DrawFrame(work->windows[4], WINDOW_FRAME_TRANSFER_NONE, 228, 9);
     WordSetNumber(work->wordSet, 0, amount, 2, NUMBER_PAD_NONE, 1);
     GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, amountFormat);
     GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, work->font, PRINT_COLOR(1, 2, 15));
@@ -1620,7 +1620,7 @@ static void ShopUI_SetStatusDialogue(ShopUIWork *work, u32 messageId, u16 item, 
     StringBuf *stringBuffer;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[6]), 15);
-    BmpWindow_DrawFrame(work->windows[6], WINFRAME_TRANSFER_NOW, 228, 9);
+    BmpWindow_DrawFrame(work->windows[6], WINDOW_FRAME_TRANSFER_NOW, 228, 9);
     loadItemText(work->wordSet, 0, item, plural, FALSE);
     loadBagPocketNameToStringBuffer(work->wordSet, 1, pocket);
     stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
@@ -1653,7 +1653,7 @@ static void ShopUI_SetBuyConfirmMessage(ShopUIWork *work, u8 listMode) {
 
 static void ShopUI_DrawMessageFrame(BmpWindow *window) {
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
-    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_NOW, 228, 9);
+    BmpWindow_DrawFrame(window, WINDOW_FRAME_TRANSFER_NOW, 228, 9);
 }
 
 // Prints a message in the frame that is there already

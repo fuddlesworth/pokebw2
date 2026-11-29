@@ -131,9 +131,9 @@ void IntroMessage_Print(IntroMessage *msg, u32 messageId, BOOL frame) {
     msg->printStream =
         PrintStream_Create(window, 4, 0, msg->expanded, msg->font, wait, msg->tcbManager, 0xffff, msg->heapId, 15);
     if (!frame) {
-        BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, FRAME_0_CHAR, FRAME_0_PALETTE);
+        BmpWindow_DrawFrame(window, WINDOW_FRAME_TRANSFER_VBLANK, FRAME_0_CHAR, FRAME_0_PALETTE);
     } else {
-        BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, FRAME_1_CHAR, FRAME_1_PALETTE);
+        BmpWindow_DrawFrame(window, WINDOW_FRAME_TRANSFER_VBLANK, FRAME_1_CHAR, FRAME_1_PALETTE);
     }
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
@@ -141,7 +141,7 @@ void IntroMessage_Print(IntroMessage *msg, u32 messageId, BOOL frame) {
 }
 
 void IntroMessage_Clear(IntroMessage *msg) {
-    BmpWindow_ClearFrame(msg->window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(msg->window, WINDOW_FRAME_TRANSFER_NOW);
 }
 
 u32 IntroMessage_GetPrintState(IntroMessage *msg) {
@@ -231,7 +231,7 @@ void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 co
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
-    BmpWindow_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, FRAME_0_CHAR, FRAME_0_PALETTE);
+    BmpWindow_DrawFrame(window, WINDOW_FRAME_TRANSFER_VBLANK, FRAME_0_CHAR, FRAME_0_PALETTE);
     if (cancelable) {
         BmpMenuList_SetCancelDisabled(menu->list, 0);
     } else {
@@ -242,7 +242,7 @@ void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 co
 void IntroMessage_CloseMenu(IntroMessage *msg) {
     IntroMenu *menu = &msg->menu;
 
-    BmpWindow_ClearFrame(msg->menuWindow, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(msg->menuWindow, WINDOW_FRAME_TRANSFER_NOW);
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->menuWindow), 0);
     BmpWindow_FlushChar(msg->menuWindow);
     BmpMenuList_Free(msg->menu.list, NULL, NULL);

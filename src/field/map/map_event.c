@@ -453,7 +453,7 @@ GameEvent *FieldEventProvider_UnionRoom(GameSystem *gsys, void *data) {
 
     FieldEventProvider_InitCheckData(&work, gsys, field);
     if (unisys == NULL) {
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             if (GFL_WipeIsFinished()) {
                 return EventCommError_Create(gsys, field);
             }

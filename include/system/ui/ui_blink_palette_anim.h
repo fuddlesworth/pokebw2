@@ -9,8 +9,8 @@
 // between them a few times when a choice is made. Our names
 
 // The palette to animate, a BG frame from 0 to 7 or the main or sub engine's OBJ palette
-#define BLINK_PALANM_OBJ_MAIN 0xfffe
-#define BLINK_PALANM_OBJ_SUB 0xffff
+#define BLINK_PALETTE_ANIM_OBJ_MAIN 0xfffe
+#define BLINK_PALETTE_ANIM_OBJ_SUB 0xffff
 
 // Animates count colors from offset in the palette
 BlinkPaletteAnim *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID heapId);

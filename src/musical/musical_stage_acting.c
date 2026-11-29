@@ -540,7 +540,7 @@ BOOL StageActing_Main(StageActing *stage) {
     CellActorSystem_Draw();
     if (stage->param->comm != NULL && stage->seq != STAGE_ACTING_SEQUENCE_FADE_IN &&
         stage->seq != STAGE_ACTING_SEQUENCE_WAIT_FADE_IN && stage->seq != STAGE_ACTING_SEQUENCE_FADE_OUT &&
-        stage->seq != STAGE_ACTING_SEQUENCE_WAIT_FADE_OUT && GFL_NetErrCheck() != FALSE) {
+        stage->seq != STAGE_ACTING_SEQUENCE_WAIT_FADE_OUT && GFL_NetErrorCheck() != FALSE) {
         stage->seq = STAGE_ACTING_SEQUENCE_FADE_OUT;
     }
     return FALSE;

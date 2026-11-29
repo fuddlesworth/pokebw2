@@ -33,27 +33,27 @@
 #include "system/ui/ui_gf_font.h"
 
 // The effects of the battle view that the scene plays: the Pokémon appearing, and its entrance
-#define PDC_EFFECT_APPEAR 0x231
-#define PDC_EFFECT_APPEAR_END 0x23e
+#define ENTREE_FOREST_CAPTURE_EFFECT_APPEAR 0x231
+#define ENTREE_FOREST_CAPTURE_EFFECT_APPEAR_END 0x23e
 
 // The proc's return when the player leaves
-#define PDC_RESULT_CAUGHT 1
-#define PDC_RESULT_LEFT 2
+#define ENTREE_FOREST_CAPTURE_RESULT_CAUGHT 1
+#define ENTREE_FOREST_CAPTURE_RESULT_LEFT 2
 
-typedef u32 (*PdcMainProc)(PdcMain *work);
+typedef u32 (*EntreeForestCaptureMainProc)(EntreeForestCaptureMain *work);
 
-struct PdcMain {
-    PdcWork *pdc;
+struct EntreeForestCaptureMain {
+    EntreeForestCaptureWork *entreeForestCapture;
     PartyPkm *pkm;
     Font *font;
     Font *font2;
     BattleViewInput *input;
-    PdcMessage *msg;
+    EntreeForestCaptureMessage *msg;
     TCBExManager *tcbManager;
     BattleBagParam bag;
     u32 seq;
     s32 timer;
-    PdcMainProc proc;
+    EntreeForestCaptureMainProc proc;
     HeapID heapId;
     BagCursor *bagCursor;
     u8 keyCursorFlag;
@@ -61,53 +61,53 @@ struct PdcMain {
 
 // The steps of the intro proc
 enum {
-    PDC_INTRO_START,
-    PDC_INTRO_WAIT_HIDE,
-    PDC_INTRO_WAIT_APPEAR,
-    PDC_INTRO_WAIT_MESSAGE,
-    PDC_INTRO_WAIT_HIDE_GAUGE,
-    PDC_INTRO_WAIT_ENTRANCE,
+    ENTREE_FOREST_CAPTURE_INTRO_START,
+    ENTREE_FOREST_CAPTURE_INTRO_WAIT_HIDE,
+    ENTREE_FOREST_CAPTURE_INTRO_WAIT_APPEAR,
+    ENTREE_FOREST_CAPTURE_INTRO_WAIT_MESSAGE,
+    ENTREE_FOREST_CAPTURE_INTRO_WAIT_HIDE_GAUGE,
+    ENTREE_FOREST_CAPTURE_INTRO_WAIT_ENTRANCE,
 };
 
 // The steps of the ask proc
 enum {
-    PDC_ASK_START,
-    PDC_ASK_WAIT_MESSAGE,
-    PDC_ASK_WAIT_BUTTON,
+    ENTREE_FOREST_CAPTURE_ASK_START,
+    ENTREE_FOREST_CAPTURE_ASK_WAIT_MESSAGE,
+    ENTREE_FOREST_CAPTURE_ASK_WAIT_BUTTON,
 };
 
 // The steps of the bag proc
 enum {
-    PDC_BAG_START,
-    PDC_BAG_WAIT_FADE_OUT,
-    PDC_BAG_WAIT_BAG,
-    PDC_BAG_WAIT_FADE_IN_NO_BALL,
-    PDC_BAG_WAIT_FADE_IN_BALL,
-    PDC_BAG_WAIT_CALL,
-    PDC_BAG_WAIT_THROW,
-    PDC_BAG_WAIT_JOINED,
-    PDC_BAG_WAIT_JINGLE,
-    PDC_BAG_WAIT_JINGLE_END,
-    PDC_BAG_WAIT_EFFECT_END,
-    PDC_BAG_WAIT_KEY,
-    PDC_BAG_WAIT_FADE_OUT_END,
+    ENTREE_FOREST_CAPTURE_BAG_START,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_FADE_OUT,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_BAG,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_FADE_IN_NO_BALL,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_FADE_IN_BALL,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_CALL,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_THROW,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_JOINED,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_JINGLE,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_JINGLE_END,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_EFFECT_END,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_KEY,
+    ENTREE_FOREST_CAPTURE_BAG_WAIT_FADE_OUT_END,
 };
 
 // The steps of the leave proc
 enum {
-    PDC_LEAVE_START,
-    PDC_LEAVE_WAIT_MESSAGE,
-    PDC_LEAVE_WAIT_FADE,
+    ENTREE_FOREST_CAPTURE_LEAVE_START,
+    ENTREE_FOREST_CAPTURE_LEAVE_WAIT_MESSAGE,
+    ENTREE_FOREST_CAPTURE_LEAVE_WAIT_FADE,
 };
 
-static void PdcMain_SetProc(PdcMain *work, PdcMainProc proc);
-static void PdcMain_InitGraphics(HeapID heapId);
-static void PdcMain_ExitGraphics(void);
-static u32 PdcMain_ProcIntro(PdcMain *work);
-static u32 PdcMain_ProcAsk(PdcMain *work);
-static u32 PdcMain_ProcBag(PdcMain *work);
-static u32 PdcMain_ProcLeave(PdcMain *work);
-static void PdcMain_FadeIn(u32 slowness);
+static void EntreeForestCaptureMain_SetProc(EntreeForestCaptureMain *work, EntreeForestCaptureMainProc proc);
+static void EntreeForestCaptureMain_InitGraphics(HeapID heapId);
+static void EntreeForestCaptureMain_ExitGraphics(void);
+static u32 EntreeForestCaptureMain_ProcIntro(EntreeForestCaptureMain *work);
+static u32 EntreeForestCaptureMain_ProcAsk(EntreeForestCaptureMain *work);
+static u32 EntreeForestCaptureMain_ProcBag(EntreeForestCaptureMain *work);
+static u32 EntreeForestCaptureMain_ProcLeave(EntreeForestCaptureMain *work);
+static void EntreeForestCaptureMain_FadeIn(u32 slowness);
 
 static const s32 sButtonFlags[2] = { 0, 0 };
 static const s32 sButtonFlashRows[2] = { 4, 16 };
@@ -127,34 +127,37 @@ static const CellActorSystemSetup sCellActorSystemSetup = {
     0, 0, 0, 512, 4, 124, 4, 124, 0, 56, 48, 48, 48, 16, 16,
 };
 
-PdcMain *PdcMain_Create(PdcWork *pdc, HeapID heapId) {
-    PdcMain *work = GFL_HeapAllocate(heapId, sizeof(PdcMain), TRUE, "pdc_main.c", 94);
+EntreeForestCaptureMain *EntreeForestCaptureMain_Create(EntreeForestCaptureWork *entreeForestCapture, HeapID heapId) {
+    EntreeForestCaptureMain *work = GFL_HeapAllocate(heapId, sizeof(EntreeForestCaptureMain), TRUE, "pdc_main.c", 94);
     BattleViewEffectSetup *setup;
     GameData *gameData;
 
     work->heapId = heapId;
-    work->pdc = pdc;
-    PdcMain_InitGraphics(work->heapId);
+    work->entreeForestCapture = entreeForestCapture;
+    EntreeForestCaptureMain_InitGraphics(work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->font2 = GFL_FontCreate(ARCID_FONT, 2, 0, FALSE, work->heapId);
     work->seq = 0;
     u16 trainerTypes[4] = { 0, 0, 0xffff, 0xffff };
-    setup = BattleViewEffect_Create(0, 0, (const BattleFieldEnv *)PdcWork_GetFieldStatus(pdc), FALSE, trainerTypes,
-                                    NULL, NULL, work->heapId);
+    setup = BattleViewEffect_Create(0, 0,
+                                    (const BattleFieldEnv *)EntreeForestCaptureWork_GetFieldStatus(entreeForestCapture),
+                                    FALSE, trainerTypes, NULL, NULL, work->heapId);
     BattleViewEffect_Init(setup, work->font2, work->heapId);
     GFL_HeapFree(setup);
-    gameData = PdcWork_GetGameData(pdc);
+    gameData = EntreeForestCaptureWork_GetGameData(entreeForestCapture);
     work->input = BattleViewInput_CreateSimple(gameData, 0, BattleViewEffect_GetPaletteFade(), work->font,
                                                &work->keyCursorFlag, work->heapId);
     work->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 0x40, 0x80);
-    work->pkm = PdcWork_GetPkm(pdc);
-    work->msg = PdcMessage_Create(work->font, &PdcWork_GetTrainerData(pdc)->config, work->tcbManager, work->heapId);
+    work->pkm = EntreeForestCaptureWork_GetPkm(entreeForestCapture);
+    work->msg = EntreeForestCaptureMessage_Create(work->font,
+                                                  &EntreeForestCaptureWork_GetTrainerData(entreeForestCapture)->config,
+                                                  work->tcbManager, work->heapId);
     work->bagCursor = BagCursor_Create(work->heapId);
-    PdcMain_SetProc(work, PdcMain_ProcIntro);
+    EntreeForestCaptureMain_SetProc(work, EntreeForestCaptureMain_ProcIntro);
     return work;
 }
 
-u32 PdcMain_Update(PdcMain *work) {
+u32 EntreeForestCaptureMain_Update(EntreeForestCaptureMain *work) {
     GFL_TCBExManagerUpdate(work->tcbManager);
     BattleViewEffect_Main();
     BattleViewInput_Update(work->input);
@@ -164,19 +167,19 @@ u32 PdcMain_Update(PdcMain *work) {
     return 0;
 }
 
-void PdcMain_Free(PdcMain *work) {
+void EntreeForestCaptureMain_Free(EntreeForestCaptureMain *work) {
     GFL_TCBExManagerFree(work->tcbManager);
-    PdcMessage_Free(work->msg);
+    EntreeForestCaptureMessage_Free(work->msg);
     BattleViewEffect_Exit();
     BattleViewInput_Delete(work->input);
     GFL_FontFree(work->font);
     GFL_FontFree(work->font2);
-    PdcMain_ExitGraphics();
+    EntreeForestCaptureMain_ExitGraphics();
     GFL_HeapFree(work->bagCursor);
     GFL_HeapFree(work);
 }
 
-static void PdcMain_SetProc(PdcMain *work, PdcMainProc proc) {
+static void EntreeForestCaptureMain_SetProc(EntreeForestCaptureMain *work, EntreeForestCaptureMainProc proc) {
     work->seq = 0;
     work->proc = proc;
 }
@@ -191,7 +194,7 @@ static const BGSystemVRAMConfig sVRAMConfig = {
 
 // clang-format on
 
-static void PdcMain_InitGraphics(HeapID heapId) {
+static void EntreeForestCaptureMain_InitGraphics(HeapID heapId) {
     GFL_BGSystemCreate(heapId);
     BmpWindow_InitAllocator(heapId);
     GFL_TextRndInitColorIndexLUT();
@@ -212,7 +215,7 @@ static void PdcMain_InitGraphics(HeapID heapId) {
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PdcMain_ExitGraphics(void) {
+static void EntreeForestCaptureMain_ExitGraphics(void) {
     BmpWindow_FreeAllocator();
     GFL_BGSystemFree();
     CellActorSystem_Delete();
@@ -220,42 +223,43 @@ static void PdcMain_ExitGraphics(void) {
 }
 
 // The Pokémon appears and the messages introduce it
-static u32 PdcMain_ProcIntro(PdcMain *work) {
+static u32 EntreeForestCaptureMain_ProcIntro(EntreeForestCaptureMain *work) {
     switch (work->seq) {
-    case PDC_INTRO_START:
-        PdcMessage_StartHide(work->msg);
+    case ENTREE_FOREST_CAPTURE_INTRO_START:
+        EntreeForestCaptureMessage_StartHide(work->msg);
         work->seq++;
         break;
-    case PDC_INTRO_WAIT_HIDE:
-        if (PdcMessage_IsHideDone(work->msg)) {
+    case ENTREE_FOREST_CAPTURE_INTRO_WAIT_HIDE:
+        if (EntreeForestCaptureMessage_IsHideDone(work->msg)) {
             BattleViewEffect_AddPokemon(work->pkm, 1);
-            BattleViewEffect_Start(PDC_EFFECT_APPEAR);
-            PdcMain_FadeIn(2);
+            BattleViewEffect_Start(ENTREE_FOREST_CAPTURE_EFFECT_APPEAR);
+            EntreeForestCaptureMain_FadeIn(2);
             work->seq++;
         }
         break;
-    case PDC_INTRO_WAIT_APPEAR:
+    case ENTREE_FOREST_CAPTURE_INTRO_WAIT_APPEAR:
         if (!BattleViewEffect_IsBusy()) {
-            PdcMessage_StartSawDream(work->msg, work->pdc);
+            EntreeForestCaptureMessage_StartSawDream(work->msg, work->entreeForestCapture);
             work->seq++;
         }
         break;
-    case PDC_INTRO_WAIT_MESSAGE:
-        if (PdcMessage_Step(work->msg)) {
-            BattleViewEffect_AddGaugeByPkm(PdcWork_GetPokedex(work->pdc), PdcWork_GetPkm(work->pdc), 1);
-            PdcMessage_StartHide(work->msg);
+    case ENTREE_FOREST_CAPTURE_INTRO_WAIT_MESSAGE:
+        if (EntreeForestCaptureMessage_Step(work->msg)) {
+            BattleViewEffect_AddGaugeByPkm(EntreeForestCaptureWork_GetPokedex(work->entreeForestCapture),
+                                           EntreeForestCaptureWork_GetPkm(work->entreeForestCapture), 1);
+            EntreeForestCaptureMessage_StartHide(work->msg);
             work->seq++;
         }
         break;
-    case PDC_INTRO_WAIT_HIDE_GAUGE:
-        if (PdcMessage_IsHideDone(work->msg)) {
-            BattleViewEffect_Start(PDC_EFFECT_APPEAR_END);
+    case ENTREE_FOREST_CAPTURE_INTRO_WAIT_HIDE_GAUGE:
+        if (EntreeForestCaptureMessage_IsHideDone(work->msg)) {
+            BattleViewEffect_Start(ENTREE_FOREST_CAPTURE_EFFECT_APPEAR_END);
             work->seq++;
         }
         break;
-    case PDC_INTRO_WAIT_ENTRANCE:
+    case ENTREE_FOREST_CAPTURE_INTRO_WAIT_ENTRANCE:
         if (!BattleViewEffect_IsBusy()) {
-            PdcMain_SetProc(work, PdcMain_ProcAsk);
+            EntreeForestCaptureMain_SetProc(work, EntreeForestCaptureMain_ProcAsk);
         }
         break;
     }
@@ -263,26 +267,26 @@ static u32 PdcMain_ProcIntro(PdcMain *work) {
 }
 
 // The choice between the bag and leaving
-static u32 PdcMain_ProcAsk(PdcMain *work) {
+static u32 EntreeForestCaptureMain_ProcAsk(EntreeForestCaptureMain *work) {
     switch (work->seq) {
-    case PDC_ASK_START:
-        PdcMessage_StartWhatWill(work->msg, work->pdc);
+    case ENTREE_FOREST_CAPTURE_ASK_START:
+        EntreeForestCaptureMessage_StartWhatWill(work->msg, work->entreeForestCapture);
         work->seq++;
         break;
-    case PDC_ASK_WAIT_MESSAGE:
-        if (PdcMessage_Step(work->msg)) {
+    case ENTREE_FOREST_CAPTURE_ASK_WAIT_MESSAGE:
+        if (EntreeForestCaptureMessage_Step(work->msg)) {
             BattleViewInput_SetScreen(work->input, BATTLE_VIEW_INPUT_SCREEN_RECORDER_BUTTONS, NULL);
             work->seq++;
         }
         break;
-    case PDC_ASK_WAIT_BUTTON: {
+    case ENTREE_FOREST_CAPTURE_ASK_WAIT_BUTTON: {
         s32 button = BattleViewInput_CheckInput(work->input, &sButtonSet, sKeyStops);
 
         if (button != -1) {
             if (button != 0) {
-                PdcMain_SetProc(work, PdcMain_ProcLeave);
+                EntreeForestCaptureMain_SetProc(work, EntreeForestCaptureMain_ProcLeave);
             } else {
-                PdcMain_SetProc(work, PdcMain_ProcBag);
+                EntreeForestCaptureMain_SetProc(work, EntreeForestCaptureMain_ProcBag);
             }
         }
         break;
@@ -292,10 +296,10 @@ static u32 PdcMain_ProcAsk(PdcMain *work) {
 }
 
 // The bag, the throw of the ball and the Pokémon joining the party
-static u32 PdcMain_ProcBag(PdcMain *work) {
+static u32 EntreeForestCaptureMain_ProcBag(EntreeForestCaptureMain *work) {
     switch (work->seq) {
-    case PDC_BAG_START:
-        work->bag.bag = PdcWork_GetBag(work->pdc);
+    case ENTREE_FOREST_CAPTURE_BAG_START:
+        work->bag.bag = EntreeForestCaptureWork_GetBag(work->entreeForestCapture);
         work->bag.bagCursor = work->bagCursor;
         work->bag.mode = BATTLE_BAG_MODE_BALLS;
         work->bag.font = work->font;
@@ -311,82 +315,83 @@ static u32 PdcMain_ProcBag(PdcMain *work) {
         GFL_OvlLoad(OVERLAY_ID(285));
         work->seq++;
         break;
-    case PDC_BAG_WAIT_FADE_OUT:
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_FADE_OUT:
         if (!BattleViewInput_IsFading(work->input)) {
             GFL_OvlLoad(OVERLAY_ID(286));
             BattleBagMain_Start(&work->bag);
             work->seq++;
         }
         break;
-    case PDC_BAG_WAIT_BAG:
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_BAG:
         if (work->bag.done) {
             GFL_OvlUnload(OVERLAY_ID(285));
             GFL_OvlUnload(OVERLAY_ID(286));
             BattleViewInput_StartFadeInWithGraphics(work->input);
             if (work->bag.item == 0) {
-                work->seq = PDC_BAG_WAIT_FADE_IN_NO_BALL;
+                work->seq = ENTREE_FOREST_CAPTURE_BAG_WAIT_FADE_IN_NO_BALL;
             } else {
-                BagSave_SubItem(PdcWork_GetBag(work->pdc), work->bag.item, 1, work->heapId);
-                work->seq = PDC_BAG_WAIT_FADE_IN_BALL;
+                BagSave_SubItem(EntreeForestCaptureWork_GetBag(work->entreeForestCapture), work->bag.item, 1,
+                                work->heapId);
+                work->seq = ENTREE_FOREST_CAPTURE_BAG_WAIT_FADE_IN_BALL;
             }
         }
         break;
-    case PDC_BAG_WAIT_FADE_IN_NO_BALL:
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_FADE_IN_NO_BALL:
         if (!BattleViewInput_IsFading(work->input)) {
-            PdcMain_SetProc(work, PdcMain_ProcAsk);
+            EntreeForestCaptureMain_SetProc(work, EntreeForestCaptureMain_ProcAsk);
         }
         break;
-    case PDC_BAG_WAIT_FADE_IN_BALL:
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_FADE_IN_BALL:
         if (!BattleViewInput_IsFading(work->input)) {
-            PdcMessage_StartComeHere(work->msg, work->pdc);
+            EntreeForestCaptureMessage_StartComeHere(work->msg, work->entreeForestCapture);
             work->seq++;
         }
         break;
-    case PDC_BAG_WAIT_CALL:
-        if (PdcMessage_Step(work->msg)) {
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_CALL:
+        if (EntreeForestCaptureMessage_Step(work->msg)) {
             BattleViewEffect_StartBallThrow(1, work->bag.item, 4, 1, 0);
             work->seq++;
         }
         break;
-    case PDC_BAG_WAIT_THROW:
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_THROW:
         if (!BattleViewEffect_IsBusy()) {
-            PdcMessage_StartJoinedParty(work->msg, work->pdc);
+            EntreeForestCaptureMessage_StartJoinedParty(work->msg, work->entreeForestCapture);
             work->seq++;
         }
         break;
-    case PDC_BAG_WAIT_JOINED:
-        if (PdcMessage_ConsumeFinished(work->msg)) {
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_JOINED:
+        if (EntreeForestCaptureMessage_ConsumeFinished(work->msg)) {
             GFL_SoundBGMPlay(SEQ_ME_POKEGET, 0xffff);
         }
-        if (PdcMessage_Step(work->msg)) {
+        if (EntreeForestCaptureMessage_Step(work->msg)) {
             work->seq++;
         }
         break;
-    case PDC_BAG_WAIT_JINGLE:
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_JINGLE:
         if (!GFL_SoundBGMIsPlaying()) {
             BattleViewEffect_Resume();
             GFL_SoundBGMPlay(SEQ_BGM_WIN1, 0xffff);
             work->seq++;
         }
         break;
-    case PDC_BAG_WAIT_JINGLE_END:
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_JINGLE_END:
         if (!BattleViewEffect_IsBusy()) {
             work->timer = 80;
             work->seq++;
         }
         break;
-    case PDC_BAG_WAIT_EFFECT_END:
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_EFFECT_END:
         if ((GCTX_HIDGetPressedKeys() & 3) || GFL_HIDIsTouchPressed() || --work->timer == 0) {
             GFL_FadeSet(3, 0, 16, 2);
             work->seq++;
         }
         break;
-    case PDC_BAG_WAIT_KEY:
+    case ENTREE_FOREST_CAPTURE_BAG_WAIT_KEY:
         if (!GFL_FadeIsRunning()) {
             u16 ball = PML_ItemGetMonsBallID(work->bag.item);
 
-            PokemonParty_SetParam(PdcWork_GetPkm(work->pdc), 0x98, ball);
-            return PDC_RESULT_CAUGHT;
+            PokemonParty_SetParam(EntreeForestCaptureWork_GetPkm(work->entreeForestCapture), 0x98, ball);
+            return ENTREE_FOREST_CAPTURE_RESULT_CAUGHT;
         }
         break;
     }
@@ -394,22 +399,22 @@ static u32 PdcMain_ProcBag(PdcMain *work) {
 }
 
 // The player leaves
-static u32 PdcMain_ProcLeave(PdcMain *work) {
+static u32 EntreeForestCaptureMain_ProcLeave(EntreeForestCaptureMain *work) {
     switch (work->seq) {
-    case PDC_LEAVE_START:
-        PdcMessage_StartLeft(work->msg, work->pdc);
+    case ENTREE_FOREST_CAPTURE_LEAVE_START:
+        EntreeForestCaptureMessage_StartLeft(work->msg, work->entreeForestCapture);
         work->seq++;
         break;
-    case PDC_LEAVE_WAIT_MESSAGE:
-        if (PdcMessage_Step(work->msg)) {
+    case ENTREE_FOREST_CAPTURE_LEAVE_WAIT_MESSAGE:
+        if (EntreeForestCaptureMessage_Step(work->msg)) {
             GFL_FadeSet(3, 0, 16, 2);
             GFL_SoundBGMFadeOut(8);
             work->seq++;
         }
         break;
-    case PDC_LEAVE_WAIT_FADE:
+    case ENTREE_FOREST_CAPTURE_LEAVE_WAIT_FADE:
         if (!GFL_FadeIsRunning()) {
-            return PDC_RESULT_LEFT;
+            return ENTREE_FOREST_CAPTURE_RESULT_LEFT;
         }
         break;
     }
@@ -417,7 +422,7 @@ static u32 PdcMain_ProcLeave(PdcMain *work) {
 }
 
 // Fades in from black, or from white if the screens were white
-static void PdcMain_FadeIn(u32 slowness) {
+static void EntreeForestCaptureMain_FadeIn(u32 slowness) {
     if (GX_GetMasterBrightness() <= 0) {
         GFL_FadeSet(3, 16, 0, slowness);
     } else {

@@ -398,8 +398,8 @@ GameEvent *TrialHouse_CreateSaveTask(GameSystem *gsys, TrialHouseWork *work, u32
     data->gsys = gsys;
     data->buffer = NULL;
     data->mode = mode;
-    data->effect = FieldSaveanime_Create(0x8015, GSYS_GetField(gsys));
-    FieldSaveanime_Start(data->effect);
+    data->effect = FieldSaveAnim_Create(0x8015, GSYS_GetField(gsys));
+    FieldSaveAnim_Start(data->effect);
     return event;
 }
 
@@ -476,8 +476,8 @@ GameEventReturnCode TrialHouse_SaveTaskMain(GameEvent *event, u32 *state, void *
         if (GameData_UpdateSaveBlock(gameData, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION) == SAVE_RESULT_OK) {
             freeIntermediateSaveExtraBlksAfterLoad2(save, SAVE_EXTRA_BLOCK_BATTLE_EXAMINATION);
             GFL_HeapFree(data->buffer);
-            FieldSaveanime_Stop(data->effect);
-            FieldSaveanime_Delete(data->effect);
+            FieldSaveAnim_Stop(data->effect);
+            FieldSaveAnim_Delete(data->effect);
             return GAMEEVENT_DONE;
         }
         break;

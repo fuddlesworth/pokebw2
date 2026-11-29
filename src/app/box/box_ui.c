@@ -715,28 +715,28 @@ void Box2Ui_CreateCursor(Box2SystemWork *syswk) {
 
     visible = GCTX_HIDIsUsingTouch() == TRUE ? FALSE : TRUE;
     switch (syswk->param->mode) {
-    case BOX2_MODE_DEPOSIT:
-        id = BOX2_CURSOR_DEPOSIT_PARTY;
+    case BOX_MODE_DEPOSIT:
+        id = BOX_CURSOR_DEPOSIT_PARTY;
         break;
-    case BOX2_MODE_WITHDRAW:
-        id = BOX2_CURSOR_WITHDRAW;
+    case BOX_MODE_WITHDRAW:
+        id = BOX_CURSOR_WITHDRAW;
         break;
-    case BOX2_MODE_MOVE_POKEMON:
-        id = BOX2_CURSOR_ARRANGE_TRAY;
+    case BOX_MODE_MOVE_POKEMON:
+        id = BOX_CURSOR_ARRANGE_TRAY;
         break;
-    case BOX2_MODE_MOVE_ITEMS:
-        id = BOX2_CURSOR_ITEM_TRAY;
+    case BOX_MODE_MOVE_ITEMS:
+        id = BOX_CURSOR_ITEM_TRAY;
         break;
-    case BOX2_MODE_BATTLE_BOX:
-        id = BOX2_CURSOR_BATTLE_BOX_TRAY;
+    case BOX_MODE_BATTLE_BOX:
+        id = BOX_CURSOR_BATTLE_BOX_TRAY;
         break;
-    case BOX2_MODE_DREAM_WORLD:
-        id = BOX2_CURSOR_DREAM_WORLD;
+    case BOX_MODE_DREAM_WORLD:
+        id = BOX_CURSOR_DREAM_WORLD;
         break;
     }
     Box2Ui_DeleteCursor(syswk);
     syswk->app->cursorMove = CursorMove_Create(sCursorMoveTables[id].data, sCursorMoveTables[id].callbacks, syswk,
-                                               visible, syswk->currentReceivePosition, HEAPID_BOX2_APP);
+                                               visible, syswk->currentReceivePosition, HEAPID_BOX_APP);
     CursorMove_SetHideOnTouch(syswk->app->cursorMove);
     MoveCursorTo(syswk, syswk->currentReceivePosition);
     Box2Obj_ShowCursor(syswk, visible);
@@ -748,7 +748,7 @@ void Box2Ui_ChangeCursor(Box2SystemWork *syswk, u32 id, u32 pos) {
 
     Box2Ui_DeleteCursor(syswk);
     syswk->app->cursorMove = CursorMove_Create(sCursorMoveTables[id].data, sCursorMoveTables[id].callbacks, syswk,
-                                               visible, pos, HEAPID_BOX2_APP);
+                                               visible, pos, HEAPID_BOX_APP);
     CursorMove_SetHideOnTouch(syswk->app->cursorMove);
     MoveCursorTo(syswk, pos);
     Box2Obj_ShowCursor(syswk, visible);
@@ -765,7 +765,7 @@ void Box2Ui_DeleteCursor(Box2SystemWork *syswk) {
 void Box2Ui_PlaceCursorActor(Box2SystemWork *syswk, u32 pos) {
     const CursorMoveData *data = CursorMove_GetData(syswk->app->cursorMove, pos);
 
-    Box2Obj_SetPosition(syswk->app, BOX2_ACTOR_CURSOR, data->x, data->y, CELL_ACTOR_SURFACE_MAIN);
+    Box2Obj_SetPosition(syswk->app, BOX_ACTOR_CURSOR, data->x, data->y, CELL_ACTOR_SURFACE_MAIN);
 }
 
 static void MoveCursorTo(Box2SystemWork *syswk, u32 pos) {
@@ -777,13 +777,13 @@ static void CursorOn(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
     MoveCursorTo(syswk, pos);
-    Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, TRUE);
+    Box2Obj_SetVisible(syswk->app, BOX_ACTOR_CURSOR, TRUE);
 }
 
 static void CursorOff(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_CURSOR, FALSE);
+    Box2Obj_SetVisible(syswk->app, BOX_ACTOR_CURSOR, FALSE);
 }
 
 static void CursorMoveAnim(void *data, int pos, int previousPosition) {
@@ -808,24 +808,24 @@ u32 Box2Ui_UpdateCursor0(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
-        if (res >= BOX2_DEPOSIT_PARTY_INPUT_DEPOSIT && res <= BOX2_DEPOSIT_PARTY_INPUT_CANCEL) {
+        if (res >= BOX_DEPOSIT_PARTY_INPUT_DEPOSIT && res <= BOX_DEPOSIT_PARTY_INPUT_CANCEL) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
             GCTX_HIDSetUsingTouch(FALSE);
-            return BOX2_DEPOSIT_PARTY_INPUT_CLOSE;
+            return BOX_DEPOSIT_PARTY_INPUT_CLOSE;
         }
-        if (res == BOX2_DEPOSIT_PARTY_INPUT_CLOSE) {
+        if (res == BOX_DEPOSIT_PARTY_INPUT_CLOSE) {
             GCTX_HIDSetUsingTouch(TRUE);
-            return BOX2_DEPOSIT_PARTY_INPUT_CLOSE;
+            return BOX_DEPOSIT_PARTY_INPUT_CLOSE;
         }
-        if (res == BOX2_DEPOSIT_PARTY_INPUT_BACK) {
+        if (res == BOX_DEPOSIT_PARTY_INPUT_BACK) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
-            return BOX2_DEPOSIT_PARTY_INPUT_BACK;
+            return BOX_DEPOSIT_PARTY_INPUT_BACK;
         }
-    } else if (res == BOX2_DEPOSIT_PARTY_INPUT_CLOSE || res == BOX2_DEPOSIT_PARTY_INPUT_BACK) {
+    } else if (res == BOX_DEPOSIT_PARTY_INPUT_CLOSE || res == BOX_DEPOSIT_PARTY_INPUT_BACK) {
         CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
@@ -834,7 +834,7 @@ u32 Box2Ui_UpdateCursor0(Box2SystemWork *syswk) {
 }
 
 static void Cursor0_Touch(void *data, int pos, int previousPosition) {
-    if (pos != BOX2_DEPOSIT_PARTY_INPUT_CLOSE && pos != BOX2_DEPOSIT_PARTY_INPUT_BACK) {
+    if (pos != BOX_DEPOSIT_PARTY_INPUT_CLOSE && pos != BOX_DEPOSIT_PARTY_INPUT_BACK) {
         MoveCursorTo(data, pos);
     }
 }
@@ -849,10 +849,10 @@ void Box2Ui_StartMoveToCursor1(Box2SystemWork *syswk, u32 pos) {
     const CursorMoveData *to = sCursorData1;
     const CursorMoveData *data;
 
-    if (pos < BOX2_TRAY_POKEMON_MAX) {
+    if (pos < BOX_TRAY_POKEMON_MAX) {
         data = &sTrayCursorData[0][pos];
     } else {
-        data = &sCursorData0[pos - BOX2_TRAY_POKEMON_MAX];
+        data = &sCursorData0[pos - BOX_TRAY_POKEMON_MAX];
     }
     StartCursorMoveWork(syswk->app, data->x, data->y, to->x, to->y);
 }
@@ -862,24 +862,24 @@ u32 Box2Ui_UpdateCursor2(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
-        if (res >= BOX2_WITHDRAW_INPUT_WITHDRAW && res <= BOX2_WITHDRAW_INPUT_CANCEL) {
+        if (res >= BOX_WITHDRAW_INPUT_WITHDRAW && res <= BOX_WITHDRAW_INPUT_CANCEL) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
             GCTX_HIDSetUsingTouch(FALSE);
-            return BOX2_WITHDRAW_INPUT_CLOSE;
+            return BOX_WITHDRAW_INPUT_CLOSE;
         }
-        if (res == BOX2_WITHDRAW_INPUT_CLOSE) {
+        if (res == BOX_WITHDRAW_INPUT_CLOSE) {
             GCTX_HIDSetUsingTouch(TRUE);
-            return BOX2_WITHDRAW_INPUT_CLOSE;
+            return BOX_WITHDRAW_INPUT_CLOSE;
         }
-        if (res == BOX2_WITHDRAW_INPUT_BACK) {
+        if (res == BOX_WITHDRAW_INPUT_BACK) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
-            return BOX2_WITHDRAW_INPUT_BACK;
+            return BOX_WITHDRAW_INPUT_BACK;
         }
-    } else if (res == BOX2_WITHDRAW_INPUT_CLOSE || res == BOX2_WITHDRAW_INPUT_BACK) {
+    } else if (res == BOX_WITHDRAW_INPUT_CLOSE || res == BOX_WITHDRAW_INPUT_BACK) {
         CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
@@ -887,18 +887,18 @@ u32 Box2Ui_UpdateCursor2(Box2SystemWork *syswk) {
     if (res == CURSORMOVE_NONE) {
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_L) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_WITHDRAW_INPUT_SCROLL_LEFT;
+            return BOX_WITHDRAW_INPUT_SCROLL_LEFT;
         }
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_R) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_WITHDRAW_INPUT_SCROLL_RIGHT;
+            return BOX_WITHDRAW_INPUT_SCROLL_RIGHT;
         }
     }
     return res;
 }
 
 static void Cursor2_Touch(void *data, int pos, int previousPosition) {
-    if (pos != BOX2_WITHDRAW_INPUT_CLOSE && pos != BOX2_WITHDRAW_INPUT_BACK) {
+    if (pos != BOX_WITHDRAW_INPUT_CLOSE && pos != BOX_WITHDRAW_INPUT_BACK) {
         MoveCursorTo(data, pos);
     }
 }
@@ -908,25 +908,25 @@ u32 Box2Ui_UpdateCursor3(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
-        if (res >= BOX2_ARRANGE_TRAY_INPUT_MOVE && res <= BOX2_ARRANGE_TRAY_INPUT_CANCEL) {
+        if (res >= BOX_ARRANGE_TRAY_INPUT_MOVE && res <= BOX_ARRANGE_TRAY_INPUT_CANCEL) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
             GCTX_HIDSetUsingTouch(FALSE);
-            return BOX2_ARRANGE_TRAY_INPUT_CLOSE;
+            return BOX_ARRANGE_TRAY_INPUT_CLOSE;
         }
-        if (res == BOX2_ARRANGE_TRAY_INPUT_CLOSE) {
+        if (res == BOX_ARRANGE_TRAY_INPUT_CLOSE) {
             GCTX_HIDSetUsingTouch(TRUE);
-            return BOX2_ARRANGE_TRAY_INPUT_CLOSE;
+            return BOX_ARRANGE_TRAY_INPUT_CLOSE;
         }
-        if (res == BOX2_ARRANGE_TRAY_INPUT_BACK) {
+        if (res == BOX_ARRANGE_TRAY_INPUT_BACK) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
-            return BOX2_ARRANGE_TRAY_INPUT_BACK;
+            return BOX_ARRANGE_TRAY_INPUT_BACK;
         }
-    } else if (res == BOX2_ARRANGE_TRAY_INPUT_PARTY || res == BOX2_ARRANGE_TRAY_INPUT_CLOSE ||
-               res == BOX2_ARRANGE_TRAY_INPUT_BACK || res == BOX2_ARRANGE_TRAY_INPUT_SEARCH) {
+    } else if (res == BOX_ARRANGE_TRAY_INPUT_PARTY || res == BOX_ARRANGE_TRAY_INPUT_CLOSE ||
+               res == BOX_ARRANGE_TRAY_INPUT_BACK || res == BOX_ARRANGE_TRAY_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
@@ -934,11 +934,11 @@ u32 Box2Ui_UpdateCursor3(Box2SystemWork *syswk) {
     if (res == CURSORMOVE_NONE) {
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_L) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_ARRANGE_TRAY_INPUT_SCROLL_LEFT;
+            return BOX_ARRANGE_TRAY_INPUT_SCROLL_LEFT;
         }
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_R) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_ARRANGE_TRAY_INPUT_SCROLL_RIGHT;
+            return BOX_ARRANGE_TRAY_INPUT_SCROLL_RIGHT;
         }
     }
     return res;
@@ -955,13 +955,13 @@ static void Cursor3_Move(void *data, int pos, int previousPosition) {
 static void Cursor3_Touch(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos == BOX2_ARRANGE_TRAY_INPUT_CLOSE || pos == BOX2_ARRANGE_TRAY_INPUT_BACK ||
-        pos == BOX2_ARRANGE_TRAY_INPUT_MENU_MODE || pos == BOX2_ARRANGE_TRAY_INPUT_SINGLE_MODE ||
-        pos == BOX2_ARRANGE_TRAY_INPUT_RANGE_MODE || pos == BOX2_ARRANGE_TRAY_INPUT_SEARCH) {
+    if (pos == BOX_ARRANGE_TRAY_INPUT_CLOSE || pos == BOX_ARRANGE_TRAY_INPUT_BACK ||
+        pos == BOX_ARRANGE_TRAY_INPUT_MENU_MODE || pos == BOX_ARRANGE_TRAY_INPUT_SINGLE_MODE ||
+        pos == BOX_ARRANGE_TRAY_INPUT_RANGE_MODE || pos == BOX_ARRANGE_TRAY_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
-    } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX2_ARRANGE_TRAY_INPUT_MOVE &&
-               pos <= BOX2_ARRANGE_TRAY_INPUT_CANCEL) {
+    } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX_ARRANGE_TRAY_INPUT_MOVE &&
+               pos <= BOX_ARRANGE_TRAY_INPUT_CANCEL) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
@@ -971,31 +971,31 @@ static void Cursor3_Touch(void *data, int pos, int previousPosition) {
 }
 
 void Box2Ui_SetButtonStates(Box2SystemWork *syswk, u32 pos) {
-    u8 backButtonState = BOX2_BUTTON_ENABLED;
-    u8 summaryButtonState = BOX2_BUTTON_ENABLED;
-    u8 searchButtonState = BOX2_BUTTON_ENABLED;
+    u8 backButtonState = BOX_BUTTON_ENABLED;
+    u8 summaryButtonState = BOX_BUTTON_ENABLED;
+    u8 searchButtonState = BOX_BUTTON_ENABLED;
 
-    if (syswk->pickState != BOX2_PICK_NONE) {
-        backButtonState = BOX2_BUTTON_DISABLED;
-        if (syswk->param->mode == BOX2_MODE_MOVE_ITEMS) {
-            summaryButtonState = BOX2_BUTTON_HIDDEN;
-            searchButtonState = BOX2_BUTTON_HIDDEN;
-        } else if (syswk->moveMode == BOX2_MOVE_MODE_RANGE) {
+    if (syswk->pickState != BOX_PICK_NONE) {
+        backButtonState = BOX_BUTTON_DISABLED;
+        if (syswk->param->mode == BOX_MODE_MOVE_ITEMS) {
+            summaryButtonState = BOX_BUTTON_HIDDEN;
+            searchButtonState = BOX_BUTTON_HIDDEN;
+        } else if (syswk->moveMode == BOX_MOVE_MODE_RANGE) {
             summaryButtonState = backButtonState;
             searchButtonState = backButtonState;
         }
-    } else if (syswk->param->mode == BOX2_MODE_MOVE_ITEMS) {
-        summaryButtonState = BOX2_BUTTON_HIDDEN;
-        searchButtonState = BOX2_BUTTON_HIDDEN;
-    } else if (pos >= BOX2_PARTY_POSITION) {
+    } else if (syswk->param->mode == BOX_MODE_MOVE_ITEMS) {
+        summaryButtonState = BOX_BUTTON_HIDDEN;
+        searchButtonState = BOX_BUTTON_HIDDEN;
+    } else if (pos >= BOX_PARTY_POSITION) {
         if (Box2Frame_IsPartyAtRight(syswk->app->bgWindowFrame) == FALSE ||
             Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
-            summaryButtonState = BOX2_BUTTON_DISABLED;
+            summaryButtonState = BOX_BUTTON_DISABLED;
         }
     } else if (Box2Main_GetPokemonParam(syswk, pos, syswk->tray, PKM_PARAM_SPECIES_VALID, NULL) == 0) {
-        summaryButtonState = BOX2_BUTTON_DISABLED;
+        summaryButtonState = BOX_BUTTON_DISABLED;
     }
-    Box2Obj_SetButtons(syswk, backButtonState, BOX2_BUTTON_HIDDEN, summaryButtonState, searchButtonState);
+    Box2Obj_SetButtons(syswk, backButtonState, BOX_BUTTON_HIDDEN, summaryButtonState, searchButtonState);
 }
 
 static void Cursor4_Move(void *data, int pos, int previousPosition) {
@@ -1010,13 +1010,13 @@ static void Cursor4_Move(void *data, int pos, int previousPosition) {
 static void Cursor4_Touch(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos == BOX2_MOVE_BOXLIST_INPUT_SCROLL_LEFT || pos == BOX2_MOVE_BOXLIST_INPUT_SCROLL_RIGHT) {
-        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_MOVE_BOXLIST_INPUT_TITLE);
-        pos = BOX2_MOVE_BOXLIST_INPUT_TITLE;
-    } else if (pos == BOX2_MOVE_BOXLIST_INPUT_LIST_SCROLL_UP || pos == BOX2_MOVE_BOXLIST_INPUT_LIST_SCROLL_DOWN ||
-               pos == BOX2_MOVE_BOXLIST_INPUT_SUMMARY || pos == BOX2_MOVE_BOXLIST_INPUT_BACK ||
-               pos == BOX2_MOVE_BOXLIST_INPUT_MENU_MODE || pos == BOX2_MOVE_BOXLIST_INPUT_SINGLE_MODE ||
-               pos == BOX2_MOVE_BOXLIST_INPUT_RANGE_MODE || pos == BOX2_MOVE_BOXLIST_INPUT_SEARCH) {
+    if (pos == BOX_MOVE_BOXLIST_INPUT_SCROLL_LEFT || pos == BOX_MOVE_BOXLIST_INPUT_SCROLL_RIGHT) {
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX_MOVE_BOXLIST_INPUT_TITLE);
+        pos = BOX_MOVE_BOXLIST_INPUT_TITLE;
+    } else if (pos == BOX_MOVE_BOXLIST_INPUT_LIST_SCROLL_UP || pos == BOX_MOVE_BOXLIST_INPUT_LIST_SCROLL_DOWN ||
+               pos == BOX_MOVE_BOXLIST_INPUT_SUMMARY || pos == BOX_MOVE_BOXLIST_INPUT_BACK ||
+               pos == BOX_MOVE_BOXLIST_INPUT_MENU_MODE || pos == BOX_MOVE_BOXLIST_INPUT_SINGLE_MODE ||
+               pos == BOX_MOVE_BOXLIST_INPUT_RANGE_MODE || pos == BOX_MOVE_BOXLIST_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
@@ -1036,17 +1036,17 @@ u32 Box2Ui_UpdateCursor4(Box2SystemWork *syswk) {
     if (res == CURSORMOVE_NONE) {
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_Y) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_MOVE_BOXLIST_INPUT_SUMMARY;
+            return BOX_MOVE_BOXLIST_INPUT_SUMMARY;
         }
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_L) {
             Box2Main_ShowCursor(syswk);
-            Box2Main_UpdateRangeIconsPosition(syswk, BOX2_PARTY_POSITION);
-            return BOX2_MOVE_BOXLIST_INPUT_SCROLL_LEFT;
+            Box2Main_UpdateRangeIconsPosition(syswk, BOX_PARTY_POSITION);
+            return BOX_MOVE_BOXLIST_INPUT_SCROLL_LEFT;
         }
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_R) {
             Box2Main_ShowCursor(syswk);
-            Box2Main_UpdateRangeIconsPosition(syswk, BOX2_PARTY_POSITION);
-            return BOX2_MOVE_BOXLIST_INPUT_SCROLL_RIGHT;
+            Box2Main_UpdateRangeIconsPosition(syswk, BOX_PARTY_POSITION);
+            return BOX_MOVE_BOXLIST_INPUT_SCROLL_RIGHT;
         }
     }
     return res;
@@ -1057,25 +1057,25 @@ u32 Box2Ui_UpdateCursor5(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
-        if (res >= BOX2_ARRANGE_PARTY_INPUT_MOVE && res <= BOX2_ARRANGE_PARTY_INPUT_CANCEL) {
+        if (res >= BOX_ARRANGE_PARTY_INPUT_MOVE && res <= BOX_ARRANGE_PARTY_INPUT_CANCEL) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
             GCTX_HIDSetUsingTouch(FALSE);
-            return BOX2_ARRANGE_PARTY_INPUT_CLOSE;
+            return BOX_ARRANGE_PARTY_INPUT_CLOSE;
         }
-        if (res == BOX2_ARRANGE_PARTY_INPUT_CLOSE) {
+        if (res == BOX_ARRANGE_PARTY_INPUT_CLOSE) {
             GCTX_HIDSetUsingTouch(TRUE);
-            return BOX2_ARRANGE_PARTY_INPUT_CLOSE;
+            return BOX_ARRANGE_PARTY_INPUT_CLOSE;
         }
-        if (res == BOX2_ARRANGE_PARTY_INPUT_BACK) {
+        if (res == BOX_ARRANGE_PARTY_INPUT_BACK) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
-            return BOX2_ARRANGE_PARTY_INPUT_BACK;
+            return BOX_ARRANGE_PARTY_INPUT_BACK;
         }
-    } else if (res == BOX2_ARRANGE_PARTY_INPUT_BOXES || res == BOX2_ARRANGE_PARTY_INPUT_CLOSE ||
-               res == BOX2_ARRANGE_PARTY_INPUT_BACK || res == BOX2_ARRANGE_PARTY_INPUT_SEARCH) {
+    } else if (res == BOX_ARRANGE_PARTY_INPUT_BOXES || res == BOX_ARRANGE_PARTY_INPUT_CLOSE ||
+               res == BOX_ARRANGE_PARTY_INPUT_BACK || res == BOX_ARRANGE_PARTY_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
@@ -1094,13 +1094,13 @@ static void Cursor5_Move(void *data, int pos, int previousPosition) {
 static void Cursor5_Touch(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos == BOX2_ARRANGE_PARTY_INPUT_CLOSE || pos == BOX2_ARRANGE_PARTY_INPUT_BACK ||
-        pos == BOX2_ARRANGE_PARTY_INPUT_MENU_MODE || pos == BOX2_ARRANGE_PARTY_INPUT_SINGLE_MODE ||
-        pos == BOX2_ARRANGE_PARTY_INPUT_RANGE_MODE || pos == BOX2_ARRANGE_PARTY_INPUT_SEARCH) {
+    if (pos == BOX_ARRANGE_PARTY_INPUT_CLOSE || pos == BOX_ARRANGE_PARTY_INPUT_BACK ||
+        pos == BOX_ARRANGE_PARTY_INPUT_MENU_MODE || pos == BOX_ARRANGE_PARTY_INPUT_SINGLE_MODE ||
+        pos == BOX_ARRANGE_PARTY_INPUT_RANGE_MODE || pos == BOX_ARRANGE_PARTY_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
-    } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX2_ARRANGE_PARTY_INPUT_MOVE &&
-               pos <= BOX2_ARRANGE_PARTY_INPUT_CANCEL) {
+    } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX_ARRANGE_PARTY_INPUT_MOVE &&
+               pos <= BOX_ARRANGE_PARTY_INPUT_CANCEL) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
@@ -1115,17 +1115,17 @@ u32 Box2Ui_UpdateCursor6(Box2SystemWork *syswk) {
     if (res == CURSORMOVE_NONE) {
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_Y) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_MOVE_PARTY_INPUT_SUMMARY;
+            return BOX_MOVE_PARTY_INPUT_SUMMARY;
         }
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_L) {
             Box2Main_ShowCursor(syswk);
-            Box2Main_UpdateRangeIconsPosition(syswk, BOX2_BOXLIST_POSITION);
-            return BOX2_MOVE_PARTY_INPUT_SCROLL_LEFT;
+            Box2Main_UpdateRangeIconsPosition(syswk, BOX_BOXLIST_POSITION);
+            return BOX_MOVE_PARTY_INPUT_SCROLL_LEFT;
         }
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_R) {
             Box2Main_ShowCursor(syswk);
-            Box2Main_UpdateRangeIconsPosition(syswk, BOX2_BOXLIST_POSITION);
-            return BOX2_MOVE_PARTY_INPUT_SCROLL_RIGHT;
+            Box2Main_UpdateRangeIconsPosition(syswk, BOX_BOXLIST_POSITION);
+            return BOX_MOVE_PARTY_INPUT_SCROLL_RIGHT;
         }
     }
     return res;
@@ -1143,12 +1143,12 @@ static void Cursor6_Move(void *data, int pos, int previousPosition) {
 static void Cursor6_Touch(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos == BOX2_MOVE_PARTY_INPUT_SCROLL_LEFT || pos == BOX2_MOVE_PARTY_INPUT_SCROLL_RIGHT) {
-        CursorMove_SetPosition(syswk->app->cursorMove, BOX2_MOVE_PARTY_INPUT_TITLE);
-        pos = BOX2_MOVE_PARTY_INPUT_TITLE;
-    } else if (pos == BOX2_MOVE_PARTY_INPUT_SUMMARY || pos == BOX2_MOVE_PARTY_INPUT_BACK ||
-               pos == BOX2_MOVE_PARTY_INPUT_MENU_MODE || pos == BOX2_MOVE_PARTY_INPUT_SINGLE_MODE ||
-               pos == BOX2_MOVE_PARTY_INPUT_RANGE_MODE || pos == BOX2_MOVE_PARTY_INPUT_SEARCH) {
+    if (pos == BOX_MOVE_PARTY_INPUT_SCROLL_LEFT || pos == BOX_MOVE_PARTY_INPUT_SCROLL_RIGHT) {
+        CursorMove_SetPosition(syswk->app->cursorMove, BOX_MOVE_PARTY_INPUT_TITLE);
+        pos = BOX_MOVE_PARTY_INPUT_TITLE;
+    } else if (pos == BOX_MOVE_PARTY_INPUT_SUMMARY || pos == BOX_MOVE_PARTY_INPUT_BACK ||
+               pos == BOX_MOVE_PARTY_INPUT_MENU_MODE || pos == BOX_MOVE_PARTY_INPUT_SINGLE_MODE ||
+               pos == BOX_MOVE_PARTY_INPUT_RANGE_MODE || pos == BOX_MOVE_PARTY_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
@@ -1164,25 +1164,25 @@ u32 Box2Ui_UpdateCursor7(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
-        if (res == BOX2_ITEM_TRAY_INPUT_MOVE || res == BOX2_ITEM_TRAY_INPUT_BAG || res == BOX2_ITEM_TRAY_INPUT_CANCEL) {
+        if (res == BOX_ITEM_TRAY_INPUT_MOVE || res == BOX_ITEM_TRAY_INPUT_BAG || res == BOX_ITEM_TRAY_INPUT_CANCEL) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
             GCTX_HIDSetUsingTouch(FALSE);
-            return BOX2_ITEM_TRAY_INPUT_CLOSE;
+            return BOX_ITEM_TRAY_INPUT_CLOSE;
         }
-        if (res == BOX2_ITEM_TRAY_INPUT_CLOSE) {
+        if (res == BOX_ITEM_TRAY_INPUT_CLOSE) {
             GCTX_HIDSetUsingTouch(TRUE);
-            return BOX2_ITEM_TRAY_INPUT_CLOSE;
+            return BOX_ITEM_TRAY_INPUT_CLOSE;
         }
-        if (res == BOX2_ITEM_TRAY_INPUT_BACK) {
+        if (res == BOX_ITEM_TRAY_INPUT_BACK) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
-            return BOX2_ITEM_TRAY_INPUT_BACK;
+            return BOX_ITEM_TRAY_INPUT_BACK;
         }
-    } else if (res == BOX2_ITEM_TRAY_INPUT_PARTY || res == BOX2_ITEM_TRAY_INPUT_CLOSE ||
-               res == BOX2_ITEM_TRAY_INPUT_BACK) {
+    } else if (res == BOX_ITEM_TRAY_INPUT_PARTY || res == BOX_ITEM_TRAY_INPUT_CLOSE ||
+               res == BOX_ITEM_TRAY_INPUT_BACK) {
         CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
@@ -1190,11 +1190,11 @@ u32 Box2Ui_UpdateCursor7(Box2SystemWork *syswk) {
     if (res == CURSORMOVE_NONE) {
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_L) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_ITEM_TRAY_INPUT_SCROLL_LEFT;
+            return BOX_ITEM_TRAY_INPUT_SCROLL_LEFT;
         }
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_R) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_ITEM_TRAY_INPUT_SCROLL_RIGHT;
+            return BOX_ITEM_TRAY_INPUT_SCROLL_RIGHT;
         }
     }
     return res;
@@ -1211,8 +1211,8 @@ static void Cursor7_Move(void *data, int pos, int previousPosition) {
 static void Cursor7_Touch(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos == BOX2_ITEM_TRAY_INPUT_CLOSE || pos == BOX2_ITEM_TRAY_INPUT_BACK ||
-        pos == BOX2_ITEM_TRAY_INPUT_MENU_MODE || pos == BOX2_ITEM_TRAY_INPUT_SINGLE_MODE) {
+    if (pos == BOX_ITEM_TRAY_INPUT_CLOSE || pos == BOX_ITEM_TRAY_INPUT_BACK || pos == BOX_ITEM_TRAY_INPUT_MENU_MODE ||
+        pos == BOX_ITEM_TRAY_INPUT_SINGLE_MODE) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
@@ -1226,26 +1226,25 @@ u32 Box2Ui_UpdateCursor8(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
-        if (res == BOX2_ITEM_PARTY_INPUT_MOVE || res == BOX2_ITEM_PARTY_INPUT_BAG ||
-            res == BOX2_ITEM_PARTY_INPUT_CANCEL) {
+        if (res == BOX_ITEM_PARTY_INPUT_MOVE || res == BOX_ITEM_PARTY_INPUT_BAG || res == BOX_ITEM_PARTY_INPUT_CANCEL) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
             GCTX_HIDSetUsingTouch(FALSE);
-            return BOX2_ITEM_PARTY_INPUT_CLOSE;
+            return BOX_ITEM_PARTY_INPUT_CLOSE;
         }
-        if (res == BOX2_ITEM_PARTY_INPUT_CLOSE) {
+        if (res == BOX_ITEM_PARTY_INPUT_CLOSE) {
             GCTX_HIDSetUsingTouch(TRUE);
-            return BOX2_ITEM_PARTY_INPUT_CLOSE;
+            return BOX_ITEM_PARTY_INPUT_CLOSE;
         }
-        if (res == BOX2_ITEM_PARTY_INPUT_BACK) {
+        if (res == BOX_ITEM_PARTY_INPUT_BACK) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
-            return BOX2_ITEM_PARTY_INPUT_BACK;
+            return BOX_ITEM_PARTY_INPUT_BACK;
         }
-    } else if (res == BOX2_ITEM_PARTY_INPUT_BOXES || res == BOX2_ITEM_PARTY_INPUT_CLOSE ||
-               res == BOX2_ITEM_PARTY_INPUT_BACK) {
+    } else if (res == BOX_ITEM_PARTY_INPUT_BOXES || res == BOX_ITEM_PARTY_INPUT_CLOSE ||
+               res == BOX_ITEM_PARTY_INPUT_BACK) {
         CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
@@ -1264,8 +1263,8 @@ static void Cursor8_Move(void *data, int pos, int previousPosition) {
 static void Cursor8_Touch(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos == BOX2_ITEM_PARTY_INPUT_CLOSE || pos == BOX2_ITEM_PARTY_INPUT_BACK ||
-        pos == BOX2_ITEM_PARTY_INPUT_MENU_MODE || pos == BOX2_ITEM_PARTY_INPUT_SINGLE_MODE) {
+    if (pos == BOX_ITEM_PARTY_INPUT_CLOSE || pos == BOX_ITEM_PARTY_INPUT_BACK ||
+        pos == BOX_ITEM_PARTY_INPUT_MENU_MODE || pos == BOX_ITEM_PARTY_INPUT_SINGLE_MODE) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
@@ -1305,7 +1304,7 @@ static void Cursor11_Touch(void *data, int pos, int previousPosition) {
 static void Cursor12_Move(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos >= BOX2_BOX_JUMP_INPUT_BOX_ROW_FIRST && pos <= BOX2_BOX_JUMP_INPUT_BOX_ROW_LAST) {
+    if (pos >= BOX_BOX_JUMP_INPUT_BOX_ROW_FIRST && pos <= BOX_BOX_JUMP_INPUT_BOX_ROW_LAST) {
         Box2Obj_ShowBoxNameFrame(syswk, pos - 1, TRUE);
     } else {
         Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
@@ -1318,8 +1317,8 @@ static void Cursor12_Move(void *data, int pos, int previousPosition) {
 static void Cursor12_Touch(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos == BOX2_BOX_JUMP_INPUT_SCROLL_UP || pos == BOX2_BOX_JUMP_INPUT_SCROLL_DOWN ||
-        pos == BOX2_BOX_JUMP_INPUT_BACK) {
+    if (pos == BOX_BOX_JUMP_INPUT_SCROLL_UP || pos == BOX_BOX_JUMP_INPUT_SCROLL_DOWN ||
+        pos == BOX_BOX_JUMP_INPUT_BACK) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
@@ -1333,26 +1332,26 @@ u32 Box2Ui_UpdateCursor13(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
-        if (res >= BOX2_BATTLE_BOX_TRAY_INPUT_MOVE && res <= BOX2_BATTLE_BOX_TRAY_INPUT_CANCEL) {
+        if (res >= BOX_BATTLE_BOX_TRAY_INPUT_MOVE && res <= BOX_BATTLE_BOX_TRAY_INPUT_CANCEL) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
             GCTX_HIDSetUsingTouch(FALSE);
-            return BOX2_BATTLE_BOX_TRAY_INPUT_CLOSE;
+            return BOX_BATTLE_BOX_TRAY_INPUT_CLOSE;
         }
-        if (res == BOX2_BATTLE_BOX_TRAY_INPUT_CLOSE) {
+        if (res == BOX_BATTLE_BOX_TRAY_INPUT_CLOSE) {
             GCTX_HIDSetUsingTouch(TRUE);
-            return BOX2_BATTLE_BOX_TRAY_INPUT_CLOSE;
+            return BOX_BATTLE_BOX_TRAY_INPUT_CLOSE;
         }
-        if (res == BOX2_BATTLE_BOX_TRAY_INPUT_BACK) {
+        if (res == BOX_BATTLE_BOX_TRAY_INPUT_BACK) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
-            return BOX2_BATTLE_BOX_TRAY_INPUT_BACK;
+            return BOX_BATTLE_BOX_TRAY_INPUT_BACK;
         }
-    } else if (res == BOX2_BATTLE_BOX_TRAY_INPUT_TITLE || res == BOX2_BATTLE_BOX_TRAY_INPUT_PARTY ||
-               res == BOX2_BATTLE_BOX_TRAY_INPUT_CLOSE || res == BOX2_BATTLE_BOX_TRAY_INPUT_BACK ||
-               res == BOX2_BATTLE_BOX_TRAY_INPUT_SEARCH) {
+    } else if (res == BOX_BATTLE_BOX_TRAY_INPUT_TITLE || res == BOX_BATTLE_BOX_TRAY_INPUT_PARTY ||
+               res == BOX_BATTLE_BOX_TRAY_INPUT_CLOSE || res == BOX_BATTLE_BOX_TRAY_INPUT_BACK ||
+               res == BOX_BATTLE_BOX_TRAY_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
@@ -1360,11 +1359,11 @@ u32 Box2Ui_UpdateCursor13(Box2SystemWork *syswk) {
     if (res == CURSORMOVE_NONE) {
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_L) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_BATTLE_BOX_TRAY_INPUT_SCROLL_LEFT;
+            return BOX_BATTLE_BOX_TRAY_INPUT_SCROLL_LEFT;
         }
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_R) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_BATTLE_BOX_TRAY_INPUT_SCROLL_RIGHT;
+            return BOX_BATTLE_BOX_TRAY_INPUT_SCROLL_RIGHT;
         }
     }
     return res;
@@ -1381,13 +1380,13 @@ static void Cursor13_Move(void *data, int pos, int previousPosition) {
 static void Cursor13_Touch(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos == BOX2_BATTLE_BOX_TRAY_INPUT_CLOSE || pos == BOX2_BATTLE_BOX_TRAY_INPUT_BACK ||
-        pos == BOX2_BATTLE_BOX_TRAY_INPUT_MENU_MODE || pos == BOX2_BATTLE_BOX_TRAY_INPUT_SINGLE_MODE ||
-        pos == BOX2_BATTLE_BOX_TRAY_INPUT_RANGE_MODE || pos == BOX2_BATTLE_BOX_TRAY_INPUT_SEARCH) {
+    if (pos == BOX_BATTLE_BOX_TRAY_INPUT_CLOSE || pos == BOX_BATTLE_BOX_TRAY_INPUT_BACK ||
+        pos == BOX_BATTLE_BOX_TRAY_INPUT_MENU_MODE || pos == BOX_BATTLE_BOX_TRAY_INPUT_SINGLE_MODE ||
+        pos == BOX_BATTLE_BOX_TRAY_INPUT_RANGE_MODE || pos == BOX_BATTLE_BOX_TRAY_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
-    } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX2_BATTLE_BOX_TRAY_INPUT_MOVE &&
-               pos <= BOX2_BATTLE_BOX_TRAY_INPUT_CANCEL) {
+    } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX_BATTLE_BOX_TRAY_INPUT_MOVE &&
+               pos <= BOX_BATTLE_BOX_TRAY_INPUT_CANCEL) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
@@ -1401,25 +1400,25 @@ u32 Box2Ui_UpdateCursor14(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
-        if (res >= BOX2_BATTLE_BOX_PARTY_INPUT_MOVE && res <= BOX2_BATTLE_BOX_PARTY_INPUT_CANCEL) {
+        if (res >= BOX_BATTLE_BOX_PARTY_INPUT_MOVE && res <= BOX_BATTLE_BOX_PARTY_INPUT_CANCEL) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
             GCTX_HIDSetUsingTouch(FALSE);
-            return BOX2_BATTLE_BOX_PARTY_INPUT_CLOSE;
+            return BOX_BATTLE_BOX_PARTY_INPUT_CLOSE;
         }
-        if (res == BOX2_BATTLE_BOX_PARTY_INPUT_CLOSE) {
+        if (res == BOX_BATTLE_BOX_PARTY_INPUT_CLOSE) {
             GCTX_HIDSetUsingTouch(TRUE);
-            return BOX2_BATTLE_BOX_PARTY_INPUT_CLOSE;
+            return BOX_BATTLE_BOX_PARTY_INPUT_CLOSE;
         }
-        if (res == BOX2_BATTLE_BOX_PARTY_INPUT_BACK) {
+        if (res == BOX_BATTLE_BOX_PARTY_INPUT_BACK) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
-            return BOX2_BATTLE_BOX_PARTY_INPUT_BACK;
+            return BOX_BATTLE_BOX_PARTY_INPUT_BACK;
         }
-    } else if (res == BOX2_BATTLE_BOX_PARTY_INPUT_BOXES || res == BOX2_BATTLE_BOX_PARTY_INPUT_CLOSE ||
-               res == BOX2_BATTLE_BOX_PARTY_INPUT_BACK || res == BOX2_BATTLE_BOX_PARTY_INPUT_SEARCH) {
+    } else if (res == BOX_BATTLE_BOX_PARTY_INPUT_BOXES || res == BOX_BATTLE_BOX_PARTY_INPUT_CLOSE ||
+               res == BOX_BATTLE_BOX_PARTY_INPUT_BACK || res == BOX_BATTLE_BOX_PARTY_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
@@ -1438,13 +1437,13 @@ static void Cursor14_Move(void *data, int pos, int previousPosition) {
 static void Cursor14_Touch(void *data, int pos, int previousPosition) {
     Box2SystemWork *syswk = data;
 
-    if (pos == BOX2_BATTLE_BOX_PARTY_INPUT_CLOSE || pos == BOX2_BATTLE_BOX_PARTY_INPUT_BACK ||
-        pos == BOX2_BATTLE_BOX_PARTY_INPUT_MENU_MODE || pos == BOX2_BATTLE_BOX_PARTY_INPUT_SINGLE_MODE ||
-        pos == BOX2_BATTLE_BOX_PARTY_INPUT_RANGE_MODE || pos == BOX2_BATTLE_BOX_PARTY_INPUT_SEARCH) {
+    if (pos == BOX_BATTLE_BOX_PARTY_INPUT_CLOSE || pos == BOX_BATTLE_BOX_PARTY_INPUT_BACK ||
+        pos == BOX_BATTLE_BOX_PARTY_INPUT_MENU_MODE || pos == BOX_BATTLE_BOX_PARTY_INPUT_SINGLE_MODE ||
+        pos == BOX_BATTLE_BOX_PARTY_INPUT_RANGE_MODE || pos == BOX_BATTLE_BOX_PARTY_INPUT_SEARCH) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
-    } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE &&
-               pos >= BOX2_BATTLE_BOX_PARTY_INPUT_MOVE && pos <= BOX2_BATTLE_BOX_PARTY_INPUT_CANCEL) {
+    } else if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE && pos >= BOX_BATTLE_BOX_PARTY_INPUT_MOVE &&
+               pos <= BOX_BATTLE_BOX_PARTY_INPUT_CANCEL) {
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->app->oldCurPosition);
         pos = syswk->app->oldCurPosition;
     } else {
@@ -1458,16 +1457,16 @@ u32 Box2Ui_UpdateCursor15(Box2SystemWork *syswk) {
     u32 res = CursorMove_Update(syswk->app->cursorMove);
 
     if (Box2Frame_IsMenuOnScreen(syswk->app->bgWindowFrame) == FALSE) {
-        if (res >= BOX2_DREAM_WORLD_INPUT_TUCK_IN && res <= BOX2_DREAM_WORLD_INPUT_CANCEL) {
+        if (res >= BOX_DREAM_WORLD_INPUT_TUCK_IN && res <= BOX_DREAM_WORLD_INPUT_CANCEL) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
             MoveCursorTo(syswk, prev);
             return CURSORMOVE_NONE;
         }
-        if (res == BOX2_DREAM_WORLD_INPUT_BACK) {
+        if (res == BOX_DREAM_WORLD_INPUT_BACK) {
             CursorMove_SetPosition(syswk->app->cursorMove, prev);
-            return BOX2_DREAM_WORLD_INPUT_BACK;
+            return BOX_DREAM_WORLD_INPUT_BACK;
         }
-    } else if (res == BOX2_DREAM_WORLD_INPUT_TITLE || res == BOX2_DREAM_WORLD_INPUT_BACK) {
+    } else if (res == BOX_DREAM_WORLD_INPUT_TITLE || res == BOX_DREAM_WORLD_INPUT_BACK) {
         CursorMove_SetPosition(syswk->app->cursorMove, prev);
         MoveCursorTo(syswk, prev);
         return CURSORMOVE_NONE;
@@ -1475,11 +1474,11 @@ u32 Box2Ui_UpdateCursor15(Box2SystemWork *syswk) {
     if (res == CURSORMOVE_NONE) {
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_L) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_DREAM_WORLD_INPUT_SCROLL_LEFT;
+            return BOX_DREAM_WORLD_INPUT_SCROLL_LEFT;
         }
         if (GCTX_HIDGetTypedKeys() & PAD_BUTTON_R) {
             Box2Main_ShowCursor(syswk);
-            return BOX2_DREAM_WORLD_INPUT_SCROLL_RIGHT;
+            return BOX_DREAM_WORLD_INPUT_SCROLL_RIGHT;
         }
     }
     return res;
@@ -1493,7 +1492,7 @@ static void Cursor15_Move(void *data, int pos, int previousPosition) {
 }
 
 static void Cursor15_Touch(void *data, int pos, int previousPosition) {
-    if (pos != BOX2_DREAM_WORLD_INPUT_BACK) {
+    if (pos != BOX_DREAM_WORLD_INPUT_BACK) {
         MoveCursorTo(data, pos);
     }
 }
@@ -1506,7 +1505,7 @@ void Box2Ui_StartCursorMove(Box2AppWork *app, u32 pos, u32 curPos) {
 }
 
 static void StartCursorMoveWork(Box2AppWork *app, u8 fromX, u8 fromY, u8 toX, u8 toY) {
-    Box2CursorMoveWork *mv = GFL_HeapAllocate(HEAPID_BOX2_APP, sizeof(Box2CursorMoveWork), FALSE, "box2_ui.c", 2600);
+    Box2CursorMoveWork *mv = GFL_HeapAllocate(HEAPID_BOX_APP, sizeof(Box2CursorMoveWork), FALSE, "box2_ui.c", 2600);
 
     mv->cnt = 4;
     mv->px = fromX;
@@ -1573,15 +1572,15 @@ static u32 FindRectAt(const CursorMoveData *data, u32 count, u32 x, u32 y) {
 }
 
 u32 Box2Ui_GetTrayPokemonTrigger(void) {
-    return FindTriggeredRect(sTrayCursorData[0], BOX2_TRAY_POKEMON_MAX);
+    return FindTriggeredRect(sTrayCursorData[0], BOX_TRAY_POKEMON_MAX);
 }
 
 u32 Box2Ui_GetTrayPokemonHeld(void) {
-    return FindHeldRect(sTrayCursorData[0], BOX2_TRAY_POKEMON_MAX);
+    return FindHeldRect(sTrayCursorData[0], BOX_TRAY_POKEMON_MAX);
 }
 
 u32 Box2Ui_GetTrayPokemonAt(u32 x, u32 y) {
-    return FindRectAt(sTrayCursorData[0], BOX2_TRAY_POKEMON_MAX, x, y);
+    return FindRectAt(sTrayCursorData[0], BOX_TRAY_POKEMON_MAX, x, y);
 }
 
 u32 Box2Ui_GetLeftPartyPokemonTrigger(void) {
@@ -1633,9 +1632,9 @@ u32 Box2Ui_GetBoxListPositionAt(u32 x, u32 y) {
     u32 res = FindRectAt(&sTrayCursorData[1][34], 4, x, y);
 
     if (res != CURSORMOVE_NONE) {
-        return res + BOX2_BOXLIST_POSITION;
+        return res + BOX_BOXLIST_POSITION;
     }
-    return BOX2_GET_NONE;
+    return BOX_GET_NONE;
 }
 
 BOOL Box2Ui_IsPartyLeftHeld(void) {

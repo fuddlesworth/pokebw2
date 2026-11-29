@@ -377,7 +377,7 @@ static void WifiLogin_StateOpenConfirmError(WifiLoginWork *data) {
 
 // Stops at a network error and tells the player, returning whether there was one
 static BOOL WifiLogin_CheckNetError(WifiLoginWork *data) {
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         switch (NetState_GetErrorInfo()->errorType) {
         case DWC_ETYPE_LIGHT:
         case DWC_ETYPE_SHOW_ERROR:
@@ -388,19 +388,19 @@ static BOOL WifiLogin_CheckNetError(WifiLoginWork *data) {
             WifiLoginMessage_ClearNotice(data->msg);
             WifiLoginMessage_ClearTitle(data->msg);
             WifiLoginMessage_ClearWindow(data->msg);
-            GFL_NetErrShowScreen();
+            GFL_NetErrorShowScreen();
             WifiLoginDisplay_ResetBlend(data->disp);
             if (GFL_NetIsInitialized()) {
-                GFL_NetErrShutdown();
+                GFL_NetErrorShutdown();
             }
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_DisconnectedFromNintendoWi);
             WifiLogin_SetState(data, WifiLogin_StateOpenConfirmError);
             return TRUE;
         case DWC_ETYPE_FATAL:
-            GFL_NetErrAbort();
+            GFL_NetErrorAbort();
             break;
         }
     }
@@ -599,10 +599,10 @@ static void WifiLogin_StateRunCallback(WifiLoginWork *data) {
             WifiLoginMessage_ClearTitle(data->msg);
             WifiLoginMessage_ClearWindow(data->msg);
             if (GFL_NetIsInitialized()) {
-                GFL_NetErrShutdown();
+                GFL_NetErrorShutdown();
             }
             NetState_ClearWifiError();
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             NetState_ClearError();
             WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_DisconnectedFromNintendoWi);
             WifiLogin_SetState(data, WifiLogin_StateOpenConfirmError);
@@ -670,8 +670,8 @@ static BOOL WifiLoginProc_Init(GameProc *proc, u32 *state, void *param, void *da
     if (GFL_NetIsInitialized()) {
         NetState_ClearWifiError();
         NetState_ClearError();
-        GFL_NetErrShutdown();
-        GFL_NetErrClear();
+        GFL_NetErrorShutdown();
+        GFL_NetErrorClear();
     }
     WifiLogin_SetState(work, WifiLogin_StateCheckStart);
     if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {

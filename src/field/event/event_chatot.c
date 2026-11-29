@@ -282,12 +282,12 @@ void EventChatotRecord_SetupWindow(ChatotEventWork *work) {
     GFL_BitmapFill(bitmap, 17);
     BmpWindow_FlushChar(work->window);
     BmpWindow_FlushMap(work->window);
-    BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_VBLANK, 1, 0);
+    BmpWindow_DrawFrame(work->window, WINDOW_FRAME_TRANSFER_VBLANK, 1, 0);
     EventChatotRecord_CreatePokemonIcon(work);
 }
 
 void EventChatotRecord_Cleanup(ChatotEventWork *work) {
     EventChatotRecord_DeletePokemonIcon(work);
-    BmpWindow_ClearFrame(work->window, WINFRAME_TRANSFER_VBLANK);
+    BmpWindow_ClearFrame(work->window, WINDOW_FRAME_TRANSFER_VBLANK);
     BmpWindow_Free(work->window);
 }

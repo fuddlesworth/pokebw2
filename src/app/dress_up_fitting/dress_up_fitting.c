@@ -496,7 +496,7 @@ u32 DressUpFitting_Main(DressUpFittingWork *work) {
             } else {
                 DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_CanPullOutProps, NULL);
             }
-            BmpWindow_DrawFrame(work->bmpWindow, WINFRAME_TRANSFER_VBLANK, 0x80, 12);
+            BmpWindow_DrawFrame(work->bmpWindow, WINDOW_FRAME_TRANSFER_VBLANK, 0x80, 12);
         }
     } else if (work->messagePhase == TRUE) {
         DressUpFitting_Trace(work, 2);
@@ -548,7 +548,7 @@ u32 DressUpFitting_Main(DressUpFittingWork *work) {
     if (work->param->comm != NULL && work->state != DRESS_UP_FITTING_STATE_START &&
         work->state != DRESS_UP_FITTING_STATE_FADE_IN && work->state != DRESS_UP_FITTING_STATE_FADE_OUT) {
         DressUpFitting_Trace(work, 0x20);
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             DressUpFitting_Trace(work, 0x22);
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 18, 1, work->heapId);
             GFL_SoundBGMFadeOut(60);

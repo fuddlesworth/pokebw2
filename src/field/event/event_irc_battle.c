@@ -276,11 +276,11 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x6e, 12)) {
             (*state)++;
         }
-        if (GFL_NetErrCheck()) {
-            if (GFL_NetErrShutdown() == TRUE) {
-                GFL_NetErrShowScreen();
+        if (GFL_NetErrorCheck()) {
+            if (GFL_NetErrorShutdown() == TRUE) {
+                GFL_NetErrorShowScreen();
             } else {
-                GFL_NetErrAbort();
+                GFL_NetErrorAbort();
             }
             GFL_OvlUnload(OVERLAY_BATTLE_MAIN);
             *state = IRC_STEP_WAIT_NET_EXIT;
@@ -333,13 +333,13 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         (*state)++;
         break;
     case IRC_STEP_WAIT_SETUP_BATTLE:
-        if (GFL_NetErrCheck()) {
+        if (GFL_NetErrorCheck()) {
             BattleSetup_Free(work->battleSetup);
             work->battleSetup = NULL;
-            if (GFL_NetErrShutdown() == TRUE) {
-                GFL_NetErrShowScreen();
+            if (GFL_NetErrorShutdown() == TRUE) {
+                GFL_NetErrorShowScreen();
             } else {
-                GFL_NetErrAbort();
+                GFL_NetErrorAbort();
             }
             GFL_OvlUnload(OVERLAY_BATTLE_MAIN);
             *state = IRC_STEP_WAIT_NET_EXIT;
@@ -359,7 +359,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         GFL_OvlUnload(OVERLAY_BATTLE_MAIN);
         args.setup = work->battleSetup;
         args.players = &work->players;
-        args.markNetErrShown = TRUE;
+        args.markNetErrorShown = TRUE;
         GameEvent_ChainNext(event, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_BATTLE, eventMakeFunction, &args));
         (*state)++;
         break;
@@ -413,13 +413,13 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         *state = IRC_STEP_TRADE;
         break;
     case IRC_STEP_END_SYNC:
-        if (GFL_NetIsInitialized() && !GFL_NetErrCheck()) {
+        if (GFL_NetIsInitialized() && !GFL_NetErrorCheck()) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xdc, 12);
         }
         (*state)++;
         break;
     case IRC_STEP_WAIT_END_SYNC:
-        if (GFL_NetIsInitialized() && !GFL_NetErrCheck()) {
+        if (GFL_NetIsInitialized() && !GFL_NetErrorCheck()) {
             if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xdc, 12)) {
                 work->counter = 0;
                 (*state)++;
@@ -441,7 +441,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         break;
     case IRC_STEP_WAIT_NET_EXIT:
         if (!GFL_NetIsInitialized()) {
-            GFL_NetErrClear();
+            GFL_NetErrorClear();
             *state = IRC_STEP_OPEN_FIELD;
         }
         break;

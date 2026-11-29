@@ -275,7 +275,7 @@ BmpMenu *ShopUI_CreateConfirmDialog(const ConfirmDialogSetup *setup, u16 frameCh
         }
     }
     BmpWindow_FlushMap(header.printWindow->window);
-    BmpWindow_DrawFrame(header.printWindow->window, WINFRAME_TRANSFER_NOW, frameChar, framePalette);
+    BmpWindow_DrawFrame(header.printWindow->window, WINDOW_FRAME_TRANSFER_NOW, frameChar, framePalette);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(header.printWindow->window));
     BmpWindow_FlushChar(header.printWindow->window);
     return menu;
@@ -317,7 +317,7 @@ void ConfirmDialog_Free(BmpMenu *menu) {
     PrintQueue_Clear(menu->header.queue);
     PrintQueue_Free(menu->header.queue);
     GFL_HeapFree(menu->header.printWindow);
-    BmpWindow_ClearFrame(window, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(window, WINDOW_FRAME_TRANSFER_NOW);
     GFL_FontFree(menu->header.font);
     ListMenuCore_FreeOptionList(menu->header.options);
     BmpWindow_Free(window);

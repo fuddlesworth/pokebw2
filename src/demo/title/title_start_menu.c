@@ -1829,7 +1829,7 @@ static void StartMenu_Print(StartMenuWork *work, u32 messageId) {
 
     GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->stringBuffer);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_MESSAGE].window), 15);
-    BmpWindow_DrawFrame(work->windows[WINDOW_MESSAGE].window, WINFRAME_TRANSFER_NONE, 1, 14);
+    BmpWindow_DrawFrame(work->windows[WINDOW_MESSAGE].window, WINDOW_FRAME_TRANSFER_NONE, 1, 14);
     work->printStream = PrintStream_Create(work->windows[WINDOW_MESSAGE].window, 0, 0, work->stringBuffer, work->font,
                                            TextSpeed_GetCurrentWait(), work->tcbManager, 10, HEAPID_STARTMENU, 15);
     work->continued = FALSE;
@@ -1838,7 +1838,7 @@ static void StartMenu_Print(StartMenuWork *work, u32 messageId) {
 }
 
 static void StartMenu_ClearMessage(StartMenuWork *work) {
-    BmpWindow_ClearFrame(work->windows[WINDOW_MESSAGE].window, WINFRAME_TRANSFER_VBLANK);
+    BmpWindow_ClearFrame(work->windows[WINDOW_MESSAGE].window, WINDOW_FRAME_TRANSFER_VBLANK);
 }
 
 // Returns FALSE once the message has been printed and read, or when there is none

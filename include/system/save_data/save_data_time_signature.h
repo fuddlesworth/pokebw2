@@ -4,7 +4,7 @@
 #include "types.h"
 #include "struct_decls.h"
 
-#define TIMESIG_BADGE_COUNT 8
+#define TIME_SIGNATURE_BADGE_COUNT 8
 
 // The year, month and day a badge was obtained on
 typedef struct {
@@ -24,7 +24,7 @@ struct TimeSigSave {
     u16 personality;
     u8 unionViewChanged;
     u8 signBlinks;
-    TimeSigBadgeDate badgeDates[TIMESIG_BADGE_COUNT];
+    TimeSigBadgeDate badgeDates[TIME_SIGNATURE_BADGE_COUNT];
     union {
         s64 seconds;
         struct {
@@ -34,7 +34,7 @@ struct TimeSigSave {
     };
     // Never accessed: the block is cleared and saved whole. Aletheia's block keeps these 12 bytes reserved
     u8 padding62C[0xc];
-    u16 badgePolish[TIMESIG_BADGE_COUNT];
+    u16 badgePolish[TIME_SIGNATURE_BADGE_COUNT];
     // Never accessed: aletheia's block has 16 badge timers here, and B2W2 uses the first eight as badgePolish
     u8 padding648[0x10];
 };

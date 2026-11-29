@@ -529,7 +529,7 @@ WorldTrade_NumberFontDelete kind:function(thumb,size=0x24) addr:0x021e1918
 WorldTrade_NumberFontMain kind:function(thumb,size=0x58) addr:0x021e193c
 WorldTrade_NumberFontPrintNumber kind:function(thumb,size=0xd4) addr:0x021e1994
 WorldTrade_NumberFontPrintSlash kind:function(thumb,size=0x90) addr:0x021e1a68
-WORLDTRADE_PROC_FUNCTIONS kind:data(any) addr:0x021e1af8 ambiguous
+WORLD_TRADE_PROC_FUNCTIONS kind:data(any) addr:0x021e1af8 ambiguous
 data_ov214_021e1ac4 kind:data(any) addr:0x021e1b04
 data_ov214_021e1ad4 kind:data(any) addr:0x021e1b14
 sCellActorSystemSetup kind:data(any) addr:0x021e1b2c

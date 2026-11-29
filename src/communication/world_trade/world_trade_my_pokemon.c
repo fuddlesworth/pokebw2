@@ -53,7 +53,7 @@ enum {
 };
 
 // How many windows of information the screen has
-#define MY_POKEMON_INFOWIN_NUMBER 14
+#define MY_POKEMON_INFO_WINDOW_NUMBER 14
 
 typedef struct {
     int x;
@@ -98,7 +98,7 @@ static int (*sMyPokemonSubSequenceTable[])(WorldTradeWork *work) = {
 };
 
 int WorldTrade_MyPokemon_Init(WorldTradeWork *work, int seq) {
-    PartyPkm *pkm = WorldTradeData_GetPkmPtr(work->param->worldtrade_data);
+    PartyPkm *pkm = WorldTradeData_GetPkmPtr(work->param->worldTrade_data);
 
     MyPokemon_InitWork(work);
     MyPokemon_BgInit();
@@ -119,7 +119,7 @@ int WorldTrade_MyPokemon_Init(WorldTradeWork *work, int seq) {
         &work->print);
     WorldTrade_TransPokemonGraphic(pkm);
 
-    GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
+    GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLD_TRADE);
     work->subprocessSequence = MY_POKEMON_SEQUENCE_START;
     work->subLcdBgKeep = 0;
     return WT_SEQUENCE_FADEIN;
@@ -208,8 +208,8 @@ static void MyPokemon_BgInit(void) {
         GFL_BGSystemClearScript(3);
         GFL_BGSystemSetBGEnabled(3, TRUE);
     }
-    GFL_BGSystemClearCharCore(2, 32, 0, HEAPID_WORLDTRADE);
-    GFL_BGSystemClearCharCore(3, 32, 0, HEAPID_WORLDTRADE);
+    GFL_BGSystemClearCharCore(2, 32, 0, HEAPID_WORLD_TRADE);
+    GFL_BGSystemClearCharCore(3, 32, 0, HEAPID_WORLD_TRADE);
 }
 
 static void MyPokemon_BgExit(void) {
@@ -220,15 +220,15 @@ static void MyPokemon_BgExit(void) {
 }
 
 static void MyPokemon_BgGraphicSet(WorldTradeWork *work) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLD_TRADE);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0, 0x60, HEAPID_WORLDTRADE);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLDTRADE);
-    LoadSystemMessageBox(2, 1, 14, 0, HEAPID_WORLDTRADE);
-    LoadSystemMessageBox(2, 31, 11, 0, HEAPID_WORLDTRADE);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 16, 1, 0, 0, TRUE, HEAPID_WORLDTRADE);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 22, 1, 0, 0x600, TRUE, HEAPID_WORLDTRADE);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x20, 0x20, HEAPID_WORLDTRADE);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0, 0x60, HEAPID_WORLD_TRADE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLD_TRADE);
+    LoadSystemMessageBox(2, 1, 14, 0, HEAPID_WORLD_TRADE);
+    LoadSystemMessageBox(2, 31, 11, 0, HEAPID_WORLD_TRADE);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 16, 1, 0, 0, TRUE, HEAPID_WORLD_TRADE);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 22, 1, 0, 0x600, TRUE, HEAPID_WORLD_TRADE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x20, 0x20, HEAPID_WORLD_TRADE);
     WorldTrade_SubLcdWindowGraphicSet(work);
     GFL_ArcToolFree(arc);
 }
@@ -243,12 +243,12 @@ static void MyPokemon_SetCellActor(WorldTradeWork *work) {
         work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
-        HEAPID_WORLDTRADE);
+        HEAPID_WORLD_TRADE);
     CellActor_SetAutoAnim(work->pokemonActor, TRUE);
     CellActor_SetSequence(work->pokemonActor, 36);
     CellActor_SetBgPriority(work->pokemonActor, 1);
     CellActor_SetVisible(work->pokemonActor, TRUE);
-    GFL_NetSetIconScreen(FALSE, HEAPID_WORLDTRADE);
+    GFL_NetSetIconScreen(FALSE, HEAPID_WORLD_TRADE);
 }
 
 static void MyPokemon_DelCellActor(WorldTradeWork *work) {
@@ -256,7 +256,7 @@ static void MyPokemon_DelCellActor(WorldTradeWork *work) {
 }
 
 // The windows of the Pokémon's information
-static const MyPokemonWindowPosition sMyPokemonInfoWindowPosition[MY_POKEMON_INFOWIN_NUMBER] = {
+static const MyPokemonWindowPosition sMyPokemonInfoWindowPosition[MY_POKEMON_INFO_WINDOW_NUMBER] = {
     { 2, 1, 12, 2 },  { 7, 4, 9, 2 },    { 11, 1, 4, 2 },  { 14, 1, 4, 2 },  { 1, 10, 6, 2 },
     { 7, 10, 13, 2 }, { 1, 4, 6, 2 },    { 1, 13, 10, 2 }, { 12, 13, 8, 2 }, { 1, 16, 12, 2 },
     { 2, 18, 10, 2 }, { 13, 18, 12, 2 }, { 1, 7, 5, 2 },   { 7, 7, 9, 2 },
@@ -279,7 +279,7 @@ static void MyPokemon_BmpWindowInit(WorldTradeWork *work) {
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 
-    for (i = 0; i < MY_POKEMON_INFOWIN_NUMBER; i++) {
+    for (i = 0; i < MY_POKEMON_INFO_WINDOW_NUMBER; i++) {
         work->infoWindow[i] =
             BmpWindow_CreateDynamic(3, sMyPokemonInfoWindowPosition[i].x, sMyPokemonInfoWindowPosition[i].y,
                                     sMyPokemonInfoWindowPosition[i].w, sMyPokemonInfoWindowPosition[i].h, 13, TRUE);
@@ -300,7 +300,7 @@ static void MyPokemon_BmpWindowDelete(WorldTradeWork *work) {
     BmpWindow_Free(work->explainWindow);
     BmpWindow_Free(work->messageWindow);
     BmpWindow_Free(work->menuWindow[0]);
-    for (i = 0; i < MY_POKEMON_INFOWIN_NUMBER; i++) {
+    for (i = 0; i < MY_POKEMON_INFO_WINDOW_NUMBER; i++) {
         BmpWindow_Free(work->infoWindow[i]);
     }
 }
@@ -308,10 +308,10 @@ static void MyPokemon_BmpWindowDelete(WorldTradeWork *work) {
 static void MyPokemon_InitWork(WorldTradeWork *work) {
     int i;
 
-    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
+    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLD_TRADE);
     work->titleString = GFL_MessageDataLoadStringBufferNew(work->messageManager, 0x2d);
     for (i = 0; i < 10; i++) {
-        work->infoString[i] = GFL_StringBufCreate(20, HEAPID_WORLDTRADE);
+        work->infoString[i] = GFL_StringBufCreate(20, HEAPID_WORLD_TRADE);
     }
 }
 
@@ -331,7 +331,7 @@ static int MyPokemon_SubSequenceStart(WorldTradeWork *work) {
 }
 
 static int MyPokemon_SubSequenceMain(WorldTradeWork *work) {
-    PartyPkm *pkm = WorldTradeData_GetPkmPtr(work->param->worldtrade_data);
+    PartyPkm *pkm = WorldTradeData_GetPkmPtr(work->param->worldTrade_data);
 
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) || GFL_HIDIsTouchPressed()) {
         MyPokemon_SubSequenceMessagePrint(work, 5, 1, 0, 0xf0f, pkm);
@@ -339,14 +339,14 @@ static int MyPokemon_SubSequenceMain(WorldTradeWork *work) {
         GFL_SoundSEPlay(0x54c);
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         work->subprocessSequence = MY_POKEMON_SEQUENCE_END;
-        WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
         GFL_SoundSEPlay(0x551);
     }
     return WT_SEQUENCE_MAIN;
 }
 
 static int MyPokemon_SubSequenceEnd(WorldTradeWork *work) {
-    GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
+    GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLD_TRADE);
     work->subprocessSequence = MY_POKEMON_SEQUENCE_START;
     return WT_SEQUENCE_FADEOUT;
 }
@@ -366,7 +366,7 @@ static int MyPokemon_SubSequenceYesNoSelect(WorldTradeWork *work) {
         WorldTrade_TouchWindowYesNoDel(work);
         work->subprocessSequence = MY_POKEMON_SEQUENCE_END;
         work->subOutFlag = 1;
-        WorldTrade_SubProcessChange(work, WORLDTRADE_UPLOAD, WT_MODE_DOWNLOAD);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_UPLOAD, WT_MODE_DOWNLOAD);
         MyPokemon_WantPokemonPrintReWrite(work);
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(work);
@@ -378,11 +378,11 @@ static int MyPokemon_SubSequenceYesNoSelect(WorldTradeWork *work) {
 }
 
 static int MyPokemon_SubSequenceSelectList(WorldTradeWork *work) {
-    work->menuList = ListMenuCore_CreateOptionList(2, HEAPID_WORLDTRADE);
+    work->menuList = ListMenuCore_CreateOptionList(2, HEAPID_WORLD_TRADE);
     ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x3d, MY_POKEMON_MENU_TAKE_BACK,
-                                     HEAPID_WORLDTRADE);
+                                     HEAPID_WORLD_TRADE);
     ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x3e, MY_POKEMON_MENU_QUIT,
-                                     HEAPID_WORLDTRADE);
+                                     HEAPID_WORLD_TRADE);
     WorldTrade_SelectBoxInit(work, 2, 2, 20);
     WorldTrade_SetPassiveKeepBG2(TRUE);
     work->subprocessSequence = MY_POKEMON_SEQUENCE_SELECT_WAIT;
@@ -396,7 +396,7 @@ static int MyPokemon_SubSequenceSelectWait(WorldTradeWork *work) {
     if (ret == MY_POKEMON_MENU_TAKE_BACK) {
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
-        pkm = WorldTradeData_GetPkmPtr(work->param->worldtrade_data);
+        pkm = WorldTradeData_GetPkmPtr(work->param->worldTrade_data);
         // A Pokémon with mail goes to the party, which must have room
         if (WorldTrade_PokemonMailCheck(pkm) && PokemonParty_GetPkmCount(work->param->myparty) == PARTY_SIZE) {
             MyPokemon_SubSequenceMessagePrint(work, 0x2a, 1, 0, 0xf0f, pkm);
@@ -410,7 +410,7 @@ static int MyPokemon_SubSequenceSelectWait(WorldTradeWork *work) {
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
         work->subprocessSequence = MY_POKEMON_SEQUENCE_END;
-        WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_TITLE, 0);
         MyPokemon_WantPokemonPrintReWrite(work);
     }
     return WT_SEQUENCE_MAIN;
@@ -474,8 +474,8 @@ void WorldTrade_MyPokemonInfoPrint(MessageData *messageManager, MessageData *mon
     StringBuf *levelbuf;
     StringBuf *itemLabel;
     StringBuf *nameLabel;
-    StringBuf *namebuf = GFL_StringBufCreate(26, HEAPID_WORLDTRADE);
-    StringBuf *itembuf = GFL_StringBufCreate(38, HEAPID_WORLDTRADE);
+    StringBuf *namebuf = GFL_StringBufCreate(26, HEAPID_WORLD_TRADE);
+    StringBuf *itembuf = GFL_StringBufCreate(38, HEAPID_WORLD_TRADE);
     int sex;
     int level;
     int itemNumber;
@@ -494,9 +494,9 @@ void WorldTrade_MyPokemonInfoPrint(MessageData *messageManager, MessageData *mon
     sexbuf = GFL_MessageDataLoadStringBufferNew(messageManager, WorldTrade_SexStringTable[sex]);
     levelLabel = GFL_MessageDataLoadStringBufferNew(messageManager, 0x70);
     WordSetNumber(wordSet, 3, level, 3, 0, TRUE);
-    levelbuf = WorldTrade_ExpandMessage(wordSet, messageManager, 0x71, HEAPID_WORLDTRADE);
+    levelbuf = WorldTrade_ExpandMessage(wordSet, messageManager, 0x71, HEAPID_WORLD_TRADE);
     stringBuffer = GFL_MessageDataLoadStringBufferNew(monsNameManager, monsno);
-    setItemNameToStringBuffer(itembuf, itemNumber, HEAPID_WORLDTRADE);
+    setItemNameToStringBuffer(itembuf, itemNumber, HEAPID_WORLD_TRADE);
     nameLabel = GFL_MessageDataLoadStringBufferNew(messageManager, 0x41);
 
     for (i = 0; i < 6; i++) {
@@ -531,8 +531,8 @@ void WorldTrade_PokemonInfoPrint2(MessageData *messageManager, BmpWindow **win, 
     StringBuf *oyaLabel;
     StringBuf *oyabuf;
 
-    ownerbuf = GFL_StringBufCreate(34, HEAPID_WORLDTRADE);
-    oyabuf = GFL_StringBufCreate(34, HEAPID_WORLDTRADE);
+    ownerbuf = GFL_StringBufCreate(34, HEAPID_WORLD_TRADE);
+    oyabuf = GFL_StringBufCreate(34, HEAPID_WORLD_TRADE);
     ownerLabel = GFL_MessageDataLoadStringBufferNew(messageManager, 0x37);
     GFL_StringBufLoadString(ownerbuf, name);
     oyaLabel = GFL_MessageDataLoadStringBufferNew(messageManager, 0xc2);
@@ -552,7 +552,7 @@ void WorldTrade_PokemonInfoPrint2(MessageData *messageManager, BmpWindow **win, 
 void WorldTrade_TransPokemonGraphic(PartyPkm *pkm) {
     NNSG2dCharacterData *charData;
     void *buf = LoadSingleCellSpindaGraphicsByBoxData(&charData, PokemonParty_GetBoxPkm(pkm),
-                                                      POKEMON_GRAPHIC_DIRECTION_FRONT, HEAPID_WORLDTRADE);
+                                                      POKEMON_GRAPHIC_DIRECTION_FRONT, HEAPID_WORLD_TRADE);
     u32 arcId;
     u32 palette;
 
@@ -564,7 +564,7 @@ void WorldTrade_TransPokemonGraphic(PartyPkm *pkm) {
     palette = GetPokemonPaletteDataNumber(
         arcId, PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL), PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL),
         PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL), PokemonParty_IsRare(pkm), 0, 0);
-    GFL_BGSystemLoadNCLRDefault(GetPokemonGraphicsARCID(), palette, 1, 0x1a0, 0x20, HEAPID_WORLDTRADE);
+    GFL_BGSystemLoadNCLRDefault(GetPokemonGraphicsARCID(), palette, 1, 0x1a0, 0x20, HEAPID_WORLD_TRADE);
 }
 
 static void MyPokemon_WantPokemonPrintReWrite(WorldTradeWork *work) {

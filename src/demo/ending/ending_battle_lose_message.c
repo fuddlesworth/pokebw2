@@ -121,7 +121,7 @@ static BOOL BattleLoseMessage_Main(GameProc *proc, u32 *state, void *param, void
         }
         break;
     case STATE_CLEANUP:
-        BmpWindow_ClearFrame(msg->window, WINFRAME_TRANSFER_NOW);
+        BmpWindow_ClearFrame(msg->window, WINDOW_FRAME_TRANSFER_NOW);
         BmpWindow_Free(msg->window);
         GFL_WordSetSystemFree(msg->wordSet);
         GFL_MessageDataFree(msg->messageData);

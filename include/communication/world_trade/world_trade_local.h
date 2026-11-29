@@ -83,16 +83,16 @@ enum {
 
 // The screens, each with an init, main and end function
 enum {
-    WORLDTRADE_ENTER,
-    WORLDTRADE_TITLE,
-    WORLDTRADE_MY_POKEMON,
-    WORLDTRADE_PARTNER,
-    WORLDTRADE_SEARCH,
-    WORLDTRADE_MYBOX,
-    WORLDTRADE_DEPOSIT,
-    WORLDTRADE_UPLOAD,
-    WORLDTRADE_STATUS,
-    WORLDTRADE_DEMO,
+    WORLD_TRADE_ENTER,
+    WORLD_TRADE_TITLE,
+    WORLD_TRADE_MY_POKEMON,
+    WORLD_TRADE_PARTNER,
+    WORLD_TRADE_SEARCH,
+    WORLD_TRADE_MYBOX,
+    WORLD_TRADE_DEPOSIT,
+    WORLD_TRADE_UPLOAD,
+    WORLD_TRADE_STATUS,
+    WORLD_TRADE_DEMO,
 };
 
 // The modes a screen is started with (WorldTrade_SubProcessChange's mode), one numbering that all the screens share:

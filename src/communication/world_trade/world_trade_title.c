@@ -124,16 +124,16 @@ int WorldTrade_Title_Init(WorldTradeWork *work, int seq) {
     if (work->openingFlag == 0) {
         // The first visit walks the player into the trade room
         Title_DemoBgSet(work);
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLD_TRADE);
         work->subprocessSequence = TITLE_SEQUENCE_OPENING;
         work->openingFlag = 1;
         WorldTrade_HeroDemo(work);
     } else {
         if (work->subOutFlag == 1 && GXS_GetMasterBrightness() != 0) {
             WorldTrade_SetPartnerExchangePosition(work);
-            GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
+            GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLD_TRADE);
         } else {
-            GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
+            GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLD_TRADE);
         }
         work->subprocessSequence = TITLE_SEQUENCE_START;
     }
@@ -152,7 +152,7 @@ int WorldTrade_Title_End(WorldTradeWork *work, int seq) {
     Title_BmpWindowDelete(work);
     Title_BgExit();
     // The search and box screens keep the trade room
-    if (work->subNextProcess == WORLDTRADE_SEARCH || work->subNextProcess == WORLDTRADE_MYBOX) {
+    if (work->subNextProcess == WORLD_TRADE_SEARCH || work->subNextProcess == WORLD_TRADE_MYBOX) {
         work->subLcdBgKeep = 1;
     }
     WorldTrade_SubLcdBgExit(work);
@@ -227,7 +227,7 @@ static void Title_BgInit(void) {
         GFL_BGSystemCreateBG(2, &setup, BGMODE_TEXT);
         GFL_BGSystemSetBGEnabled(2, TRUE);
     }
-    GFL_BGSystemClearCharCore(0, 32, 0, HEAPID_WORLDTRADE);
+    GFL_BGSystemClearCharCore(0, 32, 0, HEAPID_WORLD_TRADE);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
@@ -294,7 +294,7 @@ void WorldTrade_SubLcdBgInit(WorldTradeWork *work, int bg1YOffset, BOOL bg2NoCle
             setup.y = bg1YOffset;
             GFL_BGSystemCreateBG(5, &setup, BGMODE_TEXT);
         }
-        GFL_BGSystemClearCharCore(4, 32, 0, HEAPID_WORLDTRADE);
+        GFL_BGSystemClearCharCore(4, 32, 0, HEAPID_WORLD_TRADE);
         {
             BGSetup setup = {
                 0,
@@ -346,15 +346,15 @@ static void Title_DemoBgSet(WorldTradeWork *work) {
 }
 
 static void Title_BgGraphicSet(WorldTradeWork *work) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLD_TRADE);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 3, 0, 0, 0x60, HEAPID_WORLDTRADE);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLDTRADE);
-    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_WORLDTRADE);
-    LoadSystemMessageBox(0, 31, 11, 0, HEAPID_WORLDTRADE);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 13, 1, 0, 0, TRUE, HEAPID_WORLDTRADE);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 32, 1, 0, 0x600, TRUE, HEAPID_WORLDTRADE);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 2, 0, 0x600, TRUE, HEAPID_WORLDTRADE);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 3, 0, 0, 0x60, HEAPID_WORLD_TRADE);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, HEAPID_WORLD_TRADE);
+    LoadSystemMessageBox(0, 1, 14, 0, HEAPID_WORLD_TRADE);
+    LoadSystemMessageBox(0, 31, 11, 0, HEAPID_WORLD_TRADE);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 13, 1, 0, 0, TRUE, HEAPID_WORLD_TRADE);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 32, 1, 0, 0x600, TRUE, HEAPID_WORLD_TRADE);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 31, 2, 0, 0x600, TRUE, HEAPID_WORLD_TRADE);
     GFL_ArcToolFree(arc);
 }
 
@@ -377,7 +377,7 @@ static void Title_SetCellActor(WorldTradeWork *work) {
         work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
         work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
-        HEAPID_WORLDTRADE);
+        HEAPID_WORLD_TRADE);
     CellActor_SetAutoAnim(work->cursorActor, TRUE);
     CellActor_SetSequence(work->cursorActor, 0);
     // The cursor only shows while the keys are used
@@ -387,7 +387,7 @@ static void Title_SetCellActor(WorldTradeWork *work) {
         CellActor_SetSequence(work->cursorActor, 0);
         CellActor_SetVisible(work->cursorActor, TRUE);
     }
-    GFL_NetSetIconScreen(FALSE, HEAPID_WORLDTRADE);
+    GFL_NetSetIconScreen(FALSE, HEAPID_WORLD_TRADE);
 }
 
 static void Title_DelCellActor(WorldTradeWork *work) {
@@ -428,7 +428,7 @@ static void Title_BmpWindowDelete(WorldTradeWork *work) {
 }
 
 static void Title_InitWork(WorldTradeWork *work) {
-    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
+    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLD_TRADE);
     work->titleString = GFL_MessageDataLoadStringBufferNew(work->messageManager, 0x2d);
 }
 
@@ -443,8 +443,8 @@ static int Title_SubSequenceOpening(WorldTradeWork *work) {
         GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
         GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
         GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
-        WorldTrade_SubProcessChange(work, WORLDTRADE_UPLOAD, WT_MODE_SERVER_CHECK);
-        work->subReturnProcess = WORLDTRADE_TITLE;
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_UPLOAD, WT_MODE_SERVER_CHECK);
+        work->subReturnProcess = WORLD_TRADE_TITLE;
         work->subprocessSequence = TITLE_SEQUENCE_END;
     }
     return WT_SEQUENCE_MAIN;
@@ -456,7 +456,7 @@ static int Title_SubSequenceOpeningMessage(WorldTradeWork *work) {
 }
 
 static int Title_SubSequenceOpeningFade(WorldTradeWork *work) {
-    GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
+    GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLD_TRADE);
     work->subprocessSequence = TITLE_SEQUENCE_OPENING_FADE_WAIT;
     return WT_SEQUENCE_MAIN;
 }
@@ -498,12 +498,12 @@ static void Title_DecideFunction(WorldTradeWork *work, int decide) {
     switch (decide) {
     case TITLE_MENU_DEPOSIT:
         if (work->depositFlag == 0) {
-            WorldTrade_SubProcessChange(work, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+            WorldTrade_SubProcessChange(work, WORLD_TRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
             work->subprocessSequence = TITLE_SEQUENCE_END;
         } else if (work->serverWaitTime == 0) {
             // Checks the server, then waits a minute before it may again
-            WorldTrade_SubProcessChange(work, WORLDTRADE_UPLOAD, WT_MODE_SERVER_CHECK);
-            work->subReturnProcess = WORLDTRADE_MY_POKEMON;
+            WorldTrade_SubProcessChange(work, WORLD_TRADE_UPLOAD, WT_MODE_SERVER_CHECK);
+            work->subReturnProcess = WORLD_TRADE_MY_POKEMON;
             work->subprocessSequence = TITLE_SEQUENCE_END;
             work->serverWaitTime = 60 * 60;
         } else {
@@ -515,7 +515,7 @@ static void Title_DecideFunction(WorldTradeWork *work, int decide) {
         break;
     case TITLE_MENU_SEARCH:
         work->subLcdTouchOK = 0;
-        WorldTrade_SubProcessChange(work, WORLDTRADE_SEARCH, WT_MODE_SEARCH_FROM_TITLE);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_SEARCH, WT_MODE_SEARCH_FROM_TITLE);
         work->subprocessSequence = TITLE_SEQUENCE_END;
         break;
     case TITLE_MENU_EXIT:
@@ -603,10 +603,10 @@ static int Title_SubSequenceEndDemoWait(WorldTradeWork *work) {
 }
 
 static int Title_SubSequenceEnd(WorldTradeWork *work) {
-    if (work->subNextProcess == WORLDTRADE_ENTER) {
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
+    if (work->subNextProcess == WORLD_TRADE_ENTER) {
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLD_TRADE);
     } else {
-        GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
+        GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLD_TRADE);
     }
     work->subprocessSequence = TITLE_SEQUENCE_OPENING;
     return WT_SEQUENCE_FADEOUT;
@@ -634,7 +634,7 @@ static int Title_SubSequenceYesNoSelect(WorldTradeWork *work) {
         Title_ClearWindow(work->explainWindow);
         GFL_BGSystemSetBGEnabled(6, FALSE);
         CellActor_SetVisible(work->promptDsActor, FALSE);
-        WorldTrade_SubProcessChange(work, WORLDTRADE_ENTER, WT_MODE_LOGOUT);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_ENTER, WT_MODE_LOGOUT);
         work->subprocessSequence = TITLE_SEQUENCE_END_DEMO;
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(work);
@@ -720,23 +720,23 @@ static void Title_BmpWindowPrint(BmpWindow *win, MessageData *messageManager, in
 
 void WorldTrade_SubLcdBgGraphicSet(WorldTradeWork *work) {
     if (work->subLcdBgInit == 1 && work->subLcdBgKeep == 0) {
-        ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
+        ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLD_TRADE);
 
-        GFL_G2DIOLoadArcNCLR(arc, 4, 4, 0x160, 0x160, 0xa0, HEAPID_WORLDTRADE);
-        GFL_BGSystemLoadArcNCGRStatic(arc, 14, 5, 0, 0x1c00, FALSE, HEAPID_WORLDTRADE);
-        GFL_G2DIOLoadNSCRAsync(arc, 33, 5, 0, 0, 0, FALSE, HEAPID_WORLDTRADE);
+        GFL_G2DIOLoadArcNCLR(arc, 4, 4, 0x160, 0x160, 0xa0, HEAPID_WORLD_TRADE);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 14, 5, 0, 0x1c00, FALSE, HEAPID_WORLD_TRADE);
+        GFL_G2DIOLoadNSCRAsync(arc, 33, 5, 0, 0, 0, FALSE, HEAPID_WORLD_TRADE);
         GFL_ArcToolFree(arc);
-        GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x20, 0x20, HEAPID_WORLDTRADE);
+        GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x20, 0x20, HEAPID_WORLD_TRADE);
     }
 }
 
 void WorldTrade_SubLcdWindowGraphicSet(WorldTradeWork *work) {
     if (work->subLcdBgInit == 1 && work->subLcdBgKeep == 0) {
-        ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
+        ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLD_TRADE);
 
-        GFL_G2DIOLoadArcNCLRDefault(arc, 5, 4, 0, 0x20, HEAPID_WORLDTRADE);
-        GFL_BGSystemLoadArcNCGRStatic(arc, 15, 6, 0, 0, FALSE, HEAPID_WORLDTRADE);
-        GFL_G2DIOLoadNSCRAsync(arc, 34, 6, 0, 0, 0, FALSE, HEAPID_WORLDTRADE);
+        GFL_G2DIOLoadArcNCLRDefault(arc, 5, 4, 0, 0x20, HEAPID_WORLD_TRADE);
+        GFL_BGSystemLoadArcNCGRStatic(arc, 15, 6, 0, 0, FALSE, HEAPID_WORLD_TRADE);
+        GFL_G2DIOLoadNSCRAsync(arc, 34, 6, 0, 0, 0, FALSE, HEAPID_WORLD_TRADE);
         GFL_ArcToolFree(arc);
     }
     CellActor_SetVisible(work->promptDsActor, TRUE);

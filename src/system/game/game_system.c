@@ -263,7 +263,7 @@ static BOOL GSYS_Update(GameSystem *gsys) {
         GCTX_HIDSetUpdateRate(60);
     }
     if (gsys->procManagerState == 2 || gsys->procManagerState == 0) {
-        GFL_NetErrShow(0);
+        GFL_NetErrorShow(0);
     }
     if (gsys->procManagerState == 0 && gsys->event == NULL) {
         return TRUE;
@@ -383,7 +383,7 @@ static BOOL GSYS_CanBootGameComm(GameSystem *gsys) {
     GameCommSystem *comm = GSYS_GetGameCommSystem(gsys);
     u16 zoneId = PlayerState_GetZoneID(GSYS_GetPlayerState(gsys));
 
-    if (gsys->gameCommPaused == 0 && !IsZoneGameCommDisabled(zoneId) && !GFL_NetErrCheck() &&
+    if (gsys->gameCommPaused == 0 && !IsZoneGameCommDisabled(zoneId) && !GFL_NetErrorCheck() &&
         GSYS_IsCGearOn(gsys) == TRUE && Intrude_CanBootGameComm(gsys) == TRUE &&
         !(GCTX_HIDIsLidClosed() == TRUE && GetIsShouldUICallback() == TRUE) &&
         CGearSettings_IsOn(CGearSettings_GetFromGameData(gsys->gameData))) {

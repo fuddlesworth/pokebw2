@@ -519,10 +519,11 @@ void BlendColors(const u16 *src, u16 *dst, u16 count, u8 fraction, u16 color) {
     for (i = 0; i < count; i++) {
         const PaletteColor *rgb = (const PaletteColor *)&src[i];
         int cr = rgb->r;
-        int cg = rgb->g;
+        int cGear = rgb->g;
         int cb = rgb->b;
 
-        dst[i] = GX_RGB(BLEND_CHANNEL(cr, r, fraction), BLEND_CHANNEL(cg, g, fraction), BLEND_CHANNEL(cb, b, fraction));
+        dst[i] =
+            GX_RGB(BLEND_CHANNEL(cr, r, fraction), BLEND_CHANNEL(cGear, g, fraction), BLEND_CHANNEL(cb, b, fraction));
     }
 }
 

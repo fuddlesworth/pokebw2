@@ -437,7 +437,7 @@ static BOOL MedalBoxApp_ProcInit(GameProc *proc, u32 *state, void *param, void *
     MedalBoxApp_InitActors(work);
     MedalBoxApp_InitWindows(work);
     MedalBoxApp_InitColumn(work);
-    work->blinkAnim = BlinkPaletteAnim_Create(0x60, 0x10, BLINK_PALANM_OBJ_MAIN, work->heapId);
+    work->blinkAnim = BlinkPaletteAnim_Create(0x60, 0x10, BLINK_PALETTE_ANIM_OBJ_MAIN, work->heapId);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_MEDALBOX, work->heapId);
     BlinkPaletteAnim_SetPaletteBufferArcTool(work->blinkAnim, arc, 2, 0, 0x10);
     GFL_ArcToolFree(arc);

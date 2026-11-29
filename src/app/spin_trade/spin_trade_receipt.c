@@ -393,7 +393,7 @@ BOOL SpinTradeReceipt_Main(GameProc *proc, u32 *state, void *param, void *data) 
         }
         break;
     }
-    if (GFL_WipeIsFinished() && GFL_NetErrCheck()) {
+    if (GFL_WipeIsFinished() && GFL_NetErrorCheck()) {
         return TRUE;
     }
     CellActorSystem_Draw();

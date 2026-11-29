@@ -43,7 +43,7 @@ typedef struct {
     // The battle video's counter, passed to overlay 306's screen (BattleRecHeader.counter)
     u32 counter;
     // Set, a network error is marked shown when the proc ends
-    u32 markNetErrShown;
+    u32 markNetErrorShown;
     BattleRecordSelectParam ov306Param;
 } BattleParam;
 

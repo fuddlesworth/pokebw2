@@ -64,7 +64,7 @@ enum {
 
 typedef struct {
     u16 heapId;
-    CGHelpParam *param;
+    CGearHelpParam *param;
     BOOL netError;
     BOOL redraw;
     u32 state;
@@ -86,30 +86,30 @@ typedef struct {
     u32 chars[ACTOR_COUNT];
     u32 cellAnims[ACTOR_COUNT];
     CellActor *actors[ACTOR_COUNT];
-} CGHelp;
+} CGearHelp;
 
-static BOOL CGHelp_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL CGHelp_Main(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL CGHelp_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static void CGHelp_Setup(CGHelp *help);
-static void CGHelp_Cleanup(CGHelp *help);
-static BOOL CGHelp_Update(CGHelp *help);
-static void CGHelp_VBlank(TCB *tcb, void *data);
-static void CGHelp_InitBGs(CGHelp *help);
-static void CGHelp_FreeBGs(CGHelp *help);
-static void CGHelp_CreateBG(const BGSetup *setup, u8 bg, u8 mode);
-static void CGHelp_LoadGraphics(CGHelp *help);
-static void CGHelp_FreeGraphics(CGHelp *help);
-static void CGHelp_InitText(CGHelp *help);
-static void CGHelp_FreeText(CGHelp *help);
-static void CGHelp_HandleInput(CGHelp *help);
-static void CGHelp_DrawPage(CGHelp *help, u8 page);
-static void CGHelp_ShowAnimation(CGHelp *help, u8 page);
+static BOOL CGearHelp_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL CGearHelp_Main(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL CGearHelp_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static void CGearHelp_Setup(CGearHelp *help);
+static void CGearHelp_Cleanup(CGearHelp *help);
+static BOOL CGearHelp_Update(CGearHelp *help);
+static void CGearHelp_VBlank(TCB *tcb, void *data);
+static void CGearHelp_InitBGs(CGearHelp *help);
+static void CGearHelp_FreeBGs(CGearHelp *help);
+static void CGearHelp_CreateBG(const BGSetup *setup, u8 bg, u8 mode);
+static void CGearHelp_LoadGraphics(CGearHelp *help);
+static void CGearHelp_FreeGraphics(CGearHelp *help);
+static void CGearHelp_InitText(CGearHelp *help);
+static void CGearHelp_FreeText(CGearHelp *help);
+static void CGearHelp_HandleInput(CGearHelp *help);
+static void CGearHelp_DrawPage(CGearHelp *help, u8 page);
+static void CGearHelp_ShowAnimation(CGearHelp *help, u8 page);
 
-GameProcFunctions CG_HELP_PROC_FUNCTIONS = {
-    CGHelp_Init,
-    CGHelp_Main,
-    CGHelp_Exit,
+GameProcFunctions C_GEAR_HELP_PROC_FUNCTIONS = {
+    CGearHelp_Init,
+    CGearHelp_Main,
+    CGearHelp_Exit,
 };
 
 static const BGSystemLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
@@ -198,26 +198,26 @@ static const BGSystemVRAMConfig sVRAMConfig = {
 // The picture of each page, as an index of sPageAnimations
 static const u32 sPageAnimationIndex[PAGE_COUNT] = { 0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6 };
 
-static void CGHelp_Setup(CGHelp *help) {
+static void CGearHelp_Setup(CGearHelp *help) {
     help->state = STATE_WIPE_IN;
-    CGHelp_InitBGs(help);
-    CGHelp_LoadGraphics(help);
-    CGHelp_InitText(help);
-    help->vblankTask = GFL_VBlankTCBAdd(CGHelp_VBlank, help, 8);
+    CGearHelp_InitBGs(help);
+    CGearHelp_LoadGraphics(help);
+    CGearHelp_InitText(help);
+    help->vblankTask = GFL_VBlankTCBAdd(CGearHelp_VBlank, help, 8);
     help->page = 0;
     help->redraw = TRUE;
-    CGHelp_DrawPage(help, help->page);
+    CGearHelp_DrawPage(help, help->page);
     GFL_NetSetIconScreen(FALSE, help->heapId);
 }
 
-static void CGHelp_Cleanup(CGHelp *help) {
+static void CGearHelp_Cleanup(CGearHelp *help) {
     GFL_TCBRemove(help->vblankTask);
-    CGHelp_FreeText(help);
-    CGHelp_FreeGraphics(help);
-    CGHelp_FreeBGs(help);
+    CGearHelp_FreeText(help);
+    CGearHelp_FreeGraphics(help);
+    CGearHelp_FreeBGs(help);
 }
 
-static BOOL CGHelp_Update(CGHelp *help) {
+static BOOL CGearHelp_Update(CGearHelp *help) {
     switch (help->state) {
     case STATE_WIPE_IN:
         GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, help->heapId);
@@ -241,7 +241,7 @@ static BOOL CGHelp_Update(CGHelp *help) {
         break;
     case STATE_PAGES:
         if (help->printing == FALSE) {
-            CGHelp_HandleInput(help);
+            CGearHelp_HandleInput(help);
         }
         break;
     }
@@ -261,7 +261,7 @@ static BOOL CGHelp_Update(CGHelp *help) {
             BmpWindow_FlushChar(help->titleWindow);
             help->printing = FALSE;
             help->redraw = FALSE;
-            CGHelp_ShowAnimation(help, help->page);
+            CGearHelp_ShowAnimation(help, help->page);
             if (help->page == PAGE_COUNT - 1) {
                 AppTaskMenuWindow_ResetFlash(help->nextButton);
                 AppTaskMenuWindow_ClearScreen(help->nextButton);
@@ -282,11 +282,11 @@ static BOOL CGHelp_Update(CGHelp *help) {
     return FALSE;
 }
 
-static void CGHelp_VBlank(TCB *tcb, void *data) {
+static void CGearHelp_VBlank(TCB *tcb, void *data) {
     CellActorSystem_VBlank();
 }
 
-static void CGHelp_InitBGs(CGHelp *help) {
+static void CGearHelp_InitBGs(CGearHelp *help) {
     CellActorSystemSetup cellActorSetup;
 
     GFL_BGSystemEnableEngines();
@@ -303,10 +303,10 @@ static void CGHelp_InitBGs(CGHelp *help) {
     GFL_BGSystemCreate(help->heapId);
     BmpWindow_InitAllocator(help->heapId);
     GFL_BGSystemSetLCDConfig(&sLCDConfig);
-    CGHelp_CreateBG(&sBGSetupText, BG_TEXT, BGMODE_TEXT);
-    CGHelp_CreateBG(&sBGSetupMessage, BG_MESSAGE, BGMODE_TEXT);
-    CGHelp_CreateBG(&sBGSetupFrame, BG_FRAME, BGMODE_TEXT);
-    CGHelp_CreateBG(&sBGSetupScrolling, BG_SCROLLING, BGMODE_TEXT);
+    CGearHelp_CreateBG(&sBGSetupText, BG_TEXT, BGMODE_TEXT);
+    CGearHelp_CreateBG(&sBGSetupMessage, BG_MESSAGE, BGMODE_TEXT);
+    CGearHelp_CreateBG(&sBGSetupFrame, BG_FRAME, BGMODE_TEXT);
+    CGearHelp_CreateBG(&sBGSetupScrolling, BG_SCROLLING, BGMODE_TEXT);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, 15, 4);
     cellActorSetup = gCellActorSystemSetupSplitScreens;
     cellActorSetup.charCount = 0x40;
@@ -316,7 +316,7 @@ static void CGHelp_InitBGs(CGHelp *help) {
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void CGHelp_FreeBGs(CGHelp *help) {
+static void CGearHelp_FreeBGs(CGearHelp *help) {
     CellActorUnit_Delete(help->cellActorUnit);
     CellActorSystem_Delete();
     GFL_BGSystemReleaseBG(BG_TEXT);
@@ -327,14 +327,14 @@ static void CGHelp_FreeBGs(CGHelp *help) {
     GFL_BGSystemFree();
 }
 
-static void CGHelp_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
+static void CGearHelp_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
     GFL_BGSystemCreateBG(bg, setup, mode);
     GFL_BGSystemSetBGEnabled(bg, TRUE);
     GFL_BGSystemClearBG(bg);
     GFL_BGSystemLoadScript(bg);
 }
 
-static void CGHelp_LoadGraphics(CGHelp *help) {
+static void CGearHelp_LoadGraphics(CGearHelp *help) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, help->heapId);
     CellActorSetup actorSetup;
     u8 gender;
@@ -367,7 +367,7 @@ static void CGHelp_LoadGraphics(CGHelp *help) {
     }
 }
 
-static void CGHelp_FreeGraphics(CGHelp *help) {
+static void CGearHelp_FreeGraphics(CGearHelp *help) {
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
@@ -380,7 +380,7 @@ static void CGHelp_FreeGraphics(CGHelp *help) {
     CellActorSystem_FreePltt(help->palette);
 }
 
-static void CGHelp_InitText(CGHelp *help) {
+static void CGearHelp_InitText(CGearHelp *help) {
     AppTaskMenuItem item;
 
     help->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, help->heapId);
@@ -397,7 +397,7 @@ static void CGHelp_InitText(CGHelp *help) {
     GFL_BitmapFill(BmpWindow_GetBitmap(help->titleWindow), 1);
     BmpWindow_FlushChar(help->titleWindow);
     BmpWindow_FlushMap(help->titleWindow);
-    BmpWindow_DrawFrame(help->titleWindow, WINFRAME_TRANSFER_VBLANK, 1, 14);
+    BmpWindow_DrawFrame(help->titleWindow, WINDOW_FRAME_TRANSFER_VBLANK, 1, 14);
     GFL_BitmapFill(BmpWindow_GetBitmap(help->textWindow), 0);
     BmpWindow_FlushChar(help->textWindow);
     BmpWindow_FlushMap(help->textWindow);
@@ -420,7 +420,7 @@ static void CGHelp_InitText(CGHelp *help) {
     *(vu16 *)0x050005e2 = 0;
 }
 
-static void CGHelp_FreeText(CGHelp *help) {
+static void CGearHelp_FreeText(CGearHelp *help) {
     if (help->nextButton != NULL) {
         AppTaskMenuWindow_Free(help->nextButton);
     }
@@ -437,7 +437,7 @@ static void CGHelp_FreeText(CGHelp *help) {
     GFL_TextRndResetColorIndexLUT();
 }
 
-static void CGHelp_HandleInput(CGHelp *help) {
+static void CGearHelp_HandleInput(CGearHelp *help) {
     TouchRect rects[4] = {
         { 168, 192, 0, 88 },
         { 168, 192, 88, 176 },
@@ -449,7 +449,7 @@ static void CGHelp_HandleInput(CGHelp *help) {
     case BUTTON_PREVIOUS:
         if (help->page != 0) {
             help->page--;
-            CGHelp_DrawPage(help, help->page);
+            CGearHelp_DrawPage(help, help->page);
             AppTaskMenuWindow_SetFlashing(help->previousButton, TRUE);
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
@@ -457,7 +457,7 @@ static void CGHelp_HandleInput(CGHelp *help) {
     case BUTTON_NEXT:
         if (help->page < PAGE_COUNT - 1) {
             help->page++;
-            CGHelp_DrawPage(help, help->page);
+            CGearHelp_DrawPage(help, help->page);
             AppTaskMenuWindow_SetFlashing(help->nextButton, TRUE);
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         }
@@ -474,7 +474,7 @@ static void CGHelp_HandleInput(CGHelp *help) {
     }
 }
 
-static void CGHelp_DrawPage(CGHelp *help, u8 page) {
+static void CGearHelp_DrawPage(CGearHelp *help, u8 page) {
     StringBuf *title;
     StringBuf *text;
 
@@ -491,7 +491,7 @@ static void CGHelp_DrawPage(CGHelp *help, u8 page) {
     help->printing = TRUE;
 }
 
-static void CGHelp_ShowAnimation(CGHelp *help, u8 page) {
+static void CGearHelp_ShowAnimation(CGearHelp *help, u8 page) {
     const PageAnimation *animation = &sPageAnimations[sPageAnimationIndex[page]];
 
     CellActor_SetSequence(help->actors[animation->actor], animation->sequence);
@@ -499,15 +499,15 @@ static void CGHelp_ShowAnimation(CGHelp *help, u8 page) {
     CellActor_SetVisible(help->actors[animation->actor ^ 1], FALSE);
 }
 
-static BOOL CGHelp_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    CGHelp *help;
-    CGHelpParam *helpParam = param;
+static BOOL CGearHelp_Init(GameProc *proc, u32 *state, void *param, void *work) {
+    CGearHelp *help;
+    CGearHelpParam *helpParam = param;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_CG_HELP, 0x60000);
-    help = GFL_ProcInitSubsystem(proc, sizeof(CGHelp), HEAPID_CG_HELP);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_C_GEAR_HELP, 0x60000);
+    help = GFL_ProcInitSubsystem(proc, sizeof(CGearHelp), HEAPID_C_GEAR_HELP);
     if (helpParam == NULL) {
-        helpParam = GFL_HeapAllocate(HEAPID_CG_HELP, 8, TRUE, "cg_help.c", 801);
-        helpParam->playerInfo = PlayerInfo_Create(HEAPID_CG_HELP);
+        helpParam = GFL_HeapAllocate(HEAPID_C_GEAR_HELP, 8, TRUE, "cg_help.c", 801);
+        helpParam->playerInfo = PlayerInfo_Create(HEAPID_C_GEAR_HELP);
         if (GCTX_HIDGetHeldKeys() & PAD_BUTTON_R) {
             setTrainerGender(helpParam->playerInfo, 1);
         } else {
@@ -515,29 +515,29 @@ static BOOL CGHelp_Init(GameProc *proc, u32 *state, void *param, void *work) {
         }
     }
     help->param = helpParam;
-    help->heapId = HEAPID_CG_HELP;
-    CGHelp_Setup(help);
+    help->heapId = HEAPID_C_GEAR_HELP;
+    CGearHelp_Setup(help);
     return TRUE;
 }
 
-static BOOL CGHelp_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    CGHelp *help = work;
+static BOOL CGearHelp_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+    CGearHelp *help = work;
 
-    CGHelp_Cleanup(help);
+    CGearHelp_Cleanup(help);
     if (param == NULL) {
         GFL_HeapFree(help->param->playerInfo);
         GFL_HeapFree(help->param);
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_CG_HELP);
+    GFL_HeapDelete(HEAPID_C_GEAR_HELP);
     return TRUE;
 }
 
-static BOOL CGHelp_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    CGHelp *help = work;
-    BOOL done = CGHelp_Update(help);
+static BOOL CGearHelp_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    CGearHelp *help = work;
+    BOOL done = CGearHelp_Update(help);
 
-    if (GFL_NetErrCheck() && !help->netError) {
+    if (GFL_NetErrorCheck() && !help->netError) {
         help->netError = TRUE;
         help->state = STATE_CLOSE;
     }

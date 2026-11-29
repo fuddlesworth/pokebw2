@@ -105,7 +105,7 @@ static BOOL WifiLogoutProc_Exit(GameProc *proc, u32 *state, void *param, void *d
     }
     WifiLoginMessage_Free(work->msg);
     WifiLoginDisplay_Free(work->disp);
-    GFL_NetErrClear();
+    GFL_NetErrorClear();
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFILOGOUT);
     return TRUE;
@@ -169,12 +169,12 @@ static void WifiLogout_StateWaitDisconnecting(WifiLogoutWork *data) {
 }
 
 static void WifiLogout_StateDisconnect(WifiLogoutWork *data) {
-    if (GFL_NetErrCheck()) {
+    if (GFL_NetErrorCheck()) {
         GFL_NetCancelEnd();
         GFL_NetIwFree();
         NetState_ClearError();
         NetState_ClearWifiError();
-        GFL_NetErrClear();
+        GFL_NetErrorClear();
     }
     if (GFL_NetIsEnded()) {
         WifiLogout_ChangeState(data, WifiLogout_StatePrintDisconnected, 452);

@@ -679,8 +679,8 @@ static BOOL BattleRecorderBattleVideoSearch_PokemonMain(BattleRecorderBattleVide
 
     BattleRecorderPokemonSearch_Main(p_work->p_search);
     select = BattleRecorderPokemonSearch_GetSelect(p_work->p_search, &monsno);
-    if (select != BATTLE_RECORDER_POKESEARCH_SELECT_NONE) {
-        if (select == BATTLE_RECORDER_POKESEARCH_SELECT_DECIDE) {
+    if (select != BATTLE_RECORDER_POKEMON_SEARCH_SELECT_NONE) {
+        if (select == BATTLE_RECORDER_POKEMON_SEARCH_SELECT_DECIDE) {
             p_param->search.monsno = monsno;
             BattleRecorderBattleVideoSearch_PrintMainDisplay(p_work, p_param,
                                                              BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_POKEMON);

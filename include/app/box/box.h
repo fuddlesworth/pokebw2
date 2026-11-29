@@ -7,21 +7,21 @@
 #include "struct_decls.h"
 
 // The PC Box
-#define OVERLAY_BOX2 OVERLAY_ID(255)
+#define OVERLAY_BOX OVERLAY_ID(255)
 
 // No tray or position
-#define BOX2_GET_NONE 0xff
+#define BOX_GET_NONE 0xff
 
 // What the box is opened for, which picks its title: the messages from BoxWindows_Text_DepositPokemon on are in this
 // order
 enum {
-    BOX2_MODE_DEPOSIT,
-    BOX2_MODE_WITHDRAW,
-    BOX2_MODE_MOVE_POKEMON,
-    BOX2_MODE_MOVE_ITEMS,
-    BOX2_MODE_BATTLE_BOX,
+    BOX_MODE_DEPOSIT,
+    BOX_MODE_WITHDRAW,
+    BOX_MODE_MOVE_POKEMON,
+    BOX_MODE_MOVE_ITEMS,
+    BOX_MODE_BATTLE_BOX,
     // Picking the Pokémon to send to the Dream World
-    BOX2_MODE_DREAM_WORLD,
+    BOX_MODE_DREAM_WORLD,
 };
 
 typedef struct {
@@ -46,6 +46,6 @@ typedef struct {
     u8 position;
 } Box2Param;
 
-extern const GameProcFunctions BOX2_PROC_FUNCTIONS;
+extern const GameProcFunctions BOX_PROC_FUNCTIONS;
 
 #endif // POKEBW2_APP_BOX_BOX_H

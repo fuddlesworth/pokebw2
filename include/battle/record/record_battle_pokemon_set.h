@@ -9,22 +9,22 @@
 #include "types.h"
 #include "struct_decls.h"
 
-#define BATTLE_MONSET_MAX 6
+#define BATTLE_POKEMON_SET_MAX 6
 
 // What a mon of the set has taken, for BattleMonSet.damageKind
 enum {
-    BATTLE_MONSET_NO_DAMAGE,
-    BATTLE_MONSET_HP_DAMAGE,
-    BATTLE_MONSET_SUBSTITUTE_DAMAGE,
+    BATTLE_POKEMON_SET_NO_DAMAGE,
+    BATTLE_POKEMON_SET_HP_DAMAGE,
+    BATTLE_POKEMON_SET_SUBSTITUTE_DAMAGE,
 };
 
 typedef struct BattleMonSet {
-    BattleMon *mons[BATTLE_MONSET_MAX];
-    u16 damage[BATTLE_MONSET_MAX];
-    u16 substituteDamage[BATTLE_MONSET_MAX];
+    BattleMon *mons[BATTLE_POKEMON_SET_MAX];
+    u16 damage[BATTLE_POKEMON_SET_MAX];
+    u16 substituteDamage[BATTLE_POKEMON_SET_MAX];
     // A BTL_MONSET_*_DAMAGE for each mon
-    u8 damageKind[BATTLE_MONSET_MAX];
-    u16 speed[BATTLE_MONSET_MAX];
+    u8 damageKind[BATTLE_POKEMON_SET_MAX];
+    u16 speed[BATTLE_POKEMON_SET_MAX];
     u8 count;
     u8 countMax;
     u8 getIndex;

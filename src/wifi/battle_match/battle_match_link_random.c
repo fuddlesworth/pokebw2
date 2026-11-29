@@ -2188,7 +2188,7 @@ static void WifiBattleMatchLink_TaskRelogin(WifiBattleMatchTask *task, u32 *seq,
         WifiBattleMatchNet_Delete(link->net);
         link->net = NULL;
     }
-    GFL_NetErrShutdown();
+    GFL_NetErrorShutdown();
     WifiBattleMatchTask_End(task);
 }
 
@@ -2625,7 +2625,7 @@ static u32 WifiBattleMatchLink_UpdateCancel(WifiBattleMatchLinkRandom *link, BOO
             link->cancelSequence++;
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchNet_CancelMatch(link->net);
-            if (!GFL_NetErrCheck() && GFL_NetIsInitialized()) {
+            if (!GFL_NetErrorCheck() && GFL_NetIsInitialized()) {
                 DWC_CloseAllConnectionsHard();
             }
         }

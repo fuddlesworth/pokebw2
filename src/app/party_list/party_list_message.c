@@ -122,7 +122,7 @@ void PokemonListMessage_Open(PokemonListWork *work, PokemonListMessage *msg, u32
         msg->window = BmpWindow_CreateDynamic(0, 2, 19, 28, 4, 14, TRUE);
         break;
     }
-    BmpWindow_DrawFrame(msg->window, WINFRAME_TRANSFER_VBLANK, 1, 12);
+    BmpWindow_DrawFrame(msg->window, WINDOW_FRAME_TRANSFER_VBLANK, 1, 12);
     PokemonListMessage_Clear(work, msg);
 }
 
@@ -132,7 +132,7 @@ void PokemonListMessage_Close(PokemonListWork *work, PokemonListMessage *msg) {
             WaitIcon_Free(msg->waitIcon);
             msg->waitIcon = NULL;
         }
-        BmpWindow_ClearFrame(msg->window, WINFRAME_TRANSFER_VBLANK);
+        BmpWindow_ClearFrame(msg->window, WINDOW_FRAME_TRANSFER_VBLANK);
         BmpWindow_Free(msg->window);
         PrintQueue_Clear(msg->printQueue);
         msg->windowType = PARTY_LIST_MESSAGE_WINDOW_NONE;

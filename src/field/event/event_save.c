@@ -45,9 +45,10 @@ GameEventReturnCode EventSave_Callback(GameEvent *event, u32 *state, void *data)
     }
 }
 
-void FieldProcLink_CallInfDungeonRetire(FieldAppCallWork *work, s32 appParam) {
+void FieldProcLink_CallInfinityDungeonRetire(FieldAppCallWork *work, s32 appParam) {
     FieldAppCallInput *input = work->input;
-    GameEvent *event = InfDungeonRetire_CreateEvent(input->gameSystem, input->field, input->screenId, &work->result);
+    GameEvent *event =
+        InfinityDungeonRetire_CreateEvent(input->gameSystem, input->field, input->screenId, &work->result);
     GameEvent_ChainNext(work->event, event);
 }
 

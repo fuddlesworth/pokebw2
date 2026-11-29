@@ -878,7 +878,7 @@ void ListMenuRequest_Set(ListMenuRequest *request, u16 count, u16 x, u16 y, u16 
 }
 
 void MessageBGPrinter_DrawMenuFunctionFrame(ListMenuUI *menu) {
-    BmpWindow_DrawFrame(menu->window, WINFRAME_TRANSFER_NOW, MESSAGE_BG_CHAR_FRAME, MESSAGE_BG_PLTT_BG2_FRAME);
+    BmpWindow_DrawFrame(menu->window, WINDOW_FRAME_TRANSFER_NOW, MESSAGE_BG_CHAR_FRAME, MESSAGE_BG_PLTT_BG2_FRAME);
 }
 
 static void BmpMenuListSetup_Init(BmpMenuListHeader *header, const ListMenuRequest *request) {
@@ -2349,13 +2349,13 @@ static BmpWindow *FieldMessageBG_CreateBmpWindow(u32 bg, u32 heapId, u32 x, u32 
     BmpWindow_FlushMap(win);
     BmpWindow_FlushChar(win);
     GFL_BGSystemLoadScript(bg);
-    BmpWindow_DrawFrame(win, WINFRAME_TRANSFER_NOW, MESSAGE_BG_CHAR_FRAME,
+    BmpWindow_DrawFrame(win, WINDOW_FRAME_TRANSFER_NOW, MESSAGE_BG_CHAR_FRAME,
                         palette == MESSAGE_BG_PLTT_BG2 ? MESSAGE_BG_PLTT_BG2_FRAME : MESSAGE_BG_PLTT_FRAME);
     return win;
 }
 
 static void MessageBGPrinter_DeleteWindow(BmpWindow *win) {
-    BmpWindow_ClearFrame(win, WINFRAME_TRANSFER_NOW);
+    BmpWindow_ClearFrame(win, WINDOW_FRAME_TRANSFER_NOW);
     BmpWindow_Free(win);
 }
 

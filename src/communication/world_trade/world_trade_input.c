@@ -515,7 +515,7 @@ static void Input_SelectBmpWindowDel(WorldTradeInputWork *work, int mode) {
 
 WorldTradeInputWork *WorldTrade_Input_Init(WorldTradeInputHeader *header, int frame, int situation) {
     WorldTradeInputWork *work =
-        GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(WorldTradeInputWork), FALSE, "worldtrade_input.c", 914);
+        GFL_HeapAllocate(HEAPID_WORLD_TRADE, sizeof(WorldTradeInputWork), FALSE, "worldtrade_input.c", 914);
 
     work->menuWindow = header->menuWindow;
     work->backWindow = header->backWindow;
@@ -540,13 +540,13 @@ WorldTradeInputWork *WorldTrade_Input_Init(WorldTradeInputHeader *header, int fr
     work->listposBackupX = 0;
     work->seq = WI_SEQUENCE_NONE;
 
-    work->bgWindowFrm = BGWindowFrame_Create(BGWINFRAME_TRANSFER_VBLANK, 1, HEAPID_WORLDTRADE);
+    work->bgWindowFrm = BGWindowFrame_Create(BGWINFRAME_TRANSFER_VBLANK, 1, HEAPID_WORLD_TRADE);
     BGWindowFrame_InitFrame(work->bgWindowFrm, 0, 2, 32, 20);
     WorldTrade_CellActor_PositionChange(work->cursorActor, 144, 40);
     CellActor_SetSequence(work->cursorActor, 4);
     CellActor_SetAutoAnim(work->cursorActor, TRUE);
     CellActor_SetVisible(work->cursorActor, FALSE);
-    work->numberFont = WorldTrade_NumberFontCreate(15, 14, 2, HEAPID_WORLDTRADE);
+    work->numberFont = WorldTrade_NumberFontCreate(15, 14, 2, HEAPID_WORLD_TRADE);
     WorldTrade_PrintInit(&work->print, header->config);
     return work;
 }
@@ -1725,15 +1725,15 @@ static int Input_PokemonNameListMake(ListMenuOption **menuList, MessageData *mon
     int start;
     int end;
     int count;
-    u16 *sortList = WorldTrade_PokedexSortDataGet(HEAPID_WORLDTRADE, 0, &num);
+    u16 *sortList = WorldTrade_PokedexSortDataGet(HEAPID_WORLD_TRADE, 0, &num);
 
     WorldTrade_HeadwordRangeGet(head, &start, &end);
     num = end - start;
     count = Input_PokemonNameCountSeen(sinnoh, dex, num, sortList, start, end);
-    *menuList = ListMenuCore_CreateOptionList(count + 1, HEAPID_WORLDTRADE);
+    *menuList = ListMenuCore_CreateOptionList(count + 1, HEAPID_WORLD_TRADE);
     for (i = start; i < end; i++) {
         if (PokemonDex_IsSeen(dex, sortList[i])) {
-            ListMenuCore_AppendMessageOption(*menuList, monsNameManager, sortList[i], sortList[i], HEAPID_WORLDTRADE);
+            ListMenuCore_AppendMessageOption(*menuList, monsNameManager, sortList[i], sortList[i], HEAPID_WORLD_TRADE);
         }
     }
     GFL_HeapFree(sortList);
@@ -2263,7 +2263,7 @@ static int Input_PokemonSeeCountInitial(WorldTradeInputWork *work, int initial) 
     int start;
     int end;
     int count;
-    u16 *sortList = WorldTrade_PokedexSortDataGet(HEAPID_WORLDTRADE, 0, &num);
+    u16 *sortList = WorldTrade_PokedexSortDataGet(HEAPID_WORLD_TRADE, 0, &num);
 
     WorldTrade_HeadwordRangeGet(initial, &start, &end);
     num = end - start;
